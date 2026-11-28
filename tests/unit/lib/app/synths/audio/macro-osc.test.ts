@@ -225,6 +225,13 @@ describe('bank', () => {
     );
   });
 
+  it('adds the detuned chorus with SHAPE, still under full scale', () => {
+    const dry = play(bank(BANK_BASIC.saw, 0, 0));
+    const wet = play(bank(BANK_BASIC.saw, 0, 1));
+    expect(maxDiff(dry, wet)).toBeGreaterThan(0.05);
+    expect(peak(wet)).toBeLessThan(1);
+  });
+
   it('moves with dest mTimbre and leaves WAVE alone', () => {
     const knob = play(bank(4, 0.8));
     const routed = play(bank(4, 0.2), [{ src: 'one', dst: 'mTimbre', amt: 0.6 }]);
