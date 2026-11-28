@@ -16,6 +16,9 @@
 //   the last whispered), SHAPE the vowel (a e i o u), TIMBRE shifts every formant down or up an octave.
 // - `modal`: eight resonating modes struck by each note. WAVE moves them from harmonic to bar-like inharmonic ratios,
 //   TIMBRE brightens the strike and, past half way, adds a dust of random strikes, SHAPE is how long they ring.
+// - `bank`: one of the wave bank's 67 tables (`audio/wavebank.ts`: the Waldorf Protein's 64, reasoned from their names,
+//   then a triangle, square and saw), chosen by `table`; TIMBRE is the position in it and SHAPE the same chorus as
+//   `wavetable`. A table is built the first time an oscillator chooses it, in `set()` (a few milliseconds each).
 //
 // The MicroFreak manual says what each setting does in a line and gives no tables, curves or ranges, and its tables
 // are not published, so everything here is reasoned rather than measured: the tables, the eight partial sets, the
@@ -28,6 +31,8 @@
 // never build anything while sound is being made.
 
 import type { MacroOscParams } from '@/lib/app/synths/contract';
+import { WAVEBANK } from '@/lib/app/synths/audio/wavebank';
+import type { Spectral, TableDef, Temporal } from '@/lib/app/synths/audio/wavebank';
 
 const TWO_PI = Math.PI * 2;
 
@@ -54,12 +59,6 @@ const WT_LEVELS = 8;
 /** The cycle of a frame given in time is sampled this finely before its harmonics are taken. */
 const WT_SRC = WT_LEN * 4;
 
-/** A frame given by its harmonics: amplitude of harmonic `h` (1..WT_HARM) at position `x` (0..1). */
-type Spectral = (h: number, x: number) => number;
-/** A frame given by one cycle in time: the wave at phase `t` (0..1) at position `x`. */
-type Temporal = (t: number, x: number) => number;
-type TableDef = { s: Spectral } | { t: Temporal };
-
 const clamp01 = (v: number): number => (v < 0 ? 0 : v > 1 ? 1 : v);
 /** A component at `f` cycles per sample: full level up to 0.35, fading to nothing at 0.45, so none cuts off on a sample. */
 const nyq = (f: number): number => clamp01((0.45 - f) / 0.1);
@@ -74,7 +73,7 @@ const hash = (h: number, seed: number): number => {
 };
 
 /** The 16 tables, each sweeping one idea across its 32 frames (WAVE picks the table, TIMBRE the frame). */
-const TABLES: TableDef[] = [
+const TABLES: ({ s: Spectral } | { t: Temporal })[] = [
   // 0 saw → square: the even harmonics fade out
   { s: (h, x) => (h % 2 ? 1 : 1 - x) / h },
   // 1 pulse narrowing from square to a thin pulse
@@ -171,8 +170,7 @@ const built: Float32Array[] = [];
  * One table built: each frame's harmonics (given, or by an FFT of its cycle), then each mip level by an inverse FFT
  * of the harmonics it keeps, every level of a frame at the gain that puts its full-band level at a peak of 1.
  */
-function buildTable(ti: number): Float32Array {
-  const def = TABLES[ti];
+function buildTable(def: TableDef): Float32Array {
   const stride = WT_LEN + 1;
   const out = new Float32Array(WT_LEVELS * WT_FRAMES * stride);
   // each harmonic as cos and sin parts: the frame is Σ A·cos(2πht) + B·sin(2πht)
@@ -230,7 +228,21 @@ function buildTable(ti: number): Float32Array {
  * chosen, outside the render loop, so WAVE and its modulation never build a table while sound is being made.
  */
 export function buildWavetables(): void {
-  for (let i = built.length; i < WT_TABLES; i++) built.push(buildTable(i));
+  for (let i = built.length; i < WT_TABLES; i++) built.push(buildTable(TABLES[i]));
+}
+
+/** The wave bank's tables (`audio/wavebank.ts`), each built the first time a `bank` oscillator chooses it. */
+const bankBuilt: (Float32Array | undefined)[] = [];
+
+/** Table `i` of the wave bank (0..WAVEBANK.length − 1, held to the range), built now if it has not been. */
+export function bankTable(i: number): Float32Array {
+  const ti = Math.max(0, Math.min(WAVEBANK.length - 1, Math.round(i) || 0));
+  let t = bankBuilt[ti];
+  if (!t) {
+    t = buildTable(WAVEBANK[ti].def);
+    bankBuilt[ti] = t;
+  }
+  return t;
 }
 
 /**
@@ -455,6 +467,24 @@ export function createMacroOsc(sr: number): MacroOsc {
       chA -= Math.floor(chA);
       chB -= Math.floor(chB);
       y = (y + s * (wtAt(ta, tb, x, mp, fpos, chA) + wtAt(ta, tb, x, mp, fpos, chB))) / (1 + 2 * s);
+    }
+    return y;
+  }
+
+  /** The wave bank's table this oscillator plays (set by `set()`, never built in `step()`). */
+  let bank: Float32Array | null = null;
+  /** `bank`: TIMBRE is the position in the table, SHAPE the same chorus as `wavetable`; WAVE does nothing. */
+  function bankWave(inc: number, phase: number, t: number, s: number): number {
+    if (!bank) return 0;
+    const fpos = t * (WT_FRAMES - 1);
+    const mp = mipPos(inc * (1 + CH_DET));
+    let y = readTable(bank, mp, fpos, phase);
+    if (s > 0) {
+      chA += inc * (1 + CH_DET);
+      chB += inc * (1 - CH_DET);
+      chA -= Math.floor(chA);
+      chB -= Math.floor(chB);
+      y = (y + s * (readTable(bank, mp, fpos, chA) + readTable(bank, mp, fpos, chB))) / (1 + 2 * s);
     }
     return y;
   }
@@ -723,6 +753,7 @@ export function createMacroOsc(sr: number): MacroOsc {
       if (q.model !== model) clear();
       model = q.model;
       if (model === 'wavetable') buildWavetables();
+      if (model === 'bank') bank = bankTable(q.table ?? 0);
       if (model === 'pluck' && !ks) ks = new Float32Array(KS_N);
     },
     reset: clear,
@@ -735,6 +766,8 @@ export function createMacroOsc(sr: number): MacroOsc {
       switch (model) {
         case 'wavetable':
           return wavetable(inc, phase, w, t, s);
+        case 'bank':
+          return bankWave(inc, phase, t, s);
         case 'harmo':
           return harmo(inc, phase, w, t, s);
         case 'pluck':
