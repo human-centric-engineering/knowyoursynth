@@ -15,6 +15,7 @@ export const GENERATED: Record<string, () => Promise<{ SOUNDS: SoundSpec[] }>> =
   microfreak: () => import('@/scripts/app/sounds/microfreak/sounds'),
   nymphes: () => import('@/scripts/app/sounds/nymphes/sounds'),
   protein: () => import('@/scripts/app/sounds/protein/sounds'),
+  'sh-09': () => import('@/scripts/app/sounds/sh-09/sounds'),
   'sub-37': () => import('@/scripts/app/sounds/sub-37/sounds'),
   'teo-5': () => import('@/scripts/app/sounds/teo-5/sounds'),
 };
