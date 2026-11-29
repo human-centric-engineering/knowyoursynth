@@ -154,13 +154,13 @@ const label2 = (x: number, y: number, a: string, b?: string, size = 20): void =>
     text(x, y, a, size);
     return;
   }
-  // a rough split by letter count, so the pair sits centred under the knob
-  const ca = a.length,
-    cb = b.length;
-  const w = (ca + cb + 1) * size * 0.44;
-  const left = x - w / 2;
-  text(left + (ca * size * 0.44) / 2, y, a, size);
-  text(left + (ca + 1) * size * 0.44 + (cb * size * 0.44) / 2, y, b, size, { fill: BLUE });
+  // widths estimated by letter count, so the pair sits centred under the knob with a word space between
+  const wa = a.length * size * 0.52,
+    wb = b.length * size * 0.52,
+    gap = size * 0.4;
+  const left = x - (wa + gap + wb) / 2;
+  text(left + wa / 2, y, a, size);
+  text(left + wa + gap + wb / 2, y, b, size, { fill: BLUE });
 };
 const screw = (x: number, y: number): void => {
   decor.push({ t: 'screw', x: X(x), y: Y(y), r: 11 });
@@ -276,8 +276,10 @@ const plainButton = (
 
 const SHIFT_OFF: ShowCondition = { id: 'ui.shift', eq: false };
 const SHIFT_ON: ShowCondition = { id: 'ui.shift', eq: true };
-const fmtBi = (v: number): string =>
-  Math.abs(v) < 0.05 ? '0' : `${v > 0 ? '+' : ''}${v.toFixed(1)}`;
+/** A signed number with a true minus sign, `digits` after the point. */
+const signed = (v: number, digits = 0): string =>
+  `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(digits)}`;
+const fmtBi = (v: number): string => (Math.abs(v) < 0.05 ? '0' : signed(v, 1));
 const fmt10 = (v: number): string => v.toFixed(1);
 
 // ── The faceplate ──────────────────────────────────────────────────────────
@@ -628,7 +630,7 @@ for (const n of OSCS) {
     show: [sel, SHIFT_OFF],
     module: 'osc',
     name: `Osc ${n} Semitone`,
-    fmt: (v) => (v === 0 ? '0' : `${v > 0 ? '+' : ''}${Math.round(v)} st`),
+    fmt: (v) => (v === 0 ? '0' : `${signed(Math.round(v))} st`),
     help: `${osc}’s pitch in semitones from the key played: 12 is an octave, 7 a fifth. The manual gives no range; here it is two octaves each way.`,
   });
   knob(`osc${n}.detune`, 312, 628, 34, 'Detune', {
@@ -638,7 +640,7 @@ for (const n of OSCS) {
     show: [sel, SHIFT_OFF],
     module: 'osc',
     name: `Osc ${n} Detune`,
-    fmt: (v) => `${Math.round(v * 20)} ct`,
+    fmt: (v) => `${signed(Math.round(v * 20))} ct`,
     help: `Fine tuning for ${osc}, up to a semitone either way. Detuned a few cents against the other oscillator, the two beat slowly; further, the sound thickens into a chorus.`,
   });
 }
@@ -672,8 +674,8 @@ knob('pitch.glide', 313, 815, 34, 'Glide', {
   fmt: (v) => (glideTime(v) ? fmtTime(glideTime(v)) : 'off'),
   help: 'Portamento: how long the pitch slides from one note to the next, for both oscillators, off at 0 and up to several seconds.',
 });
-label2(318, 505, 'Semitone', 'Scale');
-label2(312, 688, 'Detune', 'Chord');
+label2(328, 505, 'Semitone', 'Scale', 16);
+label2(328, 688, 'Detune', 'Chord', 17);
 text(313, 871, 'Glide', 20);
 text(490, 505, 'Table', 20);
 label2(670, 505, 'Wave', 'Level');
@@ -773,7 +775,7 @@ knob('vcf.track', 492, 628, 40, 'Track', {
   cap: WHITE_CAP,
   show: SHIFT_ON,
   module: 'filter',
-  fmt: (v) => `${Math.round(v * 20)} %`,
+  fmt: (v) => `${signed(Math.round(v * 20))} %`,
   help: 'Key tracking (Shift + Cutoff): how far the cutoff follows the keyboard around middle C, so high notes stay as bright as low ones. At +5 it follows the key exactly; left of centre high notes get darker.',
 });
 knob('vcf.resonance', 668, 628, 34, 'Resonance', {
@@ -797,6 +799,7 @@ knob('vcf.env_amnt', 840, 628, 34, 'Env Amnt', {
   def: 0,
   show: SHIFT_OFF,
   module: 'filter',
+  name: 'Filter Env Amnt',
   fmt: fmtBi,
   help: 'How far the filter envelope moves the cutoff on each note: right of centre up, left of centre down, none at the centre. With the filter on Drive it moves the drive amount on the hardware; here it does nothing there.',
 });
@@ -806,6 +809,7 @@ knob('vcf.env_vel', 840, 628, 34, 'Vel', {
   def: 0,
   show: SHIFT_ON,
   module: 'filter',
+  name: 'Filter Env Vel',
   fmt: fmtBi,
   help: 'More filter-envelope sweep for harder notes (Shift + Env Amnt): velocity sets how much of this is added to Env Amnt, so hard notes open the filter further.',
 });
@@ -1112,7 +1116,7 @@ for (const k of SLOTS) {
     show: sel,
     module: 'mod',
     name: `Slot ${k} Amount`,
-    fmt: (v) => `${v < 0 ? '−' : v > 0 ? '+' : ''}${(Math.abs(v) / 100).toFixed(2)}`,
+    fmt: (v) => signed(v / 100, 2),
     help: `How far slot ${k}’s source moves its target, from −1.00 to +1.00: up for a positive amount, down for a negative one, nothing at 0.`,
   });
 }

@@ -6862,15 +6862,6 @@
       "source": "https://en.wikipedia.org/wiki/Waldorf_Music"
     },
     {
-      "id": "waldorf-protein",
-      "name": "Waldorf Protein",
-      "maker": "Waldorf",
-      "year": "2025",
-      "kind": "module",
-      "text": "A compact 8-voice desktop wavetable synthesiser built around the original Microwave 1 ASIC oscillators, with up to four layers, an arpeggiator, step sequencer and effects.",
-      "source": "https://mixdownmag.com.au/news/waldorf-protein-brings-classic-microwave-wavetable-synthesis-to-desktop-format/"
-    },
-    {
       "id": "waldorf-iridium-desktop-mk2",
       "name": "Waldorf Iridium Desktop MK2",
       "maker": "Waldorf",
