@@ -37,7 +37,7 @@
         {
           "title": "Add the sub oscillator",
           "module": "osc",
-          "why": "Bring the sub in under Oscillator 1.\n- SUB 1 6.0: a square an octave down\n- Listen for: the same notes with far more weight under them.",
+          "why": "Bring the sub in under Oscillator 1.\n- SUB 1 level 6: a square an octave down\n- Listen for: the same notes with far more weight under them.",
           "set": {
             "mixer.sub": 6
           }
@@ -45,7 +45,7 @@
         {
           "title": "Close the filter",
           "module": "filter",
-          "why": "Take the brightness off, and let the cutoff follow the keys.\n- CUTOFF 224 Hz: low, so the bass is dark\n- EG AMT +2.5: the filter envelope opens it on each note\n- KB TRACK 5.0: higher notes stay as bright as low ones\n- Listen for: a darker, rounder tone with a brighter start to each note.",
+          "why": "Take the brightness off, and let the cutoff follow the keys.\n- CUTOFF 3.5 · 224 Hz: low, so the bass is dark\n- FILTER EG AMT +2.5: the filter envelope opens it on each note\n- FILTER KB TRACK 5: higher notes stay as bright as low ones\n- Listen for: a darker, rounder tone with a brighter start to each note.",
           "set": {
             "vcf.cutoff": 3.5,
             "vcf.egAmt": 2.5,
@@ -55,7 +55,7 @@
         {
           "title": "Pluck it",
           "module": "env",
-          "why": "Make the filter envelope a quick fall, and shorten the loudness.\n- F DECAY 250 ms: the filter falls back quickly\n- F SUSTAIN 2.0: and settles low\n- A RELEASE 40 ms: a clean stop between notes\n- Listen for: a pluck at the start of each note, then a deep hum.",
+          "why": "Make the filter envelope a quick fall, and shorten the loudness.\n- FILTER DECAY 6 · 250 ms: the filter falls back quickly\n- FILTER SUSTAIN 2: and settles low\n- AMP RELEASE 4 · 40 ms: a clean stop between notes\n- Listen for: a pluck at the start of each note, then a deep hum.",
           "set": {
             "envF.decay": 6,
             "envF.sustain": 2,
@@ -115,7 +115,7 @@
         {
           "title": "Two oscillators, a hair apart",
           "module": "osc",
-          "why": "Bring Oscillator 2 in with Oscillator 1, beating slowly against it.\n- OSC 2 5.0: level with Oscillator 1\n- BEAT FREQ +0.60 Hz: a slow beat between the two\n- Listen for: a wider, moving bass.",
+          "why": "Bring Oscillator 2 in with Oscillator 1, beating slowly against it.\n- OSC 2 level 5: level with Oscillator 1\n- OSC 2 BEAT FREQ 0.6 · +0.60 Hz: a slow beat between the two\n- Listen for: a wider, moving bass.",
           "set": {
             "mixer.osc2": 5,
             "osc2.beat": 0.6
@@ -124,7 +124,7 @@
         {
           "title": "Feed the mixer back",
           "module": "mixer",
-          "why": "Turn up the feedback channel.\n- FDBK/EXT IN 6.0: the mixer’s output back into itself\n- Listen for: the tone thickening, with a growl in the low end.",
+          "why": "Turn up the feedback channel.\n- FDBK/ EXT IN level 6: the mixer’s output back into itself\n- Listen for: the tone thickening, with a growl in the low end.",
           "set": {
             "mixer.fbext": 6
           }
@@ -132,7 +132,7 @@
         {
           "title": "The funk filter",
           "module": "filter",
-          "why": "Close the filter, and give each note a short wah.\n- CUTOFF 317 Hz: a dark starting point\n- RESONANCE 2.0: a little bite\n- EG AMT +3.0: the envelope opens it\n- F DECAY 160 ms: a quick wah\n- F SUSTAIN 3.0: settling low\n- Listen for: each note snapping open and closing again.",
+          "why": "Close the filter, and give each note a short wah.\n- CUTOFF 4 · 317 Hz: a dark starting point\n- RESONANCE 2: a little bite\n- FILTER EG AMT +3: the envelope opens it\n- FILTER DECAY 5.5 · 160 ms: a quick wah\n- FILTER SUSTAIN 3: settling low\n- Listen for: each note snapping open and closing again.",
           "set": {
             "vcf.cutoff": 4,
             "vcf.resonance": 2,
@@ -144,7 +144,7 @@
         {
           "title": "Slide the joined notes",
           "module": "glide",
-          "why": "Switch glide on, only between notes played joined.\n- GLIDE ON on: glide in\n- TIME 110 ms: a short slide\n- LEGATO on: only when a key is still held\n- Listen for: the overlapping notes sliding up and down, the detached ones jumping.",
+          "why": "Switch glide on, only between notes played joined.\n- GLIDE ON lit: glide in\n- GLIDE TIME 1.5 · 110 ms: a short slide\n- GLIDE LEGATO lit: only when a key is still held\n- Listen for: the overlapping notes sliding up and down, the detached ones jumping.",
           "set": {
             "glide.on": true,
             "glide.time": 1.5,
@@ -196,7 +196,7 @@
         {
           "title": "Two shapes",
           "module": "osc",
-          "why": "Move Oscillator 1 towards the square, and bring in Oscillator 2 as a square.\n- OSC 1 WAVE 5.0: halfway from sawtooth to square\n- OSC 2 5.0: Oscillator 2 in\n- OSC 2 WAVE 6.7: a square\n- Listen for: a hollower, horn-like buzz.",
+          "why": "Move Oscillator 1 towards the square, and bring in Oscillator 2 as a square.\n- OSC 1 WAVE 5 · saw → square: halfway from sawtooth to square\n- OSC 2 level 5: Oscillator 2 in\n- OSC 2 WAVE 6.7 · square: a square\n- Listen for: a hollower, horn-like buzz.",
           "set": {
             "osc1.wave": 5,
             "mixer.osc2": 5,
@@ -206,7 +206,7 @@
         {
           "title": "Soften it",
           "module": "filter",
-          "why": "Close the filter part way, with a little envelope.\n- CUTOFF 1.3 kHz: the top taken off\n- EG AMT +1.5: a slight brightening on each note\n- F DECAY 400 ms: it falls back gently\n- F SUSTAIN 5.0: to halfway\n- Listen for: a warm, singing lead.",
+          "why": "Close the filter part way, with a little envelope.\n- CUTOFF 6 · 1.3 kHz: the top taken off\n- FILTER EG AMT +1.5: a slight brightening on each note\n- FILTER DECAY 6.5 · 400 ms: it falls back gently\n- FILTER SUSTAIN 5: to halfway\n- Listen for: a warm, singing lead.",
           "set": {
             "vcf.cutoff": 6,
             "vcf.egAmt": 1.5,
@@ -217,7 +217,7 @@
         {
           "title": "The slide",
           "module": "glide",
-          "why": "Switch glide on with a long TIME.\n- GLIDE ON on: glide in\n- TIME 610 ms: a slow slide between notes\n- Listen for: every note sweeping up or down into the next.",
+          "why": "Switch glide on with a long TIME.\n- GLIDE ON lit: glide in\n- GLIDE TIME 3.5 · 610 ms: a slow slide between notes\n- Listen for: every note sweeping up or down into the next.",
           "set": {
             "glide.on": true,
             "glide.time": 3.5
@@ -226,7 +226,7 @@
         {
           "title": "Vibrato on the wheel",
           "module": "mod",
-          "why": "MOD 1 follows the mod wheel: give it a little pitch, at a vibrato rate.\n- MOD 1 PITCH AMT +1.0: about a semitone either way at full\n- LFO 1 RATE 6.31 Hz: a singer’s vibrato\n- Listen for: nothing until you push the mod wheel, then a vibrato that deepens as it goes up.",
+          "why": "MOD 1 follows the mod wheel: give it a little pitch, at a vibrato rate.\n- MOD 1 PITCH AMT +1: about a semitone either way at full\n- LFO 1 RATE 6 · 6.31 Hz: a singer’s vibrato\n- Listen for: nothing until you push the mod wheel, then a vibrato that deepens as it goes up.",
           "set": {
             "mod1.pitchAmt": 1,
             "lfo1.rate": 6
@@ -281,7 +281,7 @@
         {
           "title": "Two notes",
           "module": "osc",
-          "why": "Switch DUO MODE on, and bring Oscillator 2 in.\n- DUO MODE on: one key for each oscillator\n- KB CTRL: Oscillator 2 on the higher key (HI, as it starts)\n- OSC 2 5.0: level with Oscillator 1\n- Listen for: two notes at once from two keys, one from a single key.",
+          "why": "Switch DUO MODE on, and bring Oscillator 2 in. KB CTRL stays on HI, as it starts, so Oscillator 2 takes the higher key.\n- DUO MODE lit: one key for each oscillator\n- OSC 2 level 5: level with Oscillator 1\n- Listen for: two notes at once from two keys, one from a single key.",
           "set": {
             "osc.duo": true,
             "mixer.osc2": 5
@@ -290,7 +290,7 @@
         {
           "title": "A brassy filter",
           "module": "filter",
-          "why": "Close the filter a little and add some resonance.\n- CUTOFF 893 Hz: part open\n- RESONANCE 3.0: a touch of edge\n- EG AMT +1.5: a brighter start\n- F DECAY 250 ms: a short fall\n- F SUSTAIN 6.0: most of the way up\n- Listen for: the intervals sounding like one bright, slightly nasal instrument.",
+          "why": "Close the filter a little and add some resonance.\n- CUTOFF 5.5 · 893 Hz: part open\n- RESONANCE 3: a touch of edge\n- FILTER EG AMT +1.5: a brighter start\n- FILTER DECAY 6 · 250 ms: a short fall\n- FILTER SUSTAIN 6: most of the way up\n- Listen for: the intervals sounding like one bright, slightly nasal instrument.",
           "set": {
             "vcf.cutoff": 5.5,
             "vcf.resonance": 3,
@@ -342,7 +342,7 @@
         {
           "title": "Sync Oscillator 2",
           "module": "osc",
-          "why": "Hear Oscillator 2 alone, synced and tuned up.\n- OSC 1 on off: Oscillator 1 out of the mixer, still running as the master\n- OSC 2 6.0: Oscillator 2 in\n- HARD SYNC on: Oscillator 2 restarts with Oscillator 1\n- FREQUENCY +5.00 st: tuned up, so it changes tone, not note\n- Listen for: a hard, nasal tone at Oscillator 1’s pitch.",
+          "why": "Hear Oscillator 2 alone, synced and tuned up.\n- OSC 1 on off: Oscillator 1 out of the mixer, still running as the master\n- OSC 2 level 6: Oscillator 2 in\n- HARD SYNC lit: Oscillator 2 restarts with Oscillator 1\n- OSC 2 FREQUENCY 5 · +5.00 st: tuned up, so it changes tone, not note\n- Listen for: a hard, nasal tone at Oscillator 1’s pitch.",
           "set": {
             "mixer.osc1On": false,
             "mixer.osc2": 6,
@@ -353,7 +353,7 @@
         {
           "title": "Sweep it with the envelope",
           "module": "mod",
-          "why": "Set MOD 2’s SOURCE to F.EG/PGM and send it to Oscillator 2’s pitch.\n- MOD 2 SOURCE: the filter envelope (F.EG/PGM)\n- MOD 2 OSC: Oscillator 2 only (press OSC until only 2 lights)\n- MOD 2 PITCH AMT +4.0: a wide sweep\n- F DECAY 400 ms: how long the sweep takes\n- F SUSTAIN 0.0: it falls all the way\n- Listen for: each note tearing down from a scream to a buzz.",
+          "why": "Set MOD 2’s SOURCE to F.EG/PGM and send it to Oscillator 2’s pitch.\n- MOD 2 SOURCE F.EG/PGM: the filter envelope (F.EG/PGM)\n- MOD 2 OSC OSC 2: Oscillator 2 only (press OSC until only 2 lights)\n- MOD 2 PITCH AMT +4: a wide sweep\n- FILTER DECAY 6.5 · 400 ms: how long the sweep takes\n- FILTER SUSTAIN 0: it falls all the way\n- Listen for: each note tearing down from a scream to a buzz.",
           "set": {
             "mod2.source": "feg_pgm",
             "mod2.pitchOsc": "osc2",
@@ -365,7 +365,7 @@
         {
           "title": "Open the filter",
           "module": "filter",
-          "why": "Leave the top bright, with a hint of resonance.\n- CUTOFF 2.5 kHz: bright\n- RESONANCE 1.0: a little edge\n- Listen for: the sweep cutting through.",
+          "why": "Leave the top bright, with a hint of resonance.\n- CUTOFF 7 · 2.5 kHz: bright\n- RESONANCE 1: a little edge\n- Listen for: the sweep cutting through.",
           "set": {
             "vcf.cutoff": 7,
             "vcf.resonance": 1
@@ -420,7 +420,7 @@
         {
           "title": "The gentler slope",
           "module": "filter",
-          "why": "Set the slope to 12 dB, close the filter and let the envelope pluck it.\n- SLOPE: 12 dB an octave (press SLOPE until 12 lights)\n- CUTOFF 159 Hz: low between notes\n- EG AMT +3.5: a bright attack\n- F DECAY 160 ms: a quick fall\n- F SUSTAIN 0.0: all the way back\n- Listen for: a pluck that keeps an airy top even as it closes.",
+          "why": "Set the slope to 12 dB, close the filter and let the envelope pluck it.\n- FILTER SLOPE 12 dB: press SLOPE until 12 lights\n- CUTOFF 3 · 159 Hz: low between notes\n- FILTER EG AMT +3.5: a bright attack\n- FILTER DECAY 5.5 · 160 ms: a quick fall\n- FILTER SUSTAIN 0: all the way back\n- Listen for: a pluck that keeps an airy top even as it closes.",
           "set": {
             "vcf.slope": "-12",
             "vcf.cutoff": 3,
@@ -432,7 +432,7 @@
         {
           "title": "Let it ring and fade",
           "module": "env",
-          "why": "Make the loudness die away whether or not the key is held.\n- A DECAY 400 ms: the note fades\n- A SUSTAIN 0.0: to nothing\n- A RELEASE 250 ms: a short tail after the key\n- Listen for: short, ringing notes.",
+          "why": "Make the loudness die away whether or not the key is held.\n- AMP DECAY 6.5 · 400 ms: the note fades\n- AMP SUSTAIN 0: to nothing\n- AMP RELEASE 6 · 250 ms: a short tail after the key\n- Listen for: short, ringing notes.",
           "set": {
             "envA.decay": 6.5,
             "envA.sustain": 0,
@@ -442,7 +442,7 @@
         {
           "title": "An octave on top",
           "module": "osc",
-          "why": "Add Oscillator 2 an octave up.\n- OSC 2 4.0: a little under Oscillator 1\n- OSC 2 OCTAVE: 4′, an octave up\n- Listen for: a brighter, glassier pluck.",
+          "why": "Add Oscillator 2 an octave up.\n- OSC 2 level 4: a little under Oscillator 1\n- OSC 2 OCTAVE 4'\n- Listen for: a brighter, glassier pluck.",
           "set": {
             "mixer.osc2": 4,
             "osc2.octave": "4'"
@@ -488,7 +488,7 @@
         {
           "title": "Pulse the loudness",
           "module": "env",
-          "why": "Loop the amp envelope, short, with no sustain, and a gap at the start of each cycle (KNOB SHIFT, then the ATTACK knob is DELAY).\n- A LOOP on: the envelope repeats\n- A DECAY 130 ms: each pulse falls quickly\n- A SUSTAIN 0.0: to nothing\n- A DELAY 100 ms: the gap before each pulse\n- Listen for: a held note turning into a steady stream of pulses.",
+          "why": "Loop the amp envelope, short, with no sustain, and a gap at the start of each cycle (KNOB SHIFT, then the ATTACK knob is DELAY).\n- AMP LOOP lit: the envelope repeats\n- AMP DECAY 5.3 · 130 ms: each pulse falls quickly\n- AMP SUSTAIN 0: to nothing\n- AMP DELAY 5 · 100 ms: the gap before each pulse\n- Listen for: a held note turning into a steady stream of pulses.",
           "set": {
             "envA.loop": true,
             "envA.decay": 5.3,
@@ -500,7 +500,7 @@
         {
           "title": "A slow filter wave",
           "module": "filter",
-          "why": "Loop the filter envelope too, much more slowly, over a low, resonant filter.\n- CUTOFF 159 Hz: low\n- RESONANCE 4.0: a vocal edge\n- EG AMT +3.5: a wide swell\n- F LOOP on: the filter envelope repeats\n- F ATTACK 400 ms: a slow rise\n- F DECAY 630 ms: a slower fall\n- F SUSTAIN 0.0: all the way down\n- F RELEASE 250 ms: the swell dies quickly when the key lifts\n- Listen for: the pulses brightening and darkening in long waves.",
+          "why": "Loop the filter envelope too, much more slowly, over a low, resonant filter.\n- CUTOFF 3 · 159 Hz: low\n- RESONANCE 4: a vocal edge\n- FILTER EG AMT +3.5: a wide swell\n- FILTER LOOP lit: the filter envelope repeats\n- FILTER ATTACK 6.5 · 400 ms: a slow rise\n- FILTER DECAY 7 · 630 ms: a slower fall\n- FILTER SUSTAIN 0: all the way down\n- FILTER RELEASE 6 · 250 ms: the swell dies quickly when the key lifts\n- Listen for: the pulses brightening and darkening in long waves.",
           "set": {
             "vcf.cutoff": 3,
             "vcf.resonance": 4,
@@ -515,7 +515,7 @@
         {
           "title": "Thicken it",
           "module": "osc",
-          "why": "Bring in Oscillator 2 an octave down.\n- OSC 2 5.0: Oscillator 2 in\n- OSC 2 OCTAVE: 16′, an octave down\n- Listen for: a deeper, fuller pulse.",
+          "why": "Bring in Oscillator 2 an octave down.\n- OSC 2 level 5: Oscillator 2 in\n- OSC 2 OCTAVE 16': an octave down\n- Listen for: a deeper, fuller pulse.",
           "set": {
             "mixer.osc2": 5,
             "osc2.octave": "16'"
@@ -561,7 +561,7 @@
         {
           "title": "Two oscillators, slowly beating",
           "module": "osc",
-          "why": "Bring in Oscillator 2, beating against Oscillator 1.\n- OSC 2 5.0: Oscillator 2 in\n- BEAT FREQ +0.80 Hz: a slow beat\n- Listen for: a gently moving tone.",
+          "why": "Bring in Oscillator 2, beating against Oscillator 1.\n- OSC 2 level 5: Oscillator 2 in\n- OSC 2 BEAT FREQ 0.8 · +0.80 Hz: a slow beat\n- Listen for: a gently moving tone.",
           "set": {
             "mixer.osc2": 5,
             "osc2.beat": 0.8
@@ -570,7 +570,7 @@
         {
           "title": "Sweep the shapes",
           "module": "mod",
-          "why": "MOD 2 starts on VCA LEVEL: press DEST until both WAVE lamps light, and slow LFO 2 right down.\n- MOD 2 DEST: OSC 1 and OSC 2 WAVE, both lit\n- MOD 2 AMT +4.0: most of the way across the shapes\n- LFO 2 RATE 0.28 Hz: a sweep every few seconds\n- Listen for: the tone slowly changing colour, from hollow to buzzy and back.",
+          "why": "MOD 2 starts on VCA LEVEL: press DEST until both WAVE lamps light, and slow LFO 2 right down.\n- MOD 2 DEST OSC 1 + 2 WAVE: OSC 1 and OSC 2 WAVE, both lit\n- MOD 2 AMT +4: most of the way across the shapes\n- LFO 2 RATE 1.5 · 0.28 Hz: a sweep every few seconds\n- Listen for: the tone slowly changing colour, from hollow to buzzy and back.",
           "set": {
             "mod2.dest": "osc1_osc2_wave",
             "mod2.modAmt": 4,
@@ -580,7 +580,7 @@
         {
           "title": "Drift the filter",
           "module": "mod",
-          "why": "Take MOD 1 off the mod wheel (CURSOR to MOD 1 DEPTH), then let it move the cutoff very slowly.\n- MOD WHEEL 0 %: MOD 1 always on\n- MOD 1 FILTER AMT +1.5: a gentle drift\n- LFO 1 RATE 0.17 Hz: slower than LFO 2\n- CUTOFF 632 Hz: halfway\n- RESONANCE 3.0: a little colour\n- Listen for: the brightness drifting out of step with the shape.",
+          "why": "Take MOD 1 off the mod wheel (CURSOR to MOD 1 DEPTH), then let it move the cutoff very slowly.\n- MOD 1 MOD WHEEL 0 · 0 %: MOD 1 always on\n- MOD 1 FILTER AMT +1.5: a gentle drift\n- LFO 1 RATE 0.8 · 0.17 Hz: slower than LFO 2\n- CUTOFF 5 · 632 Hz: halfway\n- RESONANCE 3: a little colour\n- Listen for: the brightness drifting out of step with the shape.",
           "set": {
             "ui.page": "m1d",
             "mod1.wheelDepth": 0,
@@ -593,7 +593,7 @@
         {
           "title": "Fade in and out",
           "module": "env",
-          "why": "Slow the loudness’s attack and release.\n- A ATTACK 1.0 s: a slow fade-in\n- A RELEASE 1.6 s: a long tail\n- Listen for: the drone rising out of silence and sinking back.",
+          "why": "Slow the loudness’s attack and release.\n- AMP ATTACK 7.5 · 1.0 s: a slow fade-in\n- AMP RELEASE 8 · 1.6 s: a long tail\n- Listen for: the drone rising out of silence and sinking back.",
           "set": {
             "envA.attack": 7.5,
             "envA.release": 8
@@ -638,7 +638,7 @@
         {
           "title": "Run the arpeggiator",
           "module": "mode",
-          "why": "Switch the arpeggiator on, two octaves wide, at the song’s tempo.\n- ARP ON on: the held keys play in turn\n- RANGE: +1: up through a second octave\n- RATE 130 BPM: a sixteenth each\n- Listen for: a running octave pattern from one held key.",
+          "why": "Switch the arpeggiator on, two octaves wide, at the song’s tempo.\n- ARP ON lit: the held keys play in turn\n- ARP RANGE +1: up through a second octave\n- ARP RATE 5.25 · 130 BPM: a sixteenth each\n- Listen for: a running octave pattern from one held key.",
           "set": {
             "arp.on": true,
             "arp.range": "+1",
@@ -648,7 +648,7 @@
         {
           "title": "Pluck each note",
           "module": "filter",
-          "why": "Close the filter, and give each note a short envelope.\n- CUTOFF 448 Hz: dark\n- RESONANCE 2.0: a little click\n- EG AMT +2.5: a bright start\n- F DECAY 100 ms: a quick fall\n- F SUSTAIN 1.0: to a little above the cutoff, not all the way down\n- A DECAY 160 ms: each note dies away\n- A SUSTAIN 3.0: to a third\n- Listen for: tight, plucked sixteenths.",
+          "why": "Close the filter, and give each note a short envelope.\n- CUTOFF 4.5 · 448 Hz: dark\n- RESONANCE 2: a little click\n- FILTER EG AMT +2.5: a bright start\n- FILTER DECAY 5 · 100 ms: a quick fall\n- FILTER SUSTAIN 1: to a little above the cutoff, not all the way down\n- AMP DECAY 5.5 · 160 ms: each note dies away\n- AMP SUSTAIN 3: to a third\n- Listen for: tight, plucked sixteenths.",
           "set": {
             "vcf.cutoff": 4.5,
             "vcf.resonance": 2,
@@ -662,7 +662,7 @@
         {
           "title": "Weight under it",
           "module": "osc",
-          "why": "Add the sub oscillator.\n- SUB 1 4.0: a square an octave down\n- Listen for: the low notes of the pattern pushing harder.",
+          "why": "Add the sub oscillator.\n- SUB 1 level 4: a square an octave down\n- Listen for: the low notes of the pattern pushing harder.",
           "set": {
             "mixer.sub": 4
           }
@@ -716,7 +716,7 @@
         {
           "title": "A resonant wah",
           "module": "filter",
-          "why": "Close the filter, add resonance, and let the envelope open it.\n- CUTOFF 159 Hz: low\n- RESONANCE 4.0: a vocal peak\n- EG AMT +4.0: a wide sweep\n- F DECAY 210 ms: a quick wah\n- F SUSTAIN 1.0: nearly closed\n- Listen for: every note going “wow”.",
+          "why": "Close the filter, add resonance, and let the envelope open it.\n- CUTOFF 3 · 159 Hz: low\n- RESONANCE 4: a vocal peak\n- FILTER EG AMT +4: a wide sweep\n- FILTER DECAY 5.8 · 210 ms: a quick wah\n- FILTER SUSTAIN 1: nearly closed\n- Listen for: every note going “wow”.",
           "set": {
             "vcf.cutoff": 3,
             "vcf.resonance": 4,
@@ -728,7 +728,7 @@
         {
           "title": "Let the playing set it",
           "module": "env",
-          "why": "Press KNOB SHIFT, so the SUSTAIN knobs are VEL AMT, and turn both up.\n- KNOB SHIFT on: the second job of each knob\n- F VEL AMT 8.0: harder keys open the filter more\n- A VEL AMT 4.0: and play a little louder\n- Listen for: the accented notes wah wide, the soft ones barely move.",
+          "why": "Press KNOB SHIFT, the second job of each knob, so the SUSTAIN knobs are VEL AMT, and turn both up.\n- FILTER VEL AMT 8: harder keys open the filter more\n- AMP VEL AMT 4: and play a little louder\n- Listen for: the accented notes wah wide, the soft ones barely move.",
           "set": {
             "env.knobShift": true,
             "envF.velAmt": 8,
@@ -773,7 +773,7 @@
         {
           "title": "Random steps on the pitch",
           "module": "mod",
-          "why": "Turn MOD 2’s SOURCE to sample and hold, and send it to the pitch.\n- MOD 2 SOURCE: sample and hold\n- LFO 2 RATE 8.91 Hz: a new note this many times a second\n- MOD 2 PITCH AMT +4.0: over an octave either way\n- Listen for: a stream of random notes from one held key.",
+          "why": "Turn MOD 2’s SOURCE to sample and hold, and send it to the pitch.\n- MOD 2 SOURCE Sample and hold: sample and hold\n- LFO 2 RATE 6.5 · 8.91 Hz: a new note this many times a second\n- MOD 2 PITCH AMT +4: over an octave either way\n- Listen for: a stream of random notes from one held key.",
           "set": {
             "mod2.source": "sample_hold",
             "lfo2.rate": 6.5,
@@ -783,7 +783,7 @@
         {
           "title": "Random brightness too",
           "module": "filter",
-          "why": "Close the filter, add resonance, and send MOD 2 to it.\n- CUTOFF 1.3 kHz: part open\n- RESONANCE 6.0: a ringing peak\n- MOD 2 FILTER AMT +2.0: each step a different brightness\n- Listen for: the bleeps chirping, some bright, some muffled.",
+          "why": "Close the filter, add resonance, and send MOD 2 to it.\n- CUTOFF 6 · 1.3 kHz: part open\n- RESONANCE 6: a ringing peak\n- MOD 2 FILTER AMT +2: each step a different brightness\n- Listen for: the bleeps chirping, some bright, some muffled.",
           "set": {
             "vcf.cutoff": 6,
             "vcf.resonance": 6,
@@ -825,7 +825,7 @@
         {
           "title": "Noise alone",
           "module": "mixer",
-          "why": "Switch Oscillator 1 out and turn the noise up.\n- OSC 1 on off: Oscillator 1 out\n- NOISE 7.0: pink noise in\n- Listen for: a steady hiss.",
+          "why": "Switch Oscillator 1 out and turn the noise up.\n- OSC 1 on off: Oscillator 1 out\n- NOISE level 7: pink noise in\n- Listen for: a steady hiss.",
           "set": {
             "mixer.osc1On": false,
             "mixer.noise": 7
@@ -834,7 +834,7 @@
         {
           "title": "The waves",
           "module": "mod",
-          "why": "Slow LFO 2 right down and let it sweep the filter and the level (MOD 2’s DEST starts at VCA LEVEL).\n- CUTOFF 317 Hz: dark at rest\n- RESONANCE 3.0: a little colour\n- LFO 2 RATE 0.28 Hz: a wave every few seconds\n- MOD 2 FILTER AMT +3.5: the wave brightens\n- MOD 2 AMT +3.0: and swells\n- Listen for: the surf rolling in and drawing back.",
+          "why": "Slow LFO 2 right down and let it sweep the filter and the level (MOD 2’s DEST starts at VCA LEVEL).\n- CUTOFF 4 · 317 Hz: dark at rest\n- RESONANCE 3: a little colour\n- LFO 2 RATE 1.5 · 0.28 Hz: a wave every few seconds\n- MOD 2 FILTER AMT +3.5: the wave brightens\n- MOD 2 AMT +3: and swells\n- Listen for: the surf rolling in and drawing back.",
           "set": {
             "vcf.cutoff": 4,
             "vcf.resonance": 3,
@@ -846,7 +846,7 @@
         {
           "title": "Soft edges",
           "module": "env",
-          "why": "Fade the sound in and out.\n- A ATTACK 630 ms: a slow start\n- A RELEASE 1.6 s: a long tail\n- Listen for: the sea fading in when a key goes down and out when it is let go.",
+          "why": "Fade the sound in and out.\n- AMP ATTACK 7 · 630 ms: a slow start\n- AMP RELEASE 8 · 1.6 s: a long tail\n- Listen for: the sea fading in when a key goes down and out when it is let go.",
           "set": {
             "envA.attack": 7,
             "envA.release": 8
@@ -904,7 +904,7 @@
         {
           "title": "Squelch",
           "module": "filter",
-          "why": "Close the filter, turn the resonance well up and let a short envelope open it.\n- CUTOFF 138 Hz: almost shut\n- RESONANCE 6.5: a strong peak, just under ringing\n- EG AMT +3.5: each note opens it\n- F DECAY 120 ms: a quick squelch\n- F SUSTAIN 0.0: shut again\n- Listen for: a rubbery, vocal “yow” on each note.",
+          "why": "Close the filter, turn the resonance well up and let a short envelope open it.\n- CUTOFF 2.8 · 138 Hz: almost shut\n- RESONANCE 6.5: a strong peak, just under ringing\n- FILTER EG AMT +3.5: each note opens it\n- FILTER DECAY 5.2 · 120 ms: a quick squelch\n- FILTER SUSTAIN 0: shut again\n- Listen for: a rubbery, vocal “yow” on each note.",
           "set": {
             "vcf.cutoff": 2.8,
             "vcf.resonance": 6.5,
@@ -916,7 +916,7 @@
         {
           "title": "Slides and accents",
           "module": "glide",
-          "why": "Slide the joined notes, and let the harder notes open the filter further (KNOB SHIFT, then filter VEL AMT).\n- GLIDE ON on: glide in\n- TIME 72 ms: a quick slide\n- LEGATO on: only between joined notes\n- F VEL AMT 6.0: accents squelch harder\n- Listen for: the line sliding and the accented notes jumping out.",
+          "why": "Slide the joined notes, and let the harder notes open the filter further (KNOB SHIFT, then filter VEL AMT).\n- GLIDE ON lit: glide in\n- GLIDE TIME 1.2 · 72 ms: a quick slide\n- GLIDE LEGATO lit: only between joined notes\n- FILTER VEL AMT 6: accents squelch harder\n- Listen for: the line sliding and the accented notes jumping out.",
           "set": {
             "glide.on": true,
             "glide.time": 1.2,
@@ -928,7 +928,7 @@
         {
           "title": "Drive it",
           "module": "filter",
-          "why": "Overdrive the filter’s output with MULTIDRIVE.\n- MULTIDRIVE 4.0: grit after the filter\n- Listen for: a thicker, rougher squelch.",
+          "why": "Overdrive the filter’s output with MULTIDRIVE.\n- MULTIDRIVE 4: grit after the filter\n- Listen for: a thicker, rougher squelch.",
           "set": {
             "drive.amount": 4
           }
@@ -978,7 +978,7 @@
         {
           "title": "A struck tone",
           "module": "osc",
-          "why": "Triangle waves, an octave apart.\n- OSC 1 WAVE 0.0: a triangle\n- OSC 2 4.0: a bright overtone\n- OSC 2 WAVE 0.0: a triangle too\n- OSC 2 OCTAVE: 4′, an octave up\n- Listen for: a soft, woody tone.",
+          "why": "Triangle waves, an octave apart.\n- OSC 1 WAVE 0 · triangle: a triangle\n- OSC 2 level 4: a bright overtone\n- OSC 2 WAVE 0 · triangle: a triangle too\n- OSC 2 OCTAVE 4'\n- Listen for: a soft, woody tone.",
           "set": {
             "osc1.wave": 0,
             "mixer.osc2": 4,
@@ -989,7 +989,7 @@
         {
           "title": "Let it ring and die",
           "module": "env",
-          "why": "No sustain on the loudness, and the high notes shorter (KNOB SHIFT, then the amp KB TRACK).\n- A DECAY 400 ms: a ringing fall\n- A SUSTAIN 0.0: to nothing\n- A RELEASE 250 ms: the same after the key\n- A KB TRACK 6.0: high notes die sooner\n- Listen for: mallet strokes that fade on their own.",
+          "why": "No sustain on the loudness, and the high notes shorter (KNOB SHIFT, then the amp KB TRACK).\n- AMP DECAY 6.5 · 400 ms: a ringing fall\n- AMP SUSTAIN 0: to nothing\n- AMP RELEASE 6 · 250 ms: the same after the key\n- AMP KB TRACK 6: high notes die sooner\n- Listen for: mallet strokes that fade on their own.",
           "set": {
             "envA.decay": 6.5,
             "envA.sustain": 0,
@@ -1001,7 +1001,7 @@
         {
           "title": "Harder rings longer",
           "module": "mod",
-          "why": "Set MOD 2 to F.EG/PGM, then on the MOD 2 PGM page PGM SRC to VELOCITY, and DEST to EG TIME/PGM.\n- MOD 2 SOURCE: F.EG/PGM\n- PGM SRC: VELOCITY: the strength of each key\n- MOD 2 DEST: EG TIME/PGM, with PGM DST at EG TIME\n- MOD 2 AMT +3.0: harder notes stretch the envelopes\n- Listen for: the accented notes ringing on, the soft ones short and dry.",
+          "why": "Set MOD 2 to F.EG/PGM, then on the MOD 2 PGM page PGM SRC to VELOCITY, and DEST to EG TIME/PGM.\n- MOD 2 SOURCE F.EG/PGM: F.EG/PGM\n- MOD 2 PGM SRC VELOCITY: VELOCITY: the strength of each key\n- MOD 2 DEST EG TIME / PGM: EG TIME/PGM, with PGM DST at EG TIME\n- MOD 2 AMT +3: harder notes stretch the envelopes\n- Listen for: the accented notes ringing on, the soft ones short and dry.",
           "set": {
             "mod2.source": "feg_pgm",
             "ui.page": "m2p",
@@ -1056,7 +1056,7 @@
         {
           "title": "A drone",
           "module": "osc",
-          "why": "Switch DUO MODE on, press KB CTRL until neither lamp lights, and tune Oscillator 2 down to A.\n- DUO MODE on: the oscillators split\n- KB CTRL: OFF: Oscillator 2 off the keys\n- OSC 2 4.0: the drone a little under the melody\n- OSC 2 OCTAVE: 16′\n- FREQUENCY −2.98 st: with KB CTRL OFF the knob reaches three octaves, so a small turn is three semitones down, to A\n- Listen for: a steady low A under every note.",
+          "why": "Switch DUO MODE on, press KB CTRL until neither lamp lights, and tune Oscillator 2 down to A.\n- DUO MODE lit: the oscillators split\n- KB CTRL OFF: OFF: Oscillator 2 off the keys\n- OSC 2 level 4: the drone a little under the melody\n- OSC 2 OCTAVE 16'\n- OSC 2 FREQUENCY −0.58 · −2.98 st: with KB CTRL OFF the knob reaches three octaves, so a small turn is three semitones down, to A\n- Listen for: a steady low A under every note.",
           "set": {
             "osc.duo": true,
             "osc2.kbCtrl": "off",
@@ -1068,7 +1068,7 @@
         {
           "title": "A reedy chanter",
           "module": "osc",
-          "why": "Move Oscillator 1 most of the way to the square, and take the top off.\n- OSC 1 WAVE 6.0: nearly a square: hollow and reedy\n- CUTOFF 1.8 kHz: the harshest top taken off\n- RESONANCE 2.0: a nasal edge\n- Listen for: a piping melody over the drone.",
+          "why": "Move Oscillator 1 most of the way to the square, and take the top off.\n- OSC 1 WAVE 6 · square: nearly a square: hollow and reedy\n- CUTOFF 6.5 · 1.8 kHz: the harshest top taken off\n- RESONANCE 2: a nasal edge\n- Listen for: a piping melody over the drone.",
           "set": {
             "osc1.wave": 6,
             "vcf.cutoff": 6.5,
@@ -1114,7 +1114,7 @@
         {
           "title": "A deep, driven bass",
           "module": "osc",
-          "why": "Oscillator 1 an octave down, the sub under it, and MultiDrive.\n- OSC 1 OCTAVE: 16′, an octave down\n- SUB 1 6.0: deeper still\n- MULTIDRIVE 5.0: grit\n- Listen for: a heavy, rough bass.",
+          "why": "Oscillator 1 an octave down, the sub under it, and MultiDrive.\n- OSC 1 OCTAVE 16': an octave down\n- SUB 1 level 6: deeper still\n- MULTIDRIVE 5: grit\n- Listen for: a heavy, rough bass.",
           "set": {
             "osc1.octave": "16'",
             "mixer.sub": 6,
@@ -1124,7 +1124,7 @@
         {
           "title": "The wobble",
           "module": "mod",
-          "why": "Close the filter and let LFO 2 sweep it through MOD 2.\n- CUTOFF 112 Hz: shut at rest\n- RESONANCE 4.0: a vowel in the sweep\n- LFO 2 RATE 1.58 Hz: a slow wobble\n- MOD 2 FILTER AMT +4.0: a wide sweep\n- Listen for: a “wub, wub” on every note.",
+          "why": "Close the filter and let LFO 2 sweep it through MOD 2.\n- CUTOFF 2.5 · 112 Hz: shut at rest\n- RESONANCE 4: a vowel in the sweep\n- LFO 2 RATE 4 · 1.58 Hz: a slow wobble\n- MOD 2 FILTER AMT +4: a wide sweep\n- Listen for: a “wub, wub” on every note.",
           "set": {
             "vcf.cutoff": 2.5,
             "vcf.resonance": 4,
@@ -1135,7 +1135,7 @@
         {
           "title": "Speed it up from the wheel",
           "module": "mod",
-          "why": "Set MOD 1’s SOURCE to F.EG/PGM, PGM SRC to CONST ON (the MOD 1 PGM page), and DEST to LFO 2 RATE.\n- MOD 1 SOURCE: F.EG/PGM\n- PGM SRC: CONST ON: a steady amount\n- MOD 1 DEST: LFO 2 RATE\n- MOD 1 AMT +4.0: up to three octaves faster\n- Listen for: the same slow wobble, until the mod wheel goes up and it races.",
+          "why": "Set MOD 1’s SOURCE to F.EG/PGM, PGM SRC to CONST ON (the MOD 1 PGM page), and DEST to LFO 2 RATE.\n- MOD 1 SOURCE F.EG/PGM: F.EG/PGM\n- MOD 1 PGM SRC CONST ON: CONST ON: a steady amount\n- MOD 1 DEST LFO RATE: LFO 2 RATE\n- MOD 1 AMT +4: up to three octaves faster\n- Listen for: the same slow wobble, until the mod wheel goes up and it races.",
           "set": {
             "mod1.source": "feg_pgm",
             "ui.page": "m1p",
@@ -1180,7 +1180,7 @@
         {
           "title": "Hold the amplifier open",
           "module": "env",
-          "why": "Press the amp envelope’s LATCH ON.\n- A LATCH ON on: the amp held open\n- Listen for: the sound continuing after the key is let go, and with none held.",
+          "why": "Press the amp envelope’s LATCH ON.\n- AMP LATCH ON lit: the amp held open\n- Listen for: the sound continuing after the key is let go, and with none held.",
           "set": {
             "envA.latch": true
           }
@@ -1188,7 +1188,7 @@
         {
           "title": "Thicken it",
           "module": "mixer",
-          "why": "Bring in Oscillator 2, beating very slowly, and the feedback channel.\n- OSC 2 5.0: Oscillator 2 in\n- BEAT FREQ +0.30 Hz: a very slow beat\n- FDBK/EXT IN 7.0: a thick, rough core\n- CUTOFF 224 Hz: dark\n- RESONANCE 5.0: a singing peak\n- Listen for: a dense, buzzing drone.",
+          "why": "Bring in Oscillator 2, beating very slowly, and the feedback channel.\n- OSC 2 level 5: Oscillator 2 in\n- OSC 2 BEAT FREQ 0.3 · +0.30 Hz: a very slow beat\n- FDBK/ EXT IN level 7: a thick, rough core\n- CUTOFF 3.5 · 224 Hz: dark\n- RESONANCE 5: a singing peak\n- Listen for: a dense, buzzing drone.",
           "set": {
             "mixer.osc2": 5,
             "osc2.beat": 0.3,
@@ -1200,7 +1200,7 @@
         {
           "title": "Breathe",
           "module": "mod",
-          "why": "Take MOD 1 off the mod wheel (the MOD 1 DEPTH page) and drift the filter slowly.\n- MOD WHEEL 0 %: MOD 1 always on\n- MOD 1 FILTER AMT +1.0: a gentle drift\n- LFO 1 RATE 0.20 Hz: very slow\n- Listen for: the drone slowly opening and closing.",
+          "why": "Take MOD 1 off the mod wheel (the MOD 1 DEPTH page) and drift the filter slowly.\n- MOD 1 MOD WHEEL 0 · 0 %: MOD 1 always on\n- MOD 1 FILTER AMT +1: a gentle drift\n- LFO 1 RATE 1 · 0.20 Hz: very slow\n- Listen for: the drone slowly opening and closing.",
           "set": {
             "ui.page": "m1d",
             "mod1.wheelDepth": 0,
@@ -1249,7 +1249,7 @@
         {
           "title": "Let the filter ring",
           "module": "filter",
-          "why": "Switch Oscillator 1 out, and turn the resonance up until the filter sings.\n- OSC 1 on off: nothing into the filter\n- RESONANCE 8.0: past 7: the filter rings\n- KB TRACK 5.0: 1:1, so it follows the keys\n- CUTOFF 632 Hz: where it sings\n- Listen for: a pure, whistling tone that plays the keys.",
+          "why": "Switch Oscillator 1 out, and turn the resonance up until the filter sings.\n- OSC 1 on off: nothing into the filter\n- RESONANCE 8: past 7: the filter rings\n- FILTER KB TRACK 5: 1:1, so it follows the keys\n- CUTOFF 5 · 632 Hz: where it sings\n- Listen for: a pure, whistling tone that plays the keys.",
           "set": {
             "mixer.osc1On": false,
             "vcf.resonance": 8,
@@ -1260,7 +1260,7 @@
         {
           "title": "Slide and waver",
           "module": "glide",
-          "why": "Switch glide on, and give MOD 2 a little of the cutoff at a vibrato rate.\n- GLIDE ON on: glide in\n- TIME 800 ms: a slow slide\n- LFO 2 RATE 6.31 Hz: a vibrato rate\n- MOD 2 FILTER AMT +0.1: a slight waver\n- Listen for: an eerie, wavering glide from note to note.",
+          "why": "Switch glide on, and give MOD 2 a little of the cutoff at a vibrato rate.\n- GLIDE ON lit: glide in\n- GLIDE TIME 4 · 800 ms: a slow slide\n- LFO 2 RATE 6 · 6.31 Hz: a vibrato rate\n- MOD 2 FILTER AMT +0.1: a slight waver\n- Listen for: an eerie, wavering glide from note to note.",
           "set": {
             "glide.on": true,
             "glide.time": 4,

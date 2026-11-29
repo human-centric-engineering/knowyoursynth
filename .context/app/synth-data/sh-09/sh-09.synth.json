@@ -1,0 +1,1722 @@
+{
+  "schema_version": "0.13.0",
+  "device": {
+    "id": "roland-sh-09",
+    "manufacturer": "Roland Corporation",
+    "model": "SH-09",
+    "category": "Analogue monophonic lead synthesiser, 32 keys",
+    "based_on": "Single-VCO Roland mono design with sub-oscillator, 24 dB/oct low pass, ADSR and LFO with delay; sold alongside the RS-09 Organ/Strings and SA-09 Saturn.",
+    "sources": [
+      {
+        "id": "manual",
+        "title": "Roland SH-09 Owner's Manual (English)",
+        "kind": "user_manual",
+        "file": "Roland_SH-09_Owners_Manual.pdf",
+        "note": "48 pages, scanned with OCR text. Includes control descriptions, operation tutorial, about 40 patch charts, interfacing with RS-09, SA-09, CSQ-100/600, DR-55, CR-78 and MP-600, and specifications. No date printed in the text."
+      },
+      {
+        "id": "sos_1995",
+        "title": "Sound On Sound: Roland SH-09 (Retro, March 1995)",
+        "kind": "review",
+        "url": "https://www.soundonsound.com/node/4925794",
+        "note": "1980; filter 'relatively tame'; slider bend intervals hit-and-miss; sticky sliders."
+      },
+      {
+        "id": "bonedo",
+        "title": "Bonedo: Vintage Synth Roland SH-09",
+        "kind": "review",
+        "url": "https://www.bonedo.de/artikel/vintage-synth-roland-sh-09",
+        "note": "1980; fixed keyboard tracking, self-oscillating filter follows keys in semitones; no filter CV input; phones-to-Ext-In feedback trick."
+      },
+      {
+        "id": "amsynths",
+        "title": "AMSynths: Synth 09 (SH-09 recreation)",
+        "kind": "other",
+        "url": "https://amsynths.co.uk/home/synthesizers/synth-09/",
+        "note": "Released autumn 1978, over 8,000 sold in three years; BA662 4-pole OTA filter with polystyrene caps; JFET op-amp VCO from the SH-2 with uA726 heated pair and 50% square trimmer; BA662 VCA; transistor envelope from the SH-2; trigger derived from keyboard pitch; 1981 brochures claim 25 s decay/release."
+      },
+      {
+        "id": "lanterman",
+        "title": "Roland circuit info (synth-diy / analogue-list notes)",
+        "kind": "other",
+        "url": "https://lanterman.ece.gatech.edu/sdiy/wisdom/roland_circuit_info/",
+        "note": "SH-09: VCF 4 x BA662 (like System-100M), VCA BA662, discrete envelope, discrete VCO (uA726, 4558, TL082); same VCF/VCA/ENV as SH-2."
+      },
+      {
+        "id": "cykong",
+        "title": "Cykong: Roland SH-09 mods",
+        "kind": "other",
+        "url": "https://www.cykong.com/Synths/Roland%20SH-09/RolandSH09-Mods2.htm",
+        "note": "Keyboard CV/gate go to the OUT sockets and to the switching contacts of the IN sockets; older SH-series use +15 V V-trig gates; internal +/-15 V rails."
+      },
+      {
+        "id": "kenton",
+        "title": "Kenton: Roland SH-09 filter socket kit",
+        "kind": "other",
+        "url": "https://kentonuk.com/?p=605",
+        "note": "Adds a 3.5 mm VCF CV socket (not fitted as standard)."
+      },
+      {
+        "id": "musicradar_chronicle",
+        "title": "MusicRadar: Roland synthesizer chronicle",
+        "kind": "news",
+        "url": "https://www.musicradar.com/news/tech/roland-synthesizer-chronicle-89-synths-in-pictures-286448",
+        "note": "First synth sold in Japan under 100,000 yen; derived from the SH-1 with cost-cutting."
+      },
+      {
+        "id": "science_museum",
+        "title": "Science Museum Group: Roland SH-09 (object 2023-348)",
+        "kind": "other",
+        "url": "https://collection.sciencemuseumgroup.org.uk/objects/co8818564/roland-sh-09-monophonic-analog-synthesizer",
+        "note": "Dated 1980."
+      },
+      {
+        "id": "vse",
+        "title": "Vintage Synth Explorer: Roland SH-09",
+        "kind": "other",
+        "url": "https://vintagesynth.com/roland/sh-09",
+        "note": "1980; users include Orbital, Vince Clarke, OMD, 808 State."
+      },
+      {
+        "id": "sequencer_de",
+        "title": "Sequencer.de: Roland SH-09",
+        "kind": "other",
+        "url": "https://www.sequencer.de/syns/roland/SH09.html",
+        "note": "Gives 1978 and 36 keys."
+      }
+    ],
+    "history": [
+      {
+        "version": "SH-09",
+        "date": "autumn 1978 (AMSynths, sequencer.de) or 1980 (SOS, Bonedo, VSE, Science Museum)",
+        "note": "Over 8,000 units sold in three years (AMSynths).",
+        "confidence": "stated"
+      }
+    ],
+    "launch": {
+      "price_jpy_note": "under 100,000 yen, the first synth below that price in Japan",
+      "confidence": "stated"
+    }
+  },
+  "architecture": {
+    "synthesis": "subtractive",
+    "signal_path": "analogue",
+    "signal_path_note": "Fully analogue; no memory, no MIDI.",
+    "synthesis_note": "One VCO (noise, saw, square or pulse with manual, LFO or envelope PWM) plus a sub-oscillator (square -1 or -2 octaves, or pulse -2 octaves) and external audio into a 24 dB/oct low pass with envelope (positive, inverted) or envelope follower, LFO and bender modulation, then a VCA held open, gated or enveloped.",
+    "voices": 1,
+    "polyphony_mode": "monophonic",
+    "note_priority": "low",
+    "patch_memory": false,
+    "patch_memory_note": "No memory; the manual provides patch charts.",
+    "semi_modular": false,
+    "semi_modular_note": "Rear CV and gate inputs and outputs (1 V/oct), external audio input with envelope follower.",
+    "panel_counts": {
+      "sliders": 19,
+      "knobs": 2,
+      "rotary_switches": 2,
+      "switches": 6,
+      "buttons": 1,
+      "leds": 2,
+      "levers": 1,
+      "keys": 32,
+      "rear_jacks": 7
+    },
+    "panel_counts_note": "Sliders: LFO rate and delay; VCO mod and pulse width; mixer VCO, sub, ext; VCF cutoff, resonance, env, mod; A, D, S, R; portamento; bender VCO and VCF (19). Knobs: tune, volume. Rotary: VCO range, waveform. Switches: LFO mode, PWM mode, sub-osc, VCF env mode, VCA mode, env trigger mode. Power push switch; LEDs: LFO rate, power. Counts from the control descriptions; panel drawing is an image and was not checked.",
+    "summary": "Keyboard (or CV/gate in) > portamento > VCO (range, tune, LFO mod, bender) + sub-osc + ext audio > mixer > 24 dB low pass (cutoff, resonance, env/inverted env/env follower, LFO, keyboard CV, bender) > VCA (hold, ADSR or gate) > volume > output and phones."
+  },
+  "modules": [
+    {
+      "id": "kbd",
+      "type": "manual_controller",
+      "name": "Keyboard",
+      "panel_section": "keyboard",
+      "description": "32-key keyboard, low-note priority. Produces KCV (1 V/oct), gate and trigger; triggers follow low-note logic in legato playing.",
+      "inputs": [],
+      "outputs": ["kbd.cv", "kbd.gate", "kbd.trigger"]
+    },
+    {
+      "id": "extin",
+      "type": "external_input",
+      "name": "CV/Gate inputs",
+      "panel_section": "rear",
+      "description": "External 1 V/oct CV and gate (on at +7.5 V or more), e.g. from a CSQ sequencer or RS-09/SA-09.",
+      "inputs": ["extin.cv", "extin.gate"],
+      "outputs": ["extin.cv_out", "extin.gate_out"]
+    },
+    {
+      "id": "extaudio",
+      "type": "external_input",
+      "name": "External audio input",
+      "panel_section": "rear",
+      "description": "EXT AUDIO IN, feeding the mixer and the envelope follower.",
+      "inputs": ["extaudio.in"],
+      "outputs": ["extaudio.out"]
+    },
+    {
+      "id": "porta",
+      "type": "slew_limiter",
+      "name": "Portamento",
+      "panel_section": "controller",
+      "description": "Glide time 0 to about 5 s on the keyboard CV.",
+      "properties": {
+        "range_s": [0, 5]
+      },
+      "inputs": ["porta.in"],
+      "outputs": ["porta.out"]
+    },
+    {
+      "id": "bender",
+      "type": "manual_controller",
+      "name": "Bender",
+      "panel_section": "controller",
+      "description": "Centre-sprung lever; VCO and VCF sensitivity sliders set the bend at full travel, either way.",
+      "inputs": [],
+      "outputs": ["bender.out"]
+    },
+    {
+      "id": "lfo",
+      "type": "lfo",
+      "name": "Modulator",
+      "panel_section": "modulator",
+      "description": "LFO 0.2-25 Hz with sine (with optional delay), square and random S/H (samples noise) for VCO and VCF modulation; a separate undelayed sine feeds PWM; the LFO also retriggers the envelope in LFO mode.",
+      "properties": {
+        "waveforms": ["sine", "square", "sample & hold"],
+        "range_hz": [0.2, 25],
+        "delay_s": [0, 1.5]
+      },
+      "inputs": ["lfo.gate", "lfo.sh_in"],
+      "outputs": ["lfo.mod", "lfo.sine_pwm", "lfo.clock"]
+    },
+    {
+      "id": "noise",
+      "type": "noise",
+      "name": "Noise",
+      "panel_section": "vco",
+      "description": "Noise source for the VCO's noise position and the S/H.",
+      "inputs": [],
+      "outputs": ["noise.out"]
+    },
+    {
+      "id": "vco",
+      "type": "oscillator",
+      "name": "VCO",
+      "panel_section": "vco",
+      "description": "VCO, 32'-2' range, tune +/-65 cents; waves noise, sawtooth, square, pulse-width mod (manual, LFO or envelope). Keyboard CV fixed.",
+      "properties": {
+        "waveforms": ["noise", "sawtooth", "square", "pulse"],
+        "footages": ["32'", "16'", "8'", "4'", "2'"]
+      },
+      "inputs": ["vco.pitch", "vco.pw", "vco.noise_in"],
+      "outputs": ["vco.out"]
+    },
+    {
+      "id": "sub",
+      "type": "oscillator",
+      "name": "Sub-oscillator",
+      "panel_section": "sub_osc",
+      "description": "Part of the VCO: square 1 or 2 octaves down, or pulse 2 octaves down; follows all VCO pitch modulation.",
+      "properties": {
+        "waveforms": ["square", "pulse"],
+        "interval": "-1 or -2 octaves"
+      },
+      "inputs": ["sub.in"],
+      "outputs": ["sub.out"]
+    },
+    {
+      "id": "mixer",
+      "type": "mixer",
+      "name": "Audio Mixer",
+      "panel_section": "mixer",
+      "description": "Mixes VCO, sub-oscillator and external input.",
+      "inputs": ["mixer.vco", "mixer.sub", "mixer.ext"],
+      "outputs": ["mixer.out"]
+    },
+    {
+      "id": "envfol",
+      "type": "envelope",
+      "name": "Envelope follower",
+      "panel_section": "vcf",
+      "description": "Converts the level of the EXT AUDIO IN signal to a positive control voltage for the VCF.",
+      "properties": {
+        "stages": "follower"
+      },
+      "inputs": ["envfol.in"],
+      "outputs": ["envfol.out"]
+    },
+    {
+      "id": "vcf",
+      "type": "filter",
+      "name": "VCF",
+      "panel_section": "vcf",
+      "description": "24 dB/oct low pass, 10 Hz-20 kHz, resonance to self-oscillation (sine). Keyboard CV fixed; envelope (positive or inverted) or envelope follower; LFO and bender.",
+      "properties": {
+        "mode": "lowpass",
+        "slope_db_oct": 24,
+        "range_hz": [10, 20000],
+        "self_oscillation": true
+      },
+      "inputs": ["vcf.in", "vcf.cutoff_cv"],
+      "outputs": ["vcf.out"]
+    },
+    {
+      "id": "env",
+      "type": "envelope",
+      "name": "Envelope Generator",
+      "panel_section": "env",
+      "description": "ADSR (A 1 ms-2.5 s, D 2 ms-10 s, S 0-100%, R 2 ms-10 s), triggered by gate+trigger, gate only, or LFO cycles while a key is held.",
+      "properties": {
+        "stages": "ADSR"
+      },
+      "inputs": ["env.gate", "env.trigger"],
+      "outputs": ["env.out"]
+    },
+    {
+      "id": "vca",
+      "type": "vca",
+      "name": "VCA",
+      "panel_section": "vca",
+      "description": "Held open, enveloped or gated. No gain above unity.",
+      "inputs": ["vca.in", "vca.cv"],
+      "outputs": ["vca.out"]
+    },
+    {
+      "id": "out",
+      "type": "output",
+      "name": "Output",
+      "panel_section": "rear",
+      "description": "Volume knob to the 1/4 in output and stereo phones jack.",
+      "inputs": ["out.in"],
+      "outputs": []
+    }
+  ],
+  "parameters": [
+    {
+      "id": "lfo.mode",
+      "module": "lfo",
+      "label": "Mode (Modulator)",
+      "kind": "enum",
+      "manual_ref": 6,
+      "values": [
+        {
+          "value": "sine",
+          "label": "sine"
+        },
+        {
+          "value": "square",
+          "label": "square"
+        },
+        {
+          "value": "sh",
+          "label": "Random (S/H)"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "Waveform for VCO and VCF modulation."
+    },
+    {
+      "id": "lfo.rate",
+      "module": "lfo",
+      "label": "Rate",
+      "kind": "continuous",
+      "manual_ref": 6,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 slider scale"
+      },
+      "physical": {
+        "min": 0.2,
+        "max": 25,
+        "unit": "Hz"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slider"
+        }
+      ],
+      "function": "LFO speed for all modulator outputs; LED flashes at the rate."
+    },
+    {
+      "id": "lfo.delay",
+      "module": "lfo",
+      "label": "Delay Time",
+      "kind": "continuous",
+      "manual_ref": 6,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 slider scale"
+      },
+      "physical": {
+        "min": 0,
+        "max": 1.5,
+        "unit": "s"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slider"
+        }
+      ],
+      "function": "Delays the sine to VCO and VCF after a key is pressed (follows trigger logic); no effect on square or S/H."
+    },
+    {
+      "id": "vco.tune",
+      "module": "vco",
+      "label": "Tune",
+      "kind": "continuous",
+      "manual_ref": 6,
+      "panel_scale": {
+        "min": -65,
+        "max": 65,
+        "note": "cents (scale not read)"
+      },
+      "physical": {
+        "min": -65,
+        "max": 65,
+        "unit": "cents"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Overall pitch, +/-65 cents."
+    },
+    {
+      "id": "vco.range",
+      "module": "vco",
+      "label": "Range",
+      "kind": "enum",
+      "manual_ref": 6,
+      "values": [
+        {
+          "value": "32",
+          "label": "32'"
+        },
+        {
+          "value": "16",
+          "label": "16'"
+        },
+        {
+          "value": "8",
+          "label": "8'"
+        },
+        {
+          "value": "4",
+          "label": "4'"
+        },
+        {
+          "value": "2",
+          "label": "2'"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "rotary_switch"
+        }
+      ],
+      "function": "Octave range."
+    },
+    {
+      "id": "vco.mod",
+      "module": "vco",
+      "label": "MOD (VCO)",
+      "kind": "continuous",
+      "manual_ref": 6,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 slider scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slider"
+        }
+      ],
+      "function": "LFO depth to VCO pitch."
+    },
+    {
+      "id": "vco.wave",
+      "module": "vco",
+      "label": "Waveform",
+      "kind": "enum",
+      "manual_ref": 7,
+      "values": [
+        {
+          "value": "noise",
+          "label": "noise"
+        },
+        {
+          "value": "saw",
+          "label": "sawtooth"
+        },
+        {
+          "value": "square",
+          "label": "square"
+        },
+        {
+          "value": "pwm",
+          "label": "Pulse Width Mod.",
+          "meaning": "pulse wave, width by the PWM section"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "rotary_switch"
+        }
+      ],
+      "function": "VCO output wave."
+    },
+    {
+      "id": "vco.pwm_mode",
+      "module": "vco",
+      "label": "PWM Mode",
+      "kind": "enum",
+      "manual_ref": 7,
+      "values": [
+        {
+          "value": "manual",
+          "label": "Manual"
+        },
+        {
+          "value": "lfo",
+          "label": "LFO",
+          "meaning": "undelayed sine"
+        },
+        {
+          "value": "env",
+          "label": "ENV"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "Source for pulse width in the Pulse Width Mod. position.",
+      "note": "Specification lists the order Env / Manual / LFO."
+    },
+    {
+      "id": "vco.pw",
+      "module": "vco",
+      "label": "Pulse Width",
+      "kind": "continuous",
+      "manual_ref": 7,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 slider scale"
+      },
+      "physical": {
+        "min": 50,
+        "max": 0,
+        "unit": "% duty",
+        "note": "spec 'Min-50%'; narrow limit not stated"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slider"
+        }
+      ],
+      "function": "Manual: square (0) to narrow pulse (10). LFO/ENV: modulation depth away from square."
+    },
+    {
+      "id": "sub.mode",
+      "module": "sub",
+      "label": "Sub Osc",
+      "kind": "enum",
+      "manual_ref": 7,
+      "values": [
+        {
+          "value": "sq1",
+          "label": "square -1 oct"
+        },
+        {
+          "value": "sq2",
+          "label": "square -2 oct"
+        },
+        {
+          "value": "pulse2",
+          "label": "pulse -2 oct"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "Sub-oscillator tone."
+    },
+    {
+      "id": "mixer.vco",
+      "module": "mixer",
+      "label": "VCO (mixer)",
+      "kind": "continuous",
+      "manual_ref": 7,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 slider scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slider"
+        }
+      ],
+      "function": "VCO level."
+    },
+    {
+      "id": "mixer.sub",
+      "module": "mixer",
+      "label": "SUB OSC (mixer)",
+      "kind": "continuous",
+      "manual_ref": 7,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 slider scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slider"
+        }
+      ],
+      "function": "Sub-oscillator level."
+    },
+    {
+      "id": "mixer.ext",
+      "module": "mixer",
+      "label": "EXT (mixer)",
+      "kind": "continuous",
+      "manual_ref": 7,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 slider scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slider"
+        }
+      ],
+      "function": "External audio level."
+    },
+    {
+      "id": "vcf.cutoff",
+      "module": "vcf",
+      "label": "Cutoff Frequency",
+      "kind": "continuous",
+      "manual_ref": 7,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 slider scale"
+      },
+      "physical": {
+        "min": 10,
+        "max": 20000,
+        "unit": "Hz"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slider"
+        }
+      ],
+      "function": "Cutoff; fully up passes the sound unchanged, fully down filters to silence. Starting point for all VCF modulation."
+    },
+    {
+      "id": "vcf.res",
+      "module": "vcf",
+      "label": "Resonance",
+      "kind": "continuous",
+      "manual_ref": 7,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 slider scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slider"
+        }
+      ],
+      "function": "Emphasis at the cutoff; self-oscillates near the top as a sine oscillator."
+    },
+    {
+      "id": "vcf.env_mode",
+      "module": "vcf",
+      "label": "Envelope Mode (VCF)",
+      "kind": "enum",
+      "manual_ref": 7,
+      "values": [
+        {
+          "value": "env_pos",
+          "label": "ENV positive"
+        },
+        {
+          "value": "env_inv",
+          "label": "ENV inverted"
+        },
+        {
+          "value": "env_fol",
+          "label": "ENV FOL'R",
+          "meaning": "envelope follower on EXT AUDIO IN"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "Modulation source for the ENV slider."
+    },
+    {
+      "id": "vcf.env",
+      "module": "vcf",
+      "label": "ENV (VCF)",
+      "kind": "continuous",
+      "manual_ref": 8,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 slider scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slider"
+        }
+      ],
+      "function": "Depth of the selected envelope (or follower) to cutoff."
+    },
+    {
+      "id": "vcf.mod",
+      "module": "vcf",
+      "label": "MOD (VCF)",
+      "kind": "continuous",
+      "manual_ref": 8,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 slider scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slider"
+        }
+      ],
+      "function": "LFO depth to cutoff."
+    },
+    {
+      "id": "vca.mode",
+      "module": "vca",
+      "label": "VCA Mode",
+      "kind": "enum",
+      "manual_ref": 8,
+      "values": [
+        {
+          "value": "hold",
+          "label": "HOLD",
+          "meaning": "open"
+        },
+        {
+          "value": "env",
+          "label": "ENV"
+        },
+        {
+          "value": "gate",
+          "label": "GATE",
+          "meaning": "keyboard gate on/off"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "VCA control."
+    },
+    {
+      "id": "env.mode",
+      "module": "env",
+      "label": "Envelope Mode (trigger)",
+      "kind": "enum",
+      "manual_ref": 8,
+      "values": [
+        {
+          "value": "gate_trig",
+          "label": "Gate and Trigger",
+          "meaning": "retriggers on each new low-priority note"
+        },
+        {
+          "value": "gate",
+          "label": "Gate",
+          "meaning": "only a new gate"
+        },
+        {
+          "value": "lfo",
+          "label": "LFO",
+          "meaning": "each LFO cycle while a key is held"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "What starts the envelope."
+    },
+    {
+      "id": "env.attack",
+      "module": "env",
+      "label": "A",
+      "kind": "continuous",
+      "manual_ref": 8,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 slider scale"
+      },
+      "physical": {
+        "min": 0.001,
+        "max": 2.5,
+        "unit": "s"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slider"
+        }
+      ],
+      "function": "Rise time to maximum."
+    },
+    {
+      "id": "env.decay",
+      "module": "env",
+      "label": "D",
+      "kind": "continuous",
+      "manual_ref": 8,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 slider scale"
+      },
+      "physical": {
+        "min": 0.002,
+        "max": 10,
+        "unit": "s"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slider"
+        }
+      ],
+      "function": "Fall time to sustain."
+    },
+    {
+      "id": "env.sustain",
+      "module": "env",
+      "label": "S",
+      "kind": "continuous",
+      "manual_ref": 8,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 slider scale"
+      },
+      "physical": {
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slider"
+        }
+      ],
+      "function": "Held level."
+    },
+    {
+      "id": "env.release",
+      "module": "env",
+      "label": "R",
+      "kind": "continuous",
+      "manual_ref": 8,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 slider scale"
+      },
+      "physical": {
+        "min": 0.002,
+        "max": 10,
+        "unit": "s"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slider"
+        }
+      ],
+      "function": "Fall time after key release."
+    },
+    {
+      "id": "porta.time",
+      "module": "porta",
+      "label": "Portamento",
+      "kind": "continuous",
+      "manual_ref": 9,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 slider scale"
+      },
+      "physical": {
+        "min": 0,
+        "max": 5,
+        "unit": "s"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slider"
+        }
+      ],
+      "function": "Glide time between notes."
+    },
+    {
+      "id": "bender.lever",
+      "module": "bender",
+      "label": "Bender",
+      "kind": "continuous",
+      "manual_ref": 9,
+      "panel_scale": {
+        "min": -1,
+        "max": 1,
+        "note": "- / centre / +"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "lever"
+        }
+      ],
+      "function": "Centre-sprung pitch/tone bend lever."
+    },
+    {
+      "id": "bender.vco",
+      "module": "bender",
+      "label": "VCO (bender sensitivity)",
+      "kind": "continuous",
+      "manual_ref": 9,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 slider scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slider"
+        }
+      ],
+      "function": "Pitch bend at full lever travel."
+    },
+    {
+      "id": "bender.vcf",
+      "module": "bender",
+      "label": "VCF (bender sensitivity)",
+      "kind": "continuous",
+      "manual_ref": 9,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 slider scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slider"
+        }
+      ],
+      "function": "Cutoff bend at full lever travel."
+    },
+    {
+      "id": "out.volume",
+      "module": "out",
+      "label": "Volume",
+      "kind": "continuous",
+      "manual_ref": 9,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 slider scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Level at the output and phones jacks."
+    },
+    {
+      "id": "sys.power",
+      "module": "out",
+      "label": "Power",
+      "kind": "boolean",
+      "manual_ref": 9,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Push on/push off power switch with LED."
+    }
+  ],
+  "ports": [
+    {
+      "id": "jack.ext_audio",
+      "label": "EXT AUDIO IN",
+      "location": "rear",
+      "direction": "in",
+      "signal": "audio",
+      "connector": "1/4 in",
+      "node": "extaudio.in",
+      "function": "External signal into the mixer and envelope follower."
+    },
+    {
+      "id": "jack.cv_in",
+      "label": "CV INPUT",
+      "location": "rear",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "1/4 in",
+      "node": "extin.cv",
+      "function": "External control voltage, 1 V/oct (e.g. CSQ-100/600).",
+      "note": "Switched socket: the keyboard CV is normalled to it, so a plug replaces the keyboard CV (Cykong)."
+    },
+    {
+      "id": "jack.gate_in",
+      "label": "GATE INPUT",
+      "location": "rear",
+      "direction": "in",
+      "signal": "gate",
+      "connector": "1/4 in",
+      "node": "extin.gate",
+      "function": "External gate (V-trig), on at +7.5 V or more (e.g. RS-09, SA-09). Switched socket: a plug replaces the keyboard gate."
+    },
+    {
+      "id": "jack.cv_out",
+      "label": "CV OUTPUT",
+      "location": "rear",
+      "direction": "out",
+      "signal": "cv",
+      "connector": "1/4 in",
+      "node": "kbd.cv",
+      "function": "Keyboard CV out, 1 V/oct."
+    },
+    {
+      "id": "jack.gate_out",
+      "label": "GATE OUTPUT",
+      "location": "rear",
+      "direction": "out",
+      "signal": "gate",
+      "connector": "1/4 in",
+      "node": "kbd.gate",
+      "function": "Keyboard gate out (V-trig): off 0 V, on +14 V (about +15 V per service notes)."
+    },
+    {
+      "id": "jack.phones",
+      "label": "PHONES",
+      "location": "rear",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "1/4 in TRS",
+      "node": "out.in",
+      "function": "Stereo headphones (8 ohm per the spec)."
+    },
+    {
+      "id": "jack.output",
+      "label": "OUTPUT",
+      "location": "rear",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "1/4 in",
+      "node": "out.in",
+      "function": "Main mono output."
+    },
+    {
+      "id": "power",
+      "label": "AC power",
+      "location": "rear",
+      "direction": "in",
+      "signal": "power",
+      "connector": "fixed mains cable (assumed)",
+      "node": null,
+      "function": "Mains power, 8 W."
+    }
+  ],
+  "connections": [
+    {
+      "id": "c01",
+      "from": "kbd.cv",
+      "to": "porta.in",
+      "signal": "cv",
+      "kind": "normalled",
+      "broken_by": "jack.cv_in",
+      "amount": "porta.time",
+      "note": "keyboard CV, normalled through the CV INPUT socket"
+    },
+    {
+      "id": "c02",
+      "from": "extin.cv_out",
+      "to": "porta.in",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "porta.time",
+      "note": "external CV in replaces the keyboard CV"
+    },
+    {
+      "id": "c03",
+      "from": "porta.out",
+      "to": "vco.pitch",
+      "signal": "cv",
+      "kind": "fixed",
+      "note": "keyboard CV permanently wired"
+    },
+    {
+      "id": "c04",
+      "from": "porta.out",
+      "to": "vcf.cutoff_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "note": "keyboard CV permanently wired to the VCF; fixed amount, about full (1:1) since the self-oscillating filter plays in semitones",
+      "confidence": "inferred"
+    },
+    {
+      "id": "c05",
+      "from": "lfo.mod",
+      "to": "vco.pitch",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "vco.mod"
+    },
+    {
+      "id": "c06",
+      "from": "bender.out",
+      "to": "vco.pitch",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "bender.vco"
+    },
+    {
+      "id": "c07",
+      "from": "bender.out",
+      "to": "vcf.cutoff_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "bender.vcf"
+    },
+    {
+      "id": "c08",
+      "from": "vco.out",
+      "to": "sub.in",
+      "signal": "audio",
+      "kind": "fixed",
+      "note": "sub-oscillator is part of the VCO"
+    },
+    {
+      "id": "c09",
+      "from": "noise.out",
+      "to": "vco.noise_in",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vco.wave",
+        "equals": "noise"
+      },
+      "note": "noise position of the waveform switch"
+    },
+    {
+      "id": "c10",
+      "from": "noise.out",
+      "to": "lfo.sh_in",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "lfo.mode",
+        "equals": "sh"
+      },
+      "note": "S/H samples noise at the LFO rate"
+    },
+    {
+      "id": "c11",
+      "from": "lfo.sine_pwm",
+      "to": "vco.pw",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "all": [
+          {
+            "param": "vco.wave",
+            "equals": "pwm"
+          },
+          {
+            "param": "vco.pwm_mode",
+            "equals": "lfo"
+          }
+        ]
+      },
+      "amount": "vco.pw"
+    },
+    {
+      "id": "c12",
+      "from": "env.out",
+      "to": "vco.pw",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "all": [
+          {
+            "param": "vco.wave",
+            "equals": "pwm"
+          },
+          {
+            "param": "vco.pwm_mode",
+            "equals": "env"
+          }
+        ]
+      },
+      "amount": "vco.pw"
+    },
+    {
+      "id": "c13",
+      "from": "vco.out",
+      "to": "mixer.vco",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "mixer.vco"
+    },
+    {
+      "id": "c14",
+      "from": "sub.out",
+      "to": "mixer.sub",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "mixer.sub"
+    },
+    {
+      "id": "c15",
+      "from": "extaudio.out",
+      "to": "mixer.ext",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "mixer.ext"
+    },
+    {
+      "id": "c16",
+      "from": "extaudio.out",
+      "to": "envfol.in",
+      "signal": "audio",
+      "kind": "fixed"
+    },
+    {
+      "id": "c17",
+      "from": "mixer.out",
+      "to": "vcf.in",
+      "signal": "audio",
+      "kind": "fixed"
+    },
+    {
+      "id": "c18",
+      "from": "env.out",
+      "to": "vcf.cutoff_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "any": [
+          {
+            "param": "vcf.env_mode",
+            "equals": "env_pos"
+          },
+          {
+            "param": "vcf.env_mode",
+            "equals": "env_inv"
+          }
+        ]
+      },
+      "amount": "vcf.env",
+      "note": "inverted when env_inv"
+    },
+    {
+      "id": "c19",
+      "from": "envfol.out",
+      "to": "vcf.cutoff_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vcf.env_mode",
+        "equals": "env_fol"
+      },
+      "amount": "vcf.env"
+    },
+    {
+      "id": "c20",
+      "from": "lfo.mod",
+      "to": "vcf.cutoff_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "vcf.mod"
+    },
+    {
+      "id": "c21",
+      "from": "vcf.out",
+      "to": "vca.in",
+      "signal": "audio",
+      "kind": "fixed"
+    },
+    {
+      "id": "c22",
+      "from": "env.out",
+      "to": "vca.cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vca.mode",
+        "equals": "env"
+      }
+    },
+    {
+      "id": "c23",
+      "from": "kbd.gate",
+      "to": "vca.cv",
+      "signal": "gate",
+      "kind": "normalled",
+      "broken_by": "jack.gate_in",
+      "enabled_when": {
+        "param": "vca.mode",
+        "equals": "gate"
+      }
+    },
+    {
+      "id": "c24",
+      "from": "kbd.gate",
+      "to": "env.gate",
+      "signal": "gate",
+      "kind": "normalled",
+      "broken_by": "jack.gate_in",
+      "enabled_when": {
+        "any": [
+          {
+            "param": "env.mode",
+            "equals": "gate_trig"
+          },
+          {
+            "param": "env.mode",
+            "equals": "gate"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c25",
+      "from": "kbd.trigger",
+      "to": "env.trigger",
+      "signal": "trigger",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "env.mode",
+        "equals": "gate_trig"
+      }
+    },
+    {
+      "id": "c26",
+      "from": "lfo.clock",
+      "to": "env.trigger",
+      "signal": "trigger",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "env.mode",
+        "equals": "lfo"
+      },
+      "note": "new envelope each LFO cycle while the keyboard gate is on"
+    },
+    {
+      "id": "c27",
+      "from": "kbd.gate",
+      "to": "lfo.gate",
+      "signal": "gate",
+      "kind": "normalled",
+      "broken_by": "jack.gate_in",
+      "note": "starts the sine delay"
+    },
+    {
+      "id": "c28",
+      "from": "vca.out",
+      "to": "out.in",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "out.volume"
+    },
+    {
+      "id": "c29",
+      "from": "extin.gate_out",
+      "to": "env.gate",
+      "signal": "gate",
+      "kind": "switched",
+      "enabled_when": {
+        "any": [
+          {
+            "param": "env.mode",
+            "equals": "gate_trig"
+          },
+          {
+            "param": "env.mode",
+            "equals": "gate"
+          }
+        ]
+      },
+      "note": "external gate replaces the keyboard gate"
+    },
+    {
+      "id": "c30",
+      "from": "extin.gate_out",
+      "to": "vca.cv",
+      "signal": "gate",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vca.mode",
+        "equals": "gate"
+      },
+      "note": "external gate replaces the keyboard gate"
+    },
+    {
+      "id": "c31",
+      "from": "extin.gate_out",
+      "to": "lfo.gate",
+      "signal": "gate",
+      "kind": "fixed",
+      "note": "external gate replaces the keyboard gate"
+    }
+  ],
+  "indicators": [
+    {
+      "id": "lfo_led",
+      "module": "lfo",
+      "label": "Rate LED",
+      "kind": "led",
+      "function": "Flashes at the LFO rate."
+    },
+    {
+      "id": "power_led",
+      "module": "out",
+      "label": "Power LED",
+      "kind": "led",
+      "function": "Power on."
+    }
+  ],
+  "behaviours": [
+    {
+      "id": "b01",
+      "name": "Low-note priority",
+      "applies_to": ["kbd"],
+      "rule": "With several keys held the lowest sounds. In legato playing a new lower key changes pitch and retriggers; a new higher key waits until lower keys are released."
+    },
+    {
+      "id": "b02",
+      "name": "Trigger modes",
+      "applies_to": ["env"],
+      "rule": "Gate and Trigger gives a new attack on each new note (within low-note logic); Gate gives one envelope per legato phrase; LFO retriggers each LFO cycle while a key is held."
+    },
+    {
+      "id": "b03",
+      "name": "Delayed vibrato",
+      "applies_to": ["lfo"],
+      "rule": "Delay affects only the sine to VCO/VCF and follows trigger logic; square, S/H and the PWM sine are never delayed."
+    },
+    {
+      "id": "b04",
+      "name": "Linked LFO",
+      "applies_to": ["lfo"],
+      "rule": "VCO, VCF, PWM and envelope retriggering all come from the same LFO, so they stay in time with each other."
+    },
+    {
+      "id": "b05",
+      "name": "PWM depth vs pitch",
+      "applies_to": ["vco"],
+      "rule": "LFO PWM has noticeably more effect on low notes than high ones."
+    },
+    {
+      "id": "b06",
+      "name": "Filter as oscillator",
+      "applies_to": ["vcf"],
+      "rule": "Resonance near the top makes the VCF a sine oscillator controlled by all VCF modulation."
+    },
+    {
+      "id": "b07",
+      "name": "Processing external audio",
+      "applies_to": ["mixer", "envfol", "vcf"],
+      "rule": "Without a gate, set VCA to HOLD and use the envelope follower, LFO or S/H on the filter; with a gate source (RS-09, SA-09) the envelope and delayed LFO work normally."
+    },
+    {
+      "id": "b08",
+      "name": "Click at zero",
+      "applies_to": ["env"],
+      "rule": "With all four envelope sliders at 0 a key gives only a click."
+    },
+    {
+      "id": "b10",
+      "name": "Feedback trick",
+      "applies_to": ["mixer"],
+      "rule": "Patching PHONES back into EXT AUDIO IN and raising the EXT slider gives a dirtier, more aggressive sound (user reports)."
+    },
+    {
+      "id": "b11",
+      "name": "Inputs replace the keyboard",
+      "applies_to": ["extin", "kbd"],
+      "rule": "A plug in CV INPUT or GATE INPUT disconnects the keyboard CV or gate; CV/GATE OUTPUT still carry the keyboard."
+    },
+    {
+      "id": "b09",
+      "name": "Sustain extremes",
+      "applies_to": ["env"],
+      "rule": "Sustain 10 cancels decay; sustain 0 cancels sustain."
+    }
+  ],
+  "example_patches": [
+    {
+      "id": "lead_motion",
+      "name": "Lead Line in Motion",
+      "source": "manual p22",
+      "settings": {
+        "env.mode": "gate"
+      },
+      "description": "Narrowing pulse on long notes, delayed vibrato, instant gate attack and release; optional sub 2 octaves down.",
+      "confidence": "stated"
+    },
+    {
+      "id": "chick_corea",
+      "name": "'Chick Korea' Lead Line",
+      "source": "manual p23",
+      "settings": {
+        "env.mode": "gate_trig"
+      },
+      "description": "Gate and trigger so fast notes speak; deeper delayed vibrato; heavy use of the bender.",
+      "confidence": "stated"
+    },
+    {
+      "id": "flexible_bass",
+      "name": "Flexible Bass",
+      "source": "manual p25",
+      "settings": {
+        "env.mode": "gate_trig",
+        "vco.wave": "pwm"
+      },
+      "description": "Identical decay and release; options: PWM manual for country, triangle-like wave for walking bass.",
+      "confidence": "stated"
+    },
+    {
+      "id": "shuffle_bass",
+      "name": "Shuffle Bass",
+      "source": "manual p25",
+      "settings": {
+        "env.mode": "gate"
+      },
+      "description": "Gate mode: legato gives new pitch without new attack; release shorter than decay; sub-osc adds thickness.",
+      "confidence": "stated"
+    },
+    {
+      "id": "tonewheel",
+      "name": "Tonewheel Organ",
+      "source": "manual p27",
+      "settings": {},
+      "description": "VCF envelope adds key click; mixer and sub change the drawbar sound; optional vibrato.",
+      "confidence": "inferred"
+    },
+    {
+      "id": "flute",
+      "name": "Upper and Lower Register Flute",
+      "source": "manual p27",
+      "settings": {},
+      "description": "Detached playing; switch to 8' for the lower register.",
+      "confidence": "inferred"
+    },
+    {
+      "id": "synth_drum",
+      "name": "Synth Drum",
+      "source": "manual p31",
+      "settings": {},
+      "description": "Percussive envelope effect; settings in the chart only.",
+      "confidence": "inferred"
+    },
+    {
+      "id": "random_pitches",
+      "name": "Driving Random Pitches",
+      "source": "manual p32",
+      "settings": {
+        "lfo.mode": "sh"
+      },
+      "description": "Sample and hold on VCO pitch.",
+      "confidence": "stated"
+    },
+    {
+      "id": "env_follower",
+      "name": "Electric piano through the envelope follower",
+      "source": "manual p34",
+      "settings": {
+        "vcf.env_mode": "env_fol",
+        "vca.mode": "hold"
+      },
+      "description": "MP-600 into EXT AUDIO IN; its dynamics sweep the filter.",
+      "confidence": "stated"
+    }
+  ],
+  "midi": {
+    "receives": [],
+    "transmits": [],
+    "thru": false,
+    "usb": null,
+    "cc_map": {},
+    "cc_map_note": "No MIDI (pre-MIDI instrument); CV/gate only."
+  },
+  "specifications": {
+    "keys": "32 (stated as 2-1/2 octaves)",
+    "voices": 1,
+    "vco": "32'-2'; tune +/-65 cents; noise, saw, square, pulse; PWM min-50% (manual/LFO/env)",
+    "sub_osc": "square -1 oct, square -2 oct, pulse -2 oct",
+    "mixer": "VCO, sub osc, ext signal",
+    "vcf": "24 dB/oct low pass, 10 Hz-20 kHz, resonance to self-oscillation; env +/-, env follower, LFO",
+    "vca": "hold, envelope, keyboard gate",
+    "envelope": "A 1 ms-2.5 s, D 2 ms-10 s, S 0-100%, R 2 ms-10 s; gate-trig / gate / LFO",
+    "lfo": "sine (with delay), square, random S/H; 0.2-25 Hz; delay 0-1.5 s",
+    "portamento": "0-5 s",
+    "bender": "lever with VCO and VCF sensitivity",
+    "jacks": "output, phones (stereo), CV in (1 V/oct), gate in (on at +7.5 V or more), CV out, gate out (0 V off, +14 V on), ext signal in",
+    "power": "8 W; internal +/-15 V rails",
+    "circuit": "discrete JFET op-amp VCO (uA726 heated pair, 4558, TL082; 50% square trimmer); 4-pole OTA low pass from 4 x BA662 (as SH-2, System-100M); BA662 VCA; discrete transistor envelope from the SH-2",
+    "dimensions_mm": {
+      "width": 605,
+      "depth": 305,
+      "height": 100
+    },
+    "weight_kg": 6.1,
+    "accessories": "2.5 m connection cord (1/4 in to RCA with 1/4 in adaptor)",
+    "options": "CB-100 case, KS-1 stand, RH-10 headphones, RS-09, RV-100 reverb, RE-150 echo"
+  },
+  "omitted_from_source": [
+    "amplification advice",
+    "range chart (concert pitch figure)",
+    "blank patch sheets",
+    "interfacing patch charts for RS-09/SA-09/CSQ (settings in images)"
+  ],
+  "not_in_source": [
+    "exact release date and launch price outside Japan (not found online)",
+    "panel slider settings of the patch charts (images)",
+    "VCF keyboard tracking ratio (fixed; full tracking inferred from reports of chromatic self-oscillation)",
+    "CV output voltage range (not found)",
+    "pulse width narrow limit (not found)",
+    "whether the trigger is derived for an external gate in Gate+Trig mode",
+    "power voltage variants",
+    "output level and impedance"
+  ],
+  "source_inconsistencies": [
+    "Release year: AMSynths and sequencer.de give 1978 (autumn); SOS, Bonedo, Vintage Synth Explorer and the Science Museum give 1980.",
+    "Envelope times: manual gives decay and release up to 10 s; 1981 brochures claim 25 s (AMSynths).",
+    "Gate voltage: manual specification gives +14 V gate out; service notes describe the SH series as +15 V V-trig.",
+    "Keyboard: sequencer.de says 36 keys and no CV/gate; the manual and other sources say 32 keys with CV/gate.",
+    "Synthpedia's SH-09 entry lists two oscillators, a 37-note keyboard, chorus, spring reverb, an arpeggiator and sequencer; none of these exist on the SH-09 (entry is unreliable and not used).",
+    "Keyboard: specification says 32 keys and '2-1/2 octaves'; 32 keys cover 2 octaves and a fifth (C to G) if starting on C.",
+    "Gate levels: gate input turns on at +7.5 V or more, gate output is +14 V; the introduction only says 'positive voltage gate'.",
+    "Specification VCO list begins with 'AUTO BEND, Modulation depth', but no auto bend control is described anywhere.",
+    "PWM mode order: control text says Manual, LFO and ENV; specification says Env/Manual/LFO.",
+    "VCA GATE mode text: 'fully '0' when a key is pressed, fully 'off' the next instant' (OCR or typo for 'fully on').",
+    "Keyboard Gate text: 'jumping instantly to a steady voltage zero again' (garbled; should describe the gate rising and falling).",
+    "Introduction says the Modulator offers sine with or without delay, square, S/H and a separate sine for PWM; Modulator section says the LFO also drives envelope retriggering.",
+    "Phones: introduction says a 1/4 in stereo phone jack; specification says 'Phones Jack (8 ft Stereo)', likely 8 ohm.",
+    "Typos: 'Randum', 'Pulthwidth', 'keybaord', 'Osciilator', 'thicknening', 'control organs'.",
+    "Flexible Bass option 3 says switch to a wave symbol read as triangle; the VCO has no triangle (likely sawtooth)."
+  ],
+  "modelling_gaps": [
+    {
+      "topic": "OCR source",
+      "detail": "Manual is a scan; panel drawings, patch charts and some symbols are unreadable, so patch settings are mostly descriptive."
+    },
+    {
+      "topic": "Noise routing",
+      "detail": "Noise is shown as a source switched onto vco.out for the noise position; on the hardware it is a waveform selector position."
+    },
+    {
+      "topic": "Envelope inversion",
+      "detail": "Inverted envelope modelled on the same connection with a note, not a separate inverter."
+    },
+    {
+      "topic": "External CV/gate",
+      "detail": "Keyboard CV and gate are normalled through the input sockets (per service notes), so a plug replaces them. Trigger for Gate+Trig mode with an external gate is not described."
+    },
+    {
+      "topic": "Filter CV",
+      "detail": "No VCF CV input as standard; the Kenton kit adds one (not modelled)."
+    },
+    {
+      "topic": "S/H",
+      "detail": "S/H shown as noise into the modulator's sample input, switched by the mode."
+    }
+  ]
+}

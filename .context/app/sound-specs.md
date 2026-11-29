@@ -17,7 +17,8 @@ readout (a renamed control, a new `fmt`). Writing again is the fix in all three.
 
 ## Which synths are written from specs
 
-`scripts/app/sounds/generated.ts` lists them: the Crema (t-347). DFAM, EDGE, Subharmonicon and the
+`scripts/app/sounds/generated.ts` lists them: the Crema (t-347); the CS-80, Deckard's Dream,
+MicroFreak, Nymphes, Odyssey, Protein, Sub 37 and TEO-5 (t-348); the SH-09 (t-356). DFAM, EDGE, Subharmonicon and the
 Model D's lane, livelier and wheel sounds use the same writer through their own commands
 (`dfam/write.ts`, `subharmonicon/write.ts`, `model-d/write-*.ts`). They join the list in t-349. The
 rest are being converted, a family at a time, in `f-sound-specs`.
@@ -44,6 +45,12 @@ Three rules of the readout:
 - A readout whose `fmt` only ever repeats the position, across the knob's range (`8.0`, `+5.0`),
   is printed once (`Volume 8`). One that shows another unit prints it every time.
 - A note is for a control the step sets. One for any other control is refused.
+- The position is printed as the panel prints it: to two places, a negative one with a true minus
+  (`−35`). What follows it is the control's `fmt` as the panel shows it, its signs included. An on/off control (`bool`) is `on` or `off` when it is a switch (slide, rocker,
+  toggle) and `lit` or `off` when it is a button, which lights; a switch with named positions (`enum`)
+  prints its position's label (`CHORUS On`). A knob either side of zero whose readout is only its
+  position keeps its plus (`EG AMT +3.5`); beside a `fmt` the `fmt` carries the sign
+  (`DETUNE 0.5 · +0.1 st`), as on the panel.
 
 New sounds can be written straight into a synth's `sounds.ts`, or in a kit of helpers beside it, as
 DFAM's and Subharmonicon's are (`.context/app/sequencer-synths.md`).

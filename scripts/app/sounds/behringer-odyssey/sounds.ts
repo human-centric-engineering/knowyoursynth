@@ -1,0 +1,922 @@
+/**
+ * The ODYSSEY's library sounds, as specs for `lesson-writer.ts`: converted from its JSON (t-348), and written
+ * here from now on. After an edit, write the library again and run its check:
+ *
+ *   npx tsx scripts/app/sounds/write.ts behringer-odyssey
+ *   npm run check:synths -- behringer-odyssey --compare
+ *
+ * See `.context/app/sound-specs.md`.
+ */
+import type { SoundSpec } from '@/scripts/app/sounds/lesson-writer';
+
+export const SOUNDS: SoundSpec[] = [
+  {
+    id: 'ody-funk-bass',
+    name: 'Funk Bass',
+    ref: 'A round bass that snaps bright and settles dark, the ARP sound of Herbie Hancock’s “Chameleon” bassline',
+    artist: 'Herbie Hancock',
+    tags: ['bass', 'funk'],
+    level: 1,
+    blurb:
+      'A round, snapping bass: two oscillators through a closed filter that the ADSR flicks open on every note.',
+    how: 'VCO-2’s pulse joins VCO-1’s sawtooth, a hair out of tune, for weight. The filter sits low with some resonance, and the ADSR opens it with a quick decay, so each note starts with a bright snap and settles dark.',
+    bpm: 96,
+    riff: [
+      [0, 34, 0.4],
+      [0.75, 34, 0.2],
+      [1, 46, 0.2],
+      [1.5, 41, 0.4],
+      [2, 44, 0.3],
+      [2.5, 46, 0.2],
+      [3, 34, 0.4],
+      [3.5, 37, 0.4],
+    ],
+    steps: [
+      {
+        title: 'Two oscillators',
+        module: 'mixer',
+        why: 'Bring in VCO-2 on its pulse beside VCO-1’s sawtooth, and pull it slightly out of tune.',
+        set: {
+          'mixer.vco2': 7,
+          'mixer.vco2_src': 'pulse',
+          'vco2.fine': 5.4,
+        },
+        listen: 'a fuller note with a slow beat in it.',
+      },
+      {
+        title: 'Close the filter',
+        module: 'filter',
+        why: 'Switch to the 4035 and bring the cutoff down, with a little resonance.',
+        set: {
+          'vcf.mode': '4035',
+          'vcf.freq': 3.5,
+          'vcf.resonance': 4,
+        },
+        listen: 'a dark, muffled bass with a slight hum at the cutoff.',
+      },
+      {
+        title: 'The snap',
+        module: 'env',
+        why: 'Let the ADSR open the filter on each note and close it again quickly.',
+        set: {
+          'vcf.env': 6,
+          'adsr.attack': 0,
+          'adsr.decay': 3.5,
+          'adsr.sustain': 2,
+          'adsr.release': 1,
+        },
+        listen: 'a bright bite at the front of each note that falls straight back.',
+      },
+    ],
+    context: {
+      'vcf.freq': 'How dark the bass sits between notes.',
+      'vcf.env': 'How bright the snap at the start of each note is.',
+      'adsr.decay': 'How quickly the snap closes.',
+    },
+    tweaks: [
+      {
+        id: 'vcf.resonance',
+        try: 'Raise to 7',
+        hear: 'A rubbery, quacking bass.',
+      },
+      {
+        id: 'adsr.decay',
+        try: 'Raise to 5',
+        hear: 'A slower, more vocal wah on every note.',
+      },
+    ],
+  },
+  {
+    id: 'ody-sync-lead',
+    name: 'Sync Sweep Lead',
+    ref: 'A tearing, vocal sync lead swept on every note, close to George Duke’s Odyssey solos with Frank Zappa',
+    artist: 'George Duke',
+    tags: ['lead', 'jazz fusion'],
+    level: 2,
+    blurb:
+      'A tearing, vocal lead: VCO-2 synced to VCO-1, its pitch swept by the ADSR on every note.',
+    how: 'With SYNC on, VCO-2 restarts with each cycle of VCO-1, so it plays VCO-1’s pitch and its own pitch changes the tone instead. The ADSR pushes VCO-2’s pitch up at the start of each note and lets it fall, sweeping the harmonics.',
+    bpm: 110,
+    riff: [
+      [0, 69, 0.75],
+      [0.75, 72, 0.25],
+      [1, 74, 1],
+      [2, 76, 0.5],
+      [2.5, 74, 0.5],
+      [3, 72, 1],
+      [4, 69, 1.5],
+      [6, 67, 0.5],
+      [6.5, 69, 1.5],
+    ],
+    steps: [
+      {
+        title: 'Sync VCO-2',
+        module: 'osc',
+        why: 'Hear VCO-2 alone, synced to VCO-1, and raise its pitch.',
+        set: {
+          'mixer.vco1': 0,
+          'mixer.vco2': 9,
+          'vco2.sync': true,
+          'vco2.coarse': 7,
+        },
+        listen: 'the note still at VCO-1’s pitch, but hard and nasal.',
+      },
+      {
+        title: 'Sweep it',
+        module: 'osc',
+        why: 'Switch VCO-2’s second FM slider to the ADSR and raise it.',
+        set: {
+          'vco2.fm2_src': 'adsr',
+          'vco2.fm2': 6,
+          'adsr.decay': 5,
+          'adsr.sustain': 3,
+        },
+        listen: 'each note opening with a tearing sweep that settles.',
+      },
+      {
+        title: 'Take the edge off',
+        module: 'filter',
+        why: 'Bring the cutoff down a little.',
+        set: {
+          'vcf.freq': 7.5,
+          'vcf.resonance': 2,
+        },
+        listen: 'the same sweep, less harsh at the top.',
+      },
+      {
+        title: 'Vibrato and glide',
+        module: 'lfo',
+        why: 'A touch of the LFO on VCO-1 (VCO-2 follows it through the sync), and a little portamento.',
+        set: {
+          'vco1.fm1': 2.5,
+          'lfo.freq': 6,
+          'kbd.portamento': 2,
+        },
+        listen: 'a singing lead that slides between notes.',
+      },
+    ],
+    context: {
+      'vco2.sync': 'Locks VCO-2 to VCO-1: the source of the tearing tone.',
+      'vco2.fm2': 'How far the ADSR sweeps VCO-2 at the start of each note.',
+      'vco2.coarse': 'Where the sweep settles: the tone of the held note.',
+    },
+    tweaks: [
+      {
+        id: 'vco2.coarse',
+        try: 'Raise to 8.5',
+        hear: 'A brighter, more metallic held note.',
+      },
+      {
+        id: 'vco2.fm2',
+        try: 'Raise to 9',
+        hear: 'A wilder, longer sweep on every note.',
+      },
+    ],
+  },
+  {
+    id: 'ody-duo-fifths',
+    name: 'Duophonic Fifths',
+    ref: 'Two keys, two oscillators: gliding intervals through one filter, for 1970s progressive rock leads',
+    artist: 'Progressive rock',
+    tags: ['lead', 'prog'],
+    level: 1,
+    blurb: 'Two notes at once: hold two keys and each VCO takes one, gliding as the pair moves.',
+    how: 'The ODYSSEY is duophonic: VCO-1 plays the lowest key held and VCO-2 the highest. With both in the mixer, a pair of keys sounds as an interval, through one filter and one envelope.',
+    bpm: 92,
+    riff: [
+      [0, 57, 1],
+      [0, 64, 1],
+      [1, 59, 1],
+      [1, 66, 1],
+      [2, 60, 1.5],
+      [2, 67, 1.5],
+      [3.5, 62, 0.5],
+      [3.5, 69, 0.5],
+    ],
+    steps: [
+      {
+        title: 'Bring in VCO-2',
+        module: 'mixer',
+        why: 'Raise VCO-2 in the mixer, then hold two keys.',
+        set: {
+          'mixer.vco2': 9,
+        },
+        listen: 'two notes at once, VCO-1 on the lower key and VCO-2 on the upper.',
+      },
+      {
+        title: 'Shape the tone',
+        module: 'filter',
+        why: 'Darken the filter and let the ADSR open it a little on each note.',
+        set: {
+          'vcf.freq': 6.5,
+          'vcf.resonance': 3,
+          'vcf.env': 3,
+          'adsr.decay': 4,
+          'adsr.sustain': 5,
+        },
+        listen: 'a warmer pair with a soft attack.',
+      },
+      {
+        title: 'Glide between',
+        module: 'glide',
+        why: 'Add portamento: both VCOs slide to their new keys.',
+        set: {
+          'kbd.portamento': 3,
+        },
+        listen: 'the interval sliding from one pair of keys to the next.',
+      },
+    ],
+    context: {
+      'mixer.vco2': 'VCO-2 is the upper note of the pair.',
+      'kbd.portamento': 'How slowly both notes slide.',
+    },
+    tweaks: [
+      {
+        id: 'mixer.vco1',
+        try: 'Pull down to 0',
+        hear: 'Only the top note of each pair.',
+      },
+      {
+        id: 'vco2.sync',
+        try: 'Turn on',
+        hear: 'Both keys at the lower pitch, the upper one now changing the tone.',
+      },
+    ],
+  },
+  {
+    id: 'ody-ring-bells',
+    name: 'Ring-Mod Bells',
+    ref: 'Clanging, inharmonic ring-mod bells that ring on after each key, out of a 1970s science-fiction score',
+    artist: 'Science-fiction soundtracks',
+    tags: ['pluck', 'sci-fi'],
+    level: 2,
+    blurb: 'Clanging, inharmonic bells from the ring modulator, ringing away after each key.',
+    how: 'The ring modulator multiplies VCO-1’s and VCO-2’s pulses. With VCO-2 tuned to an awkward interval above VCO-1, the result has tones that belong to neither: a bell. The AR’s long release lets each strike ring.',
+    bpm: 80,
+    riff: [
+      [0, 72, 0.5],
+      [1, 79, 0.5],
+      [1.5, 76, 0.5],
+      [2, 84, 1],
+      [3, 77, 0.5],
+      [4, 72, 0.5],
+      [5, 74, 0.5],
+      [6, 67, 1.5],
+    ],
+    steps: [
+      {
+        title: 'The ring modulator',
+        module: 'mixer',
+        why: 'Switch the first mixer channel to RING MOD and raise it; take VCO-1 out of the mixer.',
+        set: {
+          'mixer.noise_ring_src': 'ring_mod',
+          'mixer.noise_ring': 9,
+          'mixer.vco1': 0,
+        },
+        listen:
+          'no bell yet: with both VCOs on the same pitch there is nothing for them to clash with.',
+      },
+      {
+        title: 'Tune them apart',
+        module: 'osc',
+        why: 'Move VCO-2 to an awkward interval above VCO-1.',
+        set: {
+          'vco2.coarse': 7.2,
+          'vco1.pw': 3,
+        },
+        listen: 'a clangorous, metallic tone that no longer sounds one clear pitch.',
+      },
+      {
+        title: 'Let it ring',
+        module: 'env',
+        why: 'Give the AR a long release, and let it close the filter as the note dies.',
+        set: {
+          'ar.release': 7,
+          'vcf.env_src': 'ar',
+          'vcf.env': 4,
+          'vcf.freq': 6.5,
+        },
+        listen: 'each strike ringing on and softening as it fades.',
+      },
+    ],
+    context: {
+      'mixer.noise_ring_src': 'RING MOD: the two VCOs multiplied.',
+      'vco2.coarse': 'The interval between the VCOs decides the bell’s colour.',
+      'ar.release': 'How long each bell rings.',
+    },
+    tweaks: [
+      {
+        id: 'vco2.coarse',
+        try: 'Move to 6.4',
+        hear: 'A different, darker bell.',
+      },
+      {
+        id: 'vco2.sync',
+        try: 'Turn on',
+        hear: 'The bell collapses: synced, the VCOs no longer beat against each other.',
+      },
+    ],
+  },
+  {
+    id: 'ody-sh-burble',
+    name: 'Sample and Hold Burble',
+    ref: 'Random filter steps ticking at the LFO’s rate: the computer-at-work burble of 1970s science fiction',
+    artist: 'Science-fiction soundtracks',
+    tags: ['fx', 'sci-fi'],
+    level: 1,
+    blurb: 'The computer-at-work sound: random steps of the filter, ticking at the LFO’s rate.',
+    how: 'The S/H mixer starts with the noise at full, and the sample and hold reads it on each LFO cycle: a new random value every tick. On the filter’s S/H slider, with resonance, each value is a new burbling note.',
+    bpm: 100,
+    riff: [
+      [0, 48, 4],
+      [4, 43, 4],
+    ],
+    steps: [
+      {
+        title: 'Random steps into the filter',
+        module: 'filter',
+        why: 'Bring the cutoff down, raise the resonance, and raise the filter’s S/H slider.',
+        set: {
+          'vcf.freq': 4.5,
+          'vcf.resonance': 7,
+          'vcf.mod2': 6,
+        },
+        listen: 'the filter jumping to a new random place twice a second.',
+      },
+      {
+        title: 'Speed up the clock',
+        module: 'lfo',
+        why: 'The LFO clocks the sample and hold: raise it.',
+        set: {
+          'lfo.freq': 7.5,
+        },
+        listen: 'a fast, chattering burble; the RATE light flickers with it.',
+      },
+      {
+        title: 'Smooth it a little',
+        module: 'mod',
+        why: 'OUTPUT LAG rounds off each step.',
+        set: {
+          'snh.lag': 3,
+        },
+        listen: 'the steps blurring into quick slides.',
+      },
+    ],
+    context: {
+      'vcf.mod2': 'How far the random steps move the cutoff.',
+      'lfo.freq': 'How often a new step comes.',
+      'snh.mix2': 'Noise in the S/H mixer is what makes the steps random.',
+    },
+    tweaks: [
+      {
+        id: 'snh.mix1',
+        try: 'Raise to 6',
+        hear: 'VCO-1 joins the noise in the S/H mixer: the steps fall into patterns.',
+      },
+      {
+        id: 'vcf.resonance',
+        try: 'Raise to 9',
+        hear: 'Each step whistles: a random melody.',
+      },
+    ],
+  },
+  {
+    id: 'ody-repeat-pulse',
+    name: 'LFO Repeat Pulse',
+    ref: 'One held key turned into a run of plucks by the LFO, a Berlin School pulse with no sequencer',
+    artist: 'Berlin school',
+    tags: ['seq', 'berlin school'],
+    level: 2,
+    blurb: 'One held key becomes a run of pulses: the LFO fires the AR over and over.',
+    how: 'With the AR on LFO REPEAT, the LFO square triggers it on every cycle while a key is down (KYBD REPEAT). The AR also opens the filter, so every pulse is a pluck, and VCO-2 an octave up brightens it.',
+    bpm: 120,
+    riff: [
+      [0, 45, 4],
+      [4, 48, 4],
+      [8, 43, 4],
+      [12, 40, 4],
+    ],
+    steps: [
+      {
+        title: 'Repeat the AR',
+        module: 'env',
+        why: 'Switch the AR to LFO REPEAT and set the LFO’s speed. Hold a key.',
+        set: {
+          'repeat.ar': 'lfo_repeat',
+          'lfo.freq': 6.5,
+          'ar.release': 3,
+        },
+        listen: 'a steady stream of notes from one held key, stopping when you let go.',
+      },
+      {
+        title: 'A pluck on every pulse',
+        module: 'filter',
+        why: 'Let the AR open the filter as well.',
+        set: {
+          'vcf.freq': 4,
+          'vcf.resonance': 5,
+          'vcf.env_src': 'ar',
+          'vcf.env': 5,
+        },
+        listen: 'each pulse a short, resonant pluck.',
+      },
+      {
+        title: 'An octave above',
+        module: 'osc',
+        why: 'Add VCO-2 an octave up.',
+        set: {
+          'mixer.vco2': 6,
+          'vco2.coarse': 7.09,
+        },
+        listen: 'a brighter, ringing pulse.',
+      },
+    ],
+    context: {
+      'repeat.ar': 'LFO REPEAT: the LFO fires the AR, not the key.',
+      'lfo.freq': 'How fast the pulses come.',
+      'vcf.env': 'How bright each pulse is.',
+    },
+    tweaks: [
+      {
+        id: 'repeat.mode',
+        try: 'Switch to AUTO REPEAT',
+        hear: 'The pulses carry on with no key held.',
+      },
+      {
+        id: 'lfo.freq',
+        try: 'Raise to 8',
+        hear: 'A fast, buzzing ripple.',
+      },
+    ],
+  },
+  {
+    id: 'ody-pwm-strings',
+    name: 'PWM Strings',
+    ref: 'Slow, shimmering strings from two moving pulse widths, for the string lines of synth-pop',
+    artist: 'Synth-pop',
+    tags: ['strings', 'synth-pop'],
+    level: 2,
+    blurb: 'A slow, shimmering string sound from two pulse waves whose widths move with the LFO.',
+    how: 'Both VCOs on their pulse, narrowed a little, with the LFO sine moving each width: the pulse width modulation that sounds like an ensemble. The ADSR takes over the loudness, with a slow attack and release.',
+    bpm: 80,
+    riff: [
+      [0, 60, 4],
+      [0, 67, 4],
+      [4, 58, 4],
+      [4, 65, 4],
+    ],
+    steps: [
+      {
+        title: 'Two pulses',
+        module: 'mixer',
+        why: 'Switch both mixer channels to the pulse and bring in VCO-2, slightly detuned.',
+        set: {
+          'mixer.vco1_src': 'pulse',
+          'mixer.vco2': 8,
+          'mixer.vco2_src': 'pulse',
+          'vco2.fine': 5.3,
+        },
+        listen: 'a hollow, reedy tone.',
+      },
+      {
+        title: 'Move the widths',
+        module: 'osc',
+        why: 'Narrow each pulse a little and let the LFO sine sweep its width.',
+        set: {
+          'vco1.pw': 3,
+          'vco2.pw': 3,
+          'vco1.pwm': 5,
+          'vco2.pwm': 5,
+          'lfo.freq': 3.5,
+        },
+        listen: 'a slow, shimmering movement, like several players at once.',
+      },
+      {
+        title: 'Swell in, fade away',
+        module: 'env',
+        why: 'Give the loudness to the ADSR, slow at both ends, and soften the filter.',
+        set: {
+          'vca.env_src': 'adsr',
+          'adsr.attack': 6.5,
+          'adsr.decay': 6,
+          'adsr.sustain': 8,
+          'adsr.release': 6.5,
+          'vcf.freq': 6.5,
+        },
+        listen: 'each chord swelling in and dying away after the keys come up.',
+      },
+    ],
+    context: {
+      'vco1.pwm': 'How far the LFO moves VCO-1’s width: the shimmer.',
+      'lfo.freq': 'How fast the shimmer moves.',
+      'adsr.attack': 'How slowly each chord swells in.',
+    },
+    tweaks: [
+      {
+        id: 'lfo.freq',
+        try: 'Raise to 5.5',
+        hear: 'A faster, more nervous shimmer.',
+      },
+      {
+        id: 'vcf.freq',
+        try: 'Pull down to 5',
+        hear: 'A softer, darker string.',
+      },
+    ],
+  },
+  {
+    id: 'ody-whistle',
+    name: 'Filter Whistle',
+    ref: 'The filter ringing on its own and played in tune, a pure whistle heard all over 1970s library music',
+    artist: 'Library music',
+    tags: ['lead', 'library music'],
+    level: 3,
+    blurb: 'No oscillators at all: the filter ringing on its own, played in tune from the keys.',
+    how: 'At full RESONANCE the 4-pole filter oscillates by itself as a sine. With the VCOs out of the mixer and KYBD CV at full, the keys move the cutoff a semitone a key, so the whistle plays in tune. The LFO on the cutoff gives it vibrato.',
+    bpm: 90,
+    riff: [
+      [0, 60, 1],
+      [1, 64, 1],
+      [2, 67, 1.5],
+      [3.5, 65, 0.5],
+      [4, 64, 2],
+      [6, 62, 2],
+    ],
+    steps: [
+      {
+        title: 'Silence the VCOs, let the filter ring',
+        module: 'filter',
+        why: 'Take VCO-1 out of the mixer and turn RESONANCE fully up.',
+        set: {
+          'mixer.vco1': 0,
+          'vcf.resonance': 10,
+          'vcf.freq': 5.05,
+        },
+        listen: 'a pure whistle with every key at the same pitch.',
+      },
+      {
+        title: 'Play it in tune',
+        module: 'filter',
+        why: 'KYBD CV at the top makes the cutoff follow the keys one to one.',
+        set: {
+          'vcf.mod1': 10,
+        },
+        listen: 'the whistle playing the tune.',
+      },
+      {
+        title: 'Vibrato and a soft start',
+        module: 'lfo',
+        why: 'A little LFO sine on the cutoff, and a slower attack.',
+        set: {
+          'vcf.mod2_src': 'lfo_sine',
+          'vcf.mod2': 0.3,
+          'lfo.freq': 6,
+          'ar.attack': 3,
+          'ar.release': 4,
+        },
+        listen: 'a theremin-like line that fades in and wavers.',
+      },
+    ],
+    context: {
+      'vcf.resonance': 'SELF OSC: the filter is the sound.',
+      'vcf.mod1': 'Keyboard tracking, which keeps the whistle in tune.',
+      'vcf.freq': 'The whistle’s pitch at middle C.',
+    },
+    tweaks: [
+      {
+        id: 'vcf.mode',
+        try: 'Switch to 2-POLE (4023)',
+        hear: 'A different, often weaker whistle from the 2-pole filter.',
+      },
+      {
+        id: 'mixer.vco1',
+        try: 'Raise to 3',
+        hear: 'The sawtooth fighting the whistle: a squealing, unstable tone.',
+      },
+    ],
+  },
+  {
+    id: 'ody-2pole-brass',
+    name: '2-Pole Brass',
+    ref: 'Bright brass stabs that swell at the front through the gentler 2-pole filter, cut for disco horn lines',
+    artist: 'Disco',
+    tags: ['brass', 'disco'],
+    level: 2,
+    blurb: 'Bright brass stabs from the gentler 2-pole filter and a slow-opening envelope.',
+    how: 'The 4023 filter at 2 poles lets more of the sawtooth through than the 4-pole ones: brighter and brassier. The ADSR opens it with a short attack, the swell at the front of a horn note, and also shapes the loudness.',
+    bpm: 116,
+    riff: [
+      [0, 60, 0.5],
+      [0, 67, 0.5],
+      [1.5, 60, 0.5],
+      [1.5, 67, 0.5],
+      [2.5, 62, 0.25],
+      [2.5, 69, 0.25],
+      [3, 63, 1],
+      [3, 70, 1],
+    ],
+    steps: [
+      {
+        title: 'The 2-pole filter',
+        module: 'filter',
+        why: 'Switch VCF MODE to the 4023 and bring in VCO-2, slightly detuned.',
+        set: {
+          'vcf.mode': '4023',
+          'mixer.vco2': 8,
+          'vco2.fine': 5.5,
+        },
+        listen: 'a bright, thick pair of sawtooths.',
+      },
+      {
+        title: 'The swell',
+        module: 'env',
+        why: 'Lower the cutoff and let the ADSR open it with a short attack.',
+        set: {
+          'vcf.freq': 4.5,
+          'vcf.env': 6,
+          'adsr.attack': 3.5,
+          'adsr.decay': 5,
+          'adsr.sustain': 5,
+        },
+        listen: 'each note blooming bright, as a horn does.',
+      },
+      {
+        title: 'The ADSR on the loudness',
+        module: 'amp',
+        why: 'Switch the VCA to the ADSR too, with a short release.',
+        set: {
+          'vca.env_src': 'adsr',
+          'adsr.release': 3,
+        },
+        listen: 'stabs that ease in and drop away, rather than switching on and off.',
+      },
+    ],
+    context: {
+      'vcf.mode': 'The 4023’s 2 poles keep it bright.',
+      'adsr.attack': 'The swell at the front of each stab.',
+    },
+    tweaks: [
+      {
+        id: 'vcf.mode',
+        try: 'Switch to 4-POLE (4075)',
+        hear: 'A rounder, darker brass.',
+      },
+      {
+        id: 'adsr.attack',
+        try: 'Raise to 5',
+        hear: 'Slower, softer stabs.',
+      },
+    ],
+  },
+  {
+    id: 'ody-drive-bass',
+    name: 'Driven Pulse Bass',
+    ref: 'A gritty, driven pulse bass with the boom trimmed off, for new-wave bass lines',
+    artist: 'New wave',
+    tags: ['bass', 'new wave'],
+    level: 2,
+    blurb: 'A gritty pulse bass with DRIVE on and the boom taken out by the high-pass.',
+    how: 'A narrowed pulse through the 4035 with resonance and a short envelope, then DRIVE for grit. The high-pass trims the lowest bass so the drive does not turn to mud.',
+    bpm: 128,
+    riff: [
+      [0, 40, 0.4],
+      [0.5, 40, 0.4],
+      [1, 52, 0.4],
+      [1.5, 40, 0.4],
+      [2, 43, 0.4],
+      [2.5, 40, 0.4],
+      [3, 45, 0.4],
+      [3.5, 47, 0.4],
+    ],
+    steps: [
+      {
+        title: 'A narrow pulse',
+        module: 'osc',
+        why: 'Switch VCO-1 to its pulse and narrow it.',
+        set: {
+          'mixer.vco1_src': 'pulse',
+          'vco1.pw': 4,
+        },
+        listen: 'a thin, nasal tone.',
+      },
+      {
+        title: 'Pluck it',
+        module: 'filter',
+        why: 'Close the 4035 with resonance and let the ADSR pluck it.',
+        set: {
+          'vcf.mode': '4035',
+          'vcf.freq': 3,
+          'vcf.resonance': 6,
+          'vcf.env': 5,
+          'adsr.decay': 3,
+          'adsr.sustain': 0,
+        },
+        listen: 'short, squelchy bass notes.',
+      },
+      {
+        title: 'Drive, and trim the boom',
+        module: 'amp',
+        why: 'Turn DRIVE on, and raise the high-pass a little.',
+        set: {
+          'drive.on': true,
+          'hpf.cutoff': 2,
+        },
+        listen: 'a louder, gritty bass that stays tight at the bottom.',
+      },
+    ],
+    context: {
+      'drive.on': 'The grit.',
+      'hpf.cutoff': 'Keeps the lowest notes from going muddy.',
+      'vcf.resonance': 'The squelch in each note.',
+    },
+    tweaks: [
+      {
+        id: 'drive.on',
+        try: 'Turn off',
+        hear: 'The same line, cleaner and quieter.',
+      },
+      {
+        id: 'hpf.cutoff',
+        try: 'Raise to 4',
+        hear: 'A thin, telephone-like bass.',
+      },
+    ],
+  },
+  {
+    id: 'ody-laser',
+    name: 'Laser Zap',
+    ref: 'A zap that drops three octaves in an instant, the ray gun of 1970s science-fiction soundtracks',
+    artist: 'Science-fiction soundtracks',
+    tags: ['fx', 'sci-fi'],
+    level: 1,
+    blurb: 'A falling zap: the ADSR throws VCO-1’s pitch up three octaves and lets it drop.',
+    how: 'VCO-1’s second FM slider on the ADSR at near full raises its pitch by over three octaves at the start of a note; with no sustain the pitch falls straight back, in the decay time.',
+    bpm: 100,
+    riff: [
+      [0, 60, 0.25],
+      [1, 60, 0.25],
+      [1.5, 67, 0.25],
+      [2, 55, 0.25],
+      [3, 60, 0.5],
+    ],
+    steps: [
+      {
+        title: 'Throw the pitch up',
+        module: 'osc',
+        why: 'Switch VCO-1’s second FM slider to the ADSR and raise it nearly to the top. Take the sustain away.',
+        set: {
+          'vco1.fm2_src': 'adsr',
+          'vco1.fm2': 9,
+          'adsr.decay': 3.5,
+          'adsr.sustain': 0,
+        },
+        listen: 'a high pitch diving down to the note.',
+      },
+      {
+        title: 'A short tail',
+        module: 'env',
+        why: 'Lengthen the AR’s release a little.',
+        set: {
+          'ar.release': 3,
+        },
+        listen: 'each zap ending with a short fade.',
+      },
+    ],
+    context: {
+      'vco1.fm2': 'How far up the pitch is thrown.',
+      'adsr.decay': 'How fast it falls.',
+    },
+    tweaks: [
+      {
+        id: 'adsr.decay',
+        try: 'Raise to 5.5',
+        hear: 'A slow, falling siren.',
+      },
+      {
+        id: 'vco1.fm2_src',
+        try: 'Switch to S/H',
+        hear: 'Random jumps instead of a fall.',
+      },
+    ],
+  },
+  {
+    id: 'ody-trill',
+    name: 'LFO Square Trill',
+    ref: 'A rapid trill a tone wide from a single key, a flourish of jazz-fusion synth solos',
+    artist: 'Jazz fusion',
+    tags: ['lead', 'jazz fusion'],
+    level: 1,
+    blurb: 'A rapid trill from one key: the LFO square flips VCO-1 between two pitches.',
+    how: 'VCO-1’s first FM source switched to the LFO square jumps its pitch up and down instead of bending it. A small depth makes it a trill a tone wide.',
+    bpm: 96,
+    riff: [
+      [0, 67, 2],
+      [2, 69, 1],
+      [3, 72, 1],
+    ],
+    steps: [
+      {
+        title: 'Square-wave FM',
+        module: 'osc',
+        why: 'Switch VCO-1’s first FM source to the LFO square and raise the slider a little.',
+        set: {
+          'vco1.fm1_src': 'lfo_square',
+          'vco1.fm1': 2.9,
+          'lfo.freq': 7,
+        },
+        listen: 'the note flipping quickly between two pitches.',
+      },
+      {
+        title: 'Soften the tone',
+        module: 'filter',
+        why: 'Lower the cutoff and add a little resonance.',
+        set: {
+          'vcf.freq': 7,
+          'vcf.resonance': 3,
+        },
+        listen: 'a rounder trill.',
+      },
+    ],
+    context: {
+      'vco1.fm1_src': 'The square jumps the pitch where the sine would bend it.',
+      'vco1.fm1': 'How wide the trill is.',
+    },
+    tweaks: [
+      {
+        id: 'vco1.fm1',
+        try: 'Raise to 5',
+        hear: 'A wider, wilder jump.',
+      },
+      {
+        id: 'vco1.fm1_src',
+        try: 'Switch to LFO sine',
+        hear: 'Vibrato instead of a trill.',
+      },
+    ],
+  },
+  {
+    id: 'ody-gain-drone',
+    name: 'Gain Drone',
+    ref: 'Two detuned sawtooths that drone on with no key held while the filter drifts, for ambient pieces',
+    artist: 'Ambient',
+    tags: ['drone', 'ambient'],
+    level: 2,
+    blurb:
+      'A sound that never stops: VCA GAIN holds the amplifier open, and the LFO slowly moves the filter.',
+    how: 'VCA GAIN opens the VCA with no key held, so the VCOs drone on. Two detuned sawtooths and a little pink noise go through a low cutoff, which the LFO sine sweeps very slowly.',
+    bpm: 60,
+    riff: [[0, 36, 8]],
+    steps: [
+      {
+        title: 'Hold the VCA open',
+        module: 'amp',
+        why: 'Raise VCA GAIN: the sound plays with no key held.',
+        set: {
+          'vca.gain': 4,
+        },
+        listen: 'a constant tone at middle C.',
+      },
+      {
+        title: 'Two sawtooths and some air',
+        module: 'mixer',
+        why: 'Lower VCO-1 a little, bring in VCO-2, detuned, and add a little pink noise.',
+        set: {
+          'mixer.vco1': 7,
+          'mixer.vco2': 6,
+          'vco2.fine': 5.2,
+          'mixer.noise_ring': 3,
+          'noise.colour': 'pink',
+        },
+        listen: 'a slowly beating drone with breath in it.',
+      },
+      {
+        title: 'Slow movement',
+        module: 'filter',
+        why: 'Lower the cutoff and let the LFO sine sweep it slowly.',
+        set: {
+          'vcf.freq': 4.5,
+          'vcf.mod2_src': 'lfo_sine',
+          'vcf.mod2': 3,
+          'lfo.freq': 1.5,
+        },
+        listen: 'the drone brightening and darkening over a few seconds.',
+      },
+    ],
+    context: {
+      'vca.gain': 'Holds the amplifier open: the drone.',
+      'vcf.mod2': 'How far the slow LFO moves the cutoff.',
+    },
+    tweaks: [
+      {
+        id: 'vca.gain',
+        try: 'Pull down to 0',
+        hear: 'Silence until a key is played.',
+      },
+      {
+        id: 'noise.colour',
+        try: 'Switch to WHITE',
+        hear: 'A brighter, hissier breath.',
+      },
+    ],
+  },
+];

@@ -33,14 +33,25 @@ export function splitNote(line: string): { head: string; note: string } {
   return { head: line.slice(0, at), note: line.slice(at + 2).trim() };
 }
 
-/** The names a lesson might print a control by, longest first: its name, its label and its id's last part. */
+/**
+ * The names a lesson might print a control by: its name and label, the longest first, then its id's last part, which
+ * is tried last as another control may print it (the Nymphes's `hpf.cutoff` beside `CUT (cutoff)`).
+ */
 function namesOf(def: SynthDef, id: string): string[] {
+  return nameGroups(def, id).flat();
+}
+
+/** {@link namesOf} in two groups, tried in turn: the printed names, then the id's last part. */
+function nameGroups(def: SynthDef, id: string): string[][] {
   const c = def.controls.find((x) => x.id === id);
-  const raw = [c?.name, c?.label?.replace(/\n/g, ' '), id.split('.').pop()?.replace(/[_-]/g, ' ')];
-  return raw
-    .filter((x): x is string => !!x && x.trim().length > 1)
-    .map((x) => x.toLowerCase())
-    .sort((a, b) => b.length - a.length);
+  const clean = (xs: (string | undefined)[]) =>
+    xs
+      .map((x) => x?.trim())
+      .filter((x): x is string => !!x && x.length > 1)
+      .map((x) => x.toLowerCase())
+      .sort((a, b) => b.length - a.length);
+  const printed = clean([c?.name, c?.label?.replace(/\n/g, ' ')]);
+  return [printed, clean([id.split('.').pop()?.replace(/[_-]/g, ' ')])];
 }
 
 /** Whether `text` holds `name` as whole words: `in` is not in `Lines`. */
@@ -110,6 +121,38 @@ function knownOf(def: SynthDef, id: string, v: unknown, values?: ControlValues):
     shown = readout(def, id, v, values);
   return [...namesOf(def, id), ...options, shown, id.replace(/[._-]/g, ' ')];
 }
+
+/** What a control's readout shows after its position (`500 ms` of `VCF A I 9 · 500 ms`), or '' without a `fmt`. */
+function shownOf(def: SynthDef, id: string, v: unknown, values?: ControlValues): string {
+  if (!values || !(typeof v === 'number' || typeof v === 'string' || typeof v === 'boolean'))
+    return '';
+  return readout(def, id, v, values).split(' · ').slice(1).join(' · ');
+}
+
+/** Whether `text` holds the readout value `value` whole: `2` is not in `2.5 s`, nor `5 %` in `25 %`. */
+function hasValue(text: string, value: string): boolean {
+  let from = 0;
+  for (;;) {
+    const k = text.indexOf(value, from);
+    if (k < 0) return false;
+    const before = text.slice(Math.max(0, k - 1), k);
+    const after = text.slice(k + value.length, k + value.length + 2);
+    if (!/[\p{L}\p{N}.]/u.test(before) && !/^[\p{L}\p{N}]|^\.\d/u.test(after)) return true;
+    from = k + 1;
+  }
+}
+
+const escapeRe = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** The numbers a piece of text holds that none of `known` prints: a value the writer will not print again. */
+const strayNumbers = (text: string, known: string[]): string[] => {
+  // by value, so the hand's `6.0` is the writer's `6`
+  const nums = (t: string) => (t.match(/\d+(?:\.\d+)?/g) ?? []).map(Number);
+  const k = new Set(known.flatMap(nums));
+  return nums(text)
+    .filter((n) => !k.has(n))
+    .map(String);
+};
 
 /** A jack's names, as a line about a cable may print them. */
 const jackNames = (def: SynthDef, id: string): string[] => {
@@ -184,34 +227,88 @@ export function toStepSpec(
   const named = new Set<string>();
   let at = 0;
   for (const id of ids) {
-    // the longest name first, so `Lines Volume` is not taken for the `Volume` of the line before it; a line before
-    // the one the last control took, if none after it names this one (the hand text's order is not always set's)
+    // The printed names first, everywhere, then the id's last part. For each, in turn: a line from here on that no
+    // control has taken yet, then any from here on (one line can set two), then the same before here (the hand
+    // text's order is not always the step's); within each, the longest name first, so `Lines Volume` is not taken
+    // for the `Volume` of the line before it.
     const names = (l: string, n: string) => hasWords(splitNote(l).head.toLowerCase(), n);
-    for (const n of namesOf(def, id)) {
-      let found = readouts.findIndex((l, k) => k >= at && names(l, n));
-      if (found < 0) found = readouts.findIndex((l) => names(l, n));
-      if (found >= 0) {
-        at = found;
-        named.add(id);
-        break;
+    const taken = new Set(ids.filter((x) => named.has(x)).map((x) => lineOf[x]));
+    const tiers: ((k: number) => boolean)[] = [
+      (k) => k >= at && !taken.has(k),
+      (k) => k >= at,
+      (k) => !taken.has(k),
+    ];
+    const [printed, byId] = nameGroups(def, id);
+    // a generic printed name (AMOUNT, LEVEL) takes a line another control has taken, before this one, only after its
+    // id has been looked for everywhere else
+    const passes: [string[], (k: number) => boolean][] = [
+      ...tiers.map((t): [string[], (k: number) => boolean] => [printed, t]),
+      ...tiers.map((t): [string[], (k: number) => boolean] => [byId, t]),
+      [printed, () => true],
+      [byId, () => true],
+    ];
+    search: for (const [group, ok] of passes)
+      for (const n of group) {
+        const found = readouts.findIndex((l, k) => ok(k) && names(l, n));
+        if (found >= 0) {
+          at = found;
+          named.add(id);
+          break search;
+        }
       }
-    }
     if (readouts.length) lineOf[id] = at;
   }
   const notes: Record<string, string> = {};
+  /** A line's note goes on the last of its controls with no note yet; when all have one, into the intro. */
+  const place = (on: string[], note: string, move: (text: string) => void) => {
+    const free = on.filter((id) => !notes[id]);
+    if (free.length) notes[free[free.length - 1]] = note;
+    else move(note);
+  };
   readouts.forEach((l, k) => {
     const { head, note } = splitNote(l);
     const move = (text: string) => movedAt.push([readAt[k], text]);
     const mine = ids.filter((id) => lineOf[id] === k && named.has(id));
     if (!mine.length) {
-      move(l);
+      // a line in the hand's own shorthand (`A 500 ms, D 2.5 s, R 1.3 s: a slow swell`) names no control, but prints
+      // what the step's readouts print: it is their line, its note goes on the last of them
+      // each part of a readout on its own (`8.71 Hz (tremolo) · 1.26 Hz (chorus)`): the hand may give one
+      const parts = (id: string) =>
+        shownOf(def, id, st.set?.[id], values).split(' · ').filter(Boolean);
+      const hit = (id: string) =>
+        parts(id).find((p) => hasValue(head.toLowerCase(), p.toLowerCase()));
+      const byValue = ids.filter((id) => !!hit(id));
+      const known = byValue.flatMap((id) => knownOf(def, id, st.set?.[id], values));
+      const extra = leftover(head, known).length > 0;
+      // A value in prose (`Hold the key 2 s`) is not shorthand: two of the step's readouts, or one after a word of
+      // that control's own name as the hand abbreviates it (`A 500 ms` for VCF A I), in a line of nothing else.
+      const labelled = byValue.some((id) =>
+        namesOf(def, id)
+          .flatMap((n) => n.split(/\s+/))
+          .some((w) =>
+            new RegExp(`(?:^|[\\s,(])${escapeRe(w)} ${escapeRe(hit(id) ?? '')}`, 'i').test(head)
+          )
+      );
+      if (byValue.length < 2 && !(labelled && !extra)) {
+        move(l);
+        return;
+      }
+      if (extra || strayNumbers(head, known).length) move(head);
+      // on a control no line names, so a later line's own note stays with it
+      // (when every one is named on a line of its own, that line's note is the control's: this one goes to the intro)
+      const unnamed = byValue.filter((id) => !named.has(id));
+      if (note) {
+        if (unnamed.length) place(unnamed, note, move);
+        else move(note);
+      }
       return;
     }
     const known = ids
       .filter((id) => lineOf[id] === k)
       .flatMap((id) => knownOf(def, id, st.set?.[id], values));
-    if (leftover(head, known).length) move(head);
-    if (note) notes[mine[mine.length - 1]] = note;
+    // numbers only against the writer's own readouts, which need the panel's values
+    if (leftover(head, known).length || (values && strayNumbers(head, known).length)) move(head);
+    if (note) place(mine, note, move);
   });
   const moved = movedAt.sort((a, b) => a[0] - b[0]).map(([, text]) => text);
   const spec: StepSpec = {

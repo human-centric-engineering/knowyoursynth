@@ -60,6 +60,7 @@ describe('nativeSynthProblems', () => {
       'native synth deckards-dream is not registered',
       'native synth protein is not registered',
       'native synth crema is not registered',
+      'native synth sh-09 is not registered',
     ]);
   });
 

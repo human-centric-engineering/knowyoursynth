@@ -48,7 +48,7 @@
         {
           "title": "Two sawtooths, a few cents apart",
           "module": "osc",
-          "why": "Oscillator 1 already plays its sawtooth. Add Oscillator 2's beside it, slightly out of tune.\n- OSC 2 SAW on, and the OSC 2 mixer button on: the second sawtooth joins the first.\n- OSC 2 DETUNE +0.8 · +7.9 cents: the two drift in and out of step.\n- Listen for: a wide, slowly beating chord. Back at the centre it goes flat and still.",
+          "why": "Oscillator 1 already plays its sawtooth. Add Oscillator 2's beside it, slightly out of tune.\n- OSC 2 SAW lit: the second sawtooth joins the first.\n- Mixer OSC 2 lit\n- OSC 2 DETUNE 0.8 · +7.9 cents: the two drift in and out of step.\n- Listen for: a wide, slowly beating chord. Back at the centre it goes flat and still.",
           "set": {
             "osc2.saw": true,
             "mix.osc2": true,
@@ -58,7 +58,7 @@
         {
           "title": "The brass bite: Envelope 1 on the filter",
           "module": "filter",
-          "why": "ENV ROUTING is on its first setting, so Envelope 1 moves the filter.\n- CUTOFF 3.5 · 216 Hz: dark at rest.\n- Envelope 1 AMOUNT +3, ATTACK 2.5 · 30 ms, DECAY 5.5 · 460 ms, SUSTAIN 40 %: the filter snaps open as each chord starts, then falls back part way.\n- Listen for: a brassy “blat” at the front of every chord.",
+          "why": "ENV ROUTING is on its first setting, so Envelope 1 moves the filter.\n- CUTOFF 3.5 · 216 Hz: dark at rest.\n- ENV 1 AMOUNT +3\n- ENV 1 ATTACK 2.5 · 30 ms\n- ENV 1 DECAY 5.5 · 460 ms\n- ENV 1 SUSTAIN 4 · 40 %: the filter snaps open as each chord starts, then falls back part way.\n- Listen for: a brassy “blat” at the front of every chord.",
           "set": {
             "vcf.cutoff": 3.5,
             "env1.amount": 3,
@@ -70,7 +70,7 @@
         {
           "title": "Shape the loudness and add a room",
           "module": "env",
-          "why": "Envelope 2 runs the volume.\n- Envelope 2 ATTACK 1.5 · 8 ms: a hair of softness on the start, as a brass section has.\n- RELEASE 4.5 · 190 ms: the chord rings on briefly after the keys come up.\n- REVERB ON, MIX 25 %: the plate puts it on a stage.",
+          "why": "Envelope 2 runs the volume.\n- ENV 2 ATTACK 1.5 · 8 ms: a hair of softness on the start, as a brass section has.\n- ENV 2 RELEASE 4.5 · 190 ms: the chord rings on briefly after the keys come up.\n- REVERB ON lit\n- Reverb MIX 2.5 · 25 %: the plate puts it on a stage.",
           "set": {
             "env2.attack": 1.5,
             "env2.release": 4.5,
@@ -136,7 +136,7 @@
         {
           "title": "A thick pair of sawtooths",
           "module": "osc",
-          "why": "- OSC 2 SAW on and the OSC 2 mixer button on: two sawtooths.\n- OSC 2 DETUNE +1 · +9.8 cents: a little wider than a pad, for a horn-section spread.",
+          "why": "Both oscillators on their sawtooths, spread wide.\n- OSC 2 SAW lit: two sawtooths.\n- Mixer OSC 2 lit\n- OSC 2 DETUNE 1 · +9.8 cents: a little wider than a pad, for a horn-section spread.",
           "set": {
             "osc2.saw": true,
             "mix.osc2": true,
@@ -146,7 +146,7 @@
         {
           "title": "Make every chord a stab",
           "module": "env",
-          "why": "- CUTOFF 3.5 · 216 Hz, Envelope 1 AMOUNT +3.5, DECAY 3.5 · 75 ms, SUSTAIN 20 %: a quick flick of brightness on each chord.\n- Envelope 2 DECAY 4 · 120 ms, SUSTAIN 30 %, RELEASE 3 · 48 ms: the volume drops away fast, so short notes stay short.\n- Listen for: tight, punchy chords with gaps between them.",
+          "why": "A dark filter that Envelope 1 flicks open, and a short volume envelope.\n- CUTOFF 3.5 · 216 Hz\n- ENV 1 AMOUNT +3.5: a quick flick of brightness on each chord.\n- ENV 1 DECAY 3.5 · 75 ms\n- ENV 1 SUSTAIN 2 · 20 %\n- ENV 2 DECAY 4 · 120 ms\n- ENV 2 SUSTAIN 3 · 30 %\n- ENV 2 RELEASE 3 · 48 ms: the volume drops away fast, so short notes stay short.\n- Listen for: tight, punchy chords with gaps between them.",
           "set": {
             "vcf.cutoff": 3.5,
             "env1.amount": 3.5,
@@ -160,7 +160,7 @@
         {
           "title": "Roughen them with OVERDRIVE",
           "module": "fx",
-          "why": "- OVERDRIVE 30 %: the voices thicken and grow a gritty edge.\n- Listen for: the stabs cutting through as if the desk were pushed. Turned past half, they start to fuzz.",
+          "why": "- OVERDRIVE 3 · 30 %: the voices thicken and grow a gritty edge.\n- Listen for: the stabs cutting through as if the desk were pushed. Turned past half, they start to fuzz.",
           "set": {
             "drive.amount": 3
           }
@@ -209,7 +209,7 @@
         {
           "title": "Two sawtooths and a warm filter",
           "module": "osc",
-          "why": "- OSC 2 SAW on, OSC 2 mixer button on, OSC 2 DETUNE +0.5 · +4.9 cents.\n- CUTOFF 5.5 · 843 Hz, RESONANCE 20 %, Envelope 1 AMOUNT +1.5: a little lift at the start of each note.",
+          "why": "Two sawtooths, a little apart, through a half-open filter.\n- OSC 2 SAW lit\n- Mixer OSC 2 lit\n- OSC 2 DETUNE 0.5 · +4.9 cents\n- CUTOFF 5.5 · 843 Hz\n- RESONANCE 2 · 20 %\n- ENV 1 AMOUNT +1.5: a little lift at the start of each note.",
           "set": {
             "osc2.saw": true,
             "mix.osc2": true,
@@ -222,7 +222,7 @@
         {
           "title": "Vibrato from LFO 1",
           "module": "lfo",
-          "why": "LFO 1's destination, on the display, is Osc All Freq: it moves both oscillators' pitch.\n- LFO 1 FREQ 6.3 · 12 Hz: a singer's vibrato speed.\n- LFO 1 AMOUNT +0.8: just a waver, not a siren.\n- Listen for: every note wavering in step. LFO 1 is one wave for all the voices.",
+          "why": "LFO 1's destination, on the display, is Osc All Freq: it moves both oscillators' pitch.\n- LFO 1 FREQ 6.3 · 12 Hz: a singer's vibrato speed.\n- LFO 1 AMOUNT +0.8\n- LFO 1 DEST Osc All Freq: just a waver, not a siren.\n- Listen for: every note wavering in step. LFO 1 is one wave for all the voices.",
           "set": {
             "lfo1.freq": 6.3,
             "lfo1.amt": 0.8,
@@ -232,7 +232,7 @@
         {
           "title": "Slide between the notes",
           "module": "glide",
-          "why": "- PORTAMENTO on, RATE 2: each note slides up or down from the last over a short time.\n- Listen for: the leaps in the tune smeared into swoops.",
+          "why": "- PORTAMENTO lit\n- PORTAMENTO RATE 2 · 160 ms: each note slides up or down from the last over a short time.\n- Listen for: the leaps in the tune smeared into swoops.",
           "set": {
             "glide.on": true,
             "glide.time": 2
@@ -283,7 +283,7 @@
         {
           "title": "Pulse waves in place of the sawtooth",
           "module": "osc",
-          "why": "- OSC 1 SAW off, OSC 1 PULSE on, OSC 2 PULSE on, and the OSC 2 mixer button on.\n- PULSE WIDTH 3 · 64 %: off the square, a little nasal.\n- OSC 2 DETUNE +0.6 to thicken it.\n- Listen for: a hollow, reedy tone.",
+          "why": "Both oscillators on their pulses.\n- OSC 1 SAW off\n- OSC 1 PULSE lit\n- OSC 2 PULSE lit\n- Mixer OSC 2 lit\n- PULSE WIDTH 3 · 64 %: off the square, a little nasal.\n- OSC 2 DETUNE 0.6 · +5.9 cents: to thicken it\n- Listen for: a hollow, reedy tone.",
           "set": {
             "osc1.saw": false,
             "osc1.pulse": true,
@@ -296,7 +296,7 @@
         {
           "title": "Move the pulse width with LFO 2",
           "module": "lfo",
-          "why": "- LFO 2 destination Osc All PW, on the display's first page.\n- LFO 2 FREQ 4.5 · 2.01 Hz, AMOUNT +2: both pulses widen and narrow, slowly.\n- Listen for: the tone breathing and shifting while a note is held.",
+          "why": "LFO 2 sweeps the pulse width of both oscillators.\n- LFO 2 DEST Osc All PW: on the display's first page\n- LFO 2 FREQ 4.5 · 2.01 Hz\n- LFO 2 AMOUNT +2: both pulses widen and narrow, slowly.\n- Listen for: the tone breathing and shifting while a note is held.",
           "set": {
             "lfo2.dest": "pw-all",
             "lfo2.freq": 4.5,
@@ -306,7 +306,7 @@
         {
           "title": "Open the filter and let it ring",
           "module": "filter",
-          "why": "- CUTOFF 6 · 1.2 kHz, Envelope 1 AMOUNT +1.5: bright, with a small lift on each note.\n- Envelope 2 RELEASE 4.5 · 190 ms: the long notes ring on.",
+          "why": "Open the filter, and let the notes ring on.\n- CUTOFF 6 · 1.2 kHz\n- ENV 1 AMOUNT +1.5: bright, with a small lift on each note.\n- ENV 2 RELEASE 4.5 · 190 ms: the long notes ring on.",
           "set": {
             "vcf.cutoff": 6,
             "env1.amount": 1.5,
@@ -366,7 +366,7 @@
         {
           "title": "A slow, wide pad",
           "module": "env",
-          "why": "- OSC 2 SAW on, OSC 2 mixer button on, OSC 2 DETUNE +0.7 · +6.9 cents.\n- Envelope 2 ATTACK 6 · 700 ms, RELEASE 7 · 1.6 s: each chord fades in and lingers.",
+          "why": "Two sawtooths, a little apart, swelling in and out.\n- OSC 2 SAW lit\n- Mixer OSC 2 lit\n- OSC 2 DETUNE 0.7 · +6.9 cents\n- ENV 2 ATTACK 6 · 700 ms\n- ENV 2 RELEASE 7 · 1.6 s: each chord fades in and lingers.",
           "set": {
             "osc2.saw": true,
             "mix.osc2": true,
@@ -378,7 +378,7 @@
         {
           "title": "Turn STATE to the notch",
           "module": "filter",
-          "why": "STATE sweeps the filter from low-pass (left) through a notch (top) to high-pass (right).\n- STATE 5: the notch.\n- CUTOFF 5 · 600 Hz: where the hole sits.\n- RESONANCE 40 %: sharpens the edges of the hole.\n- Listen for: a hollow, phased sound, the lows and highs kept and the middle scooped out.",
+          "why": "STATE sweeps the filter from low-pass (left) through a notch (top) to high-pass (right).\n- STATE 5 · notch: the notch.\n- CUTOFF 5 · 600 Hz: where the hole sits.\n- RESONANCE 4 · 40 %: sharpens the edges of the hole.\n- Listen for: a hollow, phased sound, the lows and highs kept and the middle scooped out.",
           "set": {
             "vcf.state": 5,
             "vcf.cutoff": 5,
@@ -388,7 +388,7 @@
         {
           "title": "Move the notch with LFO 2",
           "module": "lfo",
-          "why": "LFO 2's destination is Cutoff.\n- LFO 2 FREQ 2.5 · 0.27 Hz, AMOUNT +1: the hole drifts slowly up and down.\n- Each voice has its own LFO 2, so notes started at different times move out of step.\n- REVERB ON, MIX 40 %, DECAY 70 %: a long, soft tail.",
+          "why": "LFO 2's destination is Cutoff. Each voice has its own LFO 2, so notes started at different times move out of step.\n- LFO 2 DEST Cutoff\n- LFO 2 FREQ 2.5 · 0.27 Hz\n- LFO 2 AMOUNT +1: the hole drifts slowly up and down.\n- REVERB ON lit\n- Reverb MIX 4 · 40 %\n- Reverb DECAY 7 · 70 %: a long, soft tail.",
           "set": {
             "lfo2.dest": "cutoff",
             "lfo2.freq": 2.5,
@@ -459,7 +459,7 @@
         {
           "title": "Bandpass in the middle of STATE",
           "module": "filter",
-          "why": "- Bandpass on, on the FILTER page of the display: the bp lamp lights.\n- STATE 5: the band-pass.\n- CUTOFF 5.5 · 843 Hz, RESONANCE 50 %: a narrow band with a ring to it.\n- Listen for: a thin, nasal, woody tone.",
+          "why": "The filter on band-pass, with a ring to it.\n- Filter Bandpass On: on the FILTER page of the display; the bp lamp lights\n- STATE 5 · band-pass: the band-pass.\n- CUTOFF 5.5 · 843 Hz\n- RESONANCE 5 · 50 %: a narrow band with a ring to it.\n- Listen for: a thin, nasal, woody tone.",
           "set": {
             "vcf.bp": "on",
             "vcf.state": 5,
@@ -470,7 +470,7 @@
         {
           "title": "A pluck on the filter and the volume",
           "module": "env",
-          "why": "- Envelope 1 AMOUNT +2.5, DECAY 3.5 · 75 ms, SUSTAIN 0: the band jumps up and falls back on each note.\n- Envelope 2 DECAY 4.5 · 190 ms, SUSTAIN 0, RELEASE 3.5 · 75 ms: each chord dies away by itself.",
+          "why": "Both envelopes short, with no sustain: a pluck.\n- ENV 1 AMOUNT +2.5: the band jumps up and falls back on each note.\n- ENV 1 DECAY 3.5 · 75 ms\n- ENV 1 SUSTAIN 0 · 0 %\n- ENV 2 DECAY 4.5 · 190 ms\n- ENV 2 SUSTAIN 0 · 0 %\n- ENV 2 RELEASE 3.5 · 75 ms: each chord dies away by itself.",
           "set": {
             "env1.amount": 2.5,
             "env1.decay": 3.5,
@@ -483,7 +483,7 @@
         {
           "title": "Let the touch set the brightness",
           "module": "env",
-          "why": "- Envelope 1 VELOCITY on: soft notes move the filter less.\n- Listen for: the accented chords brighter than the ones between.",
+          "why": "Let velocity scale Envelope 1.\n- ENV 1 VELOCITY lit: soft notes move the filter less.\n- Listen for: the accented chords brighter than the ones between.",
           "set": {
             "env1.vel": true
           }
@@ -532,7 +532,7 @@
         {
           "title": "A triangle for Oscillator 1",
           "module": "osc",
-          "why": "- OSC 1 SAW off, OSC 1 TRIANGLE on: a soft, round tone to modulate.\n- CUTOFF 8 · open enough to hear the metal.",
+          "why": "Oscillator 1 on its triangle, the filter open.\n- OSC 1 SAW off\n- OSC 1 TRIANGLE lit: a soft, round tone to modulate.\n- CUTOFF 8 · 4.6 kHz: open enough to hear the metal",
           "set": {
             "osc1.saw": false,
             "osc1.tri": true,
@@ -542,7 +542,7 @@
         {
           "title": "Oscillator 2 as the modulator",
           "module": "osc",
-          "why": "Oscillator 2 is not heard here: its mixer button stays off. It only drives X-MOD.\n- OSC 2 TRIANGLE on: X-MOD takes Oscillator 2's triangle.\n- FREQUENCY 2 at 43 · +19 st: an octave and a fifth up, a ratio that rings like a bell.\n- X-MOD 4: Oscillator 2 bends Oscillator 1's pitch at audio speed.\n- Listen for: the triangle turning glassy and metallic.",
+          "why": "Oscillator 2 is not heard here: its mixer button stays off. It only drives X-MOD.\n- OSC 2 SAW off\n- OSC 2 TRIANGLE lit: X-MOD takes Oscillator 2's triangle.\n- FREQUENCY 2 43 · +19 st: an octave and a fifth up, a ratio that rings like a bell.\n- X-MOD 4 · 40 %: Oscillator 2 bends Oscillator 1's pitch at audio speed.\n- Listen for: the triangle turning glassy and metallic.",
           "set": {
             "osc2.saw": false,
             "osc2.tri": true,
@@ -553,7 +553,7 @@
         {
           "title": "Let each note ring away",
           "module": "env",
-          "why": "- Envelope 2 DECAY 6.5 · 1.1 s, SUSTAIN 0, RELEASE 6 · 700 ms: a struck note that fades as a bell does.\n- REVERB ON, MIX 35 %.",
+          "why": "A volume envelope that strikes and fades.\n- ENV 2 DECAY 6.5 · 1.1 s\n- ENV 2 SUSTAIN 0 · 0 %\n- ENV 2 RELEASE 6 · 700 ms: a struck note that fades as a bell does.\n- REVERB ON lit\n- Reverb MIX 3.5 · 35 %",
           "set": {
             "env2.decay": 6.5,
             "env2.sustain": 0,
@@ -607,7 +607,7 @@
         {
           "title": "Sync Oscillator 1 to Oscillator 2",
           "module": "osc",
-          "why": "Oscillator 2 stays out of the mixer: it only sets the pitch.\n- SYNC on.\n- FREQUENCY 1 at 36 · +12 st: Oscillator 1 an octave up, so each of its cycles is cut short.\n- Listen for: a hard, buzzing tone at Oscillator 2's pitch.",
+          "why": "Oscillator 2 stays out of the mixer: it only sets the pitch.\n- SYNC lit\n- FREQUENCY 1 36 · +12 st: Oscillator 1 an octave up, so each of its cycles is cut short.\n- Listen for: a hard, buzzing tone at Oscillator 2's pitch.",
           "set": {
             "osc1.sync": true,
             "osc1.freq": 36
@@ -616,7 +616,7 @@
         {
           "title": "Free Envelope 1 with ENV ROUTING",
           "module": "env",
-          "why": "ENV ROUTING's second setting, Aux / Filter+Amp: Envelope 2 now runs both the filter and the volume, and Envelope 1 is free for its own destination.\n- ENV 1 destination Osc 1 Freq, on the display.\n- Envelope 1 AMOUNT +3, DECAY 6 · 700 ms, SUSTAIN 10 %: Oscillator 1's pitch jumps up and sweeps back down.\n- Listen for: the tone tearing downwards at the start of every note.",
+          "why": "ENV ROUTING's second setting, Aux / Filter+Amp: Envelope 2 now runs both the filter and the volume, and Envelope 1 is free for its own destination.\n- ENV ROUTING Env 1 Aux / Env 2 Filter+Amp\n- ENV 1 DEST Osc 1 Freq: on the display\n- ENV 1 AMOUNT +3\n- ENV 1 DECAY 6 · 700 ms\n- ENV 1 SUSTAIN 1 · 10 %: Oscillator 1's pitch jumps up and sweeps back down.\n- Listen for: the tone tearing downwards at the start of every note.",
           "set": {
             "env.routing": "aux-filteramp",
             "env1.dest": "osc1",
@@ -628,7 +628,7 @@
         {
           "title": "Envelope 2 on the filter too",
           "module": "filter",
-          "why": "Envelope 2's AMOUNT sets both its depth on the filter and the loudness.\n- CUTOFF 4 · 304 Hz: with Envelope 2 at full AMOUNT and SUSTAIN, the filter opens wide while the key is held.\n- OVERDRIVE 20 %: a little growl.",
+          "why": "Envelope 2's AMOUNT sets both its depth on the filter and the loudness.\n- CUTOFF 4 · 304 Hz: with Envelope 2 at full AMOUNT and SUSTAIN, the filter opens wide while the key is held.\n- OVERDRIVE 2 · 20 %: a little growl.",
           "set": {
             "vcf.cutoff": 4,
             "drive.amount": 2
@@ -666,21 +666,21 @@
         "bpm": 100,
         "loop": true,
         "steps": [
-          [0.0, 45, 0.4],
+          [0, 45, 0.4],
           [0.5, 45, 0.4],
-          [1.0, 45, 0.4],
+          [1, 45, 0.4],
           [1.5, 45, 0.4],
-          [2.0, 45, 0.4],
+          [2, 45, 0.4],
           [2.5, 45, 0.4],
-          [3.0, 45, 0.4],
+          [3, 45, 0.4],
           [3.5, 45, 0.4],
-          [4.0, 41, 0.4],
+          [4, 41, 0.4],
           [4.5, 41, 0.4],
-          [5.0, 41, 0.4],
+          [5, 41, 0.4],
           [5.5, 41, 0.4],
-          [6.0, 43, 0.4],
+          [6, 43, 0.4],
           [6.5, 43, 0.4],
-          [7.0, 43, 0.4],
+          [7, 43, 0.4],
           [7.5, 43, 0.4]
         ]
       },
@@ -688,7 +688,7 @@
         {
           "title": "Add the sub-oscillator",
           "module": "mixer",
-          "why": "- SUB on: a square an octave below Oscillator 1, at full level on the MIXER LEVELS page.\n- OCTAVE −1: the keyboard drops an octave, into bass range.\n- Listen for: weight under the sawtooth, felt more than heard.",
+          "why": "- Mixer SUB lit: a square an octave below Oscillator 1, at full level on the MIXER LEVELS page.\n- OCTAVE -1: the keyboard drops an octave, into bass range.\n- Listen for: weight under the sawtooth, felt more than heard.",
           "set": {
             "mix.sub": true,
             "kbd.octave": "-1"
@@ -697,7 +697,7 @@
         {
           "title": "A soft pluck on the filter",
           "module": "filter",
-          "why": "- CUTOFF 3 · 154 Hz, RESONANCE 20 %.\n- Envelope 1 AMOUNT +2.5, DECAY 3.5 · 75 ms, SUSTAIN 20 %: a short brightening on each note.\n- Envelope 2 RELEASE 2.5 · 30 ms: the notes stop cleanly.",
+          "why": "A short brightening from Envelope 1, and a clean stop.\n- CUTOFF 3 · 154 Hz\n- RESONANCE 2 · 20 %\n- ENV 1 AMOUNT +2.5\n- ENV 1 DECAY 3.5 · 75 ms\n- ENV 1 SUSTAIN 2 · 20 %: a short brightening on each note.\n- ENV 2 RELEASE 2.5 · 30 ms: the notes stop cleanly.",
           "set": {
             "vcf.cutoff": 3,
             "vcf.resonance": 2,
@@ -753,7 +753,7 @@
         {
           "title": "Stack the voices with UNISON",
           "module": "osc",
-          "why": "- OSC 2 SAW on and the OSC 2 mixer button on.\n- UNISON on: all five voices play each note.\n- DETUNE 3, on the UNISON page of the display: the stacked voices spread apart.\n- Listen for: one note as big as a chord, swirling slightly.",
+          "why": "Both sawtooths, and every voice on each note.\n- OSC 2 SAW lit\n- Mixer OSC 2 lit\n- UNISON lit: all five voices play each note.\n- Unison detune 3: on the UNISON page of the display, so the stacked voices spread apart.\n- Listen for: one note as big as a chord, swirling slightly.",
           "set": {
             "osc2.saw": true,
             "mix.osc2": true,
@@ -764,7 +764,7 @@
         {
           "title": "Filter, glide and grit",
           "module": "glide",
-          "why": "- CUTOFF 6.5 · 1.7 kHz, Envelope 1 AMOUNT +1.5: bright with a little lift.\n- PORTAMENTO on, RATE 1.5: the notes slide into each other.\n- OVERDRIVE 25 %: a growl under the tone.",
+          "why": "A bright filter, glide and a little overdrive.\n- CUTOFF 6.5 · 1.7 kHz\n- ENV 1 AMOUNT +1.5: bright with a little lift.\n- PORTAMENTO lit\n- PORTAMENTO RATE 1.5 · 90 ms: the notes slide into each other.\n- OVERDRIVE 2.5 · 25 %: a growl under the tone.",
           "set": {
             "vcf.cutoff": 6.5,
             "env1.amount": 1.5,
@@ -826,7 +826,7 @@
         {
           "title": "Two pulses, their widths moving",
           "module": "osc",
-          "why": "- OSC 1 SAW off, OSC 1 PULSE on, OSC 2 PULSE on, OSC 2 mixer button on.\n- PULSE WIDTH 2 · 59 %.\n- LFO 2 destination Osc All PW, FREQ 4.2 · 1.49 Hz, AMOUNT +2.5.\n- Listen for: a shimmering, string-like movement inside every chord.",
+          "why": "Both oscillators on their pulses, with LFO 2 sweeping the width of both.\n- OSC 1 SAW off\n- OSC 1 PULSE lit\n- OSC 2 PULSE lit\n- Mixer OSC 2 lit\n- PULSE WIDTH 2 · 59 %\n- LFO 2 DEST Osc All PW\n- LFO 2 FREQ 4.2 · 1.49 Hz\n- LFO 2 AMOUNT +2.5\n- Listen for: a shimmering, string-like movement inside every chord.",
           "set": {
             "osc1.saw": false,
             "osc1.pulse": true,
@@ -841,7 +841,7 @@
         {
           "title": "Bow it in and out",
           "module": "env",
-          "why": "- Envelope 2 ATTACK 4.5 · 190 ms, RELEASE 6 · 700 ms: each chord swells in like bowed strings.\n- CUTOFF 6 · 1.2 kHz: bright but not harsh.",
+          "why": "A slow swell, and a brighter filter.\n- ENV 2 ATTACK 4.5 · 190 ms\n- ENV 2 RELEASE 6 · 700 ms: each chord swells in like bowed strings.\n- CUTOFF 6 · 1.2 kHz: bright but not harsh.",
           "set": {
             "env2.attack": 4.5,
             "env2.release": 6,
@@ -851,7 +851,7 @@
         {
           "title": "Widen it with the chorus",
           "module": "fx",
-          "why": "- EFFECT ON, TYPE Chorus, TIME 30 %, DEPTH/MIX 50 %: a slow stereo chorus.\n- Listen for: the strings spreading across the speakers.",
+          "why": "- EFFECT ON lit\n- Effect TYPE Chorus\n- Effect TIME 3 · 30 %\n- Effect DEPTH/MIX 5 · 50 %: a slow stereo chorus.\n- Listen for: the strings spreading across the speakers.",
           "set": {
             "fx.on": true,
             "fx.type": "chorus",
@@ -898,7 +898,7 @@
         {
           "title": "A resonant, closed filter",
           "module": "filter",
-          "why": "- CUTOFF 3 · 154 Hz, RESONANCE 50 %.\n- Envelope 1 AMOUNT +3, ATTACK 0, DECAY 5 · 300 ms, SUSTAIN 0.\n- Envelope 2 ATTACK 0, DECAY 5 · 300 ms, SUSTAIN 0: each note a short blip.",
+          "why": "Both envelopes short, with no sustain: a blip on each note.\n- CUTOFF 3 · 154 Hz\n- RESONANCE 5 · 50 %\n- ENV 1 AMOUNT +3\n- ENV 1 ATTACK 0 · 1 ms\n- ENV 1 DECAY 5 · 300 ms\n- ENV 1 SUSTAIN 0 · 0 %\n- ENV 2 ATTACK 0 · 1 ms\n- ENV 2 DECAY 5 · 300 ms\n- ENV 2 SUSTAIN 0 · 0 %: each note a short blip.",
           "set": {
             "vcf.cutoff": 3,
             "vcf.resonance": 5,
@@ -914,7 +914,7 @@
         {
           "title": "Loop both envelopes",
           "module": "env",
-          "why": "- REPEAT Env 1+2, on the ENVELOPES page of the display.\n- Listen for: the held note pulsing on its own, about three times a second, the filter blipping with it.\n- DECAY sets the pulse's speed: shorter is faster.",
+          "why": "REPEAT makes the envelopes start again by themselves while the key is held. DECAY sets the pulse's speed: shorter is faster.\n- Env Repeat Env 1+2: on the ENVELOPES page of the display\n- Listen for: the held note pulsing on its own, about three times a second, the filter blipping with it.",
           "set": {
             "env.repeat": "both"
           }
@@ -922,7 +922,7 @@
         {
           "title": "Echo the pulse",
           "module": "fx",
-          "why": "- EFFECT ON, TYPE Stereo delay, TIME 45 %, DEPTH/MIX 30 %, FBACK/MISC 50 %: the echoes fall between the pulses.",
+          "why": "- EFFECT ON lit\n- Effect TYPE Stereo delay\n- Effect TIME 4.5 · 45 %\n- Effect DEPTH/MIX 3 · 30 %\n- Effect FBACK/MISC 5 · 50 %: the echoes fall between the pulses.",
           "set": {
             "fx.on": true,
             "fx.type": "delay",
@@ -970,7 +970,7 @@
         {
           "title": "Noise in place of the oscillators",
           "module": "mixer",
-          "why": "- OSC 1 mixer button off, NOISE on.\n- Noise Pink, on the OSCILLATORS page of the display: darker and rounder than white.\n- Listen for: a soft roar.",
+          "why": "Noise in place of Oscillator 1.\n- Mixer OSC 1 off\n- Mixer NOISE lit\n- Noise type Pink: on the OSCILLATORS page of the display, darker and rounder than white.\n- Listen for: a soft roar.",
           "set": {
             "mix.osc1": false,
             "mix.noise": true,
@@ -980,7 +980,7 @@
         {
           "title": "A narrow, whistling band",
           "module": "filter",
-          "why": "- Bandpass on, STATE 5: the band-pass.\n- CUTOFF 5.5 · 843 Hz, RESONANCE 80 %: a narrow band that whistles.",
+          "why": "- Filter Bandpass On\n- STATE 5 · band-pass: the band-pass.\n- CUTOFF 5.5 · 843 Hz\n- RESONANCE 8 · 80 %: a narrow band that whistles.",
           "set": {
             "vcf.bp": "on",
             "vcf.state": 5,
@@ -991,7 +991,7 @@
         {
           "title": "Gusts from LFO 1",
           "module": "lfo",
-          "why": "- LFO 1 destination Cutoff, FREQ 2.2 · 0.20 Hz, AMOUNT +3: the band rises and falls every few seconds.\n- Envelope 2 ATTACK 6.5 · 1.1 s, RELEASE 7 · 1.6 s: the wind fades in and out.",
+          "why": "LFO 1 sweeps the cutoff slowly, and the volume swells in and out.\n- LFO 1 DEST Cutoff\n- LFO 1 FREQ 2.2 · 0.20 Hz\n- LFO 1 AMOUNT +3: the band rises and falls every few seconds.\n- ENV 2 ATTACK 6.5 · 1.1 s\n- ENV 2 RELEASE 7 · 1.6 s: the wind fades in and out.",
           "set": {
             "lfo1.dest": "cutoff",
             "lfo1.freq": 2.2,
@@ -1045,7 +1045,7 @@
         {
           "title": "A plucked, filtered sawtooth",
           "module": "filter",
-          "why": "- CUTOFF 3 · 154 Hz, RESONANCE 35 %.\n- Envelope 1 AMOUNT +3, DECAY 3.5 · 75 ms, SUSTAIN 10 %: a quick wah on each note.\n- Envelope 2 DECAY 4.5, SUSTAIN 40 %, RELEASE 2.5: short and clipped.",
+          "why": "A quick wah from Envelope 1, and a short volume envelope.\n- CUTOFF 3 · 154 Hz\n- RESONANCE 3.5 · 35 %\n- ENV 1 AMOUNT +3: a quick wah on each note.\n- ENV 1 DECAY 3.5 · 75 ms\n- ENV 1 SUSTAIN 1 · 10 %\n- ENV 2 DECAY 4.5 · 190 ms\n- ENV 2 SUSTAIN 4 · 40 %\n- ENV 2 RELEASE 2.5 · 30 ms: short and clipped.",
           "set": {
             "vcf.cutoff": 3,
             "vcf.resonance": 3.5,
@@ -1060,7 +1060,7 @@
         {
           "title": "Oscillator 2 past the filter",
           "module": "osc",
-          "why": "- OSC 2 SAW off, OSC 2 PULSE on, FREQUENCY 2 at 36 · +12 st.\n- OSC 2 mixer button on, at 40 % on the MIXER LEVELS page.\n- OSC 2 BYP On, on the OSCILLATORS page: Oscillator 2 goes straight to the VCA.\n- Listen for: a steady, bright edge over the wah, which the filter does not touch.",
+          "why": "Oscillator 2 on its pulse, an octave up, round the filter.\n- OSC 2 SAW off\n- OSC 2 PULSE lit\n- FREQUENCY 2 36 · +12 st\n- Mixer OSC 2 lit\n- OSC 2 level 4 · 40 %: on the MIXER LEVELS page\n- Osc 2 Filter Bypass On: on the OSCILLATORS page, so Oscillator 2 goes straight to the VCA.\n- Listen for: a steady, bright edge over the wah, which the filter does not touch.",
           "set": {
             "osc2.saw": false,
             "osc2.pulse": true,
@@ -1119,7 +1119,7 @@
         {
           "title": "A short, plucky note",
           "module": "env",
-          "why": "- CUTOFF 5 · 600 Hz, Envelope 1 AMOUNT +2, DECAY 3.5 · 75 ms, SUSTAIN 10 %.\n- Envelope 2 DECAY 4 · 120 ms, SUSTAIN 0, RELEASE 3 · 48 ms: each arpeggio note a short blip.",
+          "why": "A half-open filter, and short envelopes.\n- CUTOFF 5 · 600 Hz\n- ENV 1 AMOUNT +2\n- ENV 1 DECAY 3.5 · 75 ms\n- ENV 1 SUSTAIN 1 · 10 %\n- ENV 2 DECAY 4 · 120 ms\n- ENV 2 SUSTAIN 0 · 0 %\n- ENV 2 RELEASE 3 · 48 ms: each arpeggio note a short blip.",
           "set": {
             "vcf.cutoff": 5,
             "env1.amount": 2,
@@ -1133,7 +1133,7 @@
         {
           "title": "Turn the arpeggiator on",
           "module": "mode",
-          "why": "- ARPEGGIATOR ON, MODE Up, OCTAVE 2: the held chord plays upwards, note by note, through two octaves.\n- BPM 118, CLK DIVIDE 1/16: sixteenth notes.\n- Listen for: a running pattern from each held chord.",
+          "why": "- ARPEGGIATOR ON lit\n- Arpeggiator MODE Up\n- Arpeggiator OCTAVE 2 octaves: the held chord plays upwards, note by note, through two octaves.\n- BPM 118 · 118 BPM\n- CLK DIVIDE 1/16: sixteenth notes.\n- Listen for: a running pattern from each held chord.",
           "set": {
             "arp.on": true,
             "arp.mode": "up",
@@ -1145,7 +1145,7 @@
         {
           "title": "Echo it with the BBD delay",
           "module": "fx",
-          "why": "- EFFECT ON, TYPE BBD delay, TIME 50 %, DEPTH/MIX 35 %, FBACK/MISC 50 %.\n- Listen for: each note followed by darker repeats.",
+          "why": "- EFFECT ON lit\n- Effect TYPE BBD delay\n- Effect TIME 5 · 50 %\n- Effect DEPTH/MIX 3.5 · 35 %\n- Effect FBACK/MISC 5 · 50 %\n- Listen for: each note followed by darker repeats.",
           "set": {
             "fx.on": true,
             "fx.type": "bbd",
@@ -1197,7 +1197,7 @@
         {
           "title": "A struck note",
           "module": "env",
-          "why": "- CUTOFF 8 · 4.6 kHz: open.\n- Envelope 2 DECAY 4.5 · 190 ms, SUSTAIN 0, RELEASE 4: each note a hit that dies away.",
+          "why": "An open filter, and a volume envelope that dies away.\n- CUTOFF 8 · 4.6 kHz: open.\n- ENV 2 DECAY 4.5 · 190 ms\n- ENV 2 SUSTAIN 0 · 0 %\n- ENV 2 RELEASE 4 · 120 ms: each note a hit that dies away.",
           "set": {
             "vcf.cutoff": 8,
             "env2.decay": 4.5,
@@ -1208,7 +1208,7 @@
         {
           "title": "Ring-modulate it",
           "module": "fx",
-          "why": "- EFFECT ON, TYPE Ring mod.\n- TIME 60 %: the ring modulator's own tone, about 320 Hz.\n- DEPTH/MIX 80 %: mostly the ring-modulated sound.\n- Listen for: the notes turning to clanging, out-of-tune metal.",
+          "why": "- EFFECT ON lit\n- Effect TYPE Ring mod\n- Effect TIME 6 · 60 %: the ring modulator's own tone, about 320 Hz.\n- Effect DEPTH/MIX 8 · 80 %: mostly the ring-modulated sound.\n- Listen for: the notes turning to clanging, out-of-tune metal.",
           "set": {
             "fx.on": true,
             "fx.type": "ring",
@@ -1277,7 +1277,7 @@
         {
           "title": "An organ tone",
           "module": "osc",
-          "why": "- OSC 1 TRIANGLE on beside its sawtooth.\n- OSC 2 SAW off, OSC 2 TRIANGLE on, FREQUENCY 2 at 36 · +12 st, OSC 2 mixer button on: an octave above, like an organ's 4′ drawbar.",
+          "why": "Triangles on both oscillators, Oscillator 2 an octave up.\n- OSC 1 TRIANGLE lit: beside its sawtooth\n- OSC 2 SAW off\n- OSC 2 TRIANGLE lit\n- FREQUENCY 2 36 · +12 st\n- Mixer OSC 2 lit: an octave above, like an organ's 4′ drawbar.",
           "set": {
             "osc1.tri": true,
             "osc2.saw": false,
@@ -1289,7 +1289,7 @@
         {
           "title": "Gate the VCA with ENV ROUTING",
           "module": "env",
-          "why": "- ENV ROUTING on its third setting, Aux / Filter+Gate: the volume is on while the key is down and off when it comes up.\n- Envelope 2 AMOUNT +2, DECAY 3 · 48 ms, SUSTAIN 0: Envelope 2 now only blips the filter.\n- CUTOFF 4 · 304 Hz.\n- Listen for: short, square-edged chords with a little pop on each.",
+          "why": "ENV ROUTING on its third setting, so the volume follows the keys and Envelope 2 only moves the filter.\n- ENV ROUTING Env 1 Aux / Env 2 Filter+Gate: its third setting: the volume is on while the key is down and off when it comes up.\n- ENV 2 AMOUNT +2\n- ENV 2 DECAY 3 · 48 ms\n- ENV 2 SUSTAIN 0 · 0 %: Envelope 2 now only blips the filter.\n- CUTOFF 4 · 304 Hz\n- Listen for: short, square-edged chords with a little pop on each.",
           "set": {
             "env.routing": "aux-filtergate",
             "env2.amount": 2,
@@ -1351,7 +1351,7 @@
         {
           "title": "Two sawtooths, faded in",
           "module": "env",
-          "why": "- OSC 2 SAW on, OSC 2 mixer button on, OSC 2 DETUNE +0.4 · +3.9 cents.\n- Envelope 2 ATTACK 6.5 · 1.1 s, RELEASE 7 · 1.6 s.",
+          "why": "Two sawtooths, a little apart, swelling in and out.\n- OSC 2 SAW lit\n- Mixer OSC 2 lit\n- OSC 2 DETUNE 0.4 · +3.9 cents\n- ENV 2 ATTACK 6.5 · 1.1 s\n- ENV 2 RELEASE 7 · 1.6 s",
           "set": {
             "osc2.saw": true,
             "mix.osc2": true,
@@ -1363,7 +1363,7 @@
         {
           "title": "Let the filter bloom",
           "module": "filter",
-          "why": "- CUTOFF 3.5 · 216 Hz.\n- Envelope 1 AMOUNT +2, ATTACK 7 · 1.6 s, DECAY 7, SUSTAIN 40 %, RELEASE 7: the filter opens slowly with each chord.",
+          "why": "Envelope 1 opens the filter slowly.\n- CUTOFF 3.5 · 216 Hz\n- ENV 1 AMOUNT +2\n- ENV 1 ATTACK 7 · 1.6 s\n- ENV 1 DECAY 7 · 1.6 s\n- ENV 1 SUSTAIN 4 · 40 %\n- ENV 1 RELEASE 7 · 1.6 s: the filter opens slowly with each chord.",
           "set": {
             "vcf.cutoff": 3.5,
             "env1.amount": 2,
@@ -1376,7 +1376,7 @@
         {
           "title": "Age it, and give it a room",
           "module": "fx",
-          "why": "- VINTAGE 50 %: each voice wanders slightly out of tune on its own.\n- REVERB ON, MIX 40 %, SIZE 70 %, DECAY 70 %.\n- Listen for: a wider, warmer chord, slightly unsteady, far away.",
+          "why": "- VINTAGE 5 · 50 %: each voice wanders slightly out of tune on its own.\n- REVERB ON lit\n- Reverb MIX 4 · 40 %\n- Reverb SIZE 7 · 70 %\n- Reverb DECAY 7 · 70 %\n- Listen for: a wider, warmer chord, slightly unsteady, far away.",
           "set": {
             "voice.vintage": 5,
             "rev.on": true,
