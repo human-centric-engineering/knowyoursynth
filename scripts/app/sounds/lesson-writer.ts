@@ -19,7 +19,7 @@ import type {
   SynthDef,
   SynthModule,
 } from '@/lib/app/synths/contract';
-import { presetState } from '@/lib/app/synths/lib/patch';
+import { formatValue, presetState } from '@/lib/app/synths/lib/patch';
 
 /** One step of a sound, before its readouts are written. */
 export interface StepSpec {
@@ -104,13 +104,18 @@ function isUi(def: SynthDef, id: string): boolean {
 export function readout(def: SynthDef, id: string, v: ControlValue, values: ControlValues): string {
   const c = def.controls.find((x) => x.id === id);
   if (!c) throw new Error(`${def.id}: no control ${id}`);
-  const name = c.name ?? c.label ?? id;
-  // a button lights when on; a switch (slide, rocker, toggle) is just on
-  if (c.kind === 'bool') return `${name} ${v ? (c.type === 'button' ? 'lit' : 'on') : 'off'}`;
+  // a label printed on two lines on the panel (`CUTOFF` over `FREQUENCY`) is one name
+  const name = (c.name ?? c.label ?? id).replace(/\s*\n\s*/g, ' ');
+  if (c.kind === 'bool') {
+    // a button lights when on, by its printed name (`GLIDE ON lit`); a switch (slide, rocker, toggle) is just on,
+    // and one named for its on (`Osc 1 on`) says it once: `Osc 1 on`, `Osc 1 off`
+    if (c.type === 'button') return `${name} ${v ? 'lit' : 'off'}`;
+    return `${name.replace(/\s+on$/i, '')} ${v ? 'on' : 'off'}`;
+  }
   if (c.kind === 'enum') {
     if ('fmt' in c && c.fmt) return `${name} ${(c.fmt as (x: ControlValue) => string)(v)}`;
-    const o = 'options' in c ? c.options?.find((x) => x.v === v) : undefined;
-    return `${name} ${o?.label || String(v)}`;
+    // as the panel prints it: an option drawn as a wave, with no label of its own, by the wave's name (`Square`)
+    return `${name} ${formatValue(c, v, values)}`;
   }
   if (typeof v !== 'number') throw new Error(`${def.id}: ${id} takes a number`);
   const shown = 'fmt' in c && c.fmt ? c.fmt(v, values) : '';
