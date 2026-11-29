@@ -447,6 +447,10 @@
       "pattern": "researched:vangelis/chariots-of-fire-melody"
     },
     {
+      "sound": "deckards-dream/dd-dream-brass",
+      "pattern": "researched:vangelis/blade-runner-end-titles-chords-low"
+    },
+    {
       "sound": "deepmind-12d/acid-bass",
       "pattern": "researched:phuture/acid-tracks-line"
     },
