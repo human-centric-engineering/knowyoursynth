@@ -548,38 +548,56 @@ describe('strings', () => {
     expect(lo).toBeGreaterThan(0.15);
   });
 
-  it('jumps across several registrations at once without a click (t-342 review)', () => {
-    // WAVE from Violin/Viola straight to Cello: the bank still heard takes the new registration with its state kept
-    const o = createMacroOsc(SR);
-    const inc = 220 / SR;
-    let ph = 0,
-      last = 0,
-      worst = 0;
-    o.set(at('strings', 0.1, 0.5, 0));
-    for (let i = 0; i < 9600; i++) {
-      const w = i < 4800 ? 0.1 : 0.5;
-      const y = o.step(inc, ph, w, 0.5, 0, i === 0);
-      // the step at the jump, against the largest step the steady tone takes
-      if (i > 2400) worst = Math.max(worst, Math.abs(y - last) / (i === 4800 ? 1 : 1));
-      if (i === 4799) expect(worst).toBeGreaterThan(0);
-      last = y;
-      ph += inc;
-      ph -= Math.floor(ph);
+  it.each([
+    [0.1, 0.5],
+    [0.8, 0],
+    [0, 1],
+  ])(
+    'ramps a bank’s registration when WAVE jumps from %s to %s, so there is no click (t-343)',
+    (from, to) => {
+      // the largest sample-to-sample step in the 2 ms after the jump, away from the waveform's own edges (its resets at
+      // phase 0 and 0.5), against the same steps of the tone that stays put: a level or mix switched in one sample steps
+      // far past them
+      const steps = (jump: boolean): number => {
+        const o = createMacroOsc(SR);
+        o.set(at('strings', from, 0.5, 0));
+        const inc = 233 / SR;
+        let ph = 0,
+          last = 0,
+          worst = 0;
+        for (let i = 0; i < 4896; i++) {
+          const y = o.step(inc, ph, jump && i >= 4800 ? to : from, 0.5, 0, i === 0);
+          const nearEdge = ph < 0.05 || Math.abs(ph - 0.5) < 0.05 || ph > 0.95;
+          if (i >= 4800 && !nearEdge) worst = Math.max(worst, Math.abs(y - last));
+          last = y;
+          ph += inc;
+          ph -= Math.floor(ph);
+        }
+        return worst;
+      };
+      expect(steps(true)).toBeLessThan(steps(false) * 3 + 0.01);
     }
-    const o2 = createMacroOsc(SR);
-    o2.set(at('strings', 0.1, 0.5, 0));
-    ph = 0;
-    last = 0;
-    let steady = 0;
-    for (let i = 0; i < 9600; i++) {
-      const y = o2.step(inc, ph, 0.1, 0.5, 0, i === 0);
-      if (i > 2400) steady = Math.max(steady, Math.abs(y - last));
-      last = y;
-      ph += inc;
-      ph -= Math.floor(ph);
-    }
-    // the sample-to-sample change across the jump stays within what the steady tone itself does
-    expect(worst).toBeLessThan(steady * 1.5);
+  );
+
+  it('stays under full scale at every registration, blend, TIMBRE and SHAPE from C1 to C8 (t-343)', () => {
+    // the registrations are trimmed to one loudness at middle C; higher up a formant can land on a harmonic
+    let worst = 0;
+    for (let w = 0; w <= 1.0001; w += 0.1)
+      for (const t of [0, 0.5, 1])
+        for (const sh of [0, 1])
+          for (let n = 24; n <= 108; n += 6) {
+            const o = createMacroOsc(SR);
+            o.set(at('strings', w, t, sh));
+            const inc = (440 * 2 ** ((n - 69) / 12)) / SR;
+            let ph = 0;
+            for (let i = 0; i < 4800; i++) {
+              const y = o.step(inc, ph, w, t, sh, i === 0);
+              if (i > 1200) worst = Math.max(worst, Math.abs(y));
+              ph += inc;
+              ph -= Math.floor(ph);
+            }
+          }
+    expect(worst).toBeLessThan(1);
   });
 
   it('blends between neighbouring registrations rather than jumping', () => {

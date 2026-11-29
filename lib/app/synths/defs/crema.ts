@@ -1236,11 +1236,11 @@ const fxSpeed = (v: number): number => expMap(clamp(v, 0, 10) / 10, 0.05, 5);
 const delayMs = (v: number): number => expMap(clamp(v, 0, 10) / 10, 20, 1500);
 const CONTROL_SAYS: Record<string, [string, string]> = {
   bypass: ['', ''],
-  chorus: ['speed', 'feedback'],
+  chorus: ['speed', 'not modelled'],
   flanger: ['speed', 'feedback'],
   phaser: ['speed', 'feedback'],
-  tremolo: ['speed', 'shape'],
-  drive: ['drive', 'type'],
+  tremolo: ['speed', 'not modelled'],
+  drive: ['drive', 'not modelled'],
   delay: ['feedback', 'left tap'],
 };
 const AMOUNT_SAYS: Record<string, [string, string]> = {
@@ -1248,8 +1248,8 @@ const AMOUNT_SAYS: Record<string, [string, string]> = {
   chorus: ['mix', 'depth'],
   flanger: ['mix', 'depth'],
   phaser: ['mix', 'depth'],
-  tremolo: ['depth', 'smoothing'],
-  drive: ['mix', 'gain'],
+  tremolo: ['depth', 'not modelled'],
+  drive: ['on', 'gain'],
   delay: ['mix', 'damping'],
 };
 const fxReadout =
@@ -1257,6 +1257,9 @@ const fxReadout =
     const k = fxKind(String(values?.['fx1.type'] ?? 'bypass'));
     const said = (which === 'control' ? CONTROL_SAYS : AMOUNT_SAYS)[k]?.[shift ? 1 : 0];
     if (!said) return fmt10(v);
+    if (said === 'not modelled') return said;
+    // the Drive is all or nothing here: any Amount plays it full
+    if (said === 'on') return v > 0 ? 'on' : 'off';
     if (said === 'speed') return `speed ${fmtHz(fxSpeed(v))}`;
     if (said === 'left tap') return `left tap ${fmtTime(delayMs(v) / 1000)}`;
     return `${said} ${fmt10(v)}`;

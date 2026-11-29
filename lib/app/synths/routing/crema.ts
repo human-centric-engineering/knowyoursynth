@@ -239,8 +239,9 @@ export const routing: SynthRouting = {
       module: 'mode',
       symbol: 'midi',
       meter: 'gate',
+      controls: ['tex.velo_sens', 'lines.velo_sens'],
       description:
-        'Notes, velocity, the pitch wheel and the mod wheel, from MIDI or USB: the Crema has no keyboard. Here the app’s keyboard and MIDI input play it.',
+        'Notes, velocity, the pitch wheel and the mod wheel, from MIDI or USB: the Crema has no keyboard. Here the app’s keyboard and MIDI input play it. Each engine’s Velo Sens sets how hard a key must be struck on the hardware; the app plays both engines at one loudness, so it is not modelled.',
       specs: [{ label: 'Inputs', value: '3.5 mm TRS MIDI, USB-C' }],
     },
     {
@@ -269,13 +270,7 @@ export const routing: SynthRouting = {
       name: 'Engine routing and split',
       module: 'mode',
       symbol: 'util',
-      controls: [
-        'route.split',
-        'tex.transpose',
-        'lines.transpose',
-        'tex.velo_sens',
-        'lines.velo_sens',
-      ],
+      controls: ['route.split', 'tex.transpose', 'lines.transpose'],
       description:
         'Every note goes to both engines, or with a split set, Texture below the split note and Lines from it up. Each engine has its own transpose. MIDI channels, Min and Max Note and velocity are not modelled.',
       specs: [{ label: 'Voices', value: '8 per engine (Streichfett up to 128)' }],
@@ -381,7 +376,7 @@ export const routing: SynthRouting = {
       passes: true,
       controls: ['tex_mix.volume', 'tex_mix.pan', 'tex.send'],
       description:
-        'The Texture engine’s volume, opened by its Amp envelope, and where it goes: Effect, the shimmer reverb or straight out. Pan is not modelled.',
+        'The Texture engine’s volume, opened by its Amp envelope, and where it goes: Effect, the shimmer reverb or straight out. While Texture sounds, its Send To carries Lines too in the app. Pan is not modelled.',
     },
     {
       id: 'lines',
@@ -420,7 +415,7 @@ export const routing: SynthRouting = {
       passes: true,
       controls: ['lines_mix.volume', 'lines_mix.pan', 'lines.send'],
       description:
-        'The Lines engine’s volume and where it goes: Effect, the shimmer reverb or straight out. Pan is not modelled.',
+        'The Lines engine’s volume and where it goes: Effect, the shimmer reverb or straight out. Drawn as on the hardware, each engine with its own Send To; in the app both follow one, Texture’s while Texture sounds and Lines’ only while it is silent. Pan is not modelled.',
     },
     {
       id: 'fx1',
