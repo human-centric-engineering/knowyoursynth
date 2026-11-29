@@ -337,7 +337,7 @@ describe('toSoundSpec', () => {
     // the Subharmonicon's `RHYTHM 1 SEQ 1 lit` is a switch's readout, though it names both ends of a cable
     const shc = defOf('subharmonicon');
     const sounds = library('subharmonicon');
-    // every sound its specs write: the manual's guided start and ten sheets, and the designed ones
+    // every sound its specs write: the manual's guided start and nine sheets, and the designed ones
     expect(sounds).toHaveLength(FAMILIES.flat().length + 1 + SHEETS.length);
     const converted = sounds.map((s) => toSoundSpec(shc, s));
     expect(converted.flatMap((c) => c.moved)).toEqual([]);
