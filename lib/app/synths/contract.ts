@@ -1691,11 +1691,20 @@ export interface OscParams {
  *   (a e i o u), `timbre` a formant shift of an octave down to an octave up.
  * - `modal`: eight modes struck by each note; `wave` their inharmonicity, `timbre` the strike's brightness and (past
  *   half way) a dust of random strikes, `shape` how long they ring (0.05 to 10 s).
+ * - `bank`: table `table` of the wave bank (`audio/wavebank.ts`: 0–63 the Waldorf Protein's 64 tables in its order,
+ *   reasoned from their names, then 64 triangle, 65 square, 66 saw); `timbre` the position in it, `shape` a chorus,
+ *   `wave` unused.
+ *
+ * Oscillators 1 and 2, in any model, also take dests `wave1` / `wave2` on their `timbre`, so each can be swept on its
+ * own while `mTimbre` sweeps every macro oscillator (the Protein's Wave 1 and Wave 2 matrix targets). On an oscillator
+ * that also mixes `ovt` (or another wave that dest moves), the one route moves both.
  *
  * Every table, curve and range is reasoned, not measured: the MicroFreak manual describes each setting in a line.
  */
 export interface MacroOscParams {
-  model: 'wavetable' | 'harmo' | 'pluck' | 'formant' | 'speech' | 'modal';
+  model: 'wavetable' | 'harmo' | 'pluck' | 'formant' | 'speech' | 'modal' | 'bank';
+  /** `bank` only: the table, 0..66 (whole numbers). */
+  table?: number;
   wave: number;
   timbre: number;
   shape: number;

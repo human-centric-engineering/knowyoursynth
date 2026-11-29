@@ -20,6 +20,13 @@ import type {
   OscParams,
 } from '@/lib/app/synths/contract';
 import { createMacroOsc } from '@/lib/app/synths/audio/macro-osc';
+import {
+  BANK_BASIC,
+  BANK_TABLES,
+  FEEDBACK_MAX,
+  feedback,
+  WAVEBANK,
+} from '@/lib/app/synths/audio/wavebank';
 import { allFinite, monoParams, render, rms } from '@/tests/unit/lib/app/synths/audio/render';
 
 const SR = 48000;
@@ -152,6 +159,173 @@ describe('wavetable', () => {
     // C8 (4186 Hz): a saw's harmonics past Nyquist would fold back below the fundamental
     const b = play(at('wavetable', 0, 0, 0), [], 108);
     expect(band(b, 200, 3000)).toBeLessThan(power(b, 4186.01) * 1e-3);
+  });
+});
+
+describe('bank', () => {
+  const bank = (table: number, timbre = 0, shape = 0): MacroOscParams => ({
+    model: 'bank',
+    table,
+    wave: 0,
+    timbre,
+    shape,
+  });
+
+  it('holds the Protein’s 64 tables in its order, then a triangle, square and saw', () => {
+    expect(BANK_TABLES).toBe(64);
+    expect(WAVEBANK).toHaveLength(67);
+    expect(WAVEBANK[0].name).toBe('Resonant');
+    expect(WAVEBANK[32].name).toBe('SawSync1');
+    expect(WAVEBANK[63].name).toBe('Chorus 2');
+    expect(
+      [BANK_BASIC.tri, BANK_BASIC.square, BANK_BASIC.saw].map((i) => WAVEBANK[i].name)
+    ).toEqual(['Triangle', 'Square', 'Sawtooth']);
+    expect(new Set(WAVEBANK.map((t) => t.name)).size).toBe(67);
+  });
+
+  it.each(Array.from({ length: 64 }, (_, i) => i))(
+    'table %i sounds under full scale, and its first and last positions differ',
+    (i) => {
+      const first = play(bank(i, 0), [], NOTE, 4800);
+      const last = play(bank(i, 1), [], NOTE, 4800);
+      for (const b of [first, last]) {
+        expect(allFinite(b)).toBe(true);
+        expect(rms(b)).toBeGreaterThan(0.01);
+        expect(peak(b)).toBeLessThan(1);
+      }
+      expect(maxDiff(first, last)).toBeGreaterThan(0.05);
+    }
+  );
+
+  it('plays the basic waves the same at every position', () => {
+    for (const i of [BANK_BASIC.tri, BANK_BASIC.square, BANK_BASIC.saw]) {
+      expect(
+        maxDiff(play(bank(i, 0), [], NOTE, 4800), play(bank(i, 1), [], NOTE, 4800))
+      ).toBeLessThan(1e-4);
+    }
+    const sq = play(bank(BANK_BASIC.square));
+    const saw = play(bank(BANK_BASIC.saw));
+    expect(power(sq, 2 * F0)).toBeLessThan(power(sq, F0) * 1e-3);
+    expect(power(saw, 2 * F0)).toBeGreaterThan(power(saw, F0) * 0.1);
+  });
+
+  it('sweeps Resonant’s peak up the harmonics with the position', () => {
+    const low = play(bank(0, 0.1));
+    const high = play(bank(0, 0.9));
+    // the peak sits near harmonic 5 at 0.1 and near 29 at 0.9
+    expect(power(low, 5 * F0)).toBeGreaterThan(power(high, 5 * F0));
+    expect(power(high, 29 * F0)).toBeGreaterThan(power(low, 29 * F0) * 10);
+  });
+
+  it('stays band-limited high up the keyboard', () => {
+    const b = play(bank(BANK_BASIC.saw), [], 108);
+    expect(band(b, 200, 3000)).toBeLessThan(power(b, 4186.01) * 1e-3);
+  });
+
+  it('holds a table number out of range to the ends', () => {
+    expect(maxDiff(play(bank(-3), [], NOTE, 4800), play(bank(0), [], NOTE, 4800))).toBeLessThan(
+      1e-6
+    );
+    expect(maxDiff(play(bank(99), [], NOTE, 4800), play(bank(66), [], NOTE, 4800))).toBeLessThan(
+      1e-6
+    );
+  });
+
+  it('adds the detuned chorus with SHAPE, still under full scale', () => {
+    const dry = play(bank(BANK_BASIC.saw, 0, 0));
+    const wet = play(bank(BANK_BASIC.saw, 0, 1));
+    expect(maxDiff(dry, wet)).toBeGreaterThan(0.05);
+    expect(peak(wet)).toBeLessThan(1);
+  });
+
+  it('solves Feedback exactly at its top, so the wave has no jumps', () => {
+    expect(FEEDBACK_MAX).toBeLessThan(1);
+    let prev = feedback(0, FEEDBACK_MAX);
+    for (let i = 1; i <= 4096; i++) {
+      const t = i / 4096;
+      const y = feedback(t, FEEDBACK_MAX);
+      expect(Math.abs(y - Math.sin(2 * Math.PI * t + FEEDBACK_MAX * y))).toBeLessThan(1e-9);
+      expect(Math.abs(y - prev)).toBeLessThan(0.1);
+      prev = y;
+    }
+  });
+
+  it('puts ResoHrms’ peaks every fourth harmonic at its first position', () => {
+    const s = WAVEBANK[24].def;
+    if (!('s' in s)) throw new Error('ResoHrms is spectral');
+    // peaks at 2, 6, 10 …; the harmonics between sit at the floor
+    for (const h of [2, 6, 10, 14]) expect(s.s(h, 0) * h).toBeGreaterThan(2);
+    for (const h of [4, 8, 12]) expect(s.s(h, 0) * h).toBeLessThan(0.5);
+  });
+
+  it('stays near a peak of 1 at every corner of TIMBRE and SHAPE, in every table', () => {
+    // a frame is set to a peak of 1 with all its harmonics; a mip level that drops the top ones can ring a little
+    // past it, so the bound is a little over 1 (the engine's oscillator level keeps it well under full scale)
+    let top = 0;
+    for (let i = 0; i < WAVEBANK.length; i++)
+      for (const t of [0, 0.5, 1])
+        for (const sh of [0, 0.5, 1]) {
+          const b = raw(bank(i, t, sh), F0, 4800);
+          expect(allFinite(b)).toBe(true);
+          top = Math.max(top, peak(b));
+        }
+    expect(top).toBeLessThan(1.1);
+  });
+
+  it('plays PulSweep at its first position as loud as the Square', () => {
+    // a pulse given in time, not its harmonic levels on sines (which peak high and normalise quiet)
+    const pul = rms(play(bank(5, 0)));
+    const sq = rms(play(bank(BANK_BASIC.square)));
+    expect(pul / sq).toBeGreaterThan(0.9);
+    expect(pul / sq).toBeLessThan(1.1);
+  });
+
+  it('moves with dest mTimbre and leaves WAVE alone', () => {
+    const knob = play(bank(4, 0.8));
+    const routed = play(bank(4, 0.2), [{ src: 'one', dst: 'mTimbre', amt: 0.6 }]);
+    expect(maxDiff(knob, routed)).toBeLessThan(1e-4);
+    const wave = play({ ...bank(4, 0.5), wave: 1 });
+    expect(maxDiff(wave, play(bank(4, 0.5)))).toBeLessThan(1e-6);
+  });
+});
+
+describe('dests wave1 and wave2 on two macro oscillators', () => {
+  /** Two bank oscillators on different tables, each alone at a time (the other's level 0), open voice. */
+  function two(routes: EngineRoute[], solo: 0 | 1): Float32Array {
+    const o = (table: number, on: boolean): OscParams => ({
+      level: on ? 0.4 : 0,
+      mix: { macro: 1 },
+      semi: 0,
+      macro: { model: 'bank', table, wave: 0, timbre: 0.2, shape: 0 },
+    });
+    const p: EngineParams = monoParams({
+      osc: [o(6, solo === 0), o(3, solo === 1)],
+      filter: { type: 'svf', mode: 'lp', cutoff: 20000, res: 0, envAmt: 0, envSrc: 'env1', kbd: 0 },
+      vca: { envSrc: 'none', bias: 1 },
+      routes,
+    });
+    return render(p, {
+      sr: SR,
+      len: 4800,
+      events: [[0, { type: 'noteOn', n: NOTE, v: 0.9 }]],
+      seed: SEED,
+    }).out;
+  }
+
+  it('moves only its own oscillator’s position', () => {
+    const r1: EngineRoute[] = [{ src: 'one', dst: 'wave1', amt: 0.6 }];
+    // oscillator 1 moves, oscillator 2 does not
+    expect(maxDiff(two(r1, 0), two([], 0))).toBeGreaterThan(0.05);
+    expect(maxDiff(two(r1, 1), two([], 1))).toBeLessThan(1e-6);
+    const r2: EngineRoute[] = [{ src: 'one', dst: 'wave2', amt: 0.6 }];
+    expect(maxDiff(two(r2, 1), two([], 1))).toBeGreaterThan(0.05);
+    expect(maxDiff(two(r2, 0), two([], 0))).toBeLessThan(1e-6);
+  });
+
+  it('while mTimbre moves both', () => {
+    const r: EngineRoute[] = [{ src: 'one', dst: 'mTimbre', amt: 0.6 }];
+    expect(maxDiff(two(r, 0), two([], 0))).toBeGreaterThan(0.05);
+    expect(maxDiff(two(r, 1), two([], 1))).toBeGreaterThan(0.05);
   });
 });
 

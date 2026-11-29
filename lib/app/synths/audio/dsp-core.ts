@@ -639,6 +639,8 @@ function createVoice(
   let ovtInOn = false;
   /** Whether anything reaches dests `mWave`, `mTimbre` or `mShape`, so a `mix.macro` oscillator skips them otherwise. */
   let macOn = false;
+  /** Whether anything reaches dests `wave1` / `wave2`, which a `mix.macro` oscillator 1 / 2 adds to its TIMBRE. */
+  let macWaveOn = false;
   /** Whether anything reaches dest `env2Rate` / `env1DecRate`, so the envelopes skip them otherwise. */
   let env2RateOn = false,
     env1DecOn = false,
@@ -1077,6 +1079,7 @@ function createVoice(
     if (!mmOn) fPrevBp = fPrevHp = 0;
     ovtInOn = fed(DI.ovtIn);
     macOn = fed(DI.mWave) || fed(DI.mTimbre) || fed(DI.mShape);
+    macWaveOn = fed(DI.wave1) || fed(DI.wave2);
     env2RateOn = fed(DI.env2Rate);
     env1DecOn = fed(DI.env1DecRate);
     env1RateOn = fed(DI.env1Rate);
@@ -2961,7 +2964,7 @@ function createVoice(
                 o.inc,
                 o.phase,
                 o.macW + (macOn ? ev(DI.mWave) : 0),
-                o.macT + (macOn ? ev(DI.mTimbre) : 0),
+                o.macT + (macOn ? ev(DI.mTimbre) : 0) + (k < 2 && macWaveOn ? ev(DI.wave1 + k) : 0),
                 o.macS + (macOn ? ev(DI.mShape) : 0),
                 noteHit
               ) * o.macro;
