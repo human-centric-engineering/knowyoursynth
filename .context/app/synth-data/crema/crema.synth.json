@@ -1,0 +1,3752 @@
+{
+  "schema_version": "0.13.0",
+  "device": {
+    "id": "waldorf-crema",
+    "manufacturer": "Waldorf Music GmbH (Remagen, Germany)",
+    "model": "Crema Ensemble",
+    "category": "Compact digital desktop ensemble/pad synthesiser with Texture and Lines engines",
+    "based_on": "Texture engine based on the Waldorf Streichfett string synthesiser plus wavetable and 4-operator FM types; Lines engine based on the Streichfett solo section. Sister of the Protein on the same hardware.",
+    "designers": "Concept Rolf Wöhrmann; design Axel Hartmann; development Rolf Wöhrmann, Lucas Chaumeny, Oliver Rockstedt",
+    "sources": [
+      {
+        "id": "manual",
+        "title": "Waldorf Crema User Manual v1.00, Rev. 1, October 2026",
+        "kind": "user_manual",
+        "file": "Waldorf_Crema_User_Manual.pdf",
+        "pages": 61,
+        "note": "Front and rear panel graphics read from page images; display screenshots not transcribed."
+      },
+      {
+        "id": "sonicstate",
+        "title": "Sonicstate: Waldorf Music Releases Crema (2026-10-29)",
+        "kind": "other",
+        "url": "https://sonicstate.com/news/2026/10/29/waldorf-music-releases-crema/",
+        "note": "17 wavetables, 6 FM types, polyphony, 360 slots, 130+ sounds, EUR 345.45."
+      },
+      {
+        "id": "kraft",
+        "title": "Kraft Music: Waldorf Crema",
+        "kind": "other",
+        "url": "https://kraftmusic.com/products/waldorf-crema-desktop-duo-timbral-string-ensemble-synthesizer",
+        "note": "Texture full polyphony in Strings mode, 12 voices otherwise; $499."
+      },
+      {
+        "id": "synthanatomy_review",
+        "title": "Synth Anatomy: Waldorf Crema review (2026-10)",
+        "kind": "other",
+        "url": "https://synthanatomy.com/2026/10/waldorf-crema-review-the-classic-streichfett-sound-on-new-multi-synthesis-paths.html",
+        "note": "Polyphony per engine (Strings 128), wavetable names, arp 4 octaves, quirks."
+      },
+      {
+        "id": "sos_news",
+        "title": "Sound On Sound: Waldorf announce the Crema",
+        "kind": "other",
+        "url": "https://www.soundonsound.com/news/waldorf-announce-crema",
+        "note": "FM types: bells, keys, brass, bass, woodwind, organ."
+      },
+      {
+        "id": "matrixsynth",
+        "title": "MATRIXSYNTH: Waldorf Crema - more than meets the eye",
+        "kind": "other",
+        "url": "https://www.matrixsynth.com/2026/10/waldorf-crema-more-than-meets-eye.html",
+        "note": "24 types = Streichfett + 17 wavetables + 6 FM."
+      }
+    ],
+    "firmware_history": [
+      {
+        "version": "1.00",
+        "date": "2026-10",
+        "note": "Launch version described by the manual. No later releases found.",
+        "confidence": "stated"
+      }
+    ],
+    "launch": {
+      "released": "2026-10-29",
+      "price_eur": 345.45,
+      "price_usd": 499,
+      "confidence": "stated"
+    }
+  },
+  "architecture": {
+    "synthesis": "hybrid_digital",
+    "synthesis_note": "Texture engine: one of 24 types across three modes (Streichfett string registrations, wavetables, 4-operator FM with feedback) with Animate LFO, vibrato, envelopes and the Streichfett ensemble. Lines engine: two detunable square/pulse or saw oscillators, two-stage envelope. Shared FX: one multi-effect slot, shimmer, reverb.",
+    "signal_path": "digital",
+    "signal_path_note": "Fully digital; analogue stereo output. A USB isolator is supplied for computer noise.",
+    "voices": 8,
+    "voices_note": "Lines: 8 voices. Texture: Strings 128 voices (Synth Anatomy; 'full polyphony' per Kraft), wavetable and FM types 12 voices; not stated in the manual.",
+    "polyphony_mode": "two engines, each on its own MIDI channel, layered or split; Lines Poly/Mono/Legato",
+    "poly_chain_max_units": null,
+    "multitimbral_parts": 2,
+    "patch_memory": true,
+    "patch_memory_note": "Sound programs hold both engines and the FX; 360 slots, 130+ factory sounds (Sonicstate, Kraft Music). An engine can be loaded from another program (Details > Load).",
+    "semi_modular": false,
+    "panel_counts": {
+      "dials": 16,
+      "encoders": 9,
+      "buttons": 8,
+      "display": 1
+    },
+    "panel_counts_note": "From the panel graphic: Texture Type (encoder), Variation, Animate, Depth, Attack/Pitch, Decay, Sustain, Release (encoders, no pointer), Ensemble Amount/Type, Mix Volume/Pan; Lines Shape, Variation, Attack/Pitch and Decay (encoders), Volume/Pan; Effect Control, Amount; Shimmer Pitch, Amount; Reverb Decay, Amount; Volume; Flavour; Select encoder; buttons Texture Details, Mods, Lines Details, Shift, Settings, Edit/Init, Play/Arp-Seq, Presets/Save. Knobs drawn without a pointer are read as endless encoders.",
+    "summary": "Texture engine -> ensemble -> Texture mix (volume, pan) and Lines engine -> Lines mix; each engine is sent direct, to FX2 only, or to FX1 (Effect) -> FX2 (Shimmer/Reverb) in series or parallel -> stereo out."
+  },
+  "modules": [
+    {
+      "id": "midi",
+      "type": "midi_to_cv",
+      "name": "MIDI / USB",
+      "panel_section": "rear",
+      "description": "MIDI in/out on 3.5 mm TRS Type A and USB-C MIDI; notes, velocity, pitch bend, CCs, aftertouch, poly pressure, clock and MPE.",
+      "inputs": ["midi.in", "midi.usb_in"],
+      "outputs": [
+        "midi.notes",
+        "midi.velocity",
+        "midi.bend",
+        "midi.modwheel",
+        "midi.aftertouch",
+        "midi.clock",
+        "midi.out"
+      ]
+    },
+    {
+      "id": "arp",
+      "type": "arpeggiator",
+      "name": "Arpeggiator",
+      "panel_section": "arp/seq (display)",
+      "description": "Arpeggiator with 7 directions, octave range, swing, gate, reset length and 16 rhythm patterns; internal or MIDI clock.",
+      "inputs": ["arp.notes", "arp.clock"],
+      "outputs": ["arp.notes_out"]
+    },
+    {
+      "id": "seq",
+      "type": "sequencer",
+      "name": "Step sequencer",
+      "panel_section": "arp/seq (display)",
+      "description": "Up to 32 steps with per-step pitch offset and velocity; step record from MIDI; 5 directions; reset Start/None/Random; scale quantise; 16 patterns. Played by holding keys.",
+      "properties": {
+        "steps": 32
+      },
+      "inputs": ["seq.notes", "seq.clock"],
+      "outputs": ["seq.notes_out"]
+    },
+    {
+      "id": "clock",
+      "type": "gate_logic",
+      "name": "Tempo",
+      "panel_section": "arp/seq / settings",
+      "description": "Internal BPM (default 120) or external MIDI clock (Sync Source).",
+      "inputs": ["clock.midi"],
+      "outputs": ["clock.out"]
+    },
+    {
+      "id": "flavour",
+      "type": "manual_controller",
+      "name": "Flavour",
+      "panel_section": "right of panel",
+      "description": "Adds methodical micro-variations (mainly wave position and pitch) to the current sound.",
+      "inputs": [],
+      "outputs": ["flavour.out"]
+    },
+    {
+      "id": "out",
+      "type": "output",
+      "name": "Output",
+      "panel_section": "rear",
+      "description": "Master volume to stereo outputs and headphones.",
+      "inputs": ["out.l", "out.r"],
+      "outputs": ["out.main_l", "out.main_r", "out.phones"]
+    },
+    {
+      "id": "tex",
+      "type": "oscillator",
+      "name": "Texture engine",
+      "panel_section": "texture",
+      "description": "24 types: Streichfett string engine (oscillator bank, EQ, formants; VARIATION morphs Violin, Viola, Cello, Brass, Organ, Choir and blends), wavetables (Poly Saw ... Vibes; VARIATION = position) and 4-operator FM algorithms with feedback (VARIATION = FM amount).",
+      "properties": {
+        "types": 24,
+        "modes": ["strings", "wavetable", "fm"]
+      },
+      "inputs": ["tex.pitch_in", "tex.mod", "tex.amp"],
+      "outputs": ["tex.out"]
+    },
+    {
+      "id": "tex_mod",
+      "type": "lfo",
+      "name": "Texture modulators",
+      "panel_section": "texture (Mods menu)",
+      "description": "Animate LFO (0.05-40 Hz; sine, triangle, square, saw up, saw down; by Fixed, MW or AT), vibrato LFO, and for wavetables a cutoff LFO; Streichfett adds a phaser.",
+      "inputs": [],
+      "outputs": ["tex_mod.animate", "tex_mod.vibrato", "tex_mod.cutoff"]
+    },
+    {
+      "id": "tex_flt",
+      "type": "filter",
+      "name": "Texture filter (wavetable types)",
+      "panel_section": "texture (Mods menu)",
+      "description": "Low pass with resonance (self-oscillates above 0.80); fully open at 0.7 cutoff, saturates above. Wavetable types only.",
+      "properties": {
+        "modes": ["lowpass"],
+        "self_oscillation": true
+      },
+      "inputs": ["tex_flt.in", "tex_flt.cutoff_mod"],
+      "outputs": ["tex_flt.out"]
+    },
+    {
+      "id": "tex_env",
+      "type": "envelope",
+      "name": "Texture envelopes",
+      "panel_section": "texture",
+      "description": "Four encoders edit one of: Amp (all types), Wave and Filter (wavetable types), Mod (FM types); selected in the display.",
+      "properties": {
+        "stages": "ADSR"
+      },
+      "inputs": ["tex_env.gate"],
+      "outputs": ["tex_env.amp", "tex_env.mod"]
+    },
+    {
+      "id": "ens",
+      "type": "chorus",
+      "name": "Ensemble",
+      "panel_section": "ensemble",
+      "description": "Streichfett ensemble: three modulated delay lines; types Strings, Str+Ch, Chorus.",
+      "inputs": ["ens.in"],
+      "outputs": ["ens.out"]
+    },
+    {
+      "id": "tex_mix",
+      "type": "mixer",
+      "name": "Texture mix",
+      "panel_section": "mix",
+      "description": "Texture volume and pan; routing Direct, FX2 or FX1.",
+      "inputs": ["tex_mix.in"],
+      "outputs": ["tex_mix.out"]
+    },
+    {
+      "id": "lines",
+      "type": "oscillator",
+      "name": "Lines engine",
+      "panel_section": "lines",
+      "description": "Polyphonic VA based on the Streichfett solo engine: two detunable oscillators, pulse or saw character; SHAPE blends through sounds; VARIATION edits Detune, Tremolo, Vibrato, PWM.",
+      "properties": {
+        "oscillators": 2,
+        "waveforms": ["pulse", "saw"],
+        "voices": 8
+      },
+      "inputs": ["lines.pitch_in", "lines.amp"],
+      "outputs": ["lines.out"]
+    },
+    {
+      "id": "lines_env",
+      "type": "envelope",
+      "name": "Lines envelope",
+      "panel_section": "lines",
+      "description": "Attack/decay (Trigger) or attack/sustain/release with fixed sustain level (Sustain mode).",
+      "properties": {
+        "stages": "AD or ASR"
+      },
+      "inputs": ["lines_env.gate"],
+      "outputs": ["lines_env.out"]
+    },
+    {
+      "id": "lines_mix",
+      "type": "mixer",
+      "name": "Lines mix",
+      "panel_section": "mix",
+      "description": "Lines volume and pan; routing Direct, FX2 or FX1.",
+      "inputs": ["lines_mix.in"],
+      "outputs": ["lines_mix.out"]
+    },
+    {
+      "id": "route",
+      "type": "voice_allocator",
+      "name": "Engine routing / split",
+      "panel_section": "texture & lines details",
+      "description": "Notes go to Texture and Lines by MIDI channel, note range and split point; arp/seq can drive either engine.",
+      "inputs": ["route.notes"],
+      "outputs": ["route.tex", "route.lines"]
+    },
+    {
+      "id": "fx1",
+      "type": "effects",
+      "name": "Effect",
+      "panel_section": "effect",
+      "description": "14 effects plus bypass: Chorus 1-3, Flanger 1-3, Phaser 1-3, Tremolo, Drive, Delay 1-3.",
+      "inputs": ["fx1.in"],
+      "outputs": ["fx1.out"]
+    },
+    {
+      "id": "fx2",
+      "type": "effects",
+      "name": "Shimmer / Reverb",
+      "panel_section": "shimmer / reverb",
+      "description": "Reverb with optional shimmer (pitch shifter in the feedback loop; modes Single, Mirror, Double).",
+      "inputs": ["fx2.in"],
+      "outputs": ["fx2.out"]
+    }
+  ],
+  "parameters": [
+    {
+      "id": "tex.type",
+      "module": "tex",
+      "label": "Type",
+      "kind": "enum",
+      "manual_ref": 20,
+      "values": [
+        {
+          "value": "streichfett",
+          "label": "Streichfett",
+          "meaning": "1 type"
+        },
+        {
+          "value": "wavetable",
+          "label": "Wavetables",
+          "meaning": "17 types incl. Poly Saw, Square, Organ 1-3, Resonant, Mallet, Bellish, Add Harm ... Vibes"
+        },
+        {
+          "value": "fm",
+          "label": "FM",
+          "meaning": "6 types: bells, keys, brass, bass, woodwind, organ"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "encoder"
+        }
+      ],
+      "function": "Texture type: Streichfett, 17 wavetables, 6 FM types.",
+      "note": "24 types = 1 + 17 + 6 (MATRIXSYNTH, Sonicstate). Wavetable names partly from Synth Anatomy's review; several match Protein/Microwave tables (Resonant, Mallet, Bellish, Add Harm). FM types from Sound On Sound."
+    },
+    {
+      "id": "tex.variation",
+      "module": "tex",
+      "label": "Variation",
+      "kind": "continuous",
+      "manual_ref": 21,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0-10 used as a relative scale"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Strings: registration morph (Violin, Viola, Cello, Brass, Organ, Choir and blends). Wavetable: start position. FM: FM amount."
+    },
+    {
+      "id": "tex.animate",
+      "module": "tex_mod",
+      "label": "Animate",
+      "kind": "continuous",
+      "manual_ref": 21,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0-10 used as a relative scale"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Animate LFO depth: sweeps registrations or wavetable, or FM intensity (= AniDepth)."
+    },
+    {
+      "id": "tex.depth",
+      "module": "tex",
+      "label": "Depth",
+      "kind": "continuous",
+      "manual_ref": 21,
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "unmarked; centre = 0"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Strings: phaser (feedback, depth, rate together). Wavetable: wave envelope amount. FM: mod envelope amount."
+    },
+    {
+      "id": "tex.ani_speed",
+      "module": "tex_mod",
+      "label": "AniSpeed",
+      "kind": "continuous",
+      "manual_ref": 22,
+      "physical": {
+        "min": 0.05,
+        "max": 40,
+        "unit": "Hz"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "MODS button menu"
+        }
+      ],
+      "function": "Animate LFO rate 0.05-40 Hz. (all types)"
+    },
+    {
+      "id": "tex.ani_by",
+      "module": "tex_mod",
+      "label": "AniBy",
+      "kind": "enum",
+      "manual_ref": 22,
+      "values": [
+        {
+          "value": "Fixed"
+        },
+        {
+          "value": "MW"
+        },
+        {
+          "value": "AT"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "MODS button menu"
+        }
+      ],
+      "function": "Animate controlled by Fixed, MW or AT. (all types)"
+    },
+    {
+      "id": "tex.ani_wave",
+      "module": "tex_mod",
+      "label": "AniWave",
+      "kind": "enum",
+      "manual_ref": 22,
+      "values": [
+        {
+          "value": "Sine"
+        },
+        {
+          "value": "Triangle"
+        },
+        {
+          "value": "Square"
+        },
+        {
+          "value": "Saw Up"
+        },
+        {
+          "value": "Saw Down"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "MODS button menu"
+        }
+      ],
+      "function": "Animate LFO shape: sine, triangle, square, saw up, saw down. (wavetable/FM types)"
+    },
+    {
+      "id": "tex.vib_depth",
+      "module": "tex_mod",
+      "label": "VibDepth",
+      "kind": "continuous",
+      "manual_ref": 22,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "MODS button menu"
+        }
+      ],
+      "function": "Vibrato depth. (all types)"
+    },
+    {
+      "id": "tex.vib_speed",
+      "module": "tex_mod",
+      "label": "VibSpeed",
+      "kind": "continuous",
+      "manual_ref": 22,
+      "physical": {
+        "min": 0.05,
+        "max": 40,
+        "unit": "Hz"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "MODS button menu"
+        }
+      ],
+      "function": "Vibrato rate 0.05-40 Hz. (all types)"
+    },
+    {
+      "id": "tex.vib_by",
+      "module": "tex_mod",
+      "label": "VibBy",
+      "kind": "enum",
+      "manual_ref": 22,
+      "values": [
+        {
+          "value": "Fixed"
+        },
+        {
+          "value": "MW"
+        },
+        {
+          "value": "AT"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "MODS button menu"
+        }
+      ],
+      "function": "Vibrato by Fixed, MW or AT. (all types)"
+    },
+    {
+      "id": "tex.cutoff",
+      "module": "tex_flt",
+      "label": "Cutoff",
+      "kind": "continuous",
+      "manual_ref": 22,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "MODS button menu"
+        }
+      ],
+      "function": "Low-pass cutoff; 0.7 = open, above adds saturation. (wavetable types)"
+    },
+    {
+      "id": "tex.resonance",
+      "module": "tex_flt",
+      "label": "Resonance",
+      "kind": "continuous",
+      "manual_ref": 22,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "MODS button menu"
+        }
+      ],
+      "function": "Resonance 0-1; self-oscillates above 0.80. (wavetable types)"
+    },
+    {
+      "id": "tex.filter_env",
+      "module": "tex_flt",
+      "label": "FilterEnv",
+      "kind": "continuous",
+      "manual_ref": 22,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "MODS button menu"
+        }
+      ],
+      "function": "Filter envelope amount, bipolar. (wavetable types)"
+    },
+    {
+      "id": "tex.cut_depth",
+      "module": "tex_mod",
+      "label": "CutDepth",
+      "kind": "continuous",
+      "manual_ref": 22,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "MODS button menu"
+        }
+      ],
+      "function": "Cutoff LFO depth. (wavetable types)"
+    },
+    {
+      "id": "tex.cut_speed",
+      "module": "tex_mod",
+      "label": "CutSpeed",
+      "kind": "continuous",
+      "manual_ref": 22,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "MODS button menu"
+        }
+      ],
+      "function": "Cutoff LFO rate in Hz. (wavetable types)"
+    },
+    {
+      "id": "tex.cut_by",
+      "module": "tex_mod",
+      "label": "CutBy",
+      "kind": "enum",
+      "manual_ref": 22,
+      "values": [
+        {
+          "value": "Fixed"
+        },
+        {
+          "value": "MW"
+        },
+        {
+          "value": "AT"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "MODS button menu"
+        }
+      ],
+      "function": "Cutoff LFO by Fixed, MW or AT. (wavetable types)"
+    },
+    {
+      "id": "tex.cut_wave",
+      "module": "tex_mod",
+      "label": "CutWave",
+      "kind": "enum",
+      "manual_ref": 22,
+      "values": [
+        {
+          "value": "Sine"
+        },
+        {
+          "value": "Triangle"
+        },
+        {
+          "value": "Square"
+        },
+        {
+          "value": "Saw Up"
+        },
+        {
+          "value": "Saw Down"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "MODS button menu"
+        }
+      ],
+      "function": "Cutoff LFO shape: sine, triangle, square, saw up, saw down. (wavetable types)"
+    },
+    {
+      "id": "tex.feedback",
+      "module": "tex",
+      "label": "Feedback",
+      "kind": "continuous",
+      "manual_ref": 22,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "MODS button menu"
+        }
+      ],
+      "function": "FM operator self-feedback. (FM types)"
+    },
+    {
+      "id": "tex_env.attack",
+      "module": "tex_env",
+      "label": "Attack",
+      "kind": "continuous",
+      "manual_ref": 25,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "encoder"
+        }
+      ],
+      "function": "Attack of the envelope chosen in the display (Amp for strings; Amp, Wave or Filter for wavetables; Amp or Mod for FM)."
+    },
+    {
+      "id": "tex_env.decay",
+      "module": "tex_env",
+      "label": "Decay",
+      "kind": "continuous",
+      "manual_ref": 25,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "encoder"
+        }
+      ],
+      "function": "Decay of the envelope chosen in the display (Amp for strings; Amp, Wave or Filter for wavetables; Amp or Mod for FM)."
+    },
+    {
+      "id": "tex_env.sustain",
+      "module": "tex_env",
+      "label": "Sustain",
+      "kind": "continuous",
+      "manual_ref": 25,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "encoder"
+        }
+      ],
+      "function": "Sustain of the envelope chosen in the display (Amp for strings; Amp, Wave or Filter for wavetables; Amp or Mod for FM)."
+    },
+    {
+      "id": "tex_env.release",
+      "module": "tex_env",
+      "label": "Release",
+      "kind": "continuous",
+      "manual_ref": 25,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "encoder"
+        }
+      ],
+      "function": "Release of the envelope chosen in the display (Amp for strings; Amp, Wave or Filter for wavetables; Amp or Mod for FM)."
+    },
+    {
+      "id": "tex_env.select",
+      "module": "tex_env",
+      "label": "envelope select",
+      "kind": "enum",
+      "manual_ref": 26,
+      "values": [
+        {
+          "value": "Amp Env"
+        },
+        {
+          "value": "Wave Env"
+        },
+        {
+          "value": "Filter Env"
+        },
+        {
+          "value": "Mod Env"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "move an envelope encoder, then Select"
+        }
+      ],
+      "function": "Which envelope the four encoders edit."
+    },
+    {
+      "id": "tex.pitch",
+      "module": "tex",
+      "label": "Pitch (Texture)",
+      "kind": "integer",
+      "manual_ref": 26,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "encoder",
+          "note": "secondary function: hold SHIFT (or latch SHIFT)"
+        }
+      ],
+      "function": "Strings: octave Base, Both (base + 8va) or 8va. Wavetable/FM: semitone transpose."
+    },
+    {
+      "id": "ens.amount",
+      "module": "ens",
+      "label": "Amount (ensemble)",
+      "kind": "continuous",
+      "manual_ref": 28,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0-10 used as a relative scale"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Ensemble intensity."
+    },
+    {
+      "id": "ens.type",
+      "module": "ens",
+      "label": "Type (ensemble)",
+      "kind": "enum",
+      "manual_ref": 28,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0-10 used as a relative scale"
+      },
+      "values": [
+        {
+          "value": "strings",
+          "label": "Strings",
+          "meaning": "two LFO rates"
+        },
+        {
+          "value": "str_ch",
+          "label": "Str+Ch",
+          "meaning": "strings plus chorus"
+        },
+        {
+          "value": "chorus",
+          "label": "Chorus",
+          "meaning": "single LFO"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob",
+          "note": "secondary function: hold SHIFT (or latch SHIFT)"
+        }
+      ],
+      "function": "Ensemble mode."
+    },
+    {
+      "id": "tex_mix.volume",
+      "module": "tex_mix",
+      "label": "Volume (Texture)",
+      "kind": "continuous",
+      "manual_ref": 28,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0-10 used as a relative scale"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Texture level."
+    },
+    {
+      "id": "tex_mix.pan",
+      "module": "tex_mix",
+      "label": "Pan (Texture)",
+      "kind": "continuous",
+      "manual_ref": 28,
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "unmarked; centre = 0"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob",
+          "note": "secondary function: hold SHIFT (or latch SHIFT)"
+        }
+      ],
+      "function": "Texture stereo position."
+    },
+    {
+      "id": "lines.shape",
+      "module": "lines",
+      "label": "Shape",
+      "kind": "continuous",
+      "manual_ref": 29,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0-10 used as a relative scale"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Blends through Lines sounds; Select switches the core between Pulse and Saw."
+    },
+    {
+      "id": "lines.core",
+      "module": "lines",
+      "label": "Pulse/Saw",
+      "kind": "enum",
+      "manual_ref": 29,
+      "values": [
+        {
+          "value": "Pulse"
+        },
+        {
+          "value": "Saw"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shape page, Select"
+        }
+      ],
+      "function": "Main oscillator character."
+    },
+    {
+      "id": "lines.variation",
+      "module": "lines",
+      "label": "Variation",
+      "kind": "continuous",
+      "manual_ref": 29,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0-10 used as a relative scale"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Edits the Variation option chosen in the display."
+    },
+    {
+      "id": "lines.detune",
+      "module": "lines",
+      "label": "Detune",
+      "kind": "continuous",
+      "manual_ref": 29,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Variation page, Select then VARIATION"
+        }
+      ],
+      "function": "Detune from cents to octave shifts."
+    },
+    {
+      "id": "lines.tremolo",
+      "module": "lines",
+      "label": "Tremolo",
+      "kind": "continuous",
+      "manual_ref": 29,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Variation page, Select then VARIATION"
+        }
+      ],
+      "function": "Stereo tremolo rate and depth together."
+    },
+    {
+      "id": "lines.vibrato",
+      "module": "lines",
+      "label": "Vibrato",
+      "kind": "continuous",
+      "manual_ref": 29,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Variation page, Select then VARIATION"
+        }
+      ],
+      "function": "Fixed vibrato depth, faded in by mod wheel."
+    },
+    {
+      "id": "lines.pwm",
+      "module": "lines",
+      "label": "PWM",
+      "kind": "continuous",
+      "manual_ref": 29,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Variation page, Select then VARIATION"
+        }
+      ],
+      "function": "PWM depth (pulse only)."
+    },
+    {
+      "id": "lines_env.attack",
+      "module": "lines_env",
+      "label": "Attack (Lines)",
+      "kind": "continuous",
+      "manual_ref": 30,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "encoder"
+        }
+      ],
+      "function": "Attack time."
+    },
+    {
+      "id": "lines_env.decay",
+      "module": "lines_env",
+      "label": "Decay (Lines)",
+      "kind": "continuous",
+      "manual_ref": 30,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "encoder"
+        }
+      ],
+      "function": "Decay (Trigger) or release (Sustain)."
+    },
+    {
+      "id": "lines_env.mode",
+      "module": "lines_env",
+      "label": "Trigger/Sustain",
+      "kind": "enum",
+      "manual_ref": 30,
+      "values": [
+        {
+          "value": "Trigger"
+        },
+        {
+          "value": "Sustain"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "encoder",
+          "note": "secondary function: hold SHIFT (or latch SHIFT)"
+        }
+      ],
+      "function": "Envelope mode (SHIFT + DECAY or Select)."
+    },
+    {
+      "id": "lines.pitch",
+      "module": "lines",
+      "label": "Pitch (Lines)",
+      "kind": "integer",
+      "manual_ref": 30,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "encoder",
+          "note": "secondary function: hold SHIFT (or latch SHIFT)"
+        }
+      ],
+      "function": "Octave transpose."
+    },
+    {
+      "id": "lines_mix.volume",
+      "module": "lines_mix",
+      "label": "Volume (Lines)",
+      "kind": "continuous",
+      "manual_ref": 32,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0-10 used as a relative scale"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Lines level."
+    },
+    {
+      "id": "lines_mix.pan",
+      "module": "lines_mix",
+      "label": "Pan (Lines)",
+      "kind": "continuous",
+      "manual_ref": 32,
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "unmarked; centre = 0"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob",
+          "note": "secondary function: hold SHIFT (or latch SHIFT)"
+        }
+      ],
+      "function": "Lines stereo position."
+    },
+    {
+      "id": "tex.arpseq",
+      "module": "route",
+      "label": "Texture Arp/Seq",
+      "kind": "boolean",
+      "manual_ref": 27,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Texture DETAILS"
+        }
+      ],
+      "function": "Arpeggiator/sequencer plays the Texture engine."
+    },
+    {
+      "id": "tex.send",
+      "module": "tex_mix",
+      "label": "Texture Send To",
+      "kind": "enum",
+      "manual_ref": 27,
+      "values": [
+        {
+          "value": "fx1",
+          "label": "FX1",
+          "meaning": "then FX2 when serial"
+        },
+        {
+          "value": "fx2",
+          "label": "FX2 only"
+        },
+        {
+          "value": "direct",
+          "label": "Direct"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Texture DETAILS / effect pop-up"
+        }
+      ],
+      "function": "Effect routing."
+    },
+    {
+      "id": "tex.velo_sens",
+      "module": "route",
+      "label": "Texture Velo Sens",
+      "kind": "continuous",
+      "manual_ref": 27,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Texture DETAILS"
+        }
+      ],
+      "function": "Velocity curve sensitivity."
+    },
+    {
+      "id": "tex.bend_range",
+      "module": "route",
+      "label": "Texture Bend Range",
+      "kind": "integer",
+      "manual_ref": 27,
+      "range": {
+        "min": 0,
+        "max": 12,
+        "unit": "semitones"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Texture DETAILS"
+        }
+      ],
+      "function": "Pitch bend range."
+    },
+    {
+      "id": "tex.min_note",
+      "module": "route",
+      "label": "Texture Min Note",
+      "kind": "integer",
+      "manual_ref": 28,
+      "range": {
+        "min": 0,
+        "max": 127
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Texture DETAILS"
+        }
+      ],
+      "function": "Lowest note."
+    },
+    {
+      "id": "tex.max_note",
+      "module": "route",
+      "label": "Texture Max Note",
+      "kind": "integer",
+      "manual_ref": 28,
+      "range": {
+        "min": 0,
+        "max": 127
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Texture DETAILS"
+        }
+      ],
+      "function": "Highest note."
+    },
+    {
+      "id": "tex.transpose",
+      "module": "route",
+      "label": "Texture Transpose",
+      "kind": "integer",
+      "manual_ref": 28,
+      "range": {
+        "min": -12,
+        "max": 12,
+        "unit": "semitones"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Texture DETAILS"
+        }
+      ],
+      "function": "Transpose (Off = 0)."
+    },
+    {
+      "id": "tex.pb_on",
+      "module": "route",
+      "label": "Texture Pitch Bend receive",
+      "kind": "boolean",
+      "manual_ref": 28,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Texture DETAILS"
+        }
+      ],
+      "function": "Respond to Pitch Bend messages."
+    },
+    {
+      "id": "tex.mw_on",
+      "module": "route",
+      "label": "Texture MW receive",
+      "kind": "boolean",
+      "manual_ref": 28,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Texture DETAILS"
+        }
+      ],
+      "function": "Respond to MW messages."
+    },
+    {
+      "id": "tex.at_on",
+      "module": "route",
+      "label": "Texture AT receive",
+      "kind": "boolean",
+      "manual_ref": 28,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Texture DETAILS"
+        }
+      ],
+      "function": "Respond to AT messages."
+    },
+    {
+      "id": "tex.sus_on",
+      "module": "route",
+      "label": "Texture Sustain receive",
+      "kind": "boolean",
+      "manual_ref": 28,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Texture DETAILS"
+        }
+      ],
+      "function": "Respond to Sustain messages."
+    },
+    {
+      "id": "tex.channel",
+      "module": "route",
+      "label": "Texture MIDI channel",
+      "kind": "enum",
+      "manual_ref": 46,
+      "values": [
+        {
+          "value": "1"
+        },
+        {
+          "value": "2"
+        },
+        {
+          "value": "3"
+        },
+        {
+          "value": "4"
+        },
+        {
+          "value": "5"
+        },
+        {
+          "value": "6"
+        },
+        {
+          "value": "7"
+        },
+        {
+          "value": "8"
+        },
+        {
+          "value": "9"
+        },
+        {
+          "value": "10"
+        },
+        {
+          "value": "11"
+        },
+        {
+          "value": "12"
+        },
+        {
+          "value": "13"
+        },
+        {
+          "value": "14"
+        },
+        {
+          "value": "15"
+        },
+        {
+          "value": "16"
+        },
+        {
+          "value": "Omni"
+        }
+      ],
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SETTINGS > Texture MIDI"
+        }
+      ],
+      "function": "Receive channel or Omni."
+    },
+    {
+      "id": "lines.arpseq",
+      "module": "route",
+      "label": "Lines Arp/Seq",
+      "kind": "boolean",
+      "manual_ref": 30,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Lines DETAILS"
+        }
+      ],
+      "function": "Arpeggiator/sequencer plays the Lines engine."
+    },
+    {
+      "id": "lines.send",
+      "module": "lines_mix",
+      "label": "Lines Send To",
+      "kind": "enum",
+      "manual_ref": 30,
+      "values": [
+        {
+          "value": "fx1",
+          "label": "FX1",
+          "meaning": "then FX2 when serial"
+        },
+        {
+          "value": "fx2",
+          "label": "FX2 only"
+        },
+        {
+          "value": "direct",
+          "label": "Direct"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Lines DETAILS / effect pop-up"
+        }
+      ],
+      "function": "Effect routing."
+    },
+    {
+      "id": "lines.velo_sens",
+      "module": "route",
+      "label": "Lines Velo Sens",
+      "kind": "continuous",
+      "manual_ref": 27,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Lines DETAILS"
+        }
+      ],
+      "function": "Velocity curve sensitivity."
+    },
+    {
+      "id": "lines.bend_range",
+      "module": "route",
+      "label": "Lines Bend Range",
+      "kind": "integer",
+      "manual_ref": 27,
+      "range": {
+        "min": 0,
+        "max": 12,
+        "unit": "semitones"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Lines DETAILS"
+        }
+      ],
+      "function": "Pitch bend range."
+    },
+    {
+      "id": "lines.min_note",
+      "module": "route",
+      "label": "Lines Min Note",
+      "kind": "integer",
+      "manual_ref": 28,
+      "range": {
+        "min": 0,
+        "max": 127
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Lines DETAILS"
+        }
+      ],
+      "function": "Lowest note."
+    },
+    {
+      "id": "lines.max_note",
+      "module": "route",
+      "label": "Lines Max Note",
+      "kind": "integer",
+      "manual_ref": 28,
+      "range": {
+        "min": 0,
+        "max": 127
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Lines DETAILS"
+        }
+      ],
+      "function": "Highest note."
+    },
+    {
+      "id": "lines.transpose",
+      "module": "route",
+      "label": "Lines Transpose",
+      "kind": "integer",
+      "manual_ref": 28,
+      "range": {
+        "min": -12,
+        "max": 12,
+        "unit": "semitones"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Lines DETAILS"
+        }
+      ],
+      "function": "Transpose (Off = 0)."
+    },
+    {
+      "id": "lines.pb_on",
+      "module": "route",
+      "label": "Lines Pitch Bend receive",
+      "kind": "boolean",
+      "manual_ref": 28,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Lines DETAILS"
+        }
+      ],
+      "function": "Respond to Pitch Bend messages."
+    },
+    {
+      "id": "lines.mw_on",
+      "module": "route",
+      "label": "Lines MW receive",
+      "kind": "boolean",
+      "manual_ref": 28,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Lines DETAILS"
+        }
+      ],
+      "function": "Respond to MW messages."
+    },
+    {
+      "id": "lines.at_on",
+      "module": "route",
+      "label": "Lines AT receive",
+      "kind": "boolean",
+      "manual_ref": 28,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Lines DETAILS"
+        }
+      ],
+      "function": "Respond to AT messages."
+    },
+    {
+      "id": "lines.sus_on",
+      "module": "route",
+      "label": "Lines Sustain receive",
+      "kind": "boolean",
+      "manual_ref": 28,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Lines DETAILS"
+        }
+      ],
+      "function": "Respond to Sustain messages."
+    },
+    {
+      "id": "lines.channel",
+      "module": "route",
+      "label": "Lines MIDI channel",
+      "kind": "enum",
+      "manual_ref": 46,
+      "values": [
+        {
+          "value": "1"
+        },
+        {
+          "value": "2"
+        },
+        {
+          "value": "3"
+        },
+        {
+          "value": "4"
+        },
+        {
+          "value": "5"
+        },
+        {
+          "value": "6"
+        },
+        {
+          "value": "7"
+        },
+        {
+          "value": "8"
+        },
+        {
+          "value": "9"
+        },
+        {
+          "value": "10"
+        },
+        {
+          "value": "11"
+        },
+        {
+          "value": "12"
+        },
+        {
+          "value": "13"
+        },
+        {
+          "value": "14"
+        },
+        {
+          "value": "15"
+        },
+        {
+          "value": "16"
+        },
+        {
+          "value": "Omni"
+        }
+      ],
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SETTINGS > Lines MIDI"
+        }
+      ],
+      "function": "Receive channel or Omni."
+    },
+    {
+      "id": "route.split",
+      "module": "route",
+      "label": "Split",
+      "kind": "integer",
+      "manual_ref": 28,
+      "range": {
+        "min": 0,
+        "max": 127
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "DETAILS > Split > Set"
+        }
+      ],
+      "function": "Split note: Texture below, Lines at and above; Clear = C-1 to G9 (no split); Mid C = C3."
+    },
+    {
+      "id": "lines.mode",
+      "module": "lines",
+      "label": "Mode (Lines)",
+      "kind": "enum",
+      "manual_ref": 31,
+      "values": [
+        {
+          "value": "poly",
+          "label": "Poly",
+          "meaning": "8 voices"
+        },
+        {
+          "value": "mono",
+          "label": "Mono"
+        },
+        {
+          "value": "legato",
+          "label": "Legato"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Lines DETAILS"
+        }
+      ],
+      "function": "Polyphony mode."
+    },
+    {
+      "id": "lines.glide",
+      "module": "lines",
+      "label": "Glide (Lines)",
+      "kind": "enum",
+      "manual_ref": 31,
+      "values": [
+        {
+          "value": "Off"
+        },
+        {
+          "value": "On"
+        },
+        {
+          "value": "Legato"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Lines DETAILS"
+        }
+      ],
+      "function": "Portamento mode."
+    },
+    {
+      "id": "lines.glide_amount",
+      "module": "lines",
+      "label": "Glide Amount",
+      "kind": "continuous",
+      "manual_ref": 31,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Lines DETAILS"
+        }
+      ],
+      "function": "Glide time (ms to seconds)."
+    },
+    {
+      "id": "fx1.type",
+      "module": "fx1",
+      "label": "Effect type",
+      "kind": "enum",
+      "manual_ref": 34,
+      "values": [
+        {
+          "value": "Bypass"
+        },
+        {
+          "value": "Chorus 1"
+        },
+        {
+          "value": "Chorus 2"
+        },
+        {
+          "value": "Chorus 3"
+        },
+        {
+          "value": "Flanger 1"
+        },
+        {
+          "value": "Flanger 2"
+        },
+        {
+          "value": "Flanger 3"
+        },
+        {
+          "value": "Phaser 1"
+        },
+        {
+          "value": "Phaser 2"
+        },
+        {
+          "value": "Phaser 3"
+        },
+        {
+          "value": "Tremolo"
+        },
+        {
+          "value": "Drive"
+        },
+        {
+          "value": "Delay 1"
+        },
+        {
+          "value": "Delay 2"
+        },
+        {
+          "value": "Delay 3"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "encoder"
+        }
+      ],
+      "function": "Effect selection.",
+      "note": "Chosen with the Select encoder on the effect page."
+    },
+    {
+      "id": "fx1.control",
+      "module": "fx1",
+      "label": "Control",
+      "kind": "continuous",
+      "manual_ref": 34,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0-10 used as a relative scale"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Chorus/Flanger/Phaser: LFO speed. Tremolo: speed. Drive: drive amount. Delay: feedback."
+    },
+    {
+      "id": "fx1.amount",
+      "module": "fx1",
+      "label": "Amount (effect)",
+      "kind": "continuous",
+      "manual_ref": 34,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0-10 used as a relative scale"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Dry/wet (Tremolo: depth)."
+    },
+    {
+      "id": "fx1.control2",
+      "module": "fx1",
+      "label": "Control (shift)",
+      "kind": "continuous",
+      "manual_ref": 34,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0-10 used as a relative scale"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob",
+          "note": "secondary function: hold SHIFT (or latch SHIFT)"
+        }
+      ],
+      "function": "Chorus/Flanger/Phaser: feedback. Tremolo: LFO shape (sine, triangle, square, saw up, saw down). Drive: type (PNP, Tube, PickUp, Diode, Crunch). Delay: left tap length (s)."
+    },
+    {
+      "id": "fx1.amount2",
+      "module": "fx1",
+      "label": "Amount (effect, shift)",
+      "kind": "continuous",
+      "manual_ref": 35,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0-10 used as a relative scale"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob",
+          "note": "secondary function: hold SHIFT (or latch SHIFT)"
+        }
+      ],
+      "function": "Chorus/Flanger/Phaser: depth. Tremolo: smoothing. Drive: gain. Delay: high damping."
+    },
+    {
+      "id": "fx2.shimmer",
+      "module": "fx2",
+      "label": "Amount (shimmer)",
+      "kind": "continuous",
+      "manual_ref": 38,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0-10 used as a relative scale"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Shimmer intensity (needs reverb amount above 0)."
+    },
+    {
+      "id": "fx2.shimmer_pitch",
+      "module": "fx2",
+      "label": "Pitch (shimmer)",
+      "kind": "continuous",
+      "manual_ref": 38,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0-10 used as a relative scale"
+      },
+      "physical": {
+        "min": -12,
+        "max": 12,
+        "unit": "semitones"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Pitch shifter interval -12 to +12 semitones; Select toggles Free or Steps."
+    },
+    {
+      "id": "fx2.shimmer_pitch2",
+      "module": "fx2",
+      "label": "Pitch (shimmer, shift)",
+      "kind": "continuous",
+      "manual_ref": 38,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0-10 used as a relative scale"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob",
+          "note": "secondary function: hold SHIFT (or latch SHIFT)"
+        }
+      ],
+      "function": "Second pitch shifter interval."
+    },
+    {
+      "id": "fx2.shimmer_mode",
+      "module": "fx2",
+      "label": "Mode (shimmer, shift)",
+      "kind": "enum",
+      "manual_ref": 38,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0-10 used as a relative scale"
+      },
+      "values": [
+        {
+          "value": "single",
+          "label": "Single",
+          "meaning": "one direction, e.g. +12"
+        },
+        {
+          "value": "mirror",
+          "label": "Mirror",
+          "meaning": "up and down in parallel"
+        },
+        {
+          "value": "double",
+          "label": "Double",
+          "meaning": "two shifters"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob",
+          "note": "secondary function: hold SHIFT (or latch SHIFT)"
+        }
+      ],
+      "function": "Pitch-shift mode."
+    },
+    {
+      "id": "fx2.pitch_steps",
+      "module": "fx2",
+      "label": "Free/Steps",
+      "kind": "enum",
+      "manual_ref": 38,
+      "values": [
+        {
+          "value": "Free"
+        },
+        {
+          "value": "Steps"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Shimmer page, Select"
+        }
+      ],
+      "function": "Shimmer pitch continuous or stepped."
+    },
+    {
+      "id": "fx2.reverb",
+      "module": "fx2",
+      "label": "Amount (reverb)",
+      "kind": "continuous",
+      "manual_ref": 39,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0-10 used as a relative scale"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Reverb intensity."
+    },
+    {
+      "id": "fx2.decay",
+      "module": "fx2",
+      "label": "Decay",
+      "kind": "continuous",
+      "manual_ref": 39,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0-10 used as a relative scale"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Reverb decay time."
+    },
+    {
+      "id": "fx2.color",
+      "module": "fx2",
+      "label": "Color (Decay shift)",
+      "kind": "continuous",
+      "manual_ref": 39,
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "unmarked; centre = 0"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob",
+          "note": "secondary function: hold SHIFT (or latch SHIFT)"
+        }
+      ],
+      "function": "Spectral colour: negative darker, positive thinner."
+    },
+    {
+      "id": "fx2.mod_depth",
+      "module": "fx2",
+      "label": "Mod depth (Amount shift)",
+      "kind": "continuous",
+      "manual_ref": 39,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0-10 used as a relative scale"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob",
+          "note": "secondary function: hold SHIFT (or latch SHIFT)"
+        }
+      ],
+      "function": "Reverb pitch modulation depth (0 = off)."
+    },
+    {
+      "id": "fx.routing",
+      "module": "fx1",
+      "label": "Routing",
+      "kind": "enum",
+      "manual_ref": 33,
+      "values": [
+        {
+          "value": "Serial"
+        },
+        {
+          "value": "Parallel"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "effect page, press Select"
+        }
+      ],
+      "function": "FX1 and FX2 in series or parallel."
+    },
+    {
+      "id": "flavour.amount",
+      "module": "flavour",
+      "label": "Flavour",
+      "kind": "continuous",
+      "manual_ref": 39,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0-10 used as a relative scale"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Amount of micro-variation, including small pitch variations of both engines."
+    },
+    {
+      "id": "out.preset_gain",
+      "module": "out",
+      "label": "Preset Gain",
+      "kind": "continuous",
+      "manual_ref": 16,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob",
+          "note": "SHIFT + VOLUME"
+        }
+      ],
+      "function": "Program level (saved with the program)."
+    },
+    {
+      "id": "arp.mode",
+      "module": "arp",
+      "label": "Arp/Seq",
+      "kind": "enum",
+      "manual_ref": 40,
+      "values": [
+        {
+          "value": "Off"
+        },
+        {
+          "value": "Arp"
+        },
+        {
+          "value": "Seq"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "SHIFT + PLAY (Arp/Seq), then Select"
+        }
+      ],
+      "function": "Arpeggiator, sequencer or off.",
+      "confidence": "inferred",
+      "note": "The manual says 'set the arpeggiator or the sequencer to on'; an Off state is implied."
+    },
+    {
+      "id": "arp.bpm",
+      "module": "arp",
+      "label": "Bpm",
+      "kind": "integer",
+      "manual_ref": 40,
+      "default": 120,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "ARP page"
+        }
+      ],
+      "function": "Tempo; default 120."
+    },
+    {
+      "id": "arp.step",
+      "module": "arp",
+      "label": "Step Length",
+      "kind": "enum",
+      "manual_ref": 40,
+      "values": [
+        {
+          "value": "1/4"
+        },
+        {
+          "value": "1/8"
+        },
+        {
+          "value": "1/16"
+        },
+        {
+          "value": "... triplet and dotted"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "ARP page"
+        }
+      ],
+      "function": "Note rate, fractions of a beat incl. triplets and dotted."
+    },
+    {
+      "id": "arp.direction",
+      "module": "arp",
+      "label": "Play Direction",
+      "kind": "enum",
+      "manual_ref": 40,
+      "values": [
+        {
+          "value": "up",
+          "label": "Up"
+        },
+        {
+          "value": "down",
+          "label": "Down"
+        },
+        {
+          "value": "up_down",
+          "label": "Up-Down"
+        },
+        {
+          "value": "up_down_rep",
+          "label": "Up | Down",
+          "meaning": "end notes repeated"
+        },
+        {
+          "value": "down_up",
+          "label": "Down-Up"
+        },
+        {
+          "value": "down_up_rep",
+          "label": "Down | Up",
+          "meaning": "end notes repeated"
+        },
+        {
+          "value": "random",
+          "label": "Random"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "ARP page"
+        }
+      ],
+      "function": "Order of notes; works with Octaves."
+    },
+    {
+      "id": "arp.octaves",
+      "module": "arp",
+      "label": "Octaves",
+      "kind": "integer",
+      "manual_ref": 40,
+      "range": {
+        "min": 1,
+        "max": 4
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "ARP page"
+        }
+      ],
+      "function": "Octave range from 1 Oct.",
+      "confidence": "inferred",
+      "note": "Up to 4 octaves per Synth Anatomy's Crema review; not stated in either manual."
+    },
+    {
+      "id": "arp.swing",
+      "module": "arp",
+      "label": "Swing (Sw)",
+      "kind": "integer",
+      "manual_ref": 40,
+      "range": {
+        "min": 0,
+        "max": 95
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "ARP page"
+        }
+      ],
+      "function": "50 = straight, 51-95 swing; values below 50 also possible."
+    },
+    {
+      "id": "arp.gate",
+      "module": "arp",
+      "label": "Gate (Gt)",
+      "kind": "continuous",
+      "manual_ref": 40,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "ARP page"
+        }
+      ],
+      "function": "Note length relative to step."
+    },
+    {
+      "id": "arp.reset",
+      "module": "arp",
+      "label": "Reset",
+      "kind": "integer",
+      "manual_ref": 40,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "ARP page"
+        }
+      ],
+      "function": "Restart after this many notes (e.g. 8 or 16)."
+    },
+    {
+      "id": "arp.pattern",
+      "module": "arp",
+      "label": "Pattern",
+      "kind": "integer",
+      "manual_ref": 40,
+      "range": {
+        "min": 1,
+        "max": 16
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "ARP page"
+        }
+      ],
+      "function": "16 rhythm patterns."
+    },
+    {
+      "id": "arp.texture",
+      "module": "arp",
+      "label": "Texture (arp)",
+      "kind": "boolean",
+      "manual_ref": 42,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "ARP page"
+        }
+      ],
+      "function": "Arpeggiate the Texture engine."
+    },
+    {
+      "id": "arp.lines",
+      "module": "arp",
+      "label": "Lines (arp)",
+      "kind": "boolean",
+      "manual_ref": 42,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "ARP page"
+        }
+      ],
+      "function": "Arpeggiate the Lines engine."
+    },
+    {
+      "id": "seq.step",
+      "module": "seq",
+      "label": "Step Length",
+      "kind": "enum",
+      "manual_ref": 43,
+      "values": [
+        {
+          "value": "1/4"
+        },
+        {
+          "value": "1/8"
+        },
+        {
+          "value": "1/16"
+        },
+        {
+          "value": "... triplet and dotted"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SEQ page"
+        }
+      ],
+      "function": "Step rate incl. triplets and dotted."
+    },
+    {
+      "id": "seq.record",
+      "module": "seq",
+      "label": "Record",
+      "kind": "boolean",
+      "manual_ref": 43,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SEQ page"
+        }
+      ],
+      "function": "Step record: each incoming note fills the next step; STOP ends."
+    },
+    {
+      "id": "seq.length",
+      "module": "seq",
+      "label": "Length",
+      "kind": "integer",
+      "manual_ref": 43,
+      "range": {
+        "min": 1,
+        "max": 32
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SEQ page"
+        }
+      ],
+      "function": "Sequence length."
+    },
+    {
+      "id": "seq.swing",
+      "module": "seq",
+      "label": "Swing (Sw)",
+      "kind": "integer",
+      "manual_ref": 43,
+      "range": {
+        "min": 0,
+        "max": 95
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SEQ page"
+        }
+      ],
+      "function": "50 = straight, 51-95 swing."
+    },
+    {
+      "id": "seq.gate",
+      "module": "seq",
+      "label": "Gate (Gt)",
+      "kind": "continuous",
+      "manual_ref": 43,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SEQ page"
+        }
+      ],
+      "function": "Note length."
+    },
+    {
+      "id": "seq.direction",
+      "module": "seq",
+      "label": "Direction",
+      "kind": "enum",
+      "manual_ref": 43,
+      "values": [
+        {
+          "value": "forward",
+          "label": "Forward"
+        },
+        {
+          "value": "backward",
+          "label": "Backward"
+        },
+        {
+          "value": "pingpong",
+          "label": "Forward-backward"
+        },
+        {
+          "value": "pingpong_rep",
+          "label": "Forward-backward, end steps repeated"
+        },
+        {
+          "value": "once",
+          "label": "Forward once, then stop"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SEQ page"
+        }
+      ],
+      "function": "Playback direction."
+    },
+    {
+      "id": "seq.reset",
+      "module": "seq",
+      "label": "Reset",
+      "kind": "enum",
+      "manual_ref": 43,
+      "values": [
+        {
+          "value": "start",
+          "label": "Start"
+        },
+        {
+          "value": "none",
+          "label": "None",
+          "meaning": "continue"
+        },
+        {
+          "value": "random",
+          "label": "Random",
+          "meaning": "random start step"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SEQ page"
+        }
+      ],
+      "function": "Behaviour on a new note."
+    },
+    {
+      "id": "seq.scale_root",
+      "module": "seq",
+      "label": "Scale Root",
+      "kind": "integer",
+      "manual_ref": 43,
+      "range": {
+        "min": 0,
+        "max": 11
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SEQ page"
+        }
+      ],
+      "function": "Tonic for the scale (not with Chromatic)."
+    },
+    {
+      "id": "seq.scale",
+      "module": "seq",
+      "label": "Scale",
+      "kind": "enum",
+      "manual_ref": 43,
+      "values": [
+        {
+          "value": "Chromatic"
+        },
+        {
+          "value": "Major"
+        },
+        {
+          "value": "Minor"
+        },
+        {
+          "value": "Lydian dominant"
+        },
+        {
+          "value": "..."
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SEQ page"
+        }
+      ],
+      "function": "Quantise scale."
+    },
+    {
+      "id": "seq.pattern",
+      "module": "seq",
+      "label": "Pattern",
+      "kind": "integer",
+      "manual_ref": 43,
+      "range": {
+        "min": 1,
+        "max": 16
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SEQ page"
+        }
+      ],
+      "function": "16 sequence patterns."
+    },
+    {
+      "id": "seq.steps",
+      "module": "seq",
+      "label": "Edit (steps)",
+      "kind": "integer",
+      "manual_ref": 43,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SEQ page"
+        }
+      ],
+      "function": "Graphical step editor: per-step pitch offset and velocity %."
+    },
+    {
+      "id": "seq.texture",
+      "module": "seq",
+      "label": "Texture (seq)",
+      "kind": "boolean",
+      "manual_ref": 44,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SEQ page"
+        }
+      ],
+      "function": "Sequence the Texture engine."
+    },
+    {
+      "id": "seq.lines",
+      "module": "seq",
+      "label": "Lines (seq)",
+      "kind": "boolean",
+      "manual_ref": 44,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SEQ page"
+        }
+      ],
+      "function": "Sequence the Lines engine."
+    },
+    {
+      "id": "play",
+      "module": "seq",
+      "label": "Play",
+      "kind": "boolean",
+      "manual_ref": 13,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Plays a note without a keyboard (Select sets note/octave; target All/Texture/Lines); holding Play also drives the arp/sequencer."
+    },
+    {
+      "id": "out.volume",
+      "module": "out",
+      "label": "Volume",
+      "kind": "continuous",
+      "manual_ref": 13,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Master volume (outputs and headphones)."
+    },
+    {
+      "id": "set.arpseq_out",
+      "module": "midi",
+      "label": "Arp/Seq MIDI out",
+      "kind": "boolean",
+      "manual_ref": 46,
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SETTINGS > MIDI Out"
+        }
+      ],
+      "function": "Send arp/seq notes to MIDI out."
+    },
+    {
+      "id": "set.activity_led",
+      "module": "midi",
+      "label": "Activity LED",
+      "kind": "boolean",
+      "manual_ref": 47,
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SETTINGS > MIDI"
+        }
+      ],
+      "function": "Play button lights on incoming MIDI."
+    },
+    {
+      "id": "set.mpe_zones",
+      "module": "midi",
+      "label": "MPE Zones",
+      "kind": "enum",
+      "manual_ref": 47,
+      "values": [
+        {
+          "value": "One"
+        },
+        {
+          "value": "Two"
+        }
+      ],
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SETTINGS > MPE"
+        }
+      ],
+      "function": "One or two MPE zones (use with a split)."
+    },
+    {
+      "id": "set.mpe_max",
+      "module": "midi",
+      "label": "MPE Max Channel",
+      "kind": "integer",
+      "manual_ref": 47,
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SETTINGS > MPE"
+        }
+      ],
+      "function": "Channels used with one zone."
+    },
+    {
+      "id": "set.mpe_lower",
+      "module": "midi",
+      "label": "Lower Chans",
+      "kind": "integer",
+      "manual_ref": 47,
+      "range": {
+        "min": 1,
+        "max": 13
+      },
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SETTINGS > MPE"
+        }
+      ],
+      "function": "Channels in the lower zone."
+    },
+    {
+      "id": "set.reset",
+      "module": "midi",
+      "label": "Reset Settings",
+      "kind": "boolean",
+      "manual_ref": 48,
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SETTINGS > Reset"
+        }
+      ],
+      "function": "Restore settings to defaults (with confirmation)."
+    },
+    {
+      "id": "set.tx_channel",
+      "module": "midi",
+      "label": "Send Channel",
+      "kind": "integer",
+      "manual_ref": 46,
+      "range": {
+        "min": 1,
+        "max": 16
+      },
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SETTINGS > MIDI"
+        }
+      ],
+      "function": "MIDI send channel (USB-C)."
+    },
+    {
+      "id": "set.device_id",
+      "module": "midi",
+      "label": "Device ID",
+      "kind": "integer",
+      "manual_ref": 46,
+      "range": {
+        "min": 0,
+        "max": 127
+      },
+      "default": 0,
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SETTINGS > MIDI"
+        }
+      ],
+      "function": "SysEx device ID; 127 = broadcast (receive only)."
+    },
+    {
+      "id": "set.master_tune",
+      "module": "midi",
+      "label": "Master",
+      "kind": "integer",
+      "manual_ref": 48,
+      "physical": {
+        "unit": "cents"
+      },
+      "default": 0,
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SETTINGS > Pitch"
+        }
+      ],
+      "function": "Master tuning in cents relative to A = 440 Hz."
+    },
+    {
+      "id": "set.mpe",
+      "module": "midi",
+      "label": "MPE Status",
+      "kind": "boolean",
+      "manual_ref": 47,
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SETTINGS > MPE"
+        }
+      ],
+      "function": "MPE on: per-note bend +/-48, Y-axis (CC74) and pressure as sources."
+    },
+    {
+      "id": "set.sync",
+      "module": "clock",
+      "label": "Sync Source",
+      "kind": "enum",
+      "manual_ref": 47,
+      "values": [
+        {
+          "value": "intern",
+          "label": "Intern"
+        },
+        {
+          "value": "extern",
+          "label": "Extern",
+          "meaning": "follow incoming MIDI clock"
+        }
+      ],
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SETTINGS > Sync"
+        }
+      ],
+      "function": "Tempo source."
+    },
+    {
+      "id": "set.pot_mode",
+      "module": "out",
+      "label": "Pot Mode",
+      "kind": "enum",
+      "manual_ref": 48,
+      "values": [
+        {
+          "value": "relative",
+          "label": "Relative",
+          "meaning": "gradually matches the dial"
+        },
+        {
+          "value": "absolute",
+          "label": "Absolute",
+          "meaning": "jumps"
+        }
+      ],
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SETTINGS > Pot"
+        }
+      ],
+      "function": "Dial pickup behaviour."
+    },
+    {
+      "id": "set.display_bright",
+      "module": "out",
+      "label": "Display Brightness",
+      "kind": "continuous",
+      "manual_ref": 48,
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SETTINGS > Display"
+        }
+      ],
+      "function": "Display brightness."
+    },
+    {
+      "id": "set.led_bright",
+      "module": "out",
+      "label": "LED Brightness",
+      "kind": "continuous",
+      "manual_ref": 48,
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SETTINGS > LED"
+        }
+      ],
+      "function": "LED brightness."
+    },
+    {
+      "id": "set.cc_map",
+      "module": "midi",
+      "label": "Map CC",
+      "kind": "integer",
+      "manual_ref": 51,
+      "range": {
+        "min": 0,
+        "max": 127
+      },
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SHIFT + SETTINGS > Map CC"
+        }
+      ],
+      "function": "Learn: last edited parameter follows the next incoming CC; Mappings page lists and deletes them."
+    },
+    {
+      "id": "global.power",
+      "module": "out",
+      "label": "Power",
+      "kind": "boolean",
+      "manual_ref": 13,
+      "memory": "none",
+      "access": [
+        {
+          "type": "rear_panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "Power switch (rear)."
+    },
+    {
+      "id": "global.bootloader",
+      "module": "out",
+      "label": "firmware update mode",
+      "kind": "boolean",
+      "manual_ref": 50,
+      "memory": "none",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "hold SHIFT while switching on (USB-C connected to a computer)",
+          "when": "power_on"
+        }
+      ],
+      "function": "Bootloader: USB disk for the .UF2 firmware file."
+    },
+    {
+      "id": "global.init",
+      "module": "out",
+      "label": "Init",
+      "kind": "boolean",
+      "manual_ref": 18,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "SHIFT + EDIT"
+        }
+      ],
+      "function": "Initialises the current sound (nothing saved)."
+    },
+    {
+      "id": "global.panic",
+      "module": "midi",
+      "label": "MIDI panic",
+      "kind": "boolean",
+      "manual_ref": 14,
+      "memory": "none",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "press the Texture DECAY and RELEASE encoders together",
+          "when": "any_time"
+        }
+      ],
+      "function": "All notes off."
+    }
+  ],
+  "ports": [
+    {
+      "id": "jack.out_l",
+      "label": "AUDIO OUT L",
+      "location": "rear",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "6.35 mm TS/TRS",
+      "node": "out.main_l",
+      "function": "Left output."
+    },
+    {
+      "id": "jack.out_r",
+      "label": "AUDIO OUT R/Mono",
+      "location": "rear",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "6.35 mm TS/TRS",
+      "node": "out.main_r",
+      "function": "Right output; use alone for mono."
+    },
+    {
+      "id": "jack.phones",
+      "label": "Headphones",
+      "location": "rear",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "3.5 mm TRS",
+      "node": "out.phones",
+      "function": "Same signal as the outputs, level by VOLUME."
+    },
+    {
+      "id": "jack.usb",
+      "label": "USB C",
+      "location": "rear",
+      "direction": "in",
+      "signal": "midi",
+      "connector": "USB-C",
+      "node": "midi.usb_in",
+      "function": "Class-compliant USB MIDI (in and out) and bus power (500 mA); firmware updates as a USB drive."
+    },
+    {
+      "id": "jack.midi_in",
+      "label": "MIDI In",
+      "location": "rear",
+      "direction": "in",
+      "signal": "midi",
+      "connector": "3.5 mm TRS Type A",
+      "node": "midi.in",
+      "function": "MIDI in (DIN adapter supplied)."
+    },
+    {
+      "id": "jack.midi_out",
+      "label": "MIDI Out",
+      "location": "rear",
+      "direction": "out",
+      "signal": "midi",
+      "connector": "3.5 mm TRS Type A",
+      "node": "midi.out",
+      "function": "MIDI out (DIN adapter supplied)."
+    }
+  ],
+  "connections": [
+    {
+      "id": "c001",
+      "from": "midi.notes",
+      "to": "arp.notes",
+      "signal": "notes",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "arp.mode",
+        "equals": "Arp"
+      }
+    },
+    {
+      "id": "c002",
+      "from": "midi.notes",
+      "to": "seq.notes",
+      "signal": "notes",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "arp.mode",
+        "equals": "Seq"
+      }
+    },
+    {
+      "id": "c003",
+      "from": "midi.clock",
+      "to": "clock.midi",
+      "signal": "clock",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "set.sync",
+        "equals": "extern"
+      }
+    },
+    {
+      "id": "c004",
+      "from": "clock.out",
+      "to": "arp.clock",
+      "signal": "clock",
+      "kind": "fixed"
+    },
+    {
+      "id": "c005",
+      "from": "clock.out",
+      "to": "seq.clock",
+      "signal": "clock",
+      "kind": "fixed"
+    },
+    {
+      "id": "c006",
+      "from": "midi.notes",
+      "to": "route.notes",
+      "signal": "notes",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "arp.mode",
+        "equals": "Off"
+      }
+    },
+    {
+      "id": "c007",
+      "from": "arp.notes_out",
+      "to": "route.notes",
+      "signal": "notes",
+      "kind": "fixed"
+    },
+    {
+      "id": "c008",
+      "from": "seq.notes_out",
+      "to": "route.notes",
+      "signal": "notes",
+      "kind": "fixed"
+    },
+    {
+      "id": "c009",
+      "from": "route.tex",
+      "to": "tex.pitch_in",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "tex.pitch"
+    },
+    {
+      "id": "c010",
+      "from": "route.tex",
+      "to": "tex_env.gate",
+      "signal": "gate",
+      "kind": "fixed"
+    },
+    {
+      "id": "c011",
+      "from": "route.lines",
+      "to": "lines.pitch_in",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "lines.pitch"
+    },
+    {
+      "id": "c012",
+      "from": "route.lines",
+      "to": "lines_env.gate",
+      "signal": "gate",
+      "kind": "fixed"
+    },
+    {
+      "id": "c013",
+      "from": "tex_mod.animate",
+      "to": "tex.mod",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "tex.animate"
+    },
+    {
+      "id": "c014",
+      "from": "tex_mod.vibrato",
+      "to": "tex.pitch_in",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "tex.vib_depth"
+    },
+    {
+      "id": "c015",
+      "from": "tex_env.mod",
+      "to": "tex.mod",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "tex.depth",
+      "note": "wave env (wavetable) or mod env (FM)"
+    },
+    {
+      "id": "c016",
+      "from": "flavour.out",
+      "to": "tex.mod",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "flavour.amount"
+    },
+    {
+      "id": "c017",
+      "from": "flavour.out",
+      "to": "lines.pitch_in",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "flavour.amount"
+    },
+    {
+      "id": "c018",
+      "from": "tex_env.amp",
+      "to": "tex.amp",
+      "signal": "cv",
+      "kind": "fixed"
+    },
+    {
+      "id": "c019",
+      "from": "midi.velocity",
+      "to": "tex.amp",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "tex.velo_sens"
+    },
+    {
+      "id": "c020",
+      "from": "midi.velocity",
+      "to": "lines.amp",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "lines.velo_sens"
+    },
+    {
+      "id": "c021",
+      "from": "midi.bend",
+      "to": "tex.pitch_in",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "tex.pb_on",
+        "equals": true
+      },
+      "amount": "tex.bend_range"
+    },
+    {
+      "id": "c022",
+      "from": "midi.bend",
+      "to": "lines.pitch_in",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "lines.pb_on",
+        "equals": true
+      },
+      "amount": "lines.bend_range"
+    },
+    {
+      "id": "c023",
+      "from": "midi.modwheel",
+      "to": "tex.mod",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "tex.mw_on",
+        "equals": true
+      },
+      "note": "when AniBy, VibBy or CutBy = MW"
+    },
+    {
+      "id": "c024",
+      "from": "midi.aftertouch",
+      "to": "tex.mod",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "tex.at_on",
+        "equals": true
+      },
+      "note": "when AniBy, VibBy or CutBy = AT"
+    },
+    {
+      "id": "c025",
+      "from": "midi.modwheel",
+      "to": "lines.pitch_in",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "lines.mw_on",
+        "equals": true
+      },
+      "amount": "lines.vibrato",
+      "note": "Lines vibrato faded in by the mod wheel"
+    },
+    {
+      "id": "c026",
+      "from": "tex.out",
+      "to": "tex_flt.in",
+      "signal": "audio",
+      "kind": "fixed",
+      "note": "filter active for wavetable types"
+    },
+    {
+      "id": "c027",
+      "from": "tex_mod.cutoff",
+      "to": "tex_flt.cutoff_mod",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "tex.cut_depth"
+    },
+    {
+      "id": "c028",
+      "from": "tex_env.mod",
+      "to": "tex_flt.cutoff_mod",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "tex.filter_env",
+      "note": "filter envelope (wavetable)"
+    },
+    {
+      "id": "c029",
+      "from": "tex_flt.out",
+      "to": "ens.in",
+      "signal": "audio",
+      "kind": "fixed"
+    },
+    {
+      "id": "c030",
+      "from": "ens.out",
+      "to": "tex_mix.in",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "ens.amount"
+    },
+    {
+      "id": "c031",
+      "from": "lines_env.out",
+      "to": "lines.amp",
+      "signal": "cv",
+      "kind": "fixed"
+    },
+    {
+      "id": "c032",
+      "from": "lines.out",
+      "to": "lines_mix.in",
+      "signal": "audio",
+      "kind": "fixed"
+    },
+    {
+      "id": "c033",
+      "from": "tex_mix.out",
+      "to": "fx1.in",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "tex.send",
+        "equals": "fx1"
+      }
+    },
+    {
+      "id": "c034",
+      "from": "tex_mix.out",
+      "to": "fx2.in",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "tex.send",
+        "equals": "fx2"
+      }
+    },
+    {
+      "id": "c035",
+      "from": "tex_mix.out",
+      "to": "out.l",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "tex.send",
+        "equals": "direct"
+      }
+    },
+    {
+      "id": "c036",
+      "from": "tex_mix.out",
+      "to": "out.r",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "tex.send",
+        "equals": "direct"
+      }
+    },
+    {
+      "id": "c037",
+      "from": "lines_mix.out",
+      "to": "fx1.in",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "lines.send",
+        "equals": "fx1"
+      }
+    },
+    {
+      "id": "c038",
+      "from": "lines_mix.out",
+      "to": "fx2.in",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "lines.send",
+        "equals": "fx2"
+      }
+    },
+    {
+      "id": "c039",
+      "from": "lines_mix.out",
+      "to": "out.l",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "lines.send",
+        "equals": "direct"
+      }
+    },
+    {
+      "id": "c040",
+      "from": "lines_mix.out",
+      "to": "out.r",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "lines.send",
+        "equals": "direct"
+      }
+    },
+    {
+      "id": "c041",
+      "from": "fx1.out",
+      "to": "fx2.in",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "fx.routing",
+        "equals": "Serial"
+      }
+    },
+    {
+      "id": "c042",
+      "from": "fx1.out",
+      "to": "out.l",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "fx.routing",
+        "equals": "Parallel"
+      }
+    },
+    {
+      "id": "c043",
+      "from": "fx2.out",
+      "to": "out.l",
+      "signal": "audio",
+      "kind": "fixed"
+    },
+    {
+      "id": "c044",
+      "from": "fx1.out",
+      "to": "out.r",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "fx.routing",
+        "equals": "Parallel"
+      }
+    },
+    {
+      "id": "c045",
+      "from": "fx2.out",
+      "to": "out.r",
+      "signal": "audio",
+      "kind": "fixed"
+    }
+  ],
+  "indicators": [
+    {
+      "id": "display",
+      "module": "out",
+      "label": "display",
+      "kind": "display",
+      "function": "Parameter pages, menus, presets, step editor."
+    },
+    {
+      "id": "button_leds",
+      "module": "out",
+      "label": "button LEDs",
+      "kind": "led",
+      "function": "Mode buttons red when active; SHIFT amber when latched; SAVE blinks red in save mode."
+    },
+    {
+      "id": "play_led",
+      "module": "midi",
+      "label": "Play button LED",
+      "kind": "led",
+      "function": "Lights on incoming MIDI when Activity LED is on."
+    }
+  ],
+  "behaviours": [
+    {
+      "id": "b01",
+      "name": "Dial pickup",
+      "applies_to": ["out"],
+      "rule": "The first small move of a dial or encoder shows its page without changing the value; Pot Mode Relative or Absolute sets how dials take over."
+    },
+    {
+      "id": "b02",
+      "name": "Shift functions",
+      "applies_to": ["out"],
+      "rule": "Hold SHIFT for the secondary (coloured) labels, or tap SHIFT to latch it until pressed again."
+    },
+    {
+      "id": "b03",
+      "name": "Arp/Seq playback",
+      "applies_to": ["arp", "seq"],
+      "rule": "Hold keys to run the arpeggiator or sequencer; releasing stops it. The sequencer transposes from the held note."
+    },
+    {
+      "id": "b04",
+      "name": "Flavour",
+      "applies_to": ["flavour"],
+      "rule": "Turning up adds structured micro-variation, mostly wave position and pitch, across both engines."
+    },
+    {
+      "id": "b05",
+      "name": "Engine-dependent controls",
+      "applies_to": ["tex", "tex_env", "tex_mod"],
+      "rule": "VARIATION, DEPTH, the Mods menu and the envelope encoders change meaning with the Texture type (strings, wavetable or FM)."
+    },
+    {
+      "id": "b06",
+      "name": "Shimmer needs reverb",
+      "applies_to": ["fx2"],
+      "rule": "Shimmer works inside the reverb loop; with reverb amount 0 the display shows 'Turn up Reverb'."
+    },
+    {
+      "id": "b08",
+      "name": "Launch firmware quirks",
+      "applies_to": ["fx1", "fx2"],
+      "rule": "Synth Anatomy (1.00): audio fragments can linger after notes fade (linked to the shimmer; fix promised) and switching Effect 1 types clicks. Effect 1 cannot be modulated."
+    },
+    {
+      "id": "b07",
+      "name": "Split",
+      "applies_to": ["route"],
+      "rule": "With a split set, Texture plays below the split note and Lines at and above it; Clear restores C-1 to G9 for both."
+    }
+  ],
+  "example_patches": [
+    {
+      "id": "wt_test",
+      "name": "Wavetable audition",
+      "source": "manual",
+      "settings": {
+        "lines_mix.volume": 0,
+        "tex.type": "wavetable",
+        "tex.animate": 3
+      },
+      "description": "Init sound, Lines volume down, choose a wavetable type (e.g. Poly Saw), move VARIATION and add ANIMATE.",
+      "confidence": "stated"
+    },
+    {
+      "id": "string_split",
+      "name": "Strings and lead split",
+      "source": "manual",
+      "settings": {
+        "tex.type": "streichfett",
+        "ens.type": "strings",
+        "ens.amount": 7,
+        "route.split": 60,
+        "lines.mode": "mono",
+        "lines.glide": "Legato"
+      },
+      "description": "Streichfett strings with ensemble below middle C, mono Lines lead above. Values illustrative.",
+      "confidence": "inferred"
+    },
+    {
+      "id": "shimmer_pad",
+      "name": "Shimmer pad",
+      "source": "manual",
+      "settings": {
+        "fx2.reverb": 7,
+        "fx2.shimmer": 5,
+        "fx2.shimmer_pitch": 12,
+        "fx2.shimmer_mode": "single"
+      },
+      "description": "Reverb up, shimmer at +12 in Single mode for the classic octave-up halo.",
+      "confidence": "inferred"
+    }
+  ],
+  "midi": {
+    "receives": [
+      {
+        "message": "note_on"
+      },
+      {
+        "message": "note_off"
+      },
+      {
+        "message": "pitch_bend"
+      },
+      {
+        "message": "control_change",
+        "note": "CC1, 64, 74 (MPE) and user-mapped CCs"
+      },
+      {
+        "message": "channel_pressure"
+      },
+      {
+        "message": "poly_pressure"
+      },
+      {
+        "message": "clock"
+      },
+      {
+        "message": "sysex",
+        "note": "sound dumps; device ID"
+      },
+      {
+        "message": "mpe"
+      }
+    ],
+    "transmits": [
+      {
+        "message": "control_change",
+        "note": "mapped dials only"
+      },
+      {
+        "message": "sysex",
+        "note": "sound dumps (Send, Send Range) to USB-C"
+      },
+      {
+        "message": "note_on",
+        "note": "arp/seq notes if Arp/Seq out is on"
+      }
+    ],
+    "cc_map": {},
+    "cc_note": "No fixed CC map; any parameter can be mapped to an incoming CC (Map CC).",
+    "channel_note": "Receive channel 1-16 or Omni; Texture and Lines each have their own channel.",
+    "note": "MPE: per-note pitch bend +/-48, Y-axis (CC74) and pressure; optional second zone."
+  },
+  "specifications": {
+    "power": "USB bus power, 500 mA (computer or USB-C supply; none supplied)",
+    "dimensions_mm": {
+      "width": 252,
+      "depth": 170,
+      "height": 48
+    },
+    "weight_kg": 0.9,
+    "outputs": "2 x 6.35 mm (stereo, R = mono), 3.5 mm headphones",
+    "midi": "3.5 mm TRS Type A in/out (DIN adapters supplied), USB-C",
+    "computer": "Windows 10+, macOS 10.9+",
+    "firmware_update": "CREMA.UF2 via USB bootloader (hold SHIFT at power on)",
+    "manual_date": "2026-10",
+    "voices": "Lines 8; Texture Strings 128, wavetable/FM 12",
+    "preset_slots": 360,
+    "factory_sounds": "130+",
+    "texture_types": 24,
+    "effects": "Effect (14 types), Shimmer, Reverb",
+    "librarian": "Waldorf Chutney (free)",
+    "in_box": "Crema, USB-C cable, MIDI TRS-to-DIN adapters, USB isolator, printed quick start"
+  },
+  "omitted_from_source": [
+    "safety, conformity and support text",
+    "glossary",
+    "display screenshots",
+    "preset management actions (filter, delete, send, receive, copy, paste)"
+  ],
+  "not_in_source": [
+    "names of 6 of the 17 wavetable types (not found online)",
+    "envelope time ranges (not found online)",
+    "Lines Pitch octave range",
+    "delay right-channel tap control",
+    "reverb pre-delay (not on Crema)",
+    "maximum arpeggiator octaves (4, per Synth Anatomy review)"
+  ],
+  "source_inconsistencies": [
+    "Rear panel list says 'Stereo Audio Outputs (6.25 mm TRS)' but the text says 'Use 2 TS mono jack cables'; 6.25 mm should be 6.35 mm.",
+    "Depth for wavetable types sets 'the amount of influence the Wave envelope has... the amount of the filter cutoff modulation, when the Filter Env is selected as well as Vibrator and Cutoff Mod' ('Vibrator' typo; scope unclear), while the Mods menu has separate WaveEnv and FilterEnv amounts.",
+    "Texture split text says 'the Lines engine plays at the split note an above'; the Lines version says 'above the split point'.",
+    "Split default: Clear resets to 'C-1 and G9' (no split) while Mid C 'sets the split note back to the default setting (C3)'.",
+    "Lines Mode: 'In Poly mode, the engines offer a polyphony of 8 voices' (plural engines, under the Lines section).",
+    "Effect section intro: 'Shimmer provides a typical shimmer reverb for the main Reverb, that offers a classic reverb effect' (garbled); shimmer is part of the reverb.",
+    "Shimmer: the SHIFT function of Amount is headed 'Amount' but describes the pitch-shift mode (Single/Mirror/Double).",
+    "Delay: SHIFT on Control sets only the left tap length 'in seconds'; no right tap control is described.",
+    "Sequencer Scale: notes move 'to the next scale note or above'; the Protein manual says 'nearest scale note'.",
+    "Play button text is garbled: 'Press and hold You can choose the target engine (All/Texture/Lines), and Octs steps through octaves on each press'.",
+    "Drive: Amount is described as dry/wet while the SHIFT Amount is 'Gain', and Control is the drive amount.",
+    "Manual revision is dated October 2026 (Version 1.00).",
+    "Wavetable range: the manual says wavetables run 'from Poly Saw to Vibes'; Sonicstate says 'from Resonant to Vibes'.",
+    "Audio outputs: the manual's rear panel list says 6.25 mm TRS; Synth Anatomy reports two TS mono jacks, one of which also takes a TRS stereo plug.",
+    "Effect 1: the manual counts 14 effects (three variants each of chorus, flanger, phaser, delay plus tremolo and drive); press material counts six types."
+  ],
+  "modelling_gaps": [
+    {
+      "topic": "Engine-dependent parameters",
+      "detail": "VARIATION, DEPTH, the envelope encoders and Mods items change meaning with the Texture type; each is modelled once with all meanings in its function text."
+    },
+    {
+      "topic": "Texture filter",
+      "detail": "Modelled as a separate low-pass module active for wavetable types only (string and FM types have no filter controls)."
+    },
+    {
+      "topic": "Effect parameters",
+      "detail": "Effect knobs are modelled as four generic controls (Control, Amount and their SHIFT functions) whose meaning depends on the effect type."
+    },
+    {
+      "topic": "Synthesis type",
+      "detail": "architecture.synthesis is 'hybrid_digital' (strings + wavetable + FM + VA); use 'wavetable' or 'other' if the schema enum does not allow it."
+    }
+  ]
+}
