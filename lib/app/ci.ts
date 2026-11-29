@@ -260,6 +260,13 @@ export const appAlwaysRunTests: AppAlwaysRunTest[] = [
       'read off disk. Nothing imports a golden file, so a change to one (the edit that would ' +
       'paper over a port that differs from the prototype) would not select this test.',
   },
+  {
+    path: 'tests/unit/scripts/app/sounds/generated.test.ts',
+    reason:
+      'reads each library written from specs (its sounds file in the seed data) off disk and fails ' +
+      'when it is not what its specs write. The edit it exists to catch is a hand edit to that JSON, ' +
+      'which nothing imports, so no import chain from it reaches this test.',
+  },
 ];
 
 /**

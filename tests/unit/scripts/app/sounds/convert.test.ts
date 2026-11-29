@@ -1,0 +1,406 @@
+/**
+ * The converter (`f-sound-specs` t-347): a committed step's text back to what the lesson writer keeps (intro, notes,
+ * Listen line), with every piece of hand-written text it cannot pin to a control moved into the intro rather than
+ * lost. Run on real library steps.
+ *
+ * @see scripts/app/sounds/convert.ts
+ */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { getSynthDef } from '@/lib/app/synths/defs';
+import type { Preset, PresetStep, SynthDef } from '@/lib/app/synths/contract';
+import {
+  libraryOf,
+  specSource,
+  splitNote,
+  toSoundSpec,
+  toStepSpec,
+} from '@/scripts/app/sounds/convert';
+import { writeSounds } from '@/scripts/app/sounds/lesson-writer';
+import { presetState } from '@/lib/app/synths/lib/patch';
+import { FAMILIES } from '@/scripts/app/sounds/subharmonicon/families';
+
+const defOf = (id: string): SynthDef => {
+  const d = getSynthDef(id);
+  if (!d) throw new Error(`no ${id}`);
+  return d;
+};
+/** A library as committed, each sound checked against its synth. */
+const library = (id: string): Preset[] =>
+  libraryOf(
+    defOf(id),
+    JSON.parse(
+      readFileSync(
+        join(process.cwd(), 'prisma/seeds/app-knowyoursynth/data/sounds', `${id}.json`),
+        'utf8'
+      )
+    )
+  );
+const soundOf = (synth: string, id: string): Preset => {
+  const s = library(synth).find((x) => x.id === id);
+  if (!s) throw new Error(`no ${id}`);
+  return s;
+};
+
+describe('splitNote', () => {
+  it('splits at the first colon that ends a word', () => {
+    expect(splitNote('MIX I 50 : II 50: both channels')).toEqual({
+      head: 'MIX I 50 : II 50',
+      note: 'both channels',
+    });
+  });
+  it('leaves a colon followed by a number in the head, as a readout’s own', () => {
+    expect(splitNote('MODE 2 · Ratio: 3/2: bright')).toEqual({
+      head: 'MODE 2 · Ratio: 3/2',
+      note: 'bright',
+    });
+  });
+  it('leaves a line with no note whole', () => {
+    expect(splitNote('CUTOFF 3.5 · 224 Hz')).toEqual({ head: 'CUTOFF 3.5 · 224 Hz', note: '' });
+  });
+});
+
+describe('toStepSpec', () => {
+  const coast = defOf('0-coast');
+  const drone = soundOf('0-coast', 'zc-drone');
+
+  it('keeps the intro and Listen line, puts each note on its control, and moves a cable’s note into the intro', () => {
+    const { spec, moved } = toStepSpec(coast, drone.steps[1]);
+    expect(spec).toEqual({
+      title: drone.steps[1].title,
+      module: 'patch',
+      why: 'A steady voltage from Voltage MATH takes CONTOUR’s place at DYNAMICS. CONTOUR is no longer heard: DYNAMICS takes its CV from the cable.',
+      set: drone.steps[1].set,
+      notes: {
+        'vmath.ch2': 'a steady positive voltage, so the gate stays part open.',
+        'dynamics.amount': 'how far that voltage opens it.',
+        // one line set both CONTOUR controls: its note goes on the last
+        'contour.decay': 'set, but not heard here.',
+      },
+      cables: [['j.vmath_out1', 'j.dynamics_cv']],
+      listen: 'a tone that sounds with no key held, and changes pitch when one is.',
+    });
+    expect(moved).toEqual(['CONTOUR is no longer heard: DYNAMICS takes its CV from the cable.']);
+  });
+
+  it('moves prose between readouts, and a readout line no control is pinned to, into the intro', () => {
+    const st: PresetStep = {
+      title: 'Odd',
+      module: 'osc',
+      why: 'Start here\n- BALANCE 0: fully FUND\nand then\n- SOMETHING ELSE 3: a thing',
+      set: { 'balance.amount': 0 },
+    };
+    const { spec, moved } = toStepSpec(coast, st);
+    expect(spec.why).toBe('Start here. and then. SOMETHING ELSE 3: a thing.');
+    expect(spec.notes).toEqual({ 'balance.amount': 'fully FUND' });
+    expect(spec.listen).toBeUndefined();
+    expect(moved).toEqual(['and then', 'SOMETHING ELSE 3: a thing']);
+  });
+
+  it('puts a line’s note on the control it names, not on one carried onto it unnamed', () => {
+    const st: PresetStep = {
+      title: 'Two',
+      module: 'mixer',
+      why: 'Both.\n- BALANCE 0: fully FUND',
+      set: { 'balance.amount': 0, 'dynamics.amount': 8 },
+    };
+    expect(toStepSpec(coast, st).spec.notes).toEqual({ 'balance.amount': 'fully FUND' });
+  });
+
+  it('reads a jack’s name as whole words, so a readout is not taken for a cable', () => {
+    // the line holds `balance in` and `square`, the two jacks' labels, only inside longer words
+    const st: PresetStep = {
+      title: 'Patch',
+      module: 'patch',
+      why: 'Patch.\n- BALANCE INNER SQUARES 0: fundamental only',
+      set: { 'balance.amount': 0 },
+      cables: [['j.square', 'j.balance_in']],
+    };
+    expect(toStepSpec(coast, st).spec.notes).toEqual({ 'balance.amount': 'fundamental only' });
+  });
+
+  it('keeps what a cable line says besides the cable', () => {
+    const st: PresetStep = {
+      title: 'Patch',
+      module: 'patch',
+      why: 'Patch.\n- Patch SQUARE to BALANCE IN, so the square replaces the triangle',
+      cables: [['j.square', 'j.balance_in']],
+    };
+    expect(toStepSpec(coast, st).moved).toEqual([
+      'Patch SQUARE to BALANCE IN, so the square replaces the triangle',
+    ]);
+  });
+
+  it('keeps prose in a readout line that has no note after a colon', () => {
+    const st: PresetStep = {
+      title: 'Dark',
+      module: 'mixer',
+      why: 'Dark.\n- BALANCE 0 (fully on the fundamental)\n- DYNAMICS 8: 2 octaves of opening',
+      set: { 'balance.amount': 0, 'dynamics.amount': 8 },
+    };
+    const { moved, spec } = toStepSpec(coast, st);
+    expect(moved).toEqual([
+      'BALANCE 0 (fully on the fundamental)',
+      'DYNAMICS 8: 2 octaves of opening',
+    ]);
+    expect(spec.notes).toBeUndefined();
+  });
+
+  it('keeps the moved text in the order it was written, and a closing quote as it is', () => {
+    const st: PresetStep = {
+      title: 'Order',
+      module: 'mixer',
+      why: 'Start.\n- BALANCE 0 (fully on the fundamental)\nThen set it to "warm"',
+      set: { 'balance.amount': 0 },
+    };
+    expect(toStepSpec(coast, st).spec.why).toBe(
+      'Start. BALANCE 0 (fully on the fundamental) Then set it to "warm"'
+    );
+  });
+
+  it('places a line of shorthand readouts by the values it prints, its note on the last of them', () => {
+    const cs80 = defOf('cs-80');
+    const st: PresetStep = {
+      title: 'Swell',
+      module: 'filter',
+      why: 'Swell.\n- A 500 ms, D 2.5 s: a slow swell',
+      set: { 'ch1.fa': 9, 'ch1.fd': 8 },
+    };
+    const values = presetState(
+      cs80,
+      { steps: [st], phrase: { bpm: 90, loop: true, steps: [] } },
+      0
+    ).values;
+    expect(toStepSpec(cs80, st, values)).toMatchObject({
+      spec: { why: 'Swell.', notes: { 'ch1.fd': 'a slow swell' } },
+      moved: [],
+    });
+  });
+
+  const at = (def: SynthDef, st: PresetStep) =>
+    presetState(def, { steps: [st], phrase: { bpm: 90, loop: true, steps: [] } }, 0).values;
+
+  it('puts a shorthand line’s note on a control no line names, so a named line keeps its own', () => {
+    const cs80 = defOf('cs-80');
+    const st: PresetStep = {
+      title: 'Swell',
+      module: 'filter',
+      why: 'Swell.\n- A 500 ms, D 2.5 s: a slow swell\n- VCF D I 8 · 2.5 s: longer',
+      set: { 'ch1.fa': 9, 'ch1.fd': 8 },
+    };
+    const { spec, moved } = toStepSpec(cs80, st, at(cs80, st));
+    // the shorthand line's note goes on the attack, which no line names, so the decay keeps its own
+    expect(spec.notes).toEqual({ 'ch1.fa': 'a slow swell', 'ch1.fd': 'longer' });
+    expect(moved).toEqual([]);
+  });
+
+  it('keeps what a shorthand line says about controls the step does not set', () => {
+    const cs80 = defOf('cs-80');
+    const st: PresetStep = {
+      title: 'Swell',
+      module: 'filter',
+      why: 'Swell.\n- A 500 ms, D 2.5 s, LPF 4: a slow swell',
+      set: { 'ch1.fa': 9, 'ch1.fd': 8 },
+    };
+    const { spec, moved } = toStepSpec(cs80, st, at(cs80, st));
+    expect(spec.notes).toEqual({ 'ch1.fd': 'a slow swell' });
+    expect(moved).toEqual(['A 500 ms, D 2.5 s, LPF 4']);
+  });
+
+  it('does not take prose that happens to hold a readout’s value for shorthand', () => {
+    const cs80 = defOf('cs-80');
+    const st: PresetStep = {
+      title: 'Hold',
+      module: 'amp',
+      why: 'Hold.\n- Hold the key 2 s, then 0 % feedback: a ringing tail',
+      set: { 'ch1.s': 0 },
+    };
+    const { spec, moved } = toStepSpec(cs80, st, at(cs80, st));
+    expect(spec.notes).toBeUndefined();
+    expect(moved).toEqual(['Hold the key 2 s, then 0 % feedback: a ringing tail']);
+  });
+
+  it('sends a shorthand line’s note to the intro when each control has a line of its own', () => {
+    const cs80 = defOf('cs-80');
+    const st: PresetStep = {
+      title: 'Swell',
+      module: 'filter',
+      why: 'Swell.\n- A 500 ms, D 2.5 s: a slow swell\n- VCF A I 9 · 500 ms: fades in\n- VCF D I 8 · 2.5 s: then settles',
+      set: { 'ch1.fa': 9, 'ch1.fd': 8 },
+    };
+    const { spec, moved } = toStepSpec(cs80, st, at(cs80, st));
+    expect(spec.notes).toEqual({ 'ch1.fa': 'fades in', 'ch1.fd': 'then settles' });
+    expect(moved).toEqual(['a slow swell']);
+  });
+
+  it('does not find a whole number inside a decimal', () => {
+    // VCF D I at 8 prints 2.5 s; a line giving only 2.5 is not VCF A's 2 of anything
+    const cs80 = defOf('cs-80');
+    const st: PresetStep = {
+      title: 'Fall',
+      module: 'filter',
+      why: 'Fall.\n- D 2.5 s: a slow fall',
+      set: { 'ch1.fd': 8 },
+    };
+    expect(toStepSpec(cs80, st, at(cs80, st)).spec.notes).toEqual({ 'ch1.fd': 'a slow fall' });
+  });
+
+  it('takes prose that opens with A for prose, not a shorthand label', () => {
+    const cs80 = defOf('cs-80');
+    const st: PresetStep = {
+      title: 'Fall',
+      module: 'filter',
+      why: 'Fall.\n- A 2.5 s fall is what makes it: the point',
+      set: { 'ch1.fd': 8 },
+    };
+    const { spec, moved } = toStepSpec(cs80, st, at(cs80, st));
+    expect(spec.notes).toBeUndefined();
+    expect(moved).toEqual(['A 2.5 s fall is what makes it: the point']);
+  });
+
+  it('matches one part of a readout of two, as the hand may give only one', () => {
+    // TREMOLO SPEED prints its rate for tremolo and for chorus; the hand gave the chorus one, with DEPTH's
+    const cs80 = defOf('cs-80');
+    const st: PresetStep = {
+      title: 'Chorus',
+      module: 'fx',
+      why: 'Chorus.\n- SPEED 1.26 Hz, DEPTH 60 %: circling slowly',
+      set: { 'trem.speed': 4, 'trem.depth': 6 },
+    };
+    const { spec, moved } = toStepSpec(cs80, st, at(cs80, st));
+    expect(spec.notes).toEqual({ 'trem.depth': 'circling slowly' });
+    expect(moved).toEqual([]);
+  });
+
+  it('tries a control’s printed name everywhere before its id', () => {
+    // the Nymphes's `hpf.cutoff` prints HPF; its id ends in `cutoff`, which the low-pass prints
+    const nym = defOf('nymphes');
+    const st: PresetStep = {
+      title: 'Both',
+      module: 'filter',
+      why: 'Both.\n- CUT (cutoff) 5 and HPF 3: both\n- CUT (cutoff) 5: dark',
+      set: { 'vcf.cutoff': 5, 'hpf.cutoff': 3 },
+    };
+    expect(toStepSpec(nym, st, at(nym, st)).spec.notes).toEqual({ 'hpf.cutoff': 'both' });
+  });
+
+  it('finds a control’s line before the one the control before it took', () => {
+    const st: PresetStep = {
+      title: 'Order',
+      module: 'mixer',
+      why: 'Order.\n- BALANCE 0: fully FUND\n- DYNAMICS 8: wide open',
+      set: { 'dynamics.amount': 8, 'balance.amount': 0 },
+    };
+    expect(toStepSpec(coast, st).spec.notes).toEqual({
+      'dynamics.amount': 'wide open',
+      'balance.amount': 'fully FUND',
+    });
+  });
+
+  it('drops the Default patch’s unplug list, which the writer prints again', () => {
+    const st: PresetStep = {
+      title: 'Clear',
+      module: 'patch',
+      why: 'Clear it.\n- Unplug (Default patch): A from B; C from D.\n- Listen for: quiet.',
+      unplug: [['j.vmath_out1', 'j.dynamics_cv']],
+    };
+    expect(toStepSpec(coast, st)).toEqual({
+      spec: {
+        title: 'Clear',
+        module: 'patch',
+        why: 'Clear it.',
+        unplug: [['j.vmath_out1', 'j.dynamics_cv']],
+        listen: 'quiet.',
+      },
+      moved: [],
+    });
+  });
+});
+
+describe('toSoundSpec', () => {
+  it('writes every Crema sound back as it is committed, nothing moved', () => {
+    const crema = defOf('crema');
+    const sounds = library('crema');
+    const converted = sounds.map((s) => toSoundSpec(crema, s));
+    expect(converted.flatMap((c) => c.moved)).toEqual([]);
+    expect(
+      writeSounds(
+        crema,
+        converted.map((c) => c.spec)
+      )
+    ).toEqual(sounds);
+  });
+
+  it('converts a library the writer wrote back to itself, a readout that names two jacks included', () => {
+    // the Subharmonicon's `RHYTHM 1 SEQ 1 lit` is a switch's readout, though it names both ends of a cable
+    const shc = defOf('subharmonicon');
+    // its writer keeps the manual's ten sounds as they are in the file, written by hand (t-349 makes them specs)
+    const manual = new Set([
+      'shc-first-sequence',
+      'shc-poly-rock',
+      'shc-cloud-path',
+      'shc-aquatic-chords',
+      'shc-mellow-harmonies',
+      'shc-point-zero',
+      'shc-three-hands',
+      'shc-bateria',
+      'shc-spiral-ways',
+      'shc-star-gate',
+    ]);
+    const all = library('subharmonicon');
+    const sounds = all.filter((s) => !manual.has(s.id));
+    expect(all.length - sounds.length).toBe(manual.size);
+    // and every sound its specs write is there
+    expect(sounds).toHaveLength(FAMILIES.flat().length);
+    const converted = sounds.map((s) => toSoundSpec(shc, s));
+    expect(converted.flatMap((c) => c.moved)).toEqual([]);
+    expect(
+      writeSounds(
+        shc,
+        converted.map((c) => c.spec)
+      )
+    ).toEqual(sounds);
+  });
+
+  it('keeps a sound the tutor designed marked so', () => {
+    const s = soundOf('crema', 'cr-string-machine');
+    const { spec } = toSoundSpec(defOf('crema'), { ...s, ai: true });
+    expect(spec.ai).toBe(true);
+    expect(writeSounds(defOf('crema'), [spec])[0]).toEqual({ ...s, ai: true });
+  });
+
+  it('keeps a riff’s transposition, and a sound marked as not the tutor’s', () => {
+    const s = soundOf('crema', 'cr-string-machine');
+    const odd = { ...s, ai: false, phrase: { ...s.phrase, transpose: -12 } };
+    const { spec } = toSoundSpec(defOf('crema'), odd);
+    expect(writeSounds(defOf('crema'), [spec])[0]).toEqual(odd);
+  });
+
+  it('keeps a riff that plays once', () => {
+    const s = soundOf('crema', 'cr-string-machine');
+    const { spec } = toSoundSpec(defOf('crema'), { ...s, phrase: { ...s.phrase, loop: false } });
+    expect(spec.loop).toBe(false);
+    expect(spec.riff).toEqual(s.phrase.steps);
+  });
+});
+
+describe('libraryOf', () => {
+  it('refuses a sound that does not fit its synth', () => {
+    const s = soundOf('crema', 'cr-string-machine');
+    const bad = { ...s, steps: [{ ...s.steps[0], set: { 'no.such': 1 } }] };
+    expect(() => libraryOf(defOf('crema'), { sounds: [bad] })).toThrow(
+      'crema: sound 1 does not fit its synth'
+    );
+  });
+});
+
+describe('specSource', () => {
+  it('exports the specs, and says how to write the library again', () => {
+    const crema = defOf('crema');
+    const src = specSource(crema, [], 't-347');
+    expect(src).toContain('export const SOUNDS: SoundSpec[] = [];');
+    expect(src).toContain('npx tsx scripts/app/sounds/write.ts crema');
+    expect(src).toContain('converted from its JSON (t-347)');
+  });
+});

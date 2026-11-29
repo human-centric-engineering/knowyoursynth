@@ -122,7 +122,7 @@
         {
           "title": "Two tunes",
           "module": "mod",
-          "why": "C major (8-ET), SEQ OCT ±1. Sequencer 1 climbs a triad on VCO 1; Sequencer 2 wanders round G on VCO 2.\n- QUANTIZE 8-ET\n- SEQ OCT ±1\n- SEQ 1 STEP 2 1.67 · +4 st\n- SEQ 1 STEP 3 2.92 · +7 st\n- SEQ 1 STEP 4 1.67 · +4 st\n- SEQ 1 ASSIGN OSC 1 lit\n- SEQ 2 STEP 2 0.83 · +2 st\n- SEQ 2 STEP 3 -0.83 · -2 st\n- SEQ 2 STEP 4 2.08 · +5 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: still nothing until it plays.",
+          "why": "C major (8-ET), SEQ OCT ±1. Sequencer 1 climbs a triad on VCO 1; Sequencer 2 wanders round G on VCO 2.\n- QUANTIZE 8-ET\n- SEQ OCT ±1\n- SEQ 1 STEP 2 1.67 · +4 st\n- SEQ 1 STEP 3 2.92 · +7 st\n- SEQ 1 STEP 4 1.67 · +4 st\n- SEQ 1 ASSIGN OSC 1 lit\n- SEQ 2 STEP 2 0.83 · +2 st\n- SEQ 2 STEP 3 −0.83 · -2 st\n- SEQ 2 STEP 4 2.08 · +5 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: still nothing until it plays.",
           "set": {
             "vco.quantize": "8-ET",
             "seq.oct": 1,
@@ -310,7 +310,7 @@
         {
           "title": "Arpeggio and line",
           "module": "mod",
-          "why": "The twelve notes (12-ET) at SEQ OCT ±1: Sequencer 1 spells C minor up from C4, Sequencer 2 falls from C5.\n- QUANTIZE 12-ET\n- SEQ OCT ±1\n- SEQ 1 STEP 2 1.25 · +3 st\n- SEQ 1 STEP 3 2.92 · +7 st\n- SEQ 1 STEP 4 4.17 · +10 st\n- SEQ 1 ASSIGN OSC 1 lit\n- SEQ 2 STEP 2 -0.83 · -2 st\n- SEQ 2 STEP 3 -1.67 · -4 st\n- SEQ 2 STEP 4 -2.08 · -5 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: still waiting for PLAY.",
+          "why": "The twelve notes (12-ET) at SEQ OCT ±1: Sequencer 1 spells C minor up from C4, Sequencer 2 falls from C5.\n- QUANTIZE 12-ET\n- SEQ OCT ±1\n- SEQ 1 STEP 2 1.25 · +3 st\n- SEQ 1 STEP 3 2.92 · +7 st\n- SEQ 1 STEP 4 4.17 · +10 st\n- SEQ 1 ASSIGN OSC 1 lit\n- SEQ 2 STEP 2 −0.83 · -2 st\n- SEQ 2 STEP 3 −1.67 · -4 st\n- SEQ 2 STEP 4 −2.08 · -5 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: still waiting for PLAY.",
           "set": {
             "vco.quantize": "12-ET",
             "seq.oct": 1,
@@ -412,7 +412,7 @@
         {
           "title": "A pentatonic of bells",
           "module": "mod",
-          "why": "Just C major (8-JI), SEQ OCT ±1: Sequencer 1 C D G A, Sequencer 2 E C G D.\n- QUANTIZE 8-JI\n- SEQ OCT ±1\n- SEQ 1 STEP 2 0.83 · +2 st\n- SEQ 1 STEP 3 2.92 · +7 st\n- SEQ 1 STEP 4 3.75 · +9 st\n- SEQ 1 ASSIGN OSC 1 lit\n- SEQ 2 STEP 2 -1.67 · -4 st\n- SEQ 2 STEP 3 1.25 · +3 st\n- SEQ 2 STEP 4 -0.83 · -2 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: still waiting.",
+          "why": "Just C major (8-JI), SEQ OCT ±1: Sequencer 1 C D G A, Sequencer 2 E C G D.\n- QUANTIZE 8-JI\n- SEQ OCT ±1\n- SEQ 1 STEP 2 0.83 · +2 st\n- SEQ 1 STEP 3 2.92 · +7 st\n- SEQ 1 STEP 4 3.75 · +9 st\n- SEQ 1 ASSIGN OSC 1 lit\n- SEQ 2 STEP 2 −1.67 · -4 st\n- SEQ 2 STEP 3 1.25 · +3 st\n- SEQ 2 STEP 4 −0.83 · -2 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: still waiting.",
           "set": {
             "vco.quantize": "8-JI",
             "seq.oct": 1,
@@ -513,7 +513,7 @@
         {
           "title": "Two modal lines",
           "module": "mod",
-          "why": "12-ET at ±1: Sequencer 1 a Dorian figure on C, Sequencer 2 a falling one from F.\n- QUANTIZE 12-ET\n- SEQ OCT ±1\n- SEQ 1 STEP 2 1.25 · +3 st\n- SEQ 1 STEP 3 2.08 · +5 st\n- SEQ 1 STEP 4 4.17 · +10 st\n- SEQ 1 ASSIGN OSC 1 lit\n- SEQ 2 STEP 2 -0.42 · -1 st\n- SEQ 2 STEP 3 -1.25 · -3 st\n- SEQ 2 STEP 4 0.83 · +2 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: still waiting.",
+          "why": "12-ET at ±1: Sequencer 1 a Dorian figure on C, Sequencer 2 a falling one from F.\n- QUANTIZE 12-ET\n- SEQ OCT ±1\n- SEQ 1 STEP 2 1.25 · +3 st\n- SEQ 1 STEP 3 2.08 · +5 st\n- SEQ 1 STEP 4 4.17 · +10 st\n- SEQ 1 ASSIGN OSC 1 lit\n- SEQ 2 STEP 2 −0.42 · -1 st\n- SEQ 2 STEP 3 −1.25 · -3 st\n- SEQ 2 STEP 4 0.83 · +2 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: still waiting.",
           "set": {
             "vco.quantize": "12-ET",
             "seq.oct": 1,
@@ -597,7 +597,7 @@
         {
           "title": "VCO 2 as a slow wave",
           "module": "osc",
-          "why": "SEQ OCT ±5 and Sequencer 2’s steps fully down, assigned to nothing: SEQ 2 OUT is a steady −5 V. Patched into VCO 2’s input it drops VCO 2 five octaves, to about 8 Hz at the held C4 (a key transposes it, so another key moves the rate too), and its subs from about 4 Hz down to half a hertz, by their divisor. VCO 2 is not in the mix: it is a slow wave now, not a voice. Its SUB 2 at ÷16 rises once about every two seconds, a bar at this tempo.\n- SEQ OCT ±5\n- SEQ 2 STEP 1 -5 · -60 st\n- SEQ 2 STEP 2 -5 · -60 st\n- SEQ 2 STEP 3 -5 · -60 st\n- SEQ 2 STEP 4 -5 · -60 st\n- VCO 2 SUB 2 FREQ ÷16\n- Patch SEQ 2 OUT to VCO 2 input\n- Listen for: nothing new: VCO 2 is not heard.",
+          "why": "SEQ OCT ±5 and Sequencer 2’s steps fully down, assigned to nothing: SEQ 2 OUT is a steady −5 V. Patched into VCO 2’s input it drops VCO 2 five octaves, to about 8 Hz at the held C4 (a key transposes it, so another key moves the rate too), and its subs from about 4 Hz down to half a hertz, by their divisor. VCO 2 is not in the mix: it is a slow wave now, not a voice. Its SUB 2 at ÷16 rises once about every two seconds, a bar at this tempo.\n- SEQ OCT ±5\n- SEQ 2 STEP 1 −5 · -60 st\n- SEQ 2 STEP 2 −5 · -60 st\n- SEQ 2 STEP 3 −5 · -60 st\n- SEQ 2 STEP 4 −5 · -60 st\n- VCO 2 SUB 2 FREQ ÷16\n- Patch SEQ 2 OUT to VCO 2 input\n- Listen for: nothing new: VCO 2 is not heard.",
           "set": {
             "seq.oct": 5,
             "seq2.step1": -5,
@@ -817,7 +817,7 @@
         {
           "title": "Bass line and answers",
           "module": "mod",
-          "why": "12-ET at ±1: Sequencer 1 walks the bass C, F, G, E♭; Sequencer 2 answers C, E♭, B♭, G.\n- QUANTIZE 12-ET\n- SEQ OCT ±1\n- SEQ 1 STEP 2 2.08 · +5 st\n- SEQ 1 STEP 3 2.92 · +7 st\n- SEQ 1 STEP 4 1.25 · +3 st\n- SEQ 1 ASSIGN OSC 1 lit\n- SEQ 2 STEP 2 1.25 · +3 st\n- SEQ 2 STEP 3 -0.83 · -2 st\n- SEQ 2 STEP 4 -2.08 · -5 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: still waiting.",
+          "why": "12-ET at ±1: Sequencer 1 walks the bass C, F, G, E♭; Sequencer 2 answers C, E♭, B♭, G.\n- QUANTIZE 12-ET\n- SEQ OCT ±1\n- SEQ 1 STEP 2 2.08 · +5 st\n- SEQ 1 STEP 3 2.92 · +7 st\n- SEQ 1 STEP 4 1.25 · +3 st\n- SEQ 1 ASSIGN OSC 1 lit\n- SEQ 2 STEP 2 1.25 · +3 st\n- SEQ 2 STEP 3 −0.83 · -2 st\n- SEQ 2 STEP 4 −2.08 · -5 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: still waiting.",
           "set": {
             "vco.quantize": "12-ET",
             "seq.oct": 1,
@@ -923,7 +923,7 @@
         {
           "title": "A pentatonic",
           "module": "mod",
-          "why": "Just C major (8-JI) at ±1, both sequencers on pentatonic notes.\n- QUANTIZE 8-JI\n- SEQ OCT ±1\n- SEQ 1 STEP 2 0.83 · +2 st\n- SEQ 1 STEP 3 1.67 · +4 st\n- SEQ 1 STEP 4 3.75 · +9 st\n- SEQ 1 ASSIGN OSC 1 lit\n- SEQ 2 STEP 2 -1.25 · -3 st\n- SEQ 2 STEP 3 0.83 · +2 st\n- SEQ 2 STEP 4 2.08 · +5 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: still waiting.",
+          "why": "Just C major (8-JI) at ±1, both sequencers on pentatonic notes.\n- QUANTIZE 8-JI\n- SEQ OCT ±1\n- SEQ 1 STEP 2 0.83 · +2 st\n- SEQ 1 STEP 3 1.67 · +4 st\n- SEQ 1 STEP 4 3.75 · +9 st\n- SEQ 1 ASSIGN OSC 1 lit\n- SEQ 2 STEP 2 −1.25 · -3 st\n- SEQ 2 STEP 3 0.83 · +2 st\n- SEQ 2 STEP 4 2.08 · +5 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: still waiting.",
           "set": {
             "vco.quantize": "8-JI",
             "seq.oct": 1,
@@ -1024,7 +1024,7 @@
         {
           "title": "Two melodies",
           "module": "mod",
-          "why": "8-ET at SEQ OCT ±2: Sequencer 1 C, G, E an octave up, D below; Sequencer 2 on VCO 2, G, G an octave up, D an octave and a fifth up, G below.\n- QUANTIZE 8-ET\n- SEQ 1 STEP 2 1.46 · +7 st\n- SEQ 1 STEP 3 3.33 · +16 st\n- SEQ 1 STEP 4 -2.08 · -10 st\n- SEQ 1 ASSIGN OSC 1 lit\n- SEQ 2 STEP 2 2.5 · +12 st\n- SEQ 2 STEP 3 3.96 · +19 st\n- SEQ 2 STEP 4 -2.5 · -12 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: still waiting.",
+          "why": "8-ET at SEQ OCT ±2: Sequencer 1 C, G, E an octave up, D below; Sequencer 2 on VCO 2, G, G an octave up, D an octave and a fifth up, G below.\n- QUANTIZE 8-ET\n- SEQ 1 STEP 2 1.46 · +7 st\n- SEQ 1 STEP 3 3.33 · +16 st\n- SEQ 1 STEP 4 −2.08 · -10 st\n- SEQ 1 ASSIGN OSC 1 lit\n- SEQ 2 STEP 2 2.5 · +12 st\n- SEQ 2 STEP 3 3.96 · +19 st\n- SEQ 2 STEP 4 −2.5 · -12 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: still waiting.",
           "set": {
             "vco.quantize": "8-ET",
             "seq1.step2": 1.46,
@@ -1126,7 +1126,7 @@
         {
           "title": "Roots and voicings",
           "module": "mod",
-          "why": "12-ET at ±1: Sequencer 1 moves the root C, A♭, F, G bar by bar; Sequencer 2 shifts the chord a little.\n- QUANTIZE 12-ET\n- SEQ OCT ±1\n- SEQ 1 STEP 2 -1.67 · -4 st\n- SEQ 1 STEP 3 2.08 · +5 st\n- SEQ 1 STEP 4 2.92 · +7 st\n- SEQ 1 ASSIGN OSC 1 lit\n- SEQ 2 STEP 3 -0.83 · -2 st\n- SEQ 2 STEP 4 0.83 · +2 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: still waiting.",
+          "why": "12-ET at ±1: Sequencer 1 moves the root C, A♭, F, G bar by bar; Sequencer 2 shifts the chord a little.\n- QUANTIZE 12-ET\n- SEQ OCT ±1\n- SEQ 1 STEP 2 −1.67 · -4 st\n- SEQ 1 STEP 3 2.08 · +5 st\n- SEQ 1 STEP 4 2.92 · +7 st\n- SEQ 1 ASSIGN OSC 1 lit\n- SEQ 2 STEP 3 −0.83 · -2 st\n- SEQ 2 STEP 4 0.83 · +2 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: still waiting.",
           "set": {
             "vco.quantize": "12-ET",
             "seq.oct": 1,
@@ -1222,7 +1222,7 @@
         {
           "title": "The figure",
           "module": "mod",
-          "why": "12-ET at ±1: Sequencer 1 C, C, E♭, G♭; Sequencer 2 twitches VCO 2 between octaves and sevenths.\n- QUANTIZE 12-ET\n- SEQ OCT ±1\n- SEQ 1 STEP 3 1.25 · +3 st\n- SEQ 1 STEP 4 2.5 · +6 st\n- SEQ 1 ASSIGN OSC 1 lit\n- SEQ 2 STEP 2 -0.83 · -2 st\n- SEQ 2 STEP 4 -5 · -12 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: still waiting.",
+          "why": "12-ET at ±1: Sequencer 1 C, C, E♭, G♭; Sequencer 2 twitches VCO 2 between octaves and sevenths.\n- QUANTIZE 12-ET\n- SEQ OCT ±1\n- SEQ 1 STEP 3 1.25 · +3 st\n- SEQ 1 STEP 4 2.5 · +6 st\n- SEQ 1 ASSIGN OSC 1 lit\n- SEQ 2 STEP 2 −0.83 · -2 st\n- SEQ 2 STEP 4 −5 · -12 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: still waiting.",
           "set": {
             "vco.quantize": "12-ET",
             "seq.oct": 1,
@@ -1320,7 +1320,7 @@
         {
           "title": "Steps move divisors",
           "module": "mod",
-          "why": "SEQ OCT ±5; each sequencer assigned to its VCO’s SUB 1 only. Sequencer 1 lowers the divisor by 0, 1, 2, 3; Sequencer 2 by 0, −2, 2, 3.\n- SEQ OCT ±5\n- SEQ 1 STEP 2 0.72 · divisor −1.1\n- SEQ 1 STEP 3 1.38 · divisor −2.1\n- SEQ 1 STEP 4 2.05 · divisor −3.1\n- SEQ 1 ASSIGN SUB 1 lit\n- SEQ 2 STEP 2 -1.38 · divisor +2.1\n- SEQ 2 STEP 3 1.38 · divisor −2.1\n- SEQ 2 STEP 4 2.05 · divisor −3.1\n- SEQ 2 ASSIGN SUB 1 lit\n- Listen for: still waiting; the STEP readouts show each step’s move in divisors.",
+          "why": "SEQ OCT ±5; each sequencer assigned to its VCO’s SUB 1 only. Sequencer 1 lowers the divisor by 0, 1, 2, 3; Sequencer 2 by 0, −2, 2, 3.\n- SEQ OCT ±5\n- SEQ 1 STEP 2 0.72 · divisor −1.1\n- SEQ 1 STEP 3 1.38 · divisor −2.1\n- SEQ 1 STEP 4 2.05 · divisor −3.1\n- SEQ 1 ASSIGN SUB 1 lit\n- SEQ 2 STEP 2 −1.38 · divisor +2.1\n- SEQ 2 STEP 3 1.38 · divisor −2.1\n- SEQ 2 STEP 4 2.05 · divisor −3.1\n- SEQ 2 ASSIGN SUB 1 lit\n- Listen for: still waiting; the STEP readouts show each step’s move in divisors.",
           "set": {
             "seq.oct": 5,
             "seq1.step2": 0.72,
@@ -1418,7 +1418,7 @@
         {
           "title": "Down the series",
           "module": "mod",
-          "why": "SEQ OCT ±5; Sequencer 1 on both of VCO 1’s subs, each step raising both divisors by one more. Sequencer 2 moves VCO 2 down through a bass line.\n- SEQ OCT ±5\n- QUANTIZE 12-ET\n- SEQ 1 STEP 2 -0.72 · divisor +1.1\n- SEQ 1 STEP 3 -1.38 · divisor +2.1\n- SEQ 1 STEP 4 -2.05 · divisor +3.1\n- SEQ 1 ASSIGN SUB 1 lit\n- SEQ 1 ASSIGN SUB 2 lit\n- SEQ 2 STEP 1 -1 · -12 st\n- SEQ 2 STEP 2 -1.42 · -17 st\n- SEQ 2 STEP 3 -1.67 · -20 st\n- SEQ 2 STEP 4 -1.58 · -19 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: still waiting.",
+          "why": "SEQ OCT ±5; Sequencer 1 on both of VCO 1’s subs, each step raising both divisors by one more. Sequencer 2 moves VCO 2 down through a bass line.\n- SEQ OCT ±5\n- QUANTIZE 12-ET\n- SEQ 1 STEP 2 −0.72 · divisor +1.1\n- SEQ 1 STEP 3 −1.38 · divisor +2.1\n- SEQ 1 STEP 4 −2.05 · divisor +3.1\n- SEQ 1 ASSIGN SUB 1 lit\n- SEQ 1 ASSIGN SUB 2 lit\n- SEQ 2 STEP 1 −1 · -12 st\n- SEQ 2 STEP 2 −1.42 · -17 st\n- SEQ 2 STEP 3 −1.67 · -20 st\n- SEQ 2 STEP 4 −1.58 · -19 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: still waiting.",
           "set": {
             "seq.oct": 5,
             "vco.quantize": "12-ET",
@@ -1503,7 +1503,7 @@
         {
           "title": "VCO 2 as a slow wave",
           "module": "osc",
-          "why": "SEQ OCT ±5 and Sequencer 2’s steps fully down, assigned to nothing: SEQ 2 OUT is a steady −5 V. Patched into VCO 2’s input it drops VCO 2 five octaves, to about 8 Hz at the held C4 (a key transposes it, so another key moves the rate too), and its subs from about 4 Hz down to half a hertz, by their divisor. VCO 2 is not in the mix: it is a slow wave now, not a voice. Its SUB 2 at ÷16 rises once every two seconds or so.\n- SEQ OCT ±5\n- SEQ 2 STEP 1 -5 · -60 st\n- SEQ 2 STEP 2 -5 · -60 st\n- SEQ 2 STEP 3 -5 · -60 st\n- SEQ 2 STEP 4 -5 · -60 st\n- VCO 2 SUB 2 FREQ ÷16\n- Patch SEQ 2 OUT to VCO 2 input\n- Listen for: nothing new: VCO 2 is not heard.",
+          "why": "SEQ OCT ±5 and Sequencer 2’s steps fully down, assigned to nothing: SEQ 2 OUT is a steady −5 V. Patched into VCO 2’s input it drops VCO 2 five octaves, to about 8 Hz at the held C4 (a key transposes it, so another key moves the rate too), and its subs from about 4 Hz down to half a hertz, by their divisor. VCO 2 is not in the mix: it is a slow wave now, not a voice. Its SUB 2 at ÷16 rises once every two seconds or so.\n- SEQ OCT ±5\n- SEQ 2 STEP 1 −5 · -60 st\n- SEQ 2 STEP 2 −5 · -60 st\n- SEQ 2 STEP 3 −5 · -60 st\n- SEQ 2 STEP 4 −5 · -60 st\n- VCO 2 SUB 2 FREQ ÷16\n- Patch SEQ 2 OUT to VCO 2 input\n- Listen for: nothing new: VCO 2 is not heard.",
           "set": {
             "seq.oct": 5,
             "seq2.step1": -5,
@@ -1523,7 +1523,7 @@
         {
           "title": "A root a bar",
           "module": "mod",
-          "why": "12-ET; Rhythm 4 at ÷16 on Sequencer 1, which moves VCO 1 to C, A♭, F, G below.\n- QUANTIZE 12-ET\n- RHYTHM 4 ÷16\n- RHYTHM 4 SEQ 1 lit\n- SEQ 1 STEP 2 -0.33 · -4 st\n- SEQ 1 STEP 3 -0.58 · -7 st\n- SEQ 1 STEP 4 -0.42 · -5 st\n- SEQ 1 ASSIGN OSC 1 lit\n- Listen for: nothing until it plays.",
+          "why": "12-ET; Rhythm 4 at ÷16 on Sequencer 1, which moves VCO 1 to C, A♭, F, G below.\n- QUANTIZE 12-ET\n- RHYTHM 4 ÷16\n- RHYTHM 4 SEQ 1 lit\n- SEQ 1 STEP 2 −0.33 · -4 st\n- SEQ 1 STEP 3 −0.58 · -7 st\n- SEQ 1 STEP 4 −0.42 · -5 st\n- SEQ 1 ASSIGN OSC 1 lit\n- Listen for: nothing until it plays.",
           "set": {
             "vco.quantize": "12-ET",
             "rhythm4.div": 16,
@@ -1705,7 +1705,7 @@
         {
           "title": "Contrary motion",
           "module": "mod",
-          "why": "SEQ OCT ±5, each sequencer on its VCO’s SUB 2. Sequencer 1 rises through ÷4, ÷3, ÷2, ÷3; Sequencer 2 falls through ÷2, ÷3, ÷4, ÷5.\n- SEQ OCT ±5\n- SEQ 1 STEP 2 0.72 · divisor −1.1\n- SEQ 1 STEP 3 1.38 · divisor −2.1\n- SEQ 1 STEP 4 0.72 · divisor −1.1\n- SEQ 1 ASSIGN SUB 2 lit\n- SEQ 2 STEP 2 -0.72 · divisor +1.1\n- SEQ 2 STEP 3 -1.38 · divisor +2.1\n- SEQ 2 STEP 4 -2.05 · divisor +3.1\n- SEQ 2 ASSIGN SUB 2 lit\n- Listen for: still waiting.",
+          "why": "SEQ OCT ±5, each sequencer on its VCO’s SUB 2. Sequencer 1 rises through ÷4, ÷3, ÷2, ÷3; Sequencer 2 falls through ÷2, ÷3, ÷4, ÷5.\n- SEQ OCT ±5\n- SEQ 1 STEP 2 0.72 · divisor −1.1\n- SEQ 1 STEP 3 1.38 · divisor −2.1\n- SEQ 1 STEP 4 0.72 · divisor −1.1\n- SEQ 1 ASSIGN SUB 2 lit\n- SEQ 2 STEP 2 −0.72 · divisor +1.1\n- SEQ 2 STEP 3 −1.38 · divisor +2.1\n- SEQ 2 STEP 4 −2.05 · divisor +3.1\n- SEQ 2 ASSIGN SUB 2 lit\n- Listen for: still waiting.",
           "set": {
             "seq.oct": 5,
             "seq1.step2": 0.72,
@@ -1804,7 +1804,7 @@
         {
           "title": "Changes",
           "module": "mod",
-          "why": "SEQ OCT ±5; each sequencer moves both subs of its VCO by 0, 1, −1 and 2.\n- SEQ OCT ±5\n- SEQ 1 STEP 2 0.72 · divisor −1.1\n- SEQ 1 STEP 3 -0.72 · divisor +1.1\n- SEQ 1 STEP 4 1.38 · divisor −2.1\n- SEQ 1 ASSIGN SUB 1 lit\n- SEQ 1 ASSIGN SUB 2 lit\n- SEQ 2 STEP 2 1.38 · divisor −2.1\n- SEQ 2 STEP 3 0.72 · divisor −1.1\n- SEQ 2 STEP 4 -0.72 · divisor +1.1\n- SEQ 2 ASSIGN SUB 1 lit\n- SEQ 2 ASSIGN SUB 2 lit\n- Listen for: still waiting.",
+          "why": "SEQ OCT ±5; each sequencer moves both subs of its VCO by 0, 1, −1 and 2.\n- SEQ OCT ±5\n- SEQ 1 STEP 2 0.72 · divisor −1.1\n- SEQ 1 STEP 3 −0.72 · divisor +1.1\n- SEQ 1 STEP 4 1.38 · divisor −2.1\n- SEQ 1 ASSIGN SUB 1 lit\n- SEQ 1 ASSIGN SUB 2 lit\n- SEQ 2 STEP 2 1.38 · divisor −2.1\n- SEQ 2 STEP 3 0.72 · divisor −1.1\n- SEQ 2 STEP 4 −0.72 · divisor +1.1\n- SEQ 2 ASSIGN SUB 1 lit\n- SEQ 2 ASSIGN SUB 2 lit\n- Listen for: still waiting.",
           "set": {
             "seq.oct": 5,
             "seq1.step2": 0.72,
@@ -1909,7 +1909,7 @@
         {
           "title": "The notes",
           "module": "mod",
-          "why": "12-ET at ±5: Sequencer 1 C, G, E♭, B♭ below.\n- SEQ OCT ±5\n- QUANTIZE 12-ET\n- SEQ 1 STEP 2 0.58 · +7 st\n- SEQ 1 STEP 3 0.25 · +3 st\n- SEQ 1 STEP 4 -0.17 · -2 st\n- SEQ 1 ASSIGN OSC 1 lit\n- Listen for: still waiting.",
+          "why": "12-ET at ±5: Sequencer 1 C, G, E♭, B♭ below.\n- SEQ OCT ±5\n- QUANTIZE 12-ET\n- SEQ 1 STEP 2 0.58 · +7 st\n- SEQ 1 STEP 3 0.25 · +3 st\n- SEQ 1 STEP 4 −0.17 · -2 st\n- SEQ 1 ASSIGN OSC 1 lit\n- Listen for: still waiting.",
           "set": {
             "seq.oct": 5,
             "vco.quantize": "12-ET",
@@ -1987,7 +1987,7 @@
         {
           "title": "The walk",
           "module": "mod",
-          "why": "SEQ OCT ±5, Sequencer 1 on SUB 1 only: ÷4, ÷5, ÷6, ÷3.\n- SEQ OCT ±5\n- SEQ 1 STEP 2 -0.72 · divisor +1.1\n- SEQ 1 STEP 3 -1.38 · divisor +2.1\n- SEQ 1 STEP 4 0.72 · divisor −1.1\n- SEQ 1 ASSIGN SUB 1 lit\n- Listen for: still waiting.",
+          "why": "SEQ OCT ±5, Sequencer 1 on SUB 1 only: ÷4, ÷5, ÷6, ÷3.\n- SEQ OCT ±5\n- SEQ 1 STEP 2 −0.72 · divisor +1.1\n- SEQ 1 STEP 3 −1.38 · divisor +2.1\n- SEQ 1 STEP 4 0.72 · divisor −1.1\n- SEQ 1 ASSIGN SUB 1 lit\n- Listen for: still waiting.",
           "set": {
             "seq.oct": 5,
             "seq1.step2": -0.72,
@@ -2082,7 +2082,7 @@
         {
           "title": "Voice leading",
           "module": "mod",
-          "why": "SEQ OCT ±5, each sequencer on both subs of its VCO, moving them by small whole divisors.\n- SEQ OCT ±5\n- SEQ 1 STEP 2 -0.72 · divisor +1.1\n- SEQ 1 STEP 3 0.72 · divisor −1.1\n- SEQ 1 STEP 4 -1.38 · divisor +2.1\n- SEQ 1 ASSIGN SUB 1 lit\n- SEQ 1 ASSIGN SUB 2 lit\n- SEQ 2 STEP 2 0.72 · divisor −1.1\n- SEQ 2 STEP 3 -0.72 · divisor +1.1\n- SEQ 2 STEP 4 1.38 · divisor −2.1\n- SEQ 2 ASSIGN SUB 1 lit\n- SEQ 2 ASSIGN SUB 2 lit\n- Listen for: still waiting.",
+          "why": "SEQ OCT ±5, each sequencer on both subs of its VCO, moving them by small whole divisors.\n- SEQ OCT ±5\n- SEQ 1 STEP 2 −0.72 · divisor +1.1\n- SEQ 1 STEP 3 0.72 · divisor −1.1\n- SEQ 1 STEP 4 −1.38 · divisor +2.1\n- SEQ 1 ASSIGN SUB 1 lit\n- SEQ 1 ASSIGN SUB 2 lit\n- SEQ 2 STEP 2 0.72 · divisor −1.1\n- SEQ 2 STEP 3 −0.72 · divisor +1.1\n- SEQ 2 STEP 4 1.38 · divisor −2.1\n- SEQ 2 ASSIGN SUB 1 lit\n- SEQ 2 ASSIGN SUB 2 lit\n- Listen for: still waiting.",
           "set": {
             "seq.oct": 5,
             "seq1.step2": -0.72,
@@ -2174,7 +2174,7 @@
         {
           "title": "The changes",
           "module": "mod",
-          "why": "SEQ OCT ±5 with Sequencer 2 on VCO 2’s subs: divisors as they are, two higher, one lower, one higher.\n- SEQ OCT ±5\n- SEQ 2 STEP 2 -1.38 · divisor +2.1\n- SEQ 2 STEP 3 0.72 · divisor −1.1\n- SEQ 2 STEP 4 -0.72 · divisor +1.1\n- SEQ 2 ASSIGN SUB 1 lit\n- SEQ 2 ASSIGN SUB 2 lit\n- Listen for: still the first chord.",
+          "why": "SEQ OCT ±5 with Sequencer 2 on VCO 2’s subs: divisors as they are, two higher, one lower, one higher.\n- SEQ OCT ±5\n- SEQ 2 STEP 2 −1.38 · divisor +2.1\n- SEQ 2 STEP 3 0.72 · divisor −1.1\n- SEQ 2 STEP 4 −0.72 · divisor +1.1\n- SEQ 2 ASSIGN SUB 1 lit\n- SEQ 2 ASSIGN SUB 2 lit\n- Listen for: still the first chord.",
           "set": {
             "seq.oct": 5,
             "seq2.step2": -1.38,
@@ -2274,7 +2274,7 @@
         {
           "title": "Tune and voicing",
           "module": "mod",
-          "why": "SEQ OCT ±1 on 12-ET. Sequencer 1 plays a fanfare on VCO 1; Sequencer 2 is assigned to VCO 1’s subs: at ±1 a step of eight semitones moves a divisor by one, so it re-voices them a divisor either way.\n- QUANTIZE 12-ET\n- SEQ OCT ±1\n- SEQ 1 STEP 2 2.08 · +5 st\n- SEQ 1 STEP 3 2.92 · +7 st\n- SEQ 1 STEP 4 5 · +12 st\n- SEQ 1 ASSIGN OSC 1 lit\n- SEQ 2 STEP 2 -3.33 · divisor +1\n- SEQ 2 STEP 3 3.33 · divisor −1\n- SEQ 2 ASSIGN SUB 1 lit\n- SEQ 2 ASSIGN SUB 2 lit\n- Listen for: still waiting.",
+          "why": "SEQ OCT ±1 on 12-ET. Sequencer 1 plays a fanfare on VCO 1; Sequencer 2 is assigned to VCO 1’s subs: at ±1 a step of eight semitones moves a divisor by one, so it re-voices them a divisor either way.\n- QUANTIZE 12-ET\n- SEQ OCT ±1\n- SEQ 1 STEP 2 2.08 · +5 st\n- SEQ 1 STEP 3 2.92 · +7 st\n- SEQ 1 STEP 4 5 · +12 st\n- SEQ 1 ASSIGN OSC 1 lit\n- SEQ 2 STEP 2 −3.33 · divisor +1\n- SEQ 2 STEP 3 3.33 · divisor −1\n- SEQ 2 ASSIGN SUB 1 lit\n- SEQ 2 ASSIGN SUB 2 lit\n- Listen for: still waiting.",
           "set": {
             "vco.quantize": "12-ET",
             "seq.oct": 1,
@@ -3808,7 +3808,7 @@
         {
           "title": "Figures",
           "module": "mod",
-          "why": "12-ET at ±1: Sequencer 1 C, G, B♭, G; Sequencer 2 C, E♭, D, G below.\n- QUANTIZE 12-ET\n- SEQ OCT ±1\n- SEQ 1 STEP 2 2.92 · +7 st\n- SEQ 1 STEP 3 4.17 · +10 st\n- SEQ 1 STEP 4 2.92 · +7 st\n- SEQ 1 ASSIGN OSC 1 lit\n- SEQ 2 STEP 2 1.25 · +3 st\n- SEQ 2 STEP 3 0.83 · +2 st\n- SEQ 2 STEP 4 -2.08 · -5 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: still waiting.",
+          "why": "12-ET at ±1: Sequencer 1 C, G, B♭, G; Sequencer 2 C, E♭, D, G below.\n- QUANTIZE 12-ET\n- SEQ OCT ±1\n- SEQ 1 STEP 2 2.92 · +7 st\n- SEQ 1 STEP 3 4.17 · +10 st\n- SEQ 1 STEP 4 2.92 · +7 st\n- SEQ 1 ASSIGN OSC 1 lit\n- SEQ 2 STEP 2 1.25 · +3 st\n- SEQ 2 STEP 3 0.83 · +2 st\n- SEQ 2 STEP 4 −2.08 · -5 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: still waiting.",
           "set": {
             "vco.quantize": "12-ET",
             "seq.oct": 1,
@@ -3993,7 +3993,7 @@
         {
           "title": "Minor arpeggio",
           "module": "mod",
-          "why": "12-ET at ±1: Sequencer 1 C, E♭, G, E♭; Sequencer 2 G, B♭, G, F.\n- QUANTIZE 12-ET\n- SEQ OCT ±1\n- SEQ 1 STEP 2 1.25 · +3 st\n- SEQ 1 STEP 3 2.92 · +7 st\n- SEQ 1 STEP 4 1.25 · +3 st\n- SEQ 1 ASSIGN OSC 1 lit\n- SEQ 2 STEP 2 1.25 · +3 st\n- SEQ 2 STEP 4 -0.83 · -2 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: still waiting.",
+          "why": "12-ET at ±1: Sequencer 1 C, E♭, G, E♭; Sequencer 2 G, B♭, G, F.\n- QUANTIZE 12-ET\n- SEQ OCT ±1\n- SEQ 1 STEP 2 1.25 · +3 st\n- SEQ 1 STEP 3 2.92 · +7 st\n- SEQ 1 STEP 4 1.25 · +3 st\n- SEQ 1 ASSIGN OSC 1 lit\n- SEQ 2 STEP 2 1.25 · +3 st\n- SEQ 2 STEP 4 −0.83 · -2 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: still waiting.",
           "set": {
             "vco.quantize": "12-ET",
             "seq.oct": 1,
@@ -4461,7 +4461,7 @@
         {
           "title": "The figure",
           "module": "mod",
-          "why": "12-ET at ±1: Sequencer 1 C, D, E, G; Sequencer 2 G, A, G, E.\n- QUANTIZE 12-ET\n- SEQ OCT ±1\n- SEQ 1 STEP 2 0.83 · +2 st\n- SEQ 1 STEP 3 1.67 · +4 st\n- SEQ 1 STEP 4 2.92 · +7 st\n- SEQ 1 ASSIGN OSC 1 lit\n- SEQ 2 STEP 2 0.83 · +2 st\n- SEQ 2 STEP 4 -1.25 · -3 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: still waiting.",
+          "why": "12-ET at ±1: Sequencer 1 C, D, E, G; Sequencer 2 G, A, G, E.\n- QUANTIZE 12-ET\n- SEQ OCT ±1\n- SEQ 1 STEP 2 0.83 · +2 st\n- SEQ 1 STEP 3 1.67 · +4 st\n- SEQ 1 STEP 4 2.92 · +7 st\n- SEQ 1 ASSIGN OSC 1 lit\n- SEQ 2 STEP 2 0.83 · +2 st\n- SEQ 2 STEP 4 −1.25 · -3 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: still waiting.",
           "set": {
             "vco.quantize": "12-ET",
             "seq.oct": 1,
@@ -4643,7 +4643,7 @@
         {
           "title": "Clank",
           "module": "mod",
-          "why": "12-ET at ±1: two short figures of fourths and octaves.\n- QUANTIZE 12-ET\n- SEQ OCT ±1\n- SEQ 1 STEP 2 2.08 · +5 st\n- SEQ 1 STEP 4 5 · +12 st\n- SEQ 1 ASSIGN OSC 1 lit\n- SEQ 2 STEP 2 -2.92 · -7 st\n- SEQ 2 STEP 3 -2.08 · -5 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: still waiting.",
+          "why": "12-ET at ±1: two short figures of fourths and octaves.\n- QUANTIZE 12-ET\n- SEQ OCT ±1\n- SEQ 1 STEP 2 2.08 · +5 st\n- SEQ 1 STEP 4 5 · +12 st\n- SEQ 1 ASSIGN OSC 1 lit\n- SEQ 2 STEP 2 −2.92 · -7 st\n- SEQ 2 STEP 3 −2.08 · -5 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: still waiting.",
           "set": {
             "vco.quantize": "12-ET",
             "seq.oct": 1,
@@ -4729,7 +4729,7 @@
         {
           "title": "One move a bar",
           "module": "mod",
-          "why": "Rhythm 4 at ÷16 drives Sequencer 2, assigned to VCO 2, at ±1: G, G, F, G.\n- RHYTHM 4 ÷16\n- RHYTHM 4 SEQ 2 lit\n- SEQ OCT ±1\n- SEQ 2 STEP 3 -0.83 · -2 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: nothing until it plays.",
+          "why": "Rhythm 4 at ÷16 drives Sequencer 2, assigned to VCO 2, at ±1: G, G, F, G.\n- RHYTHM 4 ÷16\n- RHYTHM 4 SEQ 2 lit\n- SEQ OCT ±1\n- SEQ 2 STEP 3 −0.83 · -2 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: nothing until it plays.",
           "set": {
             "rhythm4.div": 16,
             "rhythm4.seq2": true,
@@ -5011,7 +5011,7 @@
         {
           "title": "Four widths",
           "module": "mod",
-          "why": "SEQ OCT ±5; Sequencer 2, assigned to nothing, at −4, 0, +3 and −2.\n- SEQ OCT ±5\n- SEQ 2 STEP 1 -4 · -48 st\n- SEQ 2 STEP 3 3 · +36 st\n- SEQ 2 STEP 4 -2 · -24 st\n- Listen for: still the same fifth.",
+          "why": "SEQ OCT ±5; Sequencer 2, assigned to nothing, at −4, 0, +3 and −2.\n- SEQ OCT ±5\n- SEQ 2 STEP 1 −4 · -48 st\n- SEQ 2 STEP 3 3 · +36 st\n- SEQ 2 STEP 4 −2 · -24 st\n- Listen for: still the same fifth.",
           "set": {
             "seq.oct": 5,
             "seq2.step1": -4,
@@ -5288,7 +5288,7 @@
         {
           "title": "VCO 2 as a slow wave",
           "module": "osc",
-          "why": "SEQ OCT ±5 and Sequencer 2’s steps fully down, assigned to nothing: SEQ 2 OUT is a steady −5 V. Patched into VCO 2’s input it drops VCO 2 five octaves, to about 8 Hz at the held C4 (a key transposes it, so another key moves the rate too), and its subs from about 4 Hz down to half a hertz, by their divisor. VCO 2 is not in the mix: it is a slow wave now, not a voice. Its SUB 1 at ÷2 runs at about 4 Hz.\n- SEQ OCT ±5\n- SEQ 2 STEP 1 -5 · -60 st\n- SEQ 2 STEP 2 -5 · -60 st\n- SEQ 2 STEP 3 -5 · -60 st\n- SEQ 2 STEP 4 -5 · -60 st\n- Patch SEQ 2 OUT to VCO 2 input\n- Listen for: nothing new: VCO 2 is not heard.",
+          "why": "SEQ OCT ±5 and Sequencer 2’s steps fully down, assigned to nothing: SEQ 2 OUT is a steady −5 V. Patched into VCO 2’s input it drops VCO 2 five octaves, to about 8 Hz at the held C4 (a key transposes it, so another key moves the rate too), and its subs from about 4 Hz down to half a hertz, by their divisor. VCO 2 is not in the mix: it is a slow wave now, not a voice. Its SUB 1 at ÷2 runs at about 4 Hz.\n- SEQ OCT ±5\n- SEQ 2 STEP 1 −5 · -60 st\n- SEQ 2 STEP 2 −5 · -60 st\n- SEQ 2 STEP 3 −5 · -60 st\n- SEQ 2 STEP 4 −5 · -60 st\n- Patch SEQ 2 OUT to VCO 2 input\n- Listen for: nothing new: VCO 2 is not heard.",
           "set": {
             "seq.oct": 5,
             "seq2.step1": -5,
@@ -5307,7 +5307,7 @@
         {
           "title": "A chord a bar",
           "module": "mod",
-          "why": "Rhythm 4 at ÷16 on Sequencer 1, assigned to VCO 1’s subs: divisors as they are, one up, one down, two up.\n- RHYTHM 4 ÷16\n- RHYTHM 4 SEQ 1 lit\n- SEQ 1 STEP 2 -0.72 · divisor +1.1\n- SEQ 1 STEP 3 0.72 · divisor −1.1\n- SEQ 1 STEP 4 -1.38 · divisor +2.1\n- SEQ 1 ASSIGN SUB 1 lit\n- SEQ 1 ASSIGN SUB 2 lit\n- Listen for: nothing until it plays.",
+          "why": "Rhythm 4 at ÷16 on Sequencer 1, assigned to VCO 1’s subs: divisors as they are, one up, one down, two up.\n- RHYTHM 4 ÷16\n- RHYTHM 4 SEQ 1 lit\n- SEQ 1 STEP 2 −0.72 · divisor +1.1\n- SEQ 1 STEP 3 0.72 · divisor −1.1\n- SEQ 1 STEP 4 −1.38 · divisor +2.1\n- SEQ 1 ASSIGN SUB 1 lit\n- SEQ 1 ASSIGN SUB 2 lit\n- Listen for: nothing until it plays.",
           "set": {
             "rhythm4.div": 16,
             "rhythm4.seq1": true,
@@ -5393,7 +5393,7 @@
         {
           "title": "C minor, pure",
           "module": "mod",
-          "why": "SEQ OCT ±1: Sequencer 1 C, E♭, A♭, G; Sequencer 2 C, B♭, A♭, E♭.\n- SEQ OCT ±1\n- SEQ 1 STEP 2 1.25 · +3 st\n- SEQ 1 STEP 3 3.33 · +8 st\n- SEQ 1 STEP 4 2.92 · +7 st\n- SEQ 1 ASSIGN OSC 1 lit\n- SEQ 2 STEP 2 -0.83 · -2 st\n- SEQ 2 STEP 3 -1.67 · -4 st\n- SEQ 2 STEP 4 -3.75 · -9 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: still waiting.",
+          "why": "SEQ OCT ±1: Sequencer 1 C, E♭, A♭, G; Sequencer 2 C, B♭, A♭, E♭.\n- SEQ OCT ±1\n- SEQ 1 STEP 2 1.25 · +3 st\n- SEQ 1 STEP 3 3.33 · +8 st\n- SEQ 1 STEP 4 2.92 · +7 st\n- SEQ 1 ASSIGN OSC 1 lit\n- SEQ 2 STEP 2 −0.83 · -2 st\n- SEQ 2 STEP 3 −1.67 · -4 st\n- SEQ 2 STEP 4 −3.75 · -9 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: still waiting.",
           "set": {
             "seq.oct": 1,
             "seq1.step2": 1.25,
@@ -5490,7 +5490,7 @@
         {
           "title": "Parallel motion",
           "module": "mod",
-          "why": "SEQ OCT ±1; both VCOs move together: down to A, to F, to G.\n- SEQ OCT ±1\n- SEQ 1 STEP 2 -1.25 · -3 st\n- SEQ 1 STEP 3 -2.92 · -7 st\n- SEQ 1 STEP 4 -2.08 · -5 st\n- SEQ 1 ASSIGN OSC 1 lit\n- SEQ 2 STEP 2 -1.67 · -4 st\n- SEQ 2 STEP 3 -2.92 · -7 st\n- SEQ 2 STEP 4 -2.08 · -5 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: still waiting.",
+          "why": "SEQ OCT ±1; both VCOs move together: down to A, to F, to G.\n- SEQ OCT ±1\n- SEQ 1 STEP 2 −1.25 · -3 st\n- SEQ 1 STEP 3 −2.92 · -7 st\n- SEQ 1 STEP 4 −2.08 · -5 st\n- SEQ 1 ASSIGN OSC 1 lit\n- SEQ 2 STEP 2 −1.67 · -4 st\n- SEQ 2 STEP 3 −2.92 · -7 st\n- SEQ 2 STEP 4 −2.08 · -5 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: still waiting.",
           "set": {
             "seq.oct": 1,
             "seq1.step2": -1.25,
@@ -5591,7 +5591,7 @@
         {
           "title": "A little colour",
           "module": "mod",
-          "why": "SEQ OCT ±1 with no QUANTIZE: each sequencer nudges its VCO a little, so the claps vary in pitch.\n- SEQ OCT ±1\n- SEQ 1 STEP 2 0.8 · +1.9 st\n- SEQ 1 STEP 3 -0.6 · -1.4 st\n- SEQ 1 STEP 4 0.3 · +0.7 st\n- SEQ 1 ASSIGN OSC 1 lit\n- SEQ 2 STEP 2 -0.7 · -1.7 st\n- SEQ 2 STEP 3 0.5 · +1.2 st\n- SEQ 2 STEP 4 -0.3 · -0.7 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: still waiting.",
+          "why": "SEQ OCT ±1 with no QUANTIZE: each sequencer nudges its VCO a little, so the claps vary in pitch.\n- SEQ OCT ±1\n- SEQ 1 STEP 2 0.8 · +1.9 st\n- SEQ 1 STEP 3 −0.6 · -1.4 st\n- SEQ 1 STEP 4 0.3 · +0.7 st\n- SEQ 1 ASSIGN OSC 1 lit\n- SEQ 2 STEP 2 −0.7 · -1.7 st\n- SEQ 2 STEP 3 0.5 · +1.2 st\n- SEQ 2 STEP 4 −0.3 · -0.7 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: still waiting.",
           "set": {
             "seq.oct": 1,
             "seq1.step2": 0.8,
@@ -5872,7 +5872,7 @@
         {
           "title": "VCO 2 as a slow wave",
           "module": "osc",
-          "why": "SEQ OCT ±5 and Sequencer 2’s steps fully down, assigned to nothing: SEQ 2 OUT is a steady −5 V. Patched into VCO 2’s input it drops VCO 2 five octaves, to about 8 Hz at the held C4 (a key transposes it, so another key moves the rate too), and its subs from about 4 Hz down to half a hertz, by their divisor. VCO 2 is not in the mix: it is a slow wave now, not a voice. On square, its SUB 2 at ÷16 is high for a second and low for a second.\n- SEQ OCT ±5\n- SEQ 2 STEP 1 -5 · -60 st\n- SEQ 2 STEP 2 -5 · -60 st\n- SEQ 2 STEP 3 -5 · -60 st\n- SEQ 2 STEP 4 -5 · -60 st\n- VCO 2 WAVE Square\n- VCO 2 SUB 2 FREQ ÷16\n- Patch SEQ 2 OUT to VCO 2 input\n- Listen for: nothing new: VCO 2 is not heard.",
+          "why": "SEQ OCT ±5 and Sequencer 2’s steps fully down, assigned to nothing: SEQ 2 OUT is a steady −5 V. Patched into VCO 2’s input it drops VCO 2 five octaves, to about 8 Hz at the held C4 (a key transposes it, so another key moves the rate too), and its subs from about 4 Hz down to half a hertz, by their divisor. VCO 2 is not in the mix: it is a slow wave now, not a voice. On square, its SUB 2 at ÷16 is high for a second and low for a second.\n- SEQ OCT ±5\n- SEQ 2 STEP 1 −5 · -60 st\n- SEQ 2 STEP 2 −5 · -60 st\n- SEQ 2 STEP 3 −5 · -60 st\n- SEQ 2 STEP 4 −5 · -60 st\n- VCO 2 WAVE Square\n- VCO 2 SUB 2 FREQ ÷16\n- Patch SEQ 2 OUT to VCO 2 input\n- Listen for: nothing new: VCO 2 is not heard.",
           "set": {
             "seq.oct": 5,
             "seq2.step1": -5,
@@ -6086,7 +6086,7 @@
         {
           "title": "Pelog-like notes",
           "module": "mod",
-          "why": "12-ET at ±1: Sequencer 1 C, D♭, E♭, G; Sequencer 2 E♭, G, A♭, D♭.\n- QUANTIZE 12-ET\n- SEQ OCT ±1\n- SEQ 1 STEP 2 0.42 · +1 st\n- SEQ 1 STEP 3 1.25 · +3 st\n- SEQ 1 STEP 4 2.92 · +7 st\n- SEQ 1 ASSIGN OSC 1 lit\n- SEQ 2 STEP 2 1.67 · +4 st\n- SEQ 2 STEP 3 2.08 · +5 st\n- SEQ 2 STEP 4 -0.83 · -2 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: still waiting.",
+          "why": "12-ET at ±1: Sequencer 1 C, D♭, E♭, G; Sequencer 2 E♭, G, A♭, D♭.\n- QUANTIZE 12-ET\n- SEQ OCT ±1\n- SEQ 1 STEP 2 0.42 · +1 st\n- SEQ 1 STEP 3 1.25 · +3 st\n- SEQ 1 STEP 4 2.92 · +7 st\n- SEQ 1 ASSIGN OSC 1 lit\n- SEQ 2 STEP 2 1.67 · +4 st\n- SEQ 2 STEP 3 2.08 · +5 st\n- SEQ 2 STEP 4 −0.83 · -2 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: still waiting.",
           "set": {
             "vco.quantize": "12-ET",
             "seq.oct": 1,
@@ -6167,7 +6167,7 @@
         {
           "title": "VCO 2 as a slow wave",
           "module": "osc",
-          "why": "SEQ OCT ±5 and Sequencer 2’s steps fully down, assigned to nothing: SEQ 2 OUT is a steady −5 V. Patched into VCO 2’s input it drops VCO 2 five octaves, to about 8 Hz at the held C4 (a key transposes it, so another key moves the rate too), and its subs from about 4 Hz down to half a hertz, by their divisor. VCO 2 is not in the mix: it is a slow wave now, not a voice. On square, its SUB 2 at ÷8 is high for half a second, low for half a second.\n- SEQ OCT ±5\n- SEQ 2 STEP 1 -5 · -60 st\n- SEQ 2 STEP 2 -5 · -60 st\n- SEQ 2 STEP 3 -5 · -60 st\n- SEQ 2 STEP 4 -5 · -60 st\n- VCO 2 WAVE Square\n- VCO 2 SUB 2 FREQ ÷8\n- Patch SEQ 2 OUT to VCO 2 input\n- Listen for: nothing new: VCO 2 is not heard.",
+          "why": "SEQ OCT ±5 and Sequencer 2’s steps fully down, assigned to nothing: SEQ 2 OUT is a steady −5 V. Patched into VCO 2’s input it drops VCO 2 five octaves, to about 8 Hz at the held C4 (a key transposes it, so another key moves the rate too), and its subs from about 4 Hz down to half a hertz, by their divisor. VCO 2 is not in the mix: it is a slow wave now, not a voice. On square, its SUB 2 at ÷8 is high for half a second, low for half a second.\n- SEQ OCT ±5\n- SEQ 2 STEP 1 −5 · -60 st\n- SEQ 2 STEP 2 −5 · -60 st\n- SEQ 2 STEP 3 −5 · -60 st\n- SEQ 2 STEP 4 −5 · -60 st\n- VCO 2 WAVE Square\n- VCO 2 SUB 2 FREQ ÷8\n- Patch SEQ 2 OUT to VCO 2 input\n- Listen for: nothing new: VCO 2 is not heard.",
           "set": {
             "seq.oct": 5,
             "seq2.step1": -5,
@@ -6280,7 +6280,7 @@
         {
           "title": "Big and small",
           "module": "mod",
-          "why": "SEQ OCT ±1, Sequencer 1 on VCO 1: the bar’s first step an octave low, the others higher.\n- SEQ OCT ±1\n- QUANTIZE 12-ET\n- SEQ 1 STEP 1 -5 · -12 st\n- SEQ 1 STEP 2 -2.08 · -5 st\n- SEQ 1 STEP 4 -2.08 · -5 st\n- SEQ 1 ASSIGN OSC 1 lit\n- Listen for: still waiting.",
+          "why": "SEQ OCT ±1, Sequencer 1 on VCO 1: the bar’s first step an octave low, the others higher.\n- SEQ OCT ±1\n- QUANTIZE 12-ET\n- SEQ 1 STEP 1 −5 · -12 st\n- SEQ 1 STEP 2 −2.08 · -5 st\n- SEQ 1 STEP 4 −2.08 · -5 st\n- SEQ 1 ASSIGN OSC 1 lit\n- Listen for: still waiting.",
           "set": {
             "seq.oct": 1,
             "vco.quantize": "12-ET",
@@ -6371,7 +6371,7 @@
         {
           "title": "Silent sequencers",
           "module": "mod",
-          "why": "Rhythm 1 at ÷3 on Sequencer 1, Rhythm 2 at ÷5 on Sequencer 2, in C minor pentatonic steps (12-ET, ±1).\n- RHYTHM 1 ÷3\n- RHYTHM 1 SEQ 1 lit\n- RHYTHM 2 ÷5\n- RHYTHM 2 SEQ 2 lit\n- QUANTIZE 12-ET\n- SEQ OCT ±1\n- SEQ 1 STEP 2 1.25 · +3 st\n- SEQ 1 STEP 3 2.92 · +7 st\n- SEQ 1 STEP 4 4.17 · +10 st\n- SEQ 1 ASSIGN OSC 1 lit\n- SEQ 2 STEP 2 1.25 · +3 st\n- SEQ 2 STEP 3 -0.83 · -2 st\n- SEQ 2 STEP 4 2.08 · +5 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: nothing until it plays.",
+          "why": "Rhythm 1 at ÷3 on Sequencer 1, Rhythm 2 at ÷5 on Sequencer 2, in C minor pentatonic steps (12-ET, ±1).\n- RHYTHM 1 ÷3\n- RHYTHM 1 SEQ 1 lit\n- RHYTHM 2 ÷5\n- RHYTHM 2 SEQ 2 lit\n- QUANTIZE 12-ET\n- SEQ OCT ±1\n- SEQ 1 STEP 2 1.25 · +3 st\n- SEQ 1 STEP 3 2.92 · +7 st\n- SEQ 1 STEP 4 4.17 · +10 st\n- SEQ 1 ASSIGN OSC 1 lit\n- SEQ 2 STEP 2 1.25 · +3 st\n- SEQ 2 STEP 3 −0.83 · -2 st\n- SEQ 2 STEP 4 2.08 · +5 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: nothing until it plays.",
           "set": {
             "rhythm1.div": 3,
             "rhythm1.seq1": true,
@@ -6576,7 +6576,7 @@
         {
           "title": "The notes around it",
           "module": "mod",
-          "why": "8-ET at ±1: Sequencer 1 D, E, G, D an octave below.\n- QUANTIZE 8-ET\n- SEQ OCT ±1\n- SEQ 1 STEP 2 0.83 · +2 st\n- SEQ 1 STEP 3 2.08 · +5 st\n- SEQ 1 STEP 4 -5 · -12 st\n- SEQ 1 ASSIGN OSC 1 lit\n- Listen for: still waiting.",
+          "why": "8-ET at ±1: Sequencer 1 D, E, G, D an octave below.\n- QUANTIZE 8-ET\n- SEQ OCT ±1\n- SEQ 1 STEP 2 0.83 · +2 st\n- SEQ 1 STEP 3 2.08 · +5 st\n- SEQ 1 STEP 4 −5 · -12 st\n- SEQ 1 ASSIGN OSC 1 lit\n- Listen for: still waiting.",
           "set": {
             "vco.quantize": "8-ET",
             "seq.oct": 1,
@@ -6669,7 +6669,7 @@
         {
           "title": "A hidden line",
           "module": "mod",
-          "why": "Rhythm 1 at ÷3 on both sequencers, in C major (8-ET) at ±1.\n- RHYTHM 1 ÷3\n- RHYTHM 1 SEQ 1 lit\n- RHYTHM 1 SEQ 2 lit\n- QUANTIZE 8-ET\n- SEQ OCT ±1\n- SEQ 1 STEP 2 1.67 · +4 st\n- SEQ 1 STEP 3 0.83 · +2 st\n- SEQ 1 STEP 4 2.92 · +7 st\n- SEQ 1 ASSIGN OSC 1 lit\n- SEQ 2 STEP 2 -1.25 · -3 st\n- SEQ 2 STEP 3 0.83 · +2 st\n- SEQ 2 STEP 4 -2.08 · -5 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: nothing until it plays.",
+          "why": "Rhythm 1 at ÷3 on both sequencers, in C major (8-ET) at ±1.\n- RHYTHM 1 ÷3\n- RHYTHM 1 SEQ 1 lit\n- RHYTHM 1 SEQ 2 lit\n- QUANTIZE 8-ET\n- SEQ OCT ±1\n- SEQ 1 STEP 2 1.67 · +4 st\n- SEQ 1 STEP 3 0.83 · +2 st\n- SEQ 1 STEP 4 2.92 · +7 st\n- SEQ 1 ASSIGN OSC 1 lit\n- SEQ 2 STEP 2 −1.25 · -3 st\n- SEQ 2 STEP 3 0.83 · +2 st\n- SEQ 2 STEP 4 −2.08 · -5 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: nothing until it plays.",
           "set": {
             "rhythm1.div": 3,
             "rhythm1.seq1": true,
@@ -7009,7 +7009,7 @@
         {
           "title": "Four drums",
           "module": "mod",
-          "why": "Rhythm 1 at ÷3 on Sequencer 1, 12-ET at ±1: four tom pitches.\n- RHYTHM 1 ÷3\n- RHYTHM 1 SEQ 1 lit\n- QUANTIZE 12-ET\n- SEQ OCT ±1\n- SEQ 1 STEP 1 2.92 · +7 st\n- SEQ 1 STEP 2 1.25 · +3 st\n- SEQ 1 STEP 4 -2.08 · -5 st\n- SEQ 1 ASSIGN OSC 1 lit\n- Listen for: nothing until it plays.",
+          "why": "Rhythm 1 at ÷3 on Sequencer 1, 12-ET at ±1: four tom pitches.\n- RHYTHM 1 ÷3\n- RHYTHM 1 SEQ 1 lit\n- QUANTIZE 12-ET\n- SEQ OCT ±1\n- SEQ 1 STEP 1 2.92 · +7 st\n- SEQ 1 STEP 2 1.25 · +3 st\n- SEQ 1 STEP 4 −2.08 · -5 st\n- SEQ 1 ASSIGN OSC 1 lit\n- Listen for: nothing until it plays.",
           "set": {
             "rhythm1.div": 3,
             "rhythm1.seq1": true,
@@ -7187,7 +7187,7 @@
         {
           "title": "Sixteenths",
           "module": "mod",
-          "why": "Rhythm 1 at ÷1 on Sequencer 1, whose steps move VCO 1 a little, QUANTIZE off.\n- RHYTHM 1 SEQ 1 lit\n- SEQ OCT ±1\n- SEQ 1 STEP 2 0.4 · +1 st\n- SEQ 1 STEP 3 -0.3 · -0.7 st\n- SEQ 1 STEP 4 0.8 · +1.9 st\n- SEQ 1 ASSIGN OSC 1 lit\n- Listen for: nothing until it plays.",
+          "why": "Rhythm 1 at ÷1 on Sequencer 1, whose steps move VCO 1 a little, QUANTIZE off.\n- RHYTHM 1 SEQ 1 lit\n- SEQ OCT ±1\n- SEQ 1 STEP 2 0.4 · +1 st\n- SEQ 1 STEP 3 −0.3 · -0.7 st\n- SEQ 1 STEP 4 0.8 · +1.9 st\n- SEQ 1 ASSIGN OSC 1 lit\n- Listen for: nothing until it plays.",
           "set": {
             "rhythm1.seq1": true,
             "seq.oct": 1,
@@ -7264,7 +7264,7 @@
         {
           "title": "VCO 2 as a slow wave",
           "module": "osc",
-          "why": "SEQ OCT ±5 and Sequencer 2’s steps fully down, assigned to nothing: SEQ 2 OUT is a steady −5 V. Patched into VCO 2’s input it drops VCO 2 five octaves, to about 8 Hz at the held C4 (a key transposes it, so another key moves the rate too), and its subs from about 4 Hz down to half a hertz, by their divisor. VCO 2 is not in the mix: it is a slow wave now, not a voice. Its SUB 2 at ÷16 ramps up about once a bar at this tempo.\n- SEQ OCT ±5\n- SEQ 2 STEP 1 -5 · -60 st\n- SEQ 2 STEP 2 -5 · -60 st\n- SEQ 2 STEP 3 -5 · -60 st\n- SEQ 2 STEP 4 -5 · -60 st\n- VCO 2 SUB 2 FREQ ÷16\n- Patch SEQ 2 OUT to VCO 2 input\n- Listen for: nothing new: VCO 2 is not heard.",
+          "why": "SEQ OCT ±5 and Sequencer 2’s steps fully down, assigned to nothing: SEQ 2 OUT is a steady −5 V. Patched into VCO 2’s input it drops VCO 2 five octaves, to about 8 Hz at the held C4 (a key transposes it, so another key moves the rate too), and its subs from about 4 Hz down to half a hertz, by their divisor. VCO 2 is not in the mix: it is a slow wave now, not a voice. Its SUB 2 at ÷16 ramps up about once a bar at this tempo.\n- SEQ OCT ±5\n- SEQ 2 STEP 1 −5 · -60 st\n- SEQ 2 STEP 2 −5 · -60 st\n- SEQ 2 STEP 3 −5 · -60 st\n- SEQ 2 STEP 4 −5 · -60 st\n- VCO 2 SUB 2 FREQ ÷16\n- Patch SEQ 2 OUT to VCO 2 input\n- Listen for: nothing new: VCO 2 is not heard.",
           "set": {
             "seq.oct": 5,
             "seq2.step1": -5,
@@ -7446,7 +7446,7 @@
         {
           "title": "Bass, tone, slap",
           "module": "mod",
-          "why": "12-ET at ±1: Sequencer 1 moves between a bass an octave down and the tone; Sequencer 2 between two slaps.\n- QUANTIZE 12-ET\n- SEQ OCT ±1\n- SEQ 1 STEP 1 -5 · -12 st\n- SEQ 1 STEP 3 -5 · -12 st\n- SEQ 1 STEP 4 2.08 · +5 st\n- SEQ 1 ASSIGN OSC 1 lit\n- SEQ 2 STEP 2 -2.08 · -5 st\n- SEQ 2 STEP 4 0.83 · +2 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: still waiting.",
+          "why": "12-ET at ±1: Sequencer 1 moves between a bass an octave down and the tone; Sequencer 2 between two slaps.\n- QUANTIZE 12-ET\n- SEQ OCT ±1\n- SEQ 1 STEP 1 −5 · -12 st\n- SEQ 1 STEP 3 −5 · -12 st\n- SEQ 1 STEP 4 2.08 · +5 st\n- SEQ 1 ASSIGN OSC 1 lit\n- SEQ 2 STEP 2 −2.08 · -5 st\n- SEQ 2 STEP 4 0.83 · +2 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: still waiting.",
           "set": {
             "vco.quantize": "12-ET",
             "seq.oct": 1,
@@ -7615,7 +7615,7 @@
         {
           "title": "Strokes",
           "module": "mod",
-          "why": "Rhythms 1 (÷4) and 2 (÷3) on Sequencer 1; its steps, at ±1 with QUANTIZE off, vary each stroke’s pitch a little.\n- RHYTHM 1 ÷4\n- RHYTHM 1 SEQ 1 lit\n- RHYTHM 2 ÷3\n- RHYTHM 2 SEQ 1 lit\n- SEQ OCT ±1\n- SEQ 1 STEP 2 1.2 · +2.9 st\n- SEQ 1 STEP 3 -0.8 · -1.9 st\n- SEQ 1 STEP 4 0.5 · +1.2 st\n- SEQ 1 ASSIGN OSC 1 lit\n- Listen for: nothing until it plays.",
+          "why": "Rhythms 1 (÷4) and 2 (÷3) on Sequencer 1; its steps, at ±1 with QUANTIZE off, vary each stroke’s pitch a little.\n- RHYTHM 1 ÷4\n- RHYTHM 1 SEQ 1 lit\n- RHYTHM 2 ÷3\n- RHYTHM 2 SEQ 1 lit\n- SEQ OCT ±1\n- SEQ 1 STEP 2 1.2 · +2.9 st\n- SEQ 1 STEP 3 −0.8 · -1.9 st\n- SEQ 1 STEP 4 0.5 · +1.2 st\n- SEQ 1 ASSIGN OSC 1 lit\n- Listen for: nothing until it plays.",
           "set": {
             "rhythm1.div": 4,
             "rhythm1.seq1": true,
@@ -7781,7 +7781,7 @@
         {
           "title": "VCO 2 as a slow wave",
           "module": "osc",
-          "why": "SEQ OCT ±5 and Sequencer 2’s steps fully down, assigned to nothing: SEQ 2 OUT is a steady −5 V. Patched into VCO 2’s input it drops VCO 2 five octaves, to about 8 Hz at the held C4 (a key transposes it, so another key moves the rate too), and its subs from about 4 Hz down to half a hertz, by their divisor. VCO 2 is not in the mix: it is a slow wave now, not a voice. Its SUB 2 at ÷4 runs at about 2 Hz.\n- SEQ OCT ±5\n- SEQ 2 STEP 1 -5 · -60 st\n- SEQ 2 STEP 2 -5 · -60 st\n- SEQ 2 STEP 3 -5 · -60 st\n- SEQ 2 STEP 4 -5 · -60 st\n- VCO 2 SUB 2 FREQ ÷4\n- Patch SEQ 2 OUT to VCO 2 input\n- Listen for: nothing new: VCO 2 is not heard.",
+          "why": "SEQ OCT ±5 and Sequencer 2’s steps fully down, assigned to nothing: SEQ 2 OUT is a steady −5 V. Patched into VCO 2’s input it drops VCO 2 five octaves, to about 8 Hz at the held C4 (a key transposes it, so another key moves the rate too), and its subs from about 4 Hz down to half a hertz, by their divisor. VCO 2 is not in the mix: it is a slow wave now, not a voice. Its SUB 2 at ÷4 runs at about 2 Hz.\n- SEQ OCT ±5\n- SEQ 2 STEP 1 −5 · -60 st\n- SEQ 2 STEP 2 −5 · -60 st\n- SEQ 2 STEP 3 −5 · -60 st\n- SEQ 2 STEP 4 −5 · -60 st\n- VCO 2 SUB 2 FREQ ÷4\n- Patch SEQ 2 OUT to VCO 2 input\n- Listen for: nothing new: VCO 2 is not heard.",
           "set": {
             "seq.oct": 5,
             "seq2.step1": -5,
@@ -7870,7 +7870,7 @@
         {
           "title": "The tune",
           "module": "mod",
-          "why": "Rhythms 1 (÷2) and 2 (÷3) on Sequencer 1, in C major (8-ET) at ±1: G, A, C, E.\n- RHYTHM 1 ÷2\n- RHYTHM 1 SEQ 1 lit\n- RHYTHM 2 ÷3\n- RHYTHM 2 SEQ 1 lit\n- QUANTIZE 8-ET\n- SEQ OCT ±1\n- SEQ 1 STEP 1 -2.08 · -5 st\n- SEQ 1 STEP 2 -1.25 · -3 st\n- SEQ 1 STEP 4 1.67 · +4 st\n- SEQ 1 ASSIGN OSC 1 lit\n- Listen for: nothing until it plays.",
+          "why": "Rhythms 1 (÷2) and 2 (÷3) on Sequencer 1, in C major (8-ET) at ±1: G, A, C, E.\n- RHYTHM 1 ÷2\n- RHYTHM 1 SEQ 1 lit\n- RHYTHM 2 ÷3\n- RHYTHM 2 SEQ 1 lit\n- QUANTIZE 8-ET\n- SEQ OCT ±1\n- SEQ 1 STEP 1 −2.08 · -5 st\n- SEQ 1 STEP 2 −1.25 · -3 st\n- SEQ 1 STEP 4 1.67 · +4 st\n- SEQ 1 ASSIGN OSC 1 lit\n- Listen for: nothing until it plays.",
           "set": {
             "rhythm1.div": 2,
             "rhythm1.seq1": true,
@@ -8118,7 +8118,7 @@
         {
           "title": "Four tones",
           "module": "mod",
-          "why": "QUANTIZE off at SEQ OCT ±2: Sequencer 2 moves VCO 2 to the unison, a little over a fifth, an octave and a third, and an uneven step below.\n- SEQ 2 STEP 2 1.5 · +7.2 st\n- SEQ 2 STEP 3 3.4 · +16.3 st\n- SEQ 2 STEP 4 -1.3 · -6.2 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: still the first tone.",
+          "why": "QUANTIZE off at SEQ OCT ±2: Sequencer 2 moves VCO 2 to the unison, a little over a fifth, an octave and a third, and an uneven step below.\n- SEQ 2 STEP 2 1.5 · +7.2 st\n- SEQ 2 STEP 3 3.4 · +16.3 st\n- SEQ 2 STEP 4 −1.3 · -6.2 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: still the first tone.",
           "set": {
             "seq2.step2": 1.5,
             "seq2.step3": 3.4,
@@ -8208,7 +8208,7 @@
         {
           "title": "Slowly shifting",
           "module": "mod",
-          "why": "Rhythm 1 at ÷16 drives Sequencer 2, assigned to VCO 2’s subs, nudging their divisors once a bar.\n- RHYTHM 1 ÷16\n- RHYTHM 1 SEQ 2 lit\n- SEQ OCT ±5\n- SEQ 2 STEP 2 0.72 · divisor −1.1\n- SEQ 2 STEP 3 -0.72 · divisor +1.1\n- SEQ 2 STEP 4 1.38 · divisor −2.1\n- SEQ 2 ASSIGN SUB 1 lit\n- SEQ 2 ASSIGN SUB 2 lit\n- Listen for: nothing until it plays.",
+          "why": "Rhythm 1 at ÷16 drives Sequencer 2, assigned to VCO 2’s subs, nudging their divisors once a bar.\n- RHYTHM 1 ÷16\n- RHYTHM 1 SEQ 2 lit\n- SEQ OCT ±5\n- SEQ 2 STEP 2 0.72 · divisor −1.1\n- SEQ 2 STEP 3 −0.72 · divisor +1.1\n- SEQ 2 STEP 4 1.38 · divisor −2.1\n- SEQ 2 ASSIGN SUB 1 lit\n- SEQ 2 ASSIGN SUB 2 lit\n- Listen for: nothing until it plays.",
           "set": {
             "rhythm1.div": 16,
             "rhythm1.seq2": true,
@@ -8375,7 +8375,7 @@
         {
           "title": "Moving harmony",
           "module": "mod",
-          "why": "Rhythm 1 at ÷8 drives Sequencer 2 on VCO 2, 12-ET at ±1: C, D♭, B♭, B.\n- RHYTHM 1 ÷8\n- RHYTHM 1 SEQ 2 lit\n- QUANTIZE 12-ET\n- SEQ OCT ±1\n- SEQ 2 STEP 2 0.42 · +1 st\n- SEQ 2 STEP 3 -0.83 · -2 st\n- SEQ 2 STEP 4 -0.42 · -1 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: nothing until it plays.",
+          "why": "Rhythm 1 at ÷8 drives Sequencer 2 on VCO 2, 12-ET at ±1: C, D♭, B♭, B.\n- RHYTHM 1 ÷8\n- RHYTHM 1 SEQ 2 lit\n- QUANTIZE 12-ET\n- SEQ OCT ±1\n- SEQ 2 STEP 2 0.42 · +1 st\n- SEQ 2 STEP 3 −0.83 · -2 st\n- SEQ 2 STEP 4 −0.42 · -1 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: nothing until it plays.",
           "set": {
             "rhythm1.div": 8,
             "rhythm1.seq2": true,
@@ -8627,7 +8627,7 @@
         {
           "title": "Sequencer 2 plays the rhythm",
           "module": "mod",
-          "why": "SEQ 2 OUT into RHYTHM 1’s input. Sequencer 2, assigned to nothing at ±2, moves Rhythm 1’s divisor: by 0, −3 (to ÷1), −1 (÷3), +2 (÷6).\n- SEQ 2 STEP 2 5 · +24 st\n- SEQ 2 STEP 3 1.67 · +8 st\n- SEQ 2 STEP 4 -3.33 · -16 st\n- Patch SEQ 2 OUT to RHYTHM 1 input\n- Listen for: still waiting.",
+          "why": "SEQ 2 OUT into RHYTHM 1’s input. Sequencer 2, assigned to nothing at ±2, moves Rhythm 1’s divisor: by 0, −3 (to ÷1), −1 (÷3), +2 (÷6).\n- SEQ 2 STEP 2 5 · +24 st\n- SEQ 2 STEP 3 1.67 · +8 st\n- SEQ 2 STEP 4 −3.33 · -16 st\n- Patch SEQ 2 OUT to RHYTHM 1 input\n- Listen for: still waiting.",
           "set": {
             "seq2.step2": 5,
             "seq2.step3": 1.67,
@@ -8913,7 +8913,7 @@
         {
           "title": "The notes",
           "module": "mod",
-          "why": "12-ET at ±1: Sequencer 1 C, G, F, B♭ below; Sequencer 2 E♭, F, B♭, G on VCO 2.\n- QUANTIZE 12-ET\n- SEQ OCT ±1\n- SEQ 1 STEP 2 2.92 · +7 st\n- SEQ 1 STEP 3 2.08 · +5 st\n- SEQ 1 STEP 4 -0.83 · -2 st\n- SEQ 1 ASSIGN OSC 1 lit\n- SEQ 2 STEP 2 0.83 · +2 st\n- SEQ 2 STEP 3 2.92 · +7 st\n- SEQ 2 STEP 4 1.67 · +4 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: still waiting.",
+          "why": "12-ET at ±1: Sequencer 1 C, G, F, B♭ below; Sequencer 2 E♭, F, B♭, G on VCO 2.\n- QUANTIZE 12-ET\n- SEQ OCT ±1\n- SEQ 1 STEP 2 2.92 · +7 st\n- SEQ 1 STEP 3 2.08 · +5 st\n- SEQ 1 STEP 4 −0.83 · -2 st\n- SEQ 1 ASSIGN OSC 1 lit\n- SEQ 2 STEP 2 0.83 · +2 st\n- SEQ 2 STEP 3 2.92 · +7 st\n- SEQ 2 STEP 4 1.67 · +4 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: still waiting.",
           "set": {
             "vco.quantize": "12-ET",
             "seq.oct": 1,
@@ -9006,7 +9006,7 @@
         {
           "title": "Two patterns",
           "module": "mod",
-          "why": "12-ET at ±1: Sequencer 1 0, +3, +7, +5; Sequencer 2 0, +2, −2, +5.\n- QUANTIZE 12-ET\n- SEQ OCT ±1\n- SEQ 1 STEP 2 1.25 · +3 st\n- SEQ 1 STEP 3 2.92 · +7 st\n- SEQ 1 STEP 4 2.08 · +5 st\n- SEQ 1 ASSIGN OSC 1 lit\n- SEQ 2 STEP 2 0.83 · +2 st\n- SEQ 2 STEP 3 -0.83 · -2 st\n- SEQ 2 STEP 4 2.08 · +5 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: still waiting.",
+          "why": "12-ET at ±1: Sequencer 1 0, +3, +7, +5; Sequencer 2 0, +2, −2, +5.\n- QUANTIZE 12-ET\n- SEQ OCT ±1\n- SEQ 1 STEP 2 1.25 · +3 st\n- SEQ 1 STEP 3 2.92 · +7 st\n- SEQ 1 STEP 4 2.08 · +5 st\n- SEQ 1 ASSIGN OSC 1 lit\n- SEQ 2 STEP 2 0.83 · +2 st\n- SEQ 2 STEP 3 −0.83 · -2 st\n- SEQ 2 STEP 4 2.08 · +5 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: still waiting.",
           "set": {
             "vco.quantize": "12-ET",
             "seq.oct": 1,
@@ -9101,7 +9101,7 @@
         {
           "title": "Step the chaos",
           "module": "mod",
-          "why": "Rhythm 2 at ÷3 on Sequencer 2, moving VCO 2 by uneven amounts with QUANTIZE off, at ±1.\n- RHYTHM 2 ÷3\n- RHYTHM 2 SEQ 2 lit\n- SEQ OCT ±1\n- SEQ 2 STEP 2 1.3 · +3.1 st\n- SEQ 2 STEP 3 2.9 · +7 st\n- SEQ 2 STEP 4 -1.7 · -4.1 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: nothing until it plays.",
+          "why": "Rhythm 2 at ÷3 on Sequencer 2, moving VCO 2 by uneven amounts with QUANTIZE off, at ±1.\n- RHYTHM 2 ÷3\n- RHYTHM 2 SEQ 2 lit\n- SEQ OCT ±1\n- SEQ 2 STEP 2 1.3 · +3.1 st\n- SEQ 2 STEP 3 2.9 · +7 st\n- SEQ 2 STEP 4 −1.7 · -4.1 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: nothing until it plays.",
           "set": {
             "rhythm2.div": 3,
             "rhythm2.seq2": true,
@@ -9404,7 +9404,7 @@
         {
           "title": "VCO 2 as a slow wave",
           "module": "osc",
-          "why": "SEQ OCT ±5 and Sequencer 2’s steps fully down, assigned to nothing: SEQ 2 OUT is a steady −5 V. Patched into VCO 2’s input it drops VCO 2 five octaves, to about 8 Hz at the held C4 (a key transposes it, so another key moves the rate too), and its subs from about 4 Hz down to half a hertz, by their divisor. VCO 2 is not in the mix: it is a slow wave now, not a voice. Its SUB 2 at ÷16 runs at about half a hertz.\n- SEQ OCT ±5\n- SEQ 2 STEP 1 -5 · -60 st\n- SEQ 2 STEP 2 -5 · -60 st\n- SEQ 2 STEP 3 -5 · -60 st\n- SEQ 2 STEP 4 -5 · -60 st\n- VCO 2 SUB 2 FREQ ÷16\n- Patch SEQ 2 OUT to VCO 2 input\n- Listen for: nothing new: VCO 2 is not heard.",
+          "why": "SEQ OCT ±5 and Sequencer 2’s steps fully down, assigned to nothing: SEQ 2 OUT is a steady −5 V. Patched into VCO 2’s input it drops VCO 2 five octaves, to about 8 Hz at the held C4 (a key transposes it, so another key moves the rate too), and its subs from about 4 Hz down to half a hertz, by their divisor. VCO 2 is not in the mix: it is a slow wave now, not a voice. Its SUB 2 at ÷16 runs at about half a hertz.\n- SEQ OCT ±5\n- SEQ 2 STEP 1 −5 · -60 st\n- SEQ 2 STEP 2 −5 · -60 st\n- SEQ 2 STEP 3 −5 · -60 st\n- SEQ 2 STEP 4 −5 · -60 st\n- VCO 2 SUB 2 FREQ ÷16\n- Patch SEQ 2 OUT to VCO 2 input\n- Listen for: nothing new: VCO 2 is not heard.",
           "set": {
             "seq.oct": 5,
             "seq2.step1": -5,
@@ -9424,7 +9424,7 @@
         {
           "title": "A chord a bar",
           "module": "mod",
-          "why": "Rhythm 4 at ÷16 on Sequencer 1, assigned to VCO 1’s subs: divisors as they are, one up, one down, two up.\n- RHYTHM 4 ÷16\n- RHYTHM 4 SEQ 1 lit\n- SEQ 1 STEP 2 -0.72 · divisor +1.1\n- SEQ 1 STEP 3 0.72 · divisor −1.1\n- SEQ 1 STEP 4 -1.38 · divisor +2.1\n- SEQ 1 ASSIGN SUB 1 lit\n- SEQ 1 ASSIGN SUB 2 lit\n- Listen for: nothing until it plays.",
+          "why": "Rhythm 4 at ÷16 on Sequencer 1, assigned to VCO 1’s subs: divisors as they are, one up, one down, two up.\n- RHYTHM 4 ÷16\n- RHYTHM 4 SEQ 1 lit\n- SEQ 1 STEP 2 −0.72 · divisor +1.1\n- SEQ 1 STEP 3 0.72 · divisor −1.1\n- SEQ 1 STEP 4 −1.38 · divisor +2.1\n- SEQ 1 ASSIGN SUB 1 lit\n- SEQ 1 ASSIGN SUB 2 lit\n- Listen for: nothing until it plays.",
           "set": {
             "rhythm4.div": 16,
             "rhythm4.seq1": true,
@@ -9590,7 +9590,7 @@
         {
           "title": "Wide, untuned steps",
           "module": "mod",
-          "why": "SEQ OCT ±2, QUANTIZE off: steps up and down by fractions of octaves.\n- SEQ 1 STEP 1 1.3 · +6.2 st\n- SEQ 1 STEP 2 -2.2 · -10.6 st\n- SEQ 1 STEP 3 3.1 · +14.9 st\n- SEQ 1 STEP 4 -0.7 · -3.4 st\n- SEQ 1 ASSIGN OSC 1 lit\n- Listen for: still waiting.",
+          "why": "SEQ OCT ±2, QUANTIZE off: steps up and down by fractions of octaves.\n- SEQ 1 STEP 1 1.3 · +6.2 st\n- SEQ 1 STEP 2 −2.2 · -10.6 st\n- SEQ 1 STEP 3 3.1 · +14.9 st\n- SEQ 1 STEP 4 −0.7 · -3.4 st\n- SEQ 1 ASSIGN OSC 1 lit\n- Listen for: still waiting.",
           "set": {
             "seq1.step1": 1.3,
             "seq1.step2": -2.2,
@@ -9602,7 +9602,7 @@
         {
           "title": "Second bird",
           "module": "mod",
-          "why": "Sequencer 2 on VCO 2, wide too.\n- SEQ 2 STEP 1 -1.6 · -7.7 st\n- SEQ 2 STEP 2 2.6 · +12.5 st\n- SEQ 2 STEP 3 -3.3 · -15.8 st\n- SEQ 2 STEP 4 0.9 · +4.3 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: still waiting.",
+          "why": "Sequencer 2 on VCO 2, wide too.\n- SEQ 2 STEP 1 −1.6 · -7.7 st\n- SEQ 2 STEP 2 2.6 · +12.5 st\n- SEQ 2 STEP 3 −3.3 · -15.8 st\n- SEQ 2 STEP 4 0.9 · +4.3 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: still waiting.",
           "set": {
             "seq2.step1": -1.6,
             "seq2.step2": 2.6,
@@ -9679,7 +9679,7 @@
         {
           "title": "Two tones",
           "module": "mod",
-          "why": "Rhythm 1 at ÷4 drives both sequencers, 12-ET at ±1: the note and the fourth below, back and forth.\n- RHYTHM 1 ÷4\n- RHYTHM 1 SEQ 1 lit\n- RHYTHM 1 SEQ 2 lit\n- QUANTIZE 12-ET\n- SEQ OCT ±1\n- SEQ 1 STEP 2 -2.08 · -5 st\n- SEQ 1 STEP 4 -2.08 · -5 st\n- SEQ 1 ASSIGN OSC 1 lit\n- SEQ 2 STEP 2 -2.08 · -5 st\n- SEQ 2 STEP 4 -2.08 · -5 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: nothing until it plays.",
+          "why": "Rhythm 1 at ÷4 drives both sequencers, 12-ET at ±1: the note and the fourth below, back and forth.\n- RHYTHM 1 ÷4\n- RHYTHM 1 SEQ 1 lit\n- RHYTHM 1 SEQ 2 lit\n- QUANTIZE 12-ET\n- SEQ OCT ±1\n- SEQ 1 STEP 2 −2.08 · -5 st\n- SEQ 1 STEP 4 −2.08 · -5 st\n- SEQ 1 ASSIGN OSC 1 lit\n- SEQ 2 STEP 2 −2.08 · -5 st\n- SEQ 2 STEP 4 −2.08 · -5 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: nothing until it plays.",
           "set": {
             "rhythm1.div": 4,
             "rhythm1.seq1": true,
@@ -9771,7 +9771,7 @@
         {
           "title": "Ping and return",
           "module": "mod",
-          "why": "Rhythms 1 (÷16) and 2 (÷12) on Sequencer 1, assigned to nothing; SEQ 1 OUT into CUTOFF, so its steps detune the return.\n- RHYTHM 1 ÷16\n- RHYTHM 1 SEQ 1 lit\n- RHYTHM 2 ÷12\n- RHYTHM 2 SEQ 1 lit\n- SEQ OCT ±1\n- SEQ 1 STEP 2 -0.6 · -1.4 st\n- SEQ 1 STEP 4 -0.6 · -1.4 st\n- Patch SEQ 1 OUT to CUTOFF input\n- Listen for: nothing until it plays.",
+          "why": "Rhythms 1 (÷16) and 2 (÷12) on Sequencer 1, assigned to nothing; SEQ 1 OUT into CUTOFF, so its steps detune the return.\n- RHYTHM 1 ÷16\n- RHYTHM 1 SEQ 1 lit\n- RHYTHM 2 ÷12\n- RHYTHM 2 SEQ 1 lit\n- SEQ OCT ±1\n- SEQ 1 STEP 2 −0.6 · -1.4 st\n- SEQ 1 STEP 4 −0.6 · -1.4 st\n- Patch SEQ 1 OUT to CUTOFF input\n- Listen for: nothing until it plays.",
           "set": {
             "rhythm1.div": 16,
             "rhythm1.seq1": true,
@@ -9851,7 +9851,7 @@
         {
           "title": "Changing rates",
           "module": "mod",
-          "why": "Rhythm 3 at ÷3 on Sequencer 1, moving VCO 1, and so the chirp rate, by uneven amounts at ±1.\n- SEQ OCT ±1\n- RHYTHM 3 SEQ 1 lit\n- SEQ 1 STEP 2 2.4 · +5.8 st\n- SEQ 1 STEP 3 -1.8 · -4.3 st\n- SEQ 1 STEP 4 4.1 · +9.8 st\n- SEQ 1 ASSIGN OSC 1 lit\n- Listen for: nothing until it plays.",
+          "why": "Rhythm 3 at ÷3 on Sequencer 1, moving VCO 1, and so the chirp rate, by uneven amounts at ±1.\n- SEQ OCT ±1\n- RHYTHM 3 SEQ 1 lit\n- SEQ 1 STEP 2 2.4 · +5.8 st\n- SEQ 1 STEP 3 −1.8 · -4.3 st\n- SEQ 1 STEP 4 4.1 · +9.8 st\n- SEQ 1 ASSIGN OSC 1 lit\n- Listen for: nothing until it plays.",
           "set": {
             "seq.oct": 1,
             "rhythm3.seq1": true,
@@ -10094,7 +10094,7 @@
         {
           "title": "Clocks and gears",
           "module": "mod",
-          "why": "Rhythm 1 at ÷4 on Sequencer 1 (tick and tock, an octave apart); Rhythms 2 (÷3) and 3 (÷1) on Sequencer 2.\n- RHYTHM 1 ÷4\n- RHYTHM 1 SEQ 1 lit\n- RHYTHM 2 ÷3\n- RHYTHM 2 SEQ 2 lit\n- RHYTHM 3 1 (unison)\n- RHYTHM 3 SEQ 2 lit\n- SEQ OCT ±1\n- SEQ 1 STEP 2 -5 · -12 st\n- SEQ 1 STEP 4 -5 · -12 st\n- SEQ 1 ASSIGN OSC 1 lit\n- SEQ 2 STEP 2 0.6 · +1.4 st\n- SEQ 2 STEP 3 -0.4 · -1 st\n- SEQ 2 STEP 4 1.1 · +2.6 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: nothing until it plays.",
+          "why": "Rhythm 1 at ÷4 on Sequencer 1 (tick and tock, an octave apart); Rhythms 2 (÷3) and 3 (÷1) on Sequencer 2.\n- RHYTHM 1 ÷4\n- RHYTHM 1 SEQ 1 lit\n- RHYTHM 2 ÷3\n- RHYTHM 2 SEQ 2 lit\n- RHYTHM 3 1 (unison)\n- RHYTHM 3 SEQ 2 lit\n- SEQ OCT ±1\n- SEQ 1 STEP 2 −5 · -12 st\n- SEQ 1 STEP 4 −5 · -12 st\n- SEQ 1 ASSIGN OSC 1 lit\n- SEQ 2 STEP 2 0.6 · +1.4 st\n- SEQ 2 STEP 3 −0.4 · -1 st\n- SEQ 2 STEP 4 1.1 · +2.6 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: nothing until it plays.",
           "set": {
             "rhythm1.div": 4,
             "rhythm1.seq1": true,
@@ -10182,7 +10182,7 @@
         {
           "title": "Rates in rhythm",
           "module": "mod",
-          "why": "Rhythm 1 at ÷4 drives Sequencer 2, assigned to VCO 2, at SEQ OCT ±5: VCO 2 drops 5, 4, 6 and 3 octaves, slowing the wobble.\n- RHYTHM 1 ÷4\n- RHYTHM 1 SEQ 2 lit\n- SEQ OCT ±5\n- SEQ 2 STEP 1 -5 · -60 st\n- SEQ 2 STEP 2 -4 · -48 st\n- SEQ 2 STEP 3 -5 · -60 st\n- SEQ 2 STEP 4 -3 · -36 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: nothing until it plays.",
+          "why": "Rhythm 1 at ÷4 drives Sequencer 2, assigned to VCO 2, at SEQ OCT ±5: VCO 2 drops 5, 4, 6 and 3 octaves, slowing the wobble.\n- RHYTHM 1 ÷4\n- RHYTHM 1 SEQ 2 lit\n- SEQ OCT ±5\n- SEQ 2 STEP 1 −5 · -60 st\n- SEQ 2 STEP 2 −4 · -48 st\n- SEQ 2 STEP 3 −5 · -60 st\n- SEQ 2 STEP 4 −3 · -36 st\n- SEQ 2 ASSIGN OSC 2 lit\n- Listen for: nothing until it plays.",
           "set": {
             "rhythm1.div": 4,
             "rhythm1.seq2": true,

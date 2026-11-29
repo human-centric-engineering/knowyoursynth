@@ -37,6 +37,9 @@ const ALLOWED = (path: string) =>
   // Dev-only: writes the Model D's sounds played by their mod lanes, their batch and defaults into the seed data (t-301).
   path === 'scripts/app/sounds/model-d/write-lane-sounds.ts' ||
   path === 'scripts/app/sounds/model-d/write-livelier-songs.ts' ||
+  // Dev-only: writes each library listed in generated.ts from its specs, and converts one into specs once (t-347).
+  path === 'scripts/app/sounds/write.ts' ||
+  path === 'scripts/app/sounds/convert-synth.ts' ||
   // Names the seed units as keys for Sunrise's capability parity test, and reads nothing (t-77).
   path === 'lib/app/capability-seed-pairs.ts';
 
