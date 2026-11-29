@@ -254,6 +254,7 @@ knob('out.volume', 68, 108, 22, 'd-silver', {
   def: 7,
   module: 'out',
   label: 'VOLUME',
+  name: 'Volume',
   scale: { nums: [0, 10], numR: 1.55, ticks: 11, size: 8 },
   help: 'The level at OUTPUT and PHONES.',
 });
@@ -310,6 +311,7 @@ fader(
     module: 'glide',
     len: 52,
     label: 'PORTAMENTO',
+    name: 'Portamento',
     fmt: (v) => fmtTime(portaS(v)),
     help: 'How long the pitch takes to glide from one note to the next, up to about 5 seconds. At 0 each note lands on its pitch at once.',
   },
@@ -403,6 +405,7 @@ knob('vco.tune', FX(417), FY(472), 10, 'obxa', {
   def: 0,
   module: 'osc',
   label: 'TUNE',
+  name: 'Tune',
   fmt: (v) => `${v > 0 ? '+' : ''}${Math.round(v)} cents`,
   help: 'Fine-tunes the whole instrument up to 65 cents either way, to match other instruments.',
 });
@@ -421,6 +424,7 @@ knob('vco.range', FX(420), FY(557), 27, 'd-silver', {
   def: '8',
   module: 'osc',
   label: 'RANGE',
+  name: 'Range',
   options: [
     { v: '32', label: "32'", a: -80 },
     { v: '16', label: "16'", a: -38 },
@@ -440,6 +444,7 @@ knob('vco.wave', FX(515), FY(557), 27, 'd-silver', {
   def: 'saw',
   module: 'osc',
   label: 'WAVEFORM',
+  name: 'Waveform',
   options: [
     { v: 'noise', label: '', a: -65 },
     { v: 'saw', label: '', a: -20 },
@@ -545,6 +550,7 @@ fader('vcf.res', FX(990), {
   def: 0,
   module: 'filter',
   label: 'RESONANCE',
+  name: 'Resonance',
   help: 'Boosts the frequencies at the cutoff into a peak. Near the top the filter rings on its own as a sine tone that follows the keyboard and every VCF control.',
 });
 decor.push({

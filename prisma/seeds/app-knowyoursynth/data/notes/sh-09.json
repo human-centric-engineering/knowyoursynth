@@ -1,0 +1,62 @@
+{
+  "synth": "sh-09",
+  "unusual": [
+    {
+      "target": "sub.mode",
+      "text": "The sub-oscillator is part of the VCO, not a second oscillator: it divides the VCO down, so it follows every pitch change, the bender and the LFO included, and never needs tuning. Besides the usual squares one and two octaves down it offers a narrow pulse two octaves down."
+    },
+    {
+      "target": "lfo.delay",
+      "text": "The delay acts on the sine only, and only where it goes to the VCO and VCF. The square, Random (S/H) and the sine that sweeps the pulse width are never delayed, and the delay restarts by the keyboard’s trigger logic, not on every key."
+    },
+    {
+      "target": "vco.pwmMode",
+      "text": "PWM from the LFO uses its own sine, separate from the MODE switch, so the pulse can shimmer while the LFO trills the pitch with its square. The same LFO also clocks the envelope in LFO mode, so everything it moves stays in step."
+    },
+    {
+      "target": "env.mode",
+      "text": "Three trigger modes where most monosynths have one or two: a new envelope on every note, only on a key pressed after all were up (legato notes keep their envelope), or repeated by the LFO while a key is held."
+    },
+    {
+      "target": "vca.mode",
+      "text": "The VCA can skip the envelope: GATE switches it straight on and off with the keys while the envelope shapes only the filter and pulse width, and HOLD leaves it open so the SH-09 sounds with no key held."
+    },
+    {
+      "target": "vcf.envMode",
+      "text": "The filter’s envelope slider can take the envelope upside down, or an envelope follower that turns the loudness of EXT AUDIO IN into a voltage, so another instrument can sweep the filter by how hard it is played."
+    },
+    {
+      "target": "vcf.cutoff",
+      "text": "The keyboard always moves the cutoff, by a fixed amount with no slider for it, so a self-oscillating filter plays in tune with the keys. There is no filter CV input as standard; a kit added one later."
+    },
+    {
+      "target": "j.cvIn",
+      "text": "CV INPUT and GATE INPUT are switched sockets: a plug in either disconnects the keyboard from the voice, while CV and GATE OUTPUT still carry the keys."
+    },
+    {
+      "target": "bender",
+      "text": "The lever has one spring and two sensitivity sliders, so the same push can bend the pitch, sweep the filter like a wah, or both, each by its own amount."
+    }
+  ],
+  "limits": {
+    "intro": "The voice is modelled: the VCO with all four waveforms and the three pulse-width sources, the sub-oscillator’s three settings, the mixer, the 24 dB low-pass with its three envelope modes, the LFO with its sine delay, square and sample-and-hold, the ADSR with its three trigger modes, the VCA’s HOLD, ENV and GATE, portamento and the bender. EXT AUDIO IN takes a cable from this panel’s own outputs, so the sound can be fed back into its mixer and envelope follower.",
+    "items": [
+      {
+        "title": "What is not modelled",
+        "text": "CV INPUT and GATE INPUT: a cable in either does nothing, and the keys always play. Low-note priority: the app’s voice plays the last key pressed, so a new key above a held one sounds at once instead of waiting. The power switch. PWM from the LFO is just as deep on high notes as low ones; the manual says it has noticeably more effect on low notes. Outside audio: EXT AUDIO IN and the envelope follower hear only this panel’s own outputs."
+      },
+      {
+        "title": "Where the app differs",
+        "text": "The bender lever is the app’s pitch wheel, scaled by the VCO and VCF sensitivity sliders. The sub-oscillator is a second oscillator locked to the VCO’s pitch rather than a divider. Random (S/H) is the LFO’s own random step on each cycle, which sounds as sampled noise does. The filter is the app’s 24 dB ladder."
+      },
+      {
+        "title": "Ranges that are the app’s own",
+        "text": "The manual gives the LFO, delay, envelope, cutoff, portamento and tune ranges, which the app follows. It gives no depth for any modulation slider, so these are the app’s: VCO MOD up to an octave either way, VCF MOD up to four octaves, the filter envelope up to seven, the bender up to an octave on pitch and three octaves on the cutoff, and the envelope-follower depth. The manual gives decay and release up to 10 seconds; 1981 brochures claim 25."
+      },
+      {
+        "title": "Its date",
+        "text": "Sources disagree: AMSynths and sequencer.de give autumn 1978, while Sound On Sound, Bonedo, Vintage Synth Explorer and the Science Museum give 1980. The manual is undated. The app lists it as 1978."
+      }
+    ]
+  }
+}
