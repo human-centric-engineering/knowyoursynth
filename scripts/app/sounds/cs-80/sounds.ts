@@ -307,7 +307,7 @@ export const SOUNDS: SoundSpec[] = [
           'trem.depth': 5,
         },
         notes: {
-          'trem.chorus': 'CHORUS and ON down, SPEED 1.00 Hz, DEPTH 50 %.',
+          'trem.chorus': 'CHORUS and ON down',
         },
         listen: 'the chords spreading wide and gently moving.',
       },

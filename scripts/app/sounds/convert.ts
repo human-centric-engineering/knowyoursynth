@@ -38,6 +38,11 @@ export function splitNote(line: string): { head: string; note: string } {
  * is tried last as another control may print it (the Nymphes's `hpf.cutoff` beside `CUT (cutoff)`).
  */
 function namesOf(def: SynthDef, id: string): string[] {
+  return nameGroups(def, id).flat();
+}
+
+/** {@link namesOf} in two groups, tried in turn: the printed names, then the id's last part. */
+function nameGroups(def: SynthDef, id: string): string[][] {
   const c = def.controls.find((x) => x.id === id);
   const clean = (xs: (string | undefined)[]) =>
     xs
@@ -45,7 +50,7 @@ function namesOf(def: SynthDef, id: string): string[] {
       .map((x) => x.toLowerCase())
       .sort((a, b) => b.length - a.length);
   const printed = clean([c?.name, c?.label?.replace(/\n/g, ' ')]);
-  return [...printed, ...clean([id.split('.').pop()?.replace(/[_-]/g, ' ')])];
+  return [printed, clean([id.split('.').pop()?.replace(/[_-]/g, ' ')])];
 }
 
 /** Whether `text` holds `name` as whole words: `in` is not in `Lines`. */
@@ -123,16 +128,13 @@ function shownOf(def: SynthDef, id: string, v: unknown, values?: ControlValues):
   return readout(def, id, v, values).split(' · ').slice(1).join(' · ');
 }
 
-/** Every name, label and option the panel prints: what a line of readouts in shorthand is made of. */
-const PANEL_WORDS = new WeakMap<SynthDef, string[]>();
-function panelWords(def: SynthDef): string[] {
-  let w = PANEL_WORDS.get(def);
-  if (!w) {
-    w = def.controls.flatMap((c) => knownOf(def, c.id, undefined));
-    PANEL_WORDS.set(def, w);
-  }
-  return w;
-}
+const escapeRe = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** The numbers a piece of text holds that none of `known` prints: a value the writer will not print again. */
+const strayNumbers = (text: string, known: string[]): string[] => {
+  const k = new Set(known.flatMap((t) => t.match(/\d+(?:\.\d+)?/g) ?? []));
+  return (text.match(/\d+(?:\.\d+)?/g) ?? []).filter((n) => !k.has(n));
+};
 
 /** A jack's names, as a line about a cable may print them. */
 const jackNames = (def: SynthDef, id: string): string[] => {
@@ -207,9 +209,10 @@ export function toStepSpec(
   const named = new Set<string>();
   let at = 0;
   for (const id of ids) {
-    // In turn: a line from here on that no control has taken yet, then any from here on (one line can set two), then
-    // the same before here (the hand text's order is not always the step's); within each, the longest name first,
-    // so `Lines Volume` is not taken for the `Volume` of the line before it.
+    // The printed names first, everywhere, then the id's last part. For each, in turn: a line from here on that no
+    // control has taken yet, then any from here on (one line can set two), then the same before here (the hand
+    // text's order is not always the step's); within each, the longest name first, so `Lines Volume` is not taken
+    // for the `Volume` of the line before it.
     const names = (l: string, n: string) => hasWords(splitNote(l).head.toLowerCase(), n);
     const taken = new Set(ids.filter((x) => named.has(x)).map((x) => lineOf[x]));
     const tiers: ((k: number) => boolean)[] = [
@@ -218,18 +221,25 @@ export function toStepSpec(
       (k) => !taken.has(k),
       () => true,
     ];
-    search: for (const ok of tiers)
-      for (const n of namesOf(def, id)) {
-        const found = readouts.findIndex((l, k) => ok(k) && names(l, n));
-        if (found >= 0) {
-          at = found;
-          named.add(id);
-          break search;
+    search: for (const group of nameGroups(def, id))
+      for (const ok of tiers)
+        for (const n of group) {
+          const found = readouts.findIndex((l, k) => ok(k) && names(l, n));
+          if (found >= 0) {
+            at = found;
+            named.add(id);
+            break search;
+          }
         }
-      }
     if (readouts.length) lineOf[id] = at;
   }
   const notes: Record<string, string> = {};
+  /** A line's note goes on the last of its controls with no note yet; when all have one, into the intro. */
+  const place = (on: string[], note: string, move: (text: string) => void) => {
+    const free = on.filter((id) => !notes[id]);
+    if (free.length) notes[free[free.length - 1]] = note;
+    else move(note);
+  };
   readouts.forEach((l, k) => {
     const { head, note } = splitNote(l);
     const move = (text: string) => movedAt.push([readAt[k], text]);
@@ -237,26 +247,29 @@ export function toStepSpec(
     if (!mine.length) {
       // a line in the hand's own shorthand (`A 500 ms, D 2.5 s, R 1.3 s: a slow swell`) names no control, but prints
       // what the step's readouts print: it is their line, its note goes on the last of them
-      const byValue = ids.filter((id) => {
-        const shown = shownOf(def, id, st.set?.[id], values);
-        return !!shown && hasWords(head.toLowerCase(), shown.toLowerCase());
-      });
-      if (!byValue.length) {
+      const shown = (id: string) => shownOf(def, id, st.set?.[id], values);
+      const byValue = ids.filter(
+        (id) => !!shown(id) && hasWords(head.toLowerCase(), shown(id).toLowerCase())
+      );
+      // a value in prose (`Hold the key 2 s`) is not shorthand: two of the step's readouts, or one after a short
+      // label as the hand abbreviates them (`A 500 ms`, `RES L 40 %`)
+      const labelled = byValue.some((id) =>
+        new RegExp(`(?:^|[\\s,(])[A-Z][A-Z0-9/]{0,4} ${escapeRe(shown(id))}`).test(head)
+      );
+      if (byValue.length < 2 && !labelled) {
         move(l);
         return;
       }
-      if (leftover(head, panelWords(def)).length) move(head);
-      if (note) {
-        const free = byValue.filter((id) => !notes[id]);
-        notes[(free.length ? free : byValue)[(free.length ? free : byValue).length - 1]] = note;
-      }
+      const known = byValue.flatMap((id) => knownOf(def, id, st.set?.[id], values));
+      if (leftover(head, known).length || strayNumbers(head, known).length) move(head);
+      if (note) place(byValue, note, move);
       return;
     }
     const known = ids
       .filter((id) => lineOf[id] === k)
       .flatMap((id) => knownOf(def, id, st.set?.[id], values));
     if (leftover(head, known).length) move(head);
-    if (note) notes[mine[mine.length - 1]] = note;
+    if (note) place(mine, note, move);
   });
   const moved = movedAt.sort((a, b) => a[0] - b[0]).map(([, text]) => text);
   const spec: StepSpec = {

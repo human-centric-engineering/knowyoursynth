@@ -218,6 +218,7 @@
           }
         }
       ],
+      "context": {},
       "tweaks": [
         {
           "id": "sub.mode",
@@ -229,8 +230,7 @@
           "try": "Set the waveform to Square",
           "hear": "A hollower, woodier bass."
         }
-      ],
-      "context": {}
+      ]
     },
     {
       "id": "sh09-shuffle-bass",
@@ -286,14 +286,14 @@
           }
         }
       ],
+      "context": {},
       "tweaks": [
         {
           "id": "env.mode",
           "try": "Set the envelope to GATE + TRIG",
           "hear": "Every note plucked, however it is played."
         }
-      ],
-      "context": {}
+      ]
     },
     {
       "id": "sh09-squelch",
@@ -356,14 +356,14 @@
           }
         }
       ],
+      "context": {},
       "tweaks": [
         {
           "id": "vcf.res",
           "try": "Push RESONANCE to 9",
           "hear": "The squelch ringing almost into a whistle."
         }
-      ],
-      "context": {}
+      ]
     },
     {
       "id": "sh09-organ",
@@ -420,14 +420,14 @@
           }
         }
       ],
+      "context": {},
       "tweaks": [
         {
           "id": "vco.mod",
           "try": "Raise VCO MOD to 1.5 with the rate at 6",
           "hear": "A gentle organ vibrato."
         }
-      ],
-      "context": {}
+      ]
     },
     {
       "id": "sh09-pwm-strings",
@@ -474,6 +474,7 @@
           }
         }
       ],
+      "context": {},
       "tweaks": [
         {
           "id": "lfo.rate",
@@ -485,8 +486,7 @@
           "try": "Set RANGE to 16′",
           "hear": "Cello-like strings."
         }
-      ],
-      "context": {}
+      ]
     },
     {
       "id": "sh09-trill",
@@ -531,14 +531,14 @@
           }
         }
       ],
+      "context": {},
       "tweaks": [
         {
           "id": "vco.mod",
           "try": "Raise VCO MOD to 5",
           "hear": "A wider jump, about a sixth."
         }
-      ],
-      "context": {}
+      ]
     },
     {
       "id": "sh09-random-pitches",
@@ -579,14 +579,14 @@
           }
         }
       ],
+      "context": {},
       "tweaks": [
         {
           "id": "glide.time",
           "try": "Raise PORTAMENTO to 2",
           "hear": "Nothing on the steps, which come from the modulator; the slide is only between keys."
         }
-      ],
-      "context": {}
+      ]
     },
     {
       "id": "sh09-sh-filter",
@@ -623,6 +623,7 @@
           }
         }
       ],
+      "context": {},
       "tweaks": [
         {
           "id": "lfo.mode",
@@ -634,8 +635,7 @@
           "try": "Set the envelope to LFO and lower sustain to 0",
           "hear": "A new pluck on every step."
         }
-      ],
-      "context": {}
+      ]
     },
     {
       "id": "sh09-lfo-pulses",
@@ -681,14 +681,14 @@
           }
         }
       ],
+      "context": {},
       "tweaks": [
         {
           "id": "lfo.rate",
           "try": "Change RATE",
           "hear": "The pulses speeding up or slowing down."
         }
-      ],
-      "context": {}
+      ]
     },
     {
       "id": "sh09-filter-whistle",
@@ -796,14 +796,14 @@
           }
         }
       ],
+      "context": {},
       "tweaks": [
         {
           "id": "vca.mode",
           "try": "Set the VCA to HOLD",
           "hear": "The wind blowing on without any key held."
         }
-      ],
-      "context": {}
+      ]
     }
   ]
 }

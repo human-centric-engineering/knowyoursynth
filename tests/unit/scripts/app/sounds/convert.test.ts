@@ -177,6 +177,60 @@ describe('toStepSpec', () => {
     });
   });
 
+  const at = (def: SynthDef, st: PresetStep) =>
+    presetState(def, { steps: [st], phrase: { bpm: 90, loop: true, steps: [] } }, 0).values;
+
+  it('keeps a second note for a control in the intro, never over the first', () => {
+    const cs80 = defOf('cs-80');
+    const st: PresetStep = {
+      title: 'Swell',
+      module: 'filter',
+      why: 'Swell.\n- A 500 ms, D 2.5 s: a slow swell\n- VCF D I 8 · 2.5 s: longer',
+      set: { 'ch1.fa': 9, 'ch1.fd': 8 },
+    };
+    const { spec, moved } = toStepSpec(cs80, st, at(cs80, st));
+    expect(spec.notes).toEqual({ 'ch1.fd': 'a slow swell' });
+    expect(moved).toEqual(['longer']);
+  });
+
+  it('keeps what a shorthand line says about controls the step does not set', () => {
+    const cs80 = defOf('cs-80');
+    const st: PresetStep = {
+      title: 'Swell',
+      module: 'filter',
+      why: 'Swell.\n- A 500 ms, D 2.5 s, LPF 4: a slow swell',
+      set: { 'ch1.fa': 9, 'ch1.fd': 8 },
+    };
+    const { spec, moved } = toStepSpec(cs80, st, at(cs80, st));
+    expect(spec.notes).toEqual({ 'ch1.fd': 'a slow swell' });
+    expect(moved).toEqual(['A 500 ms, D 2.5 s, LPF 4']);
+  });
+
+  it('does not take prose that happens to hold a readout’s value for shorthand', () => {
+    const cs80 = defOf('cs-80');
+    const st: PresetStep = {
+      title: 'Hold',
+      module: 'amp',
+      why: 'Hold.\n- Hold the key 2 s, then 0 % feedback: a ringing tail',
+      set: { 'ch1.s': 0 },
+    };
+    const { spec, moved } = toStepSpec(cs80, st, at(cs80, st));
+    expect(spec.notes).toBeUndefined();
+    expect(moved).toEqual(['Hold the key 2 s, then 0 % feedback: a ringing tail']);
+  });
+
+  it('tries a control’s printed name everywhere before its id', () => {
+    // the Nymphes's `hpf.cutoff` prints HPF; its id ends in `cutoff`, which the low-pass prints
+    const nym = defOf('nymphes');
+    const st: PresetStep = {
+      title: 'Both',
+      module: 'filter',
+      why: 'Both.\n- CUT (cutoff) 5 and HPF 3: both\n- CUT (cutoff) 5: dark',
+      set: { 'vcf.cutoff': 5, 'hpf.cutoff': 3 },
+    };
+    expect(toStepSpec(nym, st, at(nym, st)).spec.notes).toEqual({ 'hpf.cutoff': 'both' });
+  });
+
   it('finds a control’s line before the one the control before it took', () => {
     const st: PresetStep = {
       title: 'Order',
@@ -240,8 +294,9 @@ describe('toSoundSpec', () => {
       'shc-spiral-ways',
       'shc-star-gate',
     ]);
-    const sounds = library('subharmonicon').filter((s) => !manual.has(s.id));
-    expect(sounds).toHaveLength(118);
+    const all = library('subharmonicon');
+    const sounds = all.filter((s) => !manual.has(s.id));
+    expect(all.length - sounds.length).toBe(manual.size);
     const converted = sounds.map((s) => toSoundSpec(shc, s));
     expect(converted.flatMap((c) => c.moved)).toEqual([]);
     expect(

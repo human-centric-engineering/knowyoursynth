@@ -255,7 +255,7 @@
         {
           "title": "An ensemble",
           "module": "fx",
-          "why": "Detune and chorus make two voices sound like many players.\n- DETUNE CH II 0.8 · +0.2 st\n- TREMOLO ON/OFF On\n- CHORUS On: CHORUS and ON down, SPEED 1.00 Hz, DEPTH 50 %.\n- TREMOLO SPEED 3 · 7.58 Hz (tremolo) · 1.00 Hz (chorus)\n- TREMOLO DEPTH 5 · 50 %\n- Listen for: the chords spreading wide and gently moving.",
+          "why": "Detune and chorus make two voices sound like many players.\n- DETUNE CH II 0.8 · +0.2 st\n- TREMOLO ON/OFF On\n- CHORUS On: CHORUS and ON down\n- TREMOLO SPEED 3 · 7.58 Hz (tremolo) · 1.00 Hz (chorus)\n- TREMOLO DEPTH 5 · 50 %\n- Listen for: the chords spreading wide and gently moving.",
           "set": {
             "tune.detune": 0.8,
             "trem.on": "on",

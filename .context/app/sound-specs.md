@@ -46,7 +46,7 @@ Three rules of the readout:
   is printed once (`Volume 8`). One that shows another unit prints it every time.
 - A note is for a control the step sets. One for any other control is refused.
 - The position is printed as the panel prints it: to two places, a negative one with a true minus
-  (`−35`). A switch (slide, rocker, toggle) is `on` or `off`; a button, which lights, is `lit` or
+  (`−35`). What follows it is the control's `fmt` as the panel shows it, its signs included. A switch (slide, rocker, toggle) is `on` or `off`; a button, which lights, is `lit` or
   `off`.
 
 New sounds can be written straight into a synth's `sounds.ts`, or in a kit of helpers beside it, as
