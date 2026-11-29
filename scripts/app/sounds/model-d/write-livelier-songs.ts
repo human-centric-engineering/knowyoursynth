@@ -1,7 +1,8 @@
 /**
  * Writes the Model D's livelier songs (`f-livelier-patterns` t-304) from their specs (`livelier-songs.ts`): each
  * song into a batch of its own, as its sound's default, and, for a sound whose riff was its own, the riff the sound
- * stores (the song's first loop, so the two always agree). A song built on a transcription keeps that transcription's
+ * stores (the song's first loop, so the two always agree), into the Model D's specs (`model-d/sounds.ts`, t-350),
+ * from which it writes the library again. A song built on a transcription keeps that transcription's
  * part A note for note, so its sound's riff does not move. Run again after changing a spec: the batch and the
  * defaults it wrote are replaced, and nothing else is touched.
  *
@@ -17,6 +18,9 @@ import { z } from 'zod';
 import modelD from '@/lib/app/synths/defs/model-d';
 import { validatePreset } from '@/lib/app/synths/validate';
 import { phraseOf } from '@/lib/app/patterns/library';
+import { SOUNDS as SPECS } from '@/scripts/app/sounds/model-d/sounds';
+import { writeModelDSpecs } from '@/scripts/app/sounds/model-d/spec-file';
+import { writeLibrary } from '@/scripts/app/sounds/write';
 import { PatternSchema, type Pattern } from '@/lib/app/sequencer/pattern';
 import { buildSong, checkHands, laneInWords, tweakNamesLane } from '@/scripts/app/sounds/lane-kit';
 import {
@@ -101,9 +105,17 @@ if (problems.length) throw new Error(problems.join('\n'));
 const slugs = built.map((b) => b.spec.sound);
 if (new Set(slugs).size !== slugs.length) throw new Error('a sound is reworked twice');
 
-// A composed song's sound stores its first loop as its riff. A song's sound follows its transcription already.
-for (const b of built) if (!b.from) b.raw.phrase = phraseOf(b.pattern);
-writeFileSync(SOUNDS, `${JSON.stringify({ ...library.raw, sounds: rawSounds }, null, 2)}\n`);
+// A composed song's sound stores its first loop as its riff, in its spec. A song's sound follows its transcription.
+for (const b of built) {
+  if (b.from) continue;
+  const spec = SPECS.find((x) => x.id === b.spec.sound);
+  if (!spec) throw new Error(`${b.spec.sound}: not in the Model D's specs`);
+  const phrase = phraseOf(b.pattern);
+  spec.bpm = phrase.bpm;
+  spec.riff = phrase.steps;
+  if (phrase.loop) delete spec.loop;
+  else spec.loop = false;
+}
 
 /** No lead exists for a song written for its sound (`pattern-library.md`, Free leads, and a best guess). */
 const RULING =
@@ -169,11 +181,21 @@ writeFileSync(
   )}\n`
 );
 
-execFileSync('npx', ['prettier', '--write', SOUNDS, BATCH, DEFAULTS], {
+execFileSync('npx', ['prettier', '--write', BATCH, DEFAULTS], {
   cwd: ROOT,
   stdio: 'ignore',
 });
+writeModelDSpecs(SPECS);
 const composed = built.filter((b) => !b.from).length;
-console.log(
-  `${built.length} songs written: ${composed} composed (their riffs moved), ${built.length - composed} on transcriptions`
+writeLibrary('model-d').then(
+  () => {
+    console.log(
+      `${built.length} songs written: ${composed} composed (their riffs moved), ${built.length - composed} on transcriptions`
+    );
+    process.exit(0);
+  },
+  (e: unknown) => {
+    console.error(e);
+    process.exit(1);
+  }
 );

@@ -12,8 +12,7 @@ import { readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { getSynthDef } from '@/lib/app/synths/defs';
-import { GENERATED } from '@/scripts/app/sounds/generated';
-import { writeSounds } from '@/scripts/app/sounds/lesson-writer';
+import { GENERATED, librarySounds } from '@/scripts/app/sounds/generated';
 import { z } from 'zod';
 
 /** What a library keeps from its file: the sounds are written again. */
@@ -43,7 +42,7 @@ export async function writeLibrary(id: string): Promise<number> {
   // a new synth's first library has no file yet: it is made on the definition's version (read, not checked first,
   // so nothing can come between a check and the read)
   const data = readHead(file) ?? { synth: id, version: def.version };
-  const sounds = writeSounds(def, (await load()).SOUNDS);
+  const sounds = librarySounds(def, await load());
   writeFileSync(
     file,
     `${JSON.stringify({ synth: data.synth, version: data.version, sounds }, null, 2)}\n`

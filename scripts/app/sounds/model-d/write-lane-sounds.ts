@@ -1,10 +1,10 @@
 /**
- * Writes the Model D's sounds played by their mod lanes from their specs: the thirty of `f-lane-sounds` t-301
+ * Writes the patterns of the Model D's sounds played by their mod lanes: the thirty of `f-lane-sounds` t-301
  * (`lane-sounds.ts`) and the ten played on the mod wheel of `f-performance-wheels` t-312 (`wheel-sounds.ts`), each
- * set as its own batch. Each sound goes into the library file, its chained, laned pattern into its set's batch, and
- * that pattern as the sound's default. The riff each sound stores is its pattern's first loop, so the two always agree.
- * Run again after changing a spec: the sounds its last run wrote (named by the batch it wrote, so a renamed or dropped
- * spec's included) are replaced, and nothing else is touched.
+ * set as its own batch. Each sound's chained, laned pattern goes into its set's batch and is the sound's default; the
+ * sounds themselves are built by `lane-library.ts` and written into the library with the rest of the Model D's by
+ * `write.ts`, which this runs last (t-350). Run again after changing a spec: the patterns its last run wrote (named
+ * by the batch it wrote, so a renamed or dropped spec's included) are replaced, and nothing else is touched.
  *
  *   npx tsx scripts/app/sounds/model-d/write-lane-sounds.ts
  *
@@ -15,23 +15,15 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { z } from 'zod';
 import { join, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
-import modelD from '@/lib/app/synths/defs/model-d';
-import type { Preset } from '@/lib/app/synths/contract';
-import { validatePreset } from '@/lib/app/synths/validate';
-import {
-  buildPattern,
-  checkHands,
-  laneInWords,
-  riffOf,
-  writeLaneSounds,
-} from '@/scripts/app/sounds/lane-kit';
+import { laneInWords } from '@/scripts/app/sounds/lane-kit';
 import type { LaneSoundSpec } from '@/scripts/app/sounds/lane-kit';
-import { LANE_SOUNDS, READOUTS } from '@/scripts/app/sounds/model-d/lane-sounds';
+import { buildLaneSet } from '@/scripts/app/sounds/model-d/lane-library';
+import { LANE_SOUNDS } from '@/scripts/app/sounds/model-d/lane-sounds';
 import { WHEEL_SOUNDS } from '@/scripts/app/sounds/model-d/wheel-sounds';
+import { writeLibrary } from '@/scripts/app/sounds/write';
 
 const ROOT = resolve(import.meta.dirname, '..', '..', '..', '..');
 const DATA = join(ROOT, 'prisma', 'seeds', 'app-knowyoursynth', 'data');
-const SOUNDS = join(DATA, 'sounds', 'model-d.json');
 const DEFAULTS = join(DATA, 'pattern-defaults.json');
 
 /** A set of lane sounds and the batch it is written as. */
@@ -61,7 +53,6 @@ const SETS: LaneSet[] = [
 // script does not know, and every key's place, are kept.
 const Json = z.record(z.string(), z.unknown());
 const Items = z.array(z.unknown());
-const LibraryFile = z.object({ sounds: z.array(z.object({ id: z.string() })) });
 const BatchFile = z.object({ patterns: z.array(z.object({ sounds: z.array(z.string()) })) });
 const DefaultsFile = z.object({ defaults: z.array(z.object({ sound: z.string() })) });
 function readFile<T>(
@@ -88,28 +79,9 @@ function soundsBefore(batch: string): string[] {
 const RULING =
   'no free lead has this part, so the notes are written to the style and taken from no record (owner ruling, 2026-11-02)';
 
-/** Builds a set and checks every sound in it, or throws with every problem; writes nothing. */
+/** Builds a set and checks every sound in it (`lane-library.ts`); writes nothing. */
 function build(set: LaneSet) {
-  const built = set.specs.map((s) => ({ spec: s, pattern: buildPattern(modelD, s.pattern) }));
-  const sounds = writeLaneSounds(
-    modelD,
-    READOUTS,
-    built.map(({ spec, pattern }) => ({ spec, riff: riffOf(pattern), bpm: pattern.bpm }))
-  );
-  const problems: string[] = [];
-  sounds.forEach((s, k) => {
-    try {
-      checkHands(modelD, s, built[k].pattern);
-    } catch (err) {
-      problems.push(err instanceof Error ? err.message : String(err));
-    }
-  });
-  for (const s of sounds) {
-    const result = validatePreset(modelD, s);
-    if (!result.ok)
-      problems.push(`${s.id}: ${result.problems.map((p) => `${p.path} ${p.message}`).join('; ')}`);
-  }
-  return { set, built, sounds, problems };
+  return { set, ...buildLaneSet(set.specs) };
 }
 
 /** A built set's batch: its laned patterns, each with the research record a written-for-the-sound song carries. */
@@ -159,19 +131,9 @@ const mineBefore = new Set(
     .filter((k) => k.startsWith(SLUG))
     .map((k) => k.slice(SLUG.length))
 );
-const library = readFile(LibraryFile, SOUNDS);
-const clash = library.data.sounds.filter((s) => ids.has(s.id) && !mineBefore.has(s.id));
-if (clash.length) problems.push(`already in the library: ${clash.map((s) => s.id).join(', ')}`);
 if (problems.length) throw new Error(problems.join('\n'));
 
 const replaced = new Set([...ids, ...mineBefore]);
-const kept = Items.parse(library.raw.sounds).filter(
-  (_, i) => !replaced.has(library.data.sounds[i].id)
-);
-writeFileSync(
-  SOUNDS,
-  `${JSON.stringify({ ...library.raw, sounds: [...kept, ...(sounds satisfies Preset[])] }, null, 2)}\n`
-);
 for (const b of builds) writeFileSync(b.set.batch, `${JSON.stringify(batchOf(b), null, 2)}\n`);
 const defaults = readFile(DefaultsFile, DEFAULTS);
 const mine = new Set([...replaced].map((id) => `${SLUG}${id}`));
@@ -195,10 +157,20 @@ writeFileSync(
   )}\n`
 );
 
-execFileSync('npx', ['prettier', '--write', SOUNDS, DEFAULTS, ...SETS.map((s) => s.batch)], {
+execFileSync('npx', ['prettier', '--write', DEFAULTS, ...SETS.map((s) => s.batch)], {
   cwd: ROOT,
   stdio: 'ignore',
 });
-console.log(
-  `${builds.map((b) => `${b.sounds.length} (${b.set.task})`).join(' and ')} lane sounds written; the library has ${kept.length + sounds.length}`
+// the sounds, into the library with the rest of the Model D's
+writeLibrary('model-d').then(
+  (n) => {
+    console.log(
+      `${builds.map((b) => `${b.sounds.length} (${b.set.task})`).join(' and ')} lane sounds' patterns written; the library has ${n}`
+    );
+    process.exit(0);
+  },
+  (e: unknown) => {
+    console.error(e);
+    process.exit(1);
+  }
 );
