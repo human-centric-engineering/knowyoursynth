@@ -138,6 +138,10 @@
     {
       "sound": "dfam/dfam-acid",
       "reason": "It names a style, not one work. The patch plays itself: the DFAM’s sequencer plays the line’s eight steps, their pitches on its PITCH row, on the app’s clock, under one held key. There is no part to write."
+    },
+    {
+      "sound": "sh-09/sh09-squelch",
+      "reason": "It names a style, not one work, and the batch’s acid patterns are written for other sounds. The bassline is the lesson’s own."
     }
   ],
   "patterns": [

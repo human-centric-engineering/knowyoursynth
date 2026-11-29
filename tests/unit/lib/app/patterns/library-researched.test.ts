@@ -366,7 +366,7 @@ describe('the research batches', () => {
         'Robin S',
         'Second Phase',
       ],
-      174,
+      175,
     ],
     [
       't-166',
