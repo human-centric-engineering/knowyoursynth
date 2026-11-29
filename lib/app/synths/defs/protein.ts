@@ -531,7 +531,7 @@ button('arp.mode', 1423, 385, {
   def: 'off',
   lamp: 'amber',
   module: 'mode',
-  label: 'Play',
+  label: 'Arp/Seq',
   name: 'Play / Arp-Seq',
   help: 'Shift + Play (Arp/Seq) switches the arpeggiator or the sequencer on, which play while keys are held and stop when they are let go; each click here steps Off, Arp, Seq. The Arp page sets its tempo, step, order, octaves and gate. The sequencer’s recorded steps are not modelled, so Seq plays the keys as they are. Play alone sounds a note on the hardware with no keyboard plugged in; here the app’s keyboard does that.',
 });

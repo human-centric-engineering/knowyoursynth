@@ -367,3 +367,91 @@ describe('Protein panel', () => {
     expect(protein.performance).toEqual({ wheel: { cc: 1 }, bend: { range: 2 } });
   });
 });
+
+describe('Protein readouts', () => {
+  const fmt = (id: string, v: number | string, set: ControlValues = {}): string => {
+    const c = protein.controls.find((x) => x.id === id);
+    if (!c || !('fmt' in c) || !c.fmt) throw new Error(`${id} has no readout`);
+    return (c.fmt as (v: number | string, values?: ControlValues) => string)(v, {
+      ...protein.init,
+      ...set,
+    });
+  };
+
+  it('names the wave position, or the basic wave past the table', () => {
+    expect([30, 61, 62, 63].map((v) => fmt('osc1.wave', v))).toEqual([
+      '30',
+      'triangle',
+      'square',
+      'saw',
+    ]);
+  });
+
+  it('signs the bipolar knobs with a true minus, and tunes in semitones and cents', () => {
+    expect(fmt('osc1.env_amnt', -2.5)).toBe('−2.5');
+    expect(fmt('osc1.env_amnt', 0)).toBe('0');
+    expect(fmt('osc1.semitone', -12)).toBe('−12 st');
+    expect(fmt('osc1.semitone', 0)).toBe('0');
+    expect(fmt('osc1.detune', 0.4)).toBe('+8 ct');
+    expect(fmt('vcf.track', -5)).toBe('−100 %');
+    expect(fmt('mm.s1.amount', -35)).toBe('−0.35');
+  });
+
+  it('reads the cutoff and resonance as drive and its character on Drive, and bypass on Bypass', () => {
+    expect(fmt('vcf.cutoff', 10)).toBe('20 kHz');
+    expect(fmt('vcf.cutoff', 7, { 'vcf.type': 'drive' })).toBe('drive 7.0');
+    expect(fmt('vcf.cutoff', 7, { 'vcf.type': 'bypass' })).toBe('bypass');
+    expect(fmt('vcf.resonance', 3)).toBe('0.30');
+    expect(fmt('vcf.resonance', 10, { 'vcf.type': 'drive' })).toBe('Crunch');
+  });
+
+  it('reads glide, pan, the LFO rates and the envelope times', () => {
+    expect(fmt('pitch.glide', 0)).toBe('off');
+    expect(fmt('amp.pan', 0)).toBe('centre');
+    expect(fmt('amp.pan', -2)).toBe('L 2.0');
+    expect(fmt('amp.pan', 3)).toBe('R 3.0');
+    expect(fmt('lfo1.speed', 5, { 'lfo1.clocked': 'clocked' })).toBe('clocked');
+    expect(fmt('lfo1.ratio', 4.2)).toBe('1/4');
+    expect(fmt('aenv.attack', 0)).toBe('1 ms');
+    expect(fmt('aenv.sustain', 10)).toBe('10.0');
+  });
+
+  it('names what Amount and Value set in each effect', () => {
+    expect(fmt('fx1.amount', 4)).toBe('4.0');
+    expect(fmt('fx1.amount', 4, { 'fx1.type': 'tremolo' })).toBe('depth 4.0');
+    expect(fmt('fx1.value', 5)).toBe('5.0');
+    expect(fmt('fx1.value', 10, { 'fx1.type': 'chorus' })).toBe('speed 5.00 Hz');
+    expect(fmt('fx1.value', 10, { 'fx1.type': 'delay' })).toBe('time 1.5 s');
+    expect(fmt('fx2.value', 0, { 'fx2.type': 'reverb' })).toBe('time 200 ms');
+    expect(fmt('fx1.value', 2, { 'fx1.type': 'eq' })).toBe('tilt darker 3.0');
+    expect(fmt('fx1.value', 8, { 'fx1.type': 'eq' })).toBe('tilt brighter 3.0');
+    expect(fmt('fx1.value', 5, { 'fx1.type': 'eq' })).toBe('tilt flat');
+    expect(fmt('fx1.value', 6, { 'fx1.type': 'compr' })).toBe('threshold 6.0');
+  });
+
+  it('gives every control with a readout one across its whole range', () => {
+    for (const c of protein.controls) {
+      if (!('fmt' in c) || !c.fmt) continue;
+      const values =
+        c.kind === 'enum' ? c.options.map((o) => o.v) : c.kind === 'cont' ? [c.min, c.max] : [];
+      for (const v of values) {
+        const out = fmt(c.id, v);
+        expect(typeof out, c.id).toBe('string');
+        expect(out.length, c.id).toBeGreaterThan(0);
+      }
+    }
+  });
+});
+
+describe('Protein effects at their other settings', () => {
+  it('sets each remaining type’s settings from Amount and Value', () => {
+    const slot = (type: string, amount = 5, value = 5) =>
+      run({ 'fx1.type': type, 'fx1.amount': amount, 'fx1.value': value }).fx?.slots?.[0];
+    expect(slot('flanger', 5, 0)).toMatchObject({ p: { MIX: 50, SPD: 0.1 } });
+    expect(slot('phaser', 2)).toMatchObject({ p: { MIX: 20 } });
+    expect(slot('drive', 7, 4)).toMatchObject({ p: { PRE: 7, LVL: 4 } });
+    expect(slot('compr', 5, 6)).toMatchObject({ p: { MOD: 'LINK', THL: 6, THR: 6 } });
+    expect(slot('eq', 10, 10)).toMatchObject({ p: { LSG: -12, HSG: 12, EQ: 'ON' } });
+    expect(slot('reverb', 3, 10)).toMatchObject({ p: { MIX: 30, DCY: 4.9 } });
+  });
+});
