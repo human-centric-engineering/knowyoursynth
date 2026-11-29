@@ -221,6 +221,31 @@ describe('toStepSpec', () => {
     expect(moved).toEqual(['Hold the key 2 s, then 0 % feedback: a ringing tail']);
   });
 
+  it('sends a shorthand line’s note to the intro when each control has a line of its own', () => {
+    const cs80 = defOf('cs-80');
+    const st: PresetStep = {
+      title: 'Swell',
+      module: 'filter',
+      why: 'Swell.\n- A 500 ms, D 2.5 s: a slow swell\n- VCF A I 9 · 500 ms: fades in\n- VCF D I 8 · 2.5 s: then settles',
+      set: { 'ch1.fa': 9, 'ch1.fd': 8 },
+    };
+    const { spec, moved } = toStepSpec(cs80, st, at(cs80, st));
+    expect(spec.notes).toEqual({ 'ch1.fa': 'fades in', 'ch1.fd': 'then settles' });
+    expect(moved).toEqual(['a slow swell']);
+  });
+
+  it('does not find a whole number inside a decimal', () => {
+    // VCF D I at 8 prints 2.5 s; a line giving only 2.5 is not VCF A's 2 of anything
+    const cs80 = defOf('cs-80');
+    const st: PresetStep = {
+      title: 'Fall',
+      module: 'filter',
+      why: 'Fall.\n- D 2.5 s: a slow fall',
+      set: { 'ch1.fd': 8 },
+    };
+    expect(toStepSpec(cs80, st, at(cs80, st)).spec.notes).toEqual({ 'ch1.fd': 'a slow fall' });
+  });
+
   it('takes prose that opens with A for prose, not a shorthand label', () => {
     const cs80 = defOf('cs-80');
     const st: PresetStep = {

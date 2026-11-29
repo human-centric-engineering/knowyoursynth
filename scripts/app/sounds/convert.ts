@@ -46,7 +46,8 @@ function nameGroups(def: SynthDef, id: string): string[][] {
   const c = def.controls.find((x) => x.id === id);
   const clean = (xs: (string | undefined)[]) =>
     xs
-      .filter((x): x is string => !!x && x.trim().length > 1)
+      .map((x) => x?.trim())
+      .filter((x): x is string => !!x && x.length > 1)
       .map((x) => x.toLowerCase())
       .sort((a, b) => b.length - a.length);
   const printed = clean([c?.name, c?.label?.replace(/\n/g, ' ')]);
@@ -126,6 +127,19 @@ function shownOf(def: SynthDef, id: string, v: unknown, values?: ControlValues):
   if (!values || !(typeof v === 'number' || typeof v === 'string' || typeof v === 'boolean'))
     return '';
   return readout(def, id, v, values).split(' · ').slice(1).join(' · ');
+}
+
+/** Whether `text` holds the readout value `value` whole: `2` is not in `2.5 s`, nor `5 %` in `25 %`. */
+function hasValue(text: string, value: string): boolean {
+  let from = 0;
+  for (;;) {
+    const k = text.indexOf(value, from);
+    if (k < 0) return false;
+    const before = text.slice(Math.max(0, k - 1), k);
+    const after = text.slice(k + value.length, k + value.length + 2);
+    if (!/[\p{L}\p{N}.]/u.test(before) && !/^[\p{L}\p{N}]|^\.\d/u.test(after)) return true;
+    from = k + 1;
+  }
 }
 
 const escapeRe = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -262,7 +276,7 @@ export function toStepSpec(
       const parts = (id: string) =>
         shownOf(def, id, st.set?.[id], values).split(' · ').filter(Boolean);
       const hit = (id: string) =>
-        parts(id).find((p) => hasWords(head.toLowerCase(), p.toLowerCase()));
+        parts(id).find((p) => hasValue(head.toLowerCase(), p.toLowerCase()));
       const byValue = ids.filter((id) => !!hit(id));
       const known = byValue.flatMap((id) => knownOf(def, id, st.set?.[id], values));
       const extra = leftover(head, known).length > 0;
@@ -281,8 +295,12 @@ export function toStepSpec(
       }
       if (extra || strayNumbers(head, known).length) move(head);
       // on a control no line names, so a later line's own note stays with it
+      // (when every one is named on a line of its own, that line's note is the control's: this one goes to the intro)
       const unnamed = byValue.filter((id) => !named.has(id));
-      if (note) place(unnamed.length ? unnamed : byValue, note, move);
+      if (note) {
+        if (unnamed.length) place(unnamed, note, move);
+        else move(note);
+      }
       return;
     }
     const known = ids

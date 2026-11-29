@@ -83,6 +83,8 @@ describe('readout', () => {
     expect(readout(defOf('sub-37'), 'vcf.egAmt', 3.5, {})).toBe('FILTER EG AMT +3.5');
     expect(readout(defOf('sub-37'), 'vcf.egAmt', -3.5, {})).toBe('FILTER EG AMT \u22123.5');
     expect(readout(defOf('sub-37'), 'vcf.egAmt', 0, {})).toBe('FILTER EG AMT 0');
+    // a position that prints as 0 has no plus
+    expect(readout(defOf('sub-37'), 'vcf.egAmt', 0.004, {})).toBe('FILTER EG AMT 0');
   });
   it('says a switch is on, and a button lit', () => {
     expect(readout(defOf('behringer-odyssey'), 'vco2.sync', true, {})).toBe('VCO-2 SYNC on');

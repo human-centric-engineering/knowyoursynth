@@ -49,7 +49,8 @@ Three rules of the readout:
   (`−35`). What follows it is the control's `fmt` as the panel shows it, its signs included. An on/off control (`bool`) is `on` or `off` when it is a switch (slide, rocker,
   toggle) and `lit` or `off` when it is a button, which lights; a switch with named positions (`enum`)
   prints its position's label (`CHORUS On`). A knob either side of zero whose readout is only its
-  position keeps its plus (`EG AMT +3.5`).
+  position keeps its plus (`EG AMT +3.5`); beside a `fmt` the `fmt` carries the sign
+  (`DETUNE 0.5 · +0.1 st`), as on the panel.
 
 New sounds can be written straight into a synth's `sounds.ts`, or in a kit of helpers beside it, as
 DFAM's and Subharmonicon's are (`.context/app/sequencer-synths.md`).

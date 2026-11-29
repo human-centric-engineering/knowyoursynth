@@ -116,9 +116,9 @@ export function readout(def: SynthDef, id: string, v: ControlValue, values: Cont
   const shown = 'fmt' in c && c.fmt ? c.fmt(v, values) : '';
   if (shown && shown !== round(v) && !(c.fmt && onlyRepeats(c, c.fmt, values)))
     return `${name} ${round(v)} · ${shown}`;
-  // the position is all the readout prints: a knob either side of zero keeps its plus (`EG AMT +3.5`), as the fmt it
-  // stands for would show it
-  return `${name} ${c.min < 0 && v > 0 ? '+' : ''}${round(v)}`;
+  // the position is all the readout prints: a knob either side of zero keeps its plus (`EG AMT +3.5`). Beside a fmt
+  // (`DETUNE 0.5 · +0.1 st`) the fmt carries the sign, so the position has none, as on the panel.
+  return `${name} ${c.min < 0 && Math.round(v * 100) > 0 ? '+' : ''}${round(v)}`;
 }
 
 /** A jack's name, as the lesson prints it. */
