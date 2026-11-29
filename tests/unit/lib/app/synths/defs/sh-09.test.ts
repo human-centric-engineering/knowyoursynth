@@ -138,8 +138,17 @@ describe('Roland SH-09 toEngine, switch by switch', () => {
 
   it('holds the VCA open, gates it, or follows the envelope', () => {
     expect(run({ 'vca.mode': 'hold' }).vca).toEqual({ envSrc: 'none', bias: 1 });
-    expect(run({ 'vca.mode': 'gate' }).vca).toEqual({ envSrc: 'env2', bias: 0 });
-    expect(run().env2).toEqual({ a: 0.002, d: 0.05, s: 1, r: 0.004 });
+    const gate = run({ 'vca.mode': 'gate' });
+    expect(gate.vca).toEqual({ envSrc: 'none', bias: 0 });
+    expect(gate.routes).toEqual([{ src: 'gate', dst: 'amp', amt: 1 }]);
+    expect(run().routes).toEqual([]);
+  });
+
+  it('keeps the GATE VCA on the key gate in LFO trigger mode, which repeats only the envelopes', () => {
+    const p = run({ 'vca.mode': 'gate', 'env.mode': 'lfo' });
+    expect(p.trig.repeat).toBe(true);
+    expect(p.vca.envSrc).toBe('none');
+    expect(p.routes).toEqual([{ src: 'gate', dst: 'amp', amt: 1 }]);
   });
 
   it('starts the envelope on every note, a fresh key only, or the LFO', () => {

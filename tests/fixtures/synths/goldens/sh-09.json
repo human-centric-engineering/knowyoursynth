@@ -655,7 +655,10 @@
     "vcf.mod=7.5": { "routes": [{ "amt": 3, "dst": "cutoff", "src": "vib" }] },
     "vcf.mod=10": { "routes": [{ "amt": 4, "dst": "cutoff", "src": "vib" }] },
     "vca.mode=\"hold\"": { "vca": { "bias": 1, "envSrc": "none" } },
-    "vca.mode=\"gate\"": { "vca": { "bias": 0, "envSrc": "env2" } },
+    "vca.mode=\"gate\"": {
+      "routes": [{ "amt": 1, "dst": "amp", "src": "gate" }],
+      "vca": { "bias": 0, "envSrc": "none" }
+    },
     "env.mode=\"gate\"": { "trig": { "drone": false, "repeat": false, "retrig": false } },
     "env.mode=\"lfo\"": { "trig": { "drone": false, "repeat": true, "retrig": true } },
     "env.attack=2.5": {
@@ -1181,7 +1184,10 @@
     "patched:* vcf.mod=7.5": { "routes": [{ "amt": 3, "dst": "cutoff", "src": "vib" }] },
     "patched:* vcf.mod=10": { "routes": [{ "amt": 4, "dst": "cutoff", "src": "vib" }] },
     "patched:* vca.mode=\"hold\"": { "vca": { "bias": 1, "envSrc": "none" } },
-    "patched:* vca.mode=\"gate\"": { "vca": { "bias": 0, "envSrc": "env2" } },
+    "patched:* vca.mode=\"gate\"": {
+      "routes": [{ "amt": 1, "dst": "amp", "src": "gate" }],
+      "vca": { "bias": 0, "envSrc": "none" }
+    },
     "patched:* env.mode=\"gate\"": { "trig": { "drone": false, "repeat": false, "retrig": false } },
     "patched:* env.mode=\"lfo\"": { "trig": { "drone": false, "repeat": true, "retrig": true } },
     "patched:* env.attack=2.5": {

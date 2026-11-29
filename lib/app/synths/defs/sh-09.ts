@@ -18,8 +18,9 @@
  * Engine notes: one VCO (noise, sawtooth, square or pulse) plus the sub-oscillator, which here is a second oscillator
  * one or two octaves down on the same pitch. The mixer adds outside audio through EXT AUDIO IN (the engine's preamp,
  * normalled to the mixer and the envelope follower). A 24 dB low-pass ladder tracks the keyboard 1:1 (spec c04,
- * inferred). One ADSR does the filter and, in ENV, the VCA; GATE uses a second envelope that is a plain on/off. The
- * delayed sine is the engine's `vib` signal (its delay restarts with each envelope trigger, as on the hardware), the
+ * inferred). One ADSR does the filter and, in ENV, the VCA; GATE sends the key gate straight to the VCA, so the LFO
+ * trigger mode, which gates the engine's envelopes, never chops it. The delayed sine is the engine's `vib` signal (its
+ * delay restarts with each new note by the keyboard's trigger logic, as on the hardware, not on the LFO's retriggers), the
  * PWM sine `lfoSine`, which is never delayed, and S/H the LFO's own random step. The app's pitch wheel stands in for the
  * BENDER lever, its depth on pitch and cutoff set by the two sensitivity sliders.
  */
@@ -714,7 +715,7 @@ const areas: Area[] = [
     module: 'patch',
     keywords: 'jacks cv gate input output phones headphones external audio sequencer interface',
     rects: [R(FX(268), 0, FX(716), 56)],
-    help: 'The sockets on the back: OUTPUT and PHONES for the sound, CV and GATE OUTPUT for the keyboard, CV and GATE INPUT to play the SH-09 from a sequencer, and EXT AUDIO IN to put another instrument through its mixer, filter and envelope follower. A plug in either input takes over from the keyboard.',
+    help: 'The sockets on the back: OUTPUT and PHONES for the sound, CV and GATE OUTPUT for the keyboard, CV and GATE INPUT to play the SH-09 from a sequencer, and EXT AUDIO IN to put another instrument through its mixer, filter and envelope follower. On the hardware a plug in either input takes over from the keyboard; here those two do nothing.',
   },
   {
     id: 'volume',
@@ -840,6 +841,8 @@ function toEngine(v: ControlValues, ctx: EngineContext): EngineParams {
   if (envMode === 'env_fol') route('envf', 'cutoff', 6 * envDepth);
 
   const vcaMode = String(v['vca.mode']);
+  // GATE: the key gate itself, which the LFO trigger mode does not chop (it gates both of the engine's envelopes).
+  if (vcaMode === 'gate') route('gate', 'amp', 1);
   const envMode2 = String(v['env.mode']);
   return {
     osc: [
@@ -879,12 +882,14 @@ function toEngine(v: ControlValues, ctx: EngineContext): EngineParams {
       s: num(v, 'env.sustain') / 10,
       r: drS(num(v, 'env.release')),
     },
-    // GATE: straight on and off with the keys.
+    // Unused: GATE is the key gate routed to the VCA, above.
     env2: { a: 0.002, d: 0.05, s: 1, r: 0.004 },
     vca:
       vcaMode === 'hold'
         ? { envSrc: 'none', bias: 1 }
-        : { envSrc: vcaMode === 'gate' ? 'env2' : 'env1', bias: 0 },
+        : vcaMode === 'gate'
+          ? { envSrc: 'none', bias: 0 }
+          : { envSrc: 'env1', bias: 0 },
     lfo: {
       rate: lfoHz(num(v, 'lfo.rate')),
       mix: LFO_MIX[mode] ?? { sine: 1 },
@@ -931,7 +936,6 @@ const sh09: SynthDef & { version: number } = {
   },
   signalNames: {
     env1: 'the envelope',
-    env2: 'the gate',
     vib: 'the delayed sine',
     lfo: 'the modulator',
     lfoSine: 'the pulse-width sine',
