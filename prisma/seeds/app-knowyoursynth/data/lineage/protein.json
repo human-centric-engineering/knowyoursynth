@@ -1,0 +1,55 @@
+{
+  "synth": "protein",
+  "title": "The Protein: the Microwave’s wavetables in a small box",
+  "intro": "Waldorf released the Protein at the end of 2025: a small desktop synth whose two oscillators play the 64 wavetables of the Microwave, Waldorf’s first instrument, from 1989. The Microwave was developed from Wolfgang Palm’s PPG Wave, and its tables, its wave envelope and its custom oscillator chip are where Waldorf’s wavetable sound began. The Protein runs an emulation of that chip on a small processor beside a modelled CEM filter and Waldorf’s effects, with four layers sharing eight voices. Its concept is Rolf Wöhrmann’s and its design Axel Hartmann’s. It shares its case, display, buttons and Flavour dial with its sister, the Crema.",
+  "timeline": [
+    {
+      "year": "1981",
+      "name": "PPG Wave 2",
+      "text": "Wolfgang Palm’s hybrid synth: digital oscillators that sweep through stored wavetables, then analogue filters. Updated as the Wave 2.2 and 2.3."
+    },
+    {
+      "year": "1989",
+      "name": "Waldorf Microwave",
+      "text": "Waldorf’s first synthesiser, a rack wavetable synth developed from the PPG Wave, with 64 wavetables, a wave envelope and a custom oscillator chip."
+    },
+    {
+      "year": "1997–98",
+      "name": "Waldorf Microwave II and XT",
+      "text": "The Microwave rebuilt on a Motorola DSP, then given 44 knobs as the XT, the best-known of the line."
+    },
+    {
+      "year": "2007",
+      "name": "Waldorf Blofeld",
+      "text": "An affordable desktop combining the Microwave’s wavetables with the Q’s virtual analogue engine."
+    },
+    {
+      "year": "2025",
+      "name": "Waldorf Protein",
+      "tag": "This synth",
+      "text": "Two oscillators on the Microwave 1’s 64 tables, Dirt, one filter slot, three envelopes, two LFOs, an eight-slot matrix, two effects, four layers on eight voices, an arpeggiator and a step sequencer."
+    },
+    {
+      "year": "2025–26",
+      "name": "Protein firmware 1.0.1 and 1.0.2",
+      "text": "A 12 dB filter slope beside the launch 24 dB, more preset slots, Dirt’s Ring setting and a fixed pitch for each oscillator."
+    }
+  ],
+  "relatives": [
+    {
+      "name": "Waldorf Crema",
+      "years": "2026",
+      "text": "The Protein’s sister on the same hardware: an ensemble pad synth with a string-machine engine and a solo voice."
+    },
+    {
+      "name": "Waldorf M",
+      "years": "2021",
+      "text": "An earlier Waldorf desktop, a hybrid of eight voices with two digital wavetable oscillators each."
+    },
+    {
+      "name": "Behringer Wave",
+      "years": "2024",
+      "text": "A recreation of the PPG Wave 2.2 and 2.3, the Microwave’s ancestor."
+    }
+  ]
+}

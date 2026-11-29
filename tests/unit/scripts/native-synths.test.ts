@@ -58,6 +58,7 @@ describe('nativeSynthProblems', () => {
       'native synth edge is not registered',
       'native synth microfreak is not registered',
       'native synth deckards-dream is not registered',
+      'native synth protein is not registered',
     ]);
   });
 

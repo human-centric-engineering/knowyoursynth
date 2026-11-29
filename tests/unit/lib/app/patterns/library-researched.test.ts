@@ -236,7 +236,7 @@ describe('the research batches', () => {
         'Wham!',
         'Yello',
       ],
-      143,
+      144,
     ],
     [
       't-163',

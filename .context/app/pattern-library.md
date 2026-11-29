@@ -1698,11 +1698,11 @@ octave above its key, or is thin at the bottom (the low note 9 dB or more below 
 
 #### Agreement with the library
 
-Measured on 2026-11-28 over the library's 6,138 sounds:
+Measured on 2026-11-29 over the library's 6,151 sounds:
 
-- **The detector reads the sound's own category for 2,796 of them (45.6%).** Picking the commonest category, bass, every
-  time would get 16.3%.
-- **Cross-validated: 2,743 (45.3%)**, over the 6,054 of 2026-11-21 (not re-measured since). Each fifth of the library is measured on a model fitted to the other four fifths.
+- **The detector reads the sound's own category for 2,805 of them (45.6%).** Picking the commonest category, bass, every
+  time would get 16.2%.
+- **Cross-validated: 2,758 (44.8%)**, over the same 6,151. Each fifth of the library is measured on a model fitted to the other four fifths.
 - **15 sounds are silent on the probe notes**: `model-d/just-intonation-drone`, `model-d/slow-breaking-waves`,
   `pro-1/filter-clave`, `nymphes/nym-filter-whistle`, `malevolent/mal-extreme`, `grandmother/gm-ringing-ladder-ping`, `buchla-easel/easel-rainforest-cross-feedback` and `buchla-easel/easel-sonar-ping`, and six System 55 sequences whose 960 follows the app's clock and so stands on
   stage 1 under a held note with no transport (`s55-hi-nrg`, `s55-moroder-gallop`, `s55-newcleus-dotted`,
@@ -1721,7 +1721,8 @@ the MicroFreak's on 5, so the figure moved from 45.63% to 45.58%. Not refit: a r
 fewer than the committed model's 2,792.
 
 The 13 since are the Deckard's Dream's (t-338). They agree on 4, so the figure moved from 45.58% to 45.55%. Not refit:
-a refit to the 6,138 read 2,784 right, fewer than the committed model's 2,796.
+a refit to the 6,138 read 2,784 right, fewer than the committed model's 2,796. The 13 since are the Protein's (t-340),
+which agree on 9, so the figure moved to 45.60%. Not refit.
 
 When it was last measured there (t-191), CI's Linux x64 read one fx sound as lead instead: the renders are seeded, but
 the platforms' maths can differ in the last bit, and a sound near a feature's threshold can tip. The figures here are

@@ -90,6 +90,10 @@
     {
       "sound": "ems-vcs3/vcs3-scooping-oboe-lead",
       "reason": "Names no work; the batch has Roxy Music only as the VCS3 solo of “Editions of You”. The line is the lesson’s own, written to the style."
+    },
+    {
+      "sound": "protein/pr-sync-lead",
+      "reason": "A technique: a hard-synced wavetable swept by the wave envelope on each note. It names no work, and the tune is the lesson’s own."
     }
   ],
   "patterns": [

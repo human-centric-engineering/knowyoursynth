@@ -72,6 +72,7 @@ const LOADERS: Record<string, () => Promise<{ default: AppSynthDef }>> = {
   edge: () => import('@/lib/app/synths/defs/edge'),
   microfreak: () => import('@/lib/app/synths/defs/microfreak'),
   'deckards-dream': () => import('@/lib/app/synths/defs/deckards-dream'),
+  protein: () => import('@/lib/app/synths/defs/protein'),
 };
 
 /** Every id a loader exists for. */

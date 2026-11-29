@@ -1,0 +1,58 @@
+{
+  "synth": "protein",
+  "unusual": [
+    {
+      "target": "wavetable",
+      "text": "There are no waveform switches: each oscillator plays a wavetable, a row of 61 single-cycle waves, and Wave picks where in it the oscillator sits. Moving that position while a note plays changes its tone the way a filter sweep does, but through different waves rather than by cutting harmonics. Wave 61 to 63 step outside the table to a plain triangle, square and saw."
+    },
+    {
+      "target": "osc1.env_amnt",
+      "text": "There is a whole envelope just for the wave position, the Wave envelope, as on the Microwave it comes from: Env Amnt sends it through each oscillator’s table, either way, and Vel adds more for harder notes."
+    },
+    {
+      "target": "ui.page",
+      "text": "Most knobs set one thing of several: the display chooses which oscillator the Wavetable and Pitch knobs edit, which stage the three envelope dials set, which LFO and matrix slot the Modulation knobs set, and which effect slot. Select turns through its pages, and Shift turns most knobs to the job printed in blue under them."
+    },
+    {
+      "target": "envelopes",
+      "text": "Three envelopes share three dials: each dial is one envelope, and the stage it sets (Attack, Decay, Sustain or Release) is chosen on the display. Turning one dial can only ever change one stage of one envelope."
+    },
+    {
+      "target": "vcf.type",
+      "text": "The filter is a slot, not a fixed filter: low-pass, high-pass, a Drive that distorts in its place, or Bypass. On Drive, Cutoff becomes the drive and Resonance its character."
+    },
+    {
+      "target": "dirt.level",
+      "text": "Dirt is a noise source with characters most synths do not offer: crackle, Geiger-counter ticks, clicks and bursts as well as plain white noise, and since firmware 1.0.2 a ring modulator of the two oscillators."
+    },
+    {
+      "target": "flavour.amount",
+      "text": "Flavour is one dial that adds structured variation to every note, mostly in the wave position and pitch, so the sound drifts and lives like an old instrument. Its pitch part only works while an oscillator has a Pitch Bend range above 0."
+    },
+    {
+      "target": "layers",
+      "text": "A preset is four sounds, layers A to D, sharing eight voices. They can play one at a time, all together, in turn (round robin), at random, or each on its own MIDI channel."
+    },
+    {
+      "target": "modulation",
+      "text": "The LFOs are not wired to anything: they reach the sound only through the matrix, whose eight slots each send one source to one target either way. LFO1*MW and LFO2*MW are an LFO already scaled by the mod wheel, so one slot gives wheel-controlled vibrato."
+    }
+  ],
+  "limits": {
+    "intro": "The sound path of Layer A is modelled: both oscillators on the 64 tables and the triangle, square and saw, with level, semitone, detune, fixed pitch and pitch-bend range each; the Wave envelope with velocity; Dirt’s white noise and Ring; the filter slot as low-pass or high-pass at 24 or 12 dB, Drive and Bypass, with key tracking and the envelope’s velocity amount; the Filter and Amp envelopes, Amp Vel and the sound’s Volume; both LFOs free or clocked, per voice or global; the matrix with the sources and targets listed below; both effect slots in series with Layer A’s FX send; Glide, Poly, Mono and Legato; the arpeggiator; and Flavour’s pitch wander.",
+    "items": [
+      {
+        "title": "What is not modelled",
+        "text": "Layers B to D, Multi and its modes: the app plays Layer A. Chord and Scale. The step sequencer (Seq plays the keys as they are), the arpeggiator’s swing, reset and patterns, and the repeated end notes of Up | Down and Down | Up. Pan and its random settings (the app’s voice is mono). Dirt’s Crackle, Geiger, Click and Burst types, which play as Static, and the drive types, which all sound alike. Flavour’s wave-position part. The matrix sources aftertouch (LFO1*AT, LFO2*AT, Ch Press, Poly AT), Pitch Bend, Note PB, MPE Y, Pedal, Expression, Breath, CC22–CC31, Rel Velo, Random and Random Bipol; and the targets Pan, the envelopes’ sustain levels and the Wave envelope’s times. Each effect’s Param: Value sets one setting per effect here. Oscillator link, the presets, Settings, MIDI, the clock and MPE."
+      },
+      {
+        "title": "Where the app’s Protein differs",
+        "text": "The 64 tables are reasoned from their names, not Waldorf’s data, which is not published: each shares its table’s idea (a sync sweep, a pulse-width sweep, vowels, a fuzz) but not its exact sound. A new table takes over at once, with no crossfade. The Filter and Amp envelopes’ time targets move all of that envelope’s times together, where the hardware moves one stage; Filter Env Dec and Rel move both decay and release. The matrix’s Volume target scales the loudness the Amp envelope gives, and LFO1*MW and LFO2*MW, already scaled by the wheel, reach neither Volume nor Dirt on Ring, and a negative amount on Dirt does nothing on Ring. On Drive and Bypass nothing moves the open filter. Mono plays the last note held on release, where the hardware returns to the highest. In Drive the envelope and the matrix do not move the drive amount. The effects run on the app’s effects engine, built for the DeepMind, so each is an approximation of Waldorf’s."
+      },
+      {
+        "title": "The app’s readings of the manual",
+        "text": "The dials are unmarked, so they run 0 to 10 and −5 to +5, as the spec reads them; Wave is 0 to 63 and Table 1 to 64, as the display shows. The manual gives few ranges, so these are the app’s: cutoff 20 Hz to 20 kHz; envelope attack 1 ms to 10 s, decay and release 5 ms to 20 s; glide to 5 s; the LFOs 0.02 to 20 Hz; Semitone two octaves each way; Detune a semitone each way; the filter envelope ±7 octaves; the matrix’s depths (two octaves of pitch, about nine octaves of cutoff, five octaves of LFO speed, four of envelope time, and Keytrack one to one: an octave of pitch, cutoff or LFO speed per octave played); the tempo 40 to 240 BPM; and each effect’s settings. Pitch Bend starts at 2 semitones."
+      }
+    ]
+  }
+}

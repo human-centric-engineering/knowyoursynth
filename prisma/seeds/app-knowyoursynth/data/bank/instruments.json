@@ -990,6 +990,16 @@
       "app": ["deckards-dream"],
       "text": "An eight-voice analogue polysynth module modelled on the Yamaha CS-80, with two layers per voice, 16 VCOs, polyphonic aftertouch and MPE, sold built or as a DIY kit. The MK2 of 2020 added a master sustain slider and the SUSTAIN I/II switch.",
       "source": "https://www.synthtopia.com/?p=92926"
+    },
+    {
+      "id": "waldorf-protein",
+      "name": "Waldorf Protein",
+      "maker": "Waldorf",
+      "year": "2025",
+      "kind": "module",
+      "app": ["protein"],
+      "text": "A compact 8-voice desktop wavetable synthesiser playing the Microwave 1’s 64 wavetables on an emulation of its oscillator chip, with up to four layers, an arpeggiator, step sequencer and effects.",
+      "source": "https://mixdownmag.com.au/news/waldorf-protein-brings-classic-microwave-wavetable-synthesis-to-desktop-format/"
     }
   ]
 }

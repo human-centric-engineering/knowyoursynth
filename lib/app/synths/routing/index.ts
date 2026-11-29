@@ -56,6 +56,7 @@ import { routing as dfam } from '@/lib/app/synths/routing/dfam';
 import { routing as edge } from '@/lib/app/synths/routing/edge';
 import { routing as microfreak } from '@/lib/app/synths/routing/microfreak';
 import { routing as deckardsDream } from '@/lib/app/synths/routing/deckards-dream';
+import { routing as protein } from '@/lib/app/synths/routing/protein';
 
 export const SYNTH_ROUTINGS: SynthRouting[] = [
   modelD,
@@ -104,6 +105,7 @@ export const SYNTH_ROUTINGS: SynthRouting[] = [
   edge,
   microfreak,
   deckardsDream,
+  protein,
 ];
 
 /** The routings built from their definition, by synth id. */
