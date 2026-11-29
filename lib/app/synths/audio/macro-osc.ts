@@ -51,9 +51,11 @@ const TWO_PI = Math.PI * 2;
 const SIN_N = 4096;
 const SIN = new Float32Array(SIN_N + 1);
 for (let i = 0; i <= SIN_N; i++) SIN[i] = Math.sin((TWO_PI * i) / SIN_N);
-/** sin(2π·p) for any p ≥ 0. */
-function sinT(p: number): number {
+/** sin(2π·p) for any p. */
+export function sinT(p: number): number {
   const x = (p - Math.floor(p)) * SIN_N;
+  // a p a hair below a whole number (FM's phase modulation goes negative) leaves a fraction that rounds to 1
+  if (x >= SIN_N) return 0;
   const i = x | 0;
   return SIN[i] + (SIN[i + 1] - SIN[i]) * (x - i);
 }
@@ -1050,8 +1052,13 @@ export function createMacroOsc(sr: number): MacroOsc {
       model = q.model;
       if (model === 'wavetable') buildWavetables();
       if (model === 'bank') bank = bankTable(q.table ?? 0);
-      if (model === 'fm')
-        fmType = FM_TYPES[Math.max(0, Math.min(FM_TYPES.length - 1, Math.round(q.algo ?? 0) || 0))];
+      if (model === 'fm') {
+        const ty =
+          FM_TYPES[Math.max(0, Math.min(FM_TYPES.length - 1, Math.round(q.algo ?? 0) || 0))];
+        // a new type feeds back another operator, so the old one's last outputs are let go
+        if (ty !== fmType) fmFb1 = fmFb2 = 0;
+        fmType = ty;
+      }
       if (model === 'pluck' && !ks) ks = new Float32Array(KS_N);
     },
     reset: clear,

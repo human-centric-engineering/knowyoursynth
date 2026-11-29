@@ -2253,7 +2253,8 @@ function ensembleAlgo(sr: number): FxAlgo {
  * How much of the shifted tail goes back into the reverb at shimmer 100, at decays up to SHIM_RT seconds; longer, it
  * falls as SHIM_RT / decay. A longer tail carries more of what is fed back, so a fixed amount runs away: measured with
  * the shifter at 0 (unshifted, the worst case) and COL +5, the loop grows past about 0.44 at 3 s, 0.22 at 8 s and 0.12
- * at 20 s. This keeps it about half that at every decay.
+ * at 20 s. This keeps it at two thirds of that edge or less at every decay (0.29 at 3 s, 0.11 at 8 s, 0.044 at
+ * 20 s), and at 1.6 s or less, where it is the full 0.55, the loop was measured to die away.
  */
 const SHIM_FB = 0.55;
 const SHIM_RT = 1.6;
@@ -2302,7 +2303,8 @@ function shimmerAlgo(sr: number): FxAlgo {
       p2 = clamp(p.P2, -12, 12);
     sh[0].ratio = Math.pow(2, p1 / 12);
     sh[1].ratio = Math.pow(2, (p.MODE === 'Mirror' ? -p1 : p2) / 12);
-    two = p.MODE === 'Mirror' || p.MODE === 'Double';
+    // two shifters at the same interval give the same signal, which summed at equal power is 3 dB hotter: one is used
+    two = (p.MODE === 'Mirror' || p.MODE === 'Double') && sh[0].ratio !== sh[1].ratio;
     amtT = clamp(p.SHM / 100, 0, 1);
     w.mixTarget(p.MIX, send);
   };

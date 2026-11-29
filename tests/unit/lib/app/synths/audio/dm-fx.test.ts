@@ -697,8 +697,12 @@ describe('the Crema’s ensemble and shimmer', () => {
     { MODE: 'Single', P1: 0, COL: 5 },
     { MODE: 'Mirror', P1: 0, COL: 0 },
     { MODE: 'Double', P1: 12, P2: 0, COL: 5 },
-  ])('the shimmer’s tail still dies away at full shimmer and the longest decay: %o', (q) => {
-    const o = long('shimmer', { ...SHIM, ...q, DCY: 20, SHM: 100 }, tone(440, 8 * SR, SR / 4));
+    // the same interval twice is one shifter, not a sum 3 dB hotter; and at short decays the feedback is the full amount
+    { MODE: 'Mirror', P1: 0, COL: 5, DCY: 1.6 },
+    { MODE: 'Double', P1: 7, P2: 7, COL: 5, DCY: 1 },
+    { MODE: 'Single', P1: 0, COL: 5, DCY: 1.6 },
+  ])('the shimmer’s tail still dies away at full shimmer: %o', (q) => {
+    const o = long('shimmer', { ...SHIM, DCY: 20, ...q, SHM: 100 }, tone(440, 8 * SR, SR / 4));
     expect(finite(o.l) && finite(o.r)).toBe(true);
     expect(rmsOf(o.l, 4 * SR, 5 * SR)).toBeLessThan(rmsOf(o.l, SR / 4, SR));
     expect(rmsOf(o.l, 7 * SR, 8 * SR)).toBeLessThan(rmsOf(o.l, 4 * SR, 5 * SR));

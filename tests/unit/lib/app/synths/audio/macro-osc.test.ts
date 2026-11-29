@@ -19,7 +19,7 @@ import type {
   MacroOscParams,
   OscParams,
 } from '@/lib/app/synths/contract';
-import { createMacroOsc, FM_TYPES, REGISTRATIONS } from '@/lib/app/synths/audio/macro-osc';
+import { createMacroOsc, FM_TYPES, REGISTRATIONS, sinT } from '@/lib/app/synths/audio/macro-osc';
 import {
   BANK_BASIC,
   BANK_TABLES,
@@ -573,6 +573,14 @@ describe('strings', () => {
     expect(allFinite(b)).toBe(true);
     expect(peak(b)).toBeLessThan(1);
     expect(band(b, 200, 3000)).toBeLessThan(power(b, 4186.01) * 1e-2);
+  });
+});
+
+describe('sinT', () => {
+  it('is sin(2π·p) for any p, a hair below a whole number included (FM drives it negative)', () => {
+    for (const p of [0, 0.25, 0.5, -0.25, -1e-17, -1 - 1e-16, 3 - 1e-16, -7.3]) {
+      expect(sinT(p)).toBeCloseTo(Math.sin(2 * Math.PI * p), 3);
+    }
   });
 });
 

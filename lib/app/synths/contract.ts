@@ -1677,7 +1677,7 @@ export interface OscParams {
 }
 
 /**
- * A macro oscillator (`mix.macro`, `lib/app/synths/audio/macro-osc.ts`): one of six models, each played by three
+ * A macro oscillator (`mix.macro`, `lib/app/synths/audio/macro-osc.ts`): one of nine models, each played by three
  * settings 0..1. Dests `mWave`, `mTimbre` and `mShape` add to them (for every `mix.macro` oscillator of the voice), and
  * the sum is held to 0..1. The models and what each setting does:
  *
