@@ -134,6 +134,8 @@ describe('Crema Texture modulation', () => {
     expect(tex({ 'tex.ani_wave': 'square' }).lfo.mix).toEqual({ sine: 1 });
     expect(tex({ 'tex.type': 'fm1', 'tex.ani_wave': 'square' }).lfo.mix).toEqual({ sq: 1 });
     expect(tex({ 'tex.type': 'fm1', 'tex.ani_wave': 'sawdown' }).lfo.mix).toEqual({ rsaw: 1 });
+    // a stored value is data: a name Object.prototype answers to is no shape
+    expect(tex({ 'tex.type': 'fm1', 'tex.ani_wave': 'constructor' }).lfo.mix).toEqual({ sine: 1 });
   });
 
   it('adds the vibrato to the pitch, a semitone at 10, on LFO 3 at VibSpeed', () => {

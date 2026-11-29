@@ -1610,7 +1610,11 @@ const LFO_MIX: Record<string, LfoMix> = {
   sawup: { saw: 1 },
   sawdown: { rsaw: 1 },
 };
-const lfoMix = (v: ControlValues, id: string): LfoMix => LFO_MIX[String(v[id])] ?? { sine: 1 };
+// own keys only: a stored value is data, and 'constructor' would otherwise find a function on Object.prototype
+const lfoMix = (v: ControlValues, id: string): LfoMix => {
+  const k = String(v[id]);
+  return Object.hasOwn(LFO_MIX, k) ? LFO_MIX[k] : { sine: 1 };
+};
 const env = (v: ControlValues, k: string) => ({
   a: attackTime(num(v, `${k}.attack`)),
   d: fallTime(num(v, `${k}.decay`)),
