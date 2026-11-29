@@ -1,4 +1,5 @@
 // DeepMind effects engine: four slots, 35 algorithms, ten routings, insert / send / bypass. Stereo, per sample.
+// Two more are the Waldorf Crema's (`ensemble`, `shimmer`), in the same shape.
 // The manual names each algorithm after a piece of hardware and lists its parameters, but says nothing about how any
 // of them works, so every algorithm here is this app's approximation, built from a small set of kernels (a feedback
 // delay network reverb, a burst reverb for the gated and reverse programs, stereo delays, modulated delays, filters,
@@ -2178,6 +2179,149 @@ const plain =
     };
   };
 
+// ═══ the Waldorf Crema's two ═══════════════════════════════════════════════
+// Not the DeepMind's: the Crema's Streichfett ensemble and its shimmer, in the same shape, so a definition loads them
+// into a slot like any other. The Crema manual gives each control a line, so both are reasoned, not measured.
+
+/**
+ * Each ensemble type's LFOs: the string ensemble's slow and fast vibrato (two rates, as the Solina's and the
+ * Streichfett's have) and a chorus's one slow, deep sweep.
+ */
+const ENS_TYPES: Record<string, [slow: number, fast: number, chorus: number]> = {
+  Strings: [1, 1, 0],
+  'Str+Ch': [1, 1, 1],
+  Chorus: [0, 0, 1],
+};
+/** The three lines' base delay, each LFO's depth either way of it (seconds) and its speed (Hz). */
+const ENS_BASE = 0.006;
+const ENS_SLOW = [0.0016, 0.63] as const;
+const ENS_FAST = [0.00035, 5.7] as const;
+const ENS_CHORUS = [0.0028, 0.37] as const;
+
+/**
+ * The Streichfett ensemble: three taps on one delay line, each swept by the type's LFOs a third of a cycle apart, and
+ * spread left, centre and right. It takes the mono sum in, as a string machine's ensemble does, so its own spread is
+ * the only stereo in what it adds. AMT (0..100) blends it in on an insert, all ensemble at 100 as a string machine's
+ * output is (on a send, as every algorithm here, it returns the effect alone); TYP `Strings`, `Str+Ch` or `Chorus`. A
+ * change of type glides into the new sweep rather than jumping.
+ */
+function ensembleAlgo(sr: number): FxAlgo {
+  const line = new Line(
+    Math.ceil((ENS_BASE + ENS_SLOW[0] + ENS_FAST[0] + 2 * ENS_CHORUS[0]) * sr) + 8
+  );
+  const tgt = [1, 1, 0],
+    cur = [1, 1, 0],
+    v = [0, 0, 0];
+  let slow = 0,
+    fast = 0,
+    ch = 0;
+  const w = withMix(null);
+  w.set = (p: Prm<'AMT', 'TYP'>, send: boolean) => {
+    const t = Object.hasOwn(ENS_TYPES, p.TYP) ? ENS_TYPES[p.TYP] : ENS_TYPES.Strings;
+    for (let k = 0; k < 3; k++) tgt[k] = t[k];
+    w.mixTarget(p.AMT, send);
+  };
+  w.tick = (l, r) => {
+    line.push((l + r) * 0.5);
+    slow += ENS_SLOW[1] / sr;
+    fast += ENS_FAST[1] / sr;
+    ch += ENS_CHORUS[1] / sr;
+    slow -= Math.floor(slow);
+    fast -= Math.floor(fast);
+    ch -= Math.floor(ch);
+    for (let k = 0; k < 3; k++) cur[k] += (tgt[k] - cur[k]) * MIXC;
+    for (let k = 0; k < 3; k++) {
+      const off = k / 3;
+      const d =
+        ENS_BASE +
+        cur[0] * ENS_SLOW[0] * Math.sin(TWO_PI * (slow + off)) +
+        cur[1] * ENS_FAST[0] * Math.sin(TWO_PI * (fast + off)) +
+        cur[2] * ENS_CHORUS[0] * (1 + Math.sin(TWO_PI * (ch + off)));
+      v[k] = line.read(d * sr);
+    }
+    w.out(
+      l,
+      r,
+      (0.8 * v[0] + 0.5 * v[1] + 0.2 * v[2]) / 1.5,
+      (0.2 * v[0] + 0.5 * v[1] + 0.8 * v[2]) / 1.5
+    );
+  };
+  return w;
+}
+
+/**
+ * How much of the shifted tail goes back into the reverb at shimmer 100, at decays up to SHIM_RT seconds; longer, it
+ * falls as SHIM_RT / decay. A longer tail carries more of what is fed back, so a fixed amount runs away: measured with
+ * the shifter at 0 (unshifted, the worst case) and COL +5, the loop grows past about 0.44 at 3 s, 0.22 at 8 s and 0.12
+ * at 20 s. This keeps it at two thirds of that edge or less at every decay (0.29 at 3 s, 0.11 at 8 s, 0.044 at
+ * 20 s), and at 1.6 s or less, where it is the full 0.55, the loop was measured to die away.
+ */
+const SHIM_FB = 0.55;
+const SHIM_RT = 1.6;
+
+/**
+ * The Crema's shimmer and reverb: the FDN reverb with pitch shifters in its feedback loop, so each trip round the
+ * tail climbs (or falls) by the interval. MIX (0..100) is the reverb's level, DCY its decay (s), COL its colour
+ * (−5 darker … +5 thinner) and MOD its pitch modulation (0..100). SHM (0..100) is how much of the shifted tail goes
+ * back in: at 0 it is the plain reverb, and with MIX at 0 on an insert nothing is heard of either (on a send, as every
+ * algorithm here, it returns the effect alone). P1 and P2 are the shifters'
+ * intervals (−12..+12 semitones; stepping them is the definition's); MODE `Single` uses P1 alone, `Mirror` P1 and the
+ * same interval the other way, `Double` P1 and P2.
+ */
+function shimmerAlgo(sr: number): FxAlgo {
+  const v = Verb(sr);
+  const sh = [Shifter(sr), Shifter(sr)];
+  // the loop is band-limited, so octaves climbing round it soften rather than pile up at the top
+  const lc = new Biquad(),
+    hc = new Biquad();
+  lc.set('hp', 150, 0.707, 0, sr);
+  hc.set('lp', 9000, 0.707, 0, sr);
+  let amt = 0,
+    amtT = 0,
+    fbK = SHIM_FB,
+    two = false;
+  const w = withMix(v);
+  w.set = (p: Prm<'MIX' | 'DCY' | 'COL' | 'MOD' | 'SHM' | 'P1' | 'P2', 'MODE'>, send: boolean) => {
+    v.set({
+      pre: 0.02,
+      rt: clamp(p.DCY, 0.2, 20),
+      size: 0.8,
+      damp: 8000,
+      diff: 0.8,
+      lc: 60,
+      hc: 14000,
+      bass: 1,
+      mod: clamp(p.MOD / 100, 0, 1),
+      modHz: 0.6,
+      width: 1,
+      er: 0,
+      early: 0.1,
+      tone: clamp(p.COL / 5, -1, 1),
+    });
+    fbK = SHIM_FB * Math.min(1, SHIM_RT / clamp(p.DCY, 0.2, 20));
+    const p1 = clamp(p.P1, -12, 12),
+      p2 = clamp(p.P2, -12, 12);
+    sh[0].ratio = Math.pow(2, p1 / 12);
+    sh[1].ratio = Math.pow(2, (p.MODE === 'Mirror' ? -p1 : p2) / 12);
+    // two shifters at the same interval give the same signal, which summed at equal power is 3 dB hotter: one is used
+    two = (p.MODE === 'Mirror' || p.MODE === 'Double') && sh[0].ratio !== sh[1].ratio;
+    amtT = clamp(p.SHM / 100, 0, 1);
+    w.mixTarget(p.MIX, send);
+  };
+  w.tick = (l, r) => {
+    amt += (amtT - amt) * MIXC;
+    // the tail's last sample, shifted: both shifters run all the time, so turning shimmer up starts from a full line;
+    // two are summed at equal power, so each interval is as strong as the other and neither is a quarter of one alone
+    const m = (v.l + v.r) * 0.5;
+    const a = sh[0].run(m),
+      b = sh[1].run(m);
+    const back = softClip(hc.run(lc.run(two ? (a + b) * Math.SQRT1_2 : a)) * amt * fbK);
+    v.tick(l + back, r + back);
+    w.out(l, r, v.l, v.r);
+  };
+  return w;
+}
+
 export const FX_FACTORY: Record<string, (sr: number) => FxAlgo> = {
   'tc-deepvrb': tcDeep,
   ambverb: verbAlgo((p: Num) => ({
@@ -2327,6 +2471,8 @@ export const FX_FACTORY: Record<string, (sr: number) => FxAlgo> = {
   'dual-pitch': pitchAlgo(false),
   'vintage-pitch': pitchAlgo(true),
   rotaryspkr: rotaryAlgo,
+  ensemble: ensembleAlgo,
+  shimmer: shimmerAlgo,
 };
 
 // ── routing ─────────────────────────────────────────────────────────────────
