@@ -377,21 +377,72 @@ interface Registration {
   g: [number, number, number];
   dry: number;
   lp: number;
+  /**
+   * Its output level, so every registration plays about as loud (an RMS near 0.4 at middle C, TIMBRE 0.5): measured
+   * from its sound, since a dry square and a voice through narrow formants differ by over 20 dB. The Choir is held
+   * a little lower, so its peaks stay under 1 an octave up.
+   */
+  out: number;
 }
 /** Violin, Viola, Cello, Brass, Organ, Choir: WAVE moves through them in this order, each blending into the next. */
 export const REGISTRATIONS: Registration[] = [
   // Violin: thin and bright, the bridge hill near 3 kHz
-  { saw: 1, sq: 0, sub: 0, f: [300, 1000, 2900], g: [0.4, 0.25, 0.9], dry: 0.55, lp: 9000 },
+  {
+    saw: 1,
+    sq: 0,
+    sub: 0,
+    f: [300, 1000, 2900],
+    g: [0.4, 0.25, 0.9],
+    dry: 0.55,
+    lp: 9000,
+    out: 0.98,
+  },
   // Viola: rounder, its body lower
-  { saw: 1, sq: 0, sub: 0, f: [250, 800, 2200], g: [0.6, 0.5, 0.55], dry: 0.65, lp: 6500 },
+  {
+    saw: 1,
+    sq: 0,
+    sub: 0,
+    f: [250, 800, 2200],
+    g: [0.6, 0.5, 0.55],
+    dry: 0.65,
+    lp: 6500,
+    out: 0.67,
+  },
   // Cello: dark, with the sub-octave for weight
-  { saw: 1, sq: 0, sub: 0.45, f: [200, 600, 1500], g: [0.8, 0.5, 0.3], dry: 0.75, lp: 4000 },
+  {
+    saw: 1,
+    sq: 0,
+    sub: 0.45,
+    f: [200, 600, 1500],
+    g: [0.8, 0.5, 0.3],
+    dry: 0.75,
+    lp: 4000,
+    out: 0.82,
+  },
   // Brass: a strong band in the middle
-  { saw: 1, sq: 0, sub: 0, f: [500, 1200, 2500], g: [0.35, 1, 0.45], dry: 0.55, lp: 5000 },
+  {
+    saw: 1,
+    sq: 0,
+    sub: 0,
+    f: [500, 1200, 2500],
+    g: [0.35, 1, 0.45],
+    dry: 0.55,
+    lp: 5000,
+    out: 1.1,
+  },
   // Organ: a square (odd harmonics) and its sub, no body
-  { saw: 0, sq: 1, sub: 0.3, f: [500, 1200, 2500], g: [0, 0, 0], dry: 1, lp: 7000 },
+  { saw: 0, sq: 1, sub: 0.3, f: [500, 1200, 2500], g: [0, 0, 0], dry: 1, lp: 7000, out: 0.5 },
   // Choir: the vowel "ah" (Peterson and Barney's averages for a man's voice), little of the source itself
-  { saw: 0.55, sq: 0.45, sub: 0, f: [730, 1090, 2440], g: [1, 0.7, 0.4], dry: 0.15, lp: 3500 },
+  {
+    saw: 0.55,
+    sq: 0.45,
+    sub: 0,
+    f: [730, 1090, 2440],
+    g: [1, 0.7, 0.4],
+    dry: 0.15,
+    lp: 3500,
+    out: 1.6,
+  },
 ];
 const STR_BW = [80, 120, 200];
 
@@ -563,7 +614,7 @@ export function createMacroOsc(sr: number): MacroOsc {
     mExcLp = 0;
     stIc1.fill(0);
     stIc2.fill(0);
-    stW = -1;
+    stReg[0] = stReg[1] = -1;
     stFlip = false;
     fmPh.fill(0);
     fmY.fill(0);
@@ -887,57 +938,69 @@ export function createMacroOsc(sr: number): MacroOsc {
     return soft(y);
   }
 
-  // strings: three formant bands and a low-pass (state-variable filters), their coefficients and the settings they
-  // were worked out for, and the sub-octave's half of the cycle
-  const stIc1 = new Float64Array(4),
-    stIc2 = new Float64Array(4),
-    stA1 = new Float64Array(4),
-    stA2 = new Float64Array(4),
-    stA3 = new Float64Array(4),
-    stK = new Float64Array(4),
-    stG = new Float64Array(3);
-  let stW = -1,
-    stT = -1,
-    stWait = 0,
-    stSaw = 0,
-    stSq = 0,
-    stSub = 0,
-    stDry = 0,
-    stNorm = 1,
-    stFlip = false;
-  function stringCoefs(w: number, t: number): void {
-    const pos = w * (REGISTRATIONS.length - 1);
-    const i0 = Math.min(REGISTRATIONS.length - 2, Math.floor(pos));
-    const fr = pos - i0;
-    const a = REGISTRATIONS[i0],
-      b = REGISTRATIONS[i0 + 1];
-    const mix = (x: number, y: number) => x + (y - x) * fr;
-    stSaw = mix(a.saw, b.saw);
-    stSq = mix(a.sq, b.sq);
-    stSub = mix(a.sub, b.sub);
-    stDry = mix(a.dry, b.dry);
-    let gs = stDry;
+  // strings: two banks of three formant bands and a low-pass (state-variable filters), each holding one registration:
+  // registration r lives in bank r % 2, so the two WAVE sits between are always in different banks. A bank given a new
+  // registration keeps its filters' state, so even a jump across several registrations, with that bank still heard,
+  // changes the tone without a click. Each bank's coefficients, the registration and TIMBRE they were worked out for,
+  // and the sub-octave's half of the cycle.
+  const stIc1 = new Float64Array(8),
+    stIc2 = new Float64Array(8),
+    stA1 = new Float64Array(8),
+    stA2 = new Float64Array(8),
+    stA3 = new Float64Array(8),
+    stK = new Float64Array(8);
+  const stReg = [-1, -1],
+    stT = [-1, -1];
+  let stFlip = false;
+  function stringCoefs(bank: number, r: number, t: number): void {
+    const reg = REGISTRATIONS[r];
     // filter k: 0..2 the formant bands, 3 the low-pass (TIMBRE moves it 1.5 octaves either way of the registration's)
     for (let k = 0; k < 4; k++) {
-      let hz =
-        k < 3
-          ? Math.exp(mix(Math.log(a.f[k]), Math.log(b.f[k])))
-          : Math.exp(mix(Math.log(a.lp), Math.log(b.lp))) * Math.pow(2, (t - 0.5) * 3);
+      let hz = k < 3 ? reg.f[k] : reg.lp * Math.pow(2, (t - 0.5) * 3);
       if (hz > sr * 0.45) hz = sr * 0.45;
       const g = Math.tan((Math.PI * hz) / sr);
       const kk = k < 3 ? Math.min(2, STR_BW[k] / hz) : Math.SQRT2;
       const a1 = 1 / (1 + g * (g + kk));
-      stK[k] = kk;
-      stA1[k] = a1;
-      stA2[k] = g * a1;
-      stA3[k] = g * g * a1;
-      if (k < 3) {
-        stG[k] = mix(a.g[k], b.g[k]);
-        gs += stG[k];
-      }
+      const j = bank * 4 + k;
+      stK[j] = kk;
+      stA1[j] = a1;
+      stA2[j] = g * a1;
+      stA3[j] = g * g * a1;
     }
-    // the bands and the dry source can all peak together, so their sum is held to 1
-    stNorm = 0.9 / Math.max(1, gs);
+    stReg[bank] = r;
+    stT[bank] = t;
+  }
+  /** One registration's sound from the four sources, through its bank. */
+  function stringBank(
+    bank: number,
+    saw: number,
+    sq: number,
+    sub: number,
+    oct: number,
+    octLvl: number
+  ): number {
+    const reg = REGISTRATIONS[stReg[bank]];
+    const src =
+      (saw * reg.saw + sq * reg.sq + sub * reg.sub + oct) /
+      Math.max(1, reg.saw + reg.sq + reg.sub + octLvl);
+    let y = src * reg.dry;
+    for (let k = 0; k < 3; k++) {
+      const j = bank * 4 + k;
+      const v3 = src - stIc2[j];
+      const v1 = stA1[j] * stIc1[j] + stA2[j] * v3;
+      const v2 = stIc2[j] + stA2[j] * stIc1[j] + stA3[j] * v3;
+      stIc1[j] = 2 * v1 - stIc1[j];
+      stIc2[j] = 2 * v2 - stIc2[j];
+      y += v1 * stK[j] * reg.g[k];
+    }
+    // the low-pass over the whole
+    const j = bank * 4 + 3;
+    const v3 = y - stIc2[j];
+    const v1 = stA1[j] * stIc1[j] + stA2[j] * v3;
+    const v2 = stIc2[j] + stA2[j] * stIc1[j] + stA3[j] * v3;
+    stIc1[j] = 2 * v1 - stIc1[j];
+    stIc2[j] = 2 * v2 - stIc2[j];
+    return v2 * reg.out;
   }
   function strings(
     inc: number,
@@ -947,53 +1010,39 @@ export function createMacroOsc(sr: number): MacroOsc {
     s: number,
     wrapped: boolean
   ): number {
-    // the coefficients are worked out again when WAVE or TIMBRE moves, no more than every COEF_EVERY samples
-    if ((w !== stW || t !== stT) && (stW < 0 || stWait-- <= 0)) {
-      stWait = COEF_EVERY - 1;
-      stW = w;
-      stT = t;
-      stringCoefs(w, t);
+    // WAVE between two registrations: a crossfade of the two, each at its own level
+    const pos = w * (REGISTRATIONS.length - 1);
+    const i0 = Math.min(REGISTRATIONS.length - 2, Math.floor(pos));
+    const fr = pos - i0;
+    // a bank's coefficients are worked out again when its registration or TIMBRE changes
+    for (let r = i0; r <= i0 + 1; r++) {
+      const bank = r & 1;
+      if (stReg[bank] !== r || Math.abs(stT[bank] - t) > 1e-3) stringCoefs(bank, r, t);
     }
     if (wrapped) stFlip = !stFlip;
     const dt = Math.min(0.5, inc);
-    // the saw and square at the note, the sub-octave square on every other cycle of it, the saw an octave up
-    let src = 0;
-    if (stSaw) src += (2 * phase - 1 - blep(phase, dt)) * stSaw;
-    if (stSq) {
-      let p2 = phase + 0.5;
-      p2 -= Math.floor(p2);
-      src += ((phase < 0.5 ? 1 : -1) + blep(phase, dt) - blep(p2, dt)) * stSq;
-    }
-    if (stSub) {
-      const sp = (phase + (stFlip ? 1 : 0)) / 2;
-      let sp2 = sp + 0.5;
-      sp2 -= Math.floor(sp2);
-      src += ((sp < 0.5 ? 1 : -1) + blep(sp, dt / 2) - blep(sp2, dt / 2)) * stSub;
-    }
-    // the octave fades out as its fundamental nears Nyquist, and the sum is held by what is actually playing
-    const oct = s * nyq(2 * inc);
-    if (oct > 0) {
+    // the saw and square at the note, the sub-octave square on every other cycle of it, the saw an octave up. The saws
+    // fall, so their fundamental is in phase with the square's: a rising one would cancel it where the two blend.
+    const saw = 1 - 2 * phase + blep(phase, dt);
+    let p2 = phase + 0.5;
+    p2 -= Math.floor(p2);
+    const sq = (phase < 0.5 ? 1 : -1) + blep(phase, dt) - blep(p2, dt);
+    const sp = (phase + (stFlip ? 1 : 0)) / 2;
+    let sp2 = sp + 0.5;
+    sp2 -= Math.floor(sp2);
+    const sub = (sp < 0.5 ? 1 : -1) + blep(sp, dt / 2) - blep(sp2, dt / 2);
+    // the octave fades out as its fundamental nears Nyquist, and each sum is held by what is actually playing
+    const octLvl = s * nyq(2 * inc);
+    let oct = 0;
+    if (octLvl > 0) {
       let op = phase * 2;
       op -= Math.floor(op);
-      src += (2 * op - 1 - blep(op, dt * 2)) * oct;
+      oct = (1 - 2 * op + blep(op, dt * 2)) * octLvl;
     }
-    src /= Math.max(1, stSaw + stSq + stSub + oct);
-    let y = src * stDry;
-    for (let k = 0; k < 3; k++) {
-      const v3 = src - stIc2[k];
-      const v1 = stA1[k] * stIc1[k] + stA2[k] * v3;
-      const v2 = stIc2[k] + stA2[k] * stIc1[k] + stA3[k] * v3;
-      stIc1[k] = 2 * v1 - stIc1[k];
-      stIc2[k] = 2 * v2 - stIc2[k];
-      y += v1 * stK[k] * stG[k];
-    }
-    // the low-pass over the whole
-    const v3 = y - stIc2[3];
-    const v1 = stA1[3] * stIc1[3] + stA2[3] * v3;
-    const v2 = stIc2[3] + stA2[3] * stIc1[3] + stA3[3] * v3;
-    stIc1[3] = 2 * v1 - stIc1[3];
-    stIc2[3] = 2 * v2 - stIc2[3];
-    return v2 * stNorm;
+    let y = 0;
+    if (fr < 1) y += (1 - fr) * stringBank(i0 & 1, saw, sq, sub, oct, octLvl);
+    if (fr > 0) y += fr * stringBank((i0 + 1) & 1, saw, sq, sub, oct, octLvl);
+    return y;
   }
 
   // fm: each operator's phase, its last output, and the feedback operator's two last outputs

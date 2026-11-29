@@ -1,0 +1,959 @@
+{
+  "synth": "crema",
+  "version": 1,
+  "sounds": [
+    {
+      "id": "cr-string-machine",
+      "name": "String Machine",
+      "ref": "A string synthesiser through its ensemble, the shimmering strings of 1970s disco and pop",
+      "artist": "Disco",
+      "tags": ["strings", "pad", "70s"],
+      "level": 1,
+      "blurb": "Wide, shimmering strings that swell in and hang in the air.",
+      "how": "Streichfett is Waldorf’s take on the 1970s string machine: a bank of oscillators under every key, through fixed filters that give it a section’s colour. On its own it is thin and still. The ensemble is what makes it a string machine: three delay lines swept by slow LFOs a third of a cycle apart, so the one tone becomes a moving crowd. A slow attack and release do the rest.",
+      "phrase": {
+        "bpm": 84,
+        "loop": true,
+        "steps": [
+          [0, 57, 2],
+          [0, 60, 2],
+          [0, 64, 2],
+          [2, 53, 2],
+          [2, 57, 2],
+          [2, 60, 2],
+          [4, 55, 2],
+          [4, 60, 2],
+          [4, 64, 2],
+          [6, 55, 2],
+          [6, 59, 2],
+          [6, 62, 2]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Bring Texture in, Lines out",
+          "module": "mixer",
+          "why": "Texture’s Volume up and Lines’ down. Texture starts on Streichfett at Variation 0, the Violin registration.\n- Texture Volume 8\n- Lines Volume 0\n- Listen for: a thin, bright string tone with no movement in it at all.",
+          "set": {
+            "tex_mix.volume": 8,
+            "lines_mix.volume": 0
+          }
+        },
+        {
+          "title": "Add the ensemble",
+          "module": "fx",
+          "why": "The Ensemble’s Amount, on its Strings type: three swept delay lines.\n- Ensemble Amount 8\n- Listen for: the one tone spreading into a wide, shimmering section.",
+          "set": {
+            "ens.amount": 8
+          }
+        },
+        {
+          "title": "Let the strings swell",
+          "module": "env",
+          "why": "A slower Attack and a long Release on the Amp envelope.\n- Texture Amp Env Attack 6 · 250 ms\n- Texture Amp Env Release 6 · 720 ms\n- Listen for: each chord swelling in and hanging after you let go.",
+          "set": {
+            "tenv.amp.attack": 6,
+            "tenv.amp.release": 6,
+            "tenv.sel": "amp"
+          }
+        }
+      ],
+      "context": {
+        "ens.amount": "In this sound: the shimmer that makes it a string machine.",
+        "tex.variation": "In this sound: the Violin registration, the brightest."
+      },
+      "tweaks": [
+        {
+          "id": "ens.amount",
+          "try": "Turn the Ensemble Amount to 0",
+          "hear": "The thin, still tone underneath."
+        },
+        {
+          "id": "tex.variation",
+          "try": "Turn Variation to 2",
+          "hear": "A rounder Viola."
+        }
+      ]
+    },
+    {
+      "id": "cr-low-strings",
+      "name": "Low Strings",
+      "ref": "Dark, slow string-machine chords in the cello range, the brooding pads of synth film scores",
+      "artist": "Soundtrack",
+      "tags": ["strings", "pad", "dark"],
+      "level": 2,
+      "blurb": "Dark, weighty strings that swell slowly under the melody.",
+      "how": "Variation morphs through the registrations, and the Cello is the darkest: a low body and a sub-octave square under the saw for weight. A slow Amp envelope makes each chord swell like bowed strings, and the reverb puts them in a hall.",
+      "phrase": {
+        "bpm": 70,
+        "loop": true,
+        "steps": [
+          [0, 38, 4],
+          [0, 45, 4],
+          [0, 50, 4],
+          [4, 36, 4],
+          [4, 43, 4],
+          [4, 48, 4]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Texture on the Cello registration",
+          "module": "osc",
+          "why": "Texture in and Lines out, and Variation moved to the Cello, with the ensemble on.\n- Texture Volume 8\n- Lines Volume 0\n- Texture Variation 4 · Cello\n- Ensemble Amount 6\n- Listen for: a dark, heavy string tone with a low growl under it.",
+          "set": {
+            "tex_mix.volume": 8,
+            "lines_mix.volume": 0,
+            "tex.variation": 4,
+            "ens.amount": 6
+          }
+        },
+        {
+          "title": "Bow it slowly",
+          "module": "env",
+          "why": "A slow Attack and a long Release on the Amp envelope.\n- Texture Amp Env Attack 7.5 · 1.0 s\n- Texture Amp Env Release 7 · 1.7 s\n- Listen for: each chord swelling in over a second.",
+          "set": {
+            "tenv.amp.attack": 7.5,
+            "tenv.amp.release": 7,
+            "tenv.sel": "amp"
+          }
+        },
+        {
+          "title": "Put it in a hall",
+          "module": "fx",
+          "why": "The Reverb’s Amount and a long Decay.\n- Reverb Amount 4\n- Reverb Decay 6 · 2.7 s\n- Listen for: the chords washing into each other.",
+          "set": {
+            "fx2.reverb": 4,
+            "fx2.decay": 6
+          }
+        }
+      ],
+      "context": {
+        "tex.variation": "In this sound: the Cello, the darkest registration.",
+        "tenv.amp.attack": "In this sound: the slow bow into each chord."
+      },
+      "tweaks": [
+        {
+          "id": "tex.variation",
+          "try": "Turn Variation to 3",
+          "hear": "Half Cello, half Viola: lighter, with less growl."
+        },
+        {
+          "id": "fx2.decay",
+          "try": "Turn the Reverb Decay to 9",
+          "hear": "A huge, cathedral tail."
+        }
+      ]
+    },
+    {
+      "id": "cr-choir",
+      "name": "Choir Pad",
+      "ref": "A string machine’s choir registration through its widest ensemble, a wordless synth choir",
+      "artist": "Ambient",
+      "tags": ["pad", "voice"],
+      "level": 2,
+      "blurb": "A soft, wordless “ah” choir that breathes in and out.",
+      "how": "The Choir registration is the last on Variation: the oscillators through three formants at the vowel “ah”, with little of the raw tone left. The Str+Ch ensemble, the strings’ two vibratos and a slow chorus together, makes one voice many.",
+      "phrase": {
+        "bpm": 72,
+        "loop": true,
+        "steps": [
+          [0, 52, 4],
+          [0, 59, 4],
+          [0, 64, 4],
+          [4, 50, 4],
+          [4, 57, 4],
+          [4, 62, 4]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Texture on the Choir",
+          "module": "osc",
+          "why": "Texture in and Lines out, and Variation all the way to the Choir registration.\n- Texture Volume 8\n- Lines Volume 0\n- Texture Variation 10 · Choir\n- Listen for: a hollow, vocal “ah” in place of the strings.",
+          "set": {
+            "tex_mix.volume": 8,
+            "lines_mix.volume": 0,
+            "tex.variation": 10
+          }
+        },
+        {
+          "title": "The widest ensemble",
+          "module": "fx",
+          "why": "The Ensemble up, on its Str+Ch type (Shift + Amount).\n- Ensemble Type Str+Ch\n- Ensemble Amount 7\n- Listen for: one voice spreading into a slowly moving choir.",
+          "set": {
+            "ens.type": "Str+Ch",
+            "ens.amount": 7,
+            "ui.shift": true
+          }
+        },
+        {
+          "title": "Breathe in and out",
+          "module": "env",
+          "why": "A slow Attack and Release, and some reverb.\n- Texture Amp Env Attack 6.5 · 400 ms\n- Texture Amp Env Release 6 · 720 ms\n- Reverb Amount 5\n- Listen for: the choir fading in and out with each chord.",
+          "set": {
+            "tenv.amp.attack": 6.5,
+            "tenv.amp.release": 6,
+            "fx2.reverb": 5,
+            "tenv.sel": "amp",
+            "ui.shift": false
+          }
+        }
+      ],
+      "context": {
+        "tex.variation": "In this sound: the Choir, the vowel “ah”.",
+        "ens.type": "In this sound: Str+Ch, the widest."
+      },
+      "tweaks": [
+        {
+          "id": "tex.variation",
+          "try": "Turn Variation to 9",
+          "hear": "Some Organ under the voices."
+        },
+        {
+          "id": "ens.type",
+          "try": "Set the Ensemble Type to Chorus",
+          "hear": "A slower, smoother sweep."
+        }
+      ]
+    },
+    {
+      "id": "cr-phased-strings",
+      "name": "Phased Strings",
+      "ref": "A string machine through a slow phaser and its ensemble, the swirling pads of 1970s space music",
+      "artist": "Space music",
+      "tags": ["strings", "pad", "phaser", "70s"],
+      "level": 2,
+      "blurb": "Strings that swirl and whoosh as a phaser sweeps through them.",
+      "how": "On Streichfett, Depth is a phaser: notches swept up and down the spectrum, with its depth, speed and feedback set together. Through the ensemble the sweep and the shimmer turn the strings into a slow, swirling wash.",
+      "phrase": {
+        "bpm": 76,
+        "loop": true,
+        "steps": [
+          [0, 48, 4],
+          [0, 55, 4],
+          [0, 60, 4],
+          [0, 63, 4],
+          [4, 46, 4],
+          [4, 53, 4],
+          [4, 58, 4],
+          [4, 62, 4]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Strings with the ensemble",
+          "module": "osc",
+          "why": "Texture in and Lines out, Variation on the Viola, and the ensemble on.\n- Texture Volume 8\n- Lines Volume 0\n- Texture Variation 2 · Viola\n- Ensemble Amount 7\n- Listen for: a rounded, shimmering string section.",
+          "set": {
+            "tex_mix.volume": 8,
+            "lines_mix.volume": 0,
+            "tex.variation": 2,
+            "ens.amount": 7
+          }
+        },
+        {
+          "title": "Sweep a phaser through them",
+          "module": "fx",
+          "why": "Depth turned up: on Streichfett it is the phaser.\n- Texture Depth 4 · phaser 4.0\n- Listen for: a slow whoosh rising and falling through the strings.",
+          "set": {
+            "tex.depth": 4
+          }
+        },
+        {
+          "title": "Swell in, ring on",
+          "module": "env",
+          "why": "A slower Attack and a long Release.\n- Texture Amp Env Attack 6 · 250 ms\n- Texture Amp Env Release 7 · 1.7 s\n- Listen for: the swirl carrying on as each chord fades.",
+          "set": {
+            "tenv.amp.attack": 6,
+            "tenv.amp.release": 7,
+            "tenv.sel": "amp"
+          }
+        }
+      ],
+      "context": {
+        "tex.depth": "In this sound: the phaser’s sweep."
+      },
+      "tweaks": [
+        {
+          "id": "tex.depth",
+          "try": "Turn Depth to 5",
+          "hear": "A deeper, faster, more resonant swirl."
+        },
+        {
+          "id": "ens.amount",
+          "try": "Turn the Ensemble Amount to 0",
+          "hear": "The phaser alone on a thin tone."
+        }
+      ]
+    },
+    {
+      "id": "cr-string-organ",
+      "name": "String Organ",
+      "ref": "The organ registration of a string machine, with the octave above, the combo organ of 1970s rock",
+      "artist": "Progressive rock",
+      "tags": ["keys", "organ", "70s"],
+      "level": 1,
+      "blurb": "A bright, hollow organ that stops the moment you let go.",
+      "how": "Streichfett’s Organ registration is a square wave and its octave below, with none of the strings’ body: the odd harmonics of a drawbar organ. Pitch on Both adds the octave above, a four-foot stop. A plain Amp envelope stops the note at once, as an organ does.",
+      "phrase": {
+        "bpm": 112,
+        "loop": true,
+        "steps": [
+          [0, 55, 0.9],
+          [0, 59, 0.9],
+          [0, 62, 0.9],
+          [1, 55, 0.9],
+          [1, 60, 0.9],
+          [1, 64, 0.9],
+          [2, 55, 1.9],
+          [2, 59, 1.9],
+          [2, 62, 1.9]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Texture on the Organ registration",
+          "module": "osc",
+          "why": "Texture in and Lines out, and Variation on the Organ.\n- Texture Volume 8\n- Lines Volume 0\n- Texture Variation 8 · Organ\n- Listen for: a hollow, reedy organ tone.",
+          "set": {
+            "tex_mix.volume": 8,
+            "lines_mix.volume": 0,
+            "tex.variation": 8
+          }
+        },
+        {
+          "title": "Add the octave above",
+          "module": "osc",
+          "why": "Pitch (Shift + Attack) on Both mixes in the octave above.\n- Texture Pitch (Streichfett) Both\n- Listen for: a brighter, fuller organ.",
+          "set": {
+            "tex.octave": "both",
+            "ui.shift": true
+          }
+        },
+        {
+          "title": "A light chorus",
+          "module": "fx",
+          "why": "The Ensemble on its Chorus type, part way up.\n- Ensemble Type Chorus\n- Ensemble Amount 5\n- Listen for: the organ gently widening, as through a rotating speaker’s slow setting.",
+          "set": {
+            "ens.type": "Chorus",
+            "ens.amount": 5,
+            "ui.shift": true
+          }
+        }
+      ],
+      "context": {
+        "tex.octave": "In this sound: Both, the four-foot stop."
+      },
+      "tweaks": [
+        {
+          "id": "tex.octave",
+          "try": "Set Pitch to Base",
+          "hear": "A darker organ without the octave above."
+        },
+        {
+          "id": "tex.variation",
+          "try": "Turn Variation to 9",
+          "hear": "The Organ blending into the Choir."
+        }
+      ]
+    },
+    {
+      "id": "cr-shimmer-pad",
+      "name": "Shimmer Pad",
+      "ref": "Strings through a shimmer reverb, each echo an octave higher, the halo of ambient guitar and synth pads",
+      "artist": "Ambient",
+      "tags": ["pad", "reverb", "shimmer"],
+      "level": 2,
+      "blurb": "Strings that leave a rising, glassy halo behind them.",
+      "how": "A shimmer reverb has a pitch shifter in its feedback loop: each trip round the tail is shifted again, so at +12 the echo climbs an octave at a time into a high, glassy halo. It works inside the reverb, so the reverb has to be up first.",
+      "phrase": {
+        "bpm": 66,
+        "loop": true,
+        "steps": [
+          [0, 57, 3],
+          [0, 64, 3],
+          [0, 69, 3],
+          [4, 53, 3],
+          [4, 60, 3],
+          [4, 65, 3]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Soft strings",
+          "module": "osc",
+          "why": "Texture in and Lines out, Variation between Viola and Cello, the ensemble on, and a slow envelope.\n- Texture Volume 8\n- Lines Volume 0\n- Texture Variation 3 · Viola/Cello\n- Ensemble Amount 6\n- Texture Amp Env Attack 6.5 · 400 ms\n- Texture Amp Env Release 7 · 1.7 s\n- Listen for: soft strings swelling in.",
+          "set": {
+            "tex_mix.volume": 8,
+            "lines_mix.volume": 0,
+            "tex.variation": 3,
+            "ens.amount": 6,
+            "tenv.amp.attack": 6.5,
+            "tenv.amp.release": 7,
+            "tenv.sel": "amp"
+          }
+        },
+        {
+          "title": "A long reverb",
+          "module": "fx",
+          "why": "The Reverb’s Amount and a long Decay.\n- Reverb Amount 7\n- Reverb Decay 8 · 5.7 s\n- Listen for: a long, dark hall tail.",
+          "set": {
+            "fx2.reverb": 7,
+            "fx2.decay": 8
+          }
+        },
+        {
+          "title": "Shimmer it an octave up",
+          "module": "fx",
+          "why": "The Shimmer’s Amount, its Pitch already at +12, in Single mode.\n- Shimmer Amount 6\n- Listen for: a bright halo rising out of the tail an octave at a time.",
+          "set": {
+            "fx2.shimmer": 6
+          }
+        }
+      ],
+      "context": {
+        "fx2.shimmer": "In this sound: how much of the tail climbs.",
+        "fx2.shimmer_pitch": "In this sound: +12, an octave per trip."
+      },
+      "tweaks": [
+        {
+          "id": "fx2.shimmer_pitch",
+          "try": "Turn the Shimmer Pitch to +7",
+          "hear": "A tail climbing in fifths."
+        },
+        {
+          "id": "fx2.shimmer_mode",
+          "try": "Set the Shimmer Mode to Mirror",
+          "hear": "The tail going up and down at once, broader."
+        }
+      ]
+    },
+    {
+      "id": "cr-animated-table",
+      "name": "Animated Wavetable",
+      "ref": "A resonant wavetable swept by a slow LFO, the moving digital pads of Waldorf’s wavetable synths",
+      "artist": "Ambient",
+      "tags": ["pad", "wavetable"],
+      "level": 2,
+      "blurb": "A pad whose tone slowly opens and closes as an LFO sweeps its wavetable.",
+      "how": "A wavetable is a row of single-cycle waves, and on the wavetable types Variation is where each note starts in it. Animate is an LFO that sweeps the position back and forth, so the tone keeps moving while the chord holds. Resonant climbs to a sharp peak, so the sweep sounds like a slow filter.",
+      "phrase": {
+        "bpm": 70,
+        "loop": true,
+        "steps": [
+          [0, 50, 4],
+          [0, 57, 4],
+          [0, 62, 4],
+          [0, 65, 4],
+          [4, 48, 4],
+          [4, 55, 4],
+          [4, 60, 4],
+          [4, 64, 4]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A resonant wavetable",
+          "module": "osc",
+          "why": "Texture in and Lines out, Type on Resonant, near the start of the table.\n- Texture Volume 8\n- Lines Volume 0\n- Texture Type Resonant\n- Texture Variation 2 · position 2.0\n- Listen for: a soft tone with a faint resonant edge.",
+          "set": {
+            "tex_mix.volume": 8,
+            "lines_mix.volume": 0,
+            "tex.type": "wt6",
+            "tex.variation": 2
+          }
+        },
+        {
+          "title": "Animate the table slowly",
+          "module": "lfo",
+          "why": "Animate up, and on the Mods page AniSpeed down to a slow sweep.\n- Animate (AniDepth) 5\n- Animate speed (AniSpeed) 2 · 0.19 Hz\n- Listen for: the tone slowly brightening and darkening.",
+          "set": {
+            "tex.animate": 5,
+            "tex.ani_speed": 2,
+            "ui.page": "mods"
+          }
+        },
+        {
+          "title": "Swell and space",
+          "module": "env",
+          "why": "A slower Attack, a long Release and some reverb.\n- Texture Amp Env Attack 6 · 250 ms\n- Texture Amp Env Release 6 · 720 ms\n- Reverb Amount 4\n- Listen for: the moving pad fading in and out.",
+          "set": {
+            "tenv.amp.attack": 6,
+            "tenv.amp.release": 6,
+            "fx2.reverb": 4,
+            "tenv.sel": "amp"
+          }
+        }
+      ],
+      "context": {
+        "tex.animate": "In this sound: how far the LFO sweeps the table.",
+        "tex.ani_speed": "In this sound: one slow sweep every few seconds."
+      },
+      "tweaks": [
+        {
+          "id": "tex.ani_speed",
+          "try": "Turn AniSpeed to 6",
+          "hear": "A fast, bubbling sweep."
+        },
+        {
+          "id": "tex.type",
+          "try": "Set Type to Wavetable 12",
+          "hear": "The same sweep through vowel-like formants."
+        }
+      ]
+    },
+    {
+      "id": "cr-mallet",
+      "name": "Mallet Keys",
+      "ref": "A wavetable mallet swept by its wave envelope, the bright digital marimbas of 1980s synth-pop",
+      "artist": "Synth-pop",
+      "tags": ["keys", "mallet", "80s"],
+      "level": 1,
+      "blurb": "Short, woody notes that ring like a struck marimba.",
+      "how": "The Mallet table holds a struck tone at its start and a softer one later on. The Wave envelope, sent through the table by Depth, starts each note at the bright strike and falls back as it decays. A short Amp envelope with no Sustain lets each note die away as a struck bar does.",
+      "phrase": {
+        "bpm": 116,
+        "loop": true,
+        "steps": [
+          [0, 72, 0.4],
+          [0.5, 76, 0.4],
+          [1, 79, 0.4],
+          [1.5, 76, 0.4],
+          [2, 74, 0.4],
+          [2.5, 77, 0.4],
+          [3, 81, 0.4],
+          [3.5, 77, 0.4]
+        ]
+      },
+      "steps": [
+        {
+          "title": "The Mallet table",
+          "module": "osc",
+          "why": "Texture in and Lines out, Type on Mallet.\n- Texture Volume 8\n- Lines Volume 0\n- Texture Type Mallet\n- Listen for: a steady, woody tone that holds while the key is down.",
+          "set": {
+            "tex_mix.volume": 8,
+            "lines_mix.volume": 0,
+            "tex.type": "wt7"
+          }
+        },
+        {
+          "title": "Strike and let it ring",
+          "module": "env",
+          "why": "The Amp envelope with no Sustain, a short Decay and Release.\n- Texture Amp Env Decay 4 · 140 ms\n- Texture Amp Env Sustain 0\n- Texture Amp Env Release 4 · 140 ms\n- Listen for: each note dying away like a struck bar.",
+          "set": {
+            "tenv.amp.decay": 4,
+            "tenv.amp.sustain": 0,
+            "tenv.amp.release": 4,
+            "tenv.sel": "amp"
+          }
+        },
+        {
+          "title": "A bright strike",
+          "module": "env",
+          "why": "Depth sends the Wave envelope through the table; a quick Wave envelope Decay brings it back.\n- Texture Depth 3 · wave env +3.0\n- Texture Wave Env Decay 3 · 60 ms\n- Listen for: a brighter click at the start of each note.",
+          "set": {
+            "tex.depth": 3,
+            "tenv.wave.decay": 3,
+            "tenv.sel": "wave"
+          }
+        }
+      ],
+      "context": {
+        "tex.depth": "In this sound: how far the strike sweeps the table."
+      },
+      "tweaks": [
+        {
+          "id": "tenv.amp.decay",
+          "try": "Turn the Amp Decay to 6",
+          "hear": "Longer, vibraphone-like notes."
+        },
+        {
+          "id": "tex.type",
+          "try": "Set Type to Vibes",
+          "hear": "A softer, rounder bar."
+        }
+      ]
+    },
+    {
+      "id": "cr-fm-bells",
+      "name": "FM Bells",
+      "ref": "Four-operator FM bells at inharmonic ratios, the glassy digital bells of FM synthesis",
+      "artist": "Ambient",
+      "tags": ["keys", "bells", "fm"],
+      "level": 1,
+      "blurb": "Clear, ringing bells whose clang fades to a pure tone.",
+      "how": "In FM one sine wave moves another’s pitch so fast it makes new partials. On FM Bells the operators sit at inharmonic ratios, so the partials are a bell’s, not a string’s. Variation is the FM amount; the Mod envelope, at Depth, brings it in hard at the strike and lets it fall, so the clang fades to a purer tone, as a real bell’s does.",
+      "phrase": {
+        "bpm": 80,
+        "loop": true,
+        "steps": [
+          [0, 72, 2],
+          [1, 79, 2],
+          [2, 76, 2],
+          [3, 84, 2]
+        ]
+      },
+      "steps": [
+        {
+          "title": "FM Bells, ringing on",
+          "module": "osc",
+          "why": "Texture in and Lines out, Type on FM Bells with a little FM, and an Amp envelope with no Sustain and long tails.\n- Texture Volume 8\n- Lines Volume 0\n- Texture Type FM Bells\n- Texture Variation 3 · FM 3.0\n- Texture Amp Env Decay 7 · 1.7 s\n- Texture Amp Env Sustain 0\n- Texture Amp Env Release 7 · 1.7 s\n- Listen for: a soft, metallic tone ringing away.",
+          "set": {
+            "tex_mix.volume": 8,
+            "lines_mix.volume": 0,
+            "tex.type": "fm1",
+            "tex.variation": 3,
+            "tenv.amp.decay": 7,
+            "tenv.amp.sustain": 0,
+            "tenv.amp.release": 7,
+            "tenv.sel": "amp"
+          }
+        },
+        {
+          "title": "A clang at the strike",
+          "module": "env",
+          "why": "Depth sends the Mod envelope to the FM amount; its Decay lets it fall.\n- Texture Depth 4 · mod env +4.0\n- Texture Mod Env Decay 5 · 320 ms\n- Listen for: each bell starting bright and clangorous, then mellowing.",
+          "set": {
+            "tex.depth": 4,
+            "tenv.mod.decay": 5,
+            "tenv.sel": "mod"
+          }
+        },
+        {
+          "title": "Some space",
+          "module": "fx",
+          "why": "The Reverb up.\n- Reverb Amount 5\n- Listen for: the bells ringing into a room.",
+          "set": {
+            "fx2.reverb": 5
+          }
+        }
+      ],
+      "context": {
+        "tex.depth": "In this sound: the clang at each strike.",
+        "tex.variation": "In this sound: the FM left once the clang has gone."
+      },
+      "tweaks": [
+        {
+          "id": "tex.variation",
+          "try": "Turn Variation to 7",
+          "hear": "Harsher, more metallic bells."
+        },
+        {
+          "id": "tex.type",
+          "try": "Set Type to FM Organ",
+          "hear": "The same strike on a drawbar organ."
+        }
+      ]
+    },
+    {
+      "id": "cr-fm-epiano",
+      "name": "FM Electric Piano",
+      "ref": "A four-operator FM electric piano with a tine’s bark at the strike, the glassy keys of 1980s ballads",
+      "artist": "Pop ballad",
+      "tags": ["keys", "fm", "80s"],
+      "level": 2,
+      "blurb": "A glassy electric piano that barks when struck and mellows as it rings.",
+      "how": "FM Keys is two pairs of operators: one for the body at the note, one far above it for the tine’s bark. The Mod envelope, at Depth, puts the most FM at the strike and lets it fall, so each note starts bright and settles. A chorus from Effect widens it, as on the records.",
+      "phrase": {
+        "bpm": 76,
+        "loop": true,
+        "steps": [
+          [0, 48, 1.8],
+          [0, 55, 1.8],
+          [0, 64, 1.8],
+          [0, 67, 1.8],
+          [2, 45, 1.8],
+          [2, 52, 1.8],
+          [2, 60, 1.8],
+          [2, 64, 1.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "FM Keys, decaying",
+          "module": "osc",
+          "why": "Texture in and Lines out, Type on FM Keys, and an Amp envelope that dies away while held.\n- Texture Volume 8\n- Lines Volume 0\n- Texture Type FM Keys\n- Texture Variation 2 · FM 2.0\n- Texture Amp Env Decay 7 · 1.7 s\n- Texture Amp Env Sustain 3\n- Texture Amp Env Release 4 · 140 ms\n- Listen for: a soft, round piano tone.",
+          "set": {
+            "tex_mix.volume": 8,
+            "lines_mix.volume": 0,
+            "tex.type": "fm2",
+            "tex.variation": 2,
+            "tenv.amp.decay": 7,
+            "tenv.amp.sustain": 3,
+            "tenv.amp.release": 4,
+            "tenv.sel": "amp"
+          }
+        },
+        {
+          "title": "The bark at the strike",
+          "module": "env",
+          "why": "Depth sends the Mod envelope to the FM amount, with a quick Decay and a little Sustain.\n- Texture Depth 3 · mod env +3.0\n- Texture Mod Env Decay 4 · 140 ms\n- Texture Mod Env Sustain 1\n- Listen for: a bright bark at the start of each note.",
+          "set": {
+            "tex.depth": 3,
+            "tenv.mod.decay": 4,
+            "tenv.mod.sustain": 1,
+            "tenv.sel": "mod"
+          }
+        },
+        {
+          "title": "Chorus it",
+          "module": "fx",
+          "why": "Effect on Chorus 1, part way in.\n- Effect type Chorus 1\n- Effect Amount 4 · mix 4.0\n- Listen for: the piano widening and shimmering.",
+          "set": {
+            "fx1.type": "chorus1",
+            "fx1.amount": 4,
+            "ui.page": "fx"
+          }
+        }
+      ],
+      "context": {
+        "tex.depth": "In this sound: the tine’s bark."
+      },
+      "tweaks": [
+        {
+          "id": "tex.depth",
+          "try": "Turn Depth to 5",
+          "hear": "A harder, more aggressive bark."
+        },
+        {
+          "id": "tex.feedback",
+          "try": "Turn Feedback to 4 on the Mods page",
+          "hear": "A grittier edge to every note."
+        }
+      ]
+    },
+    {
+      "id": "cr-fm-bass",
+      "name": "FM Bass",
+      "ref": "A four-operator FM bass with a bright pluck, the punchy digital basses of 1980s synth-pop",
+      "artist": "Synth-pop",
+      "tags": ["bass", "fm", "80s"],
+      "level": 2,
+      "blurb": "A tight, punchy bass with a bright pluck on every note.",
+      "how": "FM Bass stacks three operators on the note, with a sub-octave below. A quick Mod envelope at Depth gives each note a short burst of FM, the pluck, and Feedback adds grit to the operator that makes it.",
+      "phrase": {
+        "bpm": 112,
+        "loop": true,
+        "steps": [
+          [0, 36, 0.4],
+          [0.5, 36, 0.4],
+          [1, 48, 0.4],
+          [1.5, 36, 0.4],
+          [2, 39, 0.4],
+          [2.5, 39, 0.4],
+          [3, 41, 0.4],
+          [3.5, 43, 0.4]
+        ]
+      },
+      "steps": [
+        {
+          "title": "FM Bass",
+          "module": "osc",
+          "why": "Texture in and Lines out, Type on FM Bass with some FM.\n- Texture Volume 8\n- Lines Volume 0\n- Texture Type FM Bass\n- Texture Variation 3 · FM 3.0\n- Listen for: a round, slightly buzzy bass.",
+          "set": {
+            "tex_mix.volume": 8,
+            "lines_mix.volume": 0,
+            "tex.type": "fm4",
+            "tex.variation": 3
+          }
+        },
+        {
+          "title": "A pluck on every note",
+          "module": "env",
+          "why": "Depth sends a quick Mod envelope to the FM amount.\n- Texture Depth 4 · mod env +4.0\n- Texture Mod Env Decay 3 · 60 ms\n- Listen for: each note starting with a bright snap.",
+          "set": {
+            "tex.depth": 4,
+            "tenv.mod.decay": 3,
+            "tenv.sel": "mod"
+          }
+        },
+        {
+          "title": "Grit and a short release",
+          "module": "osc",
+          "why": "Feedback on the Mods page, and the Amp envelope’s Release short.\n- FM Feedback 3\n- Texture Amp Env Release 1 · 11 ms\n- Listen for: a grittier, tighter bass that stops at once.",
+          "set": {
+            "tex.feedback": 3,
+            "tenv.amp.release": 1,
+            "ui.page": "mods",
+            "tenv.sel": "amp"
+          }
+        }
+      ],
+      "context": {
+        "tex.feedback": "In this sound: the grit in the pluck."
+      },
+      "tweaks": [
+        {
+          "id": "tenv.mod.decay",
+          "try": "Turn the Mod Decay to 5",
+          "hear": "A longer, wah-like pluck."
+        },
+        {
+          "id": "tex.variation",
+          "try": "Turn Variation to 6",
+          "hear": "A harder, brassier bass."
+        }
+      ]
+    },
+    {
+      "id": "cr-split",
+      "name": "Strings Under a Lead",
+      "ref": "String-machine chords in the left hand and a gliding pulse lead in the right, both from one Crema",
+      "artist": "Synth-pop",
+      "tags": ["strings", "lead", "split"],
+      "level": 3,
+      "blurb": "Strings below middle C and a singing, gliding lead above it.",
+      "how": "The Crema’s two engines can share the keyboard: with a split set, Texture plays below the split note and Lines from it up. Here Texture is the strings and Lines a two-oscillator pulse lead with a slow glide and a vibrato on the mod wheel.",
+      "phrase": {
+        "bpm": 92,
+        "loop": true,
+        "steps": [
+          [0, 45, 4],
+          [0, 52, 4],
+          [0, 57, 4],
+          [0, 72, 1],
+          [1, 74, 1],
+          [2, 76, 2],
+          [4, 41, 4],
+          [4, 48, 4],
+          [4, 53, 4],
+          [4, 77, 1.5],
+          [5.5, 76, 0.5],
+          [6, 72, 2]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Strings below, Lines above",
+          "module": "mode",
+          "why": "Texture’s Volume up with the ensemble, and on the Texture Details page a split at C3, middle C.\n- Texture Volume 7\n- Ensemble Amount 7\n- Split 60 · C3\n- Listen for: strings from the left hand and the plain saw from the right.",
+          "set": {
+            "tex_mix.volume": 7,
+            "ens.amount": 7,
+            "route.split": 60,
+            "ui.page": "tdet"
+          }
+        },
+        {
+          "title": "A pulse lead",
+          "module": "osc",
+          "why": "On the Lines page, Pulse; Shape brings in the second oscillator, Detuned a little.\n- Lines Pulse/Saw Pulse\n- Lines Shape 5\n- Lines Detune 2 · 10 ct\n- Listen for: a hollow, slightly beating lead.",
+          "set": {
+            "lines.core": "pulse",
+            "lines.shape": 5,
+            "lines.detune": 2,
+            "ui.page": "lines",
+            "lines.var": "detune"
+          }
+        },
+        {
+          "title": "Glide between the notes",
+          "module": "glide",
+          "why": "On the Lines Details page, Glide on.\n- Lines Glide On\n- Lines Glide Amount 3 · 40 ms\n- Listen for: the lead sliding from note to note.",
+          "set": {
+            "lines.glide": "on",
+            "lines.glide_amount": 3,
+            "ui.page": "ldet"
+          }
+        }
+      ],
+      "context": {
+        "route.split": "In this sound: Texture below middle C, Lines from it up.",
+        "lines.glide": "In this sound: the slide between lead notes."
+      },
+      "tweaks": [
+        {
+          "id": "lines.vibrato",
+          "try": "Turn Lines’ Vibrato to 6 and raise the mod wheel",
+          "hear": "The lead singing with a vibrato."
+        },
+        {
+          "id": "route.split",
+          "try": "Set Split to Clear",
+          "hear": "Both engines on every key, strings doubling the lead."
+        }
+      ]
+    },
+    {
+      "id": "cr-ping-pong-arp",
+      "name": "Ping-Pong Arpeggio",
+      "ref": "An arpeggiated saw through a ping-pong delay, the sequenced pulses of Berlin School",
+      "artist": "Berlin School",
+      "tags": ["seq", "arp"],
+      "level": 2,
+      "blurb": "A running arpeggio whose echoes bounce between the speakers.",
+      "how": "The arpeggiator plays the held chord one note at a time. Lines on Trigger lets each note pluck and die, and Effect on Delay 3, a ping-pong delay, throws the echoes back between the outputs.",
+      "phrase": {
+        "bpm": 120,
+        "loop": true,
+        "steps": [
+          [0, 48, 4],
+          [0, 51, 4],
+          [0, 55, 4],
+          [4, 46, 4],
+          [4, 50, 4],
+          [4, 53, 4]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Switch the arpeggiator on",
+          "module": "mode",
+          "why": "Shift + Play, Arp/Seq, on Arp; on the Arp page, up and back down two octaves.\n- Play / Arp-Seq Arp\n- Arp Play Direction Up-Down\n- Arp Octaves 2 · 2 Oct\n- Listen for: the held chord running up and down as sixteenths.",
+          "set": {
+            "arp.mode": "arp",
+            "arp.direction": "up_down",
+            "arp.octaves": 2,
+            "ui.page": "arp"
+          }
+        },
+        {
+          "title": "A longer Decay",
+          "module": "env",
+          "why": "The Lines envelope’s Decay up a little, so each note has time to ring.\n- Lines Decay 4.5 · 210 ms\n- Listen for: each step held a moment longer after it stops.",
+          "set": {
+            "lines_env.decay": 4.5
+          }
+        },
+        {
+          "title": "Pluck each note",
+          "module": "env",
+          "why": "The Lines envelope on Trigger (Shift + Decay): each note now dies away at Decay even while it is held.\n- Lines envelope mode Trigger\n- Listen for: each step plucked and dying away.",
+          "set": {
+            "lines_env.mode": "trigger",
+            "ui.shift": true
+          }
+        },
+        {
+          "title": "Ping-pong echoes",
+          "module": "fx",
+          "why": "On the Effects page, Delay 3, part way in, with some feedback.\n- Effect type Delay 3\n- Effect Amount 4 · mix 4.0\n- Effect Control 4 · feedback 4.0\n- Listen for: the steps echoing back between the two sides.",
+          "set": {
+            "fx1.type": "delay3",
+            "fx1.amount": 4,
+            "fx1.control": 4,
+            "ui.page": "fx",
+            "ui.shift": false
+          }
+        }
+      ],
+      "context": {
+        "lines_env.mode": "In this sound: Trigger, a pluck on every step.",
+        "fx1.type": "In this sound: a ping-pong delay."
+      },
+      "tweaks": [
+        {
+          "id": "arp.step",
+          "try": "Set Step to 1/8T",
+          "hear": "A slower, triplet lilt."
+        },
+        {
+          "id": "lines.shape",
+          "try": "Turn Shape to 8",
+          "hear": "A darker, thicker arpeggio."
+        }
+      ]
+    }
+  ]
+}

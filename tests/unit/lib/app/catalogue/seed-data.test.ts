@@ -82,6 +82,7 @@ const EXPORTED: {
   { id: 'microfreak', sounds: 17, timeline: 5, relatives: 3, unusual: 10, limits: 3 },
   { id: 'deckards-dream', sounds: 13, timeline: 3, relatives: 3, unusual: 8, limits: 3 },
   { id: 'protein', sounds: 13, timeline: 6, relatives: 3, unusual: 9, limits: 3 },
+  { id: 'crema', sounds: 13, timeline: 5, relatives: 3, unusual: 7, limits: 3 },
   { id: 'jupiter-4', sounds: 150, timeline: 5, relatives: 3, unusual: 12, limits: 8 },
   { id: 'jupiter-6', sounds: 150, timeline: 5, relatives: 3, unusual: 25, limits: 10 },
   { id: 'jupiter-8', sounds: 150, timeline: 5, relatives: 3, unusual: 15, limits: 6 },
@@ -159,6 +160,7 @@ describe('the exported content', () => {
       { id: 'microfreak', order: 47, listed: true },
       { id: 'deckards-dream', order: 48, listed: true },
       { id: 'protein', order: 49, listed: true },
+      { id: 'crema', order: 50, listed: true },
     ]);
   });
 

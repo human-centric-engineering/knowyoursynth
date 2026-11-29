@@ -35,6 +35,7 @@ export const NATIVE_SYNTHS: readonly string[] = [
   'microfreak',
   'deckards-dream',
   'protein',
+  'crema',
 ];
 
 export const isNativeSynth = (id: string): boolean => NATIVE_SYNTHS.includes(id);
