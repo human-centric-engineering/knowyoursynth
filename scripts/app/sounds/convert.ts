@@ -132,8 +132,12 @@ const escapeRe = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 /** The numbers a piece of text holds that none of `known` prints: a value the writer will not print again. */
 const strayNumbers = (text: string, known: string[]): string[] => {
-  const k = new Set(known.flatMap((t) => t.match(/\d+(?:\.\d+)?/g) ?? []));
-  return (text.match(/\d+(?:\.\d+)?/g) ?? []).filter((n) => !k.has(n));
+  // by value, so the hand's `6.0` is the writer's `6`
+  const nums = (t: string) => (t.match(/\d+(?:\.\d+)?/g) ?? []).map(Number);
+  const k = new Set(known.flatMap(nums));
+  return nums(text)
+    .filter((n) => !k.has(n))
+    .map(String);
 };
 
 /** A jack's names, as a line about a cable may print them. */
@@ -219,18 +223,25 @@ export function toStepSpec(
       (k) => k >= at && !taken.has(k),
       (k) => k >= at,
       (k) => !taken.has(k),
-      () => true,
     ];
-    search: for (const group of nameGroups(def, id))
-      for (const ok of tiers)
-        for (const n of group) {
-          const found = readouts.findIndex((l, k) => ok(k) && names(l, n));
-          if (found >= 0) {
-            at = found;
-            named.add(id);
-            break search;
-          }
+    const [printed, byId] = nameGroups(def, id);
+    // a generic printed name (AMOUNT, LEVEL) takes a line another control has taken, before this one, only after its
+    // id has been looked for everywhere else
+    const passes: [string[], (k: number) => boolean][] = [
+      ...tiers.map((t): [string[], (k: number) => boolean] => [printed, t]),
+      ...tiers.map((t): [string[], (k: number) => boolean] => [byId, t]),
+      [printed, () => true],
+      [byId, () => true],
+    ];
+    search: for (const [group, ok] of passes)
+      for (const n of group) {
+        const found = readouts.findIndex((l, k) => ok(k) && names(l, n));
+        if (found >= 0) {
+          at = found;
+          named.add(id);
+          break search;
         }
+      }
     if (readouts.length) lineOf[id] = at;
   }
   const notes: Record<string, string> = {};
@@ -247,28 +258,38 @@ export function toStepSpec(
     if (!mine.length) {
       // a line in the hand's own shorthand (`A 500 ms, D 2.5 s, R 1.3 s: a slow swell`) names no control, but prints
       // what the step's readouts print: it is their line, its note goes on the last of them
-      const shown = (id: string) => shownOf(def, id, st.set?.[id], values);
-      const byValue = ids.filter(
-        (id) => !!shown(id) && hasWords(head.toLowerCase(), shown(id).toLowerCase())
-      );
-      // a value in prose (`Hold the key 2 s`) is not shorthand: two of the step's readouts, or one after a short
-      // label as the hand abbreviates them (`A 500 ms`, `RES L 40 %`)
+      // each part of a readout on its own (`8.71 Hz (tremolo) · 1.26 Hz (chorus)`): the hand may give one
+      const parts = (id: string) =>
+        shownOf(def, id, st.set?.[id], values).split(' · ').filter(Boolean);
+      const hit = (id: string) =>
+        parts(id).find((p) => hasWords(head.toLowerCase(), p.toLowerCase()));
+      const byValue = ids.filter((id) => !!hit(id));
+      const known = byValue.flatMap((id) => knownOf(def, id, st.set?.[id], values));
+      const extra = leftover(head, known).length > 0;
+      // A value in prose (`Hold the key 2 s`) is not shorthand: two of the step's readouts, or one after a word of
+      // that control's own name as the hand abbreviates it (`A 500 ms` for VCF A I), in a line of nothing else.
       const labelled = byValue.some((id) =>
-        new RegExp(`(?:^|[\\s,(])[A-Z][A-Z0-9/]{0,4} ${escapeRe(shown(id))}`).test(head)
+        namesOf(def, id)
+          .flatMap((n) => n.split(/\s+/))
+          .some((w) =>
+            new RegExp(`(?:^|[\\s,(])${escapeRe(w)} ${escapeRe(hit(id) ?? '')}`, 'i').test(head)
+          )
       );
-      if (byValue.length < 2 && !labelled) {
+      if (byValue.length < 2 && !(labelled && !extra)) {
         move(l);
         return;
       }
-      const known = byValue.flatMap((id) => knownOf(def, id, st.set?.[id], values));
-      if (leftover(head, known).length || strayNumbers(head, known).length) move(head);
-      if (note) place(byValue, note, move);
+      if (extra || strayNumbers(head, known).length) move(head);
+      // on a control no line names, so a later line's own note stays with it
+      const unnamed = byValue.filter((id) => !named.has(id));
+      if (note) place(unnamed.length ? unnamed : byValue, note, move);
       return;
     }
     const known = ids
       .filter((id) => lineOf[id] === k)
       .flatMap((id) => knownOf(def, id, st.set?.[id], values));
-    if (leftover(head, known).length) move(head);
+    // numbers only against the writer's own readouts, which need the panel's values
+    if (leftover(head, known).length || (values && strayNumbers(head, known).length)) move(head);
     if (note) place(mine, note, move);
   });
   const moved = movedAt.sort((a, b) => a[0] - b[0]).map(([, text]) => text);

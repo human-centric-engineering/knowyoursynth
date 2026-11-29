@@ -79,6 +79,11 @@ describe('readout', () => {
     const def: SynthDef = { ...crema, controls: [semis] };
     expect(readout(def, 'x.semis', -2.5, {})).toBe('Semis \u22122.5 · -5 st');
   });
+  it('keeps the plus of a knob either side of zero whose readout is only its position', () => {
+    expect(readout(defOf('sub-37'), 'vcf.egAmt', 3.5, {})).toBe('FILTER EG AMT +3.5');
+    expect(readout(defOf('sub-37'), 'vcf.egAmt', -3.5, {})).toBe('FILTER EG AMT \u22123.5');
+    expect(readout(defOf('sub-37'), 'vcf.egAmt', 0, {})).toBe('FILTER EG AMT 0');
+  });
   it('says a switch is on, and a button lit', () => {
     expect(readout(defOf('behringer-odyssey'), 'vco2.sync', true, {})).toBe('VCO-2 SYNC on');
     expect(readout(defOf('teo-5'), 'osc2.saw', true, {})).toBe('OSC 2 SAW lit');

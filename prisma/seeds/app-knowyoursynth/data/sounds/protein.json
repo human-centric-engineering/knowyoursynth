@@ -39,7 +39,7 @@
         {
           "title": "Sweep the table on each note",
           "module": "env",
-          "why": "Env Amnt sends the wave envelope through the table: at +5 it covers all of it. A quick Decay to a low Sustain brings each note back down.\n- Osc 1 Env Amnt 5\n- Wave Env Decay 6.5 · 1.1 s\n- Wave Env Sustain 2\n- Listen for: each chord starting bright and ringing, then sweeping down to the soft tone.",
+          "why": "Env Amnt sends the wave envelope through the table: at +5 it covers all of it. A quick Decay to a low Sustain brings each note back down.\n- Osc 1 Env Amnt +5\n- Wave Env Decay 6.5 · 1.1 s\n- Wave Env Sustain 2\n- Listen for: each chord starting bright and ringing, then sweeping down to the soft tone.",
           "set": {
             "osc1.env_amnt": 5,
             "wenv.decay": 6.5,
@@ -206,7 +206,7 @@
         {
           "title": "Tear open each note",
           "module": "env",
-          "why": "Env Amnt sends the wave envelope through the sync sweep; a medium Decay brings it back to a Sustain part way up.\n- Osc 1 Env Amnt 4\n- Wave Env Decay 5 · 320 ms\n- Wave Env Sustain 3\n- Listen for: each note starting with a tearing sweep.",
+          "why": "Env Amnt sends the wave envelope through the sync sweep; a medium Decay brings it back to a Sustain part way up.\n- Osc 1 Env Amnt +4\n- Wave Env Decay 5 · 320 ms\n- Wave Env Sustain 3\n- Listen for: each note starting with a tearing sweep.",
           "set": {
             "osc1.env_amnt": 4,
             "wenv.decay": 5,
@@ -529,7 +529,7 @@
         {
           "title": "Close the filter, snap it open",
           "module": "filter",
-          "why": "Cutoff low with some Resonance; the filter envelope opens it on each note and falls quickly back with no Sustain.\n- Cutoff 3.5 · 224 Hz\n- Resonance 3 · 0.30\n- Filter Env Amnt 3\n- Filter Env Decay 4 · 140 ms\n- Listen for: each note snapping open, then dark.",
+          "why": "Cutoff low with some Resonance; the filter envelope opens it on each note and falls quickly back with no Sustain.\n- Cutoff 3.5 · 224 Hz\n- Resonance 3 · 0.30\n- Filter Env Amnt +3\n- Filter Env Decay 4 · 140 ms\n- Listen for: each note snapping open, then dark.",
           "set": {
             "vcf.cutoff": 3.5,
             "vcf.resonance": 3,
@@ -667,7 +667,7 @@
         {
           "title": "Brighter for harder notes",
           "module": "osc",
-          "why": "A little Env Amnt, and with Shift, Vel adds more for harder notes. The wave envelope falls back over its Decay.\n- Osc 1 Env Amnt 1\n- Osc 1 Env Vel 3\n- Wave Env Decay 5 · 320 ms\n- Listen for: hard notes barking brightly, soft ones staying round.",
+          "why": "A little Env Amnt, and with Shift, Vel adds more for harder notes. The wave envelope falls back over its Decay.\n- Osc 1 Env Amnt +1\n- Osc 1 Env Vel +3\n- Wave Env Decay 5 · 320 ms\n- Listen for: hard notes barking brightly, soft ones staying round.",
           "set": {
             "osc1.env_amnt": 1,
             "osc1.env_vel": 3,
@@ -968,7 +968,7 @@
         {
           "title": "A percussive table, swept on each step",
           "module": "osc",
-          "why": "Table 19, Transient, swept by the wave envelope with a short Decay and no Sustain.\n- Osc 1 Table 19 Transient\n- Osc 1 Wave 10\n- Osc 1 Env Amnt 3\n- Wave Env Decay 3 · 60 ms\n- Listen for: each step plinking brightly.",
+          "why": "Table 19, Transient, swept by the wave envelope with a short Decay and no Sustain.\n- Osc 1 Table 19 Transient\n- Osc 1 Wave 10\n- Osc 1 Env Amnt +3\n- Wave Env Decay 3 · 60 ms\n- Listen for: each step plinking brightly.",
           "set": {
             "osc1.table": 19,
             "osc1.wave": 10,

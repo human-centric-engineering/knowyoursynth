@@ -171,7 +171,7 @@
         {
           "title": "Spread and brighten them",
           "module": "filter",
-          "why": "The shared levers act on presets too, which is how CS-80 players changed a preset on the fly.\n- DETUNE CH II 0.5 · +0.1 st: the two brasses beat slightly.\n- BRILLIANCE 1.5: pulled down a little, both channels brighter.\n- Listen for: a more open, ringing fanfare.",
+          "why": "The shared levers act on presets too, which is how CS-80 players changed a preset on the fly.\n- DETUNE CH II 0.5 · +0.1 st: the two brasses beat slightly.\n- BRILLIANCE +1.5: pulled down a little, both channels brighter.\n- Listen for: a more open, ringing fanfare.",
           "set": {
             "tune.detune": 0.5,
             "global.brilliance": 1.5
@@ -913,7 +913,7 @@
         {
           "title": "Balance the brightness",
           "module": "mod",
-          "why": "KEYBOARD CONTROL BRILLIANCE: pulled down brighter, pushed up duller, towards its end of the keyboard.\n- KEYBOARD CONTROL BRILLIANCE LOW −2: the bass mellower.\n- KEYBOARD CONTROL BRILLIANCE HIGH 2: the treble brighter.\n- Listen for: a softer low end and a sparkling top.",
+          "why": "KEYBOARD CONTROL BRILLIANCE: pulled down brighter, pushed up duller, towards its end of the keyboard.\n- KEYBOARD CONTROL BRILLIANCE LOW −2: the bass mellower.\n- KEYBOARD CONTROL BRILLIANCE HIGH +2: the treble brighter.\n- Listen for: a softer low end and a sparkling top.",
           "set": {
             "kbd.brillLow": -2,
             "kbd.brillHigh": 2
@@ -922,7 +922,7 @@
         {
           "title": "Balance the level",
           "module": "mod",
-          "why": "KEYBOARD CONTROL LEVEL works the same way on the volume.\n- KEYBOARD CONTROL LEVEL LOW 2: the bass louder.\n- KEYBOARD CONTROL LEVEL HIGH −2: the treble quieter.\n- Listen for: the low notes carrying, the high notes delicate, the middle unchanged.",
+          "why": "KEYBOARD CONTROL LEVEL works the same way on the volume.\n- KEYBOARD CONTROL LEVEL LOW +2: the bass louder.\n- KEYBOARD CONTROL LEVEL HIGH −2: the treble quieter.\n- Listen for: the low notes carrying, the high notes delicate, the middle unchanged.",
           "set": {
             "kbd.levelLow": 2,
             "kbd.levelHigh": -2

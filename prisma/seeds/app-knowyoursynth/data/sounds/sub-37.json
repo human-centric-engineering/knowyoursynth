@@ -45,7 +45,7 @@
         {
           "title": "Close the filter",
           "module": "filter",
-          "why": "Take the brightness off, and let the cutoff follow the keys.\n- CUTOFF 3.5 · 224 Hz: low, so the bass is dark\n- FILTER EG AMT 2.5: the filter envelope opens it on each note\n- FILTER KB TRACK 5: higher notes stay as bright as low ones\n- Listen for: a darker, rounder tone with a brighter start to each note.",
+          "why": "Take the brightness off, and let the cutoff follow the keys.\n- CUTOFF 3.5 · 224 Hz: low, so the bass is dark\n- FILTER EG AMT +2.5: the filter envelope opens it on each note\n- FILTER KB TRACK 5: higher notes stay as bright as low ones\n- Listen for: a darker, rounder tone with a brighter start to each note.",
           "set": {
             "vcf.cutoff": 3.5,
             "vcf.egAmt": 2.5,
@@ -132,7 +132,7 @@
         {
           "title": "The funk filter",
           "module": "filter",
-          "why": "Close the filter, and give each note a short wah.\n- CUTOFF 4 · 317 Hz: a dark starting point\n- RESONANCE 2: a little bite\n- FILTER EG AMT 3: the envelope opens it\n- FILTER DECAY 5.5 · 160 ms: a quick wah\n- FILTER SUSTAIN 3: settling low\n- Listen for: each note snapping open and closing again.",
+          "why": "Close the filter, and give each note a short wah.\n- CUTOFF 4 · 317 Hz: a dark starting point\n- RESONANCE 2: a little bite\n- FILTER EG AMT +3: the envelope opens it\n- FILTER DECAY 5.5 · 160 ms: a quick wah\n- FILTER SUSTAIN 3: settling low\n- Listen for: each note snapping open and closing again.",
           "set": {
             "vcf.cutoff": 4,
             "vcf.resonance": 2,
@@ -206,7 +206,7 @@
         {
           "title": "Soften it",
           "module": "filter",
-          "why": "Close the filter part way, with a little envelope.\n- CUTOFF 6 · 1.3 kHz: the top taken off\n- FILTER EG AMT 1.5: a slight brightening on each note\n- FILTER DECAY 6.5 · 400 ms: it falls back gently\n- FILTER SUSTAIN 5: to halfway\n- Listen for: a warm, singing lead.",
+          "why": "Close the filter part way, with a little envelope.\n- CUTOFF 6 · 1.3 kHz: the top taken off\n- FILTER EG AMT +1.5: a slight brightening on each note\n- FILTER DECAY 6.5 · 400 ms: it falls back gently\n- FILTER SUSTAIN 5: to halfway\n- Listen for: a warm, singing lead.",
           "set": {
             "vcf.cutoff": 6,
             "vcf.egAmt": 1.5,
@@ -226,7 +226,7 @@
         {
           "title": "Vibrato on the wheel",
           "module": "mod",
-          "why": "MOD 1 follows the mod wheel: give it a little pitch, at a vibrato rate.\n- MOD 1 PITCH AMT 1: about a semitone either way at full\n- LFO 1 RATE 6 · 6.31 Hz: a singer’s vibrato\n- Listen for: nothing until you push the mod wheel, then a vibrato that deepens as it goes up.",
+          "why": "MOD 1 follows the mod wheel: give it a little pitch, at a vibrato rate.\n- MOD 1 PITCH AMT +1: about a semitone either way at full\n- LFO 1 RATE 6 · 6.31 Hz: a singer’s vibrato\n- Listen for: nothing until you push the mod wheel, then a vibrato that deepens as it goes up.",
           "set": {
             "mod1.pitchAmt": 1,
             "lfo1.rate": 6
@@ -290,7 +290,7 @@
         {
           "title": "A brassy filter",
           "module": "filter",
-          "why": "Close the filter a little and add some resonance.\n- CUTOFF 5.5 · 893 Hz: part open\n- RESONANCE 3: a touch of edge\n- FILTER EG AMT 1.5: a brighter start\n- FILTER DECAY 6 · 250 ms: a short fall\n- FILTER SUSTAIN 6: most of the way up\n- Listen for: the intervals sounding like one bright, slightly nasal instrument.",
+          "why": "Close the filter a little and add some resonance.\n- CUTOFF 5.5 · 893 Hz: part open\n- RESONANCE 3: a touch of edge\n- FILTER EG AMT +1.5: a brighter start\n- FILTER DECAY 6 · 250 ms: a short fall\n- FILTER SUSTAIN 6: most of the way up\n- Listen for: the intervals sounding like one bright, slightly nasal instrument.",
           "set": {
             "vcf.cutoff": 5.5,
             "vcf.resonance": 3,
@@ -353,7 +353,7 @@
         {
           "title": "Sweep it with the envelope",
           "module": "mod",
-          "why": "Set MOD 2’s SOURCE to F.EG/PGM and send it to Oscillator 2’s pitch.\n- MOD 2 SOURCE F.EG/PGM: the filter envelope (F.EG/PGM)\n- MOD 2 OSC OSC 2: Oscillator 2 only (press OSC until only 2 lights)\n- MOD 2 PITCH AMT 4: a wide sweep\n- FILTER DECAY 6.5 · 400 ms: how long the sweep takes\n- FILTER SUSTAIN 0: it falls all the way\n- Listen for: each note tearing down from a scream to a buzz.",
+          "why": "Set MOD 2’s SOURCE to F.EG/PGM and send it to Oscillator 2’s pitch.\n- MOD 2 SOURCE F.EG/PGM: the filter envelope (F.EG/PGM)\n- MOD 2 OSC OSC 2: Oscillator 2 only (press OSC until only 2 lights)\n- MOD 2 PITCH AMT +4: a wide sweep\n- FILTER DECAY 6.5 · 400 ms: how long the sweep takes\n- FILTER SUSTAIN 0: it falls all the way\n- Listen for: each note tearing down from a scream to a buzz.",
           "set": {
             "mod2.source": "feg_pgm",
             "mod2.pitchOsc": "osc2",
@@ -420,7 +420,7 @@
         {
           "title": "The gentler slope",
           "module": "filter",
-          "why": "Set the slope to 12 dB, close the filter and let the envelope pluck it.\n- FILTER SLOPE 12 dB: press SLOPE until 12 lights\n- CUTOFF 3 · 159 Hz: low between notes\n- FILTER EG AMT 3.5: a bright attack\n- FILTER DECAY 5.5 · 160 ms: a quick fall\n- FILTER SUSTAIN 0: all the way back\n- Listen for: a pluck that keeps an airy top even as it closes.",
+          "why": "Set the slope to 12 dB, close the filter and let the envelope pluck it.\n- FILTER SLOPE 12 dB: press SLOPE until 12 lights\n- CUTOFF 3 · 159 Hz: low between notes\n- FILTER EG AMT +3.5: a bright attack\n- FILTER DECAY 5.5 · 160 ms: a quick fall\n- FILTER SUSTAIN 0: all the way back\n- Listen for: a pluck that keeps an airy top even as it closes.",
           "set": {
             "vcf.slope": "-12",
             "vcf.cutoff": 3,
@@ -500,7 +500,7 @@
         {
           "title": "A slow filter wave",
           "module": "filter",
-          "why": "Loop the filter envelope too, much more slowly, over a low, resonant filter.\n- CUTOFF 3 · 159 Hz: low\n- RESONANCE 4: a vocal edge\n- FILTER EG AMT 3.5: a wide swell\n- FILTER LOOP lit: the filter envelope repeats\n- FILTER ATTACK 6.5 · 400 ms: a slow rise\n- FILTER DECAY 7 · 630 ms: a slower fall\n- FILTER SUSTAIN 0: all the way down\n- FILTER RELEASE 6 · 250 ms: the swell dies quickly when the key lifts\n- Listen for: the pulses brightening and darkening in long waves.",
+          "why": "Loop the filter envelope too, much more slowly, over a low, resonant filter.\n- CUTOFF 3 · 159 Hz: low\n- RESONANCE 4: a vocal edge\n- FILTER EG AMT +3.5: a wide swell\n- FILTER LOOP lit: the filter envelope repeats\n- FILTER ATTACK 6.5 · 400 ms: a slow rise\n- FILTER DECAY 7 · 630 ms: a slower fall\n- FILTER SUSTAIN 0: all the way down\n- FILTER RELEASE 6 · 250 ms: the swell dies quickly when the key lifts\n- Listen for: the pulses brightening and darkening in long waves.",
           "set": {
             "vcf.cutoff": 3,
             "vcf.resonance": 4,
@@ -570,7 +570,7 @@
         {
           "title": "Sweep the shapes",
           "module": "mod",
-          "why": "MOD 2 starts on VCA LEVEL: press DEST until both WAVE lamps light, and slow LFO 2 right down.\n- MOD 2 DEST OSC 1 + 2 WAVE: OSC 1 and OSC 2 WAVE, both lit\n- MOD 2 AMT 4: most of the way across the shapes\n- LFO 2 RATE 1.5 · 0.28 Hz: a sweep every few seconds\n- Listen for: the tone slowly changing colour, from hollow to buzzy and back.",
+          "why": "MOD 2 starts on VCA LEVEL: press DEST until both WAVE lamps light, and slow LFO 2 right down.\n- MOD 2 DEST OSC 1 + 2 WAVE: OSC 1 and OSC 2 WAVE, both lit\n- MOD 2 AMT +4: most of the way across the shapes\n- LFO 2 RATE 1.5 · 0.28 Hz: a sweep every few seconds\n- Listen for: the tone slowly changing colour, from hollow to buzzy and back.",
           "set": {
             "mod2.dest": "osc1_osc2_wave",
             "mod2.modAmt": 4,
@@ -580,7 +580,7 @@
         {
           "title": "Drift the filter",
           "module": "mod",
-          "why": "Take MOD 1 off the mod wheel (CURSOR to MOD 1 DEPTH), then let it move the cutoff very slowly.\n- MOD 1 MOD WHEEL 0 · 0 %: MOD 1 always on\n- MOD 1 FILTER AMT 1.5: a gentle drift\n- LFO 1 RATE 0.8 · 0.17 Hz: slower than LFO 2\n- CUTOFF 5 · 632 Hz: halfway\n- RESONANCE 3: a little colour\n- Listen for: the brightness drifting out of step with the shape.",
+          "why": "Take MOD 1 off the mod wheel (CURSOR to MOD 1 DEPTH), then let it move the cutoff very slowly.\n- MOD 1 MOD WHEEL 0 · 0 %: MOD 1 always on\n- MOD 1 FILTER AMT +1.5: a gentle drift\n- LFO 1 RATE 0.8 · 0.17 Hz: slower than LFO 2\n- CUTOFF 5 · 632 Hz: halfway\n- RESONANCE 3: a little colour\n- Listen for: the brightness drifting out of step with the shape.",
           "set": {
             "ui.page": "m1d",
             "mod1.wheelDepth": 0,
@@ -648,7 +648,7 @@
         {
           "title": "Pluck each note",
           "module": "filter",
-          "why": "Close the filter, and give each note a short envelope.\n- CUTOFF 4.5 · 448 Hz: dark\n- RESONANCE 2: a little click\n- FILTER EG AMT 2.5: a bright start\n- FILTER DECAY 5 · 100 ms: a quick fall\n- FILTER SUSTAIN 1: to a little above the cutoff, not all the way down\n- AMP DECAY 5.5 · 160 ms: each note dies away\n- AMP SUSTAIN 3: to a third\n- Listen for: tight, plucked sixteenths.",
+          "why": "Close the filter, and give each note a short envelope.\n- CUTOFF 4.5 · 448 Hz: dark\n- RESONANCE 2: a little click\n- FILTER EG AMT +2.5: a bright start\n- FILTER DECAY 5 · 100 ms: a quick fall\n- FILTER SUSTAIN 1: to a little above the cutoff, not all the way down\n- AMP DECAY 5.5 · 160 ms: each note dies away\n- AMP SUSTAIN 3: to a third\n- Listen for: tight, plucked sixteenths.",
           "set": {
             "vcf.cutoff": 4.5,
             "vcf.resonance": 2,
@@ -716,7 +716,7 @@
         {
           "title": "A resonant wah",
           "module": "filter",
-          "why": "Close the filter, add resonance, and let the envelope open it.\n- CUTOFF 3 · 159 Hz: low\n- RESONANCE 4: a vocal peak\n- FILTER EG AMT 4: a wide sweep\n- FILTER DECAY 5.8 · 210 ms: a quick wah\n- FILTER SUSTAIN 1: nearly closed\n- Listen for: every note going “wow”.",
+          "why": "Close the filter, add resonance, and let the envelope open it.\n- CUTOFF 3 · 159 Hz: low\n- RESONANCE 4: a vocal peak\n- FILTER EG AMT +4: a wide sweep\n- FILTER DECAY 5.8 · 210 ms: a quick wah\n- FILTER SUSTAIN 1: nearly closed\n- Listen for: every note going “wow”.",
           "set": {
             "vcf.cutoff": 3,
             "vcf.resonance": 4,
@@ -773,7 +773,7 @@
         {
           "title": "Random steps on the pitch",
           "module": "mod",
-          "why": "Turn MOD 2’s SOURCE to sample and hold, and send it to the pitch.\n- MOD 2 SOURCE Sample and hold: sample and hold\n- LFO 2 RATE 6.5 · 8.91 Hz: a new note this many times a second\n- MOD 2 PITCH AMT 4: over an octave either way\n- Listen for: a stream of random notes from one held key.",
+          "why": "Turn MOD 2’s SOURCE to sample and hold, and send it to the pitch.\n- MOD 2 SOURCE Sample and hold: sample and hold\n- LFO 2 RATE 6.5 · 8.91 Hz: a new note this many times a second\n- MOD 2 PITCH AMT +4: over an octave either way\n- Listen for: a stream of random notes from one held key.",
           "set": {
             "mod2.source": "sample_hold",
             "lfo2.rate": 6.5,
@@ -783,7 +783,7 @@
         {
           "title": "Random brightness too",
           "module": "filter",
-          "why": "Close the filter, add resonance, and send MOD 2 to it.\n- CUTOFF 6 · 1.3 kHz: part open\n- RESONANCE 6: a ringing peak\n- MOD 2 FILTER AMT 2: each step a different brightness\n- Listen for: the bleeps chirping, some bright, some muffled.",
+          "why": "Close the filter, add resonance, and send MOD 2 to it.\n- CUTOFF 6 · 1.3 kHz: part open\n- RESONANCE 6: a ringing peak\n- MOD 2 FILTER AMT +2: each step a different brightness\n- Listen for: the bleeps chirping, some bright, some muffled.",
           "set": {
             "vcf.cutoff": 6,
             "vcf.resonance": 6,
@@ -834,7 +834,7 @@
         {
           "title": "The waves",
           "module": "mod",
-          "why": "Slow LFO 2 right down and let it sweep the filter and the level (MOD 2’s DEST starts at VCA LEVEL).\n- CUTOFF 4 · 317 Hz: dark at rest\n- RESONANCE 3: a little colour\n- LFO 2 RATE 1.5 · 0.28 Hz: a wave every few seconds\n- MOD 2 FILTER AMT 3.5: the wave brightens\n- MOD 2 AMT 3: and swells\n- Listen for: the surf rolling in and drawing back.",
+          "why": "Slow LFO 2 right down and let it sweep the filter and the level (MOD 2’s DEST starts at VCA LEVEL).\n- CUTOFF 4 · 317 Hz: dark at rest\n- RESONANCE 3: a little colour\n- LFO 2 RATE 1.5 · 0.28 Hz: a wave every few seconds\n- MOD 2 FILTER AMT +3.5: the wave brightens\n- MOD 2 AMT +3: and swells\n- Listen for: the surf rolling in and drawing back.",
           "set": {
             "vcf.cutoff": 4,
             "vcf.resonance": 3,
@@ -904,7 +904,7 @@
         {
           "title": "Squelch",
           "module": "filter",
-          "why": "Close the filter, turn the resonance well up and let a short envelope open it.\n- CUTOFF 2.8 · 138 Hz: almost shut\n- RESONANCE 6.5: a strong peak, just under ringing\n- FILTER EG AMT 3.5: each note opens it\n- FILTER DECAY 5.2 · 120 ms: a quick squelch\n- FILTER SUSTAIN 0: shut again\n- Listen for: a rubbery, vocal “yow” on each note.",
+          "why": "Close the filter, turn the resonance well up and let a short envelope open it.\n- CUTOFF 2.8 · 138 Hz: almost shut\n- RESONANCE 6.5: a strong peak, just under ringing\n- FILTER EG AMT +3.5: each note opens it\n- FILTER DECAY 5.2 · 120 ms: a quick squelch\n- FILTER SUSTAIN 0: shut again\n- Listen for: a rubbery, vocal “yow” on each note.",
           "set": {
             "vcf.cutoff": 2.8,
             "vcf.resonance": 6.5,
@@ -1001,7 +1001,7 @@
         {
           "title": "Harder rings longer",
           "module": "mod",
-          "why": "Set MOD 2 to F.EG/PGM, then on the MOD 2 PGM page PGM SRC to VELOCITY, and DEST to EG TIME/PGM.\n- MOD 2 SOURCE F.EG/PGM: F.EG/PGM\n- MOD 2 PGM SRC VELOCITY: VELOCITY: the strength of each key\n- MOD 2 DEST EG TIME / PGM: EG TIME/PGM, with PGM DST at EG TIME\n- MOD 2 AMT 3: harder notes stretch the envelopes\n- Listen for: the accented notes ringing on, the soft ones short and dry.",
+          "why": "Set MOD 2 to F.EG/PGM, then on the MOD 2 PGM page PGM SRC to VELOCITY, and DEST to EG TIME/PGM.\n- MOD 2 SOURCE F.EG/PGM: F.EG/PGM\n- MOD 2 PGM SRC VELOCITY: VELOCITY: the strength of each key\n- MOD 2 DEST EG TIME / PGM: EG TIME/PGM, with PGM DST at EG TIME\n- MOD 2 AMT +3: harder notes stretch the envelopes\n- Listen for: the accented notes ringing on, the soft ones short and dry.",
           "set": {
             "mod2.source": "feg_pgm",
             "ui.page": "m2p",
@@ -1124,7 +1124,7 @@
         {
           "title": "The wobble",
           "module": "mod",
-          "why": "Close the filter and let LFO 2 sweep it through MOD 2.\n- CUTOFF 2.5 · 112 Hz: shut at rest\n- RESONANCE 4: a vowel in the sweep\n- LFO 2 RATE 4 · 1.58 Hz: a slow wobble\n- MOD 2 FILTER AMT 4: a wide sweep\n- Listen for: a “wub, wub” on every note.",
+          "why": "Close the filter and let LFO 2 sweep it through MOD 2.\n- CUTOFF 2.5 · 112 Hz: shut at rest\n- RESONANCE 4: a vowel in the sweep\n- LFO 2 RATE 4 · 1.58 Hz: a slow wobble\n- MOD 2 FILTER AMT +4: a wide sweep\n- Listen for: a “wub, wub” on every note.",
           "set": {
             "vcf.cutoff": 2.5,
             "vcf.resonance": 4,
@@ -1135,7 +1135,7 @@
         {
           "title": "Speed it up from the wheel",
           "module": "mod",
-          "why": "Set MOD 1’s SOURCE to F.EG/PGM, PGM SRC to CONST ON (the MOD 1 PGM page), and DEST to LFO 2 RATE.\n- MOD 1 SOURCE F.EG/PGM: F.EG/PGM\n- MOD 1 PGM SRC CONST ON: CONST ON: a steady amount\n- MOD 1 DEST LFO RATE: LFO 2 RATE\n- MOD 1 AMT 4: up to three octaves faster\n- Listen for: the same slow wobble, until the mod wheel goes up and it races.",
+          "why": "Set MOD 1’s SOURCE to F.EG/PGM, PGM SRC to CONST ON (the MOD 1 PGM page), and DEST to LFO 2 RATE.\n- MOD 1 SOURCE F.EG/PGM: F.EG/PGM\n- MOD 1 PGM SRC CONST ON: CONST ON: a steady amount\n- MOD 1 DEST LFO RATE: LFO 2 RATE\n- MOD 1 AMT +4: up to three octaves faster\n- Listen for: the same slow wobble, until the mod wheel goes up and it races.",
           "set": {
             "mod1.source": "feg_pgm",
             "ui.page": "m1p",
@@ -1200,7 +1200,7 @@
         {
           "title": "Breathe",
           "module": "mod",
-          "why": "Take MOD 1 off the mod wheel (the MOD 1 DEPTH page) and drift the filter slowly.\n- MOD 1 MOD WHEEL 0 · 0 %: MOD 1 always on\n- MOD 1 FILTER AMT 1: a gentle drift\n- LFO 1 RATE 1 · 0.20 Hz: very slow\n- Listen for: the drone slowly opening and closing.",
+          "why": "Take MOD 1 off the mod wheel (the MOD 1 DEPTH page) and drift the filter slowly.\n- MOD 1 MOD WHEEL 0 · 0 %: MOD 1 always on\n- MOD 1 FILTER AMT +1: a gentle drift\n- LFO 1 RATE 1 · 0.20 Hz: very slow\n- Listen for: the drone slowly opening and closing.",
           "set": {
             "ui.page": "m1d",
             "mod1.wheelDepth": 0,
@@ -1260,7 +1260,7 @@
         {
           "title": "Slide and waver",
           "module": "glide",
-          "why": "Switch glide on, and give MOD 2 a little of the cutoff at a vibrato rate.\n- GLIDE ON lit: glide in\n- GLIDE TIME 4 · 800 ms: a slow slide\n- LFO 2 RATE 6 · 6.31 Hz: a vibrato rate\n- MOD 2 FILTER AMT 0.1: a slight waver\n- Listen for: an eerie, wavering glide from note to note.",
+          "why": "Switch glide on, and give MOD 2 a little of the cutoff at a vibrato rate.\n- GLIDE ON lit: glide in\n- GLIDE TIME 4 · 800 ms: a slow slide\n- LFO 2 RATE 6 · 6.31 Hz: a vibrato rate\n- MOD 2 FILTER AMT +0.1: a slight waver\n- Listen for: an eerie, wavering glide from note to note.",
           "set": {
             "glide.on": true,
             "glide.time": 4,

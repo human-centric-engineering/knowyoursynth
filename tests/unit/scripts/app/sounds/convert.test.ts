@@ -19,6 +19,7 @@ import {
 } from '@/scripts/app/sounds/convert';
 import { writeSounds } from '@/scripts/app/sounds/lesson-writer';
 import { presetState } from '@/lib/app/synths/lib/patch';
+import { FAMILIES } from '@/scripts/app/sounds/subharmonicon/families';
 
 const defOf = (id: string): SynthDef => {
   const d = getSynthDef(id);
@@ -180,7 +181,7 @@ describe('toStepSpec', () => {
   const at = (def: SynthDef, st: PresetStep) =>
     presetState(def, { steps: [st], phrase: { bpm: 90, loop: true, steps: [] } }, 0).values;
 
-  it('keeps a second note for a control in the intro, never over the first', () => {
+  it('puts a shorthand line’s note on a control no line names, so a named line keeps its own', () => {
     const cs80 = defOf('cs-80');
     const st: PresetStep = {
       title: 'Swell',
@@ -189,8 +190,9 @@ describe('toStepSpec', () => {
       set: { 'ch1.fa': 9, 'ch1.fd': 8 },
     };
     const { spec, moved } = toStepSpec(cs80, st, at(cs80, st));
-    expect(spec.notes).toEqual({ 'ch1.fd': 'a slow swell' });
-    expect(moved).toEqual(['longer']);
+    // the shorthand line's note goes on the attack, which no line names, so the decay keeps its own
+    expect(spec.notes).toEqual({ 'ch1.fa': 'a slow swell', 'ch1.fd': 'longer' });
+    expect(moved).toEqual([]);
   });
 
   it('keeps what a shorthand line says about controls the step does not set', () => {
@@ -217,6 +219,33 @@ describe('toStepSpec', () => {
     const { spec, moved } = toStepSpec(cs80, st, at(cs80, st));
     expect(spec.notes).toBeUndefined();
     expect(moved).toEqual(['Hold the key 2 s, then 0 % feedback: a ringing tail']);
+  });
+
+  it('takes prose that opens with A for prose, not a shorthand label', () => {
+    const cs80 = defOf('cs-80');
+    const st: PresetStep = {
+      title: 'Fall',
+      module: 'filter',
+      why: 'Fall.\n- A 2.5 s fall is what makes it: the point',
+      set: { 'ch1.fd': 8 },
+    };
+    const { spec, moved } = toStepSpec(cs80, st, at(cs80, st));
+    expect(spec.notes).toBeUndefined();
+    expect(moved).toEqual(['A 2.5 s fall is what makes it: the point']);
+  });
+
+  it('matches one part of a readout of two, as the hand may give only one', () => {
+    // TREMOLO SPEED prints its rate for tremolo and for chorus; the hand gave the chorus one, with DEPTH's
+    const cs80 = defOf('cs-80');
+    const st: PresetStep = {
+      title: 'Chorus',
+      module: 'fx',
+      why: 'Chorus.\n- SPEED 1.26 Hz, DEPTH 60 %: circling slowly',
+      set: { 'trem.speed': 4, 'trem.depth': 6 },
+    };
+    const { spec, moved } = toStepSpec(cs80, st, at(cs80, st));
+    expect(spec.notes).toEqual({ 'trem.depth': 'circling slowly' });
+    expect(moved).toEqual([]);
   });
 
   it('tries a control’s printed name everywhere before its id', () => {
@@ -297,6 +326,8 @@ describe('toSoundSpec', () => {
     const all = library('subharmonicon');
     const sounds = all.filter((s) => !manual.has(s.id));
     expect(all.length - sounds.length).toBe(manual.size);
+    // and every sound its specs write is there
+    expect(sounds).toHaveLength(FAMILIES.flat().length);
     const converted = sounds.map((s) => toSoundSpec(shc, s));
     expect(converted.flatMap((c) => c.moved)).toEqual([]);
     expect(

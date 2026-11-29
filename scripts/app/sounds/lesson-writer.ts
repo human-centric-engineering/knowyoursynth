@@ -114,9 +114,11 @@ export function readout(def: SynthDef, id: string, v: ControlValue, values: Cont
   }
   if (typeof v !== 'number') throw new Error(`${def.id}: ${id} takes a number`);
   const shown = 'fmt' in c && c.fmt ? c.fmt(v, values) : '';
-  return shown && shown !== round(v) && !(c.fmt && onlyRepeats(c, c.fmt, values))
-    ? `${name} ${round(v)} · ${shown}`
-    : `${name} ${round(v)}`;
+  if (shown && shown !== round(v) && !(c.fmt && onlyRepeats(c, c.fmt, values)))
+    return `${name} ${round(v)} · ${shown}`;
+  // the position is all the readout prints: a knob either side of zero keeps its plus (`EG AMT +3.5`), as the fmt it
+  // stands for would show it
+  return `${name} ${c.min < 0 && v > 0 ? '+' : ''}${round(v)}`;
 }
 
 /** A jack's name, as the lesson prints it. */
