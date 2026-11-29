@@ -81,6 +81,17 @@ const MX_CUTOFF_OCT = 9;
 const MX_LFO_OCT = 5;
 /** Envelope times: four octaves, longer for a positive amount (the engine's rate dests are faster for a positive one). */
 const MX_TIME_OCT = 4;
+/**
+ * Keytrack is the key's distance from middle C in octaves, not a source that peaks at 1, so at Amount ±1.00 it tracks
+ * one to one: 12 semitones of pitch, an octave of cutoff or LFO speed per octave played, and half a target's range per
+ * octave elsewhere (the MicroFreak's Key/Arp rule).
+ */
+const keyDepth = (dst: string, full: number): number =>
+  dst === 'pitchAll' || dst === 'pitch1' || dst === 'pitch2'
+    ? 12
+    : dst === 'cutoff' || dst === 'lfoRate' || dst === 'lfo2Rate'
+      ? 1
+      : full * 0.5;
 
 const OX = 212,
   OY = 78; // photo pixel of the view's top-left corner
@@ -1089,7 +1100,7 @@ menu('mod', 'mm.sel', 'Slot', {
 const SOURCES_SAID =
   'the envelopes, the LFOs (also scaled by the mod wheel), the mod wheel, the key played, velocity and a constant are modelled here; aftertouch, pitch bend, MPE, pedals, breath, MIDI CCs, release velocity and the random sources are not, and do nothing';
 const TARGETS_SAID =
-  'Pan, the envelopes’ sustain levels and the Wave envelope’s times are not modelled, and the Filter and Amp envelopes’ time targets move all their times together (Filter Env Dec and Rel move both). LFO1*MW and LFO2*MW reach neither Volume nor Dirt on Ring; on Drive and Bypass nothing reaches Cutoff or Resonance';
+  'Pan, the envelopes’ sustain levels and the Wave envelope’s times are not modelled, and the Filter and Amp envelopes’ time targets move all their times together (Filter Env Dec and Rel move both). LFO1*MW and LFO2*MW reach neither Volume nor Dirt on Ring, a negative amount on Dirt does nothing on Ring, and Keytrack tracks one to one at ±1.00; on Drive and Bypass nothing reaches Cutoff or Resonance';
 for (const k of SLOTS) {
   const sel: ShowCondition = { id: 'mm.sel', eq: k };
   encoder(`mm.s${k}.source`, 1200, 628, 34, 'Source', {
@@ -1634,17 +1645,19 @@ function toEngine(v: ControlValues, ctx: EngineContext): EngineParams {
     const amt = clamp(num(v, `mm.s${k}.amount`), -100, 100) / 100;
     if (!s?.sig || !t?.dst || t.full === undefined) continue;
     if (filterOpen && (t.dst === 'cutoff' || t.dst === 'res')) continue;
+    const depth = amt * (s.v === 'key' ? keyDepth(t.dst, t.full) : t.full);
     if (t.v === 'dirt' && ring) {
-      // on Ring, Dirt is the ring route: the source scales it, as it scales the noise level otherwise
-      if (!s.by) route('ring', 'vcfIn', amt * t.full, s.sig);
+      // on Ring, Dirt is the ring route, scaled by the source. A negative amount cannot be held at silence as the noise
+      // level is, so it is left out rather than turned into the ring tone with its phase flipped.
+      if (!s.by && depth > 0) route(s.sig, 'vcfIn', depth, 'ring');
       continue;
     }
     if (t.v === 'volume') {
       // Volume moves the loudness the Amp envelope gives, so it never opens a note the envelope has shut
-      if (!s.by) route('env2', 'amp', amt * t.full, s.sig);
+      if (!s.by) route(s.sig, 'amp', depth, 'env2');
       continue;
     }
-    route(s.sig, t.dst, amt * t.full, s.by);
+    route(s.sig, t.dst, depth, s.by);
   }
   // Dirt: white noise, or the two oscillators ring-modulated
   const dirt = level10(num(v, 'dirt.level'), DIRT_LEVEL);

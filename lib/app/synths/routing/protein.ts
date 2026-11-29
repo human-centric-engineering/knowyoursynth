@@ -20,13 +20,73 @@ import type { RoutingEdge, RoutingWhen, SynthRouting } from '@/lib/app/synths/co
 import { WHEEL } from '@/lib/app/synths/lib/patch';
 
 const SLOTS = [1, 2, 3, 4, 5, 6, 7, 8];
-/** While any matrix slot's source is one of `values`. */
-const sourceIn = (values: string[]): RoutingWhen => ({
-  any: SLOTS.map((k) => ({ id: `mm.s${k}.source`, in: values })),
+/** The matrix sources and targets the definition models: a slot with any other sends nothing. */
+const SOURCES_ON = [
+  'wenv',
+  'fenv',
+  'aenv',
+  'lfo1',
+  'lfo1mw',
+  'lfo2',
+  'lfo2mw',
+  'mw',
+  'key',
+  'vel',
+  'const',
+];
+const TARGETS_ON = [
+  'wave1',
+  'wave2',
+  'pitch',
+  'o1pitch',
+  'o2pitch',
+  'o1vol',
+  'o2vol',
+  'dirt',
+  'cutoff',
+  'res',
+  'volume',
+  'lfo1speed',
+  'lfo2speed',
+  'fenva',
+  'fenvd',
+  'fenvr',
+  'aenva',
+  'aenvd',
+  'aenvr',
+];
+/** The wheel-scaled LFOs have no second scale left for Volume, so the definition leaves that pair out. */
+const WHEEL_LFOS = ['lfo1mw', 'lfo2mw'];
+const NOT_VOLUME = TARGETS_ON.filter((t) => t !== 'volume');
+/** While some matrix slot pairs one of `sources` with one of `targets`. */
+const slotWhen = (sources: string[], targets: string[]): RoutingWhen => ({
+  any: SLOTS.map((k) => ({
+    all: [
+      { id: `mm.s${k}.source`, in: sources },
+      { id: `mm.s${k}.target`, in: targets },
+    ],
+  })),
 });
-/** While any matrix slot's target is one of `values`. */
-const targetIn = (values: string[]): RoutingWhen => ({
-  any: SLOTS.map((k) => ({ id: `mm.s${k}.target`, in: values })),
+/** While some slot sends a modelled source to one of `targets`. */
+const targetIn = (targets: string[]): RoutingWhen =>
+  targets.includes('volume')
+    ? slotWhen(
+        SOURCES_ON.filter((x) => !WHEEL_LFOS.includes(x)),
+        targets
+      )
+    : slotWhen(SOURCES_ON, targets);
+/** While some slot sends one of `sources` (a wheel-scaled LFO counted only off Volume) to a modelled target. */
+const sourceIn = (sources: string[]): RoutingWhen => ({
+  any: [
+    slotWhen(
+      sources.filter((x) => !WHEEL_LFOS.includes(x)),
+      TARGETS_ON
+    ),
+    slotWhen(
+      sources.filter((x) => WHEEL_LFOS.includes(x)),
+      NOT_VOLUME
+    ),
+  ],
 });
 /** While the filter filters: on LP or HP, not Drive or Bypass. */
 const FILTERING: RoutingWhen = { id: 'vcf.type', in: ['lp', 'hp'] };
@@ -156,7 +216,14 @@ const edges: RoutingEdge[] = [
     signal: 'cv',
     label: 'cutoff',
     when: FILTERING,
-    levels: [{ id: 'vcf.env_amnt', off: 0 }],
+    levels: [
+      {
+        sum: [
+          { id: 'vcf.env_amnt', off: 0 },
+          { id: 'vcf.env_vel', off: 0 },
+        ],
+      },
+    ],
   },
   {
     id: 'c026',
@@ -212,8 +279,22 @@ const edges: RoutingEdge[] = [
   { id: 'c047', from: 'mm', to: 'osc2', signal: 'cv', label: 'pitch', when: targetIn(['o2pitch']) },
   { id: 'c048', from: 'mm', to: 'osc1', signal: 'cv', label: 'level', when: targetIn(['o1vol']) },
   { id: 'c049', from: 'mm', to: 'osc2', signal: 'cv', label: 'level', when: targetIn(['o2vol']) },
-  { id: 'c050', from: 'mm', to: 'vcf', signal: 'cv', label: 'cutoff', when: targetIn(['cutoff']) },
-  { id: 'c051', from: 'mm', to: 'vcf', signal: 'cv', label: 'resonance', when: targetIn(['res']) },
+  {
+    id: 'c050',
+    from: 'mm',
+    to: 'vcf',
+    signal: 'cv',
+    label: 'cutoff',
+    when: { all: [targetIn(['cutoff']), FILTERING] },
+  },
+  {
+    id: 'c051',
+    from: 'mm',
+    to: 'vcf',
+    signal: 'cv',
+    label: 'resonance',
+    when: { all: [targetIn(['res']), FILTERING] },
+  },
   { id: 'c052', from: 'mm', to: 'amp', signal: 'cv', label: 'volume', when: targetIn(['volume']) },
   {
     id: 'c054',

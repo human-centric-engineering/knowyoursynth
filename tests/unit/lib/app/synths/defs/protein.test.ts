@@ -19,6 +19,8 @@ import type {
 } from '@/lib/app/synths/contract';
 import { BANK_BASIC } from '@/lib/app/synths/audio/wavebank';
 import protein from '@/lib/app/synths/defs/protein';
+import { holds } from '@/lib/app/synths/lib/routing';
+import { routing } from '@/lib/app/synths/routing/protein';
 
 const run = (set: ControlValues = {}, ctx: Partial<EngineContext> = {}) =>
   protein.toEngine({ ...protein.init, ...set }, { wheel: 0, patched: {}, ...ctx });
@@ -483,7 +485,7 @@ describe('Protein review round 1', () => {
     const p = run({ 'dirt.type': 'ring', 'dirt.level': 10, ...slot('lfo1', 'dirt', 100) });
     expect(routesTo(p.routes, 'noiseLvl')).toEqual([]);
     expect(routesTo(p.routes, 'vcfIn')).toEqual([
-      { src: 'ring', dst: 'vcfIn', amt: 0.5, by: 'lfo' },
+      { src: 'lfo', dst: 'vcfIn', amt: 0.5, by: 'ring' },
       { src: 'ring', dst: 'vcfIn', amt: 0.5 },
     ]);
     expect(routesTo(run({ ...slot('lfo1', 'dirt', 100) }).routes, 'noiseLvl')).toEqual([
@@ -493,7 +495,7 @@ describe('Protein review round 1', () => {
 
   it('scales the matrix’s Volume by the Amp envelope, so it never opens a shut note', () => {
     expect(run(slot('const', 'volume', 100)).routes).toEqual([
-      { src: 'env2', dst: 'amp', amt: 1, by: 'one' },
+      { src: 'one', dst: 'amp', amt: 1, by: 'env2' },
     ]);
     // a source already scaled by the wheel has no second scale left: left out
     expect(run(slot('lfo1mw', 'volume', 100)).routes).toEqual([]);
@@ -507,5 +509,59 @@ describe('Protein review round 1', () => {
     const amount = protein.controls.find((c) => c.id === 'fx1.amount');
     if (!amount || amount.kind !== 'cont' || !amount.fmt) throw new Error('no Amount readout');
     expect(amount.fmt(5, { ...protein.init, 'fx1.type': 'compr' })).toBe('not used');
+  });
+});
+
+describe('Protein review round 2', () => {
+  const slot = (source: string, target: string, amount: number, k = 1) => ({
+    [`mm.s${k}.source`]: source,
+    [`mm.s${k}.target`]: target,
+    [`mm.s${k}.amount`]: amount,
+  });
+  const edgeLive = (id: string, set: ControlValues): boolean => {
+    const when = routing.edges.find((e) => e.id === id)?.when;
+    if (!when) throw new Error(`${id} has no when`);
+    return holds(when, { ...protein.init, ...set });
+  };
+
+  it('leaves out a negative Dirt amount on Ring, which would sound the ring tone', () => {
+    const p = run({ 'dirt.type': 'ring', 'dirt.level': 0, ...slot('aenv', 'dirt', -100) });
+    expect(routesTo(p.routes, 'vcfIn')).toEqual([]);
+  });
+
+  it('tracks the key one to one at ±1.00: an octave of pitch, cutoff or LFO speed per octave', () => {
+    expect(run(slot('key', 'pitch', 100)).routes).toEqual([
+      { src: 'kbd', dst: 'pitchAll', amt: 12 },
+    ]);
+    expect(run(slot('key', 'cutoff', 50)).routes).toEqual([
+      { src: 'kbd', dst: 'cutoff', amt: 0.5 },
+    ]);
+    expect(run(slot('key', 'lfo2speed', 100)).routes).toEqual([
+      { src: 'kbd', dst: 'lfo2Rate', amt: 1 },
+    ]);
+    // elsewhere, half the target's range per octave
+    expect(run(slot('key', 'res', 100)).routes).toEqual([{ src: 'kbd', dst: 'res', amt: 0.5 }]);
+  });
+
+  it('draws the matrix’s edges only for pairs the engine sends', () => {
+    expect(edgeLive('c052', slot('lfo1', 'volume', 80))).toBe(true);
+    expect(edgeLive('c052', slot('lfo1mw', 'volume', 80))).toBe(false);
+    expect(edgeLive('c037', slot('lfo1mw', 'volume', 80))).toBe(false);
+    expect(edgeLive('c037', slot('lfo1mw', 'cutoff', 80))).toBe(true);
+    expect(edgeLive('c050', slot('lfo1at', 'cutoff', 80))).toBe(false);
+    expect(edgeLive('c050', { ...slot('lfo1', 'cutoff', 80), 'vcf.type': 'drive' })).toBe(false);
+    expect(edgeLive('c050', slot('lfo1', 'cutoff', 80))).toBe(true);
+  });
+
+  it('carries the Filter envelope to the filter for its Vel alone', () => {
+    const levels = routing.edges.find((e) => e.id === 'c025')?.levels;
+    expect(levels).toEqual([
+      {
+        sum: [
+          { id: 'vcf.env_amnt', off: 0 },
+          { id: 'vcf.env_vel', off: 0 },
+        ],
+      },
+    ]);
   });
 });
