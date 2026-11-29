@@ -15,7 +15,7 @@ import { z } from 'zod';
 import { getSynthDef } from '@/lib/app/synths/defs';
 import { PresetSchema } from '@/lib/app/synths/validate';
 import { GENERATED } from '@/scripts/app/sounds/generated';
-import { writeSounds } from '@/scripts/app/sounds/lesson-writer';
+import { writeSounds, type SoundSpec } from '@/scripts/app/sounds/lesson-writer';
 
 const written = vi.hoisted(() => new Map<string, string>());
 const made = vi.hoisted(() => [] as string[]);
@@ -24,6 +24,7 @@ vi.mock('node:fs', async (importOriginal) => {
   return {
     ...fs,
     writeFileSync: (file: string, text: string) => written.set(file, text),
+    rmSync: (file: string) => written.delete(file),
     mkdirSync: (dir: string) => made.push(dir),
     // a spec file a test writes exists only in `written`
     existsSync: (file: string) => written.has(file) || fs.existsSync(file),
@@ -137,22 +138,54 @@ describe('convert-synth.ts as a command', () => {
     expect(lines[1]).toMatch(/^ {2}zc-/);
   });
 
-  it('says how to run it when a synth or task is missing', async () => {
-    const { done } = await runAsCommand('convert-synth', ['0-coast']);
-    await expect(done).rejects.toThrow('usage: convert-synth.ts <synth id> <task, e.g. t-347>');
+  it('exits 0 once it has printed', async () => {
+    const { exit, done } = await runAsCommand('convert-synth', ['0-coast', 't-0']);
+    await done;
+    expect(exit).toHaveBeenCalledWith(0);
+  });
+
+  it('says how to run it, and exits 1, when a synth or task is missing', async () => {
+    const { exit, error, done } = await runAsCommand('convert-synth', ['0-coast']);
+    await done;
+    expect(String(error.mock.calls[0]?.[0])).toContain(
+      'usage: convert-synth.ts <synth id> <task, e.g. t-347>'
+    );
+    expect(exit).toHaveBeenCalledWith(1);
   });
 });
 
 describe('convert-synth.ts', () => {
-  it('writes a spec file that writes the library back as it is', async () => {
+  it('writes a spec file whose specs write back every sound, step and setting of the library', async () => {
     const { convertSynth } = await import('@/scripts/app/sounds/convert-synth');
     // the 0-COAST's sounds are not specs yet, so its spec file does not exist
     const { file, moved } = convertSynth('0-coast', 't-0');
     expect(file).toBe(join(process.cwd(), 'scripts/app/sounds/0-coast/sounds.ts'));
     expect(made).toEqual([join(process.cwd(), 'scripts/app/sounds/0-coast')]);
-    expect(written.get(file)).toContain('export const SOUNDS: SoundSpec[] = [');
+    const src = written.get(file) ?? '';
+    const marker = 'export const SOUNDS: SoundSpec[] = ';
+    expect(src).toContain(marker);
+    // prettier is mocked, so the list is still the JSON the converter printed
+    const specs = z
+      .array(z.custom<SoundSpec>((x) => typeof x === 'object' && x !== null))
+      .parse(JSON.parse(src.slice(src.indexOf(marker) + marker.length).replace(/;\s*$/, '')));
+    const coast = getSynthDef('0-coast');
+    if (!coast) throw new Error('no 0-coast');
+    const back = writeSounds(coast, specs);
+    const shape = (
+      list: { id: string; steps: { set?: unknown; cables?: unknown; unplug?: unknown }[] }[]
+    ) => list.map((x) => [x.id, x.steps.map((st) => [st.set, st.cables, st.unplug])]);
+    expect(shape(back)).toEqual(shape(onDisk('0-coast').sounds));
     expect(moved.length).toBeGreaterThan(0);
     expect(moved[0]).toMatch(/^zc-[a-z0-9-]+ step \d+: /);
+  });
+
+  it('takes its spec file away again when formatting it fails, so the next run is not refused', async () => {
+    const { convertSynth } = await import('@/scripts/app/sounds/convert-synth');
+    prettier.mockImplementationOnce(() => {
+      throw new Error('prettier failed');
+    });
+    expect(() => convertSynth('0-coast', 't-0')).toThrow('prettier failed');
+    expect(written.size).toBe(0);
   });
 
   it('refuses to overwrite specs, which are the source once written', async () => {

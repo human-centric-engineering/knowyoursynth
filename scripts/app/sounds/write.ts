@@ -8,7 +8,7 @@
  * Then run each one's check (`npm run check:synths -- <id> --compare`). See `.context/app/sound-specs.md`. Printing
  * goes through `console`, as every script's does (the `scripts/**` override in `eslint.config.mjs`).
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { getSynthDef } from '@/lib/app/synths/defs';
@@ -43,7 +43,8 @@ export async function main(args: string[]): Promise<void> {
     console.log(`${id}: ${await writeLibrary(id)} sounds written`);
 }
 
-if (process.argv[1] === import.meta.filename)
+// run as a command (the path compared as Node resolves the main module, so a symlinked checkout still runs)
+if (process.argv[1] && realpathSync(process.argv[1]) === import.meta.filename)
   main(process.argv.slice(2)).then(
     () => process.exit(0),
     (e: unknown) => {

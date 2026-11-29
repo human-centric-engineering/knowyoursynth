@@ -46,6 +46,8 @@ export interface SoundSpec {
   level: 1 | 2 | 3;
   blurb: string;
   how: string;
+  /** Designed by the tutor (`Preset.ai`). */
+  ai?: true;
   /** The riff's tempo. */
   bpm: number;
   /** `false` plays the riff once; it loops when left out. */
@@ -152,6 +154,7 @@ export function writeSounds(def: SynthDef, specs: SoundSpec[]): Preset[] {
       steps,
       context: s.context,
       tweaks: s.tweaks,
+      ...(s.ai && { ai: true }),
     };
   });
 }

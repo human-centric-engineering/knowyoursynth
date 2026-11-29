@@ -19,9 +19,12 @@ export interface Moved {
 
 const LISTEN = '- Listen for: ';
 
-/** A readout line's head and its note: the note starts at the first `: ` not preceded by a space (`I 50 : II 50: …`). */
+/**
+ * A readout line's head and its note: the note starts at the first `: ` not preceded by a space (`I 50 : II 50: …`)
+ * and not followed by a number, which is a readout's own (`Ratio: 3/2`). A note is prose.
+ */
 export function splitNote(line: string): { head: string; note: string } {
-  const m = /\S: /.exec(line);
+  const m = /\S: (?![\d+\u2212-])/.exec(line);
   if (!m) return { head: line, note: '' };
   const at = m.index + 1;
   return { head: line.slice(0, at), note: line.slice(at + 2).trim() };
@@ -37,6 +40,20 @@ function namesOf(def: SynthDef, id: string): string[] {
     .sort((a, b) => b.length - a.length);
 }
 
+/** Whether `text` holds `name` as whole words: `in` is not in `Lines`. */
+const hasWords = (text: string, name: string): boolean => {
+  let from = 0;
+  for (;;) {
+    const k = text.indexOf(name, from);
+    if (k < 0) return false;
+    const before = text[k - 1];
+    const after = text[k + name.length];
+    if (!(before && /[\p{L}\p{N}]/u.test(before)) && !(after && /[\p{L}\p{N}]/u.test(after)))
+      return true;
+    from = k + 1;
+  }
+};
+
 /** Whether a line describes one of the step's cables: it names both ends (`Voltage MATH OUT 1 into DYNAMICS CV`). */
 function namesCable(
   def: SynthDef,
@@ -48,7 +65,7 @@ function namesCable(
     const j = def.jacks.find((x) => x.id === id);
     return [j?.name, j?.label].filter((x): x is string => !!x).map((x) => x.toLowerCase());
   };
-  return pairs.some(([a, b]) => [a, b].every((id) => names(id).some((n) => h.includes(n))));
+  return pairs.some(([a, b]) => [a, b].every((id) => names(id).some((n) => hasWords(h, n))));
 }
 
 const isUi = (def: SynthDef, id: string): boolean =>
@@ -80,23 +97,27 @@ export function toStepSpec(def: SynthDef, st: PresetStep): { spec: StepSpec; mov
       l.startsWith('- Unplug ') ||
       namesCable(def, splitNote(l).head, [...(st.cables ?? []), ...(st.unplug ?? [])])
     ) {
+      // `- Unplug (Default patch): A from B; C from D.` lists the cables, which the writer prints again: not a note
       const { note } = splitNote(l);
       if (note && !l.startsWith('- Unplug (Default patch)')) moved.push(note);
     } else readouts.push(l.slice(2));
   }
   // Pin each readout control to a line: the lines and the controls go in the same order, so each control takes the
-  // next line that names it, or else stays on the line the control before it took.
+  // next line that names it, or else stays on the line the control before it took. A line's note goes on a control
+  // the line names, never on one only carried onto it, which may not be in its text at all.
   const ids = Object.keys(st.set ?? {}).filter((id) => !isUi(def, id));
   const lineOf: Record<string, number> = {};
+  const named = new Set<string>();
   let at = 0;
   for (const id of ids) {
     // the longest name first, so `Lines Volume` is not taken for the `Volume` of the line before it
     for (const n of namesOf(def, id)) {
       const found = readouts.findIndex(
-        (l, k) => k >= at && splitNote(l).head.toLowerCase().includes(n)
+        (l, k) => k >= at && hasWords(splitNote(l).head.toLowerCase(), n)
       );
       if (found >= 0) {
         at = found;
+        named.add(id);
         break;
       }
     }
@@ -105,7 +126,7 @@ export function toStepSpec(def: SynthDef, st: PresetStep): { spec: StepSpec; mov
   const notes: Record<string, string> = {};
   readouts.forEach((l, k) => {
     const { note } = splitNote(l);
-    const mine = ids.filter((id) => lineOf[id] === k);
+    const mine = ids.filter((id) => lineOf[id] === k && named.has(id));
     if (!mine.length) moved.push(l);
     else if (note) notes[mine[mine.length - 1]] = note;
   });
@@ -139,6 +160,7 @@ export function toSoundSpec(def: SynthDef, s: Preset): { spec: SoundSpec; moved:
     level: s.level,
     blurb: s.blurb,
     how: s.how,
+    ...(s.ai && { ai: true }),
     bpm: s.phrase.bpm,
     ...(s.phrase.loop === false && { loop: false as const }),
     riff: s.phrase.steps,

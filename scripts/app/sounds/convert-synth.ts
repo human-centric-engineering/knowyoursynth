@@ -7,7 +7,7 @@
  *
  * It refuses to overwrite a spec file: after conversion the specs are the source. See `.context/app/sound-specs.md`.
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { z } from 'zod';
@@ -37,17 +37,36 @@ export function convertSynth(id: string, task: string): { file: string; moved: s
       task
     )
   );
-  execFileSync('npx', ['prettier', '--write', file], { cwd: ROOT, stdio: 'ignore' });
+  try {
+    execFileSync('npx', ['prettier', '--write', file], { cwd: ROOT, stdio: 'ignore' });
+  } catch (e) {
+    // a spec file left behind would refuse the next run as if it were the source
+    rmSync(file);
+    throw e;
+  }
   const moved = converted.flatMap((c) =>
     c.moved.map((m) => `${m.sound} step ${m.step}: ${m.text}`)
   );
   return { file, moved };
 }
 
-if (process.argv[1] === import.meta.filename) {
-  const [id, task] = process.argv.slice(2);
+/** The command: prints the spec file and every piece of text it moved. */
+export function main(args: string[]): void {
+  const [id, task] = args;
   if (!id || !task) throw new Error('usage: convert-synth.ts <synth id> <task, e.g. t-347>');
   const { file, moved } = convertSynth(id, task);
   console.log(`${file} written; ${moved.length} pieces of text moved into an intro`);
   for (const m of moved) console.log(`  ${m}`);
+}
+
+// run as a command (the path compared as Node resolves the main module, so a symlinked checkout still runs), and
+// exit, as a script that loads the definitions can otherwise stay open
+if (process.argv[1] && realpathSync(process.argv[1]) === import.meta.filename) {
+  try {
+    main(process.argv.slice(2));
+    process.exit(0);
+  } catch (e) {
+    console.error(e);
+    process.exit(1);
+  }
 }

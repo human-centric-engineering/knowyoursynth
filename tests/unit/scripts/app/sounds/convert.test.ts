@@ -44,6 +44,12 @@ describe('splitNote', () => {
       note: 'both channels',
     });
   });
+  it('leaves a colon followed by a number in the head, as a readout’s own', () => {
+    expect(splitNote('MODE 2 · Ratio: 3/2: bright')).toEqual({
+      head: 'MODE 2 · Ratio: 3/2',
+      note: 'bright',
+    });
+  });
   it('leaves a line with no note whole', () => {
     expect(splitNote('CUTOFF 3.5 · 224 Hz')).toEqual({ head: 'CUTOFF 3.5 · 224 Hz', note: '' });
   });
@@ -86,6 +92,28 @@ describe('toStepSpec', () => {
     expect(moved).toEqual(['and then', 'SOMETHING ELSE 3: a thing']);
   });
 
+  it('puts a line’s note on the control it names, not on one carried onto it unnamed', () => {
+    const st: PresetStep = {
+      title: 'Two',
+      module: 'mixer',
+      why: 'Both.\n- BALANCE 0: fully FUND',
+      set: { 'balance.amount': 0, 'dynamics.amount': 8 },
+    };
+    expect(toStepSpec(coast, st).spec.notes).toEqual({ 'balance.amount': 'fully FUND' });
+  });
+
+  it('reads a jack’s name as whole words, so a readout is not taken for a cable', () => {
+    // the line holds `balance in` and `square`, the two jacks' labels, only inside longer words
+    const st: PresetStep = {
+      title: 'Patch',
+      module: 'patch',
+      why: 'Patch.\n- BALANCE INNER SQUARES 0: fundamental only',
+      set: { 'balance.amount': 0 },
+      cables: [['j.square', 'j.balance_in']],
+    };
+    expect(toStepSpec(coast, st).spec.notes).toEqual({ 'balance.amount': 'fundamental only' });
+  });
+
   it('drops the Default patch’s unplug list, which the writer prints again', () => {
     const st: PresetStep = {
       title: 'Clear',
@@ -118,6 +146,13 @@ describe('toSoundSpec', () => {
         converted.map((c) => c.spec)
       )
     ).toEqual(sounds);
+  });
+
+  it('keeps a sound the tutor designed marked so', () => {
+    const s = soundOf('crema', 'cr-string-machine');
+    const { spec } = toSoundSpec(defOf('crema'), { ...s, ai: true });
+    expect(spec.ai).toBe(true);
+    expect(writeSounds(defOf('crema'), [spec])[0]).toEqual({ ...s, ai: true });
   });
 
   it('keeps a riff that plays once', () => {
