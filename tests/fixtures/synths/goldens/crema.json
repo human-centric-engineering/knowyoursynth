@@ -1894,122 +1894,10 @@
         "vca": { "bias": 0, "envSrc": "env2", "gain": 0 }
       }
     },
-    "tex.depth=-5": {
-      "fx": {
-        "mode": "insert",
-        "routing": 1,
-        "slots": [
-          {
-            "alg": "phaser",
-            "level": 1,
-            "p": {
-              "ATK": 20,
-              "BAS": 300,
-              "DEP": 100,
-              "ENV": 0,
-              "HLD": 50,
-              "MIX": 50,
-              "PHS": 0,
-              "REL": 200,
-              "RES": 60,
-              "SPD": 0.7,
-              "STG": 6,
-              "WAV": 0
-            }
-          },
-          { "alg": null },
-          { "alg": null },
-          { "alg": null }
-        ]
-      }
-    },
-    "tex.depth=-2.5": {
-      "fx": {
-        "mode": "insert",
-        "routing": 1,
-        "slots": [
-          {
-            "alg": "phaser",
-            "level": 1,
-            "p": {
-              "ATK": 20,
-              "BAS": 300,
-              "DEP": 50,
-              "ENV": 0,
-              "HLD": 50,
-              "MIX": 50,
-              "PHS": 0,
-              "REL": 200,
-              "RES": 30,
-              "SPD": 0.4,
-              "STG": 6,
-              "WAV": 0
-            }
-          },
-          { "alg": null },
-          { "alg": null },
-          { "alg": null }
-        ]
-      }
-    },
-    "tex.depth=2.5": {
-      "fx": {
-        "mode": "insert",
-        "routing": 1,
-        "slots": [
-          {
-            "alg": "phaser",
-            "level": 1,
-            "p": {
-              "ATK": 20,
-              "BAS": 300,
-              "DEP": 50,
-              "ENV": 0,
-              "HLD": 50,
-              "MIX": 50,
-              "PHS": 0,
-              "REL": 200,
-              "RES": 30,
-              "SPD": 0.4,
-              "STG": 6,
-              "WAV": 0
-            }
-          },
-          { "alg": null },
-          { "alg": null },
-          { "alg": null }
-        ]
-      }
-    },
-    "tex.depth=5": {
-      "fx": {
-        "mode": "insert",
-        "routing": 1,
-        "slots": [
-          {
-            "alg": "phaser",
-            "level": 1,
-            "p": {
-              "ATK": 20,
-              "BAS": 300,
-              "DEP": 100,
-              "ENV": 0,
-              "HLD": 50,
-              "MIX": 50,
-              "PHS": 0,
-              "REL": 200,
-              "RES": 60,
-              "SPD": 0.7,
-              "STG": 6,
-              "WAV": 0
-            }
-          },
-          { "alg": null },
-          { "alg": null },
-          { "alg": null }
-        ]
-      }
-    },
+    "tex.depth=-5": {},
+    "tex.depth=-2.5": {},
+    "tex.depth=2.5": {},
+    "tex.depth=5": {},
     "tenv.sel=\"wave\"": {},
     "tenv.sel=\"filter\"": {},
     "tenv.sel=\"mod\"": {},
@@ -4953,54 +4841,10 @@
         "vca": { "bias": 0, "envSrc": "env2", "gain": 0 }
       }
     },
-    "ens.amount=2.5": {
-      "fx": {
-        "mode": "insert",
-        "routing": 1,
-        "slots": [
-          { "alg": null },
-          { "alg": "ensemble", "level": 1, "p": { "AMT": 25, "TYP": "Strings" } },
-          { "alg": null },
-          { "alg": null }
-        ]
-      }
-    },
-    "ens.amount=5": {
-      "fx": {
-        "mode": "insert",
-        "routing": 1,
-        "slots": [
-          { "alg": null },
-          { "alg": "ensemble", "level": 1, "p": { "AMT": 50, "TYP": "Strings" } },
-          { "alg": null },
-          { "alg": null }
-        ]
-      }
-    },
-    "ens.amount=7.5": {
-      "fx": {
-        "mode": "insert",
-        "routing": 1,
-        "slots": [
-          { "alg": null },
-          { "alg": "ensemble", "level": 1, "p": { "AMT": 75, "TYP": "Strings" } },
-          { "alg": null },
-          { "alg": null }
-        ]
-      }
-    },
-    "ens.amount=10": {
-      "fx": {
-        "mode": "insert",
-        "routing": 1,
-        "slots": [
-          { "alg": null },
-          { "alg": "ensemble", "level": 1, "p": { "AMT": 100, "TYP": "Strings" } },
-          { "alg": null },
-          { "alg": null }
-        ]
-      }
-    },
+    "ens.amount=2.5": {},
+    "ens.amount=5": {},
+    "ens.amount=7.5": {},
+    "ens.amount=10": {},
     "ens.type=\"Str+Ch\"": {},
     "ens.type=\"Chorus\"": {},
     "tex_mix.volume=2.5": {
@@ -7726,122 +7570,10 @@
         "vca": { "bias": 0, "envSrc": "env2", "gain": 0 }
       }
     },
-    "patched:* tex.depth=-5": {
-      "fx": {
-        "mode": "insert",
-        "routing": 1,
-        "slots": [
-          {
-            "alg": "phaser",
-            "level": 1,
-            "p": {
-              "ATK": 20,
-              "BAS": 300,
-              "DEP": 100,
-              "ENV": 0,
-              "HLD": 50,
-              "MIX": 50,
-              "PHS": 0,
-              "REL": 200,
-              "RES": 60,
-              "SPD": 0.7,
-              "STG": 6,
-              "WAV": 0
-            }
-          },
-          { "alg": null },
-          { "alg": null },
-          { "alg": null }
-        ]
-      }
-    },
-    "patched:* tex.depth=-2.5": {
-      "fx": {
-        "mode": "insert",
-        "routing": 1,
-        "slots": [
-          {
-            "alg": "phaser",
-            "level": 1,
-            "p": {
-              "ATK": 20,
-              "BAS": 300,
-              "DEP": 50,
-              "ENV": 0,
-              "HLD": 50,
-              "MIX": 50,
-              "PHS": 0,
-              "REL": 200,
-              "RES": 30,
-              "SPD": 0.4,
-              "STG": 6,
-              "WAV": 0
-            }
-          },
-          { "alg": null },
-          { "alg": null },
-          { "alg": null }
-        ]
-      }
-    },
-    "patched:* tex.depth=2.5": {
-      "fx": {
-        "mode": "insert",
-        "routing": 1,
-        "slots": [
-          {
-            "alg": "phaser",
-            "level": 1,
-            "p": {
-              "ATK": 20,
-              "BAS": 300,
-              "DEP": 50,
-              "ENV": 0,
-              "HLD": 50,
-              "MIX": 50,
-              "PHS": 0,
-              "REL": 200,
-              "RES": 30,
-              "SPD": 0.4,
-              "STG": 6,
-              "WAV": 0
-            }
-          },
-          { "alg": null },
-          { "alg": null },
-          { "alg": null }
-        ]
-      }
-    },
-    "patched:* tex.depth=5": {
-      "fx": {
-        "mode": "insert",
-        "routing": 1,
-        "slots": [
-          {
-            "alg": "phaser",
-            "level": 1,
-            "p": {
-              "ATK": 20,
-              "BAS": 300,
-              "DEP": 100,
-              "ENV": 0,
-              "HLD": 50,
-              "MIX": 50,
-              "PHS": 0,
-              "REL": 200,
-              "RES": 60,
-              "SPD": 0.7,
-              "STG": 6,
-              "WAV": 0
-            }
-          },
-          { "alg": null },
-          { "alg": null },
-          { "alg": null }
-        ]
-      }
-    },
+    "patched:* tex.depth=-5": {},
+    "patched:* tex.depth=-2.5": {},
+    "patched:* tex.depth=2.5": {},
+    "patched:* tex.depth=5": {},
     "patched:* tenv.sel=\"wave\"": {},
     "patched:* tenv.sel=\"filter\"": {},
     "patched:* tenv.sel=\"mod\"": {},
@@ -10785,54 +10517,10 @@
         "vca": { "bias": 0, "envSrc": "env2", "gain": 0 }
       }
     },
-    "patched:* ens.amount=2.5": {
-      "fx": {
-        "mode": "insert",
-        "routing": 1,
-        "slots": [
-          { "alg": null },
-          { "alg": "ensemble", "level": 1, "p": { "AMT": 25, "TYP": "Strings" } },
-          { "alg": null },
-          { "alg": null }
-        ]
-      }
-    },
-    "patched:* ens.amount=5": {
-      "fx": {
-        "mode": "insert",
-        "routing": 1,
-        "slots": [
-          { "alg": null },
-          { "alg": "ensemble", "level": 1, "p": { "AMT": 50, "TYP": "Strings" } },
-          { "alg": null },
-          { "alg": null }
-        ]
-      }
-    },
-    "patched:* ens.amount=7.5": {
-      "fx": {
-        "mode": "insert",
-        "routing": 1,
-        "slots": [
-          { "alg": null },
-          { "alg": "ensemble", "level": 1, "p": { "AMT": 75, "TYP": "Strings" } },
-          { "alg": null },
-          { "alg": null }
-        ]
-      }
-    },
-    "patched:* ens.amount=10": {
-      "fx": {
-        "mode": "insert",
-        "routing": 1,
-        "slots": [
-          { "alg": null },
-          { "alg": "ensemble", "level": 1, "p": { "AMT": 100, "TYP": "Strings" } },
-          { "alg": null },
-          { "alg": null }
-        ]
-      }
-    },
+    "patched:* ens.amount=2.5": {},
+    "patched:* ens.amount=5": {},
+    "patched:* ens.amount=7.5": {},
+    "patched:* ens.amount=10": {},
     "patched:* ens.type=\"Str+Ch\"": {},
     "patched:* ens.type=\"Chorus\"": {},
     "patched:* tex_mix.volume=2.5": {

@@ -985,7 +985,6 @@ export function createMacroOsc(sr: number): MacroOsc {
       Math.max(1, reg.saw + reg.sq + reg.sub + octLvl);
     let y = src * reg.dry;
     for (let k = 0; k < 3; k++) {
-      if (!reg.g[k]) continue;
       const j = bank * 4 + k;
       const v3 = src - stIc2[j];
       const v1 = stA1[j] * stIc1[j] + stA2[j] * v3;

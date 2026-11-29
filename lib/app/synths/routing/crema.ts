@@ -372,7 +372,7 @@ export const routing: SynthRouting = {
       passes: true,
       controls: ['ens.amount', 'ens.type'],
       description:
-        'The Streichfett ensemble: three delay lines swept a third of a cycle apart, Strings, Str+Ch or Chorus. Drawn as on the hardware, Texture’s alone; in the app it takes both engines’ sum, Lines too, with Texture’s phaser before it',
+        'The Streichfett ensemble: three delay lines swept a third of a cycle apart, Strings, Str+Ch or Chorus. Drawn as on the hardware, Texture’s alone; in the app, while Texture sounds, it takes both engines’ sum, Lines too, with Texture’s phaser before it.',
     },
     {
       id: 'tex_mix',

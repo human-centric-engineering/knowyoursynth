@@ -269,6 +269,8 @@ describe('Crema effects', () => {
     expect(s.map((x) => x.alg)).toEqual(['phaser', 'ensemble', null, null]);
     expect(s[0]).toMatchObject({ p: { MIX: 50, DEP: 100, RES: 60, SPD: 0.7 } });
     expect(s[1]).toEqual({ alg: 'ensemble', level: 1, p: { AMT: 70, TYP: 'Strings' } });
+    // with Texture silent, neither is heard: they are Texture's
+    expect(slots({ 'tex.depth': -5, 'ens.amount': 7 })).toEqual([]);
     // the wavetables have no phaser
     expect(slots({ ...TEX_ON, 'tex.type': 'wt1', 'tex.depth': 5 })).toEqual([]);
   });
