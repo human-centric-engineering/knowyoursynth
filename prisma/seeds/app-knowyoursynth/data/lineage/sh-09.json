@@ -1,0 +1,51 @@
+{
+  "synth": "sh-09",
+  "title": "Roland’s SH line, from the SH-1000 to the SH-09",
+  "intro": "The SH-09 is the cheap end of Roland’s first run of SH monosynths. It was derived from the SH-1 with costs cut, and shares its filter, VCA and envelope circuits with the SH-2. It was the first synthesizer sold in Japan for under 100,000 yen, and over 8,000 were sold in three years. Sources disagree on its date: some give autumn 1978, others 1980.",
+  "timeline": [
+    {
+      "year": "1973",
+      "name": "Roland SH-1000",
+      "text": "Roland’s first synthesizer, and the first made in Japan: a monosynth with preset voices beside its own panel."
+    },
+    {
+      "year": "1978",
+      "name": "Roland SH-1",
+      "text": "A one-oscillator monosynth with a sub-oscillator, the design the SH-09 was cut down from."
+    },
+    {
+      "year": "1978–80",
+      "name": "Roland SH-09",
+      "tag": "This synth",
+      "text": "One VCO with a sub-oscillator, a 24 dB low-pass filter, one ADSR and an LFO with delayed vibrato, on a 32-key case with CV and gate in and out. Sold alongside the RS-09 Organ/Strings and the SA-09 Saturn."
+    },
+    {
+      "year": "1979",
+      "name": "Roland SH-2",
+      "text": "Two oscillators and a sub-oscillator, with the same filter, VCA and envelope circuits as the SH-09."
+    },
+    {
+      "year": "1982",
+      "name": "Roland SH-101",
+      "text": "The SH line’s best-known successor: one oscillator with a sub-oscillator again, now with a sequencer, an arpeggiator and a strap-on grip."
+    }
+  ],
+  "relatives": [
+    {
+      "name": "Roland SH-2",
+      "years": "1979",
+      "text": "Its two-oscillator sibling, built round the same filter, VCA and envelope."
+    },
+    {
+      "name": "Roland SH-1",
+      "years": "1978",
+      "text": "The fuller one-oscillator monosynth it was derived from, with costs cut."
+    },
+    {
+      "name": "Roland System-100M",
+      "years": "1979",
+      "text": "Roland’s modular system, whose filter uses the same four BA662 transconductance stages as the SH-09’s."
+    }
+  ],
+  "note": "Players reported using it include Orbital, Vince Clarke, OMD and 808 State (Vintage Synth Explorer), and Ladytron’s Daniel Hunt, who said it was all over their first album."
+}

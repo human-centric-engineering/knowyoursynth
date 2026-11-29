@@ -653,6 +653,7 @@
       "year": "1978",
       "kind": "mono",
       "people": ["ikutaro-kakehashi"],
+      "app": ["sh-09"],
       "text": "A small, cheap one-oscillator Roland monosynth with a sub-oscillator and a resonant filter, sold as an entry-level instrument."
     },
     {

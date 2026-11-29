@@ -1,0 +1,809 @@
+{
+  "synth": "sh-09",
+  "version": 1,
+  "sounds": [
+    {
+      "id": "sh09-lead-motion",
+      "name": "Lead in Motion",
+      "ref": "A pulse lead that narrows as each note is held, with vibrato coming in late, a solo voice of late-1970s Japanese synth pop",
+      "artist": "Synth-pop",
+      "tags": ["lead", "70s", "pwm"],
+      "level": 2,
+      "blurb": "A singing pulse lead whose tone thins on long notes before the vibrato arrives.",
+      "how": "The VCO’s pulse width is set by the envelope: a slow attack narrows the pulse over half a second, so short notes stay round and long ones turn nasal. The VCA is on GATE, so the volume ignores that slow attack and every note speaks at once. The delayed sine adds vibrato only after the sweep.",
+      "phrase": {
+        "bpm": 84,
+        "loop": true,
+        "steps": [
+          [0, 69, 0.9],
+          [1, 72, 0.9],
+          [2, 74, 2.7],
+          [5, 72, 0.45],
+          [5.5, 74, 0.45],
+          [6, 76, 0.9],
+          [7, 74, 0.9],
+          [8, 72, 1.8],
+          [10, 69, 3.6]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A pulse swept by the envelope",
+          "module": "osc",
+          "why": "WAVEFORM to Pulse Width Mod. and the PWM switch to ENV: the envelope now narrows the pulse from square, as far as PULSE WIDTH allows.\n- Waveform Pulse Width Mod.\n- Pulse width mod source ENV\n- Pulse width 7\n- Cutoff frequency 7 · 2.0 kHz\n- Resonance 2\n- Listen for: a thin, reedy tone on every note: with the attack at 0 the sweep is instant.",
+          "set": {
+            "vco.wave": "pwm",
+            "vco.pwmMode": "env",
+            "vco.pw": 7,
+            "vcf.cutoff": 7,
+            "vcf.res": 2
+          }
+        },
+        {
+          "title": "Slow the sweep, keep the notes sharp",
+          "module": "env",
+          "why": "A slow attack makes the narrowing take half a second. With the VCA on GATE the loudness does not follow it, so notes still start at once.\n- Envelope A 8 · 520 ms\n- VCA mode GATE\n- Envelope trigger mode GATE\n- Listen for: each held note starting hollow and thinning out; quick notes stay round.",
+          "set": {
+            "env.attack": 8,
+            "vca.mode": "gate",
+            "env.mode": "gate"
+          }
+        },
+        {
+          "title": "Vibrato after the sweep",
+          "module": "lfo",
+          "why": "A little VCO MOD with the sine, held back by DELAY TIME, so the vibrato arrives once the tone has settled.\n- Modulator rate 6.5 · 4.61 Hz\n- Modulator delay time 6 · 900 ms\n- VCO MOD 2\n- Listen for: long notes beginning still and starting to waver near their end.",
+          "set": {
+            "lfo.rate": 6.5,
+            "lfo.delay": 6,
+            "vco.mod": 2
+          }
+        }
+      ],
+      "context": {
+        "vco.pwmMode": "In this sound: the envelope narrows the pulse on each note."
+      },
+      "tweaks": [
+        {
+          "id": "mix.sub",
+          "try": "Raise SUB OSC to 5 with the sub on 2 OCT DOWN",
+          "hear": "More weight under the lead, though the sweep is harder to hear."
+        },
+        {
+          "id": "lfo.delay",
+          "try": "Lower DELAY TIME to 0",
+          "hear": "The vibrato on from the first instant of every note."
+        }
+      ]
+    },
+    {
+      "id": "sh09-fusion-lead",
+      "name": "Fusion Lead",
+      "ref": "A bright square lead with deep delayed vibrato and octave bends, the soaring monosynth solos of 1970s jazz fusion",
+      "artist": "Jazz fusion",
+      "tags": ["lead", "70s", "fusion"],
+      "level": 2,
+      "blurb": "A bright, speaking square lead with deep vibrato and octave bends on the lever.",
+      "how": "A square wave through a half-open filter that the envelope flicks open on every note. GATE + TRIG gives each note its own attack, so fast runs speak clearly. A deep delayed vibrato swells on long notes, and the bender is set to reach an octave.",
+      "phrase": {
+        "bpm": 132,
+        "loop": true,
+        "steps": [
+          [0, 72, 0.45],
+          [0.5, 74, 0.45],
+          [1, 75, 0.45],
+          [1.5, 77, 0.45],
+          [2, 79, 0.45],
+          [2.5, 82, 0.45],
+          [3, 79, 0.45],
+          [3.5, 77, 0.45],
+          [4, 79, 3.6],
+          [8, 77, 0.45],
+          [8.5, 75, 0.45],
+          [9, 74, 0.45],
+          [9.5, 72, 0.45],
+          [10, 70, 1.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A square that speaks on every note",
+          "module": "filter",
+          "why": "The square wave, with the filter part-closed and the envelope opening it a little at each attack.\n- Waveform Square\n- Cutoff frequency 5.5 · 654 Hz\n- Resonance 3\n- VCF ENV 4\n- Envelope D 6 · 330 ms\n- Envelope S 7 · 70 %\n- Envelope R 3 · 26 ms\n- Listen for: a bright edge at the start of each note that settles into a hollow tone.",
+          "set": {
+            "vco.wave": "square",
+            "vcf.cutoff": 5.5,
+            "vcf.res": 3,
+            "vcf.env": 4,
+            "env.decay": 6,
+            "env.sustain": 7,
+            "env.release": 3
+          }
+        },
+        {
+          "title": "Deep, late vibrato",
+          "module": "lfo",
+          "why": "More VCO MOD than usual, delayed, so fast notes stay clean and only held ones swing.\n- Modulator rate 7 · 5.87 Hz\n- Modulator delay time 5 · 750 ms\n- VCO MOD 3\n- Listen for: the long note in the middle bursting into a wide vibrato.",
+          "set": {
+            "lfo.rate": 7,
+            "lfo.delay": 5,
+            "vco.mod": 3
+          }
+        },
+        {
+          "title": "Set the bender to an octave",
+          "module": "mod",
+          "why": "Bender VCO sensitivity fully up: the lever, here the pitch wheel, bends a whole octave either way.\n- Bender VCO sensitivity 10\n- Listen for: push the pitch wheel all the way up on a held note: an octave swoop.",
+          "set": {
+            "bend.vco": 10
+          }
+        }
+      ],
+      "context": {
+        "bend.vco": "In this sound: the pitch wheel reaches an octave."
+      },
+      "tweaks": [
+        {
+          "id": "env.mode",
+          "try": "Set the envelope to GATE",
+          "hear": "Runs played legato losing their separate attacks."
+        },
+        {
+          "id": "bend.vcf",
+          "try": "Raise the bender’s VCF slider to 6 and bend",
+          "hear": "The tone brightening and darkening with the pitch."
+        }
+      ]
+    },
+    {
+      "id": "sh09-sub-bass",
+      "name": "Sub Bass",
+      "ref": "A sawtooth with a square two octaves under it, the deep, plucked synth bass of 1980s electronic pop",
+      "artist": "Synth-pop",
+      "tags": ["bass", "80s"],
+      "level": 1,
+      "blurb": "A round, deep bass from the sawtooth and the sub-oscillator.",
+      "how": "The sub-oscillator is a square locked one or two octaves under the VCO, so it adds depth with no tuning to do. Mixed under the sawtooth and through a filter the envelope plucks open, it makes a full bass from one oscillator. Decay and release are the same, so a note ends the same way whether it is held or let go.",
+      "phrase": {
+        "bpm": 116,
+        "loop": true,
+        "steps": [
+          [0, 45, 0.4],
+          [0.5, 45, 0.4],
+          [1, 57, 0.4],
+          [1.5, 45, 0.4],
+          [2, 48, 0.4],
+          [2.5, 45, 0.4],
+          [3, 55, 0.4],
+          [3.5, 52, 0.4],
+          [4, 43, 0.4],
+          [4.5, 43, 0.4],
+          [5, 55, 0.4],
+          [5.5, 43, 0.4],
+          [6, 46, 0.4],
+          [6.5, 43, 0.4],
+          [7, 50, 0.4],
+          [7.5, 52, 0.4]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Add the sub-oscillator",
+          "module": "mixer",
+          "why": "SUB OSC up in the mixer, with the switch on the square two octaves down.\n- Sub-oscillator Square, 2 octaves down\n- Mixer SUB OSC 7\n- Range 16'\n- Listen for: a deep floor under the sawtooth that moves with every note.",
+          "set": {
+            "sub.mode": "sq2",
+            "mix.sub": 7,
+            "vco.range": "16"
+          }
+        },
+        {
+          "title": "Pluck the filter",
+          "module": "filter",
+          "why": "Cutoff low, and the envelope opening it quickly at each note and closing it again.\n- Cutoff frequency 4 · 209 Hz\n- Resonance 3\n- VCF ENV 5\n- Listen for: a short, bright pluck at the start of every note.",
+          "set": {
+            "vcf.cutoff": 4,
+            "vcf.res": 3,
+            "vcf.env": 5
+          }
+        },
+        {
+          "title": "Decay and release alike",
+          "module": "env",
+          "why": "No sustain, and the same decay and release, so the bass dies away the same however long the key is held.\n- Envelope D 5.5 · 220 ms\n- Envelope S 0 · 0 %\n- Envelope R 5.5 · 220 ms\n- Listen for: each note dying away on its own, a tight, bouncing line.",
+          "set": {
+            "env.decay": 5.5,
+            "env.sustain": 0,
+            "env.release": 5.5
+          }
+        }
+      ],
+      "tweaks": [
+        {
+          "id": "sub.mode",
+          "try": "Switch the sub to pulse 2 OCT DOWN",
+          "hear": "A thinner, buzzier floor."
+        },
+        {
+          "id": "vco.wave",
+          "try": "Set the waveform to Square",
+          "hear": "A hollower, woodier bass."
+        }
+      ],
+      "context": {}
+    },
+    {
+      "id": "sh09-shuffle-bass",
+      "name": "Shuffle Bass",
+      "ref": "A legato square bass where joined notes change pitch without a new attack, a played-in bass for boogie and shuffle grooves",
+      "artist": "Funk",
+      "tags": ["bass", "legato"],
+      "level": 2,
+      "blurb": "A bass where only detached notes get a new attack, so the touch decides the accent.",
+      "how": "With the envelope on GATE, a new attack happens only on a key pressed after every key is up. Notes played legato change pitch and carry on the same envelope, so the player chooses which notes punch. The release is shorter than the decay, so letting go cuts the note.",
+      "phrase": {
+        "bpm": 104,
+        "loop": true,
+        "steps": [
+          [0, 40, 0.6],
+          [0.667, 40, 0.3],
+          [1, 43, 0.6],
+          [1.667, 45, 0.5],
+          [2, 47, 0.6],
+          [2.667, 45, 0.3],
+          [3, 43, 1.05],
+          [4, 40, 0.6],
+          [4.667, 40, 0.3],
+          [5, 43, 0.6],
+          [5.667, 45, 0.5],
+          [6, 47, 0.3],
+          [6.667, 50, 0.4],
+          [7, 52, 0.9]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A square with the sub",
+          "module": "osc",
+          "why": "The square wave an octave down, with the sub-oscillator one octave under it.\n- Waveform Square\n- Range 16'\n- Mixer SUB OSC 5\n- Cutoff frequency 4 · 209 Hz\n- VCF ENV 4\n- Listen for: a thick, woody bass.",
+          "set": {
+            "vco.wave": "square",
+            "vco.range": "16",
+            "mix.sub": 5,
+            "vcf.cutoff": 4,
+            "vcf.env": 4
+          }
+        },
+        {
+          "title": "New attacks only on detached notes",
+          "module": "env",
+          "why": "The envelope on GATE, with a long decay to a low sustain and a short release.\n- Envelope trigger mode GATE\n- Envelope D 6 · 330 ms\n- Envelope S 3 · 30 %\n- Envelope R 2 · 11 ms\n- Listen for: the overlapping notes sliding on without a new pluck, the separated ones striking fresh.",
+          "set": {
+            "env.mode": "gate",
+            "env.decay": 6,
+            "env.sustain": 3,
+            "env.release": 2
+          }
+        }
+      ],
+      "tweaks": [
+        {
+          "id": "env.mode",
+          "try": "Set the envelope to GATE + TRIG",
+          "hear": "Every note plucked, however it is played."
+        }
+      ],
+      "context": {}
+    },
+    {
+      "id": "sh09-squelch",
+      "name": "Squelch Bass",
+      "ref": "A square bass with high resonance and a snappy filter envelope, the rubbery basslines of late-1980s acid house",
+      "artist": "Acid house",
+      "tags": ["bass", "acid", "80s"],
+      "level": 2,
+      "blurb": "A rubbery, squelching bass from the resonant filter and a quick envelope.",
+      "how": "High resonance turns each flick of the filter envelope into a vocal squelch. A short decay closes it fast, and a little portamento slides between the notes.",
+      "phrase": {
+        "bpm": 124,
+        "loop": true,
+        "steps": [
+          [0, 36, 0.2],
+          [0.25, 36, 0.2],
+          [0.5, 48, 0.2],
+          [0.75, 36, 0.2],
+          [1, 39, 0.45],
+          [1.5, 36, 0.2],
+          [1.75, 41, 0.2],
+          [2, 36, 0.2],
+          [2.25, 43, 0.2],
+          [2.5, 36, 0.2],
+          [2.75, 46, 0.2],
+          [3, 36, 0.45],
+          [3.5, 48, 0.2],
+          [3.75, 34, 0.2],
+          [4, 36, 0.2]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Resonance up, cutoff down",
+          "module": "filter",
+          "why": "A low cutoff with plenty of resonance, and the envelope opening it on every note.\n- Waveform Square\n- Cutoff frequency 3.5 · 143 Hz\n- Resonance 7.5\n- VCF ENV 6\n- Listen for: a vocal “yow” on each note.",
+          "set": {
+            "vco.wave": "square",
+            "vcf.cutoff": 3.5,
+            "vcf.res": 7.5,
+            "vcf.env": 6
+          }
+        },
+        {
+          "title": "Snap it shut",
+          "module": "env",
+          "why": "A short decay and no sustain close the filter fast, and the loudness with it.\n- Envelope D 4.5 · 92 ms\n- Envelope S 0 · 0 %\n- Envelope R 4 · 60 ms\n- Listen for: tight, squelching blips.",
+          "set": {
+            "env.decay": 4.5,
+            "env.sustain": 0,
+            "env.release": 4
+          }
+        },
+        {
+          "title": "Slide between notes",
+          "module": "glide",
+          "why": "A touch of portamento.\n- Portamento 1.5 · 110 ms\n- Listen for: the jumps to the octave sliding up instead of stepping.",
+          "set": {
+            "glide.time": 1.5
+          }
+        }
+      ],
+      "tweaks": [
+        {
+          "id": "vcf.res",
+          "try": "Push RESONANCE to 9",
+          "hear": "The squelch ringing almost into a whistle."
+        }
+      ],
+      "context": {}
+    },
+    {
+      "id": "sh09-organ",
+      "name": "Tonewheel Organ",
+      "ref": "A square and its sub-octave switched on and off by the keys, with a click at the start, a drawbar organ played one note at a time",
+      "artist": "Rock organ",
+      "tags": ["keys", "organ"],
+      "level": 1,
+      "blurb": "A hollow, clicky organ from the square, the sub-oscillator and the VCA on GATE.",
+      "how": "An organ is on or off with the key: the VCA on GATE does exactly that. The square and the sub-oscillator an octave down are two drawbars, and a fast filter envelope gives each note the tonewheel’s key click.",
+      "phrase": {
+        "bpm": 112,
+        "loop": true,
+        "steps": [
+          [0, 67, 0.45],
+          [0.5, 69, 0.45],
+          [1, 72, 0.9],
+          [2, 69, 0.45],
+          [2.5, 67, 0.45],
+          [3, 64, 0.9],
+          [4, 62, 0.45],
+          [4.5, 64, 0.45],
+          [5, 67, 1.8],
+          [7, 60, 1.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Two drawbars",
+          "module": "mixer",
+          "why": "The square wave with the sub-oscillator one octave down, mixed a little under it.\n- Waveform Square\n- Mixer SUB OSC 6\n- Cutoff frequency 6.5 · 1.4 kHz\n- Listen for: a hollow, organ-like tone.",
+          "set": {
+            "vco.wave": "square",
+            "mix.sub": 6,
+            "vcf.cutoff": 6.5
+          }
+        },
+        {
+          "title": "On and off with the keys",
+          "module": "amp",
+          "why": "The VCA on GATE: full on while a key is held, off the instant it lets go.\n- VCA mode GATE\n- Listen for: notes stopping dead when you let go.",
+          "set": {
+            "vca.mode": "gate"
+          }
+        },
+        {
+          "title": "Add the key click",
+          "module": "filter",
+          "why": "The envelope opens the filter for a split second at each note: with the VCA on GATE it shapes only the tone.\n- VCF ENV 4\n- Envelope D 2.5 · 17 ms\n- Envelope S 0 · 0 %\n- Listen for: a short click at the start of every note.",
+          "set": {
+            "vcf.env": 4,
+            "env.decay": 2.5,
+            "env.sustain": 0
+          }
+        }
+      ],
+      "tweaks": [
+        {
+          "id": "vco.mod",
+          "try": "Raise VCO MOD to 1.5 with the rate at 6",
+          "hear": "A gentle organ vibrato."
+        }
+      ],
+      "context": {}
+    },
+    {
+      "id": "sh09-pwm-strings",
+      "name": "PWM Strings",
+      "ref": "A pulse swept slowly by the LFO with soft attack and release, the chorused synth strings of late-1970s electronic pop",
+      "artist": "Synth-pop",
+      "tags": ["strings", "70s", "pwm"],
+      "level": 2,
+      "blurb": "A soft, shimmering string line from a pulse the LFO sweeps.",
+      "how": "The LFO sweeps the pulse width to and fro, which sounds like several slightly detuned oscillators: a chorus from one VCO. The PWM sine is never delayed, so the shimmer is there from the start. A slow attack and release and a darker filter make it a string line.",
+      "phrase": {
+        "bpm": 72,
+        "loop": true,
+        "steps": [
+          [0, 64, 1.8],
+          [2, 67, 1.8],
+          [4, 69, 2.7],
+          [7, 67, 0.9],
+          [8, 65, 1.8],
+          [10, 64, 1.8],
+          [12, 62, 3.6]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Sweep the pulse with the LFO",
+          "module": "osc",
+          "why": "Pulse Width Mod. with the switch on LFO, and a slow rate.\n- Waveform Pulse Width Mod.\n- Pulse width mod source LFO\n- Pulse width 7\n- Modulator rate 3 · 0.85 Hz\n- Listen for: a slow, chorus-like shimmer in the tone.",
+          "set": {
+            "vco.wave": "pwm",
+            "vco.pwmMode": "lfo",
+            "vco.pw": 7,
+            "lfo.rate": 3
+          }
+        },
+        {
+          "title": "Soften it into strings",
+          "module": "env",
+          "why": "A darker filter, a slow attack and a long release.\n- Cutoff frequency 6 · 956 Hz\n- Envelope A 6.5 · 160 ms\n- Envelope R 6.5 · 510 ms\n- Listen for: notes swelling in and fading away behind you.",
+          "set": {
+            "vcf.cutoff": 6,
+            "env.attack": 6.5,
+            "env.release": 6.5
+          }
+        }
+      ],
+      "tweaks": [
+        {
+          "id": "lfo.rate",
+          "try": "Raise RATE to 6",
+          "hear": "A faster, more agitated shimmer."
+        },
+        {
+          "id": "vco.range",
+          "try": "Set RANGE to 16′",
+          "hear": "Cello-like strings."
+        }
+      ],
+      "context": {}
+    },
+    {
+      "id": "sh09-trill",
+      "name": "Square-Wave Trill",
+      "ref": "The LFO square jumping the pitch by a whole tone, an automatic trill on a flute-like lead",
+      "artist": "Electronic pop",
+      "tags": ["lead", "trill"],
+      "level": 2,
+      "blurb": "Every held note trills a tone up and down by itself.",
+      "how": "The modulator’s square wave jumps between two values, so on the VCO’s pitch it gives a trill. VCO MOD sets the interval: here about a whole tone. The rate is the speed of the trill.",
+      "phrase": {
+        "bpm": 90,
+        "loop": true,
+        "steps": [
+          [0, 72, 1.8],
+          [2, 69, 0.9],
+          [3, 67, 0.9],
+          [4, 69, 1.8],
+          [6, 64, 1.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A soft, flute-like tone",
+          "module": "filter",
+          "why": "The square, darkened by the filter, with a little attack.\n- Waveform Square\n- Cutoff frequency 5 · 447 Hz\n- Envelope A 3 · 10 ms\n- Envelope R 3 · 26 ms\n- Listen for: a soft, round lead.",
+          "set": {
+            "vco.wave": "square",
+            "vcf.cutoff": 5,
+            "env.attack": 3,
+            "env.release": 3
+          }
+        },
+        {
+          "title": "Trill with the square",
+          "module": "lfo",
+          "why": "The modulator on square, a fast rate, and VCO MOD set so the jump is about a whole tone.\n- Modulator mode Square\n- Modulator rate 7 · 5.87 Hz\n- VCO MOD 2.9\n- Listen for: each note flicking a tone up and back.",
+          "set": {
+            "lfo.mode": "square",
+            "lfo.rate": 7,
+            "vco.mod": 2.9
+          }
+        }
+      ],
+      "tweaks": [
+        {
+          "id": "vco.mod",
+          "try": "Raise VCO MOD to 5",
+          "hear": "A wider jump, about a sixth."
+        }
+      ],
+      "context": {}
+    },
+    {
+      "id": "sh09-random-pitches",
+      "name": "Random Pitches",
+      "ref": "Sample-and-hold stepping the pitch to random notes, the burbling computer sound of 1970s science fiction",
+      "artist": "Science fiction",
+      "tags": ["fx", "sample-hold", "70s"],
+      "level": 1,
+      "blurb": "A held note burbles through random pitches, like a 1970s film computer.",
+      "how": "Random (S/H) takes a new random value from the noise on every cycle of the modulator. Sent to the VCO, each value is a new pitch; RATE sets how often it jumps. A sharp envelope on GATE + TRIG keeps each note clear.",
+      "phrase": {
+        "bpm": 90,
+        "loop": true,
+        "steps": [
+          [0, 60, 3.6],
+          [4, 55, 3.6]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Random steps on the pitch",
+          "module": "lfo",
+          "why": "The modulator on Random (S/H), sent to the VCO.\n- Modulator mode Random (S/H)\n- Modulator rate 6.5 · 4.61 Hz\n- VCO MOD 4\n- Listen for: a held note jumping to a new pitch several times a second.",
+          "set": {
+            "lfo.mode": "sh",
+            "lfo.rate": 6.5,
+            "vco.mod": 4
+          }
+        },
+        {
+          "title": "A bright, bubbling tone",
+          "module": "filter",
+          "why": "Some resonance and the square wave make each step bubble.\n- Waveform Square\n- Cutoff frequency 6.5 · 1.4 kHz\n- Resonance 5\n- Listen for: a burbling, computer-like chatter.",
+          "set": {
+            "vco.wave": "square",
+            "vcf.cutoff": 6.5,
+            "vcf.res": 5
+          }
+        }
+      ],
+      "tweaks": [
+        {
+          "id": "glide.time",
+          "try": "Raise PORTAMENTO to 2",
+          "hear": "Nothing on the steps, which come from the modulator; the slide is only between keys."
+        }
+      ],
+      "context": {}
+    },
+    {
+      "id": "sh09-sh-filter",
+      "name": "Sample-and-Hold Filter",
+      "ref": "Random sample-and-hold steps on a resonant filter over a steady note, the stepped burble of 1970s and 80s electronic music",
+      "artist": "Electronic",
+      "tags": ["seq", "sample-hold"],
+      "level": 2,
+      "blurb": "A steady note whose tone jumps to a new random colour on every beat.",
+      "how": "The manual’s favourite use of S/H: on the VCF with plenty of resonance. The pitch stays put while the tone leaps around it at the modulator’s rate.",
+      "phrase": {
+        "bpm": 100,
+        "loop": true,
+        "steps": [[0, 48, 7.6]]
+      },
+      "steps": [
+        {
+          "title": "Random steps on the filter",
+          "module": "lfo",
+          "why": "The modulator on Random (S/H), sent to the filter with VCF MOD.\n- Modulator mode Random (S/H)\n- Modulator rate 6 · 3.62 Hz\n- VCF MOD 6\n- Listen for: the tone of a held note changing several times a second.",
+          "set": {
+            "lfo.mode": "sh",
+            "lfo.rate": 6,
+            "vcf.mod": 6
+          }
+        },
+        {
+          "title": "Resonance makes it sing",
+          "module": "filter",
+          "why": "Lower the cutoff to leave room for the jumps, and raise the resonance.\n- Cutoff frequency 5 · 447 Hz\n- Resonance 7.5\n- Listen for: a vocal, bubbling chatter over the steady pitch.",
+          "set": {
+            "vcf.cutoff": 5,
+            "vcf.res": 7.5
+          }
+        }
+      ],
+      "tweaks": [
+        {
+          "id": "lfo.mode",
+          "try": "Switch the modulator to sine",
+          "hear": "A smooth, regular wah instead of random steps."
+        },
+        {
+          "id": "env.mode",
+          "try": "Set the envelope to LFO and lower sustain to 0",
+          "hear": "A new pluck on every step."
+        }
+      ],
+      "context": {}
+    },
+    {
+      "id": "sh09-lfo-pulses",
+      "name": "LFO Pulses",
+      "ref": "The envelope retriggered by the LFO while a key is held, a rhythmic pulsing note from a single key",
+      "artist": "Synth-pop",
+      "tags": ["seq", "rhythm", "80s"],
+      "level": 2,
+      "blurb": "One held key pulses in a steady rhythm, each pulse a fresh pluck.",
+      "how": "With the envelope switch on LFO, the envelope starts again on every cycle of the modulator while a key is held. A short envelope with no sustain turns that into a train of plucks; RATE sets the tempo.",
+      "phrase": {
+        "bpm": 100,
+        "loop": true,
+        "steps": [
+          [0, 45, 3.8],
+          [4, 41, 3.8],
+          [8, 43, 3.8],
+          [12, 40, 3.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Retrigger from the LFO",
+          "module": "env",
+          "why": "The envelope on LFO, short with no sustain, and the modulator at about six pulses a second.\n- Envelope trigger mode LFO\n- Envelope D 5.2 · 170 ms\n- Envelope S 0 · 0 %\n- Envelope R 5.2 · 170 ms\n- Modulator rate 7 · 5.87 Hz\n- Listen for: a held note breaking into a stream of short plucks.",
+          "set": {
+            "env.mode": "lfo",
+            "env.decay": 5.2,
+            "env.sustain": 0,
+            "env.release": 5.2,
+            "lfo.rate": 7
+          }
+        },
+        {
+          "title": "Make the plucks bite",
+          "module": "filter",
+          "why": "The envelope also opens the filter on each pulse.\n- Cutoff frequency 4.5 · 306 Hz\n- Resonance 5\n- VCF ENV 5\n- Mixer SUB OSC 4\n- Listen for: each pulse a bright, resonant pluck.",
+          "set": {
+            "vcf.cutoff": 4.5,
+            "vcf.res": 5,
+            "vcf.env": 5,
+            "mix.sub": 4
+          }
+        }
+      ],
+      "tweaks": [
+        {
+          "id": "lfo.rate",
+          "try": "Change RATE",
+          "hear": "The pulses speeding up or slowing down."
+        }
+      ],
+      "context": {}
+    },
+    {
+      "id": "sh09-filter-whistle",
+      "name": "Filter Whistle",
+      "ref": "The filter self-oscillating into a pure sine, played from the keyboard, the whistling tone of a resonant filter",
+      "artist": "Electronic",
+      "tags": ["lead", "sine"],
+      "level": 3,
+      "blurb": "A pure, whistling sine played by the filter itself, with no oscillator at all.",
+      "how": "At the top of RESONANCE the VCF rings on its own as a sine wave. It follows the keyboard, so it plays in tune; CUTOFF FREQ. sets where it sits. With the VCO mixed out, the filter is the only sound, and VCF MOD gives it vibrato.",
+      "phrase": {
+        "bpm": 76,
+        "loop": true,
+        "steps": [
+          [0, 72, 1.8],
+          [2, 76, 0.9],
+          [3, 79, 0.9],
+          [4, 77, 1.8],
+          [6, 74, 1.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Take the oscillator out",
+          "module": "mixer",
+          "why": "VCO at 0 in the mixer: nothing goes into the filter.\n- Mixer VCO 0\n- Listen for: silence, for now.",
+          "set": {
+            "mix.vco": 0
+          }
+        },
+        {
+          "title": "Let the filter ring",
+          "module": "filter",
+          "why": "RESONANCE fully up makes the filter oscillate; the cutoff puts its pitch near the note played.\n- Resonance 10\n- Cutoff frequency 4.7 · 356 Hz\n- Listen for: a pure whistle that follows the keys.",
+          "set": {
+            "vcf.res": 10,
+            "vcf.cutoff": 4.7
+          }
+        },
+        {
+          "title": "Shape and vibrato",
+          "module": "env",
+          "why": "A soft attack and release, and delayed sine on the cutoff, which here is the pitch.\n- Envelope A 4 · 23 ms\n- Envelope R 5 · 140 ms\n- VCF MOD 1\n- Modulator delay time 5 · 750 ms\n- Modulator rate 6.5 · 4.61 Hz\n- Listen for: a theremin-like line with vibrato on the long notes.",
+          "set": {
+            "env.attack": 4,
+            "env.release": 5,
+            "vcf.mod": 1,
+            "lfo.delay": 5,
+            "lfo.rate": 6.5
+          }
+        }
+      ],
+      "context": {
+        "vcf.cutoff": "In this sound: tunes the whistle."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.cutoff",
+          "try": "Move CUTOFF FREQ. a little",
+          "hear": "The whistle going out of tune with the keys."
+        }
+      ]
+    },
+    {
+      "id": "sh09-wind",
+      "name": "Wind",
+      "ref": "Noise through a resonant filter swept slowly by the LFO, a synthesised wind",
+      "artist": "Sound effects",
+      "tags": ["fx", "noise"],
+      "level": 1,
+      "blurb": "Howling wind from noise and a slowly swept resonant filter.",
+      "how": "The NOISE setting replaces the VCO with hiss. A resonant filter picks a band out of it, and a slow sine on the cutoff moves that band up and down like gusts. A slow attack and release let it rise and fall.",
+      "phrase": {
+        "bpm": 60,
+        "loop": true,
+        "steps": [[0, 60, 7.5]]
+      },
+      "steps": [
+        {
+          "title": "Noise into a resonant filter",
+          "module": "osc",
+          "why": "WAVEFORM on NOISE, with the filter part-closed and resonant.\n- Waveform Noise\n- Cutoff frequency 5.5 · 654 Hz\n- Resonance 8\n- Listen for: a whistling hiss.",
+          "set": {
+            "vco.wave": "noise",
+            "vcf.cutoff": 5.5,
+            "vcf.res": 8
+          }
+        },
+        {
+          "title": "Gusts from the LFO",
+          "module": "lfo",
+          "why": "A slow sine on the cutoff.\n- Modulator rate 1.5 · 0.41 Hz\n- VCF MOD 5\n- Listen for: the hiss rising and falling like wind.",
+          "set": {
+            "lfo.rate": 1.5,
+            "vcf.mod": 5
+          }
+        },
+        {
+          "title": "Let it blow in and out",
+          "module": "env",
+          "why": "A slow attack and a long release.\n- Envelope A 8 · 520 ms\n- Envelope R 7.5 · 1.2 s\n- Listen for: the wind building up and dying away.",
+          "set": {
+            "env.attack": 8,
+            "env.release": 7.5
+          }
+        }
+      ],
+      "tweaks": [
+        {
+          "id": "vca.mode",
+          "try": "Set the VCA to HOLD",
+          "hear": "The wind blowing on without any key held."
+        }
+      ],
+      "context": {}
+    }
+  ]
+}

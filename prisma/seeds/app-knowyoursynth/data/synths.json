@@ -50,6 +50,7 @@
     { "id": "microfreak", "order": 47, "listed": true },
     { "id": "deckards-dream", "order": 48, "listed": true },
     { "id": "protein", "order": 49, "listed": true },
-    { "id": "crema", "order": 50, "listed": true }
+    { "id": "crema", "order": 50, "listed": true },
+    { "id": "sh-09", "order": 51, "listed": true }
   ]
 }

@@ -1698,9 +1698,9 @@ octave above its key, or is thin at the bottom (the low note 9 dB or more below 
 
 #### Agreement with the library
 
-Measured on 2026-11-29 over the library's 6,164 sounds:
+Measured on 2026-11-29 over the library's 6,177 sounds:
 
-- **The detector reads the sound's own category for 2,812 of them (45.6%).** Picking the commonest category, bass, every
+- **The detector reads the sound's own category for 2,819 of them (45.6%).** Picking the commonest category, bass, every
   time would get 16.2%.
 - **Cross-validated: 2,758 (44.8%)**, over the 6,151 of 2026-11-29 (not re-measured since). Each fifth of the library is measured on a model fitted to the other four fifths.
 - **15 sounds are silent on the probe notes**: `model-d/just-intonation-drone`, `model-d/slow-breaking-waves`,
@@ -1723,7 +1723,8 @@ fewer than the committed model's 2,792.
 The 13 since are the Deckard's Dream's (t-338). They agree on 4, so the figure moved from 45.58% to 45.55%. Not refit:
 a refit to the 6,138 read 2,784 right, fewer than the committed model's 2,796. The 13 since are the Protein's (t-340),
 which agree on 9, so the figure moved to 45.60%. Not refit. The 13 since are the Crema's (t-342), which agree on 7, so
-it moved to 45.62%. Not refit.
+it moved to 45.62%. Not refit. The 13 since are the SH-09's (t-346), which agree on 7, so it moved to 45.64%. Not
+refit.
 
 When it was last measured there (t-191), CI's Linux x64 read one fx sound as lead instead: the renders are seeded, but
 the platforms' maths can differ in the last bit, and a sound near a feature's threshold can tip. The figures here are
