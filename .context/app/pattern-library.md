@@ -1356,9 +1356,10 @@ sound, is that sound's default in `pattern-defaults.json`, and is _In the style 
 
 - **Written, not hand-edited.** `scripts/app/sounds/model-d/lane-sounds.ts` holds each sound's lesson and song in a
   step notation (`scripts/app/sounds/lane-kit.ts`: a token a step, lanes as functions of the step), and
-  `write-lane-sounds.ts` writes the sound into the library file, the pattern into the batch and the pair into the
-  defaults. The riff it stores is the pattern's first loop (`phraseOf`), so the two never disagree. A run replaces its
-  own sounds in place and touches nothing else.
+  `write-lane-sounds.ts` writes the pattern into the batch and the pair into the defaults; the sound is built by
+  `lane-library.ts` and goes into the library with the rest of the Model D's, through `write.ts`
+  ([`sound-specs.md`](./sound-specs.md)). The riff it stores is the pattern's first loop (`phraseOf`), so the two
+  never disagree. A run replaces its own patterns and defaults and touches nothing else.
 - **Checked by sound, not by roster.** Its sounds are credited to genres that sounds on other synths share, so an
   artist roster cannot hold them. The batch test instead checks that each composed pattern names one sound, is its
   default, chains two parts, and that every lane moves its control and names one of the sound's tweaks: the lanes play
@@ -1383,7 +1384,8 @@ task moved twelve of t-301's MOD DEPTH lanes and one of t-304's onto the wheel. 
 `f-livelier-patterns` t-304. `t304-model-d-livelier-songs.json` gives 38 Model D sounds whose default was a one- or
 two-bar loop a new default song: two parts, chained, at most eight bars played (owner ruling, 2026-11-22: rework the
 boring and predictable patterns, not every one). Written by `scripts/app/sounds/model-d/write-livelier-songs.ts` from
-`livelier-songs.ts`, with the lane-sound kit (`buildSong`, `lane-kit.ts`).
+`livelier-songs.ts`, with the lane-sound kit (`buildSong`, `lane-kit.ts`): the songs into their batch, a composed
+song's riff into the Model D's specs (`model-d/sounds.ts`), and the library again from those.
 
 - **32 composed songs** replace a sound's own riff. Each is _In the style of_ a genre chosen for the drums' Match as
   much as the credit, and the sound’s riff in the library file becomes the song’s first loop. Eleven ride one

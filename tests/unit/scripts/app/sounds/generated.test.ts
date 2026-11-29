@@ -14,7 +14,7 @@ import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } fr
 import { z } from 'zod';
 import { getSynthDef } from '@/lib/app/synths/defs';
 import { PresetSchema } from '@/lib/app/synths/validate';
-import { GENERATED } from '@/scripts/app/sounds/generated';
+import { GENERATED, librarySounds } from '@/scripts/app/sounds/generated';
 import { writeSounds, type SoundSpec } from '@/scripts/app/sounds/lesson-writer';
 
 const written = vi.hoisted(() => new Map<string, string>());
@@ -93,13 +93,13 @@ describe('the libraries written from specs', () => {
     const def = getSynthDef(id);
     expect(def, id).not.toBeNull();
     if (!def) return;
-    const { SOUNDS: specs } = await GENERATED[id]();
+    const mod = await GENERATED[id]();
     // against the file as parsed, not through the schema, which would strip a field added by hand
     const raw: unknown = JSON.parse(readFileSync(join(SOUNDS, `${id}.json`), 'utf8'));
     expect(raw).toEqual({
       synth: id,
       version: onDisk(id).version,
-      sounds: writeSounds(def, specs),
+      sounds: librarySounds(def, mod),
     });
   });
 });
@@ -144,8 +144,8 @@ describe('write.ts', () => {
 
   it('refuses a synth whose sounds are not written from specs', async () => {
     const { writeLibrary } = await import('@/scripts/app/sounds/write');
-    await expect(writeLibrary('model-d')).rejects.toThrow(
-      'model-d is not a synth whose sounds are written from specs'
+    await expect(writeLibrary('jupiter-8')).rejects.toThrow(
+      'jupiter-8 is not a synth whose sounds are written from specs'
     );
     expect(written.size).toBe(0);
   });
@@ -160,10 +160,10 @@ describe('write.ts as a command', () => {
   });
 
   it('prints the error and exits 1 for a synth it cannot write', async () => {
-    const { exit, error, done } = await runAsCommand('write', ['model-d']);
+    const { exit, error, done } = await runAsCommand('write', ['jupiter-8']);
     await done;
     await vi.waitFor(() => expect(exit).toHaveBeenCalledWith(1));
-    expect(String(error.mock.calls[0]?.[0])).toContain('model-d is not a synth');
+    expect(String(error.mock.calls[0]?.[0])).toContain('jupiter-8 is not a synth');
   });
 });
 
@@ -245,16 +245,6 @@ describe('convert-synth.ts', () => {
     const { convertSynth } = await import('@/scripts/app/sounds/convert-synth');
     broken.add(join(process.cwd(), 'scripts/app/sounds/0-coast/sounds.ts'));
     expect(() => convertSynth('0-coast', 't-0')).toThrow('EACCES');
-  });
-
-  it('refuses a synth whose sounds are partly written by a writer of its own', async () => {
-    // the Model D's lane sounds are written by model-d/write-*.ts; it is in no list of written synths yet
-    const { convertSynth } = await import('@/scripts/app/sounds/convert-synth');
-    expect(GENERATED['model-d']).toBeUndefined();
-    expect(() => convertSynth('model-d', 't-0')).toThrow(
-      "model-d's sounds are written from specs already"
-    );
-    expect(written.size).toBe(0);
   });
 
   it('refuses a synth already written from specs', async () => {

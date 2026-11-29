@@ -12,7 +12,7 @@ import { join, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { getSynthDef } from '@/lib/app/synths/defs';
 import { libraryOf, specSource, toSoundSpec } from '@/scripts/app/sounds/convert';
-import { GENERATED, OWN_WRITERS } from '@/scripts/app/sounds/generated';
+import { GENERATED } from '@/scripts/app/sounds/generated';
 
 const ROOT = resolve(import.meta.dirname, '..', '..', '..');
 
@@ -22,7 +22,7 @@ export function convertSynth(id: string, task: string): { file: string; moved: s
   const dir = join(ROOT, 'scripts', 'app', 'sounds', id);
   const file = join(dir, 'sounds.ts');
   const already = `${id}'s sounds are written from specs already: its specs are the source now`;
-  if (id in GENERATED || OWN_WRITERS.includes(id)) throw new Error(already);
+  if (id in GENERATED) throw new Error(already);
   const lib = join(ROOT, 'prisma', 'seeds', 'app-knowyoursynth', 'data', 'sounds', `${id}.json`);
   const sounds = libraryOf(def, JSON.parse(readFileSync(lib, 'utf8')));
   const converted = sounds.map((s) => toSoundSpec(def, s));
