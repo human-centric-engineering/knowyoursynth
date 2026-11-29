@@ -10,7 +10,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 import { getSynthDef } from '@/lib/app/synths/defs';
 import { PresetSchema } from '@/lib/app/synths/validate';
@@ -45,6 +45,26 @@ beforeEach(() => {
   // the setup restores spies after each test, so each one makes its own
   log = vi.spyOn(console, 'log').mockImplementation(() => {});
 });
+
+const ARGV = process.argv;
+afterEach(() => {
+  process.argv = ARGV;
+  // a script run as a command stays cached (a failed one as its failure): the next test imports it afresh
+  vi.resetModules();
+});
+
+/** Imports a script as `tsx <script> <args>` would run it, its exit caught. */
+async function runAsCommand(script: 'write' | 'convert-synth', args: string[]) {
+  const exit = vi.spyOn(process, 'exit').mockImplementation((() => undefined) as never);
+  const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+  process.argv = ['node', join(process.cwd(), 'scripts/app/sounds', `${script}.ts`), ...args];
+  vi.resetModules();
+  const done =
+    script === 'write'
+      ? import('@/scripts/app/sounds/write')
+      : import('@/scripts/app/sounds/convert-synth');
+  return { exit, error, done };
+}
 
 describe('the libraries written from specs', () => {
   const ids = Object.keys(GENERATED);
@@ -87,6 +107,39 @@ describe('write.ts', () => {
       'model-d is not a synth whose sounds are written from specs'
     );
     expect(written.size).toBe(0);
+  });
+});
+
+describe('write.ts as a command', () => {
+  it('writes the named library and exits 0', async () => {
+    const { exit, done } = await runAsCommand('write', ['crema']);
+    await done;
+    await vi.waitFor(() => expect(exit).toHaveBeenCalledWith(0));
+    expect([...written.keys()]).toEqual([join(SOUNDS, 'crema.json')]);
+  });
+
+  it('prints the error and exits 1 for a synth it cannot write', async () => {
+    const { exit, error, done } = await runAsCommand('write', ['model-d']);
+    await done;
+    await vi.waitFor(() => expect(exit).toHaveBeenCalledWith(1));
+    expect(String(error.mock.calls[0]?.[0])).toContain('model-d is not a synth');
+  });
+});
+
+describe('convert-synth.ts as a command', () => {
+  it('prints the spec file and what it moved', async () => {
+    const { done } = await runAsCommand('convert-synth', ['0-coast', 't-0']);
+    await done;
+    const lines = log.mock.calls.map((c) => String(c[0]));
+    expect(lines[0]).toMatch(
+      /0-coast\/sounds\.ts written; \d+ pieces of text moved into an intro$/
+    );
+    expect(lines[1]).toMatch(/^ {2}zc-/);
+  });
+
+  it('says how to run it when a synth or task is missing', async () => {
+    const { done } = await runAsCommand('convert-synth', ['0-coast']);
+    await expect(done).rejects.toThrow('usage: convert-synth.ts <synth id> <task, e.g. t-347>');
   });
 });
 
