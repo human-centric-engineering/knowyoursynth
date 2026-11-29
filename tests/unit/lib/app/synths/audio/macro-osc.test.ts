@@ -272,6 +272,14 @@ describe('bank', () => {
     expect(top).toBeLessThan(1.1);
   });
 
+  it('plays PulSweep at its first position as loud as the Square', () => {
+    // a pulse given in time, not its harmonic levels on sines (which peak high and normalise quiet)
+    const pul = rms(play(bank(5, 0)));
+    const sq = rms(play(bank(BANK_BASIC.square)));
+    expect(pul / sq).toBeGreaterThan(0.9);
+    expect(pul / sq).toBeLessThan(1.1);
+  });
+
   it('moves with dest mTimbre and leaves WAVE alone', () => {
     const knob = play(bank(4, 0.8));
     const routed = play(bank(4, 0.2), [{ src: 'one', dst: 'mTimbre', amt: 0.6 }]);

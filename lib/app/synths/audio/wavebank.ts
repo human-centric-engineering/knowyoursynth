@@ -34,8 +34,6 @@ export const hash = (h: number, seed: number): number => {
 const odd = (h: number): number => (h % 2 ? 1 : 0);
 const saw = (t: number): number => 2 * (t - Math.floor(t)) - 1;
 const sq = (t: number, w = 0.5): number => (t - Math.floor(t) < w ? 1 : -1);
-/** The harmonics of a pulse `w` wide. */
-const pulseH = (h: number, w: number): number => Math.sin(Math.PI * h * w) / h;
 
 /** A hard-synced wave: `wave` at phase t·r, restarting every master cycle, the ratio climbing from 1 to `top`. */
 const sync =
@@ -117,7 +115,7 @@ export const WAVEBANK: { name: string; def: TableDef }[] = [
     },
   },
   // 6 PulSweep: a pulse narrowing from square to thin
-  { name: 'PulSweep', def: { s: (h, x) => pulseH(h, 0.5 - 0.46 * x) } },
+  { name: 'PulSweep', def: { t: (t, x) => sq(t, 0.5 - 0.46 * x) } },
   // 7 SawSweep: a saw through an opening low-pass
   { name: 'SawSweep', def: { s: (h, x) => lp(h, 1 + 50 * x) / h } },
   // 8 MelloSaw: a soft saw growing brighter
@@ -225,7 +223,7 @@ export const WAVEBANK: { name: string; def: TableDef }[] = [
   // 29 MW Sync: a synced saw faded over each master cycle (a windowed sync)
   { name: 'MW Sync', def: { t: (t, x) => saw(t * (1 + 11 * x)) * (1 - t) } },
   // 30 MicroPWM: a square whose width moves only a little
-  { name: 'MicroPWM', def: { s: (h, x) => pulseH(h, 0.5 - 0.12 * x) } },
+  { name: 'MicroPWM', def: { t: (t, x) => sq(t, 0.5 - 0.12 * x) } },
   // 31 Glassy: sparse high harmonics over a sine
   {
     name: 'Glassy',
@@ -246,7 +244,7 @@ export const WAVEBANK: { name: string; def: TableDef }[] = [
   { name: 'SinSync2', def: { t: sync((t) => Math.sin(TWO_PI * t), 6) } },
   { name: 'SinSync3', def: { t: sync((t) => Math.sin(TWO_PI * t), 12) } },
   // 42 PWM Pulse: the whole width, thin to square to thin
-  { name: 'PWM Pulse', def: { s: (h, x) => pulseH(h, 0.04 + 0.92 * x) } },
+  { name: 'PWM Pulse', def: { t: (t, x) => sq(t, 0.04 + 0.92 * x) } },
   // 43 PWM Saw: a saw minus a copy of itself moving in phase
   { name: 'PWM Saw', def: { t: (t, x) => (saw(t) - saw(t + 0.05 + 0.45 * x)) / 2 } },
   // 44 Fuzz Wave: a saw and square driven into a soft clip

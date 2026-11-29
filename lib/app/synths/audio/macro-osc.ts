@@ -355,8 +355,9 @@ const DUST_RATE = 400;
 
 export interface MacroOsc {
   /**
-   * The model and settings; a change of model clears what was ringing. The first `wavetable` builds the tables and
-   * the first `pluck` makes its delay line, here rather than in `step()`.
+   * The model and settings; a change of model clears what was ringing. The first `wavetable` builds the tables, the
+   * first `pluck` makes its delay line, and the first `bank` to choose a table builds that table (a few milliseconds),
+   * here rather than in `step()`. A new `bank` table takes over on the next sample, with no crossfade.
    */
   set(q: MacroOscParams): void;
   /** Clears what was ringing: the voice calls it when the oscillator's `mix.macro` goes to 0, so it starts from rest when it comes back. */
