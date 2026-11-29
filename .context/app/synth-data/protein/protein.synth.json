@@ -1,0 +1,5835 @@
+{
+  "schema_version": "0.13.0",
+  "device": {
+    "id": "waldorf-protein",
+    "manufacturer": "Waldorf Music GmbH (Remagen, Germany)",
+    "model": "Protein",
+    "category": "Compact digital desktop wavetable synthesiser, 8 voices, 4 layers",
+    "based_on": "Original Waldorf Microwave 1 wavetables (Microwave ASIC-based oscillators per the manual), with the Microwave-style wave envelope, a modelled CEM-type filter and Waldorf effects. Sister of the Crema on the same hardware.",
+    "designers": "Concept Rolf Wöhrmann; design Axel Hartmann; development Rolf Wöhrmann, Lucas Chaumeny, Oliver Rockstedt",
+    "sources": [
+      {
+        "id": "manual",
+        "title": "Waldorf Protein User Manual v1.0, Rev. 1, November 2025",
+        "kind": "user_manual",
+        "file": "Waldorf_Protein_User_Manual.pdf",
+        "pages": 69,
+        "note": "Front and rear panel graphics read from page images; display screenshots not transcribed."
+      },
+      {
+        "id": "waldorf",
+        "title": "Waldorf: Protein - The New Authentic Wavetable Synth",
+        "kind": "other",
+        "url": "https://waldorfmusic.com/?p=215652",
+        "note": "150+ factory presets, 250 slots at launch."
+      },
+      {
+        "id": "synthanatomy_fw",
+        "title": "Synth Anatomy: Waldorf Protein firmware 1.0.1 and 1.0.2",
+        "kind": "other",
+        "url": "https://synthanatomy.com/2025/11/waldorf-protein-the-iconic-microwave-1-oscillators-in-a-compact-wavetable-synthesizer.html",
+        "note": "Firmware changes, release and price."
+      },
+      {
+        "id": "synthanatomy_review",
+        "title": "Synth Anatomy: Waldorf Protein review (Feb 2026)",
+        "kind": "other",
+        "url": "https://synthanatomy.com/2026/02/waldorf-protein-review-a-modern-desktop-wavetable-synth-with-an-8-bit-soul.html",
+        "note": "Envelope knob behaviour, 12/24 dB filter, 25 sources/23 targets."
+      },
+      {
+        "id": "sos",
+        "title": "Sound On Sound: Waldorf Protein review",
+        "kind": "other",
+        "url": "https://www.soundonsound.com/reviews/waldorf-protein",
+        "note": "Filter does not self-oscillate; random pan on most presets; ring mod undocumented; £299/$399."
+      },
+      {
+        "id": "heise",
+        "title": "heise: Waldorf Protein",
+        "kind": "other",
+        "url": "https://heise.de/-11153271",
+        "note": "ESP32-S3 and PCM5102 hardware; 44.1 kHz internal rate; 224 factory presets; 250 to 360 slots."
+      },
+      {
+        "id": "gearnews_fw101",
+        "title": "Gearnews: Waldorf Protein update adds new filter mode (2025-12-19)",
+        "kind": "other",
+        "url": "https://www.gearnews.com/waldorf-protein-wavetable-synths/",
+        "note": "1.0.1 adds a 12 dB filter (LP and HP) alongside the existing 24 dB."
+      },
+      {
+        "id": "matrixsynth_fw102",
+        "title": "MATRIXSYNTH: Waldorf Protein Update 1.02 (2026-01-15)",
+        "kind": "other",
+        "url": "https://www.matrixsynth.com/2026/01/waldorf-protein-update-102.html",
+        "note": "Fixed pitch set in the expanded Pitch details (with pitch bend range)."
+      },
+      {
+        "id": "musicradar",
+        "title": "MusicRadar: Waldorf Protein review",
+        "kind": "other",
+        "url": "https://www.musicradar.com/music-tech/synths/waldorf-protein-review",
+        "note": "21 pots; drive replaces the filter; no USB audio."
+      }
+    ],
+    "firmware_history": [
+      {
+        "version": "1.0.0",
+        "date": "2025-11",
+        "note": "Launch; 250 preset slots. Manual v1.0 describes this version.",
+        "confidence": "stated"
+      },
+      {
+        "version": "1.0.1",
+        "date": "2025-12-19",
+        "note": "Adds a 12 dB filter in low and high pass alongside the launch 24 dB filter (Gearnews, Synth Anatomy); preset memory 250 to 360 slots; free 20-sound Zavoloka bank.",
+        "confidence": "stated"
+      },
+      {
+        "version": "1.0.2",
+        "date": "2026-01-15",
+        "note": "New 'Ring' Dirt type (ring modulation Osc 1 x Osc 2); fixed-pitch option per oscillator; firmware version shown at start-up; MIDI bank select (CC32) for all 360 slots; bug fixes.",
+        "confidence": "stated"
+      }
+    ],
+    "launch": {
+      "released": "2025-11 (end of month)",
+      "price_eur": "329 introductory to 2025-12-31, then 379",
+      "price_gbp": 299,
+      "price_usd": "399 (SOS) / 499 (Synth Anatomy)",
+      "confidence": "stated"
+    },
+    "hardware_note": "ESP32-S3 (2 x 240 MHz, 8 MB PSRAM, 8 MB flash) running the engine at 44.1 kHz internally while emulating the Microwave 1 ASIC; TI PCM5102 DAC (heise)."
+  },
+  "architecture": {
+    "synthesis": "wavetable",
+    "synthesis_note": "Two wavetable oscillators (64 Microwave 1 tables, 61 waves each plus triangle, square, saw), noise 'Dirt' generator, one filter slot (LP 12 dB, HP or drive), amplifier, three ADSRs, two LFOs, 8-slot matrix, two global effect slots.",
+    "signal_path": "digital",
+    "signal_path_note": "Fully digital engine; the manual says the amplifier 'models the digital-to-analog converters for each voice'. Analogue stereo output stage.",
+    "voices": 8,
+    "polyphony_mode": "polyphonic (8 voices shared by up to 4 layers); per layer Poly, Mono or Legato",
+    "poly_chain_max_units": null,
+    "multitimbral_parts": 4,
+    "patch_memory": true,
+    "patch_memory_note": "Presets hold four layers (A-D); 250 slots at launch, 360 from firmware 1.0.1, selectable with bank select CC32 (1.0.2); 150+ (Waldorf) or 224 (heise) factory presets. Layers can be loaded, copied and pasted between presets.",
+    "semi_modular": false,
+    "panel_counts": {
+      "dials": 15,
+      "encoders": 6,
+      "buttons": 10,
+      "display": 1
+    },
+    "panel_counts_note": "From the panel graphic: dials Glide, Detune/Chord, Wave/Level, Env Amnt/Vel (x2), Cutoff/Track, Resonance/Dirt, Wave env, Filter env/Pan, Amp env/Volume, Speed/Ratio, Amount (mod), Amount/Value (FX), Volume, Flavour; endless encoders (no pointer) Select, Semitone/Scale, Table, Source/Shape, Target, Type/Param; buttons Layer A-D, Multi, Shift, Settings, Edit/Init, Play/Arp-Seq, Presets/Save.",
+    "summary": "Per layer: Osc 1 + Osc 2 (+ Dirt noise) -> filter (LP/HP/Drive/bypass) -> amp (pan, volume) -> layer FX send (dry, FX1->FX2, or FX2) -> stereo out. Wave, Filter and Amp envelopes; LFO 1/2 and the 8-slot matrix modulate any target."
+  },
+  "modules": [
+    {
+      "id": "midi",
+      "type": "midi_to_cv",
+      "name": "MIDI / USB",
+      "panel_section": "rear",
+      "description": "MIDI in/out on 3.5 mm TRS Type A and USB-C MIDI; notes, velocity, release velocity, pitch bend, CCs, aftertouch, poly pressure, clock and MPE.",
+      "inputs": ["midi.in", "midi.usb_in"],
+      "outputs": [
+        "midi.notes",
+        "midi.velocity",
+        "midi.bend",
+        "midi.modwheel",
+        "midi.aftertouch",
+        "midi.cc",
+        "midi.clock",
+        "midi.out"
+      ]
+    },
+    {
+      "id": "arp",
+      "type": "arpeggiator",
+      "name": "Arpeggiator",
+      "panel_section": "arp/seq (display)",
+      "description": "Arpeggiator with 7 directions, octave range, swing, gate, reset length and 16 rhythm patterns; internal or MIDI clock.",
+      "inputs": ["arp.notes", "arp.clock"],
+      "outputs": ["arp.notes_out"]
+    },
+    {
+      "id": "seq",
+      "type": "sequencer",
+      "name": "Step sequencer",
+      "panel_section": "arp/seq (display)",
+      "description": "Up to 32 steps with per-step pitch offset and velocity; step record from MIDI; 5 directions; reset Start/None/Random; scale quantise; 16 patterns. Played by holding keys.",
+      "properties": {
+        "steps": 32
+      },
+      "inputs": ["seq.notes", "seq.clock"],
+      "outputs": ["seq.notes_out"]
+    },
+    {
+      "id": "clock",
+      "type": "gate_logic",
+      "name": "Tempo",
+      "panel_section": "arp/seq / settings",
+      "description": "Internal BPM (default 120) or external MIDI clock (Sync Source).",
+      "inputs": ["clock.midi"],
+      "outputs": ["clock.out"]
+    },
+    {
+      "id": "flavour",
+      "type": "manual_controller",
+      "name": "Flavour",
+      "panel_section": "right of panel",
+      "description": "Adds methodical micro-variations (mainly wave position and pitch) to the current sound.",
+      "inputs": [],
+      "outputs": ["flavour.out"]
+    },
+    {
+      "id": "out",
+      "type": "output",
+      "name": "Output",
+      "panel_section": "rear",
+      "description": "Master volume to stereo outputs and headphones.",
+      "inputs": ["out.l", "out.r"],
+      "outputs": ["out.main_l", "out.main_r", "out.phones"]
+    },
+    {
+      "id": "layers",
+      "type": "voice_allocator",
+      "name": "Layers A-D",
+      "panel_section": "layer",
+      "description": "Four layers share 8 voices. Single mode: Layer buttons select which layer plays. Multi mode: Layered, Round Robin, Random Robin or MIDI Split across active layers.",
+      "properties": {
+        "layers": 4,
+        "voices": 8
+      },
+      "inputs": ["layers.notes"],
+      "outputs": ["layers.pitch", "layers.gate"]
+    },
+    {
+      "id": "osc1",
+      "type": "oscillator",
+      "name": "Wavetable oscillator 1",
+      "panel_section": "wavetable / pitch",
+      "description": "Selects one of 64 Microwave 1 wavetables; WAVE sets the start position (0-60), or 61-63 for triangle, 50% square, sawtooth; position modulated by the wave envelope, LFOs or matrix.",
+      "properties": {
+        "wavetables": 64,
+        "waves_per_table": 61,
+        "custom_wavetables": false
+      },
+      "inputs": ["osc1.pitch", "osc1.wave_mod", "osc1.level_mod"],
+      "outputs": ["osc1.out"]
+    },
+    {
+      "id": "osc2",
+      "type": "oscillator",
+      "name": "Wavetable oscillator 2",
+      "panel_section": "wavetable / pitch",
+      "description": "Selects one of 64 Microwave 1 wavetables; WAVE sets the start position (0-60), or 61-63 for triangle, 50% square, sawtooth; position modulated by the wave envelope, LFOs or matrix.",
+      "properties": {
+        "wavetables": 64,
+        "waves_per_table": 61,
+        "custom_wavetables": false
+      },
+      "inputs": ["osc2.pitch", "osc2.wave_mod", "osc2.level_mod"],
+      "outputs": ["osc2.out"]
+    },
+    {
+      "id": "dirt",
+      "type": "noise",
+      "name": "Dirt",
+      "panel_section": "filter (shift)",
+      "description": "Noise and click generator: Static (white), Crackle, Geiger, Click, Burst 1/2/3.",
+      "inputs": [],
+      "outputs": ["dirt.out"]
+    },
+    {
+      "id": "mix",
+      "type": "mixer",
+      "name": "Oscillator sum",
+      "panel_section": "wavetable",
+      "description": "Sums Osc 1 and Osc 2 (each by LEVEL) and Dirt before the filter.",
+      "inputs": ["mix.osc1", "mix.osc2", "mix.dirt"],
+      "outputs": ["mix.out"]
+    },
+    {
+      "id": "vcf",
+      "type": "filter",
+      "name": "Filter",
+      "panel_section": "filter",
+      "description": "One of: modelled CEM-style resonant low pass or high pass (24 dB/oct at launch, 12 dB added in firmware 1.0.1; the manual says 12 dB), or Drive (PNP, Tube, PickUp, Diode, Crunch) where CUTOFF is drive amount and RESONANCE is drive type; or bypass.",
+      "properties": {
+        "modes": ["lowpass", "highpass", "drive", "bypass"],
+        "slope_db_oct": [12, 24],
+        "self_oscillation": "disputed (manual yes; Sound On Sound no)"
+      },
+      "inputs": ["vcf.in", "vcf.cutoff_mod", "vcf.res_mod"],
+      "outputs": ["vcf.out"]
+    },
+    {
+      "id": "amp",
+      "type": "vca",
+      "name": "Amplifier",
+      "panel_section": "envelopes (shift)",
+      "description": "Per-voice level shaped by the amp envelope, with velocity amount, pan (fixed or Rand 1-5) and volume.",
+      "inputs": ["amp.in", "amp.cv", "amp.pan_mod", "amp.vol_mod"],
+      "outputs": ["amp.out_l", "amp.out_r"]
+    },
+    {
+      "id": "wenv",
+      "type": "envelope",
+      "name": "Wave envelope",
+      "panel_section": "envelopes",
+      "description": "ADSR (wave envelope); stage times editable in the display.",
+      "properties": {
+        "stages": "ADSR"
+      },
+      "inputs": ["wenv.gate", "wenv.time_mod"],
+      "outputs": ["wenv.out"]
+    },
+    {
+      "id": "fenv",
+      "type": "envelope",
+      "name": "Filter envelope",
+      "panel_section": "envelopes",
+      "description": "ADSR (filter envelope); stage times editable in the display.",
+      "properties": {
+        "stages": "ADSR"
+      },
+      "inputs": ["fenv.gate", "fenv.time_mod"],
+      "outputs": ["fenv.out"]
+    },
+    {
+      "id": "aenv",
+      "type": "envelope",
+      "name": "Amp envelope",
+      "panel_section": "envelopes",
+      "description": "ADSR (amp envelope); stage times editable in the display.",
+      "properties": {
+        "stages": "ADSR"
+      },
+      "inputs": ["aenv.gate", "aenv.time_mod"],
+      "outputs": ["aenv.out"]
+    },
+    {
+      "id": "lfo1",
+      "type": "lfo",
+      "name": "LFO 1",
+      "panel_section": "modulation",
+      "description": "Sine, triangle, pulse, saw, saw up, random, S&H; free (Speed) or clocked (Ratio 4/1 to 1/64 incl. dotted and triplet); global or per-voice phase.",
+      "inputs": ["lfo1.clock", "lfo1.speed_mod"],
+      "outputs": ["lfo1.out"]
+    },
+    {
+      "id": "lfo2",
+      "type": "lfo",
+      "name": "LFO 2",
+      "panel_section": "modulation",
+      "description": "Sine, triangle, pulse, saw, saw up, random, S&H; free (Speed) or clocked (Ratio 4/1 to 1/64 incl. dotted and triplet); global or per-voice phase.",
+      "inputs": ["lfo2.clock", "lfo2.speed_mod"],
+      "outputs": ["lfo2.out"]
+    },
+    {
+      "id": "pitch",
+      "type": "pitch_control",
+      "name": "Pitch, glide, chord and scale",
+      "panel_section": "pitch",
+      "description": "Glide (both oscillators), per-oscillator semitone, detune and bend range; Chord and Scale play chords from one key.",
+      "inputs": ["pitch.note", "pitch.bend", "pitch.mod"],
+      "outputs": ["pitch.osc1", "pitch.osc2"]
+    },
+    {
+      "id": "mm",
+      "type": "modulation_bus",
+      "name": "Modulation matrix",
+      "panel_section": "modulation",
+      "description": "8 slots, each Source -> Target with bipolar Amount (-1.00 to +1.00). Sources and targets listed in the Appendix.",
+      "properties": {
+        "slots": 8,
+        "sources": [
+          "off",
+          "Wave Env",
+          "Filter Env",
+          "Amp Env",
+          "LFO1",
+          "LFO1*MW",
+          "LFO1*AT",
+          "LFO2",
+          "LFO2*MW",
+          "LFO2*AT",
+          "Mod Wheel",
+          "Pitch Bend",
+          "Note PB (MPE)",
+          "Ch Press",
+          "Poly AT",
+          "MPE Y",
+          "Pedal (CC64)",
+          "Expression (CC11)",
+          "Breath (CC2)",
+          "CC22...CC31",
+          "Keytrack",
+          "Velocity",
+          "Rel Velo",
+          "Random",
+          "Random Bipol",
+          "Constant"
+        ],
+        "targets": [
+          "Off",
+          "Wave 1",
+          "Wave 2",
+          "Pitch",
+          "O1 Pitch",
+          "O2 Pitch",
+          "O1 Vol",
+          "O2 Vol",
+          "Dirt",
+          "Cutoff",
+          "Resonance",
+          "Volume",
+          "Pan",
+          "LFO1 Speed",
+          "LFO2 Speed",
+          "Wave/Filter/Amp Env Att, Dec, Sus, Rel (12 targets)"
+        ]
+      },
+      "inputs": ["mm.wenv", "mm.fenv", "mm.aenv", "mm.lfo1", "mm.lfo2", "mm.midi", "mm.random"],
+      "outputs": [
+        "mm.wave1",
+        "mm.wave2",
+        "mm.pitch",
+        "mm.o1_pitch",
+        "mm.o2_pitch",
+        "mm.o1_vol",
+        "mm.o2_vol",
+        "mm.cutoff",
+        "mm.res",
+        "mm.volume",
+        "mm.pan",
+        "mm.lfo_speed",
+        "mm.env_times"
+      ]
+    },
+    {
+      "id": "fx1",
+      "type": "effects",
+      "name": "Effect 1",
+      "panel_section": "effects",
+      "description": "Effect slot 1 (feeds slot 2). Types: Chorus, Flanger, Phaser, Tremolo, Drive, Compressor, EQ, Delay, Reverb; each type usable in only one slot.",
+      "inputs": ["fx1.in"],
+      "outputs": ["fx1.out"],
+      "properties": {
+        "types": {
+          "Chorus": [
+            "Dry/Wet",
+            "Depth",
+            "Speed",
+            "Feedback",
+            "Center",
+            "Spread",
+            "Shape (sine/tri)",
+            "Stages (2/4/6/8)",
+            "High-Cut",
+            "Low-Cut"
+          ],
+          "Flanger": ["Dry/Wet", "Depth", "Speed", "Feedback", "Center", "Phase Diff", "Shape"],
+          "Phaser": [
+            "Dry/Wet",
+            "Depth",
+            "Speed",
+            "Feedback",
+            "Center",
+            "Spread",
+            "Phase Diff",
+            "Shape",
+            "Stages (2/4/8/12/16)",
+            "Model (Nave, PPG)"
+          ],
+          "Tremolo": ["Depth", "Speed", "Phase Diff", "Shape (sine/tri/square)", "Smooth"],
+          "Drive": ["Dry/Wet", "Amount", "Type (PNP/Tube/PickUp/Diode/Crunch)", "Gain"],
+          "Compr": [
+            "Ratio",
+            "Threshold",
+            "InGain",
+            "OutGain",
+            "Auto Gain",
+            "Attack",
+            "Release",
+            "Look Ahead"
+          ],
+          "EQ": [
+            "Dry/Wet",
+            "Gain",
+            "Low Freq",
+            "Low Gain",
+            "Mid Freq",
+            "Mid Gain",
+            "Mid Q",
+            "Mid 2 Freq",
+            "Mid 2 Gain",
+            "Mid 2 Q",
+            "High Freq",
+            "High Gain"
+          ],
+          "Delay": [
+            "Dry/Wet",
+            "Left",
+            "Right",
+            "Link",
+            "Sync",
+            "Ratio Left",
+            "Ratio Right",
+            "Feedback",
+            "HighCut",
+            "LowCut"
+          ],
+          "Reverb": ["Dry/Wet", "Time", "Color", "Mod Depth", "Mod Rate", "Pre-Delay"]
+        }
+      }
+    },
+    {
+      "id": "fx2",
+      "type": "effects",
+      "name": "Effect 2",
+      "panel_section": "effects",
+      "description": "Effect slot 2, same type list.",
+      "inputs": ["fx2.in"],
+      "outputs": ["fx2.out"]
+    }
+  ],
+  "parameters": [
+    {
+      "id": "osc1.table",
+      "module": "osc1",
+      "label": "Table",
+      "kind": "integer",
+      "manual_ref": 24,
+      "range": {
+        "min": 1,
+        "max": 64
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "encoder"
+        }
+      ],
+      "function": "Wavetable 1-64 (Microwave 1 set; see properties).",
+      "note": "Panel controls edit the oscillator selected in the display (or both when linked)."
+    },
+    {
+      "id": "osc1.wave",
+      "module": "osc1",
+      "label": "Wave",
+      "kind": "integer",
+      "manual_ref": 24,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0-10 used as a relative scale"
+      },
+      "range": {
+        "min": 0,
+        "max": 63
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Start position 0-60; 61 triangle, 62 square 50%, 63 sawtooth."
+    },
+    {
+      "id": "osc1.level",
+      "module": "osc1",
+      "label": "Level",
+      "kind": "continuous",
+      "manual_ref": 25,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0-10 used as a relative scale"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob",
+          "note": "secondary function: hold SHIFT (or latch SHIFT)"
+        }
+      ],
+      "function": "Oscillator level."
+    },
+    {
+      "id": "osc1.env_amnt",
+      "module": "osc1",
+      "label": "Env Amnt (wave)",
+      "kind": "continuous",
+      "manual_ref": 25,
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "unmarked; centre = 0"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Wave envelope amount on wavetable position."
+    },
+    {
+      "id": "osc1.env_vel",
+      "module": "osc1",
+      "label": "Vel (wave)",
+      "kind": "continuous",
+      "manual_ref": 25,
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "unmarked; centre = 0"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob",
+          "note": "secondary function: hold SHIFT (or latch SHIFT)"
+        }
+      ],
+      "function": "Wave envelope amount scaled by velocity."
+    },
+    {
+      "id": "osc1.semitone",
+      "module": "osc1",
+      "label": "Semitone",
+      "kind": "integer",
+      "manual_ref": 25,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "encoder"
+        }
+      ],
+      "function": "Pitch in semitones.",
+      "note": "Range not stated."
+    },
+    {
+      "id": "osc1.detune",
+      "module": "osc1",
+      "label": "Detune",
+      "kind": "continuous",
+      "manual_ref": 26,
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "unmarked; centre = 0"
+      },
+      "physical": {
+        "min": -100,
+        "max": 100,
+        "unit": "cents"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Fine tune -1 to +1 semitone.",
+      "note": "Manual suggests +/-5 (slow flange), +/-15 (pads), +/-20 and above; scale of these numbers versus -1...+1 not explained."
+    },
+    {
+      "id": "osc1.fixed",
+      "module": "osc1",
+      "label": "Osc 1 fixed pitch",
+      "kind": "boolean",
+      "manual_ref": 26,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Pitch details page (turn GLIDE), beside Pitch Bend"
+        }
+      ],
+      "function": "Oscillator ignores note pitch (firmware 1.0.2); Osc 1, Osc 2 or both.",
+      "confidence": "inferred",
+      "note": "Release notes place it in the expanded pitch details; exact field not documented."
+    },
+    {
+      "id": "osc1.bend",
+      "module": "pitch",
+      "label": "Pitch Bend (osc 1)",
+      "kind": "integer",
+      "manual_ref": 26,
+      "range": {
+        "min": 0,
+        "max": 12,
+        "unit": "semitones"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "turn GLIDE, display field"
+        }
+      ],
+      "function": "MIDI pitch bend range for this oscillator; with MPE, 0 disables per-note bend (otherwise +/-48)."
+    },
+    {
+      "id": "osc2.table",
+      "module": "osc2",
+      "label": "Table",
+      "kind": "integer",
+      "manual_ref": 24,
+      "range": {
+        "min": 1,
+        "max": 64
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "encoder"
+        }
+      ],
+      "function": "Wavetable 1-64 (Microwave 1 set; see properties).",
+      "note": "Panel controls edit the oscillator selected in the display (or both when linked)."
+    },
+    {
+      "id": "osc2.wave",
+      "module": "osc2",
+      "label": "Wave",
+      "kind": "integer",
+      "manual_ref": 24,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0-10 used as a relative scale"
+      },
+      "range": {
+        "min": 0,
+        "max": 63
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Start position 0-60; 61 triangle, 62 square 50%, 63 sawtooth."
+    },
+    {
+      "id": "osc2.level",
+      "module": "osc2",
+      "label": "Level",
+      "kind": "continuous",
+      "manual_ref": 25,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0-10 used as a relative scale"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob",
+          "note": "secondary function: hold SHIFT (or latch SHIFT)"
+        }
+      ],
+      "function": "Oscillator level."
+    },
+    {
+      "id": "osc2.env_amnt",
+      "module": "osc2",
+      "label": "Env Amnt (wave)",
+      "kind": "continuous",
+      "manual_ref": 25,
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "unmarked; centre = 0"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Wave envelope amount on wavetable position."
+    },
+    {
+      "id": "osc2.env_vel",
+      "module": "osc2",
+      "label": "Vel (wave)",
+      "kind": "continuous",
+      "manual_ref": 25,
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "unmarked; centre = 0"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob",
+          "note": "secondary function: hold SHIFT (or latch SHIFT)"
+        }
+      ],
+      "function": "Wave envelope amount scaled by velocity."
+    },
+    {
+      "id": "osc2.semitone",
+      "module": "osc2",
+      "label": "Semitone",
+      "kind": "integer",
+      "manual_ref": 25,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "encoder"
+        }
+      ],
+      "function": "Pitch in semitones.",
+      "note": "Range not stated."
+    },
+    {
+      "id": "osc2.detune",
+      "module": "osc2",
+      "label": "Detune",
+      "kind": "continuous",
+      "manual_ref": 26,
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "unmarked; centre = 0"
+      },
+      "physical": {
+        "min": -100,
+        "max": 100,
+        "unit": "cents"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Fine tune -1 to +1 semitone.",
+      "note": "Manual suggests +/-5 (slow flange), +/-15 (pads), +/-20 and above; scale of these numbers versus -1...+1 not explained."
+    },
+    {
+      "id": "osc2.fixed",
+      "module": "osc2",
+      "label": "Osc 2 fixed pitch",
+      "kind": "boolean",
+      "manual_ref": 26,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Pitch details page (turn GLIDE), beside Pitch Bend"
+        }
+      ],
+      "function": "Oscillator ignores note pitch (firmware 1.0.2); Osc 1, Osc 2 or both.",
+      "confidence": "inferred",
+      "note": "Release notes place it in the expanded pitch details; exact field not documented."
+    },
+    {
+      "id": "osc2.bend",
+      "module": "pitch",
+      "label": "Pitch Bend (osc 2)",
+      "kind": "integer",
+      "manual_ref": 26,
+      "range": {
+        "min": 0,
+        "max": 12,
+        "unit": "semitones"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "turn GLIDE, display field"
+        }
+      ],
+      "function": "MIDI pitch bend range for this oscillator; with MPE, 0 disables per-note bend (otherwise +/-48)."
+    },
+    {
+      "id": "osc.link",
+      "module": "osc1",
+      "label": "oscillator link",
+      "kind": "boolean",
+      "manual_ref": 23,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Wave/Pitch edit page"
+        }
+      ],
+      "function": "Edits both oscillators together."
+    },
+    {
+      "id": "pitch.glide",
+      "module": "pitch",
+      "label": "Glide",
+      "kind": "continuous",
+      "manual_ref": 26,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0-10 used as a relative scale"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Portamento time (ms to several seconds), both oscillators."
+    },
+    {
+      "id": "pitch.chord",
+      "module": "pitch",
+      "label": "Chord",
+      "kind": "enum",
+      "manual_ref": 26,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0-10 used as a relative scale"
+      },
+      "values": [
+        {
+          "value": "off",
+          "label": "Off"
+        },
+        {
+          "value": "free",
+          "label": "Free (chord types)"
+        },
+        {
+          "value": "scale",
+          "label": "Scale voicings"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob",
+          "note": "secondary function: hold SHIFT (or latch SHIFT)"
+        }
+      ],
+      "function": "Chord (Off, Free, Major, Minor, Sus 4 ... or a voicing such as 1-3-5 in scale mode).",
+      "note": "Full chord list not given."
+    },
+    {
+      "id": "pitch.scale",
+      "module": "pitch",
+      "label": "Scale",
+      "kind": "enum",
+      "manual_ref": 26,
+      "values": [
+        {
+          "value": "Major"
+        },
+        {
+          "value": "Minor"
+        },
+        {
+          "value": "Lydian Dominant"
+        },
+        {
+          "value": "..."
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "encoder",
+          "note": "secondary function: hold SHIFT (or latch SHIFT)"
+        }
+      ],
+      "function": "Scale for chord voicings (e.g. Major, Minor, Lydian Dominant) when Chord is not Off/Free.",
+      "note": "Full scale list not given."
+    },
+    {
+      "id": "vcf.type",
+      "module": "vcf",
+      "label": "filter type",
+      "kind": "enum",
+      "manual_ref": 27,
+      "values": [
+        {
+          "value": "lp",
+          "label": "LP Filter"
+        },
+        {
+          "value": "hp",
+          "label": "HP Filter"
+        },
+        {
+          "value": "drive",
+          "label": "Drive"
+        },
+        {
+          "value": "bypass",
+          "label": "Bypass"
+        }
+      ],
+      "default": "lp",
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Filter page, Select encoder"
+        }
+      ],
+      "function": "Filter slot function."
+    },
+    {
+      "id": "vcf.slope",
+      "module": "vcf",
+      "label": "filter slope",
+      "kind": "enum",
+      "manual_ref": 27,
+      "values": [
+        {
+          "value": "24 dB"
+        },
+        {
+          "value": "12 dB"
+        }
+      ],
+      "default": "24 dB",
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Filter page"
+        }
+      ],
+      "function": "24 dB/oct (launch) or 12 dB/oct (added in firmware 1.0.1) for LP and HP.",
+      "confidence": "inferred",
+      "note": "Probably extra entries in the filter type list; selection method not documented."
+    },
+    {
+      "id": "vcf.cutoff",
+      "module": "vcf",
+      "label": "Cutoff",
+      "kind": "continuous",
+      "manual_ref": 27,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0-10 used as a relative scale"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Cutoff (LP/HP) or drive amount (Drive)."
+    },
+    {
+      "id": "vcf.resonance",
+      "module": "vcf",
+      "label": "Resonance",
+      "kind": "continuous",
+      "manual_ref": 28,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0-10 used as a relative scale"
+      },
+      "physical": {
+        "min": 0,
+        "max": 1,
+        "unit": "ratio"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Resonance 0-1 (self-oscillation above 0.80) or drive type (Drive)."
+    },
+    {
+      "id": "vcf.drive_type",
+      "module": "vcf",
+      "label": "drive type",
+      "kind": "enum",
+      "manual_ref": 28,
+      "values": [
+        {
+          "value": "PNP"
+        },
+        {
+          "value": "Tube"
+        },
+        {
+          "value": "PickUp"
+        },
+        {
+          "value": "Diode"
+        },
+        {
+          "value": "Crunch"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Filter Drive page"
+        }
+      ],
+      "function": "Drive character (set with RESONANCE in Drive mode)."
+    },
+    {
+      "id": "vcf.env_amnt",
+      "module": "vcf",
+      "label": "Env Amnt (filter)",
+      "kind": "continuous",
+      "manual_ref": 28,
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "unmarked; centre = 0"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Filter envelope to cutoff, bipolar."
+    },
+    {
+      "id": "vcf.env_vel",
+      "module": "vcf",
+      "label": "Vel (filter)",
+      "kind": "continuous",
+      "manual_ref": 29,
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "unmarked; centre = 0"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob",
+          "note": "secondary function: hold SHIFT (or latch SHIFT)"
+        }
+      ],
+      "function": "Velocity-scaled filter envelope amount."
+    },
+    {
+      "id": "vcf.track",
+      "module": "vcf",
+      "label": "Track",
+      "kind": "continuous",
+      "manual_ref": 29,
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "unmarked; centre = 0"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob",
+          "note": "secondary function: hold SHIFT (or latch SHIFT)"
+        }
+      ],
+      "function": "Key tracking around C3 (note 60), bipolar."
+    },
+    {
+      "id": "dirt.level",
+      "module": "dirt",
+      "label": "Dirt",
+      "kind": "continuous",
+      "manual_ref": 29,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0-10 used as a relative scale"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob",
+          "note": "secondary function: hold SHIFT (or latch SHIFT)"
+        }
+      ],
+      "function": "Noise generator level."
+    },
+    {
+      "id": "dirt.type",
+      "module": "dirt",
+      "label": "dirt type",
+      "kind": "enum",
+      "manual_ref": 29,
+      "values": [
+        {
+          "value": "Static"
+        },
+        {
+          "value": "Crackle"
+        },
+        {
+          "value": "Geiger"
+        },
+        {
+          "value": "Click"
+        },
+        {
+          "value": "Burst 1"
+        },
+        {
+          "value": "Burst 2"
+        },
+        {
+          "value": "Burst 3"
+        },
+        {
+          "value": "ring",
+          "label": "Ring",
+          "meaning": "firmware 1.0.2"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Dirt page, Select encoder"
+        }
+      ],
+      "function": "Noise character; Ring = ring modulation of Osc 1 and Osc 2 (firmware 1.0.2)."
+    },
+    {
+      "id": "wenv.dial",
+      "module": "wenv",
+      "label": "Wave",
+      "kind": "continuous",
+      "manual_ref": 30,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0-10 used as a relative scale"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Wave envelope dial: opens the Wave envelope page and adjusts the stage (A, D, S or R) selected there with Select.",
+      "confidence": "inferred",
+      "note": "Manual only says the dial opens the page; Synth Anatomy's review says each pot tweaks a single stage of the selected ADSR, chosen with Select."
+    },
+    {
+      "id": "wenv.attack",
+      "module": "wenv",
+      "label": "Wave Env Attack",
+      "kind": "continuous",
+      "manual_ref": 30,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "EDIT > Wave Env"
+        }
+      ],
+      "function": "Attack of the wave envelope."
+    },
+    {
+      "id": "wenv.decay",
+      "module": "wenv",
+      "label": "Wave Env Decay",
+      "kind": "continuous",
+      "manual_ref": 30,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "EDIT > Wave Env"
+        }
+      ],
+      "function": "Decay of the wave envelope."
+    },
+    {
+      "id": "wenv.sustain",
+      "module": "wenv",
+      "label": "Wave Env Sustain",
+      "kind": "continuous",
+      "manual_ref": 30,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "EDIT > Wave Env"
+        }
+      ],
+      "function": "Sustain of the wave envelope."
+    },
+    {
+      "id": "wenv.release",
+      "module": "wenv",
+      "label": "Wave Env Release",
+      "kind": "continuous",
+      "manual_ref": 30,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "EDIT > Wave Env"
+        }
+      ],
+      "function": "Release of the wave envelope."
+    },
+    {
+      "id": "fenv.dial",
+      "module": "fenv",
+      "label": "Filter",
+      "kind": "continuous",
+      "manual_ref": 30,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0-10 used as a relative scale"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Filter envelope dial: opens the Filter envelope page and adjusts the stage (A, D, S or R) selected there with Select.",
+      "confidence": "inferred",
+      "note": "Manual only says the dial opens the page; Synth Anatomy's review says each pot tweaks a single stage of the selected ADSR, chosen with Select."
+    },
+    {
+      "id": "fenv.attack",
+      "module": "fenv",
+      "label": "Filter Env Attack",
+      "kind": "continuous",
+      "manual_ref": 30,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "EDIT > Filter Env"
+        }
+      ],
+      "function": "Attack of the filter envelope."
+    },
+    {
+      "id": "fenv.decay",
+      "module": "fenv",
+      "label": "Filter Env Decay",
+      "kind": "continuous",
+      "manual_ref": 30,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "EDIT > Filter Env"
+        }
+      ],
+      "function": "Decay of the filter envelope."
+    },
+    {
+      "id": "fenv.sustain",
+      "module": "fenv",
+      "label": "Filter Env Sustain",
+      "kind": "continuous",
+      "manual_ref": 30,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "EDIT > Filter Env"
+        }
+      ],
+      "function": "Sustain of the filter envelope."
+    },
+    {
+      "id": "fenv.release",
+      "module": "fenv",
+      "label": "Filter Env Release",
+      "kind": "continuous",
+      "manual_ref": 30,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "EDIT > Filter Env"
+        }
+      ],
+      "function": "Release of the filter envelope."
+    },
+    {
+      "id": "aenv.dial",
+      "module": "aenv",
+      "label": "Amp",
+      "kind": "continuous",
+      "manual_ref": 30,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0-10 used as a relative scale"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Amp envelope dial: opens the Amp envelope page and adjusts the stage (A, D, S or R) selected there with Select.",
+      "confidence": "inferred",
+      "note": "Manual only says the dial opens the page; Synth Anatomy's review says each pot tweaks a single stage of the selected ADSR, chosen with Select."
+    },
+    {
+      "id": "aenv.attack",
+      "module": "aenv",
+      "label": "Amp Env Attack",
+      "kind": "continuous",
+      "manual_ref": 30,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "EDIT > Amp Env"
+        }
+      ],
+      "function": "Attack of the amp envelope."
+    },
+    {
+      "id": "aenv.decay",
+      "module": "aenv",
+      "label": "Amp Env Decay",
+      "kind": "continuous",
+      "manual_ref": 30,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "EDIT > Amp Env"
+        }
+      ],
+      "function": "Decay of the amp envelope."
+    },
+    {
+      "id": "aenv.sustain",
+      "module": "aenv",
+      "label": "Amp Env Sustain",
+      "kind": "continuous",
+      "manual_ref": 30,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "EDIT > Amp Env"
+        }
+      ],
+      "function": "Sustain of the amp envelope."
+    },
+    {
+      "id": "aenv.release",
+      "module": "aenv",
+      "label": "Amp Env Release",
+      "kind": "continuous",
+      "manual_ref": 30,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "EDIT > Amp Env"
+        }
+      ],
+      "function": "Release of the amp envelope."
+    },
+    {
+      "id": "amp.pan",
+      "module": "amp",
+      "label": "Pan",
+      "kind": "continuous",
+      "manual_ref": 31,
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "unmarked; centre = 0"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob",
+          "note": "secondary function: hold SHIFT (or latch SHIFT)"
+        }
+      ],
+      "function": "Stereo position; Select chooses Fix or Rand 1-5 (random placement per note, stronger with higher number)."
+    },
+    {
+      "id": "amp.volume",
+      "module": "amp",
+      "label": "Volume (amp)",
+      "kind": "continuous",
+      "manual_ref": 31,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0-10 used as a relative scale"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob",
+          "note": "secondary function: hold SHIFT (or latch SHIFT)"
+        }
+      ],
+      "function": "Sound volume."
+    },
+    {
+      "id": "amp.vel",
+      "module": "amp",
+      "label": "Vel Amnt",
+      "kind": "continuous",
+      "manual_ref": 31,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Amp page, Select"
+        }
+      ],
+      "function": "Velocity to volume; 0 = none."
+    },
+    {
+      "id": "lfo1.speed",
+      "module": "lfo1",
+      "label": "Speed",
+      "kind": "continuous",
+      "manual_ref": 32,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0-10 used as a relative scale"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "LFO rate (free). LED blinks at the rate.",
+      "note": "Panel controls edit the LFO selected in the display."
+    },
+    {
+      "id": "lfo1.ratio",
+      "module": "lfo1",
+      "label": "Ratio",
+      "kind": "continuous",
+      "manual_ref": 32,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0-10 used as a relative scale"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob",
+          "note": "secondary function: hold SHIFT (or latch SHIFT)"
+        }
+      ],
+      "function": "Clocked rate 4/1 to 1/64, including dotted and triplet."
+    },
+    {
+      "id": "lfo1.shape",
+      "module": "lfo1",
+      "label": "Shape",
+      "kind": "enum",
+      "manual_ref": 33,
+      "values": [
+        {
+          "value": "Sine"
+        },
+        {
+          "value": "Triangle"
+        },
+        {
+          "value": "Pulse"
+        },
+        {
+          "value": "Saw"
+        },
+        {
+          "value": "Saw Up"
+        },
+        {
+          "value": "Random"
+        },
+        {
+          "value": "S&H"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "encoder",
+          "note": "secondary function: hold SHIFT (or latch SHIFT)"
+        }
+      ],
+      "function": "LFO waveform."
+    },
+    {
+      "id": "lfo1.clocked",
+      "module": "lfo1",
+      "label": "Free/Clocked",
+      "kind": "enum",
+      "manual_ref": 33,
+      "values": [
+        {
+          "value": "Free"
+        },
+        {
+          "value": "Clocked"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "LFO page, press Select"
+        }
+      ],
+      "function": "Free rate or tempo-synced (clocked also syncs all voices)."
+    },
+    {
+      "id": "lfo1.global",
+      "module": "lfo1",
+      "label": "Global/Voice",
+      "kind": "enum",
+      "manual_ref": 33,
+      "values": [
+        {
+          "value": "Global"
+        },
+        {
+          "value": "Voice"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "LFO page, press Select"
+        }
+      ],
+      "function": "One shared LFO phase or one per voice."
+    },
+    {
+      "id": "lfo2.speed",
+      "module": "lfo2",
+      "label": "Speed",
+      "kind": "continuous",
+      "manual_ref": 32,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0-10 used as a relative scale"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "LFO rate (free). LED blinks at the rate.",
+      "note": "Panel controls edit the LFO selected in the display."
+    },
+    {
+      "id": "lfo2.ratio",
+      "module": "lfo2",
+      "label": "Ratio",
+      "kind": "continuous",
+      "manual_ref": 32,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0-10 used as a relative scale"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob",
+          "note": "secondary function: hold SHIFT (or latch SHIFT)"
+        }
+      ],
+      "function": "Clocked rate 4/1 to 1/64, including dotted and triplet."
+    },
+    {
+      "id": "lfo2.shape",
+      "module": "lfo2",
+      "label": "Shape",
+      "kind": "enum",
+      "manual_ref": 33,
+      "values": [
+        {
+          "value": "Sine"
+        },
+        {
+          "value": "Triangle"
+        },
+        {
+          "value": "Pulse"
+        },
+        {
+          "value": "Saw"
+        },
+        {
+          "value": "Saw Up"
+        },
+        {
+          "value": "Random"
+        },
+        {
+          "value": "S&H"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "encoder",
+          "note": "secondary function: hold SHIFT (or latch SHIFT)"
+        }
+      ],
+      "function": "LFO waveform."
+    },
+    {
+      "id": "lfo2.clocked",
+      "module": "lfo2",
+      "label": "Free/Clocked",
+      "kind": "enum",
+      "manual_ref": 33,
+      "values": [
+        {
+          "value": "Free"
+        },
+        {
+          "value": "Clocked"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "LFO page, press Select"
+        }
+      ],
+      "function": "Free rate or tempo-synced (clocked also syncs all voices)."
+    },
+    {
+      "id": "lfo2.global",
+      "module": "lfo2",
+      "label": "Global/Voice",
+      "kind": "enum",
+      "manual_ref": 33,
+      "values": [
+        {
+          "value": "Global"
+        },
+        {
+          "value": "Voice"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "LFO page, press Select"
+        }
+      ],
+      "function": "One shared LFO phase or one per voice."
+    },
+    {
+      "id": "mm.s1.source",
+      "module": "mm",
+      "label": "slot 1 Source",
+      "kind": "enum",
+      "manual_ref": 34,
+      "values": [
+        {
+          "value": "off"
+        },
+        {
+          "value": "Wave Env"
+        },
+        {
+          "value": "Filter Env"
+        },
+        {
+          "value": "Amp Env"
+        },
+        {
+          "value": "LFO1"
+        },
+        {
+          "value": "LFO1*MW"
+        },
+        {
+          "value": "LFO1*AT"
+        },
+        {
+          "value": "LFO2"
+        },
+        {
+          "value": "LFO2*MW"
+        },
+        {
+          "value": "LFO2*AT"
+        },
+        {
+          "value": "Mod Wheel"
+        },
+        {
+          "value": "Pitch Bend"
+        },
+        {
+          "value": "Note PB"
+        },
+        {
+          "value": "Ch Press"
+        },
+        {
+          "value": "Poly AT"
+        },
+        {
+          "value": "MPE Y"
+        },
+        {
+          "value": "Pedal"
+        },
+        {
+          "value": "Expression"
+        },
+        {
+          "value": "Breath"
+        },
+        {
+          "value": "CC22-CC31"
+        },
+        {
+          "value": "Keytrack"
+        },
+        {
+          "value": "Velocity"
+        },
+        {
+          "value": "Rel Velo"
+        },
+        {
+          "value": "Random"
+        },
+        {
+          "value": "Random Bipol"
+        },
+        {
+          "value": "Constant"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Mod page slot 1; SOURCE encoder (Select chooses the slot)"
+        }
+      ],
+      "function": "Modulation source."
+    },
+    {
+      "id": "mm.s1.target",
+      "module": "mm",
+      "label": "slot 1 Target",
+      "kind": "enum",
+      "manual_ref": 34,
+      "values": [
+        {
+          "value": "Off"
+        },
+        {
+          "value": "Wave 1"
+        },
+        {
+          "value": "Wave 2"
+        },
+        {
+          "value": "Pitch"
+        },
+        {
+          "value": "O1 Pitch"
+        },
+        {
+          "value": "O2 Pitch"
+        },
+        {
+          "value": "O1 Vol"
+        },
+        {
+          "value": "O2 Vol"
+        },
+        {
+          "value": "Dirt"
+        },
+        {
+          "value": "Cutoff"
+        },
+        {
+          "value": "Resonance"
+        },
+        {
+          "value": "Volume"
+        },
+        {
+          "value": "Pan"
+        },
+        {
+          "value": "LFO1 Speed"
+        },
+        {
+          "value": "LFO2 Speed"
+        },
+        {
+          "value": "Wave Env Att"
+        },
+        {
+          "value": "Wave Env Dec"
+        },
+        {
+          "value": "Wave Env Sus"
+        },
+        {
+          "value": "Wave Env Rel"
+        },
+        {
+          "value": "Filter Env Att"
+        },
+        {
+          "value": "Filter Env Dec"
+        },
+        {
+          "value": "Filter Env Sus"
+        },
+        {
+          "value": "Filter Env Rel"
+        },
+        {
+          "value": "Amp Env Att"
+        },
+        {
+          "value": "Amp Env Dec"
+        },
+        {
+          "value": "Amp Env Sus"
+        },
+        {
+          "value": "Amp Env Rel"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Mod page slot 1; TARGET encoder"
+        }
+      ],
+      "function": "Modulation target."
+    },
+    {
+      "id": "mm.s1.amount",
+      "module": "mm",
+      "label": "slot 1 Amount",
+      "kind": "continuous",
+      "manual_ref": 34,
+      "physical": {
+        "min": -1,
+        "max": 1,
+        "unit": "ratio"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Mod page slot 1; AMOUNT dial"
+        }
+      ],
+      "function": "Amount -1.00 to +1.00."
+    },
+    {
+      "id": "mm.s2.source",
+      "module": "mm",
+      "label": "slot 2 Source",
+      "kind": "enum",
+      "manual_ref": 34,
+      "values": [
+        {
+          "value": "off"
+        },
+        {
+          "value": "Wave Env"
+        },
+        {
+          "value": "Filter Env"
+        },
+        {
+          "value": "Amp Env"
+        },
+        {
+          "value": "LFO1"
+        },
+        {
+          "value": "LFO1*MW"
+        },
+        {
+          "value": "LFO1*AT"
+        },
+        {
+          "value": "LFO2"
+        },
+        {
+          "value": "LFO2*MW"
+        },
+        {
+          "value": "LFO2*AT"
+        },
+        {
+          "value": "Mod Wheel"
+        },
+        {
+          "value": "Pitch Bend"
+        },
+        {
+          "value": "Note PB"
+        },
+        {
+          "value": "Ch Press"
+        },
+        {
+          "value": "Poly AT"
+        },
+        {
+          "value": "MPE Y"
+        },
+        {
+          "value": "Pedal"
+        },
+        {
+          "value": "Expression"
+        },
+        {
+          "value": "Breath"
+        },
+        {
+          "value": "CC22-CC31"
+        },
+        {
+          "value": "Keytrack"
+        },
+        {
+          "value": "Velocity"
+        },
+        {
+          "value": "Rel Velo"
+        },
+        {
+          "value": "Random"
+        },
+        {
+          "value": "Random Bipol"
+        },
+        {
+          "value": "Constant"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Mod page slot 2; SOURCE encoder (Select chooses the slot)"
+        }
+      ],
+      "function": "Modulation source."
+    },
+    {
+      "id": "mm.s2.target",
+      "module": "mm",
+      "label": "slot 2 Target",
+      "kind": "enum",
+      "manual_ref": 34,
+      "values": [
+        {
+          "value": "Off"
+        },
+        {
+          "value": "Wave 1"
+        },
+        {
+          "value": "Wave 2"
+        },
+        {
+          "value": "Pitch"
+        },
+        {
+          "value": "O1 Pitch"
+        },
+        {
+          "value": "O2 Pitch"
+        },
+        {
+          "value": "O1 Vol"
+        },
+        {
+          "value": "O2 Vol"
+        },
+        {
+          "value": "Dirt"
+        },
+        {
+          "value": "Cutoff"
+        },
+        {
+          "value": "Resonance"
+        },
+        {
+          "value": "Volume"
+        },
+        {
+          "value": "Pan"
+        },
+        {
+          "value": "LFO1 Speed"
+        },
+        {
+          "value": "LFO2 Speed"
+        },
+        {
+          "value": "Wave Env Att"
+        },
+        {
+          "value": "Wave Env Dec"
+        },
+        {
+          "value": "Wave Env Sus"
+        },
+        {
+          "value": "Wave Env Rel"
+        },
+        {
+          "value": "Filter Env Att"
+        },
+        {
+          "value": "Filter Env Dec"
+        },
+        {
+          "value": "Filter Env Sus"
+        },
+        {
+          "value": "Filter Env Rel"
+        },
+        {
+          "value": "Amp Env Att"
+        },
+        {
+          "value": "Amp Env Dec"
+        },
+        {
+          "value": "Amp Env Sus"
+        },
+        {
+          "value": "Amp Env Rel"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Mod page slot 2; TARGET encoder"
+        }
+      ],
+      "function": "Modulation target."
+    },
+    {
+      "id": "mm.s2.amount",
+      "module": "mm",
+      "label": "slot 2 Amount",
+      "kind": "continuous",
+      "manual_ref": 34,
+      "physical": {
+        "min": -1,
+        "max": 1,
+        "unit": "ratio"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Mod page slot 2; AMOUNT dial"
+        }
+      ],
+      "function": "Amount -1.00 to +1.00."
+    },
+    {
+      "id": "mm.s3.source",
+      "module": "mm",
+      "label": "slot 3 Source",
+      "kind": "enum",
+      "manual_ref": 34,
+      "values": [
+        {
+          "value": "off"
+        },
+        {
+          "value": "Wave Env"
+        },
+        {
+          "value": "Filter Env"
+        },
+        {
+          "value": "Amp Env"
+        },
+        {
+          "value": "LFO1"
+        },
+        {
+          "value": "LFO1*MW"
+        },
+        {
+          "value": "LFO1*AT"
+        },
+        {
+          "value": "LFO2"
+        },
+        {
+          "value": "LFO2*MW"
+        },
+        {
+          "value": "LFO2*AT"
+        },
+        {
+          "value": "Mod Wheel"
+        },
+        {
+          "value": "Pitch Bend"
+        },
+        {
+          "value": "Note PB"
+        },
+        {
+          "value": "Ch Press"
+        },
+        {
+          "value": "Poly AT"
+        },
+        {
+          "value": "MPE Y"
+        },
+        {
+          "value": "Pedal"
+        },
+        {
+          "value": "Expression"
+        },
+        {
+          "value": "Breath"
+        },
+        {
+          "value": "CC22-CC31"
+        },
+        {
+          "value": "Keytrack"
+        },
+        {
+          "value": "Velocity"
+        },
+        {
+          "value": "Rel Velo"
+        },
+        {
+          "value": "Random"
+        },
+        {
+          "value": "Random Bipol"
+        },
+        {
+          "value": "Constant"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Mod page slot 3; SOURCE encoder (Select chooses the slot)"
+        }
+      ],
+      "function": "Modulation source."
+    },
+    {
+      "id": "mm.s3.target",
+      "module": "mm",
+      "label": "slot 3 Target",
+      "kind": "enum",
+      "manual_ref": 34,
+      "values": [
+        {
+          "value": "Off"
+        },
+        {
+          "value": "Wave 1"
+        },
+        {
+          "value": "Wave 2"
+        },
+        {
+          "value": "Pitch"
+        },
+        {
+          "value": "O1 Pitch"
+        },
+        {
+          "value": "O2 Pitch"
+        },
+        {
+          "value": "O1 Vol"
+        },
+        {
+          "value": "O2 Vol"
+        },
+        {
+          "value": "Dirt"
+        },
+        {
+          "value": "Cutoff"
+        },
+        {
+          "value": "Resonance"
+        },
+        {
+          "value": "Volume"
+        },
+        {
+          "value": "Pan"
+        },
+        {
+          "value": "LFO1 Speed"
+        },
+        {
+          "value": "LFO2 Speed"
+        },
+        {
+          "value": "Wave Env Att"
+        },
+        {
+          "value": "Wave Env Dec"
+        },
+        {
+          "value": "Wave Env Sus"
+        },
+        {
+          "value": "Wave Env Rel"
+        },
+        {
+          "value": "Filter Env Att"
+        },
+        {
+          "value": "Filter Env Dec"
+        },
+        {
+          "value": "Filter Env Sus"
+        },
+        {
+          "value": "Filter Env Rel"
+        },
+        {
+          "value": "Amp Env Att"
+        },
+        {
+          "value": "Amp Env Dec"
+        },
+        {
+          "value": "Amp Env Sus"
+        },
+        {
+          "value": "Amp Env Rel"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Mod page slot 3; TARGET encoder"
+        }
+      ],
+      "function": "Modulation target."
+    },
+    {
+      "id": "mm.s3.amount",
+      "module": "mm",
+      "label": "slot 3 Amount",
+      "kind": "continuous",
+      "manual_ref": 34,
+      "physical": {
+        "min": -1,
+        "max": 1,
+        "unit": "ratio"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Mod page slot 3; AMOUNT dial"
+        }
+      ],
+      "function": "Amount -1.00 to +1.00."
+    },
+    {
+      "id": "mm.s4.source",
+      "module": "mm",
+      "label": "slot 4 Source",
+      "kind": "enum",
+      "manual_ref": 34,
+      "values": [
+        {
+          "value": "off"
+        },
+        {
+          "value": "Wave Env"
+        },
+        {
+          "value": "Filter Env"
+        },
+        {
+          "value": "Amp Env"
+        },
+        {
+          "value": "LFO1"
+        },
+        {
+          "value": "LFO1*MW"
+        },
+        {
+          "value": "LFO1*AT"
+        },
+        {
+          "value": "LFO2"
+        },
+        {
+          "value": "LFO2*MW"
+        },
+        {
+          "value": "LFO2*AT"
+        },
+        {
+          "value": "Mod Wheel"
+        },
+        {
+          "value": "Pitch Bend"
+        },
+        {
+          "value": "Note PB"
+        },
+        {
+          "value": "Ch Press"
+        },
+        {
+          "value": "Poly AT"
+        },
+        {
+          "value": "MPE Y"
+        },
+        {
+          "value": "Pedal"
+        },
+        {
+          "value": "Expression"
+        },
+        {
+          "value": "Breath"
+        },
+        {
+          "value": "CC22-CC31"
+        },
+        {
+          "value": "Keytrack"
+        },
+        {
+          "value": "Velocity"
+        },
+        {
+          "value": "Rel Velo"
+        },
+        {
+          "value": "Random"
+        },
+        {
+          "value": "Random Bipol"
+        },
+        {
+          "value": "Constant"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Mod page slot 4; SOURCE encoder (Select chooses the slot)"
+        }
+      ],
+      "function": "Modulation source."
+    },
+    {
+      "id": "mm.s4.target",
+      "module": "mm",
+      "label": "slot 4 Target",
+      "kind": "enum",
+      "manual_ref": 34,
+      "values": [
+        {
+          "value": "Off"
+        },
+        {
+          "value": "Wave 1"
+        },
+        {
+          "value": "Wave 2"
+        },
+        {
+          "value": "Pitch"
+        },
+        {
+          "value": "O1 Pitch"
+        },
+        {
+          "value": "O2 Pitch"
+        },
+        {
+          "value": "O1 Vol"
+        },
+        {
+          "value": "O2 Vol"
+        },
+        {
+          "value": "Dirt"
+        },
+        {
+          "value": "Cutoff"
+        },
+        {
+          "value": "Resonance"
+        },
+        {
+          "value": "Volume"
+        },
+        {
+          "value": "Pan"
+        },
+        {
+          "value": "LFO1 Speed"
+        },
+        {
+          "value": "LFO2 Speed"
+        },
+        {
+          "value": "Wave Env Att"
+        },
+        {
+          "value": "Wave Env Dec"
+        },
+        {
+          "value": "Wave Env Sus"
+        },
+        {
+          "value": "Wave Env Rel"
+        },
+        {
+          "value": "Filter Env Att"
+        },
+        {
+          "value": "Filter Env Dec"
+        },
+        {
+          "value": "Filter Env Sus"
+        },
+        {
+          "value": "Filter Env Rel"
+        },
+        {
+          "value": "Amp Env Att"
+        },
+        {
+          "value": "Amp Env Dec"
+        },
+        {
+          "value": "Amp Env Sus"
+        },
+        {
+          "value": "Amp Env Rel"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Mod page slot 4; TARGET encoder"
+        }
+      ],
+      "function": "Modulation target."
+    },
+    {
+      "id": "mm.s4.amount",
+      "module": "mm",
+      "label": "slot 4 Amount",
+      "kind": "continuous",
+      "manual_ref": 34,
+      "physical": {
+        "min": -1,
+        "max": 1,
+        "unit": "ratio"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Mod page slot 4; AMOUNT dial"
+        }
+      ],
+      "function": "Amount -1.00 to +1.00."
+    },
+    {
+      "id": "mm.s5.source",
+      "module": "mm",
+      "label": "slot 5 Source",
+      "kind": "enum",
+      "manual_ref": 34,
+      "values": [
+        {
+          "value": "off"
+        },
+        {
+          "value": "Wave Env"
+        },
+        {
+          "value": "Filter Env"
+        },
+        {
+          "value": "Amp Env"
+        },
+        {
+          "value": "LFO1"
+        },
+        {
+          "value": "LFO1*MW"
+        },
+        {
+          "value": "LFO1*AT"
+        },
+        {
+          "value": "LFO2"
+        },
+        {
+          "value": "LFO2*MW"
+        },
+        {
+          "value": "LFO2*AT"
+        },
+        {
+          "value": "Mod Wheel"
+        },
+        {
+          "value": "Pitch Bend"
+        },
+        {
+          "value": "Note PB"
+        },
+        {
+          "value": "Ch Press"
+        },
+        {
+          "value": "Poly AT"
+        },
+        {
+          "value": "MPE Y"
+        },
+        {
+          "value": "Pedal"
+        },
+        {
+          "value": "Expression"
+        },
+        {
+          "value": "Breath"
+        },
+        {
+          "value": "CC22-CC31"
+        },
+        {
+          "value": "Keytrack"
+        },
+        {
+          "value": "Velocity"
+        },
+        {
+          "value": "Rel Velo"
+        },
+        {
+          "value": "Random"
+        },
+        {
+          "value": "Random Bipol"
+        },
+        {
+          "value": "Constant"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Mod page slot 5; SOURCE encoder (Select chooses the slot)"
+        }
+      ],
+      "function": "Modulation source."
+    },
+    {
+      "id": "mm.s5.target",
+      "module": "mm",
+      "label": "slot 5 Target",
+      "kind": "enum",
+      "manual_ref": 34,
+      "values": [
+        {
+          "value": "Off"
+        },
+        {
+          "value": "Wave 1"
+        },
+        {
+          "value": "Wave 2"
+        },
+        {
+          "value": "Pitch"
+        },
+        {
+          "value": "O1 Pitch"
+        },
+        {
+          "value": "O2 Pitch"
+        },
+        {
+          "value": "O1 Vol"
+        },
+        {
+          "value": "O2 Vol"
+        },
+        {
+          "value": "Dirt"
+        },
+        {
+          "value": "Cutoff"
+        },
+        {
+          "value": "Resonance"
+        },
+        {
+          "value": "Volume"
+        },
+        {
+          "value": "Pan"
+        },
+        {
+          "value": "LFO1 Speed"
+        },
+        {
+          "value": "LFO2 Speed"
+        },
+        {
+          "value": "Wave Env Att"
+        },
+        {
+          "value": "Wave Env Dec"
+        },
+        {
+          "value": "Wave Env Sus"
+        },
+        {
+          "value": "Wave Env Rel"
+        },
+        {
+          "value": "Filter Env Att"
+        },
+        {
+          "value": "Filter Env Dec"
+        },
+        {
+          "value": "Filter Env Sus"
+        },
+        {
+          "value": "Filter Env Rel"
+        },
+        {
+          "value": "Amp Env Att"
+        },
+        {
+          "value": "Amp Env Dec"
+        },
+        {
+          "value": "Amp Env Sus"
+        },
+        {
+          "value": "Amp Env Rel"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Mod page slot 5; TARGET encoder"
+        }
+      ],
+      "function": "Modulation target."
+    },
+    {
+      "id": "mm.s5.amount",
+      "module": "mm",
+      "label": "slot 5 Amount",
+      "kind": "continuous",
+      "manual_ref": 34,
+      "physical": {
+        "min": -1,
+        "max": 1,
+        "unit": "ratio"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Mod page slot 5; AMOUNT dial"
+        }
+      ],
+      "function": "Amount -1.00 to +1.00."
+    },
+    {
+      "id": "mm.s6.source",
+      "module": "mm",
+      "label": "slot 6 Source",
+      "kind": "enum",
+      "manual_ref": 34,
+      "values": [
+        {
+          "value": "off"
+        },
+        {
+          "value": "Wave Env"
+        },
+        {
+          "value": "Filter Env"
+        },
+        {
+          "value": "Amp Env"
+        },
+        {
+          "value": "LFO1"
+        },
+        {
+          "value": "LFO1*MW"
+        },
+        {
+          "value": "LFO1*AT"
+        },
+        {
+          "value": "LFO2"
+        },
+        {
+          "value": "LFO2*MW"
+        },
+        {
+          "value": "LFO2*AT"
+        },
+        {
+          "value": "Mod Wheel"
+        },
+        {
+          "value": "Pitch Bend"
+        },
+        {
+          "value": "Note PB"
+        },
+        {
+          "value": "Ch Press"
+        },
+        {
+          "value": "Poly AT"
+        },
+        {
+          "value": "MPE Y"
+        },
+        {
+          "value": "Pedal"
+        },
+        {
+          "value": "Expression"
+        },
+        {
+          "value": "Breath"
+        },
+        {
+          "value": "CC22-CC31"
+        },
+        {
+          "value": "Keytrack"
+        },
+        {
+          "value": "Velocity"
+        },
+        {
+          "value": "Rel Velo"
+        },
+        {
+          "value": "Random"
+        },
+        {
+          "value": "Random Bipol"
+        },
+        {
+          "value": "Constant"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Mod page slot 6; SOURCE encoder (Select chooses the slot)"
+        }
+      ],
+      "function": "Modulation source."
+    },
+    {
+      "id": "mm.s6.target",
+      "module": "mm",
+      "label": "slot 6 Target",
+      "kind": "enum",
+      "manual_ref": 34,
+      "values": [
+        {
+          "value": "Off"
+        },
+        {
+          "value": "Wave 1"
+        },
+        {
+          "value": "Wave 2"
+        },
+        {
+          "value": "Pitch"
+        },
+        {
+          "value": "O1 Pitch"
+        },
+        {
+          "value": "O2 Pitch"
+        },
+        {
+          "value": "O1 Vol"
+        },
+        {
+          "value": "O2 Vol"
+        },
+        {
+          "value": "Dirt"
+        },
+        {
+          "value": "Cutoff"
+        },
+        {
+          "value": "Resonance"
+        },
+        {
+          "value": "Volume"
+        },
+        {
+          "value": "Pan"
+        },
+        {
+          "value": "LFO1 Speed"
+        },
+        {
+          "value": "LFO2 Speed"
+        },
+        {
+          "value": "Wave Env Att"
+        },
+        {
+          "value": "Wave Env Dec"
+        },
+        {
+          "value": "Wave Env Sus"
+        },
+        {
+          "value": "Wave Env Rel"
+        },
+        {
+          "value": "Filter Env Att"
+        },
+        {
+          "value": "Filter Env Dec"
+        },
+        {
+          "value": "Filter Env Sus"
+        },
+        {
+          "value": "Filter Env Rel"
+        },
+        {
+          "value": "Amp Env Att"
+        },
+        {
+          "value": "Amp Env Dec"
+        },
+        {
+          "value": "Amp Env Sus"
+        },
+        {
+          "value": "Amp Env Rel"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Mod page slot 6; TARGET encoder"
+        }
+      ],
+      "function": "Modulation target."
+    },
+    {
+      "id": "mm.s6.amount",
+      "module": "mm",
+      "label": "slot 6 Amount",
+      "kind": "continuous",
+      "manual_ref": 34,
+      "physical": {
+        "min": -1,
+        "max": 1,
+        "unit": "ratio"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Mod page slot 6; AMOUNT dial"
+        }
+      ],
+      "function": "Amount -1.00 to +1.00."
+    },
+    {
+      "id": "mm.s7.source",
+      "module": "mm",
+      "label": "slot 7 Source",
+      "kind": "enum",
+      "manual_ref": 34,
+      "values": [
+        {
+          "value": "off"
+        },
+        {
+          "value": "Wave Env"
+        },
+        {
+          "value": "Filter Env"
+        },
+        {
+          "value": "Amp Env"
+        },
+        {
+          "value": "LFO1"
+        },
+        {
+          "value": "LFO1*MW"
+        },
+        {
+          "value": "LFO1*AT"
+        },
+        {
+          "value": "LFO2"
+        },
+        {
+          "value": "LFO2*MW"
+        },
+        {
+          "value": "LFO2*AT"
+        },
+        {
+          "value": "Mod Wheel"
+        },
+        {
+          "value": "Pitch Bend"
+        },
+        {
+          "value": "Note PB"
+        },
+        {
+          "value": "Ch Press"
+        },
+        {
+          "value": "Poly AT"
+        },
+        {
+          "value": "MPE Y"
+        },
+        {
+          "value": "Pedal"
+        },
+        {
+          "value": "Expression"
+        },
+        {
+          "value": "Breath"
+        },
+        {
+          "value": "CC22-CC31"
+        },
+        {
+          "value": "Keytrack"
+        },
+        {
+          "value": "Velocity"
+        },
+        {
+          "value": "Rel Velo"
+        },
+        {
+          "value": "Random"
+        },
+        {
+          "value": "Random Bipol"
+        },
+        {
+          "value": "Constant"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Mod page slot 7; SOURCE encoder (Select chooses the slot)"
+        }
+      ],
+      "function": "Modulation source."
+    },
+    {
+      "id": "mm.s7.target",
+      "module": "mm",
+      "label": "slot 7 Target",
+      "kind": "enum",
+      "manual_ref": 34,
+      "values": [
+        {
+          "value": "Off"
+        },
+        {
+          "value": "Wave 1"
+        },
+        {
+          "value": "Wave 2"
+        },
+        {
+          "value": "Pitch"
+        },
+        {
+          "value": "O1 Pitch"
+        },
+        {
+          "value": "O2 Pitch"
+        },
+        {
+          "value": "O1 Vol"
+        },
+        {
+          "value": "O2 Vol"
+        },
+        {
+          "value": "Dirt"
+        },
+        {
+          "value": "Cutoff"
+        },
+        {
+          "value": "Resonance"
+        },
+        {
+          "value": "Volume"
+        },
+        {
+          "value": "Pan"
+        },
+        {
+          "value": "LFO1 Speed"
+        },
+        {
+          "value": "LFO2 Speed"
+        },
+        {
+          "value": "Wave Env Att"
+        },
+        {
+          "value": "Wave Env Dec"
+        },
+        {
+          "value": "Wave Env Sus"
+        },
+        {
+          "value": "Wave Env Rel"
+        },
+        {
+          "value": "Filter Env Att"
+        },
+        {
+          "value": "Filter Env Dec"
+        },
+        {
+          "value": "Filter Env Sus"
+        },
+        {
+          "value": "Filter Env Rel"
+        },
+        {
+          "value": "Amp Env Att"
+        },
+        {
+          "value": "Amp Env Dec"
+        },
+        {
+          "value": "Amp Env Sus"
+        },
+        {
+          "value": "Amp Env Rel"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Mod page slot 7; TARGET encoder"
+        }
+      ],
+      "function": "Modulation target."
+    },
+    {
+      "id": "mm.s7.amount",
+      "module": "mm",
+      "label": "slot 7 Amount",
+      "kind": "continuous",
+      "manual_ref": 34,
+      "physical": {
+        "min": -1,
+        "max": 1,
+        "unit": "ratio"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Mod page slot 7; AMOUNT dial"
+        }
+      ],
+      "function": "Amount -1.00 to +1.00."
+    },
+    {
+      "id": "mm.s8.source",
+      "module": "mm",
+      "label": "slot 8 Source",
+      "kind": "enum",
+      "manual_ref": 34,
+      "values": [
+        {
+          "value": "off"
+        },
+        {
+          "value": "Wave Env"
+        },
+        {
+          "value": "Filter Env"
+        },
+        {
+          "value": "Amp Env"
+        },
+        {
+          "value": "LFO1"
+        },
+        {
+          "value": "LFO1*MW"
+        },
+        {
+          "value": "LFO1*AT"
+        },
+        {
+          "value": "LFO2"
+        },
+        {
+          "value": "LFO2*MW"
+        },
+        {
+          "value": "LFO2*AT"
+        },
+        {
+          "value": "Mod Wheel"
+        },
+        {
+          "value": "Pitch Bend"
+        },
+        {
+          "value": "Note PB"
+        },
+        {
+          "value": "Ch Press"
+        },
+        {
+          "value": "Poly AT"
+        },
+        {
+          "value": "MPE Y"
+        },
+        {
+          "value": "Pedal"
+        },
+        {
+          "value": "Expression"
+        },
+        {
+          "value": "Breath"
+        },
+        {
+          "value": "CC22-CC31"
+        },
+        {
+          "value": "Keytrack"
+        },
+        {
+          "value": "Velocity"
+        },
+        {
+          "value": "Rel Velo"
+        },
+        {
+          "value": "Random"
+        },
+        {
+          "value": "Random Bipol"
+        },
+        {
+          "value": "Constant"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Mod page slot 8; SOURCE encoder (Select chooses the slot)"
+        }
+      ],
+      "function": "Modulation source."
+    },
+    {
+      "id": "mm.s8.target",
+      "module": "mm",
+      "label": "slot 8 Target",
+      "kind": "enum",
+      "manual_ref": 34,
+      "values": [
+        {
+          "value": "Off"
+        },
+        {
+          "value": "Wave 1"
+        },
+        {
+          "value": "Wave 2"
+        },
+        {
+          "value": "Pitch"
+        },
+        {
+          "value": "O1 Pitch"
+        },
+        {
+          "value": "O2 Pitch"
+        },
+        {
+          "value": "O1 Vol"
+        },
+        {
+          "value": "O2 Vol"
+        },
+        {
+          "value": "Dirt"
+        },
+        {
+          "value": "Cutoff"
+        },
+        {
+          "value": "Resonance"
+        },
+        {
+          "value": "Volume"
+        },
+        {
+          "value": "Pan"
+        },
+        {
+          "value": "LFO1 Speed"
+        },
+        {
+          "value": "LFO2 Speed"
+        },
+        {
+          "value": "Wave Env Att"
+        },
+        {
+          "value": "Wave Env Dec"
+        },
+        {
+          "value": "Wave Env Sus"
+        },
+        {
+          "value": "Wave Env Rel"
+        },
+        {
+          "value": "Filter Env Att"
+        },
+        {
+          "value": "Filter Env Dec"
+        },
+        {
+          "value": "Filter Env Sus"
+        },
+        {
+          "value": "Filter Env Rel"
+        },
+        {
+          "value": "Amp Env Att"
+        },
+        {
+          "value": "Amp Env Dec"
+        },
+        {
+          "value": "Amp Env Sus"
+        },
+        {
+          "value": "Amp Env Rel"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Mod page slot 8; TARGET encoder"
+        }
+      ],
+      "function": "Modulation target."
+    },
+    {
+      "id": "mm.s8.amount",
+      "module": "mm",
+      "label": "slot 8 Amount",
+      "kind": "continuous",
+      "manual_ref": 34,
+      "physical": {
+        "min": -1,
+        "max": 1,
+        "unit": "ratio"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Mod page slot 8; AMOUNT dial"
+        }
+      ],
+      "function": "Amount -1.00 to +1.00."
+    },
+    {
+      "id": "fx1.type",
+      "module": "fx1",
+      "label": "Type",
+      "kind": "enum",
+      "manual_ref": 35,
+      "values": [
+        {
+          "value": "Off"
+        },
+        {
+          "value": "Chorus"
+        },
+        {
+          "value": "Flanger"
+        },
+        {
+          "value": "Phaser"
+        },
+        {
+          "value": "Tremolo"
+        },
+        {
+          "value": "Drive"
+        },
+        {
+          "value": "Compr"
+        },
+        {
+          "value": "EQ"
+        },
+        {
+          "value": "Delay"
+        },
+        {
+          "value": "Reverb"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "encoder"
+        }
+      ],
+      "function": "Effect type of slot 1 (each type in one slot only).",
+      "note": "Select chooses which slot the knobs edit. 'Off' assumed."
+    },
+    {
+      "id": "fx1.amount",
+      "module": "fx1",
+      "label": "Amount",
+      "kind": "continuous",
+      "manual_ref": 35,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0-10 used as a relative scale"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Main intensity (dry/wet or depth; not used by the compressor)."
+    },
+    {
+      "id": "fx1.param",
+      "module": "fx1",
+      "label": "Param",
+      "kind": "integer",
+      "manual_ref": 35,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "encoder",
+          "note": "secondary function: hold SHIFT (or latch SHIFT)"
+        }
+      ],
+      "function": "Selects which parameter of the effect VALUE edits."
+    },
+    {
+      "id": "fx1.value",
+      "module": "fx1",
+      "label": "Value",
+      "kind": "continuous",
+      "manual_ref": 35,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0-10 used as a relative scale"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob",
+          "note": "secondary function: hold SHIFT (or latch SHIFT)"
+        }
+      ],
+      "function": "Value of the parameter chosen by PARAM."
+    },
+    {
+      "id": "fx2.type",
+      "module": "fx2",
+      "label": "Type",
+      "kind": "enum",
+      "manual_ref": 35,
+      "values": [
+        {
+          "value": "Off"
+        },
+        {
+          "value": "Chorus"
+        },
+        {
+          "value": "Flanger"
+        },
+        {
+          "value": "Phaser"
+        },
+        {
+          "value": "Tremolo"
+        },
+        {
+          "value": "Drive"
+        },
+        {
+          "value": "Compr"
+        },
+        {
+          "value": "EQ"
+        },
+        {
+          "value": "Delay"
+        },
+        {
+          "value": "Reverb"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "encoder"
+        }
+      ],
+      "function": "Effect type of slot 2 (each type in one slot only).",
+      "note": "Select chooses which slot the knobs edit. 'Off' assumed."
+    },
+    {
+      "id": "fx2.amount",
+      "module": "fx2",
+      "label": "Amount",
+      "kind": "continuous",
+      "manual_ref": 35,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0-10 used as a relative scale"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Main intensity (dry/wet or depth; not used by the compressor)."
+    },
+    {
+      "id": "fx2.param",
+      "module": "fx2",
+      "label": "Param",
+      "kind": "integer",
+      "manual_ref": 35,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "encoder",
+          "note": "secondary function: hold SHIFT (or latch SHIFT)"
+        }
+      ],
+      "function": "Selects which parameter of the effect VALUE edits."
+    },
+    {
+      "id": "fx2.value",
+      "module": "fx2",
+      "label": "Value",
+      "kind": "continuous",
+      "manual_ref": 35,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0-10 used as a relative scale"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob",
+          "note": "secondary function: hold SHIFT (or latch SHIFT)"
+        }
+      ],
+      "function": "Value of the parameter chosen by PARAM."
+    },
+    {
+      "id": "flavour.amount",
+      "module": "flavour",
+      "label": "Flavour",
+      "kind": "continuous",
+      "manual_ref": 43,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0-10 used as a relative scale"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Amount of micro-variation (mainly wave position and pitch); pitch variation needs a non-zero pitch bend value."
+    },
+    {
+      "id": "layers.multi",
+      "module": "layers",
+      "label": "Multi",
+      "kind": "boolean",
+      "manual_ref": 16,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "MULTI"
+        }
+      ],
+      "function": "Single (Layer buttons select the playing layer) or Multi mode."
+    },
+    {
+      "id": "layers.multi_mode",
+      "module": "layers",
+      "label": "Multi option",
+      "kind": "enum",
+      "manual_ref": 18,
+      "values": [
+        {
+          "value": "layered",
+          "label": "Layered",
+          "meaning": "all active layers together"
+        },
+        {
+          "value": "round_robin",
+          "label": "Round Robin",
+          "meaning": "A, B, C, D in turn"
+        },
+        {
+          "value": "random_robin",
+          "label": "Random Robin"
+        },
+        {
+          "value": "midi_split",
+          "label": "Midi Split",
+          "meaning": "layer A on the receive channel, B on the next, etc."
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "MULTI menu"
+        }
+      ],
+      "function": "How notes reach the layers in Multi mode."
+    },
+    {
+      "id": "layers.select",
+      "module": "layers",
+      "label": "Layer A-D",
+      "kind": "enum",
+      "manual_ref": 16,
+      "values": [
+        {
+          "value": "A"
+        },
+        {
+          "value": "B"
+        },
+        {
+          "value": "C"
+        },
+        {
+          "value": "D"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "4 buttons; red = selected, orange = selected+active, green = active (Multi)"
+        }
+      ],
+      "function": "Selects the layer for editing (and, in Single mode, playing)."
+    },
+    {
+      "id": "layer_a.fx",
+      "module": "layers",
+      "label": "Layer A FX",
+      "kind": "enum",
+      "manual_ref": 16,
+      "values": [
+        {
+          "value": "out",
+          "label": "-> Out",
+          "meaning": "dry"
+        },
+        {
+          "value": "fx1",
+          "label": "-> FX 1",
+          "meaning": "FX1 then FX2"
+        },
+        {
+          "value": "fx2",
+          "label": "-> FX 2",
+          "meaning": "FX2 only"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Layer A page"
+        }
+      ],
+      "function": "Layer routing to the effects."
+    },
+    {
+      "id": "layer_a.volume",
+      "module": "layers",
+      "label": "Layer A Vol",
+      "kind": "continuous",
+      "manual_ref": 17,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Layer A page"
+        }
+      ],
+      "function": "Layer volume."
+    },
+    {
+      "id": "layer_a.voice",
+      "module": "layers",
+      "label": "Layer A Voice",
+      "kind": "enum",
+      "manual_ref": 17,
+      "values": [
+        {
+          "value": "poly",
+          "label": "Poly"
+        },
+        {
+          "value": "mono",
+          "label": "Mono"
+        },
+        {
+          "value": "legato",
+          "label": "Legato"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Layer A page"
+        }
+      ],
+      "function": "Voice mode."
+    },
+    {
+      "id": "layer_a.active",
+      "module": "layers",
+      "label": "Layer A Active",
+      "kind": "boolean",
+      "manual_ref": 19,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Layer A page (Multi)"
+        }
+      ],
+      "function": "Layer on/off in Multi mode."
+    },
+    {
+      "id": "layer_b.fx",
+      "module": "layers",
+      "label": "Layer B FX",
+      "kind": "enum",
+      "manual_ref": 16,
+      "values": [
+        {
+          "value": "out",
+          "label": "-> Out",
+          "meaning": "dry"
+        },
+        {
+          "value": "fx1",
+          "label": "-> FX 1",
+          "meaning": "FX1 then FX2"
+        },
+        {
+          "value": "fx2",
+          "label": "-> FX 2",
+          "meaning": "FX2 only"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Layer B page"
+        }
+      ],
+      "function": "Layer routing to the effects."
+    },
+    {
+      "id": "layer_b.volume",
+      "module": "layers",
+      "label": "Layer B Vol",
+      "kind": "continuous",
+      "manual_ref": 17,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Layer B page"
+        }
+      ],
+      "function": "Layer volume."
+    },
+    {
+      "id": "layer_b.voice",
+      "module": "layers",
+      "label": "Layer B Voice",
+      "kind": "enum",
+      "manual_ref": 17,
+      "values": [
+        {
+          "value": "poly",
+          "label": "Poly"
+        },
+        {
+          "value": "mono",
+          "label": "Mono"
+        },
+        {
+          "value": "legato",
+          "label": "Legato"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Layer B page"
+        }
+      ],
+      "function": "Voice mode."
+    },
+    {
+      "id": "layer_b.active",
+      "module": "layers",
+      "label": "Layer B Active",
+      "kind": "boolean",
+      "manual_ref": 19,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Layer B page (Multi)"
+        }
+      ],
+      "function": "Layer on/off in Multi mode."
+    },
+    {
+      "id": "layer_c.fx",
+      "module": "layers",
+      "label": "Layer C FX",
+      "kind": "enum",
+      "manual_ref": 16,
+      "values": [
+        {
+          "value": "out",
+          "label": "-> Out",
+          "meaning": "dry"
+        },
+        {
+          "value": "fx1",
+          "label": "-> FX 1",
+          "meaning": "FX1 then FX2"
+        },
+        {
+          "value": "fx2",
+          "label": "-> FX 2",
+          "meaning": "FX2 only"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Layer C page"
+        }
+      ],
+      "function": "Layer routing to the effects."
+    },
+    {
+      "id": "layer_c.volume",
+      "module": "layers",
+      "label": "Layer C Vol",
+      "kind": "continuous",
+      "manual_ref": 17,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Layer C page"
+        }
+      ],
+      "function": "Layer volume."
+    },
+    {
+      "id": "layer_c.voice",
+      "module": "layers",
+      "label": "Layer C Voice",
+      "kind": "enum",
+      "manual_ref": 17,
+      "values": [
+        {
+          "value": "poly",
+          "label": "Poly"
+        },
+        {
+          "value": "mono",
+          "label": "Mono"
+        },
+        {
+          "value": "legato",
+          "label": "Legato"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Layer C page"
+        }
+      ],
+      "function": "Voice mode."
+    },
+    {
+      "id": "layer_c.active",
+      "module": "layers",
+      "label": "Layer C Active",
+      "kind": "boolean",
+      "manual_ref": 19,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Layer C page (Multi)"
+        }
+      ],
+      "function": "Layer on/off in Multi mode."
+    },
+    {
+      "id": "layer_d.fx",
+      "module": "layers",
+      "label": "Layer D FX",
+      "kind": "enum",
+      "manual_ref": 16,
+      "values": [
+        {
+          "value": "out",
+          "label": "-> Out",
+          "meaning": "dry"
+        },
+        {
+          "value": "fx1",
+          "label": "-> FX 1",
+          "meaning": "FX1 then FX2"
+        },
+        {
+          "value": "fx2",
+          "label": "-> FX 2",
+          "meaning": "FX2 only"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Layer D page"
+        }
+      ],
+      "function": "Layer routing to the effects."
+    },
+    {
+      "id": "layer_d.volume",
+      "module": "layers",
+      "label": "Layer D Vol",
+      "kind": "continuous",
+      "manual_ref": 17,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Layer D page"
+        }
+      ],
+      "function": "Layer volume."
+    },
+    {
+      "id": "layer_d.voice",
+      "module": "layers",
+      "label": "Layer D Voice",
+      "kind": "enum",
+      "manual_ref": 17,
+      "values": [
+        {
+          "value": "poly",
+          "label": "Poly"
+        },
+        {
+          "value": "mono",
+          "label": "Mono"
+        },
+        {
+          "value": "legato",
+          "label": "Legato"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Layer D page"
+        }
+      ],
+      "function": "Voice mode."
+    },
+    {
+      "id": "layer_d.active",
+      "module": "layers",
+      "label": "Layer D Active",
+      "kind": "boolean",
+      "manual_ref": 19,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "Layer D page (Multi)"
+        }
+      ],
+      "function": "Layer on/off in Multi mode."
+    },
+    {
+      "id": "arp.mode",
+      "module": "arp",
+      "label": "Arp/Seq",
+      "kind": "enum",
+      "manual_ref": 44,
+      "values": [
+        {
+          "value": "Off"
+        },
+        {
+          "value": "Arp"
+        },
+        {
+          "value": "Seq"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "SHIFT + PLAY (Arp/Seq), then Select"
+        }
+      ],
+      "function": "Arpeggiator, sequencer or off.",
+      "confidence": "inferred",
+      "note": "The manual says 'set the arpeggiator or the sequencer to on'; an Off state is implied."
+    },
+    {
+      "id": "arp.bpm",
+      "module": "arp",
+      "label": "Bpm",
+      "kind": "integer",
+      "manual_ref": 44,
+      "default": 120,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "ARP page"
+        }
+      ],
+      "function": "Tempo; default 120."
+    },
+    {
+      "id": "arp.step",
+      "module": "arp",
+      "label": "Step Length",
+      "kind": "enum",
+      "manual_ref": 44,
+      "values": [
+        {
+          "value": "1/4"
+        },
+        {
+          "value": "1/8"
+        },
+        {
+          "value": "1/16"
+        },
+        {
+          "value": "... triplet and dotted"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "ARP page"
+        }
+      ],
+      "function": "Note rate, fractions of a beat incl. triplets and dotted."
+    },
+    {
+      "id": "arp.direction",
+      "module": "arp",
+      "label": "Play Direction",
+      "kind": "enum",
+      "manual_ref": 44,
+      "values": [
+        {
+          "value": "up",
+          "label": "Up"
+        },
+        {
+          "value": "down",
+          "label": "Down"
+        },
+        {
+          "value": "up_down",
+          "label": "Up-Down"
+        },
+        {
+          "value": "up_down_rep",
+          "label": "Up | Down",
+          "meaning": "end notes repeated"
+        },
+        {
+          "value": "down_up",
+          "label": "Down-Up"
+        },
+        {
+          "value": "down_up_rep",
+          "label": "Down | Up",
+          "meaning": "end notes repeated"
+        },
+        {
+          "value": "random",
+          "label": "Random"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "ARP page"
+        }
+      ],
+      "function": "Order of notes; works with Octaves."
+    },
+    {
+      "id": "arp.octaves",
+      "module": "arp",
+      "label": "Octaves",
+      "kind": "integer",
+      "manual_ref": 44,
+      "range": {
+        "min": 1,
+        "max": 4
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "ARP page"
+        }
+      ],
+      "function": "Octave range from 1 Oct.",
+      "confidence": "inferred",
+      "note": "Up to 4 octaves per Synth Anatomy's Crema review; not stated in either manual."
+    },
+    {
+      "id": "arp.swing",
+      "module": "arp",
+      "label": "Swing (Sw)",
+      "kind": "integer",
+      "manual_ref": 44,
+      "range": {
+        "min": 0,
+        "max": 95
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "ARP page"
+        }
+      ],
+      "function": "50 = straight, 51-95 swing; values below 50 also possible."
+    },
+    {
+      "id": "arp.gate",
+      "module": "arp",
+      "label": "Gate (Gt)",
+      "kind": "continuous",
+      "manual_ref": 44,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "ARP page"
+        }
+      ],
+      "function": "Note length relative to step."
+    },
+    {
+      "id": "arp.reset",
+      "module": "arp",
+      "label": "Reset",
+      "kind": "integer",
+      "manual_ref": 44,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "ARP page"
+        }
+      ],
+      "function": "Restart after this many notes (e.g. 8 or 16)."
+    },
+    {
+      "id": "arp.pattern",
+      "module": "arp",
+      "label": "Pattern",
+      "kind": "integer",
+      "manual_ref": 44,
+      "range": {
+        "min": 1,
+        "max": 16
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "ARP page"
+        }
+      ],
+      "function": "16 rhythm patterns."
+    },
+    {
+      "id": "seq.step",
+      "module": "seq",
+      "label": "Step Length",
+      "kind": "enum",
+      "manual_ref": 47,
+      "values": [
+        {
+          "value": "1/4"
+        },
+        {
+          "value": "1/8"
+        },
+        {
+          "value": "1/16"
+        },
+        {
+          "value": "... triplet and dotted"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SEQ page"
+        }
+      ],
+      "function": "Step rate incl. triplets and dotted."
+    },
+    {
+      "id": "seq.record",
+      "module": "seq",
+      "label": "Record",
+      "kind": "boolean",
+      "manual_ref": 47,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SEQ page"
+        }
+      ],
+      "function": "Step record: each incoming note fills the next step; STOP ends."
+    },
+    {
+      "id": "seq.length",
+      "module": "seq",
+      "label": "Length",
+      "kind": "integer",
+      "manual_ref": 47,
+      "range": {
+        "min": 1,
+        "max": 32
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SEQ page"
+        }
+      ],
+      "function": "Sequence length."
+    },
+    {
+      "id": "seq.swing",
+      "module": "seq",
+      "label": "Swing (Sw)",
+      "kind": "integer",
+      "manual_ref": 47,
+      "range": {
+        "min": 0,
+        "max": 95
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SEQ page"
+        }
+      ],
+      "function": "50 = straight, 51-95 swing."
+    },
+    {
+      "id": "seq.gate",
+      "module": "seq",
+      "label": "Gate (Gt)",
+      "kind": "continuous",
+      "manual_ref": 47,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SEQ page"
+        }
+      ],
+      "function": "Note length."
+    },
+    {
+      "id": "seq.direction",
+      "module": "seq",
+      "label": "Direction",
+      "kind": "enum",
+      "manual_ref": 47,
+      "values": [
+        {
+          "value": "forward",
+          "label": "Forward"
+        },
+        {
+          "value": "backward",
+          "label": "Backward"
+        },
+        {
+          "value": "pingpong",
+          "label": "Forward-backward"
+        },
+        {
+          "value": "pingpong_rep",
+          "label": "Forward-backward, end steps repeated"
+        },
+        {
+          "value": "once",
+          "label": "Forward once, then stop"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SEQ page"
+        }
+      ],
+      "function": "Playback direction."
+    },
+    {
+      "id": "seq.reset",
+      "module": "seq",
+      "label": "Reset",
+      "kind": "enum",
+      "manual_ref": 47,
+      "values": [
+        {
+          "value": "start",
+          "label": "Start"
+        },
+        {
+          "value": "none",
+          "label": "None",
+          "meaning": "continue"
+        },
+        {
+          "value": "random",
+          "label": "Random",
+          "meaning": "random start step"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SEQ page"
+        }
+      ],
+      "function": "Behaviour on a new note."
+    },
+    {
+      "id": "seq.scale_root",
+      "module": "seq",
+      "label": "Scale Root",
+      "kind": "integer",
+      "manual_ref": 47,
+      "range": {
+        "min": 0,
+        "max": 11
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SEQ page"
+        }
+      ],
+      "function": "Tonic for the scale (not with Chromatic)."
+    },
+    {
+      "id": "seq.scale",
+      "module": "seq",
+      "label": "Scale",
+      "kind": "enum",
+      "manual_ref": 47,
+      "values": [
+        {
+          "value": "Chromatic"
+        },
+        {
+          "value": "Major"
+        },
+        {
+          "value": "Minor"
+        },
+        {
+          "value": "Lydian dominant"
+        },
+        {
+          "value": "..."
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SEQ page"
+        }
+      ],
+      "function": "Quantise scale."
+    },
+    {
+      "id": "seq.pattern",
+      "module": "seq",
+      "label": "Pattern",
+      "kind": "integer",
+      "manual_ref": 47,
+      "range": {
+        "min": 1,
+        "max": 16
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SEQ page"
+        }
+      ],
+      "function": "16 sequence patterns."
+    },
+    {
+      "id": "seq.steps",
+      "module": "seq",
+      "label": "Edit (steps)",
+      "kind": "integer",
+      "manual_ref": 47,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SEQ page"
+        }
+      ],
+      "function": "Graphical step editor: per-step pitch offset and velocity %."
+    },
+    {
+      "id": "play",
+      "module": "seq",
+      "label": "Play",
+      "kind": "boolean",
+      "manual_ref": 13,
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Plays a note without a keyboard (Select sets note/octave); holding Play also drives the arp/sequencer."
+    },
+    {
+      "id": "out.volume",
+      "module": "out",
+      "label": "Volume",
+      "kind": "continuous",
+      "manual_ref": 13,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Master volume (outputs and headphones)."
+    },
+    {
+      "id": "set.omni",
+      "module": "midi",
+      "label": "Omni Mode",
+      "kind": "boolean",
+      "manual_ref": 50,
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SETTINGS > MIDI"
+        }
+      ],
+      "function": "Receive on all channels."
+    },
+    {
+      "id": "set.rx_channel",
+      "module": "midi",
+      "label": "Receive Channel",
+      "kind": "integer",
+      "manual_ref": 50,
+      "range": {
+        "min": 1,
+        "max": 16
+      },
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SETTINGS > MIDI"
+        }
+      ],
+      "function": "Basic channel; first channel for Midi Split."
+    },
+    {
+      "id": "set.transpose",
+      "module": "midi",
+      "label": "Transpose",
+      "kind": "integer",
+      "manual_ref": 50,
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SETTINGS > Pitch"
+        }
+      ],
+      "function": "Global transpose."
+    },
+    {
+      "id": "set.mpe_max",
+      "module": "midi",
+      "label": "MPE Max Channel",
+      "kind": "integer",
+      "manual_ref": 52,
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SETTINGS > MPE"
+        }
+      ],
+      "function": "Channels used for MPE."
+    },
+    {
+      "id": "set.tx_channel",
+      "module": "midi",
+      "label": "Send Channel",
+      "kind": "integer",
+      "manual_ref": 50,
+      "range": {
+        "min": 1,
+        "max": 16
+      },
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SETTINGS > MIDI"
+        }
+      ],
+      "function": "MIDI send channel (USB-C)."
+    },
+    {
+      "id": "set.device_id",
+      "module": "midi",
+      "label": "Device ID",
+      "kind": "integer",
+      "manual_ref": 50,
+      "range": {
+        "min": 0,
+        "max": 127
+      },
+      "default": 0,
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SETTINGS > MIDI"
+        }
+      ],
+      "function": "SysEx device ID; 127 = broadcast (receive only)."
+    },
+    {
+      "id": "set.master_tune",
+      "module": "midi",
+      "label": "Master",
+      "kind": "integer",
+      "manual_ref": 51,
+      "physical": {
+        "unit": "cents"
+      },
+      "default": 0,
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SETTINGS > Pitch"
+        }
+      ],
+      "function": "Master tuning in cents relative to A = 440 Hz."
+    },
+    {
+      "id": "set.mpe",
+      "module": "midi",
+      "label": "MPE Status",
+      "kind": "boolean",
+      "manual_ref": 52,
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SETTINGS > MPE"
+        }
+      ],
+      "function": "MPE on: per-note bend +/-48, Y-axis (CC74) and pressure as sources."
+    },
+    {
+      "id": "set.sync",
+      "module": "clock",
+      "label": "Sync Source",
+      "kind": "enum",
+      "manual_ref": 51,
+      "values": [
+        {
+          "value": "intern",
+          "label": "Intern"
+        },
+        {
+          "value": "extern",
+          "label": "Extern",
+          "meaning": "follow incoming MIDI clock"
+        }
+      ],
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SETTINGS > Sync"
+        }
+      ],
+      "function": "Tempo source."
+    },
+    {
+      "id": "set.pot_mode",
+      "module": "out",
+      "label": "Pot Mode",
+      "kind": "enum",
+      "manual_ref": 51,
+      "values": [
+        {
+          "value": "relative",
+          "label": "Relative",
+          "meaning": "gradually matches the dial"
+        },
+        {
+          "value": "absolute",
+          "label": "Absolute",
+          "meaning": "jumps"
+        }
+      ],
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SETTINGS > Pot"
+        }
+      ],
+      "function": "Dial pickup behaviour."
+    },
+    {
+      "id": "set.display_bright",
+      "module": "out",
+      "label": "Display Brightness",
+      "kind": "continuous",
+      "manual_ref": 51,
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SETTINGS > Display"
+        }
+      ],
+      "function": "Display brightness."
+    },
+    {
+      "id": "set.led_bright",
+      "module": "out",
+      "label": "LED Brightness",
+      "kind": "continuous",
+      "manual_ref": 51,
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SETTINGS > LED"
+        }
+      ],
+      "function": "LED brightness."
+    },
+    {
+      "id": "set.cc_map",
+      "module": "midi",
+      "label": "Map CC",
+      "kind": "integer",
+      "manual_ref": 54,
+      "range": {
+        "min": 0,
+        "max": 127
+      },
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "SHIFT + SETTINGS > Map CC"
+        }
+      ],
+      "function": "Learn: last edited parameter follows the next incoming CC; Mappings page lists and deletes them."
+    },
+    {
+      "id": "global.power",
+      "module": "out",
+      "label": "Power",
+      "kind": "boolean",
+      "manual_ref": 13,
+      "memory": "none",
+      "access": [
+        {
+          "type": "rear_panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "Power switch (rear)."
+    },
+    {
+      "id": "global.bootloader",
+      "module": "out",
+      "label": "firmware update mode",
+      "kind": "boolean",
+      "manual_ref": 53,
+      "memory": "none",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "hold SHIFT while switching on (USB-C connected to a computer)",
+          "when": "power_on"
+        }
+      ],
+      "function": "Bootloader: USB disk for the .UF2 firmware file."
+    },
+    {
+      "id": "global.init",
+      "module": "out",
+      "label": "Init",
+      "kind": "boolean",
+      "manual_ref": 21,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "SHIFT + EDIT"
+        }
+      ],
+      "function": "Initialises the current sound (nothing saved)."
+    }
+  ],
+  "ports": [
+    {
+      "id": "jack.out_l",
+      "label": "AUDIO OUT L",
+      "location": "rear",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "6.35 mm TS/TRS",
+      "node": "out.main_l",
+      "function": "Left output."
+    },
+    {
+      "id": "jack.out_r",
+      "label": "AUDIO OUT R/Mono",
+      "location": "rear",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "6.35 mm TS/TRS",
+      "node": "out.main_r",
+      "function": "Right output; use alone for mono."
+    },
+    {
+      "id": "jack.phones",
+      "label": "Headphones",
+      "location": "rear",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "3.5 mm TRS",
+      "node": "out.phones",
+      "function": "Same signal as the outputs, level by VOLUME."
+    },
+    {
+      "id": "jack.usb",
+      "label": "USB C",
+      "location": "rear",
+      "direction": "in",
+      "signal": "midi",
+      "connector": "USB-C",
+      "node": "midi.usb_in",
+      "function": "Class-compliant USB MIDI (in and out) and bus power (500 mA); firmware updates as a USB drive."
+    },
+    {
+      "id": "jack.midi_in",
+      "label": "MIDI In",
+      "location": "rear",
+      "direction": "in",
+      "signal": "midi",
+      "connector": "3.5 mm TRS Type A",
+      "node": "midi.in",
+      "function": "MIDI in (DIN adapter supplied)."
+    },
+    {
+      "id": "jack.midi_out",
+      "label": "MIDI Out",
+      "location": "rear",
+      "direction": "out",
+      "signal": "midi",
+      "connector": "3.5 mm TRS Type A",
+      "node": "midi.out",
+      "function": "MIDI out (DIN adapter supplied)."
+    }
+  ],
+  "connections": [
+    {
+      "id": "c001",
+      "from": "midi.notes",
+      "to": "arp.notes",
+      "signal": "notes",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "arp.mode",
+        "equals": "Arp"
+      }
+    },
+    {
+      "id": "c002",
+      "from": "midi.notes",
+      "to": "seq.notes",
+      "signal": "notes",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "arp.mode",
+        "equals": "Seq"
+      }
+    },
+    {
+      "id": "c003",
+      "from": "midi.clock",
+      "to": "clock.midi",
+      "signal": "clock",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "set.sync",
+        "equals": "extern"
+      }
+    },
+    {
+      "id": "c004",
+      "from": "clock.out",
+      "to": "arp.clock",
+      "signal": "clock",
+      "kind": "fixed"
+    },
+    {
+      "id": "c005",
+      "from": "clock.out",
+      "to": "seq.clock",
+      "signal": "clock",
+      "kind": "fixed"
+    },
+    {
+      "id": "c006",
+      "from": "midi.notes",
+      "to": "layers.notes",
+      "signal": "notes",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "arp.mode",
+        "equals": "Off"
+      }
+    },
+    {
+      "id": "c007",
+      "from": "arp.notes_out",
+      "to": "layers.notes",
+      "signal": "notes",
+      "kind": "fixed"
+    },
+    {
+      "id": "c008",
+      "from": "seq.notes_out",
+      "to": "layers.notes",
+      "signal": "notes",
+      "kind": "fixed"
+    },
+    {
+      "id": "c009",
+      "from": "layers.pitch",
+      "to": "pitch.note",
+      "signal": "cv",
+      "kind": "fixed"
+    },
+    {
+      "id": "c010",
+      "from": "midi.bend",
+      "to": "pitch.bend",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "osc1.bend"
+    },
+    {
+      "id": "c011",
+      "from": "flavour.out",
+      "to": "pitch.mod",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "flavour.amount"
+    },
+    {
+      "id": "c012",
+      "from": "flavour.out",
+      "to": "osc1.wave_mod",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "flavour.amount"
+    },
+    {
+      "id": "c013",
+      "from": "pitch.osc1",
+      "to": "osc1.pitch",
+      "signal": "cv",
+      "kind": "fixed"
+    },
+    {
+      "id": "c014",
+      "from": "wenv.out",
+      "to": "osc1.wave_mod",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "osc1.env_amnt"
+    },
+    {
+      "id": "c015",
+      "from": "midi.velocity",
+      "to": "osc1.wave_mod",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "osc1.env_vel",
+      "note": "scales the wave envelope by velocity"
+    },
+    {
+      "id": "c016",
+      "from": "osc1.out",
+      "to": "mix.osc1",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "osc1.level"
+    },
+    {
+      "id": "c017",
+      "from": "clock.out",
+      "to": "lfo1.clock",
+      "signal": "clock",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "lfo1.clocked",
+        "equals": "Clocked"
+      }
+    },
+    {
+      "id": "c018",
+      "from": "pitch.osc2",
+      "to": "osc2.pitch",
+      "signal": "cv",
+      "kind": "fixed"
+    },
+    {
+      "id": "c019",
+      "from": "wenv.out",
+      "to": "osc2.wave_mod",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "osc2.env_amnt"
+    },
+    {
+      "id": "c020",
+      "from": "midi.velocity",
+      "to": "osc2.wave_mod",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "osc2.env_vel",
+      "note": "scales the wave envelope by velocity"
+    },
+    {
+      "id": "c021",
+      "from": "osc2.out",
+      "to": "mix.osc2",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "osc2.level"
+    },
+    {
+      "id": "c022",
+      "from": "clock.out",
+      "to": "lfo2.clock",
+      "signal": "clock",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "lfo2.clocked",
+        "equals": "Clocked"
+      }
+    },
+    {
+      "id": "c023",
+      "from": "dirt.out",
+      "to": "mix.dirt",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "dirt.level"
+    },
+    {
+      "id": "c024",
+      "from": "mix.out",
+      "to": "vcf.in",
+      "signal": "audio",
+      "kind": "fixed"
+    },
+    {
+      "id": "c025",
+      "from": "fenv.out",
+      "to": "vcf.cutoff_mod",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "vcf.env_amnt"
+    },
+    {
+      "id": "c026",
+      "from": "midi.velocity",
+      "to": "vcf.cutoff_mod",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "vcf.env_vel",
+      "note": "velocity-scaled filter envelope"
+    },
+    {
+      "id": "c027",
+      "from": "layers.pitch",
+      "to": "vcf.cutoff_mod",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "vcf.track"
+    },
+    {
+      "id": "c028",
+      "from": "vcf.out",
+      "to": "amp.in",
+      "signal": "audio",
+      "kind": "fixed"
+    },
+    {
+      "id": "c029",
+      "from": "aenv.out",
+      "to": "amp.cv",
+      "signal": "cv",
+      "kind": "fixed"
+    },
+    {
+      "id": "c030",
+      "from": "midi.velocity",
+      "to": "amp.cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "amp.vel"
+    },
+    {
+      "id": "c031",
+      "from": "layers.gate",
+      "to": "wenv.gate",
+      "signal": "gate",
+      "kind": "fixed"
+    },
+    {
+      "id": "c032",
+      "from": "layers.gate",
+      "to": "fenv.gate",
+      "signal": "gate",
+      "kind": "fixed"
+    },
+    {
+      "id": "c033",
+      "from": "layers.gate",
+      "to": "aenv.gate",
+      "signal": "gate",
+      "kind": "fixed"
+    },
+    {
+      "id": "c034",
+      "from": "wenv.out",
+      "to": "mm.wenv",
+      "signal": "cv",
+      "kind": "fixed",
+      "note": "available as matrix source"
+    },
+    {
+      "id": "c035",
+      "from": "fenv.out",
+      "to": "mm.fenv",
+      "signal": "cv",
+      "kind": "fixed",
+      "note": "available as matrix source"
+    },
+    {
+      "id": "c036",
+      "from": "aenv.out",
+      "to": "mm.aenv",
+      "signal": "cv",
+      "kind": "fixed",
+      "note": "available as matrix source"
+    },
+    {
+      "id": "c037",
+      "from": "lfo1.out",
+      "to": "mm.lfo1",
+      "signal": "cv",
+      "kind": "fixed",
+      "note": "available as matrix source"
+    },
+    {
+      "id": "c038",
+      "from": "lfo2.out",
+      "to": "mm.lfo2",
+      "signal": "cv",
+      "kind": "fixed",
+      "note": "available as matrix source"
+    },
+    {
+      "id": "c039",
+      "from": "midi.cc",
+      "to": "mm.midi",
+      "signal": "cv",
+      "kind": "fixed",
+      "note": "available as matrix source"
+    },
+    {
+      "id": "c040",
+      "from": "midi.modwheel",
+      "to": "mm.midi",
+      "signal": "cv",
+      "kind": "fixed",
+      "note": "available as matrix source"
+    },
+    {
+      "id": "c041",
+      "from": "midi.aftertouch",
+      "to": "mm.midi",
+      "signal": "cv",
+      "kind": "fixed",
+      "note": "available as matrix source"
+    },
+    {
+      "id": "c042",
+      "from": "flavour.out",
+      "to": "mm.random",
+      "signal": "cv",
+      "kind": "fixed",
+      "note": "stand-in for the matrix Random/Constant sources (internal)"
+    },
+    {
+      "id": "c043",
+      "from": "mm.wave1",
+      "to": "osc1.wave_mod",
+      "signal": "cv",
+      "kind": "fixed",
+      "note": "when a matrix slot targets it; amount per slot"
+    },
+    {
+      "id": "c044",
+      "from": "mm.wave2",
+      "to": "osc2.wave_mod",
+      "signal": "cv",
+      "kind": "fixed",
+      "note": "when a matrix slot targets it; amount per slot"
+    },
+    {
+      "id": "c045",
+      "from": "mm.pitch",
+      "to": "pitch.mod",
+      "signal": "cv",
+      "kind": "fixed",
+      "note": "when a matrix slot targets it; amount per slot"
+    },
+    {
+      "id": "c046",
+      "from": "mm.o1_pitch",
+      "to": "osc1.pitch",
+      "signal": "cv",
+      "kind": "fixed",
+      "note": "when a matrix slot targets it; amount per slot"
+    },
+    {
+      "id": "c047",
+      "from": "mm.o2_pitch",
+      "to": "osc2.pitch",
+      "signal": "cv",
+      "kind": "fixed",
+      "note": "when a matrix slot targets it; amount per slot"
+    },
+    {
+      "id": "c048",
+      "from": "mm.o1_vol",
+      "to": "osc1.level_mod",
+      "signal": "cv",
+      "kind": "fixed",
+      "note": "when a matrix slot targets it; amount per slot"
+    },
+    {
+      "id": "c049",
+      "from": "mm.o2_vol",
+      "to": "osc2.level_mod",
+      "signal": "cv",
+      "kind": "fixed",
+      "note": "when a matrix slot targets it; amount per slot"
+    },
+    {
+      "id": "c050",
+      "from": "mm.cutoff",
+      "to": "vcf.cutoff_mod",
+      "signal": "cv",
+      "kind": "fixed",
+      "note": "when a matrix slot targets it; amount per slot"
+    },
+    {
+      "id": "c051",
+      "from": "mm.res",
+      "to": "vcf.res_mod",
+      "signal": "cv",
+      "kind": "fixed",
+      "note": "when a matrix slot targets it; amount per slot"
+    },
+    {
+      "id": "c052",
+      "from": "mm.volume",
+      "to": "amp.vol_mod",
+      "signal": "cv",
+      "kind": "fixed",
+      "note": "when a matrix slot targets it; amount per slot"
+    },
+    {
+      "id": "c053",
+      "from": "mm.pan",
+      "to": "amp.pan_mod",
+      "signal": "cv",
+      "kind": "fixed",
+      "note": "when a matrix slot targets it; amount per slot"
+    },
+    {
+      "id": "c054",
+      "from": "mm.lfo_speed",
+      "to": "lfo1.speed_mod",
+      "signal": "cv",
+      "kind": "fixed",
+      "note": "when a matrix slot targets it; amount per slot"
+    },
+    {
+      "id": "c055",
+      "from": "mm.env_times",
+      "to": "aenv.time_mod",
+      "signal": "cv",
+      "kind": "fixed",
+      "note": "when a matrix slot targets it; amount per slot"
+    },
+    {
+      "id": "c056",
+      "from": "mm.lfo_speed",
+      "to": "lfo2.speed_mod",
+      "signal": "cv",
+      "kind": "fixed"
+    },
+    {
+      "id": "c057",
+      "from": "mm.env_times",
+      "to": "wenv.time_mod",
+      "signal": "cv",
+      "kind": "fixed"
+    },
+    {
+      "id": "c058",
+      "from": "mm.env_times",
+      "to": "fenv.time_mod",
+      "signal": "cv",
+      "kind": "fixed"
+    },
+    {
+      "id": "c059",
+      "from": "amp.out_l",
+      "to": "fx1.in",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "layer_a.fx",
+        "equals": "fx1"
+      },
+      "note": "per layer: '-> FX 1' (A shown; same for B-D)"
+    },
+    {
+      "id": "c060",
+      "from": "amp.out_l",
+      "to": "fx2.in",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "layer_a.fx",
+        "equals": "fx2"
+      }
+    },
+    {
+      "id": "c061",
+      "from": "amp.out_l",
+      "to": "out.l",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "layer_a.fx",
+        "equals": "out"
+      },
+      "note": "dry"
+    },
+    {
+      "id": "c062",
+      "from": "fx2.out",
+      "to": "out.l",
+      "signal": "audio",
+      "kind": "fixed"
+    },
+    {
+      "id": "c063",
+      "from": "amp.out_r",
+      "to": "fx1.in",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "layer_a.fx",
+        "equals": "fx1"
+      },
+      "note": "per layer: '-> FX 1' (A shown; same for B-D)"
+    },
+    {
+      "id": "c064",
+      "from": "amp.out_r",
+      "to": "fx2.in",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "layer_a.fx",
+        "equals": "fx2"
+      }
+    },
+    {
+      "id": "c065",
+      "from": "amp.out_r",
+      "to": "out.r",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "layer_a.fx",
+        "equals": "out"
+      },
+      "note": "dry"
+    },
+    {
+      "id": "c066",
+      "from": "fx2.out",
+      "to": "out.r",
+      "signal": "audio",
+      "kind": "fixed"
+    },
+    {
+      "id": "c067",
+      "from": "fx1.out",
+      "to": "fx2.in",
+      "signal": "audio",
+      "kind": "fixed",
+      "note": "FX1 always feeds FX2 (series)"
+    }
+  ],
+  "indicators": [
+    {
+      "id": "display",
+      "module": "out",
+      "label": "display",
+      "kind": "display",
+      "function": "Parameter pages, menus, presets, step editor."
+    },
+    {
+      "id": "button_leds",
+      "module": "out",
+      "label": "button LEDs",
+      "kind": "led",
+      "function": "Mode buttons red when active; SHIFT blue when latched; SAVE blinks red in save mode."
+    },
+    {
+      "id": "layer_leds",
+      "module": "layers",
+      "label": "Layer A-D LEDs",
+      "kind": "led",
+      "function": "Red selected; in Multi: orange selected and active, green active."
+    },
+    {
+      "id": "lfo_led",
+      "module": "lfo1",
+      "label": "LFO rate LED",
+      "kind": "led",
+      "function": "Blinks red at the rate of the selected LFO."
+    }
+  ],
+  "behaviours": [
+    {
+      "id": "b01",
+      "name": "Dial pickup",
+      "applies_to": ["out"],
+      "rule": "The first small move of a dial or encoder shows its page without changing the value; Pot Mode Relative or Absolute sets how dials take over."
+    },
+    {
+      "id": "b02",
+      "name": "Shift functions",
+      "applies_to": ["out"],
+      "rule": "Hold SHIFT for the secondary (coloured) labels, or tap SHIFT to latch it until pressed again."
+    },
+    {
+      "id": "b03",
+      "name": "Arp/Seq playback",
+      "applies_to": ["arp", "seq"],
+      "rule": "Hold keys to run the arpeggiator or sequencer; releasing stops it. The sequencer transposes from the held note."
+    },
+    {
+      "id": "b04",
+      "name": "Flavour",
+      "applies_to": ["flavour"],
+      "rule": "Turning up adds structured micro-variation, mostly wave position and pitch; pitch variation needs a non-zero pitch bend value."
+    },
+    {
+      "id": "b05",
+      "name": "Voice sharing",
+      "applies_to": ["layers"],
+      "rule": "All four layers share 8 voices. Effects are global; each layer chooses dry, FX1 (then FX2) or FX2."
+    },
+    {
+      "id": "b06",
+      "name": "Filter slot",
+      "applies_to": ["vcf"],
+      "rule": "LP, HP and Drive are mutually exclusive. In Drive mode CUTOFF is drive amount and RESONANCE drive type; all cutoff modulation then modulates drive amount."
+    },
+    {
+      "id": "b07",
+      "name": "Effect type uniqueness",
+      "applies_to": ["fx1", "fx2"],
+      "rule": "An effect type used in one slot is unavailable in the other."
+    },
+    {
+      "id": "b09",
+      "name": "Random pan on presets",
+      "applies_to": ["amp"],
+      "rule": "Most factory presets use random panning (Rand 1-5), a nod to the PPG Wave; set Pan to Fix for a stable image (Sound On Sound)."
+    },
+    {
+      "id": "b08",
+      "name": "Voice modes",
+      "applies_to": ["layers"],
+      "rule": "Mono: last note plays; on release the highest remaining held note sounds. Legato: only the first of overlapping notes triggers the envelopes."
+    }
+  ],
+  "example_patches": [
+    {
+      "id": "wt_test",
+      "name": "Wavetable audition",
+      "source": "manual",
+      "settings": {
+        "osc2.level": 0,
+        "osc1.table": 1,
+        "osc1.wave": 0
+      },
+      "description": "Init sound, Osc 2 level down; sweep WAVE and step TABLE to hear each wavetable.",
+      "confidence": "stated"
+    },
+    {
+      "id": "lfo_sweep",
+      "name": "LFO wave sweep",
+      "source": "manual",
+      "settings": {
+        "osc1.wave": 29,
+        "mm.s1.source": "LFO1",
+        "mm.s1.target": "Wave 1",
+        "mm.s1.amount": 0.8,
+        "osc1.table": 42
+      },
+      "description": "Wave near the middle of a PWM table, slow LFO sweeping the position.",
+      "confidence": "inferred"
+    },
+    {
+      "id": "detune_pad",
+      "name": "Detuned pad",
+      "source": "manual",
+      "settings": {
+        "osc1.detune": 0.15,
+        "osc2.detune": -0.15
+      },
+      "description": "Opposite detune on the two oscillators for a pad beat; manual quotes +/-15 for pads.",
+      "confidence": "inferred"
+    }
+  ],
+  "midi": {
+    "receives": [
+      {
+        "message": "note_on"
+      },
+      {
+        "message": "note_off",
+        "note": "release velocity as a source"
+      },
+      {
+        "message": "pitch_bend"
+      },
+      {
+        "message": "control_change",
+        "note": "CC1, 2, 11, 22-31, 64, 74 (MPE) and user-mapped CCs"
+      },
+      {
+        "message": "channel_pressure"
+      },
+      {
+        "message": "poly_pressure"
+      },
+      {
+        "message": "clock"
+      },
+      {
+        "message": "sysex",
+        "note": "sound dumps; device ID"
+      },
+      {
+        "message": "mpe"
+      }
+    ],
+    "transmits": [
+      {
+        "message": "control_change",
+        "note": "mapped dials only"
+      },
+      {
+        "message": "sysex",
+        "note": "sound dumps (Send, Send Range) to USB-C"
+      }
+    ],
+    "cc_map": {},
+    "cc_note": "No fixed CC map; any parameter can be mapped to an incoming CC (Map CC). Matrix sources include CC2 breath, CC11 expression, CC22-31, CC64.",
+    "channel_note": "Receive channel 1-16 or Omni (Multi 'Midi Split' uses channel to channel+3 for layers A-D).",
+    "note": "MPE: per-note pitch bend +/-48, Y-axis (CC74) and pressure."
+  },
+  "specifications": {
+    "power": "USB bus power, 500 mA (computer or USB-C supply; none supplied)",
+    "dimensions_mm": {
+      "width": 252,
+      "depth": 170,
+      "height": 48
+    },
+    "weight_kg": 0.9,
+    "outputs": "2 x 6.35 mm (stereo, R = mono), 3.5 mm headphones",
+    "midi": "3.5 mm TRS Type A in/out (DIN adapters supplied), USB-C",
+    "computer": "Windows 10+, macOS 10.9+",
+    "firmware_update": "PROTEIN.UF2 via USB bootloader (hold SHIFT at power on)",
+    "manual_date": "2025-11",
+    "voices": 8,
+    "layers": 4,
+    "wavetables": "64 (Microwave 1)",
+    "filter": "12 dB/oct LP (CEM-modelled), HP, Drive",
+    "mod_slots": 8,
+    "effects": "2 slots: Chorus, Flanger, Phaser, Tremolo, Drive, Compressor, 4-band EQ, Delay, Reverb",
+    "preset_slots": 360,
+    "usb_audio": false,
+    "in_box": "Protein, USB-C cable, MIDI TRS-to-DIN adapters, printed quick start"
+  },
+  "omitted_from_source": [
+    "safety, conformity and support text",
+    "glossary",
+    "display screenshots",
+    "preset management actions (filter, delete, send, receive, copy, paste)",
+    "wavetable synthesis and filter tutorials"
+  ],
+  "not_in_source": [
+    "envelope time ranges (not found online)",
+    "semitone range (not found online)",
+    "full chord and scale lists (not found online)",
+    "effect parameter ranges (reverb shows 0-1 only, per SOS)",
+    "LFO speed range (not audio rate, per Synth Anatomy)",
+    "maximum arpeggiator octaves (4 on the Crema per Synth Anatomy; assumed the same)",
+    "Dirt routing (assumed into the filter with the oscillators)",
+    "exact UI for the 12/24 dB slope and fixed oscillator pitch (added after the manual)",
+    "whether a newer manual covers firmware 1.0.1/1.0.2"
+  ],
+  "source_inconsistencies": [
+    "Rear panel list says 'Stereo Audio Outputs (6.25 mm TS or TRS)'; jacks are 6.35 mm (1/4 inch, as stated later).",
+    "Mono voice mode: 'Only the last played note sounds' but on release 'the remaining highest hold note is played' (last-note on press, high-note on release).",
+    "Multi mode: an inactive (Off) layer's button is said to light green, the same as an active layer.",
+    "Glide 'affects the pitch of all oscillators' while Pitch Bend range is 'for the corresponding oscillator'.",
+    "Detune range is given as -1 to +1 semitone, but the examples use +/-5, +/-15 and +/-20.",
+    "Master tune reference is 'MIDI note A3 (440 Hz)'; the Crema manual calls the same note 'MIDI note 69 (A above middle C)'.",
+    "Filter Introduction says 'once the oscillator signal leaves the mixer'; there is no mixer section, only per-oscillator levels.",
+    "Filter Introduction discusses 'low, band or high pass' resonance; Protein has no band pass.",
+    "Appendix says different waves can be played depending on key velocity; there is no direct velocity-to-wave control (only via Vel on Env Amnt or the matrix).",
+    "Swing: 'Settings from 51 to 95' then 'settings below 0.50' (mixes 0-100 and 0-1 scales).",
+    "Receive Channel is described as 'the basic send and receive channel', yet a separate Send Channel exists.",
+    "Arp Octaves: notes repeated 'in higher or lower octaves' (Crema manual says only higher).",
+    "Flavour note: 'A Pitchbend value of 0 won't add any pitch variations' ties Flavour pitch to the pitch bend range.",
+    "Envelope section text says to use the dials 'to enter the Envelope Edit section'; the panel has one dial per envelope, whose own effect is not described.",
+    "Matrix source table lists 'Breath MIDI breath control (cCC #2)' (typo).",
+    "Filter self-oscillation: the manual says resonance above 0.80 self-oscillates; Sound On Sound says the filter does not self-oscillate.",
+    "Filter slope: the manual (v1.0) says 12 dB/oct, but Gearnews and Synth Anatomy report the launch filter was 24 dB and firmware 1.0.1 added 12 dB (LP and HP).",
+    "Factory presets: Waldorf says over 150; heise says 224.",
+    "US price: $399 (Sound On Sound) vs $499 (Synth Anatomy).",
+    "Matrix size: the appendix lists 26 sources and 27 targets; Synth Anatomy's review counts 25 and 23."
+  ],
+  "modelling_gaps": [
+    {
+      "topic": "Layers",
+      "detail": "One voice architecture is modelled; each of the four layers holds its own copy of all sound parameters. Layer settings (FX, volume, voice, active) are listed per layer."
+    },
+    {
+      "topic": "Mod matrix",
+      "detail": "Modelled as 8 source/target/amount parameter triples plus a modulation_bus module with one input per source group and one output per target group."
+    },
+    {
+      "topic": "Effects",
+      "detail": "Each effect type has its own parameter set (e.g. Chorus: Dry/Wet, Depth, Speed, Feedback, Center, Spread, Shape, Stages, High-Cut, Low-Cut); these are reached via PARAM/VALUE and listed in fx module notes rather than as separate parameters."
+    },
+    {
+      "topic": "Envelope dials",
+      "detail": "The three panel dials are modelled as speculative 'dial' parameters; ADSR values are display parameters."
+    },
+    {
+      "topic": "Layer FX routing",
+      "detail": "Connections show layer A's routing only."
+    }
+  ]
+}
