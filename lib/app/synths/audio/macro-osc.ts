@@ -939,9 +939,10 @@ export function createMacroOsc(sr: number): MacroOsc {
   }
 
   // strings: two banks of three formant bands and a low-pass (state-variable filters), each holding one registration:
-  // registration r lives in bank r % 2, so the two WAVE sits between are always in different banks, and a bank is only
-  // given a new registration while WAVE has it at no weight. Each bank's coefficients, the registration and TIMBRE
-  // they were worked out for, and the sub-octave's half of the cycle.
+  // registration r lives in bank r % 2, so the two WAVE sits between are always in different banks. A bank given a new
+  // registration keeps its filters' state, so even a jump across several registrations, with that bank still heard,
+  // changes the tone without a click. Each bank's coefficients, the registration and TIMBRE they were worked out for,
+  // and the sub-octave's half of the cycle.
   const stIc1 = new Float64Array(8),
     stIc2 = new Float64Array(8),
     stA1 = new Float64Array(8),
@@ -965,10 +966,6 @@ export function createMacroOsc(sr: number): MacroOsc {
       stA1[j] = a1;
       stA2[j] = g * a1;
       stA3[j] = g * g * a1;
-    }
-    if (stReg[bank] !== r) {
-      // a new registration starts from rest (it comes in from no weight)
-      for (let k = 0; k < 4; k++) stIc1[bank * 4 + k] = stIc2[bank * 4 + k] = 0;
     }
     stReg[bank] = r;
     stT[bank] = t;

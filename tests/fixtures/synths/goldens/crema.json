@@ -5652,6 +5652,42 @@
     "lines.send=\"direct\"": {},
     "lines.mode=\"mono\"": { "poly": { "mono": true, "stack": 1, "voices": 1 } },
     "lines.mode=\"legato\"": {
+      "layer": {
+        "delay": { "on": false },
+        "env1": { "a": 0.001, "d": 0.31622776601683794, "r": 0.06019882323092767, "s": 0 },
+        "env2": { "a": 0.001, "d": 0.31622776601683794, "r": 0.06019882323092767, "s": 1 },
+        "env3": { "a": 0.001, "d": 0.31622776601683794, "r": 0.06019882323092767, "s": 0 },
+        "ext": { "level": 0 },
+        "filter": {
+          "cutoff": 20000,
+          "envAmt": 0,
+          "envSrc": "env1",
+          "kbd": 0,
+          "mode": "lp",
+          "poles": 4,
+          "res": 0,
+          "type": "svf"
+        },
+        "glide": { "legato": false, "time": 0 },
+        "lfo": { "keySync": false, "mix": { "sine": 1 }, "rate": 0.37144712429378357 },
+        "lfo2": { "mix": { "sine": 1 }, "rate": 0.37144712429378357 },
+        "lfo3": { "mix": { "sine": 1 }, "rate": 5.384346436393911 },
+        "noise": { "level": 0 },
+        "od": { "on": false },
+        "osc": [
+          {
+            "level": 1,
+            "macro": { "model": "strings", "shape": 0, "timbre": 0.5, "wave": 0 },
+            "mix": { "macro": 1 },
+            "pw": 0.5,
+            "semi": 0,
+            "syncTo": -1
+          }
+        ],
+        "routes": [],
+        "trig": { "drone": false, "repeat": false, "retrig": false },
+        "vca": { "bias": 0, "envSrc": "env2", "gain": 0 }
+      },
       "poly": { "mono": true, "stack": 1, "voices": 1 },
       "trig": { "drone": false, "repeat": false, "retrig": false }
     },
@@ -11452,6 +11488,42 @@
     "patched:* lines.send=\"direct\"": {},
     "patched:* lines.mode=\"mono\"": { "poly": { "mono": true, "stack": 1, "voices": 1 } },
     "patched:* lines.mode=\"legato\"": {
+      "layer": {
+        "delay": { "on": false },
+        "env1": { "a": 0.001, "d": 0.31622776601683794, "r": 0.06019882323092767, "s": 0 },
+        "env2": { "a": 0.001, "d": 0.31622776601683794, "r": 0.06019882323092767, "s": 1 },
+        "env3": { "a": 0.001, "d": 0.31622776601683794, "r": 0.06019882323092767, "s": 0 },
+        "ext": { "level": 0 },
+        "filter": {
+          "cutoff": 20000,
+          "envAmt": 0,
+          "envSrc": "env1",
+          "kbd": 0,
+          "mode": "lp",
+          "poles": 4,
+          "res": 0,
+          "type": "svf"
+        },
+        "glide": { "legato": false, "time": 0 },
+        "lfo": { "keySync": false, "mix": { "sine": 1 }, "rate": 0.37144712429378357 },
+        "lfo2": { "mix": { "sine": 1 }, "rate": 0.37144712429378357 },
+        "lfo3": { "mix": { "sine": 1 }, "rate": 5.384346436393911 },
+        "noise": { "level": 0 },
+        "od": { "on": false },
+        "osc": [
+          {
+            "level": 1,
+            "macro": { "model": "strings", "shape": 0, "timbre": 0.5, "wave": 0 },
+            "mix": { "macro": 1 },
+            "pw": 0.5,
+            "semi": 0,
+            "syncTo": -1
+          }
+        ],
+        "routes": [],
+        "trig": { "drone": false, "repeat": false, "retrig": false },
+        "vca": { "bias": 0, "envSrc": "env2", "gain": 0 }
+      },
       "poly": { "mono": true, "stack": 1, "voices": 1 },
       "trig": { "drone": false, "repeat": false, "retrig": false }
     },

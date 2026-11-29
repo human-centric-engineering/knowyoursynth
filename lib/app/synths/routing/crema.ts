@@ -155,7 +155,17 @@ const edges: RoutingEdge[] = [
     from: 'tex_mix',
     to: 'fx2',
     signal: 'audio',
-    when: { id: 'tex.send', eq: 'fx2' },
+    when: {
+      any: [
+        { id: 'tex.send', eq: 'fx2' },
+        {
+          all: [
+            { id: 'tex.send', eq: 'fx1' },
+            { id: 'fx.routing', eq: 'parallel' },
+          ],
+        },
+      ],
+    },
     levels: ['tex_mix.volume'],
   },
   {
@@ -180,7 +190,17 @@ const edges: RoutingEdge[] = [
     from: 'lines_mix',
     to: 'fx2',
     signal: 'audio',
-    when: { id: 'lines.send', eq: 'fx2' },
+    when: {
+      any: [
+        { id: 'lines.send', eq: 'fx2' },
+        {
+          all: [
+            { id: 'lines.send', eq: 'fx1' },
+            { id: 'fx.routing', eq: 'parallel' },
+          ],
+        },
+      ],
+    },
     levels: ['lines_mix.volume'],
   },
   {
@@ -352,7 +372,7 @@ export const routing: SynthRouting = {
       passes: true,
       controls: ['ens.amount', 'ens.type'],
       description:
-        'The Streichfett ensemble: three delay lines swept a third of a cycle apart, Strings, Str+Ch or Chorus. On the hardware it is Texture’s alone; here it takes both engines’ sum, with Texture’s phaser before it.',
+        'The Streichfett ensemble: three delay lines swept a third of a cycle apart, Strings, Str+Ch or Chorus. Drawn as on the hardware, Texture’s alone; in the app it takes both engines’ sum, Lines too, with Texture’s phaser before it',
     },
     {
       id: 'tex_mix',
@@ -417,7 +437,7 @@ export const routing: SynthRouting = {
         'fx.routing',
       ],
       description:
-        'Chorus, Flanger and Phaser in three flavours each, Tremolo, Drive, or Delay in three flavours. In series it feeds the shimmer reverb; in parallel it goes out beside it.',
+        'Chorus, Flanger and Phaser in three flavours each, Tremolo, Drive, or Delay in three flavours. In series it feeds the shimmer reverb; in parallel the engines reach both, side by side.',
       specs: [{ label: 'Types', value: '14, and Bypass' }],
     },
     {

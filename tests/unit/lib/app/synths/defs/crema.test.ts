@@ -251,6 +251,9 @@ describe('Crema Lines', () => {
   it('makes the whole Crema mono on Mono, and slurs on Legato', () => {
     expect(run({ 'lines.mode': 'mono' }).poly).toEqual({ voices: 1, stack: 1, mono: true });
     expect(run({ 'lines.mode': 'legato' }).trig.retrig).toBe(false);
+    // Texture slurs with it: one polyphony serves both
+    expect(tex({ 'lines.mode': 'legato' }).trig.retrig).toBe(false);
+    expect(tex().trig.retrig).toBe(true);
   });
 });
 

@@ -544,8 +544,42 @@ describe('strings', () => {
     const levels = Array.from({ length: 11 }, (_, i) => level(i / 10));
     const lo = Math.min(...levels),
       hi = Math.max(...levels);
-    expect(20 * Math.log10(hi / lo)).toBeLessThan(6);
+    expect(20 * Math.log10(hi / lo)).toBeLessThan(3);
     expect(lo).toBeGreaterThan(0.15);
+  });
+
+  it('jumps across several registrations at once without a click (t-342 review)', () => {
+    // WAVE from Violin/Viola straight to Cello: the bank still heard takes the new registration with its state kept
+    const o = createMacroOsc(SR);
+    const inc = 220 / SR;
+    let ph = 0,
+      last = 0,
+      worst = 0;
+    o.set(at('strings', 0.1, 0.5, 0));
+    for (let i = 0; i < 9600; i++) {
+      const w = i < 4800 ? 0.1 : 0.5;
+      const y = o.step(inc, ph, w, 0.5, 0, i === 0);
+      // the step at the jump, against the largest step the steady tone takes
+      if (i > 2400) worst = Math.max(worst, Math.abs(y - last) / (i === 4800 ? 1 : 1));
+      if (i === 4799) expect(worst).toBeGreaterThan(0);
+      last = y;
+      ph += inc;
+      ph -= Math.floor(ph);
+    }
+    const o2 = createMacroOsc(SR);
+    o2.set(at('strings', 0.1, 0.5, 0));
+    ph = 0;
+    last = 0;
+    let steady = 0;
+    for (let i = 0; i < 9600; i++) {
+      const y = o2.step(inc, ph, 0.1, 0.5, 0, i === 0);
+      if (i > 2400) steady = Math.max(steady, Math.abs(y - last));
+      last = y;
+      ph += inc;
+      ph -= Math.floor(ph);
+    }
+    // the sample-to-sample change across the jump stays within what the steady tone itself does
+    expect(worst).toBeLessThan(steady * 1.5);
   });
 
   it('blends between neighbouring registrations rather than jumping', () => {

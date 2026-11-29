@@ -934,7 +934,7 @@ const SENDS: ControlOption[] = [
   { v: 'direct', label: 'Direct' },
 ];
 const sendHelp = (engine: string): string =>
-  `Where the ${engine} engine’s sound goes: through Effect and then the shimmer reverb (FX1; with Routing on Parallel, Effect only), through the shimmer reverb only (FX2), or straight out (Direct). The app has one effects chain for both engines, which follows Texture’s Send To while Texture sounds and Lines’ otherwise; the ensemble and Texture’s phaser are always in it.`;
+  `Where the ${engine} engine’s sound goes: through Effect and the shimmer reverb (FX1: one after the other, or side by side with Routing on Parallel), through the shimmer reverb only (FX2), or straight out (Direct). The app has one effects chain for both engines, which follows Texture’s Send To while Texture sounds and Lines’ otherwise; the ensemble and Texture’s phaser are always in it.`;
 menu('tdet', 'tex.send', 'Send To', {
   kind: 'enum',
   options: SENDS,
@@ -1623,7 +1623,7 @@ const env = (v: ControlValues, k: string) => ({
 });
 
 /** The Texture engine: the layer every note plays alongside Lines. */
-function textureOf(v: ControlValues, bend: number, flavour: number): LayerParams {
+function textureOf(v: ControlValues, bend: number, flavour: number, retrig: boolean): LayerParams {
   const mode = modeOf(v);
   const type = String(v['tex.type']);
   const routes: EngineRoute[] = [];
@@ -1706,7 +1706,8 @@ function textureOf(v: ControlValues, bend: number, flavour: number): LayerParams
     lfo2: { rate: modHz(num(v, 'tex.cut_speed')), mix: lfoMix(v, 'tex.cut_wave') },
     lfo3: { rate: modHz(num(v, 'tex.vib_speed')), mix: { sine: 1 } },
     glide: { time: 0, legato: false },
-    trig: { retrig: true, drone: false, repeat: false },
+    // Lines on Legato slurs Texture too: one polyphony setting serves both
+    trig: { retrig, drone: false, repeat: false },
     routes,
     // Cutoff above 0.70 saturates
     od:
@@ -1911,9 +1912,9 @@ function fxOf(v: ControlValues): FxParams {
     return v['fx2.pitch_steps'] === 'free' ? r2(p) : Math.round(p);
   };
   const reverb = clamp(num(v, 'fx2.reverb'), 0, 10);
-  // the reverb takes FX1's sound in series, FX2's always
+  // the reverb takes FX2's sound, and FX1's too: after Effect in series, beside it in parallel
   const shimmer: FxSlot | null =
-    reverb > 0 && (send === 'fx2' || (send === 'fx1' && !parallel))
+    reverb > 0 && (send === 'fx1' || send === 'fx2')
       ? {
           alg: 'shimmer',
           level: 1,
@@ -1929,30 +1930,7 @@ function fxOf(v: ControlValues): FxParams {
           },
         }
       : null;
-  // in parallel, FX1's sound reaches the reverb too when the engine sends to FX1
-  const parallelShimmer: FxSlot | null =
-    parallel && send === 'fx1' && reverb > 0 && shimmer === null
-      ? {
-          alg: 'shimmer',
-          level: 1,
-          p: {
-            MIX: pct(reverb),
-            DCY: r2(reverbS(num(v, 'fx2.decay'))),
-            COL: r1(clamp(num(v, 'fx2.color'), -5, 5)),
-            MOD: pct(num(v, 'fx2.mod_depth')),
-            SHM: pct(num(v, 'fx2.shimmer')),
-            P1: pitch('fx2.shimmer_pitch'),
-            P2: pitch('fx2.shimmer_pitch2'),
-            MODE: String(v['fx2.shimmer_mode']),
-          },
-        }
-      : null;
-  const slots: FxSlot[] = [
-    phaser,
-    ensemble,
-    effect ?? { alg: null },
-    shimmer ?? parallelShimmer ?? { alg: null },
-  ];
+  const slots: FxSlot[] = [phaser, ensemble, effect ?? { alg: null }, shimmer ?? { alg: null }];
   if (slots.every((s) => s.alg === null)) return { mode: 'bypass' };
   return { mode: 'insert', routing: parallel ? 6 : 1, slots };
 }
@@ -1960,10 +1938,10 @@ function fxOf(v: ControlValues): FxParams {
 function toEngine(v: ControlValues, ctx: EngineContext): EngineParams {
   const bend = clamp(ctx.bend ?? 0, -1, 1);
   const flavour = clamp(num(v, 'flavour.amount'), 0, 10) / 10;
-  const texture = textureOf(v, bend, flavour);
+  const linesMode = String(v['lines.mode']);
+  const texture = textureOf(v, bend, flavour, linesMode !== 'legato');
   const lines = linesOf(v, bend);
   const split = Math.round(num(v, 'route.split'));
-  const linesMode = String(v['lines.mode']);
   const mono = linesMode !== 'poly';
   const arp = v['arp.mode'] === 'arp';
   const step = ARP_STEPS.find((s) => s.v === v['arp.step']) ?? ARP_STEPS[6];
