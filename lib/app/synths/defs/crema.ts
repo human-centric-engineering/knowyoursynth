@@ -358,7 +358,7 @@ const PAGES: [string, string][] = [
   ['fx', 'EFFECTS'],
   ['arp', 'ARP'],
 ];
-const LCD = { x0: 780, y0: 106, x1: 990, y1: 252 };
+const LCD = { x0: 778, y0: 106, x1: 976, y1: 252 };
 decor.push({
   t: 'rect',
   x: X(LCD.x0 - 4),
