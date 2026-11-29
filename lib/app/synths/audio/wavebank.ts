@@ -72,12 +72,22 @@ const travel = (h: number, x: number, seed: number, n: number): number => {
   return ((1 - f) * hash(h, seed + i) + f * hash(h, seed + i + 1)) / h ** 0.8;
 };
 
-/** Self-feedback FM: y = sin(2πt + β·y), solved by iteration. */
-const feedback = (t: number, beta: number): number => {
-  let y = 0;
-  for (let i = 0; i < 8; i++) y = Math.sin(TWO_PI * t + beta * y);
-  return y;
+/**
+ * Self-feedback FM: y = sin(2πt + β·y). For β below 1, y − sin(2πt + β·y) only rises with y, so there is one answer
+ * in −1..1 and halving the interval finds it; at β 1 and above there can be several, and the wave jumps between them.
+ */
+export const feedback = (t: number, beta: number): number => {
+  let lo = -1,
+    hi = 1;
+  for (let i = 0; i < 40; i++) {
+    const y = (lo + hi) / 2;
+    if (y - Math.sin(TWO_PI * t + beta * y) > 0) hi = y;
+    else lo = y;
+  }
+  return (lo + hi) / 2;
 };
+/** Feedback's top β: under 1, so the wave has one value at every phase. */
+export const FEEDBACK_MAX = 0.95;
 
 /** The 64 tables (1–64 on the panel) and the three basic waves, in the Protein's order. */
 export const WAVEBANK: { name: string; def: TableDef }[] = [
@@ -113,7 +123,7 @@ export const WAVEBANK: { name: string; def: TableDef }[] = [
   // 8 MelloSaw: a soft saw growing brighter
   { name: 'MelloSaw', def: { s: (h, x) => 1 / h ** (2.2 - 1.2 * x) } },
   // 9 Feedback: a sine feeding back on itself, harder and harder
-  { name: 'Feedback', def: { t: (t, x) => feedback(t, 1.6 * x) } },
+  { name: 'Feedback', def: { t: (t, x) => feedback(t, FEEDBACK_MAX * x) } },
   // 10 Add Harm: harmonics added one at a time up to 32
   {
     name: 'Add Harm',
@@ -166,7 +176,7 @@ export const WAVEBANK: { name: string; def: TableDef }[] = [
   // 19 Transient: a noisy, bright spectrum settling to a plain one
   {
     name: 'Transient',
-    def: { s: (h, x) => ((1 - x) * hash(h, 19) + x * (h <= 4 ? 1 : 0)) / Math.sqrt(h) },
+    def: { s: (h, x) => ((1 - x) * hash(h, 90) + x * (h <= 4 ? 1 : 0)) / Math.sqrt(h) },
   },
   // 20 Electr.P: an electric piano's fundamental and its tine
   {
@@ -189,10 +199,12 @@ export const WAVEBANK: { name: string; def: TableDef }[] = [
   },
   // 24 ClipSwep: a saw clipped towards a square
   { name: 'ClipSwep', def: { t: (t, x) => Math.tanh(saw(t + 0.5) * (1 + 10 * x)) } },
-  // 25 ResoHrms: resonances on every fourth harmonic, moving
+  // 25 ResoHrms: resonances on every fourth harmonic, spreading to every eighth
   {
     name: 'ResoHrms',
-    def: { s: (h, x) => (0.3 + 2 * g(Math.sin((Math.PI * h) / (4 + 4 * x)), 1, 0.15)) / h },
+    def: {
+      s: (h, x) => (0.3 + 2 * g(Math.abs(Math.sin((Math.PI * h) / (4 + 4 * x))), 1, 0.15)) / h,
+    },
   },
   // 26 2 Echoes: a click and its echo, the echo moving away
   {
@@ -296,7 +308,7 @@ export const WAVEBANK: { name: string; def: TableDef }[] = [
           : h === 2
             ? 0.5
             : [3, 5, 8, 13, 21].includes(h)
-              ? (0.3 + 0.6 * x) * hash(h, 60)
+              ? (0.3 + 0.6 * x) * hash(h, 91)
               : 0,
     },
   },

@@ -1696,7 +1696,8 @@ export interface OscParams {
  *   `wave` unused.
  *
  * Oscillators 1 and 2, in any model, also take dests `wave1` / `wave2` on their `timbre`, so each can be swept on its
- * own while `mTimbre` sweeps every macro oscillator (the Protein's Wave 1 and Wave 2 matrix targets).
+ * own while `mTimbre` sweeps every macro oscillator (the Protein's Wave 1 and Wave 2 matrix targets). On an oscillator
+ * that also mixes `ovt` (or another wave that dest moves), the one route moves both.
  *
  * Every table, curve and range is reasoned, not measured: the MicroFreak manual describes each setting in a line.
  */

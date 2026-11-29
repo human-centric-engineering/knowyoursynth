@@ -20,7 +20,13 @@ import type {
   OscParams,
 } from '@/lib/app/synths/contract';
 import { createMacroOsc } from '@/lib/app/synths/audio/macro-osc';
-import { BANK_BASIC, BANK_TABLES, WAVEBANK } from '@/lib/app/synths/audio/wavebank';
+import {
+  BANK_BASIC,
+  BANK_TABLES,
+  FEEDBACK_MAX,
+  feedback,
+  WAVEBANK,
+} from '@/lib/app/synths/audio/wavebank';
 import { allFinite, monoParams, render, rms } from '@/tests/unit/lib/app/synths/audio/render';
 
 const SR = 48000;
@@ -230,6 +236,40 @@ describe('bank', () => {
     const wet = play(bank(BANK_BASIC.saw, 0, 1));
     expect(maxDiff(dry, wet)).toBeGreaterThan(0.05);
     expect(peak(wet)).toBeLessThan(1);
+  });
+
+  it('solves Feedback exactly at its top, so the wave has no jumps', () => {
+    expect(FEEDBACK_MAX).toBeLessThan(1);
+    let prev = feedback(0, FEEDBACK_MAX);
+    for (let i = 1; i <= 4096; i++) {
+      const t = i / 4096;
+      const y = feedback(t, FEEDBACK_MAX);
+      expect(Math.abs(y - Math.sin(2 * Math.PI * t + FEEDBACK_MAX * y))).toBeLessThan(1e-9);
+      expect(Math.abs(y - prev)).toBeLessThan(0.1);
+      prev = y;
+    }
+  });
+
+  it('puts ResoHrms’ peaks every fourth harmonic at its first position', () => {
+    const s = WAVEBANK[24].def;
+    if (!('s' in s)) throw new Error('ResoHrms is spectral');
+    // peaks at 2, 6, 10 …; the harmonics between sit at the floor
+    for (const h of [2, 6, 10, 14]) expect(s.s(h, 0) * h).toBeGreaterThan(2);
+    for (const h of [4, 8, 12]) expect(s.s(h, 0) * h).toBeLessThan(0.5);
+  });
+
+  it('stays near a peak of 1 at every corner of TIMBRE and SHAPE, in every table', () => {
+    // a frame is set to a peak of 1 with all its harmonics; a mip level that drops the top ones can ring a little
+    // past it, so the bound is a little over 1 (the engine's oscillator level keeps it well under full scale)
+    let top = 0;
+    for (let i = 0; i < WAVEBANK.length; i++)
+      for (const t of [0, 0.5, 1])
+        for (const sh of [0, 0.5, 1]) {
+          const b = raw(bank(i, t, sh), F0, 4800);
+          expect(allFinite(b)).toBe(true);
+          top = Math.max(top, peak(b));
+        }
+    expect(top).toBeLessThan(1.1);
   });
 
   it('moves with dest mTimbre and leaves WAVE alone', () => {
