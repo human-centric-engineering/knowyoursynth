@@ -786,14 +786,22 @@ knob('vcf.track', 492, 628, 40, 'Track', {
   cap: WHITE_CAP,
   show: SHIFT_ON,
   module: 'filter',
-  fmt: (v) => `${signed(Math.round(v * 20))} %`,
+  fmt: (v, values) =>
+    values?.['vcf.type'] === 'drive' || values?.['vcf.type'] === 'bypass'
+      ? 'off'
+      : `${signed(Math.round(v * 20))} %`,
   help: 'Key tracking (Shift + Cutoff): how far the cutoff follows the keyboard around middle C, so high notes stay as bright as low ones. At +5 it follows the key exactly; left of centre high notes get darker.',
 });
 knob('vcf.resonance', 668, 628, 34, 'Resonance', {
   def: 0,
   show: SHIFT_OFF,
   module: 'filter',
-  fmt: (v, values) => (values?.['vcf.type'] === 'drive' ? driveTypeOf(v) : (v / 10).toFixed(2)),
+  fmt: (v, values) =>
+    values?.['vcf.type'] === 'drive'
+      ? driveTypeOf(v)
+      : values?.['vcf.type'] === 'bypass'
+        ? 'bypass'
+        : (v / 10).toFixed(2),
   help: 'Boosts the frequencies at the cutoff for a sharper, vocal tone; near the top the filter starts to whistle. With the filter on Drive it picks the drive’s character instead: PNP, Tube, PickUp, Diode or Crunch (one drive here, so the five sound alike).',
 });
 knob('dirt.level', 668, 628, 34, 'Dirt', {
@@ -1505,6 +1513,8 @@ function oscOf(v: ControlValues, n: number, bend: number): OscParams {
 const defaultsOf = (alg: string): Record<string, number | string> =>
   Object.fromEntries((FX_ALGOS.find((a) => a.id === alg)?.params ?? []).map((q) => [q.ref, q.def]));
 const r1 = (x: number): number => Math.round(x * 10) / 10;
+/** Two places, for the effects' speeds: the readout shows 0.05 Hz at the bottom. */
+const r2 = (x: number): number => Math.round(x * 100) / 100;
 
 /** One effect slot as the effects engine's algorithm, from its Type, Amount and Value. */
 function fxSlot(type: string, amount: number, value: number): FxSlot | null {
@@ -1514,7 +1524,7 @@ function fxSlot(type: string, amount: number, value: number): FxSlot | null {
       return {
         alg: 'chorus',
         level: 1,
-        p: { ...defaultsOf('chorus'), MIX: Math.round(100 * a), SPD: r1(fxSpeed(value)) },
+        p: { ...defaultsOf('chorus'), MIX: Math.round(100 * a), SPD: r2(fxSpeed(value)) },
       };
     case 'flanger':
       return {
@@ -1523,21 +1533,21 @@ function fxSlot(type: string, amount: number, value: number): FxSlot | null {
         p: {
           ...defaultsOf('flanger'),
           MIX: Math.round(100 * a),
-          SPD: r1(Math.max(0.05, fxSpeed(value))),
+          SPD: r2(Math.max(0.05, fxSpeed(value))),
         },
       };
     case 'phaser':
       return {
         alg: 'phaser',
         level: 1,
-        p: { ...defaultsOf('phaser'), MIX: Math.round(100 * a), SPD: r1(fxSpeed(value)) },
+        p: { ...defaultsOf('phaser'), MIX: Math.round(100 * a), SPD: r2(fxSpeed(value)) },
       };
     case 'tremolo':
       // the auto-panner with both sides in step is a tremolo
       return {
         alg: 'auto-pan',
         level: 1,
-        p: { ...defaultsOf('auto-pan'), PHS: 0, DEP: Math.round(100 * a), SPD: r1(fxSpeed(value)) },
+        p: { ...defaultsOf('auto-pan'), PHS: 0, DEP: Math.round(100 * a), SPD: r2(fxSpeed(value)) },
       };
     case 'drive':
       return {

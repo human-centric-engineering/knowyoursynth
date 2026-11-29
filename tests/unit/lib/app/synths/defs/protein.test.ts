@@ -449,7 +449,7 @@ describe('Protein effects at their other settings', () => {
   it('sets each remaining type’s settings from Amount and Value', () => {
     const slot = (type: string, amount = 5, value = 5) =>
       run({ 'fx1.type': type, 'fx1.amount': amount, 'fx1.value': value }).fx?.slots?.[0];
-    expect(slot('flanger', 5, 0)).toMatchObject({ p: { MIX: 50, SPD: 0.1 } });
+    expect(slot('flanger', 5, 0)).toMatchObject({ p: { MIX: 50, SPD: 0.05 } });
     expect(slot('phaser', 2)).toMatchObject({ p: { MIX: 20 } });
     expect(slot('drive', 7, 4)).toMatchObject({ p: { PRE: 7, LVL: 4 } });
     expect(slot('compr', 5, 6)).toMatchObject({ p: { MOD: 'LINK', THL: 6, THR: 6 } });
@@ -563,5 +563,37 @@ describe('Protein review round 2', () => {
         ],
       },
     ]);
+  });
+});
+
+describe('Protein review round 3', () => {
+  const slot = (source: string, target: string, amount: number) => ({
+    'mm.s1.source': source,
+    'mm.s1.target': target,
+    'mm.s1.amount': amount,
+  });
+  const edgeLive = (id: string, set: ControlValues): boolean => {
+    const when = routing.edges.find((e) => e.id === id)?.when;
+    if (!when) throw new Error(`${id} has no when`);
+    return holds(when, { ...protein.init, ...set });
+  };
+
+  it('does not light a wheel-scaled LFO into Dirt on Ring, which the engine leaves out', () => {
+    const ring = { ...slot('lfo1mw', 'dirt', 80), 'dirt.type': 'ring' };
+    expect(run(ring).routes).toEqual([]);
+    for (const id of ['mm-dirt', 'c037', 'c040']) expect(edgeLive(id, ring), id).toBe(false);
+    for (const id of ['mm-dirt', 'c037', 'c040'])
+      expect(edgeLive(id, slot('lfo1mw', 'dirt', 80)), id).toBe(true);
+  });
+
+  it('reads Resonance and Track as unused while the filter stands open', () => {
+    const fmt = (id: string, v: number, type: string) => {
+      const c = protein.controls.find((x) => x.id === id);
+      if (!c || c.kind !== 'cont' || !c.fmt) throw new Error(`${id} has no readout`);
+      return c.fmt(v, { ...protein.init, 'vcf.type': type });
+    };
+    expect(fmt('vcf.resonance', 8, 'bypass')).toBe('bypass');
+    expect(fmt('vcf.track', 3, 'drive')).toBe('off');
+    expect(fmt('vcf.track', 3, 'lp')).toBe('+60 %');
   });
 });

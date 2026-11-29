@@ -57,7 +57,6 @@ const TARGETS_ON = [
 ];
 /** The wheel-scaled LFOs have no second scale left for Volume, so the definition leaves that pair out. */
 const WHEEL_LFOS = ['lfo1mw', 'lfo2mw'];
-const NOT_VOLUME = TARGETS_ON.filter((t) => t !== 'volume');
 /** While some matrix slot pairs one of `sources` with one of `targets`. */
 const slotWhen = (sources: string[], targets: string[]): RoutingWhen => ({
   any: SLOTS.map((k) => ({
@@ -67,24 +66,44 @@ const slotWhen = (sources: string[], targets: string[]): RoutingWhen => ({
     ],
   })),
 });
+/** Dirt's settings other than Ring: the wheel-scaled LFOs reach the Dirt target only on these. */
+const NOT_RING: RoutingWhen = {
+  id: 'dirt.type',
+  in: ['static', 'crackle', 'geiger', 'click', 'burst1', 'burst2', 'burst3'],
+};
+/** Where a wheel-scaled LFO's slot sends something: any target but Volume, and Dirt only off Ring. */
+const wheelLfoWhen = (sources: string[], targets: string[]): RoutingWhen => {
+  const t = targets.filter((x) => x !== 'volume');
+  return {
+    any: [
+      slotWhen(
+        sources,
+        t.filter((x) => x !== 'dirt')
+      ),
+      ...(t.includes('dirt') ? [{ all: [NOT_RING, slotWhen(sources, ['dirt'])] }] : []),
+    ],
+  };
+};
 /** While some slot sends a modelled source to one of `targets`. */
-const targetIn = (targets: string[]): RoutingWhen =>
-  targets.includes('volume')
-    ? slotWhen(
-        SOURCES_ON.filter((x) => !WHEEL_LFOS.includes(x)),
-        targets
-      )
-    : slotWhen(SOURCES_ON, targets);
-/** While some slot sends one of `sources` (a wheel-scaled LFO counted only off Volume) to a modelled target. */
+const targetIn = (targets: string[]): RoutingWhen => ({
+  any: [
+    slotWhen(
+      SOURCES_ON.filter((x) => !WHEEL_LFOS.includes(x)),
+      targets
+    ),
+    wheelLfoWhen(WHEEL_LFOS, targets),
+  ],
+});
+/** While some slot sends one of `sources` to a modelled target. */
 const sourceIn = (sources: string[]): RoutingWhen => ({
   any: [
     slotWhen(
       sources.filter((x) => !WHEEL_LFOS.includes(x)),
       TARGETS_ON
     ),
-    slotWhen(
+    wheelLfoWhen(
       sources.filter((x) => WHEEL_LFOS.includes(x)),
-      NOT_VOLUME
+      TARGETS_ON
     ),
   ],
 });
