@@ -800,10 +800,7 @@ const areas: Area[] = [
 ];
 
 // ── Engine mapping ────────────────────────────────────────────────────────
-/**
- * How far the pitch wheel bends, in semitones either way at full sensitivity. The page's wheel is the lever; the
- * VCO and VCF sensitivity sliders set how much of it each part hears.
- */
+/** The panel to the engine. The page's pitch wheel is the BENDER lever, scaled by the two sensitivity sliders. */
 function toEngine(v: ControlValues, ctx: EngineContext): EngineParams {
   const routes: EngineRoute[] = [];
   const route = (src: string, dst: string, amt: number): void => {

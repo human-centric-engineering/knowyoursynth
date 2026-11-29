@@ -7,7 +7,7 @@
     },
     {
       "target": "lfo.delay",
-      "text": "The delay acts on the sine only, and only where it goes to the VCO and VCF. The square, Random (S/H) and the sine that sweeps the pulse width are never delayed, and the delay restarts by the keyboard’s trigger logic, not on every key."
+      "text": "The delay acts on the sine only, and only where it goes to the VCO and VCF. The square, Random (S/H) and the sine that sweeps the pulse width are never delayed, and the delay restarts by the keyboard’s trigger logic: on the hardware a new key below a held one restarts it, a new key above does not. Here, with the app playing the last key, every new note in GATE + TRIG restarts it."
     },
     {
       "target": "vco.pwmMode",
