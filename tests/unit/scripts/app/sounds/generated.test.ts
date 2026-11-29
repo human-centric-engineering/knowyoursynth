@@ -104,6 +104,18 @@ describe('the libraries written from specs', () => {
   });
 });
 
+describe('librarySounds', () => {
+  it('refuses a kit-written sound with the id of one of the specs', async () => {
+    const def = getSynthDef('crema');
+    if (!def) throw new Error('no crema');
+    const { SOUNDS: specs } = await GENERATED.crema();
+    const [first] = writeSounds(def, specs);
+    expect(() => librarySounds(def, { SOUNDS: specs, PRESETS: [first] })).toThrow(
+      `crema: two sounds are ${first.id}`
+    );
+  });
+});
+
 describe('write.ts', () => {
   it('writes a library from its specs, keeping its synth and version, then formats it', async () => {
     const { main } = await import('@/scripts/app/sounds/write');
