@@ -27,7 +27,7 @@ const lp = (h: number, c: number): number => 1 / (1 + (h / c) ** 4);
 /** A gentle high-pass at harmonic `c`. */
 const hp = (h: number, c: number): number => 1 / (1 + (c / h) ** 4);
 /** A fixed pseudo-random level per harmonic and seed, 0..1. */
-const hash = (h: number, seed: number): number => {
+export const hash = (h: number, seed: number): number => {
   const v = Math.sin(h * 12.9898 + seed * 78.233) * 43758.5453;
   return v - Math.floor(v);
 };

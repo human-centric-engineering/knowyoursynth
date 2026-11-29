@@ -27,12 +27,14 @@
 //
 // One instance per oscillator; `step()` makes no allocations. The wavetables (about 4 MB, built by FFT) are built once
 // per audio thread, by the first `set()` that chooses `wavetable`: about 120 ms, measured on a laptop, so the first
-// wavetable patch loaded can drop a block of audio as it loads, and nothing after it does. WAVE and its modulation
-// never build anything while sound is being made.
+// wavetable patch loaded can drop a block of audio as it loads, and nothing after it does. A wave bank table is built
+// by the first `set()` that chooses it (`bank`, a few milliseconds each), so the first time a patch or panel change
+// picks a table can drop a block too, even mid-note; building all 67 up front would take about half a second and
+// 17 MB. WAVE, TIMBRE, SHAPE and their modulation never build anything while sound is being made.
 
 import type { MacroOscParams } from '@/lib/app/synths/contract';
-import { WAVEBANK } from '@/lib/app/synths/audio/wavebank';
-import type { Spectral, TableDef, Temporal } from '@/lib/app/synths/audio/wavebank';
+import { hash, WAVEBANK } from '@/lib/app/synths/audio/wavebank';
+import type { TableDef } from '@/lib/app/synths/audio/wavebank';
 
 const TWO_PI = Math.PI * 2;
 
@@ -66,14 +68,8 @@ const nyq = (f: number): number => clamp01((0.45 - f) / 0.1);
 const soft = (y: number): number => y / Math.sqrt(1 + y * y);
 /** Samples between coefficient updates of `harmo` and `modal` while their pitch or settings move. */
 const COEF_EVERY = 16;
-/** A fixed pseudo-random level per harmonic and seed, 0..1. */
-const hash = (h: number, seed: number): number => {
-  const v = Math.sin(h * 12.9898 + seed * 78.233) * 43758.5453;
-  return v - Math.floor(v);
-};
-
 /** The 16 tables, each sweeping one idea across its 32 frames (WAVE picks the table, TIMBRE the frame). */
-const TABLES: ({ s: Spectral } | { t: Temporal })[] = [
+const TABLES: TableDef[] = [
   // 0 saw → square: the even harmonics fade out
   { s: (h, x) => (h % 2 ? 1 : 1 - x) / h },
   // 1 pulse narrowing from square to a thin pulse
