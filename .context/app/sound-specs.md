@@ -1,0 +1,74 @@
+# Sound specs
+
+A synth's library sounds (`prisma/seeds/app-knowyoursynth/data/sounds/<id>.json`) are written from
+specs, not by hand: `scripts/app/sounds/<id>/sounds.ts` holds them, and
+`scripts/app/sounds/lesson-writer.ts` turns them into the lessons the app shows (`f-sound-specs`).
+The JSON is an output. Edit the specs and write it again; never edit it by hand.
+
+```bash
+npx tsx scripts/app/sounds/write.ts <id>      # write one library (or name none: every one)
+npm run check:synths -- <id> --compare        # then its audio check, as after any sound change
+```
+
+`tests/unit/scripts/app/sounds/generated.test.ts` fails when a library is not what its specs
+write: a hand edit, a spec edited without writing again, or a definition change that moves a
+readout (a renamed control, a new `fmt`). Writing again is the fix in all three.
+
+## Which synths are written from specs
+
+`scripts/app/sounds/generated.ts` lists them: the Crema (t-347). DFAM, EDGE, Subharmonicon and the
+Model D's lane, livelier and wheel sounds use the same writer through their own commands
+(`dfam/write.ts`, `subharmonicon/write.ts`, `model-d/write-*.ts`). They join the list in t-349. The
+rest are being converted, a family at a time, in `f-sound-specs`.
+
+## What a spec says, and what the writer adds
+
+A `SoundSpec` is a sound with its `phrase` as `bpm`, `riff` and `loop` (left out: it loops), and
+each step a `StepSpec`. The step says why and what to listen for. The writer adds every readout
+from the definition, at that step's panel, so the lesson and the panel cannot disagree:
+
+| Spec field  | In the step's text                                                       |
+| ----------- | ------------------------------------------------------------------------ |
+| `why`       | The first line, the intro. Left out when empty.                          |
+| `unplug`    | `- Unplug <jack> from <jack>`, by the jacks' names.                      |
+| `set`       | `- <name> <position> · <what fmt shows>`, one per control, in its order. |
+| `notes[id]` | After that control's readout: `- CUTOFF 3.5 · 224 Hz: dark at rest`.     |
+| `cables`    | `- Patch <jack> to <jack>`.                                              |
+| `listen`    | `- Listen for: …`, last. No line when left out.                          |
+
+Three rules of the readout:
+
+- A panel-mode control (`ui: true`, such as the Crema's envelope page) is set but printed with no
+  readout, as it changes what the panel shows, not the sound. A note for one is refused.
+- A readout whose `fmt` only repeats the position (`8.0`, `+5.0`) is printed once (`Volume 8`).
+- A note is for a control the step sets. One for any other control is refused.
+
+New sounds can be written straight into a synth's `sounds.ts`, or in a kit of helpers beside it, as
+DFAM's and Subharmonicon's are (`.context/app/sequencer-synths.md`).
+
+## Converting a library written as JSON
+
+Once per synth, when its sounds move to specs:
+
+```bash
+npx tsx scripts/app/sounds/convert-synth.ts <id> <task>   # writes scripts/app/sounds/<id>/sounds.ts
+```
+
+Then add the synth to `generated.ts`, write its library, and read the diff. The converter
+(`scripts/app/sounds/convert.ts`) splits each step's text into what the writer keeps and what it
+writes again:
+
+- The intro is the lines before the first `- ` line; the last line, if it is `- Listen for: …`,
+  is `listen`.
+- Each readout line's note is what follows its first `: ` that ends a word (`MIX I 50 : II 50: both`
+  splits after `II 50`). The line is pinned to a control in order: each control the step sets takes
+  the next line that names it (by its name, label or id, the longest first), or else the line the
+  control before it took. A line's note goes on the last control pinned to it.
+- Cable lines (`- Patch`, `- Unplug`, or a line naming both ends of one of the step's cables) are
+  written again. Their note is kept.
+
+Nothing written by hand is dropped. Text it cannot pin to a control (prose between readouts, a
+readout of a control the step does not set, a cable's note) goes into the intro, and the command
+prints each piece so the conversion can be read. The readouts that change are the lessons coming
+into line with their definitions; a PR that converts a library summarises them by kind. The
+converter refuses to overwrite a spec file: after conversion the specs are the source.
