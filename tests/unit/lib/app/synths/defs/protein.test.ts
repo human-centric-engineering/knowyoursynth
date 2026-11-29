@@ -362,7 +362,7 @@ describe('Protein panel', () => {
     expect(table?.kind).toBe('enum');
     if (table?.kind !== 'enum') return;
     expect(table.options).toHaveLength(64);
-    expect(table.fmt?.(59, protein.init)).toBe('59 ResoSweep');
+    expect(table.fmt?.(59)).toBe('59 ResoSweep');
   });
 
   it('declares the mod wheel and pitch wheel it hears over MIDI', () => {
