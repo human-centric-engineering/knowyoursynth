@@ -10,7 +10,8 @@
  */
 import type { SynthRouting } from '@/lib/app/synths/contract';
 
-// The key gate holds the envelope in every mode: in LFO mode the LFO retriggers it only while a key is held.
+// The key gate reaches the envelope in every mode: in LFO mode the LFO square gates it over and over (the manual's
+// "repeated gating of the Envelope"), but only while a key is held.
 const GATED = { id: 'env.mode', in: ['gate_trig', 'gate', 'lfo'] };
 
 export const routing: SynthRouting = {

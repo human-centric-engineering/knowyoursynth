@@ -47,7 +47,7 @@
       },
       {
         "title": "Where the app differs",
-        "text": "The bender lever is the app’s pitch wheel, scaled by the VCO and VCF sensitivity sliders. The sub-oscillator is a second oscillator locked to the VCO’s pitch rather than a divider. Random (S/H) is the LFO’s own random step on each cycle, which sounds as sampled noise does. The filter is the app’s 24 dB ladder."
+        "text": "The bender lever is the app’s pitch wheel, scaled by the VCO and VCF sensitivity sliders. The sub-oscillator is a second oscillator locked to the VCO’s pitch rather than a divider. Random (S/H) is the LFO’s own random step on each cycle, which sounds as sampled noise does. The filter is the app’s 24 dB ladder. The wheel’s readout gives the most it can reach, an octave; the bender’s VCO slider sets how much of that is heard, so with it at 0 the wheel moves only the cutoff, by the VCF slider."
       },
       {
         "title": "Ranges that are the app’s own",
