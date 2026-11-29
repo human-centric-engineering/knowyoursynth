@@ -1,0 +1,140 @@
+/**
+ * The lesson writer (`f-own-sequencer` t-289, `f-sound-specs` t-347): each step's text is its intro, a readout per
+ * control it sets (with that control's note), a line per cable, then what to listen for. Run against real
+ * definitions, the Crema's (a panel-mode control, readouts that only repeat the number) and the 0-COAST's (cables).
+ *
+ * @see scripts/app/sounds/lesson-writer.ts
+ */
+import { describe, expect, it } from 'vitest';
+import { getSynthDef } from '@/lib/app/synths/defs';
+import type { SynthDef } from '@/lib/app/synths/contract';
+import {
+  held,
+  readout,
+  writeSounds,
+  type SoundSpec,
+  type StepSpec,
+} from '@/scripts/app/sounds/lesson-writer';
+
+const defOf = (id: string): SynthDef => {
+  const d = getSynthDef(id);
+  if (!d) throw new Error(`no ${id}`);
+  return d;
+};
+const crema = defOf('crema');
+const coast = defOf('0-coast');
+
+const sound = (steps: StepSpec[], extra: Partial<SoundSpec> = {}): SoundSpec => ({
+  id: 'x-test',
+  name: 'Test',
+  ref: 'A test sound',
+  artist: 'Test',
+  tags: ['pad'],
+  level: 1,
+  blurb: 'A test.',
+  how: 'A test.',
+  bpm: 90,
+  steps,
+  context: {},
+  tweaks: [],
+  ...extra,
+});
+const whyOf = (def: SynthDef, st: StepSpec, extra?: Partial<SoundSpec>): string[] =>
+  writeSounds(def, [sound([st], extra)])[0].steps[0].why.split('\n');
+
+describe('readout', () => {
+  it('prints a readout that only repeats the position once', () => {
+    expect(readout(crema, 'tex_mix.volume', 8, {})).toBe('Texture Volume 8');
+  });
+  it('prints the position and what it does', () => {
+    expect(readout(crema, 'tenv.amp.attack', 6, { 'tenv.sel': 'amp' })).toBe(
+      'Texture Amp Env Attack 6 · 250 ms'
+    );
+  });
+  it('refuses a control the synth does not have', () => {
+    expect(() => readout(crema, 'nope', 1, {})).toThrow('crema: no control nope');
+  });
+});
+
+describe('writeSounds', () => {
+  it('writes the intro, each readout with its note, and the Listen line', () => {
+    expect(
+      whyOf(crema, {
+        title: 'Up',
+        module: 'mixer',
+        why: 'Texture up.',
+        set: { 'tex_mix.volume': 8, 'tenv.sel': 'amp', 'tenv.amp.attack': 6 },
+        notes: { 'tex_mix.volume': 'the strings in' },
+        listen: 'strings.',
+      })
+    ).toEqual([
+      'Texture up.',
+      '- Texture Volume 8: the strings in',
+      '- Texture Amp Env Attack 6 · 250 ms',
+      '- Listen for: strings.',
+    ]);
+  });
+
+  it('prints no readout for a panel-mode control, and leaves out an empty intro and a missing Listen line', () => {
+    expect(
+      whyOf(crema, { title: 'Up', module: 'mixer', why: '', set: { 'tenv.sel': 'amp' } })
+    ).toEqual(['']);
+    expect(
+      whyOf(crema, { title: 'Up', module: 'mixer', why: '', set: { 'tex_mix.volume': 8 } })
+    ).toEqual(['- Texture Volume 8']);
+  });
+
+  it('refuses a note for a control the step prints no readout for', () => {
+    const st = (notes: Record<string, string>): StepSpec => ({
+      title: 'Up',
+      module: 'mixer',
+      why: 'Up.',
+      set: { 'tex_mix.volume': 8, 'tenv.sel': 'amp' },
+      notes,
+    });
+    expect(() => whyOf(crema, st({ 'ens.amount': 'x' }))).toThrow(
+      'crema: x-test has a note for ens.amount'
+    );
+    expect(() => whyOf(crema, st({ 'tenv.sel': 'x' }))).toThrow(
+      'crema: x-test has a note for tenv.sel'
+    );
+  });
+
+  it('writes cable lines by the jacks’ names, unplugged before set and patched after', () => {
+    expect(
+      whyOf(coast, {
+        title: 'Patch',
+        module: 'patch',
+        why: 'Swap.',
+        unplug: [['j.vmath_out1', 'j.dynamics_cv']],
+        set: { 'balance.amount': 0 },
+        cables: [['j.square', 'j.balance_in']],
+        listen: 'a square.',
+      })
+    ).toEqual([
+      'Swap.',
+      '- Unplug Voltage MATH OUT 1 from DYNAMICS CV',
+      `- ${readout(coast, 'balance.amount', 0, {})}`,
+      '- Patch Oscillator SQUARE to BALANCE IN input',
+      '- Listen for: a square.',
+    ]);
+  });
+
+  it('loops a held C4 unless the sound says otherwise', () => {
+    const st: StepSpec = { title: 'Up', module: 'mixer', why: 'Up.', set: { 'tex_mix.volume': 8 } };
+    expect(writeSounds(crema, [sound([st])])[0].phrase).toEqual({
+      bpm: 90,
+      loop: true,
+      steps: held(),
+    });
+    const once = writeSounds(crema, [sound([st], { loop: false, riff: [[0, 48, 2]] })])[0];
+    expect(once.phrase).toEqual({ bpm: 90, loop: false, steps: [[0, 48, 2]] });
+  });
+
+  it('refuses two sounds with one id', () => {
+    const st: StepSpec = { title: 'Up', module: 'mixer', why: 'Up.' };
+    expect(() => writeSounds(crema, [sound([st]), sound([st])])).toThrow(
+      'crema: two sounds are x-test'
+    );
+  });
+});

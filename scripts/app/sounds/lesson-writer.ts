@@ -4,8 +4,8 @@
  * that step's panel, so the lesson and the panel always agree. A spec says why and what to listen for; the writer
  * adds the readouts between them.
  *
- * Synth-agnostic: a synth's sounds live in their own file beside this one (`subharmonicon.ts`), which hands its specs
- * to `writeSounds`. See `.context/app/sequencer-synths.md`.
+ * Synth-agnostic: a synth's sounds live in their own folder beside this one (`subharmonicon/`, `crema/sounds.ts`),
+ * which hands its specs to `writeSounds`. See `.context/app/sound-specs.md` and `.context/app/sequencer-synths.md`.
  */
 import type {
   CablePair,
@@ -25,13 +25,15 @@ import { presetState } from '@/lib/app/synths/lib/patch';
 export interface StepSpec {
   title: string;
   module: SynthModule;
-  /** What the step does and why, one or two sentences. */
+  /** What the step does and why, one or two sentences; left out of the text when empty. */
   why: string;
   set?: ControlValues;
+  /** Control id → what this setting does in this sound, printed after the control's readout. */
+  notes?: Record<string, string>;
   cables?: CablePair[];
   unplug?: CablePair[];
-  /** What to listen for once the step is made. */
-  listen: string;
+  /** What to listen for once the step is made; no Listen line when left out. */
+  listen?: string;
 }
 
 /** One sound, before its readouts are written. */
@@ -46,6 +48,8 @@ export interface SoundSpec {
   how: string;
   /** The riff's tempo. */
   bpm: number;
+  /** `false` plays the riff once; it loops when left out. */
+  loop?: false;
   /** The riff: a held C4 the length of a bar when left out (the synth plays itself). */
   riff?: PhraseNote[];
   steps: StepSpec[];
@@ -57,6 +61,17 @@ export interface SoundSpec {
 export const held = (beats = 4): PhraseNote[] => [[0, 60, beats]];
 
 const round = (v: number): string => String(Math.round(v * 100) / 100);
+
+/** Whether a readout only repeats the position (`8.0`, `+5.0`), which the line already prints. */
+const repeats = (shown: string, v: number): boolean => {
+  const n = Number(shown.replace('\u2212', '-'));
+  return Number.isFinite(n) && Math.abs(n - v) < 1e-9;
+};
+
+/** A panel-mode control (`ui`): it changes what the panel shows, never the sound, so a lesson prints no readout for it. */
+function isUi(def: SynthDef, id: string): boolean {
+  return def.controls.find((x) => x.id === id)?.ui === true;
+}
 
 /** A control's readout at `values`: its name, its position and what that position does. */
 export function readout(def: SynthDef, id: string, v: ControlValue, values: ControlValues): string {
@@ -71,7 +86,9 @@ export function readout(def: SynthDef, id: string, v: ControlValue, values: Cont
   }
   if (typeof v !== 'number') throw new Error(`${def.id}: ${id} takes a number`);
   const shown = 'fmt' in c && c.fmt ? c.fmt(v, values) : '';
-  return shown && shown !== round(v) ? `${name} ${round(v)} · ${shown}` : `${name} ${round(v)}`;
+  return shown && shown !== round(v) && !repeats(shown, v)
+    ? `${name} ${round(v)} · ${shown}`
+    : `${name} ${round(v)}`;
 }
 
 /** A jack's name, as the lesson prints it. */
@@ -87,7 +104,7 @@ export function writeSounds(def: SynthDef, specs: SoundSpec[]): Preset[] {
   return specs.map((s) => {
     if (ids.has(s.id)) throw new Error(`${def.id}: two sounds are ${s.id}`);
     ids.add(s.id);
-    const phrase: Phrase = { bpm: s.bpm, loop: true, steps: s.riff ?? held() };
+    const phrase: Phrase = { bpm: s.bpm, loop: s.loop ?? true, steps: s.riff ?? held() };
     const draft: Pick<Preset, 'steps' | 'phrase'> = {
       phrase,
       steps: s.steps.map((st) => ({
@@ -101,14 +118,24 @@ export function writeSounds(def: SynthDef, specs: SoundSpec[]): Preset[] {
     };
     const steps: PresetStep[] = s.steps.map((st, k) => {
       const at = presetState(def, draft, k).values;
+      for (const id of Object.keys(st.notes ?? {}))
+        if (!st.set || !(id in st.set) || isUi(def, id))
+          throw new Error(
+            `${def.id}: ${s.id} has a note for ${id}, which its step prints no readout for`
+          );
       const lines = [
-        st.why,
+        ...(st.why ? [st.why] : []),
         ...(st.unplug ?? []).map(
           ([a, b]) => `- Unplug ${jackName(def, a)} from ${jackName(def, b)}`
         ),
-        ...Object.entries(st.set ?? {}).map(([id, v]) => `- ${readout(def, id, v, at)}`),
+        ...Object.entries(st.set ?? {})
+          .filter(([id]) => !isUi(def, id))
+          .map(([id, v]) => {
+            const note = st.notes?.[id];
+            return `- ${readout(def, id, v, at)}${note ? `: ${note}` : ''}`;
+          }),
         ...(st.cables ?? []).map(([a, b]) => `- Patch ${jackName(def, a)} to ${jackName(def, b)}`),
-        `- Listen for: ${st.listen}`,
+        ...(st.listen ? [`- Listen for: ${st.listen}`] : []),
       ];
       return { ...draft.steps[k], why: lines.join('\n') };
     });
