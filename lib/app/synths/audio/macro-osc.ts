@@ -25,7 +25,7 @@
 //   bright; SHAPE brings in the octave above (the Crema's Pitch "Both").
 // - `fm`: four sine operators in one of six types (`algo`: bells, keys, brass, bass, woodwind, organ), each its own
 //   algorithm, ratios and levels. TIMBRE is the FM amount (0 leaves the carriers as pure sines), SHAPE one operator's
-//   feedback; WAVE does nothing.
+//   feedback; WAVE does nothing. The operators keep their own phases, so hard sync does not reach them.
 //
 // The MicroFreak manual says what each setting does in a line and gives no tables, curves or ranges, and its tables
 // are not published, so everything here is reasoned rather than measured: the tables, the eight partial sets, the
@@ -968,12 +968,14 @@ export function createMacroOsc(sr: number): MacroOsc {
       sp2 -= Math.floor(sp2);
       src += ((sp < 0.5 ? 1 : -1) + blep(sp, dt / 2) - blep(sp2, dt / 2)) * stSub;
     }
-    if (s > 0 && inc < 0.25) {
+    // the octave fades out as its fundamental nears Nyquist, and the sum is held by what is actually playing
+    const oct = s * nyq(2 * inc);
+    if (oct > 0) {
       let op = phase * 2;
       op -= Math.floor(op);
-      src += (2 * op - 1 - blep(op, dt * 2)) * s;
+      src += (2 * op - 1 - blep(op, dt * 2)) * oct;
     }
-    src /= Math.max(1, stSaw + stSq + stSub + s);
+    src /= Math.max(1, stSaw + stSq + stSub + oct);
     let y = src * stDry;
     for (let k = 0; k < 3; k++) {
       const v3 = src - stIc2[k];
@@ -994,7 +996,8 @@ export function createMacroOsc(sr: number): MacroOsc {
 
   // fm: each operator's phase, its last output, and the feedback operator's two last outputs
   const fmPh = new Float64Array(4),
-    fmY = new Float64Array(4);
+    fmY = new Float64Array(4),
+    fmTop = new Float64Array(4);
   let fmType: FmType = FM_TYPES[0],
     fmFb1 = 0,
     fmFb2 = 0;
@@ -1006,15 +1009,24 @@ export function createMacroOsc(sr: number): MacroOsc {
     for (let k = 3; k >= 0; k--) {
       const fk = inc * ty.ratio[k];
       let pm = 0;
+      // the highest frequency this operator's output reaches, so an index is held where its sidebands would pass
+      // Nyquist (Carson's rule: about index + 1 times the modulator's own highest frequency either side)
+      let top = fk;
+      if (k === ty.fb[0] && s > 0) {
+        // feedback makes a saw-like spectrum of about index + 1 harmonics
+        const b = Math.min(ty.fb[1] * s * Math.PI, fk > 0 ? Math.max(0, 0.45 / fk - 1) : 0);
+        pm += ((fmFb1 + fmFb2) / 2) * b;
+        top = fk * (1 + b);
+      }
       for (let j = 0; t > 0 && j < ty.mods.length; j++) {
         const m = ty.mods[j];
         if (m[1] !== k) continue;
-        // an index held where the sidebands (about index + 1 of them) would pass Nyquist
-        const fmod = inc * ty.ratio[m[0]];
-        const lim = fmod > 0 ? Math.max(0, (0.45 - fk) / fmod - 1) : 0;
-        pm += fmY[m[0]] * Math.min(m[2] * t, lim);
+        const fmod = fmTop[m[0]];
+        const idx = Math.min(m[2] * t, fmod > 0 ? Math.max(0, (0.45 - top) / fmod - 1) : 0);
+        pm += fmY[m[0]] * idx;
+        if (idx > 0) top += (idx + 1) * fmod;
       }
-      if (k === ty.fb[0] && s > 0) pm += ((fmFb1 + fmFb2) / 2) * ty.fb[1] * s * Math.PI;
+      fmTop[k] = top;
       fmPh[k] += fk;
       fmPh[k] -= Math.floor(fmPh[k]);
       const y = sinT(fmPh[k] + pm / TWO_PI);

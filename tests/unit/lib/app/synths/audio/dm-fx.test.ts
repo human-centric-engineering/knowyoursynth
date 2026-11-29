@@ -686,19 +686,22 @@ describe('the Crema’s ensemble and shimmer', () => {
     // an octave up (+12) climbs round the loop: 880 Hz grows against 440 Hz
     const ratio = (o: { l: Float32Array }) => power(o.l, 880, from, to) / power(o.l, 440, from, to);
     expect(ratio(up)).toBeGreaterThan(ratio(plain) * 10);
-    // a fifth down in Mirror also shows below the note
+    // Mirror's octave down also shows below the note
     const mirror = long('shimmer', { ...SHIM, P1: 12, SHM: 100, MODE: 'Mirror' }, burst());
-    expect(power(mirror.l, 220, from, to)).toBeGreaterThan(power(up.l, 220, from, to) * 4);
+    expect(power(mirror.l, 220, from, to)).toBeGreaterThan(power(up.l, 220, from, to) * 2);
   });
 
-  it('the shimmer’s tail still dies away at full shimmer and the longest decay', () => {
-    const o = long(
-      'shimmer',
-      { ...SHIM, DCY: 20, SHM: 100, MODE: 'Double' },
-      tone(440, 6 * SR, SR / 4)
-    );
+  it.each([
+    { MODE: 'Double', P1: 12, P2: 7, COL: 0 },
+    // unshifted and bright: in-band energy straight back round the loop, the case that ran away before (t-341 review)
+    { MODE: 'Single', P1: 0, COL: 5 },
+    { MODE: 'Mirror', P1: 0, COL: 0 },
+    { MODE: 'Double', P1: 12, P2: 0, COL: 5 },
+  ])('the shimmer’s tail still dies away at full shimmer and the longest decay: %o', (q) => {
+    const o = long('shimmer', { ...SHIM, ...q, DCY: 20, SHM: 100 }, tone(440, 8 * SR, SR / 4));
     expect(finite(o.l) && finite(o.r)).toBe(true);
-    expect(rmsOf(o.l, 5 * SR, 6 * SR)).toBeLessThan(rmsOf(o.l, SR / 4, SR));
+    expect(rmsOf(o.l, 4 * SR, 5 * SR)).toBeLessThan(rmsOf(o.l, SR / 4, SR));
+    expect(rmsOf(o.l, 7 * SR, 8 * SR)).toBeLessThan(rmsOf(o.l, 4 * SR, 5 * SR));
   });
 
   it('nothing of the shimmer is heard with the reverb at 0', () => {

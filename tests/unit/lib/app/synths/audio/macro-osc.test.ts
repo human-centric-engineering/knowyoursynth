@@ -545,6 +545,29 @@ describe('strings', () => {
     expect(power(both, 2 * F0)).toBeGreaterThan(power(base, 2 * F0) * 20);
   });
 
+  it('fades the octave above out near Nyquist, with no step in level on the way up', () => {
+    // straight through the oscillator, its pitch swept up across the octave's fade; no window's level jumps from the last
+    const o = createMacroOsc(SR);
+    const q = at('strings', 0.8, 1, 1);
+    o.set(q);
+    const levels: number[] = [];
+    let ph = 0;
+    for (let inc = 0.12; inc < 0.3; inc += 0.01) {
+      let sum = 0;
+      for (let i = 0; i < 2000; i++) {
+        const y = o.step(inc, ph, q.wave, q.timbre, q.shape, false);
+        sum += y * y;
+        ph += inc;
+        ph -= Math.floor(ph);
+      }
+      levels.push(Math.sqrt(sum / 2000));
+    }
+    for (let i = 1; i < levels.length; i++) {
+      expect(levels[i] / levels[i - 1]).toBeGreaterThan(0.7);
+      expect(levels[i] / levels[i - 1]).toBeLessThan(1.4);
+    }
+  });
+
   it('stays band-limited high up the keyboard', () => {
     const b = play(at('strings', 0, 1, 1), [], 108);
     expect(allFinite(b)).toBe(true);
@@ -604,9 +627,12 @@ describe('fm', () => {
     expect(maxDiff(play(fmAt(-3, 0.5)), play(fmAt(0, 0.5)))).toBeLessThan(1e-9);
   });
 
-  it('holds its index down high up the keyboard, so nothing folds back below the note', () => {
-    const b = play(fmAt(0, 1, 1), [], 108);
-    expect(allFinite(b)).toBe(true);
-    expect(band(b, 200, 3000)).toBeLessThan(power(b, 4186.01) * 1e-2);
-  });
+  it.each([0, 2, 3])(
+    'type %i holds its indices down high up the keyboard, stacks and feedback too, so nothing folds back below the note',
+    (algo) => {
+      const b = play(fmAt(algo, 1, 1), [], 108);
+      expect(allFinite(b)).toBe(true);
+      expect(band(b, 200, 3000)).toBeLessThan(power(b, 4186.01) * 1e-2);
+    }
+  );
 });

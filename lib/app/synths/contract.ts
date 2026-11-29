@@ -1701,7 +1701,8 @@ export interface OscParams {
  *   "Both"). The formants are fixed, as a string machine's body is, so they do not follow the key.
  * - `fm`: four sine operators in type `algo` (0 bells, 1 keys, 2 brass, 3 bass, 4 woodwind, 5 organ; the Crema's
  *   six), each its own algorithm, ratios and levels; `timbre` the FM amount (at 0 the carriers are pure sines), `shape`
- *   one operator's feedback, `wave` unused. An index is held down where its sidebands would pass Nyquist.
+ *   one operator's feedback, `wave` unused. An index is held down where its sidebands would pass Nyquist. The
+ *   operators keep their own phases, so `syncTo` does not reach them.
  *
  * Oscillators 1 and 2, in any model, also take dests `wave1` / `wave2` on their `timbre`, so each can be swept on its
  * own while `mTimbre` sweeps every macro oscillator (the Protein's Wave 1 and Wave 2 matrix targets). On an oscillator

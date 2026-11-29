@@ -2200,8 +2200,10 @@ const ENS_CHORUS = [0.0028, 0.37] as const;
 
 /**
  * The Streichfett ensemble: three taps on one delay line, each swept by the type's LFOs a third of a cycle apart, and
- * spread left, centre and right. AMT (0..100) blends it in, all ensemble at 100 as a string machine's output is; TYP
- * `Strings`, `Str+Ch` or `Chorus`. A change of type glides into the new sweep rather than jumping.
+ * spread left, centre and right. It takes the mono sum in, as a string machine's ensemble does, so its own spread is
+ * the only stereo in what it adds. AMT (0..100) blends it in on an insert, all ensemble at 100 as a string machine's
+ * output is (on a send, as every algorithm here, it returns the effect alone); TYP `Strings`, `Str+Ch` or `Chorus`. A
+ * change of type glides into the new sweep rather than jumping.
  */
 function ensembleAlgo(sr: number): FxAlgo {
   const line = new Line(
@@ -2247,14 +2249,21 @@ function ensembleAlgo(sr: number): FxAlgo {
   return w;
 }
 
-/** How much of the shifted tail goes back into the reverb at shimmer 100. */
+/**
+ * How much of the shifted tail goes back into the reverb at shimmer 100, at decays up to SHIM_RT seconds; longer, it
+ * falls as SHIM_RT / decay. A longer tail carries more of what is fed back, so a fixed amount runs away: measured with
+ * the shifter at 0 (unshifted, the worst case) and COL +5, the loop grows past about 0.44 at 3 s, 0.22 at 8 s and 0.12
+ * at 20 s. This keeps it about half that at every decay.
+ */
 const SHIM_FB = 0.55;
+const SHIM_RT = 1.6;
 
 /**
  * The Crema's shimmer and reverb: the FDN reverb with pitch shifters in its feedback loop, so each trip round the
  * tail climbs (or falls) by the interval. MIX (0..100) is the reverb's level, DCY its decay (s), COL its colour
  * (−5 darker … +5 thinner) and MOD its pitch modulation (0..100). SHM (0..100) is how much of the shifted tail goes
- * back in: at 0 it is the plain reverb, and with MIX at 0 nothing is heard of either. P1 and P2 are the shifters'
+ * back in: at 0 it is the plain reverb, and with MIX at 0 on an insert nothing is heard of either (on a send, as every
+ * algorithm here, it returns the effect alone). P1 and P2 are the shifters'
  * intervals (−12..+12 semitones; stepping them is the definition's); MODE `Single` uses P1 alone, `Mirror` P1 and the
  * same interval the other way, `Double` P1 and P2.
  */
@@ -2268,6 +2277,7 @@ function shimmerAlgo(sr: number): FxAlgo {
   hc.set('lp', 9000, 0.707, 0, sr);
   let amt = 0,
     amtT = 0,
+    fbK = SHIM_FB,
     two = false;
   const w = withMix(v);
   w.set = (p: Prm<'MIX' | 'DCY' | 'COL' | 'MOD' | 'SHM' | 'P1' | 'P2', 'MODE'>, send: boolean) => {
@@ -2287,6 +2297,7 @@ function shimmerAlgo(sr: number): FxAlgo {
       early: 0.1,
       tone: clamp(p.COL / 5, -1, 1),
     });
+    fbK = SHIM_FB * Math.min(1, SHIM_RT / clamp(p.DCY, 0.2, 20));
     const p1 = clamp(p.P1, -12, 12),
       p2 = clamp(p.P2, -12, 12);
     sh[0].ratio = Math.pow(2, p1 / 12);
@@ -2297,11 +2308,12 @@ function shimmerAlgo(sr: number): FxAlgo {
   };
   w.tick = (l, r) => {
     amt += (amtT - amt) * MIXC;
-    // the tail's last sample, shifted: both shifters run all the time, so turning shimmer up starts from a full line
+    // the tail's last sample, shifted: both shifters run all the time, so turning shimmer up starts from a full line;
+    // two are summed at equal power, so each interval is as strong as the other and neither is a quarter of one alone
     const m = (v.l + v.r) * 0.5;
     const a = sh[0].run(m),
       b = sh[1].run(m);
-    const back = softClip(hc.run(lc.run(two ? (a + b) * 0.5 : a)) * amt * SHIM_FB);
+    const back = softClip(hc.run(lc.run(two ? (a + b) * Math.SQRT1_2 : a)) * amt * fbK);
     v.tick(l + back, r + back);
     w.out(l, r, v.l, v.r);
   };
