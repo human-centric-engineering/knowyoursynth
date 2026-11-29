@@ -10,3 +10,6 @@ import type { SoundSpec } from '@/scripts/app/sounds/lesson-writer';
 export const GENERATED: Record<string, () => Promise<{ SOUNDS: SoundSpec[] }>> = {
   crema: () => import('@/scripts/app/sounds/crema/sounds'),
 };
+
+/** Synths whose specs are in writers of their own (t-349 brings them into {@link GENERATED}): never converted again. */
+export const OWN_WRITERS: readonly string[] = ['dfam', 'edge', 'subharmonicon', 'model-d'];

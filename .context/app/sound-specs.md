@@ -64,8 +64,9 @@ writes again:
   is `listen`.
 - Each readout line's note is what follows its first `: ` that ends a word (`MIX I 50 : II 50: both`
   splits after `II 50`). The line is pinned to a control in order: each control the step sets takes
-  the next line that names it (by its name, label or id as whole words, the longest first), or else the line the
-  control before it took. A line's note goes on the last control the line names, never on one
+  the next line that names it (by its name, label or id as whole words, the longest first), else an earlier line
+  that does (the hand text's order is not always the step's), or else the line the control before
+  it took. A line's note goes on the last control the line names, never on one
   only carried onto it. A `: ` followed by a number is a readout's own (`Ratio: 3/2`), not a note.
 - Cable lines (`- Patch`, `- Unplug`, or a line naming both ends of one of the step's cables) are
   written again. Their note is kept, except the cable list after `- Unplug (Default patch):`,

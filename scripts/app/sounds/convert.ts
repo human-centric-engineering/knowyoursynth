@@ -120,7 +120,7 @@ const join = (parts: string[]): string =>
   parts
     .map((p) => p.trim())
     .filter(Boolean)
-    .map((p) => (/[.!?:’”)]$/.test(p) ? p : `${p}.`))
+    .map((p) => (/[.!?:’”)"\]]$/.test(p) ? p : `${p}.`))
     .join(' ');
 
 /** One step back to its spec, and the text it had to move into the intro. */
@@ -137,8 +137,10 @@ export function toStepSpec(
   const firstDash = body.findIndex((l) => l.startsWith('- '));
   const lead = firstDash < 0 ? body : body.slice(0, firstDash);
   const rest = firstDash < 0 ? [] : body.slice(firstDash);
-  const moved: string[] = [];
+  // each piece moved with the line it came from, so the intro keeps the hand text's order
+  const movedAt: [number, string][] = [];
   const readouts: string[] = [];
+  const readAt: number[] = [];
   const pairs = [...(st.cables ?? []), ...(st.unplug ?? [])];
   const ids = Object.keys(st.set ?? {}).filter((id) => !isUi(def, id));
   // a line that is exactly a control's readout is that readout, even when it names a cable's ends too
@@ -153,8 +155,9 @@ export function toStepSpec(
       );
     });
   const cableWords = pairs.flat().flatMap((id) => jackNames(def, id));
-  for (const l of rest) {
-    if (!l.startsWith('- ')) moved.push(l);
+  rest.forEach((l, i) => {
+    const move = (text: string) => movedAt.push([i, text]);
+    if (!l.startsWith('- ')) move(l);
     else if (
       l.startsWith('- Patch ') ||
       l.startsWith('- Unplug ') ||
@@ -162,14 +165,18 @@ export function toStepSpec(
     ) {
       const { head, note } = splitNote(l);
       // the writer prints the cable again; what else the line says is kept
-      if (leftover(head, cableWords).length) moved.push(head.slice(2));
+      if (leftover(head, cableWords).length) move(head.slice(2));
       // `- Unplug (Default patch): A from B; C from D.` lists the cables, a note only for what is not a jack's name
       if (note && (!l.startsWith('- Unplug (Default patch)') || leftover(note, cableWords).length))
-        moved.push(note);
-    } else readouts.push(l.slice(2));
-  }
+        move(note);
+    } else {
+      readouts.push(l.slice(2));
+      readAt.push(i);
+    }
+  });
   // Pin each readout control to a line: the lines and the controls go in the same order, so each control takes the
-  // next line that names it, or else stays on the line the control before it took. A line's note goes on a control
+  // next line that names it, else an earlier line that does, or else stays on the line the control before it took.
+  // A line's note goes on a control
   // the line names, never on one only carried onto it, which may not be in its text at all.
   const lineOf: Record<string, number> = {};
   const named = new Set<string>();
@@ -192,17 +199,19 @@ export function toStepSpec(
   const notes: Record<string, string> = {};
   readouts.forEach((l, k) => {
     const { head, note } = splitNote(l);
+    const move = (text: string) => movedAt.push([readAt[k], text]);
     const mine = ids.filter((id) => lineOf[id] === k && named.has(id));
     if (!mine.length) {
-      moved.push(l);
+      move(l);
       return;
     }
     const known = ids
       .filter((id) => lineOf[id] === k)
       .flatMap((id) => knownOf(def, id, st.set?.[id], values));
-    if (leftover(head, known).length) moved.push(head);
+    if (leftover(head, known).length) move(head);
     if (note) notes[mine[mine.length - 1]] = note;
   });
+  const moved = movedAt.sort((a, b) => a[0] - b[0]).map(([, text]) => text);
   const spec: StepSpec = {
     title: st.title,
     module: st.module,
@@ -233,10 +242,11 @@ export function toSoundSpec(def: SynthDef, s: Preset): { spec: SoundSpec; moved:
     level: s.level,
     blurb: s.blurb,
     how: s.how,
-    ...(s.ai && { ai: true }),
+    ...(s.ai !== undefined && { ai: s.ai }),
     bpm: s.phrase.bpm,
     ...(s.phrase.loop === false && { loop: false as const }),
     riff: s.phrase.steps,
+    ...(s.phrase.transpose !== undefined && { transpose: s.phrase.transpose }),
     steps,
     context: s.context,
     tweaks: s.tweaks,

@@ -14,6 +14,7 @@ import { z } from 'zod';
 import { getSynthDef } from '@/lib/app/synths/defs';
 import { PresetSchema } from '@/lib/app/synths/validate';
 import { specSource, toSoundSpec } from '@/scripts/app/sounds/convert';
+import { GENERATED, OWN_WRITERS } from '@/scripts/app/sounds/generated';
 
 const Library = z.object({ sounds: z.array(PresetSchema) });
 
@@ -24,7 +25,8 @@ export function convertSynth(id: string, task: string): { file: string; moved: s
   if (!def) throw new Error(`no synth ${id}`);
   const dir = join(ROOT, 'scripts', 'app', 'sounds', id);
   const file = join(dir, 'sounds.ts');
-  if (existsSync(file)) throw new Error(`${file} exists: its specs are the source now`);
+  if (existsSync(file) || id in GENERATED || OWN_WRITERS.includes(id))
+    throw new Error(`${id}'s sounds are written from specs already: its specs are the source now`);
   const lib = join(ROOT, 'prisma', 'seeds', 'app-knowyoursynth', 'data', 'sounds', `${id}.json`);
   const data = Library.parse(JSON.parse(readFileSync(lib, 'utf8')));
   const converted = data.sounds.map((s) => toSoundSpec(def, s));

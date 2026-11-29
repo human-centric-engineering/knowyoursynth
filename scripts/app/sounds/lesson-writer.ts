@@ -47,11 +47,13 @@ export interface SoundSpec {
   blurb: string;
   how: string;
   /** Designed by the tutor (`Preset.ai`). */
-  ai?: true;
+  ai?: boolean;
   /** The riff's tempo. */
   bpm: number;
   /** `false` plays the riff once; it loops when left out. */
   loop?: false;
+  /** Semitones the riff is played shifted by (`Phrase.transpose`). */
+  transpose?: number;
   /** The riff: a held C4 the length of a bar when left out (the synth plays itself). */
   riff?: PhraseNote[];
   steps: StepSpec[];
@@ -71,19 +73,26 @@ const repeats = (shown: string, v: number): boolean => {
 };
 
 /**
- * Whether a knob's `fmt` only ever repeats its position, across its whole range: then its readout is printed once.
- * Judged over the range, not at one value, so a knob whose `fmt` shows another unit that happens to match the
- * position somewhere (semitones on a 0–10 knob) prints that unit every time.
+ * Whether a knob's `fmt` only ever repeats its position, at every position the knob can take (its `step` grid, else
+ * tenths): then its readout is printed once. Judged over the range, not at one value, so a knob whose `fmt` shows
+ * another unit that matches the position somewhere (semitones on a 0–10 knob), or rounds it (whole semitones at 3.5),
+ * prints it every time.
  */
 const onlyRepeats = (
-  min: number,
-  max: number,
+  c: { min: number; max: number; step?: number },
   fmt: (v: number, values?: ControlValues) => string,
   values: ControlValues
-): boolean =>
-  Array.from({ length: 11 }, (_, k) => min + ((max - min) * k) / 10).every((x) =>
-    repeats(fmt(x, values), x)
-  );
+): boolean => {
+  const step = c.step && c.step > 0 ? c.step : 0.1;
+  const n = Math.floor((c.max - c.min) / step + 1e-9);
+  // at most about 400 positions, evenly spaced over the grid
+  const stride = Math.max(1, Math.ceil(n / 400));
+  for (let k = 0; k <= n; k += stride) {
+    const x = Math.round((c.min + k * step) * 1e6) / 1e6;
+    if (!repeats(fmt(x, values), x)) return false;
+  }
+  return true;
+};
 
 /** A panel-mode control (`ui`): it changes what the panel shows, never the sound, so a lesson prints no readout for it. */
 function isUi(def: SynthDef, id: string): boolean {
@@ -103,7 +112,7 @@ export function readout(def: SynthDef, id: string, v: ControlValue, values: Cont
   }
   if (typeof v !== 'number') throw new Error(`${def.id}: ${id} takes a number`);
   const shown = 'fmt' in c && c.fmt ? c.fmt(v, values) : '';
-  return shown && shown !== round(v) && !(c.fmt && onlyRepeats(c.min, c.max, c.fmt, values))
+  return shown && shown !== round(v) && !(c.fmt && onlyRepeats(c, c.fmt, values))
     ? `${name} ${round(v)} · ${shown}`
     : `${name} ${round(v)}`;
 }
@@ -121,7 +130,12 @@ export function writeSounds(def: SynthDef, specs: SoundSpec[]): Preset[] {
   return specs.map((s) => {
     if (ids.has(s.id)) throw new Error(`${def.id}: two sounds are ${s.id}`);
     ids.add(s.id);
-    const phrase: Phrase = { bpm: s.bpm, loop: s.loop ?? true, steps: s.riff ?? held() };
+    const phrase: Phrase = {
+      bpm: s.bpm,
+      loop: s.loop ?? true,
+      steps: s.riff ?? held(),
+      ...(s.transpose !== undefined && { transpose: s.transpose }),
+    };
     const draft: Pick<Preset, 'steps' | 'phrase'> = {
       phrase,
       steps: s.steps.map((st) => ({
@@ -169,7 +183,7 @@ export function writeSounds(def: SynthDef, specs: SoundSpec[]): Preset[] {
       steps,
       context: s.context,
       tweaks: s.tweaks,
-      ...(s.ai && { ai: true }),
+      ...(s.ai !== undefined && { ai: s.ai }),
     };
   });
 }

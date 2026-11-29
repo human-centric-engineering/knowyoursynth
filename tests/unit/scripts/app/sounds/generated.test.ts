@@ -214,6 +214,14 @@ describe('convert-synth.ts', () => {
     expect(() => convertSynth('crema', 't-0')).toThrow('its specs are the source now');
   });
 
+  it('refuses a synth whose specs are in a writer of its own', async () => {
+    const { convertSynth } = await import('@/scripts/app/sounds/convert-synth');
+    expect(() => convertSynth('subharmonicon', 't-0')).toThrow(
+      'subharmonicon’s sounds are written from specs already'.replace('’', "'")
+    );
+    expect(written.size).toBe(0);
+  });
+
   it('refuses a synth that does not exist', async () => {
     const { convertSynth } = await import('@/scripts/app/sounds/convert-synth');
     expect(() => convertSynth('nope', 't-0')).toThrow('no synth nope');

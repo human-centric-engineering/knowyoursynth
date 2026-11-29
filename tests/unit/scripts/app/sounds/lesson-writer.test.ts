@@ -59,6 +59,13 @@ describe('readout', () => {
     expect(readout(def, 'x.semis', 0, {})).toBe('Semis 0');
     expect(readout(def, 'x.semis', 3, {})).toBe('Semis 3 · 6');
   });
+  it('prints a readout whose fmt rounds the position, which matches it only at whole numbers', () => {
+    const base = crema.controls.find((c) => c.id === 'tex_mix.volume');
+    if (base?.kind !== 'cont') throw new Error('no Texture Volume knob');
+    const semis = { ...base, id: 'x.st', name: 'Semis', fmt: (v: number) => String(Math.round(v)) };
+    const def: SynthDef = { ...crema, controls: [semis] };
+    expect(readout(def, 'x.st', 3.5, {})).toBe('Semis 3.5 · 4');
+  });
   it('refuses a control the synth does not have', () => {
     expect(() => readout(crema, 'nope', 1, {})).toThrow('crema: no control nope');
   });
@@ -126,6 +133,13 @@ describe('writeSounds', () => {
       '- Patch Oscillator SQUARE to BALANCE IN input',
       '- Listen for: a square.',
     ]);
+  });
+
+  it('carries a riff’s transposition and the tutor’s mark, false included', () => {
+    const st: StepSpec = { title: 'Up', module: 'mixer', why: 'Up.' };
+    const out = writeSounds(crema, [sound([st], { transpose: -12, ai: false })])[0];
+    expect(out.phrase.transpose).toBe(-12);
+    expect(out.ai).toBe(false);
   });
 
   it('loops a held C4 unless the sound says otherwise', () => {

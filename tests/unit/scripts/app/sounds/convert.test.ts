@@ -141,6 +141,18 @@ describe('toStepSpec', () => {
     expect(spec.notes).toBeUndefined();
   });
 
+  it('keeps the moved text in the order it was written, and a closing quote as it is', () => {
+    const st: PresetStep = {
+      title: 'Order',
+      module: 'mixer',
+      why: 'Start.\n- BALANCE 0 (fully on the fundamental)\nThen set it to "warm"',
+      set: { 'balance.amount': 0 },
+    };
+    expect(toStepSpec(coast, st).spec.why).toBe(
+      'Start. BALANCE 0 (fully on the fundamental) Then set it to "warm"'
+    );
+  });
+
   it('finds a control’s line before the one the control before it took', () => {
     const st: PresetStep = {
       title: 'Order',
@@ -207,6 +219,13 @@ describe('toSoundSpec', () => {
     const { spec } = toSoundSpec(defOf('crema'), { ...s, ai: true });
     expect(spec.ai).toBe(true);
     expect(writeSounds(defOf('crema'), [spec])[0]).toEqual({ ...s, ai: true });
+  });
+
+  it('keeps a riff’s transposition, and a sound marked as not the tutor’s', () => {
+    const s = soundOf('crema', 'cr-string-machine');
+    const odd = { ...s, ai: false, phrase: { ...s.phrase, transpose: -12 } };
+    const { spec } = toSoundSpec(defOf('crema'), odd);
+    expect(writeSounds(defOf('crema'), [spec])[0]).toEqual(odd);
   });
 
   it('keeps a riff that plays once', () => {
