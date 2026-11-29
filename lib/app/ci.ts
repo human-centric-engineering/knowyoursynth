@@ -232,6 +232,13 @@ export interface AppAlwaysRunTest {
  */
 export const appAlwaysRunTests: AppAlwaysRunTest[] = [
   {
+    path: 'tests/unit/scripts/app/sounds/generated.test.ts',
+    reason:
+      'reads each library written from specs off disk (`prisma/seeds/app-knowyoursynth/data/sounds/`) ' +
+      'and fails when it is not what its specs write. The edit it exists to catch is a hand edit to ' +
+      'that JSON, which nothing imports, so no import chain from it reaches this test.',
+  },
+  {
     path: 'tests/unit/prototype-boundary.test.ts',
     reason:
       'globs every source file outside `prototype/` off disk and fails on any import that ' +

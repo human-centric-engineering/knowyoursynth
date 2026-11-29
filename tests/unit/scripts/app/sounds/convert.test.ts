@@ -1,0 +1,139 @@
+/**
+ * The converter (`f-sound-specs` t-347): a committed step's text back to what the lesson writer keeps (intro, notes,
+ * Listen line), with every piece of hand-written text it cannot pin to a control moved into the intro rather than
+ * lost. Run on real library steps.
+ *
+ * @see scripts/app/sounds/convert.ts
+ */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { z } from 'zod';
+import { getSynthDef } from '@/lib/app/synths/defs';
+import type { Preset, PresetStep, SynthDef } from '@/lib/app/synths/contract';
+import { PresetSchema } from '@/lib/app/synths/validate';
+import { specSource, splitNote, toSoundSpec, toStepSpec } from '@/scripts/app/sounds/convert';
+import { writeSounds } from '@/scripts/app/sounds/lesson-writer';
+
+const defOf = (id: string): SynthDef => {
+  const d = getSynthDef(id);
+  if (!d) throw new Error(`no ${id}`);
+  return d;
+};
+const Library = z.object({ sounds: z.array(PresetSchema) });
+/** A library as committed. */
+const library = (id: string): Preset[] =>
+  Library.parse(
+    JSON.parse(
+      readFileSync(
+        join(process.cwd(), 'prisma/seeds/app-knowyoursynth/data/sounds', `${id}.json`),
+        'utf8'
+      )
+    )
+  ).sounds;
+const soundOf = (synth: string, id: string): Preset => {
+  const s = library(synth).find((x) => x.id === id);
+  if (!s) throw new Error(`no ${id}`);
+  return s;
+};
+
+describe('splitNote', () => {
+  it('splits at the first colon that ends a word', () => {
+    expect(splitNote('MIX I 50 : II 50: both channels')).toEqual({
+      head: 'MIX I 50 : II 50',
+      note: 'both channels',
+    });
+  });
+  it('leaves a line with no note whole', () => {
+    expect(splitNote('CUTOFF 3.5 · 224 Hz')).toEqual({ head: 'CUTOFF 3.5 · 224 Hz', note: '' });
+  });
+});
+
+describe('toStepSpec', () => {
+  const coast = defOf('0-coast');
+  const drone = soundOf('0-coast', 'zc-drone');
+
+  it('keeps the intro and Listen line, puts each note on its control, and moves a cable’s note into the intro', () => {
+    const { spec, moved } = toStepSpec(coast, drone.steps[1]);
+    expect(spec).toEqual({
+      title: drone.steps[1].title,
+      module: 'patch',
+      why: 'A steady voltage from Voltage MATH takes CONTOUR’s place at DYNAMICS. CONTOUR is no longer heard: DYNAMICS takes its CV from the cable.',
+      set: drone.steps[1].set,
+      notes: {
+        'vmath.ch2': 'a steady positive voltage, so the gate stays part open.',
+        'dynamics.amount': 'how far that voltage opens it.',
+        // one line set both CONTOUR controls: its note goes on the last
+        'contour.decay': 'set, but not heard here.',
+      },
+      cables: [['j.vmath_out1', 'j.dynamics_cv']],
+      listen: 'a tone that sounds with no key held, and changes pitch when one is.',
+    });
+    expect(moved).toEqual(['CONTOUR is no longer heard: DYNAMICS takes its CV from the cable.']);
+  });
+
+  it('moves prose between readouts, and a readout line no control is pinned to, into the intro', () => {
+    const st: PresetStep = {
+      title: 'Odd',
+      module: 'osc',
+      why: 'Start here\n- BALANCE 0: fully FUND\nand then\n- SOMETHING ELSE 3: a thing',
+      set: { 'balance.amount': 0 },
+    };
+    const { spec, moved } = toStepSpec(coast, st);
+    expect(spec.why).toBe('Start here. and then. SOMETHING ELSE 3: a thing.');
+    expect(spec.notes).toEqual({ 'balance.amount': 'fully FUND' });
+    expect(spec.listen).toBeUndefined();
+    expect(moved).toEqual(['and then', 'SOMETHING ELSE 3: a thing']);
+  });
+
+  it('drops the Default patch’s unplug list, which the writer prints again', () => {
+    const st: PresetStep = {
+      title: 'Clear',
+      module: 'patch',
+      why: 'Clear it.\n- Unplug (Default patch): A from B; C from D.\n- Listen for: quiet.',
+      unplug: [['j.vmath_out1', 'j.dynamics_cv']],
+    };
+    expect(toStepSpec(coast, st)).toEqual({
+      spec: {
+        title: 'Clear',
+        module: 'patch',
+        why: 'Clear it.',
+        unplug: [['j.vmath_out1', 'j.dynamics_cv']],
+        listen: 'quiet.',
+      },
+      moved: [],
+    });
+  });
+});
+
+describe('toSoundSpec', () => {
+  it('writes every Crema sound back as it is committed, nothing moved', () => {
+    const crema = defOf('crema');
+    const sounds = library('crema');
+    const converted = sounds.map((s) => toSoundSpec(crema, s));
+    expect(converted.flatMap((c) => c.moved)).toEqual([]);
+    expect(
+      writeSounds(
+        crema,
+        converted.map((c) => c.spec)
+      )
+    ).toEqual(sounds);
+  });
+
+  it('keeps a riff that plays once', () => {
+    const s = soundOf('crema', 'cr-string-machine');
+    const { spec } = toSoundSpec(defOf('crema'), { ...s, phrase: { ...s.phrase, loop: false } });
+    expect(spec.loop).toBe(false);
+    expect(spec.riff).toEqual(s.phrase.steps);
+  });
+});
+
+describe('specSource', () => {
+  it('exports the specs, and says how to write the library again', () => {
+    const crema = defOf('crema');
+    const src = specSource(crema, [], 't-347');
+    expect(src).toContain('export const SOUNDS: SoundSpec[] = [];');
+    expect(src).toContain('npx tsx scripts/app/sounds/write.ts crema');
+    expect(src).toContain('converted from its JSON (t-347)');
+  });
+});
