@@ -70,7 +70,7 @@
         {
           "title": "Sequence it",
           "module": "mod",
-          "why": "Every step’s pitch to both VCOs, with small offsets, and a velocity row with accents. RUN / STOP lit: Play on the bar runs it, in sixteenths.\n- SEQ PITCH MOD VCO 1&2\n- PITCH 1 0 · 0 st (0.0 V)\n- PITCH 2 0 · 0 st (0.0 V)\n- PITCH 3 0.25 · +3 st (0.3 V)\n- PITCH 4 0 · 0 st (0.0 V)\n- PITCH 5 0 · 0 st (0.0 V)\n- PITCH 6 -0.17 · -2 st (-0.2 V)\n- PITCH 7 0.58 · +7 st (0.6 V)\n- PITCH 8 0 · 0 st (0.0 V)\n- VELOCITY 1 10 · 5.0 V\n- VELOCITY 2 3 · 1.5 V\n- VELOCITY 3 6 · 3.0 V\n- VELOCITY 4 4 · 2.0 V\n- VELOCITY 5 9 · 4.5 V\n- VELOCITY 6 3 · 1.5 V\n- VELOCITY 7 7 · 3.5 V\n- VELOCITY 8 5 · 2.5 V\n- TEMPO 3.43 · 7.48 Hz · 112 BPM in 16ths\n- RUN / STOP lit\n- Listen for: a pattern of soft and hard hits, the pitch leaning on a few of them.",
+          "why": "Every step’s pitch to both VCOs, with small offsets, and a velocity row with accents. RUN / STOP lit: Play on the bar runs it, in sixteenths.\n- SEQ PITCH MOD VCO 1&2\n- PITCH 1 0 · 0 st (0.0 V)\n- PITCH 2 0 · 0 st (0.0 V)\n- PITCH 3 0.25 · +3 st (0.3 V)\n- PITCH 4 0 · 0 st (0.0 V)\n- PITCH 5 0 · 0 st (0.0 V)\n- PITCH 6 −0.17 · -2 st (-0.2 V)\n- PITCH 7 0.58 · +7 st (0.6 V)\n- PITCH 8 0 · 0 st (0.0 V)\n- VELOCITY 1 10 · 5.0 V\n- VELOCITY 2 3 · 1.5 V\n- VELOCITY 3 6 · 3.0 V\n- VELOCITY 4 4 · 2.0 V\n- VELOCITY 5 9 · 4.5 V\n- VELOCITY 6 3 · 1.5 V\n- VELOCITY 7 7 · 3.5 V\n- VELOCITY 8 5 · 2.5 V\n- TEMPO 3.43 · 7.48 Hz · 112 BPM in 16ths\n- RUN / STOP lit\n- Listen for: a pattern of soft and hard hits, the pitch leaning on a few of them.",
           "set": {
             "seq.pitch_mod": "vco12",
             "seq.pitch1": 0,
@@ -337,7 +337,7 @@
         {
           "title": "A new modulator every step",
           "module": "mod",
-          "why": "SEQ PITCH MOD on VCO 2, so the PITCH row retunes the modulator; a short, bouncy velocity row.\n- SEQ PITCH MOD VCO 2\n- PITCH 1 0 · 0 st (0.0 V)\n- PITCH 2 0.42 · +5 st (0.4 V)\n- PITCH 3 -0.58 · -7 st (-0.6 V)\n- PITCH 4 1 · +12 st (1.0 V)\n- PITCH 5 0.25 · +3 st (0.3 V)\n- PITCH 6 -1 · -12 st (-1.0 V)\n- PITCH 7 0.58 · +7 st (0.6 V)\n- PITCH 8 1.58 · +19 st (1.6 V)\n- VELOCITY 1 10 · 5.0 V\n- VELOCITY 2 0 · 0.0 V\n- VELOCITY 3 7 · 3.5 V\n- VELOCITY 4 9 · 4.5 V\n- VELOCITY 5 0 · 0.0 V\n- VELOCITY 6 8 · 4.0 V\n- VELOCITY 7 6 · 3.0 V\n- VELOCITY 8 10 · 5.0 V\n- VCA DECAY 3.6 · 120 ms\n- Listen for: nothing new until RUN.",
+          "why": "SEQ PITCH MOD on VCO 2, so the PITCH row retunes the modulator; a short, bouncy velocity row.\n- SEQ PITCH MOD VCO 2\n- PITCH 1 0 · 0 st (0.0 V)\n- PITCH 2 0.42 · +5 st (0.4 V)\n- PITCH 3 −0.58 · -7 st (-0.6 V)\n- PITCH 4 1 · +12 st (1.0 V)\n- PITCH 5 0.25 · +3 st (0.3 V)\n- PITCH 6 −1 · -12 st (-1.0 V)\n- PITCH 7 0.58 · +7 st (0.6 V)\n- PITCH 8 1.58 · +19 st (1.6 V)\n- VELOCITY 1 10 · 5.0 V\n- VELOCITY 2 0 · 0.0 V\n- VELOCITY 3 7 · 3.5 V\n- VELOCITY 4 9 · 4.5 V\n- VELOCITY 5 0 · 0.0 V\n- VELOCITY 6 8 · 4.0 V\n- VELOCITY 7 6 · 3.0 V\n- VELOCITY 8 10 · 5.0 V\n- VCA DECAY 3.6 · 120 ms\n- Listen for: nothing new until RUN.",
           "set": {
             "seq.pitch_mod": "vco2",
             "seq.pitch1": 0,
@@ -531,7 +531,7 @@
         {
           "title": "Kicks low, snares high",
           "module": "mod",
-          "why": "SEQ PITCH MOD on VCO 1&2. Steps 1, 4 and 7 turned down (kicks), 3 and 5 turned up (snares); the rest silent on the VELOCITY row.\n- SEQ PITCH MOD VCO 1&2\n- PITCH 1 -0.42 · -5 st (-0.4 V)\n- PITCH 2 0 · 0 st (0.0 V)\n- PITCH 3 1.17 · +14 st (1.2 V)\n- PITCH 4 -0.42 · -5 st (-0.4 V)\n- PITCH 5 1.17 · +14 st (1.2 V)\n- PITCH 6 0 · 0 st (0.0 V)\n- PITCH 7 -0.42 · -5 st (-0.4 V)\n- PITCH 8 0 · 0 st (0.0 V)\n- VELOCITY 1 10 · 5.0 V\n- VELOCITY 2 0 · 0.0 V\n- VELOCITY 3 9 · 4.5 V\n- VELOCITY 4 8 · 4.0 V\n- VELOCITY 5 10 · 5.0 V\n- VELOCITY 6 0 · 0.0 V\n- VELOCITY 7 9 · 4.5 V\n- VELOCITY 8 0 · 0.0 V\n- Listen for: nothing new until the cable and RUN.",
+          "why": "SEQ PITCH MOD on VCO 1&2. Steps 1, 4 and 7 turned down (kicks), 3 and 5 turned up (snares); the rest silent on the VELOCITY row.\n- SEQ PITCH MOD VCO 1&2\n- PITCH 1 −0.42 · -5 st (-0.4 V)\n- PITCH 2 0 · 0 st (0.0 V)\n- PITCH 3 1.17 · +14 st (1.2 V)\n- PITCH 4 −0.42 · -5 st (-0.4 V)\n- PITCH 5 1.17 · +14 st (1.2 V)\n- PITCH 6 0 · 0 st (0.0 V)\n- PITCH 7 −0.42 · -5 st (-0.4 V)\n- PITCH 8 0 · 0 st (0.0 V)\n- VELOCITY 1 10 · 5.0 V\n- VELOCITY 2 0 · 0.0 V\n- VELOCITY 3 9 · 4.5 V\n- VELOCITY 4 8 · 4.0 V\n- VELOCITY 5 10 · 5.0 V\n- VELOCITY 6 0 · 0.0 V\n- VELOCITY 7 9 · 4.5 V\n- VELOCITY 8 0 · 0.0 V\n- Listen for: nothing new until the cable and RUN.",
           "set": {
             "seq.pitch_mod": "vco12",
             "seq.pitch1": -0.4167,
@@ -715,7 +715,7 @@
         {
           "title": "Rings and velocities",
           "module": "mod",
-          "why": "The PITCH row sets each step’s ring through the cable to come; the VELOCITY row their strength.\n- PITCH 1 0 · 0 st (0.0 V)\n- PITCH 2 1 · +12 st (1.0 V)\n- PITCH 3 -0.5 · -6 st (-0.5 V)\n- PITCH 4 2 · +24 st (2.0 V)\n- PITCH 5 0.5 · +6 st (0.5 V)\n- PITCH 6 -1 · -12 st (-1.0 V)\n- PITCH 7 1.5 · +18 st (1.5 V)\n- PITCH 8 0 · 0 st (0.0 V)\n- VELOCITY 1 10 · 5.0 V\n- VELOCITY 2 7 · 3.5 V\n- VELOCITY 3 9 · 4.5 V\n- VELOCITY 4 6 · 3.0 V\n- VELOCITY 5 10 · 5.0 V\n- VELOCITY 6 8 · 4.0 V\n- VELOCITY 7 7 · 3.5 V\n- VELOCITY 8 9 · 4.5 V\n- Listen for: nothing new until the cables and RUN.",
+          "why": "The PITCH row sets each step’s ring through the cable to come; the VELOCITY row their strength.\n- PITCH 1 0 · 0 st (0.0 V)\n- PITCH 2 1 · +12 st (1.0 V)\n- PITCH 3 −0.5 · -6 st (-0.5 V)\n- PITCH 4 2 · +24 st (2.0 V)\n- PITCH 5 0.5 · +6 st (0.5 V)\n- PITCH 6 −1 · -12 st (-1.0 V)\n- PITCH 7 1.5 · +18 st (1.5 V)\n- PITCH 8 0 · 0 st (0.0 V)\n- VELOCITY 1 10 · 5.0 V\n- VELOCITY 2 7 · 3.5 V\n- VELOCITY 3 9 · 4.5 V\n- VELOCITY 4 6 · 3.0 V\n- VELOCITY 5 10 · 5.0 V\n- VELOCITY 6 8 · 4.0 V\n- VELOCITY 7 7 · 3.5 V\n- VELOCITY 8 9 · 4.5 V\n- Listen for: nothing new until the cables and RUN.",
           "set": {
             "seq.pitch1": 0,
             "seq.pitch2": 1,
@@ -800,7 +800,7 @@
         {
           "title": "Long and short steps",
           "module": "mod",
-          "why": "The PITCH row alternates a step turned down a volt (long) and one at the centre (short).\n- PITCH 1 -1 · -12 st (-1.0 V)\n- PITCH 2 0 · 0 st (0.0 V)\n- PITCH 3 -1 · -12 st (-1.0 V)\n- PITCH 4 0 · 0 st (0.0 V)\n- PITCH 5 0 · 0 st (0.0 V)\n- PITCH 6 -1 · -12 st (-1.0 V)\n- PITCH 7 0 · 0 st (0.0 V)\n- PITCH 8 0 · 0 st (0.0 V)\n- VELOCITY 1 10 · 5.0 V\n- VELOCITY 2 6 · 3.0 V\n- VELOCITY 3 9 · 4.5 V\n- VELOCITY 4 6 · 3.0 V\n- VELOCITY 5 8 · 4.0 V\n- VELOCITY 6 10 · 5.0 V\n- VELOCITY 7 6 · 3.0 V\n- VELOCITY 8 7 · 3.5 V\n- Listen for: nothing new until the cable and RUN.",
+          "why": "The PITCH row alternates a step turned down a volt (long) and one at the centre (short).\n- PITCH 1 −1 · -12 st (-1.0 V)\n- PITCH 2 0 · 0 st (0.0 V)\n- PITCH 3 −1 · -12 st (-1.0 V)\n- PITCH 4 0 · 0 st (0.0 V)\n- PITCH 5 0 · 0 st (0.0 V)\n- PITCH 6 −1 · -12 st (-1.0 V)\n- PITCH 7 0 · 0 st (0.0 V)\n- PITCH 8 0 · 0 st (0.0 V)\n- VELOCITY 1 10 · 5.0 V\n- VELOCITY 2 6 · 3.0 V\n- VELOCITY 3 9 · 4.5 V\n- VELOCITY 4 6 · 3.0 V\n- VELOCITY 5 8 · 4.0 V\n- VELOCITY 6 10 · 5.0 V\n- VELOCITY 7 6 · 3.0 V\n- VELOCITY 8 7 · 3.5 V\n- Listen for: nothing new until the cable and RUN.",
           "set": {
             "seq.pitch1": -1,
             "seq.pitch2": 0,
@@ -881,7 +881,7 @@
         {
           "title": "Draw the wave",
           "module": "mod",
-          "why": "The PITCH row as one cycle of a rounded wave, every VELOCITY up so the envelopes hold open.\n- PITCH 1 0 · 0 st (0.0 V)\n- PITCH 2 3.5 · +42 st (3.5 V)\n- PITCH 3 5 · +60 st (5.0 V)\n- PITCH 4 3.5 · +42 st (3.5 V)\n- PITCH 5 0 · 0 st (0.0 V)\n- PITCH 6 -3.5 · -42 st (-3.5 V)\n- PITCH 7 -5 · -60 st (-5.0 V)\n- PITCH 8 -3.5 · -42 st (-3.5 V)\n- Listen for: nothing new until the cables.",
+          "why": "The PITCH row as one cycle of a rounded wave, every VELOCITY up so the envelopes hold open.\n- PITCH 1 0 · 0 st (0.0 V)\n- PITCH 2 3.5 · +42 st (3.5 V)\n- PITCH 3 5 · +60 st (5.0 V)\n- PITCH 4 3.5 · +42 st (3.5 V)\n- PITCH 5 0 · 0 st (0.0 V)\n- PITCH 6 −3.5 · -42 st (-3.5 V)\n- PITCH 7 −5 · -60 st (-5.0 V)\n- PITCH 8 −3.5 · -42 st (-3.5 V)\n- Listen for: nothing new until the cables.",
           "set": {
             "seq.pitch1": 0,
             "seq.pitch2": 3.5,
@@ -1664,7 +1664,7 @@
         {
           "title": "A volley",
           "module": "mod",
-          "why": "SEQ PITCH MOD on VCO 1&2 with a different pitch each step, and gaps. RUN / STOP lit, in eighths.\n- SEQ PITCH MOD VCO 1&2\n- PITCH 1 0 · 0 st (0.0 V)\n- PITCH 2 0.58 · +7 st (0.6 V)\n- PITCH 3 -0.42 · -5 st (-0.4 V)\n- PITCH 4 1 · +12 st (1.0 V)\n- PITCH 5 0 · 0 st (0.0 V)\n- PITCH 6 -1 · -12 st (-1.0 V)\n- PITCH 7 0.42 · +5 st (0.4 V)\n- PITCH 8 1.58 · +19 st (1.6 V)\n- VELOCITY 1 10 · 5.0 V\n- VELOCITY 2 8 · 4.0 V\n- VELOCITY 3 0 · 0.0 V\n- VELOCITY 4 10 · 5.0 V\n- VELOCITY 5 7 · 3.5 V\n- VELOCITY 6 0 · 0.0 V\n- VELOCITY 7 9 · 4.5 V\n- VELOCITY 8 6 · 3.0 V\n- TEMPO 2.26 · 3.34 Hz · 50 BPM in 16ths\n- RUN / STOP lit\n- Listen for: a volley of laser zaps.",
+          "why": "SEQ PITCH MOD on VCO 1&2 with a different pitch each step, and gaps. RUN / STOP lit, in eighths.\n- SEQ PITCH MOD VCO 1&2\n- PITCH 1 0 · 0 st (0.0 V)\n- PITCH 2 0.58 · +7 st (0.6 V)\n- PITCH 3 −0.42 · -5 st (-0.4 V)\n- PITCH 4 1 · +12 st (1.0 V)\n- PITCH 5 0 · 0 st (0.0 V)\n- PITCH 6 −1 · -12 st (-1.0 V)\n- PITCH 7 0.42 · +5 st (0.4 V)\n- PITCH 8 1.58 · +19 st (1.6 V)\n- VELOCITY 1 10 · 5.0 V\n- VELOCITY 2 8 · 4.0 V\n- VELOCITY 3 0 · 0.0 V\n- VELOCITY 4 10 · 5.0 V\n- VELOCITY 5 7 · 3.5 V\n- VELOCITY 6 0 · 0.0 V\n- VELOCITY 7 9 · 4.5 V\n- VELOCITY 8 6 · 3.0 V\n- TEMPO 2.26 · 3.34 Hz · 50 BPM in 16ths\n- RUN / STOP lit\n- Listen for: a volley of laser zaps.",
           "set": {
             "seq.pitch_mod": "vco12",
             "seq.pitch1": 0,
@@ -1730,7 +1730,7 @@
         {
           "title": "The dip",
           "module": "osc",
-          "why": "VCO 1 EG AMOUNT left: two octaves down, rising back over 200 ms.\n- VCO 1 EG AMOUNT -2.5 · -24 st at full velocity\n- VCO DECAY 4.34 · 200 ms\n- Listen for: with a key, boing.",
+          "why": "VCO 1 EG AMOUNT left: two octaves down, rising back over 200 ms.\n- VCO 1 EG AMOUNT −2.5 · -24 st at full velocity\n- VCO DECAY 4.34 · 200 ms\n- Listen for: with a key, boing.",
           "set": {
             "vco1.eg_amt": -2.5,
             "vco_eg.decay": 4.34
@@ -1828,7 +1828,7 @@
         {
           "title": "A different metal each step",
           "module": "mod",
-          "why": "SEQ PITCH MOD on VCO 2, odd intervals on the PITCH row. RUN / STOP lit, in sixteenths.\n- SEQ PITCH MOD VCO 2\n- PITCH 1 0 · 0 st (0.0 V)\n- PITCH 2 0.5 · +6 st (0.5 V)\n- PITCH 3 -0.42 · -5 st (-0.4 V)\n- PITCH 4 0.92 · +11 st (0.9 V)\n- PITCH 5 0 · 0 st (0.0 V)\n- PITCH 6 1.08 · +13 st (1.1 V)\n- PITCH 7 -0.58 · -7 st (-0.6 V)\n- PITCH 8 0.5 · +6 st (0.5 V)\n- VELOCITY 1 10 · 5.0 V\n- VELOCITY 2 6 · 3.0 V\n- VELOCITY 3 0 · 0.0 V\n- VELOCITY 4 9 · 4.5 V\n- VELOCITY 5 7 · 3.5 V\n- VELOCITY 6 0 · 0.0 V\n- VELOCITY 7 10 · 5.0 V\n- VELOCITY 8 5 · 2.5 V\n- TEMPO 3.48 · 7.75 Hz · 116 BPM in 16ths\n- RUN / STOP lit\n- Listen for: a clanking factory rhythm.",
+          "why": "SEQ PITCH MOD on VCO 2, odd intervals on the PITCH row. RUN / STOP lit, in sixteenths.\n- SEQ PITCH MOD VCO 2\n- PITCH 1 0 · 0 st (0.0 V)\n- PITCH 2 0.5 · +6 st (0.5 V)\n- PITCH 3 −0.42 · -5 st (-0.4 V)\n- PITCH 4 0.92 · +11 st (0.9 V)\n- PITCH 5 0 · 0 st (0.0 V)\n- PITCH 6 1.08 · +13 st (1.1 V)\n- PITCH 7 −0.58 · -7 st (-0.6 V)\n- PITCH 8 0.5 · +6 st (0.5 V)\n- VELOCITY 1 10 · 5.0 V\n- VELOCITY 2 6 · 3.0 V\n- VELOCITY 3 0 · 0.0 V\n- VELOCITY 4 9 · 4.5 V\n- VELOCITY 5 7 · 3.5 V\n- VELOCITY 6 0 · 0.0 V\n- VELOCITY 7 10 · 5.0 V\n- VELOCITY 8 5 · 2.5 V\n- TEMPO 3.48 · 7.75 Hz · 116 BPM in 16ths\n- RUN / STOP lit\n- Listen for: a clanking factory rhythm.",
           "set": {
             "seq.pitch_mod": "vco2",
             "seq.pitch1": 0,

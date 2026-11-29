@@ -64,7 +64,8 @@ export interface SoundSpec {
 /** A held C4 over `beats`: the app sends only its clock (`sequencer-synths.md`, "Who plays a sound"). */
 export const held = (beats = 4): PhraseNote[] => [[0, 60, beats]];
 
-const round = (v: number): string => String(Math.round(v * 100) / 100);
+/** A position as the panel prints it: to two places, a negative one with a true minus (`−35`). */
+const round = (v: number): string => String(Math.round(v * 100) / 100).replace('-', '\u2212');
 
 /** Whether a readout only repeats the position (`8.0`, `+5.0`), which the line already prints. */
 const repeats = (shown: string, v: number): boolean => {
@@ -104,7 +105,8 @@ export function readout(def: SynthDef, id: string, v: ControlValue, values: Cont
   const c = def.controls.find((x) => x.id === id);
   if (!c) throw new Error(`${def.id}: no control ${id}`);
   const name = c.name ?? c.label ?? id;
-  if (c.kind === 'bool') return `${name} ${v ? 'lit' : 'off'}`;
+  // a button lights when on; a switch (slide, rocker, toggle) is just on
+  if (c.kind === 'bool') return `${name} ${v ? (c.type === 'button' ? 'lit' : 'on') : 'off'}`;
   if (c.kind === 'enum') {
     if ('fmt' in c && c.fmt) return `${name} ${(c.fmt as (x: ControlValue) => string)(v)}`;
     const o = 'options' in c ? c.options?.find((x) => x.v === v) : undefined;

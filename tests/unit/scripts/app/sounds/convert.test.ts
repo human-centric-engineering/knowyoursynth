@@ -18,6 +18,7 @@ import {
   toStepSpec,
 } from '@/scripts/app/sounds/convert';
 import { writeSounds } from '@/scripts/app/sounds/lesson-writer';
+import { presetState } from '@/lib/app/synths/lib/patch';
 
 const defOf = (id: string): SynthDef => {
   const d = getSynthDef(id);
@@ -157,6 +158,25 @@ describe('toStepSpec', () => {
     );
   });
 
+  it('places a line of shorthand readouts by the values it prints, its note on the last of them', () => {
+    const cs80 = defOf('cs-80');
+    const st: PresetStep = {
+      title: 'Swell',
+      module: 'filter',
+      why: 'Swell.\n- A 500 ms, D 2.5 s: a slow swell',
+      set: { 'ch1.fa': 9, 'ch1.fd': 8 },
+    };
+    const values = presetState(
+      cs80,
+      { steps: [st], phrase: { bpm: 90, loop: true, steps: [] } },
+      0
+    ).values;
+    expect(toStepSpec(cs80, st, values)).toMatchObject({
+      spec: { why: 'Swell.', notes: { 'ch1.fd': 'a slow swell' } },
+      moved: [],
+    });
+  });
+
   it('finds a control’s line before the one the control before it took', () => {
     const st: PresetStep = {
       title: 'Order',
@@ -207,7 +227,21 @@ describe('toSoundSpec', () => {
   it('converts a library the writer wrote back to itself, a readout that names two jacks included', () => {
     // the Subharmonicon's `RHYTHM 1 SEQ 1 lit` is a switch's readout, though it names both ends of a cable
     const shc = defOf('subharmonicon');
-    const sounds = library('subharmonicon');
+    // its writer keeps the manual's ten sounds as they are in the file, written by hand (t-349 makes them specs)
+    const manual = new Set([
+      'shc-first-sequence',
+      'shc-poly-rock',
+      'shc-cloud-path',
+      'shc-aquatic-chords',
+      'shc-mellow-harmonies',
+      'shc-point-zero',
+      'shc-three-hands',
+      'shc-bateria',
+      'shc-spiral-ways',
+      'shc-star-gate',
+    ]);
+    const sounds = library('subharmonicon').filter((s) => !manual.has(s.id));
+    expect(sounds).toHaveLength(118);
     const converted = sounds.map((s) => toSoundSpec(shc, s));
     expect(converted.flatMap((c) => c.moved)).toEqual([]);
     expect(

@@ -33,14 +33,19 @@ export function splitNote(line: string): { head: string; note: string } {
   return { head: line.slice(0, at), note: line.slice(at + 2).trim() };
 }
 
-/** The names a lesson might print a control by, longest first: its name, its label and its id's last part. */
+/**
+ * The names a lesson might print a control by: its name and label, the longest first, then its id's last part, which
+ * is tried last as another control may print it (the Nymphes's `hpf.cutoff` beside `CUT (cutoff)`).
+ */
 function namesOf(def: SynthDef, id: string): string[] {
   const c = def.controls.find((x) => x.id === id);
-  const raw = [c?.name, c?.label?.replace(/\n/g, ' '), id.split('.').pop()?.replace(/[_-]/g, ' ')];
-  return raw
-    .filter((x): x is string => !!x && x.trim().length > 1)
-    .map((x) => x.toLowerCase())
-    .sort((a, b) => b.length - a.length);
+  const clean = (xs: (string | undefined)[]) =>
+    xs
+      .filter((x): x is string => !!x && x.trim().length > 1)
+      .map((x) => x.toLowerCase())
+      .sort((a, b) => b.length - a.length);
+  const printed = clean([c?.name, c?.label?.replace(/\n/g, ' ')]);
+  return [...printed, ...clean([id.split('.').pop()?.replace(/[_-]/g, ' ')])];
 }
 
 /** Whether `text` holds `name` as whole words: `in` is not in `Lines`. */
@@ -109,6 +114,24 @@ function knownOf(def: SynthDef, id: string, v: unknown, values?: ControlValues):
   if (values && (typeof v === 'number' || typeof v === 'string' || typeof v === 'boolean'))
     shown = readout(def, id, v, values);
   return [...namesOf(def, id), ...options, shown, id.replace(/[._-]/g, ' ')];
+}
+
+/** What a control's readout shows after its position (`500 ms` of `VCF A I 9 · 500 ms`), or '' without a `fmt`. */
+function shownOf(def: SynthDef, id: string, v: unknown, values?: ControlValues): string {
+  if (!values || !(typeof v === 'number' || typeof v === 'string' || typeof v === 'boolean'))
+    return '';
+  return readout(def, id, v, values).split(' · ').slice(1).join(' · ');
+}
+
+/** Every name, label and option the panel prints: what a line of readouts in shorthand is made of. */
+const PANEL_WORDS = new WeakMap<SynthDef, string[]>();
+function panelWords(def: SynthDef): string[] {
+  let w = PANEL_WORDS.get(def);
+  if (!w) {
+    w = def.controls.flatMap((c) => knownOf(def, c.id, undefined));
+    PANEL_WORDS.set(def, w);
+  }
+  return w;
 }
 
 /** A jack's names, as a line about a cable may print them. */
@@ -184,18 +207,26 @@ export function toStepSpec(
   const named = new Set<string>();
   let at = 0;
   for (const id of ids) {
-    // the longest name first, so `Lines Volume` is not taken for the `Volume` of the line before it; a line before
-    // the one the last control took, if none after it names this one (the hand text's order is not always set's)
+    // In turn: a line from here on that no control has taken yet, then any from here on (one line can set two), then
+    // the same before here (the hand text's order is not always the step's); within each, the longest name first,
+    // so `Lines Volume` is not taken for the `Volume` of the line before it.
     const names = (l: string, n: string) => hasWords(splitNote(l).head.toLowerCase(), n);
-    for (const n of namesOf(def, id)) {
-      let found = readouts.findIndex((l, k) => k >= at && names(l, n));
-      if (found < 0) found = readouts.findIndex((l) => names(l, n));
-      if (found >= 0) {
-        at = found;
-        named.add(id);
-        break;
+    const taken = new Set(ids.filter((x) => named.has(x)).map((x) => lineOf[x]));
+    const tiers: ((k: number) => boolean)[] = [
+      (k) => k >= at && !taken.has(k),
+      (k) => k >= at,
+      (k) => !taken.has(k),
+      () => true,
+    ];
+    search: for (const ok of tiers)
+      for (const n of namesOf(def, id)) {
+        const found = readouts.findIndex((l, k) => ok(k) && names(l, n));
+        if (found >= 0) {
+          at = found;
+          named.add(id);
+          break search;
+        }
       }
-    }
     if (readouts.length) lineOf[id] = at;
   }
   const notes: Record<string, string> = {};
@@ -204,7 +235,21 @@ export function toStepSpec(
     const move = (text: string) => movedAt.push([readAt[k], text]);
     const mine = ids.filter((id) => lineOf[id] === k && named.has(id));
     if (!mine.length) {
-      move(l);
+      // a line in the hand's own shorthand (`A 500 ms, D 2.5 s, R 1.3 s: a slow swell`) names no control, but prints
+      // what the step's readouts print: it is their line, its note goes on the last of them
+      const byValue = ids.filter((id) => {
+        const shown = shownOf(def, id, st.set?.[id], values);
+        return !!shown && hasWords(head.toLowerCase(), shown.toLowerCase());
+      });
+      if (!byValue.length) {
+        move(l);
+        return;
+      }
+      if (leftover(head, panelWords(def)).length) move(head);
+      if (note) {
+        const free = byValue.filter((id) => !notes[id]);
+        notes[(free.length ? free : byValue)[(free.length ? free : byValue).length - 1]] = note;
+      }
       return;
     }
     const known = ids
