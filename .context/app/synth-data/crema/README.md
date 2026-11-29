@@ -24,6 +24,6 @@ public, and the manual and image are the maker’s copyright.
 
 The image is a square-on render of the panel from above, 1500 × 844, on an orange ground, with the beige base along the
 front. The definition measures positions on it one pixel to a view unit, and draws the display larger than the
-hardware's so its pages can be read. The PDF is the Crema Manual 1.00 (Rev. 1, October 2026, 61 pages), which the spec cites.
-It names ten of the 17 wavetables (Poly Saw to Vibes, with Square, Organ 1–3, Resonant, Mallet, Bellish and Add Harm
-from reviews) and gives no envelope times or effect ranges.
+hardware's so its pages can be read. The PDF is the Crema Manual 1.00 (Rev. 1, October 2026, 61 pages), which the spec
+cites. Of the 17 wavetables it names only the first and last (Poly Saw and Vibes); reviews name eight more (Square, Organ
+1–3, Resonant, Mallet, Bellish, Add Harm), so seven are numbered in the app. It gives no envelope times or effect ranges.

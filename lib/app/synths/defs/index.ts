@@ -63,6 +63,7 @@ import edge from '@/lib/app/synths/defs/edge';
 import microfreak from '@/lib/app/synths/defs/microfreak';
 import deckardsDream from '@/lib/app/synths/defs/deckards-dream';
 import protein from '@/lib/app/synths/defs/protein';
+import crema from '@/lib/app/synths/defs/crema';
 
 /** A definition as the app holds it: always versioned. */
 export type AppSynthDef = SynthDef & { version: number };
@@ -119,6 +120,7 @@ export const SYNTH_DEFS: readonly AppSynthDef[] = [
   microfreak,
   deckardsDream,
   protein,
+  crema,
 ];
 
 const byId = new Map(SYNTH_DEFS.map((d) => [d.id, d]));
