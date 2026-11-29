@@ -39,7 +39,7 @@
       },
       {
         "title": "Where the app’s Crema differs",
-        "text": "The effects take both engines’ sum: while Texture sounds, the ensemble and Streichfett’s phaser reach Lines too, where on the hardware they are Texture’s alone, and both engines take one Send To, Texture’s while it sounds and Lines’ otherwise. One polyphony setting serves both, so Lines on Mono or Legato makes Texture mono too, and every engine plays eight voices (the hardware’s strings have up to 128). The string engine, the wavetables and the FM types are reasoned from the manual’s one line each, not Waldorf’s data: seven of the wavetables are not named anywhere published, so they are numbered and stand in on tables of the same kind. The effects run on the app’s effects engine, built for the DeepMind, so each is an approximation of Waldorf’s."
+        "text": "The effects take both engines’ sum: while Texture’s Volume is above 0, the ensemble and Streichfett’s phaser reach Lines too, where on the hardware they are Texture’s alone, and both engines take one Send To, Texture’s while its Volume is above 0 and Lines’ otherwise. One polyphony setting serves both, so Lines on Mono or Legato makes Texture mono too, and every engine plays eight voices (the hardware’s strings have up to 128). The string engine, the wavetables and the FM types are reasoned from the manual’s one line each, not Waldorf’s data: seven of the wavetables are not named anywhere published, so they are numbered and stand in on tables of the same kind. The effects run on the app’s effects engine, built for the DeepMind, so each is an approximation of Waldorf’s."
       },
       {
         "title": "The app’s readings of the manual",

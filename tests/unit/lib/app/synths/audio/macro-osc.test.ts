@@ -575,7 +575,7 @@ describe('strings', () => {
         }
         return worst;
       };
-      expect(steps(true)).toBeLessThan(steps(false) * 3 + 0.01);
+      expect(steps(true)).toBeLessThan(steps(false) * 2 + 0.005);
     }
   );
 
@@ -598,6 +598,25 @@ describe('strings', () => {
             }
           }
     expect(worst).toBeLessThan(1);
+  });
+
+  it('peaks under the knee at middle C, every registration and blend, so the knee leaves them alone (t-343)', () => {
+    // the trims set one loudness at middle C; a mistrimmed registration would peak past the knee here and be bent
+    let worst = 0;
+    for (let w = 0; w <= 1.0001; w += 0.05)
+      for (const sh of [0, 1]) {
+        const o = createMacroOsc(SR);
+        o.set(at('strings', w, 0.5, sh));
+        const inc = 261.63 / SR;
+        let ph = 0;
+        for (let i = 0; i < 9600; i++) {
+          const y = o.step(inc, ph, w, 0.5, sh, i === 0);
+          if (i > 2400) worst = Math.max(worst, Math.abs(y));
+          ph += inc;
+          ph -= Math.floor(ph);
+        }
+      }
+    expect(worst).toBeLessThan(0.9);
   });
 
   it('blends between neighbouring registrations rather than jumping', () => {

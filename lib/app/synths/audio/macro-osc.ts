@@ -448,11 +448,12 @@ const STR_BW = [80, 120, 200];
 /** Seconds a string bank takes to move to a new registration's levels and mix, and its weight to a new WAVE. */
 const STR_RAMP = 0.004;
 /**
- * The string voice's output: straight through up to STR_KNEE, then bent smoothly towards 1, never reaching it. The
- * registrations are trimmed to one loudness at middle C, and a formant landing on a harmonic higher up (the Choir's,
- * bright, around F#5) can peak well past 1; the knee holds those peaks under full scale and leaves the rest alone.
+ * The string voice's output: straight through up to STR_KNEE, then bent smoothly towards 1 (reaching it only far past
+ * it, where tanh rounds to 1). The registrations are trimmed to one loudness at middle C, where every one peaks under
+ * the knee; higher up a formant landing on a harmonic (the Choir's, bright, around F#5) can peak well past 1, and the
+ * knee holds those peaks under full scale.
  */
-const STR_KNEE = 0.7;
+const STR_KNEE = 0.9;
 function strKnee(y: number): number {
   const a = Math.abs(y);
   if (a <= STR_KNEE) return y;
@@ -976,6 +977,8 @@ export function createMacroOsc(sr: number): MacroOsc {
     stSub = new Float64Array(2),
     stG = new Float64Array(6);
   const stRamp = 1 - Math.exp(-1 / (STR_RAMP * sr));
+  // a bank just given its first registration takes its weight at once
+  const stFresh = [false, false];
   let stFlip = false;
   function stringCoefs(bank: number, r: number, t: number): void {
     const reg = REGISTRATIONS[r];
@@ -1000,6 +1003,7 @@ export function createMacroOsc(sr: number): MacroOsc {
       stSq[bank] = reg.sq;
       stSub[bank] = reg.sub;
       for (let k = 0; k < 3; k++) stG[bank * 3 + k] = reg.g[k];
+      stFresh[bank] = true;
     }
     stReg[bank] = r;
     stT[bank] = t;
@@ -1085,6 +1089,11 @@ export function createMacroOsc(sr: number): MacroOsc {
     let y = 0;
     for (let b = 0; b < 2; b++) {
       const target = b === (i0 & 1) ? 1 - fr : fr;
+      // a bank's first weight is its target at once, so the first note after a change of model does not fade in
+      if (stFresh[b]) {
+        stW[b] = target;
+        stFresh[b] = false;
+      }
       stW[b] += (target - stW[b]) * stRamp;
       if (stW[b] < 1e-5 && target === 0) {
         stW[b] = 0;

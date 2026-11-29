@@ -367,7 +367,7 @@ export const routing: SynthRouting = {
       passes: true,
       controls: ['ens.amount', 'ens.type'],
       description:
-        'The Streichfett ensemble: three delay lines swept a third of a cycle apart, Strings, Str+Ch or Chorus. Drawn as on the hardware, Texture’s alone; in the app, while Texture sounds, it takes both engines’ sum, Lines too, with Texture’s phaser before it.',
+        'The Streichfett ensemble: three delay lines swept a third of a cycle apart, Strings, Str+Ch or Chorus. Drawn as on the hardware, Texture’s alone; in the app, while Texture’s Volume is above 0, it takes both engines’ sum, Lines too, with Texture’s phaser before it.',
     },
     {
       id: 'tex_mix',
@@ -376,7 +376,7 @@ export const routing: SynthRouting = {
       passes: true,
       controls: ['tex_mix.volume', 'tex_mix.pan', 'tex.send'],
       description:
-        'The Texture engine’s volume, opened by its Amp envelope, and where it goes: Effect, the shimmer reverb or straight out. While Texture sounds, its Send To carries Lines too in the app. Pan is not modelled.',
+        'The Texture engine’s volume, opened by its Amp envelope, and where it goes: Effect, the shimmer reverb or straight out. While Texture’s Volume is above 0, its Send To carries Lines too in the app. Pan is not modelled.',
     },
     {
       id: 'lines',
@@ -415,7 +415,7 @@ export const routing: SynthRouting = {
       passes: true,
       controls: ['lines_mix.volume', 'lines_mix.pan', 'lines.send'],
       description:
-        'The Lines engine’s volume and where it goes: Effect, the shimmer reverb or straight out. Drawn as on the hardware, each engine with its own Send To; in the app both follow one, Texture’s while Texture sounds and Lines’ only while it is silent. Pan is not modelled.',
+        'The Lines engine’s volume and where it goes: Effect, the shimmer reverb or straight out. Drawn as on the hardware, each engine with its own Send To; in the app both follow one, Texture’s while Texture’s Volume is above 0 and Lines’ only while it is at 0. Pan is not modelled.',
     },
     {
       id: 'fx1',

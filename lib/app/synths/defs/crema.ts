@@ -15,7 +15,7 @@
  * The effects run on the effects engine in four slots in a row: Texture's phaser (Depth, Streichfett only), the
  * ensemble, Effect and the shimmer reverb (t-341's `ensemble` and `shimmer`); Parallel runs the last two side by
  * side. The effects take the two engines' sum, so the ensemble and phaser reach Lines too, and both engines take one
- * Send To: Texture's while it sounds, else Lines'. One polyphony setting serves both, so Lines on Mono makes the whole
+ * Send To: Texture's while its Volume is above 0, else Lines'. One polyphony setting serves both, so Lines on Mono makes the whole
  * Crema mono. Pan, velocity, aftertouch, Min and Max Note, the sequencer's steps and the MIDI settings are drawn with
  * help and not modelled.
  *
@@ -890,7 +890,7 @@ knob('ens.amount', 298, 625, 28, 'Amount', {
   module: 'fx',
   name: 'Ensemble Amount',
   fmt: fmt10,
-  help: 'How much of the Streichfett ensemble is heard: three delay lines swept by slow LFOs a third of a cycle apart, the depth and width of a string machine. Waldorf recommend it for every string and choir sound. Here, while Texture sounds, it takes both engines, Lines too.',
+  help: 'How much of the Streichfett ensemble is heard: three delay lines swept by slow LFOs a third of a cycle apart, the depth and width of a string machine. Waldorf recommend it for every string and choir sound. Here, while Texture’s Volume is above 0, it takes both engines, Lines too.',
 });
 encoder('ens.type', 298, 625, 28, 'Type', {
   options: [
@@ -934,7 +934,7 @@ const SENDS: ControlOption[] = [
   { v: 'direct', label: 'Direct' },
 ];
 const sendHelp = (engine: string): string =>
-  `Where the ${engine} engine’s sound goes: through Effect and the shimmer reverb (FX1: one after the other, or side by side with Routing on Parallel), through the shimmer reverb only (FX2), or straight out (Direct). The app has one effects chain for both engines, which follows Texture’s Send To while Texture sounds and Lines’ otherwise; the ensemble and Texture’s phaser are in it while Texture sounds.`;
+  `Where the ${engine} engine’s sound goes: through Effect and the shimmer reverb (FX1: one after the other, or side by side with Routing on Parallel), through the shimmer reverb only (FX2), or straight out (Direct). The app has one effects chain for both engines, which follows Texture’s Send To while Texture’s Volume is above 0 and Lines’ otherwise; the ensemble and Texture’s phaser are in it while Texture’s Volume is above 0.`;
 menu('tdet', 'tex.send', 'Send To', {
   kind: 'enum',
   options: SENDS,
@@ -1908,7 +1908,7 @@ function fxOf(v: ControlValues): FxParams {
     texOn && ens > 0
       ? { alg: 'ensemble', level: 1, p: { AMT: pct(ens), TYP: String(v['ens.type']) } }
       : { alg: null };
-  // one chain for both engines: Texture's Send To while Texture sounds, else Lines'
+  // one chain for both engines: Texture's Send To while its Volume is above 0, else Lines'
   const send = String(texOn ? v['tex.send'] : v['lines.send']);
   const parallel = v['fx.routing'] === 'parallel';
   const effect = send === 'fx1' ? effectSlot(v) : null;
