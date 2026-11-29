@@ -39,6 +39,7 @@ import type {
   Jack,
   KnobControl,
   LfoMix,
+  OptionValue,
   SynthDef,
   TextDecor,
   ViewRect,
@@ -52,7 +53,7 @@ type FaderRest = Omit<ControlCommon, 'id' | 'x' | 'y'> &
 type KnobRest = Omit<ControlCommon, 'id' | 'x' | 'y'> &
   (
     | ({ kind?: 'cont'; def: number } & Partial<Omit<ContinuousValue, 'kind' | 'def'>>)
-    | { kind: 'enum'; options: ControlOption[]; def: string }
+    | { kind: 'enum'; options: ControlOption[]; def: string; fmt?: (v: OptionValue) => string }
   ) &
   Partial<Pick<KnobControl, 'scale'>>;
 type SwitchRest = Omit<ControlCommon, 'id' | 'x' | 'y'> & { options: ControlOption[]; def: string };
