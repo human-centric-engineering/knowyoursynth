@@ -1,0 +1,50 @@
+{
+  "synth": "crema",
+  "unusual": [
+    {
+      "target": "tex.type",
+      "text": "One Type dial picks between three kinds of synthesis: a string machine (Streichfett), 17 wavetables and six four-operator FM types. Variation, Depth, the Mods menu and the envelope dials change their job with it, so the same knob is a registration, a wavetable position or an FM amount."
+    },
+    {
+      "target": "tex.variation",
+      "text": "On Streichfett, Variation is a registration knob, as on a string machine’s tabs, but continuous: it morphs Violin into Viola, Cello, Brass, Organ and Choir, and every blend between them is a sound of its own."
+    },
+    {
+      "target": "ensemble",
+      "text": "The ensemble is not a chorus pedal added later: it is the string machine’s own effect, three delay lines swept a third of a cycle apart, and without it the strings sound thin and still. Strings uses two vibrato speeds at once, as the Solina’s did."
+    },
+    {
+      "target": "lines",
+      "text": "There are two engines in one sound, as on a 1970s string machine with a solo synth beside it: Texture and Lines play together on every key, or either side of a split, each with its own volume, envelope and effects send."
+    },
+    {
+      "target": "fx2.shimmer",
+      "text": "The shimmer is not an effect of its own but a pitch shifter inside the reverb’s feedback loop: each trip round the tail is shifted again, so at +12 the echoes climb an octave at a time. With the reverb at 0 it does nothing."
+    },
+    {
+      "target": "texture_env",
+      "text": "Four envelope dials, up to four envelopes: they set the Amp envelope, or for the wavetables the Wave and Filter envelopes, or for FM the Mod envelope, as the display chooses. One turn changes one stage of one envelope."
+    },
+    {
+      "target": "flavour.amount",
+      "text": "Flavour is one dial that adds structured variation to every note, mostly in the wave position and pitch, so the sound drifts and lives like an old instrument."
+    }
+  ],
+  "limits": {
+    "intro": "Both engines are modelled. Texture: the Streichfett string engine with its six registrations and their blends, Pitch on Base, Both or 8va, and its phaser; the 17 wavetables (on the wave bank) with Variation, the Wave envelope and the low-pass with resonance, saturation, the Filter envelope and the cutoff LFO; the six FM types with their amount, the Mod envelope and Feedback; Animate and the vibrato, fixed or on the mod wheel; the Amp envelope; transpose and bend range. Lines: Pulse or Saw, Shape, Detune, Tremolo, Vibrato and PWM, its envelope on Trigger or Sustain, octave, transpose, bend range, glide and the voice modes. The split, the ensemble, Effect’s 14 types, the shimmer reverb, Serial and Parallel, the arpeggiator, the volumes and Flavour’s pitch wander.",
+    "items": [
+      {
+        "title": "What is not modelled",
+        "text": "Pan for both engines (the app’s engines are mono), velocity and Velo Sens, aftertouch (AniBy, VibBy or CutBy on AT does nothing), Min and Max Note, and which MIDI messages each engine takes. The step sequencer (Seq plays the keys as they are), the arpeggiator’s swing, reset, patterns and engine choice, and the repeated end notes of Up | Down and Down | Up. A Chorus’s feedback, the Tremolo’s wave and smoothing, and the Drive’s five characters (one drive here) and its mix (any Amount plays it full). Flavour’s wave-position part. Loading an engine from another sound, the presets, Settings, MIDI, the clock and MPE."
+      },
+      {
+        "title": "Where the app’s Crema differs",
+        "text": "The effects take both engines’ sum: the ensemble and Streichfett’s phaser reach Lines too, where on the hardware they are Texture’s alone, and both engines take one Send To, Texture’s while it sounds and Lines’ otherwise. One polyphony setting serves both, so Lines on Mono or Legato makes Texture mono too, and every engine plays eight voices (the hardware’s strings have up to 128). The string engine, the wavetables and the FM types are reasoned from the manual’s one line each, not Waldorf’s data: seven of the wavetables are not named anywhere published, so they are numbered and stand in on tables of the same kind. The effects run on the app’s effects engine, built for the DeepMind, so each is an approximation of Waldorf’s."
+      },
+      {
+        "title": "The app’s readings of the manual",
+        "text": "The dials are unmarked, so they run 0 to 10 and −5 to +5, as the spec reads them; Cutoff, Resonance and FilterEnv are the display’s 0.00 to 1.00 and ±1.00. The manual gives few ranges, so these are the app’s: envelope attack 1 ms to 10 s, decay and release 5 ms to 20 s; the Mods LFOs 0.05 to 40 Hz (the manual’s); Animate half the registrations, the table or the FM amount either way; the vibrato a semitone; the cutoff LFO two octaves; the Filter envelope ±7 octaves; Texture Pitch two octaves each way and Lines Pitch two octaves; Shape bringing in the second oscillator to its middle and a low-pass above it; Detune 30 cents, then an octave with 15 cents of fine tuning; glide to 5 s; the reverb’s decay 0.3 to 12 s; the tempo 40 to 240 BPM; and each effect’s settings. Bend Range starts at 2 semitones."
+      }
+    ]
+  }
+}

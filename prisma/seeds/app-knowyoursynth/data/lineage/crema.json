@@ -1,0 +1,50 @@
+{
+  "synth": "crema",
+  "title": "The Crema: a string machine, and more, in a small box",
+  "intro": "Waldorf released the Crema in October 2026 as the Protein’s sister, on the same small desktop hardware: its case, display, buttons and Flavour dial are shared. Where the Protein looks back to the Microwave’s wavetables, the Crema looks back to Waldorf’s own Streichfett of 2014, itself a homage to the string machines of the 1970s: a bank of oscillators under every key, filters for a section’s colour, and an ensemble of swept delay lines that made one thin tone a shimmering crowd. Its Texture engine adds wavetables and four-operator FM to that string engine, and its Lines engine is a polyphonic version of the Streichfett’s solo section. Its concept is Rolf Wöhrmann’s and its design Axel Hartmann’s.",
+  "timeline": [
+    {
+      "year": "1974",
+      "name": "ARP Solina String Ensemble",
+      "text": "A preset string machine of strings and brass under every key, through an ensemble: the sound of 1970s disco, pop and space music."
+    },
+    {
+      "year": "1975",
+      "name": "Farfisa Syntorchestra",
+      "text": "A polyphonic string ensemble beside a monophonic synthesiser in one keyboard: the same two-part idea as the Streichfett’s strings and solo sections, and the Crema’s Texture and Lines."
+    },
+    {
+      "year": "2014",
+      "name": "Waldorf Streichfett",
+      "text": "Waldorf’s desktop string synthesiser: a fully polyphonic string section with registrations from violin to choir and an ensemble, and a separate solo section."
+    },
+    {
+      "year": "2019",
+      "name": "Waldorf STVC",
+      "text": "The Streichfett as a keyboard, with a vocoder added."
+    },
+    {
+      "year": "2026",
+      "name": "Waldorf Crema",
+      "tag": "This synth",
+      "text": "Two engines on every note or split: Texture, one of 24 types (the Streichfett string engine, 17 wavetables or six FM types) through the Streichfett ensemble, and Lines, a polyphonic virtual analogue; an effect, a shimmer and a reverb shared by both."
+    }
+  ],
+  "relatives": [
+    {
+      "name": "Waldorf Protein",
+      "years": "2025",
+      "text": "The Crema’s sister on the same hardware: a wavetable synth on the Microwave 1’s 64 tables, with four layers and an eight-slot matrix."
+    },
+    {
+      "name": "Behringer Solina String Ensemble",
+      "years": "2023",
+      "text": "A recreation of the ARP Solina, the string machine the Streichfett and the Crema look back to."
+    },
+    {
+      "name": "Waldorf Microwave",
+      "years": "1989",
+      "text": "Waldorf’s first synthesiser, whose wavetables share their names with several of the Crema’s: Resonant, Mallet, Bellish and Add Harm."
+    }
+  ]
+}

@@ -1000,6 +1000,16 @@
       "app": ["protein"],
       "text": "A compact 8-voice desktop wavetable synthesiser playing the Microwave 1’s 64 wavetables on an emulation of its oscillator chip, with up to four layers, an arpeggiator, step sequencer and effects.",
       "source": "https://mixdownmag.com.au/news/waldorf-protein-brings-classic-microwave-wavetable-synthesis-to-desktop-format/"
+    },
+    {
+      "id": "waldorf-crema",
+      "name": "Waldorf Crema",
+      "maker": "Waldorf",
+      "year": "2026",
+      "kind": "module",
+      "app": ["crema"],
+      "text": "A compact desktop ensemble and pad synthesiser with two engines: Texture, built on the Streichfett string engine with wavetables and four-operator FM, and Lines, a polyphonic virtual analogue, through shared effects with a shimmer reverb.",
+      "source": "https://sonicstate.com/news/2026/10/29/waldorf-music-releases-crema/"
     }
   ]
 }

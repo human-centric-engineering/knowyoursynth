@@ -21,7 +21,7 @@ python3 validate_synth.py --schema synth-blueprint.schema.json */*.synth.json
 
 Without `jsonschema` installed it runs the referential checks only.
 
-## In the app (50)
+## In the app (51)
 
 | Folder                                                     | Synth                                                                                                                                                            | Spec schema |
 | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
@@ -32,6 +32,7 @@ Without `jsonschema` installed it runs the referential checks only.
 | [`behringer-syncussion`](./behringer-syncussion/README.md) | Behringer SYNCUSSION SY-1                                                                                                                                        | 0.10.0      |
 | [`buchla-easel`](./buchla-easel/README.md)                 | Buchla and Associates (Berkeley, California) Music Easel: Model 208 Stored Program Sound Source and Model 218 Touch Activated Voltage Source (original, 1973-74) | 0.10.0      |
 | [`cat`](./cat/README.md)                                   | Behringer CAT                                                                                                                                                    | 0.7.0       |
+| [`crema`](./crema/README.md)                               | Waldorf Crema Ensemble                                                                                                                                           | 0.13.0      |
 | [`cs-80`](./cs-80/README.md)                               | Yamaha CS-80 Polyphonic Synthesizer                                                                                                                              | 0.13.0      |
 | [`deckards-dream`](./deckards-dream/README.md)             | Black Corporation Deckard's Dream MK2                                                                                                                            | 0.13.0      |
 | [`deepmind-12d`](./deepmind-12d/README.md)                 | Behringer DeepMind 12D                                                                                                                                           | 0.7.0       |
