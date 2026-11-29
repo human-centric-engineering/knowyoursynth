@@ -10,13 +10,9 @@
 import { existsSync, mkdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { z } from 'zod';
 import { getSynthDef } from '@/lib/app/synths/defs';
-import { PresetSchema } from '@/lib/app/synths/validate';
-import { specSource, toSoundSpec } from '@/scripts/app/sounds/convert';
+import { libraryOf, specSource, toSoundSpec } from '@/scripts/app/sounds/convert';
 import { GENERATED, OWN_WRITERS } from '@/scripts/app/sounds/generated';
-
-const Library = z.object({ sounds: z.array(PresetSchema) });
 
 const ROOT = resolve(import.meta.dirname, '..', '..', '..');
 
@@ -28,8 +24,8 @@ export function convertSynth(id: string, task: string): { file: string; moved: s
   if (existsSync(file) || id in GENERATED || OWN_WRITERS.includes(id))
     throw new Error(`${id}'s sounds are written from specs already: its specs are the source now`);
   const lib = join(ROOT, 'prisma', 'seeds', 'app-knowyoursynth', 'data', 'sounds', `${id}.json`);
-  const data = Library.parse(JSON.parse(readFileSync(lib, 'utf8')));
-  const converted = data.sounds.map((s) => toSoundSpec(def, s));
+  const sounds = libraryOf(def, JSON.parse(readFileSync(lib, 'utf8')));
+  const converted = sounds.map((s) => toSoundSpec(def, s));
   mkdirSync(dir, { recursive: true });
   writeFileSync(
     file,

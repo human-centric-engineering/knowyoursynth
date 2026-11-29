@@ -8,11 +8,15 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { z } from 'zod';
 import { getSynthDef } from '@/lib/app/synths/defs';
 import type { Preset, PresetStep, SynthDef } from '@/lib/app/synths/contract';
-import { PresetSchema } from '@/lib/app/synths/validate';
-import { specSource, splitNote, toSoundSpec, toStepSpec } from '@/scripts/app/sounds/convert';
+import {
+  libraryOf,
+  specSource,
+  splitNote,
+  toSoundSpec,
+  toStepSpec,
+} from '@/scripts/app/sounds/convert';
 import { writeSounds } from '@/scripts/app/sounds/lesson-writer';
 
 const defOf = (id: string): SynthDef => {
@@ -20,17 +24,17 @@ const defOf = (id: string): SynthDef => {
   if (!d) throw new Error(`no ${id}`);
   return d;
 };
-const Library = z.object({ sounds: z.array(PresetSchema) });
-/** A library as committed. */
+/** A library as committed, each sound checked against its synth. */
 const library = (id: string): Preset[] =>
-  Library.parse(
+  libraryOf(
+    defOf(id),
     JSON.parse(
       readFileSync(
         join(process.cwd(), 'prisma/seeds/app-knowyoursynth/data/sounds', `${id}.json`),
         'utf8'
       )
     )
-  ).sounds;
+  );
 const soundOf = (synth: string, id: string): Preset => {
   const s = library(synth).find((x) => x.id === id);
   if (!s) throw new Error(`no ${id}`);
@@ -233,6 +237,16 @@ describe('toSoundSpec', () => {
     const { spec } = toSoundSpec(defOf('crema'), { ...s, phrase: { ...s.phrase, loop: false } });
     expect(spec.loop).toBe(false);
     expect(spec.riff).toEqual(s.phrase.steps);
+  });
+});
+
+describe('libraryOf', () => {
+  it('refuses a sound that does not fit its synth', () => {
+    const s = soundOf('crema', 'cr-string-machine');
+    const bad = { ...s, steps: [{ ...s.steps[0], set: { 'no.such': 1 } }] };
+    expect(() => libraryOf(defOf('crema'), { sounds: [bad] })).toThrow(
+      'crema: sound 1 does not fit its synth'
+    );
   });
 });
 

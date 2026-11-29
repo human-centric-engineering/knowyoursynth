@@ -9,6 +9,8 @@
  */
 import type { ControlValues, Preset, PresetStep, SynthDef } from '@/lib/app/synths/contract';
 import { presetState } from '@/lib/app/synths/lib/patch';
+import { validatePreset } from '@/lib/app/synths/validate';
+import { z } from 'zod';
 import { readout, type SoundSpec, type StepSpec } from '@/scripts/app/sounds/lesson-writer';
 
 /** Hand-written text the converter could not pin to a control, and so put into the step's intro. */
@@ -223,6 +225,20 @@ export function toStepSpec(
     ...(listen !== undefined && { listen }),
   };
   return { spec, moved };
+}
+
+const LibraryFile = z.object({ sounds: z.array(z.unknown()) });
+
+/** A committed library's sounds, each checked against its synth as the seed checks it (`validatePreset`). */
+export function libraryOf(def: SynthDef, file: unknown): Preset[] {
+  return LibraryFile.parse(file).sounds.map((raw, i) => {
+    const r = validatePreset(def, raw);
+    if (!r.ok || !r.value)
+      throw new Error(
+        `${def.id}: sound ${i + 1} does not fit its synth: ${r.problems.map((p) => p.message).join('; ')}`
+      );
+    return r.value;
+  });
 }
 
 /** A library sound back to its spec. */

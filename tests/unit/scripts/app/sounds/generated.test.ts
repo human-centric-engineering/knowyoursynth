@@ -10,7 +10,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from 'vitest';
 import { z } from 'zod';
 import { getSynthDef } from '@/lib/app/synths/defs';
 import { PresetSchema } from '@/lib/app/synths/validate';
@@ -34,7 +34,7 @@ vi.mock('node:fs', async (importOriginal) => {
 });
 const prettier = vi.hoisted(() => vi.fn());
 vi.mock('node:child_process', () => ({ execFileSync: prettier }));
-let log: ReturnType<typeof vi.spyOn>;
+let log: MockInstance<typeof console.log>;
 
 const SOUNDS = join(process.cwd(), 'prisma/seeds/app-knowyoursynth/data/sounds');
 const Library = z.object({ synth: z.string(), version: z.number(), sounds: z.array(PresetSchema) });
