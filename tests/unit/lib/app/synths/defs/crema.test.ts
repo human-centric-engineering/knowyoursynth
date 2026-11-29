@@ -449,6 +449,14 @@ describe('Crema readouts', () => {
     expect(fmt('fx1.control', 4, { 'fx1.type': 'delay1' })).toBe('feedback 4.0');
     expect(fmt('fx1.control2', 10, { 'fx1.type': 'delay3' })).toBe('left tap 1.5 s');
     expect(fmt('fx1.amount2', 6, { 'fx1.type': 'drive' })).toBe('gain 6.0');
+    // what is not modelled says so, and the all-or-nothing Drive reads on or off (t-343)
+    expect(fmt('fx1.control2', 7, { 'fx1.type': 'chorus1' })).toBe('not modelled');
+    expect(fmt('fx1.control2', 7, { 'fx1.type': 'tremolo' })).toBe('not modelled');
+    expect(fmt('fx1.amount2', 7, { 'fx1.type': 'tremolo' })).toBe('not modelled');
+    expect(fmt('fx1.control2', 7, { 'fx1.type': 'drive' })).toBe('not modelled');
+    expect(fmt('fx1.amount', 0, { 'fx1.type': 'drive' })).toBe('off');
+    expect(fmt('fx1.amount', 3, { 'fx1.type': 'drive' })).toBe('on');
+    expect(fmt('fx1.control2', 7, { 'fx1.type': 'flanger2' })).toBe('feedback 7.0');
   });
 
   it('reads the shimmer’s pitch in semitones, stepped or free', () => {

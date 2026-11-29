@@ -445,6 +445,21 @@ export const REGISTRATIONS: Registration[] = [
   },
 ];
 const STR_BW = [80, 120, 200];
+/** Seconds a string bank takes to move to a new registration's levels and mix, and its weight to a new WAVE. */
+const STR_RAMP = 0.004;
+/**
+ * The string voice's output: straight through up to STR_KNEE, then bent smoothly towards 1 (reaching it only far past
+ * it, where tanh rounds to 1). The registrations are trimmed to one loudness at middle C, where every one peaks under
+ * the knee; higher up a formant landing on a harmonic (the Choir's, bright, around F#5) can peak well past 1, and the
+ * knee holds those peaks under full scale.
+ */
+const STR_KNEE = 0.9;
+function strKnee(y: number): number {
+  const a = Math.abs(y);
+  if (a <= STR_KNEE) return y;
+  const over = (a - STR_KNEE) / (1 - STR_KNEE);
+  return Math.sign(y) * (STR_KNEE + (1 - STR_KNEE) * Math.tanh(over));
+}
 
 /** The band-limited step a saw or square takes at its reset (polyBLEP), for a phase `t` and increment `dt`. */
 function blep(t: number, dt: number): number {
@@ -615,6 +630,7 @@ export function createMacroOsc(sr: number): MacroOsc {
     stIc1.fill(0);
     stIc2.fill(0);
     stReg[0] = stReg[1] = -1;
+    stW.fill(0);
     stFlip = false;
     fmPh.fill(0);
     fmY.fill(0);
@@ -940,9 +956,11 @@ export function createMacroOsc(sr: number): MacroOsc {
 
   // strings: two banks of three formant bands and a low-pass (state-variable filters), each holding one registration:
   // registration r lives in bank r % 2, so the two WAVE sits between are always in different banks. A bank given a new
-  // registration keeps its filters' state, so even a jump across several registrations, with that bank still heard,
-  // changes the tone without a click. Each bank's coefficients, the registration and TIMBRE they were worked out for,
-  // and the sub-octave's half of the cycle.
+  // registration keeps its filters' state and ramps its weight, levels and source mix to the new one over STR_RAMP
+  // (its formants' tuning switches at once), so even a jump across several registrations, with that bank still heard,
+  // changes the tone without a click. Each bank's
+  // coefficients, the registration and TIMBRE they were worked out for, its ramped settings, and the sub-octave's half
+  // of the cycle.
   const stIc1 = new Float64Array(8),
     stIc2 = new Float64Array(8),
     stA1 = new Float64Array(8),
@@ -951,6 +969,17 @@ export function createMacroOsc(sr: number): MacroOsc {
     stK = new Float64Array(8);
   const stReg = [-1, -1],
     stT = [-1, -1];
+  // per bank, ramped: weight, dry level, output trim, saw, square, sub, then the three band gains (bank * 3 + k)
+  const stW = new Float64Array(2),
+    stDry = new Float64Array(2),
+    stOut = new Float64Array(2),
+    stSaw = new Float64Array(2),
+    stSq = new Float64Array(2),
+    stSub = new Float64Array(2),
+    stG = new Float64Array(6);
+  const stRamp = 1 - Math.exp(-1 / (STR_RAMP * sr));
+  // a bank just given its first registration takes its weight at once
+  const stFresh = [false, false];
   let stFlip = false;
   function stringCoefs(bank: number, r: number, t: number): void {
     const reg = REGISTRATIONS[r];
@@ -967,6 +996,16 @@ export function createMacroOsc(sr: number): MacroOsc {
       stA2[j] = g * a1;
       stA3[j] = g * g * a1;
     }
+    if (stReg[bank] < 0) {
+      // a bank's first registration starts at its own settings
+      stDry[bank] = reg.dry;
+      stOut[bank] = reg.out;
+      stSaw[bank] = reg.saw;
+      stSq[bank] = reg.sq;
+      stSub[bank] = reg.sub;
+      for (let k = 0; k < 3; k++) stG[bank * 3 + k] = reg.g[k];
+      stFresh[bank] = true;
+    }
     stReg[bank] = r;
     stT[bank] = t;
   }
@@ -980,18 +1019,26 @@ export function createMacroOsc(sr: number): MacroOsc {
     octLvl: number
   ): number {
     const reg = REGISTRATIONS[stReg[bank]];
+    // the settings move to the registration's over STR_RAMP
+    stDry[bank] += (reg.dry - stDry[bank]) * stRamp;
+    stOut[bank] += (reg.out - stOut[bank]) * stRamp;
+    stSaw[bank] += (reg.saw - stSaw[bank]) * stRamp;
+    stSq[bank] += (reg.sq - stSq[bank]) * stRamp;
+    stSub[bank] += (reg.sub - stSub[bank]) * stRamp;
     const src =
-      (saw * reg.saw + sq * reg.sq + sub * reg.sub + oct) /
-      Math.max(1, reg.saw + reg.sq + reg.sub + octLvl);
-    let y = src * reg.dry;
+      (saw * stSaw[bank] + sq * stSq[bank] + sub * stSub[bank] + oct) /
+      Math.max(1, stSaw[bank] + stSq[bank] + stSub[bank] + octLvl);
+    let y = src * stDry[bank];
     for (let k = 0; k < 3; k++) {
+      const gi = bank * 3 + k;
+      stG[gi] += (reg.g[k] - stG[gi]) * stRamp;
       const j = bank * 4 + k;
       const v3 = src - stIc2[j];
       const v1 = stA1[j] * stIc1[j] + stA2[j] * v3;
       const v2 = stIc2[j] + stA2[j] * stIc1[j] + stA3[j] * v3;
       stIc1[j] = 2 * v1 - stIc1[j];
       stIc2[j] = 2 * v2 - stIc2[j];
-      y += v1 * stK[j] * reg.g[k];
+      y += v1 * stK[j] * stG[gi];
     }
     // the low-pass over the whole
     const j = bank * 4 + 3;
@@ -1000,7 +1047,7 @@ export function createMacroOsc(sr: number): MacroOsc {
     const v2 = stIc2[j] + stA2[j] * stIc1[j] + stA3[j] * v3;
     stIc1[j] = 2 * v1 - stIc1[j];
     stIc2[j] = 2 * v2 - stIc2[j];
-    return v2 * reg.out;
+    return v2 * stOut[bank];
   }
   function strings(
     inc: number,
@@ -1039,10 +1086,23 @@ export function createMacroOsc(sr: number): MacroOsc {
       op -= Math.floor(op);
       oct = (1 - 2 * op + blep(op, dt * 2)) * octLvl;
     }
+    // each bank's weight ramps too, so a jump of WAVE crossfades rather than switches; a bank at no weight rests
     let y = 0;
-    if (fr < 1) y += (1 - fr) * stringBank(i0 & 1, saw, sq, sub, oct, octLvl);
-    if (fr > 0) y += fr * stringBank((i0 + 1) & 1, saw, sq, sub, oct, octLvl);
-    return y;
+    for (let b = 0; b < 2; b++) {
+      const target = b === (i0 & 1) ? 1 - fr : fr;
+      // a bank's first weight is its target at once, so the first note after a change of model does not fade in
+      if (stFresh[b]) {
+        stW[b] = target;
+        stFresh[b] = false;
+      }
+      stW[b] += (target - stW[b]) * stRamp;
+      if (stW[b] < 1e-5 && target === 0) {
+        stW[b] = 0;
+        continue;
+      }
+      y += stW[b] * stringBank(b, saw, sq, sub, oct, octLvl);
+    }
+    return strKnee(y);
   }
 
   // fm: each operator's phase, its last output, and the feedback operator's two last outputs
