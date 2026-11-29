@@ -956,8 +956,9 @@ export function createMacroOsc(sr: number): MacroOsc {
 
   // strings: two banks of three formant bands and a low-pass (state-variable filters), each holding one registration:
   // registration r lives in bank r % 2, so the two WAVE sits between are always in different banks. A bank given a new
-  // registration keeps its filters' state and ramps its weight, levels and source mix to the new one over STR_RAMP, so
-  // even a jump across several registrations, with that bank still heard, changes the tone without a click. Each bank's
+  // registration keeps its filters' state and ramps its weight, levels and source mix to the new one over STR_RAMP
+  // (its formants' tuning switches at once), so even a jump across several registrations, with that bank still heard,
+  // changes the tone without a click. Each bank's
   // coefficients, the registration and TIMBRE they were worked out for, its ramped settings, and the sub-octave's half
   // of the cycle.
   const stIc1 = new Float64Array(8),

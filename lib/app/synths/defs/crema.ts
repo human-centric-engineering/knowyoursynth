@@ -15,8 +15,8 @@
  * The effects run on the effects engine in four slots in a row: Texture's phaser (Depth, Streichfett only), the
  * ensemble, Effect and the shimmer reverb (t-341's `ensemble` and `shimmer`); Parallel runs the last two side by
  * side. The effects take the two engines' sum, so the ensemble and phaser reach Lines too, and both engines take one
- * Send To: Texture's while its Volume is above 0, else Lines'. One polyphony setting serves both, so Lines on Mono makes the whole
- * Crema mono. Pan, velocity, aftertouch, Min and Max Note, the sequencer's steps and the MIDI settings are drawn with
+ * Send To: Texture's while its Volume is above 0, else Lines'. One polyphony setting serves both, so Lines on
+ * Mono makes the whole Crema mono. Pan, velocity, aftertouch, Min and Max Note, the sequencer's steps and the MIDI settings are drawn with
  * help and not modelled.
  *
  * The manual gives no envelope times, LFO depths, Shape's sounds, Detune's steps, Pitch's octave range or effect
