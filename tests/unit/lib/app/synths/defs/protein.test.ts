@@ -455,3 +455,57 @@ describe('Protein effects at their other settings', () => {
     expect(slot('reverb', 3, 10)).toMatchObject({ p: { MIX: 30, DCY: 4.9 } });
   });
 });
+
+describe('Protein review round 1', () => {
+  const slot = (source: string, target: string, amount: number, k = 1) => ({
+    [`mm.s${k}.source`]: source,
+    [`mm.s${k}.target`]: target,
+    [`mm.s${k}.amount`]: amount,
+  });
+
+  it('moves nothing on the open filter on Drive or Bypass: no velocity sweep, no matrix cutoff or resonance', () => {
+    for (const type of ['drive', 'bypass']) {
+      const routes = run({
+        'vcf.type': type,
+        'vcf.env_vel': -5,
+        ...slot('fenv', 'cutoff', -100),
+        ...slot('lfo1', 'res', 100, 2),
+      }).routes;
+      expect(routesTo(routes, 'cutoff'), type).toEqual([]);
+      expect(routesTo(routes, 'res'), type).toEqual([]);
+    }
+    expect(
+      routesTo(run({ 'vcf.type': 'hp', ...slot('fenv', 'cutoff', -100) }).routes, 'cutoff')
+    ).toEqual([{ src: 'env1', dst: 'cutoff', amt: -9 }]);
+  });
+
+  it('moves the ring level, not the noise, when the matrix’s Dirt target meets Dirt on Ring', () => {
+    const p = run({ 'dirt.type': 'ring', 'dirt.level': 10, ...slot('lfo1', 'dirt', 100) });
+    expect(routesTo(p.routes, 'noiseLvl')).toEqual([]);
+    expect(routesTo(p.routes, 'vcfIn')).toEqual([
+      { src: 'ring', dst: 'vcfIn', amt: 0.5, by: 'lfo' },
+      { src: 'ring', dst: 'vcfIn', amt: 0.5 },
+    ]);
+    expect(routesTo(run({ ...slot('lfo1', 'dirt', 100) }).routes, 'noiseLvl')).toEqual([
+      { src: 'lfo', dst: 'noiseLvl', amt: 0.5 },
+    ]);
+  });
+
+  it('scales the matrix’s Volume by the Amp envelope, so it never opens a shut note', () => {
+    expect(run(slot('const', 'volume', 100)).routes).toEqual([
+      { src: 'env2', dst: 'amp', amt: 1, by: 'one' },
+    ]);
+    // a source already scaled by the wheel has no second scale left: left out
+    expect(run(slot('lfo1mw', 'volume', 100)).routes).toEqual([]);
+  });
+
+  it('keeps every voice’s LFO in step while Clocked', () => {
+    expect(run({ 'lfo1.clocked': 'clocked' }).lfo).toMatchObject({ keySync: false, common: true });
+  });
+
+  it('says the compressor does not use Amount', () => {
+    const amount = protein.controls.find((c) => c.id === 'fx1.amount');
+    if (!amount || amount.kind !== 'cont' || !amount.fmt) throw new Error('no Amount readout');
+    expect(amount.fmt(5, { ...protein.init, 'fx1.type': 'compr' })).toBe('not used');
+  });
+});

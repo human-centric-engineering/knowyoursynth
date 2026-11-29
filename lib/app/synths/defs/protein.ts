@@ -691,7 +691,7 @@ for (const n of OSCS)
     fmt: (v) => `${Math.round(v)} st`,
     module: 'osc',
     name: `Osc ${n} Pitch Bend`,
-    help: `How far the pitch wheel bends Oscillator ${n}, up to 12 semitones each way; at 0 it does not bend. With two different ranges the oscillators bend apart. On the hardware it is reached by turning Glide; Flavour’s pitch wobble needs it above 0.`,
+    help: `How far the pitch wheel bends Oscillator ${n}, up to 12 semitones each way; at 0 it does not bend. With two different ranges the oscillators bend apart. On the hardware it is reached by turning Glide; Flavour’s pitch wobble needs it above 0. The keyboard strip’s pitch wheel shows the default 2 semitones whatever is set here.`,
   });
 for (const n of OSCS)
   menu('pitch', `osc${n}.fixed`, `O${n} Fixed`, {
@@ -1089,7 +1089,7 @@ menu('mod', 'mm.sel', 'Slot', {
 const SOURCES_SAID =
   'the envelopes, the LFOs (also scaled by the mod wheel), the mod wheel, the key played, velocity and a constant are modelled here; aftertouch, pitch bend, MPE, pedals, breath, MIDI CCs, release velocity and the random sources are not, and do nothing';
 const TARGETS_SAID =
-  'Pan, the envelopes’ sustain levels and the Wave envelope’s times are not modelled, and the Filter and Amp envelopes’ time targets move all their times together (Filter Env Dec and Rel move both)';
+  'Pan, the envelopes’ sustain levels and the Wave envelope’s times are not modelled, and the Filter and Amp envelopes’ time targets move all their times together (Filter Env Dec and Rel move both). LFO1*MW and LFO2*MW reach neither Volume nor Dirt on Ring; on Drive and Bypass nothing reaches Cutoff or Resonance';
 for (const k of SLOTS) {
   const sel: ShowCondition = { id: 'mm.sel', eq: k };
   encoder(`mm.s${k}.source`, 1200, 628, 34, 'Source', {
@@ -1142,7 +1142,7 @@ const FX_AMOUNT: Record<string, string> = {
   phaser: 'mix',
   tremolo: 'depth',
   drive: 'drive',
-  compr: 'unused',
+  compr: 'not used',
   eq: 'depth',
   delay: 'mix',
   reverb: 'mix',
@@ -1209,7 +1209,7 @@ for (const n of [1, 2] as const) {
     name: `FX ${n} Amount`,
     fmt: (v, values) => {
       const t = String(values?.[`fx${n}.type`] ?? 'off');
-      return t === 'off' ? fmt10(v) : `${FX_AMOUNT[t]} ${fmt10(v)}`;
+      return t === 'off' ? fmt10(v) : t === 'compr' ? 'not used' : `${FX_AMOUNT[t]} ${fmt10(v)}`;
     },
     help: `Slot ${n}’s main intensity: how much of the effect is mixed in for most types, the depth of a Tremolo or EQ, the drive of Drive. The Compressor does not use it.`,
   });
@@ -1243,7 +1243,7 @@ knob('flavour.amount', 1557, 822, 40, 'Flavour', {
   module: 'mod',
   name: 'Flavour',
   fmt: fmt10,
-  help: 'Adds small, structured variations to the sound, mostly in the wave position and the pitch, so repeated notes are never quite the same, as an old analogue synth drifts. The pitch part needs an oscillator’s Pitch Bend above 0. Here it is a slow random wander of the pitch; the wave-position part is not modelled.',
+  help: 'Adds small, structured variations to the sound, mostly in the wave position and the pitch, so repeated notes are never quite the same, as an old analogue synth drifts. The pitch part needs an oscillator’s Pitch Bend above 0. Here it is a slow random wander of the whole voice’s pitch, both oscillators together, while either has a Pitch Bend above 0; the wave-position part is not modelled.',
 });
 text(1557, 878, 'Flavour', 20);
 
@@ -1616,8 +1616,13 @@ function toEngine(v: ControlValues, ctx: EngineContext): EngineParams {
     route('env3', dst, clamp(num(v, `osc${n}.env_amnt`), -5, 5) / 5);
     route('env3', dst, clamp(num(v, `osc${n}.env_vel`), -5, 5) / 5, 'vel');
   });
+  const type = String(v['vcf.type']);
+  // on Drive and Bypass the filter stands open: nothing moves its cutoff or resonance
+  const filterOpen = type === 'drive' || type === 'bypass';
+  const ring = v['dirt.type'] === 'ring';
   // the filter envelope's velocity amount
-  route('env1', 'cutoff', (clamp(num(v, 'vcf.env_vel'), -5, 5) / 5) * FILTER_ENV_OCT, 'vel');
+  if (!filterOpen)
+    route('env1', 'cutoff', (clamp(num(v, 'vcf.env_vel'), -5, 5) / 5) * FILTER_ENV_OCT, 'vel');
   // Amp Vel: velocity scales part of the loudness (env2·(1 − k + k·vel))
   const ampVel = clamp(num(v, 'amp.vel'), 0, 10) / 10;
   route('env2', 'amp', -ampVel);
@@ -1628,14 +1633,22 @@ function toEngine(v: ControlValues, ctx: EngineContext): EngineParams {
     const t = MX_TARGETS.find((x) => x.v === v[`mm.s${k}.target`]);
     const amt = clamp(num(v, `mm.s${k}.amount`), -100, 100) / 100;
     if (!s?.sig || !t?.dst || t.full === undefined) continue;
+    if (filterOpen && (t.dst === 'cutoff' || t.dst === 'res')) continue;
+    if (t.v === 'dirt' && ring) {
+      // on Ring, Dirt is the ring route: the source scales it, as it scales the noise level otherwise
+      if (!s.by) route('ring', 'vcfIn', amt * t.full, s.sig);
+      continue;
+    }
+    if (t.v === 'volume') {
+      // Volume moves the loudness the Amp envelope gives, so it never opens a note the envelope has shut
+      if (!s.by) route('env2', 'amp', amt * t.full, s.sig);
+      continue;
+    }
     route(s.sig, t.dst, amt * t.full, s.by);
   }
   // Dirt: white noise, or the two oscillators ring-modulated
   const dirt = level10(num(v, 'dirt.level'), DIRT_LEVEL);
-  const ring = v['dirt.type'] === 'ring';
   if (ring) route('ring', 'vcfIn', dirt);
-  const type = String(v['vcf.type']);
-  const filterOpen = type === 'drive' || type === 'bypass';
   const mono = v['layer_a.voice'] !== 'poly';
   const legato = v['layer_a.voice'] === 'legato';
   // the sequencer's steps are not modelled: Seq plays the keys as they are
@@ -1677,14 +1690,16 @@ function toEngine(v: ControlValues, ctx: EngineContext): EngineParams {
     lfo: {
       rate: lfoRateOf(v, 1),
       mix: lfoMixOf(v, 1),
-      keySync: v['lfo1.global'] !== 'global',
-      ...(v['lfo1.global'] === 'global' ? { common: true } : {}),
+      keySync: v['lfo1.global'] !== 'global' && v['lfo1.clocked'] !== 'clocked',
+      // Global, or Clocked, which keeps every voice's copy in step
+      ...(v['lfo1.global'] === 'global' || v['lfo1.clocked'] === 'clocked' ? { common: true } : {}),
     },
     lfo2: {
       rate: lfoRateOf(v, 2),
       mix: lfoMixOf(v, 2),
-      keySync: v['lfo2.global'] !== 'global',
-      ...(v['lfo2.global'] === 'global' ? { common: true } : {}),
+      keySync: v['lfo2.global'] !== 'global' && v['lfo2.clocked'] !== 'clocked',
+      // Global, or Clocked, which keeps every voice's copy in step
+      ...(v['lfo2.global'] === 'global' || v['lfo2.clocked'] === 'clocked' ? { common: true } : {}),
     },
     glide: { time: glideTime(num(v, 'pitch.glide')), legato },
     trig: { retrig: !legato, drone: false, repeat: false },

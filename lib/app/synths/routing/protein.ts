@@ -12,6 +12,9 @@
  * `c040`), which reaches the targets a slot names (`c043`–`c058`). Layer A's FX setting sends the amplifier dry to the
  * output, through FX 1 and FX 2, or through FX 2 only (`c059`–`c062`, `c067`). The voice is mono here, so the right
  * channel's copies of those edges are left out and the left's stand for both.
+ *
+ * Two edges have derived ids, for paths the definition wires that the spec has no connection for: `mm-dirt`, the
+ * matrix's Dirt target, and `layers-mm`, the Keytrack and Velocity sources, which come from the note.
  */
 import type { RoutingEdge, RoutingWhen, SynthRouting } from '@/lib/app/synths/contract';
 import { WHEEL } from '@/lib/app/synths/lib/patch';
@@ -193,6 +196,15 @@ const edges: RoutingEdge[] = [
     when: sourceIn(['mw', 'lfo1mw', 'lfo2mw']),
     levels: [WHEEL],
   },
+  {
+    id: 'layers-mm',
+    from: 'layers',
+    to: 'mm',
+    signal: 'cv',
+    label: 'key, velocity',
+    when: sourceIn(['key', 'vel']),
+  },
+  { id: 'mm-dirt', from: 'mm', to: 'dirt', signal: 'cv', label: 'level', when: targetIn(['dirt']) },
   { id: 'c043', from: 'mm', to: 'osc1', signal: 'cv', label: 'Wave', when: targetIn(['wave1']) },
   { id: 'c044', from: 'mm', to: 'osc2', signal: 'cv', label: 'Wave', when: targetIn(['wave2']) },
   { id: 'c045', from: 'mm', to: 'pitch', signal: 'cv', label: 'pitch', when: targetIn(['pitch']) },

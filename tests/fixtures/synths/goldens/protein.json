@@ -1941,7 +1941,7 @@
       "lfo": { "keySync": true, "mix": { "sh": 1 }, "rate": 0.6324555320336759 }
     },
     "lfo1.clocked=\"clocked\"": {
-      "lfo": { "keySync": true, "mix": { "sine": 1 }, "rate": 2.6666666666666665 }
+      "lfo": { "common": true, "keySync": false, "mix": { "sine": 1 }, "rate": 2.6666666666666665 }
     },
     "lfo1.global=\"global\"": {
       "lfo": { "common": true, "keySync": false, "mix": { "sine": 1 }, "rate": 0.6324555320336759 }
@@ -1977,7 +1977,7 @@
       "lfo2": { "keySync": true, "mix": { "sh": 1 }, "rate": 0.6324555320336759 }
     },
     "lfo2.clocked=\"clocked\"": {
-      "lfo2": { "keySync": true, "mix": { "sine": 1 }, "rate": 2.6666666666666665 }
+      "lfo2": { "common": true, "keySync": false, "mix": { "sine": 1 }, "rate": 2.6666666666666665 }
     },
     "lfo2.global=\"global\"": {
       "lfo2": { "common": true, "keySync": false, "mix": { "sine": 1 }, "rate": 0.6324555320336759 }
@@ -4433,7 +4433,7 @@
       "lfo": { "keySync": true, "mix": { "sh": 1 }, "rate": 0.6324555320336759 }
     },
     "patched:* lfo1.clocked=\"clocked\"": {
-      "lfo": { "keySync": true, "mix": { "sine": 1 }, "rate": 2.6666666666666665 }
+      "lfo": { "common": true, "keySync": false, "mix": { "sine": 1 }, "rate": 2.6666666666666665 }
     },
     "patched:* lfo1.global=\"global\"": {
       "lfo": { "common": true, "keySync": false, "mix": { "sine": 1 }, "rate": 0.6324555320336759 }
@@ -4469,7 +4469,7 @@
       "lfo2": { "keySync": true, "mix": { "sh": 1 }, "rate": 0.6324555320336759 }
     },
     "patched:* lfo2.clocked=\"clocked\"": {
-      "lfo2": { "keySync": true, "mix": { "sine": 1 }, "rate": 2.6666666666666665 }
+      "lfo2": { "common": true, "keySync": false, "mix": { "sine": 1 }, "rate": 2.6666666666666665 }
     },
     "patched:* lfo2.global=\"global\"": {
       "lfo2": { "common": true, "keySync": false, "mix": { "sine": 1 }, "rate": 0.6324555320336759 }

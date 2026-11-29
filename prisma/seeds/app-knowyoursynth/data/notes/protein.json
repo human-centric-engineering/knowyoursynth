@@ -47,7 +47,7 @@
       },
       {
         "title": "Where the app’s Protein differs",
-        "text": "The 64 tables are reasoned from their names, not Waldorf’s data, which is not published: each shares its table’s idea (a sync sweep, a pulse-width sweep, vowels, a fuzz) but not its exact sound. A new table takes over at once, with no crossfade. The Filter and Amp envelopes’ time targets move all of that envelope’s times together, where the hardware moves one stage; Filter Env Dec and Rel move both decay and release. Mono plays the last note held on release, where the hardware returns to the highest. In Drive the envelope and the matrix do not move the drive amount. The effects run on the app’s effects engine, built for the DeepMind, so each is an approximation of Waldorf’s."
+        "text": "The 64 tables are reasoned from their names, not Waldorf’s data, which is not published: each shares its table’s idea (a sync sweep, a pulse-width sweep, vowels, a fuzz) but not its exact sound. A new table takes over at once, with no crossfade. The Filter and Amp envelopes’ time targets move all of that envelope’s times together, where the hardware moves one stage; Filter Env Dec and Rel move both decay and release. The matrix’s Volume target scales the loudness the Amp envelope gives, and LFO1*MW and LFO2*MW, already scaled by the wheel, reach neither Volume nor Dirt on Ring. On Drive and Bypass nothing moves the open filter. Mono plays the last note held on release, where the hardware returns to the highest. In Drive the envelope and the matrix do not move the drive amount. The effects run on the app’s effects engine, built for the DeepMind, so each is an approximation of Waldorf’s."
       },
       {
         "title": "The app’s readings of the manual",
