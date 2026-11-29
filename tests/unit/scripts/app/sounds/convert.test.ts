@@ -57,6 +57,17 @@ describe('splitNote', () => {
       note: 'bright',
     });
   });
+  it('reads a module’s settings after its name as more of the head', () => {
+    expect(splitNote('911 (1): T1 0, T2 10: held open')).toEqual({
+      head: '911 (1): T1 0, T2 10',
+      note: 'held open',
+    });
+    // but a note that opens with a module's name is prose
+    expect(splitNote('MIXER OSC2 70 %: VCO 2 as loud as VCO 1.')).toEqual({
+      head: 'MIXER OSC2 70 %',
+      note: 'VCO 2 as loud as VCO 1.',
+    });
+  });
   it('leaves a line with no note whole', () => {
     expect(splitNote('CUTOFF 3.5 · 224 Hz')).toEqual({ head: 'CUTOFF 3.5 · 224 Hz', note: '' });
   });
@@ -141,11 +152,9 @@ describe('toStepSpec', () => {
       set: { 'balance.amount': 0, 'dynamics.amount': 8 },
     };
     const { moved, spec } = toStepSpec(coast, st);
-    expect(moved).toEqual([
-      'BALANCE 0 (fully on the fundamental)',
-      'DYNAMICS 8: 2 octaves of opening',
-    ]);
-    expect(spec.notes).toBeUndefined();
+    // a note may start with a number when it is prose
+    expect(moved).toEqual(['BALANCE 0 (fully on the fundamental)']);
+    expect(spec.notes).toEqual({ 'dynamics.amount': '2 octaves of opening' });
   });
 
   it('keeps the moved text in the order it was written, and a closing quote as it is', () => {
@@ -247,6 +256,30 @@ describe('toStepSpec', () => {
     expect(toStepSpec(cs80, st, at(cs80, st)).spec.notes).toEqual({ 'ch1.fd': 'a slow fall' });
   });
 
+  it('drops a restatement in the hand’s module shorthand, its note on the last control it gives', () => {
+    const s55 = defOf('system-55');
+    const st: PresetStep = {
+      title: 'Hold',
+      module: 'env',
+      why: 'Hold.\n- 911 (1): T1 0, T2 10, E SUS 10, T3 0: on while the key is held',
+      set: { 'm911_1.t1': 0, 'm911_1.t2': 10, 'm911_1.esus': 10, 'm911_1.t3': 0 },
+    };
+    const { spec, moved } = toStepSpec(s55, st, at(s55, st));
+    expect(spec.notes).toEqual({ 'm911_1.t3': 'on while the key is held' });
+    expect(moved).toEqual([]);
+  });
+
+  it('keeps a module shorthand line that says more than the step sets', () => {
+    const s55 = defOf('system-55');
+    const st: PresetStep = {
+      title: 'Bands',
+      module: 'filter',
+      why: 'Bands.\n- 914: 125 at 4, everything else 0',
+      set: { 'm914.band_125': 4 },
+    };
+    expect(toStepSpec(s55, st, at(s55, st)).moved).toEqual(['914: 125 at 4, everything else 0']);
+  });
+
   it('takes prose that opens with A for prose, not a shorthand label', () => {
     const cs80 = defOf('cs-80');
     const st: PresetStep = {
@@ -283,7 +316,11 @@ describe('toStepSpec', () => {
       why: 'Both.\n- CUT (cutoff) 5 and HPF 3: both\n- CUT (cutoff) 5: dark',
       set: { 'vcf.cutoff': 5, 'hpf.cutoff': 3 },
     };
-    expect(toStepSpec(nym, st, at(nym, st)).spec.notes).toEqual({ 'hpf.cutoff': 'both' });
+    // and the second line, which only restates the low-pass, keeps its note on it
+    expect(toStepSpec(nym, st, at(nym, st)).spec.notes).toEqual({
+      'hpf.cutoff': 'both',
+      'vcf.cutoff': 'dark',
+    });
   });
 
   it('finds a control’s line before the one the control before it took', () => {
