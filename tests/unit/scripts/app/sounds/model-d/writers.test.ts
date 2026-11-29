@@ -15,9 +15,19 @@ import { beforeEach, describe, expect, it, vi, type MockInstance } from 'vitest'
 import { z } from 'zod';
 
 const written = vi.hoisted(() => new Map<string, string>());
+/** Files a test cannot read, and the error they give. */
+const unreadable = vi.hoisted(() => new Map<string, string>());
 vi.mock('node:fs', async (importOriginal) => {
   const fs = await importOriginal<typeof import('node:fs')>();
-  return { ...fs, writeFileSync: (file: string, text: string) => written.set(file, text) };
+  return {
+    ...fs,
+    writeFileSync: (file: string, text: string) => written.set(file, text),
+    readFileSync: (file: string, enc: BufferEncoding) => {
+      const code = unreadable.get(file);
+      if (code) throw Object.assign(new Error(`${code}: ${file}`), { code });
+      return fs.readFileSync(file, enc);
+    },
+  };
 });
 const prettier = vi.hoisted(() => vi.fn());
 vi.mock('node:child_process', () => ({ execFileSync: prettier }));
@@ -40,13 +50,28 @@ function bySound(file: unknown): unknown {
 }
 
 let exit: MockInstance<typeof process.exit>;
+let error: MockInstance<typeof console.error>;
 beforeEach(() => {
   written.clear();
+  unreadable.clear();
+  vi.doUnmock('@/scripts/app/sounds/write');
+  vi.doUnmock('@/scripts/app/sounds/model-d/lane-library');
+  vi.doUnmock('@/scripts/app/sounds/model-d/livelier-songs');
+  vi.doUnmock('@/scripts/app/sounds/model-d/sounds');
+  vi.doUnmock('@/scripts/app/sounds/lane-kit');
+  vi.doUnmock('@/lib/app/synths/validate');
   prettier.mockClear();
   vi.resetModules();
   exit = vi.spyOn(process, 'exit').mockImplementation((() => undefined) as never);
   vi.spyOn(console, 'log').mockImplementation(() => {});
+  error = vi.spyOn(console, 'error').mockImplementation(() => {});
 });
+
+/** `write.ts` with its library write failing. */
+const failingWrite = () =>
+  vi.doMock('@/scripts/app/sounds/write', () => ({
+    writeLibrary: () => Promise.reject(new Error('no library')),
+  }));
 
 describe('lane-library.ts', () => {
   it('builds the forty lane sounds the library ends with, in its order', async () => {
@@ -105,5 +130,125 @@ describe('write-livelier-songs.ts', () => {
       expect(bySound(JSON.parse(written.get(f) ?? '')), f).toEqual(bySound(disk(f)));
     // the composed songs' riffs are the ones the specs hold already, so the spec file is written as it is
     expect(written.get(SPEC_FILE)).toBe(modelDSource(SOUNDS));
+  });
+});
+
+describe('lane-library.ts, refusing', () => {
+  it('collects every sound its hands cannot play and the validator refuses, and laneSounds throws them', async () => {
+    vi.doMock('@/scripts/app/sounds/lane-kit', async (orig) => ({
+      ...(await orig<typeof import('@/scripts/app/sounds/lane-kit')>()),
+      checkHands: () => {
+        throw new Error('two hands are not enough');
+      },
+    }));
+    vi.doMock('@/lib/app/synths/validate', async (orig) => ({
+      ...(await orig<typeof import('@/lib/app/synths/validate')>()),
+      validatePreset: () => ({
+        ok: false,
+        value: null,
+        problems: [{ path: 'steps', message: 'bad' }],
+      }),
+    }));
+    const { buildLaneSet, laneSounds, LANE_SETS } =
+      await import('@/scripts/app/sounds/model-d/lane-library');
+    const { problems } = buildLaneSet(LANE_SETS[1]);
+    expect(problems).toContain('two hands are not enough');
+    expect(problems.some((p) => p.endsWith('steps bad'))).toBe(true);
+    expect(() => laneSounds()).toThrow('two hands are not enough');
+  });
+});
+
+describe('write-lane-sounds.ts, refusing', () => {
+  it('takes a batch that is not there yet as a first run', async () => {
+    unreadable.set(join(DATA, 'patterns/t312-model-d-wheel-sounds.json'), 'ENOENT');
+    await import('@/scripts/app/sounds/model-d/write-lane-sounds');
+    await vi.waitFor(() => expect(exit).toHaveBeenCalledWith(0));
+    expect(written.has(join(DATA, 'patterns/t312-model-d-wheel-sounds.json'))).toBe(true);
+  });
+
+  it('stops on a batch it cannot read, writing nothing', async () => {
+    unreadable.set(join(DATA, 'patterns/t301-model-d-lane-sounds.json'), 'EACCES');
+    await expect(import('@/scripts/app/sounds/model-d/write-lane-sounds')).rejects.toThrow(
+      'EACCES'
+    );
+    expect(written.size).toBe(0);
+  });
+
+  it('stops on a sound the kit refuses, or one in two sets, writing nothing', async () => {
+    vi.doMock('@/scripts/app/sounds/model-d/lane-library', async (orig) => {
+      const real = await orig<typeof import('@/scripts/app/sounds/model-d/lane-library')>();
+      const one = real.buildLaneSet(real.LANE_SETS[1]);
+      return { ...real, buildLaneSet: () => ({ ...one, problems: ['refused'] }) };
+    });
+    await expect(import('@/scripts/app/sounds/model-d/write-lane-sounds')).rejects.toThrow(
+      /refused[\s\S]*in two sets/
+    );
+    expect(written.size).toBe(0);
+  });
+
+  it('exits 1 when the library cannot be written', async () => {
+    failingWrite();
+    await import('@/scripts/app/sounds/model-d/write-lane-sounds');
+    await vi.waitFor(() => expect(exit).toHaveBeenCalledWith(1));
+    expect(String(error.mock.calls[0]?.[0])).toContain('no library');
+  });
+});
+
+describe('write-livelier-songs.ts, refusing', () => {
+  const songs = async () => (await import('@/scripts/app/sounds/model-d/livelier-songs')).LIVELIER;
+  /** The livelier writer run on these songs: what it throws. */
+  async function runWith(list: unknown[]) {
+    const real = await import('@/scripts/app/sounds/model-d/livelier-songs');
+    vi.doMock('@/scripts/app/sounds/model-d/livelier-songs', () => ({ ...real, LIVELIER: list }));
+    return import('@/scripts/app/sounds/model-d/write-livelier-songs');
+  }
+
+  it('refuses a song on a transcription it cannot find, one that names a genre, and a composed one with none', async () => {
+    const all = await songs();
+    const composed = all.find((s) => typeof s.a === 'string');
+    const onTranscription = all.find((s) => typeof s.a !== 'string');
+    if (!composed || !onTranscription) throw new Error('both kinds are in the batch');
+    await expect(
+      runWith([
+        { ...onTranscription, a: { from: 'researched:nobody/nothing' } },
+        { ...onTranscription, genre: 'Funk' },
+        { ...composed, genre: undefined },
+      ])
+    ).rejects.toThrow(
+      /no transcription researched:nobody\/nothing[\s\S]*keeps its transcription's Inspired by[\s\S]*names its genre/
+    );
+    expect(written.size).toBe(0);
+  });
+
+  it('refuses a song off its transcription’s grid, and one for a sound the library has not', async () => {
+    const all = await songs();
+    const onTranscription = all.find((s) => typeof s.a !== 'string');
+    const composed = all.find((s) => typeof s.a === 'string');
+    if (!composed || !onTranscription) throw new Error('both kinds are in the batch');
+    await expect(
+      runWith([
+        { ...onTranscription, bpm: onTranscription.bpm + 1 },
+        { ...composed, sound: 'no-such-sound' },
+      ])
+    ).rejects.toThrow(/write it at the transcription's[\s\S]*not in the Model D's library/);
+  });
+
+  it('refuses a sound reworked twice', async () => {
+    const all = await songs();
+    await expect(runWith([all[0], all[0]])).rejects.toThrow('a sound is reworked twice');
+  });
+
+  it('refuses a composed song whose sound has no spec', async () => {
+    const all = await songs();
+    const composed = all.find((s) => typeof s.a === 'string');
+    vi.doMock('@/scripts/app/sounds/model-d/sounds', () => ({ SOUNDS: [], PRESETS: [] }));
+    await expect(runWith([composed])).rejects.toThrow("not in the Model D's specs");
+  });
+
+  it('exits 1 when the library cannot be written', async () => {
+    failingWrite();
+    await import('@/scripts/app/sounds/model-d/write-livelier-songs');
+    await vi.waitFor(() => expect(exit).toHaveBeenCalledWith(1));
+    expect(String(error.mock.calls[0]?.[0])).toContain('no library');
   });
 });
