@@ -7,6 +7,7 @@ The JSON is an output. Edit the specs and write it again; never edit it by hand.
 
 ```bash
 npx tsx scripts/app/sounds/write.ts <id>      # write one library (or name none: every one)
+#                                             a new synth's first one is made on its definition's version
 npm run check:synths -- <id> --compare        # then its audio check, as after any sound change
 ```
 
@@ -40,7 +41,8 @@ Three rules of the readout:
 
 - A panel-mode control (`ui: true`, such as the Crema's envelope page) is set but printed with no
   readout, as it changes what the panel shows, not the sound. A note for one is refused.
-- A readout whose `fmt` only repeats the position (`8.0`, `+5.0`) is printed once (`Volume 8`).
+- A readout whose `fmt` only ever repeats the position, across the knob's range (`8.0`, `+5.0`),
+  is printed once (`Volume 8`). One that shows another unit prints it every time.
 - A note is for a control the step sets. One for any other control is refused.
 
 New sounds can be written straight into a synth's `sounds.ts`, or in a kit of helpers beside it, as
@@ -71,6 +73,10 @@ writes again:
 
 Nothing written by hand is dropped. Text it cannot pin to a control (prose between readouts, a
 readout of a control the step does not set, a cable's note) goes into the intro, and the command
-prints each piece so the conversion can be read. The readouts that change are the lessons coming
+prints each piece so the conversion can be read. So does any line, readout or cable, holding words
+the writer will not print again: words that are none of its controls' or jacks' names, their
+options, or the writer's own readout for them (`- CUTOFF 3.5 (dark at rest)`, `- Patch A to B, so
+the LFO opens it`). A line that is exactly a control's readout is that readout, even when it also
+names a cable's ends. The readouts that change are the lessons coming
 into line with their definitions; a PR that converts a library summarises them by kind. The
 converter refuses to overwrite a spec file: after conversion the specs are the source.

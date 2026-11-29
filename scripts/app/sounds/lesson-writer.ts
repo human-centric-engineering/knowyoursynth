@@ -70,6 +70,21 @@ const repeats = (shown: string, v: number): boolean => {
   return Number.isFinite(n) && Math.abs(n - v) < 1e-9;
 };
 
+/**
+ * Whether a knob's `fmt` only ever repeats its position, across its whole range: then its readout is printed once.
+ * Judged over the range, not at one value, so a knob whose `fmt` shows another unit that happens to match the
+ * position somewhere (semitones on a 0–10 knob) prints that unit every time.
+ */
+const onlyRepeats = (
+  min: number,
+  max: number,
+  fmt: (v: number, values?: ControlValues) => string,
+  values: ControlValues
+): boolean =>
+  Array.from({ length: 11 }, (_, k) => min + ((max - min) * k) / 10).every((x) =>
+    repeats(fmt(x, values), x)
+  );
+
 /** A panel-mode control (`ui`): it changes what the panel shows, never the sound, so a lesson prints no readout for it. */
 function isUi(def: SynthDef, id: string): boolean {
   return def.controls.find((x) => x.id === id)?.ui === true;
@@ -88,7 +103,7 @@ export function readout(def: SynthDef, id: string, v: ControlValue, values: Cont
   }
   if (typeof v !== 'number') throw new Error(`${def.id}: ${id} takes a number`);
   const shown = 'fmt' in c && c.fmt ? c.fmt(v, values) : '';
-  return shown && shown !== round(v) && !repeats(shown, v)
+  return shown && shown !== round(v) && !(c.fmt && onlyRepeats(c.min, c.max, c.fmt, values))
     ? `${name} ${round(v)} · ${shown}`
     : `${name} ${round(v)}`;
 }

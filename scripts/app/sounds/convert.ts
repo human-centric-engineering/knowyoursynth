@@ -7,8 +7,9 @@
  *
  * The CLI is `convert-synth.ts`. See `.context/app/sound-specs.md`.
  */
-import type { Preset, PresetStep, SynthDef } from '@/lib/app/synths/contract';
-import type { SoundSpec, StepSpec } from '@/scripts/app/sounds/lesson-writer';
+import type { ControlValues, Preset, PresetStep, SynthDef } from '@/lib/app/synths/contract';
+import { presetState } from '@/lib/app/synths/lib/patch';
+import { readout, type SoundSpec, type StepSpec } from '@/scripts/app/sounds/lesson-writer';
 
 /** Hand-written text the converter could not pin to a control, and so put into the step's intro. */
 export interface Moved {
@@ -71,6 +72,49 @@ function namesCable(
 const isUi = (def: SynthDef, id: string): boolean =>
   def.controls.find((x) => x.id === id)?.ui === true;
 
+/** The words (three letters or more) a piece of text holds, lower-cased. */
+const words = (text: string): string[] => text.toLowerCase().match(/\p{L}{3,}/gu) ?? [];
+
+/** Words a readout or cable line prints besides names and values, which the writer prints again. */
+const PLAIN = new Set([
+  'and',
+  'both',
+  'set',
+  'patch',
+  'unplug',
+  'default',
+  'from',
+  'into',
+  'input',
+  'output',
+]);
+
+/**
+ * The part of a hand-written line the writer will not print again: its words that are none of `known` (names, the
+ * writer's own readout) and none of {@link PLAIN}. Empty when the line is only a readout; else the line goes into the
+ * intro, so prose with no `: ` before it (`- CUTOFF 3.5 (dark at rest)`) is kept.
+ */
+const leftover = (text: string, known: string[]): string[] => {
+  const k = new Set([...PLAIN, ...known.flatMap(words)]);
+  return words(text).filter((w) => !k.has(w));
+};
+
+/** What a line about a control may print of it: its names, its options, and what the writer prints for it. */
+function knownOf(def: SynthDef, id: string, v: unknown, values?: ControlValues): string[] {
+  const c = def.controls.find((x) => x.id === id);
+  const options = c && 'options' in c ? (c.options ?? []).map((o) => o.label ?? String(o.v)) : [];
+  let shown = '';
+  if (values && (typeof v === 'number' || typeof v === 'string' || typeof v === 'boolean'))
+    shown = readout(def, id, v, values);
+  return [...namesOf(def, id), ...options, shown, id.replace(/[._-]/g, ' ')];
+}
+
+/** A jack's names, as a line about a cable may print them. */
+const jackNames = (def: SynthDef, id: string): string[] => {
+  const j = def.jacks.find((x) => x.id === id);
+  return [j?.name, j?.label, id.replace(/[._-]/g, ' ')].filter((x): x is string => !!x);
+};
+
 /** Joins intro text: sentences on one line, as the writer prints an intro. */
 const join = (parts: string[]): string =>
   parts
@@ -80,7 +124,12 @@ const join = (parts: string[]): string =>
     .join(' ');
 
 /** One step back to its spec, and the text it had to move into the intro. */
-export function toStepSpec(def: SynthDef, st: PresetStep): { spec: StepSpec; moved: string[] } {
+export function toStepSpec(
+  def: SynthDef,
+  st: PresetStep,
+  /** The panel once the step is made, to read what the writer will print (`presetState`); without it, names only. */
+  values?: ControlValues
+): { spec: StepSpec; moved: string[] } {
   const lines = st.why.split('\n');
   const last = lines[lines.length - 1] ?? '';
   const listen = last.startsWith(LISTEN) ? last.slice(LISTEN.length).trim() : undefined;
@@ -90,31 +139,48 @@ export function toStepSpec(def: SynthDef, st: PresetStep): { spec: StepSpec; mov
   const rest = firstDash < 0 ? [] : body.slice(firstDash);
   const moved: string[] = [];
   const readouts: string[] = [];
+  const pairs = [...(st.cables ?? []), ...(st.unplug ?? [])];
+  const ids = Object.keys(st.set ?? {}).filter((id) => !isUi(def, id));
+  // a line that is exactly a control's readout is that readout, even when it names a cable's ends too
+  // (`RHYTHM 1 SEQ 1 lit`: a switch named after two jacks, as the writer prints it)
+  const isReadout = (head: string) =>
+    !!values &&
+    ids.some((id) => {
+      const v = st.set?.[id];
+      return (
+        (typeof v === 'number' || typeof v === 'string' || typeof v === 'boolean') &&
+        head === `- ${readout(def, id, v, values)}`
+      );
+    });
+  const cableWords = pairs.flat().flatMap((id) => jackNames(def, id));
   for (const l of rest) {
     if (!l.startsWith('- ')) moved.push(l);
     else if (
       l.startsWith('- Patch ') ||
       l.startsWith('- Unplug ') ||
-      namesCable(def, splitNote(l).head, [...(st.cables ?? []), ...(st.unplug ?? [])])
+      (namesCable(def, splitNote(l).head, pairs) && !isReadout(splitNote(l).head))
     ) {
-      // `- Unplug (Default patch): A from B; C from D.` lists the cables, which the writer prints again: not a note
-      const { note } = splitNote(l);
-      if (note && !l.startsWith('- Unplug (Default patch)')) moved.push(note);
+      const { head, note } = splitNote(l);
+      // the writer prints the cable again; what else the line says is kept
+      if (leftover(head, cableWords).length) moved.push(head.slice(2));
+      // `- Unplug (Default patch): A from B; C from D.` lists the cables, a note only for what is not a jack's name
+      if (note && (!l.startsWith('- Unplug (Default patch)') || leftover(note, cableWords).length))
+        moved.push(note);
     } else readouts.push(l.slice(2));
   }
   // Pin each readout control to a line: the lines and the controls go in the same order, so each control takes the
   // next line that names it, or else stays on the line the control before it took. A line's note goes on a control
   // the line names, never on one only carried onto it, which may not be in its text at all.
-  const ids = Object.keys(st.set ?? {}).filter((id) => !isUi(def, id));
   const lineOf: Record<string, number> = {};
   const named = new Set<string>();
   let at = 0;
   for (const id of ids) {
-    // the longest name first, so `Lines Volume` is not taken for the `Volume` of the line before it
+    // the longest name first, so `Lines Volume` is not taken for the `Volume` of the line before it; a line before
+    // the one the last control took, if none after it names this one (the hand text's order is not always set's)
+    const names = (l: string, n: string) => hasWords(splitNote(l).head.toLowerCase(), n);
     for (const n of namesOf(def, id)) {
-      const found = readouts.findIndex(
-        (l, k) => k >= at && hasWords(splitNote(l).head.toLowerCase(), n)
-      );
+      let found = readouts.findIndex((l, k) => k >= at && names(l, n));
+      if (found < 0) found = readouts.findIndex((l) => names(l, n));
       if (found >= 0) {
         at = found;
         named.add(id);
@@ -125,10 +191,17 @@ export function toStepSpec(def: SynthDef, st: PresetStep): { spec: StepSpec; mov
   }
   const notes: Record<string, string> = {};
   readouts.forEach((l, k) => {
-    const { note } = splitNote(l);
+    const { head, note } = splitNote(l);
     const mine = ids.filter((id) => lineOf[id] === k && named.has(id));
-    if (!mine.length) moved.push(l);
-    else if (note) notes[mine[mine.length - 1]] = note;
+    if (!mine.length) {
+      moved.push(l);
+      return;
+    }
+    const known = ids
+      .filter((id) => lineOf[id] === k)
+      .flatMap((id) => knownOf(def, id, st.set?.[id], values));
+    if (leftover(head, known).length) moved.push(head);
+    if (note) notes[mine[mine.length - 1]] = note;
   });
   const spec: StepSpec = {
     title: st.title,
@@ -147,7 +220,7 @@ export function toStepSpec(def: SynthDef, st: PresetStep): { spec: StepSpec; mov
 export function toSoundSpec(def: SynthDef, s: Preset): { spec: SoundSpec; moved: Moved[] } {
   const moved: Moved[] = [];
   const steps = s.steps.map((st, k) => {
-    const r = toStepSpec(def, st);
+    const r = toStepSpec(def, st, presetState(def, s, k).values);
     for (const text of r.moved) moved.push({ sound: s.id, step: k, text });
     return r.spec;
   });

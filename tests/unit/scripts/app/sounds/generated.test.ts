@@ -19,6 +19,8 @@ import { writeSounds, type SoundSpec } from '@/scripts/app/sounds/lesson-writer'
 
 const written = vi.hoisted(() => new Map<string, string>());
 const made = vi.hoisted(() => [] as string[]);
+/** Files a test treats as not there yet. */
+const missing = vi.hoisted(() => new Set<string>());
 vi.mock('node:fs', async (importOriginal) => {
   const fs = await importOriginal<typeof import('node:fs')>();
   return {
@@ -27,7 +29,7 @@ vi.mock('node:fs', async (importOriginal) => {
     rmSync: (file: string) => written.delete(file),
     mkdirSync: (dir: string) => made.push(dir),
     // a spec file a test writes exists only in `written`
-    existsSync: (file: string) => written.has(file) || fs.existsSync(file),
+    existsSync: (file: string) => !missing.has(file) && (written.has(file) || fs.existsSync(file)),
   };
 });
 const prettier = vi.hoisted(() => vi.fn());
@@ -42,6 +44,7 @@ const onDisk = (id: string) =>
 beforeEach(() => {
   written.clear();
   made.length = 0;
+  missing.clear();
   prettier.mockClear();
   // the setup restores spies after each test, so each one makes its own
   log = vi.spyOn(console, 'log').mockImplementation(() => {});
@@ -79,7 +82,13 @@ describe('the libraries written from specs', () => {
     expect(def, id).not.toBeNull();
     if (!def) return;
     const { SOUNDS: specs } = await GENERATED[id]();
-    expect(writeSounds(def, specs)).toEqual(onDisk(id).sounds);
+    // against the file as parsed, not through the schema, which would strip a field added by hand
+    const raw: unknown = JSON.parse(readFileSync(join(SOUNDS, `${id}.json`), 'utf8'));
+    expect(raw).toEqual({
+      synth: id,
+      version: onDisk(id).version,
+      sounds: writeSounds(def, specs),
+    });
   });
 });
 
@@ -100,6 +109,18 @@ describe('write.ts', () => {
     expect([...written.keys()]).toEqual(
       Object.keys(GENERATED).map((id) => join(SOUNDS, `${id}.json`))
     );
+  });
+
+  it('starts a new synth’s library on its definition’s version when it has no file yet', async () => {
+    const { writeLibrary } = await import('@/scripts/app/sounds/write');
+    const file = join(SOUNDS, 'crema.json');
+    missing.add(file);
+    await writeLibrary('crema');
+    const out = z
+      .object({ synth: z.string(), version: z.number() })
+      .parse(JSON.parse(written.get(file) ?? '{}'));
+    expect(out.synth).toBe('crema');
+    expect(out.version).toBe(getSynthDef('crema')?.version);
   });
 
   it('refuses a synth whose sounds are not written from specs', async () => {

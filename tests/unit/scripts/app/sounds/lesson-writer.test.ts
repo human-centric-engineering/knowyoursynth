@@ -51,6 +51,14 @@ describe('readout', () => {
       'Texture Amp Env Attack 6 · 250 ms'
     );
   });
+  it('prints a readout whose fmt is another unit every time, even where it equals the position', () => {
+    const base = crema.controls.find((c) => c.id === 'tex_mix.volume');
+    if (base?.kind !== 'cont') throw new Error('no Texture Volume knob');
+    const semis = { ...base, id: 'x.semis', name: 'Semis', fmt: (v: number) => String(v * 2) };
+    const def: SynthDef = { ...crema, controls: [semis] };
+    expect(readout(def, 'x.semis', 0, {})).toBe('Semis 0');
+    expect(readout(def, 'x.semis', 3, {})).toBe('Semis 3 · 6');
+  });
   it('refuses a control the synth does not have', () => {
     expect(() => readout(crema, 'nope', 1, {})).toThrow('crema: no control nope');
   });

@@ -114,6 +114,46 @@ describe('toStepSpec', () => {
     expect(toStepSpec(coast, st).spec.notes).toEqual({ 'balance.amount': 'fundamental only' });
   });
 
+  it('keeps what a cable line says besides the cable', () => {
+    const st: PresetStep = {
+      title: 'Patch',
+      module: 'patch',
+      why: 'Patch.\n- Patch SQUARE to BALANCE IN, so the square replaces the triangle',
+      cables: [['j.square', 'j.balance_in']],
+    };
+    expect(toStepSpec(coast, st).moved).toEqual([
+      'Patch SQUARE to BALANCE IN, so the square replaces the triangle',
+    ]);
+  });
+
+  it('keeps prose in a readout line that has no note after a colon', () => {
+    const st: PresetStep = {
+      title: 'Dark',
+      module: 'mixer',
+      why: 'Dark.\n- BALANCE 0 (fully on the fundamental)\n- DYNAMICS 8: 2 octaves of opening',
+      set: { 'balance.amount': 0, 'dynamics.amount': 8 },
+    };
+    const { moved, spec } = toStepSpec(coast, st);
+    expect(moved).toEqual([
+      'BALANCE 0 (fully on the fundamental)',
+      'DYNAMICS 8: 2 octaves of opening',
+    ]);
+    expect(spec.notes).toBeUndefined();
+  });
+
+  it('finds a control’s line before the one the control before it took', () => {
+    const st: PresetStep = {
+      title: 'Order',
+      module: 'mixer',
+      why: 'Order.\n- BALANCE 0: fully FUND\n- DYNAMICS 8: wide open',
+      set: { 'dynamics.amount': 8, 'balance.amount': 0 },
+    };
+    expect(toStepSpec(coast, st).spec.notes).toEqual({
+      'dynamics.amount': 'wide open',
+      'balance.amount': 'fully FUND',
+    });
+  });
+
   it('drops the Default patch’s unplug list, which the writer prints again', () => {
     const st: PresetStep = {
       title: 'Clear',
@@ -143,6 +183,20 @@ describe('toSoundSpec', () => {
     expect(
       writeSounds(
         crema,
+        converted.map((c) => c.spec)
+      )
+    ).toEqual(sounds);
+  });
+
+  it('converts a library the writer wrote back to itself, a readout that names two jacks included', () => {
+    // the Subharmonicon's `RHYTHM 1 SEQ 1 lit` is a switch's readout, though it names both ends of a cable
+    const shc = defOf('subharmonicon');
+    const sounds = library('subharmonicon');
+    const converted = sounds.map((s) => toSoundSpec(shc, s));
+    expect(converted.flatMap((c) => c.moved)).toEqual([]);
+    expect(
+      writeSounds(
+        shc,
         converted.map((c) => c.spec)
       )
     ).toEqual(sounds);
