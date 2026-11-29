@@ -1608,7 +1608,8 @@ export interface OscMix {
   vpm?: number;
   /**
    * A macro oscillator model set by `OscParams.macro` ({@link MacroOscParams}): wavetable, harmonic, plucked string,
-   * formant, speech or modal resonator (the Arturia MicroFreak's). Not with `morph`.
+   * formant, speech or modal resonator (the Arturia MicroFreak's), wave bank (the Waldorf Protein's), string machine or
+   * four-operator FM (the Waldorf Crema's). Not with `morph`.
    */
   macro?: number;
 }
@@ -1694,17 +1695,28 @@ export interface OscParams {
  * - `bank`: table `table` of the wave bank (`audio/wavebank.ts`: 0–63 the Waldorf Protein's 64 tables in its order,
  *   reasoned from their names, then 64 triangle, 65 square, 66 saw); `timbre` the position in it, `shape` a chorus,
  *   `wave` unused.
+ * - `strings`: a string machine's voice (the Waldorf Crema's Streichfett engine): `wave` morphs the registration
+ *   through Violin, Viola, Cello, Brass, Organ and Choir (0, 0.2 … 1, blending between them), `timbre` the EQ from
+ *   dark (0) through the registration's own (0.5) to bright (1), `shape` the octave above mixed in (the Crema's Pitch
+ *   "Both"). The formants are fixed, as a string machine's body is, so they do not follow the key.
+ * - `fm`: four sine operators in type `algo` (0 bells, 1 keys, 2 brass, 3 bass, 4 woodwind, 5 organ; the Crema's
+ *   six), each its own algorithm, ratios and levels; `timbre` the FM amount (at 0 the carriers are pure sines), `shape`
+ *   one operator's feedback, `wave` unused. An index is held down where its sidebands would pass Nyquist.
  *
  * Oscillators 1 and 2, in any model, also take dests `wave1` / `wave2` on their `timbre`, so each can be swept on its
  * own while `mTimbre` sweeps every macro oscillator (the Protein's Wave 1 and Wave 2 matrix targets). On an oscillator
  * that also mixes `ovt` (or another wave that dest moves), the one route moves both.
  *
- * Every table, curve and range is reasoned, not measured: the MicroFreak manual describes each setting in a line.
+ * Every table, curve and range is reasoned, not measured: the MicroFreak and Crema manuals describe each setting in a
+ * line.
  */
 export interface MacroOscParams {
-  model: 'wavetable' | 'harmo' | 'pluck' | 'formant' | 'speech' | 'modal' | 'bank';
+  model:
+    'wavetable' | 'harmo' | 'pluck' | 'formant' | 'speech' | 'modal' | 'bank' | 'strings' | 'fm';
   /** `bank` only: the table, 0..66 (whole numbers). */
   table?: number;
+  /** `fm` only: the type, 0..5 (whole numbers): bells, keys, brass, bass, woodwind, organ. */
+  algo?: number;
   wave: number;
   timbre: number;
   shape: number;
@@ -2051,7 +2063,12 @@ export interface ArpParams {
 export type FxSlot =
   { alg: string; level: number; p: Record<string, number | string> } | { alg: null };
 
-/** DeepMind effects processor (poly only). `{ mode: 'bypass' }` alone when nothing is loaded. */
+/**
+ * DeepMind effects processor (poly only). `{ mode: 'bypass' }` alone when nothing is loaded. Its algorithms are the
+ * DeepMind's 35 and the Waldorf Crema's `ensemble` (AMT 0..100, TYP `Strings` / `Str+Ch` / `Chorus`) and `shimmer`
+ * (a reverb, MIX DCY COL MOD, with pitch shifters in its loop, SHM P1 P2 MODE `Single` / `Mirror` / `Double`); see
+ * `audio/dm-fx.ts`.
+ */
 export interface FxParams {
   mode: 'insert' | 'send' | 'bypass';
   /** 1..10. */

@@ -1,5 +1,5 @@
-// The macro oscillator (`mix.macro`, `OscParams.macro`, see contract.ts): six oscillator models, each played by three
-// settings, WAVE, TIMBRE and SHAPE (0..1). They are the Arturia MicroFreak's models the rest of the engine has no
+// The macro oscillator (`mix.macro`, `OscParams.macro`, see contract.ts): oscillator models, each played by three
+// settings, WAVE, TIMBRE and SHAPE (0..1). The first six are the Arturia MicroFreak's models the rest of the engine has no
 // shape for (its spec, `.context/app/synth-data/microfreak/`, parameter `osc.type`); the engine knows no MicroFreak
 // names, and a definition picks the model and sets the three values.
 //
@@ -19,11 +19,20 @@
 // - `bank`: one of the wave bank's 67 tables (`audio/wavebank.ts`: the Waldorf Protein's 64, reasoned from their names,
 //   then a triangle, square and saw), chosen by `table`; TIMBRE is the position in it and SHAPE the same chorus as
 //   `wavetable`. A table is built the first time an oscillator chooses it, in `set()` (a few milliseconds each).
+// - `strings`: a string machine's voice (the Waldorf Crema's Streichfett engine, after the Waldorf Streichfett): a saw,
+//   a square and a sub-octave square through three fixed body formants and a low-pass. WAVE morphs the registration
+//   through Violin, Viola, Cello, Brass, Organ and Choir, blending each into the next; TIMBRE is the EQ, dark to
+//   bright; SHAPE brings in the octave above (the Crema's Pitch "Both").
+// - `fm`: four sine operators in one of six types (`algo`: bells, keys, brass, bass, woodwind, organ), each its own
+//   algorithm, ratios and levels. TIMBRE is the FM amount (0 leaves the carriers as pure sines), SHAPE one operator's
+//   feedback; WAVE does nothing.
 //
 // The MicroFreak manual says what each setting does in a line and gives no tables, curves or ranges, and its tables
 // are not published, so everything here is reasoned rather than measured: the tables, the eight partial sets, the
 // vowel formants (textbook averages: Peterson and Barney, 1952), the ranges and the mode ratios. `formant`, `speech` and
 // `modal` follow the ideas of the Mutable Instruments Plaits models the MicroFreak uses (MIT licence), not their code.
+// The same holds for `strings` and `fm`: the Crema manual gives each control a line, so the registrations, the FM
+// types' algorithms, ratios and indices are reasoned from what each instrument is known for.
 //
 // One instance per oscillator; `step()` makes no allocations. The wavetables (about 4 MB, built by FFT) are built once
 // per audio thread, by the first `set()` that chooses `wavetable`: about 120 ms, measured on a laptop, so the first
@@ -351,6 +360,131 @@ const MODES = 8;
 /** The dust's strikes per second at TIMBRE 1. */
 const DUST_RATE = 400;
 
+// ─── strings ─────────────────────────────────────────────────────────────────
+
+/**
+ * One registration of the string voice: its sources (saw, square, sub-octave square), three body formants (Hz, each
+ * a band at unity peak gain, at gain `g`), how much of the source passes straight through, and the low-pass (Hz).
+ * Reasoned from what each instrument is known for, not measured: a string machine's registrations are its filters.
+ */
+interface Registration {
+  saw: number;
+  sq: number;
+  sub: number;
+  f: [number, number, number];
+  g: [number, number, number];
+  dry: number;
+  lp: number;
+}
+/** Violin, Viola, Cello, Brass, Organ, Choir: WAVE moves through them in this order, each blending into the next. */
+export const REGISTRATIONS: Registration[] = [
+  // Violin: thin and bright, the bridge hill near 3 kHz
+  { saw: 1, sq: 0, sub: 0, f: [300, 1000, 2900], g: [0.4, 0.25, 0.9], dry: 0.55, lp: 9000 },
+  // Viola: rounder, its body lower
+  { saw: 1, sq: 0, sub: 0, f: [250, 800, 2200], g: [0.6, 0.5, 0.55], dry: 0.65, lp: 6500 },
+  // Cello: dark, with the sub-octave for weight
+  { saw: 1, sq: 0, sub: 0.45, f: [200, 600, 1500], g: [0.8, 0.5, 0.3], dry: 0.75, lp: 4000 },
+  // Brass: a strong band in the middle
+  { saw: 1, sq: 0, sub: 0, f: [500, 1200, 2500], g: [0.35, 1, 0.45], dry: 0.55, lp: 5000 },
+  // Organ: a square (odd harmonics) and its sub, no body
+  { saw: 0, sq: 1, sub: 0.3, f: [500, 1200, 2500], g: [0, 0, 0], dry: 1, lp: 7000 },
+  // Choir: the vowel "ah" (Peterson and Barney's averages for a man's voice), little of the source itself
+  { saw: 0.55, sq: 0.45, sub: 0, f: [730, 1090, 2440], g: [1, 0.7, 0.4], dry: 0.15, lp: 3500 },
+];
+const STR_BW = [80, 120, 200];
+
+/** The band-limited step a saw or square takes at its reset (polyBLEP), for a phase `t` and increment `dt`. */
+function blep(t: number, dt: number): number {
+  if (t < dt) {
+    const x = t / dt;
+    return x + x - x * x - 1;
+  }
+  if (t > 1 - dt) {
+    const x = (t - 1) / dt;
+    return x * x + x + x + 1;
+  }
+  return 0;
+}
+
+// ─── fm ──────────────────────────────────────────────────────────────────────
+
+/**
+ * One FM type: each operator's frequency ratio and carrier level (0 for a modulator), the modulations (`from` →
+ * `to`, `from` always the higher operator, at an index in radians at FM amount 1), and the operator fed back into
+ * itself with its index at feedback 1.
+ */
+interface FmType {
+  ratio: [number, number, number, number];
+  level: [number, number, number, number];
+  mods: [number, number, number][];
+  fb: [number, number];
+}
+/** Bells, keys, brass, bass, woodwind, organ: the Crema's six FM types, each reasoned from the classic recipe. */
+export const FM_TYPES: FmType[] = [
+  // bells: two pairs at inharmonic ratios
+  {
+    ratio: [1, 3.5, 2, 7.1],
+    level: [0.6, 0, 0.4, 0],
+    mods: [
+      [1, 0, 4],
+      [3, 2, 3],
+    ],
+    fb: [3, 0.6],
+  },
+  // keys: an electric piano, a body pair and a tine pair high above it
+  {
+    ratio: [1, 1, 1, 14],
+    level: [0.7, 0, 0.3, 0],
+    mods: [
+      [1, 0, 2.5],
+      [3, 2, 3],
+    ],
+    fb: [1, 0.5],
+  },
+  // brass: a stack of three on one carrier, all at the note
+  {
+    ratio: [1, 1, 1, 2],
+    level: [1, 0, 0, 0],
+    mods: [
+      [2, 1, 2],
+      [1, 0, 3],
+      [3, 0, 1],
+    ],
+    fb: [2, 0.8],
+  },
+  // bass: a stack on the note, with a sub-octave carrier under it
+  {
+    ratio: [1, 1, 3, 0.5],
+    level: [0.75, 0, 0, 0.3],
+    mods: [
+      [2, 1, 1.5],
+      [1, 0, 3],
+    ],
+    fb: [2, 0.6],
+  },
+  // woodwind: a modulator at twice the note gives odd harmonics, as a clarinet has; a breath pair above
+  {
+    ratio: [1, 2, 3, 1],
+    level: [0.8, 0, 0.2, 0],
+    mods: [
+      [1, 0, 1.8],
+      [3, 2, 1],
+    ],
+    fb: [1, 0.4],
+  },
+  // organ: three carriers as drawbars (the note, an octave up, two up), one modulator over all of them
+  {
+    ratio: [1, 2, 4, 1],
+    level: [0.45, 0.3, 0.2, 0],
+    mods: [
+      [3, 0, 1.2],
+      [3, 1, 0.8],
+      [3, 2, 0.5],
+    ],
+    fb: [3, 0.7],
+  },
+];
+
 // ─── the oscillator ──────────────────────────────────────────────────────────
 
 export interface MacroOsc {
@@ -425,6 +559,13 @@ export function createMacroOsc(sr: number): MacroOsc {
     mY2.fill(0);
     mInc = -1;
     mExcLp = 0;
+    stIc1.fill(0);
+    stIc2.fill(0);
+    stW = -1;
+    stFlip = false;
+    fmPh.fill(0);
+    fmY.fill(0);
+    fmFb1 = fmFb2 = 0;
   }
 
   /** The chorus for `wavetable` and `harmo`: two copies about ±0.6 % (10 cents) out, mixed in by SHAPE. */
@@ -744,6 +885,152 @@ export function createMacroOsc(sr: number): MacroOsc {
     return soft(y);
   }
 
+  // strings: three formant bands and a low-pass (state-variable filters), their coefficients and the settings they
+  // were worked out for, and the sub-octave's half of the cycle
+  const stIc1 = new Float64Array(4),
+    stIc2 = new Float64Array(4),
+    stA1 = new Float64Array(4),
+    stA2 = new Float64Array(4),
+    stA3 = new Float64Array(4),
+    stK = new Float64Array(4),
+    stG = new Float64Array(3);
+  let stW = -1,
+    stT = -1,
+    stWait = 0,
+    stSaw = 0,
+    stSq = 0,
+    stSub = 0,
+    stDry = 0,
+    stNorm = 1,
+    stFlip = false;
+  function stringCoefs(w: number, t: number): void {
+    const pos = w * (REGISTRATIONS.length - 1);
+    const i0 = Math.min(REGISTRATIONS.length - 2, Math.floor(pos));
+    const fr = pos - i0;
+    const a = REGISTRATIONS[i0],
+      b = REGISTRATIONS[i0 + 1];
+    const mix = (x: number, y: number) => x + (y - x) * fr;
+    stSaw = mix(a.saw, b.saw);
+    stSq = mix(a.sq, b.sq);
+    stSub = mix(a.sub, b.sub);
+    stDry = mix(a.dry, b.dry);
+    let gs = stDry;
+    // filter k: 0..2 the formant bands, 3 the low-pass (TIMBRE moves it 1.5 octaves either way of the registration's)
+    for (let k = 0; k < 4; k++) {
+      let hz =
+        k < 3
+          ? Math.exp(mix(Math.log(a.f[k]), Math.log(b.f[k])))
+          : Math.exp(mix(Math.log(a.lp), Math.log(b.lp))) * Math.pow(2, (t - 0.5) * 3);
+      if (hz > sr * 0.45) hz = sr * 0.45;
+      const g = Math.tan((Math.PI * hz) / sr);
+      const kk = k < 3 ? Math.min(2, STR_BW[k] / hz) : Math.SQRT2;
+      const a1 = 1 / (1 + g * (g + kk));
+      stK[k] = kk;
+      stA1[k] = a1;
+      stA2[k] = g * a1;
+      stA3[k] = g * g * a1;
+      if (k < 3) {
+        stG[k] = mix(a.g[k], b.g[k]);
+        gs += stG[k];
+      }
+    }
+    // the bands and the dry source can all peak together, so their sum is held to 1
+    stNorm = 0.9 / Math.max(1, gs);
+  }
+  function strings(
+    inc: number,
+    phase: number,
+    w: number,
+    t: number,
+    s: number,
+    wrapped: boolean
+  ): number {
+    // the coefficients are worked out again when WAVE or TIMBRE moves, no more than every COEF_EVERY samples
+    if ((w !== stW || t !== stT) && (stW < 0 || stWait-- <= 0)) {
+      stWait = COEF_EVERY - 1;
+      stW = w;
+      stT = t;
+      stringCoefs(w, t);
+    }
+    if (wrapped) stFlip = !stFlip;
+    const dt = Math.min(0.5, inc);
+    // the saw and square at the note, the sub-octave square on every other cycle of it, the saw an octave up
+    let src = 0;
+    if (stSaw) src += (2 * phase - 1 - blep(phase, dt)) * stSaw;
+    if (stSq) {
+      let p2 = phase + 0.5;
+      p2 -= Math.floor(p2);
+      src += ((phase < 0.5 ? 1 : -1) + blep(phase, dt) - blep(p2, dt)) * stSq;
+    }
+    if (stSub) {
+      const sp = (phase + (stFlip ? 1 : 0)) / 2;
+      let sp2 = sp + 0.5;
+      sp2 -= Math.floor(sp2);
+      src += ((sp < 0.5 ? 1 : -1) + blep(sp, dt / 2) - blep(sp2, dt / 2)) * stSub;
+    }
+    if (s > 0 && inc < 0.25) {
+      let op = phase * 2;
+      op -= Math.floor(op);
+      src += (2 * op - 1 - blep(op, dt * 2)) * s;
+    }
+    src /= Math.max(1, stSaw + stSq + stSub + s);
+    let y = src * stDry;
+    for (let k = 0; k < 3; k++) {
+      const v3 = src - stIc2[k];
+      const v1 = stA1[k] * stIc1[k] + stA2[k] * v3;
+      const v2 = stIc2[k] + stA2[k] * stIc1[k] + stA3[k] * v3;
+      stIc1[k] = 2 * v1 - stIc1[k];
+      stIc2[k] = 2 * v2 - stIc2[k];
+      y += v1 * stK[k] * stG[k];
+    }
+    // the low-pass over the whole
+    const v3 = y - stIc2[3];
+    const v1 = stA1[3] * stIc1[3] + stA2[3] * v3;
+    const v2 = stIc2[3] + stA2[3] * stIc1[3] + stA3[3] * v3;
+    stIc1[3] = 2 * v1 - stIc1[3];
+    stIc2[3] = 2 * v2 - stIc2[3];
+    return v2 * stNorm;
+  }
+
+  // fm: each operator's phase, its last output, and the feedback operator's two last outputs
+  const fmPh = new Float64Array(4),
+    fmY = new Float64Array(4);
+  let fmType: FmType = FM_TYPES[0],
+    fmFb1 = 0,
+    fmFb2 = 0;
+  function fm(inc: number, t: number, s: number): number {
+    const ty = fmType;
+    let out = 0,
+      lv = 0;
+    // operators from the top down, so every modulator has its sample before the operator it modulates
+    for (let k = 3; k >= 0; k--) {
+      const fk = inc * ty.ratio[k];
+      let pm = 0;
+      for (let j = 0; t > 0 && j < ty.mods.length; j++) {
+        const m = ty.mods[j];
+        if (m[1] !== k) continue;
+        // an index held where the sidebands (about index + 1 of them) would pass Nyquist
+        const fmod = inc * ty.ratio[m[0]];
+        const lim = fmod > 0 ? Math.max(0, (0.45 - fk) / fmod - 1) : 0;
+        pm += fmY[m[0]] * Math.min(m[2] * t, lim);
+      }
+      if (k === ty.fb[0] && s > 0) pm += ((fmFb1 + fmFb2) / 2) * ty.fb[1] * s * Math.PI;
+      fmPh[k] += fk;
+      fmPh[k] -= Math.floor(fmPh[k]);
+      const y = sinT(fmPh[k] + pm / TWO_PI);
+      fmY[k] = y;
+      if (k === ty.fb[0]) {
+        fmFb2 = fmFb1;
+        fmFb1 = y;
+      }
+      if (ty.level[k]) {
+        out += y * ty.level[k] * nyq(fk);
+        lv += ty.level[k];
+      }
+    }
+    return (out * 0.9) / Math.max(1, lv);
+  }
+
   let lastPhase = 0;
   return {
     set(q) {
@@ -751,6 +1038,8 @@ export function createMacroOsc(sr: number): MacroOsc {
       model = q.model;
       if (model === 'wavetable') buildWavetables();
       if (model === 'bank') bank = bankTable(q.table ?? 0);
+      if (model === 'fm')
+        fmType = FM_TYPES[Math.max(0, Math.min(FM_TYPES.length - 1, Math.round(q.algo ?? 0) || 0))];
       if (model === 'pluck' && !ks) ks = new Float32Array(KS_N);
     },
     reset: clear,
@@ -775,6 +1064,10 @@ export function createMacroOsc(sr: number): MacroOsc {
           return speech(inc, phase, w, t, s);
         case 'modal':
           return modal(inc, w, t, s, hit);
+        case 'strings':
+          return strings(inc, phase, w, t, s, wrapped);
+        case 'fm':
+          return fm(inc, t, s);
       }
       return 0;
     },

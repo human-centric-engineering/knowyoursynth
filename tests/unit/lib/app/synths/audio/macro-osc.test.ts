@@ -1,6 +1,6 @@
 /**
  * The macro oscillator in the sound engine (`mix.macro`): the MicroFreak's wavetable, harmonic, plucked string,
- * formant, speech and modal models.
+ * formant, speech and modal models, and the Waldorf Crema's string machine and four-operator FM.
  *
  * Each model is heard through an open voice (one oscillator, the SVF wide open, the VCA held open), so what comes out
  * is the oscillator. For each one: it sounds, it stays under full scale, each of its three settings changes it, and
@@ -19,7 +19,7 @@ import type {
   MacroOscParams,
   OscParams,
 } from '@/lib/app/synths/contract';
-import { createMacroOsc } from '@/lib/app/synths/audio/macro-osc';
+import { createMacroOsc, FM_TYPES, REGISTRATIONS } from '@/lib/app/synths/audio/macro-osc';
 import {
   BANK_BASIC,
   BANK_TABLES,
@@ -37,7 +37,7 @@ const F0 = 220;
 const SEED = 7;
 
 type Model = MacroOscParams['model'];
-const MODELS: Model[] = ['wavetable', 'harmo', 'pluck', 'formant', 'speech', 'modal'];
+const MODELS: Model[] = ['wavetable', 'harmo', 'pluck', 'formant', 'speech', 'modal', 'strings'];
 
 const osc = (q: MacroOscParams): OscParams => ({
   level: 0.4,
@@ -112,8 +112,9 @@ describe.each(MODELS)('macro oscillator %s', (model) => {
   it.each(['wave', 'timbre', 'shape'] as const)('responds to %s', (key) => {
     const lo = play({ ...at(model), [key]: 0.15 });
     const hi = play({ ...at(model), [key]: 0.85 });
-    // the two settings differ by much more than the seeded noise any model adds is allowed to
-    expect(maxDiff(lo, hi)).toBeGreaterThan(0.05);
+    // the two settings differ by much more than the seeded noise any model adds is allowed to (the strings' octave
+    // above, its SHAPE, comes in through the registration's formants and low-pass, so it moves the peak less)
+    expect(maxDiff(lo, hi)).toBeGreaterThan(model === 'strings' && key === 'shape' ? 0.03 : 0.05);
   });
 
   it.each([
@@ -503,5 +504,109 @@ describe('mix.macro switched off and on in the voice', () => {
     // ringing before, then off; switched on again with no new note, the long string does not come back
     expect(rms(b, 0, 4800)).toBeGreaterThan(0.01);
     expect(rms(b, 12000, 19200)).toBeLessThan(1e-4);
+  });
+});
+
+describe('strings', () => {
+  it('has the six registrations, Violin to Choir', () => {
+    expect(REGISTRATIONS).toHaveLength(6);
+  });
+
+  it('the registration morph moves the spectrum: the violin is brighter than the cello, the organ has no even harmonics', () => {
+    const violin = play(at('strings', 0, 0.5, 0));
+    const cello = play(at('strings', 0.4, 0.5, 0));
+    const organ = play(at('strings', 0.8, 0.5, 0));
+    const bright = (b: Float32Array) => band(b, 2000, 4000) / band(b, 150, 500);
+    expect(bright(violin)).toBeGreaterThan(bright(cello) * 4);
+    // the cello has its sub-octave
+    expect(power(cello, F0 / 2)).toBeGreaterThan(power(violin, F0 / 2) * 100);
+    // the organ's square: the second harmonic far below the third
+    expect(power(organ, 2 * F0)).toBeLessThan(power(organ, 3 * F0) * 0.05);
+  });
+
+  it('blends between neighbouring registrations rather than jumping', () => {
+    // half way from Violin to Viola is between the two in brightness
+    const bright = (w: number) => {
+      const b = play(at('strings', w, 0.5, 0));
+      return band(b, 2000, 4000) / band(b, 150, 500);
+    };
+    const [a, mid, b] = [bright(0), bright(0.1), bright(0.2)];
+    expect(mid).toBeLessThan(Math.max(a, b));
+    expect(mid).toBeGreaterThan(Math.min(a, b));
+  });
+
+  it('TIMBRE brightens, SHAPE brings in the octave above', () => {
+    const dark = play(at('strings', 0, 0, 0));
+    const lit = play(at('strings', 0, 1, 0));
+    expect(band(lit, 5000, 9000)).toBeGreaterThan(band(dark, 5000, 9000) * 4);
+    const base = play(at('strings', 0.8, 0.5, 0));
+    const both = play(at('strings', 0.8, 0.5, 1));
+    // the organ's square has no second harmonic of its own, so the octave up is what puts one there
+    expect(power(both, 2 * F0)).toBeGreaterThan(power(base, 2 * F0) * 20);
+  });
+
+  it('stays band-limited high up the keyboard', () => {
+    const b = play(at('strings', 0, 1, 1), [], 108);
+    expect(allFinite(b)).toBe(true);
+    expect(peak(b)).toBeLessThan(1);
+    expect(band(b, 200, 3000)).toBeLessThan(power(b, 4186.01) * 1e-2);
+  });
+});
+
+describe('fm', () => {
+  const fmAt = (algo: number, timbre: number, shape = 0): MacroOscParams => ({
+    model: 'fm',
+    algo,
+    wave: 0,
+    timbre,
+    shape,
+  });
+
+  it.each(Array.from({ length: FM_TYPES.length }, (_, i) => i))(
+    'type %i sounds under full scale at every amount and feedback',
+    (algo) => {
+      for (const [t, s] of [
+        [0, 0],
+        [0.5, 0.5],
+        [1, 1],
+      ]) {
+        const b = play(fmAt(algo, t, s), [], NOTE, 9600);
+        expect(allFinite(b)).toBe(true);
+        expect(rms(b)).toBeGreaterThan(0.01);
+        expect(peak(b)).toBeLessThan(1);
+      }
+    }
+  );
+
+  it('has six types, each modulating only from a higher operator down', () => {
+    expect(FM_TYPES).toHaveLength(6);
+    for (const ty of FM_TYPES) for (const [from, to] of ty.mods) expect(from).toBeGreaterThan(to);
+  });
+
+  it('at amount 0 the keys are a pure sine; the amount adds sidebands', () => {
+    const pure = play(fmAt(1, 0));
+    const rich = play(fmAt(1, 0.8));
+    // (the voice itself adds a trace of distortion, well under this)
+    expect(power(pure, 2 * F0) + power(pure, 3 * F0)).toBeLessThan(power(pure, F0) * 1e-3);
+    expect(power(rich, 2 * F0) + power(rich, 3 * F0)).toBeGreaterThan(power(rich, F0) * 0.05);
+  });
+
+  it('feedback changes the sound, and the types differ', () => {
+    expect(maxDiff(play(fmAt(2, 0.5, 0)), play(fmAt(2, 0.5, 1)))).toBeGreaterThan(0.05);
+    expect(maxDiff(play(fmAt(0, 0.5)), play(fmAt(1, 0.5)))).toBeGreaterThan(0.05);
+  });
+
+  it('dest mTimbre moves the amount as the knob does, and out-of-range types are held to the ends', () => {
+    const knob = play(fmAt(3, 0.7));
+    const routed = play(fmAt(3, 0.2), [{ src: 'one', dst: 'mTimbre', amt: 0.5 }]);
+    expect(maxDiff(knob, routed)).toBeLessThan(1e-4);
+    expect(maxDiff(play(fmAt(99, 0.5)), play(fmAt(5, 0.5)))).toBeLessThan(1e-9);
+    expect(maxDiff(play(fmAt(-3, 0.5)), play(fmAt(0, 0.5)))).toBeLessThan(1e-9);
+  });
+
+  it('holds its index down high up the keyboard, so nothing folds back below the note', () => {
+    const b = play(fmAt(0, 1, 1), [], 108);
+    expect(allFinite(b)).toBe(true);
+    expect(band(b, 200, 3000)).toBeLessThan(power(b, 4186.01) * 1e-2);
   });
 });

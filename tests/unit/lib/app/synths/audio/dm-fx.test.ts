@@ -371,6 +371,9 @@ const DEFAULTS: Record<string, Record<string, number | string>> = {
     HIC: 10000,
   },
   rotaryspkr: { LOS: 0.7, HIS: 6.5, ACC: 50, DIS: 40, BAL: 0, MIX: 100, MOT: 'RUN', SPD: 'SLOW' },
+  // the Waldorf Crema's two
+  ensemble: { AMT: 60, TYP: 'Strings' },
+  shimmer: { MIX: 40, DCY: 3, COL: 0, MOD: 20, SHM: 50, P1: 12, P2: 7, MODE: 'Single' },
 };
 
 const SR = 48000;
@@ -491,11 +494,16 @@ const VARIANTS: [string, Record<string, number | string>][] = [
   ]),
   ['rotaryspkr', { ...DEFAULTS.rotaryspkr, SPD: 'FAST' }],
   ['rotaryspkr', { ...DEFAULTS.rotaryspkr, MOT: 'STOP' }],
+  ['ensemble', { ...DEFAULTS.ensemble, TYP: 'Str+Ch' }],
+  ['ensemble', { ...DEFAULTS.ensemble, TYP: 'Chorus' }],
+  ['ensemble', { ...DEFAULTS.ensemble, TYP: 'Unknown' }],
+  ['shimmer', { ...DEFAULTS.shimmer, MODE: 'Mirror', COL: -5 }],
+  ['shimmer', { ...DEFAULTS.shimmer, MODE: 'Double', COL: 5, MOD: 0 }],
 ];
 
 describe('FX_FACTORY', () => {
-  it('has the 35 DeepMind algorithms, each with a default parameter set here', () => {
-    expect(Object.keys(FX_FACTORY)).toHaveLength(35);
+  it('has the 35 DeepMind algorithms and the Crema’s two, each with a default parameter set here', () => {
+    expect(Object.keys(FX_FACTORY)).toHaveLength(37);
     expect(Object.keys(FX_FACTORY).sort()).toEqual(Object.keys(DEFAULTS).sort());
   });
 });
@@ -601,5 +609,101 @@ describe('routing', () => {
     const good = testSignal().subarray(0, 128);
     engine.process(good, l, r, 128);
     expect(finite(l) && finite(r)).toBe(true);
+  });
+});
+
+describe('the Crema’s ensemble and shimmer', () => {
+  /** A slot of `alg` with `p` as given (MIX left as it is), rendered over `len` samples of `input`. */
+  function long(alg: string, p: Record<string, number | string>, input: Float32Array) {
+    vi.spyOn(Math, 'random').mockImplementation(seeded(5));
+    const engine = createFx(SR);
+    engine.set({
+      mode: 'insert',
+      routing: 1,
+      slots: [{ alg, level: 1, p }, { alg: null }, { alg: null }, { alg: null }],
+    });
+    const len = input.length;
+    const l = new Float32Array(len),
+      r = new Float32Array(len);
+    for (let o = 0; o < len; o += 128) {
+      const n = Math.min(128, len - o);
+      engine.process(input.subarray(o, o + n), l.subarray(o, o + n), r.subarray(o, o + n), n);
+    }
+    vi.restoreAllMocks();
+    return { l, r };
+  }
+  /** A sine at `hz` for `on` samples of `len`, then silence. */
+  function tone(hz: number, len: number, on = len): Float32Array {
+    const x = new Float32Array(len);
+    for (let i = 0; i < on; i++) x[i] = 0.5 * Math.sin((2 * Math.PI * hz * i) / SR);
+    return x;
+  }
+  /** Power at `hz` over `from`..`to` (Goertzel, Hann-windowed). */
+  function power(b: Float32Array, hz: number, from: number, to: number): number {
+    const n = to - from;
+    const c = 2 * Math.cos((2 * Math.PI * hz) / SR);
+    let s1 = 0,
+      s2 = 0;
+    for (let i = from; i < to; i++) {
+      const win = 0.5 - 0.5 * Math.cos((2 * Math.PI * (i - from)) / (n - 1));
+      const s0 = b[i] * win + c * s1 - s2;
+      s2 = s1;
+      s1 = s0;
+    }
+    return (s1 * s1 + s2 * s2 - c * s1 * s2) / n ** 2;
+  }
+  const rmsOf = (b: Float32Array, from: number, to: number): number => {
+    let s = 0;
+    for (let i = from; i < to; i++) s += b[i] * b[i];
+    return Math.sqrt(s / (to - from));
+  };
+
+  it('the ensemble at amount 0 is the dry sound, and each type sweeps the sound its own way', () => {
+    const x = tone(330, 24000);
+    const dry = long('ensemble', { AMT: 0, TYP: 'Strings' }, x);
+    expect(same(dry.l, x) && same(dry.r, x)).toBe(true);
+    const outs = ['Strings', 'Str+Ch', 'Chorus'].map((TYP) =>
+      long('ensemble', { AMT: 100, TYP }, x)
+    );
+    for (const o of outs) {
+      expect(finite(o.l) && finite(o.r)).toBe(true);
+      // the three lines are spread, so the two sides differ
+      expect(same(o.l, o.r)).toBe(false);
+    }
+    expect(same(outs[0].l, outs[1].l)).toBe(false);
+    expect(same(outs[1].l, outs[2].l)).toBe(false);
+  });
+
+  const SHIM = { MIX: 100, DCY: 4, COL: 0, MOD: 0, P1: 12, P2: 7, MODE: 'Single' };
+  const LEN = 3 * SR;
+  const burst = () => tone(440, LEN, SR / 4);
+
+  it('the shimmer puts the interval into the tail, and at 0 is the plain reverb', () => {
+    const plain = long('shimmer', { ...SHIM, SHM: 0 }, burst());
+    const up = long('shimmer', { ...SHIM, SHM: 100 }, burst());
+    const from = SR,
+      to = 2 * SR;
+    // an octave up (+12) climbs round the loop: 880 Hz grows against 440 Hz
+    const ratio = (o: { l: Float32Array }) => power(o.l, 880, from, to) / power(o.l, 440, from, to);
+    expect(ratio(up)).toBeGreaterThan(ratio(plain) * 10);
+    // a fifth down in Mirror also shows below the note
+    const mirror = long('shimmer', { ...SHIM, P1: 12, SHM: 100, MODE: 'Mirror' }, burst());
+    expect(power(mirror.l, 220, from, to)).toBeGreaterThan(power(up.l, 220, from, to) * 4);
+  });
+
+  it('the shimmer’s tail still dies away at full shimmer and the longest decay', () => {
+    const o = long(
+      'shimmer',
+      { ...SHIM, DCY: 20, SHM: 100, MODE: 'Double' },
+      tone(440, 6 * SR, SR / 4)
+    );
+    expect(finite(o.l) && finite(o.r)).toBe(true);
+    expect(rmsOf(o.l, 5 * SR, 6 * SR)).toBeLessThan(rmsOf(o.l, SR / 4, SR));
+  });
+
+  it('nothing of the shimmer is heard with the reverb at 0', () => {
+    const x = burst();
+    const o = long('shimmer', { ...SHIM, MIX: 0, SHM: 100 }, x);
+    expect(same(o.l, x)).toBe(true);
   });
 });
