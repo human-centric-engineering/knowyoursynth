@@ -7,7 +7,7 @@
  *
  * It refuses to overwrite a spec file: after conversion the specs are the source. See `.context/app/sound-specs.md`.
  */
-import { existsSync, mkdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { getSynthDef } from '@/lib/app/synths/defs';
@@ -21,20 +21,27 @@ export function convertSynth(id: string, task: string): { file: string; moved: s
   if (!def) throw new Error(`no synth ${id}`);
   const dir = join(ROOT, 'scripts', 'app', 'sounds', id);
   const file = join(dir, 'sounds.ts');
-  if (existsSync(file) || id in GENERATED || OWN_WRITERS.includes(id))
-    throw new Error(`${id}'s sounds are written from specs already: its specs are the source now`);
+  const already = `${id}'s sounds are written from specs already: its specs are the source now`;
+  if (id in GENERATED || OWN_WRITERS.includes(id)) throw new Error(already);
   const lib = join(ROOT, 'prisma', 'seeds', 'app-knowyoursynth', 'data', 'sounds', `${id}.json`);
   const sounds = libraryOf(def, JSON.parse(readFileSync(lib, 'utf8')));
   const converted = sounds.map((s) => toSoundSpec(def, s));
   mkdirSync(dir, { recursive: true });
-  writeFileSync(
-    file,
-    specSource(
-      def,
-      converted.map((c) => c.spec),
-      task
-    )
-  );
+  // `wx`: the write itself refuses a spec file that is there, so nothing can come between a check and the write
+  try {
+    writeFileSync(
+      file,
+      specSource(
+        def,
+        converted.map((c) => c.spec),
+        task
+      ),
+      { flag: 'wx' }
+    );
+  } catch (e) {
+    if (e instanceof Error && 'code' in e && e.code === 'EEXIST') throw new Error(already);
+    throw e;
+  }
   try {
     execFileSync('npx', ['prettier', '--write', file], { cwd: ROOT, stdio: 'ignore' });
   } catch (e) {

@@ -21,15 +21,26 @@ const written = vi.hoisted(() => new Map<string, string>());
 const made = vi.hoisted(() => [] as string[]);
 /** Files a test treats as not there yet. */
 const missing = vi.hoisted(() => new Set<string>());
+/** Files a test cannot read or write at all (not merely absent). */
+const broken = vi.hoisted(() => new Set<string>());
 vi.mock('node:fs', async (importOriginal) => {
   const fs = await importOriginal<typeof import('node:fs')>();
   return {
     ...fs,
-    writeFileSync: (file: string, text: string) => written.set(file, text),
+    writeFileSync: (file: string, text: string, opts?: { flag?: string }) => {
+      // `wx` refuses a file that is there, as the real one does; a file a test writes exists only in `written`
+      if (broken.has(file)) throw Object.assign(new Error(`EACCES: ${file}`), { code: 'EACCES' });
+      if (opts?.flag === 'wx' && (written.has(file) || fs.existsSync(file)))
+        throw Object.assign(new Error(`EEXIST: ${file}`), { code: 'EEXIST' });
+      written.set(file, text);
+    },
     rmSync: (file: string) => written.delete(file),
     mkdirSync: (dir: string) => made.push(dir),
-    // a spec file a test writes exists only in `written`
-    existsSync: (file: string) => !missing.has(file) && (written.has(file) || fs.existsSync(file)),
+    readFileSync: (file: string, enc: BufferEncoding) => {
+      if (missing.has(file)) throw Object.assign(new Error(`ENOENT: ${file}`), { code: 'ENOENT' });
+      if (broken.has(file)) throw Object.assign(new Error(`EACCES: ${file}`), { code: 'EACCES' });
+      return fs.readFileSync(file, enc);
+    },
   };
 });
 const prettier = vi.hoisted(() => vi.fn());
@@ -45,6 +56,7 @@ beforeEach(() => {
   written.clear();
   made.length = 0;
   missing.clear();
+  broken.clear();
   prettier.mockClear();
   // the setup restores spies after each test, so each one makes its own
   log = vi.spyOn(console, 'log').mockImplementation(() => {});
@@ -121,6 +133,13 @@ describe('write.ts', () => {
       .parse(JSON.parse(written.get(file) ?? '{}'));
     expect(out.synth).toBe('crema');
     expect(out.version).toBe(getSynthDef('crema')?.version);
+  });
+
+  it('stops on a library file it cannot read, rather than starting the synth afresh', async () => {
+    const { writeLibrary } = await import('@/scripts/app/sounds/write');
+    broken.add(join(SOUNDS, 'crema.json'));
+    await expect(writeLibrary('crema')).rejects.toThrow('EACCES');
+    expect(written.size).toBe(0);
   });
 
   it('refuses a synth whose sounds are not written from specs', async () => {
@@ -212,6 +231,20 @@ describe('convert-synth.ts', () => {
   it('refuses to overwrite specs, which are the source once written', async () => {
     const { convertSynth } = await import('@/scripts/app/sounds/convert-synth');
     expect(() => convertSynth('crema', 't-0')).toThrow('its specs are the source now');
+  });
+
+  it('refuses to write over a spec file that is there, by the write itself', async () => {
+    const { convertSynth } = await import('@/scripts/app/sounds/convert-synth');
+    convertSynth('0-coast', 't-0');
+    expect(() => convertSynth('0-coast', 't-0')).toThrow(
+      "0-coast's sounds are written from specs already"
+    );
+  });
+
+  it('stops on a spec file it cannot write', async () => {
+    const { convertSynth } = await import('@/scripts/app/sounds/convert-synth');
+    broken.add(join(process.cwd(), 'scripts/app/sounds/0-coast/sounds.ts'));
+    expect(() => convertSynth('0-coast', 't-0')).toThrow('EACCES');
   });
 
   it('refuses a synth whose specs are in a writer of its own', async () => {
