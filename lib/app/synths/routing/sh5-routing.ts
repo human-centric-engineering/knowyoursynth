@@ -217,6 +217,7 @@ function edges(): RoutingEdge[] {
       signal: 'cv',
       label: 'cutoff',
       when: eq('vcf.mod_src', v),
+      // near enough `vcfModOct`'s curve through the guide's marks, which no single power fits: dark at 0, faint low down
       levels: [{ id: 'vcf.mod', pow: 2 }],
     })
   );
@@ -408,7 +409,7 @@ export function sh5Routing(variant: Variant): SynthRouting {
           'vco.sync',
         ],
         description:
-          'Triangle, sawtooth, square or a pulse of 50 to 98 %, set by hand or swept by an LFO. Its SYNC switch locks VCO-2 to it.',
+          'Triangle, sawtooth, square or a pulse of 50 to 97 %, set by hand or swept by an LFO. Its SYNC switch locks VCO-2 to it.',
         specs: [
           { label: 'Range', value: '32′ to 2′' },
           { label: 'Pitch', value: '±7 semitones' },
@@ -484,7 +485,12 @@ export function sh5Routing(variant: Variant): SynthRouting {
           'Low-pass, band-pass or high-pass, with resonance that oscillates above 8, moved by the keys, an envelope and an LFO or the sample and hold.',
         specs: [
           { label: 'Cutoff', value: ms5 ? '35 Hz to 20 kHz' : '20 Hz to 20 kHz' },
-          { label: 'Slopes', value: ms5 ? '4-pole low-pass, 1-pole high-pass' : 'not given' },
+          {
+            label: 'Slopes',
+            value: ms5
+              ? '4-pole low-pass, 1-pole high-pass'
+              : '4-pole low-pass, 1-pole high-pass (the MS-5’s figure)',
+          },
         ],
       },
       {
@@ -527,7 +533,7 @@ export function sh5Routing(variant: Variant): SynthRouting {
           'Attack, decay, sustain and release, for the VCF, the VCA and VCO-2’s pitch and pulse width.',
         specs: [
           { label: 'Attack', value: ms5 ? '0 to 10 s' : '0 to 7 s' },
-          { label: 'Decay', value: ms5 ? '0 to 15 s' : 'not given' },
+          { label: 'Decay', value: ms5 ? '0 to 15 s' : '0 to 15 s (the MS-5’s figure)' },
           { label: 'Release', value: '0 to 15 s' },
         ],
       },

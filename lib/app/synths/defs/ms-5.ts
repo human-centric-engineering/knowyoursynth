@@ -172,7 +172,7 @@ jack('j.exprIn', SX(19), 'EXPR IN', {
   dest: 'out1In',
   amt: 1,
   name: 'EXPRESSION INPUT',
-  help: 'The return of that loop, into HOLD and PANNING and on to the outputs. A cable here takes the place of the VCA’s own output.',
+  help: 'The return of that loop, into PANNING and on to the outputs. A cable here takes the place of the VCA’s own output.',
 });
 
 // ── The controllers, beside the faceplate ─────────────────────────────────
@@ -521,7 +521,7 @@ jacks.push({
   dir: 'out',
   signal: 'out',
   name: 'PHONES',
-  help: 'Headphones, at the level the PHONES slider above it sets.',
+  help: 'Headphones. The PHONES slider above it is not modelled here; a cable takes the VCA’s output before OUT LEVEL.',
 });
 decor.push({ t: 'led', x: FX(1407), y: FY(309), r: 3.5, color: 'amber', litWhen: 'power' });
 label(1407, 324, 'POWER', 6.5);

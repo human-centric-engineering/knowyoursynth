@@ -8,7 +8,7 @@
       "label": "MS-5",
       "instrument": "behringer-ms-5",
       "synth": "ms-5",
-      "differences": "Behringer’s reproduction of the SH-5’s circuit, developed with Rob Keeble of AMSynths, in a smaller case with a hinged panel and 37 keys. It adds MIDI, USB, auto-tune and settings edited in the SynthTribe app, lengthens the envelopes’ attack to 10 seconds and widens TUNE to two semitones each way. Its guide lists VCO-1’s pulse width on LFO-2’s triangle and square but not LFO-1’s sawtooth, and it has no mono output."
+      "differences": "Behringer’s reproduction of the SH-5’s circuit, developed with Rob Keeble of AMSynths, in a smaller case with a hinged panel and 37 keys. It adds MIDI, USB, auto-tune and settings edited in the SynthTribe app, lengthens the envelopes’ attack to 10 seconds, starts the VCF’s cutoff at 35 Hz rather than 20 and widens TUNE to two semitones each way. Its guide lists VCO-1’s pulse width on LFO-2’s triangle and square but not LFO-1’s sawtooth, and it has no mono output."
     },
     {
       "slug": "sh-5",

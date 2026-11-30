@@ -157,7 +157,7 @@ jack('j.exprIn', SX(10), 'EXPR IN', {
   dest: 'out1In',
   amt: 1,
   name: 'EXPRESSION INPUT',
-  help: 'The return of that loop, into HOLD and PANNING and on to the outputs. A cable here takes the place of the VCA’s own output.',
+  help: 'The return of that loop, into PANNING and on to the outputs. A cable here takes the place of the VCA’s own output.',
 });
 group(SX(11) - 20, SX(14) + 20, 'OUTPUT');
 jack('j.outR', SX(11), 'R', {
@@ -288,7 +288,7 @@ jacks.push({
   dir: 'out',
   signal: 'out',
   name: 'PHONES',
-  help: 'Headphones, at the level the LEVEL slider above it sets.',
+  help: 'Headphones. The LEVEL slider above it is not modelled here; a cable takes the VCA’s output before OUT LEVEL.',
 });
 name(300, 713, 'PHONES');
 // LFO-1

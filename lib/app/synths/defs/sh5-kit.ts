@@ -7,7 +7,7 @@
  * help, range, readout, options) and turns the panel into the engine's parameters.
  *
  * The voice follows the SH-5 owner's guide (January 1976) and the specs:
- * - Two VCOs (triangle, sawtooth, square or a pulse of 50–98 %), each with its own frequency modulation and
+ * - Two VCOs (triangle, sawtooth, square or a pulse of 50–97 %), each with its own frequency modulation and
  *   pulse-width source. SYNC STRONG is the engine's hard sync, which locks VCO-2 to VCO-1 at unison or octaves; WEAK
  *   is its weak sync (`OscParams.syncWeak`), which locks VCO-2 at other intervals near where it is tuned.
  * - A ring modulator: X is VCO-1 or the external input, Y VCO-2 or a shape (LFO-1's saw, LFO-2's sine or square, or
@@ -216,7 +216,7 @@ export function sh5Engine(v: ControlValues, ctx: EngineContext, variant: Variant
       if (pwSrc === 'manual') pw = 0.5 + 0.47 * d;
       else if (pwSrc === 'adsr') route('env2', `pw${n}`, 0.47 * d);
       else {
-        // an LFO swings the width from 50 % towards 98 % as far as PULSE WIDTH allows
+        // an LFO swings the width from 50 % towards 97 % as far as PULSE WIDTH allows
         pw = 0.5 + 0.235 * d;
         route(MOD_SIG[pwSrc] ?? '', `pw${n}`, 0.235 * d);
       }
@@ -673,7 +673,7 @@ export function sh5Specs(variant: Variant): Record<string, Spec> {
       'PULSE WIDTH',
       'VCO-1 pulse width',
       0,
-      'The pulse wave’s width, from a square at 0 to a thin 98 % pulse at 10; with an LFO on the PW switch, how far it sweeps.'
+      'The pulse wave’s width, from a square at 0 to a thin 97 % pulse at 10 (the guide gives 98 %); with an LFO on the PW switch, how far it sweeps.'
     ),
     'vco1.pitch': pitchKnob(1),
     'vco1.wave': waveKnob(1),
@@ -722,7 +722,7 @@ export function sh5Specs(variant: Variant): Record<string, Spec> {
       'PULSE WIDTH',
       'VCO-2 pulse width',
       0,
-      'The pulse wave’s width, from a square at 0 to a thin 98 % pulse at 10; with the ADSR on the PW switch, how far the envelope narrows it.'
+      'The pulse wave’s width, from a square at 0 to a thin 97 % pulse at 10 (the guide gives 98 %); with the ADSR on the PW switch, how far the envelope narrows it.'
     ),
     'vco2.pitch': pitchKnob(2),
     'vco2.wave': waveKnob(2),
