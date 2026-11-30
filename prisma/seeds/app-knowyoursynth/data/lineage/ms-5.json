@@ -1,0 +1,41 @@
+{
+  "synth": "ms-5",
+  "title": "Behringer’s MS-5, after the Roland SH-5",
+  "intro": "Behringer announced the MS-5 in 2021 and shipped it in May 2024, at 599 dollars or 598 euros. It reproduces the circuit of Roland’s 1970s SH-5 and was developed with Rob Keeble of AMSynths. Against the original it adds MIDI, USB and auto-tune, has 37 keys instead of 44, gives the envelopes a 10-second attack and TUNE two semitones each way, and drops the mono output. Its panel is hinged, and reviewers noted the hinge cannot be locked for transport.",
+  "timeline": [
+    {
+      "year": "1975–76",
+      "name": "Roland SH-5",
+      "text": "The original: Roland’s flagship two-VCO monosynth, whose band-pass filter beside the VCF and per-source routing the MS-5 copies."
+    },
+    {
+      "year": "1978",
+      "name": "Roland SH-7",
+      "text": "The SH-5’s successor, in a smaller case and able to play two voices."
+    },
+    {
+      "year": "2019",
+      "name": "Behringer MS-1",
+      "text": "Behringer’s earlier recreation of a Roland SH, the SH-101, with a sequencer, an arpeggiator and a modulation grip."
+    },
+    {
+      "year": "2024",
+      "name": "Behringer MS-5",
+      "tag": "This synth",
+      "text": "The SH-5’s voice in a smaller case with a hinged panel, 37 velocity-sensing keys whose velocity goes only to MIDI, MIDI and USB, auto-tune, and settings edited in the SynthTribe app."
+    }
+  ],
+  "relatives": [
+    {
+      "name": "Roland SH-5",
+      "years": "1975–76",
+      "text": "The original it reproduces, with 44 keys, a mono output beside the stereo pair, and no MIDI."
+    },
+    {
+      "name": "Behringer MS-1",
+      "years": "2019",
+      "text": "Behringer’s recreation of the SH-101, another of Roland’s SH line."
+    }
+  ],
+  "note": "Reviewers found its envelopes slow (Bonedo), its LFOs restarting with every key, its external input inverted, and, at OS 1.2.4, a dead zone in the bender before it jumps (Amazona)."
+}

@@ -1,0 +1,70 @@
+{
+  "synth": "sh-5",
+  "unusual": [
+    {
+      "target": "mixer",
+      "text": "Each of the five mixer channels has its own destination switch: through the VCF, through the VCF and the band-pass filter side by side, through the band-pass alone, or straight to the VCA unfiltered. So one oscillator can be filtered while another goes round the filter untouched."
+    },
+    {
+      "target": "bpf",
+      "text": "A second filter, a fixed band-pass, runs beside the VCF and joins it at the VCA with a LEVEL of its own. It has no modulation, so it holds a resonance still, a voice’s or an instrument body’s, while the VCF moves."
+    },
+    {
+      "target": "vco.sync",
+      "text": "SYNC is a way of tuning rather than a timbre: STRONG makes VCO-2 follow VCO-1 exactly at unison or an octave, with no beating, and WEAK lets the two sit at other intervals, such as a fifth, without beating."
+    },
+    {
+      "target": "vca.env",
+      "text": "The VCF and the VCA each pick their own envelope: the AR, the ADSR, or, in the middle of the switch, a fixed envelope with no controls of its own, a slow swell and fade. So the filter and the loudness can be shaped differently."
+    },
+    {
+      "target": "adsr.trig_src",
+      "text": "Each envelope has its own trigger switch, and two of its four positions need no key: the sample and hold’s clock and LFO-2 fire the envelope over and over by themselves, while the keys only set the pitch."
+    },
+    {
+      "target": "vca.hold",
+      "text": "HOLD is a knob, not a switch: it opens the VCA by degrees, weakening the envelope and the tremolo as it rises. At 10 the VCA’s envelope stops acting, so the VCF’s envelope can shape the notes instead, as the guide shows."
+    },
+    {
+      "target": "ring.y",
+      "text": "The ring modulator’s Y input can take an LFO shape or noise instead of VCO-2, and its X input the outside audio instead of VCO-1."
+    },
+    {
+      "target": "vco2.kybd",
+      "text": "VCO-2 can be taken off the keyboard to hold one pitch, which with the ring modulator gives bells whose overtones change from key to key."
+    },
+    {
+      "target": "lfo2.delay",
+      "text": "LFO-2’s delay acts on its sine only: the triangle and the square start at once while the sine’s vibrato or tremolo waits."
+    },
+    {
+      "target": "vca.pan",
+      "text": "PANNING places the sound between two outputs: the SH-5 has a stereo pair as well as a mono output, with an EXPRESSION loop before the panning for an effect or a volume pedal."
+    }
+  ],
+  "limits": {
+    "intro": "The voice is modelled: both VCOs with their four waves, pulse widths and modulation, WEAK and STRONG sync, the ring modulator, white and pink noise, the mixer’s five destination switches, the VCF in LPF, BPF and HPF, the band-pass beside it, both LFOs with LFO-2’s delay, the sample and hold with lag, the AR, the ADSR and the fixed envelope with each TRIG switch, HOLD, tremolo, panning and the output LEVEL switch, portamento and the bender. AUDIO takes a cable from this panel’s own outputs, so the sound can be fed back into its mixer and ring modulator, and the EXPRESSION loop can be patched.",
+    "items": [
+      {
+        "title": "What is not modelled",
+        "text": "The KYBD VOLT. and KYBD TRIG. inputs: a cable in either does nothing, and the keys always play. The TRIG input: nothing reaches it, so an envelope on EXT never fires. The VCF and VCO pedals. The headphone LEVEL slider, since the app plays the outputs. The power switch. Outside audio: AUDIO hears only this panel’s own outputs."
+      },
+      {
+        "title": "Where the app differs",
+        "text": "STRONG sync is the app’s hard sync: VCO-2 restarts with each cycle of VCO-1, which at unison or an octave locks the two with no beating, as the guide describes, but tuned between them turns VCO-2’s pitch into a change of tone. WEAK sync pulls VCO-2 into step only when it is tuned near a simple interval with VCO-1. The VCF is the app’s ladder filter with a one-pole high-pass, the slopes the MS-5’s guide gives for its copy of this circuit; the SH-5’s sources give none. Both LFOs restart with each key, as reviewers report of the MS-5. The fixed envelope reaches less far than the ADSR, as reported of the MS-5’s. The bender is the app’s pitch wheel: its readout shows the most it reaches, a fifth, and RANGE sets how much is heard."
+      },
+      {
+        "title": "Ranges that are the app’s own",
+        "text": "The guide gives the LFO, delay, sample time, attack, release, cutoff, band-pass, portamento and tune ranges, which the app follows. It gives no decay, sustain or lag range, so those are the MS-5’s: decay up to 15 seconds and lag up to half a second. The sliders’ tapers are the app’s, chosen so the guide’s charts sound as it describes them: an LFO rate of 5 is about 4 Hz, an envelope slider at 5 a few tenths of a second. No depth is given for any MOD knob, SENS, the bender on the VCF or HOLD, so those are the app’s, as are the fixed envelope’s times (a swell of about a third of a second and a fade of about 0.7 seconds), the band-pass’s width at each RESONANCE and the weak sync’s window. The output LEVEL switch’s M and L are the MS-5’s figures, 12 and 24 dB down."
+      },
+      {
+        "title": "Its sounds and the guide",
+        "text": "The library plays the guide’s nine sample sounds and seven of its application examples, set as its panel drawings show them, read from the drawings. Where a reading would not make the sound the guide describes at the app’s ranges, the lesson says what changed."
+      },
+      {
+        "title": "Its date",
+        "text": "Roland’s own history dates it to 1975; its owner’s guide was printed in January 1976 and its service notes in October 1976. The app lists it as 1976."
+      }
+    ]
+  }
+}

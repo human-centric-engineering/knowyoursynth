@@ -1,0 +1,58 @@
+{
+  "synth": "ms-5",
+  "unusual": [
+    {
+      "target": "mixer",
+      "text": "Each of the five mixer channels has its own destination switch: through the VCF, through the VCF and the band-pass filter side by side, through the band-pass alone, or straight to the VCA unfiltered. So one oscillator can be filtered while another goes round the filter untouched."
+    },
+    {
+      "target": "bpf",
+      "text": "A second filter, a fixed band-pass, runs beside the VCF and joins it at the VCA with a LEVEL of its own. It has no modulation, so it holds a resonance still while the VCF moves."
+    },
+    {
+      "target": "vco.sync",
+      "text": "SYNC OUT is a way of tuning rather than a timbre: STRONG makes VCO-2 follow VCO-1 exactly at unison or an octave, with no beating, and WEAK lets the two sit at other intervals, such as a fifth, without beating."
+    },
+    {
+      "target": "vca.env",
+      "text": "The VCF and the VCA each pick their own envelope: the AR, the ADSR, or, in the middle of the switch, a fixed envelope with no controls of its own, a slow swell and fade."
+    },
+    {
+      "target": "adsr.trig_src",
+      "text": "Each envelope has its own trigger switch, and two of its four positions need no key: the sample and hold’s clock and LFO-2 fire the envelope over and over by themselves, while the keys only set the pitch."
+    },
+    {
+      "target": "vca.hold",
+      "text": "HOLD is a knob, not a switch: it opens the VCA by degrees, weakening the envelope and the tremolo as it rises, and at the top the VCF’s envelope alone shapes the notes."
+    },
+    {
+      "target": "vco2.kybd",
+      "text": "VCO-2 can be taken off the keyboard to hold one pitch, a drone or a fixed tone for the ring modulator."
+    },
+    {
+      "target": "sockets",
+      "text": "The keyboard CV and gate sockets are 3.5 mm minijacks for 0–10 V and 5 V gates, beside quarter-inch pedal, trigger and audio sockets, an expression loop and DIN MIDI. Its settings, key priority among them, are edited over USB in Behringer’s SynthTribe app."
+    }
+  ],
+  "limits": {
+    "intro": "The voice is modelled: both VCOs with their four waves, pulse widths and modulation, WEAK and STRONG sync, the ring modulator, white and pink noise, the mixer’s five destination switches, the VCF in LPF, BPF and HPF with its 4-pole low-pass and 1-pole high-pass, the band-pass beside it, both LFOs with LFO-2’s delay, the sample and hold with lag, the AR, the ADSR and the fixed envelope with each TRIG switch, HOLD, tremolo, panning and the output LEVEL switch, portamento and the bender. AUDIO IN takes a cable from this panel’s own outputs, so the sound can be fed back into its mixer and ring modulator, and the expression loop can be patched.",
+    "items": [
+      {
+        "title": "What is not modelled",
+        "text": "The KYBD CV and GATE inputs: a cable in either does nothing, and the keys always play. TRIG IN: nothing reaches it, so an envelope on EXT never fires. The VCF and VCO pedals. MIDI and USB, and the SynthTribe settings: key priority, envelope multi-trigger, MIDI channels and transpose, bend range and velocity curves. AUTO-TUNE, since the app’s VCOs are always in tune. The headphone slider, since the app plays the outputs. The power switch. Velocity: the keys send it over MIDI only, so here, as on the MS-5, it does not change the sound. Outside audio: AUDIO IN hears only this panel’s own outputs."
+      },
+      {
+        "title": "Where the app differs",
+        "text": "STRONG sync is the app’s hard sync: VCO-2 restarts with each cycle of VCO-1, which at unison or an octave locks the two with no beating, but tuned between them turns VCO-2’s pitch into a change of tone. WEAK sync pulls VCO-2 into step only when it is tuned near a simple interval with VCO-1. The voice plays the last key pressed. The fixed envelope reaches less far than the ADSR, as reviewers report. The bender is the app’s pitch wheel: its readout shows the most it reaches, a fifth, and RANGE sets how much is heard. The bugs reviewers found at OS 1.2.4, a dead zone in the bender and MIDI notes at the transpose switch’s octave with portamento on VARIABLE, are not reproduced."
+      },
+      {
+        "title": "Ranges that are the app’s own",
+        "text": "The guide gives the LFO, delay, sample, lag, attack, decay, release, cutoff, band-pass, portamento, tune and output level ranges, which the app follows. The sliders’ tapers are the app’s: an LFO rate of 5 is about 4 Hz, an envelope slider at 5 a few tenths of a second. No depth is given for any MOD knob, SENS, the bender on the VCF or HOLD, so those are the app’s, as are the fixed envelope’s times (a swell of about a third of a second and a fade of about 0.7 seconds), the band-pass’s width at each RESONANCE and the weak sync’s window."
+      },
+      {
+        "title": "Where its guide disagrees with itself",
+        "text": "The guide’s controls list and its specification differ on the bender’s destination (VCF or VCA), the ring modulator’s Y input (VCO-2 or VCO-1), the TRIG input’s threshold and the envelope switches’ middle position (ENV or Fixed); the app follows the controls list and the photo. It lists VCO-1’s pulse width sources as LFO-2’s triangle and square and manual, without the SH-5’s LFO-1 sawtooth, and the app follows that. Its specification gives “2 monophonic” voices: it has two oscillators and one voice."
+      }
+    ]
+  }
+}
