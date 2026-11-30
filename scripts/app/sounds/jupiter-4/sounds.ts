@@ -232,12 +232,14 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Stack the voices',
         module: 'mode',
-        why: 'KEY ASSIGNMENT at UNISON 1 is where the weight comes from: all four voices play the same key. UNISON 1: one note at a time, four voices on it, slightly detuned against each other.',
+        why: 'KEY ASSIGNMENT at UNISON 1 is where the weight comes from: all four voices play the same key.',
         set: {
           'kbd.assign': 'uni1',
           'vco.sub': true,
         },
         notes: {
+          'kbd.assign':
+            'one note at a time, four voices on it, slightly detuned against each other.',
           'vco.sub': 'a square an octave under the VCO.',
         },
         listen: 'a thick, slowly churning note. Turn back to POLY 1 to hear how thin one voice is.',
@@ -762,7 +764,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A reedy pulse with breath',
         module: 'osc',
-        why: 'A pulse at 40 % sounds reedy, and noise adds the breath. UNISON 1: one note at a time, four voices thick.',
+        why: 'A pulse at 40 % sounds reedy, and noise adds the breath.',
         set: {
           'vco.waveform': 'pulse',
           'vco.pw': 3,
@@ -772,6 +774,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vco.pw': 'the second of the four steps.',
           'noise.on': 'a hiss under the tone.',
+          'kbd.assign': 'one note at a time, four voices thick.',
         },
         listen: 'a nasal, slightly breathy line.',
       },
@@ -1001,7 +1004,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A fat single line',
         module: 'mode',
-        why: 'UNISON 1 puts all four voices on one note, and portamento slides between notes. UNISON 1.',
+        why: 'UNISON 1 puts all four voices on one note, and portamento slides between notes.',
         set: {
           'kbd.assign': 'uni1',
           'kbd.portamento': 2.5,
@@ -1429,7 +1432,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'All voices on one note',
         module: 'mode',
-        why: 'UNISON 1 makes the lead thick enough to cut through. UNISON 1.',
+        why: 'UNISON 1 makes the lead thick enough to cut through.',
         set: {
           'kbd.assign': 'uni1',
           'vco.sub': true,

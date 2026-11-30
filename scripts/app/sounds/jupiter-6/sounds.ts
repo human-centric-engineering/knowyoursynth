@@ -436,7 +436,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'One note at a time, sliding',
         module: 'mode',
-        why: 'A lead plays one line, and a slide between notes sounds like a bent guitar string.',
+        why: 'A lead plays one line, and a slide between notes sounds like a bent guitar string. PORTAMENTO lit, TIME 2.5 (0.10 s an octave)',
         set: {
           'voice.solo': true,
           'glide.porta': true,
@@ -1494,7 +1494,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Polyphonic portamento',
         module: 'glide',
-        why: 'Every voice slides from its last note. POLY-2 lit: on the hardware POLY-2 keeps a key on the same voice, which suits glide.',
+        why: 'Every voice slides from its last note. PORTAMENTO lit, TIME 4 (0.26 s an octave). POLY-2 lit: on the hardware POLY-2 keeps a key on the same voice, which suits glide.',
         set: {
           'glide.porta': true,
           'glide.time': 4,

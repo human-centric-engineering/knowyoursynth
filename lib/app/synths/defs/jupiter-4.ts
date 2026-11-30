@@ -759,11 +759,12 @@ knob('kbd.assign', 413, RY + 2, 16, {
   help: 'How keys are given to the four voices. UNISON 1: all four on one key, one note at a time, for a huge lead or bass. UNISON 2: the voices are shared between the keys held. POLY 1 and POLY 2: one voice per key, for chords.',
 });
 
+// the names the readout gives, printed at each position's angle
 posNames(413, RY + 2, 25, [
-  [-120, 'UNISON 1'],
-  [-50, 'UNISON 2'],
-  [50, 'POLY 1'],
-  [120, 'POLY 2'],
+  [-120, KEY_ASSIGN_NAMES.uni1 ?? ''],
+  [-50, KEY_ASSIGN_NAMES.uni2 ?? ''],
+  [50, KEY_ASSIGN_NAMES.poly1 ?? ''],
+  [120, KEY_ASSIGN_NAMES.poly2 ?? ''],
 ]);
 
 box(526, 658, 412, 524, 'PORTAMENTO');
