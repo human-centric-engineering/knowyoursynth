@@ -59,6 +59,8 @@ import { routing as deckardsDream } from '@/lib/app/synths/routing/deckards-drea
 import { routing as protein } from '@/lib/app/synths/routing/protein';
 import { routing as crema } from '@/lib/app/synths/routing/crema';
 import { routing as sh09 } from '@/lib/app/synths/routing/sh-09';
+import { routing as sh5 } from '@/lib/app/synths/routing/sh-5';
+import { routing as ms5 } from '@/lib/app/synths/routing/ms-5';
 
 export const SYNTH_ROUTINGS: SynthRouting[] = [
   modelD,
@@ -110,6 +112,8 @@ export const SYNTH_ROUTINGS: SynthRouting[] = [
   protein,
   crema,
   sh09,
+  sh5,
+  ms5,
 ];
 
 /** The routings built from their definition, by synth id. */

@@ -61,6 +61,8 @@ describe('nativeSynthProblems', () => {
       'native synth protein is not registered',
       'native synth crema is not registered',
       'native synth sh-09 is not registered',
+      'native synth sh-5 is not registered',
+      'native synth ms-5 is not registered',
     ]);
   });
 

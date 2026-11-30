@@ -75,6 +75,8 @@ const LOADERS: Record<string, () => Promise<{ default: AppSynthDef }>> = {
   protein: () => import('@/lib/app/synths/defs/protein'),
   crema: () => import('@/lib/app/synths/defs/crema'),
   'sh-09': () => import('@/lib/app/synths/defs/sh-09'),
+  'sh-5': () => import('@/lib/app/synths/defs/sh-5'),
+  'ms-5': () => import('@/lib/app/synths/defs/ms-5'),
 };
 
 /** Every id a loader exists for. */
