@@ -186,6 +186,24 @@ describe('write-lane-sounds.ts, refusing', () => {
     expect(written.size).toBe(0);
   });
 
+  it('refuses a lane sound with a hand-written sound’s id, before writing anything', async () => {
+    const { SOUNDS } = await import('@/scripts/app/sounds/model-d/sounds');
+    vi.doMock('@/scripts/app/sounds/model-d/lane-library', async (orig) => {
+      const real = await orig<typeof import('@/scripts/app/sounds/model-d/lane-library')>();
+      return {
+        ...real,
+        buildLaneSet: (specs: Parameters<typeof real.buildLaneSet>[0]) => {
+          const set = real.buildLaneSet(specs);
+          return { ...set, sounds: set.sounds.map((x, k) => (k ? x : { ...x, id: SOUNDS[0].id })) };
+        },
+      };
+    });
+    await expect(import('@/scripts/app/sounds/model-d/write-lane-sounds')).rejects.toThrow(
+      `${SOUNDS[0].id}: already a hand-written Model D sound`
+    );
+    expect(written.size).toBe(0);
+  });
+
   it('exits 1 when the library cannot be written', async () => {
     failingWrite();
     await import('@/scripts/app/sounds/model-d/write-lane-sounds');
@@ -230,7 +248,7 @@ describe('write-livelier-songs.ts, refusing', () => {
         { ...onTranscription, bpm: onTranscription.bpm + 1 },
         { ...composed, sound: 'no-such-sound' },
       ])
-    ).rejects.toThrow(/write it at the transcription's[\s\S]*not in the Model D's library/);
+    ).rejects.toThrow(/write it at the transcription's[\s\S]*not in the Model D's specs/);
   });
 
   it('refuses a sound reworked twice', async () => {

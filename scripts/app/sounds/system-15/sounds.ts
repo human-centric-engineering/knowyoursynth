@@ -651,7 +651,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The filter follows the keys',
         module: 'filter',
-        why: 'The CM1A’s second CV goes to the filter as well, at 1 V per octave, so it opens by an octave for every octave you play.',
+        why: 'The CM1A’s second CV goes to the filter as well, at 1 V per octave, so it opens by an octave for every octave you play. Cable: CM1A CV 2 to 904A CONTROL INPUT 2.',
         set: {},
         cables: [['j.cm1a.cv_2', 'j.m904a.cv_2']],
         listen: 'the high notes of the riff stay as bright as the low ones.',
@@ -910,7 +910,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The keys tune the whistle',
         module: 'mod',
-        why: 'The CM1A CV goes straight to the filter’s cutoff, at 1 V per octave.',
+        why: 'The CM1A CV goes straight to the filter’s cutoff, at 1 V per octave. Cable: CM1A CV 1 to 904A CONTROL INPUT 1.',
         set: {},
         unplug: [['j.cm1a.cv_1', 'j.m921.freq_cv_1']],
         cables: [['j.cm1a.cv_1', 'j.m904a.cv_1']],
@@ -1028,7 +1028,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Even tone across the keys',
         module: 'filter',
-        why: 'CM1A CV 2 to the filter, so it tracks the notes.',
+        why: 'CM1A CV 2 to the filter, so it tracks the notes. Cable: CM1A CV 2 to 904A CONTROL INPUT 2.',
         set: {},
         cables: [['j.cm1a.cv_2', 'j.m904a.cv_2']],
       },
@@ -1271,7 +1271,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A touch of vibrato',
         module: 'lfo',
-        why: 'The 921’s AUX OUT, turned low, to another control input.',
+        why: 'The 921’s AUX OUT, turned low, to another control input. Cable: 921 AUX OUT 1 to 904A CONTROL INPUT 2.',
         set: {
           'm921.coarse': 'sub',
           'm921.frequency': 1,

@@ -751,7 +751,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'An upside-down envelope',
         module: 'env',
-        why: 'The third 911 into the 992’s EXT INPUT, with the attenuator turned anticlockwise, so it pulls the filter down on each note while the second envelope pushes it up.',
+        why: 'The third 911 into the 992’s EXT INPUT, with the attenuator turned anticlockwise, so it pulls the filter down on each note while the second envelope pushes it up. Cable: CP35 MULTIPLE A 3 to 911 (3) S-TRIG IN; 911 (3) OUT to 992 EXT INPUT.',
         set: {
           'm911_3.t1': 6,
           'm911_3.t2': 7,

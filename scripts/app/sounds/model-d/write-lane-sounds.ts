@@ -21,6 +21,7 @@ import { buildLaneSet } from '@/scripts/app/sounds/model-d/lane-library';
 import { LANE_SOUNDS } from '@/scripts/app/sounds/model-d/lane-sounds';
 import { WHEEL_SOUNDS } from '@/scripts/app/sounds/model-d/wheel-sounds';
 import { writeLibrary } from '@/scripts/app/sounds/write';
+import { SOUNDS as HAND } from '@/scripts/app/sounds/model-d/sounds';
 
 const ROOT = resolve(import.meta.dirname, '..', '..', '..', '..');
 const DATA = join(ROOT, 'prisma', 'seeds', 'app-knowyoursynth', 'data');
@@ -126,6 +127,9 @@ const ids = new Set<string>();
 for (const s of sounds)
   if (ids.has(s.id)) problems.push(`${s.id}: in two sets`);
   else ids.add(s.id);
+// a lane sound's id is its own: none of the hand-written sounds may have it (checked before anything is written)
+for (const id of ids)
+  if (HAND.some((s) => s.id === id)) problems.push(`${id}: already a hand-written Model D sound`);
 const mineBefore = new Set(
   SETS.flatMap((set) => soundsBefore(set.batch))
     .filter((k) => k.startsWith(SLUG))

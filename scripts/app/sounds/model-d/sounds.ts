@@ -6,8 +6,9 @@
  *   npx tsx scripts/app/sounds/write.ts model-d
  *   npm run check:synths -- model-d --compare
  *
- * `write-livelier-songs.ts` writes the riffs of the livelier songs here; `write-lane-sounds.ts` writes the lane
- * sounds' patterns into their batches. See `.context/app/sound-specs.md`.
+ * `write-livelier-songs.ts` writes the riffs of the livelier songs here, and writes this file whole as it does: keep
+ * what a sound needs saying in its specs' text, never in a comment, which it would drop. `write-lane-sounds.ts`
+ * writes the lane sounds' patterns into their batches. See `.context/app/sound-specs.md`.
  */
 import type { Preset } from '@/lib/app/synths/contract';
 import type { SoundSpec } from '@/scripts/app/sounds/lesson-writer';
@@ -227,7 +228,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Mix',
         module: 'mixer',
-        why: 'The mixer sets how loud each oscillator is going into the filter. Oscillator 1 carries the melody and Oscillator 2 sits underneath as support. OSC 3 off: not needed, so it stays out of the mix.',
+        why: 'The mixer sets how loud each oscillator is going into the filter. Oscillator 1 carries the melody and Oscillator 2 sits underneath as support.',
         set: {
           'mix.osc1On': true,
           'mix.osc2On': true,
@@ -239,6 +240,7 @@ export const SOUNDS: SoundSpec[] = [
           'mix.osc1On': 'the lead voice, strong without pushing the filter into grit.',
           'mix.osc2':
             'the 16’ square, lower so it thickens the note rather than competing with it. Raise it and the lead gets heavier and more organ-like.',
+          'mix.osc3On': 'not needed, so it stays out of the mix.',
         },
         listen:
           'hold a note and flick Osc 2 off and on. Without it the lead is thinner; with it the note has a floor under it and a slow drift from the detune.',
@@ -530,7 +532,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'One triangle, high up',
         module: 'osc',
-        why: 'One VCO (voltage-controlled oscillator, the part that makes the raw tone) is enough. The triangle is the purest wave on the Model D, close to a sine, which is the whistle quality this line needs. OSC 2 and 3 off: only one pure tone.',
+        why: 'One VCO (voltage-controlled oscillator, the part that makes the raw tone) is enough. The triangle is the purest wave on the Model D, close to a sine, which is the whistle quality this line needs.',
         set: {
           'osc1.range': '4',
           'osc1.wave': 'tri',
@@ -545,6 +547,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc1.wave': 'very few harmonics, soft and flute-like.',
           'mix.osc1':
             'into the mixer at a moderate level, below the point where the filter starts to overdrive.',
+          'mix.osc3On': 'only one pure tone.',
         },
         listen:
           'switch WAVEFORM to sawtooth for a moment. The line turns buzzy and the whistle is gone.',
@@ -552,7 +555,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Round it off',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) trims the few harmonics the triangle has. It is a low-pass: it passes the lows and cuts the highs.',
+        why: 'The VCF (voltage-controlled filter) trims the few harmonics the triangle has. It is a low-pass: it passes the lows and cuts the highs. CUTOFF 0.6 (about 960 Hz)',
         set: {
           'filter.cutoff': 0.6,
           'filter.emphasis': 1.2,
@@ -712,7 +715,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Filter low with some bite',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is a low-pass: it keeps the lows and removes the highs. Here it sits low, with enough resonance to put a click on each note.',
+        why: 'The VCF (voltage-controlled filter) is a low-pass: it keeps the lows and removes the highs. Here it sits low, with enough resonance to put a click on each note. CUTOFF −2.2 (about 140 Hz)',
         set: {
           'filter.cutoff': -2.2,
           'filter.emphasis': 4.2,
@@ -860,7 +863,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Filter part open, slow-ish envelope',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is a low-pass: it keeps the lows and removes the highs. It is left part open so the grit comes through, and the filter contour (Moog’s word for the filter envelope) gives each note a snarl at the front.',
+        why: 'The VCF (voltage-controlled filter) is a low-pass: it keeps the lows and removes the highs. It is left part open so the grit comes through, and the filter contour (Moog’s word for the filter envelope) gives each note a snarl at the front. CUTOFF −1.2 (about 280 Hz)',
         set: {
           'filter.cutoff': -1.2,
           'filter.emphasis': 2.5,
@@ -1065,7 +1068,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Noise only',
         module: 'mixer',
-        why: 'No oscillators at all. Noise contains every frequency at once, and it is the raw material for wind, surf and steam. OSC 1–3 off: Oscillator 1 is on by default, so switching it off leaves nothing pitched in the mixer.',
+        why: 'No oscillators at all. Noise contains every frequency at once, and it is the raw material for wind, surf and steam.',
         set: {
           'mix.osc1On': false,
           'mix.osc2On': false,
@@ -1075,6 +1078,8 @@ export const SOUNDS: SoundSpec[] = [
           'noise.colour': 'pink',
         },
         notes: {
+          'mix.osc3On':
+            'Oscillator 1 is on by default, so switching it off leaves nothing pitched in the mixer.',
           'mix.noise': 'noise into the filter at a strong level.',
           'noise.colour':
             'pink has less top end than white, so it sounds deeper and more like weather. White sounds like steam or a hi-hat.',
@@ -1085,7 +1090,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Resonant filter',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is a low-pass: it lets through what is below the cutoff. With high resonance it picks out a narrow band of the noise, and the ear hears that band as a pitch, like wind across a gap.',
+        why: 'The VCF (voltage-controlled filter) is a low-pass: it lets through what is below the cutoff. With high resonance it picks out a narrow band of the noise, and the ear hears that band as a pitch, like wind across a gap. CUTOFF −0.5 (about 450 Hz)',
         set: {
           'filter.cutoff': -0.5,
           'filter.emphasis': 7.6,
@@ -1238,7 +1243,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Dark resting filter',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) takes the brightness out of the oscillators. The Model D’s is a low-pass ladder: it keeps the lows and cuts the highs. This step sets where the filter sits between notes.',
+        why: 'The VCF (voltage-controlled filter) takes the brightness out of the oscillators. The Model D’s is a low-pass ladder: it keeps the lows and cuts the highs. This step sets where the filter sits between notes. CUTOFF −1.8 (about 180 Hz)',
         set: {
           'filter.cutoff': -1.8,
           'filter.emphasis': 2.2,
@@ -1397,7 +1402,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Run the mixer hot',
         module: 'mixer',
-        why: 'The mixer sets how loud each oscillator is going into the filter. Here it is run hot on purpose: above about 7 it overdrives the filter input, flattening the top and bottom of the wave. OSC 3 off: two saws are enough.',
+        why: 'The mixer sets how loud each oscillator is going into the filter. Here it is run hot on purpose: above about 7 it overdrives the filter input, flattening the top and bottom of the wave.',
         set: {
           'mix.osc1On': true,
           'mix.osc2On': true,
@@ -1408,6 +1413,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'mix.osc2':
             'both saws near the top, almost equal so they phase against each other at nearly the same strength. The overdrive adds rasp and keeps the level steady.',
+          'mix.osc3On': 'two saws are enough.',
         },
         listen:
           'the slow phasing on a held note, and the extra rasp. Pull both levels down to 5 to hear the cleaner, thinner version, then put them back.',
@@ -1415,7 +1421,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Leave the filter part open',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is a low-pass: it removes brightness above the cutoff. Most synth basses close it and sweep it open; here it stays part open and hardly moves.',
+        why: 'The VCF (voltage-controlled filter) is a low-pass: it removes brightness above the cutoff. Most synth basses close it and sweep it open; here it stays part open and hardly moves. CUTOFF −0.6 (about 420 Hz)',
         set: {
           'filter.cutoff': -0.6,
           'filter.emphasis': 1.2,
@@ -1538,7 +1544,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Open filter, little movement',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is a low-pass that cuts highs. It stays open and still, so all the movement in this sound comes from pitch.',
+        why: 'The VCF (voltage-controlled filter) is a low-pass that cuts highs. It stays open and still, so all the movement in this sound comes from pitch. CUTOFF 0.4 (about 830 Hz)',
         set: {
           'filter.cutoff': 0.4,
           'filter.emphasis': 1.5,
@@ -1722,7 +1728,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bright filter that follows the keys',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is a low-pass that cuts highs. Here it is set to follow the keys so fast runs sound even from bottom to top.',
+        why: 'The VCF (voltage-controlled filter) is a low-pass that cuts highs. Here it is set to follow the keys so fast runs sound even from bottom to top. CUTOFF 0.2 (about 730 Hz)',
         set: {
           'filter.cutoff': 0.2,
           'filter.emphasis': 2.5,
@@ -2064,7 +2070,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Low filter that follows the keys',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is a low-pass that keeps the lows and removes the highs. It sits just above the note and follows the keys.',
+        why: 'The VCF (voltage-controlled filter) is a low-pass that keeps the lows and removes the highs. It sits just above the note and follows the keys. CUTOFF −1.5 (about 220 Hz)',
         set: {
           'filter.cutoff': -1.5,
           'filter.emphasis': 0,
@@ -2513,7 +2519,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Dark filter with some emphasis',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is a low-pass that removes highs. It rests low, and the filter contour (Moog’s name for the filter envelope) will open it on each pulse.',
+        why: 'The VCF (voltage-controlled filter) is a low-pass that removes highs. It rests low, and the filter contour (Moog’s name for the filter envelope) will open it on each pulse. CUTOFF −1.3 (about 260 Hz)',
         set: {
           'filter.cutoff': -1.3,
           'filter.emphasis': 4.5,
@@ -2796,7 +2802,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Oscillators off, a trace of noise',
         module: 'mixer',
-        why: 'No oscillators this time. The VCF (voltage-controlled filter) will be the sound source, and the mixer only feeds it a trace of noise. OSC 1–3 off: Oscillator 1 is on by default, so switching it off means no oscillator reaches the filter.',
+        why: 'No oscillators this time. The VCF (voltage-controlled filter) will be the sound source, and the mixer only feeds it a trace of noise.',
         set: {
           'mix.osc1On': false,
           'mix.osc2On': false,
@@ -2806,6 +2812,8 @@ export const SOUNDS: SoundSpec[] = [
           'noise.colour': 'white',
         },
         notes: {
+          'mix.osc3On':
+            'Oscillator 1 is on by default, so switching it off means no oscillator reaches the filter.',
           'noise.colour':
             'a very small amount of noise gives the filter something to start ringing from, so the drum reaches full strength within a hit or two of loading the sound. More noise makes a rougher, less even drum.',
         },
@@ -3108,7 +3116,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'One triangle at 16’',
         module: 'osc',
-        why: 'One VCO (voltage-controlled oscillator, the part that makes the raw tone) makes a plain, low sub. Jungle sub bass sits under fast breakbeats, so it is kept slow and simple. OSC 2 and 3 off: one tone only.',
+        why: 'One VCO (voltage-controlled oscillator, the part that makes the raw tone) makes a plain, low sub. Jungle sub bass sits under fast breakbeats, so it is kept slow and simple.',
         set: {
           'osc1.range': '16',
           'osc1.wave': 'tri',
@@ -3122,6 +3130,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc1.wave': 'very few harmonics, nearly a pure tone.',
           'mix.osc1':
             'run hot so the filter input softly flattens the triangle, which adds a little warmth.',
+          'mix.osc3On': 'one tone only.',
         },
         listen:
           'a deep, soft tone. On small speakers you may hear little; on headphones you feel it.',
@@ -3129,7 +3138,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Filter just above the note',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is a low-pass that removes highs. It is set to follow the keys so the triangle is trimmed the same way on every note.',
+        why: 'The VCF (voltage-controlled filter) is a low-pass that removes highs. It is set to follow the keys so the triangle is trimmed the same way on every note. CUTOFF −1.2 (about 280 Hz)',
         set: {
           'filter.cutoff': -1.2,
           'filter.emphasis': 0,
@@ -3596,7 +3605,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Noise only',
         module: 'mixer',
-        why: 'A closed hi-hat is white noise with the low end removed, cut very short. The mixer is set to noise only. OSC 1–3 off: Oscillator 1 is on by default, so switching it off removes every pitched source.',
+        why: 'A closed hi-hat is white noise with the low end removed, cut very short. The mixer is set to noise only.',
         set: {
           'mix.osc1On': false,
           'mix.osc2On': false,
@@ -3606,6 +3615,8 @@ export const SOUNDS: SoundSpec[] = [
           'noise.colour': 'white',
         },
         notes: {
+          'mix.osc3On':
+            'Oscillator 1 is on by default, so switching it off removes every pitched source.',
           'mix.noise': 'the only sound source here, turned well up.',
           'noise.colour':
             'equal energy at every frequency, the brightest hiss. Pink would be deeper and softer.',
@@ -3962,7 +3973,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A filter that closes with the hit',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is a low-pass that removes highs. The filter contour (Moog’s name for the filter envelope) opens it at the start of each hit and closes it again, so the hit gets duller as it fades.',
+        why: 'The VCF (voltage-controlled filter) is a low-pass that removes highs. The filter contour (Moog’s name for the filter envelope) opens it at the start of each hit and closes it again, so the hit gets duller as it fades. CUTOFF −0.5 (about 450 Hz), EMPHASIS 1.5.',
         set: {
           'filter.cutoff': -0.5,
           'filter.emphasis': 1.5,
@@ -4098,7 +4109,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'High-pass with a ringing peak',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is flipped to high-pass, which removes the low end, and resonance makes it ring.',
+        why: 'The VCF (voltage-controlled filter) is flipped to high-pass, which removes the low end, and resonance makes it ring. CUTOFF 0 (about 630 Hz)',
         set: {
           'filter.mode': 'hp',
           'filter.cutoff': 0,
@@ -4219,7 +4230,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'One triangle',
         module: 'osc',
-        why: 'One VCO (voltage-controlled oscillator, the part that makes the raw tone) is enough. The pitch movement is the sound, so the tone stays plain. OSC 2 and 3 off, NOISE off: nothing else in the mixer.',
+        why: 'One VCO (voltage-controlled oscillator, the part that makes the raw tone) is enough. The pitch movement is the sound, so the tone stays plain.',
         set: {
           'osc1.range': '8',
           'osc1.wave': 'tri',
@@ -4233,13 +4244,14 @@ export const SOUNDS: SoundSpec[] = [
           'osc1.range':
             'the normal playing octave and the softest shape. Triangle gives the sine-like “pew”; square is closer to an arcade laser.',
           'mix.osc1': 'a strong single source.',
+          'mix.noiseOn': 'nothing else in the mixer.',
         },
         listen: 'a plain, soft tone with no movement yet.',
       },
       {
         title: 'A contour that falls for a third of a second',
         module: 'env',
-        why: 'The VCF (voltage-controlled filter) is a low-pass that cuts highs. The filter contour (Moog’s name for the filter envelope) is set to fall over a third of a second; later a cable will use it for pitch as well.',
+        why: 'The VCF (voltage-controlled filter) is a low-pass that cuts highs. The filter contour (Moog’s name for the filter envelope) is set to fall over a third of a second; later a cable will use it for pitch as well. CUTOFF 0 (about 630 Hz), EMPHASIS 2.',
         set: {
           'filter.cutoff': 0,
           'filter.emphasis': 2,
@@ -4537,7 +4549,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Low, resonant filter',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is a low-pass that cuts highs. So far this is an ordinary dark sequencer bass.',
+        why: 'The VCF (voltage-controlled filter) is a low-pass that cuts highs. So far this is an ordinary dark sequencer bass. CUTOFF −1 (about 320 Hz)',
         set: {
           'filter.cutoff': -1,
           'filter.emphasis': 5.5,
@@ -4688,7 +4700,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Low cutoff, high emphasis',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is a low-pass that cuts highs. High resonance puts a sharp peak at the cutoff, ready for the contour to sweep.',
+        why: 'The VCF (voltage-controlled filter) is a low-pass that cuts highs. High resonance puts a sharp peak at the cutoff, ready for the contour to sweep. CUTOFF −0.5 (about 450 Hz)',
         set: {
           'filter.cutoff': -0.5,
           'filter.emphasis': 6.5,
@@ -4980,7 +4992,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Dark filter with a slow opening',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is a low-pass that cuts highs. The filter contour (Moog’s name for the filter envelope) opens it slowly after each key press.',
+        why: 'The VCF (voltage-controlled filter) is a low-pass that cuts highs. The filter contour (Moog’s name for the filter envelope) opens it slowly after each key press. CUTOFF −1 (about 320 Hz)',
         set: {
           'filter.cutoff': -1,
           'filter.emphasis': 3.5,
@@ -5337,7 +5349,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Low cutoff that follows the keys',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is a low-pass: it keeps the lows and cuts the highs. It is set low, so between pops the tone is dark, and it tracks the keys so the pop is the same across the range.',
+        why: 'The VCF (voltage-controlled filter) is a low-pass: it keeps the lows and cuts the highs. It is set low, so between pops the tone is dark, and it tracks the keys so the pop is the same across the range. CUTOFF −1 (about 320 Hz)',
         set: {
           'filter.cutoff': -1,
           'filter.emphasis': 4.5,
@@ -5492,7 +5504,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Take the fizz off',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is a low-pass that keeps the lows and cuts the highs. Here it only takes the fizz off the top and adds a slight brightening as each note swells.',
+        why: 'The VCF (voltage-controlled filter) is a low-pass that keeps the lows and cuts the highs. Here it only takes the fizz off the top and adds a slight brightening as each note swells. CUTOFF 0.3 (about 780 Hz)',
         set: {
           'filter.cutoff': 0.3,
           'filter.emphasis': 0.8,
@@ -5652,7 +5664,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Dark filter with a strong peak',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter), a low-pass ladder, cuts the buzz right down, and a strong resonant peak gets ready for the bubbles. So far it is a plain, dark funk bass.',
+        why: 'The VCF (voltage-controlled filter), a low-pass ladder, cuts the buzz right down, and a strong resonant peak gets ready for the bubbles. So far it is a plain, dark funk bass. CUTOFF −2.2 (about 140 Hz)',
         set: {
           'filter.cutoff': -2.2,
           'filter.emphasis': 6,
@@ -5886,7 +5898,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch the square LFO into FC GATE',
         module: 'patch',
-        why: 'A cable makes the LFO re-fire the filter contour. Each time the square wave goes high, the filter contour starts again as if you had pressed a new key, while loudness is left alone. FC GATE is the filter contour’s gate input. The square LFO switches it on and off four times a second.',
+        why: 'A cable makes the LFO re-fire the filter contour. Each time the square wave goes high, the filter contour starts again as if you had pressed a new key, while loudness is left alone. Cable LFO (square) → FC GATE. FC GATE is the filter contour’s gate input. The square LFO switches it on and off four times a second.',
         cables: [['j.lfoSq', 'j.fcGate']],
         listen:
           'hold a key and the “wub” now repeats four times a second while the level stays steady. The pulse keeps the LFO’s time, not yours: a new note joins the pulse that is already running. Change LFO RATE to speed it up or slow it down.',
@@ -5894,7 +5906,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch the filter contour into LOUD CV',
         module: 'patch',
-        why: 'A second cable sends the filter contour to the loudness as well, so every pulse gets louder as well as brighter. Loudness sustain comes down to leave room for it. FILT CONT is the filter contour as a voltage; LOUD CV is the loudness control input. The contour now pushes the level up on each pulse, whatever AMOUNT OF CONTOUR is set to.',
+        why: 'A second cable sends the filter contour to the loudness as well, so every pulse gets louder as well as brighter. Loudness sustain comes down to leave room for it. Cable FILT CONT → LOUD CV. FILT CONT is the filter contour as a voltage; LOUD CV is the loudness control input. The contour now pushes the level up on each pulse, whatever AMOUNT OF CONTOUR is set to.',
         set: {
           'aenv.sustain': 4,
         },
@@ -6015,7 +6027,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A growl that closes slowly',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is a low-pass that keeps the lows and cuts the highs. Its contour (Moog’s name for an envelope) opens it hard on each note and lets it close slowly, so every note starts with a growl and darkens as it is held.',
+        why: 'The VCF (voltage-controlled filter) is a low-pass that keeps the lows and cuts the highs. Its contour (Moog’s name for an envelope) opens it hard on each note and lets it close slowly, so every note starts with a growl and darkens as it is held. CUTOFF −1.8 (about 180 Hz)',
         set: {
           'filter.cutoff': -1.8,
           'filter.emphasis': 4,
@@ -6170,7 +6182,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A filter contour that rises and stays up',
         module: 'filter',
-        why: 'The filter contour is an envelope (Moog calls envelopes contours). Here it rises slowly and then holds at the top, which gives a “bwah” on the filter now and will do a second job in the next step.',
+        why: 'The filter contour is an envelope (Moog calls envelopes contours). Here it rises slowly and then holds at the top, which gives a “bwah” on the filter now and will do a second job in the next step. CUTOFF 0.2 (about 730 Hz), EMPHASIS 3.',
         set: {
           'filter.cutoff': 0.2,
           'filter.emphasis': 3,
@@ -6519,7 +6531,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Flip the filter to HI',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is switched to high-pass, which removes the bass below the cutoff instead of the top. This is what makes the lead reedy.',
+        why: 'The VCF (voltage-controlled filter) is switched to high-pass, which removes the bass below the cutoff instead of the top. This is what makes the lead reedy. CUTOFF −0.8 (about 360 Hz)',
         set: {
           'filter.mode': 'hp',
           'filter.cutoff': -0.8,
@@ -6714,7 +6726,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A hard filter contour',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter), a low-pass ladder, gets a fast, deep contour (Moog’s word for envelope) for a hard front edge on every note.',
+        why: 'The VCF (voltage-controlled filter), a low-pass ladder, gets a fast, deep contour (Moog’s word for envelope) for a hard front edge on every note. CUTOFF −0.6 (about 420 Hz)',
         set: {
           'filter.cutoff': -0.6,
           'filter.emphasis': 4.5,
@@ -6875,7 +6887,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A resonant filter, no contour',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter), a low-pass, is set to whistle. Only the LFO will move it, so contour and key tracking are off.',
+        why: 'The VCF (voltage-controlled filter), a low-pass, is set to whistle. Only the LFO will move it, so contour and key tracking are off. CUTOFF 0.5 (about 890 Hz)',
         set: {
           'filter.cutoff': 0.5,
           'filter.emphasis': 6,
@@ -6937,7 +6949,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch the triangle LFO into OSC 1V/OCT',
         module: 'patch',
-        why: 'A cable sends the same LFO to oscillator pitch. It reaches much further than the mod bus can: two octaves either way. OSC 1V/OCT is the pitch control input, added to the keyboard. The LFO drops the pitch two octaves at the bottom of each cycle and raises it two at the top. There is no amount knob on the cable, so the sweep is always four octaves; the key you hold sets its centre.',
+        why: 'A cable sends the same LFO to oscillator pitch. It reaches much further than the mod bus can: two octaves either way. Cable LFO (triangle) → OSC 1V/OCT. OSC 1V/OCT is the pitch control input, added to the keyboard. The LFO drops the pitch two octaves at the bottom of each cycle and raises it two at the top. There is no amount knob on the cable, so the sweep is always four octaves; the key you hold sets its centre.',
         cables: [['j.lfoTri', 'j.oscCv']],
         listen:
           'the tones and the swoosh now climbing and falling together, with the beating speeding up at the top and slowing at the bottom. Pull the cable to hear the tones stop.',
@@ -7048,7 +7060,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A filter contour with the same shape',
         module: 'filter',
-        why: 'The filter contour (Moog’s word for an envelope) gets the same shape, so the tone opens as the note swells and closes as it fades.',
+        why: 'The filter contour (Moog’s word for an envelope) gets the same shape, so the tone opens as the note swells and closes as it fades. CUTOFF −0.5 (about 450 Hz)',
         set: {
           'filter.cutoff': -0.5,
           'filter.emphasis': 4,
@@ -7073,7 +7085,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch the loudness contour into pitch',
         module: 'patch',
-        why: 'One cable makes the pitch follow the loudness. This is the swoop. LOUD CONT outputs the loudness contour as a voltage, and OSC 1V/OCT adds it to the pitch. The note starts on the key, climbs two octaves as it gets louder, and falls back as it fades. There is no amount knob, so full swoops are always two octaves.',
+        why: 'One cable makes the pitch follow the loudness. This is the swoop. Cable LOUD CONT → OSC 1V/OCT. LOUD CONT outputs the loudness contour as a voltage, and OSC 1V/OCT adds it to the pitch. The note starts on the key, climbs two octaves as it gets louder, and falls back as it fades. There is no amount knob, so full swoops are always two octaves.',
         cables: [['j.loudCont', 'j.oscCv']],
         listen:
           '“whoo-OOP-ow” on every press. Short presses let go before the top and only get part of the way up; compare them with long presses. With SUSTAIN raised to 5, a held note would settle an octave above the key.',
@@ -7139,7 +7151,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Oscillators off, a trace of noise',
         module: 'mixer',
-        why: 'This sound uses no oscillators at all. The mixer is cleared, and only a trace of noise goes into the filter to give it something to start ringing from. OSC 1–3 off: Oscillator 1 was the only one on, so switching it off silences the VCOs (voltage-controlled oscillators, the usual tone sources).',
+        why: 'This sound uses no oscillators at all. The mixer is cleared, and only a trace of noise goes into the filter to give it something to start ringing from.',
         set: {
           'mix.osc1On': false,
           'mix.osc2On': false,
@@ -7149,6 +7161,8 @@ export const SOUNDS: SoundSpec[] = [
           'noise.colour': 'white',
         },
         notes: {
+          'mix.osc3On':
+            'Oscillator 1 was the only one on, so switching it off silences the VCOs (voltage-controlled oscillators, the usual tone sources).',
           'noise.colour':
             'a very small amount of bright hiss. It keeps the filter ringing evenly later; more gives a breathy whistle.',
         },
@@ -7372,7 +7386,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Filter ready to be swept',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter), a low-pass, is set in the middle so an outside sweep can move it both ways. The loudness contour (Moog’s name for the VCA, or voltage-controlled amplifier, envelope) simply holds.',
+        why: 'The VCF (voltage-controlled filter), a low-pass, is set in the middle so an outside sweep can move it both ways. The loudness contour (Moog’s name for the VCA, or voltage-controlled amplifier, envelope) simply holds. CUTOFF 0.5 (about 890 Hz)',
         set: {
           'filter.cutoff': 0.5,
           'filter.emphasis': 4,
@@ -7400,7 +7414,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch the triangle LFO into CUT CV',
         module: 'patch',
-        why: 'The mod bus is busy with Oscillator 3, so a cable brings in the LFO to sweep the filter slowly with no hands. CUT CV adds a voltage to the cutoff knob. Through it the triangle moves the cutoff five octaves either way, with no amount knob.',
+        why: 'The mod bus is busy with Oscillator 3, so a cable brings in the LFO to sweep the filter slowly with no hands. Cable LFO (triangle) → CUT CV. CUT CV adds a voltage to the cutoff knob. Through it the triangle moves the cutoff five octaves either way, with no amount knob.',
         set: {
           'lfo.rate': 1.2,
         },
@@ -7850,7 +7864,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Low cutoff with some emphasis',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter), a low-pass ladder, rests low, with some resonance. Held like this the sound is muffled and slightly honky.',
+        why: 'The VCF (voltage-controlled filter), a low-pass ladder, rests low, with some resonance. Held like this the sound is muffled and slightly honky. CUTOFF −1.2 (about 280 Hz)',
         set: {
           'filter.cutoff': -1.2,
           'filter.emphasis': 4.5,
@@ -7988,7 +8002,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A filter that brightens as the note arrives',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter), a low-pass, sits just above the notes, and its contour (Moog’s word for envelope) brightens each note as it arrives.',
+        why: 'The VCF (voltage-controlled filter), a low-pass, sits just above the notes, and its contour (Moog’s word for envelope) brightens each note as it arrives. CUTOFF 0.2 (about 730 Hz)',
         set: {
           'filter.cutoff': 0.2,
           'filter.emphasis': 1.5,
@@ -8063,7 +8077,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch the loudness contour into LFO CV',
         module: 'patch',
-        why: 'A cable lets the loudness contour set the LFO speed, so the vibrato speeds up as the note swells and slows as it fades, the way a player leans into a long note. LOUD CONT is the loudness contour as a voltage; LFO CV controls the LFO rate. A full-level contour raises the rate by three octaves, up to eight times as fast. There is no depth knob: LFO RATE and loudness SUSTAIN set the amounts.',
+        why: 'A cable lets the loudness contour set the LFO speed, so the vibrato speeds up as the note swells and slows as it fades, the way a player leans into a long note. Cable LOUD CONT → LFO CV. LOUD CONT is the loudness contour as a voltage; LFO CV controls the LFO rate. A full-level contour raises the rate by three octaves, up to eight times as fast. There is no depth knob: LFO RATE and loudness SUSTAIN set the amounts.',
         cables: [['j.loudCont', 'j.lfoCv']],
         listen:
           'the vibrato running from about 1.2 Hz up to about 9 Hz at the peak, relaxing to about 5 Hz at the sustain level, then slowing right down as the note fades. Pull the cable to hear the steady slow waver again.',
@@ -8305,7 +8319,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A dark filter that follows the line',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter), a low-pass, keeps the bass dark but lets it follow the line upward.',
+        why: 'The VCF (voltage-controlled filter), a low-pass, keeps the bass dark but lets it follow the line upward. CUTOFF −1.2 (about 280 Hz)',
         set: {
           'filter.cutoff': -1.2,
           'filter.emphasis': 0.8,
@@ -8648,7 +8662,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch the square LFO into CUT CV',
         module: 'patch',
-        why: 'A cable turns the filter into a gate. The square LFO swings the cutoff so far that half of each cycle is silent. CUT CV adds a voltage to the cutoff, with no depth knob. The square sits at full positive for half a cycle and full negative for the other half, so the cutoff jumps between about 2.2 kHz and about 2 Hz.',
+        why: 'A cable turns the filter into a gate. The square LFO swings the cutoff so far that half of each cycle is silent. Cable LFO (square) → CUT CV. CUT CV adds a voltage to the cutoff, with no depth knob. The square sits at full positive for half a cycle and full negative for the other half, so the cutoff jumps between about 2.2 kHz and about 2 Hz.',
         cables: [['j.lfoSq', 'j.cutCv']],
         listen:
           'hold a key and hear even sixteenth-note pulses of bass with silence between them. Raise CUTOFF above about 0 and the gaps start to fill in.',
@@ -8737,7 +8751,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'One triangle wave',
         module: 'osc',
-        why: 'A single VCO (voltage-controlled oscillator) gives a pure tone, like a pipe. OSC 2 and 3 off: a second oscillator would beat against it and stop it sounding like a single pipe.',
+        why: 'A single VCO (voltage-controlled oscillator) gives a pure tone, like a pipe.',
         set: {
           'osc1.range': '8',
           'osc1.wave': 'tri',
@@ -8750,6 +8764,8 @@ export const SOUNDS: SoundSpec[] = [
           'osc1.range':
             'normal pitch, the purest wave on the panel. A square would make it hollow, closer to a clarinet or recorder.',
           'mix.osc1': 'the only tone source.',
+          'mix.osc3On':
+            'a second oscillator would beat against it and stop it sounding like a single pipe.',
         },
         listen: 'a soft, almost plain tone, like a test signal. The breath comes next.',
       },
@@ -8774,7 +8790,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A soft filter with a little puff at the start',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter), a low-pass, keeps the tone round and holds the noise back, then lets a puff through at the start of each note.',
+        why: 'The VCF (voltage-controlled filter), a low-pass, keeps the tone round and holds the noise back, then lets a puff through at the start of each note. CUTOFF 0.4 (about 830 Hz)',
         set: {
           'filter.cutoff': 0.4,
           'filter.emphasis': 1.5,
@@ -8927,7 +8943,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Resonant filter that follows the keys',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter), a low-pass, gets a strong resonant peak that follows the keys. The emphasis pays off in the next step.',
+        why: 'The VCF (voltage-controlled filter), a low-pass, gets a strong resonant peak that follows the keys. The emphasis pays off in the next step. CUTOFF 0 (about 630 Hz)',
         set: {
           'filter.cutoff': 0,
           'filter.emphasis': 6,
@@ -9126,7 +9142,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch the loudness contour into CUT CV',
         module: 'patch',
-        why: 'A cable makes the loudness contour open the filter too, so brightness and loudness rise and fall together. LOUD CONT is the loudness contour as a voltage; CUT CV adds it to the cutoff. At full level it moves the cutoff five octaves, from 46 Hz to about 1.5 kHz. At SUSTAIN 7 it holds three and a half octaves up, about 520 Hz. There is no depth knob, so CUTOFF and loudness SUSTAIN set the tone.',
+        why: 'A cable makes the loudness contour open the filter too, so brightness and loudness rise and fall together. Cable LOUD CONT → CUT CV. LOUD CONT is the loudness contour as a voltage; CUT CV adds it to the cutoff. At full level it moves the cutoff five octaves, from 46 Hz to about 1.5 kHz. At SUSTAIN 7 it holds three and a half octaves up, about 520 Hz. There is no depth knob, so CUTOFF and loudness SUSTAIN set the tone.',
         cables: [['j.loudCont', 'j.cutCv']],
         listen:
           'the brightness arriving with the loudness, easing back, and closing as the note fades. Pull the cable and the note goes back to a dull hum.',
@@ -9242,7 +9258,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A filter that tracks the pattern',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is a low-pass: it keeps the lows and cuts the highs. It is set low and tracks the keys, so every note of an arpeggio will pluck the same way.',
+        why: 'The VCF (voltage-controlled filter) is a low-pass: it keeps the lows and cuts the highs. It is set low and tracks the keys, so every note of an arpeggio will pluck the same way. CUTOFF −0.8 (about 360 Hz)',
         set: {
           'filter.cutoff': -0.8,
           'filter.emphasis': 3,
@@ -9443,7 +9459,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch the square LFO into LOUD CV',
         module: 'patch',
-        why: 'A cable switches the amplifier on and off 74 times a second. The Model D has no ring modulator, but this gets a similar clang. LOUD CV adds a voltage to the loudness contour. The square is fully positive for half its cycle and fully negative for the other half, so the amplifier is pushed wide open, then shut. That adds new tones 74 Hz above and below every harmonic of the note, outside its own harmonic series.',
+        why: 'A cable switches the amplifier on and off 74 times a second. The Model D has no ring modulator, but this gets a similar clang. Cable LFO (square) → LOUD CV. LOUD CV adds a voltage to the loudness contour. The square is fully positive for half its cycle and fully negative for the other half, so the amplifier is pushed wide open, then shut. That adds new tones 74 Hz above and below every harmonic of the note, outside its own harmonic series.',
         cables: [['j.lfoSq', 'j.loudCv']],
         listen:
           'a rough, metallic clang instead of tremolo. The LFO does not follow the keys, so the clang differs on every note: smoother where the note lines up with 74 Hz, harsher where it does not. Sweep LFO RATE to hear it change.',
@@ -9542,7 +9558,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Switch the filter to high-pass',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is switched to high-pass, so it removes the bass below the cutoff instead of the treble above it. This keeps a busy keyboard line out of the way of drums and voice.',
+        why: 'The VCF (voltage-controlled filter) is switched to high-pass, so it removes the bass below the cutoff instead of the treble above it. This keeps a busy keyboard line out of the way of drums and voice. CUTOFF −0.5 (about 450 Hz)',
         set: {
           'filter.mode': 'hp',
           'filter.cutoff': -0.5,
@@ -10297,7 +10313,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Keep the upper octave quieter',
         module: 'mixer',
-        why: 'The mixer sets how loud each oscillator goes into the filter. The upper octave is kept quieter so the lower note stays in charge. OSC 1 and 2 on, OSC 3 off: the two stops sound together.',
+        why: 'The mixer sets how loud each oscillator goes into the filter. The upper octave is kept quieter so the lower note stays in charge.',
         set: {
           'mix.osc1On': true,
           'mix.osc2On': true,
@@ -10306,6 +10322,7 @@ export const SOUNDS: SoundSpec[] = [
           'mix.osc2': 4.5,
         },
         notes: {
+          'mix.osc3On': 'the two stops sound together.',
           'mix.osc2': 'too much of the upper octave and the line seems to jump up an octave.',
         },
         listen:
@@ -10314,7 +10331,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A quick, bright front',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is a low-pass: it keeps the lows and cuts the highs. Its contour (Moog’s word for envelope) gives each note a bright front that settles almost at once, like a plucked or tongued note.',
+        why: 'The VCF (voltage-controlled filter) is a low-pass: it keeps the lows and cuts the highs. Its contour (Moog’s word for envelope) gives each note a bright front that settles almost at once, like a plucked or tongued note. CUTOFF −0.5 (about 450 Hz), EMPHASIS 2.',
         set: {
           'filter.mode': 'lp',
           'filter.cutoff': -0.5,
@@ -10489,7 +10506,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A filter that opens as you hold',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) takes brightness out of the oscillators. The Model D’s is a low-pass ladder: it keeps the lows and cuts the highs. Here it starts nearly shut and opens slowly on each held note.',
+        why: 'The VCF (voltage-controlled filter) takes brightness out of the oscillators. The Model D’s is a low-pass ladder: it keeps the lows and cuts the highs. Here it starts nearly shut and opens slowly on each held note. Filter mode LO, CUTOFF −1 (about 320 Hz)',
         set: {
           'filter.mode': 'lp',
           'filter.cutoff': -1,
@@ -10662,7 +10679,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A dark filter that opens slowly',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. Here it keeps the pad dark and opens it only slightly on each note.',
+        why: 'The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. Here it keeps the pad dark and opens it only slightly on each note. CUTOFF −0.6 (about 420 Hz)',
         set: {
           'filter.cutoff': -0.6,
           'filter.emphasis': 0,
@@ -10946,7 +10963,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A soft tone from two oscillators',
         module: 'osc',
-        why: 'Two VCOs (voltage-controlled oscillators, the parts that make the raw tone) make a soft keyboard tone. Oscillator 3 is kept out of the mixer; it becomes the waver later. OSC 3 off: not heard.',
+        why: 'Two VCOs (voltage-controlled oscillators, the parts that make the raw tone) make a soft keyboard tone. Oscillator 3 is kept out of the mixer; it becomes the waver later.',
         set: {
           'osc1.range': '8',
           'osc1.wave': 'shark',
@@ -10965,13 +10982,14 @@ export const SOUNDS: SoundSpec[] = [
           'osc2.freq':
             'a plain triangle at the same pitch, about 5 cents sharp, so the two beat gently.',
           'mix.osc2': 'the triangle-saw leads and the triangle sits lower as colour.',
+          'mix.osc3On': 'not heard.',
         },
         listen: 'mute OSC 2 and the tone loses a little width.',
       },
       {
         title: 'A gentle strike from the filter',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. The filter contour (Moog’s word for envelope) strikes each note gently: a clear start that turns mellow.',
+        why: 'The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. The filter contour (Moog’s word for envelope) strikes each note gently: a clear start that turns mellow. CUTOFF −1.2 (about 280 Hz)',
         set: {
           'filter.cutoff': -1.2,
           'filter.emphasis': 1,
@@ -11164,7 +11182,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Low cutoff, opened by the contour',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. It rests low and the filter contour (Moog’s word for envelope) opens it for the pluck.',
+        why: 'The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. It rests low and the filter contour (Moog’s word for envelope) opens it for the pluck. CUTOFF −1.2 (about 280 Hz)',
         set: {
           'filter.cutoff': -1.2,
           'filter.emphasis': 1.5,
@@ -11461,7 +11479,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Shut the filter on it',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. Here it is set to block the tone completely, so it can act as a gate.',
+        why: 'The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. Here it is set to block the tone completely, so it can act as a gate. Filter mode LO, CUTOFF −1 (about 320 Hz)',
         set: {
           'filter.mode': 'lp',
           'filter.cutoff': -1,
@@ -11660,7 +11678,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A fixed, low filter',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. It is fixed in place, so notes further up the keyboard lose more. That is what makes the arpeggio fade as it climbs.',
+        why: 'The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. It is fixed in place, so notes further up the keyboard lose more. That is what makes the arpeggio fade as it climbs. CUTOFF −1 (about 320 Hz)',
         set: {
           'filter.cutoff': -1,
           'filter.emphasis': 2,
@@ -11964,7 +11982,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A peak in the middle of the tone',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. With resonance it builds a peak in the middle of the tone, which is what makes this read as a saxophone.',
+        why: 'The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. With resonance it builds a peak in the middle of the tone, which is what makes this read as a saxophone. Filter mode LO, CUTOFF 0.6 (about 960 Hz)',
         set: {
           'filter.mode': 'lp',
           'filter.cutoff': 0.6,
@@ -12153,7 +12171,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Start the filter low',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. Here it sets the tone before the player’s air arrives.',
+        why: 'The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. Here it sets the tone before the player’s air arrives. CUTOFF −0.6 (about 420 Hz)',
         set: {
           'filter.cutoff': -0.6,
           'filter.emphasis': 2.6,
@@ -12309,7 +12327,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'One square wave',
         module: 'osc',
-        why: 'One VCO (voltage-controlled oscillator, the part that makes the raw tone) on a square wave is the clarinet. A square has only odd harmonics, like a tube stopped at one end, which is where the hollow, woody sound comes from. OSC 2, OSC 3 and NOISE off: any second oscillator would beat against the first and it would stop sounding like a single pipe.',
+        why: 'One VCO (voltage-controlled oscillator, the part that makes the raw tone) on a square wave is the clarinet. A square has only odd harmonics, like a tube stopped at one end, which is where the hollow, woody sound comes from.',
         set: {
           'osc1.range': '8',
           'osc1.wave': 'sq',
@@ -12323,13 +12341,15 @@ export const SOUNDS: SoundSpec[] = [
           'osc1.wave':
             'footage comes from organ pipes; 8’ is normal pitch. Step it to sawtooth and the even harmonics come back and the hollowness goes.',
           'mix.osc1': 'high, because one oscillator carries the whole sound.',
+          'mix.noiseOn':
+            'any second oscillator would beat against the first and it would stop sounding like a single pipe.',
         },
         listen: 'a buzzy, hollow tone, still too bright.',
       },
       {
         title: 'Low-pass just above the note',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. It takes the hard top off the square and leaves the woody part.',
+        why: 'The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. It takes the hard top off the square and leaves the woody part. Filter mode LO, CUTOFF 0 (about 630 Hz)',
         set: {
           'filter.mode': 'lp',
           'filter.cutoff': 0,
@@ -12665,7 +12685,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'One triangle, high up',
         module: 'osc',
-        why: 'One VCO (voltage-controlled oscillator, the part that makes the raw tone) on a triangle gives a near-pure pipe tone. OSC 2 and OSC 3 off: a second oscillator would beat against it and turn a single pipe into two.',
+        why: 'One VCO (voltage-controlled oscillator, the part that makes the raw tone) on a triangle gives a near-pure pipe tone.',
         set: {
           'osc1.range': '8',
           'osc1.wave': 'tri',
@@ -12678,6 +12698,8 @@ export const SOUNDS: SoundSpec[] = [
           'osc1.wave':
             'footage comes from organ pipes; 8’ is normal pitch. The triangle is the purest wave on the panel. Anything brighter and it stops sounding like a wooden pipe.',
           'mix.osc1': 'one oscillator carries the whole sound.',
+          'mix.osc3On':
+            'a second oscillator would beat against it and turn a single pipe into two.',
         },
         listen: 'a soft, flute-like tone with nothing moving in it yet.',
       },
@@ -12865,7 +12887,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Close the filter to a sine',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. Closed low, it strips the corners off the triangle and leaves something close to a sine.',
+        why: 'The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. Closed low, it strips the corners off the triangle and leaves something close to a sine. CUTOFF −2.2 (about 140 Hz)',
         set: {
           'filter.cutoff': -2.2,
           'filter.emphasis': 0,
@@ -12956,7 +12978,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Oscillators off, a trace of noise',
         module: 'mixer',
-        why: 'No oscillators reach the filter here. The sound will come from the filter itself, and a trace of noise is enough to set it going. OSC 1–3 off: all three oscillators out of the mixer.',
+        why: 'No oscillators reach the filter here. The sound will come from the filter itself, and a trace of noise is enough to set it going.',
         set: {
           'mix.osc1On': false,
           'mix.osc2On': false,
@@ -12966,6 +12988,7 @@ export const SOUNDS: SoundSpec[] = [
           'noise.colour': 'white',
         },
         notes: {
+          'mix.osc3On': 'all three oscillators out of the mixer.',
           'noise.colour':
             'only a trace, to start the ringing. More and you hear the noise itself as a hiss on each hit.',
         },
@@ -13069,7 +13092,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Noise only',
         module: 'mixer',
-        why: 'No oscillators here. White noise is the only source; the filter will give it a pitch. OSC 1–3 off: all three oscillators out of the mixer.',
+        why: 'No oscillators here. White noise is the only source; the filter will give it a pitch.',
         set: {
           'mix.osc1On': false,
           'mix.osc2On': false,
@@ -13079,6 +13102,7 @@ export const SOUNDS: SoundSpec[] = [
           'noise.colour': 'white',
         },
         notes: {
+          'mix.osc3On': 'all three oscillators out of the mixer.',
           'mix.noiseOn': 'full level.',
           'noise.colour':
             'keeps the high end, which the tick wants. Pink makes it duller and more wooden.',
@@ -13332,7 +13356,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Oscillators off, a trace of noise',
         module: 'mixer',
-        why: 'No oscillators reach the filter. The filter will be the sound source again, so it only needs a little noise to get it going. OSC 1–3 off: all three oscillators out of the mixer.',
+        why: 'No oscillators reach the filter. The filter will be the sound source again, so it only needs a little noise to get it going.',
         set: {
           'mix.osc1On': false,
           'mix.osc2On': false,
@@ -13342,6 +13366,7 @@ export const SOUNDS: SoundSpec[] = [
           'noise.colour': 'white',
         },
         notes: {
+          'mix.osc3On': 'all three oscillators out of the mixer.',
           'noise.colour': 'a trace, just enough to start the ringing.',
         },
         listen: 'a faint hiss while a key is held.',
@@ -13349,7 +13374,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Ring the filter in the middle',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is pushed into self-oscillation: at maximum resonance it rings as a sine wave, tuned by the cutoff.',
+        why: 'The VCF (voltage-controlled filter) is pushed into self-oscillation: at maximum resonance it rings as a sine wave, tuned by the cutoff. CUTOFF 0.5 (about 890 Hz)',
         set: {
           'filter.cutoff': 0.5,
           'filter.emphasis': 10,
@@ -13455,7 +13480,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Noise only',
         module: 'mixer',
-        why: 'No oscillators here. Noise is the only source, because this sound is all top end. OSC 1–3 off: all three oscillators out of the mixer.',
+        why: 'No oscillators here. Noise is the only source, because this sound is all top end.',
         set: {
           'mix.osc1On': false,
           'mix.osc2On': false,
@@ -13465,6 +13490,7 @@ export const SOUNDS: SoundSpec[] = [
           'noise.colour': 'white',
         },
         notes: {
+          'mix.osc3On': 'all three oscillators out of the mixer.',
           'mix.noiseOn': 'nearly full level.',
           'noise.colour':
             'the whole point is the high end. Pink would sound darker and more like wind.',
@@ -13636,7 +13662,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A strike that settles',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. The filter contour (Moog’s word for envelope) lets the bright overtones through at the strike and then closes to the round body.',
+        why: 'The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. The filter contour (Moog’s word for envelope) lets the bright overtones through at the strike and then closes to the round body. CUTOFF −0.6 (about 420 Hz), EMPHASIS 0.5.',
         set: {
           'filter.cutoff': -0.6,
           'filter.emphasis': 0.5,
@@ -13757,7 +13783,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A dark, tracking filter',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. It sets how dark the string is.',
+        why: 'The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. It sets how dark the string is. CUTOFF −0.6 (about 420 Hz)',
         set: {
           'filter.cutoff': -0.6,
           'filter.emphasis': 1.5,
@@ -13890,7 +13916,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'One quiet triangle',
         module: 'osc',
-        why: 'One VCO (voltage-controlled oscillator, the part that makes the raw tone) supplies the chime’s note. The filter will add the higher tone. OSC 2 and 3 off.',
+        why: 'One VCO (voltage-controlled oscillator, the part that makes the raw tone) supplies the chime’s note. The filter will add the higher tone.',
         set: {
           'osc1.range': '8',
           'osc1.wave': 'tri',
@@ -14051,7 +14077,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A soft, slightly resonant filter',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. A little resonance makes movement in the cutoff easy to hear.',
+        why: 'The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. A little resonance makes movement in the cutoff easy to hear. CUTOFF 0 (about 630 Hz)',
         set: {
           'filter.cutoff': 0,
           'filter.emphasis': 3,
@@ -14332,7 +14358,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A fixed vowel',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. With resonance, it picks out a band like a mouth shape. A voice keeps its vowel in the same place whatever note it sings.',
+        why: 'The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. With resonance, it picks out a band like a mouth shape. A voice keeps its vowel in the same place whatever note it sings. CUTOFF −0.3 (about 510 Hz)',
         set: {
           'filter.cutoff': -0.3,
           'filter.emphasis': 5.5,
@@ -14914,7 +14940,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A mid filter that follows the keys',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. It follows the keys so every note has the same colour.',
+        why: 'The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. It follows the keys so every note has the same colour. CUTOFF 0 (about 630 Hz)',
         set: {
           'filter.cutoff': 0,
           'filter.emphasis': 1.5,
@@ -15238,7 +15264,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A mid filter with a bite',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. The filter contour (Moog’s word for envelope) gives each note a bark before it settles to a growl.',
+        why: 'The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. The filter contour (Moog’s word for envelope) gives each note a bark before it settles to a growl. Filter mode LO, CUTOFF −0.5 (about 450 Hz)',
         set: {
           'filter.mode': 'lp',
           'filter.cutoff': -0.5,
@@ -15383,7 +15409,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A gentle filter',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. It sets the warmth and opens gently with each swell.',
+        why: 'The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. It sets the warmth and opens gently with each swell. Filter mode LO, CUTOFF 0.3 (about 780 Hz)',
         set: {
           'filter.mode': 'lp',
           'filter.cutoff': 0.3,
@@ -15545,7 +15571,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A short slap from the filter',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) rests low and the filter contour flicks it open for the slap of the hand on the skin.',
+        why: 'The VCF (voltage-controlled filter) rests low and the filter contour flicks it open for the slap of the hand on the skin. CUTOFF −1.5 (about 220 Hz)',
         set: {
           'filter.cutoff': -1.5,
           'filter.emphasis': 6,
@@ -15564,7 +15590,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Let each hit die away',
         module: 'amp',
-        why: 'The loudness contour turns the held tone into a hit that fades even while the key is down.',
+        why: 'The loudness contour turns the held tone into a hit that fades even while the key is down. loudness ATTACK 0 (3 ms), loudness DECAY 3 (350 ms), loudness SUSTAIN 0.',
         set: {
           'aenv.attack': 0,
           'aenv.decay': 3,
@@ -15660,7 +15686,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A muffled filter',
         module: 'filter',
-        why: 'The VCF keeps the drum dark, with a soft push of brightness at the strike.',
+        why: 'The VCF keeps the drum dark, with a soft push of brightness at the strike. CUTOFF −1 (about 320 Hz)',
         set: {
           'filter.cutoff': -1,
           'filter.emphasis': 2,
@@ -15679,7 +15705,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A long ring',
         module: 'amp',
-        why: 'Timpani ring for a long time after the stroke.',
+        why: 'Timpani ring for a long time after the stroke. loudness ATTACK 0.5 (9 ms), loudness DECAY 6.5 (1.5 s), loudness SUSTAIN 0.',
         set: {
           'aenv.attack': 0.5,
           'aenv.decay': 6.5,
@@ -15767,7 +15793,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A dark filter that blooms',
         module: 'filter',
-        why: 'The VCF does the horn’s mellowness. It rests dark and opens slowly as each note starts, the brass "bloom".',
+        why: 'The VCF does the horn’s mellowness. It rests dark and opens slowly as each note starts, the brass "bloom". CUTOFF −1.5 (about 220 Hz)',
         set: {
           'filter.cutoff': -1.5,
           'filter.emphasis': 1,
@@ -15789,7 +15815,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A soft attack and release',
         module: 'amp',
-        why: 'Horns do not start instantly, and they do not stop dead.',
+        why: 'Horns do not start instantly, and they do not stop dead. loudness ATTACK 2.5 (260 ms), loudness DECAY 4.5 (680 ms), loudness SUSTAIN 9.',
         set: {
           'aenv.attack': 2.5,
           'aenv.decay': 4.5,
@@ -15879,7 +15905,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Cupped hands',
         module: 'filter',
-        why: 'Blues players cup the harp and the microphone together. A mid cutoff with resonance gives that honk.',
+        why: 'Blues players cup the harp and the microphone together. A mid cutoff with resonance gives that honk. CUTOFF 0.5 (about 890 Hz)',
         set: {
           'filter.cutoff': 0.5,
           'filter.emphasis': 4.5,
@@ -15898,7 +15924,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Grit and bends',
         module: 'mixer',
-        why: 'The EXT input, with no cable in it, feeds the output back into the mixer. A little of it overdrives the filter like an amp turned up. GLIDE gives the bends.',
+        why: 'The EXT input, with no cable in it, feeds the output back into the mixer. A little of it overdrives the filter like an amp turned up. GLIDE gives the bends. loudness ATTACK 0.8 (16 ms), loudness DECAY 3 (350 ms), loudness SUSTAIN 9.',
         set: {
           'mix.extOn': true,
           'mix.ext': 3,
@@ -15999,7 +16025,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Held as long as you like',
         module: 'amp',
-        why: 'Circular breathing means the drone never stops.',
+        why: 'Circular breathing means the drone never stops. loudness ATTACK 2 (200 ms), loudness DECAY 5 (770 ms), loudness SUSTAIN 10.',
         set: {
           'aenv.attack': 2,
           'aenv.decay': 5,
@@ -16045,7 +16071,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Dark air',
         module: 'mixer',
-        why: 'The helicopter is mostly moving air, so the source is noise with just a little low oscillator for the engine. OSC 1 off: Osc 1 out of the mix for now.',
+        why: 'The helicopter is mostly moving air, so the source is noise with just a little low oscillator for the engine.',
         set: {
           'mix.osc1On': false,
           'mix.noiseOn': true,
@@ -16057,6 +16083,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc3.wave': 'tri',
         },
         notes: {
+          'mix.osc1On': 'Osc 1 out of the mix for now.',
           'noise.colour': 'pink noise, darker than white.',
           'osc3.wave': 'a low engine hum underneath.',
         },
@@ -16065,7 +16092,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A thudding filter',
         module: 'filter',
-        why: 'Blade slap is low and thick. The VCF keeps the noise dark.',
+        why: 'Blade slap is low and thick. The VCF keeps the noise dark. CUTOFF −1.5 (about 220 Hz)',
         set: {
           'filter.cutoff': -1.5,
           'filter.emphasis': 3,
@@ -16086,7 +16113,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch LFO (square) → LOUD CV',
         module: 'patch',
-        why: 'The square LFO, added to the loudness, cuts the sound on and off: each cut is a blade passing. chops the loudness.',
+        why: 'The square LFO, added to the loudness, cuts the sound on and off: each cut is a blade passing. chops the loudness. loudness SUSTAIN 6.',
         set: {
           'lfo.rate': 3.5,
           'aenv.sustain': 6,
@@ -16188,7 +16215,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A long ring',
         module: 'amp',
-        why: 'The bars ring freely until the player damps them.',
+        why: 'The bars ring freely until the player damps them. loudness ATTACK 0 (3 ms), loudness DECAY 7 (2.2 s), loudness SUSTAIN 0.',
         set: {
           'aenv.attack': 0,
           'aenv.decay': 7,
@@ -16283,7 +16310,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The pluck',
         module: 'filter',
-        why: 'A plucked string is brightest at the moment it is let go. The VCF’s contour gives that pluck.',
+        why: 'A plucked string is brightest at the moment it is let go. The VCF’s contour gives that pluck. CUTOFF −1.5 (about 220 Hz)',
         set: {
           'filter.cutoff': -1.5,
           'filter.emphasis': 1.5,
@@ -16304,7 +16331,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A fading note',
         module: 'amp',
-        why: 'The string fades even while it is held.',
+        why: 'The string fades even while it is held. loudness ATTACK 0 (3 ms), loudness DECAY 5 (770 ms), loudness SUSTAIN 2.',
         set: {
           'aenv.attack': 0,
           'aenv.decay': 5,
@@ -16398,7 +16425,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A hard front',
         module: 'filter',
-        why: 'A short contour opening gives every note a punch, then the filter settles darker.',
+        why: 'A short contour opening gives every note a punch, then the filter settles darker. CUTOFF −1 (about 320 Hz)',
         set: {
           'filter.cutoff': -1,
           'filter.emphasis': 3,
@@ -16501,7 +16528,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Swell and fade',
         module: 'amp',
-        why: 'A foghorn takes a moment to build and rings on after it stops.',
+        why: 'A foghorn takes a moment to build and rings on after it stops. loudness ATTACK 3.5 (460 ms), loudness DECAY 6 (1.0 s), loudness SUSTAIN 10.',
         set: {
           'aenv.attack': 3.5,
           'aenv.decay': 6,
@@ -16599,7 +16626,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A long ring',
         module: 'amp',
-        why: 'The bowl rings for a long time after the strike.',
+        why: 'The bowl rings for a long time after the strike. loudness ATTACK 0.5 (9 ms), loudness DECAY 9 (7.1 s), loudness SUSTAIN 0.',
         set: {
           'aenv.attack': 0.5,
           'aenv.decay': 9,
@@ -16676,7 +16703,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The twang',
         module: 'filter',
-        why: 'A resonant filter swept quickly down after each pluck gives the "jvang".',
+        why: 'A resonant filter swept quickly down after each pluck gives the "jvang". CUTOFF 0 (about 630 Hz)',
         set: {
           'filter.cutoff': 0,
           'filter.emphasis': 7,
@@ -16697,7 +16724,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Meend and sustain',
         module: 'glide',
-        why: 'Sitar players pull the string sideways to slide between notes.',
+        why: 'Sitar players pull the string sideways to slide between notes. loudness ATTACK 0 (3 ms), loudness DECAY 6 (1.0 s), loudness SUSTAIN 6.',
         set: {
           'ctl.glide': 3.5,
           'aenv.attack': 0,
@@ -16744,7 +16771,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Steam',
         module: 'mixer',
-        why: 'Steam is noise, and nothing else. OSC 1 off: Osc 1 out of the mix.',
+        why: 'Steam is noise, and nothing else.',
         set: {
           'mix.osc1On': false,
           'mix.noiseOn': true,
@@ -16752,6 +16779,7 @@ export const SOUNDS: SoundSpec[] = [
           'noise.colour': 'white',
         },
         notes: {
+          'mix.osc1On': 'Osc 1 out of the mix.',
           'noise.colour': 'white noise, hissing.',
         },
         listen: 'a steady hiss.',
@@ -16759,7 +16787,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Puffs from the filter',
         module: 'filter',
-        why: 'Each puff is a quick opening of the filter. The contour has no sustain, so it closes again after each one.',
+        why: 'Each puff is a quick opening of the filter. The contour has no sustain, so it closes again after each one. CUTOFF −1 (about 320 Hz)',
         set: {
           'filter.cutoff': -1,
           'filter.emphasis': 2,
@@ -16791,7 +16819,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch LOUD CONT → LFO CV',
         module: 'patch',
-        why: 'The loudness contour swells slowly and, cabled into LFO CV, speeds the LFO up as it does: the train gathers speed. the swell speeds the LFO.',
+        why: 'The loudness contour swells slowly and, cabled into LFO CV, speeds the LFO up as it does: the train gathers speed. the swell speeds the LFO. loudness ATTACK 7 (2.2 s), loudness DECAY 6 (1.0 s), loudness SUSTAIN 10.',
         set: {
           'aenv.attack': 7,
           'aenv.decay': 6,
@@ -16874,7 +16902,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Glide and swell',
         module: 'glide',
-        why: 'A long glide makes the line float.',
+        why: 'A long glide makes the line float. loudness ATTACK 2 (200 ms), loudness DECAY 5 (770 ms), loudness SUSTAIN 10.',
         set: {
           'ctl.glide': 4.5,
           'aenv.attack': 2,
@@ -16988,7 +17016,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A short glide',
         module: 'glide',
-        why: 'Just enough glide to slur fast runs.',
+        why: 'Just enough glide to slur fast runs. loudness ATTACK 0 (3 ms), loudness DECAY 3 (350 ms), loudness SUSTAIN 10.',
         set: {
           'ctl.glide': 1.5,
           'aenv.attack': 0,
@@ -17059,7 +17087,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Underwater',
         module: 'filter',
-        why: 'Water strips the highs. A dark, resonant VCF gives the moaning vowel.',
+        why: 'Water strips the highs. A dark, resonant VCF gives the moaning vowel. CUTOFF −1 (about 320 Hz)',
         set: {
           'filter.cutoff': -1,
           'filter.emphasis': 5,
@@ -17094,7 +17122,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Soft swells',
         module: 'amp',
-        why: 'Each call swells up and fades away.',
+        why: 'Each call swells up and fades away. loudness ATTACK 4.5 (680 ms), loudness DECAY 7 (2.2 s), loudness SUSTAIN 9.',
         set: {
           'aenv.attack': 4.5,
           'aenv.decay': 7,
@@ -17157,7 +17185,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Dark filter, no contour',
         module: 'filter',
-        why: 'The VCF is low and stays put. Its contour is used only to drive the pitch, so AMOUNT OF CONTOUR is zero.',
+        why: 'The VCF is low and stays put. Its contour is used only to drive the pitch, so AMOUNT OF CONTOUR is zero. CUTOFF −1 (about 320 Hz)',
         set: {
           'filter.cutoff': -1,
           'filter.contour': 0,
@@ -17192,7 +17220,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A short body',
         module: 'amp',
-        why: 'The loudness contour cuts the tail short.',
+        why: 'The loudness contour cuts the tail short. loudness ATTACK 0 (3 ms), loudness DECAY 3.5 (460 ms), loudness SUSTAIN 0.',
         set: {
           'aenv.attack': 0,
           'aenv.decay': 3.5,
@@ -17297,7 +17325,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Constant air',
         module: 'amp',
-        why: 'The bag keeps the pressure steady: no swells, and the sound stops when you let go.',
+        why: 'The bag keeps the pressure steady: no swells, and the sound stops when you let go. loudness ATTACK 0.5 (9 ms), loudness DECAY 2 (200 ms), loudness SUSTAIN 10.',
         set: {
           'aenv.attack': 0.5,
           'aenv.decay': 2,
@@ -17366,7 +17394,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The rim’s ring',
         module: 'filter',
-        why: 'A little resonance at a cutoff that follows the keys adds a faint ring above each note.',
+        why: 'A little resonance at a cutoff that follows the keys adds a faint ring above each note. CUTOFF 0.5 (about 890 Hz)',
         set: {
           'filter.cutoff': 0.5,
           'filter.emphasis': 3,
@@ -17384,7 +17412,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Fade in, ring out',
         module: 'amp',
-        why: 'Glass speaks slowly under the finger and rings on after it lifts.',
+        why: 'Glass speaks slowly under the finger and rings on after it lifts. loudness ATTACK 4.5 (680 ms), loudness DECAY 6.5 (1.5 s), loudness SUSTAIN 8.',
         set: {
           'aenv.attack': 4.5,
           'aenv.decay': 6.5,
@@ -17428,7 +17456,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Pink noise',
         module: 'mixer',
-        why: 'Thunder is broadband noise. Pink noise has more low end than white. OSC 1 off: Osc 1 out.',
+        why: 'Thunder is broadband noise. Pink noise has more low end than white.',
         set: {
           'mix.osc1On': false,
           'mix.noiseOn': true,
@@ -17436,6 +17464,7 @@ export const SOUNDS: SoundSpec[] = [
           'noise.colour': 'pink',
         },
         notes: {
+          'mix.osc1On': 'Osc 1 out.',
           'noise.colour': 'full.',
         },
         listen: 'a roar.',
@@ -17443,7 +17472,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A crack, then a rumble',
         module: 'filter',
-        why: 'The VCF rests very dark and the contour opens it briefly for the crack.',
+        why: 'The VCF rests very dark and the contour opens it briefly for the crack. CUTOFF −2.5 (about 110 Hz)',
         set: {
           'filter.cutoff': -2.5,
           'filter.emphasis': 3,
@@ -17478,7 +17507,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A long roll',
         module: 'amp',
-        why: 'Thunder rolls on for seconds.',
+        why: 'Thunder rolls on for seconds. loudness ATTACK 0.5 (9 ms), loudness DECAY 8.5 (5.9 s), loudness SUSTAIN 0.',
         set: {
           'aenv.attack': 0.5,
           'aenv.decay': 8.5,
@@ -17543,7 +17572,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The reed’s peak',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) rounds off the buzz and puts a resonant peak above the note, which follows the keys.',
+        why: 'The VCF (voltage-controlled filter) rounds off the buzz and puts a resonant peak above the note, which follows the keys. CUTOFF 0 (about 630 Hz)',
         set: {
           'filter.cutoff': 0,
           'filter.emphasis': 4,
@@ -17560,7 +17589,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A breathed start',
         module: 'amp',
-        why: 'Oboists start a note with the breath, not a hard tongue.',
+        why: 'Oboists start a note with the breath, not a hard tongue. loudness ATTACK 2 (200 ms), loudness DECAY 4 (600 ms), loudness SUSTAIN 10.',
         set: {
           'aenv.attack': 2,
           'aenv.decay': 4,
@@ -17682,7 +17711,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Short and bouncy',
         module: 'amp',
-        why: 'Oom-pah notes are short, with a little tail.',
+        why: 'Oom-pah notes are short, with a little tail. loudness ATTACK 0.8 (16 ms), loudness DECAY 3 (350 ms), loudness SUSTAIN 8.',
         set: {
           'aenv.attack': 0.8,
           'aenv.decay': 3,
@@ -17760,7 +17789,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The plunger',
         module: 'filter',
-        why: 'The VCF is the mute: closed at rest, opening slowly on each note.',
+        why: 'The VCF is the mute: closed at rest, opening slowly on each note. CUTOFF −1.5 (about 220 Hz)',
         set: {
           'filter.cutoff': -1.5,
           'filter.emphasis': 5.5,
@@ -17779,7 +17808,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The slide',
         module: 'glide',
-        why: 'A trombone slides between notes.',
+        why: 'A trombone slides between notes. loudness ATTACK 1.5 (70 ms), loudness DECAY 4 (600 ms), loudness SUSTAIN 10.',
         set: {
           'ctl.glide': 3,
           'aenv.attack': 1.5,
@@ -17829,7 +17858,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A near-sine',
         module: 'osc',
-        why: 'The bowed blade is almost pure. A triangle, filtered, is close to a sine.',
+        why: 'The bowed blade is almost pure. A triangle, filtered, is close to a sine. CUTOFF 0 (about 630 Hz)',
         set: {
           'osc1.wave': 'tri',
           'filter.cutoff': 0,
@@ -17846,7 +17875,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bowed and bent',
         module: 'glide',
-        why: 'The bow takes a moment to catch, and the pitch slides as the blade is bent.',
+        why: 'The bow takes a moment to catch, and the pitch slides as the blade is bent. loudness ATTACK 4 (600 ms), loudness DECAY 6 (1.0 s), loudness SUSTAIN 10.',
         set: {
           'aenv.attack': 4,
           'aenv.decay': 6,
@@ -17943,7 +17972,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A puff of air',
         module: 'filter',
-        why: 'The VCF follows the keys and opens briefly at each note, so the noise puffs.',
+        why: 'The VCF follows the keys and opens briefly at each note, so the noise puffs. CUTOFF 0.5 (about 890 Hz)',
         set: {
           'filter.cutoff': 0.5,
           'filter.contour': 2.5,
@@ -17963,7 +17992,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Soft and short',
         module: 'amp',
-        why: 'A tiny instrument: quick to speak and quick to stop.',
+        why: 'A tiny instrument: quick to speak and quick to stop. loudness ATTACK 1 (24 ms), loudness DECAY 3 (350 ms), loudness SUSTAIN 10.',
         set: {
           'aenv.attack': 1,
           'aenv.decay': 3,
@@ -18035,7 +18064,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The chiff',
         module: 'filter',
-        why: 'The VCF opens briefly at the start of each note for the chiff, then settles.',
+        why: 'The VCF opens briefly at the start of each note for the chiff, then settles. CUTOFF 0.5 (about 890 Hz)',
         set: {
           'filter.cutoff': 0.5,
           'filter.emphasis': 1.5,
@@ -18057,7 +18086,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Breath and slide',
         module: 'amp',
-        why: 'A soft attack, and a little slide between notes.',
+        why: 'A soft attack, and a little slide between notes. loudness ATTACK 1.5 (70 ms), loudness DECAY 4 (600 ms), loudness SUSTAIN 10.',
         set: {
           'aenv.attack': 1.5,
           'aenv.decay': 4,
@@ -18169,7 +18198,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bellows',
         module: 'amp',
-        why: 'The bellows give a soft start and stop.',
+        why: 'The bellows give a soft start and stop. loudness ATTACK 1 (24 ms), loudness DECAY 3 (350 ms), loudness SUSTAIN 10.',
         set: {
           'aenv.attack': 1,
           'aenv.decay': 3,
@@ -18246,7 +18275,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Percussion',
         module: 'filter',
-        why: 'A Hammond’s percussion adds a short bright click at each new note. A quick filter contour does the same.',
+        why: 'A Hammond’s percussion adds a short bright click at each new note. A quick filter contour does the same. CUTOFF 0.5 (about 890 Hz)',
         set: {
           'filter.cutoff': 0.5,
           'filter.contour': 3.5,
@@ -18266,7 +18295,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'On and off like a switch',
         module: 'amp',
-        why: 'Organ keys are switches: instant on, instant off.',
+        why: 'Organ keys are switches: instant on, instant off. loudness ATTACK 0 (3 ms), loudness DECAY 0.5 (9 ms), loudness SUSTAIN 10.',
         set: {
           'aenv.attack': 0,
           'aenv.decay': 0.5,
@@ -18359,7 +18388,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The pluck',
         module: 'filter',
-        why: 'The VCF snaps open at each note and then rings dark.',
+        why: 'The VCF snaps open at each note and then rings dark. CUTOFF 0 (about 630 Hz)',
         set: {
           'filter.cutoff': 0,
           'filter.contour': 3,
@@ -18379,7 +18408,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A long ring',
         module: 'amp',
-        why: 'Harp strings ring on, and with the decay switch on they keep ringing after you let go.',
+        why: 'Harp strings ring on, and with the decay switch on they keep ringing after you let go. loudness ATTACK 0 (3 ms), loudness DECAY 6.5 (1.5 s), loudness SUSTAIN 0.',
         set: {
           'aenv.attack': 0,
           'aenv.decay': 6.5,
@@ -18453,7 +18482,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The slap',
         module: 'filter',
-        why: 'A fast, resonant flick of the VCF is the plectrum hitting the string and skin.',
+        why: 'A fast, resonant flick of the VCF is the plectrum hitting the string and skin. CUTOFF −0.5 (about 450 Hz)',
         set: {
           'filter.cutoff': -0.5,
           'filter.emphasis': 5,
@@ -18474,7 +18503,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A dry decay',
         module: 'amp',
-        why: 'The skin body damps the string quickly.',
+        why: 'The skin body damps the string quickly. loudness ATTACK 0 (3 ms), loudness DECAY 4 (600 ms), loudness SUSTAIN 0.',
         set: {
           'aenv.attack': 0,
           'aenv.decay': 4,
@@ -18550,7 +18579,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Plink',
         module: 'filter',
-        why: 'A fast, resonant pluck from the VCF.',
+        why: 'A fast, resonant pluck from the VCF. CUTOFF 0.5 (about 890 Hz)',
         set: {
           'filter.cutoff': 0.5,
           'filter.emphasis': 3.5,
@@ -18572,7 +18601,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Quick decay',
         module: 'amp',
-        why: 'The drum head damps the strings fast.',
+        why: 'The drum head damps the strings fast. loudness ATTACK 0 (3 ms), loudness DECAY 3.5 (460 ms), loudness SUSTAIN 0.',
         set: {
           'aenv.attack': 0,
           'aenv.decay': 3.5,
@@ -18678,7 +18707,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A ringing decay',
         module: 'amp',
-        why: 'The steel rings, then fades.',
+        why: 'The steel rings, then fades. loudness ATTACK 0 (3 ms), loudness DECAY 5 (770 ms), loudness SUSTAIN 0.',
         set: {
           'aenv.attack': 0,
           'aenv.decay': 5,
@@ -18748,7 +18777,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Soft edges',
         module: 'filter',
-        why: 'A fairly low cutoff with a little resonance.',
+        why: 'A fairly low cutoff with a little resonance. CUTOFF 0 (about 630 Hz)',
         set: {
           'filter.cutoff': 0,
           'filter.emphasis': 2,
@@ -18764,7 +18793,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A friendly shape',
         module: 'amp',
-        why: 'A soft start and a little glide.',
+        why: 'A soft start and a little glide. loudness ATTACK 1.5 (70 ms), loudness DECAY 4 (600 ms), loudness SUSTAIN 10.',
         set: {
           'aenv.attack': 1.5,
           'aenv.decay': 4,
@@ -18850,7 +18879,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bwip',
         module: 'filter',
-        why: 'A resonant VCF snapped open and shut by a quick contour.',
+        why: 'A resonant VCF snapped open and shut by a quick contour. CUTOFF −1 (about 320 Hz)',
         set: {
           'filter.cutoff': -1,
           'filter.emphasis': 6,
@@ -18871,7 +18900,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Short',
         module: 'amp',
-        why: 'Short notes keep the tune bouncing.',
+        why: 'Short notes keep the tune bouncing. loudness ATTACK 0 (3 ms), loudness DECAY 3 (350 ms), loudness SUSTAIN 0.',
         set: {
           'aenv.attack': 0,
           'aenv.decay': 3,
@@ -18945,7 +18974,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A slow swell',
         module: 'filter',
-        why: 'The VCF opens slowly on each note: brass leaning in.',
+        why: 'The VCF opens slowly on each note: brass leaning in. CUTOFF −1 (about 320 Hz)',
         set: {
           'filter.cutoff': -1,
           'filter.emphasis': 1.5,
@@ -18966,7 +18995,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Stately',
         module: 'amp',
-        why: 'A soft attack and a short tail.',
+        why: 'A soft attack and a short tail. loudness ATTACK 3 (350 ms), loudness DECAY 4.5 (680 ms), loudness SUSTAIN 10.',
         set: {
           'aenv.attack': 3,
           'aenv.decay': 4.5,
@@ -19057,7 +19086,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Snap',
         module: 'filter',
-        why: 'A resonant VCF with a punchy contour.',
+        why: 'A resonant VCF with a punchy contour. CUTOFF 0 (about 630 Hz)',
         set: {
           'filter.cutoff': 0,
           'filter.emphasis': 4.5,
@@ -19078,7 +19107,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Glide',
         module: 'glide',
-        why: 'A short glide makes bends between notes.',
+        why: 'A short glide makes bends between notes. loudness ATTACK 0 (3 ms), loudness DECAY 3 (350 ms), loudness SUSTAIN 10.',
         set: {
           'ctl.glide': 2,
           'aenv.attack': 0,
@@ -19151,7 +19180,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Clean filter',
         module: 'filter',
-        why: 'The VCF takes a little off the top.',
+        why: 'The VCF takes a little off the top. CUTOFF 0.5 (about 890 Hz)',
         set: {
           'filter.cutoff': 0.5,
           'filter.emphasis': 1,
@@ -19172,7 +19201,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A gentle tail',
         module: 'amp',
-        why: 'Each note fades a little after release.',
+        why: 'Each note fades a little after release. loudness ATTACK 0 (3 ms), loudness DECAY 4.5 (680 ms), loudness SUSTAIN 9.',
         set: {
           'aenv.attack': 0,
           'aenv.decay': 4.5,
@@ -19262,7 +19291,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A quick swell',
         module: 'amp',
-        why: 'A small attack takes off the click.',
+        why: 'A small attack takes off the click. loudness ATTACK 1 (24 ms), loudness DECAY 4 (600 ms), loudness SUSTAIN 10.',
         set: {
           'aenv.attack': 1,
           'aenv.decay': 4,
@@ -19354,7 +19383,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Dark pulse',
         module: 'filter',
-        why: 'A dark VCF with a short contour.',
+        why: 'A dark VCF with a short contour. CUTOFF −1.5 (about 220 Hz)',
         set: {
           'filter.cutoff': -1.5,
           'filter.emphasis': 2.5,
@@ -19373,7 +19402,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Tight',
         module: 'amp',
-        why: 'Notes are short.',
+        why: 'Notes are short. loudness ATTACK 0 (3 ms), loudness DECAY 3 (350 ms), loudness SUSTAIN 8.',
         set: {
           'aenv.attack': 0,
           'aenv.decay': 3,
@@ -19456,7 +19485,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A swell',
         module: 'filter',
-        why: 'The VCF opens slowly, like the brass blowing harder.',
+        why: 'The VCF opens slowly, like the brass blowing harder. CUTOFF −1.5 (about 220 Hz)',
         set: {
           'filter.cutoff': -1.5,
           'filter.emphasis': 2,
@@ -19475,7 +19504,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Long blast',
         module: 'amp',
-        why: 'A quick start and a long ring after release.',
+        why: 'A quick start and a long ring after release. loudness ATTACK 1 (24 ms), loudness DECAY 7 (2.2 s), loudness SUSTAIN 10.',
         set: {
           'aenv.attack': 1,
           'aenv.decay': 7,
@@ -19701,16 +19730,19 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Oscillators off',
         module: 'mixer',
-        why: 'The filter will make the sound itself. OSC 1 off: nothing from the oscillators.',
+        why: 'The filter will make the sound itself.',
         set: {
           'mix.osc1On': false,
+        },
+        notes: {
+          'mix.osc1On': 'nothing from the oscillators.',
         },
         listen: 'silence.',
       },
       {
         title: 'A ringing filter',
         module: 'filter',
-        why: 'With EMPHASIS at maximum the ladder filter rings as a pure sine at the cutoff. Full keyboard tracking makes it follow the keys.',
+        why: 'With EMPHASIS at maximum the ladder filter rings as a pure sine at the cutoff. Full keyboard tracking makes it follow the keys. CUTOFF 0.5 (about 890 Hz)',
         set: {
           'filter.emphasis': 10,
           'filter.cutoff': 0.5,
@@ -19826,7 +19858,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch LFO (square) → LOUD CV',
         module: 'patch',
-        why: 'The LFO’s square, added to the loudness, switches the ring on and off. gates the ring.',
+        why: 'The LFO’s square, added to the loudness, switches the ring on and off. gates the ring. loudness SUSTAIN 5, loudness ATTACK 0 (3 ms), loudness DECAY 2 (200 ms)',
         set: {
           'lfo.rate': 2.6,
           'aenv.sustain': 5,
@@ -19901,7 +19933,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A short shot',
         module: 'amp',
-        why: 'Each shot is short.',
+        why: 'Each shot is short. loudness ATTACK 0 (3 ms), loudness DECAY 2.5 (260 ms), loudness SUSTAIN 0.',
         set: {
           'aenv.attack': 0,
           'aenv.decay': 2.5,
@@ -19975,7 +20007,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Muffled',
         module: 'filter',
-        why: 'A very dark VCF.',
+        why: 'A very dark VCF. CUTOFF −2.5 (about 110 Hz)',
         set: {
           'filter.cutoff': -2.5,
           'filter.contour': 0,
@@ -20008,7 +20040,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Short thumps',
         module: 'amp',
-        why: 'Each beat is short.',
+        why: 'Each beat is short. loudness ATTACK 0.5 (9 ms), loudness DECAY 2.5 (260 ms), loudness SUSTAIN 0.',
         set: {
           'aenv.attack': 0.5,
           'aenv.decay': 2.5,
@@ -20179,7 +20211,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A dark bronze',
         module: 'filter',
-        why: 'The VCF blooms after the strike.',
+        why: 'The VCF blooms after the strike. CUTOFF −1 (about 320 Hz)',
         set: {
           'filter.cutoff': -1,
           'filter.emphasis': 2,
@@ -20198,7 +20230,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A long ring',
         module: 'amp',
-        why: 'The gong hums for a very long time.',
+        why: 'The gong hums for a very long time. loudness ATTACK 0 (3 ms), loudness DECAY 9 (7.1 s), loudness SUSTAIN 0.',
         set: {
           'aenv.attack': 0,
           'aenv.decay': 9,
@@ -20268,7 +20300,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A rising filter',
         module: 'filter',
-        why: 'The VCF opens as the note swells.',
+        why: 'The VCF opens as the note swells. CUTOFF −1 (about 320 Hz)',
         set: {
           'filter.cutoff': -1,
           'filter.emphasis': 2.5,
@@ -20358,7 +20390,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Jawari bloom',
         module: 'filter',
-        why: 'After each pluck the overtones swell up, then fade.',
+        why: 'After each pluck the overtones swell up, then fade. CUTOFF −0.5 (about 450 Hz)',
         set: {
           'filter.cutoff': -0.5,
           'filter.emphasis': 5,
@@ -20379,7 +20411,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Overlapping strings',
         module: 'amp',
-        why: 'Each string rings well into the next.',
+        why: 'Each string rings well into the next. loudness ATTACK 0.5 (9 ms), loudness DECAY 7.5 (3.3 s), loudness SUSTAIN 3.',
         set: {
           'aenv.attack': 0.5,
           'aenv.decay': 7.5,
@@ -20452,7 +20484,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A dark bell',
         module: 'filter',
-        why: 'The VCF keeps it dark with a little honk.',
+        why: 'The VCF keeps it dark with a little honk. CUTOFF −1.5 (about 220 Hz)',
         set: {
           'filter.cutoff': -1.5,
           'filter.emphasis': 3,
@@ -20485,7 +20517,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Swell',
         module: 'amp',
-        why: 'A slow swell in and a long fade.',
+        why: 'A slow swell in and a long fade. loudness ATTACK 4 (600 ms), loudness DECAY 6.5 (1.5 s), loudness SUSTAIN 10.',
         set: {
           'aenv.attack': 4,
           'aenv.decay': 6.5,
@@ -20574,7 +20606,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A long ring',
         module: 'amp',
-        why: 'Metal rings a long time.',
+        why: 'Metal rings a long time. loudness ATTACK 0 (3 ms), loudness DECAY 8 (5.0 s), loudness SUSTAIN 0.',
         set: {
           'aenv.attack': 0,
           'aenv.decay': 8,
@@ -20640,7 +20672,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The vowel',
         module: 'filter',
-        why: 'A resonant peak that follows the keys is the "aah" formant.',
+        why: 'A resonant peak that follows the keys is the "aah" formant. CUTOFF 0.5 (about 890 Hz)',
         set: {
           'filter.cutoff': 0.5,
           'filter.emphasis': 4,
@@ -20657,7 +20689,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Breath and slurs',
         module: 'amp',
-        why: 'A soft attack and a slur between notes.',
+        why: 'A soft attack and a slur between notes. loudness ATTACK 2.5 (260 ms), loudness DECAY 5 (770 ms), loudness SUSTAIN 10.',
         set: {
           'aenv.attack': 2.5,
           'aenv.decay': 5,
@@ -20727,7 +20759,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A pure tone',
         module: 'osc',
-        why: 'A filtered triangle is close to the theremin’s sine.',
+        why: 'A filtered triangle is close to the theremin’s sine. CUTOFF 0.5 (about 890 Hz)',
         set: {
           'osc1.wave': 'tri',
           'filter.cutoff': 0.5,
@@ -20744,7 +20776,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Slides',
         module: 'glide',
-        why: 'Every note slides.',
+        why: 'Every note slides. loudness ATTACK 3 (350 ms), loudness DECAY 5.5 (880 ms), loudness SUSTAIN 10.',
         set: {
           'ctl.glide': 5,
           'aenv.attack': 3,
@@ -20831,7 +20863,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Singing overtones',
         module: 'filter',
-        why: 'A very resonant VCF picks out one overtone at a time.',
+        why: 'A very resonant VCF picks out one overtone at a time. CUTOFF 0 (about 630 Hz)',
         set: {
           'filter.cutoff': 0,
           'filter.emphasis': 8,
@@ -20871,7 +20903,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Plucked',
         module: 'amp',
-        why: 'Each pluck rings and fades.',
+        why: 'Each pluck rings and fades. loudness ATTACK 0 (3 ms), loudness DECAY 5 (770 ms), loudness SUSTAIN 4.',
         set: {
           'aenv.attack': 0,
           'aenv.decay': 5,
@@ -20940,7 +20972,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch LFO (square) → FC GATE and LOUD CV',
         module: 'patch',
-        why: 'The square LFO goes to two places at once: LOUD CV switches each blast on and off, and FC GATE restarts the filter contour so every blast starts high. gates each blast. restarts the filter contour on each blast.',
+        why: 'The square LFO goes to two places at once: LOUD CV switches each blast on and off, and FC GATE restarts the filter contour so every blast starts high. gates each blast. restarts the filter contour on each blast. loudness ATTACK 0 (3 ms), loudness DECAY 2 (200 ms), loudness SUSTAIN 5.',
         set: {
           'lfo.rate': 3,
           'aenv.attack': 0,
@@ -21047,7 +21079,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch LFO (square) → LOUD CV',
         module: 'patch',
-        why: 'The square LFO chops the sweep into separate bleeps. chops the sound. LFO RATE 6 (7.2 Hz)',
+        why: 'The square LFO chops the sweep into separate bleeps. chops the sound. LFO RATE 6 (7.2 Hz) loudness SUSTAIN 5.',
         set: {
           'lfo.rate': 6,
           'aenv.sustain': 5,
@@ -21121,7 +21153,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A gentle glow',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) keeps it soft.',
+        why: 'The VCF (voltage-controlled filter) keeps it soft. CUTOFF −0.5 (about 450 Hz)',
         set: {
           'filter.cutoff': -0.5,
           'filter.emphasis': 1,
@@ -21137,7 +21169,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Very slow in and out',
         module: 'amp',
-        why: 'Long attack and long release.',
+        why: 'Long attack and long release. loudness ATTACK 6.5 (1.5 s), loudness DECAY 7.5 (3.3 s), loudness SUSTAIN 10.',
         set: {
           'aenv.attack': 6.5,
           'aenv.decay': 7.5,
@@ -21209,7 +21241,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Muted',
         module: 'filter',
-        why: 'A dark VCF makes them hushed, like strings with mutes on.',
+        why: 'A dark VCF makes them hushed, like strings with mutes on. CUTOFF −0.5 (about 450 Hz)',
         set: {
           'filter.cutoff': -0.5,
           'filter.emphasis': 1,
@@ -21225,7 +21257,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The bow',
         module: 'amp',
-        why: 'A slow bow attack and a soft release.',
+        why: 'A slow bow attack and a soft release. loudness ATTACK 4.5 (680 ms), loudness DECAY 5.5 (880 ms), loudness SUSTAIN 10.',
         set: {
           'aenv.attack': 4.5,
           'aenv.decay': 5.5,
@@ -21337,7 +21369,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A ring',
         module: 'amp',
-        why: 'The plates ring and fade.',
+        why: 'The plates ring and fade. loudness ATTACK 0 (3 ms), loudness DECAY 6 (1.0 s), loudness SUSTAIN 0.',
         set: {
           'aenv.attack': 0,
           'aenv.decay': 6,
@@ -21424,7 +21456,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A quick bow',
         module: 'amp',
-        why: 'A fast but not clicky attack.',
+        why: 'A fast but not clicky attack. loudness ATTACK 1.5 (70 ms), loudness DECAY 4 (600 ms), loudness SUSTAIN 10.',
         set: {
           'aenv.attack': 1.5,
           'aenv.decay': 4,
@@ -21513,7 +21545,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A small body',
         module: 'filter',
-        why: 'A resonant peak above the note.',
+        why: 'A resonant peak above the note. CUTOFF 0.5 (about 890 Hz)',
         set: {
           'filter.cutoff': 0.5,
           'filter.emphasis': 5,
@@ -21530,7 +21562,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Slides',
         module: 'glide',
-        why: 'There is no fingerboard, so the player slides between notes.',
+        why: 'There is no fingerboard, so the player slides between notes. loudness ATTACK 2 (200 ms), loudness DECAY 4.5 (680 ms), loudness SUSTAIN 10.',
         set: {
           'ctl.glide': 3.5,
           'aenv.attack': 2,
@@ -21622,7 +21654,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Velvety',
         module: 'filter',
-        why: 'A low VCF with gentle resonance.',
+        why: 'A low VCF with gentle resonance. CUTOFF −0.5 (about 450 Hz)',
         set: {
           'filter.cutoff': -0.5,
           'filter.emphasis': 2.5,
@@ -21639,7 +21671,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Breathed',
         module: 'amp',
-        why: 'A soft attack and small slides.',
+        why: 'A soft attack and small slides. loudness ATTACK 3 (350 ms), loudness DECAY 5 (770 ms), loudness SUSTAIN 10.',
         set: {
           'aenv.attack': 3,
           'aenv.decay': 5,
@@ -21733,7 +21765,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Soft',
         module: 'filter',
-        why: 'A soft VCF that tracks the keys.',
+        why: 'A soft VCF that tracks the keys. CUTOFF 0.5 (about 890 Hz)',
         set: {
           'filter.cutoff': 0.5,
           'filter.emphasis': 1,
@@ -21750,7 +21782,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Meend',
         module: 'glide',
-        why: 'Slides into and between notes.',
+        why: 'Slides into and between notes. loudness ATTACK 2 (200 ms), loudness DECAY 4.5 (680 ms), loudness SUSTAIN 10.',
         set: {
           'ctl.glide': 2.5,
           'aenv.attack': 2,
@@ -21840,7 +21872,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The mwah',
         module: 'filter',
-        why: 'A resonant VCF with a contour that peaks a little after the pluck.',
+        why: 'A resonant VCF with a contour that peaks a little after the pluck. CUTOFF −1.5 (about 220 Hz)',
         set: {
           'filter.cutoff': -1.5,
           'filter.emphasis': 4.5,
@@ -21861,7 +21893,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Slides',
         module: 'glide',
-        why: 'Fretless slides.',
+        why: 'Fretless slides. loudness ATTACK 0 (3 ms), loudness DECAY 6 (1.0 s), loudness SUSTAIN 7.',
         set: {
           'ctl.glide': 2.5,
           'aenv.attack': 0,
@@ -21952,7 +21984,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Room for the drums',
         module: 'amp',
-        why: 'Slightly short notes.',
+        why: 'Slightly short notes. loudness ATTACK 0.5 (9 ms), loudness DECAY 3.5 (460 ms), loudness SUSTAIN 9.',
         set: {
           'aenv.attack': 0.5,
           'aenv.decay': 3.5,
@@ -22022,7 +22054,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Blip',
         module: 'filter',
-        why: 'A quick resonant VCF blip.',
+        why: 'A quick resonant VCF blip. CUTOFF −1.5 (about 220 Hz)',
         set: {
           'filter.cutoff': -1.5,
           'filter.emphasis': 4,
@@ -22119,7 +22151,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Long boom and slide',
         module: 'amp',
-        why: 'A long decay and a glide between notes.',
+        why: 'A long decay and a glide between notes. loudness ATTACK 0 (3 ms), loudness DECAY 6.5 (1.5 s), loudness SUSTAIN 3.',
         set: {
           'aenv.attack': 0,
           'aenv.decay': 6.5,
@@ -22135,7 +22167,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch LOUD CONT → CUT CV',
         module: 'patch',
-        why: 'The loudness contour is added to the cutoff, so the filter opens at the start of each note and darkens as it fades. the filter follows the loudness.',
+        why: 'The loudness contour is added to the cutoff, so the filter opens at the start of each note and darkens as it fades. the filter follows the loudness. CUTOFF −2.5 (about 110 Hz)',
         set: {
           'filter.cutoff': -2.5,
         },
@@ -22223,7 +22255,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Clean',
         module: 'amp',
-        why: 'Clean notes.',
+        why: 'Clean notes. loudness ATTACK 0 (3 ms), loudness DECAY 3 (350 ms), loudness SUSTAIN 10.',
         set: {
           'aenv.attack': 0,
           'aenv.decay': 3,
@@ -22291,7 +22323,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Dramatic',
         module: 'filter',
-        why: 'A resonant VCF with a slow swell.',
+        why: 'A resonant VCF with a slow swell. CUTOFF 0 (about 630 Hz)',
         set: {
           'filter.cutoff': 0,
           'filter.emphasis': 3.5,
@@ -22312,7 +22344,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Slow',
         module: 'amp',
-        why: 'A soft attack.',
+        why: 'A soft attack. loudness ATTACK 2 (200 ms), loudness DECAY 5 (770 ms), loudness SUSTAIN 10.',
         set: {
           'aenv.attack': 2,
           'aenv.decay': 5,
@@ -22402,7 +22434,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A soft pluck',
         module: 'filter',
-        why: 'A gentle VCF pluck.',
+        why: 'A gentle VCF pluck. CUTOFF −0.5 (about 450 Hz)',
         set: {
           'filter.cutoff': -0.5,
           'filter.emphasis': 1.5,
@@ -22423,7 +22455,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A medium decay',
         module: 'amp',
-        why: 'A decay that lets notes flow.',
+        why: 'A decay that lets notes flow. loudness ATTACK 0 (3 ms), loudness DECAY 5 (770 ms), loudness SUSTAIN 3.',
         set: {
           'aenv.attack': 0,
           'aenv.decay': 5,
@@ -22493,7 +22525,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A mallet',
         module: 'filter',
-        why: 'A soft ping.',
+        why: 'A soft ping. CUTOFF 0.5 (about 890 Hz)',
         set: {
           'filter.cutoff': 0.5,
           'filter.contour': 2.5,
@@ -22513,7 +22545,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A short ring',
         module: 'amp',
-        why: 'Wood does not ring long.',
+        why: 'Wood does not ring long. loudness ATTACK 0 (3 ms), loudness DECAY 4 (600 ms), loudness SUSTAIN 0.',
         set: {
           'aenv.attack': 0,
           'aenv.decay': 4,
@@ -22583,7 +22615,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Near-sines',
         module: 'filter',
-        why: 'A low VCF removes the triangles’ overtones.',
+        why: 'A low VCF removes the triangles’ overtones. CUTOFF −1 (about 320 Hz)',
         set: {
           'filter.cutoff': -1,
           'filter.kbd1': true,
@@ -22611,7 +22643,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Alive',
         module: 'mod',
-        why: 'A trace of noise on pitch keeps the drone from sounding static. right-hand mod source NOISE, MOD MIX 10, OSCILLATOR MODULATION on.',
+        why: 'A trace of noise on pitch keeps the drone from sounding static. right-hand mod source NOISE, MOD MIX 10, OSCILLATOR MODULATION on. loudness ATTACK 6 (1.0 s), loudness DECAY 7 (2.2 s), loudness SUSTAIN 10.',
         set: {
           'mod.srcB': 'noise',
           'mod.mix': 10,
@@ -22715,7 +22747,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Organ keys',
         module: 'amp',
-        why: 'Instant on and off.',
+        why: 'Instant on and off. loudness ATTACK 0 (3 ms), loudness DECAY 1 (24 ms), loudness SUSTAIN 10.',
         set: {
           'aenv.attack': 0,
           'aenv.decay': 1,
@@ -22786,7 +22818,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A thumb pluck',
         module: 'filter',
-        why: 'A short pluck.',
+        why: 'A short pluck. CUTOFF 0.5 (about 890 Hz)',
         set: {
           'filter.cutoff': 0.5,
           'filter.emphasis': 2,
@@ -22808,7 +22840,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A ring',
         module: 'amp',
-        why: 'Tines ring for a while.',
+        why: 'Tines ring for a while. loudness ATTACK 0 (3 ms), loudness DECAY 5.5 (880 ms), loudness SUSTAIN 0.',
         set: {
           'aenv.attack': 0,
           'aenv.decay': 5.5,
@@ -22900,7 +22932,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A long ring',
         module: 'amp',
-        why: 'Bells ring for a long time.',
+        why: 'Bells ring for a long time. loudness ATTACK 0 (3 ms), loudness DECAY 8 (5.0 s), loudness SUSTAIN 0.',
         set: {
           'aenv.attack': 0,
           'aenv.decay': 8,
@@ -22970,7 +23002,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Amp tone',
         module: 'filter',
-        why: 'A mid VCF with resonance, like a cranked amp.',
+        why: 'A mid VCF with resonance, like a cranked amp. CUTOFF 0.5 (about 890 Hz) loudness ATTACK 0.5 (9 ms), loudness DECAY 5 (770 ms), loudness SUSTAIN 5.',
         set: {
           'filter.cutoff': 0.5,
           'filter.emphasis': 4,
@@ -23064,7 +23096,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The ring',
         module: 'filter',
-        why: 'A resonant VCF with a pluck.',
+        why: 'A resonant VCF with a pluck. CUTOFF 0 (about 630 Hz)',
         set: {
           'filter.cutoff': 0,
           'filter.emphasis': 3.5,
@@ -23085,7 +23117,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The bottleneck',
         module: 'glide',
-        why: 'A slow glide is the slide on the string.',
+        why: 'A slow glide is the slide on the string. loudness ATTACK 0 (3 ms), loudness DECAY 7 (2.2 s), loudness SUSTAIN 5.',
         set: {
           'ctl.glide': 4,
           'aenv.attack': 0,
@@ -23172,7 +23204,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'High-pass mute',
         module: 'filter',
-        why: 'In high-pass mode the VCF removes the lows instead of the highs. filter mode high-pass.',
+        why: 'In high-pass mode the VCF removes the lows instead of the highs. filter mode high-pass. CUTOFF 0.5 (about 890 Hz)',
         set: {
           'filter.mode': 'hp',
           'filter.cutoff': 0.5,
@@ -23191,7 +23223,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Breathy',
         module: 'amp',
-        why: 'A soft attack.',
+        why: 'A soft attack. loudness ATTACK 1.5 (70 ms), loudness DECAY 4 (600 ms), loudness SUSTAIN 10.',
         set: {
           'aenv.attack': 1.5,
           'aenv.decay': 4,
@@ -23279,7 +23311,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Warm bloom',
         module: 'filter',
-        why: 'A dark VCF that blooms gently.',
+        why: 'A dark VCF that blooms gently. CUTOFF −1 (about 320 Hz)',
         set: {
           'filter.cutoff': -1,
           'filter.emphasis': 1,
@@ -23300,7 +23332,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Soft',
         module: 'amp',
-        why: 'A soft attack and a short tail.',
+        why: 'A soft attack and a short tail. loudness ATTACK 2 (200 ms), loudness DECAY 4.5 (680 ms), loudness SUSTAIN 10.',
         set: {
           'aenv.attack': 2,
           'aenv.decay': 4.5,
@@ -23369,7 +23401,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A muted horn',
         module: 'osc',
-        why: 'Two sawtooths through a dark filter.',
+        why: 'Two sawtooths through a dark filter. CUTOFF −1.5 (about 220 Hz), EMPHASIS 1.',
         set: {
           'osc1.wave': 'saw',
           'osc2.wave': 'saw',
@@ -23393,7 +23425,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Worn tape',
         module: 'mod',
-        why: 'Noise on the mod bus wobbles the pitch slightly and unevenly. right-hand mod source NOISE, MOD MIX 10, OSCILLATOR MODULATION on.',
+        why: 'Noise on the mod bus wobbles the pitch slightly and unevenly. right-hand mod source NOISE, MOD MIX 10, OSCILLATOR MODULATION on. loudness ATTACK 4 (600 ms), loudness DECAY 7 (2.2 s), loudness SUSTAIN 6.',
         set: {
           'mod.srcB': 'noise',
           'mod.mix': 10,
@@ -23487,7 +23519,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The bark',
         module: 'filter',
-        why: 'A short VCF bark on each note.',
+        why: 'A short VCF bark on each note. CUTOFF −0.5 (about 450 Hz)',
         set: {
           'filter.cutoff': -0.5,
           'filter.emphasis': 2,
@@ -23508,7 +23540,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A ringing decay',
         module: 'amp',
-        why: 'The reeds ring and fade.',
+        why: 'The reeds ring and fade. loudness ATTACK 0 (3 ms), loudness DECAY 5.5 (880 ms), loudness SUSTAIN 2.',
         set: {
           'aenv.attack': 0,
           'aenv.decay': 5.5,
@@ -23587,7 +23619,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Pluck',
         module: 'filter',
-        why: 'A fast VCF pluck.',
+        why: 'A fast VCF pluck. CUTOFF −1 (about 320 Hz)',
         set: {
           'filter.cutoff': -1,
           'filter.contour': 4,
@@ -23607,7 +23639,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Short',
         module: 'amp',
-        why: 'Pizzicato dies quickly.',
+        why: 'Pizzicato dies quickly. loudness ATTACK 0 (3 ms), loudness DECAY 3.5 (460 ms), loudness SUSTAIN 0.',
         set: {
           'aenv.attack': 0,
           'aenv.decay': 3.5,
@@ -23724,7 +23756,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Ornaments',
         module: 'glide',
-        why: 'A very short glide gives the flicks between notes.',
+        why: 'A very short glide gives the flicks between notes. loudness ATTACK 0.5 (9 ms), loudness DECAY 3 (350 ms), loudness SUSTAIN 10.',
         set: {
           'ctl.glide': 0.8,
           'aenv.attack': 0.5,
@@ -23816,7 +23848,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Thump',
         module: 'filter',
-        why: 'A small VCF pluck.',
+        why: 'A small VCF pluck. CUTOFF −1.5 (about 220 Hz)',
         set: {
           'filter.cutoff': -1.5,
           'filter.contour': 2.5,
@@ -23833,7 +23865,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A fading note',
         module: 'amp',
-        why: 'A tine fades.',
+        why: 'A tine fades. loudness ATTACK 0 (3 ms), loudness DECAY 5 (770 ms), loudness SUSTAIN 3.',
         set: {
           'aenv.attack': 0,
           'aenv.decay': 5,
@@ -23913,7 +23945,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Smooth',
         module: 'amp',
-        why: 'A small attack.',
+        why: 'A small attack. loudness ATTACK 0.8 (16 ms), loudness DECAY 3.5 (460 ms), loudness SUSTAIN 10.',
         set: {
           'aenv.attack': 0.8,
           'aenv.decay': 3.5,
@@ -23993,7 +24025,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Thump',
         module: 'filter',
-        why: 'A dark VCF with a quick blip.',
+        why: 'A dark VCF with a quick blip. CUTOFF −1.5 (about 220 Hz)',
         set: {
           'filter.cutoff': -1.5,
           'filter.contour': 3,
@@ -24010,7 +24042,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Short',
         module: 'amp',
-        why: 'Short steps.',
+        why: 'Short steps. loudness ATTACK 0 (3 ms), loudness DECAY 2.5 (260 ms), loudness SUSTAIN 0.',
         set: {
           'aenv.attack': 0,
           'aenv.decay': 2.5,
@@ -24114,7 +24146,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Switch-like',
         module: 'amp',
-        why: 'Instant on and off.',
+        why: 'Instant on and off. loudness ATTACK 0 (3 ms), loudness DECAY 1 (24 ms), loudness SUSTAIN 10.',
         set: {
           'aenv.attack': 0,
           'aenv.decay': 1,
@@ -24203,7 +24235,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Short calls',
         module: 'amp',
-        why: 'Short calls.',
+        why: 'Short calls. loudness ATTACK 0 (3 ms), loudness DECAY 2.5 (260 ms), loudness SUSTAIN 0.',
         set: {
           'aenv.attack': 0,
           'aenv.decay': 2.5,
@@ -24251,7 +24283,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A throaty buzz',
         module: 'osc',
-        why: 'A narrow pulse, low.',
+        why: 'A narrow pulse, low. CUTOFF −1 (about 320 Hz), EMPHASIS 6.',
         set: {
           'osc1.wave': 'narrow',
           'osc1.range': '16',
@@ -24438,7 +24470,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A rough engine',
         module: 'osc',
-        why: 'Two low sawtooths, overdriven.',
+        why: 'Two low sawtooths, overdriven. CUTOFF −0.5 (about 450 Hz), EMPHASIS 2.',
         set: {
           'osc1.wave': 'saw',
           'osc1.range': '32',
@@ -24486,7 +24518,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch FILT CONT → OSC 1V/OCT',
         module: 'patch',
-        why: 'The filter contour adds pitch as it rises and falls. A slow attack is the rev, the release is the drop. the contour revs the pitch.',
+        why: 'The filter contour adds pitch as it rises and falls. A slow attack is the rev, the release is the drop. the contour revs the pitch. loudness ATTACK 0.5 (9 ms), loudness DECAY 5 (770 ms), loudness SUSTAIN 10.',
         set: {
           'filter.contour': 0,
           'fenv.attack': 6,
@@ -24537,7 +24569,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Hiss',
         module: 'mixer',
-        why: 'White noise. OSC 1 off: Osc 1 out.',
+        why: 'White noise.',
         set: {
           'mix.osc1On': false,
           'mix.noiseOn': true,
@@ -24545,6 +24577,7 @@ export const SOUNDS: SoundSpec[] = [
           'noise.colour': 'white',
         },
         notes: {
+          'mix.osc1On': 'Osc 1 out.',
           'noise.colour': 'bright noise.',
         },
         listen: 'a hiss.',
@@ -24571,7 +24604,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The bow',
         module: 'amp',
-        why: 'A slow swell and a long fade.',
+        why: 'A slow swell and a long fade. loudness ATTACK 6 (1.0 s), loudness DECAY 7.5 (3.3 s), loudness SUSTAIN 10.',
         set: {
           'aenv.attack': 6,
           'aenv.decay': 7.5,
@@ -24642,7 +24675,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: '"Ooh"',
         module: 'filter',
-        why: 'A low, resonant VCF gives the vowel.',
+        why: 'A low, resonant VCF gives the vowel. CUTOFF −1 (about 320 Hz)',
         set: {
           'filter.cutoff': -1,
           'filter.emphasis': 4.5,
@@ -24658,7 +24691,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Slow',
         module: 'amp',
-        why: 'A slow swell.',
+        why: 'A slow swell. loudness ATTACK 6 (1.0 s), loudness DECAY 7 (2.2 s), loudness SUSTAIN 10.',
         set: {
           'aenv.attack': 6,
           'aenv.decay': 7,
@@ -24767,7 +24800,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Ring',
         module: 'amp',
-        why: 'A long ring.',
+        why: 'A long ring. loudness ATTACK 0 (3 ms), loudness DECAY 6.5 (1.5 s), loudness SUSTAIN 0.',
         set: {
           'aenv.attack': 0,
           'aenv.decay': 6.5,
@@ -24857,7 +24890,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Pipes speak',
         module: 'amp',
-        why: 'A slight delay as the pipes speak, and a short stop.',
+        why: 'A slight delay as the pipes speak, and a short stop. loudness ATTACK 1.2 (37 ms), loudness DECAY 3 (350 ms), loudness SUSTAIN 10.',
         set: {
           'aenv.attack': 1.2,
           'aenv.decay': 3,
@@ -24927,7 +24960,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bounce',
         module: 'filter',
-        why: 'A resonant VCF with a bounce.',
+        why: 'A resonant VCF with a bounce. CUTOFF −1.5 (about 220 Hz)',
         set: {
           'filter.cutoff': -1.5,
           'filter.emphasis': 4.5,
@@ -24946,7 +24979,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Movement',
         module: 'mod',
-        why: 'A gentle LFO on the filter. right-hand mod source LFO, MOD MIX 10, FILTER MODULATION on. LFO RATE 4 (1.4 Hz), LFO shape triangle.',
+        why: 'A gentle LFO on the filter. right-hand mod source LFO, MOD MIX 10, FILTER MODULATION on. LFO RATE 4 (1.4 Hz), LFO shape triangle. loudness ATTACK 0 (3 ms), loudness DECAY 3 (350 ms), loudness SUSTAIN 8.',
         set: {
           'mod.srcB': 'lfo',
           'mod.mix': 10,
@@ -25044,7 +25077,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A long ring',
         module: 'amp',
-        why: 'A long, soft ring.',
+        why: 'A long, soft ring. loudness ATTACK 0.5 (9 ms), loudness DECAY 7 (2.2 s), loudness SUSTAIN 0.',
         set: {
           'aenv.attack': 0.5,
           'aenv.decay': 7,
@@ -25115,7 +25148,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Twang',
         module: 'filter',
-        why: 'A resonant, very short VCF pluck.',
+        why: 'A resonant, very short VCF pluck. CUTOFF −1.5 (about 220 Hz)',
         set: {
           'filter.cutoff': -1.5,
           'filter.emphasis': 5,
@@ -25134,7 +25167,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Short',
         module: 'amp',
-        why: 'Short notes.',
+        why: 'Short notes. loudness ATTACK 0 (3 ms), loudness DECAY 3 (350 ms), loudness SUSTAIN 0.',
         set: {
           'aenv.attack': 0,
           'aenv.decay': 3,
@@ -25209,7 +25242,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A sweeping filter',
         module: 'filter',
-        why: 'A resonant VCF slowly swept by the LFO. right-hand mod source LFO, MOD MIX 10, FILTER MODULATION on.',
+        why: 'A resonant VCF slowly swept by the LFO. CUTOFF 0.5 (about 890 Hz) right-hand mod source LFO, MOD MIX 10, FILTER MODULATION on.',
         set: {
           'filter.cutoff': 0.5,
           'filter.emphasis': 4.5,
@@ -25232,7 +25265,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Floating',
         module: 'amp',
-        why: 'A soft attack and a little glide.',
+        why: 'A soft attack and a little glide. loudness ATTACK 2 (200 ms), loudness DECAY 5 (770 ms), loudness SUSTAIN 10.',
         set: {
           'aenv.attack': 2,
           'aenv.decay': 5,
@@ -25305,7 +25338,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Swell',
         module: 'filter',
-        why: 'A VCF that swells open.',
+        why: 'A VCF that swells open. CUTOFF −0.5 (about 450 Hz)',
         set: {
           'filter.cutoff': -0.5,
           'filter.emphasis': 2.5,
@@ -25326,7 +25359,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Gentle',
         module: 'amp',
-        why: 'A soft start and a short glide.',
+        why: 'A soft start and a short glide. loudness ATTACK 2 (200 ms), loudness DECAY 5 (770 ms), loudness SUSTAIN 10.',
         set: {
           'aenv.attack': 2,
           'aenv.decay': 5,
