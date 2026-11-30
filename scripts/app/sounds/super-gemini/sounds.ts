@@ -336,13 +336,14 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Let the lead glide',
         module: 'glide',
-        why: 'PORTAMENTO on the upper layer only, so the bass stays tight. A short slide between lead notes.',
+        why: 'PORTAMENTO on the upper layer only, so the bass stays tight.',
         set: {
           'perf.portaLayer': 'upper',
           'perf.porta': 3,
         },
         notes: {
-          'perf.porta': 'portamento goes to the upper layer.',
+          'perf.portaLayer': 'portamento goes to the upper layer.',
+          'perf.porta': 'a short slide between lead notes.',
         },
         listen: 'the lead sliding between notes while the bass stays put.',
       },
@@ -1013,14 +1014,15 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Sweep its width',
         module: 'mod',
-        why: 'LFO 1 swings the pulse width through PW/WAVE. A deep sweep.',
+        why: 'LFO 1 swings the pulse width through PW/WAVE.',
         set: {
           'up.pwSrc': 'lfo1',
           'up.pwWave': 6,
           'up.lfoRate': 3.5,
         },
         notes: {
-          'up.pwWave': 'LFO 1 moves PW/WAVE.',
+          'up.pwSrc': 'LFO 1 moves PW/WAVE.',
+          'up.pwWave': 'a deep sweep.',
           'up.lfoRate': 'slowly.',
         },
         listen: 'the tone swirling and shimmering.',
@@ -6767,7 +6769,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Late vibrato',
         module: 'lfo',
-        why: 'A gentle pitch wobble.',
+        why: '',
         set: {
           'up.lfoRate': 6.5,
           'up.modLfo': 1.2,
@@ -6775,6 +6777,7 @@ export const SOUNDS: SoundSpec[] = [
           'up.lfoMode': 'reset',
         },
         notes: {
+          'up.modLfo': 'a gentle pitch wobble',
           'up.lfoDelay': 'coming in after a moment',
           'up.lfoMode': 'restarting with each note',
         },
@@ -7912,7 +7915,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bend into each note',
         module: 'mod',
-        why: 'INVERTED envelope 1 starts each note flat and, as it decays to no sustain, bends it up into tune. A small bend.',
+        why: 'INVERTED envelope 1 starts each note flat and, as it decays to no sustain, bends it up into tune.',
         set: {
           'up.env1Mode': 'inv',
           'up.modEnv': 1.2,
@@ -7920,6 +7923,7 @@ export const SOUNDS: SoundSpec[] = [
           'up.e1s': 0,
         },
         notes: {
+          'up.modEnv': 'a small bend',
           'up.e1d': 'over a quarter second',
           'up.e1s': 'ending in tune',
         },
@@ -8102,7 +8106,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'up.res': 'a singing peak',
-          'up.vcfLfo': 'a sweep every few seconds',
+          'up.lfoRate': 'a sweep every few seconds',
         },
         listen: 'the stabs sweeping open and closed.',
       },
@@ -8475,11 +8479,14 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Waver',
         module: 'mod',
-        why: 'DRIFT and a slow LFO 1 make the pitch waver like tape. A very shallow wobble.',
+        why: 'DRIFT and a slow LFO 1 make the pitch waver like tape.',
         set: {
           'up.drift': 5,
           'up.lfoRate': 4.5,
           'up.modLfo': 0.6,
+        },
+        notes: {
+          'up.modLfo': 'a very shallow wobble',
         },
         listen: 'a pad wavering slightly.',
       },
@@ -11050,7 +11057,7 @@ export const SOUNDS: SoundSpec[] = [
           'dly.time': 5,
         },
         notes: {
-          'up.e2d': 'a short plateau',
+          'up.e2dh': 'a short plateau',
           'dly.time': 'a tiny slap',
         },
         listen: 'a smeared clap.',
@@ -11767,13 +11774,16 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Chatter',
         module: 'lfo',
-        why: 'Random pitches. UPPER LFO 1 WAVEFORM sample and hold, RATE 4.66 Hz.',
+        why: 'UPPER LFO 1 WAVEFORM sample and hold, RATE 4.66 Hz.',
         set: {
           'up.lfoWave': 'sh',
           'up.lfoRate': 6.8,
           'up.modLfo': 6,
           'up.send': 3,
           'dly.time': 8,
+        },
+        notes: {
+          'up.modLfo': 'random pitches',
         },
         listen: 'a computer chattering.',
       },
@@ -11869,12 +11879,15 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two tones',
         module: 'lfo',
-        why: 'About a third apart.',
+        why: '',
         set: {
           'up.lfoWave': 'sq',
           'up.lfoRate': 5.5,
           'up.modLfo': 3,
           'up.vcfKey': 'half',
+        },
+        notes: {
+          'up.modLfo': 'about a third apart',
         },
         listen: 'two tones alternating.',
       },
@@ -12189,7 +12202,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Out of nothing',
         module: 'env',
-        why: 'Slowly breathing.',
+        why: '',
         set: {
           'up.e2a': 8.5,
           'up.e2r': 8.5,
@@ -12198,6 +12211,9 @@ export const SOUNDS: SoundSpec[] = [
           'up.send': 3,
           'dly.time': 9.4,
           'dly.feedback': 6,
+        },
+        notes: {
+          'up.vcfLfo': 'slowly breathing',
         },
         listen: 'a menacing cluster rising.',
       },
@@ -12310,7 +12326,7 @@ export const SOUNDS: SoundSpec[] = [
           'up.vcfKey': 'half',
         },
         notes: {
-          'up.pwWave': 'the pulse width moved by LFO 1',
+          'up.pwSrc': 'the pulse width moved by LFO 1',
         },
         listen: 'a buzzing, shimmering tone.',
       },
@@ -12663,7 +12679,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bend',
         module: 'mod',
-        why: 'INVERTED envelope 1, with no sustain, starts each note flat and bends it up into tune. A hand tremolo.',
+        why: 'INVERTED envelope 1, with no sustain, starts each note flat and bends it up into tune.',
         set: {
           'up.env1Mode': 'inv',
           'up.modDest': 'both',
@@ -12672,6 +12688,9 @@ export const SOUNDS: SoundSpec[] = [
           'up.e1s': 0,
           'up.lfoRate': 6.5,
           'up.vcaLfo': 1.5,
+        },
+        notes: {
+          'up.vcaLfo': 'a hand tremolo',
         },
         listen: 'a wailing, bending harp.',
       },
@@ -13284,7 +13303,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'up.dyn': 'hard notes bark',
-          'up.e2s': 'tremolo',
+          'up.vcaLfo': 'tremolo',
         },
         listen: 'a barking Wurly.',
       },
@@ -14200,12 +14219,16 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'LFO at audio rate',
         module: 'lfo',
-        why: 'HF TRACK takes LFO 1 into audio range and keytracks it, so the growl keeps its colour across the keyboard. Growling the filter. And a little on the pitch. UPPER LFO 1 WAVEFORM HF TRACK, RATE 1.22 Hz.',
+        why: 'HF TRACK takes LFO 1 into audio range and keytracks it, so the growl keeps its colour across the keyboard. UPPER LFO 1 WAVEFORM HF TRACK, RATE 1.22 Hz.',
         set: {
           'up.lfoWave': 'hftrk',
           'up.lfoRate': 5,
           'up.vcfLfo': 5,
           'up.modLfo': 1,
+        },
+        notes: {
+          'up.vcfLfo': 'growling the filter',
+          'up.modLfo': 'and a little on the pitch',
         },
         listen: 'a buzzing, gnarly growl.',
       },
@@ -14287,7 +14310,7 @@ export const SOUNDS: SoundSpec[] = [
           'up.e2r': 4,
         },
         notes: {
-          'up.pwWave': 'envelope 1 moves the width',
+          'up.pwSrc': 'envelope 1 moves the width',
         },
         listen: 'each note thinning out.',
       },
@@ -14549,7 +14572,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'up.e1dh': 'the filter holding bright',
-          'up.e2d': 'and the level',
+          'up.e2dh': 'and the level',
         },
         listen: 'chords that hold, then drop.',
       },
@@ -14758,7 +14781,7 @@ export const SOUNDS: SoundSpec[] = [
           'dly.time': 8.4,
         },
         notes: {
-          'up.vcaDds2': 'about six times a second',
+          'up.dds2Tune': 'about six times a second',
         },
         listen: 'a shimmering tremolo.',
       },
@@ -14817,12 +14840,15 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Buzz the filter',
         module: 'filter',
-        why: 'DDS 2 rattling the cutoff.',
+        why: '',
         set: {
           'up.dds2Wave': 'sine',
           'up.dds2Range': '4',
           'up.vcfDds2': 4,
           'up.drive': '1',
+        },
+        notes: {
+          'up.vcfDds2': 'DDS 2 rattling the cutoff',
         },
         listen: 'a raspy, gritty lead.',
       },

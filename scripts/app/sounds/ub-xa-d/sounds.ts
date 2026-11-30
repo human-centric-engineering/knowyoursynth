@@ -534,7 +534,7 @@ export const SOUNDS: SoundSpec[] = [
           'out.volume': 5.5,
         },
         notes: {
-          'osc2.pulse': 'each oscillator now plays only its pulse wave.',
+          'osc2.saw': 'each oscillator now plays only its pulse wave.',
           'osc.pw':
             'one knob sets the width of both. At 0 it is a square, hollow like a clarinet; turned up it narrows to a thin, nasal pulse.',
           'osc2.detune':
@@ -665,7 +665,8 @@ export const SOUNDS: SoundSpec[] = [
           'osc.pw': 1.5,
         },
         notes: {
-          'osc1.saw': 'OSC 1 plays only its pulse wave. (Both switches on would give a triangle.)',
+          'osc1.pulse':
+            'OSC 1 plays only its pulse wave. (Both switches on would give a triangle.)',
           'osc.pw':
             'just off square, so the tone is hollow with a slight nasal edge. Higher narrows and thins it.',
           'mix.half':
@@ -778,7 +779,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc.pw': 3,
         },
         notes: {
-          'osc2.saw': 'OSC 2 plays only its pulse wave.',
+          'osc2.pulse': 'OSC 2 plays only its pulse wave.',
           'osc.pw':
             'narrower than a square, so the pulse sounds thinner and slightly nasal. At 0 it would be a hollow square.',
           'osc2.freq': 'an octave above OSC 1.',
@@ -948,9 +949,9 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcf.res': 'open enough (1.6 kHz) to cut through a mix, with the harshest top taken off.',
           'vcf.mod': 'a small lift from the filter envelope on each note.',
-          'lenv.sustain':
+          'fenv.sustain':
             'an ADSR (attack, decay, sustain, release) that pushes the cutoff up in 4 ms and settles halfway over 270 ms.',
-          'fenv.sustain': 'the note sounds almost at once and stays at full level while held.',
+          'lenv.sustain': 'the note sounds almost at once and stays at full level while held.',
           'lenv.release': 'a short tail after the note.',
         },
         listen:
@@ -1924,7 +1925,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A synced OSC 2 only',
         module: 'osc',
-        why: 'Only OSC 2 (oscillator 2, one of the two parts that make the raw tone) is heard, synced to OSC 1. OSC 1 sets the note, an octave down, and OSC 2’s tuning sets the vowel. OSC 1 off in the mixer, FULL on. OSC 1 moves in octaves. It still drives the sync, so the note you hear is an octave below the key.',
+        why: 'Only OSC 2 (oscillator 2, one of the two parts that make the raw tone) is heard, synced to OSC 1. OSC 1 sets the note, an octave down, and OSC 2’s tuning sets the vowel. OSC 1 off in the mixer, FULL on.',
         set: {
           'out.volume': 9,
           'mix.osc1': false,
@@ -1936,9 +1937,11 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'mix.full': 'OSC 1 no longer reaches the filter; OSC 2 goes in at full level.',
+          'osc1.freq':
+            'OSC 1 moves in octaves. It still drives the sync, so the note you hear is an octave below the key.',
           'osc2.sync':
             'OSC 2 restarts with every cycle of OSC 1, so its tuning changes the tone, not the note.',
-          'osc1.freq':
+          'osc2.freq':
             'OSC 2 has its own dial, so +5 puts it a fourth above the key and well above OSC 1. That gap is the vowel the note settles on.',
           'osc2.detune': 'exactly in tune (lamp off), and the master level up for bass.',
         },
@@ -2187,11 +2190,11 @@ export const SOUNDS: SoundSpec[] = [
           'lenv.release': 2.5,
         },
         notes: {
-          'lenv.decay':
+          'fenv.decay':
             'the cutoff jumps up instantly and falls back in about 100 ms. With high resonance, that fast fall is the “yow”.',
-          'lenv.release': 'nothing held, so each note closes fully; 49 ms after release.',
-          'fenv.decay': 'each note hits at once and fades over 140 ms.',
-          'fenv.release':
+          'fenv.release': 'nothing held, so each note closes fully; 49 ms after release.',
+          'lenv.decay': 'each note hits at once and fades over 140 ms.',
+          'lenv.release':
             'nothing held, so notes stay short even when the key is held, with a 31 ms tail.',
         },
         listen:
@@ -2278,10 +2281,10 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res':
             'open (1.9 kHz) with just a touch of emphasis (10 %). The 2-pole mode keeps plenty of buzz.',
           'vcf.mod': 'a small lift from the filter envelope, enough for a bite without a wah.',
-          'lenv.decay':
+          'fenv.decay':
             'the envelope, an ADSR (attack, decay, sustain, release), rises in 9 ms and falls over 400 ms.',
-          'lenv.release': 'it holds halfway and closes over 120 ms after you let go.',
-          'lenv.attack':
+          'fenv.release': 'it holds halfway and closes over 120 ms after you let go.',
+          'lenv.sustain':
             'the note sounds almost at once and holds at full level; RELEASE 4.5 (180 ms) gives a short tail.',
         },
         listen:
@@ -2357,7 +2360,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc.pw': 0,
         },
         notes: {
-          'osc2.pulse': 'each oscillator now plays only its pulse wave.',
+          'osc2.saw': 'each oscillator now plays only its pulse wave.',
           'osc.pw': 'a true square. Turn it up and the tone gets thinner and more nasal.',
           'osc2.freq': 'OSC 2 tunes in semitones, so +12 is an octave above OSC 1.',
           'mix.half':
@@ -2501,9 +2504,9 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'fenv.attack': 'how long each note takes to reach the scream.',
-          'lenv.sustain': 'it eases back over 600 ms to 70 %, so held notes stay bright.',
-          'lenv.release': 'the filter closes quickly after you let go.',
-          'lenv.attack':
+          'fenv.sustain': 'it eases back over 600 ms to 70 %, so held notes stay bright.',
+          'fenv.release': 'the filter closes quickly after you let go.',
+          'lenv.sustain':
             'the note sounds almost at once at full level; RELEASE 4.5 (180 ms) gives a short tail.',
           'plfo.depth':
             'the performance LFO (low-frequency oscillator, this synth’s vibrato source) adds a small vibrato (+0.2 st) to both.',
@@ -2662,7 +2665,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc1.pulse': 'with SAW also on, OSC 1 plays a triangle.',
-          'osc2.saw': 'OSC 2 plays only its pulse wave.',
+          'osc2.pulse': 'OSC 2 plays only its pulse wave.',
           'osc2.freq': 'two octaves above OSC 1. Try +19, an octave and a fifth, instead.',
           'mix.half': 'OSC 2 comes in about 5 dB below OSC 1.',
           'osc.pw': 'a narrow pulse, thin and nasal, which sounds glassy that high up.',
@@ -2758,7 +2761,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc.pw': 3,
         },
         notes: {
-          'osc2.pulse': 'each oscillator now plays only its pulse wave.',
+          'osc2.saw': 'each oscillator now plays only its pulse wave.',
           'osc.pw':
             'a little narrower than a square, a starting point with room to move either way.',
           'osc2.detune':
@@ -2989,9 +2992,9 @@ export const SOUNDS: SoundSpec[] = [
             'the 2-pole filter rests fairly dark (473 Hz) and the envelope opens it a good way (50 %).',
           'vcf.track': 'the cutoff follows the key, so the top of the chord stays bright.',
           'fenv.attack': 'how “blown” each chord is. Faster sounds struck, slower sounds swelled.',
-          'lenv.release':
+          'fenv.release':
             'it falls back over 270 ms to half open, and closes over 120 ms after you let go.',
-          'lenv.attack':
+          'lenv.sustain':
             'the chord sounds in 9 ms and holds at full level; RELEASE 3.8 (100 ms) keeps stabs apart.',
           'out.volume': 'the master level down a little, since bright brass chords are loud.',
         },
@@ -3197,7 +3200,7 @@ export const SOUNDS: SoundSpec[] = [
             'the low-pass filter is set dark, which mostly hides OSC 2 between strikes. TRACK (keyboard tracking) lifts the cutoff for higher keys.',
           'vcf.mod':
             'the filter envelope amount, how far each note opens the filter. Higher is a harder, brighter strike.',
-          'fenv.decay':
+          'fenv.sustain':
             'with ATTACK at 1 ms, an instant open that closes in about a quarter of a second. DECAY sets how long the tine ping lasts.',
           'lenv.sustain':
             'no held level, so every note fades on its own, even with the key down. RELEASE 400 ms softens the end.',
@@ -3252,7 +3255,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc.pw': 7.5,
         },
         notes: {
-          'osc1.saw':
+          'osc1.pulse':
             'OSC 1 (oscillator 1) now plays only its pulse wave. With both on it would give a triangle instead.',
           'osc.pw':
             'one knob sets the width for both oscillators. At 0 it is a square, hollow like a clarinet; turned up it narrows and gets thinner and more nasal.',
@@ -3365,7 +3368,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc2.freq':
             'OSC 2 (oscillator 2) sits an octave above OSC 1, which stays on its sawtooth.',
-          'osc2.saw': 'a pulse wave on its own.',
+          'osc2.pulse': 'a pulse wave on its own.',
           'osc.pw':
             'narrow, so the octave is thin and nasal rather than hollow. The knob is shared, but OSC 1 is on SAW, so only OSC 2 hears it.',
           'mix.half': 'brings OSC 2 in about 5 dB below OSC 1.',
@@ -3394,7 +3397,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcf.track':
             'the low-pass filter stays fairly open so the jangle comes through, and TRACK (keyboard tracking) keeps high notes as bright as the low.',
-          'vcf.mod': 'with filter SUSTAIN at 0, a small flick of extra brightness on each note.',
+          'fenv.decay': 'with filter SUSTAIN at 0, a small flick of extra brightness on each note.',
           'lenv.sustain':
             'with ATTACK at 1 ms and no held level, so each note rings for about a third of a second and is gone. RELEASE 140 ms stops the tail cleanly.',
         },
@@ -3479,7 +3482,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.fourPole':
             'the steeper 4-pole low-pass mode (24 dB per octave), rounder and softer than the default 2-pole.',
           'vcf.track': 'dark between strikes; TRACK (keyboard tracking) opens it for higher keys.',
-          'vcf.mod':
+          'fenv.decay':
             'with filter SUSTAIN at 0, the filter opens hard and closes within a tenth of a second, the knock.',
           'lenv.sustain':
             'with ATTACK at 1 ms, every note fades out within about a quarter of a second, even held. RELEASE 180 ms.',
@@ -3563,7 +3566,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcf.track':
             'the low-pass filter sits fairly dark; TRACK (keyboard tracking) keeps high notes bright.',
-          'vcf.mod':
+          'fenv.decay':
             'with filter SUSTAIN at 0, a hard, very short flick of brightness on each note, the snap of the string.',
           'lenv.sustain':
             'with ATTACK at 1 ms, the note falls to silence in under a fifth of a second, held or not. RELEASE 100 ms.',
@@ -3630,7 +3633,7 @@ export const SOUNDS: SoundSpec[] = [
           'mix.half': true,
         },
         notes: {
-          'osc1.saw': 'OSC 1 (oscillator 1) plays a pulse wave alone.',
+          'osc1.pulse': 'OSC 1 (oscillator 1) plays a pulse wave alone.',
           'osc.pw':
             'narrower than a square, so the tone is a bit thinner and more nasal. Only OSC 1 hears it here.',
           'mix.half':
@@ -3659,7 +3662,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq':
             'the low-pass cutoff sits in the middle, so each note starts bright and settles darker.',
           'vcf.res': 'a boost at the cutoff that gives each pluck a slightly squelchy, vocal edge.',
-          'vcf.mod':
+          'fenv.decay':
             'with filter ATTACK at 1 ms and SUSTAIN at 0, a quick flick open at the start of every note. DECAY sets how long each note stays bright.',
           'lenv.sustain':
             'with RELEASE at 77 ms, the volume drops fast to a quiet level, leaving gaps between notes.',
@@ -3746,7 +3749,7 @@ export const SOUNDS: SoundSpec[] = [
             'the steeper 4-pole low-pass (24 dB per octave), heavier and rounder than the default 2-pole.',
           'vcf.freq': 'very low, so the held tone is mostly body.',
           'vcf.res': 'a boost at the cutoff that gives the pluck a squelchy ring.',
-          'vcf.mod': 'with filter SUSTAIN at 0, each note snaps open and shuts at once.',
+          'fenv.decay': 'with filter SUSTAIN at 0, each note snaps open and shuts at once.',
           'lenv.sustain':
             'with RELEASE at 49 ms, a punchy start, a low held level and a quick stop.',
         },
@@ -3947,7 +3950,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcf.mod':
             'the 2-pole low-pass filter is part open, and the envelope brightens the start of each hit.',
-          'fenv.decay':
+          'fenv.sustain':
             'the brightness is gone in a flash. That quick bright-then-dull change is the snap.',
           'lenv.sustain':
             'with ATTACK at 1 ms and RELEASE at 100 ms, a hit that dies in under a fifth of a second, held or not.',
@@ -4033,7 +4036,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc2.fenv': 'routes the filter envelope to OSC 2’s pitch.',
           'vcf.mod':
             'the filter envelope amount, which also sets how far the pitch dives, well over an octave here. Lower gives a small blip; higher a longer drop.',
-          'lenv.release':
+          'fenv.sustain':
             'with ATTACK at 1 ms, the pitch jumps up at once and falls back fast. Longer DECAY slows the dive into a whistle.',
           'vcf.freq':
             'the low-pass filter part open, and the same envelope opens it further at the start.',
@@ -4080,7 +4083,7 @@ export const SOUNDS: SoundSpec[] = [
             'hard sync. OSC 2 (oscillator 2) restarts every time OSC 1 does, so the note you hear is always OSC 1’s.',
           'osc2.freq':
             'a fifth up, but because of sync you hear it as a harsher, more vocal tone, not a fifth.',
-          'mix.osc1': 'both oscillators into the filter at equal level, both on SAW.',
+          'mix.full': 'both oscillators into the filter at equal level, both on SAW.',
         },
         listen:
           'hold a low note and move OSC 2 FREQUENCY slowly. The note stays put while the tone tears and snarls; switch SYNC off and the same knob moves the pitch instead.',
@@ -4423,7 +4426,7 @@ export const SOUNDS: SoundSpec[] = [
           'mix.half': true,
         },
         notes: {
-          'osc1.saw':
+          'osc1.pulse':
             'OSC 1 (oscillator 1) plays its pulse wave alone. This is the square that gives the reedy tone.',
           'osc.pw':
             'just off a perfect square, still hollow. Turning it up narrows the pulse and makes it more nasal. Only OSC 1 hears it here.',
@@ -4884,7 +4887,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq':
             'with RESONANCE at 1.5, the steeper 4-pole low-pass (24 dB per octave) set low rounds off the top for a warm, rounded tone.',
           'vcf.track': 'keyboard tracking, so high notes are not dull.',
-          'vcf.mod':
+          'fenv.attack':
             'with DECAY 1.3 s and SUSTAIN 60 %, a small, slow opening as each chord swells in.',
           'lenv.release': 'with SUSTAIN full, chords fade in slowly and hang after you let go.',
           'out.volume': 'the master output.',
@@ -5154,7 +5157,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res':
             'the 2-pole low-pass filter part closed keeps the bite of the bow. Higher lets more bow noise through.',
           'vcf.track': 'keyboard tracking, so upper notes stay clear.',
-          'vcf.mod': 'with DECAY 880 ms and SUSTAIN 60 %, a small, slow opening on each chord.',
+          'fenv.attack': 'with DECAY 880 ms and SUSTAIN 60 %, a small, slow opening on each chord.',
           'lenv.release':
             'with SUSTAIN full, the slow bow in and a soft tail. ATTACK is the speed of the bow.',
           'out.volume': 'the master output.',
@@ -6359,7 +6362,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq': 'dark at rest.',
           'vcf.mod': 'a big opening.',
           'vcf.track': 'higher chords brighter.',
-          'fenv.decay': 'snaps open and falls back.',
+          'fenv.sustain': 'snaps open and falls back.',
           'lenv.release': 'instant, full, short.',
         },
         listen: 'big, tight brass stabs.',
@@ -6423,6 +6426,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc2.freq': 'an octave up.',
+          'mix.half': 'OSC 2 at half level.',
           'osc2.detune': 'a little sharp.',
         },
         listen: 'a bright chord with a shine.',
@@ -6448,7 +6452,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq': 'middling.',
           'vcf.mod': 'a bark.',
           'vcf.track': 'higher chords brighter.',
-          'fenv.decay': 'quick.',
+          'fenv.sustain': 'quick.',
           'lenv.release': 'instant, full, short.',
         },
         listen: 'a bright, bouncing riff.',
@@ -6504,6 +6508,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc2.detune': 3,
         },
         notes: {
+          'mix.full': 'OSC 2 at full level.',
           'osc2.detune': 'a clear detune.',
         },
         listen: 'a wide, bold tone.',
@@ -6529,7 +6534,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq': 'dark at rest.',
           'vcf.mod': 'a big opening.',
           'vcf.track': 'higher notes brighter.',
-          'fenv.decay': 'a short swell that settles high.',
+          'fenv.sustain': 'a short swell that settles high.',
           'lenv.release': 'quick, full, a short tail.',
         },
         listen: 'a bold, strutting fanfare.',
@@ -6621,7 +6626,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'a little ring.',
           'vcf.mod': 'a pluck.',
           'vcf.track': 'higher notes a little brighter.',
-          'fenv.attack': 'very quick.',
+          'fenv.sustain': 'very quick.',
           'lenv.release': 'short notes.',
         },
         listen: 'a tight, galloping sequence.',
@@ -6676,6 +6681,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'voice.unison': 'one thick voice.',
+          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a little sharp.',
           'glide.time': 'a short slide.',
         },
@@ -6716,7 +6722,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq': 'bright.',
           'vcf.track': 'high notes stay bright.',
           'vcf.mod': 'a small lift.',
-          'fenv.decay': 'the lift settles.',
+          'fenv.sustain': 'the lift settles.',
           'lenv.release': 'quick, full, a tail.',
         },
         listen: 'a heroic, soaring line.',
@@ -6789,7 +6795,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq': 'low.',
           'vcf.res': 'a little body.',
           'vcf.mod': 'a small pluck.',
-          'fenv.attack': 'quick.',
+          'fenv.sustain': 'quick.',
           'lenv.release': 'short.',
         },
         listen: 'a cold, relentless pulse.',
@@ -6804,6 +6810,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc2.freq': 'an octave down.',
+          'mix.half': 'half level.',
         },
         listen: 'more weight under the pulse.',
       },
@@ -6868,6 +6875,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc1.pulse': 'OSC 1 on its pulse.',
           'osc2.freq': 'an octave up.',
+          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a bright, hollow chord.',
       },
@@ -6893,7 +6901,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq': 'middling.',
           'vcf.mod': 'a pop.',
           'vcf.track': 'higher chords brighter.',
-          'fenv.attack': 'quick.',
+          'fenv.sustain': 'quick.',
           'lenv.release': 'short.',
         },
         listen: 'bright, hopping chords.',
@@ -6957,6 +6965,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc2.sync': 'OSC 2 restarts with OSC 1, so its pitch sets the tone.',
           'osc2.fenv': 'the filter envelope bends OSC 2, as far as MODULATION says.',
+          'mix.full': 'OSC 2 at full level.',
           'out.volume': 'the master output, lowered because chords on two oscillators add up.',
         },
         listen: 'a hard, metallic edge on each stab.',
@@ -6983,7 +6992,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq': 'middling.',
           'vcf.mod': 'a strong sweep, of the filter and of OSC 2.',
           'vcf.track': 'higher chords brighter.',
-          'fenv.attack': 'very fast.',
+          'fenv.sustain': 'very fast.',
           'lenv.release': 'short.',
         },
         listen: 'hard, slapping stabs.',
@@ -7074,7 +7083,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq': 'fairly bright.',
           'vcf.mod': 'a pop.',
           'vcf.track': 'higher chords brighter.',
-          'fenv.decay': 'quick.',
+          'fenv.sustain': 'quick.',
           'lenv.release': 'instant, full, short.',
         },
         listen: 'bright, punchy organ stabs.',
@@ -7162,7 +7171,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'a little edge.',
           'vcf.mod': 'a pluck.',
           'vcf.track': 'higher notes brighter.',
-          'fenv.decay': 'quick.',
+          'fenv.sustain': 'quick.',
           'lenv.release': 'instant, full, short.',
         },
         listen: 'a bright, driving arpeggio.',
@@ -7217,6 +7226,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc1.pulse': 'OSC 1 on its pulse.',
+          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a clear detune.',
         },
         listen: 'a broad chord.',
@@ -7257,7 +7267,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.fourPole': 'the 24 dB filter.',
           'vcf.freq': 'dark.',
           'vcf.mod': 'a little opening.',
-          'fenv.decay': 'slow.',
+          'fenv.sustain': 'slow.',
           'lenv.release': 'slow in, full, long out.',
           'out.volume': 'a little lower, as the long tails stack up.',
         },
@@ -7312,6 +7322,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'voice.unison': 'one thick voice.',
           'osc2.freq': 'an octave up.',
+          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a thick, bright lead.',
       },
@@ -7333,7 +7344,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq': 'bright.',
           'vcf.track': 'high notes stay bright.',
           'vcf.mod': 'a small lift.',
-          'fenv.decay': 'quick.',
+          'fenv.sustain': 'quick.',
           'lenv.release': 'instant, full, short.',
         },
         listen: 'an insistent, cutting riff.',
@@ -7400,6 +7411,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc1.saw': 'OSC 1 on its pulse.',
           'osc2.pulse': 'OSC 2 on its pulse.',
+          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a little sharp.',
           'out.volume': 'lowered, as chords on two oscillators add up.',
         },
@@ -7441,7 +7453,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.fourPole': 'the 24 dB filter.',
           'vcf.freq': 'dark.',
           'vcf.mod': 'an opening.',
-          'fenv.decay': 'slow.',
+          'fenv.sustain': 'slow.',
           'lenv.release': 'a slow swell, full, a long tail.',
         },
         listen: 'a warm, noble hymn building.',
@@ -7505,6 +7517,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc1.pulse': 'both on: a triangle.',
           'osc2.freq': 'an octave up.',
+          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a soft tone with a bright sparkle.',
       },
@@ -7530,7 +7543,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'a ring.',
           'vcf.mod': 'a pluck.',
           'vcf.track': 'high notes stay bright.',
-          'fenv.attack': 'quick.',
+          'fenv.sustain': 'quick.',
           'lenv.release': 'instant, a fade, a little ring.',
         },
         listen: 'a bubbly, sparkling pattern.',
@@ -7587,6 +7600,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc1.pulse': 'both on: a triangle.',
           'osc2.freq': 'an octave up.',
+          'mix.half': 'OSC 2 at half level.',
           'osc2.detune': 'a little sharp.',
         },
         listen: 'a glassy chord.',
@@ -7718,7 +7732,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq': 'warm.',
           'vcf.mod': 'a soft pluck.',
           'vcf.track': 'higher chords brighter.',
-          'fenv.attack': 'quick.',
+          'fenv.sustain': 'quick.',
           'lenv.release': 'instant, a fade, a tail.',
         },
         listen: 'warm, melancholy chords.',
@@ -7779,6 +7793,7 @@ export const SOUNDS: SoundSpec[] = [
           'out.volume': 5,
         },
         notes: {
+          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a little sharp.',
           'out.volume': 'lowered, as chords on two oscillators add up.',
         },
@@ -7884,6 +7899,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc1.pulse': 'OSC 1 on its pulse.',
+          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a clear detune.',
           'mlfo.rate': 'a gentle sweep of OSC 1’s pulse.',
           'out.volume': 'lowered, as chords on two oscillators add up.',
@@ -7909,7 +7925,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.fourPole': 'off, the brighter 12 dB filter.',
           'vcf.freq': 'fairly bright.',
           'vcf.mod': 'a small swell.',
-          'fenv.decay': 'a slow-ish swell.',
+          'fenv.sustain': 'a slow-ish swell.',
           'lenv.release': 'a medium swell, full, a tail.',
         },
         listen: 'dramatic strings sweeping in.',
@@ -7970,6 +7986,7 @@ export const SOUNDS: SoundSpec[] = [
           'out.volume': 5,
         },
         notes: {
+          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a clear detune.',
           'out.volume': 'lowered, as chords on two oscillators add up.',
         },
@@ -7996,7 +8013,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq': 'dark at rest.',
           'vcf.mod': 'a big opening.',
           'vcf.track': 'higher chords brighter.',
-          'fenv.decay': 'a slow rise that holds.',
+          'fenv.sustain': 'a slow rise that holds.',
           'lenv.release': 'a soft start, full, a tail.',
         },
         listen: 'chords rising from dark to bright.',
@@ -8049,6 +8066,7 @@ export const SOUNDS: SoundSpec[] = [
           'out.volume': 5,
         },
         notes: {
+          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a little sharp.',
           'out.volume': 'lowered, as chords on two oscillators add up.',
         },
@@ -8075,7 +8093,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq': 'lowish.',
           'vcf.res': 'a vowel-like peak.',
           'vcf.mod': 'a gentle opening.',
-          'fenv.decay': 'slow.',
+          'fenv.sustain': 'slow.',
           'lenv.release': 'slow in, full, long out.',
         },
         listen: 'a misty, chanting pad.',
@@ -8135,6 +8153,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc1.pulse': 'both on: a triangle.',
           'osc2.freq': 'two octaves up.',
+          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a soft tone with a glassy top.',
       },
@@ -8158,7 +8177,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq': 'soft.',
           'vcf.mod': 'a strike.',
           'vcf.track': 'high notes stay clear.',
-          'fenv.attack': 'quick.',
+          'fenv.sustain': 'quick.',
           'lenv.release': 'instant, then a long ring.',
         },
         listen: 'soft, bell-like keys.',
@@ -8220,6 +8239,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc2.freq': 'an octave up.',
+          'mix.half': 'OSC 2 at half level.',
           'osc2.detune': 'a little sharp.',
         },
         listen: 'a bright, wide chord.',
@@ -8307,6 +8327,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc1.saw': 'OSC 1 on its pulse.',
           'osc2.pulse': 'OSC 2 on both waves, a buzzing mix.',
           'osc2.freq': 'an octave down.',
+          'mix.full': 'OSC 2 at full.',
           'out.volume': 'lowered, as chords on two oscillators add up.',
         },
         listen: 'a grand, reedy chord.',
@@ -8396,6 +8417,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc1.pulse': 'both on: a triangle.',
           'osc2.freq': 'an octave up.',
+          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a soft, airy chord.',
       },
@@ -8491,6 +8513,7 @@ export const SOUNDS: SoundSpec[] = [
           'voice.unison': 'one thick voice.',
           'osc2.pulse': 'OSC 2 on its pulse.',
           'osc2.freq': 'an octave down.',
+          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a thick, full bass.',
       },
@@ -8518,7 +8541,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'a little ring.',
           'vcf.mod': 'a pluck.',
           'vcf.track': 'the octave a little brighter.',
-          'fenv.attack': 'quick.',
+          'fenv.sustain': 'quick.',
           'lenv.release': 'a hit that settles.',
         },
         listen: 'a cheerful, bouncing bass.',
@@ -8579,6 +8602,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc2.freq': 'an octave down.',
+          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a heavier note.',
       },
@@ -8602,7 +8626,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.fourPole': 'the 24 dB filter.',
           'vcf.freq': 'dark.',
           'vcf.mod': 'a small pluck.',
-          'fenv.attack': 'quick.',
+          'fenv.sustain': 'quick.',
           'lenv.release': 'short.',
         },
         listen: 'a steady, marching bass.',
@@ -8656,6 +8680,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc1.pulse': 'OSC 1 on its pulse.',
+          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a hollow, buzzing bass.',
       },
@@ -8683,7 +8708,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'a ring.',
           'vcf.mod': 'a pluck.',
           'vcf.track': 'the filter follows the line.',
-          'fenv.attack': 'quick.',
+          'fenv.sustain': 'quick.',
           'lenv.release': 'a hit that settles.',
         },
         listen: 'a springy, sunny bass.',
@@ -8738,6 +8763,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'voice.unison': 'one thick voice.',
           'osc2.freq': 'an octave down.',
+          'mix.full': 'OSC 2 at full.',
         },
         listen: 'a fat bass.',
       },
@@ -8763,7 +8789,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq': 'low.',
           'vcf.res': 'a peak.',
           'vcf.mod': 'a bark.',
-          'fenv.attack': 'quick.',
+          'fenv.sustain': 'quick.',
           'lenv.release': 'tight.',
         },
         listen: 'a glossy, strutting bass.',
@@ -8816,6 +8842,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'voice.unison': 'one thick voice.',
           'glide.time': 'a slide between notes.',
+          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a thick, sliding bass.',
       },
@@ -8842,7 +8869,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'a whining peak.',
           'vcf.mod': 'a lift.',
           'vcf.track': 'the whine follows the line.',
-          'fenv.decay': 'a lift that settles.',
+          'fenv.sustain': 'a lift that settles.',
           'lenv.release': 'quick, full, short.',
         },
         listen: 'a rubbery, whining bass.',
@@ -8900,6 +8927,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc1.pulse': 'OSC 1 on its pulse.',
           'osc2.freq': 'an octave up.',
+          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a bright, hollow lead.',
       },
@@ -8940,7 +8968,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq': 'bright.',
           'vcf.track': 'high notes stay bright.',
           'vcf.mod': 'a small lift.',
-          'fenv.decay': 'quick.',
+          'fenv.sustain': 'quick.',
           'lenv.release': 'quick, full, short.',
         },
         listen: 'a sunny racing lead.',
@@ -8993,6 +9021,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc2.freq': 'an octave up.',
+          'mix.half': 'OSC 2 at half level.',
           'osc2.detune': 'a little sharp.',
         },
         listen: 'a clean, bright tone.',
@@ -9076,6 +9105,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc2.sync': 'OSC 2 restarts with OSC 1.',
           'osc2.fenv': 'the filter envelope bends OSC 2.',
           'mix.osc1': 'OSC 1 off, so only the sync tone is heard.',
+          'mix.full': 'OSC 2 at full.',
           'osc2.freq': 'a fifth up, for a sharper snarl.',
         },
         listen: 'a nasal, snarling tone.',
@@ -9101,7 +9131,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq': 'middling.',
           'vcf.mod': 'the snarl’s depth.',
           'vcf.track': 'higher notes brighter.',
-          'fenv.decay': 'a quick snarl that settles.',
+          'fenv.sustain': 'a quick snarl that settles.',
           'lenv.release': 'quick, full, short.',
         },
         listen: 'a dark, insistent hook.',
@@ -9155,9 +9185,10 @@ export const SOUNDS: SoundSpec[] = [
           'mix.half': true,
         },
         notes: {
-          'osc1.saw': 'OSC 1 on its pulse.',
+          'osc1.pulse': 'OSC 1 on its pulse.',
           'osc.pw': 'a little narrow.',
           'osc2.freq': 'an octave up.',
+          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a bright, slightly nasal tone.',
       },
@@ -9180,7 +9211,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq': 'fairly bright.',
           'vcf.mod': 'a lift.',
           'vcf.track': 'high notes stay bright.',
-          'fenv.decay': 'quick.',
+          'fenv.sustain': 'quick.',
           'lenv.release': 'instant, full, short.',
         },
         listen: 'a bouncy, skipping hook.',
@@ -9233,6 +9264,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc2.freq': 'an octave down.',
+          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a buzzing, full note.',
       },
@@ -9256,7 +9288,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq': 'middling.',
           'vcf.res': 'a little edge.',
           'vcf.mod': 'a pluck.',
-          'fenv.attack': 'quick.',
+          'fenv.sustain': 'quick.',
           'lenv.release': 'short.',
         },
         listen: 'a driving pulse.',
@@ -9316,6 +9348,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'arp.on': 'one octave up at 120 BPM.',
           'osc1.pulse': 'OSC 1 on its pulse.',
+          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a low, running sequence.',
       },
@@ -9340,7 +9373,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq': 'low.',
           'vcf.res': 'a ring.',
           'vcf.mod': 'a pluck.',
-          'fenv.decay': 'quick.',
+          'fenv.sustain': 'quick.',
           'lenv.release': 'instant, full, short.',
         },
         listen: 'a dark, bouncing sequence.',
@@ -9414,6 +9447,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc1.pulse': 'both on: a triangle.',
           'osc2.freq': 'an octave up.',
+          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a soft tone with a bright top.',
       },
@@ -9439,7 +9473,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'a little ring.',
           'vcf.mod': 'a pluck.',
           'vcf.track': 'high notes stay bright.',
-          'fenv.attack': 'quick.',
+          'fenv.sustain': 'quick.',
           'lenv.release': 'instant, then a fade.',
         },
         listen: 'a plucky, hopping riff.',
@@ -9584,8 +9618,9 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc1.saw': 'OSC 1 on its pulse.',
-          'osc2.saw': 'OSC 2 on its pulse.',
+          'osc2.pulse': 'OSC 2 on its pulse.',
           'osc.pw': 'narrow.',
+          'mix.half': 'OSC 2 at half level.',
           'osc2.detune': 'a little sharp, like two reeds.',
         },
         listen: 'a reedy, nasal tone.',
@@ -9666,7 +9701,7 @@ export const SOUNDS: SoundSpec[] = [
           'mix.half': true,
         },
         notes: {
-          'osc1.saw': 'OSC 1 on its pulse.',
+          'osc1.pulse': 'OSC 1 on its pulse.',
           'osc.pw': 'a little narrow.',
           'mix.half': 'OSC 2’s sawtooth at half level.',
         },
@@ -9699,7 +9734,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'a little nasal.',
           'vcf.track': 'the filter follows the melody.',
           'vcf.mod': 'a small swell.',
-          'fenv.decay': 'a slow swell.',
+          'fenv.sustain': 'a slow swell.',
           'plfo.rate': 'a gentle vibrato.',
           'lenv.release': 'a slow start, full, a soft tail.',
         },
@@ -9754,7 +9789,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc.pw': 6,
         },
         notes: {
-          'osc1.saw': 'OSC 1 on its pulse.',
+          'osc1.pulse': 'OSC 1 on its pulse.',
           'osc1.freq': 'an octave down.',
           'osc.pw': 'narrow.',
         },
@@ -9783,7 +9818,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'a reedy peak.',
           'vcf.track': 'the filter follows the notes.',
           'vcf.mod': 'a little lift.',
-          'fenv.decay': 'a quick lift.',
+          'fenv.sustain': 'a quick lift.',
           'lenv.release': 'a quick start, full, short.',
         },
         listen: 'a grumbling bassoon.',
@@ -9843,6 +9878,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc2.detune': 2,
         },
         notes: {
+          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a clear detune.',
         },
         listen: 'a full, string-like tone.',
@@ -9918,6 +9954,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc2.freq': 'an octave down.',
+          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a little sharp.',
         },
         listen: 'a dark, heavy tone.',
@@ -9946,7 +9983,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq': 'dark.',
           'vcf.mod': 'a bite on each note.',
           'vcf.track': 'higher notes brighter.',
-          'fenv.decay': 'quick.',
+          'fenv.sustain': 'quick.',
           'mlfo.rate': 'a slow sweep of the filter.',
           'lenv.release': 'a firm bow, full, short.',
         },
@@ -10008,6 +10045,7 @@ export const SOUNDS: SoundSpec[] = [
           'out.volume': 5,
         },
         notes: {
+          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a clear detune.',
           'out.volume': 'lowered, as chords on two oscillators add up.',
         },
@@ -10032,7 +10070,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.fourPole': 'the 24 dB filter.',
           'vcf.freq': 'warm.',
           'vcf.mod': 'a small opening.',
-          'fenv.decay': 'slow.',
+          'fenv.sustain': 'slow.',
           'lenv.release': 'a slow swell, full, a long tail.',
         },
         listen: 'broad, noble strings.',
@@ -10093,6 +10131,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc1.pulse': 'both on: a triangle.',
           'osc2.freq': 'an octave up.',
+          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a soft, bright tone.',
       },
@@ -10116,7 +10155,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq': 'soft.',
           'vcf.mod': 'a pluck.',
           'vcf.track': 'high strings stay bright.',
-          'fenv.attack': 'quick.',
+          'fenv.sustain': 'quick.',
           'lenv.release': 'instant, then a fade.',
         },
         listen: 'tender, strummed chords.',
@@ -10170,6 +10209,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc2.freq': 'an octave up.',
+          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a hair sharp, so the pairs chime.',
         },
         listen: 'a bright, chiming tone.',
@@ -10196,7 +10236,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq': 'bright.',
           'vcf.mod': 'a pluck.',
           'vcf.track': 'high strings stay bright.',
-          'fenv.attack': 'quick.',
+          'fenv.sustain': 'quick.',
           'lenv.release': 'instant, then a ring.',
         },
         listen: 'a chiming, jangling guitar.',
@@ -10279,7 +10319,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq': 'warm.',
           'vcf.mod': 'a soft pluck.',
           'vcf.track': 'higher notes a little brighter.',
-          'fenv.attack': 'quick.',
+          'fenv.sustain': 'quick.',
           'lenv.release': 'instant, then a gentle fade.',
         },
         listen: 'an intimate, melancholy lute.',
@@ -10324,6 +10364,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'voice.unison': 'every stacked voice on the one note.',
+          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a few cents sharp, so the tones beat.',
         },
         listen: 'a thick, throbbing drone.',
@@ -10394,6 +10435,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc1.saw': 'OSC 1 on its pulse.',
           'osc2.pulse': 'OSC 2 on its pulse.',
+          'mix.half': 'OSC 2 at half level.',
           'osc2.detune': 'a little sharp.',
         },
         listen: 'a soft, reedy chord.',
@@ -10472,6 +10514,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc2.freq': 36,
         },
         notes: {
+          'mix.full': 'OSC 2 at full.',
           'osc2.sync': 'OSC 2 restarts with OSC 1, which still runs unheard.',
           'osc2.fenv': 'the filter envelope bends OSC 2.',
           'osc2.freq': 'an octave up.',
@@ -10496,7 +10539,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcf.freq': 'bright.',
           'vcf.mod': 'a big bend.',
-          'fenv.attack': 'a very fast fall.',
+          'fenv.sustain': 'a very fast fall.',
           'lenv.release': 'short.',
         },
         listen: 'laser shots falling fast.',
@@ -10720,7 +10763,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq': 'dark at rest.',
           'vcf.res': 'a low weight.',
           'vcf.mod': 'a big opening.',
-          'fenv.attack': 'a crack that rolls away.',
+          'fenv.release': 'a crack that rolls away.',
           'lenv.release': 'a quick swell, then a long fade.',
         },
         listen: 'a crack of thunder rolling away.',
@@ -10876,7 +10919,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'vcf.mod': 'a pop.',
-          'fenv.attack': 'very quick.',
+          'fenv.sustain': 'very quick.',
           'lenv.release': 'instant, then a short ring.',
         },
         listen: 'popping conga hits.',
@@ -10930,6 +10973,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc2.fenv': true,
         },
         notes: {
+          'mix.full': 'OSC 2 at full.',
           'osc2.pulse': 'both off, so OSC 2 plays a triangle.',
           'osc2.fenv': 'the filter envelope bends OSC 2.',
         },
@@ -10953,7 +10997,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcf.freq': 'soft.',
           'vcf.mod': 'a small bend.',
-          'fenv.attack': 'a quick fall.',
+          'fenv.sustain': 'a quick fall.',
           'lenv.release': 'instant, then a ring.',
         },
         listen: 'drum hits that swoop down.',
@@ -11029,7 +11073,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'vcf.mod': 'a little strike.',
-          'fenv.attack': 'very quick.',
+          'fenv.sustain': 'very quick.',
           'lenv.release': 'very short.',
         },
         listen: 'a calm, woody knock.',
@@ -11089,6 +11133,7 @@ export const SOUNDS: SoundSpec[] = [
           'out.volume': 5.5,
         },
         notes: {
+          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a clear detune.',
           'out.volume': 'lowered, as chords on two oscillators add up.',
         },
@@ -11113,7 +11158,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq': 'middling.',
           'vcf.mod': 'a big bark.',
           'vcf.track': 'higher chords brighter.',
-          'fenv.decay': 'quick, settling fairly high.',
+          'fenv.sustain': 'quick, settling fairly high.',
           'lenv.release': 'instant, full, short.',
         },
         listen: 'big, bold horn stabs.',
@@ -11203,7 +11248,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq': 'warm.',
           'vcf.mod': 'a soft bark.',
           'vcf.track': 'higher chords brighter.',
-          'fenv.decay': 'quick.',
+          'fenv.sustain': 'quick.',
           'lenv.release': 'instant, full, short.',
         },
         listen: 'sunny, bouncing horns.',
@@ -11257,6 +11302,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'voice.unison': 'one huge voice.',
+          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a clear detune.',
         },
         listen: 'a huge, wide note.',
@@ -11280,7 +11326,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq': 'middling.',
           'vcf.mod': 'a bark.',
           'vcf.track': 'higher notes brighter.',
-          'fenv.decay': 'quick.',
+          'fenv.sustain': 'quick.',
           'lenv.release': 'instant, full, short.',
         },
         listen: 'a pounding brass riff.',
@@ -11335,6 +11381,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc2.freq': 'an octave up.',
+          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a little sharp.',
           'out.volume': 'lowered, for the final chord.',
         },
@@ -11361,7 +11408,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq': 'dark at rest.',
           'vcf.mod': 'a big opening.',
           'vcf.track': 'higher notes brighter.',
-          'fenv.decay': 'a slow swell that holds high.',
+          'fenv.sustain': 'a slow swell that holds high.',
           'lenv.release': 'a soft start, full, a long tail.',
         },
         listen: 'a rising, monumental call.',
@@ -11416,6 +11463,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc1.pulse': 'OSC 1 on its pulse.',
           'osc2.freq': 'an octave up.',
+          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a bright, clean tone.',
       },
@@ -11492,6 +11540,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'voice.unison': 'one thick voice.',
+          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a little sharp.',
         },
         listen: 'a thick, bright lead.',
@@ -11515,7 +11564,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq': 'bright.',
           'vcf.mod': 'a little bite.',
           'vcf.track': 'high notes stay bright.',
-          'fenv.decay': 'quick.',
+          'fenv.sustain': 'quick.',
           'lenv.release': 'instant, full, short.',
         },
         listen: 'a punchy, singalong riff.',
@@ -11570,6 +11619,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc1.pulse': 'OSC 1 on its pulse.',
           'osc2.freq': 'an octave up.',
+          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a bright, hollow tone.',
       },
@@ -11594,7 +11644,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq': 'fairly bright.',
           'vcf.mod': 'a pop.',
           'vcf.track': 'high notes stay bright.',
-          'fenv.decay': 'quick.',
+          'fenv.sustain': 'quick.',
           'lenv.release': 'instant, full, short.',
         },
         listen: 'a happy, bouncing hook.',
@@ -11647,6 +11697,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc2.sync': 'OSC 2 restarts with OSC 1.',
           'osc2.freq': 'a fifth up, for the edge.',
+          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a nasal edge on the tone.',
       },
@@ -11721,6 +11772,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc1.pulse': 'both on: a triangle.',
           'osc2.freq': 'two octaves up.',
+          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a sweet tone with a twinkle.',
       },
@@ -11742,7 +11794,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq': 'bright.',
           'vcf.track': 'high notes stay bright.',
           'vcf.mod': 'a little lift.',
-          'fenv.decay': 'quick.',
+          'fenv.sustain': 'quick.',
           'lenv.release': 'instant, full, short.',
         },
         listen: 'a sweet Euro-pop hook.',
@@ -11793,6 +11845,7 @@ export const SOUNDS: SoundSpec[] = [
           'glide.time': 1.5,
         },
         notes: {
+          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a little sharp.',
           'glide.time': 'a gentle slide.',
         },
@@ -11969,6 +12022,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc1.saw': 'OSC 1 on its pulse.',
           'osc2.pulse': 'OSC 2 on its pulse.',
+          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a little sharp.',
           'out.volume': 'lowered, as chords on two oscillators add up.',
         },
@@ -12059,6 +12113,7 @@ export const SOUNDS: SoundSpec[] = [
           'out.volume': 5,
         },
         notes: {
+          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a clear detune.',
           'out.volume': 'lowered, as chords on two oscillators add up.',
         },
@@ -12148,6 +12203,7 @@ export const SOUNDS: SoundSpec[] = [
           'out.volume': 5.5,
         },
         notes: {
+          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a clear detune.',
           'out.volume': 'lowered, as chords on two oscillators add up.',
         },
@@ -12173,7 +12229,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.fourPole': 'off, the 12 dB filter.',
           'vcf.freq': 'middling.',
           'vcf.mod': 'a pop.',
-          'fenv.attack': 'quick.',
+          'fenv.sustain': 'quick.',
           'lenv.release': 'short.',
         },
         listen: 'bright, uplifting stabs.',
@@ -12238,6 +12294,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc1.pulse': 'OSC 1 on its pulse.',
+          'mix.full': 'OSC 2 at full.',
           'out.volume': 'lowered, as chords on two oscillators add up.',
         },
         listen: 'a hollow, buzzing chord.',
@@ -12264,7 +12321,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq': 'middling.',
           'vcf.res': 'a squelch.',
           'vcf.mod': 'a pluck.',
-          'fenv.attack': 'quick.',
+          'fenv.sustain': 'quick.',
           'lenv.release': 'short.',
         },
         listen: 'a punchy, squelchy riff.',
@@ -12330,6 +12387,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc1.pulse': 'both on: a triangle.',
           'osc2.freq': 'an octave up.',
+          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a bright, round chord.',
       },
@@ -12353,7 +12411,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq': 'bright.',
           'vcf.mod': 'a pluck.',
           'vcf.track': 'higher chords brighter.',
-          'fenv.attack': 'quick.',
+          'fenv.sustain': 'quick.',
           'lenv.release': 'instant, a fade, a little ring.',
         },
         listen: 'bouncing summer stabs.',
@@ -12409,6 +12467,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc1.pulse': 'OSC 1 on its pulse.',
           'osc2.freq': 'an octave down.',
+          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a hollow, heavy note.',
       },
@@ -12436,7 +12495,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'a ring.',
           'vcf.mod': 'a pluck.',
           'vcf.track': 'the octave a little brighter.',
-          'fenv.attack': 'very quick.',
+          'fenv.sustain': 'very quick.',
           'lenv.release': 'short.',
         },
         listen: 'a skipping, rubbery bass.',
@@ -12491,6 +12550,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'voice.unison': 'one thick voice.',
           'osc2.freq': 'an octave down.',
+          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a round, full bass.',
       },
@@ -12514,7 +12574,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.fourPole': 'the 24 dB filter.',
           'vcf.freq': 'low.',
           'vcf.mod': 'a small bark.',
-          'fenv.attack': 'quick.',
+          'fenv.sustain': 'quick.',
           'lenv.release': 'a hit that holds.',
         },
         listen: 'a bouncing dance bass.',
@@ -12589,7 +12649,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'a little ring.',
           'vcf.mod': 'a pluck.',
           'vcf.track': 'the octave a little brighter.',
-          'fenv.attack': 'very quick.',
+          'fenv.sustain': 'very quick.',
           'lenv.release': 'very short.',
         },
         listen: 'a frantic, running bass.',
@@ -12603,6 +12663,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc2.detune': 1,
         },
         notes: {
+          'mix.half': 'OSC 2 at half level.',
           'osc2.detune': 'a hair sharp.',
         },
         listen: 'a fuller, beating bass.',
@@ -12657,6 +12718,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc2.pulse': 'OSC 2 on its pulse.',
           'osc2.freq': 'an octave down.',
+          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a fuller, hollow-bottomed bass.',
       },
@@ -12682,7 +12744,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq': 'lowish.',
           'vcf.res': 'a little edge.',
           'vcf.mod': 'a bark.',
-          'fenv.attack': 'quick.',
+          'fenv.sustain': 'quick.',
           'lenv.release': 'a hit that settles.',
         },
         listen: 'a cheeky, strutting bass.',
@@ -12740,6 +12802,7 @@ export const SOUNDS: SoundSpec[] = [
           'arp.on': 'one octave up at 120 BPM.',
           'osc1.pulse': 'OSC 1 on its pulse.',
           'osc2.freq': 'an octave up.',
+          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a bright, running stream.',
       },
@@ -12767,7 +12830,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'a ring.',
           'vcf.mod': 'a pluck.',
           'vcf.track': 'high notes stay bright.',
-          'fenv.decay': 'quick.',
+          'fenv.sustain': 'quick.',
           'mlfo.rate': 'a slow sweep of the filter.',
           'lenv.release': 'instant, full, a little ring.',
         },
@@ -12855,7 +12918,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.fourPole': 'the 24 dB filter.',
           'vcf.freq': 'warm.',
           'vcf.mod': 'a gentle pluck.',
-          'fenv.decay': 'quick.',
+          'fenv.sustain': 'quick.',
           'lenv.release': 'instant, full, a ring.',
         },
         listen: 'a sad, glowing arpeggio.',
@@ -12913,6 +12976,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc1.pulse': 'OSC 1 on its pulse.',
+          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a hollow, buzzing note.',
       },
@@ -12940,7 +13004,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'a ring.',
           'vcf.mod': 'a pluck.',
           'vcf.track': 'higher notes brighter.',
-          'fenv.attack': 'very quick.',
+          'fenv.sustain': 'very quick.',
           'lenv.release': 'very short.',
         },
         listen: 'a crisp, stuttering riff.',
@@ -12995,6 +13059,7 @@ export const SOUNDS: SoundSpec[] = [
           'out.volume': 5,
         },
         notes: {
+          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a clear detune.',
           'out.volume': 'lowered, as chords on two oscillators add up.',
         },
@@ -13021,7 +13086,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq': 'warm.',
           'vcf.mod': 'a small swell.',
           'vcf.track': 'the bass stays dark.',
-          'fenv.decay': 'a slow swell.',
+          'fenv.sustain': 'a slow swell.',
           'lenv.release': 'a soft bow, full, a tail.',
         },
         listen: 'grave, sorrowful strings.',
@@ -13076,6 +13141,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'voice.unison': 'every stacked voice on the melody.',
+          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a clear detune.',
           'glide.time': 'a slide between notes.',
         },
@@ -13170,8 +13236,9 @@ export const SOUNDS: SoundSpec[] = [
           'out.volume': 6,
         },
         notes: {
-          'osc1.saw': 'OSC 1 on its pulse.',
+          'osc1.pulse': 'OSC 1 on its pulse.',
           'osc.pw': 'narrow.',
+          'mix.half': 'OSC 2 at half level.',
           'out.volume': 'lowered, as chords on two oscillators add up.',
         },
         listen: 'a thin, bright tone.',
@@ -13198,7 +13265,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq': 'middling.',
           'vcf.res': 'a little bite.',
           'vcf.mod': 'a pluck.',
-          'fenv.attack': 'very quick.',
+          'fenv.sustain': 'very quick.',
           'lenv.release': 'very short.',
         },
         listen: 'crisp, scratching chords.',
@@ -13263,8 +13330,9 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc1.saw': 'both on: a triangle.',
-          'osc2.saw': 'OSC 2 on its pulse, for the buzz.',
+          'osc2.pulse': 'OSC 2 on its pulse, for the buzz.',
           'osc.pw': 'narrow.',
+          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a woody tone with a buzz.',
       },
@@ -13290,7 +13358,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'a ring.',
           'vcf.mod': 'a strike.',
           'vcf.track': 'high bars stay bright.',
-          'fenv.attack': 'quick.',
+          'fenv.sustain': 'quick.',
           'lenv.release': 'instant, a short ring.',
         },
         listen: 'a fast, buzzing, woody pattern.',
@@ -13343,6 +13411,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'voice.unison': 'one big voice.',
+          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a clear detune.',
         },
         listen: 'a big, wide lead.',
@@ -13421,6 +13490,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc2.freq': 'two octaves up.',
+          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a bright tone with a twinkle.',
       },
@@ -13507,6 +13577,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc1.pulse': 'both on: a triangle.',
+          'mix.half': 'OSC 2 at half level.',
           'osc2.detune': 'a little sharp.',
         },
         listen: 'a soft, warm chord.',
@@ -13674,6 +13745,7 @@ export const SOUNDS: SoundSpec[] = [
           'out.volume': 5,
         },
         notes: {
+          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a clear detune.',
           'out.volume': 'lowered, as chords on two oscillators add up.',
         },
@@ -13777,6 +13849,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc1.pulse': 'OSC 1 on its pulse.',
+          'mix.half': 'OSC 2 at half level.',
           'osc2.detune': 'a little sharp.',
           'out.volume': 'the master output, lowered because chords on two oscillators add up.',
         },
@@ -13804,7 +13877,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq': 'warm.',
           'vcf.mod': 'a gentle pluck.',
           'vcf.track': 'higher chords brighter.',
-          'fenv.attack': 'quick.',
+          'fenv.sustain': 'quick.',
           'lenv.release': 'instant, a fade, a tail.',
         },
         listen: 'smooth, sophisticated comping.',
@@ -13857,7 +13930,7 @@ export const SOUNDS: SoundSpec[] = [
           'noise.level': 2,
         },
         notes: {
-          'osc1.saw': 'OSC 1 on its pulse.',
+          'osc1.pulse': 'OSC 1 on its pulse.',
           'osc.pw': 'narrow.',
           'noise.level': 'a breath.',
         },
@@ -13888,7 +13961,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'a reedy peak.',
           'vcf.track': 'the peak follows the melody.',
           'vcf.mod': 'a small swell.',
-          'fenv.decay': 'a soft swell.',
+          'fenv.sustain': 'a soft swell.',
           'plfo.rate': 'a slow vibrato.',
           'glide.time': 'a short slide.',
           'lenv.release': 'a soft start, full, a tail.',
@@ -13941,7 +14014,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc.pw': 0,
         },
         notes: {
-          'osc1.saw': 'OSC 1 on its pulse, square at this width.',
+          'osc1.pulse': 'OSC 1 on its pulse, square at this width.',
           'osc.pw': 'square.',
         },
         listen: 'a hollow, woody tone.',
@@ -14089,6 +14162,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc1.freq': 'two octaves down.',
           'osc2.freq': 'two octaves down.',
+          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a little sharp, for a growl.',
         },
         listen: 'a very low, growling tone.',
@@ -14160,6 +14234,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc2.detune': 1.5,
         },
         notes: {
+          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a little sharp, so the notes beat.',
         },
         listen: 'a harsh, beating pair.',

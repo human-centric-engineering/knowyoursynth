@@ -270,7 +270,7 @@
         {
           "title": "Let the lead glide",
           "module": "glide",
-          "why": "PORTAMENTO on the upper layer only, so the bass stays tight. A short slide between lead notes.\n- PORTAMENTO / OCTAVE layer UPPER\n- PORTAMENTO 3 · 270 ms: portamento goes to the upper layer.\n- Listen for: the lead sliding between notes while the bass stays put.",
+          "why": "PORTAMENTO on the upper layer only, so the bass stays tight.\n- PORTAMENTO / OCTAVE layer UPPER: portamento goes to the upper layer.\n- PORTAMENTO 3 · 270 ms: a short slide between lead notes.\n- Listen for: the lead sliding between notes while the bass stays put.",
           "set": {
             "perf.portaLayer": "upper",
             "perf.porta": 3
@@ -841,7 +841,7 @@
         {
           "title": "Sweep its width",
           "module": "mod",
-          "why": "LFO 1 swings the pulse width through PW/WAVE. A deep sweep.\n- UPPER PW / WAVE source LFO 1\n- UPPER PW / WAVE 6 · 60 %: LFO 1 moves PW/WAVE.\n- UPPER LFO 1 RATE 3.5 · 0.40 Hz: slowly.\n- Listen for: the tone swirling and shimmering.",
+          "why": "LFO 1 swings the pulse width through PW/WAVE.\n- UPPER PW / WAVE source LFO 1: LFO 1 moves PW/WAVE.\n- UPPER PW / WAVE 6 · 60 %: a deep sweep.\n- UPPER LFO 1 RATE 3.5 · 0.40 Hz: slowly.\n- Listen for: the tone swirling and shimmering.",
           "set": {
             "up.pwSrc": "lfo1",
             "up.pwWave": 6,
@@ -6431,7 +6431,7 @@
         {
           "title": "Late vibrato",
           "module": "lfo",
-          "why": "A gentle pitch wobble.\n- UPPER LFO 1 RATE 6.5 · 3.73 Hz\n- UPPER DDS MOD LFO 1 1.2 · 12 %\n- UPPER LFO 1 DELAY 3 · 900 ms: coming in after a moment\n- UPPER LFO 1 MODE RESET: restarting with each note\n- Listen for: vibrato blooming on the held notes.",
+          "why": "- UPPER LFO 1 RATE 6.5 · 3.73 Hz\n- UPPER DDS MOD LFO 1 1.2 · 12 %: a gentle pitch wobble\n- UPPER LFO 1 DELAY 3 · 900 ms: coming in after a moment\n- UPPER LFO 1 MODE RESET: restarting with each note\n- Listen for: vibrato blooming on the held notes.",
           "set": {
             "up.lfoRate": 6.5,
             "up.modLfo": 1.2,
@@ -7528,7 +7528,7 @@
         {
           "title": "Bend into each note",
           "module": "mod",
-          "why": "INVERTED envelope 1 starts each note flat and, as it decays to no sustain, bends it up into tune. A small bend.\n- UPPER ENV 1 MODE INVERTED\n- UPPER DDS MOD ENV 1 1.2 · 12 %\n- UPPER ENV 1 DECAY 6 · 250 ms: over a quarter second\n- UPPER ENV 1 SUSTAIN 0 · 0 %: ending in tune\n- Listen for: each note bending up into pitch.",
+          "why": "INVERTED envelope 1 starts each note flat and, as it decays to no sustain, bends it up into tune.\n- UPPER ENV 1 MODE INVERTED\n- UPPER DDS MOD ENV 1 1.2 · 12 %: a small bend\n- UPPER ENV 1 DECAY 6 · 250 ms: over a quarter second\n- UPPER ENV 1 SUSTAIN 0 · 0 %: ending in tune\n- Listen for: each note bending up into pitch.",
           "set": {
             "up.env1Mode": "inv",
             "up.modEnv": 1.2,
@@ -7703,7 +7703,7 @@
         {
           "title": "The sweep",
           "module": "lfo",
-          "why": "- UPPER LPF 5 · 632 Hz\n- UPPER RES 6 · 60 %: a singing peak\n- UPPER LFO 1 RATE 3.3 · 0.35 Hz\n- UPPER VCF LFO 1 4.5 · 45 %: a sweep every few seconds\n- Listen for: the stabs sweeping open and closed.",
+          "why": "- UPPER LPF 5 · 632 Hz\n- UPPER RES 6 · 60 %: a singing peak\n- UPPER LFO 1 RATE 3.3 · 0.35 Hz: a sweep every few seconds\n- UPPER VCF LFO 1 4.5 · 45 %\n- Listen for: the stabs sweeping open and closed.",
           "set": {
             "up.lpf": 5,
             "up.res": 6,
@@ -8077,7 +8077,7 @@
         {
           "title": "Waver",
           "module": "mod",
-          "why": "DRIFT and a slow LFO 1 make the pitch waver like tape. A very shallow wobble.\n- UPPER DRIFT 5 · 50 %\n- UPPER LFO 1 RATE 4.5 · 0.85 Hz\n- UPPER DDS MOD LFO 1 0.6 · 6 %\n- Listen for: a pad wavering slightly.",
+          "why": "DRIFT and a slow LFO 1 make the pitch waver like tape.\n- UPPER DRIFT 5 · 50 %\n- UPPER LFO 1 RATE 4.5 · 0.85 Hz\n- UPPER DDS MOD LFO 1 0.6 · 6 %: a very shallow wobble\n- Listen for: a pad wavering slightly.",
           "set": {
             "up.drift": 5,
             "up.lfoRate": 4.5,
@@ -10582,7 +10582,7 @@
         {
           "title": "Smear",
           "module": "env",
-          "why": "- UPPER ENV 2 DECAY HOLD 5 · 100 ms\n- UPPER ENV 2 DECAY 7 · 630 ms: a short plateau\n- UPPER ENV 2 SUSTAIN 0 · 0 %\n- UPPER ENV 2 RELEASE 5.5 · 160 ms\n- UPPER VCA ENV LEVEL 10 · 100 %\n- UPPER DELAY SEND 2 · 20 %\n- DELAY TIME 5 · 32 ms: a tiny slap\n- Listen for: a smeared clap.",
+          "why": "- UPPER ENV 2 DECAY HOLD 5 · 100 ms: a short plateau\n- UPPER ENV 2 DECAY 7 · 630 ms\n- UPPER ENV 2 SUSTAIN 0 · 0 %\n- UPPER ENV 2 RELEASE 5.5 · 160 ms\n- UPPER VCA ENV LEVEL 10 · 100 %\n- UPPER DELAY SEND 2 · 20 %\n- DELAY TIME 5 · 32 ms: a tiny slap\n- Listen for: a smeared clap.",
           "set": {
             "up.e2dh": 5,
             "up.e2d": 7,
@@ -11272,7 +11272,7 @@
         {
           "title": "Chatter",
           "module": "lfo",
-          "why": "Random pitches. UPPER LFO 1 WAVEFORM sample and hold, RATE 4.66 Hz.\n- UPPER LFO 1 WAVEFORM sh\n- UPPER LFO 1 RATE 6.8 · 4.66 Hz\n- UPPER DDS MOD LFO 1 6 · 60 %\n- UPPER DELAY SEND 3 · 30 %\n- DELAY TIME 8 · 250 ms\n- Listen for: a computer chattering.",
+          "why": "UPPER LFO 1 WAVEFORM sample and hold, RATE 4.66 Hz.\n- UPPER LFO 1 WAVEFORM sh\n- UPPER LFO 1 RATE 6.8 · 4.66 Hz\n- UPPER DDS MOD LFO 1 6 · 60 %: random pitches\n- UPPER DELAY SEND 3 · 30 %\n- DELAY TIME 8 · 250 ms\n- Listen for: a computer chattering.",
           "set": {
             "up.lfoWave": "sh",
             "up.lfoRate": 6.8,
@@ -11374,7 +11374,7 @@
         {
           "title": "Two tones",
           "module": "lfo",
-          "why": "About a third apart.\n- UPPER LFO 1 WAVEFORM Square\n- UPPER LFO 1 RATE 5.5 · 1.77 Hz\n- UPPER DDS MOD LFO 1 3 · 30 %\n- UPPER VCF KEYTRACK 1/2\n- Listen for: two tones alternating.",
+          "why": "- UPPER LFO 1 WAVEFORM Square\n- UPPER LFO 1 RATE 5.5 · 1.77 Hz\n- UPPER DDS MOD LFO 1 3 · 30 %: about a third apart\n- UPPER VCF KEYTRACK 1/2\n- Listen for: two tones alternating.",
           "set": {
             "up.lfoWave": "sq",
             "up.lfoRate": 5.5,
@@ -11681,7 +11681,7 @@
         {
           "title": "Out of nothing",
           "module": "env",
-          "why": "Slowly breathing.\n- UPPER ENV 2 ATTACK 8.5 · 2.5 s\n- UPPER ENV 2 RELEASE 8.5 · 2.5 s\n- UPPER LFO 1 RATE 2.5 · 0.19 Hz\n- UPPER VCF LFO 1 2 · 20 %\n- UPPER DELAY SEND 3 · 30 %\n- DELAY TIME 9.4 · 660 ms\n- DELAY FEEDBACK 6 · 60 %\n- Listen for: a menacing cluster rising.",
+          "why": "- UPPER ENV 2 ATTACK 8.5 · 2.5 s\n- UPPER ENV 2 RELEASE 8.5 · 2.5 s\n- UPPER LFO 1 RATE 2.5 · 0.19 Hz\n- UPPER VCF LFO 1 2 · 20 %: slowly breathing\n- UPPER DELAY SEND 3 · 30 %\n- DELAY TIME 9.4 · 660 ms\n- DELAY FEEDBACK 6 · 60 %\n- Listen for: a menacing cluster rising.",
           "set": {
             "up.e2a": 8.5,
             "up.e2r": 8.5,
@@ -11791,7 +11791,7 @@
         {
           "title": "A buzz",
           "module": "osc",
-          "why": "- UPPER DDS 2 WAVEFORM Pulse\n- UPPER MIX 6 · 40 : 60\n- UPPER PW / WAVE source LFO 1\n- UPPER PW / WAVE 6 · 60 %: the pulse width moved by LFO 1\n- UPPER LFO 1 RATE 4 · 0.58 Hz\n- UPPER LPF 6.5 · 1.8 kHz\n- UPPER VCF KEYTRACK 1/2\n- Listen for: a buzzing, shimmering tone.",
+          "why": "- UPPER DDS 2 WAVEFORM Pulse\n- UPPER MIX 6 · 40 : 60\n- UPPER PW / WAVE source LFO 1: the pulse width moved by LFO 1\n- UPPER PW / WAVE 6 · 60 %\n- UPPER LFO 1 RATE 4 · 0.58 Hz\n- UPPER LPF 6.5 · 1.8 kHz\n- UPPER VCF KEYTRACK 1/2\n- Listen for: a buzzing, shimmering tone.",
           "set": {
             "up.dds2Wave": "pulse",
             "up.mix": 6,
@@ -12138,7 +12138,7 @@
         {
           "title": "Bend",
           "module": "mod",
-          "why": "INVERTED envelope 1, with no sustain, starts each note flat and bends it up into tune. A hand tremolo.\n- UPPER ENV 1 MODE INVERTED\n- UPPER DDS MOD destination 1 + 2\n- UPPER DDS MOD ENV 1 1.2 · 12 %\n- UPPER ENV 1 DECAY 6 · 250 ms\n- UPPER ENV 1 SUSTAIN 0 · 0 %\n- UPPER LFO 1 RATE 6.5 · 3.73 Hz\n- UPPER VCA LFO 1 1.5 · 15 %\n- Listen for: a wailing, bending harp.",
+          "why": "INVERTED envelope 1, with no sustain, starts each note flat and bends it up into tune.\n- UPPER ENV 1 MODE INVERTED\n- UPPER DDS MOD destination 1 + 2\n- UPPER DDS MOD ENV 1 1.2 · 12 %\n- UPPER ENV 1 DECAY 6 · 250 ms\n- UPPER ENV 1 SUSTAIN 0 · 0 %\n- UPPER LFO 1 RATE 6.5 · 3.73 Hz\n- UPPER VCA LFO 1 1.5 · 15 %: a hand tremolo\n- Listen for: a wailing, bending harp.",
           "set": {
             "up.env1Mode": "inv",
             "up.modDest": "both",
@@ -12734,7 +12734,7 @@
         {
           "title": "Bark",
           "module": "filter",
-          "why": "- UPPER DRIVE 1\n- UPPER DYNAMICS ON: hard notes bark\n- UPPER ENV 2 DECAY 8 · 1.6 s\n- UPPER ENV 2 SUSTAIN 2 · 20 %: tremolo\n- UPPER ENV 2 RELEASE 5.5 · 160 ms\n- UPPER LFO 1 RATE 6 · 2.57 Hz\n- UPPER VCA LFO 1 2 · 20 %\n- Listen for: a barking Wurly.",
+          "why": "- UPPER DRIVE 1\n- UPPER DYNAMICS ON: hard notes bark\n- UPPER ENV 2 DECAY 8 · 1.6 s\n- UPPER ENV 2 SUSTAIN 2 · 20 %\n- UPPER ENV 2 RELEASE 5.5 · 160 ms\n- UPPER LFO 1 RATE 6 · 2.57 Hz\n- UPPER VCA LFO 1 2 · 20 %: tremolo\n- Listen for: a barking Wurly.",
           "set": {
             "up.drive": "1",
             "up.dyn": "on",
@@ -13646,7 +13646,7 @@
         {
           "title": "LFO at audio rate",
           "module": "lfo",
-          "why": "HF TRACK takes LFO 1 into audio range and keytracks it, so the growl keeps its colour across the keyboard. Growling the filter. And a little on the pitch. UPPER LFO 1 WAVEFORM HF TRACK, RATE 1.22 Hz.\n- UPPER LFO 1 WAVEFORM hftrk\n- UPPER LFO 1 RATE 5 · 1.22 Hz\n- UPPER VCF LFO 1 5 · 50 %\n- UPPER DDS MOD LFO 1 1 · 10 %\n- Listen for: a buzzing, gnarly growl.",
+          "why": "HF TRACK takes LFO 1 into audio range and keytracks it, so the growl keeps its colour across the keyboard. UPPER LFO 1 WAVEFORM HF TRACK, RATE 1.22 Hz.\n- UPPER LFO 1 WAVEFORM hftrk\n- UPPER LFO 1 RATE 5 · 1.22 Hz\n- UPPER VCF LFO 1 5 · 50 %: growling the filter\n- UPPER DDS MOD LFO 1 1 · 10 %: and a little on the pitch\n- Listen for: a buzzing, gnarly growl.",
           "set": {
             "up.lfoWave": "hftrk",
             "up.lfoRate": 5,
@@ -13724,7 +13724,7 @@
         {
           "title": "Sweep the width",
           "module": "osc",
-          "why": "- UPPER PW / WAVE source ENV 1\n- UPPER PW / WAVE 8 · 80 %: envelope 1 moves the width\n- UPPER ENV 1 DECAY 6.5 · 400 ms\n- UPPER ENV 1 SUSTAIN 0 · 0 %\n- UPPER ENV 2 RELEASE 4 · 40 ms\n- Listen for: each note thinning out.",
+          "why": "- UPPER PW / WAVE source ENV 1: envelope 1 moves the width\n- UPPER PW / WAVE 8 · 80 %\n- UPPER ENV 1 DECAY 6.5 · 400 ms\n- UPPER ENV 1 SUSTAIN 0 · 0 %\n- UPPER ENV 2 RELEASE 4 · 40 ms\n- Listen for: each note thinning out.",
           "set": {
             "up.pwSrc": "env1",
             "up.pwWave": 8,
@@ -13975,7 +13975,7 @@
         {
           "title": "Hold, then drop",
           "module": "env",
-          "why": "- UPPER ENV 1 DECAY HOLD 5.5 · 160 ms: the filter holding bright\n- UPPER ENV 2 DECAY HOLD 5.5 · 160 ms\n- UPPER ENV 2 DECAY 6 · 250 ms: and the level\n- UPPER ENV 2 SUSTAIN 1 · 10 %\n- UPPER ENV 2 RELEASE 5 · 100 ms\n- CHORUS I lit\n- UPPER DELAY SEND 3 · 30 %\n- DELAY TIME 8.5 · 350 ms\n- Listen for: chords that hold, then drop.",
+          "why": "- UPPER ENV 1 DECAY HOLD 5.5 · 160 ms: the filter holding bright\n- UPPER ENV 2 DECAY HOLD 5.5 · 160 ms: and the level\n- UPPER ENV 2 DECAY 6 · 250 ms\n- UPPER ENV 2 SUSTAIN 1 · 10 %\n- UPPER ENV 2 RELEASE 5 · 100 ms\n- CHORUS I lit\n- UPPER DELAY SEND 3 · 30 %\n- DELAY TIME 8.5 · 350 ms\n- Listen for: chords that hold, then drop.",
           "set": {
             "up.e1dh": 5.5,
             "up.e2dh": 5.5,
@@ -14179,7 +14179,7 @@
         {
           "title": "Tremolo",
           "module": "amp",
-          "why": "- UPPER DDS 2 RANGE lfo\n- UPPER DDS 2 WAVEFORM square\n- UPPER DDS 2 TUNE −1 · -1 st\n- UPPER VCA DDS 2 5 · 50 %: about six times a second\n- UPPER DELAY SEND 3 · 30 %\n- DELAY TIME 8.4 · 330 ms\n- Listen for: a shimmering tremolo.",
+          "why": "- UPPER DDS 2 RANGE lfo\n- UPPER DDS 2 WAVEFORM square\n- UPPER DDS 2 TUNE −1 · -1 st: about six times a second\n- UPPER VCA DDS 2 5 · 50 %\n- UPPER DELAY SEND 3 · 30 %\n- DELAY TIME 8.4 · 330 ms\n- Listen for: a shimmering tremolo.",
           "set": {
             "up.dds2Range": "lfo",
             "up.dds2Wave": "square",
@@ -14246,7 +14246,7 @@
         {
           "title": "Buzz the filter",
           "module": "filter",
-          "why": "DDS 2 rattling the cutoff.\n- UPPER DDS 2 WAVEFORM Sine\n- UPPER DDS 2 RANGE 4\n- UPPER VCF DDS 2 4 · 40 %\n- UPPER DRIVE 1\n- Listen for: a raspy, gritty lead.",
+          "why": "- UPPER DDS 2 WAVEFORM Sine\n- UPPER DDS 2 RANGE 4\n- UPPER VCF DDS 2 4 · 40 %: DDS 2 rattling the cutoff\n- UPPER DRIVE 1\n- Listen for: a raspy, gritty lead.",
           "set": {
             "up.dds2Wave": "sine",
             "up.dds2Range": "4",

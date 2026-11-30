@@ -603,7 +603,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'vco2.sync': 'VCO 2 restarts with VCO 1',
-          'mix.vco1': 'VCO 2 alone',
+          'mix.vco2': 'VCO 2 alone',
           'vco2.pitch': 'its pitch now sets the tone',
         },
         listen: 'a hard, nasal tone at VCO 1’s pitch.',
@@ -1603,7 +1603,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'vcf.resonance': 'dark and resonant',
-          'eg.int': 'a quick flick open',
+          'eg.decay': 'a quick flick open',
           'amp.release': 'short notes',
         },
         listen: 'a "pew" on every step.',

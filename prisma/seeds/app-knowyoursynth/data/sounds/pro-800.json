@@ -46,7 +46,7 @@
         {
           "title": "Make the envelope a falling sweep",
           "module": "env",
-          "why": "The filter envelope now drives the sweep, so its shape is the shape of the tear. The loudness is set to play plainly, and the filter is opened so the sweep comes through bright.\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 6 · 610 ms\n- Filter envelope sustain 1.5 · 15 %\n- Filter envelope release 4.5 · 130 ms\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 5 · 220 ms: the sweep starts at its peak the instant you play, then slides down over about half a second. Shorter decay gives a quick zap; longer, a slow vowel-like sweep.\n- Amplifier envelope sustain 10 · 100 %: ADSR (attack, decay, sustain, release). Full volume at once, held at full, with a short tail.\n- Amplifier envelope release 4.5 · 130 ms: held notes settle just above OSC B’s pitch, which keeps a little edge; the release is short.\n- CUTOFF 7.4 · 3.1 kHz\n- RESONANCE 1.5 · 15 %: the 24 dB low-pass filter stays open, so the synced harmonics are heard, with a slight lift at the cutoff.\n- Filter keyboard tracking 1/2\n- Listen for: the tear now lasts longer and ends almost at OSC B’s tone on long notes. Sweep filter DECAY while the riff plays.",
+          "why": "The filter envelope now drives the sweep, so its shape is the shape of the tear. The loudness is set to play plainly, and the filter is opened so the sweep comes through bright.\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 6 · 610 ms: the sweep starts at its peak the instant you play, then slides down over about half a second. Shorter decay gives a quick zap; longer, a slow vowel-like sweep.\n- Filter envelope sustain 1.5 · 15 %\n- Filter envelope release 4.5 · 130 ms: held notes settle just above OSC B’s pitch, which keeps a little edge; the release is short.\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 5 · 220 ms\n- Amplifier envelope sustain 10 · 100 %: ADSR (attack, decay, sustain, release). Full volume at once, held at full, with a short tail.\n- Amplifier envelope release 4.5 · 130 ms\n- CUTOFF 7.4 · 3.1 kHz\n- RESONANCE 1.5 · 15 %: the 24 dB low-pass filter stays open, so the synced harmonics are heard, with a slight lift at the cutoff.\n- Filter keyboard tracking 1/2\n- Listen for: the tear now lasts longer and ends almost at OSC B’s tone on long notes. Sweep filter DECAY while the riff plays.",
           "set": {
             "fenv.attack": 0,
             "fenv.decay": 6,
@@ -138,7 +138,7 @@
         {
           "title": "Swell in, fade out",
           "module": "amp",
-          "why": "Both envelopes are slowed right down. ADSR stands for attack, decay, sustain and release: how a sound starts, falls, holds and dies away. Here every chord rises out of nothing and hangs after you let go. Held chords stay a little open and close slowly after release.\n- Filter envelope attack 6.5 · 1.0 s: the filter opens slowly and eases back, so brightness swells in with the chord.\n- Filter envelope decay 7 · 1.7 s\n- Filter envelope sustain 6 · 60 %\n- Filter envelope release 7 · 1.7 s\n- Amplifier envelope attack 6 · 610 ms: the volume fades in over more than half a second, so there is no hard edge. Shorter for a firmer start.\n- Amplifier envelope decay 6 · 610 ms\n- Amplifier envelope sustain 9 · 90 %: a slight dip after the swell; held chords stay nearly full.\n- Amplifier envelope release 7 · 1.7 s: each chord hangs in the air after you let go.\n- Listen for: chords that swell in and overlap as you change between them.",
+          "why": "Both envelopes are slowed right down. ADSR stands for attack, decay, sustain and release: how a sound starts, falls, holds and dies away. Here every chord rises out of nothing and hangs after you let go.\n- Filter envelope attack 6.5 · 1.0 s\n- Filter envelope decay 7 · 1.7 s: the filter opens slowly and eases back, so brightness swells in with the chord.\n- Filter envelope sustain 6 · 60 %\n- Filter envelope release 7 · 1.7 s: held chords stay a little open and close slowly after release.\n- Amplifier envelope attack 6 · 610 ms: the volume fades in over more than half a second, so there is no hard edge. Shorter for a firmer start.\n- Amplifier envelope decay 6 · 610 ms\n- Amplifier envelope sustain 9 · 90 %: a slight dip after the swell; held chords stay nearly full.\n- Amplifier envelope release 7 · 1.7 s: each chord hangs in the air after you let go.\n- Listen for: chords that swell in and overlap as you change between them.",
           "set": {
             "fenv.attack": 6.5,
             "fenv.decay": 7,
@@ -306,7 +306,7 @@
         {
           "title": "Pluck each note",
           "module": "env",
-          "why": "Both envelopes are set for a tight pulse. The filter envelope flicks the filter open and shut on every note, which gives the pulse its tick.\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 4.5 · 130 ms\n- Filter envelope sustain 1 · 10 %\n- Filter envelope release 4 · 77 ms\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 5 · 220 ms: opens at once and closes within about a tenth of a second. Longer DECAY turns the tick into a “wow”.\n- Amplifier envelope sustain 8 · 80 %: in ADSR order (attack, decay, sustain, release). Instant start, a small drop, then a very short release.\n- Amplifier envelope release 3.5 · 46 ms: held notes go back to almost fully dark.\n- Listen for: play steady eighth notes and hear a clean tick at the front of each, with clear gaps in between. Sweep filter DECAY to hear the groove loosen.",
+          "why": "Both envelopes are set for a tight pulse. The filter envelope flicks the filter open and shut on every note, which gives the pulse its tick.\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 4.5 · 130 ms: opens at once and closes within about a tenth of a second. Longer DECAY turns the tick into a “wow”.\n- Filter envelope sustain 1 · 10 %\n- Filter envelope release 4 · 77 ms: held notes go back to almost fully dark.\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 5 · 220 ms\n- Amplifier envelope sustain 8 · 80 %\n- Amplifier envelope release 3.5 · 46 ms: in ADSR order (attack, decay, sustain, release). Instant start, a small drop, then a very short release.\n- Listen for: play steady eighth notes and hear a clean tick at the front of each, with clear gaps in between. Sweep filter DECAY to hear the groove loosen.",
           "set": {
             "fenv.attack": 0,
             "fenv.decay": 4.5,
@@ -391,7 +391,7 @@
         {
           "title": "Strike and ring",
           "module": "amp",
-          "why": "Both envelopes and the filter make it strike and ring like a bell: loud at once, then dying away even while you hold the key.\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 7 · 1.7 s\n- Amplifier envelope sustain 0 · 0 %\n- Amplifier envelope release 7 · 1.7 s\n- Filter envelope attack 0 · 1 ms: the filter envelope follows the same shape, so the tone darkens as it fades, like a real bell.\n- Filter envelope decay 6.5 · 1.0 s: an instant start, then, with SUSTAIN at 0, a fade to silence over nearly two seconds. Longer DECAY rings longer.\n- Filter envelope sustain 0 · 0 %\n- Filter envelope release 6.5 · 1.0 s: let go early and the note still rings out.\n- CUTOFF 5.5 · 808 Hz\n- Filter envelope amount +2: the strike opens the filter, then it closes back to this.\n- Filter keyboard tracking FULL: the cutoff follows the notes fully, so high notes stay as bright as low ones.\n- Listen for: a bright strike that mellows as it decays.",
+          "why": "Both envelopes and the filter make it strike and ring like a bell: loud at once, then dying away even while you hold the key.\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 7 · 1.7 s: an instant start, then, with SUSTAIN at 0, a fade to silence over nearly two seconds. Longer DECAY rings longer.\n- Amplifier envelope sustain 0 · 0 %\n- Amplifier envelope release 7 · 1.7 s: let go early and the note still rings out.\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 6.5 · 1.0 s\n- Filter envelope sustain 0 · 0 %\n- Filter envelope release 6.5 · 1.0 s: the filter envelope follows the same shape, so the tone darkens as it fades, like a real bell.\n- CUTOFF 5.5 · 808 Hz\n- Filter envelope amount +2: the strike opens the filter, then it closes back to this.\n- Filter keyboard tracking FULL: the cutoff follows the notes fully, so high notes stay as bright as low ones.\n- Listen for: a bright strike that mellows as it decays.",
           "set": {
             "aenv.attack": 0,
             "aenv.decay": 7,
@@ -452,7 +452,7 @@
         {
           "title": "Pulse waves on both oscillators",
           "module": "osc",
-          "why": "String-synth pads start from pulse waves. Two slightly detuned pulses give a thinner, more hollow body than sawtooths, which is closer to an ensemble of strings.\n- OSC A sawtooth off\n- OSC A pulse on\n- OSC B sawtooth off: each wave has its own switch, so the sawtooths must go off or they add to the pulses.\n- OSC B pulse on\n- OSC A level 3.5 · 35 %\n- OSC B level 3 · 30 %: both fairly low and clean, OSC B a touch quieter.\n- OSC B fine tune 0.8 · +16 cents: slightly sharp, so the two beat and the chord sounds wider.\n- OSC A pulse width 4 · 41 %: a little off square, slightly thinner. OSC B stays square at 5.\n- Listen for: a hollow, reedy chord with a slow swirl from the detune.",
+          "why": "String-synth pads start from pulse waves. Two slightly detuned pulses give a thinner, more hollow body than sawtooths, which is closer to an ensemble of strings.\n- OSC A sawtooth off\n- OSC A pulse on\n- OSC B sawtooth off\n- OSC B pulse on: each wave has its own switch, so the sawtooths must go off or they add to the pulses.\n- OSC A level 3.5 · 35 %\n- OSC B level 3 · 30 %: both fairly low and clean, OSC B a touch quieter.\n- OSC B fine tune 0.8 · +16 cents: slightly sharp, so the two beat and the chord sounds wider.\n- OSC A pulse width 4 · 41 %: a little off square, slightly thinner. OSC B stays square at 5.\n- Listen for: a hollow, reedy chord with a slow swirl from the detune.",
           "set": {
             "osc1.saw": false,
             "osc1.pulse": true,
@@ -817,7 +817,7 @@
         {
           "title": "A slow filter envelope",
           "module": "env",
-          "why": "Slow envelopes turn that dip into a long, reverse-sounding swell. The chord closes as the filter envelope rises, then opens again as it falls away after you let go.\n- Filter envelope attack 7 · 1.7 s\n- Filter envelope decay 7 · 1.7 s\n- Filter envelope sustain 8 · 80 %\n- Filter envelope release 7.2 · 2.1 s\n- Amplifier envelope attack 3 · 27 ms: how long the chord takes to close.\n- Amplifier envelope decay 6 · 610 ms: in ADSR order (attack, decay, sustain, release). A soft start, full while held, and a release as long as the filter’s, so you hear the reopening.\n- Amplifier envelope sustain 10 · 100 %: held chords stay mostly closed.\n- Amplifier envelope release 7.2 · 2.1 s: after you let go the envelope falls and the filter opens again.\n- Listen for: play a chord, hold it two seconds, let go. It goes bright, dark, then bright again as it fades, like a chord played backwards.",
+          "why": "Slow envelopes turn that dip into a long, reverse-sounding swell. The chord closes as the filter envelope rises, then opens again as it falls away after you let go.\n- Filter envelope attack 7 · 1.7 s: how long the chord takes to close.\n- Filter envelope decay 7 · 1.7 s\n- Filter envelope sustain 8 · 80 %: held chords stay mostly closed.\n- Filter envelope release 7.2 · 2.1 s: after you let go the envelope falls and the filter opens again.\n- Amplifier envelope attack 3 · 27 ms\n- Amplifier envelope decay 6 · 610 ms\n- Amplifier envelope sustain 10 · 100 %\n- Amplifier envelope release 7.2 · 2.1 s: in ADSR order (attack, decay, sustain, release). A soft start, full while held, and a release as long as the filter’s, so you hear the reopening.\n- Listen for: play a chord, hold it two seconds, let go. It goes bright, dark, then bright again as it fades, like a chord played backwards.",
           "set": {
             "fenv.attack": 7,
             "fenv.decay": 7,
@@ -1243,7 +1243,7 @@
         {
           "title": "A singing tone",
           "module": "filter",
-          "why": "The filter and a light vibrato make the lead sing, and the loudness is set plainly.\n- CUTOFF 5.8 · 1.0 kHz\n- RESONANCE 3 · 30 %: warm with a vocal edge.\n- Filter envelope amount +1.5: a small lift in brightness at the start of each note.\n- LFO to oscillator frequency on\n- LFO frequency 7.3 · 4.50 Hz: the LFO (low-frequency oscillator) moves both pitches at a vibrato speed.\n- LFO initial amount 1.8 · 18 %: the depth of the vibrato. The mod wheel adds more.\n- Amplifier envelope attack 1 · 2 ms\n- Amplifier envelope decay 5 · 220 ms\n- Amplifier envelope sustain 10 · 100 %\n- Amplifier envelope release 5 · 220 ms: in ADSR order (attack, decay, sustain, release). A clean start and a short tail.\n- Filter keyboard tracking 1/2\n- Listen for: a gentle waver on held notes, and glides that end in vibrato.",
+          "why": "The filter and a light vibrato make the lead sing, and the loudness is set plainly.\n- CUTOFF 5.8 · 1.0 kHz\n- RESONANCE 3 · 30 %: warm with a vocal edge.\n- Filter envelope amount +1.5: a small lift in brightness at the start of each note.\n- LFO to oscillator frequency on: the LFO (low-frequency oscillator) moves both pitches at a vibrato speed.\n- LFO frequency 7.3 · 4.50 Hz\n- LFO initial amount 1.8 · 18 %: the depth of the vibrato. The mod wheel adds more.\n- Amplifier envelope attack 1 · 2 ms\n- Amplifier envelope decay 5 · 220 ms\n- Amplifier envelope sustain 10 · 100 %\n- Amplifier envelope release 5 · 220 ms: in ADSR order (attack, decay, sustain, release). A clean start and a short tail.\n- Filter keyboard tracking 1/2\n- Listen for: a gentle waver on held notes, and glides that end in vibrato.",
           "set": {
             "vcf.cutoff": 5.8,
             "vcf.res": 3,
@@ -1882,7 +1882,7 @@
         {
           "title": "The glassy layer",
           "module": "mod",
-          "why": "Poly-Mod, the Prophet’s name for modulation inside each voice, adds a faint glassy layer. OSC B moves OSC A’s pitch at audio speed, heard as shine, not wobble.\n- Poly-Mod filter envelope amount 0\n- Poly-Mod OSC B amount 1.5 · 15 %: the glassy shine. Above 3 it becomes a clanging bell.\n- Poly-Mod to OSC A frequency on: sends OSC B to OSC A’s pitch.\n- Poly-Mod to the filter off: the filter envelope and the filter stay out of Poly-Mod.\n- Listen for: a slight ringing on top of the chords. Turn the OSC B amount to 0 and back to hear it.",
+          "why": "Poly-Mod, the Prophet’s name for modulation inside each voice, adds a faint glassy layer. OSC B moves OSC A’s pitch at audio speed, heard as shine, not wobble.\n- Poly-Mod filter envelope amount 0: the filter envelope and the filter stay out of Poly-Mod.\n- Poly-Mod OSC B amount 1.5 · 15 %: the glassy shine. Above 3 it becomes a clanging bell.\n- Poly-Mod to OSC A frequency on: sends OSC B to OSC A’s pitch.\n- Poly-Mod to the filter off\n- Listen for: a slight ringing on top of the chords. Turn the OSC B amount to 0 and back to hear it.",
           "set": {
             "pmod.env": 0,
             "pmod.oscb": 1.5,
@@ -1997,7 +1997,7 @@
         {
           "title": "Snap the filter open on every note",
           "module": "env",
-          "why": "The filter envelope snaps the filter open on every note, which is the squelch. The loudness is set to keep notes tight.\n- Filter envelope amount +3.6: how far each note snaps open.\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 4.8 · 180 ms\n- Filter envelope sustain 1.5 · 15 %\n- Filter envelope release 3.5 · 46 ms\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 5 · 220 ms: opens at once and closes quickly. Short for a click, longer for a “wow”.\n- Amplifier envelope sustain 8.5 · 85 %: in ADSR order (attack, decay, sustain, release). Instant start, held near full, and a very short release.\n- Amplifier envelope release 3.5 · 46 ms: held notes close back down.\n- Listen for: the “yow” at the front of every note. Sweep filter DECAY while playing the riff.",
+          "why": "The filter envelope snaps the filter open on every note, which is the squelch. The loudness is set to keep notes tight.\n- Filter envelope amount +3.6: how far each note snaps open.\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 4.8 · 180 ms: opens at once and closes quickly. Short for a click, longer for a “wow”.\n- Filter envelope sustain 1.5 · 15 %\n- Filter envelope release 3.5 · 46 ms: held notes close back down.\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 5 · 220 ms\n- Amplifier envelope sustain 8.5 · 85 %\n- Amplifier envelope release 3.5 · 46 ms: in ADSR order (attack, decay, sustain, release). Instant start, held near full, and a very short release.\n- Listen for: the “yow” at the front of every note. Sweep filter DECAY while playing the riff.",
           "set": {
             "vcf.env": 3.6,
             "fenv.attack": 0,
@@ -2387,7 +2387,7 @@
         {
           "title": "Narrow pulses",
           "module": "osc",
-          "why": "Both oscillators play a narrow pulse wave, thin and nasal.\n- OSC A sawtooth off: OSC A swaps its sawtooth for the pulse.\n- OSC A pulse on: well off square, so it is reedy rather than hollow.\n- OSC A pulse width 2 · 22 %\n- OSC B sawtooth off\n- OSC B pulse on\n- OSC B pulse width 2 · 22 %: the same on OSC B.\n- OSC B frequency 7.5 · +1 oct: an octave above OSC A.\n- OSC B level 3.5 · 35 %: a little quieter, adding brightness on top.\n- Listen for: a buzzy, nasal tone like a folk reed pipe.",
+          "why": "Both oscillators play a narrow pulse wave, thin and nasal.\n- OSC A sawtooth off\n- OSC A pulse on: OSC A swaps its sawtooth for the pulse.\n- OSC A pulse width 2 · 22 %: well off square, so it is reedy rather than hollow.\n- OSC B sawtooth off\n- OSC B pulse on\n- OSC B pulse width 2 · 22 %: the same on OSC B.\n- OSC B frequency 7.5 · +1 oct: an octave above OSC A.\n- OSC B level 3.5 · 35 %: a little quieter, adding brightness on top.\n- Listen for: a buzzy, nasal tone like a folk reed pipe.",
           "set": {
             "osc1.saw": false,
             "osc1.pulse": true,
@@ -3280,7 +3280,7 @@
         {
           "title": "A reedy colour",
           "module": "osc",
-          "why": "A pulse wave adds the reedy colour of a wind synth.\n- OSC A sawtooth off: OSC A plays a pulse.\n- OSC A pulse on\n- OSC A pulse width 3.5 · 36 %: slightly narrow.\n- OSC B level 3 · 30 %: OSC B’s sawtooth comes in for brightness.\n- OSC B frequency 7.5 · +1 oct: an octave up.\n- Listen for: a bright, reedy lead.",
+          "why": "A pulse wave adds the reedy colour of a wind synth.\n- OSC A sawtooth off\n- OSC A pulse on: OSC A plays a pulse.\n- OSC A pulse width 3.5 · 36 %: slightly narrow.\n- OSC B level 3 · 30 %: OSC B’s sawtooth comes in for brightness.\n- OSC B frequency 7.5 · +1 oct: an octave up.\n- Listen for: a bright, reedy lead.",
           "set": {
             "osc1.saw": false,
             "osc1.pulse": true,
@@ -3812,7 +3812,7 @@
         {
           "title": "Struck lightly",
           "module": "amp",
-          "why": "The filter and amplifier shape a light strike.\n- CUTOFF 5.5 · 808 Hz\n- Filter envelope amount +2: softened at rest, brighter at the strike.\n- Filter keyboard tracking FULL: high notes stay clear.\n- Filter envelope attack 0 · 1 ms: a quick lift that fades.\n- Filter envelope decay 5.8 · 500 ms\n- Filter envelope sustain 2 · 20 %\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 7 · 1.7 s\n- Amplifier envelope sustain 3 · 30 %\n- Amplifier envelope release 6 · 610 ms: instant, then a slow fade to a low hold.\n- Listen for: chords that sparkle at the start and fade softly.",
+          "why": "The filter and amplifier shape a light strike.\n- CUTOFF 5.5 · 808 Hz\n- Filter envelope amount +2: softened at rest, brighter at the strike.\n- Filter keyboard tracking FULL: high notes stay clear.\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 5.8 · 500 ms\n- Filter envelope sustain 2 · 20 %: a quick lift that fades.\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 7 · 1.7 s\n- Amplifier envelope sustain 3 · 30 %\n- Amplifier envelope release 6 · 610 ms: instant, then a slow fade to a low hold.\n- Listen for: chords that sparkle at the start and fade softly.",
           "set": {
             "vcf.cutoff": 5.5,
             "vcf.env": 2,
@@ -4024,7 +4024,7 @@
         {
           "title": "A driven pulse",
           "module": "osc",
-          "why": "A narrow pulse, driven a little, gives the nasal grit.\n- OSC A sawtooth off: OSC A plays a pulse.\n- OSC A pulse on\n- OSC A pulse width 2.5 · 27 %: narrow and nasal.\n- OSC A level 7 · 70 %: above 5 it drives the filter for grit.\n- Listen for: a buzzy, hollow, gritty note.",
+          "why": "A narrow pulse, driven a little, gives the nasal grit.\n- OSC A sawtooth off\n- OSC A pulse on: OSC A plays a pulse.\n- OSC A pulse width 2.5 · 27 %: narrow and nasal.\n- OSC A level 7 · 70 %: above 5 it drives the filter for grit.\n- Listen for: a buzzy, hollow, gritty note.",
           "set": {
             "osc1.saw": false,
             "osc1.pulse": true,
@@ -4121,7 +4121,7 @@
         {
           "title": "Sing",
           "module": "glide",
-          "why": "A light glide and vibrato let the melody sing.\n- Glide 1.8 · 130 ms: each note slides briefly into the next.\n- LFO to oscillator frequency on\n- LFO initial amount 0.5 · 5 %\n- LFO frequency 7 · 3.82 Hz: a light, steady vibrato.\n- Amplifier envelope attack 2.5 · 16 ms\n- Amplifier envelope release 4.5 · 130 ms: a soft start and end.\n- Listen for: a smooth, singing line.",
+          "why": "A light glide and vibrato let the melody sing.\n- Glide 1.8 · 130 ms: each note slides briefly into the next.\n- LFO to oscillator frequency on\n- LFO initial amount 0.5 · 5 %: a light, steady vibrato.\n- LFO frequency 7 · 3.82 Hz\n- Amplifier envelope attack 2.5 · 16 ms\n- Amplifier envelope release 4.5 · 130 ms: a soft start and end.\n- Listen for: a smooth, singing line.",
           "set": {
             "glide.time": 1.8,
             "lfo.freq": true,
@@ -4193,7 +4193,7 @@
         {
           "title": "The bark",
           "module": "filter",
-          "why": "A fast filter envelope gives the brass bark.\n- CUTOFF 4.2 · 320 Hz: dark at rest.\n- Filter envelope amount +3: a strong opening.\n- Filter keyboard tracking 1/2: higher notes brighter.\n- Filter envelope attack 1 · 2 ms\n- Filter envelope decay 5 · 220 ms: snaps open and falls back.\n- Filter envelope sustain 4 · 40 %\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope sustain 10 · 100 %\n- Amplifier envelope release 3.5 · 46 ms: instant, full, short.\n- Listen for: a punchy, barking riff.",
+          "why": "A fast filter envelope gives the brass bark.\n- CUTOFF 4.2 · 320 Hz: dark at rest.\n- Filter envelope amount +3: a strong opening.\n- Filter keyboard tracking 1/2: higher notes brighter.\n- Filter envelope attack 1 · 2 ms\n- Filter envelope decay 5 · 220 ms\n- Filter envelope sustain 4 · 40 %: snaps open and falls back.\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope sustain 10 · 100 %\n- Amplifier envelope release 3.5 · 46 ms: instant, full, short.\n- Listen for: a punchy, barking riff.",
           "set": {
             "vcf.cutoff": 4.2,
             "vcf.env": 3,
@@ -4440,7 +4440,7 @@
         {
           "title": "A long ring",
           "module": "amp",
-          "why": "Long envelopes let every note ring under the next.\n- CUTOFF 5 · 566 Hz\n- Filter envelope amount +1.5: soft, with a gentle lift on each note.\n- Filter keyboard tracking FULL: high notes keep their ring.\n- Filter envelope attack 0 · 1 ms: the lift fades over a second.\n- Filter envelope decay 6.5 · 1.0 s\n- Filter envelope sustain 2 · 20 %\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 7.8 · 3.8 s\n- Amplifier envelope sustain 0 · 0 %\n- Amplifier envelope release 7.5 · 2.8 s: instant, then a long, slow fade.\n- Listen for: notes that ring and overlap, like a piano with the pedal down.",
+          "why": "Long envelopes let every note ring under the next.\n- CUTOFF 5 · 566 Hz\n- Filter envelope amount +1.5: soft, with a gentle lift on each note.\n- Filter keyboard tracking FULL: high notes keep their ring.\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 6.5 · 1.0 s\n- Filter envelope sustain 2 · 20 %: the lift fades over a second.\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 7.8 · 3.8 s\n- Amplifier envelope sustain 0 · 0 %\n- Amplifier envelope release 7.5 · 2.8 s: instant, then a long, slow fade.\n- Listen for: notes that ring and overlap, like a piano with the pedal down.",
           "set": {
             "vcf.cutoff": 5,
             "vcf.env": 1.5,
@@ -4684,7 +4684,7 @@
         {
           "title": "A bright string",
           "module": "osc",
-          "why": "A pulse two octaves up adds a metallic shine.\n- OSC B sawtooth off: OSC B plays a pulse.\n- OSC B pulse on\n- OSC B frequency 10 · +2 oct: two octaves up.\n- OSC B pulse width 2 · 22 %: narrow, for a thin shine.\n- OSC B level 2.5 · 25 %: quiet.\n- Listen for: a bright, wiry tone.",
+          "why": "A pulse two octaves up adds a metallic shine.\n- OSC B sawtooth off\n- OSC B pulse on: OSC B plays a pulse.\n- OSC B frequency 10 · +2 oct: two octaves up.\n- OSC B pulse width 2 · 22 %: narrow, for a thin shine.\n- OSC B level 2.5 · 25 %: quiet.\n- Listen for: a bright, wiry tone.",
           "set": {
             "osc2.saw": false,
             "osc2.pulse": true,
@@ -4878,7 +4878,7 @@
         {
           "title": "Drift",
           "module": "amp",
-          "why": "The filter and amplifier let the chords drift.\n- CUTOFF 4.8 · 490 Hz\n- Filter envelope amount +1: soft, with a little lift.\n- Filter keyboard tracking 1/2: higher notes a little brighter.\n- Filter envelope decay 6.5 · 1.0 s: the lift fades slowly.\n- Filter envelope sustain 4 · 40 %\n- Amplifier envelope attack 2.5 · 16 ms\n- Amplifier envelope decay 7.5 · 2.8 s\n- Amplifier envelope sustain 4 · 40 %\n- Amplifier envelope release 7 · 1.7 s: a soft start and a long, slow fade.\n- Listen for: chords that bloom and drift away.",
+          "why": "The filter and amplifier let the chords drift.\n- CUTOFF 4.8 · 490 Hz\n- Filter envelope amount +1: soft, with a little lift.\n- Filter keyboard tracking 1/2: higher notes a little brighter.\n- Filter envelope decay 6.5 · 1.0 s\n- Filter envelope sustain 4 · 40 %: the lift fades slowly.\n- Amplifier envelope attack 2.5 · 16 ms\n- Amplifier envelope decay 7.5 · 2.8 s\n- Amplifier envelope sustain 4 · 40 %\n- Amplifier envelope release 7 · 1.7 s: a soft start and a long, slow fade.\n- Listen for: chords that bloom and drift away.",
           "set": {
             "vcf.cutoff": 4.8,
             "vcf.env": 1,
@@ -5013,7 +5013,7 @@
         {
           "title": "A buzzing pulse",
           "module": "osc",
-          "why": "A narrow pulse gives the bright buzz of the tanpura’s bridge.\n- OSC A sawtooth off: OSC A plays a pulse.\n- OSC A pulse on\n- OSC A pulse width 1.5 · 17 %: narrow and buzzy.\n- OSC A level 4 · 40 %: a little lower, as the strings overlap.\n- Listen for: a thin, buzzing tone.",
+          "why": "A narrow pulse gives the bright buzz of the tanpura’s bridge.\n- OSC A sawtooth off\n- OSC A pulse on: OSC A plays a pulse.\n- OSC A pulse width 1.5 · 17 %: narrow and buzzy.\n- OSC A level 4 · 40 %: a little lower, as the strings overlap.\n- Listen for: a thin, buzzing tone.",
           "set": {
             "osc1.saw": false,
             "osc1.pulse": true,
@@ -5034,7 +5034,7 @@
         {
           "title": "Pluck and swell",
           "module": "amp",
-          "why": "Each string is plucked softly and rings long.\n- CUTOFF 5.8 · 1.0 kHz\n- RESONANCE 2 · 20 %: bright, with a little peak.\n- Filter envelope amount +1.5: a gentle lift on each pluck.\n- Filter keyboard tracking FULL: the filter follows the strings.\n- Filter envelope attack 3.5 · 46 ms: a soft rise and slow settle.\n- Filter envelope decay 7 · 1.7 s\n- Filter envelope sustain 3 · 30 %\n- Amplifier envelope attack 2.5 · 16 ms\n- Amplifier envelope decay 7.5 · 2.8 s\n- Amplifier envelope sustain 3 · 30 %\n- Amplifier envelope release 7.5 · 2.8 s: a soft start, a long ring, a long tail.\n- Listen for: four strings ringing into each other, over and over.",
+          "why": "Each string is plucked softly and rings long.\n- CUTOFF 5.8 · 1.0 kHz\n- RESONANCE 2 · 20 %: bright, with a little peak.\n- Filter envelope amount +1.5: a gentle lift on each pluck.\n- Filter keyboard tracking FULL: the filter follows the strings.\n- Filter envelope attack 3.5 · 46 ms\n- Filter envelope decay 7 · 1.7 s\n- Filter envelope sustain 3 · 30 %: a soft rise and slow settle.\n- Amplifier envelope attack 2.5 · 16 ms\n- Amplifier envelope decay 7.5 · 2.8 s\n- Amplifier envelope sustain 3 · 30 %\n- Amplifier envelope release 7.5 · 2.8 s: a soft start, a long ring, a long tail.\n- Listen for: four strings ringing into each other, over and over.",
           "set": {
             "vcf.cutoff": 5.8,
             "vcf.res": 2,
@@ -5121,7 +5121,7 @@
         {
           "title": "Hang in silence",
           "module": "amp",
-          "why": "A long decay lets each chime hang.\n- CUTOFF 5.5 · 808 Hz\n- Filter envelope amount +1.5: soft, brighter on the strike.\n- Filter keyboard tracking FULL: high chimes keep their ring.\n- Filter envelope attack 0 · 1 ms: the brightness fades slowly.\n- Filter envelope decay 7 · 1.7 s\n- Filter envelope sustain 0 · 0 %\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 8 · 4.7 s\n- Amplifier envelope sustain 0 · 0 %\n- Amplifier envelope release 7.8 · 3.8 s: instant, then a long fade.\n- Listen for: sparse notes ringing out into silence.",
+          "why": "A long decay lets each chime hang.\n- CUTOFF 5.5 · 808 Hz\n- Filter envelope amount +1.5: soft, brighter on the strike.\n- Filter keyboard tracking FULL: high chimes keep their ring.\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 7 · 1.7 s\n- Filter envelope sustain 0 · 0 %: the brightness fades slowly.\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 8 · 4.7 s\n- Amplifier envelope sustain 0 · 0 %\n- Amplifier envelope release 7.8 · 3.8 s: instant, then a long fade.\n- Listen for: sparse notes ringing out into silence.",
           "set": {
             "vcf.cutoff": 5.5,
             "vcf.env": 1.5,
@@ -5216,7 +5216,7 @@
         {
           "title": "Muffled and lazy",
           "module": "filter",
-          "why": "A dark filter muffles everything, as an old sample would.\n- CUTOFF 4.5 · 396 Hz: dark.\n- Filter envelope amount +1: a small lift on each chord.\n- Filter keyboard tracking OFF: the filter does not follow the keys.\n- Filter envelope decay 6 · 610 ms: the lift fades.\n- Filter envelope sustain 3 · 30 %\n- Amplifier envelope attack 0.5 · 1 ms\n- Amplifier envelope decay 6.5 · 1.0 s\n- Amplifier envelope sustain 5 · 50 %\n- Amplifier envelope release 5.5 · 370 ms: a quick start and a gentle fade.\n- Listen for: warm, dusty chords on a lazy beat.",
+          "why": "A dark filter muffles everything, as an old sample would.\n- CUTOFF 4.5 · 396 Hz: dark.\n- Filter envelope amount +1: a small lift on each chord.\n- Filter keyboard tracking OFF: the filter does not follow the keys.\n- Filter envelope decay 6 · 610 ms\n- Filter envelope sustain 3 · 30 %: the lift fades.\n- Amplifier envelope attack 0.5 · 1 ms\n- Amplifier envelope decay 6.5 · 1.0 s\n- Amplifier envelope sustain 5 · 50 %\n- Amplifier envelope release 5.5 · 370 ms: a quick start and a gentle fade.\n- Listen for: warm, dusty chords on a lazy beat.",
           "set": {
             "vcf.cutoff": 4.5,
             "vcf.env": 1,
@@ -5543,7 +5543,7 @@
         {
           "title": "Sway",
           "module": "glide",
-          "why": "A small glide and vibrato give the melody sway.\n- Glide 1.2 · 58 ms: a quick slide.\n- LFO to oscillator frequency on\n- LFO initial amount 0.5 · 5 %\n- LFO frequency 7.5 · 5.03 Hz: a light vibrato.\n- Amplifier envelope release 4.2 · 95 ms: a short tail.\n- Listen for: a sweet, swaying line.",
+          "why": "A small glide and vibrato give the melody sway.\n- Glide 1.2 · 58 ms: a quick slide.\n- LFO to oscillator frequency on\n- LFO initial amount 0.5 · 5 %: a light vibrato.\n- LFO frequency 7.5 · 5.03 Hz\n- Amplifier envelope release 4.2 · 95 ms: a short tail.\n- Listen for: a sweet, swaying line.",
           "set": {
             "glide.time": 1.2,
             "lfo.freq": true,
@@ -5706,7 +5706,7 @@
         {
           "title": "A stamp",
           "module": "amp",
-          "why": "Short envelopes turn the drone into a stamp.\n- OSC A level 8 · 80 %: past 5, so it drives the filter harder for weight and grit.\n- CUTOFF 5.8 · 1.0 kHz\n- RESONANCE 2.5 · 25 %: bright with an edge.\n- Filter envelope amount +2.5: a strike on each hit.\n- Filter keyboard tracking 1/2: the filter follows the keys.\n- Filter envelope attack 0 · 1 ms: a quick strike.\n- Filter envelope decay 4.6 · 140 ms\n- Filter envelope sustain 0 · 0 %\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 5 · 220 ms\n- Amplifier envelope sustain 0 · 0 %\n- Amplifier envelope release 4.4 · 120 ms: instant and short.\n- Listen for: hard, clanking stamps in a limping pattern.",
+          "why": "Short envelopes turn the drone into a stamp.\n- OSC A level 8 · 80 %: past 5, so it drives the filter harder for weight and grit.\n- CUTOFF 5.8 · 1.0 kHz\n- RESONANCE 2.5 · 25 %: bright with an edge.\n- Filter envelope amount +2.5: a strike on each hit.\n- Filter keyboard tracking 1/2: the filter follows the keys.\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 4.6 · 140 ms\n- Filter envelope sustain 0 · 0 %: a quick strike.\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 5 · 220 ms\n- Amplifier envelope sustain 0 · 0 %\n- Amplifier envelope release 4.4 · 120 ms: instant and short.\n- Listen for: hard, clanking stamps in a limping pattern.",
           "set": {
             "osc1.level": 8,
             "vcf.cutoff": 5.8,
@@ -5775,7 +5775,7 @@
         {
           "title": "A thin pulse",
           "module": "osc",
-          "why": "A thin pulse is cold and glassy.\n- OSC A sawtooth off: OSC A plays a pulse.\n- OSC A pulse on\n- OSC A pulse width 2 · 22 %: thin.\n- Listen for: a thin, reedy tone.",
+          "why": "A thin pulse is cold and glassy.\n- OSC A sawtooth off\n- OSC A pulse on: OSC A plays a pulse.\n- OSC A pulse width 2 · 22 %: thin.\n- Listen for: a thin, reedy tone.",
           "set": {
             "osc1.saw": false,
             "osc1.pulse": true,
@@ -5785,7 +5785,7 @@
         {
           "title": "A glassy tick",
           "module": "filter",
-          "why": "A short, resonant envelope ticks each note.\n- CUTOFF 3.6 · 208 Hz: low.\n- RESONANCE 4.5 · 45 %: a glassy ring.\n- Filter envelope amount +2.8: a strong tick.\n- Filter keyboard tracking FULL: high notes tick brighter.\n- Filter envelope attack 0 · 1 ms: very short.\n- Filter envelope decay 4.5 · 130 ms\n- Filter envelope sustain 0.5 · 5 %\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 5 · 220 ms\n- Amplifier envelope sustain 3 · 30 %\n- Amplifier envelope release 4 · 77 ms: short notes.\n- Listen for: cold, precise ticks.",
+          "why": "A short, resonant envelope ticks each note.\n- CUTOFF 3.6 · 208 Hz: low.\n- RESONANCE 4.5 · 45 %: a glassy ring.\n- Filter envelope amount +2.8: a strong tick.\n- Filter keyboard tracking FULL: high notes tick brighter.\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 4.5 · 130 ms\n- Filter envelope sustain 0.5 · 5 %: very short.\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 5 · 220 ms\n- Amplifier envelope sustain 3 · 30 %\n- Amplifier envelope release 4 · 77 ms: short notes.\n- Listen for: cold, precise ticks.",
           "set": {
             "vcf.cutoff": 3.6,
             "vcf.res": 4.5,
@@ -6117,7 +6117,7 @@
         {
           "title": "Hit hard",
           "module": "filter",
-          "why": "A punchy filter envelope makes every note hit.\n- CUTOFF 3.3 · 168 Hz\n- RESONANCE 3 · 30 %: dark, with a ring.\n- Filter envelope amount +3: a big opening.\n- Filter keyboard tracking 1/2: the filter follows the line a little.\n- Filter envelope attack 0 · 1 ms: a fast snap.\n- Filter envelope decay 4.6 · 140 ms\n- Filter envelope sustain 2 · 20 %\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 5 · 220 ms\n- Amplifier envelope sustain 8 · 80 %\n- Amplifier envelope release 3.2 · 33 ms: tight notes.\n- Listen for: hard, grinding sixteenth notes.",
+          "why": "A punchy filter envelope makes every note hit.\n- CUTOFF 3.3 · 168 Hz\n- RESONANCE 3 · 30 %: dark, with a ring.\n- Filter envelope amount +3: a big opening.\n- Filter keyboard tracking 1/2: the filter follows the line a little.\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 4.6 · 140 ms\n- Filter envelope sustain 2 · 20 %: a fast snap.\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 5 · 220 ms\n- Amplifier envelope sustain 8 · 80 %\n- Amplifier envelope release 3.2 · 33 ms: tight notes.\n- Listen for: hard, grinding sixteenth notes.",
           "set": {
             "vcf.cutoff": 3.3,
             "vcf.res": 3,
@@ -6281,7 +6281,7 @@
         {
           "title": "The bark",
           "module": "filter",
-          "why": "A fast brass bark from the filter.\n- CUTOFF 4.2 · 320 Hz: dark at rest.\n- Filter envelope amount +3.2: a big opening.\n- Filter keyboard tracking 1/2: higher stabs brighter.\n- Filter envelope attack 0.5 · 1 ms\n- Filter envelope decay 4.8 · 180 ms: quick.\n- Filter envelope sustain 3 · 30 %\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope sustain 10 · 100 %\n- Amplifier envelope release 3.2 · 33 ms: instant, full, short.\n- Listen for: tight, barking stabs.",
+          "why": "A fast brass bark from the filter.\n- CUTOFF 4.2 · 320 Hz: dark at rest.\n- Filter envelope amount +3.2: a big opening.\n- Filter keyboard tracking 1/2: higher stabs brighter.\n- Filter envelope attack 0.5 · 1 ms\n- Filter envelope decay 4.8 · 180 ms\n- Filter envelope sustain 3 · 30 %: quick.\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope sustain 10 · 100 %\n- Amplifier envelope release 3.2 · 33 ms: instant, full, short.\n- Listen for: tight, barking stabs.",
           "set": {
             "vcf.cutoff": 4.2,
             "vcf.env": 3.2,
@@ -6364,7 +6364,7 @@
         {
           "title": "The chop",
           "module": "filter",
-          "why": "A quick filter envelope and a short amplifier chop each chord.\n- CUTOFF 4.5 · 396 Hz: fairly low.\n- RESONANCE 2 · 20 %: a little ring.\n- Filter envelope amount +2.5: a bright lift.\n- Filter keyboard tracking 1/2: the filter follows the keys a little.\n- Filter envelope attack 0 · 1 ms: snaps open and shut.\n- Filter envelope decay 4.6 · 140 ms\n- Filter envelope sustain 1 · 10 %\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 4.8 · 180 ms\n- Amplifier envelope sustain 3 · 30 %\n- Amplifier envelope release 3 · 27 ms: very short.\n- Listen for: clipped “chk” chords on the off-beat.",
+          "why": "A quick filter envelope and a short amplifier chop each chord.\n- CUTOFF 4.5 · 396 Hz: fairly low.\n- RESONANCE 2 · 20 %: a little ring.\n- Filter envelope amount +2.5: a bright lift.\n- Filter keyboard tracking 1/2: the filter follows the keys a little.\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 4.6 · 140 ms\n- Filter envelope sustain 1 · 10 %: snaps open and shut.\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 4.8 · 180 ms\n- Amplifier envelope sustain 3 · 30 %\n- Amplifier envelope release 3 · 27 ms: very short.\n- Listen for: clipped “chk” chords on the off-beat.",
           "set": {
             "vcf.cutoff": 4.5,
             "vcf.res": 2,
@@ -6502,7 +6502,7 @@
         {
           "title": "Narrow and sour",
           "module": "osc",
-          "why": "Two narrow pulses, slightly apart, make a nasal, sour tone.\n- OSC A sawtooth off: OSC A plays a pulse.\n- OSC A pulse on: narrow.\n- OSC A pulse width 2.5 · 27 %\n- OSC B sawtooth off\n- OSC B pulse on: OSC B plays a pulse.\n- OSC B pulse width 2.5 · 27 %: narrow.\n- OSC B level 4 · 40 %: a little under OSC A.\n- OSC B fine tune −0.4 · −8 cents: a few cents flat.\n- Listen for: a reedy, slightly sour tone.",
+          "why": "Two narrow pulses, slightly apart, make a nasal, sour tone.\n- OSC A sawtooth off\n- OSC A pulse on: OSC A plays a pulse.\n- OSC A pulse width 2.5 · 27 %: narrow.\n- OSC B sawtooth off\n- OSC B pulse on: OSC B plays a pulse.\n- OSC B pulse width 2.5 · 27 %: narrow.\n- OSC B level 4 · 40 %: a little under OSC A.\n- OSC B fine tune −0.4 · −8 cents: a few cents flat.\n- Listen for: a reedy, slightly sour tone.",
           "set": {
             "osc1.saw": false,
             "osc1.pulse": true,
@@ -6517,7 +6517,7 @@
         {
           "title": "A honk",
           "module": "filter",
-          "why": "Resonance and a quick bark give the horn its honk.\n- CUTOFF 4.8 · 490 Hz: middling.\n- RESONANCE 3.5 · 35 %: a clear honk.\n- Filter envelope amount +2: a lift on each note.\n- Filter keyboard tracking 1/2: higher notes brighter.\n- Filter envelope attack 1 · 2 ms\n- Filter envelope decay 5 · 220 ms: a quick bark.\n- Filter envelope sustain 4 · 40 %\n- Amplifier envelope attack 0.5 · 1 ms\n- Amplifier envelope sustain 10 · 100 %\n- Amplifier envelope release 3.8 · 63 ms: quick, full, short.\n- Listen for: an insistent, honking line.",
+          "why": "Resonance and a quick bark give the horn its honk.\n- CUTOFF 4.8 · 490 Hz: middling.\n- RESONANCE 3.5 · 35 %: a clear honk.\n- Filter envelope amount +2: a lift on each note.\n- Filter keyboard tracking 1/2: higher notes brighter.\n- Filter envelope attack 1 · 2 ms\n- Filter envelope decay 5 · 220 ms\n- Filter envelope sustain 4 · 40 %: a quick bark.\n- Amplifier envelope attack 0.5 · 1 ms\n- Amplifier envelope sustain 10 · 100 %\n- Amplifier envelope release 3.8 · 63 ms: quick, full, short.\n- Listen for: an insistent, honking line.",
           "set": {
             "vcf.cutoff": 4.8,
             "vcf.res": 3.5,
@@ -6603,7 +6603,7 @@
         {
           "title": "Land and hang",
           "module": "filter",
-          "why": "A bright start and a long tail.\n- CUTOFF 4.8 · 490 Hz: middling.\n- Filter envelope amount +2.2: a lift at the start.\n- Filter keyboard tracking 1/2: higher chords brighter.\n- Filter envelope attack 2 · 8 ms\n- Filter envelope decay 6 · 610 ms: a quick lift that settles.\n- Filter envelope sustain 4 · 40 %\n- Amplifier envelope attack 2 · 8 ms\n- Amplifier envelope sustain 10 · 100 %\n- Amplifier envelope release 7.2 · 2.1 s: a quick bow and a long tail.\n- Listen for: chords that hit and hang.",
+          "why": "A bright start and a long tail.\n- CUTOFF 4.8 · 490 Hz: middling.\n- Filter envelope amount +2.2: a lift at the start.\n- Filter keyboard tracking 1/2: higher chords brighter.\n- Filter envelope attack 2 · 8 ms\n- Filter envelope decay 6 · 610 ms\n- Filter envelope sustain 4 · 40 %: a quick lift that settles.\n- Amplifier envelope attack 2 · 8 ms\n- Amplifier envelope sustain 10 · 100 %\n- Amplifier envelope release 7.2 · 2.1 s: a quick bow and a long tail.\n- Listen for: chords that hit and hang.",
           "set": {
             "vcf.cutoff": 4.8,
             "vcf.env": 2.2,
@@ -6662,7 +6662,7 @@
         {
           "title": "Pulse and an octave",
           "module": "osc",
-          "why": "A narrow pulse with a sawtooth an octave up cuts through.\n- OSC A sawtooth off: OSC A plays a pulse.\n- OSC A pulse on\n- OSC A pulse width 3 · 31 %: narrow.\n- OSC B frequency 7.5 · +1 oct: an octave up.\n- OSC B level 3.5 · 35 %: a little under OSC A.\n- Listen for: a bright, cutting tone.",
+          "why": "A narrow pulse with a sawtooth an octave up cuts through.\n- OSC A sawtooth off\n- OSC A pulse on: OSC A plays a pulse.\n- OSC A pulse width 3 · 31 %: narrow.\n- OSC B frequency 7.5 · +1 oct: an octave up.\n- OSC B level 3.5 · 35 %: a little under OSC A.\n- Listen for: a bright, cutting tone.",
           "set": {
             "osc1.saw": false,
             "osc1.pulse": true,
@@ -6751,7 +6751,7 @@
         {
           "title": "Punchy",
           "module": "filter",
-          "why": "A small lift and short notes keep it punchy.\n- CUTOFF 6.2 · 1.3 kHz: fairly open.\n- Filter envelope amount +1.5: a small lift.\n- Filter keyboard tracking 1/2: the filter follows the keys a little.\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 4.8 · 180 ms: quick.\n- Filter envelope sustain 5 · 50 %\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope sustain 10 · 100 %\n- Amplifier envelope release 3.5 · 46 ms: instant, full, short.\n- Listen for: a driving, buzzing riff.",
+          "why": "A small lift and short notes keep it punchy.\n- CUTOFF 6.2 · 1.3 kHz: fairly open.\n- Filter envelope amount +1.5: a small lift.\n- Filter keyboard tracking 1/2: the filter follows the keys a little.\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 4.8 · 180 ms\n- Filter envelope sustain 5 · 50 %: quick.\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope sustain 10 · 100 %\n- Amplifier envelope release 3.5 · 46 ms: instant, full, short.\n- Listen for: a driving, buzzing riff.",
           "set": {
             "vcf.cutoff": 6.2,
             "vcf.env": 1.5,
@@ -6824,7 +6824,7 @@
         {
           "title": "A bright pluck",
           "module": "filter",
-          "why": "A resonant pluck on each note.\n- CUTOFF 3.8 · 240 Hz: low at rest.\n- RESONANCE 4 · 40 %: a ring.\n- Filter envelope amount +2.8: a strong opening.\n- Filter keyboard tracking FULL: higher notes brighter.\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 4.8 · 180 ms: quick.\n- Filter envelope sustain 2 · 20 %\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope sustain 10 · 100 %\n- Amplifier envelope release 3.8 · 63 ms: instant, full, short.\n- Listen for: bright, ringing notes.",
+          "why": "A resonant pluck on each note.\n- CUTOFF 3.8 · 240 Hz: low at rest.\n- RESONANCE 4 · 40 %: a ring.\n- Filter envelope amount +2.8: a strong opening.\n- Filter keyboard tracking FULL: higher notes brighter.\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 4.8 · 180 ms\n- Filter envelope sustain 2 · 20 %: quick.\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope sustain 10 · 100 %\n- Amplifier envelope release 3.8 · 63 ms: instant, full, short.\n- Listen for: bright, ringing notes.",
           "set": {
             "vcf.cutoff": 3.8,
             "vcf.res": 4,
@@ -6904,7 +6904,7 @@
         {
           "title": "Bounce",
           "module": "filter",
-          "why": "A bright pluck on each note.\n- CUTOFF 3.8 · 240 Hz: lowish.\n- RESONANCE 2 · 20 %: a little ring.\n- Filter envelope amount +2.5: a clear lift.\n- Filter keyboard tracking 1/2: the octave a little brighter.\n- Filter envelope attack 0 · 1 ms: quick.\n- Filter envelope decay 4.8 · 180 ms\n- Filter envelope sustain 2.5 · 25 %\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 5 · 220 ms\n- Amplifier envelope sustain 8 · 80 %\n- Amplifier envelope release 3.4 · 41 ms: a hit that settles, and a short tail.\n- Listen for: a bright, bouncy line.",
+          "why": "A bright pluck on each note.\n- CUTOFF 3.8 · 240 Hz: lowish.\n- RESONANCE 2 · 20 %: a little ring.\n- Filter envelope amount +2.5: a clear lift.\n- Filter keyboard tracking 1/2: the octave a little brighter.\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 4.8 · 180 ms\n- Filter envelope sustain 2.5 · 25 %: quick.\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 5 · 220 ms\n- Amplifier envelope sustain 8 · 80 %\n- Amplifier envelope release 3.4 · 41 ms: a hit that settles, and a short tail.\n- Listen for: a bright, bouncy line.",
           "set": {
             "vcf.cutoff": 3.8,
             "vcf.res": 2,
@@ -6988,7 +6988,7 @@
         {
           "title": "A wide bark",
           "module": "filter",
-          "why": "A fast, wide bark and a grand tail.\n- CUTOFF 4.2 · 320 Hz: dark at rest.\n- Filter envelope amount +3.2: a big opening.\n- Filter keyboard tracking 1/2: higher chords brighter.\n- Filter envelope attack 1 · 2 ms\n- Filter envelope decay 5.5 · 370 ms: snaps open and settles fairly high.\n- Filter envelope sustain 5 · 50 %\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope sustain 10 · 100 %\n- Amplifier envelope release 5.5 · 370 ms: instant, full, a longer tail.\n- Listen for: a pompous, brassy fanfare.",
+          "why": "A fast, wide bark and a grand tail.\n- CUTOFF 4.2 · 320 Hz: dark at rest.\n- Filter envelope amount +3.2: a big opening.\n- Filter keyboard tracking 1/2: higher chords brighter.\n- Filter envelope attack 1 · 2 ms\n- Filter envelope decay 5.5 · 370 ms\n- Filter envelope sustain 5 · 50 %: snaps open and settles fairly high.\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope sustain 10 · 100 %\n- Amplifier envelope release 5.5 · 370 ms: instant, full, a longer tail.\n- Listen for: a pompous, brassy fanfare.",
           "set": {
             "vcf.cutoff": 4.2,
             "vcf.env": 3.2,
@@ -7109,7 +7109,7 @@
         {
           "title": "Thin and plain",
           "module": "osc",
-          "why": "A narrow pulse is thin and plain.\n- OSC A sawtooth off: OSC A plays a pulse.\n- OSC A pulse on\n- OSC A pulse width 2 · 22 %: narrow.\n- OSC A level 4 · 40 %: a little lower, small.\n- Listen for: a thin, buzzy toy tone.",
+          "why": "A narrow pulse is thin and plain.\n- OSC A sawtooth off\n- OSC A pulse on: OSC A plays a pulse.\n- OSC A pulse width 2 · 22 %: narrow.\n- OSC A level 4 · 40 %: a little lower, small.\n- Listen for: a thin, buzzy toy tone.",
           "set": {
             "osc1.saw": false,
             "osc1.pulse": true,
@@ -7189,7 +7189,7 @@
         {
           "title": "A soft strike",
           "module": "amp",
-          "why": "Short decays make each note a strike.\n- CUTOFF 5.5 · 808 Hz\n- Filter envelope amount +2: soft, brighter on the strike.\n- Filter keyboard tracking FULL: high notes stay clear.\n- Filter envelope attack 0 · 1 ms: a quick strike.\n- Filter envelope decay 5 · 220 ms\n- Filter envelope sustain 0 · 0 %\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 5.8 · 500 ms\n- Amplifier envelope sustain 0 · 0 %\n- Amplifier envelope release 5 · 220 ms: instant, then a quick fade.\n- Listen for: a bouncing marimba-like hook.",
+          "why": "Short decays make each note a strike.\n- CUTOFF 5.5 · 808 Hz\n- Filter envelope amount +2: soft, brighter on the strike.\n- Filter keyboard tracking FULL: high notes stay clear.\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 5 · 220 ms\n- Filter envelope sustain 0 · 0 %: a quick strike.\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 5.8 · 500 ms\n- Amplifier envelope sustain 0 · 0 %\n- Amplifier envelope release 5 · 220 ms: instant, then a quick fade.\n- Listen for: a bouncing marimba-like hook.",
           "set": {
             "vcf.cutoff": 5.5,
             "vcf.env": 2,
@@ -7333,7 +7333,7 @@
         {
           "title": "A toy bounce",
           "module": "filter",
-          "why": "A quick pluck with the filter fairly open.\n- CUTOFF 5 · 566 Hz: fairly open.\n- RESONANCE 1.5 · 15 %: a little ring.\n- Filter envelope amount +1.5: a small lift.\n- Filter keyboard tracking FULL: the filter follows the line.\n- Filter envelope attack 0 · 1 ms: quick.\n- Filter envelope decay 4.8 · 180 ms\n- Filter envelope sustain 3 · 30 %\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 5 · 220 ms\n- Amplifier envelope sustain 6 · 60 %\n- Amplifier envelope release 3.5 · 46 ms: a hit that drops and a short tail.\n- Listen for: a bright, bouncing, skipping bass.",
+          "why": "A quick pluck with the filter fairly open.\n- CUTOFF 5 · 566 Hz: fairly open.\n- RESONANCE 1.5 · 15 %: a little ring.\n- Filter envelope amount +1.5: a small lift.\n- Filter keyboard tracking FULL: the filter follows the line.\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 4.8 · 180 ms\n- Filter envelope sustain 3 · 30 %: quick.\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 5 · 220 ms\n- Amplifier envelope sustain 6 · 60 %\n- Amplifier envelope release 3.5 · 46 ms: a hit that drops and a short tail.\n- Listen for: a bright, bouncing, skipping bass.",
           "set": {
             "vcf.cutoff": 5,
             "vcf.res": 1.5,
@@ -7470,7 +7470,7 @@
         {
           "title": "A nasal reed",
           "module": "osc",
-          "why": "A narrow pulse with a sawtooth gives a nasal, reedy tone.\n- OSC A sawtooth off: OSC A plays a pulse.\n- OSC A pulse on\n- OSC A pulse width 2 · 22 %: narrow.\n- OSC B level 4 · 40 %: OSC B’s sawtooth joins.\n- OSC B fine tune 0.3 · +6 cents: a few cents sharp.\n- Listen for: a bright, nasal tone.",
+          "why": "A narrow pulse with a sawtooth gives a nasal, reedy tone.\n- OSC A sawtooth off\n- OSC A pulse on: OSC A plays a pulse.\n- OSC A pulse width 2 · 22 %: narrow.\n- OSC B level 4 · 40 %: OSC B’s sawtooth joins.\n- OSC B fine tune 0.3 · +6 cents: a few cents sharp.\n- Listen for: a bright, nasal tone.",
           "set": {
             "osc1.saw": false,
             "osc1.pulse": true,
@@ -7716,7 +7716,7 @@
         {
           "title": "Spring",
           "module": "filter",
-          "why": "A resonant pluck gives the spring.\n- CUTOFF 3.4 · 181 Hz: low.\n- RESONANCE 3.5 · 35 %: a ring.\n- Filter envelope amount +2.8: a strong opening.\n- Filter keyboard tracking FULL: the filter follows the line.\n- Filter envelope attack 0 · 1 ms: quick.\n- Filter envelope decay 4.8 · 180 ms\n- Filter envelope sustain 1.5 · 15 %\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 5 · 220 ms\n- Amplifier envelope sustain 7 · 70 %\n- Amplifier envelope release 3.4 · 41 ms: a hit that settles and a short tail.\n- Listen for: a springy, bouncing bass.",
+          "why": "A resonant pluck gives the spring.\n- CUTOFF 3.4 · 181 Hz: low.\n- RESONANCE 3.5 · 35 %: a ring.\n- Filter envelope amount +2.8: a strong opening.\n- Filter keyboard tracking FULL: the filter follows the line.\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 4.8 · 180 ms\n- Filter envelope sustain 1.5 · 15 %: quick.\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 5 · 220 ms\n- Amplifier envelope sustain 7 · 70 %\n- Amplifier envelope release 3.4 · 41 ms: a hit that settles and a short tail.\n- Listen for: a springy, bouncing bass.",
           "set": {
             "vcf.cutoff": 3.4,
             "vcf.res": 3.5,
@@ -7797,7 +7797,7 @@
         {
           "title": "A strike",
           "module": "amp",
-          "why": "A strike that rings.\n- CUTOFF 5.8 · 1.0 kHz\n- Filter envelope amount +2: bright on the strike.\n- Filter keyboard tracking FULL: high notes stay bright.\n- Filter envelope attack 0 · 1 ms: the brightness falls.\n- Filter envelope decay 5.8 · 500 ms\n- Filter envelope sustain 0 · 0 %\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 6.6 · 1.1 s\n- Amplifier envelope sustain 0 · 0 %\n- Amplifier envelope release 6 · 610 ms: instant, then a ring.\n- Listen for: bright, shimmering strikes in a fast, interlocking line.",
+          "why": "A strike that rings.\n- CUTOFF 5.8 · 1.0 kHz\n- Filter envelope amount +2: bright on the strike.\n- Filter keyboard tracking FULL: high notes stay bright.\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 5.8 · 500 ms\n- Filter envelope sustain 0 · 0 %: the brightness falls.\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 6.6 · 1.1 s\n- Amplifier envelope sustain 0 · 0 %\n- Amplifier envelope release 6 · 610 ms: instant, then a ring.\n- Listen for: bright, shimmering strikes in a fast, interlocking line.",
           "set": {
             "vcf.cutoff": 5.8,
             "vcf.env": 2,
@@ -7949,7 +7949,7 @@
         {
           "title": "A pluck",
           "module": "amp",
-          "why": "A quick decay makes it a pluck.\n- CUTOFF 5.6 · 868 Hz\n- Filter envelope amount +1.5: soft, brighter on the strike.\n- Filter keyboard tracking FULL: high notes stay clear.\n- Filter envelope attack 0 · 1 ms: a quick strike.\n- Filter envelope decay 5 · 220 ms\n- Filter envelope sustain 0 · 0 %\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 5.8 · 500 ms\n- Amplifier envelope sustain 0 · 0 %\n- Amplifier envelope release 5.5 · 370 ms: instant and short, with a little ring.\n- Listen for: a dark, glassy melody.",
+          "why": "A quick decay makes it a pluck.\n- CUTOFF 5.6 · 868 Hz\n- Filter envelope amount +1.5: soft, brighter on the strike.\n- Filter keyboard tracking FULL: high notes stay clear.\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 5 · 220 ms\n- Filter envelope sustain 0 · 0 %: a quick strike.\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 5.8 · 500 ms\n- Amplifier envelope sustain 0 · 0 %\n- Amplifier envelope release 5.5 · 370 ms: instant and short, with a little ring.\n- Listen for: a dark, glassy melody.",
           "set": {
             "vcf.cutoff": 5.6,
             "vcf.env": 1.5,
@@ -8074,7 +8074,7 @@
         {
           "title": "A ringing filter",
           "module": "filter",
-          "why": "A resonant filter, struck by a very short envelope, rings like wood.\n- CUTOFF 6.5 · 1.6 kHz: high.\n- RESONANCE 8 · 80 %: strong, so the filter rings.\n- Filter envelope amount +2: a quick strike.\n- Filter keyboard tracking FULL: the ring follows the key.\n- Filter envelope attack 0 · 1 ms: very short.\n- Filter envelope decay 3.5 · 46 ms\n- Filter envelope sustain 0 · 0 %\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 4.4 · 120 ms\n- Amplifier envelope sustain 0 · 0 %\n- Amplifier envelope release 3.5 · 46 ms: very short.\n- Listen for: a bright, woody click.",
+          "why": "A resonant filter, struck by a very short envelope, rings like wood.\n- CUTOFF 6.5 · 1.6 kHz: high.\n- RESONANCE 8 · 80 %: strong, so the filter rings.\n- Filter envelope amount +2: a quick strike.\n- Filter keyboard tracking FULL: the ring follows the key.\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 3.5 · 46 ms\n- Filter envelope sustain 0 · 0 %: very short.\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 4.4 · 120 ms\n- Amplifier envelope sustain 0 · 0 %\n- Amplifier envelope release 3.5 · 46 ms: very short.\n- Listen for: a bright, woody click.",
           "set": {
             "vcf.cutoff": 6.5,
             "vcf.res": 8,
@@ -8142,7 +8142,7 @@
         {
           "title": "A ticking pluck",
           "module": "filter",
-          "why": "A resonant filter, plucked by a short envelope, ticks each note.\n- CUTOFF 3.2 · 157 Hz: low.\n- RESONANCE 5.5 · 55 %: strong.\n- Filter envelope amount +2.5: a clear pluck.\n- Filter keyboard tracking 1/2: the filter follows the notes.\n- Filter envelope attack 0 · 1 ms: short.\n- Filter envelope decay 4.6 · 140 ms\n- Filter envelope sustain 1 · 10 %\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 5 · 220 ms\n- Amplifier envelope sustain 5 · 50 %\n- Amplifier envelope release 3.8 · 63 ms: short notes.\n- Listen for: a resonant, ticking stream.",
+          "why": "A resonant filter, plucked by a short envelope, ticks each note.\n- CUTOFF 3.2 · 157 Hz: low.\n- RESONANCE 5.5 · 55 %: strong.\n- Filter envelope amount +2.5: a clear pluck.\n- Filter keyboard tracking 1/2: the filter follows the notes.\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 4.6 · 140 ms\n- Filter envelope sustain 1 · 10 %: short.\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 5 · 220 ms\n- Amplifier envelope sustain 5 · 50 %\n- Amplifier envelope release 3.8 · 63 ms: short notes.\n- Listen for: a resonant, ticking stream.",
           "set": {
             "vcf.cutoff": 3.2,
             "vcf.res": 5.5,
@@ -8239,7 +8239,7 @@
         {
           "title": "Delicate",
           "module": "filter",
-          "why": "The filter and envelopes keep each note soft and short.\n- CUTOFF 5 · 566 Hz: soft.\n- Filter envelope amount +1.5: a little lift.\n- Filter keyboard tracking 1/2: higher notes a little brighter.\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 5 · 220 ms: a quick lift.\n- Filter envelope sustain 3 · 30 %\n- Amplifier envelope attack 1.5 · 4 ms\n- Amplifier envelope sustain 10 · 100 %\n- Amplifier envelope release 5 · 220 ms: a soft start, and a tail that joins the notes.\n- Listen for: a gentle, rippling stream.",
+          "why": "The filter and envelopes keep each note soft and short.\n- CUTOFF 5 · 566 Hz: soft.\n- Filter envelope amount +1.5: a little lift.\n- Filter keyboard tracking 1/2: higher notes a little brighter.\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 5 · 220 ms\n- Filter envelope sustain 3 · 30 %: a quick lift.\n- Amplifier envelope attack 1.5 · 4 ms\n- Amplifier envelope sustain 10 · 100 %\n- Amplifier envelope release 5 · 220 ms: a soft start, and a tail that joins the notes.\n- Listen for: a gentle, rippling stream.",
           "set": {
             "vcf.cutoff": 5,
             "vcf.env": 1.5,
@@ -8316,7 +8316,7 @@
         {
           "title": "Bubbling",
           "module": "filter",
-          "why": "A resonant pluck makes each note bubble.\n- CUTOFF 3.8 · 240 Hz: low.\n- RESONANCE 4 · 40 %: a ring.\n- Filter envelope amount +2.6: a clear pluck.\n- Filter keyboard tracking FULL: the filter follows the notes.\n- Filter envelope attack 0 · 1 ms: quick.\n- Filter envelope decay 4.8 · 180 ms\n- Filter envelope sustain 1.5 · 15 %\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 5.2 · 270 ms\n- Amplifier envelope sustain 4 · 40 %\n- Amplifier envelope release 4.6 · 140 ms: short notes with a little ring.\n- Listen for: bubbling notes.",
+          "why": "A resonant pluck makes each note bubble.\n- CUTOFF 3.8 · 240 Hz: low.\n- RESONANCE 4 · 40 %: a ring.\n- Filter envelope amount +2.6: a clear pluck.\n- Filter keyboard tracking FULL: the filter follows the notes.\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 4.8 · 180 ms\n- Filter envelope sustain 1.5 · 15 %: quick.\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 5.2 · 270 ms\n- Amplifier envelope sustain 4 · 40 %\n- Amplifier envelope release 4.6 · 140 ms: short notes with a little ring.\n- Listen for: bubbling notes.",
           "set": {
             "vcf.cutoff": 3.8,
             "vcf.res": 4,
@@ -8406,7 +8406,7 @@
         {
           "title": "Glisten",
           "module": "amp",
-          "why": "A quick pluck and a ringing tail.\n- CUTOFF 5.8 · 1.0 kHz\n- Filter envelope amount +1.5: bright, brighter on each note.\n- Filter keyboard tracking FULL: high notes stay bright.\n- Filter envelope attack 0 · 1 ms: quick.\n- Filter envelope decay 5 · 220 ms\n- Filter envelope sustain 3 · 30 %\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 5.5 · 370 ms\n- Amplifier envelope sustain 3 · 30 %\n- Amplifier envelope release 5.8 · 500 ms: quick, with a ringing tail.\n- Listen for: notes glistening into each other.",
+          "why": "A quick pluck and a ringing tail.\n- CUTOFF 5.8 · 1.0 kHz\n- Filter envelope amount +1.5: bright, brighter on each note.\n- Filter keyboard tracking FULL: high notes stay bright.\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 5 · 220 ms\n- Filter envelope sustain 3 · 30 %: quick.\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 5.5 · 370 ms\n- Amplifier envelope sustain 3 · 30 %\n- Amplifier envelope release 5.8 · 500 ms: quick, with a ringing tail.\n- Listen for: notes glistening into each other.",
           "set": {
             "vcf.cutoff": 5.8,
             "vcf.env": 1.5,
@@ -8485,7 +8485,7 @@
         {
           "title": "Glitter",
           "module": "filter",
-          "why": "Soft resonance and a long tail make it glitter.\n- CUTOFF 5.2 · 652 Hz: soft.\n- RESONANCE 2.5 · 25 %: a gentle ring.\n- Filter envelope amount +1.5: a little lift.\n- Filter keyboard tracking FULL: high notes stay clear.\n- Filter envelope attack 0 · 1 ms: quick.\n- Filter envelope decay 5 · 220 ms\n- Filter envelope sustain 2 · 20 %\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 6 · 610 ms\n- Amplifier envelope sustain 2 · 20 %\n- Amplifier envelope release 6.8 · 1.4 s: quick, with a long ring.\n- VOLUME 6 · 60 %: a little lower, as the ringing notes pile up.\n- Listen for: a calm, glittering cloud.",
+          "why": "Soft resonance and a long tail make it glitter.\n- CUTOFF 5.2 · 652 Hz: soft.\n- RESONANCE 2.5 · 25 %: a gentle ring.\n- Filter envelope amount +1.5: a little lift.\n- Filter keyboard tracking FULL: high notes stay clear.\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 5 · 220 ms\n- Filter envelope sustain 2 · 20 %: quick.\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 6 · 610 ms\n- Amplifier envelope sustain 2 · 20 %\n- Amplifier envelope release 6.8 · 1.4 s: quick, with a long ring.\n- VOLUME 6 · 60 %: a little lower, as the ringing notes pile up.\n- Listen for: a calm, glittering cloud.",
           "set": {
             "vcf.cutoff": 5.2,
             "vcf.res": 2.5,
@@ -8564,7 +8564,7 @@
         {
           "title": "Pluck and ring",
           "module": "amp",
-          "why": "A pluck that rings.\n- CUTOFF 5 · 566 Hz\n- Filter envelope amount +2: soft, brighter on each pluck.\n- Filter keyboard tracking FULL: high notes stay bright.\n- Filter envelope attack 0 · 1 ms: a quick pluck.\n- Filter envelope decay 5 · 220 ms\n- Filter envelope sustain 0 · 0 %\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 6.5 · 1.0 s\n- Amplifier envelope sustain 0 · 0 %\n- Amplifier envelope release 6.5 · 1.0 s: instant, with a long ring.\n- Listen for: a soft harp running up and down.",
+          "why": "A pluck that rings.\n- CUTOFF 5 · 566 Hz\n- Filter envelope amount +2: soft, brighter on each pluck.\n- Filter keyboard tracking FULL: high notes stay bright.\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 5 · 220 ms\n- Filter envelope sustain 0 · 0 %: a quick pluck.\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 6.5 · 1.0 s\n- Amplifier envelope sustain 0 · 0 %\n- Amplifier envelope release 6.5 · 1.0 s: instant, with a long ring.\n- Listen for: a soft harp running up and down.",
           "set": {
             "vcf.cutoff": 5,
             "vcf.env": 2,
@@ -8648,7 +8648,7 @@
         {
           "title": "Alive",
           "module": "mod",
-          "why": "A short glide and a little vibrato.\n- Glide 1 · 40 ms: a quick slide.\n- LFO to oscillator frequency on\n- LFO initial amount 0.5 · 5 %\n- LFO frequency 7.2 · 4.26 Hz: a light vibrato.\n- Amplifier envelope release 4 · 77 ms: a short tail.\n- Listen for: a lively, punchy lead.",
+          "why": "A short glide and a little vibrato.\n- Glide 1 · 40 ms: a quick slide.\n- LFO to oscillator frequency on\n- LFO initial amount 0.5 · 5 %: a light vibrato.\n- LFO frequency 7.2 · 4.26 Hz\n- Amplifier envelope release 4 · 77 ms: a short tail.\n- Listen for: a lively, punchy lead.",
           "set": {
             "glide.time": 1,
             "lfo.freq": true,
@@ -8701,7 +8701,7 @@
         {
           "title": "One swept pulse",
           "module": "osc",
-          "why": "A pulse with its width swept fast.\n- OSC A sawtooth off: OSC A plays a pulse.\n- OSC A pulse on\n- OSC A pulse width 3 · 31 %: narrow.\n- LFO to pulse width on: the LFO moves the pulse width.\n- LFO initial amount 3.5 · 35 %: a deep sweep.\n- LFO frequency 6.2 · 2.45 Hz: a few sweeps a second.\n- Listen for: a bright, phasing buzz.",
+          "why": "A pulse with its width swept fast.\n- OSC A sawtooth off\n- OSC A pulse on: OSC A plays a pulse.\n- OSC A pulse width 3 · 31 %: narrow.\n- LFO to pulse width on: the LFO moves the pulse width.\n- LFO initial amount 3.5 · 35 %: a deep sweep.\n- LFO frequency 6.2 · 2.45 Hz: a few sweeps a second.\n- Listen for: a bright, phasing buzz.",
           "set": {
             "osc1.saw": false,
             "osc1.pulse": true,
@@ -8780,7 +8780,7 @@
         {
           "title": "Bounce",
           "module": "filter",
-          "why": "A little resonance and short notes.\n- CUTOFF 5.4 · 752 Hz: fairly bright.\n- RESONANCE 2.5 · 25 %: a little ring.\n- Filter envelope amount +2: a lift.\n- Filter keyboard tracking FULL: high notes stay bright.\n- Filter envelope attack 0 · 1 ms: quick.\n- Filter envelope decay 4.8 · 180 ms\n- Filter envelope sustain 3 · 30 %\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 5 · 220 ms\n- Amplifier envelope sustain 6 · 60 %\n- Amplifier envelope release 3.8 · 63 ms: short notes.\n- Listen for: a cheerful, bouncing hook.",
+          "why": "A little resonance and short notes.\n- CUTOFF 5.4 · 752 Hz: fairly bright.\n- RESONANCE 2.5 · 25 %: a little ring.\n- Filter envelope amount +2: a lift.\n- Filter keyboard tracking FULL: high notes stay bright.\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 4.8 · 180 ms\n- Filter envelope sustain 3 · 30 %: quick.\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 5 · 220 ms\n- Amplifier envelope sustain 6 · 60 %\n- Amplifier envelope release 3.8 · 63 ms: short notes.\n- Listen for: a cheerful, bouncing hook.",
           "set": {
             "vcf.cutoff": 5.4,
             "vcf.res": 2.5,
@@ -8849,7 +8849,7 @@
         {
           "title": "Pluck and ring",
           "module": "filter",
-          "why": "A sharp, resonant pluck, then a ring.\n- CUTOFF 4 · 277 Hz: low at rest.\n- RESONANCE 3.5 · 35 %: a ring.\n- Filter envelope amount +3: a sharp pluck.\n- Filter keyboard tracking FULL: high notes stay bright.\n- Filter envelope attack 0 · 1 ms: quick.\n- Filter envelope decay 4.8 · 180 ms\n- Filter envelope sustain 0.5 · 5 %\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 6.5 · 1.0 s\n- Amplifier envelope sustain 0 · 0 %\n- Amplifier envelope release 6 · 610 ms: instant, with a long ring.\n- Listen for: a twangy pluck that rings out.",
+          "why": "A sharp, resonant pluck, then a ring.\n- CUTOFF 4 · 277 Hz: low at rest.\n- RESONANCE 3.5 · 35 %: a ring.\n- Filter envelope amount +3: a sharp pluck.\n- Filter keyboard tracking FULL: high notes stay bright.\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 4.8 · 180 ms\n- Filter envelope sustain 0.5 · 5 %: quick.\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 6.5 · 1.0 s\n- Amplifier envelope sustain 0 · 0 %\n- Amplifier envelope release 6 · 610 ms: instant, with a long ring.\n- Listen for: a twangy pluck that rings out.",
           "set": {
             "vcf.cutoff": 4,
             "vcf.res": 3.5,
@@ -8926,7 +8926,7 @@
         {
           "title": "A snap",
           "module": "filter",
-          "why": "A very quick, resonant snap and a short decay.\n- CUTOFF 4.2 · 320 Hz: low at rest.\n- RESONANCE 3 · 30 %: a ring.\n- Filter envelope amount +3: a strong snap.\n- Filter keyboard tracking FULL: high strings snap brighter.\n- Filter envelope attack 0 · 1 ms: very quick.\n- Filter envelope decay 4.3 · 110 ms\n- Filter envelope sustain 0 · 0 %\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 5.4 · 330 ms\n- Amplifier envelope sustain 0 · 0 %\n- Amplifier envelope release 4.6 · 140 ms: short.\n- Listen for: a fast, snappy roll.",
+          "why": "A very quick, resonant snap and a short decay.\n- CUTOFF 4.2 · 320 Hz: low at rest.\n- RESONANCE 3 · 30 %: a ring.\n- Filter envelope amount +3: a strong snap.\n- Filter keyboard tracking FULL: high strings snap brighter.\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 4.3 · 110 ms\n- Filter envelope sustain 0 · 0 %: very quick.\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 5.4 · 330 ms\n- Amplifier envelope sustain 0 · 0 %\n- Amplifier envelope release 4.6 · 140 ms: short.\n- Listen for: a fast, snappy roll.",
           "set": {
             "vcf.cutoff": 4.2,
             "vcf.res": 3,
@@ -8993,7 +8993,7 @@
         {
           "title": "The quill",
           "module": "osc",
-          "why": "A narrow pulse two octaves up adds the buzz of a quill.\n- OSC B sawtooth off: OSC B plays a pulse.\n- OSC B pulse on\n- OSC B pulse width 2 · 22 %: narrow.\n- OSC B frequency 10 · +2 oct: two octaves up.\n- OSC B level 2.5 · 25 %: quiet.\n- Listen for: a bright, buzzy top.",
+          "why": "A narrow pulse two octaves up adds the buzz of a quill.\n- OSC B sawtooth off\n- OSC B pulse on: OSC B plays a pulse.\n- OSC B pulse width 2 · 22 %: narrow.\n- OSC B frequency 10 · +2 oct: two octaves up.\n- OSC B level 2.5 · 25 %: quiet.\n- Listen for: a bright, buzzy top.",
           "set": {
             "osc2.saw": false,
             "osc2.pulse": true,
@@ -9005,7 +9005,7 @@
         {
           "title": "Plucked",
           "module": "amp",
-          "why": "A fast, bright pluck and a quick fade.\n- CUTOFF 5.6 · 868 Hz\n- Filter envelope amount +2.2: fairly bright, brighter on the pluck.\n- Filter keyboard tracking FULL: high notes stay bright.\n- Filter envelope attack 0 · 1 ms: quick.\n- Filter envelope decay 5 · 220 ms\n- Filter envelope sustain 2 · 20 %\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 6 · 610 ms\n- Amplifier envelope sustain 0 · 0 %\n- Amplifier envelope release 5 · 220 ms: instant and quick, with a short ring.\n- Listen for: clear, bright repeated notes.",
+          "why": "A fast, bright pluck and a quick fade.\n- CUTOFF 5.6 · 868 Hz\n- Filter envelope amount +2.2: fairly bright, brighter on the pluck.\n- Filter keyboard tracking FULL: high notes stay bright.\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 5 · 220 ms\n- Filter envelope sustain 2 · 20 %: quick.\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 6 · 610 ms\n- Amplifier envelope sustain 0 · 0 %\n- Amplifier envelope release 5 · 220 ms: instant and quick, with a short ring.\n- Listen for: clear, bright repeated notes.",
           "set": {
             "vcf.cutoff": 5.6,
             "vcf.env": 2.2,
@@ -9128,7 +9128,7 @@
         {
           "title": "Ring into the dark",
           "module": "filter",
-          "why": "A resonant filter rings on the strike, and the tail fades slowly.\n- CUTOFF 6 · 1.2 kHz: fairly high.\n- RESONANCE 5 · 50 %: a ring.\n- Filter envelope amount +1.5: a strike.\n- Filter keyboard tracking FULL: the ring follows the note.\n- Filter envelope attack 0 · 1 ms: a strike that fades.\n- Filter envelope decay 6.5 · 1.0 s\n- Filter envelope sustain 0 · 0 %\n- Filter envelope release 7 · 1.7 s\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 7.8 · 3.8 s\n- Amplifier envelope sustain 0 · 0 %\n- Amplifier envelope release 7.8 · 3.8 s: instant, then a very long fade.\n- Listen for: a ping dying away into silence.",
+          "why": "A resonant filter rings on the strike, and the tail fades slowly.\n- CUTOFF 6 · 1.2 kHz: fairly high.\n- RESONANCE 5 · 50 %: a ring.\n- Filter envelope amount +1.5: a strike.\n- Filter keyboard tracking FULL: the ring follows the note.\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 6.5 · 1.0 s\n- Filter envelope sustain 0 · 0 %\n- Filter envelope release 7 · 1.7 s: a strike that fades.\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 7.8 · 3.8 s\n- Amplifier envelope sustain 0 · 0 %\n- Amplifier envelope release 7.8 · 3.8 s: instant, then a very long fade.\n- Listen for: a ping dying away into silence.",
           "set": {
             "vcf.cutoff": 6,
             "vcf.res": 5,
@@ -9538,7 +9538,7 @@
         {
           "title": "A strike",
           "module": "amp",
-          "why": "A bright strike that fades fast.\n- CUTOFF 5.8 · 1.0 kHz\n- Filter envelope amount +2: bright on the strike.\n- Filter keyboard tracking FULL: high notes stay bright.\n- Filter envelope attack 0 · 1 ms: quick.\n- Filter envelope decay 5.2 · 270 ms\n- Filter envelope sustain 0 · 0 %\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 6 · 610 ms\n- Amplifier envelope sustain 0 · 0 %\n- Amplifier envelope release 5.2 · 270 ms: instant, then a fade.\n- Listen for: a sunny, bell-like melody.",
+          "why": "A bright strike that fades fast.\n- CUTOFF 5.8 · 1.0 kHz\n- Filter envelope amount +2: bright on the strike.\n- Filter keyboard tracking FULL: high notes stay bright.\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 5.2 · 270 ms\n- Filter envelope sustain 0 · 0 %: quick.\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 6 · 610 ms\n- Amplifier envelope sustain 0 · 0 %\n- Amplifier envelope release 5.2 · 270 ms: instant, then a fade.\n- Listen for: a sunny, bell-like melody.",
           "set": {
             "vcf.cutoff": 5.8,
             "vcf.env": 2,
@@ -9743,7 +9743,7 @@
         {
           "title": "A puff",
           "module": "filter",
-          "why": "A quick filter lift gives each note a puff.\n- CUTOFF 5.4 · 752 Hz: soft.\n- Filter envelope amount +1.5: a small lift.\n- Filter keyboard tracking FULL: the filter follows the melody.\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 4.8 · 180 ms: a quick puff.\n- Filter envelope sustain 4 · 40 %\n- Amplifier envelope attack 2.5 · 16 ms\n- Amplifier envelope sustain 10 · 100 %\n- Amplifier envelope release 4.5 · 130 ms: a soft start and a short tail.\n- LFO to oscillator frequency on\n- LFO initial amount 0.4 · 4 %\n- LFO frequency 7 · 3.82 Hz: a slight vibrato.\n- Listen for: a breathy pipe melody.",
+          "why": "A quick filter lift gives each note a puff.\n- CUTOFF 5.4 · 752 Hz: soft.\n- Filter envelope amount +1.5: a small lift.\n- Filter keyboard tracking FULL: the filter follows the melody.\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 4.8 · 180 ms\n- Filter envelope sustain 4 · 40 %: a quick puff.\n- Amplifier envelope attack 2.5 · 16 ms\n- Amplifier envelope sustain 10 · 100 %\n- Amplifier envelope release 4.5 · 130 ms: a soft start and a short tail.\n- LFO to oscillator frequency on\n- LFO initial amount 0.4 · 4 %: a slight vibrato.\n- LFO frequency 7 · 3.82 Hz\n- Listen for: a breathy pipe melody.",
           "set": {
             "vcf.cutoff": 5.4,
             "vcf.env": 1.5,
@@ -9813,7 +9813,7 @@
         {
           "title": "Bend and swell",
           "module": "glide",
-          "why": "A glide and a slow swell.\n- Glide 2.5 · 250 ms: each note bends in.\n- Filter envelope attack 6 · 610 ms\n- Filter envelope decay 6.5 · 1.0 s: the breath brightens as the note swells.\n- Filter envelope sustain 6 · 60 %\n- Amplifier envelope attack 5 · 220 ms\n- Amplifier envelope sustain 10 · 100 %\n- Amplifier envelope release 5.5 · 370 ms: a slow swell and a breathy end.\n- Listen for: notes that bend and swell like breath.",
+          "why": "A glide and a slow swell.\n- Glide 2.5 · 250 ms: each note bends in.\n- Filter envelope attack 6 · 610 ms\n- Filter envelope decay 6.5 · 1.0 s\n- Filter envelope sustain 6 · 60 %: the breath brightens as the note swells.\n- Amplifier envelope attack 5 · 220 ms\n- Amplifier envelope sustain 10 · 100 %\n- Amplifier envelope release 5.5 · 370 ms: a slow swell and a breathy end.\n- Listen for: notes that bend and swell like breath.",
           "set": {
             "glide.time": 2.5,
             "fenv.attack": 6,
@@ -9884,7 +9884,7 @@
         {
           "title": "Cry",
           "module": "mod",
-          "why": "A quick vibrato and a short glide make it cry.\n- LFO to oscillator frequency on\n- LFO initial amount 0.7 · 7 %\n- LFO frequency 7.4 · 4.76 Hz: a quick vibrato.\n- Glide 1.4 · 78 ms: a short bend into each note.\n- Amplifier envelope attack 2 · 8 ms\n- Amplifier envelope sustain 10 · 100 %\n- Amplifier envelope release 4.2 · 95 ms: a soft start and a short tail.\n- Listen for: a crying, bending line.",
+          "why": "A quick vibrato and a short glide make it cry.\n- LFO to oscillator frequency on\n- LFO initial amount 0.7 · 7 %: a quick vibrato.\n- LFO frequency 7.4 · 4.76 Hz\n- Glide 1.4 · 78 ms: a short bend into each note.\n- Amplifier envelope attack 2 · 8 ms\n- Amplifier envelope sustain 10 · 100 %\n- Amplifier envelope release 4.2 · 95 ms: a soft start and a short tail.\n- Listen for: a crying, bending line.",
           "set": {
             "lfo.freq": true,
             "lfo.amount": 0.7,
@@ -9987,7 +9987,7 @@
         {
           "title": "Bowed gently",
           "module": "amp",
-          "why": "A gentle bow and a little vibrato.\n- Amplifier envelope attack 4.2 · 95 ms\n- Amplifier envelope sustain 10 · 100 %\n- Amplifier envelope release 5.5 · 370 ms: a soft start, full, a short tail.\n- LFO to oscillator frequency on\n- LFO initial amount 0.3 · 3 %\n- LFO frequency 7 · 3.82 Hz: a slight vibrato.\n- Listen for: strings bowing smoothly from chord to chord.",
+          "why": "A gentle bow and a little vibrato.\n- Amplifier envelope attack 4.2 · 95 ms\n- Amplifier envelope sustain 10 · 100 %\n- Amplifier envelope release 5.5 · 370 ms: a soft start, full, a short tail.\n- LFO to oscillator frequency on\n- LFO initial amount 0.3 · 3 %: a slight vibrato.\n- LFO frequency 7 · 3.82 Hz\n- Listen for: strings bowing smoothly from chord to chord.",
           "set": {
             "aenv.attack": 4.2,
             "aenv.sustain": 10,
@@ -10066,7 +10066,7 @@
         {
           "title": "Swell and brighten",
           "module": "filter",
-          "why": "Slow envelopes let each chord swell and brighten.\n- CUTOFF 4 · 277 Hz: dark at rest.\n- Filter envelope amount +2.5: a clear opening.\n- Filter keyboard tracking OFF: the filter does not follow the keys.\n- Filter envelope attack 7 · 1.7 s\n- Filter envelope decay 7.5 · 2.8 s: a slow rise that holds.\n- Filter envelope sustain 8 · 80 %\n- Amplifier envelope attack 6.5 · 1.0 s\n- Amplifier envelope sustain 10 · 100 %\n- Amplifier envelope release 7.2 · 2.1 s: a slow swell and a long tail.\n- Listen for: chords that ache and swell.",
+          "why": "Slow envelopes let each chord swell and brighten.\n- CUTOFF 4 · 277 Hz: dark at rest.\n- Filter envelope amount +2.5: a clear opening.\n- Filter keyboard tracking OFF: the filter does not follow the keys.\n- Filter envelope attack 7 · 1.7 s\n- Filter envelope decay 7.5 · 2.8 s\n- Filter envelope sustain 8 · 80 %: a slow rise that holds.\n- Amplifier envelope attack 6.5 · 1.0 s\n- Amplifier envelope sustain 10 · 100 %\n- Amplifier envelope release 7.2 · 2.1 s: a slow swell and a long tail.\n- Listen for: chords that ache and swell.",
           "set": {
             "vcf.cutoff": 4,
             "vcf.env": 2.5,
@@ -10137,7 +10137,7 @@
         {
           "title": "Still",
           "module": "amp",
-          "why": "A slow attack and a gentle shimmer.\n- CUTOFF 10 · 20 kHz: open.\n- Filter keyboard tracking OFF: the filter does not follow the keys.\n- LFO to oscillator frequency on\n- LFO initial amount 0.3 · 3 %\n- LFO frequency 6.5 · 2.90 Hz: a very slight shimmer.\n- Amplifier envelope attack 6.5 · 1.0 s\n- Amplifier envelope sustain 10 · 100 %\n- Amplifier envelope release 7.5 · 2.8 s: a slow swell, full, a long tail.\n- Listen for: a still, peaceful glow.",
+          "why": "A slow attack and a gentle shimmer.\n- CUTOFF 10 · 20 kHz: open.\n- Filter keyboard tracking OFF: the filter does not follow the keys.\n- LFO to oscillator frequency on\n- LFO initial amount 0.3 · 3 %: a very slight shimmer.\n- LFO frequency 6.5 · 2.90 Hz\n- Amplifier envelope attack 6.5 · 1.0 s\n- Amplifier envelope sustain 10 · 100 %\n- Amplifier envelope release 7.5 · 2.8 s: a slow swell, full, a long tail.\n- Listen for: a still, peaceful glow.",
           "set": {
             "vcf.cutoff": 10,
             "vcf.kbd": "off",
@@ -10206,7 +10206,7 @@
         {
           "title": "Pedal down",
           "module": "amp",
-          "why": "A gentle lift and a long ring.\n- CUTOFF 4.8 · 490 Hz\n- Filter envelope amount +1.5: soft, with a lift on each note.\n- Filter keyboard tracking FULL: high notes stay clear.\n- Filter envelope attack 0 · 1 ms: the lift fades slowly.\n- Filter envelope decay 6.8 · 1.4 s\n- Filter envelope sustain 2 · 20 %\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 7.8 · 3.8 s\n- Amplifier envelope sustain 1 · 10 %\n- Amplifier envelope release 7.5 · 2.8 s: instant, then a long fade, and a long ring after.\n- Listen for: notes that ring and blur, like a pedalled piano.",
+          "why": "A gentle lift and a long ring.\n- CUTOFF 4.8 · 490 Hz\n- Filter envelope amount +1.5: soft, with a lift on each note.\n- Filter keyboard tracking FULL: high notes stay clear.\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 6.8 · 1.4 s\n- Filter envelope sustain 2 · 20 %: the lift fades slowly.\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 7.8 · 3.8 s\n- Amplifier envelope sustain 1 · 10 %\n- Amplifier envelope release 7.5 · 2.8 s: instant, then a long fade, and a long ring after.\n- Listen for: notes that ring and blur, like a pedalled piano.",
           "set": {
             "vcf.cutoff": 4.8,
             "vcf.env": 1.5,
@@ -10298,7 +10298,7 @@
         {
           "title": "Bowed hard",
           "module": "filter",
-          "why": "A fast bite and very short notes.\n- CUTOFF 5 · 566 Hz: middling.\n- Filter envelope amount +2: a bite on each chord.\n- Filter keyboard tracking 1/2: higher notes brighter.\n- Filter envelope attack 1 · 2 ms: quick.\n- Filter envelope decay 4.8 · 180 ms\n- Filter envelope sustain 3 · 30 %\n- Amplifier envelope attack 1 · 2 ms\n- Amplifier envelope decay 5 · 220 ms\n- Amplifier envelope sustain 6 · 60 %\n- Amplifier envelope release 4 · 77 ms: short, bowed notes.\n- Listen for: shivering, repeated chords.",
+          "why": "A fast bite and very short notes.\n- CUTOFF 5 · 566 Hz: middling.\n- Filter envelope amount +2: a bite on each chord.\n- Filter keyboard tracking 1/2: higher notes brighter.\n- Filter envelope attack 1 · 2 ms\n- Filter envelope decay 4.8 · 180 ms\n- Filter envelope sustain 3 · 30 %: quick.\n- Amplifier envelope attack 1 · 2 ms\n- Amplifier envelope decay 5 · 220 ms\n- Amplifier envelope sustain 6 · 60 %\n- Amplifier envelope release 4 · 77 ms: short, bowed notes.\n- Listen for: shivering, repeated chords.",
           "set": {
             "vcf.cutoff": 5,
             "vcf.env": 2,
@@ -10366,7 +10366,7 @@
         {
           "title": "Stab",
           "module": "filter",
-          "why": "A bright, resonant bite and short notes.\n- CUTOFF 6.5 · 1.6 kHz\n- RESONANCE 3.5 · 35 %: bright, with a shriek.\n- Filter envelope amount +1.5: a bite.\n- Filter keyboard tracking FULL: the filter follows the notes.\n- Filter envelope attack 0 · 1 ms: quick.\n- Filter envelope decay 4.8 · 180 ms\n- Filter envelope sustain 5 · 50 %\n- Amplifier envelope attack 0.5 · 1 ms\n- Amplifier envelope decay 5 · 220 ms\n- Amplifier envelope sustain 7 · 70 %\n- Amplifier envelope release 3.8 · 63 ms: short stabs.\n- Listen for: shrieking, stabbing strings.",
+          "why": "A bright, resonant bite and short notes.\n- CUTOFF 6.5 · 1.6 kHz\n- RESONANCE 3.5 · 35 %: bright, with a shriek.\n- Filter envelope amount +1.5: a bite.\n- Filter keyboard tracking FULL: the filter follows the notes.\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 4.8 · 180 ms\n- Filter envelope sustain 5 · 50 %: quick.\n- Amplifier envelope attack 0.5 · 1 ms\n- Amplifier envelope decay 5 · 220 ms\n- Amplifier envelope sustain 7 · 70 %\n- Amplifier envelope release 3.8 · 63 ms: short stabs.\n- Listen for: shrieking, stabbing strings.",
           "set": {
             "vcf.cutoff": 6.5,
             "vcf.res": 3.5,
@@ -10509,7 +10509,7 @@
         {
           "title": "Wavering",
           "module": "mod",
-          "why": "A slow, shallow LFO (low-frequency oscillator) on the pitch.\n- LFO to oscillator frequency on\n- LFO initial amount 0.6 · 6 %\n- LFO frequency 3.8 · 0.65 Hz: a gentle waver.\n- CUTOFF 4.8 · 490 Hz\n- Filter envelope amount +1: soft, with a lift on each note.\n- Filter keyboard tracking FULL: high notes stay clear.\n- Filter envelope decay 6.5 · 1.0 s: the lift fades.\n- Filter envelope sustain 3 · 30 %\n- Amplifier envelope attack 0.5 · 1 ms\n- Amplifier envelope decay 7.2 · 2.1 s\n- Amplifier envelope sustain 3 · 30 %\n- Amplifier envelope release 6.8 · 1.4 s: a quick start and a gentle, ringing fade.\n- Listen for: warm notes wavering and overlapping.",
+          "why": "A slow, shallow LFO (low-frequency oscillator) on the pitch.\n- LFO to oscillator frequency on\n- LFO initial amount 0.6 · 6 %: a gentle waver.\n- LFO frequency 3.8 · 0.65 Hz\n- CUTOFF 4.8 · 490 Hz\n- Filter envelope amount +1: soft, with a lift on each note.\n- Filter keyboard tracking FULL: high notes stay clear.\n- Filter envelope decay 6.5 · 1.0 s\n- Filter envelope sustain 3 · 30 %: the lift fades.\n- Amplifier envelope attack 0.5 · 1 ms\n- Amplifier envelope decay 7.2 · 2.1 s\n- Amplifier envelope sustain 3 · 30 %\n- Amplifier envelope release 6.8 · 1.4 s: a quick start and a gentle, ringing fade.\n- Listen for: warm notes wavering and overlapping.",
           "set": {
             "lfo.freq": true,
             "lfo.amount": 0.6,
@@ -10727,7 +10727,7 @@
         {
           "title": "Rolling",
           "module": "filter",
-          "why": "A dark filter that barely moves.\n- CUTOFF 3.4 · 181 Hz: dark.\n- Filter envelope amount +1: a little lift.\n- Filter keyboard tracking OFF: the filter does not follow the keys.\n- Filter envelope attack 1 · 2 ms\n- Filter envelope decay 5.5 · 370 ms: a soft lift.\n- Filter envelope sustain 3 · 30 %\n- Amplifier envelope attack 0.5 · 1 ms\n- Amplifier envelope sustain 10 · 100 %\n- Amplifier envelope release 4.2 · 95 ms: quick, full, a short tail.\n- Listen for: a heavy, rolling bass.",
+          "why": "A dark filter that barely moves.\n- CUTOFF 3.4 · 181 Hz: dark.\n- Filter envelope amount +1: a little lift.\n- Filter keyboard tracking OFF: the filter does not follow the keys.\n- Filter envelope attack 1 · 2 ms\n- Filter envelope decay 5.5 · 370 ms\n- Filter envelope sustain 3 · 30 %: a soft lift.\n- Amplifier envelope attack 0.5 · 1 ms\n- Amplifier envelope sustain 10 · 100 %\n- Amplifier envelope release 4.2 · 95 ms: quick, full, a short tail.\n- Listen for: a heavy, rolling bass.",
           "set": {
             "vcf.cutoff": 3.4,
             "vcf.env": 1,
@@ -10799,7 +10799,7 @@
         {
           "title": "A soft bark",
           "module": "filter",
-          "why": "A soft bark and a gentle decay.\n- CUTOFF 4.4 · 369 Hz: warm.\n- Filter envelope amount +2: a soft bark.\n- Filter keyboard tracking 1/2: higher chords a little brighter.\n- Filter envelope attack 0 · 1 ms: quick.\n- Filter envelope decay 5.2 · 270 ms\n- Filter envelope sustain 2 · 20 %\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 6.2 · 750 ms\n- Amplifier envelope sustain 3 · 30 %\n- Amplifier envelope release 5 · 220 ms: instant, then a gentle fade.\n- Listen for: mellow, swinging chord stabs.",
+          "why": "A soft bark and a gentle decay.\n- CUTOFF 4.4 · 369 Hz: warm.\n- Filter envelope amount +2: a soft bark.\n- Filter keyboard tracking 1/2: higher chords a little brighter.\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 5.2 · 270 ms\n- Filter envelope sustain 2 · 20 %: quick.\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 6.2 · 750 ms\n- Amplifier envelope sustain 3 · 30 %\n- Amplifier envelope release 5 · 220 ms: instant, then a gentle fade.\n- Listen for: mellow, swinging chord stabs.",
           "set": {
             "vcf.cutoff": 4.4,
             "vcf.env": 2,
@@ -10879,7 +10879,7 @@
         {
           "title": "A bloom",
           "module": "filter",
-          "why": "A soft filter with a gentle bloom.\n- CUTOFF 4.3 · 343 Hz: soft.\n- Filter envelope amount +1.8: a gentle bloom.\n- Filter keyboard tracking 1/2: higher chords a little brighter.\n- Filter envelope attack 3.5 · 46 ms\n- Filter envelope decay 6 · 610 ms: a soft rise that settles.\n- Filter envelope sustain 5 · 50 %\n- Amplifier envelope attack 3 · 27 ms\n- Amplifier envelope sustain 10 · 100 %\n- Amplifier envelope release 5.2 · 270 ms: a soft start, full, a short tail.\n- LFO to oscillator frequency on\n- LFO initial amount 0.3 · 3 %\n- LFO frequency 7 · 3.82 Hz: a little vibrato.\n- Listen for: warm, mellow hymn chords.",
+          "why": "A soft filter with a gentle bloom.\n- CUTOFF 4.3 · 343 Hz: soft.\n- Filter envelope amount +1.8: a gentle bloom.\n- Filter keyboard tracking 1/2: higher chords a little brighter.\n- Filter envelope attack 3.5 · 46 ms\n- Filter envelope decay 6 · 610 ms\n- Filter envelope sustain 5 · 50 %: a soft rise that settles.\n- Amplifier envelope attack 3 · 27 ms\n- Amplifier envelope sustain 10 · 100 %\n- Amplifier envelope release 5.2 · 270 ms: a soft start, full, a short tail.\n- LFO to oscillator frequency on\n- LFO initial amount 0.3 · 3 %: a little vibrato.\n- LFO frequency 7 · 3.82 Hz\n- Listen for: warm, mellow hymn chords.",
           "set": {
             "vcf.cutoff": 4.3,
             "vcf.env": 1.8,
@@ -11279,7 +11279,7 @@
         {
           "title": "Bounce",
           "module": "filter",
-          "why": "A pluck on each note.\n- CUTOFF 3.4 · 181 Hz\n- RESONANCE 3 · 30 %: low, with a ring.\n- Filter envelope amount +2.8: a pluck.\n- Filter keyboard tracking 1/2: the filter follows the notes.\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 4.7 · 160 ms: quick.\n- Filter envelope sustain 1.5 · 15 %\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope sustain 10 · 100 %\n- Amplifier envelope release 3.5 · 46 ms: instant, full, short.\n- Listen for: a bouncing Italo bass.",
+          "why": "A pluck on each note.\n- CUTOFF 3.4 · 181 Hz\n- RESONANCE 3 · 30 %: low, with a ring.\n- Filter envelope amount +2.8: a pluck.\n- Filter keyboard tracking 1/2: the filter follows the notes.\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 4.7 · 160 ms\n- Filter envelope sustain 1.5 · 15 %: quick.\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope sustain 10 · 100 %\n- Amplifier envelope release 3.5 · 46 ms: instant, full, short.\n- Listen for: a bouncing Italo bass.",
           "set": {
             "vcf.cutoff": 3.4,
             "vcf.res": 3,
@@ -11363,7 +11363,7 @@
         {
           "title": "Soar",
           "module": "filter",
-          "why": "A short pluck and a ringing tail.\n- CUTOFF 5 · 566 Hz\n- RESONANCE 2 · 20 %: fairly bright, with a little ring.\n- Filter envelope amount +2.5: a pluck.\n- Filter keyboard tracking FULL: high notes stay bright.\n- Filter envelope attack 0 · 1 ms: quick.\n- Filter envelope decay 5 · 220 ms\n- Filter envelope sustain 2 · 20 %\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 5.5 · 370 ms\n- Amplifier envelope sustain 4 · 40 %\n- Amplifier envelope release 5.5 · 370 ms: instant, with a ringing tail.\n- Listen for: a soaring, ringing arpeggio.",
+          "why": "A short pluck and a ringing tail.\n- CUTOFF 5 · 566 Hz\n- RESONANCE 2 · 20 %: fairly bright, with a little ring.\n- Filter envelope amount +2.5: a pluck.\n- Filter keyboard tracking FULL: high notes stay bright.\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 5 · 220 ms\n- Filter envelope sustain 2 · 20 %: quick.\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 5.5 · 370 ms\n- Amplifier envelope sustain 4 · 40 %\n- Amplifier envelope release 5.5 · 370 ms: instant, with a ringing tail.\n- Listen for: a soaring, ringing arpeggio.",
           "set": {
             "vcf.cutoff": 5,
             "vcf.res": 2,
@@ -11435,7 +11435,7 @@
         {
           "title": "Scream",
           "module": "filter",
-          "why": "Resonance adds a scream.\n- CUTOFF 6.5 · 1.6 kHz: bright.\n- RESONANCE 4 · 40 %: a strong peak.\n- Filter envelope amount +1: a small lift.\n- Filter keyboard tracking FULL: high notes stay bright.\n- Filter envelope decay 5 · 220 ms: quick, and fairly high.\n- Filter envelope sustain 6 · 60 %\n- Glide 0.8 · 26 ms: very short.\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope sustain 10 · 100 %\n- Amplifier envelope release 4 · 77 ms: instant, full, short.\n- Listen for: a screaming, shredding lead.",
+          "why": "Resonance adds a scream.\n- CUTOFF 6.5 · 1.6 kHz: bright.\n- RESONANCE 4 · 40 %: a strong peak.\n- Filter envelope amount +1: a small lift.\n- Filter keyboard tracking FULL: high notes stay bright.\n- Filter envelope decay 5 · 220 ms\n- Filter envelope sustain 6 · 60 %: quick, and fairly high.\n- Glide 0.8 · 26 ms: very short.\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope sustain 10 · 100 %\n- Amplifier envelope release 4 · 77 ms: instant, full, short.\n- Listen for: a screaming, shredding lead.",
           "set": {
             "vcf.cutoff": 6.5,
             "vcf.res": 4,
@@ -11493,7 +11493,7 @@
         {
           "title": "A bounce",
           "module": "filter",
-          "why": "A resonant pluck on each note.\n- CUTOFF 3.4 · 181 Hz\n- RESONANCE 4 · 40 %: low, with a ring.\n- Filter envelope amount +2.6: a pluck.\n- Filter keyboard tracking 1/2: the filter follows the notes.\n- Filter envelope attack 0 · 1 ms: quick.\n- Filter envelope decay 4.8 · 180 ms\n- Filter envelope sustain 1.5 · 15 %\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 5 · 220 ms\n- Amplifier envelope sustain 6 · 60 %\n- Amplifier envelope release 3.6 · 51 ms: short notes.\n- Listen for: a bouncing bassline.",
+          "why": "A resonant pluck on each note.\n- CUTOFF 3.4 · 181 Hz\n- RESONANCE 4 · 40 %: low, with a ring.\n- Filter envelope amount +2.6: a pluck.\n- Filter keyboard tracking 1/2: the filter follows the notes.\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 4.8 · 180 ms\n- Filter envelope sustain 1.5 · 15 %: quick.\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 5 · 220 ms\n- Amplifier envelope sustain 6 · 60 %\n- Amplifier envelope release 3.6 · 51 ms: short notes.\n- Listen for: a bouncing bassline.",
           "set": {
             "vcf.cutoff": 3.4,
             "vcf.res": 4,
@@ -11587,7 +11587,7 @@
         {
           "title": "Pop",
           "module": "filter",
-          "why": "A quick lift and short notes.\n- CUTOFF 5.4 · 752 Hz: fairly bright.\n- Filter envelope amount +1.8: a lift.\n- Filter keyboard tracking 1/2: higher chords brighter.\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 4.8 · 180 ms: quick.\n- Filter envelope sustain 4 · 40 %\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope sustain 10 · 100 %\n- Amplifier envelope release 3.6 · 51 ms: instant, full, short.\n- Listen for: bright, popping chords.",
+          "why": "A quick lift and short notes.\n- CUTOFF 5.4 · 752 Hz: fairly bright.\n- Filter envelope amount +1.8: a lift.\n- Filter keyboard tracking 1/2: higher chords brighter.\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 4.8 · 180 ms\n- Filter envelope sustain 4 · 40 %: quick.\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope sustain 10 · 100 %\n- Amplifier envelope release 3.6 · 51 ms: instant, full, short.\n- Listen for: bright, popping chords.",
           "set": {
             "vcf.cutoff": 5.4,
             "vcf.env": 1.8,
@@ -11664,7 +11664,7 @@
         {
           "title": "Haze",
           "module": "mod",
-          "why": "A slow wobble in pitch and slow envelopes.\n- LFO to oscillator frequency on\n- LFO initial amount 0.6 · 6 %\n- LFO frequency 3.5 · 0.55 Hz: a slow wobble.\n- CUTOFF 5.2 · 652 Hz: soft.\n- Filter envelope amount 0: no movement.\n- Filter keyboard tracking OFF: the filter does not follow the keys.\n- Amplifier envelope attack 5.5 · 370 ms\n- Amplifier envelope sustain 10 · 100 %\n- Amplifier envelope release 7 · 1.7 s: slow in and out.\n- Listen for: chords blurring into a haze.",
+          "why": "A slow wobble in pitch and slow envelopes.\n- LFO to oscillator frequency on\n- LFO initial amount 0.6 · 6 %: a slow wobble.\n- LFO frequency 3.5 · 0.55 Hz\n- CUTOFF 5.2 · 652 Hz: soft.\n- Filter envelope amount 0: no movement.\n- Filter keyboard tracking OFF: the filter does not follow the keys.\n- Amplifier envelope attack 5.5 · 370 ms\n- Amplifier envelope sustain 10 · 100 %\n- Amplifier envelope release 7 · 1.7 s: slow in and out.\n- Listen for: chords blurring into a haze.",
           "set": {
             "lfo.freq": true,
             "lfo.amount": 0.6,
@@ -11744,7 +11744,7 @@
         {
           "title": "A worn speaker",
           "module": "mod",
-          "why": "A gentle wobble in pitch.\n- LFO to oscillator frequency on\n- LFO initial amount 0.5 · 5 %\n- LFO frequency 5 · 1.26 Hz: a gentle wobble.\n- CUTOFF 5 · 566 Hz: soft.\n- Filter envelope amount 0: no movement.\n- Filter keyboard tracking OFF: the filter does not follow the keys.\n- Amplifier envelope attack 3 · 27 ms\n- Amplifier envelope sustain 10 · 100 %\n- Amplifier envelope release 5.5 · 370 ms: a gentle start and end.\n- Listen for: a dreamy, wobbling organ.",
+          "why": "A gentle wobble in pitch.\n- LFO to oscillator frequency on\n- LFO initial amount 0.5 · 5 %: a gentle wobble.\n- LFO frequency 5 · 1.26 Hz\n- CUTOFF 5 · 566 Hz: soft.\n- Filter envelope amount 0: no movement.\n- Filter keyboard tracking OFF: the filter does not follow the keys.\n- Amplifier envelope attack 3 · 27 ms\n- Amplifier envelope sustain 10 · 100 %\n- Amplifier envelope release 5.5 · 370 ms: a gentle start and end.\n- Listen for: a dreamy, wobbling organ.",
           "set": {
             "lfo.freq": true,
             "lfo.amount": 0.5,

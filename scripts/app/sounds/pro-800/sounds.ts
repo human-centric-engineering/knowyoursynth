@@ -83,9 +83,9 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.kbd': 'half',
         },
         notes: {
-          'aenv.decay':
+          'fenv.decay':
             'the sweep starts at its peak the instant you play, then slides down over about half a second. Shorter decay gives a quick zap; longer, a slow vowel-like sweep.',
-          'aenv.release':
+          'fenv.release':
             'held notes settle just above OSC B’s pitch, which keeps a little edge; the release is short.',
           'aenv.sustain':
             'ADSR (attack, decay, sustain, release). Full volume at once, held at full, with a short tail.',
@@ -203,7 +203,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Swell in, fade out',
         module: 'amp',
-        why: 'Both envelopes are slowed right down. ADSR stands for attack, decay, sustain and release: how a sound starts, falls, holds and dies away. Here every chord rises out of nothing and hangs after you let go. Held chords stay a little open and close slowly after release.',
+        why: 'Both envelopes are slowed right down. ADSR stands for attack, decay, sustain and release: how a sound starts, falls, holds and dies away. Here every chord rises out of nothing and hangs after you let go.',
         set: {
           'fenv.attack': 6.5,
           'fenv.decay': 7,
@@ -215,8 +215,9 @@ export const SOUNDS: SoundSpec[] = [
           'aenv.release': 7,
         },
         notes: {
-          'fenv.attack':
+          'fenv.decay':
             'the filter opens slowly and eases back, so brightness swells in with the chord.',
+          'fenv.release': 'held chords stay a little open and close slowly after release.',
           'aenv.attack':
             'the volume fades in over more than half a second, so there is no hard edge. Shorter for a firmer start.',
           'aenv.sustain': 'a slight dip after the swell; held chords stay nearly full.',
@@ -438,10 +439,10 @@ export const SOUNDS: SoundSpec[] = [
           'aenv.release': 3.5,
         },
         notes: {
-          'aenv.decay':
+          'fenv.decay':
             'opens at once and closes within about a tenth of a second. Longer DECAY turns the tick into a “wow”.',
-          'aenv.release': 'held notes go back to almost fully dark.',
-          'aenv.sustain':
+          'fenv.release': 'held notes go back to almost fully dark.',
+          'aenv.release':
             'in ADSR order (attack, decay, sustain, release). Instant start, a small drop, then a very short release.',
         },
         listen:
@@ -552,10 +553,10 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.kbd': 'full',
         },
         notes: {
-          'fenv.decay':
+          'aenv.decay':
             'an instant start, then, with SUSTAIN at 0, a fade to silence over nearly two seconds. Longer DECAY rings longer.',
-          'fenv.release': 'let go early and the note still rings out.',
-          'fenv.attack':
+          'aenv.release': 'let go early and the note still rings out.',
+          'fenv.release':
             'the filter envelope follows the same shape, so the tone darkens as it fades, like a real bell.',
           'vcf.env': 'the strike opens the filter, then it closes back to this.',
           'vcf.kbd':
@@ -620,7 +621,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc1.pw': 4,
         },
         notes: {
-          'osc2.saw':
+          'osc2.pulse':
             'each wave has its own switch, so the sawtooths must go off or they add to the pulses.',
           'osc1.pw': 'a little off square, slightly thinner. OSC B stays square at 5.',
           'osc2.level': 'both fairly low and clean, OSC B a touch quieter.',
@@ -1097,10 +1098,10 @@ export const SOUNDS: SoundSpec[] = [
           'aenv.release': 7.2,
         },
         notes: {
-          'aenv.attack': 'how long the chord takes to close.',
-          'aenv.sustain': 'held chords stay mostly closed.',
-          'aenv.release': 'after you let go the envelope falls and the filter opens again.',
-          'aenv.decay':
+          'fenv.attack': 'how long the chord takes to close.',
+          'fenv.sustain': 'held chords stay mostly closed.',
+          'fenv.release': 'after you let go the envelope falls and the filter opens again.',
+          'aenv.release':
             'in ADSR order (attack, decay, sustain, release). A soft start, full while held, and a release as long as the filter’s, so you hear the reopening.',
         },
         listen:
@@ -1649,7 +1650,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcf.res': 'warm with a vocal edge.',
           'vcf.env': 'a small lift in brightness at the start of each note.',
-          'lfo.rate': 'the LFO (low-frequency oscillator) moves both pitches at a vibrato speed.',
+          'lfo.freq': 'the LFO (low-frequency oscillator) moves both pitches at a vibrato speed.',
           'lfo.amount': 'the depth of the vibrato. The mod wheel adds more.',
           'aenv.release':
             'in ADSR order (attack, decay, sustain, release). A clean start and a short tail.',
@@ -2440,7 +2441,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'pmod.oscb': 'the glassy shine. Above 3 it becomes a clanging bell.',
           'pmod.freqA': 'sends OSC B to OSC A’s pitch.',
-          'pmod.filter': 'the filter envelope and the filter stay out of Poly-Mod.',
+          'pmod.env': 'the filter envelope and the filter stay out of Poly-Mod.',
         },
         listen:
           'a slight ringing on top of the chords. Turn the OSC B amount to 0 and back to hear it.',
@@ -2598,9 +2599,9 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'vcf.env': 'how far each note snaps open.',
-          'aenv.decay': 'opens at once and closes quickly. Short for a click, longer for a “wow”.',
-          'aenv.release': 'held notes close back down.',
-          'aenv.sustain':
+          'fenv.decay': 'opens at once and closes quickly. Short for a click, longer for a “wow”.',
+          'fenv.release': 'held notes close back down.',
+          'aenv.release':
             'in ADSR order (attack, decay, sustain, release). Instant start, held near full, and a very short release.',
         },
         listen: 'the “yow” at the front of every note. Sweep filter DECAY while playing the riff.',
@@ -3085,8 +3086,8 @@ export const SOUNDS: SoundSpec[] = [
           'osc2.level': 3.5,
         },
         notes: {
-          'osc1.saw': 'OSC A swaps its sawtooth for the pulse.',
-          'osc1.pulse': 'well off square, so it is reedy rather than hollow.',
+          'osc1.pulse': 'OSC A swaps its sawtooth for the pulse.',
+          'osc1.pw': 'well off square, so it is reedy rather than hollow.',
           'osc2.pw': 'the same on OSC B.',
           'osc2.freq': 'an octave above OSC A.',
           'osc2.level': 'a little quieter, adding brightness on top.',
@@ -4171,7 +4172,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc2.freq': 7.5,
         },
         notes: {
-          'osc1.saw': 'OSC A plays a pulse.',
+          'osc1.pulse': 'OSC A plays a pulse.',
           'osc1.pw': 'slightly narrow.',
           'osc2.level': 'OSC B’s sawtooth comes in for brightness.',
           'osc2.freq': 'an octave up.',
@@ -4832,7 +4833,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcf.env': 'softened at rest, brighter at the strike.',
           'vcf.kbd': 'high notes stay clear.',
-          'fenv.attack': 'a quick lift that fades.',
+          'fenv.sustain': 'a quick lift that fades.',
           'aenv.release': 'instant, then a slow fade to a low hold.',
         },
         listen: 'chords that sparkle at the start and fade softly.',
@@ -5072,7 +5073,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc1.level': 7,
         },
         notes: {
-          'osc1.saw': 'OSC A plays a pulse.',
+          'osc1.pulse': 'OSC A plays a pulse.',
           'osc1.pw': 'narrow and nasal.',
           'osc1.level': 'above 5 it drives the filter for grit.',
         },
@@ -5198,7 +5199,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'glide.time': 'each note slides briefly into the next.',
-          'lfo.rate': 'a light, steady vibrato.',
+          'lfo.amount': 'a light, steady vibrato.',
           'aenv.release': 'a soft start and end.',
         },
         listen: 'a smooth, singing line.',
@@ -5289,7 +5290,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.cutoff': 'dark at rest.',
           'vcf.env': 'a strong opening.',
           'vcf.kbd': 'higher notes brighter.',
-          'fenv.decay': 'snaps open and falls back.',
+          'fenv.sustain': 'snaps open and falls back.',
           'aenv.release': 'instant, full, short.',
         },
         listen: 'a punchy, barking riff.',
@@ -5587,7 +5588,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcf.env': 'soft, with a gentle lift on each note.',
           'vcf.kbd': 'high notes keep their ring.',
-          'fenv.attack': 'the lift fades over a second.',
+          'fenv.sustain': 'the lift fades over a second.',
           'aenv.release': 'instant, then a long, slow fade.',
         },
         listen: 'notes that ring and overlap, like a piano with the pedal down.',
@@ -5863,7 +5864,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc2.level': 2.5,
         },
         notes: {
-          'osc2.saw': 'OSC B plays a pulse.',
+          'osc2.pulse': 'OSC B plays a pulse.',
           'osc2.freq': 'two octaves up.',
           'osc2.pw': 'narrow, for a thin shine.',
           'osc2.level': 'quiet.',
@@ -6109,7 +6110,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcf.env': 'soft, with a little lift.',
           'vcf.kbd': 'higher notes a little brighter.',
-          'fenv.decay': 'the lift fades slowly.',
+          'fenv.sustain': 'the lift fades slowly.',
           'aenv.release': 'a soft start and a long, slow fade.',
         },
         listen: 'chords that bloom and drift away.',
@@ -6257,7 +6258,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc1.level': 4,
         },
         notes: {
-          'osc1.saw': 'OSC A plays a pulse.',
+          'osc1.pulse': 'OSC A plays a pulse.',
           'osc1.pw': 'narrow and buzzy.',
           'osc1.level': 'a little lower, as the strings overlap.',
         },
@@ -6300,7 +6301,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'bright, with a little peak.',
           'vcf.env': 'a gentle lift on each pluck.',
           'vcf.kbd': 'the filter follows the strings.',
-          'fenv.attack': 'a soft rise and slow settle.',
+          'fenv.sustain': 'a soft rise and slow settle.',
           'aenv.release': 'a soft start, a long ring, a long tail.',
         },
         listen: 'four strings ringing into each other, over and over.',
@@ -6406,7 +6407,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcf.env': 'soft, brighter on the strike.',
           'vcf.kbd': 'high chimes keep their ring.',
-          'fenv.attack': 'the brightness fades slowly.',
+          'fenv.sustain': 'the brightness fades slowly.',
           'aenv.release': 'instant, then a long fade.',
         },
         listen: 'sparse notes ringing out into silence.',
@@ -6520,7 +6521,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.cutoff': 'dark.',
           'vcf.env': 'a small lift on each chord.',
           'vcf.kbd': 'the filter does not follow the keys.',
-          'fenv.decay': 'the lift fades.',
+          'fenv.sustain': 'the lift fades.',
           'aenv.release': 'a quick start and a gentle fade.',
         },
         listen: 'warm, dusty chords on a lazy beat.',
@@ -6906,7 +6907,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'glide.time': 'a quick slide.',
-          'lfo.rate': 'a light vibrato.',
+          'lfo.amount': 'a light vibrato.',
           'aenv.release': 'a short tail.',
         },
         listen: 'a sweet, swaying line.',
@@ -7109,7 +7110,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'bright with an edge.',
           'vcf.env': 'a strike on each hit.',
           'vcf.kbd': 'the filter follows the keys.',
-          'fenv.attack': 'a quick strike.',
+          'fenv.sustain': 'a quick strike.',
           'aenv.release': 'instant and short.',
           'osc1.level': 'past 5, so it drives the filter harder for weight and grit.',
         },
@@ -7172,7 +7173,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc1.pw': 2,
         },
         notes: {
-          'osc1.saw': 'OSC A plays a pulse.',
+          'osc1.pulse': 'OSC A plays a pulse.',
           'osc1.pw': 'thin.',
         },
         listen: 'a thin, reedy tone.',
@@ -7199,7 +7200,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'a glassy ring.',
           'vcf.env': 'a strong tick.',
           'vcf.kbd': 'high notes tick brighter.',
-          'fenv.attack': 'very short.',
+          'fenv.sustain': 'very short.',
           'aenv.release': 'short notes.',
         },
         listen: 'cold, precise ticks.',
@@ -7604,7 +7605,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'dark, with a ring.',
           'vcf.env': 'a big opening.',
           'vcf.kbd': 'the filter follows the line a little.',
-          'fenv.attack': 'a fast snap.',
+          'fenv.sustain': 'a fast snap.',
           'aenv.release': 'tight notes.',
         },
         listen: 'hard, grinding sixteenth notes.',
@@ -7793,7 +7794,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.cutoff': 'dark at rest.',
           'vcf.env': 'a big opening.',
           'vcf.kbd': 'higher stabs brighter.',
-          'fenv.decay': 'quick.',
+          'fenv.sustain': 'quick.',
           'aenv.release': 'instant, full, short.',
         },
         listen: 'tight, barking stabs.',
@@ -7889,7 +7890,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'a little ring.',
           'vcf.env': 'a bright lift.',
           'vcf.kbd': 'the filter follows the keys a little.',
-          'fenv.attack': 'snaps open and shut.',
+          'fenv.sustain': 'snaps open and shut.',
           'aenv.release': 'very short.',
         },
         listen: 'clipped “chk” chords on the off-beat.',
@@ -8042,8 +8043,8 @@ export const SOUNDS: SoundSpec[] = [
           'osc2.fine': -0.4,
         },
         notes: {
-          'osc1.saw': 'OSC A plays a pulse.',
-          'osc1.pulse': 'narrow.',
+          'osc1.pulse': 'OSC A plays a pulse.',
+          'osc1.pw': 'narrow.',
           'osc2.pulse': 'OSC B plays a pulse.',
           'osc2.pw': 'narrow.',
           'osc2.level': 'a little under OSC A.',
@@ -8072,7 +8073,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'a clear honk.',
           'vcf.env': 'a lift on each note.',
           'vcf.kbd': 'higher notes brighter.',
-          'fenv.decay': 'a quick bark.',
+          'fenv.sustain': 'a quick bark.',
           'aenv.release': 'quick, full, short.',
         },
         listen: 'an insistent, honking line.',
@@ -8168,7 +8169,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.cutoff': 'middling.',
           'vcf.env': 'a lift at the start.',
           'vcf.kbd': 'higher chords brighter.',
-          'fenv.decay': 'a quick lift that settles.',
+          'fenv.sustain': 'a quick lift that settles.',
           'aenv.release': 'a quick bow and a long tail.',
         },
         listen: 'chords that hit and hang.',
@@ -8225,7 +8226,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc2.level': 3.5,
         },
         notes: {
-          'osc1.saw': 'OSC A plays a pulse.',
+          'osc1.pulse': 'OSC A plays a pulse.',
           'osc1.pw': 'narrow.',
           'osc2.freq': 'an octave up.',
           'osc2.level': 'a little under OSC A.',
@@ -8346,7 +8347,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.cutoff': 'fairly open.',
           'vcf.env': 'a small lift.',
           'vcf.kbd': 'the filter follows the keys a little.',
-          'fenv.decay': 'quick.',
+          'fenv.sustain': 'quick.',
           'aenv.release': 'instant, full, short.',
         },
         listen: 'a driving, buzzing riff.',
@@ -8430,7 +8431,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'a ring.',
           'vcf.env': 'a strong opening.',
           'vcf.kbd': 'higher notes brighter.',
-          'fenv.decay': 'quick.',
+          'fenv.sustain': 'quick.',
           'aenv.release': 'instant, full, short.',
         },
         listen: 'bright, ringing notes.',
@@ -8529,7 +8530,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'a little ring.',
           'vcf.env': 'a clear lift.',
           'vcf.kbd': 'the octave a little brighter.',
-          'fenv.attack': 'quick.',
+          'fenv.sustain': 'quick.',
           'aenv.release': 'a hit that settles, and a short tail.',
         },
         listen: 'a bright, bouncy line.',
@@ -8621,7 +8622,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.cutoff': 'dark at rest.',
           'vcf.env': 'a big opening.',
           'vcf.kbd': 'higher chords brighter.',
-          'fenv.decay': 'snaps open and settles fairly high.',
+          'fenv.sustain': 'snaps open and settles fairly high.',
           'aenv.release': 'instant, full, a longer tail.',
         },
         listen: 'a pompous, brassy fanfare.',
@@ -8751,7 +8752,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc1.level': 4,
         },
         notes: {
-          'osc1.saw': 'OSC A plays a pulse.',
+          'osc1.pulse': 'OSC A plays a pulse.',
           'osc1.pw': 'narrow.',
           'osc1.level': 'a little lower, small.',
         },
@@ -8857,7 +8858,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcf.env': 'soft, brighter on the strike.',
           'vcf.kbd': 'high notes stay clear.',
-          'fenv.attack': 'a quick strike.',
+          'fenv.sustain': 'a quick strike.',
           'aenv.release': 'instant, then a quick fade.',
         },
         listen: 'a bouncing marimba-like hook.',
@@ -9027,7 +9028,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'a little ring.',
           'vcf.env': 'a small lift.',
           'vcf.kbd': 'the filter follows the line.',
-          'fenv.attack': 'quick.',
+          'fenv.sustain': 'quick.',
           'aenv.release': 'a hit that drops and a short tail.',
         },
         listen: 'a bright, bouncing, skipping bass.',
@@ -9175,7 +9176,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc2.fine': 0.3,
         },
         notes: {
-          'osc1.saw': 'OSC A plays a pulse.',
+          'osc1.pulse': 'OSC A plays a pulse.',
           'osc1.pw': 'narrow.',
           'osc2.level': 'OSC B’s sawtooth joins.',
           'osc2.fine': 'a few cents sharp.',
@@ -9488,7 +9489,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'a ring.',
           'vcf.env': 'a strong opening.',
           'vcf.kbd': 'the filter follows the line.',
-          'fenv.attack': 'quick.',
+          'fenv.sustain': 'quick.',
           'aenv.release': 'a hit that settles and a short tail.',
         },
         listen: 'a springy, bouncing bass.',
@@ -9585,7 +9586,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcf.env': 'bright on the strike.',
           'vcf.kbd': 'high notes stay bright.',
-          'fenv.attack': 'the brightness falls.',
+          'fenv.sustain': 'the brightness falls.',
           'aenv.release': 'instant, then a ring.',
         },
         listen: 'bright, shimmering strikes in a fast, interlocking line.',
@@ -9765,7 +9766,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcf.env': 'soft, brighter on the strike.',
           'vcf.kbd': 'high notes stay clear.',
-          'fenv.attack': 'a quick strike.',
+          'fenv.sustain': 'a quick strike.',
           'aenv.release': 'instant and short, with a little ring.',
         },
         listen: 'a dark, glassy melody.',
@@ -9911,7 +9912,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'strong, so the filter rings.',
           'vcf.env': 'a quick strike.',
           'vcf.kbd': 'the ring follows the key.',
-          'fenv.attack': 'very short.',
+          'fenv.sustain': 'very short.',
           'aenv.release': 'very short.',
         },
         listen: 'a bright, woody click.',
@@ -9985,7 +9986,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'strong.',
           'vcf.env': 'a clear pluck.',
           'vcf.kbd': 'the filter follows the notes.',
-          'fenv.attack': 'short.',
+          'fenv.sustain': 'short.',
           'aenv.release': 'short notes.',
         },
         listen: 'a resonant, ticking stream.',
@@ -10101,7 +10102,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.cutoff': 'soft.',
           'vcf.env': 'a little lift.',
           'vcf.kbd': 'higher notes a little brighter.',
-          'fenv.decay': 'a quick lift.',
+          'fenv.sustain': 'a quick lift.',
           'aenv.release': 'a soft start, and a tail that joins the notes.',
         },
         listen: 'a gentle, rippling stream.',
@@ -10192,7 +10193,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'a ring.',
           'vcf.env': 'a clear pluck.',
           'vcf.kbd': 'the filter follows the notes.',
-          'fenv.attack': 'quick.',
+          'fenv.sustain': 'quick.',
           'aenv.release': 'short notes with a little ring.',
         },
         listen: 'bubbling notes.',
@@ -10298,7 +10299,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcf.env': 'bright, brighter on each note.',
           'vcf.kbd': 'high notes stay bright.',
-          'fenv.attack': 'quick.',
+          'fenv.sustain': 'quick.',
           'aenv.release': 'quick, with a ringing tail.',
         },
         listen: 'notes glistening into each other.',
@@ -10392,7 +10393,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'a gentle ring.',
           'vcf.env': 'a little lift.',
           'vcf.kbd': 'high notes stay clear.',
-          'fenv.attack': 'quick.',
+          'fenv.sustain': 'quick.',
           'aenv.release': 'quick, with a long ring.',
           'out.volume': 'a little lower, as the ringing notes pile up.',
         },
@@ -10480,7 +10481,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcf.env': 'soft, brighter on each pluck.',
           'vcf.kbd': 'high notes stay bright.',
-          'fenv.attack': 'a quick pluck.',
+          'fenv.sustain': 'a quick pluck.',
           'aenv.release': 'instant, with a long ring.',
         },
         listen: 'a soft harp running up and down.',
@@ -10576,7 +10577,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'glide.time': 'a quick slide.',
-          'lfo.rate': 'a light vibrato.',
+          'lfo.amount': 'a light vibrato.',
           'aenv.release': 'a short tail.',
         },
         listen: 'a lively, punchy lead.',
@@ -10632,7 +10633,7 @@ export const SOUNDS: SoundSpec[] = [
           'lfo.rate': 6.2,
         },
         notes: {
-          'osc1.saw': 'OSC A plays a pulse.',
+          'osc1.pulse': 'OSC A plays a pulse.',
           'osc1.pw': 'narrow.',
           'lfo.pw': 'the LFO moves the pulse width.',
           'lfo.amount': 'a deep sweep.',
@@ -10738,7 +10739,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'a little ring.',
           'vcf.env': 'a lift.',
           'vcf.kbd': 'high notes stay bright.',
-          'fenv.attack': 'quick.',
+          'fenv.sustain': 'quick.',
           'aenv.release': 'short notes.',
         },
         listen: 'a cheerful, bouncing hook.',
@@ -10818,7 +10819,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'a ring.',
           'vcf.env': 'a sharp pluck.',
           'vcf.kbd': 'high notes stay bright.',
-          'fenv.attack': 'quick.',
+          'fenv.sustain': 'quick.',
           'aenv.release': 'instant, with a long ring.',
         },
         listen: 'a twangy pluck that rings out.',
@@ -10906,7 +10907,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'a ring.',
           'vcf.env': 'a strong snap.',
           'vcf.kbd': 'high strings snap brighter.',
-          'fenv.attack': 'very quick.',
+          'fenv.sustain': 'very quick.',
           'aenv.release': 'short.',
         },
         listen: 'a fast, snappy roll.',
@@ -10969,7 +10970,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc2.level': 2.5,
         },
         notes: {
-          'osc2.saw': 'OSC B plays a pulse.',
+          'osc2.pulse': 'OSC B plays a pulse.',
           'osc2.pw': 'narrow.',
           'osc2.freq': 'two octaves up.',
           'osc2.level': 'quiet.',
@@ -10995,7 +10996,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcf.env': 'fairly bright, brighter on the pluck.',
           'vcf.kbd': 'high notes stay bright.',
-          'fenv.attack': 'quick.',
+          'fenv.sustain': 'quick.',
           'aenv.release': 'instant and quick, with a short ring.',
         },
         listen: 'clear, bright repeated notes.',
@@ -11141,7 +11142,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'a ring.',
           'vcf.env': 'a strike.',
           'vcf.kbd': 'the ring follows the note.',
-          'fenv.attack': 'a strike that fades.',
+          'fenv.release': 'a strike that fades.',
           'aenv.release': 'instant, then a very long fade.',
         },
         listen: 'a ping dying away into silence.',
@@ -11629,7 +11630,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcf.env': 'bright on the strike.',
           'vcf.kbd': 'high notes stay bright.',
-          'fenv.attack': 'quick.',
+          'fenv.sustain': 'quick.',
           'aenv.release': 'instant, then a fade.',
         },
         listen: 'a sunny, bell-like melody.',
@@ -11876,9 +11877,9 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.cutoff': 'soft.',
           'vcf.env': 'a small lift.',
           'vcf.kbd': 'the filter follows the melody.',
-          'fenv.decay': 'a quick puff.',
+          'fenv.sustain': 'a quick puff.',
           'aenv.release': 'a soft start and a short tail.',
-          'lfo.rate': 'a slight vibrato.',
+          'lfo.amount': 'a slight vibrato.',
         },
         listen: 'a breathy pipe melody.',
       },
@@ -11953,7 +11954,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'glide.time': 'each note bends in.',
-          'fenv.decay': 'the breath brightens as the note swells.',
+          'fenv.sustain': 'the breath brightens as the note swells.',
           'aenv.release': 'a slow swell and a breathy end.',
         },
         listen: 'notes that bend and swell like breath.',
@@ -12033,7 +12034,7 @@ export const SOUNDS: SoundSpec[] = [
           'aenv.release': 4.2,
         },
         notes: {
-          'lfo.rate': 'a quick vibrato.',
+          'lfo.amount': 'a quick vibrato.',
           'glide.time': 'a short bend into each note.',
           'aenv.release': 'a soft start and a short tail.',
         },
@@ -12151,7 +12152,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'aenv.release': 'a soft start, full, a short tail.',
-          'lfo.rate': 'a slight vibrato.',
+          'lfo.amount': 'a slight vibrato.',
         },
         listen: 'strings bowing smoothly from chord to chord.',
       },
@@ -12245,7 +12246,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.cutoff': 'dark at rest.',
           'vcf.env': 'a clear opening.',
           'vcf.kbd': 'the filter does not follow the keys.',
-          'fenv.decay': 'a slow rise that holds.',
+          'fenv.sustain': 'a slow rise that holds.',
           'aenv.release': 'a slow swell and a long tail.',
         },
         listen: 'chords that ache and swell.',
@@ -12326,7 +12327,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcf.cutoff': 'open.',
           'vcf.kbd': 'the filter does not follow the keys.',
-          'lfo.rate': 'a very slight shimmer.',
+          'lfo.amount': 'a very slight shimmer.',
           'aenv.release': 'a slow swell, full, a long tail.',
         },
         listen: 'a still, peaceful glow.',
@@ -12407,7 +12408,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcf.env': 'soft, with a lift on each note.',
           'vcf.kbd': 'high notes stay clear.',
-          'fenv.attack': 'the lift fades slowly.',
+          'fenv.sustain': 'the lift fades slowly.',
           'aenv.release': 'instant, then a long fade, and a long ring after.',
         },
         listen: 'notes that ring and blur, like a pedalled piano.',
@@ -12509,7 +12510,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.cutoff': 'middling.',
           'vcf.env': 'a bite on each chord.',
           'vcf.kbd': 'higher notes brighter.',
-          'fenv.attack': 'quick.',
+          'fenv.sustain': 'quick.',
           'aenv.release': 'short, bowed notes.',
         },
         listen: 'shivering, repeated chords.',
@@ -12589,7 +12590,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'bright, with a shriek.',
           'vcf.env': 'a bite.',
           'vcf.kbd': 'the filter follows the notes.',
-          'fenv.attack': 'quick.',
+          'fenv.sustain': 'quick.',
           'aenv.release': 'short stabs.',
         },
         listen: 'shrieking, stabbing strings.',
@@ -12754,10 +12755,10 @@ export const SOUNDS: SoundSpec[] = [
           'aenv.release': 6.8,
         },
         notes: {
-          'lfo.rate': 'a gentle waver.',
+          'lfo.amount': 'a gentle waver.',
           'vcf.env': 'soft, with a lift on each note.',
           'vcf.kbd': 'high notes stay clear.',
-          'fenv.decay': 'the lift fades.',
+          'fenv.sustain': 'the lift fades.',
           'aenv.release': 'a quick start and a gentle, ringing fade.',
         },
         listen: 'warm notes wavering and overlapping.',
@@ -13006,7 +13007,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.cutoff': 'dark.',
           'vcf.env': 'a little lift.',
           'vcf.kbd': 'the filter does not follow the keys.',
-          'fenv.decay': 'a soft lift.',
+          'fenv.sustain': 'a soft lift.',
           'aenv.release': 'quick, full, a short tail.',
         },
         listen: 'a heavy, rolling bass.',
@@ -13090,7 +13091,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.cutoff': 'warm.',
           'vcf.env': 'a soft bark.',
           'vcf.kbd': 'higher chords a little brighter.',
-          'fenv.attack': 'quick.',
+          'fenv.sustain': 'quick.',
           'aenv.release': 'instant, then a gentle fade.',
         },
         listen: 'mellow, swinging chord stabs.',
@@ -13184,9 +13185,9 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.cutoff': 'soft.',
           'vcf.env': 'a gentle bloom.',
           'vcf.kbd': 'higher chords a little brighter.',
-          'fenv.decay': 'a soft rise that settles.',
+          'fenv.sustain': 'a soft rise that settles.',
           'aenv.release': 'a soft start, full, a short tail.',
-          'lfo.rate': 'a little vibrato.',
+          'lfo.amount': 'a little vibrato.',
         },
         listen: 'warm, mellow hymn chords.',
       },
@@ -13664,7 +13665,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'low, with a ring.',
           'vcf.env': 'a pluck.',
           'vcf.kbd': 'the filter follows the notes.',
-          'fenv.decay': 'quick.',
+          'fenv.sustain': 'quick.',
           'aenv.release': 'instant, full, short.',
         },
         listen: 'a bouncing Italo bass.',
@@ -13764,7 +13765,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'fairly bright, with a little ring.',
           'vcf.env': 'a pluck.',
           'vcf.kbd': 'high notes stay bright.',
-          'fenv.attack': 'quick.',
+          'fenv.sustain': 'quick.',
           'aenv.release': 'instant, with a ringing tail.',
         },
         listen: 'a soaring, ringing arpeggio.',
@@ -13848,7 +13849,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'a strong peak.',
           'vcf.env': 'a small lift.',
           'vcf.kbd': 'high notes stay bright.',
-          'fenv.decay': 'quick, and fairly high.',
+          'fenv.sustain': 'quick, and fairly high.',
           'glide.time': 'very short.',
           'aenv.release': 'instant, full, short.',
         },
@@ -13913,7 +13914,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'low, with a ring.',
           'vcf.env': 'a pluck.',
           'vcf.kbd': 'the filter follows the notes.',
-          'fenv.attack': 'quick.',
+          'fenv.sustain': 'quick.',
           'aenv.release': 'short notes.',
         },
         listen: 'a bouncing bassline.',
@@ -14020,7 +14021,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.cutoff': 'fairly bright.',
           'vcf.env': 'a lift.',
           'vcf.kbd': 'higher chords brighter.',
-          'fenv.decay': 'quick.',
+          'fenv.sustain': 'quick.',
           'aenv.release': 'instant, full, short.',
         },
         listen: 'bright, popping chords.',
@@ -14106,7 +14107,7 @@ export const SOUNDS: SoundSpec[] = [
           'aenv.release': 7,
         },
         notes: {
-          'lfo.rate': 'a slow wobble.',
+          'lfo.amount': 'a slow wobble.',
           'vcf.cutoff': 'soft.',
           'vcf.env': 'no movement.',
           'vcf.kbd': 'the filter does not follow the keys.',
@@ -14198,7 +14199,7 @@ export const SOUNDS: SoundSpec[] = [
           'aenv.release': 5.5,
         },
         notes: {
-          'lfo.rate': 'a gentle wobble.',
+          'lfo.amount': 'a gentle wobble.',
           'vcf.cutoff': 'soft.',
           'vcf.env': 'no movement.',
           'vcf.kbd': 'the filter does not follow the keys.',

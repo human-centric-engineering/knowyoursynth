@@ -49,7 +49,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc2.pitch': 0.12,
         },
         notes: {
-          'mix.osc1': 'both sawtooths (SHAPE at the middle), equally loud.',
+          'mix.osc2': 'both sawtooths (SHAPE at the middle), equally loud.',
           'osc2.pitch':
             'a few cents sharp. The two waves drift in and out of step, so each note slowly swirls.',
         },
@@ -181,7 +181,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc2.pitch': -0.08,
         },
         notes: {
-          'mix.osc1': 'both sawtooths, which are full of the harmonics brass has.',
+          'mix.osc2': 'both sawtooths, which are full of the harmonics brass has.',
           'osc2.pitch': 'a touch flat of Oscillator 1, for thickness.',
         },
         listen: 'a full, raw buzz.',
@@ -336,7 +336,7 @@ export const SOUNDS: SoundSpec[] = [
           'fx.misc': 3,
         },
         notes: {
-          'glide.time': 'each note slides briefly into the next.',
+          'fx.on': 'each note slides briefly into the next.',
           'fx.misc': 'a few echoes behind the line.',
         },
         listen: 'a lead that sings and trails off.',
@@ -801,7 +801,7 @@ export const SOUNDS: SoundSpec[] = [
           'mix.osc1': 9,
         },
         notes: {
-          'mix.osc1': 'up loud, since each pluck is short.',
+          'osc1.shape': 'up loud, since each pluck is short.',
         },
         listen: 'a woody, slightly nasal buzz.',
       },
@@ -922,7 +922,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc1.shape': 'the note itself.',
-          'mix.osc2': 'an octave above.',
+          'osc2.octave': 'an octave above.',
           'mix.sub': 'an octave below.',
           'vcf.cutoff': 'the filter stays out of the way.',
         },
@@ -3704,7 +3704,7 @@ export const SOUNDS: SoundSpec[] = [
           'rev.decay': 5,
         },
         notes: {
-          'glide.time': 'long slides between notes',
+          'rev.on': 'long slides between notes',
         },
         listen: 'notes sailing between pitches.',
       },
