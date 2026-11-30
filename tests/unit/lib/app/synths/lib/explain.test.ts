@@ -148,6 +148,15 @@ describe('explainCable: pitch group', () => {
     expect(r?.hear).toContain('classic sync sweep');
   });
 
+  it('a weakly synced oscillator still moves in pitch', () => {
+    const weakDef = withEngine((_v, base) => ({
+      osc: base.osc.map((o, i) => (i === 0 ? { ...o, syncTo: 1, syncWeak: 0.03 } : o)),
+    }));
+    const r = explainCable(weakDef, 'env1.out', 'pitch1.in', weakDef.init, []);
+    expect(r?.hear).not.toContain('hard-synced');
+    expect(r?.hear).not.toContain('classic sync sweep');
+  });
+
   it('kbd forward, a whole number of semitones: wide leaping patterns, not backwards', () => {
     const r = explainCable(def, 'kbd.out', 'pitch.in', v, []);
     expect(r?.hear).toContain('Each key is now exactly 2 semitones from the next');

@@ -138,6 +138,19 @@ describe('waveStory — pitch and width', () => {
     expect(text).toContain('ignores the keyboard');
   });
 
+  it('says a weakly synced oscillator is pulled into step, not restarted', () => {
+    const def = withExtra((p) => {
+      const osc = [...p.osc];
+      osc[1] = { ...osc[1], syncTo: 0, syncWeak: 0.03 };
+      return { ...p, osc };
+    });
+    const story = waveStory(def, { ...def.init, 'mix.osc2': 5 }, [], 0);
+    const text = story.stages.find((s) => s.id === 'pitch')?.text ?? '';
+
+    expect(text).toContain('weakly synced');
+    expect(text).not.toContain('hard-synced');
+  });
+
   it('reports the gap in semitones for a wide, non-octave spread', () => {
     const def = makeMiniD();
     const story = waveStory(def, { ...def.init, 'mix.osc2': 5, 'osc2.detune': 7 }, [], 0);

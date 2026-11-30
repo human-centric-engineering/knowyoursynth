@@ -105,53 +105,66 @@ describe('the band-pass filter beside the main one (bpf)', () => {
 });
 
 describe('weak sync (syncWeak)', () => {
-  /** Oscillator 2 alone, a saw `semi` semitones from Oscillator 1 (A5, 880 Hz), synced to it as `sync` says. */
-  const slave = (semi: number, sync: Partial<OscParams>): Float32Array =>
+  const LONG = 2 * SR;
+  /** Oscillator 2 alone, `mix` `semi` semitones from Oscillator 1 (A5, 880 Hz), synced to it as `sync` says. */
+  const slave = (
+    semi: number,
+    sync: Partial<OscParams>,
+    mix: OscParams['mix'] = { saw: 1 }
+  ): Float32Array =>
     render(
       monoParams({
         osc: [
           { level: 0, mix: { saw: 1 }, semi: 0 },
-          { level: 0.5, mix: { saw: 1 }, semi, ...sync },
+          { level: 0.5, mix, semi, ...sync },
         ],
         filter: OPEN,
         vca: OPEN_VCA,
       }),
-      { sr: SR, len: LEN, events: held(81) }
+      { sr: SR, len: LONG, events: held(81) }
     ).out;
-  /** Cycles a second, over the last three quarters of a second. */
-  const hz = (b: Float32Array) => upCrossings(b, 250, 1000) / 0.75;
+  /** Cycles a second, over the last 1.75 seconds: read to about half a hertz. */
+  const hz = (b: Float32Array) => upCrossings(b, 250, 2000) / 1.75;
   const weak = { syncTo: 0, syncWeak: 0.03 };
 
   it('locks a slave tuned just off unison to its master', () => {
-    // Arrange + Act: 0.3 semitones sharp, free and weakly synced
-    const free = hz(slave(0.3, {}));
-    const locked = hz(slave(0.3, weak));
+    // Arrange + Act: 0.2 semitones sharp, free and weakly synced
+    const free = hz(slave(0.2, {}));
+    const locked = hz(slave(0.2, weak));
 
-    // Assert: free it runs at its own 895 Hz; synced, at the master's 880
-    expect(free).toBeGreaterThan(892);
-    expect(Math.abs(locked - 880)).toBeLessThanOrEqual(2);
+    // Assert: free it runs at its own 890 Hz; synced, at the master's 880
+    expect(free).toBeGreaterThan(888);
+    expect(Math.abs(locked - 880)).toBeLessThanOrEqual(0.7);
   });
 
   it('locks a slave tuned just off a fifth at the fifth', () => {
-    // Arrange + Act: 7.1 semitones, a tenth sharp of a fifth
-    const free = hz(slave(7.1, {}));
-    const locked = hz(slave(7.1, weak));
+    // Arrange + Act: 7.05 semitones, a little sharp of a true fifth
+    const free = hz(slave(7.05, {}));
+    const locked = hz(slave(7.05, weak));
 
-    // Assert: 1328 Hz free; 1320, three cycles to the master's two, synced
-    expect(free).toBeGreaterThan(1325);
-    expect(Math.abs(locked - 1320)).toBeLessThanOrEqual(2);
+    // Assert: 1322 Hz free; 1320, three cycles to the master's two, synced
+    expect(free).toBeGreaterThan(1321.5);
+    expect(Math.abs(locked - 1320)).toBeLessThanOrEqual(0.7);
   });
 
   it('leaves a slave between whole-number ratios at its own pitch', () => {
-    // Arrange + Act: 3.5 semitones, nowhere near a simple ratio
+    // Arrange + Act: 3.5 semitones, near no ratio it can hold (11:9 is 1.7 Hz below it)
     const free = hz(slave(3.5, {}));
     const weakly = hz(slave(3.5, weak));
     const hard = hz(slave(3.5, { syncTo: 0 }));
 
     // Assert: weak sync keeps its 1077 Hz, where hard sync takes the master's 880
-    expect(Math.abs(free - 1077)).toBeLessThanOrEqual(2);
-    expect(Math.abs(weakly - free)).toBeLessThanOrEqual(4);
-    expect(Math.abs(hard - 880)).toBeLessThanOrEqual(2);
+    expect(Math.abs(free - 1077.3)).toBeLessThanOrEqual(0.7);
+    expect(Math.abs(weakly - free)).toBeLessThanOrEqual(0.7);
+    expect(Math.abs(hard - 880)).toBeLessThanOrEqual(0.7);
+  });
+
+  it('keeps the sub-octave an octave below a locked slave', () => {
+    // Arrange + Act: the slave's sub-octave square alone, locked from the sharp side
+    const sub = hz(slave(0.2, weak, { sub: 1 }));
+
+    // Assert: half the master's 880 Hz, since a pull is no restart for the sub to count
+    expect(Math.abs(sub - 440)).toBeLessThanOrEqual(0.7);
   });
 });
 
@@ -182,6 +195,31 @@ describe('envelope trigger sources lfo and none, and Envelope 3 its own', () => 
     expect(allFinite(out)).toBe(true);
     expect(Math.max(...windows)).toBeGreaterThan(0.1);
     expect(Math.abs(opens - 4)).toBeLessThanOrEqual(1);
+  });
+
+  it('does not restart an envelope on the LFO when a key is struck', () => {
+    // Arrange: Envelope 1 on the LFO's square (1 Hz, high for the first half second), its sustain low, so a restart
+    // would be heard as the attack's rise back to full
+    const run = (events: Timed[]) =>
+      render(
+        monoParams({
+          osc: [{ level: 0.5, mix: { saw: 1 }, semi: 0 }],
+          filter: OPEN,
+          env1: { a: 0.02, d: 0.05, s: 0.3, r: 0.05 },
+          vca: { envSrc: 'env1', bias: 0 },
+          lfo: { rate: 1, mix: { tri: 1 }, keySync: false },
+          trig: { retrig: true, drone: false, repeat: false, src: ['lfo', 'gate'] },
+        }),
+        { sr: SR, len: SR / 2, events }
+      ).out;
+
+    // Act: the same run with and without a key struck at 0.3 s
+    const alone = rms(run([]), ms(320), ms(400));
+    const struck = rms(run([[ms(300), { type: 'noteOn', n: 60, v: 0.9 }]]), ms(320), ms(400));
+
+    // Assert: still at its sustain, not back at the top of the attack
+    expect(alone).toBeGreaterThan(0.02);
+    expect(struck / alone).toBeLessThan(1.15);
   });
 
   it('never fires an envelope on none, key or no key', () => {

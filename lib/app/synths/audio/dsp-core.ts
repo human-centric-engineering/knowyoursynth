@@ -574,6 +574,8 @@ const SS_DETUNE = [-0.11002313, -0.06288439, -0.01952356, 0.01991221, 0.06216538
 const SS_PHASE0 = [0.13, 0.71, 0.37, 0.89, 0.52, 0.26];
 /** `mix.ovt`: the level of the added harmonic against the triangle (reasoned, not measured). */
 const OVT_HARM = 0.6;
+/** Weak sync's pull: how much of the way to its cycle's start or end an oscillator inside the window is moved. */
+const WEAK_PULL = 0.5;
 /** Where a 1-SHOT LFO holds: just short of half a cycle, so the triangle and square stay at their top. */
 const LFO_HALF = 0.5 - 1e-9;
 /** `mix.vpm`: the phase-modulation index in radians at MOD DEPTH 1, and the feedback's at FEEDBACK 1 (both reasoned). */
@@ -1223,9 +1225,13 @@ function createVoice(
     volT = p.volume == null ? 0.7 : p.volume;
     noiseLT = p.noise ? p.noise.level : 0;
     wheel = p.wheel || 0;
+    const tSrc = p.trig.src;
     [p.env1, p.env2, p.env3].forEach((e, i) => {
       if (!e) return;
       const t = env[i];
+      // an envelope on the LFO's square (`trig.src` 'lfo') answers that alone: a key does not restart it. Envelope 3
+      // with no source of its own goes with Envelope 2's
+      const src = tSrc ? (tSrc[i] ?? (i === 2 ? tSrc[1] : undefined)) : undefined;
       t.a = e.a;
       t.d = e.d;
       t.s = e.s;
@@ -1252,7 +1258,7 @@ function createVoice(
       t.loop = !!e.loop;
       t.loopAll = !!e.loop && !!e.loopAll;
       t.freeze = !!e.freeze;
-      t.free = !!e.free;
+      t.free = !!e.free || src === 'lfo';
     });
     if (first) {
       cutLog = cutLogT;
@@ -2314,8 +2320,9 @@ function createVoice(
       // A per-envelope gate jack (dest gate1 / gate2) fires just its own envelope, separately from the keyboard —
       // the MS-20's EG1 TRIG IN. Those dests are normalled to the key gate, so with nothing patched there is
       // nothing to tell apart and the shared gate input is what counts.
-      const own = k === 0 ? DI.gate1 : DI.gate2;
-      on = cabled[own] ? ev(own) > 0.5 : ev(DI.gateIn) > 0.5;
+      // Envelope 3 has no gate jack of its own: it takes the shared gate input
+      const own = k === 0 ? DI.gate1 : k === 1 ? DI.gate2 : -1;
+      on = own >= 0 && cabled[own] ? ev(own) > 0.5 : ev(DI.gateIn) > 0.5;
     }
     return on && rep;
   }
@@ -2405,7 +2412,10 @@ function createVoice(
     // peak at unit gain (the SVF's band-pass times k)
     const bpfP = p.bpf || null;
     const bpfG = bpfP
-      ? Math.tan((Math.PI * Math.min(Math.max(bpfP.cutoff || 1000, 20), sr * 0.45)) / sr)
+      ? Math.tan(
+          (Math.PI * Math.min(Math.max(bpfP.cutoff == null ? 1000 : bpfP.cutoff, 20), sr * 0.45)) /
+            sr
+        )
       : 0;
     const bpfK = bpfP ? 1 / (0.7 * Math.pow(22, Math.min(Math.max(bpfP.res || 0, 0), 1))) : 0;
     const bpfA1 = bpfP ? 1 / (1 + bpfG * (bpfG + bpfK)) : 0,
@@ -2717,16 +2727,13 @@ function createVoice(
       S[SI.env1v] = S[SI.env1] * vel;
       S[SI.env2v] = S[SI.env2] * vel;
       // Envelope 3 fires with Envelope 2, unless `trig.src` gives it a source of its own
-      if (p.env3)
-        S[SI.env3] = runEnv(
-          env[2],
-          trigSrc && trigSrc[2] ? gateFor(tr, 2, trigSrc[2], rep, sqV) : g2
-        );
+      const g3 = trigSrc && trigSrc[2] ? gateFor(tr, 2, trigSrc[2], rep, sqV) : g2;
+      if (p.env3) S[SI.env3] = runEnv(env[2], g3);
       retrigFlag = false;
       if (pn) {
         // a note's envelope opens and closes with its own key only (another key struck does not restart it), on the
         // VCA's envelope gate, so a trigger source or repeat still pulses it
-        const gv = pnEnv === env[0] ? g1 : g2;
+        const gv = pnEnv === env[0] ? g1 : pnEnv === env[2] ? g3 : g2;
         // the VCA follows the loudest note; opened with no key down (a drone, a trigger source or a gate cable, for the
         // noise and the oscillators off the keyboard) it follows the shared envelope as before, until a key comes
         if (held.length) pnFree = false;
@@ -2879,13 +2886,18 @@ function createVoice(
           const o = osc[k];
           if (o.syncTo >= 0 && o.syncTo < nOsc && osc[o.syncTo].wrapped) {
             const since = osc[o.syncTo].wrapFrac * o.inc;
-            // weak sync (`syncW`): only when, at the moment its master's cycle began, it was near its own cycle's start
-            // or end, so it locks at whole-number ratios close to its tuning and is left alone elsewhere
-            let at = o.phase - since;
-            if (at < 0) at += 1;
-            if (!o.syncW || at < o.syncW || at > 1 - o.syncW) {
+            if (!o.syncW) {
               o.phase = since;
               if (!o.wrapped) o.subSt ^= 1;
+            } else {
+              // weak sync (`syncW`): where it was at the moment its master's cycle began; within the window of its own
+              // start or end it is pulled half way to it. That never crosses a cycle's end, so it is no restart (nothing
+              // for the anti-aliasing or the sub-octave to count), and it holds the oscillator in step at whole-number
+              // ratios close to its tuning while leaving it free between them
+              let at = o.phase - since;
+              if (at < 0) at += 1;
+              if (at < o.syncW) o.phase -= WEAK_PULL * at;
+              else if (at > 1 - o.syncW) o.phase += WEAK_PULL * (1 - at);
             }
           }
           const ph = o.phase,

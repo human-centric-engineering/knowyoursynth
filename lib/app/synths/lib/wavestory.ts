@@ -323,7 +323,11 @@ function pitchText(def: SynthDef, p: StoryParams): string {
       );
   }
   const sync = src.find((s) => (s.o.syncTo ?? -1) >= 0);
-  if (sync)
+  if (sync && sync.o.syncWeak)
+    bits.push(
+      `${sync.name} is weakly synced: tuned close to a simple interval with its master it is pulled into step and holds still on the screen, and tuned between them it runs free.`
+    );
+  else if (sync)
     bits.push(
       `${sync.name} is hard-synced: it is restarted by its master every cycle, so its shape is cut off part-way through and the trace keeps a fixed number of cycles across the screen however far you tune it.`
     );
@@ -375,7 +379,13 @@ function filterText(def: SynthDef, p: StoryParams): string {
   const morph = f.morph ?? NaN;
   const fm = f.mode === 'morph' ? (morph < 0.3 ? 'lp' : morph > 0.7 ? 'hp' : 'notch') : f.mode;
   const mode = MODE_WORD[fm] || fm;
-  const kind = f.type === 'ladder' ? '24 dB ladder' : 'state-variable';
+  // the ladder's high-pass taken after one stage (`hpPoles: 1`, the MS-5) is 6 dB, not 24
+  const kind =
+    f.type !== 'ladder'
+      ? 'state-variable'
+      : fm === 'hp' && f.hpPoles === 1
+        ? '6 dB ladder'
+        : '24 dB ladder';
   const bits = [`The ${kind} filter is ${mode} at ${hz(f.cutoff)}.`];
   if (fm === 'lp')
     bits.push(

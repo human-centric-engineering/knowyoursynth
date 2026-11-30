@@ -1636,10 +1636,10 @@ export interface OscParams {
   /** Index of the master oscillator for hard sync, or −1 (default). */
   syncTo?: number;
   /**
-   * Weak sync with `syncTo` (the SH-5's SYNC WEAK), 0..0.5: at each cycle of its master the oscillator restarts only
-   * when it is within this fraction of a cycle of its own start or end. So it locks to the master at whole-number
-   * ratios near where it is tuned (a fifth every second master cycle), with no beating, and runs free between them,
-   * where hard sync would make it a sync sound. Absent or 0: hard sync. The window is reasoned, not measured.
+   * Weak sync with `syncTo` (the SH-5's SYNC WEAK), 0..0.5: at each cycle of its master, an oscillator within this
+   * fraction of a cycle of its own start or end is pulled half way to it, never restarted. So it locks to the master at
+   * whole-number ratios near where it is tuned (a fifth every second master cycle), with no beating, and runs free
+   * between them, where hard sync would make it a sync sound. Absent or 0: hard sync. Reasoned, not measured.
    */
   syncWeak?: number;
   /**
@@ -1951,8 +1951,9 @@ export interface GlideParams {
 
 /**
  * What fires an envelope: dest `gateIn`, a pulse on each rise of `trigIn` (or each note), `envClk`, LFO 1's square
- * (`'lfo'`: high for its first half cycle, key or no key, as `envClk` is), or nothing (`'none'`: an external trigger
- * jack with nothing in it).
+ * (`'lfo'`: high for its first half cycle, key or no key, as `envClk` is, and a key does not restart it), or nothing
+ * (`'none'`: an external trigger jack with nothing in it). `'lfo'` with no key held is for a single voice: a voice of a
+ * `poly` or `dual` synth with no key is idle and runs nothing.
  */
 export type EnvTrigSource = 'gate' | 'trig' | 'sh' | 'lfo' | 'none';
 
