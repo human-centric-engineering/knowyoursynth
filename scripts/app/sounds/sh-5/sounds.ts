@@ -440,7 +440,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 6.5,
           'vcf.kybd': 5,
         },
-        listen: 'nothing yet: the VCA waits for a key.',
+        listen: 'a short, low rumble of noise on each key.',
       },
       {
         title: 'Hold the VCA open',
@@ -637,11 +637,10 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Swell, vibrato and slide',
         module: 'amp',
-        why: 'The VCA and the VCF on the fixed envelope, a soft swell in; LFO-2’s sine on the cutoff, delayed, for vibrato; and PORTAMENTO on VARIABLE at about 1.',
+        why: 'The VCA on the fixed envelope, a soft swell in; LFO-2’s sine on the cutoff, delayed, for vibrato; and PORTAMENTO on VARIABLE at about 1. The guide’s drawing also brings the fixed envelope in on the cutoff with SENS. a little up, which here slides each note up most of an octave as it swells, so SENS. stays at 0.',
         set: {
           'vca.env': 'fixed',
-          'vcf.env': 'fixed',
-          'vcf.sens': 1.5,
+          'vcf.sens': 0,
           'vcf.mod_src': 'sine',
           'vcf.mod': 2.5,
           'lfo2.rate': 6,
@@ -772,7 +771,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         id: 'vco1.pw_src',
         try: 'Set the PW switch to LFO-1’s sawtooth',
-        hear: 'A sweep that rises and snaps back instead of rising and falling.',
+        hear: 'A sweep that snaps up and falls slowly instead of rising and falling.',
       },
     ],
   },

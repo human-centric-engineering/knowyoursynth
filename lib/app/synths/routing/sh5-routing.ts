@@ -268,7 +268,6 @@ function edges(): RoutingEdge[] {
     from: 'vca',
     to: 'pan',
     signal: 'audio',
-    levels: [{ id: 'vca.out', pow: 1.7 }],
     breaks: 'j.exprIn',
   });
   // what fires the envelopes, and the keys restarting LFO-2's delay
@@ -544,7 +543,7 @@ export function sh5Routing(variant: Variant): SynthRouting {
         name: 'VCA',
         module: 'amp',
         passes: true,
-        controls: ['vca.env', 'vca.hold', 'vca.mod_src', 'vca.mod', 'vca.out'],
+        controls: ['vca.env', 'vca.hold', 'vca.mod_src', 'vca.mod'],
         description:
           'Shaped by the envelope its switch picks, with tremolo; HOLD opens it with no key, weakening both as it rises.',
       },
@@ -553,10 +552,10 @@ export function sh5Routing(variant: Variant): SynthRouting {
         name: 'Panning and outputs',
         module: 'out',
         passes: true,
-        controls: ['vca.pan', 'out.level', 'out.phones'],
+        controls: ['vca.out', 'vca.pan', 'out.level', 'out.phones'],
         description: ms5
-          ? 'PANNING between the left and right outputs, their level switch, and the headphones.'
-          : 'PANNING between the stereo outputs, the mono output, their level switch, and the headphones.',
+          ? 'OUT LEVEL, after the expression loop; PANNING between the left and right outputs, their level switch, and the headphones.'
+          : 'OUT LEVEL, after the expression loop; PANNING between the stereo outputs, the mono output, their level switch, and the headphones.',
       },
     ],
     edges: out,

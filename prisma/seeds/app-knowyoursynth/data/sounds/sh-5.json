@@ -439,7 +439,7 @@
         {
           "title": "Pink noise into a low, resonant filter",
           "module": "mixer",
-          "why": "The noise on PINK, its slider up and VCO-1’s down, into the VCF set low with plenty of resonance.\n- Noise colour Pink\n- Noise level 9\n- VCO-1 level 0\n- VCF cutoff frequency 2 · 80 Hz\n- VCF resonance 6.5\n- VCF keyboard follow 5 · 50 %\n- Listen for: nothing yet: the VCA waits for a key.",
+          "why": "The noise on PINK, its slider up and VCO-1’s down, into the VCF set low with plenty of resonance.\n- Noise colour Pink\n- Noise level 9\n- VCO-1 level 0\n- VCF cutoff frequency 2 · 80 Hz\n- VCF resonance 6.5\n- VCF keyboard follow 5 · 50 %\n- Listen for: a short, low rumble of noise on each key.",
           "set": {
             "noise.colour": "pink",
             "mixer.noise": 9,
@@ -664,11 +664,10 @@
         {
           "title": "Swell, vibrato and slide",
           "module": "amp",
-          "why": "The VCA and the VCF on the fixed envelope, a soft swell in; LFO-2’s sine on the cutoff, delayed, for vibrato; and PORTAMENTO on VARIABLE at about 1.\n- VCA envelope Fixed\n- VCF envelope Fixed\n- VCF envelope sensitivity 1.5\n- VCF mod source LFO-2 sine\n- VCF mod 2.5\n- LFO-2 rate 6 · 5.52 Hz\n- LFO-2 delay time 4 · 1.6 s\n- Portamento Variable\n- Portamento time 1 · 60 ms\n- Listen for: whistled notes that swell in, slide, and waver on the long ones.",
+          "why": "The VCA on the fixed envelope, a soft swell in; LFO-2’s sine on the cutoff, delayed, for vibrato; and PORTAMENTO on VARIABLE at about 1. The guide’s drawing also brings the fixed envelope in on the cutoff with SENS. a little up, which here slides each note up most of an octave as it swells, so SENS. stays at 0.\n- VCA envelope Fixed\n- VCF envelope sensitivity 0\n- VCF mod source LFO-2 sine\n- VCF mod 2.5\n- LFO-2 rate 6 · 5.52 Hz\n- LFO-2 delay time 4 · 1.6 s\n- Portamento Variable\n- Portamento time 1 · 60 ms\n- Listen for: whistled notes that swell in, slide, and waver on the long ones.",
           "set": {
             "vca.env": "fixed",
-            "vcf.env": "fixed",
-            "vcf.sens": 1.5,
+            "vcf.sens": 0,
             "vcf.mod_src": "sine",
             "vcf.mod": 2.5,
             "lfo2.rate": 6,
@@ -809,7 +808,7 @@
         {
           "id": "vco1.pw_src",
           "try": "Set the PW switch to LFO-1’s sawtooth",
-          "hear": "A sweep that rises and snaps back instead of rising and falling."
+          "hear": "A sweep that snaps up and falls slowly instead of rising and falling."
         }
       ]
     },

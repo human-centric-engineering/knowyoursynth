@@ -136,13 +136,13 @@ jack('j.outR', SX(13), 'RIGHT', {
   dir: 'out',
   signal: 'out',
   name: 'OUTPUT RIGHT',
-  help: 'The right output, after PANNING.',
+  help: 'The right output. A cable here takes the VCA’s output before PANNING and the LEVEL switch.',
 });
 jack('j.outL', SX(14), 'LEFT', {
   dir: 'out',
   signal: 'out',
   name: 'OUTPUT LEFT',
-  help: 'The left output, after PANNING.',
+  help: 'The left output. A cable here takes the VCA’s output before PANNING and the LEVEL switch.',
 });
 p.slide('out.level', SX(15), JY - 3, 26, 10, 'h');
 p.text(SX(15) - 9, JY - 15, 'H', 5.5);
@@ -282,8 +282,8 @@ decor.push({ t: 'logo', x: FX(1407), y: FY(80), size: 13, brand: true });
 
 // LFO-1
 p.slide('lfo1.reverse', FX(91), FY(115), 12, 24);
-p.wave(FX(112), FY(111), 'saw', 5);
-p.wave(FX(112), FY(119), 'rsaw', 5);
+p.wave(FX(112), FY(111), 'rsaw', 5);
+p.wave(FX(112), FY(119), 'saw', 5);
 label(91, 141, 'REVERSE', 6.5);
 p.fader('lfo1.rate', FX(91), FY(216), 70);
 label(91, 268, 'RATE');

@@ -173,9 +173,19 @@ describe('Roland SH-5 toEngine, switch by switch', () => {
 
   it('sets the octaves by RANGE and TRANSPOSE, PITCH and TUNE, and holds VCO-2 off the keys', () => {
     expect(run({ 'vco1.range': '32', 'vco1.pitch': 4 }).osc[0].semi).toBe(-20);
-    expect(run({ 'vco2.range': '2', 'ctrl.transpose': 'l' }).osc[1].semi).toBe(12);
-    expect(run({ 'ctrl.transpose': 'h' }).osc[0].semi).toBe(12);
+    // TRANSPOSE is on the keyboard's voltage, with TUNE: VCO-2 off the keys keeps its pitch
+    expect(run({ 'vco2.range': '2', 'ctrl.transpose': 'l' }).osc[1].semi).toBe(24);
+    expect(run({ 'ctrl.transpose': 'l' }).tune).toBe(-12);
+    expect(run({ 'ctrl.transpose': 'h' }).osc[0].semi).toBe(0);
+    expect(run({ 'ctrl.transpose': 'h' }).tune).toBe(12);
     expect(run({ 'vco2.kybd': 'off' }).osc[1]).toMatchObject({ kbd: false, fixedNote: 60 });
+    // and KYBD FOLLOW carries it to the cutoff, an octave at 10 and none at 0
+    const cut = (set: ControlValues) => run(set).filter.cutoff;
+    expect(cut({ 'ctrl.transpose': 'h', 'vcf.kybd': 10 })).toBeCloseTo(
+      2 * cut({ 'vcf.kybd': 10 }),
+      6
+    );
+    expect(cut({ 'ctrl.transpose': 'h', 'vcf.kybd': 0 })).toBe(cut({ 'vcf.kybd': 0 }));
     expect(run({ 'ctrl.tune': -1.5 }).tune).toBe(-1.5);
     expect(readout('vco1.pitch', 3)).toBe('+3 st');
   });
@@ -208,7 +218,9 @@ describe('Roland SH-5 toEngine, switch by switch', () => {
       4.8,
       10
     );
-    expect(route({ 'vcf.mod_src': 'sh', 'vcf.mod': 5 }, 'sh', 'cutoff')?.amt).toBeCloseTo(2, 10);
+    // squared as MOD (VCO) is: half an octave at 5, two at 10
+    expect(route({ 'vcf.mod_src': 'sh', 'vcf.mod': 5 }, 'sh', 'cutoff')?.amt).toBeCloseTo(0.5, 10);
+    expect(route({ 'vcf.mod_src': 'sh', 'vcf.mod': 10 }, 'sh', 'cutoff')?.amt).toBeCloseTo(2, 10);
     expect(readout('vcf.cutoff', 0)).toBe('20 Hz');
   });
 
@@ -217,9 +229,17 @@ describe('Roland SH-5 toEngine, switch by switch', () => {
     const p = run(held);
     expect(p.vca).toEqual({ envSrc: 'none', bias: 0.5 });
     expect(route(held, 'env1', 'amp')?.amt).toBeCloseTo(0.5, 10);
-    expect(route(held, 'lfoSq', 'amp')).toEqual({ src: 'lfoSq', dst: 'amp', amt: 0.4, by: 'env1' });
-    // at 10, nothing of the envelope or the tremolo is left
-    expect(route({ 'vca.hold': 10, 'vca.mod': 10 }, 'env2', 'amp')).toBeUndefined();
+    // the tremolo moves the envelope's part and HOLD's alike, weakened by HOLD to three quarters here
+    const trem = routesOf(held).filter((r) => r.src === 'lfoSq' && r.dst === 'amp');
+    expect(trem).toHaveLength(2);
+    expect(trem[0]).toEqual({ src: 'lfoSq', dst: 'amp', amt: expect.closeTo(0.3, 10), by: 'env1' });
+    expect(trem[1]).toEqual({ src: 'lfoSq', dst: 'amp', amt: expect.closeTo(0.3, 10) });
+    // at 10 the envelope stops acting, and the tremolo is at half depth on the open VCA, with no key needed
+    const open = { 'vca.hold': 10, 'vca.mod': 10 };
+    expect(route(open, 'env2', 'amp')).toBeUndefined();
+    expect(routesOf(open).filter((r) => r.dst === 'amp')).toEqual([
+      { src: 'lfo2', dst: 'amp', amt: expect.closeTo(0.4, 10) },
+    ]);
     expect(route({ 'vca.env': 'fixed' }, 'env3', 'amp')?.amt).toBeCloseTo(0.6, 10);
     expect(run({ 'vca.out': 10 }).volume).toBe(1);
   });

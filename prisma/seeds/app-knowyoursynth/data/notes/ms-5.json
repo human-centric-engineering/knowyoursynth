@@ -43,7 +43,7 @@
       },
       {
         "title": "Where the app differs",
-        "text": "STRONG sync is the app’s hard sync: VCO-2 restarts with each cycle of VCO-1, which at unison or an octave locks the two with no beating, but tuned between them turns VCO-2’s pitch into a change of tone. WEAK sync pulls VCO-2 into step only when it is tuned near a simple interval with VCO-1. The voice plays the last key pressed. The fixed envelope reaches less far than the ADSR, as reviewers report. The bender is the app’s pitch wheel: its readout shows the most it reaches, a fifth, and RANGE sets how much is heard. The bugs reviewers found at OS 1.2.4, a dead zone in the bender and MIDI notes at the transpose switch’s octave with portamento on VARIABLE, are not reproduced."
+        "text": "STRONG sync is the app’s hard sync: VCO-2 restarts with each cycle of VCO-1, which at unison or an octave locks the two with no beating, but tuned between them turns VCO-2’s pitch into a change of tone. WEAK sync pulls VCO-2 into step only when it is tuned near a simple interval with VCO-1. The voice plays the last key pressed. The fixed envelope reaches less far than the ADSR, as reviewers report. They report the AR smaller too, but here it reaches as far as the ADSR. The bender is the app’s pitch wheel: its readout shows the most it reaches, a fifth, and RANGE sets how much is heard. The bugs reviewers found at OS 1.2.4, a dead zone in the bender and MIDI notes at the transpose switch’s octave with portamento on VARIABLE, are not reproduced."
       },
       {
         "title": "Ranges that are the app’s own",

@@ -407,7 +407,7 @@ export const SOUNDS: SoundSpec[] = [
           'sh.time': 2,
           'sh.lag': 9,
           'vcf.mod_src': 'sh',
-          'vcf.mod': 4,
+          'vcf.mod': 9,
         },
         listen: 'the whistle rising and falling like wind.',
       },

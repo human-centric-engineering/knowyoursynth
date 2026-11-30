@@ -106,8 +106,12 @@ export const portaS = (v: number): number => 6 * Math.pow(v / 10, 2);
 export const PORTA_FIXED_S = 20;
 /** MOD (VCO) at 10 swings the pitch two octaves either way, squared so vibrato sits low on the knob. */
 export const vcoModSemi = (v: number): number => 24 * Math.pow(v / 10, 2);
-/** MOD (VCF) at 10 moves the cutoff four octaves either way. */
-export const vcfModOct = (v: number): number => 4 * (v / 10);
+/**
+ * MOD (VCF) at 10 moves the cutoff two octaves either way, squared as MOD (VCO) is, so the same mark moves the cutoff
+ * as far as it moves the pitch: the guide sets both at 2 to 2.5 for a gentle waver (its trombone, vibraphone and
+ * whistle), and at 7.5 for bubbles.
+ */
+export const vcfModOct = (v: number): number => 2 * Math.pow(v / 10, 2);
 /** SENS at 10 opens the cutoff eight octaves at the envelope's peak. */
 export const sensOct = (v: number): number => 8 * (v / 10);
 /** The fixed envelope's smaller range than the ADSR's (Amazona, on the MS-5): reasoned, not measured. */
@@ -215,7 +219,7 @@ export function sh5Engine(v: ControlValues, ctx: EngineContext, variant: Variant
     return {
       mix: wave === 'tri' ? { tri: 1 } : wave === 'saw' ? { saw: 1 } : { pulse: 1 },
       pw,
-      semi: (RANGE_SEMI[s(`vco${n}.range`)] ?? 0) + num(v, `vco${n}.pitch`) + transpose,
+      semi: (RANGE_SEMI[s(`vco${n}.range`)] ?? 0) + num(v, `vco${n}.pitch`),
     };
   };
   const o1 = vco(1);
@@ -251,18 +255,17 @@ export function sh5Engine(v: ControlValues, ctx: EngineContext, variant: Variant
   route(MOD_SIG[s('vcf.mod_src')] ?? '', 'cutoff', vcfModOct(num(v, 'vcf.mod')));
   const mode = s('vcf.mode');
 
-  // The VCA: HOLD opens it, weakening the envelope and the tremolo as it rises; the tremolo follows the envelope.
+  // The VCA: HOLD opens it, weakening the envelope as it rises. The tremolo moves whatever opens the VCA, the envelope
+  // and HOLD alike, so a HOLD drone has it with no key; it weakens to half as HOLD reaches 10 (spec b04).
   const hold = num(v, 'vca.hold') / 10;
   const vcaEnvRaw = s('vca.env');
   const vcaEnv = ENV_SIG[vcaEnvRaw] ?? 'env2';
   const vcaEnvAmt = vcaEnvRaw === 'fixed' ? FIXED_ENV_DEPTH : 1;
   route(vcaEnv, 'amp', (1 - hold) * vcaEnvAmt);
-  route(
-    MOD_SIG[s('vca.mod_src')] ?? '',
-    'amp',
-    0.8 * (num(v, 'vca.mod') / 10) * (1 - hold) * vcaEnvAmt,
-    vcaEnv
-  );
+  const vcaMod = MOD_SIG[s('vca.mod_src')] ?? '';
+  const trem = 0.8 * (num(v, 'vca.mod') / 10) * (1 - hold / 2);
+  route(vcaMod, 'amp', trem * (1 - hold) * vcaEnvAmt, vcaEnv);
+  route(vcaMod, 'amp', trem * hold);
 
   // The S/H: what it samples, how often, and its lag.
   const shSrc = s('sh.src');
@@ -289,7 +292,10 @@ export function sh5Engine(v: ControlValues, ctx: EngineContext, variant: Variant
       type: 'ladder',
       mode: mode === 'hpf' ? 'hp' : mode === 'bpf' ? 'bp' : 'lp',
       hpPoles: 1,
-      cutoff: cutHz(num(v, 'vcf.cutoff'), variant),
+      // TRANSPOSE shifts the keyboard's voltage, so KYBD FOLLOW carries it to the cutoff as it does the keys
+      cutoff:
+        cutHz(num(v, 'vcf.cutoff'), variant) *
+        Math.pow(2, (transpose / 12) * (num(v, 'vcf.kybd') / 10)),
       res: clamp(num(v, 'vcf.res') / 8, 0, 1.1),
       envAmt: 0,
       envSrc: 'env1',
@@ -364,7 +370,8 @@ export function sh5Engine(v: ControlValues, ctx: EngineContext, variant: Variant
     ],
     od: { on: false },
     delay: { on: false },
-    tune: num(v, 'ctrl.tune') + bendSemi,
+    // TRANSPOSE with TUNE and the bender: on the keyboard's voltage, so VCO-2 off the keys keeps its pitch
+    tune: num(v, 'ctrl.tune') + bendSemi + transpose,
     volume: level10(num(v, 'vca.out'), 1),
   };
 }
@@ -1005,7 +1012,7 @@ export function sh5Specs(variant: Variant): Record<string, Spec> {
         ['m', 'M'],
         ['h', 'H'],
       ],
-      'Shifts both VCOs by an octave: L down, M as set, H up.'
+      'Shifts the keyboard an octave: L down, M as set, H up. VCO-2 off the keys keeps its pitch, and KYBD FOLLOW carries the shift to the cutoff.'
     ),
     'ctrl.bend_dest': options(
       'mod',

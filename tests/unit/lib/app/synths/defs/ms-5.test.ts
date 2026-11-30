@@ -50,8 +50,13 @@ describe('Behringer MS-5 against the SH-5', () => {
 
   it('tags the maker’s marks as brand', () => {
     const texts = ms5.decor.filter((d): d is TextDecor => d.t === 'text');
-    for (const t of ['SYNTHESIZER', 'MS-5'])
-      for (const d of texts.filter((x) => x.text === t)) expect(d.brand).toBe(true);
-    expect(ms5.decor.filter((d) => d.t === 'logo').every((d) => d.brand)).toBe(true);
+    for (const t of ['SYNTHESIZER', 'MS-5']) {
+      const marks = texts.filter((x) => x.text === t);
+      expect(marks.length, t).toBeGreaterThan(0);
+      for (const d of marks) expect(d.brand, t).toBe(true);
+    }
+    const logos = ms5.decor.filter((d) => d.t === 'logo');
+    expect(logos.length).toBeGreaterThan(0);
+    expect(logos.every((d) => d.brand)).toBe(true);
   });
 });

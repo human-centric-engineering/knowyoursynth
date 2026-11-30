@@ -51,7 +51,7 @@
       },
       {
         "title": "Where the app differs",
-        "text": "STRONG sync is the app’s hard sync: VCO-2 restarts with each cycle of VCO-1, which at unison or an octave locks the two with no beating, as the guide describes, but tuned between them turns VCO-2’s pitch into a change of tone. WEAK sync pulls VCO-2 into step only when it is tuned near a simple interval with VCO-1. The VCF is the app’s ladder filter with a one-pole high-pass, the slopes the MS-5’s guide gives for its copy of this circuit; the SH-5’s sources give none. Both LFOs restart with each key, as reviewers report of the MS-5. The fixed envelope reaches less far than the ADSR, as reported of the MS-5’s. The bender is the app’s pitch wheel: its readout shows the most it reaches, a fifth, and RANGE sets how much is heard."
+        "text": "STRONG sync is the app’s hard sync: VCO-2 restarts with each cycle of VCO-1, which at unison or an octave locks the two with no beating, as the guide describes, but tuned between them turns VCO-2’s pitch into a change of tone. WEAK sync pulls VCO-2 into step only when it is tuned near a simple interval with VCO-1. The VCF is the app’s ladder filter with a one-pole high-pass, the slopes the MS-5’s guide gives for its copy of this circuit; the SH-5’s sources give none. Both LFOs restart with each key, as reviewers report of the MS-5. The fixed envelope reaches less far than the ADSR, as reported of the MS-5’s. The AR is reported smaller too, but here it reaches as far as the ADSR. The bender is the app’s pitch wheel: its readout shows the most it reaches, a fifth, and RANGE sets how much is heard."
       },
       {
         "title": "Ranges that are the app’s own",
@@ -63,7 +63,7 @@
       },
       {
         "title": "Its date",
-        "text": "Roland’s own history dates it to 1975; its owner’s guide was printed in January 1976 and its service notes in October 1976. The app lists it as 1976."
+        "text": "Roland’s own history dates it to 1975; its owner’s guide was printed in January 1976 and its service notes in October 1976. The synth’s page lists it as 1976, from its specification; its databank entry keeps Roland’s 1975."
       }
     ]
   }

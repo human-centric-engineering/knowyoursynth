@@ -342,48 +342,8 @@
     "ctrl.porta_mode=\"variable\"": {},
     "ctrl.porta_mode=\"fixed\"": { "glide": { "legato": false, "time": 20 } },
     "ctrl.bend_dest=\"vcf\"": {},
-    "ctrl.transpose=\"l\"": {
-      "osc": [
-        {
-          "kbd": true,
-          "level": 0.3421550719971802,
-          "mix": { "saw": 1 },
-          "pw": 0.5,
-          "semi": -12,
-          "syncTo": -1
-        },
-        {
-          "fixedNote": 60,
-          "kbd": true,
-          "level": 0,
-          "mix": { "saw": 1 },
-          "pw": 0.5,
-          "semi": -12,
-          "syncTo": -1
-        }
-      ]
-    },
-    "ctrl.transpose=\"h\"": {
-      "osc": [
-        {
-          "kbd": true,
-          "level": 0.3421550719971802,
-          "mix": { "saw": 1 },
-          "pw": 0.5,
-          "semi": 12,
-          "syncTo": -1
-        },
-        {
-          "fixedNote": 60,
-          "kbd": true,
-          "level": 0,
-          "mix": { "saw": 1 },
-          "pw": 0.5,
-          "semi": 12,
-          "syncTo": -1
-        }
-      ]
-    },
+    "ctrl.transpose=\"l\"": { "tune": -12 },
+    "ctrl.transpose=\"h\"": { "tune": 12 },
     "lfo1.reverse=\"rev\"": { "lfo2": { "keySync": true, "mix": { "saw": 1 }, "rate": 4 } },
     "lfo1.rate=0": { "lfo2": { "keySync": true, "mix": { "rsaw": 1 }, "rate": 0.1 } },
     "lfo1.rate=2.5": {
@@ -1454,7 +1414,7 @@
       "routes": [
         { "amt": 1, "dst": "ringA", "src": "osc1" },
         { "amt": 1, "dst": "ringB", "src": "osc2" },
-        { "amt": 1, "dst": "cutoff", "src": "lfo2" },
+        { "amt": 0.125, "dst": "cutoff", "src": "lfo2" },
         { "amt": 1, "dst": "amp", "src": "env2" }
       ]
     },
@@ -1462,7 +1422,7 @@
       "routes": [
         { "amt": 1, "dst": "ringA", "src": "osc1" },
         { "amt": 1, "dst": "ringB", "src": "osc2" },
-        { "amt": 2, "dst": "cutoff", "src": "lfo2" },
+        { "amt": 0.5, "dst": "cutoff", "src": "lfo2" },
         { "amt": 1, "dst": "amp", "src": "env2" }
       ]
     },
@@ -1470,7 +1430,7 @@
       "routes": [
         { "amt": 1, "dst": "ringA", "src": "osc1" },
         { "amt": 1, "dst": "ringB", "src": "osc2" },
-        { "amt": 3, "dst": "cutoff", "src": "lfo2" },
+        { "amt": 1.125, "dst": "cutoff", "src": "lfo2" },
         { "amt": 1, "dst": "amp", "src": "env2" }
       ]
     },
@@ -1478,7 +1438,7 @@
       "routes": [
         { "amt": 1, "dst": "ringA", "src": "osc1" },
         { "amt": 1, "dst": "ringB", "src": "osc2" },
-        { "amt": 4, "dst": "cutoff", "src": "lfo2" },
+        { "amt": 2, "dst": "cutoff", "src": "lfo2" },
         { "amt": 1, "dst": "amp", "src": "env2" }
       ]
     },
@@ -2125,48 +2085,8 @@
     "patched:* ctrl.porta_mode=\"variable\"": {},
     "patched:* ctrl.porta_mode=\"fixed\"": { "glide": { "legato": false, "time": 20 } },
     "patched:* ctrl.bend_dest=\"vcf\"": {},
-    "patched:* ctrl.transpose=\"l\"": {
-      "osc": [
-        {
-          "kbd": true,
-          "level": 0.3421550719971802,
-          "mix": { "saw": 1 },
-          "pw": 0.5,
-          "semi": -12,
-          "syncTo": -1
-        },
-        {
-          "fixedNote": 60,
-          "kbd": true,
-          "level": 0,
-          "mix": { "saw": 1 },
-          "pw": 0.5,
-          "semi": -12,
-          "syncTo": -1
-        }
-      ]
-    },
-    "patched:* ctrl.transpose=\"h\"": {
-      "osc": [
-        {
-          "kbd": true,
-          "level": 0.3421550719971802,
-          "mix": { "saw": 1 },
-          "pw": 0.5,
-          "semi": 12,
-          "syncTo": -1
-        },
-        {
-          "fixedNote": 60,
-          "kbd": true,
-          "level": 0,
-          "mix": { "saw": 1 },
-          "pw": 0.5,
-          "semi": 12,
-          "syncTo": -1
-        }
-      ]
-    },
+    "patched:* ctrl.transpose=\"l\"": { "tune": -12 },
+    "patched:* ctrl.transpose=\"h\"": { "tune": 12 },
     "patched:* lfo1.reverse=\"rev\"": {
       "lfo2": { "keySync": true, "mix": { "saw": 1 }, "rate": 4 }
     },
@@ -3239,7 +3159,7 @@
       "routes": [
         { "amt": 1, "dst": "ringA", "src": "osc1" },
         { "amt": 1, "dst": "ringB", "src": "osc2" },
-        { "amt": 1, "dst": "cutoff", "src": "lfo2" },
+        { "amt": 0.125, "dst": "cutoff", "src": "lfo2" },
         { "amt": 1, "dst": "amp", "src": "env2" }
       ]
     },
@@ -3247,7 +3167,7 @@
       "routes": [
         { "amt": 1, "dst": "ringA", "src": "osc1" },
         { "amt": 1, "dst": "ringB", "src": "osc2" },
-        { "amt": 2, "dst": "cutoff", "src": "lfo2" },
+        { "amt": 0.5, "dst": "cutoff", "src": "lfo2" },
         { "amt": 1, "dst": "amp", "src": "env2" }
       ]
     },
@@ -3255,7 +3175,7 @@
       "routes": [
         { "amt": 1, "dst": "ringA", "src": "osc1" },
         { "amt": 1, "dst": "ringB", "src": "osc2" },
-        { "amt": 3, "dst": "cutoff", "src": "lfo2" },
+        { "amt": 1.125, "dst": "cutoff", "src": "lfo2" },
         { "amt": 1, "dst": "amp", "src": "env2" }
       ]
     },
@@ -3263,7 +3183,7 @@
       "routes": [
         { "amt": 1, "dst": "ringA", "src": "osc1" },
         { "amt": 1, "dst": "ringB", "src": "osc2" },
-        { "amt": 4, "dst": "cutoff", "src": "lfo2" },
+        { "amt": 2, "dst": "cutoff", "src": "lfo2" },
         { "amt": 1, "dst": "amp", "src": "env2" }
       ]
     },

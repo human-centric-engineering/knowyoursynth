@@ -164,19 +164,19 @@ jack('j.outR', SX(11), 'R', {
   dir: 'out',
   signal: 'out',
   name: 'OUTPUT R',
-  help: 'The right output, after PANNING.',
+  help: 'The right output. A cable here takes the VCA’s output before PANNING and the LEVEL switch.',
 });
 jack('j.outL', SX(12), 'L', {
   dir: 'out',
   signal: 'out',
   name: 'OUTPUT L',
-  help: 'The left output, after PANNING.',
+  help: 'The left output. A cable here takes the VCA’s output before PANNING and the LEVEL switch.',
 });
 jack('j.outMono', SX(13), 'MONO', {
   dir: 'out',
   signal: 'out',
   name: 'MONO',
-  help: 'The one output, for a single amplifier.',
+  help: 'The one output, for a single amplifier. A cable here takes the VCA’s output before the LEVEL switch.',
 });
 p.slide('out.level', SX(14), JY - 3, 26, 10, 'h');
 p.text(SX(14) - 9, JY - 14, 'H', 5.5, { fill: LIGHT });
@@ -293,8 +293,8 @@ jacks.push({
 name(300, 713, 'PHONES');
 // LFO-1
 p.slide('lfo1.reverse', FX(377), FY(503), 10, 20);
-p.wave(FX(398), FY(499), 'saw', 4.5);
-p.wave(FX(398), FY(505), 'rsaw', 4.5);
+p.wave(FX(398), FY(499), 'rsaw', 4.5);
+p.wave(FX(398), FY(505), 'saw', 4.5);
 label(376, 521, 'REVERSE', 5.5);
 p.fader('lfo1.rate', FX(376), FY(574.5), 55);
 label(371, 619, 'RATE');
