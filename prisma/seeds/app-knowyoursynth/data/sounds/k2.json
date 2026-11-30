@@ -7557,7 +7557,7 @@
         {
           "title": "Hold the amplifier open with envelope 1",
           "module": "amp",
-          "why": "With envelope 2 sustaining at 1 the note would die as soon as it started. Envelope 1 (EG1) takes over the job of holding the amplifier open. Cable EG 1 OUT → INITIAL GAIN: INITIAL GAIN adds a voltage to the amplifier on top of envelope 2. Envelope 1 holds at full for as long as a key is down, so envelope 2 is free to be a pure transient.\n- DELAY TIME 0 · none: the body arrives just behind the chiff. This is now the attack you hear.\n- ATTACK TIME (eg1) 2.2 · 20 ms\n- RELEASE TIME (eg1) 2 · 110 ms: short, because a recorder stops when the air does.\n- VOLUME 5.5: low, because both envelopes add to the amplifier at the start of a note.\n- Patch EG 1 OUT to INITIAL GAIN input\n- Listen for: each note starts thin and breathy, then the hollow body comes in and holds.",
+          "why": "With envelope 2 sustaining at 1 the note would die as soon as it started. Envelope 1 (EG1) takes over the job of holding the amplifier open. Cable EG 1 OUT → INITIAL GAIN: INITIAL GAIN adds a voltage to the amplifier on top of envelope 2. Envelope 1 holds at full for as long as a key is down, so envelope 2 is free to be a pure transient.\n- DELAY TIME 0 · none\n- ATTACK TIME (eg1) 2.2 · 20 ms: the body arrives just behind the chiff. This is now the attack you hear.\n- RELEASE TIME (eg1) 2 · 110 ms: short, because a recorder stops when the air does.\n- VOLUME 5.5: low, because both envelopes add to the amplifier at the start of a note.\n- Patch EG 1 OUT to INITIAL GAIN input\n- Listen for: each note starts thin and breathy, then the hollow body comes in and holds.",
           "set": {
             "eg1.delay": 0,
             "eg1.attack": 2.2,

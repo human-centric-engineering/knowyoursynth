@@ -251,7 +251,7 @@
         {
           "title": "A pluck on Gate 1",
           "module": "env",
-          "why": "The envelope into LEVEL 1, transient and short, so each trigger is a struck note. Cord. Envelope 3 → LEVEL 1, processing 10.\n- Envelope MODE SELECT transient: attack 10, sustain 9, decay 6.5.\n- Envelope attack 10 · 2 ms\n- Envelope sustain 9 · 7 ms\n- Envelope decay 6.5 · 120 ms\n- Gate 1 LEVEL processing 10 · 100%\n- Gate 1 LEVEL 0 · 0%\n- Gate 1 mode select combination\n- Complex oscillator waveshape 3 · 70% sine\n- TIMBRE 3 · 30%\n- Patch envelope 3 to LEVEL 1 input",
+          "why": "The envelope into LEVEL 1, transient and short, so each trigger is a struck note. Cord. Envelope 3 → LEVEL 1, processing 10.\n- Envelope MODE SELECT transient\n- Envelope attack 10 · 2 ms\n- Envelope sustain 9 · 7 ms\n- Envelope decay 6.5 · 120 ms\n- Gate 1 LEVEL processing 10 · 100%\n- Gate 1 LEVEL 0 · 0%\n- Gate 1 mode select combination\n- Complex oscillator waveshape 3 · 70% sine\n- TIMBRE 3 · 30%\n- Patch envelope 3 to LEVEL 1 input",
           "set": {
             "env.mode": "trans",
             "env.attack": 10,
@@ -346,7 +346,7 @@
         {
           "title": "A struck sine",
           "module": "env",
-          "why": "A sine through Gate 1, struck by a transient envelope with a long decay. Cord. Envelope 3 → LEVEL 1, processing 10.\n- Complex oscillator waveshape 0 · 100% sine\n- TIMBRE 0 · 0%\n- Envelope TRIGGER SOURCE keyboard\n- Envelope MODE SELECT transient: attack 10, sustain 8, decay 3.\n- Envelope attack 10 · 2 ms\n- Envelope sustain 8 · 25 ms\n- Envelope decay 3 · 1.9 s\n- Gate 1 LEVEL processing 10 · 100%\n- Gate 1 LEVEL 0 · 0%\n- Gate 1 mode select combination\n- Patch envelope 3 to LEVEL 1 input",
+          "why": "A sine through Gate 1, struck by a transient envelope with a long decay. Cord. Envelope 3 → LEVEL 1, processing 10.\n- Complex oscillator waveshape 0 · 100% sine\n- TIMBRE 0 · 0%\n- Envelope TRIGGER SOURCE keyboard\n- Envelope MODE SELECT transient\n- Envelope attack 10 · 2 ms\n- Envelope sustain 8 · 25 ms\n- Envelope decay 3 · 1.9 s\n- Gate 1 LEVEL processing 10 · 100%\n- Gate 1 LEVEL 0 · 0%\n- Gate 1 mode select combination\n- Patch envelope 3 to LEVEL 1 input",
           "set": {
             "cosc.shape": 0,
             "cosc.timbre": 0,
@@ -585,7 +585,7 @@
         {
           "title": "Gate 1: a long fading note",
           "module": "env",
-          "why": "The envelope into LEVEL 1, transient with a long decay. Cord. Envelope 3 → LEVEL 1, processing 10.\n- Envelope TRIGGER SOURCE keyboard\n- Envelope MODE SELECT transient: attack 10, sustain 8, decay 1.5.\n- Envelope attack 10 · 2 ms\n- Envelope sustain 8 · 25 ms\n- Envelope decay 1.5 · 4.6 s\n- Gate 1 LEVEL processing 10 · 100%\n- Gate 1 LEVEL 0 · 0%\n- Gate 1 mode select combination\n- Complex oscillator waveshape 1 · 90% sine\n- TIMBRE 2 · 20%\n- Patch envelope 3 to LEVEL 1 input",
+          "why": "The envelope into LEVEL 1, transient with a long decay. Cord. Envelope 3 → LEVEL 1, processing 10.\n- Envelope TRIGGER SOURCE keyboard\n- Envelope MODE SELECT transient\n- Envelope attack 10 · 2 ms\n- Envelope sustain 8 · 25 ms\n- Envelope decay 1.5 · 4.6 s\n- Gate 1 LEVEL processing 10 · 100%\n- Gate 1 LEVEL 0 · 0%\n- Gate 1 mode select combination\n- Complex oscillator waveshape 1 · 90% sine\n- TIMBRE 2 · 20%\n- Patch envelope 3 to LEVEL 1 input",
           "set": {
             "env.trig": "kbd",
             "env.mode": "trans",
@@ -747,7 +747,7 @@
         {
           "title": "A pluck on Gate 1",
           "module": "env",
-          "why": "The envelope into LEVEL 1, transient and short. Cord. Envelope 3 → LEVEL 1, processing 10. Waveshape 3 with the triangle, TIMBRE 4.\n- Envelope TRIGGER SOURCE keyboard\n- Envelope MODE SELECT transient: attack 10, sustain 9, decay 6.\n- Envelope attack 10 · 2 ms\n- Envelope sustain 9 · 7 ms\n- Envelope decay 6 · 200 ms\n- Gate 1 LEVEL processing 10 · 100%\n- Gate 1 LEVEL 0 · 0%\n- Gate 1 mode select combination\n- Complex oscillator waveshape 3 · 70% sine\n- Complex oscillator waveshape selector Triangle\n- TIMBRE 4 · 40%\n- Patch envelope 3 to LEVEL 1 input",
+          "why": "The envelope into LEVEL 1, transient and short. Cord. Envelope 3 → LEVEL 1, processing 10. Waveshape 3 with the triangle, TIMBRE 4.\n- Envelope TRIGGER SOURCE keyboard\n- Envelope MODE SELECT transient\n- Envelope attack 10 · 2 ms\n- Envelope sustain 9 · 7 ms\n- Envelope decay 6 · 200 ms\n- Gate 1 LEVEL processing 10 · 100%\n- Gate 1 LEVEL 0 · 0%\n- Gate 1 mode select combination\n- Complex oscillator waveshape 3 · 70% sine\n- Complex oscillator waveshape selector Triangle\n- TIMBRE 4 · 40%\n- Patch envelope 3 to LEVEL 1 input",
           "set": {
             "env.trig": "kbd",
             "env.mode": "trans",
@@ -905,7 +905,7 @@
         {
           "title": "A long, low strike",
           "module": "env",
-          "why": "A sine through Gate 1, struck by a transient envelope with a decay of several seconds. Cord. Envelope 3 → LEVEL 1, processing 10.\n- Complex oscillator waveshape 0 · 100% sine\n- TIMBRE 1 · 10%\n- Envelope TRIGGER SOURCE keyboard\n- Envelope MODE SELECT transient: attack 10, sustain 8, decay 0.8.\n- Envelope attack 10 · 2 ms\n- Envelope sustain 8 · 25 ms\n- Envelope decay 0.8 · 6.6 s\n- Gate 1 LEVEL processing 10 · 100%\n- Gate 1 LEVEL 0 · 0%\n- Gate 1 mode select combination\n- Patch envelope 3 to LEVEL 1 input\n- Listen for: a deep, plain note that rings for a long time.",
+          "why": "A sine through Gate 1, struck by a transient envelope with a decay of several seconds. Cord. Envelope 3 → LEVEL 1, processing 10.\n- Complex oscillator waveshape 0 · 100% sine\n- TIMBRE 1 · 10%\n- Envelope TRIGGER SOURCE keyboard\n- Envelope MODE SELECT transient\n- Envelope attack 10 · 2 ms\n- Envelope sustain 8 · 25 ms\n- Envelope decay 0.8 · 6.6 s\n- Gate 1 LEVEL processing 10 · 100%\n- Gate 1 LEVEL 0 · 0%\n- Gate 1 mode select combination\n- Patch envelope 3 to LEVEL 1 input\n- Listen for: a deep, plain note that rings for a long time.",
           "set": {
             "cosc.shape": 0,
             "cosc.timbre": 1,
@@ -993,7 +993,7 @@
         {
           "title": "A sustained triangle on Gate 1",
           "module": "env",
-          "why": "The envelope into LEVEL 1, sustained, so the note holds while the key is held. Cord. Envelope 3 → LEVEL 1, processing 10. Waveshape 10 with the switch on triangle, TIMBRE 3.\n- Envelope TRIGGER SOURCE keyboard\n- Envelope MODE SELECT sustained: attack 8.5, decay 6.\n- Envelope attack 8.5 · 13 ms\n- Envelope decay 6 · 200 ms\n- Gate 1 LEVEL processing 10 · 100%\n- Gate 1 LEVEL 0 · 0%\n- Gate 1 mode select combination\n- Complex oscillator waveshape 10 · 0% sine\n- Complex oscillator waveshape selector Triangle\n- TIMBRE 3 · 30%\n- Patch envelope 3 to LEVEL 1 input\n- Listen for: a hollow, slightly reedy tone.",
+          "why": "The envelope into LEVEL 1, sustained, so the note holds while the key is held. Cord. Envelope 3 → LEVEL 1, processing 10. Waveshape 10 with the switch on triangle, TIMBRE 3.\n- Envelope TRIGGER SOURCE keyboard\n- Envelope MODE SELECT sustained\n- Envelope attack 8.5 · 13 ms\n- Envelope decay 6 · 200 ms\n- Gate 1 LEVEL processing 10 · 100%\n- Gate 1 LEVEL 0 · 0%\n- Gate 1 mode select combination\n- Complex oscillator waveshape 10 · 0% sine\n- Complex oscillator waveshape selector Triangle\n- TIMBRE 3 · 30%\n- Patch envelope 3 to LEVEL 1 input\n- Listen for: a hollow, slightly reedy tone.",
           "set": {
             "env.trig": "kbd",
             "env.mode": "sus",
@@ -1071,7 +1071,7 @@
         {
           "title": "A pluck fired by the sequencer",
           "module": "env",
-          "why": "The envelope into LEVEL 1, transient and short, fired by the sequencer’s pulses. Cord. Envelope 3 → LEVEL 1, processing 10.\n- Envelope TRIGGER SOURCE sequencer: attack 10, sustain 9, decay 6.\n- Envelope MODE SELECT transient\n- Envelope attack 10 · 2 ms\n- Envelope sustain 9 · 7 ms\n- Envelope decay 6 · 200 ms\n- Gate 1 LEVEL processing 10 · 100%\n- Gate 1 LEVEL 0 · 0%\n- Gate 1 mode select combination\n- Complex oscillator waveshape 2 · 80% sine\n- TIMBRE 1 · 10%\n- Patch envelope 3 to LEVEL 1 input",
+          "why": "The envelope into LEVEL 1, transient and short, fired by the sequencer’s pulses. Cord. Envelope 3 → LEVEL 1, processing 10.\n- Envelope TRIGGER SOURCE sequencer\n- Envelope MODE SELECT transient\n- Envelope attack 10 · 2 ms\n- Envelope sustain 9 · 7 ms\n- Envelope decay 6 · 200 ms\n- Gate 1 LEVEL processing 10 · 100%\n- Gate 1 LEVEL 0 · 0%\n- Gate 1 mode select combination\n- Complex oscillator waveshape 2 · 80% sine\n- TIMBRE 1 · 10%\n- Patch envelope 3 to LEVEL 1 input",
           "set": {
             "env.trig": "seq",
             "env.mode": "trans",
@@ -1354,7 +1354,7 @@
         {
           "title": "A held note on Gate 1",
           "module": "env",
-          "why": "The envelope into LEVEL 1, sustained. Cord. Envelope 3 → LEVEL 1, processing 10. Waveshape 3 with the triangle, TIMBRE 2.\n- Envelope TRIGGER SOURCE keyboard\n- Envelope MODE SELECT sustained: attack 8.5, decay 6.\n- Envelope attack 8.5 · 13 ms\n- Envelope decay 6 · 200 ms\n- Gate 1 LEVEL processing 10 · 100%\n- Gate 1 LEVEL 0 · 0%\n- Gate 1 mode select combination\n- Complex oscillator waveshape 3 · 70% sine\n- Complex oscillator waveshape selector Triangle\n- TIMBRE 2 · 20%\n- Patch envelope 3 to LEVEL 1 input",
+          "why": "The envelope into LEVEL 1, sustained. Cord. Envelope 3 → LEVEL 1, processing 10. Waveshape 3 with the triangle, TIMBRE 2.\n- Envelope TRIGGER SOURCE keyboard\n- Envelope MODE SELECT sustained\n- Envelope attack 8.5 · 13 ms\n- Envelope decay 6 · 200 ms\n- Gate 1 LEVEL processing 10 · 100%\n- Gate 1 LEVEL 0 · 0%\n- Gate 1 mode select combination\n- Complex oscillator waveshape 3 · 70% sine\n- Complex oscillator waveshape selector Triangle\n- TIMBRE 2 · 20%\n- Patch envelope 3 to LEVEL 1 input",
           "set": {
             "env.trig": "kbd",
             "env.mode": "sus",
@@ -1439,7 +1439,7 @@
         {
           "title": "A pluck with an FM strike",
           "module": "env",
-          "why": "The envelope into LEVEL 1 and into the modulation input, with the modulation oscillator an octave above the complex oscillator and following the keys. Cords. Envelope 3 → LEVEL 1, processing 10; envelope 1 → modulation input, processing 4.\n- Envelope TRIGGER SOURCE keyboard\n- Envelope MODE SELECT transient: attack 10, sustain 9, decay 6.5.\n- Envelope attack 10 · 2 ms\n- Envelope sustain 9 · 7 ms\n- Envelope decay 6.5 · 120 ms\n- Gate 1 LEVEL processing 10 · 100%\n- Gate 1 LEVEL 0 · 0%\n- Gate 1 mode select combination\n- Modulation oscillator range high\n- Modulation oscillator KEYBOARD on\n- Modulation oscillator FREQUENCY 4.7 · 2.93 Hz (low) / 264 Hz (high)\n- Modulation oscillator waveshape Triangle\n- Modulation oscillator modulation f.m. osc.\n- Modulation (index) 0 · index 0.00\n- Modulation processing 4 · 40%\n- Complex oscillator waveshape 0 · 100% sine\n- TIMBRE 1 · 10%\n- Patch envelope 3 to LEVEL 1 input\n- Patch envelope 1 to modulation input",
+          "why": "The envelope into LEVEL 1 and into the modulation input, with the modulation oscillator an octave above the complex oscillator and following the keys. Cords. Envelope 3 → LEVEL 1, processing 10; envelope 1 → modulation input, processing 4.\n- Envelope TRIGGER SOURCE keyboard\n- Envelope MODE SELECT transient\n- Envelope attack 10 · 2 ms\n- Envelope sustain 9 · 7 ms\n- Envelope decay 6.5 · 120 ms\n- Gate 1 LEVEL processing 10 · 100%\n- Gate 1 LEVEL 0 · 0%\n- Gate 1 mode select combination\n- Modulation oscillator range high\n- Modulation oscillator KEYBOARD on\n- Modulation oscillator FREQUENCY 4.7 · 2.93 Hz (low) / 264 Hz (high)\n- Modulation oscillator waveshape Triangle\n- Modulation oscillator modulation f.m. osc.\n- Modulation (index) 0 · index 0.00\n- Modulation processing 4 · 40%\n- Complex oscillator waveshape 0 · 100% sine\n- TIMBRE 1 · 10%\n- Patch envelope 3 to LEVEL 1 input\n- Patch envelope 1 to modulation input",
           "set": {
             "env.trig": "kbd",
             "env.mode": "trans",
@@ -1536,7 +1536,7 @@
         {
           "title": "Kick and toms on Gate 1",
           "module": "filter",
-          "why": "A low sine struck hard by a short envelope. A blue sequencer jack into the keyboard pitch input tunes each stage. Cord. Envelope 3 → LEVEL 1, processing 10. Gate 1 combination. Cord. Levels 0, 0, 5, 3.6: kick, (rest), high tom, low tom. PULSE SEQUENCE 2 down.\n- PITCH 1 · 54 Hz\n- Complex oscillator KEYBOARD on\n- Complex oscillator waveshape 0 · 100% sine\n- TIMBRE 1 · 10%\n- Envelope MODE SELECT transient: attack 10, sustain 9.5, decay 7.\n- Envelope attack 10 · 2 ms\n- Envelope sustain 9.5 · 4 ms\n- Envelope decay 7 · 71 ms\n- Gate 1 LEVEL processing 10 · 100%\n- Gate 1 LEVEL 0 · 0%\n- Gate 1 mode select combination\n- Sequencer level 1 0\n- Sequencer level 2 0\n- Sequencer level 3 5\n- Sequencer level 4 3.6\n- PULSE SEQUENCE 2 off\n- Patch envelope 3 to LEVEL 1 input\n- Patch sequencer 1 to Keyboard input: pitch\n- Listen for: a short four-step drum pattern.",
+          "why": "A low sine struck hard by a short envelope. A blue sequencer jack into the keyboard pitch input tunes each stage. Cord. Envelope 3 → LEVEL 1, processing 10. Gate 1 combination. Cord. Levels 0, 0, 5, 3.6: kick, (rest), high tom, low tom. PULSE SEQUENCE 2 down.\n- PITCH 1 · 54 Hz\n- Complex oscillator KEYBOARD on\n- Complex oscillator waveshape 0 · 100% sine\n- TIMBRE 1 · 10%\n- Envelope MODE SELECT transient\n- Envelope attack 10 · 2 ms\n- Envelope sustain 9.5 · 4 ms\n- Envelope decay 7 · 71 ms\n- Gate 1 LEVEL processing 10 · 100%\n- Gate 1 LEVEL 0 · 0%\n- Gate 1 mode select combination\n- Sequencer level 1 0\n- Sequencer level 2 0\n- Sequencer level 3 5\n- Sequencer level 4 3.6\n- PULSE SEQUENCE 2 off\n- Patch envelope 3 to LEVEL 1 input\n- Patch sequencer 1 to Keyboard input: pitch\n- Listen for: a short four-step drum pattern.",
           "set": {
             "cosc.pitch": 1,
             "cosc.kbd": true,
@@ -1627,7 +1627,7 @@
         {
           "title": "A pluck fired by the sequencer",
           "module": "env",
-          "why": "The envelope into LEVEL 1, transient and short, fired by the sequencer. Cord. Envelope 3 → LEVEL 1, processing 10.\n- Envelope TRIGGER SOURCE sequencer: attack 10, sustain 9, decay 6.\n- Envelope MODE SELECT transient\n- Envelope attack 10 · 2 ms\n- Envelope sustain 9 · 7 ms\n- Envelope decay 6 · 200 ms\n- Gate 1 LEVEL processing 10 · 100%\n- Gate 1 LEVEL 0 · 0%\n- Gate 1 mode select combination\n- Complex oscillator waveshape 2 · 80% sine\n- TIMBRE 1 · 10%\n- Patch envelope 3 to LEVEL 1 input",
+          "why": "The envelope into LEVEL 1, transient and short, fired by the sequencer. Cord. Envelope 3 → LEVEL 1, processing 10.\n- Envelope TRIGGER SOURCE sequencer\n- Envelope MODE SELECT transient\n- Envelope attack 10 · 2 ms\n- Envelope sustain 9 · 7 ms\n- Envelope decay 6 · 200 ms\n- Gate 1 LEVEL processing 10 · 100%\n- Gate 1 LEVEL 0 · 0%\n- Gate 1 mode select combination\n- Complex oscillator waveshape 2 · 80% sine\n- TIMBRE 1 · 10%\n- Patch envelope 3 to LEVEL 1 input",
           "set": {
             "env.trig": "seq",
             "env.mode": "trans",
@@ -1726,7 +1726,7 @@
         {
           "title": "A slow swell on Gate 1",
           "module": "env",
-          "why": "The envelope into LEVEL 1, sustained, with slow attack and decay. Cord. Envelope 3 → LEVEL 1, processing 10. Waveshape 4 with the triangle, TIMBRE 2.\n- Envelope TRIGGER SOURCE keyboard\n- Envelope MODE SELECT sustained: attack 4.5, decay 3.\n- Envelope attack 4.5 · 670 ms\n- Envelope decay 3 · 1.9 s\n- Gate 1 LEVEL processing 10 · 100%\n- Gate 1 LEVEL 0 · 0%\n- Gate 1 mode select combination\n- Complex oscillator waveshape 4 · 60% sine\n- Complex oscillator waveshape selector Triangle\n- TIMBRE 2 · 20%\n- Patch envelope 3 to LEVEL 1 input\n- Listen for: notes fading in over most of a second and out over two.",
+          "why": "The envelope into LEVEL 1, sustained, with slow attack and decay. Cord. Envelope 3 → LEVEL 1, processing 10. Waveshape 4 with the triangle, TIMBRE 2.\n- Envelope TRIGGER SOURCE keyboard\n- Envelope MODE SELECT sustained\n- Envelope attack 4.5 · 670 ms\n- Envelope decay 3 · 1.9 s\n- Gate 1 LEVEL processing 10 · 100%\n- Gate 1 LEVEL 0 · 0%\n- Gate 1 mode select combination\n- Complex oscillator waveshape 4 · 60% sine\n- Complex oscillator waveshape selector Triangle\n- TIMBRE 2 · 20%\n- Patch envelope 3 to LEVEL 1 input\n- Listen for: notes fading in over most of a second and out over two.",
           "set": {
             "env.trig": "kbd",
             "env.mode": "sus",
@@ -1907,7 +1907,7 @@
         {
           "title": "A clocked sequence",
           "module": "lfo",
-          "why": "The pulser clocks the sequencer and fires the envelope; the sequencer plays the tune on PITCH. Cord.\n- Pulser TRIGGER SOURCE self: self, Pulser mode: trans, PERIOD 6.3 · 150 ms: sixteenths at 100.\n- Pulser mode trans\n- PERIOD 6.28 · 150 ms\n- Sequencer TRIGGER SOURCE pulser: pulser, Sequencer STAGES: 4. Sequencer level 1 at 0, level 2 at 7, level 3 at 3, level 4 at 10.\n- Sequencer STAGES 4\n- Sequencer level 1 0\n- Sequencer level 2 7\n- Sequencer level 3 3\n- Sequencer level 4 10\n- PITCH processing 2.5 · 10 st full scale: a slider step is one semitone.\n- Envelope TRIGGER SOURCE pulser: pulser, Envelope MODE SELECT: transient, attack 10 · 2 ms, sustain 9 · 7 ms, decay 6.3 · 150 ms.\n- Envelope MODE SELECT transient\n- Envelope attack 10 · 2 ms\n- Envelope sustain 9 · 7 ms\n- Envelope decay 6.3 · 150 ms\n- Patch sequencer 1 to PITCH input\n- Listen for: a fast four-note square-wave figure.",
+          "why": "The pulser clocks the sequencer and fires the envelope; the sequencer plays the tune on PITCH. Cord.\n- Pulser TRIGGER SOURCE self: self, Pulser mode: trans, PERIOD 6.3 · 150 ms: sixteenths at 100.\n- Pulser mode trans\n- PERIOD 6.28 · 150 ms\n- Sequencer TRIGGER SOURCE pulser: pulser, Sequencer STAGES: 4.\n- Sequencer STAGES 4\n- Sequencer level 1 0\n- Sequencer level 2 7\n- Sequencer level 3 3\n- Sequencer level 4 10\n- PITCH processing 2.5 · 10 st full scale: a slider step is one semitone.\n- Envelope TRIGGER SOURCE pulser: pulser, Envelope MODE SELECT: transient, attack 10 · 2 ms, sustain 9 · 7 ms, decay 6.3 · 150 ms.\n- Envelope MODE SELECT transient\n- Envelope attack 10 · 2 ms\n- Envelope sustain 9 · 7 ms\n- Envelope decay 6.3 · 150 ms\n- Patch sequencer 1 to PITCH input\n- Listen for: a fast four-note square-wave figure.",
           "set": {
             "pulser.trig": "self",
             "pulser.mode": "trans",
@@ -2042,7 +2042,7 @@
         {
           "title": "Five stages of timbre",
           "module": "mod",
-          "why": "The sequencer, stepped by each arpeggio note, into TIMBRE. Cord.\n- Sequencer TRIGGER SOURCE keybd: keybd, Sequencer STAGES: 5. Sequencer level 1 at 0, level 2 at 4, level 3 at 2, level 4 at 8, level 5 at 5.\n- Sequencer STAGES 5\n- Sequencer level 1 0\n- Sequencer level 2 4\n- Sequencer level 3 2\n- Sequencer level 4 8\n- Sequencer level 5 5\n- TIMBRE processing 6 · 60%\n- Patch sequencer 1 to TIMBRE input\n- Listen for: bright, buzzing accents that land on a different note of the run each time round.",
+          "why": "The sequencer, stepped by each arpeggio note, into TIMBRE. Cord.\n- Sequencer TRIGGER SOURCE keybd: keybd, Sequencer STAGES: 5.\n- Sequencer STAGES 5\n- Sequencer level 1 0\n- Sequencer level 2 4\n- Sequencer level 3 2\n- Sequencer level 4 8\n- Sequencer level 5 5\n- TIMBRE processing 6 · 60%\n- Patch sequencer 1 to TIMBRE input\n- Listen for: bright, buzzing accents that land on a different note of the run each time round.",
           "set": {
             "seq.trig": "kbd",
             "seq.stages": 5,
@@ -2126,7 +2126,7 @@
         {
           "title": "The sequencer bends the clock",
           "module": "mod",
-          "why": "Sequencer 1 into the PERIOD input: more voltage, a shorter beat. Cord.\n- Sequencer TRIGGER SOURCE pulser: pulser, Sequencer STAGES: 5. Sequencer level 1 at 0, level 2 at 5, level 3 at 10, level 4 at 5, level 5 at 2.\n- Sequencer STAGES 5\n- Sequencer level 1 0\n- Sequencer level 2 5\n- Sequencer level 3 10\n- Sequencer level 4 5\n- Sequencer level 5 2\n- PERIOD processing 2 · 20%\n- Patch sequencer 1 to PERIOD input\n- Listen for: a long beat, two quick ones, a quicker one and a halting one, in a loop of five.",
+          "why": "Sequencer 1 into the PERIOD input: more voltage, a shorter beat. Cord.\n- Sequencer TRIGGER SOURCE pulser: pulser, Sequencer STAGES: 5.\n- Sequencer STAGES 5\n- Sequencer level 1 0\n- Sequencer level 2 5\n- Sequencer level 3 10\n- Sequencer level 4 5\n- Sequencer level 5 2\n- PERIOD processing 2 · 20%\n- Patch sequencer 1 to PERIOD input\n- Listen for: a long beat, two quick ones, a quicker one and a halting one, in a loop of five.",
           "set": {
             "seq.trig": "pulser",
             "seq.stages": 5,
@@ -2415,7 +2415,7 @@
         {
           "title": "Five notes on PITCH",
           "module": "mod",
-          "why": "Sequencer 1 into PITCH, two semitones a slider step. Cord.\n- Sequencer STAGES 5: Sequencer level 1 at 0, level 2 at 6, level 3 at 3.5, level 4 at 5, level 5 at 1.5.\n- Sequencer level 1 0\n- Sequencer level 2 6\n- Sequencer level 3 3.5\n- Sequencer level 4 5\n- Sequencer level 5 1.5\n- PITCH processing 5 · 20 st full scale\n- Patch sequencer 1 to PITCH input\n- Listen for: root, octave, fifth, seventh, minor third, rolling across the bar.",
+          "why": "Sequencer 1 into PITCH, two semitones a slider step. Cord.\n- Sequencer STAGES 5\n- Sequencer level 1 0\n- Sequencer level 2 6\n- Sequencer level 3 3.5\n- Sequencer level 4 5\n- Sequencer level 5 1.5\n- PITCH processing 5 · 20 st full scale\n- Patch sequencer 1 to PITCH input\n- Listen for: root, octave, fifth, seventh, minor third, rolling across the bar.",
           "set": {
             "seq.stages": 5,
             "seq.l1": 0,
@@ -2488,7 +2488,7 @@
         {
           "title": "Three stages, clocked",
           "module": "lfo",
-          "why": "The pulser clocks a three-stage sequence and fires the envelope into Gate 1. Cord.\n- Pulser TRIGGER SOURCE self: self, Pulser mode: trans, PERIOD 5.7 · 250 ms: eighths at 120.\n- Pulser mode trans\n- PERIOD 5.72 · 250 ms\n- Sequencer TRIGGER SOURCE pulser: pulser, Sequencer STAGES: 3. Sequencer level 1 at 2, level 2 at 7, level 3 at 4.\n- Sequencer STAGES 3\n- Sequencer level 1 2\n- Sequencer level 2 7\n- Sequencer level 3 4\n- Envelope TRIGGER SOURCE pulser: pulser, Envelope MODE SELECT: transient, attack 10 · 2 ms, sustain 8 · 25 ms, decay 6.8 · 87 ms.\n- Envelope MODE SELECT transient\n- Envelope attack 10 · 2 ms\n- Envelope sustain 8 · 25 ms\n- Envelope decay 6.8 · 87 ms\n- Gate 1 mode select combination: combination, Gate 1 LEVEL processing 10 · 100%, Gate 1 LEVEL 0 · 0%.\n- Gate 1 LEVEL processing 10 · 100%\n- Gate 1 LEVEL 0 · 0%\n- Patch envelope 3 to LEVEL 1 input\n- Listen for: an even eighth-note pulse.",
+          "why": "The pulser clocks a three-stage sequence and fires the envelope into Gate 1. Cord.\n- Pulser TRIGGER SOURCE self: self, Pulser mode: trans, PERIOD 5.7 · 250 ms: eighths at 120.\n- Pulser mode trans\n- PERIOD 5.72 · 250 ms\n- Sequencer TRIGGER SOURCE pulser: pulser, Sequencer STAGES: 3.\n- Sequencer STAGES 3\n- Sequencer level 1 2\n- Sequencer level 2 7\n- Sequencer level 3 4\n- Envelope TRIGGER SOURCE pulser: pulser, Envelope MODE SELECT: transient, attack 10 · 2 ms, sustain 8 · 25 ms, decay 6.8 · 87 ms.\n- Envelope MODE SELECT transient\n- Envelope attack 10 · 2 ms\n- Envelope sustain 8 · 25 ms\n- Envelope decay 6.8 · 87 ms\n- Gate 1 mode select combination: combination, Gate 1 LEVEL processing 10 · 100%, Gate 1 LEVEL 0 · 0%.\n- Gate 1 LEVEL processing 10 · 100%\n- Gate 1 LEVEL 0 · 0%\n- Patch envelope 3 to LEVEL 1 input\n- Listen for: an even eighth-note pulse.",
           "set": {
             "pulser.trig": "self",
             "pulser.mode": "trans",
@@ -2712,7 +2712,7 @@
         {
           "title": "Brighter as it goes",
           "module": "mod",
-          "why": "The sequencer, stepped by the pulser, into TIMBRE. Cord.\n- Sequencer TRIGGER SOURCE pulser: pulser, Sequencer STAGES: 5. Sequencer level 1 at 0, level 2 at 3, level 3 at 5, level 4 at 8, level 5 at 10.\n- Sequencer STAGES 5\n- Sequencer level 1 0\n- Sequencer level 2 3\n- Sequencer level 3 5\n- Sequencer level 4 8\n- Sequencer level 5 10\n- TIMBRE processing 6 · 60%\n- Patch sequencer 1 to TIMBRE input\n- Listen for: repeats that buzz more with each step of the sequence.",
+          "why": "The sequencer, stepped by the pulser, into TIMBRE. Cord.\n- Sequencer TRIGGER SOURCE pulser: pulser, Sequencer STAGES: 5.\n- Sequencer STAGES 5\n- Sequencer level 1 0\n- Sequencer level 2 3\n- Sequencer level 3 5\n- Sequencer level 4 8\n- Sequencer level 5 10\n- TIMBRE processing 6 · 60%\n- Patch sequencer 1 to TIMBRE input\n- Listen for: repeats that buzz more with each step of the sequence.",
           "set": {
             "seq.trig": "pulser",
             "seq.stages": 5,
@@ -2863,7 +2863,7 @@
         {
           "title": "A clocked, wide figure",
           "module": "lfo",
-          "why": "The pulser clocks four stages on PITCH and fires the envelope into Gate 1. Cords.\n- Pulser TRIGGER SOURCE self: self, Pulser mode: trans, PERIOD 5.7 · 250 ms.\n- Pulser mode trans\n- PERIOD 5.72 · 250 ms\n- Sequencer TRIGGER SOURCE pulser: pulser, Sequencer STAGES: 4. Sequencer level 1 at 0, level 2 at 9.5, level 3 at 3, level 4 at 6.5.\n- Sequencer STAGES 4\n- Sequencer level 1 0\n- Sequencer level 2 9.5\n- Sequencer level 3 3\n- Sequencer level 4 6.5\n- PITCH processing 5 · 20 st full scale\n- Envelope TRIGGER SOURCE pulser: pulser, Envelope MODE SELECT: transient, attack 10 · 2 ms, sustain 10 · 2 ms, decay 5.5 · 300 ms.\n- Envelope MODE SELECT transient\n- Envelope attack 10 · 2 ms\n- Envelope sustain 10 · 2 ms\n- Envelope decay 5.5 · 300 ms\n- Gate 1 mode select combination: combination, Gate 1 LEVEL processing 10 · 100%, Gate 1 LEVEL 0 · 0%.\n- Gate 1 LEVEL processing 10 · 100%\n- Gate 1 LEVEL 0 · 0%\n- Complex oscillator waveshape 0 · 100% sine\n- TIMBRE 0 · 0%\n- Patch envelope 3 to LEVEL 1 input\n- Patch sequencer 1 to PITCH input\n- Listen for: a four-note figure leaping over an octave and a half.",
+          "why": "The pulser clocks four stages on PITCH and fires the envelope into Gate 1. Cords.\n- Pulser TRIGGER SOURCE self: self, Pulser mode: trans, PERIOD 5.7 · 250 ms.\n- Pulser mode trans\n- PERIOD 5.72 · 250 ms\n- Sequencer TRIGGER SOURCE pulser: pulser, Sequencer STAGES: 4.\n- Sequencer STAGES 4\n- Sequencer level 1 0\n- Sequencer level 2 9.5\n- Sequencer level 3 3\n- Sequencer level 4 6.5\n- PITCH processing 5 · 20 st full scale\n- Envelope TRIGGER SOURCE pulser: pulser, Envelope MODE SELECT: transient, attack 10 · 2 ms, sustain 10 · 2 ms, decay 5.5 · 300 ms.\n- Envelope MODE SELECT transient\n- Envelope attack 10 · 2 ms\n- Envelope sustain 10 · 2 ms\n- Envelope decay 5.5 · 300 ms\n- Gate 1 mode select combination: combination, Gate 1 LEVEL processing 10 · 100%, Gate 1 LEVEL 0 · 0%.\n- Gate 1 LEVEL processing 10 · 100%\n- Gate 1 LEVEL 0 · 0%\n- Complex oscillator waveshape 0 · 100% sine\n- TIMBRE 0 · 0%\n- Patch envelope 3 to LEVEL 1 input\n- Patch sequencer 1 to PITCH input\n- Listen for: a four-note figure leaping over an octave and a half.",
           "set": {
             "pulser.trig": "self",
             "pulser.mode": "trans",
@@ -3222,7 +3222,7 @@
         {
           "title": "Accents from the sequencer",
           "module": "mod",
-          "why": "The sequencer, stepped by the pulser, into TIMBRE. Cord.\n- Sequencer TRIGGER SOURCE pulser: pulser, Sequencer STAGES: 4. Sequencer level 1 at 8, level 2 at 0, level 3 at 3, level 4 at 0.\n- Sequencer STAGES 4\n- Sequencer level 1 8\n- Sequencer level 2 0\n- Sequencer level 3 3\n- Sequencer level 4 0\n- TIMBRE processing 6 · 60%\n- Patch sequencer 1 to TIMBRE input\n- Listen for: a hard accent on the beat and a lighter one on the “and”.",
+          "why": "The sequencer, stepped by the pulser, into TIMBRE. Cord.\n- Sequencer TRIGGER SOURCE pulser: pulser, Sequencer STAGES: 4.\n- Sequencer STAGES 4\n- Sequencer level 1 8\n- Sequencer level 2 0\n- Sequencer level 3 3\n- Sequencer level 4 0\n- TIMBRE processing 6 · 60%\n- Patch sequencer 1 to TIMBRE input\n- Listen for: a hard accent on the beat and a lighter one on the “and”.",
           "set": {
             "seq.trig": "pulser",
             "seq.stages": 4,
@@ -3564,7 +3564,7 @@
         {
           "title": "A squelch in three",
           "module": "mod",
-          "why": "The sequencer, stepped by each note, sets the FM depth; the modulation oscillator at one to one. Cord.\n- Sequencer TRIGGER SOURCE keybd: keybd, Sequencer STAGES: 3. Sequencer level 1 at 0, level 2 at 5, level 3 at 9.\n- Sequencer STAGES 3\n- Sequencer level 1 0\n- Sequencer level 2 5\n- Sequencer level 3 9\n- Modulation oscillator range high: high, Modulation oscillator KEYBOARD: on, Modulation oscillator FREQUENCY 3 · 131 Hz, Modulation oscillator waveshape: triangle, Modulation oscillator modulation: f.m. osc., Modulation (index) 0 · index 0.00, Modulation processing 7 · 70%.\n- Modulation oscillator KEYBOARD on\n- Modulation oscillator FREQUENCY 2.97 · 1.47 Hz (low) / 131 Hz (high)\n- Modulation oscillator waveshape Triangle\n- Modulation oscillator modulation f.m. osc.\n- Modulation (index) 0 · index 0.00\n- Modulation processing 7 · 70%\n- Patch sequencer 1 to modulation input\n- Listen for: a squelch that moves between the low and high notes.",
+          "why": "The sequencer, stepped by each note, sets the FM depth; the modulation oscillator at one to one. Cord.\n- Sequencer TRIGGER SOURCE keybd: keybd, Sequencer STAGES: 3.\n- Sequencer STAGES 3\n- Sequencer level 1 0\n- Sequencer level 2 5\n- Sequencer level 3 9\n- Modulation oscillator range high: high, Modulation oscillator KEYBOARD: on, Modulation oscillator FREQUENCY 3 · 131 Hz, Modulation oscillator waveshape: triangle, Modulation oscillator modulation: f.m. osc., Modulation (index) 0 · index 0.00, Modulation processing 7 · 70%.\n- Modulation oscillator KEYBOARD on\n- Modulation oscillator FREQUENCY 2.97 · 1.47 Hz (low) / 131 Hz (high)\n- Modulation oscillator waveshape Triangle\n- Modulation oscillator modulation f.m. osc.\n- Modulation (index) 0 · index 0.00\n- Modulation processing 7 · 70%\n- Patch sequencer 1 to modulation input\n- Listen for: a squelch that moves between the low and high notes.",
           "set": {
             "seq.trig": "kbd",
             "seq.stages": 3,
@@ -5076,7 +5076,7 @@
         {
           "title": "A clock as slow as a breath",
           "module": "mod",
-          "why": "The pulser runs by itself and steps a four-stage sequence; sequencer 1 into TIMBRE. Cord.\n- Pulser TRIGGER SOURCE self: self, Pulser mode: trans, PERIOD 3.4 · 1.5 s: two beats at 80.\n- Pulser mode trans\n- PERIOD 3.35 · 1.5 s\n- Sequencer TRIGGER SOURCE pulser: pulser, Sequencer STAGES: 4. Sequencer level 1 at 1, level 2 at 5, level 3 at 2.5, level 4 at 7.\n- Sequencer STAGES 4\n- Sequencer level 1 1\n- Sequencer level 2 5\n- Sequencer level 3 2.5\n- Sequencer level 4 7\n- TIMBRE processing 5 · 50%\n- Patch sequencer 1 to TIMBRE input\n- Listen for: the tone changing colour every two beats, whatever note is playing.",
+          "why": "The pulser runs by itself and steps a four-stage sequence; sequencer 1 into TIMBRE. Cord.\n- Pulser TRIGGER SOURCE self: self, Pulser mode: trans, PERIOD 3.4 · 1.5 s: two beats at 80.\n- Pulser mode trans\n- PERIOD 3.35 · 1.5 s\n- Sequencer TRIGGER SOURCE pulser: pulser, Sequencer STAGES: 4.\n- Sequencer STAGES 4\n- Sequencer level 1 1\n- Sequencer level 2 5\n- Sequencer level 3 2.5\n- Sequencer level 4 7\n- TIMBRE processing 5 · 50%\n- Patch sequencer 1 to TIMBRE input\n- Listen for: the tone changing colour every two beats, whatever note is playing.",
           "set": {
             "pulser.trig": "self",
             "pulser.mode": "trans",
@@ -6704,7 +6704,7 @@
         {
           "title": "Each note its own length",
           "module": "mod",
-          "why": "The sequencer, stepped by each arpeggio note, into the envelope’s decay input: more voltage, a shorter note. Cord.\n- Sequencer TRIGGER SOURCE keybd: keybd, Sequencer STAGES: 5. Sequencer level 1 at 0, level 2 at 3, level 3 at 1, level 4 at 5, level 5 at 2.\n- Sequencer STAGES 5\n- Sequencer level 1 0\n- Sequencer level 2 3\n- Sequencer level 3 1\n- Sequencer level 4 5\n- Sequencer level 5 2\n- Patch sequencer 1 to Envelope decay input\n- Listen for: some notes ringing on, others clipped, in a pattern that drifts against the chords.",
+          "why": "The sequencer, stepped by each arpeggio note, into the envelope’s decay input: more voltage, a shorter note. Cord.\n- Sequencer TRIGGER SOURCE keybd: keybd, Sequencer STAGES: 5.\n- Sequencer STAGES 5\n- Sequencer level 1 0\n- Sequencer level 2 3\n- Sequencer level 3 1\n- Sequencer level 4 5\n- Sequencer level 5 2\n- Patch sequencer 1 to Envelope decay input\n- Listen for: some notes ringing on, others clipped, in a pattern that drifts against the chords.",
           "set": {
             "seq.trig": "kbd",
             "seq.stages": 5,
@@ -10695,7 +10695,7 @@
         {
           "title": "An FM edge in fives",
           "module": "mod",
-          "why": "The modulation oscillator an octave up; the sequencer, stepped by each note, sets its depth through the modulation input. Cord.\n- Modulation oscillator range high: high, Modulation oscillator KEYBOARD: on, Modulation oscillator FREQUENCY 4.7 · 261 Hz, Modulation oscillator waveshape: triangle, Modulation oscillator modulation: f.m. osc., Modulation (index) 0 · index 0.00.\n- Modulation oscillator KEYBOARD on\n- Modulation oscillator FREQUENCY 4.68 · 2.91 Hz (low) / 261 Hz (high)\n- Modulation oscillator waveshape Triangle\n- Modulation oscillator modulation f.m. osc.\n- Modulation (index) 0 · index 0.00\n- Sequencer TRIGGER SOURCE keybd: keybd, Sequencer STAGES: 5. Sequencer level 1 at 0, level 2 at 2, level 3 at 5, level 4 at 8, level 5 at 3.\n- Sequencer STAGES 5\n- Sequencer level 1 0\n- Sequencer level 2 2\n- Sequencer level 3 5\n- Sequencer level 4 8\n- Sequencer level 5 3\n- Modulation processing 5 · 50%\n- Patch sequencer 1 to modulation input\n- Listen for: a reedy edge that grows over four notes and drops, in a cycle of five.",
+          "why": "The modulation oscillator an octave up; the sequencer, stepped by each note, sets its depth through the modulation input. Cord.\n- Modulation oscillator range high: high, Modulation oscillator KEYBOARD: on, Modulation oscillator FREQUENCY 4.7 · 261 Hz, Modulation oscillator waveshape: triangle, Modulation oscillator modulation: f.m. osc., Modulation (index) 0 · index 0.00.\n- Modulation oscillator KEYBOARD on\n- Modulation oscillator FREQUENCY 4.68 · 2.91 Hz (low) / 261 Hz (high)\n- Modulation oscillator waveshape Triangle\n- Modulation oscillator modulation f.m. osc.\n- Modulation (index) 0 · index 0.00\n- Sequencer TRIGGER SOURCE keybd: keybd, Sequencer STAGES: 5.\n- Sequencer STAGES 5\n- Sequencer level 1 0\n- Sequencer level 2 2\n- Sequencer level 3 5\n- Sequencer level 4 8\n- Sequencer level 5 3\n- Modulation processing 5 · 50%\n- Patch sequencer 1 to modulation input\n- Listen for: a reedy edge that grows over four notes and drops, in a cycle of five.",
           "set": {
             "mosc.range": "high",
             "mosc.kbd": true,
@@ -11149,7 +11149,7 @@
         {
           "title": "Five against four",
           "module": "mod",
-          "why": "The sequencer, stepped by every arpeggio note, into TIMBRE. Cord.\n- Sequencer TRIGGER SOURCE keybd: keybd, Sequencer STAGES: 5. Sequencer level 1 at 0, level 2 at 3, level 3 at 6, level 4 at 9, level 5 at 4.\n- Sequencer STAGES 5\n- Sequencer level 1 0\n- Sequencer level 2 3\n- Sequencer level 3 6\n- Sequencer level 4 9\n- Sequencer level 5 4\n- TIMBRE processing 5 · 50%\n- Patch sequencer 1 to TIMBRE input\n- Listen for: a bright accent drifting across the arpeggio, one note later each time round.",
+          "why": "The sequencer, stepped by every arpeggio note, into TIMBRE. Cord.\n- Sequencer TRIGGER SOURCE keybd: keybd, Sequencer STAGES: 5.\n- Sequencer STAGES 5\n- Sequencer level 1 0\n- Sequencer level 2 3\n- Sequencer level 3 6\n- Sequencer level 4 9\n- Sequencer level 5 4\n- TIMBRE processing 5 · 50%\n- Patch sequencer 1 to TIMBRE input\n- Listen for: a bright accent drifting across the arpeggio, one note later each time round.",
           "set": {
             "seq.trig": "kbd",
             "seq.stages": 5,
@@ -11332,7 +11332,7 @@
         {
           "title": "A vowel for each chop",
           "module": "mod",
-          "why": "The sequencer, stepped by the pulser, into TIMBRE. Cord.\n- Sequencer TRIGGER SOURCE pulser: pulser, Sequencer STAGES: 5. Sequencer level 1 at 2, level 2 at 8, level 3 at 4, level 4 at 10, level 5 at 6.\n- Sequencer STAGES 5\n- Sequencer level 1 2\n- Sequencer level 2 8\n- Sequencer level 3 4\n- Sequencer level 4 10\n- Sequencer level 5 6\n- TIMBRE processing 6 · 60%\n- Patch sequencer 1 to TIMBRE input\n- Listen for: every chop a different colour, like syllables cut from a voice.",
+          "why": "The sequencer, stepped by the pulser, into TIMBRE. Cord.\n- Sequencer TRIGGER SOURCE pulser: pulser, Sequencer STAGES: 5.\n- Sequencer STAGES 5\n- Sequencer level 1 2\n- Sequencer level 2 8\n- Sequencer level 3 4\n- Sequencer level 4 10\n- Sequencer level 5 6\n- TIMBRE processing 6 · 60%\n- Patch sequencer 1 to TIMBRE input\n- Listen for: every chop a different colour, like syllables cut from a voice.",
           "set": {
             "seq.trig": "pulser",
             "seq.stages": 5,
@@ -12985,7 +12985,7 @@
         {
           "title": "Warble and screech",
           "module": "lfo",
-          "why": "A square modulation oscillator frequency-modulates the tone; a three-stage sequencer on the same ticks moves its FREQUENCY input. Cord.\n- Modulation oscillator range high: high, Modulation oscillator KEYBOARD: off, Modulation oscillator FREQUENCY 6 · 440 Hz, Modulation oscillator waveshape: square, Modulation oscillator modulation: f.m. osc., Modulation (index) 3 · index 0.30.\n- Modulation oscillator KEYBOARD off\n- Modulation oscillator FREQUENCY 6 · 5.00 Hz (low) / 440 Hz (high)\n- Modulation oscillator waveshape Square\n- Modulation oscillator modulation f.m. osc.\n- Modulation (index) 3 · index 0.30\n- Sequencer TRIGGER SOURCE pulser: pulser, Sequencer STAGES: 3. Sequencer level 1 at 0, level 2 at 6, level 3 at 10.\n- Sequencer STAGES 3\n- Sequencer level 1 0\n- Sequencer level 2 6\n- Sequencer level 3 10\n- Modulation oscillator FREQUENCY processing 3 · 30%\n- Patch sequencer 1 to FREQUENCY input\n- Listen for: the leaps turning into a screeching, warbling data stream.",
+          "why": "A square modulation oscillator frequency-modulates the tone; a three-stage sequencer on the same ticks moves its FREQUENCY input. Cord.\n- Modulation oscillator range high: high, Modulation oscillator KEYBOARD: off, Modulation oscillator FREQUENCY 6 · 440 Hz, Modulation oscillator waveshape: square, Modulation oscillator modulation: f.m. osc., Modulation (index) 3 · index 0.30.\n- Modulation oscillator KEYBOARD off\n- Modulation oscillator FREQUENCY 6 · 5.00 Hz (low) / 440 Hz (high)\n- Modulation oscillator waveshape Square\n- Modulation oscillator modulation f.m. osc.\n- Modulation (index) 3 · index 0.30\n- Sequencer TRIGGER SOURCE pulser: pulser, Sequencer STAGES: 3.\n- Sequencer STAGES 3\n- Sequencer level 1 0\n- Sequencer level 2 6\n- Sequencer level 3 10\n- Modulation oscillator FREQUENCY processing 3 · 30%\n- Patch sequencer 1 to FREQUENCY input\n- Listen for: the leaps turning into a screeching, warbling data stream.",
           "set": {
             "mosc.range": "high",
             "mosc.kbd": false,
@@ -13243,7 +13243,7 @@
         {
           "title": "FM that steps",
           "module": "mod",
-          "why": "The modulation oscillator follows the keys; the pulser clocks a four-stage sequencer into its FREQUENCY input. Cord.\n- Modulation oscillator range high: high, Modulation oscillator KEYBOARD: on, Modulation oscillator FREQUENCY 3 · 131 Hz, Modulation oscillator waveshape: triangle, Modulation oscillator modulation: f.m. osc., Modulation (index) 3 · index 0.30.\n- Modulation oscillator KEYBOARD on\n- Modulation oscillator FREQUENCY 2.97 · 1.47 Hz (low) / 131 Hz (high)\n- Modulation oscillator waveshape Triangle\n- Modulation oscillator modulation f.m. osc.\n- Modulation (index) 3 · index 0.30\n- Pulser TRIGGER SOURCE self: self, Pulser mode: trans, PERIOD 4 · 1.0 s.\n- Pulser mode trans\n- PERIOD 4 · 1.0 s\n- Sequencer TRIGGER SOURCE pulser: pulser, Sequencer STAGES: 4. Sequencer level 1 at 0, level 2 at 4.7, level 3 at 8, level 4 at 3.3.\n- Sequencer STAGES 4\n- Sequencer level 1 0\n- Sequencer level 2 4.7\n- Sequencer level 3 8\n- Sequencer level 4 3.3\n- Modulation oscillator FREQUENCY processing 2.5 · 25%: fifteen semitones full scale.\n- Patch sequencer 1 to FREQUENCY input\n- Listen for: the drone’s overtones changing to a new chord every second.",
+          "why": "The modulation oscillator follows the keys; the pulser clocks a four-stage sequencer into its FREQUENCY input. Cord.\n- Modulation oscillator range high: high, Modulation oscillator KEYBOARD: on, Modulation oscillator FREQUENCY 3 · 131 Hz, Modulation oscillator waveshape: triangle, Modulation oscillator modulation: f.m. osc., Modulation (index) 3 · index 0.30.\n- Modulation oscillator KEYBOARD on\n- Modulation oscillator FREQUENCY 2.97 · 1.47 Hz (low) / 131 Hz (high)\n- Modulation oscillator waveshape Triangle\n- Modulation oscillator modulation f.m. osc.\n- Modulation (index) 3 · index 0.30\n- Pulser TRIGGER SOURCE self: self, Pulser mode: trans, PERIOD 4 · 1.0 s.\n- Pulser mode trans\n- PERIOD 4 · 1.0 s\n- Sequencer TRIGGER SOURCE pulser: pulser, Sequencer STAGES: 4.\n- Sequencer STAGES 4\n- Sequencer level 1 0\n- Sequencer level 2 4.7\n- Sequencer level 3 8\n- Sequencer level 4 3.3\n- Modulation oscillator FREQUENCY processing 2.5 · 25%: fifteen semitones full scale.\n- Patch sequencer 1 to FREQUENCY input\n- Listen for: the drone’s overtones changing to a new chord every second.",
           "set": {
             "mosc.range": "high",
             "mosc.kbd": true,

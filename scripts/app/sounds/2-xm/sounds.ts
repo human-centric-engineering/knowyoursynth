@@ -4890,7 +4890,7 @@ export const SOUNDS: SoundSpec[] = [
           'xm1_vcf.response': 'BP passes only a band around the cutoff.',
           'xm1_vcf.frequency': 'the band sits in the upper mids.',
           'xm1_vcf.modulation': 'a quick blip of the band upward on each note.',
-          'xm1_env1.attack': 'short notes, held at 60 %.',
+          'xm1_env1.sustain': 'short notes, held at 60 %.',
         },
         listen: 'a thin, honking, robotic riff.',
       },
@@ -5204,7 +5204,7 @@ export const SOUNDS: SoundSpec[] = [
           'xm1_env1.sustain': 7,
         },
         notes: {
-          'xm1_vco1.coarse': 'VCO 2 a few cents sharp.',
+          'xm1_vco2.fine': 'VCO 2 a few cents sharp.',
         },
         listen: 'a fat, bouncing funk bass.',
       },
@@ -5970,7 +5970,7 @@ export const SOUNDS: SoundSpec[] = [
           'xm1_env1.sustain': 3,
         },
         notes: {
-          'xm1_vcf.frequency': 'mostly low-pass, a little notch.',
+          'xm1_vcf.notch': 'mostly low-pass, a little notch.',
           'xm1_lfo.rate': 'the LFO moves the cutoff.',
         },
         listen: 'a rolling, drifting, phasing sequence.',
@@ -6451,7 +6451,7 @@ export const SOUNDS: SoundSpec[] = [
           'xm1_env1.sustain': 8,
         },
         notes: {
-          'xm1_vcf.frequency': 'part way to the notch, a hollow colour.',
+          'xm1_vcf.notch': 'part way to the notch, a hollow colour.',
         },
         listen: 'a hazy, hollow, smoky bass.',
       },

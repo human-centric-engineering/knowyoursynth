@@ -15073,12 +15073,12 @@ export const SOUNDS: SoundSpec[] = [
           'osc.sync': true,
         },
         notes: {
+          'osc.mix': 'mostly the synced oscillator.',
           'osc1.shape': 'a plain sine for body and pitch.',
           'osc2.shape':
             'mostly sine, which keeps the sync soft. Towards 2 (saw) it becomes the familiar tearing sync lead.',
           'osc2.tune':
             'press RANGE until all three lamps light. TUNE 1 here is about an octave up, putting the peak on the second and third harmonics. Higher moves the vowel from “oo” towards “ee”.',
-          'osc.sync': 'mostly the synced oscillator.',
         },
         listen: 'a round, vocal “oo” tone at the pitch you play.',
       },

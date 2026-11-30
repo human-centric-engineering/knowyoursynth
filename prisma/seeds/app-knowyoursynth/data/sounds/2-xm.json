@@ -3658,7 +3658,7 @@
         {
           "title": "Band-pass pluck",
           "module": "filter",
-          "why": "- XM1 VCF response BP: BP passes only a band around the cutoff.\n- XM1 VCF frequency 6 · 1.2 kHz: the band sits in the upper mids.\n- XM1 VCF resonance 3 · 30 %\n- XM1 VCF modulation 1.5 · +1.2 oct: a quick blip of the band upward on each note.\n- XM1 ENV 2 attack 0 · 3 ms\n- XM1 ENV 2 decay 3.5 · 170 ms · release 130 ms\n- XM1 ENV 2 sustain 2 · 20 %\n- XM1 ENV 1 attack 0 · 3 ms: short notes, held at 60 %.\n- XM1 ENV 1 decay 3.5 · 170 ms · release 130 ms\n- XM1 ENV 1 sustain 6 · 60 %\n- Listen for: a thin, honking, robotic riff.",
+          "why": "- XM1 VCF response BP: BP passes only a band around the cutoff.\n- XM1 VCF frequency 6 · 1.2 kHz: the band sits in the upper mids.\n- XM1 VCF resonance 3 · 30 %\n- XM1 VCF modulation 1.5 · +1.2 oct: a quick blip of the band upward on each note.\n- XM1 ENV 2 attack 0 · 3 ms\n- XM1 ENV 2 decay 3.5 · 170 ms · release 130 ms\n- XM1 ENV 2 sustain 2 · 20 %\n- XM1 ENV 1 attack 0 · 3 ms\n- XM1 ENV 1 decay 3.5 · 170 ms · release 130 ms\n- XM1 ENV 1 sustain 6 · 60 %: short notes, held at 60 %.\n- Listen for: a thin, honking, robotic riff.",
           "set": {
             "xm1_vcf.response": "bp",
             "xm1_vcf.frequency": 6,
@@ -3952,7 +3952,7 @@
         {
           "title": "Fat",
           "module": "osc",
-          "why": "- XM1 VCO 1 into the filter −4 · saw 80 %\n- XM1 VCO 2 into the filter −3.5 · saw 70 %\n- XM1 VCO 1 frequency 3 · -12 st: VCO 2 a few cents sharp.\n- XM1 VCO 2 frequency 3 · -12 st\n- XM1 VCO 2 fine tune 1 · +20 cents\n- XM1 VCF frequency 3.6 · 232 Hz\n- XM1 VCF resonance 2.5 · 25 %\n- XM1 VCF modulation 2.8 · +2.9 oct\n- XM1 ENV 2 attack 0 · 3 ms\n- XM1 ENV 2 decay 3.2 · 140 ms · release 100 ms\n- XM1 ENV 2 sustain 1 · 10 %\n- XM1 ENV 1 attack 0 · 3 ms\n- XM1 ENV 1 decay 3.5 · 170 ms · release 130 ms\n- XM1 ENV 1 sustain 7 · 70 %\n- Listen for: a fat, bouncing funk bass.",
+          "why": "- XM1 VCO 1 into the filter −4 · saw 80 %\n- XM1 VCO 2 into the filter −3.5 · saw 70 %\n- XM1 VCO 1 frequency 3 · -12 st\n- XM1 VCO 2 frequency 3 · -12 st\n- XM1 VCO 2 fine tune 1 · +20 cents: VCO 2 a few cents sharp.\n- XM1 VCF frequency 3.6 · 232 Hz\n- XM1 VCF resonance 2.5 · 25 %\n- XM1 VCF modulation 2.8 · +2.9 oct\n- XM1 ENV 2 attack 0 · 3 ms\n- XM1 ENV 2 decay 3.2 · 140 ms · release 100 ms\n- XM1 ENV 2 sustain 1 · 10 %\n- XM1 ENV 1 attack 0 · 3 ms\n- XM1 ENV 1 decay 3.5 · 170 ms · release 130 ms\n- XM1 ENV 1 sustain 7 · 70 %\n- Listen for: a fat, bouncing funk bass.",
           "set": {
             "xm1_vcf.mix_vco1": -4,
             "xm1_vcf.mix_vco2": -3.5,
@@ -4723,7 +4723,7 @@
         {
           "title": "Rolling",
           "module": "osc",
-          "why": "- XM1 VCO 1 into the filter −4 · saw 80 %\n- XM1 VCO 2 into the filter 0 · off\n- XM1 VCF frequency 4.6 · 457 Hz: mostly low-pass, a little notch.\n- XM1 VCF resonance 4 · 40 %\n- XM1 VCF notch −3 · 80 % LP · 20 % HP\n- XM1 VCF modulation source LFO\n- XM1 VCF modulation 2 · +1.8 oct\n- XM1 LFO rate 2 · 0.35 Hz: the LFO moves the cutoff.\n- XM1 ENV 1 attack 0 · 3 ms\n- XM1 ENV 1 decay 3 · 120 ms · release 90 ms\n- XM1 ENV 1 sustain 3 · 30 %\n- Listen for: a rolling, drifting, phasing sequence.",
+          "why": "- XM1 VCO 1 into the filter −4 · saw 80 %\n- XM1 VCO 2 into the filter 0 · off\n- XM1 VCF frequency 4.6 · 457 Hz\n- XM1 VCF resonance 4 · 40 %\n- XM1 VCF notch −3 · 80 % LP · 20 % HP: mostly low-pass, a little notch.\n- XM1 VCF modulation source LFO\n- XM1 VCF modulation 2 · +1.8 oct\n- XM1 LFO rate 2 · 0.35 Hz: the LFO moves the cutoff.\n- XM1 ENV 1 attack 0 · 3 ms\n- XM1 ENV 1 decay 3 · 120 ms · release 90 ms\n- XM1 ENV 1 sustain 3 · 30 %\n- Listen for: a rolling, drifting, phasing sequence.",
           "set": {
             "xm1_vcf.mix_vco1": -4,
             "xm1_vcf.mix_vco2": 0,
@@ -5208,7 +5208,7 @@
         {
           "title": "Smoky",
           "module": "osc",
-          "why": "- XM1 VCO 1 into the filter −3.5 · saw 70 %\n- XM1 VCO 2 into the filter −3.5 · saw 70 %\n- XM1 VCO 1 frequency 3 · -12 st\n- XM1 VCO 2 frequency 3 · -12 st\n- XM1 VCO 2 fine tune 2 · +40 cents\n- XM1 VCF frequency 3.6 · 232 Hz: part way to the notch, a hollow colour.\n- XM1 VCF resonance 3 · 30 %\n- XM1 VCF notch −2.5 · 75 % LP · 25 % HP\n- XM1 ENV 1 attack 1 · 6 ms\n- XM1 ENV 1 decay 4 · 250 ms · release 190 ms\n- XM1 ENV 1 sustain 8 · 80 %\n- Listen for: a hazy, hollow, smoky bass.",
+          "why": "- XM1 VCO 1 into the filter −3.5 · saw 70 %\n- XM1 VCO 2 into the filter −3.5 · saw 70 %\n- XM1 VCO 1 frequency 3 · -12 st\n- XM1 VCO 2 frequency 3 · -12 st\n- XM1 VCO 2 fine tune 2 · +40 cents\n- XM1 VCF frequency 3.6 · 232 Hz\n- XM1 VCF resonance 3 · 30 %\n- XM1 VCF notch −2.5 · 75 % LP · 25 % HP: part way to the notch, a hollow colour.\n- XM1 ENV 1 attack 1 · 6 ms\n- XM1 ENV 1 decay 4 · 250 ms · release 190 ms\n- XM1 ENV 1 sustain 8 · 80 %\n- Listen for: a hazy, hollow, smoky bass.",
           "set": {
             "xm1_vcf.mix_vco1": -3.5,
             "xm1_vcf.mix_vco2": -3.5,

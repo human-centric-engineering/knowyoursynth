@@ -651,31 +651,34 @@ export function toStepSpec(
     const bare = (t: string) =>
       t
         .replace(/[.\s]+$/, '')
-        .replace(/ at (?=[\u2212+-]?\d)/, ' ')
+        .replace(/(^| )at (?=[\u2212+-]?\d)/gi, '$1')
         .trim()
         .toLowerCase();
-    const readouts = new Map(
-      ids.flatMap((id): [string, string][] => {
-        const v = st.set?.[id];
-        if (!values || !(typeof v === 'number' || typeof v === 'string' || typeof v === 'boolean'))
-          return [];
-        return [[bare(readout(def, id, v, values)), id]];
-      })
-    );
-    // A sentence that restates set controls before its own note (`triangle LEVEL 5 · 0.4 V, SHAPE 8: a slow rise`)
-    // loses the readouts, which the writer prints, and its note goes on the last of them set away from its default
-    // (SHAPE 8, not a centred SHAPE 5), else the first
+    const readouts: [string, string][] = ids.flatMap((id): [string, string][] => {
+      const v = st.set?.[id];
+      if (!values || !(typeof v === 'number' || typeof v === 'string' || typeof v === 'boolean'))
+        return [];
+      return [[bare(readout(def, id, v, values)), id]];
+    });
+    // the one set control a restated part gives (`SHAPE 5`, `triangle LEVEL 6 · 0.5 V`), or undefined when it could be
+    // none or several (two oscillators' SHAPE 5)
+    const saidBy = (part: string): string | undefined => {
+      if (!/\d/.test(part)) return undefined;
+      const hits = readouts.filter(([r]) =>
+        [r, r.split(' · ')[0]].some((x) => x === part || x.endsWith(` ${part}`))
+      );
+      return hits.length === 1 ? hits[0][1] : undefined;
+    };
+    // a sentence that only restates readouts (`Oscillator 2 FREQUENCY 6 · 262 Hz, SHAPE 5.`)
+    const onlyReadouts = (sentence: string): boolean => {
+      const parts = bare(sentence).split(/,\s*/);
+      return parts.length > 0 && parts.every((part) => !!saidBy(part));
+    };
     const ownNote = (sentence: string): boolean => {
       const i = sentence.indexOf(': ');
       if (i < 0) return false;
       const parts = sentence.slice(0, i).split(/,\s*/).map(bare);
-      const said = parts.map((part) =>
-        /\d/.test(part)
-          ? [...readouts].find(([r]) =>
-              [r, r.split(' · ')[0]].some((x) => x === part || x.endsWith(` ${part}`))
-            )?.[1]
-          : undefined
-      );
+      const said = parts.map(saidBy);
       if (!said.length || said.some((id) => !id)) return false;
       const free = said.filter((id): id is string => !!id && !notes[id]);
       if (!free.length) return false;
@@ -702,7 +705,7 @@ export function toStepSpec(
     const rest = cut ? given.slice(cut.length + 2) : given;
     const note = rest
       .split(/(?<=[.!?])\s+/)
-      .filter((sentence) => !readouts.has(bare(sentence)) && !ownNote(sentence))
+      .filter((sentence) => !onlyReadouts(sentence) && !ownNote(sentence))
       .join(' ')
       .trim();
     if (!note || on.some(repeatsOf(note))) return;

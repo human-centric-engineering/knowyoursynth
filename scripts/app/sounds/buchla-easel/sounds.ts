@@ -283,9 +283,6 @@ export const SOUNDS: SoundSpec[] = [
           'cosc.shape': 3,
           'cosc.timbre': 3,
         },
-        notes: {
-          'env.mode': 'attack 10, sustain 9, decay 6.5.',
-        },
         cables: [['j.env3', 'j.lvl1']],
       },
       {
@@ -384,9 +381,6 @@ export const SOUNDS: SoundSpec[] = [
           'lpg1.levelCv': 10,
           'lpg1.level': 0,
           'lpg1.mode': 'combo',
-        },
-        notes: {
-          'env.mode': 'attack 10, sustain 8, decay 3.',
         },
         cables: [['j.env3', 'j.lvl1']],
       },
@@ -636,9 +630,6 @@ export const SOUNDS: SoundSpec[] = [
           'cosc.shape': 1,
           'cosc.timbre': 2,
         },
-        notes: {
-          'env.mode': 'attack 10, sustain 8, decay 1.5.',
-        },
         cables: [['j.env3', 'j.lvl1']],
       },
       {
@@ -801,9 +792,6 @@ export const SOUNDS: SoundSpec[] = [
           'cosc.shape': 3,
           'cosc.wave': 'tri',
           'cosc.timbre': 4,
-        },
-        notes: {
-          'env.mode': 'attack 10, sustain 9, decay 6.',
         },
         cables: [['j.env3', 'j.lvl1']],
       },
@@ -969,9 +957,6 @@ export const SOUNDS: SoundSpec[] = [
           'lpg1.level': 0,
           'lpg1.mode': 'combo',
         },
-        notes: {
-          'env.mode': 'attack 10, sustain 8, decay 0.8.',
-        },
         cables: [['j.env3', 'j.lvl1']],
         listen: 'a deep, plain note that rings for a long time.',
       },
@@ -1064,9 +1049,6 @@ export const SOUNDS: SoundSpec[] = [
           'cosc.wave': 'tri',
           'cosc.timbre': 3,
         },
-        notes: {
-          'env.mode': 'attack 8.5, decay 6.',
-        },
         cables: [['j.env3', 'j.lvl1']],
         listen: 'a hollow, slightly reedy tone.',
       },
@@ -1147,9 +1129,6 @@ export const SOUNDS: SoundSpec[] = [
           'lpg1.mode': 'combo',
           'cosc.shape': 2,
           'cosc.timbre': 1,
-        },
-        notes: {
-          'env.trig': 'attack 10, sustain 9, decay 6.',
         },
         cables: [['j.env3', 'j.lvl1']],
       },
@@ -1448,9 +1427,6 @@ export const SOUNDS: SoundSpec[] = [
           'cosc.wave': 'tri',
           'cosc.timbre': 2,
         },
-        notes: {
-          'env.mode': 'attack 8.5, decay 6.',
-        },
         cables: [['j.env3', 'j.lvl1']],
       },
       {
@@ -1546,9 +1522,6 @@ export const SOUNDS: SoundSpec[] = [
           'mosc.indexCv': 4,
           'cosc.shape': 0,
           'cosc.timbre': 1,
-        },
-        notes: {
-          'env.mode': 'attack 10, sustain 9, decay 6.5.',
         },
         cables: [
           ['j.env3', 'j.lvl1'],
@@ -1649,9 +1622,6 @@ export const SOUNDS: SoundSpec[] = [
           'seq.l4': 3.6,
           'seq.p2': false,
         },
-        notes: {
-          'env.mode': 'attack 10, sustain 9.5, decay 7.',
-        },
         cables: [
           ['j.env3', 'j.lvl1'],
           ['j.seq1', 'j.kPitch'],
@@ -1737,9 +1707,6 @@ export const SOUNDS: SoundSpec[] = [
           'lpg1.mode': 'combo',
           'cosc.shape': 2,
           'cosc.timbre': 1,
-        },
-        notes: {
-          'env.trig': 'attack 10, sustain 9, decay 6.',
         },
         cables: [['j.env3', 'j.lvl1']],
       },
@@ -1842,9 +1809,6 @@ export const SOUNDS: SoundSpec[] = [
           'cosc.shape': 4,
           'cosc.wave': 'tri',
           'cosc.timbre': 2,
-        },
-        notes: {
-          'env.mode': 'attack 4.5, decay 3.',
         },
         cables: [['j.env3', 'j.lvl1']],
         listen: 'notes fading in over most of a second and out over two.',
@@ -2051,8 +2015,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'pulser.trig': 'self, Pulser mode: trans, PERIOD 6.3 · 150 ms: sixteenths at 100.',
           'cosc.pitchCv': 'a slider step is one semitone.',
-          'seq.trig':
-            'pulser, Sequencer STAGES: 4. Sequencer level 1 at 0, level 2 at 7, level 3 at 3, level 4 at 10.',
+          'seq.trig': 'pulser, Sequencer STAGES: 4.',
           'env.trig':
             'pulser, Envelope MODE SELECT: transient, attack 10 · 2 ms, sustain 9 · 7 ms, decay 6.3 · 150 ms.',
         },
@@ -2205,8 +2168,7 @@ export const SOUNDS: SoundSpec[] = [
           'cosc.timbreCv': 6,
         },
         notes: {
-          'seq.trig':
-            'keybd, Sequencer STAGES: 5. Sequencer level 1 at 0, level 2 at 4, level 3 at 2, level 4 at 8, level 5 at 5.',
+          'seq.trig': 'keybd, Sequencer STAGES: 5.',
         },
         cables: [['j.seq1', 'j.timbre']],
         listen: 'bright, buzzing accents that land on a different note of the run each time round.',
@@ -2301,8 +2263,7 @@ export const SOUNDS: SoundSpec[] = [
           'pulser.periodCv': 2,
         },
         notes: {
-          'seq.trig':
-            'pulser, Sequencer STAGES: 5. Sequencer level 1 at 0, level 2 at 5, level 3 at 10, level 4 at 5, level 5 at 2.',
+          'seq.trig': 'pulser, Sequencer STAGES: 5.',
         },
         cables: [['j.seq1', 'j.period']],
         listen: 'a long beat, two quick ones, a quicker one and a halting one, in a loop of five.',
@@ -2632,10 +2593,6 @@ export const SOUNDS: SoundSpec[] = [
           'seq.l5': 1.5,
           'cosc.pitchCv': 5,
         },
-        notes: {
-          'seq.stages':
-            'Sequencer level 1 at 0, level 2 at 6, level 3 at 3.5, level 4 at 5, level 5 at 1.5.',
-        },
         cables: [['j.seq1', 'j.pitch']],
         listen: 'root, octave, fifth, seventh, minor third, rolling across the bar.',
       },
@@ -2725,8 +2682,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'pulser.trig': 'self, Pulser mode: trans, PERIOD 5.7 · 250 ms: eighths at 120.',
-          'seq.trig':
-            'pulser, Sequencer STAGES: 3. Sequencer level 1 at 2, level 2 at 7, level 3 at 4.',
+          'seq.trig': 'pulser, Sequencer STAGES: 3.',
           'env.trig':
             'pulser, Envelope MODE SELECT: transient, attack 10 · 2 ms, sustain 8 · 25 ms, decay 6.8 · 87 ms.',
           'lpg1.mode': 'combination, Gate 1 LEVEL processing 10 · 100%, Gate 1 LEVEL 0 · 0%.',
@@ -2984,8 +2940,7 @@ export const SOUNDS: SoundSpec[] = [
           'cosc.timbreCv': 6,
         },
         notes: {
-          'seq.trig':
-            'pulser, Sequencer STAGES: 5. Sequencer level 1 at 0, level 2 at 3, level 3 at 5, level 4 at 8, level 5 at 10.',
+          'seq.trig': 'pulser, Sequencer STAGES: 5.',
         },
         cables: [['j.seq1', 'j.timbre']],
         listen: 'repeats that buzz more with each step of the sequence.',
@@ -3168,8 +3123,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'pulser.trig': 'self, Pulser mode: trans, PERIOD 5.7 · 250 ms.',
-          'seq.trig':
-            'pulser, Sequencer STAGES: 4. Sequencer level 1 at 0, level 2 at 9.5, level 3 at 3, level 4 at 6.5.',
+          'seq.trig': 'pulser, Sequencer STAGES: 4.',
           'env.trig':
             'pulser, Envelope MODE SELECT: transient, attack 10 · 2 ms, sustain 10 · 2 ms, decay 5.5 · 300 ms.',
           'lpg1.mode': 'combination, Gate 1 LEVEL processing 10 · 100%, Gate 1 LEVEL 0 · 0%.',
@@ -3563,8 +3517,7 @@ export const SOUNDS: SoundSpec[] = [
           'cosc.timbreCv': 6,
         },
         notes: {
-          'seq.trig':
-            'pulser, Sequencer STAGES: 4. Sequencer level 1 at 8, level 2 at 0, level 3 at 3, level 4 at 0.',
+          'seq.trig': 'pulser, Sequencer STAGES: 4.',
         },
         cables: [['j.seq1', 'j.timbre']],
         listen: 'a hard accent on the beat and a lighter one on the “and”.',
@@ -3958,8 +3911,7 @@ export const SOUNDS: SoundSpec[] = [
           'mosc.indexCv': 7,
         },
         notes: {
-          'seq.trig':
-            'keybd, Sequencer STAGES: 3. Sequencer level 1 at 0, level 2 at 5, level 3 at 9.',
+          'seq.trig': 'keybd, Sequencer STAGES: 3.',
           'mosc.range':
             'high, Modulation oscillator KEYBOARD: on, Modulation oscillator FREQUENCY 3 · 131 Hz, Modulation oscillator waveshape: triangle, Modulation oscillator modulation: f.m. osc., Modulation (index) 0 · index 0.00, Modulation processing 7 · 70%.',
         },
@@ -5669,8 +5621,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'pulser.trig': 'self, Pulser mode: trans, PERIOD 3.4 · 1.5 s: two beats at 80.',
-          'seq.trig':
-            'pulser, Sequencer STAGES: 4. Sequencer level 1 at 1, level 2 at 5, level 3 at 2.5, level 4 at 7.',
+          'seq.trig': 'pulser, Sequencer STAGES: 4.',
         },
         cables: [['j.seq1', 'j.timbre']],
         listen: 'the tone changing colour every two beats, whatever note is playing.',
@@ -7512,8 +7463,7 @@ export const SOUNDS: SoundSpec[] = [
           'seq.l5': 2,
         },
         notes: {
-          'seq.trig':
-            'keybd, Sequencer STAGES: 5. Sequencer level 1 at 0, level 2 at 3, level 3 at 1, level 4 at 5, level 5 at 2.',
+          'seq.trig': 'keybd, Sequencer STAGES: 5.',
         },
         cables: [['j.seq1', 'j.envD']],
         listen:
@@ -12050,8 +12000,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'mosc.range':
             'high, Modulation oscillator KEYBOARD: on, Modulation oscillator FREQUENCY 4.7 · 261 Hz, Modulation oscillator waveshape: triangle, Modulation oscillator modulation: f.m. osc., Modulation (index) 0 · index 0.00.',
-          'seq.trig':
-            'keybd, Sequencer STAGES: 5. Sequencer level 1 at 0, level 2 at 2, level 3 at 5, level 4 at 8, level 5 at 3.',
+          'seq.trig': 'keybd, Sequencer STAGES: 5.',
         },
         cables: [['j.seq1', 'j.index']],
         listen: 'a reedy edge that grows over four notes and drops, in a cycle of five.',
@@ -12565,8 +12514,7 @@ export const SOUNDS: SoundSpec[] = [
           'cosc.timbreCv': 5,
         },
         notes: {
-          'seq.trig':
-            'keybd, Sequencer STAGES: 5. Sequencer level 1 at 0, level 2 at 3, level 3 at 6, level 4 at 9, level 5 at 4.',
+          'seq.trig': 'keybd, Sequencer STAGES: 5.',
         },
         cables: [['j.seq1', 'j.timbre']],
         listen: 'a bright accent drifting across the arpeggio, one note later each time round.',
@@ -12773,8 +12721,7 @@ export const SOUNDS: SoundSpec[] = [
           'cosc.timbreCv': 6,
         },
         notes: {
-          'seq.trig':
-            'pulser, Sequencer STAGES: 5. Sequencer level 1 at 2, level 2 at 8, level 3 at 4, level 4 at 10, level 5 at 6.',
+          'seq.trig': 'pulser, Sequencer STAGES: 5.',
         },
         cables: [['j.seq1', 'j.timbre']],
         listen: 'every chop a different colour, like syllables cut from a voice.',
@@ -14712,8 +14659,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'mosc.range':
             'high, Modulation oscillator KEYBOARD: off, Modulation oscillator FREQUENCY 6 · 440 Hz, Modulation oscillator waveshape: square, Modulation oscillator modulation: f.m. osc., Modulation (index) 3 · index 0.30.',
-          'seq.trig':
-            'pulser, Sequencer STAGES: 3. Sequencer level 1 at 0, level 2 at 6, level 3 at 10.',
+          'seq.trig': 'pulser, Sequencer STAGES: 3.',
         },
         cables: [['j.seq1', 'j.freq']],
         listen: 'the leaps turning into a screeching, warbling data stream.',
@@ -15019,8 +14965,7 @@ export const SOUNDS: SoundSpec[] = [
           'mosc.range':
             'high, Modulation oscillator KEYBOARD: on, Modulation oscillator FREQUENCY 3 · 131 Hz, Modulation oscillator waveshape: triangle, Modulation oscillator modulation: f.m. osc., Modulation (index) 3 · index 0.30.',
           'pulser.trig': 'self, Pulser mode: trans, PERIOD 4 · 1.0 s.',
-          'seq.trig':
-            'pulser, Sequencer STAGES: 4. Sequencer level 1 at 0, level 2 at 4.7, level 3 at 8, level 4 at 3.3.',
+          'seq.trig': 'pulser, Sequencer STAGES: 4.',
           'mosc.freqCv': 'fifteen semitones full scale.',
         },
         cables: [['j.seq1', 'j.freq']],

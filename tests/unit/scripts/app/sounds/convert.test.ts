@@ -562,6 +562,29 @@ describe('toStepSpec', () => {
     });
   });
 
+  it('drops a sentence that only restates readouts, and gives no note by a part two controls could print', () => {
+    const vcs3 = defOf('ems-vcs3');
+    const only: PresetStep = {
+      title: 'Osc',
+      module: 'osc',
+      why: 'Osc.\n- Oscillator 1 FREQUENCY 6: folded a little. Oscillator 2 FREQUENCY 6, SHAPE 5.',
+      set: { 'osc1.freq': 6, 'osc2.freq': 6, 'osc2.shape': 5 },
+    };
+    expect(toStepSpec(vcs3, only, at(vcs3, only)).spec.notes).toEqual({
+      'osc1.freq': 'folded a little.',
+    });
+    // SHAPE 5 is either oscillator's, so the sentence is kept where it was
+    const both: PresetStep = {
+      title: 'Osc',
+      module: 'osc',
+      why: 'Osc.\n- Oscillator 1 FREQUENCY 6: low. SHAPE 5: plain.',
+      set: { 'osc1.freq': 6, 'osc1.shape': 5, 'osc2.shape': 5 },
+    };
+    expect(toStepSpec(vcs3, both, at(vcs3, both)).spec.notes).toEqual({
+      'osc1.freq': 'low. SHAPE 5: plain.',
+    });
+  });
+
   it('keeps a line’s note on the control it names in full, not the last one before the colon', () => {
     const vcs3 = defOf('ems-vcs3');
     const st: PresetStep = {
