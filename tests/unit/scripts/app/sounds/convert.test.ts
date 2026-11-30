@@ -585,6 +585,45 @@ describe('toStepSpec', () => {
     });
   });
 
+  it('reads a name’s bracketed abbreviation as a name only when that control alone has it', () => {
+    const cat = defOf('cat');
+    const q: PresetStep = {
+      title: 'Q',
+      module: 'filter',
+      why: 'Q.\n- Q 3 (30 %): a vocal edge.',
+      set: { 'vcf.q': 3 },
+    };
+    expect(toStepSpec(cat, q, at(cat, q)).spec.notes).toEqual({ 'vcf.q': 'a vocal edge.' });
+    // `(LFO)` ends six of the CAT's names, so `LFO FREQUENCY` is the LFO's, not a mod depth's
+    const lfo: PresetStep = {
+      title: 'LFO',
+      module: 'lfo',
+      why: 'LFO.\n- LFO FREQUENCY 7.2: about four a second.',
+      set: { 'vcf.mod1Depth': 2, 'lfo.rate': 7.2 },
+    };
+    expect(toStepSpec(cat, lfo, at(cat, lfo)).spec.notes).toEqual({
+      'lfo.rate': 'about four a second.',
+    });
+  });
+
+  it('reads a one-word panel hint only after its control’s name', () => {
+    const wasp = defOf('wasp-deluxe');
+    const st = (line: string): PresetStep => ({
+      title: 'F',
+      module: 'filter',
+      why: `F.\n- ${line}`,
+      set: { 'vcf.envAmt': 3, 'vcf.freq': 2 },
+    });
+    expect(
+      toStepSpec(wasp, st('FILTER CONTROL (right) +3: a lift.'), at(wasp, st(''))).spec.notes
+    ).toEqual({
+      'vcf.envAmt': 'a lift.',
+    });
+    expect(
+      toStepSpec(wasp, st('FREQ 2, right down: dark.'), at(wasp, st(''))).spec.notes
+    ).not.toHaveProperty('vcf.envAmt');
+  });
+
   it('keeps a line’s note on the control it names in full, not the last one before the colon', () => {
     const vcs3 = defOf('ems-vcs3');
     const st: PresetStep = {

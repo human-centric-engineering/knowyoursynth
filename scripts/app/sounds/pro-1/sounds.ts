@@ -2480,10 +2480,10 @@ export const SOUNDS: SoundSpec[] = [
           'oscB.kbd': false,
         },
         notes: {
-          'oscB.octave': 'a high square wave in tune (octaves run 0 to 3), saw off.',
+          'oscA.octave': 'a high square wave in tune (octaves run 0 to 3), saw off.',
           'oscA.sync': 'A runs freely.',
           'oscB.tri': 'the smoothest modulator shape, giving the most bell-like result.',
-          'oscA.octave':
+          'oscB.freq':
             'the modulator’s pitch. Low settings pack the extra overtones close for a dense clang; higher ones spread them for a thinner, glassier hit.',
           'oscB.kbd': 'B stays at one audio-rate pitch whatever you play.',
         },
@@ -9033,7 +9033,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Half-open filter with a soft pluck',
         module: 'filter',
-        why: 'A half-open low-pass filter with a soft pluck. The filter envelope, an ADSR (attack, decay, sustain, release), brightens the front of each note. CUTOFF 5.6 (just under 1 kHz), RESONANCE 2.',
+        why: 'A half-open low-pass filter with a soft pluck. The filter envelope, an ADSR (attack, decay, sustain, release), brightens the front of each note.',
         set: {
           'filter.cutoff': 5.6,
           'filter.res': 2,
@@ -11921,7 +11921,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Mellow filter',
         module: 'filter',
-        why: 'The filter takes the fizz off the top and adds a slight brightening after each note starts. ENVELOPE AMOUNT 1.5, slow filter ADSR.',
+        why: 'The filter takes the fizz off the top and adds a slight brightening after each note starts.',
         set: {
           'filter.cutoff': 5.6,
           'filter.res': 0.5,

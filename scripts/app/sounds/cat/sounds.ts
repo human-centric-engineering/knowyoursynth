@@ -101,7 +101,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Delayed vibrato',
         module: 'lfo',
-        why: 'A vibrato that only arrives on long notes. The LFO (low-frequency oscillator, a slow wave used to move other things) wobbles the pitch, and LFO DELAY holds it back after each new note. Both VCOs LFO SINE, DEPTH 2 (20 %).',
+        why: 'A vibrato that only arrives on long notes. The LFO (low-frequency oscillator, a slow wave used to move other things) wobbles the pitch, and LFO DELAY holds it back after each new note.',
         set: {
           'lfo.rate': 6.4,
           'lfo.delay': 3,
@@ -1205,9 +1205,9 @@ export const SOUNDS: SoundSpec[] = [
           'lfo.rate': 7.2,
         },
         notes: {
-          'vco2.mod1Depth':
+          'vco2.mod1Src':
             'the square jumps rather than glides. On sine it would be a wide vibrato instead.',
-          'vco1.mod1Depth':
+          'vco2.mod1Depth':
             'the trill interval, about a whole tone. Higher gives a third, then a fourth; much higher sounds like a siren. Keep both the same so the VCOs move together.',
           'lfo.rate': 'how fast the trill flutters, about four flips a second.',
         },
@@ -1767,7 +1767,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A late vibrato',
         module: 'lfo',
-        why: 'A late vibrato from the LFO (low-frequency oscillator), held back by LFO DELAY the way a player starts a note straight and then adds vibrato. Both VCOs LFO SINE, DEPTH 1.5 (15 %).',
+        why: 'A late vibrato from the LFO (low-frequency oscillator), held back by LFO DELAY the way a player starts a note straight and then adds vibrato.',
         set: {
           'vco1.mod1Src': 'sine',
           'vco1.mod1Depth': 1.5,
@@ -2157,7 +2157,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Slide and late vibrato',
         module: 'glide',
-        why: 'A touch of GLIDE joins the notes, and a delayed vibrato from the LFO (low-frequency oscillator) wobbles only the long ones. Both VCOs LFO SINE, DEPTH 1.5 (15 %).',
+        why: 'A touch of GLIDE joins the notes, and a delayed vibrato from the LFO (low-frequency oscillator) wobbles only the long ones.',
         set: {
           'pitch.glide': 2,
           'lfo.rate': 6.4,
@@ -2818,7 +2818,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Slides and a late wobble',
         module: 'glide',
-        why: 'GLIDE makes every note slide into the next, and a delayed vibrato from the LFO (low-frequency oscillator) wobbles only the held notes. Both VCOs LFO SINE, DEPTH 2 (20 %).',
+        why: 'GLIDE makes every note slide into the next, and a delayed vibrato from the LFO (low-frequency oscillator) wobbles only the held notes.',
         set: {
           'pitch.glide': 4,
           'lfo.rate': 6.6,
@@ -3218,7 +3218,7 @@ export const SOUNDS: SoundSpec[] = [
           'adsr.release': 2.5,
         },
         notes: {
-          'vcf.mod2Depth': 'a resonant filter flicked open on each note.',
+          'vcf.kbd': 'a resonant filter flicked open on each note.',
         },
         listen: 'a bubbly, rubbery groove with a squeaky answer.',
       },
@@ -4580,7 +4580,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.mod1Depth': 1.5,
         },
         notes: {
-          'vcf.mod1Depth': 'a fast, subtle flutter on the cutoff.',
+          'lfo.rate': 'a fast, subtle flutter on the cutoff.',
         },
         listen: 'a deep, hypnotic, fluttering bass.',
       },
@@ -5624,7 +5624,7 @@ export const SOUNDS: SoundSpec[] = [
           'out.volume': 10,
         },
         notes: {
-          'vcf.mod1Depth': 'a fast square on the cutoff.',
+          'lfo.rate': 'a fast square on the cutoff.',
         },
         listen: 'a stiff, buzzing machine voice.',
       },
@@ -6289,7 +6289,7 @@ export const SOUNDS: SoundSpec[] = [
           'out.volume': 10,
         },
         notes: {
-          'vcf.mod2Depth': 'the AR envelope, not the ADSR, sweeps the filter.',
+          'vcf.kbd': 'the AR envelope, not the ADSR, sweeps the filter.',
           'ar.attack': 'a breath-like rise.',
         },
         listen: 'each note blowing open like a breath.',
@@ -8573,7 +8573,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'vcf.vco1Audio': "VCO 1 is only the S+H's source; it is not heard.",
-          'vco2.mod1Src': "the S+H samples VCO 1 at the LFO's rate.",
+          'lfo.rate': "the S+H samples VCO 1 at the LFO's rate.",
           'vco2.mod1Depth': "the sampled levels move VCO 2's pitch.",
           'vco1.coarse': "VCO 1's pitch decides the pattern. Small moves give new melodies.",
         },
@@ -11138,7 +11138,7 @@ export const SOUNDS: SoundSpec[] = [
           'out.volume': 9,
         },
         notes: {
-          'vco1.mod1Depth': 'the square flips the pitch up and down.',
+          'lfo.rate': 'the square flips the pitch up and down.',
         },
         listen: '"brrring... brrring".',
       },

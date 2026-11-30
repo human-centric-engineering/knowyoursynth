@@ -64,7 +64,7 @@
         {
           "title": "Delayed vibrato",
           "module": "lfo",
-          "why": "A vibrato that only arrives on long notes. The LFO (low-frequency oscillator, a slow wave used to move other things) wobbles the pitch, and LFO DELAY holds it back after each new note. Both VCOs LFO SINE, DEPTH 2 (20 %).\n- LFO frequency 6.4 · 2.50 Hz: the speed of the wobble, a calm singer’s vibrato. Faster sounds nervous, slower seasick.\n- LFO delay 3 · 1.5 s: after each new note the sine is silent and fades in over this time. It only affects the sine positions of the switches.\n- VCO 1 mod source (LFO, left switch) LFO sine\n- VCO 1 mod depth (LFO, left DEPTH) 2 · 20 %\n- VCO 2 mod source (LFO, left switch) LFO sine\n- VCO 2 mod depth (LFO, left DEPTH) 2 · 20 %: the same sine on both VCOs, so the interval wobbles together rather than going out of tune.\n- Listen for: quick notes stay straight; hold one and the vibrato creeps in over a second and a half. Set LFO DELAY to 0 and every note wobbles from the start.",
+          "why": "A vibrato that only arrives on long notes. The LFO (low-frequency oscillator, a slow wave used to move other things) wobbles the pitch, and LFO DELAY holds it back after each new note.\n- LFO frequency 6.4 · 2.50 Hz: the speed of the wobble, a calm singer’s vibrato. Faster sounds nervous, slower seasick.\n- LFO delay 3 · 1.5 s: after each new note the sine is silent and fades in over this time. It only affects the sine positions of the switches.\n- VCO 1 mod source (LFO, left switch) LFO sine\n- VCO 1 mod depth (LFO, left DEPTH) 2 · 20 %\n- VCO 2 mod source (LFO, left switch) LFO sine\n- VCO 2 mod depth (LFO, left DEPTH) 2 · 20 %: the same sine on both VCOs, so the interval wobbles together rather than going out of tune.\n- Listen for: quick notes stay straight; hold one and the vibrato creeps in over a second and a half. Set LFO DELAY to 0 and every note wobbles from the start.",
           "set": {
             "lfo.rate": 6.4,
             "lfo.delay": 3,
@@ -862,7 +862,7 @@
         {
           "title": "Trill both VCOs",
           "module": "mod",
-          "why": "The LFO (low-frequency oscillator) square jumps between two values, so on pitch it makes a trill: the note flips between two pitches at the LFO rate.\n- VCO 1 mod source (LFO, left switch) LFO square\n- VCO 1 mod depth (LFO, left DEPTH) 2.04 · 20 %: the trill interval, about a whole tone. Higher gives a third, then a fourth; much higher sounds like a siren. Keep both the same so the VCOs move together.\n- VCO 2 mod source (LFO, left switch) LFO square\n- VCO 2 mod depth (LFO, left DEPTH) 2.04 · 20 %: the square jumps rather than glides. On sine it would be a wide vibrato instead.\n- LFO frequency 7.2 · 4.34 Hz: how fast the trill flutters, about four flips a second.\n- Listen for: a held note fluttering between two pitches a tone apart. Sweep LFO FREQUENCY to hear it go from a slow alternation to a buzz.",
+          "why": "The LFO (low-frequency oscillator) square jumps between two values, so on pitch it makes a trill: the note flips between two pitches at the LFO rate.\n- VCO 1 mod source (LFO, left switch) LFO square\n- VCO 1 mod depth (LFO, left DEPTH) 2.04 · 20 %\n- VCO 2 mod source (LFO, left switch) LFO square: the square jumps rather than glides. On sine it would be a wide vibrato instead.\n- VCO 2 mod depth (LFO, left DEPTH) 2.04 · 20 %: the trill interval, about a whole tone. Higher gives a third, then a fourth; much higher sounds like a siren. Keep both the same so the VCOs move together.\n- LFO frequency 7.2 · 4.34 Hz: how fast the trill flutters, about four flips a second.\n- Listen for: a held note fluttering between two pitches a tone apart. Sweep LFO FREQUENCY to hear it go from a slow alternation to a buzz.",
           "set": {
             "vco1.mod1Src": "square",
             "vco1.mod1Depth": 2.04,
@@ -1294,7 +1294,7 @@
         {
           "title": "A late vibrato",
           "module": "lfo",
-          "why": "A late vibrato from the LFO (low-frequency oscillator), held back by LFO DELAY the way a player starts a note straight and then adds vibrato. Both VCOs LFO SINE, DEPTH 1.5 (15 %).\n- VCO 1 mod source (LFO, left switch) LFO sine\n- VCO 1 mod depth (LFO, left DEPTH) 1.5 · 15 %\n- VCO 2 mod source (LFO, left switch) LFO sine\n- VCO 2 mod depth (LFO, left DEPTH) 1.5 · 15 %: a small wobble. VCO 2 is silent here, so only VCO 1’s setting is heard. Keep it small or it sounds seasick.\n- LFO frequency 6.8 · 3.29 Hz: a natural vibrato speed.\n- LFO delay 2.4 · 1.2 s: each new note starts straight and the vibrato fades in over about a second.\n- Listen for: long notes growing a gentle vibrato; short ones stay straight. Set LFO DELAY to 0 to hear the difference.",
+          "why": "A late vibrato from the LFO (low-frequency oscillator), held back by LFO DELAY the way a player starts a note straight and then adds vibrato.\n- VCO 1 mod source (LFO, left switch) LFO sine\n- VCO 1 mod depth (LFO, left DEPTH) 1.5 · 15 %\n- VCO 2 mod source (LFO, left switch) LFO sine\n- VCO 2 mod depth (LFO, left DEPTH) 1.5 · 15 %: a small wobble. VCO 2 is silent here, so only VCO 1’s setting is heard. Keep it small or it sounds seasick.\n- LFO frequency 6.8 · 3.29 Hz: a natural vibrato speed.\n- LFO delay 2.4 · 1.2 s: each new note starts straight and the vibrato fades in over about a second.\n- Listen for: long notes growing a gentle vibrato; short ones stay straight. Set LFO DELAY to 0 to hear the difference.",
           "set": {
             "vco1.mod1Src": "sine",
             "vco1.mod1Depth": 1.5,
@@ -1589,7 +1589,7 @@
         {
           "title": "Slide and late vibrato",
           "module": "glide",
-          "why": "A touch of GLIDE joins the notes, and a delayed vibrato from the LFO (low-frequency oscillator) wobbles only the long ones. Both VCOs LFO SINE, DEPTH 1.5 (15 %).\n- Glide 2 · 47 ms: each note slides in from the last, very briefly. Much more and the line smears.\n- LFO frequency 6.4 · 2.50 Hz: the vibrato speed.\n- LFO delay 2 · 1.0 s: the sine fades in over a second after each new note, so fast notes stay straight.\n- VCO 1 mod source (LFO, left switch) LFO sine\n- VCO 1 mod depth (LFO, left DEPTH) 1.5 · 15 %\n- VCO 2 mod source (LFO, left switch) LFO sine\n- VCO 2 mod depth (LFO, left DEPTH) 1.5 · 15 %: the same small vibrato on both, so they wobble together.\n- Listen for: quick notes landing clean, and held notes starting to wobble after a moment. Set GLIDE to 0 to hear the line turn stepped.",
+          "why": "A touch of GLIDE joins the notes, and a delayed vibrato from the LFO (low-frequency oscillator) wobbles only the long ones.\n- Glide 2 · 47 ms: each note slides in from the last, very briefly. Much more and the line smears.\n- LFO frequency 6.4 · 2.50 Hz: the vibrato speed.\n- LFO delay 2 · 1.0 s: the sine fades in over a second after each new note, so fast notes stay straight.\n- VCO 1 mod source (LFO, left switch) LFO sine\n- VCO 1 mod depth (LFO, left DEPTH) 1.5 · 15 %\n- VCO 2 mod source (LFO, left switch) LFO sine\n- VCO 2 mod depth (LFO, left DEPTH) 1.5 · 15 %: the same small vibrato on both, so they wobble together.\n- Listen for: quick notes landing clean, and held notes starting to wobble after a moment. Set GLIDE to 0 to hear the line turn stepped.",
           "set": {
             "pitch.glide": 2,
             "lfo.rate": 6.4,
@@ -2091,7 +2091,7 @@
         {
           "title": "Slides and a late wobble",
           "module": "glide",
-          "why": "GLIDE makes every note slide into the next, and a delayed vibrato from the LFO (low-frequency oscillator) wobbles only the held notes. Both VCOs LFO SINE, DEPTH 2 (20 %).\n- Glide 4 · 110 ms: about a tenth of a second. The bigger the jump, the more you hear it. Much more and fast lines smear.\n- LFO frequency 6.6 · 2.86 Hz: the wobble speed.\n- LFO delay 2 · 1.0 s: the sine fades in over a second, so short notes stay straight.\n- VCO 1 mod source (LFO, left switch) LFO sine\n- VCO 1 mod depth (LFO, left DEPTH) 2 · 20 %\n- VCO 2 mod source (LFO, left switch) LFO sine\n- VCO 2 mod depth (LFO, left DEPTH) 2 · 20 %: the same vibrato on both VCOs.\n- Listen for: play short bursts with big jumps. The slides and squelches come through, and long notes start to wobble.",
+          "why": "GLIDE makes every note slide into the next, and a delayed vibrato from the LFO (low-frequency oscillator) wobbles only the held notes.\n- Glide 4 · 110 ms: about a tenth of a second. The bigger the jump, the more you hear it. Much more and fast lines smear.\n- LFO frequency 6.6 · 2.86 Hz: the wobble speed.\n- LFO delay 2 · 1.0 s: the sine fades in over a second, so short notes stay straight.\n- VCO 1 mod source (LFO, left switch) LFO sine\n- VCO 1 mod depth (LFO, left DEPTH) 2 · 20 %\n- VCO 2 mod source (LFO, left switch) LFO sine\n- VCO 2 mod depth (LFO, left DEPTH) 2 · 20 %: the same vibrato on both VCOs.\n- Listen for: play short bursts with big jumps. The slides and squelches come through, and long notes start to wobble.",
           "set": {
             "pitch.glide": 4,
             "lfo.rate": 6.6,
@@ -2389,7 +2389,7 @@
         {
           "title": "Bubble",
           "module": "filter",
-          "why": "- Cutoff (Fc) 4.4 · 369 Hz\n- Resonance (Q) 4 · 40 %\n- Filter keyboard control 5 · 50 %\n- Filter mod source (envelope, right switch) ADSR\n- Filter mod depth (envelope, right DEPTH) 4.5 · +2.7 oct: a resonant filter flicked open on each note.\n- ADSR attack 0 · 3 ms\n- ADSR decay 3.8 · 78 ms\n- ADSR sustain 4 · 40 %\n- ADSR release 2.5 · 31 ms\n- Listen for: a bubbly, rubbery groove with a squeaky answer.",
+          "why": "- Cutoff (Fc) 4.4 · 369 Hz\n- Resonance (Q) 4 · 40 %\n- Filter keyboard control 5 · 50 %: a resonant filter flicked open on each note.\n- Filter mod source (envelope, right switch) ADSR\n- Filter mod depth (envelope, right DEPTH) 4.5 · +2.7 oct\n- ADSR attack 0 · 3 ms\n- ADSR decay 3.8 · 78 ms\n- ADSR sustain 4 · 40 %\n- ADSR release 2.5 · 31 ms\n- Listen for: a bubbly, rubbery groove with a squeaky answer.",
           "set": {
             "vcf.fc": 4.4,
             "vcf.q": 4,
@@ -3756,7 +3756,7 @@
         {
           "title": "Pulse",
           "module": "lfo",
-          "why": "- LFO frequency 7.5 · 5.33 Hz\n- LFO delay 0 · off\n- Filter mod source (LFO, left switch) LFO square\n- Filter mod depth (LFO, left DEPTH) 1.5 · 15 %: a fast, subtle flutter on the cutoff.\n- Listen for: a deep, hypnotic, fluttering bass.",
+          "why": "- LFO frequency 7.5 · 5.33 Hz: a fast, subtle flutter on the cutoff.\n- LFO delay 0 · off\n- Filter mod source (LFO, left switch) LFO square\n- Filter mod depth (LFO, left DEPTH) 1.5 · 15 %\n- Listen for: a deep, hypnotic, fluttering bass.",
           "set": {
             "lfo.rate": 7.5,
             "lfo.delay": 0,
@@ -4810,7 +4810,7 @@
         {
           "title": "Stutter",
           "module": "lfo",
-          "why": "- LFO frequency 8.5 · 11 Hz\n- LFO delay 0 · off\n- Filter mod source (LFO, left switch) LFO square\n- Filter mod depth (LFO, left DEPTH) 3 · 30 %: a fast square on the cutoff.\n- Volume 10 · 100 %\n- Listen for: a stiff, buzzing machine voice.",
+          "why": "- LFO frequency 8.5 · 11 Hz: a fast square on the cutoff.\n- LFO delay 0 · off\n- Filter mod source (LFO, left switch) LFO square\n- Filter mod depth (LFO, left DEPTH) 3 · 30 %\n- Volume 10 · 100 %\n- Listen for: a stiff, buzzing machine voice.",
           "set": {
             "lfo.rate": 8.5,
             "lfo.delay": 0,
@@ -5477,7 +5477,7 @@
         {
           "title": "Reedy",
           "module": "osc",
-          "why": "- VCO 1 keyboard control MONO\n- VCO 1 sawtooth 4\n- VCO 1 pulse 8\n- Pulse width 3.5 · 35 %\n- Cutoff (Fc) 3.8 · 240 Hz\n- Resonance (Q) 3 · 30 %\n- Filter keyboard control 6 · 60 %\n- Filter mod source (envelope, right switch) AR\n- Filter mod depth (envelope, right DEPTH) 4 · +2.4 oct: the AR envelope, not the ADSR, sweeps the filter.\n- AR attack 4.5 · 98 ms: a breath-like rise.\n- AR release 3.5 · 63 ms\n- ADSR attack 1 · 6 ms\n- ADSR decay 5 · 190 ms\n- ADSR sustain 10 · 100 %\n- ADSR release 3 · 44 ms\n- Glide 1.5 · 38 ms\n- Volume 10 · 100 %\n- Listen for: each note blowing open like a breath.",
+          "why": "- VCO 1 keyboard control MONO\n- VCO 1 sawtooth 4\n- VCO 1 pulse 8\n- Pulse width 3.5 · 35 %\n- Cutoff (Fc) 3.8 · 240 Hz\n- Resonance (Q) 3 · 30 %\n- Filter keyboard control 6 · 60 %: the AR envelope, not the ADSR, sweeps the filter.\n- Filter mod source (envelope, right switch) AR\n- Filter mod depth (envelope, right DEPTH) 4 · +2.4 oct\n- AR attack 4.5 · 98 ms: a breath-like rise.\n- AR release 3.5 · 63 ms\n- ADSR attack 1 · 6 ms\n- ADSR decay 5 · 190 ms\n- ADSR sustain 10 · 100 %\n- ADSR release 3 · 44 ms\n- Glide 1.5 · 38 ms\n- Volume 10 · 100 %\n- Listen for: each note blowing open like a breath.",
           "set": {
             "pitch.kbdCtrl": "mono",
             "vco1.saw": 4,
@@ -7792,7 +7792,7 @@
         {
           "title": "Patterned pitch",
           "module": "osc",
-          "why": "- VCO 1 keyboard control MONO\n- VCO 1 audio off: VCO 1 is only the S+H's source; it is not heard.\n- VCO 2 square 8\n- VCO 2 sawtooth 3\n- Sample and hold source VCO 1\n- LFO frequency 6.2 · 2.17 Hz\n- LFO delay 0 · off\n- VCO 2 mod source (LFO, left switch) S+H: the S+H samples VCO 1 at the LFO's rate.\n- VCO 2 mod depth (LFO, left DEPTH) 4 · 40 %: the sampled levels move VCO 2's pitch.\n- VCO 1 coarse 4.3 · -10.1 st: VCO 1's pitch decides the pattern. Small moves give new melodies.",
+          "why": "- VCO 1 keyboard control MONO\n- VCO 1 audio off: VCO 1 is only the S+H's source; it is not heard.\n- VCO 2 square 8\n- VCO 2 sawtooth 3\n- Sample and hold source VCO 1\n- LFO frequency 6.2 · 2.17 Hz: the S+H samples VCO 1 at the LFO's rate.\n- LFO delay 0 · off\n- VCO 2 mod source (LFO, left switch) S+H\n- VCO 2 mod depth (LFO, left DEPTH) 4 · 40 %: the sampled levels move VCO 2's pitch.\n- VCO 1 coarse 4.3 · -10.1 st: VCO 1's pitch decides the pattern. Small moves give new melodies.",
           "set": {
             "pitch.kbdCtrl": "mono",
             "vcf.vco1Audio": false,
@@ -10394,7 +10394,7 @@
         {
           "title": "Trill",
           "module": "lfo",
-          "why": "- LFO frequency 8.4 · 9.93 Hz\n- LFO delay 0 · off\n- VCO 1 mod source (LFO, left switch) LFO square\n- VCO 1 mod depth (LFO, left DEPTH) 3 · 30 %: the square flips the pitch up and down.\n- Volume 9 · 90 %\n- Listen for: \"brrring... brrring\".",
+          "why": "- LFO frequency 8.4 · 9.93 Hz: the square flips the pitch up and down.\n- LFO delay 0 · off\n- VCO 1 mod source (LFO, left switch) LFO square\n- VCO 1 mod depth (LFO, left DEPTH) 3 · 30 %\n- Volume 9 · 90 %\n- Listen for: \"brrring... brrring\".",
           "set": {
             "lfo.rate": 8.4,
             "lfo.delay": 0,
