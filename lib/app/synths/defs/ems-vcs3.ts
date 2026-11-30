@@ -264,7 +264,10 @@ knob('in.ch1', 400, 850, 'white', {
   def: 5,
   module: 'util',
   name: 'INPUT LEVEL CHANNEL 1',
-  fmt: (v) => `${Math.round(v * 2) / 10} semitones per key`,
+  fmt: (v) => {
+    const st = Math.round(v * 2) / 10;
+    return `${st} ${st === 1 ? 'semitone' : 'semitones'} per key`;
+  },
   help: 'Gain of input channel 1, which puts the keyboard’s pitch voltage on matrix row 8. Pin row 8 to an oscillator’s frequency column to play it from the keys. At 5 Oscillators 1 and 2 play one semitone per key; lower squeezes the notes together, higher spreads them apart.',
 });
 knob('in.ch2', 525, 850, 'white', {
@@ -889,7 +892,7 @@ const pitchHear =
   (_v, x) => {
     if (x.kind !== 'kbd') return null;
     const per = x.amount / 12;
-    return `Oscillator ${n} now follows the keyboard: ${Math.round(per * 100) / 100} semitones per key${Math.abs(per - 1) < 0.04 ? ', in tune' : per < 1 ? ', so scales come out squeezed' : ', so scales come out stretched'}. FREQUENCY still sets where the keyboard starts.${n === 3 ? ' Oscillator 3 is more sensitive than the other two, so the same INPUT LEVEL spreads its notes wider.' : ''}`;
+    return `Oscillator ${n} now follows the keyboard: ${Math.round(per * 100) / 100} ${Math.round(per * 100) === 100 ? 'semitone' : 'semitones'} per key${Math.abs(per - 1) < 0.04 ? ', in tune' : per < 1 ? ', so scales come out squeezed' : ', so scales come out stretched'}. FREQUENCY still sets where the keyboard starts.${n === 3 ? ' Oscillator 3 is more sensitive than the other two, so the same INPUT LEVEL spreads its notes wider.' : ''}`;
   };
 col(
   8,

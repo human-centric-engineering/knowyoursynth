@@ -38,7 +38,7 @@
         {
           "title": "CONTOUR plays DYNAMICS",
           "module": "amp",
-          "why": "With SUSTAIN down, CONTOUR rises and falls on each note, and DYNAMICS follows it: louder and brighter together.\n- CONTOUR SUSTAIN 0, DECAY 5: a pluck that dies away in about a quarter of a second.\n- DYNAMICS 8 (3:00), as the manual asks: CONTOUR opens the gate most of the way.\n- Listen for: each note starting bright and closing as it fades, like a plucked string.",
+          "why": "With SUSTAIN down, CONTOUR rises and falls on each note, and DYNAMICS follows it: louder and brighter together. DYNAMICS 8 (3:00), as the manual asks.\n- SUSTAIN 0\n- DECAY 5 · 240 ms: a pluck that dies away in about a quarter of a second.\n- DYNAMICS 8: CONTOUR opens the gate most of the way.\n- Listen for: each note starting bright and closing as it fades, like a plucked string.",
           "set": {
             "contour.sustain": 0,
             "contour.decay": 5,
@@ -95,7 +95,7 @@
         {
           "title": "Hold the gate open",
           "module": "patch",
-          "why": "A steady voltage from Voltage MATH takes CONTOUR’s place at DYNAMICS.\n- Voltage MATH OUT 1 into DYNAMICS CV: CONTOUR is no longer heard: DYNAMICS takes its CV from the cable.\n- CH2 3: a steady positive voltage, so the gate stays part open.\n- DYNAMICS 8: how far that voltage opens it.\n- CONTOUR SUSTAIN 0, DECAY 4: set, but not heard here.\n- Listen for: a tone that sounds with no key held, and changes pitch when one is.",
+          "why": "A steady voltage from Voltage MATH takes CONTOUR’s place at DYNAMICS. Voltage MATH OUT 1 into DYNAMICS CV: CONTOUR is no longer heard: DYNAMICS takes its CV from the cable.\n- Voltage MATH CH2 +3: a steady positive voltage, so the gate stays part open.\n- DYNAMICS 8: how far that voltage opens it.\n- SUSTAIN 0\n- DECAY 4 · 110 ms: set, but not heard here.\n- Patch Voltage MATH OUT 1 to DYNAMICS CV\n- Listen for: a tone that sounds with no key held, and changes pitch when one is.",
           "set": {
             "vmath.ch2": 3,
             "dynamics.amount": 8,
@@ -149,7 +149,7 @@
         {
           "title": "The square as FUND",
           "module": "patch",
-          "why": "Patch the oscillator’s square in place of its triangle.\n- SQUARE into BALANCE’s input: the square replaces the triangle on the FUND side.\n- BALANCE 0: fully FUND, so only the square is heard.\n- Listen for: a hollow, buzzy tone in place of the soft triangle.",
+          "why": "Patch the oscillator’s square in place of its triangle. SQUARE into BALANCE’s input: the square replaces the triangle on the FUND side.\n- BALANCE 0: fully FUND, so only the square is heard.\n- Patch Oscillator SQUARE to BALANCE IN\n- Listen for: a hollow, buzzy tone in place of the soft triangle.",
           "set": {
             "balance.amount": 0
           },
@@ -158,7 +158,7 @@
         {
           "title": "A bass shape",
           "module": "env",
-          "why": "Shape the notes with CONTOUR through DYNAMICS.\n- CONTOUR SUSTAIN 3, DECAY 5: a punchy start that settles.\n- DYNAMICS 9: the gate opens nearly all the way at the peak.\n- PITCH 5: in tune with the keys.\n- Listen for: each note starting bright and settling darker.",
+          "why": "Shape the notes with CONTOUR through DYNAMICS.\n- SUSTAIN 3\n- DECAY 5 · 240 ms: a punchy start that settles.\n- DYNAMICS 9: the gate opens nearly all the way at the peak.\n- PITCH 5 · 0 st: in tune with the keys.\n- Listen for: each note starting bright and settling darker.",
           "set": {
             "contour.sustain": 3,
             "contour.decay": 5,
@@ -202,7 +202,7 @@
         {
           "title": "The drone, nearly shut",
           "module": "patch",
-          "why": "Hold the gate with a steady voltage, and start with DYNAMICS low.\n- Voltage MATH OUT 1 into DYNAMICS CV, CH2 5: a full steady voltage.\n- DYNAMICS 2: only a little of it reaches the gate.\n- CONTOUR SUSTAIN 0, DECAY 4: set, but not heard here.\n- Listen for: a quiet, dull tone.",
+          "why": "Hold the gate with a steady voltage, and start with DYNAMICS low. Voltage MATH OUT 1 into DYNAMICS CV, CH2 5: a full steady voltage.\n- Voltage MATH CH2 +5\n- DYNAMICS 2: only a little of it reaches the gate.\n- SUSTAIN 0\n- DECAY 4 · 110 ms: set, but not heard here.\n- Patch Voltage MATH OUT 1 to DYNAMICS CV\n- Listen for: a quiet, dull tone.",
           "set": {
             "vmath.ch2": 5,
             "dynamics.amount": 2,
@@ -282,7 +282,7 @@
         {
           "title": "Random into OVERTONE",
           "module": "patch",
-          "why": "Let the stepped random move OVERTONE.\n- Stepped random OUT into OVERTONE CV.\n- OVERTONE 0, as the manual sets it: the random voltage adds from here.\n- OVERTONE CV 10: full depth.\n- BALANCE 5, as the manual sets it: half the triangle, half the overtones.\n- Listen for: the tone changing on every beat.",
+          "why": "Let the stepped random move OVERTONE. OVERTONE 0, as the manual sets it. BALANCE 5, as the manual sets it.\n- OVERTONE 0: the random voltage adds from here.\n- OVERTONE CV depth 10: full depth.\n- BALANCE 5: half the triangle, half the overtones.\n- Patch Stepped random OUT to OVERTONE CV\n- Listen for: the tone changing on every beat.",
           "set": {
             "overtone.amount": 0,
             "overtone.cv": 10,
@@ -293,7 +293,7 @@
         {
           "title": "Short notes",
           "module": "env",
-          "why": "Keep the notes short so each new colour is clear.\n- MULTIPLY 3: a little folding, for more to change.\n- CONTOUR SUSTAIN 2, DECAY 4: short notes.\n- DYNAMICS 8.\n- Listen for: a pattern of the same note in shifting colours.",
+          "why": "Keep the notes short so each new colour is clear.\n- MULTIPLY 3: a little folding, for more to change.\n- SUSTAIN 2\n- DECAY 4 · 110 ms: short notes.\n- DYNAMICS 8\n- Listen for: a pattern of the same note in shifting colours.",
           "set": {
             "multiply.amount": 3,
             "contour.sustain": 2,
@@ -342,7 +342,7 @@
         {
           "title": "SLOPE as an LFO",
           "module": "env",
-          "why": "Make SLOPE cycle at a vibrato speed.\n- CYCLE lit: SLOPE repeats on its own.\n- RISE 6, FALL 6: about two and a half cycles a second.\n- Listen for: nothing yet: SLOPE is not patched anywhere you can hear.",
+          "why": "Make SLOPE cycle at a vibrato speed.\n- CYCLE lit: SLOPE repeats on its own.\n- RISE 6 · 210 ms\n- FALL 6 · 210 ms: about two and a half cycles a second.\n- Listen for: nothing yet: SLOPE is not patched anywhere you can hear.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 6,
@@ -352,7 +352,7 @@
         {
           "title": "Scaled into the pitch",
           "module": "patch",
-          "why": "Voltage MATH sets how deep the vibrato is.\n- SLOPE OUT into Voltage MATH CH2, and OUT 1 into 1V/OCT.\n- CH2 0.4: a small depth, under a semitone.\n- Listen for: the pitch wavering gently.",
+          "why": "Voltage MATH sets how deep the vibrato is.\n- Voltage MATH CH2 +0.4: a small depth, under a semitone.\n- Patch SLOPE OUT to Voltage MATH CH2\n- Patch Voltage MATH OUT 1 to 1V/OCT input\n- Listen for: the pitch wavering gently.",
           "set": {
             "vmath.ch2": 0.4
           },
@@ -364,7 +364,7 @@
         {
           "title": "A lead to sing",
           "module": "env",
-          "why": "Make the notes hold, with a soft start.\n- OVERTONE 2, BALANCE 4: a little colour on the triangle.\n- CONTOUR ONSET 3, SUSTAIN 10, DECAY 4: notes that hold while the key is down.\n- DYNAMICS 8.\n- Listen for: a held, singing tone with vibrato.",
+          "why": "Make the notes hold, with a soft start.\n- OVERTONE 2\n- BALANCE 4: a little colour on the triangle.\n- ONSET 3 · 15 ms\n- SUSTAIN 10\n- DECAY 4 · 110 ms: notes that hold while the key is down.\n- DYNAMICS 8\n- Listen for: a held, singing tone with vibrato.",
           "set": {
             "overtone.amount": 2,
             "balance.amount": 4,
@@ -417,7 +417,7 @@
         {
           "title": "CONTOUR upside down",
           "module": "patch",
-          "why": "Voltage MATH inverts CONTOUR on its way to OVERTONE.\n- CONTOUR OUT (CNTR) into Voltage MATH CH2, and OUT 1 into OVERTONE CV.\n- CH2 −5, as the manual sets it: CONTOUR fully inverted.\n- OVERTONE 10, OVERTONE CV 10, as the manual sets them: the inverted CONTOUR pulls OVERTONE back from the top.\n- Listen for: the harmonic moving as each note starts and fades.",
+          "why": "Voltage MATH inverts CONTOUR on its way to OVERTONE. CH2 −5, as the manual sets it. OVERTONE 10, OVERTONE CV 10, as the manual sets them.\n- Voltage MATH CH2 −5: CONTOUR fully inverted.\n- OVERTONE 10\n- OVERTONE CV depth 10: the inverted CONTOUR pulls OVERTONE back from the top.\n- Patch CONTOUR OUT to Voltage MATH CH2\n- Patch Voltage MATH OUT 1 to OVERTONE CV\n- Listen for: the harmonic moving as each note starts and fades.",
           "set": {
             "vmath.ch2": -5,
             "overtone.amount": 10,
@@ -431,7 +431,7 @@
         {
           "title": "A keyboard shape",
           "module": "env",
-          "why": "Give the notes a quick start and a long fade.\n- MULTIPLY 3, BALANCE 7: mostly the moving overtones.\n- CONTOUR ONSET 2, SUSTAIN 5, DECAY 6.\n- DYNAMICS 8.\n- Listen for: notes that change tone as they ring.",
+          "why": "Give the notes a quick start and a long fade.\n- MULTIPLY 3\n- BALANCE 7: mostly the moving overtones.\n- ONSET 2 · 6 ms\n- SUSTAIN 5\n- DECAY 6 · 530 ms\n- DYNAMICS 8\n- Listen for: notes that change tone as they ring.",
           "set": {
             "multiply.amount": 3,
             "balance.amount": 7,
@@ -482,7 +482,7 @@
         {
           "title": "SLOPE at audio rate",
           "module": "env",
-          "why": "Make SLOPE cycle fast enough to be heard as a tone.\n- CYCLE lit, RISE 2, FALL 2, as the manual sets them: over a hundred cycles a second.\n- Vari-Response 5: straight, a triangle.\n- Listen for: nothing yet: SLOPE is not in the sound.",
+          "why": "Make SLOPE cycle fast enough to be heard as a tone. CYCLE lit, RISE 2, FALL 2, as the manual sets them.\n- CYCLE lit\n- RISE 2 · 4 ms\n- FALL 2 · 4 ms: over a hundred cycles a second.\n- SLOPE Vari-Response 5: straight, a triangle.\n- Listen for: nothing yet: SLOPE is not in the sound.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 2,
@@ -493,7 +493,7 @@
         {
           "title": "Into LIN FM",
           "module": "patch",
-          "why": "Let SLOPE move the pitch.\n- SLOPE OUT into LIN FM, LIN FM 3: moderate FM.\n- PITCH 4.55: back in tune with the keys.\n- BALANCE 0: just the triangle, the plainest carrier.\n- Listen for: a metallic, inharmonic tone.",
+          "why": "Let SLOPE move the pitch. SLOPE OUT into LIN FM, LIN FM 3: moderate FM.\n- LIN FM depth 3\n- PITCH 4.55 · -2.2 st: back in tune with the keys.\n- BALANCE 0: just the triangle, the plainest carrier.\n- Patch SLOPE OUT to LIN FM input\n- Listen for: a metallic, inharmonic tone.",
           "set": {
             "osc.linfm": 3,
             "osc.pitch": 4.55,
@@ -504,7 +504,7 @@
         {
           "title": "Strike and ring",
           "module": "env",
-          "why": "Shape it like a struck bell.\n- CONTOUR SUSTAIN 0, DECAY 7: a ring of about a second.\n- Vari-Response 10: expo, for a natural fade.\n- DYNAMICS 9.\n- Listen for: bell strokes that ring and darken as they fade.",
+          "why": "Shape it like a struck bell.\n- SUSTAIN 0\n- DECAY 7 · 1.2 s: a ring of about a second.\n- CONTOUR Vari-Response 10: expo, for a natural fade.\n- DYNAMICS 9\n- Listen for: bell strokes that ring and darken as they fade.",
           "set": {
             "contour.sustain": 0,
             "contour.decay": 7,
@@ -553,7 +553,7 @@
         {
           "title": "SLOPE folds the sound",
           "module": "env",
-          "why": "SLOPE is wired to MULTIPLY: let it cycle and turn its depth up.\n- CYCLE lit, RISE 5, FALL 6: a slow sweep.\n- MULTIPLY 2, MULTIPLY CV 3: SLOPE adds folds as it rises.\n- OVERTONE 5, BALANCE 8: mostly the overtones, for the folding to change.\n- Listen for: the tone brightening and darkening in a steady rhythm.",
+          "why": "SLOPE is wired to MULTIPLY: let it cycle and turn its depth up.\n- CYCLE lit\n- RISE 5 · 77 ms\n- FALL 6 · 210 ms: a slow sweep.\n- MULTIPLY 2\n- MULTIPLY CV depth +3: SLOPE adds folds as it rises.\n- OVERTONE 5\n- BALANCE 8: mostly the overtones, for the folding to change.\n- Listen for: the tone brightening and darkening in a steady rhythm.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 5,
@@ -567,7 +567,7 @@
         {
           "title": "A random speed each cycle",
           "module": "patch",
-          "why": "The stepped random sets SLOPE’s speed, and EOC clocks it.\n- Stepped random OUT into SLOPE TIME.\n- EOC into TEMPO: a new random value as each fall begins.\n- Listen for: the sweeps speeding up and slowing down unpredictably.",
+          "why": "The stepped random sets SLOPE’s speed, and EOC clocks it. EOC into TEMPO: a new random value as each fall begins.\n- Patch Stepped random OUT to SLOPE TIME\n- Patch EOC OUT to TEMPO input\n- Listen for: the sweeps speeding up and slowing down unpredictably.",
           "cables": [
             ["j.random", "j.slope_time"],
             ["j.eoc", "j.tempo"]
@@ -576,7 +576,7 @@
         {
           "title": "Long notes",
           "module": "env",
-          "why": "Hold the notes so the movement can be heard.\n- CONTOUR ONSET 4, SUSTAIN 10, DECAY 5.\n- DYNAMICS 8.\n- Listen for: a slowly entering pad that never moves the same way twice.",
+          "why": "Hold the notes so the movement can be heard.\n- ONSET 4 · 36 ms\n- SUSTAIN 10\n- DECAY 5 · 240 ms\n- DYNAMICS 8\n- Listen for: a slowly entering pad that never moves the same way twice.",
           "set": {
             "contour.onset": 4,
             "contour.sustain": 10,
@@ -627,7 +627,7 @@
         {
           "title": "Two sources, one sum",
           "module": "patch",
-          "why": "Voltage MATH mixes SLOPE and the random into MULTIPLY CV.\n- SLOPE OUT into CH1, stepped random OUT into CH2, OUT 1 into MULTIPLY CV.\n- CH2 0, MULTIPLY 0, MULTIPLY CV 3, as the manual sets them: only SLOPE moves MULTIPLY for now.\n- CYCLE lit, RISE 6, FALL 6: a sweep of about half a second.\n- Listen for: the tone sweeping brighter and back, if a note is held.",
+          "why": "Voltage MATH mixes SLOPE and the random into MULTIPLY CV. CH2 0, MULTIPLY 0, MULTIPLY CV 3, as the manual sets them.\n- Voltage MATH CH2 0\n- MULTIPLY 0\n- MULTIPLY CV depth +3: only SLOPE moves MULTIPLY for now.\n- CYCLE lit\n- RISE 6 · 210 ms\n- FALL 6 · 210 ms: a sweep of about half a second.\n- Patch SLOPE OUT to Voltage MATH CH1\n- Patch Stepped random OUT to Voltage MATH CH2\n- Patch Voltage MATH OUT 1 to MULTIPLY CV\n- Listen for: the tone sweeping brighter and back, if a note is held.",
           "set": {
             "vmath.ch2": 0,
             "multiply.amount": 0,
@@ -645,7 +645,7 @@
         {
           "title": "A lead voice",
           "module": "env",
-          "why": "Bring in the overtones and hold the notes.\n- OVERTONE 4, BALANCE 8: mostly the folded overtones.\n- CONTOUR SUSTAIN 6, DECAY 5, DYNAMICS 8.\n- Listen for: a held lead with a steady sweep.",
+          "why": "Bring in the overtones and hold the notes.\n- OVERTONE 4\n- BALANCE 8: mostly the folded overtones.\n- SUSTAIN 6\n- DECAY 5 · 240 ms\n- DYNAMICS 8\n- Listen for: a held lead with a steady sweep.",
           "set": {
             "overtone.amount": 4,
             "balance.amount": 8,
@@ -657,7 +657,7 @@
         {
           "title": "Turn up the random",
           "module": "util",
-          "why": "Now let the random steps into the sum, as the manual suggests.\n- CH2 2: the random steps add to SLOPE’s sweep.\n- Listen for: jumps in brightness on top of the sweep.",
+          "why": "Now let the random steps into the sum, as the manual suggests.\n- Voltage MATH CH2 +2: the random steps add to SLOPE’s sweep.\n- Listen for: jumps in brightness on top of the sweep.",
           "set": {
             "vmath.ch2": 2
           }
@@ -706,7 +706,7 @@
         {
           "title": "Velocity into MULTIPLY",
           "module": "patch",
-          "why": "MIDI B CV carries how hard each note is played.\n- MIDI B CV into MULTIPLY CV: velocity takes SLOPE’s place.\n- MULTIPLY CV 4: harder notes fold further.\n- MULTIPLY 1, OVERTONE 3, BALANCE 8: a gently folded starting point.\n- Listen for: soft notes mellow, hard ones buzzy.",
+          "why": "MIDI B CV carries how hard each note is played. MIDI B CV into MULTIPLY CV: velocity takes SLOPE’s place.\n- MULTIPLY CV depth +4: harder notes fold further.\n- MULTIPLY 1\n- OVERTONE 3\n- BALANCE 8: a gently folded starting point.\n- Patch MIDI B CV OUT to MULTIPLY CV\n- Listen for: soft notes mellow, hard ones buzzy.",
           "set": {
             "multiply.cv": 4,
             "multiply.amount": 1,
@@ -718,7 +718,7 @@
         {
           "title": "A keyboard shape",
           "module": "env",
-          "why": "Short, plucked notes that ring a little.\n- CONTOUR SUSTAIN 3, DECAY 5, DYNAMICS 9.\n- Listen for: brightness following your playing.",
+          "why": "Short, plucked notes that ring a little.\n- SUSTAIN 3\n- DECAY 5 · 240 ms\n- DYNAMICS 9\n- Listen for: brightness following your playing.",
           "set": {
             "contour.sustain": 3,
             "contour.decay": 5,
@@ -770,7 +770,7 @@
         {
           "title": "The tone",
           "module": "osc",
-          "why": "A little overtone and folding, mostly triangle.\n- OVERTONE 2, MULTIPLY 3.\n- BALANCE 4 (11:00), as stated: towards the fundamental. Turn it right for brighter.\n- Listen for: a warm tone with some edge.",
+          "why": "A little overtone and folding, mostly triangle. BALANCE 4 (11:00), as stated.\n- OVERTONE 2\n- MULTIPLY 3\n- BALANCE 4: towards the fundamental. Turn it right for brighter.\n- Listen for: a warm tone with some edge.",
           "set": {
             "overtone.amount": 2,
             "multiply.amount": 3,
@@ -780,7 +780,7 @@
         {
           "title": "A bass envelope",
           "module": "amp",
-          "why": "A fast, punchy CONTOUR into DYNAMICS.\n- CONTOUR ONSET 0, SUSTAIN 2, DECAY 4: a quick pluck that settles low.\n- DYNAMICS 7 (2:00), as stated: turn it up towards 10 for more aggression.\n- Listen for: punchy bass notes.",
+          "why": "A fast, punchy CONTOUR into DYNAMICS. DYNAMICS 7 (2:00), as stated.\n- ONSET 0 · 1 ms\n- SUSTAIN 2\n- DECAY 4 · 110 ms: a quick pluck that settles low.\n- DYNAMICS 7: turn it up towards 10 for more aggression.\n- Listen for: punchy bass notes.",
           "set": {
             "contour.onset": 0,
             "contour.sustain": 2,
@@ -829,7 +829,7 @@
         {
           "title": "A fast modulator",
           "module": "patch",
-          "why": "Cycle SLOPE at audio rate and patch it into LIN FM.\n- CYCLE lit, RISE 1, FALL 1: SLOPE a few hundred cycles a second.\n- SLOPE OUT into LIN FM, LIN FM 3: a little FM.\n- BALANCE 0: just the triangle.\n- Listen for: a buzzy, slightly metallic tone.",
+          "why": "Cycle SLOPE at audio rate and patch it into LIN FM. SLOPE OUT into LIN FM, LIN FM 3: a little FM.\n- CYCLE lit\n- RISE 1 · 1 ms\n- FALL 1 · 1 ms: SLOPE a few hundred cycles a second.\n- LIN FM depth 3\n- BALANCE 0: just the triangle.\n- Patch SLOPE OUT to LIN FM input\n- Listen for: a buzzy, slightly metallic tone.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 1,
@@ -842,7 +842,7 @@
         {
           "title": "Into noise",
           "module": "osc",
-          "why": "Turn LIN FM right up, as the manual says.\n- LIN FM 10: so much FM the tone becomes noise.\n- PITCH 0: the FM raises the pitch here, so PITCH comes down to keep it low.\n- Listen for: a roaring, pitched noise.",
+          "why": "Turn LIN FM right up, as the manual says.\n- LIN FM depth 10: so much FM the tone becomes noise.\n- PITCH 0 · -24 st: the FM raises the pitch here, so PITCH comes down to keep it low.\n- Listen for: a roaring, pitched noise.",
           "set": {
             "osc.linfm": 10,
             "osc.pitch": 0
@@ -851,7 +851,7 @@
         {
           "title": "Through the gate",
           "module": "amp",
-          "why": "Let CONTOUR shape it through DYNAMICS.\n- CONTOUR SUSTAIN 8, DECAY 5.\n- DYNAMICS 5 (12:00), as stated: the gate only half open, so the noise is darker.\n- Listen for: swells of noise that follow the keys.",
+          "why": "Let CONTOUR shape it through DYNAMICS. DYNAMICS 5 (12:00), as stated.\n- SUSTAIN 8\n- DECAY 5 · 240 ms\n- DYNAMICS 5: the gate only half open, so the noise is darker.\n- Listen for: swells of noise that follow the keys.",
           "set": {
             "contour.sustain": 8,
             "contour.decay": 5,
@@ -900,7 +900,7 @@
         {
           "title": "SLOPE on the amplitude",
           "module": "patch",
-          "why": "Cycling SLOPE opens and closes the gate.\n- SLOPE OUT into DYNAMICS CV: CONTOUR is no longer heard: DYNAMICS takes its CV from the cable.\n- CYCLE lit, RISE 5, FALL 5: about six wobbles a second.\n- DYNAMICS 9.\n- Listen for: a tone that throbs on its own.",
+          "why": "Cycling SLOPE opens and closes the gate. SLOPE OUT into DYNAMICS CV: CONTOUR is no longer heard: DYNAMICS takes its CV from the cable.\n- CYCLE lit\n- RISE 5 · 77 ms\n- FALL 5 · 77 ms: about six wobbles a second.\n- DYNAMICS 9\n- Patch SLOPE OUT to DYNAMICS CV\n- Listen for: a tone that throbs on its own.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 5,
@@ -912,7 +912,7 @@
         {
           "title": "CONTOUR on OVERTONE",
           "module": "patch",
-          "why": "Each note moves the harmonic.\n- CONTOUR OUT (CNTR) into OVERTONE CV, OVERTONE CV 10, OVERTONE 0: each note moves up towards the even harmonic and back.\n- CONTOUR SUSTAIN 0, DECAY 6.\n- MULTIPLY 4, BALANCE 7: plenty of overtones for the wobble to work on.\n- Listen for: each new note giving the wobble a brighter edge that fades.",
+          "why": "Each note moves the harmonic. CONTOUR OUT (CNTR) into OVERTONE CV, OVERTONE CV 10, OVERTONE 0: each note moves up towards the even harmonic and back.\n- OVERTONE CV depth 10\n- OVERTONE 0\n- SUSTAIN 0\n- DECAY 6 · 530 ms\n- MULTIPLY 4\n- BALANCE 7: plenty of overtones for the wobble to work on.\n- Patch CONTOUR OUT to OVERTONE CV\n- Listen for: each new note giving the wobble a brighter edge that fades.",
           "set": {
             "overtone.cv": 10,
             "overtone.amount": 0,
@@ -967,7 +967,7 @@
         {
           "title": "SLOPE synced to the oscillator",
           "module": "patch",
-          "why": "Each cycle of the square fires SLOPE again.\n- SQUARE into SLOPE TRIG: SLOPE fires on every cycle.\n- CYCLE lit, as the review has it: here the triggers take over.\n- RISE 1, FALL 3, Vari-Response 5: a quick rise and slower fall, a sawtooth-like wave.\n- Listen for: nothing yet: SLOPE is not in the sound.",
+          "why": "Each cycle of the square fires SLOPE again. SQUARE into SLOPE TRIG: SLOPE fires on every cycle. CYCLE lit, as the review has it.\n- CYCLE lit: here the triggers take over.\n- RISE 1 · 1 ms\n- FALL 3 · 10 ms\n- SLOPE Vari-Response 5: a quick rise and slower fall, a sawtooth-like wave.\n- Patch Oscillator SQUARE to SLOPE TRIG\n- Listen for: nothing yet: SLOPE is not in the sound.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 1,
@@ -979,7 +979,7 @@
         {
           "title": "SLOPE as the sound",
           "module": "patch",
-          "why": "Put SLOPE on BALANCE’s FUND side.\n- SLOPE OUT into BALANCE’s input, BALANCE 0: only SLOPE is heard.\n- CONTOUR SUSTAIN 10, DECAY 3, DYNAMICS 9: a plain gate.\n- Listen for: a buzzy bass whose colour RISE and FALL change.",
+          "why": "Put SLOPE on BALANCE’s FUND side.\n- BALANCE 0: only SLOPE is heard.\n- SUSTAIN 10\n- DECAY 3 · 52 ms\n- DYNAMICS 9: a plain gate.\n- Patch SLOPE OUT to BALANCE IN\n- Listen for: a buzzy bass whose colour RISE and FALL change.",
           "set": {
             "balance.amount": 0,
             "contour.sustain": 10,
@@ -1024,7 +1024,7 @@
         {
           "title": "SLOPE as the clock",
           "module": "env",
-          "why": "A slow cycling SLOPE, its EOC firing CONTOUR.\n- CYCLE lit, RISE 7, FALL 7: a cycle of about a second.\n- EOC into CONTOUR GATE: each SLOPE cycle plays a note, not the keys.\n- Listen for: a swell on every cycle, while a key is held for the pitch.",
+          "why": "A slow cycling SLOPE, its EOC firing CONTOUR. EOC into CONTOUR GATE: each SLOPE cycle plays a note, not the keys.\n- CYCLE lit\n- RISE 7 · 580 ms\n- FALL 7 · 580 ms: a cycle of about a second.\n- Patch EOC OUT to CONTOUR GATE\n- Listen for: a swell on every cycle, while a key is held for the pitch.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 7,
@@ -1035,7 +1035,7 @@
         {
           "title": "Random notes",
           "module": "patch",
-          "why": "The stepped random sets the pitch, clocked by EOC.\n- EOC into TEMPO: a new random value each cycle.\n- Stepped random OUT into Voltage MATH CH1, OUT 1 into 1V/OCT.\n- CH2 3, as the manual sets it: an offset that raises the random range.\n- Listen for: each swell on a new pitch.",
+          "why": "The stepped random sets the pitch, clocked by EOC. EOC into TEMPO: a new random value each cycle. CH2 3, as the manual sets it.\n- Voltage MATH CH2 +3: an offset that raises the random range.\n- Patch EOC OUT to TEMPO input\n- Patch Stepped random OUT to Voltage MATH CH1\n- Patch Voltage MATH OUT 1 to 1V/OCT input\n- Listen for: each swell on a new pitch.",
           "set": {
             "vmath.ch2": 3
           },
@@ -1048,7 +1048,7 @@
         {
           "title": "Slow swells",
           "module": "env",
-          "why": "Shape each note as a slow, bright swell.\n- CONTOUR ONSET 5, SUSTAIN 0, DECAY 7.\n- OVERTONE 4, MULTIPLY 3, MULTIPLY CV 2, BALANCE 6: SLOPE also folds the tone.\n- DYNAMICS 9.\n- Listen for: an endless, wandering science-fiction melody.",
+          "why": "Shape each note as a slow, bright swell.\n- ONSET 5 · 89 ms\n- SUSTAIN 0\n- DECAY 7 · 1.2 s\n- OVERTONE 4\n- MULTIPLY 3\n- MULTIPLY CV depth +2\n- BALANCE 6: SLOPE also folds the tone.\n- DYNAMICS 9\n- Listen for: an endless, wandering science-fiction melody.",
           "set": {
             "contour.onset": 5,
             "contour.sustain": 0,
@@ -1105,7 +1105,7 @@
         {
           "title": "A bright tone",
           "module": "osc",
-          "why": "Plenty of harmonics for the gate to take away.\n- OVERTONE 7, MULTIPLY 6: a bright, folded wave.\n- BALANCE 9: nearly all overtones.\n- Listen for: a bright, buzzy tone.",
+          "why": "Plenty of harmonics for the gate to take away.\n- OVERTONE 7\n- MULTIPLY 6: a bright, folded wave.\n- BALANCE 9: nearly all overtones.\n- Listen for: a bright, buzzy tone.",
           "set": {
             "overtone.amount": 7,
             "multiply.amount": 6,
@@ -1115,7 +1115,7 @@
         {
           "title": "Strike it",
           "module": "env",
-          "why": "A short, percussive CONTOUR opens the gate.\n- CONTOUR ONSET 0, SUSTAIN 0, DECAY 4: a strike of about a tenth of a second.\n- Vari-Response 10: expo, faster and more percussive.\n- DYNAMICS 10: fully open at the strike.\n- Listen for: short, woody plucks.",
+          "why": "A short, percussive CONTOUR opens the gate.\n- ONSET 0 · 1 ms\n- SUSTAIN 0\n- DECAY 4 · 110 ms: a strike of about a tenth of a second.\n- CONTOUR Vari-Response 10: expo, faster and more percussive.\n- DYNAMICS 10: fully open at the strike.\n- Listen for: short, woody plucks.",
           "set": {
             "contour.onset": 0,
             "contour.sustain": 0,
@@ -1165,7 +1165,7 @@
         {
           "title": "Even harmonics",
           "module": "osc",
-          "why": "Start from OVERTONE’s even harmonic.\n- OVERTONE 8.5: the even harmonic, an octave up.\n- MULTIPLY 2, BALANCE 8: a little folding, mostly overtones.\n- Listen for: a hollow, octave-bright tone.",
+          "why": "Start from OVERTONE’s even harmonic.\n- OVERTONE 8.5: the even harmonic, an octave up.\n- MULTIPLY 2\n- BALANCE 8: a little folding, mostly overtones.\n- Listen for: a hollow, octave-bright tone.",
           "set": {
             "overtone.amount": 8.5,
             "multiply.amount": 2,
@@ -1175,7 +1175,7 @@
         {
           "title": "SLOPE folds it",
           "module": "env",
-          "why": "Cycle SLOPE slowly into MULTIPLY.\n- CYCLE lit, RISE 8, FALL 8: a sweep of a few seconds.\n- MULTIPLY CV 4: SLOPE adds folds as it rises.\n- Listen for: harmonics slowly blooming and receding.",
+          "why": "Cycle SLOPE slowly into MULTIPLY.\n- CYCLE lit\n- RISE 8 · 1.6 s\n- FALL 8 · 1.6 s: a sweep of a few seconds.\n- MULTIPLY CV depth +4: SLOPE adds folds as it rises.\n- Listen for: harmonics slowly blooming and receding.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 8,
@@ -1186,7 +1186,7 @@
         {
           "title": "Slow swells",
           "module": "amp",
-          "why": "A slow CONTOUR into DYNAMICS.\n- CONTOUR ONSET 6, SUSTAIN 10, DECAY 7.\n- DYNAMICS 8.\n- Listen for: a pad that swells in and out.",
+          "why": "A slow CONTOUR into DYNAMICS.\n- ONSET 6 · 220 ms\n- SUSTAIN 10\n- DECAY 7 · 1.2 s\n- DYNAMICS 8\n- Listen for: a pad that swells in and out.",
           "set": {
             "contour.onset": 6,
             "contour.sustain": 10,
@@ -1449,7 +1449,7 @@
         {
           "title": "Roll",
           "module": "lfo",
-          "why": "Cycle SLOPE slowly and let it move MULTIPLY.\n- CYCLE On\n- RISE 7.5 · 960 ms\n- FALL 7.5 · 960 ms\n- MULTIPLY CV depth 4 · +4.0: SLOPE is already wired here inside: no cable needed\n- Listen for: the bass rolling bright and dark every couple of seconds.",
+          "why": "Cycle SLOPE slowly and let it move MULTIPLY.\n- CYCLE lit\n- RISE 7.5 · 960 ms\n- FALL 7.5 · 960 ms\n- MULTIPLY CV depth +4: SLOPE is already wired here inside: no cable needed\n- Listen for: the bass rolling bright and dark every couple of seconds.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 7.5,
@@ -1592,7 +1592,7 @@
         {
           "title": "Velocity folds",
           "module": "patch",
-          "why": "Velocity into MULTIPLY CV.\n- MULTIPLY CV depth 5 · +5.0: fully right: velocity adds the whole of MULTIPLY’s range\n- Patch MIDI B CV into MULTIPLY CV: velocity replaces SLOPE at MULTIPLY\n- Listen for: loud notes squealing, soft ones staying round.",
+          "why": "Velocity into MULTIPLY CV. Patch MIDI B CV into MULTIPLY CV: velocity replaces SLOPE at MULTIPLY.\n- MULTIPLY CV depth +5: fully right: velocity adds the whole of MULTIPLY’s range\n- Patch MIDI B CV OUT to MULTIPLY CV\n- Listen for: loud notes squealing, soft ones staying round.",
           "set": {
             "multiply.cv": 5
           },
@@ -1659,7 +1659,7 @@
         {
           "title": "A second oscillator",
           "module": "mod",
-          "why": "Cycle SLOPE at audio rate.\n- CYCLE On\n- RISE 1.2 · 2 ms: a couple of milliseconds: SLOPE is now a tone\n- FALL 1.2 · 2 ms\n- SLOPE Vari-Response 5\n- Listen for: nothing yet: SLOPE is not in the audio path.",
+          "why": "Cycle SLOPE at audio rate.\n- CYCLE lit\n- RISE 1.2 · 2 ms: a couple of milliseconds: SLOPE is now a tone\n- FALL 1.2 · 2 ms\n- SLOPE Vari-Response 5\n- Listen for: nothing yet: SLOPE is not in the audio path.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 1.2,
@@ -1670,7 +1670,7 @@
         {
           "title": "Into LIN FM",
           "module": "patch",
-          "why": "SLOPE bends the oscillator.\n- LIN FM depth 2.5: a quarter of the way: bright sidebands, not noise\n- PITCH 2.5 · -12 st\n- Patch SLOPE OUT into LIN FM\n- Listen for: a metallic, clangy low tone.",
+          "why": "SLOPE bends the oscillator.\n- LIN FM depth 2.5: a quarter of the way: bright sidebands, not noise\n- PITCH 2.5 · -12 st\n- Patch SLOPE OUT to LIN FM input\n- Listen for: a metallic, clangy low tone.",
           "set": {
             "osc.linfm": 2.5,
             "osc.pitch": 2.5
@@ -1738,7 +1738,7 @@
         {
           "title": "SLOPE as a tone",
           "module": "mod",
-          "why": "Cycle SLOPE at audio rate.\n- CYCLE On\n- RISE 2 · 4 ms\n- FALL 1.5 · 2 ms\n- Listen for: nothing yet.",
+          "why": "Cycle SLOPE at audio rate.\n- CYCLE lit\n- RISE 2 · 4 ms\n- FALL 1.5 · 2 ms\n- Listen for: nothing yet.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 2,
@@ -1881,7 +1881,7 @@
         {
           "title": "Wobble",
           "module": "patch",
-          "why": "SLOPE cycling into BALANCE CV.\n- CYCLE On\n- RISE 6 · 210 ms\n- FALL 6 · 210 ms\n- BALANCE 9: with a cable in BALANCE CV, the knob is its depth\n- Patch SLOPE OUT into BALANCE CV\n- Listen for: the bass wobbling between round and buzzing.",
+          "why": "SLOPE cycling into BALANCE CV.\n- CYCLE lit\n- RISE 6 · 210 ms\n- FALL 6 · 210 ms\n- BALANCE 9: with a cable in BALANCE CV, the knob is its depth\n- Patch SLOPE OUT to BALANCE CV\n- Listen for: the bass wobbling between round and buzzing.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 6,
@@ -1951,7 +1951,7 @@
         {
           "title": "Punch",
           "module": "patch",
-          "why": "CONTOUR into 1V/OCT.\n- Patch CONTOUR OUT into 1V/OCT: up to an octave at the top of CONTOUR, falling as it decays\n- Listen for: each note starting high and dropping fast.",
+          "why": "CONTOUR into 1V/OCT. Patch CONTOUR OUT into 1V/OCT: up to an octave at the top of CONTOUR, falling as it decays.\n- Patch CONTOUR OUT to 1V/OCT input\n- Listen for: each note starting high and dropping fast.",
           "cables": [["j.contour_out", "j.voct"]]
         },
         {
@@ -2024,7 +2024,7 @@
         {
           "title": "Vibrato",
           "module": "patch",
-          "why": "A slow SLOPE into LIN FM, very lightly.\n- CYCLE On\n- RISE 5.5 · 130 ms\n- FALL 5.5 · 130 ms\n- LIN FM depth 0.8: barely open: a vibrato of a fraction of a semitone\n- Patch SLOPE OUT into LIN FM\n- Listen for: a gentle, singing vibrato.",
+          "why": "A slow SLOPE into LIN FM, very lightly.\n- CYCLE lit\n- RISE 5.5 · 130 ms\n- FALL 5.5 · 130 ms\n- LIN FM depth 0.8: barely open: a vibrato of a fraction of a semitone\n- Patch SLOPE OUT to LIN FM input\n- Listen for: a gentle, singing vibrato.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 5.5,
@@ -2153,7 +2153,7 @@
         {
           "title": "Shimmer",
           "module": "lfo",
-          "why": "A slow SLOPE folding the wave.\n- CYCLE On\n- RISE 6.5 · 350 ms\n- FALL 7 · 580 ms\n- MULTIPLY CV depth 2 · +2.0\n- Listen for: the harmonics shimmering slowly.",
+          "why": "A slow SLOPE folding the wave.\n- CYCLE lit\n- RISE 6.5 · 350 ms\n- FALL 7 · 580 ms\n- MULTIPLY CV depth +2\n- Listen for: the harmonics shimmering slowly.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 6.5,
@@ -2304,7 +2304,7 @@
         {
           "title": "Velocity",
           "module": "patch",
-          "why": "Velocity into BALANCE CV.\n- BALANCE 9\n- Patch MIDI B CV into BALANCE CV: harder notes cross further towards OVRTN\n- Listen for: accents bright, soft notes round.",
+          "why": "Velocity into BALANCE CV. Patch MIDI B CV into BALANCE CV: harder notes cross further towards OVRTN.\n- BALANCE 9\n- Patch MIDI B CV OUT to BALANCE CV\n- Listen for: accents bright, soft notes round.",
           "set": {
             "balance.amount": 9
           },
@@ -2374,7 +2374,7 @@
         {
           "title": "Blare",
           "module": "patch",
-          "why": "CONTOUR into MULTIPLY CV.\n- MULTIPLY CV depth 4 · +4.0\n- Patch CONTOUR OUT into MULTIPLY CV: replaces SLOPE: the fold follows the envelope\n- Listen for: the brightness rising with each note.",
+          "why": "CONTOUR into MULTIPLY CV. Patch CONTOUR OUT into MULTIPLY CV: replaces SLOPE: the fold follows the envelope.\n- MULTIPLY CV depth +4\n- Patch CONTOUR OUT to MULTIPLY CV\n- Listen for: the brightness rising with each note.",
           "set": {
             "multiply.cv": 4
           },
@@ -2436,7 +2436,7 @@
         {
           "title": "Lock SLOPE to the note",
           "module": "patch",
-          "why": "The square fires SLOPE each cycle.\n- RISE 1 · 1 ms\n- FALL 2.5 · 6 ms: longer than one cycle on low notes: each fires before the last has fallen\n- Patch Oscillator SQUARE into SLOPE TRIG\n- Listen for: nothing yet.",
+          "why": "The square fires SLOPE each cycle.\n- RISE 1 · 1 ms\n- FALL 2.5 · 6 ms: longer than one cycle on low notes: each fires before the last has fallen\n- Patch Oscillator SQUARE to SLOPE TRIG\n- Listen for: nothing yet.",
           "set": {
             "slope.rise": 1,
             "slope.fall": 2.5
@@ -2528,7 +2528,7 @@
         {
           "title": "Vibrato",
           "module": "patch",
-          "why": "A slow, deep SLOPE into LIN FM.\n- CYCLE On\n- RISE 5.8 · 170 ms\n- FALL 5.8 · 170 ms\n- LIN FM depth 1.2\n- Patch SLOPE OUT into LIN FM\n- Listen for: a singing vibrato.",
+          "why": "A slow, deep SLOPE into LIN FM.\n- CYCLE lit\n- RISE 5.8 · 170 ms\n- FALL 5.8 · 170 ms\n- LIN FM depth 1.2\n- Patch SLOPE OUT to LIN FM input\n- Listen for: a singing vibrato.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 5.8,
@@ -2580,7 +2580,7 @@
         {
           "title": "A square fundamental",
           "module": "patch",
-          "why": "The square into BALANCE IN.\n- BALANCE 0\n- Patch Oscillator SQUARE into BALANCE IN: the square takes the triangle’s place\n- Listen for: a raw, buzzy square.",
+          "why": "The square into BALANCE IN. Patch Oscillator SQUARE into BALANCE IN: the square takes the triangle’s place.\n- BALANCE 0\n- Patch Oscillator SQUARE to BALANCE IN\n- Listen for: a raw, buzzy square.",
           "set": {
             "balance.amount": 0
           },
@@ -2731,7 +2731,7 @@
         {
           "title": "Shimmer",
           "module": "patch",
-          "why": "A slow SLOPE into BALANCE CV.\n- CYCLE On\n- RISE 6.2 · 260 ms\n- FALL 6.2 · 260 ms\n- BALANCE 3\n- Patch SLOPE OUT into BALANCE CV\n- Listen for: a gentle pulse of brightness on each ring.",
+          "why": "A slow SLOPE into BALANCE CV.\n- CYCLE lit\n- RISE 6.2 · 260 ms\n- FALL 6.2 · 260 ms\n- BALANCE 3\n- Patch SLOPE OUT to BALANCE CV\n- Listen for: a gentle pulse of brightness on each ring.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 6.2,
@@ -2783,7 +2783,7 @@
         {
           "title": "A fixed ring",
           "module": "mod",
-          "why": "SLOPE cycling at audio rate.\n- CYCLE On\n- RISE 1.5 · 2 ms\n- FALL 1.8 · 3 ms\n- Listen for: nothing yet.",
+          "why": "SLOPE cycling at audio rate.\n- CYCLE lit\n- RISE 1.5 · 2 ms\n- FALL 1.8 · 3 ms\n- Listen for: nothing yet.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 1.5,
@@ -2867,7 +2867,7 @@
         {
           "title": "Bend",
           "module": "patch",
-          "why": "CONTOUR into 1V/OCT.\n- Patch CONTOUR OUT into 1V/OCT: the pitch follows CONTOUR down as it decays\n- Listen for: each note starting higher and falling.",
+          "why": "CONTOUR into 1V/OCT. Patch CONTOUR OUT into 1V/OCT: the pitch follows CONTOUR down as it decays.\n- Patch CONTOUR OUT to 1V/OCT input\n- Listen for: each note starting higher and falling.",
           "cables": [["j.contour_out", "j.voct"]]
         },
         {
@@ -2934,7 +2934,7 @@
         {
           "title": "Punch",
           "module": "patch",
-          "why": "CONTOUR into 1V/OCT.\n- Patch CONTOUR OUT into 1V/OCT\n- Listen for: a punchy drop at the start.",
+          "why": "CONTOUR into 1V/OCT.\n- Patch CONTOUR OUT to 1V/OCT input\n- Listen for: a punchy drop at the start.",
           "cables": [["j.contour_out", "j.voct"]]
         },
         {
@@ -3002,7 +3002,7 @@
         {
           "title": "Zap",
           "module": "patch",
-          "why": "CONTOUR into 1V/OCT.\n- Patch CONTOUR OUT into 1V/OCT\n- Listen for: a falling zap on each hit.",
+          "why": "CONTOUR into 1V/OCT.\n- Patch CONTOUR OUT to 1V/OCT input\n- Listen for: a falling zap on each hit.",
           "cables": [["j.contour_out", "j.voct"]]
         },
         {
@@ -3350,7 +3350,7 @@
         {
           "title": "A small bend",
           "module": "patch",
-          "why": "CONTOUR through Voltage MATH, scaled small, into 1V/OCT.\n- Voltage MATH CH2 1 · +1.0: a fifth of CONTOUR: a bend of a couple of semitones\n- Patch CONTOUR OUT into Voltage MATH CH2\n- Patch Voltage MATH OUT 1 into 1V/OCT\n- Listen for: a quick bend into each note.",
+          "why": "CONTOUR through Voltage MATH, scaled small, into 1V/OCT.\n- Voltage MATH CH2 +1: a fifth of CONTOUR: a bend of a couple of semitones\n- Patch CONTOUR OUT to Voltage MATH CH2\n- Patch Voltage MATH OUT 1 to 1V/OCT input\n- Listen for: a quick bend into each note.",
           "set": {
             "vmath.ch2": 1
           },
@@ -3493,7 +3493,7 @@
         {
           "title": "Noise from FM",
           "module": "patch",
-          "why": "A very fast SLOPE into LIN FM, fully up.\n- CYCLE On\n- RISE 0.5 · 1 ms\n- FALL 0.7 · 1 ms\n- LIN FM depth 10: fully up: the FM reaches noise\n- PITCH 9 · +19.2 st\n- Patch SLOPE OUT into LIN FM\n- Listen for: a metallic hiss.",
+          "why": "A very fast SLOPE into LIN FM, fully up.\n- CYCLE lit\n- RISE 0.5 · 1 ms\n- FALL 0.7 · 1 ms\n- LIN FM depth 10: fully up: the FM reaches noise\n- PITCH 9 · +19.2 st\n- Patch SLOPE OUT to LIN FM input\n- Listen for: a metallic hiss.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 0.5,
@@ -3566,7 +3566,7 @@
         {
           "title": "Rattle",
           "module": "patch",
-          "why": "A fast SLOPE into LIN FM.\n- CYCLE On\n- RISE 0.8 · 1 ms\n- FALL 0.6 · 1 ms\n- LIN FM depth 8\n- Patch SLOPE OUT into LIN FM\n- Listen for: a noisy rattle.",
+          "why": "A fast SLOPE into LIN FM.\n- CYCLE lit\n- RISE 0.8 · 1 ms\n- FALL 0.6 · 1 ms\n- LIN FM depth 8\n- Patch SLOPE OUT to LIN FM input\n- Listen for: a noisy rattle.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 0.8,
@@ -3698,7 +3698,7 @@
         {
           "title": "A second tone",
           "module": "mod",
-          "why": "SLOPE cycling at audio rate.\n- CYCLE On\n- RISE 1 · 1 ms\n- FALL 1.2 · 2 ms\n- Listen for: nothing yet.",
+          "why": "SLOPE cycling at audio rate.\n- CYCLE lit\n- RISE 1 · 1 ms\n- FALL 1.2 · 2 ms\n- Listen for: nothing yet.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 1,
@@ -3785,7 +3785,7 @@
         {
           "title": "Bend up",
           "module": "patch",
-          "why": "CONTOUR, upside down, into 1V/OCT.\n- Voltage MATH CH2 −2 · −2.0: turned left: CONTOUR upside down, so the pitch rises as it falls\n- Patch CONTOUR OUT into Voltage MATH CH2\n- Patch Voltage MATH OUT 1 into 1V/OCT\n- Listen for: each note starting low and rising.",
+          "why": "CONTOUR, upside down, into 1V/OCT.\n- Voltage MATH CH2 −2: turned left: CONTOUR upside down, so the pitch rises as it falls\n- Patch CONTOUR OUT to Voltage MATH CH2\n- Patch Voltage MATH OUT 1 to 1V/OCT input\n- Listen for: each note starting low and rising.",
           "set": {
             "vmath.ch2": -2
           },
@@ -4070,7 +4070,7 @@
         {
           "title": "Wobble",
           "module": "patch",
-          "why": "A fast, small SLOPE into LIN FM.\n- CYCLE On\n- RISE 4.8 · 63 ms\n- FALL 4.8 · 63 ms\n- LIN FM depth 0.5\n- Patch SLOPE OUT into LIN FM\n- Listen for: a fast, rotating-speaker wobble.",
+          "why": "A fast, small SLOPE into LIN FM.\n- CYCLE lit\n- RISE 4.8 · 63 ms\n- FALL 4.8 · 63 ms\n- LIN FM depth 0.5\n- Patch SLOPE OUT to LIN FM input\n- Listen for: a fast, rotating-speaker wobble.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 4.8,
@@ -4220,7 +4220,7 @@
         {
           "title": "Touch",
           "module": "patch",
-          "why": "Velocity into BALANCE CV.\n- BALANCE 5\n- Patch MIDI B CV into BALANCE CV\n- Listen for: harder notes a little brighter.",
+          "why": "Velocity into BALANCE CV.\n- BALANCE 5\n- Patch MIDI B CV OUT to BALANCE CV\n- Listen for: harder notes a little brighter.",
           "set": {
             "balance.amount": 5
           },
@@ -4424,7 +4424,7 @@
         {
           "title": "Lock SLOPE",
           "module": "patch",
-          "why": "The square fires SLOPE each cycle.\n- RISE 0.5 · 1 ms\n- FALL 1.8 · 3 ms\n- Patch Oscillator SQUARE into SLOPE TRIG\n- Listen for: nothing yet.",
+          "why": "The square fires SLOPE each cycle.\n- RISE 0.5 · 1 ms\n- FALL 1.8 · 3 ms\n- Patch Oscillator SQUARE to SLOPE TRIG\n- Listen for: nothing yet.",
           "set": {
             "slope.rise": 0.5,
             "slope.fall": 1.8
@@ -4505,7 +4505,7 @@
         {
           "title": "Bronze",
           "module": "mod",
-          "why": "SLOPE at a fixed audio pitch.\n- CYCLE On\n- RISE 1.3 · 2 ms\n- FALL 1.6 · 3 ms\n- Listen for: nothing yet.",
+          "why": "SLOPE at a fixed audio pitch.\n- CYCLE lit\n- RISE 1.3 · 2 ms\n- FALL 1.6 · 3 ms\n- Listen for: nothing yet.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 1.3,
@@ -4590,7 +4590,7 @@
         {
           "title": "Boom",
           "module": "patch",
-          "why": "CONTOUR into 1V/OCT.\n- Patch CONTOUR OUT into 1V/OCT\n- Listen for: a little boom on each stroke.",
+          "why": "CONTOUR into 1V/OCT.\n- Patch CONTOUR OUT to 1V/OCT input\n- Listen for: a little boom on each stroke.",
           "cables": [["j.contour_out", "j.voct"]]
         },
         {
@@ -4710,7 +4710,7 @@
         {
           "title": "A pulse",
           "module": "lfo",
-          "why": "Cycle SLOPE, quickly.\n- CYCLE On\n- RISE 4.5 · 47 ms: about six cycles a second\n- FALL 4.5 · 47 ms\n- Listen for: nothing yet.",
+          "why": "Cycle SLOPE, quickly.\n- CYCLE lit\n- RISE 4.5 · 47 ms: about six cycles a second\n- FALL 4.5 · 47 ms\n- Listen for: nothing yet.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 4.5,
@@ -4720,7 +4720,7 @@
         {
           "title": "Fire CONTOUR",
           "module": "patch",
-          "why": "EOC into CONTOUR GATE.\n- Patch EOC into CONTOUR GATE: replaces the keys’ gate: SLOPE plays CONTOUR\n- Listen for: the note repeating in a fast pulse.",
+          "why": "EOC into CONTOUR GATE. Patch EOC into CONTOUR GATE: replaces the keys’ gate: SLOPE plays CONTOUR.\n- Patch EOC OUT to CONTOUR GATE\n- Listen for: the note repeating in a fast pulse.",
           "cables": [["j.eoc", "j.contour_gate"]]
         },
         {
@@ -4777,7 +4777,7 @@
         {
           "title": "The clock",
           "module": "patch",
-          "why": "CLK OUT into CONTOUR GATE.\n- Patch CLK OUT into CONTOUR GATE: the clock plays CONTOUR; the keys choose the note\n- Listen for: a pulse on every beat.",
+          "why": "CLK OUT into CONTOUR GATE. Patch CLK OUT into CONTOUR GATE: the clock plays CONTOUR; the keys choose the note.\n- Patch CLK OUT to CONTOUR GATE\n- Listen for: a pulse on every beat.",
           "cables": [["j.clk", "j.contour_gate"]]
         },
         {
@@ -4842,7 +4842,7 @@
         {
           "title": "Clock and random",
           "module": "patch",
-          "why": "The clock into CONTOUR GATE, the random into BALANCE CV.\n- BALANCE 10\n- Patch CLK OUT into CONTOUR GATE\n- Patch Stepped random OUT into BALANCE CV\n- Listen for: pulses jumping between dull and bright.",
+          "why": "The clock into CONTOUR GATE, the random into BALANCE CV.\n- BALANCE 10\n- Patch CLK OUT to CONTOUR GATE\n- Patch Stepped random OUT to BALANCE CV\n- Listen for: pulses jumping between dull and bright.",
           "set": {
             "balance.amount": 10
           },
@@ -4903,7 +4903,7 @@
         {
           "title": "A lopsided cycle",
           "module": "lfo",
-          "why": "An uneven SLOPE cycle.\n- CYCLE On\n- RISE 4 · 28 ms\n- FALL 5.5 · 130 ms\n- Listen for: nothing yet.",
+          "why": "An uneven SLOPE cycle.\n- CYCLE lit\n- RISE 4 · 28 ms\n- FALL 5.5 · 130 ms\n- Listen for: nothing yet.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 4,
@@ -4913,7 +4913,7 @@
         {
           "title": "Play and colour",
           "module": "patch",
-          "why": "EOC fires CONTOUR and clocks the random; the random moves OVERTONE.\n- OVERTONE CV depth 10\n- OVERTONE 3\n- Patch EOC into CONTOUR GATE\n- Patch EOC into TEMPO\n- Patch Stepped random OUT into OVERTONE CV\n- Listen for: uneven plucks, each a different colour.",
+          "why": "EOC fires CONTOUR and clocks the random; the random moves OVERTONE.\n- OVERTONE CV depth 10\n- OVERTONE 3\n- Patch EOC OUT to CONTOUR GATE\n- Patch EOC OUT to TEMPO input\n- Patch Stepped random OUT to OVERTONE CV\n- Listen for: uneven plucks, each a different colour.",
           "set": {
             "overtone.cv": 10,
             "overtone.amount": 3
@@ -4973,7 +4973,7 @@
         {
           "title": "Hold the gate",
           "module": "patch",
-          "why": "A steady voltage into DYNAMICS CV.\n- Voltage MATH CH2 3.5 · +3.5\n- DYNAMICS 9\n- Patch Voltage MATH OUT 1 into DYNAMICS CV\n- Leave as the Default patch has them: SUSTAIN 10, DECAY 2 · 24 ms\n- Listen for: a tone with no key held.",
+          "why": "A steady voltage into DYNAMICS CV. Leave as the Default patch has them: SUSTAIN 10, DECAY 2 · 24 ms.\n- SUSTAIN 10\n- DECAY 2 · 24 ms\n- Voltage MATH CH2 +3.5\n- DYNAMICS 9\n- Patch Voltage MATH OUT 1 to DYNAMICS CV\n- Listen for: a tone with no key held.",
           "set": {
             "contour.sustain": 10,
             "contour.decay": 2,
@@ -4985,7 +4985,7 @@
         {
           "title": "Slow drift",
           "module": "lfo",
-          "why": "A very slow SLOPE into OVERTONE CV, and MULTIPLY.\n- CYCLE On\n- RISE 9 · 4.4 s: about four seconds up, four down\n- FALL 9 · 4.4 s\n- OVERTONE CV depth 10\n- OVERTONE 3\n- MULTIPLY CV depth 2 · +2.0\n- BALANCE 6\n- Patch SLOPE OUT into OVERTONE CV\n- Listen for: harmonics drifting over many seconds.",
+          "why": "A very slow SLOPE into OVERTONE CV, and MULTIPLY.\n- CYCLE lit\n- RISE 9 · 4.4 s: about four seconds up, four down\n- FALL 9 · 4.4 s\n- OVERTONE CV depth 10\n- OVERTONE 3\n- MULTIPLY CV depth +2\n- BALANCE 6\n- Patch SLOPE OUT to OVERTONE CV\n- Listen for: harmonics drifting over many seconds.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 9,
@@ -5047,7 +5047,7 @@
         {
           "title": "Pluck itself",
           "module": "patch",
-          "why": "A slow SLOPE, EOC into CONTOUR GATE.\n- CYCLE On\n- RISE 7.5 · 960 ms\n- FALL 7.5 · 960 ms\n- Patch EOC into CONTOUR GATE\n- Listen for: the string plucking every couple of seconds.",
+          "why": "A slow SLOPE, EOC into CONTOUR GATE.\n- CYCLE lit\n- RISE 7.5 · 960 ms\n- FALL 7.5 · 960 ms\n- Patch EOC OUT to CONTOUR GATE\n- Listen for: the string plucking every couple of seconds.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 7.5,
@@ -5117,7 +5117,7 @@
         {
           "title": "Shimmer",
           "module": "lfo",
-          "why": "A slow SLOPE through MULTIPLY.\n- CYCLE On\n- RISE 7.5 · 960 ms\n- FALL 7.5 · 960 ms\n- MULTIPLY CV depth 2 · +2.0\n- Listen for: a soft shimmer.",
+          "why": "A slow SLOPE through MULTIPLY.\n- CYCLE lit\n- RISE 7.5 · 960 ms\n- FALL 7.5 · 960 ms\n- MULTIPLY CV depth +2\n- Listen for: a soft shimmer.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 7.5,
@@ -5175,7 +5175,7 @@
         {
           "title": "A soft tone",
           "module": "osc",
-          "why": "A little of the even harmonic.\n- OVERTONE 8.5\n- BALANCE 2\n- Leave as the Default patch has them: SUSTAIN 10, DECAY 2 · 24 ms\n- Listen for: a soft tone.",
+          "why": "A little of the even harmonic. Leave as the Default patch has them: SUSTAIN 10, DECAY 2 · 24 ms.\n- SUSTAIN 10\n- DECAY 2 · 24 ms\n- OVERTONE 8.5\n- BALANCE 2\n- Listen for: a soft tone.",
           "set": {
             "contour.sustain": 10,
             "contour.decay": 2,
@@ -5186,7 +5186,7 @@
         {
           "title": "Breathe",
           "module": "patch",
-          "why": "A slow SLOPE into DYNAMICS CV.\n- CYCLE On\n- RISE 8.5 · 2.6 s\n- FALL 8.8 · 3.6 s\n- SLOPE Vari-Response 3\n- DYNAMICS 9\n- Patch SLOPE OUT into DYNAMICS CV\n- Listen for: the sound fading in and out every few seconds.",
+          "why": "A slow SLOPE into DYNAMICS CV.\n- CYCLE lit\n- RISE 8.5 · 2.6 s\n- FALL 8.8 · 3.6 s\n- SLOPE Vari-Response 3\n- DYNAMICS 9\n- Patch SLOPE OUT to DYNAMICS CV\n- Listen for: the sound fading in and out every few seconds.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 8.5,
@@ -5299,7 +5299,7 @@
         {
           "title": "A fast cycle",
           "module": "lfo",
-          "why": "A fast SLOPE.\n- CYCLE On\n- RISE 4.5 · 47 ms\n- FALL 4.2 · 35 ms\n- Listen for: nothing yet.",
+          "why": "A fast SLOPE.\n- CYCLE lit\n- RISE 4.5 · 47 ms\n- FALL 4.2 · 35 ms\n- Listen for: nothing yet.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 4.5,
@@ -5309,7 +5309,7 @@
         {
           "title": "Random notes",
           "module": "patch",
-          "why": "EOC fires CONTOUR and clocks the random; the random, scaled, moves the pitch.\n- Voltage MATH CH2 5 · +5.0: the random at full, into 1V/OCT: up to an octave\n- Patch EOC into CONTOUR GATE\n- Patch EOC into TEMPO\n- Patch Stepped random OUT into Voltage MATH CH2\n- Patch Voltage MATH OUT 1 into 1V/OCT\n- Listen for: bloops at random pitches.",
+          "why": "EOC fires CONTOUR and clocks the random; the random, scaled, moves the pitch.\n- Voltage MATH CH2 +5: the random at full, into 1V/OCT: up to an octave\n- Patch EOC OUT to CONTOUR GATE\n- Patch EOC OUT to TEMPO input\n- Patch Stepped random OUT to Voltage MATH CH2\n- Patch Voltage MATH OUT 1 to 1V/OCT input\n- Listen for: bloops at random pitches.",
           "set": {
             "vmath.ch2": 5
           },
@@ -5374,7 +5374,7 @@
         {
           "title": "A fast cycle",
           "module": "lfo",
-          "why": "SLOPE at about sixteenths.\n- CYCLE On\n- RISE 4.8 · 63 ms: about 60 ms up and 60 down: eight cycles a second\n- FALL 4.8 · 63 ms\n- Listen for: nothing yet.",
+          "why": "SLOPE at about sixteenths.\n- CYCLE lit\n- RISE 4.8 · 63 ms: about 60 ms up and 60 down: eight cycles a second\n- FALL 4.8 · 63 ms\n- Listen for: nothing yet.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 4.8,
@@ -5384,7 +5384,7 @@
         {
           "title": "Gate",
           "module": "patch",
-          "why": "EOC into CONTOUR GATE.\n- Patch EOC into CONTOUR GATE\n- Listen for: the note chopped into sixteenths.",
+          "why": "EOC into CONTOUR GATE.\n- Patch EOC OUT to CONTOUR GATE\n- Listen for: the note chopped into sixteenths.",
           "cables": [["j.eoc", "j.contour_gate"]]
         },
         {
@@ -5458,7 +5458,7 @@
         {
           "title": "Bloom",
           "module": "patch",
-          "why": "EON fires SLOPE, which folds the wave.\n- RISE 7 · 580 ms\n- FALL 8 · 1.6 s\n- MULTIPLY CV depth 4 · +4.0\n- Patch EON into SLOPE TRIG: SLOPE starts when CONTOUR reaches the top\n- Listen for: brightness blooming after each swell.",
+          "why": "EON fires SLOPE, which folds the wave. Patch EON into SLOPE TRIG: SLOPE starts when CONTOUR reaches the top.\n- RISE 7 · 580 ms\n- FALL 8 · 1.6 s\n- MULTIPLY CV depth +4\n- Patch EON OUT to SLOPE TRIG\n- Listen for: brightness blooming after each swell.",
           "set": {
             "slope.rise": 7,
             "slope.fall": 8,
@@ -5507,7 +5507,7 @@
         {
           "title": "A sheen",
           "module": "patch",
-          "why": "SLOPE at audio rate into LIN FM, lightly.\n- CYCLE On\n- RISE 1.5 · 2 ms\n- FALL 1.5 · 2 ms\n- LIN FM depth 1.2\n- BALANCE 0\n- Patch SLOPE OUT into LIN FM\n- Listen for: a glassy, bell-like tone.",
+          "why": "SLOPE at audio rate into LIN FM, lightly.\n- CYCLE lit\n- RISE 1.5 · 2 ms\n- FALL 1.5 · 2 ms\n- LIN FM depth 1.2\n- BALANCE 0\n- Patch SLOPE OUT to LIN FM input\n- Listen for: a glassy, bell-like tone.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 1.5,
@@ -5661,7 +5661,7 @@
         {
           "title": "Ride",
           "module": "lfo",
-          "why": "A very slow SLOPE folding the wave.\n- CYCLE On\n- RISE 8.5 · 2.6 s\n- FALL 8.5 · 2.6 s\n- MULTIPLY CV depth 4 · +4.0\n- Listen for: the sequence slowly opening and closing.",
+          "why": "A very slow SLOPE folding the wave.\n- CYCLE lit\n- RISE 8.5 · 2.6 s\n- FALL 8.5 · 2.6 s\n- MULTIPLY CV depth +4\n- Listen for: the sequence slowly opening and closing.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 8.5,
@@ -5733,7 +5733,7 @@
         {
           "title": "Accents",
           "module": "patch",
-          "why": "Velocity into OVERTONE CV.\n- OVERTONE CV depth 10\n- OVERTONE 2\n- BALANCE 7\n- Patch MIDI B CV into OVERTONE CV\n- Listen for: accents brighter and hollower.",
+          "why": "Velocity into OVERTONE CV.\n- OVERTONE CV depth 10\n- OVERTONE 2\n- BALANCE 7\n- Patch MIDI B CV OUT to OVERTONE CV\n- Listen for: accents brighter and hollower.",
           "set": {
             "overtone.cv": 10,
             "overtone.amount": 2,
@@ -5815,7 +5815,7 @@
         {
           "title": "Shimmer",
           "module": "lfo",
-          "why": "A slow SLOPE through MULTIPLY.\n- CYCLE On\n- RISE 6.5 · 350 ms\n- FALL 6.5 · 350 ms\n- MULTIPLY CV depth 2.5 · +2.5\n- Listen for: a shimmer on the string.",
+          "why": "A slow SLOPE through MULTIPLY.\n- CYCLE lit\n- RISE 6.5 · 350 ms\n- FALL 6.5 · 350 ms\n- MULTIPLY CV depth +2.5\n- Listen for: a shimmer on the string.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 6.5,
@@ -5870,7 +5870,7 @@
         {
           "title": "Hold",
           "module": "patch",
-          "why": "A steady voltage into DYNAMICS CV.\n- Voltage MATH CH2 4 · +4.0\n- DYNAMICS 9\n- Patch Voltage MATH OUT 1 into DYNAMICS CV\n- Leave as the Default patch has them: SUSTAIN 10, DECAY 2 · 24 ms\n- Listen for: a drone.",
+          "why": "A steady voltage into DYNAMICS CV. Leave as the Default patch has them: SUSTAIN 10, DECAY 2 · 24 ms.\n- SUSTAIN 10\n- DECAY 2 · 24 ms\n- Voltage MATH CH2 +4\n- DYNAMICS 9\n- Patch Voltage MATH OUT 1 to DYNAMICS CV\n- Listen for: a drone.",
           "set": {
             "contour.sustain": 10,
             "contour.decay": 2,
@@ -5882,7 +5882,7 @@
         {
           "title": "Sweep",
           "module": "lfo",
-          "why": "A very slow SLOPE into OVERTONE CV.\n- CYCLE On\n- RISE 9.5 · 7.2 s\n- FALL 9.5 · 7.2 s\n- OVERTONE CV depth 10\n- OVERTONE 4\n- BALANCE 8\n- Patch SLOPE OUT into OVERTONE CV\n- Listen for: overtones rising and falling out of the drone.",
+          "why": "A very slow SLOPE into OVERTONE CV.\n- CYCLE lit\n- RISE 9.5 · 7.2 s\n- FALL 9.5 · 7.2 s\n- OVERTONE CV depth 10\n- OVERTONE 4\n- BALANCE 8\n- Patch SLOPE OUT to OVERTONE CV\n- Listen for: overtones rising and falling out of the drone.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 9.5,
@@ -5931,7 +5931,7 @@
         {
           "title": "Crushing",
           "module": "osc",
-          "why": "Two octaves down, heavy fold.\n- PITCH 0 · -24 st\n- MULTIPLY 7\n- OVERTONE 2\n- BALANCE 9\n- Leave as the Default patch has them: SUSTAIN 10, DECAY 2 · 24 ms\n- Listen for: a low, ripping tone.",
+          "why": "Two octaves down, heavy fold. Leave as the Default patch has them: SUSTAIN 10, DECAY 2 · 24 ms.\n- SUSTAIN 10\n- DECAY 2 · 24 ms\n- PITCH 0 · -24 st\n- MULTIPLY 7\n- OVERTONE 2\n- BALANCE 9\n- Listen for: a low, ripping tone.",
           "set": {
             "contour.sustain": 10,
             "contour.decay": 2,
@@ -5944,7 +5944,7 @@
         {
           "title": "Hold",
           "module": "patch",
-          "why": "A steady voltage into DYNAMICS CV.\n- Voltage MATH CH2 4 · +4.0\n- DYNAMICS 10\n- Patch Voltage MATH OUT 1 into DYNAMICS CV\n- Listen for: a drone.",
+          "why": "A steady voltage into DYNAMICS CV.\n- Voltage MATH CH2 +4\n- DYNAMICS 10\n- Patch Voltage MATH OUT 1 to DYNAMICS CV\n- Listen for: a drone.",
           "set": {
             "vmath.ch2": 4,
             "dynamics.amount": 10
@@ -5954,7 +5954,7 @@
         {
           "title": "Grind",
           "module": "lfo",
-          "why": "A slow SLOPE through MULTIPLY.\n- CYCLE On\n- RISE 8 · 1.6 s\n- FALL 8 · 1.6 s\n- MULTIPLY CV depth 3 · +3.0\n- Listen for: a slow, grinding drone.",
+          "why": "A slow SLOPE through MULTIPLY.\n- CYCLE lit\n- RISE 8 · 1.6 s\n- FALL 8 · 1.6 s\n- MULTIPLY CV depth +3\n- Listen for: a slow, grinding drone.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 8,
@@ -6075,7 +6075,7 @@
         {
           "title": "Pulse",
           "module": "patch",
-          "why": "A fast SLOPE, EOC into CONTOUR GATE.\n- CYCLE On\n- RISE 4.8 · 63 ms\n- FALL 4.8 · 63 ms\n- Patch EOC into CONTOUR GATE\n- Listen for: a stream of fast bass notes.",
+          "why": "A fast SLOPE, EOC into CONTOUR GATE.\n- CYCLE lit\n- RISE 4.8 · 63 ms\n- FALL 4.8 · 63 ms\n- Patch EOC OUT to CONTOUR GATE\n- Listen for: a stream of fast bass notes.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 4.8,
@@ -6163,7 +6163,7 @@
         {
           "title": "Vibrato",
           "module": "patch",
-          "why": "SLOPE into LIN FM.\n- CYCLE On\n- RISE 5.5 · 130 ms\n- FALL 5.5 · 130 ms\n- LIN FM depth 1\n- Patch SLOPE OUT into LIN FM\n- Listen for: a singing vibrato.",
+          "why": "SLOPE into LIN FM.\n- CYCLE lit\n- RISE 5.5 · 130 ms\n- FALL 5.5 · 130 ms\n- LIN FM depth 1\n- Patch SLOPE OUT to LIN FM input\n- Listen for: a singing vibrato.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 5.5,
@@ -6237,7 +6237,7 @@
         {
           "title": "Vibrato",
           "module": "patch",
-          "why": "SLOPE into LIN FM.\n- CYCLE On\n- RISE 5.8 · 170 ms\n- FALL 5.8 · 170 ms\n- LIN FM depth 0.9\n- Patch SLOPE OUT into LIN FM\n- Listen for: a warm vibrato.",
+          "why": "SLOPE into LIN FM.\n- CYCLE lit\n- RISE 5.8 · 170 ms\n- FALL 5.8 · 170 ms\n- LIN FM depth 0.9\n- Patch SLOPE OUT to LIN FM input\n- Listen for: a warm vibrato.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 5.8,
@@ -6368,7 +6368,7 @@
         {
           "title": "Breath",
           "module": "patch",
-          "why": "CONTOUR into MULTIPLY CV.\n- MULTIPLY CV depth 3 · +3.0\n- Patch CONTOUR OUT into MULTIPLY CV\n- Listen for: the tone brightening with each swell.",
+          "why": "CONTOUR into MULTIPLY CV.\n- MULTIPLY CV depth +3\n- Patch CONTOUR OUT to MULTIPLY CV\n- Listen for: the tone brightening with each swell.",
           "set": {
             "multiply.cv": 3
           },
@@ -6513,7 +6513,7 @@
         {
           "title": "Vibrato",
           "module": "patch",
-          "why": "A fast, small SLOPE into LIN FM.\n- CYCLE On\n- RISE 5 · 77 ms\n- FALL 5 · 77 ms\n- LIN FM depth 0.7\n- Patch SLOPE OUT into LIN FM\n- Listen for: a cheerful, fluttering whistle.",
+          "why": "A fast, small SLOPE into LIN FM.\n- CYCLE lit\n- RISE 5 · 77 ms\n- FALL 5 · 77 ms\n- LIN FM depth 0.7\n- Patch SLOPE OUT to LIN FM input\n- Listen for: a cheerful, fluttering whistle.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 5,
@@ -6651,7 +6651,7 @@
         {
           "title": "Vibrato",
           "module": "patch",
-          "why": "SLOPE into LIN FM.\n- CYCLE On\n- RISE 5.2 · 95 ms\n- FALL 5.2 · 95 ms\n- LIN FM depth 0.8\n- Patch SLOPE OUT into LIN FM\n- Listen for: a big, emotional sax.",
+          "why": "SLOPE into LIN FM.\n- CYCLE lit\n- RISE 5.2 · 95 ms\n- FALL 5.2 · 95 ms\n- LIN FM depth 0.8\n- Patch SLOPE OUT to LIN FM input\n- Listen for: a big, emotional sax.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 5.2,
@@ -6700,7 +6700,7 @@
         {
           "title": "Hiss",
           "module": "patch",
-          "why": "A very fast SLOPE into LIN FM, fully up.\n- CYCLE On\n- RISE 0.5 · 1 ms\n- FALL 0.6 · 1 ms\n- LIN FM depth 10\n- Patch SLOPE OUT into LIN FM\n- Listen for: a noisy hiss.",
+          "why": "A very fast SLOPE into LIN FM, fully up.\n- CYCLE lit\n- RISE 0.5 · 1 ms\n- FALL 0.6 · 1 ms\n- LIN FM depth 10\n- Patch SLOPE OUT to LIN FM input\n- Listen for: a noisy hiss.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 0.5,
@@ -6768,7 +6768,7 @@
         {
           "title": "A whistling hiss",
           "module": "patch",
-          "why": "A fast SLOPE into LIN FM.\n- CYCLE On\n- RISE 0.8 · 1 ms\n- FALL 0.6 · 1 ms\n- LIN FM depth 7\n- Patch SLOPE OUT into LIN FM\n- Listen for: a breathy, pitched hiss.",
+          "why": "A fast SLOPE into LIN FM.\n- CYCLE lit\n- RISE 0.8 · 1 ms\n- FALL 0.6 · 1 ms\n- LIN FM depth 7\n- Patch SLOPE OUT to LIN FM input\n- Listen for: a breathy, pitched hiss.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 0.8,
@@ -6780,7 +6780,7 @@
         {
           "title": "Shifting",
           "module": "patch",
-          "why": "The random, scaled, into 1V/OCT.\n- Voltage MATH CH2 2.5 · +2.5\n- Patch Stepped random OUT into Voltage MATH CH2\n- Patch Voltage MATH OUT 1 into 1V/OCT\n- Listen for: the whistle shifting pitch.",
+          "why": "The random, scaled, into 1V/OCT.\n- Voltage MATH CH2 +2.5\n- Patch Stepped random OUT to Voltage MATH CH2\n- Patch Voltage MATH OUT 1 to 1V/OCT input\n- Listen for: the whistle shifting pitch.",
           "set": {
             "vmath.ch2": 2.5
           },
@@ -6842,7 +6842,7 @@
         {
           "title": "Throw the pitch",
           "module": "patch",
-          "why": "CONTOUR into LIN FM, fully up.\n- LIN FM depth 10: full: about four octaves at the top of CONTOUR\n- Patch CONTOUR OUT into LIN FM\n- Listen for: a big pitch drop.",
+          "why": "CONTOUR into LIN FM, fully up.\n- LIN FM depth 10: full: about four octaves at the top of CONTOUR\n- Patch CONTOUR OUT to LIN FM input\n- Listen for: a big pitch drop.",
           "set": {
             "osc.linfm": 10
           },
@@ -6900,7 +6900,7 @@
         {
           "title": "Wail",
           "module": "patch",
-          "why": "A slow SLOPE into LIN FM.\n- CYCLE On\n- RISE 6.8 · 480 ms\n- FALL 6.8 · 480 ms\n- SLOPE Vari-Response 3\n- LIN FM depth 5: half way: about an octave\n- Patch SLOPE OUT into LIN FM\n- Listen for: a wailing siren.",
+          "why": "A slow SLOPE into LIN FM.\n- CYCLE lit\n- RISE 6.8 · 480 ms\n- FALL 6.8 · 480 ms\n- SLOPE Vari-Response 3\n- LIN FM depth 5: half way: about an octave\n- Patch SLOPE OUT to LIN FM input\n- Listen for: a wailing siren.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 6.8,
@@ -6962,7 +6962,7 @@
         {
           "title": "Fast and uneven",
           "module": "lfo",
-          "why": "An uneven, fast SLOPE.\n- CYCLE On\n- RISE 3.8 · 23 ms\n- FALL 4.6 · 52 ms\n- Listen for: nothing yet.",
+          "why": "An uneven, fast SLOPE.\n- CYCLE lit\n- RISE 3.8 · 23 ms\n- FALL 4.6 · 52 ms\n- Listen for: nothing yet.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 3.8,
@@ -6972,7 +6972,7 @@
         {
           "title": "Chatter",
           "module": "patch",
-          "why": "EOC fires CONTOUR and clocks the random; the random into LIN FM.\n- LIN FM depth 6\n- Patch EOC into CONTOUR GATE\n- Patch EOC into TEMPO\n- Patch Stepped random OUT into LIN FM\n- Listen for: chirps jumping in pitch.",
+          "why": "EOC fires CONTOUR and clocks the random; the random into LIN FM.\n- LIN FM depth 6\n- Patch EOC OUT to CONTOUR GATE\n- Patch EOC OUT to TEMPO input\n- Patch Stepped random OUT to LIN FM input\n- Listen for: chirps jumping in pitch.",
           "set": {
             "osc.linfm": 6
           },
@@ -7034,7 +7034,7 @@
         {
           "title": "Warble",
           "module": "patch",
-          "why": "A fast SLOPE into LIN FM.\n- CYCLE On\n- RISE 4.8 · 63 ms\n- FALL 4.8 · 63 ms\n- LIN FM depth 4\n- Patch SLOPE OUT into LIN FM\n- Listen for: a fast, wide warble.",
+          "why": "A fast SLOPE into LIN FM.\n- CYCLE lit\n- RISE 4.8 · 63 ms\n- FALL 4.8 · 63 ms\n- LIN FM depth 4\n- Patch SLOPE OUT to LIN FM input\n- Listen for: a fast, wide warble.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 4.8,
@@ -7093,7 +7093,7 @@
         {
           "title": "Rumble",
           "module": "patch",
-          "why": "A fast SLOPE into LIN FM, fully up, low down.\n- CYCLE On\n- RISE 0.7 · 1 ms\n- FALL 0.9 · 1 ms\n- LIN FM depth 10\n- PITCH 0 · -24 st\n- Patch SLOPE OUT into LIN FM\n- Listen for: a low, rumbling hiss.",
+          "why": "A fast SLOPE into LIN FM, fully up, low down.\n- CYCLE lit\n- RISE 0.7 · 1 ms\n- FALL 0.9 · 1 ms\n- LIN FM depth 10\n- PITCH 0 · -24 st\n- Patch SLOPE OUT to LIN FM input\n- Listen for: a low, rumbling hiss.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 0.7,
@@ -7311,7 +7311,7 @@
         {
           "title": "Vibrato",
           "module": "patch",
-          "why": "A slow SLOPE into LIN FM.\n- CYCLE On\n- RISE 5.6 · 140 ms\n- FALL 5.6 · 140 ms\n- LIN FM depth 0.8\n- Patch SLOPE OUT into LIN FM\n- Listen for: a warm, wavering lead.",
+          "why": "A slow SLOPE into LIN FM.\n- CYCLE lit\n- RISE 5.6 · 140 ms\n- FALL 5.6 · 140 ms\n- LIN FM depth 0.8\n- Patch SLOPE OUT to LIN FM input\n- Listen for: a warm, wavering lead.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 5.6,
@@ -7388,7 +7388,7 @@
         {
           "title": "A square",
           "module": "patch",
-          "why": "The square into BALANCE IN.\n- BALANCE 0\n- Patch Oscillator SQUARE into BALANCE IN\n- Listen for: a raw square.",
+          "why": "The square into BALANCE IN.\n- BALANCE 0\n- Patch Oscillator SQUARE to BALANCE IN\n- Listen for: a raw square.",
           "set": {
             "balance.amount": 0
           },
@@ -7460,7 +7460,7 @@
         {
           "title": "Wow",
           "module": "patch",
-          "why": "CONTOUR into BALANCE CV.\n- BALANCE 10\n- Patch CONTOUR OUT into BALANCE CV\n- Listen for: a “wow” on each note.",
+          "why": "CONTOUR into BALANCE CV.\n- BALANCE 10\n- Patch CONTOUR OUT to BALANCE CV\n- Listen for: a “wow” on each note.",
           "set": {
             "balance.amount": 10
           },
@@ -7539,7 +7539,7 @@
         {
           "title": "Shift",
           "module": "patch",
-          "why": "A slow SLOPE into OVERTONE CV, and MULTIPLY.\n- CYCLE On\n- RISE 8.5 · 2.6 s\n- FALL 8.5 · 2.6 s\n- OVERTONE CV depth 10\n- MULTIPLY CV depth 2.5 · +2.5\n- Patch SLOPE OUT into OVERTONE CV\n- Listen for: the arpeggio changing colour over several bars.",
+          "why": "A slow SLOPE into OVERTONE CV, and MULTIPLY.\n- CYCLE lit\n- RISE 8.5 · 2.6 s\n- FALL 8.5 · 2.6 s\n- OVERTONE CV depth 10\n- MULTIPLY CV depth +2.5\n- Patch SLOPE OUT to OVERTONE CV\n- Listen for: the arpeggio changing colour over several bars.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 8.5,
@@ -7613,7 +7613,7 @@
         {
           "title": "A square fundamental",
           "module": "patch",
-          "why": "The square into BALANCE IN.\n- Patch Oscillator SQUARE into BALANCE IN\n- Listen for: the square takes the triangle’s place.",
+          "why": "The square into BALANCE IN.\n- Patch Oscillator SQUARE to BALANCE IN\n- Listen for: the square takes the triangle’s place.",
           "cables": [["j.square", "j.balance_in"]]
         },
         {
@@ -7765,7 +7765,7 @@
         {
           "title": "Wow",
           "module": "patch",
-          "why": "A very slow SLOPE into LIN FM.\n- CYCLE On\n- RISE 7.8 · 1.3 s\n- FALL 7.8 · 1.3 s\n- LIN FM depth 0.7\n- Patch SLOPE OUT into LIN FM\n- Listen for: a slow, worn-tape wobble.",
+          "why": "A very slow SLOPE into LIN FM.\n- CYCLE lit\n- RISE 7.8 · 1.3 s\n- FALL 7.8 · 1.3 s\n- LIN FM depth 0.7\n- Patch SLOPE OUT to LIN FM input\n- Listen for: a slow, worn-tape wobble.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 7.8,
@@ -7829,7 +7829,7 @@
         {
           "title": "Morph",
           "module": "patch",
-          "why": "A slow SLOPE into OVERTONE CV.\n- CYCLE On\n- RISE 6.5 · 350 ms\n- FALL 6.5 · 350 ms\n- OVERTONE CV depth 10\n- Patch SLOPE OUT into OVERTONE CV\n- Listen for: the vowel slowly changing.",
+          "why": "A slow SLOPE into OVERTONE CV.\n- CYCLE lit\n- RISE 6.5 · 350 ms\n- FALL 6.5 · 350 ms\n- OVERTONE CV depth 10\n- Patch SLOPE OUT to OVERTONE CV\n- Listen for: the vowel slowly changing.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 6.5,
@@ -7887,7 +7887,7 @@
         {
           "title": "A ring",
           "module": "mod",
-          "why": "SLOPE at a fixed audio pitch.\n- CYCLE On\n- RISE 2.2 · 5 ms\n- FALL 2.4 · 6 ms\n- Leave as the Default patch has them: SUSTAIN 10, DECAY 2 · 24 ms\n- Listen for: nothing yet.",
+          "why": "SLOPE at a fixed audio pitch. Leave as the Default patch has them: SUSTAIN 10, DECAY 2 · 24 ms.\n- SUSTAIN 10\n- DECAY 2 · 24 ms\n- CYCLE lit\n- RISE 2.2 · 5 ms\n- FALL 2.4 · 6 ms\n- Listen for: nothing yet.",
           "set": {
             "contour.sustain": 10,
             "contour.decay": 2,
@@ -7908,7 +7908,7 @@
         {
           "title": "Hold",
           "module": "patch",
-          "why": "A steady voltage into DYNAMICS CV.\n- Voltage MATH CH2 3 · +3.0\n- DYNAMICS 9\n- Patch Voltage MATH OUT 1 into DYNAMICS CV\n- Listen for: a beating, clangorous drone.",
+          "why": "A steady voltage into DYNAMICS CV.\n- Voltage MATH CH2 +3\n- DYNAMICS 9\n- Patch Voltage MATH OUT 1 to DYNAMICS CV\n- Listen for: a beating, clangorous drone.",
           "set": {
             "vmath.ch2": 3,
             "dynamics.amount": 9
@@ -7961,7 +7961,7 @@
         {
           "title": "Sidebands",
           "module": "patch",
-          "why": "SLOPE at audio rate into LIN FM.\n- CYCLE On\n- RISE 1.2 · 2 ms\n- FALL 1.2 · 2 ms\n- LIN FM depth 1.8\n- BALANCE 0\n- Patch SLOPE OUT into LIN FM\n- Listen for: a bright, bell-like tone.",
+          "why": "SLOPE at audio rate into LIN FM.\n- CYCLE lit\n- RISE 1.2 · 2 ms\n- FALL 1.2 · 2 ms\n- LIN FM depth 1.8\n- BALANCE 0\n- Patch SLOPE OUT to LIN FM input\n- Listen for: a bright, bell-like tone.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 1.2,
@@ -8034,7 +8034,7 @@
         {
           "title": "Vibrato",
           "module": "patch",
-          "why": "SLOPE into LIN FM.\n- CYCLE On\n- RISE 6.5 · 350 ms\n- FALL 6.5 · 350 ms\n- LIN FM depth 1\n- Patch SLOPE OUT into LIN FM\n- Listen for: a slow vibrato.",
+          "why": "SLOPE into LIN FM.\n- CYCLE lit\n- RISE 6.5 · 350 ms\n- FALL 6.5 · 350 ms\n- LIN FM depth 1\n- Patch SLOPE OUT to LIN FM input\n- Listen for: a slow vibrato.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 6.5,
@@ -8046,7 +8046,7 @@
         {
           "title": "Quicken",
           "module": "patch",
-          "why": "CONTOUR into SLOPE TIME, and a slow swell.\n- ONSET 6.5 · 340 ms\n- SUSTAIN 9\n- DECAY 6 · 530 ms\n- DYNAMICS 9\n- Patch CONTOUR OUT into SLOPE TIME: a rising voltage makes SLOPE faster\n- Listen for: the vibrato quickening as each note swells.",
+          "why": "CONTOUR into SLOPE TIME, and a slow swell. Patch CONTOUR OUT into SLOPE TIME: a rising voltage makes SLOPE faster.\n- ONSET 6.5 · 340 ms\n- SUSTAIN 9\n- DECAY 6 · 530 ms\n- DYNAMICS 9\n- Patch CONTOUR OUT to SLOPE TIME\n- Listen for: the vibrato quickening as each note swells.",
           "set": {
             "contour.onset": 6.5,
             "contour.sustain": 9,
@@ -8112,7 +8112,7 @@
         {
           "title": "Touch",
           "module": "patch",
-          "why": "Velocity, inverted, into CONTOUR DECAY.\n- Voltage MATH CH2 −4 · −4.0: turned left: velocity upside down\n- Patch MIDI B CV into Voltage MATH CH2\n- Patch Voltage MATH OUT 1 into CONTOUR DECAY\n- Listen for: harder notes ringing longer.",
+          "why": "Velocity, inverted, into CONTOUR DECAY.\n- Voltage MATH CH2 −4: turned left: velocity upside down\n- Patch MIDI B CV OUT to Voltage MATH CH2\n- Patch Voltage MATH OUT 1 to CONTOUR DECAY\n- Listen for: harder notes ringing longer.",
           "set": {
             "vmath.ch2": -4
           },
@@ -8182,7 +8182,7 @@
         {
           "title": "Feed back",
           "module": "patch",
-          "why": "DYNMC OUT into BALANCE IN.\n- BALANCE 5\n- Patch DYNMC OUT into BALANCE IN: the output feeds the FUND side: a loop\n- Listen for: a rough, howling tone.",
+          "why": "DYNMC OUT into BALANCE IN. Patch DYNMC OUT into BALANCE IN: the output feeds the FUND side: a loop.\n- BALANCE 5\n- Patch DYNMC OUT to BALANCE IN\n- Listen for: a rough, howling tone.",
           "set": {
             "balance.amount": 5
           },
@@ -8248,7 +8248,7 @@
         {
           "title": "Self-FM",
           "module": "patch",
-          "why": "The TRIANGLE into LIN FM.\n- LIN FM depth 2.5\n- BALANCE 0\n- Patch Oscillator TRIANGLE into LIN FM: the oscillator bends its own pitch, in step with itself\n- Listen for: a buzzier, skewed tone.",
+          "why": "The TRIANGLE into LIN FM. Patch Oscillator TRIANGLE into LIN FM: the oscillator bends its own pitch, in step with itself.\n- LIN FM depth 2.5\n- BALANCE 0\n- Patch Oscillator TRIANGLE to LIN FM input\n- Listen for: a buzzier, skewed tone.",
           "set": {
             "osc.linfm": 2.5,
             "balance.amount": 0
@@ -8314,7 +8314,7 @@
         {
           "title": "Flip OVERTONE",
           "module": "patch",
-          "why": "The SQUARE into OVERTONE CV.\n- OVERTONE CV depth 10\n- OVERTONE 4\n- BALANCE 9\n- PITCH 2.5 · -12 st\n- Patch Oscillator SQUARE into OVERTONE CV\n- Listen for: a gnarly, buzzing low tone.",
+          "why": "The SQUARE into OVERTONE CV.\n- OVERTONE CV depth 10\n- OVERTONE 4\n- BALANCE 9\n- PITCH 2.5 · -12 st\n- Patch Oscillator SQUARE to OVERTONE CV\n- Listen for: a gnarly, buzzing low tone.",
           "set": {
             "overtone.cv": 10,
             "overtone.amount": 4,
@@ -8385,7 +8385,7 @@
         {
           "title": "Fold every cycle",
           "module": "patch",
-          "why": "The SQUARE into MULTIPLY CV.\n- MULTIPLY CV depth 4 · +4.0\n- MULTIPLY 2\n- OVERTONE 3\n- BALANCE 9\n- PITCH 2.5 · -12 st\n- Patch Oscillator SQUARE into MULTIPLY CV\n- Listen for: a ripping, brash low tone.",
+          "why": "The SQUARE into MULTIPLY CV.\n- MULTIPLY CV depth +4\n- MULTIPLY 2\n- OVERTONE 3\n- BALANCE 9\n- PITCH 2.5 · -12 st\n- Patch Oscillator SQUARE to MULTIPLY CV\n- Listen for: a ripping, brash low tone.",
           "set": {
             "multiply.cv": 4,
             "multiply.amount": 2,
@@ -8457,7 +8457,7 @@
         {
           "title": "Wah on the beat",
           "module": "patch",
-          "why": "The clock into SLOPE TRIG; SLOPE folds the wave.\n- RISE 5 · 77 ms\n- FALL 6 · 210 ms\n- MULTIPLY CV depth 5 · +5.0\n- Patch CLK OUT into SLOPE TRIG\n- Listen for: a wah on every beat.",
+          "why": "The clock into SLOPE TRIG; SLOPE folds the wave.\n- RISE 5 · 77 ms\n- FALL 6 · 210 ms\n- MULTIPLY CV depth +5\n- Patch CLK OUT to SLOPE TRIG\n- Listen for: a wah on every beat.",
           "set": {
             "slope.rise": 5,
             "slope.fall": 6,
@@ -8525,7 +8525,7 @@
         {
           "title": "Metal",
           "module": "patch",
-          "why": "A light audio-rate SLOPE into LIN FM.\n- CYCLE On\n- RISE 1.4 · 2 ms\n- FALL 1.2 · 2 ms\n- LIN FM depth 1.5\n- Patch SLOPE OUT into LIN FM\n- Listen for: a metallic ring.",
+          "why": "A light audio-rate SLOPE into LIN FM.\n- CYCLE lit\n- RISE 1.4 · 2 ms\n- FALL 1.2 · 2 ms\n- LIN FM depth 1.5\n- Patch SLOPE OUT to LIN FM input\n- Listen for: a metallic ring.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 1.4,
@@ -8586,7 +8586,7 @@
         {
           "title": "Overtones",
           "module": "mod",
-          "why": "SLOPE at a fixed audio pitch.\n- CYCLE On\n- RISE 2.1 · 4 ms\n- FALL 2.1 · 4 ms\n- Listen for: nothing yet.",
+          "why": "SLOPE at a fixed audio pitch.\n- CYCLE lit\n- RISE 2.1 · 4 ms\n- FALL 2.1 · 4 ms\n- Listen for: nothing yet.",
           "set": {
             "slope.cycle": true,
             "slope.rise": 2.1,

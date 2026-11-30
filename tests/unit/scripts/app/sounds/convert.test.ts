@@ -100,7 +100,22 @@ describe('splitNote', () => {
 
 describe('toStepSpec', () => {
   const coast = defOf('0-coast');
-  const drone = soundOf('0-coast', 'zc-drone');
+  // the 0-COAST's `zc-drone` step as it was written by hand, before its library was converted (t-353)
+  const handStep: PresetStep = {
+    title: 'Hold the gate open',
+    module: 'patch',
+    why: [
+      'A steady voltage from Voltage MATH takes CONTOUR’s place at DYNAMICS.',
+      '- Voltage MATH OUT 1 into DYNAMICS CV: CONTOUR is no longer heard: DYNAMICS takes its CV from the cable.',
+      '- CH2 3: a steady positive voltage, so the gate stays part open.',
+      '- DYNAMICS 8: how far that voltage opens it.',
+      '- CONTOUR SUSTAIN 0, DECAY 4: set, but not heard here.',
+      '- Listen for: a tone that sounds with no key held, and changes pitch when one is.',
+    ].join('\n'),
+    set: { 'vmath.ch2': 3, 'dynamics.amount': 8, 'contour.sustain': 0, 'contour.decay': 4 },
+    cables: [['j.vmath_out1', 'j.dynamics_cv']],
+  };
+  const drone = { steps: [handStep, handStep] };
 
   it('keeps the intro and Listen line, puts each note on its control, and moves a cable’s note into the intro', () => {
     const { spec, moved } = toStepSpec(coast, drone.steps[1]);
@@ -509,6 +524,113 @@ describe('toStepSpec', () => {
     };
     // `Osc 1` is not the whole setting (Osc 1 Freq): it is kept
     expect(toStepSpec(t5, st, at(t5, st)).spec.notes).toEqual({ 'env1.dest': 'Osc 1.' });
+  });
+
+  it('drops a note that repeats its readout’s own tail, and a sentence that is another control’s readout', () => {
+    const vcs3 = defOf('ems-vcs3');
+    const st: PresetStep = {
+      title: 'Env',
+      module: 'env',
+      why: 'Env.\n- Envelope OFF 10 · manual: waits for a key: each note held.\n- Filter FREQUENCY 6.8: a woody knock. Filter LEVEL 8 · 1.3 V.',
+      set: { 'env.off': 10, 'vcf.freq': 6.8, 'vcf.level': 8 },
+    };
+    const notes = toStepSpec(vcs3, st, at(vcs3, st)).spec.notes ?? {};
+    expect(notes['env.off']).toBe('each note held.');
+    expect(notes['vcf.freq']).toBe('a woody knock.');
+  });
+
+  it('gives a second sentence’s note to the control it restates that is set away from its default', () => {
+    const vcs3 = defOf('ems-vcs3');
+    const step = (shape: number): PresetStep => ({
+      title: 'LFO',
+      module: 'osc',
+      why:
+        'LFO.\n- Oscillator 3 FREQUENCY 3.5: a breath every two seconds. triangle LEVEL 5, SHAPE ' +
+        shape +
+        ': the swing.',
+      set: { 'osc3.freq': 3.5, 'osc3.tri': 5, 'osc3.shape': shape },
+    });
+    const notesAt = (shape: number) =>
+      toStepSpec(vcs3, step(shape), at(vcs3, step(shape))).spec.notes;
+    expect(notesAt(8)).toEqual({
+      'osc3.freq': 'a breath every two seconds.',
+      'osc3.shape': 'the swing.',
+    });
+    expect(notesAt(5)).toEqual({
+      'osc3.freq': 'a breath every two seconds.',
+      'osc3.tri': 'the swing.',
+    });
+  });
+
+  it('drops a sentence that only restates readouts, and gives no note by a part two controls could print', () => {
+    const vcs3 = defOf('ems-vcs3');
+    const only: PresetStep = {
+      title: 'Osc',
+      module: 'osc',
+      why: 'Osc.\n- Oscillator 1 FREQUENCY 6: folded a little. Oscillator 2 FREQUENCY 6, SHAPE 5.',
+      set: { 'osc1.freq': 6, 'osc2.freq': 6, 'osc2.shape': 5 },
+    };
+    expect(toStepSpec(vcs3, only, at(vcs3, only)).spec.notes).toEqual({
+      'osc1.freq': 'folded a little.',
+    });
+    // SHAPE 5 is either oscillator's, so the sentence is kept where it was
+    const both: PresetStep = {
+      title: 'Osc',
+      module: 'osc',
+      why: 'Osc.\n- Oscillator 1 FREQUENCY 6: low. SHAPE 5: plain.',
+      set: { 'osc1.freq': 6, 'osc1.shape': 5, 'osc2.shape': 5 },
+    };
+    expect(toStepSpec(vcs3, both, at(vcs3, both)).spec.notes).toEqual({
+      'osc1.freq': 'low. SHAPE 5: plain.',
+    });
+  });
+
+  it('keeps a line’s note on the control it names in full, not the last one before the colon', () => {
+    const vcs3 = defOf('ems-vcs3');
+    const st: PresetStep = {
+      title: 'Ring',
+      module: 'filter',
+      why: 'Ring.\n- Filter FREQUENCY 5.2, RESPONSE 7, LEVEL 6: the filter whistles its own sine.',
+      set: { 'vcf.freq': 5.2, 'vcf.response': 7, 'vcf.level': 6 },
+    };
+    expect(toStepSpec(vcs3, st, at(vcs3, st)).spec.notes).toEqual({
+      'vcf.freq': 'the filter whistles its own sine.',
+    });
+  });
+
+  it('drops a readout the hand restated with “at”, and gives a restated readout’s own note to its control', () => {
+    const vcs3 = defOf('ems-vcs3');
+    const st: PresetStep = {
+      title: 'Env',
+      module: 'env',
+      why: 'Env.\n- Envelope OFF 10 · manual: waits for a key. PAN CHANNEL 1 at 2 · left of centre. Envelope SIGNAL LEVEL 10 · 2.5 V: full, to make up for it.',
+      set: { 'env.off': 10, 'out1.pan': 2, 'env.sigLevel': 10 },
+    };
+    const { spec } = toStepSpec(vcs3, st, at(vcs3, st));
+    expect(spec.notes).toEqual({ 'env.sigLevel': 'full, to make up for it.' });
+  });
+
+  it('reads a hint as the hand spells it only as a label (Low-pass, not low)', () => {
+    const k2 = defOf('k2');
+    const label: PresetStep = {
+      title: 'Cut',
+      module: 'filter',
+      why: 'Cut.\n- Low-pass CUTOFF 3.2: dark',
+      set: { 'lpf.cutoff': 3.2 },
+    };
+    expect(toStepSpec(k2, label, at(k2, label)).moved).toEqual([]);
+    // a compound hint in brackets says which control, as a label does
+    const hint: PresetStep = {
+      title: 'Env',
+      module: 'filter',
+      why: 'Env.\n- EG2/EXT (low-pass) 6.4: the wow.',
+      set: { 'lpmod.eg2': 6.4 },
+    };
+    expect(toStepSpec(k2, hint, at(k2, hint)).moved).toEqual([]);
+    // and without the panel's values, a label hint is still known
+    expect(toStepSpec(k2, label).moved).toEqual([]);
+    const prose: PresetStep = { ...label, why: 'Cut.\n- CUTOFF 3.2 (low)' };
+    expect(toStepSpec(k2, prose, at(k2, prose)).moved).toEqual(['CUTOFF 3.2 (low)']);
   });
 
   it('takes prose that opens with A for prose, not a shorthand label', () => {
