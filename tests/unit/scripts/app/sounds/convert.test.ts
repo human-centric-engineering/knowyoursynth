@@ -80,6 +80,12 @@ describe('splitNote', () => {
       note: '',
     });
   });
+  it('takes a note that opens with a module and a number as a note when it is a sentence', () => {
+    expect(splitNote('UPPER DDS 2 RANGE 4′: DDS 2 an octave up')).toEqual({
+      head: 'UPPER DDS 2 RANGE 4′',
+      note: 'DDS 2 an octave up',
+    });
+  });
   it('leaves a line with no note whole', () => {
     expect(splitNote('CUTOFF 3.5 · 224 Hz')).toEqual({ head: 'CUTOFF 3.5 · 224 Hz', note: '' });
   });
@@ -406,6 +412,42 @@ describe('toStepSpec', () => {
       spec: { notes: { 'env2.amount': 'louder' } },
       moved: [],
     });
+  });
+
+  it('keeps a setting for a control the step leaves as it is, though the panel prints its label', () => {
+    // the Take 5's ATTACK is printed beside its knob; the step does not set it, so `ATTACK 0` is not its readout
+    const t5 = defOf('take-5');
+    const st: PresetStep = {
+      title: 'Pluck',
+      module: 'env',
+      why: 'Pluck.\n- Envelope 1 AMOUNT +4.0, ATTACK 0, DECAY 75 ms.',
+      set: { 'env1.amount': 4, 'env1.decay': 3.5 },
+    };
+    expect(toStepSpec(t5, st, at(t5, st)).moved).toEqual([
+      'Envelope 1 AMOUNT +4.0, ATTACK 0, DECAY 75 ms.',
+    ]);
+  });
+
+  it('does not take a capitalised word for a name because it begins like one (Subtle, Little)', () => {
+    const t5 = defOf('take-5');
+    const st: PresetStep = {
+      title: 'Amount',
+      module: 'env',
+      why: 'Amount.\n- Envelope 2 AMOUNT 3 (Subtle Little)',
+      set: { 'env2.amount': 3 },
+    };
+    expect(toStepSpec(t5, st, at(t5, st)).moved).toEqual(['Envelope 2 AMOUNT 3 (Subtle Little)']);
+  });
+
+  it('drops a note that only says its readout’s setting again', () => {
+    const t5 = defOf('take-5');
+    const st: PresetStep = {
+      title: 'Dest',
+      module: 'env',
+      why: 'Dest.\n- ENV 1 DEST: Osc 1 Freq.',
+      set: { 'env1.dest': 'osc1' },
+    };
+    expect(toStepSpec(t5, st, at(t5, st)).spec.notes).toBeUndefined();
   });
 
   it('takes prose that opens with A for prose, not a shorthand label', () => {

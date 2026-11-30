@@ -6368,7 +6368,6 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc2.freq': 'an octave up.',
           'osc2.fine': 'well sharp, so the ratio is uneven.',
-          'osc2.tri': 'OSC B is a triangle.',
           'osc2.level': 'not heard.',
         },
         listen: 'no change yet.',
@@ -8832,7 +8831,6 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc1.tri': 'OSC A plays a triangle.',
           'osc2.freq': 'two octaves up.',
-          'osc2.tri': 'OSC B is a triangle.',
           'osc2.level': 'not heard.',
           'pmod.freqA': 'a little OSC B in OSC A’s pitch, for a woody knock.',
         },
@@ -9740,7 +9738,6 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc1.tri': 'OSC A plays a triangle.',
           'osc2.freq': 'two octaves up.',
-          'osc2.tri': 'OSC B is a triangle.',
           'osc2.level': 'not heard.',
           'pmod.freqA': 'OSC B moves OSC A’s pitch, for glass.',
         },
@@ -11604,7 +11601,6 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc1.tri': 'OSC A plays a triangle.',
           'osc2.freq': 'an octave up.',
-          'osc2.tri': 'OSC B is a triangle.',
           'osc2.level': 'quietly heard, for a hollow body.',
           'pmod.freqA': 'OSC B moves OSC A’s pitch a little.',
         },
@@ -12817,7 +12813,6 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc1.tri': 'OSC A plays a triangle.',
           'osc2.freq': 'two octaves up.',
-          'osc2.tri': 'OSC B is a triangle.',
           'osc2.level': 'not heard.',
           'pmod.freqA': 'a little OSC B in OSC A’s pitch.',
         },
@@ -14334,7 +14329,6 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc1.tri': 'OSC A plays a triangle.',
           'osc2.freq': 'two octaves up.',
-          'osc2.tri': 'OSC B is a triangle.',
           'osc2.level': 'not heard.',
           'pmod.freqA': 'a little OSC B in OSC A’s pitch.',
         },

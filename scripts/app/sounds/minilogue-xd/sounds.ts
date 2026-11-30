@@ -1816,7 +1816,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Width',
         module: 'fx',
-        why: 'The chorus. DEL/REV/MOD MOD.',
+        why: 'The chorus.',
         set: {
           'fx.select': 'mod',
           'mod.on': true,
@@ -1828,7 +1828,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Space',
         module: 'fx',
-        why: 'A big, modulated reverb. DEL/REV/MOD REV. EDIT MODE EFFECTS.',
+        why: 'A big, modulated reverb.',
         set: {
           'fx.select': 'rev',
           'rev.on': true,
@@ -1919,7 +1919,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Ensemble',
         module: 'fx',
-        why: 'The Ensemble modulation effect. DEL/REV/MOD MOD. EDIT MODE EFFECTS.',
+        why: 'The Ensemble modulation effect.',
         set: {
           'fx.select': 'mod',
           'mod.on': true,
@@ -1999,7 +1999,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The tine',
         module: 'osc',
-        why: 'RATIO OFFSET to 2:1. EDIT MODE MULTI ENGINE.',
+        why: 'RATIO OFFSET to 2:1.',
         set: {
           'ui.page': 'multi',
           'multi.ratio': '2',
@@ -2020,7 +2020,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Chorus',
         module: 'fx',
-        why: 'A gentle chorus. DEL/REV/MOD MOD.',
+        why: 'A gentle chorus.',
         set: {
           'fx.select': 'mod',
           'mod.on': true,
@@ -2083,7 +2083,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Clang',
         module: 'osc',
-        why: 'Double the ratio, and let the modulation decay. EDIT MODE VPM.',
+        why: 'Double the ratio, and let the modulation decay.',
         set: {
           'ui.page': 'vpm',
           'multi.modInt': 60,
@@ -2110,7 +2110,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The tower',
         module: 'fx',
-        why: 'A hall reverb. DEL/REV/MOD REV.',
+        why: 'A hall reverb.',
         set: {
           'fx.select': 'rev',
           'rev.on': true,
@@ -2189,7 +2189,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Dub echoes',
         module: 'fx',
-        why: 'The Tape delay, repeating long. DEL/REV/MOD DEL. EDIT MODE EFFECTS.',
+        why: 'The Tape delay, repeating long.',
         set: {
           'fx.select': 'del',
           'del.on': true,
@@ -2282,7 +2282,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Wash',
         module: 'fx',
-        why: 'The Riser reverb, long and deep. DEL/REV/MOD REV. EDIT MODE EFFECTS.',
+        why: 'The Riser reverb, long and deep.',
         set: {
           'fx.select': 'rev',
           'rev.on': true,
@@ -2366,7 +2366,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Underwater',
         module: 'fx',
-        why: 'The Submarine reverb. DEL/REV/MOD REV. EDIT MODE EFFECTS.',
+        why: 'The Submarine reverb.',
         set: {
           'fx.select': 'rev',
           'rev.on': true,
@@ -2453,7 +2453,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Dread',
         module: 'fx',
-        why: 'The Horror reverb. DEL/REV/MOD REV. EDIT MODE EFFECTS.',
+        why: 'The Horror reverb.',
         set: {
           'fx.select': 'rev',
           'rev.on': true,
@@ -2538,7 +2538,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Plate',
         module: 'fx',
-        why: 'A plate reverb. DEL/REV/MOD REV. EDIT MODE EFFECTS.',
+        why: 'A plate reverb.',
         set: {
           'fx.select': 'rev',
           'rev.on': true,
@@ -2616,7 +2616,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Jet',
         module: 'fx',
-        why: 'The Flanger, slow and deep. DEL/REV/MOD MOD. EDIT MODE EFFECTS.',
+        why: 'The Flanger, slow and deep.',
         set: {
           'fx.select': 'mod',
           'mod.on': true,
@@ -2694,7 +2694,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Swirl',
         module: 'fx',
-        why: 'The Phaser, slow. DEL/REV/MOD MOD. EDIT MODE EFFECTS.',
+        why: 'The Phaser, slow.',
         set: {
           'fx.select': 'mod',
           'mod.on': true,
@@ -2708,7 +2708,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Air',
         module: 'fx',
-        why: 'A little hall. DEL/REV/MOD REV.',
+        why: 'A little hall.',
         set: {
           'fx.select': 'rev',
           'rev.on': true,
@@ -2801,7 +2801,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Big',
         module: 'fx',
-        why: 'Chorus and delay. DEL/REV/MOD DEL. EDIT MODE EFFECTS.',
+        why: 'Chorus and delay.',
         set: {
           'fx.select': 'del',
           'mod.on': true,
@@ -2884,7 +2884,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Ping pong',
         module: 'fx',
-        why: 'The Ping Pong BPM delay. DEL/REV/MOD DEL. EDIT MODE EFFECTS.',
+        why: 'The Ping Pong BPM delay.',
         set: {
           'fx.select': 'del',
           'del.on': true,
@@ -2969,7 +2969,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Cloud',
         module: 'fx',
-        why: 'A long Space reverb. DEL/REV/MOD REV. EDIT MODE EFFECTS.',
+        why: 'A long Space reverb.',
         set: {
           'fx.select': 'rev',
           'rev.on': true,
@@ -3259,7 +3259,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Hall',
         module: 'fx',
-        why: 'A hall reverb. DEL/REV/MOD REV.',
+        why: 'A hall reverb.',
         set: {
           'fx.select': 'rev',
           'rev.on': true,
@@ -3330,7 +3330,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Room',
         module: 'fx',
-        why: 'A Room reverb, big. DEL/REV/MOD REV. EDIT MODE EFFECTS.',
+        why: 'A Room reverb, big.',
         set: {
           'fx.select': 'rev',
           'rev.on': true,
@@ -3397,7 +3397,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Pitched',
         module: 'osc',
-        why: 'KEY TRACK up. EDIT MODE MULTI ENGINE.',
+        why: 'KEY TRACK up.',
         set: {
           'ui.page': 'multi',
           'multi.keytrack': 80,
@@ -3475,7 +3475,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Shore',
         module: 'env',
-        why: 'Slow ends and a hall. DEL/REV/MOD REV.',
+        why: 'Slow ends and a hall.',
         set: {
           'amp.attack': 650,
           'amp.release': 750,
@@ -3549,7 +3549,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'One-shot',
         module: 'lfo',
-        why: 'The LFO in 1-SHOT on SHAPE, synced to each key. EDIT MODE LFO / VELOCITY.',
+        why: 'The LFO in 1-SHOT on SHAPE, synced to each key.',
         set: {
           'lfo.mode': 'oneshot',
           'lfo.target': 'shape',
@@ -3718,7 +3718,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Tape',
         module: 'fx',
-        why: 'The Tape delay. DEL/REV/MOD DEL. EDIT MODE EFFECTS.',
+        why: 'The Tape delay.',
         set: {
           'fx.select': 'del',
           'del.on': true,
@@ -3795,7 +3795,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Double',
         module: 'fx',
-        why: 'The Doubling delay. DEL/REV/MOD DEL. EDIT MODE EFFECTS.',
+        why: 'The Doubling delay.',
         set: {
           'fx.select': 'del',
           'del.on': true,
@@ -3875,7 +3875,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Accent and slide',
         module: 'mod',
-        why: 'EG Velocity and a short portamento. EDIT MODE LFO / VELOCITY.',
+        why: 'EG Velocity and a short portamento.',
         set: {
           'ui.page': 'lfo',
           'eg.velocity': 100,
@@ -4036,7 +4036,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Low',
         module: 'osc',
-        why: 'The MULTI ENGINE an octave down too. EDIT MODE MULTI ENGINE.',
+        why: 'The MULTI ENGINE an octave down too.',
         set: {
           'ui.page': 'multi',
           'multi.octave': "16'",
@@ -4113,7 +4113,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The overtone',
         module: 'lfo',
-        why: 'A slow LFO on SHAPE, on the MULTI ENGINE only. EDIT MODE LFO / VELOCITY.',
+        why: 'A slow LFO on SHAPE, on the MULTI ENGINE only.',
         set: {
           'lfo.target': 'shape',
           'lfo.rate': 380,
@@ -4202,7 +4202,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Space',
         module: 'fx',
-        why: 'A dark hall. DEL/REV/MOD REV.',
+        why: 'A dark hall.',
         set: {
           'fx.select': 'rev',
           'rev.on': true,
@@ -4265,7 +4265,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'More air',
         module: 'osc',
-        why: 'VPM NOISE DEPTH up. EDIT MODE VPM.',
+        why: 'VPM NOISE DEPTH up.',
         set: {
           'ui.page': 'vpm',
           'multi.noiseDepth': 30,
@@ -4354,7 +4354,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Push it',
         module: 'osc',
-        why: 'VPM FEEDBACK up. EDIT MODE VPM.',
+        why: 'VPM FEEDBACK up.',
         set: {
           'ui.page': 'vpm',
           'multi.feedback': 30,
@@ -4364,7 +4364,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Echo',
         module: 'fx',
-        why: 'A short stereo delay. DEL/REV/MOD DEL.',
+        why: 'A short stereo delay.',
         set: {
           'fx.select': 'del',
           'del.on': true,
@@ -4418,7 +4418,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Decay 2',
         module: 'osc',
-        why: 'VCO 1 off, VPM Decay 2, an octave down. EDIT MODE MULTI ENGINE.',
+        why: 'VCO 1 off, VPM Decay 2, an octave down.',
         set: {
           'mix.vco1': 0,
           'mix.multi': 1000,
@@ -4515,7 +4515,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Accents',
         module: 'env',
-        why: 'Amp Velocity up. EDIT MODE LFO / VELOCITY.',
+        why: 'Amp Velocity up.',
         set: {
           'ui.page': 'lfo',
           'amp.velocity': 110,
@@ -4580,7 +4580,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Hit',
         module: 'env',
-        why: 'A short decay, no sustain. EDIT MODE OTHER.',
+        why: 'A short decay, no sustain.',
         set: {
           'amp.decay': 580,
           'amp.sustain': 0,
@@ -4711,7 +4711,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Rippling',
         module: 'mode',
-        why: 'ARP/LATCH, RISE 2, fast. EDIT MODE OTHER.',
+        why: 'ARP/LATCH, RISE 2, fast.',
         set: {
           'voice.mode': 'arp',
           'voice.arp': 'rise2',
@@ -4746,7 +4746,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Hall',
         module: 'fx',
-        why: 'A little reverb. DEL/REV/MOD REV.',
+        why: 'A little reverb.',
         set: {
           'fx.select': 'rev',
           'rev.on': true,
@@ -4910,7 +4910,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Wide',
         module: 'fx',
-        why: 'Chorus. DEL/REV/MOD MOD.',
+        why: 'Chorus.',
         set: {
           'fx.select': 'mod',
           'mod.on': true,
@@ -5064,7 +5064,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Echo',
         module: 'fx',
-        why: 'A stereo delay. DEL/REV/MOD DEL. EDIT MODE EFFECTS.',
+        why: 'A stereo delay.',
         set: {
           'fx.select': 'del',
           'del.on': true,
@@ -5145,7 +5145,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Hall',
         module: 'fx',
-        why: 'A long hall. DEL/REV/MOD REV.',
+        why: 'A long hall.',
         set: {
           'fx.select': 'rev',
           'rev.on': true,
@@ -5293,7 +5293,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Room',
         module: 'fx',
-        why: 'A small room. DEL/REV/MOD REV. EDIT MODE EFFECTS.',
+        why: 'A small room.',
         set: {
           'fx.select': 'rev',
           'rev.on': true,
@@ -5445,7 +5445,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Slide',
         module: 'glide',
-        why: 'PORTAMENTO, always on. EDIT MODE OTHER.',
+        why: 'PORTAMENTO, always on.',
         set: {
           'glide.time': 30,
           'ui.page': 'other',
@@ -5473,7 +5473,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Hall',
         module: 'fx',
-        why: 'A big hall. DEL/REV/MOD REV. EDIT MODE EFFECTS.',
+        why: 'A big hall.',
         set: {
           'fx.select': 'rev',
           'rev.on': true,
@@ -5551,7 +5551,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Touch',
         module: 'env',
-        why: 'EG Velocity and Amp Velocity. EDIT MODE LFO / VELOCITY.',
+        why: 'EG Velocity and Amp Velocity.',
         set: {
           'ui.page': 'lfo',
           'eg.velocity': 100,
@@ -5758,7 +5758,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A halo of air',
         module: 'osc',
-        why: 'High noise, after the filter. EDIT MODE MULTI ENGINE.',
+        why: 'High noise, after the filter.',
         set: {
           'mix.multi': 350,
           'multi.engine': 'noise',
@@ -5774,7 +5774,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Slow',
         module: 'env',
-        why: 'Slow ends and a hall. DEL/REV/MOD REV.',
+        why: 'Slow ends and a hall.',
         set: {
           'amp.attack': 620,
           'amp.release': 720,
@@ -5848,7 +5848,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Echo',
         module: 'fx',
-        why: 'A stereo delay. DEL/REV/MOD DEL.',
+        why: 'A stereo delay.',
         set: {
           'fx.select': 'del',
           'del.on': true,
@@ -6011,7 +6011,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Tape',
         module: 'fx',
-        why: 'The Tape delay. DEL/REV/MOD DEL. EDIT MODE EFFECTS.',
+        why: 'The Tape delay.',
         set: {
           'fx.select': 'del',
           'del.on': true,
@@ -6097,7 +6097,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Speaker',
         module: 'fx',
-        why: 'A fast, deep chorus. DEL/REV/MOD MOD.',
+        why: 'A fast, deep chorus.',
         set: {
           'fx.select': 'mod',
           'mod.on': true,
@@ -6316,7 +6316,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Choir',
         module: 'fx',
-        why: 'The Ensemble effect. DEL/REV/MOD MOD. EDIT MODE EFFECTS.',
+        why: 'The Ensemble effect.',
         set: {
           'fx.select': 'mod',
           'mod.on': true,
@@ -6635,7 +6635,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Hall',
         module: 'fx',
-        why: 'A hall. DEL/REV/MOD REV.',
+        why: 'A hall.',
         set: {
           'fx.select': 'rev',
           'rev.on': true,
@@ -6724,7 +6724,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Lush',
         module: 'fx',
-        why: 'The Ensemble effect. DEL/REV/MOD MOD. EDIT MODE EFFECTS.',
+        why: 'The Ensemble effect.',
         set: {
           'fx.select': 'mod',
           'mod.on': true,
@@ -6798,7 +6798,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Hall',
         module: 'fx',
-        why: 'A hall. DEL/REV/MOD REV.',
+        why: 'A hall.',
         set: {
           'fx.select': 'rev',
           'rev.on': true,
@@ -7030,7 +7030,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Room',
         module: 'fx',
-        why: 'A plate. DEL/REV/MOD REV. EDIT MODE EFFECTS.',
+        why: 'A plate.',
         set: {
           'fx.select': 'rev',
           'rev.on': true,
@@ -7114,7 +7114,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bounce',
         module: 'fx',
-        why: 'The Ping Pong BPM delay. DEL/REV/MOD DEL. EDIT MODE EFFECTS.',
+        why: 'The Ping Pong BPM delay.',
         set: {
           'fx.select': 'del',
           'del.on': true,
@@ -7198,7 +7198,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Wide space',
         module: 'fx',
-        why: 'Chorus. DEL/REV/MOD MOD.',
+        why: 'Chorus.',
         set: {
           'fx.select': 'mod',
           'mod.on': true,
@@ -7251,7 +7251,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Arp',
         module: 'mode',
-        why: 'ARP, RISE 1, eighths. EDIT MODE OTHER.',
+        why: 'ARP, RISE 1, eighths.',
         set: {
           'voice.mode': 'arp',
           'voice.arp': 'rise1',
@@ -7278,7 +7278,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Echo',
         module: 'fx',
-        why: 'The Mono BPM delay. DEL/REV/MOD DEL. EDIT MODE EFFECTS.',
+        why: 'The Mono BPM delay.',
         set: {
           'fx.select': 'del',
           'del.on': true,
@@ -7353,7 +7353,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Space',
         module: 'fx',
-        why: 'A Space reverb. DEL/REV/MOD REV. EDIT MODE EFFECTS.',
+        why: 'A Space reverb.',
         set: {
           'fx.select': 'rev',
           'rev.on': true,
@@ -7558,7 +7558,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bubble',
         module: 'filter',
-        why: 'A resonant EG flick. EDIT MODE LFO / VELOCITY.',
+        why: 'A resonant EG flick.',
         set: {
           'vcf.cutoff': 420,
           'vcf.resonance': 500,
@@ -7787,7 +7787,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Rise',
         module: 'lfo',
-        why: 'A slow 1-SHOT on the cutoff. EDIT MODE LFO / VELOCITY.',
+        why: 'A slow 1-SHOT on the cutoff.',
         set: {
           'vcf.cutoff': 580,
           'vcf.resonance': 400,
@@ -7804,7 +7804,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Space',
         module: 'fx',
-        why: 'A big reverb. DEL/REV/MOD REV.',
+        why: 'A big reverb.',
         set: {
           'fx.select': 'rev',
           'rev.on': true,
@@ -7854,7 +7854,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Random',
         module: 'mode',
-        why: 'ARP, RANDOM 2, eighths. EDIT MODE OTHER.',
+        why: 'ARP, RANDOM 2, eighths.',
         set: {
           'voice.mode': 'arp',
           'voice.arp': 'rand2',
@@ -7890,7 +7890,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Breeze',
         module: 'fx',
-        why: 'A big hall. DEL/REV/MOD REV.',
+        why: 'A big hall.',
         set: {
           'fx.select': 'rev',
           'rev.on': true,
@@ -8009,7 +8009,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Arp',
         module: 'mode',
-        why: 'ARP, RISE FALL 1, eighths. EDIT MODE OTHER.',
+        why: 'ARP, RISE FALL 1, eighths.',
         set: {
           'voice.mode': 'arp',
           'voice.arp': 'risefall1',
@@ -8046,7 +8046,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Room',
         module: 'fx',
-        why: 'A small plate. DEL/REV/MOD REV. EDIT MODE EFFECTS.',
+        why: 'A small plate.',
         set: {
           'fx.select': 'rev',
           'rev.on': true,
@@ -8104,7 +8104,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A tine',
         module: 'osc',
-        why: 'VCO 1 off, VPM Sin3, two octaves up. EDIT MODE MULTI ENGINE.',
+        why: 'VCO 1 off, VPM Sin3, two octaves up.',
         set: {
           'mix.vco1': 0,
           'mix.multi': 900,
@@ -8201,7 +8201,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Motor',
         module: 'fx',
-        why: 'A slow chorus. DEL/REV/MOD MOD.',
+        why: 'A slow chorus.',
         set: {
           'fx.select': 'mod',
           'mod.on': true,
@@ -8520,7 +8520,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Phaser',
         module: 'fx',
-        why: 'The Phaser. DEL/REV/MOD MOD. EDIT MODE EFFECTS.',
+        why: 'The Phaser.',
         set: {
           'fx.select': 'mod',
           'mod.on': true,
@@ -8601,7 +8601,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Wall',
         module: 'fx',
-        why: 'Ensemble and a hall. DEL/REV/MOD REV. EDIT MODE EFFECTS.',
+        why: 'Ensemble and a hall.',
         set: {
           'fx.select': 'rev',
           'mod.on': true,
@@ -8664,7 +8664,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Sweep',
         module: 'lfo',
-        why: 'A slow LFO on VCO 2’s pitch only. EDIT MODE LFO / VELOCITY.',
+        why: 'A slow LFO on VCO 2’s pitch only.',
         set: {
           'lfo.rate': 330,
           'lfo.int': 300,
@@ -8690,7 +8690,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Hall',
         module: 'fx',
-        why: 'A hall. DEL/REV/MOD REV.',
+        why: 'A hall.',
         set: {
           'fx.select': 'rev',
           'rev.on': true,
@@ -8758,7 +8758,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Glacial',
         module: 'env',
-        why: 'A dark filter, slow ends, a long reverb. DEL/REV/MOD REV.',
+        why: 'A dark filter, slow ends, a long reverb.',
         set: {
           'vcf.cutoff': 520,
           'amp.attack': 700,
@@ -8835,7 +8835,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Echo',
         module: 'fx',
-        why: 'A short delay. DEL/REV/MOD DEL.',
+        why: 'A short delay.',
         set: {
           'fx.select': 'del',
           'del.on': true,
@@ -8886,7 +8886,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A sine',
         module: 'osc',
-        why: 'VCO 1 off, VPM Sin2, low. EDIT MODE MULTI ENGINE.',
+        why: 'VCO 1 off, VPM Sin2, low.',
         set: {
           'mix.vco1': 0,
           'mix.multi': 1000,
@@ -9049,7 +9049,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Cathedral',
         module: 'fx',
-        why: 'A long hall. DEL/REV/MOD REV. EDIT MODE EFFECTS.',
+        why: 'A long hall.',
         set: {
           'fx.select': 'rev',
           'rev.on': true,
@@ -9117,7 +9117,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Glow',
         module: 'env',
-        why: 'Slow swell, long fade, Space reverb. DEL/REV/MOD REV. EDIT MODE EFFECTS.',
+        why: 'Slow swell, long fade, Space reverb.',
         set: {
           'amp.attack': 700,
           'amp.release': 800,
@@ -9194,7 +9194,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Ring',
         module: 'env',
-        why: 'A soft decay and a hall. DEL/REV/MOD REV.',
+        why: 'A soft decay and a hall.',
         set: {
           'vcf.cutoff': 700,
           'amp.decay': 740,
@@ -9256,7 +9256,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bell',
         module: 'osc',
-        why: 'A triangle with VPM Sin1 an octave up. EDIT MODE MULTI ENGINE.',
+        why: 'A triangle with VPM Sin1 an octave up.',
         set: {
           'vco1.wave': 'tri',
           'mix.multi': 450,
@@ -9282,7 +9282,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bounce',
         module: 'fx',
-        why: 'The Ping Pong BPM delay. DEL/REV/MOD DEL. EDIT MODE EFFECTS.',
+        why: 'The Ping Pong BPM delay.',
         set: {
           'fx.select': 'del',
           'del.on': true,
@@ -9366,7 +9366,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Gallop',
         module: 'fx',
-        why: 'The Hipass BPM delay at a dotted eighth. DEL/REV/MOD DEL. EDIT MODE EFFECTS.',
+        why: 'The Hipass BPM delay at a dotted eighth.',
         set: {
           'fx.select': 'del',
           'del.on': true,
@@ -9444,7 +9444,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Box',
         module: 'fx',
-        why: 'The Early Ref reverb. DEL/REV/MOD REV. EDIT MODE EFFECTS.',
+        why: 'The Early Ref reverb.',
         set: {
           'fx.select': 'rev',
           'rev.on': true,
@@ -9517,7 +9517,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Splash',
         module: 'fx',
-        why: 'A small room. DEL/REV/MOD REV. EDIT MODE EFFECTS.',
+        why: 'A small room.',
         set: {
           'fx.select': 'rev',
           'rev.on': true,
@@ -9737,7 +9737,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Chorus',
         module: 'fx',
-        why: 'Chorus. DEL/REV/MOD MOD.',
+        why: 'Chorus.',
         set: {
           'fx.select': 'mod',
           'mod.on': true,
@@ -9806,7 +9806,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Hall',
         module: 'fx',
-        why: 'A hall. DEL/REV/MOD REV.',
+        why: 'A hall.',
         set: {
           'fx.select': 'rev',
           'rev.on': true,
@@ -9876,7 +9876,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Swim',
         module: 'fx',
-        why: 'The Flanger, slow. DEL/REV/MOD MOD. EDIT MODE EFFECTS.',
+        why: 'The Flanger, slow.',
         set: {
           'fx.select': 'mod',
           'mod.on': true,
@@ -9961,7 +9961,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Echo',
         module: 'fx',
-        why: 'Short echoes. DEL/REV/MOD DEL.',
+        why: 'Short echoes.',
         set: {
           'fx.select': 'del',
           'del.on': true,
@@ -10033,7 +10033,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Stab',
         module: 'env',
-        why: 'A quick flick, short. DEL/REV/MOD REV. EDIT MODE EFFECTS.',
+        why: 'A quick flick, short.',
         set: {
           'vcf.cutoff': 640,
           'eg.int': 30,
@@ -10128,7 +10128,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Float',
         module: 'fx',
-        why: 'A long Smooth reverb. DEL/REV/MOD REV. EDIT MODE EFFECTS.',
+        why: 'A long Smooth reverb.',
         set: {
           'fx.select': 'rev',
           'rev.on': true,
@@ -10203,7 +10203,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Lead',
         module: 'glide',
-        why: 'A little portamento and a delay. DEL/REV/MOD DEL.',
+        why: 'A little portamento and a delay.',
         set: {
           'glide.time': 12,
           'vcf.cutoff': 780,
@@ -10290,7 +10290,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Sheen',
         module: 'fx',
-        why: 'Chorus. DEL/REV/MOD MOD.',
+        why: 'Chorus.',
         set: {
           'fx.select': 'mod',
           'mod.on': true,

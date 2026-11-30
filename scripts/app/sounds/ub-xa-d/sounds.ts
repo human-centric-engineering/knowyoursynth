@@ -6423,7 +6423,6 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc2.freq': 'an octave up.',
-          'mix.half': 'OSC 2 at half level.',
           'osc2.detune': 'a little sharp.',
         },
         listen: 'a bright chord with a shine.',
@@ -6505,7 +6504,6 @@ export const SOUNDS: SoundSpec[] = [
           'osc2.detune': 3,
         },
         notes: {
-          'mix.full': 'OSC 2 at full level.',
           'osc2.detune': 'a clear detune.',
         },
         listen: 'a wide, bold tone.',
@@ -6678,7 +6676,6 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'voice.unison': 'one thick voice.',
-          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a little sharp.',
           'glide.time': 'a short slide.',
         },
@@ -6807,7 +6804,6 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc2.freq': 'an octave down.',
-          'mix.half': 'half level.',
         },
         listen: 'more weight under the pulse.',
       },
@@ -6872,7 +6868,6 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc1.pulse': 'OSC 1 on its pulse.',
           'osc2.freq': 'an octave up.',
-          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a bright, hollow chord.',
       },
@@ -6962,7 +6957,6 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc2.sync': 'OSC 2 restarts with OSC 1, so its pitch sets the tone.',
           'osc2.fenv': 'the filter envelope bends OSC 2, as far as MODULATION says.',
-          'mix.full': 'OSC 2 at full level.',
           'out.volume': 'the master output, lowered because chords on two oscillators add up.',
         },
         listen: 'a hard, metallic edge on each stab.',
@@ -7223,7 +7217,6 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc1.pulse': 'OSC 1 on its pulse.',
-          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a clear detune.',
         },
         listen: 'a broad chord.',
@@ -7319,7 +7312,6 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'voice.unison': 'one thick voice.',
           'osc2.freq': 'an octave up.',
-          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a thick, bright lead.',
       },
@@ -7408,7 +7400,6 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc1.saw': 'OSC 1 on its pulse.',
           'osc2.pulse': 'OSC 2 on its pulse.',
-          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a little sharp.',
           'out.volume': 'lowered, as chords on two oscillators add up.',
         },
@@ -7514,7 +7505,6 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc1.pulse': 'both on: a triangle.',
           'osc2.freq': 'an octave up.',
-          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a soft tone with a bright sparkle.',
       },
@@ -7597,7 +7587,6 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc1.pulse': 'both on: a triangle.',
           'osc2.freq': 'an octave up.',
-          'mix.half': 'OSC 2 at half level.',
           'osc2.detune': 'a little sharp.',
         },
         listen: 'a glassy chord.',
@@ -7790,7 +7779,6 @@ export const SOUNDS: SoundSpec[] = [
           'out.volume': 5,
         },
         notes: {
-          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a little sharp.',
           'out.volume': 'lowered, as chords on two oscillators add up.',
         },
@@ -7896,7 +7884,6 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc1.pulse': 'OSC 1 on its pulse.',
-          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a clear detune.',
           'mlfo.rate': 'a gentle sweep of OSC 1’s pulse.',
           'out.volume': 'lowered, as chords on two oscillators add up.',
@@ -7983,7 +7970,6 @@ export const SOUNDS: SoundSpec[] = [
           'out.volume': 5,
         },
         notes: {
-          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a clear detune.',
           'out.volume': 'lowered, as chords on two oscillators add up.',
         },
@@ -8063,7 +8049,6 @@ export const SOUNDS: SoundSpec[] = [
           'out.volume': 5,
         },
         notes: {
-          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a little sharp.',
           'out.volume': 'lowered, as chords on two oscillators add up.',
         },
@@ -8150,7 +8135,6 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc1.pulse': 'both on: a triangle.',
           'osc2.freq': 'two octaves up.',
-          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a soft tone with a glassy top.',
       },
@@ -8236,7 +8220,6 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc2.freq': 'an octave up.',
-          'mix.half': 'OSC 2 at half level.',
           'osc2.detune': 'a little sharp.',
         },
         listen: 'a bright, wide chord.',
@@ -8324,7 +8307,6 @@ export const SOUNDS: SoundSpec[] = [
           'osc1.saw': 'OSC 1 on its pulse.',
           'osc2.pulse': 'OSC 2 on both waves, a buzzing mix.',
           'osc2.freq': 'an octave down.',
-          'mix.full': 'OSC 2 at full.',
           'out.volume': 'lowered, as chords on two oscillators add up.',
         },
         listen: 'a grand, reedy chord.',
@@ -8414,7 +8396,6 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc1.pulse': 'both on: a triangle.',
           'osc2.freq': 'an octave up.',
-          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a soft, airy chord.',
       },
@@ -8510,7 +8491,6 @@ export const SOUNDS: SoundSpec[] = [
           'voice.unison': 'one thick voice.',
           'osc2.pulse': 'OSC 2 on its pulse.',
           'osc2.freq': 'an octave down.',
-          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a thick, full bass.',
       },
@@ -8599,7 +8579,6 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc2.freq': 'an octave down.',
-          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a heavier note.',
       },
@@ -8677,7 +8656,6 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc1.pulse': 'OSC 1 on its pulse.',
-          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a hollow, buzzing bass.',
       },
@@ -8760,7 +8738,6 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'voice.unison': 'one thick voice.',
           'osc2.freq': 'an octave down.',
-          'mix.full': 'OSC 2 at full.',
         },
         listen: 'a fat bass.',
       },
@@ -8839,7 +8816,6 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'voice.unison': 'one thick voice.',
           'glide.time': 'a slide between notes.',
-          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a thick, sliding bass.',
       },
@@ -8924,7 +8900,6 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc1.pulse': 'OSC 1 on its pulse.',
           'osc2.freq': 'an octave up.',
-          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a bright, hollow lead.',
       },
@@ -9018,7 +8993,6 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc2.freq': 'an octave up.',
-          'mix.half': 'OSC 2 at half level.',
           'osc2.detune': 'a little sharp.',
         },
         listen: 'a clean, bright tone.',
@@ -9102,7 +9076,6 @@ export const SOUNDS: SoundSpec[] = [
           'osc2.sync': 'OSC 2 restarts with OSC 1.',
           'osc2.fenv': 'the filter envelope bends OSC 2.',
           'mix.osc1': 'OSC 1 off, so only the sync tone is heard.',
-          'mix.full': 'OSC 2 at full.',
           'osc2.freq': 'a fifth up, for a sharper snarl.',
         },
         listen: 'a nasal, snarling tone.',
@@ -9185,7 +9158,6 @@ export const SOUNDS: SoundSpec[] = [
           'osc1.saw': 'OSC 1 on its pulse.',
           'osc.pw': 'a little narrow.',
           'osc2.freq': 'an octave up.',
-          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a bright, slightly nasal tone.',
       },
@@ -9261,7 +9233,6 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc2.freq': 'an octave down.',
-          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a buzzing, full note.',
       },
@@ -9345,7 +9316,6 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'arp.on': 'one octave up at 120 BPM.',
           'osc1.pulse': 'OSC 1 on its pulse.',
-          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a low, running sequence.',
       },
@@ -9444,7 +9414,6 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc1.pulse': 'both on: a triangle.',
           'osc2.freq': 'an octave up.',
-          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a soft tone with a bright top.',
       },
@@ -9617,7 +9586,6 @@ export const SOUNDS: SoundSpec[] = [
           'osc1.saw': 'OSC 1 on its pulse.',
           'osc2.saw': 'OSC 2 on its pulse.',
           'osc.pw': 'narrow.',
-          'mix.half': 'OSC 2 at half level.',
           'osc2.detune': 'a little sharp, like two reeds.',
         },
         listen: 'a reedy, nasal tone.',
@@ -9875,7 +9843,6 @@ export const SOUNDS: SoundSpec[] = [
           'osc2.detune': 2,
         },
         notes: {
-          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a clear detune.',
         },
         listen: 'a full, string-like tone.',
@@ -9951,7 +9918,6 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc2.freq': 'an octave down.',
-          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a little sharp.',
         },
         listen: 'a dark, heavy tone.',
@@ -10042,7 +10008,6 @@ export const SOUNDS: SoundSpec[] = [
           'out.volume': 5,
         },
         notes: {
-          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a clear detune.',
           'out.volume': 'lowered, as chords on two oscillators add up.',
         },
@@ -10128,7 +10093,6 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc1.pulse': 'both on: a triangle.',
           'osc2.freq': 'an octave up.',
-          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a soft, bright tone.',
       },
@@ -10206,7 +10170,6 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc2.freq': 'an octave up.',
-          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a hair sharp, so the pairs chime.',
         },
         listen: 'a bright, chiming tone.',
@@ -10361,7 +10324,6 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'voice.unison': 'every stacked voice on the one note.',
-          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a few cents sharp, so the tones beat.',
         },
         listen: 'a thick, throbbing drone.',
@@ -10432,7 +10394,6 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc1.saw': 'OSC 1 on its pulse.',
           'osc2.pulse': 'OSC 2 on its pulse.',
-          'mix.half': 'OSC 2 at half level.',
           'osc2.detune': 'a little sharp.',
         },
         listen: 'a soft, reedy chord.',
@@ -10511,7 +10472,6 @@ export const SOUNDS: SoundSpec[] = [
           'osc2.freq': 36,
         },
         notes: {
-          'mix.full': 'OSC 2 at full.',
           'osc2.sync': 'OSC 2 restarts with OSC 1, which still runs unheard.',
           'osc2.fenv': 'the filter envelope bends OSC 2.',
           'osc2.freq': 'an octave up.',
@@ -10605,7 +10565,6 @@ export const SOUNDS: SoundSpec[] = [
           'lenv.release': 7,
         },
         notes: {
-          'mlfo.shape': 'a square.',
           'mlfo.vol': 'the LFO moves the volume.',
           'mlfo.depth2': 'deep chops.',
           'mlfo.rate': 'several chops a second.',
@@ -10835,7 +10794,6 @@ export const SOUNDS: SoundSpec[] = [
           'lenv.release': 4,
         },
         notes: {
-          'mlfo.shape': 'a square.',
           'mlfo.vol': 'the LFO moves the volume.',
           'mlfo.depth2': 'a flutter, not a full cut.',
           'mlfo.rate': 'very fast.',
@@ -10970,7 +10928,6 @@ export const SOUNDS: SoundSpec[] = [
           'osc2.fenv': true,
         },
         notes: {
-          'mix.full': 'OSC 2 at full.',
           'osc2.pulse': 'both off, so OSC 2 plays a triangle.',
           'osc2.fenv': 'the filter envelope bends OSC 2.',
         },
@@ -11130,7 +11087,6 @@ export const SOUNDS: SoundSpec[] = [
           'out.volume': 5.5,
         },
         notes: {
-          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a clear detune.',
           'out.volume': 'lowered, as chords on two oscillators add up.',
         },
@@ -11299,7 +11255,6 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'voice.unison': 'one huge voice.',
-          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a clear detune.',
         },
         listen: 'a huge, wide note.',
@@ -11378,7 +11333,6 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc2.freq': 'an octave up.',
-          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a little sharp.',
           'out.volume': 'lowered, for the final chord.',
         },
@@ -11460,7 +11414,6 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc1.pulse': 'OSC 1 on its pulse.',
           'osc2.freq': 'an octave up.',
-          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a bright, clean tone.',
       },
@@ -11537,7 +11490,6 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'voice.unison': 'one thick voice.',
-          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a little sharp.',
         },
         listen: 'a thick, bright lead.',
@@ -11616,7 +11568,6 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc1.pulse': 'OSC 1 on its pulse.',
           'osc2.freq': 'an octave up.',
-          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a bright, hollow tone.',
       },
@@ -11694,7 +11645,6 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc2.sync': 'OSC 2 restarts with OSC 1.',
           'osc2.freq': 'a fifth up, for the edge.',
-          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a nasal edge on the tone.',
       },
@@ -11769,7 +11719,6 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc1.pulse': 'both on: a triangle.',
           'osc2.freq': 'two octaves up.',
-          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a sweet tone with a twinkle.',
       },
@@ -11842,7 +11791,6 @@ export const SOUNDS: SoundSpec[] = [
           'glide.time': 1.5,
         },
         notes: {
-          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a little sharp.',
           'glide.time': 'a gentle slide.',
         },
@@ -12019,7 +11967,6 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc1.saw': 'OSC 1 on its pulse.',
           'osc2.pulse': 'OSC 2 on its pulse.',
-          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a little sharp.',
           'out.volume': 'lowered, as chords on two oscillators add up.',
         },
@@ -12110,7 +12057,6 @@ export const SOUNDS: SoundSpec[] = [
           'out.volume': 5,
         },
         notes: {
-          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a clear detune.',
           'out.volume': 'lowered, as chords on two oscillators add up.',
         },
@@ -12200,7 +12146,6 @@ export const SOUNDS: SoundSpec[] = [
           'out.volume': 5.5,
         },
         notes: {
-          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a clear detune.',
           'out.volume': 'lowered, as chords on two oscillators add up.',
         },
@@ -12291,7 +12236,6 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc1.pulse': 'OSC 1 on its pulse.',
-          'mix.full': 'OSC 2 at full.',
           'out.volume': 'lowered, as chords on two oscillators add up.',
         },
         listen: 'a hollow, buzzing chord.',
@@ -12384,7 +12328,6 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc1.pulse': 'both on: a triangle.',
           'osc2.freq': 'an octave up.',
-          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a bright, round chord.',
       },
@@ -12464,7 +12407,6 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc1.pulse': 'OSC 1 on its pulse.',
           'osc2.freq': 'an octave down.',
-          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a hollow, heavy note.',
       },
@@ -12547,7 +12489,6 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'voice.unison': 'one thick voice.',
           'osc2.freq': 'an octave down.',
-          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a round, full bass.',
       },
@@ -12660,7 +12601,6 @@ export const SOUNDS: SoundSpec[] = [
           'osc2.detune': 1,
         },
         notes: {
-          'mix.half': 'OSC 2 at half level.',
           'osc2.detune': 'a hair sharp.',
         },
         listen: 'a fuller, beating bass.',
@@ -12715,7 +12655,6 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc2.pulse': 'OSC 2 on its pulse.',
           'osc2.freq': 'an octave down.',
-          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a fuller, hollow-bottomed bass.',
       },
@@ -12799,7 +12738,6 @@ export const SOUNDS: SoundSpec[] = [
           'arp.on': 'one octave up at 120 BPM.',
           'osc1.pulse': 'OSC 1 on its pulse.',
           'osc2.freq': 'an octave up.',
-          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a bright, running stream.',
       },
@@ -12973,7 +12911,6 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc1.pulse': 'OSC 1 on its pulse.',
-          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a hollow, buzzing note.',
       },
@@ -13056,7 +12993,6 @@ export const SOUNDS: SoundSpec[] = [
           'out.volume': 5,
         },
         notes: {
-          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a clear detune.',
           'out.volume': 'lowered, as chords on two oscillators add up.',
         },
@@ -13138,7 +13074,6 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'voice.unison': 'every stacked voice on the melody.',
-          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a clear detune.',
           'glide.time': 'a slide between notes.',
         },
@@ -13235,7 +13170,6 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc1.saw': 'OSC 1 on its pulse.',
           'osc.pw': 'narrow.',
-          'mix.half': 'OSC 2 at half level.',
           'out.volume': 'lowered, as chords on two oscillators add up.',
         },
         listen: 'a thin, bright tone.',
@@ -13329,7 +13263,6 @@ export const SOUNDS: SoundSpec[] = [
           'osc1.saw': 'both on: a triangle.',
           'osc2.saw': 'OSC 2 on its pulse, for the buzz.',
           'osc.pw': 'narrow.',
-          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a woody tone with a buzz.',
       },
@@ -13408,7 +13341,6 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'voice.unison': 'one big voice.',
-          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a clear detune.',
         },
         listen: 'a big, wide lead.',
@@ -13487,7 +13419,6 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc2.freq': 'two octaves up.',
-          'mix.half': 'OSC 2 at half level.',
         },
         listen: 'a bright tone with a twinkle.',
       },
@@ -13574,7 +13505,6 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc1.pulse': 'both on: a triangle.',
-          'mix.half': 'OSC 2 at half level.',
           'osc2.detune': 'a little sharp.',
         },
         listen: 'a soft, warm chord.',
@@ -13742,7 +13672,6 @@ export const SOUNDS: SoundSpec[] = [
           'out.volume': 5,
         },
         notes: {
-          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a clear detune.',
           'out.volume': 'lowered, as chords on two oscillators add up.',
         },
@@ -13846,7 +13775,6 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc1.pulse': 'OSC 1 on its pulse.',
-          'mix.half': 'OSC 2 at half level.',
           'osc2.detune': 'a little sharp.',
           'out.volume': 'the master output, lowered because chords on two oscillators add up.',
         },
@@ -14159,7 +14087,6 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc1.freq': 'two octaves down.',
           'osc2.freq': 'two octaves down.',
-          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a little sharp, for a growl.',
         },
         listen: 'a very low, growling tone.',
@@ -14231,7 +14158,6 @@ export const SOUNDS: SoundSpec[] = [
           'osc2.detune': 1.5,
         },
         notes: {
-          'mix.full': 'OSC 2 at full.',
           'osc2.detune': 'a little sharp, so the notes beat.',
         },
         listen: 'a harsh, beating pair.',

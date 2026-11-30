@@ -4819,7 +4819,7 @@
         {
           "title": "An octave of shine",
           "module": "osc",
-          "why": "OSC 2 an octave up at half level.\n- OSC 2 frequency 36 · +12 st: an octave up.\n- OSC 2 at half level lit: OSC 2 at half level.\n- OSC 2 DETUNE 1.5 · +8 cents: a little sharp.\n- Listen for: a bright chord with a shine.",
+          "why": "OSC 2 an octave up at half level.\n- OSC 2 frequency 36 · +12 st: an octave up.\n- OSC 2 at half level lit\n- OSC 2 DETUNE 1.5 · +8 cents: a little sharp.\n- Listen for: a bright chord with a shine.",
           "set": {
             "osc2.freq": 36,
             "mix.half": true,
@@ -4891,7 +4891,7 @@
         {
           "title": "A section",
           "module": "osc",
-          "why": "Two sawtooths, detuned.\n- OSC 2 at full level lit: OSC 2 at full level.\n- OSC 2 DETUNE 3 · +15 cents: a clear detune.\n- Listen for: a wide, bold tone.",
+          "why": "Two sawtooths, detuned.\n- OSC 2 at full level lit\n- OSC 2 DETUNE 3 · +15 cents: a clear detune.\n- Listen for: a wide, bold tone.",
           "set": {
             "mix.full": true,
             "osc2.detune": 3
@@ -5037,7 +5037,7 @@
         {
           "title": "A big lead",
           "module": "mode",
-          "why": "UNISON and two sawtooths.\n- UNISON lit: one thick voice.\n- OSC 2 at full level lit: OSC 2 at full.\n- OSC 2 DETUNE 1.5 · +8 cents: a little sharp.\n- PORTAMENTO 1.5 · 110 ms: a short slide.\n- Listen for: a big, bright lead.",
+          "why": "UNISON and two sawtooths.\n- UNISON lit: one thick voice.\n- OSC 2 at full level lit\n- OSC 2 DETUNE 1.5 · +8 cents: a little sharp.\n- PORTAMENTO 1.5 · 110 ms: a short slide.\n- Listen for: a big, bright lead.",
           "set": {
             "voice.unison": true,
             "mix.full": true,
@@ -5141,7 +5141,7 @@
         {
           "title": "A little weight",
           "module": "osc",
-          "why": "OSC 2 an octave down at half level.\n- OSC 2 frequency 12 · -12 st: an octave down.\n- OSC 2 at half level lit: half level.\n- Listen for: more weight under the pulse.",
+          "why": "OSC 2 an octave down at half level.\n- OSC 2 frequency 12 · -12 st: an octave down.\n- OSC 2 at half level lit\n- Listen for: more weight under the pulse.",
           "set": {
             "osc2.freq": 12,
             "mix.half": true
@@ -5201,7 +5201,7 @@
         {
           "title": "Bright and hollow",
           "module": "osc",
-          "why": "A pulse with a sawtooth an octave up.\n- OSC 1 saw off\n- OSC 1 pulse lit: OSC 1 on its pulse.\n- OSC 2 frequency 36 · +12 st: an octave up.\n- OSC 2 at half level lit: OSC 2 at half level.\n- Listen for: a bright, hollow chord.",
+          "why": "A pulse with a sawtooth an octave up.\n- OSC 1 saw off\n- OSC 1 pulse lit: OSC 1 on its pulse.\n- OSC 2 frequency 36 · +12 st: an octave up.\n- OSC 2 at half level lit\n- Listen for: a bright, hollow chord.",
           "set": {
             "osc1.saw": false,
             "osc1.pulse": true,
@@ -5279,7 +5279,7 @@
         {
           "title": "Sync and bend",
           "module": "osc",
-          "why": "OSC 2 synced to OSC 1, bent by the filter envelope.\n- VOLUME 5.5 · 55 %: the master output, lowered because chords on two oscillators add up.\n- SYNC lit: OSC 2 restarts with OSC 1, so its pitch sets the tone.\n- F-ENV lit: the filter envelope bends OSC 2, as far as MODULATION says.\n- OSC 2 at full level lit: OSC 2 at full level.\n- Listen for: a hard, metallic edge on each stab.",
+          "why": "OSC 2 synced to OSC 1, bent by the filter envelope.\n- VOLUME 5.5 · 55 %: the master output, lowered because chords on two oscillators add up.\n- SYNC lit: OSC 2 restarts with OSC 1, so its pitch sets the tone.\n- F-ENV lit: the filter envelope bends OSC 2, as far as MODULATION says.\n- OSC 2 at full level lit\n- Listen for: a hard, metallic edge on each stab.",
           "set": {
             "out.volume": 5.5,
             "osc2.sync": true,
@@ -5503,7 +5503,7 @@
         {
           "title": "Pulse and sawtooth",
           "module": "osc",
-          "why": "OSC 1 on its pulse, OSC 2 on its sawtooth.\n- OSC 1 saw off\n- OSC 1 pulse lit: OSC 1 on its pulse.\n- OSC 2 at full level lit: OSC 2 at full.\n- OSC 2 DETUNE 2 · +10 cents: a clear detune.\n- Listen for: a broad chord.",
+          "why": "OSC 1 on its pulse, OSC 2 on its sawtooth.\n- OSC 1 saw off\n- OSC 1 pulse lit: OSC 1 on its pulse.\n- OSC 2 at full level lit\n- OSC 2 DETUNE 2 · +10 cents: a clear detune.\n- Listen for: a broad chord.",
           "set": {
             "osc1.saw": false,
             "osc1.pulse": true,
@@ -5581,7 +5581,7 @@
         {
           "title": "Bright and thick",
           "module": "mode",
-          "why": "UNISON and an octave.\n- UNISON lit: one thick voice.\n- OSC 2 frequency 36 · +12 st: an octave up.\n- OSC 2 at half level lit: OSC 2 at half level.\n- Listen for: a thick, bright lead.",
+          "why": "UNISON and an octave.\n- UNISON lit: one thick voice.\n- OSC 2 frequency 36 · +12 st: an octave up.\n- OSC 2 at half level lit\n- Listen for: a thick, bright lead.",
           "set": {
             "voice.unison": true,
             "osc2.freq": 36,
@@ -5655,7 +5655,7 @@
         {
           "title": "Two pulses",
           "module": "osc",
-          "why": "Both oscillators on their pulse.\n- OSC 1 saw off: OSC 1 on its pulse.\n- OSC 1 pulse lit\n- OSC 2 saw off\n- OSC 2 pulse lit: OSC 2 on its pulse.\n- OSC 2 at full level lit: OSC 2 at full.\n- OSC 2 DETUNE 1.5 · +8 cents: a little sharp.\n- VOLUME 5 · 50 %: lowered, as chords on two oscillators add up.\n- Listen for: a hollow, organ-like chord.",
+          "why": "Both oscillators on their pulse.\n- OSC 1 saw off: OSC 1 on its pulse.\n- OSC 1 pulse lit\n- OSC 2 saw off\n- OSC 2 pulse lit: OSC 2 on its pulse.\n- OSC 2 at full level lit\n- OSC 2 DETUNE 1.5 · +8 cents: a little sharp.\n- VOLUME 5 · 50 %: lowered, as chords on two oscillators add up.\n- Listen for: a hollow, organ-like chord.",
           "set": {
             "osc1.saw": false,
             "osc1.pulse": true,
@@ -5745,7 +5745,7 @@
         {
           "title": "Sparkle",
           "module": "osc",
-          "why": "A triangle with a sawtooth an octave up.\n- OSC 1 saw lit\n- OSC 1 pulse lit: both on: a triangle.\n- OSC 2 frequency 36 · +12 st: an octave up.\n- OSC 2 at half level lit: OSC 2 at half level.\n- Listen for: a soft tone with a bright sparkle.",
+          "why": "A triangle with a sawtooth an octave up.\n- OSC 1 saw lit\n- OSC 1 pulse lit: both on: a triangle.\n- OSC 2 frequency 36 · +12 st: an octave up.\n- OSC 2 at half level lit\n- Listen for: a soft tone with a bright sparkle.",
           "set": {
             "osc1.saw": true,
             "osc1.pulse": true,
@@ -5815,7 +5815,7 @@
         {
           "title": "Glassy",
           "module": "osc",
-          "why": "A triangle with a sawtooth an octave up.\n- OSC 1 saw lit\n- OSC 1 pulse lit: both on: a triangle.\n- OSC 2 frequency 36 · +12 st: an octave up.\n- OSC 2 at half level lit: OSC 2 at half level.\n- OSC 2 DETUNE 1.5 · +8 cents: a little sharp.\n- Listen for: a glassy chord.",
+          "why": "A triangle with a sawtooth an octave up.\n- OSC 1 saw lit\n- OSC 1 pulse lit: both on: a triangle.\n- OSC 2 frequency 36 · +12 st: an octave up.\n- OSC 2 at half level lit\n- OSC 2 DETUNE 1.5 · +8 cents: a little sharp.\n- Listen for: a glassy chord.",
           "set": {
             "osc1.saw": true,
             "osc1.pulse": true,
@@ -5982,7 +5982,7 @@
         {
           "title": "Two sawtooths",
           "module": "osc",
-          "why": "OSC 2 joins, detuned.\n- OSC 2 at full level lit: OSC 2 at full.\n- OSC 2 DETUNE 1.5 · +8 cents: a little sharp.\n- VOLUME 5 · 50 %: lowered, as chords on two oscillators add up.\n- Listen for: a full chord.",
+          "why": "OSC 2 joins, detuned.\n- OSC 2 at full level lit\n- OSC 2 DETUNE 1.5 · +8 cents: a little sharp.\n- VOLUME 5 · 50 %: lowered, as chords on two oscillators add up.\n- Listen for: a full chord.",
           "set": {
             "mix.full": true,
             "osc2.detune": 1.5,
@@ -6065,7 +6065,7 @@
         {
           "title": "Lush",
           "module": "osc",
-          "why": "OSC 1 on both waves, OSC 2 on its sawtooth, detuned.\n- OSC 1 saw off\n- OSC 1 pulse lit: OSC 1 on its pulse.\n- OSC 2 at full level lit: OSC 2 at full.\n- OSC 2 DETUNE 2.5 · +13 cents: a clear detune.\n- OSC 1 PWM lit\n- Modulation depth 2 2.5 · 25 %\n- Modulation LFO rate 4 · 0.88 Hz: a gentle sweep of OSC 1’s pulse.\n- VOLUME 5 · 50 %: lowered, as chords on two oscillators add up.\n- Listen for: a lush, moving section.",
+          "why": "OSC 1 on both waves, OSC 2 on its sawtooth, detuned.\n- OSC 1 saw off\n- OSC 1 pulse lit: OSC 1 on its pulse.\n- OSC 2 at full level lit\n- OSC 2 DETUNE 2.5 · +13 cents: a clear detune.\n- OSC 1 PWM lit\n- Modulation depth 2 2.5 · 25 %\n- Modulation LFO rate 4 · 0.88 Hz: a gentle sweep of OSC 1’s pulse.\n- VOLUME 5 · 50 %: lowered, as chords on two oscillators add up.\n- Listen for: a lush, moving section.",
           "set": {
             "osc1.saw": false,
             "osc1.pulse": true,
@@ -6145,7 +6145,7 @@
         {
           "title": "Two sawtooths",
           "module": "osc",
-          "why": "OSC 2 joins, detuned.\n- OSC 2 at full level lit: OSC 2 at full.\n- OSC 2 DETUNE 2.5 · +13 cents: a clear detune.\n- VOLUME 5 · 50 %: lowered, as chords on two oscillators add up.\n- Listen for: a wide chord.",
+          "why": "OSC 2 joins, detuned.\n- OSC 2 at full level lit\n- OSC 2 DETUNE 2.5 · +13 cents: a clear detune.\n- VOLUME 5 · 50 %: lowered, as chords on two oscillators add up.\n- Listen for: a wide chord.",
           "set": {
             "mix.full": true,
             "osc2.detune": 2.5,
@@ -6213,7 +6213,7 @@
         {
           "title": "Two sawtooths",
           "module": "osc",
-          "why": "OSC 2 joins, detuned.\n- OSC 2 at full level lit: OSC 2 at full.\n- OSC 2 DETUNE 1.5 · +8 cents: a little sharp.\n- VOLUME 5 · 50 %: lowered, as chords on two oscillators add up.\n- Listen for: a full chord.",
+          "why": "OSC 2 joins, detuned.\n- OSC 2 at full level lit\n- OSC 2 DETUNE 1.5 · +8 cents: a little sharp.\n- VOLUME 5 · 50 %: lowered, as chords on two oscillators add up.\n- Listen for: a full chord.",
           "set": {
             "mix.full": true,
             "osc2.detune": 1.5,
@@ -6285,7 +6285,7 @@
         {
           "title": "Glass",
           "module": "osc",
-          "why": "A triangle with a sawtooth two octaves up.\n- OSC 1 saw lit\n- OSC 1 pulse lit: both on: a triangle.\n- OSC 2 frequency 48 · +24 st: two octaves up.\n- OSC 2 at half level lit: OSC 2 at half level.\n- Listen for: a soft tone with a glassy top.",
+          "why": "A triangle with a sawtooth two octaves up.\n- OSC 1 saw lit\n- OSC 1 pulse lit: both on: a triangle.\n- OSC 2 frequency 48 · +24 st: two octaves up.\n- OSC 2 at half level lit\n- Listen for: a soft tone with a glassy top.",
           "set": {
             "osc1.saw": true,
             "osc1.pulse": true,
@@ -6362,7 +6362,7 @@
         {
           "title": "Glossy",
           "module": "osc",
-          "why": "OSC 2 an octave up.\n- OSC 2 frequency 36 · +12 st: an octave up.\n- OSC 2 at half level lit: OSC 2 at half level.\n- OSC 2 DETUNE 1.5 · +8 cents: a little sharp.\n- Listen for: a bright, wide chord.",
+          "why": "OSC 2 an octave up.\n- OSC 2 frequency 36 · +12 st: an octave up.\n- OSC 2 at half level lit\n- OSC 2 DETUNE 1.5 · +8 cents: a little sharp.\n- Listen for: a bright, wide chord.",
           "set": {
             "osc2.freq": 36,
             "mix.half": true,
@@ -6434,7 +6434,7 @@
         {
           "title": "A grand organ",
           "module": "osc",
-          "why": "A pulse over a low, buzzing pair.\n- OSC 1 saw off: OSC 1 on its pulse.\n- OSC 1 pulse lit\n- OSC 2 saw lit\n- OSC 2 pulse lit: OSC 2 on both waves, a buzzing mix.\n- OSC 2 frequency 12 · -12 st: an octave down.\n- OSC 2 at full level lit: OSC 2 at full.\n- VOLUME 5 · 50 %: lowered, as chords on two oscillators add up.\n- Listen for: a grand, reedy chord.",
+          "why": "A pulse over a low, buzzing pair.\n- OSC 1 saw off: OSC 1 on its pulse.\n- OSC 1 pulse lit\n- OSC 2 saw lit\n- OSC 2 pulse lit: OSC 2 on both waves, a buzzing mix.\n- OSC 2 frequency 12 · -12 st: an octave down.\n- OSC 2 at full level lit\n- VOLUME 5 · 50 %: lowered, as chords on two oscillators add up.\n- Listen for: a grand, reedy chord.",
           "set": {
             "osc1.saw": false,
             "osc1.pulse": true,
@@ -6511,7 +6511,7 @@
         {
           "title": "A soft pad",
           "module": "osc",
-          "why": "A triangle and a sawtooth an octave up.\n- OSC 1 saw lit\n- OSC 1 pulse lit: both on: a triangle.\n- OSC 2 frequency 36 · +12 st: an octave up.\n- OSC 2 at half level lit: OSC 2 at half level.\n- Listen for: a soft, airy chord.",
+          "why": "A triangle and a sawtooth an octave up.\n- OSC 1 saw lit\n- OSC 1 pulse lit: both on: a triangle.\n- OSC 2 frequency 36 · +12 st: an octave up.\n- OSC 2 at half level lit\n- Listen for: a soft, airy chord.",
           "set": {
             "osc1.saw": true,
             "osc1.pulse": true,
@@ -6588,7 +6588,7 @@
         {
           "title": "Thick",
           "module": "mode",
-          "why": "UNISON and a pulse an octave down.\n- UNISON lit: one thick voice.\n- OSC 2 saw off\n- OSC 2 pulse lit: OSC 2 on its pulse.\n- OSC 2 frequency 12 · -12 st: an octave down.\n- OSC 2 at half level lit: OSC 2 at half level.\n- Listen for: a thick, full bass.",
+          "why": "UNISON and a pulse an octave down.\n- UNISON lit: one thick voice.\n- OSC 2 saw off\n- OSC 2 pulse lit: OSC 2 on its pulse.\n- OSC 2 frequency 12 · -12 st: an octave down.\n- OSC 2 at half level lit\n- Listen for: a thick, full bass.",
           "set": {
             "voice.unison": true,
             "osc2.saw": false,
@@ -6668,7 +6668,7 @@
         {
           "title": "Weight",
           "module": "osc",
-          "why": "OSC 2 an octave down.\n- OSC 2 frequency 12 · -12 st: an octave down.\n- OSC 2 at half level lit: OSC 2 at half level.\n- Listen for: a heavier note.",
+          "why": "OSC 2 an octave down.\n- OSC 2 frequency 12 · -12 st: an octave down.\n- OSC 2 at half level lit\n- Listen for: a heavier note.",
           "set": {
             "osc2.freq": 12,
             "mix.half": true
@@ -6735,7 +6735,7 @@
         {
           "title": "A pulse and a sawtooth",
           "module": "osc",
-          "why": "OSC 1 on its pulse with OSC 2’s sawtooth.\n- OSC 1 saw off\n- OSC 1 pulse lit: OSC 1 on its pulse.\n- OSC 2 at half level lit: OSC 2 at half level.\n- Listen for: a hollow, buzzing bass.",
+          "why": "OSC 1 on its pulse with OSC 2’s sawtooth.\n- OSC 1 saw off\n- OSC 1 pulse lit: OSC 1 on its pulse.\n- OSC 2 at half level lit\n- Listen for: a hollow, buzzing bass.",
           "set": {
             "osc1.saw": false,
             "osc1.pulse": true,
@@ -6805,7 +6805,7 @@
         {
           "title": "Fat",
           "module": "mode",
-          "why": "UNISON and an octave.\n- UNISON lit: one thick voice.\n- OSC 2 frequency 12 · -12 st: an octave down.\n- OSC 2 at full level lit: OSC 2 at full.\n- Listen for: a fat bass.",
+          "why": "UNISON and an octave.\n- UNISON lit: one thick voice.\n- OSC 2 frequency 12 · -12 st: an octave down.\n- OSC 2 at full level lit\n- Listen for: a fat bass.",
           "set": {
             "voice.unison": true,
             "osc2.freq": 12,
@@ -6872,7 +6872,7 @@
         {
           "title": "Thick and gliding",
           "module": "mode",
-          "why": "UNISON and portamento.\n- UNISON lit: one thick voice.\n- PORTAMENTO 2 · 200 ms: a slide between notes.\n- OSC 2 at half level lit: OSC 2 at half level.\n- Listen for: a thick, sliding bass.",
+          "why": "UNISON and portamento.\n- UNISON lit: one thick voice.\n- PORTAMENTO 2 · 200 ms: a slide between notes.\n- OSC 2 at half level lit\n- Listen for: a thick, sliding bass.",
           "set": {
             "voice.unison": true,
             "glide.time": 2,
@@ -6943,7 +6943,7 @@
         {
           "title": "Bright",
           "module": "osc",
-          "why": "A pulse with a sawtooth an octave up.\n- OSC 1 saw off\n- OSC 1 pulse lit: OSC 1 on its pulse.\n- OSC 2 frequency 36 · +12 st: an octave up.\n- OSC 2 at half level lit: OSC 2 at half level.\n- Listen for: a bright, hollow lead.",
+          "why": "A pulse with a sawtooth an octave up.\n- OSC 1 saw off\n- OSC 1 pulse lit: OSC 1 on its pulse.\n- OSC 2 frequency 36 · +12 st: an octave up.\n- OSC 2 at half level lit\n- Listen for: a bright, hollow lead.",
           "set": {
             "osc1.saw": false,
             "osc1.pulse": true,
@@ -7021,7 +7021,7 @@
         {
           "title": "Clean",
           "module": "osc",
-          "why": "OSC 2 an octave up, a little detuned.\n- OSC 2 frequency 36 · +12 st: an octave up.\n- OSC 2 at half level lit: OSC 2 at half level.\n- OSC 2 DETUNE 1 · +5 cents: a little sharp.\n- Listen for: a clean, bright tone.",
+          "why": "OSC 2 an octave up, a little detuned.\n- OSC 2 frequency 36 · +12 st: an octave up.\n- OSC 2 at half level lit\n- OSC 2 DETUNE 1 · +5 cents: a little sharp.\n- Listen for: a clean, bright tone.",
           "set": {
             "osc2.freq": 36,
             "mix.half": true,
@@ -7088,7 +7088,7 @@
         {
           "title": "Sync only",
           "module": "osc",
-          "why": "OSC 2 synced, and OSC 1 out of the mix.\n- SYNC lit: OSC 2 restarts with OSC 1.\n- F-ENV lit: the filter envelope bends OSC 2.\n- OSC 1 into the filter off: OSC 1 off, so only the sync tone is heard.\n- OSC 2 at full level lit: OSC 2 at full.\n- OSC 2 frequency 31 · +7 st: a fifth up, for a sharper snarl.\n- Listen for: a nasal, snarling tone.",
+          "why": "OSC 2 synced, and OSC 1 out of the mix.\n- SYNC lit: OSC 2 restarts with OSC 1.\n- F-ENV lit: the filter envelope bends OSC 2.\n- OSC 1 into the filter off: OSC 1 off, so only the sync tone is heard.\n- OSC 2 at full level lit\n- OSC 2 frequency 31 · +7 st: a fifth up, for a sharper snarl.\n- Listen for: a nasal, snarling tone.",
           "set": {
             "osc2.sync": true,
             "osc2.fenv": true,
@@ -7157,7 +7157,7 @@
         {
           "title": "Pulse and octave",
           "module": "osc",
-          "why": "A pulse with a sawtooth an octave up.\n- OSC 1 saw off: OSC 1 on its pulse.\n- OSC 1 pulse lit\n- Pulse width (OSC 1 and 2) 3 · 37 %: a little narrow.\n- OSC 2 frequency 36 · +12 st: an octave up.\n- OSC 2 at half level lit: OSC 2 at half level.\n- Listen for: a bright, slightly nasal tone.",
+          "why": "A pulse with a sawtooth an octave up.\n- OSC 1 saw off: OSC 1 on its pulse.\n- OSC 1 pulse lit\n- Pulse width (OSC 1 and 2) 3 · 37 %: a little narrow.\n- OSC 2 frequency 36 · +12 st: an octave up.\n- OSC 2 at half level lit\n- Listen for: a bright, slightly nasal tone.",
           "set": {
             "osc1.saw": false,
             "osc1.pulse": true,
@@ -7226,7 +7226,7 @@
         {
           "title": "Buzz",
           "module": "osc",
-          "why": "OSC 2 an octave down.\n- OSC 2 frequency 12 · -12 st: an octave down.\n- OSC 2 at half level lit: OSC 2 at half level.\n- Listen for: a buzzing, full note.",
+          "why": "OSC 2 an octave down.\n- OSC 2 frequency 12 · -12 st: an octave down.\n- OSC 2 at half level lit\n- Listen for: a buzzing, full note.",
           "set": {
             "osc2.freq": 12,
             "mix.half": true
@@ -7297,7 +7297,7 @@
         {
           "title": "The arpeggiator",
           "module": "mode",
-          "why": "The arpeggiator runs up the held chord.\n- Arpeggiator on lit: one octave up at 120 BPM.\n- OSC 1 saw off\n- OSC 1 pulse lit: OSC 1 on its pulse.\n- OSC 2 at half level lit: OSC 2 at half level.\n- Listen for: a low, running sequence.",
+          "why": "The arpeggiator runs up the held chord.\n- Arpeggiator on lit: one octave up at 120 BPM.\n- OSC 1 saw off\n- OSC 1 pulse lit: OSC 1 on its pulse.\n- OSC 2 at half level lit\n- Listen for: a low, running sequence.",
           "set": {
             "arp.on": true,
             "osc1.saw": false,
@@ -7378,7 +7378,7 @@
         {
           "title": "A bright pluck",
           "module": "osc",
-          "why": "A triangle with a sawtooth an octave up.\n- OSC 1 saw lit\n- OSC 1 pulse lit: both on: a triangle.\n- OSC 2 frequency 36 · +12 st: an octave up.\n- OSC 2 at half level lit: OSC 2 at half level.\n- Listen for: a soft tone with a bright top.",
+          "why": "A triangle with a sawtooth an octave up.\n- OSC 1 saw lit\n- OSC 1 pulse lit: both on: a triangle.\n- OSC 2 frequency 36 · +12 st: an octave up.\n- OSC 2 at half level lit\n- Listen for: a soft tone with a bright top.",
           "set": {
             "osc1.saw": true,
             "osc1.pulse": true,
@@ -7521,7 +7521,7 @@
         {
           "title": "Reeds",
           "module": "osc",
-          "why": "Narrow pulses on both oscillators.\n- OSC 1 saw off: OSC 1 on its pulse.\n- OSC 1 pulse lit\n- OSC 2 saw off: OSC 2 on its pulse.\n- OSC 2 pulse lit\n- Pulse width (OSC 1 and 2) 6 · 23 %: narrow.\n- OSC 2 at half level lit: OSC 2 at half level.\n- OSC 2 DETUNE 1.5 · +8 cents: a little sharp, like two reeds.\n- Listen for: a reedy, nasal tone.",
+          "why": "Narrow pulses on both oscillators.\n- OSC 1 saw off: OSC 1 on its pulse.\n- OSC 1 pulse lit\n- OSC 2 saw off: OSC 2 on its pulse.\n- OSC 2 pulse lit\n- Pulse width (OSC 1 and 2) 6 · 23 %: narrow.\n- OSC 2 at half level lit\n- OSC 2 DETUNE 1.5 · +8 cents: a little sharp, like two reeds.\n- Listen for: a reedy, nasal tone.",
           "set": {
             "osc1.saw": false,
             "osc1.pulse": true,
@@ -7745,7 +7745,7 @@
         {
           "title": "A section",
           "module": "osc",
-          "why": "OSC 2 joins, detuned.\n- OSC 2 at full level lit: OSC 2 at full.\n- OSC 2 DETUNE 2 · +10 cents: a clear detune.\n- Listen for: a full, string-like tone.",
+          "why": "OSC 2 joins, detuned.\n- OSC 2 at full level lit\n- OSC 2 DETUNE 2 · +10 cents: a clear detune.\n- Listen for: a full, string-like tone.",
           "set": {
             "mix.full": true,
             "osc2.detune": 2
@@ -7809,7 +7809,7 @@
         {
           "title": "Weight",
           "module": "osc",
-          "why": "OSC 2 an octave down.\n- OSC 2 frequency 12 · -12 st: an octave down.\n- OSC 2 at full level lit: OSC 2 at full.\n- OSC 2 DETUNE 1.5 · +8 cents: a little sharp.\n- Listen for: a dark, heavy tone.",
+          "why": "OSC 2 an octave down.\n- OSC 2 frequency 12 · -12 st: an octave down.\n- OSC 2 at full level lit\n- OSC 2 DETUNE 1.5 · +8 cents: a little sharp.\n- Listen for: a dark, heavy tone.",
           "set": {
             "osc2.freq": 12,
             "mix.full": true,
@@ -7888,7 +7888,7 @@
         {
           "title": "A section",
           "module": "osc",
-          "why": "OSC 2 joins, detuned.\n- OSC 2 at full level lit: OSC 2 at full.\n- OSC 2 DETUNE 2 · +10 cents: a clear detune.\n- VOLUME 5 · 50 %: lowered, as chords on two oscillators add up.\n- Listen for: a full chord.",
+          "why": "OSC 2 joins, detuned.\n- OSC 2 at full level lit\n- OSC 2 DETUNE 2 · +10 cents: a clear detune.\n- VOLUME 5 · 50 %: lowered, as chords on two oscillators add up.\n- Listen for: a full chord.",
           "set": {
             "mix.full": true,
             "osc2.detune": 2,
@@ -7960,7 +7960,7 @@
         {
           "title": "Small and bright",
           "module": "osc",
-          "why": "A triangle with a sawtooth an octave up.\n- OSC 1 saw lit\n- OSC 1 pulse lit: both on: a triangle.\n- OSC 2 frequency 36 · +12 st: an octave up.\n- OSC 2 at half level lit: OSC 2 at half level.\n- Listen for: a soft, bright tone.",
+          "why": "A triangle with a sawtooth an octave up.\n- OSC 1 saw lit\n- OSC 1 pulse lit: both on: a triangle.\n- OSC 2 frequency 36 · +12 st: an octave up.\n- OSC 2 at half level lit\n- Listen for: a soft, bright tone.",
           "set": {
             "osc1.saw": true,
             "osc1.pulse": true,
@@ -8029,7 +8029,7 @@
         {
           "title": "Twelve strings",
           "module": "osc",
-          "why": "OSC 2 an octave up, a hair sharp.\n- OSC 2 frequency 36 · +12 st: an octave up.\n- OSC 2 at full level lit: OSC 2 at full.\n- OSC 2 DETUNE 1 · +5 cents: a hair sharp, so the pairs chime.\n- Listen for: a bright, chiming tone.",
+          "why": "OSC 2 an octave up, a hair sharp.\n- OSC 2 frequency 36 · +12 st: an octave up.\n- OSC 2 at full level lit\n- OSC 2 DETUNE 1 · +5 cents: a hair sharp, so the pairs chime.\n- Listen for: a bright, chiming tone.",
           "set": {
             "osc2.freq": 36,
             "mix.full": true,
@@ -8161,7 +8161,7 @@
         {
           "title": "Near-unison tones",
           "module": "mode",
-          "why": "UNISON and OSC 2 a few cents sharp.\n- UNISON lit: every stacked voice on the one note.\n- OSC 2 at full level lit: OSC 2 at full.\n- OSC 2 DETUNE 1.2 · +6 cents: a few cents sharp, so the tones beat.\n- Listen for: a thick, throbbing drone.",
+          "why": "UNISON and OSC 2 a few cents sharp.\n- UNISON lit: every stacked voice on the one note.\n- OSC 2 at full level lit\n- OSC 2 DETUNE 1.2 · +6 cents: a few cents sharp, so the tones beat.\n- Listen for: a thick, throbbing drone.",
           "set": {
             "voice.unison": true,
             "mix.full": true,
@@ -8219,7 +8219,7 @@
         {
           "title": "Reeds",
           "module": "osc",
-          "why": "Both oscillators on their pulse.\n- OSC 1 saw off: OSC 1 on its pulse.\n- OSC 1 pulse lit\n- OSC 2 saw off\n- OSC 2 pulse lit: OSC 2 on its pulse.\n- OSC 2 at half level lit: OSC 2 at half level.\n- OSC 2 DETUNE 1 · +5 cents: a little sharp.\n- Listen for: a soft, reedy chord.",
+          "why": "Both oscillators on their pulse.\n- OSC 1 saw off: OSC 1 on its pulse.\n- OSC 1 pulse lit\n- OSC 2 saw off\n- OSC 2 pulse lit: OSC 2 on its pulse.\n- OSC 2 at half level lit\n- OSC 2 DETUNE 1 · +5 cents: a little sharp.\n- Listen for: a soft, reedy chord.",
           "set": {
             "osc1.saw": false,
             "osc1.pulse": true,
@@ -8287,7 +8287,7 @@
         {
           "title": "A bent oscillator",
           "module": "osc",
-          "why": "OSC 2 alone, synced and bent by the filter envelope.\n- OSC 1 into the filter off\n- OSC 2 at full level lit: OSC 2 at full.\n- SYNC lit: OSC 2 restarts with OSC 1, which still runs unheard.\n- F-ENV lit: the filter envelope bends OSC 2.\n- OSC 2 frequency 36 · +12 st: an octave up.\n- Listen for: a nasal, snarling tone.",
+          "why": "OSC 2 alone, synced and bent by the filter envelope.\n- OSC 1 into the filter off\n- OSC 2 at full level lit\n- SYNC lit: OSC 2 restarts with OSC 1, which still runs unheard.\n- F-ENV lit: the filter envelope bends OSC 2.\n- OSC 2 frequency 36 · +12 st: an octave up.\n- Listen for: a nasal, snarling tone.",
           "set": {
             "mix.osc1": false,
             "mix.full": true,
@@ -8360,7 +8360,7 @@
         {
           "title": "Chop",
           "module": "mod",
-          "why": "The modulation LFO on SQUARE dips the volume, hard.\n- Modulation LFO waveform SQUARE: a square.\n- VOLUME MOD lit: the LFO moves the volume.\n- Modulation depth 2 9 · 90 %: deep chops.\n- Modulation LFO rate 6.2 · 3.88 Hz: several chops a second.\n- Loudness envelope attack 6 · 600 ms\n- Loudness envelope sustain 10 · 100 %\n- Loudness envelope release 7 · 1.3 s: a fade in, full, a fade out.\n- Listen for: blades chopping overhead.",
+          "why": "The modulation LFO on SQUARE dips the volume, hard.\n- Modulation LFO waveform SQUARE\n- VOLUME MOD lit: the LFO moves the volume.\n- Modulation depth 2 9 · 90 %: deep chops.\n- Modulation LFO rate 6.2 · 3.88 Hz: several chops a second.\n- Loudness envelope attack 6 · 600 ms\n- Loudness envelope sustain 10 · 100 %\n- Loudness envelope release 7 · 1.3 s: a fade in, full, a fade out.\n- Listen for: blades chopping overhead.",
           "set": {
             "mlfo.shape": "square",
             "mlfo.vol": true,
@@ -8552,7 +8552,7 @@
         {
           "title": "Many hands",
           "module": "mod",
-          "why": "A very fast square on the volume, and a short decay.\n- Modulation LFO waveform SQUARE: a square.\n- VOLUME MOD lit: the LFO moves the volume.\n- Modulation depth 2 3 · 30 %: a flutter, not a full cut.\n- Modulation LFO rate 8.5 · 18 Hz: very fast.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 5.5 · 400 ms\n- Loudness envelope sustain 0 · 0 %\n- Loudness envelope release 4 · 120 ms: a short clap.\n- Listen for: a snappy clap.",
+          "why": "A very fast square on the volume, and a short decay.\n- Modulation LFO waveform SQUARE\n- VOLUME MOD lit: the LFO moves the volume.\n- Modulation depth 2 3 · 30 %: a flutter, not a full cut.\n- Modulation LFO rate 8.5 · 18 Hz: very fast.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 5.5 · 400 ms\n- Loudness envelope sustain 0 · 0 %\n- Loudness envelope release 4 · 120 ms: a short clap.\n- Listen for: a snappy clap.",
           "set": {
             "mlfo.shape": "square",
             "mlfo.vol": true,
@@ -8674,7 +8674,7 @@
         {
           "title": "A swooping drum",
           "module": "osc",
-          "why": "OSC 2 alone, bent by the filter envelope.\n- OSC 1 into the filter off\n- OSC 2 at full level lit: OSC 2 at full.\n- OSC 2 saw off\n- OSC 2 pulse off: both off, so OSC 2 plays a triangle.\n- F-ENV lit: the filter envelope bends OSC 2.\n- Listen for: a round tone.",
+          "why": "OSC 2 alone, bent by the filter envelope.\n- OSC 1 into the filter off\n- OSC 2 at full level lit\n- OSC 2 saw off\n- OSC 2 pulse off: both off, so OSC 2 plays a triangle.\n- F-ENV lit: the filter envelope bends OSC 2.\n- Listen for: a round tone.",
           "set": {
             "mix.osc1": false,
             "mix.full": true,
@@ -8815,7 +8815,7 @@
         {
           "title": "A section",
           "module": "osc",
-          "why": "OSC 2 joins, detuned.\n- OSC 2 at full level lit: OSC 2 at full.\n- OSC 2 DETUNE 2.5 · +13 cents: a clear detune.\n- VOLUME 5.5 · 55 %: lowered, as chords on two oscillators add up.\n- Listen for: a wide chord.",
+          "why": "OSC 2 joins, detuned.\n- OSC 2 at full level lit\n- OSC 2 DETUNE 2.5 · +13 cents: a clear detune.\n- VOLUME 5.5 · 55 %: lowered, as chords on two oscillators add up.\n- Listen for: a wide chord.",
           "set": {
             "mix.full": true,
             "osc2.detune": 2.5,
@@ -8959,7 +8959,7 @@
         {
           "title": "Huge",
           "module": "mode",
-          "why": "UNISON and two detuned sawtooths.\n- UNISON lit: one huge voice.\n- OSC 2 at full level lit: OSC 2 at full.\n- OSC 2 DETUNE 2.5 · +13 cents: a clear detune.\n- Listen for: a huge, wide note.",
+          "why": "UNISON and two detuned sawtooths.\n- UNISON lit: one huge voice.\n- OSC 2 at full level lit\n- OSC 2 DETUNE 2.5 · +13 cents: a clear detune.\n- Listen for: a huge, wide note.",
           "set": {
             "voice.unison": true,
             "mix.full": true,
@@ -9026,7 +9026,7 @@
         {
           "title": "Octaves",
           "module": "osc",
-          "why": "OSC 2 an octave up.\n- OSC 2 frequency 36 · +12 st: an octave up.\n- OSC 2 at full level lit: OSC 2 at full.\n- OSC 2 DETUNE 1.5 · +8 cents: a little sharp.\n- VOLUME 5 · 50 %: lowered, for the final chord.\n- Listen for: a broad, bright tone.",
+          "why": "OSC 2 an octave up.\n- OSC 2 frequency 36 · +12 st: an octave up.\n- OSC 2 at full level lit\n- OSC 2 DETUNE 1.5 · +8 cents: a little sharp.\n- VOLUME 5 · 50 %: lowered, for the final chord.\n- Listen for: a broad, bright tone.",
           "set": {
             "osc2.freq": 36,
             "mix.full": true,
@@ -9094,7 +9094,7 @@
         {
           "title": "Clean",
           "module": "osc",
-          "why": "A pulse with a sawtooth an octave up.\n- OSC 1 saw off\n- OSC 1 pulse lit: OSC 1 on its pulse.\n- OSC 2 frequency 36 · +12 st: an octave up.\n- OSC 2 at half level lit: OSC 2 at half level.\n- Listen for: a bright, clean tone.",
+          "why": "A pulse with a sawtooth an octave up.\n- OSC 1 saw off\n- OSC 1 pulse lit: OSC 1 on its pulse.\n- OSC 2 frequency 36 · +12 st: an octave up.\n- OSC 2 at half level lit\n- Listen for: a bright, clean tone.",
           "set": {
             "osc1.saw": false,
             "osc1.pulse": true,
@@ -9161,7 +9161,7 @@
         {
           "title": "Thick",
           "module": "mode",
-          "why": "UNISON and two sawtooths.\n- UNISON lit: one thick voice.\n- OSC 2 at full level lit: OSC 2 at full.\n- OSC 2 DETUNE 2 · +10 cents: a little sharp.\n- Listen for: a thick, bright lead.",
+          "why": "UNISON and two sawtooths.\n- UNISON lit: one thick voice.\n- OSC 2 at full level lit\n- OSC 2 DETUNE 2 · +10 cents: a little sharp.\n- Listen for: a thick, bright lead.",
           "set": {
             "voice.unison": true,
             "mix.full": true,
@@ -9227,7 +9227,7 @@
         {
           "title": "Hollow",
           "module": "osc",
-          "why": "A square with a sawtooth an octave up.\n- OSC 1 saw off\n- OSC 1 pulse lit: OSC 1 on its pulse.\n- OSC 2 frequency 36 · +12 st: an octave up.\n- OSC 2 at half level lit: OSC 2 at half level.\n- Listen for: a bright, hollow tone.",
+          "why": "A square with a sawtooth an octave up.\n- OSC 1 saw off\n- OSC 1 pulse lit: OSC 1 on its pulse.\n- OSC 2 frequency 36 · +12 st: an octave up.\n- OSC 2 at half level lit\n- Listen for: a bright, hollow tone.",
           "set": {
             "osc1.saw": false,
             "osc1.pulse": true,
@@ -9294,7 +9294,7 @@
         {
           "title": "A sync edge",
           "module": "osc",
-          "why": "OSC 2 synced, a fifth up.\n- SYNC lit: OSC 2 restarts with OSC 1.\n- OSC 2 frequency 31 · +7 st: a fifth up, for the edge.\n- OSC 2 at half level lit: OSC 2 at half level.\n- Listen for: a nasal edge on the tone.",
+          "why": "OSC 2 synced, a fifth up.\n- SYNC lit: OSC 2 restarts with OSC 1.\n- OSC 2 frequency 31 · +7 st: a fifth up, for the edge.\n- OSC 2 at half level lit\n- Listen for: a nasal edge on the tone.",
           "set": {
             "osc2.sync": true,
             "osc2.freq": 31,
@@ -9357,7 +9357,7 @@
         {
           "title": "A twinkle",
           "module": "osc",
-          "why": "A triangle with a sawtooth two octaves up.\n- OSC 1 saw lit\n- OSC 1 pulse lit: both on: a triangle.\n- OSC 2 frequency 48 · +24 st: two octaves up.\n- OSC 2 at half level lit: OSC 2 at half level.\n- Listen for: a sweet tone with a twinkle.",
+          "why": "A triangle with a sawtooth two octaves up.\n- OSC 1 saw lit\n- OSC 1 pulse lit: both on: a triangle.\n- OSC 2 frequency 48 · +24 st: two octaves up.\n- OSC 2 at half level lit\n- Listen for: a sweet tone with a twinkle.",
           "set": {
             "osc1.saw": true,
             "osc1.pulse": true,
@@ -9422,7 +9422,7 @@
         {
           "title": "Two sawtooths",
           "module": "osc",
-          "why": "OSC 2 joins, detuned.\n- OSC 2 at full level lit: OSC 2 at full.\n- OSC 2 DETUNE 1.5 · +8 cents: a little sharp.\n- PORTAMENTO 1.5 · 110 ms: a gentle slide.\n- Listen for: a full, slightly beating tone.",
+          "why": "OSC 2 joins, detuned.\n- OSC 2 at full level lit\n- OSC 2 DETUNE 1.5 · +8 cents: a little sharp.\n- PORTAMENTO 1.5 · 110 ms: a gentle slide.\n- Listen for: a full, slightly beating tone.",
           "set": {
             "mix.full": true,
             "osc2.detune": 1.5,
@@ -9566,7 +9566,7 @@
         {
           "title": "Two pulses",
           "module": "osc",
-          "why": "Both oscillators on their pulse.\n- OSC 1 saw off: OSC 1 on its pulse.\n- OSC 1 pulse lit\n- OSC 2 saw off\n- OSC 2 pulse lit: OSC 2 on its pulse.\n- OSC 2 at full level lit: OSC 2 at full.\n- OSC 2 DETUNE 1.5 · +8 cents: a little sharp.\n- VOLUME 4.5 · 45 %: lowered, as chords on two oscillators add up.\n- Listen for: a hollow, wide chord.",
+          "why": "Both oscillators on their pulse.\n- OSC 1 saw off: OSC 1 on its pulse.\n- OSC 1 pulse lit\n- OSC 2 saw off\n- OSC 2 pulse lit: OSC 2 on its pulse.\n- OSC 2 at full level lit\n- OSC 2 DETUNE 1.5 · +8 cents: a little sharp.\n- VOLUME 4.5 · 45 %: lowered, as chords on two oscillators add up.\n- Listen for: a hollow, wide chord.",
           "set": {
             "osc1.saw": false,
             "osc1.pulse": true,
@@ -9645,7 +9645,7 @@
         {
           "title": "Two sawtooths",
           "module": "osc",
-          "why": "OSC 2 joins, detuned.\n- OSC 2 at full level lit: OSC 2 at full.\n- OSC 2 DETUNE 2 · +10 cents: a clear detune.\n- VOLUME 5 · 50 %: lowered, as chords on two oscillators add up.\n- Listen for: a wide chord.",
+          "why": "OSC 2 joins, detuned.\n- OSC 2 at full level lit\n- OSC 2 DETUNE 2 · +10 cents: a clear detune.\n- VOLUME 5 · 50 %: lowered, as chords on two oscillators add up.\n- Listen for: a wide chord.",
           "set": {
             "mix.full": true,
             "osc2.detune": 2,
@@ -9721,7 +9721,7 @@
         {
           "title": "Bright",
           "module": "osc",
-          "why": "OSC 2 joins, detuned.\n- OSC 2 at full level lit: OSC 2 at full.\n- OSC 2 DETUNE 2.5 · +13 cents: a clear detune.\n- VOLUME 5.5 · 55 %: lowered, as chords on two oscillators add up.\n- Listen for: a wide, bright chord.",
+          "why": "OSC 2 joins, detuned.\n- OSC 2 at full level lit\n- OSC 2 DETUNE 2.5 · +13 cents: a clear detune.\n- VOLUME 5.5 · 55 %: lowered, as chords on two oscillators add up.\n- Listen for: a wide, bright chord.",
           "set": {
             "mix.full": true,
             "osc2.detune": 2.5,
@@ -9799,7 +9799,7 @@
         {
           "title": "Pulse and saw",
           "module": "osc",
-          "why": "OSC 1 on its pulse, OSC 2 on its sawtooth.\n- OSC 1 saw off\n- OSC 1 pulse lit: OSC 1 on its pulse.\n- OSC 2 at full level lit: OSC 2 at full.\n- VOLUME 5.5 · 55 %: lowered, as chords on two oscillators add up.\n- Listen for: a hollow, buzzing chord.",
+          "why": "OSC 1 on its pulse, OSC 2 on its sawtooth.\n- OSC 1 saw off\n- OSC 1 pulse lit: OSC 1 on its pulse.\n- OSC 2 at full level lit\n- VOLUME 5.5 · 55 %: lowered, as chords on two oscillators add up.\n- Listen for: a hollow, buzzing chord.",
           "set": {
             "osc1.saw": false,
             "osc1.pulse": true,
@@ -9879,7 +9879,7 @@
         {
           "title": "Organ meets piano",
           "module": "osc",
-          "why": "A triangle with a sawtooth an octave up.\n- OSC 1 saw lit\n- OSC 1 pulse lit: both on: a triangle.\n- OSC 2 frequency 36 · +12 st: an octave up.\n- OSC 2 at half level lit: OSC 2 at half level.\n- Listen for: a bright, round chord.",
+          "why": "A triangle with a sawtooth an octave up.\n- OSC 1 saw lit\n- OSC 1 pulse lit: both on: a triangle.\n- OSC 2 frequency 36 · +12 st: an octave up.\n- OSC 2 at half level lit\n- Listen for: a bright, round chord.",
           "set": {
             "osc1.saw": true,
             "osc1.pulse": true,
@@ -9947,7 +9947,7 @@
         {
           "title": "Pulse and a low sawtooth",
           "module": "osc",
-          "why": "OSC 1 on its pulse, OSC 2 an octave down.\n- OSC 1 saw off\n- OSC 1 pulse lit: OSC 1 on its pulse.\n- OSC 2 frequency 12 · -12 st: an octave down.\n- OSC 2 at half level lit: OSC 2 at half level.\n- Listen for: a hollow, heavy note.",
+          "why": "OSC 1 on its pulse, OSC 2 an octave down.\n- OSC 1 saw off\n- OSC 1 pulse lit: OSC 1 on its pulse.\n- OSC 2 frequency 12 · -12 st: an octave down.\n- OSC 2 at half level lit\n- Listen for: a hollow, heavy note.",
           "set": {
             "osc1.saw": false,
             "osc1.pulse": true,
@@ -10018,7 +10018,7 @@
         {
           "title": "Full",
           "module": "mode",
-          "why": "UNISON and an octave.\n- UNISON lit: one thick voice.\n- OSC 2 frequency 12 · -12 st: an octave down.\n- OSC 2 at half level lit: OSC 2 at half level.\n- Listen for: a round, full bass.",
+          "why": "UNISON and an octave.\n- UNISON lit: one thick voice.\n- OSC 2 frequency 12 · -12 st: an octave down.\n- OSC 2 at half level lit\n- Listen for: a round, full bass.",
           "set": {
             "voice.unison": true,
             "osc2.freq": 12,
@@ -10113,7 +10113,7 @@
         {
           "title": "A second sawtooth",
           "module": "osc",
-          "why": "OSC 2 joins, a hair sharp.\n- OSC 2 at half level lit: OSC 2 at half level.\n- OSC 2 DETUNE 1 · +5 cents: a hair sharp.\n- Listen for: a fuller, beating bass.",
+          "why": "OSC 2 joins, a hair sharp.\n- OSC 2 at half level lit\n- OSC 2 DETUNE 1 · +5 cents: a hair sharp.\n- Listen for: a fuller, beating bass.",
           "set": {
             "mix.half": true,
             "osc2.detune": 1
@@ -10162,7 +10162,7 @@
         {
           "title": "A low pulse",
           "module": "osc",
-          "why": "OSC 2 on its pulse, an octave down.\n- OSC 2 saw off\n- OSC 2 pulse lit: OSC 2 on its pulse.\n- OSC 2 frequency 12 · -12 st: an octave down.\n- OSC 2 at half level lit: OSC 2 at half level.\n- Listen for: a fuller, hollow-bottomed bass.",
+          "why": "OSC 2 on its pulse, an octave down.\n- OSC 2 saw off\n- OSC 2 pulse lit: OSC 2 on its pulse.\n- OSC 2 frequency 12 · -12 st: an octave down.\n- OSC 2 at half level lit\n- Listen for: a fuller, hollow-bottomed bass.",
           "set": {
             "osc2.saw": false,
             "osc2.pulse": true,
@@ -10232,7 +10232,7 @@
         {
           "title": "The arpeggiator",
           "module": "mode",
-          "why": "The arpeggiator runs up each chord.\n- Arpeggiator on lit: one octave up at 120 BPM.\n- OSC 1 saw off\n- OSC 1 pulse lit: OSC 1 on its pulse.\n- OSC 2 frequency 36 · +12 st: an octave up.\n- OSC 2 at half level lit: OSC 2 at half level.\n- Listen for: a bright, running stream.",
+          "why": "The arpeggiator runs up each chord.\n- Arpeggiator on lit: one octave up at 120 BPM.\n- OSC 1 saw off\n- OSC 1 pulse lit: OSC 1 on its pulse.\n- OSC 2 frequency 36 · +12 st: an octave up.\n- OSC 2 at half level lit\n- Listen for: a bright, running stream.",
           "set": {
             "arp.on": true,
             "osc1.saw": false,
@@ -10385,7 +10385,7 @@
         {
           "title": "Pulse and saw",
           "module": "osc",
-          "why": "OSC 1 on its pulse with OSC 2’s sawtooth.\n- OSC 1 saw off\n- OSC 1 pulse lit: OSC 1 on its pulse.\n- OSC 2 at half level lit: OSC 2 at half level.\n- Listen for: a hollow, buzzing note.",
+          "why": "OSC 1 on its pulse with OSC 2’s sawtooth.\n- OSC 1 saw off\n- OSC 1 pulse lit: OSC 1 on its pulse.\n- OSC 2 at half level lit\n- Listen for: a hollow, buzzing note.",
           "set": {
             "osc1.saw": false,
             "osc1.pulse": true,
@@ -10457,7 +10457,7 @@
         {
           "title": "A section",
           "module": "osc",
-          "why": "OSC 2 joins, detuned.\n- OSC 2 at full level lit: OSC 2 at full.\n- OSC 2 DETUNE 2 · +10 cents: a clear detune.\n- VOLUME 5 · 50 %: lowered, as chords on two oscillators add up.\n- Listen for: a full string chord.",
+          "why": "OSC 2 joins, detuned.\n- OSC 2 at full level lit\n- OSC 2 DETUNE 2 · +10 cents: a clear detune.\n- VOLUME 5 · 50 %: lowered, as chords on two oscillators add up.\n- Listen for: a full string chord.",
           "set": {
             "mix.full": true,
             "osc2.detune": 2,
@@ -10525,7 +10525,7 @@
         {
           "title": "A section on one line",
           "module": "mode",
-          "why": "UNISON and two detuned sawtooths.\n- UNISON lit: every stacked voice on the melody.\n- OSC 2 at full level lit: OSC 2 at full.\n- OSC 2 DETUNE 2.5 · +13 cents: a clear detune.\n- PORTAMENTO 2 · 200 ms: a slide between notes.\n- Listen for: a thick, sliding line.",
+          "why": "UNISON and two detuned sawtooths.\n- UNISON lit: every stacked voice on the melody.\n- OSC 2 at full level lit\n- OSC 2 DETUNE 2.5 · +13 cents: a clear detune.\n- PORTAMENTO 2 · 200 ms: a slide between notes.\n- Listen for: a thick, sliding line.",
           "set": {
             "voice.unison": true,
             "mix.full": true,
@@ -10608,7 +10608,7 @@
         {
           "title": "A thin pick",
           "module": "osc",
-          "why": "A narrow pulse with a sawtooth.\n- OSC 1 saw off: OSC 1 on its pulse.\n- OSC 1 pulse lit\n- Pulse width (OSC 1 and 2) 6 · 23 %: narrow.\n- OSC 2 at half level lit: OSC 2 at half level.\n- VOLUME 6 · 60 %: lowered, as chords on two oscillators add up.\n- Listen for: a thin, bright tone.",
+          "why": "A narrow pulse with a sawtooth.\n- OSC 1 saw off: OSC 1 on its pulse.\n- OSC 1 pulse lit\n- Pulse width (OSC 1 and 2) 6 · 23 %: narrow.\n- OSC 2 at half level lit\n- VOLUME 6 · 60 %: lowered, as chords on two oscillators add up.\n- Listen for: a thin, bright tone.",
           "set": {
             "osc1.saw": false,
             "osc1.pulse": true,
@@ -10687,7 +10687,7 @@
         {
           "title": "Wood and buzz",
           "module": "osc",
-          "why": "A triangle with a quiet, buzzing pulse.\n- OSC 1 saw lit: both on: a triangle.\n- OSC 1 pulse lit\n- OSC 2 saw off: OSC 2 on its pulse, for the buzz.\n- OSC 2 pulse lit\n- Pulse width (OSC 1 and 2) 7 · 19 %: narrow.\n- OSC 2 at half level lit: OSC 2 at half level.\n- Listen for: a woody tone with a buzz.",
+          "why": "A triangle with a quiet, buzzing pulse.\n- OSC 1 saw lit: both on: a triangle.\n- OSC 1 pulse lit\n- OSC 2 saw off: OSC 2 on its pulse, for the buzz.\n- OSC 2 pulse lit\n- Pulse width (OSC 1 and 2) 7 · 19 %: narrow.\n- OSC 2 at half level lit\n- Listen for: a woody tone with a buzz.",
           "set": {
             "osc1.saw": true,
             "osc1.pulse": true,
@@ -10758,7 +10758,7 @@
         {
           "title": "Big",
           "module": "mode",
-          "why": "UNISON and two detuned sawtooths.\n- UNISON lit: one big voice.\n- OSC 2 at full level lit: OSC 2 at full.\n- OSC 2 DETUNE 2 · +10 cents: a clear detune.\n- Listen for: a big, wide lead.",
+          "why": "UNISON and two detuned sawtooths.\n- UNISON lit: one big voice.\n- OSC 2 at full level lit\n- OSC 2 DETUNE 2 · +10 cents: a clear detune.\n- Listen for: a big, wide lead.",
           "set": {
             "voice.unison": true,
             "mix.full": true,
@@ -10826,7 +10826,7 @@
         {
           "title": "A twinkle",
           "module": "osc",
-          "why": "OSC 2 two octaves up at half level.\n- OSC 2 frequency 48 · +24 st: two octaves up.\n- OSC 2 at half level lit: OSC 2 at half level.\n- Listen for: a bright tone with a twinkle.",
+          "why": "OSC 2 two octaves up at half level.\n- OSC 2 frequency 48 · +24 st: two octaves up.\n- OSC 2 at half level lit\n- Listen for: a bright tone with a twinkle.",
           "set": {
             "osc2.freq": 48,
             "mix.half": true
@@ -10901,7 +10901,7 @@
         {
           "title": "Soft",
           "module": "osc",
-          "why": "A triangle with a quiet sawtooth.\n- OSC 1 saw lit\n- OSC 1 pulse lit: both on: a triangle.\n- OSC 2 at half level lit: OSC 2 at half level.\n- OSC 2 DETUNE 1.5 · +8 cents: a little sharp.\n- Listen for: a soft, warm chord.",
+          "why": "A triangle with a quiet sawtooth.\n- OSC 1 saw lit\n- OSC 1 pulse lit: both on: a triangle.\n- OSC 2 at half level lit\n- OSC 2 DETUNE 1.5 · +8 cents: a little sharp.\n- Listen for: a soft, warm chord.",
           "set": {
             "osc1.saw": true,
             "osc1.pulse": true,
@@ -11050,7 +11050,7 @@
         {
           "title": "Smeared",
           "module": "osc",
-          "why": "Two detuned sawtooths.\n- OSC 2 at full level lit: OSC 2 at full.\n- OSC 2 DETUNE 3 · +15 cents: a clear detune.\n- VOLUME 5 · 50 %: lowered, as chords on two oscillators add up.\n- Listen for: a smeared chord.",
+          "why": "Two detuned sawtooths.\n- OSC 2 at full level lit\n- OSC 2 DETUNE 3 · +15 cents: a clear detune.\n- VOLUME 5 · 50 %: lowered, as chords on two oscillators add up.\n- Listen for: a smeared chord.",
           "set": {
             "mix.full": true,
             "osc2.detune": 3,
@@ -11134,7 +11134,7 @@
         {
           "title": "Rich",
           "module": "osc",
-          "why": "A pulse with a sawtooth.\n- VOLUME 5.5 · 55 %: the master output, lowered because chords on two oscillators add up.\n- OSC 1 saw off\n- OSC 1 pulse lit: OSC 1 on its pulse.\n- OSC 2 at half level lit: OSC 2 at half level.\n- OSC 2 DETUNE 1.5 · +8 cents: a little sharp.\n- Listen for: a warm, rich chord.",
+          "why": "A pulse with a sawtooth.\n- VOLUME 5.5 · 55 %: the master output, lowered because chords on two oscillators add up.\n- OSC 1 saw off\n- OSC 1 pulse lit: OSC 1 on its pulse.\n- OSC 2 at half level lit\n- OSC 2 DETUNE 1.5 · +8 cents: a little sharp.\n- Listen for: a warm, rich chord.",
           "set": {
             "out.volume": 5.5,
             "osc1.saw": false,
@@ -11400,7 +11400,7 @@
         {
           "title": "A low growl",
           "module": "osc",
-          "why": "Both oscillators two octaves down.\n- OSC 1 frequency 0 · −2 oct: two octaves down.\n- OSC 2 frequency 0 · -24 st: two octaves down.\n- OSC 2 at full level lit: OSC 2 at full.\n- OSC 2 DETUNE 1 · +5 cents: a little sharp, for a growl.\n- Listen for: a very low, growling tone.",
+          "why": "Both oscillators two octaves down.\n- OSC 1 frequency 0 · −2 oct: two octaves down.\n- OSC 2 frequency 0 · -24 st: two octaves down.\n- OSC 2 at full level lit\n- OSC 2 DETUNE 1 · +5 cents: a little sharp, for a growl.\n- Listen for: a very low, growling tone.",
           "set": {
             "osc1.freq": 0,
             "osc2.freq": 0,
@@ -11463,7 +11463,7 @@
         {
           "title": "A rough fifth",
           "module": "osc",
-          "why": "Two sawtooths, OSC 2 a little off.\n- OSC 2 at full level lit: OSC 2 at full.\n- OSC 2 DETUNE 1.5 · +8 cents: a little sharp, so the notes beat.\n- Listen for: a harsh, beating pair.",
+          "why": "Two sawtooths, OSC 2 a little off.\n- OSC 2 at full level lit\n- OSC 2 DETUNE 1.5 · +8 cents: a little sharp, so the notes beat.\n- Listen for: a harsh, beating pair.",
           "set": {
             "mix.full": true,
             "osc2.detune": 1.5

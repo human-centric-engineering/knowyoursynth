@@ -110,15 +110,17 @@ describe('writeSounds', () => {
     ).toEqual([
       'Texture up.',
       '- Texture Volume 8: the strings in',
+      // a panel-mode control prints too: the page the hand must open
+      '- Texture envelope edited Amp Env',
       '- Texture Amp Env Attack 6 · 250 ms',
       '- Listen for: strings.',
     ]);
   });
 
-  it('prints no readout for a panel-mode control, and leaves out an empty intro and a missing Listen line', () => {
+  it('prints a panel-mode control as the page to open, and leaves out an empty intro and a missing Listen line', () => {
     expect(
       whyOf(crema, { title: 'Up', module: 'mixer', why: '', set: { 'tenv.sel': 'amp' } })
-    ).toEqual(['']);
+    ).toEqual(['- Texture envelope edited Amp Env']);
     expect(
       whyOf(crema, { title: 'Up', module: 'mixer', why: '', set: { 'tex_mix.volume': 8 } })
     ).toEqual(['- Texture Volume 8']);
@@ -135,8 +137,9 @@ describe('writeSounds', () => {
     expect(() => whyOf(crema, st({ 'ens.amount': 'x' }))).toThrow(
       'crema: x-test has a note for ens.amount'
     );
-    expect(() => whyOf(crema, st({ 'tenv.sel': 'x' }))).toThrow(
-      'crema: x-test has a note for tenv.sel'
+    // a panel-mode control has a readout, so it may have a note
+    expect(whyOf(crema, st({ 'tenv.sel': 'the amp page' }))).toContain(
+      '- Texture envelope edited Amp Env: the amp page'
     );
   });
 

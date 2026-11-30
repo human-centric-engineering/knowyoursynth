@@ -48,7 +48,9 @@ export function splitNote(line: string): { head: string; note: string } {
 
 /** Whether text holds a word of prose: lower-case, three letters or more (`as loud as`), not a unit or `at`. */
 const hasProse = (text: string): boolean =>
-  (text.match(/\b[a-z]{3,}\b/g) ?? []).some((w) => !UNITS.has(w) && !SETTING_WORDS.has(w));
+  (text.match(/\b[a-z]{3,}\b/g) ?? []).some((w) => !UNITS.has(w) && !SETTING_WORDS.has(w)) ||
+  // and the short words a sentence is made of (`DDS 2 an octave up`), which a list of settings never holds
+  /\b(?:an|up|of|is|it|as|by|to|so|or)\b/.test(text);
 
 /** Words a list of settings is made of, which are not prose (`3 and 4 off`). */
 const SETTING_WORDS = new Set(['and', 'off', 'each', 'all', 'both', 'lit']);
@@ -131,9 +133,6 @@ function namesCable(
   return pairs.some(([a, b]) => [a, b].every((id) => names(id).some((n) => hasWords(h, n))));
 }
 
-const isUi = (def: SynthDef, id: string): boolean =>
-  def.controls.find((x) => x.id === id)?.ui === true;
-
 /** The words (three letters or more) a piece of text holds, lower-cased. */
 const words = (text: string): string[] => text.toLowerCase().match(/\p{L}{3,}/gu) ?? [];
 
@@ -190,12 +189,34 @@ const leftover = (text: string, known: string[], labels: string[] = []): string[
         prefixes.some(
           (x) =>
             (x.length > w.length && x.startsWith(w)) ||
-            // and the other way: the panel abbreviates what the hand spells out (`ENV` for `Envelope`)
-            (x.length >= 3 && w.length > x.length && w.startsWith(x))
-        ))
+            // and the other way, for the abbreviations a panel uses: `ENV` for the hand's `Envelope`
+            (SPELLED[x]?.some((full) => w === full || w === `${full}s`) ?? false)
+        )) ||
+      // a spelled-out form in lower case too (`VCA envelope A 4`), as the list is only of these
+      prefixes.some((x) => SPELLED[x]?.some((full) => w === full || w === `${full}s`) ?? false)
     );
   };
   return (text.match(/\p{L}{3,}/gu) ?? []).filter((t) => !knows(t)).map((t) => t.toLowerCase());
+};
+
+/** A panel's abbreviations and what the hand spells them out as (`ENV` printed, `Envelope 2` written). */
+const SPELLED: Record<string, string[] | undefined> = {
+  env: ['envelope'],
+  osc: ['oscillator'],
+  vco: ['oscillator'],
+  freq: ['frequency'],
+  res: ['resonance'],
+  mod: ['modulation', 'modulator'],
+  amp: ['amplifier', 'amplitude'],
+  filt: ['filter'],
+  kbd: ['keyboard'],
+  vel: ['velocity'],
+  porta: ['portamento'],
+  lvl: ['level'],
+  sus: ['sustain'],
+  rel: ['release'],
+  atk: ['attack'],
+  dcy: ['decay'],
 };
 
 /** Short forms the hand writes that are not a prefix of the panel's word. */
@@ -293,7 +314,9 @@ function panelWords(def: SynthDef): string[] {
     const text = def.decor.flatMap((d) =>
       'text' in d && typeof d.text === 'string' ? [d.text] : []
     );
-    w = [...def.controls.flatMap((c) => knownOf(def, c.id, undefined)), ...text];
+    // only the panel's own text: section titles (LOUDNESS), and labels drawn as decor (`panelText` takes out those
+    // of the controls a step does not set)
+    w = text;
     PANEL.set(def, w);
   }
   return w;
@@ -330,6 +353,20 @@ const unbracketed = (text: string): string =>
     ''
   );
 
+/**
+ * The panel's text a step's lines may use (`panelWords`), without the label of a control the step does not set:
+ * ATTACK, printed beside a knob left as it is, is no restatement of the step (`ATTACK 0` is kept).
+ */
+function panelText(def: SynthDef, ids: string[]): string[] {
+  const set = new Set(ids);
+  const others = new Set(
+    def.controls
+      .filter((c) => !set.has(c.id) && c.label && !/\s/.test(c.label.trim()))
+      .map((c) => (c.label ?? '').trim().toLowerCase())
+  );
+  return panelWords(def).filter((t) => !others.has(t.trim().toLowerCase()));
+}
+
 /** A jack's names, as a line about a cable may print them. */
 const jackNames = (def: SynthDef, id: string): string[] => {
   const j = def.jacks.find((x) => x.id === id);
@@ -365,7 +402,7 @@ export function toStepSpec(
   const readouts: string[] = [];
   const readAt: number[] = [];
   const pairs = [...(st.cables ?? []), ...(st.unplug ?? [])];
-  const ids = Object.keys(st.set ?? {}).filter((id) => !isUi(def, id));
+  const ids = Object.keys(st.set ?? {});
   // a line that is exactly a control's readout is that readout, even when it names a cable's ends too
   // (`RHYTHM 1 SEQ 1 lit`: a switch named after two jacks, as the writer prints it)
   const isReadout = (head: string) =>
@@ -460,6 +497,22 @@ export function toStepSpec(
   /** A line's note goes on the last of its controls with no note yet; when all have one, into the intro. */
   // and on one the line names by its printed name before one it only matched by its id (`cutoff` of `hpf.cutoff`)
   const place = (on: string[], note: string, move: (text: string) => void) => {
+    // a note that only says the setting again (`ENV 1 DEST: Osc 1 Freq`) is the readout's, which prints it
+    const repeats = (id: string) => {
+      const v = st.set?.[id];
+      if (!values || !(typeof v === 'number' || typeof v === 'string' || typeof v === 'boolean'))
+        return false;
+      const said = new Set(words(readout(def, id, v, values)));
+      const w = words(note);
+      return (
+        w.length > 0 &&
+        w.every((x) => said.has(x)) &&
+        !/\d/.test(
+          note.replace(/[\d.]+/g, (n) => (readout(def, id, v, values).includes(n) ? '' : n))
+        )
+      );
+    };
+    if (on.length && repeats(on[on.length - 1])) return;
     const free = on.filter((id) => !notes[id]);
     const printedFree = free.filter((id) => byName.has(id));
     const pick = printedFree.length ? printedFree : free;
@@ -478,7 +531,7 @@ export function toStepSpec(
     ]);
     // words may be any the panel prints (`Loudness ATTACK`); numbers must be the step's own
     if (
-      leftover(head, known, panelWords(def)).length ||
+      leftover(head, known, panelText(def, ids)).length ||
       strayNumbers(unbracketed(head), known).length
     )
       return null;
@@ -592,7 +645,7 @@ export function toStepSpec(
         ...knownOf(def, id, st.set?.[id], values),
         positionOf(st.set?.[id]),
       ]);
-      const extra = leftover(head, known, panelWords(def)).length > 0;
+      const extra = leftover(head, known, panelText(def, ids)).length > 0;
       // A value in prose (`Hold the key 2 s`) is not shorthand: two of the step's readouts, or one after a word of
       // that control's own name as the hand abbreviates it (`A 500 ms` for VCF A I), in a line of nothing else.
       const labelled = byValue.some(
@@ -637,7 +690,7 @@ export function toStepSpec(
       positionOf(st.set?.[id]),
     ]);
     if (
-      leftover(head, known, values ? panelWords(def) : []).length ||
+      leftover(head, known, values ? panelText(def, ids) : []).length ||
       (values && strayNumbers(unbracketed(head), known).length)
     )
       move(head);
