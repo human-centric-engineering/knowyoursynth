@@ -186,7 +186,13 @@ const leftover = (text: string, known: string[], labels: string[] = []): string[
       k.has(w) ||
       k.has(ABBREV[w] ?? '') ||
       (/^\p{Lu}/u.test(t) && printed.has(w)) ||
-      (/^\p{Lu}/u.test(t) && prefixes.some((x) => x.length > w.length && x.startsWith(w)))
+      (/^\p{Lu}/u.test(t) &&
+        prefixes.some(
+          (x) =>
+            (x.length > w.length && x.startsWith(w)) ||
+            // and the other way: the panel abbreviates what the hand spells out (`ENV` for `Envelope`)
+            (x.length >= 3 && w.length > x.length && w.startsWith(x))
+        ))
     );
   };
   return (text.match(/\p{L}{3,}/gu) ?? []).filter((t) => !knows(t)).map((t) => t.toLowerCase());

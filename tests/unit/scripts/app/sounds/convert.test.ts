@@ -394,6 +394,20 @@ describe('toStepSpec', () => {
     expect(toStepSpec(j4, st, at(j4, st)).moved).toEqual(['VCA A 5, D 3: a slow wobble']);
   });
 
+  it('reads a word the hand spells out where the panel abbreviates it (Envelope for ENV)', () => {
+    const t5 = defOf('take-5');
+    const st: PresetStep = {
+      title: 'Amount',
+      module: 'env',
+      why: 'Amount.\n- Envelope 2 AMOUNT 3: louder',
+      set: { 'env2.amount': 3 },
+    };
+    expect(toStepSpec(t5, st, at(t5, st))).toMatchObject({
+      spec: { notes: { 'env2.amount': 'louder' } },
+      moved: [],
+    });
+  });
+
   it('takes prose that opens with A for prose, not a shorthand label', () => {
     const cs80 = defOf('cs-80');
     const st: PresetStep = {
