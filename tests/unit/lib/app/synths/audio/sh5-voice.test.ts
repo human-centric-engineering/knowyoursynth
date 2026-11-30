@@ -297,6 +297,15 @@ describe('envelope trigger sources lfo and none, and Envelope 3 its own', () => 
     expect(rms(own, ms(50), ms(400))).toBeGreaterThan(0.05);
   });
 
+  it('fires Envelope 3 from a trigger of its own', () => {
+    // Arrange + Act: Envelopes 1 and 2 on nothing, Envelope 3 on the note's trigger pulse
+    const own = onEnv3(['none', 'none', 'trig']);
+
+    // Assert: the pulse fires its attack, then it lets go, as a trigger does however long the key is held
+    expect(rms(own, 0, ms(15))).toBeGreaterThan(0.02);
+    expect(rms(own, ms(200), ms(400))).toBeLessThan(1e-3);
+  });
+
   it('fires Envelope 3 with Envelope 2 when it has no source of its own', () => {
     // Arrange + Act: Envelope 2 on nothing, Envelope 3 given no source
     const follows = onEnv3(['gate', 'none']);

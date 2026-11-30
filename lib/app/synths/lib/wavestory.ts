@@ -81,13 +81,14 @@ const STAGES: [StageId, string, string[]][] = [
   [
     'shape',
     'The shape itself',
-    ['osc.mix', 'osc.morph', 'osc.syncTo', 'osc.syncWeak', 'noise.color', 'noise.tone', 'ring'],
+    ['osc.mix', 'osc.morph', 'osc.syncTo', 'noise.color', 'noise.tone', 'ring'],
   ],
   [
     'pitch',
     'How often it repeats',
     [
       'osc.semi',
+      'osc.syncWeak',
       'osc.kbd',
       'osc.fixedNote',
       'tune',
@@ -416,6 +417,11 @@ function filterText(def: SynthDef, p: StoryParams): string {
       `${envName(def, f.envSrc || 'env1')} moves the cutoff by ${Math.abs(f.envAmt).toFixed(1)} octaves ${f.envAmt > 0 ? 'up' : 'down'} on each note, so hold a note and watch the corners ${f.envAmt > 0 ? 'sharpen and then soften' : 'soften'} as the envelope moves.`
     );
   if (p.hpf) bits.push(`there is also a high-pass stage before it, at ${hz(p.hpf.cutoff)}.`);
+  // the SH-5's band-pass beside it, when something is heard through it
+  if (p.bpf && routings(p).some((r) => r.src === 'bpf'))
+    bits.push(
+      `a band-pass filter beside it passes only a band round ${hz(p.bpf.cutoff)}, the hump in the middle of the harmonics that gives a vowel its colour.`
+    );
   return sentences(bits);
 }
 

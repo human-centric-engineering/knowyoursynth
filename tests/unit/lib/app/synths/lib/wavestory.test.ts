@@ -151,6 +151,20 @@ describe('waveStory — pitch and width', () => {
     expect(text).not.toContain('hard-synced');
   });
 
+  it('names the band-pass beside the filter only while something is heard through it', () => {
+    const quiet = withExtra((p) => ({ ...p, bpf: { cutoff: 800, res: 0.5 } }));
+    const heard = withExtra((p) => ({
+      ...p,
+      bpf: { cutoff: 800, res: 0.5 },
+      routes: [{ src: 'bpf', dst: 'vcaIn', amt: 1 }],
+    }));
+    const text = (def: typeof quiet) =>
+      waveStory(def, def.init, [], 0).stages.find((s) => s.id === 'filter')?.text ?? '';
+
+    expect(text(quiet)).not.toContain('band-pass');
+    expect(text(heard)).toContain('band-pass filter beside it passes only a band round 800 Hz');
+  });
+
   it('reports the gap in semitones for a wide, non-octave spread', () => {
     const def = makeMiniD();
     const story = waveStory(def, { ...def.init, 'mix.osc2': 5, 'osc2.detune': 7 }, [], 0);

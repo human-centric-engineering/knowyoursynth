@@ -867,6 +867,12 @@ function createVoice(
   // The band-pass filter beside the main one (EngineParams `bpf`): its two integrators
   let bpfI1 = 0,
     bpfI2 = 0;
+  // its centre (as a log) and damping, smoothed towards the panel's as the main filter's cutoff is, so a knob sweeps it
+  let bpfLog = Math.log(1000),
+    bpfLogT = bpfLog,
+    bpfK = 1,
+    bpfKT = 1,
+    bpfLive = false;
   let cutLog = Math.log(1000),
     cutLogT = cutLog,
     res = 0,
@@ -2407,18 +2413,23 @@ function createVoice(
     // `bpf` (SH-5): a band-pass of its own, dest `bpfIn` → signal `bpf`; a Q of 0.7 at `res` 0 to about 15 at 1, and its
     // peak at unit gain (the SVF's band-pass times k)
     const bpfP = p.bpf || null;
-    const bpfHz = bpfP && Number.isFinite(bpfP.cutoff) ? bpfP.cutoff : 1000;
-    const bpfRes = bpfP && Number.isFinite(bpfP.res) ? bpfP.res : 0;
-    const bpfG = bpfP ? Math.tan((Math.PI * Math.min(Math.max(bpfHz, 20), sr * 0.45)) / sr) : 0;
-    const bpfK = bpfP ? 1 / (0.7 * Math.pow(22, Math.min(Math.max(bpfRes, 0), 1))) : 0;
+    if (bpfP) {
+      const hzT = Number.isFinite(bpfP.cutoff) ? bpfP.cutoff : 1000;
+      const resT = Number.isFinite(bpfP.res) ? bpfP.res : 0;
+      bpfLogT = Math.log(Math.min(Math.max(hzT, 20), sr * 0.45));
+      bpfKT = 1 / (0.7 * Math.pow(22, Math.min(Math.max(resT, 0), 1)));
+      // switched on, it starts where the panel is rather than sweeping there
+      if (!bpfLive) {
+        bpfLog = bpfLogT;
+        bpfK = bpfKT;
+      }
+    }
+    bpfLive = !!bpfP;
     // with no band-pass, nothing a route reads from it lingers
     if (!bpfP) {
       S[SI.bpf] = 0;
       bpfI1 = bpfI2 = 0;
     }
-    const bpfA1 = bpfP ? 1 / (1 + bpfG * (bpfG + bpfK)) : 0,
-      bpfA2 = bpfG * bpfA1,
-      bpfA3 = bpfG * bpfA2;
     const rvOn = !!rv.on,
       rvMix = rv.mix || 0,
       rvFb = rv.decay == null ? 0.82 : rv.decay,
@@ -2894,9 +2905,13 @@ function createVoice(
               // and leaves it free between them
               let at = o.phase - since;
               if (at < 0) at += 1;
-              if (at < o.syncW) o.phase -= WEAK_PULL * at;
-              else if (at > 1 - o.syncW) {
+              if (at < o.syncW) {
+                o.phase -= WEAK_PULL * at;
+                // an oscillator synced to this one reads when its cycle began from here
+                if (o.wrapped) o.wrapFrac = o.phase / o.inc;
+              } else if (at > 1 - o.syncW) {
                 o.phase += WEAK_PULL * (1 - at);
+                if (o.wrapped) o.wrapFrac = o.phase / o.inc;
                 // pulled forward over its cycle's end, it starts the next one a little early: a wrap like any other
                 if (o.phase >= 1) {
                   o.phase -= 1;
@@ -3234,9 +3249,16 @@ function createVoice(
 
         // ── band-pass filter beside the main one (`bpf`), on this sample's sources as the main filter is ──
         if (bpfP) {
-          const v3 = Math.tanh(ev(DI.bpfIn) * 0.8) - bpfI2;
-          const bp = bpfA1 * bpfI1 + bpfA2 * v3;
-          const lp = bpfI2 + bpfA2 * bpfI1 + bpfA3 * v3;
+          bpfLog += (bpfLogT - bpfLog) * sm;
+          bpfK += (bpfKT - bpfK) * sm;
+          const g = Math.tan((Math.PI * Math.exp(bpfLog)) / sr);
+          const a1 = 1 / (1 + g * (g + bpfK)),
+            a2 = g * a1,
+            a3 = g * a2;
+          // a DC floor far below hearing keeps the resonant states out of the slow subnormal range once it goes quiet
+          const v3 = Math.tanh(ev(DI.bpfIn) * 0.8) + 1e-18 - bpfI2;
+          const bp = a1 * bpfI1 + a2 * v3;
+          const lp = bpfI2 + a2 * bpfI1 + a3 * v3;
           bpfI1 = 2 * bp - bpfI1;
           bpfI2 = 2 * lp - bpfI2;
           S[SI.bpf] = bp * bpfK * 1.25;
