@@ -356,7 +356,7 @@
         {
           "title": "Sawtooth, filter low",
           "module": "osc",
-          "why": "Start from the plain acid voice: one sawtooth and a filter that is mostly closed. CUT OFF FREQ 3 (about 450 Hz)\n- WAVEFORM Sawtooth: every harmonic, so the filter has plenty to work on.\n- CUT OFF FREQ 3 · 455 Hz: dark between notes.\n- RESONANCE 3\n- ENV MOD 2\n- DECAY 3 · 400 ms\n- Listen for: a dull, thudding line. The tied notes on the first and ninth steps last twice as long as the rest.",
+          "why": "Start from the plain acid voice: one sawtooth and a filter that is mostly closed.\n- WAVEFORM Sawtooth: every harmonic, so the filter has plenty to work on.\n- CUT OFF FREQ 3 · 455 Hz: dark between notes.\n- RESONANCE 3\n- ENV MOD 2\n- DECAY 3 · 400 ms\n- Listen for: a dull, thudding line. The tied notes on the first and ninth steps last twice as long as the rest.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3,
@@ -482,7 +482,7 @@
         {
           "title": "Open it by hand",
           "module": "filter",
-          "why": "Records like this are performed on CUT OFF FREQ, opening the filter over many bars. Set a middle point to hear where it is heading. CUT OFF FREQ 4 (about 650 Hz).\n- CUT OFF FREQ 4 · 644 Hz\n- Listen for: the whole line gets brighter and harder. Keep turning towards 7 and it starts to scream.",
+          "why": "Records like this are performed on CUT OFF FREQ, opening the filter over many bars. Set a middle point to hear where it is heading.\n- CUT OFF FREQ 4 · 644 Hz\n- Listen for: the whole line gets brighter and harder. Keep turning towards 7 and it starts to scream.",
           "set": {
             "filter.cutoff": 4
           }
@@ -631,7 +631,7 @@
         {
           "title": "Sawtooth, middle filter",
           "module": "osc",
-          "why": "A sawtooth with the filter half open, so the notes are bright enough to carry a melody. CUT OFF FREQ 4 (about 650 Hz).\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 4 · 644 Hz\n- Listen for: the shape of the riff, with its gaps and off-beat notes.",
+          "why": "A sawtooth with the filter half open, so the notes are bright enough to carry a melody.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 4 · 644 Hz\n- Listen for: the shape of the riff, with its gaps and off-beat notes.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 4
@@ -1050,7 +1050,7 @@
         {
           "title": "Sawtooth, filter half closed",
           "module": "osc",
-          "why": "A sawtooth through a filter set fairly low, so the arpeggio is warm rather than buzzy. CUT OFF FREQ 4 (about 650 Hz).\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 4 · 644 Hz\n- RESONANCE 3\n- ENV MOD 4\n- DECAY 4 · 500 ms\n- Listen for: the broken chord going up and down. The notes are evenly spaced eighth notes.",
+          "why": "A sawtooth through a filter set fairly low, so the arpeggio is warm rather than buzzy.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 4 · 644 Hz\n- RESONANCE 3\n- ENV MOD 4\n- DECAY 4 · 500 ms\n- Listen for: the broken chord going up and down. The notes are evenly spaced eighth notes.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 4,
@@ -1140,7 +1140,7 @@
         {
           "title": "Low, gentle filter",
           "module": "filter",
-          "why": "The filter is low with little resonance and a small sweep, so each note has a soft start and no squelch. CUT OFF FREQ 3 (about 450 Hz).\n- CUT OFF FREQ 3 · 455 Hz\n- RESONANCE 1\n- ENV MOD 2\n- Listen for: a round, muted pulse that does not draw attention.",
+          "why": "The filter is low with little resonance and a small sweep, so each note has a soft start and no squelch.\n- CUT OFF FREQ 3 · 455 Hz\n- RESONANCE 1\n- ENV MOD 2\n- Listen for: a round, muted pulse that does not draw attention.",
           "set": {
             "filter.cutoff": 3,
             "filter.res": 1,
@@ -1561,7 +1561,7 @@
         {
           "title": "Sawtooth, filter low",
           "module": "osc",
-          "why": "A sawtooth with a low cutoff gives a dark, heavy note. CUT OFF FREQ 3 (about 450 Hz).\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3 · 455 Hz\n- RESONANCE 3\n- ENV MOD 4\n- DECAY 4 · 500 ms\n- Listen for: a slow line on E that keeps reaching up to A and falling back.",
+          "why": "A sawtooth with a low cutoff gives a dark, heavy note.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3 · 455 Hz\n- RESONANCE 3\n- ENV MOD 4\n- DECAY 4 · 500 ms\n- Listen for: a slow line on E that keeps reaching up to A and falling back.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3,
@@ -1663,7 +1663,7 @@
         {
           "title": "Sawtooth, filter low",
           "module": "osc",
-          "why": "The usual acid start: one sawtooth and a mostly closed filter. CUT OFF FREQ 3 (about 450 Hz).\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3 · 455 Hz\n- RESONANCE 3\n- ENV MOD 4\n- DECAY 4 · 500 ms\n- Listen for: a busy line on A, climbing through D, E flat and E.",
+          "why": "The usual acid start: one sawtooth and a mostly closed filter.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3 · 455 Hz\n- RESONANCE 3\n- ENV MOD 4\n- DECAY 4 · 500 ms\n- Listen for: a busy line on A, climbing through D, E flat and E.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3,

@@ -338,6 +338,37 @@ describe('toStepSpec', () => {
     expect(moved).toEqual([]);
   });
 
+  it('takes a line of positions for the envelope it fits best, when both envelopes are set', () => {
+    // `VCA A 0, D 4.5, S 3, R 3.5` matches all four of the loudness envelope's positions, one of the filter's
+    const j4 = defOf('jupiter-4');
+    const st: PresetStep = {
+      title: 'Both',
+      module: 'amp',
+      why: 'Both.\n- VCA A 0, D 4.5, S 3, R 3.5: a quick note.',
+      set: {
+        'env_f.attack': 0,
+        'env_f.decay': 7,
+        'env_a.attack': 0,
+        'env_a.decay': 4.5,
+        'env_a.sustain': 3,
+        'env_a.release': 3.5,
+      },
+    };
+    expect(toStepSpec(j4, st, at(j4, st)).spec.notes).toEqual({ 'env_a.release': 'a quick note.' });
+  });
+
+  it('takes one control given by its label for shorthand, and a figure after about to its rounding', () => {
+    const cs80 = defOf('cs-80');
+    const st: PresetStep = {
+      title: 'One',
+      module: 'filter',
+      why: 'One.\n- D 2.5 s: a slow fall\n- about 2.6 s, D: still',
+      set: { 'ch1.fd': 8 },
+    };
+    const { spec } = toStepSpec(cs80, st, at(cs80, st));
+    expect(spec.notes).toEqual({ 'ch1.fd': 'a slow fall' });
+  });
+
   it('takes prose that opens with A for prose, not a shorthand label', () => {
     const cs80 = defOf('cs-80');
     const st: PresetStep = {

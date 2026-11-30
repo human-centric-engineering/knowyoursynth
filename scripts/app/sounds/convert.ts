@@ -100,6 +100,8 @@ function nameGroups(def: SynthDef, id: string): string[][] {
     .split('.')
     .pop()
     ?.replace(/([a-z])([A-Z])/g, '$1 $2')
+    .replace(/([a-zA-Z])(\d)/g, '$1 $2')
+    .replace(/(\d)([a-zA-Z])/g, '$1 $2')
     .replace(/[_-]/g, ' ');
   return [printed, clean([tail])];
 }
@@ -211,7 +213,10 @@ const ABBREV: Record<string, string | undefined> = {
 /** What a line about a control may print of it: its names, its options, and what the writer prints for it. */
 function knownOf(def: SynthDef, id: string, v: unknown, values?: ControlValues): string[] {
   const c = def.controls.find((x) => x.id === id);
-  const options = c && 'options' in c ? (c.options ?? []).map((o) => o.label ?? String(o.v)) : [];
+  // its options as the panel prints them, and their own values, which a lesson written before a control had names
+  // for them printed (`Key assignment uni1`)
+  const options =
+    c && 'options' in c ? (c.options ?? []).flatMap((o) => [o.label ?? '', String(o.v)]) : [];
   let shown = '';
   if (values && (typeof v === 'number' || typeof v === 'string' || typeof v === 'boolean'))
     shown = readout(def, id, v, values);
@@ -258,8 +263,12 @@ const strayNumbers = (text: string, known: string[]): string[] => {
       if (dot >= 0) return Math.abs(n - x) <= 10 ** -(s.length - dot - 1) + 1e-9;
       if (Math.abs(x) < 10) return false;
       const zeros = s.length - s.replace(/0+$/, '').length;
-      if (!zeros) return approx && Math.abs(n - x) <= 1;
+      // a whole number of three figures or more is the readout's within one (275 Hz for 276 Hz); one of two, only
+      // where the hand says about
+      if (!zeros) return (approx || s.length >= 3) && Math.abs(n - x) <= 1;
       const place = 10 ** zeros;
+      // after `about`, any round figure within 5 % (about 450 Hz for 455 Hz); else the readout's rounding at its zeros
+      if (approx && Math.abs(n - x) <= 0.05 * Math.abs(x)) return true;
       return Math.round(x / place) * place === n && Math.abs(n - x) <= 0.05 * Math.abs(x);
     });
   };
@@ -285,6 +294,27 @@ function panelWords(def: SynthDef): string[] {
 
 /** A control's position as a known number (`5`), or nothing: a raw switch value (`sq`, `true`) is no word of the lesson. */
 const positionOf = (v: unknown): string => (typeof v === 'number' ? String(v) : '');
+
+/**
+ * The controls of the commonest group among these (by id, `env_a` of `env_a.decay`), in their order: a line about
+ * one envelope's A D S R is that envelope's, though the other's positions match too.
+ */
+function biggestGroup(ids: string[]): string[] {
+  const group = (id: string) => id.split('.')[0];
+  const count = new Map<string, number>();
+  for (const id of ids) count.set(group(id), (count.get(group(id)) ?? 0) + 1);
+  const top = Math.max(0, ...count.values());
+  const winners = [...count.entries()].filter(([, n]) => n === top).map(([g]) => g);
+  // a tie keeps them all: nothing tells the groups apart
+  return winners.length === 1 ? ids.filter((id) => group(id) === winners[0]) : ids;
+}
+
+/**
+ * A line's text without its bracketed figures: the hand's own readouts of a position it gives (`R 6.8 (1.2 s)`),
+ * which the writer prints again from the definition. Their words still count (`(9.3 steps a second)` is kept).
+ */
+const unbracketed = (text: string): string =>
+  text.replace(/\(([^)]*)\)/g, (_, inner: string) => inner.replace(/[\d.]+/g, ''));
 
 /** A jack's names, as a line about a cable may print them. */
 const jackNames = (def: SynthDef, id: string): string[] => {
@@ -433,7 +463,10 @@ export function toStepSpec(
       positionOf(st.set?.[id]),
     ]);
     // words may be any the panel prints (`Loudness ATTACK`); numbers must be the step's own
-    if (leftover(head, known, panelWords(def)).length || strayNumbers(head, known).length)
+    if (
+      leftover(head, known, panelWords(def)).length ||
+      strayNumbers(unbracketed(head), known).length
+    )
       return null;
     const nums = new Set((head.match(/\d+(?:\.\d+)?/g) ?? []).map(Number));
     const tokens = (id: string) =>
@@ -461,11 +494,18 @@ export function toStepSpec(
     // A line in the panel's printed shorthand (`VCA A 0, D 4.5 (280 ms), S 3, R 3.5`), where the controls carry long
     // names the text does not use: every word and number already the step's or the panel's, and the positions of two
     // or more of its controls given; the last of them.
-    const byPosition = on.filter((id) => {
-      const v = st.set?.[id];
-      return typeof v === 'number' && nums.has(v);
-    });
-    return byPosition.length >= 2 ? byPosition[byPosition.length - 1] : null;
+    // Each position must follow a short label in capitals (`D 4.5`), two or more distinct ones; and where two groups
+    // of controls match (both envelopes' A D S R), the larger is the line's.
+    const atLabel = (v: number) =>
+      new RegExp(`(?:^|[\\s,(])[A-Z][A-Z0-9-]{0,4} ${escapeRe(String(v))}(?![\\d.])`).test(head);
+    const byPosition = biggestGroup(
+      on.filter((id) => {
+        const v = st.set?.[id];
+        return typeof v === 'number' && atLabel(v);
+      })
+    );
+    const distinct = new Set(byPosition.map((id) => st.set?.[id]));
+    return distinct.size >= 2 ? byPosition[byPosition.length - 1] : null;
   };
   readouts.forEach((l, k) => {
     const { head, note } = splitNote(l);
@@ -518,7 +558,9 @@ export function toStepSpec(
               new RegExp(`(?:^|[\\s,(])${escapeRe(w)} ${escapeRe(hit(id) ?? '')}`, 'i').test(head)
             )
       );
-      if (byValue.length < 2 && !(labelled && !extra)) {
+      // one control given by its label (`R 3.5: notes hang on`) is shorthand too, in a line of nothing else
+      const oneByLabel = byValue.length === 1 && givenByLabel(byValue[0]);
+      if (byValue.length < 2 && !((labelled || oneByLabel) && !extra)) {
         // A restatement in the hand's own abbreviations (`911 (1): T1 0, T2 10, E SUS 10, T3 0: held open`): every
         // word a name of a control the step sets and every number one of their names, positions or readouts. The
         // writer prints all of it again; the note goes on the last control the line gives by name and position.
@@ -530,10 +572,11 @@ export function toStepSpec(
         move(l);
         return;
       }
-      if (extra || strayNumbers(head, known).length) move(head);
+      if (extra || strayNumbers(unbracketed(head), known).length) move(head);
       // on a control no line names, so a later line's own note stays with it
       // (when every one is named on a line of its own, that line's note is the control's: this one goes to the intro)
-      const unnamed = byValue.filter((id) => !named.has(id));
+      // (a control named on a line already read is free to take it: no later line of its own will want the place)
+      const unnamed = biggestGroup(byValue).filter((id) => !named.has(id) || lineOf[id] < k);
       if (note) {
         if (unnamed.length) place(unnamed, note, move);
         else move(note);
@@ -549,7 +592,7 @@ export function toStepSpec(
     ]);
     if (
       leftover(head, known, values ? panelWords(def) : []).length ||
-      (values && strayNumbers(head, known).length)
+      (values && strayNumbers(unbracketed(head), known).length)
     )
       move(head);
     if (note) place(mine, note, move);

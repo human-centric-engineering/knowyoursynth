@@ -74,7 +74,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'ENV-1 opens the filter',
         module: 'env',
-        why: 'ENV-1 is an ADSR (attack, decay, sustain, release) that runs on every note. Here it pushes the cutoff up and lets it settle: the “blat” of a brass section. ENV MOD 5.5 (55 %), selector at ENV-1. A 2.5 (19 ms): quick but not instant, like a breath. D 5 (320 ms): the length of the bite.',
+        why: 'ENV-1 is an ADSR (attack, decay, sustain, release) that runs on every note. Here it pushes the cutoff up and lets it settle: the “blat” of a brass section. ENV MOD 5.5 (55 %), selector at ENV-1.',
         set: {
           'vcf.env': 5.5,
           'env1.attack': 2.5,
@@ -84,6 +84,8 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'vcf.env': 'how far the envelope opens the filter.',
+          'env1.attack': 'quick but not instant, like a breath.',
+          'env1.decay': 'the length of the bite.',
           'env1.release':
             'held chords stay a little brighter than at rest, and close quickly after you let go.',
         },
@@ -92,12 +94,17 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Shape the loudness',
         module: 'amp',
-        why: 'ENV-2 shapes the volume. Brass stabs want full level while held and a clean stop. A 1.5 (6 ms): fast, so the chord lands on the beat. S 10 (100 %): held chords stay at full level, so D does nothing. R 3.5 (100 ms): short, so each stab stops soon after you lift your hands.',
+        why: 'ENV-2 shapes the volume. Brass stabs want full level while held and a clean stop.',
         set: {
           'env2.attack': 1.5,
           'env2.decay': 4,
           'env2.sustain': 10,
           'env2.release': 3.5,
+        },
+        notes: {
+          'env2.attack': 'fast, so the chord lands on the beat.',
+          'env2.sustain': 'held chords stay at full level, so D does nothing.',
+          'env2.release': 'short, so each stab stops soon after you lift your hands.',
         },
         listen: 'the gaps between the stabs. Turn R up to 6 and hear them blur.',
       },
@@ -306,12 +313,17 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Swell in, fade out',
         module: 'amp',
-        why: 'ENV-2 makes each chord swell in like a string section and fade over a second or two. A 6.5 (500 ms): a gentle swell. S 10: full level while held. R 7 (1.3 s): chords hang over into the next.',
+        why: 'ENV-2 makes each chord swell in like a string section and fade over a second or two.',
         set: {
           'env2.attack': 6.5,
           'env2.decay': 5,
           'env2.sustain': 10,
           'env2.release': 7,
+        },
+        notes: {
+          'env2.attack': 'a gentle swell.',
+          'env2.sustain': 'full level while held.',
+          'env2.release': 'chords hang over into the next.',
         },
         listen: 'each new chord rising in while the last one fades.',
       },
@@ -918,7 +930,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Fade in and out',
         module: 'amp',
-        why: 'Slow envelopes keep the wind from starting and stopping abruptly. ENV-2 A 7.5 (1 s), S 10, R 8.',
+        why: 'Slow envelopes keep the wind from starting and stopping abruptly.',
         set: {
           'env2.attack': 7.5,
           'env2.decay': 5,
@@ -1144,7 +1156,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'VCO-2 as a modulator',
         module: 'osc',
-        why: 'LOW FREQ drops VCO-2 to a few cycles a second, and CROSS MOD lets it move VCO-1. VCO-2 NORMAL/LOW FREQ at LOW FREQ, WAVEFORM sine, RANGE 22 (about 3.6 Hz).',
+        why: 'LOW FREQ drops VCO-2 to a few cycles a second, and CROSS MOD lets it move VCO-1.',
         set: {
           'vco2.lowFreq': true,
           'vco2.wave': 'sine',
@@ -1233,7 +1245,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Vibrato that rises',
         module: 'mod',
-        why: 'The performance LFO is a second, sine LFO for playing vibrato. RISE TIME 6 (about 0.9 s)',
+        why: 'The performance LFO is a second, sine LFO for playing vibrato.',
         set: {
           'plfo.on': true,
           'plfo.vco': true,

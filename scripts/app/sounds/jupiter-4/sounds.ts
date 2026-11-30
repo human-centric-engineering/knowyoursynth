@@ -174,7 +174,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Swell in, fade out',
         module: 'amp',
-        why: 'The VCA envelope shapes each chord’s volume like a string section. VCA A 6.3 (360 ms), D 5, S 10, R 6.8 (1.2 s): chords take a moment to rise and fade over about a second.',
+        why: 'The VCA envelope shapes each chord’s volume like a string section.',
         set: {
           'env_a.attack': 6.3,
           'env_a.decay': 5,
@@ -183,6 +183,7 @@ export const SOUNDS: SoundSpec[] = [
           'ens.on': true,
         },
         notes: {
+          'env_a.release': 'chords take a moment to rise and fade over about a second.',
           'ens.on': 'the stereo chorus thickens and widens the chord.',
         },
         listen: 'chord changes overlapping smoothly. Set A to 0 to hear it start like an organ.',
@@ -265,12 +266,15 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Tight notes',
         module: 'amp',
-        why: 'A bass that drives a track wants notes that hit at once and stop clean. VCA A 0, D 5, S 9, R 2.5 (75 ms): full level at once, held, and gone soon after you let go.',
+        why: 'A bass that drives a track wants notes that hit at once and stop clean.',
         set: {
           'env_a.attack': 0,
           'env_a.decay': 5,
           'env_a.sustain': 9,
           'env_a.release': 2.5,
+        },
+        notes: {
+          'env_a.release': 'full level at once, held, and gone soon after you let go.',
         },
         listen: 'the gaps in a fast line. Raise R and the notes run together.',
       },
@@ -336,7 +340,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The brass bite',
         module: 'env',
-        why: 'The filter envelope pushes the cutoff up at the start of each chord and lets it settle: the brassy attack. Filter A 3 (24 ms), D 5.5 (560 ms), S 4, R 4: a quick swell, then down to a held brightness.',
+        why: 'The filter envelope pushes the cutoff up at the start of each chord and lets it settle: the brassy attack.',
         set: {
           'vcf.envMod': 5,
           'env_f.attack': 3,
@@ -350,6 +354,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'vcf.envMod': 'how far it opens the filter.',
+          'env_f.release': 'a quick swell, then down to a held brightness.',
           'env_a.release': 'full level held, a short tail.',
         },
         listen: 'stabs that bark and then darken. Set ENV MOD to 0 to hear the bite go.',
@@ -408,7 +413,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A resonant filter',
         module: 'filter',
-        why: 'High resonance turns each change of cutoff into an audible “bloop”. LPF CUTOFF 5.5 (770 Hz)',
+        why: 'High resonance turns each change of cutoff into an audible “bloop”.',
         set: {
           'vcf.cutoff': 5.5,
           'vcf.res': 8,
@@ -422,7 +427,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Random steps on the cutoff',
         module: 'mod',
-        why: 'The sample-and-hold makes the random steps. It lives in the MODIFIER section, so it plays live over any sound. TRIG RATE 6.8 (7 Hz)',
+        why: 'The sample-and-hold makes the random steps. It lives in the MODIFIER section, so it plays live over any sound.',
         set: {
           'trig.vcfMod': 6,
           'trig.rate': 6.8,
@@ -508,7 +513,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Thin out the bottom',
         module: 'filter',
-        why: 'The high-pass filter takes the body out, leaving the snap. HPF CUTOFF 4 (275 Hz)',
+        why: 'The high-pass filter takes the body out, leaving the snap.',
         set: {
           'hpf.cutoff': 4,
           'vcf.cutoff': 6,
@@ -529,12 +534,15 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A short note',
         module: 'amp',
-        why: 'Like a struck string, each note dies away on its own. VCA A 0, D 5.5 (560 ms), S 0, R 3 (100 ms): the note fades within half a second and stops quickly when let go.',
+        why: 'Like a struck string, each note dies away on its own.',
         set: {
           'env_a.attack': 0,
           'env_a.decay': 5.5,
           'env_a.sustain': 0,
           'env_a.release': 3,
+        },
+        notes: {
+          'env_a.release': 'the note fades within half a second and stops quickly when let go.',
         },
         listen: 'short, choppy chords. Raise S for an organ-like hold.',
       },
@@ -599,7 +607,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Dark and slow',
         module: 'filter',
-        why: 'The filter keeps the pad behind everything else, and a slow filter envelope lifts it as each chord grows. Filter A 7 (575 ms), D 7, S 6, R 7.',
+        why: 'The filter keeps the pad behind everything else, and a slow filter envelope lifts it as each chord grows.',
         set: {
           'vcf.cutoff': 4.8,
           'vcf.envMod': 3,
@@ -616,7 +624,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Swell and spread',
         module: 'amp',
-        why: 'Long VCA times and the ensemble turn the chord into a pad. VCA A 7.5 (840 ms), D 6, S 9, R 7.6 (2.4 s).',
+        why: 'Long VCA times and the ensemble turn the chord into a pad.',
         set: {
           'env_a.attack': 7.5,
           'env_a.decay': 6,
@@ -770,7 +778,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Blow each note open',
         module: 'filter',
-        why: 'A sax gets brighter as the player blows harder. The filter envelope opens the tone at the start of each note and lets it settle. HPF CUTOFF 2.5 (140 Hz)',
+        why: 'A sax gets brighter as the player blows harder. The filter envelope opens the tone at the start of each note and lets it settle.',
         set: {
           'vcf.cutoff': 4.8,
           'vcf.envMod': 4,
@@ -926,7 +934,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A howling filter',
         module: 'filter',
-        why: 'Resonance picks out a narrow band of the noise, which sounds like wind whistling. LFO MOD 6, LFO RATE 2.2 (0.23 Hz)',
+        why: 'Resonance picks out a narrow band of the noise, which sounds like wind whistling.',
         set: {
           'vcf.cutoff': 5.4,
           'vcf.res': 7.5,
@@ -1145,7 +1153,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Slow envelopes',
         module: 'env',
-        why: 'Slow times turn the dip into a long swell. Filter A 7.5 (840 ms), D 6, S 7, R 7.',
+        why: 'Slow times turn the dip into a long swell.',
         set: {
           'env_f.attack': 7.5,
           'env_f.decay': 6,
