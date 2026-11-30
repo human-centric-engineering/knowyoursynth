@@ -317,6 +317,27 @@ describe('toStepSpec', () => {
     expect(toStepSpec(cs80, cut, at(cs80, cut)).moved).toEqual(['A 500 ms, D 2.5 s, 1000 Hz']);
   });
 
+  it('reads the panel’s printed shorthand for controls with long names, by their positions', () => {
+    // the Jupiter-4's envelope knobs are named `Loudness envelope attack`…; its panel prints VCA A, D, S, R
+    const j4 = defOf('jupiter-4');
+    const st: PresetStep = {
+      title: 'Short',
+      module: 'amp',
+      why: 'Short.\n- VCA A 0, D 4.5 (280 ms), S 3, R 3.5: a quick note.\n- ENV MOD 5.5: how far.',
+      set: {
+        'env_a.attack': 0,
+        'env_a.decay': 4.5,
+        'env_a.sustain': 3,
+        'env_a.release': 3.5,
+        'vcf.envMod': 5.5,
+      },
+    };
+    const { spec, moved } = toStepSpec(j4, st, at(j4, st));
+    // and `envMod` reads `env mod`
+    expect(spec.notes).toEqual({ 'env_a.release': 'a quick note.', 'vcf.envMod': 'how far.' });
+    expect(moved).toEqual([]);
+  });
+
   it('takes prose that opens with A for prose, not a shorthand label', () => {
     const cs80 = defOf('cs-80');
     const st: PresetStep = {

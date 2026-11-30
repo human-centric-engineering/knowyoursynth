@@ -47,7 +47,7 @@
         {
           "title": "A bite at the start",
           "module": "filter",
-          "why": "The filter envelope opens the cutoff a little on each note, then settles.\n- UPPER CUTOFF FREQ 100: a touch darker than wide open.\n- UPPER RESONANCE 20: a slight edge at the cutoff.\n- UPPER FILTER ENVELOPE DEPTH +20, D 60, S 80: a short lift at the front of each note.\n- Listen for: each note speaking a little brighter as it starts.",
+          "why": "The filter envelope opens the cutoff a little on each note, then settles.\n- UPPER CUTOFF FREQ 100 · 4.6 kHz: a touch darker than wide open.\n- UPPER RESONANCE 20: a slight edge at the cutoff.\n- UPPER FILTER ENVELOPE DEPTH +20: a short lift at the front of each note.\n- UPPER FILTER ENVELOPE D 60 · 110 ms\n- UPPER FILTER ENVELOPE S 80\n- Listen for: each note speaking a little brighter as it starts.",
           "set": {
             "up.cutoff": 100,
             "up.res": 20,
@@ -59,7 +59,7 @@
         {
           "title": "Echoes from side to side",
           "module": "fx",
-          "why": "The delay is part of the trance lead sound.\n- UPPER DELAY TYPE PANNING L>R: the echoes bounce between the speakers.\n- UPPER DELAY TIME 70, FEEDBACK 50, LEVEL 60: a few clear repeats behind the dry sound.\n- UPPER AMP ENVELOPE R 50: each note rings on a little.\n- Listen for: the line filling out with echoes between the notes.",
+          "why": "The delay is part of the trance lead sound.\n- UPPER DELAY TYPE PANNING L>R: the echoes bounce between the speakers.\n- UPPER DELAY TIME 70: a few clear repeats behind the dry sound.\n- UPPER DELAY FEEDBACK 50\n- UPPER DELAY LEVEL 60\n- UPPER AMP ENVELOPE R 50 · 57 ms: each note rings on a little.\n- Listen for: the line filling out with echoes between the notes.",
           "set": {
             "up.dlyType": "panLR",
             "up.dlyTime": 70,
@@ -127,7 +127,7 @@
         {
           "title": "A thick super saw",
           "module": "osc",
-          "why": "One super saw is already an ensemble.\n- UPPER OSC 1 WAVEFORM SUPER SAW.\n- UPPER OSC 1 CONTROL 1 70: spread enough to shimmer.\n- UPPER OSC 1 CONTROL 2 100: the side saws well up.\n- Listen for: chords that move and beat on their own.",
+          "why": "One super saw is already an ensemble.\n- UPPER OSC 1 WAVEFORM SUPER SAW\n- UPPER OSC 1 CONTROL 1 70: spread enough to shimmer.\n- UPPER OSC 1 CONTROL 2 100: the side saws well up.\n- Listen for: chords that move and beat on their own.",
           "set": {
             "up.osc1Wave": "superSaw",
             "up.osc1Ctl1": 70,
@@ -137,7 +137,7 @@
         {
           "title": "Fade it in and out",
           "module": "env",
-          "why": "The amp envelope makes it a pad.\n- UPPER AMP ENVELOPE A 80: each chord swells in.\n- UPPER AMP ENVELOPE R 85: a long tail, so the chords overlap.\n- Listen for: soft beginnings and long, melting endings.",
+          "why": "The amp envelope makes it a pad.\n- UPPER AMP ENVELOPE A 80 · 430 ms: each chord swells in.\n- UPPER AMP ENVELOPE R 85 · 600 ms: a long tail, so the chords overlap.\n- Listen for: soft beginnings and long, melting endings.",
           "set": {
             "up.aA": 80,
             "up.aR": 85
@@ -146,7 +146,7 @@
         {
           "title": "Darken and widen it",
           "module": "fx",
-          "why": "A lower cutoff and the chorus make it sit behind everything else.\n- UPPER CUTOFF FREQ 85: warm rather than bright.\n- UPPER MULTI-FX SUPER CHORUS SLW at LEVEL 90: a slow, wide chorus.\n- Listen for: the pad spreading out across the speakers.",
+          "why": "A lower cutoff and the chorus make it sit behind everything else.\n- UPPER CUTOFF FREQ 85 · 2.0 kHz: warm rather than bright.\n- UPPER MULTI-FX TYPE SUPER CHORUS SLW: a slow, wide chorus.\n- UPPER MULTI-FX LEVEL 90\n- Listen for: the pad spreading out across the speakers.",
           "set": {
             "up.cutoff": 85,
             "up.mfxType": "chorusSlow",
@@ -199,7 +199,7 @@
         {
           "title": "Super saw",
           "module": "osc",
-          "why": "Start from a medium super saw.\n- UPPER OSC 1 WAVEFORM SUPER SAW.\n- UPPER OSC 1 CONTROL 1 60, CONTROL 2 90.\n- Listen for: the thick saw stack, still held.",
+          "why": "Start from a medium super saw.\n- UPPER OSC 1 WAVEFORM SUPER SAW\n- UPPER OSC 1 CONTROL 1 60\n- UPPER OSC 1 CONTROL 2 90\n- Listen for: the thick saw stack, still held.",
           "set": {
             "up.osc1Wave": "superSaw",
             "up.osc1Ctl1": 60,
@@ -209,7 +209,7 @@
         {
           "title": "Make it die away",
           "module": "env",
-          "why": "With no sustain the note fades by itself.\n- UPPER AMP ENVELOPE D 72: a short decay.\n- UPPER AMP ENVELOPE S 0: nothing held.\n- UPPER AMP ENVELOPE R 55.\n- Listen for: short notes even when the key is held.",
+          "why": "With no sustain the note fades by itself.\n- UPPER AMP ENVELOPE D 72 · 250 ms: a short decay.\n- UPPER AMP ENVELOPE S 0: nothing held.\n- UPPER AMP ENVELOPE R 55 · 80 ms\n- Listen for: short notes even when the key is held.",
           "set": {
             "up.aD": 72,
             "up.aS": 0,
@@ -219,7 +219,7 @@
         {
           "title": "Snap the filter",
           "module": "filter",
-          "why": "The filter envelope opens the cutoff for an instant.\n- UPPER CUTOFF FREQ 45: closed down to start with.\n- UPPER FILTER ENVELOPE DEPTH +40: a big jump open on each note.\n- UPPER FILTER ENVELOPE D 62, S 0, R 50: then straight back down.\n- Listen for: a bright click at the start of each note: the pluck.",
+          "why": "The filter envelope opens the cutoff for an instant.\n- UPPER CUTOFF FREQ 45 · 231 Hz: closed down to start with.\n- UPPER FILTER ENVELOPE DEPTH +40: a big jump open on each note.\n- UPPER FILTER ENVELOPE D 62 · 130 ms: then straight back down.\n- UPPER FILTER ENVELOPE S 0\n- UPPER FILTER ENVELOPE R 50 · 57 ms\n- Listen for: a bright click at the start of each note: the pluck.",
           "set": {
             "up.cutoff": 45,
             "up.fDepth": 40,
@@ -231,7 +231,7 @@
         {
           "title": "Fill the gaps",
           "module": "fx",
-          "why": "The delay answers each stab.\n- UPPER DELAY TIME 80, FEEDBACK 60, LEVEL 70: echoes between the stabs, bouncing left and right.\n- Listen for: the off-beat riff turning into a rolling pattern.",
+          "why": "The delay answers each stab.\n- UPPER DELAY TIME 80: echoes between the stabs, bouncing left and right.\n- UPPER DELAY FEEDBACK 60\n- UPPER DELAY LEVEL 70\n- Listen for: the off-beat riff turning into a rolling pattern.",
           "set": {
             "up.dlyTime": 80,
             "up.dlyFeedback": 60,
@@ -288,7 +288,7 @@
         {
           "title": "A short super saw",
           "module": "osc",
-          "why": "Each arpeggio step needs its own attack.\n- UPPER OSC 1 WAVEFORM SUPER SAW, CONTROL 1 50, CONTROL 2 80.\n- UPPER AMP ENVELOPE D 62, S 0: short notes.\n- UPPER CUTOFF FREQ 60, FILTER ENVELOPE DEPTH +30, D 55, S 0: a little snap.\n- Listen for: a short, bright note on every key.",
+          "why": "Each arpeggio step needs its own attack.\n- UPPER OSC 1 WAVEFORM SUPER SAW\n- UPPER OSC 1 CONTROL 1 50\n- UPPER OSC 1 CONTROL 2 80\n- UPPER AMP ENVELOPE D 62 · 130 ms: short notes.\n- UPPER AMP ENVELOPE S 0\n- UPPER CUTOFF FREQ 60 · 523 Hz: a little snap.\n- UPPER FILTER ENVELOPE DEPTH +30\n- UPPER FILTER ENVELOPE D 55 · 80 ms\n- UPPER FILTER ENVELOPE S 0\n- Listen for: a short, bright note on every key.",
           "set": {
             "up.osc1Wave": "superSaw",
             "up.osc1Ctl1": 50,
@@ -304,7 +304,7 @@
         {
           "title": "Turn on the arpeggiator",
           "module": "mode",
-          "why": "The arpeggiator plays the chord a note at a time.\n- ARPEGGIATOR ON.\n- MODE UP: lowest to highest.\n- RANGE 2 OCT: then again an octave up.\n- TEMPO 138.\n- Listen for: the held chord racing up in sixteenths.",
+          "why": "The arpeggiator plays the chord a note at a time.\n- ARPEGGIATOR ON lit\n- ARPEGGIATOR MODE UP: lowest to highest.\n- ARPEGGIO RANGE 2 OCT: then again an octave up.\n- TEMPO 138 · 138 BPM\n- Listen for: the held chord racing up in sixteenths.",
           "set": {
             "arp.on": true,
             "arp.mode": "up",
@@ -315,7 +315,7 @@
         {
           "title": "A wider space",
           "module": "fx",
-          "why": "A short panning delay spreads the steps.\n- UPPER DELAY TYPE PANNING SHORT, TIME 90, FEEDBACK 40, LEVEL 50.\n- Listen for: the arpeggio flickering between the speakers.",
+          "why": "A short panning delay spreads the steps.\n- UPPER DELAY TYPE PANNING SHORT\n- UPPER DELAY TIME 90\n- UPPER DELAY FEEDBACK 40\n- UPPER DELAY LEVEL 50\n- Listen for: the arpeggio flickering between the speakers.",
           "set": {
             "up.dlyType": "panShort",
             "up.dlyTime": 90,
@@ -381,7 +381,7 @@
         {
           "title": "Every voice on one note",
           "module": "mode",
-          "why": "UNISON stacks the whole part on each note.\n- UPPER UNISON on: ten voices on one note, a few cents apart.\n- UPPER PORTAMENTO ON, TIME 35: a quick slide between notes.\n- Listen for: a much bigger lead that plays one note at a time and glides.",
+          "why": "UNISON stacks the whole part on each note.\n- UPPER UNISON lit: ten voices on one note, a few cents apart.\n- UPPER PORTAMENTO ON lit: a quick slide between notes.\n- UPPER PORTAMENTO TIME 35 · 100 ms\n- Listen for: a much bigger lead that plays one note at a time and glides.",
           "set": {
             "up.unison": true,
             "up.porta": true,
@@ -391,7 +391,7 @@
         {
           "title": "Shape and vibrato",
           "module": "filter",
-          "why": "A little resonance and a wheel vibrato finish it.\n- UPPER CUTOFF FREQ 95, RESONANCE 30.\n- UPPER FILTER ENVELOPE DEPTH +25, D 70, S 60.\n- UPPER MODULATION DEPTH (PITCH) +20: vibrato when you push the mod wheel.\n- Listen for: a singing lead; push the mod wheel for vibrato.",
+          "why": "A little resonance and a wheel vibrato finish it.\n- UPPER CUTOFF FREQ 95 · 3.5 kHz\n- UPPER RESONANCE 30\n- UPPER FILTER ENVELOPE DEPTH +25\n- UPPER FILTER ENVELOPE D 70 · 220 ms\n- UPPER FILTER ENVELOPE S 60\n- UPPER MODULATION DEPTH (PITCH) +20: vibrato when you push the mod wheel.\n- Listen for: a singing lead; push the mod wheel for vibrato.",
           "set": {
             "up.cutoff": 95,
             "up.res": 30,
@@ -456,7 +456,7 @@
         {
           "title": "Play it legato",
           "module": "mode",
-          "why": "LEGATO lets notes slide on without restarting.\n- UPPER LEGATO on.\n- UPPER PORTAMENTO ON, TIME 30: overlapping notes slide.\n- Listen for: notes that join like a held string.",
+          "why": "LEGATO lets notes slide on without restarting.\n- UPPER LEGATO lit\n- UPPER PORTAMENTO ON lit: overlapping notes slide.\n- UPPER PORTAMENTO TIME 30 · 66 ms\n- Listen for: notes that join like a held string.",
           "set": {
             "up.legato": true,
             "up.porta": true,
@@ -466,7 +466,7 @@
         {
           "title": "Overdrive and vibrato",
           "module": "fx",
-          "why": "The multi-effect’s distortion and LFO 2 add the guitar.\n- UPPER MULTI-FX DISTORTION at LEVEL 70.\n- UPPER CUTOFF FREQ 90, RESONANCE 25.\n- UPPER MODULATION DEPTH (PITCH) +25: push the mod wheel for vibrato.\n- Listen for: a gritty, singing lead; push the mod wheel on the long notes.",
+          "why": "The multi-effect’s distortion and LFO 2 add the guitar.\n- UPPER MULTI-FX TYPE DISTORTION\n- UPPER MULTI-FX LEVEL 70\n- UPPER CUTOFF FREQ 90 · 2.7 kHz\n- UPPER RESONANCE 25\n- UPPER MODULATION DEPTH (PITCH) +25: push the mod wheel for vibrato.\n- Listen for: a gritty, singing lead; push the mod wheel on the long notes.",
           "set": {
             "up.mfxType": "distortion",
             "up.mfxLevel": 70,
@@ -519,7 +519,7 @@
         {
           "title": "Hear OSC 2 alone, synced",
           "module": "osc",
-          "why": "OSC 2 follows OSC 1’s pitch once it is synced.\n- UPPER OSC BALANCE +63: only OSC 2.\n- UPPER SYNC on: OSC 2 restarts with OSC 1.\n- UPPER OSC 2 RANGE +12: now a brighter tone, not a higher note.\n- Listen for: a hard, bright tone at the note you play.",
+          "why": "OSC 2 follows OSC 1’s pitch once it is synced.\n- UPPER OSC BALANCE +63: only OSC 2.\n- UPPER SYNC lit: OSC 2 restarts with OSC 1.\n- UPPER OSC 2 RANGE 12 · +12 st: now a brighter tone, not a higher note.\n- Listen for: a hard, bright tone at the note you play.",
           "set": {
             "up.balance": 63,
             "up.sync": true,
@@ -529,7 +529,7 @@
         {
           "title": "Sweep it with the pitch envelope",
           "module": "env",
-          "why": "The pitch envelope moves OSC 2 alone.\n- UPPER LFO 1 & ENV DESTINATION OSC 2.\n- UPPER PITCH ENVELOPE DEPTH +40: a big rise at the start.\n- UPPER PITCH ENVELOPE D 70: falling back over half a second or so.\n- Listen for: the tearing sweep at the start of every note.",
+          "why": "The pitch envelope moves OSC 2 alone.\n- UPPER LFO 1 & ENV DESTINATION OSC 2\n- UPPER PITCH ENVELOPE DEPTH +40: a big rise at the start.\n- UPPER PITCH ENVELOPE D 70 · 220 ms: falling back over half a second or so.\n- Listen for: the tearing sweep at the start of every note.",
           "set": {
             "up.dest": "osc2",
             "up.pDepth": 40,
@@ -539,7 +539,7 @@
         {
           "title": "One note at a time",
           "module": "mode",
-          "why": "A lead plays one note at a time.\n- UPPER MONO on.\n- Listen for: each note cutting off the last.",
+          "why": "A lead plays one note at a time.\n- UPPER MONO lit\n- Listen for: each note cutting off the last.",
           "set": {
             "up.mono": true
           }
@@ -589,7 +589,7 @@
         {
           "title": "Ring modulation",
           "module": "osc",
-          "why": "The ring modulator takes OSC 2’s side of the balance.\n- UPPER OSC 1 WAVEFORM TRIANGLE and UPPER OSC 2 WAVEFORM TRIANGLE: soft waves to multiply.\n- UPPER RING on, UPPER OSC BALANCE +63: only the ring modulator.\n- UPPER OSC 2 RANGE +7 and FINE/WIDE +23: an interval that will not sit in tune.\n- Listen for: a metallic, bell-like clang on every key.",
+          "why": "The ring modulator takes OSC 2’s side of the balance.\n- UPPER OSC 1 WAVEFORM TRIANGLE\n- UPPER OSC 2 WAVEFORM TRIANGLE: soft waves to multiply.\n- UPPER RING lit\n- UPPER OSC BALANCE +63: only the ring modulator.\n- UPPER OSC 2 RANGE 7 · +7 st: an interval that will not sit in tune.\n- UPPER OSC 2 FINE/WIDE +23\n- Listen for: a metallic, bell-like clang on every key.",
           "set": {
             "up.osc1Wave": "tri",
             "up.osc2Wave": "tri",
@@ -602,7 +602,7 @@
         {
           "title": "Strike and ring",
           "module": "env",
-          "why": "A bell is struck and rings away.\n- UPPER AMP ENVELOPE D 85, S 0: a long fade.\n- UPPER AMP ENVELOPE R 80: it rings on after the key.\n- Listen for: each note dying away slowly.",
+          "why": "A bell is struck and rings away.\n- UPPER AMP ENVELOPE D 85 · 600 ms: a long fade.\n- UPPER AMP ENVELOPE S 0\n- UPPER AMP ENVELOPE R 80 · 430 ms: it rings on after the key.\n- Listen for: each note dying away slowly.",
           "set": {
             "up.aD": 85,
             "up.aS": 0,
@@ -612,7 +612,7 @@
         {
           "title": "A little shimmer",
           "module": "fx",
-          "why": "The clear chorus adds movement.\n- UPPER MULTI-FX SUPER CHORUS CLR at LEVEL 50.\n- Listen for: a gentle shimmer on the tail.",
+          "why": "The clear chorus adds movement.\n- UPPER MULTI-FX TYPE SUPER CHORUS CLR\n- UPPER MULTI-FX LEVEL 50\n- Listen for: a gentle shimmer on the tail.",
           "set": {
             "up.mfxType": "chorusClear",
             "up.mfxLevel": 50
@@ -659,7 +659,7 @@
         {
           "title": "Cross mod",
           "module": "mod",
-          "why": "OSC 2 modulates OSC 1’s frequency.\n- UPPER OSC 2 WAVEFORM SQR (PWM), RANGE -5: an odd interval for the modulator.\n- UPPER X-MOD DEPTH 70.\n- Listen for: a hard, metallic tone from OSC 1 alone.",
+          "why": "OSC 2 modulates OSC 1’s frequency.\n- UPPER OSC 2 WAVEFORM SQR (PWM): an odd interval for the modulator.\n- UPPER OSC 2 RANGE −5 · -5 st\n- UPPER X-MOD DEPTH 70\n- Listen for: a hard, metallic tone from OSC 1 alone.",
           "set": {
             "up.osc2Wave": "square",
             "up.osc2Range": -5,
@@ -669,7 +669,7 @@
         {
           "title": "Let the clang fade",
           "module": "env",
-          "why": "The pitch envelope moves the cross mod depth instead of the pitch.\n- UPPER LFO 1 & ENV DESTINATION X-MOD.\n- UPPER PITCH ENVELOPE DEPTH +50, D 60: extra cross mod at the start, falling away.\n- Listen for: each strike starting harsh and softening.",
+          "why": "The pitch envelope moves the cross mod depth instead of the pitch.\n- UPPER LFO 1 & ENV DESTINATION X-MOD\n- UPPER PITCH ENVELOPE DEPTH +50: extra cross mod at the start, falling away.\n- UPPER PITCH ENVELOPE D 60 · 110 ms\n- Listen for: each strike starting harsh and softening.",
           "set": {
             "up.dest": "xmod",
             "up.pDepth": 50,
@@ -679,7 +679,7 @@
         {
           "title": "A short strike",
           "module": "env",
-          "why": "The amp envelope makes it a stab.\n- UPPER AMP ENVELOPE D 70, S 30, R 50.\n- Listen for: short, ringing hits.",
+          "why": "The amp envelope makes it a stab.\n- UPPER AMP ENVELOPE D 70 · 220 ms\n- UPPER AMP ENVELOPE S 30\n- UPPER AMP ENVELOPE R 50 · 57 ms\n- Listen for: short, ringing hits.",
           "set": {
             "up.aD": 70,
             "up.aS": 30,
@@ -731,7 +731,7 @@
         {
           "title": "Noise, rung into a note",
           "module": "osc",
-          "why": "OSC 1’s noise has a resonant filter tuned by CONTROL 1.\n- UPPER OSC 1 WAVEFORM NOISE.\n- UPPER OSC 1 CONTROL 1 64: the filter on the note you play.\n- UPPER OSC 1 CONTROL 2 127: resonance so high it whistles.\n- Listen for: a pitched whistle with breath around it.",
+          "why": "OSC 1’s noise has a resonant filter tuned by CONTROL 1.\n- UPPER OSC 1 WAVEFORM NOISE\n- UPPER OSC 1 CONTROL 1 64: the filter on the note you play.\n- UPPER OSC 1 CONTROL 2 127: resonance so high it whistles.\n- Listen for: a pitched whistle with breath around it.",
           "set": {
             "up.osc1Wave": "noise",
             "up.osc1Ctl1": 64,
@@ -741,7 +741,7 @@
         {
           "title": "Breathe in and out",
           "module": "env",
-          "why": "A soft attack and release make it a wind instrument.\n- UPPER AMP ENVELOPE A 30, R 50.\n- Listen for: notes that breathe in.",
+          "why": "A soft attack and release make it a wind instrument.\n- UPPER AMP ENVELOPE A 30 · 15 ms\n- UPPER AMP ENVELOPE R 50 · 57 ms\n- Listen for: notes that breathe in.",
           "set": {
             "up.aA": 30,
             "up.aR": 50
@@ -750,7 +750,7 @@
         {
           "title": "Delayed vibrato",
           "module": "lfo",
-          "why": "LFO 1 on the pitch, fading in after each note.\n- UPPER LFO 1 RATE 75.\n- UPPER LFO 1 FADE 60: the vibrato arrives on held notes.\n- UPPER OSC LFO 1 DEPTH +8.\n- Listen for: held notes starting straight and then singing.",
+          "why": "LFO 1 on the pitch, fading in after each note.\n- UPPER LFO 1 RATE 75 · 2.59 Hz\n- UPPER LFO 1 FADE 60 · 1.1 s: the vibrato arrives on held notes.\n- UPPER OSC LFO 1 DEPTH +8\n- Listen for: held notes starting straight and then singing.",
           "set": {
             "up.lfo1Rate": 75,
             "up.lfo1Fade": 60,
@@ -807,7 +807,7 @@
         {
           "title": "A swept pulse",
           "module": "osc",
-          "why": "LFO 1 sweeps the pulse width.\n- UPPER OSC 1 WAVEFORM SQR (PWM), CONTROL 1 20: a little narrower than square.\n- UPPER OSC 1 CONTROL 2 60: LFO 1 sweeps the width.\n- UPPER LFO 1 RATE 45: a slow sweep.\n- Listen for: a hollow tone that moves like a section.",
+          "why": "LFO 1 sweeps the pulse width.\n- UPPER OSC 1 WAVEFORM SQR (PWM): a little narrower than square.\n- UPPER OSC 1 CONTROL 1 20\n- UPPER OSC 1 CONTROL 2 60: LFO 1 sweeps the width.\n- UPPER LFO 1 RATE 45 · 0.53 Hz: a slow sweep.\n- Listen for: a hollow tone that moves like a section.",
           "set": {
             "up.osc1Wave": "square",
             "up.osc1Ctl1": 20,
@@ -818,7 +818,7 @@
         {
           "title": "Bow it in",
           "module": "env",
-          "why": "A slower attack and release.\n- UPPER AMP ENVELOPE A 60, R 70.\n- Listen for: chords that swell and linger.",
+          "why": "A slower attack and release.\n- UPPER AMP ENVELOPE A 60 · 110 ms\n- UPPER AMP ENVELOPE R 70 · 220 ms\n- Listen for: chords that swell and linger.",
           "set": {
             "up.aA": 60,
             "up.aR": 70
@@ -827,7 +827,7 @@
         {
           "title": "Soften and widen",
           "module": "filter",
-          "why": "The -12 dB slope and the chorus.\n- UPPER -12dB/-24dB unlit: the gentler -12 dB slope.\n- UPPER CUTOFF FREQ 90.\n- UPPER MULTI-FX SUPER CHORUS MID at LEVEL 80.\n- Listen for: a softer, wider string section.",
+          "why": "The -12 dB slope and the chorus. UPPER -12dB/-24dB unlit.\n- UPPER -12dB/-24dB off: the gentler -12 dB slope.\n- UPPER CUTOFF FREQ 90 · 2.7 kHz\n- UPPER MULTI-FX TYPE SUPER CHORUS MID\n- UPPER MULTI-FX LEVEL 80\n- Listen for: a softer, wider string section.",
           "set": {
             "up.slope": false,
             "up.cutoff": 90,
@@ -883,7 +883,7 @@
         {
           "title": "A folded triangle",
           "module": "osc",
-          "why": "Triangle mod folds the triangle over.\n- UPPER OSC 1 WAVEFORM TRIANGLE MOD.\n- UPPER OSC 1 CONTROL 1 60: folded into overtones.\n- Listen for: a round tone with a reedy edge.",
+          "why": "Triangle mod folds the triangle over.\n- UPPER OSC 1 WAVEFORM TRIANGLE MOD\n- UPPER OSC 1 CONTROL 1 60: folded into overtones.\n- Listen for: a round tone with a reedy edge.",
           "set": {
             "up.osc1Wave": "triMod",
             "up.osc1Ctl1": 60
@@ -892,7 +892,7 @@
         {
           "title": "Let it breathe",
           "module": "lfo",
-          "why": "LFO 1 moves the fold.\n- UPPER OSC 1 CONTROL 2 40: LFO 1 sweeps CONTROL 1.\n- UPPER LFO 1 RATE 50.\n- Listen for: the overtones swelling and fading under the riff.",
+          "why": "LFO 1 moves the fold.\n- UPPER OSC 1 CONTROL 2 40: LFO 1 sweeps CONTROL 1.\n- UPPER LFO 1 RATE 50 · 0.69 Hz\n- Listen for: the overtones swelling and fading under the riff.",
           "set": {
             "up.osc1Ctl2": 40,
             "up.lfo1Rate": 50
@@ -901,7 +901,7 @@
         {
           "title": "Down an octave, one note at a time",
           "module": "mode",
-          "why": "OSC SHIFT and MONO make it a bass.\n- UPPER OSC SHIFT -1: an octave down.\n- UPPER MONO on.\n- UPPER AMP ENVELOPE D 60, S 70; CUTOFF FREQ 80.\n- Listen for: a solid, moving bassline.",
+          "why": "OSC SHIFT and MONO make it a bass.\n- UPPER OSC SHIFT -1: an octave down.\n- UPPER MONO lit\n- UPPER AMP ENVELOPE D 60 · 110 ms\n- UPPER AMP ENVELOPE S 70\n- UPPER CUTOFF FREQ 80 · 1.6 kHz\n- Listen for: a solid, moving bassline.",
           "set": {
             "up.shift": "-1",
             "up.mono": true,
@@ -964,7 +964,7 @@
         {
           "title": "A soft, struck tone",
           "module": "osc",
-          "why": "A triangle with a square an octave above.\n- UPPER OSC 1 WAVEFORM TRIANGLE.\n- UPPER OSC 2 WAVEFORM SQR (PWM), RANGE +12.\n- UPPER OSC BALANCE -20: mostly the triangle.\n- UPPER AMP ENVELOPE D 70, S 30, R 55.\n- Listen for: a mellow key that fades to a soft hold.",
+          "why": "A triangle with a square an octave above.\n- UPPER OSC 1 WAVEFORM TRIANGLE\n- UPPER OSC 2 WAVEFORM SQR (PWM)\n- UPPER OSC 2 RANGE 12 · +12 st\n- UPPER OSC BALANCE −20: mostly the triangle.\n- UPPER AMP ENVELOPE D 70 · 220 ms\n- UPPER AMP ENVELOPE S 30\n- UPPER AMP ENVELOPE R 55 · 80 ms\n- Listen for: a mellow key that fades to a soft hold.",
           "set": {
             "up.osc1Wave": "tri",
             "up.osc2Wave": "square",
@@ -978,7 +978,7 @@
         {
           "title": "Swing it across the speakers",
           "module": "amp",
-          "why": "PAN on AUTO turns AMP LFO 1 DEPTH into stereo panning.\n- UPPER PAN AUTO.\n- UPPER AMP LFO 1 DEPTH +50: a wide swing.\n- UPPER LFO 1 RATE 55.\n- Listen for: the chords moving from side to side.",
+          "why": "PAN on AUTO turns AMP LFO 1 DEPTH into stereo panning.\n- UPPER PAN AUTO\n- UPPER AMP LFO 1 DEPTH +50: a wide swing.\n- UPPER LFO 1 RATE 55 · 0.90 Hz\n- Listen for: the chords moving from side to side.",
           "set": {
             "up.pan": "auto",
             "up.ampLfo": 50,
@@ -988,7 +988,7 @@
         {
           "title": "Warm it",
           "module": "filter",
-          "why": "Take the edge off the square.\n- UPPER CUTOFF FREQ 85.\n- Listen for: a softer, rounder key.",
+          "why": "Take the edge off the square.\n- UPPER CUTOFF FREQ 85 · 2.0 kHz\n- Listen for: a softer, rounder key.",
           "set": {
             "up.cutoff": 85
           }
@@ -1043,7 +1043,7 @@
         {
           "title": "Super saw into a band-pass",
           "module": "filter",
-          "why": "BPF keeps only a band round the cutoff.\n- UPPER OSC 1 WAVEFORM SUPER SAW, CONTROL 1 60, CONTROL 2 90.\n- UPPER FILTER TYPE BPF.\n- UPPER CUTOFF FREQ 70, RESONANCE 90: a narrow, singing band.\n- Listen for: a thin, nasal stack.",
+          "why": "BPF keeps only a band round the cutoff.\n- UPPER OSC 1 WAVEFORM SUPER SAW\n- UPPER OSC 1 CONTROL 1 60\n- UPPER OSC 1 CONTROL 2 90\n- UPPER FILTER TYPE BPF\n- UPPER CUTOFF FREQ 70 · 901 Hz: a narrow, singing band.\n- UPPER RESONANCE 90\n- Listen for: a thin, nasal stack.",
           "set": {
             "up.osc1Wave": "superSaw",
             "up.osc1Ctl1": 60,
@@ -1056,7 +1056,7 @@
         {
           "title": "Sweep it",
           "module": "lfo",
-          "why": "LFO 1 moves the band.\n- UPPER FILTER LFO 1 DEPTH +40.\n- UPPER LFO 1 RATE 30: a slow sweep.\n- Listen for: the band rising and falling: a slow wah.",
+          "why": "LFO 1 moves the band.\n- UPPER FILTER LFO 1 DEPTH +40\n- UPPER LFO 1 RATE 30 · 0.24 Hz: a slow sweep.\n- Listen for: the band rising and falling: a slow wah.",
           "set": {
             "up.vcfLfo": 40,
             "up.lfo1Rate": 30
@@ -1065,7 +1065,7 @@
         {
           "title": "Pad it out",
           "module": "env",
-          "why": "Slow the edges and add space.\n- UPPER AMP ENVELOPE A 50, R 70.\n- UPPER DELAY LEVEL 45.\n- Listen for: a talking pad with echoes.",
+          "why": "Slow the edges and add space.\n- UPPER AMP ENVELOPE A 50 · 57 ms\n- UPPER AMP ENVELOPE R 70 · 220 ms\n- UPPER DELAY LEVEL 45\n- Listen for: a talking pad with echoes.",
           "set": {
             "up.aA": 50,
             "up.aR": 70,
@@ -1122,7 +1122,7 @@
         {
           "title": "The Upper part: a super saw pad",
           "module": "osc",
-          "why": "Build the top layer first.\n- UPPER OSC 1 WAVEFORM SUPER SAW, CONTROL 1 70, CONTROL 2 100.\n- UPPER AMP ENVELOPE A 70, R 80.\n- UPPER CUTOFF FREQ 90.\n- Listen for: a shimmering pad.",
+          "why": "Build the top layer first.\n- UPPER OSC 1 WAVEFORM SUPER SAW\n- UPPER OSC 1 CONTROL 1 70\n- UPPER OSC 1 CONTROL 2 100\n- UPPER AMP ENVELOPE A 70 · 220 ms\n- UPPER AMP ENVELOPE R 80 · 430 ms\n- UPPER CUTOFF FREQ 90 · 2.7 kHz\n- Listen for: a shimmering pad.",
           "set": {
             "up.osc1Wave": "superSaw",
             "up.osc1Ctl1": 70,
@@ -1143,7 +1143,7 @@
         {
           "title": "The Lower part: a soft square, an octave down",
           "module": "osc",
-          "why": "PANEL SELECT LOWER: the knobs now edit the Lower part.\n- LOWER OSC 1 WAVEFORM SQR (PWM).\n- LOWER OSC SHIFT -1: an octave below the pad.\n- LOWER AMP ENVELOPE A 70, R 80: it swells with the pad.\n- LOWER CUTOFF FREQ 70: soft and round.\n- Listen for: a warm floor an octave under the super saw.",
+          "why": "PANEL SELECT LOWER: the knobs now edit the Lower part.\n- PANEL SELECT LOWER\n- LOWER OSC 1 WAVEFORM SQR (PWM)\n- LOWER OSC SHIFT -1: an octave below the pad.\n- LOWER AMP ENVELOPE A 70 · 220 ms: it swells with the pad.\n- LOWER AMP ENVELOPE R 80 · 430 ms\n- LOWER CUTOFF FREQ 70 · 901 Hz: soft and round.\n- Listen for: a warm floor an octave under the super saw.",
           "set": {
             "perf.panel": "lower",
             "lo.osc1Wave": "square",
@@ -1208,7 +1208,7 @@
         {
           "title": "The Upper part: a super saw lead",
           "module": "osc",
-          "why": "Build the right-hand sound first.\n- UPPER OSC 1 WAVEFORM SUPER SAW, CONTROL 1 70, CONTROL 2 100.\n- UPPER CUTOFF FREQ 100.\n- Listen for: the bright lead.",
+          "why": "Build the right-hand sound first.\n- UPPER OSC 1 WAVEFORM SUPER SAW\n- UPPER OSC 1 CONTROL 1 70\n- UPPER OSC 1 CONTROL 2 100\n- UPPER CUTOFF FREQ 100 · 4.6 kHz\n- Listen for: the bright lead.",
           "set": {
             "up.osc1Wave": "superSaw",
             "up.osc1Ctl1": 70,
@@ -1227,7 +1227,7 @@
         {
           "title": "The Lower part: a squelchy mono bass",
           "module": "filter",
-          "why": "PANEL SELECT LOWER: the knobs now edit the Lower part.\n- LOWER MONO on, LOWER OSC SHIFT -1.\n- LOWER CUTOFF FREQ 45, RESONANCE 70: dark with a peak.\n- LOWER FILTER ENVELOPE DEPTH +35, D 45, S 20: a squelch on every note.\n- Listen for: a resonant, plucked bassline under the lead.",
+          "why": "PANEL SELECT LOWER: the knobs now edit the Lower part.\n- PANEL SELECT LOWER\n- LOWER MONO lit\n- LOWER OSC SHIFT -1\n- LOWER CUTOFF FREQ 45 · 231 Hz: dark with a peak.\n- LOWER RESONANCE 70\n- LOWER FILTER ENVELOPE DEPTH +35: a squelch on every note.\n- LOWER FILTER ENVELOPE D 45 · 41 ms\n- LOWER FILTER ENVELOPE S 20\n- Listen for: a resonant, plucked bassline under the lead.",
           "set": {
             "perf.panel": "lower",
             "lo.mono": true,
@@ -1305,7 +1305,7 @@
         {
           "title": "Super saw",
           "module": "osc",
-          "why": "OSC 1 to SUPER SAW, wide and full.\n- UPPER OSC 1 WAVEFORM SUPER SAW\n- UPPER OSC 1 CONTROL 1 85 · 85: DETUNE: how far apart the seven saws are\n- UPPER OSC 1 CONTROL 2 105 · 105: MIX: how loud the six around the centre are\n- Listen for: a huge, buzzing tone.",
+          "why": "OSC 1 to SUPER SAW, wide and full.\n- UPPER OSC 1 WAVEFORM SUPER SAW\n- UPPER OSC 1 CONTROL 1 85: DETUNE: how far apart the seven saws are\n- UPPER OSC 1 CONTROL 2 105: MIX: how loud the six around the centre are\n- Listen for: a huge, buzzing tone.",
           "set": {
             "up.osc1Wave": "superSaw",
             "up.osc1Ctl1": 85,
@@ -1324,7 +1324,7 @@
         {
           "title": "Echo",
           "module": "fx",
-          "why": "A panning delay.\n- UPPER DELAY TYPE PANNING SHORT\n- UPPER DELAY TIME 70 · 70\n- UPPER DELAY FEEDBACK 35 · 35\n- UPPER DELAY LEVEL 40 · 40\n- Listen for: an anthem riff bouncing round the room.",
+          "why": "A panning delay.\n- UPPER DELAY TYPE PANNING SHORT\n- UPPER DELAY TIME 70\n- UPPER DELAY FEEDBACK 35\n- UPPER DELAY LEVEL 40\n- Listen for: an anthem riff bouncing round the room.",
           "set": {
             "up.dlyType": "panShort",
             "up.dlyTime": 70,
@@ -1380,7 +1380,7 @@
         {
           "title": "Soft super saw",
           "module": "osc",
-          "why": "SUPER SAW, gently detuned.\n- UPPER OSC 1 WAVEFORM SUPER SAW\n- UPPER OSC 1 CONTROL 1 45 · 45\n- UPPER OSC 1 CONTROL 2 70 · 70\n- Listen for: a lush, string-like tone.",
+          "why": "SUPER SAW, gently detuned.\n- UPPER OSC 1 WAVEFORM SUPER SAW\n- UPPER OSC 1 CONTROL 1 45\n- UPPER OSC 1 CONTROL 2 70\n- Listen for: a lush, string-like tone.",
           "set": {
             "up.osc1Wave": "superSaw",
             "up.osc1Ctl1": 45,
@@ -1400,7 +1400,7 @@
         {
           "title": "Chorus",
           "module": "fx",
-          "why": "SUPER CHORUS SLW.\n- UPPER MULTI-FX TYPE SUPER CHORUS SLW\n- UPPER MULTI-FX LEVEL 70 · 70\n- Listen for: a soaring breakdown pad.",
+          "why": "SUPER CHORUS SLW.\n- UPPER MULTI-FX TYPE SUPER CHORUS SLW\n- UPPER MULTI-FX LEVEL 70\n- Listen for: a soaring breakdown pad.",
           "set": {
             "up.mfxType": "chorusSlow",
             "up.mfxLevel": 70
@@ -1466,7 +1466,7 @@
         {
           "title": "Super saw",
           "module": "osc",
-          "why": "SUPER SAW.\n- UPPER OSC 1 WAVEFORM SUPER SAW\n- UPPER OSC 1 CONTROL 1 70 · 70\n- UPPER OSC 1 CONTROL 2 90 · 90\n- Listen for: a wide chord.",
+          "why": "SUPER SAW.\n- UPPER OSC 1 WAVEFORM SUPER SAW\n- UPPER OSC 1 CONTROL 1 70\n- UPPER OSC 1 CONTROL 2 90\n- Listen for: a wide chord.",
           "set": {
             "up.osc1Wave": "superSaw",
             "up.osc1Ctl1": 70,
@@ -1476,7 +1476,7 @@
         {
           "title": "Stab",
           "module": "env",
-          "why": "A short pluck with a snap.\n- UPPER CUTOFF FREQ 80 · 1.6 kHz\n- UPPER FILTER ENVELOPE DEPTH 25 · +25\n- UPPER FILTER ENVELOPE D 60 · 110 ms\n- UPPER AMP ENVELOPE D 68 · 190 ms\n- UPPER AMP ENVELOPE S 0 · 0\n- UPPER AMP ENVELOPE R 40 · 29 ms\n- Listen for: bouncy stabs.",
+          "why": "A short pluck with a snap.\n- UPPER CUTOFF FREQ 80 · 1.6 kHz\n- UPPER FILTER ENVELOPE DEPTH +25\n- UPPER FILTER ENVELOPE D 60 · 110 ms\n- UPPER AMP ENVELOPE D 68 · 190 ms\n- UPPER AMP ENVELOPE S 0\n- UPPER AMP ENVELOPE R 40 · 29 ms\n- Listen for: bouncy stabs.",
           "set": {
             "up.cutoff": 80,
             "up.fDepth": 25,
@@ -1534,7 +1534,7 @@
         {
           "title": "Super saw",
           "module": "osc",
-          "why": "SUPER SAW.\n- UPPER OSC 1 WAVEFORM SUPER SAW\n- UPPER OSC 1 CONTROL 1 60 · 60\n- UPPER OSC 1 CONTROL 2 90 · 90\n- UPPER CUTOFF FREQ 95 · 3.5 kHz\n- Listen for: a wide chord.",
+          "why": "SUPER SAW.\n- UPPER OSC 1 WAVEFORM SUPER SAW\n- UPPER OSC 1 CONTROL 1 60\n- UPPER OSC 1 CONTROL 2 90\n- UPPER CUTOFF FREQ 95 · 3.5 kHz\n- Listen for: a wide chord.",
           "set": {
             "up.osc1Wave": "superSaw",
             "up.osc1Ctl1": 60,
@@ -1545,7 +1545,7 @@
         {
           "title": "Gate",
           "module": "lfo",
-          "why": "A fast square LFO 1 on the amp.\n- UPPER LFO 1 WAVEFORM SQUARE\n- UPPER LFO 1 RATE 98 · 8.69 Hz\n- UPPER AMP LFO 1 DEPTH −63 · -63: full depth: the gate shuts completely\n- Listen for: the chord chopped into pulses.",
+          "why": "A fast square LFO 1 on the amp.\n- UPPER LFO 1 WAVEFORM SQUARE\n- UPPER LFO 1 RATE 98 · 8.69 Hz\n- UPPER AMP LFO 1 DEPTH −63: full depth: the gate shuts completely\n- Listen for: the chord chopped into pulses.",
           "set": {
             "up.lfo1Wave": "square",
             "up.lfo1Rate": 98,
@@ -1598,7 +1598,7 @@
         {
           "title": "Super saw",
           "module": "osc",
-          "why": "SUPER SAW.\n- UPPER OSC 1 WAVEFORM SUPER SAW\n- UPPER OSC 1 CONTROL 1 80 · 80\n- UPPER OSC 1 CONTROL 2 100 · 100\n- Listen for: a wide tone.",
+          "why": "SUPER SAW.\n- UPPER OSC 1 WAVEFORM SUPER SAW\n- UPPER OSC 1 CONTROL 1 80\n- UPPER OSC 1 CONTROL 2 100\n- Listen for: a wide tone.",
           "set": {
             "up.osc1Wave": "superSaw",
             "up.osc1Ctl1": 80,
@@ -1608,7 +1608,7 @@
         {
           "title": "Swoop",
           "module": "mod",
-          "why": "A falling pitch envelope.\n- UPPER PITCH ENVELOPE DEPTH 20 · +20\n- UPPER PITCH ENVELOPE D 62 · 130 ms\n- Listen for: each note swooping down.",
+          "why": "A falling pitch envelope.\n- UPPER PITCH ENVELOPE DEPTH +20\n- UPPER PITCH ENVELOPE D 62 · 130 ms\n- Listen for: each note swooping down.",
           "set": {
             "up.pDepth": 20,
             "up.pD": 62
@@ -1617,7 +1617,7 @@
         {
           "title": "Screech",
           "module": "fx",
-          "why": "DISTORTION.\n- UPPER MULTI-FX TYPE DISTORTION\n- UPPER MULTI-FX LEVEL 80 · 80\n- UPPER CUTOFF FREQ 100 · 4.6 kHz\n- UPPER RESONANCE 30 · 30\n- Listen for: a screaming lead.",
+          "why": "DISTORTION.\n- UPPER MULTI-FX TYPE DISTORTION\n- UPPER MULTI-FX LEVEL 80\n- UPPER CUTOFF FREQ 100 · 4.6 kHz\n- UPPER RESONANCE 30\n- Listen for: a screaming lead.",
           "set": {
             "up.mfxType": "distortion",
             "up.mfxLevel": 80,
@@ -1677,7 +1677,7 @@
         {
           "title": "Mono and low",
           "module": "mode",
-          "why": "MONO, LEGATO, an octave down.\n- UPPER MONO On\n- UPPER LEGATO On\n- UPPER OSC SHIFT -1\n- Listen for: one low note at a time.",
+          "why": "MONO, LEGATO, an octave down.\n- UPPER MONO lit\n- UPPER LEGATO lit\n- UPPER OSC SHIFT -1\n- Listen for: one low note at a time.",
           "set": {
             "up.mono": true,
             "up.legato": true,
@@ -1687,7 +1687,7 @@
         {
           "title": "Squelch",
           "module": "filter",
-          "why": "A low, resonant filter, snapped by its envelope.\n- UPPER CUTOFF FREQ 45 · 231 Hz\n- UPPER RESONANCE 95 · 95\n- UPPER FILTER ENVELOPE DEPTH 30 · +30\n- UPPER FILTER ENVELOPE D 55 · 80 ms\n- UPPER FILTER ENVELOPE S 10 · 10\n- Listen for: a rubbery squelch.",
+          "why": "A low, resonant filter, snapped by its envelope.\n- UPPER CUTOFF FREQ 45 · 231 Hz\n- UPPER RESONANCE 95\n- UPPER FILTER ENVELOPE DEPTH +30\n- UPPER FILTER ENVELOPE D 55 · 80 ms\n- UPPER FILTER ENVELOPE S 10\n- Listen for: a rubbery squelch.",
           "set": {
             "up.cutoff": 45,
             "up.res": 95,
@@ -1699,7 +1699,7 @@
         {
           "title": "Slide",
           "module": "glide",
-          "why": "PORTAMENTO.\n- UPPER PORTAMENTO ON On\n- UPPER PORTAMENTO TIME 30 · 66 ms\n- Listen for: tied notes sliding.",
+          "why": "PORTAMENTO.\n- UPPER PORTAMENTO ON lit\n- UPPER PORTAMENTO TIME 30 · 66 ms\n- Listen for: tied notes sliding.",
           "set": {
             "up.porta": true,
             "up.portaTime": 30
@@ -1757,7 +1757,7 @@
         {
           "title": "Sync",
           "module": "osc",
-          "why": "OSC 2 synced, mostly OSC 2.\n- UPPER SYNC On\n- UPPER OSC BALANCE 40 · +40\n- UPPER LFO 1 & ENV DESTINATION OSC 2: OSC 2: the envelope sweeps the synced oscillator only\n- UPPER PITCH ENVELOPE DEPTH 35 · +35\n- UPPER PITCH ENVELOPE D 60 · 110 ms\n- Listen for: each note tearing open.",
+          "why": "OSC 2 synced, mostly OSC 2.\n- UPPER SYNC lit\n- UPPER OSC BALANCE +40\n- UPPER LFO 1 & ENV DESTINATION OSC 2: the envelope sweeps the synced oscillator only\n- UPPER PITCH ENVELOPE DEPTH +35\n- UPPER PITCH ENVELOPE D 60 · 110 ms\n- Listen for: each note tearing open.",
           "set": {
             "up.sync": true,
             "up.balance": 40,
@@ -1769,7 +1769,7 @@
         {
           "title": "Squelch",
           "module": "filter",
-          "why": "A resonant filter with a fast LFO 1.\n- UPPER CUTOFF FREQ 85 · 2.0 kHz\n- UPPER RESONANCE 60 · 60\n- UPPER LFO 1 RATE 92 · 6.34 Hz\n- UPPER FILTER LFO 1 DEPTH 20 · +20\n- Listen for: a twisting, squelching lead.",
+          "why": "A resonant filter with a fast LFO 1.\n- UPPER CUTOFF FREQ 85 · 2.0 kHz\n- UPPER RESONANCE 60\n- UPPER LFO 1 RATE 92 · 6.34 Hz\n- UPPER FILTER LFO 1 DEPTH +20\n- Listen for: a twisting, squelching lead.",
           "set": {
             "up.cutoff": 85,
             "up.res": 60,
@@ -1780,7 +1780,7 @@
         {
           "title": "Echo",
           "module": "fx",
-          "why": "A panning delay.\n- UPPER DELAY TYPE PANNING L>R\n- UPPER DELAY TIME 75 · 75\n- UPPER DELAY FEEDBACK 45 · 45\n- UPPER DELAY LEVEL 40 · 40\n- Listen for: a psychedelic lead.",
+          "why": "A panning delay.\n- UPPER DELAY TYPE PANNING L>R\n- UPPER DELAY TIME 75\n- UPPER DELAY FEEDBACK 45\n- UPPER DELAY LEVEL 40\n- Listen for: a psychedelic lead.",
           "set": {
             "up.dlyType": "panLR",
             "up.dlyTime": 75,
@@ -1836,7 +1836,7 @@
         {
           "title": "Mono and low",
           "module": "mode",
-          "why": "MONO, an octave down.\n- UPPER MONO On\n- UPPER OSC SHIFT -1\n- Listen for: one low note at a time.",
+          "why": "MONO, an octave down.\n- UPPER MONO lit\n- UPPER OSC SHIFT -1\n- Listen for: one low note at a time.",
           "set": {
             "up.mono": true,
             "up.shift": "-1"
@@ -1845,7 +1845,7 @@
         {
           "title": "Knock",
           "module": "filter",
-          "why": "A short filter snap.\n- UPPER CUTOFF FREQ 60 · 523 Hz\n- UPPER RESONANCE 30 · 30\n- UPPER FILTER ENVELOPE DEPTH 30 · +30\n- UPPER FILTER ENVELOPE D 48 · 50 ms\n- UPPER FILTER ENVELOPE S 0 · 0\n- Listen for: a tight knock.",
+          "why": "A short filter snap.\n- UPPER CUTOFF FREQ 60 · 523 Hz\n- UPPER RESONANCE 30\n- UPPER FILTER ENVELOPE DEPTH +30\n- UPPER FILTER ENVELOPE D 48 · 50 ms\n- UPPER FILTER ENVELOPE S 0\n- Listen for: a tight knock.",
           "set": {
             "up.cutoff": 60,
             "up.res": 30,
@@ -1857,7 +1857,7 @@
         {
           "title": "Tight",
           "module": "env",
-          "why": "Short notes.\n- UPPER AMP ENVELOPE D 62 · 130 ms\n- UPPER AMP ENVELOPE S 0 · 0\n- UPPER AMP ENVELOPE R 25 · 11 ms\n- UPPER AMP LEVEL 127 · 127\n- VOLUME LEVEL 127 · 127\n- Listen for: a rolling psy bass.",
+          "why": "Short notes.\n- UPPER AMP ENVELOPE D 62 · 130 ms\n- UPPER AMP ENVELOPE S 0\n- UPPER AMP ENVELOPE R 25 · 11 ms\n- UPPER AMP LEVEL 127\n- VOLUME LEVEL 127\n- Listen for: a rolling psy bass.",
           "set": {
             "up.aD": 62,
             "up.aS": 0,
@@ -1912,7 +1912,7 @@
         {
           "title": "Triangle mod",
           "module": "osc",
-          "why": "TRIANGLE MOD with a moving fold.\n- UPPER OSC 1 WAVEFORM TRIANGLE MOD\n- UPPER OSC 1 CONTROL 1 50 · 50\n- UPPER OSC 1 CONTROL 2 60 · 60: LFO 1 moves the fold\n- UPPER LFO 1 RATE 62 · 1.31 Hz\n- Listen for: a shimmering, folding tone.",
+          "why": "TRIANGLE MOD with a moving fold.\n- UPPER OSC 1 WAVEFORM TRIANGLE MOD\n- UPPER OSC 1 CONTROL 1 50\n- UPPER OSC 1 CONTROL 2 60: LFO 1 moves the fold\n- UPPER LFO 1 RATE 62 · 1.31 Hz\n- Listen for: a shimmering, folding tone.",
           "set": {
             "up.osc1Wave": "triMod",
             "up.osc1Ctl1": 50,
@@ -1923,7 +1923,7 @@
         {
           "title": "Float",
           "module": "fx",
-          "why": "A long delay.\n- UPPER DELAY TYPE PANNING L>R\n- UPPER DELAY TIME 85 · 85\n- UPPER DELAY FEEDBACK 50 · 50\n- UPPER DELAY LEVEL 40 · 40\n- UPPER AMP ENVELOPE R 60 · 110 ms\n- Listen for: a floating lead.",
+          "why": "A long delay.\n- UPPER DELAY TYPE PANNING L>R\n- UPPER DELAY TIME 85\n- UPPER DELAY FEEDBACK 50\n- UPPER DELAY LEVEL 40\n- UPPER AMP ENVELOPE R 60 · 110 ms\n- Listen for: a floating lead.",
           "set": {
             "up.dlyType": "panLR",
             "up.dlyTime": 85,
@@ -1977,7 +1977,7 @@
         {
           "title": "Pitched noise",
           "module": "osc",
-          "why": "OSC 1 NOISE, on the note, ringing.\n- UPPER OSC 1 WAVEFORM NOISE\n- UPPER OSC 1 CONTROL 1 64 · 64: 64: the noise’s filter on the note played\n- UPPER OSC 1 CONTROL 2 112 · 112: high: it rings almost like a sine\n- Listen for: a breathy whistle at the note.",
+          "why": "OSC 1 NOISE, on the note, ringing.\n- UPPER OSC 1 WAVEFORM NOISE\n- UPPER OSC 1 CONTROL 1 64: the noise’s filter on the note played\n- UPPER OSC 1 CONTROL 2 112: high: it rings almost like a sine\n- Listen for: a breathy whistle at the note.",
           "set": {
             "up.osc1Wave": "noise",
             "up.osc1Ctl1": 64,
@@ -1987,7 +1987,7 @@
         {
           "title": "Breath",
           "module": "env",
-          "why": "A breathy swell.\n- UPPER AMP ENVELOPE A 60 · 110 ms\n- UPPER AMP ENVELOPE R 60 · 110 ms\n- UPPER AMP LEVEL 120 · 120\n- Listen for: a ghostly pan flute.",
+          "why": "A breathy swell.\n- UPPER AMP ENVELOPE A 60 · 110 ms\n- UPPER AMP ENVELOPE R 60 · 110 ms\n- UPPER AMP LEVEL 120\n- Listen for: a ghostly pan flute.",
           "set": {
             "up.aA": 60,
             "up.aR": 60,
@@ -1997,7 +1997,7 @@
         {
           "title": "Echo",
           "module": "fx",
-          "why": "A long delay.\n- UPPER DELAY TYPE MONO LONG\n- UPPER DELAY TIME 80 · 80\n- UPPER DELAY FEEDBACK 40 · 40\n- UPPER DELAY LEVEL 35 · 35\n- Listen for: a flute in a cathedral.",
+          "why": "A long delay.\n- UPPER DELAY TYPE MONO LONG\n- UPPER DELAY TIME 80\n- UPPER DELAY FEEDBACK 40\n- UPPER DELAY LEVEL 35\n- Listen for: a flute in a cathedral.",
           "set": {
             "up.dlyType": "monoLong",
             "up.dlyTime": 80,
@@ -2051,7 +2051,7 @@
         {
           "title": "A bell",
           "module": "osc",
-          "why": "The Upper part: a bright triangle with an octave above, plucked.\n- UPPER OSC 1 WAVEFORM TRIANGLE\n- UPPER OSC 2 WAVEFORM TRIANGLE\n- UPPER OSC 2 RANGE 12 · +12 st\n- UPPER OSC BALANCE −20 · -20\n- UPPER AMP ENVELOPE D 85 · 600 ms\n- UPPER AMP ENVELOPE S 0 · 0\n- UPPER AMP ENVELOPE R 75 · 310 ms\n- Listen for: a bell-like pluck.",
+          "why": "The Upper part: a bright triangle with an octave above, plucked.\n- UPPER OSC 1 WAVEFORM TRIANGLE\n- UPPER OSC 2 WAVEFORM TRIANGLE\n- UPPER OSC 2 RANGE 12 · +12 st\n- UPPER OSC BALANCE −20\n- UPPER AMP ENVELOPE D 85 · 600 ms\n- UPPER AMP ENVELOPE S 0\n- UPPER AMP ENVELOPE R 75 · 310 ms\n- Listen for: a bell-like pluck.",
           "set": {
             "up.osc1Wave": "tri",
             "up.osc2Wave": "tri",
@@ -2073,7 +2073,7 @@
         {
           "title": "The pad",
           "module": "osc",
-          "why": "PANEL SELECT LOWER: a soft super-saw pad.\n- PANEL SELECT LOWER\n- LOWER OSC 1 WAVEFORM SUPER SAW\n- LOWER OSC 1 CONTROL 1 40 · 40\n- LOWER OSC 1 CONTROL 2 60 · 60\n- LOWER CUTOFF FREQ 75 · 1.2 kHz\n- LOWER AMP ENVELOPE A 80 · 430 ms\n- LOWER AMP ENVELOPE R 95 · 1.2 s\n- LOWER AMP LEVEL 80 · 80\n- Listen for: a soft pad blooming under every bell.",
+          "why": "PANEL SELECT LOWER: a soft super-saw pad.\n- PANEL SELECT LOWER\n- LOWER OSC 1 WAVEFORM SUPER SAW\n- LOWER OSC 1 CONTROL 1 40\n- LOWER OSC 1 CONTROL 2 60\n- LOWER CUTOFF FREQ 75 · 1.2 kHz\n- LOWER AMP ENVELOPE A 80 · 430 ms\n- LOWER AMP ENVELOPE R 95 · 1.2 s\n- LOWER AMP LEVEL 80\n- Listen for: a soft pad blooming under every bell.",
           "set": {
             "perf.panel": "lower",
             "lo.osc1Wave": "superSaw",
@@ -2088,7 +2088,7 @@
         {
           "title": "Echo",
           "module": "fx",
-          "why": "A delay on the Upper part, which carries the effects.\n- UPPER DELAY TYPE PANNING L>R\n- UPPER DELAY TIME 80 · 80\n- UPPER DELAY FEEDBACK 45 · 45\n- UPPER DELAY LEVEL 40 · 40\n- Listen for: a dreamy, echoing layer.",
+          "why": "A delay on the Upper part, which carries the effects.\n- UPPER DELAY TYPE PANNING L>R\n- UPPER DELAY TIME 80\n- UPPER DELAY FEEDBACK 45\n- UPPER DELAY LEVEL 40\n- Listen for: a dreamy, echoing layer.",
           "set": {
             "up.dlyType": "panLR",
             "up.dlyTime": 80,
@@ -2150,7 +2150,7 @@
         {
           "title": "An organ",
           "module": "osc",
-          "why": "The Upper part: a square and a saw an octave down, short.\n- UPPER OSC 1 WAVEFORM SQR (PWM)\n- UPPER OSC 2 RANGE −12 · -12 st\n- UPPER OSC BALANCE 0 · 0\n- UPPER AMP ENVELOPE D 70 · 220 ms\n- UPPER AMP ENVELOPE S 40 · 40\n- UPPER AMP ENVELOPE R 30 · 15 ms\n- Listen for: a house organ stab.",
+          "why": "The Upper part: a square and a saw an octave down, short.\n- UPPER OSC 1 WAVEFORM SQR (PWM)\n- UPPER OSC 2 RANGE −12 · -12 st\n- UPPER OSC BALANCE 0\n- UPPER AMP ENVELOPE D 70 · 220 ms\n- UPPER AMP ENVELOPE S 40\n- UPPER AMP ENVELOPE R 30 · 15 ms\n- Listen for: a house organ stab.",
           "set": {
             "up.osc1Wave": "square",
             "up.osc2Range": -12,
@@ -2171,7 +2171,7 @@
         {
           "title": "The bass",
           "module": "osc",
-          "why": "PANEL SELECT LOWER: a mono triangle bass.\n- PANEL SELECT LOWER\n- LOWER MONO On\n- LOWER OSC 1 WAVEFORM TRIANGLE\n- LOWER CUTOFF FREQ 70 · 901 Hz\n- LOWER FILTER ENVELOPE DEPTH 15 · +15\n- LOWER FILTER ENVELOPE D 55 · 80 ms\n- Listen for: a deep bass under the stabs.",
+          "why": "PANEL SELECT LOWER: a mono triangle bass.\n- PANEL SELECT LOWER\n- LOWER MONO lit\n- LOWER OSC 1 WAVEFORM TRIANGLE\n- LOWER CUTOFF FREQ 70 · 901 Hz\n- LOWER FILTER ENVELOPE DEPTH +15\n- LOWER FILTER ENVELOPE D 55 · 80 ms\n- Listen for: a deep bass under the stabs.",
           "set": {
             "perf.panel": "lower",
             "lo.mono": true,
@@ -2229,7 +2229,7 @@
         {
           "title": "A pluck",
           "module": "osc",
-          "why": "A short, resonant saw.\n- UPPER CUTOFF FREQ 82 · 1.7 kHz\n- UPPER RESONANCE 40 · 40\n- UPPER FILTER ENVELOPE DEPTH 25 · +25\n- UPPER FILTER ENVELOPE D 60 · 110 ms\n- UPPER AMP ENVELOPE D 72 · 250 ms\n- UPPER AMP ENVELOPE S 0 · 0\n- UPPER AMP LEVEL 127 · 127\n- VOLUME LEVEL 127 · 127\n- Listen for: a pluck.",
+          "why": "A short, resonant saw.\n- UPPER CUTOFF FREQ 82 · 1.7 kHz\n- UPPER RESONANCE 40\n- UPPER FILTER ENVELOPE DEPTH +25\n- UPPER FILTER ENVELOPE D 60 · 110 ms\n- UPPER AMP ENVELOPE D 72 · 250 ms\n- UPPER AMP ENVELOPE S 0\n- UPPER AMP LEVEL 127\n- VOLUME LEVEL 127\n- Listen for: a pluck.",
           "set": {
             "up.cutoff": 82,
             "up.res": 40,
@@ -2244,7 +2244,7 @@
         {
           "title": "Arpeggiator",
           "module": "mode",
-          "why": "UP&DOWN, two octaves.\n- ARPEGGIATOR ON On\n- ARPEGGIATOR MODE UP&DOWN\n- ARPEGGIO RANGE 2 OCT\n- TEMPO 126 · 126 BPM\n- Listen for: a pulsing arpeggio.",
+          "why": "UP&DOWN, two octaves.\n- ARPEGGIATOR ON lit\n- ARPEGGIATOR MODE UP&DOWN\n- ARPEGGIO RANGE 2 OCT\n- TEMPO 126 · 126 BPM\n- Listen for: a pulsing arpeggio.",
           "set": {
             "arp.on": true,
             "arp.mode": "updown",
@@ -2255,7 +2255,7 @@
         {
           "title": "Auto pan",
           "module": "lfo",
-          "why": "PAN AUTO, LFO 1 slow.\n- UPPER PAN AUTO: AUTO: AMP LFO 1 DEPTH now pans\n- UPPER AMP LFO 1 DEPTH 50 · +50\n- UPPER LFO 1 RATE 55 · 0.90 Hz\n- Listen for: notes swinging between speakers.",
+          "why": "PAN AUTO, LFO 1 slow.\n- UPPER PAN AUTO: AUTO: AMP LFO 1 DEPTH now pans\n- UPPER AMP LFO 1 DEPTH +50\n- UPPER LFO 1 RATE 55 · 0.90 Hz\n- Listen for: notes swinging between speakers.",
           "set": {
             "up.pan": "auto",
             "up.ampLfo": 50,
@@ -2304,7 +2304,7 @@
         {
           "title": "A pluck",
           "module": "osc",
-          "why": "A short super saw.\n- UPPER OSC 1 WAVEFORM SUPER SAW\n- UPPER OSC 1 CONTROL 1 50 · 50\n- UPPER OSC 1 CONTROL 2 70 · 70\n- UPPER AMP ENVELOPE D 64 · 150 ms\n- UPPER AMP ENVELOPE S 0 · 0\n- UPPER CUTOFF FREQ 95 · 3.5 kHz\n- Listen for: a bright pluck.",
+          "why": "A short super saw.\n- UPPER OSC 1 WAVEFORM SUPER SAW\n- UPPER OSC 1 CONTROL 1 50\n- UPPER OSC 1 CONTROL 2 70\n- UPPER AMP ENVELOPE D 64 · 150 ms\n- UPPER AMP ENVELOPE S 0\n- UPPER CUTOFF FREQ 95 · 3.5 kHz\n- Listen for: a bright pluck.",
           "set": {
             "up.osc1Wave": "superSaw",
             "up.osc1Ctl1": 50,
@@ -2317,7 +2317,7 @@
         {
           "title": "Random",
           "module": "mode",
-          "why": "RND, three octaves.\n- ARPEGGIATOR ON On\n- ARPEGGIATOR MODE RND\n- ARPEGGIO RANGE 3 OCT\n- TEMPO 132 · 132 BPM\n- Listen for: notes scattering at random.",
+          "why": "RND, three octaves.\n- ARPEGGIATOR ON lit\n- ARPEGGIATOR MODE RND\n- ARPEGGIO RANGE 3 OCT\n- TEMPO 132 · 132 BPM\n- Listen for: notes scattering at random.",
           "set": {
             "arp.on": true,
             "arp.mode": "random",
@@ -2328,7 +2328,7 @@
         {
           "title": "Glitter",
           "module": "fx",
-          "why": "A panning delay.\n- UPPER DELAY TYPE PANNING SHORT\n- UPPER DELAY TIME 80 · 80\n- UPPER DELAY FEEDBACK 40 · 40\n- UPPER DELAY LEVEL 40 · 40\n- Listen for: a glittering arpeggio.",
+          "why": "A panning delay.\n- UPPER DELAY TYPE PANNING SHORT\n- UPPER DELAY TIME 80\n- UPPER DELAY FEEDBACK 40\n- UPPER DELAY LEVEL 40\n- Listen for: a glittering arpeggio.",
           "set": {
             "up.dlyType": "panShort",
             "up.dlyTime": 80,
@@ -2378,7 +2378,7 @@
         {
           "title": "Two saws",
           "module": "osc",
-          "why": "OSC 2 a few cents apart, half and half.\n- UPPER OSC 2 FINE/WIDE 8 · +8\n- UPPER OSC BALANCE 0 · 0\n- Listen for: a soft, beating chord.",
+          "why": "OSC 2 a few cents apart, half and half.\n- UPPER OSC 2 FINE/WIDE +8\n- UPPER OSC BALANCE 0\n- Listen for: a soft, beating chord.",
           "set": {
             "up.osc2Fine": 8,
             "up.balance": 0
@@ -2397,7 +2397,7 @@
         {
           "title": "Whoosh",
           "module": "fx",
-          "why": "FLANGER DEEP.\n- UPPER MULTI-FX TYPE FLANGER DEEP\n- UPPER MULTI-FX LEVEL 90 · 90\n- Listen for: a slowly whooshing pad.",
+          "why": "FLANGER DEEP.\n- UPPER MULTI-FX TYPE FLANGER DEEP\n- UPPER MULTI-FX LEVEL 90\n- Listen for: a slowly whooshing pad.",
           "set": {
             "up.mfxType": "flangerDeep",
             "up.mfxLevel": 90
@@ -2445,7 +2445,7 @@
         {
           "title": "Bright",
           "module": "osc",
-          "why": "Two saws, OSC 2 an octave up.\n- UPPER OSC 2 RANGE 12 · +12 st\n- UPPER OSC BALANCE −10 · -10\n- UPPER CUTOFF FREQ 105 · 6.0 kHz\n- UPPER RESONANCE 30 · 30\n- Listen for: a bright chord.",
+          "why": "Two saws, OSC 2 an octave up.\n- UPPER OSC 2 RANGE 12 · +12 st\n- UPPER OSC BALANCE −10\n- UPPER CUTOFF FREQ 105 · 6.0 kHz\n- UPPER RESONANCE 30\n- Listen for: a bright chord.",
           "set": {
             "up.osc2Range": 12,
             "up.balance": -10,
@@ -2465,7 +2465,7 @@
         {
           "title": "Swirl",
           "module": "fx",
-          "why": "JET PHASING.\n- UPPER MULTI-FX TYPE JET PHASING\n- UPPER MULTI-FX LEVEL 100 · 100\n- Listen for: a swirling, phased chord.",
+          "why": "JET PHASING.\n- UPPER MULTI-FX TYPE JET PHASING\n- UPPER MULTI-FX LEVEL 100\n- Listen for: a swirling, phased chord.",
           "set": {
             "up.mfxType": "jetPhasing",
             "up.mfxLevel": 100
@@ -2523,7 +2523,7 @@
         {
           "title": "Tine",
           "module": "osc",
-          "why": "Triangles, OSC 2 two octaves up, quieter.\n- UPPER OSC 1 WAVEFORM TRIANGLE\n- UPPER OSC 2 WAVEFORM TRIANGLE\n- UPPER OSC 2 RANGE 24 · +24 st\n- UPPER OSC BALANCE −35 · -35\n- Listen for: a mellow tone with a tine.",
+          "why": "Triangles, OSC 2 two octaves up, quieter.\n- UPPER OSC 1 WAVEFORM TRIANGLE\n- UPPER OSC 2 WAVEFORM TRIANGLE\n- UPPER OSC 2 RANGE 24 · +24 st\n- UPPER OSC BALANCE −35\n- Listen for: a mellow tone with a tine.",
           "set": {
             "up.osc1Wave": "tri",
             "up.osc2Wave": "tri",
@@ -2534,7 +2534,7 @@
         {
           "title": "Strike",
           "module": "env",
-          "why": "A struck decay.\n- UPPER AMP ENVELOPE D 92 · 960 ms\n- UPPER AMP ENVELOPE S 30 · 30\n- UPPER AMP ENVELOPE R 70 · 220 ms\n- Listen for: electric-piano notes.",
+          "why": "A struck decay.\n- UPPER AMP ENVELOPE D 92 · 960 ms\n- UPPER AMP ENVELOPE S 30\n- UPPER AMP ENVELOPE R 70 · 220 ms\n- Listen for: electric-piano notes.",
           "set": {
             "up.aD": 92,
             "up.aS": 30,
@@ -2544,7 +2544,7 @@
         {
           "title": "Phaser",
           "module": "fx",
-          "why": "DEEP PHASING SLW.\n- UPPER MULTI-FX TYPE DEEP PHASING SLW\n- UPPER MULTI-FX LEVEL 70 · 70\n- Listen for: a swirling electric piano.",
+          "why": "DEEP PHASING SLW.\n- UPPER MULTI-FX TYPE DEEP PHASING SLW\n- UPPER MULTI-FX LEVEL 70\n- Listen for: a swirling electric piano.",
           "set": {
             "up.mfxType": "deepPhasing",
             "up.mfxLevel": 70
@@ -2592,7 +2592,7 @@
         {
           "title": "Reese",
           "module": "osc",
-          "why": "Two saws a little apart, UNISON, an octave down.\n- UPPER OSC 2 FINE/WIDE 12 · +12\n- UPPER OSC BALANCE 0 · 0\n- UPPER UNISON On\n- UPPER OSC SHIFT -1\n- Listen for: a phasing bass.",
+          "why": "Two saws a little apart, UNISON, an octave down.\n- UPPER OSC 2 FINE/WIDE +12\n- UPPER OSC BALANCE 0\n- UPPER UNISON lit\n- UPPER OSC SHIFT -1\n- Listen for: a phasing bass.",
           "set": {
             "up.osc2Fine": 12,
             "up.balance": 0,
@@ -2603,7 +2603,7 @@
         {
           "title": "Breathe",
           "module": "filter",
-          "why": "A low filter with a slow LFO 1.\n- UPPER CUTOFF FREQ 70 · 901 Hz\n- UPPER LFO 1 RATE 50 · 0.69 Hz\n- UPPER FILTER LFO 1 DEPTH 20 · +20\n- Listen for: the bass breathing.",
+          "why": "A low filter with a slow LFO 1.\n- UPPER CUTOFF FREQ 70 · 901 Hz\n- UPPER LFO 1 RATE 50 · 0.69 Hz\n- UPPER FILTER LFO 1 DEPTH +20\n- Listen for: the bass breathing.",
           "set": {
             "up.cutoff": 70,
             "up.lfo1Rate": 50,
@@ -2613,7 +2613,7 @@
         {
           "title": "Grind",
           "module": "fx",
-          "why": "DISTORTION.\n- UPPER MULTI-FX TYPE DISTORTION\n- UPPER MULTI-FX LEVEL 70 · 70\n- Listen for: a grinding techstep bass.",
+          "why": "DISTORTION.\n- UPPER MULTI-FX TYPE DISTORTION\n- UPPER MULTI-FX LEVEL 70\n- Listen for: a grinding techstep bass.",
           "set": {
             "up.mfxType": "distortion",
             "up.mfxLevel": 70
@@ -2673,7 +2673,7 @@
         {
           "title": "Two triangles",
           "module": "osc",
-          "why": "Triangles, OSC 2 a fifth up, half and half.\n- UPPER OSC 1 WAVEFORM TRIANGLE\n- UPPER OSC 2 WAVEFORM TRIANGLE\n- UPPER OSC 2 RANGE 7 · +7 st\n- UPPER OSC BALANCE 0 · 0\n- Listen for: a soft chord.",
+          "why": "Triangles, OSC 2 a fifth up, half and half.\n- UPPER OSC 1 WAVEFORM TRIANGLE\n- UPPER OSC 2 WAVEFORM TRIANGLE\n- UPPER OSC 2 RANGE 7 · +7 st\n- UPPER OSC BALANCE 0\n- Listen for: a soft chord.",
           "set": {
             "up.osc1Wave": "tri",
             "up.osc2Wave": "tri",
@@ -2684,7 +2684,7 @@
         {
           "title": "Clang",
           "module": "mod",
-          "why": "The pitch envelope on X-MOD.\n- UPPER LFO 1 & ENV DESTINATION X-MOD: X-MOD: the envelope moves the cross mod, not the pitch\n- UPPER PITCH ENVELOPE DEPTH 50 · +50\n- UPPER PITCH ENVELOPE D 75 · 310 ms\n- Listen for: a clang at the start of each note.",
+          "why": "The pitch envelope on X-MOD.\n- UPPER LFO 1 & ENV DESTINATION X-MOD: X-MOD: the envelope moves the cross mod, not the pitch\n- UPPER PITCH ENVELOPE DEPTH +50\n- UPPER PITCH ENVELOPE D 75 · 310 ms\n- Listen for: a clang at the start of each note.",
           "set": {
             "up.dest": "xmod",
             "up.pDepth": 50,
@@ -2694,7 +2694,7 @@
         {
           "title": "Settle",
           "module": "env",
-          "why": "A soft decay.\n- UPPER CUTOFF FREQ 90 · 2.7 kHz\n- UPPER AMP ENVELOPE D 90 · 840 ms\n- UPPER AMP ENVELOPE S 50 · 50\n- UPPER AMP ENVELOPE R 75 · 310 ms\n- Listen for: clanging attacks settling into soft keys.",
+          "why": "A soft decay.\n- UPPER CUTOFF FREQ 90 · 2.7 kHz\n- UPPER AMP ENVELOPE D 90 · 840 ms\n- UPPER AMP ENVELOPE S 50\n- UPPER AMP ENVELOPE R 75 · 310 ms\n- Listen for: clanging attacks settling into soft keys.",
           "set": {
             "up.cutoff": 90,
             "up.aD": 90,
@@ -2740,7 +2740,7 @@
         {
           "title": "Low",
           "module": "osc",
-          "why": "Two saws, OSC 2 a little off a fifth, an octave down.\n- UPPER OSC 2 RANGE 7 · +7 st\n- UPPER OSC 2 FINE/WIDE 9 · +9\n- UPPER OSC BALANCE 0 · 0\n- UPPER OSC SHIFT -1\n- Listen for: a low, buzzing drone.",
+          "why": "Two saws, OSC 2 a little off a fifth, an octave down.\n- UPPER OSC 2 RANGE 7 · +7 st\n- UPPER OSC 2 FINE/WIDE +9\n- UPPER OSC BALANCE 0\n- UPPER OSC SHIFT -1\n- Listen for: a low, buzzing drone.",
           "set": {
             "up.osc2Range": 7,
             "up.osc2Fine": 9,
@@ -2751,7 +2751,7 @@
         {
           "title": "Throb",
           "module": "lfo",
-          "why": "LFO 1 on X-MOD.\n- UPPER LFO 1 & ENV DESTINATION X-MOD\n- UPPER OSC LFO 1 DEPTH 45 · +45\n- UPPER LFO 1 RATE 62 · 1.31 Hz\n- Listen for: the clang pulsing in and out.",
+          "why": "LFO 1 on X-MOD.\n- UPPER LFO 1 & ENV DESTINATION X-MOD\n- UPPER OSC LFO 1 DEPTH +45\n- UPPER LFO 1 RATE 62 · 1.31 Hz\n- Listen for: the clang pulsing in and out.",
           "set": {
             "up.dest": "xmod",
             "up.oscLfo": 45,
@@ -2819,7 +2819,7 @@
         {
           "title": "PWM",
           "module": "osc",
-          "why": "SQR (PWM), moving.\n- UPPER OSC 1 WAVEFORM SQR (PWM)\n- UPPER OSC 1 CONTROL 1 30 · 30\n- UPPER OSC 1 CONTROL 2 50 · 50: LFO 1 moves the width\n- UPPER LFO 1 RATE 58 · 1.06 Hz\n- UPPER OSC SHIFT -1\n- Listen for: a rich, moving bass.",
+          "why": "SQR (PWM), moving.\n- UPPER OSC 1 WAVEFORM SQR (PWM)\n- UPPER OSC 1 CONTROL 1 30\n- UPPER OSC 1 CONTROL 2 50: LFO 1 moves the width\n- UPPER LFO 1 RATE 58 · 1.06 Hz\n- UPPER OSC SHIFT -1\n- Listen for: a rich, moving bass.",
           "set": {
             "up.osc1Wave": "square",
             "up.osc1Ctl1": 30,
@@ -2831,7 +2831,7 @@
         {
           "title": "Bounce",
           "module": "filter",
-          "why": "A quick filter snap.\n- UPPER CUTOFF FREQ 65 · 686 Hz\n- UPPER FILTER ENVELOPE DEPTH 25 · +25\n- UPPER FILTER ENVELOPE D 60 · 110 ms\n- UPPER AMP ENVELOPE R 25 · 11 ms\n- Listen for: a bouncy synth-pop bass.",
+          "why": "A quick filter snap.\n- UPPER CUTOFF FREQ 65 · 686 Hz\n- UPPER FILTER ENVELOPE DEPTH +25\n- UPPER FILTER ENVELOPE D 60 · 110 ms\n- UPPER AMP ENVELOPE R 25 · 11 ms\n- Listen for: a bouncy synth-pop bass.",
           "set": {
             "up.cutoff": 65,
             "up.fDepth": 25,
@@ -2886,7 +2886,7 @@
         {
           "title": "A singing tone",
           "module": "osc",
-          "why": "A square with a saw, a little apart.\n- UPPER OSC 1 WAVEFORM SQR (PWM)\n- UPPER OSC 1 CONTROL 1 20 · 20\n- UPPER OSC 2 FINE/WIDE 6 · +6\n- UPPER OSC BALANCE −20 · -20\n- UPPER CUTOFF FREQ 95 · 3.5 kHz\n- Listen for: a warm, singing lead.",
+          "why": "A square with a saw, a little apart.\n- UPPER OSC 1 WAVEFORM SQR (PWM)\n- UPPER OSC 1 CONTROL 1 20\n- UPPER OSC 2 FINE/WIDE +6\n- UPPER OSC BALANCE −20\n- UPPER CUTOFF FREQ 95 · 3.5 kHz\n- Listen for: a warm, singing lead.",
           "set": {
             "up.osc1Wave": "square",
             "up.osc1Ctl1": 20,
@@ -2898,7 +2898,7 @@
         {
           "title": "Late vibrato",
           "module": "lfo",
-          "why": "LFO 1 on pitch, fading in.\n- UPPER OSC LFO 1 DEPTH 9 · +9\n- UPPER LFO 1 RATE 78 · 3.03 Hz\n- UPPER LFO 1 FADE 60 · 1.1 s: about a second before the vibrato is full\n- Listen for: vibrato blooming on long notes.",
+          "why": "LFO 1 on pitch, fading in.\n- UPPER OSC LFO 1 DEPTH +9\n- UPPER LFO 1 RATE 78 · 3.03 Hz\n- UPPER LFO 1 FADE 60 · 1.1 s: about a second before the vibrato is full\n- Listen for: vibrato blooming on long notes.",
           "set": {
             "up.oscLfo": 9,
             "up.lfo1Rate": 78,
@@ -2908,7 +2908,7 @@
         {
           "title": "Glide",
           "module": "glide",
-          "why": "A little portamento, a delay.\n- UPPER PORTAMENTO ON On\n- UPPER PORTAMENTO TIME 22 · 26 ms\n- UPPER DELAY TYPE PANNING L>R\n- UPPER DELAY LEVEL 30 · 30\n- Listen for: an expressive, singing lead.",
+          "why": "A little portamento, a delay.\n- UPPER PORTAMENTO ON lit\n- UPPER PORTAMENTO TIME 22 · 26 ms\n- UPPER DELAY TYPE PANNING L>R\n- UPPER DELAY LEVEL 30\n- Listen for: an expressive, singing lead.",
           "set": {
             "up.porta": true,
             "up.portaTime": 22,
@@ -2961,7 +2961,7 @@
         {
           "title": "Band-pass",
           "module": "filter",
-          "why": "BPF at -12 dB, swept by its envelope.\n- UPPER FILTER TYPE BPF\n- UPPER -12dB/-24dB Off: -12 dB: a wider band, so more of the note comes through\n- UPPER CUTOFF FREQ 62 · 583 Hz\n- UPPER RESONANCE 45 · 45\n- UPPER FILTER ENVELOPE DEPTH 25 · +25\n- UPPER FILTER ENVELOPE D 64 · 150 ms\n- UPPER FILTER ENVELOPE S 20 · 20\n- Listen for: a thin, rubbery tone.",
+          "why": "BPF at -12 dB, swept by its envelope.\n- UPPER FILTER TYPE BPF\n- UPPER -12dB/-24dB off: a wider band, so more of the note comes through\n- UPPER CUTOFF FREQ 62 · 583 Hz\n- UPPER RESONANCE 45\n- UPPER FILTER ENVELOPE DEPTH +25\n- UPPER FILTER ENVELOPE D 64 · 150 ms\n- UPPER FILTER ENVELOPE S 20\n- Listen for: a thin, rubbery tone.",
           "set": {
             "up.vcfType": "bpf",
             "up.slope": false,
@@ -2975,7 +2975,7 @@
         {
           "title": "Pluck",
           "module": "env",
-          "why": "Short notes.\n- UPPER AMP ENVELOPE D 72 · 250 ms\n- UPPER AMP ENVELOPE S 0 · 0\n- UPPER AMP ENVELOPE R 35 · 21 ms\n- UPPER AMP LEVEL 127 · 127\n- VOLUME LEVEL 127 · 127\n- Listen for: a talking, rubbery pluck.",
+          "why": "Short notes.\n- UPPER AMP ENVELOPE D 72 · 250 ms\n- UPPER AMP ENVELOPE S 0\n- UPPER AMP ENVELOPE R 35 · 21 ms\n- UPPER AMP LEVEL 127\n- VOLUME LEVEL 127\n- Listen for: a talking, rubbery pluck.",
           "set": {
             "up.aD": 72,
             "up.aS": 0,
@@ -3024,7 +3024,7 @@
         {
           "title": "Noise",
           "module": "osc",
-          "why": "OSC 1 NOISE, bright.\n- UPPER OSC 1 WAVEFORM NOISE\n- UPPER OSC 1 CONTROL 1 127 · 127\n- UPPER OSC 1 CONTROL 2 0 · 0\n- Listen for: a bright hiss.",
+          "why": "OSC 1 NOISE, bright.\n- UPPER OSC 1 WAVEFORM NOISE\n- UPPER OSC 1 CONTROL 1 127\n- UPPER OSC 1 CONTROL 2 0\n- Listen for: a bright hiss.",
           "set": {
             "up.osc1Wave": "noise",
             "up.osc1Ctl1": 127,
@@ -3043,7 +3043,7 @@
         {
           "title": "Open",
           "module": "env",
-          "why": "A medium decay.\n- UPPER AMP ENVELOPE D 76 · 330 ms\n- UPPER AMP ENVELOPE S 0 · 0\n- UPPER AMP ENVELOPE R 62 · 130 ms\n- UPPER AMP LEVEL 127 · 127\n- VOLUME LEVEL 127 · 127\n- Listen for: open hi-hats.",
+          "why": "A medium decay.\n- UPPER AMP ENVELOPE D 76 · 330 ms\n- UPPER AMP ENVELOPE S 0\n- UPPER AMP ENVELOPE R 62 · 130 ms\n- UPPER AMP LEVEL 127\n- VOLUME LEVEL 127\n- Listen for: open hi-hats.",
           "set": {
             "up.aD": 76,
             "up.aS": 0,
@@ -3101,7 +3101,7 @@
         {
           "title": "Punch",
           "module": "mod",
-          "why": "A fast pitch drop.\n- UPPER PITCH ENVELOPE DEPTH 40 · +40\n- UPPER PITCH ENVELOPE D 48 · 50 ms\n- Listen for: a punchy drop.",
+          "why": "A fast pitch drop.\n- UPPER PITCH ENVELOPE DEPTH +40\n- UPPER PITCH ENVELOPE D 48 · 50 ms\n- Listen for: a punchy drop.",
           "set": {
             "up.pDepth": 40,
             "up.pD": 48
@@ -3110,7 +3110,7 @@
         {
           "title": "Boom",
           "module": "env",
-          "why": "A short decay.\n- UPPER AMP ENVELOPE D 78 · 370 ms\n- UPPER AMP ENVELOPE S 0 · 0\n- UPPER AMP ENVELOPE R 60 · 110 ms\n- UPPER AMP LEVEL 127 · 127\n- Listen for: a booming kick.",
+          "why": "A short decay.\n- UPPER AMP ENVELOPE D 78 · 370 ms\n- UPPER AMP ENVELOPE S 0\n- UPPER AMP ENVELOPE R 60 · 110 ms\n- UPPER AMP LEVEL 127\n- Listen for: a booming kick.",
           "set": {
             "up.aD": 78,
             "up.aS": 0,
@@ -3159,7 +3159,7 @@
         {
           "title": "Body and wires",
           "module": "osc",
-          "why": "A triangle and OSC 2 NOISE.\n- UPPER OSC 1 WAVEFORM TRIANGLE\n- UPPER OSC 2 WAVEFORM NOISE\n- UPPER OSC BALANCE 20 · +20\n- Listen for: a tone and a hiss.",
+          "why": "A triangle and OSC 2 NOISE.\n- UPPER OSC 1 WAVEFORM TRIANGLE\n- UPPER OSC 2 WAVEFORM NOISE\n- UPPER OSC BALANCE +20\n- Listen for: a tone and a hiss.",
           "set": {
             "up.osc1Wave": "tri",
             "up.osc2Wave": "noise",
@@ -3169,7 +3169,7 @@
         {
           "title": "Snap",
           "module": "mod",
-          "why": "A small pitch drop.\n- UPPER PITCH ENVELOPE DEPTH 20 · +20\n- UPPER PITCH ENVELOPE D 45 · 41 ms\n- Listen for: a snap.",
+          "why": "A small pitch drop.\n- UPPER PITCH ENVELOPE DEPTH +20\n- UPPER PITCH ENVELOPE D 45 · 41 ms\n- Listen for: a snap.",
           "set": {
             "up.pDepth": 20,
             "up.pD": 45
@@ -3178,7 +3178,7 @@
         {
           "title": "Short",
           "module": "env",
-          "why": "A short decay.\n- UPPER AMP ENVELOPE D 74 · 290 ms\n- UPPER AMP ENVELOPE S 0 · 0\n- UPPER AMP ENVELOPE R 58 · 98 ms\n- UPPER AMP LEVEL 127 · 127\n- VOLUME LEVEL 127 · 127\n- Listen for: a snappy electro snare.",
+          "why": "A short decay.\n- UPPER AMP ENVELOPE D 74 · 290 ms\n- UPPER AMP ENVELOPE S 0\n- UPPER AMP ENVELOPE R 58 · 98 ms\n- UPPER AMP LEVEL 127\n- VOLUME LEVEL 127\n- Listen for: a snappy electro snare.",
           "set": {
             "up.aD": 74,
             "up.aS": 0,
@@ -3231,7 +3231,7 @@
         {
           "title": "Body",
           "module": "osc",
-          "why": "A triangle with a little square.\n- UPPER OSC 1 WAVEFORM TRIANGLE\n- UPPER OSC 2 WAVEFORM SQR (PWM)\n- UPPER OSC BALANCE −35 · -35\n- Listen for: a round tone.",
+          "why": "A triangle with a little square.\n- UPPER OSC 1 WAVEFORM TRIANGLE\n- UPPER OSC 2 WAVEFORM SQR (PWM)\n- UPPER OSC BALANCE −35\n- Listen for: a round tone.",
           "set": {
             "up.osc1Wave": "tri",
             "up.osc2Wave": "square",
@@ -3241,7 +3241,7 @@
         {
           "title": "Drop",
           "module": "mod",
-          "why": "A pitch drop.\n- UPPER PITCH ENVELOPE DEPTH 25 · +25\n- UPPER PITCH ENVELOPE D 58 · 98 ms\n- Listen for: a drop on each hit.",
+          "why": "A pitch drop.\n- UPPER PITCH ENVELOPE DEPTH +25\n- UPPER PITCH ENVELOPE D 58 · 98 ms\n- Listen for: a drop on each hit.",
           "set": {
             "up.pDepth": 25,
             "up.pD": 58
@@ -3250,7 +3250,7 @@
         {
           "title": "Hit",
           "module": "env",
-          "why": "A short decay.\n- UPPER AMP ENVELOPE D 80 · 430 ms\n- UPPER AMP ENVELOPE S 0 · 0\n- UPPER AMP ENVELOPE R 65 · 160 ms\n- UPPER CUTOFF FREQ 95 · 3.5 kHz\n- Listen for: punchy toms.",
+          "why": "A short decay.\n- UPPER AMP ENVELOPE D 80 · 430 ms\n- UPPER AMP ENVELOPE S 0\n- UPPER AMP ENVELOPE R 65 · 160 ms\n- UPPER CUTOFF FREQ 95 · 3.5 kHz\n- Listen for: punchy toms.",
           "set": {
             "up.aD": 80,
             "up.aS": 0,
@@ -3306,7 +3306,7 @@
         {
           "title": "Light super saw",
           "module": "osc",
-          "why": "A lightly detuned SUPER SAW.\n- UPPER OSC 1 WAVEFORM SUPER SAW\n- UPPER OSC 1 CONTROL 1 35 · 35\n- UPPER OSC 1 CONTROL 2 60 · 60\n- Listen for: a cool chord.",
+          "why": "A lightly detuned SUPER SAW.\n- UPPER OSC 1 WAVEFORM SUPER SAW\n- UPPER OSC 1 CONTROL 1 35\n- UPPER OSC 1 CONTROL 2 60\n- Listen for: a cool chord.",
           "set": {
             "up.osc1Wave": "superSaw",
             "up.osc1Ctl1": 35,
@@ -3316,7 +3316,7 @@
         {
           "title": "Glass",
           "module": "filter",
-          "why": "A resonant filter, opened slowly.\n- UPPER CUTOFF FREQ 70 · 901 Hz\n- UPPER RESONANCE 60 · 60\n- UPPER FILTER ENVELOPE DEPTH 20 · +20\n- UPPER FILTER ENVELOPE A 95 · 1.2 s\n- UPPER FILTER ENVELOPE D 105 · 2.3 s\n- UPPER FILTER ENVELOPE S 60 · 60\n- Listen for: harmonics shimmering as it opens.",
+          "why": "A resonant filter, opened slowly.\n- UPPER CUTOFF FREQ 70 · 901 Hz\n- UPPER RESONANCE 60\n- UPPER FILTER ENVELOPE DEPTH +20\n- UPPER FILTER ENVELOPE A 95 · 1.2 s\n- UPPER FILTER ENVELOPE D 105 · 2.3 s\n- UPPER FILTER ENVELOPE S 60\n- Listen for: harmonics shimmering as it opens.",
           "set": {
             "up.cutoff": 70,
             "up.res": 60,
@@ -3329,7 +3329,7 @@
         {
           "title": "Wide",
           "module": "env",
-          "why": "Slow ends and chorus.\n- UPPER AMP ENVELOPE A 80 · 430 ms\n- UPPER AMP ENVELOPE R 95 · 1.2 s\n- UPPER MULTI-FX TYPE SUPER CHORUS SLW\n- UPPER MULTI-FX LEVEL 60 · 60\n- Listen for: a glassy, wide pad.",
+          "why": "Slow ends and chorus.\n- UPPER AMP ENVELOPE A 80 · 430 ms\n- UPPER AMP ENVELOPE R 95 · 1.2 s\n- UPPER MULTI-FX TYPE SUPER CHORUS SLW\n- UPPER MULTI-FX LEVEL 60\n- Listen for: a glassy, wide pad.",
           "set": {
             "up.aA": 80,
             "up.aR": 95,
@@ -3385,7 +3385,7 @@
         {
           "title": "Pad and air",
           "module": "osc",
-          "why": "SUPER SAW with OSC 2 NOISE.\n- UPPER OSC 1 WAVEFORM SUPER SAW\n- UPPER OSC 1 CONTROL 1 40 · 40\n- UPPER OSC 1 CONTROL 2 60 · 60\n- UPPER OSC 2 WAVEFORM NOISE\n- UPPER OSC BALANCE −25 · -25\n- Listen for: a pad wrapped in breath.",
+          "why": "SUPER SAW with OSC 2 NOISE.\n- UPPER OSC 1 WAVEFORM SUPER SAW\n- UPPER OSC 1 CONTROL 1 40\n- UPPER OSC 1 CONTROL 2 60\n- UPPER OSC 2 WAVEFORM NOISE\n- UPPER OSC BALANCE −25\n- Listen for: a pad wrapped in breath.",
           "set": {
             "up.osc1Wave": "superSaw",
             "up.osc1Ctl1": 40,
@@ -3397,7 +3397,7 @@
         {
           "title": "Breathe",
           "module": "filter",
-          "why": "A soft filter, LFO 1 slowly on it.\n- UPPER CUTOFF FREQ 75 · 1.2 kHz\n- UPPER LFO 1 RATE 35 · 0.32 Hz\n- UPPER FILTER LFO 1 DEPTH 15 · +15\n- Listen for: the pad breathing.",
+          "why": "A soft filter, LFO 1 slowly on it.\n- UPPER CUTOFF FREQ 75 · 1.2 kHz\n- UPPER LFO 1 RATE 35 · 0.32 Hz\n- UPPER FILTER LFO 1 DEPTH +15\n- Listen for: the pad breathing.",
           "set": {
             "up.cutoff": 75,
             "up.lfo1Rate": 35,
@@ -3407,7 +3407,7 @@
         {
           "title": "Drift",
           "module": "env",
-          "why": "Long ends, a delay.\n- UPPER AMP ENVELOPE A 90 · 840 ms\n- UPPER AMP ENVELOPE R 100 · 1.6 s\n- UPPER DELAY TYPE MONO LONG\n- UPPER DELAY TIME 100 · 100\n- UPPER DELAY FEEDBACK 50 · 50\n- UPPER DELAY LEVEL 35 · 35\n- Listen for: a drifting, airy pad.",
+          "why": "Long ends, a delay.\n- UPPER AMP ENVELOPE A 90 · 840 ms\n- UPPER AMP ENVELOPE R 100 · 1.6 s\n- UPPER DELAY TYPE MONO LONG\n- UPPER DELAY TIME 100\n- UPPER DELAY FEEDBACK 50\n- UPPER DELAY LEVEL 35\n- Listen for: a drifting, airy pad.",
           "set": {
             "up.aA": 90,
             "up.aR": 100,
@@ -3465,7 +3465,7 @@
         {
           "title": "Strings",
           "module": "osc",
-          "why": "Two saws a few cents apart.\n- UPPER OSC 2 FINE/WIDE 7 · +7\n- UPPER OSC BALANCE 0 · 0\n- Listen for: a warm section.",
+          "why": "Two saws a few cents apart.\n- UPPER OSC 2 FINE/WIDE +7\n- UPPER OSC BALANCE 0\n- Listen for: a warm section.",
           "set": {
             "up.osc2Fine": 7,
             "up.balance": 0
@@ -3484,7 +3484,7 @@
         {
           "title": "Sing",
           "module": "lfo",
-          "why": "A gentle vibrato that fades in.\n- UPPER OSC LFO 1 DEPTH 7 · +7\n- UPPER LFO 1 RATE 74 · 2.46 Hz\n- UPPER LFO 1 FADE 55 · 940 ms\n- UPPER MULTI-FX TYPE SUPER CHORUS SLW\n- UPPER MULTI-FX LEVEL 60 · 60\n- Listen for: soaring, singing strings.",
+          "why": "A gentle vibrato that fades in.\n- UPPER OSC LFO 1 DEPTH +7\n- UPPER LFO 1 RATE 74 · 2.46 Hz\n- UPPER LFO 1 FADE 55 · 940 ms\n- UPPER MULTI-FX TYPE SUPER CHORUS SLW\n- UPPER MULTI-FX LEVEL 60\n- Listen for: soaring, singing strings.",
           "set": {
             "up.oscLfo": 7,
             "up.lfo1Rate": 74,
@@ -3541,7 +3541,7 @@
         {
           "title": "Voices",
           "module": "osc",
-          "why": "A SUPER SAW.\n- UPPER OSC 1 WAVEFORM SUPER SAW\n- UPPER OSC 1 CONTROL 1 50 · 50\n- UPPER OSC 1 CONTROL 2 80 · 80\n- Listen for: many voices.",
+          "why": "A SUPER SAW.\n- UPPER OSC 1 WAVEFORM SUPER SAW\n- UPPER OSC 1 CONTROL 1 50\n- UPPER OSC 1 CONTROL 2 80\n- Listen for: many voices.",
           "set": {
             "up.osc1Wave": "superSaw",
             "up.osc1Ctl1": 50,
@@ -3551,7 +3551,7 @@
         {
           "title": "A vowel",
           "module": "filter",
-          "why": "BPF at -12 dB, a little resonant.\n- UPPER FILTER TYPE BPF\n- UPPER -12dB/-24dB Off\n- UPPER CUTOFF FREQ 78 · 1.4 kHz\n- UPPER RESONANCE 40 · 40\n- Listen for: an “aah” vowel.",
+          "why": "BPF at -12 dB, a little resonant.\n- UPPER FILTER TYPE BPF\n- UPPER -12dB/-24dB off\n- UPPER CUTOFF FREQ 78 · 1.4 kHz\n- UPPER RESONANCE 40\n- Listen for: an “aah” vowel.",
           "set": {
             "up.vcfType": "bpf",
             "up.slope": false,
@@ -3562,7 +3562,7 @@
         {
           "title": "Ghostly",
           "module": "env",
-          "why": "Slow ends, a long delay.\n- UPPER AMP ENVELOPE A 85 · 600 ms\n- UPPER AMP ENVELOPE R 95 · 1.2 s\n- UPPER AMP LEVEL 127 · 127\n- UPPER DELAY TYPE MONO LONG\n- UPPER DELAY TIME 90 · 90\n- UPPER DELAY FEEDBACK 45 · 45\n- UPPER DELAY LEVEL 35 · 35\n- Listen for: a ghostly choir.",
+          "why": "Slow ends, a long delay.\n- UPPER AMP ENVELOPE A 85 · 600 ms\n- UPPER AMP ENVELOPE R 95 · 1.2 s\n- UPPER AMP LEVEL 127\n- UPPER DELAY TYPE MONO LONG\n- UPPER DELAY TIME 90\n- UPPER DELAY FEEDBACK 45\n- UPPER DELAY LEVEL 35\n- Listen for: a ghostly choir.",
           "set": {
             "up.aA": 85,
             "up.aR": 95,
@@ -3619,7 +3619,7 @@
         {
           "title": "Ring",
           "module": "osc",
-          "why": "Triangles, OSC 2 two octaves up, RING.\n- UPPER OSC 1 WAVEFORM TRIANGLE\n- UPPER OSC 2 WAVEFORM TRIANGLE\n- UPPER OSC 2 RANGE 24 · +24 st\n- UPPER RING On\n- UPPER OSC BALANCE 20 · +20\n- Listen for: a bright, metallic tone.",
+          "why": "Triangles, OSC 2 two octaves up, RING.\n- UPPER OSC 1 WAVEFORM TRIANGLE\n- UPPER OSC 2 WAVEFORM TRIANGLE\n- UPPER OSC 2 RANGE 24 · +24 st\n- UPPER RING lit\n- UPPER OSC BALANCE +20\n- Listen for: a bright, metallic tone.",
           "set": {
             "up.osc1Wave": "tri",
             "up.osc2Wave": "tri",
@@ -3631,7 +3631,7 @@
         {
           "title": "Strike",
           "module": "env",
-          "why": "A ringing strike.\n- UPPER AMP ENVELOPE D 90 · 840 ms\n- UPPER AMP ENVELOPE S 0 · 0\n- UPPER AMP ENVELOPE R 85 · 600 ms\n- UPPER AMP LEVEL 127 · 127\n- Listen for: an eerie glockenspiel.",
+          "why": "A ringing strike.\n- UPPER AMP ENVELOPE D 90 · 840 ms\n- UPPER AMP ENVELOPE S 0\n- UPPER AMP ENVELOPE R 85 · 600 ms\n- UPPER AMP LEVEL 127\n- Listen for: an eerie glockenspiel.",
           "set": {
             "up.aD": 90,
             "up.aS": 0,
@@ -3691,7 +3691,7 @@
         {
           "title": "Tine",
           "module": "osc",
-          "why": "Triangles, OSC 2 two octaves up.\n- UPPER OSC 1 WAVEFORM TRIANGLE\n- UPPER OSC 2 WAVEFORM TRIANGLE\n- UPPER OSC 2 RANGE 24 · +24 st\n- UPPER OSC BALANCE −30 · -30\n- Listen for: a mellow tone with a ping.",
+          "why": "Triangles, OSC 2 two octaves up.\n- UPPER OSC 1 WAVEFORM TRIANGLE\n- UPPER OSC 2 WAVEFORM TRIANGLE\n- UPPER OSC 2 RANGE 24 · +24 st\n- UPPER OSC BALANCE −30\n- Listen for: a mellow tone with a ping.",
           "set": {
             "up.osc1Wave": "tri",
             "up.osc2Wave": "tri",
@@ -3702,7 +3702,7 @@
         {
           "title": "Strike",
           "module": "env",
-          "why": "A filter snap and a struck decay.\n- UPPER CUTOFF FREQ 85 · 2.0 kHz\n- UPPER FILTER ENVELOPE DEPTH 15 · +15\n- UPPER FILTER ENVELOPE D 70 · 220 ms\n- UPPER AMP ENVELOPE D 92 · 960 ms\n- UPPER AMP ENVELOPE S 25 · 25\n- UPPER AMP ENVELOPE R 70 · 220 ms\n- Listen for: a struck electric piano.",
+          "why": "A filter snap and a struck decay.\n- UPPER CUTOFF FREQ 85 · 2.0 kHz\n- UPPER FILTER ENVELOPE DEPTH +15\n- UPPER FILTER ENVELOPE D 70 · 220 ms\n- UPPER AMP ENVELOPE D 92 · 960 ms\n- UPPER AMP ENVELOPE S 25\n- UPPER AMP ENVELOPE R 70 · 220 ms\n- Listen for: a struck electric piano.",
           "set": {
             "up.cutoff": 85,
             "up.fDepth": 15,
@@ -3715,7 +3715,7 @@
         {
           "title": "Clear chorus",
           "module": "fx",
-          "why": "SUPER CHORUS CLR.\n- UPPER MULTI-FX TYPE SUPER CHORUS CLR\n- UPPER MULTI-FX LEVEL 50 · 50\n- Listen for: a clean, jazzy piano.",
+          "why": "SUPER CHORUS CLR.\n- UPPER MULTI-FX TYPE SUPER CHORUS CLR\n- UPPER MULTI-FX LEVEL 50\n- Listen for: a clean, jazzy piano.",
           "set": {
             "up.mfxType": "chorusClear",
             "up.mfxLevel": 50
@@ -3766,7 +3766,7 @@
         {
           "title": "A thin string",
           "module": "osc",
-          "why": "A narrow pulse.\n- UPPER OSC 1 WAVEFORM SQR (PWM)\n- UPPER OSC 1 CONTROL 1 100 · 100\n- Listen for: a thin, buzzy tone.",
+          "why": "A narrow pulse.\n- UPPER OSC 1 WAVEFORM SQR (PWM)\n- UPPER OSC 1 CONTROL 1 100\n- Listen for: a thin, buzzy tone.",
           "set": {
             "up.osc1Wave": "square",
             "up.osc1Ctl1": 100
@@ -3775,7 +3775,7 @@
         {
           "title": "Nasal",
           "module": "filter",
-          "why": "BPF at -12 dB with a snap.\n- UPPER FILTER TYPE BPF\n- UPPER -12dB/-24dB Off\n- UPPER CUTOFF FREQ 80 · 1.6 kHz\n- UPPER RESONANCE 30 · 30\n- UPPER FILTER ENVELOPE DEPTH 12 · +12\n- UPPER FILTER ENVELOPE D 55 · 80 ms\n- Listen for: a nasal tone.",
+          "why": "BPF at -12 dB with a snap.\n- UPPER FILTER TYPE BPF\n- UPPER -12dB/-24dB off\n- UPPER CUTOFF FREQ 80 · 1.6 kHz\n- UPPER RESONANCE 30\n- UPPER FILTER ENVELOPE DEPTH +12\n- UPPER FILTER ENVELOPE D 55 · 80 ms\n- Listen for: a nasal tone.",
           "set": {
             "up.vcfType": "bpf",
             "up.slope": false,
@@ -3788,7 +3788,7 @@
         {
           "title": "Pluck",
           "module": "env",
-          "why": "Short.\n- UPPER AMP ENVELOPE D 68 · 190 ms\n- UPPER AMP ENVELOPE S 0 · 0\n- UPPER AMP ENVELOPE R 35 · 21 ms\n- UPPER AMP LEVEL 127 · 127\n- VOLUME LEVEL 127 · 127\n- Listen for: a funky clav.",
+          "why": "Short.\n- UPPER AMP ENVELOPE D 68 · 190 ms\n- UPPER AMP ENVELOPE S 0\n- UPPER AMP ENVELOPE R 35 · 21 ms\n- UPPER AMP LEVEL 127\n- VOLUME LEVEL 127\n- Listen for: a funky clav.",
           "set": {
             "up.aD": 68,
             "up.aS": 0,
@@ -3849,7 +3849,7 @@
         {
           "title": "Drawbars",
           "module": "osc",
-          "why": "A square, OSC 2 an octave up.\n- UPPER OSC 1 WAVEFORM SQR (PWM)\n- UPPER OSC 2 RANGE 12 · +12 st\n- UPPER OSC BALANCE −15 · -15\n- Listen for: an organ tone.",
+          "why": "A square, OSC 2 an octave up.\n- UPPER OSC 1 WAVEFORM SQR (PWM)\n- UPPER OSC 2 RANGE 12 · +12 st\n- UPPER OSC BALANCE −15\n- Listen for: an organ tone.",
           "set": {
             "up.osc1Wave": "square",
             "up.osc2Range": 12,
@@ -3867,7 +3867,7 @@
         {
           "title": "Speaker",
           "module": "fx",
-          "why": "SUPER CHORUS FST.\n- UPPER MULTI-FX TYPE SUPER CHORUS FST\n- UPPER MULTI-FX LEVEL 80 · 80\n- Listen for: a swirling jazz organ.",
+          "why": "SUPER CHORUS FST.\n- UPPER MULTI-FX TYPE SUPER CHORUS FST\n- UPPER MULTI-FX LEVEL 80\n- Listen for: a swirling jazz organ.",
           "set": {
             "up.mfxType": "chorusFast",
             "up.mfxLevel": 80
@@ -3915,7 +3915,7 @@
         {
           "title": "A string",
           "module": "osc",
-          "why": "A saw with a triangle an octave up.\n- UPPER OSC 2 WAVEFORM TRIANGLE\n- UPPER OSC 2 RANGE 12 · +12 st\n- UPPER OSC BALANCE 0 · 0\n- UPPER CUTOFF FREQ 88 · 2.4 kHz\n- UPPER FILTER ENVELOPE DEPTH 15 · +15\n- UPPER FILTER ENVELOPE D 66 · 170 ms\n- Listen for: a plucky string.",
+          "why": "A saw with a triangle an octave up.\n- UPPER OSC 2 WAVEFORM TRIANGLE\n- UPPER OSC 2 RANGE 12 · +12 st\n- UPPER OSC BALANCE 0\n- UPPER CUTOFF FREQ 88 · 2.4 kHz\n- UPPER FILTER ENVELOPE DEPTH +15\n- UPPER FILTER ENVELOPE D 66 · 170 ms\n- Listen for: a plucky string.",
           "set": {
             "up.osc2Wave": "tri",
             "up.osc2Range": 12,
@@ -3928,7 +3928,7 @@
         {
           "title": "Ring",
           "module": "env",
-          "why": "A ringing pluck.\n- UPPER AMP ENVELOPE D 85 · 600 ms\n- UPPER AMP ENVELOPE S 0 · 0\n- UPPER AMP ENVELOPE R 80 · 430 ms\n- UPPER AMP LEVEL 127 · 127\n- Listen for: ringing notes.",
+          "why": "A ringing pluck.\n- UPPER AMP ENVELOPE D 85 · 600 ms\n- UPPER AMP ENVELOPE S 0\n- UPPER AMP ENVELOPE R 80 · 430 ms\n- UPPER AMP LEVEL 127\n- Listen for: ringing notes.",
           "set": {
             "up.aD": 85,
             "up.aS": 0,
@@ -3939,7 +3939,7 @@
         {
           "title": "Runs",
           "module": "mode",
-          "why": "UP, three octaves.\n- ARPEGGIATOR ON On\n- ARPEGGIATOR MODE UP\n- ARPEGGIO RANGE 3 OCT\n- TEMPO 110 · 110 BPM\n- Listen for: rippling harp runs.",
+          "why": "UP, three octaves.\n- ARPEGGIATOR ON lit\n- ARPEGGIATOR MODE UP\n- ARPEGGIO RANGE 3 OCT\n- TEMPO 110 · 110 BPM\n- Listen for: rippling harp runs.",
           "set": {
             "arp.on": true,
             "arp.mode": "up",
@@ -3950,7 +3950,7 @@
         {
           "title": "Shimmer",
           "module": "fx",
-          "why": "A panning delay.\n- UPPER DELAY TYPE PANNING L>R\n- UPPER DELAY TIME 70 · 70\n- UPPER DELAY FEEDBACK 40 · 40\n- UPPER DELAY LEVEL 35 · 35\n- Listen for: a shimmering harp.",
+          "why": "A panning delay.\n- UPPER DELAY TYPE PANNING L>R\n- UPPER DELAY TIME 70\n- UPPER DELAY FEEDBACK 40\n- UPPER DELAY LEVEL 35\n- Listen for: a shimmering harp.",
           "set": {
             "up.dlyType": "panLR",
             "up.dlyTime": 70,
@@ -4018,7 +4018,7 @@
         {
           "title": "Knock",
           "module": "mod",
-          "why": "A tiny pitch drop.\n- UPPER PITCH ENVELOPE DEPTH 8 · +8\n- UPPER PITCH ENVELOPE D 40 · 29 ms\n- Listen for: a mallet’s knock.",
+          "why": "A tiny pitch drop.\n- UPPER PITCH ENVELOPE DEPTH +8\n- UPPER PITCH ENVELOPE D 40 · 29 ms\n- Listen for: a mallet’s knock.",
           "set": {
             "up.pDepth": 8,
             "up.pD": 40
@@ -4027,7 +4027,7 @@
         {
           "title": "Round",
           "module": "env",
-          "why": "A short decay.\n- UPPER AMP ENVELOPE D 80 · 430 ms\n- UPPER AMP ENVELOPE S 0 · 0\n- UPPER AMP ENVELOPE R 70 · 220 ms\n- UPPER AMP LEVEL 127 · 127\n- VOLUME LEVEL 127 · 127\n- Listen for: a woody marimba.",
+          "why": "A short decay.\n- UPPER AMP ENVELOPE D 80 · 430 ms\n- UPPER AMP ENVELOPE S 0\n- UPPER AMP ENVELOPE R 70 · 220 ms\n- UPPER AMP LEVEL 127\n- VOLUME LEVEL 127\n- Listen for: a woody marimba.",
           "set": {
             "up.aD": 80,
             "up.aS": 0,
@@ -4078,7 +4078,7 @@
         {
           "title": "A tine",
           "module": "osc",
-          "why": "Triangles, OSC 2 an octave and a fifth up, an octave higher overall.\n- UPPER OSC 1 WAVEFORM TRIANGLE\n- UPPER OSC 2 WAVEFORM TRIANGLE\n- UPPER OSC 2 RANGE 19 · +19 st\n- UPPER OSC BALANCE −35 · -35\n- UPPER OSC SHIFT +1\n- Listen for: a tiny, bell-like tone.",
+          "why": "Triangles, OSC 2 an octave and a fifth up, an octave higher overall.\n- UPPER OSC 1 WAVEFORM TRIANGLE\n- UPPER OSC 2 WAVEFORM TRIANGLE\n- UPPER OSC 2 RANGE 19 · +19 st\n- UPPER OSC BALANCE −35\n- UPPER OSC SHIFT +1\n- Listen for: a tiny, bell-like tone.",
           "set": {
             "up.osc1Wave": "tri",
             "up.osc2Wave": "tri",
@@ -4090,7 +4090,7 @@
         {
           "title": "Ring",
           "module": "env",
-          "why": "A soft ring.\n- UPPER AMP ENVELOPE D 85 · 600 ms\n- UPPER AMP ENVELOPE S 0 · 0\n- UPPER AMP ENVELOPE R 80 · 430 ms\n- UPPER AMP LEVEL 127 · 127\n- Listen for: tinkling notes.",
+          "why": "A soft ring.\n- UPPER AMP ENVELOPE D 85 · 600 ms\n- UPPER AMP ENVELOPE S 0\n- UPPER AMP ENVELOPE R 80 · 430 ms\n- UPPER AMP LEVEL 127\n- Listen for: tinkling notes.",
           "set": {
             "up.aD": 85,
             "up.aS": 0,
@@ -4101,7 +4101,7 @@
         {
           "title": "Arp",
           "module": "mode",
-          "why": "UP&DOWN, two octaves.\n- ARPEGGIATOR ON On\n- ARPEGGIATOR MODE UP&DOWN\n- ARPEGGIO RANGE 2 OCT\n- TEMPO 100 · 100 BPM\n- Listen for: a rolling music box.",
+          "why": "UP&DOWN, two octaves.\n- ARPEGGIATOR ON lit\n- ARPEGGIATOR MODE UP&DOWN\n- ARPEGGIO RANGE 2 OCT\n- TEMPO 100 · 100 BPM\n- Listen for: a rolling music box.",
           "set": {
             "arp.on": true,
             "arp.mode": "updown",
@@ -4112,7 +4112,7 @@
         {
           "title": "Echo",
           "module": "fx",
-          "why": "A soft delay.\n- UPPER DELAY TYPE PANNING SHORT\n- UPPER DELAY TIME 75 · 75\n- UPPER DELAY FEEDBACK 30 · 30\n- UPPER DELAY LEVEL 30 · 30\n- Listen for: a fragile, toy-like arpeggio.",
+          "why": "A soft delay.\n- UPPER DELAY TYPE PANNING SHORT\n- UPPER DELAY TIME 75\n- UPPER DELAY FEEDBACK 30\n- UPPER DELAY LEVEL 30\n- Listen for: a fragile, toy-like arpeggio.",
           "set": {
             "up.dlyType": "panShort",
             "up.dlyTime": 75,
@@ -4159,7 +4159,7 @@
         {
           "title": "Many voices",
           "module": "osc",
-          "why": "A SUPER SAW, an octave down.\n- UPPER OSC 1 WAVEFORM SUPER SAW\n- UPPER OSC 1 CONTROL 1 55 · 55\n- UPPER OSC 1 CONTROL 2 90 · 90\n- UPPER OSC SHIFT -1\n- Listen for: a vast, buzzing drone.",
+          "why": "A SUPER SAW, an octave down.\n- UPPER OSC 1 WAVEFORM SUPER SAW\n- UPPER OSC 1 CONTROL 1 55\n- UPPER OSC 1 CONTROL 2 90\n- UPPER OSC SHIFT -1\n- Listen for: a vast, buzzing drone.",
           "set": {
             "up.osc1Wave": "superSaw",
             "up.osc1Ctl1": 55,
@@ -4170,7 +4170,7 @@
         {
           "title": "Cold breath",
           "module": "filter",
-          "why": "A closed filter, very slow LFO 1.\n- UPPER CUTOFF FREQ 65 · 686 Hz\n- UPPER LFO 1 RATE 20 · 0.14 Hz\n- UPPER FILTER LFO 1 DEPTH 25 · +25\n- Listen for: the drone slowly breathing.",
+          "why": "A closed filter, very slow LFO 1.\n- UPPER CUTOFF FREQ 65 · 686 Hz\n- UPPER LFO 1 RATE 20 · 0.14 Hz\n- UPPER FILTER LFO 1 DEPTH +25\n- Listen for: the drone slowly breathing.",
           "set": {
             "up.cutoff": 65,
             "up.lfo1Rate": 20,
@@ -4180,7 +4180,7 @@
         {
           "title": "Distance",
           "module": "env",
-          "why": "Slow ends, a long delay.\n- UPPER AMP ENVELOPE A 100 · 1.6 s\n- UPPER AMP ENVELOPE R 105 · 2.3 s\n- UPPER DELAY TYPE MONO LONG\n- UPPER DELAY TIME 110 · 110\n- UPPER DELAY FEEDBACK 60 · 60\n- UPPER DELAY LEVEL 35 · 35\n- Listen for: an arctic distance.",
+          "why": "Slow ends, a long delay.\n- UPPER AMP ENVELOPE A 100 · 1.6 s\n- UPPER AMP ENVELOPE R 105 · 2.3 s\n- UPPER DELAY TYPE MONO LONG\n- UPPER DELAY TIME 110\n- UPPER DELAY FEEDBACK 60\n- UPPER DELAY LEVEL 35\n- Listen for: an arctic distance.",
           "set": {
             "up.aA": 100,
             "up.aR": 105,
@@ -4246,7 +4246,7 @@
         {
           "title": "Brass",
           "module": "osc",
-          "why": "Two saws a few cents apart.\n- UPPER OSC 2 FINE/WIDE 8 · +8\n- UPPER OSC BALANCE 0 · 0\n- Listen for: a full section.",
+          "why": "Two saws a few cents apart.\n- UPPER OSC 2 FINE/WIDE +8\n- UPPER OSC BALANCE 0\n- Listen for: a full section.",
           "set": {
             "up.osc2Fine": 8,
             "up.balance": 0
@@ -4255,7 +4255,7 @@
         {
           "title": "Blare",
           "module": "filter",
-          "why": "A brassy filter envelope.\n- UPPER CUTOFF FREQ 70 · 901 Hz\n- UPPER FILTER ENVELOPE DEPTH 25 · +25\n- UPPER FILTER ENVELOPE A 50 · 57 ms\n- UPPER FILTER ENVELOPE D 80 · 430 ms\n- UPPER FILTER ENVELOPE S 80 · 80\n- Listen for: each note blaring open.",
+          "why": "A brassy filter envelope.\n- UPPER CUTOFF FREQ 70 · 901 Hz\n- UPPER FILTER ENVELOPE DEPTH +25\n- UPPER FILTER ENVELOPE A 50 · 57 ms\n- UPPER FILTER ENVELOPE D 80 · 430 ms\n- UPPER FILTER ENVELOPE S 80\n- Listen for: each note blaring open.",
           "set": {
             "up.cutoff": 70,
             "up.fDepth": 25,
@@ -4267,7 +4267,7 @@
         {
           "title": "Wide",
           "module": "fx",
-          "why": "A chorus.\n- UPPER MULTI-FX TYPE SUPER CHORUS MID\n- UPPER MULTI-FX LEVEL 60 · 60\n- UPPER AMP ENVELOPE R 50 · 57 ms\n- Listen for: a stadium fanfare.",
+          "why": "A chorus.\n- UPPER MULTI-FX TYPE SUPER CHORUS MID\n- UPPER MULTI-FX LEVEL 60\n- UPPER AMP ENVELOPE R 50 · 57 ms\n- Listen for: a stadium fanfare.",
           "set": {
             "up.mfxType": "chorusMid",
             "up.mfxLevel": 60,
@@ -4318,7 +4318,7 @@
         {
           "title": "Round",
           "module": "osc",
-          "why": "A triangle with a soft saw.\n- UPPER OSC 1 WAVEFORM TRIANGLE\n- UPPER OSC BALANCE −20 · -20\n- Listen for: a round tone.",
+          "why": "A triangle with a soft saw.\n- UPPER OSC 1 WAVEFORM TRIANGLE\n- UPPER OSC BALANCE −20\n- Listen for: a round tone.",
           "set": {
             "up.osc1Wave": "tri",
             "up.balance": -20
@@ -4327,7 +4327,7 @@
         {
           "title": "Covered",
           "module": "filter",
-          "why": "A low filter, opened slowly.\n- UPPER CUTOFF FREQ 62 · 583 Hz\n- UPPER FILTER ENVELOPE DEPTH 15 · +15\n- UPPER FILTER ENVELOPE A 80 · 430 ms\n- UPPER FILTER ENVELOPE D 95 · 1.2 s\n- UPPER FILTER ENVELOPE S 70 · 70\n- Listen for: a covered, horn-like tone.",
+          "why": "A low filter, opened slowly.\n- UPPER CUTOFF FREQ 62 · 583 Hz\n- UPPER FILTER ENVELOPE DEPTH +15\n- UPPER FILTER ENVELOPE A 80 · 430 ms\n- UPPER FILTER ENVELOPE D 95 · 1.2 s\n- UPPER FILTER ENVELOPE S 70\n- Listen for: a covered, horn-like tone.",
           "set": {
             "up.cutoff": 62,
             "up.fDepth": 15,
@@ -4339,7 +4339,7 @@
         {
           "title": "Noble",
           "module": "env",
-          "why": "A slow attack, a long release.\n- UPPER AMP ENVELOPE A 70 · 220 ms\n- UPPER AMP ENVELOPE R 85 · 600 ms\n- UPPER AMP LEVEL 120 · 120\n- Listen for: a noble horn.",
+          "why": "A slow attack, a long release.\n- UPPER AMP ENVELOPE A 70 · 220 ms\n- UPPER AMP ENVELOPE R 85 · 600 ms\n- UPPER AMP LEVEL 120\n- Listen for: a noble horn.",
           "set": {
             "up.aA": 70,
             "up.aR": 85,
@@ -4392,7 +4392,7 @@
         {
           "title": "Breath",
           "module": "osc",
-          "why": "A triangle with OSC 2 NOISE, low.\n- UPPER OSC 1 WAVEFORM TRIANGLE\n- UPPER OSC 2 WAVEFORM NOISE\n- UPPER OSC BALANCE −40 · -40\n- Listen for: a breathy tone.",
+          "why": "A triangle with OSC 2 NOISE, low.\n- UPPER OSC 1 WAVEFORM TRIANGLE\n- UPPER OSC 2 WAVEFORM NOISE\n- UPPER OSC BALANCE −40\n- Listen for: a breathy tone.",
           "set": {
             "up.osc1Wave": "tri",
             "up.osc2Wave": "noise",
@@ -4402,7 +4402,7 @@
         {
           "title": "Puff",
           "module": "filter",
-          "why": "A quick filter puff.\n- UPPER CUTOFF FREQ 85 · 2.0 kHz\n- UPPER FILTER ENVELOPE DEPTH 10 · +10\n- UPPER FILTER ENVELOPE D 55 · 80 ms\n- Listen for: a puff on each note.",
+          "why": "A quick filter puff.\n- UPPER CUTOFF FREQ 85 · 2.0 kHz\n- UPPER FILTER ENVELOPE DEPTH +10\n- UPPER FILTER ENVELOPE D 55 · 80 ms\n- Listen for: a puff on each note.",
           "set": {
             "up.cutoff": 85,
             "up.fDepth": 10,
@@ -4412,7 +4412,7 @@
         {
           "title": "Late vibrato",
           "module": "lfo",
-          "why": "LFO 1 on pitch, fading in.\n- UPPER OSC LFO 1 DEPTH 8 · +8\n- UPPER LFO 1 RATE 80 · 3.37 Hz\n- UPPER LFO 1 FADE 50 · 780 ms\n- UPPER AMP ENVELOPE A 40 · 29 ms\n- UPPER AMP ENVELOPE R 45 · 41 ms\n- UPPER AMP LEVEL 127 · 127\n- Listen for: a breathy, singing flute.",
+          "why": "LFO 1 on pitch, fading in.\n- UPPER OSC LFO 1 DEPTH +8\n- UPPER LFO 1 RATE 80 · 3.37 Hz\n- UPPER LFO 1 FADE 50 · 780 ms\n- UPPER AMP ENVELOPE A 40 · 29 ms\n- UPPER AMP ENVELOPE R 45 · 41 ms\n- UPPER AMP LEVEL 127\n- Listen for: a breathy, singing flute.",
           "set": {
             "up.oscLfo": 8,
             "up.lfo1Rate": 80,
@@ -4467,7 +4467,7 @@
         {
           "title": "A reed",
           "module": "osc",
-          "why": "A narrow pulse.\n- UPPER OSC 1 WAVEFORM SQR (PWM)\n- UPPER OSC 1 CONTROL 1 80 · 80\n- Listen for: a thin, reedy tone.",
+          "why": "A narrow pulse.\n- UPPER OSC 1 WAVEFORM SQR (PWM)\n- UPPER OSC 1 CONTROL 1 80\n- Listen for: a thin, reedy tone.",
           "set": {
             "up.osc1Wave": "square",
             "up.osc1Ctl1": 80
@@ -4476,7 +4476,7 @@
         {
           "title": "Nasal",
           "module": "filter",
-          "why": "BPF at -12 dB.\n- UPPER FILTER TYPE BPF\n- UPPER -12dB/-24dB Off\n- UPPER CUTOFF FREQ 85 · 2.0 kHz\n- UPPER RESONANCE 25 · 25\n- Listen for: a nasal oboe.",
+          "why": "BPF at -12 dB.\n- UPPER FILTER TYPE BPF\n- UPPER -12dB/-24dB off\n- UPPER CUTOFF FREQ 85 · 2.0 kHz\n- UPPER RESONANCE 25\n- Listen for: a nasal oboe.",
           "set": {
             "up.vcfType": "bpf",
             "up.slope": false,
@@ -4487,7 +4487,7 @@
         {
           "title": "Sing",
           "module": "env",
-          "why": "A short swell, a light vibrato.\n- UPPER AMP ENVELOPE A 45 · 41 ms\n- UPPER AMP ENVELOPE R 45 · 41 ms\n- UPPER OSC LFO 1 DEPTH 6 · +6\n- UPPER LFO 1 RATE 76 · 2.73 Hz\n- UPPER AMP LEVEL 127 · 127\n- VOLUME LEVEL 127 · 127\n- Listen for: a sweet, singing oboe.",
+          "why": "A short swell, a light vibrato.\n- UPPER AMP ENVELOPE A 45 · 41 ms\n- UPPER AMP ENVELOPE R 45 · 41 ms\n- UPPER OSC LFO 1 DEPTH +6\n- UPPER LFO 1 RATE 76 · 2.73 Hz\n- UPPER AMP LEVEL 127\n- VOLUME LEVEL 127\n- Listen for: a sweet, singing oboe.",
           "set": {
             "up.aA": 45,
             "up.aR": 45,
@@ -4544,7 +4544,7 @@
         {
           "title": "Feedback",
           "module": "osc",
-          "why": "The FEEDBACK OSC.\n- UPPER OSC 1 WAVEFORM FEEDBACK OSC\n- UPPER OSC 1 CONTROL 1 35 · 35\n- UPPER OSC 1 CONTROL 2 60 · 60\n- Listen for: a howling, reedy tone, one note at a time.",
+          "why": "The FEEDBACK OSC.\n- UPPER OSC 1 WAVEFORM FEEDBACK OSC\n- UPPER OSC 1 CONTROL 1 35\n- UPPER OSC 1 CONTROL 2 60\n- Listen for: a howling, reedy tone, one note at a time.",
           "set": {
             "up.osc1Wave": "feedback",
             "up.osc1Ctl1": 35,
@@ -4554,7 +4554,7 @@
         {
           "title": "Edge",
           "module": "filter",
-          "why": "BPF at -12 dB.\n- UPPER FILTER TYPE BPF\n- UPPER -12dB/-24dB Off\n- UPPER CUTOFF FREQ 88 · 2.4 kHz\n- UPPER RESONANCE 20 · 20\n- Listen for: a bright, edgy sax.",
+          "why": "BPF at -12 dB.\n- UPPER FILTER TYPE BPF\n- UPPER -12dB/-24dB off\n- UPPER CUTOFF FREQ 88 · 2.4 kHz\n- UPPER RESONANCE 20\n- Listen for: a bright, edgy sax.",
           "set": {
             "up.vcfType": "bpf",
             "up.slope": false,
@@ -4565,7 +4565,7 @@
         {
           "title": "Bend and cry",
           "module": "glide",
-          "why": "Portamento, a vibrato.\n- UPPER LEGATO On\n- UPPER PORTAMENTO ON On\n- UPPER PORTAMENTO TIME 25 · 38 ms\n- UPPER OSC LFO 1 DEPTH 8 · +8\n- UPPER LFO 1 RATE 78 · 3.03 Hz\n- UPPER LFO 1 FADE 30 · 280 ms\n- UPPER AMP LEVEL 127 · 127\n- Listen for: a crying, bending sax.",
+          "why": "Portamento, a vibrato.\n- UPPER LEGATO lit\n- UPPER PORTAMENTO ON lit\n- UPPER PORTAMENTO TIME 25 · 38 ms\n- UPPER OSC LFO 1 DEPTH +8\n- UPPER LFO 1 RATE 78 · 3.03 Hz\n- UPPER LFO 1 FADE 30 · 280 ms\n- UPPER AMP LEVEL 127\n- Listen for: a crying, bending sax.",
           "set": {
             "up.legato": true,
             "up.porta": true,
@@ -4621,7 +4621,7 @@
         {
           "title": "Clay",
           "module": "osc",
-          "why": "A triangle with a whisper of noise.\n- UPPER OSC 1 WAVEFORM TRIANGLE\n- UPPER OSC 2 WAVEFORM NOISE\n- UPPER OSC BALANCE −50 · -50\n- UPPER CUTOFF FREQ 75 · 1.2 kHz\n- Listen for: a dark, hollow tone.",
+          "why": "A triangle with a whisper of noise.\n- UPPER OSC 1 WAVEFORM TRIANGLE\n- UPPER OSC 2 WAVEFORM NOISE\n- UPPER OSC BALANCE −50\n- UPPER CUTOFF FREQ 75 · 1.2 kHz\n- Listen for: a dark, hollow tone.",
           "set": {
             "up.osc1Wave": "tri",
             "up.osc2Wave": "noise",
@@ -4632,7 +4632,7 @@
         {
           "title": "Mourn",
           "module": "env",
-          "why": "A soft swell, a slow vibrato.\n- UPPER AMP ENVELOPE A 55 · 80 ms\n- UPPER AMP ENVELOPE R 60 · 110 ms\n- UPPER OSC LFO 1 DEPTH 7 · +7\n- UPPER LFO 1 RATE 70 · 1.99 Hz\n- UPPER LFO 1 FADE 40 · 500 ms\n- UPPER AMP LEVEL 127 · 127\n- Listen for: a mournful clay flute.",
+          "why": "A soft swell, a slow vibrato.\n- UPPER AMP ENVELOPE A 55 · 80 ms\n- UPPER AMP ENVELOPE R 60 · 110 ms\n- UPPER OSC LFO 1 DEPTH +7\n- UPPER LFO 1 RATE 70 · 1.99 Hz\n- UPPER LFO 1 FADE 40 · 500 ms\n- UPPER AMP LEVEL 127\n- Listen for: a mournful clay flute.",
           "set": {
             "up.aA": 55,
             "up.aR": 60,
@@ -4685,7 +4685,7 @@
         {
           "title": "Section",
           "module": "osc",
-          "why": "Two saws a few cents apart.\n- UPPER OSC 2 FINE/WIDE 6 · +6\n- UPPER OSC BALANCE 0 · 0\n- Listen for: a string section.",
+          "why": "Two saws a few cents apart.\n- UPPER OSC 2 FINE/WIDE +6\n- UPPER OSC BALANCE 0\n- Listen for: a string section.",
           "set": {
             "up.osc2Fine": 6,
             "up.balance": 0
@@ -4694,7 +4694,7 @@
         {
           "title": "Pluck",
           "module": "env",
-          "why": "A filter snap, a short pluck.\n- UPPER CUTOFF FREQ 80 · 1.6 kHz\n- UPPER FILTER ENVELOPE DEPTH 12 · +12\n- UPPER FILTER ENVELOPE D 60 · 110 ms\n- UPPER AMP ENVELOPE D 74 · 290 ms\n- UPPER AMP ENVELOPE S 0 · 0\n- UPPER AMP ENVELOPE R 60 · 110 ms\n- UPPER AMP LEVEL 127 · 127\n- VOLUME LEVEL 127 · 127\n- Listen for: plucked strings.",
+          "why": "A filter snap, a short pluck.\n- UPPER CUTOFF FREQ 80 · 1.6 kHz\n- UPPER FILTER ENVELOPE DEPTH +12\n- UPPER FILTER ENVELOPE D 60 · 110 ms\n- UPPER AMP ENVELOPE D 74 · 290 ms\n- UPPER AMP ENVELOPE S 0\n- UPPER AMP ENVELOPE R 60 · 110 ms\n- UPPER AMP LEVEL 127\n- VOLUME LEVEL 127\n- Listen for: plucked strings.",
           "set": {
             "up.cutoff": 80,
             "up.fDepth": 12,
@@ -4752,7 +4752,7 @@
         {
           "title": "Buzz",
           "module": "osc",
-          "why": "OSC 2 an octave up and a little off, RING.\n- UPPER OSC 2 RANGE 12 · +12 st\n- UPPER OSC 2 FINE/WIDE 8 · +8\n- UPPER RING On\n- UPPER OSC BALANCE 10 · +10\n- Listen for: a buzzing, metallic tone.",
+          "why": "OSC 2 an octave up and a little off, RING.\n- UPPER OSC 2 RANGE 12 · +12 st\n- UPPER OSC 2 FINE/WIDE +8\n- UPPER RING lit\n- UPPER OSC BALANCE +10\n- Listen for: a buzzing, metallic tone.",
           "set": {
             "up.osc2Range": 12,
             "up.osc2Fine": 8,
@@ -4763,7 +4763,7 @@
         {
           "title": "Scoop",
           "module": "mod",
-          "why": "A small, negative pitch envelope.\n- UPPER PITCH ENVELOPE DEPTH −10 · -10\n- UPPER PITCH ENVELOPE D 60 · 110 ms\n- Listen for: each note scooping up.",
+          "why": "A small, negative pitch envelope.\n- UPPER PITCH ENVELOPE DEPTH −10\n- UPPER PITCH ENVELOPE D 60 · 110 ms\n- Listen for: each note scooping up.",
           "set": {
             "up.pDepth": -10,
             "up.pD": 60
@@ -4772,7 +4772,7 @@
         {
           "title": "Ring",
           "module": "env",
-          "why": "A long pluck.\n- UPPER CUTOFF FREQ 95 · 3.5 kHz\n- UPPER AMP ENVELOPE D 95 · 1.2 s\n- UPPER AMP ENVELOPE S 10 · 10\n- UPPER AMP ENVELOPE R 80 · 430 ms\n- UPPER AMP LEVEL 127 · 127\n- Listen for: a ringing sitar.",
+          "why": "A long pluck.\n- UPPER CUTOFF FREQ 95 · 3.5 kHz\n- UPPER AMP ENVELOPE D 95 · 1.2 s\n- UPPER AMP ENVELOPE S 10\n- UPPER AMP ENVELOPE R 80 · 430 ms\n- UPPER AMP LEVEL 127\n- Listen for: a ringing sitar.",
           "set": {
             "up.cutoff": 95,
             "up.aD": 95,
@@ -4833,7 +4833,7 @@
         {
           "title": "Chime",
           "module": "osc",
-          "why": "The FEEDBACK OSC, high harmonics.\n- UPPER OSC 1 WAVEFORM FEEDBACK OSC\n- UPPER OSC 1 CONTROL 1 90 · 90\n- UPPER OSC 1 CONTROL 2 40 · 40\n- Listen for: a chiming tone.",
+          "why": "The FEEDBACK OSC, high harmonics.\n- UPPER OSC 1 WAVEFORM FEEDBACK OSC\n- UPPER OSC 1 CONTROL 1 90\n- UPPER OSC 1 CONTROL 2 40\n- Listen for: a chiming tone.",
           "set": {
             "up.osc1Wave": "feedback",
             "up.osc1Ctl1": 90,
@@ -4843,7 +4843,7 @@
         {
           "title": "Pluck",
           "module": "env",
-          "why": "A short pluck.\n- UPPER AMP ENVELOPE D 78 · 370 ms\n- UPPER AMP ENVELOPE S 0 · 0\n- UPPER AMP ENVELOPE R 60 · 110 ms\n- UPPER AMP LEVEL 127 · 127\n- Listen for: chiming plucks.",
+          "why": "A short pluck.\n- UPPER AMP ENVELOPE D 78 · 370 ms\n- UPPER AMP ENVELOPE S 0\n- UPPER AMP ENVELOPE R 60 · 110 ms\n- UPPER AMP LEVEL 127\n- Listen for: chiming plucks.",
           "set": {
             "up.aD": 78,
             "up.aS": 0,
@@ -4854,7 +4854,7 @@
         {
           "title": "Chorus and echo",
           "module": "fx",
-          "why": "A chorus and a long delay.\n- UPPER MULTI-FX TYPE SUPER CHORUS MID\n- UPPER MULTI-FX LEVEL 60 · 60\n- UPPER DELAY TYPE PANNING L>R\n- UPPER DELAY TIME 85 · 85\n- UPPER DELAY FEEDBACK 45 · 45\n- UPPER DELAY LEVEL 40 · 40\n- Listen for: a ringing, echoing guitar.",
+          "why": "A chorus and a long delay.\n- UPPER MULTI-FX TYPE SUPER CHORUS MID\n- UPPER MULTI-FX LEVEL 60\n- UPPER DELAY TYPE PANNING L>R\n- UPPER DELAY TIME 85\n- UPPER DELAY FEEDBACK 45\n- UPPER DELAY LEVEL 40\n- Listen for: a ringing, echoing guitar.",
           "set": {
             "up.mfxType": "chorusMid",
             "up.mfxLevel": 60,
@@ -4910,7 +4910,7 @@
         {
           "title": "Chime",
           "module": "osc",
-          "why": "Triangles, OSC 2 a fifth above.\n- UPPER OSC 1 WAVEFORM TRIANGLE\n- UPPER OSC 2 WAVEFORM TRIANGLE\n- UPPER OSC 2 RANGE 7 · +7 st\n- UPPER OSC BALANCE −20 · -20\n- Listen for: a soft, chiming tone.",
+          "why": "Triangles, OSC 2 a fifth above.\n- UPPER OSC 1 WAVEFORM TRIANGLE\n- UPPER OSC 2 WAVEFORM TRIANGLE\n- UPPER OSC 2 RANGE 7 · +7 st\n- UPPER OSC BALANCE −20\n- Listen for: a soft, chiming tone.",
           "set": {
             "up.osc1Wave": "tri",
             "up.osc2Wave": "tri",
@@ -4921,7 +4921,7 @@
         {
           "title": "Pluck",
           "module": "env",
-          "why": "A soft pluck.\n- UPPER AMP ENVELOPE D 82 · 490 ms\n- UPPER AMP ENVELOPE S 0 · 0\n- UPPER AMP ENVELOPE R 70 · 220 ms\n- UPPER AMP LEVEL 127 · 127\n- Listen for: soft plucks.",
+          "why": "A soft pluck.\n- UPPER AMP ENVELOPE D 82 · 490 ms\n- UPPER AMP ENVELOPE S 0\n- UPPER AMP ENVELOPE R 70 · 220 ms\n- UPPER AMP LEVEL 127\n- Listen for: soft plucks.",
           "set": {
             "up.aD": 82,
             "up.aS": 0,
@@ -4932,7 +4932,7 @@
         {
           "title": "Cascade",
           "module": "fx",
-          "why": "A panning delay, high feedback.\n- UPPER DELAY TYPE PANNING L>R\n- UPPER DELAY TIME 70 · 70\n- UPPER DELAY FEEDBACK 70 · 70\n- UPPER DELAY LEVEL 45 · 45\n- Listen for: a cascade of echoes.",
+          "why": "A panning delay, high feedback.\n- UPPER DELAY TYPE PANNING L>R\n- UPPER DELAY TIME 70\n- UPPER DELAY FEEDBACK 70\n- UPPER DELAY LEVEL 45\n- Listen for: a cascade of echoes.",
           "set": {
             "up.dlyType": "panLR",
             "up.dlyTime": 70,
@@ -5007,7 +5007,7 @@
         {
           "title": "Tender",
           "module": "fx",
-          "why": "A slow chorus.\n- UPPER MULTI-FX TYPE SUPER CHORUS SLW\n- UPPER MULTI-FX LEVEL 50 · 50\n- Listen for: a tender lullaby.",
+          "why": "A slow chorus.\n- UPPER MULTI-FX TYPE SUPER CHORUS SLW\n- UPPER MULTI-FX LEVEL 50\n- Listen for: a tender lullaby.",
           "set": {
             "up.mfxType": "chorusSlow",
             "up.mfxLevel": 50
@@ -5057,7 +5057,7 @@
         {
           "title": "Huge",
           "module": "osc",
-          "why": "A SUPER SAW, an octave down.\n- UPPER OSC 1 WAVEFORM SUPER SAW\n- UPPER OSC 1 CONTROL 1 60 · 60\n- UPPER OSC 1 CONTROL 2 90 · 90\n- UPPER OSC SHIFT -1\n- Listen for: a huge chord.",
+          "why": "A SUPER SAW, an octave down.\n- UPPER OSC 1 WAVEFORM SUPER SAW\n- UPPER OSC 1 CONTROL 1 60\n- UPPER OSC 1 CONTROL 2 90\n- UPPER OSC SHIFT -1\n- Listen for: a huge chord.",
           "set": {
             "up.osc1Wave": "superSaw",
             "up.osc1Ctl1": 60,
@@ -5068,7 +5068,7 @@
         {
           "title": "Grow",
           "module": "filter",
-          "why": "A very slow filter bloom.\n- UPPER CUTOFF FREQ 50 · 303 Hz\n- UPPER FILTER ENVELOPE DEPTH 30 · +30\n- UPPER FILTER ENVELOPE A 110 · 3.2 s\n- UPPER FILTER ENVELOPE D 110 · 3.2 s\n- UPPER FILTER ENVELOPE S 100 · 100\n- Listen for: the chord growing brighter.",
+          "why": "A very slow filter bloom.\n- UPPER CUTOFF FREQ 50 · 303 Hz\n- UPPER FILTER ENVELOPE DEPTH +30\n- UPPER FILTER ENVELOPE A 110 · 3.2 s\n- UPPER FILTER ENVELOPE D 110 · 3.2 s\n- UPPER FILTER ENVELOPE S 100\n- Listen for: the chord growing brighter.",
           "set": {
             "up.cutoff": 50,
             "up.fDepth": 30,
@@ -5080,7 +5080,7 @@
         {
           "title": "Swell",
           "module": "env",
-          "why": "A slow swell, a long delay.\n- UPPER AMP ENVELOPE A 95 · 1.2 s\n- UPPER AMP ENVELOPE R 100 · 1.6 s\n- UPPER DELAY TYPE MONO LONG\n- UPPER DELAY TIME 100 · 100\n- UPPER DELAY FEEDBACK 50 · 50\n- UPPER DELAY LEVEL 30 · 30\n- Listen for: a roaring, cinematic swell.",
+          "why": "A slow swell, a long delay.\n- UPPER AMP ENVELOPE A 95 · 1.2 s\n- UPPER AMP ENVELOPE R 100 · 1.6 s\n- UPPER DELAY TYPE MONO LONG\n- UPPER DELAY TIME 100\n- UPPER DELAY FEEDBACK 50\n- UPPER DELAY LEVEL 30\n- Listen for: a roaring, cinematic swell.",
           "set": {
             "up.aA": 95,
             "up.aR": 100,
@@ -5136,7 +5136,7 @@
         {
           "title": "A string",
           "module": "osc",
-          "why": "A saw, one note at a time.\n- UPPER MONO On\n- UPPER CUTOFF FREQ 90 · 2.7 kHz\n- UPPER RESONANCE 25 · 25\n- Listen for: a bright string.",
+          "why": "A saw, one note at a time.\n- UPPER MONO lit\n- UPPER CUTOFF FREQ 90 · 2.7 kHz\n- UPPER RESONANCE 25\n- Listen for: a bright string.",
           "set": {
             "up.mono": true,
             "up.cutoff": 90,
@@ -5146,7 +5146,7 @@
         {
           "title": "Bow and slide",
           "module": "glide",
-          "why": "A short bow, portamento.\n- UPPER AMP ENVELOPE A 50 · 57 ms\n- UPPER AMP ENVELOPE R 55 · 80 ms\n- UPPER PORTAMENTO ON On\n- UPPER PORTAMENTO TIME 28 · 54 ms\n- Listen for: a sliding, bowed line.",
+          "why": "A short bow, portamento.\n- UPPER AMP ENVELOPE A 50 · 57 ms\n- UPPER AMP ENVELOPE R 55 · 80 ms\n- UPPER PORTAMENTO ON lit\n- UPPER PORTAMENTO TIME 28 · 54 ms\n- Listen for: a sliding, bowed line.",
           "set": {
             "up.aA": 50,
             "up.aR": 55,
@@ -5157,7 +5157,7 @@
         {
           "title": "Vibrato",
           "module": "lfo",
-          "why": "A late vibrato, a delay.\n- UPPER OSC LFO 1 DEPTH 9 · +9\n- UPPER LFO 1 RATE 80 · 3.37 Hz\n- UPPER LFO 1 FADE 45 · 630 ms\n- UPPER DELAY TYPE PANNING L>R\n- UPPER DELAY LEVEL 30 · 30\n- Listen for: a soaring electric violin.",
+          "why": "A late vibrato, a delay.\n- UPPER OSC LFO 1 DEPTH +9\n- UPPER LFO 1 RATE 80 · 3.37 Hz\n- UPPER LFO 1 FADE 45 · 630 ms\n- UPPER DELAY TYPE PANNING L>R\n- UPPER DELAY LEVEL 30\n- Listen for: a soaring electric violin.",
           "set": {
             "up.oscLfo": 9,
             "up.lfo1Rate": 80,
@@ -5218,7 +5218,7 @@
         {
           "title": "Warm",
           "module": "osc",
-          "why": "A soft SUPER SAW with a triangle.\n- UPPER OSC 1 WAVEFORM SUPER SAW\n- UPPER OSC 1 CONTROL 1 35 · 35\n- UPPER OSC 1 CONTROL 2 55 · 55\n- UPPER OSC 2 WAVEFORM TRIANGLE\n- UPPER OSC BALANCE −20 · -20\n- Listen for: a warm chord.",
+          "why": "A soft SUPER SAW with a triangle.\n- UPPER OSC 1 WAVEFORM SUPER SAW\n- UPPER OSC 1 CONTROL 1 35\n- UPPER OSC 1 CONTROL 2 55\n- UPPER OSC 2 WAVEFORM TRIANGLE\n- UPPER OSC BALANCE −20\n- Listen for: a warm chord.",
           "set": {
             "up.osc1Wave": "superSaw",
             "up.osc1Ctl1": 35,
@@ -5240,7 +5240,7 @@
         {
           "title": "Chorus",
           "module": "fx",
-          "why": "A slow chorus.\n- UPPER MULTI-FX TYPE SUPER CHORUS SLW\n- UPPER MULTI-FX LEVEL 60 · 60\n- Listen for: a Balearic sunset pad.",
+          "why": "A slow chorus.\n- UPPER MULTI-FX TYPE SUPER CHORUS SLW\n- UPPER MULTI-FX LEVEL 60\n- Listen for: a Balearic sunset pad.",
           "set": {
             "up.mfxType": "chorusSlow",
             "up.mfxLevel": 60
@@ -5298,7 +5298,7 @@
         {
           "title": "Lush",
           "module": "osc",
-          "why": "Two saws a few cents apart.\n- UPPER OSC 2 FINE/WIDE 9 · +9\n- UPPER OSC BALANCE 0 · 0\n- UPPER CUTOFF FREQ 78 · 1.4 kHz\n- Listen for: a lush chord.",
+          "why": "Two saws a few cents apart.\n- UPPER OSC 2 FINE/WIDE +9\n- UPPER OSC BALANCE 0\n- UPPER CUTOFF FREQ 78 · 1.4 kHz\n- Listen for: a lush chord.",
           "set": {
             "up.osc2Fine": 9,
             "up.balance": 0,
@@ -5317,7 +5317,7 @@
         {
           "title": "Drift",
           "module": "fx",
-          "why": "DEEP PHASING SLW and a delay.\n- UPPER MULTI-FX TYPE DEEP PHASING SLW\n- UPPER MULTI-FX LEVEL 70 · 70\n- UPPER DELAY TYPE PANNING L>R\n- UPPER DELAY TIME 90 · 90\n- UPPER DELAY FEEDBACK 40 · 40\n- UPPER DELAY LEVEL 30 · 30\n- Listen for: an atmospheric, drifting pad.",
+          "why": "DEEP PHASING SLW and a delay.\n- UPPER MULTI-FX TYPE DEEP PHASING SLW\n- UPPER MULTI-FX LEVEL 70\n- UPPER DELAY TYPE PANNING L>R\n- UPPER DELAY TIME 90\n- UPPER DELAY FEEDBACK 40\n- UPPER DELAY LEVEL 30\n- Listen for: an atmospheric, drifting pad.",
           "set": {
             "up.mfxType": "deepPhasing",
             "up.mfxLevel": 70,
@@ -5371,7 +5371,7 @@
         {
           "title": "Sour",
           "module": "osc",
-          "why": "A wide SUPER SAW with OSC 2 a fifth below.\n- UPPER OSC 1 WAVEFORM SUPER SAW\n- UPPER OSC 1 CONTROL 1 110 · 110\n- UPPER OSC 1 CONTROL 2 110 · 110\n- UPPER OSC 2 RANGE −5 · -5 st\n- UPPER OSC BALANCE −20 · -20\n- Listen for: a huge, sour tone.",
+          "why": "A wide SUPER SAW with OSC 2 a fifth below.\n- UPPER OSC 1 WAVEFORM SUPER SAW\n- UPPER OSC 1 CONTROL 1 110\n- UPPER OSC 1 CONTROL 2 110\n- UPPER OSC 2 RANGE −5 · -5 st\n- UPPER OSC BALANCE −20\n- Listen for: a huge, sour tone.",
           "set": {
             "up.osc1Wave": "superSaw",
             "up.osc1Ctl1": 110,
@@ -5383,7 +5383,7 @@
         {
           "title": "Dive",
           "module": "mod",
-          "why": "A pitch envelope from above.\n- UPPER PITCH ENVELOPE DEPTH 22 · +22\n- UPPER PITCH ENVELOPE D 70 · 220 ms\n- UPPER PORTAMENTO ON On\n- UPPER PORTAMENTO TIME 35 · 100 ms\n- Listen for: every note diving in.",
+          "why": "A pitch envelope from above.\n- UPPER PITCH ENVELOPE DEPTH +22\n- UPPER PITCH ENVELOPE D 70 · 220 ms\n- UPPER PORTAMENTO ON lit\n- UPPER PORTAMENTO TIME 35 · 100 ms\n- Listen for: every note diving in.",
           "set": {
             "up.pDepth": 22,
             "up.pD": 70,
@@ -5394,7 +5394,7 @@
         {
           "title": "Churn",
           "module": "fx",
-          "why": "A fast chorus.\n- UPPER MULTI-FX TYPE SUPER CHORUS FST\n- UPPER MULTI-FX LEVEL 70 · 70\n- Listen for: a churning rave hoover.",
+          "why": "A fast chorus.\n- UPPER MULTI-FX TYPE SUPER CHORUS FST\n- UPPER MULTI-FX LEVEL 70\n- Listen for: a churning rave hoover.",
           "set": {
             "up.mfxType": "chorusFast",
             "up.mfxLevel": 70
@@ -5446,7 +5446,7 @@
         {
           "title": "Sync",
           "module": "osc",
-          "why": "OSC 2 synced and above, mostly OSC 2.\n- UPPER SYNC On\n- UPPER OSC 2 RANGE 9 · +9 st\n- UPPER OSC BALANCE 40 · +40\n- Listen for: a buzzing, synced tone.",
+          "why": "OSC 2 synced and above, mostly OSC 2.\n- UPPER SYNC lit\n- UPPER OSC 2 RANGE 9 · +9 st\n- UPPER OSC BALANCE +40\n- Listen for: a buzzing, synced tone.",
           "set": {
             "up.sync": true,
             "up.osc2Range": 9,
@@ -5456,7 +5456,7 @@
         {
           "title": "Wobble",
           "module": "lfo",
-          "why": "LFO 1 on OSC 2.\n- UPPER LFO 1 & ENV DESTINATION OSC 2\n- UPPER OSC LFO 1 DEPTH 30 · +30\n- UPPER LFO 1 RATE 78 · 3.03 Hz\n- Listen for: the harmonics wobbling.",
+          "why": "LFO 1 on OSC 2.\n- UPPER LFO 1 & ENV DESTINATION OSC 2\n- UPPER OSC LFO 1 DEPTH +30\n- UPPER LFO 1 RATE 78 · 3.03 Hz\n- Listen for: the harmonics wobbling.",
           "set": {
             "up.dest": "osc2",
             "up.oscLfo": 30,
@@ -5513,7 +5513,7 @@
         {
           "title": "Wide",
           "module": "osc",
-          "why": "OSC 2 at +WIDE, OSC 2 only.\n- UPPER OSC 2 RANGE 25 · +WIDE: +WIDE: FINE/WIDE now sweeps four octaves\n- UPPER OSC 2 FINE/WIDE 0 · 0\n- UPPER OSC BALANCE 63 · +63\n- Listen for: a high tone.",
+          "why": "OSC 2 at +WIDE, OSC 2 only.\n- UPPER OSC 2 RANGE 25 · +WIDE: FINE/WIDE now sweeps four octaves\n- UPPER OSC 2 FINE/WIDE 0\n- UPPER OSC BALANCE +63\n- Listen for: a high tone.",
           "set": {
             "up.osc2Range": 25,
             "up.osc2Fine": 0,
@@ -5523,7 +5523,7 @@
         {
           "title": "Zap",
           "module": "mod",
-          "why": "The pitch envelope on OSC 2, falling.\n- UPPER LFO 1 & ENV DESTINATION OSC 2\n- UPPER PITCH ENVELOPE DEPTH 50 · +50\n- UPPER PITCH ENVELOPE D 70 · 220 ms\n- Listen for: a falling zap.",
+          "why": "The pitch envelope on OSC 2, falling.\n- UPPER LFO 1 & ENV DESTINATION OSC 2\n- UPPER PITCH ENVELOPE DEPTH +50\n- UPPER PITCH ENVELOPE D 70 · 220 ms\n- Listen for: a falling zap.",
           "set": {
             "up.dest": "osc2",
             "up.pDepth": 50,
@@ -5533,7 +5533,7 @@
         {
           "title": "Short",
           "module": "env",
-          "why": "A short note.\n- UPPER AMP ENVELOPE D 80 · 430 ms\n- UPPER AMP ENVELOPE S 0 · 0\n- UPPER AMP ENVELOPE R 60 · 110 ms\n- UPPER AMP LEVEL 127 · 127\n- Listen for: laser zaps.",
+          "why": "A short note.\n- UPPER AMP ENVELOPE D 80 · 430 ms\n- UPPER AMP ENVELOPE S 0\n- UPPER AMP ENVELOPE R 60 · 110 ms\n- UPPER AMP LEVEL 127\n- Listen for: laser zaps.",
           "set": {
             "up.aD": 80,
             "up.aS": 0,
@@ -5591,7 +5591,7 @@
         {
           "title": "Growl",
           "module": "osc",
-          "why": "X-MOD, mono, an octave down.\n- UPPER X-MOD DEPTH 55 · 55\n- UPPER OSC 2 RANGE −5 · -5 st\n- UPPER MONO On\n- UPPER OSC SHIFT -1\n- Listen for: a gnarly, growling bass.",
+          "why": "X-MOD, mono, an octave down.\n- UPPER X-MOD DEPTH 55\n- UPPER OSC 2 RANGE −5 · -5 st\n- UPPER MONO lit\n- UPPER OSC SHIFT -1\n- Listen for: a gnarly, growling bass.",
           "set": {
             "up.xmod": 55,
             "up.osc2Range": -5,
@@ -5602,7 +5602,7 @@
         {
           "title": "Squelch",
           "module": "filter",
-          "why": "A resonant filter, LFO 1 slowly on it.\n- UPPER CUTOFF FREQ 70 · 901 Hz\n- UPPER RESONANCE 50 · 50\n- UPPER LFO 1 RATE 60 · 1.18 Hz\n- UPPER FILTER LFO 1 DEPTH 20 · +20\n- UPPER AMP LEVEL 127 · 127\n- Listen for: a squelching, wobbling bass.",
+          "why": "A resonant filter, LFO 1 slowly on it.\n- UPPER CUTOFF FREQ 70 · 901 Hz\n- UPPER RESONANCE 50\n- UPPER LFO 1 RATE 60 · 1.18 Hz\n- UPPER FILTER LFO 1 DEPTH +20\n- UPPER AMP LEVEL 127\n- Listen for: a squelching, wobbling bass.",
           "set": {
             "up.cutoff": 70,
             "up.res": 50,
@@ -5664,7 +5664,7 @@
         {
           "title": "Feedback",
           "module": "osc",
-          "why": "The FEEDBACK OSC, an octave down.\n- UPPER OSC 1 WAVEFORM FEEDBACK OSC\n- UPPER OSC 1 CONTROL 1 40 · 40\n- UPPER OSC 1 CONTROL 2 80 · 80\n- UPPER OSC SHIFT -1\n- Listen for: a howling bass.",
+          "why": "The FEEDBACK OSC, an octave down.\n- UPPER OSC 1 WAVEFORM FEEDBACK OSC\n- UPPER OSC 1 CONTROL 1 40\n- UPPER OSC 1 CONTROL 2 80\n- UPPER OSC SHIFT -1\n- Listen for: a howling bass.",
           "set": {
             "up.osc1Wave": "feedback",
             "up.osc1Ctl1": 40,
@@ -5675,7 +5675,7 @@
         {
           "title": "Filth",
           "module": "fx",
-          "why": "DISTORTION.\n- UPPER MULTI-FX TYPE DISTORTION\n- UPPER MULTI-FX LEVEL 90 · 90\n- UPPER CUTOFF FREQ 90 · 2.7 kHz\n- Listen for: a filthy, distorted bass.",
+          "why": "DISTORTION.\n- UPPER MULTI-FX TYPE DISTORTION\n- UPPER MULTI-FX LEVEL 90\n- UPPER CUTOFF FREQ 90 · 2.7 kHz\n- Listen for: a filthy, distorted bass.",
           "set": {
             "up.mfxType": "distortion",
             "up.mfxLevel": 90,
@@ -5730,7 +5730,7 @@
         {
           "title": "Sub",
           "module": "osc",
-          "why": "A triangle, an octave down.\n- UPPER OSC 1 WAVEFORM TRIANGLE\n- UPPER OSC SHIFT -1\n- UPPER MONO On\n- Listen for: a pure sub.",
+          "why": "A triangle, an octave down.\n- UPPER OSC 1 WAVEFORM TRIANGLE\n- UPPER OSC SHIFT -1\n- UPPER MONO lit\n- Listen for: a pure sub.",
           "set": {
             "up.osc1Wave": "tri",
             "up.shift": "-1",
@@ -5740,7 +5740,7 @@
         {
           "title": "Clean",
           "module": "env",
-          "why": "A short release.\n- UPPER AMP ENVELOPE R 30 · 15 ms\n- UPPER AMP LEVEL 127 · 127\n- Listen for: a skipping sub.",
+          "why": "A short release.\n- UPPER AMP ENVELOPE R 30 · 15 ms\n- UPPER AMP LEVEL 127\n- Listen for: a skipping sub.",
           "set": {
             "up.aR": 30,
             "up.ampLevel": 127
@@ -5805,7 +5805,7 @@
         {
           "title": "Pluck",
           "module": "filter",
-          "why": "A filter snap, a short decay.\n- UPPER CUTOFF FREQ 65 · 686 Hz\n- UPPER RESONANCE 25 · 25\n- UPPER FILTER ENVELOPE DEPTH 25 · +25\n- UPPER FILTER ENVELOPE D 62 · 130 ms\n- UPPER AMP ENVELOPE D 74 · 290 ms\n- UPPER AMP ENVELOPE S 30 · 30\n- UPPER AMP ENVELOPE R 30 · 15 ms\n- UPPER AMP LEVEL 127 · 127\n- Listen for: a bouncy plucked bass.",
+          "why": "A filter snap, a short decay.\n- UPPER CUTOFF FREQ 65 · 686 Hz\n- UPPER RESONANCE 25\n- UPPER FILTER ENVELOPE DEPTH +25\n- UPPER FILTER ENVELOPE D 62 · 130 ms\n- UPPER AMP ENVELOPE D 74 · 290 ms\n- UPPER AMP ENVELOPE S 30\n- UPPER AMP ENVELOPE R 30 · 15 ms\n- UPPER AMP LEVEL 127\n- Listen for: a bouncy plucked bass.",
           "set": {
             "up.cutoff": 65,
             "up.res": 25,
@@ -5867,7 +5867,7 @@
         {
           "title": "Body",
           "module": "osc",
-          "why": "A triangle and a square, an octave down.\n- UPPER OSC 1 WAVEFORM TRIANGLE\n- UPPER OSC 2 WAVEFORM SQR (PWM)\n- UPPER OSC BALANCE −25 · -25\n- UPPER OSC SHIFT -1\n- Listen for: a deep, round bass.",
+          "why": "A triangle and a square, an octave down.\n- UPPER OSC 1 WAVEFORM TRIANGLE\n- UPPER OSC 2 WAVEFORM SQR (PWM)\n- UPPER OSC BALANCE −25\n- UPPER OSC SHIFT -1\n- Listen for: a deep, round bass.",
           "set": {
             "up.osc1Wave": "tri",
             "up.osc2Wave": "square",
@@ -5878,7 +5878,7 @@
         {
           "title": "Punch",
           "module": "mod",
-          "why": "A pitch drop.\n- UPPER PITCH ENVELOPE DEPTH 18 · +18\n- UPPER PITCH ENVELOPE D 55 · 80 ms\n- Listen for: a punch on each note.",
+          "why": "A pitch drop.\n- UPPER PITCH ENVELOPE DEPTH +18\n- UPPER PITCH ENVELOPE D 55 · 80 ms\n- Listen for: a punch on each note.",
           "set": {
             "up.pDepth": 18,
             "up.pD": 55
@@ -5887,7 +5887,7 @@
         {
           "title": "Boom",
           "module": "env",
-          "why": "A medium decay.\n- UPPER CUTOFF FREQ 80 · 1.6 kHz\n- UPPER AMP ENVELOPE D 85 · 600 ms\n- UPPER AMP ENVELOPE S 40 · 40\n- UPPER AMP ENVELOPE R 40 · 29 ms\n- UPPER AMP LEVEL 127 · 127\n- Listen for: a booming electro bass.",
+          "why": "A medium decay.\n- UPPER CUTOFF FREQ 80 · 1.6 kHz\n- UPPER AMP ENVELOPE D 85 · 600 ms\n- UPPER AMP ENVELOPE S 40\n- UPPER AMP ENVELOPE R 40 · 29 ms\n- UPPER AMP LEVEL 127\n- Listen for: a booming electro bass.",
           "set": {
             "up.cutoff": 80,
             "up.aD": 85,
@@ -5940,7 +5940,7 @@
         {
           "title": "Round",
           "module": "osc",
-          "why": "A saw and a triangle, mono.\n- UPPER OSC 2 WAVEFORM TRIANGLE\n- UPPER OSC BALANCE 0 · 0\n- UPPER MONO On\n- UPPER LEGATO On\n- Listen for: a round bass.",
+          "why": "A saw and a triangle, mono.\n- UPPER OSC 2 WAVEFORM TRIANGLE\n- UPPER OSC BALANCE 0\n- UPPER MONO lit\n- UPPER LEGATO lit\n- Listen for: a round bass.",
           "set": {
             "up.osc2Wave": "tri",
             "up.balance": 0,
@@ -5951,7 +5951,7 @@
         {
           "title": "Slide",
           "module": "glide",
-          "why": "PORTAMENTO.\n- UPPER PORTAMENTO ON On\n- UPPER PORTAMENTO TIME 45 · 220 ms\n- Listen for: lazy slides between notes.",
+          "why": "PORTAMENTO.\n- UPPER PORTAMENTO ON lit\n- UPPER PORTAMENTO TIME 45 · 220 ms\n- Listen for: lazy slides between notes.",
           "set": {
             "up.porta": true,
             "up.portaTime": 45
@@ -5960,7 +5960,7 @@
         {
           "title": "Warm",
           "module": "filter",
-          "why": "A warm filter.\n- UPPER CUTOFF FREQ 72 · 1.0 kHz\n- UPPER RESONANCE 25 · 25\n- UPPER AMP LEVEL 127 · 127\n- Listen for: a friendly, gliding bass.",
+          "why": "A warm filter.\n- UPPER CUTOFF FREQ 72 · 1.0 kHz\n- UPPER RESONANCE 25\n- UPPER AMP LEVEL 127\n- Listen for: a friendly, gliding bass.",
           "set": {
             "up.cutoff": 72,
             "up.res": 25,
@@ -6015,7 +6015,7 @@
         {
           "title": "Low",
           "module": "osc",
-          "why": "A saw and a square, an octave down.\n- UPPER OSC 2 WAVEFORM SQR (PWM)\n- UPPER OSC BALANCE 0 · 0\n- UPPER OSC SHIFT -1\n- Listen for: a low, buzzy bass.",
+          "why": "A saw and a square, an octave down.\n- UPPER OSC 2 WAVEFORM SQR (PWM)\n- UPPER OSC BALANCE 0\n- UPPER OSC SHIFT -1\n- Listen for: a low, buzzy bass.",
           "set": {
             "up.osc2Wave": "square",
             "up.balance": 0,
@@ -6025,7 +6025,7 @@
         {
           "title": "Scoop",
           "module": "mod",
-          "why": "A negative pitch envelope.\n- UPPER PITCH ENVELOPE DEPTH −16 · -16\n- UPPER PITCH ENVELOPE D 62 · 130 ms\n- Listen for: each note scooping up.",
+          "why": "A negative pitch envelope.\n- UPPER PITCH ENVELOPE DEPTH −16\n- UPPER PITCH ENVELOPE D 62 · 130 ms\n- Listen for: each note scooping up.",
           "set": {
             "up.pDepth": -16,
             "up.pD": 62
@@ -6034,7 +6034,7 @@
         {
           "title": "Bounce",
           "module": "filter",
-          "why": "A warm filter, short notes.\n- UPPER CUTOFF FREQ 70 · 901 Hz\n- UPPER RESONANCE 30 · 30\n- UPPER AMP ENVELOPE R 30 · 15 ms\n- UPPER AMP LEVEL 127 · 127\n- Listen for: a warping garage bass.",
+          "why": "A warm filter, short notes.\n- UPPER CUTOFF FREQ 70 · 901 Hz\n- UPPER RESONANCE 30\n- UPPER AMP ENVELOPE R 30 · 15 ms\n- UPPER AMP LEVEL 127\n- Listen for: a warping garage bass.",
           "set": {
             "up.cutoff": 70,
             "up.res": 30,
@@ -6090,7 +6090,7 @@
         {
           "title": "Fat",
           "module": "osc",
-          "why": "A saw and a square an octave down, mono.\n- UPPER OSC 2 WAVEFORM SQR (PWM)\n- UPPER OSC 2 RANGE −12 · -12 st\n- UPPER OSC BALANCE −10 · -10\n- UPPER MONO On\n- Listen for: a fat tone.",
+          "why": "A saw and a square an octave down, mono.\n- UPPER OSC 2 WAVEFORM SQR (PWM)\n- UPPER OSC 2 RANGE −12 · -12 st\n- UPPER OSC BALANCE −10\n- UPPER MONO lit\n- Listen for: a fat tone.",
           "set": {
             "up.osc2Wave": "square",
             "up.osc2Range": -12,
@@ -6101,7 +6101,7 @@
         {
           "title": "Bite",
           "module": "filter",
-          "why": "A warm, slightly resonant filter with a little bite.\n- UPPER CUTOFF FREQ 80 · 1.6 kHz\n- UPPER RESONANCE 35 · 35\n- UPPER FILTER ENVELOPE DEPTH 12 · +12\n- UPPER FILTER ENVELOPE D 70 · 220 ms\n- UPPER FILTER ENVELOPE S 60 · 60\n- Listen for: a warm, biting lead.",
+          "why": "A warm, slightly resonant filter with a little bite.\n- UPPER CUTOFF FREQ 80 · 1.6 kHz\n- UPPER RESONANCE 35\n- UPPER FILTER ENVELOPE DEPTH +12\n- UPPER FILTER ENVELOPE D 70 · 220 ms\n- UPPER FILTER ENVELOPE S 60\n- Listen for: a warm, biting lead.",
           "set": {
             "up.cutoff": 80,
             "up.res": 35,
@@ -6113,7 +6113,7 @@
         {
           "title": "Sing",
           "module": "glide",
-          "why": "Portamento and a late vibrato.\n- UPPER PORTAMENTO ON On\n- UPPER PORTAMENTO TIME 22 · 26 ms\n- UPPER OSC LFO 1 DEPTH 9 · +9\n- UPPER LFO 1 RATE 80 · 3.37 Hz\n- UPPER LFO 1 FADE 45 · 630 ms\n- Listen for: a singing funk lead.",
+          "why": "Portamento and a late vibrato.\n- UPPER PORTAMENTO ON lit\n- UPPER PORTAMENTO TIME 22 · 26 ms\n- UPPER OSC LFO 1 DEPTH +9\n- UPPER LFO 1 RATE 80 · 3.37 Hz\n- UPPER LFO 1 FADE 45 · 630 ms\n- Listen for: a singing funk lead.",
           "set": {
             "up.porta": true,
             "up.portaTime": 22,
@@ -6166,7 +6166,7 @@
         {
           "title": "Whistle",
           "module": "osc",
-          "why": "A triangle an octave up, mono.\n- UPPER OSC 1 WAVEFORM TRIANGLE\n- UPPER OSC SHIFT +1\n- UPPER MONO On\n- UPPER LEGATO On\n- Listen for: a high whistle.",
+          "why": "A triangle an octave up, mono.\n- UPPER OSC 1 WAVEFORM TRIANGLE\n- UPPER OSC SHIFT +1\n- UPPER MONO lit\n- UPPER LEGATO lit\n- Listen for: a high whistle.",
           "set": {
             "up.osc1Wave": "tri",
             "up.shift": "1",
@@ -6177,7 +6177,7 @@
         {
           "title": "Slide",
           "module": "glide",
-          "why": "A long portamento.\n- UPPER PORTAMENTO ON On\n- UPPER PORTAMENTO TIME 50 · 310 ms\n- Listen for: whining slides.",
+          "why": "A long portamento.\n- UPPER PORTAMENTO ON lit\n- UPPER PORTAMENTO TIME 50 · 310 ms\n- Listen for: whining slides.",
           "set": {
             "up.porta": true,
             "up.portaTime": 50
@@ -6186,7 +6186,7 @@
         {
           "title": "Waver",
           "module": "lfo",
-          "why": "A quick, shallow vibrato.\n- UPPER OSC LFO 1 DEPTH 8 · +8\n- UPPER LFO 1 RATE 82 · 3.74 Hz\n- UPPER AMP LEVEL 127 · 127\n- Listen for: a wavering G-funk whistle.",
+          "why": "A quick, shallow vibrato.\n- UPPER OSC LFO 1 DEPTH +8\n- UPPER LFO 1 RATE 82 · 3.74 Hz\n- UPPER AMP LEVEL 127\n- Listen for: a wavering G-funk whistle.",
           "set": {
             "up.oscLfo": 8,
             "up.lfo1Rate": 82,
@@ -6236,7 +6236,7 @@
         {
           "title": "Pulse",
           "module": "osc",
-          "why": "A narrow pulse.\n- UPPER OSC 1 WAVEFORM SQR (PWM)\n- UPPER OSC 1 CONTROL 1 75 · 75\n- Listen for: a buzzy, thin tone.",
+          "why": "A narrow pulse.\n- UPPER OSC 1 WAVEFORM SQR (PWM)\n- UPPER OSC 1 CONTROL 1 75\n- Listen for: a buzzy, thin tone.",
           "set": {
             "up.osc1Wave": "square",
             "up.osc1Ctl1": 75
@@ -6302,7 +6302,7 @@
         {
           "title": "Resonant",
           "module": "filter",
-          "why": "A resonant filter, snapped by its envelope.\n- UPPER CUTOFF FREQ 60 · 523 Hz\n- UPPER RESONANCE 80 · 80\n- UPPER FILTER ENVELOPE DEPTH 25 · +25\n- UPPER FILTER ENVELOPE D 62 · 130 ms\n- Listen for: a squelching tone.",
+          "why": "A resonant filter, snapped by its envelope.\n- UPPER CUTOFF FREQ 60 · 523 Hz\n- UPPER RESONANCE 80\n- UPPER FILTER ENVELOPE DEPTH +25\n- UPPER FILTER ENVELOPE D 62 · 130 ms\n- Listen for: a squelching tone.",
           "set": {
             "up.cutoff": 60,
             "up.res": 80,
@@ -6313,7 +6313,7 @@
         {
           "title": "Snarl",
           "module": "fx",
-          "why": "DISTORTION.\n- UPPER MULTI-FX TYPE DISTORTION\n- UPPER MULTI-FX LEVEL 85 · 85\n- UPPER AMP ENVELOPE R 25 · 11 ms\n- Listen for: a snarling, distorted lead.",
+          "why": "DISTORTION.\n- UPPER MULTI-FX TYPE DISTORTION\n- UPPER MULTI-FX LEVEL 85\n- UPPER AMP ENVELOPE R 25 · 11 ms\n- Listen for: a snarling, distorted lead.",
           "set": {
             "up.mfxType": "distortion",
             "up.mfxLevel": 85,
@@ -6369,7 +6369,7 @@
         {
           "title": "Blast",
           "module": "mod",
-          "why": "The pitch envelope at full, fast.\n- UPPER PITCH ENVELOPE DEPTH 63 · +63\n- UPPER PITCH ENVELOPE D 60 · 110 ms\n- Listen for: falling blasts.",
+          "why": "The pitch envelope at full, fast.\n- UPPER PITCH ENVELOPE DEPTH +63\n- UPPER PITCH ENVELOPE D 60 · 110 ms\n- Listen for: falling blasts.",
           "set": {
             "up.pDepth": 63,
             "up.pD": 60
@@ -6378,7 +6378,7 @@
         {
           "title": "Short",
           "module": "env",
-          "why": "A short note.\n- UPPER AMP ENVELOPE D 75 · 310 ms\n- UPPER AMP ENVELOPE S 0 · 0\n- UPPER AMP ENVELOPE R 50 · 57 ms\n- UPPER AMP LEVEL 127 · 127\n- Listen for: laser blasts.",
+          "why": "A short note.\n- UPPER AMP ENVELOPE D 75 · 310 ms\n- UPPER AMP ENVELOPE S 0\n- UPPER AMP ENVELOPE R 50 · 57 ms\n- UPPER AMP LEVEL 127\n- Listen for: laser blasts.",
           "set": {
             "up.aD": 75,
             "up.aS": 0,
@@ -6424,7 +6424,7 @@
         {
           "title": "Noise",
           "module": "osc",
-          "why": "OSC 1 NOISE, bright.\n- UPPER OSC 1 WAVEFORM NOISE\n- UPPER OSC 1 CONTROL 1 120 · 120\n- UPPER OSC 1 CONTROL 2 0 · 0\n- Listen for: a hiss.",
+          "why": "OSC 1 NOISE, bright.\n- UPPER OSC 1 WAVEFORM NOISE\n- UPPER OSC 1 CONTROL 1 120\n- UPPER OSC 1 CONTROL 2 0\n- Listen for: a hiss.",
           "set": {
             "up.osc1Wave": "noise",
             "up.osc1Ctl1": 120,
@@ -6434,7 +6434,7 @@
         {
           "title": "Rise",
           "module": "filter",
-          "why": "A low filter, a very slow envelope.\n- UPPER CUTOFF FREQ 50 · 303 Hz\n- UPPER RESONANCE 50 · 50\n- UPPER FILTER ENVELOPE DEPTH 40 · +40\n- UPPER FILTER ENVELOPE A 115 · 4.5 s\n- UPPER FILTER ENVELOPE S 127 · 127\n- Listen for: a whoosh rising for seconds.",
+          "why": "A low filter, a very slow envelope.\n- UPPER CUTOFF FREQ 50 · 303 Hz\n- UPPER RESONANCE 50\n- UPPER FILTER ENVELOPE DEPTH +40\n- UPPER FILTER ENVELOPE A 115 · 4.5 s\n- UPPER FILTER ENVELOPE S 127\n- Listen for: a whoosh rising for seconds.",
           "set": {
             "up.cutoff": 50,
             "up.res": 50,
@@ -6446,7 +6446,7 @@
         {
           "title": "Space",
           "module": "fx",
-          "why": "A delay.\n- UPPER DELAY TYPE MONO LONG\n- UPPER DELAY LEVEL 30 · 30\n- UPPER AMP LEVEL 127 · 127\n- Listen for: a build-up riser.",
+          "why": "A delay.\n- UPPER DELAY TYPE MONO LONG\n- UPPER DELAY LEVEL 30\n- UPPER AMP LEVEL 127\n- Listen for: a build-up riser.",
           "set": {
             "up.dlyType": "monoLong",
             "up.dlyLevel": 30,
@@ -6491,7 +6491,7 @@
         {
           "title": "Noise",
           "module": "osc",
-          "why": "OSC 1 NOISE.\n- UPPER OSC 1 WAVEFORM NOISE\n- UPPER OSC 1 CONTROL 1 100 · 100\n- UPPER OSC 1 CONTROL 2 30 · 30\n- Listen for: a hiss.",
+          "why": "OSC 1 NOISE.\n- UPPER OSC 1 WAVEFORM NOISE\n- UPPER OSC 1 CONTROL 1 100\n- UPPER OSC 1 CONTROL 2 30\n- Listen for: a hiss.",
           "set": {
             "up.osc1Wave": "noise",
             "up.osc1Ctl1": 100,
@@ -6501,7 +6501,7 @@
         {
           "title": "Gusts",
           "module": "filter",
-          "why": "A resonant BPF, swept slowly by LFO 1.\n- UPPER FILTER TYPE BPF\n- UPPER -12dB/-24dB Off\n- UPPER CUTOFF FREQ 85 · 2.0 kHz\n- UPPER RESONANCE 70 · 70\n- UPPER LFO 1 RATE 40 · 0.41 Hz\n- UPPER FILTER LFO 1 DEPTH 30 · +30\n- Listen for: a whistling, gusting wind.",
+          "why": "A resonant BPF, swept slowly by LFO 1.\n- UPPER FILTER TYPE BPF\n- UPPER -12dB/-24dB off\n- UPPER CUTOFF FREQ 85 · 2.0 kHz\n- UPPER RESONANCE 70\n- UPPER LFO 1 RATE 40 · 0.41 Hz\n- UPPER FILTER LFO 1 DEPTH +30\n- Listen for: a whistling, gusting wind.",
           "set": {
             "up.vcfType": "bpf",
             "up.slope": false,
@@ -6514,7 +6514,7 @@
         {
           "title": "Blow",
           "module": "env",
-          "why": "Slow ends.\n- UPPER AMP ENVELOPE A 85 · 600 ms\n- UPPER AMP ENVELOPE R 95 · 1.2 s\n- UPPER AMP LEVEL 127 · 127\n- VOLUME LEVEL 127 · 127\n- Listen for: wind blowing in and out.",
+          "why": "Slow ends.\n- UPPER AMP ENVELOPE A 85 · 600 ms\n- UPPER AMP ENVELOPE R 95 · 1.2 s\n- UPPER AMP LEVEL 127\n- VOLUME LEVEL 127\n- Listen for: wind blowing in and out.",
           "set": {
             "up.aA": 85,
             "up.aR": 95,
@@ -6569,7 +6569,7 @@
         {
           "title": "Random notes",
           "module": "lfo",
-          "why": "LFO 1 on SH, on the pitch.\n- UPPER LFO 1 WAVEFORM SH\n- UPPER LFO 1 RATE 85 · 4.39 Hz\n- UPPER OSC LFO 1 DEPTH 40 · +40\n- Listen for: random bleeps.",
+          "why": "LFO 1 on SH, on the pitch.\n- UPPER LFO 1 WAVEFORM SH\n- UPPER LFO 1 RATE 85 · 4.39 Hz\n- UPPER OSC LFO 1 DEPTH +40\n- Listen for: random bleeps.",
           "set": {
             "up.lfo1Wave": "sh",
             "up.lfo1Rate": 85,
@@ -6579,7 +6579,7 @@
         {
           "title": "Bleep",
           "module": "env",
-          "why": "A resonant, bright filter.\n- UPPER CUTOFF FREQ 90 · 2.7 kHz\n- UPPER RESONANCE 50 · 50\n- UPPER AMP LEVEL 110 · 110\n- Listen for: a chattering computer.",
+          "why": "A resonant, bright filter.\n- UPPER CUTOFF FREQ 90 · 2.7 kHz\n- UPPER RESONANCE 50\n- UPPER AMP LEVEL 110\n- Listen for: a chattering computer.",
           "set": {
             "up.cutoff": 90,
             "up.res": 50,
@@ -6626,7 +6626,7 @@
         {
           "title": "Resonant",
           "module": "filter",
-          "why": "A half-closed, resonant filter.\n- UPPER CUTOFF FREQ 70 · 901 Hz\n- UPPER RESONANCE 85 · 85\n- Listen for: a ringing tone.",
+          "why": "A half-closed, resonant filter.\n- UPPER CUTOFF FREQ 70 · 901 Hz\n- UPPER RESONANCE 85\n- Listen for: a ringing tone.",
           "set": {
             "up.cutoff": 70,
             "up.res": 85
@@ -6635,7 +6635,7 @@
         {
           "title": "Random steps",
           "module": "lfo",
-          "why": "LFO 1 on SH, on the filter.\n- UPPER LFO 1 WAVEFORM SH\n- UPPER LFO 1 RATE 82 · 3.74 Hz\n- UPPER FILTER LFO 1 DEPTH 40 · +40\n- UPPER AMP LEVEL 120 · 120\n- Listen for: bubbling, talking steps.",
+          "why": "LFO 1 on SH, on the filter.\n- UPPER LFO 1 WAVEFORM SH\n- UPPER LFO 1 RATE 82 · 3.74 Hz\n- UPPER FILTER LFO 1 DEPTH +40\n- UPPER AMP LEVEL 120\n- Listen for: bubbling, talking steps.",
           "set": {
             "up.lfo1Wave": "sh",
             "up.lfo1Rate": 82,
@@ -6688,7 +6688,7 @@
         {
           "title": "Steel",
           "module": "osc",
-          "why": "A triangle and a saw, mono.\n- UPPER OSC 1 WAVEFORM TRIANGLE\n- UPPER OSC BALANCE −20 · -20\n- UPPER MONO On\n- UPPER LEGATO On\n- UPPER CUTOFF FREQ 85 · 2.0 kHz\n- Listen for: a soft, steely tone.",
+          "why": "A triangle and a saw, mono.\n- UPPER OSC 1 WAVEFORM TRIANGLE\n- UPPER OSC BALANCE −20\n- UPPER MONO lit\n- UPPER LEGATO lit\n- UPPER CUTOFF FREQ 85 · 2.0 kHz\n- Listen for: a soft, steely tone.",
           "set": {
             "up.osc1Wave": "tri",
             "up.balance": -20,
@@ -6700,7 +6700,7 @@
         {
           "title": "Slide",
           "module": "glide",
-          "why": "A long portamento.\n- UPPER PORTAMENTO ON On\n- UPPER PORTAMENTO TIME 48 · 270 ms\n- Listen for: sliding notes.",
+          "why": "A long portamento.\n- UPPER PORTAMENTO ON lit\n- UPPER PORTAMENTO TIME 48 · 270 ms\n- Listen for: sliding notes.",
           "set": {
             "up.porta": true,
             "up.portaTime": 48
@@ -6709,7 +6709,7 @@
         {
           "title": "Tremolo",
           "module": "lfo",
-          "why": "LFO 1 on the amp.\n- UPPER AMP LFO 1 DEPTH 30 · +30\n- UPPER LFO 1 RATE 76 · 2.73 Hz\n- UPPER AMP LEVEL 127 · 127\n- Listen for: a dreamy, pulsing steel guitar.",
+          "why": "LFO 1 on the amp.\n- UPPER AMP LFO 1 DEPTH +30\n- UPPER LFO 1 RATE 76 · 2.73 Hz\n- UPPER AMP LEVEL 127\n- Listen for: a dreamy, pulsing steel guitar.",
           "set": {
             "up.ampLfo": 30,
             "up.lfo1Rate": 76,
@@ -6762,7 +6762,7 @@
         {
           "title": "Glass",
           "module": "osc",
-          "why": "Triangles, OSC 2 an octave up, quieter.\n- UPPER OSC 1 WAVEFORM TRIANGLE\n- UPPER OSC 2 WAVEFORM TRIANGLE\n- UPPER OSC 2 RANGE 12 · +12 st\n- UPPER OSC BALANCE −30 · -30\n- Listen for: a glassy tone.",
+          "why": "Triangles, OSC 2 an octave up, quieter.\n- UPPER OSC 1 WAVEFORM TRIANGLE\n- UPPER OSC 2 WAVEFORM TRIANGLE\n- UPPER OSC 2 RANGE 12 · +12 st\n- UPPER OSC BALANCE −30\n- Listen for: a glassy tone.",
           "set": {
             "up.osc1Wave": "tri",
             "up.osc2Wave": "tri",
@@ -6773,7 +6773,7 @@
         {
           "title": "Pluck",
           "module": "env",
-          "why": "A soft pluck.\n- UPPER AMP ENVELOPE D 82 · 490 ms\n- UPPER AMP ENVELOPE S 0 · 0\n- UPPER AMP ENVELOPE R 70 · 220 ms\n- UPPER AMP LEVEL 127 · 127\n- Listen for: soft plucks.",
+          "why": "A soft pluck.\n- UPPER AMP ENVELOPE D 82 · 490 ms\n- UPPER AMP ENVELOPE S 0\n- UPPER AMP ENVELOPE R 70 · 220 ms\n- UPPER AMP LEVEL 127\n- Listen for: soft plucks.",
           "set": {
             "up.aD": 82,
             "up.aS": 0,
@@ -6784,7 +6784,7 @@
         {
           "title": "Pan",
           "module": "fx",
-          "why": "PANNING L>R, long.\n- UPPER DELAY TYPE PANNING L>R\n- UPPER DELAY TIME 90 · 90\n- UPPER DELAY FEEDBACK 55 · 55\n- UPPER DELAY LEVEL 45 · 45\n- Listen for: echoes panning across.",
+          "why": "PANNING L>R, long.\n- UPPER DELAY TYPE PANNING L>R\n- UPPER DELAY TIME 90\n- UPPER DELAY FEEDBACK 55\n- UPPER DELAY LEVEL 45\n- Listen for: echoes panning across.",
           "set": {
             "up.dlyType": "panLR",
             "up.dlyTime": 90,
@@ -6840,7 +6840,7 @@
         {
           "title": "Dark chord",
           "module": "osc",
-          "why": "Two saws, dark.\n- UPPER OSC 2 FINE/WIDE 6 · +6\n- UPPER OSC BALANCE 0 · 0\n- UPPER CUTOFF FREQ 62 · 583 Hz\n- UPPER RESONANCE 30 · 30\n- Listen for: a muffled chord.",
+          "why": "Two saws, dark.\n- UPPER OSC 2 FINE/WIDE +6\n- UPPER OSC BALANCE 0\n- UPPER CUTOFF FREQ 62 · 583 Hz\n- UPPER RESONANCE 30\n- Listen for: a muffled chord.",
           "set": {
             "up.osc2Fine": 6,
             "up.balance": 0,
@@ -6851,7 +6851,7 @@
         {
           "title": "Stab",
           "module": "env",
-          "why": "A short pluck.\n- UPPER AMP ENVELOPE D 72 · 250 ms\n- UPPER AMP ENVELOPE S 0 · 0\n- UPPER AMP ENVELOPE R 55 · 80 ms\n- UPPER AMP LEVEL 127 · 127\n- Listen for: short stabs.",
+          "why": "A short pluck.\n- UPPER AMP ENVELOPE D 72 · 250 ms\n- UPPER AMP ENVELOPE S 0\n- UPPER AMP ENVELOPE R 55 · 80 ms\n- UPPER AMP LEVEL 127\n- Listen for: short stabs.",
           "set": {
             "up.aD": 72,
             "up.aS": 0,
@@ -6862,7 +6862,7 @@
         {
           "title": "Echo",
           "module": "fx",
-          "why": "MONO LONG, high feedback.\n- UPPER DELAY TYPE MONO LONG\n- UPPER DELAY TIME 75 · 75\n- UPPER DELAY FEEDBACK 85 · 85\n- UPPER DELAY LEVEL 55 · 55\n- Listen for: stabs trailing away.",
+          "why": "MONO LONG, high feedback.\n- UPPER DELAY TYPE MONO LONG\n- UPPER DELAY TIME 75\n- UPPER DELAY FEEDBACK 85\n- UPPER DELAY LEVEL 55\n- Listen for: stabs trailing away.",
           "set": {
             "up.dlyType": "monoLong",
             "up.dlyTime": 75,
@@ -6924,7 +6924,7 @@
         {
           "title": "Super saw",
           "module": "osc",
-          "why": "SUPER SAW.\n- UPPER OSC 1 WAVEFORM SUPER SAW\n- UPPER OSC 1 CONTROL 1 70 · 70\n- UPPER OSC 1 CONTROL 2 95 · 95\n- Listen for: a wide tone.",
+          "why": "SUPER SAW.\n- UPPER OSC 1 WAVEFORM SUPER SAW\n- UPPER OSC 1 CONTROL 1 70\n- UPPER OSC 1 CONTROL 2 95\n- Listen for: a wide tone.",
           "set": {
             "up.osc1Wave": "superSaw",
             "up.osc1Ctl1": 70,
@@ -6934,7 +6934,7 @@
         {
           "title": "Grit",
           "module": "fx",
-          "why": "A resonant filter, DISTORTION.\n- UPPER CUTOFF FREQ 85 · 2.0 kHz\n- UPPER RESONANCE 40 · 40\n- UPPER MULTI-FX TYPE DISTORTION\n- UPPER MULTI-FX LEVEL 60 · 60\n- UPPER AMP ENVELOPE R 30 · 15 ms\n- Listen for: a huge, gritty lead.",
+          "why": "A resonant filter, DISTORTION.\n- UPPER CUTOFF FREQ 85 · 2.0 kHz\n- UPPER RESONANCE 40\n- UPPER MULTI-FX TYPE DISTORTION\n- UPPER MULTI-FX LEVEL 60\n- UPPER AMP ENVELOPE R 30 · 15 ms\n- Listen for: a huge, gritty lead.",
           "set": {
             "up.cutoff": 85,
             "up.res": 40,
@@ -6987,7 +6987,7 @@
         {
           "title": "Drop",
           "module": "mod",
-          "why": "A slow, negative pitch envelope.\n- UPPER PITCH ENVELOPE DEPTH −40 · -40: negative: the pitch starts in place and falls\n- UPPER PITCH ENVELOPE A 0 · 2 ms\n- UPPER PITCH ENVELOPE D 100 · 1.6 s\n- Listen for: the sub falling away.",
+          "why": "A slow, negative pitch envelope.\n- UPPER PITCH ENVELOPE DEPTH −40: negative: the pitch starts in place and falls\n- UPPER PITCH ENVELOPE A 0 · 2 ms\n- UPPER PITCH ENVELOPE D 100 · 1.6 s\n- Listen for: the sub falling away.",
           "set": {
             "up.pDepth": -40,
             "up.pA": 0,
@@ -6997,7 +6997,7 @@
         {
           "title": "Boom",
           "module": "env",
-          "why": "A long note.\n- UPPER AMP ENVELOPE R 90 · 840 ms\n- UPPER AMP LEVEL 127 · 127\n- VOLUME LEVEL 127 · 127\n- Listen for: a booming sub drop.",
+          "why": "A long note.\n- UPPER AMP ENVELOPE R 90 · 840 ms\n- UPPER AMP LEVEL 127\n- VOLUME LEVEL 127\n- Listen for: a booming sub drop.",
           "set": {
             "up.aR": 90,
             "up.ampLevel": 127,
@@ -7050,7 +7050,7 @@
         {
           "title": "Wail",
           "module": "lfo",
-          "why": "A slow, deep LFO 1 on pitch.\n- UPPER OSC LFO 1 DEPTH 40 · +40\n- UPPER LFO 1 RATE 58 · 1.06 Hz\n- Listen for: a wailing siren.",
+          "why": "A slow, deep LFO 1 on pitch.\n- UPPER OSC LFO 1 DEPTH +40\n- UPPER LFO 1 RATE 58 · 1.06 Hz\n- Listen for: a wailing siren.",
           "set": {
             "up.oscLfo": 40,
             "up.lfo1Rate": 58
@@ -7098,7 +7098,7 @@
         {
           "title": "Bubble",
           "module": "filter",
-          "why": "A resonant filter, snapped by its envelope.\n- UPPER CUTOFF FREQ 65 · 686 Hz\n- UPPER RESONANCE 70 · 70\n- UPPER FILTER ENVELOPE DEPTH 25 · +25\n- UPPER FILTER ENVELOPE D 58 · 98 ms\n- UPPER AMP ENVELOPE D 70 · 220 ms\n- UPPER AMP ENVELOPE S 0 · 0\n- UPPER AMP LEVEL 127 · 127\n- Listen for: a bubbling pluck.",
+          "why": "A resonant filter, snapped by its envelope.\n- UPPER CUTOFF FREQ 65 · 686 Hz\n- UPPER RESONANCE 70\n- UPPER FILTER ENVELOPE DEPTH +25\n- UPPER FILTER ENVELOPE D 58 · 98 ms\n- UPPER AMP ENVELOPE D 70 · 220 ms\n- UPPER AMP ENVELOPE S 0\n- UPPER AMP LEVEL 127\n- Listen for: a bubbling pluck.",
           "set": {
             "up.cutoff": 65,
             "up.res": 70,
@@ -7112,7 +7112,7 @@
         {
           "title": "Arp",
           "module": "mode",
-          "why": "UP, four octaves.\n- ARPEGGIATOR ON On\n- ARPEGGIATOR MODE UP\n- ARPEGGIO RANGE 4 OCT\n- TEMPO 110 · 110 BPM\n- Listen for: a climbing arpeggio.",
+          "why": "UP, four octaves.\n- ARPEGGIATOR ON lit\n- ARPEGGIATOR MODE UP\n- ARPEGGIO RANGE 4 OCT\n- TEMPO 110 · 110 BPM\n- Listen for: a climbing arpeggio.",
           "set": {
             "arp.on": true,
             "arp.mode": "up",
@@ -7123,7 +7123,7 @@
         {
           "title": "Echo",
           "module": "fx",
-          "why": "A short panning delay.\n- UPPER DELAY TYPE PANNING SHORT\n- UPPER DELAY TIME 60 · 60\n- UPPER DELAY FEEDBACK 30 · 30\n- UPPER DELAY LEVEL 30 · 30\n- Listen for: a bubbling synth-pop arpeggio.",
+          "why": "A short panning delay.\n- UPPER DELAY TYPE PANNING SHORT\n- UPPER DELAY TIME 60\n- UPPER DELAY FEEDBACK 30\n- UPPER DELAY LEVEL 30\n- Listen for: a bubbling synth-pop arpeggio.",
           "set": {
             "up.dlyType": "panShort",
             "up.dlyTime": 60,
@@ -7185,7 +7185,7 @@
         {
           "title": "A bright lead",
           "module": "osc",
-          "why": "The Upper part: a SUPER SAW.\n- UPPER OSC 1 WAVEFORM SUPER SAW\n- UPPER OSC 1 CONTROL 1 60 · 60\n- UPPER OSC 1 CONTROL 2 85 · 85\n- UPPER CUTOFF FREQ 95 · 3.5 kHz\n- UPPER AMP ENVELOPE R 35 · 21 ms\n- Listen for: a bright lead.",
+          "why": "The Upper part: a SUPER SAW.\n- UPPER OSC 1 WAVEFORM SUPER SAW\n- UPPER OSC 1 CONTROL 1 60\n- UPPER OSC 1 CONTROL 2 85\n- UPPER CUTOFF FREQ 95 · 3.5 kHz\n- UPPER AMP ENVELOPE R 35 · 21 ms\n- Listen for: a bright lead.",
           "set": {
             "up.osc1Wave": "superSaw",
             "up.osc1Ctl1": 60,
@@ -7281,7 +7281,7 @@
         {
           "title": "Soft chords",
           "module": "osc",
-          "why": "The Upper part: two saws, short and soft.\n- UPPER OSC 2 FINE/WIDE 6 · +6\n- UPPER OSC BALANCE 0 · 0\n- UPPER CUTOFF FREQ 75 · 1.2 kHz\n- UPPER AMP ENVELOPE D 70 · 220 ms\n- UPPER AMP ENVELOPE S 0 · 0\n- UPPER AMP ENVELOPE R 45 · 41 ms\n- Listen for: soft chord stabs.",
+          "why": "The Upper part: two saws, short and soft.\n- UPPER OSC 2 FINE/WIDE +6\n- UPPER OSC BALANCE 0\n- UPPER CUTOFF FREQ 75 · 1.2 kHz\n- UPPER AMP ENVELOPE D 70 · 220 ms\n- UPPER AMP ENVELOPE S 0\n- UPPER AMP ENVELOPE R 45 · 41 ms\n- Listen for: soft chord stabs.",
           "set": {
             "up.osc2Fine": 6,
             "up.balance": 0,
@@ -7302,7 +7302,7 @@
         {
           "title": "The bass",
           "module": "osc",
-          "why": "PANEL SELECT LOWER: a mono square bass.\n- PANEL SELECT LOWER\n- LOWER MONO On\n- LOWER OSC 1 WAVEFORM SQR (PWM)\n- LOWER CUTOFF FREQ 65 · 686 Hz\n- LOWER FILTER ENVELOPE DEPTH 15 · +15\n- LOWER FILTER ENVELOPE D 60 · 110 ms\n- LOWER AMP ENVELOPE R 30 · 15 ms\n- Listen for: a rolling bass under the chords.",
+          "why": "PANEL SELECT LOWER: a mono square bass.\n- PANEL SELECT LOWER\n- LOWER MONO lit\n- LOWER OSC 1 WAVEFORM SQR (PWM)\n- LOWER CUTOFF FREQ 65 · 686 Hz\n- LOWER FILTER ENVELOPE DEPTH +15\n- LOWER FILTER ENVELOPE D 60 · 110 ms\n- LOWER AMP ENVELOPE R 30 · 15 ms\n- Listen for: a rolling bass under the chords.",
           "set": {
             "perf.panel": "lower",
             "lo.mono": true,
@@ -7365,7 +7365,7 @@
         {
           "title": "A lead",
           "module": "osc",
-          "why": "The Upper part: a square, a little vibrato.\n- UPPER OSC 1 WAVEFORM SQR (PWM)\n- UPPER OSC 1 CONTROL 1 30 · 30\n- UPPER CUTOFF FREQ 95 · 3.5 kHz\n- UPPER OSC LFO 1 DEPTH 7 · +7\n- UPPER LFO 1 RATE 78 · 3.03 Hz\n- UPPER LFO 1 FADE 40 · 500 ms\n- Listen for: a singing lead.",
+          "why": "The Upper part: a square, a little vibrato.\n- UPPER OSC 1 WAVEFORM SQR (PWM)\n- UPPER OSC 1 CONTROL 1 30\n- UPPER CUTOFF FREQ 95 · 3.5 kHz\n- UPPER OSC LFO 1 DEPTH +7\n- UPPER LFO 1 RATE 78 · 3.03 Hz\n- UPPER LFO 1 FADE 40 · 500 ms\n- Listen for: a singing lead.",
           "set": {
             "up.osc1Wave": "square",
             "up.osc1Ctl1": 30,
@@ -7386,7 +7386,7 @@
         {
           "title": "A pad",
           "module": "osc",
-          "why": "PANEL SELECT LOWER: a soft super saw, slow.\n- PANEL SELECT LOWER\n- LOWER OSC 1 WAVEFORM SUPER SAW\n- LOWER OSC 1 CONTROL 1 40 · 40\n- LOWER OSC 1 CONTROL 2 60 · 60\n- LOWER CUTOFF FREQ 75 · 1.2 kHz\n- LOWER AMP ENVELOPE A 75 · 310 ms\n- LOWER AMP ENVELOPE R 85 · 600 ms\n- Listen for: a soft pad under the lead.",
+          "why": "PANEL SELECT LOWER: a soft super saw, slow.\n- PANEL SELECT LOWER\n- LOWER OSC 1 WAVEFORM SUPER SAW\n- LOWER OSC 1 CONTROL 1 40\n- LOWER OSC 1 CONTROL 2 60\n- LOWER CUTOFF FREQ 75 · 1.2 kHz\n- LOWER AMP ENVELOPE A 75 · 310 ms\n- LOWER AMP ENVELOPE R 85 · 600 ms\n- Listen for: a soft pad under the lead.",
           "set": {
             "perf.panel": "lower",
             "lo.osc1Wave": "superSaw",
@@ -7441,7 +7441,7 @@
         {
           "title": "Super saw",
           "module": "osc",
-          "why": "SUPER SAW.\n- UPPER OSC 1 WAVEFORM SUPER SAW\n- UPPER OSC 1 CONTROL 1 60 · 60\n- UPPER OSC 1 CONTROL 2 85 · 85\n- Listen for: a wide tone.",
+          "why": "SUPER SAW.\n- UPPER OSC 1 WAVEFORM SUPER SAW\n- UPPER OSC 1 CONTROL 1 60\n- UPPER OSC 1 CONTROL 2 85\n- Listen for: a wide tone.",
           "set": {
             "up.osc1Wave": "superSaw",
             "up.osc1Ctl1": 60,
@@ -7451,7 +7451,7 @@
         {
           "title": "Pluck",
           "module": "env",
-          "why": "A filter snap, very short.\n- UPPER CUTOFF FREQ 72 · 1.0 kHz\n- UPPER FILTER ENVELOPE DEPTH 25 · +25\n- UPPER FILTER ENVELOPE D 58 · 98 ms\n- UPPER AMP ENVELOPE D 64 · 150 ms\n- UPPER AMP ENVELOPE S 0 · 0\n- UPPER AMP ENVELOPE R 40 · 29 ms\n- UPPER AMP LEVEL 127 · 127\n- Listen for: a glittering pluck.",
+          "why": "A filter snap, very short.\n- UPPER CUTOFF FREQ 72 · 1.0 kHz\n- UPPER FILTER ENVELOPE DEPTH +25\n- UPPER FILTER ENVELOPE D 58 · 98 ms\n- UPPER AMP ENVELOPE D 64 · 150 ms\n- UPPER AMP ENVELOPE S 0\n- UPPER AMP ENVELOPE R 40 · 29 ms\n- UPPER AMP LEVEL 127\n- Listen for: a glittering pluck.",
           "set": {
             "up.cutoff": 72,
             "up.fDepth": 25,
@@ -7465,7 +7465,7 @@
         {
           "title": "Fill",
           "module": "fx",
-          "why": "A panning delay.\n- UPPER DELAY TYPE PANNING L>R\n- UPPER DELAY TIME 60 · 60\n- UPPER DELAY FEEDBACK 40 · 40\n- UPPER DELAY LEVEL 40 · 40\n- Listen for: offbeat plucks bouncing.",
+          "why": "A panning delay.\n- UPPER DELAY TYPE PANNING L>R\n- UPPER DELAY TIME 60\n- UPPER DELAY FEEDBACK 40\n- UPPER DELAY LEVEL 40\n- Listen for: offbeat plucks bouncing.",
           "set": {
             "up.dlyType": "panLR",
             "up.dlyTime": 60,
@@ -7518,7 +7518,7 @@
         {
           "title": "Super saw",
           "module": "osc",
-          "why": "SUPER SAW.\n- UPPER OSC 1 WAVEFORM SUPER SAW\n- UPPER OSC 1 CONTROL 1 75 · 75\n- UPPER OSC 1 CONTROL 2 100 · 100\n- UPPER CUTOFF FREQ 100 · 4.6 kHz\n- Listen for: a soaring tone.",
+          "why": "SUPER SAW.\n- UPPER OSC 1 WAVEFORM SUPER SAW\n- UPPER OSC 1 CONTROL 1 75\n- UPPER OSC 1 CONTROL 2 100\n- UPPER CUTOFF FREQ 100 · 4.6 kHz\n- Listen for: a soaring tone.",
           "set": {
             "up.osc1Wave": "superSaw",
             "up.osc1Ctl1": 75,
@@ -7529,7 +7529,7 @@
         {
           "title": "Emotion",
           "module": "glide",
-          "why": "Portamento and a vibrato that fades in.\n- UPPER PORTAMENTO ON On\n- UPPER PORTAMENTO TIME 18 · 14 ms\n- UPPER OSC LFO 1 DEPTH 7 · +7\n- UPPER LFO 1 RATE 78 · 3.03 Hz\n- UPPER LFO 1 FADE 50 · 780 ms\n- Listen for: a singing lead.",
+          "why": "Portamento and a vibrato that fades in.\n- UPPER PORTAMENTO ON lit\n- UPPER PORTAMENTO TIME 18 · 14 ms\n- UPPER OSC LFO 1 DEPTH +7\n- UPPER LFO 1 RATE 78 · 3.03 Hz\n- UPPER LFO 1 FADE 50 · 780 ms\n- Listen for: a singing lead.",
           "set": {
             "up.porta": true,
             "up.portaTime": 18,
@@ -7541,7 +7541,7 @@
         {
           "title": "Soar",
           "module": "fx",
-          "why": "A long panning delay.\n- UPPER DELAY TYPE PANNING L>R\n- UPPER DELAY TIME 85 · 85\n- UPPER DELAY FEEDBACK 45 · 45\n- UPPER DELAY LEVEL 40 · 40\n- Listen for: a soaring climax lead.",
+          "why": "A long panning delay.\n- UPPER DELAY TYPE PANNING L>R\n- UPPER DELAY TIME 85\n- UPPER DELAY FEEDBACK 45\n- UPPER DELAY LEVEL 40\n- Listen for: a soaring climax lead.",
           "set": {
             "up.dlyType": "panLR",
             "up.dlyTime": 85,
@@ -7595,7 +7595,7 @@
         {
           "title": "A pluck",
           "module": "osc",
-          "why": "A saw and a square, short.\n- UPPER OSC 2 WAVEFORM SQR (PWM)\n- UPPER OSC BALANCE 0 · 0\n- UPPER AMP ENVELOPE D 68 · 190 ms\n- UPPER AMP ENVELOPE S 0 · 0\n- UPPER AMP ENVELOPE R 40 · 29 ms\n- UPPER AMP LEVEL 127 · 127\n- Listen for: a short pluck.",
+          "why": "A saw and a square, short.\n- UPPER OSC 2 WAVEFORM SQR (PWM)\n- UPPER OSC BALANCE 0\n- UPPER AMP ENVELOPE D 68 · 190 ms\n- UPPER AMP ENVELOPE S 0\n- UPPER AMP ENVELOPE R 40 · 29 ms\n- UPPER AMP LEVEL 127\n- Listen for: a short pluck.",
           "set": {
             "up.osc2Wave": "square",
             "up.balance": 0,
@@ -7608,7 +7608,7 @@
         {
           "title": "Resonant",
           "module": "filter",
-          "why": "A dark, resonant filter.\n- UPPER CUTOFF FREQ 62 · 583 Hz\n- UPPER RESONANCE 70 · 70\n- UPPER FILTER ENVELOPE DEPTH 15 · +15\n- UPPER FILTER ENVELOPE D 58 · 98 ms\n- Listen for: a dark, resonant pluck.",
+          "why": "A dark, resonant filter.\n- UPPER CUTOFF FREQ 62 · 583 Hz\n- UPPER RESONANCE 70\n- UPPER FILTER ENVELOPE DEPTH +15\n- UPPER FILTER ENVELOPE D 58 · 98 ms\n- Listen for: a dark, resonant pluck.",
           "set": {
             "up.cutoff": 62,
             "up.res": 70,
@@ -7619,7 +7619,7 @@
         {
           "title": "Hypnotic",
           "module": "lfo",
-          "why": "LFO 1 very slowly on the filter.\n- UPPER LFO 1 RATE 15 · 0.11 Hz\n- UPPER FILTER LFO 1 DEPTH 25 · +25\n- Listen for: the figure slowly opening and closing.",
+          "why": "LFO 1 very slowly on the filter.\n- UPPER LFO 1 RATE 15 · 0.11 Hz\n- UPPER FILTER LFO 1 DEPTH +25\n- Listen for: the figure slowly opening and closing.",
           "set": {
             "up.lfo1Rate": 15,
             "up.vcfLfo": 25
@@ -7669,7 +7669,7 @@
         {
           "title": "Brash",
           "module": "osc",
-          "why": "A square and a saw an octave down.\n- UPPER OSC 1 WAVEFORM SQR (PWM)\n- UPPER OSC 2 RANGE −12 · -12 st\n- UPPER OSC BALANCE 0 · 0\n- Listen for: a brash tone.",
+          "why": "A square and a saw an octave down.\n- UPPER OSC 1 WAVEFORM SQR (PWM)\n- UPPER OSC 2 RANGE −12 · -12 st\n- UPPER OSC BALANCE 0\n- Listen for: a brash tone.",
           "set": {
             "up.osc1Wave": "square",
             "up.osc2Range": -12,
@@ -7679,7 +7679,7 @@
         {
           "title": "Punch",
           "module": "filter",
-          "why": "A punchy filter envelope.\n- UPPER CUTOFF FREQ 80 · 1.6 kHz\n- UPPER FILTER ENVELOPE DEPTH 25 · +25\n- UPPER FILTER ENVELOPE D 62 · 130 ms\n- UPPER AMP ENVELOPE R 25 · 11 ms\n- Listen for: punchy notes.",
+          "why": "A punchy filter envelope.\n- UPPER CUTOFF FREQ 80 · 1.6 kHz\n- UPPER FILTER ENVELOPE DEPTH +25\n- UPPER FILTER ENVELOPE D 62 · 130 ms\n- UPPER AMP ENVELOPE R 25 · 11 ms\n- Listen for: punchy notes.",
           "set": {
             "up.cutoff": 80,
             "up.fDepth": 25,
@@ -7690,7 +7690,7 @@
         {
           "title": "Drive",
           "module": "fx",
-          "why": "DISTORTION.\n- UPPER MULTI-FX TYPE DISTORTION\n- UPPER MULTI-FX LEVEL 75 · 75\n- Listen for: a festival drop.",
+          "why": "DISTORTION.\n- UPPER MULTI-FX TYPE DISTORTION\n- UPPER MULTI-FX LEVEL 75\n- Listen for: a festival drop.",
           "set": {
             "up.mfxType": "distortion",
             "up.mfxLevel": 75
@@ -7748,7 +7748,7 @@
         {
           "title": "Punch",
           "module": "filter",
-          "why": "A filter punch.\n- UPPER CUTOFF FREQ 72 · 1.0 kHz\n- UPPER RESONANCE 30 · 30\n- UPPER FILTER ENVELOPE DEPTH 25 · +25\n- UPPER FILTER ENVELOPE D 60 · 110 ms\n- UPPER AMP ENVELOPE R 25 · 11 ms\n- UPPER AMP LEVEL 127 · 127\n- Listen for: a driving Eurodance bass.",
+          "why": "A filter punch.\n- UPPER CUTOFF FREQ 72 · 1.0 kHz\n- UPPER RESONANCE 30\n- UPPER FILTER ENVELOPE DEPTH +25\n- UPPER FILTER ENVELOPE D 60 · 110 ms\n- UPPER AMP ENVELOPE R 25 · 11 ms\n- UPPER AMP LEVEL 127\n- Listen for: a driving Eurodance bass.",
           "set": {
             "up.cutoff": 72,
             "up.res": 30,
@@ -7818,7 +7818,7 @@
         {
           "title": "Organ",
           "module": "osc",
-          "why": "A square and a saw an octave up.\n- UPPER OSC 1 WAVEFORM SQR (PWM)\n- UPPER OSC 2 RANGE 12 · +12 st\n- UPPER OSC BALANCE −10 · -10\n- Listen for: an organ tone.",
+          "why": "A square and a saw an octave up.\n- UPPER OSC 1 WAVEFORM SQR (PWM)\n- UPPER OSC 2 RANGE 12 · +12 st\n- UPPER OSC BALANCE −10\n- Listen for: an organ tone.",
           "set": {
             "up.osc1Wave": "square",
             "up.osc2Range": 12,
@@ -7828,7 +7828,7 @@
         {
           "title": "Click",
           "module": "env",
-          "why": "A short, clicky envelope.\n- UPPER FILTER ENVELOPE DEPTH 10 · +10\n- UPPER FILTER ENVELOPE D 50 · 57 ms\n- UPPER AMP ENVELOPE D 72 · 250 ms\n- UPPER AMP ENVELOPE S 30 · 30\n- UPPER AMP ENVELOPE R 30 · 15 ms\n- Listen for: bouncy organ stabs.",
+          "why": "A short, clicky envelope.\n- UPPER FILTER ENVELOPE DEPTH +10\n- UPPER FILTER ENVELOPE D 50 · 57 ms\n- UPPER AMP ENVELOPE D 72 · 250 ms\n- UPPER AMP ENVELOPE S 30\n- UPPER AMP ENVELOPE R 30 · 15 ms\n- Listen for: bouncy organ stabs.",
           "set": {
             "up.fDepth": 10,
             "up.fD": 50,
@@ -7880,7 +7880,7 @@
         {
           "title": "Bells",
           "module": "osc",
-          "why": "Triangles, OSC 2 an octave and a fifth up, RING.\n- UPPER OSC 1 WAVEFORM TRIANGLE\n- UPPER OSC 2 WAVEFORM TRIANGLE\n- UPPER OSC 2 RANGE 19 · +19 st\n- UPPER RING On\n- UPPER OSC BALANCE 0 · 0\n- Listen for: soft bells.",
+          "why": "Triangles, OSC 2 an octave and a fifth up, RING.\n- UPPER OSC 1 WAVEFORM TRIANGLE\n- UPPER OSC 2 WAVEFORM TRIANGLE\n- UPPER OSC 2 RANGE 19 · +19 st\n- UPPER RING lit\n- UPPER OSC BALANCE 0\n- Listen for: soft bells.",
           "set": {
             "up.osc1Wave": "tri",
             "up.osc2Wave": "tri",
@@ -7892,7 +7892,7 @@
         {
           "title": "Ring",
           "module": "env",
-          "why": "A ringing release.\n- UPPER AMP ENVELOPE D 92 · 960 ms\n- UPPER AMP ENVELOPE S 0 · 0\n- UPPER AMP ENVELOPE R 90 · 840 ms\n- UPPER AMP LEVEL 127 · 127\n- Listen for: ringing bells.",
+          "why": "A ringing release.\n- UPPER AMP ENVELOPE D 92 · 960 ms\n- UPPER AMP ENVELOPE S 0\n- UPPER AMP ENVELOPE R 90 · 840 ms\n- UPPER AMP LEVEL 127\n- Listen for: ringing bells.",
           "set": {
             "up.aD": 92,
             "up.aS": 0,
@@ -7903,7 +7903,7 @@
         {
           "title": "Distance",
           "module": "fx",
-          "why": "A long delay.\n- UPPER DELAY TYPE MONO LONG\n- UPPER DELAY TIME 95 · 95\n- UPPER DELAY FEEDBACK 65 · 65\n- UPPER DELAY LEVEL 40 · 40\n- Listen for: distant, hanging bells.",
+          "why": "A long delay.\n- UPPER DELAY TYPE MONO LONG\n- UPPER DELAY TIME 95\n- UPPER DELAY FEEDBACK 65\n- UPPER DELAY LEVEL 40\n- Listen for: distant, hanging bells.",
           "set": {
             "up.dlyType": "monoLong",
             "up.dlyTime": 95,
@@ -7959,7 +7959,7 @@
         {
           "title": "Smoky",
           "module": "osc",
-          "why": "A saw with OSC 2 NOISE.\n- UPPER OSC 2 WAVEFORM NOISE\n- UPPER OSC BALANCE −20 · -20\n- Listen for: a pad with breath.",
+          "why": "A saw with OSC 2 NOISE.\n- UPPER OSC 2 WAVEFORM NOISE\n- UPPER OSC BALANCE −20\n- Listen for: a pad with breath.",
           "set": {
             "up.osc2Wave": "noise",
             "up.balance": -20
@@ -7968,7 +7968,7 @@
         {
           "title": "Sweep",
           "module": "filter",
-          "why": "A dark filter, swept very slowly.\n- UPPER CUTOFF FREQ 68 · 808 Hz\n- UPPER RESONANCE 35 · 35\n- UPPER LFO 1 RATE 22 · 0.16 Hz\n- UPPER FILTER LFO 1 DEPTH 25 · +25\n- Listen for: a slow, smoky sweep.",
+          "why": "A dark filter, swept very slowly.\n- UPPER CUTOFF FREQ 68 · 808 Hz\n- UPPER RESONANCE 35\n- UPPER LFO 1 RATE 22 · 0.16 Hz\n- UPPER FILTER LFO 1 DEPTH +25\n- Listen for: a slow, smoky sweep.",
           "set": {
             "up.cutoff": 68,
             "up.res": 35,
@@ -8033,7 +8033,7 @@
         {
           "title": "Folding",
           "module": "osc",
-          "why": "TRIANGLE MOD, LFO 1 folding it slowly.\n- UPPER OSC 1 WAVEFORM TRIANGLE MOD\n- UPPER OSC 1 CONTROL 1 40 · 40\n- UPPER OSC 1 CONTROL 2 70 · 70\n- UPPER LFO 1 RATE 40 · 0.41 Hz\n- Listen for: a slowly folding tone.",
+          "why": "TRIANGLE MOD, LFO 1 folding it slowly.\n- UPPER OSC 1 WAVEFORM TRIANGLE MOD\n- UPPER OSC 1 CONTROL 1 40\n- UPPER OSC 1 CONTROL 2 70\n- UPPER LFO 1 RATE 40 · 0.41 Hz\n- Listen for: a slowly folding tone.",
           "set": {
             "up.osc1Wave": "triMod",
             "up.osc1Ctl1": 40,
@@ -8044,7 +8044,7 @@
         {
           "title": "Dream",
           "module": "osc",
-          "why": "OSC 2 a little detuned, half and half.\n- UPPER OSC 2 FINE/WIDE 9 · +9\n- UPPER OSC BALANCE −10 · -10\n- Listen for: a shimmering chord.",
+          "why": "OSC 2 a little detuned, half and half.\n- UPPER OSC 2 FINE/WIDE +9\n- UPPER OSC BALANCE −10\n- Listen for: a shimmering chord.",
           "set": {
             "up.osc2Fine": 9,
             "up.balance": -10
@@ -8053,7 +8053,7 @@
         {
           "title": "Wash",
           "module": "env",
-          "why": "Slow ends, chorus.\n- UPPER AMP ENVELOPE A 80 · 430 ms\n- UPPER AMP ENVELOPE R 95 · 1.2 s\n- UPPER MULTI-FX TYPE SUPER CHORUS SLW\n- UPPER MULTI-FX LEVEL 70 · 70\n- Listen for: a dreamy shoegaze wash.",
+          "why": "Slow ends, chorus.\n- UPPER AMP ENVELOPE A 80 · 430 ms\n- UPPER AMP ENVELOPE R 95 · 1.2 s\n- UPPER MULTI-FX TYPE SUPER CHORUS SLW\n- UPPER MULTI-FX LEVEL 70\n- Listen for: a dreamy shoegaze wash.",
           "set": {
             "up.aA": 80,
             "up.aR": 95,
@@ -8105,7 +8105,7 @@
         {
           "title": "A bowed string",
           "module": "osc",
-          "why": "The FEEDBACK OSC, an octave down.\n- UPPER OSC 1 WAVEFORM FEEDBACK OSC\n- UPPER OSC 1 CONTROL 1 25 · 25\n- UPPER OSC 1 CONTROL 2 45 · 45\n- UPPER OSC SHIFT -1\n- Listen for: a dark, rasping string.",
+          "why": "The FEEDBACK OSC, an octave down.\n- UPPER OSC 1 WAVEFORM FEEDBACK OSC\n- UPPER OSC 1 CONTROL 1 25\n- UPPER OSC 1 CONTROL 2 45\n- UPPER OSC SHIFT -1\n- Listen for: a dark, rasping string.",
           "set": {
             "up.osc1Wave": "feedback",
             "up.osc1Ctl1": 25,
@@ -8116,7 +8116,7 @@
         {
           "title": "Bow",
           "module": "env",
-          "why": "A soft filter, a slow bow.\n- UPPER CUTOFF FREQ 78 · 1.4 kHz\n- UPPER AMP ENVELOPE A 75 · 310 ms\n- UPPER AMP ENVELOPE R 80 · 430 ms\n- UPPER LEGATO On\n- Listen for: a slow, bowed line.",
+          "why": "A soft filter, a slow bow.\n- UPPER CUTOFF FREQ 78 · 1.4 kHz\n- UPPER AMP ENVELOPE A 75 · 310 ms\n- UPPER AMP ENVELOPE R 80 · 430 ms\n- UPPER LEGATO lit\n- Listen for: a slow, bowed line.",
           "set": {
             "up.cutoff": 78,
             "up.aA": 75,
@@ -8127,7 +8127,7 @@
         {
           "title": "Ache",
           "module": "lfo",
-          "why": "A late vibrato.\n- UPPER OSC LFO 1 DEPTH 7 · +7\n- UPPER LFO 1 RATE 74 · 2.46 Hz\n- UPPER LFO 1 FADE 55 · 940 ms\n- UPPER AMP LEVEL 127 · 127\n- Listen for: an aching cello.",
+          "why": "A late vibrato.\n- UPPER OSC LFO 1 DEPTH +7\n- UPPER LFO 1 RATE 74 · 2.46 Hz\n- UPPER LFO 1 FADE 55 · 940 ms\n- UPPER AMP LEVEL 127\n- Listen for: an aching cello.",
           "set": {
             "up.oscLfo": 7,
             "up.lfo1Rate": 74,
@@ -8183,7 +8183,7 @@
         {
           "title": "Ring",
           "module": "osc",
-          "why": "RING, OSC 2 a few cents off.\n- UPPER RING On\n- UPPER OSC 2 FINE/WIDE 12 · +12\n- UPPER OSC BALANCE 20 · +20\n- Listen for: a beating, hollow tone.",
+          "why": "RING, OSC 2 a few cents off.\n- UPPER RING lit\n- UPPER OSC 2 FINE/WIDE +12\n- UPPER OSC BALANCE +20\n- Listen for: a beating, hollow tone.",
           "set": {
             "up.ring": true,
             "up.osc2Fine": 12,
@@ -8193,7 +8193,7 @@
         {
           "title": "Slow",
           "module": "env",
-          "why": "A soft filter, slow ends.\n- UPPER CUTOFF FREQ 85 · 2.0 kHz\n- UPPER AMP ENVELOPE A 80 · 430 ms\n- UPPER AMP ENVELOPE R 90 · 840 ms\n- UPPER AMP LEVEL 127 · 127\n- Listen for: a slow, strange pad.",
+          "why": "A soft filter, slow ends.\n- UPPER CUTOFF FREQ 85 · 2.0 kHz\n- UPPER AMP ENVELOPE A 80 · 430 ms\n- UPPER AMP ENVELOPE R 90 · 840 ms\n- UPPER AMP LEVEL 127\n- Listen for: a slow, strange pad.",
           "set": {
             "up.cutoff": 85,
             "up.aA": 80,
@@ -8204,7 +8204,7 @@
         {
           "title": "Drift",
           "module": "fx",
-          "why": "JET PHASING.\n- UPPER MULTI-FX TYPE JET PHASING\n- UPPER MULTI-FX LEVEL 60 · 60\n- Listen for: a drifting, metallic pad.",
+          "why": "JET PHASING.\n- UPPER MULTI-FX TYPE JET PHASING\n- UPPER MULTI-FX LEVEL 60\n- Listen for: a drifting, metallic pad.",
           "set": {
             "up.mfxType": "jetPhasing",
             "up.mfxLevel": 60
@@ -8248,7 +8248,7 @@
         {
           "title": "Two tones",
           "module": "osc",
-          "why": "Triangles, OSC 2 an odd interval up.\n- UPPER OSC 1 WAVEFORM TRIANGLE\n- UPPER OSC 2 WAVEFORM TRIANGLE\n- UPPER OSC 2 RANGE 15 · +15 st\n- UPPER OSC BALANCE 0 · 0\n- Listen for: a soft tone.",
+          "why": "Triangles, OSC 2 an odd interval up.\n- UPPER OSC 1 WAVEFORM TRIANGLE\n- UPPER OSC 2 WAVEFORM TRIANGLE\n- UPPER OSC 2 RANGE 15 · +15 st\n- UPPER OSC BALANCE 0\n- Listen for: a soft tone.",
           "set": {
             "up.osc1Wave": "tri",
             "up.osc2Wave": "tri",
@@ -8259,7 +8259,7 @@
         {
           "title": "Clang",
           "module": "mod",
-          "why": "The pitch envelope on X-MOD, slow.\n- UPPER LFO 1 & ENV DESTINATION X-MOD\n- UPPER PITCH ENVELOPE DEPTH 55 · +55\n- UPPER PITCH ENVELOPE D 105 · 2.3 s\n- Listen for: a clang fading into a hum.",
+          "why": "The pitch envelope on X-MOD, slow.\n- UPPER LFO 1 & ENV DESTINATION X-MOD\n- UPPER PITCH ENVELOPE DEPTH +55\n- UPPER PITCH ENVELOPE D 105 · 2.3 s\n- Listen for: a clang fading into a hum.",
           "set": {
             "up.dest": "xmod",
             "up.pDepth": 55,
@@ -8269,7 +8269,7 @@
         {
           "title": "Ring",
           "module": "env",
-          "why": "A long ring, a long delay.\n- UPPER AMP ENVELOPE D 110 · 3.2 s\n- UPPER AMP ENVELOPE S 0 · 0\n- UPPER AMP ENVELOPE R 110 · 3.2 s\n- UPPER AMP LEVEL 127 · 127\n- UPPER DELAY TYPE MONO LONG\n- UPPER DELAY TIME 100 · 100\n- UPPER DELAY FEEDBACK 40 · 40\n- UPPER DELAY LEVEL 30 · 30\n- Listen for: a booming temple bell.",
+          "why": "A long ring, a long delay.\n- UPPER AMP ENVELOPE D 110 · 3.2 s\n- UPPER AMP ENVELOPE S 0\n- UPPER AMP ENVELOPE R 110 · 3.2 s\n- UPPER AMP LEVEL 127\n- UPPER DELAY TYPE MONO LONG\n- UPPER DELAY TIME 100\n- UPPER DELAY FEEDBACK 40\n- UPPER DELAY LEVEL 30\n- Listen for: a booming temple bell.",
           "set": {
             "up.aD": 110,
             "up.aS": 0,
@@ -8332,7 +8332,7 @@
         {
           "title": "Section",
           "module": "osc",
-          "why": "Two saws a few cents apart.\n- UPPER OSC 2 FINE/WIDE 8 · +8\n- UPPER OSC BALANCE 0 · 0\n- UPPER CUTOFF FREQ 88 · 2.4 kHz\n- Listen for: a string section.",
+          "why": "Two saws a few cents apart.\n- UPPER OSC 2 FINE/WIDE +8\n- UPPER OSC BALANCE 0\n- UPPER CUTOFF FREQ 88 · 2.4 kHz\n- Listen for: a string section.",
           "set": {
             "up.osc2Fine": 8,
             "up.balance": 0,
@@ -8351,7 +8351,7 @@
         {
           "title": "Bloom",
           "module": "lfo",
-          "why": "A vibrato that fades in, and a chorus.\n- UPPER OSC LFO 1 DEPTH 7 · +7\n- UPPER LFO 1 RATE 76 · 2.73 Hz\n- UPPER LFO 1 FADE 60 · 1.1 s\n- UPPER MULTI-FX TYPE SUPER CHORUS MID\n- UPPER MULTI-FX LEVEL 50 · 50\n- Listen for: lush, singing strings.",
+          "why": "A vibrato that fades in, and a chorus.\n- UPPER OSC LFO 1 DEPTH +7\n- UPPER LFO 1 RATE 76 · 2.73 Hz\n- UPPER LFO 1 FADE 60 · 1.1 s\n- UPPER MULTI-FX TYPE SUPER CHORUS MID\n- UPPER MULTI-FX LEVEL 50\n- Listen for: lush, singing strings.",
           "set": {
             "up.oscLfo": 7,
             "up.lfo1Rate": 76,
@@ -8408,7 +8408,7 @@
         {
           "title": "Super saw",
           "module": "osc",
-          "why": "A SUPER SAW.\n- UPPER OSC 1 WAVEFORM SUPER SAW\n- UPPER OSC 1 CONTROL 1 50 · 50\n- UPPER OSC 1 CONTROL 2 80 · 80\n- Listen for: a wide chord.",
+          "why": "A SUPER SAW.\n- UPPER OSC 1 WAVEFORM SUPER SAW\n- UPPER OSC 1 CONTROL 1 50\n- UPPER OSC 1 CONTROL 2 80\n- Listen for: a wide chord.",
           "set": {
             "up.osc1Wave": "superSaw",
             "up.osc1Ctl1": 50,
@@ -8418,7 +8418,7 @@
         {
           "title": "Air",
           "module": "filter",
-          "why": "HPF, a little resonant.\n- UPPER FILTER TYPE HPF\n- UPPER CUTOFF FREQ 72 · 1.0 kHz\n- UPPER RESONANCE 30 · 30\n- Listen for: a thin, glistening pad.",
+          "why": "HPF, a little resonant.\n- UPPER FILTER TYPE HPF\n- UPPER CUTOFF FREQ 72 · 1.0 kHz\n- UPPER RESONANCE 30\n- Listen for: a thin, glistening pad.",
           "set": {
             "up.vcfType": "hpf",
             "up.cutoff": 72,
@@ -8428,7 +8428,7 @@
         {
           "title": "Float",
           "module": "env",
-          "why": "Slow ends, a long delay.\n- UPPER AMP ENVELOPE A 85 · 600 ms\n- UPPER AMP ENVELOPE R 100 · 1.6 s\n- UPPER AMP LEVEL 127 · 127\n- UPPER DELAY TYPE PANNING L>R\n- UPPER DELAY TIME 95 · 95\n- UPPER DELAY FEEDBACK 55 · 55\n- UPPER DELAY LEVEL 35 · 35\n- Listen for: a floating, airy pad.",
+          "why": "Slow ends, a long delay.\n- UPPER AMP ENVELOPE A 85 · 600 ms\n- UPPER AMP ENVELOPE R 100 · 1.6 s\n- UPPER AMP LEVEL 127\n- UPPER DELAY TYPE PANNING L>R\n- UPPER DELAY TIME 95\n- UPPER DELAY FEEDBACK 55\n- UPPER DELAY LEVEL 35\n- Listen for: a floating, airy pad.",
           "set": {
             "up.aA": 85,
             "up.aR": 100,
@@ -8487,7 +8487,7 @@
         {
           "title": "Low saw",
           "module": "osc",
-          "why": "A saw and a square, an octave down.\n- UPPER OSC 2 WAVEFORM SQR (PWM)\n- UPPER OSC BALANCE 0 · 0\n- UPPER OSC SHIFT -1\n- UPPER MONO On\n- Listen for: a low buzz.",
+          "why": "A saw and a square, an octave down.\n- UPPER OSC 2 WAVEFORM SQR (PWM)\n- UPPER OSC BALANCE 0\n- UPPER OSC SHIFT -1\n- UPPER MONO lit\n- Listen for: a low buzz.",
           "set": {
             "up.osc2Wave": "square",
             "up.balance": 0,
@@ -8498,7 +8498,7 @@
         {
           "title": "Woody",
           "module": "filter",
-          "why": "BPF at -12 dB.\n- UPPER FILTER TYPE BPF\n- UPPER -12dB/-24dB Off\n- UPPER CUTOFF FREQ 62 · 583 Hz\n- UPPER RESONANCE 30 · 30\n- UPPER FILTER ENVELOPE DEPTH 10 · +10\n- UPPER FILTER ENVELOPE D 60 · 110 ms\n- Listen for: a woody, nasal bass.",
+          "why": "BPF at -12 dB.\n- UPPER FILTER TYPE BPF\n- UPPER -12dB/-24dB off\n- UPPER CUTOFF FREQ 62 · 583 Hz\n- UPPER RESONANCE 30\n- UPPER FILTER ENVELOPE DEPTH +10\n- UPPER FILTER ENVELOPE D 60 · 110 ms\n- Listen for: a woody, nasal bass.",
           "set": {
             "up.vcfType": "bpf",
             "up.slope": false,
@@ -8511,7 +8511,7 @@
         {
           "title": "Bounce",
           "module": "env",
-          "why": "Short notes.\n- UPPER AMP ENVELOPE R 30 · 15 ms\n- UPPER AMP LEVEL 127 · 127\n- VOLUME LEVEL 127 · 127\n- Listen for: a deep-house bass.",
+          "why": "Short notes.\n- UPPER AMP ENVELOPE R 30 · 15 ms\n- UPPER AMP LEVEL 127\n- VOLUME LEVEL 127\n- Listen for: a deep-house bass.",
           "set": {
             "up.aR": 30,
             "up.ampLevel": 127,
@@ -8570,7 +8570,7 @@
         {
           "title": "Tine",
           "module": "osc",
-          "why": "Triangles, OSC 2 two octaves up, quieter.\n- UPPER OSC 1 WAVEFORM TRIANGLE\n- UPPER OSC 2 WAVEFORM TRIANGLE\n- UPPER OSC 2 RANGE 24 · +24 st\n- UPPER OSC BALANCE −38 · -38\n- Listen for: a soft tone with a ping.",
+          "why": "Triangles, OSC 2 two octaves up, quieter.\n- UPPER OSC 1 WAVEFORM TRIANGLE\n- UPPER OSC 2 WAVEFORM TRIANGLE\n- UPPER OSC 2 RANGE 24 · +24 st\n- UPPER OSC BALANCE −38\n- Listen for: a soft tone with a ping.",
           "set": {
             "up.osc1Wave": "tri",
             "up.osc2Wave": "tri",
@@ -8581,7 +8581,7 @@
         {
           "title": "Strike",
           "module": "env",
-          "why": "A soft, struck decay.\n- UPPER AMP ENVELOPE D 92 · 960 ms\n- UPPER AMP ENVELOPE S 35 · 35\n- UPPER AMP ENVELOPE R 75 · 310 ms\n- Listen for: smooth keys.",
+          "why": "A soft, struck decay.\n- UPPER AMP ENVELOPE D 92 · 960 ms\n- UPPER AMP ENVELOPE S 35\n- UPPER AMP ENVELOPE R 75 · 310 ms\n- Listen for: smooth keys.",
           "set": {
             "up.aD": 92,
             "up.aS": 35,
@@ -8591,7 +8591,7 @@
         {
           "title": "Silk",
           "module": "fx",
-          "why": "SUPER CHORUS CLR.\n- UPPER MULTI-FX TYPE SUPER CHORUS CLR\n- UPPER MULTI-FX LEVEL 70 · 70\n- Listen for: a silky, wide electric piano.",
+          "why": "SUPER CHORUS CLR.\n- UPPER MULTI-FX TYPE SUPER CHORUS CLR\n- UPPER MULTI-FX LEVEL 70\n- Listen for: a silky, wide electric piano.",
           "set": {
             "up.mfxType": "chorusClear",
             "up.mfxLevel": 70
@@ -8649,7 +8649,7 @@
         {
           "title": "Mono",
           "module": "mode",
-          "why": "MONO, LEGATO, an octave down.\n- UPPER MONO On\n- UPPER LEGATO On\n- UPPER OSC SHIFT -1\n- Listen for: one low note at a time.",
+          "why": "MONO, LEGATO, an octave down.\n- UPPER MONO lit\n- UPPER LEGATO lit\n- UPPER OSC SHIFT -1\n- Listen for: one low note at a time.",
           "set": {
             "up.mono": true,
             "up.legato": true,
@@ -8659,7 +8659,7 @@
         {
           "title": "Squelch",
           "module": "filter",
-          "why": "A resonant filter, snapped.\n- UPPER CUTOFF FREQ 50 · 303 Hz\n- UPPER RESONANCE 100 · 100\n- UPPER FILTER ENVELOPE DEPTH 30 · +30\n- UPPER FILTER ENVELOPE D 58 · 98 ms\n- UPPER FILTER ENVELOPE S 15 · 15\n- UPPER PORTAMENTO ON On\n- UPPER PORTAMENTO TIME 28 · 54 ms\n- Listen for: a squelching, sliding line.",
+          "why": "A resonant filter, snapped.\n- UPPER CUTOFF FREQ 50 · 303 Hz\n- UPPER RESONANCE 100\n- UPPER FILTER ENVELOPE DEPTH +30\n- UPPER FILTER ENVELOPE D 58 · 98 ms\n- UPPER FILTER ENVELOPE S 15\n- UPPER PORTAMENTO ON lit\n- UPPER PORTAMENTO TIME 28 · 54 ms\n- Listen for: a squelching, sliding line.",
           "set": {
             "up.cutoff": 50,
             "up.res": 100,
@@ -8673,7 +8673,7 @@
         {
           "title": "Dirt",
           "module": "fx",
-          "why": "DISTORTION, low.\n- UPPER MULTI-FX TYPE DISTORTION\n- UPPER MULTI-FX LEVEL 40 · 40\n- Listen for: a fat, dirty acid line.",
+          "why": "DISTORTION, low.\n- UPPER MULTI-FX TYPE DISTORTION\n- UPPER MULTI-FX LEVEL 40\n- Listen for: a fat, dirty acid line.",
           "set": {
             "up.mfxType": "distortion",
             "up.mfxLevel": 40
@@ -8723,7 +8723,7 @@
         {
           "title": "Fat",
           "module": "osc",
-          "why": "Two saws, UNISON, an octave down.\n- UPPER OSC 2 FINE/WIDE 10 · +10\n- UPPER OSC BALANCE 0 · 0\n- UPPER UNISON On\n- UPPER OSC SHIFT -1\n- Listen for: a fat, phasing bass.",
+          "why": "Two saws, UNISON, an octave down.\n- UPPER OSC 2 FINE/WIDE +10\n- UPPER OSC BALANCE 0\n- UPPER UNISON lit\n- UPPER OSC SHIFT -1\n- Listen for: a fat, phasing bass.",
           "set": {
             "up.osc2Fine": 10,
             "up.balance": 0,
@@ -8734,7 +8734,7 @@
         {
           "title": "Wobble",
           "module": "lfo",
-          "why": "LFO 1 on the filter.\n- UPPER CUTOFF FREQ 68 · 808 Hz\n- UPPER RESONANCE 40 · 40\n- UPPER LFO 1 RATE 76 · 2.73 Hz\n- UPPER FILTER LFO 1 DEPTH 25 · +25\n- Listen for: a wobbling bass.",
+          "why": "LFO 1 on the filter.\n- UPPER CUTOFF FREQ 68 · 808 Hz\n- UPPER RESONANCE 40\n- UPPER LFO 1 RATE 76 · 2.73 Hz\n- UPPER FILTER LFO 1 DEPTH +25\n- Listen for: a wobbling bass.",
           "set": {
             "up.cutoff": 68,
             "up.res": 40,
@@ -8789,7 +8789,7 @@
         {
           "title": "Buzzy",
           "module": "osc",
-          "why": "A square with a saw a few cents off.\n- UPPER OSC 1 WAVEFORM SQR (PWM)\n- UPPER OSC 2 FINE/WIDE 14 · +14\n- UPPER OSC BALANCE 0 · 0\n- UPPER CUTOFF FREQ 100 · 4.6 kHz\n- Listen for: a cold, sour tone.",
+          "why": "A square with a saw a few cents off.\n- UPPER OSC 1 WAVEFORM SQR (PWM)\n- UPPER OSC 2 FINE/WIDE +14\n- UPPER OSC BALANCE 0\n- UPPER CUTOFF FREQ 100 · 4.6 kHz\n- Listen for: a cold, sour tone.",
           "set": {
             "up.osc1Wave": "square",
             "up.osc2Fine": 14,
@@ -8800,7 +8800,7 @@
         {
           "title": "Flange",
           "module": "fx",
-          "why": "FLANGER FAST, low.\n- UPPER MULTI-FX TYPE FLANGER FAST\n- UPPER MULTI-FX LEVEL 40 · 40\n- UPPER AMP ENVELOPE R 30 · 15 ms\n- Listen for: a buzzy electroclash hook.",
+          "why": "FLANGER FAST, low.\n- UPPER MULTI-FX TYPE FLANGER FAST\n- UPPER MULTI-FX LEVEL 40\n- UPPER AMP ENVELOPE R 30 · 15 ms\n- Listen for: a buzzy electroclash hook.",
           "set": {
             "up.mfxType": "flangerFast",
             "up.mfxLevel": 40,
@@ -8867,7 +8867,7 @@
         {
           "title": "Bright",
           "module": "osc",
-          "why": "A square and a saw an octave up.\n- UPPER OSC 1 WAVEFORM SQR (PWM)\n- UPPER OSC 2 RANGE 12 · +12 st\n- UPPER OSC BALANCE −15 · -15\n- Listen for: a bright tone.",
+          "why": "A square and a saw an octave up.\n- UPPER OSC 1 WAVEFORM SQR (PWM)\n- UPPER OSC 2 RANGE 12 · +12 st\n- UPPER OSC BALANCE −15\n- Listen for: a bright tone.",
           "set": {
             "up.osc1Wave": "square",
             "up.osc2Range": 12,
@@ -8877,7 +8877,7 @@
         {
           "title": "Bounce",
           "module": "env",
-          "why": "A quick snap, short.\n- UPPER CUTOFF FREQ 85 · 2.0 kHz\n- UPPER FILTER ENVELOPE DEPTH 15 · +15\n- UPPER FILTER ENVELOPE D 58 · 98 ms\n- UPPER AMP ENVELOPE D 70 · 220 ms\n- UPPER AMP ENVELOPE S 30 · 30\n- UPPER AMP ENVELOPE R 30 · 15 ms\n- Listen for: a bouncy, plucky hook.",
+          "why": "A quick snap, short.\n- UPPER CUTOFF FREQ 85 · 2.0 kHz\n- UPPER FILTER ENVELOPE DEPTH +15\n- UPPER FILTER ENVELOPE D 58 · 98 ms\n- UPPER AMP ENVELOPE D 70 · 220 ms\n- UPPER AMP ENVELOPE S 30\n- UPPER AMP ENVELOPE R 30 · 15 ms\n- Listen for: a bouncy, plucky hook.",
           "set": {
             "up.cutoff": 85,
             "up.fDepth": 15,
@@ -8890,7 +8890,7 @@
         {
           "title": "Chorus",
           "module": "fx",
-          "why": "A chorus.\n- UPPER MULTI-FX TYPE SUPER CHORUS MID\n- UPPER MULTI-FX LEVEL 50 · 50\n- Listen for: a bright synth-pop hook.",
+          "why": "A chorus.\n- UPPER MULTI-FX TYPE SUPER CHORUS MID\n- UPPER MULTI-FX LEVEL 50\n- Listen for: a bright synth-pop hook.",
           "set": {
             "up.mfxType": "chorusMid",
             "up.mfxLevel": 50
@@ -8942,7 +8942,7 @@
         {
           "title": "Pulse",
           "module": "osc",
-          "why": "A narrow pulse with a little vibrato.\n- UPPER OSC 1 WAVEFORM SQR (PWM)\n- UPPER OSC 1 CONTROL 1 60 · 60\n- UPPER OSC LFO 1 DEPTH 6 · +6\n- UPPER LFO 1 RATE 78 · 3.03 Hz\n- Listen for: a bright, thin tone.",
+          "why": "A narrow pulse with a little vibrato.\n- UPPER OSC 1 WAVEFORM SQR (PWM)\n- UPPER OSC 1 CONTROL 1 60\n- UPPER OSC LFO 1 DEPTH +6\n- UPPER LFO 1 RATE 78 · 3.03 Hz\n- Listen for: a bright, thin tone.",
           "set": {
             "up.osc1Wave": "square",
             "up.osc1Ctl1": 60,
@@ -8953,7 +8953,7 @@
         {
           "title": "Swirl",
           "module": "fx",
-          "why": "FLANGER DEEP.\n- UPPER MULTI-FX TYPE FLANGER DEEP\n- UPPER MULTI-FX LEVEL 80 · 80\n- UPPER AMP ENVELOPE R 35 · 21 ms\n- Listen for: a swirling, quirky lead.",
+          "why": "FLANGER DEEP.\n- UPPER MULTI-FX TYPE FLANGER DEEP\n- UPPER MULTI-FX LEVEL 80\n- UPPER AMP ENVELOPE R 35 · 21 ms\n- Listen for: a swirling, quirky lead.",
           "set": {
             "up.mfxType": "flangerDeep",
             "up.mfxLevel": 80,
@@ -9014,7 +9014,7 @@
         {
           "title": "Wall",
           "module": "osc",
-          "why": "A SUPER SAW, UNISON, an octave down.\n- UPPER OSC 1 WAVEFORM SUPER SAW\n- UPPER OSC 1 CONTROL 1 70 · 70\n- UPPER OSC 1 CONTROL 2 90 · 90\n- UPPER UNISON On\n- UPPER OSC SHIFT -1\n- Listen for: a wall of buzz.",
+          "why": "A SUPER SAW, UNISON, an octave down.\n- UPPER OSC 1 WAVEFORM SUPER SAW\n- UPPER OSC 1 CONTROL 1 70\n- UPPER OSC 1 CONTROL 2 90\n- UPPER UNISON lit\n- UPPER OSC SHIFT -1\n- Listen for: a wall of buzz.",
           "set": {
             "up.osc1Wave": "superSaw",
             "up.osc1Ctl1": 70,
@@ -9026,7 +9026,7 @@
         {
           "title": "Punch",
           "module": "filter",
-          "why": "A punchy filter envelope.\n- UPPER CUTOFF FREQ 70 · 901 Hz\n- UPPER FILTER ENVELOPE DEPTH 20 · +20\n- UPPER FILTER ENVELOPE D 62 · 130 ms\n- UPPER AMP ENVELOPE R 25 · 11 ms\n- Listen for: a punchy riff.",
+          "why": "A punchy filter envelope.\n- UPPER CUTOFF FREQ 70 · 901 Hz\n- UPPER FILTER ENVELOPE DEPTH +20\n- UPPER FILTER ENVELOPE D 62 · 130 ms\n- UPPER AMP ENVELOPE R 25 · 11 ms\n- Listen for: a punchy riff.",
           "set": {
             "up.cutoff": 70,
             "up.fDepth": 20,
@@ -9037,7 +9037,7 @@
         {
           "title": "Distort",
           "module": "fx",
-          "why": "DISTORTION.\n- UPPER MULTI-FX TYPE DISTORTION\n- UPPER MULTI-FX LEVEL 70 · 70\n- Listen for: a massive electro-house bass.",
+          "why": "DISTORTION.\n- UPPER MULTI-FX TYPE DISTORTION\n- UPPER MULTI-FX LEVEL 70\n- Listen for: a massive electro-house bass.",
           "set": {
             "up.mfxType": "distortion",
             "up.mfxLevel": 70
@@ -9085,7 +9085,7 @@
         {
           "title": "Pluck",
           "module": "osc",
-          "why": "A short SUPER SAW.\n- UPPER OSC 1 WAVEFORM SUPER SAW\n- UPPER OSC 1 CONTROL 1 55 · 55\n- UPPER OSC 1 CONTROL 2 80 · 80\n- UPPER CUTOFF FREQ 90 · 2.7 kHz\n- UPPER AMP ENVELOPE D 66 · 170 ms\n- UPPER AMP ENVELOPE S 0 · 0\n- UPPER AMP LEVEL 127 · 127\n- Listen for: a bright pluck.",
+          "why": "A short SUPER SAW.\n- UPPER OSC 1 WAVEFORM SUPER SAW\n- UPPER OSC 1 CONTROL 1 55\n- UPPER OSC 1 CONTROL 2 80\n- UPPER CUTOFF FREQ 90 · 2.7 kHz\n- UPPER AMP ENVELOPE D 66 · 170 ms\n- UPPER AMP ENVELOPE S 0\n- UPPER AMP LEVEL 127\n- Listen for: a bright pluck.",
           "set": {
             "up.osc1Wave": "superSaw",
             "up.osc1Ctl1": 55,
@@ -9099,7 +9099,7 @@
         {
           "title": "Arp",
           "module": "mode",
-          "why": "UP&DOWN, three octaves.\n- ARPEGGIATOR ON On\n- ARPEGGIATOR MODE UP&DOWN\n- ARPEGGIO RANGE 3 OCT\n- TEMPO 138 · 138 BPM\n- Listen for: a rolling arpeggio.",
+          "why": "UP&DOWN, three octaves.\n- ARPEGGIATOR ON lit\n- ARPEGGIATOR MODE UP&DOWN\n- ARPEGGIO RANGE 3 OCT\n- TEMPO 138 · 138 BPM\n- Listen for: a rolling arpeggio.",
           "set": {
             "arp.on": true,
             "arp.mode": "updown",
@@ -9110,7 +9110,7 @@
         {
           "title": "Shimmer",
           "module": "fx",
-          "why": "A panning delay.\n- UPPER DELAY TYPE PANNING SHORT\n- UPPER DELAY TIME 75 · 75\n- UPPER DELAY FEEDBACK 35 · 35\n- UPPER DELAY LEVEL 35 · 35\n- Listen for: a shimmering trance arpeggio.",
+          "why": "A panning delay.\n- UPPER DELAY TYPE PANNING SHORT\n- UPPER DELAY TIME 75\n- UPPER DELAY FEEDBACK 35\n- UPPER DELAY LEVEL 35\n- Listen for: a shimmering trance arpeggio.",
           "set": {
             "up.dlyType": "panShort",
             "up.dlyTime": 75,
@@ -9166,7 +9166,7 @@
         {
           "title": "Hazy",
           "module": "osc",
-          "why": "Two triangles a few cents apart.\n- UPPER OSC 1 WAVEFORM TRIANGLE\n- UPPER OSC 2 WAVEFORM TRIANGLE\n- UPPER OSC 2 FINE/WIDE 10 · +10\n- UPPER OSC BALANCE 0 · 0\n- UPPER CUTOFF FREQ 80 · 1.6 kHz\n- Listen for: a soft, hazy tone.",
+          "why": "Two triangles a few cents apart.\n- UPPER OSC 1 WAVEFORM TRIANGLE\n- UPPER OSC 2 WAVEFORM TRIANGLE\n- UPPER OSC 2 FINE/WIDE +10\n- UPPER OSC BALANCE 0\n- UPPER CUTOFF FREQ 80 · 1.6 kHz\n- Listen for: a soft, hazy tone.",
           "set": {
             "up.osc1Wave": "tri",
             "up.osc2Wave": "tri",
@@ -9178,7 +9178,7 @@
         {
           "title": "Warble",
           "module": "lfo",
-          "why": "A slow, shallow LFO 1 on pitch.\n- UPPER OSC LFO 1 DEPTH 7 · +7\n- UPPER LFO 1 RATE 45 · 0.53 Hz\n- Listen for: a worn-tape warble.",
+          "why": "A slow, shallow LFO 1 on pitch.\n- UPPER OSC LFO 1 DEPTH +7\n- UPPER LFO 1 RATE 45 · 0.53 Hz\n- Listen for: a worn-tape warble.",
           "set": {
             "up.oscLfo": 7,
             "up.lfo1Rate": 45
@@ -9187,7 +9187,7 @@
         {
           "title": "Faded",
           "module": "env",
-          "why": "Soft ends, a slow chorus.\n- UPPER AMP ENVELOPE A 50 · 57 ms\n- UPPER AMP ENVELOPE R 75 · 310 ms\n- UPPER AMP LEVEL 127 · 127\n- UPPER MULTI-FX TYPE SUPER CHORUS SLW\n- UPPER MULTI-FX LEVEL 60 · 60\n- Listen for: hazy, sun-faded keys.",
+          "why": "Soft ends, a slow chorus.\n- UPPER AMP ENVELOPE A 50 · 57 ms\n- UPPER AMP ENVELOPE R 75 · 310 ms\n- UPPER AMP LEVEL 127\n- UPPER MULTI-FX TYPE SUPER CHORUS SLW\n- UPPER MULTI-FX LEVEL 60\n- Listen for: hazy, sun-faded keys.",
           "set": {
             "up.aA": 50,
             "up.aR": 75,
@@ -9240,7 +9240,7 @@
         {
           "title": "A pad",
           "module": "osc",
-          "why": "The Upper part: a soft super saw, slow.\n- UPPER OSC 1 WAVEFORM SUPER SAW\n- UPPER OSC 1 CONTROL 1 35 · 35\n- UPPER OSC 1 CONTROL 2 55 · 55\n- UPPER CUTOFF FREQ 80 · 1.6 kHz\n- UPPER AMP ENVELOPE A 75 · 310 ms\n- UPPER AMP ENVELOPE R 90 · 840 ms\n- Listen for: a soft pad.",
+          "why": "The Upper part: a soft super saw, slow.\n- UPPER OSC 1 WAVEFORM SUPER SAW\n- UPPER OSC 1 CONTROL 1 35\n- UPPER OSC 1 CONTROL 2 55\n- UPPER CUTOFF FREQ 80 · 1.6 kHz\n- UPPER AMP ENVELOPE A 75 · 310 ms\n- UPPER AMP ENVELOPE R 90 · 840 ms\n- Listen for: a soft pad.",
           "set": {
             "up.osc1Wave": "superSaw",
             "up.osc1Ctl1": 35,
@@ -9261,7 +9261,7 @@
         {
           "title": "A fifth above",
           "module": "osc",
-          "why": "PANEL SELECT LOWER: a triangle a fifth up, with vibrato.\n- PANEL SELECT LOWER\n- LOWER OSC 1 WAVEFORM TRIANGLE\n- LOWER OSC 2 WAVEFORM TRIANGLE\n- LOWER OSC 2 RANGE 7 · +7 st\n- LOWER OSC BALANCE 63 · +63: OSC 2 only: the fifth\n- LOWER OSC LFO 1 DEPTH 7 · +7\n- LOWER LFO 1 RATE 74 · 2.46 Hz\n- LOWER AMP ENVELOPE A 85 · 600 ms\n- LOWER AMP ENVELOPE R 95 · 1.2 s\n- LOWER AMP LEVEL 80 · 80\n- Listen for: a soft fifth floating over every note.",
+          "why": "PANEL SELECT LOWER: a triangle a fifth up, with vibrato.\n- PANEL SELECT LOWER\n- LOWER OSC 1 WAVEFORM TRIANGLE\n- LOWER OSC 2 WAVEFORM TRIANGLE\n- LOWER OSC 2 RANGE 7 · +7 st\n- LOWER OSC BALANCE +63: OSC 2 only: the fifth\n- LOWER OSC LFO 1 DEPTH +7\n- LOWER LFO 1 RATE 74 · 2.46 Hz\n- LOWER AMP ENVELOPE A 85 · 600 ms\n- LOWER AMP ENVELOPE R 95 · 1.2 s\n- LOWER AMP LEVEL 80\n- Listen for: a soft fifth floating over every note.",
           "set": {
             "perf.panel": "lower",
             "lo.osc1Wave": "tri",
@@ -9335,7 +9335,7 @@
         {
           "title": "Strings",
           "module": "osc",
-          "why": "Two saws a few cents apart.\n- UPPER OSC 2 FINE/WIDE 9 · +9\n- UPPER OSC BALANCE 0 · 0\n- UPPER CUTOFF FREQ 85 · 2.0 kHz\n- Listen for: a lush chord.",
+          "why": "Two saws a few cents apart.\n- UPPER OSC 2 FINE/WIDE +9\n- UPPER OSC BALANCE 0\n- UPPER CUTOFF FREQ 85 · 2.0 kHz\n- Listen for: a lush chord.",
           "set": {
             "up.osc2Fine": 9,
             "up.balance": 0,
@@ -9345,7 +9345,7 @@
         {
           "title": "Stab",
           "module": "env",
-          "why": "A quick attack, short, a little release.\n- UPPER AMP ENVELOPE A 30 · 15 ms\n- UPPER AMP ENVELOPE D 75 · 310 ms\n- UPPER AMP ENVELOPE S 20 · 20\n- UPPER AMP ENVELOPE R 60 · 110 ms\n- UPPER AMP LEVEL 127 · 127\n- Listen for: soulful, smeared stabs.",
+          "why": "A quick attack, short, a little release.\n- UPPER AMP ENVELOPE A 30 · 15 ms\n- UPPER AMP ENVELOPE D 75 · 310 ms\n- UPPER AMP ENVELOPE S 20\n- UPPER AMP ENVELOPE R 60 · 110 ms\n- UPPER AMP LEVEL 127\n- Listen for: soulful, smeared stabs.",
           "set": {
             "up.aA": 30,
             "up.aD": 75,
@@ -9357,7 +9357,7 @@
         {
           "title": "Width",
           "module": "fx",
-          "why": "A chorus.\n- UPPER MULTI-FX TYPE SUPER CHORUS SLW\n- UPPER MULTI-FX LEVEL 50 · 50\n- Listen for: a lush Detroit stab.",
+          "why": "A chorus.\n- UPPER MULTI-FX TYPE SUPER CHORUS SLW\n- UPPER MULTI-FX LEVEL 50\n- Listen for: a lush Detroit stab.",
           "set": {
             "up.mfxType": "chorusSlow",
             "up.mfxLevel": 50
