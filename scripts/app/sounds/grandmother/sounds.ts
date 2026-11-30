@@ -57,7 +57,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A low ladder filter',
         module: 'filter',
-        why: 'The 24 dB ladder filter takes most of the brightness away, leaving a round, dark body. The next step opens it on each note.',
+        why: 'The 24 dB ladder filter takes most of the brightness away, leaving a round, dark body. The next step opens it on each note. CUTOFF 3.5 (about 220 Hz)',
         set: {
           'vcf.cutoff': 3.5,
           'vcf.res': 3,
@@ -75,7 +75,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Snap it open',
         module: 'env',
-        why: 'The envelope opens the filter at the start of each note and lets it close again. Short and deep, that is the classic Moog bass pluck.',
+        why: 'The envelope opens the filter at the start of each note and lets it close again. Short and deep, that is the classic Moog bass pluck. ENVELOPE AMT +3 (+3.4 octaves): how far the envelope lifts the cutoff. Anticlockwise would make each note dip darker instead.',
         set: {
           'vcf.env': 3,
           'env.attack': 0,
@@ -84,8 +84,6 @@ export const SOUNDS: SoundSpec[] = [
           'env.release': 2,
         },
         notes: {
-          'vcf.env':
-            'how far the envelope lifts the cutoff. Anticlockwise would make each note dip darker instead.',
           'env.attack': 'the snap lands right on the beat.',
           'env.decay': 'how fast it closes again. Shorter is a click; longer turns it into a wah.',
           'env.sustain':
@@ -174,7 +172,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch the envelope to Oscillator 2',
         module: 'mod',
-        why: 'A cable from + ENV OUT to Oscillator 2’s PITCH IN adds the envelope to its pitch, so its tone sweeps on every note. Because Oscillator 2 is synced, you hear a tearing sweep, not a pitch bend. it adds to the keys rather than replacing them. DECAY 5.5 (about 0.2 s), SUSTAIN 3.',
+        why: 'A cable from + ENV OUT to Oscillator 2’s PITCH IN adds the envelope to its pitch, so its tone sweeps on every note. Because Oscillator 2 is synced, you hear a tearing sweep, not a pitch bend. Cable + ENV OUT → OSC 2 PITCH IN. it adds to the keys rather than replacing them. DECAY 5.5 (about 0.2 s), SUSTAIN 3.',
         set: {
           'env.decay': 5.5,
           'env.sustain': 3,
@@ -363,7 +361,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A bright source and a ringing filter',
         module: 'filter',
-        why: 'A sawtooth gives the filter plenty to work on, and high resonance makes the filter ring wherever its cutoff lands.',
+        why: 'A sawtooth gives the filter plenty to work on, and high resonance makes the filter ring wherever its cutoff lands. CUTOFF 4.5 (about 450 Hz)',
         set: {
           'osc1.wave': 'saw',
           'mix.osc1': 7,
@@ -382,7 +380,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Random steps into the cutoff',
         module: 'mod',
-        why: 'The sample and hold puts out a new random level every time the LFO goes round. Patched into CUTOFF IN, it moves the filter to a new random place on each step. the cutoff input adds to the CUTOFF knob. LFO RATE 4.5 (about 6 Hz)',
+        why: 'The sample and hold puts out a new random level every time the LFO goes round. Patched into CUTOFF IN, it moves the filter to a new random place on each step. Cable S/H OUT → CUTOFF IN. the cutoff input adds to the CUTOFF knob. LFO RATE 4.5 (about 6 Hz)',
         set: {
           'lfo.rate': 4.5,
         },
@@ -483,7 +481,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Open the VCA for good',
         module: 'amp',
-        why: 'VCA MODE DRONE leaves the amplifier open, so the drone sounds without a key held. Playing a key only sets the pitch.',
+        why: 'VCA MODE DRONE leaves the amplifier open, so the drone sounds without a key held. Playing a key only sets the pitch. CUTOFF 5 (about 630 Hz), RESONANCE 3, ENVELOPE AMT 0.',
         set: {
           'vca.mode': 'drone',
           'vcf.cutoff': 5,
@@ -548,7 +546,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two sawtooths, slightly apart',
         module: 'osc',
-        why: 'Two sawtooths at the same octave, a little out of tune with each other, beat slowly. That gives the lead its width and movement.',
+        why: 'Two sawtooths at the same octave, a little out of tune with each other, beat slowly. That gives the lead its width and movement. CUTOFF 5.5 (about 890 Hz), RESONANCE 2.5, ENVELOPE AMT +2.5, KBD TRACK 1:2.',
         set: {
           'osc1.wave': 'saw',
           'osc1.oct': '8',
@@ -768,7 +766,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch Oscillator 1 into LIN FM IN',
         module: 'mod',
-        why: 'Oscillator 1 now moves Oscillator 2’s pitch at audio speed, which creates new overtones.',
+        why: 'Oscillator 1 now moves Oscillator 2’s pitch at audio speed, which creates new overtones. Cable OSC 1 WAVE OUT → OSC 2 LIN FM IN.',
         set: {
           'osc2.freq': 3,
         },
@@ -2521,7 +2519,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Wow',
         module: 'patch',
-        why: 'into the mult, so one signal feeds both oscillators. Patch a MULT output to Oscillator 1 PITCH IN. Patch a second MULT output to Oscillator 2 PITCH IN.',
+        why: 'Patch Attenuator OUTPUT to the MULT input. into the mult, so one signal feeds both oscillators. Patch a MULT output to Oscillator 1 PITCH IN. Patch a second MULT output to Oscillator 2 PITCH IN.',
         set: {
           'lfo.rate': 2,
           'lfo.wave': 'sine',
@@ -3098,7 +3096,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Drop the pitch',
         module: 'patch',
-        why: 'the envelope into the mult. Patch a MULT output to Oscillator 1 PITCH IN. Patch a second MULT output to Oscillator 2 PITCH IN. both oscillators fall together.',
+        why: 'Patch + ENV OUT to the MULT input. the envelope into the mult. Patch a MULT output to Oscillator 1 PITCH IN. Patch a second MULT output to Oscillator 2 PITCH IN. both oscillators fall together.',
         set: {
           'env.attack': 0,
           'env.decay': 4.5,
@@ -3299,7 +3297,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Swoop',
         module: 'patch',
-        why: 'Patch a MULT output to Oscillator 1 PITCH IN. Patch a second MULT output to Oscillator 2 PITCH IN.',
+        why: 'Patch + ENV OUT to the MULT input. Patch a MULT output to Oscillator 1 PITCH IN. Patch a second MULT output to Oscillator 2 PITCH IN.',
         set: {
           'env.attack': 0,
           'env.decay': 4.6,
@@ -5410,7 +5408,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Falling pitch',
         module: 'patch',
-        why: 'Patch a MULT output to Oscillator 1 PITCH IN. Patch a second MULT output to Oscillator 2 PITCH IN.',
+        why: 'Patch + ENV OUT to the MULT input. Patch a MULT output to Oscillator 1 PITCH IN. Patch a second MULT output to Oscillator 2 PITCH IN.',
         set: {
           'env.attack': 0,
           'env.decay': 5.3,
@@ -8771,7 +8769,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Pulse and swoop',
         module: 'patch',
-        why: 'the square fires the envelope, a steady pulse. Patch a second MULT output to Attenuator INPUT. Patch Attenuator OUTPUT to Oscillator 2 PITCH IN. and flips Oscillator 2 between two notes.',
+        why: 'Patch LFO WAVE OUT to the MULT input. the square fires the envelope, a steady pulse. Patch a second MULT output to Attenuator INPUT. Patch Attenuator OUTPUT to Oscillator 2 PITCH IN. and flips Oscillator 2 between two notes.',
         set: {
           'lfo.rate': 3.6,
           'lfo.wave': 'square',
@@ -9504,7 +9502,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Drop and distort',
         module: 'patch',
-        why: 'Patch a MULT output to Oscillator 1 PITCH IN. Patch a second MULT output to Oscillator 2 PITCH IN. feedback into the mixer.',
+        why: 'Patch + ENV OUT to the MULT input. Patch a MULT output to Oscillator 1 PITCH IN. Patch a second MULT output to Oscillator 2 PITCH IN. feedback into the mixer.',
         set: {
           'mix.noise': 8,
           'env.attack': 0,
@@ -11043,7 +11041,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Random lullaby',
         module: 'patch',
-        why: 'Patch Attenuator OUTPUT to Oscillator 1 PITCH IN.',
+        why: 'Patch LFO WAVE OUT to the MULT input. Patch Attenuator OUTPUT to Oscillator 1 PITCH IN.',
         set: {
           'lfo.rate': 2.9,
           'lfo.wave': 'square',
@@ -11114,7 +11112,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Random strikes',
         module: 'patch',
-        why: 'Patch a MULT output to Oscillator 1 PITCH IN. Patch a second MULT output to Oscillator 2 PITCH IN.',
+        why: 'Patch Attenuator OUTPUT to the MULT input. Patch a MULT output to Oscillator 1 PITCH IN. Patch a second MULT output to Oscillator 2 PITCH IN.',
         set: {
           'lfo.rate': 3.2,
           'lfo.wave': 'square',
@@ -11403,7 +11401,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Scatter',
         module: 'patch',
-        why: 'Patch Attenuator OUTPUT to Oscillator 1 PITCH IN.',
+        why: 'Patch LFO WAVE OUT to the MULT input. Patch Attenuator OUTPUT to Oscillator 1 PITCH IN.',
         set: {
           'lfo.rate': 3.8,
           'lfo.wave': 'square',

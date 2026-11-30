@@ -18,7 +18,9 @@ import { z } from 'zod';
 import modelD from '@/lib/app/synths/defs/model-d';
 import { validatePreset } from '@/lib/app/synths/validate';
 import { phraseOf } from '@/lib/app/patterns/library';
-import { SOUNDS as SPECS } from '@/scripts/app/sounds/model-d/sounds';
+import { PRESETS, SOUNDS as SPECS } from '@/scripts/app/sounds/model-d/sounds';
+import { librarySounds } from '@/scripts/app/sounds/generated';
+import { writeSounds } from '@/scripts/app/sounds/lesson-writer';
 import { writeModelDSpecs } from '@/scripts/app/sounds/model-d/spec-file';
 import { writeLibrary } from '@/scripts/app/sounds/write';
 import { PatternSchema, type Pattern } from '@/lib/app/sequencer/pattern';
@@ -32,7 +34,6 @@ import {
 
 const ROOT = resolve(import.meta.dirname, '..', '..', '..', '..');
 const DATA = join(ROOT, 'prisma', 'seeds', 'app-knowyoursynth', 'data');
-const SOUNDS = join(DATA, 'sounds', 'model-d.json');
 const PATTERNS = join(DATA, 'patterns');
 const BATCH_NAME = 't304-model-d-livelier-songs.json';
 const BATCH = join(PATTERNS, BATCH_NAME);
@@ -47,7 +48,6 @@ const Researched = z.object({
   pattern: z.unknown(),
 });
 const BatchFile = z.object({ patterns: z.array(Researched) });
-const LibraryFile = z.object({ sounds: z.array(z.object({ id: z.string() })) });
 const DefaultsFile = z.object({
   defaults: z.array(z.object({ sound: z.string() })),
   notDefault: z.array(z.object({ sound: z.string() })),
@@ -62,9 +62,6 @@ for (const f of readdirSync(PATTERNS).filter((n) => n.endsWith('.json') && n !==
       inspiredBy: p.inspiredBy,
       pattern: PatternSchema.parse(p.pattern),
     });
-
-const library = { raw: Json.parse(read(SOUNDS)), data: LibraryFile.parse(read(SOUNDS)) };
-const rawSounds = Items.parse(library.raw.sounds).map((s) => Json.parse(s));
 
 function build(s: LivelierSpec) {
   const from = typeof s.a === 'string' ? null : transcriptions.get(s.a.from);
@@ -81,15 +78,16 @@ function build(s: LivelierSpec) {
   }
   const spec = songSpecOf(s, from ? from.pattern.parts[0].steps : null);
   const pattern = buildSong(modelD, spec);
-  const raw = rawSounds.find((r) => r.id === s.sound);
-  if (!raw) throw new Error(`${s.sound}: not in the Model D's library`);
-  const checked = validatePreset(modelD, raw);
+  // the sound as its spec writes it: the specs are the library's source
+  const own = SPECS.find((x) => x.id === s.sound);
+  if (!own) throw new Error(`${s.sound}: not in the Model D's specs`);
+  const checked = validatePreset(modelD, writeSounds(modelD, [own])[0]);
   if (!checked.ok) throw new Error(`${s.sound}: ${JSON.stringify(checked.problems)}`);
   for (const id of pattern.lanes ?? [])
     if (!checked.value.tweaks.some((t) => tweakNamesLane(t, id)))
       throw new Error(`${s.sound}: a lane on ${id}, which none of its tweaks names`);
   if (pattern.lanes?.length) checkHands(modelD, checked.value, pattern);
-  return { spec: s, pattern, from, raw };
+  return { spec: s, pattern, from, own };
 }
 
 const problems: string[] = [];
@@ -108,14 +106,14 @@ if (new Set(slugs).size !== slugs.length) throw new Error('a sound is reworked t
 // A composed song's sound stores its first loop as its riff, in its spec. A song's sound follows its transcription.
 for (const b of built) {
   if (b.from) continue;
-  const spec = SPECS.find((x) => x.id === b.spec.sound);
-  if (!spec) throw new Error(`${b.spec.sound}: not in the Model D's specs`);
   const phrase = phraseOf(b.pattern);
-  spec.bpm = phrase.bpm;
-  spec.riff = phrase.steps;
-  if (phrase.loop) delete spec.loop;
-  else spec.loop = false;
+  b.own.bpm = phrase.bpm;
+  b.own.riff = phrase.steps;
+  if (phrase.loop) delete b.own.loop;
+  else b.own.loop = false;
 }
+// the whole library written from the specs as they now are, before any file is: a refusal leaves every file as it was
+librarySounds(modelD, { SOUNDS: SPECS, PRESETS });
 
 /** No lead exists for a song written for its sound (`pattern-library.md`, Free leads, and a best guess). */
 const RULING =

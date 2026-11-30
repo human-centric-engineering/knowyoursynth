@@ -56,7 +56,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A low ladder filter',
         module: 'filter',
-        why: 'The 24 dB ladder filter takes most of the brightness away, leaving a round, dark body. The next step opens it on each note.',
+        why: 'The 24 dB ladder filter takes most of the brightness away, leaving a round, dark body. The next step opens it on each note. CUTOFF 3.5 (about 220 Hz)',
         set: {
           'vcf.cutoff': 3.5,
           'vcf.res': 3,
@@ -74,7 +74,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Snap it open',
         module: 'env',
-        why: 'The envelope opens the filter at the start of each note and lets it close again. Short and deep, that is the classic Moog bass pluck.',
+        why: 'The envelope opens the filter at the start of each note and lets it close again. Short and deep, that is the classic Moog bass pluck. ENV AMT +3 (+3.4 octaves)',
         set: {
           'vcf.env': 3,
           'env.attack': 0,
@@ -174,7 +174,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch the envelope to Oscillator 2',
         module: 'mod',
-        why: 'A cable from ENV to OSC 2 CV adds the envelope to Oscillator 2’s pitch, so its tone sweeps on every note. Because Oscillator 2 is synced, you hear a tearing sweep, not a pitch bend. the envelope output into Oscillator 2’s pitch input. It adds to the keys rather than replacing them. DECAY 5.5 (about 0.5 s), SUSTAIN 3.',
+        why: 'A cable from ENV to OSC 2 CV adds the envelope to Oscillator 2’s pitch, so its tone sweeps on every note. Because Oscillator 2 is synced, you hear a tearing sweep, not a pitch bend. Cable ENV → OSC 2 CV. the envelope output into Oscillator 2’s pitch input. It adds to the keys rather than replacing them. DECAY 5.5 (about 0.5 s), SUSTAIN 3.',
         set: {
           'env.decay': 5.5,
           'env.sustain': 3,
@@ -362,7 +362,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A bright source and a ringing filter',
         module: 'filter',
-        why: 'A sawtooth gives the filter plenty to work on, and high resonance makes the filter ring wherever its cutoff lands.',
+        why: 'A sawtooth gives the filter plenty to work on, and high resonance makes the filter ring wherever its cutoff lands. CUTOFF 4.5 (about 450 Hz)',
         set: {
           'osc1.wave': 'saw',
           'mix.1': 7,
@@ -381,7 +381,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Random steps into the cutoff',
         module: 'mod',
-        why: 'The sample and hold puts out a new random level every time the LFO goes round. Patched into CUTOFF, it moves the filter to a new random place on each step. the S&H output into the filter’s cutoff input, which adds to the CUTOFF knob. LFO RATE 4.5 (about 6 Hz)',
+        why: 'The sample and hold puts out a new random level every time the LFO goes round. Patched into CUTOFF, it moves the filter to a new random place on each step. Cable S&H → CUTOFF. the S&H output into the filter’s cutoff input, which adds to the CUTOFF knob. LFO RATE 4.5 (about 6 Hz)',
         set: {
           'lfo.rate': 4.5,
         },
@@ -486,7 +486,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Open the VCA for good',
         module: 'amp',
-        why: 'VCA MODE ON leaves the amplifier open, so the drone sounds without a key held. Playing a key only sets the pitch.',
+        why: 'VCA MODE ON leaves the amplifier open, so the drone sounds without a key held. Playing a key only sets the pitch. CUTOFF 5 (about 630 Hz), RESONANCE 3, ENV AMT 0.',
         set: {
           'vca.mode': 'on',
           'vcf.cutoff': 5,
@@ -569,7 +569,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A half-open filter with a push',
         module: 'filter',
-        why: 'The filter rounds off the top of the sawtooths, and the envelope opens it a little at the start of each note so the notes speak.',
+        why: 'The filter rounds off the top of the sawtooths, and the envelope opens it a little at the start of each note so the notes speak. CUTOFF 5.5 (about 890 Hz), RESONANCE 2.5. ENV AMT +2.5 (+2.7 octaves).',
         set: {
           'vcf.cutoff': 5.5,
           'vcf.res': 2.5,
@@ -684,7 +684,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Keep the filter low',
         module: 'filter',
-        why: 'A low cutoff with a short push from the envelope keeps the bass round, with just enough attack to be heard.',
+        why: 'A low cutoff with a short push from the envelope keeps the bass round, with just enough attack to be heard. ENV AMT +2.5 (+2.7 octaves), ATTACK 0, DECAY 4.5 (about 170 ms), SUSTAIN 4, RELEASE 2.',
         set: {
           'vcf.cutoff': 3,
           'vcf.res': 1,
@@ -858,7 +858,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch Oscillator 1 into OSC 2 FM',
         module: 'mod',
-        why: 'A cable from OSC 1 to OSC 2 FM. Oscillator 1 now moves Oscillator 2’s pitch at audio speed, which creates new overtones.',
+        why: 'A cable from OSC 1 to OSC 2 FM. Oscillator 1 now moves Oscillator 2’s pitch at audio speed, which creates new overtones. Cable OSC 1 → OSC 2 FM.',
         set: {
           'osc2.freq': 3,
         },
@@ -946,7 +946,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A resonant filter',
         module: 'filter',
-        why: 'Resonance makes the filter boost a band of the noise, so it whistles like wind.',
+        why: 'Resonance makes the filter boost a band of the noise, so it whistles like wind. CUTOFF 4.5 (about 450 Hz), RESONANCE 7.',
         set: {
           'vcf.cutoff': 4.5,
           'vcf.res': 7,
@@ -1037,7 +1037,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The envelope, upside down, into CUTOFF',
         module: 'mod',
-        why: 'ENV INV falls when the envelope rises. Patched into CUTOFF, it closes the filter at the start of each note and lets it open as the envelope dies away.',
+        why: 'ENV INV falls when the envelope rises. Patched into CUTOFF, it closes the filter at the start of each note and lets it open as the envelope dies away. Cable ENV INV → CUTOFF.',
         set: {
           'vcf.cutoff': 7,
           'vcf.env': 0,
@@ -1114,7 +1114,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A plucked tone',
         module: 'env',
-        why: 'A sawtooth and a square, with a short envelope and no sustain, give a quick pluck. ATTACK 0, DECAY 4 (about 100 ms), SUSTAIN 0, RELEASE 3.',
+        why: 'A sawtooth and a square, with a short envelope and no sustain, give a quick pluck. CUTOFF 5 (about 630 Hz), ENV AMT +3 (+3.4 octaves), RESONANCE 3.',
         set: {
           'osc1.wave': 'saw',
           'osc1.oct': '8',
@@ -1138,7 +1138,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch the high-pass filter in',
         module: 'util',
-        why: 'Two cables put the HI PASS filter between the VCA and the reverb. the VCA’s output into the high-pass filter. the filtered pluck into the reverb, in place of the plain VCA output.',
+        why: 'Two cables put the HI PASS filter between the VCA and the reverb. Cable VCA → HI PASS (input) the VCA’s output into the high-pass filter. Cable HI PASS (output) → REVERB (input) the filtered pluck into the reverb, in place of the plain VCA output.',
         set: {
           'hpf.cutoff': 5,
         },
@@ -1265,7 +1265,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Velocity into the cutoff',
         module: 'util',
-        why: 'The riff plays its octave jumps harder than its low notes. VELOCITY is a voltage for how hard each key went down; through the attenuator it nudges the cutoff, so harder notes are brighter. how hard each note was played. scaled, it lifts the cutoff.',
+        why: 'The riff plays its octave jumps harder than its low notes. VELOCITY is a voltage for how hard each key went down; through the attenuator it nudges the cutoff, so harder notes are brighter. Cable VELOCITY output to ATT input. how hard each note was played. Cable ATT output to CUTOFF input. scaled, it lifts the cutoff.',
         set: {
           'att.amount': 2,
         },
@@ -1377,7 +1377,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Accents',
         module: 'util',
-        why: 'The riff has accented notes. VELOCITY through the attenuator into CUTOFF makes them open the filter further.',
+        why: 'The riff has accented notes. VELOCITY through the attenuator into CUTOFF makes them open the filter further. Cable VELOCITY output to ATT input. Cable ATT output to CUTOFF input.',
         set: {
           'att.amount': 1.5,
         },
@@ -1464,7 +1464,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'High-pass first',
         module: 'util',
-        why: 'Two cables put the separate HI PASS filter before the ladder filter. The low end goes, so the line is all squelch and no boom, room for a techno kick. about 90 Hz, under the line’s fundamental but enough to lean it out. the oscillators into the high-pass. its output into the ladder filter, in place of the mixer.',
+        why: 'Two cables put the separate HI PASS filter before the ladder filter. The low end goes, so the line is all squelch and no boom, room for a techno kick. about 90 Hz, under the line’s fundamental but enough to lean it out. Cable MIXER output to HI PASS input. the oscillators into the high-pass. Cable HI PASS output to FILTER input. its output into the ladder filter, in place of the mixer.',
         set: {
           'hpf.cutoff': 2.5,
         },
@@ -1573,7 +1573,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Pitch punch from the envelope',
         module: 'mod',
-        why: 'The envelope is now not setting the loudness, so it can move the pitch. Through the attenuator it starts each note about seven semitones sharp and drops fast. the scaled envelope moves Oscillator 1’s pitch.',
+        why: 'The envelope is now not setting the loudness, so it can move the pitch. Through the attenuator it starts each note about seven semitones sharp and drops fast. Cable ENV output to ATT input. Cable ATT output to OSC 1 CV input. the scaled envelope moves Oscillator 1’s pitch.',
         set: {
           'env.attack': 0,
           'env.decay': 3.5,
@@ -1656,7 +1656,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A square and a sub',
         module: 'osc',
-        why: 'Oscillator 2 is left out of the mix, but its waveform switch under the SUB bracket puts the sub-oscillator, a square an octave down, on mixer 3.',
+        why: 'Oscillator 2 is left out of the mix, but its waveform switch under the SUB bracket puts the sub-oscillator, a square an octave down, on mixer 3. Oscillator 1 waveform square, Oscillator 1 octave 8’, Oscillator 2 / sub waveform narrow pulse + sub, Oscillator 2 octave 8’, Mixer 1 (Oscillator 1) 7 · 70 %, Mixer 2 (Oscillator 2) 0 · 0 %.',
         set: {
           'osc1.wave': 'sq',
           'osc1.oct': '8',
@@ -1679,7 +1679,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A pulse-width quack on every note',
         module: 'lfo',
-        why: 'The LFO’s sawtooth falls and jumps back; into PULSE WIDTH it narrows the square and lets it widen. GATE into LFO TRIG starts that fall afresh with each note, so the LFO acts like a second envelope. each note restarts the LFO.',
+        why: 'The LFO’s sawtooth falls and jumps back; into PULSE WIDTH it narrows the square and lets it widen. GATE into LFO TRIG starts that fall afresh with each note, so the LFO acts like a second envelope. Cable GATE output to LFO TRIG input. each note restarts the LFO.',
         set: {
           'lfo.wave': 'saw',
           'lfo.rate': 4,
@@ -1799,7 +1799,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A wah that restarts',
         module: 'lfo',
-        why: 'The LFO’s ramp rises and drops, about three times a second, into the cutoff. On its own it would drift against the riff; GATE into LFO TRIG starts it from the bottom on every note. each new note restarts the LFO.',
+        why: 'The LFO’s ramp rises and drops, about three times a second, into the cutoff. On its own it would drift against the riff; GATE into LFO TRIG starts it from the bottom on every note. Cable GATE output to LFO TRIG input. each new note restarts the LFO.',
         set: {
           'lfo.wave': 'ramp',
           'lfo.rate': 4,
@@ -1989,7 +1989,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Band-pass by patching',
         module: 'util',
-        why: 'The mixer’s output goes through the HI PASS filter and then into the ladder filter.',
+        why: 'The mixer’s output goes through the HI PASS filter and then into the ladder filter. Cable MIXER output to HI PASS input. Cable HI PASS output to FILTER input.',
         set: {
           'hpf.cutoff': 3,
         },
@@ -2101,7 +2101,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Grain and rumble',
         module: 'fx',
-        why: 'PINK noise through the attenuator wobbles the cutoff at random. The reverb, well up, turns each thud into a rumbling tail.',
+        why: 'PINK noise through the attenuator wobbles the cutoff at random. The reverb, well up, turns each thud into a rumbling tail. Cable Pink noise output to ATT input. Cable ATT output to CUTOFF input.',
         set: {
           'att.amount': 1,
           'rev.mix': 5,
@@ -2198,7 +2198,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Moving the detune',
         module: 'mod',
-        why: 'The LFO output through the attenuator into OSC 2 CV moves Oscillator 2 up and down by under a semitone, so the beating breathes.',
+        why: 'The LFO output through the attenuator into OSC 2 CV moves Oscillator 2 up and down by under a semitone, so the beating breathes. Cable LFO output to ATT input. Cable ATT output to OSC 2 CV input.',
         set: {
           'lfo.wave': 'sine',
           'lfo.rate': 2.5,
@@ -2304,7 +2304,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The scoop',
         module: 'mod',
-        why: 'ENV into the attenuator, turned anticlockwise to turn it upside down, then into MULTI 1, whose copies feed both oscillators’ pitch. one copy to Oscillator 1. and one to Oscillator 2.',
+        why: 'ENV into the attenuator, turned anticlockwise to turn it upside down, then into MULTI 1, whose copies feed both oscillators’ pitch. Cable ENV output to ATT input. Cable ATT output to MULTI 1 input. Cable MULTI 1 copy (2) to OSC 1 CV input. one copy to Oscillator 1. Cable MULTI 1 copy (3) to OSC 2 CV input. and one to Oscillator 2.',
         set: {
           'att.amount': -0.8,
         },
@@ -2393,7 +2393,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The envelope sweeps the sync',
         module: 'mod',
-        why: 'ENV into OSC 2 CV lifts Oscillator 2 an octave at the start of each note and lets it fall: the harmonics tear and sweep down.',
+        why: 'ENV into OSC 2 CV lifts Oscillator 2 an octave at the start of each note and lets it fall: the harmonics tear and sweep down. Cable ENV output to OSC 2 CV input.',
         set: {
           'env.attack': 0,
           'env.decay': 4.5,
@@ -2461,7 +2461,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The sub on its own',
         module: 'util',
-        why: 'Oscillator 2’s waveform under the SUB bracket starts the sub-oscillator. SUB into FILTER takes the mixer out. Oscillator 2 / sub waveform triangle + sub. the sub straight into the ladder filter, in place of the mixer.',
+        why: 'Oscillator 2’s waveform under the SUB bracket starts the sub-oscillator. SUB into FILTER takes the mixer out. Oscillator 2 / sub waveform triangle + sub. Cable SUB output to FILTER input. the sub straight into the ladder filter, in place of the mixer.',
         set: {
           'osc2.wave': 'tri+sub',
           'osc2.oct': '8',
@@ -2681,7 +2681,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Sample and hold on the cutoff',
         module: 'mod',
-        why: 'The S&H output steps with the LFO. Through the attenuator into CUTOFF, each step lands at a new random brightness.',
+        why: 'The S&H output steps with the LFO. Through the attenuator into CUTOFF, each step lands at a new random brightness. Cable S&H output to ATT input. Cable ATT output to CUTOFF input.',
         set: {
           'lfo.rate': 4.9,
           'att.amount': 2,
@@ -2777,7 +2777,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The LFO plays the VCA',
         module: 'amp',
-        why: 'VCA MODE ON and LFO into VCA CV: the square wave switches the level on and off. the square opens and shuts the VCA.',
+        why: 'VCA MODE ON and LFO into VCA CV: the square wave switches the level on and off. Cable LFO output to VCA CV input. the square opens and shuts the VCA.',
         set: {
           'vca.mode': 'on',
           'lfo.wave': 'square',
@@ -2878,7 +2878,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The thwack',
         module: 'mod',
-        why: 'ENV through the attenuator, a little, into OSC 1 CV.',
+        why: 'ENV through the attenuator, a little, into OSC 1 CV. Cable ENV output to ATT input. Cable ATT output to OSC 1 CV input.',
         set: {
           'att.amount': 0.5,
         },
@@ -2981,7 +2981,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A clean, glassy tail',
         module: 'fx',
-        why: 'VCA into HI PASS, and HI PASS into the REVERB input: the reverb gets the pluck with its low end taken away. in place of the plain VCA output.',
+        why: 'VCA into HI PASS, and HI PASS into the REVERB input: the reverb gets the pluck with its low end taken away. Cable VCA output to HI PASS input. Cable HI PASS output to REVERB input. in place of the plain VCA output.',
         set: {
           'hpf.cutoff': 4,
           'rev.mix': 6,
@@ -3275,7 +3275,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The shimmer',
         module: 'lfo',
-        why: 'PULSE WIDTH sweeps both squares; the LFO output through the attenuator into OSC 2 CV adds a tiny drift.',
+        why: 'PULSE WIDTH sweeps both squares; the LFO output through the attenuator into OSC 2 CV adds a tiny drift. Cable LFO output to ATT input. Cable ATT output to OSC 2 CV input.',
         set: {
           'lfo.wave': 'sine',
           'lfo.rate': 3,
@@ -3389,7 +3389,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Tracking, and more',
         module: 'filter',
-        why: 'KEY TRACKING 1:1, then NOTE CV through the attenuator into CUTOFF: half an octave more per octave played.',
+        why: 'KEY TRACKING 1:1, then NOTE CV through the attenuator into CUTOFF: half an octave more per octave played. Cable NOTE CV output to ATT input. Cable ATT output to CUTOFF input.',
         set: {
           'vcf.kbd': 'full',
           'att.amount': 0.5,
@@ -3691,7 +3691,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Ratchets',
         module: 'mod',
-        why: 'LFO square into ENV TRIG: the envelope now fires on each rise of the square. At about twice the step rate, and restarted by GATE into LFO TRIG, every step plays twice. the LFO fires the envelope. each step restarts the LFO.',
+        why: 'LFO square into ENV TRIG: the envelope now fires on each rise of the square. At about twice the step rate, and restarted by GATE into LFO TRIG, every step plays twice. Cable LFO output to ENV TRIG input. the LFO fires the envelope. Cable GATE output to LFO TRIG input. each step restarts the LFO.',
         set: {
           'lfo.wave': 'square',
           'lfo.rate': 5.3,
@@ -3797,7 +3797,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The zap',
         module: 'mod',
-        why: 'ENV through the attenuator into OSC 2 CV: half an octave of sync sweep on every step.',
+        why: 'ENV through the attenuator into OSC 2 CV: half an octave of sync sweep on every step. Cable ENV output to ATT input. Cable ATT output to OSC 2 CV input.',
         set: {
           'att.amount': 2.5,
         },
@@ -3976,7 +3976,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Square and sub',
         module: 'util',
-        why: 'Oscillator 2 a square at 4’; SUB into MIX 1 puts its sub-octave square on mixer 1. Oscillator 2 / sub waveform square + sub, Oscillator 2 octave 4’, Mixer 1 (Oscillator 1) 6 · 60 %, Mixer 2 (Oscillator 2) 5 · 50 %. the sub replaces Oscillator 1.',
+        why: 'Oscillator 2 a square at 4’; SUB into MIX 1 puts its sub-octave square on mixer 1. Oscillator 2 / sub waveform square + sub, Oscillator 2 octave 4’, Mixer 1 (Oscillator 1) 6 · 60 %, Mixer 2 (Oscillator 2) 5 · 50 %. Cable SUB output to MIX 1 input. the sub replaces Oscillator 1.',
         set: {
           'osc2.wave': 'sq+sub',
           'osc2.oct': '4',
@@ -4299,7 +4299,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A broken fifth',
         module: 'mod',
-        why: 'PINK into the attenuator, then OSC 2 FM: a little random pitch jitter.',
+        why: 'PINK into the attenuator, then OSC 2 FM: a little random pitch jitter. Cable Pink noise output to ATT input. Cable ATT output to OSC 2 FM input.',
         set: {
           'att.amount': 0.3,
         },
@@ -4400,7 +4400,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Tape hiss',
         module: 'mixer',
-        why: 'PINK into MIX 3: the third channel now carries pink noise.',
+        why: 'PINK into MIX 3: the third channel now carries pink noise. Cable Pink noise output to MIX 3 input.',
         set: {
           'mix.3': 1.5,
         },
@@ -4506,7 +4506,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The filter as the gate',
         module: 'filter',
-        why: 'FILTER into REVERB: the VCA is out of the path. The cutoff starts at the bottom; the envelope, at full, opens it on each note. in place of the VCA.',
+        why: 'FILTER into REVERB: the VCA is out of the path. The cutoff starts at the bottom; the envelope, at full, opens it on each note. Cable FILTER output to REVERB input. in place of the VCA.',
         set: {
           'vcf.cutoff': 1,
           'vcf.res': 1,
@@ -4609,7 +4609,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The inverted envelope sweeps the sync',
         module: 'mod',
-        why: 'VCA MODE RELEASE sets the level by the key; the envelope, with no sustain, only shapes. ENV INV into OSC 2 CV pulls Oscillator 2 down at the start of each note, and it climbs back as the envelope decays. the upside-down envelope pulls Oscillator 2 down.',
+        why: 'VCA MODE RELEASE sets the level by the key; the envelope, with no sustain, only shapes. ENV INV into OSC 2 CV pulls Oscillator 2 down at the start of each note, and it climbs back as the envelope decays. Cable ENV INV output to OSC 2 CV input. the upside-down envelope pulls Oscillator 2 down.',
         set: {
           'vca.mode': 'release',
           'env.attack': 0,
@@ -4727,7 +4727,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Vibrato from the top',
         module: 'lfo',
-        why: 'The vibrato, restarted by GATE into LFO TRIG on each note.',
+        why: 'The vibrato, restarted by GATE into LFO TRIG on each note. Cable GATE output to LFO TRIG input.',
         set: {
           'lfo.wave': 'sine',
           'lfo.rate': 4.4,
@@ -4832,7 +4832,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Vibrato on one oscillator',
         module: 'mod',
-        why: 'LFO through the attenuator into OSC 1 CV only.',
+        why: 'LFO through the attenuator into OSC 1 CV only. Cable LFO output to ATT input. Cable ATT output to OSC 1 CV input.',
         set: {
           'lfo.wave': 'sine',
           'lfo.rate': 4.5,
@@ -4939,7 +4939,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The sync wah',
         module: 'mod',
-        why: 'LFO through the attenuator into OSC 2 CV.',
+        why: 'LFO through the attenuator into OSC 2 CV. Cable LFO output to ATT input. Cable ATT output to OSC 2 CV input.',
         set: {
           'lfo.wave': 'sine',
           'lfo.rate': 4,
@@ -5028,7 +5028,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The growl',
         module: 'mod',
-        why: 'OSC 1 into the attenuator, then OSC 2 FM.',
+        why: 'OSC 1 into the attenuator, then OSC 2 FM. Cable OSC 1 output to ATT input. Cable ATT output to OSC 2 FM input.',
         set: {
           'att.amount': 1,
         },
@@ -5152,7 +5152,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Touch',
         module: 'util',
-        why: 'VELOCITY through the attenuator into CUTOFF.',
+        why: 'VELOCITY through the attenuator into CUTOFF. Cable VELOCITY output to ATT input. Cable ATT output to CUTOFF input.',
         set: {
           'att.amount': 1.5,
           'rev.mix': 3,
@@ -5354,7 +5354,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A zap that turns to vibrato',
         module: 'lfo',
-        why: 'ENV into LFO RATE: at the peak the LFO runs about sixteen times faster. the envelope speeds the LFO up.',
+        why: 'ENV into LFO RATE: at the peak the LFO runs about sixteen times faster. Cable ENV output to LFO RATE input. the envelope speeds the LFO up.',
         set: {
           'lfo.wave': 'sine',
           'lfo.rate': 4.4,
@@ -5451,7 +5451,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A bend into tune',
         module: 'mod',
-        why: 'ENV through the attenuator, inverted, into OSC 2 CV.',
+        why: 'ENV through the attenuator, inverted, into OSC 2 CV. Cable ENV output to ATT input. Cable ATT output to OSC 2 CV input.',
         set: {
           'att.amount': -0.5,
           'rev.mix': 4,
@@ -5554,7 +5554,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The LFO follows the keys',
         module: 'mod',
-        why: 'NOTE CV through the attenuator into LFO RATE.',
+        why: 'NOTE CV through the attenuator into LFO RATE. Cable NOTE CV output to ATT input. Cable ATT output to LFO RATE input.',
         set: {
           'att.amount': 1.3,
           'rev.mix': 3,
@@ -5652,7 +5652,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The twang',
         module: 'mod',
-        why: 'ENV through the attenuator into OSC 2 FM.',
+        why: 'ENV through the attenuator into OSC 2 FM. Cable ENV output to ATT input. Cable ATT output to OSC 2 FM input.',
         set: {
           'att.amount': 0.4,
         },
@@ -5748,7 +5748,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Thin it',
         module: 'util',
-        why: 'MIXER into HI PASS, HI PASS into FILTER.',
+        why: 'MIXER into HI PASS, HI PASS into FILTER. Cable MIXER output to HI PASS input. Cable HI PASS output to FILTER input.',
         set: {
           'hpf.cutoff': 4,
         },
@@ -5848,7 +5848,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The LFO plays the envelope',
         module: 'mod',
-        why: 'LFO square into ENV TRIG; GATE into LFO TRIG. the LFO fires the envelope. each new note restarts the LFO.',
+        why: 'LFO square into ENV TRIG; GATE into LFO TRIG. Cable LFO output to ENV TRIG input. the LFO fires the envelope. Cable GATE output to LFO TRIG input. each new note restarts the LFO.',
         set: {
           'lfo.wave': 'square',
           'lfo.rate': 4.8,
@@ -5947,7 +5947,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two filters in series',
         module: 'filter',
-        why: 'FILTER output into the HI PASS input, and HI PASS output into the VCA input, in place of the ladder filter.',
+        why: 'FILTER output into the HI PASS input, and HI PASS output into the VCA input, in place of the ladder filter. Cable FILTER output to HI PASS input. Cable HI PASS output to VCA input.',
         set: {
           'hpf.cutoff': 3.5,
         },
@@ -6062,7 +6062,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The shimmer follows',
         module: 'lfo',
-        why: 'ENV output into the ATT input, and the ATT output into LFO RATE: the envelope speeds the LFO up.',
+        why: 'ENV output into the ATT input, and the ATT output into LFO RATE: the envelope speeds the LFO up. Cable ENV output to ATT input. Cable ATT output to LFO RATE input.',
         set: {
           'att.amount': 1,
         },
@@ -6247,7 +6247,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The vowel',
         module: 'filter',
-        why: 'MIXER output into HI PASS, and HI PASS output into the FILTER input, in place of the mixer: high-pass then low-pass.',
+        why: 'MIXER output into HI PASS, and HI PASS output into the FILTER input, in place of the mixer: high-pass then low-pass. Cable MIXER output to HI PASS input. Cable HI PASS output to FILTER input.',
         set: {
           'hpf.cutoff': 4.5,
           'vcf.cutoff': 5.5,
@@ -6268,7 +6268,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A singer’s envelope',
         module: 'env',
-        why: 'A slow start and a long release; vibrato that restarts with each note. the vibrato starts from the same point on every note.',
+        why: 'A slow start and a long release; vibrato that restarts with each note. Cable GATE output to LFO TRIG input. the vibrato starts from the same point on every note.',
         set: {
           'env.attack': 6,
           'env.decay': 6,
@@ -6373,7 +6373,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Vibrato',
         module: 'lfo',
-        why: 'A sine LFO on pitch, restarted by GATE.',
+        why: 'A sine LFO on pitch, restarted by GATE. Cable GATE output to LFO TRIG input.',
         set: {
           'lfo.wave': 'sine',
           'lfo.rate': 3.6,
@@ -6386,7 +6386,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Vibrato that grows',
         module: 'lfo',
-        why: 'ENV output into ATT input, and ATT output into LFO RATE.',
+        why: 'ENV output into ATT input, and ATT output into LFO RATE. Cable ENV output to ATT input. Cable ATT output to LFO RATE input.',
         set: {
           'att.amount': 1,
           'rev.mix': 6,
@@ -6661,7 +6661,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bow pressure',
         module: 'filter',
-        why: 'VELOCITY output into ATT input, and ATT output into CUTOFF.',
+        why: 'VELOCITY output into ATT input, and ATT output into CUTOFF. Cable VELOCITY output to ATT input. Cable ATT output to CUTOFF input.',
         set: {
           'att.amount': 1.5,
         },
@@ -6677,7 +6677,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Vibrato',
         module: 'lfo',
-        why: 'A sine LFO on pitch, restarted by GATE, and a small room.',
+        why: 'A sine LFO on pitch, restarted by GATE, and a small room. Cable GATE output to LFO TRIG input.',
         set: {
           'lfo.wave': 'sine',
           'lfo.rate': 4.3,
@@ -6762,7 +6762,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'One LFO, split',
         module: 'lfo',
-        why: 'LFO output into MULTI 1; one copy to OSC 1 PWM.',
+        why: 'LFO output into MULTI 1; one copy to OSC 1 PWM. Cable LFO output to MULTI 1 input. Cable MULTI 1 copy (2) to OSC 1 PWM.',
         set: {
           'lfo.wave': 'sine',
           'lfo.rate': 2.8,
@@ -6779,7 +6779,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The drift',
         module: 'lfo',
-        why: 'The other copy through the attenuator into OSC 2 CV.',
+        why: 'The other copy through the attenuator into OSC 2 CV. Cable MULTI 1 copy (3) to ATT input. Cable ATT output to OSC 2 CV input.',
         set: {
           'att.amount': 0.1,
           'rev.mix': 6,
@@ -6968,7 +6968,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Slow light',
         module: 'lfo',
-        why: 'A very slow sine on the cutoff, and the same LFO, upside down and small, into OSC 2 CV.',
+        why: 'A very slow sine on the cutoff, and the same LFO, upside down and small, into OSC 2 CV. Cable LFO output to ATT input. Cable ATT output to OSC 2 CV input.',
         set: {
           'lfo.wave': 'sine',
           'lfo.rate': 0.8,
@@ -7047,7 +7047,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Audio-rate FM',
         module: 'osc',
-        why: 'OSC 1 output into ATT input, and ATT output into OSC 2 FM.',
+        why: 'OSC 1 output into ATT input, and ATT output into OSC 2 FM. Cable OSC 1 output to ATT input. Cable ATT output to OSC 2 FM input.',
         set: {
           'att.amount': 0.8,
         },
@@ -7119,7 +7119,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Low saws and pink noise',
         module: 'osc',
-        why: 'Two sawtooths an octave down, a little apart; PINK noise into MIX 3 in place of the white.',
+        why: 'Two sawtooths an octave down, a little apart; PINK noise into MIX 3 in place of the white. Cable Pink noise output to MIX 3 input.',
         set: {
           'osc1.wave': 'saw',
           'osc1.oct': '16',
@@ -7156,7 +7156,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A shifting draught',
         module: 'filter',
-        why: 'S&H output into ATT input, and ATT output into CUTOFF; a slow LFO clocks the sample and hold.',
+        why: 'S&H output into ATT input, and ATT output into CUTOFF; a slow LFO clocks the sample and hold. Cable S&H output to ATT input. Cable ATT output to CUTOFF input.',
         set: {
           'lfo.wave': 'sine',
           'lfo.rate': 1.3,
@@ -7235,7 +7235,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The slow sweep',
         module: 'lfo',
-        why: 'LFO output into ATT input, and ATT output into OSC 2 CV.',
+        why: 'LFO output into ATT input, and ATT output into OSC 2 CV. Cable LFO output to ATT input. Cable ATT output to OSC 2 CV input.',
         set: {
           'lfo.wave': 'sine',
           'lfo.rate': 0.6,
@@ -7310,7 +7310,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Pad and sea',
         module: 'osc',
-        why: 'A triangle with a quiet square an octave up; PINK noise into MIX 3.',
+        why: 'A triangle with a quiet square an octave up; PINK noise into MIX 3. Cable Pink noise output to MIX 3 input.',
         set: {
           'osc1.wave': 'tri',
           'osc1.oct': '8',
@@ -7442,7 +7442,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The bloom',
         module: 'osc',
-        why: 'ENV output into ATT input, and ATT output into OSC 2 CV.',
+        why: 'ENV output into ATT input, and ATT output into OSC 2 CV. Cable ENV output to ATT input. Cable ATT output to OSC 2 CV input.',
         set: {
           'att.amount': 2.5,
           'rev.mix': 6,
@@ -7633,7 +7633,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Touch',
         module: 'filter',
-        why: 'VELOCITY output into ATT input, and ATT output into CUTOFF.',
+        why: 'VELOCITY output into ATT input, and ATT output into CUTOFF. Cable VELOCITY output to ATT input. Cable ATT output to CUTOFF input.',
         set: {
           'att.amount': 2,
         },
@@ -7746,7 +7746,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The motor',
         module: 'lfo',
-        why: 'A sine LFO on the cutoff, restarted by GATE.',
+        why: 'A sine LFO on the cutoff, restarted by GATE. Cable GATE output to LFO TRIG input.',
         set: {
           'lfo.wave': 'sine',
           'lfo.rate': 4.2,
@@ -7931,7 +7931,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Out of tune, then in',
         module: 'osc',
-        why: 'ENV output into ATT input, and ATT output into OSC 2 CV.',
+        why: 'ENV output into ATT input, and ATT output into OSC 2 CV. Cable ENV output to ATT input. Cable ATT output to OSC 2 CV input.',
         set: {
           'att.amount': 0.3,
         },
@@ -8002,7 +8002,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Organ and hiss',
         module: 'osc',
-        why: 'Squares an octave apart; PINK noise into MIX 3.',
+        why: 'Squares an octave apart; PINK noise into MIX 3. Cable Pink noise output to MIX 3 input.',
         set: {
           'osc1.wave': 'sq',
           'osc1.oct': '8',
@@ -8128,7 +8128,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Random slips',
         module: 'osc',
-        why: 'S&H output into ATT input, and ATT output into OSC 1 CV.',
+        why: 'S&H output into ATT input, and ATT output into OSC 1 CV. Cable S&H output to ATT input. Cable ATT output to OSC 1 CV input.',
         set: {
           'lfo.wave': 'sine',
           'lfo.rate': 3,
@@ -8212,7 +8212,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Audio-rate FM',
         module: 'lfo',
-        why: 'LFO output into OSC 2 FM, the LFO near the top of its range.',
+        why: 'LFO output into OSC 2 FM, the LFO near the top of its range. Cable LFO output to OSC 2 FM input.',
         set: {
           'lfo.wave': 'sine',
           'lfo.rate': 9.6,
@@ -8226,7 +8226,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bells in every octave',
         module: 'lfo',
-        why: 'NOTE CV output into ATT input, and ATT output into LFO RATE.',
+        why: 'NOTE CV output into ATT input, and ATT output into LFO RATE. Cable NOTE CV output to ATT input. Cable ATT output to LFO RATE input.',
         set: {
           'att.amount': 1.2,
         },
@@ -8418,7 +8418,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A changing shape',
         module: 'osc',
-        why: 'ENV output into OSC 1 PWM. the envelope narrows the pulse at the strike.',
+        why: 'ENV output into OSC 1 PWM. Cable ENV output to OSC 1 PWM. the envelope narrows the pulse at the strike.',
         set: {
           'rev.mix': 4,
         },
@@ -8604,7 +8604,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Vibrato and slides',
         module: 'lfo',
-        why: 'A gentle vibrato restarted by GATE, a little glide, and a canyon of spring.',
+        why: 'A gentle vibrato restarted by GATE, a little glide, and a canyon of spring. Cable GATE output to LFO TRIG input.',
         set: {
           'lfo.wave': 'sine',
           'lfo.rate': 4,
@@ -8680,7 +8680,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Fine breath',
         module: 'mixer',
-        why: 'WHITE noise into HI PASS, and HI PASS output into MIX 3.',
+        why: 'WHITE noise into HI PASS, and HI PASS output into MIX 3. Cable White noise output to HI PASS input. Cable HI PASS output to MIX 3 input.',
         set: {
           'hpf.cutoff': 6.5,
           'mix.3': 3,
@@ -8908,7 +8908,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Vibrato',
         module: 'lfo',
-        why: 'A sweet vibrato restarted by GATE, and a small room.',
+        why: 'A sweet vibrato restarted by GATE, and a small room. Cable GATE output to LFO TRIG input.',
         set: {
           'lfo.wave': 'sine',
           'lfo.rate': 4.5,
@@ -9206,7 +9206,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Random light',
         module: 'filter',
-        why: 'S&H output into ATT input, and ATT output into CUTOFF.',
+        why: 'S&H output into ATT input, and ATT output into CUTOFF. Cable S&H output to ATT input. Cable ATT output to CUTOFF input.',
         set: {
           'lfo.wave': 'sine',
           'lfo.rate': 4.5,
@@ -9310,7 +9310,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The slow morph',
         module: 'lfo',
-        why: 'LFO output into ATT input, and ATT output into OSC 2 CV.',
+        why: 'LFO output into ATT input, and ATT output into OSC 2 CV. Cable LFO output to ATT input. Cable ATT output to OSC 2 CV input.',
         set: {
           'lfo.wave': 'sine',
           'lfo.rate': 1,
@@ -9577,7 +9577,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Audio-rate FM',
         module: 'lfo',
-        why: 'LFO output into ATT input, and ATT output into OSC 2 FM.',
+        why: 'LFO output into ATT input, and ATT output into OSC 2 FM. Cable LFO output to ATT input. Cable ATT output to OSC 2 FM input.',
         set: {
           'lfo.wave': 'sine',
           'lfo.rate': 8.5,
@@ -9693,7 +9693,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Self-playing',
         module: 'env',
-        why: 'LFO output into ENV TRIG, the LFO a square. in place of the keys’ gate.',
+        why: 'LFO output into ENV TRIG, the LFO a square. Cable LFO output to ENV TRIG input. in place of the keys’ gate.',
         set: {
           'lfo.wave': 'square',
           'lfo.rate': 3.8,
@@ -9707,7 +9707,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Every drop different',
         module: 'filter',
-        why: 'S&H output into ATT input, and ATT output into CUTOFF.',
+        why: 'S&H output into ATT input, and ATT output into CUTOFF. Cable S&H output to ATT input. Cable ATT output to CUTOFF input.',
         set: {
           'att.amount': 2,
           'rev.mix': 6,
@@ -9793,7 +9793,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Self-playing pulse',
         module: 'env',
-        why: 'LFO output into ENV TRIG; GATE output into LFO TRIG. the LFO plays the envelope. the pulse starts with the key.',
+        why: 'LFO output into ENV TRIG; GATE output into LFO TRIG. Cable LFO output to ENV TRIG input. the LFO plays the envelope. Cable GATE output to LFO TRIG input. the pulse starts with the key.',
         set: {
           'lfo.wave': 'square',
           'lfo.rate': 3.9,
@@ -9983,7 +9983,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The glint',
         module: 'osc',
-        why: 'ENV output into ATT input, and ATT output into OSC 2 CV.',
+        why: 'ENV output into ATT input, and ATT output into OSC 2 CV. Cable ENV output to ATT input. Cable ATT output to OSC 2 CV input.',
         set: {
           'att.amount': 3,
         },
@@ -10467,7 +10467,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The lip',
         module: 'osc',
-        why: 'ENV output into ATT input, and ATT output into OSC 1 CV.',
+        why: 'ENV output into ATT input, and ATT output into OSC 1 CV. Cable ENV output to ATT input. Cable ATT output to OSC 1 CV input.',
         set: {
           'att.amount': 0.3,
         },
@@ -10581,7 +10581,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Blown harder',
         module: 'filter',
-        why: 'VELOCITY output into ATT input, and ATT output into CUTOFF.',
+        why: 'VELOCITY output into ATT input, and ATT output into CUTOFF. Cable VELOCITY output to ATT input. Cable ATT output to CUTOFF input.',
         set: {
           'att.amount': 2,
           'rev.mix': 2,
@@ -10669,7 +10669,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Breath',
         module: 'mixer',
-        why: 'PINK noise output into MIX 3.',
+        why: 'PINK noise output into MIX 3. Cable Pink noise output to MIX 3 input.',
         set: {
           'mix.3': 2.5,
         },
@@ -10849,7 +10849,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Band-pass',
         module: 'filter',
-        why: 'MIXER output into HI PASS input, and HI PASS output into FILTER input.',
+        why: 'MIXER output into HI PASS input, and HI PASS output into FILTER input. Cable MIXER output to HI PASS input. Cable HI PASS output to FILTER input.',
         set: {
           'hpf.cutoff': 4.5,
           'vcf.cutoff': 5,
@@ -11049,7 +11049,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'No body',
         module: 'filter',
-        why: 'MIXER output into HI PASS input, and HI PASS output into FILTER input. Hi pass filter 4 · 220 Hz, Cutoff 5 · 632 Hz, Resonance 1.5 · 15 %, Envelope amount 1 · +0.7 oct, Key tracking 1:2, Attack 1.5 · 8 ms, Decay 5 · 280 ms, Sustain 8 · 80 %, Release 2.5 · 20 ms.',
+        why: 'MIXER output into HI PASS input, and HI PASS output into FILTER input. Hi pass filter 4 · 220 Hz, Cutoff 5 · 632 Hz, Resonance 1.5 · 15 %, Envelope amount 1 · +0.7 oct, Key tracking 1:2, Attack 1.5 · 8 ms, Decay 5 · 280 ms, Sustain 8 · 80 %, Release 2.5 · 20 ms. Cable MIXER output to HI PASS input. Cable HI PASS output to FILTER input.',
         set: {
           'hpf.cutoff': 4,
           'vcf.cutoff': 5,
@@ -11172,7 +11172,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A drone that holds',
         module: 'osc',
-        why: 'NOTE CV output into ATT input, and ATT output into OSC 2 CV. Oscillator 2 now stays on one D.',
+        why: 'NOTE CV output into ATT input, and ATT output into OSC 2 CV. Cable NOTE CV output to ATT input. Cable ATT output to OSC 2 CV input. Oscillator 2 now stays on one D.',
         set: {
           'att.amount': -5,
         },
@@ -11290,7 +11290,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Vibrato on each note',
         module: 'lfo',
-        why: 'A sine vibrato restarted by GATE, and a hall.',
+        why: 'A sine vibrato restarted by GATE, and a hall. Cable GATE output to LFO TRIG input.',
         set: {
           'lfo.wave': 'sine',
           'lfo.rate': 4.3,
@@ -11352,7 +11352,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A thin string',
         module: 'osc',
-        why: 'Two sawtooths; MIXER output into HI PASS input, HI PASS output into FILTER input. Oscillator 1 waveform sawtooth, Oscillator 1 octave 8’, Oscillator 2 / sub waveform sawtooth, Oscillator 2 octave 8’, Oscillator 2 frequency 0.1 · +0.1 st, Mixer 1 (Oscillator 1) 6 · 60 %, Mixer 2 (Oscillator 2) 5 · 50 %, Hi pass filter 4 · 220 Hz.',
+        why: 'Two sawtooths; MIXER output into HI PASS input, HI PASS output into FILTER input. Oscillator 1 waveform sawtooth, Oscillator 1 octave 8’, Oscillator 2 / sub waveform sawtooth, Oscillator 2 octave 8’, Oscillator 2 frequency 0.1 · +0.1 st, Mixer 1 (Oscillator 1) 6 · 60 %, Mixer 2 (Oscillator 2) 5 · 50 %, Hi pass filter 4 · 220 Hz. Cable MIXER output to HI PASS input. Cable HI PASS output to FILTER input.',
         set: {
           'osc1.wave': 'saw',
           'osc1.oct': '8',
@@ -11388,7 +11388,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bow pressure',
         module: 'filter',
-        why: 'VELOCITY output into ATT input, and ATT output into CUTOFF.',
+        why: 'VELOCITY output into ATT input, and ATT output into CUTOFF. Cable VELOCITY output to ATT input. Cable ATT output to CUTOFF input.',
         set: {
           'att.amount': 1.5,
         },
@@ -11611,7 +11611,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Walking feel',
         module: 'filter',
-        why: 'VELOCITY output into ATT input, and ATT output into CUTOFF.',
+        why: 'VELOCITY output into ATT input, and ATT output into CUTOFF. Cable VELOCITY output to ATT input. Cable ATT output to CUTOFF input.',
         set: {
           'att.amount': 1.5,
           'rev.mix': 2,
@@ -11906,7 +11906,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Small soundboard',
         module: 'fx',
-        why: 'VCA output into HI PASS input, and HI PASS output into REVERB input. Hi pass filter 5 · 400 Hz, Reverb mix 3 · 30 % wet.',
+        why: 'VCA output into HI PASS input, and HI PASS output into REVERB input. Hi pass filter 5 · 400 Hz, Reverb mix 3 · 30 % wet. Cable VCA output to HI PASS input. Cable HI PASS output to REVERB input.',
         set: {
           'hpf.cutoff': 5,
           'rev.mix': 3,
@@ -11967,7 +11967,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Thin string',
         module: 'osc',
-        why: 'A narrow pulse; MIXER output into HI PASS input, HI PASS output into FILTER input. Oscillator 1 waveform narrow pulse, Oscillator 1 octave 8’, Mixer 1 (Oscillator 1) 8 · 80 %, Mixer 2 (Oscillator 2) 0 · 0 %, Hi pass filter 3.5 · 163 Hz.',
+        why: 'A narrow pulse; MIXER output into HI PASS input, HI PASS output into FILTER input. Oscillator 1 waveform narrow pulse, Oscillator 1 octave 8’, Mixer 1 (Oscillator 1) 8 · 80 %, Mixer 2 (Oscillator 2) 0 · 0 %, Hi pass filter 3.5 · 163 Hz. Cable MIXER output to HI PASS input. Cable HI PASS output to FILTER input.',
         set: {
           'osc1.wave': 'narrow',
           'osc1.oct': '8',
@@ -12000,7 +12000,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Accents',
         module: 'filter',
-        why: 'VELOCITY output into ATT input, and ATT output into CUTOFF.',
+        why: 'VELOCITY output into ATT input, and ATT output into CUTOFF. Cable VELOCITY output to ATT input. Cable ATT output to CUTOFF input.',
         set: {
           'att.amount': 2,
           'rev.mix': 1,
@@ -12186,7 +12186,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Metal',
         module: 'osc',
-        why: 'OSC 1 output into ATT input, and ATT output into OSC 2 FM.',
+        why: 'OSC 1 output into ATT input, and ATT output into OSC 2 FM. Cable OSC 1 output to ATT input. Cable ATT output to OSC 2 FM input.',
         set: {
           'att.amount': 1.2,
         },
@@ -12389,7 +12389,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Jawari',
         module: 'osc',
-        why: 'ENV output into ATT input, and ATT output into OSC 2 CV.',
+        why: 'ENV output into ATT input, and ATT output into OSC 2 CV. Cable ENV output to ATT input. Cable ATT output to OSC 2 CV input.',
         set: {
           'att.amount': 2.5,
         },
@@ -12495,7 +12495,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The head',
         module: 'fx',
-        why: 'VCA output into HI PASS input, and HI PASS output into REVERB input. Hi pass filter 5 · 400 Hz, Reverb mix 1.5 · 15 % wet.',
+        why: 'VCA output into HI PASS input, and HI PASS output into REVERB input. Hi pass filter 5 · 400 Hz, Reverb mix 1.5 · 15 % wet. Cable VCA output to HI PASS input. Cable HI PASS output to REVERB input.',
         set: {
           'hpf.cutoff': 5,
           'rev.mix': 1.5,
@@ -12593,7 +12593,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Held still',
         module: 'osc',
-        why: 'NOTE CV output into ATT input, and ATT output into OSC 1 CV.',
+        why: 'NOTE CV output into ATT input, and ATT output into OSC 1 CV. Cable NOTE CV output to ATT input. Cable ATT output to OSC 1 CV input.',
         set: {
           'att.amount': -5,
         },
@@ -12713,7 +12713,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Pitch dive',
         module: 'osc',
-        why: 'ENV output into MULTI 1 input; MULTI 1 copies into OSC 1 CV and OSC 2 CV. one envelope, split two ways. an octave up at the hit. the same, for Oscillator 2.',
+        why: 'ENV output into MULTI 1 input; MULTI 1 copies into OSC 1 CV and OSC 2 CV. Cable ENV output to MULTI 1 input. one envelope, split two ways. Cable MULTI 1 copy (2) to OSC 1 CV input. an octave up at the hit. Cable MULTI 1 copy (3) to OSC 2 CV input. the same, for Oscillator 2.',
         set: {
           'rev.mix': 1,
         },
@@ -12808,7 +12808,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Sticks',
         module: 'env',
-        why: 'VCA MODE RELEASE; LFO output into ENV TRIG; GATE output into LFO TRIG. the LFO plays the strokes. each key starts on a stroke.',
+        why: 'VCA MODE RELEASE; LFO output into ENV TRIG; GATE output into LFO TRIG. Cable LFO output to ENV TRIG input. the LFO plays the strokes. Cable GATE output to LFO TRIG input. each key starts on a stroke.',
         set: {
           'vca.mode': 'release',
           'lfo.wave': 'square',
@@ -12915,7 +12915,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Pew',
         module: 'osc',
-        why: 'ENV output into ATT input, and ATT output into OSC 1 CV.',
+        why: 'ENV output into ATT input, and ATT output into OSC 1 CV. Cable ENV output to ATT input. Cable ATT output to OSC 1 CV input.',
         set: {
           'att.amount': 4,
           'rev.mix': 3.5,
@@ -13000,7 +13000,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Sizzle',
         module: 'filter',
-        why: 'MIXER output into HI PASS input, and HI PASS output into FILTER input. Hi pass filter 8 · 2.4 kHz, Cutoff 9 · 10 kHz, Resonance 0 · 0 %, Envelope amount 0 · 0.0 oct, Sustain 10 · 100 %.',
+        why: 'MIXER output into HI PASS input, and HI PASS output into FILTER input. Hi pass filter 8 · 2.4 kHz, Cutoff 9 · 10 kHz, Resonance 0 · 0 %, Envelope amount 0 · 0.0 oct, Sustain 10 · 100 %. Cable MIXER output to HI PASS input. Cable HI PASS output to FILTER input.',
         set: {
           'hpf.cutoff': 8,
           'vcf.cutoff': 9,
@@ -13074,7 +13074,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Thin noise',
         module: 'filter',
-        why: 'White noise; MIXER output into HI PASS input, HI PASS output into FILTER input. Oscillator 2 / sub waveform sawtooth, Mixer 1 (Oscillator 1) 0 · 0 %, Mixer 2 (Oscillator 2) 0 · 0 %, Mixer 3 (sub / white noise) 9 · 90 %, Hi pass filter 5.5 · 540 Hz.',
+        why: 'White noise; MIXER output into HI PASS input, HI PASS output into FILTER input. Oscillator 2 / sub waveform sawtooth, Mixer 1 (Oscillator 1) 0 · 0 %, Mixer 2 (Oscillator 2) 0 · 0 %, Mixer 3 (sub / white noise) 9 · 90 %, Hi pass filter 5.5 · 540 Hz. Cable MIXER output to HI PASS input. Cable HI PASS output to FILTER input.',
         set: {
           'osc2.wave': 'saw',
           'mix.1': 0,
@@ -13091,7 +13091,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Slaps',
         module: 'env',
-        why: 'A filter snapped open by a tiny envelope; LFO output into ENV TRIG; GATE output into LFO TRIG.',
+        why: 'A filter snapped open by a tiny envelope; LFO output into ENV TRIG; GATE output into LFO TRIG. Cable LFO output to ENV TRIG input. Cable GATE output to LFO TRIG input.',
         set: {
           'vcf.cutoff': 4,
           'vcf.res': 2,
@@ -13193,7 +13193,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Band-pass',
         module: 'filter',
-        why: 'MIXER output into HI PASS input, and HI PASS output into FILTER input. Hi pass filter 5.5 · 540 Hz, Cutoff 6 · 1.3 kHz, Resonance 3 · 30 %, Envelope amount 1 · +0.7 oct, Key tracking 1:1.',
+        why: 'MIXER output into HI PASS input, and HI PASS output into FILTER input. Hi pass filter 5.5 · 540 Hz, Cutoff 6 · 1.3 kHz, Resonance 3 · 30 %, Envelope amount 1 · +0.7 oct, Key tracking 1:1. Cable MIXER output to HI PASS input. Cable HI PASS output to FILTER input.',
         set: {
           'hpf.cutoff': 5.5,
           'vcf.cutoff': 6,
@@ -13300,7 +13300,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'No thud',
         module: 'fx',
-        why: 'VCA output into HI PASS input, and HI PASS output into REVERB input. Hi pass filter 5 · 400 Hz, Reverb mix 3 · 30 % wet.',
+        why: 'VCA output into HI PASS input, and HI PASS output into REVERB input. Hi pass filter 5 · 400 Hz, Reverb mix 3 · 30 % wet. Cable VCA output to HI PASS input. Cable HI PASS output to REVERB input.',
         set: {
           'hpf.cutoff': 5,
           'rev.mix': 3,
@@ -13395,7 +13395,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The skin bump',
         module: 'osc',
-        why: 'ENV output into ATT input, and ATT output into OSC 1 CV.',
+        why: 'ENV output into ATT input, and ATT output into OSC 1 CV. Cable ENV output to ATT input. Cable ATT output to OSC 1 CV input.',
         set: {
           'att.amount': 1,
         },
@@ -13411,7 +13411,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Hand strokes',
         module: 'filter',
-        why: 'VELOCITY output into CUTOFF. harder strokes up to five octaves brighter.',
+        why: 'VELOCITY output into CUTOFF. Cable VELOCITY output to CUTOFF input. harder strokes up to five octaves brighter.',
         set: {
           'rev.mix': 3,
         },
@@ -13487,7 +13487,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Self-playing',
         module: 'env',
-        why: 'LFO output into ENV TRIG, the LFO a square in eighth notes.',
+        why: 'LFO output into ENV TRIG, the LFO a square in eighth notes. Cable LFO output to ENV TRIG input.',
         set: {
           'lfo.wave': 'square',
           'lfo.rate': 4.2,
@@ -13501,7 +13501,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A new drum each hit',
         module: 'mod',
-        why: 'S&H output into MULTI 2 input; MULTI 2 copies into ATT input and OSC 1 CV; ATT output into CUTOFF. dark or bright. up to an octave lower or higher.',
+        why: 'S&H output into MULTI 2 input; MULTI 2 copies into ATT input and OSC 1 CV; ATT output into CUTOFF. Cable S&H output to MULTI 2 input. Cable MULTI 2 copy (2) to ATT input. Cable ATT output to CUTOFF input. dark or bright. Cable MULTI 2 copy (3) to OSC 1 CV input. up to an octave lower or higher.',
         set: {
           'att.amount': 1.5,
           'rev.mix': 4,
@@ -13590,7 +13590,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Kick dive',
         module: 'osc',
-        why: 'ENV output into OSC 1 CV. an octave of dive on every hit.',
+        why: 'ENV output into OSC 1 CV. Cable ENV output to OSC 1 CV input. an octave of dive on every hit.',
         set: {},
         cables: [['j.env_out', 'j.osc1_cv']],
         listen: 'the low hit diving like a kick.',
@@ -13699,7 +13699,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Pew',
         module: 'osc',
-        why: 'ENV output into MULTI 1 input; one copy into OSC 1 CV, the other into ATT input; ATT output into OSC 2 CV. the whole shot dives an octave. the overtones tear down.',
+        why: 'ENV output into MULTI 1 input; one copy into OSC 1 CV, the other into ATT input; ATT output into OSC 2 CV. Cable ENV output to MULTI 1 input. Cable MULTI 1 copy (2) to OSC 1 CV input. the whole shot dives an octave. Cable MULTI 1 copy (3) to ATT input. Cable ATT output to OSC 2 CV input. the overtones tear down.',
         set: {
           'att.amount': 5,
           'rev.mix': 4,
@@ -13795,7 +13795,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Winding up',
         module: 'lfo',
-        why: 'ENV output into ATT input, and ATT output into LFO RATE; a slow envelope.',
+        why: 'ENV output into ATT input, and ATT output into LFO RATE; a slow envelope. Cable ENV output to ATT input. Cable ATT output to LFO RATE input.',
         set: {
           'att.amount': 2,
           'env.attack': 7,
@@ -13861,7 +13861,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Water',
         module: 'mixer',
-        why: 'PINK noise output into MIX 3, alone in the mix.',
+        why: 'PINK noise output into MIX 3, alone in the mix. Cable Pink noise output to MIX 3 input.',
         set: {
           'mix.1': 0,
           'mix.2': 0,
@@ -13968,7 +13968,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Chirps',
         module: 'env',
-        why: 'LFO output into ENV TRIG; ENV output into OSC 2 FM; a quick envelope. an octave swoop on each chirp.',
+        why: 'LFO output into ENV TRIG; ENV output into OSC 2 FM; a quick envelope. Cable LFO output to ENV TRIG input. Cable ENV output to OSC 2 FM input. an octave swoop on each chirp.',
         set: {
           'lfo.wave': 'square',
           'lfo.rate': 4.7,
@@ -13989,7 +13989,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Every chirp different',
         module: 'osc',
-        why: 'S&H output into ATT input, and ATT output into OSC 2 CV.',
+        why: 'S&H output into ATT input, and ATT output into OSC 2 CV. Cable S&H output to ATT input. Cable ATT output to OSC 2 CV input.',
         set: {
           'att.amount': 2.5,
           'rev.mix': 5,
@@ -14068,7 +14068,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Wing pulses',
         module: 'env',
-        why: 'A closed filter the envelope flicks open; LFO output into ENV TRIG.',
+        why: 'A closed filter the envelope flicks open; LFO output into ENV TRIG. Cable LFO output to ENV TRIG input.',
         set: {
           'vcf.cutoff': 3,
           'vcf.res': 1,
@@ -14167,7 +14167,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Combustion',
         module: 'osc',
-        why: 'White noise output into ATT input, and ATT output into OSC 1 CV.',
+        why: 'White noise output into ATT input, and ATT output into OSC 1 CV. Cable White noise output to ATT input. Cable ATT output to OSC 1 CV input.',
         set: {
           'att.amount': 0.6,
         },
@@ -14360,7 +14360,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Blips',
         module: 'env',
-        why: 'LFO output into ENV TRIG; GATE output into LFO TRIG.',
+        why: 'LFO output into ENV TRIG; GATE output into LFO TRIG. Cable LFO output to ENV TRIG input. Cable GATE output to LFO TRIG input.',
         set: {
           'lfo.wave': 'square',
           'lfo.rate': 5.1,
@@ -14377,7 +14377,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Random words',
         module: 'osc',
-        why: 'S&H output into ATT input, and ATT output into OSC 1 CV.',
+        why: 'S&H output into ATT input, and ATT output into OSC 1 CV. Cable S&H output to ATT input. Cable ATT output to OSC 1 CV input.',
         set: {
           'att.amount': 4,
           'rev.mix': 2,
@@ -14458,7 +14458,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Swell and tear',
         module: 'osc',
-        why: 'ENV output into ATT input, and ATT output into OSC 2 CV; a slow envelope.',
+        why: 'ENV output into ATT input, and ATT output into OSC 2 CV; a slow envelope. Cable ENV output to ATT input. Cable ATT output to OSC 2 CV input.',
         set: {
           'att.amount': 3,
           'env.attack': 6,
@@ -14585,7 +14585,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bwow',
         module: 'lfo',
-        why: 'ENV output into ATT input, and ATT output into LFO RATE.',
+        why: 'ENV output into ATT input, and ATT output into LFO RATE. Cable ENV output to ATT input. Cable ATT output to LFO RATE input.',
         set: {
           'att.amount': 2,
           'rev.mix': 3,
@@ -14669,7 +14669,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Cross FM',
         module: 'osc',
-        why: 'OSC 1 output into OSC 2 FM. Oscillator 1 bends Oscillator 2 an octave each way, hundreds of times a second.',
+        why: 'OSC 1 output into OSC 2 FM. Cable OSC 1 output to OSC 2 FM input. Oscillator 1 bends Oscillator 2 an octave each way, hundreds of times a second.',
         set: {},
         cables: [['j.osc1_out', 'j.osc2_fm']],
         listen: 'a clangy, metallic tone.',
@@ -14855,7 +14855,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The loop',
         module: 'mixer',
-        why: 'FILTER output into MIX 2. the filter fed back into its own input.',
+        why: 'FILTER output into MIX 2. Cable FILTER output to MIX 2 input. the filter fed back into its own input.',
         set: {
           'mix.2': 6,
         },
@@ -14944,7 +14944,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Torn by noise',
         module: 'osc',
-        why: 'PINK noise output into ATT input, and ATT output into OSC 2 CV.',
+        why: 'PINK noise output into ATT input, and ATT output into OSC 2 CV. Cable Pink noise output to ATT input. Cable ATT output to OSC 2 CV input.',
         set: {
           'att.amount': 2.5,
         },

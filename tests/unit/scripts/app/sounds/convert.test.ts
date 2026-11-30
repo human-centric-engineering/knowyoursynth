@@ -68,6 +68,12 @@ describe('splitNote', () => {
       note: 'VCO 2 as loud as VCO 1.',
     });
   });
+  it('keeps a readout and its unit together', () => {
+    expect(splitNote('Transpose: 7 semitones')).toEqual({
+      head: 'Transpose: 7 semitones',
+      note: '',
+    });
+  });
   it('leaves a line with no note whole', () => {
     expect(splitNote('CUTOFF 3.5 · 224 Hz')).toEqual({ head: 'CUTOFF 3.5 · 224 Hz', note: '' });
   });
@@ -278,6 +284,27 @@ describe('toStepSpec', () => {
       set: { 'm914.band_125': 4 },
     };
     expect(toStepSpec(s55, st, at(s55, st)).moved).toEqual(['914: 125 at 4, everything else 0']);
+  });
+
+  it('keeps a word of prose that only begins like a name, and a figure the hand gave that the panel does not', () => {
+    // `loud` is not LOUDNESS, written in lower case; 1000 Hz is not the 1040 Hz a readout might print
+    const md = defOf('model-d');
+    const st: PresetStep = {
+      title: 'Loud',
+      module: 'mixer',
+      why: 'Loud.\n- Osc 1 VOLUME 10 (loud)',
+      set: { 'mix.osc1': 10 },
+    };
+    expect(toStepSpec(md, st, at(md, st)).moved).toEqual(['Osc 1 VOLUME 10 (loud)']);
+    // a round figure the hand gave is the panel's only to its own precision
+    const cut: PresetStep = {
+      title: 'Cut',
+      module: 'filter',
+      why: 'Cut.\n- A 500 ms, D 2.5 s, 1000 Hz: a slow swell',
+      set: { 'ch1.fa': 9, 'ch1.fd': 8 },
+    };
+    const cs80 = defOf('cs-80');
+    expect(toStepSpec(cs80, cut, at(cs80, cut)).moved).toEqual(['A 500 ms, D 2.5 s, 1000 Hz']);
   });
 
   it('takes prose that opens with A for prose, not a shorthand label', () => {

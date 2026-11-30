@@ -8,7 +8,7 @@
  * The CLI is `convert-synth.ts`. See `.context/app/sound-specs.md`.
  */
 import type { ControlValues, Preset, PresetStep, SynthDef } from '@/lib/app/synths/contract';
-import { presetState } from '@/lib/app/synths/lib/patch';
+import { formatValue, presetState } from '@/lib/app/synths/lib/patch';
 import { validatePreset } from '@/lib/app/synths/validate';
 import { z } from 'zod';
 import { readout, type SoundSpec, type StepSpec } from '@/scripts/app/sounds/lesson-writer';
@@ -33,9 +33,9 @@ export function splitNote(line: string): { head: string; note: string } {
     const rest = line.slice(at + 2);
     // a readout's own colon (`Ratio: 3/2`) is followed by a number and no prose; a note may start with one
     // (`8’ is the normal playing octave`)
-    if (/^[\d+\u2212-]/.test(rest) && !hasProse(rest.split(/\S: /)[0])) continue;
+    if (/^[\d+\u2212-]/.test(rest) && !hasProse(rest.split(/(?<=\S): /)[0])) continue;
     // a module's settings after its name (`911 (1): T1 0, T2 10`) are more of the head: the note is after them
-    if (READOUT_START.test(rest) && !hasProse(rest.split(/\S: /)[0])) continue;
+    if (READOUT_START.test(rest) && !hasProse(rest.split(/(?<=\S): /)[0])) continue;
     return { head: line.slice(0, at), note: rest.trim() };
   }
   return { head: line, note: '' };
@@ -43,7 +43,28 @@ export function splitNote(line: string): { head: string; note: string } {
 
 /** Whether text holds a word of prose: lower-case, three letters or more (`as loud as`), not a unit or `at`. */
 const hasProse = (text: string): boolean =>
-  (text.match(/\b[a-z]{3,}\b/g) ?? []).some((w) => !['sec', 'khz', 'cents', 'oct'].includes(w));
+  (text.match(/\b[a-z]{3,}\b/g) ?? []).some((w) => !UNITS.has(w));
+
+/** Units a readout prints after its number, which are not prose (`7 semitones`). */
+const UNITS = new Set([
+  'sec',
+  'secs',
+  'khz',
+  'cents',
+  'cent',
+  'oct',
+  'octave',
+  'octaves',
+  'semitone',
+  'semitones',
+  'step',
+  'steps',
+  'bar',
+  'bars',
+  'beat',
+  'beats',
+  'bpm',
+]);
 
 /** Text opening as a readout does: a label in capitals, then a number (`T1 0`, `E SUS 10`, `GAIN 2 at 5`). */
 const READOUT_START = /^[A-Z][A-Z0-9]*(?: [A-Z0-9]+)* (?:at )?[\u2212+-]?\d/;
@@ -137,14 +158,23 @@ const PLAIN = new Set([
  * writer's own readout) and none of {@link PLAIN}. Empty when the line is only a readout; else the line goes into the
  * intro, so prose with no `: ` before it (`- CUTOFF 3.5 (dark at rest)`) is kept.
  */
-const leftover = (text: string, known: string[]): string[] => {
-  const k = new Set([...PLAIN, ...known.flatMap(words)]);
-  // the hand abbreviates: `osc` for OSCILLATOR (a prefix), `amt` for AMOUNT, `saw` for Sawtooth
-  const knows = (w: string) =>
-    k.has(w) ||
-    k.has(ABBREV[w] ?? '') ||
-    [...k].some((x) => x.length > w.length && x.startsWith(w));
-  return words(text).filter((w) => !knows(w));
+const leftover = (text: string, known: string[], labels: string[] = []): string[] => {
+  const names = new Set(known.flatMap(words));
+  const k = new Set([...PLAIN, ...names]);
+  // the panel's own text (LOUD DECAY), only as a label is written, with a capital: `loud` in prose is prose
+  const printed = new Set(labels.flatMap(words));
+  // The hand abbreviates: `Osc` for OSCILLATOR (a prefix), `amt` for AMOUNT, `saw` for Sawtooth. A prefix only of a
+  // name, and only written as a label is, with a capital (`Osc 1`): `loud` in prose is not LOUDNESS.
+  const knows = (t: string) => {
+    const w = t.toLowerCase();
+    return (
+      k.has(w) ||
+      k.has(ABBREV[w] ?? '') ||
+      (/^\p{Lu}/u.test(t) && printed.has(w)) ||
+      (/^\p{Lu}/u.test(t) && [...names].some((x) => x.length > w.length && x.startsWith(w)))
+    );
+  };
+  return (text.match(/\p{L}{3,}/gu) ?? []).filter((t) => !knows(t)).map((t) => t.toLowerCase());
 };
 
 /** Short forms the hand writes that are not a prefix of the panel's word. */
@@ -199,12 +229,20 @@ const strayNumbers = (text: string, known: string[]): string[] => {
   // by value, so the hand's `6.0` is the writer's `6`
   const nums = (t: string) => (t.match(/\d+(?:\.\d+)?/g) ?? []).map(Number);
   const k = known.flatMap(nums);
-  // a value the hand rounded (`about 105 Hz` for the panel's 106 Hz) is the same value, within 4 %
-  const near = (n: number) =>
-    k.some((x) => x === n || (Math.abs(x) >= 10 && Math.abs(n - x) <= 0.04 * Math.abs(x)));
-  return nums(text)
-    .filter((n) => !near(n))
-    .map(String);
+  // A value the hand rounded (`about 105 Hz` for the panel's 106 Hz) is the same value, to the hand's own precision:
+  // within a unit of its last figure, or, for a round number, within a tenth of the place its zeros start (1400 for
+  // 1390, but not 1000 for 1040).
+  const unit = (s: string): number => {
+    const dot = s.indexOf('.');
+    if (dot >= 0) return 10 ** -(s.length - dot - 1);
+    const zeros = s.length - s.replace(/0+$/, '').length;
+    return zeros ? 10 ** (zeros - 1) : 1;
+  };
+  const near = (s: string) => {
+    const n = Number(s);
+    return k.some((x) => x === n || (Math.abs(x) >= 10 && Math.abs(n - x) <= unit(s)));
+  };
+  return (text.match(/\d+(?:\.\d+)?/g) ?? []).filter((n) => !near(n));
 };
 
 /**
@@ -223,6 +261,9 @@ function panelWords(def: SynthDef): string[] {
   }
   return w;
 }
+
+/** A control's position as a known number (`5`), or nothing: a raw switch value (`sq`, `true`) is no word of the lesson. */
+const positionOf = (v: unknown): string => (typeof v === 'number' ? String(v) : '');
 
 /** A jack's names, as a line about a cable may print them. */
 const jackNames = (def: SynthDef, id: string): string[] => {
@@ -348,9 +389,12 @@ export function toStepSpec(
    */
   const restated = (head: string, on: string[], at?: ControlValues): string | null => {
     if (!at) return null;
-    const known = on.flatMap((id) => [...knownOf(def, id, st.set?.[id], at), String(st.set?.[id])]);
+    const known = on.flatMap((id) => [
+      ...knownOf(def, id, st.set?.[id], at),
+      positionOf(st.set?.[id]),
+    ]);
     // words may be any the panel prints (`Loudness ATTACK`); numbers must be the step's own
-    if (leftover(head, [...known, ...panelWords(def)]).length || strayNumbers(head, known).length)
+    if (leftover(head, known, panelWords(def)).length || strayNumbers(head, known).length)
       return null;
     const nums = new Set((head.match(/\d+(?:\.\d+)?/g) ?? []).map(Number));
     const tokens = (id: string) =>
@@ -362,10 +406,14 @@ export function toStepSpec(
     const given = on.filter((id) => {
       const v = st.set?.[id];
       const shown = (shownOf(def, id, v, at).match(/\d+(?:\.\d+)?/g) ?? []).map(Number);
+      // a switch's setting as the panel prints it (`Sawtooth`), or on / off
+      const c = def.controls.find((x) => x.id === id);
       const setting =
-        typeof v === 'string' || typeof v === 'boolean'
-          ? words(readout(def, id, v, at).slice(namesOf(def, id)[0]?.length ?? 0))
-          : [];
+        typeof v === 'boolean'
+          ? [v ? 'on' : 'off']
+          : typeof v === 'string' && c
+            ? words(formatValue(c, v, at))
+            : [];
       const byNumber = (typeof v === 'number' && nums.has(v)) || shown.some((n) => nums.has(n));
       const bySetting = setting.length > 0 && setting.every((w) => words(head).includes(w));
       return (byNumber || bySetting) && tokens(id).some((w) => hasWords(head.toLowerCase(), w));
@@ -388,9 +436,9 @@ export function toStepSpec(
       // judged by every control the step sets: a line in shorthand often gives more than the ones matched by value
       const known = ids.flatMap((id) => [
         ...knownOf(def, id, st.set?.[id], values),
-        String(st.set?.[id]),
+        positionOf(st.set?.[id]),
       ]);
-      const extra = leftover(head, [...known, ...panelWords(def)]).length > 0;
+      const extra = leftover(head, known, panelWords(def)).length > 0;
       // A value in prose (`Hold the key 2 s`) is not shorthand: two of the step's readouts, or one after a word of
       // that control's own name as the hand abbreviates it (`A 500 ms` for VCF A I), in a line of nothing else.
       const labelled = byValue.some((id) =>
@@ -427,10 +475,10 @@ export function toStepSpec(
     // readouts, which need the panel's values.
     const known = ids.flatMap((id) => [
       ...knownOf(def, id, st.set?.[id], values),
-      String(st.set?.[id]),
+      positionOf(st.set?.[id]),
     ]);
     if (
-      leftover(head, [...known, ...(values ? panelWords(def) : [])]).length ||
+      leftover(head, known, values ? panelWords(def) : []).length ||
       (values && strayNumbers(head, known).length)
     )
       move(head);

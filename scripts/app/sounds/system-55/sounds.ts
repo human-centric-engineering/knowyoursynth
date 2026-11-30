@@ -26,7 +26,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two banks under two rows',
         module: 'mod',
-        why: 'Row A to the first 921A, row B to the second; each 921A chained to its three 921Bs. All six SAWTOOTHs into two mixers. 960 row A (stage 1–8): 0, 1.25, 2.917, 4.167, 5, 4.167, 2.917, 2.083. Row B: 2.917, 5, 6.25, 7.917, 6.25, 7.917, 5, 4.167. Both ROW RANGEs X1. 960 FREQUENCY RANGE 5, VERNIER 7 (about 4 steps a second).',
+        why: 'Row A to the first 921A, row B to the second; each 921A chained to its three 921Bs. All six SAWTOOTHs into two mixers. 960 row A (stage 1–8): 0, 1.25, 2.917, 4.167, 5, 4.167, 2.917, 2.083. Row B: 2.917, 5, 6.25, 7.917, 6.25, 7.917, 5, 4.167. Both ROW RANGEs X1. 960 FREQUENCY RANGE 5, VERNIER 7 (about 4 steps a second). 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 1.25,
@@ -738,7 +738,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The pattern on two oscillators',
         module: 'mod',
-        why: 'Row A to the first 921A, which drives two 921Bs a hair apart. Their SAWTOOTH and RECTANGULAR go through the mixer to the 904A and the first 902. 960 row A: 0, 5, 1.25, 5, 2.917, 5, 4.167, 2.083, RANGE X1. FREQUENCY RANGE 5, VERNIER 8.5.',
+        why: 'Row A to the first 921A, which drives two 921Bs a hair apart. Their SAWTOOTH and RECTANGULAR go through the mixer to the 904A and the first 902. 960 row A: 0, 5, 1.25, 5, 2.917, 5, 4.167, 2.083, RANGE X1. FREQUENCY RANGE 5, VERNIER 8.5. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 5,
@@ -857,7 +857,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A fast octave pattern',
         module: 'mod',
-        why: 'Row A, fast, into the first 921A and two 921Bs. 960 row A: 0, 5, 0, 5, 1.25, 6.25, 2.083, 7.083, RANGE X1. FREQUENCY RANGE 5, VERNIER 9.5 (about 7 steps a second). SAWTOOTH (1) and (2) into CP3A-M (1) at GAIN 6, MASTER 8.',
+        why: 'Row A, fast, into the first 921A and two 921Bs. 960 row A: 0, 5, 0, 5, 1.25, 6.25, 2.083, 7.083, RANGE X1. FREQUENCY RANGE 5, VERNIER 9.5 (about 7 steps a second). SAWTOOTH (1) and (2) into CP3A-M (1) at GAIN 6, MASTER 8. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 5,
@@ -960,7 +960,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'One row first',
         module: 'mod',
-        why: 'Row A straight into the first 921A; two 921Bs into the voice, fired by the clock. 960 rows A, B and C: three related phrases, all RANGE X1. FREQUENCY RANGE 5, VERNIER 8.5. 921A (1) FREQUENCY −1. 921B (2) +7 (a fifth up). CP3A-M (1) GAIN 1 at 6, GAIN 2 at 3, MASTER 8.',
+        why: 'Row A straight into the first 921A; two 921Bs into the voice, fired by the clock. 960 rows A, B and C: three related phrases, all RANGE X1. FREQUENCY RANGE 5, VERNIER 8.5. 921A (1) FREQUENCY −1. 921B (2) +7 (a fifth up). CP3A-M (1) GAIN 1 at 6, GAIN 2 at 3, MASTER 8. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 1.25,
@@ -1077,7 +1077,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'An even sequence',
         module: 'mod',
-        why: 'Row A through the first 921A to one 921B, plucked by the clock. 960 row A: 0, 2.917, 5, 2.917, 4.167, 1.25, 2.083, 2.917. FREQUENCY RANGE 3, VERNIER 6 (slow).',
+        why: 'Row A through the first 921A to one 921B, plucked by the clock. 960 row A: 0, 2.917, 5, 2.917, 4.167, 1.25, 2.083, 2.917. FREQUENCY RANGE 3, VERNIER 6 (slow). 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 2.917,
@@ -1292,7 +1292,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The notes on row A',
         module: 'mod',
-        why: 'Row A into the first 921A, which drives two 921Bs tuned up to E and a hair apart. Their SAWTOOTHs go through CP3A-M (1) to the 904A and the first 902. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 8.8.',
+        why: 'Row A into the first 921A, which drives two 921Bs tuned up to E and a hair apart. Their SAWTOOTHs go through CP3A-M (1) to the 904A and the first 902. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 8.8. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 5,
@@ -1532,7 +1532,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Seven steps',
         module: 'mod',
-        why: 'Row A into the first 921A, two detuned SAWTOOTHs through CP3A-M (1), the 904A and the first 902. Stage 8 on SKIP. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 9.1.',
+        why: 'Row A into the first 921A, two detuned SAWTOOTHs through CP3A-M (1), the 904A and the first 902. Stage 8 on SKIP. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 9.1. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 0,
@@ -1655,7 +1655,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The low line',
         module: 'mod',
-        why: 'Row A into the first 921A and two SAWTOOTHs, through CP3A-M (1), the 904A and the first 902 into CP3A-M (3) and out. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 7.6.',
+        why: 'Row A into the first 921A and two SAWTOOTHs, through CP3A-M (1), the 904A and the first 902 into CP3A-M (3) and out. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 7.6. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 2.9,
@@ -1801,7 +1801,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A soft voice',
         module: 'mod',
-        why: 'Row A into the first 921A: a TRIANGLE and an octave-up SINE through CP3A-M (1), the 904A barely closing, and the first 902. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 4.7.',
+        why: 'Row A into the first 921A: a TRIANGLE and an octave-up SINE through CP3A-M (1), the 904A barely closing, and the first 902. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 4.7. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 2.9,
@@ -1931,7 +1931,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Octave leaps on row A',
         module: 'mod',
-        why: 'Row A on RANGE X2 into the first 921A; one SAWTOOTH and one RECTANGULAR through CP3A-M (1), the 904A and the first 902. 960: ROW A RANGE X2, FREQUENCY RANGE 5, FREQUENCY VERNIER 6.',
+        why: 'Row A on RANGE X2 into the first 921A; one SAWTOOTH and one RECTANGULAR through CP3A-M (1), the 904A and the first 902. 960: ROW A RANGE X2, FREQUENCY RANGE 5, FREQUENCY VERNIER 6. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 2.5,
@@ -2054,7 +2054,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two pulse waves',
         module: 'osc',
-        why: 'The 962’s OUTPUT into the first 921A; pitch and width linked to two 921Bs, whose RECTANGULARs go through CP3A-M (1), the 904A and the first 902. The clock fires two 911s.',
+        why: 'The 962’s OUTPUT into the first 921A; pitch and width linked to two 921Bs, whose RECTANGULARs go through CP3A-M (1), the 904A and the first 902. The clock fires two 911s. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm921a_1.frequency': -2,
           'm921b_1.frequency': 11,
@@ -2184,7 +2184,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A dark voice',
         module: 'mod',
-        why: 'Row A into the first 921A, two SAWTOOTHs through CP3A-M (1) and the 904A on RANGE 1, then the first 902; the clock through the 961 and CP35 MULTIPLE A to two 911s. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 6.',
+        why: 'Row A into the first 921A, two SAWTOOTHs through CP3A-M (1) and the 904A on RANGE 1, then the first 902; the clock through the 961 and CP35 MULTIPLE A to two 911s. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 6. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 0,
@@ -2318,7 +2318,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Octave bass on row A',
         module: 'mod',
-        why: 'Row A into the first 921A: a SAWTOOTH at 8’ and one at 4’ through CP3A-M (1), the 904A and the first 902 on EXP. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 7.5.',
+        why: 'Row A into the first 921A: a SAWTOOTH at 8’ and one at 4’ through CP3A-M (1), the 904A and the first 902 on EXP. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 7.5. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 0,
@@ -2448,7 +2448,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bounce on row A',
         module: 'mod',
-        why: 'Row A, root and octave in turn, into the first 921A; a SAWTOOTH and a RECTANGULAR through CP3A-M (1), the 904A and the first 902. The clock fires two 911s. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 10.',
+        why: 'Row A, root and octave in turn, into the first 921A; a SAWTOOTH and a RECTANGULAR through CP3A-M (1), the 904A and the first 902. The clock fires two 911s. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 10. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 5,
@@ -2551,7 +2551,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Octave bass',
         module: 'mod',
-        why: 'Row A into the first 921A; two SAWTOOTHs a hair apart through CP3A-M (1), the 904A and the first 902. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 7.5.',
+        why: 'Row A into the first 921A; two SAWTOOTHs a hair apart through CP3A-M (1), the 904A and the first 902. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 7.5. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 5,
@@ -2675,7 +2675,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Low bank',
         module: 'mod',
-        why: 'Row A through CP35 MULTIPLE B to both 921As. The first bank’s SAWTOOTH through CP3A-M (1), the 904A and the first 902 into CP3A-M (3). 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 10.',
+        why: 'Row A through CP35 MULTIPLE B to both 921As. The first bank’s SAWTOOTH through CP3A-M (1), the 904A and the first 902 into CP3A-M (3). 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 10. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 0,
@@ -2799,7 +2799,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The riff',
         module: 'mod',
-        why: 'Row A into the first 921A; two SAWTOOTHs through CP3A-M (1), the 904A and the first 902, the clock on two 911s. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 9.9.',
+        why: 'Row A into the first 921A; two SAWTOOTHs through CP3A-M (1), the 904A and the first 902, the clock on two 911s. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 9.9. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 5,
@@ -2913,7 +2913,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A pulse arpeggio',
         module: 'mod',
-        why: 'Row A into the first 921A; pitch and width linked to two 921Bs, an octave apart, whose RECTANGULARs go through CP3A-M (1), the 904A and the first 902. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 9.7.',
+        why: 'Row A into the first 921A; pitch and width linked to two 921Bs, an octave apart, whose RECTANGULARs go through CP3A-M (1), the 904A and the first 902. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 9.7. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 1.2,
@@ -3030,7 +3030,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The bass',
         module: 'mod',
-        why: 'Row A into the first 921A; a RECTANGULAR and an octave-up SAWTOOTH through CP3A-M (1), the 904A and the first 902 into CP3A-M (3). 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 6.7.',
+        why: 'Row A into the first 921A; a RECTANGULAR and an octave-up SAWTOOTH through CP3A-M (1), the 904A and the first 902 into CP3A-M (3). 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 6.7. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 0,
@@ -3169,7 +3169,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A fifth in every note',
         module: 'osc',
-        why: 'The 962’s OUTPUT into the first 921A, which drives three 921Bs: the second tuned a fifth up, the third at 4’. Their outputs through CP3A-M (1), the 914 and the first 902; the clock on the first 911.',
+        why: 'The 962’s OUTPUT into the first 921A, which drives three 921Bs: the second tuned a fifth up, the third at 4’. Their outputs through CP3A-M (1), the 914 and the first 902; the clock on the first 911. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm921a_1.frequency': -1,
           'm921b_1.frequency': 0,
@@ -3290,7 +3290,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A minor chord on one driver',
         module: 'osc',
-        why: 'Row A into the first 921A, which drives three 921Bs tuned to F, A flat and C. Their SAWTOOTHs through CP3A-M (1), the 904A and the first 902. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 9.8.',
+        why: 'Row A into the first 921A, which drives three 921Bs tuned to F, A flat and C. Their SAWTOOTHs through CP3A-M (1), the 904A and the first 902. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 9.8. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 0,
@@ -3402,7 +3402,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'One resonant sawtooth',
         module: 'mod',
-        why: 'Row A into the first 921A; one SAWTOOTH through CP3A-M (1), a highly resonant 904A and the first 902. The clock fires two 911s. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 9.5.',
+        why: 'Row A into the first 921A; one SAWTOOTH through CP3A-M (1), a highly resonant 904A and the first 902. The clock fires two 911s. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 9.5. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 0,
@@ -3515,7 +3515,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Saw and sub',
         module: 'mod',
-        why: 'Row A into the first 921A; a SAWTOOTH and a SINE an octave down through CP3A-M (1), the 904A and the first 902 on EXP. Stages 7 and 8 on SKIP. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 5.5.',
+        why: 'Row A into the first 921A; a SAWTOOTH and a SINE an octave down through CP3A-M (1), the 904A and the first 902 on EXP. Stages 7 and 8 on SKIP. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 5.5. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 0,
@@ -3632,7 +3632,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The line through a CP3A-O',
         module: 'mod',
-        why: 'Row A into CP3A-O (1) CONTROL INPUT 1, its OUTPUT 1 into the first 921A; two RECTANGULARs, the second an octave down, through CP3A-M (1), the 904A and the first 902. The clock fires two 911s. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 10.',
+        why: 'Row A into CP3A-O (1) CONTROL INPUT 1, its OUTPUT 1 into the first 921A; two RECTANGULARs, the second an octave down, through CP3A-M (1), the 904A and the first 902. The clock fires two 911s. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 10. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 0,
@@ -3747,7 +3747,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Tiny sines',
         module: 'mod',
-        why: 'Row A into the first 921A; a SINE at 2’ and a TRIANGLE at 4’ through CP3A-M (1), the 904A wide open and the first 902. Stages 4 and 8 on SKIP. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 9.5.',
+        why: 'Row A into the first 921A; a SINE at 2’ and a TRIANGLE at 4’ through CP3A-M (1), the 904A wide open and the first 902. Stages 4 and 8 on SKIP. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 9.5. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 5,
@@ -3869,7 +3869,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Three detuned sawtooths',
         module: 'mod',
-        why: 'Row A into the first 921A and three 921Bs, the third at 4’. Through CP3A-M (1), the 904A and the first 902; the clock on the first 911. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 10.',
+        why: 'Row A into the first 921A and three 921Bs, the third at 4’. Through CP3A-M (1), the 904A and the first 902; the clock on the first 911. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 10. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 2.9,
@@ -4064,7 +4064,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The gate pattern',
         module: 'env',
-        why: 'Stage OUTs 1, 2, 4, 6 and 7 into the 961’s left V-TRIG IN A 1 to 5; its S-TRIG OUT to the first 911 on the 902.',
+        why: 'Stage OUTs 1, 2, 4, 6 and 7 into the 961’s left V-TRIG IN A 1 to 5; its S-TRIG OUT to the first 911 on the 902. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm911_1.t1': 0,
           'm911_1.t2': 5,
@@ -4122,7 +4122,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A chord on one driver',
         module: 'osc',
-        why: 'Row A into the first 921A, which drives three 921Bs tuned to a minor triad. Their SAWTOOTHs through CP3A-M (1), the 904A and the first 902. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 9.7.',
+        why: 'Row A into the first 921A, which drives three 921Bs tuned to a minor triad. Their SAWTOOTHs through CP3A-M (1), the 904A and the first 902. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 9.7. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 0,
@@ -4244,7 +4244,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A synced pair',
         module: 'osc',
-        why: 'Row A into the first 921A, which drives two 921Bs: the second a fifth up, its SYNC IN from the first’s SAWTOOTH on STRONG. Both SAWTOOTHs through CP3A-M (1), the 904A and the first 902; the clock fires two 911s. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 9.7.',
+        why: 'Row A into the first 921A, which drives two 921Bs: the second a fifth up, its SYNC IN from the first’s SAWTOOTH on STRONG. Both SAWTOOTHs through CP3A-M (1), the 904A and the first 902; the clock fires two 911s. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 9.7. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 5,
@@ -4361,7 +4361,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The bass in six',
         module: 'mod',
-        why: 'Row A into the first 921A; one SAWTOOTH through CP3A-M (1), the 904A and the first 902 into CP3A-M (3). Stages 7 and 8 on SKIP. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 8.8.',
+        why: 'Row A into the first 921A; one SAWTOOTH through CP3A-M (1), the 904A and the first 902 into CP3A-M (3). Stages 7 and 8 on SKIP. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 8.8. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 0,
@@ -4499,7 +4499,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A five-note figure',
         module: 'mod',
-        why: 'Row A into the first 921A; a TRIANGLE and a quiet SAWTOOTH through CP3A-M (1), the 904A and the first 902 into CP3A-M (3). Stages 6, 7 and 8 on SKIP. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 8.1.',
+        why: 'Row A into the first 921A; a TRIANGLE and a quiet SAWTOOTH through CP3A-M (1), the 904A and the first 902 into CP3A-M (3). Stages 6, 7 and 8 on SKIP. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 8.1. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 5,
           'm960.row_a_2': 7.9,
@@ -4621,7 +4621,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The ostinato',
         module: 'mod',
-        why: 'Row A into the first 921A; a SAWTOOTH and a RECTANGULAR through CP3A-M (1), the 904A and the first 902; the clock fires two 911s. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 7.2.',
+        why: 'Row A into the first 921A; a SAWTOOTH and a RECTANGULAR through CP3A-M (1), the 904A and the first 902; the clock fires two 911s. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 7.2. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 1.2,
@@ -4733,7 +4733,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A saw through two filters',
         module: 'filter',
-        why: 'Row A into the first 921A; one SAWTOOTH through CP3A-M (1), the 904B, the 904A and the first 902. The clock fires two 911s. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 8.8.',
+        why: 'Row A into the first 921A; one SAWTOOTH through CP3A-M (1), the 904B, the 904A and the first 902. The clock fires two 911s. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 8.8. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 2.9,
@@ -4853,7 +4853,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The sequenced bass',
         module: 'mod',
-        why: 'Row A into the first 921A; one SAWTOOTH through the 923’s LOW PASS into the first 902 and CP3A-M (3). The clock fires the first 911. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 9.7.',
+        why: 'Row A into the first 921A; one SAWTOOTH through the 923’s LOW PASS into the first 902 and CP3A-M (3). The clock fires the first 911. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 9.7. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 0,
@@ -4971,7 +4971,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'One pulsing note',
         module: 'osc',
-        why: 'The first 921A with nothing at its FREQUENCY inputs, pitch and width linked to two RECTANGULARs a hair apart; through CP3A-M (1), the 904A and the first 902. The clock fires two 911s.',
+        why: 'The first 921A with nothing at its FREQUENCY inputs, pitch and width linked to two RECTANGULARs a hair apart; through CP3A-M (1), the 904A and the first 902. The clock fires two 911s. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.freq_range': 5,
           'm960.vernier': 9.1,
@@ -5208,7 +5208,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The arpeggio',
         module: 'mod',
-        why: 'Row A into the first 921A, two SAWTOOTHs through CP3A-M (1), the 904A and the first 902; the clock fires two 911s. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 9.5.',
+        why: 'Row A into the first 921A, two SAWTOOTHs through CP3A-M (1), the 904A and the first 902; the clock fires two 911s. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 9.5. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 2.9,
@@ -5340,7 +5340,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A rising run',
         module: 'mod',
-        why: 'Row A, rising over two octaves, into the first 921A; a SAWTOOTH and an octave-up RECTANGULAR through CP3A-M (1), the 904A and the first 902. The clock fires two 911s. 960: ROW A RANGE X1, FREQUENCY RANGE 2, FREQUENCY VERNIER 6.2.',
+        why: 'Row A, rising over two octaves, into the first 921A; a SAWTOOTH and an octave-up RECTANGULAR through CP3A-M (1), the 904A and the first 902. The clock fires two 911s. 960: ROW A RANGE X1, FREQUENCY RANGE 2, FREQUENCY VERNIER 6.2. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 1.7,
@@ -5458,7 +5458,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A chiming figure',
         module: 'mod',
-        why: 'Row A into the first 921A; a TRIANGLE and an octave-up SINE through CP3A-M (1), the 904A and the first 902. The clock fires the first 911. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 9.1.',
+        why: 'Row A into the first 921A; a TRIANGLE and an octave-up SINE through CP3A-M (1), the 904A and the first 902. The clock fires the first 911. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 9.1. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 5,
@@ -5562,7 +5562,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A sequenced sawtooth',
         module: 'mod',
-        why: 'Row A into the first 921A; one SAWTOOTH through CP3A-M (1), the 904A and the first 902. The clock fires two 911s. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 10.',
+        why: 'Row A into the first 921A; one SAWTOOTH through CP3A-M (1), the 904A and the first 902. The clock fires two 911s. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 10. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 5,
@@ -5677,7 +5677,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Root, third and fifth',
         module: 'mod',
-        why: 'Row A into the first 921A, row B into the second, row C into the 921’s FREQUENCY CONTROL INPUT 2 (AUDIO). The three SAWTOOTHs through CP3A-M (1), the 904A and the first 902. 960: ROW A RANGE X1, ROW B RANGE X1, ROW C RANGE X1, 3RD ROW CONTROL OF TIMING Off, FREQUENCY RANGE 5, FREQUENCY VERNIER 1.5. 921: COARSE RNG AUDIO, SCALE ±6 OCT, RANGE 8’, FREQUENCY −1.',
+        why: 'Row A into the first 921A, row B into the second, row C into the 921’s FREQUENCY CONTROL INPUT 2 (AUDIO). The three SAWTOOTHs through CP3A-M (1), the 904A and the first 902. 960: ROW A RANGE X1, ROW B RANGE X1, ROW C RANGE X1, 3RD ROW CONTROL OF TIMING Off, FREQUENCY RANGE 5, FREQUENCY VERNIER 1.5. 921: COARSE RNG AUDIO, SCALE ±6 OCT, RANGE 8’, FREQUENCY −1. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 3.8,
           'm960.row_a_2': 2.1,
@@ -5800,7 +5800,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two timbres from one bank',
         module: 'osc',
-        why: 'Row A into the first 921A and three 921Bs. The first two RECTANGULARs (8’ and 4’) into CP3A-M (1); the third’s SAWTOOTH, tuned up and synced to the first, into CP3A-M (2). 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 9.7.',
+        why: 'Row A into the first 921A and three 921Bs. The first two RECTANGULARs (8’ and 4’) into CP3A-M (1); the third’s SAWTOOTH, tuned up and synced to the first, into CP3A-M (2). 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 9.7. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 5,
@@ -5916,7 +5916,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A soft voice',
         module: 'mod',
-        why: 'Row A into the first 921A; a TRIANGLE and a quiet SAWTOOTH an octave up through CP3A-M (1), the 904A and the first 902. The clock fires two 911s. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 8.1.',
+        why: 'Row A into the first 921A; a TRIANGLE and a quiet SAWTOOTH an octave up through CP3A-M (1), the 904A and the first 902. The clock fires two 911s. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 8.1. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 2.9,
@@ -6026,7 +6026,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A major-seventh arp',
         module: 'mod',
-        why: 'Row A into the first 921A; pitch and width linked to two detuned 921Bs, whose RECTANGULARs go through CP3A-M (1), the 904A and the first 902. The clock fires two 911s. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 8.8.',
+        why: 'Row A into the first 921A; pitch and width linked to two detuned 921Bs, whose RECTANGULARs go through CP3A-M (1), the 904A and the first 902. The clock fires two 911s. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 8.8. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 1.7,
@@ -6143,7 +6143,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Three oscillators',
         module: 'mod',
-        why: 'Row A into the first 921A and three 921Bs: a TRIANGLE, a SAWTOOTH and a SINE an octave up, through CP3A-M (1), the 904A and the first 902. The clock fires two 911s. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 7.2.',
+        why: 'Row A into the first 921A and three 921Bs: a TRIANGLE, a SAWTOOTH and a SINE an octave up, through CP3A-M (1), the 904A and the first 902. The clock fires two 911s. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 7.2. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 2.1,
@@ -6255,7 +6255,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A warm pulse with its own rhythm',
         module: 'mod',
-        why: 'Row A through CP35 MULTIPLE B to both 921As. Bank 1’s TRIANGLE and SAWTOOTH through CP3A-M (1), the 904A and the first 902 into CP3A-M (3). Row C on timing: long and short stages. 960: ROW A RANGE X1, 3RD ROW CONTROL OF TIMING On, ROW C RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 5.2.',
+        why: 'Row A through CP35 MULTIPLE B to both 921As. Bank 1’s TRIANGLE and SAWTOOTH through CP3A-M (1), the 904A and the first 902 into CP3A-M (3). Row C on timing: long and short stages. 960: ROW A RANGE X1, 3RD ROW CONTROL OF TIMING On, ROW C RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 5.2. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 1.2,
@@ -6403,7 +6403,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A sine carrier',
         module: 'mod',
-        why: 'Row A into the first 921A; the first 921B’s SINE through CP3A-M (1), the 904A wide open and the first 902. The clock fires the first 911. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 5.2.',
+        why: 'Row A into the first 921A; the first 921B’s SINE through CP3A-M (1), the 904A wide open and the first 902. The clock fires the first 911. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 5.2. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 0.8,
@@ -6504,7 +6504,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Saw and triangle into the 914',
         module: 'filter',
-        why: 'Row A into the first 921A; a SAWTOOTH and a TRIANGLE an octave up through CP3A-M (1) and the 914, only its middle bands up, into the first 902. The clock fires the first 911. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 8.1.',
+        why: 'Row A into the first 921A; a SAWTOOTH and a TRIANGLE an octave up through CP3A-M (1) and the 914, only its middle bands up, into the first 902. The clock fires the first 911. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 8.1. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 2.9,
@@ -7553,7 +7553,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Five slow stages of brightness',
         module: 'mod',
-        why: 'The 960 on FREQUENCY RANGE 3, about one stage every two seconds; stages 6 to 8 on SKIP. Row B on RANGE X2, its five knobs the filter settings. ROW B OUTPUT 1 through the 923’s LOW PASS into the 904A’s CONTROL INPUT 1.',
+        why: 'The 960 on FREQUENCY RANGE 3, about one stage every two seconds; stages 6 to 8 on SKIP. Row B on RANGE X2, its five knobs the filter settings. ROW B OUTPUT 1 through the 923’s LOW PASS into the 904A’s CONTROL INPUT 1. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.freq_range': 3,
           'm960.vernier': 4.4,
@@ -8517,7 +8517,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Notes hammered',
         module: 'mod',
-        why: 'Row A into the first 921A; a SAWTOOTH and a TRIANGLE an octave up through CP3A-M (1), the 914 and the first 902 to OUTPUT L. The clock fires the first 911. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 9.5.',
+        why: 'Row A into the first 921A; a SAWTOOTH and a TRIANGLE an octave up through CP3A-M (1), the 914 and the first 902 to OUTPUT L. The clock fires the first 911. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 9.5. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 2.9,
@@ -8905,7 +8905,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Three voices',
         module: 'osc',
-        why: 'Row A to the first 921A (a TRIANGLE); row B to the second 921A, an octave up (a SINE); row C to the 921’s FREQUENCY CONTROL INPUT 2 on AUDIO, at 16’ (its TRIANGLE). All three through CP3A-M (1), the 904A and the first 902; the clock fires the first 911. 921: COARSE RNG AUDIO, SCALE ±6 OCT, RANGE 16’, FREQUENCY −1.',
+        why: 'Row A to the first 921A (a TRIANGLE); row B to the second 921A, an octave up (a SINE); row C to the 921’s FREQUENCY CONTROL INPUT 2 on AUDIO, at 16’ (its TRIANGLE). All three through CP3A-M (1), the 904A and the first 902; the clock fires the first 911. 921: COARSE RNG AUDIO, SCALE ±6 OCT, RANGE 16’, FREQUENCY −1. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm921a_1.frequency': -1,
           'm921a_2.frequency': 0,
@@ -9020,7 +9020,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A plucked cello',
         module: 'osc',
-        why: 'Row A to the second 921A: a SAWTOOTH at 16’ and a TRIANGLE at 8’, through CP3A-M (2) and the 923’s LOW PASS into the second 902, to OUTPUT R.',
+        why: 'Row A to the second 921A: a SAWTOOTH at 16’ and a TRIANGLE at 8’, through CP3A-M (2) and the 923’s LOW PASS into the second 902, to OUTPUT R. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm921a_2.frequency': -1,
           'm921b_4.range': "16'",
@@ -9126,7 +9126,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A piano-like voice',
         module: 'mod',
-        why: 'Row A into the first 921A; a TRIANGLE and a quiet SAWTOOTH an octave up, through CP3A-M (1), the 904A and the first 902. The clock fires two 911s, one for the level, one for the 904A. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 8.1.',
+        why: 'Row A into the first 921A; a TRIANGLE and a quiet SAWTOOTH an octave up, through CP3A-M (1), the 904A and the first 902. The clock fires two 911s, one for the level, one for the 904A. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 8.1. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 2.9,
@@ -9247,7 +9247,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The first player',
         module: 'mod',
-        why: 'Row A, six stages (7 and 8 on SKIP), into the first 921A: a TRIANGLE through the first 902 into CP3A-M (3). The clock fires the first 911. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 7.2.',
+        why: 'Row A, six stages (7 and 8 on SKIP), into the first 921A: a TRIANGLE through the first 902 into CP3A-M (3). The clock fires the first 911. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 7.2. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 1.2,
@@ -9370,7 +9370,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Seven notes, three voices',
         module: 'mod',
-        why: 'Row A, seven stages, into the first 921A and three 921Bs: a SINE at 8’, a TRIANGLE at 4’ and a SINE at 2’, into 962 SIG IN 1, 2 and 3. The 962’s OUTPUT through the 923’s LOW PASS and the first 902. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 4.3.',
+        why: 'Row A, seven stages, into the first 921A and three 921Bs: a SINE at 8’, a TRIANGLE at 4’ and a SINE at 2’, into 962 SIG IN 1, 2 and 3. The 962’s OUTPUT through the 923’s LOW PASS and the first 902. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 4.3. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 1.7,
@@ -9472,7 +9472,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Five notes, slowly',
         module: 'mod',
-        why: 'Row A, five stages (6 to 8 on SKIP), through CP35 MULTIPLE B to the first 921A: two SAWTOOTHs, 8’ and 4’, through CP3A-M (1), the 904A and the first 902. The clock fires the first 911. 960: ROW A RANGE X1, FREQUENCY RANGE 3, FREQUENCY VERNIER 7.9.',
+        why: 'Row A, five stages (6 to 8 on SKIP), through CP35 MULTIPLE B to the first 921A: two SAWTOOTHs, 8’ and 4’, through CP3A-M (1), the 904A and the first 902. The clock fires the first 911. 960: ROW A RANGE X1, FREQUENCY RANGE 3, FREQUENCY VERNIER 7.9. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 2.9,
@@ -9589,7 +9589,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The arpeggio',
         module: 'mod',
-        why: 'Row A into the first 921A: a TRIANGLE and a quiet SAWTOOTH an octave up, through CP3A-M (1), the 904A and the first 902 into CP3A-M (3). The clock fires the first 911. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 8.8.',
+        why: 'Row A into the first 921A: a TRIANGLE and a quiet SAWTOOTH an octave up, through CP3A-M (1), the 904A and the first 902 into CP3A-M (3). The clock fires the first 911. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 8.8. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 2.9,
@@ -9710,7 +9710,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A sequence and three amplifiers',
         module: 'mod',
-        why: 'Row A into the first 921A: a SAWTOOTH and a RECTANGULAR through CP3A-M (1) and the 904A into CP35 MULTIPLE B. Its three copies into three 902s, mixed by CP3A-M (3) at falling levels. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 4.3.',
+        why: 'Row A into the first 921A: a SAWTOOTH and a RECTANGULAR through CP3A-M (1) and the 904A into CP35 MULTIPLE B. Its three copies into three 902s, mixed by CP3A-M (3) at falling levels. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 4.3. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 1.2,
@@ -9848,7 +9848,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A harp voice',
         module: 'mod',
-        why: 'Row A into the first 921A: a TRIANGLE and a SINE an octave up, through CP3A-M (1), the 904A and the first 902. The clock fires two 911s. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 6.',
+        why: 'Row A into the first 921A: a TRIANGLE and a SINE an octave up, through CP3A-M (1), the 904A and the first 902. The clock fires two 911s. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 6. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 2.9,
@@ -9957,7 +9957,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The bar’s note',
         module: 'mod',
-        why: 'Row A, six stages, into the first 921A: a SINE through the first 902 into CP3A-M (3). The clock fires the first 911. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 8.1.',
+        why: 'Row A, six stages, into the first 921A: a SINE through the first 902 into CP3A-M (3). The clock fires the first 911. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 8.1. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 0.8,
@@ -10079,7 +10079,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The ostinato',
         module: 'mod',
-        why: 'Row A into the first 921A: a TRIANGLE and a SINE an octave up, through CP3A-M (1), the 904A and the first 902 into CP3A-M (3). The clock fires the first 911. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 7.2.',
+        why: 'Row A into the first 921A: a TRIANGLE and a SINE an octave up, through CP3A-M (1), the 904A and the first 902 into CP3A-M (3). The clock fires the first 911. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 7.2. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 2.9,
@@ -10215,7 +10215,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A slow melody',
         module: 'mod',
-        why: 'Row A into the first 921A: a TRIANGLE and a slightly detuned SAWTOOTH, through CP3A-M (1), the 904A and the first 902. 960: ROW A RANGE X1, FREQUENCY RANGE 3, FREQUENCY VERNIER 7.2.',
+        why: 'Row A into the first 921A: a TRIANGLE and a slightly detuned SAWTOOTH, through CP3A-M (1), the 904A and the first 902. 960: ROW A RANGE X1, FREQUENCY RANGE 3, FREQUENCY VERNIER 7.2. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 1.7,
@@ -10317,7 +10317,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A music box',
         module: 'mod',
-        why: 'Row A, six stages, into the first 921A: a SINE and a TRIANGLE at 2’, through CP3A-M (1) and the first 902. The clock fires the first 911. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 6.',
+        why: 'Row A, six stages, into the first 921A: a SINE and a TRIANGLE at 2’, through CP3A-M (1) and the first 902. The clock fires the first 911. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 6. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 2.9,
           'm960.row_a_2': 5,
@@ -11778,7 +11778,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A five-note sequence',
         module: 'mod',
-        why: 'Row A, five stages, into the first 921A: a SINE through the first 902. The clock fires the first 911. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 5.2.',
+        why: 'Row A, five stages, into the first 921A: a SINE through the first 902. The clock fires the first 911. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 5.2. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 2.1,
@@ -12112,7 +12112,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A seven-note organ loop',
         module: 'mod',
-        why: 'Row A, seven stages, into CP3A-O (1)’s CONTROL INPUT 1; its OUTPUT 1 to the first 921A: a SINE and a RECTANGULAR an octave up, through CP3A-M (1) and the first 902. The clock fires the first 911. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 6.',
+        why: 'Row A, seven stages, into CP3A-O (1)’s CONTROL INPUT 1; its OUTPUT 1 to the first 921A: a SINE and a RECTANGULAR an octave up, through CP3A-M (1) and the first 902. The clock fires the first 911. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 6. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 0,
           'm960.row_a_2': 1.7,
@@ -12213,7 +12213,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A string ostinato',
         module: 'mod',
-        why: 'Row A into the first 921A (two SAWTOOTHs) and, from ROW A OUTPUT 2, into the second 921A (a SAWTOOTH an octave down). Through CP3A-M (1), the 904A and the first 902. The clock fires the first 911. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 7.2.',
+        why: 'Row A into the first 921A (two SAWTOOTHs) and, from ROW A OUTPUT 2, into the second 921A (a SAWTOOTH an octave down). Through CP3A-M (1), the 904A and the first 902. The clock fires the first 911. 960: ROW A RANGE X1, FREQUENCY RANGE 5, FREQUENCY VERNIER 7.2. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.row_a_1': 2.9,
           'm960.row_a_2': 3.3,
@@ -12325,7 +12325,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A kick on stages 1, 4 and 6',
         module: 'mod',
-        why: 'Stages 1, 4 and 6 OUT into three of the 961’s left V-TRIG IN A jacks; its S-TRIG OUT fires the first 911. The kick is the first 921B at 32’, its SINE through the first 902 into CP3A-M (1). The 911 is split by CP35 MULTIPLE B: one copy opens the 902, the other goes through 995 (1) attenuator 1 into the 921B’s DC MOD, so every hit starts high and drops.',
+        why: 'Stages 1, 4 and 6 OUT into three of the 961’s left V-TRIG IN A jacks; its S-TRIG OUT fires the first 911. The kick is the first 921B at 32’, its SINE through the first 902 into CP3A-M (1). The 911 is split by CP35 MULTIPLE B: one copy opens the 902, the other goes through 995 (1) attenuator 1 into the 921B’s DC MOD, so every hit starts high and drops. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.freq_range': 5,
           'm960.vernier': 7.1,
@@ -12462,7 +12462,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Even clicks',
         module: 'mod',
-        why: 'Stages 6, 7 and 8 on SKIP: five stages. The clock through the 961’s left V-TRIG IN A fires the first 911 on every one. The click is two unlinked 921Bs at clashing pitches, a SINE and a TRIANGLE, through CP3A-M (2) into the first 902 on EXP, which snaps shut.',
+        why: 'Stages 6, 7 and 8 on SKIP: five stages. The clock through the 961’s left V-TRIG IN A fires the first 911 on every one. The click is two unlinked 921Bs at clashing pitches, a SINE and a TRIANGLE, through CP3A-M (2) into the first 902 on EXP, which snaps shut. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.freq_range': 5,
           'm960.vernier': 4.6,
@@ -12586,7 +12586,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Kick and rim on beat three',
         module: 'osc',
-        why: 'Stage 5 OUT into the 961’s left V-TRIG IN A; S-TRIG OUT through CP35 MULTIPLE A to the first and second 911. The kick is the first 921B at 32’, its SINE through the first 902; its 911 is split by CP3A-M (2) MULTIPLE A to the 902 and, through 995 (1) attenuator 1, to the 921B’s DC MOD. The rim is the fourth 921B’s TRIANGLE at 4’ through the second 902 on EXP. Both into CP3A-M (1).',
+        why: 'Stage 5 OUT into the 961’s left V-TRIG IN A; S-TRIG OUT through CP35 MULTIPLE A to the first and second 911. The kick is the first 921B at 32’, its SINE through the first 902; its 911 is split by CP3A-M (2) MULTIPLE A to the 902 and, through 995 (1) attenuator 1, to the 921B’s DC MOD. The rim is the fourth 921B’s TRIANGLE at 4’ through the second 902 on EXP. Both into CP3A-M (1). 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.freq_range': 5,
           'm960.vernier': 4,
@@ -12726,7 +12726,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The odaiko',
         module: 'osc',
-        why: 'Stages 7 and 8 on SKIP. Stages 1, 3 and 5 OUT into the 961’s left V-TRIG IN A jacks. The drum is two unlinked 921Bs, a SINE at 32’ and a TRIANGLE at 16’ tuned between the harmonics, with PINK NOISE through the 923’s LOW PASS for the skin, through CP3A-M (2) into the first 902 and CP3A-M (1).',
+        why: 'Stages 7 and 8 on SKIP. Stages 1, 3 and 5 OUT into the 961’s left V-TRIG IN A jacks. The drum is two unlinked 921Bs, a SINE at 32’ and a TRIANGLE at 16’ tuned between the harmonics, with PINK NOISE through the 923’s LOW PASS for the skin, through CP3A-M (2) into the first 902 and CP3A-M (1). 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.freq_range': 5,
           'm960.vernier': 6.7,
@@ -12856,7 +12856,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A filter that sings',
         module: 'filter',
-        why: 'The 904A on RANGE 2, REGENERATION 10, nothing at its SIG IN; its SIG OUT through the first 902 into CP3A-M (1). The clock through the 961’s left V-TRIG IN A fires the first 911, split by CP35 MULTIPLE A to the 902 and, through 995 (1) attenuator 1, to the 904A’s CONTROL INPUT 2.',
+        why: 'The 904A on RANGE 2, REGENERATION 10, nothing at its SIG IN; its SIG OUT through the first 902 into CP3A-M (1). The clock through the 961’s left V-TRIG IN A fires the first 911, split by CP35 MULTIPLE A to the 902 and, through 995 (1) attenuator 1, to the 904A’s CONTROL INPUT 2. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.freq_range': 5,
           'm960.vernier': 6.8,
@@ -12969,7 +12969,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Four toms',
         module: 'mod',
-        why: 'Row A into the first 921A, FREQUENCY −1: a SINE and a TRIANGLE at 16’ through CP3A-M (2) into the first 902 and CP3A-M (1). The clock through the 961’s left V-TRIG IN A, then CP35 MULTIPLE A, fires the first 911; CP35 MULTIPLE B splits it to the 902 and, through 995 (1) attenuator 1, to the 921A’s FREQUENCY IN 2 for the thud. 960: FREQUENCY RANGE 5, FREQUENCY VERNIER 9, ROW A RANGE X1.',
+        why: 'Row A into the first 921A, FREQUENCY −1: a SINE and a TRIANGLE at 16’ through CP3A-M (2) into the first 902 and CP3A-M (1). The clock through the 961’s left V-TRIG IN A, then CP35 MULTIPLE A, fires the first 911; CP35 MULTIPLE B splits it to the 902 and, through 995 (1) attenuator 1, to the 921A’s FREQUENCY IN 2 for the thud. 960: FREQUENCY RANGE 5, FREQUENCY VERNIER 9, ROW A RANGE X1. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.freq_range': 5,
           'm960.vernier': 9,
@@ -13089,7 +13089,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A kick on 1 and 6',
         module: 'osc',
-        why: 'Stages 1 and 6 OUT into the 961’s left V-TRIG IN A jacks; S-TRIG OUT fires the first 911, split by CP3A-M (2) MULTIPLE A to the first 902 and, through 995 (1) attenuator 1, to the first 921B’s DC MOD. The 921B’s SINE at 32’ is the kick.',
+        why: 'Stages 1 and 6 OUT into the 961’s left V-TRIG IN A jacks; S-TRIG OUT fires the first 911, split by CP3A-M (2) MULTIPLE A to the first 902 and, through 995 (1) attenuator 1, to the first 921B’s DC MOD. The 921B’s SINE at 32’ is the kick. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.freq_range': 5,
           'm960.vernier': 7.4,
@@ -13321,7 +13321,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A kotekan on row A',
         module: 'mod',
-        why: 'Row A, a pelog figure, into the first 921A. The first 921B’s SINE at 4’ and the third’s at 2’ tuned to an out-of-tune partial, through CP3A-M (1) into the first 902 and CP3A-M (3). The clock through the 961’s left V-TRIG IN A fires the first 911. 960: FREQUENCY RANGE 5, FREQUENCY VERNIER 9.5, ROW A RANGE X1.',
+        why: 'Row A, a pelog figure, into the first 921A. The first 921B’s SINE at 4’ and the third’s at 2’ tuned to an out-of-tune partial, through CP3A-M (1) into the first 902 and CP3A-M (3). The clock through the 961’s left V-TRIG IN A fires the first 911. 960: FREQUENCY RANGE 5, FREQUENCY VERNIER 9.5, ROW A RANGE X1. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.freq_range': 5,
           'm960.vernier': 9.5,
@@ -13801,7 +13801,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Tick and tock',
         module: 'mod',
-        why: 'Row A into the first 921A: the first 921B’s SINE at 4’ and the second’s TRIANGLE at 2’ a little off, through CP3A-M (1) into the first 902 on EXP to OUTPUT L. The clock into the 961’s left V-TRIG IN B, SWITCH-ON TIME at its shortest; S-TRIG OUT fires the first 911. 960: FREQUENCY RANGE 5, FREQUENCY VERNIER 4.7, ROW A RANGE X1.',
+        why: 'Row A into the first 921A: the first 921B’s SINE at 4’ and the second’s TRIANGLE at 2’ a little off, through CP3A-M (1) into the first 902 on EXP to OUTPUT L. The clock into the 961’s left V-TRIG IN B, SWITCH-ON TIME at its shortest; S-TRIG OUT fires the first 911. 960: FREQUENCY RANGE 5, FREQUENCY VERNIER 4.7, ROW A RANGE X1. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.freq_range': 5,
           'm960.vernier': 4.7,
@@ -15482,7 +15482,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Row A plays',
         module: 'mod',
-        why: 'Row A into the first 921A, FREQUENCY −1: a TRIANGLE and a SINE at 4’ through CP3A-M (1), the 904A and the first 902 to OUTPUT L. The clock through the 961’s left V-TRIG IN A fires the first 911. 960: FREQUENCY RANGE 5, FREQUENCY VERNIER 8.1, ROW A RANGE X1.',
+        why: 'Row A into the first 921A, FREQUENCY −1: a TRIANGLE and a SINE at 4’ through CP3A-M (1), the 904A and the first 902 to OUTPUT L. The clock through the 961’s left V-TRIG IN A fires the first 911. 960: FREQUENCY RANGE 5, FREQUENCY VERNIER 8.1, ROW A RANGE X1. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.freq_range': 5,
           'm960.vernier': 8.1,
@@ -16685,7 +16685,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'An arpeggio on row A',
         module: 'mod',
-        why: 'Row A into the first 921A, FREQUENCY −1: a TRIANGLE and a quiet SINE at 4’ through CP3A-M (1), the 904A and the first 902 to OUTPUT L. The clock through the 961’s left V-TRIG IN A plucks the first 911 on every stage. 960: FREQUENCY RANGE 5, FREQUENCY VERNIER 2.2, ROW A RANGE X1.',
+        why: 'Row A into the first 921A, FREQUENCY −1: a TRIANGLE and a quiet SINE at 4’ through CP3A-M (1), the 904A and the first 902 to OUTPUT L. The clock through the 961’s left V-TRIG IN A plucks the first 911 on every stage. 960: FREQUENCY RANGE 5, FREQUENCY VERNIER 2.2, ROW A RANGE X1. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.freq_range': 5,
           'm960.vernier': 2.2,
@@ -16899,7 +16899,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The treble',
         module: 'mod',
-        why: 'Row A into the first 921A, WIDTH 1.5: a narrow RECTANGULAR at 8’ and a SAWTOOTH at 4’ on G, through CP3A-M (1), the 904A and the first 902 to OUTPUT L. The clock through the 961’s left V-TRIG IN A to CP35 MULTIPLE A, and on to the first 911. 960: FREQUENCY RANGE 5, FREQUENCY VERNIER 7.2, ROW A RANGE X1.',
+        why: 'Row A into the first 921A, WIDTH 1.5: a narrow RECTANGULAR at 8’ and a SAWTOOTH at 4’ on G, through CP3A-M (1), the 904A and the first 902 to OUTPUT L. The clock through the 961’s left V-TRIG IN A to CP35 MULTIPLE A, and on to the first 911. 960: FREQUENCY RANGE 5, FREQUENCY VERNIER 7.2, ROW A RANGE X1. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.freq_range': 5,
           'm960.vernier': 7.2,
@@ -17272,7 +17272,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The roll',
         module: 'mod',
-        why: 'Row A into the first 921A, WIDTH 1.5: a narrow RECTANGULAR and a SAWTOOTH at 16’ on G, through CP3A-M (1), the 904B on LOW, the 904A and the first 902 on EXP to OUTPUT L. The clock through the 961’s left V-TRIG IN A plucks the first 911. 960: FREQUENCY RANGE 5, FREQUENCY VERNIER 9.7, ROW A RANGE X1. 904B: FREQUENCY RANGE LOW, FIXED CONTROL VOLTAGE −0.5.',
+        why: 'Row A into the first 921A, WIDTH 1.5: a narrow RECTANGULAR and a SAWTOOTH at 16’ on G, through CP3A-M (1), the 904B on LOW, the 904A and the first 902 on EXP to OUTPUT L. The clock through the 961’s left V-TRIG IN A plucks the first 911. 960: FREQUENCY RANGE 5, FREQUENCY VERNIER 9.7, ROW A RANGE X1. 904B: FREQUENCY RANGE LOW, FIXED CONTROL VOLTAGE −0.5. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.freq_range': 5,
           'm960.vernier': 9.7,
@@ -17619,7 +17619,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The walk',
         module: 'mod',
-        why: 'Row A into the first 921A: the first 921B’s SINE and the second’s TRIANGLE at 32’ on B flat, through CP3A-M (1), the 904A and the first 902 to OUTPUT L. The clock through the 961’s left V-TRIG IN A to CP35 MULTIPLE A fires the first 911. 960: FREQUENCY RANGE 5, FREQUENCY VERNIER 5.5, ROW A RANGE X1.',
+        why: 'Row A into the first 921A: the first 921B’s SINE and the second’s TRIANGLE at 32’ on B flat, through CP3A-M (1), the 904A and the first 902 to OUTPUT L. The clock through the 961’s left V-TRIG IN A to CP35 MULTIPLE A fires the first 911. 960: FREQUENCY RANGE 5, FREQUENCY VERNIER 5.5, ROW A RANGE X1. 960 CLOCK (this app only) at BEAT.',
         set: {
           'm960.freq_range': 5,
           'm960.vernier': 5.5,

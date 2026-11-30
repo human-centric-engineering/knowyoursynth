@@ -90,7 +90,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A darker filter that swells',
         module: 'filter',
-        why: 'The filter takes brightness away, and its contour (Moog’s word for envelope, a shape that runs each time you play) opens it on each stab. It is a Moog-style ladder filter in low-pass mode: lows pass, highs are cut. There is one filter for all four notes, so the whole chord opens as a block.',
+        why: 'The filter takes brightness away, and its contour (Moog’s word for envelope, a shape that runs each time you play) opens it on each stab. It is a Moog-style ladder filter in low-pass mode: lows pass, highs are cut. There is one filter for all four notes, so the whole chord opens as a block. CUTOFF −1.5 (about 220 Hz)',
         set: {
           'filter.cutoff': -1.5,
           'filter.emphasis': 1.5,
@@ -118,7 +118,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Stab-shaped loudness',
         module: 'amp',
-        why: 'The loudness contour shapes the volume of each chord, the job a VCA (voltage-controlled amplifier) does on other synths. Like the filter contour, it is shared by all four notes.',
+        why: 'The loudness contour shapes the volume of each chord, the job a VCA (voltage-controlled amplifier) does on other synths. Like the filter contour, it is shared by all four notes. DECAY 350 ms with the DECAY switch on.',
         set: {
           'aenv.attack': 0.6,
           'aenv.decay': 3,
@@ -295,7 +295,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Tight loudness',
         module: 'amp',
-        why: 'The loudness contour shapes volume over time, the job a VCA (voltage-controlled amplifier) does on other synths. For a bass line you want notes that hit at once and stop clean.',
+        why: 'The loudness contour shapes volume over time, the job a VCA (voltage-controlled amplifier) does on other synths. For a bass line you want notes that hit at once and stop clean. DECAY 250 ms with the DECAY switch on.',
         set: {
           'aenv.attack': 0,
           'aenv.decay': 2.4,
@@ -411,7 +411,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Soft filter',
         module: 'filter',
-        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. Here it is set low and its contour (Moog’s word for envelope) opens it only a little, and slowly, so each chord gently brightens as it swells.',
+        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. Here it is set low and its contour (Moog’s word for envelope) opens it only a little, and slowly, so each chord gently brightens as it swells. CUTOFF −1 (about 320 Hz)',
         set: {
           'filter.cutoff': -1,
           'filter.emphasis': 1,
@@ -434,7 +434,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Slow swell and fade',
         module: 'amp',
-        why: 'The loudness contour shapes the volume, the job a VCA (voltage-controlled amplifier) does on other synths. A pad should fade in and fade out rather than start and stop.',
+        why: 'The loudness contour shapes the volume, the job a VCA (voltage-controlled amplifier) does on other synths. A pad should fade in and fade out rather than start and stop. DECAY 1.2 s with the DECAY switch on.',
         set: {
           'aenv.attack': 4.8,
           'aenv.decay': 6.2,
@@ -549,7 +549,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Glide',
         module: 'glide',
-        why: 'Glide slides the pitch from one note to the next instead of jumping, the singing, sliding move of a prog lead. On the Poly D it has an on/off switch beside the keys and a time knob on the main panel. GLIDE knob 3.5 (240 ms)',
+        why: 'Glide slides the pitch from one note to the next instead of jumping, the singing, sliding move of a prog lead. On the Poly D it has an on/off switch beside the keys and a time knob on the main panel.',
         set: {
           'glide.on': true,
           'ctl.glide': 3.5,
@@ -565,7 +565,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Resonant filter',
         module: 'filter',
-        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. Here it sits in the middle with some emphasis, so the lead has a vocal edge, and a gentle contour (Moog’s word for envelope) brightens each note’s start.',
+        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. Here it sits in the middle with some emphasis, so the lead has a vocal edge, and a gentle contour (Moog’s word for envelope) brightens each note’s start. CUTOFF 0.2 (about 730 Hz)',
         set: {
           'filter.cutoff': 0.2,
           'filter.emphasis': 4,
@@ -591,7 +591,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Sustained loudness',
         module: 'amp',
-        why: 'The loudness contour shapes the volume, the job a VCA (voltage-controlled amplifier) does on other synths. A lead has to hold its level for as long as you hold the note.',
+        why: 'The loudness contour shapes the volume, the job a VCA (voltage-controlled amplifier) does on other synths. A lead has to hold its level for as long as you hold the note. DECAY 600 ms with the DECAY switch on.',
         set: {
           'aenv.attack': 0.3,
           'aenv.decay': 4,
@@ -879,7 +879,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Stab filter',
         module: 'filter',
-        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. A short contour (Moog’s word for envelope) opens it for an instant on each stab.',
+        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. A short contour (Moog’s word for envelope) opens it for an instant on each stab. CUTOFF −1.8 (about 180 Hz)',
         set: {
           'filter.cutoff': -1.8,
           'filter.emphasis': 3.5,
@@ -1035,7 +1035,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Plucky filter and loudness',
         module: 'filter',
-        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. The filter and loudness contours (Moog’s word for envelopes) are both short, so each note is a separate blip.',
+        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. The filter and loudness contours (Moog’s word for envelopes) are both short, so each note is a separate blip. CUTOFF −0.6 (about 420 Hz), EMPHASIS 3.',
         set: {
           'filter.cutoff': -0.6,
           'filter.emphasis': 3,
@@ -1117,7 +1117,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Noise only',
         module: 'mixer',
-        why: 'No oscillators at all: the whole sound is noise, which contains every frequency at once. The filter will later pick a band out of it. Pink noise is the natural starting point for surf and wind. OSC 1–4 off: none of the tone-makers reaches the filter.',
+        why: 'No oscillators at all: the whole sound is noise, which contains every frequency at once. The filter will later pick a band out of it. Pink noise is the natural starting point for surf and wind.',
         set: {
           'mix.osc1On': false,
           'mix.osc2On': false,
@@ -1129,6 +1129,7 @@ export const SOUNDS: SoundSpec[] = [
           'voice.mode': 'mono',
         },
         notes: {
+          'mix.osc4On': 'none of the tone-makers reaches the filter.',
           'mix.noise': 'plenty of noise into the filter.',
           'noise.colour':
             'pink has less top end than white, so it sounds deeper and more natural, like wind or surf.',
@@ -1140,7 +1141,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Resonant filter with a slow contour',
         module: 'filter',
-        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. With emphasis it rings at the cutoff and gives the noise a hint of pitch. A slow contour (Moog’s word for envelope) brightens each wave as it rises.',
+        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. With emphasis it rings at the cutoff and gives the noise a hint of pitch. A slow contour (Moog’s word for envelope) brightens each wave as it rises. CUTOFF −1.5 (about 220 Hz)',
         set: {
           'filter.cutoff': -1.5,
           'filter.emphasis': 5,
@@ -1308,7 +1309,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Tight loudness',
         module: 'amp',
-        why: 'The loudness contour shapes volume over time, the job a VCA (voltage-controlled amplifier) does on other synths. Funk bass wants a hard start and a clean stop.',
+        why: 'The loudness contour shapes volume over time, the job a VCA (voltage-controlled amplifier) does on other synths. Funk bass wants a hard start and a clean stop. DECAY 220 ms with the DECAY switch on.',
         set: {
           'aenv.attack': 0,
           'aenv.decay': 2.2,
@@ -1410,7 +1411,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Held at full level',
         module: 'amp',
-        why: 'The loudness contour shapes the volume, the job a VCA (voltage-controlled amplifier) does on other synths. This lead drones, so it holds full level for as long as you hold the key.',
+        why: 'The loudness contour shapes the volume, the job a VCA (voltage-controlled amplifier) does on other synths. This lead drones, so it holds full level for as long as you hold the key. DECAY 350 ms with the DECAY switch on.',
         set: {
           'aenv.attack': 0.3,
           'aenv.decay': 3,
@@ -1496,7 +1497,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Low, gentle filter',
         module: 'filter',
-        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. It is kept low with no emphasis, and a little contour (Moog’s word for envelope) softens the start of each note.',
+        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. It is kept low with no emphasis, and a little contour (Moog’s word for envelope) softens the start of each note. CUTOFF −1.5 (about 220 Hz)',
         set: {
           'filter.cutoff': -1.5,
           'filter.emphasis': 0,
@@ -1635,7 +1636,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Slow in, slow out',
         module: 'amp',
-        why: 'The loudness contour shapes the volume, the job a VCA (voltage-controlled amplifier) does on other synths. Bowed strings take time to speak and to die away.',
+        why: 'The loudness contour shapes the volume, the job a VCA (voltage-controlled amplifier) does on other synths. Bowed strings take time to speak and to die away. DECAY 1.0 s with the DECAY switch on.',
         set: {
           'aenv.attack': 4.4,
           'aenv.decay': 6,
@@ -1897,7 +1898,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Fast filter pluck',
         module: 'filter',
-        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. A fast contour (Moog’s word for envelope) opens it at once and closes it in a fraction of a second: the pluck. All four notes share it, so every note of a chord plucks together.',
+        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. A fast contour (Moog’s word for envelope) opens it at once and closes it in a fraction of a second: the pluck. All four notes share it, so every note of a chord plucks together. CUTOFF −1.8 (about 180 Hz)',
         set: {
           'filter.cutoff': -1.8,
           'filter.emphasis': 2,
@@ -2014,7 +2015,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Resonant filter and a short contour',
         module: 'filter',
-        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. High emphasis and a short contour (Moog’s word for envelope) turn each opening into a squelch.',
+        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. High emphasis and a short contour (Moog’s word for envelope) turn each opening into a squelch. CUTOFF −2.2 (about 140 Hz)',
         set: {
           'filter.cutoff': -2.2,
           'filter.emphasis': 7.6,
@@ -2035,7 +2036,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Glide',
         module: 'glide',
-        why: 'Glide slides the pitch from one note to the next instead of jumping. Here it slides into every note, whether or not the notes overlap. On the Poly D it has an on/off switch beside the keys and a time knob on the main panel. GLIDE knob 2.2 (about 100 ms)',
+        why: 'Glide slides the pitch from one note to the next instead of jumping. Here it slides into every note, whether or not the notes overlap. On the Poly D it has an on/off switch beside the keys and a time knob on the main panel.',
         set: {
           'glide.on': true,
           'ctl.glide': 2.2,
@@ -2050,7 +2051,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Loudness',
         module: 'amp',
-        why: 'The loudness contour shapes the volume, the job a VCA (voltage-controlled amplifier) does on other synths. Here it just holds the level so the filter does all the shaping.',
+        why: 'The loudness contour shapes the volume, the job a VCA (voltage-controlled amplifier) does on other synths. Here it just holds the level so the filter does all the shaping. DECAY 280 ms with the DECAY switch on.',
         set: {
           'aenv.attack': 0,
           'aenv.decay': 2.6,
@@ -2148,7 +2149,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Filter low',
         module: 'filter',
-        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. Here it rounds off the few harmonics the triangle has, so only the fundamental (the note itself) is left.',
+        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. Here it rounds off the few harmonics the triangle has, so only the fundamental (the note itself) is left. CUTOFF −2.5 (about 110 Hz)',
         set: {
           'filter.cutoff': -2.5,
           'filter.emphasis': 0,
@@ -2167,7 +2168,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Slides',
         module: 'glide',
-        why: 'Glide slides the pitch from one note to the next instead of jumping, something sub-bass lines use a lot. On the Poly D it has an on/off switch beside the keys and a time knob on the main panel. GLIDE knob 3 (180 ms)',
+        why: 'Glide slides the pitch from one note to the next instead of jumping, something sub-bass lines use a lot. On the Poly D it has an on/off switch beside the keys and a time knob on the main panel.',
         set: {
           'glide.on': true,
           'ctl.glide': 3,
@@ -2181,7 +2182,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Smooth loudness',
         module: 'amp',
-        why: 'The loudness contour shapes the volume, the job a VCA (voltage-controlled amplifier) does on other synths. A sub needs full, steady level and clean edges.',
+        why: 'The loudness contour shapes the volume, the job a VCA (voltage-controlled amplifier) does on other synths. A sub needs full, steady level and clean edges. DECAY 460 ms with the DECAY switch on.',
         set: {
           'aenv.attack': 0.7,
           'aenv.decay': 3.5,
@@ -2271,7 +2272,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Open filter with a snap',
         module: 'filter',
-        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. It is fairly open, with a short contour (Moog’s word for envelope) that snaps it wider on each hit.',
+        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. It is fairly open, with a short contour (Moog’s word for envelope) that snaps it wider on each hit. CUTOFF 0.5 (about 890 Hz)',
         set: {
           'filter.cutoff': 0.5,
           'filter.emphasis': 2,
@@ -2392,7 +2393,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'High-pass',
         module: 'filter',
-        why: 'FILTER MODE HI turns the ladder filter into a high-pass: it takes away the low part of the sound instead of the top. With some emphasis at the cutoff, what is left is thin and reedy, like an oboe through a small speaker.',
+        why: 'FILTER MODE HI turns the ladder filter into a high-pass: it takes away the low part of the sound instead of the top. With some emphasis at the cutoff, what is left is thin and reedy, like an oboe through a small speaker. CUTOFF 0.5 (about 890 Hz)',
         set: {
           'filter.mode': 'hp',
           'filter.cutoff': 0.5,
@@ -2416,7 +2417,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Glide and sustain',
         module: 'glide',
-        why: 'Glide slides the pitch between notes, and the loudness contour (the volume shape, the job a VCA, or voltage-controlled amplifier, does on other synths) holds each note at full level, like a wind player. GLIDE switch on, knob 2 (80 ms)',
+        why: 'Glide slides the pitch between notes, and the loudness contour (the volume shape, the job a VCA, or voltage-controlled amplifier, does on other synths) holds each note at full level, like a wind player. DECAY 460 ms with the DECAY switch on.',
         set: {
           'glide.on': true,
           'ctl.glide': 2,
@@ -2497,7 +2498,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bright filter snap',
         module: 'filter',
-        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. A very short contour (Moog’s word for envelope) opens it wide for an instant, so each hit has a bright crack.',
+        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. A very short contour (Moog’s word for envelope) opens it wide for an instant, so each hit has a bright crack. CUTOFF 0.5 (about 890 Hz)',
         set: {
           'filter.cutoff': 0.5,
           'filter.emphasis': 1,
@@ -2619,7 +2620,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Filter part open',
         module: 'filter',
-        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. It is opened part way, so the grit from the loop comes through, and a medium contour (Moog’s word for envelope) adds a lift on each note.',
+        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. It is opened part way, so the grit from the loop comes through, and a medium contour (Moog’s word for envelope) adds a lift on each note. CUTOFF −1.2 (about 280 Hz)',
         set: {
           'filter.cutoff': -1.2,
           'filter.emphasis': 2.5,
@@ -2843,7 +2844,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Glassy click',
         module: 'filter',
-        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. With high emphasis, a quick contour (Moog’s word for envelope) makes the resonant peak ping across the notes at the start of each chord: the glassy click.',
+        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. With high emphasis, a quick contour (Moog’s word for envelope) makes the resonant peak ping across the notes at the start of each chord: the glassy click. CUTOFF 0 (about 630 Hz)',
         set: {
           'filter.cutoff': 0,
           'filter.emphasis': 6,
@@ -2991,7 +2992,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A soft, swelling filter',
         module: 'filter',
-        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. Slow contours (Moog’s word for envelopes) make each chord and the drone bloom together, since all four oscillators share them.',
+        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. Slow contours (Moog’s word for envelopes) make each chord and the drone bloom together, since all four oscillators share them. CUTOFF −0.8 (about 360 Hz), EMPHASIS 1.5.',
         set: {
           'filter.cutoff': -0.8,
           'filter.emphasis': 1.5,
@@ -3121,7 +3122,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A plucked-then-held shape',
         module: 'filter',
-        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. A quick contour (Moog’s word for envelope) gives each chord a bright start that settles into a held tone.',
+        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. A quick contour (Moog’s word for envelope) gives each chord a bright start that settles into a held tone. CUTOFF −1 (about 320 Hz), EMPHASIS 1.',
         set: {
           'filter.cutoff': -1,
           'filter.emphasis': 1,
@@ -3239,7 +3240,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Singing filter',
         module: 'filter',
-        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. It is fairly open, with some emphasis for a singing edge and full key tracking.',
+        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. It is fairly open, with some emphasis for a singing edge and full key tracking. CUTOFF 0.3 (about 780 Hz)',
         set: {
           'filter.cutoff': 0.3,
           'filter.emphasis': 3,
@@ -3263,7 +3264,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Glide',
         module: 'glide',
-        why: 'Glide slides the pitch from one note to the next, and here both notes of the pair slide together when the harmony moves. The loudness contour (the volume shape, the job a VCA, or voltage-controlled amplifier, does on other synths) holds full level. GLIDE switch on, knob 2.5 (130 ms)',
+        why: 'Glide slides the pitch from one note to the next, and here both notes of the pair slide together when the harmony moves. The loudness contour (the volume shape, the job a VCA, or voltage-controlled amplifier, does on other synths) holds full level. DECAY 600 ms with the DECAY switch on.',
         set: {
           'glide.on': true,
           'ctl.glide': 2.5,
@@ -3359,7 +3360,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Warm, slow filter',
         module: 'filter',
-        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. A slow, pad-like shape gives you time to hear the voicing.',
+        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. A slow, pad-like shape gives you time to hear the voicing. CUTOFF −0.6 (about 420 Hz), EMPHASIS 1.',
         set: {
           'filter.cutoff': -0.6,
           'filter.emphasis': 1,
@@ -3475,7 +3476,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Plucky shape',
         module: 'filter',
-        why: 'Short filter and loudness contours (Moog’s word for envelopes) make each step distinct. The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs.',
+        why: 'Short filter and loudness contours (Moog’s word for envelopes) make each step distinct. The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. CUTOFF −0.8 (about 360 Hz), EMPHASIS 3.5.',
         set: {
           'filter.cutoff': -0.8,
           'filter.emphasis': 3.5,
@@ -3738,7 +3739,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Mid filter',
         module: 'filter',
-        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. Taking some top off before the distortion stops it fizzing. The loudness contour (the volume shape, the job a VCA, or voltage-controlled amplifier, does on other synths) keeps the chords held.',
+        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. Taking some top off before the distortion stops it fizzing. The loudness contour (the volume shape, the job a VCA, or voltage-controlled amplifier, does on other synths) keeps the chords held. CUTOFF −0.3 (about 510 Hz), EMPHASIS 1.5.',
         set: {
           'filter.cutoff': -0.3,
           'filter.emphasis': 1.5,
@@ -3860,7 +3861,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'High-pass',
         module: 'filter',
-        why: 'FILTER MODE HI turns the ladder filter into a high-pass: it removes the low part of every note of the chord instead of the top. The filter contour (Moog’s word for envelope) starts the cutoff high and lets it fall, so the chord fills out as it holds.',
+        why: 'FILTER MODE HI turns the ladder filter into a high-pass: it removes the low part of every note of the chord instead of the top. The filter contour (Moog’s word for envelope) starts the cutoff high and lets it fall, so the chord fills out as it holds. CUTOFF −0.5 (about 450 Hz), EMPHASIS 3.',
         set: {
           'filter.mode': 'hp',
           'filter.cutoff': -0.5,
@@ -3970,7 +3971,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Turn Oscillator 4 into an LFO',
         module: 'mod',
-        why: 'The Minimoog way to get a second LFO (low-frequency oscillator, a slow wave that moves other controls rather than being heard): slow Oscillator 4 below hearing and free it from the keys. taken out of the mixer, so you do not hear it directly.',
+        why: 'The Minimoog way to get a second LFO (low-frequency oscillator, a slow wave that moves other controls rather than being heard): slow Oscillator 4 below hearing and free it from the keys.',
         set: {
           'osc4.range': 'lo',
           'osc4.kbd': false,
@@ -3982,6 +3983,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc4.range':
             'drops Oscillator 4 below audio pitch, so it cycles slowly instead of sounding a note.',
           'osc4.kbd': 'it ignores the keys, so the wobble speed does not change with the note.',
+          'mix.osc4On': 'taken out of the mixer, so you do not hear it directly.',
           'osc4.wave': 'a smooth up-and-down wobble.',
           'osc4.freq':
             'now sets the wobble rate. With OSC 4 CONTROL off the knob covers a wide range; here the filter will wobble several times a second.',
@@ -4126,7 +4128,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Filter and shape',
         module: 'filter',
-        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. A mid cutoff and slow-ish attacks let the chords swell into the grit.',
+        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. A mid cutoff and slow-ish attacks let the chords swell into the grit. CUTOFF −0.8 (about 360 Hz)',
         set: {
           'filter.cutoff': -0.8,
           'filter.emphasis': 2.5,
@@ -4263,7 +4265,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Held notes that slide',
         module: 'glide',
-        why: 'The loudness contour holds full level, the volume shape a VCA (voltage-controlled amplifier) gives on other synths, and glide slides every note into the next. GLIDE knob 3.5 (240 ms)',
+        why: 'The loudness contour holds full level, the volume shape a VCA (voltage-controlled amplifier) gives on other synths, and glide slides every note into the next. DECAY 600 ms with the DECAY switch on.',
         set: {
           'aenv.attack': 0.3,
           'aenv.decay': 4,
@@ -4414,7 +4416,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Neat, separate notes',
         module: 'amp',
-        why: 'The loudness contour shapes the volume, the job a VCA (voltage-controlled amplifier) does on other synths. Each note should sound for as long as the key is held and then stop cleanly, like a machine playing.',
+        why: 'The loudness contour shapes the volume, the job a VCA (voltage-controlled amplifier) does on other synths. Each note should sound for as long as the key is held and then stop cleanly, like a machine playing. DECAY 250 ms with the DECAY switch on.',
         set: {
           'aenv.attack': 0.3,
           'aenv.decay': 2.4,
@@ -4431,7 +4433,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'No slides, no effects',
         module: 'glide',
-        why: 'The line is meant to be plain, so glide and both effects are switched off. Chorus switch off: no stereo sweep; the sound stays in the centre and steady. Distortion switch off: no drive, so the tone stays clean.',
+        why: 'The line is meant to be plain, so glide and both effects are switched off.',
         set: {
           'glide.on': false,
           'fx.chorusOn': false,
@@ -4439,6 +4441,8 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'glide.on': 'notes jump straight to pitch, with no slides.',
+          'fx.chorusOn': 'no stereo sweep; the sound stays in the centre and steady.',
+          'fx.distOn': 'no drive, so the tone stays clean.',
         },
         listen:
           'a simple, exact line. Switch chorus on briefly to hear how much movement it would add.',
@@ -4530,7 +4534,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A low, resonant filter',
         module: 'filter',
-        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. Well down, with high emphasis, it sounds muffled and vocal at rest.',
+        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. Well down, with high emphasis, it sounds muffled and vocal at rest. CUTOFF −1.8 (about 180 Hz)',
         set: {
           'filter.mode': 'lp',
           'filter.cutoff': -1.8,
@@ -4569,7 +4573,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Tight loudness',
         module: 'amp',
-        why: 'The loudness contour shapes the volume, the job a VCA (voltage-controlled amplifier) does on other synths. Instant attack and a short fade keep the notes punchy.',
+        why: 'The loudness contour shapes the volume, the job a VCA (voltage-controlled amplifier) does on other synths. Instant attack and a short fade keep the notes punchy. DECAY 260 ms with the DECAY switch on.',
         set: {
           'aenv.attack': 0,
           'aenv.decay': 2.5,
@@ -4586,7 +4590,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Slide between notes',
         module: 'glide',
-        why: 'Glide slides every note into the next, so jumps up and down come out as playful whoops. On the Poly D it has an on/off switch beside the keys and a time knob on the main panel. GLIDE knob 3 (180 ms)',
+        why: 'Glide slides every note into the next, so jumps up and down come out as playful whoops. On the Poly D it has an on/off switch beside the keys and a time knob on the main panel.',
         set: {
           'glide.on': true,
           'ctl.glide': 3,
@@ -4703,7 +4707,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A dark filter with a slow bloom',
         module: 'filter',
-        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. It is dark with a little emphasis, so each note has a faint ping inside its swell, and a slow contour (Moog’s word for envelope) brightens it as it swells.',
+        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. It is dark with a little emphasis, so each note has a faint ping inside its swell, and a slow contour (Moog’s word for envelope) brightens it as it swells. CUTOFF −1.2 (about 280 Hz)',
         set: {
           'filter.mode': 'lp',
           'filter.cutoff': -1.2,
@@ -4729,7 +4733,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Slow in, long fade',
         module: 'amp',
-        why: 'The loudness contour shapes the volume, the job a VCA (voltage-controlled amplifier) does on other synths. Slow attacks and long fades let the notes overlap.',
+        why: 'The loudness contour shapes the volume, the job a VCA (voltage-controlled amplifier) does on other synths. Slow attacks and long fades let the notes overlap. DECAY 3.3 s with the DECAY switch on.',
         set: {
           'aenv.attack': 5,
           'aenv.decay': 7.5,
@@ -4852,7 +4856,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A warm filter',
         module: 'filter',
-        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. Here it is warm, and both keyboard-control switches keep the tone even up the neck.',
+        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. Here it is warm, and both keyboard-control switches keep the tone even up the neck. CUTOFF −0.6 (about 420 Hz)',
         set: {
           'filter.mode': 'lp',
           'filter.cutoff': -0.6,
@@ -4878,7 +4882,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The volume-pedal swell',
         module: 'amp',
-        why: 'The loudness contour shapes the volume, the job a VCA (voltage-controlled amplifier) does on other synths. A slow attack is the volume pedal: each pair fades in instead of being plucked.',
+        why: 'The loudness contour shapes the volume, the job a VCA (voltage-controlled amplifier) does on other synths. A slow attack is the volume pedal: each pair fades in instead of being plucked. DECAY 1.0 s with the DECAY switch on.',
         set: {
           'aenv.attack': 3.8,
           'aenv.decay': 6,
@@ -4896,7 +4900,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Slide like a steel bar',
         module: 'glide',
-        why: 'Glide makes both notes slide when the harmony moves, which is the steel-guitar bend. On the Poly D it has an on/off switch beside the keys and a time knob on the main panel. GLIDE knob 4 (320 ms)',
+        why: 'Glide makes both notes slide when the harmony moves, which is the steel-guitar bend. On the Poly D it has an on/off switch beside the keys and a time knob on the main panel.',
         set: {
           'glide.on': true,
           'ctl.glide': 4,
@@ -4977,7 +4981,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Three oscillators, high',
         module: 'osc',
-        why: 'MONO stacks every oscillator that is on onto each note. Osc 4 off: Osc 4 is not needed.',
+        why: 'MONO stacks every oscillator that is on onto each note.',
         set: {
           'voice.mode': 'mono',
           'osc1.range': '2',
@@ -4995,6 +4999,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc3.range': 'two octaves up, where the squeal lives.',
           'osc3.wave': 'bright.',
           'osc3.freq': 'a touch apart, so the stack beats.',
+          'mix.osc4On': 'Osc 4 is not needed.',
         },
         listen: 'a thin, piercing, beating tone.',
       },
@@ -5025,7 +5030,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Wriggle',
         module: 'glide',
-        why: 'Glide makes each note wriggle into the next. GLIDE knob 4 (320 ms)',
+        why: 'Glide makes each note wriggle into the next.',
         set: {
           'glide.on': true,
           'ctl.glide': 4,
@@ -5084,7 +5089,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Triangle and square',
         module: 'osc',
-        why: 'MONO stacks a triangle and a square an octave apart. Osc 3 off, Osc 4 off: only two oscillators.',
+        why: 'MONO stacks a triangle and a square an octave apart.',
         set: {
           'voice.mode': 'mono',
           'osc1.range': '16',
@@ -5100,6 +5105,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc1.wave': 'the main note, soft.',
           'osc2.wave': 'an octave down, for weight.',
           'osc2.freq': 'in tune.',
+          'mix.osc4On': 'only two oscillators.',
         },
         listen: 'a deep, round tone.',
       },
@@ -5167,7 +5173,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A sweet pair',
         module: 'osc',
-        why: 'Two oscillators a hair apart. Osc 3 off, Osc 4 off: only two oscillators.',
+        why: 'Two oscillators a hair apart.',
         set: {
           'voice.mode': 'mono',
           'osc1.wave': 'tri',
@@ -5180,6 +5186,7 @@ export const SOUNDS: SoundSpec[] = [
           'voice.mode': 'both on each note.',
           'osc2.wave': 'a triangle and a sawtooth, sweet with a little edge.',
           'osc2.freq': 'a hair sharp, for a slow beat.',
+          'mix.osc4On': 'only two oscillators.',
         },
         listen: 'a soft, slowly beating tone.',
       },
@@ -5214,7 +5221,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Slide and spread',
         module: 'glide',
-        why: 'A slow glide, and the chorus to spread it. GLIDE on, GLIDE knob 5 (500 ms)',
+        why: 'A slow glide, and the chorus to spread it.',
         set: {
           'glide.on': true,
           'ctl.glide': 5,
@@ -5269,7 +5276,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two octaves',
         module: 'osc',
-        why: 'Two sawtooths an octave apart. Osc 3 off, Osc 4 off: only two oscillators.',
+        why: 'Two sawtooths an octave apart.',
         set: {
           'voice.mode': 'mono',
           'osc1.range': '16',
@@ -5282,6 +5289,7 @@ export const SOUNDS: SoundSpec[] = [
           'voice.mode': 'both on each note.',
           'osc2.range': 'an octave apart.',
           'osc2.freq': 'in tune.',
+          'mix.osc4On': 'only two oscillators.',
         },
         listen: 'a deep, full note.',
       },
@@ -5349,7 +5357,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Three sawtooths',
         module: 'osc',
-        why: 'Three sawtooths, one an octave down. Osc 4 off: Osc 4 is not needed.',
+        why: 'Three sawtooths, one an octave down.',
         set: {
           'voice.mode': 'mono',
           'osc1.range': '16',
@@ -5363,6 +5371,7 @@ export const SOUNDS: SoundSpec[] = [
           'voice.mode': 'all three on each note.',
           'osc3.range': 'the main note, a hair-apart copy, and an octave down.',
           'osc3.freq': 'a touch apart.',
+          'mix.osc4On': 'Osc 4 is not needed.',
         },
         listen: 'a fat, beating bass.',
       },
@@ -5432,7 +5441,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A glow',
         module: 'osc',
-        why: 'Two triangles with a sawtooth an octave up. Osc 4 off: Osc 4 is not needed.',
+        why: 'Two triangles with a sawtooth an octave up.',
         set: {
           'voice.mode': 'mono',
           'osc1.wave': 'tri',
@@ -5449,13 +5458,14 @@ export const SOUNDS: SoundSpec[] = [
           'osc2.freq': 'a hair sharp.',
           'osc3.wave': 'a sawtooth an octave up.',
           'mix.osc3': 'quiet.',
+          'mix.osc4On': 'Osc 4 is not needed.',
         },
         listen: 'a glowing tone.',
       },
       {
         title: 'Float',
         module: 'filter',
-        why: 'A soft filter, a soft attack and glide. GLIDE on, GLIDE knob 3.5 (240 ms)',
+        why: 'A soft filter, a soft attack and glide.',
         set: {
           'filter.cutoff': 0,
           'filter.kbd1': true,
@@ -5614,7 +5624,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bright and smooth',
         module: 'osc',
-        why: 'A sawtooth with two triangles. Osc 4 off: Osc 4 is not needed.',
+        why: 'A sawtooth with two triangles.',
         set: {
           'voice.mode': 'mono',
           'osc1.wave': 'saw',
@@ -5630,6 +5640,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc3.wave': 'two triangles, one an octave up.',
           'osc3.range': 'an octave up.',
           'osc2.freq': 'a hair sharp.',
+          'mix.osc4On': 'Osc 4 is not needed.',
         },
         listen: 'a bright but smooth tone.',
       },
@@ -5719,7 +5730,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Fat',
         module: 'osc',
-        why: 'Three sawtooths, one an octave down. Osc 4 off: Osc 4 is not needed.',
+        why: 'Three sawtooths, one an octave down.',
         set: {
           'voice.mode': 'mono',
           'osc3.range': '16',
@@ -5731,6 +5742,7 @@ export const SOUNDS: SoundSpec[] = [
           'voice.mode': 'all three on each note.',
           'osc3.range': 'an octave down.',
           'osc3.freq': 'slightly apart.',
+          'mix.osc4On': 'Osc 4 is not needed.',
         },
         listen: 'a fat, beating tone.',
       },
@@ -5919,7 +5931,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A sawtooth and a low square',
         module: 'osc',
-        why: 'A sawtooth with a square an octave down. Osc 3 off, Osc 4 off: only two oscillators.',
+        why: 'A sawtooth with a square an octave down.',
         set: {
           'voice.mode': 'mono',
           'osc1.range': '16',
@@ -5934,6 +5946,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc1.range': 'the main note.',
           'osc2.wave': 'a square an octave down.',
           'osc2.freq': 'in tune.',
+          'mix.osc4On': 'only two oscillators.',
         },
         listen: 'a full, hollow-bottomed bass.',
       },
@@ -6006,7 +6019,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Soft triangles',
         module: 'osc',
-        why: 'Soft triangles, all together in MONO. Osc 3 off, Osc 4 off: only two oscillators.',
+        why: 'Soft triangles, all together in MONO.',
         set: {
           'voice.mode': 'mono',
           'osc1.wave': 'tri',
@@ -6023,6 +6036,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc2.range': 'an octave up.',
           'osc2.freq': 'in tune.',
           'mix.osc2': 'quieter.',
+          'mix.osc4On': 'only two oscillators.',
         },
         listen: 'a soft, clear tone.',
       },
@@ -6111,7 +6125,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Square and triangle',
         module: 'osc',
-        why: 'A square with a triangle an octave up, together in MONO. Osc 3 off, Osc 4 off: only two oscillators.',
+        why: 'A square with a triangle an octave up, together in MONO.',
         set: {
           'voice.mode': 'mono',
           'osc1.wave': 'sq',
@@ -6126,6 +6140,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc1.wave': 'a square.',
           'osc2.wave': 'a triangle an octave up.',
           'osc2.freq': 'in tune.',
+          'mix.osc4On': 'only two oscillators.',
         },
         listen: 'a hollow tone with a glassy top.',
       },
@@ -6333,7 +6348,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Soft',
         module: 'osc',
-        why: 'A sawtooth and a square. Osc 3 off, Osc 4 off: only two oscillators.',
+        why: 'A sawtooth and a square.',
         set: {
           'osc2.wave': 'sq',
           'osc2.freq': 0.06,
@@ -6343,6 +6358,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc2.wave': 'a square.',
           'osc2.freq': 'a hair sharp.',
+          'mix.osc4On': 'only two oscillators.',
         },
         listen: 'a soft, full tone.',
       },
@@ -6413,7 +6429,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Warm',
         module: 'osc',
-        why: 'Two triangles and a sawtooth. Osc 4 off: Osc 4 is not needed.',
+        why: 'Two triangles and a sawtooth.',
         set: {
           'voice.mode': 'mono',
           'osc1.wave': 'tri',
@@ -6429,6 +6445,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc2.freq': 'a hair sharp.',
           'osc3.range': 'an octave up.',
           'mix.osc3': 'quieter.',
+          'mix.osc4On': 'Osc 4 is not needed.',
         },
         listen: 'a warm tone with a little shine.',
       },
@@ -6618,7 +6635,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two squares',
         module: 'osc',
-        why: 'Two squares an octave apart. Osc 3 off, Osc 4 off: only two oscillators.',
+        why: 'Two squares an octave apart.',
         set: {
           'voice.mode': 'mono',
           'osc1.wave': 'sq',
@@ -6633,6 +6650,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc2.wave': 'squares.',
           'osc2.range': 'an octave up.',
           'osc2.freq': 'in tune.',
+          'mix.osc4On': 'only two oscillators.',
         },
         listen: 'a hard, hollow tone.',
       },
@@ -6902,7 +6920,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Wide',
         module: 'osc',
-        why: 'Three sawtooths slightly apart. Osc 4 off: Osc 4 is not needed.',
+        why: 'Three sawtooths slightly apart.',
         set: {
           'voice.mode': 'mono',
           'osc2.freq': 0.15,
@@ -6912,6 +6930,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'voice.mode': 'all three on each note.',
           'osc3.freq': 'slightly apart.',
+          'mix.osc4On': 'Osc 4 is not needed.',
         },
         listen: 'a wide, beating lead.',
       },
@@ -7086,7 +7105,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Three sawtooths',
         module: 'osc',
-        why: 'Three sawtooths slightly apart. Osc 4 off: Osc 4 is not needed.',
+        why: 'Three sawtooths slightly apart.',
         set: {
           'voice.mode': 'mono',
           'osc2.freq': 0.1,
@@ -7096,6 +7115,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'voice.mode': 'all three on each note.',
           'osc3.freq': 'slightly apart.',
+          'mix.osc4On': 'Osc 4 is not needed.',
         },
         listen: 'a thick buzz.',
       },
@@ -7370,7 +7390,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Narrow pulses',
         module: 'osc',
-        why: 'Two narrow pulses in MONO. Osc 3 off, Osc 4 off: only two oscillators.',
+        why: 'Two narrow pulses in MONO.',
         set: {
           'voice.mode': 'mono',
           'osc1.wave': 'narrow',
@@ -7383,6 +7403,7 @@ export const SOUNDS: SoundSpec[] = [
           'voice.mode': 'both on each note.',
           'osc2.wave': 'narrow pulses.',
           'osc2.freq': 'a hair sharp.',
+          'mix.osc4On': 'only two oscillators.',
         },
         listen: 'a thin, nasal buzz.',
       },
@@ -7456,7 +7477,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A reedy chanter',
         module: 'osc',
-        why: 'Two narrow pulses make the chanter. Osc 3 off: Osc 3 is not needed.',
+        why: 'Two narrow pulses make the chanter.',
         set: {
           'voice.mode': 'mono',
           'osc1.wave': 'narrow',
@@ -7468,6 +7489,7 @@ export const SOUNDS: SoundSpec[] = [
           'voice.mode': 'every oscillator on each note.',
           'osc2.wave': 'a narrow pulse and a sawtooth.',
           'osc2.freq': 'a hair sharp.',
+          'mix.osc3On': 'Osc 3 is not needed.',
         },
         listen: 'a bright, reedy melody.',
       },
@@ -7645,7 +7667,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Only noise',
         module: 'mixer',
-        why: 'The oscillators are off; only noise is heard. Osc 1 off, Osc 2 off, Osc 3 off, Osc 4 off: all four off.',
+        why: 'The oscillators are off; only noise is heard.',
         set: {
           'mix.osc1On': false,
           'mix.osc2On': false,
@@ -7656,6 +7678,7 @@ export const SOUNDS: SoundSpec[] = [
           'noise.colour': 'white',
         },
         notes: {
+          'mix.osc4On': 'all four off.',
           'mix.noiseOn': 'noise in.',
           'mix.noise': 'loud.',
           'noise.colour': 'white, the brightest.',
@@ -7722,7 +7745,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A low body',
         module: 'osc',
-        why: 'A low triangle at full volume under the ring. Osc 2 off, Osc 3 off, Osc 4 off: only one oscillator.',
+        why: 'A low triangle at full volume under the ring.',
         set: {
           'voice.mode': 'mono',
           'osc1.range': '32',
@@ -7736,6 +7759,7 @@ export const SOUNDS: SoundSpec[] = [
           'voice.mode': 'one note at a time.',
           'osc1.wave': 'a low triangle.',
           'mix.osc1': 'full, so it drives the ring hard.',
+          'mix.osc4On': 'only one oscillator.',
         },
         listen: 'a low hum.',
       },
@@ -7807,7 +7831,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A fat stack',
         module: 'osc',
-        why: 'Three sawtooths in MONO. Osc 4 off: Osc 4 is not needed.',
+        why: 'Three sawtooths in MONO.',
         set: {
           'voice.mode': 'mono',
           'osc2.freq': 0.12,
@@ -7817,6 +7841,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'voice.mode': 'all on each note.',
           'osc3.freq': 'slightly apart.',
+          'mix.osc4On': 'Osc 4 is not needed.',
         },
         listen: 'a fat, beating lead.',
       },
@@ -7837,7 +7862,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Hot',
         module: 'filter',
-        why: 'A bright filter and a short glide. GLIDE on, GLIDE knob 1.5 (45 ms)',
+        why: 'A bright filter and a short glide.',
         set: {
           'filter.cutoff': 0.5,
           'filter.emphasis': 2,
@@ -7902,7 +7927,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Round',
         module: 'osc',
-        why: 'A triangle with a square an octave down. Osc 3 off, Osc 4 off: only two oscillators.',
+        why: 'A triangle with a square an octave down.',
         set: {
           'voice.mode': 'mono',
           'osc1.wave': 'tri',
@@ -7917,6 +7942,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc1.wave': 'a triangle.',
           'osc2.wave': 'a square an octave down.',
           'osc2.freq': 'in tune.',
+          'mix.osc4On': 'only two oscillators.',
         },
         listen: 'a round, deep tone.',
       },
@@ -7989,7 +8015,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Three notes',
         module: 'mode',
-        why: 'POLY plays the chord on three oscillators. Osc 4 off: Osc 4 is not needed for three notes.',
+        why: 'POLY plays the chord on three oscillators.',
         set: {
           'voice.mode': 'poly',
           'osc1.wave': 'saw',
@@ -8000,6 +8026,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'voice.mode': 'one note per oscillator.',
           'osc3.wave': 'sawtooths.',
+          'mix.osc4On': 'Osc 4 is not needed for three notes.',
         },
         listen: 'a three-note chord.',
       },
@@ -8165,7 +8192,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Pure and high',
         module: 'osc',
-        why: 'Two triangles an octave up. Osc 3 off, Osc 4 off: only two oscillators.',
+        why: 'Two triangles an octave up.',
         set: {
           'voice.mode': 'mono',
           'osc1.range': '4',
@@ -8181,6 +8208,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc2.range': 'an octave up.',
           'osc2.wave': 'triangles.',
           'osc2.freq': 'a hair sharp.',
+          'mix.osc4On': 'only two oscillators.',
         },
         listen: 'a pure, high tone.',
       },
@@ -8882,7 +8910,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bright',
         module: 'osc',
-        why: 'A sawtooth and a triangle. Osc 3 off, Osc 4 off: only two oscillators.',
+        why: 'A sawtooth and a triangle.',
         set: {
           'voice.mode': 'mono',
           'osc2.wave': 'tri',
@@ -8894,6 +8922,7 @@ export const SOUNDS: SoundSpec[] = [
           'voice.mode': 'both on each note.',
           'osc2.wave': 'a triangle.',
           'osc2.freq': 'in tune.',
+          'mix.osc4On': 'only two oscillators.',
         },
         listen: 'a bright, soft tone.',
       },
@@ -8966,7 +8995,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Dark and woody',
         module: 'osc',
-        why: 'Two sawtooths an octave down. Osc 3 off, Osc 4 off: only two oscillators.',
+        why: 'Two sawtooths an octave down.',
         set: {
           'voice.mode': 'mono',
           'osc1.range': '16',
@@ -8979,13 +9008,14 @@ export const SOUNDS: SoundSpec[] = [
           'voice.mode': 'both on each note.',
           'osc2.range': 'an octave down.',
           'osc2.freq': 'a hair sharp.',
+          'mix.osc4On': 'only two oscillators.',
         },
         listen: 'a dark, full tone.',
       },
       {
         title: 'A soft pluck',
         module: 'filter',
-        why: 'A dark filter and a soft pluck. GLIDE on, GLIDE knob 1 (20 ms)',
+        why: 'A dark filter and a soft pluck.',
         set: {
           'filter.cutoff': -1.8,
           'filter.emphasis': 2.5,
@@ -9055,7 +9085,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Twang',
         module: 'osc',
-        why: 'A narrow pulse and a sawtooth. Osc 3 off, Osc 4 off: only two oscillators.',
+        why: 'A narrow pulse and a sawtooth.',
         set: {
           'voice.mode': 'mono',
           'osc1.wave': 'narrow',
@@ -9067,6 +9097,7 @@ export const SOUNDS: SoundSpec[] = [
           'voice.mode': 'both on each note.',
           'osc1.wave': 'a narrow pulse.',
           'osc2.freq': 'in tune.',
+          'mix.osc4On': 'only two oscillators.',
         },
         listen: 'a bright, wiry tone.',
       },
@@ -9102,7 +9133,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bend',
         module: 'glide',
-        why: 'A glide between notes is the press on the string. GLIDE knob 2.5 (130 ms)',
+        why: 'A glide between notes is the press on the string.',
         set: {
           'glide.on': true,
           'ctl.glide': 2.5,
@@ -9633,7 +9664,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Breath',
         module: 'osc',
-        why: 'A triangle and a lot of breath. Osc 2 off, Osc 3 off, Osc 4 off: only one oscillator.',
+        why: 'A triangle and a lot of breath.',
         set: {
           'voice.mode': 'mono',
           'osc1.wave': 'tri',
@@ -9647,6 +9678,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'voice.mode': 'one note at a time.',
           'osc1.wave': 'a triangle.',
+          'mix.osc4On': 'only one oscillator.',
           'mix.noise': 'a lot of breath.',
           'noise.colour': 'pink, softer.',
         },
@@ -9655,7 +9687,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Swell and slide',
         module: 'amp',
-        why: 'A slow swell and a glide. GLIDE on, GLIDE knob 3.5 (240 ms)',
+        why: 'A slow swell and a glide.',
         set: {
           'filter.cutoff': 0,
           'filter.kbd1': true,
@@ -9733,7 +9765,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Three horns',
         module: 'mode',
-        why: 'POLY gives each note its own oscillator. Osc 4 off: three horns, three oscillators.',
+        why: 'POLY gives each note its own oscillator.',
         set: {
           'voice.mode': 'poly',
           'osc2.freq': 0.08,
@@ -9743,6 +9775,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'voice.mode': 'one note per oscillator.',
           'osc3.freq': 'each a hair off, like separate players.',
+          'mix.osc4On': 'three horns, three oscillators.',
         },
         listen: 'a three-note chord.',
       },
@@ -9901,7 +9934,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Deep and brassy',
         module: 'osc',
-        why: 'Three sawtooths, low. Osc 4 off: Osc 4 is not needed.',
+        why: 'Three sawtooths, low.',
         set: {
           'voice.mode': 'mono',
           'osc1.range': '16',
@@ -9915,6 +9948,7 @@ export const SOUNDS: SoundSpec[] = [
           'voice.mode': 'all three on each note.',
           'osc3.range': 'an octave and two octaves down.',
           'osc3.freq': 'a touch apart.',
+          'mix.osc4On': 'Osc 4 is not needed.',
         },
         listen: 'a deep, thick note.',
       },
@@ -10178,7 +10212,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Glide and bow',
         module: 'glide',
-        why: 'A glide and a soft attack. GLIDE on, GLIDE knob 3 (180 ms)',
+        why: 'A glide and a soft attack.',
         set: {
           'glide.on': true,
           'ctl.glide': 3,
@@ -10250,7 +10284,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Pure',
         module: 'osc',
-        why: 'A triangle with a little breath. Osc 2 off, Osc 3 off, Osc 4 off: only one oscillator.',
+        why: 'A triangle with a little breath.',
         set: {
           'voice.mode': 'mono',
           'osc1.wave': 'tri',
@@ -10264,6 +10298,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'voice.mode': 'one note at a time.',
           'osc1.wave': 'a triangle.',
+          'mix.osc4On': 'only one oscillator.',
           'mix.noise': 'a little breath.',
           'noise.colour': 'pink.',
         },
@@ -10329,7 +10364,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A low square',
         module: 'osc',
-        why: 'A square, low. Osc 2 off, Osc 3 off, Osc 4 off: only one oscillator.',
+        why: 'A square, low.',
         set: {
           'voice.mode': 'mono',
           'osc1.range': '16',
@@ -10341,6 +10376,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'voice.mode': 'one note at a time.',
           'osc1.wave': 'a square an octave down.',
+          'mix.osc4On': 'only one oscillator.',
         },
         listen: 'a low, hollow buzz.',
       },
@@ -10403,7 +10439,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Only noise',
         module: 'mixer',
-        why: 'The oscillators are off; only pink noise is heard. Osc 1 off, Osc 2 off, Osc 3 off, Osc 4 off: all off.',
+        why: 'The oscillators are off; only pink noise is heard.',
         set: {
           'mix.osc1On': false,
           'mix.osc2On': false,
@@ -10414,6 +10450,7 @@ export const SOUNDS: SoundSpec[] = [
           'noise.colour': 'pink',
         },
         notes: {
+          'mix.osc4On': 'all off.',
           'mix.noise': 'loud.',
           'noise.colour': 'pink, deeper than white.',
         },
@@ -10482,7 +10519,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A pure whistle',
         module: 'osc',
-        why: 'A triangle on its own. Osc 2 off, Osc 3 off, Osc 4 off: only one oscillator.',
+        why: 'A triangle on its own.',
         set: {
           'voice.mode': 'mono',
           'osc1.wave': 'tri',
@@ -10493,13 +10530,14 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'voice.mode': 'one note at a time.',
           'osc1.wave': 'a triangle.',
+          'mix.osc4On': 'only one oscillator.',
         },
         listen: 'a pure whistle.',
       },
       {
         title: 'Swoop',
         module: 'glide',
-        why: 'A long glide. GLIDE on, GLIDE knob 6 (720 ms)',
+        why: 'A long glide.',
         set: {
           'glide.on': true,
           'ctl.glide': 6,
@@ -10556,7 +10594,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A kick for the filter',
         module: 'osc',
-        why: 'One sawtooth at full volume kicks the filter. Osc 2 off, Osc 3 off, Osc 4 off: only one oscillator.',
+        why: 'One sawtooth at full volume kicks the filter.',
         set: {
           'voice.mode': 'mono',
           'mix.osc1': 10,
@@ -10567,6 +10605,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'voice.mode': 'one note at a time.',
           'mix.osc1': 'full.',
+          'mix.osc4On': 'only one oscillator.',
         },
         listen: 'a bright sawtooth.',
       },
@@ -10636,7 +10675,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Noise and a tone',
         module: 'mixer',
-        why: 'White noise over a quiet triangle. Osc 2 off, Osc 3 off, Osc 4 off: only one oscillator.',
+        why: 'White noise over a quiet triangle.',
         set: {
           'voice.mode': 'mono',
           'osc1.wave': 'tri',
@@ -10652,6 +10691,7 @@ export const SOUNDS: SoundSpec[] = [
           'voice.mode': 'one note at a time.',
           'osc1.wave': 'a triangle.',
           'mix.osc1': 'quiet.',
+          'mix.osc4On': 'only one oscillator.',
           'mix.noise': 'loud.',
           'noise.colour': 'white.',
         },
@@ -10720,7 +10760,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Sweet',
         module: 'osc',
-        why: 'A sawtooth and a triangle. Osc 3 off, Osc 4 off: only two oscillators.',
+        why: 'A sawtooth and a triangle.',
         set: {
           'voice.mode': 'mono',
           'osc2.wave': 'tri',
@@ -10732,13 +10772,14 @@ export const SOUNDS: SoundSpec[] = [
           'voice.mode': 'both on each note.',
           'osc2.wave': 'a triangle.',
           'osc2.freq': 'a hair sharp.',
+          'mix.osc4On': 'only two oscillators.',
         },
         listen: 'a sweet, bright tone.',
       },
       {
         title: 'Pluck and slide',
         module: 'filter',
-        why: 'A soft pluck, a long ring and a glide. GLIDE on, GLIDE knob 3 (180 ms)',
+        why: 'A soft pluck, a long ring and a glide.',
         set: {
           'filter.cutoff': -0.3,
           'filter.contour': 2.5,
@@ -10824,7 +10865,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Thick',
         module: 'osc',
-        why: 'Three sawtooths, one an octave down. Osc 4 off: Osc 4 is not needed.',
+        why: 'Three sawtooths, one an octave down.',
         set: {
           'voice.mode': 'mono',
           'osc1.range': '16',
@@ -10838,6 +10879,7 @@ export const SOUNDS: SoundSpec[] = [
           'voice.mode': 'all three on each note.',
           'osc3.range': 'the note, a hair-apart copy and an octave down.',
           'osc3.freq': 'a touch apart.',
+          'mix.osc4On': 'Osc 4 is not needed.',
         },
         listen: 'a thick, buzzing bass.',
       },
@@ -10907,7 +10949,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A deep sub',
         module: 'osc',
-        why: 'A triangle two octaves down. Osc 2 off, Osc 3 off, Osc 4 off: only one oscillator.',
+        why: 'A triangle two octaves down.',
         set: {
           'voice.mode': 'mono',
           'osc1.range': '32',
@@ -10921,13 +10963,14 @@ export const SOUNDS: SoundSpec[] = [
           'voice.mode': 'one note at a time.',
           'osc1.wave': 'a deep triangle.',
           'mix.osc1': 'loud.',
+          'mix.osc4On': 'only one oscillator.',
         },
         listen: 'a deep sub tone.',
       },
       {
         title: 'Slide and boom',
         module: 'glide',
-        why: 'A glide, a low filter and a long fade. GLIDE on, GLIDE knob 2.5 (130 ms)',
+        why: 'A glide, a low filter and a long fade.',
         set: {
           'glide.on': true,
           'ctl.glide': 2.5,
@@ -11006,7 +11049,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A cold buzz',
         module: 'osc',
-        why: 'A square and a sawtooth. Osc 3 off, Osc 4 off: only two oscillators.',
+        why: 'A square and a sawtooth.',
         set: {
           'voice.mode': 'mono',
           'osc1.range': '16',
@@ -11021,6 +11064,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc1.wave': 'a square.',
           'osc2.range': 'a sawtooth, the same pitch.',
           'osc2.freq': 'in tune.',
+          'mix.osc4On': 'only two oscillators.',
         },
         listen: 'a cold, hollow buzz.',
       },
@@ -11091,7 +11135,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two sawtooths',
         module: 'osc',
-        why: 'Two sawtooths a hair apart. Osc 3 off, Osc 4 off: only two oscillators.',
+        why: 'Two sawtooths a hair apart.',
         set: {
           'voice.mode': 'mono',
           'osc1.range': '16',
@@ -11104,6 +11148,7 @@ export const SOUNDS: SoundSpec[] = [
           'voice.mode': 'both on each note.',
           'osc2.range': 'an octave down.',
           'osc2.freq': 'a hair sharp.',
+          'mix.osc4On': 'only two oscillators.',
         },
         listen: 'a bright, beating bass.',
       },
@@ -11178,7 +11223,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Reedy',
         module: 'osc',
-        why: 'A sawtooth and a narrow pulse. Osc 3 off, Osc 4 off: only two oscillators.',
+        why: 'A sawtooth and a narrow pulse.',
         set: {
           'voice.mode': 'mono',
           'osc2.wave': 'narrow',
@@ -11190,13 +11235,14 @@ export const SOUNDS: SoundSpec[] = [
           'voice.mode': 'both on each note.',
           'osc2.wave': 'a narrow pulse.',
           'osc2.freq': 'a hair sharp.',
+          'mix.osc4On': 'only two oscillators.',
         },
         listen: 'a reedy, nasal tone.',
       },
       {
         title: 'Singing',
         module: 'filter',
-        why: 'A soft filter with emphasis and a short glide. GLIDE on, GLIDE knob 1.5 (45 ms)',
+        why: 'A soft filter with emphasis and a short glide.',
         set: {
           'filter.cutoff': -0.2,
           'filter.emphasis': 3.5,
@@ -11268,7 +11314,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bright',
         module: 'osc',
-        why: 'Three sawtooths slightly apart. Osc 4 off: Osc 4 is not needed.',
+        why: 'Three sawtooths slightly apart.',
         set: {
           'voice.mode': 'mono',
           'osc2.freq': 0.1,
@@ -11278,6 +11324,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'voice.mode': 'all three on each note.',
           'osc3.freq': 'slightly apart.',
+          'mix.osc4On': 'Osc 4 is not needed.',
         },
         listen: 'a bright, wide lead.',
       },
@@ -11371,7 +11418,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Nasal',
         module: 'osc',
-        why: 'A narrow pulse and a sawtooth. Osc 3 off, Osc 4 off: only two oscillators.',
+        why: 'A narrow pulse and a sawtooth.',
         set: {
           'voice.mode': 'mono',
           'osc1.wave': 'narrow',
@@ -11383,13 +11430,14 @@ export const SOUNDS: SoundSpec[] = [
           'voice.mode': 'both on each note.',
           'osc1.wave': 'a narrow pulse.',
           'osc2.freq': 'a hair sharp.',
+          'mix.osc4On': 'only two oscillators.',
         },
         listen: 'a bright, nasal tone.',
       },
       {
         title: 'Ornaments',
         module: 'glide',
-        why: 'A fairly open filter and a short glide. GLIDE on, GLIDE knob 1 (20 ms)',
+        why: 'A fairly open filter and a short glide.',
         set: {
           'filter.cutoff': 0.8,
           'filter.emphasis': 2,
@@ -11455,7 +11503,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Crystal',
         module: 'osc',
-        why: 'Triangles and a narrow pulse, an octave up. Osc 3 off, Osc 4 off: only two oscillators.',
+        why: 'Triangles and a narrow pulse, an octave up.',
         set: {
           'voice.mode': 'mono',
           'osc1.range': '4',
@@ -11473,6 +11521,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc2.wave': 'a narrow pulse an octave up.',
           'osc2.freq': 'in tune.',
           'mix.osc2': 'quieter.',
+          'mix.osc4On': 'only two oscillators.',
         },
         listen: 'a bright, crystalline tone.',
       },
@@ -11665,7 +11714,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A bass stack',
         module: 'osc',
-        why: 'A sawtooth and a square. Osc 3 off, Osc 4 off: only two oscillators.',
+        why: 'A sawtooth and a square.',
         set: {
           'voice.mode': 'mono',
           'osc2.wave': 'sq',
@@ -11677,6 +11726,7 @@ export const SOUNDS: SoundSpec[] = [
           'voice.mode': 'every oscillator on each step.',
           'osc2.wave': 'a square.',
           'osc2.freq': 'in tune.',
+          'mix.osc4On': 'only two oscillators.',
         },
         listen: 'a full bass tone.',
       },
@@ -11840,7 +11890,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Only noise',
         module: 'mixer',
-        why: 'The oscillators are off; only noise. Osc 1 off, Osc 2 off, Osc 3 off, Osc 4 off: all off.',
+        why: 'The oscillators are off; only noise.',
         set: {
           'mix.osc1On': false,
           'mix.osc2On': false,
@@ -11851,6 +11901,7 @@ export const SOUNDS: SoundSpec[] = [
           'noise.colour': 'white',
         },
         notes: {
+          'mix.osc4On': 'all off.',
           'mix.noise': 'loud.',
           'noise.colour': 'white.',
         },
@@ -12444,7 +12495,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bright',
         module: 'osc',
-        why: 'A narrow pulse and a sawtooth. Osc 3 off, Osc 4 off: only two oscillators.',
+        why: 'A narrow pulse and a sawtooth.',
         set: {
           'voice.mode': 'mono',
           'osc1.wave': 'narrow',
@@ -12456,6 +12507,7 @@ export const SOUNDS: SoundSpec[] = [
           'voice.mode': 'both on each note.',
           'osc1.wave': 'a narrow pulse.',
           'osc2.freq': 'a hair sharp, like a doubled course of strings.',
+          'mix.osc4On': 'only two oscillators.',
         },
         listen: 'a bright, wiry tone.',
       },
@@ -12714,7 +12766,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Three reeds',
         module: 'osc',
-        why: 'Three narrow pulses: one in tune, one sharp, one flat. Osc 4 off: Osc 4 is not needed.',
+        why: 'Three narrow pulses: one in tune, one sharp, one flat.',
         set: {
           'voice.mode': 'mono',
           'osc1.wave': 'narrow',
@@ -12729,6 +12781,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc3.wave': 'narrow pulses, reedy.',
           'osc2.freq': 'sharp.',
           'osc3.freq': 'flat.',
+          'mix.osc4On': 'Osc 4 is not needed.',
         },
         listen: 'a reedy, shimmering note.',
       },
@@ -12794,7 +12847,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Warm breath',
         module: 'osc',
-        why: 'A triangle with breath. Osc 2 off, Osc 3 off, Osc 4 off: only one oscillator.',
+        why: 'A triangle with breath.',
         set: {
           'voice.mode': 'mono',
           'osc1.wave': 'tri',
@@ -12808,6 +12861,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'voice.mode': 'one note at a time.',
           'osc1.wave': 'a triangle.',
+          'mix.osc4On': 'only one oscillator.',
           'mix.noise': 'a breath.',
           'noise.colour': 'pink.',
         },
@@ -12816,7 +12870,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Slide and bend',
         module: 'glide',
-        why: 'A soft attack and a glide. GLIDE on, GLIDE knob 3 (180 ms)',
+        why: 'A soft attack and a glide.',
         set: {
           'filter.cutoff': 0,
           'filter.kbd1': true,
@@ -12962,7 +13016,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Light',
         module: 'osc',
-        why: 'Two triangles an octave apart, with breath. Osc 3 off, Osc 4 off: only two oscillators.',
+        why: 'Two triangles an octave apart, with breath.',
         set: {
           'voice.mode': 'mono',
           'osc1.wave': 'tri',
@@ -12981,6 +13035,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc2.range': 'an octave up.',
           'osc2.freq': 'in tune.',
           'mix.osc2': 'quieter.',
+          'mix.osc4On': 'only two oscillators.',
           'mix.noise': 'a little breath.',
         },
         listen: 'a light, airy tone.',
@@ -12988,7 +13043,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Flutter',
         module: 'filter',
-        why: 'A soft filter, quick contours and a short glide. GLIDE on, GLIDE knob 1 (20 ms)',
+        why: 'A soft filter, quick contours and a short glide.',
         set: {
           'filter.cutoff': 0.3,
           'filter.kbd1': true,
@@ -13057,7 +13112,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Round',
         module: 'osc',
-        why: 'A sawtooth and a square. Osc 3 off, Osc 4 off: only two oscillators.',
+        why: 'A sawtooth and a square.',
         set: {
           'voice.mode': 'mono',
           'osc2.wave': 'sq',
@@ -13071,13 +13126,14 @@ export const SOUNDS: SoundSpec[] = [
           'osc2.wave': 'a square.',
           'osc2.range': 'an octave down, for body.',
           'osc2.freq': 'in tune.',
+          'mix.osc4On': 'only two oscillators.',
         },
         listen: 'a round, full tone.',
       },
       {
         title: 'Sing',
         module: 'filter',
-        why: 'A warm, emphasised filter and a glide. GLIDE on, GLIDE knob 2.5 (130 ms)',
+        why: 'A warm, emphasised filter and a glide.',
         set: {
           'filter.cutoff': -0.5,
           'filter.emphasis': 3.5,
@@ -13148,7 +13204,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Fat',
         module: 'osc',
-        why: 'Three sawtooths, one an octave down. Osc 4 off: Osc 4 is not needed.',
+        why: 'Three sawtooths, one an octave down.',
         set: {
           'voice.mode': 'mono',
           'osc1.range': '16',
@@ -13162,6 +13218,7 @@ export const SOUNDS: SoundSpec[] = [
           'voice.mode': 'all three on each note.',
           'osc3.range': 'the note, a copy and an octave down.',
           'osc3.freq': 'a touch apart.',
+          'mix.osc4On': 'Osc 4 is not needed.',
         },
         listen: 'a fat bass.',
       },
@@ -13234,7 +13291,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two sawtooths',
         module: 'osc',
-        why: 'Two sawtooths a hair apart. Osc 3 off, Osc 4 off: only two oscillators.',
+        why: 'Two sawtooths a hair apart.',
         set: {
           'voice.mode': 'mono',
           'osc1.range': '16',
@@ -13247,6 +13304,7 @@ export const SOUNDS: SoundSpec[] = [
           'voice.mode': 'both on each note.',
           'osc2.range': 'an octave down.',
           'osc2.freq': 'a hair sharp.',
+          'mix.osc4On': 'only two oscillators.',
         },
         listen: 'a buzzing bass.',
       },
@@ -13320,7 +13378,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bright',
         module: 'osc',
-        why: 'A square with a sawtooth an octave up. Osc 3 off, Osc 4 off: only two oscillators.',
+        why: 'A square with a sawtooth an octave up.',
         set: {
           'voice.mode': 'mono',
           'osc1.wave': 'sq',
@@ -13334,6 +13392,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc1.wave': 'a square.',
           'osc2.range': 'an octave up.',
           'osc2.freq': 'in tune.',
+          'mix.osc4On': 'only two oscillators.',
         },
         listen: 'a bright, hollow tone.',
       },
@@ -13594,7 +13653,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'High squares',
         module: 'osc',
-        why: 'A square, high, on its own. Osc 2 off, Osc 3 off, Osc 4 off: only one oscillator.',
+        why: 'A square, high, on its own.',
         set: {
           'voice.mode': 'mono',
           'osc1.range': '4',
@@ -13606,6 +13665,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'voice.mode': 'every oscillator on each step.',
           'osc1.wave': 'a square an octave up.',
+          'mix.osc4On': 'only one oscillator.',
         },
         listen: 'a high, hollow beep.',
       },
@@ -13690,7 +13750,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Rasp',
         module: 'osc',
-        why: 'Two sawtooths a hair apart. Osc 3 off, Osc 4 off: only two oscillators.',
+        why: 'Two sawtooths a hair apart.',
         set: {
           'voice.mode': 'mono',
           'osc2.freq': 0.12,
@@ -13700,13 +13760,14 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'voice.mode': 'both on each note.',
           'osc2.freq': 'a hair sharp, like a double stop.',
+          'mix.osc4On': 'only two oscillators.',
         },
         listen: 'a bright, rasping tone.',
       },
       {
         title: 'Bow and slide',
         module: 'filter',
-        why: 'A bright filter, a soft bow and a short glide. GLIDE on, GLIDE knob 1 (20 ms)',
+        why: 'A bright filter, a soft bow and a short glide.',
         set: {
           'filter.cutoff': 0.8,
           'filter.emphasis': 2.5,
@@ -13943,7 +14004,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A kick for the filter',
         module: 'osc',
-        why: 'A triangle at full volume kicks the filter and adds body. Osc 2 off, Osc 3 off, Osc 4 off: only one oscillator.',
+        why: 'A triangle at full volume kicks the filter and adds body.',
         set: {
           'voice.mode': 'mono',
           'osc1.wave': 'tri',
@@ -13956,6 +14017,7 @@ export const SOUNDS: SoundSpec[] = [
           'voice.mode': 'one note at a time.',
           'osc1.wave': 'a triangle.',
           'mix.osc1': 'full.',
+          'mix.osc4On': 'only one oscillator.',
         },
         listen: 'a soft, round tone.',
       },
@@ -14029,7 +14091,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bright',
         module: 'osc',
-        why: 'Two sawtooths and a square. Osc 4 off: Osc 4 is not needed.',
+        why: 'Two sawtooths and a square.',
         set: {
           'voice.mode': 'mono',
           'osc3.wave': 'sq',
@@ -14041,6 +14103,7 @@ export const SOUNDS: SoundSpec[] = [
           'voice.mode': 'all three on each note.',
           'osc3.wave': 'a square.',
           'osc3.freq': 'a touch apart.',
+          'mix.osc4On': 'Osc 4 is not needed.',
         },
         listen: 'a bright, full tone.',
       },
@@ -14120,7 +14183,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Reeds',
         module: 'osc',
-        why: 'Narrow pulses and squares, one per note, with a little air. Osc 4 off: three notes, three oscillators.',
+        why: 'Narrow pulses and squares, one per note, with a little air.',
         set: {
           'voice.mode': 'poly',
           'osc1.wave': 'narrow',
@@ -14133,6 +14196,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'voice.mode': 'one note per oscillator.',
           'osc3.wave': 'reedy.',
+          'mix.osc4On': 'three notes, three oscillators.',
           'mix.noise': 'a little air from the bellows.',
         },
         listen: 'a reedy chord.',
@@ -14192,7 +14256,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Deep',
         module: 'osc',
-        why: 'Two sawtooths two octaves down. Osc 3 off, Osc 4 off: only two oscillators.',
+        why: 'Two sawtooths two octaves down.',
         set: {
           'voice.mode': 'mono',
           'osc1.range': '32',
@@ -14205,6 +14269,7 @@ export const SOUNDS: SoundSpec[] = [
           'voice.mode': 'both on each note.',
           'osc2.range': 'two octaves down.',
           'osc2.freq': 'a hair sharp.',
+          'mix.osc4On': 'only two oscillators.',
         },
         listen: 'a huge, deep note.',
       },
@@ -14617,7 +14682,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Wind',
         module: 'mixer',
-        why: 'Noise and a quiet sawtooth. Osc 2 off, Osc 3 off, Osc 4 off: only one oscillator.',
+        why: 'Noise and a quiet sawtooth.',
         set: {
           'voice.mode': 'mono',
           'mix.osc1': 3,
@@ -14631,6 +14696,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'voice.mode': 'one note at a time.',
           'mix.osc1': 'quiet.',
+          'mix.osc4On': 'only one oscillator.',
           'mix.noise': 'loud.',
           'noise.colour': 'white.',
         },
@@ -14701,7 +14767,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Dark',
         module: 'osc',
-        why: 'A sawtooth and a square an octave down. Osc 3 off, Osc 4 off: only two oscillators.',
+        why: 'A sawtooth and a square an octave down.',
         set: {
           'voice.mode': 'mono',
           'osc2.range': '16',
@@ -14714,13 +14780,14 @@ export const SOUNDS: SoundSpec[] = [
           'voice.mode': 'both on each note.',
           'osc2.wave': 'a square an octave down.',
           'osc2.freq': 'in tune.',
+          'mix.osc4On': 'only two oscillators.',
         },
         listen: 'a dark, bowed tone.',
       },
       {
         title: 'Bowed',
         module: 'filter',
-        why: 'A warm filter, a slow bow and a glide. GLIDE on, GLIDE knob 1.5 (45 ms)',
+        why: 'A warm filter, a slow bow and a glide.',
         set: {
           'filter.cutoff': -1,
           'filter.kbd1': true,
@@ -14806,7 +14873,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Buzz',
         module: 'osc',
-        why: 'Two narrow pulses. Osc 3 off, Osc 4 off: only two oscillators.',
+        why: 'Two narrow pulses.',
         set: {
           'voice.mode': 'mono',
           'osc1.wave': 'narrow',
@@ -14819,13 +14886,14 @@ export const SOUNDS: SoundSpec[] = [
           'voice.mode': 'both on each note.',
           'osc2.wave': 'narrow pulses.',
           'osc2.freq': 'a hair sharp, for a buzzing beat.',
+          'mix.osc4On': 'only two oscillators.',
         },
         listen: 'a bright, buzzing tone.',
       },
       {
         title: 'Pluck and bend',
         module: 'filter',
-        why: 'A sharp, emphasised pluck that rings, and a glide. GLIDE on, GLIDE knob 2 (80 ms)',
+        why: 'A sharp, emphasised pluck that rings, and a glide.',
         set: {
           'filter.cutoff': 0,
           'filter.emphasis': 5,
@@ -14975,7 +15043,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Round',
         module: 'osc',
-        why: 'A triangle with a touch of breath. Osc 2 off, Osc 3 off, Osc 4 off: only one oscillator.',
+        why: 'A triangle with a touch of breath.',
         set: {
           'voice.mode': 'mono',
           'osc1.wave': 'tri',
@@ -14989,6 +15057,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'voice.mode': 'one note at a time.',
           'osc1.wave': 'a triangle.',
+          'mix.osc4On': 'only one oscillator.',
           'mix.noise': 'a touch of breath.',
           'noise.colour': 'pink.',
         },

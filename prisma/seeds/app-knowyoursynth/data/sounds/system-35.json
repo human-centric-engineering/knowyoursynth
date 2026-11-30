@@ -743,7 +743,7 @@
         {
           "title": "An upside-down envelope",
           "module": "env",
-          "why": "The third 911 into the 992’s EXT INPUT, with the attenuator turned anticlockwise, so it pulls the filter down on each note while the second envelope pushes it up.\n- 911 (3) T1 6 · 330 ms\n- 911 (3) T2 7 · 780 ms\n- 911 (3) E SUS 0 · 0.0 V\n- 911 (3) T3 6 · 330 ms\n- 992 SWITCH 4 on\n- 992 ATTENUATOR −5\n- Patch CP35 MULTIPLE A 3 to 911 (3) S-TRIG IN\n- Patch 911 (3) OUT to 992 EXT INPUT\n- Listen for: each note opens, then closes down further than it started before settling.",
+          "why": "The third 911 into the 992’s EXT INPUT, with the attenuator turned anticlockwise, so it pulls the filter down on each note while the second envelope pushes it up. Cable: CP35 MULTIPLE A 3 to 911 (3) S-TRIG IN; 911 (3) OUT to 992 EXT INPUT.\n- 911 (3) T1 6 · 330 ms\n- 911 (3) T2 7 · 780 ms\n- 911 (3) E SUS 0 · 0.0 V\n- 911 (3) T3 6 · 330 ms\n- 992 SWITCH 4 on\n- 992 ATTENUATOR −5\n- Patch CP35 MULTIPLE A 3 to 911 (3) S-TRIG IN\n- Patch 911 (3) OUT to 992 EXT INPUT\n- Listen for: each note opens, then closes down further than it started before settling.",
           "set": {
             "m911_3.t1": 6,
             "m911_3.t2": 7,
