@@ -43,7 +43,7 @@
         {
           "title": "A low ladder filter",
           "module": "filter",
-          "why": "The 24 dB ladder filter takes most of the brightness away, leaving a round, dark body. The next step opens it on each note. CUTOFF 3.5 (about 220 Hz)\n- Cutoff 3.5 · 224 Hz\n- Resonance 3 · 30 %: a little ring at the cutoff, which will give the snap an edge.\n- Keyboard tracking 1:2: the cutoff follows the keys half as far as the pitch, so the high notes of the riff stay bright enough.\n- High pass 3 · 121 Hz: low, so the buzz is gone and you hear the body.\n- Listen for: a much darker, rounder bass.",
+          "why": "The 24 dB ladder filter takes most of the brightness away, leaving a round, dark body. The next step opens it on each note.\n- Cutoff 3.5 · 224 Hz\n- Resonance 3 · 30 %: a little ring at the cutoff, which will give the snap an edge.\n- Keyboard tracking 1:2: the cutoff follows the keys half as far as the pitch, so the high notes of the riff stay bright enough.\n- High pass 3 · 121 Hz: low, so the buzz is gone and you hear the body.\n- Listen for: a much darker, rounder bass.",
           "set": {
             "vcf.cutoff": 3.5,
             "vcf.res": 3,
@@ -294,7 +294,7 @@
         {
           "title": "A bright source and a ringing filter",
           "module": "filter",
-          "why": "A sawtooth gives the filter plenty to work on, and high resonance makes the filter ring wherever its cutoff lands. CUTOFF 4.5 (about 450 Hz)\n- Oscillator 1 waveform Sawtooth\n- Mixer: Oscillator 1 7 · 70 %\n- Cutoff 4.5 · 448 Hz\n- Resonance 7.5 · 75 %: strong, so each new cutoff whistles.\n- Envelope amount 0 · 0.0 oct: the envelope leaves the filter alone; only the cable will move it.\n- High pass 3 · 121 Hz: the middle of the range, so random steps can go either way.\n- Listen for: a held, resonant tone, ready to move.",
+          "why": "A sawtooth gives the filter plenty to work on, and high resonance makes the filter ring wherever its cutoff lands.\n- Oscillator 1 waveform Sawtooth\n- Mixer: Oscillator 1 7 · 70 %\n- Cutoff 4.5 · 448 Hz\n- Resonance 7.5 · 75 %: strong, so each new cutoff whistles.\n- Envelope amount 0 · 0.0 oct: the envelope leaves the filter alone; only the cable will move it.\n- High pass 3 · 121 Hz: the middle of the range, so random steps can go either way.\n- Listen for: a held, resonant tone, ready to move.",
           "set": {
             "osc1.wave": "saw",
             "mix.osc1": 7,
@@ -393,7 +393,7 @@
         {
           "title": "Open the VCA for good",
           "module": "amp",
-          "why": "VCA MODE DRONE leaves the amplifier open, so the drone sounds without a key held. Playing a key only sets the pitch. CUTOFF 5 (about 630 Hz), RESONANCE 3, ENVELOPE AMT 0.\n- VCA mode DRONE\n- Cutoff 5 · 632 Hz\n- Resonance 3 · 30 %: a warm, steady filter that the envelope does not move.\n- Envelope amount 0 · 0.0 oct\n- Reverb mix 5 · 50 % wet: the spring spreads the drone out.\n- Sustain 7 · 70 %\n- Release 3 · 26 ms\n- Listen for: the drone carrying on between notes. Press a key to change its pitch.",
+          "why": "VCA MODE DRONE leaves the amplifier open, so the drone sounds without a key held. Playing a key only sets the pitch.\n- VCA mode DRONE\n- Cutoff 5 · 632 Hz\n- Resonance 3 · 30 %: a warm, steady filter that the envelope does not move.\n- Envelope amount 0 · 0.0 oct\n- Reverb mix 5 · 50 % wet: the spring spreads the drone out.\n- Sustain 7 · 70 %\n- Release 3 · 26 ms\n- Listen for: the drone carrying on between notes. Press a key to change its pitch.",
           "set": {
             "vca.mode": "drone",
             "vcf.cutoff": 5,
@@ -454,7 +454,7 @@
         {
           "title": "Two sawtooths, slightly apart",
           "module": "osc",
-          "why": "Two sawtooths at the same octave, a little out of tune with each other, beat slowly. That gives the lead its width and movement. CUTOFF 5.5 (about 890 Hz), RESONANCE 2.5, ENVELOPE AMT +2.5, KBD TRACK 1:2.\n- Oscillator 1 waveform Sawtooth\n- Oscillator 1 octave 8\n- Oscillator 2 waveform Sawtooth\n- Oscillator 2 octave 8\n- Oscillator 2 frequency 0.12 · +0.1 st: Oscillator 2 a fraction sharp. Too little to sound out of tune, enough to beat.\n- Mixer: Oscillator 1 6 · 60 %\n- Mixer: Oscillator 2 6 · 60 %\n- Cutoff 5.5 · 893 Hz\n- Resonance 2.5 · 25 %\n- Envelope amount 2.5 · +2.7 oct\n- Keyboard tracking 1:2: a half-open filter with a small push at the start of each note.\n- Attack 0 · 2 ms\n- Decay 5.5 · 220 ms\n- Sustain 6 · 60 %\n- Release 4 · 60 ms: the push settles to a held tone.\n- Listen for: a full, gently swirling tone.",
+          "why": "Two sawtooths at the same octave, a little out of tune with each other, beat slowly. That gives the lead its width and movement.\n- Oscillator 1 waveform Sawtooth\n- Oscillator 1 octave 8\n- Oscillator 2 waveform Sawtooth\n- Oscillator 2 octave 8\n- Oscillator 2 frequency 0.12 · +0.1 st: Oscillator 2 a fraction sharp. Too little to sound out of tune, enough to beat.\n- Mixer: Oscillator 1 6 · 60 %\n- Mixer: Oscillator 2 6 · 60 %\n- Cutoff 5.5 · 893 Hz\n- Resonance 2.5 · 25 %\n- Envelope amount 2.5 · +2.7 oct\n- Keyboard tracking 1:2: a half-open filter with a small push at the start of each note.\n- Attack 0 · 2 ms\n- Decay 5.5 · 220 ms\n- Sustain 6 · 60 %\n- Release 4 · 60 ms: the push settles to a held tone.\n- Listen for: a full, gently swirling tone.",
           "set": {
             "osc1.wave": "saw",
             "osc1.oct": "8",
@@ -1831,7 +1831,7 @@
         {
           "title": "High pass after the ladder",
           "module": "patch",
-          "why": "the ladder's output into the high pass. and the high pass into the VCA, in place of the ladder. the bottom of the band, high enough to cut the body away.\n- High pass 6.5 · 983 Hz\n- Reverb mix 1.5 · 15 % wet\n- Patch FILTER OUTPUT to HIGH PASS INPUT\n- Patch HIGH PASS OUTPUT to VCA IN input\n- Listen for: a thin, nasal, telephone-like lead.",
+          "why": "the ladder's output into the high pass. and the high pass into the VCA, in place of the ladder.\n- High pass 6.5 · 983 Hz: the bottom of the band, high enough to cut the body away.\n- Reverb mix 1.5 · 15 % wet\n- Patch FILTER OUTPUT to HIGH PASS INPUT\n- Patch HIGH PASS OUTPUT to VCA IN input\n- Listen for: a thin, nasal, telephone-like lead.",
           "set": {
             "hpf.cutoff": 6.5,
             "rev.mix": 1.5

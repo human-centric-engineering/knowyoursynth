@@ -504,7 +504,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The singing filter, swept',
         module: 'filter',
-        why: 'The 904A rings at REGENERATION 9.5, FIXED CONTROL VOLTAGE −2; the 921 and the first 921B on LO sweep it. 921 SINE and 921B (1) SINE to 904A CONTROL INPUTS 1 and 2; 904A to CP3A-M (1) INPUT 1; CP3A-M to OUTPUT.',
+        why: 'The 904A rings at REGENERATION 9.5, FIXED CONTROL VOLTAGE −2; the 921 and the first 921B on LO sweep it. Cables: 921 SINE and 921B (1) SINE to 904A CONTROL INPUTS 1 and 2; 904A to CP3A-M (1) INPUT 1; CP3A-M to OUTPUT.',
         set: {
           'm904a.regeneration': 9.5,
           'm904a.fixed_cv': -2,

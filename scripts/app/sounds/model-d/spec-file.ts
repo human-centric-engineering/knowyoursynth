@@ -22,7 +22,8 @@ export function modelDSource(specs: SoundSpec[]): string {
  *   npm run check:synths -- model-d --compare
  *
  * \`write-livelier-songs.ts\` writes the riffs of the livelier songs here, and writes this file whole as it does: keep
- * what a sound needs saying in its specs' text, never in a comment, which it would drop. \`write-lane-sounds.ts\`
+ * the specs plain literals, and what a sound needs saying in their text, never in a comment, a helper call or a
+ * shared constant, which it would drop or flatten. \`write-lane-sounds.ts\`
  * writes the lane sounds' patterns into their batches. See \`.context/app/sound-specs.md\`.
  */
 import type { Preset } from '@/lib/app/synths/contract';

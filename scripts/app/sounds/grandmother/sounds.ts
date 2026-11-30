@@ -57,7 +57,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A low ladder filter',
         module: 'filter',
-        why: 'The 24 dB ladder filter takes most of the brightness away, leaving a round, dark body. The next step opens it on each note. CUTOFF 3.5 (about 220 Hz)',
+        why: 'The 24 dB ladder filter takes most of the brightness away, leaving a round, dark body. The next step opens it on each note.',
         set: {
           'vcf.cutoff': 3.5,
           'vcf.res': 3,
@@ -361,7 +361,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A bright source and a ringing filter',
         module: 'filter',
-        why: 'A sawtooth gives the filter plenty to work on, and high resonance makes the filter ring wherever its cutoff lands. CUTOFF 4.5 (about 450 Hz)',
+        why: 'A sawtooth gives the filter plenty to work on, and high resonance makes the filter ring wherever its cutoff lands.',
         set: {
           'osc1.wave': 'saw',
           'mix.osc1': 7,
@@ -481,7 +481,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Open the VCA for good',
         module: 'amp',
-        why: 'VCA MODE DRONE leaves the amplifier open, so the drone sounds without a key held. Playing a key only sets the pitch. CUTOFF 5 (about 630 Hz), RESONANCE 3, ENVELOPE AMT 0.',
+        why: 'VCA MODE DRONE leaves the amplifier open, so the drone sounds without a key held. Playing a key only sets the pitch.',
         set: {
           'vca.mode': 'drone',
           'vcf.cutoff': 5,
@@ -546,7 +546,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two sawtooths, slightly apart',
         module: 'osc',
-        why: 'Two sawtooths at the same octave, a little out of tune with each other, beat slowly. That gives the lead its width and movement. CUTOFF 5.5 (about 890 Hz), RESONANCE 2.5, ENVELOPE AMT +2.5, KBD TRACK 1:2.',
+        why: 'Two sawtooths at the same octave, a little out of tune with each other, beat slowly. That gives the lead its width and movement.',
         set: {
           'osc1.wave': 'saw',
           'osc1.oct': '8',
@@ -2118,10 +2118,13 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'High pass after the ladder',
         module: 'patch',
-        why: "the ladder's output into the high pass. and the high pass into the VCA, in place of the ladder. the bottom of the band, high enough to cut the body away.",
+        why: "the ladder's output into the high pass. and the high pass into the VCA, in place of the ladder.",
         set: {
           'hpf.cutoff': 6.5,
           'rev.mix': 1.5,
+        },
+        notes: {
+          'hpf.cutoff': 'the bottom of the band, high enough to cut the body away.',
         },
         cables: [
           ['j.filter_out', 'j.hp_in'],

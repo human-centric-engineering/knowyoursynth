@@ -19,7 +19,7 @@ import type {
   SynthDef,
   SynthModule,
 } from '@/lib/app/synths/contract';
-import { formatValue, presetState } from '@/lib/app/synths/lib/patch';
+import { displayName, formatValue, presetState } from '@/lib/app/synths/lib/patch';
 
 /** One step of a sound, before its readouts are written. */
 export interface StepSpec {
@@ -104,8 +104,12 @@ function isUi(def: SynthDef, id: string): boolean {
 export function readout(def: SynthDef, id: string, v: ControlValue, values: ControlValues): string {
   const c = def.controls.find((x) => x.id === id);
   if (!c) throw new Error(`${def.id}: no control ${id}`);
-  // a label printed on two lines on the panel (`CUTOFF` over `FREQUENCY`) is one name
-  const name = (c.name ?? c.label ?? id).replace(/\s*\n\s*/g, ' ');
+  // The panel's own name for it (`displayName`): a label printed on two lines (`CUTOFF` over `FREQUENCY`) as one, and
+  // one several controls share (three `VOLUME`s) with what tells them apart, in brackets as a readout's `·` is its
+  // value's: `VOLUME (mixer osc 1)`.
+  const name = displayName(def, c)
+    .replace(/\s*\n\s*/g, ' ')
+    .replace(/ · (.+)$/, ' ($1)');
   if (c.kind === 'bool') {
     // a button lights when on, by its printed name (`GLIDE ON lit`); a switch (slide, rocker, toggle) is just on,
     // and one named for its on (`Osc 1 on`) says it once: `Osc 1 on`, `Osc 1 off`

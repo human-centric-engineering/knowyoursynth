@@ -36,6 +36,11 @@ export function splitNote(line: string): { head: string; note: string } {
     if (/^[\d+\u2212-]/.test(rest) && !hasProse(rest.split(/(?<=\S): /)[0])) continue;
     // a module's settings after its name (`911 (1): T1 0, T2 10`) are more of the head: the note is after them
     if (READOUT_START.test(rest) && !hasProse(rest.split(/(?<=\S): /)[0])) continue;
+    // settings to the first full stop, then prose (`VOLUME 7 each: 3 and 4 off. Two equal saws`): the settings are
+    // more of the head, the prose the note
+    const run = /^([^.:]*?\d[^.:]*?)\.\s+(\S.*)$/.exec(rest);
+    if (run && !hasProse(run[1]))
+      return { head: `${line.slice(0, at)}: ${run[1]}`, note: run[2].trim() };
     return { head: line.slice(0, at), note: rest.trim() };
   }
   return { head: line, note: '' };
@@ -43,7 +48,10 @@ export function splitNote(line: string): { head: string; note: string } {
 
 /** Whether text holds a word of prose: lower-case, three letters or more (`as loud as`), not a unit or `at`. */
 const hasProse = (text: string): boolean =>
-  (text.match(/\b[a-z]{3,}\b/g) ?? []).some((w) => !UNITS.has(w));
+  (text.match(/\b[a-z]{3,}\b/g) ?? []).some((w) => !UNITS.has(w) && !SETTING_WORDS.has(w));
+
+/** Words a list of settings is made of, which are not prose (`3 and 4 off`). */
+const SETTING_WORDS = new Set(['and', 'off', 'each', 'all', 'both', 'lit']);
 
 /** Units a readout prints after its number, which are not prose (`7 semitones`). */
 const UNITS = new Set([
@@ -163,6 +171,8 @@ const leftover = (text: string, known: string[], labels: string[] = []): string[
   const k = new Set([...PLAIN, ...names]);
   // the panel's own text (LOUD DECAY), only as a label is written, with a capital: `loud` in prose is prose
   const printed = new Set(labels.flatMap(words));
+  // a prefix of the line's own controls' names only, not of every name on the panel (`Low` is not every LOW PASS)
+  const prefixes = [...new Set(known.flatMap(words))].filter((x) => !PLAIN.has(x));
   // The hand abbreviates: `Osc` for OSCILLATOR (a prefix), `amt` for AMOUNT, `saw` for Sawtooth. A prefix only of a
   // name, and only written as a label is, with a capital (`Osc 1`): `loud` in prose is not LOUDNESS.
   const knows = (t: string) => {
@@ -171,7 +181,7 @@ const leftover = (text: string, known: string[], labels: string[] = []): string[
       k.has(w) ||
       k.has(ABBREV[w] ?? '') ||
       (/^\p{Lu}/u.test(t) && printed.has(w)) ||
-      (/^\p{Lu}/u.test(t) && [...names].some((x) => x.length > w.length && x.startsWith(w)))
+      (/^\p{Lu}/u.test(t) && prefixes.some((x) => x.length > w.length && x.startsWith(w)))
     );
   };
   return (text.match(/\p{L}{3,}/gu) ?? []).filter((t) => !knows(t)).map((t) => t.toLowerCase());
@@ -229,18 +239,21 @@ const strayNumbers = (text: string, known: string[]): string[] => {
   // by value, so the hand's `6.0` is the writer's `6`
   const nums = (t: string) => (t.match(/\d+(?:\.\d+)?/g) ?? []).map(Number);
   const k = known.flatMap(nums);
-  // A value the hand rounded (`about 105 Hz` for the panel's 106 Hz) is the same value, to the hand's own precision:
-  // within a unit of its last figure, or, for a round number, within a tenth of the place its zeros start (1400 for
-  // 1390, but not 1000 for 1040).
-  const unit = (s: string): number => {
-    const dot = s.indexOf('.');
-    if (dot >= 0) return 10 ** -(s.length - dot - 1);
-    const zeros = s.length - s.replace(/0+$/, '').length;
-    return zeros ? 10 ** (zeros - 1) : 1;
-  };
+  // A value the hand rounded is the same value: a figure with decimals within a unit of its last place, a whole
+  // number within one (`about 105 Hz` for a readout's 106 Hz), a round number when the readout rounds to it at its
+  // zeros and is within 5 % of it (1400 for 1390, 1000 for 1040; not 1000 for 1060, nor for 500).
   const near = (s: string) => {
     const n = Number(s);
-    return k.some((x) => x === n || (Math.abs(x) >= 10 && Math.abs(n - x) <= unit(s)));
+    return k.some((x) => {
+      if (x === n) return true;
+      if (Math.abs(x) < 10) return false;
+      const dot = s.indexOf('.');
+      if (dot >= 0) return Math.abs(n - x) <= 10 ** -(s.length - dot - 1);
+      const zeros = s.length - s.replace(/0+$/, '').length;
+      if (!zeros) return Math.abs(n - x) <= 1;
+      const place = 10 ** zeros;
+      return Math.round(x / place) * place === n && Math.abs(n - x) <= 0.05 * Math.abs(x);
+    });
   };
   return (text.match(/\d+(?:\.\d+)?/g) ?? []).filter((n) => !near(n));
 };
@@ -321,7 +334,11 @@ export function toStepSpec(
       l.startsWith('- Cables: ') ||
       (pairs.length > 0 &&
         / to | from /.test(l) &&
-        !leftover(splitNote(l).head, cableWords).length) ||
+        !leftover(splitNote(l).head, cableWords).length &&
+        // a control's readout is not a cable, though it names a jack (`FILTER CUTOFF to 5`)
+        !ids.some((id) =>
+          namesOf(def, id).some((n) => hasWords(splitNote(l).head.toLowerCase(), n))
+        )) ||
       (namesCable(def, splitNote(l).head, pairs) && !isReadout(splitNote(l).head))
     ) {
       const { head, note } = splitNote(l);
