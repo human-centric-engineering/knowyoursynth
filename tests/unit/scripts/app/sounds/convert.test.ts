@@ -365,8 +365,33 @@ describe('toStepSpec', () => {
       why: 'One.\n- D 2.5 s: a slow fall\n- about 2.6 s, D: still',
       set: { 'ch1.fd': 8 },
     };
-    const { spec } = toStepSpec(cs80, st, at(cs80, st));
+    const { spec, moved } = toStepSpec(cs80, st, at(cs80, st));
     expect(spec.notes).toEqual({ 'ch1.fd': 'a slow fall' });
+    // `about 2.6 s` is not the 2.5 s readout's rounding (one place, one unit): the line is kept
+    expect(moved).toEqual(['about 2.6 s, D: still']);
+  });
+
+  it('drops a line that is only a switch’s setting as the panel prints it', () => {
+    const j4 = defOf('jupiter-4');
+    const st: PresetStep = {
+      title: 'Uni',
+      module: 'mode',
+      why: 'Unison.\n- UNISON 1.',
+      set: { 'kbd.assign': 'uni1' },
+    };
+    expect(toStepSpec(j4, st, at(j4, st))).toMatchObject({ spec: { why: 'Unison.' }, moved: [] });
+  });
+
+  it('takes a position only after the control’s own label, not any capital word', () => {
+    // LFO 5, VCF 3 gives the values swapped: neither label is the other control's
+    const j4 = defOf('jupiter-4');
+    const st: PresetStep = {
+      title: 'Swap',
+      module: 'mod',
+      why: 'Swap.\n- WOBBLE 5, SWEEP 3: a slow wobble',
+      set: { 'env_a.attack': 3, 'env_a.decay': 5 },
+    };
+    expect(toStepSpec(j4, st, at(j4, st)).moved).toEqual(['WOBBLE 5, SWEEP 3: a slow wobble']);
   });
 
   it('takes prose that opens with A for prose, not a shorthand label', () => {

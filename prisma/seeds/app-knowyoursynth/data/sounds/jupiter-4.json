@@ -191,7 +191,7 @@
         {
           "title": "Stack the voices",
           "module": "mode",
-          "why": "KEY ASSIGNMENT at UNISON 1 is where the weight comes from: all four voices play the same key. UNISON 1: one note at a time, four voices on it, slightly detuned against each other.\n- Key assignment UNISON 1\n- Sub-oscillator on: a square an octave under the VCO.\n- Listen for: a thick, slowly churning note. Turn back to POLY 1 to hear how thin one voice is.",
+          "why": "KEY ASSIGNMENT at UNISON 1 is where the weight comes from: all four voices play the same key.\n- Key assignment UNISON 1: one note at a time, four voices on it, slightly detuned against each other.\n- Sub-oscillator on: a square an octave under the VCO.\n- Listen for: a thick, slowly churning note. Turn back to POLY 1 to hear how thin one voice is.",
           "set": {
             "kbd.assign": "uni1",
             "vco.sub": true
@@ -649,7 +649,7 @@
         {
           "title": "A reedy pulse with breath",
           "module": "osc",
-          "why": "A pulse at 40 % sounds reedy, and noise adds the breath. UNISON 1: one note at a time, four voices thick.\n- VCO waveform Pulse\n- Pulse width 3 · 40 % / 30 %: the second of the four steps.\n- Noise on: a hiss under the tone.\n- Key assignment UNISON 1\n- Listen for: a nasal, slightly breathy line.",
+          "why": "A pulse at 40 % sounds reedy, and noise adds the breath.\n- VCO waveform Pulse\n- Pulse width 3 · 40 % / 30 %: the second of the four steps.\n- Noise on: a hiss under the tone.\n- Key assignment UNISON 1: one note at a time, four voices thick.\n- Listen for: a nasal, slightly breathy line.",
           "set": {
             "vco.waveform": "pulse",
             "vco.pw": 3,
@@ -866,7 +866,7 @@
         {
           "title": "A fat single line",
           "module": "mode",
-          "why": "UNISON 1 puts all four voices on one note, and portamento slides between notes. UNISON 1.\n- Key assignment UNISON 1\n- Portamento time 2.5 · 75 ms / oct\n- Portamento switch on\n- LPF cutoff 7 · 2.2 kHz: bright with a little edge.\n- Resonance 2.5 · 25 %\n- Listen for: a thick lead that glides.",
+          "why": "UNISON 1 puts all four voices on one note, and portamento slides between notes.\n- Key assignment UNISON 1\n- Portamento time 2.5 · 75 ms / oct\n- Portamento switch on\n- LPF cutoff 7 · 2.2 kHz: bright with a little edge.\n- Resonance 2.5 · 25 %\n- Listen for: a thick lead that glides.",
           "set": {
             "kbd.assign": "uni1",
             "kbd.portamento": 2.5,
@@ -1279,7 +1279,7 @@
         {
           "title": "All voices on one note",
           "module": "mode",
-          "why": "UNISON 1 makes the lead thick enough to cut through. UNISON 1.\n- Key assignment UNISON 1\n- Sub-oscillator on: extra weight.\n- LPF cutoff 7.2 · 2.5 kHz\n- Resonance 3 · 30 %\n- VCF envelope amount 3 · 30 %\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 5.5 · 570 ms\n- Filter envelope sustain 6 · 60 %\n- Filter envelope release 4 · 200 ms\n- Listen for: a fat, bright lead with a slight bite on each note.",
+          "why": "UNISON 1 makes the lead thick enough to cut through.\n- Key assignment UNISON 1\n- Sub-oscillator on: extra weight.\n- LPF cutoff 7.2 · 2.5 kHz\n- Resonance 3 · 30 %\n- VCF envelope amount 3 · 30 %\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 5.5 · 570 ms\n- Filter envelope sustain 6 · 60 %\n- Filter envelope release 4 · 200 ms\n- Listen for: a fat, bright lead with a slight bite on each note.",
           "set": {
             "kbd.assign": "uni1",
             "vco.sub": true,

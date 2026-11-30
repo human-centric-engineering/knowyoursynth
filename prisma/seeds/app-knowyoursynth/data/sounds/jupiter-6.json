@@ -326,7 +326,7 @@
         {
           "title": "One note at a time, sliding",
           "module": "mode",
-          "why": "A lead plays one line, and a slide between notes sounds like a bent guitar string.\n- SOLO lit: one note at a time; the last key wins.\n- PORTAMENTO lit: each note slides from the last.\n- Glide time 2.5 · 100 ms/oct\n- Listen for: overlapping notes slide into each other and the sweep starts again on each.",
+          "why": "A lead plays one line, and a slide between notes sounds like a bent guitar string. PORTAMENTO lit, TIME 2.5 (0.10 s an octave)\n- SOLO lit: one note at a time; the last key wins.\n- PORTAMENTO lit: each note slides from the last.\n- Glide time 2.5 · 100 ms/oct\n- Listen for: overlapping notes slide into each other and the sweep starts again on each.",
           "set": {
             "voice.solo": true,
             "glide.porta": true,
@@ -1269,7 +1269,7 @@
         {
           "title": "Polyphonic portamento",
           "module": "glide",
-          "why": "Every voice slides from its last note. POLY-2 lit: on the hardware POLY-2 keeps a key on the same voice, which suits glide.\n- PORTAMENTO lit\n- Glide time 4 · 260 ms/oct\n- Assign mode POLY-2\n- Listen for: chords that bend into each other.",
+          "why": "Every voice slides from its last note. PORTAMENTO lit, TIME 4 (0.26 s an octave). POLY-2 lit: on the hardware POLY-2 keeps a key on the same voice, which suits glide.\n- PORTAMENTO lit\n- Glide time 4 · 260 ms/oct\n- Assign mode POLY-2\n- Listen for: chords that bend into each other.",
           "set": {
             "glide.porta": true,
             "glide.time": 4,

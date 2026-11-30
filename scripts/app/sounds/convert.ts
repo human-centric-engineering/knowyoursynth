@@ -96,14 +96,11 @@ function nameGroups(def: SynthDef, id: string): string[][] {
       .sort((a, b) => b.length - a.length);
   const printed = clean([c?.name, c?.label?.replace(/\n/g, ' ')]);
   // `envMod` reads `env mod`
-  const tail = id
-    .split('.')
-    .pop()
-    ?.replace(/([a-z])([A-Z])/g, '$1 $2')
-    .replace(/([a-zA-Z])(\d)/g, '$1 $2')
-    .replace(/(\d)([a-zA-Z])/g, '$1 $2')
-    .replace(/[_-]/g, ' ');
-  return [printed, clean([tail])];
+  const last = id.split('.').pop() ?? '';
+  const camel = last.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[_-]/g, ' ');
+  // joined as the hand may write it (`VCO1 6`), and split (`VCO 1`)
+  const split = camel.replace(/([a-zA-Z])(\d)/g, '$1 $2').replace(/(\d)([a-zA-Z])/g, '$1 $2');
+  return [printed, clean([camel, split])];
 }
 
 /** Whether `text` holds `name` as whole words: `in` is not in `Lines`. */
@@ -216,7 +213,9 @@ function knownOf(def: SynthDef, id: string, v: unknown, values?: ControlValues):
   // its options as the panel prints them, and their own values, which a lesson written before a control had names
   // for them printed (`Key assignment uni1`)
   const options =
-    c && 'options' in c ? (c.options ?? []).flatMap((o) => [o.label ?? '', String(o.v)]) : [];
+    c && 'options' in c
+      ? (c.options ?? []).flatMap((o) => (o.label ? [o.label] : [String(o.v)]))
+      : [];
   let shown = '';
   if (values && (typeof v === 'number' || typeof v === 'string' || typeof v === 'boolean'))
     shown = readout(def, id, v, values);
@@ -247,8 +246,8 @@ const escapeRe = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 /** The numbers a piece of text holds that none of `known` prints: a value the writer will not print again. */
 const strayNumbers = (text: string, known: string[]): string[] => {
-  // a whole number one off a readout is the hand's rounding only where it says so (`about 105 Hz`)
-  const approx = /\babout\b/i.test(text);
+  // a figure is the hand's rounding of a readout only where it says so, right before it (`about 105 Hz`)
+  const rounded = new Set([...text.matchAll(/\babout\s+(\d+(?:\.\d+)?)/gi)].map((m) => m[1]));
   // by value, so the hand's `6.0` is the writer's `6`
   const nums = (t: string) => (t.match(/\d+(?:\.\d+)?/g) ?? []).map(Number);
   const k = known.flatMap(nums);
@@ -257,6 +256,7 @@ const strayNumbers = (text: string, known: string[]): string[] => {
   // zeros and is within 5 % of it (1400 for 1390, 1000 for 1040; not 1000 for 1060, nor for 500).
   const near = (s: string) => {
     const n = Number(s);
+    const approx = rounded.has(s);
     return k.some((x) => {
       if (x === n) return true;
       const dot = s.indexOf('.');
@@ -314,7 +314,10 @@ function biggestGroup(ids: string[]): string[] {
  * which the writer prints again from the definition. Their words still count (`(9.3 steps a second)` is kept).
  */
 const unbracketed = (text: string): string =>
-  text.replace(/\(([^)]*)\)/g, (_, inner: string) => inner.replace(/[\d.]+/g, ''));
+  text.replace(
+    /\(\s*(?:about\s+)?[+\u2212-]?[\d.]+\s*(?:ms|s|Hz|kHz|%|st|dB|oct|V|cents)?\s*\)/g,
+    ''
+  );
 
 /** A jack's names, as a line about a cable may print them. */
 const jackNames = (def: SynthDef, id: string): string[] => {
@@ -491,17 +494,45 @@ export function toStepSpec(
       return (byNumber || bySetting) && tokens(id).some((w) => hasWords(head.toLowerCase(), w));
     });
     if (given.length) return given[given.length - 1];
+    // a line that is only a switch's setting, as the panel prints it (`UNISON 1.`)
+    const bare = head
+      .replace(/^-\s*/, '')
+      .replace(/[.!]+$/, '')
+      .trim()
+      .toLowerCase();
+    const setting = on.find((id) => {
+      const c = def.controls.find((x) => x.id === id);
+      const v = st.set?.[id];
+      return (
+        c?.kind === 'enum' && typeof v === 'string' && formatValue(c, v, at).toLowerCase() === bare
+      );
+    });
+    if (setting) return setting;
     // A line in the panel's printed shorthand (`VCA A 0, D 4.5 (280 ms), S 3, R 3.5`), where the controls carry long
     // names the text does not use: every word and number already the step's or the panel's, and the positions of two
     // or more of its controls given; the last of them.
     // Each position must follow a short label in capitals (`D 4.5`), two or more distinct ones; and where two groups
     // of controls match (both envelopes' A D S R), the larger is the line's.
-    const atLabel = (v: number) =>
-      new RegExp(`(?:^|[\\s,(])[A-Z][A-Z0-9-]{0,4} ${escapeRe(String(v))}(?![\\d.])`).test(head);
+    // the label must be the control's own: a word of its name or label, or a word's initial (`D` for decay)
+    const ownLabels = (id: string): string[] => {
+      const c = def.controls.find((x) => x.id === id);
+      const ws = [c?.name, c?.label]
+        .filter((x): x is string => !!x)
+        .flatMap((x) => x.replace(/\n/g, ' ').split(/[\s()]+/))
+        .filter((w) => /\p{L}/u.test(w));
+      return [...ws, ...ws.map((w) => w.charAt(0).toUpperCase())];
+    };
+    const atLabel = (id: string, v: number) =>
+      ownLabels(id).some((w) =>
+        new RegExp(
+          `(?:^|[\\s,(])${escapeRe(w)} ${escapeRe(String(v))}(?![\\d.])`,
+          w.length > 1 ? 'i' : ''
+        ).test(head)
+      );
     const byPosition = biggestGroup(
       on.filter((id) => {
         const v = st.set?.[id];
-        return typeof v === 'number' && atLabel(v);
+        return typeof v === 'number' && atLabel(id, v);
       })
     );
     const distinct = new Set(byPosition.map((id) => st.set?.[id]));
@@ -576,7 +607,7 @@ export function toStepSpec(
       // on a control no line names, so a later line's own note stays with it
       // (when every one is named on a line of its own, that line's note is the control's: this one goes to the intro)
       // (a control named on a line already read is free to take it: no later line of its own will want the place)
-      const unnamed = biggestGroup(byValue).filter((id) => !named.has(id) || lineOf[id] < k);
+      const unnamed = biggestGroup(byValue.filter((id) => !named.has(id) || lineOf[id] < k));
       if (note) {
         if (unnamed.length) place(unnamed, note, move);
         else move(note);
