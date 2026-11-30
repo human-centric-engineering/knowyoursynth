@@ -106,9 +106,18 @@ export function readout(def: SynthDef, id: string, v: ControlValue, values: Cont
   // The panel's own name for it (`displayName`): a label printed on two lines (`CUTOFF` over `FREQUENCY`) as one, and
   // one several controls share (three `VOLUME`s) with what tells them apart, in brackets as a readout's `·` is its
   // value's: `VOLUME (mixer osc 1)`.
-  const name = displayName(def, c)
+  const shownName = displayName(def, c)
     .replace(/\s*\n\s*/g, ' ')
     .replace(/ · (.+)$/, ' ($1)');
+  // and how the panel shows it, when its name does not (`panelHint`), in the name's own brackets if it has some
+  // (`Amplifier after-sound (release, ПОСЛЕЗВУЧ.)`, `Filter mod source (envelope, right switch)`)
+  const printed = c.panelHint?.replace(/\s*\n\s*/g, ' ');
+  const name =
+    !printed || shownName.includes(printed)
+      ? shownName
+      : /\)$/.test(shownName)
+        ? shownName.replace(/\)$/, `, ${printed})`)
+        : `${shownName} (${printed})`;
   if (c.kind === 'bool') {
     // a button lights when on, by its printed name (`GLIDE ON lit`); a switch (slide, rocker, toggle) is just on,
     // and one named for its on (`Osc 1 on`) says it once: `Osc 1 on`, `Osc 1 off`

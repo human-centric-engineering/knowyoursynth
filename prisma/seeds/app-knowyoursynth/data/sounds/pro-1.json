@@ -32,7 +32,7 @@
         {
           "title": "Saw and pulse together",
           "module": "osc",
-          "why": "Oscillator A gets two waveforms at once, which most synths cannot do, and Oscillator B is set up as a second saw to widen it. Together they give a bright, full riff tone with plenty of harmonics for the filter to work on. Osc B sawtooth only, FREQUENCY +0.1 st.\n- Osc A sawtooth on: the saw is the buzz, the pulse adds a hollow body underneath. Each wave has its own switch, so both play and are added together.\n- Osc A pulse on\n- PULSE WIDTH (osc A pw) 5 · 50 %: a square wave, the roundest and most hollow the pulse gets. Moving it towards 0 or 10 would make it thinner and more nasal.\n- OCTAVE (osc A) 2\n- Sync off\n- Osc B sawtooth on\n- Osc B triangle off\n- Osc B pulse off\n- OCTAVE (osc B) 2: the middle of the four octave settings (0 lowest, 3 highest), a normal riff register.\n- FREQUENCY (osc B) 0.1 · +0.1 st: a plain saw tuned a hair sharp, so the two beat gently. B stays silent until the next step turns it up in the mixer.\n- Listen for: switch Osc A pulse off and on while holding a note; the tone goes thinner and buzzier without it.",
+          "why": "Oscillator A gets two waveforms at once, which most synths cannot do, and Oscillator B is set up as a second saw to widen it. Together they give a bright, full riff tone with plenty of harmonics for the filter to work on.\n- Osc A sawtooth on: the saw is the buzz, the pulse adds a hollow body underneath. Each wave has its own switch, so both play and are added together.\n- Osc A pulse on\n- PULSE WIDTH (osc A pw) 5 · 50 %: a square wave, the roundest and most hollow the pulse gets. Moving it towards 0 or 10 would make it thinner and more nasal.\n- OCTAVE (osc A) 2\n- Sync off\n- Osc B sawtooth on\n- Osc B triangle off\n- Osc B pulse off\n- OCTAVE (osc B) 2: the middle of the four octave settings (0 lowest, 3 highest), a normal riff register.\n- FREQUENCY (osc B) 0.1 · +0.1 st: a plain saw tuned a hair sharp, so the two beat gently. B stays silent until the next step turns it up in the mixer.\n- Listen for: switch Osc A pulse off and on while holding a note; the tone goes thinner and buzzier without it.",
           "set": {
             "oscA.saw": true,
             "oscA.pulse": true,
@@ -402,7 +402,7 @@
         {
           "title": "Let the LFO move both pulse widths",
           "module": "mod",
-          "why": "The LFO (low-frequency oscillator) is a slow wave used to move other settings. Here it moves the pulse width of both oscillators through the modulation section, which the ear hears as several detuned oscillators. LFO triangle only.\n- LFO triangle on: a smooth up-and-down, right for PWM.\n- LFO sawtooth off\n- LFO pulse off\n- FREQUENCY (lfo rate) 4.2 · 0.96 Hz: a little under one cycle a second. Slower sounds like an ensemble; faster starts to sound like vibrato.\n- AMOUNT LFO 6: how far the width swings, always on. Too much and the pulse gets so thin at each end that the sound seems to drop out.\n- LFO route DIRECT\n- To OSC A PW DIR\n- To OSC B PW DIR: both pulse widths listen to the DIRECT bus.\n- Listen for: the tone starts to shimmer and swirl straight away. Set AMOUNT LFO to 0 and back to hear it go flat.",
+          "why": "The LFO (low-frequency oscillator) is a slow wave used to move other settings. Here it moves the pulse width of both oscillators through the modulation section, which the ear hears as several detuned oscillators.\n- LFO triangle on: a smooth up-and-down, right for PWM.\n- LFO sawtooth off\n- LFO pulse off\n- FREQUENCY (lfo rate) 4.2 · 0.96 Hz: a little under one cycle a second. Slower sounds like an ensemble; faster starts to sound like vibrato.\n- AMOUNT LFO 6: how far the width swings, always on. Too much and the pulse gets so thin at each end that the sound seems to drop out.\n- LFO route DIRECT\n- To OSC A PW DIR\n- To OSC B PW DIR: both pulse widths listen to the DIRECT bus.\n- Listen for: the tone starts to shimmer and swirl straight away. Set AMOUNT LFO to 0 and back to hear it go flat.",
           "set": {
             "lfo.tri": true,
             "lfo.saw": false,
@@ -616,7 +616,7 @@
         {
           "title": "LFO sweeps the filter",
           "module": "mod",
-          "why": "The LFO (low-frequency oscillator) is a slow wave. Sent through the modulation section to the filter cutoff, it sweeps the brightness up and down to make a wobble. LFO triangle only, FREQUENCY 5 (1.55 Hz).\n- LFO triangle on\n- LFO sawtooth off\n- LFO pulse off\n- FREQUENCY (lfo rate) 5 · 1.55 Hz: a smooth sweep about one and a half times a second. This is the speed the wobble ends up at later.\n- AMOUNT LFO 6.5\n- LFO route DIRECT\n- To FILTER DIR: how deep the wobble is, sent on the DIRECT bus (always on) to the cutoff.\n- CUTOFF 4.5 · 448 Hz: the centre the LFO swings around, fairly dark.\n- RESONANCE 5: a peak at the cutoff, so it sounds like “wow-wow” rather than a volume change.\n- ENVELOPE AMOUNT 1\n- KEYBOARD AMOUNT 5: the filter envelope barely touches the cutoff; the cutoff follows the keys half way.\n- Listen for: a steady, even wobble on a held note.",
+          "why": "The LFO (low-frequency oscillator) is a slow wave. Sent through the modulation section to the filter cutoff, it sweeps the brightness up and down to make a wobble.\n- LFO triangle on\n- LFO sawtooth off\n- LFO pulse off\n- FREQUENCY (lfo rate) 5 · 1.55 Hz: a smooth sweep about one and a half times a second. This is the speed the wobble ends up at later.\n- AMOUNT LFO 6.5\n- LFO route DIRECT\n- To FILTER DIR: how deep the wobble is, sent on the DIRECT bus (always on) to the cutoff.\n- CUTOFF 4.5 · 448 Hz: the centre the LFO swings around, fairly dark.\n- RESONANCE 5: a peak at the cutoff, so it sounds like “wow-wow” rather than a volume change.\n- ENVELOPE AMOUNT 1\n- KEYBOARD AMOUNT 5: the filter envelope barely touches the cutoff; the cutoff follows the keys half way.\n- Listen for: a steady, even wobble on a held note.",
           "set": {
             "lfo.tri": true,
             "lfo.saw": false,
@@ -933,7 +933,7 @@
         {
           "title": "Two pulse waves, an octave apart",
           "module": "osc",
-          "why": "Two pulse waves and no saw: a square for the hollow body and a narrower pulse an octave up for edge. This is the core of a clean, bright pop lead. Osc B pulse only, PULSE WIDTH 2.5 (27 %).\n- Osc A sawtooth off\n- Osc A pulse on: a square wave with the saw off, hollow like a clarinet. Move it away from 5 and the lead gets thinner and more nasal.\n- PULSE WIDTH (osc A pw) 5 · 50 %\n- OCTAVE (osc A) 2\n- Sync off: normal lead register, running freely.\n- Osc B sawtooth off\n- Osc B triangle off\n- Osc B pulse on\n- PULSE WIDTH (osc B pw) 2.5 · 27 %: a narrow pulse, so B adds edge rather than body.\n- OCTAVE (osc B) 3: an octave higher, a hair sharp, so the pair drift slowly against each other.\n- FREQUENCY (osc B) 0.05 · +0.1 st\n- Osc B low frequency NORMAL: B plays at audio rate and follows the keys.\n- Osc B keyboard on\n- Listen for: a hollow square. B is still at 0 in the mixer; the next step brings it in.",
+          "why": "Two pulse waves and no saw: a square for the hollow body and a narrower pulse an octave up for edge. This is the core of a clean, bright pop lead.\n- Osc A sawtooth off\n- Osc A pulse on: a square wave with the saw off, hollow like a clarinet. Move it away from 5 and the lead gets thinner and more nasal.\n- PULSE WIDTH (osc A pw) 5 · 50 %\n- OCTAVE (osc A) 2\n- Sync off: normal lead register, running freely.\n- Osc B sawtooth off\n- Osc B triangle off\n- Osc B pulse on\n- PULSE WIDTH (osc B pw) 2.5 · 27 %: a narrow pulse, so B adds edge rather than body.\n- OCTAVE (osc B) 3: an octave higher, a hair sharp, so the pair drift slowly against each other.\n- FREQUENCY (osc B) 0.05 · +0.1 st\n- Osc B low frequency NORMAL: B plays at audio rate and follows the keys.\n- Osc B keyboard on\n- Listen for: a hollow square. B is still at 0 in the mixer; the next step brings it in.",
           "set": {
             "oscA.saw": false,
             "oscA.pulse": true,
@@ -1333,7 +1333,7 @@
         {
           "title": "Pulse on top, saw an octave below",
           "module": "osc",
-          "why": "A pulse on top and a saw an octave below give a low bass with both pitch definition and weight. Osc B sawtooth only, OCTAVE 0.\n- Osc A sawtooth off\n- Osc A pulse on\n- PULSE WIDTH (osc A pw) 4 · 41 %: with the saw off, slightly narrower than a square (5), giving a slightly nasal, reedy colour.\n- OCTAVE (osc A) 1\n- FREQUENCY (osc A) 0 · 0 st\n- Sync off\n- Osc B sawtooth on: an octave below A, for weight. FREQUENCY +0.1 st tunes it a touch sharp.\n- Osc B triangle off\n- Osc B pulse off\n- OCTAVE (osc B) 0: bass register, in tune, running freely.\n- FREQUENCY (osc B) 0.08 · +0.1 st\n- Osc B low frequency NORMAL: B plays at audio rate and follows the keys.\n- Osc B keyboard on\n- Listen for: B is still silent in the mixer. Sweep PULSE WIDTH on a held note to hear the reedy colour change.",
+          "why": "A pulse on top and a saw an octave below give a low bass with both pitch definition and weight.\n- Osc A sawtooth off\n- Osc A pulse on\n- PULSE WIDTH (osc A pw) 4 · 41 %: with the saw off, slightly narrower than a square (5), giving a slightly nasal, reedy colour.\n- OCTAVE (osc A) 1\n- FREQUENCY (osc A) 0 · 0 st\n- Sync off\n- Osc B sawtooth on: an octave below A, for weight. FREQUENCY +0.1 st tunes it a touch sharp.\n- Osc B triangle off\n- Osc B pulse off\n- OCTAVE (osc B) 0: bass register, in tune, running freely.\n- FREQUENCY (osc B) 0.08 · +0.1 st\n- Osc B low frequency NORMAL: B plays at audio rate and follows the keys.\n- Osc B keyboard on\n- Listen for: B is still silent in the mixer. Sweep PULSE WIDTH on a held note to hear the reedy colour change.",
           "set": {
             "oscA.saw": false,
             "oscA.pulse": true,
@@ -1378,7 +1378,7 @@
         {
           "title": "Slow LFO",
           "module": "lfo",
-          "why": "The LFO (low-frequency oscillator) is a slow wave used to move other settings. It is set very slow here, to drift the tone over several bars. LFO triangle only.\n- LFO triangle on: a smooth rise and fall.\n- LFO sawtooth off\n- LFO pulse off\n- FREQUENCY (lfo rate) 1.8 · 0.23 Hz: one cycle takes a little over four seconds. It is not tied to the tempo, so the sweep lands differently on every bar.\n- Listen for: nothing changes yet, because the LFO is not routed anywhere.",
+          "why": "The LFO (low-frequency oscillator) is a slow wave used to move other settings. It is set very slow here, to drift the tone over several bars.\n- LFO triangle on: a smooth rise and fall.\n- LFO sawtooth off\n- LFO pulse off\n- FREQUENCY (lfo rate) 1.8 · 0.23 Hz: one cycle takes a little over four seconds. It is not tied to the tempo, so the sweep lands differently on every bar.\n- Listen for: nothing changes yet, because the LFO is not routed anywhere.",
           "set": {
             "lfo.tri": true,
             "lfo.saw": false,
@@ -1839,7 +1839,7 @@
         {
           "title": "Square wave carrier, fixed modulator",
           "module": "osc",
-          "why": "Oscillator A is the carrier, the tone you hear. Oscillator B is set up as the modulator: fixed at one pitch so it has no simple relation to the notes you play. Osc B triangle only.\n- Osc A sawtooth off\n- Osc A pulse on\n- PULSE WIDTH (osc A pw) 5 · 50 %\n- OCTAVE (osc A) 3: the modulator’s pitch. Low settings pack the extra overtones close for a dense clang; higher ones spread them for a thinner, glassier hit.\n- FREQUENCY (osc A) 0 · 0 st\n- Sync off: A runs freely.\n- Osc B sawtooth off\n- Osc B triangle on: the smoothest modulator shape, giving the most bell-like result.\n- Osc B pulse off\n- OCTAVE (osc B) 1: a high square wave in tune (octaves run 0 to 3), saw off.\n- FREQUENCY (osc B) 4.1 · +5.7 st\n- Osc B low frequency NORMAL\n- Osc B keyboard off: B stays at one audio-rate pitch whatever you play.\n- Listen for: a high square. B is silent, so nothing else changes yet.",
+          "why": "Oscillator A is the carrier, the tone you hear. Oscillator B is set up as the modulator: fixed at one pitch so it has no simple relation to the notes you play.\n- Osc A sawtooth off\n- Osc A pulse on\n- PULSE WIDTH (osc A pw) 5 · 50 %\n- OCTAVE (osc A) 3: the modulator’s pitch. Low settings pack the extra overtones close for a dense clang; higher ones spread them for a thinner, glassier hit.\n- FREQUENCY (osc A) 0 · 0 st\n- Sync off: A runs freely.\n- Osc B sawtooth off\n- Osc B triangle on: the smoothest modulator shape, giving the most bell-like result.\n- Osc B pulse off\n- OCTAVE (osc B) 1: a high square wave in tune (octaves run 0 to 3), saw off.\n- FREQUENCY (osc B) 4.1 · +5.7 st\n- Osc B low frequency NORMAL\n- Osc B keyboard off: B stays at one audio-rate pitch whatever you play.\n- Listen for: a high square. B is silent, so nothing else changes yet.",
           "set": {
             "oscA.saw": false,
             "oscA.pulse": true,
@@ -1954,7 +1954,7 @@
         {
           "title": "Oscillator B’s triangle as the drum",
           "module": "osc",
-          "why": "Oscillator B is used as the drum because it has a triangle wave, which is close to the plain tone of a drum shell. Oscillator A has only saw and pulse, so it is muted. Osc B triangle only.\n- OSC A 0\n- OSC B 9: the mixer levels. Only B reaches the filter.\n- Osc B sawtooth off\n- Osc B triangle on: saw and pulse off, leaving a soft, plain tone with very few overtones.\n- Osc B pulse off\n- OCTAVE (osc B) 1: a low, tom-like register (octaves run 0 to 3), in tune.\n- FREQUENCY (osc B) 0 · 0 st\n- Osc B low frequency NORMAL: B plays at audio rate and follows the keys, so different keys give different tom pitches.\n- Osc B keyboard on\n- Listen for: a soft, round tone like a flute played low.",
+          "why": "Oscillator B is used as the drum because it has a triangle wave, which is close to the plain tone of a drum shell. Oscillator A has only saw and pulse, so it is muted.\n- OSC A 0\n- OSC B 9: the mixer levels. Only B reaches the filter.\n- Osc B sawtooth off\n- Osc B triangle on: saw and pulse off, leaving a soft, plain tone with very few overtones.\n- Osc B pulse off\n- OCTAVE (osc B) 1: a low, tom-like register (octaves run 0 to 3), in tune.\n- FREQUENCY (osc B) 0 · 0 st\n- Osc B low frequency NORMAL: B plays at audio rate and follows the keys, so different keys give different tom pitches.\n- Osc B keyboard on\n- Listen for: a soft, round tone like a flute played low.",
           "set": {
             "mix.oscA": 0,
             "mix.oscB": 9,
@@ -2285,7 +2285,7 @@
         {
           "title": "Saw below, pulse above",
           "module": "osc",
-          "why": "A saw below and a narrow pulse above give the filter a lot of overtones to open up, so each filter pulse later will be bright and obvious. Osc B pulse only, PULSE WIDTH 3 (31 %).\n- Osc A sawtooth on\n- Osc A pulse off\n- OCTAVE (osc A) 1\n- FREQUENCY (osc A) 0 · 0 st: a low saw (octaves run 0 to 3).\n- Sync off: A runs freely.\n- Osc B sawtooth off\n- Osc B triangle off\n- Osc B pulse on\n- PULSE WIDTH (osc B pw) 3 · 31 %: narrower than a square, thin and nasal.\n- OCTAVE (osc B) 2: an octave above A, a hair sharp.\n- FREQUENCY (osc B) 0.06 · +0.1 st\n- Osc B low frequency NORMAL: B plays at audio rate and follows the keys.\n- Osc B keyboard on\n- OSC A 8\n- OSC B 6\n- NOISE/EXT 0: the mixer levels.\n- Listen for: a full, buzzy tone with a reedy top.",
+          "why": "A saw below and a narrow pulse above give the filter a lot of overtones to open up, so each filter pulse later will be bright and obvious.\n- Osc A sawtooth on\n- Osc A pulse off\n- OCTAVE (osc A) 1\n- FREQUENCY (osc A) 0 · 0 st: a low saw (octaves run 0 to 3).\n- Sync off: A runs freely.\n- Osc B sawtooth off\n- Osc B triangle off\n- Osc B pulse on\n- PULSE WIDTH (osc B pw) 3 · 31 %: narrower than a square, thin and nasal.\n- OCTAVE (osc B) 2: an octave above A, a hair sharp.\n- FREQUENCY (osc B) 0.06 · +0.1 st\n- Osc B low frequency NORMAL: B plays at audio rate and follows the keys.\n- Osc B keyboard on\n- OSC A 8\n- OSC B 6\n- NOISE/EXT 0: the mixer levels.\n- Listen for: a full, buzzy tone with a reedy top.",
           "set": {
             "oscA.saw": true,
             "oscA.pulse": false,
@@ -2416,7 +2416,7 @@
         {
           "title": "Saw and square, low",
           "module": "osc",
-          "why": "A saw and a square, low and slightly detuned, make a full, ordinary bass tone to start from. Osc B pulse only, PULSE WIDTH 5 (50 %).\n- Osc A sawtooth on\n- Osc A pulse off\n- OCTAVE (osc A) 1\n- FREQUENCY (osc A) 0 · 0 st: a low saw (octaves run 0 to 3), bright and buzzy.\n- Sync off: A runs freely.\n- Osc B sawtooth off\n- Osc B triangle off\n- Osc B pulse on\n- PULSE WIDTH (osc B pw) 5 · 50 %: a square wave, hollow and round.\n- OCTAVE (osc B) 1: the same octave, a hair sharp, for a slight beating.\n- FREQUENCY (osc B) 0.08 · +0.1 st\n- Osc B low frequency NORMAL: B plays at audio rate and follows the keys.\n- Osc B keyboard on\n- OSC A 8\n- OSC B 5\n- NOISE/EXT 0: the saw leads, the square fills in.\n- Listen for: a thick, buzzy low tone.",
+          "why": "A saw and a square, low and slightly detuned, make a full, ordinary bass tone to start from.\n- Osc A sawtooth on\n- Osc A pulse off\n- OCTAVE (osc A) 1\n- FREQUENCY (osc A) 0 · 0 st: a low saw (octaves run 0 to 3), bright and buzzy.\n- Sync off: A runs freely.\n- Osc B sawtooth off\n- Osc B triangle off\n- Osc B pulse on\n- PULSE WIDTH (osc B pw) 5 · 50 %: a square wave, hollow and round.\n- OCTAVE (osc B) 1: the same octave, a hair sharp, for a slight beating.\n- FREQUENCY (osc B) 0.08 · +0.1 st\n- Osc B low frequency NORMAL: B plays at audio rate and follows the keys.\n- Osc B keyboard on\n- OSC A 8\n- OSC B 5\n- NOISE/EXT 0: the saw leads, the square fills in.\n- Listen for: a thick, buzzy low tone.",
           "set": {
             "oscA.saw": true,
             "oscA.pulse": false,
@@ -2565,7 +2565,7 @@
         {
           "title": "Vibrato from the LFO",
           "module": "mod",
-          "why": "The LFO (low-frequency oscillator) adds vibrato. The filter is the oscillator here, so vibrato means moving the cutoff through the modulation section’s DIRECT bus (always on). LFO triangle only.\n- LFO triangle on: a smooth up-and-down.\n- LFO sawtooth off\n- LFO pulse off\n- FREQUENCY (lfo rate) 3.2 · 0.53 Hz: about one cycle every two seconds. This is the slowest the vibrato will get.\n- AMOUNT LFO 1.3: a very small amount, about a semitone either way.\n- LFO route DIRECT\n- To FILTER DIR: the cutoff listens to the DIRECT bus.\n- Listen for: for now it sounds more like slow drifting than vibrato.",
+          "why": "The LFO (low-frequency oscillator) adds vibrato. The filter is the oscillator here, so vibrato means moving the cutoff through the modulation section’s DIRECT bus (always on).\n- LFO triangle on: a smooth up-and-down.\n- LFO sawtooth off\n- LFO pulse off\n- FREQUENCY (lfo rate) 3.2 · 0.53 Hz: about one cycle every two seconds. This is the slowest the vibrato will get.\n- AMOUNT LFO 1.3: a very small amount, about a semitone either way.\n- LFO route DIRECT\n- To FILTER DIR: the cutoff listens to the DIRECT bus.\n- Listen for: for now it sounds more like slow drifting than vibrato.",
           "set": {
             "lfo.tri": true,
             "lfo.saw": false,
@@ -2661,7 +2661,7 @@
         {
           "title": "Triangle at a fixed low pitch",
           "module": "osc",
-          "why": "The triangle has very few overtones, the plainest shape on the synth and the closest to a drum skin. Taking B off the keyboard parks it at one low pitch, so every key gives the same drum. Osc B triangle only.\n- Osc B sawtooth off\n- Osc B triangle on: saw and pulse off, leaving a soft, round tone with no buzz.\n- Osc B pulse off\n- OCTAVE (osc B) 0: the lowest octave setting (they run 0 to 3).\n- FREQUENCY (osc B) −2 · -2.8 st: tunes the drum down to about 55 Hz. This is the tuning knob for the kick.\n- Osc B low frequency NORMAL: audio rate, but ignoring the keys.\n- Osc B keyboard off\n- Listen for: every key now gives the same low hum.",
+          "why": "The triangle has very few overtones, the plainest shape on the synth and the closest to a drum skin. Taking B off the keyboard parks it at one low pitch, so every key gives the same drum.\n- Osc B sawtooth off\n- Osc B triangle on: saw and pulse off, leaving a soft, round tone with no buzz.\n- Osc B pulse off\n- OCTAVE (osc B) 0: the lowest octave setting (they run 0 to 3).\n- FREQUENCY (osc B) −2 · -2.8 st: tunes the drum down to about 55 Hz. This is the tuning knob for the kick.\n- Osc B low frequency NORMAL: audio rate, but ignoring the keys.\n- Osc B keyboard off\n- Listen for: every key now gives the same low hum.",
           "set": {
             "oscB.saw": false,
             "oscB.tri": true,
@@ -2786,7 +2786,7 @@
         {
           "title": "Triangle body at a fixed pitch",
           "module": "osc",
-          "why": "Oscillator B’s triangle becomes the drum shell, fixed at one pitch so every key gives the same drum. Osc B triangle only.\n- Osc B sawtooth off\n- Osc B triangle on: saw and pulse off, leaving a plain, round tone.\n- Osc B pulse off\n- OCTAVE (osc B) 1: together these give about 185 Hz. With the keyboard off they are the only pitch controls.\n- FREQUENCY (osc B) 4.3 · +6 st\n- Osc B low frequency NORMAL: audio rate, ignoring the keys.\n- Osc B keyboard off\n- Listen for: the tone under the hiss is now softer and the same on every key.",
+          "why": "Oscillator B’s triangle becomes the drum shell, fixed at one pitch so every key gives the same drum.\n- Osc B sawtooth off\n- Osc B triangle on: saw and pulse off, leaving a plain, round tone.\n- Osc B pulse off\n- OCTAVE (osc B) 1: together these give about 185 Hz. With the keyboard off they are the only pitch controls.\n- FREQUENCY (osc B) 4.3 · +6 st\n- Osc B low frequency NORMAL: audio rate, ignoring the keys.\n- Osc B keyboard off\n- Listen for: the tone under the hiss is now softer and the same on every key.",
           "set": {
             "oscB.saw": false,
             "oscB.tri": true,
@@ -3107,7 +3107,7 @@
         {
           "title": "Two square waves, not quite a fifth apart",
           "module": "osc",
-          "why": "A drum-machine cowbell is two square waves a little under a fifth apart. The two oscillators do the same here, deliberately out of tune so they beat like struck metal rather than a chord. Pulse only on both, PULSE WIDTH 5 (50 %).\n- Osc A sawtooth off\n- Osc A pulse on\n- PULSE WIDTH (osc A pw) 5 · 50 %\n- OCTAVE (osc A) 3\n- FREQUENCY (osc A) 0 · 0 st\n- Sync off: both run freely and follow the keys.\n- Osc B sawtooth off\n- Osc B triangle off\n- Osc B pulse on\n- PULSE WIDTH (osc B pw) 5 · 50 %: two square waves. Narrow A and the bell gets thinner and more tinny.\n- OCTAVE (osc B) 3: the highest octave setting, so middle C gives the pitch of the drum-machine original. Other keys give other sizes of bell.\n- FREQUENCY (osc B) 4.86 · +6.8 st: just short of a fifth (5 on the knob). On middle C that is 523 Hz and about 775 Hz.\n- Osc B low frequency NORMAL\n- Osc B keyboard on\n- Listen for: B is silent in the mixer until the next step.",
+          "why": "A drum-machine cowbell is two square waves a little under a fifth apart. The two oscillators do the same here, deliberately out of tune so they beat like struck metal rather than a chord.\n- Osc A sawtooth off\n- Osc A pulse on\n- PULSE WIDTH (osc A pw) 5 · 50 %\n- OCTAVE (osc A) 3\n- FREQUENCY (osc A) 0 · 0 st\n- Sync off: both run freely and follow the keys.\n- Osc B sawtooth off\n- Osc B triangle off\n- Osc B pulse on\n- PULSE WIDTH (osc B pw) 5 · 50 %: two square waves. Narrow A and the bell gets thinner and more tinny.\n- OCTAVE (osc B) 3: the highest octave setting, so middle C gives the pitch of the drum-machine original. Other keys give other sizes of bell.\n- FREQUENCY (osc B) 4.86 · +6.8 st: just short of a fifth (5 on the knob). On middle C that is 523 Hz and about 775 Hz.\n- Osc B low frequency NORMAL\n- Osc B keyboard on\n- Listen for: B is silent in the mixer until the next step.",
           "set": {
             "oscA.saw": false,
             "oscA.pulse": true,
@@ -3331,7 +3331,7 @@
         {
           "title": "Pulse below, triangle above",
           "module": "osc",
-          "why": "A narrowish pulse gives the pluck its reedy colour, and a triangle an octave above adds a soft, glassy top without any buzz. Osc A pulse only, PULSE WIDTH 3.4 (35 %). Osc B triangle only.\n- Osc A sawtooth off\n- Osc A pulse on\n- PULSE WIDTH (osc A pw) 3.4 · 35 %: a little reedier than a square (5). Towards 2 it gets thin and nasal; at 5 it is hollow.\n- OCTAVE (osc A) 2\n- FREQUENCY (osc A) 0 · 0 st\n- Sync off: normal register, in tune, running freely.\n- Osc B sawtooth off\n- Osc B triangle on: almost no overtones, so it adds a clear upper octave with no fizz. The saw or pulse in its place would be much brighter.\n- Osc B pulse off\n- OCTAVE (osc B) 3: one octave higher, a hair sharp.\n- FREQUENCY (osc B) 0.04 · +0.1 st\n- Osc B low frequency NORMAL: audio rate, following the keys.\n- Osc B keyboard on\n- Listen for: B is still silent in the mixer; the next step brings it in.",
+          "why": "A narrowish pulse gives the pluck its reedy colour, and a triangle an octave above adds a soft, glassy top without any buzz.\n- Osc A sawtooth off\n- Osc A pulse on\n- PULSE WIDTH (osc A pw) 3.4 · 35 %: a little reedier than a square (5). Towards 2 it gets thin and nasal; at 5 it is hollow.\n- OCTAVE (osc A) 2\n- FREQUENCY (osc A) 0 · 0 st\n- Sync off: normal register, in tune, running freely.\n- Osc B sawtooth off\n- Osc B triangle on: almost no overtones, so it adds a clear upper octave with no fizz. The saw or pulse in its place would be much brighter.\n- Osc B pulse off\n- OCTAVE (osc B) 3: one octave higher, a hair sharp.\n- FREQUENCY (osc B) 0.04 · +0.1 st\n- Osc B low frequency NORMAL: audio rate, following the keys.\n- Osc B keyboard on\n- Listen for: B is still silent in the mixer; the next step brings it in.",
           "set": {
             "oscA.saw": false,
             "oscA.pulse": true,
@@ -3522,7 +3522,7 @@
         {
           "title": "Vibrato on both oscillators",
           "module": "mod",
-          "why": "The LFO (low-frequency oscillator) adds vibrato through the modulation section’s DIRECT bus (always on). It goes to both oscillators so the saws stay the same distance apart. LFO triangle only, FREQUENCY 7 (5.07 Hz).\n- LFO triangle on\n- LFO sawtooth off\n- LFO pulse off\n- FREQUENCY (lfo rate) 7 · 5.07 Hz: a smooth wobble about five times a second, a singer’s vibrato speed.\n- AMOUNT LFO 0.9: small, about a fifth of a semitone either way. The scale is uneven: 2 is about a semitone.\n- LFO route DIRECT\n- To OSC A FREQ DIR\n- To OSC B FREQ DIR: both pitches move together. On one only, the vibrato would sound like detune.\n- Listen for: a steady shimmer on held notes. Set AMOUNT LFO to 0 and the lead sounds flat and static.",
+          "why": "The LFO (low-frequency oscillator) adds vibrato through the modulation section’s DIRECT bus (always on). It goes to both oscillators so the saws stay the same distance apart.\n- LFO triangle on\n- LFO sawtooth off\n- LFO pulse off\n- FREQUENCY (lfo rate) 7 · 5.07 Hz: a smooth wobble about five times a second, a singer’s vibrato speed.\n- AMOUNT LFO 0.9: small, about a fifth of a semitone either way. The scale is uneven: 2 is about a semitone.\n- LFO route DIRECT\n- To OSC A FREQ DIR\n- To OSC B FREQ DIR: both pitches move together. On one only, the vibrato would sound like detune.\n- Listen for: a steady shimmer on held notes. Set AMOUNT LFO to 0 and the lead sounds flat and static.",
           "set": {
             "lfo.tri": true,
             "lfo.saw": false,
@@ -3608,7 +3608,7 @@
         {
           "title": "Saw plus pulse",
           "module": "osc",
-          "why": "A saw plus a pulse at the same octave: the saw gives the buzz of brass and the pulse fills in underneath it. Osc B pulse only, PULSE WIDTH 5 (50 %).\n- Osc A sawtooth on\n- Osc A pulse off\n- OCTAVE (osc A) 2\n- FREQUENCY (osc A) 0 · 0 st: a bright saw in the lead register (octaves run 0 to 3).\n- Sync off: A runs freely.\n- Osc B sawtooth off\n- Osc B triangle off\n- Osc B pulse on\n- PULSE WIDTH (osc B pw) 5 · 50 %: a square wave, hollow and full.\n- OCTAVE (osc B) 2: the same octave, a hair sharp, for gentle beating.\n- FREQUENCY (osc B) 0.08 · +0.1 st\n- Osc B low frequency NORMAL: audio rate, following the keys.\n- Osc B keyboard on\n- Listen for: B is still silent in the mixer, so this is a single saw for now.",
+          "why": "A saw plus a pulse at the same octave: the saw gives the buzz of brass and the pulse fills in underneath it.\n- Osc A sawtooth on\n- Osc A pulse off\n- OCTAVE (osc A) 2\n- FREQUENCY (osc A) 0 · 0 st: a bright saw in the lead register (octaves run 0 to 3).\n- Sync off: A runs freely.\n- Osc B sawtooth off\n- Osc B triangle off\n- Osc B pulse on\n- PULSE WIDTH (osc B pw) 5 · 50 %: a square wave, hollow and full.\n- OCTAVE (osc B) 2: the same octave, a hair sharp, for gentle beating.\n- FREQUENCY (osc B) 0.08 · +0.1 st\n- Osc B low frequency NORMAL: audio rate, following the keys.\n- Osc B keyboard on\n- Listen for: B is still silent in the mixer, so this is a single saw for now.",
           "set": {
             "oscA.saw": true,
             "oscA.pulse": false,
@@ -3746,7 +3746,7 @@
         {
           "title": "Low saw, narrow pulse an octave above",
           "module": "osc",
-          "why": "A low saw gives the weight and a narrow pulse an octave above adds a hard, nasal upper edge. Osc B pulse only, PULSE WIDTH 3 (31 %).\n- Osc A sawtooth on\n- Osc A pulse off\n- OCTAVE (osc A) 1\n- FREQUENCY (osc A) 0 · 0 st: a bright saw in the bass register (octaves run 0 to 3).\n- Sync off: A runs freely.\n- Osc B sawtooth off\n- Osc B triangle off\n- Osc B pulse on\n- PULSE WIDTH (osc B pw) 3 · 31 %: narrower than a square, thin and nasal.\n- OCTAVE (osc B) 2: an octave above A, a hair sharp.\n- FREQUENCY (osc B) 0.1 · +0.1 st\n- Osc B low frequency NORMAL: audio rate, following the keys.\n- Osc B keyboard on\n- Listen for: B is still silent in the mixer; this is the low saw on its own.",
+          "why": "A low saw gives the weight and a narrow pulse an octave above adds a hard, nasal upper edge.\n- Osc A sawtooth on\n- Osc A pulse off\n- OCTAVE (osc A) 1\n- FREQUENCY (osc A) 0 · 0 st: a bright saw in the bass register (octaves run 0 to 3).\n- Sync off: A runs freely.\n- Osc B sawtooth off\n- Osc B triangle off\n- Osc B pulse on\n- PULSE WIDTH (osc B pw) 3 · 31 %: narrower than a square, thin and nasal.\n- OCTAVE (osc B) 2: an octave above A, a hair sharp.\n- FREQUENCY (osc B) 0.1 · +0.1 st\n- Osc B low frequency NORMAL: audio rate, following the keys.\n- Osc B keyboard on\n- Listen for: B is still silent in the mixer; this is the low saw on its own.",
           "set": {
             "oscA.saw": true,
             "oscA.pulse": false,
@@ -4285,7 +4285,7 @@
         {
           "title": "Oscillator B as a half-speed square LFO",
           "module": "osc",
-          "why": "Oscillator B becomes a second clock. Switched to low frequency it runs far below hearing and works as a second LFO, here a square wave at half the speed of the first. Osc B pulse only, PULSE WIDTH 5.\n- Osc B sawtooth off\n- Osc B triangle off\n- Osc B pulse on\n- PULSE WIDTH (osc B pw) 5 · 50 %: a square jumps between two values with nothing in between, so the pitch will jump between two notes rather than slide.\n- Osc B low frequency LO FREQ\n- Osc B keyboard off: below hearing, and not following the keys, so the pattern runs at the same speed on every note.\n- OCTAVE (osc B) 1\n- FREQUENCY (osc B) 0 · 0 st: in LO FREQ each octave step halves or doubles the speed. At 1 you get low-high-low-high; at 0, two low then two high.\n- Listen for: nothing changes yet. Oscillator B is out of the mixer and not routed anywhere.",
+          "why": "Oscillator B becomes a second clock. Switched to low frequency it runs far below hearing and works as a second LFO, here a square wave at half the speed of the first.\n- Osc B sawtooth off\n- Osc B triangle off\n- Osc B pulse on\n- PULSE WIDTH (osc B pw) 5 · 50 %: a square jumps between two values with nothing in between, so the pitch will jump between two notes rather than slide.\n- Osc B low frequency LO FREQ\n- Osc B keyboard off: below hearing, and not following the keys, so the pattern runs at the same speed on every note.\n- OCTAVE (osc B) 1\n- FREQUENCY (osc B) 0 · 0 st: in LO FREQ each octave step halves or doubles the speed. At 1 you get low-high-low-high; at 0, two low then two high.\n- Listen for: nothing changes yet. Oscillator B is out of the mixer and not routed anywhere.",
           "set": {
             "oscB.saw": false,
             "oscB.tri": false,
@@ -4492,7 +4492,7 @@
         {
           "title": "Triangle and square",
           "module": "osc",
-          "why": "A soft pair of waves for a gentle lead: Oscillator B’s triangle, the softest shape on the panel, and a square from Oscillator A for an outline. Osc A pulse only, PULSE WIDTH 5. Osc B triangle only.\n- Osc A sawtooth off\n- Osc A pulse on\n- PULSE WIDTH (osc A pw) 5 · 50 %: a square wave, hollow and slightly reedy. Saw and SYNC off; OCTAVE 2 and FREQUENCY 0 at the usual pitch.\n- OCTAVE (osc A) 2\n- FREQUENCY (osc A) 0 · 0 st\n- Sync off\n- Osc B sawtooth off\n- Osc B triangle on: very few overtones, close to a plain whistle. It will carry most of the sound. Saw and pulse off.\n- Osc B pulse off\n- OCTAVE (osc B) 2: the same octave, a hair sharp so the pair move slightly. Low frequency at NORMAL and keyboard on.\n- FREQUENCY (osc B) 0.04 · +0.1 st\n- Osc B low frequency NORMAL\n- Osc B keyboard on\n- Listen for: only the square is in the mixer so far, a hollow, clarinet-like tone. The triangle comes in next.",
+          "why": "A soft pair of waves for a gentle lead: Oscillator B’s triangle, the softest shape on the panel, and a square from Oscillator A for an outline.\n- Osc A sawtooth off\n- Osc A pulse on\n- PULSE WIDTH (osc A pw) 5 · 50 %: a square wave, hollow and slightly reedy. Saw and SYNC off; OCTAVE 2 and FREQUENCY 0 at the usual pitch.\n- OCTAVE (osc A) 2\n- FREQUENCY (osc A) 0 · 0 st\n- Sync off\n- Osc B sawtooth off\n- Osc B triangle on: very few overtones, close to a plain whistle. It will carry most of the sound. Saw and pulse off.\n- Osc B pulse off\n- OCTAVE (osc B) 2: the same octave, a hair sharp so the pair move slightly. Low frequency at NORMAL and keyboard on.\n- FREQUENCY (osc B) 0.04 · +0.1 st\n- Osc B low frequency NORMAL\n- Osc B keyboard on\n- Listen for: only the square is in the mixer so far, a hollow, clarinet-like tone. The triangle comes in next.",
           "set": {
             "oscA.saw": false,
             "oscA.pulse": true,
@@ -4548,7 +4548,7 @@
         {
           "title": "A small, steady waver",
           "module": "mod",
-          "why": "The LFO (low-frequency oscillator) adds the waver: a small, steady wobble in pitch that sounds slightly unsteady, like a toy instrument, without going out of tune. LFO triangle only.\n- LFO triangle on: a smooth up-and-down, the usual shape for vibrato.\n- LFO sawtooth off\n- LFO pulse off\n- FREQUENCY (lfo rate) 6.6 · 4.00 Hz: four wobbles a second. Faster sounds nervous; slower sounds seasick.\n- AMOUNT LFO 1.2: the knob is squared, so this is only about a third of a semitone each way. Small moves matter: 2 is already a full semitone.\n- LFO route DIRECT: both oscillators take the always-on bus. If only one did, the pair would beat against each other instead.\n- To OSC A FREQ DIR\n- To OSC B FREQ DIR\n- Listen for: hold a note and hear the pitch gently rocking.",
+          "why": "The LFO (low-frequency oscillator) adds the waver: a small, steady wobble in pitch that sounds slightly unsteady, like a toy instrument, without going out of tune.\n- LFO triangle on: a smooth up-and-down, the usual shape for vibrato.\n- LFO sawtooth off\n- LFO pulse off\n- FREQUENCY (lfo rate) 6.6 · 4.00 Hz: four wobbles a second. Faster sounds nervous; slower sounds seasick.\n- AMOUNT LFO 1.2: the knob is squared, so this is only about a third of a semitone each way. Small moves matter: 2 is already a full semitone.\n- LFO route DIRECT: both oscillators take the always-on bus. If only one did, the pair would beat against each other instead.\n- To OSC A FREQ DIR\n- To OSC B FREQ DIR\n- Listen for: hold a note and hear the pitch gently rocking.",
           "set": {
             "lfo.tri": true,
             "lfo.saw": false,
@@ -5026,7 +5026,7 @@
         {
           "title": "Turn Oscillator B into a 6 Hz LFO",
           "module": "osc",
-          "why": "Oscillator B becomes a second LFO (low-frequency oscillator). LO FREQ drops it far below hearing, and the real LFO stays free for wheel vibrato or REPEAT. Osc B triangle only.\n- Osc B low frequency LO FREQ\n- Osc B keyboard off\n- Osc B sawtooth off\n- Osc B triangle on: moves the filter smoothly up and down. A saw would ramp and a pulse would jump.\n- Osc B pulse off: below hearing, and not following the keys, so every note bubbles at the same speed.\n- OCTAVE (osc B) 2\n- FREQUENCY (osc B) −0.75 · -1 st: at 0 it runs at about 8 Hz, and −0.7 brings it down to about 6 Hz. One panel unit is about seven semitones, so small moves change the speed a lot.\n- Listen for: nothing yet. It is not routed anywhere.",
+          "why": "Oscillator B becomes a second LFO (low-frequency oscillator). LO FREQ drops it far below hearing, and the real LFO stays free for wheel vibrato or REPEAT.\n- Osc B low frequency LO FREQ\n- Osc B keyboard off\n- Osc B sawtooth off\n- Osc B triangle on: moves the filter smoothly up and down. A saw would ramp and a pulse would jump.\n- Osc B pulse off: below hearing, and not following the keys, so every note bubbles at the same speed.\n- OCTAVE (osc B) 2\n- FREQUENCY (osc B) −0.75 · -1 st: at 0 it runs at about 8 Hz, and −0.7 brings it down to about 6 Hz. One panel unit is about seven semitones, so small moves change the speed a lot.\n- Listen for: nothing yet. It is not routed anywhere.",
           "set": {
             "oscB.lo": "lo",
             "oscB.kbd": false,
@@ -5168,7 +5168,7 @@
         {
           "title": "Vibrato on the WHEEL bus",
           "module": "mod",
-          "why": "The LFO (low-frequency oscillator) is set up for vibrato, but on the WHEEL bus, so it is silent until you push the mod wheel. One bus is fixed and the other is played by hand. LFO triangle only.\n- LFO triangle on: a smooth up-and-down, the usual vibrato shape.\n- LFO sawtooth off\n- LFO pulse off\n- FREQUENCY (lfo rate) 7 · 5.07 Hz: about five wobbles a second, a fairly quick, singing vibrato.\n- AMOUNT LFO 2: the most the wheel can bring in, about a semitone each way.\n- LFO route WHEEL: both oscillators listen to the WHEEL bus, so they wobble together and stay in tune with each other.\n- To OSC A FREQ WH\n- To OSC B FREQ WH\n- Listen for: nothing with the wheel down. Push it up on a held note and vibrato fades in.",
+          "why": "The LFO (low-frequency oscillator) is set up for vibrato, but on the WHEEL bus, so it is silent until you push the mod wheel. One bus is fixed and the other is played by hand.\n- LFO triangle on: a smooth up-and-down, the usual vibrato shape.\n- LFO sawtooth off\n- LFO pulse off\n- FREQUENCY (lfo rate) 7 · 5.07 Hz: about five wobbles a second, a fairly quick, singing vibrato.\n- AMOUNT LFO 2: the most the wheel can bring in, about a semitone each way.\n- LFO route WHEEL: both oscillators listen to the WHEEL bus, so they wobble together and stay in tune with each other.\n- To OSC A FREQ WH\n- To OSC B FREQ WH\n- Listen for: nothing with the wheel down. Push it up on a held note and vibrato fades in.",
           "set": {
             "lfo.tri": true,
             "lfo.saw": false,
@@ -5252,7 +5252,7 @@
         {
           "title": "One square wave to listen to",
           "module": "osc",
-          "why": "One square wave to listen to. Oscillator B comes out of the mixer: you will hear what it does to Oscillator A, not Oscillator B itself. Osc A pulse only, PULSE WIDTH 5.\n- Osc A sawtooth off\n- Osc A pulse on\n- PULSE WIDTH (osc A pw) 5 · 50 %: a plain square, hollow and simple. A clean starting point makes the metallic overtones easy to hear later. OCTAVE 2, FREQUENCY 0, SYNC off.\n- OCTAVE (osc A) 2\n- FREQUENCY (osc A) 0 · 0 st\n- Sync off\n- OSC A 7\n- OSC B 0\n- NOISE/EXT 0: only Oscillator A is heard, slightly lower than usual to leave room for the added overtones.\n- Listen for: a plain hollow tone with a clear pitch.",
+          "why": "One square wave to listen to. Oscillator B comes out of the mixer: you will hear what it does to Oscillator A, not Oscillator B itself.\n- Osc A sawtooth off\n- Osc A pulse on\n- PULSE WIDTH (osc A pw) 5 · 50 %: a plain square, hollow and simple. A clean starting point makes the metallic overtones easy to hear later. OCTAVE 2, FREQUENCY 0, SYNC off.\n- OCTAVE (osc A) 2\n- FREQUENCY (osc A) 0 · 0 st\n- Sync off\n- OSC A 7\n- OSC B 0\n- NOISE/EXT 0: only Oscillator A is heard, slightly lower than usual to leave room for the added overtones.\n- Listen for: a plain hollow tone with a clear pitch.",
           "set": {
             "oscA.saw": false,
             "oscA.pulse": true,
@@ -5268,7 +5268,7 @@
         {
           "title": "Oscillator B: fixed pitch, triangle",
           "module": "osc",
-          "why": "Oscillator B is set up as a fixed-pitch modulator. It is still at audio rate, but no longer follows the keys. Osc B triangle only.\n- Osc B sawtooth off\n- Osc B triangle on: the smoothest modulator gives the clearest, most bell-like result. A saw would be harsher.\n- Osc B pulse off\n- OCTAVE (osc B) 2\n- FREQUENCY (osc B) 2.3 · +3.2 st: puts it between the notes of the scale, so it lines up with nothing. Every position gives a different set of clangs. Low frequency stays at NORMAL.\n- Osc B low frequency NORMAL\n- Osc B keyboard off: it sits near the E flat above middle C, about 315 Hz, whatever you play. That is why each key will sound different.\n- Listen for: nothing changes yet. Oscillator B is out of the mixer and not routed.",
+          "why": "Oscillator B is set up as a fixed-pitch modulator. It is still at audio rate, but no longer follows the keys.\n- Osc B sawtooth off\n- Osc B triangle on: the smoothest modulator gives the clearest, most bell-like result. A saw would be harsher.\n- Osc B pulse off\n- OCTAVE (osc B) 2\n- FREQUENCY (osc B) 2.3 · +3.2 st: puts it between the notes of the scale, so it lines up with nothing. Every position gives a different set of clangs. Low frequency stays at NORMAL.\n- Osc B low frequency NORMAL\n- Osc B keyboard off: it sits near the E flat above middle C, about 315 Hz, whatever you play. That is why each key will sound different.\n- Listen for: nothing changes yet. Oscillator B is out of the mixer and not routed.",
           "set": {
             "oscB.saw": false,
             "oscB.tri": true,
@@ -5293,7 +5293,7 @@
         {
           "title": "A very slow LFO on the same bus",
           "module": "mod",
-          "why": "A very slow LFO (low-frequency oscillator) joins Oscillator B on the DIRECT bus, so nothing ever settles. LFO triangle only.\n- LFO triangle on: a smooth drift, no jumps.\n- LFO sawtooth off\n- LFO pulse off\n- FREQUENCY (lfo rate) 1.6 · 0.21 Hz: one cycle about every five seconds.\n- AMOUNT LFO 2: it drifts Oscillator A about a semitone each way and nudges the cutoff, because both destinations already listen to that bus.\n- LFO route DIRECT\n- Listen for: hold a note. As Oscillator A drifts against the fixed Oscillator B, the overtones slide past each other and the clang slowly changes colour.",
+          "why": "A very slow LFO (low-frequency oscillator) joins Oscillator B on the DIRECT bus, so nothing ever settles.\n- LFO triangle on: a smooth drift, no jumps.\n- LFO sawtooth off\n- LFO pulse off\n- FREQUENCY (lfo rate) 1.6 · 0.21 Hz: one cycle about every five seconds.\n- AMOUNT LFO 2: it drifts Oscillator A about a semitone each way and nudges the cutoff, because both destinations already listen to that bus.\n- LFO route DIRECT\n- Listen for: hold a note. As Oscillator A drifts against the fixed Oscillator B, the overtones slide past each other and the clang slowly changes colour.",
           "set": {
             "lfo.tri": true,
             "lfo.saw": false,
@@ -5448,7 +5448,7 @@
         {
           "title": "LFO at a speed unrelated to the tempo",
           "module": "lfo",
-          "why": "The LFO (low-frequency oscillator) is set to a speed that has nothing to do with the tempo. It will move the pulse width, so every step catches it at a different point. LFO triangle only.\n- LFO triangle on: a smooth sweep back and forth.\n- LFO sawtooth off\n- LFO pulse off\n- FREQUENCY (lfo rate) 5.8 · 2.49 Hz: the sixteenths run at about 8.4 a second, so the LFO is at a different point in its cycle on every step.\n- Listen for: nothing changes yet, because the LFO is not routed anywhere.",
+          "why": "The LFO (low-frequency oscillator) is set to a speed that has nothing to do with the tempo. It will move the pulse width, so every step catches it at a different point.\n- LFO triangle on: a smooth sweep back and forth.\n- LFO sawtooth off\n- LFO pulse off\n- FREQUENCY (lfo rate) 5.8 · 2.49 Hz: the sixteenths run at about 8.4 a second, so the LFO is at a different point in its cycle on every step.\n- Listen for: nothing changes yet, because the LFO is not routed anywhere.",
           "set": {
             "lfo.tri": true,
             "lfo.saw": false,
@@ -5666,7 +5666,7 @@
         {
           "title": "LFO at about 3 Hz",
           "module": "lfo",
-          "why": "The LFO (low-frequency oscillator) will turn Oscillator A’s frequency for you, three times a second. LFO triangle only.\n- LFO triangle on: a smooth up-and-down, so the sweep goes both ways evenly.\n- LFO sawtooth off\n- LFO pulse off\n- FREQUENCY (lfo rate) 6.1 · 2.97 Hz: about three cycles a second, how fast the tone opens and closes.\n- Listen for: nothing changes yet, because the LFO is not routed anywhere.",
+          "why": "The LFO (low-frequency oscillator) will turn Oscillator A’s frequency for you, three times a second.\n- LFO triangle on: a smooth up-and-down, so the sweep goes both ways evenly.\n- LFO sawtooth off\n- LFO pulse off\n- FREQUENCY (lfo rate) 6.1 · 2.97 Hz: about three cycles a second, how fast the tone opens and closes.\n- Listen for: nothing changes yet, because the LFO is not routed anywhere.",
           "set": {
             "lfo.tri": true,
             "lfo.saw": false,
@@ -6020,7 +6020,7 @@
         {
           "title": "Triangle with a little saw",
           "module": "osc",
-          "why": "Synth brass with the blare taken out starts from a soft wave: mostly Oscillator B’s triangle, with a quieter saw from Oscillator A for a little buzz. Osc B triangle only.\n- Osc A sawtooth on: the buzz that makes it read as brass. Pulse and SYNC off.\n- Osc A pulse off\n- OCTAVE (osc A) 2\n- FREQUENCY (osc A) 0 · 0 st\n- Sync off\n- Osc B sawtooth off\n- Osc B triangle on: few overtones, which keeps the sound soft. Saw and pulse off.\n- Osc B pulse off\n- OCTAVE (osc B) 2\n- FREQUENCY (osc B) 0 · 0 st: same octave and tuning, so the two fuse into one tone. Oscillator B at low frequency NORMAL, keyboard on.\n- Osc B low frequency NORMAL\n- Osc B keyboard on\n- Listen for: only the saw is in the mixer so far. The triangle comes in next.",
+          "why": "Synth brass with the blare taken out starts from a soft wave: mostly Oscillator B’s triangle, with a quieter saw from Oscillator A for a little buzz.\n- Osc A sawtooth on: the buzz that makes it read as brass. Pulse and SYNC off.\n- Osc A pulse off\n- OCTAVE (osc A) 2\n- FREQUENCY (osc A) 0 · 0 st\n- Sync off\n- Osc B sawtooth off\n- Osc B triangle on: few overtones, which keeps the sound soft. Saw and pulse off.\n- Osc B pulse off\n- OCTAVE (osc B) 2\n- FREQUENCY (osc B) 0 · 0 st: same octave and tuning, so the two fuse into one tone. Oscillator B at low frequency NORMAL, keyboard on.\n- Osc B low frequency NORMAL\n- Osc B keyboard on\n- Listen for: only the saw is in the mixer so far. The triangle comes in next.",
           "set": {
             "oscA.saw": true,
             "oscA.pulse": false,
@@ -6075,7 +6075,7 @@
         {
           "title": "Shallow vibrato",
           "module": "mod",
-          "why": "The LFO (low-frequency oscillator) adds a shallow vibrato to both oscillators, which makes a slow line sing. LFO triangle only.\n- LFO triangle on: a smooth wobble. Saw and pulse off.\n- LFO sawtooth off\n- LFO pulse off\n- FREQUENCY (lfo rate) 7 · 5.07 Hz: about five cycles a second, a natural vibrato speed.\n- AMOUNT LFO 1: about a quarter of a semitone each way. You feel it more than you hear it.\n- LFO route DIRECT: both oscillators take the always-on bus, so they move together and stay fused.\n- To OSC A FREQ DIR\n- To OSC B FREQ DIR\n- Listen for: a faint shimmer on held notes. Turn AMOUNT LFO to 3 to hear the vibrato clearly, then bring it back.",
+          "why": "The LFO (low-frequency oscillator) adds a shallow vibrato to both oscillators, which makes a slow line sing.\n- LFO triangle on: a smooth wobble. Saw and pulse off.\n- LFO sawtooth off\n- LFO pulse off\n- FREQUENCY (lfo rate) 7 · 5.07 Hz: about five cycles a second, a natural vibrato speed.\n- AMOUNT LFO 1: about a quarter of a semitone each way. You feel it more than you hear it.\n- LFO route DIRECT: both oscillators take the always-on bus, so they move together and stay fused.\n- To OSC A FREQ DIR\n- To OSC B FREQ DIR\n- Listen for: a faint shimmer on held notes. Turn AMOUNT LFO to 3 to hear the vibrato clearly, then bring it back.",
           "set": {
             "lfo.tri": true,
             "lfo.saw": false,
@@ -6159,7 +6159,7 @@
         {
           "title": "Triangle with a square outline",
           "module": "osc",
-          "why": "An electric piano note is a soft thud followed by a nearly pure tone. Oscillator B’s triangle gives the pure tone, and a square wave from Oscillator A a hollow outline. Osc B triangle only. Osc A pulse only, PULSE WIDTH 5.\n- Osc A sawtooth off\n- Osc A pulse on\n- PULSE WIDTH (osc A pw) 5 · 50 %: a square wave, hollow. Saw and SYNC off.\n- OCTAVE (osc A) 2\n- FREQUENCY (osc A) 0 · 0 st\n- Sync off\n- Osc B sawtooth off\n- Osc B triangle on: the softest shape on the panel. Saw and pulse off.\n- Osc B pulse off\n- OCTAVE (osc B) 2\n- FREQUENCY (osc B) 0 · 0 st: same octave, same tuning, so they fuse into one tone. Oscillator B at low frequency NORMAL, keyboard on.\n- Osc B low frequency NORMAL\n- Osc B keyboard on\n- Listen for: only the square is in the mixer so far. The triangle comes in next.",
+          "why": "An electric piano note is a soft thud followed by a nearly pure tone. Oscillator B’s triangle gives the pure tone, and a square wave from Oscillator A a hollow outline.\n- Osc A sawtooth off\n- Osc A pulse on\n- PULSE WIDTH (osc A pw) 5 · 50 %: a square wave, hollow. Saw and SYNC off.\n- OCTAVE (osc A) 2\n- FREQUENCY (osc A) 0 · 0 st\n- Sync off\n- Osc B sawtooth off\n- Osc B triangle on: the softest shape on the panel. Saw and pulse off.\n- Osc B pulse off\n- OCTAVE (osc B) 2\n- FREQUENCY (osc B) 0 · 0 st: same octave, same tuning, so they fuse into one tone. Oscillator B at low frequency NORMAL, keyboard on.\n- Osc B low frequency NORMAL\n- Osc B keyboard on\n- Listen for: only the square is in the mixer so far. The triangle comes in next.",
           "set": {
             "oscA.saw": false,
             "oscA.pulse": true,
@@ -6457,7 +6457,7 @@
         {
           "title": "Plain vibrato first",
           "module": "mod",
-          "why": "The LFO (low-frequency oscillator) starts as plain vibrato on both oscillators. The next step bends it out of shape. LFO triangle only.\n- LFO triangle on: a smooth, even wobble.\n- LFO sawtooth off\n- LFO pulse off\n- FREQUENCY (lfo rate) 7.4 · 6.42 Hz: fairly quick. With the cable in, the warble will run at roughly half this.\n- AMOUNT LFO 1.4: about half a semitone each way.\n- LFO route DIRECT: both oscillators take the always-on bus and move together.\n- To OSC A FREQ DIR\n- To OSC B FREQ DIR\n- Listen for: an even, rather nervous flutter.",
+          "why": "The LFO (low-frequency oscillator) starts as plain vibrato on both oscillators. The next step bends it out of shape.\n- LFO triangle on: a smooth, even wobble.\n- LFO sawtooth off\n- LFO pulse off\n- FREQUENCY (lfo rate) 7.4 · 6.42 Hz: fairly quick. With the cable in, the warble will run at roughly half this.\n- AMOUNT LFO 1.4: about half a semitone each way.\n- LFO route DIRECT: both oscillators take the always-on bus and move together.\n- To OSC A FREQ DIR\n- To OSC B FREQ DIR\n- Listen for: an even, rather nervous flutter.",
           "set": {
             "lfo.tri": true,
             "lfo.saw": false,
@@ -6541,7 +6541,7 @@
         {
           "title": "Square wave with a triangle on top",
           "module": "osc",
-          "why": "A square wave with a triangle an octave above gives a clean, computer-like bleep. Osc A pulse only, PULSE WIDTH 5. Osc B triangle only, OCTAVE 3.\n- Osc A sawtooth off\n- Osc A pulse on\n- PULSE WIDTH (osc A pw) 5 · 50 %: a square, with a hollow, clear pitch. Saw and SYNC off, OCTAVE 2, FREQUENCY 0.\n- OCTAVE (osc A) 2\n- FREQUENCY (osc A) 0 · 0 st\n- Sync off\n- Osc B sawtooth off\n- Osc B triangle on\n- Osc B pulse off\n- OCTAVE (osc B) 3: one octave higher, adding a soft ping on top. Low frequency at NORMAL, keyboard on.\n- FREQUENCY (osc B) 0 · 0 st\n- Osc B low frequency NORMAL\n- Osc B keyboard on\n- OSC A 7\n- OSC B 6\n- NOISE/EXT 0: the square leads and the triangle sits just under it. More OSC B makes the ping stronger.\n- Listen for: a plain, hollow tone with a slight glassy shine on top.",
+          "why": "A square wave with a triangle an octave above gives a clean, computer-like bleep.\n- Osc A sawtooth off\n- Osc A pulse on\n- PULSE WIDTH (osc A pw) 5 · 50 %: a square, with a hollow, clear pitch. Saw and SYNC off, OCTAVE 2, FREQUENCY 0.\n- OCTAVE (osc A) 2\n- FREQUENCY (osc A) 0 · 0 st\n- Sync off\n- Osc B sawtooth off\n- Osc B triangle on\n- Osc B pulse off\n- OCTAVE (osc B) 3: one octave higher, adding a soft ping on top. Low frequency at NORMAL, keyboard on.\n- FREQUENCY (osc B) 0 · 0 st\n- Osc B low frequency NORMAL\n- Osc B keyboard on\n- OSC A 7\n- OSC B 6\n- NOISE/EXT 0: the square leads and the triangle sits just under it. More OSC B makes the ping stronger.\n- Listen for: a plain, hollow tone with a slight glassy shine on top.",
           "set": {
             "oscA.saw": false,
             "oscA.pulse": true,
@@ -6790,7 +6790,7 @@
         {
           "title": "Send the LFO to Oscillator B only",
           "module": "mod",
-          "why": "The LFO (low-frequency oscillator) goes to Oscillator B only. Oscillator A holds still, so the two drift in and out of tune with each other. LFO triangle only.\n- LFO triangle on: a smooth swing.\n- LFO sawtooth off\n- LFO pulse off\n- FREQUENCY (lfo rate) 6.2 · 3.15 Hz: about three wavers a second.\n- AMOUNT LFO 1.6: Oscillator B swings about 60 cents either way. Much more and the note sounds out of tune rather than wavering.\n- LFO route DIRECT\n- To OSC B FREQ DIR: with LFO route DIRECT, only Oscillator B listens to the always-on bus.\n- To OSC A FREQ OFF\n- Listen for: hold a note. Three times a second it tightens into one pitch and then spreads and sours, a change in pitch and thickness at once.",
+          "why": "The LFO (low-frequency oscillator) goes to Oscillator B only. Oscillator A holds still, so the two drift in and out of tune with each other.\n- LFO triangle on: a smooth swing.\n- LFO sawtooth off\n- LFO pulse off\n- FREQUENCY (lfo rate) 6.2 · 3.15 Hz: about three wavers a second.\n- AMOUNT LFO 1.6: Oscillator B swings about 60 cents either way. Much more and the note sounds out of tune rather than wavering.\n- LFO route DIRECT\n- To OSC B FREQ DIR: with LFO route DIRECT, only Oscillator B listens to the always-on bus.\n- To OSC A FREQ OFF\n- Listen for: hold a note. Three times a second it tightens into one pitch and then spreads and sours, a change in pitch and thickness at once.",
           "set": {
             "lfo.tri": true,
             "lfo.saw": false,
@@ -7277,7 +7277,7 @@
         {
           "title": "A very slow LFO on the filter",
           "module": "mod",
-          "why": "A very slow LFO (low-frequency oscillator) opens and closes the filter, like an organ’s swell pedal. LFO triangle only.\n- LFO triangle on: a smooth rise and fall.\n- LFO sawtooth off\n- LFO pulse off\n- FREQUENCY (lfo rate) 1 · 0.14 Hz: one cycle about every seven seconds: the time between blooms.\n- AMOUNT LFO 4: the cutoff drifts 0.8 of an octave each way.\n- LFO route DIRECT\n- To FILTER DIR: the always-on bus, and the filter listens to it.\n- Listen for: the tone slowly brightening and dulling over seven seconds.",
+          "why": "A very slow LFO (low-frequency oscillator) opens and closes the filter, like an organ’s swell pedal.\n- LFO triangle on: a smooth rise and fall.\n- LFO sawtooth off\n- LFO pulse off\n- FREQUENCY (lfo rate) 1 · 0.14 Hz: one cycle about every seven seconds: the time between blooms.\n- AMOUNT LFO 4: the cutoff drifts 0.8 of an octave each way.\n- LFO route DIRECT\n- To FILTER DIR: the always-on bus, and the filter listens to it.\n- Listen for: the tone slowly brightening and dulling over seven seconds.",
           "set": {
             "lfo.tri": true,
             "lfo.saw": false,
@@ -7972,7 +7972,7 @@
         {
           "title": "Slow pulse-width movement",
           "module": "mod",
-          "why": "A very slow LFO (low-frequency oscillator) moves the pulse width of Oscillator B. Moving pulse width is PWM (pulse-width modulation), and it keeps the tone shifting without any vibrato. LFO triangle only, FREQUENCY 2.5 (0.35 Hz).\n- LFO triangle on\n- LFO sawtooth off\n- LFO pulse off\n- FREQUENCY (lfo rate) 2.5 · 0.35 Hz: about one cycle every three seconds. Keep it slow or it turns into a wobble.\n- AMOUNT LFO 5: how far the width moves.\n- LFO route DIRECT\n- To OSC B PW DIR: the always-on bus, and Oscillator B’s pulse width listens to it.\n- Listen for: the pulse slowly thinning and fattening, like a gentle chorus.",
+          "why": "A very slow LFO (low-frequency oscillator) moves the pulse width of Oscillator B. Moving pulse width is PWM (pulse-width modulation), and it keeps the tone shifting without any vibrato.\n- LFO triangle on\n- LFO sawtooth off\n- LFO pulse off\n- FREQUENCY (lfo rate) 2.5 · 0.35 Hz: about one cycle every three seconds. Keep it slow or it turns into a wobble.\n- AMOUNT LFO 5: how far the width moves.\n- LFO route DIRECT\n- To OSC B PW DIR: the always-on bus, and Oscillator B’s pulse width listens to it.\n- Listen for: the pulse slowly thinning and fattening, like a gentle chorus.",
           "set": {
             "lfo.tri": true,
             "lfo.saw": false,
@@ -8203,7 +8203,7 @@
         {
           "title": "Fix Oscillator B on a low C",
           "module": "osc",
-          "why": "Oscillator B becomes the pedal note, a low note that stays still whatever you play. Osc B triangle only.\n- Osc B sawtooth off\n- Osc B triangle on: the softest shape, mostly fundamental. A pedal note should be felt under the line, not buzz over it.\n- Osc B pulse off\n- OCTAVE (osc B) 0\n- FREQUENCY (osc B) 0 · 0 st: the lowest octave, a low C two octaves below middle C, about 65 Hz. Each 0.7 on FREQUENCY is about a semitone if you want another pedal note.\n- Osc B low frequency NORMAL\n- Osc B keyboard off: the KYBD switch stops B following the keys, so it holds that C. This is what makes it a pedal note. LO FREQ stays on NORMAL so it is still an audio tone.\n- OSC B 9\n- OSC A 0: only the pedal note in the mixer for now.\n- Listen for: play several keys. Nothing changes, because the only sound in the mixer ignores the keyboard.",
+          "why": "Oscillator B becomes the pedal note, a low note that stays still whatever you play.\n- Osc B sawtooth off\n- Osc B triangle on: the softest shape, mostly fundamental. A pedal note should be felt under the line, not buzz over it.\n- Osc B pulse off\n- OCTAVE (osc B) 0\n- FREQUENCY (osc B) 0 · 0 st: the lowest octave, a low C two octaves below middle C, about 65 Hz. Each 0.7 on FREQUENCY is about a semitone if you want another pedal note.\n- Osc B low frequency NORMAL\n- Osc B keyboard off: the KYBD switch stops B following the keys, so it holds that C. This is what makes it a pedal note. LO FREQ stays on NORMAL so it is still an audio tone.\n- OSC B 9\n- OSC A 0: only the pedal note in the mixer for now.\n- Listen for: play several keys. Nothing changes, because the only sound in the mixer ignores the keyboard.",
           "set": {
             "oscB.saw": false,
             "oscB.tri": true,
@@ -8326,7 +8326,7 @@
         {
           "title": "Triangle body, quiet square an octave up",
           "module": "osc",
-          "why": "Two oscillators build a soft keyboard tone: a triangle for the body and a square an octave up for a faint bell-like top. Osc B triangle only, OCTAVE 2. Osc A pulse only, PULSE WIDTH 5 (50 %).\n- Osc A sawtooth off\n- Osc A pulse on\n- PULSE WIDTH (osc A pw) 5 · 50 %: a pulse at half width is a square wave, hollow and slightly bright.\n- OCTAVE (osc A) 3\n- FREQUENCY (osc A) 0 · 0 st\n- Sync off\n- Osc B sawtooth off\n- Osc B triangle on: the triangle is little more than its lowest harmonic, so it is soft and round. This is the body of the note.\n- Osc B pulse off\n- OCTAVE (osc B) 2: one octave above the triangle, where it adds a top edge rather than a second note.\n- FREQUENCY (osc B) 0 · 0 st: both in tune and following the keys.\n- Osc B low frequency NORMAL\n- Osc B keyboard on\n- Listen for: the mixer still has Oscillator A loud and B at 0 at this point, so you mainly hear the square an octave up. The next step fixes the balance.",
+          "why": "Two oscillators build a soft keyboard tone: a triangle for the body and a square an octave up for a faint bell-like top.\n- Osc A sawtooth off\n- Osc A pulse on\n- PULSE WIDTH (osc A pw) 5 · 50 %: a pulse at half width is a square wave, hollow and slightly bright.\n- OCTAVE (osc A) 3\n- FREQUENCY (osc A) 0 · 0 st\n- Sync off\n- Osc B sawtooth off\n- Osc B triangle on: the triangle is little more than its lowest harmonic, so it is soft and round. This is the body of the note.\n- Osc B pulse off\n- OCTAVE (osc B) 2: one octave above the triangle, where it adds a top edge rather than a second note.\n- FREQUENCY (osc B) 0 · 0 st: both in tune and following the keys.\n- Osc B low frequency NORMAL\n- Osc B keyboard on\n- Listen for: the mixer still has Oscillator A loud and B at 0 at this point, so you mainly hear the square an octave up. The next step fixes the balance.",
           "set": {
             "oscA.saw": false,
             "oscA.pulse": true,
@@ -8461,7 +8461,7 @@
         {
           "title": "Oscillator B’s triangle alone",
           "module": "osc",
-          "why": "The whole pitched part of the sound is one triangle wave. A triangle is smooth, with almost no buzz, so later the filter can shape the noise without changing the note. Osc B triangle only.\n- Osc B sawtooth off\n- Osc B triangle on: soft and pure. Saw and pulse off.\n- Osc B pulse off\n- OCTAVE (osc B) 3: the highest octave, so the notes sit high like a thumb piano.\n- FREQUENCY (osc B) 0 · 0 st: in tune and following the keys.\n- Osc B low frequency NORMAL\n- Osc B keyboard on\n- OSC A 0\n- OSC B 8: Oscillator A is not part of this sound, and B takes its place in the mixer.\n- Listen for: a clear, flute-like tone with no front edge. Held notes stay at full level for now.",
+          "why": "The whole pitched part of the sound is one triangle wave. A triangle is smooth, with almost no buzz, so later the filter can shape the noise without changing the note.\n- Osc B sawtooth off\n- Osc B triangle on: soft and pure. Saw and pulse off.\n- Osc B pulse off\n- OCTAVE (osc B) 3: the highest octave, so the notes sit high like a thumb piano.\n- FREQUENCY (osc B) 0 · 0 st: in tune and following the keys.\n- Osc B low frequency NORMAL\n- Osc B keyboard on\n- OSC A 0\n- OSC B 8: Oscillator A is not part of this sound, and B takes its place in the mixer.\n- Listen for: a clear, flute-like tone with no front edge. Held notes stay at full level for now.",
           "set": {
             "oscB.saw": false,
             "oscB.tri": true,
@@ -8712,7 +8712,7 @@
         {
           "title": "Turn Oscillator B into a slow switch",
           "module": "osc",
-          "why": "Oscillator B is turned into a slow switch that will move the pitch between two positions. It makes no sound, because its mixer level is 0. Osc B pulse only, PULSE WIDTH 5 (50 %).\n- Osc B low frequency LO FREQ: drops B far below hearing so it works as a second LFO.\n- Osc B keyboard off: B ignores the keys, so its speed does not change with the note.\n- Osc B sawtooth off\n- Osc B triangle off\n- Osc B pulse on\n- PULSE WIDTH (osc B pw) 5 · 50 %: a square jumps between two values and spends half its time on each.\n- OCTAVE (osc B) 0\n- FREQUENCY (osc B) −3.4 · -4.8 st: in LO FREQ these set the speed, here about one flip a second. Small changes give a different pattern.\n- Listen for: nothing yet. The switch is running but not connected to anything.",
+          "why": "Oscillator B is turned into a slow switch that will move the pitch between two positions. It makes no sound, because its mixer level is 0.\n- Osc B low frequency LO FREQ: drops B far below hearing so it works as a second LFO.\n- Osc B keyboard off: B ignores the keys, so its speed does not change with the note.\n- Osc B sawtooth off\n- Osc B triangle off\n- Osc B pulse on\n- PULSE WIDTH (osc B pw) 5 · 50 %: a square jumps between two values and spends half its time on each.\n- OCTAVE (osc B) 0\n- FREQUENCY (osc B) −3.4 · -4.8 st: in LO FREQ these set the speed, here about one flip a second. Small changes give a different pattern.\n- Listen for: nothing yet. The switch is running but not connected to anything.",
           "set": {
             "oscB.lo": "lo",
             "oscB.kbd": false,
@@ -8801,7 +8801,7 @@
         {
           "title": "Pulse wave over a quiet low saw",
           "module": "osc",
-          "why": "A pulse wave with a quiet saw an octave below gives a soft, slightly hollow tone for a broken-chord pattern. Osc A pulse only, PULSE WIDTH 4 (41 %).\n- Osc A sawtooth off\n- Osc A pulse on\n- PULSE WIDTH (osc A pw) 4 · 41 %: a little narrower than a square, so slightly thinner and more nasal than a hollow square.\n- OCTAVE (osc A) 2\n- FREQUENCY (osc A) 0 · 0 st\n- Sync off\n- Osc B sawtooth on: an octave below A, adding warmth underneath. FREQUENCY +0.1 puts it slightly sharp, so the two move against each other a little.\n- Osc B triangle off\n- Osc B pulse off\n- OCTAVE (osc B) 1: the main voice, in tune.\n- FREQUENCY (osc B) 0.05 · +0.1 st\n- Osc B low frequency NORMAL\n- Osc B keyboard on\n- OSC A 7\n- OSC B 4\n- NOISE/EXT 0: the pulse leads and the saw sits low in the mix.\n- Listen for: with the filter still open the tone is bright and buzzy for now. Mute OSC B to hear how much weight it adds.",
+          "why": "A pulse wave with a quiet saw an octave below gives a soft, slightly hollow tone for a broken-chord pattern.\n- Osc A sawtooth off\n- Osc A pulse on\n- PULSE WIDTH (osc A pw) 4 · 41 %: a little narrower than a square, so slightly thinner and more nasal than a hollow square.\n- OCTAVE (osc A) 2\n- FREQUENCY (osc A) 0 · 0 st\n- Sync off\n- Osc B sawtooth on: an octave below A, adding warmth underneath. FREQUENCY +0.1 puts it slightly sharp, so the two move against each other a little.\n- Osc B triangle off\n- Osc B pulse off\n- OCTAVE (osc B) 1: the main voice, in tune.\n- FREQUENCY (osc B) 0.05 · +0.1 st\n- Osc B low frequency NORMAL\n- Osc B keyboard on\n- OSC A 7\n- OSC B 4\n- NOISE/EXT 0: the pulse leads and the saw sits low in the mix.\n- Listen for: with the filter still open the tone is bright and buzzy for now. Mute OSC B to hear how much weight it adds.",
           "set": {
             "oscA.saw": false,
             "oscA.pulse": true,
@@ -8942,7 +8942,7 @@
         {
           "title": "Slow movement from Oscillator B",
           "module": "osc",
-          "why": "Oscillator B becomes a slow second LFO (low-frequency oscillator) and moves Oscillator A’s pulse width. Moving pulse width (PWM, pulse width modulation) gives a shifting, chorus-like tone. Osc B triangle only.\n- Osc B low frequency LO FREQ\n- Osc B keyboard off\n- Osc B sawtooth off\n- Osc B triangle on: the smoothest modulation shape.\n- Osc B pulse off: B drops below hearing and ignores the keys. It makes no sound here.\n- OCTAVE (osc B) 0\n- FREQUENCY (osc B) −2.9 · -4.1 st: in LO FREQ these set the speed, about 0.6 Hz.\n- AMOUNT OSC B 5.5: the depth of the slow movement, on the always-on bus.\n- OSC B route DIRECT\n- To OSC A PW DIR: A’s pulse width listens to that bus. It now swings slowly between about 36 % and 64 %.\n- Listen for: hold a note. The tone slowly thickens and thins, like a string section moving.",
+          "why": "Oscillator B becomes a slow second LFO (low-frequency oscillator) and moves Oscillator A’s pulse width. Moving pulse width (PWM, pulse width modulation) gives a shifting, chorus-like tone.\n- Osc B low frequency LO FREQ\n- Osc B keyboard off\n- Osc B sawtooth off\n- Osc B triangle on: the smoothest modulation shape.\n- Osc B pulse off: B drops below hearing and ignores the keys. It makes no sound here.\n- OCTAVE (osc B) 0\n- FREQUENCY (osc B) −2.9 · -4.1 st: in LO FREQ these set the speed, about 0.6 Hz.\n- AMOUNT OSC B 5.5: the depth of the slow movement, on the always-on bus.\n- OSC B route DIRECT\n- To OSC A PW DIR: A’s pulse width listens to that bus. It now swings slowly between about 36 % and 64 %.\n- Listen for: hold a note. The tone slowly thickens and thins, like a string section moving.",
           "set": {
             "oscB.lo": "lo",
             "oscB.kbd": false,
@@ -9054,7 +9054,7 @@
         {
           "title": "Saw plus a narrow pulse",
           "module": "osc",
-          "why": "Two oscillators build a reedy tone: a full saw with a thin pulse under it, tuned a hair apart so the pair beat slowly. That slow beating stops it sounding like one static oscillator. Osc A sawtooth only. Osc B pulse only, PULSE WIDTH 3.5 (36 %).\n- Osc A sawtooth on: every harmonic, the full spread a sax has.\n- Osc A pulse off\n- OCTAVE (osc A) 2\n- FREQUENCY (osc A) 0 · 0 st\n- Sync off\n- Osc B sawtooth off\n- Osc B triangle off\n- Osc B pulse on\n- PULSE WIDTH (osc B pw) 3.5 · 36 %: narrower than a square, so thin and nasal on its own. Nearer 5 it goes hollow and clarinet-like; nearer 2 it gets thin and buzzy.\n- OCTAVE (osc B) 2: the same register, both free-running.\n- FREQUENCY (osc B) 0.15 · +0.2 st: B a fraction of a semitone sharp. This is where the slow movement inside a held note comes from.\n- Osc B low frequency NORMAL: B is an ordinary oscillator following the keys.\n- Osc B keyboard on\n- Listen for: with the mixer still at its start point you hear mainly Oscillator A. The next step brings B in.",
+          "why": "Two oscillators build a reedy tone: a full saw with a thin pulse under it, tuned a hair apart so the pair beat slowly. That slow beating stops it sounding like one static oscillator.\n- Osc A sawtooth on: every harmonic, the full spread a sax has.\n- Osc A pulse off\n- OCTAVE (osc A) 2\n- FREQUENCY (osc A) 0 · 0 st\n- Sync off\n- Osc B sawtooth off\n- Osc B triangle off\n- Osc B pulse on\n- PULSE WIDTH (osc B pw) 3.5 · 36 %: narrower than a square, so thin and nasal on its own. Nearer 5 it goes hollow and clarinet-like; nearer 2 it gets thin and buzzy.\n- OCTAVE (osc B) 2: the same register, both free-running.\n- FREQUENCY (osc B) 0.15 · +0.2 st: B a fraction of a semitone sharp. This is where the slow movement inside a held note comes from.\n- Osc B low frequency NORMAL: B is an ordinary oscillator following the keys.\n- Osc B keyboard on\n- Listen for: with the mixer still at its start point you hear mainly Oscillator A. The next step brings B in.",
           "set": {
             "oscA.saw": true,
             "oscA.pulse": false,
@@ -9344,7 +9344,7 @@
         {
           "title": "One square wave",
           "module": "osc",
-          "why": "A clarinet produces mainly odd harmonics, and so does a square wave. One square is the whole tone. Osc A pulse only, PULSE WIDTH 5 (50 %). Osc B all waveforms off: B stays out of the sound. LO FREQ NORMAL and KYBD on leave it in its normal state.\n- Osc A sawtooth off\n- Osc A pulse on\n- PULSE WIDTH (osc A pw) 5 · 50 %: at 5 the pulse is a true square, odd harmonics only, which is the hollow clarinet sound. Move it and that character goes.\n- OCTAVE (osc A) 2\n- FREQUENCY (osc A) 0 · 0 st\n- Sync off: a plain, in-tune oscillator.\n- Osc B sawtooth off\n- Osc B triangle off\n- Osc B pulse off\n- Osc B low frequency NORMAL\n- Osc B keyboard on\n- Listen for: a hollow, woody tone that is still bright and buzzy at the top, because the filter is open.",
+          "why": "A clarinet produces mainly odd harmonics, and so does a square wave. One square is the whole tone. Osc B all waveforms off: B stays out of the sound. LO FREQ NORMAL and KYBD on leave it in its normal state.\n- Osc A sawtooth off\n- Osc A pulse on\n- PULSE WIDTH (osc A pw) 5 · 50 %: at 5 the pulse is a true square, odd harmonics only, which is the hollow clarinet sound. Move it and that character goes.\n- OCTAVE (osc A) 2\n- FREQUENCY (osc A) 0 · 0 st\n- Sync off: a plain, in-tune oscillator.\n- Osc B sawtooth off\n- Osc B triangle off\n- Osc B pulse off\n- Osc B low frequency NORMAL\n- Osc B keyboard on\n- Listen for: a hollow, woody tone that is still bright and buzzy at the top, because the filter is open.",
           "set": {
             "oscA.saw": false,
             "oscA.pulse": true,
@@ -9488,7 +9488,7 @@
         {
           "title": "Narrow pulse over a saw",
           "module": "osc",
-          "why": "A double reed makes a narrow, buzzy pulse, so the main voice is a thin pulse wave with a saw underneath for weight. Osc A pulse only, PULSE WIDTH 3 (31 %). Osc B sawtooth only. Osc B FREQUENCY +0.1: B a touch sharp, so the two move against each other slightly.\n- Osc A sawtooth off\n- Osc A pulse on\n- PULSE WIDTH (osc A pw) 3 · 31 %: thin and buzzy, like a reed being squeezed. Towards 5 it goes hollow and the reed character is lost.\n- OCTAVE (osc A) 2\n- FREQUENCY (osc A) 0 · 0 st\n- Sync off\n- Osc B sawtooth on: supplies the body the pulse lacks.\n- Osc B triangle off\n- Osc B pulse off\n- OCTAVE (osc B) 2: the same register.\n- FREQUENCY (osc B) 0.12 · +0.2 st\n- Osc B low frequency NORMAL: B is an ordinary oscillator.\n- Osc B keyboard on\n- Listen for: B is still at 0 in the mixer, so for now you hear just the thin buzz.",
+          "why": "A double reed makes a narrow, buzzy pulse, so the main voice is a thin pulse wave with a saw underneath for weight. Osc B FREQUENCY +0.1: B a touch sharp, so the two move against each other slightly.\n- Osc A sawtooth off\n- Osc A pulse on\n- PULSE WIDTH (osc A pw) 3 · 31 %: thin and buzzy, like a reed being squeezed. Towards 5 it goes hollow and the reed character is lost.\n- OCTAVE (osc A) 2\n- FREQUENCY (osc A) 0 · 0 st\n- Sync off\n- Osc B sawtooth on: supplies the body the pulse lacks.\n- Osc B triangle off\n- Osc B pulse off\n- OCTAVE (osc B) 2: the same register.\n- FREQUENCY (osc B) 0.12 · +0.2 st\n- Osc B low frequency NORMAL: B is an ordinary oscillator.\n- Osc B keyboard on\n- Listen for: B is still at 0 in the mixer, so for now you hear just the thin buzz.",
           "set": {
             "oscA.saw": false,
             "oscA.pulse": true,
@@ -9634,7 +9634,7 @@
         {
           "title": "One triangle",
           "module": "osc",
-          "why": "A flute is close to a pure tone, so the voice is one triangle wave, the softest shape on the panel. Osc B triangle only.\n- Osc B sawtooth off\n- Osc B triangle on: very few harmonics, as close to a pure tone as this panel gets. It is the whole tone.\n- Osc B pulse off\n- OCTAVE (osc B) 2: an ordinary oscillator following the keys.\n- FREQUENCY (osc B) 0 · 0 st\n- Osc B low frequency NORMAL\n- Osc B keyboard on\n- Osc A sawtooth off\n- Osc A pulse off\n- Sync off: Oscillator A is silent.\n- Listen for: nothing yet. Oscillator B is still at 0 in the mixer, and A has no waveform on. The next step brings B up.",
+          "why": "A flute is close to a pure tone, so the voice is one triangle wave, the softest shape on the panel.\n- Osc B sawtooth off\n- Osc B triangle on: very few harmonics, as close to a pure tone as this panel gets. It is the whole tone.\n- Osc B pulse off\n- OCTAVE (osc B) 2: an ordinary oscillator following the keys.\n- FREQUENCY (osc B) 0 · 0 st\n- Osc B low frequency NORMAL\n- Osc B keyboard on\n- Osc A sawtooth off\n- Osc A pulse off\n- Sync off: Oscillator A is silent.\n- Listen for: nothing yet. Oscillator B is still at 0 in the mixer, and A has no waveform on. The next step brings B up.",
           "set": {
             "oscB.saw": false,
             "oscB.tri": true,
@@ -9776,7 +9776,7 @@
         {
           "title": "A pulse with almost no width",
           "module": "osc",
-          "why": "Oscillator A’s pulse is squeezed to a sliver, which on its own is a thin, quiet buzz. Oscillator A is the whole sound; B is not used. Osc A pulse only. Osc B all waveforms off, NORMAL, KYBD on: B makes no sound and is not used as a modulator.\n- Osc A sawtooth off\n- Osc A pulse on: saw off, so the pulse width alone decides the tone.\n- PULSE WIDTH (osc A pw) 0.5 · 8 %: a pulse about eight per cent wide. At 5 it would be a full, loud square; this near the end it almost disappears. This is the width the note falls back to after the knock.\n- OCTAVE (osc A) 1\n- FREQUENCY (osc A) 0 · 0 st\n- Sync off: low. With the riff’s keys the sound lands between 49 and 78 Hz.\n- Osc B sawtooth off\n- Osc B triangle off\n- Osc B pulse off\n- Osc B low frequency NORMAL\n- Osc B keyboard on\n- Listen for: a thin, nasal low buzz. Nudge PULSE WIDTH towards 5 to hear the body it is missing, then put it back.",
+          "why": "Oscillator A’s pulse is squeezed to a sliver, which on its own is a thin, quiet buzz. Oscillator A is the whole sound; B is not used. Osc B all waveforms off, NORMAL, KYBD on: B makes no sound and is not used as a modulator.\n- Osc A sawtooth off\n- Osc A pulse on: saw off, so the pulse width alone decides the tone.\n- PULSE WIDTH (osc A pw) 0.5 · 8 %: a pulse about eight per cent wide. At 5 it would be a full, loud square; this near the end it almost disappears. This is the width the note falls back to after the knock.\n- OCTAVE (osc A) 1\n- FREQUENCY (osc A) 0 · 0 st\n- Sync off: low. With the riff’s keys the sound lands between 49 and 78 Hz.\n- Osc B sawtooth off\n- Osc B triangle off\n- Osc B pulse off\n- Osc B low frequency NORMAL\n- Osc B keyboard on\n- Listen for: a thin, nasal low buzz. Nudge PULSE WIDTH towards 5 to hear the body it is missing, then put it back.",
           "set": {
             "oscA.saw": false,
             "oscA.pulse": true,
@@ -9897,7 +9897,7 @@
         {
           "title": "Oscillator B holds the pitch",
           "module": "osc",
-          "why": "Oscillator B is set up to hold the pitch. It will be the master of the sync, so it sets the note you hear, but it stays out of the mixer. Osc B sawtooth only, OCTAVE 2, FREQUENCY 0.\n- Osc B sawtooth on\n- Osc B triangle off\n- Osc B pulse off\n- OCTAVE (osc B) 2: a plain saw at the normal register.\n- FREQUENCY (osc B) 0 · 0 st\n- Osc B low frequency NORMAL: B follows the keys, so the keys set the pitch of the strike.\n- Osc B keyboard on\n- OSC A 9\n- OSC B 0: B is only the sync master; bringing it back into the mixer softens the effect.\n- NOISE/EXT 0: Oscillator A is the sound.\n- Listen for: Oscillator A’s default saw for now. Nothing about B is audible yet.",
+          "why": "Oscillator B is set up to hold the pitch. It will be the master of the sync, so it sets the note you hear, but it stays out of the mixer.\n- Osc B sawtooth on\n- Osc B triangle off\n- Osc B pulse off\n- OCTAVE (osc B) 2: a plain saw at the normal register.\n- FREQUENCY (osc B) 0 · 0 st\n- Osc B low frequency NORMAL: B follows the keys, so the keys set the pitch of the strike.\n- Osc B keyboard on\n- OSC A 9\n- OSC B 0: B is only the sync master; bringing it back into the mixer softens the effect.\n- NOISE/EXT 0: Oscillator A is the sound.\n- Listen for: Oscillator A’s default saw for now. Nothing about B is audible yet.",
           "set": {
             "oscB.saw": true,
             "oscB.tri": false,
@@ -9914,7 +9914,7 @@
         {
           "title": "Sync Oscillator A on top of it",
           "module": "osc",
-          "why": "Sync (hard sync) forces Oscillator A to restart every time Oscillator B completes a cycle. B then sets the pitch, and A’s tuning picks which overtone of that pitch comes through. On the Pro-1 it is A that gets reset. Osc A sawtooth only, OCTAVE 3.\n- Osc A sawtooth on\n- Osc A pulse off\n- OCTAVE (osc A) 3: a bright saw an octave up.\n- FREQUENCY (osc A) 1.5 · +2.1 st: with sync on this is a tone control, sitting about fourteen semitones above the note. Small moves change the colour of the hit, not its pitch.\n- Sync on: without it A would be a free saw an octave and a bit above the note.\n- Listen for: a hard, nasal, slightly vocal tone at B’s pitch. Turn Osc A FREQUENCY slowly and hear the tone change while the pitch stays.",
+          "why": "Sync (hard sync) forces Oscillator A to restart every time Oscillator B completes a cycle. B then sets the pitch, and A’s tuning picks which overtone of that pitch comes through. On the Pro-1 it is A that gets reset.\n- Osc A sawtooth on\n- Osc A pulse off\n- OCTAVE (osc A) 3: a bright saw an octave up.\n- FREQUENCY (osc A) 1.5 · +2.1 st: with sync on this is a tone control, sitting about fourteen semitones above the note. Small moves change the colour of the hit, not its pitch.\n- Sync on: without it A would be a free saw an octave and a bit above the note.\n- Listen for: a hard, nasal, slightly vocal tone at B’s pitch. Turn Osc A FREQUENCY slowly and hear the tone change while the pitch stays.",
           "set": {
             "oscA.saw": true,
             "oscA.pulse": false,
@@ -10142,7 +10142,7 @@
         {
           "title": "A square wave up high",
           "module": "osc",
-          "why": "A square wave up high is the raw tone that will be chopped into a rattle. Osc A pulse only, PULSE WIDTH 5 (50 %).\n- Osc A sawtooth off\n- Osc A pulse on\n- PULSE WIDTH (osc A pw) 5 · 50 %: a square, hollow and plain.\n- OCTAVE (osc A) 3\n- FREQUENCY (osc A) 0 · 0 st: high, around 1 kHz.\n- Sync off: A runs free.\n- Listen for: a plain hollow tone. The next steps set up what will chop it.",
+          "why": "A square wave up high is the raw tone that will be chopped into a rattle.\n- Osc A sawtooth off\n- Osc A pulse on\n- PULSE WIDTH (osc A pw) 5 · 50 %: a square, hollow and plain.\n- OCTAVE (osc A) 3\n- FREQUENCY (osc A) 0 · 0 st: high, around 1 kHz.\n- Sync off: A runs free.\n- Listen for: a plain hollow tone. The next steps set up what will chop it.",
           "set": {
             "oscA.saw": false,
             "oscA.pulse": true,
@@ -10155,7 +10155,7 @@
         {
           "title": "Oscillator B fixed, and silent",
           "module": "osc",
-          "why": "Oscillator B is fixed at one pitch and kept silent. It is a modulator, not a sound. Osc B triangle only.\n- Osc B sawtooth off\n- Osc B triangle on: the smoothest shape, which keeps the rattle from turning into a buzz-saw.\n- Osc B pulse off\n- OCTAVE (osc B) 2\n- FREQUENCY (osc B) 2 · +2.8 st: about 310 Hz. Treat FREQUENCY as a tone control: small moves rearrange which extra tones appear.\n- Osc B low frequency NORMAL\n- Osc B keyboard off: B stays at about 310 Hz whatever you play, so every key gives a different rattle.\n- OSC A 9\n- OSC B 0\n- NOISE/EXT 0: only A is heard.\n- Listen for: no change yet. B is running but not heard or connected.",
+          "why": "Oscillator B is fixed at one pitch and kept silent. It is a modulator, not a sound.\n- Osc B sawtooth off\n- Osc B triangle on: the smoothest shape, which keeps the rattle from turning into a buzz-saw.\n- Osc B pulse off\n- OCTAVE (osc B) 2\n- FREQUENCY (osc B) 2 · +2.8 st: about 310 Hz. Treat FREQUENCY as a tone control: small moves rearrange which extra tones appear.\n- Osc B low frequency NORMAL\n- Osc B keyboard off: B stays at about 310 Hz whatever you play, so every key gives a different rattle.\n- OSC A 9\n- OSC B 0\n- NOISE/EXT 0: only A is heard.\n- Listen for: no change yet. B is running but not heard or connected.",
           "set": {
             "oscB.saw": false,
             "oscB.tri": true,
@@ -10265,7 +10265,7 @@
         {
           "title": "One narrow pulse, up high",
           "module": "osc",
-          "why": "One narrow pulse up high. A narrow pulse has plenty of high harmonics, which makes a tick read as hard rather than soft. Osc A pulse only, PULSE WIDTH 1.5 (17 %). Osc B all waveforms off: B is not used.\n- Osc A sawtooth off\n- Osc A pulse on\n- PULSE WIDTH (osc A pw) 1.5 · 17 %: thin and nasal. At 5 the ticks would be rounder and more hollow.\n- OCTAVE (osc A) 3\n- FREQUENCY (osc A) 0 · 0 st\n- Sync off: high, so the riff’s keys put the ticks between about 1 and 1.6 kHz.\n- Osc B sawtooth off\n- Osc B triangle off\n- Osc B pulse off\n- Osc B low frequency NORMAL\n- Osc B keyboard on\n- OSC A 9\n- OSC B 0\n- NOISE/EXT 0: only A in the mixer.\n- Listen for: a thin, reedy held tone for now.",
+          "why": "One narrow pulse up high. A narrow pulse has plenty of high harmonics, which makes a tick read as hard rather than soft. Osc B all waveforms off: B is not used.\n- Osc A sawtooth off\n- Osc A pulse on\n- PULSE WIDTH (osc A pw) 1.5 · 17 %: thin and nasal. At 5 the ticks would be rounder and more hollow.\n- OCTAVE (osc A) 3\n- FREQUENCY (osc A) 0 · 0 st\n- Sync off: high, so the riff’s keys put the ticks between about 1 and 1.6 kHz.\n- Osc B sawtooth off\n- Osc B triangle off\n- Osc B pulse off\n- Osc B low frequency NORMAL\n- Osc B keyboard on\n- OSC A 9\n- OSC B 0\n- NOISE/EXT 0: only A in the mixer.\n- Listen for: a thin, reedy held tone for now.",
           "set": {
             "oscA.saw": false,
             "oscA.pulse": true,
@@ -10487,7 +10487,7 @@
         {
           "title": "A square wave to be modulated",
           "module": "osc",
-          "why": "A square wave is the tone that will be modulated into a bell. It is the only thing in the mixer. Osc A pulse only, PULSE WIDTH 5 (50 %).\n- Osc A sawtooth off\n- Osc A pulse on\n- PULSE WIDTH (osc A pw) 5 · 50 %: a square, hollow and plain.\n- OCTAVE (osc A) 2\n- Sync off: the normal register, free-running.\n- OSC A 8\n- OSC B 0\n- NOISE/EXT 0: just A.\n- Listen for: a plain, hollow held tone.",
+          "why": "A square wave is the tone that will be modulated into a bell. It is the only thing in the mixer.\n- Osc A sawtooth off\n- Osc A pulse on\n- PULSE WIDTH (osc A pw) 5 · 50 %: a square, hollow and plain.\n- OCTAVE (osc A) 2\n- Sync off: the normal register, free-running.\n- OSC A 8\n- OSC B 0\n- NOISE/EXT 0: just A.\n- Listen for: a plain, hollow held tone.",
           "set": {
             "oscA.saw": false,
             "oscA.pulse": true,
@@ -10502,7 +10502,7 @@
         {
           "title": "Oscillator B a tritone up, out of the mixer",
           "module": "osc",
-          "why": "Oscillator B is tuned a tritone above A and kept out of the mixer. You will not hear it, only what it does to Oscillator A. Osc B triangle only.\n- Osc B sawtooth off\n- Osc B triangle on: the smoothest shape, so the modulation is clean.\n- Osc B pulse off\n- OCTAVE (osc B) 2\n- FREQUENCY (osc B) 4.29 · +6 st: six semitones up, a tritone. This interval decides which overtones appear; a tritone gives a bell, other settings give other metals.\n- Osc B keyboard on: B moves with the keys, so the interval is the same on every key and every note is the same bell.\n- Osc B low frequency NORMAL\n- Listen for: no change yet. B is at 0 in the mixer.",
+          "why": "Oscillator B is tuned a tritone above A and kept out of the mixer. You will not hear it, only what it does to Oscillator A.\n- Osc B sawtooth off\n- Osc B triangle on: the smoothest shape, so the modulation is clean.\n- Osc B pulse off\n- OCTAVE (osc B) 2\n- FREQUENCY (osc B) 4.29 · +6 st: six semitones up, a tritone. This interval decides which overtones appear; a tritone gives a bell, other settings give other metals.\n- Osc B keyboard on: B moves with the keys, so the interval is the same on every key and every note is the same bell.\n- Osc B low frequency NORMAL\n- Listen for: no change yet. B is at 0 in the mixer.",
           "set": {
             "oscB.saw": false,
             "oscB.tri": true,
@@ -10598,7 +10598,7 @@
         {
           "title": "A square wave and a triangle at the same pitch",
           "module": "osc",
-          "why": "A square and a triangle at the same pitch are the raw material for the piano. Oscillator B will soon be a modulator as well as a quiet voice. Osc A pulse only, PULSE WIDTH 5 (50 %). Osc B triangle only, OCTAVE 2, FREQUENCY 0.\n- Osc A sawtooth off\n- Osc A pulse on\n- PULSE WIDTH (osc A pw) 5 · 50 %: a square, hollow and fairly soft.\n- OCTAVE (osc A) 2\n- Sync off\n- Osc B sawtooth off\n- Osc B triangle on: the same note as A, a round, pure tone.\n- Osc B pulse off\n- OCTAVE (osc B) 2: the normal register, free-running.\n- FREQUENCY (osc B) 0 · 0 st\n- Osc B keyboard on\n- Osc B low frequency NORMAL: B follows the keys, so it stays on A’s pitch everywhere.\n- OSC A 7\n- OSC B 2.5\n- NOISE/EXT 0: the square leads and the triangle sits softly under it.\n- Listen for: a plain, hollow organ-like tone with a slightly rounder bottom.",
+          "why": "A square and a triangle at the same pitch are the raw material for the piano. Oscillator B will soon be a modulator as well as a quiet voice.\n- Osc A sawtooth off\n- Osc A pulse on\n- PULSE WIDTH (osc A pw) 5 · 50 %: a square, hollow and fairly soft.\n- OCTAVE (osc A) 2\n- Sync off\n- Osc B sawtooth off\n- Osc B triangle on: the same note as A, a round, pure tone.\n- Osc B pulse off\n- OCTAVE (osc B) 2: the normal register, free-running.\n- FREQUENCY (osc B) 0 · 0 st\n- Osc B keyboard on\n- Osc B low frequency NORMAL: B follows the keys, so it stays on A’s pitch everywhere.\n- OSC A 7\n- OSC B 2.5\n- NOISE/EXT 0: the square leads and the triangle sits softly under it.\n- Listen for: a plain, hollow organ-like tone with a slightly rounder bottom.",
           "set": {
             "oscA.saw": false,
             "oscA.pulse": true,
@@ -10705,7 +10705,7 @@
         {
           "title": "A square wave on its own",
           "module": "osc",
-          "why": "A square wave on its own is the tone that will be turned to glass. Osc A pulse only, PULSE WIDTH 5 (50 %).\n- Osc A sawtooth off\n- Osc A pulse on\n- PULSE WIDTH (osc A pw) 5 · 50 %: a hollow square.\n- OCTAVE (osc A) 2\n- Sync off: normal register, free.\n- OSC A 6\n- OSC B 0\n- NOISE/EXT 0: only A in the mixer. B will be a modulator only.\n- Listen for: a plain, hollow held tone.",
+          "why": "A square wave on its own is the tone that will be turned to glass.\n- Osc A sawtooth off\n- Osc A pulse on\n- PULSE WIDTH (osc A pw) 5 · 50 %: a hollow square.\n- OCTAVE (osc A) 2\n- Sync off: normal register, free.\n- OSC A 6\n- OSC B 0\n- NOISE/EXT 0: only A in the mixer. B will be a modulator only.\n- Listen for: a plain, hollow held tone.",
           "set": {
             "oscA.saw": false,
             "oscA.pulse": true,
@@ -10720,7 +10720,7 @@
         {
           "title": "Oscillator B well above, between the harmonics",
           "module": "osc",
-          "why": "Oscillator B goes well above A, at a pitch that falls between A’s harmonics. Osc B triangle only.\n- Osc B sawtooth off\n- Osc B triangle on: the smoothest shape for a modulator.\n- Osc B pulse off\n- OCTAVE (osc B) 3\n- FREQUENCY (osc B) 4 · +5.6 st: together these put B about 2.76 times A’s pitch. That ratio is not a whole number, which is what makes the overtones glassy rather than musical. Small moves change which glassy tones appear.\n- Osc B keyboard on\n- Osc B low frequency NORMAL: B follows the keys, so the ratio stays the same on every note.\n- Listen for: no change yet. B is at 0 in the mixer and not connected.",
+          "why": "Oscillator B goes well above A, at a pitch that falls between A’s harmonics.\n- Osc B sawtooth off\n- Osc B triangle on: the smoothest shape for a modulator.\n- Osc B pulse off\n- OCTAVE (osc B) 3\n- FREQUENCY (osc B) 4 · +5.6 st: together these put B about 2.76 times A’s pitch. That ratio is not a whole number, which is what makes the overtones glassy rather than musical. Small moves change which glassy tones appear.\n- Osc B keyboard on\n- Osc B low frequency NORMAL: B follows the keys, so the ratio stays the same on every note.\n- Listen for: no change yet. B is at 0 in the mixer and not connected.",
           "set": {
             "oscB.saw": false,
             "oscB.tri": true,
@@ -10827,7 +10827,7 @@
         {
           "title": "Oscillator B eight cents sharp",
           "module": "osc",
-          "why": "Oscillator B is tuned about eight cents sharp. It will drive the shimmer, and it also adds a quiet second voice. Osc B triangle only.\n- Osc B sawtooth off\n- Osc B triangle on: smooth, both as a voice and as a modulator.\n- Osc B pulse off\n- OCTAVE (osc B) 2\n- FREQUENCY (osc B) 0.06 · +0.1 st: B about eight cents (0.06 on the knob) above A. The detune sets the speed of the shimmer; further from 0 is faster on every note.\n- Osc B keyboard on\n- Osc B low frequency NORMAL: B follows the keys at audio rate.\n- OSC B 2.5: just enough to add a detuned voice. At 0 you hear the width movement alone.\n- Listen for: a slow, gentle beating in the tone.",
+          "why": "Oscillator B is tuned about eight cents sharp. It will drive the shimmer, and it also adds a quiet second voice.\n- Osc B sawtooth off\n- Osc B triangle on: smooth, both as a voice and as a modulator.\n- Osc B pulse off\n- OCTAVE (osc B) 2\n- FREQUENCY (osc B) 0.06 · +0.1 st: B about eight cents (0.06 on the knob) above A. The detune sets the speed of the shimmer; further from 0 is faster on every note.\n- Osc B keyboard on\n- Osc B low frequency NORMAL: B follows the keys at audio rate.\n- OSC B 2.5: just enough to add a detuned voice. At 0 you hear the width movement alone.\n- Listen for: a slow, gentle beating in the tone.",
           "set": {
             "oscB.saw": false,
             "oscB.tri": true,
@@ -10921,7 +10921,7 @@
         {
           "title": "A saw with a triangle above",
           "module": "osc",
-          "why": "A saw with a triangle an octave above, exactly in tune so they blend without beating. Osc A sawtooth only, OCTAVE 2, FREQUENCY 0. Osc B triangle only, OCTAVE 3, FREQUENCY 0.\n- Osc A sawtooth on: the main voice, full and buzzy.\n- Osc A pulse off\n- OCTAVE (osc A) 2\n- FREQUENCY (osc A) 0 · 0 st\n- Sync off: both free and following the keys.\n- Osc B sawtooth off\n- Osc B triangle on\n- Osc B pulse off\n- OCTAVE (osc B) 3: an octave up, soft, adding a sweeter top.\n- FREQUENCY (osc B) 0 · 0 st\n- Osc B keyboard on\n- Osc B low frequency NORMAL\n- OSC A 7\n- OSC B 4\n- NOISE/EXT 0: the saw leads.\n- Listen for: a bright, warm tone with a clear upper octave. Mute OSC B to hear what it adds.",
+          "why": "A saw with a triangle an octave above, exactly in tune so they blend without beating.\n- Osc A sawtooth on: the main voice, full and buzzy.\n- Osc A pulse off\n- OCTAVE (osc A) 2\n- FREQUENCY (osc A) 0 · 0 st\n- Sync off: both free and following the keys.\n- Osc B sawtooth off\n- Osc B triangle on\n- Osc B pulse off\n- OCTAVE (osc B) 3: an octave up, soft, adding a sweeter top.\n- FREQUENCY (osc B) 0 · 0 st\n- Osc B keyboard on\n- Osc B low frequency NORMAL\n- OSC A 7\n- OSC B 4\n- NOISE/EXT 0: the saw leads.\n- Listen for: a bright, warm tone with a clear upper octave. Mute OSC B to hear what it adds.",
           "set": {
             "oscA.saw": true,
             "oscA.pulse": false,
@@ -11033,7 +11033,7 @@
         {
           "title": "Sync A to B",
           "module": "osc",
-          "why": "Sync (hard sync) makes Oscillator A restart every time Oscillator B completes a cycle. B sets the pitch and A’s tuning only changes the tone. On the Pro-1 it is A that follows B, the reverse of most synths. Osc B triangle only, OCTAVE 2, FREQUENCY 0.\n- Osc A sawtooth on\n- Osc A pulse off\n- OCTAVE (osc A) 3\n- FREQUENCY (osc A) 0 · 0 st\n- Sync on: A is the moving vowel part, FREQUENCY at 0. OCTAVE 3 puts the vowel round the second harmonic of the note.\n- Osc B sawtooth off\n- Osc B triangle on\n- Osc B pulse off\n- OCTAVE (osc B) 2: B sets the pitch you hear. KYBD on, LO FREQ NORMAL.\n- FREQUENCY (osc B) 0 · 0 st\n- Osc B keyboard on\n- Osc B low frequency NORMAL\n- OSC A 7\n- OSC B 4\n- NOISE/EXT 0: B in the mixer gives a steady body under the moving part.\n- Listen for: a bright, slightly nasal tone at B’s pitch.",
+          "why": "Sync (hard sync) makes Oscillator A restart every time Oscillator B completes a cycle. B sets the pitch and A’s tuning only changes the tone. On the Pro-1 it is A that follows B, the reverse of most synths.\n- Osc A sawtooth on\n- Osc A pulse off\n- OCTAVE (osc A) 3\n- FREQUENCY (osc A) 0 · 0 st\n- Sync on: A is the moving vowel part, FREQUENCY at 0. OCTAVE 3 puts the vowel round the second harmonic of the note.\n- Osc B sawtooth off\n- Osc B triangle on\n- Osc B pulse off\n- OCTAVE (osc B) 2: B sets the pitch you hear. KYBD on, LO FREQ NORMAL.\n- FREQUENCY (osc B) 0 · 0 st\n- Osc B keyboard on\n- Osc B low frequency NORMAL\n- OSC A 7\n- OSC B 4\n- NOISE/EXT 0: B in the mixer gives a steady body under the moving part.\n- Listen for: a bright, slightly nasal tone at B’s pitch.",
           "set": {
             "oscA.saw": true,
             "oscA.pulse": false,
@@ -11136,7 +11136,7 @@
         {
           "title": "Saw and pulse, with a detuned saw",
           "module": "osc",
-          "why": "Oscillator A with saw and pulse together, and a detuned saw from B for a slow beating. Osc B sawtooth only, OCTAVE 2, FREQUENCY +0.1.\n- Osc A sawtooth on\n- Osc A pulse on\n- PULSE WIDTH (osc A pw) 5 · 50 %: on the Pro-1 these add together, and the width starts at 50 %. The pulse is the part that will move.\n- OCTAVE (osc A) 2\n- FREQUENCY (osc A) 0 · 0 st\n- Sync off\n- Osc B sawtooth on: a few cents sharp, so the swells are never quite the same.\n- Osc B triangle off\n- Osc B pulse off\n- OCTAVE (osc B) 2\n- FREQUENCY (osc B) 0.08 · +0.1 st: plain and in tune.\n- Osc B keyboard on\n- Osc B low frequency NORMAL: B plays normally.\n- OSC A 8\n- OSC B 6\n- NOISE/EXT 0: the saw-and-pulse leads and the detuned saw sits just under it.\n- Listen for: a full, bright, slowly beating tone.",
+          "why": "Oscillator A with saw and pulse together, and a detuned saw from B for a slow beating.\n- Osc A sawtooth on\n- Osc A pulse on\n- PULSE WIDTH (osc A pw) 5 · 50 %: on the Pro-1 these add together, and the width starts at 50 %. The pulse is the part that will move.\n- OCTAVE (osc A) 2\n- FREQUENCY (osc A) 0 · 0 st\n- Sync off\n- Osc B sawtooth on: a few cents sharp, so the swells are never quite the same.\n- Osc B triangle off\n- Osc B pulse off\n- OCTAVE (osc B) 2\n- FREQUENCY (osc B) 0.08 · +0.1 st: plain and in tune.\n- Osc B keyboard on\n- Osc B low frequency NORMAL: B plays normally.\n- OSC A 8\n- OSC B 6\n- NOISE/EXT 0: the saw-and-pulse leads and the detuned saw sits just under it.\n- Listen for: a full, bright, slowly beating tone.",
           "set": {
             "oscA.saw": true,
             "oscA.pulse": true,
@@ -11173,7 +11173,7 @@
         {
           "title": "Slow envelopes",
           "module": "env",
-          "why": "Slow ADSR (attack, decay, sustain, release) envelopes on filter and volume make each firing a swell and fade. How gently each breath swells. Keep it shorter than half an LFO cycle or the swell never reaches the top.\n- CUTOFF 4.5 · 448 Hz: with RESONANCE 1 and KEYBOARD AMOUNT 6, a dark resting tone.\n- RESONANCE 1\n- KEYBOARD AMOUNT 6\n- ENVELOPE AMOUNT 2.5\n- ATTACK (filter env) 7.5 · 860 ms\n- DECAY (filter env) 8 · 2.5 s\n- SUSTAIN (filter env) 6\n- RELEASE (filter env) 7.5 · 2.4 s\n- ATTACK (loudness env) 7.5 · 860 ms: with DECAY 2.5 s, SUSTAIN 6 and RELEASE 2.4 s, the filter opens a little with each swell.\n- DECAY (loudness env) 8 · 2.5 s\n- SUSTAIN (loudness env) 8\n- RELEASE (loudness env) 7.5 · 2.4 s: with SUSTAIN 8, these set how far each breath fades before the next. Longer and the note never quite goes away.\n- Listen for: one held note swells in and stays.",
+          "why": "Slow ADSR (attack, decay, sustain, release) envelopes on filter and volume make each firing a swell and fade.\n- CUTOFF 4.5 · 448 Hz: with RESONANCE 1 and KEYBOARD AMOUNT 6, a dark resting tone.\n- RESONANCE 1\n- KEYBOARD AMOUNT 6\n- ENVELOPE AMOUNT 2.5\n- ATTACK (filter env) 7.5 · 860 ms: with DECAY 2.5 s, SUSTAIN 6 and RELEASE 2.4 s, the filter opens a little with each swell.\n- DECAY (filter env) 8 · 2.5 s\n- SUSTAIN (filter env) 6\n- RELEASE (filter env) 7.5 · 2.4 s\n- ATTACK (loudness env) 7.5 · 860 ms: how gently each breath swells. Keep it shorter than half an LFO cycle or the swell never reaches the top.\n- DECAY (loudness env) 8 · 2.5 s\n- SUSTAIN (loudness env) 8\n- RELEASE (loudness env) 7.5 · 2.4 s: with SUSTAIN 8, these set how far each breath fades before the next. Longer and the note never quite goes away.\n- Listen for: one held note swells in and stays.",
           "set": {
             "filter.cutoff": 4.5,
             "filter.res": 1,
@@ -11253,7 +11253,7 @@
         {
           "title": "Sync A to B",
           "module": "osc",
-          "why": "Sync (hard sync) makes Oscillator A restart every time Oscillator B completes a cycle, so B holds the pitch steady and A’s tuning only changes the tone. On the Pro-1 it is A that follows B. Osc B triangle only, OCTAVE 2, FREQUENCY 0.\n- Osc A sawtooth on\n- Osc A pulse off\n- OCTAVE (osc A) 2\n- FREQUENCY (osc A) 0 · 0 st\n- Sync on: the part that will twang, FREQUENCY at 0.\n- Osc B sawtooth off\n- Osc B triangle on\n- Osc B pulse off\n- OCTAVE (osc B) 2: sets the pitch. KYBD on, LO FREQ NORMAL.\n- FREQUENCY (osc B) 0 · 0 st\n- Osc B keyboard on\n- Osc B low frequency NORMAL\n- OSC A 7\n- OSC B 3\n- NOISE/EXT 0: a soft triangle under the synced saw for body.\n- Listen for: a plain saw tone for now. With both at the same pitch the sync makes no audible difference until A is moved.",
+          "why": "Sync (hard sync) makes Oscillator A restart every time Oscillator B completes a cycle, so B holds the pitch steady and A’s tuning only changes the tone. On the Pro-1 it is A that follows B.\n- Osc A sawtooth on\n- Osc A pulse off\n- OCTAVE (osc A) 2\n- FREQUENCY (osc A) 0 · 0 st\n- Sync on: the part that will twang, FREQUENCY at 0.\n- Osc B sawtooth off\n- Osc B triangle on\n- Osc B pulse off\n- OCTAVE (osc B) 2: sets the pitch. KYBD on, LO FREQ NORMAL.\n- FREQUENCY (osc B) 0 · 0 st\n- Osc B keyboard on\n- Osc B low frequency NORMAL\n- OSC A 7\n- OSC B 3\n- NOISE/EXT 0: a soft triangle under the synced saw for body.\n- Listen for: a plain saw tone for now. With both at the same pitch the sync makes no audible difference until A is moved.",
           "set": {
             "oscA.saw": true,
             "oscA.pulse": false,
@@ -11368,7 +11368,7 @@
         {
           "title": "A narrow pulse with a saw beside it",
           "module": "osc",
-          "why": "A narrow pulse gives the thin, nasal edge; a saw beside it adds a little body. Osc A pulse only, PULSE WIDTH 2 (22 %). Osc B sawtooth only, OCTAVE 2, FREQUENCY +0.1.\n- Osc A sawtooth off\n- Osc A pulse on\n- PULSE WIDTH (osc A pw) 2 · 22 %: thin and nasal. Towards 5 the tone turns hollow and round; lower than 1.5 it gets very thin.\n- OCTAVE (osc A) 2\n- FREQUENCY (osc A) 0 · 0 st\n- Sync off\n- Osc B sawtooth on: a hair sharp, so the two beat slowly.\n- Osc B triangle off\n- Osc B pulse off\n- OCTAVE (osc B) 2: the main voice.\n- FREQUENCY (osc B) 0.08 · +0.1 st\n- Osc B low frequency NORMAL\n- Osc B keyboard on\n- OSC A 9\n- OSC B 5\n- NOISE/EXT 0: the pulse leads.\n- Listen for: play one note with OSC B at 0, then bring it in. The pulse alone is thin and reedy; the saw fills it out without losing the edge.",
+          "why": "A narrow pulse gives the thin, nasal edge; a saw beside it adds a little body.\n- Osc A sawtooth off\n- Osc A pulse on\n- PULSE WIDTH (osc A pw) 2 · 22 %: thin and nasal. Towards 5 the tone turns hollow and round; lower than 1.5 it gets very thin.\n- OCTAVE (osc A) 2\n- FREQUENCY (osc A) 0 · 0 st\n- Sync off\n- Osc B sawtooth on: a hair sharp, so the two beat slowly.\n- Osc B triangle off\n- Osc B pulse off\n- OCTAVE (osc B) 2: the main voice.\n- FREQUENCY (osc B) 0.08 · +0.1 st\n- Osc B low frequency NORMAL\n- Osc B keyboard on\n- OSC A 9\n- OSC B 5\n- NOISE/EXT 0: the pulse leads.\n- Listen for: play one note with OSC B at 0, then bring it in. The pulse alone is thin and reedy; the saw fills it out without losing the edge.",
           "set": {
             "oscA.saw": false,
             "oscA.pulse": true,
@@ -11487,7 +11487,7 @@
         {
           "title": "Square on top, triangle underneath",
           "module": "osc",
-          "why": "A square on top and a triangle an octave below make a round, hollow bass with little buzz. Osc B triangle only, OCTAVE 0.\n- Osc A sawtooth off\n- Osc A pulse on\n- PULSE WIDTH (osc A pw) 5 · 50 %\n- OCTAVE (osc A) 1\n- FREQUENCY (osc A) 0 · 0 st\n- Sync off\n- Osc B sawtooth off\n- Osc B triangle on: an octave below, a soft low octave that gives weight without adding buzz.\n- Osc B pulse off\n- OCTAVE (osc B) 0: a 50 % square wave, hollow and round. Move the width away from 5 and the bass turns nasal.\n- FREQUENCY (osc B) 0 · 0 st: in tune, with KYBD on and NORMAL, and following the keys.\n- Osc B low frequency NORMAL\n- Osc B keyboard on\n- OSC A 8\n- OSC B 8\n- NOISE/EXT 0: equal levels.\n- Listen for: a full, hollow bass that is still bright on top, because the filter is open.",
+          "why": "A square on top and a triangle an octave below make a round, hollow bass with little buzz.\n- Osc A sawtooth off\n- Osc A pulse on\n- PULSE WIDTH (osc A pw) 5 · 50 %\n- OCTAVE (osc A) 1\n- FREQUENCY (osc A) 0 · 0 st\n- Sync off\n- Osc B sawtooth off\n- Osc B triangle on: an octave below, a soft low octave that gives weight without adding buzz.\n- Osc B pulse off\n- OCTAVE (osc B) 0: a 50 % square wave, hollow and round. Move the width away from 5 and the bass turns nasal.\n- FREQUENCY (osc B) 0 · 0 st: in tune, with KYBD on and NORMAL, and following the keys.\n- Osc B low frequency NORMAL\n- Osc B keyboard on\n- OSC A 8\n- OSC B 8\n- NOISE/EXT 0: equal levels.\n- Listen for: a full, hollow bass that is still bright on top, because the filter is open.",
           "set": {
             "oscA.saw": false,
             "oscA.pulse": true,
@@ -11607,7 +11607,7 @@
         {
           "title": "Saw and a slightly detuned square",
           "module": "osc",
-          "why": "A saw and a slightly detuned square make a lead that sounds wider than one oscillator. Osc A sawtooth only, OCTAVE 2, FREQUENCY 0. Osc B pulse only, PULSE WIDTH 5 (50 %).\n- Osc A sawtooth on: the bright main voice.\n- Osc A pulse off\n- OCTAVE (osc A) 2\n- FREQUENCY (osc A) 0 · 0 st\n- Sync off: both free and following the keys.\n- Osc B sawtooth off\n- Osc B triangle off\n- Osc B pulse on\n- PULSE WIDTH (osc B pw) 5 · 50 %: a square, hollow, under the saw.\n- OCTAVE (osc B) 2: a hair sharp, so the pair beat slowly.\n- FREQUENCY (osc B) 0.08 · +0.1 st\n- Osc B low frequency NORMAL\n- Osc B keyboard on\n- OSC A 8\n- OSC B 5\n- NOISE/EXT 0: the saw in front, the square tucked under it.\n- Listen for: a bright, slightly moving tone.",
+          "why": "A saw and a slightly detuned square make a lead that sounds wider than one oscillator.\n- Osc A sawtooth on: the bright main voice.\n- Osc A pulse off\n- OCTAVE (osc A) 2\n- FREQUENCY (osc A) 0 · 0 st\n- Sync off: both free and following the keys.\n- Osc B sawtooth off\n- Osc B triangle off\n- Osc B pulse on\n- PULSE WIDTH (osc B pw) 5 · 50 %: a square, hollow, under the saw.\n- OCTAVE (osc B) 2: a hair sharp, so the pair beat slowly.\n- FREQUENCY (osc B) 0.08 · +0.1 st\n- Osc B low frequency NORMAL\n- Osc B keyboard on\n- OSC A 8\n- OSC B 5\n- NOISE/EXT 0: the saw in front, the square tucked under it.\n- Listen for: a bright, slightly moving tone.",
           "set": {
             "oscA.saw": true,
             "oscA.pulse": false,
@@ -11846,7 +11846,7 @@
         {
           "title": "A triangle with a little saw",
           "module": "osc",
-          "why": "A triangle with a little saw gives a warm tone with a string-like edge. Osc B triangle only, OCTAVE 2, FREQUENCY 0. Osc A sawtooth only, OCTAVE 2, FREQUENCY −0.1.\n- Osc A sawtooth on\n- Osc A pulse off\n- OCTAVE (osc A) 2: a hair flat against the triangle, for a slow, gentle beat.\n- FREQUENCY (osc A) −0.06 · -0.1 st\n- Sync off: both free and following the keys.\n- Osc B sawtooth off\n- Osc B triangle on\n- Osc B pulse off\n- OCTAVE (osc B) 2: carries most of the sound, soft and round.\n- FREQUENCY (osc B) 0 · 0 st\n- Osc B low frequency NORMAL\n- Osc B keyboard on\n- OSC A 5\n- OSC B 9\n- NOISE/EXT 0: the saw adds the edge of a string. Turn it down for a rounder, flute-like tone.\n- Listen for: a warm tone with a slow beat and a slight edge.",
+          "why": "A triangle with a little saw gives a warm tone with a string-like edge.\n- Osc A sawtooth on\n- Osc A pulse off\n- OCTAVE (osc A) 2: a hair flat against the triangle, for a slow, gentle beat.\n- FREQUENCY (osc A) −0.06 · -0.1 st\n- Sync off: both free and following the keys.\n- Osc B sawtooth off\n- Osc B triangle on\n- Osc B pulse off\n- OCTAVE (osc B) 2: carries most of the sound, soft and round.\n- FREQUENCY (osc B) 0 · 0 st\n- Osc B low frequency NORMAL\n- Osc B keyboard on\n- OSC A 5\n- OSC B 9\n- NOISE/EXT 0: the saw adds the edge of a string. Turn it down for a rounder, flute-like tone.\n- Listen for: a warm tone with a slow beat and a slight edge.",
           "set": {
             "oscA.saw": true,
             "oscA.pulse": false,

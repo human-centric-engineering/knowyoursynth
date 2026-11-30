@@ -77,7 +77,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Snap it open',
         module: 'env',
-        why: 'The control envelope is the WASP’s filter envelope: it pushes the cutoff up on each note and lets it fall back. Set short and deep, it gives every note a quick bright snap. FILTER CONTROL (right) +3.2 (+3.7 oct): how far the envelope lifts the cutoff. 0 is at the top; anticlockwise would make each note dip darker instead.',
+        why: 'The control envelope is the WASP’s filter envelope: it pushes the cutoff up on each note and lets it fall back. Set short and deep, it gives every note a quick bright snap.',
         set: {
           'cenv.attack': 0,
           'cenv.decay': 3.2,
@@ -89,6 +89,8 @@ export const SOUNDS: SoundSpec[] = [
           'cenv.decay':
             'how fast it closes again. Shorter is a tight click; longer turns it into a slow wah.',
           'cenv.delay': 'the envelope starts the moment the key goes down.',
+          'vcf.envAmt':
+            'how far the envelope lifts the cutoff. 0 is at the top; anticlockwise would make each note dip darker instead.',
         },
         listen:
           'a hard “dow” on the front of every note. Sweep DECAY between 2 and 5 while the riff plays.',
@@ -193,7 +195,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A resonant filter',
         module: 'filter',
-        why: 'A resonant low-pass filter gives the feedback something to ring against, so the lead growls rather than just distorting. FILTER CONTROL (right) +1.5 (+1.3 oct): a gentle push from the control envelope, the filter’s own envelope, at the start of each note, fading over the control env DECAY of 5 (280 ms).',
+        why: 'A resonant low-pass filter gives the feedback something to ring against, so the lead growls rather than just distorting.',
         set: {
           'vcf.mode': 'lo',
           'vcf.freq': 5.5,
@@ -206,6 +208,8 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq': 'about half open, so the square still sounds bright.',
           'vcf.q':
             'Q is resonance, a boost at the cutoff. The feedback excites it, which is where the growl and the ringing on some notes come from.',
+          'vcf.envAmt':
+            'a gentle push from the control envelope, the filter’s own envelope, at the start of each note, fading over the control env DECAY of 5 (280 ms).',
         },
         listen: 'some notes ringing harder than others as they line up with the resonance.',
       },
@@ -311,7 +315,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A pluck on each pulse',
         module: 'env',
-        why: 'The control envelope, the second envelope that moves the filter, goes on REPEAT too, so each pulse also gets a filter pluck instead of just a volume blip. FILTER CONTROL (right) +3 (+3.4 oct): how far each cycle lifts the cutoff. 0 is at the top of the knob.',
+        why: 'The control envelope, the second envelope that moves the filter, goes on REPEAT too, so each pulse also gets a filter pluck instead of just a volume blip.',
         set: {
           'cenv.delay': 0,
           'cenv.attack': 0,
@@ -323,6 +327,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'cenv.decay':
             'DELAY / REPEAT fully anticlockwise and ATTACK 0, the same timing as the VCA envelope, so the pluck and the pulse line up.',
+          'vcf.envAmt': 'how far each cycle lifts the cutoff. 0 is at the top of the knob.',
           'vcf.freq':
             'a low cutoff so each pulse closes to dark, and a fair amount of resonance (Q) for a slight squelch on the pluck.',
         },
@@ -384,7 +389,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Random steps on the filter',
         module: 'lfo',
-        why: 'The control oscillator (the WASP’s LFO, low-frequency oscillator) on RND, random, picks a new level each cycle. Sent to the filter, it makes the tone jump to a new random colour each time. FILTER CONTROL (left) +3.5 (+2.4 oct): how far the random steps move the filter. More spreads the tones further apart. FILTER CONTROL (right) 0: the control envelope is taken off the filter so only the random steps move it.',
+        why: 'The control oscillator (the WASP’s LFO, low-frequency oscillator) on RND, random, picks a new level each cycle. Sent to the filter, it makes the tone jump to a new random colour each time.',
         set: {
           'ctrl.wave': 'rnd',
           'ctrl.freq': 4.2,
@@ -397,8 +402,12 @@ export const SOUNDS: SoundSpec[] = [
           'ctrl.wave':
             'a sample and hold built into the LFO. Each cycle it jumps to a new random level and stays there.',
           'ctrl.freq': 'how often a new value is picked, here several times a second.',
+          'vcf.oscAmt':
+            'how far the random steps move the filter. More spreads the tones further apart.',
           'vcf.freq':
             'the filter sits in the middle and Q (resonance) is high, so each step rings with its own whistle.',
+          'vcf.envAmt':
+            'the control envelope is taken off the filter so only the random steps move it.',
         },
         listen:
           'a held note turning into a string of random, computer-like tones. Lower Q to 3 and they become dull ticks.',
@@ -483,7 +492,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A notch',
         module: 'filter',
-        why: 'NOTCH mode cuts a band out of the sound and keeps everything else. It gives a hollow, phasey tone, and it is rare on a small mono synth. FILTER CONTROL (right) 0: no envelope on the filter, so the notch stays put on each note.',
+        why: 'NOTCH mode cuts a band out of the sound and keeps everything else. It gives a hollow, phasey tone, and it is rare on a small mono synth.',
         set: {
           'vcf.mode': 'notch',
           'vcf.freq': 5.5,
@@ -496,6 +505,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq': 'where the notch sits, in the middle of the sound.',
           'vcf.q':
             'Q is resonance. In NOTCH it sets how narrow the cut is, making it deeper and more obvious.',
+          'vcf.envAmt': 'no envelope on the filter, so the notch stays put on each note.',
         },
         listen:
           'the sawtooths sounding slightly hollow, with a hole in the middle. It is subtle until the notch moves.',
@@ -503,7 +513,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Sweep it slowly',
         module: 'lfo',
-        why: 'The control oscillator (the WASP’s LFO, low-frequency oscillator) now moves the notch slowly up and down, which is what makes it sound like a phaser. FILTER CONTROL (left) +3.5 (+2.4 oct): how far the notch travels. More gives a wider, more dramatic sweep.',
+        why: 'The control oscillator (the WASP’s LFO, low-frequency oscillator) now moves the notch slowly up and down, which is what makes it sound like a phaser.',
         set: {
           'ctrl.wave': 'sine',
           'ctrl.freq': 0.4,
@@ -512,6 +522,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'ctrl.wave': 'a smooth wave, so the notch glides rather than jumps.',
           'ctrl.freq': 'near its slowest, roughly one sweep every couple of seconds.',
+          'vcf.oscAmt': 'how far the notch travels. More gives a wider, more dramatic sweep.',
         },
         listen:
           'a hollow “whoosh” moving up and down inside the held note. Switch the mode to LO and it becomes a plain wah.',
@@ -613,7 +624,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Open late',
         module: 'env',
-        why: 'The control envelope, the filter’s own envelope, is held back after the key goes down, then slowly opens the filter. The note starts dark and brightens, like a brass player leaning into it. FILTER CONTROL (right) +3.5 (+4.2 oct): how bright the peak gets.',
+        why: 'The control envelope, the filter’s own envelope, is held back after the key goes down, then slowly opens the filter. The note starts dark and brightens, like a brass player leaning into it.',
         set: {
           'cenv.delay': 5,
           'cenv.attack': 5,
@@ -627,6 +638,7 @@ export const SOUNDS: SoundSpec[] = [
             'how quickly the brightness rises once the delay is over. Longer makes the swell softer.',
           'cenv.decay':
             'how slowly it closes again. The envelope has no sustain, so it falls back even while the key is held.',
+          'vcf.envAmt': 'how bright the peak gets.',
         },
         listen:
           'hold a long note. Nothing for half a second, then it opens up. Turn DELAY back to 0.5 to hear the swell arrive at once.',
@@ -730,7 +742,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A short sweep',
         module: 'env',
-        why: 'The control envelope, the filter’s own envelope, sweeps the cutoff up on each note. With so much resonance, the sweep is heard as a squelch. FILTER CONTROL (right) +3 (+3.4 oct): how far each note opens. 0 is at the top of the knob.',
+        why: 'The control envelope, the filter’s own envelope, sweeps the cutoff up on each note. With so much resonance, the sweep is heard as a squelch.',
         set: {
           'cenv.attack': 0,
           'cenv.decay': 3.6,
@@ -741,6 +753,7 @@ export const SOUNDS: SoundSpec[] = [
           'cenv.attack': 'the sweep starts at once.',
           'cenv.decay': 'short, so each squelch is quick.',
           'cenv.delay': 'the envelope starts with the key.',
+          'vcf.envAmt': 'how far each note opens. 0 is at the top of the knob.',
         },
         listen: 'a “yow” on every note. Turn FREQ slowly while the riff plays, as acid players do.',
       },
@@ -827,7 +840,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Band-pass',
         module: 'filter',
-        why: 'The BAND filter keeps only a band of frequencies and cuts the rest, which sounds like the body of a small reed instrument. FILTER CONTROL (right) 0: no envelope on the filter, so the tone is steady like a blown note.',
+        why: 'The BAND filter keeps only a band of frequencies and cuts the rest, which sounds like the body of a small reed instrument.',
         set: {
           'vcf.mode': 'band',
           'vcf.freq': 6.2,
@@ -839,6 +852,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq':
             'the centre of the band. Lower is darker and bigger; higher, smaller and brighter.',
           'vcf.q': 'Q is resonance. In BAND it also narrows the band. A little keeps it natural.',
+          'vcf.envAmt': 'no envelope on the filter, so the tone is steady like a blown note.',
         },
         listen: 'the tone going boxy and woody.',
       },
@@ -938,7 +952,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Tame it with the filter',
         module: 'filter',
-        why: 'A half-open low-pass filter takes the harshest top off the growl and gives each note a small push. FILTER CONTROL (right) +1.8 (+1.7 oct): a moderate sweep from the control envelope, the filter’s own envelope, on each note, closing over the control env DECAY of 5 (280 ms).',
+        why: 'A half-open low-pass filter takes the harshest top off the growl and gives each note a small push.',
         set: {
           'vcf.mode': 'lo',
           'vcf.freq': 5.5,
@@ -949,6 +963,8 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcf.mode': 'low-pass, cutting the highs.',
           'vcf.freq': 'about half open, with a little resonance (Q).',
+          'vcf.envAmt':
+            'a moderate sweep from the control envelope, the filter’s own envelope, on each note, closing over the control env DECAY of 5 (280 ms).',
         },
         listen:
           'the growl becoming less fizzy and sitting better, with a slight brightening at the start of each note.',
@@ -1023,7 +1039,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A slow sweep',
         module: 'filter',
-        why: 'A low-pass filter swept slowly by the control oscillator (the WASP’s LFO, low-frequency oscillator) makes the hiss rise and fall like waves. FILTER CONTROL (right) 0: the control envelope is taken off the filter. FILTER CONTROL (left) +4.2 (+3.1 oct): how far the sweep opens the filter, so how big the waves are.',
+        why: 'A low-pass filter swept slowly by the control oscillator (the WASP’s LFO, low-frequency oscillator) makes the hiss rise and fall like waves.',
         set: {
           'vcf.mode': 'lo',
           'vcf.freq': 4,
@@ -1036,7 +1052,9 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcf.mode': 'low-pass with a low cutoff, so the noise becomes a dull rumble at rest.',
           'vcf.q': 'Q is resonance. A little gives the sweep some shape.',
+          'vcf.envAmt': 'the control envelope is taken off the filter.',
           'ctrl.freq': 'nearly its slowest, one wave every couple of seconds.',
+          'vcf.oscAmt': 'how far the sweep opens the filter, so how big the waves are.',
         },
         listen: 'the hiss washing in bright and out dark.',
       },
@@ -1117,7 +1135,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A bright filter',
         module: 'filter',
-        why: 'The filter is left fairly open so the lead stays bright, with a small push at the start of each note for definition. FILTER CONTROL (right) +1.5 (+1.3 oct): a small sweep from the control envelope, the filter’s own envelope.',
+        why: 'The filter is left fairly open so the lead stays bright, with a small push at the start of each note for definition.',
         set: {
           'vcf.mode': 'lo',
           'vcf.freq': 6.2,
@@ -1128,6 +1146,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcf.mode': 'low-pass, keeping the lows and trimming the highs.',
           'vcf.freq': 'fairly open, with a little resonance (Q) for colour.',
+          'vcf.envAmt': 'a small sweep from the control envelope, the filter’s own envelope.',
           'cenv.decay': 'how long that push lasts before the filter settles.',
         },
         listen: 'a slight brightening on the front of each note, then a steady tone.',
@@ -1200,7 +1219,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Rising ramps on the pitch',
         module: 'lfo',
-        why: 'The control oscillator (the WASP’s LFO, low-frequency oscillator) on its rising sawtooth sweeps the pitch up and snaps back, over and over. It sounds like a fast, swooping arpeggio. Control osc waveform rising sawtooth.',
+        why: 'The control oscillator (the WASP’s LFO, low-frequency oscillator) on its rising sawtooth sweeps the pitch up and snaps back, over and over. It sounds like a fast, swooping arpeggio.',
         set: {
           'ctrl.wave': 'up',
           'ctrl.freq': 3.1,
@@ -1233,7 +1252,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A plucky filter',
         module: 'filter',
-        why: 'The filter is pulled down and the control envelope, the filter’s own envelope, goes on REPEAT too, so every pulse gets a small pluck. FILTER CONTROL (right) +2.5 (+2.7 oct): how far each pluck opens the filter.',
+        why: 'The filter is pulled down and the control envelope, the filter’s own envelope, goes on REPEAT too, so every pulse gets a small pluck.',
         set: {
           'vcf.freq': 4.5,
           'vcf.q': 5,
@@ -1245,6 +1264,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq':
             'a darker resting tone, with some resonance (Q) so the pluck has a slight squelch.',
           'cenv.decay': 'the envelope loops at the same speed as the loudness.',
+          'vcf.envAmt': 'how far each pluck opens the filter.',
         },
         listen:
           'each blip gaining a “pew” at its start. Set FILTER CONTROL to 0 to hear it go flat.',
@@ -1326,7 +1346,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A dip on each note',
         module: 'env',
-        why: 'The right FILTER CONTROL knob turned anticlockwise makes the control envelope push the filter down instead of up. In HI mode that lets some body through at the start of each note, then thins it out. FILTER CONTROL (right) −3 (−3.4 oct): 0 is at the top of the knob, and anticlockwise turns the envelope upside down, so each note dips the cutoff.',
+        why: 'The right FILTER CONTROL knob turned anticlockwise makes the control envelope push the filter down instead of up. In HI mode that lets some body through at the start of each note, then thins it out.',
         set: {
           'vcf.envAmt': -3,
           'cenv.attack': 0,
@@ -1334,6 +1354,8 @@ export const SOUNDS: SoundSpec[] = [
           'cenv.delay': 0.5,
         },
         notes: {
+          'vcf.envAmt':
+            '0 is at the top of the knob, and anticlockwise turns the envelope upside down, so each note dips the cutoff.',
           'cenv.attack':
             'the dip happens at once and the cutoff comes back up over a tenth of a second.',
           'cenv.delay': 'the envelope starts with the key.',
@@ -1410,7 +1432,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A breathing filter',
         module: 'env',
-        why: 'The control envelope, the filter’s own envelope, on REPEAT with long times makes the filter rise and fall by itself every second or two, like breathing. FILTER CONTROL (right) +3 (+3.4 oct): how far each breath opens.',
+        why: 'The control envelope, the filter’s own envelope, on REPEAT with long times makes the filter rise and fall by itself every second or two, like breathing.',
         set: {
           'vcf.mode': 'lo',
           'vcf.freq': 3.5,
@@ -1425,6 +1447,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.q': 'Q is resonance. A fair amount makes each breath sound vocal.',
           'cenv.delay': 'the envelope loops for as long as the note sounds.',
           'cenv.attack': 'a slow rise (410 ms) and a slower fall (1.1 s).',
+          'vcf.envAmt': 'how far each breath opens.',
         },
         listen: 'hold a key and the tone slowly opening and closing on its own.',
       },
@@ -1525,7 +1548,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A firm start to each note',
         module: 'env',
-        why: 'A short control envelope, the filter’s own envelope, opens the filter a little on each note. That gives every step of the riff a firm start without sounding squelchy. FILTER CONTROL (right) +1.8 (+1.7 oct): only a little clockwise, so the push is small. More would start to squelch.',
+        why: 'A short control envelope, the filter’s own envelope, opens the filter a little on each note. That gives every step of the riff a firm start without sounding squelchy.',
         set: {
           'cenv.attack': 0,
           'cenv.decay': 3.4,
@@ -1535,6 +1558,8 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'cenv.attack': 'an instant push that closes within a tenth of a second.',
           'cenv.delay': 'the envelope starts with the key.',
+          'vcf.envAmt':
+            'only a little clockwise, so the push is small. More would start to squelch.',
         },
         listen: 'each note of the riff starting with a slight bite.',
       },
@@ -1620,7 +1645,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A soft filter',
         module: 'filter',
-        why: 'A soft low-pass filter rounds off the top, and a small envelope push gives each note a slight lift. FILTER CONTROL (right) +1.5 (+1.3 oct): a small push from the control envelope, the filter’s own envelope.',
+        why: 'A soft low-pass filter rounds off the top, and a small envelope push gives each note a slight lift.',
         set: {
           'vcf.mode': 'lo',
           'vcf.freq': 5.6,
@@ -1632,6 +1657,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcf.mode': 'low-pass, a little above the middle.',
           'vcf.q': 'Q is resonance. Just a little.',
+          'vcf.envAmt': 'a small push from the control envelope, the filter’s own envelope.',
           'cenv.attack': 'the push is instant and brief.',
         },
         listen: 'a softer line with a little brightness at the start of each note.',
@@ -1754,7 +1780,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Snap it',
         module: 'env',
-        why: 'A fast control envelope, the filter’s own envelope, throws the filter wide open on each hit and closes it quickly. FILTER CONTROL (right) +3.5 (+4.2 oct): well clockwise, so each hit gets very bright before it closes.',
+        why: 'A fast control envelope, the filter’s own envelope, throws the filter wide open on each hit and closes it quickly.',
         set: {
           'cenv.attack': 0,
           'cenv.decay': 3.3,
@@ -1764,6 +1790,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'cenv.attack': 'instant and short, a snap rather than a wah.',
           'cenv.delay': 'the envelope starts with the key.',
+          'vcf.envAmt': 'well clockwise, so each hit gets very bright before it closes.',
         },
         listen: 'a sharp, resonant “zap” on every hit.',
       },
@@ -1854,7 +1881,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A closed filter',
         module: 'filter',
-        why: 'The filter is closed down with only a small envelope, so the tone hardly changes from note to note. That sameness is part of the machine feel. FILTER CONTROL (right) +1.2 (+0.9 oct): only a small push on each note.',
+        why: 'The filter is closed down with only a small envelope, so the tone hardly changes from note to note. That sameness is part of the machine feel.',
         set: {
           'vcf.mode': 'lo',
           'vcf.freq': 4.6,
@@ -1867,6 +1894,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.mode': 'low-pass, kept low so the bass stays dark and dry.',
           'vcf.q': 'Q is resonance, barely any here.',
           'cenv.attack': 'the control envelope, the filter’s own envelope, is very short.',
+          'vcf.envAmt': 'only a small push on each note.',
         },
         listen: 'a dark, steady tone with a tiny tick at the front.',
       },
@@ -1970,7 +1998,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Brighten slowly',
         module: 'env',
-        why: 'A very slow control envelope, the filter’s own envelope, opens the filter over more than a second, so the brightness arrives gradually. FILTER CONTROL (right) +2.5 (+2.7 oct): how bright it gets at the peak.',
+        why: 'A very slow control envelope, the filter’s own envelope, opens the filter over more than a second, so the brightness arrives gradually.',
         set: {
           'cenv.attack': 8.5,
           'cenv.decay': 9,
@@ -1982,6 +2010,7 @@ export const SOUNDS: SoundSpec[] = [
           'cenv.decay':
             'a slow close. The envelope has no sustain, so it falls back even while the key is held.',
           'cenv.delay': 'it starts with the key.',
+          'vcf.envAmt': 'how bright it gets at the peak.',
         },
         listen: 'hold a note and it slowly brightens, then slowly darkens again.',
       },
@@ -2004,7 +2033,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Keep it moving',
         module: 'lfo',
-        why: 'A very slow sine from the control oscillator (the WASP’s LFO, low-frequency oscillator) drifts the filter a little, so held notes never stand still. FILTER CONTROL (left) +1 (+0.4 oct): only a small amount of drift.',
+        why: 'A very slow sine from the control oscillator (the WASP’s LFO, low-frequency oscillator) drifts the filter a little, so held notes never stand still.',
         set: {
           'ctrl.wave': 'sine',
           'ctrl.freq': 0,
@@ -2013,6 +2042,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'ctrl.wave': 'smooth, no steps.',
           'ctrl.freq': 'its slowest, one cycle every two seconds.',
+          'vcf.oscAmt': 'only a small amount of drift.',
         },
         listen: 'a gentle, slow rise and fall in brightness on long notes.',
       },
@@ -2087,7 +2117,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Band-pass',
         module: 'filter',
-        why: 'The BAND filter keeps the bright middle and drops the low body, so the tone sounds light and glassy. FILTER CONTROL (right) 0: no envelope on the filter, so each strike keeps the same colour.',
+        why: 'The BAND filter keeps the bright middle and drops the low body, so the tone sounds light and glassy.',
         set: {
           'vcf.mode': 'band',
           'vcf.freq': 7,
@@ -2098,6 +2128,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.mode': 'band-pass, cutting both the lows and the extreme highs.',
           'vcf.freq': 'high, centred on the ringing part of the sound.',
           'vcf.q': 'Q is resonance. In BAND it narrows the band.',
+          'vcf.envAmt': 'no envelope on the filter, so each strike keeps the same colour.',
         },
         listen: 'the tone going thin and glassy.',
       },
@@ -2206,7 +2237,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Soften the top',
         module: 'filter',
-        why: 'A mostly open low-pass filter takes only the harshest top off, with a small push on each note to give it a light pluck. FILTER CONTROL (right) +1 (+0.7 oct): a small push from the control envelope, the filter’s own envelope.',
+        why: 'A mostly open low-pass filter takes only the harshest top off, with a small push on each note to give it a light pluck.',
         set: {
           'vcf.mode': 'lo',
           'vcf.freq': 7.2,
@@ -2218,6 +2249,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcf.mode': 'low-pass, well open, so it only softens the very top.',
           'vcf.q': 'Q is resonance. Little of it, so there is no ring.',
+          'vcf.envAmt': 'a small push from the control envelope, the filter’s own envelope.',
           'cenv.attack': 'the push is instant and fades over about a quarter of a second.',
         },
         listen: 'a slightly brighter start to each note, then a softer tail.',
@@ -2331,7 +2363,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Waves of brightness',
         module: 'env',
-        why: 'The control envelope, the filter’s own envelope, goes on REPEAT too, a little faster than the loudness. The brightness and the loudness drift in and out of step, so no two waves are quite alike. FILTER CONTROL (right) +3 (+3.4 oct): how far each wave opens the filter.',
+        why: 'The control envelope, the filter’s own envelope, goes on REPEAT too, a little faster than the loudness. The brightness and the loudness drift in and out of step, so no two waves are quite alike.',
         set: {
           'cenv.delay': 0,
           'cenv.attack': 8.7,
@@ -2341,6 +2373,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'cenv.delay': 'the envelope loops while the key is held.',
           'cenv.attack': '1.5 s and 4.1 s, slightly shorter than the VCA’s 1.9 s and 4.7 s.',
+          'vcf.envAmt': 'how far each wave opens the filter.',
         },
         listen:
           'some waves peaking bright and loud together, others brightening before they get loud.',
@@ -2424,7 +2457,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Soft',
         module: 'filter',
-        why: 'The filter keeps the flute soft and steady, with no envelope movement on it. FILTER CONTROL (right) 0: no control envelope on the filter, so notes don’t brighten on the attack.',
+        why: 'The filter keeps the flute soft and steady, with no envelope movement on it.',
         set: {
           'vcf.mode': 'lo',
           'vcf.freq': 5.2,
@@ -2436,6 +2469,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq':
             'just above the middle, so the square loses its buzzy top and the breath is softened.',
           'vcf.q': 'Q is resonance. Very little, for a plain tone.',
+          'vcf.envAmt': 'no control envelope on the filter, so notes don’t brighten on the attack.',
         },
         listen: 'a rounder, softer tone.',
       },
@@ -2540,7 +2574,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A vowel',
         module: 'filter',
-        why: 'Voices sound like voices partly because of the band the mouth lets through. The BAND filter with some Q picks out a band like that, a vowel. FILTER CONTROL (right) 0: no envelope, so the vowel holds steady.',
+        why: 'Voices sound like voices partly because of the band the mouth lets through. The BAND filter with some Q picks out a band like that, a vowel.',
         set: {
           'vcf.mode': 'band',
           'vcf.freq': 5.3,
@@ -2552,13 +2586,14 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq': 'where the vowel sits. Lower sounds like “ooh”, higher like “eeh”.',
           'vcf.q':
             'Q is resonance, which in BAND narrows the band. It makes it more vocal; too high and it whistles.',
+          'vcf.envAmt': 'no envelope, so the vowel holds steady.',
         },
         listen: 'the buzz turning into an “aah”.',
       },
       {
         title: 'Let the vowel drift',
         module: 'lfo',
-        why: 'A very slow sine from the control oscillator (the WASP’s LFO, low-frequency oscillator) moves the filter, so the vowel slowly changes shape. FILTER CONTROL (left) +1.5 (+0.7 oct): how far the vowel drifts.',
+        why: 'A very slow sine from the control oscillator (the WASP’s LFO, low-frequency oscillator) moves the filter, so the vowel slowly changes shape.',
         set: {
           'ctrl.wave': 'sine',
           'ctrl.freq': 0.8,
@@ -2567,6 +2602,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'ctrl.wave': 'a smooth drift.',
           'ctrl.freq': 'slow, a little under one cycle a second.',
+          'vcf.oscAmt': 'how far the vowel drifts.',
         },
         listen: 'the “aah” slowly moving towards “ooh” and back on a held note.',
       },
@@ -2646,7 +2682,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Light and glassy',
         module: 'filter',
-        why: 'The BAND filter set high makes each strike light and glassy. FILTER CONTROL (right) 0: no envelope, so every strike has the same colour.',
+        why: 'The BAND filter set high makes each strike light and glassy.',
         set: {
           'vcf.mode': 'band',
           'vcf.freq': 7.3,
@@ -2657,6 +2693,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.mode': 'band-pass, cutting the lows and the extreme highs.',
           'vcf.freq': 'high, centred on the bright part of the sound.',
           'vcf.q': 'Q is resonance; in BAND it narrows the band.',
+          'vcf.envAmt': 'no envelope, so every strike has the same colour.',
         },
         listen: 'a thin, glassy tone.',
       },
@@ -2799,7 +2836,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A slower wah on each note',
         module: 'env',
-        why: 'The control envelope, the filter’s own envelope, is slower than an acid bass, so each note bends into a soft “wow” rather than a sharp squelch. FILTER CONTROL (right) +2.6 (+2.8 oct): how far each note opens the filter.',
+        why: 'The control envelope, the filter’s own envelope, is slower than an acid bass, so each note bends into a soft “wow” rather than a sharp squelch.',
         set: {
           'cenv.attack': 1.5,
           'cenv.decay': 4.6,
@@ -2810,13 +2847,14 @@ export const SOUNDS: SoundSpec[] = [
           'cenv.attack': 'a slight rise at the start of the wah, which rounds it off.',
           'cenv.decay': 'long enough to hear it rise and fall. This is the length of the wah.',
           'cenv.delay': 'starts with the key.',
+          'vcf.envAmt': 'how far each note opens the filter.',
         },
         listen: 'a rubbery “wow” on every note, not a click.',
       },
       {
         title: 'The slow filter sweep',
         module: 'lfo',
-        why: 'A very slow sine from the control oscillator (the WASP’s LFO, low-frequency oscillator) moves the filter up and down under the notes, the long sweep filter house is built on. FILTER CONTROL (left) +1.6 (+0.8 oct): how far the slow sweep moves the filter.',
+        why: 'A very slow sine from the control oscillator (the WASP’s LFO, low-frequency oscillator) moves the filter up and down under the notes, the long sweep filter house is built on.',
         set: {
           'ctrl.wave': 'sine',
           'ctrl.freq': 0.3,
@@ -2826,6 +2864,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'ctrl.freq': 'near its slowest, roughly one rise and fall every couple of seconds.',
           'ctrl.pitchMod': 'the control oscillator stays off the pitch, so the bass stays in tune.',
+          'vcf.oscAmt': 'how far the slow sweep moves the filter.',
         },
         listen:
           'the whole line slowly brightening and darkening across the bar. Turn FREQ by hand for a bigger build.',
@@ -2945,7 +2984,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Throw it up and let it fall',
         module: 'env',
-        why: 'The control envelope, the filter’s own envelope, throws the ringing filter up high and lets it fall back. Each hit becomes a tone that drops: the “boing”. FILTER CONTROL (right) +4 (+5.1 oct): far clockwise, so the ring leaps five octaves. Less gives a thud.',
+        why: 'The control envelope, the filter’s own envelope, throws the ringing filter up high and lets it fall back. Each hit becomes a tone that drops: the “boing”.',
         set: {
           'cenv.attack': 0,
           'cenv.decay': 3.8,
@@ -2956,6 +2995,7 @@ export const SOUNDS: SoundSpec[] = [
           'cenv.attack': 'the leap is instant.',
           'cenv.decay': 'how long the fall takes. Longer is a slower, sillier boing.',
           'cenv.delay': 'starts with the key.',
+          'vcf.envAmt': 'far clockwise, so the ring leaps five octaves. Less gives a thud.',
         },
         listen:
           'a falling “boing” on each note. The filter tracks the keyboard, so low keys thud and high keys ring brighter.',
@@ -3092,7 +3132,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A “wow” on each note',
         module: 'env',
-        why: 'The control envelope, the filter’s own envelope, opens the filter on each note with a slight rise, so every note says “wow” rather than clicking. FILTER CONTROL (right) +3 (+3.4 oct): how far each note opens the filter.',
+        why: 'The control envelope, the filter’s own envelope, opens the filter on each note with a slight rise, so every note says “wow” rather than clicking.',
         set: {
           'cenv.attack': 1,
           'cenv.decay': 4,
@@ -3103,6 +3143,7 @@ export const SOUNDS: SoundSpec[] = [
           'cenv.attack': 'a short rise you can just hear. That rise is what makes it rubbery.',
           'cenv.decay': 'how long each wah lasts.',
           'cenv.delay': 'starts with the key.',
+          'vcf.envAmt': 'how far each note opens the filter.',
         },
         listen: 'a squelchy “wow” on each note.',
       },
@@ -3232,7 +3273,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Warped pitch',
         module: 'lfo',
-        why: 'A slow sine from the control oscillator (the WASP’s LFO, low-frequency oscillator) bends the pitch a little up and down, like a tape running unevenly. FILTER CONTROL (left) 0: the control oscillator stays off the filter; only the pitch warps.',
+        why: 'A slow sine from the control oscillator (the WASP’s LFO, low-frequency oscillator) bends the pitch a little up and down, like a tape running unevenly.',
         set: {
           'ctrl.wave': 'sine',
           'ctrl.freq': 1.5,
@@ -3243,13 +3284,14 @@ export const SOUNDS: SoundSpec[] = [
           'ctrl.freq': 'about once a second.',
           'ctrl.pitchMod':
             'a panel knob, separate from the mod wheel. Keep it small, or it becomes a siren.',
+          'vcf.oscAmt': 'the control oscillator stays off the filter; only the pitch warps.',
         },
         listen: 'the pitch sagging and recovering on held notes.',
       },
       {
         title: 'Notes that lean in',
         module: 'env',
-        why: 'The filter opens a moment after each note starts, so the notes lean in, and a little glide smears the steps. FILTER CONTROL (right) +1.8 (+1.7 oct): a moderate opening, with DELAY / REPEAT at 0.5 (no delay).',
+        why: 'The filter opens a moment after each note starts, so the notes lean in, and a little glide smears the steps.',
         set: {
           'cenv.attack': 4,
           'cenv.decay': 5.5,
@@ -3263,6 +3305,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'cenv.attack':
             'the control envelope, the filter’s own envelope, rises over 42 ms, a little late, and falls over 400 ms.',
+          'vcf.envAmt': 'a moderate opening, with DELAY / REPEAT at 0.5 (no delay).',
           'vca.attack':
             'VCA is voltage-controlled amplifier, the loudness stage. A 9 ms start, held notes at 79 %, and a fade of about a quarter of a second (280 ms) after release.',
           'pitch.glide': 'a slight smear between notes.',
@@ -3396,7 +3439,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Brighten late',
         module: 'env',
-        why: 'The control envelope, the filter’s own envelope, is delayed, so each note opens up only after it has started to swell. FILTER CONTROL (right) +1.5 (+1.3 oct): how much brighter each note gets once the delay is over.',
+        why: 'The control envelope, the filter’s own envelope, is delayed, so each note opens up only after it has started to swell.',
         set: {
           'cenv.delay': 4,
           'cenv.attack': 6,
@@ -3406,13 +3449,14 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'cenv.delay': 'the wait before the envelope starts.',
           'cenv.attack': 'a slow rise (190 ms) and a long fall (1.5 s).',
+          'vcf.envAmt': 'how much brighter each note gets once the delay is over.',
         },
         listen: 'long notes brightening a moment after they arrive.',
       },
       {
         title: 'A slow waver',
         module: 'lfo',
-        why: 'A slow sine from the control oscillator (the WASP’s LFO, low-frequency oscillator) moves both the pitch and the filter a little, so held notes waver as if seen through water. FILTER CONTROL (left) +0.8 (+0.3 oct): the waver in tone.',
+        why: 'A slow sine from the control oscillator (the WASP’s LFO, low-frequency oscillator) moves both the pitch and the filter a little, so held notes waver as if seen through water.',
         set: {
           'ctrl.wave': 'sine',
           'ctrl.freq': 3.5,
@@ -3423,6 +3467,7 @@ export const SOUNDS: SoundSpec[] = [
           'ctrl.freq': 'a slow, gentle waver.',
           'ctrl.pitchMod':
             'a panel knob, separate from the mod wheel. The waver in pitch; keep it small.',
+          'vcf.oscAmt': 'the waver in tone.',
         },
         listen: 'held notes wavering in pitch and brightness together.',
       },

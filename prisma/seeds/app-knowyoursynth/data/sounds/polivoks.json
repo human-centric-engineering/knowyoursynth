@@ -58,7 +58,7 @@
         {
           "title": "Short notes",
           "module": "env",
-          "why": "Let the notes stop as the keys come up.\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 0 · 10 ms: no tail between the sixteenths.\n- Listen for: tight, separate notes.",
+          "why": "Let the notes stop as the keys come up.\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 0 · 10 ms: no tail between the sixteenths.\n- Listen for: tight, separate notes.",
           "set": {
             "aenv.release": 0
           }
@@ -260,7 +260,7 @@
         {
           "title": "Frequency modulation",
           "module": "mod",
-          "why": "Let Generator II move Generator I’s pitch at audio rate.\n- Generator II to Generator I (FM) (ГЕНЕРАТОР II) 4 · 67 %: strong FM: metallic sidebands.\n- Listen for: the tone turning clangorous.",
+          "why": "Let Generator II move Generator I’s pitch at audio rate.\n- Generator II to Generator I (FM, ГЕНЕРАТОР II) 4 · 67 %: strong FM: metallic sidebands.\n- Listen for: the tone turning clangorous.",
           "set": {
             "gen1.fm": 4
           }
@@ -268,7 +268,7 @@
         {
           "title": "Strike and ring",
           "module": "env",
-          "why": "Shape it like a struck bell.\n- Amplifier pedestal (sustain) (ПЬЕДЕСТАЛ) 0 · 0 %: no sustain: every note dies away.\n- Amplifier decay (ЗАТУХАНИЕ) 4 · 860 ms: a long ring.\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 3 · 320 ms: still ringing after the key comes up.\n- Cutoff (ЧАСТОТА СРЕЗА) 5 · 4.6 kHz: open, so the sidebands get through.\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %: no filter movement.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms: the filter envelope is not used.\n- Listen for: bell strokes that ring and fade.",
+          "why": "Shape it like a struck bell.\n- Amplifier pedestal (sustain, ПЬЕДЕСТАЛ) 0 · 0 %: no sustain: every note dies away.\n- Amplifier decay (ЗАТУХАНИЕ) 4 · 860 ms: a long ring.\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 3 · 320 ms: still ringing after the key comes up.\n- Cutoff (ЧАСТОТА СРЕЗА) 5 · 4.6 kHz: open, so the sidebands get through.\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %: no filter movement.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms: the filter envelope is not used.\n- Listen for: bell strokes that ring and fade.",
           "set": {
             "aenv.pedestal": 0,
             "aenv.decay": 4,
@@ -341,7 +341,7 @@
         {
           "title": "Growl",
           "module": "mod",
-          "why": "Modulate Generator I from Generator II.\n- Generator II to Generator I (FM) (ГЕНЕРАТОР II) 3 · 50 %: a rough, buzzing wobble.\n- Listen for: the bass turning growly and unstable.",
+          "why": "Modulate Generator I from Generator II.\n- Generator II to Generator I (FM, ГЕНЕРАТОР II) 3 · 50 %: a rough, buzzing wobble.\n- Listen for: the bass turning growly and unstable.",
           "set": {
             "gen1.fm": 3
           }
@@ -444,7 +444,7 @@
         {
           "title": "Plucked notes",
           "module": "env",
-          "why": "First make each note a short pluck.\n- Amplifier pedestal (sustain) (ПЬЕДЕСТАЛ) 0 · 0 %: no sustain.\n- Amplifier decay (ЗАТУХАНИЕ) 1 · 30 ms: a short fall.\n- Cutoff (ЧАСТОТА СРЕЗА) 2 · 464 Hz: fairly dark.\n- Filter envelope depth (ОГИБАЮЩАЯ) 4 · 67 %: the envelope opens the filter on each pluck.\n- Filter decay (ЗАТУХАНИЕ) 1 · 30 ms: and closes it fast.\n- Resonance (РЕЗОНАНС) 3 · 50 %: a squelch on each one.\n- Listen for: one short pluck per key.",
+          "why": "First make each note a short pluck.\n- Amplifier pedestal (sustain, ПЬЕДЕСТАЛ) 0 · 0 %: no sustain.\n- Amplifier decay (ЗАТУХАНИЕ) 1 · 30 ms: a short fall.\n- Cutoff (ЧАСТОТА СРЕЗА) 2 · 464 Hz: fairly dark.\n- Filter envelope depth (ОГИБАЮЩАЯ) 4 · 67 %: the envelope opens the filter on each pluck.\n- Filter decay (ЗАТУХАНИЕ) 1 · 30 ms: and closes it fast.\n- Resonance (РЕЗОНАНС) 3 · 50 %: a squelch on each one.\n- Listen for: one short pluck per key.",
           "set": {
             "aenv.pedestal": 0,
             "aenv.decay": 1,
@@ -457,7 +457,7 @@
         {
           "title": "Repeat while held",
           "module": "env",
-          "why": "Switch both envelopes to repeat. Amplifier envelope mode repeat (накат). Filter envelope mode repeat (накат).\n- Amplifier envelope mode Repeat: the loudness rises and falls again and again.\n- Filter envelope mode Repeat: and so does the filter.\n- Listen for: the held note turning into a steady pulse.",
+          "why": "Switch both envelopes to repeat.\n- Amplifier envelope mode (РЕЖИМ ГЕНЕРАТОРА ОГИБАЮЩЕЙ) Repeat: the loudness rises and falls again and again.\n- Filter envelope mode (РЕЖИМ ГЕНЕРАТОРА ОГИБАЮЩЕЙ) Repeat: and so does the filter.\n- Listen for: the held note turning into a steady pulse.",
           "set": {
             "aenv.mode": "repeat",
             "fenv.mode": "repeat"
@@ -621,7 +621,7 @@
         {
           "title": "Swell and fade",
           "module": "env",
-          "why": "Slow in and out.\n- Amplifier attack (АТАКА) 4 · 370 ms: a slow swell.\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 4 · 1000 ms: dying away after the key.\n- Listen for: the wind rising as the key goes down, and fading after.",
+          "why": "Slow in and out.\n- Amplifier attack (АТАКА) 4 · 370 ms: a slow swell.\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 4 · 1000 ms: dying away after the key.\n- Listen for: the wind rising as the key goes down, and fading after.",
           "set": {
             "aenv.attack": 4,
             "aenv.release": 4
@@ -834,7 +834,7 @@
         {
           "title": "Brass swell",
           "module": "filter",
-          "why": "Open the filter slowly at the start of each note.\n- Cutoff (ЧАСТОТА СРЕЗА) 2 · 464 Hz: dark at rest.\n- Filter envelope depth (ОГИБАЮЩАЯ) 4 · 67 %: opened a long way by the envelope.\n- Filter attack (АТАКА) 2 · 27 ms: a short swell.\n- Filter decay (ЗАТУХАНИЕ) 3 · 280 ms: settling back.\n- Filter pedestal (sustain) (ПЬЕДЕСТАЛ) 3 · 50 %: staying half open while held.\n- Listen for: each note blooming like brass.",
+          "why": "Open the filter slowly at the start of each note.\n- Cutoff (ЧАСТОТА СРЕЗА) 2 · 464 Hz: dark at rest.\n- Filter envelope depth (ОГИБАЮЩАЯ) 4 · 67 %: opened a long way by the envelope.\n- Filter attack (АТАКА) 2 · 27 ms: a short swell.\n- Filter decay (ЗАТУХАНИЕ) 3 · 280 ms: settling back.\n- Filter pedestal (sustain, ПЬЕДЕСТАЛ) 3 · 50 %: staying half open while held.\n- Listen for: each note blooming like brass.",
           "set": {
             "vcf.cutoff": 2,
             "vcf.env": 4,
@@ -888,7 +888,7 @@
         {
           "title": "Snap",
           "module": "env",
-          "why": "A short burst.\n- Amplifier pedestal (sustain) (ПЬЕДЕСТАЛ) 0 · 0 %: no sustain.\n- Amplifier decay (ЗАТУХАНИЕ) 2 · 93 ms: a quick fall, about a tenth of a second.\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 0 · 10 ms: no tail.\n- Cutoff (ЧАСТОТА СРЕЗА) 4 · 2.2 kHz: bright but not fizzy.\n- Resonance (РЕЗОНАНС) 2 · 33 %: a little body.\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %: no filter movement.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms: the filter envelope is not used.\n- Listen for: snare hits.",
+          "why": "A short burst.\n- Amplifier pedestal (sustain, ПЬЕДЕСТАЛ) 0 · 0 %: no sustain.\n- Amplifier decay (ЗАТУХАНИЕ) 2 · 93 ms: a quick fall, about a tenth of a second.\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 0 · 10 ms: no tail.\n- Cutoff (ЧАСТОТА СРЕЗА) 4 · 2.2 kHz: bright but not fizzy.\n- Resonance (РЕЗОНАНС) 2 · 33 %: a little body.\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %: no filter movement.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms: the filter envelope is not used.\n- Listen for: snare hits.",
           "set": {
             "aenv.pedestal": 0,
             "aenv.decay": 2,
@@ -960,7 +960,7 @@
         {
           "title": "Slides",
           "module": "glide",
-          "why": "A short glissando.\n- Glissando (ГЛИССАНДО) 1 · 26 ms: each note slides briefly into the next.\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 0 · 10 ms: clean stops.\n- Listen for: the line sliding up and down between notes.",
+          "why": "A short glissando.\n- Glissando (ГЛИССАНДО) 1 · 26 ms: each note slides briefly into the next.\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 0 · 10 ms: clean stops.\n- Listen for: the line sliding up and down between notes.",
           "set": {
             "gen1.glide": 1,
             "aenv.release": 0
@@ -1037,7 +1037,7 @@
         {
           "title": "Tight release",
           "module": "env",
-          "why": "Stop each note as the key comes up.\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 0 · 10 ms\n- Listen for: separate, driving notes.",
+          "why": "Stop each note as the key comes up.\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 0 · 10 ms\n- Listen for: separate, driving notes.",
           "set": {
             "aenv.release": 0
           }
@@ -1115,7 +1115,7 @@
         {
           "title": "No tail",
           "module": "env",
-          "why": "Cut the release.\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 0 · 10 ms\n- Listen for: a machine-like, gated line.",
+          "why": "Cut the release.\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 0 · 10 ms\n- Listen for: a machine-like, gated line.",
           "set": {
             "aenv.release": 0
           }
@@ -1164,7 +1164,7 @@
         {
           "title": "A triangle, low",
           "module": "osc",
-          "why": "Choose the purest waveform and drop it an octave. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Triangle\n- Generator I range (ДИАПАЗОН) 16'\n- Generator I level (ГЕНЕРАТОР I) 6 · 100 %: full up: the triangle is quieter than the sawtooth\n- Listen for: a soft, hollow low note.",
+          "why": "Choose the purest waveform and drop it an octave.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Triangle\n- Generator I range (ДИАПАЗОН) 16'\n- Generator I level (ГЕНЕРАТОР I) 6 · 100 %: full up: the triangle is quieter than the sawtooth\n- Listen for: a soft, hollow low note.",
           "set": {
             "fenv.decay": 0,
             "vcf.env": 0,
@@ -1184,7 +1184,7 @@
         {
           "title": "Bloom",
           "module": "env",
-          "why": "Soften both ends of the note.\n- Amplifier attack (АТАКА) 2 · 27 ms: about 25 ms: no click\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 2 · 100 ms: a tenth of a second of tail\n- Listen for: notes that swell in and fall away gently.",
+          "why": "Soften both ends of the note.\n- Amplifier attack (АТАКА) 2 · 27 ms: about 25 ms: no click\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 2 · 100 ms: a tenth of a second of tail\n- Listen for: notes that swell in and fall away gently.",
           "set": {
             "aenv.attack": 2,
             "aenv.release": 2
@@ -1258,7 +1258,7 @@
         {
           "title": "Slide",
           "module": "glide",
-          "why": "A short glissando for the octave leaps.\n- Glissando (ГЛИССАНДО) 1 · 26 ms: about 25 ms: a hint of slide, not a swoop\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 0 · 10 ms\n- Listen for: the octave jumps slurring up rather than stepping.",
+          "why": "A short glissando for the octave leaps.\n- Glissando (ГЛИССАНДО) 1 · 26 ms: about 25 ms: a hint of slide, not a swoop\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 0 · 10 ms\n- Listen for: the octave jumps slurring up rather than stepping.",
           "set": {
             "gen1.glide": 1,
             "aenv.release": 0
@@ -1307,7 +1307,7 @@
         {
           "title": "Two sawtooths",
           "module": "osc",
-          "why": "Two sawtooths at 16′, Generator II pulled a little sharp. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I range (ДИАПАЗОН) 16'\n- Generator II range (ДИАПАЗОН) 16'\n- Generator II waveform (ФОРМА) Sawtooth\n- Generator II detune (РАССТРОЙКА) 0.2 · +0.3 st: a quarter-semitone or so apart: the phasing that names the Reese\n- Generator I level (ГЕНЕРАТОР I) 5 · 83 %\n- Generator II level (ГЕНЕРАТОР II) 5 · 83 %\n- Listen for: a rich, swirling low note that seems to move by itself.",
+          "why": "Two sawtooths at 16′, Generator II pulled a little sharp.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I range (ДИАПАЗОН) 16'\n- Generator II range (ДИАПАЗОН) 16'\n- Generator II waveform (ФОРМА) Sawtooth\n- Generator II detune (РАССТРОЙКА) 0.2 · +0.3 st: a quarter-semitone or so apart: the phasing that names the Reese\n- Generator I level (ГЕНЕРАТОР I) 5 · 83 %\n- Generator II level (ГЕНЕРАТОР II) 5 · 83 %\n- Listen for: a rich, swirling low note that seems to move by itself.",
           "set": {
             "fenv.decay": 0,
             "vcf.env": 0,
@@ -1405,7 +1405,7 @@
         {
           "title": "Slur it",
           "module": "glide",
-          "why": "A short glissando ties the notes together.\n- Glissando (ГЛИССАНДО) 1.5 · 42 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 0 · 10 ms\n- Listen for: a rubbery, sliding acid line.",
+          "why": "A short glissando ties the notes together.\n- Glissando (ГЛИССАНДО) 1.5 · 42 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 0 · 10 ms\n- Listen for: a rubbery, sliding acid line.",
           "set": {
             "gen1.glide": 1.5,
             "aenv.release": 0
@@ -1484,7 +1484,7 @@
         {
           "title": "Crisp",
           "module": "env",
-          "why": "No release.\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 0 · 10 ms\n- Listen for: the bouncing octaves, tight and even.",
+          "why": "No release.\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 0 · 10 ms\n- Listen for: the bouncing octaves, tight and even.",
           "set": {
             "aenv.release": 0
           }
@@ -1534,7 +1534,7 @@
         {
           "title": "Thick and low",
           "module": "osc",
-          "why": "Both generators an octave down. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I range (ДИАПАЗОН) 16'\n- Generator II range (ДИАПАЗОН) 16'\n- Generator I level (ГЕНЕРАТОР I) 5 · 83 %\n- Generator II level (ГЕНЕРАТОР II) 4 · 67 %\n- Listen for: a heavy, buzzy low note.",
+          "why": "Both generators an octave down.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I range (ДИАПАЗОН) 16'\n- Generator II range (ДИАПАЗОН) 16'\n- Generator I level (ГЕНЕРАТОР I) 5 · 83 %\n- Generator II level (ГЕНЕРАТОР II) 4 · 67 %\n- Listen for: a heavy, buzzy low note.",
           "set": {
             "fenv.decay": 0,
             "vcf.env": 0,
@@ -1629,7 +1629,7 @@
         {
           "title": "Let it die",
           "module": "env",
-          "why": "Take the amplifier’s pedestal away so each note fades.\n- Amplifier pedestal (sustain) (ПЬЕДЕСТАЛ) 0 · 0 %: no sustain: the note decays even with the key held\n- Amplifier decay (ЗАТУХАНИЕ) 3 · 280 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 1 · 32 ms\n- Listen for: short, plucked notes that fade under a third of a second.",
+          "why": "Take the amplifier’s pedestal away so each note fades.\n- Amplifier pedestal (sustain, ПЬЕДЕСТАЛ) 0 · 0 %: no sustain: the note decays even with the key held\n- Amplifier decay (ЗАТУХАНИЕ) 3 · 280 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 1 · 32 ms\n- Listen for: short, plucked notes that fade under a third of a second.",
           "set": {
             "aenv.pedestal": 0,
             "aenv.decay": 3,
@@ -1694,7 +1694,7 @@
         {
           "title": "The modulator",
           "module": "mod",
-          "why": "Generator II bends Generator I’s pitch at audio speed.\n- Generator II range (ДИАПАЗОН) 8': an octave above the carrier\n- Generator II waveform (ФОРМА) Triangle\n- Generator II to Generator I (FM) (ГЕНЕРАТОР II) 2.5 · 42 %: Generator II into Generator I: overtones that are not in the harmonic series\n- Listen for: a metallic, bell-like edge on the low note.",
+          "why": "Generator II bends Generator I’s pitch at audio speed.\n- Generator II range (ДИАПАЗОН) 8': an octave above the carrier\n- Generator II waveform (ФОРМА) Triangle\n- Generator II to Generator I (FM, ГЕНЕРАТОР II) 2.5 · 42 %: Generator II into Generator I: overtones that are not in the harmonic series\n- Listen for: a metallic, bell-like edge on the low note.",
           "set": {
             "gen2.range": "8'",
             "gen2.shape": "triangle",
@@ -1704,7 +1704,7 @@
         {
           "title": "Clang, then fade",
           "module": "filter",
-          "why": "Let the clang through at the start only.\n- Cutoff (ЧАСТОТА СРЕЗА) 2 · 464 Hz\n- Filter envelope depth (ОГИБАЮЩАЯ) 3 · 50 %\n- Filter decay (ЗАТУХАНИЕ) 2.5 · 160 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 0 · 10 ms\n- Listen for: a cold metallic attack falling back to a dark tone.",
+          "why": "Let the clang through at the start only.\n- Cutoff (ЧАСТОТА СРЕЗА) 2 · 464 Hz\n- Filter envelope depth (ОГИБАЮЩАЯ) 3 · 50 %\n- Filter decay (ЗАТУХАНИЕ) 2.5 · 160 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 0 · 10 ms\n- Listen for: a cold metallic attack falling back to a dark tone.",
           "set": {
             "vcf.cutoff": 2,
             "vcf.env": 3,
@@ -1764,7 +1764,7 @@
         {
           "title": "Open slowly",
           "module": "filter",
-          "why": "A slow filter envelope that opens with the note and stays partly open.\n- Cutoff (ЧАСТОТА СРЕЗА) 2 · 464 Hz\n- Filter envelope depth (ОГИБАЮЩАЯ) 2 · 33 %\n- Filter attack (АТАКА) 4.5 · 710 ms\n- Filter decay (ЗАТУХАНИЕ) 4 · 860 ms\n- Filter pedestal (sustain) (ПЬЕДЕСТАЛ) 3 · 50 %\n- Listen for: the tone brightening over about a second.",
+          "why": "A slow filter envelope that opens with the note and stays partly open.\n- Cutoff (ЧАСТОТА СРЕЗА) 2 · 464 Hz\n- Filter envelope depth (ОГИБАЮЩАЯ) 2 · 33 %\n- Filter attack (АТАКА) 4.5 · 710 ms\n- Filter decay (ЗАТУХАНИЕ) 4 · 860 ms\n- Filter pedestal (sustain, ПЬЕДЕСТАЛ) 3 · 50 %\n- Listen for: the tone brightening over about a second.",
           "set": {
             "vcf.cutoff": 2,
             "vcf.env": 2,
@@ -1776,7 +1776,7 @@
         {
           "title": "Swell and hang",
           "module": "env",
-          "why": "A long attack and a long after-sound.\n- Amplifier attack (АТАКА) 4.5 · 710 ms: about two-thirds of a second\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 4.5 · 1.8 s: a couple of seconds of tail\n- Listen for: notes swelling up and dying away slowly.",
+          "why": "A long attack and a long after-sound.\n- Amplifier attack (АТАКА) 4.5 · 710 ms: about two-thirds of a second\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 4.5 · 1.8 s: a couple of seconds of tail\n- Listen for: notes swelling up and dying away slowly.",
           "set": {
             "aenv.attack": 4.5,
             "aenv.release": 4.5
@@ -1871,7 +1871,7 @@
         {
           "title": "Bite",
           "module": "filter",
-          "why": "A half-closed filter with a push on each chord.\n- Cutoff (ЧАСТОТА СРЕЗА) 3 · 1.0 kHz\n- Resonance (РЕЗОНАНС) 1 · 17 %\n- Filter envelope depth (ОГИБАЮЩАЯ) 2 · 33 %\n- Filter decay (ЗАТУХАНИЕ) 2 · 93 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 0 · 10 ms\n- Listen for: a punchy, driving chug.",
+          "why": "A half-closed filter with a push on each chord.\n- Cutoff (ЧАСТОТА СРЕЗА) 3 · 1.0 kHz\n- Resonance (РЕЗОНАНС) 1 · 17 %\n- Filter envelope depth (ОГИБАЮЩАЯ) 2 · 33 %\n- Filter decay (ЗАТУХАНИЕ) 2 · 93 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 0 · 10 ms\n- Listen for: a punchy, driving chug.",
           "set": {
             "vcf.cutoff": 3,
             "vcf.resonance": 1,
@@ -1944,7 +1944,7 @@
         {
           "title": "Smear",
           "module": "env",
-          "why": "A decaying amplifier with a long tail.\n- Amplifier pedestal (sustain) (ПЬЕДЕСТАЛ) 2 · 33 %\n- Amplifier decay (ЗАТУХАНИЕ) 3.5 · 490 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 3.5 · 560 ms\n- Listen for: each offbeat blooming and smearing into the next.",
+          "why": "A decaying amplifier with a long tail.\n- Amplifier pedestal (sustain, ПЬЕДЕСТАЛ) 2 · 33 %\n- Amplifier decay (ЗАТУХАНИЕ) 3.5 · 490 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 3.5 · 560 ms\n- Listen for: each offbeat blooming and smearing into the next.",
           "set": {
             "aenv.pedestal": 2,
             "aenv.decay": 3.5,
@@ -1999,7 +1999,7 @@
         {
           "title": "Round and low",
           "module": "osc",
-          "why": "A triangle and a square an octave down. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I range (ДИАПАЗОН) 16'\n- Generator I waveform (ФОРМА) Triangle\n- Generator II range (ДИАПАЗОН) 16'\n- Generator II waveform (ФОРМА) Square\n- Generator I level (ГЕНЕРАТОР I) 6 · 100 %\n- Generator II level (ГЕНЕРАТОР II) 2 · 33 %\n- Listen for: a smooth, round low tone with a little edge.",
+          "why": "A triangle and a square an octave down.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I range (ДИАПАЗОН) 16'\n- Generator I waveform (ФОРМА) Triangle\n- Generator II range (ДИАПАЗОН) 16'\n- Generator II waveform (ФОРМА) Square\n- Generator I level (ГЕНЕРАТОР I) 6 · 100 %\n- Generator II level (ГЕНЕРАТОР II) 2 · 33 %\n- Listen for: a smooth, round low tone with a little edge.",
           "set": {
             "fenv.decay": 0,
             "vcf.env": 0,
@@ -2023,7 +2023,7 @@
         {
           "title": "The slide",
           "module": "glide",
-          "why": "A slow glissando on Generator I.\n- Glissando (ГЛИССАНДО) 2.5 · 110 ms: about a tenth of a second: a clear slide\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 1.5 · 56 ms\n- Listen for: lazy slides up and down into each note.",
+          "why": "A slow glissando on Generator I.\n- Glissando (ГЛИССАНДО) 2.5 · 110 ms: about a tenth of a second: a clear slide\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 1.5 · 56 ms\n- Listen for: lazy slides up and down into each note.",
           "set": {
             "gen1.glide": 2.5,
             "aenv.release": 1.5
@@ -2073,7 +2073,7 @@
         {
           "title": "A high triangle",
           "module": "osc",
-          "why": "Generator I’s triangle two octaves up. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Triangle\n- Generator I range (ДИАПАЗОН) 2'\n- Generator I level (ГЕНЕРАТОР I) 6 · 100 %\n- Listen for: a high, pure whistle.",
+          "why": "Generator I’s triangle two octaves up.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Triangle\n- Generator I range (ДИАПАЗОН) 2'\n- Generator I level (ГЕНЕРАТОР I) 6 · 100 %\n- Listen for: a high, pure whistle.",
           "set": {
             "fenv.decay": 0,
             "vcf.env": 0,
@@ -2169,7 +2169,7 @@
         {
           "title": "Sing",
           "module": "glide",
-          "why": "A short glissando and a gentle vibrato.\n- Glissando (ГЛИССАНДО) 1.5 · 42 ms\n- Generator I modulation (МОДУЛЯЦИЯ) 0.8 · 13 %\n- Generator II modulation (МОДУЛЯЦИЯ) 0.8 · 13 %: the same vibrato on Generator II, so the pair moves together\n- Modulator rate (ЧАСТОТА) 3.8 · 3.71 Hz\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 2 · 100 ms\n- Listen for: a singing, gently wavering lead.",
+          "why": "A short glissando and a gentle vibrato.\n- Glissando (ГЛИССАНДО) 1.5 · 42 ms\n- Generator I modulation (МОДУЛЯЦИЯ) 0.8 · 13 %\n- Generator II modulation (МОДУЛЯЦИЯ) 0.8 · 13 %: the same vibrato on Generator II, so the pair moves together\n- Modulator rate (ЧАСТОТА) 3.8 · 3.71 Hz\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 2 · 100 ms\n- Listen for: a singing, gently wavering lead.",
           "set": {
             "gen1.glide": 1.5,
             "gen1.mod": 0.8,
@@ -2221,7 +2221,7 @@
         {
           "title": "A soft voice",
           "module": "osc",
-          "why": "Generator I’s triangle. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Triangle\n- Generator I level (ГЕНЕРАТОР I) 6 · 100 %\n- Listen for: a gentle, flute-like tone.",
+          "why": "Generator I’s triangle.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Triangle\n- Generator I level (ГЕНЕРАТОР I) 6 · 100 %\n- Listen for: a gentle, flute-like tone.",
           "set": {
             "fenv.decay": 0,
             "vcf.env": 0,
@@ -2241,7 +2241,7 @@
         {
           "title": "Drift",
           "module": "env",
-          "why": "A slow swell, a long fade and a slow vibrato.\n- Amplifier attack (АТАКА) 3.5 · 190 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 5 · 3.2 s: three seconds of fade\n- Generator I modulation (МОДУЛЯЦИЯ) 1 · 17 %\n- Modulator rate (ЧАСТОТА) 2.5 · 1.08 Hz: a slow vibrato, under once a second\n- Listen for: notes swelling in and hanging for seconds, gently wavering.",
+          "why": "A slow swell, a long fade and a slow vibrato.\n- Amplifier attack (АТАКА) 3.5 · 190 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 5 · 3.2 s: three seconds of fade\n- Generator I modulation (МОДУЛЯЦИЯ) 1 · 17 %\n- Modulator rate (ЧАСТОТА) 2.5 · 1.08 Hz: a slow vibrato, under once a second\n- Listen for: notes swelling in and hanging for seconds, gently wavering.",
           "set": {
             "aenv.attack": 3.5,
             "aenv.release": 5,
@@ -2315,7 +2315,7 @@
         {
           "title": "Rasp",
           "module": "mod",
-          "why": "A little FM from Generator II into Generator I.\n- Generator II to Generator I (FM) (ГЕНЕРАТОР II) 1.5 · 25 %: low: grit rather than clang\n- Listen for: a raspy, gritty grain in the tone.",
+          "why": "A little FM from Generator II into Generator I.\n- Generator II to Generator I (FM, ГЕНЕРАТОР II) 1.5 · 25 %: low: grit rather than clang\n- Listen for: a raspy, gritty grain in the tone.",
           "set": {
             "gen1.fm": 1.5
           }
@@ -2396,7 +2396,7 @@
         {
           "title": "Glide",
           "module": "glide",
-          "why": "A little glissando and a little after-sound.\n- Glissando (ГЛИССАНДО) 1.5 · 42 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 2 · 100 ms\n- Listen for: a vocal, sliding space-rock lead.",
+          "why": "A little glissando and a little after-sound.\n- Glissando (ГЛИССАНДО) 1.5 · 42 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 2 · 100 ms\n- Listen for: a vocal, sliding space-rock lead.",
           "set": {
             "gen1.glide": 1.5,
             "aenv.release": 2
@@ -2486,7 +2486,7 @@
         {
           "title": "A narrow pulse",
           "module": "osc",
-          "why": "Generator I’s second pulse, an octave up. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Cutoff (ЧАСТОТА СРЕЗА) 6 · 10 kHz, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Cutoff (ЧАСТОТА СРЕЗА) 6 · 10 kHz\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Pulse 2\n- Generator I range (ДИАПАЗОН) 4'\n- Generator I level (ГЕНЕРАТОР I) 5 · 83 %\n- Listen for: a thin, beeping tone.",
+          "why": "Generator I’s second pulse, an octave up.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Cutoff (ЧАСТОТА СРЕЗА) 6 · 10 kHz\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Pulse 2\n- Generator I range (ДИАПАЗОН) 4'\n- Generator I level (ГЕНЕРАТОР I) 5 · 83 %\n- Listen for: a thin, beeping tone.",
           "set": {
             "fenv.decay": 0,
             "vcf.cutoff": 6,
@@ -2499,7 +2499,7 @@
         {
           "title": "Dead stops",
           "module": "env",
-          "why": "No after-sound.\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 0 · 10 ms\n- Listen for: chattering, machine-gun arpeggios.",
+          "why": "No after-sound.\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 0 · 10 ms\n- Listen for: chattering, machine-gun arpeggios.",
           "set": {
             "aenv.release": 0
           }
@@ -2571,7 +2571,7 @@
         {
           "title": "Bend and cry",
           "module": "glide",
-          "why": "A long slide and a deep vibrato on Generator I.\n- Glissando (ГЛИССАНДО) 2.5 · 110 ms\n- Generator I modulation (МОДУЛЯЦИЯ) 1.5 · 25 %: about a semitone and a half: a wide vibrato\n- Modulator rate (ЧАСТОТА) 3.5 · 2.79 Hz\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 2 · 100 ms\n- Listen for: bent notes with a wide, crying vibrato.",
+          "why": "A long slide and a deep vibrato on Generator I.\n- Glissando (ГЛИССАНДО) 2.5 · 110 ms\n- Generator I modulation (МОДУЛЯЦИЯ) 1.5 · 25 %: about a semitone and a half: a wide vibrato\n- Modulator rate (ЧАСТОТА) 3.5 · 2.79 Hz\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 2 · 100 ms\n- Listen for: bent notes with a wide, crying vibrato.",
           "set": {
             "gen1.glide": 2.5,
             "gen1.mod": 1.5,
@@ -2627,7 +2627,7 @@
         {
           "title": "A whistle",
           "module": "osc",
-          "why": "A triangle an octave up. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Triangle\n- Generator I range (ДИАПАЗОН) 4'\n- Generator I level (ГЕНЕРАТОР I) 6 · 100 %\n- Listen for: a high, pure tone.",
+          "why": "A triangle an octave up.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Triangle\n- Generator I range (ДИАПАЗОН) 4'\n- Generator I level (ГЕНЕРАТОР I) 6 · 100 %\n- Listen for: a high, pure tone.",
           "set": {
             "fenv.decay": 0,
             "vcf.env": 0,
@@ -2647,7 +2647,7 @@
         {
           "title": "Human",
           "module": "glide",
-          "why": "A short glide, a slow vibrato and a soft fade.\n- Glissando (ГЛИССАНДО) 1.5 · 42 ms\n- Generator I modulation (МОДУЛЯЦИЯ) 0.8 · 13 %\n- Modulator rate (ЧАСТОТА) 3.2 · 2.09 Hz\n- Amplifier attack (АТАКА) 2 · 27 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 3 · 320 ms\n- Listen for: a lonely, gently wavering whistle.",
+          "why": "A short glide, a slow vibrato and a soft fade.\n- Glissando (ГЛИССАНДО) 1.5 · 42 ms\n- Generator I modulation (МОДУЛЯЦИЯ) 0.8 · 13 %\n- Modulator rate (ЧАСТОТА) 3.2 · 2.09 Hz\n- Amplifier attack (АТАКА) 2 · 27 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 3 · 320 ms\n- Listen for: a lonely, gently wavering whistle.",
           "set": {
             "gen1.glide": 1.5,
             "gen1.mod": 0.8,
@@ -2715,7 +2715,7 @@
         {
           "title": "A blip",
           "module": "filter",
-          "why": "Take the edge off, with a short blip on each note.\n- Cutoff (ЧАСТОТА СРЕЗА) 4 · 2.2 kHz\n- Filter envelope depth (ОГИБАЮЩАЯ) 1 · 17 %\n- Filter decay (ЗАТУХАНИЕ) 2 · 93 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 1 · 32 ms\n- Listen for: a clean, toy-like lead.",
+          "why": "Take the edge off, with a short blip on each note.\n- Cutoff (ЧАСТОТА СРЕЗА) 4 · 2.2 kHz\n- Filter envelope depth (ОГИБАЮЩАЯ) 1 · 17 %\n- Filter decay (ЗАТУХАНИЕ) 2 · 93 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 1 · 32 ms\n- Listen for: a clean, toy-like lead.",
           "set": {
             "vcf.cutoff": 4,
             "vcf.env": 1,
@@ -2766,7 +2766,7 @@
         {
           "title": "Tone and breath",
           "module": "mixer",
-          "why": "A triangle with a little noise. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Triangle\n- Generator I level (ГЕНЕРАТОР I) 6 · 100 %\n- Noise level (ШУМ) 1.5 · 25 %: just enough to hear as breath\n- Listen for: a soft tone with a hiss of air.",
+          "why": "A triangle with a little noise.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Triangle\n- Generator I level (ГЕНЕРАТОР I) 6 · 100 %\n- Noise level (ШУМ) 1.5 · 25 %: just enough to hear as breath\n- Listen for: a soft tone with a hiss of air.",
           "set": {
             "fenv.decay": 0,
             "vcf.env": 0,
@@ -2786,7 +2786,7 @@
         {
           "title": "Sing",
           "module": "env",
-          "why": "A slow attack, a fade and a vibrato.\n- Amplifier attack (АТАКА) 3 · 100 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 3 · 320 ms\n- Generator I modulation (МОДУЛЯЦИЯ) 0.8 · 13 %\n- Modulator rate (ЧАСТОТА) 3.5 · 2.79 Hz\n- Listen for: a breathy lead that swells and sings.",
+          "why": "A slow attack, a fade and a vibrato.\n- Amplifier attack (АТАКА) 3 · 100 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 3 · 320 ms\n- Generator I modulation (МОДУЛЯЦИЯ) 0.8 · 13 %\n- Modulator rate (ЧАСТОТА) 3.5 · 2.79 Hz\n- Listen for: a breathy lead that swells and sings.",
           "set": {
             "aenv.attack": 3,
             "aenv.release": 3,
@@ -2869,7 +2869,7 @@
         {
           "title": "Tremolo",
           "module": "lfo",
-          "why": "The modulator on the amplifier.\n- Amplifier modulation (МОДУЛЯЦИЯ) 3 · 50 %: half way: a strong tremolo\n- Modulator rate (ЧАСТОТА) 4.5 · 7.21 Hz: four or five pulses a second\n- Modulator shape (РЕЖИМ) Triangle\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 2 · 100 ms\n- Listen for: a fast, shimmering pulse in the volume.",
+          "why": "The modulator on the amplifier.\n- Amplifier modulation (МОДУЛЯЦИЯ) 3 · 50 %: half way: a strong tremolo\n- Modulator rate (ЧАСТОТА) 4.5 · 7.21 Hz: four or five pulses a second\n- Modulator shape (РЕЖИМ) Triangle\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 2 · 100 ms\n- Listen for: a fast, shimmering pulse in the volume.",
           "set": {
             "vca.mod": 3,
             "lfo.rate": 4.5,
@@ -2927,7 +2927,7 @@
         {
           "title": "Two voices",
           "module": "mode",
-          "why": "One generator a key. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Voices (1-ГОЛ. / 2-ГОЛ.) 2 voices\n- Listen for: two held keys, two notes.",
+          "why": "One generator a key.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Voices (1-ГОЛ. / 2-ГОЛ.) 2 voices\n- Listen for: two held keys, two notes.",
           "set": {
             "fenv.decay": 0,
             "vcf.env": 0,
@@ -2947,7 +2947,7 @@
         {
           "title": "Soften and glide",
           "module": "filter",
-          "why": "A warmer filter, and a glide that only the top voice takes.\n- Cutoff (ЧАСТОТА СРЕЗА) 3.5 · 1.5 kHz\n- Resonance (РЕЗОНАНС) 1.5 · 25 %\n- Glissando (ГЛИССАНДО) 2 · 67 ms: Generator I only: the higher key slides\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 2 · 100 ms\n- Listen for: the upper line sliding while the lower one steps.",
+          "why": "A warmer filter, and a glide that only the top voice takes.\n- Cutoff (ЧАСТОТА СРЕЗА) 3.5 · 1.5 kHz\n- Resonance (РЕЗОНАНС) 1.5 · 25 %\n- Glissando (ГЛИССАНДО) 2 · 67 ms: Generator I only: the higher key slides\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 2 · 100 ms\n- Listen for: the upper line sliding while the lower one steps.",
           "set": {
             "vcf.cutoff": 3.5,
             "vcf.resonance": 1.5,
@@ -3007,7 +3007,7 @@
         {
           "title": "Two sawtooths",
           "module": "osc",
-          "why": "Generator II a sawtooth, detuned. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator II waveform (ФОРМА) Sawtooth\n- Generator II detune (РАССТРОЙКА) 0.15 · +0.2 st\n- Generator I level (ГЕНЕРАТОР I) 5 · 83 %\n- Generator II level (ГЕНЕРАТОР II) 5 · 83 %\n- Listen for: a wide, shimmering lead.",
+          "why": "Generator II a sawtooth, detuned.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator II waveform (ФОРМА) Sawtooth\n- Generator II detune (РАССТРОЙКА) 0.15 · +0.2 st\n- Generator I level (ГЕНЕРАТОР I) 5 · 83 %\n- Generator II level (ГЕНЕРАТОР II) 5 · 83 %\n- Listen for: a wide, shimmering lead.",
           "set": {
             "fenv.decay": 0,
             "vcf.env": 0,
@@ -3020,7 +3020,7 @@
         {
           "title": "Bright",
           "module": "filter",
-          "why": "Mostly open, a little resonance.\n- Cutoff (ЧАСТОТА СРЕЗА) 4.5 · 3.2 kHz\n- Resonance (РЕЗОНАНС) 1.5 · 25 %\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 2.5 · 180 ms\n- Listen for: a bright, carrying trance lead.",
+          "why": "Mostly open, a little resonance.\n- Cutoff (ЧАСТОТА СРЕЗА) 4.5 · 3.2 kHz\n- Resonance (РЕЗОНАНС) 1.5 · 25 %\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 2.5 · 180 ms\n- Listen for: a bright, carrying trance lead.",
           "set": {
             "vcf.cutoff": 4.5,
             "vcf.resonance": 1.5,
@@ -3062,7 +3062,7 @@
         {
           "title": "Hold the key",
           "module": "mode",
-          "why": "Key memory keeps the last note going. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Key memory Hold last key: the generators stay on the last key played\n- Listen for: the note carrying on after the key is up.",
+          "why": "Key memory keeps the last note going.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Key memory (ВКЛ.) Hold last key: the generators stay on the last key played\n- Listen for: the note carrying on after the key is up.",
           "set": {
             "fenv.decay": 0,
             "vcf.env": 0,
@@ -3132,7 +3132,7 @@
         {
           "title": "Only noise",
           "module": "mixer",
-          "why": "Turn Generator I off and the noise up. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I level (ГЕНЕРАТОР I) 0 · 0 %\n- Noise level (ШУМ) 5 · 83 %\n- Listen for: a wide hiss.",
+          "why": "Turn Generator I off and the noise up.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I level (ГЕНЕРАТОР I) 0 · 0 %\n- Noise level (ШУМ) 5 · 83 %\n- Listen for: a wide hiss.",
           "set": {
             "fenv.decay": 0,
             "vcf.env": 0,
@@ -3153,7 +3153,7 @@
         {
           "title": "Wander",
           "module": "lfo",
-          "why": "Random movement on the cutoff, and a slow swell.\n- Modulator shape (РЕЖИМ) Noise: noise: the modulator follows the noise generator itself\n- Filter modulation (МОДУЛЯЦИЯ) 2.5 · 42 %\n- Amplifier attack (АТАКА) 4.5 · 710 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 5 · 3.2 s\n- Listen for: a wind that rises, whistles and drifts.",
+          "why": "Random movement on the cutoff, and a slow swell.\n- Modulator shape (РЕЖИМ) Noise: noise: the modulator follows the noise generator itself\n- Filter modulation (МОДУЛЯЦИЯ) 2.5 · 42 %\n- Amplifier attack (АТАКА) 4.5 · 710 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 5 · 3.2 s\n- Listen for: a wind that rises, whistles and drifts.",
           "set": {
             "lfo.shape": "noise",
             "vcf.mod": 2.5,
@@ -3200,7 +3200,7 @@
         {
           "title": "A soft tone",
           "module": "osc",
-          "why": "A triangle with a quiet square an octave down. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Triangle\n- Generator II waveform (ФОРМА) Square\n- Generator II range (ДИАПАЗОН) 16'\n- Generator I level (ГЕНЕРАТОР I) 6 · 100 %\n- Generator II level (ГЕНЕРАТОР II) 2 · 33 %\n- Listen for: a gentle, warm tone.",
+          "why": "A triangle with a quiet square an octave down.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Triangle\n- Generator II waveform (ФОРМА) Square\n- Generator II range (ДИАПАЗОН) 16'\n- Generator I level (ГЕНЕРАТОР I) 6 · 100 %\n- Generator II level (ГЕНЕРАТОР II) 2 · 33 %\n- Listen for: a gentle, warm tone.",
           "set": {
             "fenv.decay": 0,
             "vcf.env": 0,
@@ -3222,7 +3222,7 @@
         {
           "title": "The tide",
           "module": "env",
-          "why": "Long times and a repeating amplifier envelope.\n- Amplifier envelope mode Repeat: the envelope starts again each time it falls\n- Amplifier attack (АТАКА) 5 · 1.4 s\n- Amplifier decay (ЗАТУХАНИЕ) 5 · 2.6 s\n- Amplifier pedestal (sustain) (ПЬЕДЕСТАЛ) 0 · 0 %: none, so each wave falls away\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 4 · 1000 ms\n- Listen for: a swell and an ebb, about every three or four seconds.",
+          "why": "Long times and a repeating amplifier envelope.\n- Amplifier envelope mode (РЕЖИМ ГЕНЕРАТОРА ОГИБАЮЩЕЙ) Repeat: the envelope starts again each time it falls\n- Amplifier attack (АТАКА) 5 · 1.4 s\n- Amplifier decay (ЗАТУХАНИЕ) 5 · 2.6 s\n- Amplifier pedestal (sustain, ПЬЕДЕСТАЛ) 0 · 0 %: none, so each wave falls away\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 4 · 1000 ms\n- Listen for: a swell and an ebb, about every three or four seconds.",
           "set": {
             "aenv.mode": "repeat",
             "aenv.attack": 5,
@@ -3272,7 +3272,7 @@
         {
           "title": "Many voices",
           "module": "osc",
-          "why": "Two sawtooths, detuned. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator II waveform (ФОРМА) Sawtooth\n- Generator II detune (РАССТРОЙКА) 0.2 · +0.3 st\n- Generator I level (ГЕНЕРАТОР I) 5 · 83 %\n- Generator II level (ГЕНЕРАТОР II) 5 · 83 %\n- Listen for: a thick, chorused buzz.",
+          "why": "Two sawtooths, detuned.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator II waveform (ФОРМА) Sawtooth\n- Generator II detune (РАССТРОЙКА) 0.2 · +0.3 st\n- Generator I level (ГЕНЕРАТОР I) 5 · 83 %\n- Generator II level (ГЕНЕРАТОР II) 5 · 83 %\n- Listen for: a thick, chorused buzz.",
           "set": {
             "fenv.decay": 0,
             "vcf.env": 0,
@@ -3295,7 +3295,7 @@
         {
           "title": "Breathe",
           "module": "env",
-          "why": "Slow in, slow out, with a gentle vibrato.\n- Amplifier attack (АТАКА) 4 · 370 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 4 · 1000 ms\n- Generator I modulation (МОДУЛЯЦИЯ) 0.5 · 8 %\n- Modulator rate (ЧАСТОТА) 3 · 1.73 Hz\n- Listen for: a ghostly choir swelling in.",
+          "why": "Slow in, slow out, with a gentle vibrato.\n- Amplifier attack (АТАКА) 4 · 370 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 4 · 1000 ms\n- Generator I modulation (МОДУЛЯЦИЯ) 0.5 · 8 %\n- Modulator rate (ЧАСТОТА) 3 · 1.73 Hz\n- Listen for: a ghostly choir swelling in.",
           "set": {
             "aenv.attack": 4,
             "aenv.release": 4,
@@ -3341,7 +3341,7 @@
         {
           "title": "Two sawtooths",
           "module": "osc",
-          "why": "Generator II a sawtooth, a little sharp. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator II waveform (ФОРМА) Sawtooth\n- Generator II detune (РАССТРОЙКА) 0.1 · +0.1 st\n- Generator I level (ГЕНЕРАТОР I) 5 · 83 %\n- Generator II level (ГЕНЕРАТОР II) 4 · 67 %\n- Listen for: a rich, beating tone.",
+          "why": "Generator II a sawtooth, a little sharp.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator II waveform (ФОРМА) Sawtooth\n- Generator II detune (РАССТРОЙКА) 0.1 · +0.1 st\n- Generator I level (ГЕНЕРАТОР I) 5 · 83 %\n- Generator II level (ГЕНЕРАТОР II) 4 · 67 %\n- Listen for: a rich, beating tone.",
           "set": {
             "fenv.decay": 0,
             "vcf.env": 0,
@@ -3363,7 +3363,7 @@
         {
           "title": "Sweep",
           "module": "lfo",
-          "why": "Let the modulator sweep the cutoff slowly.\n- Filter modulation (МОДУЛЯЦИЯ) 4 · 67 %\n- Modulator rate (ЧАСТОТА) 0.8 · 0.21 Hz\n- Modulator shape (РЕЖИМ) Triangle\n- Amplifier attack (АТАКА) 3 · 100 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 4 · 1000 ms\n- Listen for: harmonics singing out one after another as the filter sweeps.",
+          "why": "Let the modulator sweep the cutoff slowly.\n- Filter modulation (МОДУЛЯЦИЯ) 4 · 67 %\n- Modulator rate (ЧАСТОТА) 0.8 · 0.21 Hz\n- Modulator shape (РЕЖИМ) Triangle\n- Amplifier attack (АТАКА) 3 · 100 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 4 · 1000 ms\n- Listen for: harmonics singing out one after another as the filter sweeps.",
           "set": {
             "vcf.mod": 4,
             "lfo.rate": 0.8,
@@ -3413,7 +3413,7 @@
         {
           "title": "Two voices",
           "module": "mode",
-          "why": "One generator a key. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Voices (1-ГОЛ. / 2-ГОЛ.) 2 voices\n- Listen for: root and fifth together.",
+          "why": "One generator a key.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Voices (1-ГОЛ. / 2-ГОЛ.) 2 voices\n- Listen for: root and fifth together.",
           "set": {
             "fenv.decay": 0,
             "vcf.env": 0,
@@ -3434,7 +3434,7 @@
         {
           "title": "The bellows",
           "module": "filter",
-          "why": "Soften the reeds and add a slow breathing.\n- Cutoff (ЧАСТОТА СРЕЗА) 3 · 1.0 kHz\n- Amplifier modulation (МОДУЛЯЦИЯ) 1 · 17 %: a slight swell and fall: the bellows\n- Modulator rate (ЧАСТОТА) 1.2 · 0.31 Hz\n- Modulator shape (РЕЖИМ) Triangle\n- Amplifier attack (АТАКА) 3.5 · 190 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 4 · 1000 ms\n- Listen for: a warm reed drone, gently pumping.",
+          "why": "Soften the reeds and add a slow breathing.\n- Cutoff (ЧАСТОТА СРЕЗА) 3 · 1.0 kHz\n- Amplifier modulation (МОДУЛЯЦИЯ) 1 · 17 %: a slight swell and fall: the bellows\n- Modulator rate (ЧАСТОТА) 1.2 · 0.31 Hz\n- Modulator shape (РЕЖИМ) Triangle\n- Amplifier attack (АТАКА) 3.5 · 190 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 4 · 1000 ms\n- Listen for: a warm reed drone, gently pumping.",
           "set": {
             "vcf.cutoff": 3,
             "vca.mod": 1,
@@ -3482,7 +3482,7 @@
         {
           "title": "Noise and tone",
           "module": "mixer",
-          "why": "Mostly noise, a little sawtooth. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Noise level (ШУМ) 5 · 83 %\n- Generator I level (ГЕНЕРАТОР I) 2 · 33 %\n- Listen for: a hiss with a faint note.",
+          "why": "Mostly noise, a little sawtooth.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Noise level (ШУМ) 5 · 83 %\n- Generator I level (ГЕНЕРАТОР I) 2 · 33 %\n- Listen for: a hiss with a faint note.",
           "set": {
             "fenv.decay": 0,
             "vcf.env": 0,
@@ -3505,7 +3505,7 @@
         {
           "title": "Slow in, slow out",
           "module": "env",
-          "why": "Let it swell and fade.\n- Amplifier attack (АТАКА) 4.5 · 710 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 5 · 3.2 s\n- Listen for: a wash rising out of silence.",
+          "why": "Let it swell and fade.\n- Amplifier attack (АТАКА) 4.5 · 710 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 5 · 3.2 s\n- Listen for: a wash rising out of silence.",
           "set": {
             "aenv.attack": 4.5,
             "aenv.release": 5
@@ -3573,7 +3573,7 @@
         {
           "title": "Metal",
           "module": "mod",
-          "why": "A touch of FM from Generator II two octaves higher.\n- Generator II range (ДИАПАЗОН) 2': two octaves above Generator I: harmonic FM\n- Generator II waveform (ФОРМА) Triangle\n- Generator II to Generator I (FM) (ГЕНЕРАТОР II) 1.2 · 20 %\n- Listen for: a faint metallic sheen.",
+          "why": "A touch of FM from Generator II two octaves higher.\n- Generator II range (ДИАПАЗОН) 2': two octaves above Generator I: harmonic FM\n- Generator II waveform (ФОРМА) Triangle\n- Generator II to Generator I (FM, ГЕНЕРАТОР II) 1.2 · 20 %\n- Listen for: a faint metallic sheen.",
           "set": {
             "gen2.range": "2'",
             "gen2.shape": "triangle",
@@ -3583,7 +3583,7 @@
         {
           "title": "Pluck",
           "module": "env",
-          "why": "Bright start, dying ring.\n- Cutoff (ЧАСТОТА СРЕЗА) 3.5 · 1.5 kHz\n- Filter envelope depth (ОГИБАЮЩАЯ) 2 · 33 %\n- Filter decay (ЗАТУХАНИЕ) 2 · 93 ms\n- Amplifier pedestal (sustain) (ПЬЕДЕСТАЛ) 0 · 0 %\n- Amplifier decay (ЗАТУХАНИЕ) 3.5 · 490 ms: about half a second of ring\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 3 · 320 ms\n- Listen for: a ringing, plucked thumb piano.",
+          "why": "Bright start, dying ring.\n- Cutoff (ЧАСТОТА СРЕЗА) 3.5 · 1.5 kHz\n- Filter envelope depth (ОГИБАЮЩАЯ) 2 · 33 %\n- Filter decay (ЗАТУХАНИЕ) 2 · 93 ms\n- Amplifier pedestal (sustain, ПЬЕДЕСТАЛ) 0 · 0 %\n- Amplifier decay (ЗАТУХАНИЕ) 3.5 · 490 ms: about half a second of ring\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 3 · 320 ms\n- Listen for: a ringing, plucked thumb piano.",
           "set": {
             "vcf.cutoff": 3.5,
             "vcf.env": 2,
@@ -3681,7 +3681,7 @@
         {
           "title": "Ring",
           "module": "env",
-          "why": "No pedestal, a long decay and after-sound.\n- Amplifier pedestal (sustain) (ПЬЕДЕСТАЛ) 0 · 0 %\n- Amplifier decay (ЗАТУХАНИЕ) 4 · 860 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 4 · 1000 ms\n- Listen for: rippling, overlapping harp notes.",
+          "why": "No pedestal, a long decay and after-sound.\n- Amplifier pedestal (sustain, ПЬЕДЕСТАЛ) 0 · 0 %\n- Amplifier decay (ЗАТУХАНИЕ) 4 · 860 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 4 · 1000 ms\n- Listen for: rippling, overlapping harp notes.",
           "set": {
             "aenv.pedestal": 0,
             "aenv.decay": 4,
@@ -3755,7 +3755,7 @@
         {
           "title": "Tight",
           "module": "env",
-          "why": "Short, with no pedestal.\n- Amplifier pedestal (sustain) (ПЬЕДЕСТАЛ) 0 · 0 %\n- Amplifier decay (ЗАТУХАНИЕ) 2.5 · 160 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 1 · 32 ms\n- Listen for: tight, funky stabs.",
+          "why": "Short, with no pedestal.\n- Amplifier pedestal (sustain, ПЬЕДЕСТАЛ) 0 · 0 %\n- Amplifier decay (ЗАТУХАНИЕ) 2.5 · 160 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 1 · 32 ms\n- Listen for: tight, funky stabs.",
           "set": {
             "aenv.pedestal": 0,
             "aenv.decay": 2.5,
@@ -3833,7 +3833,7 @@
         {
           "title": "Short and round",
           "module": "env",
-          "why": "A short decay, no pedestal.\n- Amplifier pedestal (sustain) (ПЬЕДЕСТАЛ) 0 · 0 %\n- Amplifier decay (ЗАТУХАНИЕ) 3 · 280 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 2 · 100 ms\n- Listen for: woody notes interlocking in a pattern.",
+          "why": "A short decay, no pedestal.\n- Amplifier pedestal (sustain, ПЬЕДЕСТАЛ) 0 · 0 %\n- Amplifier decay (ЗАТУХАНИЕ) 3 · 280 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 2 · 100 ms\n- Listen for: woody notes interlocking in a pattern.",
           "set": {
             "aenv.pedestal": 0,
             "aenv.decay": 3,
@@ -3893,7 +3893,7 @@
         {
           "title": "Clang",
           "module": "mod",
-          "why": "FM from Generator II, two octaves up and pulled off true.\n- Generator II range (ДИАПАЗОН) 2'\n- Generator II waveform (ФОРМА) Triangle\n- Generator II detune (РАССТРОЙКА) 0.6 · +0.8 st: off the clean interval: inharmonic partials, like a bell\n- Generator II to Generator I (FM) (ГЕНЕРАТОР II) 3 · 50 %\n- Listen for: a metallic, inharmonic clang.",
+          "why": "FM from Generator II, two octaves up and pulled off true.\n- Generator II range (ДИАПАЗОН) 2'\n- Generator II waveform (ФОРМА) Triangle\n- Generator II detune (РАССТРОЙКА) 0.6 · +0.8 st: off the clean interval: inharmonic partials, like a bell\n- Generator II to Generator I (FM, ГЕНЕРАТОР II) 3 · 50 %\n- Listen for: a metallic, inharmonic clang.",
           "set": {
             "gen2.range": "2'",
             "gen2.shape": "triangle",
@@ -3904,7 +3904,7 @@
         {
           "title": "Ring",
           "module": "env",
-          "why": "Bright at the strike, closing slowly; a long ring.\n- Cutoff (ЧАСТОТА СРЕЗА) 3 · 1.0 kHz\n- Filter envelope depth (ОГИБАЮЩАЯ) 3 · 50 %\n- Filter decay (ЗАТУХАНИЕ) 4 · 860 ms\n- Amplifier pedestal (sustain) (ПЬЕДЕСТАЛ) 0 · 0 %\n- Amplifier decay (ЗАТУХАНИЕ) 5 · 2.6 s\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 5 · 3.2 s\n- Listen for: a bell that strikes bright and rings long and dark.",
+          "why": "Bright at the strike, closing slowly; a long ring.\n- Cutoff (ЧАСТОТА СРЕЗА) 3 · 1.0 kHz\n- Filter envelope depth (ОГИБАЮЩАЯ) 3 · 50 %\n- Filter decay (ЗАТУХАНИЕ) 4 · 860 ms\n- Amplifier pedestal (sustain, ПЬЕДЕСТАЛ) 0 · 0 %\n- Amplifier decay (ЗАТУХАНИЕ) 5 · 2.6 s\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 5 · 3.2 s\n- Listen for: a bell that strikes bright and rings long and dark.",
           "set": {
             "vcf.cutoff": 3,
             "vcf.env": 3,
@@ -3982,7 +3982,7 @@
         {
           "title": "Ring and bend",
           "module": "env",
-          "why": "A dying ring and a quick bend.\n- Amplifier pedestal (sustain) (ПЬЕДЕСТАЛ) 0 · 0 %\n- Amplifier decay (ЗАТУХАНИЕ) 3.5 · 490 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 3 · 320 ms\n- Glissando (ГЛИССАНДО) 1 · 26 ms\n- Listen for: a twanging string that bends into each note.",
+          "why": "A dying ring and a quick bend.\n- Amplifier pedestal (sustain, ПЬЕДЕСТАЛ) 0 · 0 %\n- Amplifier decay (ЗАТУХАНИЕ) 3.5 · 490 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 3 · 320 ms\n- Glissando (ГЛИССАНДО) 1 · 26 ms\n- Listen for: a twanging string that bends into each note.",
           "set": {
             "aenv.pedestal": 0,
             "aenv.decay": 3.5,
@@ -4058,7 +4058,7 @@
         {
           "title": "Articulate",
           "module": "filter",
-          "why": "A crisp pluck on each note.\n- Cutoff (ЧАСТОТА СРЕЗА) 3 · 1.0 kHz\n- Filter envelope depth (ОГИБАЮЩАЯ) 2.5 · 42 %\n- Filter decay (ЗАТУХАНИЕ) 2 · 93 ms\n- Amplifier pedestal (sustain) (ПЬЕДЕСТАЛ) 2 · 33 %\n- Amplifier decay (ЗАТУХАНИЕ) 3 · 280 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 1 · 32 ms\n- Listen for: crisp, clear counterpoint.",
+          "why": "A crisp pluck on each note.\n- Cutoff (ЧАСТОТА СРЕЗА) 3 · 1.0 kHz\n- Filter envelope depth (ОГИБАЮЩАЯ) 2.5 · 42 %\n- Filter decay (ЗАТУХАНИЕ) 2 · 93 ms\n- Amplifier pedestal (sustain, ПЬЕДЕСТАЛ) 2 · 33 %\n- Amplifier decay (ЗАТУХАНИЕ) 3 · 280 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 1 · 32 ms\n- Listen for: crisp, clear counterpoint.",
           "set": {
             "vcf.cutoff": 3,
             "vcf.env": 2.5,
@@ -4132,7 +4132,7 @@
         {
           "title": "Decay and shimmer",
           "module": "env",
-          "why": "A slow decay to a low pedestal, and a gentle tremolo.\n- Amplifier pedestal (sustain) (ПЬЕДЕСТАЛ) 1.5 · 25 %\n- Amplifier decay (ЗАТУХАНИЕ) 4.5 · 1.5 s\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 3 · 320 ms\n- Amplifier modulation (МОДУЛЯЦИЯ) 1 · 17 %\n- Modulator rate (ЧАСТОТА) 3 · 1.73 Hz\n- Listen for: a mellow, shimmering electric piano.",
+          "why": "A slow decay to a low pedestal, and a gentle tremolo.\n- Amplifier pedestal (sustain, ПЬЕДЕСТАЛ) 1.5 · 25 %\n- Amplifier decay (ЗАТУХАНИЕ) 4.5 · 1.5 s\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 3 · 320 ms\n- Amplifier modulation (МОДУЛЯЦИЯ) 1 · 17 %\n- Modulator rate (ЧАСТОТА) 3 · 1.73 Hz\n- Listen for: a mellow, shimmering electric piano.",
           "set": {
             "aenv.pedestal": 1.5,
             "aenv.decay": 4.5,
@@ -4200,7 +4200,7 @@
         {
           "title": "Hollow metal",
           "module": "mod",
-          "why": "FM from Generator II an octave up.\n- Generator II range (ДИАПАЗОН) 4'\n- Generator II waveform (ФОРМА) Triangle\n- Generator II to Generator I (FM) (ГЕНЕРАТОР II) 1.8 · 30 %\n- Listen for: a hollow, metallic edge.",
+          "why": "FM from Generator II an octave up.\n- Generator II range (ДИАПАЗОН) 4'\n- Generator II waveform (ФОРМА) Triangle\n- Generator II to Generator I (FM, ГЕНЕРАТОР II) 1.8 · 30 %\n- Listen for: a hollow, metallic edge.",
           "set": {
             "gen2.range": "4'",
             "gen2.shape": "triangle",
@@ -4210,7 +4210,7 @@
         {
           "title": "Bloom",
           "module": "filter",
-          "why": "A filter that blooms just after the strike, and a ringing decay.\n- Cutoff (ЧАСТОТА СРЕЗА) 3 · 1.0 kHz\n- Filter envelope depth (ОГИБАЮЩАЯ) 2 · 33 %\n- Filter attack (АТАКА) 2 · 27 ms: about 25 ms: the bloom\n- Filter decay (ЗАТУХАНИЕ) 3 · 280 ms\n- Amplifier pedestal (sustain) (ПЬЕДЕСТАЛ) 0 · 0 %\n- Amplifier decay (ЗАТУХАНИЕ) 3.5 · 490 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 2.5 · 180 ms\n- Listen for: a bright, ringing pan with a little swell after each strike.",
+          "why": "A filter that blooms just after the strike, and a ringing decay.\n- Cutoff (ЧАСТОТА СРЕЗА) 3 · 1.0 kHz\n- Filter envelope depth (ОГИБАЮЩАЯ) 2 · 33 %\n- Filter attack (АТАКА) 2 · 27 ms: about 25 ms: the bloom\n- Filter decay (ЗАТУХАНИЕ) 3 · 280 ms\n- Amplifier pedestal (sustain, ПЬЕДЕСТАЛ) 0 · 0 %\n- Amplifier decay (ЗАТУХАНИЕ) 3.5 · 490 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 2.5 · 180 ms\n- Listen for: a bright, ringing pan with a little swell after each strike.",
           "set": {
             "vcf.cutoff": 3,
             "vcf.env": 2,
@@ -4262,7 +4262,7 @@
         {
           "title": "A wide tone",
           "module": "osc",
-          "why": "Two detuned sawtooths. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator II waveform (ФОРМА) Sawtooth\n- Generator II detune (РАССТРОЙКА) 0.15 · +0.2 st\n- Generator I level (ГЕНЕРАТОР I) 5 · 83 %\n- Generator II level (ГЕНЕРАТОР II) 5 · 83 %\n- Listen for: a wide buzz.",
+          "why": "Two detuned sawtooths.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator II waveform (ФОРМА) Sawtooth\n- Generator II detune (РАССТРОЙКА) 0.15 · +0.2 st\n- Generator I level (ГЕНЕРАТОР I) 5 · 83 %\n- Generator II level (ГЕНЕРАТОР II) 5 · 83 %\n- Listen for: a wide buzz.",
           "set": {
             "fenv.decay": 0,
             "vcf.env": 0,
@@ -4284,7 +4284,7 @@
         {
           "title": "Chop",
           "module": "env",
-          "why": "A repeating, short amplifier envelope.\n- Amplifier envelope mode Repeat\n- Amplifier attack (АТАКА) 0 · 2 ms\n- Amplifier decay (ЗАТУХАНИЕ) 2.5 · 160 ms: the length of each pulse: about a sixth of a second\n- Amplifier pedestal (sustain) (ПЬЕДЕСТАЛ) 0 · 0 %\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 1 · 32 ms\n- Listen for: the held note stuttering into fast pulses.",
+          "why": "A repeating, short amplifier envelope.\n- Amplifier envelope mode (РЕЖИМ ГЕНЕРАТОРА ОГИБАЮЩЕЙ) Repeat\n- Amplifier attack (АТАКА) 0 · 2 ms\n- Amplifier decay (ЗАТУХАНИЕ) 2.5 · 160 ms: the length of each pulse: about a sixth of a second\n- Amplifier pedestal (sustain, ПЬЕДЕСТАЛ) 0 · 0 %\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 1 · 32 ms\n- Listen for: the held note stuttering into fast pulses.",
           "set": {
             "aenv.mode": "repeat",
             "aenv.attack": 0,
@@ -4354,7 +4354,7 @@
         {
           "title": "Repeat",
           "module": "env",
-          "why": "Make the filter envelope repeat.\n- Filter envelope mode Repeat: the filter envelope starts again each time it ends\n- Listen for: blips repeating, about three a second, under the held note.",
+          "why": "Make the filter envelope repeat.\n- Filter envelope mode (РЕЖИМ ГЕНЕРАТОРА ОГИБАЮЩЕЙ) Repeat: the filter envelope starts again each time it ends\n- Listen for: blips repeating, about three a second, under the held note.",
           "set": {
             "fenv.mode": "repeat"
           }
@@ -4398,7 +4398,7 @@
         {
           "title": "A glassy tone",
           "module": "osc",
-          "why": "A triangle. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Triangle\n- Generator I level (ГЕНЕРАТОР I) 6 · 100 %\n- Listen for: a soft tone.",
+          "why": "A triangle.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Triangle\n- Generator I level (ГЕНЕРАТОР I) 6 · 100 %\n- Listen for: a soft tone.",
           "set": {
             "fenv.decay": 0,
             "vcf.env": 0,
@@ -4419,7 +4419,7 @@
         {
           "title": "Chime",
           "module": "filter",
-          "why": "Resonance for a glassy ring.\n- Cutoff (ЧАСТОТА СРЕЗА) 3.5 · 1.5 kHz\n- Resonance (РЕЗОНАНС) 3.5 · 58 %\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 3 · 320 ms\n- Listen for: a bubbling, chiming alien melody.",
+          "why": "Resonance for a glassy ring.\n- Cutoff (ЧАСТОТА СРЕЗА) 3.5 · 1.5 kHz\n- Resonance (РЕЗОНАНС) 3.5 · 58 %\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 3 · 320 ms\n- Listen for: a bubbling, chiming alien melody.",
           "set": {
             "vcf.cutoff": 3.5,
             "vcf.resonance": 3.5,
@@ -4498,7 +4498,7 @@
         {
           "title": "Short",
           "module": "env",
-          "why": "A short release.\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 1 · 32 ms\n- Listen for: a clean, bubbling sequence.",
+          "why": "A short release.\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 1 · 32 ms\n- Listen for: a clean, bubbling sequence.",
           "set": {
             "aenv.release": 1
           }
@@ -4557,7 +4557,7 @@
         {
           "title": "Two voices",
           "module": "mode",
-          "why": "One generator a key. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Voices (1-ГОЛ. / 2-ГОЛ.) 2 voices\n- Listen for: pedal and figure together.",
+          "why": "One generator a key.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Voices (1-ГОЛ. / 2-ГОЛ.) 2 voices\n- Listen for: pedal and figure together.",
           "set": {
             "fenv.decay": 0,
             "vcf.env": 0,
@@ -4578,7 +4578,7 @@
         {
           "title": "Soften",
           "module": "filter",
-          "why": "A soft filter and a short after-sound.\n- Cutoff (ЧАСТОТА СРЕЗА) 3.5 · 1.5 kHz\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 1.5 · 56 ms\n- Listen for: a gentle, repeating figure over its pedal.",
+          "why": "A soft filter and a short after-sound.\n- Cutoff (ЧАСТОТА СРЕЗА) 3.5 · 1.5 kHz\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 1.5 · 56 ms\n- Listen for: a gentle, repeating figure over its pedal.",
           "set": {
             "vcf.cutoff": 3.5,
             "aenv.release": 1.5
@@ -4646,7 +4646,7 @@
         {
           "title": "Blip",
           "module": "filter",
-          "why": "A quick blip.\n- Cutoff (ЧАСТОТА СРЕЗА) 3 · 1.0 kHz\n- Resonance (РЕЗОНАНС) 1.5 · 25 %\n- Filter envelope depth (ОГИБАЮЩАЯ) 2 · 33 %\n- Filter decay (ЗАТУХАНИЕ) 1.5 · 53 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 0 · 10 ms\n- Listen for: a bouncing, blipping disco arpeggio.",
+          "why": "A quick blip.\n- Cutoff (ЧАСТОТА СРЕЗА) 3 · 1.0 kHz\n- Resonance (РЕЗОНАНС) 1.5 · 25 %\n- Filter envelope depth (ОГИБАЮЩАЯ) 2 · 33 %\n- Filter decay (ЗАТУХАНИЕ) 1.5 · 53 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 0 · 10 ms\n- Listen for: a bouncing, blipping disco arpeggio.",
           "set": {
             "vcf.cutoff": 3,
             "vcf.resonance": 1.5,
@@ -4695,7 +4695,7 @@
         {
           "title": "Cheap organ",
           "module": "osc",
-          "why": "A square with a sawtooth an octave down. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Cutoff (ЧАСТОТА СРЕЗА) 6 · 10 kHz, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Cutoff (ЧАСТОТА СРЕЗА) 6 · 10 kHz\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Square\n- Generator II waveform (ФОРМА) Sawtooth\n- Generator II range (ДИАПАЗОН) 16'\n- Generator I level (ГЕНЕРАТОР I) 5 · 83 %\n- Generator II level (ГЕНЕРАТОР II) 3 · 50 %\n- Listen for: a raw, buzzing organ.",
+          "why": "A square with a sawtooth an octave down.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Cutoff (ЧАСТОТА СРЕЗА) 6 · 10 kHz\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Square\n- Generator II waveform (ФОРМА) Sawtooth\n- Generator II range (ДИАПАЗОН) 16'\n- Generator I level (ГЕНЕРАТОР I) 5 · 83 %\n- Generator II level (ГЕНЕРАТОР II) 3 · 50 %\n- Listen for: a raw, buzzing organ.",
           "set": {
             "fenv.decay": 0,
             "vcf.cutoff": 6,
@@ -4765,7 +4765,7 @@
         {
           "title": "Fast blips",
           "module": "filter",
-          "why": "A repeating, resonant filter envelope.\n- Cutoff (ЧАСТОТА СРЕЗА) 2 · 464 Hz\n- Resonance (РЕЗОНАНС) 3 · 50 %\n- Filter envelope depth (ОГИБАЮЩАЯ) 3 · 50 %\n- Filter decay (ЗАТУХАНИЕ) 2 · 93 ms\n- Filter envelope mode Repeat\n- Listen for: quick ticks of the filter.",
+          "why": "A repeating, resonant filter envelope.\n- Cutoff (ЧАСТОТА СРЕЗА) 2 · 464 Hz\n- Resonance (РЕЗОНАНС) 3 · 50 %\n- Filter envelope depth (ОГИБАЮЩАЯ) 3 · 50 %\n- Filter decay (ЗАТУХАНИЕ) 2 · 93 ms\n- Filter envelope mode (РЕЖИМ ГЕНЕРАТОРА ОГИБАЮЩЕЙ) Repeat\n- Listen for: quick ticks of the filter.",
           "set": {
             "vcf.cutoff": 2,
             "vcf.resonance": 3,
@@ -4777,7 +4777,7 @@
         {
           "title": "Slow pulse",
           "module": "env",
-          "why": "A repeating amplifier envelope at another speed.\n- Amplifier envelope mode Repeat\n- Amplifier attack (АТАКА) 2 · 27 ms\n- Amplifier decay (ЗАТУХАНИЕ) 3.5 · 490 ms\n- Amplifier pedestal (sustain) (ПЬЕДЕСТАЛ) 0 · 0 %\n- Listen for: ticks inside slower pulses, shifting against each other.",
+          "why": "A repeating amplifier envelope at another speed.\n- Amplifier envelope mode (РЕЖИМ ГЕНЕРАТОРА ОГИБАЮЩЕЙ) Repeat\n- Amplifier attack (АТАКА) 2 · 27 ms\n- Amplifier decay (ЗАТУХАНИЕ) 3.5 · 490 ms\n- Amplifier pedestal (sustain, ПЬЕДЕСТАЛ) 0 · 0 %\n- Listen for: ticks inside slower pulses, shifting against each other.",
           "set": {
             "aenv.mode": "repeat",
             "aenv.attack": 2,
@@ -4826,7 +4826,7 @@
         {
           "title": "A sawtooth",
           "module": "osc",
-          "why": "Generator I’s sawtooth. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I level (ГЕНЕРАТОР I) 5 · 83 %\n- Listen for: a buzz.",
+          "why": "Generator I’s sawtooth.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I level (ГЕНЕРАТОР I) 5 · 83 %\n- Listen for: a buzz.",
           "set": {
             "fenv.decay": 0,
             "vcf.env": 0,
@@ -4913,7 +4913,7 @@
         {
           "title": "Click",
           "module": "filter",
-          "why": "A closed filter with a short click.\n- Cutoff (ЧАСТОТА СРЕЗА) 2.5 · 681 Hz\n- Resonance (РЕЗОНАНС) 1 · 17 %\n- Filter envelope depth (ОГИБАЮЩАЯ) 2.5 · 42 %\n- Filter decay (ЗАТУХАНИЕ) 1.5 · 53 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 0 · 10 ms\n- Listen for: a stiff, marching sequence.",
+          "why": "A closed filter with a short click.\n- Cutoff (ЧАСТОТА СРЕЗА) 2.5 · 681 Hz\n- Resonance (РЕЗОНАНС) 1 · 17 %\n- Filter envelope depth (ОГИБАЮЩАЯ) 2.5 · 42 %\n- Filter decay (ЗАТУХАНИЕ) 1.5 · 53 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 0 · 10 ms\n- Listen for: a stiff, marching sequence.",
           "set": {
             "vcf.cutoff": 2.5,
             "vcf.resonance": 1,
@@ -4984,7 +4984,7 @@
         {
           "title": "Pump",
           "module": "env",
-          "why": "A repeating filter envelope with some attack.\n- Filter envelope mode Repeat\n- Filter attack (АТАКА) 3 · 100 ms\n- Filter decay (ЗАТУХАНИЕ) 3 · 280 ms\n- Listen for: the bass swelling and closing over and over.",
+          "why": "A repeating filter envelope with some attack.\n- Filter envelope mode (РЕЖИМ ГЕНЕРАТОРА ОГИБАЮЩЕЙ) Repeat\n- Filter attack (АТАКА) 3 · 100 ms\n- Filter decay (ЗАТУХАНИЕ) 3 · 280 ms\n- Listen for: the bass swelling and closing over and over.",
           "set": {
             "fenv.mode": "repeat",
             "fenv.attack": 3,
@@ -5051,7 +5051,7 @@
         {
           "title": "Blare",
           "module": "filter",
-          "why": "A filter envelope with a short attack and a pedestal.\n- Cutoff (ЧАСТОТА СРЕЗА) 2.5 · 681 Hz\n- Resonance (РЕЗОНАНС) 1 · 17 %\n- Filter envelope depth (ОГИБАЮЩАЯ) 3 · 50 %\n- Filter attack (АТАКА) 2.5 · 52 ms: about 50 ms: the brass “blat”\n- Filter decay (ЗАТУХАНИЕ) 3 · 280 ms\n- Filter pedestal (sustain) (ПЬЕДЕСТАЛ) 3 · 50 %\n- Listen for: each note blaring open just after it starts.",
+          "why": "A filter envelope with a short attack and a pedestal.\n- Cutoff (ЧАСТОТА СРЕЗА) 2.5 · 681 Hz\n- Resonance (РЕЗОНАНС) 1 · 17 %\n- Filter envelope depth (ОГИБАЮЩАЯ) 3 · 50 %\n- Filter attack (АТАКА) 2.5 · 52 ms: about 50 ms: the brass “blat”\n- Filter decay (ЗАТУХАНИЕ) 3 · 280 ms\n- Filter pedestal (sustain, ПЬЕДЕСТАЛ) 3 · 50 %\n- Listen for: each note blaring open just after it starts.",
           "set": {
             "vcf.cutoff": 2.5,
             "vcf.resonance": 1,
@@ -5064,7 +5064,7 @@
         {
           "title": "Articulate",
           "module": "env",
-          "why": "A quick release.\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 1 · 32 ms\n- Listen for: punchy fanfare stabs.",
+          "why": "A quick release.\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 1 · 32 ms\n- Listen for: punchy fanfare stabs.",
           "set": {
             "aenv.release": 1
           }
@@ -5125,7 +5125,7 @@
         {
           "title": "A slow bloom",
           "module": "filter",
-          "why": "A low filter that opens slowly.\n- Cutoff (ЧАСТОТА СРЕЗА) 2 · 464 Hz\n- Filter envelope depth (ОГИБАЮЩАЯ) 2 · 33 %\n- Filter attack (АТАКА) 4 · 370 ms\n- Filter decay (ЗАТУХАНИЕ) 4 · 860 ms\n- Filter pedestal (sustain) (ПЬЕДЕСТАЛ) 3 · 50 %\n- Listen for: a soft swell of brightness into each note.",
+          "why": "A low filter that opens slowly.\n- Cutoff (ЧАСТОТА СРЕЗА) 2 · 464 Hz\n- Filter envelope depth (ОГИБАЮЩАЯ) 2 · 33 %\n- Filter attack (АТАКА) 4 · 370 ms\n- Filter decay (ЗАТУХАНИЕ) 4 · 860 ms\n- Filter pedestal (sustain, ПЬЕДЕСТАЛ) 3 · 50 %\n- Listen for: a soft swell of brightness into each note.",
           "set": {
             "vcf.cutoff": 2,
             "vcf.env": 2,
@@ -5137,7 +5137,7 @@
         {
           "title": "Breathe in",
           "module": "env",
-          "why": "A gentle attack and release.\n- Amplifier attack (АТАКА) 3 · 100 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 3 · 320 ms\n- Listen for: a warm horn swelling in.",
+          "why": "A gentle attack and release.\n- Amplifier attack (АТАКА) 3 · 100 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 3 · 320 ms\n- Listen for: a warm horn swelling in.",
           "set": {
             "aenv.attack": 3,
             "aenv.release": 3
@@ -5186,7 +5186,7 @@
         {
           "title": "A string",
           "module": "osc",
-          "why": "Generator I’s sawtooth, an octave down. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I range (ДИАПАЗОН) 16'\n- Generator I level (ГЕНЕРАТОР I) 5 · 83 %\n- Listen for: a low, buzzing string.",
+          "why": "Generator I’s sawtooth, an octave down.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I range (ДИАПАЗОН) 16'\n- Generator I level (ГЕНЕРАТОР I) 5 · 83 %\n- Listen for: a low, buzzing string.",
           "set": {
             "fenv.decay": 0,
             "vcf.env": 0,
@@ -5206,7 +5206,7 @@
         {
           "title": "Bow",
           "module": "env",
-          "why": "A slow attack and release, and a gentle vibrato.\n- Amplifier attack (АТАКА) 4 · 370 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 3.5 · 560 ms\n- Generator I modulation (МОДУЛЯЦИЯ) 0.6 · 10 %\n- Modulator rate (ЧАСТОТА) 3.2 · 2.09 Hz\n- Listen for: a bowed, singing cello.",
+          "why": "A slow attack and release, and a gentle vibrato.\n- Amplifier attack (АТАКА) 4 · 370 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 3.5 · 560 ms\n- Generator I modulation (МОДУЛЯЦИЯ) 0.6 · 10 %\n- Modulator rate (ЧАСТОТА) 3.2 · 2.09 Hz\n- Listen for: a bowed, singing cello.",
           "set": {
             "aenv.attack": 4,
             "aenv.release": 3.5,
@@ -5259,7 +5259,7 @@
         {
           "title": "Two voices",
           "module": "mode",
-          "why": "One generator a key. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Voices (1-ГОЛ. / 2-ГОЛ.) 2 voices\n- Listen for: a harmony.",
+          "why": "One generator a key.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Voices (1-ГОЛ. / 2-ГОЛ.) 2 voices\n- Listen for: a harmony.",
           "set": {
             "fenv.decay": 0,
             "vcf.env": 0,
@@ -5289,7 +5289,7 @@
         {
           "title": "Bow",
           "module": "env",
-          "why": "A soft filter and slow ends.\n- Cutoff (ЧАСТОТА СРЕЗА) 3.5 · 1.5 kHz\n- Amplifier attack (АТАКА) 3.5 · 190 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 3.5 · 560 ms\n- Listen for: lush, swelling strings.",
+          "why": "A soft filter and slow ends.\n- Cutoff (ЧАСТОТА СРЕЗА) 3.5 · 1.5 kHz\n- Amplifier attack (АТАКА) 3.5 · 190 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 3.5 · 560 ms\n- Listen for: lush, swelling strings.",
           "set": {
             "vcf.cutoff": 3.5,
             "aenv.attack": 3.5,
@@ -5343,7 +5343,7 @@
         {
           "title": "A reed",
           "module": "osc",
-          "why": "Generator I’s second pulse. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Pulse 2\n- Generator I level (ГЕНЕРАТОР I) 6 · 100 %\n- Listen for: a thin, buzzy tone.",
+          "why": "Generator I’s second pulse.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Pulse 2\n- Generator I level (ГЕНЕРАТОР I) 6 · 100 %\n- Listen for: a thin, buzzy tone.",
           "set": {
             "fenv.decay": 0,
             "vcf.env": 0,
@@ -5364,7 +5364,7 @@
         {
           "title": "Breathe",
           "module": "env",
-          "why": "A short swell and a light vibrato.\n- Amplifier attack (АТАКА) 2.5 · 52 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 2 · 100 ms\n- Generator I modulation (МОДУЛЯЦИЯ) 0.5 · 8 %\n- Modulator rate (ЧАСТОТА) 3.6 · 3.06 Hz\n- Listen for: a singing oboe.",
+          "why": "A short swell and a light vibrato.\n- Amplifier attack (АТАКА) 2.5 · 52 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 2 · 100 ms\n- Generator I modulation (МОДУЛЯЦИЯ) 0.5 · 8 %\n- Modulator rate (ЧАСТОТА) 3.6 · 3.06 Hz\n- Listen for: a singing oboe.",
           "set": {
             "aenv.attack": 2.5,
             "aenv.release": 2,
@@ -5439,7 +5439,7 @@
         {
           "title": "Blow",
           "module": "env",
-          "why": "A short attack, a short tail and a little vibrato.\n- Amplifier attack (АТАКА) 2 · 27 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 2 · 100 ms\n- Generator I modulation (МОДУЛЯЦИЯ) 0.6 · 10 %\n- Modulator rate (ЧАСТОТА) 3.8 · 3.71 Hz\n- Listen for: a breathy, blown pipe.",
+          "why": "A short attack, a short tail and a little vibrato.\n- Amplifier attack (АТАКА) 2 · 27 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 2 · 100 ms\n- Generator I modulation (МОДУЛЯЦИЯ) 0.6 · 10 %\n- Modulator rate (ЧАСТОТА) 3.8 · 3.71 Hz\n- Listen for: a breathy, blown pipe.",
           "set": {
             "aenv.attack": 2,
             "aenv.release": 2,
@@ -5494,7 +5494,7 @@
         {
           "title": "Hollow",
           "module": "osc",
-          "why": "Generator I’s square. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Square: odd harmonics only: the clarinet’s hollowness\n- Generator I level (ГЕНЕРАТОР I) 5 · 83 %\n- Listen for: a hollow, woody tone.",
+          "why": "Generator I’s square.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Square: odd harmonics only: the clarinet’s hollowness\n- Generator I level (ГЕНЕРАТОР I) 5 · 83 %\n- Listen for: a hollow, woody tone.",
           "set": {
             "fenv.decay": 0,
             "vcf.env": 0,
@@ -5513,7 +5513,7 @@
         {
           "title": "Blow",
           "module": "env",
-          "why": "A short attack and release.\n- Amplifier attack (АТАКА) 2 · 27 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 1.5 · 56 ms\n- Listen for: a smooth, swinging clarinet.",
+          "why": "A short attack and release.\n- Amplifier attack (АТАКА) 2 · 27 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 1.5 · 56 ms\n- Listen for: a smooth, swinging clarinet.",
           "set": {
             "aenv.attack": 2,
             "aenv.release": 1.5
@@ -5575,7 +5575,7 @@
         {
           "title": "Two voices",
           "module": "mode",
-          "why": "One generator a key. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Voices (1-ГОЛ. / 2-ГОЛ.) 2 voices\n- Listen for: drone and chanter.",
+          "why": "One generator a key.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Voices (1-ГОЛ. / 2-ГОЛ.) 2 voices\n- Listen for: drone and chanter.",
           "set": {
             "fenv.decay": 0,
             "vcf.env": 0,
@@ -5654,7 +5654,7 @@
         {
           "title": "Bloom",
           "module": "filter",
-          "why": "A slow filter envelope with a high pedestal.\n- Cutoff (ЧАСТОТА СРЕЗА) 2.5 · 681 Hz\n- Filter envelope depth (ОГИБАЮЩАЯ) 2.5 · 42 %\n- Filter attack (АТАКА) 4 · 370 ms\n- Filter decay (ЗАТУХАНИЕ) 4 · 860 ms\n- Filter pedestal (sustain) (ПЬЕДЕСТАЛ) 4 · 67 %\n- Listen for: the brightness blooming over half a second.",
+          "why": "A slow filter envelope with a high pedestal.\n- Cutoff (ЧАСТОТА СРЕЗА) 2.5 · 681 Hz\n- Filter envelope depth (ОГИБАЮЩАЯ) 2.5 · 42 %\n- Filter attack (АТАКА) 4 · 370 ms\n- Filter decay (ЗАТУХАНИЕ) 4 · 860 ms\n- Filter pedestal (sustain, ПЬЕДЕСТАЛ) 4 · 67 %\n- Listen for: the brightness blooming over half a second.",
           "set": {
             "vcf.cutoff": 2.5,
             "vcf.env": 2.5,
@@ -5666,7 +5666,7 @@
         {
           "title": "Swell",
           "module": "env",
-          "why": "A slow attack and a long release.\n- Amplifier attack (АТАКА) 3.5 · 190 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 3.5 · 560 ms\n- Listen for: warm brass swelling in.",
+          "why": "A slow attack and a long release.\n- Amplifier attack (АТАКА) 3.5 · 190 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 3.5 · 560 ms\n- Listen for: warm brass swelling in.",
           "set": {
             "aenv.attack": 3.5,
             "aenv.release": 3.5
@@ -5717,7 +5717,7 @@
         {
           "title": "A reed",
           "module": "osc",
-          "why": "Generator I’s first pulse. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Pulse 1\n- Generator I level (ГЕНЕРАТОР I) 6 · 100 %\n- Listen for: a hollow, reedy tone.",
+          "why": "Generator I’s first pulse.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Pulse 1\n- Generator I level (ГЕНЕРАТОР I) 6 · 100 %\n- Listen for: a hollow, reedy tone.",
           "set": {
             "fenv.decay": 0,
             "vcf.env": 0,
@@ -5738,7 +5738,7 @@
         {
           "title": "Bend and wail",
           "module": "glide",
-          "why": "A short bend and a wide vibrato.\n- Glissando (ГЛИССАНДО) 1.5 · 42 ms\n- Generator I modulation (МОДУЛЯЦИЯ) 1.2 · 20 %\n- Modulator rate (ЧАСТОТА) 4 · 4.48 Hz\n- Amplifier attack (АТАКА) 1.5 · 14 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 1.5 · 56 ms\n- Listen for: a bending, wailing blues harp.",
+          "why": "A short bend and a wide vibrato.\n- Glissando (ГЛИССАНДО) 1.5 · 42 ms\n- Generator I modulation (МОДУЛЯЦИЯ) 1.2 · 20 %\n- Modulator rate (ЧАСТОТА) 4 · 4.48 Hz\n- Amplifier attack (АТАКА) 1.5 · 14 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 1.5 · 56 ms\n- Listen for: a bending, wailing blues harp.",
           "set": {
             "gen1.glide": 1.5,
             "gen1.mod": 1.2,
@@ -5807,7 +5807,7 @@
         {
           "title": "Short",
           "module": "env",
-          "why": "A short release.\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 1.5 · 56 ms\n- Listen for: quick laser zaps.",
+          "why": "A short release.\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 1.5 · 56 ms\n- Listen for: quick laser zaps.",
           "set": {
             "aenv.release": 1.5
           }
@@ -5851,7 +5851,7 @@
         {
           "title": "An eerie tone",
           "module": "osc",
-          "why": "A triangle, softened. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Triangle\n- Generator I level (ГЕНЕРАТОР I) 6 · 100 %\n- Cutoff (ЧАСТОТА СРЕЗА) 4 · 2.2 kHz\n- Listen for: a soft, high tone.",
+          "why": "A triangle, softened.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Triangle\n- Generator I level (ГЕНЕРАТОР I) 6 · 100 %\n- Cutoff (ЧАСТОТА СРЕЗА) 4 · 2.2 kHz\n- Listen for: a soft, high tone.",
           "set": {
             "fenv.decay": 0,
             "vcf.env": 0,
@@ -5873,7 +5873,7 @@
         {
           "title": "Hover",
           "module": "env",
-          "why": "A slow fade in and out.\n- Amplifier attack (АТАКА) 3.5 · 190 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 4 · 1000 ms\n- Listen for: the saucer arriving and leaving.",
+          "why": "A slow fade in and out.\n- Amplifier attack (АТАКА) 3.5 · 190 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 4 · 1000 ms\n- Listen for: the saucer arriving and leaving.",
           "set": {
             "aenv.attack": 3.5,
             "aenv.release": 4
@@ -5917,7 +5917,7 @@
         {
           "title": "A square",
           "module": "osc",
-          "why": "Generator I’s square. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Cutoff (ЧАСТОТА СРЕЗА) 6 · 10 kHz, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Cutoff (ЧАСТОТА СРЕЗА) 6 · 10 kHz\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Square\n- Generator I level (ГЕНЕРАТОР I) 5 · 83 %\n- Listen for: a hollow tone.",
+          "why": "Generator I’s square.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Cutoff (ЧАСТОТА СРЕЗА) 6 · 10 kHz\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Square\n- Generator I level (ГЕНЕРАТОР I) 5 · 83 %\n- Listen for: a hollow tone.",
           "set": {
             "fenv.decay": 0,
             "vcf.cutoff": 6,
@@ -5974,7 +5974,7 @@
         {
           "title": "Noise",
           "module": "mixer",
-          "why": "Noise only. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I level (ГЕНЕРАТОР I) 0 · 0 %\n- Noise level (ШУМ) 6 · 100 %\n- Listen for: a hiss.",
+          "why": "Noise only.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I level (ГЕНЕРАТОР I) 0 · 0 %\n- Noise level (ШУМ) 6 · 100 %\n- Listen for: a hiss.",
           "set": {
             "fenv.decay": 0,
             "vcf.env": 0,
@@ -5998,7 +5998,7 @@
         {
           "title": "Patter",
           "module": "env",
-          "why": "A fast, repeating, short amplifier envelope.\n- Amplifier envelope mode Repeat\n- Amplifier decay (ЗАТУХАНИЕ) 1.5 · 53 ms\n- Amplifier pedestal (sustain) (ПЬЕДЕСТАЛ) 0 · 0 %\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 1 · 32 ms\n- Listen for: a patter of pitched drops.",
+          "why": "A fast, repeating, short amplifier envelope.\n- Amplifier envelope mode (РЕЖИМ ГЕНЕРАТОРА ОГИБАЮЩЕЙ) Repeat\n- Amplifier decay (ЗАТУХАНИЕ) 1.5 · 53 ms\n- Amplifier pedestal (sustain, ПЬЕДЕСТАЛ) 0 · 0 %\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 1 · 32 ms\n- Listen for: a patter of pitched drops.",
           "set": {
             "aenv.mode": "repeat",
             "aenv.decay": 1.5,
@@ -6067,7 +6067,7 @@
         {
           "title": "Roll away",
           "module": "env",
-          "why": "A long decay and release.\n- Amplifier pedestal (sustain) (ПЬЕДЕСТАЛ) 0 · 0 %\n- Amplifier decay (ЗАТУХАНИЕ) 5.5 · 4.6 s\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 5.5 · 5.6 s\n- Volume (ГРОМКОСТЬ) 5.5 · 92 %: up: low noise sounds quieter than it is\n- Listen for: thunder rolling away for seconds.",
+          "why": "A long decay and release.\n- Amplifier pedestal (sustain, ПЬЕДЕСТАЛ) 0 · 0 %\n- Amplifier decay (ЗАТУХАНИЕ) 5.5 · 4.6 s\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 5.5 · 5.6 s\n- Volume (ГРОМКОСТЬ) 5.5 · 92 %: up: low noise sounds quieter than it is\n- Listen for: thunder rolling away for seconds.",
           "set": {
             "aenv.pedestal": 0,
             "aenv.decay": 5.5,
@@ -6135,7 +6135,7 @@
         {
           "title": "Thump",
           "module": "env",
-          "why": "A short decay, no pedestal, and the volume up.\n- Amplifier pedestal (sustain) (ПЬЕДЕСТАЛ) 0 · 0 %\n- Amplifier decay (ЗАТУХАНИЕ) 3 · 280 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 2 · 100 ms\n- Volume (ГРОМКОСТЬ) 5.5 · 92 %: up: a low thud sounds quieter than it is\n- Listen for: a soft “lub-dub”.",
+          "why": "A short decay, no pedestal, and the volume up.\n- Amplifier pedestal (sustain, ПЬЕДЕСТАЛ) 0 · 0 %\n- Amplifier decay (ЗАТУХАНИЕ) 3 · 280 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 2 · 100 ms\n- Volume (ГРОМКОСТЬ) 5.5 · 92 %: up: a low thud sounds quieter than it is\n- Listen for: a soft “lub-dub”.",
           "set": {
             "aenv.pedestal": 0,
             "aenv.decay": 3,
@@ -6181,7 +6181,7 @@
         {
           "title": "Squeal",
           "module": "mod",
-          "why": "Heavy FM from Generator II. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Triangle\n- Generator II waveform (ФОРМА) Square\n- Generator II to Generator I (FM) (ГЕНЕРАТОР II) 4 · 67 %\n- Generator I level (ГЕНЕРАТОР I) 5 · 83 %\n- Listen for: a harsh, metallic squeal.",
+          "why": "Heavy FM from Generator II.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Triangle\n- Generator II waveform (ФОРМА) Square\n- Generator II to Generator I (FM, ГЕНЕРАТОР II) 4 · 67 %\n- Generator I level (ГЕНЕРАТОР I) 5 · 83 %\n- Listen for: a harsh, metallic squeal.",
           "set": {
             "fenv.decay": 0,
             "vcf.env": 0,
@@ -6251,7 +6251,7 @@
         {
           "title": "A soft tone",
           "module": "osc",
-          "why": "A triangle an octave up. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Triangle\n- Generator I range (ДИАПАЗОН) 4'\n- Generator I level (ГЕНЕРАТОР I) 6 · 100 %\n- Listen for: a soft, high tone.",
+          "why": "A triangle an octave up.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Triangle\n- Generator I range (ДИАПАЗОН) 4'\n- Generator I level (ГЕНЕРАТОР I) 6 · 100 %\n- Listen for: a soft, high tone.",
           "set": {
             "fenv.decay": 0,
             "vcf.env": 0,
@@ -6273,7 +6273,7 @@
         {
           "title": "Bloops",
           "module": "env",
-          "why": "A repeating, short amplifier and a liquid filter.\n- Amplifier envelope mode Repeat\n- Amplifier decay (ЗАТУХАНИЕ) 1.8 · 74 ms\n- Amplifier pedestal (sustain) (ПЬЕДЕСТАЛ) 0 · 0 %\n- Cutoff (ЧАСТОТА СРЕЗА) 3 · 1.0 kHz\n- Resonance (РЕЗОНАНС) 4 · 67 %\n- Listen for: liquid bloops rising and popping.",
+          "why": "A repeating, short amplifier and a liquid filter.\n- Amplifier envelope mode (РЕЖИМ ГЕНЕРАТОРА ОГИБАЮЩЕЙ) Repeat\n- Amplifier decay (ЗАТУХАНИЕ) 1.8 · 74 ms\n- Amplifier pedestal (sustain, ПЬЕДЕСТАЛ) 0 · 0 %\n- Cutoff (ЧАСТОТА СРЕЗА) 3 · 1.0 kHz\n- Resonance (РЕЗОНАНС) 4 · 67 %\n- Listen for: liquid bloops rising and popping.",
           "set": {
             "aenv.mode": "repeat",
             "aenv.decay": 1.8,
@@ -6323,7 +6323,7 @@
         {
           "title": "A vocal buzz",
           "module": "osc",
-          "why": "A narrow pulse, low. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Pulse 2\n- Generator I range (ДИАПАЗОН) 16'\n- Generator I level (ГЕНЕРАТОР I) 6 · 100 %\n- Listen for: a low, buzzy drone.",
+          "why": "A narrow pulse, low.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Pulse 2\n- Generator I range (ДИАПАЗОН) 16'\n- Generator I level (ГЕНЕРАТОР I) 6 · 100 %\n- Listen for: a low, buzzy drone.",
           "set": {
             "fenv.decay": 0,
             "vcf.env": 0,
@@ -6380,7 +6380,7 @@
         {
           "title": "Low machines",
           "module": "osc",
-          "why": "Both generators at 32′, a little apart. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I range (ДИАПАЗОН) 32'\n- Generator II range (ДИАПАЗОН) 32'\n- Generator II waveform (ФОРМА) Sawtooth\n- Generator II detune (РАССТРОЙКА) 0.15 · +0.2 st\n- Generator I level (ГЕНЕРАТОР I) 5 · 83 %\n- Generator II level (ГЕНЕРАТОР II) 5 · 83 %\n- Noise level (ШУМ) 1 · 17 %\n- Listen for: a deep, beating hum with a hiss.",
+          "why": "Both generators at 32′, a little apart.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I range (ДИАПАЗОН) 32'\n- Generator II range (ДИАПАЗОН) 32'\n- Generator II waveform (ФОРМА) Sawtooth\n- Generator II detune (РАССТРОЙКА) 0.15 · +0.2 st\n- Generator I level (ГЕНЕРАТОР I) 5 · 83 %\n- Generator II level (ГЕНЕРАТОР II) 5 · 83 %\n- Noise level (ШУМ) 1 · 17 %\n- Listen for: a deep, beating hum with a hiss.",
           "set": {
             "fenv.decay": 0,
             "vcf.env": 0,
@@ -6451,7 +6451,7 @@
         {
           "title": "A whistle",
           "module": "osc",
-          "why": "A softened triangle. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Triangle\n- Generator I level (ГЕНЕРАТОР I) 6 · 100 %\n- Cutoff (ЧАСТОТА СРЕЗА) 4.5 · 3.2 kHz\n- Listen for: a pure, high whistle.",
+          "why": "A softened triangle.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Triangle\n- Generator I level (ГЕНЕРАТОР I) 6 · 100 %\n- Cutoff (ЧАСТОТА СРЕЗА) 4.5 · 3.2 kHz\n- Listen for: a pure, high whistle.",
           "set": {
             "fenv.decay": 0,
             "vcf.env": 0,
@@ -6463,7 +6463,7 @@
         {
           "title": "Fall",
           "module": "glide",
-          "why": "The longest glissando.\n- Glissando (ГЛИССАНДО) 5.5 · 1.9 s: about two seconds to reach the new note\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 3 · 320 ms\n- Listen for: a long, falling whistle.",
+          "why": "The longest glissando.\n- Glissando (ГЛИССАНДО) 5.5 · 1.9 s: about two seconds to reach the new note\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 3 · 320 ms\n- Listen for: a long, falling whistle.",
           "set": {
             "gen1.glide": 5.5,
             "aenv.release": 3
@@ -6507,7 +6507,7 @@
         {
           "title": "High",
           "module": "osc",
-          "why": "A narrow pulse an octave up. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Pulse 2\n- Generator I range (ДИАПАЗОН) 4'\n- Generator I level (ГЕНЕРАТОР I) 5 · 83 %\n- Listen for: a piercing, high tone.",
+          "why": "A narrow pulse an octave up.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Pulse 2\n- Generator I range (ДИАПАЗОН) 4'\n- Generator I level (ГЕНЕРАТОР I) 5 · 83 %\n- Listen for: a piercing, high tone.",
           "set": {
             "fenv.decay": 0,
             "vcf.env": 0,
@@ -6529,7 +6529,7 @@
         {
           "title": "Chirps",
           "module": "env",
-          "why": "A repeating amplifier envelope.\n- Amplifier envelope mode Repeat\n- Amplifier attack (АТАКА) 2 · 27 ms\n- Amplifier decay (ЗАТУХАНИЕ) 3 · 280 ms\n- Amplifier pedestal (sustain) (ПЬЕДЕСТАЛ) 0 · 0 %\n- Cutoff (ЧАСТОТА СРЕЗА) 6 · 10 kHz\n- Listen for: trills grouped into chirps.",
+          "why": "A repeating amplifier envelope.\n- Amplifier envelope mode (РЕЖИМ ГЕНЕРАТОРА ОГИБАЮЩЕЙ) Repeat\n- Amplifier attack (АТАКА) 2 · 27 ms\n- Amplifier decay (ЗАТУХАНИЕ) 3 · 280 ms\n- Amplifier pedestal (sustain, ПЬЕДЕСТАЛ) 0 · 0 %\n- Cutoff (ЧАСТОТА СРЕЗА) 6 · 10 kHz\n- Listen for: trills grouped into chirps.",
           "set": {
             "aenv.mode": "repeat",
             "aenv.attack": 2,
@@ -6601,7 +6601,7 @@
         {
           "title": "One hit",
           "module": "env",
-          "why": "A short decay, no pedestal.\n- Amplifier pedestal (sustain) (ПЬЕДЕСТАЛ) 0 · 0 %\n- Amplifier decay (ЗАТУХАНИЕ) 3 · 280 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 2 · 100 ms\n- Listen for: a punchy kick.",
+          "why": "A short decay, no pedestal.\n- Amplifier pedestal (sustain, ПЬЕДЕСТАЛ) 0 · 0 %\n- Amplifier decay (ЗАТУХАНИЕ) 3 · 280 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 2 · 100 ms\n- Listen for: a punchy kick.",
           "set": {
             "aenv.pedestal": 0,
             "aenv.decay": 3,
@@ -6659,7 +6659,7 @@
         {
           "title": "Noise",
           "module": "mixer",
-          "why": "Noise only. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I level (ГЕНЕРАТОР I) 0 · 0 %\n- Noise level (ШУМ) 6 · 100 %\n- Listen for: a hiss.",
+          "why": "Noise only.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I level (ГЕНЕРАТОР I) 0 · 0 %\n- Noise level (ШУМ) 6 · 100 %\n- Listen for: a hiss.",
           "set": {
             "fenv.decay": 0,
             "vcf.env": 0,
@@ -6680,7 +6680,7 @@
         {
           "title": "Tick",
           "module": "env",
-          "why": "A very short decay.\n- Amplifier pedestal (sustain) (ПЬЕДЕСТАЛ) 0 · 0 %\n- Amplifier decay (ЗАТУХАНИЕ) 1.5 · 53 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 0.5 · 18 ms\n- Listen for: crisp ticking hats.",
+          "why": "A very short decay.\n- Amplifier pedestal (sustain, ПЬЕДЕСТАЛ) 0 · 0 %\n- Amplifier decay (ЗАТУХАНИЕ) 1.5 · 53 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 0.5 · 18 ms\n- Listen for: crisp ticking hats.",
           "set": {
             "aenv.pedestal": 0,
             "aenv.decay": 1.5,
@@ -6751,7 +6751,7 @@
         {
           "title": "Hit",
           "module": "env",
-          "why": "A short decay, no pedestal.\n- Amplifier pedestal (sustain) (ПЬЕДЕСТАЛ) 0 · 0 %\n- Amplifier decay (ЗАТУХАНИЕ) 3 · 280 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 2 · 100 ms\n- Listen for: ringing disco toms.",
+          "why": "A short decay, no pedestal.\n- Amplifier pedestal (sustain, ПЬЕДЕСТАЛ) 0 · 0 %\n- Amplifier decay (ЗАТУХАНИЕ) 3 · 280 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 2 · 100 ms\n- Listen for: ringing disco toms.",
           "set": {
             "aenv.pedestal": 0,
             "aenv.decay": 3,
@@ -6810,7 +6810,7 @@
         {
           "title": "Noise",
           "module": "mixer",
-          "why": "Noise only. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I level (ГЕНЕРАТОР I) 0 · 0 %\n- Noise level (ШУМ) 5 · 83 %\n- Listen for: a hiss.",
+          "why": "Noise only.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I level (ГЕНЕРАТОР I) 0 · 0 %\n- Noise level (ШУМ) 5 · 83 %\n- Listen for: a hiss.",
           "set": {
             "fenv.decay": 0,
             "vcf.env": 0,
@@ -6831,7 +6831,7 @@
         {
           "title": "Swish",
           "module": "env",
-          "why": "A tiny attack, a short decay.\n- Amplifier attack (АТАКА) 2.5 · 52 ms\n- Amplifier pedestal (sustain) (ПЬЕДЕСТАЛ) 0 · 0 %\n- Amplifier decay (ЗАТУХАНИЕ) 2 · 93 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 1 · 32 ms\n- Listen for: a swishing shaker.",
+          "why": "A tiny attack, a short decay.\n- Amplifier attack (АТАКА) 2.5 · 52 ms\n- Amplifier pedestal (sustain, ПЬЕДЕСТАЛ) 0 · 0 %\n- Amplifier decay (ЗАТУХАНИЕ) 2 · 93 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 1 · 32 ms\n- Listen for: a swishing shaker.",
           "set": {
             "aenv.attack": 2.5,
             "aenv.pedestal": 0,
@@ -6885,7 +6885,7 @@
         {
           "title": "Two voices",
           "module": "mode",
-          "why": "One generator a key. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Voices (1-ГОЛ. / 2-ГОЛ.) 2 voices\n- Listen for: two tones together.",
+          "why": "One generator a key.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Voices (1-ГОЛ. / 2-ГОЛ.) 2 voices\n- Listen for: two tones together.",
           "set": {
             "fenv.decay": 0,
             "vcf.env": 0,
@@ -6906,7 +6906,7 @@
         {
           "title": "Clank",
           "module": "filter",
-          "why": "A band-pass and a short decay.\n- Filter mode (ПФ / ФНЧ) Band-pass\n- Cutoff (ЧАСТОТА СРЕЗА) 4 · 2.2 kHz\n- Resonance (РЕЗОНАНС) 2 · 33 %\n- Amplifier pedestal (sustain) (ПЬЕДЕСТАЛ) 0 · 0 %\n- Amplifier decay (ЗАТУХАНИЕ) 2.5 · 160 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 1 · 32 ms\n- Listen for: a clanky electronic cowbell.",
+          "why": "A band-pass and a short decay.\n- Filter mode (ПФ / ФНЧ) Band-pass\n- Cutoff (ЧАСТОТА СРЕЗА) 4 · 2.2 kHz\n- Resonance (РЕЗОНАНС) 2 · 33 %\n- Amplifier pedestal (sustain, ПЬЕДЕСТАЛ) 0 · 0 %\n- Amplifier decay (ЗАТУХАНИЕ) 2.5 · 160 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 1 · 32 ms\n- Listen for: a clanky electronic cowbell.",
           "set": {
             "vcf.mode": "band_pass",
             "vcf.cutoff": 4,
@@ -6985,7 +6985,7 @@
         {
           "title": "Dry",
           "module": "env",
-          "why": "A very short decay.\n- Amplifier pedestal (sustain) (ПЬЕДЕСТАЛ) 0 · 0 %\n- Amplifier decay (ЗАТУХАНИЕ) 1.8 · 74 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 0.5 · 18 ms\n- Listen for: dry, tuned wood blocks.",
+          "why": "A very short decay.\n- Amplifier pedestal (sustain, ПЬЕДЕСТАЛ) 0 · 0 %\n- Amplifier decay (ЗАТУХАНИЕ) 1.8 · 74 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 0.5 · 18 ms\n- Listen for: dry, tuned wood blocks.",
           "set": {
             "aenv.pedestal": 0,
             "aenv.decay": 1.8,
@@ -7038,7 +7038,7 @@
         {
           "title": "Two squares",
           "module": "osc",
-          "why": "Squares at 8′ and 4′, the upper one a little off. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Square\n- Generator II waveform (ФОРМА) Square\n- Generator II range (ДИАПАЗОН) 4'\n- Generator II detune (РАССТРОЙКА) 0.1 · +0.1 st\n- Generator I level (ГЕНЕРАТОР I) 5 · 83 %\n- Generator II level (ГЕНЕРАТОР II) 3 · 50 %\n- Listen for: a glassy, chorused tone.",
+          "why": "Squares at 8′ and 4′, the upper one a little off.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Square\n- Generator II waveform (ФОРМА) Square\n- Generator II range (ДИАПАЗОН) 4'\n- Generator II detune (РАССТРОЙКА) 0.1 · +0.1 st\n- Generator I level (ГЕНЕРАТОР I) 5 · 83 %\n- Generator II level (ГЕНЕРАТОР II) 3 · 50 %\n- Listen for: a glassy, chorused tone.",
           "set": {
             "fenv.decay": 0,
             "vcf.env": 0,
@@ -7053,7 +7053,7 @@
         {
           "title": "Cool",
           "module": "filter",
-          "why": "A slightly softened filter and a short ring.\n- Cutoff (ЧАСТОТА СРЕЗА) 4 · 2.2 kHz\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 2.5 · 180 ms\n- Listen for: a cool, moody hook.",
+          "why": "A slightly softened filter and a short ring.\n- Cutoff (ЧАСТОТА СРЕЗА) 4 · 2.2 kHz\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 2.5 · 180 ms\n- Listen for: a cool, moody hook.",
           "set": {
             "vcf.cutoff": 4,
             "aenv.release": 2.5
@@ -7104,7 +7104,7 @@
         {
           "title": "Drawbars",
           "module": "osc",
-          "why": "A square and a sawtooth an octave down. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Square\n- Generator II waveform (ФОРМА) Sawtooth\n- Generator II range (ДИАПАЗОН) 16'\n- Generator I level (ГЕНЕРАТОР I) 5 · 83 %\n- Generator II level (ГЕНЕРАТОР II) 3 · 50 %\n- Listen for: a buzzy organ tone.",
+          "why": "A square and a sawtooth an octave down.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Square\n- Generator II waveform (ФОРМА) Sawtooth\n- Generator II range (ДИАПАЗОН) 16'\n- Generator I level (ГЕНЕРАТОР I) 5 · 83 %\n- Generator II level (ГЕНЕРАТОР II) 3 · 50 %\n- Listen for: a buzzy organ tone.",
           "set": {
             "fenv.decay": 0,
             "vcf.env": 0,
@@ -7118,7 +7118,7 @@
         {
           "title": "Wobble",
           "module": "lfo",
-          "why": "A light, quick tremolo.\n- Amplifier modulation (МОДУЛЯЦИЯ) 1.2 · 20 %\n- Modulator rate (ЧАСТОТА) 4.5 · 7.21 Hz\n- Cutoff (ЧАСТОТА СРЕЗА) 4.5 · 3.2 kHz\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 1 · 32 ms\n- Listen for: a gently wobbling rock organ.",
+          "why": "A light, quick tremolo.\n- Amplifier modulation (МОДУЛЯЦИЯ) 1.2 · 20 %\n- Modulator rate (ЧАСТОТА) 4.5 · 7.21 Hz\n- Cutoff (ЧАСТОТА СРЕЗА) 4.5 · 3.2 kHz\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 1 · 32 ms\n- Listen for: a gently wobbling rock organ.",
           "set": {
             "vca.mod": 1.2,
             "lfo.rate": 4.5,
@@ -7180,7 +7180,7 @@
         {
           "title": "A mouth",
           "module": "filter",
-          "why": "A resonant band-pass that opens and half closes.\n- Filter mode (ПФ / ФНЧ) Band-pass\n- Cutoff (ЧАСТОТА СРЕЗА) 2.5 · 681 Hz\n- Resonance (РЕЗОНАНС) 3 · 50 %\n- Filter envelope depth (ОГИБАЮЩАЯ) 2.5 · 42 %\n- Filter attack (АТАКА) 3 · 100 ms: the mouth opening\n- Filter decay (ЗАТУХАНИЕ) 3.5 · 490 ms\n- Filter pedestal (sustain) (ПЬЕДЕСТАЛ) 2 · 33 %: held part way open\n- Listen for: each note saying “wow”.",
+          "why": "A resonant band-pass that opens and half closes.\n- Filter mode (ПФ / ФНЧ) Band-pass\n- Cutoff (ЧАСТОТА СРЕЗА) 2.5 · 681 Hz\n- Resonance (РЕЗОНАНС) 3 · 50 %\n- Filter envelope depth (ОГИБАЮЩАЯ) 2.5 · 42 %\n- Filter attack (АТАКА) 3 · 100 ms: the mouth opening\n- Filter decay (ЗАТУХАНИЕ) 3.5 · 490 ms\n- Filter pedestal (sustain, ПЬЕДЕСТАЛ) 2 · 33 %: held part way open\n- Listen for: each note saying “wow”.",
           "set": {
             "vcf.mode": "band_pass",
             "vcf.cutoff": 2.5,
@@ -7194,7 +7194,7 @@
         {
           "title": "Slide",
           "module": "glide",
-          "why": "A short glide.\n- Glissando (ГЛИССАНДО) 1.5 · 42 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 1.5 · 56 ms\n- Listen for: a funky, talking lead.",
+          "why": "A short glide.\n- Glissando (ГЛИССАНДО) 1.5 · 42 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 1.5 · 56 ms\n- Listen for: a funky, talking lead.",
           "set": {
             "gen1.glide": 1.5,
             "aenv.release": 1.5
@@ -7271,7 +7271,7 @@
         {
           "title": "Move and slide",
           "module": "lfo",
-          "why": "A slow cutoff drift and a short glissando.\n- Filter modulation (МОДУЛЯЦИЯ) 2 · 33 %\n- Modulator rate (ЧАСТОТА) 1 · 0.26 Hz\n- Glissando (ГЛИССАНДО) 1.5 · 42 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 0 · 10 ms\n- Listen for: an acid line that slowly opens and closes.",
+          "why": "A slow cutoff drift and a short glissando.\n- Filter modulation (МОДУЛЯЦИЯ) 2 · 33 %\n- Modulator rate (ЧАСТОТА) 1 · 0.26 Hz\n- Glissando (ГЛИССАНДО) 1.5 · 42 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 0 · 10 ms\n- Listen for: an acid line that slowly opens and closes.",
           "set": {
             "vcf.mod": 2,
             "lfo.rate": 1,
@@ -7340,7 +7340,7 @@
         {
           "title": "Tear",
           "module": "mod",
-          "why": "Heavy FM from Generator II, an octave down.\n- Generator II range (ДИАПАЗОН) 16': below the carrier: the FM sits under every harmonic\n- Generator II waveform (ФОРМА) Sawtooth\n- Generator II to Generator I (FM) (ГЕНЕРАТОР II) 3.5 · 58 %\n- Listen for: a tearing, sync-like tone.",
+          "why": "Heavy FM from Generator II, an octave down.\n- Generator II range (ДИАПАЗОН) 16': below the carrier: the FM sits under every harmonic\n- Generator II waveform (ФОРМА) Sawtooth\n- Generator II to Generator I (FM, ГЕНЕРАТОР II) 3.5 · 58 %\n- Listen for: a tearing, sync-like tone.",
           "set": {
             "gen2.range": "16'",
             "gen2.shape": "sawtooth",
@@ -7350,7 +7350,7 @@
         {
           "title": "Snarl",
           "module": "filter",
-          "why": "A filter envelope sweeping through it.\n- Cutoff (ЧАСТОТА СРЕЗА) 2.5 · 681 Hz\n- Filter envelope depth (ОГИБАЮЩАЯ) 3 · 50 %\n- Filter decay (ЗАТУХАНИЕ) 3 · 280 ms\n- Resonance (РЕЗОНАНС) 1.5 · 25 %\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 1 · 32 ms\n- Listen for: each note snarling open.",
+          "why": "A filter envelope sweeping through it.\n- Cutoff (ЧАСТОТА СРЕЗА) 2.5 · 681 Hz\n- Filter envelope depth (ОГИБАЮЩАЯ) 3 · 50 %\n- Filter decay (ЗАТУХАНИЕ) 3 · 280 ms\n- Resonance (РЕЗОНАНС) 1.5 · 25 %\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 1 · 32 ms\n- Listen for: each note snarling open.",
           "set": {
             "vcf.cutoff": 2.5,
             "vcf.env": 3,
@@ -7403,7 +7403,7 @@
         {
           "title": "Sour",
           "module": "osc",
-          "why": "Two sawtooths, far apart. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator II waveform (ФОРМА) Sawtooth\n- Generator II detune (РАССТРОЙКА) 0.5 · +0.7 st\n- Generator I level (ГЕНЕРАТОР I) 5 · 83 %\n- Generator II level (ГЕНЕРАТОР II) 5 · 83 %\n- Listen for: a sour, seething buzz.",
+          "why": "Two sawtooths, far apart.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator II waveform (ФОРМА) Sawtooth\n- Generator II detune (РАССТРОЙКА) 0.5 · +0.7 st\n- Generator I level (ГЕНЕРАТОР I) 5 · 83 %\n- Generator II level (ГЕНЕРАТОР II) 5 · 83 %\n- Listen for: a sour, seething buzz.",
           "set": {
             "fenv.decay": 0,
             "vcf.env": 0,
@@ -7426,7 +7426,7 @@
         {
           "title": "Swoop",
           "module": "glide",
-          "why": "A long glissando, a bright filter.\n- Glissando (ГЛИССАНДО) 3 · 170 ms\n- Cutoff (ЧАСТОТА СРЕЗА) 4 · 2.2 kHz\n- Resonance (РЕЗОНАНС) 1.5 · 25 %\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 2 · 100 ms\n- Listen for: swooping, sour rave stabs.",
+          "why": "A long glissando, a bright filter.\n- Glissando (ГЛИССАНДО) 3 · 170 ms\n- Cutoff (ЧАСТОТА СРЕЗА) 4 · 2.2 kHz\n- Resonance (РЕЗОНАНС) 1.5 · 25 %\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 2 · 100 ms\n- Listen for: swooping, sour rave stabs.",
           "set": {
             "gen1.glide": 3,
             "vcf.cutoff": 4,
@@ -7491,7 +7491,7 @@
         {
           "title": "Click",
           "module": "filter",
-          "why": "A quick, bright click.\n- Cutoff (ЧАСТОТА СРЕЗА) 2.5 · 681 Hz\n- Filter envelope depth (ОГИБАЮЩАЯ) 3 · 50 %\n- Filter decay (ЗАТУХАНИЕ) 1 · 30 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 0 · 10 ms\n- Listen for: a punchy organ bass.",
+          "why": "A quick, bright click.\n- Cutoff (ЧАСТОТА СРЕЗА) 2.5 · 681 Hz\n- Filter envelope depth (ОГИБАЮЩАЯ) 3 · 50 %\n- Filter decay (ЗАТУХАНИЕ) 1 · 30 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 0 · 10 ms\n- Listen for: a punchy organ bass.",
           "set": {
             "vcf.cutoff": 2.5,
             "vcf.env": 3,
@@ -7543,7 +7543,7 @@
         {
           "title": "Two voices",
           "module": "mode",
-          "why": "One generator a key. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Voices (1-ГОЛ. / 2-ГОЛ.) 2 voices\n- Listen for: an interval.",
+          "why": "One generator a key.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Voices (1-ГОЛ. / 2-ГОЛ.) 2 voices\n- Listen for: an interval.",
           "set": {
             "fenv.decay": 0,
             "vcf.env": 0,
@@ -7564,7 +7564,7 @@
         {
           "title": "Wistful",
           "module": "env",
-          "why": "A soft filter, a slow swell and a long fade.\n- Cutoff (ЧАСТОТА СРЕЗА) 3.5 · 1.5 kHz\n- Amplifier attack (АТАКА) 4 · 370 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 4.5 · 1.8 s\n- Glissando (ГЛИССАНДО) 1.5 · 42 ms\n- Listen for: a tender, swelling pad.",
+          "why": "A soft filter, a slow swell and a long fade.\n- Cutoff (ЧАСТОТА СРЕЗА) 3.5 · 1.5 kHz\n- Amplifier attack (АТАКА) 4 · 370 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 4.5 · 1.8 s\n- Glissando (ГЛИССАНДО) 1.5 · 42 ms\n- Listen for: a tender, swelling pad.",
           "set": {
             "vcf.cutoff": 3.5,
             "aenv.attack": 4,
@@ -7625,7 +7625,7 @@
         {
           "title": "A tine",
           "module": "osc",
-          "why": "A triangle two octaves up. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Cutoff (ЧАСТОТА СРЕЗА) 6 · 10 kHz, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Cutoff (ЧАСТОТА СРЕЗА) 6 · 10 kHz\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Triangle\n- Generator I range (ДИАПАЗОН) 2'\n- Generator I level (ГЕНЕРАТОР I) 6 · 100 %\n- Listen for: a tiny, pure tone.",
+          "why": "A triangle two octaves up.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Cutoff (ЧАСТОТА СРЕЗА) 6 · 10 kHz\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Triangle\n- Generator I range (ДИАПАЗОН) 2'\n- Generator I level (ГЕНЕРАТОР I) 6 · 100 %\n- Listen for: a tiny, pure tone.",
           "set": {
             "fenv.decay": 0,
             "vcf.cutoff": 6,
@@ -7638,7 +7638,7 @@
         {
           "title": "Metal",
           "module": "mod",
-          "why": "A whisper of FM.\n- Generator II range (ДИАПАЗОН) 2'\n- Generator II waveform (ФОРМА) Triangle\n- Generator II detune (РАССТРОЙКА) 0.3 · +0.4 st\n- Generator II to Generator I (FM) (ГЕНЕРАТОР II) 1 · 17 %\n- Listen for: a faint shimmer.",
+          "why": "A whisper of FM.\n- Generator II range (ДИАПАЗОН) 2'\n- Generator II waveform (ФОРМА) Triangle\n- Generator II detune (РАССТРОЙКА) 0.3 · +0.4 st\n- Generator II to Generator I (FM, ГЕНЕРАТОР II) 1 · 17 %\n- Listen for: a faint shimmer.",
           "set": {
             "gen2.range": "2'",
             "gen2.shape": "triangle",
@@ -7649,7 +7649,7 @@
         {
           "title": "Ring",
           "module": "env",
-          "why": "No pedestal, a long decay.\n- Amplifier pedestal (sustain) (ПЬЕДЕСТАЛ) 0 · 0 %\n- Amplifier decay (ЗАТУХАНИЕ) 4 · 860 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 4 · 1000 ms\n- Listen for: a tinkling, fading lullaby.",
+          "why": "No pedestal, a long decay.\n- Amplifier pedestal (sustain, ПЬЕДЕСТАЛ) 0 · 0 %\n- Amplifier decay (ЗАТУХАНИЕ) 4 · 860 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 4 · 1000 ms\n- Listen for: a tinkling, fading lullaby.",
           "set": {
             "aenv.pedestal": 0,
             "aenv.decay": 4,
@@ -7696,7 +7696,7 @@
         {
           "title": "Blur",
           "module": "osc",
-          "why": "Two sawtooths far apart, with noise. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator II waveform (ФОРМА) Sawtooth\n- Generator II detune (РАССТРОЙКА) 0.35 · +0.5 st\n- Generator I level (ГЕНЕРАТОР I) 5 · 83 %\n- Generator II level (ГЕНЕРАТОР II) 5 · 83 %\n- Noise level (ШУМ) 1.5 · 25 %\n- Listen for: a blurred, sour wall.",
+          "why": "Two sawtooths far apart, with noise.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator II waveform (ФОРМА) Sawtooth\n- Generator II detune (РАССТРОЙКА) 0.35 · +0.5 st\n- Generator I level (ГЕНЕРАТОР I) 5 · 83 %\n- Generator II level (ГЕНЕРАТОР II) 5 · 83 %\n- Noise level (ШУМ) 1.5 · 25 %\n- Listen for: a blurred, sour wall.",
           "set": {
             "fenv.decay": 0,
             "vcf.env": 0,
@@ -7720,7 +7720,7 @@
         {
           "title": "Smear",
           "module": "env",
-          "why": "A soft filter and a long release.\n- Cutoff (ЧАСТОТА СРЕЗА) 3.5 · 1.5 kHz\n- Resonance (РЕЗОНАНС) 1.5 · 25 %\n- Amplifier attack (АТАКА) 2.5 · 52 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 4 · 1000 ms\n- Listen for: a dreamy, warping haze.",
+          "why": "A soft filter and a long release.\n- Cutoff (ЧАСТОТА СРЕЗА) 3.5 · 1.5 kHz\n- Resonance (РЕЗОНАНС) 1.5 · 25 %\n- Amplifier attack (АТАКА) 2.5 · 52 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 4 · 1000 ms\n- Listen for: a dreamy, warping haze.",
           "set": {
             "vcf.cutoff": 3.5,
             "vcf.resonance": 1.5,
@@ -7791,7 +7791,7 @@
         {
           "title": "Tiny",
           "module": "env",
-          "why": "A very short note.\n- Amplifier pedestal (sustain) (ПЬЕДЕСТАЛ) 0 · 0 %\n- Amplifier decay (ЗАТУХАНИЕ) 2 · 93 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 0.5 · 18 ms\n- Listen for: tiny, clicking blips.",
+          "why": "A very short note.\n- Amplifier pedestal (sustain, ПЬЕДЕСТАЛ) 0 · 0 %\n- Amplifier decay (ЗАТУХАНИЕ) 2 · 93 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 0.5 · 18 ms\n- Listen for: tiny, clicking blips.",
           "set": {
             "aenv.pedestal": 0,
             "aenv.decay": 2,
@@ -7853,7 +7853,7 @@
         {
           "title": "Knock",
           "module": "filter",
-          "why": "A closed filter with a soft knock.\n- Cutoff (ЧАСТОТА СРЕЗА) 2.5 · 681 Hz\n- Filter envelope depth (ОГИБАЮЩАЯ) 1.5 · 25 %\n- Filter decay (ЗАТУХАНИЕ) 1.5 · 53 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 1 · 32 ms\n- Listen for: a clean, rolling sub.",
+          "why": "A closed filter with a soft knock.\n- Cutoff (ЧАСТОТА СРЕЗА) 2.5 · 681 Hz\n- Filter envelope depth (ОГИБАЮЩАЯ) 1.5 · 25 %\n- Filter decay (ЗАТУХАНИЕ) 1.5 · 53 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 1 · 32 ms\n- Listen for: a clean, rolling sub.",
           "set": {
             "vcf.cutoff": 2.5,
             "vcf.env": 1.5,
@@ -7925,7 +7925,7 @@
         {
           "title": "Push",
           "module": "filter",
-          "why": "A pushy filter envelope.\n- Cutoff (ЧАСТОТА СРЕЗА) 2.5 · 681 Hz\n- Resonance (РЕЗОНАНС) 1 · 17 %\n- Filter envelope depth (ОГИБАЮЩАЯ) 2.5 · 42 %\n- Filter decay (ЗАТУХАНИЕ) 2.5 · 160 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 0.5 · 18 ms\n- Listen for: a driving night-drive bass.",
+          "why": "A pushy filter envelope.\n- Cutoff (ЧАСТОТА СРЕЗА) 2.5 · 681 Hz\n- Resonance (РЕЗОНАНС) 1 · 17 %\n- Filter envelope depth (ОГИБАЮЩАЯ) 2.5 · 42 %\n- Filter decay (ЗАТУХАНИЕ) 2.5 · 160 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 0.5 · 18 ms\n- Listen for: a driving night-drive bass.",
           "set": {
             "vcf.cutoff": 2.5,
             "vcf.resonance": 1,
@@ -7994,7 +7994,7 @@
         {
           "title": "Chill",
           "module": "filter",
-          "why": "A resonant filter with a short envelope.\n- Cutoff (ЧАСТОТА СРЕЗА) 2.5 · 681 Hz\n- Resonance (РЕЗОНАНС) 2.5 · 42 %\n- Filter envelope depth (ОГИБАЮЩАЯ) 2 · 33 %\n- Filter decay (ЗАТУХАНИЕ) 2.5 · 160 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 1 · 32 ms\n- Listen for: a cold, tense figure.",
+          "why": "A resonant filter with a short envelope.\n- Cutoff (ЧАСТОТА СРЕЗА) 2.5 · 681 Hz\n- Resonance (РЕЗОНАНС) 2.5 · 42 %\n- Filter envelope depth (ОГИБАЮЩАЯ) 2 · 33 %\n- Filter decay (ЗАТУХАНИЕ) 2.5 · 160 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 1 · 32 ms\n- Listen for: a cold, tense figure.",
           "set": {
             "vcf.cutoff": 2.5,
             "vcf.resonance": 2.5,
@@ -8060,7 +8060,7 @@
         {
           "title": "Mellow",
           "module": "filter",
-          "why": "A dark filter that opens slowly.\n- Cutoff (ЧАСТОТА СРЕЗА) 2 · 464 Hz\n- Filter envelope depth (ОГИБАЮЩАЯ) 2 · 33 %\n- Filter attack (АТАКА) 4 · 370 ms\n- Filter decay (ЗАТУХАНИЕ) 4 · 860 ms\n- Filter pedestal (sustain) (ПЬЕДЕСТАЛ) 3 · 50 %\n- Listen for: a soft, blooming horn.",
+          "why": "A dark filter that opens slowly.\n- Cutoff (ЧАСТОТА СРЕЗА) 2 · 464 Hz\n- Filter envelope depth (ОГИБАЮЩАЯ) 2 · 33 %\n- Filter attack (АТАКА) 4 · 370 ms\n- Filter decay (ЗАТУХАНИЕ) 4 · 860 ms\n- Filter pedestal (sustain, ПЬЕДЕСТАЛ) 3 · 50 %\n- Listen for: a soft, blooming horn.",
           "set": {
             "vcf.cutoff": 2,
             "vcf.env": 2,
@@ -8072,7 +8072,7 @@
         {
           "title": "Echo",
           "module": "env",
-          "why": "A slow swell and a very long release.\n- Amplifier attack (АТАКА) 3.5 · 190 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 5 · 3.2 s\n- Listen for: a horn call echoing across a valley.",
+          "why": "A slow swell and a very long release.\n- Amplifier attack (АТАКА) 3.5 · 190 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 5 · 3.2 s\n- Listen for: a horn call echoing across a valley.",
           "set": {
             "aenv.attack": 3.5,
             "aenv.release": 5
@@ -8126,7 +8126,7 @@
         {
           "title": "Shimmer",
           "module": "mod",
-          "why": "FM from Generator II at an off-interval.\n- Generator II range (ДИАПАЗОН) 8'\n- Generator II waveform (ФОРМА) Triangle\n- Generator II detune (РАССТРОЙКА) 1.3 · +1.7 st\n- Generator II to Generator I (FM) (ГЕНЕРАТОР II) 2.5 · 42 %\n- Listen for: clashing, shimmering partials.",
+          "why": "FM from Generator II at an off-interval.\n- Generator II range (ДИАПАЗОН) 8'\n- Generator II waveform (ФОРМА) Triangle\n- Generator II detune (РАССТРОЙКА) 1.3 · +1.7 st\n- Generator II to Generator I (FM, ГЕНЕРАТОР II) 2.5 · 42 %\n- Listen for: clashing, shimmering partials.",
           "set": {
             "gen2.range": "8'",
             "gen2.shape": "triangle",
@@ -8137,7 +8137,7 @@
         {
           "title": "Hang",
           "module": "env",
-          "why": "A slowly closing filter and a long ring.\n- Cutoff (ЧАСТОТА СРЕЗА) 2.5 · 681 Hz\n- Filter envelope depth (ОГИБАЮЩАЯ) 2.5 · 42 %\n- Filter decay (ЗАТУХАНИЕ) 5 · 2.6 s\n- Amplifier pedestal (sustain) (ПЬЕДЕСТАЛ) 0 · 0 %\n- Amplifier decay (ЗАТУХАНИЕ) 5.5 · 4.6 s\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 5.5 · 5.6 s\n- Listen for: a gong shimmering and fading for seconds.",
+          "why": "A slowly closing filter and a long ring.\n- Cutoff (ЧАСТОТА СРЕЗА) 2.5 · 681 Hz\n- Filter envelope depth (ОГИБАЮЩАЯ) 2.5 · 42 %\n- Filter decay (ЗАТУХАНИЕ) 5 · 2.6 s\n- Amplifier pedestal (sustain, ПЬЕДЕСТАЛ) 0 · 0 %\n- Amplifier decay (ЗАТУХАНИЕ) 5.5 · 4.6 s\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 5.5 · 5.6 s\n- Listen for: a gong shimmering and fading for seconds.",
           "set": {
             "vcf.cutoff": 2.5,
             "vcf.env": 2.5,
@@ -8208,7 +8208,7 @@
         {
           "title": "Even",
           "module": "filter",
-          "why": "A fairly open filter with a gentle push.\n- Cutoff (ЧАСТОТА СРЕЗА) 3 · 1.0 kHz\n- Filter envelope depth (ОГИБАЮЩАЯ) 1.5 · 25 %\n- Filter decay (ЗАТУХАНИЕ) 2.5 · 160 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 0.5 · 18 ms\n- Listen for: a steady, driving pulse.",
+          "why": "A fairly open filter with a gentle push.\n- Cutoff (ЧАСТОТА СРЕЗА) 3 · 1.0 kHz\n- Filter envelope depth (ОГИБАЮЩАЯ) 1.5 · 25 %\n- Filter decay (ЗАТУХАНИЕ) 2.5 · 160 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 0.5 · 18 ms\n- Listen for: a steady, driving pulse.",
           "set": {
             "vcf.cutoff": 3,
             "vcf.env": 1.5,
@@ -8254,7 +8254,7 @@
         {
           "title": "A square",
           "module": "osc",
-          "why": "Generator I’s square. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Square\n- Generator I level (ГЕНЕРАТОР I) 5 · 83 %\n- Listen for: a hollow tone.",
+          "why": "Generator I’s square.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Square\n- Generator I level (ГЕНЕРАТОР I) 5 · 83 %\n- Listen for: a hollow tone.",
           "set": {
             "fenv.decay": 0,
             "vcf.env": 0,
@@ -8275,7 +8275,7 @@
         {
           "title": "Shriek and ring",
           "module": "filter",
-          "why": "Resonance and a long release.\n- Cutoff (ЧАСТОТА СРЕЗА) 3.5 · 1.5 kHz\n- Resonance (РЕЗОНАНС) 3 · 50 %\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 4.5 · 1.8 s\n- Listen for: a shrieking siren ringing out.",
+          "why": "Resonance and a long release.\n- Cutoff (ЧАСТОТА СРЕЗА) 3.5 · 1.5 kHz\n- Resonance (РЕЗОНАНС) 3 · 50 %\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 4.5 · 1.8 s\n- Listen for: a shrieking siren ringing out.",
           "set": {
             "vcf.cutoff": 3.5,
             "vcf.resonance": 3,
@@ -8327,7 +8327,7 @@
         {
           "title": "A near-sine",
           "module": "osc",
-          "why": "A triangle with the edge taken off. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Triangle\n- Generator I level (ГЕНЕРАТОР I) 6 · 100 %\n- Cutoff (ЧАСТОТА СРЕЗА) 3.5 · 1.5 kHz\n- Listen for: a pure, eerie tone.",
+          "why": "A triangle with the edge taken off.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Triangle\n- Generator I level (ГЕНЕРАТОР I) 6 · 100 %\n- Cutoff (ЧАСТОТА СРЕЗА) 3.5 · 1.5 kHz\n- Listen for: a pure, eerie tone.",
           "set": {
             "fenv.decay": 0,
             "vcf.env": 0,
@@ -8347,7 +8347,7 @@
         {
           "title": "Tremble",
           "module": "lfo",
-          "why": "A wide vibrato, a soft swell.\n- Generator I modulation (МОДУЛЯЦИЯ) 1.3 · 22 %\n- Modulator rate (ЧАСТОТА) 3.6 · 3.06 Hz\n- Amplifier attack (АТАКА) 2.5 · 52 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 3 · 320 ms\n- Listen for: a trembling, sliding theremin.",
+          "why": "A wide vibrato, a soft swell.\n- Generator I modulation (МОДУЛЯЦИЯ) 1.3 · 22 %\n- Modulator rate (ЧАСТОТА) 3.6 · 3.06 Hz\n- Amplifier attack (АТАКА) 2.5 · 52 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 3 · 320 ms\n- Listen for: a trembling, sliding theremin.",
           "set": {
             "gen1.mod": 1.3,
             "lfo.rate": 3.6,
@@ -8414,7 +8414,7 @@
         {
           "title": "Bright",
           "module": "filter",
-          "why": "Some resonance and a quick envelope.\n- Cutoff (ЧАСТОТА СРЕЗА) 3.5 · 1.5 kHz\n- Resonance (РЕЗОНАНС) 2 · 33 %\n- Filter envelope depth (ОГИБАЮЩАЯ) 1.5 · 25 %\n- Filter decay (ЗАТУХАНИЕ) 2.5 · 160 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 1.5 · 56 ms\n- Listen for: a bright, catchy hook.",
+          "why": "Some resonance and a quick envelope.\n- Cutoff (ЧАСТОТА СРЕЗА) 3.5 · 1.5 kHz\n- Resonance (РЕЗОНАНС) 2 · 33 %\n- Filter envelope depth (ОГИБАЮЩАЯ) 1.5 · 25 %\n- Filter decay (ЗАТУХАНИЕ) 2.5 · 160 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 1.5 · 56 ms\n- Listen for: a bright, catchy hook.",
           "set": {
             "vcf.cutoff": 3.5,
             "vcf.resonance": 2,
@@ -8470,7 +8470,7 @@
         {
           "title": "Rise",
           "module": "filter",
-          "why": "A low, resonant filter with a very slow envelope.\n- Cutoff (ЧАСТОТА СРЕЗА) 1.5 · 316 Hz\n- Resonance (РЕЗОНАНС) 3 · 50 %\n- Filter envelope depth (ОГИБАЮЩАЯ) 5 · 83 %\n- Filter attack (АТАКА) 6 · 5.0 s: the longest: about five seconds to the top\n- Filter decay (ЗАТУХАНИЕ) 5 · 2.6 s\n- Filter pedestal (sustain) (ПЬЕДЕСТАЛ) 6 · 100 %\n- Listen for: a whoosh climbing for seconds.",
+          "why": "A low, resonant filter with a very slow envelope.\n- Cutoff (ЧАСТОТА СРЕЗА) 1.5 · 316 Hz\n- Resonance (РЕЗОНАНС) 3 · 50 %\n- Filter envelope depth (ОГИБАЮЩАЯ) 5 · 83 %\n- Filter attack (АТАКА) 6 · 5.0 s: the longest: about five seconds to the top\n- Filter decay (ЗАТУХАНИЕ) 5 · 2.6 s\n- Filter pedestal (sustain, ПЬЕДЕСТАЛ) 6 · 100 %\n- Listen for: a whoosh climbing for seconds.",
           "set": {
             "vcf.cutoff": 1.5,
             "vcf.resonance": 3,
@@ -8483,7 +8483,7 @@
         {
           "title": "Cut",
           "module": "env",
-          "why": "Cut the sound dead when the key comes up.\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 0 · 10 ms\n- Listen for: the riser stopping dead, ready for the drop.",
+          "why": "Cut the sound dead when the key comes up.\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 0 · 10 ms\n- Listen for: the riser stopping dead, ready for the drop.",
           "set": {
             "aenv.release": 0
           }
@@ -8543,7 +8543,7 @@
         {
           "title": "Metal",
           "module": "mod",
-          "why": "A little FM from Generator II.\n- Generator II waveform (ФОРМА) Triangle\n- Generator II to Generator I (FM) (ГЕНЕРАТОР II) 1.5 · 25 %\n- Listen for: a metallic edge.",
+          "why": "A little FM from Generator II.\n- Generator II waveform (ФОРМА) Triangle\n- Generator II to Generator I (FM, ГЕНЕРАТОР II) 1.5 · 25 %\n- Listen for: a metallic edge.",
           "set": {
             "gen2.shape": "triangle",
             "gen1.fm": 1.5
@@ -8552,7 +8552,7 @@
         {
           "title": "Slap",
           "module": "filter",
-          "why": "A fast, bright snap and a dying note.\n- Cutoff (ЧАСТОТА СРЕЗА) 2 · 464 Hz\n- Resonance (РЕЗОНАНС) 1.5 · 25 %\n- Filter envelope depth (ОГИБАЮЩАЯ) 4 · 67 %\n- Filter decay (ЗАТУХАНИЕ) 1.5 · 53 ms\n- Amplifier pedestal (sustain) (ПЬЕДЕСТАЛ) 2 · 33 %\n- Amplifier decay (ЗАТУХАНИЕ) 3 · 280 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 0.5 · 18 ms\n- Listen for: a snapping, popping bass.",
+          "why": "A fast, bright snap and a dying note.\n- Cutoff (ЧАСТОТА СРЕЗА) 2 · 464 Hz\n- Resonance (РЕЗОНАНС) 1.5 · 25 %\n- Filter envelope depth (ОГИБАЮЩАЯ) 4 · 67 %\n- Filter decay (ЗАТУХАНИЕ) 1.5 · 53 ms\n- Amplifier pedestal (sustain, ПЬЕДЕСТАЛ) 2 · 33 %\n- Amplifier decay (ЗАТУХАНИЕ) 3 · 280 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 0.5 · 18 ms\n- Listen for: a snapping, popping bass.",
           "set": {
             "vcf.cutoff": 2,
             "vcf.resonance": 1.5,
@@ -8603,7 +8603,7 @@
         {
           "title": "Two sawtooths",
           "module": "osc",
-          "why": "Detuned sawtooths. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator II waveform (ФОРМА) Sawtooth\n- Generator II detune (РАССТРОЙКА) 0.2 · +0.3 st\n- Generator I level (ГЕНЕРАТОР I) 5 · 83 %\n- Generator II level (ГЕНЕРАТОР II) 5 · 83 %\n- Listen for: a wide buzz.",
+          "why": "Detuned sawtooths.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator II waveform (ФОРМА) Sawtooth\n- Generator II detune (РАССТРОЙКА) 0.2 · +0.3 st\n- Generator I level (ГЕНЕРАТОР I) 5 · 83 %\n- Generator II level (ГЕНЕРАТОР II) 5 · 83 %\n- Listen for: a wide buzz.",
           "set": {
             "fenv.decay": 0,
             "vcf.env": 0,
@@ -8628,7 +8628,7 @@
         {
           "title": "Tape wobble",
           "module": "lfo",
-          "why": "A slight pitch wobble and slow ends.\n- Generator I modulation (МОДУЛЯЦИЯ) 0.5 · 8 %\n- Generator II modulation (МОДУЛЯЦИЯ) 0.5 · 8 %\n- Amplifier attack (АТАКА) 3.5 · 190 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 4 · 1000 ms\n- Listen for: a nostalgic, wobbling pad.",
+          "why": "A slight pitch wobble and slow ends.\n- Generator I modulation (МОДУЛЯЦИЯ) 0.5 · 8 %\n- Generator II modulation (МОДУЛЯЦИЯ) 0.5 · 8 %\n- Amplifier attack (АТАКА) 3.5 · 190 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 4 · 1000 ms\n- Listen for: a nostalgic, wobbling pad.",
           "set": {
             "gen1.mod": 0.5,
             "gen2.mod": 0.5,
@@ -8684,7 +8684,7 @@
         {
           "title": "Breathe",
           "module": "filter",
-          "why": "A slow, repeating filter envelope.\n- Cutoff (ЧАСТОТА СРЕЗА) 2 · 464 Hz\n- Filter envelope depth (ОГИБАЮЩАЯ) 2.5 · 42 %\n- Filter envelope mode Repeat\n- Filter attack (АТАКА) 5 · 1.4 s\n- Filter decay (ЗАТУХАНИЕ) 5 · 2.6 s\n- Listen for: the sound brightening and darkening every few seconds.",
+          "why": "A slow, repeating filter envelope.\n- Cutoff (ЧАСТОТА СРЕЗА) 2 · 464 Hz\n- Filter envelope depth (ОГИБАЮЩАЯ) 2.5 · 42 %\n- Filter envelope mode (РЕЖИМ ГЕНЕРАТОРА ОГИБАЮЩЕЙ) Repeat\n- Filter attack (АТАКА) 5 · 1.4 s\n- Filter decay (ЗАТУХАНИЕ) 5 · 2.6 s\n- Listen for: the sound brightening and darkening every few seconds.",
           "set": {
             "vcf.cutoff": 2,
             "vcf.env": 2.5,
@@ -8696,7 +8696,7 @@
         {
           "title": "Soft ends",
           "module": "env",
-          "why": "A slow swell and a long tail.\n- Amplifier attack (АТАКА) 4 · 370 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 5 · 3.2 s\n- Listen for: a breathing ambient pad.",
+          "why": "A slow swell and a long tail.\n- Amplifier attack (АТАКА) 4 · 370 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 5 · 3.2 s\n- Listen for: a breathing ambient pad.",
           "set": {
             "aenv.attack": 4,
             "aenv.release": 5
@@ -8789,7 +8789,7 @@
         {
           "title": "Bounce",
           "module": "env",
-          "why": "A plucky envelope with a low pedestal.\n- Cutoff (ЧАСТОТА СРЕЗА) 3 · 1.0 kHz\n- Filter envelope depth (ОГИБАЮЩАЯ) 2 · 33 %\n- Filter decay (ЗАТУХАНИЕ) 2.5 · 160 ms\n- Amplifier pedestal (sustain) (ПЬЕДЕСТАЛ) 2 · 33 %\n- Amplifier decay (ЗАТУХАНИЕ) 3 · 280 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 1 · 32 ms\n- Listen for: a rolling boogie-woogie bass.",
+          "why": "A plucky envelope with a low pedestal.\n- Cutoff (ЧАСТОТА СРЕЗА) 3 · 1.0 kHz\n- Filter envelope depth (ОГИБАЮЩАЯ) 2 · 33 %\n- Filter decay (ЗАТУХАНИЕ) 2.5 · 160 ms\n- Amplifier pedestal (sustain, ПЬЕДЕСТАЛ) 2 · 33 %\n- Amplifier decay (ЗАТУХАНИЕ) 3 · 280 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 1 · 32 ms\n- Listen for: a rolling boogie-woogie bass.",
           "set": {
             "vcf.cutoff": 3,
             "vcf.env": 2,
@@ -8851,7 +8851,7 @@
         {
           "title": "A thin string",
           "module": "osc",
-          "why": "Generator I’s first pulse. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Pulse 1\n- Generator I level (ГЕНЕРАТОР I) 6 · 100 %\n- Listen for: a bright, hollow tone.",
+          "why": "Generator I’s first pulse.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Pulse 1\n- Generator I level (ГЕНЕРАТОР I) 6 · 100 %\n- Listen for: a bright, hollow tone.",
           "set": {
             "fenv.decay": 0,
             "vcf.env": 0,
@@ -8872,7 +8872,7 @@
         {
           "title": "Tremolo picking",
           "module": "env",
-          "why": "A repeating, very short pluck.\n- Amplifier envelope mode Repeat\n- Amplifier decay (ЗАТУХАНИЕ) 1.8 · 74 ms: about fifteen re-plucks a second\n- Amplifier pedestal (sustain) (ПЬЕДЕСТАЛ) 0 · 0 %\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 2 · 100 ms\n- Listen for: a shimmering, strummed tremolo.",
+          "why": "A repeating, very short pluck.\n- Amplifier envelope mode (РЕЖИМ ГЕНЕРАТОРА ОГИБАЮЩЕЙ) Repeat\n- Amplifier decay (ЗАТУХАНИЕ) 1.8 · 74 ms: about fifteen re-plucks a second\n- Amplifier pedestal (sustain, ПЬЕДЕСТАЛ) 0 · 0 %\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 2 · 100 ms\n- Listen for: a shimmering, strummed tremolo.",
           "set": {
             "aenv.mode": "repeat",
             "aenv.decay": 1.8,
@@ -8926,7 +8926,7 @@
         {
           "title": "Two reeds",
           "module": "osc",
-          "why": "Two pulses, a little apart. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Pulse 1\n- Generator II waveform (ФОРМА) Pulse 1\n- Generator II detune (РАССТРОЙКА) 0.12 · +0.2 st\n- Generator I level (ГЕНЕРАТОР I) 5 · 83 %\n- Generator II level (ГЕНЕРАТОР II) 5 · 83 %\n- Listen for: a beating, reedy pair.",
+          "why": "Two pulses, a little apart.\n- Filter decay (ЗАТУХАНИЕ) 0 · 10 ms\n- Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %\n- Generator I waveform (ФОРМА) Pulse 1\n- Generator II waveform (ФОРМА) Pulse 1\n- Generator II detune (РАССТРОЙКА) 0.12 · +0.2 st\n- Generator I level (ГЕНЕРАТОР I) 5 · 83 %\n- Generator II level (ГЕНЕРАТОР II) 5 · 83 %\n- Listen for: a beating, reedy pair.",
           "set": {
             "fenv.decay": 0,
             "vcf.env": 0,
@@ -8940,7 +8940,7 @@
         {
           "title": "Bellows",
           "module": "filter",
-          "why": "A soft filter and a light tremolo.\n- Cutoff (ЧАСТОТА СРЕЗА) 3.5 · 1.5 kHz\n- Amplifier modulation (МОДУЛЯЦИЯ) 0.8 · 13 %\n- Modulator rate (ЧАСТОТА) 2 · 0.67 Hz\n- Amplifier attack (АТАКА) 1.5 · 14 ms\n- Amplifier after-sound (release) (ПОСЛЕЗВУЧ.) 1.5 · 56 ms\n- Listen for: a breathing accordion.",
+          "why": "A soft filter and a light tremolo.\n- Cutoff (ЧАСТОТА СРЕЗА) 3.5 · 1.5 kHz\n- Amplifier modulation (МОДУЛЯЦИЯ) 0.8 · 13 %\n- Modulator rate (ЧАСТОТА) 2 · 0.67 Hz\n- Amplifier attack (АТАКА) 1.5 · 14 ms\n- Amplifier after-sound (release, ПОСЛЕЗВУЧ.) 1.5 · 56 ms\n- Listen for: a breathing accordion.",
           "set": {
             "vcf.cutoff": 3.5,
             "vca.mod": 0.8,

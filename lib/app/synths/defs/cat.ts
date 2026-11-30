@@ -41,7 +41,7 @@ import { expMap, fmtHz, fmtSemi, fmtTime, level10 } from '@/lib/app/synths/lib/m
 type ContRest = Omit<ControlCommon, 'id' | 'x' | 'y'> & Partial<Omit<ContinuousValue, 'kind'>>;
 type KnobRest = ContRest & Partial<Pick<KnobControl, 'r' | 'scale'>>;
 type FaderRest = ContRest & Partial<Pick<FaderControl, 'ticks'>>;
-type SwitchRest = Pick<ControlCommon, 'name' | 'module' | 'help'>;
+type SwitchRest = Pick<ControlCommon, 'name' | 'module' | 'help' | 'panelHint'>;
 type TextRest = Partial<Pick<TextDecor, 'anchor' | 'weight' | 'spacing' | 'brand'>>;
 
 // ── Ranges and tapers ─────────────────────────────────────────────────────
@@ -333,12 +333,14 @@ text(786, 132, 'OFF', 13, { anchor: 'start' });
 text(786, 158, 'MONO', 13, { anchor: 'start' });
 
 slide('vco1.mod1Src', 522, 258, MOD1, 'sine', {
+  panelHint: 'left switch',
   name: 'VCO 1 mod source (LFO)',
   module: 'mod',
   help: 'What the left MODULATION DEPTH knob sends to VCO 1’s pitch: the LFO sine (vibrato, faded in by LFO DELAY), the LFO square (a trill between two notes) or the sample and hold (random steps).',
 });
 src1Glyphs(522, 258);
 slide('vco1.mod2Src', 645, 258, mod2Opts('vco2'), 'adsr', {
+  panelHint: 'right switch',
   name: 'VCO 1 mod source (envelope)',
   module: 'mod',
   help: 'What the right MODULATION DEPTH knob sends to VCO 1’s pitch: the ADSR or the AR envelope (a pitch sweep on each note), or VCO 2 itself for audio-rate frequency modulation, which gives metallic and bell-like tones.',
@@ -364,12 +366,14 @@ glyph(801, 231, 'sine', 11);
 glyph(801, 257, 'adsr', 12);
 text(800, 285, 'DC', 12);
 knob('vco1.mod1Depth', 522, 380, {
+  panelHint: 'left DEPTH',
   name: 'VCO 1 mod depth (LFO)',
   module: 'mod',
   fmt: pct,
   help: 'How far the LFO-group source moves VCO 1’s pitch. Small amounts give vibrato; turned right, sirens and wide trills.',
 });
 knob('vco1.mod2Depth', 645, 380, {
+  panelHint: 'right DEPTH',
   name: 'VCO 1 mod depth (envelope)',
   module: 'mod',
   fmt: pct,
@@ -448,24 +452,28 @@ text(1079, 106, 'MODE A', 13, { anchor: 'start' });
 text(1079, 132, 'OFF', 13, { anchor: 'start' });
 text(1079, 158, 'MODE B', 13, { anchor: 'start' });
 slide('vco2.mod1Src', 938, 258, MOD1, 'sine', {
+  panelHint: 'left switch',
   name: 'VCO 2 mod source (LFO)',
   module: 'mod',
   help: 'What the left MODULATION DEPTH knob sends to VCO 2’s pitch: the delayed LFO sine, the LFO square or the sample and hold.',
 });
 src1Glyphs(938, 258);
 slide('vco2.mod2Src', 1060, 258, mod2Opts('vco1'), 'adsr', {
+  panelHint: 'right switch',
   name: 'VCO 2 mod source (envelope)',
   module: 'mod',
   help: 'What the right MODULATION DEPTH knob sends to VCO 2’s pitch: the ADSR, the AR, or VCO 1 for audio-rate frequency modulation.',
 });
 src2Glyphs(1060, 258, 'VCO 1');
 knob('vco2.mod1Depth', 938, 380, {
+  panelHint: 'left DEPTH',
   name: 'VCO 2 mod depth (LFO)',
   module: 'mod',
   fmt: pct,
   help: 'How far the LFO-group source moves VCO 2’s pitch.',
 });
 knob('vco2.mod2Depth', 1055, 380, {
+  panelHint: 'right DEPTH',
   name: 'VCO 2 mod depth (envelope)',
   module: 'mod',
   fmt: pct,
@@ -523,18 +531,21 @@ knob('vcf.kbd', 1352, 128, {
 text(1310, 183, 'OFF', 13);
 text(1400, 183, 'MAX', 13);
 slide('vcf.mod1Src', 1232, 258, MOD1, 'sine', {
+  panelHint: 'left switch',
   name: 'Filter mod source (LFO)',
   module: 'mod',
   help: 'What the left MODULATION DEPTH knob sends to the cutoff: the delayed LFO sine (a wah), the LFO square (jumping between two brightnesses) or the sample and hold (random steps).',
 });
 src1Glyphs(1232, 258);
 slide('vcf.mod2Src', 1355, 258, mod2Opts('vco1'), 'adsr', {
+  panelHint: 'right switch',
   name: 'Filter mod source (envelope)',
   module: 'mod',
   help: 'What the right MODULATION DEPTH knob sends to the cutoff: the ADSR or AR envelope, which opens the filter on each note, or VCO 1 at audio rate for a rough, growling edge.',
 });
 src2Glyphs(1355, 258, 'VCO 1');
 knob('vcf.mod1Depth', 1225, 380, {
+  panelHint: 'left DEPTH',
   name: 'Filter mod depth (LFO)',
   module: 'filter',
   fmt: pct,
@@ -542,6 +553,7 @@ knob('vcf.mod1Depth', 1225, 380, {
 });
 knob('vcf.mod2Depth', 1350, 380, {
   def: 3,
+  panelHint: 'right DEPTH',
   name: 'Filter mod depth (envelope)',
   module: 'filter',
   fmt: (v) => `+${(v * 0.6).toFixed(1)} oct`,

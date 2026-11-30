@@ -148,13 +148,6 @@ const N06 = ['0', '1', '2', '3', '4', '5', '6'];
 const MINMAX = ['МИН.', '1', '2', '3', '4', '5', 'МАКС.'];
 const PM = ['–', '2', '1', '0', '1', '2', '+'];
 
-/**
- * A control's name with what the panel prints for it, in Russian (`Generator I level (ГЕНЕРАТОР I)`): the lessons and
- * readouts name it so, as the hand finds it on the panel by the printed word.
- */
-const withPrinted = (name: string, printed: string): string =>
-  printed && !name.includes(printed) ? `${name} (${printed.replace(/\s*\n\s*/g, ' ')})` : name;
-
 const KNOB_R = 19;
 const ROTARY_R = 29;
 /** A numbered knob, 0 to 6, its scale printed round it and its name below. */
@@ -183,7 +176,7 @@ const knob = (
     label: c.name,
     ...(fmt ? { fmt } : null),
     ...rest,
-    name: withPrinted(c.name, printed),
+    panelHint: printed || undefined,
   });
   spider(x, y, KNOB_R, SWEEP, marks);
   text(x, labelY, printed, 13);
@@ -215,7 +208,7 @@ const rotary = (
     labelPos: 'none',
     label: c.name,
     ...c,
-    name: withPrinted(c.name, printed),
+    panelHint: printed || undefined,
   };
   controls.push(knobCtl);
   spider(
@@ -363,7 +356,8 @@ paddle('kbd.voices', 282, 397, {
   def: '1',
   module: 'mode',
   label: 'Voices',
-  name: withPrinted('Voices', '1-ГОЛ. / 2-ГОЛ.'),
+  name: 'Voices',
+  panelHint: '1-ГОЛ. / 2-ГОЛ.',
   help: '1-ГОЛ. (one voice): both generators play the one key. 2-ГОЛ. (two voices): hold two keys and Generator I plays the higher, Generator II the lower, through the one filter and amplifier.',
 });
 text(282, 352, '1-ГОЛ.', 12);
@@ -381,6 +375,7 @@ paddle('out.enable', 276, 532, {
   module: 'out',
   label: 'Output',
   name: 'Output',
+  panelHint: 'ВЫХОД',
   help: 'Switches the output on (up) or off (down). Off, the synth is silent whatever the knobs say.',
 });
 text(277, 593, 'ВЫХОД', 13);
@@ -497,6 +492,7 @@ paddle('fenv.mode', 1277, 120, {
   module: 'env',
   label: 'Filter envelope mode',
   name: 'Filter envelope mode',
+  panelHint: 'РЕЖИМ ГЕНЕРАТОРА ОГИБАЮЩЕЙ',
   help: envModeHelp('filter'),
 });
 glyph(1276, 74, 'adsr', 13);
@@ -548,7 +544,8 @@ paddle('vcf.mode', 1277, 395, {
   def: 'low_pass',
   module: 'filter',
   label: 'Filter mode',
-  name: withPrinted('Filter mode', 'ПФ / ФНЧ'),
+  name: 'Filter mode',
+  panelHint: 'ПФ / ФНЧ',
   help: 'ФНЧ (down): low-pass, 12 dB, which takes away the highs above the cutoff. ПФ (up): band-pass, 6 dB, which keeps only a band round the cutoff, thin and vocal.',
 });
 text(1279, 350, 'ПФ', 12);
@@ -613,6 +610,7 @@ paddle('aenv.mode', 1540, 394, {
   module: 'env',
   label: 'Amplifier envelope mode',
   name: 'Amplifier envelope mode',
+  panelHint: 'РЕЖИМ ГЕНЕРАТОРА ОГИБАЮЩЕЙ',
   help: envModeHelp('amplifier'),
 });
 glyph(1536, 348, 'adsr', 13);
@@ -632,6 +630,7 @@ paddle('kbd.keyMemory', 1540, 532, {
   def: 'off',
   module: 'mode',
   label: 'Key memory',
+  panelHint: 'ВКЛ.',
   name: 'Key memory',
   help: 'On the hardware, the key memory (ВКЛ., on): in the back position the generators keep the pitch of the last key pressed while the envelopes go on working. The app does not model the difference: its generators keep the last pitch anyway.',
 });
