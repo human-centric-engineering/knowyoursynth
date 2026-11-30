@@ -43,7 +43,7 @@
         {
           "title": "A low ladder filter",
           "module": "filter",
-          "why": "The 24 dB ladder filter takes most of the brightness away, leaving a round, dark body. The next step opens it on each note. CUTOFF 3.5 (about 220 Hz)\n- Cutoff 3.5 · 224 Hz\n- Resonance 3 · 30 %: a little ring at the cutoff, which will give the snap an edge.\n- Key tracking 1:2: the cutoff follows the keys half as far as the pitch, so the high notes of the riff stay bright enough.\n- Hi pass filter 3 · 121 Hz: low, so the buzz is gone and you hear the body.\n- Listen for: a much darker, rounder bass.",
+          "why": "The 24 dB ladder filter takes most of the brightness away, leaving a round, dark body. The next step opens it on each note.\n- Cutoff 3.5 · 224 Hz\n- Resonance 3 · 30 %: a little ring at the cutoff, which will give the snap an edge.\n- Key tracking 1:2: the cutoff follows the keys half as far as the pitch, so the high notes of the riff stay bright enough.\n- Hi pass filter 3 · 121 Hz: low, so the buzz is gone and you hear the body.\n- Listen for: a much darker, rounder bass.",
           "set": {
             "vcf.cutoff": 3.5,
             "vcf.res": 3,
@@ -294,7 +294,7 @@
         {
           "title": "A bright source and a ringing filter",
           "module": "filter",
-          "why": "A sawtooth gives the filter plenty to work on, and high resonance makes the filter ring wherever its cutoff lands. CUTOFF 4.5 (about 450 Hz)\n- Oscillator 1 waveform Sawtooth\n- Mixer 1 (Oscillator 1) 7 · 70 %\n- Cutoff 4.5 · 448 Hz\n- Resonance 7.5 · 75 %: strong, so each new cutoff whistles.\n- Envelope amount 0 · 0.0 oct: the envelope leaves the filter alone; only the cable will move it.\n- Hi pass filter 3 · 121 Hz: the middle of the range, so random steps can go either way.\n- Listen for: a held, resonant tone, ready to move.",
+          "why": "A sawtooth gives the filter plenty to work on, and high resonance makes the filter ring wherever its cutoff lands.\n- Oscillator 1 waveform Sawtooth\n- Mixer 1 (Oscillator 1) 7 · 70 %\n- Cutoff 4.5 · 448 Hz\n- Resonance 7.5 · 75 %: strong, so each new cutoff whistles.\n- Envelope amount 0 · 0.0 oct: the envelope leaves the filter alone; only the cable will move it.\n- Hi pass filter 3 · 121 Hz: the middle of the range, so random steps can go either way.\n- Listen for: a held, resonant tone, ready to move.",
           "set": {
             "osc1.wave": "saw",
             "mix.1": 7,
@@ -394,7 +394,7 @@
         {
           "title": "Open the VCA for good",
           "module": "amp",
-          "why": "VCA MODE ON leaves the amplifier open, so the drone sounds without a key held. Playing a key only sets the pitch. CUTOFF 5 (about 630 Hz), RESONANCE 3, ENV AMT 0.\n- VCA mode ON\n- Cutoff 5 · 632 Hz\n- Resonance 3 · 30 %\n- Envelope amount 0 · 0.0 oct: a warm, steady filter that the envelope does not move.\n- Reverb mix 5 · 50 % wet: the spring spreads the drone out.\n- Sustain 7 · 70 %\n- Release 3 · 32 ms\n- Listen for: the drone carrying on between notes. Press a key to change its pitch.",
+          "why": "VCA MODE ON leaves the amplifier open, so the drone sounds without a key held. Playing a key only sets the pitch.\n- VCA mode ON\n- Cutoff 5 · 632 Hz\n- Resonance 3 · 30 %\n- Envelope amount 0 · 0.0 oct: a warm, steady filter that the envelope does not move.\n- Reverb mix 5 · 50 % wet: the spring spreads the drone out.\n- Sustain 7 · 70 %\n- Release 3 · 32 ms\n- Listen for: the drone carrying on between notes. Press a key to change its pitch.",
           "set": {
             "vca.mode": "on",
             "vcf.cutoff": 5,
@@ -469,7 +469,7 @@
         {
           "title": "A half-open filter with a push",
           "module": "filter",
-          "why": "The filter rounds off the top of the sawtooths, and the envelope opens it a little at the start of each note so the notes speak. CUTOFF 5.5 (about 890 Hz), RESONANCE 2.5. ENV AMT +2.5 (+2.7 octaves).\n- Cutoff 5.5 · 893 Hz\n- Resonance 2.5 · 25 %\n- Envelope amount 2.5 · +2.7 oct\n- Attack 0 · 2 ms\n- Decay 5 · 280 ms\n- Sustain 6 · 60 %\n- Release 4 · 80 ms: a quick push that settles to a held tone.\n- Key tracking 1:2: higher notes stay bright enough.\n- Hi pass filter 3 · 121 Hz\n- Listen for: each note starting a little brighter, then settling.",
+          "why": "The filter rounds off the top of the sawtooths, and the envelope opens it a little at the start of each note so the notes speak. ENV AMT +2.5 (+2.7 octaves).\n- Cutoff 5.5 · 893 Hz\n- Resonance 2.5 · 25 %\n- Envelope amount 2.5 · +2.7 oct\n- Attack 0 · 2 ms\n- Decay 5 · 280 ms\n- Sustain 6 · 60 %\n- Release 4 · 80 ms: a quick push that settles to a held tone.\n- Key tracking 1:2: higher notes stay bright enough.\n- Hi pass filter 3 · 121 Hz\n- Listen for: each note starting a little brighter, then settling.",
           "set": {
             "vcf.cutoff": 5.5,
             "vcf.res": 2.5,
@@ -795,7 +795,7 @@
         {
           "title": "A resonant filter",
           "module": "filter",
-          "why": "Resonance makes the filter boost a band of the noise, so it whistles like wind. CUTOFF 4.5 (about 450 Hz), RESONANCE 7.\n- Cutoff 4.5 · 448 Hz\n- Resonance 7 · 70 %\n- Envelope amount 0 · 0.0 oct: the envelope leaves the filter alone.\n- Hi pass filter 3 · 121 Hz\n- Listen for: a hollow, whistling hiss.",
+          "why": "Resonance makes the filter boost a band of the noise, so it whistles like wind.\n- Cutoff 4.5 · 448 Hz\n- Resonance 7 · 70 %\n- Envelope amount 0 · 0.0 oct: the envelope leaves the filter alone.\n- Hi pass filter 3 · 121 Hz\n- Listen for: a hollow, whistling hiss.",
           "set": {
             "vcf.cutoff": 4.5,
             "vcf.res": 7,
@@ -951,7 +951,7 @@
         {
           "title": "A plucked tone",
           "module": "env",
-          "why": "A sawtooth and a square, with a short envelope and no sustain, give a quick pluck. CUTOFF 5 (about 630 Hz), ENV AMT +3 (+3.4 octaves), RESONANCE 3.\n- Oscillator 1 waveform Sawtooth\n- Oscillator 1 octave 8\n- Oscillator 2 / sub waveform Square\n- Oscillator 2 octave 8\n- Mixer 1 (Oscillator 1) 8 · 80 %\n- Mixer 2 (Oscillator 2) 7 · 70 %: loud, because the high-pass filter will take a lot away.\n- Attack 0 · 2 ms\n- Decay 4 · 110 ms\n- Sustain 0 · 0 %\n- Release 3 · 32 ms\n- Cutoff 5 · 632 Hz\n- Envelope amount 3 · +3.4 oct\n- Resonance 3 · 30 %\n- Listen for: short, bright plucks with a full low end.",
+          "why": "A sawtooth and a square, with a short envelope and no sustain, give a quick pluck. ATTACK 0, DECAY 4 (about 100 ms), SUSTAIN 0, RELEASE 3. CUTOFF 5 (about 630 Hz), ENV AMT +3 (+3.4 octaves), RESONANCE 3.\n- Oscillator 1 waveform Sawtooth\n- Oscillator 1 octave 8\n- Oscillator 2 / sub waveform Square\n- Oscillator 2 octave 8\n- Mixer 1 (Oscillator 1) 8 · 80 %\n- Mixer 2 (Oscillator 2) 7 · 70 %: loud, because the high-pass filter will take a lot away.\n- Attack 0 · 2 ms\n- Decay 4 · 110 ms\n- Sustain 0 · 0 %\n- Release 3 · 32 ms\n- Cutoff 5 · 632 Hz\n- Envelope amount 3 · +3.4 oct\n- Resonance 3 · 30 %\n- Listen for: short, bright plucks with a full low end.",
           "set": {
             "osc1.wave": "saw",
             "osc1.oct": "8",
@@ -1256,7 +1256,7 @@
         {
           "title": "High-pass first",
           "module": "util",
-          "why": "Two cables put the separate HI PASS filter before the ladder filter. The low end goes, so the line is all squelch and no boom, room for a techno kick. about 90 Hz, under the line’s fundamental but enough to lean it out. Cable MIXER output to HI PASS input. the oscillators into the high-pass. Cable HI PASS output to FILTER input. its output into the ladder filter, in place of the mixer.\n- Hi pass filter 2.5 · 89 Hz\n- Patch MIXER output to HI PASS input\n- Patch HI PASS output to FILTER input\n- Listen for: a leaner line, with less weight under it.",
+          "why": "Two cables put the separate HI PASS filter before the ladder filter. The low end goes, so the line is all squelch and no boom, room for a techno kick. Cable MIXER output to HI PASS input. the oscillators into the high-pass. Cable HI PASS output to FILTER input. its output into the ladder filter, in place of the mixer.\n- Hi pass filter 2.5 · 89 Hz: about 90 Hz, under the line’s fundamental but enough to lean it out.\n- Patch MIXER output to HI PASS input\n- Patch HI PASS output to FILTER input\n- Listen for: a leaner line, with less weight under it.",
           "set": {
             "hpf.cutoff": 2.5
           },

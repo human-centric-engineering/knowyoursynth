@@ -22,6 +22,8 @@ import { LANE_SOUNDS } from '@/scripts/app/sounds/model-d/lane-sounds';
 import { WHEEL_SOUNDS } from '@/scripts/app/sounds/model-d/wheel-sounds';
 import { writeLibrary } from '@/scripts/app/sounds/write';
 import { SOUNDS as HAND } from '@/scripts/app/sounds/model-d/sounds';
+import { librarySounds } from '@/scripts/app/sounds/generated';
+import modelD from '@/lib/app/synths/defs/model-d';
 
 const ROOT = resolve(import.meta.dirname, '..', '..', '..', '..');
 const DATA = join(ROOT, 'prisma', 'seeds', 'app-knowyoursynth', 'data');
@@ -136,6 +138,9 @@ const mineBefore = new Set(
     .map((k) => k.slice(SLUG.length))
 );
 if (problems.length) throw new Error(problems.join('\n'));
+
+// the whole library as it will be written, before any file is: a refusal there leaves every file as it was
+librarySounds(modelD, { SOUNDS: HAND, PRESETS: sounds });
 
 const replaced = new Set([...ids, ...mineBefore]);
 for (const b of builds) writeFileSync(b.set.batch, `${JSON.stringify(batchOf(b), null, 2)}\n`);

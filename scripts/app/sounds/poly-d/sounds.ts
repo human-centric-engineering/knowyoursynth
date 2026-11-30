@@ -90,7 +90,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A darker filter that swells',
         module: 'filter',
-        why: 'The filter takes brightness away, and its contour (Moog’s word for envelope, a shape that runs each time you play) opens it on each stab. It is a Moog-style ladder filter in low-pass mode: lows pass, highs are cut. There is one filter for all four notes, so the whole chord opens as a block. CUTOFF −1.5 (about 220 Hz)',
+        why: 'The filter takes brightness away, and its contour (Moog’s word for envelope, a shape that runs each time you play) opens it on each stab. It is a Moog-style ladder filter in low-pass mode: lows pass, highs are cut. There is one filter for all four notes, so the whole chord opens as a block.',
         set: {
           'filter.cutoff': -1.5,
           'filter.emphasis': 1.5,
@@ -411,7 +411,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Soft filter',
         module: 'filter',
-        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. Here it is set low and its contour (Moog’s word for envelope) opens it only a little, and slowly, so each chord gently brightens as it swells. CUTOFF −1 (about 320 Hz)',
+        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. Here it is set low and its contour (Moog’s word for envelope) opens it only a little, and slowly, so each chord gently brightens as it swells.',
         set: {
           'filter.cutoff': -1,
           'filter.emphasis': 1,
@@ -542,7 +542,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc3.wave': 'two bright saws on top, and a hollow square underneath for weight.',
           'osc2.freq':
             'a tenth of a semitone sharp, so the two saws beat slowly and the note moves.',
-          'mix.osc3': 'OSC 4 off. The saws lead and the square sits under them.',
+          'mix.osc3': 'The saws lead and the square sits under them.',
         },
         listen: 'hold a note and switch osc 3 off and on to hear the octave below come and go.',
       },
@@ -565,7 +565,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Resonant filter',
         module: 'filter',
-        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. Here it sits in the middle with some emphasis, so the lead has a vocal edge, and a gentle contour (Moog’s word for envelope) brightens each note’s start. CUTOFF 0.2 (about 730 Hz)',
+        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. Here it sits in the middle with some emphasis, so the lead has a vocal edge, and a gentle contour (Moog’s word for envelope) brightens each note’s start.',
         set: {
           'filter.cutoff': 0.2,
           'filter.emphasis': 4,
@@ -697,8 +697,7 @@ export const SOUNDS: SoundSpec[] = [
             'footage comes from organ pipes; 8’ is normal pitch, 4’ an octave up, 16’ an octave down. Three octaves in one note.',
           'osc3.wave': 'bright saws on top, a hollow square underneath.',
           'osc2.freq': 'a hair sharp, so it beats slightly against osc 1.',
-          'mix.osc3':
-            'OSC 4 off. The upper octave is quietest, adding sparkle without thinning the note.',
+          'mix.osc3': 'The upper octave is quietest, adding sparkle without thinning the note.',
         },
         listen: 'hold a note. Switch osc 2 off and on to hear the octave-up sparkle.',
       },
@@ -879,7 +878,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Stab filter',
         module: 'filter',
-        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. A short contour (Moog’s word for envelope) opens it for an instant on each stab. CUTOFF −1.8 (about 180 Hz)',
+        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. A short contour (Moog’s word for envelope) opens it for an instant on each stab.',
         set: {
           'filter.cutoff': -1.8,
           'filter.emphasis': 3.5,
@@ -1035,7 +1034,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Plucky filter and loudness',
         module: 'filter',
-        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. The filter and loudness contours (Moog’s word for envelopes) are both short, so each note is a separate blip. CUTOFF −0.6 (about 420 Hz), EMPHASIS 3.',
+        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. The filter and loudness contours (Moog’s word for envelopes) are both short, so each note is a separate blip.',
         set: {
           'filter.cutoff': -0.6,
           'filter.emphasis': 3,
@@ -1141,7 +1140,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Resonant filter with a slow contour',
         module: 'filter',
-        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. With emphasis it rings at the cutoff and gives the noise a hint of pitch. A slow contour (Moog’s word for envelope) brightens each wave as it rises. CUTOFF −1.5 (about 220 Hz)',
+        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. With emphasis it rings at the cutoff and gives the noise a hint of pitch. A slow contour (Moog’s word for envelope) brightens each wave as it rises.',
         set: {
           'filter.cutoff': -1.5,
           'filter.emphasis': 5,
@@ -1264,7 +1263,7 @@ export const SOUNDS: SoundSpec[] = [
             'footage comes from organ pipes; 16’ is an octave below normal pitch, 32’ two octaves, for weight.',
           'osc3.wave': 'the buzziest wave, plenty for the filter to sweep through.',
           'osc2.freq': 'a tenth of a semitone sharp, so the two 16’ saws beat and the note moves.',
-          'mix.osc3': 'OSC 4 off. The 16’ saws lead and the sub sits a little lower.',
+          'mix.osc3': 'The 16’ saws lead and the sub sits a little lower.',
         },
         listen: 'hold a low note. Switch osc 3 off and on to hear the sub drop out and return.',
       },
@@ -1386,7 +1385,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc2.wave': 'the brightest, buzziest wave.',
           'osc2.freq':
             'a fifth of a semitone sharp. Closer to 0 the beating slows and steadies; further away it sounds sour.',
-          'mix.osc2': '3 and 4 off. Two equal saws, so the beating is as deep as it can be.',
+          'mix.osc2': 'Two equal saws, so the beating is as deep as it can be.',
         },
         listen:
           'hold a note and hear the tone waver a few times a second. Set osc 2 FREQUENCY to 0 and it goes still.',
@@ -1489,7 +1488,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc1.range':
             'footage comes from organ pipes; 16’ is an octave below normal pitch. Triangle is the softest wave, nearly a pure tone.',
           'osc2.range': 'a hollow square an octave further down gives the note its body.',
-          'mix.osc2': '3 and 4 off. The triangle leads and the square fills in under it.',
+          'mix.osc2': 'The triangle leads and the square fills in under it.',
         },
         listen:
           'switch osc 2 off and on while holding a note. Without it the bass is thin and flute-like; with it, it has body.',
@@ -1497,7 +1496,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Low, gentle filter',
         module: 'filter',
-        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. It is kept low with no emphasis, and a little contour (Moog’s word for envelope) softens the start of each note. CUTOFF −1.5 (about 220 Hz)',
+        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. It is kept low with no emphasis, and a little contour (Moog’s word for envelope) softens the start of each note.',
         set: {
           'filter.cutoff': -1.5,
           'filter.emphasis': 0,
@@ -1898,7 +1897,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Fast filter pluck',
         module: 'filter',
-        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. A fast contour (Moog’s word for envelope) opens it at once and closes it in a fraction of a second: the pluck. All four notes share it, so every note of a chord plucks together. CUTOFF −1.8 (about 180 Hz)',
+        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. A fast contour (Moog’s word for envelope) opens it at once and closes it in a fraction of a second: the pluck. All four notes share it, so every note of a chord plucks together.',
         set: {
           'filter.cutoff': -1.8,
           'filter.emphasis': 2,
@@ -2015,7 +2014,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Resonant filter and a short contour',
         module: 'filter',
-        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. High emphasis and a short contour (Moog’s word for envelope) turn each opening into a squelch. CUTOFF −2.2 (about 140 Hz)',
+        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. High emphasis and a short contour (Moog’s word for envelope) turn each opening into a squelch.',
         set: {
           'filter.cutoff': -2.2,
           'filter.emphasis': 7.6,
@@ -2149,7 +2148,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Filter low',
         module: 'filter',
-        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. Here it rounds off the few harmonics the triangle has, so only the fundamental (the note itself) is left. CUTOFF −2.5 (about 110 Hz)',
+        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. Here it rounds off the few harmonics the triangle has, so only the fundamental (the note itself) is left.',
         set: {
           'filter.cutoff': -2.5,
           'filter.emphasis': 0,
@@ -2272,7 +2271,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Open filter with a snap',
         module: 'filter',
-        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. It is fairly open, with a short contour (Moog’s word for envelope) that snaps it wider on each hit. CUTOFF 0.5 (about 890 Hz)',
+        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. It is fairly open, with a short contour (Moog’s word for envelope) that snaps it wider on each hit.',
         set: {
           'filter.cutoff': 0.5,
           'filter.emphasis': 2,
@@ -2393,7 +2392,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'High-pass',
         module: 'filter',
-        why: 'FILTER MODE HI turns the ladder filter into a high-pass: it takes away the low part of the sound instead of the top. With some emphasis at the cutoff, what is left is thin and reedy, like an oboe through a small speaker. CUTOFF 0.5 (about 890 Hz)',
+        why: 'FILTER MODE HI turns the ladder filter into a high-pass: it takes away the low part of the sound instead of the top. With some emphasis at the cutoff, what is left is thin and reedy, like an oboe through a small speaker.',
         set: {
           'filter.mode': 'hp',
           'filter.cutoff': 0.5,
@@ -2498,7 +2497,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bright filter snap',
         module: 'filter',
-        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. A very short contour (Moog’s word for envelope) opens it wide for an instant, so each hit has a bright crack. CUTOFF 0.5 (about 890 Hz)',
+        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. A very short contour (Moog’s word for envelope) opens it wide for an instant, so each hit has a bright crack.',
         set: {
           'filter.cutoff': 0.5,
           'filter.emphasis': 1,
@@ -2596,7 +2595,7 @@ export const SOUNDS: SoundSpec[] = [
             'footage comes from organ pipes; 16’ is an octave below normal pitch, 32’ two octaves, for weight.',
           'osc3.wave': 'two buzzy saws with a hollow square underneath.',
           'osc2.freq': 'a tenth of a semitone flat, so the two saws beat and the note moves.',
-          'mix.osc3': 'OSC 4 off. All high, so the filter is already driven a little.',
+          'mix.osc3': 'All high, so the filter is already driven a little.',
         },
         listen: 'a thick, slightly rough bass before any feedback.',
       },
@@ -2620,7 +2619,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Filter part open',
         module: 'filter',
-        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. It is opened part way, so the grit from the loop comes through, and a medium contour (Moog’s word for envelope) adds a lift on each note. CUTOFF −1.2 (about 280 Hz)',
+        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. It is opened part way, so the grit from the loop comes through, and a medium contour (Moog’s word for envelope) adds a lift on each note.',
         set: {
           'filter.cutoff': -1.2,
           'filter.emphasis': 2.5,
@@ -2715,7 +2714,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc1.range':
             'footage comes from organ pipes; 16’ is an octave below normal pitch. The bright part.',
           'osc2.range': 'an octave further down and in tune, for weight.',
-          'mix.osc2': '3 and 4 off. The saw leads.',
+          'mix.osc2': 'The saw leads.',
         },
         listen: 'a solid, buzzy bass note. Switch osc 2 off and on to hear the weight under it.',
       },
@@ -2844,7 +2843,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Glassy click',
         module: 'filter',
-        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. With high emphasis, a quick contour (Moog’s word for envelope) makes the resonant peak ping across the notes at the start of each chord: the glassy click. CUTOFF 0 (about 630 Hz)',
+        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. With high emphasis, a quick contour (Moog’s word for envelope) makes the resonant peak ping across the notes at the start of each chord: the glassy click.',
         set: {
           'filter.cutoff': 0,
           'filter.emphasis': 6,
@@ -2992,7 +2991,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A soft, swelling filter',
         module: 'filter',
-        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. Slow contours (Moog’s word for envelopes) make each chord and the drone bloom together, since all four oscillators share them. CUTOFF −0.8 (about 360 Hz), EMPHASIS 1.5.',
+        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. Slow contours (Moog’s word for envelopes) make each chord and the drone bloom together, since all four oscillators share them.',
         set: {
           'filter.cutoff': -0.8,
           'filter.emphasis': 1.5,
@@ -3122,7 +3121,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A plucked-then-held shape',
         module: 'filter',
-        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. A quick contour (Moog’s word for envelope) gives each chord a bright start that settles into a held tone. CUTOFF −1 (about 320 Hz), EMPHASIS 1.',
+        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. A quick contour (Moog’s word for envelope) gives each chord a bright start that settles into a held tone.',
         set: {
           'filter.cutoff': -1,
           'filter.emphasis': 1,
@@ -3240,7 +3239,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Singing filter',
         module: 'filter',
-        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. It is fairly open, with some emphasis for a singing edge and full key tracking. CUTOFF 0.3 (about 780 Hz)',
+        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. It is fairly open, with some emphasis for a singing edge and full key tracking.',
         set: {
           'filter.cutoff': 0.3,
           'filter.emphasis': 3,
@@ -3360,7 +3359,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Warm, slow filter',
         module: 'filter',
-        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. A slow, pad-like shape gives you time to hear the voicing. CUTOFF −0.6 (about 420 Hz), EMPHASIS 1.',
+        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. A slow, pad-like shape gives you time to hear the voicing.',
         set: {
           'filter.cutoff': -0.6,
           'filter.emphasis': 1,
@@ -3476,7 +3475,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Plucky shape',
         module: 'filter',
-        why: 'Short filter and loudness contours (Moog’s word for envelopes) make each step distinct. The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. CUTOFF −0.8 (about 360 Hz), EMPHASIS 3.5.',
+        why: 'Short filter and loudness contours (Moog’s word for envelopes) make each step distinct. The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs.',
         set: {
           'filter.cutoff': -0.8,
           'filter.emphasis': 3.5,
@@ -3596,7 +3595,7 @@ export const SOUNDS: SoundSpec[] = [
             'footage comes from organ pipes; 4’ is an octave above normal pitch. The main soft tone.',
           'osc2.range': 'two octaves up, for sparkle.',
           'osc3.range': 'a little hollow edge.',
-          'mix.osc3': 'OSC 4 off. The square is kept quiet.',
+          'mix.osc3': 'The square is kept quiet.',
         },
         listen: 'a high, clear tone. Switch osc 2 off and on to hear the sparkle on top.',
       },
@@ -3739,7 +3738,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Mid filter',
         module: 'filter',
-        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. Taking some top off before the distortion stops it fizzing. The loudness contour (the volume shape, the job a VCA, or voltage-controlled amplifier, does on other synths) keeps the chords held. CUTOFF −0.3 (about 510 Hz), EMPHASIS 1.5.',
+        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. Taking some top off before the distortion stops it fizzing. The loudness contour (the volume shape, the job a VCA, or voltage-controlled amplifier, does on other synths) keeps the chords held.',
         set: {
           'filter.cutoff': -0.3,
           'filter.emphasis': 1.5,
@@ -3861,7 +3860,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'High-pass',
         module: 'filter',
-        why: 'FILTER MODE HI turns the ladder filter into a high-pass: it removes the low part of every note of the chord instead of the top. The filter contour (Moog’s word for envelope) starts the cutoff high and lets it fall, so the chord fills out as it holds. CUTOFF −0.5 (about 450 Hz), EMPHASIS 3.',
+        why: 'FILTER MODE HI turns the ladder filter into a high-pass: it removes the low part of every note of the chord instead of the top. The filter contour (Moog’s word for envelope) starts the cutoff high and lets it fall, so the chord fills out as it holds.',
         set: {
           'filter.mode': 'hp',
           'filter.cutoff': -0.5,
@@ -4128,7 +4127,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Filter and shape',
         module: 'filter',
-        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. A mid cutoff and slow-ish attacks let the chords swell into the grit. CUTOFF −0.8 (about 360 Hz)',
+        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. A mid cutoff and slow-ish attacks let the chords swell into the grit.',
         set: {
           'filter.cutoff': -0.8,
           'filter.emphasis': 2.5,
@@ -4220,7 +4219,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc3.wave': 'bright saws with a hollow square under them.',
           'osc2.freq': 'slightly sharp. Further from 0 it sounds sour.',
           'osc3.freq': 'in tune.',
-          'mix.osc3': 'OSC 4 off. Turn osc 3 up for a fatter, lower tone.',
+          'mix.osc3': 'Turn osc 3 up for a fatter, lower tone.',
         },
         listen: 'the slow beating between the two saws on a held note.',
       },
@@ -4384,7 +4383,7 @@ export const SOUNDS: SoundSpec[] = [
             'footage comes from organ pipes; 8’ is normal pitch. The square gives a hollow, clear body; on sawtooth it would be brassier.',
           'osc2.range': 'an octave above, adding brightness without buzz.',
           'osc2.freq': 'exactly in tune. Move it off and the two start to beat.',
-          'mix.osc2': '3 and 4 off. Osc 2 VOLUME sets how much upper octave you hear.',
+          'mix.osc2': 'Osc 2 VOLUME sets how much upper octave you hear.',
         },
         listen: 'a steady, clean tone with no movement.',
       },
@@ -4527,14 +4526,14 @@ export const SOUNDS: SoundSpec[] = [
           'osc3.range': 'footage comes from organ pipes; 8’ is normal pitch, 16’ an octave down.',
           'osc3.wave': 'the narrow pulse adds a thin, nasal buzz on top of the saw.',
           'osc2.freq': 'a hair of beating between saw and pulse.',
-          'mix.osc3': 'OSC 4 off. The saw leads, with the pulse and square a little under it.',
+          'mix.osc3': 'The saw leads, with the pulse and square a little under it.',
         },
         listen: 'a buzzy, reedy tone. Switch osc 3 off to hear the weight drop.',
       },
       {
         title: 'A low, resonant filter',
         module: 'filter',
-        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. Well down, with high emphasis, it sounds muffled and vocal at rest. CUTOFF −1.8 (about 180 Hz)',
+        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. Well down, with high emphasis, it sounds muffled and vocal at rest.',
         set: {
           'filter.mode': 'lp',
           'filter.cutoff': -1.8,
@@ -4707,7 +4706,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A dark filter with a slow bloom',
         module: 'filter',
-        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. It is dark with a little emphasis, so each note has a faint ping inside its swell, and a slow contour (Moog’s word for envelope) brightens it as it swells. CUTOFF −1.2 (about 280 Hz)',
+        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. It is dark with a little emphasis, so each note has a faint ping inside its swell, and a slow contour (Moog’s word for envelope) brightens it as it swells.',
         set: {
           'filter.mode': 'lp',
           'filter.cutoff': -1.2,
@@ -4856,7 +4855,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A warm filter',
         module: 'filter',
-        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. Here it is warm, and both keyboard-control switches keep the tone even up the neck. CUTOFF −0.6 (about 420 Hz)',
+        why: 'The filter is a Moog-style low-pass ladder: it keeps the lows and cuts the highs. Here it is warm, and both keyboard-control switches keep the tone even up the neck.',
         set: {
           'filter.mode': 'lp',
           'filter.cutoff': -0.6,

@@ -68,6 +68,12 @@ describe('splitNote', () => {
       note: 'VCO 2 as loud as VCO 1.',
     });
   });
+  it('reads settings up to the first full stop as more of the head, the prose after it as the note', () => {
+    expect(splitNote('OSC 1 and 2 on, VOLUME 7 each: 3 and 4 off. Two equal saws.')).toEqual({
+      head: 'OSC 1 and 2 on, VOLUME 7 each: 3 and 4 off',
+      note: 'Two equal saws.',
+    });
+  });
   it('keeps a readout and its unit together', () => {
     expect(splitNote('Transpose: 7 semitones')).toEqual({
       head: 'Transpose: 7 semitones',

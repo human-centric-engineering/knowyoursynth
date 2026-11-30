@@ -789,7 +789,7 @@
         {
           "title": "Shape an “ah”",
           "module": "filter",
-          "why": "Peaks round 700 Hz and 1 kHz, a smaller one near 2.8 kHz, and the rest turned down.\n- LOW PASS 3\n- 125 Hz 2\n- 175 Hz 2\n- 250 Hz 3\n- 350 Hz 5\n- 500 Hz 8\n- 700 Hz 10\n- 1000 Hz 10\n- 1400 Hz 6\n- 2000 Hz 3\n- 2800 Hz 7\n- 4000 Hz 3\n- 5600 Hz 1\n- HIGH PASS 0\n- Listen for: an open vowel that stays the same as the notes move.",
+          "why": "Peaks round 700 Hz and 1 kHz, a smaller one near 2.8 kHz, and the rest turned down.\n- LOW PASS (m914 band) 3\n- 125 Hz 2\n- 175 Hz 2\n- 250 Hz 3\n- 350 Hz 5\n- 500 Hz 8\n- 700 Hz 10\n- 1000 Hz 10\n- 1400 Hz 6\n- 2000 Hz 3\n- 2800 Hz 7\n- 4000 Hz 3\n- 5600 Hz 1\n- HIGH PASS (m914 band) 0\n- Listen for: an open vowel that stays the same as the notes move.",
           "set": {
             "m914.band_low_pass": 3,
             "m914.band_125": 2,
@@ -1692,7 +1692,7 @@
         {
           "title": "The 914 as a tone shaper",
           "module": "filter",
-          "why": "Leave the low bands up, scoop the mids out and keep a little presence around 1.4–2 kHz.\n- 250 Hz 6\n- 350 Hz 4\n- 500 Hz 3\n- 700 Hz 2\n- 1000 Hz 2\n- 1400 Hz 4\n- 2000 Hz 3\n- 2800 Hz 0\n- 4000 Hz 0\n- 5600 Hz 0\n- HIGH PASS 0\n- Listen for: the bass growing deeper and smoother, with a small knock left at the front of each note.",
+          "why": "Leave the low bands up, scoop the mids out and keep a little presence around 1.4–2 kHz.\n- 250 Hz 6\n- 350 Hz 4\n- 500 Hz 3\n- 700 Hz 2\n- 1000 Hz 2\n- 1400 Hz 4\n- 2000 Hz 3\n- 2800 Hz 0\n- 4000 Hz 0\n- 5600 Hz 0\n- HIGH PASS (m914 band) 0\n- Listen for: the bass growing deeper and smoother, with a small knock left at the front of each note.",
           "set": {
             "m914.band_250": 6,
             "m914.band_350": 4,
@@ -3837,7 +3837,7 @@
         {
           "title": "Scoop out the body",
           "module": "filter",
-          "why": "Turn the 914’s low bands down and leave everything above 350 Hz up.\n- LOW PASS 0\n- 125 Hz 0\n- 175 Hz 1\n- 250 Hz 3\n- Listen for: the notes turning thin and glassy, like a music box.",
+          "why": "Turn the 914’s low bands down and leave everything above 350 Hz up.\n- LOW PASS (m914 band) 0\n- 125 Hz 0\n- 175 Hz 1\n- 250 Hz 3\n- Listen for: the notes turning thin and glassy, like a music box.",
           "set": {
             "m914.band_low_pass": 0,
             "m914.band_125": 0,
@@ -4854,7 +4854,7 @@
         {
           "title": "The 914 shapes the bell",
           "module": "filter",
-          "why": "The 904A into the 914, the 914 into the 902. Low bands down, the top trimmed.\n- Unplug 904A SIG OUT from 902 (1) SIG IN +\n- LOW PASS 3\n- 125 Hz 4\n- 175 Hz 5\n- 250 Hz 6\n- 2800 Hz 6\n- 4000 Hz 4\n- 5600 Hz 3\n- HIGH PASS 0\n- Patch 904A SIG OUT to 914 INPUT 1\n- Patch 914 OUTPUT 1 to 902 (1) SIG IN +\n- Listen for: the lead focusing into a bright, brassy, horn-like tone.",
+          "why": "The 904A into the 914, the 914 into the 902. Low bands down, the top trimmed.\n- Unplug 904A SIG OUT from 902 (1) SIG IN +\n- LOW PASS (m914 band) 3\n- 125 Hz 4\n- 175 Hz 5\n- 250 Hz 6\n- 2800 Hz 6\n- 4000 Hz 4\n- 5600 Hz 3\n- HIGH PASS (m914 band) 0\n- Patch 904A SIG OUT to 914 INPUT 1\n- Patch 914 OUTPUT 1 to 902 (1) SIG IN +\n- Listen for: the lead focusing into a bright, brassy, horn-like tone.",
           "set": {
             "m914.band_low_pass": 3,
             "m914.band_125": 4,
@@ -5714,7 +5714,7 @@
         {
           "title": "Sawtooth and pulse into the 914",
           "module": "osc",
-          "why": "Both 921Bs from the 921A into the 914, then the 902. Set the 914 to an “aah”.\n- Unplug CM1A CV 1 from 921 FREQUENCY CONTROL INPUT 1\n- Unplug 921 SAWTOOTH from 902 (1) SIG IN +\n- 921B (1) RANGE 8'\n- 921B (2) RANGE 8'\n- CP3A-M (1) GAIN 1 6\n- CP3A-M (1) GAIN 2 4\n- CP3A-M (1) MASTER GAIN 8\n- 911 (1) T1 1.5 · 7 ms\n- 911 (1) T2 6 · 330 ms\n- 911 (1) E SUS 9 · 5.0 V\n- 911 (1) T3 4 · 60 ms\n- LOW PASS 2\n- 125 Hz 2\n- 175 Hz 3\n- 250 Hz 3\n- 350 Hz 4\n- 500 Hz 6\n- 2000 Hz 4\n- 2800 Hz 3\n- 4000 Hz 2\n- 5600 Hz 1\n- HIGH PASS 0\n- Patch CM1A CV 1 to 921A (1) FREQUENCY IN 1\n- Patch 921A (1) FREQUENCY TO 921B to 921B (1) LINK FREQ\n- Patch 921B (1) LINK FREQ (to next) to 921B (2) LINK FREQ\n- Patch 921B (1) SAWTOOTH to CP3A-M (1) INPUT 1\n- Patch 921B (2) RECTANGULAR to CP3A-M (1) INPUT 2\n- Patch CP3A-M (1) OUTPUT + 1 to 914 INPUT 1\n- Patch 914 OUTPUT 1 to 902 (1) SIG IN +\n- Patch 902 (1) SIG OUT + to OUTPUT L (app)\n- Patch CM1A TRIG (upper) to 911 (1) S-TRIG IN\n- Patch 911 (1) OUT to 902 (1) CONTROL INPUT 1\n- Listen for: a lead that sounds like it is saying “aah”.",
+          "why": "Both 921Bs from the 921A into the 914, then the 902. Set the 914 to an “aah”.\n- Unplug CM1A CV 1 from 921 FREQUENCY CONTROL INPUT 1\n- Unplug 921 SAWTOOTH from 902 (1) SIG IN +\n- 921B (1) RANGE 8'\n- 921B (2) RANGE 8'\n- CP3A-M (1) GAIN 1 6\n- CP3A-M (1) GAIN 2 4\n- CP3A-M (1) MASTER GAIN 8\n- 911 (1) T1 1.5 · 7 ms\n- 911 (1) T2 6 · 330 ms\n- 911 (1) E SUS 9 · 5.0 V\n- 911 (1) T3 4 · 60 ms\n- LOW PASS (m914 band) 2\n- 125 Hz 2\n- 175 Hz 3\n- 250 Hz 3\n- 350 Hz 4\n- 500 Hz 6\n- 2000 Hz 4\n- 2800 Hz 3\n- 4000 Hz 2\n- 5600 Hz 1\n- HIGH PASS (m914 band) 0\n- Patch CM1A CV 1 to 921A (1) FREQUENCY IN 1\n- Patch 921A (1) FREQUENCY TO 921B to 921B (1) LINK FREQ\n- Patch 921B (1) LINK FREQ (to next) to 921B (2) LINK FREQ\n- Patch 921B (1) SAWTOOTH to CP3A-M (1) INPUT 1\n- Patch 921B (2) RECTANGULAR to CP3A-M (1) INPUT 2\n- Patch CP3A-M (1) OUTPUT + 1 to 914 INPUT 1\n- Patch 914 OUTPUT 1 to 902 (1) SIG IN +\n- Patch 902 (1) SIG OUT + to OUTPUT L (app)\n- Patch CM1A TRIG (upper) to 911 (1) S-TRIG IN\n- Patch 911 (1) OUT to 902 (1) CONTROL INPUT 1\n- Listen for: a lead that sounds like it is saying “aah”.",
           "set": {
             "m921b_1.range": "8'",
             "m921b_2.range": "8'",
@@ -6258,7 +6258,7 @@
         {
           "title": "Carve the “ah”",
           "module": "filter",
-          "why": "Turn the low bands and the very top down, and leave the 700 Hz and 1000 Hz bands, and a bump at 2800 Hz, standing out.\n- LOW PASS 2\n- 125 Hz 3\n- 175 Hz 3\n- 250 Hz 4\n- 350 Hz 5\n- 500 Hz 7\n- 1000 Hz 9\n- 1400 Hz 5\n- 2000 Hz 3\n- 2800 Hz 6\n- 4000 Hz 3\n- 5600 Hz 1\n- HIGH PASS 0\n- Listen for: the buzz turning into an open “ah”.",
+          "why": "Turn the low bands and the very top down, and leave the 700 Hz and 1000 Hz bands, and a bump at 2800 Hz, standing out.\n- LOW PASS (m914 band) 2\n- 125 Hz 3\n- 175 Hz 3\n- 250 Hz 4\n- 350 Hz 5\n- 500 Hz 7\n- 1000 Hz 9\n- 1400 Hz 5\n- 2000 Hz 3\n- 2800 Hz 6\n- 4000 Hz 3\n- 5600 Hz 1\n- HIGH PASS (m914 band) 0\n- Listen for: the buzz turning into an open “ah”.",
           "set": {
             "m914.band_low_pass": 2,
             "m914.band_125": 3,
@@ -6381,7 +6381,7 @@
         {
           "title": "A dark “oo”",
           "module": "filter",
-          "why": "Keep the lowest bands up, ease the 500–1000 Hz region down, and cut everything above 1400 Hz.\n- LOW PASS 3\n- 125 Hz 4\n- 175 Hz 5\n- 250 Hz 6\n- 350 Hz 6\n- 500 Hz 4\n- 700 Hz 6\n- 1000 Hz 4\n- 1400 Hz 2\n- 2000 Hz 1\n- 2800 Hz 2\n- 4000 Hz 0\n- 5600 Hz 0\n- HIGH PASS 0\n- Listen for: the two voices closing into a round, hooded “oo”, like monks in a nave.",
+          "why": "Keep the lowest bands up, ease the 500–1000 Hz region down, and cut everything above 1400 Hz.\n- LOW PASS (m914 band) 3\n- 125 Hz 4\n- 175 Hz 5\n- 250 Hz 6\n- 350 Hz 6\n- 500 Hz 4\n- 700 Hz 6\n- 1000 Hz 4\n- 1400 Hz 2\n- 2000 Hz 1\n- 2800 Hz 2\n- 4000 Hz 0\n- 5600 Hz 0\n- HIGH PASS (m914 band) 0\n- Listen for: the two voices closing into a round, hooded “oo”, like monks in a nave.",
           "set": {
             "m914.band_low_pass": 3,
             "m914.band_125": 4,
@@ -6443,7 +6443,7 @@
         {
           "title": "A voice through the 914",
           "module": "osc",
-          "why": "The first 921B’s SAWTOOTH into the 914, with the bands set for an open vowel.\n- Unplug CM1A CV 1 from 921 FREQUENCY CONTROL INPUT 1\n- Unplug 921 SAWTOOTH from 902 (1) SIG IN +\n- 921B (1) RANGE 8'\n- LOW PASS 3\n- 125 Hz 4\n- 175 Hz 5\n- 2000 Hz 7\n- 4000 Hz 5\n- 5600 Hz 3\n- HIGH PASS 0\n- 911 (1) T1 4 · 60 ms\n- 911 (1) T2 6 · 330 ms\n- 911 (1) E SUS 9 · 5.0 V\n- 911 (1) T3 6 · 330 ms\n- Patch CM1A CV 1 to 921A (1) FREQUENCY IN 1\n- Patch 921A (1) FREQUENCY TO 921B to 921B (1) LINK FREQ\n- Patch 921B (1) SAWTOOTH to 914 INPUT 1\n- Patch 914 OUTPUT 1 to 902 (1) SIG IN +\n- Patch 902 (1) SIG OUT + to OUTPUT L (app)\n- Patch CM1A TRIG (upper) to 911 (1) S-TRIG IN\n- Patch 911 (1) OUT to 902 (1) CONTROL INPUT 1\n- Listen for: a bright, slightly nasal voice.",
+          "why": "The first 921B’s SAWTOOTH into the 914, with the bands set for an open vowel.\n- Unplug CM1A CV 1 from 921 FREQUENCY CONTROL INPUT 1\n- Unplug 921 SAWTOOTH from 902 (1) SIG IN +\n- 921B (1) RANGE 8'\n- LOW PASS (m914 band) 3\n- 125 Hz 4\n- 175 Hz 5\n- 2000 Hz 7\n- 4000 Hz 5\n- 5600 Hz 3\n- HIGH PASS (m914 band) 0\n- 911 (1) T1 4 · 60 ms\n- 911 (1) T2 6 · 330 ms\n- 911 (1) E SUS 9 · 5.0 V\n- 911 (1) T3 6 · 330 ms\n- Patch CM1A CV 1 to 921A (1) FREQUENCY IN 1\n- Patch 921A (1) FREQUENCY TO 921B to 921B (1) LINK FREQ\n- Patch 921B (1) SAWTOOTH to 914 INPUT 1\n- Patch 914 OUTPUT 1 to 902 (1) SIG IN +\n- Patch 902 (1) SIG OUT + to OUTPUT L (app)\n- Patch CM1A TRIG (upper) to 911 (1) S-TRIG IN\n- Patch 911 (1) OUT to 902 (1) CONTROL INPUT 1\n- Listen for: a bright, slightly nasal voice.",
           "set": {
             "m921b_1.range": "8'",
             "m914.band_low_pass": 3,
@@ -6706,7 +6706,7 @@
         {
           "title": "Through the wall",
           "module": "filter",
-          "why": "The 902 into the 923’s LOW PASS IN, and the 923’s LOW PASS OUT to the output.\n- Unplug 902 (1) SIG OUT + from OUTPUT L (app)\n- LOW PASS 6.5 · 891 Hz\n- Patch 902 (1) SIG OUT + to 923 LOW PASS IN\n- Patch 923 LOW PASS OUT to OUTPUT L (app)\n- Listen for: the pad going soft and faraway, as if from the next room.",
+          "why": "The 902 into the 923’s LOW PASS IN, and the 923’s LOW PASS OUT to the output.\n- Unplug 902 (1) SIG OUT + from OUTPUT L (app)\n- LOW PASS (m923 lp) 6.5 · 891 Hz\n- Patch 902 (1) SIG OUT + to 923 LOW PASS IN\n- Patch 923 LOW PASS OUT to OUTPUT L (app)\n- Listen for: the pad going soft and faraway, as if from the next room.",
           "set": {
             "m923.lp": 6.5
           },
@@ -6810,7 +6810,7 @@
         {
           "title": "Warm in the middle",
           "module": "filter",
-          "why": "With the 914 as an EQ: lower the bottom and the top, leave the middle.\n- LOW PASS 4\n- 125 Hz 6\n- 2800 Hz 6\n- 4000 Hz 4\n- 5600 Hz 2\n- HIGH PASS 0\n- Listen for: the pad softening into a warm, golden glow.",
+          "why": "With the 914 as an EQ: lower the bottom and the top, leave the middle.\n- LOW PASS (m914 band) 4\n- 125 Hz 6\n- 2800 Hz 6\n- 4000 Hz 4\n- 5600 Hz 2\n- HIGH PASS (m914 band) 0\n- Listen for: the pad softening into a warm, golden glow.",
           "set": {
             "m914.band_low_pass": 4,
             "m914.band_125": 6,
@@ -6944,7 +6944,7 @@
         {
           "title": "Noise rings the octave bands",
           "module": "filter",
-          "why": "Pink noise into the 914. Only the octave bands stay up; the bands between them go to 0.\n- Unplug CM1A CV 1 from 921 FREQUENCY CONTROL INPUT 1\n- Unplug 921 SAWTOOTH from 902 (1) SIG IN +\n- LOW PASS 0\n- 175 Hz 0\n- 350 Hz 0\n- 700 Hz 0\n- 1400 Hz 0\n- 2800 Hz 0\n- 4000 Hz 2\n- 5600 Hz 0\n- HIGH PASS 0\n- 911 (1) T1 7 · 780 ms\n- 911 (1) T2 7 · 780 ms\n- 911 (1) E SUS 10 · 5.5 V\n- 911 (1) T3 8 · 1.8 s\n- Patch PINK NOISE 1 to 914 INPUT 1\n- Patch 914 OUTPUT 1 to 902 (1) SIG IN +\n- Patch 902 (1) SIG OUT + to OUTPUT L (app)\n- Patch CM1A TRIG (upper) to 911 (1) S-TRIG IN\n- Patch 911 (1) OUT to 902 (1) CONTROL INPUT 1\n- Listen for: a breathy, whistling chord of high tones.",
+          "why": "Pink noise into the 914. Only the octave bands stay up; the bands between them go to 0.\n- Unplug CM1A CV 1 from 921 FREQUENCY CONTROL INPUT 1\n- Unplug 921 SAWTOOTH from 902 (1) SIG IN +\n- LOW PASS (m914 band) 0\n- 175 Hz 0\n- 350 Hz 0\n- 700 Hz 0\n- 1400 Hz 0\n- 2800 Hz 0\n- 4000 Hz 2\n- 5600 Hz 0\n- HIGH PASS (m914 band) 0\n- 911 (1) T1 7 · 780 ms\n- 911 (1) T2 7 · 780 ms\n- 911 (1) E SUS 10 · 5.5 V\n- 911 (1) T3 8 · 1.8 s\n- Patch PINK NOISE 1 to 914 INPUT 1\n- Patch 914 OUTPUT 1 to 902 (1) SIG IN +\n- Patch 902 (1) SIG OUT + to OUTPUT L (app)\n- Patch CM1A TRIG (upper) to 911 (1) S-TRIG IN\n- Patch 911 (1) OUT to 902 (1) CONTROL INPUT 1\n- Listen for: a breathy, whistling chord of high tones.",
           "set": {
             "m914.band_low_pass": 0,
             "m914.band_175": 0,
@@ -7047,7 +7047,7 @@
         {
           "title": "The choir",
           "module": "osc",
-          "why": "The first 921B’s RECTANGULAR through 902 (1) into the 914, the 914 to the output, with a slow attack.\n- Unplug CM1A CV 1 from 921 FREQUENCY CONTROL INPUT 1\n- Unplug 921 SAWTOOTH from 902 (1) SIG IN +\n- Unplug 902 (1) SIG OUT + from OUTPUT L (app)\n- 921B (1) RANGE 8'\n- 921A (1) WIDTH 4 · 42 %\n- LOW PASS 3\n- 125 Hz 4\n- 175 Hz 5\n- 250 Hz 5\n- 350 Hz 5\n- 500 Hz 6\n- 700 Hz 6\n- 1000 Hz 5\n- 1400 Hz 4\n- 2000 Hz 5\n- 2800 Hz 6\n- 4000 Hz 3\n- 5600 Hz 2\n- HIGH PASS 0\n- 911 (1) T1 7 · 780 ms\n- 911 (1) T2 7 · 780 ms\n- 911 (1) E SUS 8 · 4.4 V\n- 911 (1) T3 8 · 1.8 s\n- Patch CM1A CV 1 to 921A (1) FREQUENCY IN 1\n- Patch 921A (1) FREQUENCY TO 921B to 921B (1) LINK FREQ\n- Patch 921A (1) WIDTH TO 921B to 921B (1) LINK WIDTH\n- Patch 921B (1) RECTANGULAR to 902 (1) SIG IN +\n- Patch 902 (1) SIG OUT + to 914 INPUT 1\n- Patch 914 OUTPUT 1 to OUTPUT L (app)\n- Patch CM1A TRIG (upper) to 911 (1) S-TRIG IN\n- Patch 911 (1) OUT to 902 (1) CONTROL INPUT 1\n- Listen for: a soft, vowel-shaped choir swelling in.",
+          "why": "The first 921B’s RECTANGULAR through 902 (1) into the 914, the 914 to the output, with a slow attack.\n- Unplug CM1A CV 1 from 921 FREQUENCY CONTROL INPUT 1\n- Unplug 921 SAWTOOTH from 902 (1) SIG IN +\n- Unplug 902 (1) SIG OUT + from OUTPUT L (app)\n- 921B (1) RANGE 8'\n- 921A (1) WIDTH 4 · 42 %\n- LOW PASS (m914 band) 3\n- 125 Hz 4\n- 175 Hz 5\n- 250 Hz 5\n- 350 Hz 5\n- 500 Hz 6\n- 700 Hz 6\n- 1000 Hz 5\n- 1400 Hz 4\n- 2000 Hz 5\n- 2800 Hz 6\n- 4000 Hz 3\n- 5600 Hz 2\n- HIGH PASS (m914 band) 0\n- 911 (1) T1 7 · 780 ms\n- 911 (1) T2 7 · 780 ms\n- 911 (1) E SUS 8 · 4.4 V\n- 911 (1) T3 8 · 1.8 s\n- Patch CM1A CV 1 to 921A (1) FREQUENCY IN 1\n- Patch 921A (1) FREQUENCY TO 921B to 921B (1) LINK FREQ\n- Patch 921A (1) WIDTH TO 921B to 921B (1) LINK WIDTH\n- Patch 921B (1) RECTANGULAR to 902 (1) SIG IN +\n- Patch 902 (1) SIG OUT + to 914 INPUT 1\n- Patch 914 OUTPUT 1 to OUTPUT L (app)\n- Patch CM1A TRIG (upper) to 911 (1) S-TRIG IN\n- Patch 911 (1) OUT to 902 (1) CONTROL INPUT 1\n- Listen for: a soft, vowel-shaped choir swelling in.",
           "set": {
             "m921b_1.range": "8'",
             "m921a_1.width": 4,
@@ -7394,7 +7394,7 @@
         {
           "title": "The jawari buzz",
           "module": "filter",
-          "why": "With the 914: the 1400–4000 Hz bands up, the low and middle bands eased down.\n- LOW PASS 5\n- 125 Hz 6\n- 175 Hz 6\n- 250 Hz 7\n- 350 Hz 6\n- 500 Hz 5\n- 700 Hz 6\n- 1000 Hz 7\n- 1400 Hz 9\n- 4000 Hz 8\n- 5600 Hz 4\n- HIGH PASS 2\n- Listen for: a bright, buzzing halo of overtones over the low drone.",
+          "why": "With the 914: the 1400–4000 Hz bands up, the low and middle bands eased down.\n- LOW PASS (m914 band) 5\n- 125 Hz 6\n- 175 Hz 6\n- 250 Hz 7\n- 350 Hz 6\n- 500 Hz 5\n- 700 Hz 6\n- 1000 Hz 7\n- 1400 Hz 9\n- 4000 Hz 8\n- 5600 Hz 4\n- HIGH PASS (m914 band) 2\n- Listen for: a bright, buzzing halo of overtones over the low drone.",
           "set": {
             "m914.band_low_pass": 5,
             "m914.band_125": 6,
@@ -7857,7 +7857,7 @@
         {
           "title": "Surface hiss and an old horn",
           "module": "filter",
-          "why": "Pink noise into the 904B, set high so only the hiss is left, into the third mixer input; the 902 into the 923’s LOW PASS IN and its OUT to the output.\n- Unplug 902 (1) SIG OUT + from OUTPUT L (app)\n- 904B FIXED CONTROL VOLTAGE +4\n- 904B FREQUENCY RANGE low\n- CP3A-M (1) GAIN 3 2\n- LOW PASS 6.8 · 1.1 kHz\n- Patch PINK NOISE 1 to 904B SIG IN\n- Patch 904B SIG OUT to CP3A-M (1) INPUT 3\n- Patch 902 (1) SIG OUT + to 923 LOW PASS IN\n- Patch 923 LOW PASS OUT to OUTPUT L (app)\n- Listen for: a dusty, distant waltz in a crackle of hiss.",
+          "why": "Pink noise into the 904B, set high so only the hiss is left, into the third mixer input; the 902 into the 923’s LOW PASS IN and its OUT to the output.\n- Unplug 902 (1) SIG OUT + from OUTPUT L (app)\n- 904B FIXED CONTROL VOLTAGE +4\n- 904B FREQUENCY RANGE low\n- CP3A-M (1) GAIN 3 2\n- LOW PASS (m923 lp) 6.8 · 1.1 kHz\n- Patch PINK NOISE 1 to 904B SIG IN\n- Patch 904B SIG OUT to CP3A-M (1) INPUT 3\n- Patch 902 (1) SIG OUT + to 923 LOW PASS IN\n- Patch 923 LOW PASS OUT to OUTPUT L (app)\n- Listen for: a dusty, distant waltz in a crackle of hiss.",
           "set": {
             "m904b.fixed_cv": 4,
             "m904b.range": "low",
@@ -8004,7 +8004,7 @@
         {
           "title": "An “ee” choir",
           "module": "osc",
-          "why": "The first 921B’s SAWTOOTH into the 914 with the bands set for “ee”, through the 902.\n- Unplug CM1A CV 1 from 921 FREQUENCY CONTROL INPUT 1\n- Unplug 921 SAWTOOTH from 902 (1) SIG IN +\n- 921B (1) RANGE 8'\n- LOW PASS 4\n- 125 Hz 5\n- 175 Hz 6\n- 250 Hz 9\n- 350 Hz 7\n- 500 Hz 3\n- 700 Hz 2\n- 1000 Hz 2\n- 1400 Hz 4\n- 2000 Hz 8\n- 4000 Hz 7\n- 5600 Hz 3\n- HIGH PASS 0\n- 911 (1) T1 2 · 11 ms\n- 911 (1) T2 6 · 330 ms\n- 911 (1) E SUS 9 · 5.0 V\n- 911 (1) T3 3 · 26 ms\n- Patch CM1A CV 1 to 921A (1) FREQUENCY IN 1\n- Patch 921A (1) FREQUENCY TO 921B to 921B (1) LINK FREQ\n- Patch 921B (1) SAWTOOTH to 914 INPUT 1\n- Patch 914 OUTPUT 1 to 902 (1) SIG IN +\n- Patch CM1A TRIG (upper) to 911 (1) S-TRIG IN\n- Patch 911 (1) OUT to 902 (1) CONTROL INPUT 1\n- Listen for: nothing yet: the 902 goes through the chopper next.",
+          "why": "The first 921B’s SAWTOOTH into the 914 with the bands set for “ee”, through the 902.\n- Unplug CM1A CV 1 from 921 FREQUENCY CONTROL INPUT 1\n- Unplug 921 SAWTOOTH from 902 (1) SIG IN +\n- 921B (1) RANGE 8'\n- LOW PASS (m914 band) 4\n- 125 Hz 5\n- 175 Hz 6\n- 250 Hz 9\n- 350 Hz 7\n- 500 Hz 3\n- 700 Hz 2\n- 1000 Hz 2\n- 1400 Hz 4\n- 2000 Hz 8\n- 4000 Hz 7\n- 5600 Hz 3\n- HIGH PASS (m914 band) 0\n- 911 (1) T1 2 · 11 ms\n- 911 (1) T2 6 · 330 ms\n- 911 (1) E SUS 9 · 5.0 V\n- 911 (1) T3 3 · 26 ms\n- Patch CM1A CV 1 to 921A (1) FREQUENCY IN 1\n- Patch 921A (1) FREQUENCY TO 921B to 921B (1) LINK FREQ\n- Patch 921B (1) SAWTOOTH to 914 INPUT 1\n- Patch 914 OUTPUT 1 to 902 (1) SIG IN +\n- Patch CM1A TRIG (upper) to 911 (1) S-TRIG IN\n- Patch 911 (1) OUT to 902 (1) CONTROL INPUT 1\n- Listen for: nothing yet: the 902 goes through the chopper next.",
           "set": {
             "m921b_1.range": "8'",
             "m914.band_low_pass": 4,
@@ -8442,7 +8442,7 @@
         {
           "title": "Through an old sampler",
           "module": "filter",
-          "why": "The 902 into the 923’s LOW PASS IN; its OUT to the output.\n- Unplug 902 (1) SIG OUT + from OUTPUT L (app)\n- LOW PASS 7 · 1.3 kHz\n- Patch 902 (1) SIG OUT + to 923 LOW PASS IN\n- Patch 923 LOW PASS OUT to OUTPUT L (app)\n- Listen for: the top rolled off: dusty, warm, late-night.",
+          "why": "The 902 into the 923’s LOW PASS IN; its OUT to the output.\n- Unplug 902 (1) SIG OUT + from OUTPUT L (app)\n- LOW PASS (m923 lp) 7 · 1.3 kHz\n- Patch 902 (1) SIG OUT + to 923 LOW PASS IN\n- Patch 923 LOW PASS OUT to OUTPUT L (app)\n- Listen for: the top rolled off: dusty, warm, late-night.",
           "set": {
             "m923.lp": 7
           },
@@ -9435,7 +9435,7 @@
         {
           "title": "Air, no body",
           "module": "filter",
-          "why": "The 904A into the 914, the 914 into the 902. The low bands down.\n- Unplug 904A SIG OUT from 902 (1) SIG IN +\n- LOW PASS 0\n- 125 Hz 0\n- 175 Hz 1\n- 250 Hz 3\n- 350 Hz 6\n- Patch 904A SIG OUT to 914 INPUT 1\n- Patch 914 OUTPUT 1 to 902 (1) SIG IN +\n- Listen for: a bright, airy shimmer, like sunlight through leaves.",
+          "why": "The 904A into the 914, the 914 into the 902. The low bands down.\n- Unplug 904A SIG OUT from 902 (1) SIG IN +\n- LOW PASS (m914 band) 0\n- 125 Hz 0\n- 175 Hz 1\n- 250 Hz 3\n- 350 Hz 6\n- Patch 904A SIG OUT to 914 INPUT 1\n- Patch 914 OUTPUT 1 to 902 (1) SIG IN +\n- Listen for: a bright, airy shimmer, like sunlight through leaves.",
           "set": {
             "m914.band_low_pass": 0,
             "m914.band_125": 0,
@@ -9659,7 +9659,7 @@
         {
           "title": "Voice the organ",
           "module": "filter",
-          "why": "With the 914: the middle bands eased down, the very top down, the rest left up.\n- 700 Hz 6\n- 1000 Hz 5\n- 1400 Hz 6\n- 4000 Hz 5\n- 5600 Hz 3\n- HIGH PASS 0\n- Listen for: a softer, rounder organ, with the triplets gently rocking.",
+          "why": "With the 914: the middle bands eased down, the very top down, the rest left up.\n- 700 Hz 6\n- 1000 Hz 5\n- 1400 Hz 6\n- 4000 Hz 5\n- 5600 Hz 3\n- HIGH PASS (m914 band) 0\n- Listen for: a softer, rounder organ, with the triplets gently rocking.",
           "set": {
             "m914.band_700": 6,
             "m914.band_1000": 5,
@@ -10160,7 +10160,7 @@
         {
           "title": "Through the hull",
           "module": "filter",
-          "why": "The 904A into the 914, the 914 into the 902. Everything above 500 Hz down.\n- Unplug 904A SIG OUT from 902 (1) SIG IN +\n- 700 Hz 4\n- 1000 Hz 2\n- 1400 Hz 1\n- 2000 Hz 0\n- 2800 Hz 0\n- 4000 Hz 0\n- 5600 Hz 0\n- HIGH PASS 0\n- Patch 904A SIG OUT to 914 INPUT 1\n- Patch 914 OUTPUT 1 to 902 (1) SIG IN +\n- Listen for: the pulses sinking deep, heard through steel and water.",
+          "why": "The 904A into the 914, the 914 into the 902. Everything above 500 Hz down.\n- Unplug 904A SIG OUT from 902 (1) SIG IN +\n- 700 Hz 4\n- 1000 Hz 2\n- 1400 Hz 1\n- 2000 Hz 0\n- 2800 Hz 0\n- 4000 Hz 0\n- 5600 Hz 0\n- HIGH PASS (m914 band) 0\n- Patch 904A SIG OUT to 914 INPUT 1\n- Patch 914 OUTPUT 1 to 902 (1) SIG IN +\n- Listen for: the pulses sinking deep, heard through steel and water.",
           "set": {
             "m914.band_700": 4,
             "m914.band_1000": 2,
@@ -10466,7 +10466,7 @@
         {
           "title": "Air across the mouthpiece",
           "module": "mixer",
-          "why": "White noise into the 923’s HIGH PASS IN; its OUT into the second mixer input, low.\n- HIGH PASS 7 · 1.3 kHz\n- CP3A-M (1) GAIN 2 3\n- Patch WHITE NOISE 1 to 923 HIGH PASS IN\n- Patch 923 HIGH PASS OUT to CP3A-M (1) INPUT 2\n- Listen for: a feathery breath around each note.",
+          "why": "White noise into the 923’s HIGH PASS IN; its OUT into the second mixer input, low.\n- HIGH PASS (m923 hp) 7 · 1.3 kHz\n- CP3A-M (1) GAIN 2 3\n- Patch WHITE NOISE 1 to 923 HIGH PASS IN\n- Patch 923 HIGH PASS OUT to CP3A-M (1) INPUT 2\n- Listen for: a feathery breath around each note.",
           "set": {
             "m923.hp": 7,
             "cp3am_1.gain2": 3
@@ -11276,7 +11276,7 @@
         {
           "title": "The mallet",
           "module": "env",
-          "why": "The second 911 into CP35 MULTIPLE A. One copy opens 902 (2) on pink noise through the 923 low-pass, into mixer input 3; another, through attenuator 1, goes to the 921A’s FREQUENCY IN 2. 902 (2): CONTROL MODE LIN, FIXED CONTROL VOLTAGE 0.\n- LOW PASS 4 · 158 Hz\n- 902 (2) CONTROL MODE LIN\n- 902 (2) FIXED CONTROL VOLTAGE 0\n- CP3A-M (1) GAIN 3 6\n- CP35 ATTENUATOR 1 0.3\n- 911 (2) T1 0 · 2 ms\n- 911 (2) T2 4.5 · 92 ms\n- 911 (2) E SUS 0 · 0.0 V\n- 911 (2) T3 4 · 60 ms\n- Patch CM1A TRIG (lower) to 911 (2) S-TRIG IN\n- Patch 911 (2) OUT to CP35 MULTIPLE A (in)\n- Patch CP35 MULTIPLE A 1 to 902 (2) CONTROL INPUT 1\n- Patch PINK NOISE 1 to 923 LOW PASS IN\n- Patch 923 LOW PASS OUT to 902 (2) SIG IN +\n- Patch 902 (2) SIG OUT + to CP3A-M (1) INPUT 3\n- Patch CP35 MULTIPLE A 2 to CP35 IN 1\n- Patch CP35 OUT 1 to 921A (1) FREQUENCY IN 2\n- Listen for: a soft felt thud and a tiny sag in pitch at every stroke.",
+          "why": "The second 911 into CP35 MULTIPLE A. One copy opens 902 (2) on pink noise through the 923 low-pass, into mixer input 3; another, through attenuator 1, goes to the 921A’s FREQUENCY IN 2. 902 (2): CONTROL MODE LIN, FIXED CONTROL VOLTAGE 0.\n- LOW PASS (m923 lp) 4 · 158 Hz\n- 902 (2) CONTROL MODE LIN\n- 902 (2) FIXED CONTROL VOLTAGE 0\n- CP3A-M (1) GAIN 3 6\n- CP35 ATTENUATOR 1 0.3\n- 911 (2) T1 0 · 2 ms\n- 911 (2) T2 4.5 · 92 ms\n- 911 (2) E SUS 0 · 0.0 V\n- 911 (2) T3 4 · 60 ms\n- Patch CM1A TRIG (lower) to 911 (2) S-TRIG IN\n- Patch 911 (2) OUT to CP35 MULTIPLE A (in)\n- Patch CP35 MULTIPLE A 1 to 902 (2) CONTROL INPUT 1\n- Patch PINK NOISE 1 to 923 LOW PASS IN\n- Patch 923 LOW PASS OUT to 902 (2) SIG IN +\n- Patch 902 (2) SIG OUT + to CP3A-M (1) INPUT 3\n- Patch CP35 MULTIPLE A 2 to CP35 IN 1\n- Patch CP35 OUT 1 to 921A (1) FREQUENCY IN 2\n- Listen for: a soft felt thud and a tiny sag in pitch at every stroke.",
           "set": {
             "m923.lp": 4,
             "m902_2.mode": "lin",
@@ -11810,7 +11810,7 @@
         {
           "title": "A square into the 923",
           "module": "osc",
-          "why": "The keyboard plays the first 921B; its RECTANGULAR through the 923 low-pass and the 902.\n- Unplug CM1A CV 1 from 921 FREQUENCY CONTROL INPUT 1\n- Unplug 921 SAWTOOTH from 902 (1) SIG IN +\n- 921B (1) RANGE 4'\n- LOW PASS 7 · 1.3 kHz\n- 911 (1) T1 0.5 · 3 ms\n- 911 (1) T2 5 · 140 ms\n- 911 (1) E SUS 9 · 5.0 V\n- 911 (1) T3 5 · 140 ms\n- Patch CM1A CV 1 to 921A (1) FREQUENCY IN 1\n- Patch 921A (1) FREQUENCY TO 921B to 921B (1) LINK FREQ\n- Patch 921B (1) RECTANGULAR to 923 LOW PASS IN\n- Patch 923 LOW PASS OUT to 902 (1) SIG IN +\n- Patch 902 (1) SIG OUT + to OUTPUT L (app)\n- Patch CM1A TRIG (upper) to 911 (1) S-TRIG IN\n- Patch 911 (1) OUT to 902 (1) CONTROL INPUT 1\n- Listen for: a plain, hollow square tone.",
+          "why": "The keyboard plays the first 921B; its RECTANGULAR through the 923 low-pass and the 902.\n- Unplug CM1A CV 1 from 921 FREQUENCY CONTROL INPUT 1\n- Unplug 921 SAWTOOTH from 902 (1) SIG IN +\n- 921B (1) RANGE 4'\n- LOW PASS (m923 lp) 7 · 1.3 kHz\n- 911 (1) T1 0.5 · 3 ms\n- 911 (1) T2 5 · 140 ms\n- 911 (1) E SUS 9 · 5.0 V\n- 911 (1) T3 5 · 140 ms\n- Patch CM1A CV 1 to 921A (1) FREQUENCY IN 1\n- Patch 921A (1) FREQUENCY TO 921B to 921B (1) LINK FREQ\n- Patch 921B (1) RECTANGULAR to 923 LOW PASS IN\n- Patch 923 LOW PASS OUT to 902 (1) SIG IN +\n- Patch 902 (1) SIG OUT + to OUTPUT L (app)\n- Patch CM1A TRIG (upper) to 911 (1) S-TRIG IN\n- Patch 911 (1) OUT to 902 (1) CONTROL INPUT 1\n- Listen for: a plain, hollow square tone.",
           "set": {
             "m921b_1.range": "4'",
             "m923.lp": 7,
@@ -12181,7 +12181,7 @@
         {
           "title": "A vowel",
           "module": "filter",
-          "why": "The keyboard plays the first 921B; its SAWTOOTH into the 914 with the middle bands up, and through the 902.\n- Unplug 921 SAWTOOTH from 902 (1) SIG IN +\n- Unplug 911 (1) OUT from 902 (1) CONTROL INPUT 1\n- LOW PASS 0\n- 125 Hz 0\n- 175 Hz 2\n- 250 Hz 5\n- 350 Hz 7\n- 500 Hz 9\n- 700 Hz 10\n- 1000 Hz 8\n- 1400 Hz 6\n- 2000 Hz 4\n- 2800 Hz 2\n- 4000 Hz 0\n- 5600 Hz 0\n- HIGH PASS 0\n- 921B (1) RANGE 8'\n- Patch CM1A CV 1 to 921A (1) FREQUENCY IN 1\n- Patch 921A (1) FREQUENCY TO 921B to 921B (1) LINK FREQ\n- Patch 921B (1) SAWTOOTH to 914 INPUT 1\n- Patch 914 OUTPUT 1 to 902 (1) SIG IN +\n- Patch 902 (1) SIG OUT + to OUTPUT L (app)\n- Listen for: (not heard yet) a nasal “aah”, waiting for the 902 to open.",
+          "why": "The keyboard plays the first 921B; its SAWTOOTH into the 914 with the middle bands up, and through the 902.\n- Unplug 921 SAWTOOTH from 902 (1) SIG IN +\n- Unplug 911 (1) OUT from 902 (1) CONTROL INPUT 1\n- LOW PASS (m914 band) 0\n- 125 Hz 0\n- 175 Hz 2\n- 250 Hz 5\n- 350 Hz 7\n- 500 Hz 9\n- 700 Hz 10\n- 1000 Hz 8\n- 1400 Hz 6\n- 2000 Hz 4\n- 2800 Hz 2\n- 4000 Hz 0\n- 5600 Hz 0\n- HIGH PASS (m914 band) 0\n- 921B (1) RANGE 8'\n- Patch CM1A CV 1 to 921A (1) FREQUENCY IN 1\n- Patch 921A (1) FREQUENCY TO 921B to 921B (1) LINK FREQ\n- Patch 921B (1) SAWTOOTH to 914 INPUT 1\n- Patch 914 OUTPUT 1 to 902 (1) SIG IN +\n- Patch 902 (1) SIG OUT + to OUTPUT L (app)\n- Listen for: (not heard yet) a nasal “aah”, waiting for the 902 to open.",
           "set": {
             "m914.band_low_pass": 0,
             "m914.band_125": 0,
@@ -12556,7 +12556,7 @@
         {
           "title": "A buzz into the room",
           "module": "filter",
-          "why": "The keyboard plays the first 921B; its SAWTOOTH into mixer input 1; the mixer into the 914, with only the 250, 700 and 1400 Hz bands up; the 914’s OUTPUT 2 through the 902.\n- Unplug CM1A CV 1 from 921 FREQUENCY CONTROL INPUT 1\n- Unplug 921 SAWTOOTH from 902 (1) SIG IN +\n- LOW PASS 0\n- 125 Hz 0\n- 175 Hz 0\n- 250 Hz 8\n- 350 Hz 0\n- 500 Hz 0\n- 700 Hz 6\n- 1000 Hz 0\n- 1400 Hz 5\n- 2000 Hz 0\n- 2800 Hz 0\n- 4000 Hz 0\n- 5600 Hz 0\n- HIGH PASS 0\n- 921B (1) RANGE 8'\n- CP3A-M (1) GAIN 1 6\n- CP3A-M (1) MASTER GAIN 10\n- 911 (1) T1 6 · 330 ms\n- 911 (1) T2 8 · 1.8 s\n- 911 (1) E SUS 8 · 4.4 V\n- 911 (1) T3 8 · 1.8 s\n- 921 COARSE RNG SUB: the 921 plays no part in this sound, so it goes back to its LFO range.\n- Patch CM1A CV 1 to 921A (1) FREQUENCY IN 1\n- Patch 921A (1) FREQUENCY TO 921B to 921B (1) LINK FREQ\n- Patch 921B (1) SAWTOOTH to CP3A-M (1) INPUT 1\n- Patch CP3A-M (1) OUTPUT + 1 to 914 INPUT 1\n- Patch 914 OUTPUT 2 to 902 (1) SIG IN +\n- Patch 902 (1) SIG OUT + to OUTPUT L (app)\n- Patch CM1A TRIG (upper) to 911 (1) S-TRIG IN\n- Patch 911 (1) OUT to 902 (1) CONTROL INPUT 1\n- Listen for: a thin, ringing tone: only three slices of the buzz.",
+          "why": "The keyboard plays the first 921B; its SAWTOOTH into mixer input 1; the mixer into the 914, with only the 250, 700 and 1400 Hz bands up; the 914’s OUTPUT 2 through the 902.\n- Unplug CM1A CV 1 from 921 FREQUENCY CONTROL INPUT 1\n- Unplug 921 SAWTOOTH from 902 (1) SIG IN +\n- LOW PASS (m914 band) 0\n- 125 Hz 0\n- 175 Hz 0\n- 250 Hz 8\n- 350 Hz 0\n- 500 Hz 0\n- 700 Hz 6\n- 1000 Hz 0\n- 1400 Hz 5\n- 2000 Hz 0\n- 2800 Hz 0\n- 4000 Hz 0\n- 5600 Hz 0\n- HIGH PASS (m914 band) 0\n- 921B (1) RANGE 8'\n- CP3A-M (1) GAIN 1 6\n- CP3A-M (1) MASTER GAIN 10\n- 911 (1) T1 6 · 330 ms\n- 911 (1) T2 8 · 1.8 s\n- 911 (1) E SUS 8 · 4.4 V\n- 911 (1) T3 8 · 1.8 s\n- 921 COARSE RNG SUB: the 921 plays no part in this sound, so it goes back to its LFO range.\n- Patch CM1A CV 1 to 921A (1) FREQUENCY IN 1\n- Patch 921A (1) FREQUENCY TO 921B to 921B (1) LINK FREQ\n- Patch 921B (1) SAWTOOTH to CP3A-M (1) INPUT 1\n- Patch CP3A-M (1) OUTPUT + 1 to 914 INPUT 1\n- Patch 914 OUTPUT 2 to 902 (1) SIG IN +\n- Patch 902 (1) SIG OUT + to OUTPUT L (app)\n- Patch CM1A TRIG (upper) to 911 (1) S-TRIG IN\n- Patch 911 (1) OUT to 902 (1) CONTROL INPUT 1\n- Listen for: a thin, ringing tone: only three slices of the buzz.",
           "set": {
             "m914.band_low_pass": 0,
             "m914.band_125": 0,
@@ -13360,7 +13360,7 @@
         {
           "title": "Oboe formants",
           "module": "filter",
-          "why": "The 914 with its 1000 and 1400 Hz bands up and the bottom and top down; through the 902.\n- LOW PASS 0\n- 125 Hz 0\n- 175 Hz 0\n- 250 Hz 2\n- 350 Hz 3\n- 500 Hz 5\n- 700 Hz 6\n- 1000 Hz 9\n- 1400 Hz 10\n- 2000 Hz 7\n- 2800 Hz 6\n- 4000 Hz 3\n- 5600 Hz 1\n- HIGH PASS 0\n- 911 (1) T1 3.5 · 39 ms\n- 911 (1) T2 6 · 330 ms\n- 911 (1) E SUS 8 · 4.4 V\n- 911 (1) T3 4 · 60 ms\n- Patch 914 OUTPUT 1 to 902 (1) SIG IN +\n- Patch 902 (1) SIG OUT + to OUTPUT L (app)\n- Patch CM1A TRIG (upper) to 911 (1) S-TRIG IN\n- Patch 911 (1) OUT to 902 (1) CONTROL INPUT 1\n- Listen for: a nasal, singing reed.",
+          "why": "The 914 with its 1000 and 1400 Hz bands up and the bottom and top down; through the 902.\n- LOW PASS (m914 band) 0\n- 125 Hz 0\n- 175 Hz 0\n- 250 Hz 2\n- 350 Hz 3\n- 500 Hz 5\n- 700 Hz 6\n- 1000 Hz 9\n- 1400 Hz 10\n- 2000 Hz 7\n- 2800 Hz 6\n- 4000 Hz 3\n- 5600 Hz 1\n- HIGH PASS (m914 band) 0\n- 911 (1) T1 3.5 · 39 ms\n- 911 (1) T2 6 · 330 ms\n- 911 (1) E SUS 8 · 4.4 V\n- 911 (1) T3 4 · 60 ms\n- Patch 914 OUTPUT 1 to 902 (1) SIG IN +\n- Patch 902 (1) SIG OUT + to OUTPUT L (app)\n- Patch CM1A TRIG (upper) to 911 (1) S-TRIG IN\n- Patch 911 (1) OUT to 902 (1) CONTROL INPUT 1\n- Listen for: a nasal, singing reed.",
           "set": {
             "m914.band_low_pass": 0,
             "m914.band_125": 0,
@@ -13471,7 +13471,7 @@
         {
           "title": "A nasal mouth",
           "module": "filter",
-          "why": "The 914 with its middle bands up and the bottom down; through the 902.\n- LOW PASS 0\n- 125 Hz 0\n- 175 Hz 0\n- 250 Hz 3\n- 350 Hz 5\n- 500 Hz 7\n- 700 Hz 9\n- 1000 Hz 10\n- 1400 Hz 9\n- 2000 Hz 7\n- 2800 Hz 5\n- 4000 Hz 3\n- 5600 Hz 1\n- HIGH PASS 0\n- 911 (1) T1 2 · 11 ms\n- 911 (1) T2 5 · 140 ms\n- 911 (1) E SUS 7 · 3.9 V\n- 911 (1) T3 3 · 26 ms\n- Patch 914 OUTPUT 1 to 902 (1) SIG IN +\n- Patch 902 (1) SIG OUT + to OUTPUT L (app)\n- Patch CM1A TRIG (upper) to 911 (1) S-TRIG IN\n- Patch 911 (1) OUT to 902 (1) CONTROL INPUT 1\n- Listen for: a raspy harmonica wail.",
+          "why": "The 914 with its middle bands up and the bottom down; through the 902.\n- LOW PASS (m914 band) 0\n- 125 Hz 0\n- 175 Hz 0\n- 250 Hz 3\n- 350 Hz 5\n- 500 Hz 7\n- 700 Hz 9\n- 1000 Hz 10\n- 1400 Hz 9\n- 2000 Hz 7\n- 2800 Hz 5\n- 4000 Hz 3\n- 5600 Hz 1\n- HIGH PASS (m914 band) 0\n- 911 (1) T1 2 · 11 ms\n- 911 (1) T2 5 · 140 ms\n- 911 (1) E SUS 7 · 3.9 V\n- 911 (1) T3 3 · 26 ms\n- Patch 914 OUTPUT 1 to 902 (1) SIG IN +\n- Patch 902 (1) SIG OUT + to OUTPUT L (app)\n- Patch CM1A TRIG (upper) to 911 (1) S-TRIG IN\n- Patch 911 (1) OUT to 902 (1) CONTROL INPUT 1\n- Listen for: a raspy harmonica wail.",
           "set": {
             "m914.band_low_pass": 0,
             "m914.band_125": 0,
@@ -13585,7 +13585,7 @@
         {
           "title": "The chanter",
           "module": "osc",
-          "why": "The keyboard plays the first 921B, its width narrowed through LINK WIDTH; its RECTANGULAR into the 914 with the upper-middle bands up; through the first 902.\n- LOW PASS 0\n- 125 Hz 0\n- 175 Hz 0\n- 250 Hz 1\n- 350 Hz 3\n- 500 Hz 5\n- 700 Hz 7\n- 1000 Hz 9\n- 1400 Hz 8\n- 2000 Hz 7\n- 2800 Hz 5\n- 4000 Hz 3\n- 5600 Hz 1\n- HIGH PASS 0\n- 921B (1) RANGE 8'\n- 921A (1) WIDTH 3 · 34 %\n- 911 (1) T1 1 · 5 ms\n- 911 (1) T2 5 · 140 ms\n- 911 (1) E SUS 7 · 3.9 V\n- 911 (1) T3 2 · 11 ms\n- Patch CM1A CV 1 to 921A (1) FREQUENCY IN 1\n- Patch 921A (1) FREQUENCY TO 921B to 921B (1) LINK FREQ\n- Patch 921A (1) WIDTH TO 921B to 921B (1) LINK WIDTH\n- Patch 921B (1) RECTANGULAR to 914 INPUT 1\n- Patch 914 OUTPUT 1 to 902 (1) SIG IN +\n- Patch 902 (1) SIG OUT + to OUTPUT L (app)\n- Patch CM1A TRIG (upper) to 911 (1) S-TRIG IN\n- Patch 911 (1) OUT to 902 (1) CONTROL INPUT 1\n- Listen for: a sweet, crisp chanter dancing over the drone.",
+          "why": "The keyboard plays the first 921B, its width narrowed through LINK WIDTH; its RECTANGULAR into the 914 with the upper-middle bands up; through the first 902.\n- LOW PASS (m914 band) 0\n- 125 Hz 0\n- 175 Hz 0\n- 250 Hz 1\n- 350 Hz 3\n- 500 Hz 5\n- 700 Hz 7\n- 1000 Hz 9\n- 1400 Hz 8\n- 2000 Hz 7\n- 2800 Hz 5\n- 4000 Hz 3\n- 5600 Hz 1\n- HIGH PASS (m914 band) 0\n- 921B (1) RANGE 8'\n- 921A (1) WIDTH 3 · 34 %\n- 911 (1) T1 1 · 5 ms\n- 911 (1) T2 5 · 140 ms\n- 911 (1) E SUS 7 · 3.9 V\n- 911 (1) T3 2 · 11 ms\n- Patch CM1A CV 1 to 921A (1) FREQUENCY IN 1\n- Patch 921A (1) FREQUENCY TO 921B to 921B (1) LINK FREQ\n- Patch 921A (1) WIDTH TO 921B to 921B (1) LINK WIDTH\n- Patch 921B (1) RECTANGULAR to 914 INPUT 1\n- Patch 914 OUTPUT 1 to 902 (1) SIG IN +\n- Patch 902 (1) SIG OUT + to OUTPUT L (app)\n- Patch CM1A TRIG (upper) to 911 (1) S-TRIG IN\n- Patch 911 (1) OUT to 902 (1) CONTROL INPUT 1\n- Listen for: a sweet, crisp chanter dancing over the drone.",
           "set": {
             "m914.band_low_pass": 0,
             "m914.band_125": 0,
@@ -13665,7 +13665,7 @@
         {
           "title": "A bowed string",
           "module": "osc",
-          "why": "The keyboard plays the first 921B; its SAWTOOTH into the 904A, which follows the keys, then the 914 for the body; through the 902 with a bow-like attack.\n- Unplug CM1A CV 1 from 921 FREQUENCY CONTROL INPUT 1\n- Unplug 921 SAWTOOTH from 902 (1) SIG IN +\n- LOW PASS 6\n- 125 Hz 4\n- 175 Hz 6\n- 250 Hz 8\n- 350 Hz 7\n- 500 Hz 6\n- 700 Hz 5\n- 1000 Hz 6\n- 1400 Hz 5\n- 2000 Hz 6\n- 2800 Hz 5\n- 4000 Hz 3\n- 5600 Hz 1\n- HIGH PASS 0\n- 921B (1) RANGE 8'\n- 904A FREQUENCY RANGE 2\n- 904A FIXED CONTROL VOLTAGE +2\n- REGENERATION 1\n- 911 (1) T1 5 · 140 ms\n- 911 (1) T2 7 · 780 ms\n- 911 (1) E SUS 9 · 5.0 V\n- 911 (1) T3 5.5 · 220 ms\n- Patch CM1A CV 1 to 921A (1) FREQUENCY IN 1\n- Patch 921A (1) FREQUENCY TO 921B to 921B (1) LINK FREQ\n- Patch 921B (1) SAWTOOTH to 904A SIG IN\n- Patch CM1A CV 2 to 904A CONTROL INPUT 1\n- Patch 904A SIG OUT to 914 INPUT 1\n- Patch 914 OUTPUT 1 to 902 (1) SIG IN +\n- Patch 902 (1) SIG OUT + to OUTPUT L (app)\n- Patch CM1A TRIG (upper) to 911 (1) S-TRIG IN\n- Patch 911 (1) OUT to 902 (1) CONTROL INPUT 1\n- Listen for: a warm, woody bowed tone.",
+          "why": "The keyboard plays the first 921B; its SAWTOOTH into the 904A, which follows the keys, then the 914 for the body; through the 902 with a bow-like attack.\n- Unplug CM1A CV 1 from 921 FREQUENCY CONTROL INPUT 1\n- Unplug 921 SAWTOOTH from 902 (1) SIG IN +\n- LOW PASS (m914 band) 6\n- 125 Hz 4\n- 175 Hz 6\n- 250 Hz 8\n- 350 Hz 7\n- 500 Hz 6\n- 700 Hz 5\n- 1000 Hz 6\n- 1400 Hz 5\n- 2000 Hz 6\n- 2800 Hz 5\n- 4000 Hz 3\n- 5600 Hz 1\n- HIGH PASS (m914 band) 0\n- 921B (1) RANGE 8'\n- 904A FREQUENCY RANGE 2\n- 904A FIXED CONTROL VOLTAGE +2\n- REGENERATION 1\n- 911 (1) T1 5 · 140 ms\n- 911 (1) T2 7 · 780 ms\n- 911 (1) E SUS 9 · 5.0 V\n- 911 (1) T3 5.5 · 220 ms\n- Patch CM1A CV 1 to 921A (1) FREQUENCY IN 1\n- Patch 921A (1) FREQUENCY TO 921B to 921B (1) LINK FREQ\n- Patch 921B (1) SAWTOOTH to 904A SIG IN\n- Patch CM1A CV 2 to 904A CONTROL INPUT 1\n- Patch 904A SIG OUT to 914 INPUT 1\n- Patch 914 OUTPUT 1 to 902 (1) SIG IN +\n- Patch 902 (1) SIG OUT + to OUTPUT L (app)\n- Patch CM1A TRIG (upper) to 911 (1) S-TRIG IN\n- Patch 911 (1) OUT to 902 (1) CONTROL INPUT 1\n- Listen for: a warm, woody bowed tone.",
           "set": {
             "m914.band_low_pass": 6,
             "m914.band_125": 4,
@@ -14014,7 +14014,7 @@
         {
           "title": "The calabash",
           "module": "filter",
-          "why": "The 904A into the 914 with the low bands up and a dip in the middle; through the 902 with a ringing decay.\n- LOW PASS 7\n- 125 Hz 9\n- 175 Hz 8\n- 250 Hz 7\n- 350 Hz 5\n- 500 Hz 4\n- 700 Hz 4\n- 1000 Hz 5\n- 1400 Hz 6\n- 2000 Hz 6\n- 2800 Hz 5\n- 4000 Hz 4\n- 5600 Hz 2\n- HIGH PASS 0\n- 911 (1) T1 0 · 2 ms\n- 911 (1) T2 6.5 · 510 ms\n- 911 (1) E SUS 0 · 0.0 V\n- 911 (1) T3 5 · 140 ms\n- Patch 904A SIG OUT to 914 INPUT 1\n- Patch 914 OUTPUT 1 to 902 (1) SIG IN +\n- Patch 902 (1) SIG OUT + to OUTPUT L (app)\n- Patch CM1A TRIG (upper) to 911 (1) S-TRIG IN\n- Patch 911 (1) OUT to 902 (1) CONTROL INPUT 1\n- Listen for: round, resonant plucks rippling in a cascade.",
+          "why": "The 904A into the 914 with the low bands up and a dip in the middle; through the 902 with a ringing decay.\n- LOW PASS (m914 band) 7\n- 125 Hz 9\n- 175 Hz 8\n- 250 Hz 7\n- 350 Hz 5\n- 500 Hz 4\n- 700 Hz 4\n- 1000 Hz 5\n- 1400 Hz 6\n- 2000 Hz 6\n- 2800 Hz 5\n- 4000 Hz 4\n- 5600 Hz 2\n- HIGH PASS (m914 band) 0\n- 911 (1) T1 0 · 2 ms\n- 911 (1) T2 6.5 · 510 ms\n- 911 (1) E SUS 0 · 0.0 V\n- 911 (1) T3 5 · 140 ms\n- Patch 904A SIG OUT to 914 INPUT 1\n- Patch 914 OUTPUT 1 to 902 (1) SIG IN +\n- Patch 902 (1) SIG OUT + to OUTPUT L (app)\n- Patch CM1A TRIG (upper) to 911 (1) S-TRIG IN\n- Patch 911 (1) OUT to 902 (1) CONTROL INPUT 1\n- Listen for: round, resonant plucks rippling in a cascade.",
           "set": {
             "m914.band_low_pass": 7,
             "m914.band_125": 9,
@@ -14669,7 +14669,7 @@
         {
           "title": "A nasal bowed string",
           "module": "osc",
-          "why": "The keyboard plays the first 921B; its SAWTOOTH into the 914 with the middle up and the bottom down; through the 902.\n- Unplug CM1A CV 1 from 921 FREQUENCY CONTROL INPUT 1\n- Unplug 921 SAWTOOTH from 902 (1) SIG IN +\n- LOW PASS 0\n- 125 Hz 0\n- 175 Hz 1\n- 250 Hz 3\n- 350 Hz 5\n- 500 Hz 7\n- 700 Hz 9\n- 1000 Hz 10\n- 1400 Hz 8\n- 2000 Hz 6\n- 2800 Hz 4\n- 4000 Hz 2\n- 5600 Hz 0\n- HIGH PASS 0\n- 921B (1) RANGE 8'\n- 911 (1) T1 4.5 · 92 ms\n- 911 (1) T2 6 · 330 ms\n- 911 (1) E SUS 8 · 4.4 V\n- 911 (1) T3 5 · 140 ms\n- Patch CM1A CV 1 to 921A (1) FREQUENCY IN 1\n- Patch 921A (1) FREQUENCY TO 921B to 921B (1) LINK FREQ\n- Patch 921B (1) SAWTOOTH to 914 INPUT 1\n- Patch 914 OUTPUT 1 to 902 (1) SIG IN +\n- Patch 902 (1) SIG OUT + to OUTPUT L (app)\n- Patch CM1A TRIG (upper) to 911 (1) S-TRIG IN\n- Patch 911 (1) OUT to 902 (1) CONTROL INPUT 1\n- Listen for: a thin, reedy, voice-like fiddle.",
+          "why": "The keyboard plays the first 921B; its SAWTOOTH into the 914 with the middle up and the bottom down; through the 902.\n- Unplug CM1A CV 1 from 921 FREQUENCY CONTROL INPUT 1\n- Unplug 921 SAWTOOTH from 902 (1) SIG IN +\n- LOW PASS (m914 band) 0\n- 125 Hz 0\n- 175 Hz 1\n- 250 Hz 3\n- 350 Hz 5\n- 500 Hz 7\n- 700 Hz 9\n- 1000 Hz 10\n- 1400 Hz 8\n- 2000 Hz 6\n- 2800 Hz 4\n- 4000 Hz 2\n- 5600 Hz 0\n- HIGH PASS (m914 band) 0\n- 921B (1) RANGE 8'\n- 911 (1) T1 4.5 · 92 ms\n- 911 (1) T2 6 · 330 ms\n- 911 (1) E SUS 8 · 4.4 V\n- 911 (1) T3 5 · 140 ms\n- Patch CM1A CV 1 to 921A (1) FREQUENCY IN 1\n- Patch 921A (1) FREQUENCY TO 921B to 921B (1) LINK FREQ\n- Patch 921B (1) SAWTOOTH to 914 INPUT 1\n- Patch 914 OUTPUT 1 to 902 (1) SIG IN +\n- Patch 902 (1) SIG OUT + to OUTPUT L (app)\n- Patch CM1A TRIG (upper) to 911 (1) S-TRIG IN\n- Patch 911 (1) OUT to 902 (1) CONTROL INPUT 1\n- Listen for: a thin, reedy, voice-like fiddle.",
           "set": {
             "m914.band_low_pass": 0,
             "m914.band_125": 0,
@@ -14779,7 +14779,7 @@
         {
           "title": "The held voice",
           "module": "filter",
-          "why": "The first 921B, unlinked, at 16’ seven semitones up (a low G); its SAWTOOTH into CP35 MULTIPLE A; one copy into the 914, shaped into a low vowel; the 914 into mixer input 1; the mixer to the output.\n- Unplug CM1A CV 1 from 921 FREQUENCY CONTROL INPUT 1\n- Unplug 921 SAWTOOTH from 902 (1) SIG IN +\n- Unplug 902 (1) SIG OUT + from OUTPUT L (app)\n- Unplug 911 (1) OUT from 902 (1) CONTROL INPUT 1\n- LOW PASS 6\n- 125 Hz 5\n- 175 Hz 3\n- 250 Hz 5\n- 350 Hz 6\n- 500 Hz 4\n- 700 Hz 0\n- 1000 Hz 0\n- 1400 Hz 0\n- 2000 Hz 0\n- 2800 Hz 0\n- 4000 Hz 0\n- 5600 Hz 0\n- HIGH PASS 0\n- 921B (1) RANGE 16'\n- 921B (1) FREQUENCY 7 · +7 st\n- CP3A-M (1) GAIN 1 4\n- CP3A-M (1) MASTER GAIN 10\n- 921 COARSE RNG SUB: the 921 plays no part in this sound, so it goes back to its LFO range.\n- Patch 921B (1) SAWTOOTH to CP35 MULTIPLE A (in)\n- Patch CP35 MULTIPLE A 1 to 914 INPUT 1\n- Patch 914 OUTPUT 1 to CP3A-M (1) INPUT 1\n- Patch CP3A-M (1) OUTPUT + 1 to OUTPUT L (app)\n- Listen for: a low, growling vowel that never stops.",
+          "why": "The first 921B, unlinked, at 16’ seven semitones up (a low G); its SAWTOOTH into CP35 MULTIPLE A; one copy into the 914, shaped into a low vowel; the 914 into mixer input 1; the mixer to the output.\n- Unplug CM1A CV 1 from 921 FREQUENCY CONTROL INPUT 1\n- Unplug 921 SAWTOOTH from 902 (1) SIG IN +\n- Unplug 902 (1) SIG OUT + from OUTPUT L (app)\n- Unplug 911 (1) OUT from 902 (1) CONTROL INPUT 1\n- LOW PASS (m914 band) 6\n- 125 Hz 5\n- 175 Hz 3\n- 250 Hz 5\n- 350 Hz 6\n- 500 Hz 4\n- 700 Hz 0\n- 1000 Hz 0\n- 1400 Hz 0\n- 2000 Hz 0\n- 2800 Hz 0\n- 4000 Hz 0\n- 5600 Hz 0\n- HIGH PASS (m914 band) 0\n- 921B (1) RANGE 16'\n- 921B (1) FREQUENCY 7 · +7 st\n- CP3A-M (1) GAIN 1 4\n- CP3A-M (1) MASTER GAIN 10\n- 921 COARSE RNG SUB: the 921 plays no part in this sound, so it goes back to its LFO range.\n- Patch 921B (1) SAWTOOTH to CP35 MULTIPLE A (in)\n- Patch CP35 MULTIPLE A 1 to 914 INPUT 1\n- Patch 914 OUTPUT 1 to CP3A-M (1) INPUT 1\n- Patch CP3A-M (1) OUTPUT + 1 to OUTPUT L (app)\n- Listen for: a low, growling vowel that never stops.",
           "set": {
             "m914.band_low_pass": 6,
             "m914.band_125": 5,

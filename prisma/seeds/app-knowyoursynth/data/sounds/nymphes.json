@@ -29,7 +29,7 @@
         {
           "title": "A hollow tone, darker",
           "module": "osc",
-          "why": "The oscillator starts on a bright sawtooth. Soften it.\n- WAVE 7 · square → triangle: most of the way from square to triangle\n- CUT (cutoff) 5.5 · 1.0 kHz\n- Listen for: a soft, flute-like tone with the edge taken off.",
+          "why": "The oscillator starts on a bright sawtooth. Soften it.\n- WAVE (osc) 7 · square → triangle: most of the way from square to triangle\n- CUT (cutoff) 5.5 · 1.0 kHz\n- Listen for: a soft, flute-like tone with the edge taken off.",
           "set": {
             "osc.wave": 7,
             "vcf.cutoff": 5.5
@@ -346,7 +346,7 @@
         {
           "title": "A square wave, a little narrowed",
           "module": "osc",
-          "why": "WAVE halfway is the square, and LVL a little lower for six-note chords; with SHIFT lit, PW narrows the square.\n- WAVE 5 · square\n- PW 2 · 41 %: with SHIFT lit\n- LVL 7 · 70 %\n- Listen for: a hollow, reedy tone.",
+          "why": "WAVE halfway is the square, and LVL a little lower for six-note chords; with SHIFT lit, PW narrows the square.\n- WAVE (osc) 5 · square\n- PW (osc) 2 · 41 %: with SHIFT lit\n- LVL (osc level) 7 · 70 %\n- Listen for: a hollow, reedy tone.",
           "set": {
             "osc.wave": 5,
             "osc.pw": 2,
@@ -437,7 +437,7 @@
         {
           "title": "A triangle, darkened",
           "module": "osc",
-          "why": "WAVE to the top for the triangle.\n- WAVE 10 · triangle\n- CUT (cutoff) 4.5 · 542 Hz\n- Listen for: a round, quiet tone like a muted bell.",
+          "why": "WAVE to the top for the triangle.\n- WAVE (osc) 10 · triangle\n- CUT (cutoff) 4.5 · 542 Hz\n- Listen for: a round, quiet tone like a muted bell.",
           "set": {
             "osc.wave": 10,
             "vcf.cutoff": 4.5
@@ -519,7 +519,7 @@
         {
           "title": "Square and sub",
           "module": "osc",
-          "why": "The square, a little lower, with the sub added.\n- WAVE 5 · square\n- LVL 7 · 70 %\n- SUB 6 · 60 %\n- CUT (cutoff) 7 · 2.6 kHz\n- Listen for: a hollow, buzzy tone with an octave beneath it.",
+          "why": "The square, a little lower, with the sub added.\n- WAVE (osc) 5 · square\n- LVL (osc level) 7 · 70 %\n- SUB 6 · 60 %\n- CUT (cutoff) 7 · 2.6 kHz\n- Listen for: a hollow, buzzy tone with an octave beneath it.",
           "set": {
             "osc.wave": 5,
             "osc.level": 7,
@@ -596,7 +596,7 @@
         {
           "title": "Tone and breath",
           "module": "osc",
-          "why": "A triangle, a touch of noise, and the filter half closed.\n- WAVE 10 · triangle\n- NOISE 2.5 · 25 %\n- CUT (cutoff) 5.5 · 1.0 kHz\n- Listen for: a soft, airy tone.",
+          "why": "A triangle, a touch of noise, and the filter half closed.\n- WAVE (osc) 10 · triangle\n- NOISE (level) 2.5 · 25 %\n- CUT (cutoff) 5.5 · 1.0 kHz\n- Listen for: a soft, airy tone.",
           "set": {
             "osc.wave": 10,
             "noise.level": 2.5,
@@ -664,7 +664,7 @@
         {
           "title": "A low triangle, one voice",
           "module": "osc",
-          "why": "WAVE to the top for the triangle, and the filter half closed. Press MENU until MODE is chosen and pick MONO, then MENU until off.\n- WAVE 10 · triangle\n- CUT (cutoff) 4 · 397 Hz\n- Play MODE MONO\n- Listen for: a soft, round, low tone.",
+          "why": "WAVE to the top for the triangle, and the filter half closed. Press MENU until MODE is chosen and pick MONO, then MENU until off.\n- WAVE (osc) 10 · triangle\n- CUT (cutoff) 4 · 397 Hz\n- Play MODE MONO\n- Listen for: a soft, round, low tone.",
           "set": {
             "osc.wave": 10,
             "vcf.cutoff": 4,
@@ -732,7 +732,7 @@
         {
           "title": "Body and wires",
           "module": "mixer",
-          "why": "A triangle at half level with plenty of noise.\n- WAVE 10 · triangle\n- LVL 5 · 50 %\n- NOISE 9 · 90 %\n- CUT (cutoff) 8 · 4.8 kHz\n- Listen for: a hiss with a tone inside it.",
+          "why": "A triangle at half level with plenty of noise.\n- WAVE (osc) 10 · triangle\n- LVL (osc level) 5 · 50 %\n- NOISE (level) 9 · 90 %\n- CUT (cutoff) 8 · 4.8 kHz\n- Listen for: a hiss with a tone inside it.",
           "set": {
             "osc.wave": 10,
             "osc.level": 5,
@@ -802,7 +802,7 @@
         {
           "title": "Noise only",
           "module": "mixer",
-          "why": "Take the oscillator out and bring the noise up.\n- LVL 0 · 0 %\n- NOISE 10 · 100 %\n- Listen for: a steady hiss while a key is held.",
+          "why": "Take the oscillator out and bring the noise up.\n- LVL (osc level) 0 · 0 %\n- NOISE (level) 10 · 100 %\n- Listen for: a steady hiss while a key is held.",
           "set": {
             "osc.level": 0,
             "noise.level": 10
@@ -929,7 +929,7 @@
         {
           "title": "Noise, darkened",
           "module": "mixer",
-          "why": "Take the oscillator out; bring the noise up and the filter down.\n- LVL 0 · 0 %\n- NOISE 9 · 90 %\n- CUT (cutoff) 5.5 · 1.0 kHz\n- Listen for: a soft, steady rush.",
+          "why": "Take the oscillator out; bring the noise up and the filter down.\n- LVL (osc level) 0 · 0 %\n- NOISE (level) 9 · 90 %\n- CUT (cutoff) 5.5 · 1.0 kHz\n- Listen for: a soft, steady rush.",
           "set": {
             "osc.level": 0,
             "noise.level": 9,
@@ -1000,7 +1000,7 @@
         {
           "title": "The filter alone, in tune",
           "module": "filter",
-          "why": "LVL down, CUT down and RES up; with SHIFT lit, TRACK to the top.\n- LVL 0 · 0 %\n- CUT (cutoff) 0 · 33 Hz\n- RES (resonance) 10 · 100 %\n- TRACK 10 · 100 %: with SHIFT lit\n- Listen for: a pure sine following the keys.",
+          "why": "LVL down, CUT down and RES up; with SHIFT lit, TRACK to the top.\n- LVL (osc level) 0 · 0 %\n- CUT (cutoff) 0 · 33 Hz\n- RES (resonance) 10 · 100 %\n- TRACK 10 · 100 %: with SHIFT lit\n- Listen for: a pure sine following the keys.",
           "set": {
             "osc.level": 0,
             "vcf.cutoff": 0,
@@ -1229,7 +1229,7 @@
         {
           "title": "Short and bright",
           "module": "env",
-          "why": "A square wave and some resonance; with SHIFT lit, a short amp envelope.\n- WAVE 5 · square\n- RES (resonance) 4 · 40 %\n- Amp EG D 4 · 120 ms: with SHIFT lit\n- Amp EG S 0 · 0 %: with SHIFT lit\n- Listen for: a laser shot.",
+          "why": "A square wave and some resonance; with SHIFT lit, a short amp envelope.\n- WAVE (osc) 5 · square\n- RES (resonance) 4 · 40 %\n- Amp EG D 4 · 120 ms: with SHIFT lit\n- Amp EG S 0 · 0 %: with SHIFT lit\n- Listen for: a laser shot.",
           "set": {
             "osc.wave": 5,
             "vcf.res": 4,

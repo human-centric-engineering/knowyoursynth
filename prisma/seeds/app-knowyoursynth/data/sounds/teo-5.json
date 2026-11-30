@@ -607,7 +607,7 @@
         {
           "title": "Sync Oscillator 1 to Oscillator 2",
           "module": "osc",
-          "why": "Oscillator 2 stays out of the mixer: it only sets the pitch.\n- SYNC lit\n- FREQUENCY 1 36 · +12 st: Oscillator 1 an octave up, so each of its cycles is cut short.\n- Listen for: a hard, buzzing tone at Oscillator 2's pitch.",
+          "why": "Oscillator 2 stays out of the mixer: it only sets the pitch.\n- SYNC (osc 1) lit\n- FREQUENCY 1 36 · +12 st: Oscillator 1 an octave up, so each of its cycles is cut short.\n- Listen for: a hard, buzzing tone at Oscillator 2's pitch.",
           "set": {
             "osc1.sync": true,
             "osc1.freq": 36
@@ -688,7 +688,7 @@
         {
           "title": "Add the sub-oscillator",
           "module": "mixer",
-          "why": "- Mixer SUB lit: a square an octave below Oscillator 1, at full level on the MIXER LEVELS page.\n- OCTAVE -1: the keyboard drops an octave, into bass range.\n- Listen for: weight under the sawtooth, felt more than heard.",
+          "why": "- Mixer SUB lit: a square an octave below Oscillator 1, at full level on the MIXER LEVELS page.\n- OCTAVE (kbd) -1: the keyboard drops an octave, into bass range.\n- Listen for: weight under the sawtooth, felt more than heard.",
           "set": {
             "mix.sub": true,
             "kbd.octave": "-1"

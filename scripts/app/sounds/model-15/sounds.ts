@@ -56,7 +56,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A low ladder filter',
         module: 'filter',
-        why: 'The 24 dB ladder filter takes most of the brightness away, leaving a round, dark body. The next step opens it on each note. CUTOFF 3.5 (about 220 Hz)',
+        why: 'The 24 dB ladder filter takes most of the brightness away, leaving a round, dark body. The next step opens it on each note.',
         set: {
           'vcf.cutoff': 3.5,
           'vcf.res': 3,
@@ -362,7 +362,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A bright source and a ringing filter',
         module: 'filter',
-        why: 'A sawtooth gives the filter plenty to work on, and high resonance makes the filter ring wherever its cutoff lands. CUTOFF 4.5 (about 450 Hz)',
+        why: 'A sawtooth gives the filter plenty to work on, and high resonance makes the filter ring wherever its cutoff lands.',
         set: {
           'osc1.wave': 'saw',
           'mix.1': 7,
@@ -486,7 +486,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Open the VCA for good',
         module: 'amp',
-        why: 'VCA MODE ON leaves the amplifier open, so the drone sounds without a key held. Playing a key only sets the pitch. CUTOFF 5 (about 630 Hz), RESONANCE 3, ENV AMT 0.',
+        why: 'VCA MODE ON leaves the amplifier open, so the drone sounds without a key held. Playing a key only sets the pitch.',
         set: {
           'vca.mode': 'on',
           'vcf.cutoff': 5,
@@ -569,7 +569,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A half-open filter with a push',
         module: 'filter',
-        why: 'The filter rounds off the top of the sawtooths, and the envelope opens it a little at the start of each note so the notes speak. CUTOFF 5.5 (about 890 Hz), RESONANCE 2.5. ENV AMT +2.5 (+2.7 octaves).',
+        why: 'The filter rounds off the top of the sawtooths, and the envelope opens it a little at the start of each note so the notes speak. ENV AMT +2.5 (+2.7 octaves).',
         set: {
           'vcf.cutoff': 5.5,
           'vcf.res': 2.5,
@@ -946,7 +946,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A resonant filter',
         module: 'filter',
-        why: 'Resonance makes the filter boost a band of the noise, so it whistles like wind. CUTOFF 4.5 (about 450 Hz), RESONANCE 7.',
+        why: 'Resonance makes the filter boost a band of the noise, so it whistles like wind.',
         set: {
           'vcf.cutoff': 4.5,
           'vcf.res': 7,
@@ -1114,7 +1114,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A plucked tone',
         module: 'env',
-        why: 'A sawtooth and a square, with a short envelope and no sustain, give a quick pluck. CUTOFF 5 (about 630 Hz), ENV AMT +3 (+3.4 octaves), RESONANCE 3.',
+        why: 'A sawtooth and a square, with a short envelope and no sustain, give a quick pluck. ATTACK 0, DECAY 4 (about 100 ms), SUSTAIN 0, RELEASE 3. CUTOFF 5 (about 630 Hz), ENV AMT +3 (+3.4 octaves), RESONANCE 3.',
         set: {
           'osc1.wave': 'saw',
           'osc1.oct': '8',
@@ -1464,9 +1464,12 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'High-pass first',
         module: 'util',
-        why: 'Two cables put the separate HI PASS filter before the ladder filter. The low end goes, so the line is all squelch and no boom, room for a techno kick. about 90 Hz, under the line’s fundamental but enough to lean it out. Cable MIXER output to HI PASS input. the oscillators into the high-pass. Cable HI PASS output to FILTER input. its output into the ladder filter, in place of the mixer.',
+        why: 'Two cables put the separate HI PASS filter before the ladder filter. The low end goes, so the line is all squelch and no boom, room for a techno kick. Cable MIXER output to HI PASS input. the oscillators into the high-pass. Cable HI PASS output to FILTER input. its output into the ladder filter, in place of the mixer.',
         set: {
           'hpf.cutoff': 2.5,
+        },
+        notes: {
+          'hpf.cutoff': 'about 90 Hz, under the line’s fundamental but enough to lean it out.',
         },
         cables: [
           ['j.mixer_out', 'j.hp_in'],
