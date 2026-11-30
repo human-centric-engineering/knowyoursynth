@@ -27,7 +27,7 @@
         {
           "title": "Envelope into Gate 1",
           "module": "env",
-          "why": "Patch an orange envelope jack into the black LEVEL 1 jack, and raise LEVEL 1’s processing slider so the envelope gets through. Cord. Gate 1 LEVEL processing 10, LEVEL offset 0.\n- Gate 1 LEVEL processing 10 · 100%: the gate is shut until the envelope opens it.\n- Gate 1 LEVEL 0 · 0%\n- Envelope TRIGGER SOURCE keyboard: it rises when you touch a key and holds while you hold it.\n- Envelope MODE SELECT sustained\n- Envelope attack 9 · 7 ms\n- Envelope decay 6 · 200 ms\n- Patch envelope 3 to LEVEL 1 input\n- Listen for: a note on each key that stops when you let go, with a soft tail.",
+          "why": "Patch an orange envelope jack into the black LEVEL 1 jack, and raise LEVEL 1’s processing slider so the envelope gets through. Cord. Gate 1 LEVEL processing 10, LEVEL offset 0.\n- Gate 1 LEVEL processing 10 · 100%: the gate is shut until the envelope opens it.\n- Gate 1 LEVEL 0 · 0%\n- Envelope TRIGGER SOURCE keyboard\n- Envelope MODE SELECT sustained: it rises when you touch a key and holds while you hold it.\n- Envelope attack 9 · 7 ms\n- Envelope decay 6 · 200 ms\n- Patch envelope 3 to LEVEL 1 input\n- Listen for: a note on each key that stops when you let go, with a soft tail.",
           "set": {
             "lpg1.levelCv": 10,
             "lpg1.level": 0,
@@ -2231,7 +2231,7 @@
         {
           "title": "Chance everywhere",
           "module": "mod",
-          "why": "New random voltages on each pulse: random 1 to PERIOD, random 2 to PITCH, random 3 to TIMBRE. Cords.\n- Random TRIGGER SOURCE pulser\n- PERIOD processing 2.5 · 25%: beats from 160 ms down to rolls.\n- PITCH processing 6 · 24 st full scale: up to two octaves. TIMBRE processing 8 · 80%.\n- TIMBRE processing 8 · 80%\n- Patch random 1 to PERIOD input\n- Patch random 2 to PITCH input\n- Patch random 3 to TIMBRE input\n- Listen for: bursts, rolls and gaps, every click a new pitch and grain.",
+          "why": "New random voltages on each pulse: random 1 to PERIOD, random 2 to PITCH, random 3 to TIMBRE. Cords.\n- Random TRIGGER SOURCE pulser\n- PERIOD processing 2.5 · 25%: beats from 160 ms down to rolls.\n- PITCH processing 6 · 24 st full scale: up to two octaves.\n- TIMBRE processing 8 · 80%\n- Patch random 1 to PERIOD input\n- Patch random 2 to PITCH input\n- Patch random 3 to TIMBRE input\n- Listen for: bursts, rolls and gaps, every click a new pitch and grain.",
           "set": {
             "rvs.trig": "pulser",
             "pulser.periodCv": 2.5,
@@ -2307,7 +2307,7 @@
         {
           "title": "A plucked, folded note",
           "module": "env",
-          "why": "The envelope opens Gate 1 and folds the triangle through TIMBRE. Cords.\n- Envelope TRIGGER SOURCE keyboard: keyboard, Envelope MODE SELECT: transient, attack 10 · 2 ms, sustain 9 · 7 ms, decay 6 · 200 ms.\n- Envelope MODE SELECT transient\n- Envelope attack 10 · 2 ms\n- Envelope sustain 9 · 7 ms\n- Envelope decay 6 · 200 ms\n- Gate 1 mode select combination: combination, Gate 1 LEVEL processing 10 · 100%, Gate 1 LEVEL 0 · 0%.\n- Gate 1 LEVEL processing 10 · 100%\n- Gate 1 LEVEL 0 · 0%\n- Complex oscillator waveshape 8 · 20% sine\n- Complex oscillator waveshape selector Triangle: triangle, TIMBRE 0.5 · 5%. TIMBRE processing 6 · 60%.\n- TIMBRE 0.5 · 5%\n- TIMBRE processing 6 · 60%\n- Patch envelope 3 to LEVEL 1 input\n- Patch envelope 1 to TIMBRE input\n- Listen for: a low, plucked chord tone that starts bright.",
+          "why": "The envelope opens Gate 1 and folds the triangle through TIMBRE. Cords.\n- Envelope TRIGGER SOURCE keyboard: keyboard, Envelope MODE SELECT: transient, attack 10 · 2 ms, sustain 9 · 7 ms, decay 6 · 200 ms.\n- Envelope MODE SELECT transient\n- Envelope attack 10 · 2 ms\n- Envelope sustain 9 · 7 ms\n- Envelope decay 6 · 200 ms\n- Gate 1 mode select combination: combination, Gate 1 LEVEL processing 10 · 100%, Gate 1 LEVEL 0 · 0%.\n- Gate 1 LEVEL processing 10 · 100%\n- Gate 1 LEVEL 0 · 0%\n- Complex oscillator waveshape 8 · 20% sine\n- Complex oscillator waveshape selector Triangle: triangle, TIMBRE 0.5 · 5%.\n- TIMBRE 0.5 · 5%\n- TIMBRE processing 6 · 60%\n- Patch envelope 3 to LEVEL 1 input\n- Patch envelope 1 to TIMBRE input\n- Listen for: a low, plucked chord tone that starts bright.",
           "set": {
             "env.trig": "kbd",
             "env.mode": "trans",
@@ -2415,7 +2415,7 @@
         {
           "title": "Five notes on PITCH",
           "module": "mod",
-          "why": "Sequencer 1 into PITCH, two semitones a slider step. Cord.\n- Sequencer STAGES 5: Sequencer level 1 at 0, level 2 at 6, level 3 at 3.5, level 4 at 5, level 5 at 1.5. PITCH processing 5 · 20 st full scale.\n- Sequencer level 1 0\n- Sequencer level 2 6\n- Sequencer level 3 3.5\n- Sequencer level 4 5\n- Sequencer level 5 1.5\n- PITCH processing 5 · 20 st full scale\n- Patch sequencer 1 to PITCH input\n- Listen for: root, octave, fifth, seventh, minor third, rolling across the bar.",
+          "why": "Sequencer 1 into PITCH, two semitones a slider step. Cord.\n- Sequencer STAGES 5: Sequencer level 1 at 0, level 2 at 6, level 3 at 3.5, level 4 at 5, level 5 at 1.5.\n- Sequencer level 1 0\n- Sequencer level 2 6\n- Sequencer level 3 3.5\n- Sequencer level 4 5\n- Sequencer level 5 1.5\n- PITCH processing 5 · 20 st full scale\n- Patch sequencer 1 to PITCH input\n- Listen for: root, octave, fifth, seventh, minor third, rolling across the bar.",
           "set": {
             "seq.stages": 5,
             "seq.l1": 0,
@@ -2430,7 +2430,7 @@
         {
           "title": "The envelope folds each note",
           "module": "osc",
-          "why": "Envelope 1 into TIMBRE, with the waveshape turned towards the triangle. Cord.\n- Complex oscillator waveshape 4 · 60% sine\n- Complex oscillator waveshape selector Triangle: triangle, TIMBRE 1 · 10%. TIMBRE processing 5 · 50%.\n- TIMBRE 1 · 10%\n- TIMBRE processing 5 · 50%\n- Patch envelope 1 to TIMBRE input\n- Listen for: every note snapping bright and settling to a round tone.",
+          "why": "Envelope 1 into TIMBRE, with the waveshape turned towards the triangle. Cord.\n- Complex oscillator waveshape 4 · 60% sine\n- Complex oscillator waveshape selector Triangle: triangle, TIMBRE 1 · 10%.\n- TIMBRE 1 · 10%\n- TIMBRE processing 5 · 50%\n- Patch envelope 1 to TIMBRE input\n- Listen for: every note snapping bright and settling to a round tone.",
           "set": {
             "cosc.shape": 4,
             "cosc.wave": "tri",
@@ -2522,7 +2522,7 @@
         {
           "title": "Upside down on TIMBRE",
           "module": "util",
-          "why": "Sequencer 2 through the inverter into TIMBRE. Cords. Sequencer 2 → INVERTER in; INVERTER out → TIMBRE.\n- Complex oscillator waveshape 0 · 100% sine\n- TIMBRE 0 · 0%: a plain sine before the voltage. TIMBRE processing 7 · 70%.\n- TIMBRE processing 7 · 70%\n- Patch sequencer 2 to INVERTER input\n- Patch INVERTER output to TIMBRE input\n- Listen for: the highest note round and soft, the lowest bright and buzzing.",
+          "why": "Sequencer 2 through the inverter into TIMBRE. Cords. Sequencer 2 → INVERTER in; INVERTER out → TIMBRE.\n- Complex oscillator waveshape 0 · 100% sine\n- TIMBRE 0 · 0%: a plain sine before the voltage.\n- TIMBRE processing 7 · 70%\n- Patch sequencer 2 to INVERTER input\n- Patch INVERTER output to TIMBRE input\n- Listen for: the highest note round and soft, the lowest bright and buzzing.",
           "set": {
             "cosc.shape": 0,
             "cosc.timbre": 0,
@@ -2712,7 +2712,7 @@
         {
           "title": "Brighter as it goes",
           "module": "mod",
-          "why": "The sequencer, stepped by the pulser, into TIMBRE. Cord.\n- Sequencer TRIGGER SOURCE pulser: pulser, Sequencer STAGES: 5. Sequencer level 1 at 0, level 2 at 3, level 3 at 5, level 4 at 8, level 5 at 10. TIMBRE processing 6 · 60%.\n- Sequencer STAGES 5\n- Sequencer level 1 0\n- Sequencer level 2 3\n- Sequencer level 3 5\n- Sequencer level 4 8\n- Sequencer level 5 10\n- TIMBRE processing 6 · 60%\n- Patch sequencer 1 to TIMBRE input\n- Listen for: repeats that buzz more with each step of the sequence.",
+          "why": "The sequencer, stepped by the pulser, into TIMBRE. Cord.\n- Sequencer TRIGGER SOURCE pulser: pulser, Sequencer STAGES: 5. Sequencer level 1 at 0, level 2 at 3, level 3 at 5, level 4 at 8, level 5 at 10.\n- Sequencer STAGES 5\n- Sequencer level 1 0\n- Sequencer level 2 3\n- Sequencer level 3 5\n- Sequencer level 4 8\n- Sequencer level 5 10\n- TIMBRE processing 6 · 60%\n- Patch sequencer 1 to TIMBRE input\n- Listen for: repeats that buzz more with each step of the sequence.",
           "set": {
             "seq.trig": "pulser",
             "seq.stages": 5,
@@ -2863,7 +2863,7 @@
         {
           "title": "A clocked, wide figure",
           "module": "lfo",
-          "why": "The pulser clocks four stages on PITCH and fires the envelope into Gate 1. Cords.\n- Pulser TRIGGER SOURCE self: self, Pulser mode: trans, PERIOD 5.7 · 250 ms.\n- Pulser mode trans\n- PERIOD 5.72 · 250 ms\n- Sequencer TRIGGER SOURCE pulser: pulser, Sequencer STAGES: 4. Sequencer level 1 at 0, level 2 at 9.5, level 3 at 3, level 4 at 6.5. PITCH processing 5 · 20 st full scale.\n- Sequencer STAGES 4\n- Sequencer level 1 0\n- Sequencer level 2 9.5\n- Sequencer level 3 3\n- Sequencer level 4 6.5\n- PITCH processing 5 · 20 st full scale\n- Envelope TRIGGER SOURCE pulser: pulser, Envelope MODE SELECT: transient, attack 10 · 2 ms, sustain 10 · 2 ms, decay 5.5 · 300 ms.\n- Envelope MODE SELECT transient\n- Envelope attack 10 · 2 ms\n- Envelope sustain 10 · 2 ms\n- Envelope decay 5.5 · 300 ms\n- Gate 1 mode select combination: combination, Gate 1 LEVEL processing 10 · 100%, Gate 1 LEVEL 0 · 0%.\n- Gate 1 LEVEL processing 10 · 100%\n- Gate 1 LEVEL 0 · 0%\n- Complex oscillator waveshape 0 · 100% sine\n- TIMBRE 0 · 0%\n- Patch envelope 3 to LEVEL 1 input\n- Patch sequencer 1 to PITCH input\n- Listen for: a four-note figure leaping over an octave and a half.",
+          "why": "The pulser clocks four stages on PITCH and fires the envelope into Gate 1. Cords.\n- Pulser TRIGGER SOURCE self: self, Pulser mode: trans, PERIOD 5.7 · 250 ms.\n- Pulser mode trans\n- PERIOD 5.72 · 250 ms\n- Sequencer TRIGGER SOURCE pulser: pulser, Sequencer STAGES: 4. Sequencer level 1 at 0, level 2 at 9.5, level 3 at 3, level 4 at 6.5.\n- Sequencer STAGES 4\n- Sequencer level 1 0\n- Sequencer level 2 9.5\n- Sequencer level 3 3\n- Sequencer level 4 6.5\n- PITCH processing 5 · 20 st full scale\n- Envelope TRIGGER SOURCE pulser: pulser, Envelope MODE SELECT: transient, attack 10 · 2 ms, sustain 10 · 2 ms, decay 5.5 · 300 ms.\n- Envelope MODE SELECT transient\n- Envelope attack 10 · 2 ms\n- Envelope sustain 10 · 2 ms\n- Envelope decay 5.5 · 300 ms\n- Gate 1 mode select combination: combination, Gate 1 LEVEL processing 10 · 100%, Gate 1 LEVEL 0 · 0%.\n- Gate 1 LEVEL processing 10 · 100%\n- Gate 1 LEVEL 0 · 0%\n- Complex oscillator waveshape 0 · 100% sine\n- TIMBRE 0 · 0%\n- Patch envelope 3 to LEVEL 1 input\n- Patch sequencer 1 to PITCH input\n- Listen for: a four-note figure leaping over an octave and a half.",
           "set": {
             "pulser.trig": "self",
             "pulser.mode": "trans",
@@ -3222,7 +3222,7 @@
         {
           "title": "Accents from the sequencer",
           "module": "mod",
-          "why": "The sequencer, stepped by the pulser, into TIMBRE. Cord.\n- Sequencer TRIGGER SOURCE pulser: pulser, Sequencer STAGES: 4. Sequencer level 1 at 8, level 2 at 0, level 3 at 3, level 4 at 0. TIMBRE processing 6 · 60%.\n- Sequencer STAGES 4\n- Sequencer level 1 8\n- Sequencer level 2 0\n- Sequencer level 3 3\n- Sequencer level 4 0\n- TIMBRE processing 6 · 60%\n- Patch sequencer 1 to TIMBRE input\n- Listen for: a hard accent on the beat and a lighter one on the “and”.",
+          "why": "The sequencer, stepped by the pulser, into TIMBRE. Cord.\n- Sequencer TRIGGER SOURCE pulser: pulser, Sequencer STAGES: 4. Sequencer level 1 at 8, level 2 at 0, level 3 at 3, level 4 at 0.\n- Sequencer STAGES 4\n- Sequencer level 1 8\n- Sequencer level 2 0\n- Sequencer level 3 3\n- Sequencer level 4 0\n- TIMBRE processing 6 · 60%\n- Patch sequencer 1 to TIMBRE input\n- Listen for: a hard accent on the beat and a lighter one on the “and”.",
           "set": {
             "seq.trig": "pulser",
             "seq.stages": 4,
@@ -4503,7 +4503,7 @@
         {
           "title": "The octave through Gate 2",
           "module": "filter",
-          "why": "The modulation oscillator an octave up, following the keys, through Gate 2; envelope 2 into LEVEL 2. Cord.\n- Modulation oscillator range high: high, Modulation oscillator KEYBOARD: on, Modulation oscillator FREQUENCY 4.7 · 261 Hz, Modulation oscillator waveshape: triangle, Modulation oscillator modulation: f.m. osc., Modulation (index) 1 · index 0.10: a little shimmer.\n- Modulation oscillator KEYBOARD on\n- Modulation oscillator FREQUENCY 4.68 · 2.91 Hz (low) / 261 Hz (high)\n- Modulation oscillator waveshape Triangle\n- Modulation oscillator modulation f.m. osc.\n- Modulation (index) 1 · index 0.10\n- Gate 2 source mod osc: mod osc, Gate 2 mode select: lo pass filter, Gate 2 LEVEL processing 8 · 80%, Gate 2 LEVEL 0 · 0%. channel B 4.\n- Gate 2 mode select lo pass filter\n- Gate 2 LEVEL processing 8 · 80%\n- Gate 2 LEVEL 0 · 0%\n- channel B 4\n- Patch envelope 2 to LEVEL 2 input\n- Listen for: an octave doubling, gently shimmering.",
+          "why": "The modulation oscillator an octave up, following the keys, through Gate 2; envelope 2 into LEVEL 2. Cord.\n- Modulation oscillator range high: high, Modulation oscillator KEYBOARD: on, Modulation oscillator FREQUENCY 4.7 · 261 Hz, Modulation oscillator waveshape: triangle, Modulation oscillator modulation: f.m. osc., Modulation (index) 1 · index 0.10: a little shimmer.\n- Modulation oscillator KEYBOARD on\n- Modulation oscillator FREQUENCY 4.68 · 2.91 Hz (low) / 261 Hz (high)\n- Modulation oscillator waveshape Triangle\n- Modulation oscillator modulation f.m. osc.\n- Modulation (index) 1 · index 0.10\n- Gate 2 source mod osc: mod osc, Gate 2 mode select: lo pass filter, Gate 2 LEVEL processing 8 · 80%, Gate 2 LEVEL 0 · 0%.\n- Gate 2 mode select lo pass filter\n- Gate 2 LEVEL processing 8 · 80%\n- Gate 2 LEVEL 0 · 0%\n- channel B 4\n- Patch envelope 2 to LEVEL 2 input\n- Listen for: an octave doubling, gently shimmering.",
           "set": {
             "mosc.range": "high",
             "mosc.kbd": true,
@@ -4666,7 +4666,7 @@
         {
           "title": "A triangle, folded at the crest",
           "module": "osc",
-          "why": "The waveshape knob towards the triangle, and envelope 1 into TIMBRE. Cord.\n- Complex oscillator waveshape 7 · 30% sine\n- Complex oscillator waveshape selector Triangle: triangle, TIMBRE 0.5 · 5%. TIMBRE processing 3 · 30%.\n- TIMBRE 0.5 · 5%\n- TIMBRE processing 3 · 30%\n- Patch envelope 1 to TIMBRE input\n- Listen for: a rounder tone that gains a soft, glassy edge at the top of each swell.",
+          "why": "The waveshape knob towards the triangle, and envelope 1 into TIMBRE. Cord.\n- Complex oscillator waveshape 7 · 30% sine\n- Complex oscillator waveshape selector Triangle: triangle, TIMBRE 0.5 · 5%.\n- TIMBRE 0.5 · 5%\n- TIMBRE processing 3 · 30%\n- Patch envelope 1 to TIMBRE input\n- Listen for: a rounder tone that gains a soft, glassy edge at the top of each swell.",
           "set": {
             "cosc.shape": 7,
             "cosc.wave": "tri",
@@ -5306,7 +5306,7 @@
         {
           "title": "A second sine, slightly sharp",
           "module": "filter",
-          "why": "The modulation oscillator at the same pitch, following the keys, a fraction sharp, through Gate 2, also held open.\n- Modulation oscillator range high: high, Modulation oscillator KEYBOARD: on, Modulation oscillator FREQUENCY 3 · 131 Hz, Modulation oscillator fine tune 5.2 · +0.1 st, Modulation oscillator waveshape: triangle.\n- Modulation oscillator KEYBOARD on\n- Modulation oscillator FREQUENCY 2.97 · 1.47 Hz (low) / 131 Hz (high)\n- Modulation oscillator fine tune 5.2 · +0.1 st\n- Modulation oscillator waveshape Triangle\n- Modulation oscillator modulation f.m. osc.: f.m. osc., Modulation (index) 0 · index 0.00: it does not touch the complex oscillator.\n- Modulation (index) 0 · index 0.00\n- Gate 2 source mod osc: mod osc, Gate 2 mode select: combination, Gate 2 LEVEL 5 · 50%. channel B 5.\n- Gate 2 mode select combination\n- Gate 2 LEVEL 5 · 50%\n- channel B 5\n- Listen for: a slow beating, the drone swelling and thinning every couple of seconds.",
+          "why": "The modulation oscillator at the same pitch, following the keys, a fraction sharp, through Gate 2, also held open.\n- Modulation oscillator range high: high, Modulation oscillator KEYBOARD: on, Modulation oscillator FREQUENCY 3 · 131 Hz, Modulation oscillator fine tune 5.2 · +0.1 st, Modulation oscillator waveshape: triangle.\n- Modulation oscillator KEYBOARD on\n- Modulation oscillator FREQUENCY 2.97 · 1.47 Hz (low) / 131 Hz (high)\n- Modulation oscillator fine tune 5.2 · +0.1 st\n- Modulation oscillator waveshape Triangle\n- Modulation oscillator modulation f.m. osc.: f.m. osc., Modulation (index) 0 · index 0.00: it does not touch the complex oscillator.\n- Modulation (index) 0 · index 0.00\n- Gate 2 source mod osc: mod osc, Gate 2 mode select: combination, Gate 2 LEVEL 5 · 50%.\n- Gate 2 mode select combination\n- Gate 2 LEVEL 5 · 50%\n- channel B 5\n- Listen for: a slow beating, the drone swelling and thinning every couple of seconds.",
           "set": {
             "mosc.range": "high",
             "mosc.kbd": true,
@@ -5402,7 +5402,7 @@
         {
           "title": "A pure fifth through Gate 2",
           "module": "filter",
-          "why": "The modulation oscillator a fifth up, a square following the keys, through Gate 2; envelope 2 into LEVEL 2. Cord.\n- Modulation oscillator range high: high, Modulation oscillator KEYBOARD: on, Modulation oscillator FREQUENCY 4 · 197 Hz, Modulation oscillator waveshape: square, Modulation oscillator modulation: f.m. osc., Modulation (index) 0 · index 0.00.\n- Modulation oscillator KEYBOARD on\n- Modulation oscillator FREQUENCY 3.96 · 2.17 Hz (low) / 197 Hz (high)\n- Modulation oscillator waveshape Square\n- Modulation oscillator modulation f.m. osc.\n- Modulation (index) 0 · index 0.00\n- Gate 2 source mod osc: mod osc, Gate 2 mode select: lo pass filter, Gate 2 LEVEL processing 8 · 80%, Gate 2 LEVEL 0 · 0%. channel B 4.\n- Gate 2 mode select lo pass filter\n- Gate 2 LEVEL processing 8 · 80%\n- Gate 2 LEVEL 0 · 0%\n- channel B 4\n- Patch envelope 2 to LEVEL 2 input\n- Listen for: a soft, still fifth above every note.",
+          "why": "The modulation oscillator a fifth up, a square following the keys, through Gate 2; envelope 2 into LEVEL 2. Cord.\n- Modulation oscillator range high: high, Modulation oscillator KEYBOARD: on, Modulation oscillator FREQUENCY 4 · 197 Hz, Modulation oscillator waveshape: square, Modulation oscillator modulation: f.m. osc., Modulation (index) 0 · index 0.00.\n- Modulation oscillator KEYBOARD on\n- Modulation oscillator FREQUENCY 3.96 · 2.17 Hz (low) / 197 Hz (high)\n- Modulation oscillator waveshape Square\n- Modulation oscillator modulation f.m. osc.\n- Modulation (index) 0 · index 0.00\n- Gate 2 source mod osc: mod osc, Gate 2 mode select: lo pass filter, Gate 2 LEVEL processing 8 · 80%, Gate 2 LEVEL 0 · 0%.\n- Gate 2 mode select lo pass filter\n- Gate 2 LEVEL processing 8 · 80%\n- Gate 2 LEVEL 0 · 0%\n- channel B 4\n- Patch envelope 2 to LEVEL 2 input\n- Listen for: a soft, still fifth above every note.",
           "set": {
             "mosc.range": "high",
             "mosc.kbd": true,
@@ -5485,7 +5485,7 @@
         {
           "title": "The tenth, tuned pure",
           "module": "filter",
-          "why": "The modulation oscillator at five to two, following the keys, through Gate 2; envelope 2 into LEVEL 2. Cord.\n- Modulation oscillator range high: high, Modulation oscillator KEYBOARD: on, Modulation oscillator FREQUENCY 5.3 · 327 Hz, Modulation oscillator fine tune 5 · +0.0 st, Modulation oscillator waveshape: triangle, Modulation oscillator modulation: f.m. osc., Modulation (index) 0 · index 0.00.\n- Modulation oscillator KEYBOARD on\n- Modulation oscillator FREQUENCY 5.25 · 3.68 Hz (low) / 327 Hz (high)\n- Modulation oscillator fine tune 5 · +0.0 st\n- Modulation oscillator waveshape Triangle\n- Modulation oscillator modulation f.m. osc.\n- Modulation (index) 0 · index 0.00\n- Gate 2 source mod osc: mod osc, Gate 2 mode select: combination, Gate 2 LEVEL processing 7 · 70%, Gate 2 LEVEL 0 · 0%. channel B 4.\n- Gate 2 mode select combination\n- Gate 2 LEVEL processing 7 · 70%\n- Gate 2 LEVEL 0 · 0%\n- channel B 4\n- Patch envelope 2 to LEVEL 2 input\n- Listen for: a sweet, perfectly still major tenth above each note.",
+          "why": "The modulation oscillator at five to two, following the keys, through Gate 2; envelope 2 into LEVEL 2. Cord.\n- Modulation oscillator range high: high, Modulation oscillator KEYBOARD: on, Modulation oscillator FREQUENCY 5.3 · 327 Hz, Modulation oscillator fine tune 5 · +0.0 st, Modulation oscillator waveshape: triangle, Modulation oscillator modulation: f.m. osc., Modulation (index) 0 · index 0.00.\n- Modulation oscillator KEYBOARD on\n- Modulation oscillator FREQUENCY 5.25 · 3.68 Hz (low) / 327 Hz (high)\n- Modulation oscillator fine tune 5 · +0.0 st\n- Modulation oscillator waveshape Triangle\n- Modulation oscillator modulation f.m. osc.\n- Modulation (index) 0 · index 0.00\n- Gate 2 source mod osc: mod osc, Gate 2 mode select: combination, Gate 2 LEVEL processing 7 · 70%, Gate 2 LEVEL 0 · 0%.\n- Gate 2 mode select combination\n- Gate 2 LEVEL processing 7 · 70%\n- Gate 2 LEVEL 0 · 0%\n- channel B 4\n- Patch envelope 2 to LEVEL 2 input\n- Listen for: a sweet, perfectly still major tenth above each note.",
           "set": {
             "mosc.range": "high",
             "mosc.kbd": true,
@@ -5749,7 +5749,7 @@
         {
           "title": "The overtone on Gate 2",
           "module": "filter",
-          "why": "The modulation oscillator at four to one, following the keys, struck through Gate 2 by envelope 2. Cord.\n- Modulation oscillator range high: high, Modulation oscillator KEYBOARD: on, Modulation oscillator FREQUENCY 6.4 · 523 Hz, Modulation oscillator waveshape: triangle, Modulation oscillator modulation: f.m. osc., Modulation (index) 0 · index 0.00.\n- Modulation oscillator KEYBOARD on\n- Modulation oscillator FREQUENCY 6.42 · 6.01 Hz (low) / 523 Hz (high)\n- Modulation oscillator waveshape Triangle\n- Modulation oscillator modulation f.m. osc.\n- Modulation (index) 0 · index 0.00\n- Gate 2 source mod osc: mod osc, Gate 2 mode select: combination, Gate 2 LEVEL processing 6 · 60%, Gate 2 LEVEL 0 · 0%. channel B 3.\n- Gate 2 mode select combination\n- Gate 2 LEVEL processing 6 · 60%\n- Gate 2 LEVEL 0 · 0%\n- channel B 3\n- Patch envelope 2 to LEVEL 2 input\n- Listen for: a faint, bright ring two octaves above each knock.",
+          "why": "The modulation oscillator at four to one, following the keys, struck through Gate 2 by envelope 2. Cord.\n- Modulation oscillator range high: high, Modulation oscillator KEYBOARD: on, Modulation oscillator FREQUENCY 6.4 · 523 Hz, Modulation oscillator waveshape: triangle, Modulation oscillator modulation: f.m. osc., Modulation (index) 0 · index 0.00.\n- Modulation oscillator KEYBOARD on\n- Modulation oscillator FREQUENCY 6.42 · 6.01 Hz (low) / 523 Hz (high)\n- Modulation oscillator waveshape Triangle\n- Modulation oscillator modulation f.m. osc.\n- Modulation (index) 0 · index 0.00\n- Gate 2 source mod osc: mod osc, Gate 2 mode select: combination, Gate 2 LEVEL processing 6 · 60%, Gate 2 LEVEL 0 · 0%.\n- Gate 2 mode select combination\n- Gate 2 LEVEL processing 6 · 60%\n- Gate 2 LEVEL 0 · 0%\n- channel B 3\n- Patch envelope 2 to LEVEL 2 input\n- Listen for: a faint, bright ring two octaves above each knock.",
           "set": {
             "mosc.range": "high",
             "mosc.kbd": true,
@@ -6007,7 +6007,7 @@
         {
           "title": "Every hammer different",
           "module": "mod",
-          "why": "A new random voltage on each pulse; random 1 into TIMBRE. Cord.\n- Random TRIGGER SOURCE pulser: pulser. TIMBRE processing 3 · 30%.\n- TIMBRE processing 3 · 30%\n- Patch random 1 to TIMBRE input\n- Listen for: the strikes glinting, some bright, some soft.",
+          "why": "A new random voltage on each pulse; random 1 into TIMBRE. Cord.\n- Random TRIGGER SOURCE pulser\n- TIMBRE processing 3 · 30%\n- Patch random 1 to TIMBRE input\n- Listen for: the strikes glinting, some bright, some soft.",
           "set": {
             "rvs.trig": "pulser",
             "cosc.timbreCv": 3
@@ -6894,7 +6894,7 @@
         {
           "title": "An octave rank through Gate 2",
           "module": "filter",
-          "why": "The modulation oscillator an octave up, a square following the keys, through Gate 2; envelope 2 into LEVEL 2. Cord.\n- Modulation oscillator range high: high, Modulation oscillator KEYBOARD: on, Modulation oscillator FREQUENCY 4.7 · 261 Hz, Modulation oscillator waveshape: square, Modulation oscillator modulation: f.m. osc., Modulation (index) 0 · index 0.00.\n- Modulation oscillator KEYBOARD on\n- Modulation oscillator FREQUENCY 4.68 · 2.91 Hz (low) / 261 Hz (high)\n- Modulation oscillator waveshape Square\n- Modulation oscillator modulation f.m. osc.\n- Modulation (index) 0 · index 0.00\n- Gate 2 source mod osc: mod osc, Gate 2 mode select: voltage cntrld amp, Gate 2 LEVEL processing 8 · 80%, Gate 2 LEVEL 0 · 0%. channel B 3.\n- Gate 2 mode select voltage cntrld amp\n- Gate 2 LEVEL processing 8 · 80%\n- Gate 2 LEVEL 0 · 0%\n- channel B 3\n- Patch envelope 2 to LEVEL 2 input\n- Listen for: every note doubled an octave up, brighter and more organ-like.",
+          "why": "The modulation oscillator an octave up, a square following the keys, through Gate 2; envelope 2 into LEVEL 2. Cord.\n- Modulation oscillator range high: high, Modulation oscillator KEYBOARD: on, Modulation oscillator FREQUENCY 4.7 · 261 Hz, Modulation oscillator waveshape: square, Modulation oscillator modulation: f.m. osc., Modulation (index) 0 · index 0.00.\n- Modulation oscillator KEYBOARD on\n- Modulation oscillator FREQUENCY 4.68 · 2.91 Hz (low) / 261 Hz (high)\n- Modulation oscillator waveshape Square\n- Modulation oscillator modulation f.m. osc.\n- Modulation (index) 0 · index 0.00\n- Gate 2 source mod osc: mod osc, Gate 2 mode select: voltage cntrld amp, Gate 2 LEVEL processing 8 · 80%, Gate 2 LEVEL 0 · 0%.\n- Gate 2 mode select voltage cntrld amp\n- Gate 2 LEVEL processing 8 · 80%\n- Gate 2 LEVEL 0 · 0%\n- channel B 3\n- Patch envelope 2 to LEVEL 2 input\n- Listen for: every note doubled an octave up, brighter and more organ-like.",
           "set": {
             "mosc.range": "high",
             "mosc.kbd": true,
@@ -7173,7 +7173,7 @@
         {
           "title": "Chance picks the colour",
           "module": "mod",
-          "why": "New random voltages on each touch; random 1 into TIMBRE. Cord.\n- Random TRIGGER SOURCE keybd: keybd. TIMBRE processing 4 · 40%.\n- TIMBRE processing 4 · 40%\n- Patch random 1 to TIMBRE input\n- Listen for: each note a different shade, pure to glassy.",
+          "why": "New random voltages on each touch; random 1 into TIMBRE. Cord.\n- Random TRIGGER SOURCE keybd\n- TIMBRE processing 4 · 40%\n- Patch random 1 to TIMBRE input\n- Listen for: each note a different shade, pure to glassy.",
           "set": {
             "rvs.trig": "kbd",
             "cosc.timbreCv": 4

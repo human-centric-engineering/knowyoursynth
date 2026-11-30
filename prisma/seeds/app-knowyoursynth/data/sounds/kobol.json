@@ -771,7 +771,7 @@
         {
           "title": "Filter just above the note",
           "module": "filter",
-          "why": "The VCF (voltage-controlled filter) sits just above the note, softening the noise so it stays under the tone. ADS 2, the filter envelope (attack, decay, sustain), adds a little extra breath at the start of each note. KEYB CTRL 1 (100 %): the cutoff follows the notes, so the breath stays even across the range.\n- VCF frequency 5.6 · 766 Hz\n- Resonance 1.5: lower lets less breath through and the tone gets softer; higher lets more hiss in.\n- Keyboard control 1 · 100 %\n- ADS control 0.8 · +1.1 oct: right of centre, a small opening on each note.\n- ADS 2 attack 3 · 12 ms: a 12 ms rise and a 100 ms fall. A quick puff that settles most of the way back.\n- ADS 2 decay 5.5 · 100 ms\n- ADS 2 sustain 7\n- Listen for: a small chiff of breath at the start of each note, then a steadier tone.",
+          "why": "The VCF (voltage-controlled filter) sits just above the note, softening the noise so it stays under the tone. ADS 2, the filter envelope (attack, decay, sustain), adds a little extra breath at the start of each note. KEYB CTRL 1 (100 %): the cutoff follows the notes, so the breath stays even across the range.\n- VCF frequency 5.6 · 766 Hz\n- Resonance 1.5: lower lets less breath through and the tone gets softer; higher lets more hiss in.\n- Keyboard control 1 · 100 %\n- ADS control 0.8 · +1.1 oct: right of centre, a small opening on each note.\n- ADS 2 attack 3 · 12 ms\n- ADS 2 decay 5.5 · 100 ms\n- ADS 2 sustain 7: a 12 ms rise and a 100 ms fall. A quick puff that settles most of the way back.\n- Listen for: a small chiff of breath at the start of each note, then a steadier tone.",
           "set": {
             "vcf.freq": 5.6,
             "vcf.res": 1.5,
@@ -936,7 +936,7 @@
         {
           "title": "Open filter, held notes",
           "module": "filter",
-          "why": "The VCF (voltage-controlled filter) is left open and the loudness held, so nothing gets in the way of the trill.\n- VCF frequency 7.2 · 2.3 kHz\n- Resonance 1: fairly open, so both pitches stay bright and clear.\n- ADS control 0 · off: no filter envelope, so the tone does not change during the note.\n- ADS 1 attack 1 · 2 ms: ADS 1 is the loudness envelope (attack, decay, sustain). A 2 ms start, full level while held, and DECAY working as a 65 ms release.\n- ADS 1 decay 5 · 65 ms\n- ADS 1 sustain 10\n- Keyboard control 1 · 100 %\n- Listen for: an even trill for as long as you hold the key. The LFO runs freely, so a new note can start on either pitch.",
+          "why": "The VCF (voltage-controlled filter) is left open and the loudness held, so nothing gets in the way of the trill.\n- VCF frequency 7.2 · 2.3 kHz\n- Resonance 1: fairly open, so both pitches stay bright and clear.\n- ADS control 0 · off: no filter envelope, so the tone does not change during the note.\n- ADS 1 attack 1 · 2 ms\n- ADS 1 decay 5 · 65 ms\n- ADS 1 sustain 10: ADS 1 is the loudness envelope (attack, decay, sustain). A 2 ms start, full level while held, and DECAY working as a 65 ms release.\n- Keyboard control 1 · 100 %\n- Listen for: an even trill for as long as you hold the key. The LFO runs freely, so a new note can start on either pitch.",
           "set": {
             "vcf.freq": 7.2,
             "vcf.res": 1,
@@ -1023,7 +1023,7 @@
         {
           "title": "Blip envelopes",
           "module": "env",
-          "why": "Both ADS (attack, decay, sustain) envelopes lose their sustain, so each note is a short blip however long the key is held. ADS 2 moves the filter; ADS 1 the loudness.\n- ADS control 2.8 · +3.9 oct: ADS 2 pings the cutoff nearly four octaves up on each note.\n- ADS 2 attack 1 · 2 ms: a 2 ms rise and a 39 ms fall. A very short, bright flick. Turn DECAY slowly while a pattern plays to change the brightness of every blip.\n- ADS 2 decay 4.4 · 39 ms\n- ADS 2 sustain 0\n- ADS 1 attack 1 · 2 ms: a 2 ms rise and a 65 ms fall. Each note lasts only as long as its decay. Keep it shorter than the gap between notes so they stay separate.\n- ADS 1 decay 5 · 65 ms\n- ADS 1 sustain 0\n- Listen for: short, bright blips with a resonant tick at the front, whatever the note length.",
+          "why": "Both ADS (attack, decay, sustain) envelopes lose their sustain, so each note is a short blip however long the key is held. ADS 2 moves the filter; ADS 1 the loudness.\n- ADS control 2.8 · +3.9 oct: ADS 2 pings the cutoff nearly four octaves up on each note.\n- ADS 2 attack 1 · 2 ms: a 2 ms rise and a 39 ms fall. A very short, bright flick. Turn DECAY slowly while a pattern plays to change the brightness of every blip.\n- ADS 2 decay 4.4 · 39 ms\n- ADS 2 sustain 0\n- ADS 1 attack 1 · 2 ms\n- ADS 1 decay 5 · 65 ms\n- ADS 1 sustain 0: a 2 ms rise and a 65 ms fall. Each note lasts only as long as its decay. Keep it shorter than the gap between notes so they stay separate.\n- Listen for: short, bright blips with a resonant tick at the front, whatever the note length.",
           "set": {
             "vcf.env": 2.8,
             "ads2.attack": 1,
@@ -1098,7 +1098,7 @@
         {
           "title": "A struck envelope",
           "module": "env",
-          "why": "ADS 2, an ADS (attack, decay, sustain) envelope, now shapes both the pulse width and the filter, like a struck note that starts nasal and settles.\n- ADS 2 attack 1 · 2 ms: a 2 ms rise and a 150 ms fall. A fast strike, then the width relaxes over about 150 ms to a low held level.\n- ADS 2 decay 6 · 150 ms\n- ADS 2 sustain 2\n- ADS control 1.5 · +2.1 oct: the same envelope opens the filter about two octaves on the strike, and closes it again as it falls.\n- VCF frequency 5.5 · 715 Hz\n- Resonance 1: the VCF (voltage-controlled filter) rests fairly low, taking the edge off the thin pulse.\n- Keyboard control 1 · 100 %\n- Listen for: each note starts thin and nasal and relaxes into a rounder tone. Flip the PWM switch to LFO and the sweep is gone.",
+          "why": "ADS 2, an ADS (attack, decay, sustain) envelope, now shapes both the pulse width and the filter, like a struck note that starts nasal and settles.\n- ADS 2 attack 1 · 2 ms\n- ADS 2 decay 6 · 150 ms\n- ADS 2 sustain 2: a 2 ms rise and a 150 ms fall. A fast strike, then the width relaxes over about 150 ms to a low held level.\n- ADS control 1.5 · +2.1 oct: the same envelope opens the filter about two octaves on the strike, and closes it again as it falls.\n- VCF frequency 5.5 · 715 Hz\n- Resonance 1: the VCF (voltage-controlled filter) rests fairly low, taking the edge off the thin pulse.\n- Keyboard control 1 · 100 %\n- Listen for: each note starts thin and nasal and relaxes into a rounder tone. Flip the PWM switch to LFO and the sweep is gone.",
           "set": {
             "ads2.attack": 1,
             "ads2.decay": 6,
@@ -1193,7 +1193,7 @@
         {
           "title": "Dark and resonant",
           "module": "filter",
-          "why": "The VCF (voltage-controlled filter) goes low with resonance, so the shape change is heard as a slow sweep. ADS 1, the loudness envelope, gets a soft start.\n- VCF frequency 4.6 · 384 Hz: dark, cutting most of the buzz.\n- Resonance 5: a clear peak at the cutoff. It picks out harmonics as VCO 2 changes shape, so the movement sounds like a slow filter sweep.\n- ADS control 0 · off: no filter envelope.\n- ADS 1 attack 5 · 65 ms: a soft fade-in when the gate opens, then full level for as long as the voltage processor holds it.\n- ADS 1 sustain 10\n- Keyboard control 1 · 100 %\n- Listen for: a dark, slowly moving drone with a ringing edge that rises and falls.",
+          "why": "The VCF (voltage-controlled filter) goes low with resonance, so the shape change is heard as a slow sweep. ADS 1, the loudness envelope, gets a soft start.\n- VCF frequency 4.6 · 384 Hz: dark, cutting most of the buzz.\n- Resonance 5: a clear peak at the cutoff. It picks out harmonics as VCO 2 changes shape, so the movement sounds like a slow filter sweep.\n- ADS control 0 · off: no filter envelope.\n- ADS 1 attack 5 · 65 ms\n- ADS 1 sustain 10: a soft fade-in when the gate opens, then full level for as long as the voltage processor holds it.\n- Keyboard control 1 · 100 %\n- Listen for: a dark, slowly moving drone with a ringing edge that rises and falls.",
           "set": {
             "vcf.freq": 4.6,
             "vcf.res": 5,
@@ -1268,7 +1268,7 @@
         {
           "title": "Short, bright notes",
           "module": "amp",
-          "why": "The VCF (voltage-controlled filter) is part open and follows the swoop, and ADS 1 makes each zap short. KEYB CTRL 1 (100 %): keyboard control. CV IN also drives the filter tracking, so the cutoff follows the swooping pitch and the zap stays bright all the way down.\n- VCF frequency 6.5 · 1.4 kHz\n- Resonance 3: a fairly bright filter with a slight ring.\n- Keyboard control 1 · 100 %\n- ADS 1 attack 1 · 2 ms: a 2 ms rise and a 180 ms fall. ADS 1 is the loudness envelope. Each note fades out over about 180 ms, even if held.\n- ADS 1 decay 6.2 · 180 ms\n- ADS 1 sustain 0\n- Listen for: short, bright zaps. Turn KEYB CTRL to 0 and the tail goes dull as the pitch drops.",
+          "why": "The VCF (voltage-controlled filter) is part open and follows the swoop, and ADS 1 makes each zap short. KEYB CTRL 1 (100 %): keyboard control. CV IN also drives the filter tracking, so the cutoff follows the swooping pitch and the zap stays bright all the way down.\n- VCF frequency 6.5 · 1.4 kHz\n- Resonance 3: a fairly bright filter with a slight ring.\n- Keyboard control 1 · 100 %\n- ADS 1 attack 1 · 2 ms\n- ADS 1 decay 6.2 · 180 ms\n- ADS 1 sustain 0: a 2 ms rise and a 180 ms fall. ADS 1 is the loudness envelope. Each note fades out over about 180 ms, even if held.\n- Listen for: short, bright zaps. Turn KEYB CTRL to 0 and the tail goes dull as the pitch drops.",
           "set": {
             "vcf.freq": 6.5,
             "vcf.res": 3,
@@ -1332,7 +1332,7 @@
         {
           "title": "A bold filter",
           "module": "filter",
-          "why": "The VCF (voltage-controlled filter) sits part way up, and ADS 2, the filter envelope (attack, decay, sustain), adds a bite to each note.\n- VCF frequency 5.2 · 581 Hz\n- Resonance 2.5: a warm resting tone with a slight edge.\n- ADS control 1.8 · +2.5 oct: the bite, about two and a half octaves of opening at the peak.\n- ADS 2 attack 1 · 2 ms: a 2 ms rise and a 110 ms fall. The opening is instant and falls back in about a tenth of a second.\n- ADS 2 decay 5.6 · 110 ms\n- ADS 2 sustain 4: settles under half way, so held notes keep some brightness.\n- Keyboard control 1 · 100 %\n- Listen for: a brassy bite at the start of each note. Turn ADS CONTROL to 0 and the lead goes flat and dull.",
+          "why": "The VCF (voltage-controlled filter) sits part way up, and ADS 2, the filter envelope (attack, decay, sustain), adds a bite to each note.\n- VCF frequency 5.2 · 581 Hz\n- Resonance 2.5: a warm resting tone with a slight edge.\n- ADS control 1.8 · +2.5 oct: the bite, about two and a half octaves of opening at the peak.\n- ADS 2 attack 1 · 2 ms\n- ADS 2 decay 5.6 · 110 ms: a 2 ms rise and a 110 ms fall. The opening is instant and falls back in about a tenth of a second.\n- ADS 2 sustain 4: settles under half way, so held notes keep some brightness.\n- Keyboard control 1 · 100 %\n- Listen for: a brassy bite at the start of each note. Turn ADS CONTROL to 0 and the lead goes flat and dull.",
           "set": {
             "vcf.freq": 5.2,
             "vcf.res": 2.5,
@@ -1412,7 +1412,7 @@
         {
           "title": "Short envelopes",
           "module": "amp",
-          "why": "Both ADS (attack, decay, sustain) envelopes are made very short with no sustain, so each note becomes a crack. ADS 1 sets the loudness; ADS 2 flicks the filter.\n- ADS 1 attack 1 · 2 ms: a 2 ms rise and a 92 ms fall. The length of the crack, under a tenth of a second.\n- ADS 1 decay 5.4 · 92 ms\n- ADS 1 sustain 0\n- ADS 2 attack 1 · 2 ms: a 2 ms rise and a 46 ms fall. A quicker flick than the loudness, so the very front is brightest.\n- ADS 2 decay 4.6 · 46 ms\n- ADS 2 sustain 0\n- ADS control 2 · +2.8 oct: how far that flick opens the filter.\n- VCF frequency 7 · 2.0 kHz\n- Resonance 1.5: fairly open, so the rattle stays bright.\n- Keyboard control 1 · 100 %\n- Listen for: a short, snappy hit with no tail. Lengthen ADS 1 DECAY for a looser, ringing snare.",
+          "why": "Both ADS (attack, decay, sustain) envelopes are made very short with no sustain, so each note becomes a crack. ADS 1 sets the loudness; ADS 2 flicks the filter.\n- ADS 1 attack 1 · 2 ms: a 2 ms rise and a 92 ms fall. The length of the crack, under a tenth of a second.\n- ADS 1 decay 5.4 · 92 ms\n- ADS 1 sustain 0\n- ADS 2 attack 1 · 2 ms\n- ADS 2 decay 4.6 · 46 ms\n- ADS 2 sustain 0: a 2 ms rise and a 46 ms fall. A quicker flick than the loudness, so the very front is brightest.\n- ADS control 2 · +2.8 oct: how far that flick opens the filter.\n- VCF frequency 7 · 2.0 kHz\n- Resonance 1.5: fairly open, so the rattle stays bright.\n- Keyboard control 1 · 100 %\n- Listen for: a short, snappy hit with no tail. Lengthen ADS 1 DECAY for a looser, ringing snare.",
           "set": {
             "ads1.attack": 1,
             "ads1.decay": 5.4,
@@ -1564,7 +1564,7 @@
         {
           "title": "A bell envelope",
           "module": "amp",
-          "why": "The VCF (voltage-controlled filter) is left fairly open, and ADS 1, the loudness envelope (attack, decay, sustain), is shaped like a struck bell.\n- VCF frequency 7.5 · 2.8 kHz\n- Resonance 0: open enough for the metallic overtones to come through, with no added peak.\n- ADS control 0 · off: no filter envelope.\n- ADS 1 attack 1 · 2 ms: instant, like a strike.\n- ADS 1 decay 8 · 840 ms: a long fade to silence even while held. DECAY is also the release.\n- ADS 1 sustain 0\n- Keyboard control 1 · 100 %\n- Listen for: a struck clang that rings away over nearly a second.",
+          "why": "The VCF (voltage-controlled filter) is left fairly open, and ADS 1, the loudness envelope (attack, decay, sustain), is shaped like a struck bell.\n- VCF frequency 7.5 · 2.8 kHz\n- Resonance 0: open enough for the metallic overtones to come through, with no added peak.\n- ADS control 0 · off: no filter envelope.\n- ADS 1 attack 1 · 2 ms: instant, like a strike.\n- ADS 1 decay 8 · 840 ms\n- ADS 1 sustain 0: a long fade to silence even while held. DECAY is also the release.\n- Keyboard control 1 · 100 %\n- Listen for: a struck clang that rings away over nearly a second.",
           "set": {
             "vcf.freq": 7.5,
             "vcf.res": 0,
@@ -1726,7 +1726,7 @@
         {
           "title": "A piano-like fade",
           "module": "amp",
-          "why": "The VCF (voltage-controlled filter) is set to let the ding through, and ADS 1, the loudness envelope, makes every note fade by itself like a struck key. KEYB CTRL 1 (100 %): keyboard control; the cutoff follows the notes so high keys are not dulled.\n- VCF frequency 6.6 · 1.5 kHz\n- Resonance 0: open enough for the ding. Lower it for a darker, felt-hammer piano.\n- Keyboard control 1 · 100 %\n- ADS 1 attack 1 · 2 ms: an instant strike.\n- ADS 1 decay 9 · 2.0 s: the note fades over about two seconds even if held. DECAY is also the release, so it rings on after you let go.\n- ADS 1 sustain 0\n- Listen for: a Rhodes-like shape: a ding, a round body and a long fade.",
+          "why": "The VCF (voltage-controlled filter) is set to let the ding through, and ADS 1, the loudness envelope, makes every note fade by itself like a struck key. KEYB CTRL 1 (100 %): keyboard control; the cutoff follows the notes so high keys are not dulled.\n- VCF frequency 6.6 · 1.5 kHz\n- Resonance 0: open enough for the ding. Lower it for a darker, felt-hammer piano.\n- Keyboard control 1 · 100 %\n- ADS 1 attack 1 · 2 ms: an instant strike.\n- ADS 1 decay 9 · 2.0 s\n- ADS 1 sustain 0: the note fades over about two seconds even if held. DECAY is also the release, so it rings on after you let go.\n- Listen for: a Rhodes-like shape: a ding, a round body and a long fade.",
           "set": {
             "vcf.freq": 6.6,
             "vcf.res": 0,
@@ -1820,7 +1820,7 @@
         {
           "title": "Open filter, falling notes",
           "module": "amp",
-          "why": "The VCF (voltage-controlled filter) only trims the fizz, since the waveform does the shaping. ADS 1, the loudness envelope, lets each note sink while it is held. KEYB CTRL 1 (100 %): keyboard control; the cutoff follows the notes so the tone is even across the keys.\n- VCF frequency 6.8 · 1.8 kHz\n- Resonance 1: fairly open, taking off only the harshest top of the bark.\n- Keyboard control 1 · 100 %\n- ADS 1 attack 1 · 2 ms: an instant strike.\n- ADS 1 decay 8.6 · 1.4 s: the note falls over more than a second to a quiet hum, as on a real reed piano. DECAY is also the release.\n- ADS 1 sustain 1.5\n- Listen for: bark, fall, then a quiet tail on held chords.",
+          "why": "The VCF (voltage-controlled filter) only trims the fizz, since the waveform does the shaping. ADS 1, the loudness envelope, lets each note sink while it is held. KEYB CTRL 1 (100 %): keyboard control; the cutoff follows the notes so the tone is even across the keys.\n- VCF frequency 6.8 · 1.8 kHz\n- Resonance 1: fairly open, taking off only the harshest top of the bark.\n- Keyboard control 1 · 100 %\n- ADS 1 attack 1 · 2 ms: an instant strike.\n- ADS 1 decay 8.6 · 1.4 s\n- ADS 1 sustain 1.5: the note falls over more than a second to a quiet hum, as on a real reed piano. DECAY is also the release.\n- Listen for: bark, fall, then a quiet tail on held chords.",
           "set": {
             "vcf.freq": 6.8,
             "vcf.res": 1,
@@ -1891,7 +1891,7 @@
         {
           "title": "A long ring",
           "module": "amp",
-          "why": "The VCF (voltage-controlled filter) keeps the tone soft, and ADS 1, the loudness envelope (attack, decay, sustain), makes each note ring and fade by itself.\n- VCF frequency 6.5 · 1.4 kHz\n- Resonance 0: gentle, with no peak.\n- Keyboard control 1 · 100 %\n- ADS control 0 · off: the cutoff follows the notes, and there is no filter envelope.\n- ADS 1 attack 1 · 2 ms: a mallet strike.\n- ADS 1 decay 9.3 · 2.6 s: each note rings for two or three seconds and fades, held or not. DECAY is also the release.\n- ADS 1 sustain 0\n- Listen for: a long, even ring after each note.",
+          "why": "The VCF (voltage-controlled filter) keeps the tone soft, and ADS 1, the loudness envelope (attack, decay, sustain), makes each note ring and fade by itself.\n- VCF frequency 6.5 · 1.4 kHz\n- Resonance 0: gentle, with no peak.\n- Keyboard control 1 · 100 %\n- ADS control 0 · off: the cutoff follows the notes, and there is no filter envelope.\n- ADS 1 attack 1 · 2 ms: a mallet strike.\n- ADS 1 decay 9.3 · 2.6 s\n- ADS 1 sustain 0: each note rings for two or three seconds and fades, held or not. DECAY is also the release.\n- Listen for: a long, even ring after each note.",
           "set": {
             "vcf.freq": 6.5,
             "vcf.res": 0,
@@ -1989,7 +1989,7 @@
         {
           "title": "A filter that closes as the string rings",
           "module": "filter",
-          "why": "ADS 2, the filter envelope (attack, decay, sustain), opens the VCF (voltage-controlled filter) at the start of each note and lets it close slowly, the way a string loses its upper tones first. KEYB CTRL 1 (100 %): keyboard control; high notes stay as bright as low ones.\n- VCF frequency 4.8 · 441 Hz\n- Resonance 1: the filter rests fairly low.\n- Keyboard control 1 · 100 %\n- ADS control 2.2 · +3.1 oct: right of centre, so each pluck opens the filter about three octaves. Lower gives a nylon-string softness, higher a metallic pick.\n- ADS 2 attack 1 · 2 ms: a 2 ms rise and a 710 ms fall. Bright at once, dulling over most of a second.\n- ADS 2 decay 7.8 · 710 ms\n- ADS 2 sustain 0\n- Listen for: each note starting bright and mellowing as it rings.",
+          "why": "ADS 2, the filter envelope (attack, decay, sustain), opens the VCF (voltage-controlled filter) at the start of each note and lets it close slowly, the way a string loses its upper tones first. KEYB CTRL 1 (100 %): keyboard control; high notes stay as bright as low ones.\n- VCF frequency 4.8 · 441 Hz\n- Resonance 1: the filter rests fairly low.\n- Keyboard control 1 · 100 %\n- ADS control 2.2 · +3.1 oct: right of centre, so each pluck opens the filter about three octaves. Lower gives a nylon-string softness, higher a metallic pick.\n- ADS 2 attack 1 · 2 ms\n- ADS 2 decay 7.8 · 710 ms\n- ADS 2 sustain 0: a 2 ms rise and a 710 ms fall. Bright at once, dulling over most of a second.\n- Listen for: each note starting bright and mellowing as it rings.",
           "set": {
             "vcf.freq": 4.8,
             "vcf.res": 1,
@@ -2084,7 +2084,7 @@
         {
           "title": "A short ping",
           "module": "amp",
-          "why": "The VCF (voltage-controlled filter) is left open and ADS 1, the loudness envelope (attack, decay, sustain), makes each note a tiny ping.\n- VCF frequency 7.5 · 2.8 kHz\n- Resonance 0: open, with no peak. KEYB CTRL at 1 (100 %) keeps it even across the keys.\n- Keyboard control 1 · 100 %\n- ADS 1 attack 1 · 2 ms: an instant pluck.\n- ADS 1 decay 8.2 · 1000 ms: each tooth rings for about a second and dies away, held or not.\n- ADS 1 sustain 0\n- Listen for: short, tinkling pings. Play a slow tune high on the keyboard.",
+          "why": "The VCF (voltage-controlled filter) is left open and ADS 1, the loudness envelope (attack, decay, sustain), makes each note a tiny ping.\n- VCF frequency 7.5 · 2.8 kHz\n- Resonance 0: open, with no peak. KEYB CTRL at 1 (100 %) keeps it even across the keys.\n- Keyboard control 1 · 100 %\n- ADS 1 attack 1 · 2 ms: an instant pluck.\n- ADS 1 decay 8.2 · 1000 ms\n- ADS 1 sustain 0: each tooth rings for about a second and dies away, held or not.\n- Listen for: short, tinkling pings. Play a slow tune high on the keyboard.",
           "set": {
             "vcf.freq": 7.5,
             "vcf.res": 0,
@@ -2173,7 +2173,7 @@
         {
           "title": "A bell’s fade",
           "module": "amp",
-          "why": "The VCF (voltage-controlled filter) and both ADS (attack, decay, sustain) envelopes turn the tone into a struck bell. ADS 2 closes the filter as the note rings, so the shimmer fades before the tone does.\n- VCF frequency 5.5 · 715 Hz\n- Resonance 0: a fairly low resting cutoff with no peak. KEYB CTRL at 1 (100 %) makes it follow the keys.\n- Keyboard control 1 · 100 %\n- ADS control 2.5 · +3.5 oct: how bright the strike is.\n- ADS 2 attack 1 · 2 ms: a 2 ms rise and a 1.2 s fall. Bright on the strike, closing over a second or so.\n- ADS 2 decay 8.4 · 1.2 s\n- ADS 2 sustain 0\n- ADS 1 attack 1 · 2 ms: a 2 ms rise and a 3.3 s fall. ADS 1 is the loudness; the bell rings for about three seconds.\n- ADS 1 decay 9.6 · 3.3 s\n- ADS 1 sustain 0\n- Listen for: a bright, clangy strike that mellows into a pure tone as it fades.",
+          "why": "The VCF (voltage-controlled filter) and both ADS (attack, decay, sustain) envelopes turn the tone into a struck bell. ADS 2 closes the filter as the note rings, so the shimmer fades before the tone does.\n- VCF frequency 5.5 · 715 Hz\n- Resonance 0: a fairly low resting cutoff with no peak. KEYB CTRL at 1 (100 %) makes it follow the keys.\n- Keyboard control 1 · 100 %\n- ADS control 2.5 · +3.5 oct: how bright the strike is.\n- ADS 2 attack 1 · 2 ms: a 2 ms rise and a 1.2 s fall. Bright on the strike, closing over a second or so.\n- ADS 2 decay 8.4 · 1.2 s\n- ADS 2 sustain 0\n- ADS 1 attack 1 · 2 ms\n- ADS 1 decay 9.6 · 3.3 s\n- ADS 1 sustain 0: a 2 ms rise and a 3.3 s fall. ADS 1 is the loudness; the bell rings for about three seconds.\n- Listen for: a bright, clangy strike that mellows into a pure tone as it fades.",
           "set": {
             "vcf.freq": 5.5,
             "vcf.res": 0,
@@ -2256,7 +2256,7 @@
         {
           "title": "A resonant knock",
           "module": "filter",
-          "why": "The VCF (voltage-controlled filter) gets resonance and full key tracking, and ADS 2, the filter envelope (attack, decay, sustain), flicks it open for a moment: the mallet. KEYB CTRL 1 (100 %): keyboard control; the resonant peak follows the keys, so the knock stays in tune.\n- VCF frequency 4.6 · 384 Hz: a low, dark resting tone.\n- Resonance 5.5: a ringing peak that gives the hollow knock. More makes it sound like a tuned log drum.\n- Keyboard control 1 · 100 %\n- ADS control 2.6 · +3.6 oct: how far each strike opens the filter.\n- ADS 2 attack 1 · 2 ms: a 2 ms rise and a 110 ms fall. Open for about a tenth of a second. Shorter sounds like a softer mallet.\n- ADS 2 decay 5.6 · 110 ms\n- ADS 2 sustain 0\n- Listen for: a round, woody knock at the front of each note.",
+          "why": "The VCF (voltage-controlled filter) gets resonance and full key tracking, and ADS 2, the filter envelope (attack, decay, sustain), flicks it open for a moment: the mallet. KEYB CTRL 1 (100 %): keyboard control; the resonant peak follows the keys, so the knock stays in tune.\n- VCF frequency 4.6 · 384 Hz: a low, dark resting tone.\n- Resonance 5.5: a ringing peak that gives the hollow knock. More makes it sound like a tuned log drum.\n- Keyboard control 1 · 100 %\n- ADS control 2.6 · +3.6 oct: how far each strike opens the filter.\n- ADS 2 attack 1 · 2 ms\n- ADS 2 decay 5.6 · 110 ms\n- ADS 2 sustain 0: a 2 ms rise and a 110 ms fall. Open for about a tenth of a second. Shorter sounds like a softer mallet.\n- Listen for: a round, woody knock at the front of each note.",
           "set": {
             "vcf.freq": 4.6,
             "vcf.res": 5.5,
@@ -2334,7 +2334,7 @@
         {
           "title": "A soft thump",
           "module": "filter",
-          "why": "The VCF (voltage-controlled filter) sits low, and ADS 2, the filter envelope (attack, decay, sustain), opens it a little on each note: the thump of a finger on the string. KEYB CTRL 1 (100 %): keyboard control; the cutoff follows the notes.\n- VCF frequency 4.2 · 291 Hz\n- Resonance 1.5: dark, with a hint of peak.\n- Keyboard control 1 · 100 %\n- ADS control 1.6 · +2.2 oct: the size of the thump.\n- ADS 2 attack 1 · 2 ms: a 2 ms rise and a 260 ms fall. Opens instantly and closes over about a quarter of a second, nearly back to where it started.\n- ADS 2 decay 6.6 · 260 ms\n- ADS 2 sustain 0.5\n- Listen for: a soft thump at the start of each note, then a rounder tone.",
+          "why": "The VCF (voltage-controlled filter) sits low, and ADS 2, the filter envelope (attack, decay, sustain), opens it a little on each note: the thump of a finger on the string. KEYB CTRL 1 (100 %): keyboard control; the cutoff follows the notes.\n- VCF frequency 4.2 · 291 Hz\n- Resonance 1.5: dark, with a hint of peak.\n- Keyboard control 1 · 100 %\n- ADS control 1.6 · +2.2 oct: the size of the thump.\n- ADS 2 attack 1 · 2 ms\n- ADS 2 decay 6.6 · 260 ms\n- ADS 2 sustain 0.5: a 2 ms rise and a 260 ms fall. Opens instantly and closes over about a quarter of a second, nearly back to where it started.\n- Listen for: a soft thump at the start of each note, then a rounder tone.",
           "set": {
             "vcf.freq": 4.2,
             "vcf.res": 1.5,
@@ -2421,7 +2421,7 @@
         {
           "title": "A rounded pluck",
           "module": "filter",
-          "why": "The VCF (voltage-controlled filter) sits low, and ADS 2, the filter envelope (attack, decay, sustain), opens it on each note and lets it close: a rounded pluck. KEYB CTRL 1 (100 %): keyboard control; the arpeggio stays even across the keys.\n- VCF frequency 4.4 · 334 Hz\n- Resonance 3: the dark tail once the pluck has closed, with a slight ring.\n- Keyboard control 1 · 100 %\n- ADS control 2 · +2.8 oct: how bright each pluck is.\n- ADS 2 attack 1 · 2 ms: a 2 ms rise and a 430 ms fall. Bright at once, closing over about half a second.\n- ADS 2 decay 7.2 · 430 ms\n- ADS 2 sustain 0\n- Listen for: a soft pluck on each note that darkens as it goes.",
+          "why": "The VCF (voltage-controlled filter) sits low, and ADS 2, the filter envelope (attack, decay, sustain), opens it on each note and lets it close: a rounded pluck. KEYB CTRL 1 (100 %): keyboard control; the arpeggio stays even across the keys.\n- VCF frequency 4.4 · 334 Hz\n- Resonance 3: the dark tail once the pluck has closed, with a slight ring.\n- Keyboard control 1 · 100 %\n- ADS control 2 · +2.8 oct: how bright each pluck is.\n- ADS 2 attack 1 · 2 ms\n- ADS 2 decay 7.2 · 430 ms\n- ADS 2 sustain 0: a 2 ms rise and a 430 ms fall. Bright at once, closing over about half a second.\n- Listen for: a soft pluck on each note that darkens as it goes.",
           "set": {
             "vcf.freq": 4.4,
             "vcf.res": 3,
@@ -2690,7 +2690,7 @@
         {
           "title": "Soft filter, gentle loudness",
           "module": "amp",
-          "why": "The VCF (voltage-controlled filter) sits low, and ADS 1, the loudness envelope, gives a soft start and a long release. KEYB CTRL 1 (100 %): keyboard control; the cutoff follows the notes.\n- VCF frequency 5.5 · 715 Hz\n- Resonance 1: fairly dark, so the sawtooth comes in warm rather than harsh.\n- Keyboard control 1 · 100 %\n- ADS 1 attack 6.5 · 230 ms: a soft fade-in.\n- ADS 1 decay 9 · 2.0 s: full level while held, then a two-second release.\n- ADS 1 sustain 10\n- Listen for: short notes stay soft and pure; only held notes bloom.",
+          "why": "The VCF (voltage-controlled filter) sits low, and ADS 1, the loudness envelope, gives a soft start and a long release. KEYB CTRL 1 (100 %): keyboard control; the cutoff follows the notes.\n- VCF frequency 5.5 · 715 Hz\n- Resonance 1: fairly dark, so the sawtooth comes in warm rather than harsh.\n- Keyboard control 1 · 100 %\n- ADS 1 attack 6.5 · 230 ms: a soft fade-in.\n- ADS 1 decay 9 · 2.0 s\n- ADS 1 sustain 10: full level while held, then a two-second release.\n- Listen for: short notes stay soft and pure; only held notes bloom.",
           "set": {
             "vcf.freq": 5.5,
             "vcf.res": 1,
@@ -2763,7 +2763,7 @@
         {
           "title": "A bowed filter",
           "module": "filter",
-          "why": "The VCF (voltage-controlled filter) sits fairly low, and ADS 2, the filter envelope (attack, decay, sustain), opens it a little as the bow bites. KEYB CTRL 0.8 (80 %): keyboard control; the cutoff mostly follows the notes, so high notes are slightly mellower.\n- VCF frequency 4.6 · 384 Hz\n- Resonance 2: the warmth of the tone. Higher is closer to a viola or violin.\n- Keyboard control 0.8 · 80 %\n- ADS control 1.2 · +1.7 oct: a modest opening on each note.\n- ADS 2 attack 6.8 · 300 ms: a slowish rise, like the bow biting.\n- ADS 2 decay 8 · 840 ms: settles most of the way back, so held notes keep some edge.\n- ADS 2 sustain 6\n- Listen for: each note brightening slightly just after it starts.",
+          "why": "The VCF (voltage-controlled filter) sits fairly low, and ADS 2, the filter envelope (attack, decay, sustain), opens it a little as the bow bites. KEYB CTRL 0.8 (80 %): keyboard control; the cutoff mostly follows the notes, so high notes are slightly mellower.\n- VCF frequency 4.6 · 384 Hz\n- Resonance 2: the warmth of the tone. Higher is closer to a viola or violin.\n- Keyboard control 0.8 · 80 %\n- ADS control 1.2 · +1.7 oct: a modest opening on each note.\n- ADS 2 attack 6.8 · 300 ms: a slowish rise, like the bow biting.\n- ADS 2 decay 8 · 840 ms\n- ADS 2 sustain 6: settles most of the way back, so held notes keep some edge.\n- Listen for: each note brightening slightly just after it starts.",
           "set": {
             "vcf.freq": 4.6,
             "vcf.res": 2,
@@ -2857,7 +2857,7 @@
         {
           "title": "A dark, slowly opening filter",
           "module": "filter",
-          "why": "The VCF (voltage-controlled filter) sits low and ADS 2, the filter envelope (attack, decay, sustain), opens it slowly, so each note warms up after it starts. KEYB CTRL 1 (100 %): keyboard control; the cutoff follows the notes.\n- VCF frequency 3.8 · 221 Hz\n- Resonance 1: dark, which gives the sense of distance. Lower sounds further away.\n- Keyboard control 1 · 100 %\n- ADS control 1.8 · +2.5 oct: how much each note brightens.\n- ADS 2 attack 6.8 · 300 ms: the slow warm-up.\n- ADS 2 decay 8 · 840 ms: settles half way back, so held notes stay partly open.\n- ADS 2 sustain 5\n- Listen for: a muffled start that swells brighter over about a third of a second.",
+          "why": "The VCF (voltage-controlled filter) sits low and ADS 2, the filter envelope (attack, decay, sustain), opens it slowly, so each note warms up after it starts. KEYB CTRL 1 (100 %): keyboard control; the cutoff follows the notes.\n- VCF frequency 3.8 · 221 Hz\n- Resonance 1: dark, which gives the sense of distance. Lower sounds further away.\n- Keyboard control 1 · 100 %\n- ADS control 1.8 · +2.5 oct: how much each note brightens.\n- ADS 2 attack 6.8 · 300 ms: the slow warm-up.\n- ADS 2 decay 8 · 840 ms\n- ADS 2 sustain 5: settles half way back, so held notes stay partly open.\n- Listen for: a muffled start that swells brighter over about a third of a second.",
           "set": {
             "vcf.freq": 3.8,
             "vcf.res": 1,
@@ -2871,7 +2871,7 @@
         {
           "title": "A soft breath in",
           "module": "amp",
-          "why": "ADS 1, the loudness envelope, gives a soft breath into each note, and the LFO (low-frequency oscillator) adds a slight vibrato.\n- ADS 1 attack 6.4 · 220 ms: about a fifth of a second of fade-in.\n- ADS 1 decay 8 · 840 ms: full level while held and a soft release, as DECAY is also the release.\n- ADS 1 sustain 10\n- LFO waveform Triangle\n- LFO rate 6.3 · 3.31 Hz: a slow, smooth waver.\n- LFO volume 0.8 · 8 %: just enough vibrato to sound played. The LFO is wired to both VCOs’ pitch.\n- Listen for: notes that swell in and sound distant and alive.",
+          "why": "ADS 1, the loudness envelope, gives a soft breath into each note, and the LFO (low-frequency oscillator) adds a slight vibrato.\n- ADS 1 attack 6.4 · 220 ms: about a fifth of a second of fade-in.\n- ADS 1 decay 8 · 840 ms\n- ADS 1 sustain 10: full level while held and a soft release, as DECAY is also the release.\n- LFO waveform Triangle\n- LFO rate 6.3 · 3.31 Hz: a slow, smooth waver.\n- LFO volume 0.8 · 8 %: just enough vibrato to sound played. The LFO is wired to both VCOs’ pitch.\n- Listen for: notes that swell in and sound distant and alive.",
           "set": {
             "ads1.attack": 6.4,
             "ads1.decay": 8,
@@ -2961,7 +2961,7 @@
         {
           "title": "Breathe and sing",
           "module": "amp",
-          "why": "ADS 1, the loudness envelope (attack, decay, sustain), gives a slow breath in, and the LFO (low-frequency oscillator) is the singer’s vibrato.\n- ADS 1 attack 7 · 360 ms: a slow start, like a singer easing in.\n- ADS 1 decay 8.5 · 1.3 s: full level while held, then a long release.\n- ADS 1 sustain 10\n- LFO waveform Triangle\n- LFO rate 6.7 · 4.79 Hz: a natural vibrato speed.\n- LFO volume 1.4 · 14 %: the vibrato depth on the VCO’s pitch.\n- Listen for: a slow melody that sounds sung. Leave gaps between phrases, as a singer would breathe.",
+          "why": "ADS 1, the loudness envelope (attack, decay, sustain), gives a slow breath in, and the LFO (low-frequency oscillator) is the singer’s vibrato.\n- ADS 1 attack 7 · 360 ms: a slow start, like a singer easing in.\n- ADS 1 decay 8.5 · 1.3 s\n- ADS 1 sustain 10: full level while held, then a long release.\n- LFO waveform Triangle\n- LFO rate 6.7 · 4.79 Hz: a natural vibrato speed.\n- LFO volume 1.4 · 14 %: the vibrato depth on the VCO’s pitch.\n- Listen for: a slow melody that sounds sung. Leave gaps between phrases, as a singer would breathe.",
           "set": {
             "ads1.attack": 7,
             "ads1.decay": 8.5,
@@ -3182,7 +3182,7 @@
         {
           "title": "Short pulses",
           "module": "env",
-          "why": "Both ADS (attack, decay, sustain) envelopes get no attack, a short decay and no sustain, so each note is a pulse of the same length.\n- ADS 2 attack 1 · 2 ms: a 2 ms rise and a 46 ms fall. A quick filter push at the front of every note.\n- ADS 2 decay 4.6 · 46 ms\n- ADS 2 sustain 0\n- ADS 1 attack 1 · 2 ms: a 2 ms rise and a 150 ms fall. ADS 1 is the loudness. Each note lasts about 150 ms, however long the key is held.\n- ADS 1 decay 6 · 150 ms\n- ADS 1 sustain 0\n- Listen for: firm, even pulses. Change ADS 1 DECAY to make them shorter or longer.",
+          "why": "Both ADS (attack, decay, sustain) envelopes get no attack, a short decay and no sustain, so each note is a pulse of the same length.\n- ADS 2 attack 1 · 2 ms: a 2 ms rise and a 46 ms fall. A quick filter push at the front of every note.\n- ADS 2 decay 4.6 · 46 ms\n- ADS 2 sustain 0\n- ADS 1 attack 1 · 2 ms\n- ADS 1 decay 6 · 150 ms\n- ADS 1 sustain 0: a 2 ms rise and a 150 ms fall. ADS 1 is the loudness. Each note lasts about 150 ms, however long the key is held.\n- Listen for: firm, even pulses. Change ADS 1 DECAY to make them shorter or longer.",
           "set": {
             "ads2.attack": 1,
             "ads2.decay": 4.6,
@@ -3411,7 +3411,7 @@
         {
           "title": "A dark filter",
           "module": "filter",
-          "why": "The VCF (voltage-controlled filter) goes low with some resonance, and ADS 2, the filter envelope (attack, decay, sustain), opens it a little as each note swells in. KEYB CTRL 0.8 (80 %): keyboard control; the cutoff mostly follows the notes.\n- VCF frequency 4.6 · 384 Hz\n- Resonance 3: dark and slightly murky, so VCO 2’s change is heard as thickening and thinning rather than a sweep.\n- Keyboard control 0.8 · 80 %\n- ADS control 1 · +1.4 oct: a small opening on each note.\n- ADS 2 attack 7.5 · 550 ms: a 550 ms rise and a 2.0 s fall. A slow rise, then an easy settle.\n- ADS 2 decay 9 · 2.0 s\n- ADS 2 sustain 6\n- Listen for: each note opening gently over half a second.",
+          "why": "The VCF (voltage-controlled filter) goes low with some resonance, and ADS 2, the filter envelope (attack, decay, sustain), opens it a little as each note swells in. KEYB CTRL 0.8 (80 %): keyboard control; the cutoff mostly follows the notes.\n- VCF frequency 4.6 · 384 Hz\n- Resonance 3: dark and slightly murky, so VCO 2’s change is heard as thickening and thinning rather than a sweep.\n- Keyboard control 0.8 · 80 %\n- ADS control 1 · +1.4 oct: a small opening on each note.\n- ADS 2 attack 7.5 · 550 ms\n- ADS 2 decay 9 · 2.0 s\n- ADS 2 sustain 6: a 550 ms rise and a 2.0 s fall. A slow rise, then an easy settle.\n- Listen for: each note opening gently over half a second.",
           "set": {
             "vcf.freq": 4.6,
             "vcf.res": 3,

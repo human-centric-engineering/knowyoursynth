@@ -11122,7 +11122,7 @@
         {
           "title": "Tone mod on both oscillators",
           "module": "osc",
-          "why": "Both oscillators go to tone mod, the Neutron’s own wave at the far left of SHAPE: two sawtooths added together, with WIDTH setting how far apart they start. Moving WIDTH later will make each oscillator sound like two detuned saws.\n- OSC MIX 0 · OSC 1 50% · OSC 2 50%\n- SHAPE (osc 1) 0 · tone mod\n- SHAPE (osc 2) 0 · tone mod: WIDTH only works strongly here. Turn to 2 (plain saw) and the shimmer later stops.\n- WIDTH (osc 1) 1.7 · 20% duty\n- WIDTH (osc 2) 2.4 · 27% duty: the sawtooths a fifth and a quarter of a cycle apart, a little different on each, so the two oscillators colour the sound differently. Near 5 the note loses its bottom octave.\n- RANGE (osc 1) 8'\n- RANGE (osc 2) 8': same octave, equal blend on the crossfader.\n- PARAPHONIC lit: two held keys each get their own oscillator, sharing one filter, for two-note chords.\n- Listen for: a bright, buzzy, still tone. The movement comes next.",
+          "why": "Both oscillators go to tone mod, the Neutron’s own wave at the far left of SHAPE: two sawtooths added together, with WIDTH setting how far apart they start. Moving WIDTH later will make each oscillator sound like two detuned saws.\n- OSC MIX 0 · OSC 1 50% · OSC 2 50%: same octave, equal blend on the crossfader.\n- SHAPE (osc 1) 0 · tone mod\n- SHAPE (osc 2) 0 · tone mod: WIDTH only works strongly here. Turn to 2 (plain saw) and the shimmer later stops.\n- WIDTH (osc 1) 1.7 · 20% duty\n- WIDTH (osc 2) 2.4 · 27% duty: the sawtooths a fifth and a quarter of a cycle apart, a little different on each, so the two oscillators colour the sound differently. Near 5 the note loses its bottom octave.\n- RANGE (osc 1) 8'\n- RANGE (osc 2) 8'\n- PARAPHONIC lit: two held keys each get their own oscillator, sharing one filter, for two-note chords.\n- Listen for: a bright, buzzy, still tone. The movement comes next.",
           "set": {
             "osc.mix": 0,
             "osc1.shape": 0,
@@ -11225,7 +11225,7 @@
         {
           "title": "A soft synced oscillator",
           "module": "osc",
-          "why": "OSC SYNC (hard sync) makes Oscillator 2 restart each time Oscillator 1 does, so it always plays Oscillator 1’s pitch and its own tuning sets which harmonics stand out: a fixed peak, like a vowel. With soft waves instead of saws, the sync sounds sung, not torn. SHAPE osc 2 3.6 (triangle towards sine).\n- OSC MIX 2 · OSC 1 30% · OSC 2 70%\n- SHAPE (osc 1) 4 · sine: a plain sine for body and pitch.\n- RANGE (osc 1) 8'\n- SHAPE (osc 2) 3.6 · triangle → sine 60%: mostly sine, which keeps the sync soft. Towards 2 (saw) it becomes the familiar tearing sync lead.\n- RANGE (osc 2) ±10 OCT\n- TUNE (osc 2) 1 · +2.4 st: press RANGE until all three lamps light. TUNE 1 here is about an octave up, putting the peak on the second and third harmonics. Higher moves the vowel from “oo” towards “ee”.\n- OSC SYNC lit: mostly the synced oscillator.\n- Listen for: a round, vocal “oo” tone at the pitch you play.",
+          "why": "OSC SYNC (hard sync) makes Oscillator 2 restart each time Oscillator 1 does, so it always plays Oscillator 1’s pitch and its own tuning sets which harmonics stand out: a fixed peak, like a vowel. With soft waves instead of saws, the sync sounds sung, not torn. SHAPE osc 2 3.6 (triangle towards sine).\n- OSC MIX 2 · OSC 1 30% · OSC 2 70%: mostly the synced oscillator.\n- SHAPE (osc 1) 4 · sine: a plain sine for body and pitch.\n- RANGE (osc 1) 8'\n- SHAPE (osc 2) 3.6 · triangle → sine 60%: mostly sine, which keeps the sync soft. Towards 2 (saw) it becomes the familiar tearing sync lead.\n- RANGE (osc 2) ±10 OCT\n- TUNE (osc 2) 1 · +2.4 st: press RANGE until all three lamps light. TUNE 1 here is about an octave up, putting the peak on the second and third harmonics. Higher moves the vowel from “oo” towards “ee”.\n- OSC SYNC lit\n- Listen for: a round, vocal “oo” tone at the pitch you play.",
           "set": {
             "osc.mix": 2,
             "osc1.shape": 4,
@@ -11442,7 +11442,7 @@
         {
           "title": "Two mellow oscillators, one per note",
           "module": "osc",
-          "why": "Two warm oscillators, one per note. With PARAPHONIC on, each oscillator takes one of two held keys, which is what later lets each voice glide on its own path. SHAPE osc 1 2.6, osc 2 2.8 (saw towards triangle).\n- OSC MIX 0 · OSC 1 50% · OSC 2 50%\n- SHAPE (osc 1) 2.6 · saw → triangle 60%\n- SHAPE (osc 2) 2.8 · saw → triangle 80%: warm, with some edge left.\n- RANGE (osc 1) 8'\n- RANGE (osc 2) 8': same octave, equal blend on the crossfader.\n- PARAPHONIC lit: two notes at once, sharing one filter and one envelope.\n- Listen for: hold a two-note chord and hear both notes, one on each oscillator.",
+          "why": "Two warm oscillators, one per note. With PARAPHONIC on, each oscillator takes one of two held keys, which is what later lets each voice glide on its own path. SHAPE osc 1 2.6, osc 2 2.8 (saw towards triangle).\n- OSC MIX 0 · OSC 1 50% · OSC 2 50%: same octave, equal blend on the crossfader.\n- SHAPE (osc 1) 2.6 · saw → triangle 60%\n- SHAPE (osc 2) 2.8 · saw → triangle 80%: warm, with some edge left.\n- RANGE (osc 1) 8'\n- RANGE (osc 2) 8'\n- PARAPHONIC lit: two notes at once, sharing one filter and one envelope.\n- Listen for: hold a two-note chord and hear both notes, one on each oscillator.",
           "set": {
             "osc.mix": 0,
             "osc1.shape": 2.6,
@@ -12134,7 +12134,7 @@
         {
           "title": "A warm blend of sawtooth and triangle",
           "module": "osc",
-          "why": "A warm blend of saw and triangle gives a tone with some edge but no buzz, like a steel guitar through a clean amplifier. SHAPE osc 1 2.6 (saw towards triangle).\n- OSC MIX 0 · OSC 1 50% · OSC 2 50%\n- SHAPE (osc 1) 2.6 · saw → triangle 60%: some edge. Towards saw is brighter, more like an overdriven steel.\n- RANGE (osc 1) 8'\n- TUNE (osc 1) 0 · 0 st\n- SHAPE (osc 2) 3 · triangle\n- RANGE (osc 2) 8': same octave, equal blend on the crossfader.\n- TUNE (osc 2) 0.03 · +0.1 st: a triangle a few cents sharp, for slow beating.\n- Listen for: a warm, slightly shimmering tone.",
+          "why": "A warm blend of saw and triangle gives a tone with some edge but no buzz, like a steel guitar through a clean amplifier. SHAPE osc 1 2.6 (saw towards triangle).\n- OSC MIX 0 · OSC 1 50% · OSC 2 50%: same octave, equal blend on the crossfader.\n- SHAPE (osc 1) 2.6 · saw → triangle 60%: some edge. Towards saw is brighter, more like an overdriven steel.\n- RANGE (osc 1) 8'\n- TUNE (osc 1) 0 · 0 st\n- SHAPE (osc 2) 3 · triangle\n- RANGE (osc 2) 8'\n- TUNE (osc 2) 0.03 · +0.1 st: a triangle a few cents sharp, for slow beating.\n- Listen for: a warm, slightly shimmering tone.",
           "set": {
             "osc.mix": 0,
             "osc1.shape": 2.6,

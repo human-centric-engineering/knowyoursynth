@@ -1058,7 +1058,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res':
             'lower lets less breath through and the tone gets softer; higher lets more hiss in.',
           'vcf.env': 'right of centre, a small opening on each note.',
-          'ads2.attack':
+          'ads2.sustain':
             'a 12 ms rise and a 100 ms fall. A quick puff that settles most of the way back.',
         },
         listen: 'a small chiff of breath at the start of each note, then a steadier tone.',
@@ -1273,7 +1273,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcf.res': 'fairly open, so both pitches stay bright and clear.',
           'vcf.env': 'no filter envelope, so the tone does not change during the note.',
-          'ads1.attack':
+          'ads1.sustain':
             'ADS 1 is the loudness envelope (attack, decay, sustain). A 2 ms start, full level while held, and DECAY working as a 65 ms release.',
         },
         listen:
@@ -1382,7 +1382,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.env': 'ADS 2 pings the cutoff nearly four octaves up on each note.',
           'ads2.attack':
             'a 2 ms rise and a 39 ms fall. A very short, bright flick. Turn DECAY slowly while a pattern plays to change the brightness of every blip.',
-          'ads1.attack':
+          'ads1.sustain':
             'a 2 ms rise and a 65 ms fall. Each note lasts only as long as its decay. Keep it shorter than the gap between notes so they stay separate.',
         },
         listen: 'short, bright blips with a resonant tick at the front, whatever the note length.',
@@ -1476,7 +1476,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.kbd': 1,
         },
         notes: {
-          'ads2.attack':
+          'ads2.sustain':
             'a 2 ms rise and a 150 ms fall. A fast strike, then the width relaxes over about 150 ms to a low held level.',
           'vcf.env':
             'the same envelope opens the filter about two octaves on the strike, and closes it again as it falls.',
@@ -1611,7 +1611,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res':
             'a clear peak at the cutoff. It picks out harmonics as VCO 2 changes shape, so the movement sounds like a slow filter sweep.',
           'vcf.env': 'no filter envelope.',
-          'ads1.attack':
+          'ads1.sustain':
             'a soft fade-in when the gate opens, then full level for as long as the voltage processor holds it.',
         },
         listen: 'a dark, slowly moving drone with a ringing edge that rises and falls.',
@@ -1704,7 +1704,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'vcf.res': 'a fairly bright filter with a slight ring.',
-          'ads1.attack':
+          'ads1.sustain':
             'a 2 ms rise and a 180 ms fall. ADS 1 is the loudness envelope. Each note fades out over about 180 ms, even if held.',
         },
         listen:
@@ -1783,7 +1783,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcf.res': 'a warm resting tone with a slight edge.',
           'vcf.env': 'the bite, about two and a half octaves of opening at the peak.',
-          'ads2.attack':
+          'ads2.decay':
             'a 2 ms rise and a 110 ms fall. The opening is instant and falls back in about a tenth of a second.',
           'ads2.sustain': 'settles under half way, so held notes keep some brightness.',
         },
@@ -1891,7 +1891,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'ads1.attack':
             'a 2 ms rise and a 92 ms fall. The length of the crack, under a tenth of a second.',
-          'ads2.attack':
+          'ads2.sustain':
             'a 2 ms rise and a 46 ms fall. A quicker flick than the loudness, so the very front is brightest.',
           'vcf.env': 'how far that flick opens the filter.',
           'vcf.res': 'fairly open, so the rattle stays bright.',
@@ -2090,7 +2090,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'open enough for the metallic overtones to come through, with no added peak.',
           'vcf.env': 'no filter envelope.',
           'ads1.attack': 'instant, like a strike.',
-          'ads1.decay': 'a long fade to silence even while held. DECAY is also the release.',
+          'ads1.sustain': 'a long fade to silence even while held. DECAY is also the release.',
         },
         listen: 'a struck clang that rings away over nearly a second.',
       },
@@ -2302,7 +2302,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcf.res': 'open enough for the ding. Lower it for a darker, felt-hammer piano.',
           'ads1.attack': 'an instant strike.',
-          'ads1.decay':
+          'ads1.sustain':
             'the note fades over about two seconds even if held. DECAY is also the release, so it rings on after you let go.',
         },
         listen: 'a Rhodes-like shape: a ding, a round body and a long fade.',
@@ -2429,7 +2429,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcf.res': 'fairly open, taking off only the harshest top of the bark.',
           'ads1.attack': 'an instant strike.',
-          'ads1.decay':
+          'ads1.sustain':
             'the note falls over more than a second to a quiet hum, as on a real reed piano. DECAY is also the release.',
         },
         listen: 'bark, fall, then a quiet tail on held chords.',
@@ -2516,7 +2516,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'gentle, with no peak.',
           'vcf.env': 'the cutoff follows the notes, and there is no filter envelope.',
           'ads1.attack': 'a mallet strike.',
-          'ads1.decay':
+          'ads1.sustain':
             'each note rings for two or three seconds and fades, held or not. DECAY is also the release.',
         },
         listen: 'a long, even ring after each note.',
@@ -2646,7 +2646,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'the filter rests fairly low.',
           'vcf.env':
             'right of centre, so each pluck opens the filter about three octaves. Lower gives a nylon-string softness, higher a metallic pick.',
-          'ads2.attack':
+          'ads2.sustain':
             'a 2 ms rise and a 710 ms fall. Bright at once, dulling over most of a second.',
         },
         listen: 'each note starting bright and mellowing as it rings.',
@@ -2765,7 +2765,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcf.res': 'open, with no peak. KEYB CTRL at 1 (100 %) keeps it even across the keys.',
           'ads1.attack': 'an instant pluck.',
-          'ads1.decay': 'each tooth rings for about a second and dies away, held or not.',
+          'ads1.sustain': 'each tooth rings for about a second and dies away, held or not.',
         },
         listen: 'short, tinkling pings. Play a slow tune high on the keyboard.',
       },
@@ -2889,7 +2889,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.env': 'how bright the strike is.',
           'ads2.attack':
             'a 2 ms rise and a 1.2 s fall. Bright on the strike, closing over a second or so.',
-          'ads1.attack':
+          'ads1.sustain':
             'a 2 ms rise and a 3.3 s fall. ADS 1 is the loudness; the bell rings for about three seconds.',
         },
         listen: 'a bright, clangy strike that mellows into a pure tone as it fades.',
@@ -2984,7 +2984,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res':
             'a ringing peak that gives the hollow knock. More makes it sound like a tuned log drum.',
           'vcf.env': 'how far each strike opens the filter.',
-          'ads2.attack':
+          'ads2.sustain':
             'a 2 ms rise and a 110 ms fall. Open for about a tenth of a second. Shorter sounds like a softer mallet.',
         },
         listen: 'a round, woody knock at the front of each note.',
@@ -3080,7 +3080,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcf.res': 'dark, with a hint of peak.',
           'vcf.env': 'the size of the thump.',
-          'ads2.attack':
+          'ads2.sustain':
             'a 2 ms rise and a 260 ms fall. Opens instantly and closes over about a quarter of a second, nearly back to where it started.',
         },
         listen: 'a soft thump at the start of each note, then a rounder tone.',
@@ -3186,7 +3186,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcf.res': 'the dark tail once the pluck has closed, with a slight ring.',
           'vcf.env': 'how bright each pluck is.',
-          'ads2.attack':
+          'ads2.sustain':
             'a 2 ms rise and a 430 ms fall. Bright at once, closing over about half a second.',
         },
         listen: 'a soft pluck on each note that darkens as it goes.',
@@ -3536,7 +3536,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcf.res': 'fairly dark, so the sawtooth comes in warm rather than harsh.',
           'ads1.attack': 'a soft fade-in.',
-          'ads1.decay': 'full level while held, then a two-second release.',
+          'ads1.sustain': 'full level while held, then a two-second release.',
         },
         listen: 'short notes stay soft and pure; only held notes bloom.',
       },
@@ -3624,7 +3624,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'the warmth of the tone. Higher is closer to a viola or violin.',
           'vcf.env': 'a modest opening on each note.',
           'ads2.attack': 'a slowish rise, like the bow biting.',
-          'ads2.decay': 'settles most of the way back, so held notes keep some edge.',
+          'ads2.sustain': 'settles most of the way back, so held notes keep some edge.',
         },
         listen: 'each note brightening slightly just after it starts.',
       },
@@ -3745,7 +3745,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'dark, which gives the sense of distance. Lower sounds further away.',
           'vcf.env': 'how much each note brightens.',
           'ads2.attack': 'the slow warm-up.',
-          'ads2.decay': 'settles half way back, so held notes stay partly open.',
+          'ads2.sustain': 'settles half way back, so held notes stay partly open.',
         },
         listen: 'a muffled start that swells brighter over about a third of a second.',
       },
@@ -3763,7 +3763,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'ads1.attack': 'about a fifth of a second of fade-in.',
-          'ads1.decay': 'full level while held and a soft release, as DECAY is also the release.',
+          'ads1.sustain': 'full level while held and a soft release, as DECAY is also the release.',
           'lfo.rate': 'a slow, smooth waver.',
           'lfo.volume':
             'just enough vibrato to sound played. The LFO is wired to both VCOs’ pitch.',
@@ -3877,7 +3877,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'ads1.attack': 'a slow start, like a singer easing in.',
-          'ads1.decay': 'full level while held, then a long release.',
+          'ads1.sustain': 'full level while held, then a long release.',
           'lfo.rate': 'a natural vibrato speed.',
           'lfo.volume': 'the vibrato depth on the VCO’s pitch.',
         },
@@ -4151,7 +4151,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'ads2.attack':
             'a 2 ms rise and a 46 ms fall. A quick filter push at the front of every note.',
-          'ads1.attack':
+          'ads1.sustain':
             'a 2 ms rise and a 150 ms fall. ADS 1 is the loudness. Each note lasts about 150 ms, however long the key is held.',
         },
         listen: 'firm, even pulses. Change ADS 1 DECAY to make them shorter or longer.',
@@ -4454,7 +4454,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res':
             'dark and slightly murky, so VCO 2’s change is heard as thickening and thinning rather than a sweep.',
           'vcf.env': 'a small opening on each note.',
-          'ads2.attack': 'a 550 ms rise and a 2.0 s fall. A slow rise, then an easy settle.',
+          'ads2.sustain': 'a 550 ms rise and a 2.0 s fall. A slow rise, then an easy settle.',
         },
         listen: 'each note opening gently over half a second.',
       },

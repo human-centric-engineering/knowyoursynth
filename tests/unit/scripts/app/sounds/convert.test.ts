@@ -526,6 +526,45 @@ describe('toStepSpec', () => {
     expect(toStepSpec(t5, st, at(t5, st)).spec.notes).toEqual({ 'env1.dest': 'Osc 1.' });
   });
 
+  it('drops a note that repeats its readout’s own tail, and a sentence that is another control’s readout', () => {
+    const vcs3 = defOf('ems-vcs3');
+    const st: PresetStep = {
+      title: 'Env',
+      module: 'env',
+      why: 'Env.\n- Envelope OFF 10 · manual: waits for a key: each note held.\n- Filter FREQUENCY 6.8: a woody knock. Filter LEVEL 8 · 1.3 V.',
+      set: { 'env.off': 10, 'vcf.freq': 6.8, 'vcf.level': 8 },
+    };
+    const notes = toStepSpec(vcs3, st, at(vcs3, st)).spec.notes ?? {};
+    expect(notes['env.off']).toBe('each note held.');
+    expect(notes['vcf.freq']).toBe('a woody knock.');
+  });
+
+  it('puts a note on the control given right before its colon', () => {
+    const vcs3 = defOf('ems-vcs3');
+    const st: PresetStep = {
+      title: 'Shape',
+      module: 'osc',
+      why: 'Shape.\n- Oscillator 1 FREQUENCY 6, SHAPE 6.2: just off centre.',
+      set: { 'osc1.freq': 6, 'osc1.shape': 6.2 },
+    };
+    expect(toStepSpec(vcs3, st, at(vcs3, st)).spec.notes).toEqual({
+      'osc1.shape': 'just off centre.',
+    });
+  });
+
+  it('reads a hint as the hand spells it only as a label (Low-pass, not low)', () => {
+    const k2 = defOf('k2');
+    const label: PresetStep = {
+      title: 'Cut',
+      module: 'filter',
+      why: 'Cut.\n- Low-pass CUTOFF 3.2: dark',
+      set: { 'lpf.cutoff': 3.2 },
+    };
+    expect(toStepSpec(k2, label, at(k2, label)).moved).toEqual([]);
+    const prose: PresetStep = { ...label, why: 'Cut.\n- CUTOFF 3.2 (low)' };
+    expect(toStepSpec(k2, prose, at(k2, prose)).moved).toEqual(['CUTOFF 3.2 (low)']);
+  });
+
   it('takes prose that opens with A for prose, not a shorthand label', () => {
     const cs80 = defOf('cs-80');
     const st: PresetStep = {
