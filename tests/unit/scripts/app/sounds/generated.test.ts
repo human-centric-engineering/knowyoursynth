@@ -154,10 +154,26 @@ describe('write.ts', () => {
     expect(written.size).toBe(0);
   });
 
+  it('refuses a registered synth whose sounds are not written from specs', async () => {
+    const { writeLibrary } = await import('@/scripts/app/sounds/write');
+    // a synth with a definition but no spec module: the Crema, taken out of the list write.ts reads for the test
+    const { GENERATED: list } = await import('@/scripts/app/sounds/generated');
+    const crema = list.crema;
+    delete list.crema;
+    try {
+      await expect(writeLibrary('crema')).rejects.toThrow(
+        'crema is not a synth whose sounds are written from specs'
+      );
+    } finally {
+      list.crema = crema;
+    }
+    expect(written.size).toBe(0);
+  });
+
   it('refuses a synth whose sounds are not written from specs', async () => {
     const { writeLibrary } = await import('@/scripts/app/sounds/write');
-    await expect(writeLibrary('jupiter-8')).rejects.toThrow(
-      'jupiter-8 is not a synth whose sounds are written from specs'
+    await expect(writeLibrary('no-such-synth')).rejects.toThrow(
+      'no-such-synth is not a synth whose sounds are written from specs'
     );
     expect(written.size).toBe(0);
   });
@@ -172,10 +188,10 @@ describe('write.ts as a command', () => {
   });
 
   it('prints the error and exits 1 for a synth it cannot write', async () => {
-    const { exit, error, done } = await runAsCommand('write', ['jupiter-8']);
+    const { exit, error, done } = await runAsCommand('write', ['no-such-synth']);
     await done;
     await vi.waitFor(() => expect(exit).toHaveBeenCalledWith(1));
-    expect(String(error.mock.calls[0]?.[0])).toContain('jupiter-8 is not a synth');
+    expect(String(error.mock.calls[0]?.[0])).toContain('no-such-synth is not a synth');
   });
 });
 

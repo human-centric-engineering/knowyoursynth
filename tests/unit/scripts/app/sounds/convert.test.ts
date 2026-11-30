@@ -317,6 +317,83 @@ describe('toStepSpec', () => {
     expect(toStepSpec(cs80, cut, at(cs80, cut)).moved).toEqual(['A 500 ms, D 2.5 s, 1000 Hz']);
   });
 
+  it('reads the panel’s printed shorthand for controls with long names, by their positions', () => {
+    // the Jupiter-4's envelope knobs are named `Loudness envelope attack`…; its panel prints VCA A, D, S, R
+    const j4 = defOf('jupiter-4');
+    const st: PresetStep = {
+      title: 'Short',
+      module: 'amp',
+      why: 'Short.\n- VCA A 0, D 4.5 (280 ms), S 3, R 3.5: a quick note.\n- ENV MOD 5.5: how far.',
+      set: {
+        'env_a.attack': 0,
+        'env_a.decay': 4.5,
+        'env_a.sustain': 3,
+        'env_a.release': 3.5,
+        'vcf.envMod': 5.5,
+      },
+    };
+    const { spec, moved } = toStepSpec(j4, st, at(j4, st));
+    // and `envMod` reads `env mod`
+    expect(spec.notes).toEqual({ 'env_a.release': 'a quick note.', 'vcf.envMod': 'how far.' });
+    expect(moved).toEqual([]);
+  });
+
+  it('takes a line of positions for the envelope it fits best, when both envelopes are set', () => {
+    // `VCA A 0, D 4.5, S 3, R 3.5` matches all four of the loudness envelope's positions, one of the filter's
+    const j4 = defOf('jupiter-4');
+    const st: PresetStep = {
+      title: 'Both',
+      module: 'amp',
+      why: 'Both.\n- VCA A 0, D 4.5, S 3, R 3.5: a quick note.',
+      set: {
+        'env_f.attack': 0,
+        'env_f.decay': 7,
+        'env_a.attack': 0,
+        'env_a.decay': 4.5,
+        'env_a.sustain': 3,
+        'env_a.release': 3.5,
+      },
+    };
+    expect(toStepSpec(j4, st, at(j4, st)).spec.notes).toEqual({ 'env_a.release': 'a quick note.' });
+  });
+
+  it('takes one control given by its label for shorthand, and a figure after about to its rounding', () => {
+    const cs80 = defOf('cs-80');
+    const st: PresetStep = {
+      title: 'One',
+      module: 'filter',
+      why: 'One.\n- D 2.5 s: a slow fall\n- about 2.6 s, D: still',
+      set: { 'ch1.fd': 8 },
+    };
+    const { spec, moved } = toStepSpec(cs80, st, at(cs80, st));
+    expect(spec.notes).toEqual({ 'ch1.fd': 'a slow fall' });
+    // `about 2.6 s` is not the 2.5 s readout's rounding (one place, one unit): the line is kept
+    expect(moved).toEqual(['about 2.6 s, D: still']);
+  });
+
+  it('drops a line that is only a switch’s setting as the panel prints it', () => {
+    const j4 = defOf('jupiter-4');
+    const st: PresetStep = {
+      title: 'Uni',
+      module: 'mode',
+      why: 'Unison.\n- UNISON 1.',
+      set: { 'kbd.assign': 'uni1' },
+    };
+    expect(toStepSpec(j4, st, at(j4, st))).toMatchObject({ spec: { why: 'Unison.' }, moved: [] });
+  });
+
+  it('takes a position only after the control’s own label, not any capital word', () => {
+    // `A 5, D 3` gives the attack's and the decay's positions swapped: each label is the other control's
+    const j4 = defOf('jupiter-4');
+    const st: PresetStep = {
+      title: 'Swap',
+      module: 'amp',
+      why: 'Swap.\n- VCA A 5, D 3: a slow wobble',
+      set: { 'env_a.attack': 3, 'env_a.decay': 5 },
+    };
+    expect(toStepSpec(j4, st, at(j4, st)).moved).toEqual(['VCA A 5, D 3: a slow wobble']);
+  });
+
   it('takes prose that opens with A for prose, not a shorthand label', () => {
     const cs80 = defOf('cs-80');
     const st: PresetStep = {

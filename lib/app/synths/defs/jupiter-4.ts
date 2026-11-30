@@ -26,6 +26,7 @@ import type {
   Control,
   ControlCommon,
   ControlOption,
+  OptionValue,
   ControlValues,
   ContinuousValue,
   Decor,
@@ -59,7 +60,7 @@ import {
 type KnobRest = Omit<ControlCommon, 'id' | 'x' | 'y'> &
   (
     | ({ kind?: 'cont'; def: number } & Partial<Omit<ContinuousValue, 'kind' | 'def'>>)
-    | { kind: 'enum'; options: ControlOption[]; def: string }
+    | { kind: 'enum'; options: ControlOption[]; def: string; fmt?: (v: OptionValue) => string }
   );
 type FaderRest = Omit<ControlCommon, 'id' | 'x' | 'y'> &
   Partial<Omit<ContinuousValue, 'kind'>> &
@@ -732,6 +733,13 @@ controls.push({
 });
 text(252, 510, 'HOLD', 9);
 
+/** The key assignment knob's positions, as printed beside it. */
+const KEY_ASSIGN_NAMES: Record<string, string | undefined> = {
+  uni1: 'UNISON 1',
+  uni2: 'UNISON 2',
+  poly1: 'POLY 1',
+  poly2: 'POLY 2',
+};
 box(306, 520, 412, 524, 'KEY ASSIGNMENT');
 knob('kbd.assign', 413, RY + 2, 16, {
   kind: 'enum',
@@ -746,14 +754,17 @@ knob('kbd.assign', 413, RY + 2, 16, {
     { v: 'poly1', label: '', a: 50 },
     { v: 'poly2', label: '', a: 120 },
   ],
+  // the positions are printed beside the knob (posNames below), so the readout gives their names
+  fmt: (v) => KEY_ASSIGN_NAMES[String(v)] ?? String(v),
   help: 'How keys are given to the four voices. UNISON 1: all four on one key, one note at a time, for a huge lead or bass. UNISON 2: the voices are shared between the keys held. POLY 1 and POLY 2: one voice per key, for chords.',
 });
 
+// the names the readout gives, printed at each position's angle
 posNames(413, RY + 2, 25, [
-  [-120, 'UNISON 1'],
-  [-50, 'UNISON 2'],
-  [50, 'POLY 1'],
-  [120, 'POLY 2'],
+  [-120, KEY_ASSIGN_NAMES.uni1 ?? ''],
+  [-50, KEY_ASSIGN_NAMES.uni2 ?? ''],
+  [50, KEY_ASSIGN_NAMES.poly1 ?? ''],
+  [120, KEY_ASSIGN_NAMES.poly2 ?? ''],
 ]);
 
 box(526, 658, 412, 524, 'PORTAMENTO');

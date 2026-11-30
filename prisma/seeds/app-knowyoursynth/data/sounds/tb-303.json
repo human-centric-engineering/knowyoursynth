@@ -37,7 +37,7 @@
         {
           "title": "A sawtooth, filter half open",
           "module": "osc",
-          "why": "Everything starts with one oscillator. The sawtooth carries every harmonic, so it gives the filter the most to work on.\n- WAVEFORM sawtooth: bright and buzzy.\n- CUT OFF FREQ 3.5: fairly low, so between notes the sound is dark.\n- Listen for: play the riff. It is a dull, plodding bass for now.",
+          "why": "Everything starts with one oscillator. The sawtooth carries every harmonic, so it gives the filter the most to work on.\n- WAVEFORM Sawtooth: bright and buzzy.\n- CUT OFF FREQ 3.5 · 541 Hz: fairly low, so between notes the sound is dark.\n- RESONANCE 2\n- ENV MOD 3\n- DECAY 4 · 500 ms\n- Listen for: play the riff. It is a dull, plodding bass for now.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3.5,
@@ -50,19 +50,26 @@
           "title": "Turn up the resonance",
           "module": "filter",
           "why": "RESONANCE boosts the frequencies at the cutoff point. On the TB-303 that is the squelch.\n- RESONANCE 8: a strong, vocal peak that follows the filter as it moves.\n- Listen for: each note now has a rubbery \"yow\". Turn RESONANCE back to 2 and the line goes plain again.",
-          "set": { "filter.res": 8 }
+          "set": {
+            "filter.res": 8
+          }
         },
         {
           "title": "Let the envelope open it",
           "module": "filter",
-          "why": "ENV MOD sets how far each note opens the filter before DECAY closes it. With high resonance that sweep is the acid sound.\n- ENV MOD 6: a big sweep on every note.\n- DECAY 3.5 (about 450 ms): each note closes fairly quickly, so the line stays tight.\n- Listen for: the squelch gets wider. Turn DECAY up and the notes smear into long \"wows\".",
-          "set": { "filter.envMod": 6, "env.decay": 3.5 }
+          "why": "ENV MOD sets how far each note opens the filter before DECAY closes it. With high resonance that sweep is the acid sound.\n- ENV MOD 6: a big sweep on every note.\n- DECAY 3.5 · 450 ms: each note closes fairly quickly, so the line stays tight.\n- Listen for: the squelch gets wider. Turn DECAY up and the notes smear into long \"wows\".",
+          "set": {
+            "filter.envMod": 6,
+            "env.decay": 3.5
+          }
         },
         {
           "title": "Accents",
           "module": "env",
-          "why": "The riff has accented steps. ACCENT sets how much they stand out: louder, quicker to close, and with an extra sweep of the filter that grows with RESONANCE.\n- ACCENT 7: the accented notes jump out with a sharp shriek.\n- Listen for: the pattern of loud and quiet notes. Turn ACCENT to 0 and the line goes flat.",
-          "set": { "amp.accent": 7 }
+          "why": "The riff has accented steps. ACCENT sets how much they stand out: louder, quicker to close, and with an extra sweep of the filter that grows with RESONANCE.\n- ACCENT (amp) 7: the accented notes jump out with a sharp shriek.\n- Listen for: the pattern of loud and quiet notes. Turn ACCENT to 0 and the line goes flat.",
+          "set": {
+            "amp.accent": 7
+          }
         }
       ],
       "context": {
@@ -119,20 +126,29 @@
         {
           "title": "Square wave",
           "module": "osc",
-          "why": "The square wave has only odd harmonics, which makes it hollow and round compared with the sawtooth.\n- WAVEFORM square.\n- Listen for: play a few low notes. It sounds woody rather than buzzy.",
-          "set": { "osc.wave": "sq" }
+          "why": "The square wave has only odd harmonics, which makes it hollow and round compared with the sawtooth.\n- WAVEFORM Square\n- Listen for: play a few low notes. It sounds woody rather than buzzy.",
+          "set": {
+            "osc.wave": "sq"
+          }
         },
         {
           "title": "A dark, gentle filter",
           "module": "filter",
-          "why": "The filter is kept low with little resonance, so it only rounds the tone.\n- CUT OFF FREQ 3, RESONANCE 1: soft and round.\n- ENV MOD 3, DECAY 3: a small thump at the start of each note.\n- Listen for: a bass that sits under a song instead of shouting over it.",
-          "set": { "filter.cutoff": 3, "filter.res": 1, "filter.envMod": 3, "env.decay": 3 }
+          "why": "The filter is kept low with little resonance, so it only rounds the tone.\n- CUT OFF FREQ 3 · 455 Hz\n- RESONANCE 1: soft and round.\n- ENV MOD 3\n- DECAY 3 · 400 ms: a small thump at the start of each note.\n- Listen for: a bass that sits under a song instead of shouting over it.",
+          "set": {
+            "filter.cutoff": 3,
+            "filter.res": 1,
+            "filter.envMod": 3,
+            "env.decay": 3
+          }
         },
         {
           "title": "Light accents",
           "module": "env",
-          "why": "This riff has no accented steps, so ACCENT only matters if you play with the ACCENT button lit.\n- ACCENT 3: a little extra punch when accents are used.",
-          "set": { "amp.accent": 3 }
+          "why": "This riff has no accented steps, so ACCENT only matters if you play with the ACCENT button lit.\n- ACCENT (amp) 3: a little extra punch when accents are used.",
+          "set": {
+            "amp.accent": 3
+          }
         }
       ],
       "context": {
@@ -188,20 +204,29 @@
         {
           "title": "Sawtooth and a low filter",
           "module": "osc",
-          "why": "The usual acid start: a sawtooth through a filter that is mostly closed.\n- WAVEFORM sawtooth, CUT OFF FREQ 3.\n- Listen for: the riff is dull for now.",
-          "set": { "osc.wave": "saw", "filter.cutoff": 3 }
+          "why": "The usual acid start: a sawtooth through a filter that is mostly closed.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3 · 455 Hz\n- Listen for: the riff is dull for now.",
+          "set": {
+            "osc.wave": "saw",
+            "filter.cutoff": 3
+          }
         },
         {
           "title": "High resonance, long decay",
           "module": "filter",
-          "why": "High resonance makes the filter sing, and a long DECAY lets that song carry through the slides.\n- RESONANCE 9, ENV MOD 5.\n- DECAY 6 (about 800 ms): the filter is still closing when the next note slides in.\n- Listen for: the slid notes run together into one bending wail.",
-          "set": { "filter.res": 9, "filter.envMod": 5, "env.decay": 6 }
+          "why": "High resonance makes the filter sing, and a long DECAY lets that song carry through the slides.\n- RESONANCE 9\n- ENV MOD 5\n- DECAY 6 · 800 ms: the filter is still closing when the next note slides in.\n- Listen for: the slid notes run together into one bending wail.",
+          "set": {
+            "filter.res": 9,
+            "filter.envMod": 5,
+            "env.decay": 6
+          }
         },
         {
           "title": "Strong accents",
           "module": "env",
-          "why": "Accents cut through the long notes with a short, loud, bright hit.\n- ACCENT 8.\n- Listen for: the accented notes snap even though the rest are smeared.",
-          "set": { "amp.accent": 8 }
+          "why": "Accents cut through the long notes with a short, loud, bright hit.\n- ACCENT (amp) 8\n- Listen for: the accented notes snap even though the rest are smeared.",
+          "set": {
+            "amp.accent": 8
+          }
         }
       ],
       "context": {
@@ -257,20 +282,29 @@
         {
           "title": "Closed filter",
           "module": "filter",
-          "why": "The filter starts almost shut, so ordinary notes are just a low thud.\n- CUT OFF FREQ 2, ENV MOD 1.5, DECAY 3.\n- Listen for: a dark, muted pulse.",
-          "set": { "osc.wave": "saw", "filter.cutoff": 2, "filter.envMod": 1.5, "env.decay": 3 }
+          "why": "The filter starts almost shut, so ordinary notes are just a low thud.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2 · 321 Hz\n- ENV MOD 1.5\n- DECAY 3 · 400 ms\n- Listen for: a dark, muted pulse.",
+          "set": {
+            "osc.wave": "saw",
+            "filter.cutoff": 2,
+            "filter.envMod": 1.5,
+            "env.decay": 3
+          }
         },
         {
           "title": "Resonance for the accents",
           "module": "filter",
-          "why": "RESONANCE also sets how far an accent pushes the filter. Raising it makes the accented notes jump much more than the rest.\n- RESONANCE 8.\n- Listen for: the accented steps start to poke out.",
-          "set": { "filter.res": 8 }
+          "why": "RESONANCE also sets how far an accent pushes the filter. Raising it makes the accented notes jump much more than the rest.\n- RESONANCE 8\n- Listen for: the accented steps start to poke out.",
+          "set": {
+            "filter.res": 8
+          }
         },
         {
           "title": "Accent right up",
           "module": "env",
-          "why": "ACCENT at full makes the accented steps much louder and brighter.\n- ACCENT 10.\n- Listen for: a dark line punctuated by sharp yelps.",
-          "set": { "amp.accent": 10 }
+          "why": "ACCENT at full makes the accented steps much louder and brighter.\n- ACCENT (amp) 10\n- Listen for: a dark line punctuated by sharp yelps.",
+          "set": {
+            "amp.accent": 10
+          }
         }
       ],
       "context": {
@@ -322,7 +356,7 @@
         {
           "title": "Sawtooth, filter low",
           "module": "osc",
-          "why": "Start from the plain acid voice: one sawtooth and a filter that is mostly closed.\n- WAVEFORM sawtooth: every harmonic, so the filter has plenty to work on.\n- CUT OFF FREQ 3 (about 450 Hz): dark between notes.\n- Listen for: a dull, thudding line. The tied notes on the first and ninth steps last twice as long as the rest.",
+          "why": "Start from the plain acid voice: one sawtooth and a filter that is mostly closed.\n- WAVEFORM Sawtooth: every harmonic, so the filter has plenty to work on.\n- CUT OFF FREQ 3 · 455 Hz: dark between notes.\n- RESONANCE 3\n- ENV MOD 2\n- DECAY 3 · 400 ms\n- Listen for: a dull, thudding line. The tied notes on the first and ninth steps last twice as long as the rest.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3,
@@ -334,14 +368,20 @@
         {
           "title": "Big sweep, slow close",
           "module": "filter",
-          "why": "High RESONANCE and ENV MOD make each note a wide \"yow\", and a longer DECAY slows the close so you can follow it.\n- RESONANCE 9: a strong peak that rides the sweep.\n- ENV MOD 7: each note opens the filter a long way. It also lowers the resting cutoff a little, so the line is darker between notes.\n- DECAY 5 (about 630 ms): the filter is still closing when the next note starts.\n- Listen for: the tied notes. They open bright and you can hear them close right down before the next note.",
-          "set": { "filter.res": 9, "filter.envMod": 7, "env.decay": 5 }
+          "why": "High RESONANCE and ENV MOD make each note a wide \"yow\", and a longer DECAY slows the close so you can follow it.\n- RESONANCE 9: a strong peak that rides the sweep.\n- ENV MOD 7: each note opens the filter a long way. It also lowers the resting cutoff a little, so the line is darker between notes.\n- DECAY 5 · 630 ms: the filter is still closing when the next note starts.\n- Listen for: the tied notes. They open bright and you can hear them close right down before the next note.",
+          "set": {
+            "filter.res": 9,
+            "filter.envMod": 7,
+            "env.decay": 5
+          }
         },
         {
           "title": "Moderate accents",
           "module": "env",
-          "why": "With ENV MOD this high, every note is already loud and bright, so ACCENT is set in the middle.\n- ACCENT 5: the two accented steps stand out without taking over.\n- Listen for: the jump to the upper C on step 4 is louder and snaps shut quickly. Accented notes close the filter in 0.2 s whatever DECAY says.",
-          "set": { "amp.accent": 5 }
+          "why": "With ENV MOD this high, every note is already loud and bright, so ACCENT is set in the middle.\n- ACCENT (amp) 5: the two accented steps stand out without taking over.\n- Listen for: the jump to the upper C on step 4 is louder and snaps shut quickly. Accented notes close the filter in 0.2 s whatever DECAY says.",
+          "set": {
+            "amp.accent": 5
+          }
         }
       ],
       "context": {
@@ -415,26 +455,37 @@
         {
           "title": "Sawtooth, tight and low",
           "module": "osc",
-          "why": "A sawtooth with the filter low and a short DECAY, so each of the sixteen notes in a bar stays separate.\n- WAVEFORM sawtooth.\n- CUT OFF FREQ 2.5 (about 380 Hz), ENV MOD 3, DECAY 2 (about 320 ms).\n- Listen for: a fast, muffled rolling pulse with octave jumps.",
-          "set": { "osc.wave": "saw", "filter.cutoff": 2.5, "filter.envMod": 3, "env.decay": 2 }
+          "why": "A sawtooth with the filter low and a short DECAY, so each of the sixteen notes in a bar stays separate.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2.5 · 382 Hz\n- ENV MOD 3\n- DECAY 2 · 320 ms\n- Listen for: a fast, muffled rolling pulse with octave jumps.",
+          "set": {
+            "osc.wave": "saw",
+            "filter.cutoff": 2.5,
+            "filter.envMod": 3,
+            "env.decay": 2
+          }
         },
         {
           "title": "Resonance right up",
           "module": "filter",
-          "why": "At full RESONANCE the filter peak is as strong as it goes, so even small filter movement squeals.\n- RESONANCE 10.\n- Listen for: the line turns from a pulse into a chattering whistle on every note.",
-          "set": { "filter.res": 10 }
+          "why": "At full RESONANCE the filter peak is as strong as it goes, so even small filter movement squeals.\n- RESONANCE 10\n- Listen for: the line turns from a pulse into a chattering whistle on every note.",
+          "set": {
+            "filter.res": 10
+          }
         },
         {
           "title": "Accents that build",
           "module": "env",
-          "why": "The size of the accent sweep is ACCENT × (0.6 + 2.6 × RESONANCE/10) octaves, so at these settings it is nearly three octaves. Accents also charge up over a run: two accents in a row push the filter further than one.\n- ACCENT 9.\n- Listen for: the accented pairs. The second note of each pair shrieks higher than the first.",
-          "set": { "amp.accent": 9 }
+          "why": "The size of the accent sweep is ACCENT × (0.6 + 2.6 × RESONANCE/10) octaves, so at these settings it is nearly three octaves. Accents also charge up over a run: two accents in a row push the filter further than one.\n- ACCENT (amp) 9\n- Listen for: the accented pairs. The second note of each pair shrieks higher than the first.",
+          "set": {
+            "amp.accent": 9
+          }
         },
         {
           "title": "Open it by hand",
           "module": "filter",
-          "why": "Records like this are performed on CUT OFF FREQ, opening the filter over many bars. Set a middle point to hear where it is heading.\n- CUT OFF FREQ 4 (about 650 Hz).\n- Listen for: the whole line gets brighter and harder. Keep turning towards 7 and it starts to scream.",
-          "set": { "filter.cutoff": 4 }
+          "why": "Records like this are performed on CUT OFF FREQ, opening the filter over many bars. Set a middle point to hear where it is heading.\n- CUT OFF FREQ 4 · 644 Hz\n- Listen for: the whole line gets brighter and harder. Keep turning towards 7 and it starts to scream.",
+          "set": {
+            "filter.cutoff": 4
+          }
         }
       ],
       "context": {
@@ -497,20 +548,29 @@
         {
           "title": "Short, dark notes",
           "module": "filter",
-          "why": "The ordinary notes are kept dark and short so they sit in the background.\n- WAVEFORM sawtooth, CUT OFF FREQ 3.\n- ENV MOD 2.5, DECAY 2 (about 320 ms).\n- Listen for: an even sixteenth-note pulse with little to mark out the groups.",
-          "set": { "osc.wave": "saw", "filter.cutoff": 3, "filter.envMod": 2.5, "env.decay": 2 }
+          "why": "The ordinary notes are kept dark and short so they sit in the background.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3 · 455 Hz\n- ENV MOD 2.5\n- DECAY 2 · 320 ms\n- Listen for: an even sixteenth-note pulse with little to mark out the groups.",
+          "set": {
+            "osc.wave": "saw",
+            "filter.cutoff": 3,
+            "filter.envMod": 2.5,
+            "env.decay": 2
+          }
         },
         {
           "title": "Resonance",
           "module": "filter",
-          "why": "RESONANCE gives the notes their acid edge and makes the accent sweep larger.\n- RESONANCE 8.\n- Listen for: a little squelch on each note.",
-          "set": { "filter.res": 8 }
+          "why": "RESONANCE gives the notes their acid edge and makes the accent sweep larger.\n- RESONANCE 8\n- Listen for: a little squelch on each note.",
+          "set": {
+            "filter.res": 8
+          }
         },
         {
           "title": "Accents in threes",
           "module": "env",
-          "why": "With ACCENT turned up, the accents every three steps become the rhythm you hear first.\n- ACCENT 8.\n- Listen for: count four beats while the riff plays. The bright notes land on the beat, then just after it, then before it, and so on round the bar.",
-          "set": { "amp.accent": 8 }
+          "why": "With ACCENT turned up, the accents every three steps become the rhythm you hear first.\n- ACCENT (amp) 8\n- Listen for: count four beats while the riff plays. The bright notes land on the beat, then just after it, then before it, and so on round the bar.",
+          "set": {
+            "amp.accent": 8
+          }
         }
       ],
       "context": {
@@ -571,20 +631,29 @@
         {
           "title": "Sawtooth, middle filter",
           "module": "osc",
-          "why": "A sawtooth with the filter half open, so the notes are bright enough to carry a melody.\n- WAVEFORM sawtooth.\n- CUT OFF FREQ 4 (about 650 Hz).\n- Listen for: the shape of the riff, with its gaps and off-beat notes.",
-          "set": { "osc.wave": "saw", "filter.cutoff": 4 }
+          "why": "A sawtooth with the filter half open, so the notes are bright enough to carry a melody.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 4 · 644 Hz\n- Listen for: the shape of the riff, with its gaps and off-beat notes.",
+          "set": {
+            "osc.wave": "saw",
+            "filter.cutoff": 4
+          }
         },
         {
           "title": "Rubbery, not squealing",
           "module": "filter",
-          "why": "Moderate RESONANCE and ENV MOD give each note a bite at the front without the full acid sound.\n- RESONANCE 6, ENV MOD 5.\n- DECAY 3 (about 400 ms): short enough to keep the gaps clean.\n- Listen for: a \"dow\" at the start of each note.",
-          "set": { "filter.res": 6, "filter.envMod": 5, "env.decay": 3 }
+          "why": "Moderate RESONANCE and ENV MOD give each note a bite at the front without the full acid sound.\n- RESONANCE 6\n- ENV MOD 5\n- DECAY 3 · 400 ms: short enough to keep the gaps clean.\n- Listen for: a \"dow\" at the start of each note.",
+          "set": {
+            "filter.res": 6,
+            "filter.envMod": 5,
+            "env.decay": 3
+          }
         },
         {
           "title": "Accents on the jumps",
           "module": "env",
-          "why": "The octave jumps, the low F and one D are accented, so they hit hardest.\n- ACCENT 7.\n- Listen for: the jump up to the high G on step 4 is louder and brighter. Near the end of the second bar, A sharp slides into G, which is held over two steps.",
-          "set": { "amp.accent": 7 }
+          "why": "The octave jumps, the low F and one D are accented, so they hit hardest.\n- ACCENT (amp) 7\n- Listen for: the jump up to the high G on step 4 is louder and brighter. Near the end of the second bar, A sharp slides into G, which is held over two steps.",
+          "set": {
+            "amp.accent": 7
+          }
         }
       ],
       "context": {
@@ -642,26 +711,37 @@
         {
           "title": "Square wave",
           "module": "osc",
-          "why": "The WAVEFORM switch on the back edge picks the square wave.\n- WAVEFORM square.\n- Listen for: a hollow tone. Switch to sawtooth and back to compare.",
-          "set": { "osc.wave": "sq" }
+          "why": "The WAVEFORM switch on the back edge picks the square wave.\n- WAVEFORM Square\n- Listen for: a hollow tone. Switch to sawtooth and back to compare.",
+          "set": {
+            "osc.wave": "sq"
+          }
         },
         {
           "title": "Tune down to A",
           "module": "osc",
-          "why": "TUNING shifts every note by the same amount, so a riff written in C can be moved to match a track in another key.\n- TUNING −3: three semitones down, from C to A.\n- Listen for: the whole riff drops in pitch with its shape unchanged.",
-          "set": { "osc.tuning": -3 }
+          "why": "TUNING shifts every note by the same amount, so a riff written in C can be moved to match a track in another key.\n- TUNING −3 · -300 cents: three semitones down, from C to A.\n- Listen for: the whole riff drops in pitch with its shape unchanged.",
+          "set": {
+            "osc.tuning": -3
+          }
         },
         {
           "title": "Acid filter settings",
           "module": "filter",
-          "why": "The usual acid filter: low cutoff, high resonance, and a medium envelope.\n- CUT OFF FREQ 4, RESONANCE 8, ENV MOD 5.\n- DECAY 4 (about 500 ms).\n- Listen for: a squelch on each note, softer and rounder than on the sawtooth.",
-          "set": { "filter.cutoff": 4, "filter.res": 8, "filter.envMod": 5, "env.decay": 4 }
+          "why": "The usual acid filter: low cutoff, high resonance, and a medium envelope.\n- CUT OFF FREQ 4 · 644 Hz\n- RESONANCE 8\n- ENV MOD 5\n- DECAY 4 · 500 ms\n- Listen for: a squelch on each note, softer and rounder than on the sawtooth.",
+          "set": {
+            "filter.cutoff": 4,
+            "filter.res": 8,
+            "filter.envMod": 5,
+            "env.decay": 4
+          }
         },
         {
           "title": "Accents",
           "module": "env",
-          "why": "The accents on steps 4 and 12 mark the bar.\n- ACCENT 6.\n- Listen for: those two notes are louder and close quickly.",
-          "set": { "amp.accent": 6 }
+          "why": "The accents on steps 4 and 12 mark the bar.\n- ACCENT (amp) 6\n- Listen for: those two notes are louder and close quickly.",
+          "set": {
+            "amp.accent": 6
+          }
         }
       ],
       "context": {
@@ -734,20 +814,29 @@
         {
           "title": "Sawtooth in the lead range",
           "module": "osc",
-          "why": "The riff sits an octave above the other sounds, up to middle C. Higher notes need a higher cutoff, or the filter dulls them.\n- WAVEFORM sawtooth.\n- CUT OFF FREQ 5 (about 900 Hz).\n- Listen for: a melody rather than a bass line.",
-          "set": { "osc.wave": "saw", "filter.cutoff": 5 }
+          "why": "The riff sits an octave above the other sounds, up to middle C. Higher notes need a higher cutoff, or the filter dulls them.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 5 · 912 Hz\n- Listen for: a melody rather than a bass line.",
+          "set": {
+            "osc.wave": "saw",
+            "filter.cutoff": 5
+          }
         },
         {
           "title": "Clear, singing filter",
           "module": "filter",
-          "why": "Enough resonance to give the notes a voice, but not so much that the melody turns into squelch.\n- RESONANCE 6, ENV MOD 4.\n- DECAY 4 (about 500 ms).\n- Listen for: each note has a soft \"wah\" and the pitches stay easy to follow.",
-          "set": { "filter.res": 6, "filter.envMod": 4, "env.decay": 4 }
+          "why": "Enough resonance to give the notes a voice, but not so much that the melody turns into squelch.\n- RESONANCE 6\n- ENV MOD 4\n- DECAY 4 · 500 ms\n- Listen for: each note has a soft \"wah\" and the pitches stay easy to follow.",
+          "set": {
+            "filter.res": 6,
+            "filter.envMod": 4,
+            "env.decay": 4
+          }
         },
         {
           "title": "Accents",
           "module": "env",
-          "why": "The accents mark the top of each phrase.\n- ACCENT 6.\n- Listen for: the upper C on step 3 rings out, and on steps 5 and 6 B slides up into C.",
-          "set": { "amp.accent": 6 }
+          "why": "The accents mark the top of each phrase.\n- ACCENT (amp) 6\n- Listen for: the upper C on step 3 rings out, and on steps 5 and 6 B slides up into C.",
+          "set": {
+            "amp.accent": 6
+          }
         }
       ],
       "context": {
@@ -798,26 +887,36 @@
         {
           "title": "Dark sawtooth",
           "module": "osc",
-          "why": "A sawtooth with the filter low, so the notes are deep and round at rest.\n- WAVEFORM sawtooth.\n- CUT OFF FREQ 2.5 (about 380 Hz).\n- Listen for: long, dark notes with plenty of space between them.",
-          "set": { "osc.wave": "saw", "filter.cutoff": 2.5 }
+          "why": "A sawtooth with the filter low, so the notes are deep and round at rest.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2.5 · 382 Hz\n- Listen for: long, dark notes with plenty of space between them.",
+          "set": {
+            "osc.wave": "saw",
+            "filter.cutoff": 2.5
+          }
         },
         {
           "title": "Long decay",
           "module": "env",
-          "why": "DECAY sets how long the filter takes to close. Near the top it lasts longer than the notes themselves.\n- DECAY 9 (about 1.6 s).\n- ENV MOD 6: a wide opening on each note.\n- Listen for: each note starts bright and dims slowly while it is held.",
-          "set": { "env.decay": 9, "filter.envMod": 6 }
+          "why": "DECAY sets how long the filter takes to close. Near the top it lasts longer than the notes themselves.\n- DECAY 9 · 1.6 s\n- ENV MOD 6: a wide opening on each note.\n- Listen for: each note starts bright and dims slowly while it is held.",
+          "set": {
+            "env.decay": 9,
+            "filter.envMod": 6
+          }
         },
         {
           "title": "Resonance",
           "module": "filter",
-          "why": "RESONANCE turns the slow close into a slow \"wow\".\n- RESONANCE 8.\n- Listen for: a vowel-like sweep through each held note. The slid notes bend up into C without starting the sweep again.",
-          "set": { "filter.res": 8 }
+          "why": "RESONANCE turns the slow close into a slow \"wow\".\n- RESONANCE 8\n- Listen for: a vowel-like sweep through each held note. The slid notes bend up into C without starting the sweep again.",
+          "set": {
+            "filter.res": 8
+          }
         },
         {
           "title": "Soft accents",
           "module": "env",
-          "why": "Accented steps close the filter in 0.2 s whatever DECAY says, which would cut across the slow sweeps. ACCENT is kept low.\n- ACCENT 3.\n- Listen for: the accented F near the end is only a little louder and closes faster than the other notes.",
-          "set": { "amp.accent": 3 }
+          "why": "Accented steps close the filter in 0.2 s whatever DECAY says, which would cut across the slow sweeps. ACCENT is kept low.\n- ACCENT (amp) 3\n- Listen for: the accented F near the end is only a little louder and closes faster than the other notes.",
+          "set": {
+            "amp.accent": 3
+          }
         }
       ],
       "context": {
@@ -864,20 +963,30 @@
         {
           "title": "Closed filter, big envelope",
           "module": "filter",
-          "why": "With the filter almost closed and ENV MOD high, each note is a short burst of brightness on a dark background.\n- WAVEFORM sawtooth, CUT OFF FREQ 1.5.\n- ENV MOD 9: a large opening. It also lowers the resting cutoff, so between blips there is almost nothing.\n- DECAY 0 (about 200 ms): the shortest close.\n- Listen for: short, high clicks spaced across the bar.",
-          "set": { "osc.wave": "saw", "filter.cutoff": 1.5, "filter.envMod": 9, "env.decay": 0 }
+          "why": "With the filter almost closed and ENV MOD high, each note is a short burst of brightness on a dark background.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 1.5 · 270 Hz\n- ENV MOD 9: a large opening. It also lowers the resting cutoff, so between blips there is almost nothing.\n- DECAY 0 · 200 ms: the shortest close.\n- Listen for: short, high clicks spaced across the bar.",
+          "set": {
+            "osc.wave": "saw",
+            "filter.cutoff": 1.5,
+            "filter.envMod": 9,
+            "env.decay": 0
+          }
         },
         {
           "title": "Some resonance",
           "module": "filter",
-          "why": "RESONANCE gives each blip a pitched ring as the filter closes.\n- RESONANCE 6.\n- Listen for: a \"pew\" on each note instead of a plain click.",
-          "set": { "filter.res": 6 }
+          "why": "RESONANCE gives each blip a pitched ring as the filter closes.\n- RESONANCE 6\n- Listen for: a \"pew\" on each note instead of a plain click.",
+          "set": {
+            "filter.res": 6
+          }
         },
         {
           "title": "Accent every note",
           "module": "env",
-          "why": "Lit, the ACCENT button accents every note played, whatever the riff says. With the ACCENT knob up, each blip is louder and gets the accent sweep.\n- ACCENT button on.\n- ACCENT 7.\n- Listen for: the blips are sharper and louder. Turn the ACCENT button off to hear the plain version.",
-          "set": { "seq.accent": true, "amp.accent": 7 }
+          "why": "Lit, the ACCENT button accents every note played, whatever the riff says. With the ACCENT knob up, each blip is louder and gets the accent sweep.\n- ACCENT button lit\n- ACCENT (amp) 7\n- Listen for: the blips are sharper and louder. Turn the ACCENT button off to hear the plain version.",
+          "set": {
+            "seq.accent": true,
+            "amp.accent": 7
+          }
         }
       ],
       "context": {
@@ -941,7 +1050,7 @@
         {
           "title": "Sawtooth, filter half closed",
           "module": "osc",
-          "why": "A sawtooth through a filter set fairly low, so the arpeggio is warm rather than buzzy.\n- WAVEFORM sawtooth.\n- CUT OFF FREQ 4 (about 650 Hz).\n- Listen for: the broken chord going up and down. The notes are evenly spaced eighth notes.",
+          "why": "A sawtooth through a filter set fairly low, so the arpeggio is warm rather than buzzy.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 4 · 644 Hz\n- RESONANCE 3\n- ENV MOD 4\n- DECAY 4 · 500 ms\n- Listen for: the broken chord going up and down. The notes are evenly spaced eighth notes.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 4,
@@ -954,13 +1063,19 @@
           "title": "Low resonance, small sweep",
           "module": "filter",
           "why": "Without much resonance the filter shapes the tone and does not squelch.\n- RESONANCE 2: almost no peak.\n- ENV MOD 3: each note gets only a little brighter at the start.\n- Listen for: soft, even notes with no \"yow\".",
-          "set": { "filter.res": 2, "filter.envMod": 3 }
+          "set": {
+            "filter.res": 2,
+            "filter.envMod": 3
+          }
         },
         {
           "title": "Long decay, quiet accents",
           "module": "env",
-          "why": "A long DECAY lets the filter close slowly through each tied note. The riff has no accents, so ACCENT is turned down in case you light the ACCENT button.\n- DECAY 8 (about 1.3 s).\n- ACCENT 2.\n- Listen for: the long C at the top of each chord. It dims slowly as it is held, then slides down to the next note.",
-          "set": { "env.decay": 8, "amp.accent": 2 }
+          "why": "A long DECAY lets the filter close slowly through each tied note. The riff has no accents, so ACCENT is turned down in case you light the ACCENT button.\n- DECAY 8 · 1.3 s\n- ACCENT (amp) 2\n- Listen for: the long C at the top of each chord. It dims slowly as it is held, then slides down to the next note.",
+          "set": {
+            "env.decay": 8,
+            "amp.accent": 2
+          }
         }
       ],
       "context": {
@@ -1017,20 +1132,29 @@
         {
           "title": "Square wave",
           "module": "osc",
-          "why": "The square wave has only odd harmonics, so it is hollow and round.\n- WAVEFORM square.\n- Listen for: a steady pulse of eighth notes, D for one bar and A for the next.",
-          "set": { "osc.wave": "sq" }
+          "why": "The square wave has only odd harmonics, so it is hollow and round.\n- WAVEFORM Square\n- Listen for: a steady pulse of eighth notes, D for one bar and A for the next.",
+          "set": {
+            "osc.wave": "sq"
+          }
         },
         {
           "title": "Low, gentle filter",
           "module": "filter",
-          "why": "The filter is low with little resonance and a small sweep, so each note has a soft start and no squelch.\n- CUT OFF FREQ 3 (about 450 Hz).\n- RESONANCE 1.\n- ENV MOD 2.\n- Listen for: a round, muted pulse that does not draw attention.",
-          "set": { "filter.cutoff": 3, "filter.res": 1, "filter.envMod": 2 }
+          "why": "The filter is low with little resonance and a small sweep, so each note has a soft start and no squelch.\n- CUT OFF FREQ 3 · 455 Hz\n- RESONANCE 1\n- ENV MOD 2\n- Listen for: a round, muted pulse that does not draw attention.",
+          "set": {
+            "filter.cutoff": 3,
+            "filter.res": 1,
+            "filter.envMod": 2
+          }
         },
         {
           "title": "Medium decay, no accent",
           "module": "env",
-          "why": "DECAY is set so the filter is still closing as each note ends, which smooths the start of every note. ACCENT is off so every note is the same.\n- DECAY 5 (about 630 ms).\n- ACCENT 0.\n- Listen for: no note stands out from the others.",
-          "set": { "env.decay": 5, "amp.accent": 0 }
+          "why": "DECAY is set so the filter is still closing as each note ends, which smooths the start of every note. ACCENT is off so every note is the same.\n- DECAY 5 · 630 ms\n- ACCENT (amp) 0\n- Listen for: no note stands out from the others.",
+          "set": {
+            "env.decay": 5,
+            "amp.accent": 0
+          }
         }
       ],
       "context": {
@@ -1081,7 +1205,7 @@
         {
           "title": "Square wave, middle register",
           "module": "osc",
-          "why": "The melody sits an octave or so above a bass line, so it is played as a lead. The square wave is softer than the sawtooth up here.\n- WAVEFORM square.\n- CUT OFF FREQ 4.5 (about 770 Hz).\n- Listen for: a slow tune of A, C, E, D, then C, A, G, A.",
+          "why": "The melody sits an octave or so above a bass line, so it is played as a lead. The square wave is softer than the sawtooth up here.\n- WAVEFORM Square\n- CUT OFF FREQ 4.5 · 766 Hz\n- RESONANCE 3\n- ENV MOD 4\n- DECAY 4 · 500 ms\n- Listen for: a slow tune of A, C, E, D, then C, A, G, A.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 4.5,
@@ -1093,14 +1217,20 @@
         {
           "title": "Long decay, light sweep",
           "module": "env",
-          "why": "With a long DECAY the filter is still closing when the next note slides in, so a phrase of slid notes is one slow fade.\n- DECAY 9 (about 1.6 s).\n- ENV MOD 3: a small opening at the start of each phrase.\n- Listen for: each phrase starts a little brighter and dims as it glides on.",
-          "set": { "env.decay": 9, "filter.envMod": 3 }
+          "why": "With a long DECAY the filter is still closing when the next note slides in, so a phrase of slid notes is one slow fade.\n- DECAY 9 · 1.6 s\n- ENV MOD 3: a small opening at the start of each phrase.\n- Listen for: each phrase starts a little brighter and dims as it glides on.",
+          "set": {
+            "env.decay": 9,
+            "filter.envMod": 3
+          }
         },
         {
           "title": "Some resonance",
           "module": "filter",
-          "why": "A middle amount of RESONANCE gives the slow close a slight vowel sound without turning it into a squelch.\n- RESONANCE 5.\n- ACCENT 0: there are no accents in the riff.\n- Listen for: the glides. The pitch bends over about 70 ms from one note to the next.",
-          "set": { "filter.res": 5, "amp.accent": 0 }
+          "why": "A middle amount of RESONANCE gives the slow close a slight vowel sound without turning it into a squelch.\n- RESONANCE 5\n- ACCENT (amp) 0: there are no accents in the riff.\n- Listen for: the glides. The pitch bends over about 70 ms from one note to the next.",
+          "set": {
+            "filter.res": 5,
+            "amp.accent": 0
+          }
         }
       ],
       "context": {
@@ -1179,7 +1309,7 @@
         {
           "title": "Sawtooth, filter low",
           "module": "osc",
-          "why": "A sawtooth gives every note a clear pitch, and a low cutoff takes the edge off.\n- WAVEFORM sawtooth.\n- CUT OFF FREQ 3.5 (about 540 Hz).\n- Listen for: a steady stream of sixteenth notes moving through four chords.",
+          "why": "A sawtooth gives every note a clear pitch, and a low cutoff takes the edge off.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3.5 · 541 Hz\n- RESONANCE 3\n- ENV MOD 4\n- DECAY 4 · 500 ms\n- Listen for: a steady stream of sixteenth notes moving through four chords.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3.5,
@@ -1191,14 +1321,20 @@
         {
           "title": "A little resonance",
           "module": "filter",
-          "why": "Moderate RESONANCE gives each note a slight rounded \"w\" at the start, which makes a fast arpeggio easier to follow.\n- RESONANCE 4.\n- ENV MOD 3.5.\n- DECAY 3 (about 400 ms): short enough that each note stays separate.\n- Listen for: soft, separate notes with a small squelch.",
-          "set": { "filter.res": 4, "filter.envMod": 3.5, "env.decay": 3 }
+          "why": "Moderate RESONANCE gives each note a slight rounded \"w\" at the start, which makes a fast arpeggio easier to follow.\n- RESONANCE 4\n- ENV MOD 3.5\n- DECAY 3 · 400 ms: short enough that each note stays separate.\n- Listen for: soft, separate notes with a small squelch.",
+          "set": {
+            "filter.res": 4,
+            "filter.envMod": 3.5,
+            "env.decay": 3
+          }
         },
         {
           "title": "Light accents",
           "module": "env",
-          "why": "The first note of each chord is accented. A low ACCENT makes it just a little louder and brighter.\n- ACCENT 3.\n- Listen for: the chord changes every two beats. Turn ACCENT up to 8 and those notes start to bark.",
-          "set": { "amp.accent": 3 }
+          "why": "The first note of each chord is accented. A low ACCENT makes it just a little louder and brighter.\n- ACCENT (amp) 3\n- Listen for: the chord changes every two beats. Turn ACCENT up to 8 and those notes start to bark.",
+          "set": {
+            "amp.accent": 3
+          }
         }
       ],
       "context": {
@@ -1213,7 +1349,11 @@
           "try": "Raise to 7",
           "hear": "The notes run into each other and the chords sound more like a wash."
         },
-        { "id": "osc.wave", "try": "Switch to square", "hear": "A hollower, quieter sequence." }
+        {
+          "id": "osc.wave",
+          "try": "Switch to square",
+          "hear": "A hollower, quieter sequence."
+        }
       ]
     },
     {
@@ -1251,7 +1391,7 @@
         {
           "title": "Square wave, round tone",
           "module": "osc",
-          "why": "The square wave is hollow and round, closer to a plucked bass than the sawtooth.\n- WAVEFORM square.\n- CUT OFF FREQ 3.5 (about 540 Hz).\n- Listen for: the walk up and down through the A chord, then D, then E.",
+          "why": "The square wave is hollow and round, closer to a plucked bass than the sawtooth.\n- WAVEFORM Square\n- CUT OFF FREQ 3.5 · 541 Hz\n- RESONANCE 3\n- ENV MOD 4\n- DECAY 4 · 500 ms\n- Listen for: the walk up and down through the A chord, then D, then E.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 3.5,
@@ -1263,14 +1403,19 @@
         {
           "title": "Short, punchy notes",
           "module": "env",
-          "why": "A short DECAY closes the filter quickly, so the long and short notes of the shuffle stay distinct.\n- DECAY 3 (about 400 ms).\n- ENV MOD 4.\n- Listen for: the long-short swing on every beat.",
-          "set": { "env.decay": 3 }
+          "why": "A short DECAY closes the filter quickly, so the long and short notes of the shuffle stay distinct. ENV MOD 4.\n- DECAY 3 · 400 ms\n- Listen for: the long-short swing on every beat.",
+          "set": {
+            "env.decay": 3
+          }
         },
         {
           "title": "A touch of acid",
           "module": "filter",
-          "why": "RESONANCE in the middle of its range adds a slight squelch to each note without hiding the walking line.\n- RESONANCE 5.\n- ACCENT 5: the first note of each chord is accented.\n- Listen for: the chord changes. The accented A, D and E bark a little.",
-          "set": { "filter.res": 5, "amp.accent": 5 }
+          "why": "RESONANCE in the middle of its range adds a slight squelch to each note without hiding the walking line.\n- RESONANCE 5\n- ACCENT (amp) 5: the first note of each chord is accented.\n- Listen for: the chord changes. The accented A, D and E bark a little.",
+          "set": {
+            "filter.res": 5,
+            "amp.accent": 5
+          }
         }
       ],
       "context": {
@@ -1334,7 +1479,7 @@
         {
           "title": "Sawtooth, filter low",
           "module": "osc",
-          "why": "A sawtooth through a low filter gives a full, dark bass.\n- WAVEFORM sawtooth.\n- CUT OFF FREQ 3.5 (about 540 Hz).\n- Listen for: the octave jumps on C and F, and the walk up from A to C at the end of the first bar.",
+          "why": "A sawtooth through a low filter gives a full, dark bass.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3.5 · 541 Hz\n- RESONANCE 3\n- ENV MOD 4\n- DECAY 4 · 500 ms\n- Listen for: the octave jumps on C and F, and the walk up from A to C at the end of the first bar.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3.5,
@@ -1346,14 +1491,19 @@
         {
           "title": "Resonance for the slides",
           "module": "filter",
-          "why": "With more RESONANCE the slides carry a vowel sound from one pitch to the next.\n- RESONANCE 6.\n- ENV MOD 4.\n- Listen for: each octave jump slides back down with a \"yow\".",
-          "set": { "filter.res": 6 }
+          "why": "With more RESONANCE the slides carry a vowel sound from one pitch to the next. ENV MOD 4.\n- RESONANCE 6\n- Listen for: each octave jump slides back down with a \"yow\".",
+          "set": {
+            "filter.res": 6
+          }
         },
         {
           "title": "Accents on the chords",
           "module": "env",
-          "why": "Each new chord starts on an accented note. Accents are louder and their filter closes in 0.2 s, so they mark the changes.\n- ACCENT 6.\n- DECAY 4 (about 500 ms).\n- Listen for: the accented C, F and G hitting harder than the walking notes between them.",
-          "set": { "amp.accent": 6, "env.decay": 4 }
+          "why": "Each new chord starts on an accented note. Accents are louder and their filter closes in 0.2 s, so they mark the changes.\n- ACCENT (amp) 6\n- DECAY 4 · 500 ms\n- Listen for: the accented C, F and G hitting harder than the walking notes between them.",
+          "set": {
+            "amp.accent": 6,
+            "env.decay": 4
+          }
         }
       ],
       "context": {
@@ -1411,7 +1561,7 @@
         {
           "title": "Sawtooth, filter low",
           "module": "osc",
-          "why": "A sawtooth with a low cutoff gives a dark, heavy note.\n- WAVEFORM sawtooth.\n- CUT OFF FREQ 3 (about 450 Hz).\n- Listen for: a slow line on E that keeps reaching up to A and falling back.",
+          "why": "A sawtooth with a low cutoff gives a dark, heavy note.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3 · 455 Hz\n- RESONANCE 3\n- ENV MOD 4\n- DECAY 4 · 500 ms\n- Listen for: a slow line on E that keeps reaching up to A and falling back.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3,
@@ -1423,20 +1573,26 @@
         {
           "title": "Long decay",
           "module": "env",
-          "why": "A long DECAY lets the filter close slowly, so you can hear it moving through each bend.\n- DECAY 7 (about 1 s).\n- Listen for: the held notes dimming as they go.",
-          "set": { "env.decay": 7 }
+          "why": "A long DECAY lets the filter close slowly, so you can hear it moving through each bend.\n- DECAY 7 · 1.0 s\n- Listen for: the held notes dimming as they go.",
+          "set": {
+            "env.decay": 7
+          }
         },
         {
           "title": "Resonance for the bend",
           "module": "filter",
-          "why": "High RESONANCE gives the filter a strong peak, which makes the slides sound like a voice or a bent string.\n- RESONANCE 7.\n- ENV MOD 4.\n- Listen for: the second bar, where G slides up to A, then to B flat and back. Turn RESONANCE down to 3 and the bends go plain.",
-          "set": { "filter.res": 7 }
+          "why": "High RESONANCE gives the filter a strong peak, which makes the slides sound like a voice or a bent string. ENV MOD 4.\n- RESONANCE 7\n- Listen for: the second bar, where G slides up to A, then to B flat and back. Turn RESONANCE down to 3 and the bends go plain.",
+          "set": {
+            "filter.res": 7
+          }
         },
         {
           "title": "Light accents",
           "module": "env",
-          "why": "There are no accents in the riff, and accents would close the filter in 0.2 s and cut across the slow bends. ACCENT is kept low for playing.\n- ACCENT 3.",
-          "set": { "amp.accent": 3 }
+          "why": "There are no accents in the riff, and accents would close the filter in 0.2 s and cut across the slow bends. ACCENT is kept low for playing.\n- ACCENT (amp) 3",
+          "set": {
+            "amp.accent": 3
+          }
         }
       ],
       "context": {
@@ -1451,7 +1607,11 @@
           "try": "Move between 3 and 9",
           "hear": "From a plain glide to a vocal \"wah\" on each bend."
         },
-        { "id": "osc.tuning", "try": "Set to −2", "hear": "The line drops a tone, from E to D." }
+        {
+          "id": "osc.tuning",
+          "try": "Set to −2",
+          "hear": "The line drops a tone, from E to D."
+        }
       ]
     },
     {
@@ -1503,7 +1663,7 @@
         {
           "title": "Sawtooth, filter low",
           "module": "osc",
-          "why": "The usual acid start: one sawtooth and a mostly closed filter.\n- WAVEFORM sawtooth.\n- CUT OFF FREQ 3 (about 450 Hz).\n- Listen for: a busy line on A, climbing through D, E flat and E.",
+          "why": "The usual acid start: one sawtooth and a mostly closed filter.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3 · 455 Hz\n- RESONANCE 3\n- ENV MOD 4\n- DECAY 4 · 500 ms\n- Listen for: a busy line on A, climbing through D, E flat and E.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3,
@@ -1515,14 +1675,20 @@
         {
           "title": "Squelch",
           "module": "filter",
-          "why": "High RESONANCE and a large ENV MOD make each note sweep with a strong peak.\n- RESONANCE 8.\n- ENV MOD 5.\n- DECAY 3.5 (about 450 ms): short enough to keep the line tight.\n- Listen for: the D, E flat, E run. It slides as one rising squelch.",
-          "set": { "filter.res": 8, "filter.envMod": 5, "env.decay": 3.5 }
+          "why": "High RESONANCE and a large ENV MOD make each note sweep with a strong peak.\n- RESONANCE 8\n- ENV MOD 5\n- DECAY 3.5 · 450 ms: short enough to keep the line tight.\n- Listen for: the D, E flat, E run. It slides as one rising squelch.",
+          "set": {
+            "filter.res": 8,
+            "filter.envMod": 5,
+            "env.decay": 3.5
+          }
         },
         {
           "title": "Strong accents",
           "module": "env",
-          "why": "Accents on the C, E and G give the riff its shape. With RESONANCE high, the accent sweep is large.\n- ACCENT 7.\n- Listen for: the accented notes shrieking above the rest.",
-          "set": { "amp.accent": 7 }
+          "why": "Accents on the C, E and G give the riff its shape. With RESONANCE high, the accent sweep is large.\n- ACCENT (amp) 7\n- Listen for: the accented notes shrieking above the rest.",
+          "set": {
+            "amp.accent": 7
+          }
         }
       ],
       "context": {
@@ -1601,7 +1767,7 @@
         {
           "title": "Let it hang",
           "module": "env",
-          "why": "A long decay keeps the filter open after each note, so the notes smear into a slow, sticky squelch. A moderate accent lifts the two marked notes.\n- DECAY 8 · 1.3 s\n- ACCENT 5\n- Listen for: notes that ring on and melt into each other, with two lifted accents.",
+          "why": "A long decay keeps the filter open after each note, so the notes smear into a slow, sticky squelch. A moderate accent lifts the two marked notes.\n- DECAY 8 · 1.3 s\n- ACCENT (amp) 5\n- Listen for: notes that ring on and melt into each other, with two lifted accents.",
           "set": {
             "env.decay": 8,
             "amp.accent": 5
@@ -1690,7 +1856,7 @@
         {
           "title": "Tight notes, firm accents",
           "module": "env",
-          "why": "A short decay keeps the sixteenths separate, so the churning rhythm is clear.\n- DECAY 2.5 · 360 ms\n- ACCENT 7\n- Listen for: a busy, tumbling line where the accents jump around the bar.",
+          "why": "A short decay keeps the sixteenths separate, so the churning rhythm is clear.\n- DECAY 2.5 · 360 ms\n- ACCENT (amp) 7\n- Listen for: a busy, tumbling line where the accents jump around the bar.",
           "set": {
             "env.decay": 2.5,
             "amp.accent": 7
@@ -1769,7 +1935,7 @@
         {
           "title": "Raw accents",
           "module": "env",
-          "why": "A medium decay and strong accent make the high octaves stab out.\n- DECAY 4 · 500 ms\n- ACCENT 8\n- Listen for: the octave jumps yelp and the slides drag into place.",
+          "why": "A medium decay and strong accent make the high octaves stab out.\n- DECAY 4 · 500 ms\n- ACCENT (amp) 8\n- Listen for: the octave jumps yelp and the slides drag into place.",
           "set": {
             "env.decay": 4,
             "amp.accent": 8
@@ -1839,7 +2005,7 @@
         {
           "title": "Bounce",
           "module": "env",
-          "why": "A short decay and a moderate accent make it bounce.\n- DECAY 3 · 400 ms\n- ACCENT 6\n- Listen for: a light, bouncing groove.",
+          "why": "A short decay and a moderate accent make it bounce.\n- DECAY 3 · 400 ms\n- ACCENT (amp) 6\n- Listen for: a light, bouncing groove.",
           "set": {
             "env.decay": 3,
             "amp.accent": 6
@@ -1918,7 +2084,7 @@
         {
           "title": "Let the accents squeal",
           "module": "env",
-          "why": "Resonance and accent together are the 303’s acid “wow”: accented notes jump up the filter and squeal.\n- RESONANCE 9\n- ACCENT 9\n- DECAY 3 · 400 ms\n- Listen for: the accented sixteenths squeal out of a dull pulse.",
+          "why": "Resonance and accent together are the 303’s acid “wow”: accented notes jump up the filter and squeal.\n- RESONANCE 9\n- ACCENT (amp) 9\n- DECAY 3 · 400 ms\n- Listen for: the accented sixteenths squeal out of a dull pulse.",
           "set": {
             "filter.res": 9,
             "amp.accent": 9,
@@ -1995,7 +2161,7 @@
         {
           "title": "Medium tail",
           "module": "env",
-          "why": "A medium decay keeps the line flowing.\n- DECAY 4.5 · 560 ms\n- ACCENT 7\n- Listen for: a sly, sliding line with snapping accents.",
+          "why": "A medium decay keeps the line flowing.\n- DECAY 4.5 · 560 ms\n- ACCENT (amp) 7\n- Listen for: a sly, sliding line with snapping accents.",
           "set": {
             "env.decay": 4.5,
             "amp.accent": 7
@@ -2081,7 +2247,7 @@
         {
           "title": "Clipped notes",
           "module": "env",
-          "why": "Short decay, firm accents: mechanical.\n- DECAY 1.5 · 280 ms\n- ACCENT 7\n- Listen for: a machine-like sixteenth riff.",
+          "why": "Short decay, firm accents: mechanical.\n- DECAY 1.5 · 280 ms\n- ACCENT (amp) 7\n- Listen for: a machine-like sixteenth riff.",
           "set": {
             "env.decay": 1.5,
             "amp.accent": 7
@@ -2161,7 +2327,7 @@
         {
           "title": "Pop accents",
           "module": "env",
-          "why": "Accents on the high notes make them pop.\n- DECAY 3 · 400 ms\n- ACCENT 7\n- Listen for: the high octave pops on every accent.",
+          "why": "Accents on the high notes make them pop.\n- DECAY 3 · 400 ms\n- ACCENT (amp) 7\n- Listen for: the high octave pops on every accent.",
           "set": {
             "env.decay": 3,
             "amp.accent": 7
@@ -2235,7 +2401,7 @@
         {
           "title": "Floating notes",
           "module": "env",
-          "why": "A medium decay and light accent keep it hypnotic.\n- DECAY 5 · 630 ms\n- ACCENT 4\n- Listen for: a dreamy, floating acid melody.",
+          "why": "A medium decay and light accent keep it hypnotic.\n- DECAY 5 · 630 ms\n- ACCENT (amp) 4\n- Listen for: a dreamy, floating acid melody.",
           "set": {
             "env.decay": 5,
             "amp.accent": 4
@@ -2319,7 +2485,7 @@
         {
           "title": "Rolling",
           "module": "env",
-          "why": "Medium decay and strong accent for drive.\n- DECAY 4 · 500 ms\n- ACCENT 8\n- Listen for: a line that rolls forward in waves.",
+          "why": "Medium decay and strong accent for drive.\n- DECAY 4 · 500 ms\n- ACCENT (amp) 8\n- Listen for: a line that rolls forward in waves.",
           "set": {
             "env.decay": 4,
             "amp.accent": 8
@@ -2387,7 +2553,7 @@
         {
           "title": "Short and spaced",
           "module": "env",
-          "why": "A short decay keeps the space clean between notes.\n- DECAY 2 · 320 ms\n- ACCENT 6\n- Listen for: a sparse, hypnotic figure.",
+          "why": "A short decay keeps the space clean between notes.\n- DECAY 2 · 320 ms\n- ACCENT (amp) 6\n- Listen for: a sparse, hypnotic figure.",
           "set": {
             "env.decay": 2,
             "amp.accent": 6
@@ -2456,7 +2622,7 @@
         {
           "title": "Offbeat bite",
           "module": "env",
-          "why": "Accents land on the offbeats, which gives the swing.\n- DECAY 3.5 · 450 ms\n- ACCENT 7\n- Listen for: the offbeat accents push the groove along.",
+          "why": "Accents land on the offbeats, which gives the swing.\n- DECAY 3.5 · 450 ms\n- ACCENT (amp) 7\n- Listen for: the offbeat accents push the groove along.",
           "set": {
             "env.decay": 3.5,
             "amp.accent": 7
@@ -2523,7 +2689,7 @@
         {
           "title": "Hooky accents",
           "module": "env",
-          "why": "A medium decay and strong accent to make the hook shout.\n- DECAY 3.5 · 450 ms\n- ACCENT 8\n- Listen for: a catchy riff that shouts on the accents.",
+          "why": "A medium decay and strong accent to make the hook shout.\n- DECAY 3.5 · 450 ms\n- ACCENT (amp) 8\n- Listen for: a catchy riff that shouts on the accents.",
           "set": {
             "env.decay": 3.5,
             "amp.accent": 8
@@ -2590,7 +2756,7 @@
         {
           "title": "Long slides",
           "module": "env",
-          "why": "A longer decay so the slides smear.\n- DECAY 5.5 · 710 ms\n- ACCENT 7\n- Listen for: big, lazy slides between the drums.",
+          "why": "A longer decay so the slides smear.\n- DECAY 5.5 · 710 ms\n- ACCENT (amp) 7\n- Listen for: big, lazy slides between the drums.",
           "set": {
             "env.decay": 5.5,
             "amp.accent": 7
@@ -2665,7 +2831,7 @@
         {
           "title": "Lurch",
           "module": "env",
-          "why": "Medium decay and accents on the odd notes.\n- DECAY 5 · 630 ms\n- ACCENT 7\n- Listen for: a lurching, off-kilter acid line.",
+          "why": "Medium decay and accents on the odd notes.\n- DECAY 5 · 630 ms\n- ACCENT (amp) 7\n- Listen for: a lurching, off-kilter acid line.",
           "set": {
             "env.decay": 5,
             "amp.accent": 7
@@ -2745,7 +2911,7 @@
         {
           "title": "Nagging accent",
           "module": "env",
-          "why": "A short decay and strong accent on the same step each half-bar.\n- DECAY 2.5 · 360 ms\n- ACCENT 8\n- Listen for: a nagging figure that keeps winding up.",
+          "why": "A short decay and strong accent on the same step each half-bar.\n- DECAY 2.5 · 360 ms\n- ACCENT (amp) 8\n- Listen for: a nagging figure that keeps winding up.",
           "set": {
             "env.decay": 2.5,
             "amp.accent": 8
@@ -2813,7 +2979,7 @@
         {
           "title": "Long, soft notes",
           "module": "env",
-          "why": "A long decay and no accent keep it wistful.\n- DECAY 7 · 1.0 s\n- ACCENT 0\n- Listen for: a sad, singing acid melody.",
+          "why": "A long decay and no accent keep it wistful.\n- DECAY 7 · 1.0 s\n- ACCENT (amp) 0\n- Listen for: a sad, singing acid melody.",
           "set": {
             "env.decay": 7,
             "amp.accent": 0
@@ -2881,7 +3047,7 @@
         {
           "title": "Loose",
           "module": "env",
-          "why": "A medium decay and strong accent.\n- DECAY 4.5 · 560 ms\n- ACCENT 8\n- Listen for: a loose, jamming acid line.",
+          "why": "A medium decay and strong accent.\n- DECAY 4.5 · 560 ms\n- ACCENT (amp) 8\n- Listen for: a loose, jamming acid line.",
           "set": {
             "env.decay": 4.5,
             "amp.accent": 8
@@ -2959,7 +3125,7 @@
         {
           "title": "Skipping notes",
           "module": "env",
-          "why": "A short decay for fast notes.\n- DECAY 2 · 320 ms\n- ACCENT 6\n- Listen for: a fast, skipping melody.",
+          "why": "A short decay for fast notes.\n- DECAY 2 · 320 ms\n- ACCENT (amp) 6\n- Listen for: a fast, skipping melody.",
           "set": {
             "env.decay": 2,
             "amp.accent": 6
@@ -3022,7 +3188,7 @@
         {
           "title": "Swagger",
           "module": "env",
-          "why": "A medium decay and late accents give the swagger.\n- DECAY 4 · 500 ms\n- ACCENT 7\n- Listen for: a cheeky, swaggering line.",
+          "why": "A medium decay and late accents give the swagger.\n- DECAY 4 · 500 ms\n- ACCENT (amp) 7\n- Listen for: a cheeky, swaggering line.",
           "set": {
             "env.decay": 4,
             "amp.accent": 7
@@ -3091,7 +3257,7 @@
         {
           "title": "Sung notes",
           "module": "env",
-          "why": "A longer decay so slides sound like bends.\n- DECAY 5 · 630 ms\n- ACCENT 4\n- Listen for: slides that bend like a voice.",
+          "why": "A longer decay so slides sound like bends.\n- DECAY 5 · 630 ms\n- ACCENT (amp) 4\n- Listen for: slides that bend like a voice.",
           "set": {
             "env.decay": 5,
             "amp.accent": 4
@@ -3171,7 +3337,7 @@
         {
           "title": "Spiral",
           "module": "env",
-          "why": "A short decay keeps the fast notes clear.\n- DECAY 2.5 · 360 ms\n- ACCENT 8\n- Listen for: a fast spiral of squelching sixteenths.",
+          "why": "A short decay keeps the fast notes clear.\n- DECAY 2.5 · 360 ms\n- ACCENT (amp) 8\n- Listen for: a fast spiral of squelching sixteenths.",
           "set": {
             "env.decay": 2.5,
             "amp.accent": 8
@@ -3238,7 +3404,7 @@
         {
           "title": "Short and fast",
           "module": "env",
-          "why": "A short decay to keep up with the tempo; the doubled note is a ratchet, two quick hits in one step.\n- DECAY 1.5 · 280 ms\n- ACCENT 8\n- Listen for: a frantic line with a stuttering ratchet.",
+          "why": "A short decay to keep up with the tempo; the doubled note is a ratchet, two quick hits in one step.\n- DECAY 1.5 · 280 ms\n- ACCENT (amp) 8\n- Listen for: a frantic line with a stuttering ratchet.",
           "set": {
             "env.decay": 1.5,
             "amp.accent": 8
@@ -3304,7 +3470,7 @@
         {
           "title": "Drag",
           "module": "env",
-          "why": "A long decay drags each note.\n- DECAY 6.5 · 890 ms\n- ACCENT 6\n- Listen for: a slow, sleazy crawl.",
+          "why": "A long decay drags each note.\n- DECAY 6.5 · 890 ms\n- ACCENT (amp) 6\n- Listen for: a slow, sleazy crawl.",
           "set": {
             "env.decay": 6.5,
             "amp.accent": 6
@@ -3373,7 +3539,7 @@
         {
           "title": "Ringing notes",
           "module": "env",
-          "why": "A longer decay lets the eighths ring into each other. No accent: the sequence should be even.\n- DECAY 6 · 800 ms\n- ACCENT 0\n- Listen for: a steady, hypnotic pulse that seems to go on for ever.",
+          "why": "A longer decay lets the eighths ring into each other. No accent: the sequence should be even.\n- DECAY 6 · 800 ms\n- ACCENT (amp) 0\n- Listen for: a steady, hypnotic pulse that seems to go on for ever.",
           "set": {
             "env.decay": 6,
             "amp.accent": 0
@@ -3458,7 +3624,7 @@
         {
           "title": "Even and rolling",
           "module": "env",
-          "why": "A short decay and no accent keep it smooth and even, like a motor.\n- DECAY 2.5 · 360 ms\n- ACCENT 0\n- Listen for: a rolling, motorik bass that drives without shouting.",
+          "why": "A short decay and no accent keep it smooth and even, like a motor.\n- DECAY 2.5 · 360 ms\n- ACCENT (amp) 0\n- Listen for: a rolling, motorik bass that drives without shouting.",
           "set": {
             "env.decay": 2.5,
             "amp.accent": 0
@@ -3538,7 +3704,7 @@
         {
           "title": "Even notes",
           "module": "env",
-          "why": "A medium decay and no accent make every note equal, as minimalism wants.\n- DECAY 4.5 · 560 ms\n- ACCENT 0\n- Listen for: a rippling broken chord where you hear the one note that changes.",
+          "why": "A medium decay and no accent make every note equal, as minimalism wants.\n- DECAY 4.5 · 560 ms\n- ACCENT (amp) 0\n- Listen for: a rippling broken chord where you hear the one note that changes.",
           "set": {
             "env.decay": 4.5,
             "amp.accent": 0
@@ -3625,7 +3791,7 @@
         {
           "title": "Shifting accents",
           "module": "env",
-          "why": "A short decay and a light accent let the accents shift the pattern; the soft notes are marked lighter still.\n- DECAY 2 · 320 ms\n- ACCENT 4\n- Listen for: a shimmer of pulses whose accents seem to move.",
+          "why": "A short decay and a light accent let the accents shift the pattern; the soft notes are marked lighter still.\n- DECAY 2 · 320 ms\n- ACCENT (amp) 4\n- Listen for: a shimmer of pulses whose accents seem to move.",
           "set": {
             "env.decay": 2,
             "amp.accent": 4
@@ -3744,7 +3910,7 @@
         {
           "title": "Ringing strings",
           "module": "env",
-          "why": "A long decay lets each note ring as long as it is held, and each note is held for almost its whole step, so the line is smooth but every note still starts fresh. No accent.\n- DECAY 6.5 · 890 ms\n- ACCENT 0\n- Listen for: the prelude rippling up and down, each low G ringing under the chord.",
+          "why": "A long decay lets each note ring as long as it is held, and each note is held for almost its whole step, so the line is smooth but every note still starts fresh. No accent.\n- DECAY 6.5 · 890 ms\n- ACCENT (amp) 0\n- Listen for: the prelude rippling up and down, each low G ringing under the chord.",
           "set": {
             "env.decay": 6.5,
             "amp.accent": 0
@@ -3831,7 +3997,7 @@
         {
           "title": "Long notes",
           "module": "env",
-          "why": "A long decay to keep the eighths legato. No accent.\n- DECAY 7 · 1.0 s\n- ACCENT 0\n- Listen for: the eight-chord ground walking under the Canon.",
+          "why": "A long decay to keep the eighths legato. No accent.\n- DECAY 7 · 1.0 s\n- ACCENT (amp) 0\n- Listen for: the eight-chord ground walking under the Canon.",
           "set": {
             "env.decay": 7,
             "amp.accent": 0
@@ -3895,7 +4061,7 @@
         {
           "title": "Fade slowly",
           "module": "env",
-          "why": "The longest decay lets the notes fade slowly. No accent.\n- DECAY 9 · 1.6 s\n- ACCENT 0\n- Listen for: Satie’s melody floating over three slow beats.",
+          "why": "The longest decay lets the notes fade slowly. No accent.\n- DECAY 9 · 1.6 s\n- ACCENT (amp) 0\n- Listen for: Satie’s melody floating over three slow beats.",
           "set": {
             "env.decay": 9,
             "amp.accent": 0
@@ -3961,7 +4127,7 @@
         {
           "title": "Long, singing notes",
           "module": "env",
-          "why": "A long decay and no accent.\n- DECAY 7.5 · 1.1 s\n- ACCENT 0\n- Listen for: Greensleeves in a slow three.",
+          "why": "A long decay and no accent.\n- DECAY 7.5 · 1.1 s\n- ACCENT (amp) 0\n- Listen for: Greensleeves in a slow three.",
           "set": {
             "env.decay": 7.5,
             "amp.accent": 0
@@ -4037,7 +4203,7 @@
         {
           "title": "Plucked and fading",
           "module": "env",
-          "why": "A short-to-medium decay so each note dies away like a plucked tooth.\n- DECAY 3 · 400 ms\n- ACCENT 0\n- Listen for: a tinkling lullaby.",
+          "why": "A short-to-medium decay so each note dies away like a plucked tooth.\n- DECAY 3 · 400 ms\n- ACCENT (amp) 0\n- Listen for: a tinkling lullaby.",
           "set": {
             "env.decay": 3,
             "amp.accent": 0
@@ -4096,7 +4262,7 @@
         {
           "title": "Short drops",
           "module": "env",
-          "why": "A short decay keeps each drop small. No accent; the softer notes are written quieter.\n- DECAY 1.5 · 280 ms\n- ACCENT 0\n- Listen for: soft drops falling at random on glass.",
+          "why": "A short decay keeps each drop small. No accent; the softer notes are written quieter.\n- DECAY 1.5 · 280 ms\n- ACCENT (amp) 0\n- Listen for: soft drops falling at random on glass.",
           "set": {
             "env.decay": 1.5,
             "amp.accent": 0
@@ -4156,7 +4322,7 @@
         {
           "title": "Long and soft",
           "module": "env",
-          "why": "A long decay and no accent.\n- DECAY 8 · 1.3 s\n- ACCENT 0\n- Listen for: a slow, glowing line with lazy slides.",
+          "why": "A long decay and no accent.\n- DECAY 8 · 1.3 s\n- ACCENT (amp) 0\n- Listen for: a slow, glowing line with lazy slides.",
           "set": {
             "env.decay": 8,
             "amp.accent": 0
@@ -4215,7 +4381,7 @@
         {
           "title": "Relaxed",
           "module": "env",
-          "why": "A medium decay, no accent.\n- DECAY 4.5 · 560 ms\n- ACCENT 0\n- Listen for: a relaxed, sunny groove.",
+          "why": "A medium decay, no accent.\n- DECAY 4.5 · 560 ms\n- ACCENT (amp) 0\n- Listen for: a relaxed, sunny groove.",
           "set": {
             "env.decay": 4.5,
             "amp.accent": 0
@@ -4270,7 +4436,7 @@
         {
           "title": "Upright feel",
           "module": "env",
-          "why": "A medium decay like a plucked upright.\n- DECAY 5 · 630 ms\n- ACCENT 0\n- Listen for: a lazy, dusty bass line.",
+          "why": "A medium decay like a plucked upright.\n- DECAY 5 · 630 ms\n- ACCENT (amp) 0\n- Listen for: a lazy, dusty bass line.",
           "set": {
             "env.decay": 5,
             "amp.accent": 0
@@ -4324,7 +4490,7 @@
         {
           "title": "Long throb",
           "module": "env",
-          "why": "A long decay so each pulse swells and fades.\n- DECAY 7 · 1.0 s\n- ACCENT 0\n- Listen for: a deep, hazy offbeat pulse.",
+          "why": "A long decay so each pulse swells and fades.\n- DECAY 7 · 1.0 s\n- ACCENT (amp) 0\n- Listen for: a deep, hazy offbeat pulse.",
           "set": {
             "env.decay": 7,
             "amp.accent": 0
@@ -4389,7 +4555,7 @@
         {
           "title": "Long and faded",
           "module": "env",
-          "why": "A long decay. No accent.\n- DECAY 8.5 · 1.4 s\n- ACCENT 0\n- Listen for: a wistful, faded melody.",
+          "why": "A long decay. No accent.\n- DECAY 8.5 · 1.4 s\n- ACCENT (amp) 0\n- Listen for: a wistful, faded melody.",
           "set": {
             "env.decay": 8.5,
             "amp.accent": 0
@@ -4501,7 +4667,7 @@
         {
           "title": "Shimmer",
           "module": "env",
-          "why": "A longer decay and notes held almost their whole step, so the arpeggio is smooth but each note still starts fresh. No accent.\n- DECAY 6 · 800 ms\n- ACCENT 0\n- Listen for: a calm, shimmering rising arpeggio.",
+          "why": "A longer decay and notes held almost their whole step, so the arpeggio is smooth but each note still starts fresh. No accent.\n- DECAY 6 · 800 ms\n- ACCENT (amp) 0\n- Listen for: a calm, shimmering rising arpeggio.",
           "set": {
             "env.decay": 6,
             "amp.accent": 0
@@ -4611,7 +4777,7 @@
         {
           "title": "Fast flicker",
           "module": "env",
-          "why": "A short decay so the fast notes stay separate.\n- DECAY 1 · 250 ms\n- ACCENT 0\n- Listen for: chords faked by fast flickering notes.",
+          "why": "A short decay so the fast notes stay separate.\n- DECAY 1 · 250 ms\n- ACCENT (amp) 0\n- Listen for: chords faked by fast flickering notes.",
           "set": {
             "env.decay": 1,
             "amp.accent": 0
@@ -4703,7 +4869,7 @@
         {
           "title": "The lilt",
           "module": "env",
-          "why": "A short decay and a light accent on the first note of each three.\n- DECAY 2.5 · 360 ms\n- ACCENT 3\n- Listen for: a lilting ONE-two-three, ONE-two-three.",
+          "why": "A short decay and a light accent on the first note of each three.\n- DECAY 2.5 · 360 ms\n- ACCENT (amp) 3\n- Listen for: a lilting ONE-two-three, ONE-two-three.",
           "set": {
             "env.decay": 2.5,
             "amp.accent": 3
@@ -4791,7 +4957,7 @@
         {
           "title": "Relentless",
           "module": "env",
-          "why": "A medium decay and no accent.\n- DECAY 3.5 · 450 ms\n- ACCENT 0\n- Listen for: a figure in five that never settles.",
+          "why": "A medium decay and no accent.\n- DECAY 3.5 · 450 ms\n- ACCENT (amp) 0\n- Listen for: a figure in five that never settles.",
           "set": {
             "env.decay": 3.5,
             "amp.accent": 0
@@ -4855,7 +5021,7 @@
         {
           "title": "Precise",
           "module": "env",
-          "why": "A short decay so each note is exact.\n- DECAY 2 · 320 ms\n- ACCENT 0\n- Listen for: a tidy, precise sequence.",
+          "why": "A short decay so each note is exact.\n- DECAY 2 · 320 ms\n- ACCENT (amp) 0\n- Listen for: a tidy, precise sequence.",
           "set": {
             "env.decay": 2,
             "amp.accent": 0
@@ -4933,7 +5099,7 @@
         {
           "title": "Driving",
           "module": "env",
-          "why": "A short decay, no accent.\n- DECAY 1.5 · 280 ms\n- ACCENT 0\n- Listen for: a driving, hypnotic octave pulse.",
+          "why": "A short decay, no accent.\n- DECAY 1.5 · 280 ms\n- ACCENT (amp) 0\n- Listen for: a driving, hypnotic octave pulse.",
           "set": {
             "env.decay": 1.5,
             "amp.accent": 0
@@ -5011,7 +5177,7 @@
         {
           "title": "Even pulse",
           "module": "env",
-          "why": "A short decay, no accent.\n- DECAY 2 · 320 ms\n- ACCENT 0\n- Listen for: a bouncing octave bass under a four-chord loop.",
+          "why": "A short decay, no accent.\n- DECAY 2 · 320 ms\n- ACCENT (amp) 0\n- Listen for: a bouncing octave bass under a four-chord loop.",
           "set": {
             "env.decay": 2,
             "amp.accent": 0
@@ -5067,7 +5233,7 @@
         {
           "title": "Slow ripples",
           "module": "env",
-          "why": "The longest decay lets each ripple spread.\n- DECAY 10 · 2.0 s\n- ACCENT 0\n- Listen for: slow ripples spreading across still water.",
+          "why": "The longest decay lets each ripple spread.\n- DECAY 10 · 2.0 s\n- ACCENT (amp) 0\n- Listen for: slow ripples spreading across still water.",
           "set": {
             "env.decay": 10,
             "amp.accent": 0
@@ -5129,7 +5295,7 @@
         {
           "title": "Heavy and slow",
           "module": "env",
-          "why": "A long decay, no accent.\n- DECAY 7 · 1.0 s\n- ACCENT 0\n- Listen for: a slow, moody bass crawl.",
+          "why": "A long decay, no accent.\n- DECAY 7 · 1.0 s\n- ACCENT (amp) 0\n- Listen for: a slow, moody bass crawl.",
           "set": {
             "env.decay": 7,
             "amp.accent": 0
@@ -5188,7 +5354,7 @@
         {
           "title": "Soft bounce",
           "module": "env",
-          "why": "A medium decay. ACCENT is set light for any step you mark in the sequencer; this riff marks none, so every note is even.\n- DECAY 3.5 · 450 ms\n- ACCENT 2\n- Listen for: a rolling, bouncing deep-house groove.",
+          "why": "A medium decay. ACCENT is set light for any step you mark in the sequencer; this riff marks none, so every note is even.\n- DECAY 3.5 · 450 ms\n- ACCENT (amp) 2\n- Listen for: a rolling, bouncing deep-house groove.",
           "set": {
             "env.decay": 3.5,
             "amp.accent": 2
@@ -5255,7 +5421,7 @@
         {
           "title": "Plucked",
           "module": "env",
-          "why": "A medium decay like a plucked string. No accent.\n- DECAY 4 · 500 ms\n- ACCENT 0\n- Listen for: a busy, walking soul bass.",
+          "why": "A medium decay like a plucked string. No accent.\n- DECAY 4 · 500 ms\n- ACCENT (amp) 0\n- Listen for: a busy, walking soul bass.",
           "set": {
             "env.decay": 4,
             "amp.accent": 0
@@ -5315,7 +5481,7 @@
         {
           "title": "Long notes",
           "module": "env",
-          "why": "A longish decay so each note blooms. No accent.\n- DECAY 5.5 · 710 ms\n- ACCENT 0\n- Listen for: a deep, melodic reggae bass with space on the one.",
+          "why": "A longish decay so each note blooms. No accent.\n- DECAY 5.5 · 710 ms\n- ACCENT (amp) 0\n- Listen for: a deep, melodic reggae bass with space on the one.",
           "set": {
             "env.decay": 5.5,
             "amp.accent": 0
@@ -5385,7 +5551,7 @@
         {
           "title": "Bounce",
           "module": "env",
-          "why": "A short decay. ACCENT is set light for any step you mark in the sequencer; this riff marks none, so every note is even.\n- DECAY 2.5 · 360 ms\n- ACCENT 2\n- Listen for: a bouncing, syncopated octave line.",
+          "why": "A short decay. ACCENT is set light for any step you mark in the sequencer; this riff marks none, so every note is even.\n- DECAY 2.5 · 360 ms\n- ACCENT (amp) 2\n- Listen for: a bouncing, syncopated octave line.",
           "set": {
             "env.decay": 2.5,
             "amp.accent": 2
@@ -5448,7 +5614,7 @@
         {
           "title": "Locked in",
           "module": "env",
-          "why": "A short decay keeps the figure tight against the drums.\n- DECAY 2.5 · 360 ms\n- ACCENT 0\n- Listen for: a circling, hypnotic figure.",
+          "why": "A short decay keeps the figure tight against the drums.\n- DECAY 2.5 · 360 ms\n- ACCENT (amp) 0\n- Listen for: a circling, hypnotic figure.",
           "set": {
             "env.decay": 2.5,
             "amp.accent": 0
@@ -5506,7 +5672,7 @@
         {
           "title": "Gentle",
           "module": "env",
-          "why": "A medium decay. No accent.\n- DECAY 4.5 · 560 ms\n- ACCENT 0\n- Listen for: a gentle root-and-fifth sway.",
+          "why": "A medium decay. No accent.\n- DECAY 4.5 · 560 ms\n- ACCENT (amp) 0\n- Listen for: a gentle root-and-fifth sway.",
           "set": {
             "env.decay": 4.5,
             "amp.accent": 0
@@ -5568,7 +5734,7 @@
         {
           "title": "Loping",
           "module": "env",
-          "why": "A short decay and no accent.\n- DECAY 2.5 · 360 ms\n- ACCENT 0\n- Listen for: a loping cumbia two-step.",
+          "why": "A short decay and no accent.\n- DECAY 2.5 · 360 ms\n- ACCENT (amp) 0\n- Listen for: a loping cumbia two-step.",
           "set": {
             "env.decay": 2.5,
             "amp.accent": 0
@@ -5632,7 +5798,7 @@
         {
           "title": "Root and fifth",
           "module": "env",
-          "why": "A short decay so each beat is clean.\n- DECAY 2.5 · 360 ms\n- ACCENT 0\n- Listen for: boom-chicka root and fifth on every beat.",
+          "why": "A short decay so each beat is clean.\n- DECAY 2.5 · 360 ms\n- ACCENT (amp) 0\n- Listen for: boom-chicka root and fifth on every beat.",
           "set": {
             "env.decay": 2.5,
             "amp.accent": 0
@@ -5710,7 +5876,7 @@
         {
           "title": "Relentless",
           "module": "env",
-          "why": "A short decay, no accent.\n- DECAY 2 · 320 ms\n- ACCENT 0\n- Listen for: straight, relentless eighths.",
+          "why": "A short decay, no accent.\n- DECAY 2 · 320 ms\n- ACCENT (amp) 0\n- Listen for: straight, relentless eighths.",
           "set": {
             "env.decay": 2,
             "amp.accent": 0
@@ -5774,7 +5940,7 @@
         {
           "title": "Singing",
           "module": "env",
-          "why": "A medium decay. No accent.\n- DECAY 4.5 · 560 ms\n- ACCENT 0\n- Listen for: a bass line that carries the melody.",
+          "why": "A medium decay. No accent.\n- DECAY 4.5 · 560 ms\n- ACCENT (amp) 0\n- Listen for: a bass line that carries the melody.",
           "set": {
             "env.decay": 4.5,
             "amp.accent": 0
@@ -5852,7 +6018,7 @@
         {
           "title": "Even eighths",
           "module": "env",
-          "why": "A short decay, no accent.\n- DECAY 2 · 320 ms\n- ACCENT 0\n- Listen for: a bubbling synth-pop sequence.",
+          "why": "A short decay, no accent.\n- DECAY 2 · 320 ms\n- ACCENT (amp) 0\n- Listen for: a bubbling synth-pop sequence.",
           "set": {
             "env.decay": 2,
             "amp.accent": 0
@@ -5920,7 +6086,7 @@
         {
           "title": "Gallop",
           "module": "env",
-          "why": "A short decay. ACCENT is set light for any step you mark in the sequencer; this riff marks none, so every note is even.\n- DECAY 1.5 · 280 ms\n- ACCENT 2\n- Listen for: a galloping octave bass.",
+          "why": "A short decay. ACCENT is set light for any step you mark in the sequencer; this riff marks none, so every note is even.\n- DECAY 1.5 · 280 ms\n- ACCENT (amp) 2\n- Listen for: a galloping octave bass.",
           "set": {
             "env.decay": 1.5,
             "amp.accent": 2
@@ -5998,7 +6164,7 @@
         {
           "title": "Aggressive",
           "module": "env",
-          "why": "A very short decay and strong accents.\n- DECAY 1 · 250 ms\n- ACCENT 8\n- Listen for: a hard, militant sixteenth drive.",
+          "why": "A very short decay and strong accents.\n- DECAY 1 · 250 ms\n- ACCENT (amp) 8\n- Listen for: a hard, militant sixteenth drive.",
           "set": {
             "env.decay": 1,
             "amp.accent": 8
@@ -6059,7 +6225,7 @@
         {
           "title": "Funky",
           "module": "env",
-          "why": "A short-medium decay. ACCENT is set light for any step you mark in the sequencer; this riff marks none, so every note is even.\n- DECAY 3 · 400 ms\n- ACCENT 3\n- Listen for: a syncopated electro-funk bass.",
+          "why": "A short-medium decay. ACCENT is set light for any step you mark in the sequencer; this riff marks none, so every note is even.\n- DECAY 3 · 400 ms\n- ACCENT (amp) 3\n- Listen for: a syncopated electro-funk bass.",
           "set": {
             "env.decay": 3,
             "amp.accent": 3
@@ -6113,7 +6279,7 @@
         {
           "title": "Long tail",
           "module": "env",
-          "why": "A long decay, no accent.\n- DECAY 7 · 1.0 s\n- ACCENT 0\n- Listen for: long, booming low notes.",
+          "why": "A long decay, no accent.\n- DECAY 7 · 1.0 s\n- ACCENT (amp) 0\n- Listen for: long, booming low notes.",
           "set": {
             "env.decay": 7,
             "amp.accent": 0
@@ -6170,7 +6336,7 @@
         {
           "title": "Skippy",
           "module": "env",
-          "why": "A medium decay. ACCENT is set light for any step you mark in the sequencer; this riff marks none, so every note is even.\n- DECAY 3 · 400 ms\n- ACCENT 2\n- Listen for: a skippy, syncopated garage line.",
+          "why": "A medium decay. ACCENT is set light for any step you mark in the sequencer; this riff marks none, so every note is even.\n- DECAY 3 · 400 ms\n- ACCENT (amp) 2\n- Listen for: a skippy, syncopated garage line.",
           "set": {
             "env.decay": 3,
             "amp.accent": 2
@@ -6227,7 +6393,7 @@
         {
           "title": "Cold",
           "module": "env",
-          "why": "A medium decay, no accent.\n- DECAY 4 · 500 ms\n- ACCENT 0\n- Listen for: a bare, icy grime bass.",
+          "why": "A medium decay, no accent.\n- DECAY 4 · 500 ms\n- ACCENT (amp) 0\n- Listen for: a bare, icy grime bass.",
           "set": {
             "env.decay": 4,
             "amp.accent": 0
@@ -6291,7 +6457,7 @@
         {
           "title": "Walking",
           "module": "env",
-          "why": "A medium decay. No accent.\n- DECAY 4 · 500 ms\n- ACCENT 0\n- Listen for: a walking bass through Dm7, G7 and Cmaj7.",
+          "why": "A medium decay. No accent.\n- DECAY 4 · 500 ms\n- ACCENT (amp) 0\n- Listen for: a walking bass through Dm7, G7 and Cmaj7.",
           "set": {
             "env.decay": 4,
             "amp.accent": 0
@@ -6369,7 +6535,7 @@
         {
           "title": "Rolling",
           "module": "env",
-          "why": "A short decay, no accent.\n- DECAY 2.5 · 360 ms\n- ACCENT 0\n- Listen for: a rolling, swung boogie bass.",
+          "why": "A short decay, no accent.\n- DECAY 2.5 · 360 ms\n- ACCENT (amp) 0\n- Listen for: a rolling, swung boogie bass.",
           "set": {
             "env.decay": 2.5,
             "amp.accent": 0
@@ -6436,7 +6602,7 @@
         {
           "title": "Gallop",
           "module": "env",
-          "why": "A short decay, no accent.\n- DECAY 2 · 320 ms\n- ACCENT 0\n- Listen for: a galloping surf bass.",
+          "why": "A short decay, no accent.\n- DECAY 2 · 320 ms\n- ACCENT (amp) 0\n- Listen for: a galloping surf bass.",
           "set": {
             "env.decay": 2,
             "amp.accent": 0
@@ -6514,7 +6680,7 @@
         {
           "title": "Drive",
           "module": "env",
-          "why": "A short decay, no accent.\n- DECAY 2 · 320 ms\n- ACCENT 0\n- Listen for: a relentless, forward-driving pulse.",
+          "why": "A short decay, no accent.\n- DECAY 2 · 320 ms\n- ACCENT (amp) 0\n- Listen for: a relentless, forward-driving pulse.",
           "set": {
             "env.decay": 2,
             "amp.accent": 0
@@ -6592,7 +6758,7 @@
         {
           "title": "Pulse",
           "module": "env",
-          "why": "A very short decay, no accent.\n- DECAY 1 · 250 ms\n- ACCENT 0\n- Listen for: a pulsing night-drive bass.",
+          "why": "A very short decay, no accent.\n- DECAY 1 · 250 ms\n- ACCENT (amp) 0\n- Listen for: a pulsing night-drive bass.",
           "set": {
             "env.decay": 1,
             "amp.accent": 0
@@ -6654,7 +6820,7 @@
         {
           "title": "Offbeat",
           "module": "env",
-          "why": "A short decay, no accent.\n- DECAY 1.5 · 280 ms\n- ACCENT 0\n- Listen for: a bass that bounces between the kicks.",
+          "why": "A short decay, no accent.\n- DECAY 1.5 · 280 ms\n- ACCENT (amp) 0\n- Listen for: a bass that bounces between the kicks.",
           "set": {
             "env.decay": 1.5,
             "amp.accent": 0
@@ -6724,7 +6890,7 @@
         {
           "title": "Rolling",
           "module": "env",
-          "why": "The shortest decay, no accent.\n- DECAY 0.5 · 220 ms\n- ACCENT 0\n- Listen for: a rolling gallop of sixteenths.",
+          "why": "The shortest decay, no accent.\n- DECAY 0.5 · 220 ms\n- ACCENT (amp) 0\n- Listen for: a rolling gallop of sixteenths.",
           "set": {
             "env.decay": 0.5,
             "amp.accent": 0
@@ -6785,7 +6951,7 @@
         {
           "title": "Deep",
           "module": "env",
-          "why": "A medium decay. ACCENT is set light for any step you mark in the sequencer; this riff marks none, so every note is even.\n- DECAY 3 · 400 ms\n- ACCENT 2\n- Listen for: a deep, mysterious electro line.",
+          "why": "A medium decay. ACCENT is set light for any step you mark in the sequencer; this riff marks none, so every note is even.\n- DECAY 3 · 400 ms\n- ACCENT (amp) 2\n- Listen for: a deep, mysterious electro line.",
           "set": {
             "env.decay": 3,
             "amp.accent": 2
@@ -6843,7 +7009,7 @@
         {
           "title": "Stab",
           "module": "env",
-          "why": "A very short decay, no accent.\n- DECAY 1 · 250 ms\n- ACCENT 0\n- Listen for: short, punchy organ bass stabs.",
+          "why": "A very short decay, no accent.\n- DECAY 1 · 250 ms\n- ACCENT (amp) 0\n- Listen for: short, punchy organ bass stabs.",
           "set": {
             "env.decay": 1,
             "amp.accent": 0
@@ -6900,7 +7066,7 @@
         {
           "title": "Fast and sharp",
           "module": "env",
-          "why": "The shortest decay makes the dive quick. Accent makes some shots louder and faster.\n- DECAY 0 · 200 ms\n- ACCENT 8\n- Listen for: quick laser shots, some bigger than others.",
+          "why": "The shortest decay makes the dive quick. Accent makes some shots louder and faster.\n- DECAY 0 · 200 ms\n- ACCENT (amp) 8\n- Listen for: quick laser shots, some bigger than others.",
           "set": {
             "env.decay": 0,
             "amp.accent": 8
@@ -6970,7 +7136,7 @@
         {
           "title": "Burble",
           "module": "env",
-          "why": "A short decay. The ratchets (two or three quick hits in one step) make the burbles.\n- DECAY 1.5 · 280 ms\n- ACCENT 5\n- Listen for: a chattering robot voice, whistles and burbles.",
+          "why": "A short decay. The ratchets (two or three quick hits in one step) make the burbles.\n- DECAY 1.5 · 280 ms\n- ACCENT (amp) 5\n- Listen for: a chattering robot voice, whistles and burbles.",
           "set": {
             "env.decay": 1.5,
             "amp.accent": 5
@@ -7022,7 +7188,7 @@
         {
           "title": "Hold",
           "module": "env",
-          "why": "A long decay holds each tone.\n- DECAY 7 · 1.0 s\n- ACCENT 0\n- Listen for: a two-tone alarm.",
+          "why": "A long decay holds each tone.\n- DECAY 7 · 1.0 s\n- ACCENT (amp) 0\n- Listen for: a two-tone alarm.",
           "set": {
             "env.decay": 7,
             "amp.accent": 0
@@ -7078,7 +7244,7 @@
         {
           "title": "Tight",
           "module": "env",
-          "why": "The shortest decay and a strong accent on the downbeats.\n- DECAY 0 · 200 ms\n- ACCENT 7\n- Listen for: a punchy kick pattern.",
+          "why": "The shortest decay and a strong accent on the downbeats.\n- DECAY 0 · 200 ms\n- ACCENT (amp) 7\n- Listen for: a punchy kick pattern.",
           "set": {
             "env.decay": 0,
             "amp.accent": 7
@@ -7135,7 +7301,7 @@
         {
           "title": "Short hits",
           "module": "env",
-          "why": "A short decay so each hit dies quickly.\n- DECAY 1 · 250 ms\n- ACCENT 6\n- Listen for: a tom fill tumbling down.",
+          "why": "A short decay so each hit dies quickly.\n- DECAY 1 · 250 ms\n- ACCENT (amp) 6\n- Listen for: a tom fill tumbling down.",
           "set": {
             "env.decay": 1,
             "amp.accent": 6
@@ -7192,7 +7358,7 @@
         {
           "title": "Short",
           "module": "env",
-          "why": "The shortest decay.\n- DECAY 0 · 200 ms\n- ACCENT 0\n- Listen for: a cowbell figure.",
+          "why": "The shortest decay.\n- DECAY 0 · 200 ms\n- ACCENT (amp) 0\n- Listen for: a cowbell figure.",
           "set": {
             "env.decay": 0,
             "amp.accent": 0
@@ -7257,7 +7423,7 @@
         {
           "title": "Pop",
           "module": "env",
-          "why": "A short decay so each bubble pops.\n- DECAY 1 · 250 ms\n- ACCENT 0\n- Listen for: bubbles rising and popping.",
+          "why": "A short decay so each bubble pops.\n- DECAY 1 · 250 ms\n- ACCENT (amp) 0\n- Listen for: bubbles rising and popping.",
           "set": {
             "env.decay": 1,
             "amp.accent": 0
@@ -7312,7 +7478,7 @@
         {
           "title": "Dots and dashes",
           "module": "env",
-          "why": "A long decay so the dashes hold. The pattern spells S-O-S.\n- DECAY 6 · 800 ms\n- ACCENT 0\n- Listen for: dot-dot-dot, dash-dash-dash, dot-dot-dot.",
+          "why": "A long decay so the dashes hold. The pattern spells S-O-S.\n- DECAY 6 · 800 ms\n- ACCENT (amp) 0\n- Listen for: dot-dot-dot, dash-dash-dash, dot-dot-dot.",
           "set": {
             "env.decay": 6,
             "amp.accent": 0
@@ -7360,7 +7526,7 @@
         {
           "title": "Lub-dub",
           "module": "env",
-          "why": "A short decay. The louder “lub” is accented and falls just before the loop comes round, so the “dub” lands on the beat.\n- DECAY 1 · 250 ms\n- ACCENT 5\n- Listen for: a slow lub-dub heartbeat.",
+          "why": "A short decay. The louder “lub” is accented and falls just before the loop comes round, so the “dub” lands on the beat.\n- DECAY 1 · 250 ms\n- ACCENT (amp) 5\n- Listen for: a slow lub-dub heartbeat.",
           "set": {
             "env.decay": 1,
             "amp.accent": 5
@@ -7435,7 +7601,7 @@
         {
           "title": "Clicks",
           "module": "env",
-          "why": "The shortest decay; each step is a ratchet of three or four clicks.\n- DECAY 0 · 200 ms\n- ACCENT 0\n- Listen for: crickets chirping in the dark.",
+          "why": "The shortest decay; each step is a ratchet of three or four clicks.\n- DECAY 0 · 200 ms\n- ACCENT (amp) 0\n- Listen for: crickets chirping in the dark.",
           "set": {
             "env.decay": 0,
             "amp.accent": 0
@@ -7513,7 +7679,7 @@
         {
           "title": "Choppy",
           "module": "env",
-          "why": "A short decay keeps it scratchy; the softer ghost notes are written quieter.\n- DECAY 1 · 250 ms\n- ACCENT 0\n- Listen for: a choppy, scratching wah guitar.",
+          "why": "A short decay keeps it scratchy; the softer ghost notes are written quieter.\n- DECAY 1 · 250 ms\n- ACCENT (amp) 0\n- Listen for: a choppy, scratching wah guitar.",
           "set": {
             "env.decay": 1,
             "amp.accent": 0
@@ -7580,7 +7746,7 @@
         {
           "title": "Snap",
           "module": "env",
-          "why": "A short decay, no accent.\n- DECAY 1 · 250 ms\n- ACCENT 0\n- Listen for: a snappy, funky clav riff.",
+          "why": "A short decay, no accent.\n- DECAY 1 · 250 ms\n- ACCENT (amp) 0\n- Listen for: a snappy, funky clav riff.",
           "set": {
             "env.decay": 1,
             "amp.accent": 0
@@ -7652,7 +7818,7 @@
         {
           "title": "Mouth shapes",
           "module": "env",
-          "why": "A short decay; the accents open the filter further, like a wider mouth.\n- DECAY 2 · 320 ms\n- ACCENT 7\n- Listen for: a jaw harp twanging in rhythm.",
+          "why": "A short decay; the accents open the filter further, like a wider mouth.\n- DECAY 2 · 320 ms\n- ACCENT (amp) 7\n- Listen for: a jaw harp twanging in rhythm.",
           "set": {
             "env.decay": 2,
             "amp.accent": 7
@@ -7714,7 +7880,7 @@
         {
           "title": "Throat",
           "module": "env",
-          "why": "A long decay so it barely stops; accents push the filter up like a vocal shout.\n- DECAY 8 · 1.3 s\n- ACCENT 6\n- Listen for: a buzzing drone with throaty pushes.",
+          "why": "A long decay so it barely stops; accents push the filter up like a vocal shout.\n- DECAY 8 · 1.3 s\n- ACCENT (amp) 6\n- Listen for: a buzzing drone with throaty pushes.",
           "set": {
             "env.decay": 8,
             "amp.accent": 6
@@ -7768,7 +7934,7 @@
         {
           "title": "Ring on",
           "module": "env",
-          "why": "The longest decay so every pluck rings for as long as it is held.\n- DECAY 10 · 2.0 s\n- ACCENT 0\n- Listen for: a cycling drone of fifth and octaves.",
+          "why": "The longest decay so every pluck rings for as long as it is held.\n- DECAY 10 · 2.0 s\n- ACCENT (amp) 0\n- Listen for: a cycling drone of fifth and octaves.",
           "set": {
             "env.decay": 10,
             "amp.accent": 0
@@ -7846,7 +8012,7 @@
         {
           "title": "Roll",
           "module": "env",
-          "why": "A short decay, no accent.\n- DECAY 1.5 · 280 ms\n- ACCENT 0\n- Listen for: a fast, rolling banjo pattern.",
+          "why": "A short decay, no accent.\n- DECAY 1.5 · 280 ms\n- ACCENT (amp) 0\n- Listen for: a fast, rolling banjo pattern.",
           "set": {
             "env.decay": 1.5,
             "amp.accent": 0
@@ -7909,7 +8075,7 @@
         {
           "title": "Ringing",
           "module": "env",
-          "why": "A medium decay so plucks ring a little. No accent.\n- DECAY 4.5 · 560 ms\n- ACCENT 0\n- Listen for: a koto melody with gentle bends.",
+          "why": "A medium decay so plucks ring a little. No accent.\n- DECAY 4.5 · 560 ms\n- ACCENT (amp) 0\n- Listen for: a koto melody with gentle bends.",
           "set": {
             "env.decay": 4.5,
             "amp.accent": 0
@@ -7973,7 +8139,7 @@
         {
           "title": "Ring",
           "module": "env",
-          "why": "A medium decay, no accent.\n- DECAY 3.5 · 450 ms\n- ACCENT 0\n- Listen for: a sunny steelpan melody.",
+          "why": "A medium decay, no accent.\n- DECAY 3.5 · 450 ms\n- ACCENT (amp) 0\n- Listen for: a sunny steelpan melody.",
           "set": {
             "env.decay": 3.5,
             "amp.accent": 0
@@ -8035,7 +8201,7 @@
         {
           "title": "Bounce",
           "module": "env",
-          "why": "A short decay, no accent.\n- DECAY 2 · 320 ms\n- ACCENT 0\n- Listen for: a bouncing oom-pah.",
+          "why": "A short decay, no accent.\n- DECAY 2 · 320 ms\n- ACCENT (amp) 0\n- Listen for: a bouncing oom-pah.",
           "set": {
             "env.decay": 2,
             "amp.accent": 0
@@ -8113,7 +8279,7 @@
         {
           "title": "Soaring",
           "module": "env",
-          "why": "A medium decay and strong accents on the tops of the arpeggios.\n- DECAY 3 · 400 ms\n- ACCENT 8\n- Listen for: a climbing, euphoric acid line.",
+          "why": "A medium decay and strong accents on the tops of the arpeggios.\n- DECAY 3 · 400 ms\n- ACCENT (amp) 8\n- Listen for: a climbing, euphoric acid line.",
           "set": {
             "env.decay": 3,
             "amp.accent": 8
@@ -8191,7 +8357,7 @@
         {
           "title": "Hammer",
           "module": "env",
-          "why": "A short decay and full accent.\n- DECAY 2 · 320 ms\n- ACCENT 10\n- Listen for: a relentless, hammering acid line.",
+          "why": "A short decay and full accent.\n- DECAY 2 · 320 ms\n- ACCENT (amp) 10\n- Listen for: a relentless, hammering acid line.",
           "set": {
             "env.decay": 2,
             "amp.accent": 10
@@ -8275,7 +8441,7 @@
         {
           "title": "Hypnotic",
           "module": "env",
-          "why": "A medium decay and moderate accent.\n- DECAY 4 · 500 ms\n- ACCENT 6\n- Listen for: a long, hypnotic line; now turn CUT OFF FREQ up slowly as it plays.",
+          "why": "A medium decay and moderate accent.\n- DECAY 4 · 500 ms\n- ACCENT (amp) 6\n- Listen for: a long, hypnotic line; now turn CUT OFF FREQ up slowly as it plays.",
           "set": {
             "env.decay": 4,
             "amp.accent": 6
@@ -8341,7 +8507,7 @@
         {
           "title": "Thunder",
           "module": "env",
-          "why": "A long decay and a strong accent.\n- DECAY 6.5 · 890 ms\n- ACCENT 8\n- Listen for: a rolling, rumbling acid line with cracks of thunder.",
+          "why": "A long decay and a strong accent.\n- DECAY 6.5 · 890 ms\n- ACCENT (amp) 8\n- Listen for: a rolling, rumbling acid line with cracks of thunder.",
           "set": {
             "env.decay": 6.5,
             "amp.accent": 8
@@ -8401,7 +8567,7 @@
         {
           "title": "Funky",
           "module": "env",
-          "why": "A medium decay and strong accent.\n- DECAY 3 · 400 ms\n- ACCENT 8\n- Listen for: a funky, retro electro-acid line.",
+          "why": "A medium decay and strong accent.\n- DECAY 3 · 400 ms\n- ACCENT (amp) 8\n- Listen for: a funky, retro electro-acid line.",
           "set": {
             "env.decay": 3,
             "amp.accent": 8
@@ -8459,7 +8625,7 @@
         {
           "title": "Drift",
           "module": "env",
-          "why": "The longest decay, no accent.\n- DECAY 10 · 2.0 s\n- ACCENT 0\n- Listen for: a slow, drifting acid line.",
+          "why": "The longest decay, no accent.\n- DECAY 10 · 2.0 s\n- ACCENT (amp) 0\n- Listen for: a slow, drifting acid line.",
           "set": {
             "env.decay": 10,
             "amp.accent": 0
@@ -8516,7 +8682,7 @@
         {
           "title": "Swoop",
           "module": "env",
-          "why": "A long decay. Slid notes don’t restart the envelope, so the wail holds through the swoops.\n- DECAY 9 · 1.6 s\n- ACCENT 0\n- Listen for: a siren swooping up and down an octave.",
+          "why": "A long decay. Slid notes don’t restart the envelope, so the wail holds through the swoops.\n- DECAY 9 · 1.6 s\n- ACCENT (amp) 0\n- Listen for: a siren swooping up and down an octave.",
           "set": {
             "env.decay": 9,
             "amp.accent": 0
@@ -8580,7 +8746,7 @@
         {
           "title": "Soulful",
           "module": "env",
-          "why": "A medium decay and a moderate accent.\n- DECAY 4.5 · 560 ms\n- ACCENT 5\n- Listen for: a soulful, spacious acid line.",
+          "why": "A medium decay and a moderate accent.\n- DECAY 4.5 · 560 ms\n- ACCENT (amp) 5\n- Listen for: a soulful, spacious acid line.",
           "set": {
             "env.decay": 4.5,
             "amp.accent": 5
@@ -8647,7 +8813,7 @@
         {
           "title": "Driving",
           "module": "env",
-          "why": "A short-medium decay and a moderate accent.\n- DECAY 3 · 400 ms\n- ACCENT 6\n- Listen for: a driving, melodic acid riff.",
+          "why": "A short-medium decay and a moderate accent.\n- DECAY 3 · 400 ms\n- ACCENT (amp) 6\n- Listen for: a driving, melodic acid riff.",
           "set": {
             "env.decay": 3,
             "amp.accent": 6
@@ -8704,7 +8870,7 @@
         {
           "title": "Bleeps",
           "module": "env",
-          "why": "A short decay, no accent.\n- DECAY 2 · 320 ms\n- ACCENT 0\n- Listen for: bleeps dancing over a deep bass.",
+          "why": "A short decay, no accent.\n- DECAY 2 · 320 ms\n- ACCENT (amp) 0\n- Listen for: bleeps dancing over a deep bass.",
           "set": {
             "env.decay": 2,
             "amp.accent": 0
@@ -8765,7 +8931,7 @@
         {
           "title": "Short",
           "module": "env",
-          "why": "A short decay. ACCENT is set light for any step you mark in the sequencer; this riff marks none, so every note is even.\n- DECAY 1.5 · 280 ms\n- ACCENT 3\n- Listen for: a bouncy, syncopated log-drum pattern.",
+          "why": "A short decay. ACCENT is set light for any step you mark in the sequencer; this riff marks none, so every note is even.\n- DECAY 1.5 · 280 ms\n- ACCENT (amp) 3\n- Listen for: a bouncy, syncopated log-drum pattern.",
           "set": {
             "env.decay": 1.5,
             "amp.accent": 3
@@ -8821,7 +8987,7 @@
         {
           "title": "Glide",
           "module": "env",
-          "why": "A long decay so the slides hold their weight. No accent.\n- DECAY 7 · 1.0 s\n- ACCENT 0\n- Listen for: a dark sub that slides between notes.",
+          "why": "A long decay so the slides hold their weight. No accent.\n- DECAY 7 · 1.0 s\n- ACCENT (amp) 0\n- Listen for: a dark sub that slides between notes.",
           "set": {
             "env.decay": 7,
             "amp.accent": 0
@@ -8876,7 +9042,7 @@
         {
           "title": "Long tail",
           "module": "env",
-          "why": "A long decay, no accent.\n- DECAY 8 · 1.3 s\n- ACCENT 0\n- Listen for: booming sub notes with a sliding flip.",
+          "why": "A long decay, no accent.\n- DECAY 8 · 1.3 s\n- ACCENT (amp) 0\n- Listen for: booming sub notes with a sliding flip.",
           "set": {
             "env.decay": 8,
             "amp.accent": 0
@@ -8941,7 +9107,7 @@
         {
           "title": "Tight",
           "module": "env",
-          "why": "The shortest decay.\n- DECAY 0 · 200 ms\n- ACCENT 0\n- Listen for: a cowbell melody, phonk style.",
+          "why": "The shortest decay.\n- DECAY 0 · 200 ms\n- ACCENT (amp) 0\n- Listen for: a cowbell melody, phonk style.",
           "set": {
             "env.decay": 0,
             "amp.accent": 0
@@ -9001,7 +9167,7 @@
         {
           "title": "Stutter",
           "module": "env",
-          "why": "A short decay so the ratchets stutter.\n- DECAY 1 · 250 ms\n- ACCENT 0\n- Listen for: a fast, stuttering bass.",
+          "why": "A short decay so the ratchets stutter.\n- DECAY 1 · 250 ms\n- ACCENT (amp) 0\n- Listen for: a fast, stuttering bass.",
           "set": {
             "env.decay": 1,
             "amp.accent": 0
@@ -9059,7 +9225,7 @@
         {
           "title": "Dembow",
           "module": "env",
-          "why": "A medium decay, no accent.\n- DECAY 3 · 400 ms\n- ACCENT 0\n- Listen for: a bass on the three-three-two dembow rhythm.",
+          "why": "A medium decay, no accent.\n- DECAY 3 · 400 ms\n- ACCENT (amp) 0\n- Listen for: a bass on the three-three-two dembow rhythm.",
           "set": {
             "env.decay": 3,
             "amp.accent": 0
@@ -9121,7 +9287,7 @@
         {
           "title": "Glossy",
           "module": "env",
-          "why": "A short decay. ACCENT is set light for any step you mark in the sequencer; this riff marks none, so every note is even.\n- DECAY 2 · 320 ms\n- ACCENT 2\n- Listen for: a busy, glossy city-pop bass.",
+          "why": "A short decay. ACCENT is set light for any step you mark in the sequencer; this riff marks none, so every note is even.\n- DECAY 2 · 320 ms\n- ACCENT (amp) 2\n- Listen for: a busy, glossy city-pop bass.",
           "set": {
             "env.decay": 2,
             "amp.accent": 2
@@ -9183,7 +9349,7 @@
         {
           "title": "Drag",
           "module": "env",
-          "why": "A long decay, no accent.\n- DECAY 8 · 1.3 s\n- ACCENT 0\n- Listen for: a slow, haunted crawl.",
+          "why": "A long decay, no accent.\n- DECAY 8 · 1.3 s\n- ACCENT (amp) 0\n- Listen for: a slow, haunted crawl.",
           "set": {
             "env.decay": 8,
             "amp.accent": 0
@@ -9250,7 +9416,7 @@
         {
           "title": "Slow",
           "module": "env",
-          "why": "A medium-long decay, no accent.\n- DECAY 5.5 · 710 ms\n- ACCENT 0\n- Listen for: a slow, glossy, dreamy bass.",
+          "why": "A medium-long decay, no accent.\n- DECAY 5.5 · 710 ms\n- ACCENT (amp) 0\n- Listen for: a slow, glossy, dreamy bass.",
           "set": {
             "env.decay": 5.5,
             "amp.accent": 0
@@ -9315,7 +9481,7 @@
         {
           "title": "Bounce",
           "module": "env",
-          "why": "A short decay. ACCENT is set light for any step you mark in the sequencer; this riff marks none, so every note is even.\n- DECAY 1 · 250 ms\n- ACCENT 2\n- Listen for: a bouncing tumbi riff.",
+          "why": "A short decay. ACCENT is set light for any step you mark in the sequencer; this riff marks none, so every note is even.\n- DECAY 1 · 250 ms\n- ACCENT (amp) 2\n- Listen for: a bouncing tumbi riff.",
           "set": {
             "env.decay": 1,
             "amp.accent": 2
@@ -9386,7 +9552,7 @@
         {
           "title": "Crying",
           "module": "env",
-          "why": "A longer decay; the slides make the sobs.\n- DECAY 6 · 800 ms\n- ACCENT 0\n- Listen for: a crying, sliding klezmer melody.",
+          "why": "A longer decay; the slides make the sobs.\n- DECAY 6 · 800 ms\n- ACCENT (amp) 0\n- Listen for: a crying, sliding klezmer melody.",
           "set": {
             "env.decay": 6,
             "amp.accent": 0
@@ -9450,7 +9616,7 @@
         {
           "title": "Winding",
           "module": "env",
-          "why": "A longer decay, no accent.\n- DECAY 6 · 800 ms\n- ACCENT 0\n- Listen for: a winding Hijaz melody.",
+          "why": "A longer decay, no accent.\n- DECAY 6 · 800 ms\n- ACCENT (amp) 0\n- Listen for: a winding Hijaz melody.",
           "set": {
             "env.decay": 6,
             "amp.accent": 0
@@ -9515,7 +9681,7 @@
         {
           "title": "Ring",
           "module": "env",
-          "why": "A medium decay so each key rings a little. No accent.\n- DECAY 4 · 500 ms\n- ACCENT 0\n- Listen for: a gamelan-like bell pattern.",
+          "why": "A medium decay so each key rings a little. No accent.\n- DECAY 4 · 500 ms\n- ACCENT (amp) 0\n- Listen for: a gamelan-like bell pattern.",
           "set": {
             "env.decay": 4,
             "amp.accent": 0
@@ -9577,7 +9743,7 @@
         {
           "title": "Loping",
           "module": "env",
-          "why": "A medium decay, no accent.\n- DECAY 3.5 · 450 ms\n- ACCENT 0\n- Listen for: a loping, hypnotic Ethio-jazz bass.",
+          "why": "A medium decay, no accent.\n- DECAY 3.5 · 450 ms\n- ACCENT (amp) 0\n- Listen for: a loping, hypnotic Ethio-jazz bass.",
           "set": {
             "env.decay": 3.5,
             "amp.accent": 0
@@ -9655,7 +9821,7 @@
         {
           "title": "Interlock",
           "module": "env",
-          "why": "A short-medium decay. Every third note is plucked softer, so the two hands interlock.\n- DECAY 2.5 · 360 ms\n- ACCENT 0\n- Listen for: a circling, interlocking pattern.",
+          "why": "A short-medium decay. Every third note is plucked softer, so the two hands interlock.\n- DECAY 2.5 · 360 ms\n- ACCENT (amp) 0\n- Listen for: a circling, interlocking pattern.",
           "set": {
             "env.decay": 2.5,
             "amp.accent": 0
@@ -9722,7 +9888,7 @@
         {
           "title": "Never stop",
           "module": "env",
-          "why": "A long decay so the notes don’t die away; the quick grace notes break them up.\n- DECAY 9 · 1.6 s\n- ACCENT 0\n- Listen for: a bagpipe melody with grace notes.",
+          "why": "A long decay so the notes don’t die away; the quick grace notes break them up.\n- DECAY 9 · 1.6 s\n- ACCENT (amp) 0\n- Listen for: a bagpipe melody with grace notes.",
           "set": {
             "env.decay": 9,
             "amp.accent": 0
@@ -9778,7 +9944,7 @@
         {
           "title": "Swoop",
           "module": "env",
-          "why": "A long decay. Every note slides, so nothing restarts.\n- DECAY 10 · 2.0 s\n- ACCENT 0\n- Listen for: an eerie, swooping theremin melody.",
+          "why": "A long decay. Every note slides, so nothing restarts.\n- DECAY 10 · 2.0 s\n- ACCENT (amp) 0\n- Listen for: an eerie, swooping theremin melody.",
           "set": {
             "env.decay": 10,
             "amp.accent": 0
@@ -9830,7 +9996,7 @@
         {
           "title": "Fading",
           "module": "env",
-          "why": "The longest decay. The notes are written soft and softer.\n- DECAY 10 · 2.0 s\n- ACCENT 0\n- Listen for: quiet notes falling like snow.",
+          "why": "The longest decay. The notes are written soft and softer.\n- DECAY 10 · 2.0 s\n- ACCENT (amp) 0\n- Listen for: quiet notes falling like snow.",
           "set": {
             "env.decay": 10,
             "amp.accent": 0
@@ -9900,7 +10066,7 @@
         {
           "title": "Rocking",
           "module": "env",
-          "why": "A long decay, no accent.\n- DECAY 7 · 1.0 s\n- ACCENT 0\n- Listen for: a soft arpeggio rocking in three.",
+          "why": "A long decay, no accent.\n- DECAY 7 · 1.0 s\n- ACCENT (amp) 0\n- Listen for: a soft arpeggio rocking in three.",
           "set": {
             "env.decay": 7,
             "amp.accent": 0
@@ -9967,7 +10133,7 @@
         {
           "title": "Trill",
           "module": "env",
-          "why": "A short decay; ratchets make the trills and slides the swoops.\n- DECAY 1 · 250 ms\n- ACCENT 0\n- Listen for: birds chirping and trilling.",
+          "why": "A short decay; ratchets make the trills and slides the swoops.\n- DECAY 1 · 250 ms\n- ACCENT (amp) 0\n- Listen for: birds chirping and trilling.",
           "set": {
             "env.decay": 1,
             "amp.accent": 0
@@ -10021,7 +10187,7 @@
         {
           "title": "Laid back",
           "module": "env",
-          "why": "A medium-long decay, no accent.\n- DECAY 5 · 630 ms\n- ACCENT 0\n- Listen for: a laid-back bass for a dusty beat.",
+          "why": "A medium-long decay, no accent.\n- DECAY 5 · 630 ms\n- ACCENT (amp) 0\n- Listen for: a laid-back bass for a dusty beat.",
           "set": {
             "env.decay": 5,
             "amp.accent": 0
@@ -10085,7 +10251,7 @@
         {
           "title": "Strut",
           "module": "env",
-          "why": "A short decay, no accent.\n- DECAY 2 · 320 ms\n- ACCENT 0\n- Listen for: a strutting, cheeky bass.",
+          "why": "A short decay, no accent.\n- DECAY 2 · 320 ms\n- ACCENT (amp) 0\n- Listen for: a strutting, cheeky bass.",
           "set": {
             "env.decay": 2,
             "amp.accent": 0
@@ -10140,7 +10306,7 @@
         {
           "title": "Tiny",
           "module": "env",
-          "why": "The shortest decay.\n- DECAY 0 · 200 ms\n- ACCENT 0\n- Listen for: tiny blips bouncing off the beat.",
+          "why": "The shortest decay.\n- DECAY 0 · 200 ms\n- ACCENT (amp) 0\n- Listen for: tiny blips bouncing off the beat.",
           "set": {
             "env.decay": 0,
             "amp.accent": 0
@@ -10199,7 +10365,7 @@
         {
           "title": "Stripped",
           "module": "env",
-          "why": "A medium decay. ACCENT is set light for any step you mark in the sequencer; this riff marks none, so every note is even.\n- DECAY 4 · 500 ms\n- ACCENT 3\n- Listen for: a sparse, eerie Chicago track line.",
+          "why": "A medium decay. ACCENT is set light for any step you mark in the sequencer; this riff marks none, so every note is even.\n- DECAY 4 · 500 ms\n- ACCENT (amp) 3\n- Listen for: a sparse, eerie Chicago track line.",
           "set": {
             "env.decay": 4,
             "amp.accent": 3
@@ -10277,7 +10443,7 @@
         {
           "title": "Hypnotic",
           "module": "env",
-          "why": "A short decay, no accent.\n- DECAY 1.5 · 280 ms\n- ACCENT 0\n- Listen for: a relentless, hypnotic house bass.",
+          "why": "A short decay, no accent.\n- DECAY 1.5 · 280 ms\n- ACCENT (amp) 0\n- Listen for: a relentless, hypnotic house bass.",
           "set": {
             "env.decay": 1.5,
             "amp.accent": 0
@@ -10339,7 +10505,7 @@
         {
           "title": "Jerky",
           "module": "env",
-          "why": "A very short decay, no accent.\n- DECAY 0.5 · 220 ms\n- ACCENT 0\n- Listen for: a jerky, robotic bass.",
+          "why": "A very short decay, no accent.\n- DECAY 0.5 · 220 ms\n- ACCENT (amp) 0\n- Listen for: a jerky, robotic bass.",
           "set": {
             "env.decay": 0.5,
             "amp.accent": 0
@@ -10449,7 +10615,7 @@
         {
           "title": "Gallop",
           "module": "env",
-          "why": "A short decay. ACCENT is set light for any step you mark in the sequencer; this riff marks none, so every note is even.\n- DECAY 2 · 320 ms\n- ACCENT 2\n- Listen for: a galloping, cosmic arpeggio.",
+          "why": "A short decay. ACCENT is set light for any step you mark in the sequencer; this riff marks none, so every note is even.\n- DECAY 2 · 320 ms\n- ACCENT (amp) 2\n- Listen for: a galloping, cosmic arpeggio.",
           "set": {
             "env.decay": 2,
             "amp.accent": 2
