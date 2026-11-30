@@ -731,6 +731,18 @@ describe('toStepSpec', () => {
     });
   });
 
+  it('does not read an aside in brackets as a line about another control', () => {
+    const syntrx = defOf('syntrx-ii');
+    const st: PresetStep = {
+      title: 'Dark',
+      module: 'filter',
+      why: 'Dark.\n- LPF 5 (the trapezoid ATTACK stays at 0): dark.',
+      set: { 'vcf.lpf': 5 },
+    };
+    const { spec } = toStepSpec(syntrx, st, at(syntrx, st));
+    expect(spec.notes).toEqual({ 'vcf.lpf': 'dark.' });
+  });
+
   it('does not read the start of the step’s own position as another one (`Up` of `Up-Down`)', () => {
     const crema = defOf('crema');
     const st: PresetStep = {

@@ -2018,7 +2018,7 @@
         {
           "title": "The arpeggio",
           "module": "mode",
-          "why": "- ARP lit\n- ARP MODE Play: the notes in the order they were pressed.\n- ARP SYNC 7.5 · 1/16: sixteenths.\n- TEMPO (BPM) 5.11 · 100 BPM: about 100 BPM.\n- Listen for: a steady, rippling figure.",
+          "why": "- ARP lit\n- ARP MODE Play: the notes in the order they were pressed.\n- ARP SYNC 7.5 · 1/16: sixteenths.\n- TEMPO (BPM) 5.11 · 100 BPM\n- Listen for: a steady, rippling figure.",
           "set": {
             "arp.on": true,
             "arp.mode": "play",
@@ -9092,7 +9092,7 @@
         {
           "title": "Four octaves",
           "module": "mode",
-          "why": "- ARP lit\n- ARP MODE UpDown1\n- ARP OCTAVES 4\n- ARP SYNC 7.5 · 1/16\n- TEMPO (BPM) 5.11 · 100 BPM: about 100 BPM.\n- Listen for: the chord climbing high and falling back.",
+          "why": "- ARP lit\n- ARP MODE UpDown1\n- ARP OCTAVES 4\n- ARP SYNC 7.5 · 1/16\n- TEMPO (BPM) 5.11 · 100 BPM\n- Listen for: the chord climbing high and falling back.",
           "set": {
             "arp.on": true,
             "arp.mode": "updown1",

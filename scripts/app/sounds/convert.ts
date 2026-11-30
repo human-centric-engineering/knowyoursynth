@@ -125,13 +125,7 @@ function nameGroups(def: SynthDef, id: string): string[][] {
     def.controls.filter((x) => x.label?.replace(/\s*\n\s*/g, ' ').toLowerCase() === label).length >
       1
   ) {
-    const section = id
-      .split('.')
-      .slice(0, -1)
-      .join(' ')
-      .replace(/([a-z])([A-Z])/g, '$1 $2')
-      .replace(/([a-zA-Z])(\d)/g, '$1 $2')
-      .toLowerCase();
+    const section = id.split('.').slice(0, -1).map(spoken).join(' ');
     const bracket = /\(([^)]+)\)\s*$/.exec(c?.name ?? '')?.[1]?.toLowerCase();
     for (const q of [section, bracket])
       if (q && !printed.includes(`${q} ${label}`)) printed.push(`${q} ${label}`);
@@ -147,6 +141,15 @@ function nameGroups(def: SynthDef, id: string): string[][] {
   }
   return [printed, clean([camel, split])];
 }
+
+/** An id's part as the hand writes it: camelCase, letters and digits, and `_`/`-` split (`env_mod` → `env mod`). */
+const spoken = (part: string): string =>
+  part
+    .replace(/([a-z])([A-Z])/g, '$1 $2')
+    .replace(/([a-zA-Z])(\d)/g, '$1 $2')
+    .replace(/(\d)([a-zA-Z])/g, '$1 $2')
+    .replace(/[_-]/g, ' ')
+    .toLowerCase();
 
 /** Every control's names, once per definition: the phrase checks below ask of them for every line. */
 const allNames = new WeakMap<SynthDef, Map<string, string[]>>();
@@ -174,20 +177,17 @@ function ownPhrases(def: SynthDef, id: string): string[] {
   let got = m.get(id);
   if (!got) {
     // and the id as the hand writes it, its section and its last part (`VCO 1 SAW` of `vco1.saw`)
-    const parts = id.split('.').map((p) =>
-      p
-        .replace(/([a-z])([A-Z])/g, '$1 $2')
-        .replace(/([a-zA-Z])(\d)/g, '$1 $2')
-        .replace(/[_-]/g, ' ')
-        .toLowerCase()
-    );
-    const byId = parts.length > 1 ? [parts.join(' ')] : [];
-    got = [...nameGroups(def, id)[0], ...byId].flatMap((n) => {
+    // whole, never its bare section (`filter` of `filter.cutoff` is every filter control's)
+    const parts = id.split('.').map(spoken);
+    const byId = parts.join(' ');
+    got = nameGroups(def, id)[0].flatMap((n) => {
       const w = n.split(' ');
       return w
         .flatMap((_, i) => w.slice(i).map((__, j) => w.slice(i, i + j + 1).join(' ')))
         .filter((t) => t.replace(/[^\p{L}]/gu, '').length >= 5 && onlyNames(def, id, t));
     });
+    if (parts.length > 1 && byId.replace(/[^\p{L}]/gu, '').length >= 5 && onlyNames(def, id, byId))
+      got.push(byId);
     m.set(id, got);
   }
   return got;
@@ -755,7 +755,7 @@ export function toStepSpec(
   // intro, as the hand's instruction
   const setNames = ids.flatMap((id) => namesOf(def, id));
   // the set controls' sections (`contour` of `contour.sustain`): a word for them, not for a control of their own
-  const sections = new Set(ids.map((id) => (id.split('.')[0] ?? '').toLowerCase()));
+  const sections = new Set(ids.flatMap((id) => spoken(id.split('.')[0] ?? '').split(' ')));
   const aboutOthers = (head: string): boolean => {
     // the line's own words: not a readout's figure after its ` · ` (`feedback 4.0`), nor a bracket; an unset
     // control's bracketed name (`SWEEP (channel 1)`) is looked for with its brackets
@@ -770,7 +770,7 @@ export function toStepSpec(
           (n) =>
             !setNames.some((m) => m.includes(n)) &&
             !n.split(' ').every((w) => sections.has(w)) &&
-            (hasWords(h, n) || hasWords(withBrackets, n))
+            (hasWords(h, n) || (n.includes('(') && hasWords(withBrackets, n)))
         )
     );
     if (unset) return true;
@@ -833,12 +833,16 @@ export function toStepSpec(
     // none or several (two oscillators' SHAPE 5)
     const saidBy = (part: string): string | undefined => {
       if (!/\d/.test(part)) return undefined;
-      // the readout, its name and position alone, and either with its name's brackets taken off (`TEMPO BPM 5.11`)
-      const hits = readouts.filter(([r]) =>
-        [r, r.split(' · ')[0]]
-          .flatMap((x) => [x, x.replace(/[()]/g, '')])
-          .some((x) => x === part || x.endsWith(` ${part}`))
-      );
+      // the readout, or its name and position alone; failing those, either with its name's brackets taken off
+      // (`TEMPO BPM 5.11`)
+      const matches = (strip: boolean) =>
+        readouts.filter(([r]) =>
+          [r, r.split(' · ')[0]]
+            .map((x) => (strip ? x.replace(/[()]/g, '') : x))
+            .some((x) => x === part || x.endsWith(` ${part}`))
+        );
+      const written = matches(false);
+      const hits = written.length ? written : matches(true);
       return hits.length === 1 ? hits[0][1] : undefined;
     };
     // a sentence that only restates readouts (`Oscillator 2 FREQUENCY 6 · 262 Hz, SHAPE 5.`)

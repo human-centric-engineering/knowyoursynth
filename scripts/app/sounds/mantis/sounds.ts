@@ -2211,7 +2211,6 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'arp.mode': 'the notes in the order they were pressed.',
-          'arp.bpm': 'about 100 BPM.',
           'arp.sync': 'sixteenths.',
         },
         listen: 'a steady, rippling figure.',
@@ -9493,9 +9492,6 @@ export const SOUNDS: SoundSpec[] = [
           'arp.octaves': '4',
           'arp.sync': 7.5,
           'arp.bpm': 5.11,
-        },
-        notes: {
-          'arp.bpm': 'about 100 BPM.',
         },
         listen: 'the chord climbing high and falling back.',
       },
