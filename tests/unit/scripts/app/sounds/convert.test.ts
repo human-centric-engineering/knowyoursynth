@@ -655,7 +655,7 @@ describe('toStepSpec', () => {
     const mantis = defOf('mantis');
     const arp: PresetStep = {
       title: 'Arp',
-      module: 'arp',
+      module: 'mode',
       why: 'Arp.\n- ARP on, ARP MODE Up, OCTAVE 2.',
       set: { 'arp.on': true, 'arp.octaves': '2' },
     };
@@ -721,7 +721,7 @@ describe('toStepSpec', () => {
     const mantis = defOf('mantis');
     const st: PresetStep = {
       title: 'Clock',
-      module: 'arp',
+      module: 'mode',
       why: 'Clock.\n- SYNC 7.5: sixteenths. BPM 5.11: about 100 BPM.',
       set: { 'arp.sync': 7.5, 'arp.bpm': 5.11 },
     };
