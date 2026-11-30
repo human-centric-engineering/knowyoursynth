@@ -71,6 +71,11 @@ edited Amp Env`).
 New sounds can be written straight into a synth's `sounds.ts`, or in a kit of helpers beside it, as
 DFAM's and Subharmonicon's are (`.context/app/sequencer-synths.md`).
 
+The specs are type-checked as their own project: `scripts/app/sounds/` and
+`tests/unit/scripts/app/sounds/` each have a `tsconfig.json`, the root one leaves them out, and
+`npm run type-check` runs all three. Together they were too big for one `tsc` under the heap cap
+(divergence ledger row 18).
+
 ## Converting a library written as JSON
 
 Every library is converted (t-355). For a library that arrives as JSON (from an upstream or an older branch), once:
