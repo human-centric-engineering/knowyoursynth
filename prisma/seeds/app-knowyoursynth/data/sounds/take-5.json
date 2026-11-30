@@ -247,7 +247,7 @@
         {
           "title": "Free Envelope 1 to sweep Oscillator 1",
           "module": "env",
-          "why": "ENV ROUTING decides what the envelopes do. Its second setting gives the filter and the volume to Envelope 2, and frees Envelope 1 for a destination of its own (Aux). ENV 1 DEST (on the display)\n- ENV ROUTING Env 1 Aux / Env 2 Filter+Amp: Env 1 Aux / Env 2 Filter+Amp.\n- ENV 1 DEST Osc 1 Freq: Osc 1 Freq.\n- ENV 1 AMOUNT +5: at the peak it throws Oscillator 1 an octave above Oscillator 2.\n- ENV 1 DECAY 5.5 · 460 ms\n- ENV 1 SUSTAIN 0 · 0 %: the sweep falls away in under half a second.\n- Listen for: a tearing \"neow\" at the front of each note.",
+          "why": "ENV ROUTING decides what the envelopes do. Its second setting gives the filter and the volume to Envelope 2, and frees Envelope 1 for a destination of its own (Aux). ENV 1 DEST (on the display) ATTACK 0, DECAY 460 ms, SUSTAIN 0.\n- ENV ROUTING Env 1 Aux / Env 2 Filter+Amp\n- ENV 1 DEST Osc 1 Freq\n- ENV 1 AMOUNT +5: at the peak it throws Oscillator 1 an octave above Oscillator 2.\n- ENV 1 DECAY 5.5 · 460 ms\n- ENV 1 SUSTAIN 0 · 0 %: the sweep falls away in under half a second.\n- Listen for: a tearing \"neow\" at the front of each note.",
           "set": {
             "env.routing": "aux-filteramp",
             "env1.dest": "osc1",
@@ -696,7 +696,7 @@
         {
           "title": "Snap the filter",
           "module": "filter",
-          "why": "A pluck is a filter that opens at once and closes fast.\n- CUTOFF 5 · 600 Hz: muted at rest.\n- ENV 1 AMOUNT +4\n- ENV 1 DECAY 3.5 · 75 ms\n- ENV 1 SUSTAIN 0 · 0 %\n- ENV 1 RELEASE 3.5 · 75 ms\n- Listen for: a quick \"plink\" on each note.",
+          "why": "A pluck is a filter that opens at once and closes fast. Envelope 1 AMOUNT +4.0, ATTACK 0, DECAY 75 ms, SUSTAIN 0, RELEASE 75 ms.\n- CUTOFF 5 · 600 Hz: muted at rest.\n- ENV 1 AMOUNT +4\n- ENV 1 DECAY 3.5 · 75 ms\n- ENV 1 SUSTAIN 0 · 0 %\n- ENV 1 RELEASE 3.5 · 75 ms\n- Listen for: a quick \"plink\" on each note.",
           "set": {
             "vcf.cutoff": 5,
             "env1.amount": 4,

@@ -493,7 +493,7 @@
         {
           "title": "Ring modulate the oscillators",
           "module": "osc",
-          "why": "RING puts DDS 1 × DDS 2 in DDS 2’s place; MIX brings it in.\n- UPPER DDS 1 WAVEFORM Sine: a pure tone.\n- UPPER DDS 2 WAVEFORM Sine: another.\n- UPPER DDS 2 MODE / SUB OSC RING: their product, not their sum.\n- UPPER DDS 2 RANGE 4\n- UPPER DDS 2 TUNE 3.7 · +3.7 st: …and an odd interval more.\n- UPPER MIX 9 · 10 : 90: mostly the ring modulator.\n- UPPER VCF KEYTRACK 1/2\n- Listen for: a clangy, bell-like tone that is no clear note.",
+          "why": "RING puts DDS 1 × DDS 2 in DDS 2’s place; MIX brings it in.\n- UPPER DDS 1 WAVEFORM Sine: a pure tone.\n- UPPER DDS 2 WAVEFORM Sine: another.\n- UPPER DDS 2 MODE / SUB OSC RING: their product, not their sum.\n- UPPER DDS 2 RANGE 4: DDS 2 an octave up…\n- UPPER DDS 2 TUNE 3.7 · +3.7 st: …and an odd interval more.\n- UPPER MIX 9 · 10 : 90: mostly the ring modulator.\n- UPPER VCF KEYTRACK 1/2\n- Listen for: a clangy, bell-like tone that is no clear note.",
           "set": {
             "up.dds1Wave": "sine",
             "up.dds2Wave": "sine",
@@ -13646,7 +13646,7 @@
         {
           "title": "LFO at audio rate",
           "module": "lfo",
-          "why": "HF TRACK takes LFO 1 into audio range and keytracks it, so the growl keeps its colour across the keyboard. Growling the filter. And a little on the pitch.\n- UPPER LFO 1 WAVEFORM hftrk\n- UPPER LFO 1 RATE 5 · 1.22 Hz\n- UPPER VCF LFO 1 5 · 50 %\n- UPPER DDS MOD LFO 1 1 · 10 %\n- Listen for: a buzzing, gnarly growl.",
+          "why": "HF TRACK takes LFO 1 into audio range and keytracks it, so the growl keeps its colour across the keyboard. Growling the filter. And a little on the pitch. UPPER LFO 1 WAVEFORM HF TRACK, RATE 1.22 Hz.\n- UPPER LFO 1 WAVEFORM hftrk\n- UPPER LFO 1 RATE 5 · 1.22 Hz\n- UPPER VCF LFO 1 5 · 50 %\n- UPPER DDS MOD LFO 1 1 · 10 %\n- Listen for: a buzzing, gnarly growl.",
           "set": {
             "up.lfoWave": "hftrk",
             "up.lfoRate": 5,
@@ -14112,7 +14112,7 @@
         {
           "title": "Swirl",
           "module": "lfo",
-          "why": "UPPER LFO 1 LR PHASE / SPREAD 80 %: left and right out of step.\n- UPPER LFO 1 RATE 4 · 0.58 Hz\n- UPPER VCF LFO 1 3.5 · 35 %\n- UPPER DELAY SEND 3 · 30 %\n- DELAY TIME 9 · 500 ms\n- Listen for: the pad swirling between your ears.",
+          "why": "- UPPER LFO 1 RATE 4 · 0.58 Hz\n- UPPER VCF LFO 1 3.5 · 35 %\n- UPPER LFO 1 LR PHASE / SPREAD 8 · 80 %: left and right out of step\n- UPPER DELAY SEND 3 · 30 %\n- DELAY TIME 9 · 500 ms\n- Listen for: the pad swirling between your ears.",
           "set": {
             "up.lfoRate": 4,
             "up.vcfLfo": 3.5,

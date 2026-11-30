@@ -293,7 +293,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Free Envelope 1 to sweep Oscillator 1',
         module: 'env',
-        why: 'ENV ROUTING decides what the envelopes do. Its second setting gives the filter and the volume to Envelope 2, and frees Envelope 1 for a destination of its own (Aux). ENV 1 DEST (on the display)',
+        why: 'ENV ROUTING decides what the envelopes do. Its second setting gives the filter and the volume to Envelope 2, and frees Envelope 1 for a destination of its own (Aux). ENV 1 DEST (on the display) ATTACK 0, DECAY 460 ms, SUSTAIN 0.',
         set: {
           'env.routing': 'aux-filteramp',
           'env1.dest': 'osc1',
@@ -302,8 +302,6 @@ export const SOUNDS: SoundSpec[] = [
           'env1.sustain': 0,
         },
         notes: {
-          'env.routing': 'Env 1 Aux / Env 2 Filter+Amp.',
-          'env1.dest': 'Osc 1 Freq.',
           'env1.amount': 'at the peak it throws Oscillator 1 an octave above Oscillator 2.',
           'env1.sustain': 'the sweep falls away in under half a second.',
         },
@@ -810,7 +808,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Snap the filter',
         module: 'filter',
-        why: 'A pluck is a filter that opens at once and closes fast.',
+        why: 'A pluck is a filter that opens at once and closes fast. Envelope 1 AMOUNT +4.0, ATTACK 0, DECAY 75 ms, SUSTAIN 0, RELEASE 75 ms.',
         set: {
           'vcf.cutoff': 5,
           'env1.amount': 4,

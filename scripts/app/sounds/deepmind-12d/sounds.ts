@@ -85,7 +85,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Let the VCF envelope open it on each stab',
         module: 'env',
-        why: 'An envelope is a shape that runs each time you play. The DeepMind has three sharing one set of A, D, S and R faders (attack, decay, sustain, release); pressing VCF points them at the filter envelope. This is the brassy “blat” on each stab. Envelope select VCF, CURVES Off: the faders now move the filter envelope, and set stage times rather than stage shapes.',
+        why: 'An envelope is a shape that runs each time you play. The DeepMind has three sharing one set of A, D, S and R faders (attack, decay, sustain, release); pressing VCF points them at the filter envelope. This is the brassy “blat” on each stab.',
         set: {
           'env.select': 'vcf',
           'env.curves': false,
@@ -96,6 +96,8 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.env': 5.5,
         },
         notes: {
+          'env.curves':
+            'the faders now move the filter envelope, and set stage times rather than stage shapes.',
           'vcfEnv.attack':
             'a very quick rise, so the brightness arrives almost at once, with the slight swell of a horn.',
           'vcfEnv.sustain':
@@ -110,7 +112,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Shape the loudness',
         module: 'env',
-        why: 'The VCA (voltage-controlled amplifier) sets each voice’s loudness, and its envelope shapes that level over time. Stabs want an instant start, a full body while held and a clean stop. Envelope select VCA, CURVES Off: the faders now move the loudness envelope; the filter envelope keeps its settings.',
+        why: 'The VCA (voltage-controlled amplifier) sets each voice’s loudness, and its envelope shapes that level over time. Stabs want an instant start, a full body while held and a clean stop.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -120,6 +122,8 @@ export const SOUNDS: SoundSpec[] = [
           'vcaEnv.release': 3,
         },
         notes: {
+          'env.curves':
+            'the faders now move the loudness envelope; the filter envelope keeps its settings.',
           'vcaEnv.attack': 'full level almost at once, so the punch lines up with the filter bite.',
           'vcaEnv.sustain':
             'the level dips only a little after the start, so held chords stay loud.',
@@ -170,13 +174,15 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'One note at a time',
         module: 'mode',
-        why: 'A lead line wants one note at a time, with the pitch sliding from one to the next. On the DeepMind that is a POLYPHONY setting in a display menu, not a switch on the panel. Display page POLY EDIT: the amber EDIT button opens the POLY menu on the screen. It changes what you see, not the sound.',
+        why: 'A lead line wants one note at a time, with the pitch sliding from one to the next. On the DeepMind that is a POLYPHONY setting in a display menu, not a switch on the panel.',
         set: {
           'ui.page': 'poly',
           'voice.mode': 'mono',
           'glide.time': 1.2,
         },
         notes: {
+          'ui.page':
+            'the amber EDIT button opens the POLY menu on the screen. It changes what you see, not the sound.',
           'voice.mode':
             'one note at a time; a new key takes over from the last, as on a mono synth.',
           'glide.time':
@@ -209,13 +215,14 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Sweep it with the MOD envelope',
         module: 'mod',
-        why: 'Now an envelope moves OSC 2’s pitch, so the sync sweep happens by itself on every note. OSC EDIT is where the DeepMind chooses what bends each oscillator’s pitch. Display page OSC EDIT: opens the oscillator menu on the screen.',
+        why: 'Now an envelope moves OSC 2’s pitch, so the sync sweep happens by itself on every note. OSC EDIT is where the DeepMind chooses what bends each oscillator’s pitch.',
         set: {
           'ui.page': 'osc',
           'osc2.pmSrc': 'modEnv',
           'osc2.pitchMod': 5.5,
         },
         notes: {
+          'ui.page': 'opens the oscillator menu on the screen.',
           'osc2.pmSrc':
             'OSC 2’s pitch modulation (PMOD) now comes from the MOD envelope, the third of the three envelopes, instead of LFO 1.',
           'osc2.pitchMod':
@@ -227,7 +234,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Make the MOD envelope a falling sweep',
         module: 'env',
-        why: 'Press MOD so the A, D, S and R faders (attack, decay, sustain, release) move the MOD envelope. Shaped as a quick fall to nothing, it makes the tearing swoop at the start of every note. Envelope select MOD, CURVES Off: the faders now move the MOD envelope and set times, not curve shapes.',
+        why: 'Press MOD so the A, D, S and R faders (attack, decay, sustain, release) move the MOD envelope. Shaped as a quick fall to nothing, it makes the tearing swoop at the start of every note.',
         set: {
           'env.select': 'mod',
           'env.curves': false,
@@ -237,6 +244,7 @@ export const SOUNDS: SoundSpec[] = [
           'modEnv.release': 3,
         },
         notes: {
+          'env.curves': 'the faders now move the MOD envelope and set times, not curve shapes.',
           'modEnv.attack':
             'the envelope jumps straight to its peak, so each note starts at the top of the sweep.',
           'modEnv.sustain':
@@ -347,7 +355,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Pluck the filter',
         module: 'env',
-        why: 'The VCF (voltage-controlled filter, a low-pass that keeps the lows) is closed down and its envelope flicks it open on every arpeggiated note. That flick is the pluck. Envelope select VCF, CURVES Off: the A, D, S and R faders (attack, decay, sustain, release) now set the filter envelope’s times.',
+        why: 'The VCF (voltage-controlled filter, a low-pass that keeps the lows) is closed down and its envelope flicks it open on every arpeggiated note. That flick is the pluck.',
         set: {
           'env.select': 'vcf',
           'env.curves': false,
@@ -360,6 +368,8 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.env': 5,
         },
         notes: {
+          'env.curves':
+            'the A, D, S and R faders (attack, decay, sustain, release) now set the filter envelope’s times.',
           'vcfEnv.release':
             'the envelope jumps up at once and falls to nothing in about a tenth of a second, so each note is bright only at its start.',
           'vcf.freq': 'dark between plucks, so the envelope has somewhere to open from.',
@@ -430,12 +440,13 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Stack every voice',
         module: 'mode',
-        why: 'Unison stacks several voices on one note, the usual way to turn a polysynth into one huge lead. On the DeepMind it is a POLYPHONY choice in the POLY EDIT menu, with a choice of how many voices to stack. Display page POLY EDIT: opens the POLY menu on the screen. It changes the view, not the sound.',
+        why: 'Unison stacks several voices on one note, the usual way to turn a polysynth into one huge lead. On the DeepMind it is a POLYPHONY choice in the POLY EDIT menu, with a choice of how many voices to stack.',
         set: {
           'ui.page': 'poly',
           'voice.mode': 'uni12',
         },
         notes: {
+          'ui.page': 'opens the POLY menu on the screen. It changes the view, not the sound.',
           'voice.mode': 'all twelve voices play every note, so only one note sounds at a time.',
         },
         listen:
@@ -464,7 +475,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A bright filter with a small bite',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter, a low-pass) trims the top of the stack, and its envelope adds a small bite at the start of each note so the lead speaks clearly. Envelope select VCF, CURVES Off: the A, D, S and R faders (attack, decay, sustain, release) now set the filter envelope’s times.',
+        why: 'The VCF (voltage-controlled filter, a low-pass) trims the top of the stack, and its envelope adds a small bite at the start of each note so the lead speaks clearly.',
         set: {
           'vcf.freq': 7,
           'vcf.env': 2.5,
@@ -477,6 +488,8 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'vcf.freq': 'fairly open, taking off only the harshest fizz of twenty-four oscillators.',
+          'env.curves':
+            'the A, D, S and R faders (attack, decay, sustain, release) now set the filter envelope’s times.',
           'vcfEnv.release':
             'an instant rise and a quick fall to a low hold, so the extra brightness is only a flick at the front.',
           'vcf.env':
@@ -536,7 +549,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A square with its width swept',
         module: 'osc',
-        why: 'PWM (pulse-width modulation) means sweeping the width of a pulse wave. As the width moves, the tone shifts all the time, which sounds like several players slightly out of step, the basis of this string pad. Display page OSC EDIT, PWM SRC LFO 1.',
+        why: 'PWM (pulse-width modulation) means sweeping the width of a pulse wave. As the width moves, the tone shifts all the time, which sounds like several players slightly out of step, the basis of this string pad.',
         set: {
           'osc1.saw': false,
           'osc1.pulse': true,
@@ -588,7 +601,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Swell in, fade out',
         module: 'env',
-        why: 'The VCA (voltage-controlled amplifier) envelope shapes each voice’s loudness over time. A slow rise and a long tail make chords swell in and fade away like bowed strings. Envelope select VCA, CURVES Off: the A, D, S and R faders (attack, decay, sustain, release) set the loudness envelope’s times.',
+        why: 'The VCA (voltage-controlled amplifier) envelope shapes each voice’s loudness over time. A slow rise and a long tail make chords swell in and fade away like bowed strings.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -598,6 +611,8 @@ export const SOUNDS: SoundSpec[] = [
           'vcaEnv.release': 6.3,
         },
         notes: {
+          'env.curves':
+            'the A, D, S and R faders (attack, decay, sustain, release) set the loudness envelope’s times.',
           'vcaEnv.attack':
             'each chord takes nearly half a second to reach full level. Longer is a slower swell; shorter sounds more like an organ.',
           'vcaEnv.sustain':
@@ -649,13 +664,14 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two voices on one note',
         module: 'mode',
-        why: 'MONO-2 plays one note at a time, as a bass line should, but puts two voices on it. Two slightly detuned copies give weight that a single voice cannot. Display page POLY EDIT: opens the POLY menu on the screen.',
+        why: 'MONO-2 plays one note at a time, as a bass line should, but puts two voices on it. Two slightly detuned copies give weight that a single voice cannot.',
         set: {
           'ui.page': 'poly',
           'voice.mode': 'mono2',
           'voice.detune': 1.5,
         },
         notes: {
+          'ui.page': 'opens the POLY menu on the screen.',
           'voice.mode': 'one note at a time with two voices stacked on it.',
           'voice.detune':
             'tunes the two voices a few cents apart. Small, so the bass stays solid; more makes it thicker and then sour.',
@@ -684,7 +700,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Snap the filter',
         module: 'env',
-        why: 'The VCF (voltage-controlled filter, a low-pass) sits low and its envelope snaps it open on each note, which gives the bass its punchy front. Envelope select VCF, CURVES Off: the A, D, S and R faders (attack, decay, sustain, release) set the filter envelope’s times.',
+        why: 'The VCF (voltage-controlled filter, a low-pass) sits low and its envelope snaps it open on each note, which gives the bass its punchy front.',
         set: {
           'env.select': 'vcf',
           'env.curves': false,
@@ -697,6 +713,8 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.env': 6,
         },
         notes: {
+          'env.curves':
+            'the A, D, S and R faders (attack, decay, sustain, release) set the filter envelope’s times.',
           'vcfEnv.release':
             'an instant rise and a quick fall to a low hold. Short decay is tight; longer turns the snap into a “wow”.',
           'vcf.freq': 'dark and round between hits.',
@@ -708,7 +726,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Tight loudness and a bass boost',
         module: 'amp',
-        why: 'The VCA (voltage-controlled amplifier) envelope sets each note’s loudness over time, and BOOST adds bass to the mixed sound at the very end. Envelope select VCA, CURVES Off: the faders now move the loudness envelope.',
+        why: 'The VCA (voltage-controlled amplifier) envelope sets each note’s loudness over time, and BOOST adds bass to the mixed sound at the very end.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -719,6 +737,7 @@ export const SOUNDS: SoundSpec[] = [
           'hpf.boost': true,
         },
         notes: {
+          'env.curves': 'the faders now move the loudness envelope.',
           'vcaEnv.sustain':
             'full level at once, dipping only slightly, so notes hit hard and keep their weight.',
           'vcaEnv.release':
@@ -799,7 +818,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Make it a stab',
         module: 'env',
-        why: 'The VCA (voltage-controlled amplifier) envelope shapes loudness. Here it keeps the chord short however long you hold the keys, so the effects can supply the tail. Envelope select VCA, CURVES Off: the A, D, S and R faders now move the loudness envelope.',
+        why: 'The VCA (voltage-controlled amplifier) envelope shapes loudness. Here it keeps the chord short however long you hold the keys, so the effects can supply the tail.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -809,6 +828,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcaEnv.release': 3.4,
         },
         notes: {
+          'env.curves': 'the A, D, S and R faders now move the loudness envelope.',
           'vcaEnv.attack': 'the stab starts at once.',
           'vcaEnv.sustain':
             'the level falls to nothing in about a quarter of a second, even with the key held.',
@@ -834,7 +854,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A ping-pong delay in slot 1',
         module: 'fx',
-        why: 'The DeepMind has four effects slots behind the FX button. Slot 1 gets a stereo delay in ping-pong mode, so each stab bounces between the speakers. Display page FX, SLOT 1, page 1-7: opens the effects engine and shows slot 1’s first seven settings. These change the view, not the sound.',
+        why: 'The DeepMind has four effects slots behind the FX button. Slot 1 gets a stereo delay in ping-pong mode, so each stab bounces between the speakers.',
         set: {
           'ui.page': 'fx',
           'ui.fxSlot': '1',
@@ -845,6 +865,8 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.delay.mix': 40,
         },
         notes: {
+          'ui.fxPart':
+            'opens the effects engine and shows slot 1’s first seven settings. These change the view, not the sound.',
           'fx1.type': 'loads the stereo delay.',
           'fx1.delay.tim':
             'a dotted eighth at 120 BPM, the classic dub echo spacing. Shorter is tighter; longer spaces the echoes wider.',
@@ -859,13 +881,14 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Darker, longer repeats',
         module: 'fx',
-        why: 'More feedback gives more echoes, and cutting treble from each repeat makes them sink back as they fade, like an old tape echo. FX parameter page 8-12: shows the delay’s remaining settings, where the feedback controls are.',
+        why: 'More feedback gives more echoes, and cutting treble from each repeat makes them sink back as they fade, like an old tape echo.',
         set: {
           'ui.fxPart': 'b',
           'fx1.delay.fbl': 55,
           'fx1.delay.fhc': 2200,
         },
         notes: {
+          'ui.fxPart': 'shows the delay’s remaining settings, where the feedback controls are.',
           'fx1.delay.fbl':
             'how much of each echo is fed back to make the next. More gives a longer trail; past 70 % they build into a wash. In P-P, FEED R does nothing.',
           'fx1.delay.fhc':
@@ -877,7 +900,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A chamber reverb after it',
         module: 'fx',
-        why: 'A reverb in slot 2 puts the stab and its echoes in a room. With the routing on M-1 the slots run in a row, so the reverb catches the chord and every echo. FX edit page SLOT 2, page 1-7: shows slot 2’s first settings.',
+        why: 'A reverb in slot 2 puts the stab and its echoes in a room. With the routing on M-1 the slots run in a row, so the reverb catches the chord and every echo.',
         set: {
           'ui.fxSlot': '2',
           'ui.fxPart': 'a',
@@ -887,6 +910,7 @@ export const SOUNDS: SoundSpec[] = [
           'fx2.chamberrev.dmp': 4000,
         },
         notes: {
+          'ui.fxPart': 'shows slot 2’s first settings.',
           'fx2.type': 'loads the chamber reverb.',
           'fx2.chamberrev.dcy': 'how long the room rings on. Longer blurs the stabs together.',
           'fx2.chamberrev.mix': 'how much room there is round the chords and echoes.',
@@ -971,7 +995,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Organ keys: on and off, nothing else',
         module: 'env',
-        why: 'The VCA (voltage-controlled amplifier) envelope shapes loudness. An organ note is simply on or off: full level when the key goes down, gone when it comes up. Envelope select VCA, CURVES Off: the A, D, S and R faders (attack, decay, sustain, release) set the loudness envelope’s times.',
+        why: 'The VCA (voltage-controlled amplifier) envelope shapes loudness. An organ note is simply on or off: full level when the key goes down, gone when it comes up.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -981,6 +1005,8 @@ export const SOUNDS: SoundSpec[] = [
           'vcaEnv.release': 1.4,
         },
         notes: {
+          'env.curves':
+            'the A, D, S and R faders (attack, decay, sustain, release) set the loudness envelope’s times.',
           'vcaEnv.attack': 'full level at once.',
           'vcaEnv.sustain': 'full sustain, so there is no dip and the decay has nothing to do.',
           'vcaEnv.release': 'the note stops almost the instant you let go.',
@@ -991,7 +1017,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Load the rotary speaker',
         module: 'fx',
-        why: 'The ROTARYSPKR effect imitates a Leslie cabinet: a treble horn and a bass drum spinning at different speeds, heard by two microphones. The spinning makes the pitch and level swirl. Display page FX, SLOT 1, page 1-7: opens the effects engine and shows slot 1. These change the view, not the sound.',
+        why: 'The ROTARYSPKR effect imitates a Leslie cabinet: a treble horn and a bass drum spinning at different speeds, heard by two microphones. The spinning makes the pitch and level swirl.',
         set: {
           'ui.page': 'fx',
           'ui.fxSlot': '1',
@@ -999,6 +1025,8 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.type': 'rotaryspkr',
         },
         notes: {
+          'ui.fxPart':
+            'opens the effects engine and shows slot 1. These change the view, not the sound.',
           'fx1.type': 'loads the rotary speaker. It starts on SLOW, so the rotors turn gently.',
         },
         listen:
@@ -1007,12 +1035,13 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Switch to fast',
         module: 'fx',
-        why: 'Switching a Leslie from slow to fast is the organist’s big move. The rotors do not jump to the new speed; they wind up, and that change is the sound. FX parameter page 8-12: shows the rest of the effect’s settings, where SPEED is.',
+        why: 'Switching a Leslie from slow to fast is the organist’s big move. The rotors do not jump to the new speed; they wind up, and that change is the sound.',
         set: {
           'ui.fxPart': 'b',
           'fx1.rotaryspkr.spd': 'FAST',
         },
         notes: {
+          'ui.fxPart': 'shows the rest of the effect’s settings, where SPEED is.',
           'fx1.rotaryspkr.spd':
             'the rotors spin up to a throbbing tremolo. ACCEL on page 1-7 decides how long they take to get there; low settings give the slow wind-up organists use.',
         },
@@ -1090,7 +1119,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A long hall in slot 3',
         module: 'fx',
-        why: 'A long hall reverb in slot 3 is the space the shimmer will grow in. It goes in slot 3 because the feedback routing chosen next loops slots 3 and 4 back through 1 and 2. Display page FX, SLOT 3, page 1-7: opens the effects engine at slot 3.',
+        why: 'A long hall reverb in slot 3 is the space the shimmer will grow in. It goes in slot 3 because the feedback routing chosen next loops slots 3 and 4 back through 1 and 2.',
         set: {
           'ui.page': 'fx',
           'ui.fxSlot': '3',
@@ -1101,6 +1130,7 @@ export const SOUNDS: SoundSpec[] = [
           'fx3.hallrev.mix': 45,
         },
         notes: {
+          'ui.fxPart': 'opens the effects engine at slot 3.',
           'fx3.type': 'loads the hall reverb.',
           'fx3.hallrev.dcy': 'the longest this hall goes, so the tail hangs in the air.',
           'fx3.hallrev.siz':
@@ -1113,12 +1143,13 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Route it through a feedback loop',
         module: 'fx',
-        why: 'The DeepMind’s four slots can be wired ten ways. M-9 feeds the output of slots 3 and 4 back to the start through slots 1 and 2, which makes a loop. FX edit page ROUTING: shows the routing and the slot levels.',
+        why: 'The DeepMind’s four slots can be wired ten ways. M-9 feeds the output of slots 3 and 4 back to the start through slots 1 and 2, which makes a loop.',
         set: {
           'ui.fxSlot': 'route',
           'fx.routing': 9,
         },
         notes: {
+          'ui.fxSlot': 'shows the routing and the slot levels.',
           'fx.routing':
             'slot 3 then slot 4 in a row, with their output fed back through slot 1 then slot 2. With any other routing, slot 1 would process the dry pad instead.',
         },
@@ -1128,7 +1159,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'An octave up in the loop',
         module: 'fx',
-        why: 'A pitch shifter in slot 1, inside the loop, lifts the reverb tail an octave and sends it back into the hall. Every pass round the loop lifts it another octave, which is the shimmer. FX edit page SLOT 1, type DualPitch.',
+        why: 'A pitch shifter in slot 1, inside the loop, lifts the reverb tail an octave and sends it back into the hall. Every pass round the loop lifts it another octave, which is the shimmer.',
         set: {
           'ui.fxSlot': '1',
           'fx1.type': 'dual-pitch',
@@ -1153,12 +1184,13 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Set how much climbs',
         module: 'fx',
-        why: 'In M-9, slot 1’s LEVEL sets how much of the shifted tail goes back round the loop. That is the amount of feedback, and so how far the halo climbs before it fades. FX edit page ROUTING: back to the routing page, where the slot levels are.',
+        why: 'In M-9, slot 1’s LEVEL sets how much of the shifted tail goes back round the loop. That is the amount of feedback, and so how far the halo climbs before it fades.',
         set: {
           'ui.fxSlot': 'route',
           'fx1.level': 6,
         },
         notes: {
+          'ui.fxSlot': 'back to the routing page, where the slot levels are.',
           'fx1.level':
             'enough for the halo to rise and then fade. Above 7 it keeps growing; at 0 there is no feedback.',
         },
@@ -1228,7 +1260,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Half-open filter with a flick',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter, a low-pass) sits half open and its envelope flicks it brighter at the start of each note, so fast notes stay separate. Envelope select VCF, CURVES Off: the A, D, S and R faders (attack, decay, sustain, release) set the filter envelope’s times.',
+        why: 'The VCF (voltage-controlled filter, a low-pass) sits half open and its envelope flicks it brighter at the start of each note, so fast notes stay separate.',
         set: {
           'vcf.freq': 5,
           'vcf.res': 2,
@@ -1244,6 +1276,8 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcf.res': 'takes off the top and adds a small resonant edge.',
           'vcf.kybd': 'keyboard tracking, so the high notes of the riff stay clear.',
+          'env.curves':
+            'the A, D, S and R faders (attack, decay, sustain, release) set the filter envelope’s times.',
           'vcfEnv.release': 'an instant open and a quick fall to a low hold.',
           'vcf.env':
             'how far the envelope opens the cutoff. Lower is a softer keyboard, higher a sharper, more synthetic one.',
@@ -1254,7 +1288,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A springy loudness',
         module: 'env',
-        why: 'The VCA (voltage-controlled amplifier) envelope gives each note a small accent and then drops a little, which makes a fast riff bounce. Envelope select VCA, CURVES Off: the faders now move the loudness envelope.',
+        why: 'The VCA (voltage-controlled amplifier) envelope gives each note a small accent and then drops a little, which makes a fast riff bounce.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -1265,6 +1299,7 @@ export const SOUNDS: SoundSpec[] = [
           'vca.level': 3,
         },
         notes: {
+          'env.curves': 'the faders now move the loudness envelope.',
           'vcaEnv.attack': 'full level at once.',
           'vcaEnv.sustain':
             'each note falls to a bit over half level in about a quarter of a second. Lower sustain makes the riff more staccato.',
@@ -1278,7 +1313,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A chorus to widen it',
         module: 'fx',
-        why: 'A stereo chorus in slot 1 of the effects widens the sound, the way the chorus built into a Juno does. Display page FX, SLOT 1, page 1-7: opens the effects engine at slot 1. These change the view, not the sound.',
+        why: 'A stereo chorus in slot 1 of the effects widens the sound, the way the chorus built into a Juno does.',
         set: {
           'ui.page': 'fx',
           'ui.fxSlot': '1',
@@ -1288,6 +1323,7 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.chorus.mix': 45,
         },
         notes: {
+          'ui.fxPart': 'opens the effects engine at slot 1. These change the view, not the sound.',
           'fx1.type':
             'loads the stereo chorus, which copies the sound and moves the copy’s pitch slightly.',
           'fx1.chorus.spd': 'slow, a gentle shimmer rather than a warble.',
@@ -1366,7 +1402,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A soft filter that follows the keys',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter, a low-pass) takes the edge off and follows the keyboard, and a small filter envelope softens the start of each chord. Envelope select VCF, CURVES Off: the A, D, S and R faders (attack, decay, sustain, release) set the filter envelope’s times.',
+        why: 'The VCF (voltage-controlled filter, a low-pass) takes the edge off and follows the keyboard, and a small filter envelope softens the start of each chord.',
         set: {
           'vcf.freq': 5.5,
           'vcf.kybd': 7,
@@ -1382,6 +1418,8 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq': 'just past the middle, removing the hard top.',
           'vcf.kybd': 'strong keyboard tracking, so top notes stay as clear as the bottom ones.',
           'vcf.env': 'a little push from the filter envelope on each chord.',
+          'env.curves':
+            'the A, D, S and R faders (attack, decay, sustain, release) set the filter envelope’s times.',
           'vcfEnv.release':
             'opens at once and falls back over about a quarter of a second, a fairly slow decay, so each chord starts a little brighter.',
         },
@@ -1390,7 +1428,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Fade while held',
         module: 'env',
-        why: 'The VCA (voltage-controlled amplifier) envelope makes each chord start full and sink back while held. That is what makes it sound struck, like an electric piano, rather than like an organ. Envelope select VCA, CURVES Off: the faders now move the loudness envelope.',
+        why: 'The VCA (voltage-controlled amplifier) envelope makes each chord start full and sink back while held. That is what makes it sound struck, like an electric piano, rather than like an organ.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -1400,6 +1438,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcaEnv.release': 5,
         },
         notes: {
+          'env.curves': 'the faders now move the loudness envelope.',
           'vcaEnv.attack': 'full level at once.',
           'vcaEnv.decay':
             'each chord takes about two-thirds of a second to sink back. Longer sounds more like an organ.',
@@ -1411,7 +1450,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Chorus',
         module: 'fx',
-        why: 'A stereo chorus in slot 1 makes the chords shimmer and spreads them wide. It is set a little faster and deeper than a subtle setting. Display page FX, SLOT 1, page 1-7: opens the effects engine at slot 1.',
+        why: 'A stereo chorus in slot 1 makes the chords shimmer and spreads them wide. It is set a little faster and deeper than a subtle setting.',
         set: {
           'ui.page': 'fx',
           'ui.fxSlot': '1',
@@ -1423,6 +1462,7 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.chorus.mix': 50,
         },
         notes: {
+          'ui.fxPart': 'opens the effects engine at slot 1.',
           'fx1.type': 'loads the stereo chorus.',
           'fx1.chorus.spd': 'how fast the copy’s pitch moves. Faster turns into a warble.',
           'fx1.chorus.wdr':
@@ -1475,7 +1515,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A square and its twelfth',
         module: 'osc',
-        why: 'A steel drum’s note has strong overtones an octave and a twelfth above it. OSC 2 (the second oscillator) supplies the twelfth, an octave and a fifth, against OSC 1’s square. Display page OSC EDIT, OSC2 RANGE 4’',
+        why: 'A steel drum’s note has strong overtones an octave and a twelfth above it. OSC 2 (the second oscillator) supplies the twelfth, an octave and a fifth, against OSC 1’s square.',
         set: {
           'osc1.saw': false,
           'osc1.pulse': true,
@@ -1525,7 +1565,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Strike and die away',
         module: 'env',
-        why: 'The VCA (voltage-controlled amplifier) envelope makes every note a strike that dies away on its own, whether you hold the key or not. Envelope select VCA, CURVES Off: the faders now move the loudness envelope.',
+        why: 'The VCA (voltage-controlled amplifier) envelope makes every note a strike that dies away on its own, whether you hold the key or not.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -1536,6 +1576,7 @@ export const SOUNDS: SoundSpec[] = [
           'vca.level': 5,
         },
         notes: {
+          'env.curves': 'the faders now move the loudness envelope.',
           'vcaEnv.sustain': 'an instant start and nothing held, so each note fades out by itself.',
           'vcaEnv.decay': 'how long each note rings. Longer lets it ring on.',
           'vcaEnv.release': 'a short tail if you let go early.',
@@ -1547,7 +1588,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A small pitch drop on the strike',
         module: 'mod',
-        why: 'A struck drum starts slightly sharp and drops into tune. The MOD envelope, sent to the pitch, gives each note that tiny drop. Envelope select MOD, CURVES Off: the A, D, S and R faders now move the MOD envelope.',
+        why: 'A struck drum starts slightly sharp and drops into tune. The MOD envelope, sent to the pitch, gives each note that tiny drop.',
         set: {
           'osc1.pmSrc': 'modEnv',
           'osc1.pitchMod': 1.2,
@@ -1563,6 +1604,7 @@ export const SOUNDS: SoundSpec[] = [
             'in OSC EDIT, OSC 1’s pitch modulation (PMOD) now comes from the MOD envelope, the third envelope, instead of LFO 1.',
           'osc1.pitchMod':
             'each note starts half a semitone sharp. By default this fader moves OSC 2 too. Too much and it sounds like a tom-tom.',
+          'env.curves': 'the A, D, S and R faders now move the MOD envelope.',
           'modEnv.release':
             'the drop is over in about a hundredth of a second, heard as part of the strike more than as a bend.',
         },
@@ -1571,7 +1613,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A little room',
         module: 'fx',
-        why: 'A plate reverb in slot 1 lets the strikes ring on a little, as they would in a room, without washing them out. Display page FX, SLOT 1, page 1-7: opens the effects engine at slot 1. These change the view, not the sound.',
+        why: 'A plate reverb in slot 1 lets the strikes ring on a little, as they would in a room, without washing them out.',
         set: {
           'ui.page': 'fx',
           'ui.fxSlot': '1',
@@ -1580,6 +1622,7 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.platerev.mix': 20,
         },
         notes: {
+          'ui.fxPart': 'opens the effects engine at slot 1. These change the view, not the sound.',
           'fx1.type': 'loads the plate reverb.',
           'fx1.platerev.mix':
             'low, so the notes stay clear and close. Higher pushes them further back.',
@@ -1633,7 +1676,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A low square',
         module: 'osc',
-        why: 'A square from OSC 1 (oscillator 1) gives a round, woody body without the saw’s buzz. Dropping both oscillators an octave puts it in bass range. Display page OSC EDIT, both RANGE 16’',
+        why: 'A square from OSC 1 (oscillator 1) gives a round, woody body without the saw’s buzz. Dropping both oscillators an octave puts it in bass range.',
         set: {
           'osc1.saw': false,
           'osc1.pulse': true,
@@ -1646,7 +1689,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc1.pulse': 'the hollow square alone.',
           'osc1.pwm':
             'PWM (pulse-width modulation), set by hand, puts the width just off 50 %, adding a touch of edge. Higher gets nasal.',
-          'osc2.range':
+          'ui.page':
             'ranges are in organ-pipe feet; 16’ is an octave below the 8’ they start on. OSC 2 is still off, so only OSC 1’s drop is heard for now.',
         },
         listen:
@@ -1670,7 +1713,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A dark filter with a soft push',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter, a low-pass) sits low, so most of the buzz is gone, and a small filter envelope puts a soft push at the front of each note. Envelope select VCF, CURVES Off: the A, D, S and R faders (attack, decay, sustain, release) set the filter envelope’s times.',
+        why: 'The VCF (voltage-controlled filter, a low-pass) sits low, so most of the buzz is gone, and a small filter envelope puts a soft push at the front of each note.',
         set: {
           'vcf.freq': 3.4,
           'vcf.res': 2.5,
@@ -1687,6 +1730,8 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'resonance, a boost at the cutoff. Adds a little rubbery edge.',
           'vcf.env':
             'how far the filter envelope opens the cutoff. Low, so it is a push rather than a snap.',
+          'env.curves':
+            'the A, D, S and R faders (attack, decay, sustain, release) set the filter envelope’s times.',
           'vcfEnv.release': 'opens at once and settles over about a sixth of a second.',
         },
         listen:
@@ -1695,7 +1740,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Loudness',
         module: 'env',
-        why: 'The VCA (voltage-controlled amplifier) envelope gives the bass an instant start, a solid body and clean gaps. It stays polyphonic, as a Juno bass does, so overlapping notes ring into each other. Envelope select VCA, CURVES Off: the faders now move the loudness envelope.',
+        why: 'The VCA (voltage-controlled amplifier) envelope gives the bass an instant start, a solid body and clean gaps. It stays polyphonic, as a Juno bass does, so overlapping notes ring into each other.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -1705,6 +1750,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcaEnv.release': 2.6,
         },
         notes: {
+          'env.curves': 'the faders now move the loudness envelope.',
           'vcaEnv.attack': 'full level at once.',
           'vcaEnv.sustain': 'a small dip after the start, then a strong hold.',
           'vcaEnv.release': 'short, so the gaps in the groove stay clean.',
@@ -1753,7 +1799,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Six voices on every note',
         module: 'mode',
-        why: 'The hoover is a Juno-type voice pushed to extremes. Here it starts as six voices stacked on every note, heavily detuned, sliding from note to note. Display page POLY EDIT: opens the POLY menu on the screen. It changes the view, not the sound.',
+        why: 'The hoover is a Juno-type voice pushed to extremes. Here it starts as six voices stacked on every note, heavily detuned, sliding from note to note.',
         set: {
           'ui.page': 'poly',
           'voice.mode': 'mono6',
@@ -1761,6 +1807,7 @@ export const SOUNDS: SoundSpec[] = [
           'glide.time': 2.2,
         },
         notes: {
+          'ui.page': 'opens the POLY menu on the screen. It changes the view, not the sound.',
           'voice.mode': 'one note at a time, with six voices stacked on it.',
           'voice.detune':
             'spreads the six voices nearly a third of a semitone either side. That is well past “wide” and into thick and sour, which is what a hoover wants.',
@@ -1773,7 +1820,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Saw, swept square and an octave down',
         module: 'osc',
-        why: 'The tone gets its churn from OSC 1’s square having its width swept, with the saw on top and an octave underneath for weight. Display page OSC EDIT, PWM SRC LFO 1.',
+        why: 'The tone gets its churn from OSC 1’s square having its width swept, with the saw on top and an octave underneath for weight.',
         set: {
           'osc1.saw': true,
           'osc1.pulse': true,
@@ -1800,7 +1847,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The whoop',
         module: 'mod',
-        why: 'The “whoop” is a quick pitch dive at the start of each note. The MOD envelope, the third of the three envelopes, is sent to the pitch of both oscillators. Envelope select MOD, CURVES Off: the A, D, S and R faders (attack, decay, sustain, release) now move the MOD envelope.',
+        why: 'The “whoop” is a quick pitch dive at the start of each note. The MOD envelope, the third of the three envelopes, is sent to the pitch of both oscillators.',
         set: {
           'osc1.pmSrc': 'modEnv',
           'osc1.pitchMod': 3.5,
@@ -1816,6 +1863,8 @@ export const SOUNDS: SoundSpec[] = [
             'still in OSC EDIT, OSC 1’s pitch modulation (PMOD) now comes from the MOD envelope instead of LFO 1. PMOD MODE stays OSC1+2, so OSC 2 bends too.',
           'osc1.pitchMod':
             'each note starts over four semitones high. Around 3–4 is the classic whoop; at 0 the lead just drones.',
+          'env.curves':
+            'the A, D, S and R faders (attack, decay, sustain, release) now move the MOD envelope.',
           'modEnv.release':
             'the envelope jumps up and falls to zero in under a fifth of a second, so the pitch drops into place.',
         },
@@ -1824,7 +1873,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Open filter, held loudness',
         module: 'filter',
-        why: 'The hoover is bright, so the VCF (voltage-controlled filter, a low-pass) stays well open, and the VCA (voltage-controlled amplifier) envelope holds each note at full level. Envelope select VCA, CURVES Off: the A, D, S and R faders now set the loudness envelope’s times.',
+        why: 'The hoover is bright, so the VCF (voltage-controlled filter, a low-pass) stays well open, and the VCA (voltage-controlled amplifier) envelope holds each note at full level.',
         set: {
           'vcf.freq': 7.5,
           'vcf.res': 1,
@@ -1839,6 +1888,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq':
             'takes only the harshest top off. Lower sounds more muffled and less aggressive.',
           'vcf.res': 'resonance, a small boost at the cutoff. Just a hint of edge.',
+          'env.curves': 'the A, D, S and R faders now set the loudness envelope’s times.',
           'vcaEnv.sustain': 'full level at once, held for as long as the key is down.',
           'vcaEnv.release': 'a medium release, so notes tail off rather than stop dead.',
         },
@@ -1848,7 +1898,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Heavy chorus',
         module: 'fx',
-        why: 'Heavy chorus is half of the hoover sound. It copies the stack, moves the copy’s pitch and spreads it across the speakers. Display page FX, SLOT 1, page 1-7: opens the effects engine at slot 1. These change the view, not the sound.',
+        why: 'Heavy chorus is half of the hoover sound. It copies the stack, moves the copy’s pitch and spreads it across the speakers.',
         set: {
           'ui.page': 'fx',
           'ui.fxSlot': '1',
@@ -1860,6 +1910,7 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.chorus.mix': 55,
         },
         notes: {
+          'ui.fxPart': 'opens the effects engine at slot 1. These change the view, not the sound.',
           'fx1.type': 'loads the stereo chorus.',
           'fx1.chorus.spd': 'faster than a gentle chorus, so it adds a warble.',
           'fx1.chorus.wdr':
@@ -1950,7 +2001,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Swell in, fade out',
         module: 'env',
-        why: 'The VCA (voltage-controlled amplifier) envelope shapes loudness. Strings swell in and fade out rather than starting and stopping. Envelope select VCA, CURVES Off: the A, D, S and R faders (attack, decay, sustain, release) set the loudness envelope’s times.',
+        why: 'The VCA (voltage-controlled amplifier) envelope shapes loudness. Strings swell in and fade out rather than starting and stopping.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -1960,6 +2011,8 @@ export const SOUNDS: SoundSpec[] = [
           'vcaEnv.release': 6.5,
         },
         notes: {
+          'env.curves':
+            'the A, D, S and R faders (attack, decay, sustain, release) set the loudness envelope’s times.',
           'vcaEnv.decay':
             'each chord takes over a third of a second to reach full level. Longer is a slower swell.',
           'vcaEnv.sustain': 'full sustain, so held chords stay at full level.',
@@ -1990,7 +2043,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The chorus',
         module: 'fx',
-        why: 'The chorus copies the sound, moves the copy’s pitch slowly and spreads it across the speakers, so one oscillator sounds like many players. Display page FX, SLOT 1, page 1-7: opens the effects engine at slot 1. These change the view, not the sound.',
+        why: 'The chorus copies the sound, moves the copy’s pitch slowly and spreads it across the speakers, so one oscillator sounds like many players.',
         set: {
           'ui.page': 'fx',
           'ui.fxSlot': '1',
@@ -2002,6 +2055,7 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.chorus.mix': 50,
         },
         notes: {
+          'ui.fxPart': 'opens the effects engine at slot 1. These change the view, not the sound.',
           'fx1.type': 'loads the stereo chorus.',
           'fx1.chorus.spd': 'slow, so it shimmers rather than warbles.',
           'fx1.chorus.wdr': 'fairly deep; how far each side’s pitch wobbles.',
@@ -2079,7 +2133,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Sample and hold on LFO 2',
         module: 'lfo',
-        why: 'An LFO (low-frequency oscillator) is a slow wave that moves another control. S&H (sample and hold) is a shape that jumps to a new random value on each cycle, so the cutoff jumps too. Display page LFO 2 EDIT, SHAPE S&H.',
+        why: 'An LFO (low-frequency oscillator) is a slow wave that moves another control. S&H (sample and hold) is a shape that jumps to a new random value on each cycle, so the cutoff jumps too.',
         set: {
           'ui.page': 'lfo2',
           'lfo2.shape': 'sh',
@@ -2099,7 +2153,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Hold the note',
         module: 'env',
-        why: 'The VCA (voltage-controlled amplifier) envelope sets loudness over time. Full sustain keeps the note sounding, so the bleeps run for as long as the key is down. Envelope select VCA, CURVES Off: the A, D, S and R faders (attack, decay, sustain, release) set the loudness envelope’s times.',
+        why: 'The VCA (voltage-controlled amplifier) envelope sets loudness over time. Full sustain keeps the note sounding, so the bleeps run for as long as the key is down.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -2109,6 +2163,8 @@ export const SOUNDS: SoundSpec[] = [
           'vcaEnv.release': 4,
         },
         notes: {
+          'env.curves':
+            'the A, D, S and R faders (attack, decay, sustain, release) set the loudness envelope’s times.',
           'vcaEnv.sustain': 'full level at once and held.',
           'vcaEnv.release':
             'a short tail after you let go, so the last bleep does not cut off hard.',
@@ -2118,7 +2174,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Scatter them',
         module: 'fx',
-        why: 'A ping-pong delay in slot 1 scatters each bleep across the speakers, bouncing it from one side to the other. Display page FX, SLOT 1, page 1-7: opens the effects engine at slot 1.',
+        why: 'A ping-pong delay in slot 1 scatters each bleep across the speakers, bouncing it from one side to the other.',
         set: {
           'ui.page': 'fx',
           'ui.fxSlot': '1',
@@ -2129,6 +2185,7 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.delay.mix': 30,
         },
         notes: {
+          'ui.fxPart': 'opens the effects engine at slot 1.',
           'fx1.type': 'loads the stereo delay.',
           'fx1.delay.mod':
             'ping-pong, so the echoes bounce left and right. ST keeps each side to itself.',
@@ -2185,7 +2242,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A random arpeggio',
         module: 'mode',
-        why: 'The arpeggiator plays held notes one at a time. In RANDOM order it picks a new note of the chord on every step, so a single chord becomes a scattered line that never repeats exactly. Display page ARP EDIT, MODE RANDOM.',
+        why: 'The arpeggiator plays held notes one at a time. In RANDOM order it picks a new note of the chord on every step, so a single chord becomes a scattered line that never repeats exactly.',
         set: {
           'arp.on': true,
           'arp.rate': 4.8,
@@ -2226,7 +2283,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A flick on every note',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter, a low-pass) sits just under the middle, and its envelope gives each note a bright start that settles. Envelope select VCF, CURVES Off: the A, D, S and R faders (attack, decay, sustain, release) set the filter envelope’s times.',
+        why: 'The VCF (voltage-controlled filter, a low-pass) sits just under the middle, and its envelope gives each note a bright start that settles.',
         set: {
           'vcf.freq': 4.6,
           'vcf.res': 2.5,
@@ -2243,6 +2300,8 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'takes most of the top off; the resonance adds a small edge.',
           'vcf.kybd': 'keyboard tracking, so the higher notes of the jump stay bright.',
           'vcf.env': 'how far the filter envelope opens the cutoff on each note.',
+          'env.curves':
+            'the A, D, S and R faders (attack, decay, sustain, release) set the filter envelope’s times.',
           'vcfEnv.release': 'opens at once and falls to a low hold in about a tenth of a second.',
         },
         listen: 'every note ticks bright and settles. Raise ENV for sharper notes.',
@@ -2250,7 +2309,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Short notes',
         module: 'env',
-        why: 'The VCA (voltage-controlled amplifier) envelope gives each note a small accent and drops to half, and with GATE TIME at 50 % there is a gap after each note. Envelope select VCA, CURVES Off: the faders now move the loudness envelope.',
+        why: 'The VCA (voltage-controlled amplifier) envelope gives each note a small accent and drops to half, and with GATE TIME at 50 % there is a gap after each note.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -2261,6 +2320,7 @@ export const SOUNDS: SoundSpec[] = [
           'vca.level': 3,
         },
         notes: {
+          'env.curves': 'the faders now move the loudness envelope.',
           'vcaEnv.attack': 'full level at once.',
           'vcaEnv.sustain': 'each note falls towards half level; the accent is on the front.',
           'vcaEnv.release': 'short, so the gaps stay clear.',
@@ -2271,7 +2331,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A chorus',
         module: 'fx',
-        why: 'A stereo chorus in slot 1 widens the notes across the speakers, as the Jupiter-4’s own chorus did. Display page FX, SLOT 1, page 1-7: opens the effects engine at slot 1. These change the view, not the sound.',
+        why: 'A stereo chorus in slot 1 widens the notes across the speakers, as the Jupiter-4’s own chorus did.',
         set: {
           'ui.page': 'fx',
           'ui.fxSlot': '1',
@@ -2281,6 +2341,7 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.chorus.mix': 40,
         },
         notes: {
+          'ui.fxPart': 'opens the effects engine at slot 1. These change the view, not the sound.',
           'fx1.type': 'loads the stereo chorus.',
           'fx1.chorus.spd': 'slow, so it spreads rather than wobbles.',
           'fx1.chorus.mix': 'some width without blurring the notes.',
@@ -2331,7 +2392,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A fast, short arpeggio',
         module: 'mode',
-        why: 'The arpeggiator runs up a held chord in fast sixteenths. Short gate times make each note a blip, the raw material of the bubbling. Display page ARP EDIT, MODE UP, OCTAVES 1.',
+        why: 'The arpeggiator runs up a held chord in fast sixteenths. Short gate times make each note a blip, the raw material of the bubbling.',
         set: {
           'arp.on': true,
           'arp.rate': 4.24,
@@ -2367,7 +2428,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A resonant filter that snaps shut',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter, a low-pass) sits low with strong resonance, and its envelope opens it and snaps it shut on every note. That squelch is the bubbling. Envelope select VCF, CURVES Off, A 0: the A, D, S and R faders (attack, decay, sustain, release) move the filter envelope; it opens instantly.',
+        why: 'The VCF (voltage-controlled filter, a low-pass) sits low with strong resonance, and its envelope opens it and snaps it shut on every note. That squelch is the bubbling.',
         set: {
           'vcf.freq': 3.4,
           'vcf.res': 6,
@@ -2386,6 +2447,8 @@ export const SOUNDS: SoundSpec[] = [
             'resonance, a boost at the cutoff. This is the squelch; lower it and the arpeggio turns into soft plucks.',
           'vcf.kybd':
             'keyboard tracking, so each note of the chord bubbles at a slightly different brightness.',
+          'env.curves':
+            'the A, D, S and R faders (attack, decay, sustain, release) move the filter envelope; it opens instantly.',
           'vcfEnv.release':
             'it closes again in under a tenth of a second. Longer loses the bubbling and becomes a wah on every note.',
           'vcf.env': 'how far the envelope opens the filter.',
@@ -2395,7 +2458,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Loudness',
         module: 'env',
-        why: 'The VCA (voltage-controlled amplifier) envelope just holds each note at full level. GATE TIME and the filter are already doing the shaping. Envelope select VCA, CURVES Off: the A, D, S and R faders (attack, decay, sustain, release) set the loudness envelope’s times.',
+        why: 'The VCA (voltage-controlled amplifier) envelope just holds each note at full level. GATE TIME and the filter are already doing the shaping.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -2405,6 +2468,8 @@ export const SOUNDS: SoundSpec[] = [
           'vcaEnv.release': 2.4,
         },
         notes: {
+          'env.curves':
+            'the A, D, S and R faders (attack, decay, sustain, release) set the loudness envelope’s times.',
           'vcaEnv.sustain': 'full level at once for the length of the gate.',
           'vcaEnv.release': 'short, so each blip stops cleanly and the gaps stay tight.',
         },
@@ -2413,7 +2478,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A few repeats',
         module: 'fx',
-        why: 'A short delay in slot 1 adds quiet echoes of the notes, which makes the pattern busier without making it louder. Display page FX, SLOT 1, page 1-7: opens the effects engine at slot 1. These change the view, not the sound.',
+        why: 'A short delay in slot 1 adds quiet echoes of the notes, which makes the pattern busier without making it louder.',
         set: {
           'ui.page': 'fx',
           'ui.fxSlot': '1',
@@ -2423,6 +2488,7 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.delay.mix': 22,
         },
         notes: {
+          'ui.fxPart': 'opens the effects engine at slot 1. These change the view, not the sound.',
           'fx1.type': 'loads the stereo delay.',
           'fx1.delay.tim':
             'the gap before each echo, exactly three sixteenth steps at 128 BPM, so each repeat lands on a later note.',
@@ -2487,13 +2553,14 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two voices on every note',
         module: 'mode',
-        why: 'Two voices on every note of the chord, detuned, is the way the Jupiter-8 could double its voices. It makes the stabs big enough to sit over a rock band. Display page POLY EDIT: opens the POLY menu on the screen. It changes the view, not the sound.',
+        why: 'Two voices on every note of the chord, detuned, is the way the Jupiter-8 could double its voices. It makes the stabs big enough to sit over a rock band.',
         set: {
           'ui.page': 'poly',
           'voice.mode': 'uni2',
           'voice.detune': 2,
         },
         notes: {
+          'ui.page': 'opens the POLY menu on the screen. It changes the view, not the sound.',
           'voice.mode':
             'each key plays two voices, so a three-note chord uses six. Back on POLY it is thinner but can play twelve notes at once.',
           'voice.detune':
@@ -2525,7 +2592,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A hard filter attack',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter, a low-pass) sits below the middle, and its envelope bursts it open on every stab and lets it settle. That gives the attack its edge. Envelope select VCF, CURVES Off: the A, D, S and R faders (attack, decay, sustain, release) set the filter envelope’s times.',
+        why: 'The VCF (voltage-controlled filter, a low-pass) sits below the middle, and its envelope bursts it open on every stab and lets it settle. That gives the attack its edge.',
         set: {
           'vcf.freq': 4.4,
           'vcf.res': 1.5,
@@ -2543,6 +2610,8 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.kybd': 'keyboard tracking, so the top of the chord stays clear.',
           'vcf.env':
             'how far the filter envelope opens the cutoff. Lower gives a softer, pad-like chord.',
+          'env.curves':
+            'the A, D, S and R faders (attack, decay, sustain, release) set the filter envelope’s times.',
           'vcfEnv.decay': 'a fast rise and a fall over about a quarter of a second.',
           'vcfEnv.release': 'how bright a held chord stays after the attack.',
         },
@@ -2551,7 +2620,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Stabs that stop cleanly',
         module: 'env',
-        why: 'The VCA (voltage-controlled amplifier) envelope makes each stab hit at once, hold strongly and stop cleanly, so a gap in the riff is a real gap. Envelope select VCA, CURVES Off: the faders now move the loudness envelope.',
+        why: 'The VCA (voltage-controlled amplifier) envelope makes each stab hit at once, hold strongly and stop cleanly, so a gap in the riff is a real gap.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -2561,6 +2630,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcaEnv.release': 2.8,
         },
         notes: {
+          'env.curves': 'the faders now move the loudness envelope.',
           'vcaEnv.attack': 'full level at once.',
           'vcaEnv.sustain': 'only a small dip, so held chords stay strong.',
           'vcaEnv.release': 'short, so stabs stop quickly.',
@@ -2571,7 +2641,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A stage',
         module: 'fx',
-        why: 'A plate reverb in slot 1 puts the riff on a stage. A short decay and low mix add size without blurring the stabs. Display page FX, SLOT 1, page 1-7: opens the effects engine at slot 1. These change the view, not the sound.',
+        why: 'A plate reverb in slot 1 puts the riff on a stage. A short decay and low mix add size without blurring the stabs.',
         set: {
           'ui.page': 'fx',
           'ui.fxSlot': '1',
@@ -2581,6 +2651,7 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.platerev.mix': 22,
         },
         notes: {
+          'ui.fxPart': 'opens the effects engine at slot 1. These change the view, not the sound.',
           'fx1.type': 'loads the plate reverb.',
           'fx1.platerev.dcy': 'short, so the tail is gone before the next stab.',
           'fx1.platerev.mix': 'low, so the stabs stay up front. Higher pushes them back.',
@@ -2632,12 +2703,13 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'One note at a time',
         module: 'mode',
-        why: 'A lead line never needs chords. MONO also means each new note cuts off the one before, which suits a clipped melody. Display page POLY EDIT: opens the POLY menu on the screen. It changes the view, not the sound.',
+        why: 'A lead line never needs chords. MONO also means each new note cuts off the one before, which suits a clipped melody.',
         set: {
           'ui.page': 'poly',
           'voice.mode': 'mono',
         },
         notes: {
+          'ui.page': 'opens the POLY menu on the screen. It changes the view, not the sound.',
           'voice.mode': 'one note at a time.',
         },
         listen:
@@ -2663,7 +2735,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A click on each note',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter, a low-pass) sits just past the middle, and a small envelope puts a click of brightness on the front of each note. Envelope select VCF, CURVES Off: the A, D, S and R faders (attack, decay, sustain, release) set the filter envelope’s times.',
+        why: 'The VCF (voltage-controlled filter, a low-pass) sits just past the middle, and a small envelope puts a click of brightness on the front of each note.',
         set: {
           'vcf.freq': 6,
           'vcf.res': 2,
@@ -2681,6 +2753,8 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'resonance, a small boost at the cutoff for a little edge.',
           'vcf.kybd': 'keyboard tracking, so high notes stay clear.',
           'vcf.env': 'how far the filter envelope opens the cutoff.',
+          'env.curves':
+            'the A, D, S and R faders (attack, decay, sustain, release) set the filter envelope’s times.',
           'vcfEnv.release': 'an instant flick that settles in about an eighth of a second.',
         },
         listen:
@@ -2689,7 +2763,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Stop dead',
         module: 'env',
-        why: 'The VCA (voltage-controlled amplifier) envelope is what makes the lead staccato: the notes stop as soon as the keys come up, so the gaps are as clear as the notes. Envelope select VCA, CURVES Off: the faders now move the loudness envelope.',
+        why: 'The VCA (voltage-controlled amplifier) envelope is what makes the lead staccato: the notes stop as soon as the keys come up, so the gaps are as clear as the notes.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -2700,6 +2774,7 @@ export const SOUNDS: SoundSpec[] = [
           'vca.level': 3,
         },
         notes: {
+          'env.curves': 'the faders now move the loudness envelope.',
           'vcaEnv.sustain': 'full level at once and held.',
           'vcaEnv.release':
             'very short; the note stops almost as you let go. Raise it and the notes blur into each other.',
@@ -2756,7 +2831,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Sawtooth and a moving square',
         module: 'osc',
-        why: 'OSC 1’s (oscillator 1’s) sawtooth and square together, with LFO 1 (low-frequency oscillator 1) slowly moving the square’s width, give a full tone that is never quite still. Display page OSC EDIT, PWM SRC LFO 1.',
+        why: 'OSC 1’s (oscillator 1’s) sawtooth and square together, with LFO 1 (low-frequency oscillator 1) slowly moving the square’s width, give a full tone that is never quite still.',
         set: {
           'osc1.saw': true,
           'osc1.pulse': true,
@@ -2796,7 +2871,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Fade in, fade out',
         module: 'env',
-        why: 'The VCA (voltage-controlled amplifier) envelope fades each chord in rather than starting it, and lets it overlap the next. Envelope select VCA, CURVES Off: the A, D, S and R faders (attack, decay, sustain, release) set the loudness envelope’s times.',
+        why: 'The VCA (voltage-controlled amplifier) envelope fades each chord in rather than starting it, and lets it overlap the next.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -2806,6 +2881,8 @@ export const SOUNDS: SoundSpec[] = [
           'vcaEnv.release': 5.5,
         },
         notes: {
+          'env.curves':
+            'the A, D, S and R faders (attack, decay, sustain, release) set the loudness envelope’s times.',
           'vcaEnv.attack': 'a gentle rise, so chords arrive softly without losing their timing.',
           'vcaEnv.sustain': 'a small dip after the start, then a strong hold.',
           'vcaEnv.release': 'about half a second of fade, so chord changes overlap.',
@@ -2815,7 +2892,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A Juno-style chorus',
         module: 'fx',
-        why: 'Most of the warmth is the chorus. The Juno-60’s own chorus ran at about half a cycle a second, and this one is set the same. Display page FX, SLOT 1, page 1-7: opens the effects engine at slot 1. These change the view, not the sound.',
+        why: 'Most of the warmth is the chorus. The Juno-60’s own chorus ran at about half a cycle a second, and this one is set the same.',
         set: {
           'ui.page': 'fx',
           'ui.fxSlot': '1',
@@ -2827,6 +2904,7 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.chorus.mix': 50,
         },
         notes: {
+          'ui.fxPart': 'opens the effects engine at slot 1. These change the view, not the sound.',
           'fx1.type': 'loads the stereo chorus, which copies the sound and moves the copy’s pitch.',
           'fx1.chorus.spd': 'close to the Juno-60’s slower setting.',
           'fx1.chorus.wdr': 'a medium depth of pitch wobble on each side.',
@@ -2933,7 +3011,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A strike with no sustain',
         module: 'env',
-        why: 'The VCA (voltage-controlled amplifier) envelope has no sustain, so each chord is a short strike that dies away whether the keys are held or not. Envelope select VCA, CURVES Off: the faders now move the loudness envelope.',
+        why: 'The VCA (voltage-controlled amplifier) envelope has no sustain, so each chord is a short strike that dies away whether the keys are held or not.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -2944,6 +3022,7 @@ export const SOUNDS: SoundSpec[] = [
           'vca.level': 3,
         },
         notes: {
+          'env.curves': 'the faders now move the loudness envelope.',
           'vcaEnv.sustain': 'an instant start and nothing held.',
           'vcaEnv.decay': 'how long each chord rings.',
           'vcaEnv.release': 'a short tail if you let go early.',
@@ -2955,7 +3034,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A delay in time',
         module: 'fx',
-        why: 'A delay set to the tempo fills the gaps between plucks. At 112 BPM an eighth note is about 268 ms, so the echoes land between the chords. Display page FX, SLOT 1, page 1-7: opens the effects engine at slot 1. These change the view, not the sound.',
+        why: 'A delay set to the tempo fills the gaps between plucks. At 112 BPM an eighth note is about 268 ms, so the echoes land between the chords.',
         set: {
           'ui.page': 'fx',
           'ui.fxSlot': '1',
@@ -2965,6 +3044,7 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.delay.mix': 28,
         },
         notes: {
+          'ui.fxPart': 'opens the effects engine at slot 1. These change the view, not the sound.',
           'fx1.type': 'loads the stereo delay.',
           'fx1.delay.tim': 'an eighth note at 112 BPM.',
           'fx1.delay.mix': 'the echoes sit under the dry chords.',
@@ -3045,7 +3125,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Random gusts',
         module: 'lfo',
-        why: 'An LFO (low-frequency oscillator) is a slow wave that moves another control. S&GLIDE drifts from one random value to the next, so the whistle rises and falls unpredictably, like gusts. Display page LFO 2 EDIT, SHAPE S&GLIDE.',
+        why: 'An LFO (low-frequency oscillator) is a slow wave that moves another control. S&GLIDE drifts from one random value to the next, so the whistle rises and falls unpredictably, like gusts.',
         set: {
           'ui.page': 'lfo2',
           'lfo2.shape': 'sg',
@@ -3064,7 +3144,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Swell and fall',
         module: 'env',
-        why: 'The VCA (voltage-controlled amplifier) envelope makes the wind swell up and fall away, like a wave coming in and going out. Envelope select VCA, CURVES Off: the A, D, S and R faders (attack, decay, sustain, release) set the loudness envelope’s times.',
+        why: 'The VCA (voltage-controlled amplifier) envelope makes the wind swell up and fall away, like a wave coming in and going out.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -3074,6 +3154,8 @@ export const SOUNDS: SoundSpec[] = [
           'vcaEnv.release': 7,
         },
         notes: {
+          'env.curves':
+            'the A, D, S and R faders (attack, decay, sustain, release) set the loudness envelope’s times.',
           'vcaEnv.attack': 'the sound takes over half a second to rise.',
           'vcaEnv.sustain': 'full level while held.',
           'vcaEnv.release': 'a long fade after you let go.',
@@ -3083,7 +3165,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Distance',
         module: 'fx',
-        why: 'A hall reverb in slot 1 gives the wind distance, as if heard across open space. Display page FX, SLOT 1, page 1-7: opens the effects engine at slot 1. These change the view, not the sound.',
+        why: 'A hall reverb in slot 1 gives the wind distance, as if heard across open space.',
         set: {
           'ui.page': 'fx',
           'ui.fxSlot': '1',
@@ -3093,6 +3175,7 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.hallrev.mix': 40,
         },
         notes: {
+          'ui.fxPart': 'opens the effects engine at slot 1. These change the view, not the sound.',
           'fx1.type': 'loads the hall reverb.',
           'fx1.hallrev.dcy': 'a long tail that blends the gusts together.',
           'fx1.hallrev.mix': 'a good share of reverb, so the wind sits further back.',
@@ -3148,13 +3231,14 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'One note, sliding',
         module: 'mode',
-        why: 'Half of the acid sound is notes sliding into each other. MONO plus portamento gives that slide wherever notes overlap. Display page POLY EDIT: opens the POLY menu on the screen. It changes the view, not the sound.',
+        why: 'Half of the acid sound is notes sliding into each other. MONO plus portamento gives that slide wherever notes overlap.',
         set: {
           'ui.page': 'poly',
           'voice.mode': 'mono',
           'glide.time': 1.4,
         },
         notes: {
+          'ui.page': 'opens the POLY menu on the screen. It changes the view, not the sound.',
           'voice.mode': 'one note at a time.',
           'glide.time': 'the glide time. Longer makes overlapping notes slide more slowly.',
         },
@@ -3164,7 +3248,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A sawtooth, low',
         module: 'osc',
-        why: 'One sawtooth, dropped an octave, is the whole source. Acid basses are simple at the oscillator; the filter does the talking. Display page OSC EDIT, OSC1 RANGE 16’',
+        why: 'One sawtooth, dropped an octave, is the whole source. Acid basses are simple at the oscillator; the filter does the talking.',
         set: {
           'osc1.saw': true,
           'osc1.pulse': false,
@@ -3204,7 +3288,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The squelch',
         module: 'env',
-        why: 'The VCF envelope gives each note a squelch: a quick jump up in cutoff that drops back with a wet “yow”. Envelope select VCF, CURVES Off: the A, D, S and R faders (attack, decay, sustain, release) set the filter envelope’s times.',
+        why: 'The VCF envelope gives each note a squelch: a quick jump up in cutoff that drops back with a wet “yow”.',
         set: {
           'env.select': 'vcf',
           'env.curves': false,
@@ -3215,6 +3299,8 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.env': 5.5,
         },
         notes: {
+          'env.curves':
+            'the A, D, S and R faders (attack, decay, sustain, release) set the filter envelope’s times.',
           'vcfEnv.decay': 'opens at once and falls back in about an eighth of a second.',
           'vcfEnv.release': 'the filter settles almost back to its base cutoff.',
           'vcf.env': 'how far the envelope opens the filter, and so how hard each note squelches.',
@@ -3225,7 +3311,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Loudness',
         module: 'amp',
-        why: 'The VCA (voltage-controlled amplifier) envelope just holds each note and stops it cleanly, so the gaps in the line stay tight. Envelope select VCA, CURVES Off: the faders now move the loudness envelope.',
+        why: 'The VCA (voltage-controlled amplifier) envelope just holds each note and stops it cleanly, so the gaps in the line stay tight.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -3235,6 +3321,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcaEnv.release': 2.4,
         },
         notes: {
+          'env.curves': 'the faders now move the loudness envelope.',
           'vcaEnv.sustain': 'full level at once and held.',
           'vcaEnv.release': 'a short release, so notes end cleanly.',
         },
@@ -3284,13 +3371,14 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Four voices on one note',
         module: 'mode',
-        why: 'A Reese bass is several detuned saws drifting in and out of phase. It starts with four voices stacked on one note. Display page POLY EDIT: opens the POLY menu on the screen. It changes the view, not the sound.',
+        why: 'A Reese bass is several detuned saws drifting in and out of phase. It starts with four voices stacked on one note.',
         set: {
           'ui.page': 'poly',
           'voice.mode': 'mono4',
           'voice.detune': 2.5,
         },
         notes: {
+          'ui.page': 'opens the POLY menu on the screen. It changes the view, not the sound.',
           'voice.mode': 'one note at a time, with four voices on it.',
           'voice.detune':
             'spreads the four voices about an eighth of a semitone either side. More is wider and less steady.',
@@ -3300,7 +3388,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A saw and a square, slightly apart',
         module: 'osc',
-        why: 'Inside each voice, OSC 2 (the second oscillator) sits just off OSC 1. The two keep sliding in and out of phase, which is the churn. Display page OSC EDIT, both RANGE 16’',
+        why: 'Inside each voice, OSC 2 (the second oscillator) sits just off OSC 1. The two keep sliding in and out of phase, which is the churn.',
         set: {
           'osc1.saw': true,
           'osc1.pulse': false,
@@ -3317,7 +3405,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc2.pitch': 'the speed of the churn. The further from 0, the faster the beating.',
           'osc2.toneMod':
             'cuts a gap into OSC 2’s square, making it buzzier and closer to the saw.',
-          'osc2.range': 'both oscillators drop an octave into bass range.',
+          'ui.page': 'both oscillators drop an octave into bass range.',
         },
         listen:
           'a slow, churning beat on a held low note. Move PITCH between 0.1 and 0.4 to hear it slow and speed up.',
@@ -3340,7 +3428,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Held notes',
         module: 'env',
-        why: 'The VCA (voltage-controlled amplifier) envelope holds each note at full level so long notes have time to churn. Envelope select VCA, CURVES Off: the A, D, S and R faders (attack, decay, sustain, release) set the loudness envelope’s times.',
+        why: 'The VCA (voltage-controlled amplifier) envelope holds each note at full level so long notes have time to churn.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -3350,6 +3438,8 @@ export const SOUNDS: SoundSpec[] = [
           'vcaEnv.release': 3.2,
         },
         notes: {
+          'env.curves':
+            'the A, D, S and R faders (attack, decay, sustain, release) set the loudness envelope’s times.',
           'vcaEnv.sustain': 'full level almost at once, held while the key is down.',
           'vcaEnv.release':
             'a medium release, so notes end cleanly without smearing into the next.',
@@ -3402,7 +3492,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Saw and square, one note at a time',
         module: 'osc',
-        why: 'A square and a sawtooth together give a round bass with some bite. MONO makes each note cut off the last, as a bass player’s would. Display page POLY EDIT, POLYPHONY MONO.',
+        why: 'A square and a sawtooth together give a round bass with some bite. MONO makes each note cut off the last, as a bass player’s would.',
         set: {
           'osc1.saw': true,
           'osc1.pulse': true,
@@ -3434,7 +3524,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The bow',
         module: 'env',
-        why: 'The VCF envelope opens the filter and closes it again within a tenth of a second, so each note starts with a short “bow”. Envelope select VCF, CURVES Off: the A, D, S and R faders (attack, decay, sustain, release) set the filter envelope’s times.',
+        why: 'The VCF envelope opens the filter and closes it again within a tenth of a second, so each note starts with a short “bow”.',
         set: {
           'env.select': 'vcf',
           'env.curves': false,
@@ -3445,6 +3535,8 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.env': 6,
         },
         notes: {
+          'env.curves':
+            'the A, D, S and R faders (attack, decay, sustain, release) set the filter envelope’s times.',
           'vcfEnv.sustain':
             'jumps open and snaps shut. Keep it short for funk; longer turns it into a slow “wow”.',
           'vcfEnv.release': 'a quick close after the key comes up.',
@@ -3455,7 +3547,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Short notes',
         module: 'amp',
-        why: 'The VCA (voltage-controlled amplifier) envelope keeps notes short and separate, which leaves space in the groove. Envelope select VCA, CURVES Off: the faders now move the loudness envelope.',
+        why: 'The VCA (voltage-controlled amplifier) envelope keeps notes short and separate, which leaves space in the groove.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -3466,6 +3558,7 @@ export const SOUNDS: SoundSpec[] = [
           'vca.level': 3,
         },
         notes: {
+          'env.curves': 'the faders now move the loudness envelope.',
           'vcaEnv.sustain': 'full level at once, with only a small dip.',
           'vcaEnv.release': 'notes stop as soon as you let go.',
           'vca.level': 'short notes sound quieter, so the voice level goes up.',
@@ -3512,7 +3605,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Arpeggiate one key',
         module: 'mode',
-        why: 'Hold one low note and the arpeggiator plays it and the octave above in turn, in steady sixteenths. It is the pulsing disco bass, played with one finger. Display page ARP EDIT, MODE UP.',
+        why: 'Hold one low note and the arpeggiator plays it and the octave above in turn, in steady sixteenths. It is the pulsing disco bass, played with one finger.',
         set: {
           'arp.on': true,
           'arp.rate': 3.92,
@@ -3551,7 +3644,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A click on each pulse',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter, a low-pass) sits low, and a quick envelope gives each pulse a click of brightness. Envelope select VCF, CURVES Off: the A, D, S and R faders (attack, decay, sustain, release) set the filter envelope’s times.',
+        why: 'The VCF (voltage-controlled filter, a low-pass) sits low, and a quick envelope gives each pulse a click of brightness.',
         set: {
           'vcf.freq': 3.4,
           'vcf.res': 3,
@@ -3568,6 +3661,8 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'dark, with a small resonant edge.',
           'vcf.env': 'how far the filter envelope opens the cutoff on each note.',
           'vcf.kybd': 'keyboard tracking, so the upper octave opens a little further.',
+          'env.curves':
+            'the A, D, S and R faders (attack, decay, sustain, release) set the filter envelope’s times.',
           'vcfEnv.release': 'opens instantly and drops to a low hold in under a tenth of a second.',
         },
         listen: 'a click on every pulse, then a dark body.',
@@ -3575,7 +3670,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Loudness',
         module: 'amp',
-        why: 'The VCA (voltage-controlled amplifier) envelope just holds and releases cleanly. GATE TIME already makes the notes short. Envelope select VCA, CURVES Off: the faders now move the loudness envelope.',
+        why: 'The VCA (voltage-controlled amplifier) envelope just holds and releases cleanly. GATE TIME already makes the notes short.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -3585,6 +3680,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcaEnv.release': 2,
         },
         notes: {
+          'env.curves': 'the faders now move the loudness envelope.',
           'vcaEnv.sustain': 'full level at once for the length of the gate.',
           'vcaEnv.release': 'short, so each pulse stops cleanly.',
         },
@@ -3634,7 +3730,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two voices, one note',
         module: 'mode',
-        why: 'Two voices on one note give a fat solo tone, and a long portamento slides it between notes. Display page POLY EDIT: opens the POLY menu on the screen. It changes the view, not the sound.',
+        why: 'Two voices on one note give a fat solo tone, and a long portamento slides it between notes.',
         set: {
           'ui.page': 'poly',
           'voice.mode': 'mono2',
@@ -3642,6 +3738,7 @@ export const SOUNDS: SoundSpec[] = [
           'glide.time': 2.4,
         },
         notes: {
+          'ui.page': 'opens the POLY menu on the screen. It changes the view, not the sound.',
           'voice.mode': 'one note at a time, two voices stacked on it.',
           'voice.detune': 'tunes the two voices a few cents apart for a slow beat.',
           'glide.time': 'over half a second of glide between notes. Too long and fast runs smear.',
@@ -3671,7 +3768,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A filter that opens as you hold',
         module: 'filter',
-        why: 'The 4-pole VCF (voltage-controlled filter, a low-pass) is part-closed, and a slow-rising filter envelope lets each note grow brighter as you hold it. Envelope select VCF, CURVES Off: the A, D, S and R faders (attack, decay, sustain, release) set the filter envelope’s times.',
+        why: 'The 4-pole VCF (voltage-controlled filter, a low-pass) is part-closed, and a slow-rising filter envelope lets each note grow brighter as you hold it.',
         set: {
           'vcf.freq': 4.6,
           'vcf.res': 3,
@@ -3688,6 +3785,8 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'dark to begin with, with a vocal edge.',
           'vcf.kybd': 'keyboard tracking, so high notes stay clear.',
           'vcf.env': 'how far the envelope opens the filter.',
+          'env.curves':
+            'the A, D, S and R faders (attack, decay, sustain, release) set the filter envelope’s times.',
           'vcfEnv.attack': 'how slowly each note grows brighter.',
           'vcfEnv.release': 'it eases back a little and holds fairly bright.',
         },
@@ -3713,7 +3812,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Loudness',
         module: 'amp',
-        why: 'The VCA (voltage-controlled amplifier) envelope holds each note at full level and lets it ring on a little after you let go. Envelope select VCA, CURVES Off: the A, D, S and R faders now move the loudness envelope.',
+        why: 'The VCA (voltage-controlled amplifier) envelope holds each note at full level and lets it ring on a little after you let go.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -3723,6 +3822,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcaEnv.release': 3.6,
         },
         notes: {
+          'env.curves': 'the A, D, S and R faders now move the loudness envelope.',
           'vcaEnv.sustain': 'full level almost at once, held while the key is down.',
           'vcaEnv.release': 'a medium release, so notes ring on a little.',
         },
@@ -3771,7 +3871,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A plain square',
         module: 'osc',
-        why: 'A square wave at 50 % width has only odd harmonics, which sounds hollow, like a clarinet or a simple flute. MONO plays the melody one note at a time. Display page POLY EDIT, POLYPHONY MONO.',
+        why: 'A square wave at 50 % width has only odd harmonics, which sounds hollow, like a clarinet or a simple flute. MONO plays the melody one note at a time.',
         set: {
           'osc1.saw': false,
           'osc1.pulse': true,
@@ -3804,7 +3904,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Delayed vibrato',
         module: 'lfo',
-        why: 'Vibrato is a small wobble in pitch. LFO 1 (low-frequency oscillator 1) supplies it, held back so short notes are steady and long ones start to sing. Display page LFO 1 EDIT, SHAPE SINE.',
+        why: 'Vibrato is a small wobble in pitch. LFO 1 (low-frequency oscillator 1) supplies it, held back so short notes are steady and long ones start to sing.',
         set: {
           'osc1.pitchMod': 1.1,
           'ui.page': 'lfo1',
@@ -3823,7 +3923,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A gentle start',
         module: 'amp',
-        why: 'The VCA (voltage-controlled amplifier) envelope gives a gentle start and end, like breath starting and stopping. Envelope select VCA, CURVES Off: the A, D, S and R faders (attack, decay, sustain, release) set the loudness envelope’s times.',
+        why: 'The VCA (voltage-controlled amplifier) envelope gives a gentle start and end, like breath starting and stopping.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -3833,6 +3933,8 @@ export const SOUNDS: SoundSpec[] = [
           'vcaEnv.release': 3.4,
         },
         notes: {
+          'env.curves':
+            'the A, D, S and R faders (attack, decay, sustain, release) set the loudness envelope’s times.',
           'vcaEnv.attack': 'a short fade-in that softens the front of each note.',
           'vcaEnv.sustain': 'full level while held.',
           'vcaEnv.release': 'a medium release, so notes do not stop abruptly.',
@@ -3883,13 +3985,14 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'One voice, sliding',
         module: 'mode',
-        why: 'The talking lead is played one note at a time with a little glide, which helps it sound like a voice. Display page POLY EDIT: opens the POLY menu on the screen. It changes the view, not the sound.',
+        why: 'The talking lead is played one note at a time with a little glide, which helps it sound like a voice.',
         set: {
           'ui.page': 'poly',
           'voice.mode': 'mono',
           'glide.time': 1.2,
         },
         notes: {
+          'ui.page': 'opens the POLY menu on the screen. It changes the view, not the sound.',
           'voice.mode': 'one note at a time.',
           'glide.time': 'a short glide between notes.',
         },
@@ -3931,7 +4034,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The "wah"',
         module: 'env',
-        why: 'The VCF envelope has a slow attack, so each note starts closed (“oo”), opens to “ah”, then falls back as it decays. Envelope select VCF, CURVES Off: the A, D, S and R faders (attack, decay, sustain, release) set the filter envelope’s times.',
+        why: 'The VCF envelope has a slow attack, so each note starts closed (“oo”), opens to “ah”, then falls back as it decays.',
         set: {
           'env.select': 'vcf',
           'env.curves': false,
@@ -3942,6 +4045,8 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.env': 5.5,
         },
         notes: {
+          'env.curves':
+            'the A, D, S and R faders (attack, decay, sustain, release) set the filter envelope’s times.',
           'vcfEnv.attack': 'how slowly each note “opens its mouth”.',
           'vcfEnv.sustain': 'it sinks back to a middle vowel while held.',
           'vcfEnv.release': 'closes again after you let go.',
@@ -3952,7 +4057,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Loudness',
         module: 'amp',
-        why: 'The VCA (voltage-controlled amplifier) envelope holds each note, and a level boost makes up for the narrow resonant filter. Envelope select VCA, CURVES Off: the faders now move the loudness envelope.',
+        why: 'The VCA (voltage-controlled amplifier) envelope holds each note, and a level boost makes up for the narrow resonant filter.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -3963,6 +4068,7 @@ export const SOUNDS: SoundSpec[] = [
           'vca.level': 3,
         },
         notes: {
+          'env.curves': 'the faders now move the loudness envelope.',
           'vcaEnv.sustain': 'full level almost at once, held.',
           'vcaEnv.release': 'a medium release.',
           'vca.level': 'a narrow resonant filter lets little through, so the voice level goes up.',
@@ -4028,7 +4134,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Drop the pitch',
         module: 'mod',
-        why: 'The MOD envelope bends the pitch down at the start of each hit, so every note starts high and falls. That is the “pew” of 80s electronic toms. Envelope select MOD, CURVES Off: the A, D, S and R faders (attack, decay, sustain, release) move the MOD envelope.',
+        why: 'The MOD envelope bends the pitch down at the start of each hit, so every note starts high and falls. That is the “pew” of 80s electronic toms.',
         set: {
           'ui.page': 'osc',
           'osc1.pmSrc': 'modEnv',
@@ -4044,6 +4150,8 @@ export const SOUNDS: SoundSpec[] = [
           'osc1.pmSrc':
             'in the OSC EDIT menu, OSC 1’s pitch modulation (PMOD) now comes from the MOD envelope, the third envelope, instead of LFO 1.',
           'osc1.pitchMod': 'how far each hit drops. More gives a bigger “pew”.',
+          'env.curves':
+            'the A, D, S and R faders (attack, decay, sustain, release) move the MOD envelope.',
           'modEnv.release':
             'jumps up at once and falls to zero in about a sixth of a second: how quickly the pitch falls.',
         },
@@ -4052,7 +4160,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Round it off',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter, a low-pass) rounds off the tone, and a quick filter envelope adds the crack of the hit. Envelope select VCF, CURVES Off: the A, D, S and R faders now set the filter envelope’s times.',
+        why: 'The VCF (voltage-controlled filter, a low-pass) rounds off the tone, and a quick filter envelope adds the crack of the hit.',
         set: {
           'vcf.freq': 4.5,
           'vcf.res': 2,
@@ -4067,6 +4175,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcf.res': 'takes most of the top off the square.',
           'vcf.env': 'how far the filter envelope opens the cutoff on each hit.',
+          'env.curves': 'the A, D, S and R faders now set the filter envelope’s times.',
           'vcfEnv.release': 'opens instantly and closes in under a tenth of a second.',
         },
         listen: 'a brighter crack at the start of each hit, then a rounder body.',
@@ -4074,7 +4183,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A hit that dies away',
         module: 'amp',
-        why: 'The VCA (voltage-controlled amplifier) envelope has no sustain, so the hit dies away however long the key is held. Envelope select VCA, CURVES Off: the faders now move the loudness envelope.',
+        why: 'The VCA (voltage-controlled amplifier) envelope has no sustain, so the hit dies away however long the key is held.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -4085,6 +4194,7 @@ export const SOUNDS: SoundSpec[] = [
           'vca.level': 5,
         },
         notes: {
+          'env.curves': 'the faders now move the loudness envelope.',
           'vcaEnv.sustain': 'an instant start and nothing held.',
           'vcaEnv.decay': 'how long the drum rings.',
           'vcaEnv.release': 'a short tail if you let go early.',
@@ -4400,7 +4510,7 @@ export const SOUNDS: SoundSpec[] = [
             'keyboard tracking, so higher chords open further and the top voices do not go dull.',
           'vcf.env':
             'how far the envelope lifts the cutoff, and so how bright the chord gets at its peak.',
-          'vcfEnv.release': 'nearly a second to open, then settling bright while held.',
+          'env.curves': 'nearly a second to open, then settling bright while held.',
         },
         listen:
           'hold a chord and hear it start muffled and bloom over a second. Pull A down and the lean is gone.',
@@ -4701,7 +4811,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.kybd':
             'keyboard tracking. High notes open the filter nearly in step with pitch, so bells in the upper octaves stay clear.',
           'vcf.env': 'how far the envelope lifts the cutoff on the strike.',
-          'vcfEnv.release': 'an instant rise, then falling back to FREQ in under half a second.',
+          'env.curves': 'an instant rise, then falling back to FREQ in under half a second.',
         },
         listen: 'a brighter "ping" at the start of each note, fading to a mellower tone.',
       },
@@ -4835,7 +4945,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq': 'a warm, rounded resting point.',
           'vcf.kybd': 'keyboard tracking, so upper notes open the filter more and do not go dull.',
           'vcf.env': 'a gentle lift on each note, just enough for a bark.',
-          'vcfEnv.release':
+          'env.curves':
             'an instant rise and a quick fall back, so the brightness is only at the attack.',
         },
         listen:
@@ -4969,7 +5079,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'a middle resting point with some resonance for a slight quack.',
           'vcf.kybd': 'keyboard tracking, so higher notes stay bright.',
           'vcf.env': 'how far each note snaps the filter open.',
-          'vcfEnv.release': 'open instantly, closed again in under a tenth of a second.',
+          'env.curves': 'open instantly, closed again in under a tenth of a second.',
         },
         listen: 'a sharp "tick" on each note. Sweep D to hear the snap stretch into a wah.',
       },
@@ -5083,7 +5193,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq': 'bright resting point.',
           'vcf.kybd': 'keyboard tracking, so high lines are as bright as low ones.',
           'vcf.env': 'a modest extra lift on the attack.',
-          'vcfEnv.release': 'the brightness spikes and falls back in about a tenth of a second.',
+          'env.curves': 'the brightness spikes and falls back in about a tenth of a second.',
         },
         listen: 'a small "click" on the front of each note. Pull ENV to 0 and notes start softer.',
       },
@@ -5632,7 +5742,7 @@ export const SOUNDS: SoundSpec[] = [
           'noise.level':
             'white noise, shaped by the filter into breath. More sounds like a pan pipe.',
           'vcf.env': 'how far the VCF envelope lifts the cutoff on each note, a small amount.',
-          'vcfEnv.release': 'the filter opens for a moment and settles back.',
+          'env.curves': 'the filter opens for a moment and settles back.',
         },
         listen:
           'a short "chiff" of air at the front of each note, then a quieter breath under the tone.',
@@ -6306,7 +6416,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.kybd':
             'keyboard tracking, so the upper octave of the pattern opens a little further.',
           'vcf.env': 'how far each note snaps the filter open.',
-          'vcfEnv.release': 'open instantly and closed again in about a tenth of a second.',
+          'env.curves': 'open instantly and closed again in about a tenth of a second.',
         },
         listen: 'a "bow" on the front of each note. Sweep D to hear the pluck tighten and loosen.',
       },
@@ -6583,7 +6693,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcf.freq': 'a bright resting point.',
           'vcf.env': 'a small extra lift on each chord.',
-          'vcfEnv.release': 'the snap falls back quickly.',
+          'env.curves': 'the snap falls back quickly.',
           'hpf.freq': 'keeps the stack out of the bass so a kick and bass line have room.',
         },
         listen: 'a crisp edge at the front of each chord, and less boom on low chords.',
@@ -7643,7 +7753,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Space',
         module: 'fx',
-        why: 'The FX button opens the DeepMind’s four-slot digital effects engine. A long ambient reverb with movement in its tail blurs the steps between the harmonics. Mod 70 (70 %): on PAGE 8-12.',
+        why: 'The FX button opens the DeepMind’s four-slot digital effects engine. A long ambient reverb with movement in its tail blurs the steps between the harmonics.',
         set: {
           'ui.page': 'fx',
           'ui.fxSlot': '1',
@@ -8191,7 +8301,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A detuned chorus reverb',
         module: 'fx',
-        why: 'A chorus and reverb in one effect in slot 2. The chorus runs into the reverb, so the whole tail wavers. Decay 5 (5.0 s), Size 150: on PAGE 8-12.',
+        why: 'A chorus and reverb in one effect in slot 2. The chorus runs into the reverb, so the whole tail wavers.',
         set: {
           'ui.fxSlot': '2',
           'fx2.type': 'chorusverb',
@@ -8253,7 +8363,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A singing saw',
         module: 'filter',
-        why: 'A single sawtooth with its top end trimmed and a loudness shape that swells in, so each note starts soft and grows like a bowed string. This is the raw tone the echo loop will pile up later. VCA button, CURVES off: the A, D, S, R faders now set the times of the VCA (voltage-controlled amplifier) envelope, which shapes loudness.',
+        why: 'A single sawtooth with its top end trimmed and a loudness shape that swells in, so each note starts soft and grows like a bowed string. This is the raw tone the echo loop will pile up later. VCA button, CURVES off.',
         set: {
           'osc1.saw': true,
           'vcf.freq': 5.2,
@@ -8272,6 +8382,8 @@ export const SOUNDS: SoundSpec[] = [
             'the VCF (voltage-controlled filter) is a low-pass filter; it keeps the lows and cuts the highs. About halfway down takes the fizz off. Lower is darker and more distant, higher is brassier.',
           'vcf.res':
             'resonance, a small boost at the cutoff. A little gives the tone a singing, slightly vocal edge.',
+          'env.curves':
+            'the A, D, S, R faders now set the times of the VCA (voltage-controlled amplifier) envelope, which shapes loudness.',
           'vcaEnv.release':
             'a gentle fade-in, a held level just under full, and a short tail after release.',
         },
@@ -8300,7 +8412,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The longest echo',
         module: 'fx',
-        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. Here slot 1 gets a stereo delay at its longest time, so every note comes back a second and a half later. FX, SLOT 1, page 1-7: this only picks what the screen shows. The FX mode is INSERT, so the whole sound goes through the slots.',
+        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. Here slot 1 gets a stereo delay at its longest time, so every note comes back a second and a half later.',
         set: {
           'ui.page': 'fx',
           'ui.fxSlot': '1',
@@ -8310,6 +8422,8 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.delay.mix': 50,
         },
         notes: {
+          'ui.fxPart':
+            'this only picks what the screen shows. The FX mode is INSERT, so the whole sound goes through the slots.',
           'fx1.type': 'a stereo delay, which plays the sound back later.',
           'fx1.delay.tim':
             'the length of the loop. This long, a note has usually ended before its echo arrives, so echoes overlap with what you play next. Shorter gives a rhythmic slap.',
@@ -8321,7 +8435,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Let it build',
         module: 'fx',
-        why: 'Feedback is what turns an echo into a loop. Each repeat is fed back in to make the next, so notes keep returning and stack up into a chord that slowly changes. Page 8-12: the second screen of the delay’s settings.',
+        why: 'Feedback is what turns an echo into a loop. Each repeat is fed back in to make the next, so notes keep returning and stack up into a chord that slowly changes.',
         set: {
           'ui.fxPart': 'b',
           'fx1.delay.fbl': 80,
@@ -8329,6 +8443,7 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.delay.fhc': 3500,
         },
         notes: {
+          'ui.fxPart': 'the second screen of the delay’s settings.',
           'fx1.delay.fbr':
             'how much of each echo goes back in, left and right. At 80 % each note lives for many repeats. Above 90 % it hardly fades at all and the loop can build up; lower lets old notes go sooner.',
           'fx1.delay.fhc':
@@ -8403,7 +8518,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Slow in, slow out',
         module: 'env',
-        why: 'The loudness shape: chords fade in over a second and die away slowly, so the pad never starts or stops abruptly. VCA button, CURVES off: the A, D, S, R faders now set the times of the VCA (voltage-controlled amplifier) envelope, which shapes the loudness of each note.',
+        why: 'The loudness shape: chords fade in over a second and die away slowly, so the pad never starts or stops abruptly. VCA button, CURVES off.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -8413,6 +8528,8 @@ export const SOUNDS: SoundSpec[] = [
           'vcaEnv.release': 8,
         },
         notes: {
+          'env.curves':
+            'the A, D, S, R faders now set the times of the VCA (voltage-controlled amplifier) envelope, which shapes the loudness of each note.',
           'vcaEnv.attack':
             'attack, the time to reach full level. This slow, a chord rises gradually. Shorter makes it start like an organ.',
           'vcaEnv.sustain':
@@ -8426,7 +8543,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Waves',
         module: 'fx',
-        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. Slot 1 gets AUTO-PAN, used here as a very slow tremolo, so the whole pad rises and falls like waves. FX, SLOT 1, page 1-7: this only picks what the screen shows. The FX mode is INSERT, so the whole sound goes through.',
+        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. Slot 1 gets AUTO-PAN, used here as a very slow tremolo, so the whole pad rises and falls like waves.',
         set: {
           'ui.page': 'fx',
           'ui.fxSlot': '1',
@@ -8438,6 +8555,8 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.auto-pan.dep': 70,
         },
         notes: {
+          'ui.fxPart':
+            'this only picks what the screen shows. The FX mode is INSERT, so the whole sound goes through.',
           'fx1.type': 'normally moves the sound between left and right.',
           'fx1.auto-pan.phs':
             'both sides move together, so instead of panning the level simply goes up and down, which is a tremolo. At 180° it would drift side to side.',
@@ -8550,7 +8669,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Strike, then ring',
         module: 'env',
-        why: 'The loudness shape of a struck bowl: a soft strike, no held level, and a ring that takes several seconds to die, whether you hold the key or not. VCA button, CURVES off: the A, D, S, R faders now set the VCA (voltage-controlled amplifier) envelope, which shapes loudness.',
+        why: 'The loudness shape of a struck bowl: a soft strike, no held level, and a ring that takes several seconds to die, whether you hold the key or not. VCA button, CURVES off.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -8560,6 +8679,8 @@ export const SOUNDS: SoundSpec[] = [
           'vcaEnv.release': 8.4,
         },
         notes: {
+          'env.curves':
+            'the A, D, S, R faders now set the VCA (voltage-controlled amplifier) envelope, which shapes loudness.',
           'vcaEnv.attack': 'attack. Just long enough to round off the click, like a padded beater.',
           'vcaEnv.sustain': 'sustain at zero, so the sound always fades, as a real bowl does.',
           'vcaEnv.release':
@@ -8572,7 +8693,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Make it beat',
         module: 'fx',
-        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. Slot 1 adds a gentle tremolo, so the ring pulses in level like the beating of a real bowl. FX, SLOT 1, page 1-7: this only picks what the screen shows. The FX mode is INSERT, so the whole sound goes through.',
+        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. Slot 1 adds a gentle tremolo, so the ring pulses in level like the beating of a real bowl.',
         set: {
           'ui.page': 'fx',
           'ui.fxSlot': '1',
@@ -8584,6 +8705,8 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.auto-pan.dep': 35,
         },
         notes: {
+          'ui.fxPart':
+            'this only picks what the screen shows. The FX mode is INSERT, so the whole sound goes through.',
           'fx1.type': 'normally pans left and right.',
           'fx1.auto-pan.phs': 'both sides move together, so it becomes a tremolo, level only.',
           'fx1.auto-pan.spd':
@@ -8708,7 +8831,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Rise out of silence',
         module: 'amp',
-        why: 'The loudness shape: the drone rises out of silence over seven seconds and fades just as slowly, and the output gets a lift to make up for the nearly closed filter. VCA button, CURVES off: the A, D, S, R faders now set the VCA (voltage-controlled amplifier) envelope, which shapes loudness.',
+        why: 'The loudness shape: the drone rises out of silence over seven seconds and fades just as slowly, and the output gets a lift to make up for the nearly closed filter. VCA button, CURVES off.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -8719,6 +8842,8 @@ export const SOUNDS: SoundSpec[] = [
           'vca.level': 3,
         },
         notes: {
+          'env.curves':
+            'the A, D, S, R faders now set the VCA (voltage-controlled amplifier) envelope, which shapes loudness.',
           'vcaEnv.release':
             'the slowest attack used here. The drone comes in without any sense of a note starting.',
           'vcaEnv.sustain': 'sustain at full, so held notes stay at full level.',
@@ -8732,7 +8857,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A little space',
         module: 'fx',
-        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. Slot 1 gets a little ambient reverb, kept low so the drone stays close and dry. FX, SLOT 1, page 1-7: this only picks what the screen shows. The FX mode is INSERT, so the whole sound goes through.',
+        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. Slot 1 gets a little ambient reverb, kept low so the drone stays close and dry.',
         set: {
           'ui.page': 'fx',
           'ui.fxSlot': '1',
@@ -8742,6 +8867,8 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.ambverb.mix': 20,
         },
         notes: {
+          'ui.fxPart':
+            'this only picks what the screen shows. The FX mode is INSERT, so the whole sound goes through.',
           'fx1.type': 'an ambient reverb, a soft, even space.',
           'fx1.ambverb.dcy': 'a medium tail.',
           'fx1.ambverb.mix':
@@ -8827,7 +8954,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A very slow opening',
         module: 'env',
-        why: 'The VCF envelope is slowed right down, so the filter takes about six seconds to open on each chord. The sound goes from dim and muffled to warm and full. VCF button, CURVES off: the A, D, S, R faders now move the filter envelope. The VCA envelope keeps its own settings.',
+        why: 'The VCF envelope is slowed right down, so the filter takes about six seconds to open on each chord. The sound goes from dim and muffled to warm and full. VCF button, CURVES off.',
         set: {
           'env.select': 'vcf',
           'env.curves': false,
@@ -8837,6 +8964,8 @@ export const SOUNDS: SoundSpec[] = [
           'vcfEnv.release': 8,
         },
         notes: {
+          'env.curves':
+            'the A, D, S, R faders now move the filter envelope. The VCA envelope keeps its own settings.',
           'vcfEnv.attack':
             'attack, how long the chord takes to open. Longer is a slower dawn; shorter is a swell you can hear as a sweep.',
           'vcfEnv.sustain':
@@ -8871,7 +9000,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A long hall',
         module: 'fx',
-        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. A long, large hall in slot 1 carries the bloom so each chord fades into a big space. FX, SLOT 1, page 1-7: this only picks what the screen shows. The FX mode is INSERT, so the whole sound goes through.',
+        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. A long, large hall in slot 1 carries the bloom so each chord fades into a big space.',
         set: {
           'ui.page': 'fx',
           'ui.fxSlot': '1',
@@ -8882,6 +9011,8 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.hallrev.mix': 40,
         },
         notes: {
+          'ui.fxPart':
+            'this only picks what the screen shows. The FX mode is INSERT, so the whole sound goes through.',
           'fx1.type': 'a hall reverb.',
           'fx1.hallrev.dcy':
             'the longest this reverb goes. The tail keeps going well after the release.',
@@ -8968,7 +9099,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Pipes that speak slowly',
         module: 'env',
-        why: 'The loudness shape: a short rise as the pipes speak, full level while held, and a tail that lets each chord fall away. The level is trimmed because two stops at full sustain are loud. VCA button, CURVES off: the A, D, S, R faders now set the VCA (voltage-controlled amplifier) envelope, which shapes loudness.',
+        why: 'The loudness shape: a short rise as the pipes speak, full level while held, and a tail that lets each chord fall away. The level is trimmed because two stops at full sustain are loud. VCA button, CURVES off.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -8979,6 +9110,8 @@ export const SOUNDS: SoundSpec[] = [
           'vca.level': -1.5,
         },
         notes: {
+          'env.curves':
+            'the A, D, S, R faders now set the VCA (voltage-controlled amplifier) envelope, which shapes loudness.',
           'vcaEnv.attack':
             'attack. A short rise, like air filling the pipes. Longer sounds more distant and slow to speak.',
           'vcaEnv.sustain': 'held chords stay at full level, as an organ does.',
@@ -8991,7 +9124,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A stone church',
         module: 'fx',
-        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. A TC reverb set to its Church preset puts the organ in a long stone room. FX, SLOT 1, page 1-7: this only picks what the screen shows. The FX mode is INSERT, so the whole sound goes through.',
+        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. A TC reverb set to its Church preset puts the organ in a long stone room.',
         set: {
           'ui.page': 'fx',
           'ui.fxSlot': '1',
@@ -9002,6 +9135,8 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.tc-deepvrb.mix': 45,
         },
         notes: {
+          'ui.fxPart':
+            'this only picks what the screen shows. The FX mode is INSERT, so the whole sound goes through.',
           'fx1.type': 'a reverb with several complete spaces built in.',
           'fx1.tc-deepvrb.pst': 'the stone church space.',
           'fx1.tc-deepvrb.dcy':
@@ -9075,7 +9210,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Strike and die away',
         module: 'env',
-        why: 'The filter softens the tone and the loudness shape makes each note a tap that rings away, rather than a held organ note. VCA button, CURVES off: the faders now set the VCA (voltage-controlled amplifier) envelope, which shapes loudness.',
+        why: 'The filter softens the tone and the loudness shape makes each note a tap that rings away, rather than a held organ note. VCA button, CURVES off.',
         set: {
           'vcf.freq': 6,
           'vcf.kybd': 5,
@@ -9091,6 +9226,8 @@ export const SOUNDS: SoundSpec[] = [
             'the VCF (voltage-controlled filter) cuts the highs to take the edge off the squares.',
           'vcf.kybd':
             'keyboard tracking. Higher notes open the filter further, so the melody stays bright at the top.',
+          'env.curves':
+            'the faders now set the VCA (voltage-controlled amplifier) envelope, which shapes loudness.',
           'vcaEnv.attack': 'instant start, the strike of the tine.',
           'vcaEnv.release':
             'the note falls to silence in under half a second. Longer lets each tine ring on.',
@@ -9121,7 +9258,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Gritty echoes',
         module: 'fx',
-        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. Slot 1 gets a decimator delay: the echoes come back with fewer bits and a lower sample rate, so they sound gritty and far away. FX, SLOT 1, page 1-7: this only picks what the screen shows. The FX mode is INSERT.',
+        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. Slot 1 gets a decimator delay: the echoes come back with fewer bits and a lower sample rate, so they sound gritty and far away.',
         set: {
           'ui.page': 'fx',
           'ui.fxSlot': '1',
@@ -9133,6 +9270,7 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.decimdelay.brc': 8,
         },
         notes: {
+          'ui.fxPart': 'this only picks what the screen shows. The FX mode is INSERT.',
           'fx1.type': 'a delay with a lo-fi degrader in it.',
           'fx1.decimdelay.tim': 'half a second to the echo.',
           'fx1.decimdelay.mix': 'echoes under the dry notes.',
@@ -9222,7 +9360,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Hold the brightness back',
         module: 'filter',
-        why: 'The filter holds the brightness back so the line is dark, and a slow filter envelope opens it a little as each note grows. VCF button, CURVES off: the A, D, S, R faders now move the filter envelope.',
+        why: 'The filter holds the brightness back so the line is dark, and a slow filter envelope opens it a little as each note grows. VCF button, CURVES off.',
         set: {
           'vcf.freq': 5.2,
           'vcf.res': 2.5,
@@ -9240,6 +9378,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'a touch of resonance for a slight edge.',
           'vcf.env':
             'how far the VCF envelope opens the filter. Kept small, so it brightens only slightly.',
+          'env.curves': 'the A, D, S, R faders now move the filter envelope.',
           'vcfEnv.release': 'the filter opens over a third of a second, then settles back halfway.',
         },
         listen:
@@ -9248,7 +9387,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Swell in',
         module: 'env',
-        why: 'The loudness shape: every note swells in rather than starting hard, and hangs on after you let go. VCA button, CURVES off: the A, D, S, R faders now set the VCA (voltage-controlled amplifier) envelope, which shapes loudness.',
+        why: 'The loudness shape: every note swells in rather than starting hard, and hangs on after you let go. VCA button, CURVES off.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -9258,6 +9397,8 @@ export const SOUNDS: SoundSpec[] = [
           'vcaEnv.release': 6.5,
         },
         notes: {
+          'env.curves':
+            'the A, D, S, R faders now set the VCA (voltage-controlled amplifier) envelope, which shapes loudness.',
           'vcaEnv.decay':
             'attack. Each note swells in over about a third of a second. Lower it and the line turns into a brass stab.',
           'vcaEnv.sustain': 'held notes stay at full level.',
@@ -9269,7 +9410,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Echo and space',
         module: 'fx',
-        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. Slot 1 gets a delay and slot 2 a hall, so the line hangs over whatever comes next. FX, SLOT 2, page 1-7: this only picks what the screen shows. The FX mode is INSERT, and the slots run in a row, 1 into 2.',
+        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. Slot 1 gets a delay and slot 2 a hall, so the line hangs over whatever comes next.',
         set: {
           'ui.page': 'fx',
           'ui.fxSlot': '2',
@@ -9282,6 +9423,8 @@ export const SOUNDS: SoundSpec[] = [
           'fx2.hallrev.mix': 35,
         },
         notes: {
+          'ui.fxPart':
+            'this only picks what the screen shows. The FX mode is INSERT, and the slots run in a row, 1 into 2.',
           'fx1.delay.tim': 'a dotted eighth at 80 BPM, so the echoes fall between the beats.',
           'fx1.delay.mix': 'the echoes sit behind the line.',
           'fx2.hallrev.dcy': 'a long hall tail after the echoes.',
@@ -9369,7 +9512,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A slow glow',
         module: 'lfo',
-        why: 'A slow LFO on the filter makes the brightness rise and fall over several seconds, and the loudness shape turns the organ-like chord into a pad. VCA button, CURVES off: the A, D, S, R faders now set the VCA (voltage-controlled amplifier) envelope, which shapes loudness.',
+        why: 'A slow LFO on the filter makes the brightness rise and fall over several seconds, and the loudness shape turns the organ-like chord into a pad. VCA button, CURVES off.',
         set: {
           'lfo2.rate': 1.8,
           'vcf.lfo': 3.5,
@@ -9385,6 +9528,8 @@ export const SOUNDS: SoundSpec[] = [
             'LFO 2 (low-frequency oscillator 2, a slow wave used to move things) takes about seven seconds per cycle.',
           'vcf.lfo':
             'the VCF’s LFO fader, which uses LFO 2 by default. How far the cutoff moves. More is an obvious sweep; less, a faint glow.',
+          'env.curves':
+            'the A, D, S, R faders now set the VCA (voltage-controlled amplifier) envelope, which shapes loudness.',
           'vcaEnv.release':
             'chords fade in over half a second, hold, and fade slowly after you let go. D stays at 380 ms and has nothing to do at full sustain.',
         },
@@ -9393,7 +9538,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Wide chorus, long hall',
         module: 'fx',
-        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. A Dimension-style chorus widens the pad without an obvious wobble, and a long hall turns it into a glow. FX, SLOT 2, page 1-7: this only picks what the screen shows. The FX mode is INSERT, and slot 1 feeds slot 2.',
+        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. A Dimension-style chorus widens the pad without an obvious wobble, and a long hall turns it into a glow.',
         set: {
           'ui.page': 'fx',
           'ui.fxSlot': '2',
@@ -9406,6 +9551,8 @@ export const SOUNDS: SoundSpec[] = [
           'fx2.hallrev.mix': 45,
         },
         notes: {
+          'ui.fxPart':
+            'this only picks what the screen shows. The FX mode is INSERT, and slot 1 feeds slot 2.',
           'fx1.type':
             'a chorus after the Roland Dimension D, with preset buttons instead of speed and depth.',
           'fx1.chorus-d.sw3':
@@ -9500,7 +9647,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Slow in, slow out',
         module: 'env',
-        why: 'The loudness shape: chords fade in over more than a second and linger after you let go. VCA button, CURVES off: the A, D, S, R faders now set the VCA (voltage-controlled amplifier) envelope, which shapes loudness.',
+        why: 'The loudness shape: chords fade in over more than a second and linger after you let go. VCA button, CURVES off.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -9510,6 +9657,8 @@ export const SOUNDS: SoundSpec[] = [
           'vcaEnv.release': 7.5,
         },
         notes: {
+          'env.curves':
+            'the A, D, S, R faders now set the VCA (voltage-controlled amplifier) envelope, which shapes loudness.',
           'vcaEnv.attack': 'attack, a slow fade in. Shorter makes chords start like an organ.',
           'vcaEnv.sustain': 'held chords stay at full level.',
           'vcaEnv.release': 'release, a long fade after you let go.',
@@ -9520,7 +9669,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A bright, cold room',
         module: 'fx',
-        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. A large ambient reverb with its damping set high keeps the tail bright, so it sounds icy rather than warm. FX, SLOT 1, page 1-7: this only picks what the screen shows. The FX mode is INSERT, so the whole sound goes through.',
+        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. A large ambient reverb with its damping set high keeps the tail bright, so it sounds icy rather than warm.',
         set: {
           'ui.page': 'fx',
           'ui.fxSlot': '1',
@@ -9532,6 +9681,8 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.ambverb.mix': 55,
         },
         notes: {
+          'ui.fxPart':
+            'this only picks what the screen shows. The FX mode is INSERT, so the whole sound goes through.',
           'fx1.type': 'an ambient reverb.',
           'fx1.ambverb.dcy': 'a long tail.',
           'fx1.ambverb.siz': 'a big space; echoes spread out and build slowly.',
@@ -9614,7 +9765,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Soften the top',
         module: 'filter',
-        why: 'The filter softens the top of the sweep so it sings rather than rasps, and the loudness shape turns it into a drone that fades in and out slowly. VCA button, CURVES off: the faders now set the VCA (voltage-controlled amplifier) envelope, which shapes loudness.',
+        why: 'The filter softens the top of the sweep so it sings rather than rasps, and the loudness shape turns it into a drone that fades in and out slowly. VCA button, CURVES off.',
         set: {
           'vcf.freq': 6,
           'vcf.res': 3,
@@ -9630,6 +9781,8 @@ export const SOUNDS: SoundSpec[] = [
             'the VCF (voltage-controlled filter) cuts the highs. Sync makes a lot of harsh top end; this takes the worst off.',
           'vcf.res':
             'a little resonance, adding a slight singing peak when the sweep passes the cutoff.',
+          'env.curves':
+            'the faders now set the VCA (voltage-controlled amplifier) envelope, which shapes loudness.',
           'vcaEnv.release':
             'a slow fade in, full level while held, and a long fade after. D stays at 380 ms.',
         },
@@ -9639,7 +9792,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A long hall',
         module: 'fx',
-        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. A long, large hall blurs the sweep, so the moving overtones smear into a wash. FX, SLOT 1, page 1-7: this only picks what the screen shows. The FX mode is INSERT, so the whole sound goes through.',
+        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. A long, large hall blurs the sweep, so the moving overtones smear into a wash.',
         set: {
           'ui.page': 'fx',
           'ui.fxSlot': '1',
@@ -9650,6 +9803,8 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.hallrev.mix': 40,
         },
         notes: {
+          'ui.fxPart':
+            'this only picks what the screen shows. The FX mode is INSERT, so the whole sound goes through.',
           'fx1.type': 'a hall reverb.',
           'fx1.hallrev.dcy': 'the longest this hall goes.',
           'fx1.hallrev.siz': 'a big space.',
@@ -9753,7 +9908,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Vibrato and a room',
         module: 'lfo',
-        why: 'A slow vibrato on the filter, which moves the pitch of the ringing tone, a soft start to each note, and a hall to put it in a film-score space. VCA button, CURVES off: A 180 ms, S 100 %, R 550 ms for the VCA (voltage-controlled amplifier) envelope. Notes fade in and linger.',
+        why: 'A slow vibrato on the filter, which moves the pitch of the ringing tone, a soft start to each note, and a hall to put it in a film-score space. VCA button, CURVES off.',
         set: {
           'ui.page': 'fx',
           'vcf.lfoSel': 'lfo1',
@@ -9776,7 +9931,9 @@ export const SOUNDS: SoundSpec[] = [
             'the VCF’s LFO fader normally uses LFO 2; here LFO 1 (low-frequency oscillator 1, a slow wave).',
           'vcf.lfo':
             'about one wobble a second, kept shallow. Moving the cutoff moves the ringing pitch, so this is vibrato. More is a wide warble.',
-          'fx1.hallrev.mix':
+          'env.curves':
+            'A 180 ms, S 100 %, R 550 ms for the VCA (voltage-controlled amplifier) envelope. Notes fade in and linger.',
+          'ui.fxSlot':
             'the FX engine is the built-in effects processor; this is a hall with a 3.5 s tail, mixed at 35 %.',
         },
         listen: 'a wavering tone that swoops between notes and trails into the room.',
@@ -9849,7 +10006,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bright but not harsh',
         module: 'filter',
-        why: 'The filter takes the edge off without dulling the pad, and the loudness shape stops the chords hitting too hard. VCA button, CURVES off: the faders now set the VCA (voltage-controlled amplifier) envelope, which shapes loudness.',
+        why: 'The filter takes the edge off without dulling the pad, and the loudness shape stops the chords hitting too hard. VCA button, CURVES off.',
         set: {
           'vcf.freq': 6.8,
           'env.select': 'vca',
@@ -9862,6 +10019,8 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcf.freq':
             'the VCF (voltage-controlled filter) cuts highs. Fairly high, so it stays bright but not harsh.',
+          'env.curves':
+            'the faders now set the VCA (voltage-controlled amplifier) envelope, which shapes loudness.',
           'vcaEnv.decay': 'attack. Chords rise over a third of a second.',
           'vcaEnv.sustain': 'held chords stay at full level.',
           'vcaEnv.release': 'release, a long fade after you let go.',
@@ -9871,7 +10030,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Wider and bigger',
         module: 'fx',
-        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. A slow chorus widens the stack further, and a long, big hall makes it enormous. FX, SLOT 2, page 1-7: this only picks what the screen shows. The FX mode is INSERT, and slot 1 feeds slot 2.',
+        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. A slow chorus widens the stack further, and a long, big hall makes it enormous.',
         set: {
           'ui.page': 'fx',
           'ui.fxSlot': '2',
@@ -9885,6 +10044,8 @@ export const SOUNDS: SoundSpec[] = [
           'fx2.hallrev.mix': 45,
         },
         notes: {
+          'ui.fxPart':
+            'this only picks what the screen shows. The FX mode is INSERT, and slot 1 feeds slot 2.',
           'fx1.chorus.spd': 'a stereo chorus moving slowly, a gentle shimmer rather than a warble.',
           'fx1.chorus.mix': 'the chorus under the dry stack.',
           'fx2.hallrev.siz': 'the longest decay in a big space.',
@@ -9950,7 +10111,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A round, vocal tone',
         module: 'filter',
-        why: 'Saw and square together through a half-closed, slightly resonant filter give a round, vocal tone, and the loudness shape softens the start of each note. VCA button, CURVES off: the faders now set the VCA (voltage-controlled amplifier) envelope.',
+        why: 'Saw and square together through a half-closed, slightly resonant filter give a round, vocal tone, and the loudness shape softens the start of each note. VCA button, CURVES off.',
         set: {
           'osc1.saw': true,
           'osc1.pulse': true,
@@ -9970,6 +10131,7 @@ export const SOUNDS: SoundSpec[] = [
             'the VCF (voltage-controlled filter) cuts highs. Halfway down, so the tone is round.',
           'vcf.res':
             'resonance, a boost at the cutoff. It gives the vocal edge. More gets whistly; less is plain.',
+          'env.curves': 'the faders now set the VCA (voltage-controlled amplifier) envelope.',
           'vcaEnv.release': 'a soft start, full level while held, a short tail. D stays at 380 ms.',
         },
         listen: 'a singing, slightly nasal tone. Pull RES to 0 and it goes flat and plain.',
@@ -9996,7 +10158,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Into the distance',
         module: 'fx',
-        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. A long delay in slot 1 and a hall in slot 2 stretch every phrase into the distance. FX, SLOT 2, page 1-7: this only picks what the screen shows. The FX mode is INSERT, and slot 1 feeds slot 2.',
+        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. A long delay in slot 1 and a hall in slot 2 stretch every phrase into the distance.',
         set: {
           'ui.page': 'fx',
           'ui.fxSlot': '2',
@@ -10009,6 +10171,8 @@ export const SOUNDS: SoundSpec[] = [
           'fx2.hallrev.mix': 35,
         },
         notes: {
+          'ui.fxPart':
+            'this only picks what the screen shows. The FX mode is INSERT, and slot 1 feeds slot 2.',
           'fx1.delay.tim':
             'three quarters of a second, long enough that echoes land after the next note.',
           'fx1.delay.mix': 'echoes behind the line.',
@@ -10082,7 +10246,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A plain organ tone',
         module: 'osc',
-        why: 'Two square waves an octave apart, on at once and off at once, give the plain tone of an organ. VCA button, CURVES off: the faders now set the VCA (voltage-controlled amplifier) envelope.',
+        why: 'Two square waves an octave apart, on at once and off at once, give the plain tone of an organ. VCA button, CURVES off.',
         set: {
           'osc1.saw': false,
           'osc1.pulse': true,
@@ -10102,6 +10266,7 @@ export const SOUNDS: SoundSpec[] = [
             'OSC 2 an octave above, a little quieter than the fixed OSC 1, like adding a 4’ stop.',
           'vcf.freq':
             'the VCF (voltage-controlled filter) trims the top so fast notes are not harsh.',
+          'env.curves': 'the faders now set the VCA (voltage-controlled amplifier) envelope.',
           'vcaEnv.release':
             'instant on, full level, and a very short tail, as an organ has. D stays at 380 ms.',
         },
@@ -10110,7 +10275,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Echoes that pile up',
         module: 'fx',
-        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. A delay with high feedback keeps every note coming back, so the patterns build up over themselves into a shimmering cloud. FX, SLOT 1, page 8-12: this only picks what the screen shows. The FX mode is INSERT.',
+        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. A delay with high feedback keeps every note coming back, so the patterns build up over themselves into a shimmering cloud.',
         set: {
           'ui.page': 'fx',
           'ui.fxSlot': '1',
@@ -10122,6 +10287,7 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.delay.fbr': 65,
         },
         notes: {
+          'ui.fxPart': 'this only picks what the screen shows. The FX mode is INSERT.',
           'fx1.delay.tim': 'about half a second, so echoes land among newer notes.',
           'fx1.delay.mix': 'the echoes nearly as loud as the playing.',
           'fx1.delay.fbr':
@@ -10172,7 +10338,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A short chord',
         module: 'env',
-        why: 'A short, detuned chord that dies away quickly. The synth is only a trigger here; the echoes in the next step will carry most of the sound. VCA button, CURVES off: the faders now set the VCA (voltage-controlled amplifier) envelope, which shapes loudness.',
+        why: 'A short, detuned chord that dies away quickly. The synth is only a trigger here; the echoes in the next step will carry most of the sound. VCA button, CURVES off.',
         set: {
           'osc1.saw': true,
           'osc2.level': 7,
@@ -10190,6 +10356,8 @@ export const SOUNDS: SoundSpec[] = [
           'osc2.pitch':
             'OSC 1’s saw with OSC 2 a tenth of a semitone sharp. The two beat slightly, which thickens the chord.',
           'vcf.freq': 'the VCF (voltage-controlled filter) takes the fizz off.',
+          'env.curves':
+            'the faders now set the VCA (voltage-controlled amplifier) envelope, which shapes loudness.',
           'vcaEnv.release':
             'an instant start, then the chord dies in under half a second. Keep it short, or it covers the echoes.',
           'vca.level': 'lifts every voice, so the echoes have plenty to work with.',
@@ -10199,7 +10367,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Echoes that fall',
         module: 'fx',
-        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. A pitch shifter with feedback turns the chord into echoes that step down a tone each time they come back. FX, SLOT 1, page 1-7: this only picks what the screen shows. The FX mode is INSERT.',
+        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. A pitch shifter with feedback turns the chord into echoes that step down a tone each time they come back.',
         set: {
           'ui.page': 'fx',
           'ui.fxSlot': '1',
@@ -10212,6 +10380,7 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.vintage-pitch.mix': 55,
         },
         notes: {
+          'ui.fxPart': 'this only picks what the screen shows. The FX mode is INSERT.',
           'fx1.type': 'a pitch shifter with its own delay.',
           'fx1.vintage-pitch.cn1':
             'each repeat is shifted two semitones down, exactly. Positive values make the echoes climb.',
@@ -10308,7 +10477,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Swell very slowly',
         module: 'env',
-        why: 'The loudness shape: chords rise over more than two seconds and fade just as slowly, so the pad seems to come out of nowhere. VCA button, CURVES off: the A, D, S, R faders now set the VCA (voltage-controlled amplifier) envelope, which shapes loudness.',
+        why: 'The loudness shape: chords rise over more than two seconds and fade just as slowly, so the pad seems to come out of nowhere. VCA button, CURVES off.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -10318,6 +10487,8 @@ export const SOUNDS: SoundSpec[] = [
           'vcaEnv.release': 7.5,
         },
         notes: {
+          'env.curves':
+            'the A, D, S, R faders now set the VCA (voltage-controlled amplifier) envelope, which shapes loudness.',
           'vcaEnv.release':
             'attack. Very slow, so chords creep in. Shorter makes them start like an organ.',
           'vcaEnv.sustain': 'held chords stay at full level.',
@@ -10329,7 +10500,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A slow spinning speaker',
         module: 'fx',
-        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. A rotary speaker effect, spinning slowly and heard from a distance, moves the pad gently round the room. FX, SLOT 1, page 1-7: this only picks what the screen shows. The FX mode is INSERT.',
+        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. A rotary speaker effect, spinning slowly and heard from a distance, moves the pad gently round the room.',
         set: {
           'ui.page': 'fx',
           'ui.fxSlot': '1',
@@ -10339,6 +10510,7 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.rotaryspkr.dis': 80,
         },
         notes: {
+          'ui.fxPart': 'this only picks what the screen shows. The FX mode is INSERT.',
           'fx1.type':
             'a model of a spinning speaker cabinet, a treble horn and a bass rotor, which moves level and pitch as they turn.',
           'fx1.rotaryspkr.los':
@@ -10405,7 +10577,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A falling chirp',
         module: 'osc',
-        why: 'Each note becomes a chirp: the MOD envelope throws the pitch up at the start and lets it fall straight away. MOD button, CURVES off: the A, D, S, R faders now move the MOD envelope. The others keep their settings.',
+        why: 'Each note becomes a chirp: the MOD envelope throws the pitch up at the start and lets it fall straight away. MOD button, CURVES off.',
         set: {
           'osc1.saw': false,
           'osc1.pulse': true,
@@ -10424,6 +10596,8 @@ export const SOUNDS: SoundSpec[] = [
           'osc1.pmSrc':
             'PMOD is pitch modulation. OSC 1’s PITCH MOD fader now uses the MOD envelope instead of LFO 1.',
           'osc1.pitchMod': 'how far the envelope lifts the pitch. More is a bigger chirp.',
+          'env.curves':
+            'the A, D, S, R faders now move the MOD envelope. The others keep their settings.',
           'modEnv.release':
             'the pitch jumps up instantly and falls back in under a tenth of a second. Longer decay turns it into a slow swoop.',
         },
@@ -10432,7 +10606,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Short and bright',
         module: 'env',
-        why: 'A bright filter and a short, sustain-less loudness shape make each note a brief chirp rather than a held tone. VCA button, CURVES off: the faders now set the VCA (voltage-controlled amplifier) envelope, which shapes loudness.',
+        why: 'A bright filter and a short, sustain-less loudness shape make each note a brief chirp rather than a held tone. VCA button, CURVES off.',
         set: {
           'vcf.freq': 7,
           'env.select': 'vca',
@@ -10444,6 +10618,8 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'vcf.freq': 'the VCF (voltage-controlled filter) mostly open, so the chirps are bright.',
+          'env.curves':
+            'the faders now set the VCA (voltage-controlled amplifier) envelope, which shapes loudness.',
           'vcaEnv.attack': 'instant start.',
           'vcaEnv.release': 'the note is gone in about a seventh of a second, held or not.',
           'vcaEnv.decay': 'the same, so let-go and hold sound alike.',
@@ -10478,7 +10654,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Among the trees',
         module: 'fx',
-        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. A ping-pong delay bounces the chirps across the stereo field, and a reverb puts them among distant trees. FX, SLOT 2, page 1-7: this only picks what the screen shows. The FX mode is INSERT, and slot 1 feeds slot 2.',
+        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. A ping-pong delay bounces the chirps across the stereo field, and a reverb puts them among distant trees.',
         set: {
           'ui.page': 'fx',
           'ui.fxSlot': '2',
@@ -10492,6 +10668,8 @@ export const SOUNDS: SoundSpec[] = [
           'fx2.ambverb.mix': 40,
         },
         notes: {
+          'ui.fxPart':
+            'this only picks what the screen shows. The FX mode is INSERT, and slot 1 feeds slot 2.',
           'fx1.delay.tim': 'a third of a second.',
           'fx1.delay.mod': 'ping-pong, the echoes bounce from left to right.',
           'fx1.delay.mix': 'the echoes quieter than the birds.',
@@ -10562,7 +10740,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A bow that presses harder',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) starts low and its envelope opens it slowly as each note swells, as a bow pressing harder brightens the string. VCF button, CURVES off: the A, D, S, R faders now move the filter envelope.',
+        why: 'The VCF (voltage-controlled filter) starts low and its envelope opens it slowly as each note swells, as a bow pressing harder brightens the string. VCF button, CURVES off.',
         set: {
           'vcf.freq': 4.2,
           'vcf.env': 3.5,
@@ -10576,6 +10754,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcf.freq': 'low, so the string starts dark.',
           'vcf.env': 'how far the VCF envelope opens the filter.',
+          'env.curves': 'the A, D, S, R faders now move the filter envelope.',
           'vcfEnv.release': 'the filter takes most of a second to open. Longer is a slower bow.',
           'vcfEnv.sustain':
             'it then eases back to 60 % and closes over most of a second after you let go.',
@@ -10586,7 +10765,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A slow swell',
         module: 'env',
-        why: 'The loudness shape: a slow swell in, full level while held, and a long fade. VCA button, CURVES off: the faders now set the VCA (voltage-controlled amplifier) envelope, which shapes loudness.',
+        why: 'The loudness shape: a slow swell in, full level while held, and a long fade. VCA button, CURVES off.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -10596,6 +10775,8 @@ export const SOUNDS: SoundSpec[] = [
           'vcaEnv.release': 6.5,
         },
         notes: {
+          'env.curves':
+            'the faders now set the VCA (voltage-controlled amplifier) envelope, which shapes loudness.',
           'vcaEnv.attack': 'attack. The note swells in over half a second, like a bow starting.',
           'vcaEnv.sustain': 'held notes stay at full level.',
           'vcaEnv.release': 'release. The note fades after you let go, as a string rings on.',
@@ -10703,7 +10884,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Soft start, long ring',
         module: 'env',
-        why: 'The loudness shape: a soft start, like a wet finger on a glass rim, and a long ring after you let go. VCA button, CURVES off: the A, D, S, R faders now set the VCA (voltage-controlled amplifier) envelope, which shapes loudness.',
+        why: 'The loudness shape: a soft start, like a wet finger on a glass rim, and a long ring after you let go. VCA button, CURVES off.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -10713,6 +10894,8 @@ export const SOUNDS: SoundSpec[] = [
           'vcaEnv.release': 6.5,
         },
         notes: {
+          'env.curves':
+            'the A, D, S, R faders now set the VCA (voltage-controlled amplifier) envelope, which shapes loudness.',
           'vcaEnv.attack':
             'attack. The tone fades in over a quarter of a second. Shorter sounds struck rather than rubbed.',
           'vcaEnv.sustain': 'held notes stay at full level.',
@@ -10723,7 +10906,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A resonant room',
         module: 'fx',
-        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. A hall gives the glasses a resonant room to ring in. FX, SLOT 1, page 1-7: this only picks what the screen shows. The FX mode is INSERT.',
+        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. A hall gives the glasses a resonant room to ring in.',
         set: {
           'ui.page': 'fx',
           'ui.fxSlot': '1',
@@ -10733,6 +10916,7 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.hallrev.mix': 35,
         },
         notes: {
+          'ui.fxPart': 'this only picks what the screen shows. The FX mode is INSERT.',
           'fx1.type': 'a hall reverb.',
           'fx1.hallrev.dcy': 'a medium-long tail.',
           'fx1.hallrev.mix': 'mostly dry, so the beating in each note stays clear.',
@@ -10826,7 +11010,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A huge space',
         module: 'fx',
-        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. A big ambient reverb makes the heartbeat sound huge and far away. FX, SLOT 1, page 1-7: this only picks what the screen shows. The FX mode is INSERT.',
+        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. A big ambient reverb makes the heartbeat sound huge and far away.',
         set: {
           'ui.page': 'fx',
           'ui.fxSlot': '1',
@@ -10837,6 +11021,7 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.ambverb.mix': 45,
         },
         notes: {
+          'ui.fxPart': 'this only picks what the screen shows. The FX mode is INSERT.',
           'fx1.type': 'an ambient reverb.',
           'fx1.ambverb.dcy': 'a long tail.',
           'fx1.ambverb.siz': 'the largest space this reverb has.',
@@ -10890,7 +11075,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A full pad',
         module: 'osc',
-        why: 'A full, fairly open pad with a slow fade in. The filter is left open because the effect in the next step will do the shaping. VCA button, CURVES off: the faders now set the VCA (voltage-controlled amplifier) envelope, which shapes loudness.',
+        why: 'A full, fairly open pad with a slow fade in. The filter is left open because the effect in the next step will do the shaping. VCA button, CURVES off.',
         set: {
           'osc1.saw': true,
           'osc1.pulse': true,
@@ -10909,6 +11094,8 @@ export const SOUNDS: SoundSpec[] = [
             'OSC 1 (oscillator 1) plays both waves together, full of harmonics for a vowel filter to pick from.',
           'osc2.pitch': 'OSC 2 a tenth of a semitone sharp, beating slowly against OSC 1.',
           'vcf.freq': 'the VCF (voltage-controlled filter) mostly open.',
+          'env.curves':
+            'the faders now set the VCA (voltage-controlled amplifier) envelope, which shapes loudness.',
           'vcaEnv.release': 'chords fade in, hold, and fade slowly. D stays at 380 ms.',
         },
         listen: 'a bright, buzzy pad that swells in. It has no vowel yet.',
@@ -10916,7 +11103,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A moving vowel',
         module: 'fx',
-        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. A resonant band-pass filter with its own slow LFO picks a narrow band out of the pad and moves it, like a voice changing vowels. FX, SLOT 1, page 1-7: this only picks what the screen shows. The FX mode is INSERT.',
+        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. A resonant band-pass filter with its own slow LFO picks a narrow band out of the pad and moves it, like a voice changing vowels.',
         set: {
           'ui.page': 'fx',
           'ui.fxSlot': '1',
@@ -10931,6 +11118,7 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.moodfilter.mix': 100,
         },
         notes: {
+          'ui.fxPart': 'this only picks what the screen shows. The FX mode is INSERT.',
           'fx1.moodfilter.typ': 'band-pass, which keeps only a band around the cutoff.',
           'fx1.moodfilter.res': 'a strong peak. Lower is a plain filter sweep.',
           'fx1.moodfilter.frq':
@@ -11047,7 +11235,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Across the water',
         module: 'fx',
-        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. A huge hall with a long gap before the reverb puts the horn far out across the water. FX, SLOT 1, page 1-7: this only picks what the screen shows. The FX mode is INSERT.',
+        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. A huge hall with a long gap before the reverb puts the horn far out across the water.',
         set: {
           'ui.page': 'fx',
           'ui.fxSlot': '1',
@@ -11059,6 +11247,7 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.hallrev.mix': 50,
         },
         notes: {
+          'ui.fxPart': 'this only picks what the screen shows. The FX mode is INSERT.',
           'fx1.type': 'a hall reverb.',
           'fx1.hallrev.pd':
             'the gap before the reverb starts. That late echo is what makes it sound far off. Shorter pulls it close.',
@@ -11125,7 +11314,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Keep it warm',
         module: 'filter',
-        why: 'The filter keeps the churning warm, and the loudness shape makes the drone rise and fall slowly. VCA button, CURVES off: the faders now set the VCA (voltage-controlled amplifier) envelope, which shapes loudness.',
+        why: 'The filter keeps the churning warm, and the loudness shape makes the drone rise and fall slowly. VCA button, CURVES off.',
         set: {
           'vcf.freq': 5,
           'vcf.res': 2,
@@ -11140,6 +11329,8 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq':
             'the VCF (voltage-controlled filter) cuts the highs, where twelve saws get harsh.',
           'vcf.res': 'a little resonance, a faint edge at the cutoff.',
+          'env.curves':
+            'the faders now set the VCA (voltage-controlled amplifier) envelope, which shapes loudness.',
           'vcaEnv.release':
             'a slow rise, full level while held, and a slow fade. D stays at 380 ms.',
         },
@@ -11149,7 +11340,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A long hall',
         module: 'fx',
-        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. A long hall smooths the churning into a wide field of sound. FX, SLOT 1, page 1-7: this only picks what the screen shows. The FX mode is INSERT.',
+        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. A long hall smooths the churning into a wide field of sound.',
         set: {
           'ui.page': 'fx',
           'ui.fxSlot': '1',
@@ -11159,6 +11350,7 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.hallrev.mix': 35,
         },
         notes: {
+          'ui.fxPart': 'this only picks what the screen shows. The FX mode is INSERT.',
           'fx1.type': 'a hall reverb.',
           'fx1.hallrev.dcy': 'a long tail.',
           'fx1.hallrev.mix': 'mostly dry, so the beating stays clear in front.',
@@ -11227,7 +11419,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Wandering resonance',
         module: 'lfo',
-        why: 'LFO 2 on S&GLIDE moves the cutoff from one random point to the next, so the resonance bubbles and wanders. The loudness shape turns it into a slow pad. VCA button, CURVES off: A 1.7 s, S 100 %, R 3.5 s on the VCA (voltage-controlled amplifier) envelope. A slow rise and a long fade.',
+        why: 'LFO 2 on S&GLIDE moves the cutoff from one random point to the next, so the resonance bubbles and wanders. The loudness shape turns it into a slow pad. VCA button, CURVES off.',
         set: {
           'ui.page': 'lfo2',
           'lfo2.shape': 'sg',
@@ -11246,6 +11438,8 @@ export const SOUNDS: SoundSpec[] = [
           'lfo2.rate': 'a new target about every four seconds.',
           'vcf.lfo':
             'the VCF’s LFO fader, which uses LFO 2 by default. How much the resonance bubbles.',
+          'env.curves':
+            'A 1.7 s, S 100 %, R 3.5 s on the VCA (voltage-controlled amplifier) envelope. A slow rise and a long fade.',
         },
         listen:
           'the ringing peak wandering up and down with no pattern. Set SHAPE to TRIANGLE and it becomes a regular sweep.',
@@ -11253,7 +11447,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Swirling water',
         module: 'fx',
-        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. A flanger feeding a reverb adds the swirling, watery movement. FX, SLOT 1, page 8-12: this only picks what the screen shows. The FX mode is INSERT.',
+        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. A flanger feeding a reverb adds the swirling, watery movement.',
         set: {
           'ui.page': 'fx',
           'ui.fxSlot': '1',
@@ -11266,6 +11460,7 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.flangeverb.mix': 45,
         },
         notes: {
+          'ui.fxPart': 'this only picks what the screen shows. The FX mode is INSERT.',
           'fx1.type': 'a flanger and a reverb in one slot.',
           'fx1.flangeverb.dep': 'the flanger sweeps very slowly over a wide range.',
           'fx1.flangeverb.fbk':
@@ -11366,7 +11561,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A steady echo',
         module: 'fx',
-        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. A delay on the beat repeats the melody behind itself, and a plate reverb adds shine. FX, SLOT 2, page 1-7: this only picks what the screen shows. The FX mode is INSERT, and slot 1 feeds slot 2.',
+        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. A delay on the beat repeats the melody behind itself, and a plate reverb adds shine.',
         set: {
           'ui.page': 'fx',
           'ui.fxSlot': '2',
@@ -11379,6 +11574,8 @@ export const SOUNDS: SoundSpec[] = [
           'fx2.platerev.mix': 30,
         },
         notes: {
+          'ui.fxPart':
+            'this only picks what the screen shows. The FX mode is INSERT, and slot 1 feeds slot 2.',
           'fx1.delay.tim': 'one beat at 72 BPM, so echoes land in time.',
           'fx1.delay.mix': 'the echoes quieter than the bells.',
           'fx2.platerev.dcy': 'a plate reverb, bright and dense.',
@@ -11452,7 +11649,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A gentle start, a slow fade',
         module: 'env',
-        why: 'The loudness shape: a gentle start, a slow fall to a quiet held level, and a slow fade after you let go, like a piano chord dying away. VCA button, CURVES off: the A, D, S, R faders now set the VCA (voltage-controlled amplifier) envelope, which shapes loudness.',
+        why: 'The loudness shape: a gentle start, a slow fall to a quiet held level, and a slow fade after you let go, like a piano chord dying away. VCA button, CURVES off.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -11462,6 +11659,8 @@ export const SOUNDS: SoundSpec[] = [
           'vcaEnv.release': 6.5,
         },
         notes: {
+          'env.curves':
+            'the A, D, S, R faders now set the VCA (voltage-controlled amplifier) envelope, which shapes loudness.',
           'vcaEnv.attack': 'attack, just enough to round the front of the note.',
           'vcaEnv.release': 'decay, how slowly each chord fades from the peak.',
           'vcaEnv.sustain': 'held chords settle at a low level rather than silence.',
@@ -11472,7 +11671,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Soft echoes and a room',
         module: 'fx',
-        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. A delay and reverb in one slot add a few soft echoes and a room, so the chords linger. FX, SLOT 1, page 8-12: this only picks what the screen shows. The FX mode is INSERT.',
+        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. A delay and reverb in one slot add a few soft echoes and a room, so the chords linger.',
         set: {
           'ui.page': 'fx',
           'ui.fxSlot': '1',
@@ -11485,6 +11684,7 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.delayverb.mix': 40,
         },
         notes: {
+          'ui.fxPart': 'this only picks what the screen shows. The FX mode is INSERT.',
           'fx1.type': 'a delay and a reverb in one slot.',
           'fx1.delayverb.fbk': 'echoes half a second apart, only a few of them.',
           'fx1.delayverb.xfd':
@@ -11588,7 +11788,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The tine strike',
         module: 'filter',
-        why: 'The filter envelope flashes the filter open for an instant, so the metal overtone is heard only as a bright click at the start of each note: the tine strike. VCF button, CURVES off: the A, D, S, R faders now move the filter envelope.',
+        why: 'The filter envelope flashes the filter open for an instant, so the metal overtone is heard only as a bright click at the start of each note: the tine strike. VCF button, CURVES off.',
         set: {
           'vcf.env': 5,
           'env.select': 'vcf',
@@ -11601,6 +11801,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcf.env':
             'how far the VCF envelope opens the filter. How hard the tine strikes. Higher is a brighter, more bell-like click.',
+          'env.curves': 'the A, D, S, R faders now move the filter envelope.',
           'vcfEnv.attack': 'instant, so the click lands right on the note.',
           'vcfEnv.release':
             'the filter closes in about a tenth of a second. Longer and the bell rings through the note.',
@@ -11612,7 +11813,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A long, fading note',
         module: 'env',
-        why: 'The loudness shape of a struck piano: a sharp start, a long fade to a low held level, and a quick stop when the key comes up, like the damper falling. VCA button, CURVES off: the faders now set the VCA (voltage-controlled amplifier) envelope, which shapes loudness.',
+        why: 'The loudness shape of a struck piano: a sharp start, a long fade to a low held level, and a quick stop when the key comes up, like the damper falling. VCA button, CURVES off.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -11623,6 +11824,8 @@ export const SOUNDS: SoundSpec[] = [
           'vca.level': 0.5,
         },
         notes: {
+          'env.curves':
+            'the faders now set the VCA (voltage-controlled amplifier) envelope, which shapes loudness.',
           'vcaEnv.attack': 'an instant start, so the strike is punchy.',
           'vcaEnv.decay': 'the note fades slowly from the strike.',
           'vcaEnv.sustain': 'the level a held chord fades to.',
@@ -11708,7 +11911,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A gentle strike',
         module: 'filter',
-        why: 'The filter envelope opens the filter only a little and briefly, like a soft touch on the keys. VCF button, CURVES off: the A, D, S, R faders now move the filter envelope.',
+        why: 'The filter envelope opens the filter only a little and briefly, like a soft touch on the keys. VCF button, CURVES off.',
         set: {
           'vcf.env': 3.5,
           'env.select': 'vcf',
@@ -11721,6 +11924,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcf.env':
             'how far the VCF envelope opens the filter. How hard the keys are played. Higher is brighter.',
+          'env.curves': 'the A, D, S, R faders now move the filter envelope.',
           'vcfEnv.release': 'an instant flash that closes in about an eighth of a second.',
         },
         listen:
@@ -11729,7 +11933,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A long, fading note',
         module: 'env',
-        why: 'The loudness shape of a struck piano: a sharp start, a long fade to a low held level, and a medium stop when you let go. VCA button, CURVES off: the faders now set the VCA (voltage-controlled amplifier) envelope, which shapes loudness.',
+        why: 'The loudness shape of a struck piano: a sharp start, a long fade to a low held level, and a medium stop when you let go. VCA button, CURVES off.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -11740,6 +11944,8 @@ export const SOUNDS: SoundSpec[] = [
           'vca.level': 1,
         },
         notes: {
+          'env.curves':
+            'the faders now set the VCA (voltage-controlled amplifier) envelope, which shapes loudness.',
           'vcaEnv.attack': 'instant start.',
           'vcaEnv.decay': 'each note fades slowly after the strike.',
           'vcaEnv.sustain': 'where held chords settle.',
@@ -11751,7 +11957,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Speaker to speaker',
         module: 'fx',
-        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. An auto-panner swings the piano from speaker to speaker, like the Suitcase Rhodes’ vibrato, and a small room keeps it warm. FX, SLOT 2, page 1-7: this only picks what the screen shows. The FX mode is INSERT, and slot 1 feeds slot 2.',
+        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. An auto-panner swings the piano from speaker to speaker, like the Suitcase Rhodes’ vibrato, and a small room keeps it warm.',
         set: {
           'ui.page': 'fx',
           'ui.fxSlot': '2',
@@ -11765,6 +11971,8 @@ export const SOUNDS: SoundSpec[] = [
           'fx2.roomrev.mix': 20,
         },
         notes: {
+          'ui.fxPart':
+            'this only picks what the screen shows. The FX mode is INSERT, and slot 1 feeds slot 2.',
           'fx1.auto-pan.phs': 'the two sides move in opposite directions, so the sound pans.',
           'fx1.auto-pan.spd': 'the speed of the sway, about three times a second.',
           'fx1.auto-pan.wav': 'a smooth triangle, not a hard jump.',
@@ -11858,7 +12066,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Short, stabbing chords',
         module: 'env',
-        why: 'The loudness shape for short, funky stabs: an instant start, a medium fade to a low level, and a quick stop. The level goes up because the band-pass effect coming next throws some away. VCA button, CURVES off: the faders now set the VCA (voltage-controlled amplifier) envelope, which shapes loudness.',
+        why: 'The loudness shape for short, funky stabs: an instant start, a medium fade to a low level, and a quick stop. The level goes up because the band-pass effect coming next throws some away. VCA button, CURVES off.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -11869,6 +12077,8 @@ export const SOUNDS: SoundSpec[] = [
           'vca.level': 2.5,
         },
         notes: {
+          'env.curves':
+            'the faders now set the VCA (voltage-controlled amplifier) envelope, which shapes loudness.',
           'vcaEnv.attack': 'instant start, so stabs are tight.',
           'vcaEnv.sustain': 'held chords fade to about a third.',
           'vcaEnv.release': 'a quick stop, so rests between stabs stay clean.',
@@ -11879,7 +12089,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'An envelope filter',
         module: 'fx',
-        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. A resonant band-pass filter in slot 1 will become the wah; for now its own LFO is switched off so it does not move. FX, SLOT 1, page 1-7: this only picks what the screen shows. The FX mode is INSERT.',
+        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. A resonant band-pass filter in slot 1 will become the wah; for now its own LFO is switched off so it does not move.',
         set: {
           'ui.page': 'fx',
           'ui.fxSlot': '1',
@@ -11892,6 +12102,7 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.moodfilter.mix': 80,
         },
         notes: {
+          'ui.fxPart': 'this only picks what the screen shows. The FX mode is INSERT.',
           'fx1.moodfilter.typ': 'band-pass, keeping only a band of the tone.',
           'fx1.moodfilter.res': 'a fairly strong peak, the vocal edge of the wah.',
           'fx1.moodfilter.frq':
@@ -11904,7 +12115,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Make it follow the playing',
         module: 'fx',
-        why: 'Envelope following makes the filter open with how loud the piano is. Every stab pushes the cutoff up, and as the note dies it falls back: the quack of mid-70s funk keys. Page 8-12: the second screen of the filter’s settings.',
+        why: 'Envelope following makes the filter open with how loud the piano is. Every stab pushes the cutoff up, and as the note dies it falls back: the quack of mid-70s funk keys.',
         set: {
           'ui.fxPart': 'b',
           'fx1.moodfilter.env': 80,
@@ -11912,6 +12123,7 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.moodfilter.rel': 180,
         },
         notes: {
+          'ui.fxPart': 'the second screen of the filter’s settings.',
           'fx1.moodfilter.env':
             'how far each chord sweeps the filter up. More is a wider quack; negative sweeps it down instead.',
           'fx1.moodfilter.atk':
@@ -11999,7 +12211,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Long, fading chords',
         module: 'env',
-        why: 'The loudness shape of a piano chord left to ring: a sharp start, a long fade to a low held level, and a soft stop when you let go. VCA button, CURVES off: the faders now set the VCA (voltage-controlled amplifier) envelope, which shapes loudness.',
+        why: 'The loudness shape of a piano chord left to ring: a sharp start, a long fade to a low held level, and a soft stop when you let go. VCA button, CURVES off.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -12010,6 +12222,8 @@ export const SOUNDS: SoundSpec[] = [
           'vca.level': 0.5,
         },
         notes: {
+          'env.curves':
+            'the faders now set the VCA (voltage-controlled amplifier) envelope, which shapes loudness.',
           'vcaEnv.attack': 'instant start.',
           'vcaEnv.decay': 'chords fade slowly, leaving room for echoes.',
           'vcaEnv.sustain': 'where held chords settle.',
@@ -12021,7 +12235,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Tape echoes',
         module: 'fx',
-        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. A Tel-Ray oil-can delay gives dark, unsteady echoes, like the tape delay players ran their pianos through in the early 70s. FX, SLOT 1, page 1-7: this only picks what the screen shows. The FX mode is INSERT.',
+        why: 'The FX engine is the DeepMind’s built-in effects processor, with four slots. A Tel-Ray oil-can delay gives dark, unsteady echoes, like the tape delay players ran their pianos through in the early 70s.',
         set: {
           'ui.page': 'fx',
           'ui.fxSlot': '1',
@@ -12034,6 +12248,7 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.t-raydelay.ton': 35,
         },
         notes: {
+          'ui.fxPart': 'this only picks what the screen shows. The FX mode is INSERT.',
           'fx1.type': 'a model of an old oil-can delay.',
           'fx1.t-raydelay.dly':
             'the gap between the chord and its echo, towards the long end of its range.',
@@ -12115,7 +12330,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A bright, hard strike',
         module: 'filter',
-        why: 'This builds the Rhodes tone and gives it a hard, bright strike: plenty of top on the front of each note so the amp later has something to bite into. ENV 6, VCF envelope A 1 ms, D 160 ms, S 0, R 160 ms.',
+        why: 'This builds the Rhodes tone and gives it a hard, bright strike: plenty of top on the front of each note so the amp later has something to bite into.',
         set: {
           'osc1.saw': false,
           'osc1.pulse': true,
@@ -12152,7 +12367,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A fading note',
         module: 'env',
-        why: 'The VCA envelope shapes the volume of every note. Until now notes held at full level like an organ; this makes them fade like a struck piano. VCA envelope A 1 ms: VCA means voltage-controlled amplifier, the stage that sets loudness. The instant attack keeps the strike on the beat.',
+        why: 'The VCA envelope shapes the volume of every note. Until now notes held at full level like an organ; this makes them fade like a struck piano.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -12163,6 +12378,8 @@ export const SOUNDS: SoundSpec[] = [
           'vca.level': 2,
         },
         notes: {
+          'vcaEnv.attack':
+            'VCA means voltage-controlled amplifier, the stage that sets loudness. The instant attack keeps the strike on the beat.',
           'vcaEnv.sustain':
             'a long decay down to a quarter of full level. Held chords die away slowly and settle quiet, as a real Rhodes note does.',
           'vcaEnv.release':
@@ -12264,7 +12481,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A classic Rhodes',
         module: 'osc',
-        why: 'This sets up a classic Rhodes in one go: a round tone, a small bell, a quick strike and a piano-like fade. ENV 4.5, VCF envelope D 120 ms, S 0. VCA envelope D 1.7 s, S 25 %, R 180 ms.',
+        why: 'This sets up a classic Rhodes in one go: a round tone, a small bell, a quick strike and a piano-like fade.',
         set: {
           'osc1.saw': false,
           'osc1.pulse': true,
@@ -12392,7 +12609,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A clean, glassy Rhodes',
         module: 'osc',
-        why: 'This builds a clean, glassy Rhodes: a clear bell, a gentle strike and a long, sweet fade. ENV 4, VCF envelope D 130 ms, S 0. VCA envelope D 1.9 s, S 30 %, R 210 ms.',
+        why: 'This builds a clean, glassy Rhodes: a clear bell, a gentle strike and a long, sweet fade.',
         set: {
           'osc1.saw': false,
           'osc1.pulse': true,
@@ -12519,7 +12736,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A strong, ringing bell',
         module: 'osc',
-        why: 'This makes the strong, ringing bell that 80s modified Rhodes pianos were known for. ENV 5.5, VCF envelope D 240 ms, S 5 %, R 210 ms.',
+        why: 'This makes the strong, ringing bell that 80s modified Rhodes pianos were known for.',
         set: {
           'osc1.saw': false,
           'osc1.pulse': true,
@@ -12553,7 +12770,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Less body',
         module: 'filter',
-        why: 'The HPF (high-pass filter) thins out the body so the bell stands forward, and the VCA envelope gives each note its piano fade. VCA envelope A 1 ms, D 1.7 s, S 25 %, R 210 ms.',
+        why: 'The HPF (high-pass filter) thins out the body so the bell stands forward, and the VCA envelope gives each note its piano fade.',
         set: {
           'hpf.freq': 2.5,
           'env.select': 'vca',
@@ -12642,7 +12859,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A dark, soft Rhodes',
         module: 'osc',
-        why: 'This sets up a dark, soft-touch Rhodes: little tine, a warm body and a slow fade, for chords played behind the beat. ENV 3, VCF envelope D 130 ms, S 0. VCA envelope A 1 ms, D 1.9 s, S 30 %, R 240 ms.',
+        why: 'This sets up a dark, soft-touch Rhodes: little tine, a warm body and a slow fade, for chords played behind the beat.',
         set: {
           'osc1.saw': false,
           'osc1.pulse': true,
@@ -12788,7 +13005,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A round thump',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) rounds the bass off and the filter envelope gives each note a thump at the front. ENV 4, VCF envelope A 1 ms, D 110 ms, S 0, R 110 ms.',
+        why: 'The VCF (voltage-controlled filter) rounds the bass off and the filter envelope gives each note a thump at the front.',
         set: {
           'vcf.freq': 4.2,
           'vcf.kybd': 6,
@@ -12814,7 +13031,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A shorter note',
         module: 'env',
-        why: 'The VCA (voltage-controlled amplifier) envelope shortens each note so the bass line stays clear and does not ring on under the next note. VCA envelope A 1 ms: full level at once, for a firm start.',
+        why: 'The VCA (voltage-controlled amplifier) envelope shortens each note so the bass line stays clear and does not ring on under the next note.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -12825,6 +13042,7 @@ export const SOUNDS: SoundSpec[] = [
           'vca.level': 2,
         },
         notes: {
+          'vcaEnv.attack': 'full level at once, for a firm start.',
           'vcaEnv.sustain':
             'a medium fade down to a low hold. D sets how long each bass note rings.',
           'vcaEnv.release': 'notes stop soon after you let go, so gaps in the line stay clean.',
@@ -12913,7 +13131,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A nasal bite',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) gives the reed its nasal bite and a bark at the start of each note. ENV 3.5, VCF envelope A 1 ms, D 150 ms, S 10 %, R 150 ms.',
+        why: 'The VCF (voltage-controlled filter) gives the reed its nasal bite and a bark at the start of each note.',
         set: {
           'vcf.freq': 4.8,
           'vcf.res': 4,
@@ -12941,7 +13159,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A shorter note',
         module: 'env',
-        why: 'The VCA (voltage-controlled amplifier) envelope makes the notes die sooner than a Rhodes, as a Wurlitzer’s do. VCA envelope A 1 ms: full level at once.',
+        why: 'The VCA (voltage-controlled amplifier) envelope makes the notes die sooner than a Rhodes, as a Wurlitzer’s do.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -12952,6 +13170,7 @@ export const SOUNDS: SoundSpec[] = [
           'vca.level': 2,
         },
         notes: {
+          'vcaEnv.attack': 'full level at once.',
           'vcaEnv.sustain': 'a one-second fade to a low hold. D sets how soon each note dies.',
           'vcaEnv.release': 'a short release, so chords stop cleanly.',
           'vca.level': 'a little extra output.',
@@ -13038,7 +13257,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A buzzy reed',
         module: 'osc',
-        why: 'This sets up the whole buzzy Wurlitzer voice at once: a reedy pulse, a nasal filter and a short piano fade. ENV 3.5, VCF envelope D 150 ms, S 10 %. VCA envelope D 930 ms, S 20 %, R 130 ms.',
+        why: 'This sets up the whole buzzy Wurlitzer voice at once: a reedy pulse, a nasal filter and a short piano fade.',
         set: {
           'osc1.saw': false,
           'osc1.pulse': true,
@@ -13167,7 +13386,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A reedy Wurlitzer',
         module: 'osc',
-        why: 'This sets up the reedy Wurlitzer tone that the amp will push hard in the next step. ENV 4, VCF envelope D 150 ms, S 10 %. VCA envelope D 930 ms, S 25 %, R 130 ms.',
+        why: 'This sets up the reedy Wurlitzer tone that the amp will push hard in the next step.',
         set: {
           'osc1.saw': false,
           'osc1.pulse': true,
@@ -13307,7 +13526,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A thin, woody reed',
         module: 'osc',
-        why: 'A Pianet pulled its reeds with a sticky pad rather than striking them, so its tone is thin, woody and plucky. This step builds that reed. ENV 2.5, VCF envelope A 1 ms, D 130 ms, S 0, R 130 ms.',
+        why: 'A Pianet pulled its reeds with a sticky pad rather than striking them, so its tone is thin, woody and plucky. This step builds that reed.',
         set: {
           'osc1.saw': false,
           'osc1.pulse': true,
@@ -13337,7 +13556,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A short pluck',
         module: 'env',
-        why: 'The VCA (voltage-controlled amplifier) envelope turns every note into a short pluck with little sustain. VCA envelope A 1 ms: full level at once.',
+        why: 'The VCA (voltage-controlled amplifier) envelope turns every note into a short pluck with little sustain.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -13348,6 +13567,7 @@ export const SOUNDS: SoundSpec[] = [
           'vca.level': 2.5,
         },
         notes: {
+          'vcaEnv.attack': 'full level at once.',
           'vcaEnv.sustain':
             'the note fades to silence in about half a second, even while held. D is the length of the pluck; longer sounds more like a Wurlitzer.',
           'vcaEnv.release': 'a short release, so notes stop soon after you let go.',
@@ -13420,7 +13640,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A warm, plucked string',
         module: 'osc',
-        why: 'The raw string: a bright saw tamed by a low filter, with a quick bright edge on each note like a finger leaving the string. ENV 4, VCF envelope A 1 ms, D 210 ms, S 0, R 210 ms.',
+        why: 'The raw string: a bright saw tamed by a low filter, with a quick bright edge on each note like a finger leaving the string.',
         set: {
           'osc1.saw': true,
           'osc1.pulse': false,
@@ -13451,7 +13671,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A note that rings on',
         module: 'env',
-        why: 'The VCA envelope turns each note into a plucked string that dies away by itself. VCA envelope A 1 ms: the VCA (voltage-controlled amplifier) sets loudness; an instant attack gives a clean pluck.',
+        why: 'The VCA envelope turns each note into a plucked string that dies away by itself.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -13462,6 +13682,8 @@ export const SOUNDS: SoundSpec[] = [
           'vca.level': 2.5,
         },
         notes: {
+          'vcaEnv.attack':
+            'the VCA (voltage-controlled amplifier) sets loudness; an instant attack gives a clean pluck.',
           'vcaEnv.release':
             'no sustain, so every note fades to silence over about two seconds, even with the key held.',
           'vcaEnv.decay':
@@ -13474,7 +13696,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Curve the fade like a string',
         module: 'env',
-        why: 'CURVES changes the shape of the fade, so it falls like a plucked string rather than evenly. CURVES on, VCA selected: the A, D, S and R faders now set the shape of each stage of the VCA envelope, not its time. The times you set stay as they were.',
+        why: 'CURVES changes the shape of the fade, so it falls like a plucked string rather than evenly. CURVES on, VCA selected.',
         set: {
           'env.select': 'vca',
           'env.curves': true,
@@ -13482,6 +13704,8 @@ export const SOUNDS: SoundSpec[] = [
           'vcaEnv.releaseCurve': 1.5,
         },
         notes: {
+          'env.curves':
+            'the A, D, S and R faders now set the shape of each stage of the VCA envelope, not its time. The times you set stay as they were.',
           'vcaEnv.releaseCurve':
             'below 5 a stage moves fast at first and then slows down. Each note drops quickly after the pluck and then hangs on with a long, quiet tail. At 5 the fade is a straight line and the notes sound bowed.',
         },
@@ -13650,7 +13874,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bellows, not hammers',
         module: 'env',
-        why: 'An accordion note starts when air pushes the reed, not when a hammer hits it, so the VCA envelope is shaped like bellows. VCA envelope A 36 ms: the VCA (voltage-controlled amplifier) sets loudness. A short attack is the push of the bellows before each note speaks.',
+        why: 'An accordion note starts when air pushes the reed, not when a hammer hits it, so the VCA envelope is shaped like bellows.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -13661,6 +13885,8 @@ export const SOUNDS: SoundSpec[] = [
           'vca.level': -1,
         },
         notes: {
+          'vcaEnv.attack':
+            'the VCA (voltage-controlled amplifier) sets loudness. A short attack is the push of the bellows before each note speaks.',
           'vcaEnv.sustain':
             'with sustain at full, the decay has no effect and notes hold at full level for as long as the key is down.',
           'vcaEnv.release': 'a quick stop when you let go.',
@@ -13810,7 +14036,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Let the bow brighten the note',
         module: 'env',
-        why: 'The filter envelope lets each note brighten as the bow gets going. VCF envelope A 930 ms: the filter envelope (attack, decay, sustain, release) rises slowly, so each note starts slightly dark.',
+        why: 'The filter envelope lets each note brighten as the bow gets going.',
         set: {
           'env.select': 'vcf',
           'env.curves': false,
@@ -13821,6 +14047,8 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.env': 2,
         },
         notes: {
+          'vcfEnv.attack':
+            'the filter envelope (attack, decay, sustain, release) rises slowly, so each note starts slightly dark.',
           'vcfEnv.sustain':
             'after the peak it eases back to a steady brightness while the note is held.',
           'vcfEnv.release': 'the tone darkens slowly after release.',
@@ -13833,7 +14061,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bow in, bow out',
         module: 'env',
-        why: 'The VCA envelope makes the chords swell in and fade away, as a section bows in and out. VCA envelope A 1000 ms: the VCA (voltage-controlled amplifier) sets loudness; an attack of about a second is how long each chord takes to bow in.',
+        why: 'The VCA envelope makes the chords swell in and fade away, as a section bows in and out.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -13844,6 +14072,8 @@ export const SOUNDS: SoundSpec[] = [
           'vca.level': -2,
         },
         notes: {
+          'vcaEnv.attack':
+            'the VCA (voltage-controlled amplifier) sets loudness; an attack of about a second is how long each chord takes to bow in.',
           'vcaEnv.sustain':
             'full sustain, so the decay has no effect and notes hold as long as the keys are down.',
           'vcaEnv.release': 'a long release, so chords fade away rather than stopping.',
@@ -13855,13 +14085,15 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Start the swell slowly',
         module: 'env',
-        why: 'CURVES changes the shape of the swell so it starts slowly, like a bow taking hold of the string. CURVES on, VCA selected: the A, D, S and R faders now set the shape of each stage, not its time. The attack time stays at about a second.',
+        why: 'CURVES changes the shape of the swell so it starts slowly, like a bow taking hold of the string. CURVES on, VCA selected.',
         set: {
           'env.select': 'vca',
           'env.curves': true,
           'vcaEnv.attackCurve': 7,
         },
         notes: {
+          'env.curves':
+            'the A, D, S and R faders now set the shape of each stage, not its time. The attack time stays at about a second.',
           'vcaEnv.attackCurve':
             'above 5 the attack starts slowly and speeds up. Below 5 each chord jumps in and then eases up, the usual analogue shape.',
         },
@@ -14037,7 +14269,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The mallet strike',
         module: 'filter',
-        why: 'The filter envelope is the mallet: it opens the filter for a moment at each strike. VCF envelope A 1 ms, D 330 ms, S 0, R 330 ms.',
+        why: 'The filter envelope is the mallet: it opens the filter for a moment at each strike.',
         set: {
           'vcf.env': 4,
           'env.select': 'vcf',
@@ -14058,7 +14290,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A long, ringing bar',
         module: 'env',
-        why: 'The VCA envelope makes each bar ring and fade, as a struck bar does. VCA envelope A 1 ms, S 0 %.',
+        why: 'The VCA envelope makes each bar ring and fade, as a struck bar does.',
         set: {
           'env.select': 'vca',
           'env.curves': true,
@@ -14075,7 +14307,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcaEnv.decayCurve': 'how long each bar rings while the key is held.',
           'vcaEnv.release':
             'a medium release after the key is let go, as when the damper pedal is let up.',
-          'vcaEnv.releaseCurve':
+          'env.curves':
             'with CURVES the faders set the shape of each stage. Below 5 a stage falls fast at first and then slows, so the strike is loud and the ring long and soft.',
         },
         listen: 'a clear hit that settles into a long, quiet ring.',
@@ -14209,7 +14441,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Swell in, then stop',
         module: 'env',
-        why: 'A piano note is loudest at the strike and fades; backwards, it swells up and stops dead. The VCA envelope draws that. VCA envelope A 1.2 s: the VCA (voltage-controlled amplifier) sets loudness. The long attack is the backwards swell; match it to the length of the chords.',
+        why: 'A piano note is loudest at the strike and fades; backwards, it swells up and stops dead. The VCA envelope draws that.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -14220,6 +14452,8 @@ export const SOUNDS: SoundSpec[] = [
           'vca.level': 1.8,
         },
         notes: {
+          'vcaEnv.attack':
+            'the VCA (voltage-controlled amplifier) sets loudness. The long attack is the backwards swell; match it to the length of the chords.',
           'vcaEnv.release':
             'once at the top the note drops to nothing almost at once, even with the keys held.',
           'vcaEnv.decay': 'a short release, so letting go early cuts the swell off too.',
@@ -14231,13 +14465,14 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Make the swell start slowly',
         module: 'env',
-        why: 'CURVES shapes the swell so it creeps in and surges at the end, the shape of a piano fade turned round. CURVES on, VCA selected: the faders now set the shape of each VCA envelope stage, not its time.',
+        why: 'CURVES shapes the swell so it creeps in and surges at the end, the shape of a piano fade turned round. CURVES on, VCA selected.',
         set: {
           'env.select': 'vca',
           'env.curves': true,
           'vcaEnv.attackCurve': 8,
         },
         notes: {
+          'env.curves': 'the faders now set the shape of each VCA envelope stage, not its time.',
           'vcaEnv.attackCurve':
             'above 5 the attack starts slowly and speeds up. At 8 the swell is quiet for most of its time and surges at the end. At 5 it rises evenly and sounds like a plain pad.',
         },
@@ -14247,7 +14482,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Brighten on the way up',
         module: 'filter',
-        why: 'The VCF envelope gets the same shape, so the chord gets brighter as it grows, because a piano is brightest at the strike. VCF envelope A 1.2 s, D 73 ms, S 0, R 73 ms.',
+        why: 'The VCF envelope gets the same shape, so the chord gets brighter as it grows, because a piano is brightest at the strike.',
         set: {
           'env.select': 'vcf',
           'env.curves': true,
@@ -14261,7 +14496,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcfEnv.release':
             'the same times as the VCA envelope, so the brightness peaks exactly at the cut.',
-          'vcfEnv.attackCurve':
+          'env.curves':
             'with VCF selected, the brightness follows the same late surge as the loudness.',
           'vcf.env':
             'how far the filter opens by the end of the swell, and so how much brighter the chord gets as it reaches the cut.',
@@ -14420,7 +14655,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The pluck',
         module: 'filter',
-        why: 'The filter envelope is the pluck: it opens the filter only for the first moment of each note. VCF envelope A 1 ms, D 150 ms, S 0, R 150 ms.',
+        why: 'The filter envelope is the pluck: it opens the filter only for the first moment of each note.',
         set: {
           'vcf.env': 4,
           'env.select': 'vcf',
@@ -14441,7 +14676,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A short ring',
         module: 'env',
-        why: 'The VCA envelope makes each note a short ring that fades by itself. VCA envelope A 1 ms, S 0 %. CURVES on, D and R curves 1 (fast start)',
+        why: 'The VCA envelope makes each note a short ring that fades by itself.',
         set: {
           'env.select': 'vca',
           'env.curves': true,
@@ -14457,7 +14692,7 @@ export const SOUNDS: SoundSpec[] = [
             'the VCA (voltage-controlled amplifier) sets loudness. Instant start, no sustain.',
           'vcaEnv.release':
             'the note fades over about a second while held, and for most of a second after release.',
-          'vcaEnv.releaseCurve':
+          'env.curves':
             'with CURVES the faders set the shape of each stage. Well below 5, the note falls fast at first and then rings on quietly, so each pluck is short but leaves a soft tail.',
         },
         listen: 'a quick pluck with a faint ring behind it.',
@@ -14465,7 +14700,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A flick of pitch',
         module: 'mod',
-        why: 'The MOD envelope bends the pitch at the start of each note, as a flicked tine starts slightly sharp. MOD envelope A 1 ms, D 73 ms, S 0, R 73 ms.',
+        why: 'The MOD envelope bends the pitch at the start of each note, as a flicked tine starts slightly sharp.',
         set: {
           'ui.page': 'osc',
           'osc1.pmSrc': 'modEnv',
@@ -14612,7 +14847,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The fingertip',
         module: 'filter',
-        why: 'The filter envelope adds the soft, bright edge of the fingertip at the start of each note. VCF envelope A 1 ms, D 240 ms, S 0, R 240 ms.',
+        why: 'The filter envelope adds the soft, bright edge of the fingertip at the start of each note.',
         set: {
           'vcf.env': 3.5,
           'env.select': 'vcf',
@@ -14634,7 +14869,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A string that rings on',
         module: 'env',
-        why: 'The VCA envelope makes each note die away by itself, and keep ringing after the next note starts. VCA envelope A 1 ms, S 0 %.',
+        why: 'The VCA envelope makes each note die away by itself, and keep ringing after the next note starts.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -14658,7 +14893,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Curve the fade',
         module: 'env',
-        why: 'CURVES shapes the fade so it drops quickly after the pluck and then hangs on quietly, as a real string dies away. CURVES on, VCA selected: the A, D, S and R faders now set the shape of each VCA envelope stage, not its time.',
+        why: 'CURVES shapes the fade so it drops quickly after the pluck and then hangs on quietly, as a real string dies away. CURVES on, VCA selected.',
         set: {
           'env.select': 'vca',
           'env.curves': true,
@@ -14666,6 +14901,8 @@ export const SOUNDS: SoundSpec[] = [
           'vcaEnv.releaseCurve': 1.5,
         },
         notes: {
+          'env.curves':
+            'the A, D, S and R faders now set the shape of each VCA envelope stage, not its time.',
           'vcaEnv.releaseCurve':
             'well below 5, the level falls fast at first and then slows down, both while the key is held and after it is let go. At 5 the fade is a straight line and sounds like a synth.',
         },
@@ -14798,7 +15035,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The hammer',
         module: 'filter',
-        why: 'The filter envelope is the hammer: every note starts with a bright tap and then settles. VCF envelope A 1 ms, D 180 ms, S 0, R 180 ms.',
+        why: 'The filter envelope is the hammer: every note starts with a bright tap and then settles.',
         set: {
           'vcf.env': 5,
           'env.select': 'vcf',
@@ -14820,7 +15057,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'No damper',
         module: 'env',
-        why: 'A cimbalom is often played without its damper, so notes ring over each other. The VCA envelope does the same. VCA envelope A 1 ms, S 0 %. CURVES on, D and R curves 1.2 (fast start)',
+        why: 'A cimbalom is often played without its damper, so notes ring over each other. The VCA envelope does the same.',
         set: {
           'env.select': 'vca',
           'env.curves': true,
@@ -14836,7 +15073,7 @@ export const SOUNDS: SoundSpec[] = [
             'the VCA (voltage-controlled amplifier) sets loudness. Instant start, no sustain, so every note fades.',
           'vcaEnv.release':
             'a long fade whether the key is held or not. R is the missing damper; lower it to stop notes as soon as they are let go.',
-          'vcaEnv.releaseCurve':
+          'env.curves':
             'with CURVES the faders set the shape of each stage. Well below 5, the level falls fast after the tap and then hangs on softly.',
         },
         listen: 'a fast run blurring into a chord as the notes ring on.',
@@ -14963,7 +15200,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The mallet',
         module: 'filter',
-        why: 'The filter envelope and a little noise make the mallet. VCF envelope A 1 ms, D 150 ms, S 0, R 150 ms.',
+        why: 'The filter envelope and a little noise make the mallet.',
         set: {
           'vcf.env': 4.5,
           'env.select': 'vcf',
@@ -14987,7 +15224,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A short, woody ring',
         module: 'env',
-        why: 'The VCA envelope gives each note a short, woody ring. VCA envelope A 1 ms, S 0 %. CURVES on, D and R curves 2 (fast start)',
+        why: 'The VCA envelope gives each note a short, woody ring.',
         set: {
           'env.select': 'vca',
           'env.curves': true,
@@ -15003,7 +15240,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcaEnv.sustain':
             'the VCA (voltage-controlled amplifier) sets loudness. Instant start, no sustain.',
           'vcaEnv.release': 'D is how long each bar rings while held; R how long after you let go.',
-          'vcaEnv.releaseCurve':
+          'env.curves':
             'with CURVES the faders set the shape of each stage. Low settings make the note fall away quickly after the strike, as wood does. Raise the D curve to 5 and the notes ring evenly, more like a vibraphone.',
         },
         listen: 'a quick, round note that dies soon after the knock.',
@@ -15126,7 +15363,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Lean into the note',
         module: 'filter',
-        why: 'The filter envelope makes each note grow brighter as the bow gets going. VCF envelope A 690 ms: the envelope (attack, decay, sustain, release) rises slowly, so the note starts darker.',
+        why: 'The filter envelope makes each note grow brighter as the bow gets going.',
         set: {
           'vcf.env': 2.5,
           'env.select': 'vcf',
@@ -15139,6 +15376,8 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcf.env':
             'how far the VCF envelope opens the filter. Small, so it is a gentle lean into the note.',
+          'vcfEnv.attack':
+            'the envelope (attack, decay, sustain, release) rises slowly, so the note starts darker.',
           'vcfEnv.sustain': 'it eases back to a steady brightness while the note is held.',
           'vcfEnv.release': 'the tone darkens as the note ends.',
         },
@@ -15147,7 +15386,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bow the note in',
         module: 'env',
-        why: 'The VCA envelope bows the note in and lets it go softly. VCA envelope A 440 ms: the VCA (voltage-controlled amplifier) sets loudness. A medium swell into each note.',
+        why: 'The VCA envelope bows the note in and lets it go softly.',
         set: {
           'env.select': 'vca',
           'env.curves': true,
@@ -15159,9 +15398,11 @@ export const SOUNDS: SoundSpec[] = [
           'vcaEnv.attackCurve': 7,
         },
         notes: {
+          'vcaEnv.attack':
+            'the VCA (voltage-controlled amplifier) sets loudness. A medium swell into each note.',
           'vcaEnv.sustain': 'full sustain, so the note holds for as long as the key is down.',
           'vcaEnv.release': 'a medium fade when you let go.',
-          'vcaEnv.attackCurve':
+          'env.curves':
             'with CURVES the faders set the shape of each stage. Above 5, each note starts softly and swells in, like a bow biting the string.',
         },
         listen: 'notes easing in rather than starting with a click.',
@@ -15334,7 +15575,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The volume pedal',
         module: 'env',
-        why: 'The VCA envelope is the volume pedal that swells each chord in. VCA envelope A 590 ms: the VCA (voltage-controlled amplifier) sets loudness. How long each swell takes.',
+        why: 'The VCA envelope is the volume pedal that swells each chord in.',
         set: {
           'env.select': 'vca',
           'env.curves': true,
@@ -15346,9 +15587,11 @@ export const SOUNDS: SoundSpec[] = [
           'vcaEnv.attackCurve': 7.5,
         },
         notes: {
+          'vcaEnv.attack':
+            'the VCA (voltage-controlled amplifier) sets loudness. How long each swell takes.',
           'vcaEnv.sustain': 'after the swell, a slow settle to a slightly lower hold.',
           'vcaEnv.release': 'a long fade after release.',
-          'vcaEnv.attackCurve':
+          'env.curves':
             'with CURVES the faders set each stage’s shape. Above 5 the chord creeps in and then rises, as a player eases the pedal down.',
         },
         listen: 'chords with no attack at all, swelling up out of silence.',
@@ -15519,7 +15762,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The bellows',
         module: 'env',
-        why: 'The VCA envelope is the bellows: the note speaks gently, then fills out as the air arrives. VCA envelope A 210 ms: the VCA (voltage-controlled amplifier) sets loudness. How long the air takes to reach the reed.',
+        why: 'The VCA envelope is the bellows: the note speaks gently, then fills out as the air arrives.',
         set: {
           'env.select': 'vca',
           'env.curves': true,
@@ -15531,8 +15774,10 @@ export const SOUNDS: SoundSpec[] = [
           'vcaEnv.attackCurve': 6.5,
         },
         notes: {
+          'vcaEnv.attack':
+            'the VCA (voltage-controlled amplifier) sets loudness. How long the air takes to reach the reed.',
           'vcaEnv.release': 'full sustain while held, and a quick stop when you let go.',
-          'vcaEnv.attackCurve':
+          'env.curves':
             'above 5 the attack starts slowly, so the note speaks gently before it fills out.',
           'vca.level': 'lowered, as two loud oscillators add up.',
         },
@@ -15633,7 +15878,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A bright, plucked string',
         module: 'osc',
-        why: 'This builds a bright, plucked string with a quick pick at the front. ENV 3.5, VCF envelope A 1 ms, D 150 ms, S 0.',
+        why: 'This builds a bright, plucked string with a quick pick at the front.',
         set: {
           'osc1.saw': true,
           'osc1.pulse': true,
@@ -15665,7 +15910,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A short pluck that rings a little',
         module: 'env',
-        why: 'The VCA envelope turns each note into a quick pluck with a soft tail. VCA envelope A 1 ms, S 0 %. CURVES on, D and R curves 1.5 (fast start)',
+        why: 'The VCA envelope turns each note into a quick pluck with a soft tail.',
         set: {
           'env.select': 'vca',
           'env.curves': true,
@@ -15682,7 +15927,7 @@ export const SOUNDS: SoundSpec[] = [
             'the VCA (voltage-controlled amplifier) sets loudness. Instant start, no sustain.',
           'vcaEnv.decay': 'the length of each pick while the key is down.',
           'vcaEnv.release': 'a short ring after the note ends.',
-          'vcaEnv.releaseCurve':
+          'env.curves':
             'with CURVES the faders set the shape of each stage. Well below 5 the level drops quickly and then hangs on, so each pick is a tick with a soft tail.',
         },
         listen: 'short, bright plucks. The tremolo comes in the next step.',
@@ -15816,7 +16061,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The pop',
         module: 'filter',
-        why: 'The filter envelope gives each note its pop. VCF envelope A 1 ms, D 150 ms, S 0, R 150 ms.',
+        why: 'The filter envelope gives each note its pop.',
         set: {
           'vcf.env': 4,
           'env.select': 'vcf',
@@ -15837,7 +16082,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A short ring',
         module: 'env',
-        why: 'The VCA envelope makes each note a short pluck with a faint ring. VCA envelope A 1 ms, S 0 %. CURVES on, D and R curves 0.8 (fast start)',
+        why: 'The VCA envelope makes each note a short pluck with a faint ring.',
         set: {
           'env.select': 'vca',
           'env.curves': true,
@@ -15853,7 +16098,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcaEnv.sustain':
             'the VCA (voltage-controlled amplifier) sets loudness. Instant start, no sustain.',
           'vcaEnv.release': 'the length of each pluck, the same whether the key is held or let go.',
-          'vcaEnv.releaseCurve':
+          'env.curves':
             'with CURVES the faders set the shape of each stage. Near the bottom, each pluck drops away almost at once and leaves a faint ring.',
           'vca.level': 'full output, as the short notes carry little energy.',
         },
@@ -15997,7 +16242,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A dark filter that opens slowly',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is set dark, then opened slowly on each chord so it blooms. ENV 3, VCF envelope A 1.2 s, D 1.2 s, S 40 %, R 800 ms.',
+        why: 'The VCF (voltage-controlled filter) is set dark, then opened slowly on each chord so it blooms.',
         set: {
           'vcf.freq': 4.2,
           'vcf.kybd': 5,
@@ -16023,7 +16268,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Fade in, fade out',
         module: 'env',
-        why: 'The VCA envelope fades the chords in and out. VCA envelope A 690 ms: the VCA (voltage-controlled amplifier) sets loudness. How slowly each chord fades in. Lower it and the chords start at once, like an organ.',
+        why: 'The VCA envelope fades the chords in and out.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -16033,6 +16278,8 @@ export const SOUNDS: SoundSpec[] = [
           'vcaEnv.release': 6.2,
         },
         notes: {
+          'vcaEnv.attack':
+            'the VCA (voltage-controlled amplifier) sets loudness. How slowly each chord fades in. Lower it and the chords start at once, like an organ.',
           'vcaEnv.sustain': 'full sustain, so chords hold at full level.',
           'vcaEnv.release': 'long enough for each chord to overlap the next.',
         },
@@ -16197,7 +16444,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Swell in, fade slowly',
         module: 'env',
-        why: 'The VCA envelope swells each chord in and lets it fade slowly. VCA envelope A 440 ms: the VCA (voltage-controlled amplifier) sets loudness. How slowly each chord swells in.',
+        why: 'The VCA envelope swells each chord in and lets it fade slowly.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -16208,6 +16455,8 @@ export const SOUNDS: SoundSpec[] = [
           'vca.level': 1,
         },
         notes: {
+          'vcaEnv.attack':
+            'the VCA (voltage-controlled amplifier) sets loudness. How slowly each chord swells in.',
           'vcaEnv.sustain': 'full sustain while held.',
           'vcaEnv.release': 'a slow fade after release.',
         },
@@ -16383,7 +16632,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The squelch',
         module: 'env',
-        why: 'The filter envelope sweeps the resonant peak on every note: the squelch. VCF envelope A 3 ms: the envelope (attack, decay, sustain, release) rises almost at once.',
+        why: 'The filter envelope sweeps the resonant peak on every note: the squelch.',
         set: {
           'env.select': 'vcf',
           'env.curves': false,
@@ -16395,6 +16644,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'vcf.env': 'how far each note opens the filter. Lower it for a smoother, rounder line.',
+          'vcfEnv.attack': 'the envelope (attack, decay, sustain, release) rises almost at once.',
           'vcfEnv.decay': 'the length of the squelch as the filter falls back.',
           'vcfEnv.sustain': 'it settles part way down, so held notes stay darker.',
           'vcfEnv.release': 'a quick close after release.',
@@ -16405,7 +16655,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Loudness',
         module: 'amp',
-        why: 'The VCA envelope keeps notes at full level and raises the volume, as the resonant filter lets little through. VCA envelope A 1 ms, D 380 ms, S 100 %.',
+        why: 'The VCA envelope keeps notes at full level and raises the volume, as the resonant filter lets little through.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -16539,7 +16789,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Swell in, fade out',
         module: 'env',
-        why: 'There is no attack at all: the VCA envelope takes seconds to bring each chord in. VCA envelope A 1.7 s: the VCA (voltage-controlled amplifier) sets loudness. How slowly each chord rises; below about 6 it starts to sound played rather than faded in.',
+        why: 'There is no attack at all: the VCA envelope takes seconds to bring each chord in.',
         set: {
           'env.select': 'vca',
           'env.curves': false,
@@ -16550,6 +16800,8 @@ export const SOUNDS: SoundSpec[] = [
           'vca.level': 1,
         },
         notes: {
+          'vcaEnv.attack':
+            'the VCA (voltage-controlled amplifier) sets loudness. How slowly each chord rises; below about 6 it starts to sound played rather than faded in.',
           'vcaEnv.sustain': 'full sustain once it arrives.',
           'vcaEnv.release': 'how long each chord hangs on under the next.',
         },
@@ -16558,7 +16810,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Brighten as it swells',
         module: 'env',
-        why: 'The VCF envelope opens the filter as slowly as the swell, so the chord gets clearer as it gets louder. VCF envelope A 1.9 s: the filter envelope rises slightly more slowly than the loudness.',
+        why: 'The VCF envelope opens the filter as slowly as the swell, so the chord gets clearer as it gets louder.',
         set: {
           'env.select': 'vcf',
           'env.curves': false,
@@ -16569,6 +16821,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.env': 2,
         },
         notes: {
+          'vcfEnv.attack': 'the filter envelope rises slightly more slowly than the loudness.',
           'vcfEnv.sustain': 'it eases back to a steady brightness while held.',
           'vcfEnv.release': 'the tone darkens slowly as the chord fades.',
           'vcf.env': 'small, which sets how much brighter the chord gets as it swells.',
@@ -16708,7 +16961,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The volume pedal',
         module: 'env',
-        why: 'The VCA envelope stands in for the volume pedal. VCA envelope A 690 ms: the VCA (voltage-controlled amplifier) sets loudness. How long each swell takes.',
+        why: 'The VCA envelope stands in for the volume pedal.',
         set: {
           'env.select': 'vca',
           'env.curves': true,
@@ -16720,8 +16973,10 @@ export const SOUNDS: SoundSpec[] = [
           'vcaEnv.attackCurve': 7.5,
         },
         notes: {
+          'vcaEnv.attack':
+            'the VCA (voltage-controlled amplifier) sets loudness. How long each swell takes.',
           'vcaEnv.release': 'a small settle, a high hold and a long fade.',
-          'vcaEnv.attackCurve':
+          'env.curves':
             'with CURVES the faders set each stage’s shape. Above 5 the note creeps in and then rises, like a pedal pushed down slowly.',
         },
         listen:
@@ -16947,7 +17202,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bleep',
         module: 'filter',
-        why: 'A short filter envelope makes each note a bleep. VCF envelope A 0 (1 ms), D 3.5 (120 ms), S 0 %. VCA envelope D 4 (180 ms), S 0 %.',
+        why: 'A short filter envelope makes each note a bleep.',
         set: {
           'env.select': 'vcf',
           'vcf.freq': 4.5,
@@ -17131,7 +17386,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A snappy pluck',
         module: 'filter',
-        why: 'The filter envelope plucks, with a curve for snap. VCF envelope A 0 (1 ms), D 4.5 (260 ms), S 2 (20 %) CURVES on: shows the curve faders. VCF envelope D 1 (fast start): falls fast at first, for snap.',
+        why: 'The filter envelope plucks, with a curve for snap.',
         set: {
           'env.select': 'vcf',
           'vcf.freq': 4,
@@ -17148,6 +17403,8 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.env': 'a big opening.',
           'vcf.kybd': 'high notes stay bright.',
           'vcfEnv.sustain': 'quick.',
+          'env.curves': 'shows the curve faders.',
+          'vcfEnv.decayCurve': 'falls fast at first, for snap.',
         },
         listen: 'a punchy pluck on every note.',
       },
@@ -17315,7 +17572,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bloom',
         module: 'filter',
-        why: 'The filter blooms on each note. VCF envelope A 2 (30 ms), D 5 (380 ms), S 5 (50 %)',
+        why: 'The filter blooms on each note.',
         set: {
           'env.select': 'vcf',
           'vcf.freq': 5,
@@ -17412,7 +17669,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Stalk',
         module: 'filter',
-        why: 'A dark filter and a short pluck. VCF envelope A 0 (1 ms), D 4 (180 ms), S 1 (10 %) VCA envelope D 4.5 (260 ms), S 4 (40 %)',
+        why: 'A dark filter and a short pluck.',
         set: {
           'env.select': 'vcf',
           'vcf.freq': 3,
@@ -17596,7 +17853,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bark',
         module: 'filter',
-        why: 'A short bark. VCF envelope A 0 (1 ms), D 4.5 (260 ms), S 4 (40 %)',
+        why: 'A short bark.',
         set: {
           'env.select': 'vcf',
           'vcf.freq': 4.5,
@@ -17687,7 +17944,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Spring',
         module: 'filter',
-        why: 'Resonance and a springy envelope. VCF envelope A 0 (1 ms), D 4.8 (330 ms), S 1 (10 %)',
+        why: 'Resonance and a springy envelope.',
         set: {
           'env.select': 'vcf',
           'vcf.freq': 3.2,
@@ -17787,7 +18044,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Snap',
         module: 'filter',
-        why: 'A fast, curved filter envelope with resonance. VCF envelope A 0 (1 ms), D 4.5 (260 ms), S 1 (10 %) CURVES on: shows the curve faders. VCF envelope D 0.5 (fast start): fast at first, for a snap.',
+        why: 'A fast, curved filter envelope with resonance.',
         set: {
           'env.select': 'vcf',
           'vcf.freq': 3.5,
@@ -17806,6 +18063,8 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.env': 'a strong snap.',
           'vcf.kybd': 'the filter follows the line.',
           'vcfEnv.sustain': 'quick.',
+          'env.curves': 'shows the curve faders.',
+          'vcfEnv.decayCurve': 'fast at first, for a snap.',
         },
         listen: 'a snapping, slap-like bass.',
       },
@@ -17863,7 +18122,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A sweeping tone',
         module: 'osc',
-        why: 'The MOD envelope moves OSC 2’s tone. MOD envelope A 0 (1 ms), D 4.5 (260 ms), S 2 (20 %)',
+        why: 'The MOD envelope moves OSC 2’s tone.',
         set: {
           'ui.page': 'osc',
           'voice.mode': 'mono2',
@@ -18060,7 +18319,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Wood',
         module: 'osc',
-        why: 'A square, one note at a time. VCA envelope A 2.5 (47 ms): a soft start.',
+        why: 'A square, one note at a time.',
         set: {
           'ui.page': 'poly',
           'voice.mode': 'mono',
@@ -18076,6 +18335,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc1.pulse': 'OSC 1 on its square.',
           'vcf.freq': 'warm.',
           'vcf.kybd': 'the filter follows the melody.',
+          'vcaEnv.attack': 'a soft start.',
         },
         listen: 'a woody, clarinet-like tone.',
       },
@@ -18176,7 +18436,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A bark',
         module: 'filter',
-        why: 'A fast filter bark. VCF envelope A 1 (4 ms), D 4.5 (260 ms), S 4 (40 %) VCA envelope R 2.5 (47 ms): short.',
+        why: 'A fast filter bark.',
         set: {
           'env.select': 'vcf',
           'vcf.freq': 4,
@@ -18192,6 +18452,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.env': 'a big opening.',
           'vcf.kybd': 'higher chords brighter.',
           'vcfEnv.sustain': 'snaps open and falls back.',
+          'vcaEnv.release': 'short.',
         },
         listen: 'tight, punchy stabs.',
       },
@@ -18272,7 +18533,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bold',
         module: 'filter',
-        why: 'A bright bark. VCF envelope A 1 (4 ms), D 4.8 (330 ms), S 5 (50 %) VCA envelope R 2.8 (61 ms): short.',
+        why: 'A bright bark.',
         set: {
           'env.select': 'vcf',
           'vcf.freq': 5,
@@ -18288,6 +18549,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.env': 'a bark.',
           'vcf.kybd': 'higher chords brighter.',
           'vcfEnv.sustain': 'quick, settling fairly high.',
+          'vcaEnv.release': 'short.',
         },
         listen: 'bold, syncopated brass.',
       },
@@ -18356,7 +18618,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A scoop into each note',
         module: 'osc',
-        why: 'The MOD envelope bends both oscillators for an instant at the start. MOD envelope A 0 (1 ms), D 3.5 (120 ms), S 0 %.',
+        why: 'The MOD envelope bends both oscillators for an instant at the start.',
         set: {
           'vca.level': -2,
           'osc2.level': 9,
@@ -18380,7 +18642,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Punch',
         module: 'filter',
-        why: 'A quick bark. VCF envelope A 1 (4 ms), D 4.8 (330 ms), S 4 (40 %) VCA envelope R 3 (73 ms): short.',
+        why: 'A quick bark.',
         set: {
           'env.select': 'vcf',
           'vcf.freq': 4.5,
@@ -18396,6 +18658,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.env': 'a bark.',
           'vcf.kybd': 'higher chords brighter.',
           'vcfEnv.sustain': 'quick.',
+          'vcaEnv.release': 'short.',
         },
         listen: 'a punchy, swaggering riff.',
       },
@@ -18480,7 +18743,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Triumph',
         module: 'filter',
-        why: 'A brassy swell into each note. VCF envelope A 3 (73 ms), D 5.5 (550 ms), S 7 (70 %) VCA envelope R 5 (380 ms): a tail.',
+        why: 'A brassy swell into each note.',
         set: {
           'env.select': 'vcf',
           'vcf.freq': 4,
@@ -18496,6 +18759,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.env': 'a big opening.',
           'vcf.kybd': 'higher notes brighter.',
           'vcfEnv.sustain': 'a short swell that holds high.',
+          'vcaEnv.release': 'a tail.',
         },
         listen: 'a triumphant, swelling call.',
       },
@@ -18585,7 +18849,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Ominous',
         module: 'filter',
-        why: 'A dark filter with a slow swell. VCF envelope A 4.5 (260 ms), D 5.5 (550 ms), S 6 (60 %) VCA envelope A 2.5 (47 ms), R 5 (380 ms)',
+        why: 'A dark filter with a slow swell.',
         set: {
           'env.select': 'vcf',
           'vcf.freq': 3.5,
@@ -18679,7 +18943,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A resonant pluck',
         module: 'filter',
-        why: 'A pluck with resonance, slowly opened by LFO 2. VCF envelope A 0 (1 ms), D 4 (180 ms), S 1 (10 %)',
+        why: 'A pluck with resonance, slowly opened by LFO 2.',
         set: {
           'env.select': 'vcf',
           'vcf.freq': 3.5,
@@ -18776,7 +19040,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Soft',
         module: 'filter',
-        why: 'A soft square and a gentle pluck. VCF envelope A 0 (1 ms), D 4.5 (260 ms), S 3 (30 %)',
+        why: 'A soft square and a gentle pluck.',
         set: {
           'osc1.saw': false,
           'osc1.pulse': true,
@@ -18868,7 +19132,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'An odd squelch',
         module: 'filter',
-        why: 'The filter envelope inverted, with resonance. VCF envelope A 0 (1 ms), D 4 (180 ms), S 0 %.',
+        why: 'The filter envelope inverted, with resonance.',
         set: {
           'env.select': 'vcf',
           'vcf.freq': 5.5,
@@ -18963,7 +19227,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Soft pluck',
         module: 'filter',
-        why: 'A sawtooth and a square, softly plucked. VCF envelope A 0 (1 ms), D 4.5 (260 ms), S 2 (20 %)',
+        why: 'A sawtooth and a square, softly plucked.',
         set: {
           'osc1.pulse': true,
           'env.select': 'vcf',
@@ -19066,7 +19330,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Tension',
         module: 'env',
-        why: 'A soft filter and slow envelopes. VCA envelope A 6.5 (1.2 s), R 6.5 (1.2 s)',
+        why: 'A soft filter and slow envelopes.',
         set: {
           'vcf.freq': 5.5,
           'env.select': 'vca',
@@ -19154,7 +19418,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A mellow pluck',
         module: 'env',
-        why: 'A short, curved decay. VCA envelope D 5 (380 ms), S 0 %. CURVES on: shows the curve faders. VCA envelope D 1.5 (fast start): falls fast at first, like a mallet.',
+        why: 'A short, curved decay.',
         set: {
           'env.select': 'vca',
           'vcaEnv.decay': 5,
@@ -19164,6 +19428,8 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'vcaEnv.sustain': 'a quick fade.',
+          'env.curves': 'shows the curve faders.',
+          'vcaEnv.decayCurve': 'falls fast at first, like a mallet.',
         },
         listen: 'a mellow, marimba-like pluck.',
       },
@@ -19219,7 +19485,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A burst of noise',
         module: 'osc',
-        why: 'Noise over the sawtooth, which gives the snare its body. VCA envelope D 5 (380 ms), S 0 %.',
+        why: 'Noise over the sawtooth, which gives the snare its body.',
         set: {
           'noise.level': 10,
           'vca.level': 5,
@@ -19383,7 +19649,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Wood and breath',
         module: 'osc',
-        why: 'A soft tone and breath, one note at a time. VCA envelope A 4 (180 ms): a slow, breathy start.',
+        why: 'A soft tone and breath, one note at a time.',
         set: {
           'ui.page': 'poly',
           'voice.mode': 'mono',
@@ -19401,6 +19667,7 @@ export const SOUNDS: SoundSpec[] = [
           'noise.level': 'breath.',
           'vcf.freq': 'soft.',
           'vcf.kybd': 'the filter follows the melody.',
+          'vcaEnv.attack': 'a slow, breathy start.',
         },
         listen: 'a breathy, hollow flute.',
       },

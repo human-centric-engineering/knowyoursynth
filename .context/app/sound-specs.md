@@ -50,8 +50,9 @@ from the definition, at that step's panel, so the lesson and the panel cannot di
 
 Three rules of the readout:
 
-- A panel-mode control (`ui: true`, such as the Crema's envelope page) is set but printed with no
-  readout, as it changes what the panel shows, not the sound. A note for one is refused.
+- A panel-mode control (`ui: true`, such as the Crema's envelope page) is printed too: it changes
+  what the panel shows, not the sound, but the hand must press it to set the step (`Texture envelope
+edited Amp Env`).
 - A readout whose `fmt` only ever repeats the position, across the knob's range (`8.0`, `+5.0`),
   is printed once (`Volume 8`). One that shows another unit prints it every time.
 - A note is for a control the step sets. One for any other control is refused.

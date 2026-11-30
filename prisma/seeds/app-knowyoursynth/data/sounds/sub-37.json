@@ -488,7 +488,7 @@
         {
           "title": "Pulse the loudness",
           "module": "env",
-          "why": "Loop the amp envelope, short, with no sustain, and a gap at the start of each cycle (KNOB SHIFT, then the ATTACK knob is DELAY).\n- AMP LOOP lit: the envelope repeats\n- AMP DECAY 5.3 · 130 ms: each pulse falls quickly\n- AMP SUSTAIN 0: to nothing\n- AMP DELAY 5 · 100 ms: the gap before each pulse\n- Listen for: a held note turning into a steady stream of pulses.",
+          "why": "Loop the amp envelope, short, with no sustain, and a gap at the start of each cycle (KNOB SHIFT, then the ATTACK knob is DELAY).\n- AMP LOOP lit: the envelope repeats\n- AMP DECAY 5.3 · 130 ms: each pulse falls quickly\n- AMP SUSTAIN 0: to nothing\n- KNOB SHIFT lit\n- AMP DELAY 5 · 100 ms: the gap before each pulse\n- Listen for: a held note turning into a steady stream of pulses.",
           "set": {
             "envA.loop": true,
             "envA.decay": 5.3,
@@ -580,7 +580,7 @@
         {
           "title": "Drift the filter",
           "module": "mod",
-          "why": "Take MOD 1 off the mod wheel (CURSOR to MOD 1 DEPTH), then let it move the cutoff very slowly.\n- MOD 1 MOD WHEEL 0 · 0 %: MOD 1 always on\n- MOD 1 FILTER AMT +1.5: a gentle drift\n- LFO 1 RATE 0.8 · 0.17 Hz: slower than LFO 2\n- CUTOFF 5 · 632 Hz: halfway\n- RESONANCE 3: a little colour\n- Listen for: the brightness drifting out of step with the shape.",
+          "why": "Take MOD 1 off the mod wheel (CURSOR to MOD 1 DEPTH), then let it move the cutoff very slowly.\n- CURSOR MOD 1 DEPTH\n- MOD 1 MOD WHEEL 0 · 0 %: MOD 1 always on\n- MOD 1 FILTER AMT +1.5: a gentle drift\n- LFO 1 RATE 0.8 · 0.17 Hz: slower than LFO 2\n- CUTOFF 5 · 632 Hz: halfway\n- RESONANCE 3: a little colour\n- Listen for: the brightness drifting out of step with the shape.",
           "set": {
             "ui.page": "m1d",
             "mod1.wheelDepth": 0,
@@ -728,7 +728,7 @@
         {
           "title": "Let the playing set it",
           "module": "env",
-          "why": "Press KNOB SHIFT, the second job of each knob, so the SUSTAIN knobs are VEL AMT, and turn both up.\n- FILTER VEL AMT 8: harder keys open the filter more\n- AMP VEL AMT 4: and play a little louder\n- Listen for: the accented notes wah wide, the soft ones barely move.",
+          "why": "Press KNOB SHIFT, the second job of each knob, so the SUSTAIN knobs are VEL AMT, and turn both up.\n- KNOB SHIFT lit\n- FILTER VEL AMT 8: harder keys open the filter more\n- AMP VEL AMT 4: and play a little louder\n- Listen for: the accented notes wah wide, the soft ones barely move.",
           "set": {
             "env.knobShift": true,
             "envF.velAmt": 8,
@@ -916,7 +916,7 @@
         {
           "title": "Slides and accents",
           "module": "glide",
-          "why": "Slide the joined notes, and let the harder notes open the filter further (KNOB SHIFT, then filter VEL AMT).\n- GLIDE ON lit: glide in\n- GLIDE TIME 1.2 · 72 ms: a quick slide\n- GLIDE LEGATO lit: only between joined notes\n- FILTER VEL AMT 6: accents squelch harder\n- Listen for: the line sliding and the accented notes jumping out.",
+          "why": "Slide the joined notes, and let the harder notes open the filter further (KNOB SHIFT, then filter VEL AMT).\n- GLIDE ON lit: glide in\n- GLIDE TIME 1.2 · 72 ms: a quick slide\n- GLIDE LEGATO lit: only between joined notes\n- KNOB SHIFT lit\n- FILTER VEL AMT 6: accents squelch harder\n- Listen for: the line sliding and the accented notes jumping out.",
           "set": {
             "glide.on": true,
             "glide.time": 1.2,
@@ -989,7 +989,7 @@
         {
           "title": "Let it ring and die",
           "module": "env",
-          "why": "No sustain on the loudness, and the high notes shorter (KNOB SHIFT, then the amp KB TRACK).\n- AMP DECAY 6.5 · 400 ms: a ringing fall\n- AMP SUSTAIN 0: to nothing\n- AMP RELEASE 6 · 250 ms: the same after the key\n- AMP KB TRACK 6: high notes die sooner\n- Listen for: mallet strokes that fade on their own.",
+          "why": "No sustain on the loudness, and the high notes shorter (KNOB SHIFT, then the amp KB TRACK).\n- AMP DECAY 6.5 · 400 ms: a ringing fall\n- AMP SUSTAIN 0: to nothing\n- AMP RELEASE 6 · 250 ms: the same after the key\n- KNOB SHIFT lit\n- AMP KB TRACK 6: high notes die sooner\n- Listen for: mallet strokes that fade on their own.",
           "set": {
             "envA.decay": 6.5,
             "envA.sustain": 0,
@@ -1001,7 +1001,7 @@
         {
           "title": "Harder rings longer",
           "module": "mod",
-          "why": "Set MOD 2 to F.EG/PGM, then on the MOD 2 PGM page PGM SRC to VELOCITY, and DEST to EG TIME/PGM.\n- MOD 2 SOURCE F.EG/PGM: F.EG/PGM\n- MOD 2 PGM SRC VELOCITY: VELOCITY: the strength of each key\n- MOD 2 DEST EG TIME / PGM: EG TIME/PGM, with PGM DST at EG TIME\n- MOD 2 AMT +3: harder notes stretch the envelopes\n- Listen for: the accented notes ringing on, the soft ones short and dry.",
+          "why": "Set MOD 2 to F.EG/PGM, then on the MOD 2 PGM page PGM SRC to VELOCITY, and DEST to EG TIME/PGM.\n- MOD 2 SOURCE F.EG/PGM: F.EG/PGM\n- CURSOR MOD 2 PGM\n- MOD 2 PGM SRC VELOCITY: VELOCITY: the strength of each key\n- MOD 2 DEST EG TIME / PGM: EG TIME/PGM, with PGM DST at EG TIME\n- MOD 2 AMT +3: harder notes stretch the envelopes\n- Listen for: the accented notes ringing on, the soft ones short and dry.",
           "set": {
             "mod2.source": "feg_pgm",
             "ui.page": "m2p",
@@ -1135,7 +1135,7 @@
         {
           "title": "Speed it up from the wheel",
           "module": "mod",
-          "why": "Set MOD 1’s SOURCE to F.EG/PGM, PGM SRC to CONST ON (the MOD 1 PGM page), and DEST to LFO 2 RATE.\n- MOD 1 SOURCE F.EG/PGM: F.EG/PGM\n- MOD 1 PGM SRC CONST ON: CONST ON: a steady amount\n- MOD 1 DEST LFO RATE: LFO 2 RATE\n- MOD 1 AMT +4: up to three octaves faster\n- Listen for: the same slow wobble, until the mod wheel goes up and it races.",
+          "why": "Set MOD 1’s SOURCE to F.EG/PGM, PGM SRC to CONST ON (the MOD 1 PGM page), and DEST to LFO 2 RATE.\n- MOD 1 SOURCE F.EG/PGM: F.EG/PGM\n- CURSOR MOD 1 PGM\n- MOD 1 PGM SRC CONST ON: CONST ON: a steady amount\n- MOD 1 DEST LFO RATE: LFO 2 RATE\n- MOD 1 AMT +4: up to three octaves faster\n- Listen for: the same slow wobble, until the mod wheel goes up and it races.",
           "set": {
             "mod1.source": "feg_pgm",
             "ui.page": "m1p",
@@ -1200,7 +1200,7 @@
         {
           "title": "Breathe",
           "module": "mod",
-          "why": "Take MOD 1 off the mod wheel (the MOD 1 DEPTH page) and drift the filter slowly.\n- MOD 1 MOD WHEEL 0 · 0 %: MOD 1 always on\n- MOD 1 FILTER AMT +1: a gentle drift\n- LFO 1 RATE 1 · 0.20 Hz: very slow\n- Listen for: the drone slowly opening and closing.",
+          "why": "Take MOD 1 off the mod wheel (the MOD 1 DEPTH page) and drift the filter slowly.\n- CURSOR MOD 1 DEPTH\n- MOD 1 MOD WHEEL 0 · 0 %: MOD 1 always on\n- MOD 1 FILTER AMT +1: a gentle drift\n- LFO 1 RATE 1 · 0.20 Hz: very slow\n- Listen for: the drone slowly opening and closing.",
           "set": {
             "ui.page": "m1d",
             "mod1.wheelDepth": 0,

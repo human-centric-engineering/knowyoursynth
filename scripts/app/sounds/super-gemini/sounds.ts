@@ -605,6 +605,7 @@ export const SOUNDS: SoundSpec[] = [
           'up.dds1Wave': 'a pure tone.',
           'up.dds2Wave': 'another.',
           'up.dds2Mode': 'their product, not their sum.',
+          'up.dds2Range': 'DDS 2 an octave up…',
           'up.dds2Tune': '…and an odd interval more.',
           'up.mix': 'mostly the ring modulator.',
         },
@@ -14199,7 +14200,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'LFO at audio rate',
         module: 'lfo',
-        why: 'HF TRACK takes LFO 1 into audio range and keytracks it, so the growl keeps its colour across the keyboard. Growling the filter. And a little on the pitch.',
+        why: 'HF TRACK takes LFO 1 into audio range and keytracks it, so the growl keeps its colour across the keyboard. Growling the filter. And a little on the pitch. UPPER LFO 1 WAVEFORM HF TRACK, RATE 1.22 Hz.',
         set: {
           'up.lfoWave': 'hftrk',
           'up.lfoRate': 5,
@@ -14678,13 +14679,16 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Swirl',
         module: 'lfo',
-        why: 'UPPER LFO 1 LR PHASE / SPREAD 80 %: left and right out of step.',
+        why: '',
         set: {
           'up.lfoRate': 4,
           'up.vcfLfo': 3.5,
           'up.lfoPhase': 8,
           'up.send': 3,
           'dly.time': 9,
+        },
+        notes: {
+          'up.lfoPhase': 'left and right out of step',
         },
         listen: 'the pad swirling between your ears.',
       },

@@ -173,7 +173,6 @@ export const SOUNDS: SoundSpec[] = [
           'osc1.pulse': 'VCO 1 plays its pulse alone.',
           'osc1.pw': 'a mid-width pulse, reedy rather than hollow.',
           'osc2.wave': 'VCO 2’s main wave out too.',
-          'osc2.pulse': 'VCO 2’s pulse on.',
           'osc2.pw': 'the same width.',
           'mix.osc2': 'VCO 2 a little under VCO 1.',
           'osc2.tune': 'a few cents flat, for slow beating.',
@@ -398,7 +397,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Hear VCO 2 alone',
         module: 'mixer',
-        why: 'Swap the mixer over to VCO 2.',
+        why: 'Swap the mixer over to VCO 2. MIXER OSC2 80 %: VCO 2 in.',
         set: {
           'mix.osc1': 0,
           'mix.osc2': 8,
