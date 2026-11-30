@@ -157,6 +157,8 @@ interface VoiceOsc {
   kbd: boolean;
   fixed: number;
   syncTo: number;
+  /** Weak sync's window (`OscParams.syncWeak`), or 0 for hard sync. */
+  syncW: number;
   /** Linear FM (`OscParams.fmLin`): the oscillator it comes from, or −1, and its depth. */
   fmFrom: number;
   fmDepth: number;
@@ -447,6 +449,7 @@ export const SIGNALS: string[] = [
   ...SOLAR_SIGNALS,
   ...SUBHARM_SIGNALS,
   ...DFAM_SIGNALS,
+  'bpf',
 ];
 export const DESTS: string[] = [
   'pitchAll',
@@ -544,6 +547,7 @@ export const DESTS: string[] = [
   'mWave',
   'mTimbre',
   'mShape',
+  'bpfIn',
 ];
 
 /** Audio path and gates the voice always has unless a SynthDef's `normals` or a cable overrides them. */
@@ -675,6 +679,7 @@ function createVoice(
     kbd: true,
     fixed: 60,
     syncTo: -1,
+    syncW: 0,
     fmFrom: -1,
     fmDepth: 0,
     on: false,
@@ -857,6 +862,9 @@ function createVoice(
     pinkB1 = 0,
     pinkB2 = 0,
     hp6Lp = 0;
+  // The band-pass filter beside the main one (EngineParams `bpf`): its two integrators
+  let bpfI1 = 0,
+    bpfI2 = 0;
   let cutLog = Math.log(1000),
     cutLogT = cutLog,
     res = 0,
@@ -905,8 +913,8 @@ function createVoice(
     ringHp = 0,
     efLevel = 0,
     lfNoise = 0;
-  const trigPrev = new Float64Array(2),
-    trigCnt = new Float64Array(2);
+  const trigPrev = new Float64Array(3),
+    trigCnt = new Float64Array(3);
   const ringHpC = 1 - Math.exp((-TWO_PI * 12) / sr);
   const efAtt = 1 - Math.exp(-1 / (0.004 * sr)),
     efRel = 1 - Math.exp(-1 / (0.09 * sr));
@@ -1188,6 +1196,7 @@ function createVoice(
       o.kbd = q.kbd !== false;
       o.fixed = q.fixedNote == null ? 60 : q.fixedNote;
       o.syncTo = q.syncTo == null ? -1 : q.syncTo;
+      o.syncW = q.syncWeak ? Math.min(Math.max(q.syncWeak, 0), 0.5) : 0;
       o.fmFrom =
         q.fmLin && q.fmLin.from !== i && q.fmLin.from >= 0 && q.fmLin.from < OSC_SI.length
           ? q.fmLin.from
@@ -2283,12 +2292,16 @@ function createVoice(
     S[SI.noise] = Math.random() * 2 - 1;
   }
 
-  /** Gate for envelope k when the SynthDef picks each envelope's source (`trig.src`): 'gate' | 'trig' | 'sh'. */
+  /** Gate for envelope k when the SynthDef picks each envelope's source (`trig.src`): 'gate' | 'trig' | 'sh' | 'lfo' | 'none'. */
   function gateFor(tr: TrigParams, k: number, src: EnvTrigSource, rep: boolean, sqV: number) {
     if (tr.drone) return true;
     if (tr.auto) return sqV > 0;
+    // nothing fires it (an external trigger jack with nothing in it)
+    if (src === 'none') return false;
     let on;
     if (src === 'sh') on = ev(DI.envClk) > 0.5;
+    // LFO 1's square gates it, key or no key, as the S/H clock does through `envClk`
+    else if (src === 'lfo') on = sqV > 0;
     else if (src === 'trig') {
       // a trigger fires the envelope for just long enough to finish its attack, however long the key is held
       const t = ev(DI.trigIn);
@@ -2317,6 +2330,7 @@ function createVoice(
     const f = p.filter;
     const ladder = f.type !== 'svf';
     const poles = f.poles === 1 || f.poles === 2 || f.poles === 3 ? f.poles : 4;
+    const hp1 = f.hpPoles === 1;
     const morph = f.morph == null ? 0 : f.morph < 0 ? 0 : f.morph > 1 ? 1 : f.morph;
     const glideC = expCoef(Math.max(p.glide.time, 0.001) / 3);
     const gliss = !!p.glide.steps;
@@ -2387,6 +2401,16 @@ function createVoice(
     const hp6C = p.hp6
       ? 1 - Math.exp((-TWO_PI * Math.min(Math.max(p.hp6.cutoff || 20, 5), sr * 0.4)) / sr)
       : 0;
+    // `bpf` (SH-5): a band-pass of its own, dest `bpfIn` → signal `bpf`; a Q of 0.7 at `res` 0 to about 15 at 1, and its
+    // peak at unit gain (the SVF's band-pass times k)
+    const bpfP = p.bpf || null;
+    const bpfG = bpfP
+      ? Math.tan((Math.PI * Math.min(Math.max(bpfP.cutoff || 1000, 20), sr * 0.45)) / sr)
+      : 0;
+    const bpfK = bpfP ? 1 / (0.7 * Math.pow(22, Math.min(Math.max(bpfP.res || 0, 0), 1))) : 0;
+    const bpfA1 = bpfP ? 1 / (1 + bpfG * (bpfG + bpfK)) : 0,
+      bpfA2 = bpfG * bpfA1,
+      bpfA3 = bpfG * bpfA2;
     const rvOn = !!rv.on,
       rvMix = rv.mix || 0,
       rvFb = rv.decay == null ? 0.82 : rv.decay,
@@ -2692,7 +2716,12 @@ function createVoice(
       }
       S[SI.env1v] = S[SI.env1] * vel;
       S[SI.env2v] = S[SI.env2] * vel;
-      if (p.env3) S[SI.env3] = runEnv(env[2], g2);
+      // Envelope 3 fires with Envelope 2, unless `trig.src` gives it a source of its own
+      if (p.env3)
+        S[SI.env3] = runEnv(
+          env[2],
+          trigSrc && trigSrc[2] ? gateFor(tr, 2, trigSrc[2], rep, sqV) : g2
+        );
       retrigFlag = false;
       if (pn) {
         // a note's envelope opens and closes with its own key only (another key struck does not restart it), on the
@@ -2849,8 +2878,15 @@ function createVoice(
         for (let k = 0; k < nOsc; k++) {
           const o = osc[k];
           if (o.syncTo >= 0 && o.syncTo < nOsc && osc[o.syncTo].wrapped) {
-            o.phase = osc[o.syncTo].wrapFrac * o.inc;
-            if (!o.wrapped) o.subSt ^= 1;
+            const since = osc[o.syncTo].wrapFrac * o.inc;
+            // weak sync (`syncW`): only when, at the moment its master's cycle began, it was near its own cycle's start
+            // or end, so it locks at whole-number ratios close to its tuning and is left alone elsewhere
+            let at = o.phase - since;
+            if (at < 0) at += 1;
+            if (!o.syncW || at < o.syncW || at > 1 - o.syncW) {
+              o.phase = since;
+              if (!o.wrapped) o.subSt ^= 1;
+            }
           }
           const ph = o.phase,
             dt = o.inc;
@@ -3115,7 +3151,8 @@ function createVoice(
               // `poles` (Sub 37 SLOPE): the low-pass taken after the first, second or third stage, the resonance still fed
               // back from the fourth
               const lp = (poles === 4 ? y4 : poles === 3 ? y3 : poles === 2 ? y2 : y1) * 1.25,
-                hp = (u - 4 * y1 + 6 * y2 - 4 * y3 + y4) * 1.1,
+                // `hpPoles: 1` (MS-5): the high-pass after the first stage, 6 dB/oct
+                hp = (hp1 ? u - y1 : u - 4 * y1 + 6 * y2 - 4 * y3 + y4) * 1.1,
                 bp = (y2 - y4) * 3;
               v1o = f.mode === 'hp' ? hp : f.mode === 'bp' ? bp : lp;
               v2o = f.mode2 === 'hp' ? hp : f.mode2 === 'bp' ? bp : lp;
@@ -3175,6 +3212,16 @@ function createVoice(
         fPrevHp = fHp;
         S[SI.vcf1] = v1o;
         S[SI.vcf2] = v2o;
+
+        // ── band-pass filter beside the main one (`bpf`), on this sample's sources as the main filter is ──
+        if (bpfP) {
+          const v3 = Math.tanh(ev(DI.bpfIn) * 0.8) - bpfI2;
+          const bp = bpfA1 * bpfI1 + bpfA2 * v3;
+          const lp = bpfI2 + bpfA2 * bpfI1 + bpfA3 * v3;
+          bpfI1 = 2 * bp - bpfI1;
+          bpfI2 = 2 * lp - bpfI2;
+          S[SI.bpf] = bp * bpfK * 1.25;
+        }
 
         // ── overdrive ──
         let x = ev(DI.odIn);
