@@ -95,7 +95,13 @@ function nameGroups(def: SynthDef, id: string): string[][] {
       .map((x) => x.toLowerCase())
       .sort((a, b) => b.length - a.length);
   const printed = clean([c?.name, c?.label?.replace(/\n/g, ' ')]);
-  return [printed, clean([id.split('.').pop()?.replace(/[_-]/g, ' ')])];
+  // `envMod` reads `env mod`
+  const tail = id
+    .split('.')
+    .pop()
+    ?.replace(/([a-z])([A-Z])/g, '$1 $2')
+    .replace(/[_-]/g, ' ');
+  return [printed, clean([tail])];
 }
 
 /** Whether `text` holds `name` as whole words: `in` is not in `Lines`. */
@@ -451,7 +457,15 @@ export function toStepSpec(
       const bySetting = setting.length > 0 && setting.every((w) => words(head).includes(w));
       return (byNumber || bySetting) && tokens(id).some((w) => hasWords(head.toLowerCase(), w));
     });
-    return given.length ? given[given.length - 1] : null;
+    if (given.length) return given[given.length - 1];
+    // A line in the panel's printed shorthand (`VCA A 0, D 4.5 (280 ms), S 3, R 3.5`), where the controls carry long
+    // names the text does not use: every word and number already the step's or the panel's, and the positions of two
+    // or more of its controls given; the last of them.
+    const byPosition = on.filter((id) => {
+      const v = st.set?.[id];
+      return typeof v === 'number' && nums.has(v);
+    });
+    return byPosition.length >= 2 ? byPosition[byPosition.length - 1] : null;
   };
   readouts.forEach((l, k) => {
     const { head, note } = splitNote(l);
@@ -465,7 +479,28 @@ export function toStepSpec(
         shownOf(def, id, st.set?.[id], values).split(' · ').filter(Boolean);
       const hit = (id: string) =>
         parts(id).find((p) => hasValue(head.toLowerCase(), p.toLowerCase()));
-      const byValue = ids.filter((id) => !!hit(id));
+      // A control the hand gives by its panel label (a single letter too, `D` of a VCA envelope) and its position or
+      // readout (`D 4.5`, `D 280 ms`), as in `VCA A 0, D 4.5 (280 ms), S 3, R 3.5`
+      const labelWords = (id: string) => {
+        const c = def.controls.find((x) => x.id === id);
+        return [c?.label, c?.name]
+          .filter((x): x is string => !!x)
+          .flatMap((x) => x.replace(/\n/g, ' ').split(/\s+/))
+          .filter((w) => /\p{L}/u.test(w));
+      };
+      const givenByLabel = (id: string) => {
+        const v = st.set?.[id];
+        const said = [...parts(id), ...(typeof v === 'number' ? [String(v)] : [])];
+        return labelWords(id).some((w) =>
+          said.some((x) =>
+            new RegExp(
+              `(?:^|[\\s,(])${escapeRe(w)} ${escapeRe(x)}(?![\\d.])`,
+              w.length > 1 ? 'i' : ''
+            ).test(head)
+          )
+        );
+      };
+      const byValue = ids.filter((id) => !!hit(id) || givenByLabel(id));
       // judged by every control the step sets: a line in shorthand often gives more than the ones matched by value
       const known = ids.flatMap((id) => [
         ...knownOf(def, id, st.set?.[id], values),
@@ -474,12 +509,14 @@ export function toStepSpec(
       const extra = leftover(head, known, panelWords(def)).length > 0;
       // A value in prose (`Hold the key 2 s`) is not shorthand: two of the step's readouts, or one after a word of
       // that control's own name as the hand abbreviates it (`A 500 ms` for VCF A I), in a line of nothing else.
-      const labelled = byValue.some((id) =>
-        namesOf(def, id)
-          .flatMap((n) => n.split(/\s+/))
-          .some((w) =>
-            new RegExp(`(?:^|[\\s,(])${escapeRe(w)} ${escapeRe(hit(id) ?? '')}`, 'i').test(head)
-          )
+      const labelled = byValue.some(
+        (id) =>
+          !!hit(id) &&
+          namesOf(def, id)
+            .flatMap((n) => n.split(/\s+/))
+            .some((w) =>
+              new RegExp(`(?:^|[\\s,(])${escapeRe(w)} ${escapeRe(hit(id) ?? '')}`, 'i').test(head)
+            )
       );
       if (byValue.length < 2 && !(labelled && !extra)) {
         // A restatement in the hand's own abbreviations (`911 (1): T1 0, T2 10, E SUS 10, T3 0: held open`): every

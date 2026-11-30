@@ -36,19 +36,27 @@
         {
           "title": "Two sawtooths, slightly apart",
           "module": "osc",
-          "why": "Both oscillators play a sawtooth, the brightest wave and the raw material of brass. Detuning one a little gives every note movement.\n- VCO-1 and VCO-2 WAVEFORM sawtooth, VCO-2 RANGE at 8’: the two play the same note.\n- FINE TUNE +0.8 (+8 cents): VCO-2 a little sharp, so each pair beats slowly. At 0 the chord sounds thinner and stiller.\n- SOURCE MIX 5: both oscillators at full level.\n- Listen for: a slow swirl in a held chord. Turn FINE TUNE back to 0 to hear it stop.",
-          "set": { "vco2.fine": 0.8, "mix.balance": 5 }
+          "why": "Both oscillators play a sawtooth, the brightest wave and the raw material of brass. Detuning one a little gives every note movement. VCO-1 and VCO-2 WAVEFORM sawtooth, VCO-2 RANGE at 8’: the two play the same note.\n- VCO-2 fine tune 0.8 · +8 cents: VCO-2 a little sharp, so each pair beats slowly. At 0 the chord sounds thinner and stiller.\n- Source mix 5 · both: both oscillators at full level.\n- Listen for: a slow swirl in a held chord. Turn FINE TUNE back to 0 to hear it stop.",
+          "set": {
+            "vco2.fine": 0.8,
+            "mix.balance": 5
+          }
         },
         {
           "title": "A brighter filter, part closed",
           "module": "filter",
-          "why": "The filter’s −12 dB slope leaves more of the upper harmonics in than −24 dB, which suits brass. Closing it part way gives the envelope room to open it.\n- SLOPE −12dB/OCT: brighter and buzzier than −24.\n- CUT OFF FREQ 4.5 (about 470 Hz): dark between stabs.\n- RES 1.5 (15 %): a slight edge at the cutoff.\n- KEY FOLLOW 6 (72 %): high notes stay brighter, so the top of a chord does not go dull.\n- Listen for: a warm, muted chord, waiting for the envelope.",
-          "set": { "vcf.slope": "12", "vcf.cutoff": 4.5, "vcf.res": 1.5, "vcf.kbd": 6 }
+          "why": "The filter’s −12 dB slope leaves more of the upper harmonics in than −24 dB, which suits brass. Closing it part way gives the envelope room to open it.\n- Filter slope -12dB/OCT: brighter and buzzier than −24.\n- Filter cutoff 4.5 · 472 Hz: dark between stabs.\n- Resonance 1.5 · 15 %: a slight edge at the cutoff.\n- Filter key follow 6 · 72 %: high notes stay brighter, so the top of a chord does not go dull.\n- Listen for: a warm, muted chord, waiting for the envelope.",
+          "set": {
+            "vcf.slope": "12",
+            "vcf.cutoff": 4.5,
+            "vcf.res": 1.5,
+            "vcf.kbd": 6
+          }
         },
         {
           "title": "ENV-1 opens the filter",
           "module": "env",
-          "why": "ENV-1 is an ADSR (attack, decay, sustain, release) that runs on every note. Here it pushes the cutoff up and lets it settle: the “blat” of a brass section.\n- ENV MOD 5.5 (55 %), selector at ENV-1: how far the envelope opens the filter.\n- A 2.5 (19 ms): quick but not instant, like a breath.\n- D 5 (320 ms): the length of the bite.\n- S 4 (40 %), R 4 (150 ms): held chords stay a little brighter than at rest, and close quickly after you let go.\n- Listen for: stabs that bark and then darken. Move ENV MOD between 3 and 7.",
+          "why": "ENV-1 is an ADSR (attack, decay, sustain, release) that runs on every note. Here it pushes the cutoff up and lets it settle: the “blat” of a brass section. ENV MOD 5.5 (55 %), selector at ENV-1. A 2.5 (19 ms): quick but not instant, like a breath. D 5 (320 ms): the length of the bite.\n- Filter envelope depth 5.5 · 55 %: how far the envelope opens the filter.\n- ENV-1 attack 2.5 · 19 ms\n- ENV-1 decay 5 · 320 ms\n- ENV-1 sustain 4 · 40 %\n- ENV-1 release 4 · 150 ms: held chords stay a little brighter than at rest, and close quickly after you let go.\n- Listen for: stabs that bark and then darken. Move ENV MOD between 3 and 7.",
           "set": {
             "vcf.env": 5.5,
             "env1.attack": 2.5,
@@ -60,8 +68,13 @@
         {
           "title": "Shape the loudness",
           "module": "amp",
-          "why": "ENV-2 shapes the volume. Brass stabs want full level while held and a clean stop.\n- A 1.5 (6 ms): fast, so the chord lands on the beat.\n- S 10 (100 %): held chords stay at full level, so D does nothing.\n- R 3.5 (100 ms): short, so each stab stops soon after you lift your hands.\n- Listen for: the gaps between the stabs. Turn R up to 6 and hear them blur.",
-          "set": { "env2.attack": 1.5, "env2.decay": 4, "env2.sustain": 10, "env2.release": 3.5 }
+          "why": "ENV-2 shapes the volume. Brass stabs want full level while held and a clean stop. A 1.5 (6 ms): fast, so the chord lands on the beat. S 10 (100 %): held chords stay at full level, so D does nothing. R 3.5 (100 ms): short, so each stab stops soon after you lift your hands.\n- ENV-2 attack 1.5 · 6 ms\n- ENV-2 decay 4 · 150 ms\n- ENV-2 sustain 10 · 100 %\n- ENV-2 release 3.5 · 100 ms\n- Listen for: the gaps between the stabs. Turn R up to 6 and hear them blur.",
+          "set": {
+            "env2.attack": 1.5,
+            "env2.decay": 4,
+            "env2.sustain": 10,
+            "env2.release": 3.5
+          }
         }
       ],
       "context": {
@@ -108,13 +121,17 @@
         {
           "title": "Start the arpeggio",
           "module": "mode",
-          "why": "The arpeggio turns a held chord into a run of single notes.\n- MODE UP: the notes play from the bottom up. Press it again to stop.\n- RANGE 2: after the first octave the pattern repeats an octave higher.\n- RATE 6.5 (7 notes a second): a steady sixteenth-note pulse at about 105 BPM.\n- Listen for: a bright saw arpeggio. The next steps soften it into a pluck.",
-          "set": { "arp.mode": "up", "arp.range": 2, "arp.rate": 6.5 }
+          "why": "The arpeggio turns a held chord into a run of single notes. RATE 6.5 (7 notes a second)\n- Arpeggio mode UP: the notes play from the bottom up. Press it again to stop.\n- Arpeggio range 2 octaves: after the first octave the pattern repeats an octave higher.\n- Arpeggio rate 6.5 · 7.01 Hz: a steady sixteenth-note pulse at about 105 BPM.\n- Listen for: a bright saw arpeggio. The next steps soften it into a pluck.",
+          "set": {
+            "arp.mode": "up",
+            "arp.range": 2,
+            "arp.rate": 6.5
+          }
         },
         {
           "title": "A glassy top octave",
           "module": "osc",
-          "why": "VCO-2 an octave above VCO-1 on a pulse wave gives each note a bright, glassy edge.\n- VCO-1 WAVEFORM triangle: a soft, round base.\n- VCO-2 RANGE +12 (4’), WAVEFORM pulse: an octave up, hollow and bright.\n- PULSE WIDTH MOD 3 at MANUAL: the pulse a little narrower than square, for a reedier tone.\n- SOURCE MIX 4: slightly more VCO-1, so the octave sits behind.\n- Listen for: switch VCO-2 back to sawtooth and hear the glass turn to buzz.",
+          "why": "VCO-2 an octave above VCO-1 on a pulse wave gives each note a bright, glassy edge.\n- VCO-1 waveform triangle: a soft, round base.\n- VCO-2 range 24 · +12 st: an octave up, hollow and bright.\n- VCO-2 waveform pulse\n- Pulse width 3 · 30 %: the pulse a little narrower than square, for a reedier tone.\n- Source mix 4 · more VCO-1: slightly more VCO-1, so the octave sits behind.\n- Listen for: switch VCO-2 back to sawtooth and hear the glass turn to buzz.",
           "set": {
             "vco1.wave": "tri",
             "vco2.range": 24,
@@ -126,7 +143,7 @@
         {
           "title": "A soft pluck",
           "module": "filter",
-          "why": "ENV-1 opens the low-pass filter for a moment at the start of every note, which makes each one a pluck.\n- CUT OFF FREQ 4 (about 340 Hz), RES 3 (30 %): dark at rest, with a slight ring.\n- ENV MOD 5 with ENV-1: how far each pluck opens the filter.\n- ENV-1 A 0, D 4.5 (220 ms), S 1, R 4.\n- KEY FOLLOW 7: the top notes of the run stay bright.\n- Listen for: each note now starts bright and settles. Raise RES and the plucks ring more.",
+          "why": "ENV-1 opens the low-pass filter for a moment at the start of every note, which makes each one a pluck.\n- Filter cutoff 4 · 336 Hz\n- Resonance 3 · 30 %: dark at rest, with a slight ring.\n- Filter envelope depth 5 · 50 %: how far each pluck opens the filter.\n- Filter key follow 7 · 84 %: the top notes of the run stay bright.\n- ENV-1 attack 0 · 1 ms\n- ENV-1 decay 4.5 · 220 ms\n- ENV-1 sustain 1 · 10 %\n- ENV-1 release 4 · 150 ms\n- Listen for: each note now starts bright and settles. Raise RES and the plucks ring more.",
           "set": {
             "vcf.cutoff": 4,
             "vcf.res": 3,
@@ -141,8 +158,13 @@
         {
           "title": "Let the notes ring",
           "module": "amp",
-          "why": "ENV-2 sets how each note fades. A short decay to a low sustain with a longer release lets notes overlap into a shimmer.\n- A 0, D 6 (700 ms), S 3 (30 %): each note falls away to a quiet tail.\n- R 6 (700 ms): notes keep ringing after the next one starts.\n- Listen for: the arpeggio blurring softly into itself. Shorten R to 3 for a dry, clipped run.",
-          "set": { "env2.attack": 0, "env2.decay": 6, "env2.sustain": 3, "env2.release": 6 }
+          "why": "ENV-2 sets how each note fades. A short decay to a low sustain with a longer release lets notes overlap into a shimmer.\n- ENV-2 attack 0 · 1 ms\n- ENV-2 decay 6 · 700 ms: notes keep ringing after the next one starts.\n- ENV-2 sustain 3 · 30 %\n- ENV-2 release 6 · 700 ms: each note falls away to a quiet tail.\n- Listen for: the arpeggio blurring softly into itself. Shorten R to 3 for a dry, clipped run.",
+          "set": {
+            "env2.attack": 0,
+            "env2.decay": 6,
+            "env2.sustain": 3,
+            "env2.release": 6
+          }
         }
       ],
       "context": {
@@ -190,26 +212,45 @@
         {
           "title": "Pulse waves on both oscillators",
           "module": "osc",
-          "why": "Pulse waves are softer and hollower than sawtooths, closer to bowed strings.\n- VCO-1 WAVEFORM pulse, VCO-2 WAVEFORM pulse: both oscillators on their pulse waves.\n- FINE TUNE +1 (+10 cents): VCO-2 slightly sharp, so the chord beats gently.\n- Listen for: a reedy, organ-like chord. The next step makes it move.",
-          "set": { "vco1.wave": "pulse", "vco2.wave": "pulse", "vco2.fine": 1, "mix.balance": 5 }
+          "why": "Pulse waves are softer and hollower than sawtooths, closer to bowed strings.\n- VCO-1 waveform pulse\n- VCO-2 waveform pulse: both oscillators on their pulse waves.\n- VCO-2 fine tune 1 · +10 cents: VCO-2 slightly sharp, so the chord beats gently.\n- Source mix 5 · both\n- Listen for: a reedy, organ-like chord. The next step makes it move.",
+          "set": {
+            "vco1.wave": "pulse",
+            "vco2.wave": "pulse",
+            "vco2.fine": 1,
+            "mix.balance": 5
+          }
         },
         {
           "title": "Sweep the widths with the LFO",
           "module": "mod",
-          "why": "Pulse-width modulation (PWM) is the shimmer: the LFO sweeps the width of both pulses back and forth.\n- PULSE WIDTH MOD switch at LFO, slider 6: how far the width swings.\n- LFO RATE 4.5 (about 1 Hz): one sweep a second. Slower drifts; faster warbles.\n- Listen for: the chord swirling while it is held. Switch to MANUAL to hear it go still.",
-          "set": { "pwm.mode": "lfo", "pwm.amount": 6, "lfo.rate": 4.5 }
+          "why": "Pulse-width modulation (PWM) is the shimmer: the LFO sweeps the width of both pulses back and forth.\n- Pulse width source LFO\n- Pulse width 6 · 60 %: how far the width swings.\n- LFO rate 4.5 · 1.01 Hz: one sweep a second. Slower drifts; faster warbles.\n- Listen for: the chord swirling while it is held. Switch to MANUAL to hear it go still.",
+          "set": {
+            "pwm.mode": "lfo",
+            "pwm.amount": 6,
+            "lfo.rate": 4.5
+          }
         },
         {
           "title": "Thin the bottom, soften the top",
           "module": "filter",
-          "why": "The high-pass filter takes away the low end, so the strings do not cloud the bass. The low-pass filter takes the fizz off the top.\n- HPF CUT OFF FREQ 4 (about 180 Hz): a lighter, airier chord.\n- VCF CUT OFF FREQ 7 (about 2.6 kHz) at −12 dB: warm but still bright.\n- KEY FOLLOW 6: high voicings keep their air.\n- Listen for: move the HPF slider up and down and hear the weight of the chord come and go.",
-          "set": { "hpf.cutoff": 4, "vcf.cutoff": 7, "vcf.slope": "12", "vcf.kbd": 6 }
+          "why": "The high-pass filter takes away the low end, so the strings do not cloud the bass. The low-pass filter takes the fizz off the top.\n- High-pass cutoff 4 · 176 Hz: a lighter, airier chord.\n- Filter cutoff 7 · 2.6 kHz: warm but still bright.\n- Filter slope -12dB/OCT\n- Filter key follow 6 · 72 %: high voicings keep their air.\n- Listen for: move the HPF slider up and down and hear the weight of the chord come and go.",
+          "set": {
+            "hpf.cutoff": 4,
+            "vcf.cutoff": 7,
+            "vcf.slope": "12",
+            "vcf.kbd": 6
+          }
         },
         {
           "title": "Swell in, fade out",
           "module": "amp",
-          "why": "ENV-2 makes each chord swell in like a string section and fade over a second or two.\n- A 6.5 (500 ms): a gentle swell.\n- S 10: full level while held.\n- R 7 (1.3 s): chords hang over into the next.\n- Listen for: each new chord rising in while the last one fades.",
-          "set": { "env2.attack": 6.5, "env2.decay": 5, "env2.sustain": 10, "env2.release": 7 }
+          "why": "ENV-2 makes each chord swell in like a string section and fade over a second or two. A 6.5 (500 ms): a gentle swell. S 10: full level while held. R 7 (1.3 s): chords hang over into the next.\n- ENV-2 attack 6.5 · 490 ms\n- ENV-2 decay 5 · 320 ms\n- ENV-2 sustain 10 · 100 %\n- ENV-2 release 7 · 1.3 s\n- Listen for: each new chord rising in while the last one fades.",
+          "set": {
+            "env2.attack": 6.5,
+            "env2.decay": 5,
+            "env2.sustain": 10,
+            "env2.release": 7
+          }
         }
       ],
       "context": {
@@ -255,13 +296,17 @@
         {
           "title": "VCO-2 alone, synced",
           "module": "osc",
-          "why": "With SYNC on VCO-2 restarts every time VCO-1 does, so VCO-1 sets the note and VCO-2’s pitch sets the tone.\n- SYNC ON.\n- SOURCE MIX 10: only VCO-2 is heard; VCO-1 still runs as the clock.\n- VCO-2 RANGE +7: a hard, nasal tone. Near 0 it sounds like a plain saw.\n- Listen for: turn VCO-2 RANGE while holding a note. The note stays; the tone changes.",
-          "set": { "vco2.sync": true, "mix.balance": 10, "vco2.range": 19 }
+          "why": "With SYNC on VCO-2 restarts every time VCO-1 does, so VCO-1 sets the note and VCO-2’s pitch sets the tone.\n- VCO-2 sync on\n- Source mix 10 · more VCO-2: only VCO-2 is heard; VCO-1 still runs as the clock.\n- VCO-2 range 19 · +7 st: a hard, nasal tone. Near 0 it sounds like a plain saw.\n- Listen for: turn VCO-2 RANGE while holding a note. The note stays; the tone changes.",
+          "set": {
+            "vco2.sync": true,
+            "mix.balance": 10,
+            "vco2.range": 19
+          }
         },
         {
           "title": "Sweep VCO-2 with ENV-1",
           "module": "mod",
-          "why": "ENV-1 to VCO-2’s pitch, with sync on, is a sweep of tone.\n- VCO MOD switch at VCO-2: only VCO-2 moves, so the note stays put.\n- ENV MOD 6 (about 2 octaves at the peak): the depth of the sweep.\n- ENV-1 A 0, D 6 (700 ms), S 1.5, R 4.\n- Listen for: a tearing “neow” at the front of each note.",
+          "why": "ENV-1 to VCO-2’s pitch, with sync on, is a sweep of tone. ENV MOD 6 (about 2 octaves at the peak)\n- VCO modulator destination VCO-2: only VCO-2 moves, so the note stays put.\n- VCO modulator ENV-1 depth 6 · +21.6 st: the depth of the sweep.\n- ENV-1 attack 0 · 1 ms\n- ENV-1 decay 6 · 700 ms\n- ENV-1 sustain 1.5 · 15 %\n- ENV-1 release 4 · 150 ms\n- Listen for: a tearing “neow” at the front of each note.",
           "set": {
             "vcomod.target": "vco2",
             "vcomod.env": 6,
@@ -274,7 +319,7 @@
         {
           "title": "Open filter, one voice",
           "module": "mode",
-          "why": "A lead plays one note at a time and slides between them.\n- CUT OFF FREQ 7.5, RES 2: open, with a slight edge.\n- ASSIGN MODE SOLO: one voice, like a mono synth.\n- PORTAMENTO 2.5, switch ON: a short slide between notes.\n- Listen for: the slide between notes, with the sweep starting again on each.",
+          "why": "A lead plays one note at a time and slides between them.\n- Filter cutoff 7.5 · 3.6 kHz\n- Resonance 2 · 20 %: open, with a slight edge.\n- Assign mode SOLO: one voice, like a mono synth.\n- Portamento time 2.5 · 190 ms: a short slide between notes.\n- Portamento switch ON\n- Listen for: the slide between notes, with the sweep starting again on each.",
           "set": {
             "vcf.cutoff": 7.5,
             "vcf.res": 2,
@@ -329,19 +374,25 @@
         {
           "title": "Stack every voice",
           "module": "mode",
-          "why": "UNISON is where the weight comes from: all eight voices on the key you play.\n- ASSIGN MODE UNISON: one note at a time, eight voices deep.\n- Listen for: a thick, slowly churning saw on a low note. Press POLY 1 to compare.",
-          "set": { "assign.mode": "unison" }
+          "why": "UNISON is where the weight comes from: all eight voices on the key you play.\n- Assign mode UNISON: one note at a time, eight voices deep.\n- Listen for: a thick, slowly churning saw on a low note. Press POLY 1 to compare.",
+          "set": {
+            "assign.mode": "unison"
+          }
         },
         {
           "title": "A sub octave",
           "module": "osc",
-          "why": "VCO-1 an octave below VCO-2 puts a sub under the saw.\n- VCO-1 RANGE 16’: an octave down.\n- VCO-1 WAVEFORM square: a hollow, woody body under VCO-2’s saw.\n- Listen for: the bottom filling out.",
-          "set": { "vco1.range": "16", "vco1.wave": "square", "mix.balance": 5 }
+          "why": "VCO-1 an octave below VCO-2 puts a sub under the saw.\n- VCO-1 range 16': an octave down.\n- VCO-1 waveform square: a hollow, woody body under VCO-2’s saw.\n- Source mix 5 · both\n- Listen for: the bottom filling out.",
+          "set": {
+            "vco1.range": "16",
+            "vco1.wave": "square",
+            "mix.balance": 5
+          }
         },
         {
           "title": "A round thump",
           "module": "filter",
-          "why": "The filter rests dark and ENV-1 opens it at the front of each note.\n- CUT OFF FREQ 3.5 (about 240 Hz), RES 2.5.\n- ENV MOD 5 from ENV-1: A 0, D 4.5 (220 ms), S 1, R 3.\n- Listen for: a “dum” on every note. Sweep ENV-1 D for a tighter or longer thump.",
+          "why": "The filter rests dark and ENV-1 opens it at the front of each note.\n- Filter cutoff 3.5 · 239 Hz\n- Resonance 2.5 · 25 %\n- Filter envelope depth 5 · 50 %\n- ENV-1 attack 0 · 1 ms\n- ENV-1 decay 4.5 · 220 ms\n- ENV-1 sustain 1 · 10 %\n- ENV-1 release 3 · 67 ms\n- Listen for: a “dum” on every note. Sweep ENV-1 D for a tighter or longer thump.",
           "set": {
             "vcf.cutoff": 3.5,
             "vcf.res": 2.5,
@@ -355,8 +406,13 @@
         {
           "title": "Tight loudness",
           "module": "amp",
-          "why": "Bass notes should hit at once and stop clean.\n- ENV-2 A 0, D 5, S 9, R 2.5 (45 ms).\n- Listen for: clear gaps between the eighth notes. Raise R and the line goes soft.",
-          "set": { "env2.attack": 0, "env2.decay": 5, "env2.sustain": 9, "env2.release": 2.5 }
+          "why": "Bass notes should hit at once and stop clean.\n- ENV-2 attack 0 · 1 ms\n- ENV-2 decay 5 · 320 ms\n- ENV-2 sustain 9 · 90 %\n- ENV-2 release 2.5 · 45 ms\n- Listen for: clear gaps between the eighth notes. Raise R and the line goes soft.",
+          "set": {
+            "env2.attack": 0,
+            "env2.decay": 5,
+            "env2.sustain": 9,
+            "env2.release": 2.5
+          }
         }
       ],
       "context": {
@@ -365,7 +421,11 @@
         "env1.decay": "In this sound: the length of the thump."
       },
       "tweaks": [
-        { "id": "vcf.res", "try": "Raise to 6", "hear": "Each note gets a rubbery squelch." },
+        {
+          "id": "vcf.res",
+          "try": "Raise to 6",
+          "hear": "Each note gets a rubbery squelch."
+        },
         {
           "id": "vcf.slope",
           "try": "Switch to −12 dB/OCT",
@@ -398,19 +458,26 @@
         {
           "title": "VCO-1 alone, as a sine-like tone",
           "module": "osc",
-          "why": "The bell starts as a plain tone from VCO-1; VCO-2 will only be heard through the cross modulation.\n- VCO-1 WAVEFORM triangle: soft and pure.\n- SOURCE MIX 0: only VCO-1 goes to the filter.\n- Listen for: a plain flute-like tone.",
-          "set": { "vco1.wave": "tri", "mix.balance": 0 }
+          "why": "The bell starts as a plain tone from VCO-1; VCO-2 will only be heard through the cross modulation.\n- VCO-1 waveform triangle: soft and pure.\n- Source mix 0 · more VCO-1: only VCO-1 goes to the filter.\n- Listen for: a plain flute-like tone.",
+          "set": {
+            "vco1.wave": "tri",
+            "mix.balance": 0
+          }
         },
         {
           "title": "Cross modulation for the clang",
           "module": "osc",
-          "why": "CROSS MOD is frequency modulation: VCO-2 wobbles VCO-1’s pitch hundreds of times a second, which turns into new overtones. A non-octave tuning makes them inharmonic, like metal.\n- VCO-2 WAVEFORM sine, RANGE +19 (an octave and a fifth up, 4’ + 7).\n- CROSS MOD 4.5 (45 %): bright and metallic. More turns into a clang; less, a soft chime.\n- Listen for: turn CROSS MOD up slowly and hear the tone turn from flute to bell.",
-          "set": { "vco2.wave": "sine", "vco2.range": 31, "vco1.xmod": 4.5 }
+          "why": "CROSS MOD is frequency modulation: VCO-2 wobbles VCO-1’s pitch hundreds of times a second, which turns into new overtones. A non-octave tuning makes them inharmonic, like metal. VCO-2 WAVEFORM sine, RANGE +19 (an octave and a fifth up, 4’ + 7).\n- VCO-2 waveform sine\n- VCO-2 range 31 · +19 st\n- Cross mod 4.5 · 45 %: bright and metallic. More turns into a clang; less, a soft chime.\n- Listen for: turn CROSS MOD up slowly and hear the tone turn from flute to bell.",
+          "set": {
+            "vco2.wave": "sine",
+            "vco2.range": 31,
+            "vco1.xmod": 4.5
+          }
         },
         {
           "title": "Strike and ring",
           "module": "amp",
-          "why": "A bell is struck and then rings away, with no sustain.\n- ENV-2 A 0, D 8 (2.6 s), S 0, R 7.\n- KEY FOLLOW ON (ENV-2): high notes die sooner, low ones ring on.\n- CUT OFF FREQ 8.5: the filter stays open.\n- Listen for: the low chord ringing much longer than the high notes.",
+          "why": "A bell is struck and then rings away, with no sustain. KEY FOLLOW ON (ENV-2): high notes die sooner, low ones ring on.\n- ENV-2 attack 0 · 1 ms\n- ENV-2 decay 8 · 2.6 s\n- ENV-2 sustain 0 · 0 %\n- ENV-2 release 7 · 1.3 s\n- ENV-2 key follow on\n- Filter cutoff 8.5 · 7.2 kHz: the filter stays open.\n- Listen for: the low chord ringing much longer than the high notes.",
           "set": {
             "env2.attack": 0,
             "env2.decay": 8,
@@ -470,13 +537,18 @@
         {
           "title": "Saw and an octave pulse",
           "module": "osc",
-          "why": "A sawtooth gives body, and a pulse an octave above gives a glassy top.\n- VCO-2 RANGE +12 (4’), WAVEFORM pulse.\n- PULSE WIDTH MOD 4 at MANUAL: a little narrower than square, reedier.\n- SOURCE MIX 4: VCO-1 a little ahead of VCO-2.\n- Listen for: a bright, hollow chord. Turn SOURCE MIX right to hear the octave come forward.",
-          "set": { "vco2.range": 24, "vco2.wave": "pulse", "pwm.amount": 4, "mix.balance": 4 }
+          "why": "A sawtooth gives body, and a pulse an octave above gives a glassy top.\n- VCO-2 range 24 · +12 st\n- VCO-2 waveform pulse\n- Pulse width 4 · 40 %: a little narrower than square, reedier.\n- Source mix 4 · more VCO-1: VCO-1 a little ahead of VCO-2.\n- Listen for: a bright, hollow chord. Turn SOURCE MIX right to hear the octave come forward.",
+          "set": {
+            "vco2.range": 24,
+            "vco2.wave": "pulse",
+            "pwm.amount": 4,
+            "mix.balance": 4
+          }
         },
         {
           "title": "A snapping filter",
           "module": "filter",
-          "why": "The filter rests fairly dark and ENV-1 snaps it open for a moment at the start of each chord.\n- CUT OFF FREQ 5 (about 660 Hz), RES 2.\n- ENV MOD 5 from ENV-1: A 0, D 3.5 (100 ms), S 2, R 3.\n- Listen for: a bright “tick” at the front of each chord.",
+          "why": "The filter rests fairly dark and ENV-1 snaps it open for a moment at the start of each chord.\n- Filter cutoff 5 · 663 Hz\n- Resonance 2 · 20 %\n- Filter envelope depth 5 · 50 %\n- ENV-1 attack 0 · 1 ms\n- ENV-1 decay 3.5 · 100 ms\n- ENV-1 sustain 2 · 20 %\n- ENV-1 release 3 · 67 ms\n- Listen for: a bright “tick” at the front of each chord.",
           "set": {
             "vcf.cutoff": 5,
             "vcf.res": 2,
@@ -490,7 +562,7 @@
         {
           "title": "Make it a stab",
           "module": "amp",
-          "why": "With no sustain the chord dies away on its own, so held chords still come out as stabs.\n- ENV-2 A 0, D 4.5 (220 ms), S 0, R 3.5 (100 ms).\n- VCA LEVEL 10: stabs this short need a little more level.\n- Listen for: tight chords that leave room between them. Raise D for a longer, ringing chord.",
+          "why": "With no sustain the chord dies away on its own, so held chords still come out as stabs.\n- ENV-2 attack 0 · 1 ms\n- ENV-2 decay 4.5 · 220 ms\n- ENV-2 sustain 0 · 0 %\n- ENV-2 release 3.5 · 100 ms\n- VCA level 10 · 100 %: stabs this short need a little more level.\n- Listen for: tight chords that leave room between them. Raise D for a longer, ringing chord.",
           "set": {
             "env2.attack": 0,
             "env2.decay": 4.5,
@@ -510,7 +582,11 @@
           "try": "Move between 3.5 and 6",
           "hear": "From a clipped tick to a ringing chord."
         },
-        { "id": "mix.balance", "try": "Turn to 8", "hear": "The glassy octave takes over." }
+        {
+          "id": "mix.balance",
+          "try": "Turn to 8",
+          "hear": "The glassy octave takes over."
+        }
       ]
     },
     {
@@ -540,26 +616,43 @@
         {
           "title": "Two detuned sawtooths, an octave apart",
           "module": "osc",
-          "why": "Two saws an octave apart and slightly detuned give a wide, bright source.\n- VCO-2 RANGE +12, FINE TUNE +1.2.\n- Listen for: a bright, moving chord.",
-          "set": { "vco2.range": 24, "vco2.fine": 1.2, "mix.balance": 5 }
+          "why": "Two saws an octave apart and slightly detuned give a wide, bright source.\n- VCO-2 range 24 · +12 st\n- VCO-2 fine tune 1.2 · +12 cents\n- Source mix 5 · both\n- Listen for: a bright, moving chord.",
+          "set": {
+            "vco2.range": 24,
+            "vco2.fine": 1.2,
+            "mix.balance": 5
+          }
         },
         {
           "title": "Take the body away",
           "module": "filter",
-          "why": "The high-pass filter cuts the low end, leaving only the air on top.\n- HPF CUT OFF FREQ 6 (about 430 Hz): the chord loses its weight.\n- VCF CUT OFF FREQ 7 at −12 dB: the top is softened a little.\n- Listen for: move the HPF slider between 0 and 7 and hear the chord go from full to thin and glassy.",
-          "set": { "hpf.cutoff": 6, "vcf.cutoff": 7, "vcf.slope": "12" }
+          "why": "The high-pass filter cuts the low end, leaving only the air on top.\n- High-pass cutoff 6 · 426 Hz: the chord loses its weight.\n- Filter cutoff 7 · 2.6 kHz: the top is softened a little.\n- Filter slope -12dB/OCT\n- Listen for: move the HPF slider between 0 and 7 and hear the chord go from full to thin and glassy.",
+          "set": {
+            "hpf.cutoff": 6,
+            "vcf.cutoff": 7,
+            "vcf.slope": "12"
+          }
         },
         {
           "title": "A vibrato that grows in",
           "module": "lfo",
-          "why": "The LFO adds a slow vibrato, and DELAY TIME holds it back for the first part of each chord.\n- VCO MOD LFO 0.7 (about a quarter of a semitone), both VCOs.\n- LFO RATE 6 (2.8 Hz): a slow, singing wobble.\n- DELAY TIME 5 (1.4 s): plain at first, then the vibrato fades in.\n- Listen for: each chord starting still and beginning to sway after a second.",
-          "set": { "vcomod.lfo": 0.7, "lfo.rate": 6, "lfo.delay": 5 }
+          "why": "The LFO adds a slow vibrato, and DELAY TIME holds it back for the first part of each chord. VCO MOD LFO 0.7 (about a quarter of a semitone), both VCOs.\n- VCO modulator LFO depth 0.7 · +0.2 st\n- LFO rate 6 · 2.76 Hz: a slow, singing wobble.\n- LFO delay time 5 · 1.4 s: plain at first, then the vibrato fades in.\n- Listen for: each chord starting still and beginning to sway after a second.",
+          "set": {
+            "vcomod.lfo": 0.7,
+            "lfo.rate": 6,
+            "lfo.delay": 5
+          }
         },
         {
           "title": "Slow swell and fade",
           "module": "amp",
-          "why": "Slow envelopes keep the pad soft.\n- ENV-2 A 6 (350 ms), S 10, R 7.5 (1.9 s).\n- Listen for: chords overlapping as they fade.",
-          "set": { "env2.attack": 6, "env2.decay": 5, "env2.sustain": 10, "env2.release": 7.5 }
+          "why": "Slow envelopes keep the pad soft.\n- ENV-2 attack 6 · 350 ms\n- ENV-2 decay 5 · 320 ms\n- ENV-2 sustain 10 · 100 %\n- ENV-2 release 7.5 · 1.9 s\n- Listen for: chords overlapping as they fade.",
+          "set": {
+            "env2.attack": 6,
+            "env2.decay": 5,
+            "env2.sustain": 10,
+            "env2.release": 7.5
+          }
         }
       ],
       "context": {
@@ -604,13 +697,18 @@
         {
           "title": "A wide, open chord",
           "module": "osc",
-          "why": "Two detuned saws and an open filter give a bright chord for the envelope to work on.\n- FINE TUNE −1 (−10 cents).\n- CUT OFF FREQ 7.5 (about 3.6 kHz), RES 3.\n- Listen for: a bright, slightly beating chord.",
-          "set": { "vco2.fine": -1, "vcf.cutoff": 7.5, "vcf.res": 3, "mix.balance": 5 }
+          "why": "Two detuned saws and an open filter give a bright chord for the envelope to work on.\n- VCO-2 fine tune −1 · -10 cents\n- Filter cutoff 7.5 · 3.6 kHz\n- Resonance 3 · 30 %\n- Source mix 5 · both\n- Listen for: a bright, slightly beating chord.",
+          "set": {
+            "vco2.fine": -1,
+            "vcf.cutoff": 7.5,
+            "vcf.res": 3,
+            "mix.balance": 5
+          }
         },
         {
           "title": "Turn ENV-1 upside down",
           "module": "env",
-          "why": "POLARITY inverted makes ENV-1 close the filter as it rises, instead of opening it.\n- POLARITY inverted.\n- ENV MOD 6 from ENV-1: how far it closes.\n- ENV-1 A 7.5 (1 s), D 7, S 6, R 7.5: slow, so the darkening is a gradual swell.\n- Listen for: each chord dimming over a second, then opening again after you let go.",
+          "why": "POLARITY inverted makes ENV-1 close the filter as it rises, instead of opening it.\n- ENV-1 polarity Inverted\n- Filter envelope depth 6 · 60 %: how far it closes.\n- ENV-1 attack 7.5 · 990 ms: slow, so the darkening is a gradual swell.\n- ENV-1 decay 7 · 1.3 s\n- ENV-1 sustain 6 · 60 %\n- ENV-1 release 7.5 · 1.9 s\n- Listen for: each chord dimming over a second, then opening again after you let go.",
           "set": {
             "env1.polarity": "inverted",
             "vcf.env": 6,
@@ -623,8 +721,13 @@
         {
           "title": "Let it ring on",
           "module": "amp",
-          "why": "A long release lets you hear the filter opening again after the keys are up.\n- ENV-2 A 3, S 10, R 8 (2.6 s).\n- Listen for: the bright bloom in the tail of every chord.",
-          "set": { "env2.attack": 3, "env2.decay": 5, "env2.sustain": 10, "env2.release": 8 }
+          "why": "A long release lets you hear the filter opening again after the keys are up.\n- ENV-2 attack 3 · 29 ms\n- ENV-2 decay 5 · 320 ms\n- ENV-2 sustain 10 · 100 %\n- ENV-2 release 8 · 2.6 s\n- Listen for: the bright bloom in the tail of every chord.",
+          "set": {
+            "env2.attack": 3,
+            "env2.decay": 5,
+            "env2.sustain": 10,
+            "env2.release": 8
+          }
         }
       ],
       "context": {
@@ -637,7 +740,11 @@
           "try": "Switch back to normal",
           "hear": "The chords now open as they are held: an ordinary slow sweep."
         },
-        { "id": "env1.attack", "try": "Set to 4", "hear": "The chord ducks dark almost at once." }
+        {
+          "id": "env1.attack",
+          "try": "Set to 4",
+          "hear": "The chord ducks dark almost at once."
+        }
       ]
     },
     {
@@ -649,30 +756,44 @@
       "level": 1,
       "blurb": "Gusting wind made from noise, a resonant filter and a slow, wandering LFO.",
       "how": "VCO-2 is switched to NOISE and the mix turned all the way over to it. A resonant filter picks a band out of the noise, and the LFO on RANDOM moves the cutoff about slowly, so the wind rises and falls.",
-      "phrase": { "bpm": 60, "loop": true, "steps": [[0, 48, 7.8]] },
+      "phrase": {
+        "bpm": 60,
+        "loop": true,
+        "steps": [[0, 48, 7.8]]
+      },
       "steps": [
         {
           "title": "Noise instead of a tone",
           "module": "osc",
-          "why": "VCO-2’s NOISE setting turns it into a noise source.\n- VCO-2 WAVEFORM noise, SOURCE MIX 10: only noise reaches the filter.\n- Listen for: a steady hiss on any key.",
-          "set": { "vco2.wave": "noise", "mix.balance": 10 }
+          "why": "VCO-2’s NOISE setting turns it into a noise source.\n- VCO-2 waveform noise\n- Source mix 10 · more VCO-2: only noise reaches the filter.\n- Listen for: a steady hiss on any key.",
+          "set": {
+            "vco2.wave": "noise",
+            "mix.balance": 10
+          }
         },
         {
           "title": "A whistling band",
           "module": "filter",
-          "why": "High resonance makes the filter ring at its cutoff, so the noise whistles like wind.\n- CUT OFF FREQ 5.5 (about 930 Hz), RES 8, −24 dB.\n- Listen for: a hollow, whistling hiss.",
-          "set": { "vcf.cutoff": 5.5, "vcf.res": 8 }
+          "why": "High resonance makes the filter ring at its cutoff, so the noise whistles like wind. CUT OFF FREQ 5.5 (about 930 Hz), RES 8, −24 dB.\n- Filter cutoff 5.5 · 933 Hz\n- Resonance 8 · 80 %\n- Listen for: a hollow, whistling hiss.",
+          "set": {
+            "vcf.cutoff": 5.5,
+            "vcf.res": 8
+          }
         },
         {
           "title": "Gusts from the LFO",
           "module": "lfo",
-          "why": "The LFO moves the cutoff, and RANDOM makes each gust different.\n- LFO WAVE FORM random, RATE 2.5 (0.27 Hz): a new gust every few seconds.\n- VCF LFO MOD 6: how far the gusts move the filter.\n- Listen for: the whistle sliding up and down at random.",
-          "set": { "lfo.wave": "random", "lfo.rate": 2.5, "vcf.lfo": 6 }
+          "why": "The LFO moves the cutoff, and RANDOM makes each gust different.\n- LFO waveform random: a new gust every few seconds.\n- LFO rate 2.5 · 0.27 Hz\n- Filter LFO depth 6 · 60 %: how far the gusts move the filter.\n- Listen for: the whistle sliding up and down at random.",
+          "set": {
+            "lfo.wave": "random",
+            "lfo.rate": 2.5,
+            "vcf.lfo": 6
+          }
         },
         {
           "title": "Fade in and out",
           "module": "amp",
-          "why": "Slow envelopes keep the wind from starting and stopping abruptly.\n- ENV-2 A 7.5 (1 s), S 10, R 8.\n- VCA LEVEL 10 and VOLUME 9: a narrow band of noise is quiet, so both are turned up.\n- Listen for: the wind rising in and dying away.",
+          "why": "Slow envelopes keep the wind from starting and stopping abruptly. ENV-2 A 7.5 (1 s), S 10, R 8.\n- ENV-2 attack 7.5 · 990 ms\n- ENV-2 decay 5 · 320 ms\n- ENV-2 sustain 10 · 100 %\n- ENV-2 release 8 · 2.6 s\n- VCA level 10 · 100 %\n- VOLUME 9 · 90 %: a narrow band of noise is quiet, so both are turned up.\n- Listen for: the wind rising in and dying away.",
           "set": {
             "env2.attack": 7.5,
             "env2.decay": 5,
@@ -693,7 +814,11 @@
           "try": "Lower to 3",
           "hear": "A softer rush, like surf rather than wind."
         },
-        { "id": "lfo.wave", "try": "Set to sine", "hear": "Even, regular waves instead of gusts." }
+        {
+          "id": "lfo.wave",
+          "try": "Set to sine",
+          "hear": "Even, regular waves instead of gusts."
+        }
       ]
     },
     {
@@ -717,20 +842,30 @@
         {
           "title": "A resonant, closed filter",
           "module": "filter",
-          "why": "High resonance makes every cutoff jump ring.\n- CUT OFF FREQ 4 (about 340 Hz), RES 7.\n- Listen for: a dark note with a ringing edge.",
-          "set": { "vcf.cutoff": 4, "vcf.res": 7, "mix.balance": 5 }
+          "why": "High resonance makes every cutoff jump ring.\n- Filter cutoff 4 · 336 Hz\n- Resonance 7 · 70 %\n- Source mix 5 · both\n- Listen for: a dark note with a ringing edge.",
+          "set": {
+            "vcf.cutoff": 4,
+            "vcf.res": 7,
+            "mix.balance": 5
+          }
         },
         {
           "title": "Random steps on the cutoff",
           "module": "lfo",
-          "why": "The RANDOM shape picks a new level every cycle; at this rate that is a new bubble about eight times a second.\n- LFO WAVE FORM random, RATE 7.5 (7.5 Hz).\n- VCF LFO MOD 7: wide jumps.\n- Listen for: a stream of bubbling, pitched blips.",
-          "set": { "lfo.wave": "random", "lfo.rate": 7.5, "vcf.lfo": 7 }
+          "why": "The RANDOM shape picks a new level every cycle; at this rate that is a new bubble about eight times a second.\n- LFO waveform random\n- LFO rate 7.5 · 7.52 Hz\n- Filter LFO depth 7 · 70 %: wide jumps.\n- Listen for: a stream of bubbling, pitched blips.",
+          "set": {
+            "lfo.wave": "random",
+            "lfo.rate": 7.5,
+            "vcf.lfo": 7
+          }
         },
         {
           "title": "Track the keyboard",
           "module": "filter",
-          "why": "With key follow, the bubbles move with the note you play.\n- KEY FOLLOW 8 (96 %).\n- Listen for: the bubbles shifting up when the second note plays.",
-          "set": { "vcf.kbd": 8 }
+          "why": "With key follow, the bubbles move with the note you play.\n- Filter key follow 8 · 96 %\n- Listen for: the bubbles shifting up when the second note plays.",
+          "set": {
+            "vcf.kbd": 8
+          }
         }
       ],
       "context": {
@@ -743,7 +878,11 @@
           "try": "Move between 5 and 9",
           "hear": "From slow drips to a fizzing stream."
         },
-        { "id": "vcf.res", "try": "Raise to 9", "hear": "Each step rings like a struck tube." }
+        {
+          "id": "vcf.res",
+          "try": "Raise to 9",
+          "hear": "Each step rings like a struck tube."
+        }
       ]
     },
     {
@@ -773,13 +912,18 @@
         {
           "title": "A soft square",
           "module": "osc",
-          "why": "A square on VCO-1 and a pure sine an octave up give a woody tone.\n- VCO-1 WAVEFORM square, VCO-2 WAVEFORM sine, RANGE +12: a pure octave on top.\n- Listen for: a hollow, organ-like tone.",
-          "set": { "vco1.wave": "square", "vco2.wave": "sine", "vco2.range": 24, "mix.balance": 5 }
+          "why": "A square on VCO-1 and a pure sine an octave up give a woody tone.\n- VCO-1 waveform square\n- VCO-2 waveform sine: a pure octave on top.\n- VCO-2 range 24 · +12 st\n- Source mix 5 · both\n- Listen for: a hollow, organ-like tone.",
+          "set": {
+            "vco1.wave": "square",
+            "vco2.wave": "sine",
+            "vco2.range": 24,
+            "mix.balance": 5
+          }
         },
         {
           "title": "Pluck the filter",
           "module": "filter",
-          "why": "ENV-1 opens the filter at each note and lets it fall.\n- CUT OFF FREQ 3.5, ENV MOD 6 from ENV-1, A 0, D 5 (320 ms), S 0, R 4.\n- KEY FOLLOW 8: high notes keep their brightness.\n- Listen for: each note starting bright and mellowing.",
+          "why": "ENV-1 opens the filter at each note and lets it fall.\n- Filter cutoff 3.5 · 239 Hz\n- Filter envelope depth 6 · 60 %\n- Filter key follow 8 · 96 %: high notes keep their brightness.\n- ENV-1 attack 0 · 1 ms\n- ENV-1 decay 5 · 320 ms\n- ENV-1 sustain 0 · 0 %\n- ENV-1 release 4 · 150 ms\n- Listen for: each note starting bright and mellowing.",
           "set": {
             "vcf.cutoff": 3.5,
             "vcf.env": 6,
@@ -793,14 +937,22 @@
         {
           "title": "Notes that die away",
           "module": "amp",
-          "why": "No sustain on ENV-2 makes each note a pluck.\n- ENV-2 A 0, D 7 (1.3 s), S 0, R 5.\n- Listen for: notes fading on their own.",
-          "set": { "env2.attack": 0, "env2.decay": 7, "env2.sustain": 0, "env2.release": 5 }
+          "why": "No sustain on ENV-2 makes each note a pluck.\n- ENV-2 attack 0 · 1 ms\n- ENV-2 decay 7 · 1.3 s\n- ENV-2 sustain 0 · 0 %\n- ENV-2 release 5 · 320 ms\n- Listen for: notes fading on their own.",
+          "set": {
+            "env2.attack": 0,
+            "env2.decay": 7,
+            "env2.sustain": 0,
+            "env2.release": 5
+          }
         },
         {
           "title": "Faster at the top",
           "module": "env",
-          "why": "KEY FOLLOW on both envelopes shortens them as you go up.\n- ENV-1 KEY FOLLOW ON, ENV-2 KEY FOLLOW ON.\n- Listen for: the low notes ringing much longer than the high ones in the rising run.",
-          "set": { "env1.kf": true, "env2.kf": true }
+          "why": "KEY FOLLOW on both envelopes shortens them as you go up.\n- ENV-1 key follow on\n- ENV-2 key follow on\n- Listen for: the low notes ringing much longer than the high ones in the rising run.",
+          "set": {
+            "env1.kf": true,
+            "env2.kf": true
+          }
         }
       ],
       "context": {
@@ -813,7 +965,11 @@
           "try": "Switch OFF",
           "hear": "Every note now rings for the same time, top or bottom."
         },
-        { "id": "vcf.env", "try": "Raise to 8", "hear": "A sharper, brighter pluck." }
+        {
+          "id": "vcf.env",
+          "try": "Raise to 8",
+          "hear": "A sharper, brighter pluck."
+        }
       ]
     },
     {
@@ -841,19 +997,28 @@
         {
           "title": "A reedy VCO-1 alone",
           "module": "osc",
-          "why": "VCO-1 on a pulse wave is the organ tone; VCO-2 is taken out of the mix.\n- VCO-1 WAVEFORM pulse, PULSE WIDTH MOD 3 at MANUAL.\n- SOURCE MIX 0.\n- Listen for: a plain, reedy chord.",
-          "set": { "vco1.wave": "pulse", "pwm.amount": 3, "mix.balance": 0 }
+          "why": "VCO-1 on a pulse wave is the organ tone; VCO-2 is taken out of the mix.\n- VCO-1 waveform pulse\n- Pulse width 3 · 30 %\n- Source mix 0 · more VCO-1\n- Listen for: a plain, reedy chord.",
+          "set": {
+            "vco1.wave": "pulse",
+            "pwm.amount": 3,
+            "mix.balance": 0
+          }
         },
         {
           "title": "VCO-2 as a modulator",
           "module": "osc",
-          "why": "LOW FREQ drops VCO-2 to a few cycles a second, and CROSS MOD lets it move VCO-1.\n- VCO-2 NORMAL/LOW FREQ at LOW FREQ, WAVEFORM sine, RANGE 22 (about 3.6 Hz).\n- CROSS MOD 2.5: a gentle wobble. More turns it into a siren.\n- Listen for: a fast, even vibrato on every note.",
-          "set": { "vco2.lowFreq": true, "vco2.wave": "sine", "vco2.range": 22, "vco1.xmod": 2.5 }
+          "why": "LOW FREQ drops VCO-2 to a few cycles a second, and CROSS MOD lets it move VCO-1. VCO-2 NORMAL/LOW FREQ at LOW FREQ, WAVEFORM sine, RANGE 22 (about 3.6 Hz).\n- VCO-2 low frequency on\n- VCO-2 waveform sine\n- VCO-2 range 22 · +10 st\n- Cross mod 2.5 · 25 %: a gentle wobble. More turns it into a siren.\n- Listen for: a fast, even vibrato on every note.",
+          "set": {
+            "vco2.lowFreq": true,
+            "vco2.wave": "sine",
+            "vco2.range": 22,
+            "vco1.xmod": 2.5
+          }
         },
         {
           "title": "Organ envelopes",
           "module": "amp",
-          "why": "An organ is on or off.\n- ENV-2 A 0.5, S 10, R 2.5. CUT OFF FREQ 7.\n- Listen for: clean starts and stops.",
+          "why": "An organ is on or off.\n- ENV-2 attack 0.5 · 2 ms\n- ENV-2 decay 4 · 150 ms\n- ENV-2 sustain 10 · 100 %\n- ENV-2 release 2.5 · 45 ms\n- Filter cutoff 7 · 2.6 kHz\n- Listen for: clean starts and stops.",
           "set": {
             "env2.attack": 0.5,
             "env2.decay": 4,
@@ -873,7 +1038,11 @@
           "try": "Turn it down to 10, then up to 34",
           "hear": "A slow wobble, then a fast flutter."
         },
-        { "id": "vco1.xmod", "try": "Raise to 6", "hear": "A wide, sci-fi siren." }
+        {
+          "id": "vco1.xmod",
+          "try": "Raise to 6",
+          "hear": "A wide, sci-fi siren."
+        }
       ]
     },
     {
@@ -901,20 +1070,35 @@
         {
           "title": "One voice, sliding",
           "module": "mode",
-          "why": "A lead plays one note at a time.\n- ASSIGN MODE SOLO.\n- PORTAMENTO 3.5 (370 ms), switch ON.\n- Listen for: each note sliding into the next.",
-          "set": { "assign.mode": "solo", "glide.time": 3.5, "glide.mode": "on" }
+          "why": "A lead plays one note at a time.\n- Assign mode SOLO\n- Portamento time 3.5 · 370 ms\n- Portamento switch ON\n- Listen for: each note sliding into the next.",
+          "set": {
+            "assign.mode": "solo",
+            "glide.time": 3.5,
+            "glide.mode": "on"
+          }
         },
         {
           "title": "A warm saw tone",
           "module": "filter",
-          "why": "Two saws a fifth apart, softened by the filter, give a singing tone.\n- VCO-2 RANGE +7, SOURCE MIX 3.\n- CUT OFF FREQ 6 (about 1.3 kHz), RES 3, KEY FOLLOW 6.\n- Listen for: a full, slightly vocal lead.",
-          "set": { "vco2.range": 19, "mix.balance": 3, "vcf.cutoff": 6, "vcf.res": 3, "vcf.kbd": 6 }
+          "why": "Two saws a fifth apart, softened by the filter, give a singing tone.\n- VCO-2 range 19 · +7 st\n- Source mix 3 · more VCO-1\n- Filter cutoff 6 · 1.3 kHz\n- Resonance 3 · 30 %\n- Filter key follow 6 · 72 %\n- Listen for: a full, slightly vocal lead.",
+          "set": {
+            "vco2.range": 19,
+            "mix.balance": 3,
+            "vcf.cutoff": 6,
+            "vcf.res": 3,
+            "vcf.kbd": 6
+          }
         },
         {
           "title": "Vibrato that rises",
           "module": "mod",
-          "why": "The performance LFO is a second, sine LFO for playing vibrato.\n- LFO MODULATION on, VCO MOD switch ON.\n- LFO MOD VCO 4: a moderate vibrato.\n- RISE TIME 6 (about 0.9 s): it fades in after each new note.\n- Listen for: long notes blooming into vibrato. Turn the button off to compare.",
-          "set": { "plfo.on": true, "plfo.vco": true, "plfo.vcoDepth": 4, "plfo.rise": 6 }
+          "why": "The performance LFO is a second, sine LFO for playing vibrato. RISE TIME 6 (about 0.9 s)\n- Performance LFO on lit\n- Performance LFO to the VCOs on\n- Performance vibrato depth 4 · 40 %: a moderate vibrato.\n- Performance LFO rise time 6 · 930 ms: it fades in after each new note.\n- Listen for: long notes blooming into vibrato. Turn the button off to compare.",
+          "set": {
+            "plfo.on": true,
+            "plfo.vco": true,
+            "plfo.vcoDepth": 4,
+            "plfo.rise": 6
+          }
         }
       ],
       "context": {
@@ -922,8 +1106,16 @@
         "glide.time": "In this sound: the slide between notes."
       },
       "tweaks": [
-        { "id": "plfo.vcoDepth", "try": "Raise to 8", "hear": "A wide, operatic vibrato." },
-        { "id": "glide.time", "try": "Set to 6", "hear": "Slow, swooping slides between notes." }
+        {
+          "id": "plfo.vcoDepth",
+          "try": "Raise to 8",
+          "hear": "A wide, operatic vibrato."
+        },
+        {
+          "id": "glide.time",
+          "try": "Set to 6",
+          "hear": "Slow, swooping slides between notes."
+        }
       ]
     },
     {
@@ -951,7 +1143,7 @@
         {
           "title": "Soft waves",
           "module": "osc",
-          "why": "Triangle and sine have few harmonics: a mellow, rounded tone.\n- VCO-1 WAVEFORM triangle, VCO-2 WAVEFORM sine, RANGE +12.\n- CUT OFF FREQ 6.5.\n- Listen for: a soft, bell-like chord.",
+          "why": "Triangle and sine have few harmonics: a mellow, rounded tone.\n- VCO-1 waveform triangle\n- VCO-2 waveform sine\n- VCO-2 range 24 · +12 st\n- Filter cutoff 6.5 · 1.8 kHz\n- Source mix 5 · both\n- Listen for: a soft, bell-like chord.",
           "set": {
             "vco1.wave": "tri",
             "vco2.wave": "sine",
@@ -963,7 +1155,7 @@
         {
           "title": "A piano-like fade",
           "module": "amp",
-          "why": "Notes fade slowly while held, faster at the top.\n- ENV-2 A 0.5, D 8 (2.6 s), S 3, R 5. KEY FOLLOW ON.\n- Listen for: chords fading to a quiet tail.",
+          "why": "Notes fade slowly while held, faster at the top.\n- ENV-2 attack 0.5 · 2 ms\n- ENV-2 decay 8 · 2.6 s\n- ENV-2 sustain 3 · 30 %\n- ENV-2 release 5 · 320 ms\n- ENV-2 key follow on\n- Listen for: chords fading to a quiet tail.",
           "set": {
             "env2.attack": 0.5,
             "env2.decay": 8,
@@ -975,8 +1167,11 @@
         {
           "title": "Tremolo",
           "module": "amp",
-          "why": "The LFO dips the volume up and down.\n- VCA LFO MOD at 2.\n- LFO RATE 6 (2.8 Hz), sine.\n- Listen for: a gentle, regular pulsing. Step 3 is deeper; 0 is off.",
-          "set": { "vca.lfo": 2, "lfo.rate": 6 }
+          "why": "The LFO dips the volume up and down. LFO RATE 6 (2.8 Hz), sine.\n- Tremolo depth 2\n- LFO rate 6 · 2.76 Hz\n- Listen for: a gentle, regular pulsing. Step 3 is deeper; 0 is off.",
+          "set": {
+            "vca.lfo": 2,
+            "lfo.rate": 6
+          }
         }
       ],
       "context": {
@@ -1023,7 +1218,7 @@
         {
           "title": "Pulses in SOLO",
           "module": "osc",
-          "why": "Both oscillators on pulse, one voice.\n- VCO-1 and VCO-2 WAVEFORM pulse, VCO-1 RANGE 16’.\n- ASSIGN MODE SOLO.\n- Listen for: a hollow, heavy bass.",
+          "why": "Both oscillators on pulse, one voice.\n- VCO-1 waveform pulse\n- VCO-2 waveform pulse\n- VCO-1 range 16'\n- Assign mode SOLO\n- Source mix 5 · both\n- Listen for: a hollow, heavy bass.",
           "set": {
             "vco1.wave": "pulse",
             "vco2.wave": "pulse",
@@ -1035,7 +1230,7 @@
         {
           "title": "Sweep the width with ENV-1",
           "module": "mod",
-          "why": "At ENV-1, the PULSE WIDTH MOD slider sets how narrow the pulse goes at the peak of the envelope.\n- PULSE WIDTH MOD switch ENV-1, slider 7.\n- ENV-1 A 0, D 4.5 (220 ms), S 0, R 3.\n- Listen for: a vocal “yow” at the front of each note.",
+          "why": "At ENV-1, the PULSE WIDTH MOD slider sets how narrow the pulse goes at the peak of the envelope.\n- Pulse width source ENV-1\n- Pulse width 7 · 70 %\n- ENV-1 attack 0 · 1 ms\n- ENV-1 decay 4.5 · 220 ms\n- ENV-1 sustain 0 · 0 %\n- ENV-1 release 3 · 67 ms\n- Listen for: a vocal “yow” at the front of each note.",
           "set": {
             "pwm.mode": "env1",
             "pwm.amount": 7,
@@ -1048,7 +1243,7 @@
         {
           "title": "Filter and loudness",
           "module": "filter",
-          "why": "ENV-1 also opens the filter a little.\n- CUT OFF FREQ 4, ENV MOD 4, RES 2.\n- ENV-2 A 0, D 5, S 8, R 2.5.\n- Listen for: a tight, punchy line.",
+          "why": "ENV-1 also opens the filter a little.\n- Filter cutoff 4 · 336 Hz\n- Filter envelope depth 4 · 40 %\n- Resonance 2 · 20 %\n- ENV-2 attack 0 · 1 ms\n- ENV-2 decay 5 · 320 ms\n- ENV-2 sustain 8 · 80 %\n- ENV-2 release 2.5 · 45 ms\n- Listen for: a tight, punchy line.",
           "set": {
             "vcf.cutoff": 4,
             "vcf.env": 4,
@@ -1100,13 +1295,17 @@
         {
           "title": "Random over three octaves",
           "module": "mode",
-          "why": "RANDOM picks a held note at random on each step.\n- MODE RANDOM, RANGE 3, RATE 7 (about 8 notes a second).\n- Listen for: a scattered, changing pattern.",
-          "set": { "arp.mode": "random", "arp.range": 3, "arp.rate": 7 }
+          "why": "RANDOM picks a held note at random on each step. MODE RANDOM, RANGE 3, RATE 7 (about 8 notes a second).\n- Arpeggio mode RANDOM\n- Arpeggio range 3 octaves\n- Arpeggio rate 7 · 8.14 Hz\n- Listen for: a scattered, changing pattern.",
+          "set": {
+            "arp.mode": "random",
+            "arp.range": 3,
+            "arp.rate": 7
+          }
         },
         {
           "title": "Short blips",
           "module": "filter",
-          "why": "A resonant filter plucked by ENV-1, and a short ENV-2.\n- CUT OFF FREQ 4.5, RES 5, ENV MOD 6, ENV-1 A 0, D 3.5, S 0, R 3.\n- ENV-2 A 0, D 4, S 0, R 3. VCA LEVEL 10: short blips need the extra level.\n- Listen for: bright, pinging blips.",
+          "why": "A resonant filter plucked by ENV-1, and a short ENV-2.\n- Filter cutoff 4.5 · 472 Hz\n- Resonance 5 · 50 %\n- Filter envelope depth 6 · 60 %\n- ENV-1 attack 0 · 1 ms\n- ENV-1 decay 3.5 · 100 ms\n- ENV-1 sustain 0 · 0 %\n- ENV-1 release 3 · 67 ms\n- ENV-2 attack 0 · 1 ms\n- ENV-2 decay 4 · 150 ms\n- ENV-2 sustain 0 · 0 %\n- ENV-2 release 3 · 67 ms\n- VCA level 10 · 100 %: short blips need the extra level.\n- Source mix 5 · both\n- Listen for: bright, pinging blips.",
           "set": {
             "vcf.cutoff": 4.5,
             "vcf.res": 5,
@@ -1126,8 +1325,10 @@
         {
           "title": "Latch it",
           "module": "mode",
-          "why": "HOLD keeps the arpeggio going after you let go.\n- HOLD UPPER on.\n- Listen for: the pattern carrying on with no keys held. Play a new chord to replace it.",
-          "set": { "kbd.holdUpper": true }
+          "why": "HOLD keeps the arpeggio going after you let go.\n- Hold (upper) lit\n- Listen for: the pattern carrying on with no keys held. Play a new chord to replace it.",
+          "set": {
+            "kbd.holdUpper": true
+          }
         }
       ],
       "context": {
@@ -1140,7 +1341,11 @@
           "try": "Press U&D",
           "hear": "An orderly up-and-down run instead of a scatter."
         },
-        { "id": "arp.rate", "try": "Raise to 9", "hear": "A fast, glittering spray of notes." }
+        {
+          "id": "arp.rate",
+          "try": "Raise to 9",
+          "hear": "A fast, glittering spray of notes."
+        }
       ]
     },
     {
@@ -1166,20 +1371,33 @@
         {
           "title": "Detuned saws, a resonant filter",
           "module": "filter",
-          "why": "A dark, resonant starting point for the sweep.\n- FINE TUNE +1.5.\n- CUT OFF FREQ 4.5 (about 470 Hz), RES 5.\n- Listen for: a warm chord with a slight hum at the cutoff.",
-          "set": { "vco2.fine": 1.5, "vcf.cutoff": 4.5, "vcf.res": 5, "mix.balance": 5 }
+          "why": "A dark, resonant starting point for the sweep.\n- VCO-2 fine tune 1.5 · +15 cents\n- Filter cutoff 4.5 · 472 Hz\n- Resonance 5 · 50 %\n- Source mix 5 · both\n- Listen for: a warm chord with a slight hum at the cutoff.",
+          "set": {
+            "vco2.fine": 1.5,
+            "vcf.cutoff": 4.5,
+            "vcf.res": 5,
+            "mix.balance": 5
+          }
         },
         {
           "title": "A slow sweep",
           "module": "lfo",
-          "why": "The LFO sweeps the cutoff once every few seconds.\n- LFO RATE 2 (0.19 Hz): about one sweep every five seconds.\n- VCF LFO MOD 5.\n- Listen for: the chord slowly brightening and darkening.",
-          "set": { "lfo.rate": 2, "vcf.lfo": 5 }
+          "why": "The LFO sweeps the cutoff once every few seconds.\n- LFO rate 2 · 0.19 Hz: about one sweep every five seconds.\n- Filter LFO depth 5 · 50 %\n- Listen for: the chord slowly brightening and darkening.",
+          "set": {
+            "lfo.rate": 2,
+            "vcf.lfo": 5
+          }
         },
         {
           "title": "Soft envelopes",
           "module": "amp",
-          "why": "A slow attack and long release.\n- ENV-2 A 7 (700 ms), S 10, R 7.5.\n- Listen for: a smooth swell in and out.",
-          "set": { "env2.attack": 7, "env2.decay": 5, "env2.sustain": 10, "env2.release": 7.5 }
+          "why": "A slow attack and long release.\n- ENV-2 attack 7 · 700 ms\n- ENV-2 decay 5 · 320 ms\n- ENV-2 sustain 10 · 100 %\n- ENV-2 release 7.5 · 1.9 s\n- Listen for: a smooth swell in and out.",
+          "set": {
+            "env2.attack": 7,
+            "env2.decay": 5,
+            "env2.sustain": 10,
+            "env2.release": 7.5
+          }
         }
       ],
       "context": {
@@ -1187,7 +1405,11 @@
         "lfo.rate": "In this sound: how slow the sweep is."
       },
       "tweaks": [
-        { "id": "vcf.res", "try": "Raise to 8", "hear": "The sweep turns vocal and whistling." },
+        {
+          "id": "vcf.res",
+          "try": "Raise to 8",
+          "hear": "The sweep turns vocal and whistling."
+        },
         {
           "id": "vcf.slope",
           "try": "Switch to −12 dB/OCT",
@@ -1219,13 +1441,18 @@
         {
           "title": "Heavy cross modulation",
           "module": "osc",
-          "why": "A lot of cross mod from VCO-2 tuned to an odd interval.\n- VCO-2 WAVEFORM sine, RANGE +11 (a major seventh up).\n- CROSS MOD 7.\n- SOURCE MIX 3.\n- Listen for: a harsh, metallic tone.",
-          "set": { "vco2.wave": "sine", "vco2.range": 23, "vco1.xmod": 7, "mix.balance": 3 }
+          "why": "A lot of cross mod from VCO-2 tuned to an odd interval. VCO-2 WAVEFORM sine, RANGE +11 (a major seventh up).\n- VCO-2 waveform sine\n- VCO-2 range 23 · +11 st\n- Cross mod 7 · 70 %\n- Source mix 3 · more VCO-1\n- Listen for: a harsh, metallic tone.",
+          "set": {
+            "vco2.wave": "sine",
+            "vco2.range": 23,
+            "vco1.xmod": 7,
+            "mix.balance": 3
+          }
         },
         {
           "title": "A pitch drop",
           "module": "mod",
-          "why": "ENV-1 pushes the pitch up for an instant at the start of each hit.\n- VCO MOD ENV 5 (both VCOs).\n- ENV-1 A 0, D 3 (70 ms), S 0, R 3.\n- Listen for: a sharp “tink” falling into the clang.",
+          "why": "ENV-1 pushes the pitch up for an instant at the start of each hit.\n- VCO modulator ENV-1 depth 5 · +15 st\n- ENV-1 attack 0 · 1 ms\n- ENV-1 decay 3 · 67 ms\n- ENV-1 sustain 0 · 0 %\n- ENV-1 release 3 · 67 ms\n- Listen for: a sharp “tink” falling into the clang.",
           "set": {
             "vcomod.env": 5,
             "env1.attack": 0,
@@ -1237,8 +1464,13 @@
         {
           "title": "Percussive shape",
           "module": "amp",
-          "why": "No sustain: each hit dies away.\n- ENV-2 A 0, D 6 (700 ms), S 0, R 5.\n- Listen for: hits ringing briefly, like struck metal.",
-          "set": { "env2.attack": 0, "env2.decay": 6, "env2.sustain": 0, "env2.release": 5 }
+          "why": "No sustain: each hit dies away.\n- ENV-2 attack 0 · 1 ms\n- ENV-2 decay 6 · 700 ms\n- ENV-2 sustain 0 · 0 %\n- ENV-2 release 5 · 320 ms\n- Listen for: hits ringing briefly, like struck metal.",
+          "set": {
+            "env2.attack": 0,
+            "env2.decay": 6,
+            "env2.sustain": 0,
+            "env2.release": 5
+          }
         }
       ],
       "context": {
@@ -1251,7 +1483,11 @@
           "try": "Step it a semitone at a time",
           "hear": "Each step is a different piece of metal."
         },
-        { "id": "env2.decay", "try": "Lower to 4", "hear": "A short, dry clank." }
+        {
+          "id": "env2.decay",
+          "try": "Lower to 4",
+          "hear": "A short, dry clank."
+        }
       ]
     },
     {
@@ -1279,13 +1515,17 @@
         {
           "title": "Brass oscillators",
           "module": "osc",
-          "why": "Two detuned saws.\n- FINE TUNE +0.8. SLOPE −12 dB.\n- Listen for: a bright, buzzy chord.",
-          "set": { "vco2.fine": 0.8, "vcf.slope": "12", "mix.balance": 5 }
+          "why": "Two detuned saws.\n- VCO-2 fine tune 0.8 · +8 cents\n- Filter slope -12dB/OCT\n- Source mix 5 · both\n- Listen for: a bright, buzzy chord.",
+          "set": {
+            "vco2.fine": 0.8,
+            "vcf.slope": "12",
+            "mix.balance": 5
+          }
         },
         {
           "title": "A slow filter swell",
           "module": "filter",
-          "why": "ENV-1 opens the filter slowly.\n- CUT OFF FREQ 3.5, ENV MOD 6.\n- ENV-1 A 7 (700 ms), D 6, S 6, R 6.\n- ENV-2 A 4 (70 ms), S 10, R 5.\n- Listen for: each chord opening up as it is held.",
+          "why": "ENV-1 opens the filter slowly.\n- Filter cutoff 3.5 · 239 Hz\n- Filter envelope depth 6 · 60 %\n- ENV-1 attack 7 · 700 ms\n- ENV-1 decay 6 · 700 ms\n- ENV-1 sustain 6 · 60 %\n- ENV-1 release 6 · 700 ms\n- ENV-2 attack 4 · 70 ms\n- ENV-2 decay 5 · 320 ms\n- ENV-2 sustain 10 · 100 %\n- ENV-2 release 5 · 320 ms\n- Listen for: each chord opening up as it is held.",
           "set": {
             "vcf.cutoff": 3.5,
             "vcf.env": 6,
@@ -1302,8 +1542,12 @@
         {
           "title": "Delayed vibrato",
           "module": "lfo",
-          "why": "A little vibrato, held back until the chord is established.\n- VCO MOD LFO 0.6 (about a sixth of a semitone), LFO RATE 6, DELAY TIME 5 (1.4 s).\n- Listen for: the long chords starting to shimmer after a second.",
-          "set": { "vcomod.lfo": 0.6, "lfo.rate": 6, "lfo.delay": 5 }
+          "why": "A little vibrato, held back until the chord is established. VCO MOD LFO 0.6 (about a sixth of a semitone), LFO RATE 6, DELAY TIME 5 (1.4 s).\n- VCO modulator LFO depth 0.6 · +0.2 st\n- LFO rate 6 · 2.76 Hz\n- LFO delay time 5 · 1.4 s\n- Listen for: the long chords starting to shimmer after a second.",
+          "set": {
+            "vcomod.lfo": 0.6,
+            "lfo.rate": 6,
+            "lfo.delay": 5
+          }
         }
       ],
       "context": {
@@ -1316,7 +1560,11 @@
           "try": "Set between 5 and 8",
           "hear": "From a quick swell to a slow, cinematic crescendo."
         },
-        { "id": "vcf.res", "try": "Raise to 4", "hear": "A more nasal, buzzy brass." }
+        {
+          "id": "vcf.res",
+          "try": "Raise to 4",
+          "hear": "A more nasal, buzzy brass."
+        }
       ]
     },
     {
@@ -1361,7 +1609,7 @@
         {
           "title": "Two pulses",
           "module": "osc",
-          "why": "VCO-1 and VCO-2 both on pulse, VCO-2 an octave up. The SOURCE MIX in the middle plays both at full level.\n- VCO-1 waveform Pulse\n- VCO-1 range 8'\n- VCO-2 waveform Pulse\n- VCO-2 range 24 · +12 st: up an octave, for the bright, hollow top\n- Source mix 5 · both\n- Pulse width 3 · 30 %: a little narrower than square, for bite\n- Listen for: a hollow, bright, two-octave pulse.",
+          "why": "VCO-1 and VCO-2 both on pulse, VCO-2 an octave up. The SOURCE MIX in the middle plays both at full level.\n- VCO-1 waveform pulse\n- VCO-1 range 8'\n- VCO-2 waveform pulse\n- VCO-2 range 24 · +12 st: up an octave, for the bright, hollow top\n- Source mix 5 · both\n- Pulse width 3 · 30 %: a little narrower than square, for bite\n- Listen for: a hollow, bright, two-octave pulse.",
           "set": {
             "vco1.wave": "pulse",
             "vco1.range": "8",
@@ -1442,7 +1690,7 @@
         {
           "title": "Detuned saws",
           "module": "osc",
-          "why": "Two saws at the same octave, VCO-2 nudged a little sharp so they beat slowly against each other.\n- VCO-1 waveform Sawtooth\n- VCO-2 waveform Sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 1.2 · +12 cents: about 12 cents sharp: a slow, string-like shimmer\n- Source mix 5 · both\n- Listen for: a thick, slowly beating saw.",
+          "why": "Two saws at the same octave, VCO-2 nudged a little sharp so they beat slowly against each other.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 1.2 · +12 cents: about 12 cents sharp: a slow, string-like shimmer\n- Source mix 5 · both\n- Listen for: a thick, slowly beating saw.",
           "set": {
             "vco1.wave": "saw",
             "vco2.wave": "saw",
@@ -1524,7 +1772,7 @@
         {
           "title": "Saws in octaves",
           "module": "osc",
-          "why": "Two saws, VCO-2 an octave up, both full.\n- VCO-1 waveform Sawtooth\n- VCO-2 waveform Sawtooth\n- VCO-2 range 24 · +12 st\n- Source mix 5 · both\n- Listen for: a bright, buzzy octave stack.",
+          "why": "Two saws, VCO-2 an octave up, both full.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform sawtooth\n- VCO-2 range 24 · +12 st\n- Source mix 5 · both\n- Listen for: a bright, buzzy octave stack.",
           "set": {
             "vco1.wave": "saw",
             "vco2.wave": "saw",
@@ -1612,7 +1860,7 @@
         {
           "title": "A narrow pulse",
           "module": "osc",
-          "why": "VCO-1 on a narrow pulse, VCO-2 a saw an octave up, mostly VCO-1.\n- VCO-1 waveform Pulse\n- Pulse width 6 · 60 %\n- VCO-2 waveform Sawtooth\n- VCO-2 range 24 · +12 st\n- Source mix 3 · more VCO-1\n- Listen for: a reedy, nasal tone.",
+          "why": "VCO-1 on a narrow pulse, VCO-2 a saw an octave up, mostly VCO-1.\n- VCO-1 waveform pulse\n- Pulse width 6 · 60 %\n- VCO-2 waveform sawtooth\n- VCO-2 range 24 · +12 st\n- Source mix 3 · more VCO-1\n- Listen for: a reedy, nasal tone.",
           "set": {
             "vco1.wave": "pulse",
             "pwm.amount": 6,
@@ -1687,7 +1935,7 @@
         {
           "title": "Detuned saws",
           "module": "osc",
-          "why": "Two saws, VCO-2 a touch sharp.\n- VCO-1 waveform Sawtooth\n- VCO-2 waveform Sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 0.8 · +8 cents\n- Source mix 5 · both\n- Listen for: a warm, slowly beating stack.",
+          "why": "Two saws, VCO-2 a touch sharp.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 0.8 · +8 cents\n- Source mix 5 · both\n- Listen for: a warm, slowly beating stack.",
           "set": {
             "vco1.wave": "saw",
             "vco2.wave": "saw",
@@ -1699,7 +1947,7 @@
         {
           "title": "Gentle movement",
           "module": "lfo",
-          "why": "A slow sine LFO on both VCOs, faded in by the LFO DELAY, gives a gentle wobble like a chorus.\n- LFO waveform Sine\n- LFO rate 3.5 · 0.52 Hz\n- LFO delay time 3 · 660 ms\n- VCO modulator LFO depth 0.4 · +0.1 st: tiny: a shimmer, not a vibrato\n- VCO modulator destination BOTH\n- Listen for: a gentle shimmer that blooms after each chord starts.",
+          "why": "A slow sine LFO on both VCOs, faded in by the LFO DELAY, gives a gentle wobble like a chorus.\n- LFO waveform sine\n- LFO rate 3.5 · 0.52 Hz\n- LFO delay time 3 · 660 ms\n- VCO modulator LFO depth 0.4 · +0.1 st: tiny: a shimmer, not a vibrato\n- VCO modulator destination BOTH\n- Listen for: a gentle shimmer that blooms after each chord starts.",
           "set": {
             "lfo.wave": "sine",
             "lfo.rate": 3.5,
@@ -1765,7 +2013,7 @@
         {
           "title": "Soft blend",
           "module": "osc",
-          "why": "VCO-1 on triangle for softness, VCO-2 a saw an octave up, the mix leaning to VCO-1.\n- VCO-1 waveform Triangle\n- VCO-2 waveform Sawtooth\n- VCO-2 range 24 · +12 st\n- VCO-2 fine tune 0.5 · +5 cents\n- Source mix 3.5 · more VCO-1\n- Listen for: a soft, airy blend.",
+          "why": "VCO-1 on triangle for softness, VCO-2 a saw an octave up, the mix leaning to VCO-1.\n- VCO-1 waveform triangle\n- VCO-2 waveform sawtooth\n- VCO-2 range 24 · +12 st\n- VCO-2 fine tune 0.5 · +5 cents\n- Source mix 3.5 · more VCO-1\n- Listen for: a soft, airy blend.",
           "set": {
             "vco1.wave": "tri",
             "vco2.wave": "saw",
@@ -1851,7 +2099,7 @@
         {
           "title": "Bright pluck",
           "module": "osc",
-          "why": "A saw on VCO-1 alone.\n- VCO-1 waveform Sawtooth\n- Source mix 0 · more VCO-1\n- Listen for: a bright saw.",
+          "why": "A saw on VCO-1 alone.\n- VCO-1 waveform sawtooth\n- Source mix 0 · more VCO-1\n- Listen for: a bright saw.",
           "set": {
             "vco1.wave": "saw",
             "mix.balance": 0
@@ -1943,7 +2191,7 @@
         {
           "title": "Round and soft",
           "module": "osc",
-          "why": "A square on VCO-1, a saw on VCO-2 an octave up, mostly the square.\n- VCO-1 waveform square\n- VCO-2 waveform Sawtooth\n- VCO-2 range 24 · +12 st\n- Source mix 3 · more VCO-1\n- Listen for: a round, warm tone.",
+          "why": "A square on VCO-1, a saw on VCO-2 an octave up, mostly the square.\n- VCO-1 waveform square\n- VCO-2 waveform sawtooth\n- VCO-2 range 24 · +12 st\n- Source mix 3 · more VCO-1\n- Listen for: a round, warm tone.",
           "set": {
             "vco1.wave": "square",
             "vco2.wave": "saw",
@@ -2013,7 +2261,7 @@
         {
           "title": "Cross modulation",
           "module": "osc",
-          "why": "VCO-2 a sine tuned up an octave and a fifth (19 semitones) modulates VCO-1’s pitch through CROSS MOD. Only VCO-1 is heard.\n- VCO-1 waveform Triangle\n- VCO-2 waveform Sine\n- VCO-2 range 31 · +19 st: a twelfth up: the ring of a bell\n- Cross mod 3 · 30 %: enough to ring, not enough to buzz\n- Source mix 0 · more VCO-1\n- Listen for: a glassy, metallic ring.",
+          "why": "VCO-2 a sine tuned up an octave and a fifth (19 semitones) modulates VCO-1’s pitch through CROSS MOD. Only VCO-1 is heard.\n- VCO-1 waveform triangle\n- VCO-2 waveform sine\n- VCO-2 range 31 · +19 st: a twelfth up: the ring of a bell\n- Cross mod 3 · 30 %: enough to ring, not enough to buzz\n- Source mix 0 · more VCO-1\n- Listen for: a glassy, metallic ring.",
           "set": {
             "vco1.wave": "tri",
             "vco2.wave": "sine",
@@ -2040,7 +2288,7 @@
         {
           "title": "Ring out",
           "module": "amp",
-          "why": "A long decay with no sustain, like a struck bell, and key follow so high notes die quicker.\n- ENV-2 attack 0 · 1 ms\n- ENV-2 decay 7 · 1.3 s\n- ENV-2 sustain 0 · 0 %\n- ENV-2 release 7 · 1.3 s\n- ENV-2 key follow On: KEY FOLLOW shortens the high notes, as real bells do\n- Listen for: glassy bells ringing out.",
+          "why": "A long decay with no sustain, like a struck bell, and key follow so high notes die quicker.\n- ENV-2 attack 0 · 1 ms\n- ENV-2 decay 7 · 1.3 s\n- ENV-2 sustain 0 · 0 %\n- ENV-2 release 7 · 1.3 s\n- ENV-2 key follow on: KEY FOLLOW shortens the high notes, as real bells do\n- Listen for: glassy bells ringing out.",
           "set": {
             "env2.attack": 0,
             "env2.decay": 7,
@@ -2089,7 +2337,7 @@
         {
           "title": "Sync",
           "module": "osc",
-          "why": "VCO-2 synced to VCO-1, a saw an octave and a fifth up, and the mix all VCO-2.\n- VCO-2 sync On\n- VCO-2 waveform Sawtooth\n- VCO-2 range 31 · +19 st\n- Source mix 10 · more VCO-2\n- Listen for: a hard, hollow, tearing tone.",
+          "why": "VCO-2 synced to VCO-1, a saw an octave and a fifth up, and the mix all VCO-2.\n- VCO-2 sync on\n- VCO-2 waveform sawtooth\n- VCO-2 range 31 · +19 st\n- Source mix 10 · more VCO-2\n- Listen for: a hard, hollow, tearing tone.",
           "set": {
             "vco2.sync": true,
             "vco2.wave": "saw",
@@ -2168,7 +2416,7 @@
         {
           "title": "Cascade",
           "module": "mode",
-          "why": "The arpeggio DOWN over three octaves, at eighths.\n- Arpeggio mode DOWN\n- Arpeggio range 3 octaves\n- Arpeggio rate 3.7 · 3.00 Hz\n- Listen for: notes cascading down three octaves.",
+          "why": "The arpeggio DOWN over three octaves, at eighths.\n- Arpeggio mode DOWN\n- Arpeggio range 3 octaves\n- Arpeggio rate 3.67 · 3.00 Hz\n- Listen for: notes cascading down three octaves.",
           "set": {
             "arp.mode": "down",
             "arp.range": 3,
@@ -2178,7 +2426,7 @@
         {
           "title": "Glass",
           "module": "osc",
-          "why": "A triangle on VCO-1, the high-pass taking out the low end.\n- VCO-1 waveform Triangle\n- Source mix 0 · more VCO-1\n- High-pass cutoff 4 · 176 Hz\n- Listen for: a light, glassy tone.",
+          "why": "A triangle on VCO-1, the high-pass taking out the low end.\n- VCO-1 waveform triangle\n- Source mix 0 · more VCO-1\n- High-pass cutoff 4 · 176 Hz\n- Listen for: a light, glassy tone.",
           "set": {
             "vco1.wave": "tri",
             "mix.balance": 0,
@@ -2245,7 +2493,7 @@
         {
           "title": "Detuned saws",
           "module": "osc",
-          "why": "Two saws, VCO-2 detuned sharp.\n- VCO-1 waveform Sawtooth\n- VCO-2 waveform Sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 2 · +20 cents\n- Source mix 5 · both\n- Listen for: a thick, beating saw.",
+          "why": "Two saws, VCO-2 detuned sharp.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 2 · +20 cents\n- Source mix 5 · both\n- Listen for: a thick, beating saw.",
           "set": {
             "vco1.wave": "saw",
             "vco2.wave": "saw",
@@ -2322,7 +2570,7 @@
         {
           "title": "Thin saw",
           "module": "osc",
-          "why": "A pulse and a saw blended, VCO-2 detuned.\n- VCO-1 waveform Pulse\n- Pulse width 2 · 20 %\n- VCO-2 waveform Sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 1.5 · +15 cents\n- Source mix 5 · both\n- Listen for: a thin, beating tone.",
+          "why": "A pulse and a saw blended, VCO-2 detuned.\n- VCO-1 waveform pulse\n- Pulse width 2 · 20 %\n- VCO-2 waveform sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 1.5 · +15 cents\n- Source mix 5 · both\n- Listen for: a thin, beating tone.",
           "set": {
             "vco1.wave": "pulse",
             "pwm.amount": 2,
@@ -2352,7 +2600,7 @@
         {
           "title": "Breath",
           "module": "amp",
-          "why": "A slow attack, long release, and a slow sine vibrato from the performance LFO, rising after each note.\n- ENV-2 attack 5 · 160 ms\n- ENV-2 decay 5 · 320 ms\n- ENV-2 sustain 9 · 90 %\n- ENV-2 release 6 · 700 ms\n- Performance LFO on On\n- Performance vibrato depth 1.5 · 15 %\n- Performance LFO rise time 6 · 930 ms\n- Listen for: a distant, breathing choir.",
+          "why": "A slow attack, long release, and a slow sine vibrato from the performance LFO, rising after each note.\n- ENV-2 attack 5 · 160 ms\n- ENV-2 decay 5 · 320 ms\n- ENV-2 sustain 9 · 90 %\n- ENV-2 release 6 · 700 ms\n- Performance LFO on lit\n- Performance vibrato depth 1.5 · 15 %\n- Performance LFO rise time 6 · 930 ms\n- Listen for: a distant, breathing choir.",
           "set": {
             "env2.attack": 5,
             "env2.decay": 5,
@@ -2411,7 +2659,7 @@
         {
           "title": "Soft keys",
           "module": "osc",
-          "why": "A triangle and a square an octave apart, blended.\n- VCO-1 waveform Triangle\n- VCO-2 waveform Pulse\n- VCO-2 range 24 · +12 st\n- Source mix 4 · more VCO-1\n- Listen for: a soft, mellow tone.",
+          "why": "A triangle and a square an octave apart, blended.\n- VCO-1 waveform triangle\n- VCO-2 waveform pulse\n- VCO-2 range 24 · +12 st\n- Source mix 4 · more VCO-1\n- Listen for: a soft, mellow tone.",
           "set": {
             "vco1.wave": "tri",
             "vco2.wave": "pulse",
@@ -2422,7 +2670,7 @@
         {
           "title": "Tape wobble",
           "module": "lfo",
-          "why": "A slow sine on both VCOs: the pitch drifts like a stretched tape.\n- LFO waveform Sine\n- LFO rate 2 · 0.19 Hz\n- VCO modulator LFO depth 0.5 · +0.1 st\n- VCO modulator destination BOTH\n- Listen for: a gentle, seasick wobble.",
+          "why": "A slow sine on both VCOs: the pitch drifts like a stretched tape.\n- LFO waveform sine\n- LFO rate 2 · 0.19 Hz\n- VCO modulator LFO depth 0.5 · +0.1 st\n- VCO modulator destination BOTH\n- Listen for: a gentle, seasick wobble.",
           "set": {
             "lfo.wave": "sine",
             "lfo.rate": 2,
@@ -2485,7 +2733,7 @@
         {
           "title": "Soft tone",
           "module": "osc",
-          "why": "A triangle and a sine, VCO-2 an octave up.\n- VCO-1 waveform Triangle\n- VCO-2 waveform Sine\n- VCO-2 range 24 · +12 st\n- Source mix 5 · both\n- Listen for: a soft, pure tone.",
+          "why": "A triangle and a sine, VCO-2 an octave up.\n- VCO-1 waveform triangle\n- VCO-2 waveform sine\n- VCO-2 range 24 · +12 st\n- Source mix 5 · both\n- Listen for: a soft, pure tone.",
           "set": {
             "vco1.wave": "tri",
             "vco2.wave": "sine",
@@ -2560,7 +2808,7 @@
         {
           "title": "Moving pulse",
           "module": "osc",
-          "why": "VCO-1 on pulse with its width swept by the LFO; VCO-2 a saw, detuned.\n- VCO-1 waveform Pulse\n- Pulse width source LFO: the LFO sweeps the width\n- Pulse width 5 · 50 %: how far it sweeps\n- LFO rate 4 · 0.72 Hz\n- VCO-2 waveform Sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 1 · +10 cents\n- Source mix 4 · more VCO-1\n- Listen for: a moving, chorus-like tone.",
+          "why": "VCO-1 on pulse with its width swept by the LFO; VCO-2 a saw, detuned.\n- VCO-1 waveform pulse\n- Pulse width source LFO: the LFO sweeps the width\n- Pulse width 5 · 50 %: how far it sweeps\n- LFO rate 4 · 0.72 Hz\n- VCO-2 waveform sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 1 · +10 cents\n- Source mix 4 · more VCO-1\n- Listen for: a moving, chorus-like tone.",
           "set": {
             "vco1.wave": "pulse",
             "pwm.mode": "lfo",
@@ -2659,7 +2907,7 @@
         {
           "title": "Brass saws",
           "module": "osc",
-          "why": "Two saws, slightly detuned.\n- VCO-1 waveform Sawtooth\n- VCO-2 waveform Sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 0.6 · +6 cents\n- Source mix 5 · both\n- Listen for: a brassy saw stack.",
+          "why": "Two saws, slightly detuned.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 0.6 · +6 cents\n- Source mix 5 · both\n- Listen for: a brassy saw stack.",
           "set": {
             "vco1.wave": "saw",
             "vco2.wave": "saw",
@@ -2734,7 +2982,7 @@
         {
           "title": "Resonant blips",
           "module": "filter",
-          "why": "A low cutoff and high resonance, so each step is a pitched blip.\n- VCO-1 waveform Sawtooth\n- Source mix 0 · more VCO-1\n- Filter cutoff 3.5 · 239 Hz\n- Resonance 8 · 80 %\n- Filter envelope depth 0 · 0 %\n- Filter key follow 0 · 0 %\n- ENV-1 attack 0 · 1 ms\n- ENV-1 decay 4 · 150 ms\n- ENV-1 sustain 10 · 100 %\n- ENV-1 release 3 · 67 ms\n- Listen for: resonant, burbling blips.",
+          "why": "A low cutoff and high resonance, so each step is a pitched blip.\n- VCO-1 waveform sawtooth\n- Source mix 0 · more VCO-1\n- Filter cutoff 3.5 · 239 Hz\n- Resonance 8 · 80 %\n- Filter envelope depth 0 · 0 %\n- Filter key follow 0 · 0 %\n- ENV-1 attack 0 · 1 ms\n- ENV-1 decay 4 · 150 ms\n- ENV-1 sustain 10 · 100 %\n- ENV-1 release 3 · 67 ms\n- Listen for: resonant, burbling blips.",
           "set": {
             "vco1.wave": "saw",
             "mix.balance": 0,
@@ -2798,7 +3046,7 @@
         {
           "title": "Waves",
           "module": "lfo",
-          "why": "A very slow sine LFO sweeps the filter up and down.\n- LFO waveform Sine\n- LFO rate 1.5 · 0.14 Hz\n- Filter LFO depth 5 · 50 %\n- Filter cutoff 5.5 · 933 Hz\n- Resonance 2 · 20 %\n- Filter envelope depth 0 · 0 %\n- Filter key follow 0 · 0 %\n- ENV-1 attack 0 · 1 ms\n- ENV-1 decay 4 · 150 ms\n- ENV-1 sustain 10 · 100 %\n- ENV-1 release 4 · 150 ms\n- Listen for: hiss that rises and falls.",
+          "why": "A very slow sine LFO sweeps the filter up and down.\n- LFO waveform sine\n- LFO rate 1.5 · 0.14 Hz\n- Filter LFO depth 5 · 50 %\n- Filter cutoff 5.5 · 933 Hz\n- Resonance 2 · 20 %\n- Filter envelope depth 0 · 0 %\n- Filter key follow 0 · 0 %\n- ENV-1 attack 0 · 1 ms\n- ENV-1 decay 4 · 150 ms\n- ENV-1 sustain 10 · 100 %\n- ENV-1 release 4 · 150 ms\n- Listen for: hiss that rises and falls.",
           "set": {
             "lfo.wave": "sine",
             "lfo.rate": 1.5,
@@ -2864,7 +3112,7 @@
         {
           "title": "Singing tone",
           "module": "osc",
-          "why": "A saw and a square an octave apart.\n- VCO-1 waveform Sawtooth\n- VCO-2 waveform Pulse\n- VCO-2 range 24 · +12 st\n- Source mix 4 · more VCO-1\n- Listen for: a rich, singing tone.",
+          "why": "A saw and a square an octave apart.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform pulse\n- VCO-2 range 24 · +12 st\n- Source mix 4 · more VCO-1\n- Listen for: a rich, singing tone.",
           "set": {
             "vco1.wave": "saw",
             "vco2.wave": "pulse",
@@ -2875,7 +3123,7 @@
         {
           "title": "Delayed vibrato",
           "module": "lfo",
-          "why": "A sine LFO on both VCOs, faded in after each note by the DELAY.\n- LFO waveform Sine\n- LFO rate 5.5 · 1.98 Hz\n- LFO delay time 4 · 1.0 s\n- VCO modulator LFO depth 0.6 · +0.2 st\n- VCO modulator destination BOTH\n- Listen for: vibrato that blooms on long notes.",
+          "why": "A sine LFO on both VCOs, faded in after each note by the DELAY.\n- LFO waveform sine\n- LFO rate 5.5 · 1.98 Hz\n- LFO delay time 4 · 1.0 s\n- VCO modulator LFO depth 0.6 · +0.2 st\n- VCO modulator destination BOTH\n- Listen for: vibrato that blooms on long notes.",
           "set": {
             "lfo.wave": "sine",
             "lfo.rate": 5.5,
@@ -2950,7 +3198,7 @@
         {
           "title": "Sparkle",
           "module": "mode",
-          "why": "U&D over two octaves at sixteenths.\n- Arpeggio mode U&D\n- Arpeggio range 2 octaves\n- Arpeggio rate 6.9 · 8.00 Hz\n- Listen for: chords sparkling up and down.",
+          "why": "U&D over two octaves at sixteenths.\n- Arpeggio mode U&D\n- Arpeggio range 2 octaves\n- Arpeggio rate 6.94 · 8.00 Hz\n- Listen for: chords sparkling up and down.",
           "set": {
             "arp.mode": "updown",
             "arp.range": 2,
@@ -3023,7 +3271,7 @@
         {
           "title": "Saws",
           "module": "osc",
-          "why": "Two saws, detuned.\n- VCO-1 waveform Sawtooth\n- VCO-2 waveform Sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 1 · +10 cents\n- Source mix 5 · both\n- Listen for: a full saw stack.",
+          "why": "Two saws, detuned.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 1 · +10 cents\n- Source mix 5 · both\n- Listen for: a full saw stack.",
           "set": {
             "vco1.wave": "saw",
             "vco2.wave": "saw",
@@ -3094,7 +3342,7 @@
         {
           "title": "VCO-2 as an LFO",
           "module": "osc",
-          "why": "LOW FREQ on VCO-2 (a triangle-like sine), CROSS MOD bringing it into VCO-1. Only VCO-1 is heard.\n- VCO-2 low frequency On\n- VCO-2 waveform Sine\n- VCO-2 range 20 · +8 st: with LOW FREQ on, this sets the wobble’s speed\n- Cross mod 2 · 20 %\n- VCO-1 waveform Sawtooth\n- Source mix 0 · more VCO-1\n- Listen for: a pitch wobble on every note.",
+          "why": "LOW FREQ on VCO-2 (a triangle-like sine), CROSS MOD bringing it into VCO-1. Only VCO-1 is heard.\n- VCO-2 low frequency on\n- VCO-2 waveform sine\n- VCO-2 range 20 · +8 st: with LOW FREQ on, this sets the wobble’s speed\n- Cross mod 2 · 20 %\n- VCO-1 waveform sawtooth\n- Source mix 0 · more VCO-1\n- Listen for: a pitch wobble on every note.",
           "set": {
             "vco2.lowFreq": true,
             "vco2.wave": "sine",
@@ -3225,7 +3473,7 @@
         {
           "title": "Plucked string",
           "module": "osc",
-          "why": "A triangle and a saw an octave up, mostly the triangle.\n- VCO-1 waveform Triangle\n- VCO-2 waveform Sawtooth\n- VCO-2 range 24 · +12 st\n- Source mix 3 · more VCO-1\n- Listen for: a soft, string-like tone.",
+          "why": "A triangle and a saw an octave up, mostly the triangle.\n- VCO-1 waveform triangle\n- VCO-2 waveform sawtooth\n- VCO-2 range 24 · +12 st\n- Source mix 3 · more VCO-1\n- Listen for: a soft, string-like tone.",
           "set": {
             "vco1.wave": "tri",
             "vco2.wave": "saw",
@@ -3236,7 +3484,7 @@
         {
           "title": "Key follow",
           "module": "filter",
-          "why": "Filter key follow brightens the high notes; ENV-1 and ENV-2 KEY FOLLOW shorten them.\n- Filter cutoff 4 · 336 Hz\n- Resonance 1 · 10 %\n- Filter envelope depth 4 · 40 %\n- Filter key follow 7 · 84 %\n- ENV-1 attack 0 · 1 ms\n- ENV-1 decay 5 · 320 ms\n- ENV-1 sustain 0 · 0 %\n- ENV-1 release 5 · 320 ms\n- ENV-1 key follow On\n- ENV-2 key follow On\n- Listen for: brighter, shorter high notes.",
+          "why": "Filter key follow brightens the high notes; ENV-1 and ENV-2 KEY FOLLOW shorten them.\n- Filter cutoff 4 · 336 Hz\n- Resonance 1 · 10 %\n- Filter envelope depth 4 · 40 %\n- Filter key follow 7 · 84 %\n- ENV-1 attack 0 · 1 ms\n- ENV-1 decay 5 · 320 ms\n- ENV-1 sustain 0 · 0 %\n- ENV-1 release 5 · 320 ms\n- ENV-1 key follow on\n- ENV-2 key follow on\n- Listen for: brighter, shorter high notes.",
           "set": {
             "vcf.cutoff": 4,
             "vcf.res": 1,
@@ -3308,7 +3556,7 @@
         {
           "title": "Metallic edge",
           "module": "osc",
-          "why": "VCO-1 a saw with a little CROSS MOD from VCO-2 (a sine a fifth up).\n- VCO-1 waveform Sawtooth\n- VCO-2 waveform Sine\n- VCO-2 range 19 · +7 st\n- Cross mod 1.5 · 15 %\n- Source mix 0 · more VCO-1\n- Listen for: a slightly clangy saw.",
+          "why": "VCO-1 a saw with a little CROSS MOD from VCO-2 (a sine a fifth up).\n- VCO-1 waveform sawtooth\n- VCO-2 waveform sine\n- VCO-2 range 19 · +7 st\n- Cross mod 1.5 · 15 %\n- Source mix 0 · more VCO-1\n- Listen for: a slightly clangy saw.",
           "set": {
             "vco1.wave": "saw",
             "vco2.wave": "sine",
@@ -3388,7 +3636,7 @@
         {
           "title": "Tine",
           "module": "osc",
-          "why": "A triangle with a touch of cross mod from a sine two octaves up: the bell of a tine.\n- VCO-1 waveform Triangle\n- VCO-2 waveform Sine\n- VCO-2 range 36 · +24 st\n- Cross mod 1 · 10 %\n- Source mix 0 · more VCO-1\n- Listen for: a soft, bell-edged tone.",
+          "why": "A triangle with a touch of cross mod from a sine two octaves up: the bell of a tine.\n- VCO-1 waveform triangle\n- VCO-2 waveform sine\n- VCO-2 range 36 · +24 st\n- Cross mod 1 · 10 %\n- Source mix 0 · more VCO-1\n- Listen for: a soft, bell-edged tone.",
           "set": {
             "vco1.wave": "tri",
             "vco2.wave": "sine",
@@ -3419,7 +3667,7 @@
         {
           "title": "Tremolo",
           "module": "amp",
-          "why": "TREMOLO at 2 and the LFO at a medium rate.\n- Tremolo depth 2: a four-position switch, 0 to 3\n- LFO waveform Sine\n- LFO rate 5 · 1.41 Hz\n- Listen for: a warm, pulsing electric piano.",
+          "why": "TREMOLO at 2 and the LFO at a medium rate.\n- Tremolo depth 2: a four-position switch, 0 to 3\n- LFO waveform sine\n- LFO rate 5 · 1.41 Hz\n- Listen for: a warm, pulsing electric piano.",
           "set": {
             "vca.lfo": 2,
             "lfo.wave": "sine",
@@ -3465,7 +3713,7 @@
         {
           "title": "Warm saws",
           "module": "osc",
-          "why": "Two saws, detuned.\n- VCO-1 waveform Sawtooth\n- VCO-2 waveform Sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 1 · +10 cents\n- Source mix 5 · both\n- Listen for: a warm stack.",
+          "why": "Two saws, detuned.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 1 · +10 cents\n- Source mix 5 · both\n- Listen for: a warm stack.",
           "set": {
             "vco1.wave": "saw",
             "vco2.wave": "saw",
@@ -3477,7 +3725,7 @@
         {
           "title": "Breathe",
           "module": "lfo",
-          "why": "A slow sine LFO on the filter, resonance for glow.\n- LFO waveform Sine\n- LFO rate 2.5 · 0.27 Hz\n- Filter LFO depth 3 · 30 %\n- Filter cutoff 4 · 336 Hz\n- Resonance 5 · 50 %\n- Filter envelope depth 1 · 10 %\n- Filter key follow 0 · 0 %\n- ENV-1 attack 3 · 29 ms\n- ENV-1 decay 5 · 320 ms\n- ENV-1 sustain 8 · 80 %\n- ENV-1 release 5 · 320 ms\n- Listen for: a filter that breathes in and out.",
+          "why": "A slow sine LFO on the filter, resonance for glow.\n- LFO waveform sine\n- LFO rate 2.5 · 0.27 Hz\n- Filter LFO depth 3 · 30 %\n- Filter cutoff 4 · 336 Hz\n- Resonance 5 · 50 %\n- Filter envelope depth 1 · 10 %\n- Filter key follow 0 · 0 %\n- ENV-1 attack 3 · 29 ms\n- ENV-1 decay 5 · 320 ms\n- ENV-1 sustain 8 · 80 %\n- ENV-1 release 5 · 320 ms\n- Listen for: a filter that breathes in and out.",
           "set": {
             "lfo.wave": "sine",
             "lfo.rate": 2.5,
@@ -3544,7 +3792,7 @@
         {
           "title": "Hollow",
           "module": "osc",
-          "why": "A square on VCO-1 and a sine on VCO-2 an octave up.\n- VCO-1 waveform square\n- VCO-2 waveform Sine\n- VCO-2 range 24 · +12 st\n- Source mix 4 · more VCO-1\n- Listen for: a hollow, cold tone.",
+          "why": "A square on VCO-1 and a sine on VCO-2 an octave up.\n- VCO-1 waveform square\n- VCO-2 waveform sine\n- VCO-2 range 24 · +12 st\n- Source mix 4 · more VCO-1\n- Listen for: a hollow, cold tone.",
           "set": {
             "vco1.wave": "square",
             "vco2.wave": "sine",
@@ -3639,7 +3887,7 @@
         {
           "title": "Fat saws",
           "module": "osc",
-          "why": "Two saws, VCO-2 an octave down for weight.\n- VCO-1 waveform Sawtooth\n- VCO-2 waveform Sawtooth\n- VCO-2 range 0 · -12 st\n- VCO-2 fine tune 0.4 · +4 cents\n- Source mix 5 · both\n- Listen for: a fat, low saw stack.",
+          "why": "Two saws, VCO-2 an octave down for weight.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform sawtooth\n- VCO-2 range 0 · -12 st\n- VCO-2 fine tune 0.4 · +4 cents\n- Source mix 5 · both\n- Listen for: a fat, low saw stack.",
           "set": {
             "vco1.wave": "saw",
             "vco2.wave": "saw",
@@ -3716,7 +3964,7 @@
         {
           "title": "Dark saws",
           "module": "osc",
-          "why": "Two saws, detuned.\n- VCO-1 waveform Sawtooth\n- VCO-2 waveform Sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 1 · +10 cents\n- Source mix 5 · both\n- Listen for: a thick saw stack.",
+          "why": "Two saws, detuned.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 1 · +10 cents\n- Source mix 5 · both\n- Listen for: a thick saw stack.",
           "set": {
             "vco1.wave": "saw",
             "vco2.wave": "saw",
@@ -3728,7 +3976,7 @@
         {
           "title": "Unsettled",
           "module": "filter",
-          "why": "A low cutoff with a slow LFO on the filter and some resonance.\n- Filter cutoff 3 · 170 Hz\n- Resonance 3 · 30 %\n- Filter envelope depth 1 · 10 %\n- Filter key follow 0 · 0 %\n- Filter LFO depth 2 · 20 %\n- LFO rate 2.5 · 0.27 Hz\n- LFO waveform Sine\n- ENV-1 attack 3 · 29 ms\n- ENV-1 decay 5 · 320 ms\n- ENV-1 sustain 8 · 80 %\n- ENV-1 release 5 · 320 ms\n- Listen for: a dark tone that moves slowly.",
+          "why": "A low cutoff with a slow LFO on the filter and some resonance.\n- Filter cutoff 3 · 170 Hz\n- Resonance 3 · 30 %\n- Filter envelope depth 1 · 10 %\n- Filter key follow 0 · 0 %\n- Filter LFO depth 2 · 20 %\n- LFO rate 2.5 · 0.27 Hz\n- LFO waveform sine\n- ENV-1 attack 3 · 29 ms\n- ENV-1 decay 5 · 320 ms\n- ENV-1 sustain 8 · 80 %\n- ENV-1 release 5 · 320 ms\n- Listen for: a dark tone that moves slowly.",
           "set": {
             "vcf.cutoff": 3,
             "vcf.res": 3,
@@ -3801,7 +4049,7 @@
         {
           "title": "Wood",
           "module": "osc",
-          "why": "A triangle with a touch of CROSS MOD from a sine two octaves up.\n- VCO-1 waveform Triangle\n- VCO-2 waveform Sine\n- VCO-2 range 36 · +24 st\n- Cross mod 1.2 · 12 %\n- Source mix 0 · more VCO-1\n- Listen for: a woody, bright knock.",
+          "why": "A triangle with a touch of CROSS MOD from a sine two octaves up.\n- VCO-1 waveform triangle\n- VCO-2 waveform sine\n- VCO-2 range 36 · +24 st\n- Cross mod 1.2 · 12 %\n- Source mix 0 · more VCO-1\n- Listen for: a woody, bright knock.",
           "set": {
             "vco1.wave": "tri",
             "vco2.wave": "sine",
@@ -3881,7 +4129,7 @@
         {
           "title": "Brass",
           "module": "osc",
-          "why": "Two saws, detuned, VCO-2 an octave up.\n- VCO-1 waveform Sawtooth\n- VCO-2 waveform Sawtooth\n- VCO-2 range 24 · +12 st\n- VCO-2 fine tune 0.6 · +6 cents\n- Source mix 5 · both\n- Listen for: a bright brassy stack.",
+          "why": "Two saws, detuned, VCO-2 an octave up.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform sawtooth\n- VCO-2 range 24 · +12 st\n- VCO-2 fine tune 0.6 · +6 cents\n- Source mix 5 · both\n- Listen for: a bright brassy stack.",
           "set": {
             "vco1.wave": "saw",
             "vco2.wave": "saw",
@@ -4042,7 +4290,7 @@
         {
           "title": "Bright pulse",
           "module": "osc",
-          "why": "A pulse on VCO-1 and a saw on VCO-2 an octave up.\n- VCO-1 waveform Pulse\n- Pulse width 3 · 30 %\n- VCO-2 waveform Sawtooth\n- VCO-2 range 24 · +12 st\n- Source mix 5 · both\n- Listen for: a bright, punchy tone.",
+          "why": "A pulse on VCO-1 and a saw on VCO-2 an octave up.\n- VCO-1 waveform pulse\n- Pulse width 3 · 30 %\n- VCO-2 waveform sawtooth\n- VCO-2 range 24 · +12 st\n- Source mix 5 · both\n- Listen for: a bright, punchy tone.",
           "set": {
             "vco1.wave": "pulse",
             "pwm.amount": 3,
@@ -4136,7 +4384,7 @@
         {
           "title": "Saws",
           "module": "osc",
-          "why": "Two saws, detuned.\n- VCO-1 waveform Sawtooth\n- VCO-2 waveform Sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 0.8 · +8 cents\n- Source mix 5 · both\n- Listen for: a bright saw stack.",
+          "why": "Two saws, detuned.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 0.8 · +8 cents\n- Source mix 5 · both\n- Listen for: a bright saw stack.",
           "set": {
             "vco1.wave": "saw",
             "vco2.wave": "saw",
@@ -4216,7 +4464,7 @@
         {
           "title": "Glass",
           "module": "osc",
-          "why": "A triangle and a pulse an octave up, mostly the triangle.\n- VCO-1 waveform Triangle\n- VCO-2 waveform Pulse\n- VCO-2 range 24 · +12 st\n- Source mix 3.5 · more VCO-1\n- Listen for: a soft, glassy tone.",
+          "why": "A triangle and a pulse an octave up, mostly the triangle.\n- VCO-1 waveform triangle\n- VCO-2 waveform pulse\n- VCO-2 range 24 · +12 st\n- Source mix 3.5 · more VCO-1\n- Listen for: a soft, glassy tone.",
           "set": {
             "vco1.wave": "tri",
             "vco2.wave": "pulse",
@@ -4323,7 +4571,7 @@
         {
           "title": "Saws",
           "module": "osc",
-          "why": "Two saws, detuned.\n- VCO-1 waveform Sawtooth\n- VCO-2 waveform Sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 0.8 · +8 cents\n- Source mix 5 · both\n- Listen for: a big saw stack.",
+          "why": "Two saws, detuned.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 0.8 · +8 cents\n- Source mix 5 · both\n- Listen for: a big saw stack.",
           "set": {
             "vco1.wave": "saw",
             "vco2.wave": "saw",
@@ -4400,7 +4648,7 @@
         {
           "title": "Wide saws",
           "module": "osc",
-          "why": "Two saws, detuned wide.\n- VCO-1 waveform Sawtooth\n- VCO-2 waveform Sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 1.8 · +18 cents\n- Source mix 5 · both\n- Listen for: a wide, shimmering stack.",
+          "why": "Two saws, detuned wide.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 1.8 · +18 cents\n- Source mix 5 · both\n- Listen for: a wide, shimmering stack.",
           "set": {
             "vco1.wave": "saw",
             "vco2.wave": "saw",
@@ -4480,7 +4728,7 @@
         {
           "title": "Bright",
           "module": "osc",
-          "why": "A saw and a pulse an octave up.\n- VCO-1 waveform Sawtooth\n- VCO-2 waveform Pulse\n- VCO-2 range 24 · +12 st\n- Source mix 4 · more VCO-1\n- Listen for: a bright tone.",
+          "why": "A saw and a pulse an octave up.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform pulse\n- VCO-2 range 24 · +12 st\n- Source mix 4 · more VCO-1\n- Listen for: a bright tone.",
           "set": {
             "vco1.wave": "saw",
             "vco2.wave": "pulse",
@@ -4555,7 +4803,7 @@
         {
           "title": "Arpeggio",
           "module": "mode",
-          "why": "UP over two octaves at sixteenths.\n- Arpeggio mode UP\n- Arpeggio range 2 octaves\n- Arpeggio rate 6.8 · 7.60 Hz\n- Listen for: rising sixteenths.",
+          "why": "UP over two octaves at sixteenths.\n- Arpeggio mode UP\n- Arpeggio range 2 octaves\n- Arpeggio rate 6.77 · 7.60 Hz\n- Listen for: rising sixteenths.",
           "set": {
             "arp.mode": "up",
             "arp.range": 2,
@@ -4629,7 +4877,7 @@
         {
           "title": "Moving pulse",
           "module": "osc",
-          "why": "A pulse swept by the LFO, and a little LFO on pitch.\n- VCO-1 waveform Pulse\n- Pulse width source LFO\n- Pulse width 4 · 40 %\n- LFO rate 3.5 · 0.52 Hz\n- VCO modulator LFO depth 0.3 · 0 st\n- VCO modulator destination BOTH\n- Source mix 0 · more VCO-1\n- Listen for: a warm, phasey wobble.",
+          "why": "A pulse swept by the LFO, and a little LFO on pitch.\n- VCO-1 waveform pulse\n- Pulse width source LFO\n- Pulse width 4 · 40 %\n- LFO rate 3.5 · 0.52 Hz\n- VCO modulator LFO depth 0.3 · 0 st\n- VCO modulator destination BOTH\n- Source mix 0 · more VCO-1\n- Listen for: a warm, phasey wobble.",
           "set": {
             "vco1.wave": "pulse",
             "pwm.mode": "lfo",
@@ -4710,7 +4958,7 @@
         {
           "title": "Gallop",
           "module": "mode",
-          "why": "U&D over one octave at sixteenths.\n- Arpeggio mode U&D\n- Arpeggio range 1 octave\n- Arpeggio rate 6.9 · 8.00 Hz\n- Listen for: a galloping arpeggio.",
+          "why": "U&D over one octave at sixteenths.\n- Arpeggio mode U&D\n- Arpeggio range 1 octave\n- Arpeggio rate 6.94 · 8.00 Hz\n- Listen for: a galloping arpeggio.",
           "set": {
             "arp.mode": "updown",
             "arp.range": 1,
@@ -4720,7 +4968,7 @@
         {
           "title": "Bright saw",
           "module": "osc",
-          "why": "A saw on VCO-1.\n- VCO-1 waveform Sawtooth\n- Source mix 0 · more VCO-1\n- Listen for: a bright saw.",
+          "why": "A saw on VCO-1.\n- VCO-1 waveform sawtooth\n- Source mix 0 · more VCO-1\n- Listen for: a bright saw.",
           "set": {
             "vco1.wave": "saw",
             "mix.balance": 0
@@ -4798,7 +5046,7 @@
         {
           "title": "Saws",
           "module": "osc",
-          "why": "Two saws, detuned.\n- VCO-1 waveform Sawtooth\n- VCO-2 waveform Sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 1 · +10 cents\n- Source mix 5 · both\n- Listen for: a bright stack.",
+          "why": "Two saws, detuned.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 1 · +10 cents\n- Source mix 5 · both\n- Listen for: a bright stack.",
           "set": {
             "vco1.wave": "saw",
             "vco2.wave": "saw",
@@ -4894,7 +5142,7 @@
         {
           "title": "Saw",
           "module": "osc",
-          "why": "A saw on VCO-1.\n- VCO-1 waveform Sawtooth\n- Source mix 0 · more VCO-1\n- Listen for: a bright saw.",
+          "why": "A saw on VCO-1.\n- VCO-1 waveform sawtooth\n- Source mix 0 · more VCO-1\n- Listen for: a bright saw.",
           "set": {
             "vco1.wave": "saw",
             "mix.balance": 0
@@ -4989,7 +5237,7 @@
         {
           "title": "Saws",
           "module": "osc",
-          "why": "Two saws, detuned a little.\n- VCO-1 waveform Sawtooth\n- VCO-2 waveform Sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 0.5 · +5 cents\n- Source mix 5 · both\n- Listen for: a thick saw stack.",
+          "why": "Two saws, detuned a little.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 0.5 · +5 cents\n- Source mix 5 · both\n- Listen for: a thick saw stack.",
           "set": {
             "vco1.wave": "saw",
             "vco2.wave": "saw",
@@ -5086,7 +5334,7 @@
         {
           "title": "Reedy",
           "module": "osc",
-          "why": "A square and a pulse an octave up.\n- VCO-1 waveform square\n- VCO-2 waveform Pulse\n- VCO-2 range 24 · +12 st\n- Source mix 4 · more VCO-1\n- Listen for: a reedy, organ-like tone.",
+          "why": "A square and a pulse an octave up.\n- VCO-1 waveform square\n- VCO-2 waveform pulse\n- VCO-2 range 24 · +12 st\n- Source mix 4 · more VCO-1\n- Listen for: a reedy, organ-like tone.",
           "set": {
             "vco1.wave": "square",
             "vco2.wave": "pulse",
@@ -5179,7 +5427,7 @@
         {
           "title": "Saws",
           "module": "osc",
-          "why": "Two saws, detuned.\n- VCO-1 waveform Sawtooth\n- VCO-2 waveform Sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 0.7 · +7 cents\n- Source mix 5 · both\n- Listen for: a brassy stack.",
+          "why": "Two saws, detuned.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 0.7 · +7 cents\n- Source mix 5 · both\n- Listen for: a brassy stack.",
           "set": {
             "vco1.wave": "saw",
             "vco2.wave": "saw",
@@ -5339,7 +5587,7 @@
         {
           "title": "Shimmer",
           "module": "osc",
-          "why": "Two saws, detuned, VCO-2 an octave up.\n- VCO-1 waveform Sawtooth\n- VCO-2 waveform Sawtooth\n- VCO-2 range 24 · +12 st\n- VCO-2 fine tune 1.2 · +12 cents\n- Source mix 5 · both\n- Listen for: a shimmering stack.",
+          "why": "Two saws, detuned, VCO-2 an octave up.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform sawtooth\n- VCO-2 range 24 · +12 st\n- VCO-2 fine tune 1.2 · +12 cents\n- Source mix 5 · both\n- Listen for: a shimmering stack.",
           "set": {
             "vco1.wave": "saw",
             "vco2.wave": "saw",
@@ -5435,7 +5683,7 @@
         {
           "title": "Saw",
           "module": "osc",
-          "why": "A saw on VCO-1 with VCO-2 a square an octave down.\n- VCO-1 waveform Sawtooth\n- VCO-2 waveform Pulse\n- VCO-2 range 0 · -12 st\n- Source mix 4 · more VCO-1\n- Listen for: a full, buzzy bass.",
+          "why": "A saw on VCO-1 with VCO-2 a square an octave down.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform pulse\n- VCO-2 range 0 · -12 st\n- Source mix 4 · more VCO-1\n- Listen for: a full, buzzy bass.",
           "set": {
             "vco1.wave": "saw",
             "vco2.wave": "pulse",
@@ -5509,7 +5757,7 @@
         {
           "title": "Soft",
           "module": "osc",
-          "why": "A triangle and a saw an octave up.\n- VCO-1 waveform Triangle\n- VCO-2 waveform Sawtooth\n- VCO-2 range 24 · +12 st\n- Source mix 4 · more VCO-1\n- Listen for: a soft, warm tone.",
+          "why": "A triangle and a saw an octave up.\n- VCO-1 waveform triangle\n- VCO-2 waveform sawtooth\n- VCO-2 range 24 · +12 st\n- Source mix 4 · more VCO-1\n- Listen for: a soft, warm tone.",
           "set": {
             "vco1.wave": "tri",
             "vco2.wave": "saw",
@@ -5584,7 +5832,7 @@
         {
           "title": "Rolling",
           "module": "mode",
-          "why": "UP over two octaves at sixteenths.\n- Arpeggio mode UP\n- Arpeggio range 2 octaves\n- Arpeggio rate 7.4 · 9.21 Hz\n- Listen for: fast rising sixteenths.",
+          "why": "UP over two octaves at sixteenths.\n- Arpeggio mode UP\n- Arpeggio range 2 octaves\n- Arpeggio rate 7.41 · 9.21 Hz\n- Listen for: fast rising sixteenths.",
           "set": {
             "arp.mode": "up",
             "arp.range": 2,
@@ -5594,7 +5842,7 @@
         {
           "title": "Detuned",
           "module": "osc",
-          "why": "Two saws, detuned.\n- VCO-1 waveform Sawtooth\n- VCO-2 waveform Sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 1.2 · +12 cents\n- Source mix 5 · both\n- Listen for: a bright, wide tone.",
+          "why": "Two saws, detuned.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 1.2 · +12 cents\n- Source mix 5 · both\n- Listen for: a bright, wide tone.",
           "set": {
             "vco1.wave": "saw",
             "vco2.wave": "saw",
@@ -5663,7 +5911,7 @@
         {
           "title": "Saws",
           "module": "osc",
-          "why": "Two saws, VCO-2 an octave up, detuned.\n- VCO-1 waveform Sawtooth\n- VCO-2 waveform Sawtooth\n- VCO-2 range 24 · +12 st\n- VCO-2 fine tune 1 · +10 cents\n- Source mix 5 · both\n- Listen for: a bright, full stack.",
+          "why": "Two saws, VCO-2 an octave up, detuned.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform sawtooth\n- VCO-2 range 24 · +12 st\n- VCO-2 fine tune 1 · +10 cents\n- Source mix 5 · both\n- Listen for: a bright, full stack.",
           "set": {
             "vco1.wave": "saw",
             "vco2.wave": "saw",
@@ -5675,7 +5923,7 @@
         {
           "title": "Strings",
           "module": "filter",
-          "why": "A middle cutoff with a slow filter swell and a gentle vibrato.\n- Filter cutoff 5.5 · 933 Hz\n- Resonance 1 · 10 %\n- Filter envelope depth 1.5 · 15 %\n- Filter key follow 0 · 0 %\n- ENV-1 attack 4 · 70 ms\n- ENV-1 decay 5 · 320 ms\n- ENV-1 sustain 8 · 80 %\n- ENV-1 release 6 · 700 ms\n- LFO waveform Sine\n- LFO rate 5 · 1.41 Hz\n- LFO delay time 4 · 1.0 s\n- VCO modulator LFO depth 0.3 · 0 st\n- VCO modulator destination BOTH\n- Listen for: a string-like tone with vibrato.",
+          "why": "A middle cutoff with a slow filter swell and a gentle vibrato.\n- Filter cutoff 5.5 · 933 Hz\n- Resonance 1 · 10 %\n- Filter envelope depth 1.5 · 15 %\n- Filter key follow 0 · 0 %\n- ENV-1 attack 4 · 70 ms\n- ENV-1 decay 5 · 320 ms\n- ENV-1 sustain 8 · 80 %\n- ENV-1 release 6 · 700 ms\n- LFO waveform sine\n- LFO rate 5 · 1.41 Hz\n- LFO delay time 4 · 1.0 s\n- VCO modulator LFO depth 0.3 · 0 st\n- VCO modulator destination BOTH\n- Listen for: a string-like tone with vibrato.",
           "set": {
             "vcf.cutoff": 5.5,
             "vcf.res": 1,
@@ -5741,7 +5989,7 @@
         {
           "title": "Random",
           "module": "mode",
-          "why": "RANDOM over three octaves at eighths.\n- Arpeggio mode RANDOM\n- Arpeggio range 3 octaves\n- Arpeggio rate 3.9 · 3.20 Hz\n- Listen for: random notes from the chord.",
+          "why": "RANDOM over three octaves at eighths.\n- Arpeggio mode RANDOM\n- Arpeggio range 3 octaves\n- Arpeggio rate 3.88 · 3.20 Hz\n- Listen for: random notes from the chord.",
           "set": {
             "arp.mode": "random",
             "arp.range": 3,
@@ -5751,7 +5999,7 @@
         {
           "title": "Glass",
           "module": "osc",
-          "why": "A triangle with the high-pass in.\n- VCO-1 waveform Triangle\n- Source mix 0 · more VCO-1\n- High-pass cutoff 4 · 176 Hz\n- Listen for: a glassy tone.",
+          "why": "A triangle with the high-pass in.\n- VCO-1 waveform triangle\n- Source mix 0 · more VCO-1\n- High-pass cutoff 4 · 176 Hz\n- Listen for: a glassy tone.",
           "set": {
             "vco1.wave": "tri",
             "mix.balance": 0,
@@ -5838,7 +6086,7 @@
         {
           "title": "Round",
           "module": "osc",
-          "why": "A square on VCO-1 and a saw on VCO-2 an octave down.\n- VCO-1 waveform square\n- VCO-2 waveform Sawtooth\n- VCO-2 range 0 · -12 st\n- Source mix 4 · more VCO-1\n- Listen for: a deep, round tone.",
+          "why": "A square on VCO-1 and a saw on VCO-2 an octave down.\n- VCO-1 waveform square\n- VCO-2 waveform sawtooth\n- VCO-2 range 0 · -12 st\n- Source mix 4 · more VCO-1\n- Listen for: a deep, round tone.",
           "set": {
             "vco1.wave": "square",
             "vco2.wave": "saw",
@@ -5908,7 +6156,7 @@
         {
           "title": "Wide detune",
           "module": "osc",
-          "why": "Two saws, VCO-2 detuned as far as it goes.\n- VCO-1 waveform Sawtooth\n- VCO-2 waveform Sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 5 · +50 cents\n- Source mix 5 · both\n- Listen for: a huge, wobbling, detuned stack.",
+          "why": "Two saws, VCO-2 detuned as far as it goes.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 5 · +50 cents\n- Source mix 5 · both\n- Listen for: a huge, wobbling, detuned stack.",
           "set": {
             "vco1.wave": "saw",
             "vco2.wave": "saw",
@@ -5984,7 +6232,7 @@
         {
           "title": "Airy",
           "module": "osc",
-          "why": "A triangle and a sine an octave up.\n- VCO-1 waveform Triangle\n- VCO-2 waveform Sine\n- VCO-2 range 24 · +12 st\n- Source mix 5 · both\n- High-pass cutoff 4.5 · 220 Hz\n- Listen for: an airy, thin tone.",
+          "why": "A triangle and a sine an octave up.\n- VCO-1 waveform triangle\n- VCO-2 waveform sine\n- VCO-2 range 24 · +12 st\n- Source mix 5 · both\n- High-pass cutoff 4.5 · 220 Hz\n- Listen for: an airy, thin tone.",
           "set": {
             "vco1.wave": "tri",
             "vco2.wave": "sine",
@@ -5996,7 +6244,7 @@
         {
           "title": "Shimmer",
           "module": "filter",
-          "why": "The filter fairly open and a slow LFO shimmer on pitch.\n- Filter cutoff 7 · 2.6 kHz\n- Resonance 0 · 0 %\n- Filter envelope depth 0 · 0 %\n- Filter key follow 0 · 0 %\n- ENV-1 attack 0 · 1 ms\n- ENV-1 decay 4 · 150 ms\n- ENV-1 sustain 10 · 100 %\n- ENV-1 release 6 · 700 ms\n- LFO waveform Sine\n- LFO rate 4 · 0.72 Hz\n- VCO modulator LFO depth 0.2 · 0 st\n- VCO modulator destination VCO-2\n- Listen for: a soft shimmer.",
+          "why": "The filter fairly open and a slow LFO shimmer on pitch.\n- Filter cutoff 7 · 2.6 kHz\n- Resonance 0 · 0 %\n- Filter envelope depth 0 · 0 %\n- Filter key follow 0 · 0 %\n- ENV-1 attack 0 · 1 ms\n- ENV-1 decay 4 · 150 ms\n- ENV-1 sustain 10 · 100 %\n- ENV-1 release 6 · 700 ms\n- LFO waveform sine\n- LFO rate 4 · 0.72 Hz\n- VCO modulator LFO depth 0.2 · 0 st\n- VCO modulator destination VCO-2\n- Listen for: a soft shimmer.",
           "set": {
             "vcf.cutoff": 7,
             "vcf.res": 0,
@@ -6071,7 +6319,7 @@
         {
           "title": "Narrow pulse",
           "module": "osc",
-          "why": "A narrow pulse on VCO-1.\n- VCO-1 waveform Pulse\n- Pulse width 7 · 70 %\n- Source mix 0 · more VCO-1\n- Listen for: a thin, nasal tone.",
+          "why": "A narrow pulse on VCO-1.\n- VCO-1 waveform pulse\n- Pulse width 7 · 70 %\n- Source mix 0 · more VCO-1\n- Listen for: a thin, nasal tone.",
           "set": {
             "vco1.wave": "pulse",
             "pwm.amount": 7,
@@ -6147,7 +6395,7 @@
         {
           "title": "Arpeggio",
           "module": "mode",
-          "why": "UP over one octave at sixteenths.\n- Arpeggio mode UP\n- Arpeggio range 1 octave\n- Arpeggio rate 6.7 · 7.33 Hz\n- Listen for: ticking sixteenths.",
+          "why": "UP over one octave at sixteenths.\n- Arpeggio mode UP\n- Arpeggio range 1 octave\n- Arpeggio rate 6.65 · 7.33 Hz\n- Listen for: ticking sixteenths.",
           "set": {
             "arp.mode": "up",
             "arp.range": 1,
@@ -6157,7 +6405,7 @@
         {
           "title": "Bells",
           "module": "osc",
-          "why": "A triangle with CROSS MOD from a sine a twelfth up.\n- VCO-1 waveform Triangle\n- VCO-2 waveform Sine\n- VCO-2 range 31 · +19 st\n- Cross mod 2.5 · 25 %\n- Source mix 0 · more VCO-1\n- Listen for: a metallic, bell-like tone.",
+          "why": "A triangle with CROSS MOD from a sine a twelfth up.\n- VCO-1 waveform triangle\n- VCO-2 waveform sine\n- VCO-2 range 31 · +19 st\n- Cross mod 2.5 · 25 %\n- Source mix 0 · more VCO-1\n- Listen for: a metallic, bell-like tone.",
           "set": {
             "vco1.wave": "tri",
             "vco2.wave": "sine",
@@ -6278,7 +6526,7 @@
         {
           "title": "Plucked",
           "module": "osc",
-          "why": "A triangle and a pulse an octave up, mostly the triangle.\n- VCO-1 waveform Triangle\n- VCO-2 waveform Pulse\n- VCO-2 range 24 · +12 st\n- Source mix 3 · more VCO-1\n- Listen for: a soft, bright tone.",
+          "why": "A triangle and a pulse an octave up, mostly the triangle.\n- VCO-1 waveform triangle\n- VCO-2 waveform pulse\n- VCO-2 range 24 · +12 st\n- Source mix 3 · more VCO-1\n- Listen for: a soft, bright tone.",
           "set": {
             "vco1.wave": "tri",
             "vco2.wave": "pulse",
@@ -6304,7 +6552,7 @@
         {
           "title": "Ring",
           "module": "amp",
-          "why": "A decay with a little sustain and key follow on the time.\n- ENV-2 attack 0 · 1 ms\n- ENV-2 decay 5.5 · 480 ms\n- ENV-2 sustain 3 · 30 %\n- ENV-2 release 5 · 320 ms\n- ENV-2 key follow On\n- Listen for: Bach’s prelude rippling.",
+          "why": "A decay with a little sustain and key follow on the time.\n- ENV-2 attack 0 · 1 ms\n- ENV-2 decay 5.5 · 480 ms\n- ENV-2 sustain 3 · 30 %\n- ENV-2 release 5 · 320 ms\n- ENV-2 key follow on\n- Listen for: Bach’s prelude rippling.",
           "set": {
             "env2.attack": 0,
             "env2.decay": 5.5,
@@ -6370,7 +6618,7 @@
         {
           "title": "Dark brass",
           "module": "osc",
-          "why": "Two saws, detuned a little.\n- VCO-1 waveform Sawtooth\n- VCO-2 waveform Sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 0.6 · +6 cents\n- Source mix 5 · both\n- Listen for: a dark, brassy tone.",
+          "why": "Two saws, detuned a little.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 0.6 · +6 cents\n- Source mix 5 · both\n- Listen for: a dark, brassy tone.",
           "set": {
             "vco1.wave": "saw",
             "vco2.wave": "saw",
@@ -6457,7 +6705,7 @@
         {
           "title": "Bright",
           "module": "osc",
-          "why": "A square and a saw an octave apart.\n- VCO-1 waveform square\n- VCO-2 waveform Sawtooth\n- VCO-2 range 24 · +12 st\n- Source mix 5 · both\n- Listen for: a bright, singing tone.",
+          "why": "A square and a saw an octave apart.\n- VCO-1 waveform square\n- VCO-2 waveform sawtooth\n- VCO-2 range 24 · +12 st\n- Source mix 5 · both\n- Listen for: a bright, singing tone.",
           "set": {
             "vco1.wave": "square",
             "vco2.wave": "saw",
@@ -6468,7 +6716,7 @@
         {
           "title": "Voice",
           "module": "lfo",
-          "why": "A middle-bright filter and a delayed vibrato.\n- Filter cutoff 6 · 1.3 kHz\n- Resonance 2 · 20 %\n- Filter envelope depth 1.5 · 15 %\n- Filter key follow 0 · 0 %\n- ENV-1 attack 0 · 1 ms\n- ENV-1 decay 4 · 150 ms\n- ENV-1 sustain 8 · 80 %\n- ENV-1 release 3 · 67 ms\n- LFO waveform Sine\n- LFO rate 5.5 · 1.98 Hz\n- LFO delay time 3 · 660 ms\n- VCO modulator LFO depth 0.4 · +0.1 st\n- VCO modulator destination BOTH\n- Listen for: a singing voice with vibrato.",
+          "why": "A middle-bright filter and a delayed vibrato.\n- Filter cutoff 6 · 1.3 kHz\n- Resonance 2 · 20 %\n- Filter envelope depth 1.5 · 15 %\n- Filter key follow 0 · 0 %\n- ENV-1 attack 0 · 1 ms\n- ENV-1 decay 4 · 150 ms\n- ENV-1 sustain 8 · 80 %\n- ENV-1 release 3 · 67 ms\n- LFO waveform sine\n- LFO rate 5.5 · 1.98 Hz\n- LFO delay time 3 · 660 ms\n- VCO modulator LFO depth 0.4 · +0.1 st\n- VCO modulator destination BOTH\n- Listen for: a singing voice with vibrato.",
           "set": {
             "vcf.cutoff": 6,
             "vcf.res": 2,
@@ -6544,7 +6792,7 @@
         {
           "title": "Horn-like",
           "module": "osc",
-          "why": "Two saws, detuned, mostly VCO-1.\n- VCO-1 waveform Sawtooth\n- VCO-2 waveform Sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 0.8 · +8 cents\n- Source mix 4 · more VCO-1\n- Listen for: a warm, full tone.",
+          "why": "Two saws, detuned, mostly VCO-1.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 0.8 · +8 cents\n- Source mix 4 · more VCO-1\n- Listen for: a warm, full tone.",
           "set": {
             "vco1.wave": "saw",
             "vco2.wave": "saw",
@@ -6620,7 +6868,7 @@
         {
           "title": "Soft",
           "module": "osc",
-          "why": "A triangle and a sine an octave up.\n- VCO-1 waveform Triangle\n- VCO-2 waveform Sine\n- VCO-2 range 24 · +12 st\n- Source mix 4 · more VCO-1\n- Listen for: a soft, flute-like tone.",
+          "why": "A triangle and a sine an octave up.\n- VCO-1 waveform triangle\n- VCO-2 waveform sine\n- VCO-2 range 24 · +12 st\n- Source mix 4 · more VCO-1\n- Listen for: a soft, flute-like tone.",
           "set": {
             "vco1.wave": "tri",
             "vco2.wave": "sine",
@@ -6631,7 +6879,7 @@
         {
           "title": "Breath",
           "module": "lfo",
-          "why": "A gentle filter and a slow vibrato.\n- Filter cutoff 5.5 · 933 Hz\n- Resonance 1 · 10 %\n- Filter envelope depth 1 · 10 %\n- Filter key follow 0 · 0 %\n- ENV-1 attack 0.5 · 2 ms\n- ENV-1 decay 4 · 150 ms\n- ENV-1 sustain 8 · 80 %\n- ENV-1 release 4 · 150 ms\n- LFO waveform Sine\n- LFO rate 5 · 1.41 Hz\n- LFO delay time 3 · 660 ms\n- VCO modulator LFO depth 0.4 · +0.1 st\n- VCO modulator destination BOTH\n- Listen for: a breathing, singing tone.",
+          "why": "A gentle filter and a slow vibrato.\n- Filter cutoff 5.5 · 933 Hz\n- Resonance 1 · 10 %\n- Filter envelope depth 1 · 10 %\n- Filter key follow 0 · 0 %\n- ENV-1 attack 0.5 · 2 ms\n- ENV-1 decay 4 · 150 ms\n- ENV-1 sustain 8 · 80 %\n- ENV-1 release 4 · 150 ms\n- LFO waveform sine\n- LFO rate 5 · 1.41 Hz\n- LFO delay time 3 · 660 ms\n- VCO modulator LFO depth 0.35 · +0.1 st\n- VCO modulator destination BOTH\n- Listen for: a breathing, singing tone.",
           "set": {
             "vcf.cutoff": 5.5,
             "vcf.res": 1,
@@ -6721,7 +6969,7 @@
         {
           "title": "Punchy",
           "module": "osc",
-          "why": "A square and a saw, blended.\n- VCO-1 waveform square\n- VCO-2 waveform Sawtooth\n- VCO-2 range 12 · 0 st\n- Source mix 5 · both\n- Listen for: a punchy tone.",
+          "why": "A square and a saw, blended.\n- VCO-1 waveform square\n- VCO-2 waveform sawtooth\n- VCO-2 range 12 · 0 st\n- Source mix 5 · both\n- Listen for: a punchy tone.",
           "set": {
             "vco1.wave": "square",
             "vco2.wave": "saw",
@@ -6803,7 +7051,7 @@
         {
           "title": "Fat",
           "module": "osc",
-          "why": "Two saws, detuned.\n- VCO-1 waveform Sawtooth\n- VCO-2 waveform Sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 0.8 · +8 cents\n- Source mix 5 · both\n- Listen for: a fat, buzzy tone.",
+          "why": "Two saws, detuned.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 0.8 · +8 cents\n- Source mix 5 · both\n- Listen for: a fat, buzzy tone.",
           "set": {
             "vco1.wave": "saw",
             "vco2.wave": "saw",
@@ -6895,7 +7143,7 @@
         {
           "title": "Pluck",
           "module": "osc",
-          "why": "A triangle and a pulse an octave up.\n- VCO-1 waveform Triangle\n- VCO-2 waveform Pulse\n- VCO-2 range 24 · +12 st\n- Source mix 3 · more VCO-1\n- Listen for: a soft, bright pluck.",
+          "why": "A triangle and a pulse an octave up.\n- VCO-1 waveform triangle\n- VCO-2 waveform pulse\n- VCO-2 range 24 · +12 st\n- Source mix 3 · more VCO-1\n- Listen for: a soft, bright pluck.",
           "set": {
             "vco1.wave": "tri",
             "vco2.wave": "pulse",
@@ -7033,7 +7281,7 @@
         {
           "title": "Bright brass",
           "module": "osc",
-          "why": "Two saws, VCO-2 an octave up.\n- VCO-1 waveform Sawtooth\n- VCO-2 waveform Sawtooth\n- VCO-2 range 24 · +12 st\n- VCO-2 fine tune 0.6 · +6 cents\n- Source mix 5 · both\n- Listen for: a bright brassy stack.",
+          "why": "Two saws, VCO-2 an octave up.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform sawtooth\n- VCO-2 range 24 · +12 st\n- VCO-2 fine tune 0.6 · +6 cents\n- Source mix 5 · both\n- Listen for: a bright brassy stack.",
           "set": {
             "vco1.wave": "saw",
             "vco2.wave": "saw",
@@ -7109,7 +7357,7 @@
         {
           "title": "Warm",
           "module": "osc",
-          "why": "Two saws, detuned, mostly VCO-1.\n- VCO-1 waveform Sawtooth\n- VCO-2 waveform Sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 0.8 · +8 cents\n- Source mix 4 · more VCO-1\n- Listen for: a warm tone.",
+          "why": "Two saws, detuned, mostly VCO-1.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 0.8 · +8 cents\n- Source mix 4 · more VCO-1\n- Listen for: a warm tone.",
           "set": {
             "vco1.wave": "saw",
             "vco2.wave": "saw",
@@ -7121,7 +7369,7 @@
         {
           "title": "Dreamy",
           "module": "filter",
-          "why": "A soft cutoff and a slow vibrato.\n- Filter cutoff 4.5 · 472 Hz\n- Resonance 1 · 10 %\n- Filter envelope depth 1 · 10 %\n- Filter key follow 0 · 0 %\n- ENV-1 attack 3 · 29 ms\n- ENV-1 decay 5 · 320 ms\n- ENV-1 sustain 8 · 80 %\n- ENV-1 release 6 · 700 ms\n- LFO waveform Sine\n- LFO rate 4.5 · 1.01 Hz\n- LFO delay time 4 · 1.0 s\n- VCO modulator LFO depth 0.3 · 0 st\n- VCO modulator destination BOTH\n- Listen for: a soft, dreamy tone.",
+          "why": "A soft cutoff and a slow vibrato.\n- Filter cutoff 4.5 · 472 Hz\n- Resonance 1 · 10 %\n- Filter envelope depth 1 · 10 %\n- Filter key follow 0 · 0 %\n- ENV-1 attack 3 · 29 ms\n- ENV-1 decay 5 · 320 ms\n- ENV-1 sustain 8 · 80 %\n- ENV-1 release 6 · 700 ms\n- LFO waveform sine\n- LFO rate 4.5 · 1.01 Hz\n- LFO delay time 4 · 1.0 s\n- VCO modulator LFO depth 0.25 · 0 st\n- VCO modulator destination BOTH\n- Listen for: a soft, dreamy tone.",
           "set": {
             "vcf.cutoff": 4.5,
             "vcf.res": 1,
@@ -7185,7 +7433,7 @@
         {
           "title": "Dark saws",
           "module": "osc",
-          "why": "Two saws, detuned.\n- VCO-1 waveform Sawtooth\n- VCO-2 waveform Sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 1 · +10 cents\n- Source mix 5 · both\n- Listen for: a thick saw stack.",
+          "why": "Two saws, detuned.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 1 · +10 cents\n- Source mix 5 · both\n- Listen for: a thick saw stack.",
           "set": {
             "vco1.wave": "saw",
             "vco2.wave": "saw",
@@ -7253,7 +7501,7 @@
         {
           "title": "Cold",
           "module": "osc",
-          "why": "A pulse and a saw an octave up.\n- VCO-1 waveform Pulse\n- Pulse width 2 · 20 %\n- VCO-2 waveform Sawtooth\n- VCO-2 range 24 · +12 st\n- Source mix 4 · more VCO-1\n- Listen for: a cold, hollow tone.",
+          "why": "A pulse and a saw an octave up.\n- VCO-1 waveform pulse\n- Pulse width 2 · 20 %\n- VCO-2 waveform sawtooth\n- VCO-2 range 24 · +12 st\n- Source mix 4 · more VCO-1\n- Listen for: a cold, hollow tone.",
           "set": {
             "vco1.wave": "pulse",
             "pwm.amount": 2,
@@ -7333,7 +7581,7 @@
         {
           "title": "Pipes",
           "module": "osc",
-          "why": "A square on VCO-1, a square-ish pulse on VCO-2 an octave and a fifth up.\n- VCO-1 waveform square\n- VCO-2 waveform Pulse\n- VCO-2 range 31 · +19 st\n- Source mix 4 · more VCO-1\n- Listen for: a stacked, pipe-organ tone.",
+          "why": "A square on VCO-1, a square-ish pulse on VCO-2 an octave and a fifth up.\n- VCO-1 waveform square\n- VCO-2 waveform pulse\n- VCO-2 range 31 · +19 st\n- Source mix 4 · more VCO-1\n- Listen for: a stacked, pipe-organ tone.",
           "set": {
             "vco1.wave": "square",
             "vco2.wave": "pulse",
@@ -7406,7 +7654,7 @@
         {
           "title": "Cool",
           "module": "osc",
-          "why": "A triangle and a saw an octave up.\n- VCO-1 waveform Triangle\n- VCO-2 waveform Sawtooth\n- VCO-2 range 24 · +12 st\n- Source mix 4 · more VCO-1\n- Listen for: a cool, soft tone.",
+          "why": "A triangle and a saw an octave up.\n- VCO-1 waveform triangle\n- VCO-2 waveform sawtooth\n- VCO-2 range 24 · +12 st\n- Source mix 4 · more VCO-1\n- Listen for: a cool, soft tone.",
           "set": {
             "vco1.wave": "tri",
             "vco2.wave": "saw",
@@ -7417,7 +7665,7 @@
         {
           "title": "Shimmer",
           "module": "amp",
-          "why": "A soft cutoff; TREMOLO at 1 on a slow LFO.\n- Filter cutoff 5 · 663 Hz\n- Resonance 1 · 10 %\n- Filter envelope depth 1 · 10 %\n- Filter key follow 0 · 0 %\n- ENV-1 attack 3 · 29 ms\n- ENV-1 decay 5 · 320 ms\n- ENV-1 sustain 8 · 80 %\n- ENV-1 release 5 · 320 ms\n- Tremolo depth 1\n- LFO waveform Sine\n- LFO rate 3.5 · 0.52 Hz\n- Listen for: a slow shimmer.",
+          "why": "A soft cutoff; TREMOLO at 1 on a slow LFO.\n- Filter cutoff 5 · 663 Hz\n- Resonance 1 · 10 %\n- Filter envelope depth 1 · 10 %\n- Filter key follow 0 · 0 %\n- ENV-1 attack 3 · 29 ms\n- ENV-1 decay 5 · 320 ms\n- ENV-1 sustain 8 · 80 %\n- ENV-1 release 5 · 320 ms\n- Tremolo depth 1\n- LFO waveform sine\n- LFO rate 3.5 · 0.52 Hz\n- Listen for: a slow shimmer.",
           "set": {
             "vcf.cutoff": 5,
             "vcf.res": 1,
@@ -7492,7 +7740,7 @@
         {
           "title": "Bronze",
           "module": "osc",
-          "why": "A triangle with CROSS MOD from a sine a ninth up.\n- VCO-1 waveform Triangle\n- VCO-2 waveform Sine\n- VCO-2 range 26 · +14 st\n- VCO-2 fine tune 0.6 · +6 cents\n- Cross mod 2.5 · 25 %\n- Source mix 0 · more VCO-1\n- Listen for: a metallic bronze ring.",
+          "why": "A triangle with CROSS MOD from a sine a ninth up.\n- VCO-1 waveform triangle\n- VCO-2 waveform sine\n- VCO-2 range 26 · +14 st\n- VCO-2 fine tune 0.6 · +6 cents\n- Cross mod 2.5 · 25 %\n- Source mix 0 · more VCO-1\n- Listen for: a metallic bronze ring.",
           "set": {
             "vco1.wave": "tri",
             "vco2.wave": "sine",
@@ -7576,7 +7824,7 @@
         {
           "title": "Twang",
           "module": "osc",
-          "why": "A narrow pulse on VCO-1.\n- VCO-1 waveform Pulse\n- Pulse width 6 · 60 %\n- Source mix 0 · more VCO-1\n- Listen for: a thin, twangy tone.",
+          "why": "A narrow pulse on VCO-1.\n- VCO-1 waveform pulse\n- Pulse width 6 · 60 %\n- Source mix 0 · more VCO-1\n- Listen for: a thin, twangy tone.",
           "set": {
             "vco1.wave": "pulse",
             "pwm.amount": 6,
@@ -7656,7 +7904,7 @@
         {
           "title": "Metal",
           "module": "osc",
-          "why": "A triangle with a little CROSS MOD from a sine two octaves up.\n- VCO-1 waveform Triangle\n- VCO-2 waveform Sine\n- VCO-2 range 36 · +24 st\n- Cross mod 1.5 · 15 %\n- Source mix 0 · more VCO-1\n- Listen for: a metallic, ringing tone.",
+          "why": "A triangle with a little CROSS MOD from a sine two octaves up.\n- VCO-1 waveform triangle\n- VCO-2 waveform sine\n- VCO-2 range 36 · +24 st\n- Cross mod 1.5 · 15 %\n- Source mix 0 · more VCO-1\n- Listen for: a metallic, ringing tone.",
           "set": {
             "vco1.wave": "tri",
             "vco2.wave": "sine",
@@ -7752,7 +8000,7 @@
         {
           "title": "Wood",
           "module": "osc",
-          "why": "A triangle on VCO-1.\n- VCO-1 waveform Triangle\n- Source mix 0 · more VCO-1\n- Listen for: a round, soft tone.",
+          "why": "A triangle on VCO-1.\n- VCO-1 waveform triangle\n- Source mix 0 · more VCO-1\n- Listen for: a round, soft tone.",
           "set": {
             "vco1.wave": "tri",
             "mix.balance": 0
@@ -7830,7 +8078,7 @@
         {
           "title": "Bell",
           "module": "osc",
-          "why": "A triangle with a touch of CROSS MOD from a sine two octaves up.\n- VCO-1 waveform Triangle\n- VCO-2 waveform Sine\n- VCO-2 range 36 · +24 st\n- Cross mod 0.8 · 8 %\n- Source mix 0 · more VCO-1\n- Listen for: a soft bell tone.",
+          "why": "A triangle with a touch of CROSS MOD from a sine two octaves up.\n- VCO-1 waveform triangle\n- VCO-2 waveform sine\n- VCO-2 range 36 · +24 st\n- Cross mod 0.8 · 8 %\n- Source mix 0 · more VCO-1\n- Listen for: a soft bell tone.",
           "set": {
             "vco1.wave": "tri",
             "vco2.wave": "sine",
@@ -7842,7 +8090,7 @@
         {
           "title": "Motor",
           "module": "amp",
-          "why": "TREMOLO at 2 on a medium LFO; the filter open.\n- Filter cutoff 7 · 2.6 kHz\n- Resonance 0 · 0 %\n- Filter envelope depth 0 · 0 %\n- Filter key follow 0 · 0 %\n- ENV-1 attack 0 · 1 ms\n- ENV-1 decay 4 · 150 ms\n- ENV-1 sustain 5 · 50 %\n- ENV-1 release 4 · 150 ms\n- Tremolo depth 2\n- LFO waveform Sine\n- LFO rate 5.5 · 1.98 Hz\n- Listen for: a spinning tremolo.",
+          "why": "TREMOLO at 2 on a medium LFO; the filter open.\n- Filter cutoff 7 · 2.6 kHz\n- Resonance 0 · 0 %\n- Filter envelope depth 0 · 0 %\n- Filter key follow 0 · 0 %\n- ENV-1 attack 0 · 1 ms\n- ENV-1 decay 4 · 150 ms\n- ENV-1 sustain 5 · 50 %\n- ENV-1 release 4 · 150 ms\n- Tremolo depth 2\n- LFO waveform sine\n- LFO rate 5.5 · 1.98 Hz\n- Listen for: a spinning tremolo.",
           "set": {
             "vcf.cutoff": 7,
             "vcf.res": 0,
@@ -7929,7 +8177,7 @@
         {
           "title": "Jangle",
           "module": "osc",
-          "why": "Narrow pulses on both VCOs an octave apart.\n- VCO-1 waveform Pulse\n- Pulse width 7 · 70 %\n- VCO-2 waveform Pulse\n- VCO-2 range 24 · +12 st\n- Source mix 5 · both\n- Listen for: a bright, jangly tone.",
+          "why": "Narrow pulses on both VCOs an octave apart.\n- VCO-1 waveform pulse\n- Pulse width 7 · 70 %\n- VCO-2 waveform pulse\n- VCO-2 range 24 · +12 st\n- Source mix 5 · both\n- Listen for: a bright, jangly tone.",
           "set": {
             "vco1.wave": "pulse",
             "pwm.amount": 7,
@@ -7956,7 +8204,7 @@
         {
           "title": "Fade",
           "module": "amp",
-          "why": "A medium decay with no sustain and envelope key follow.\n- ENV-2 attack 0 · 1 ms\n- ENV-2 decay 5 · 320 ms\n- ENV-2 sustain 0 · 0 %\n- ENV-2 release 4 · 150 ms\n- ENV-2 key follow On\n- Listen for: a jangling harpsichord.",
+          "why": "A medium decay with no sustain and envelope key follow.\n- ENV-2 attack 0 · 1 ms\n- ENV-2 decay 5 · 320 ms\n- ENV-2 sustain 0 · 0 %\n- ENV-2 release 4 · 150 ms\n- ENV-2 key follow on\n- Listen for: a jangling harpsichord.",
           "set": {
             "env2.attack": 0,
             "env2.decay": 5,
@@ -8007,7 +8255,7 @@
         {
           "title": "Pure and breathy",
           "module": "osc",
-          "why": "A triangle on VCO-1, noise on VCO-2, mostly the triangle.\n- VCO-1 waveform Triangle\n- VCO-2 waveform noise\n- Source mix 2 · more VCO-1\n- Listen for: a soft tone with breath.",
+          "why": "A triangle on VCO-1, noise on VCO-2, mostly the triangle.\n- VCO-1 waveform triangle\n- VCO-2 waveform noise\n- Source mix 2 · more VCO-1\n- Listen for: a soft tone with breath.",
           "set": {
             "vco1.wave": "tri",
             "vco2.wave": "noise",
@@ -8017,7 +8265,7 @@
         {
           "title": "Vibrato",
           "module": "lfo",
-          "why": "A gentle cutoff, a slow attack and a delayed vibrato.\n- Filter cutoff 5.5 · 933 Hz\n- Resonance 0 · 0 %\n- Filter envelope depth 1 · 10 %\n- Filter key follow 3 · 36 %\n- ENV-1 attack 1 · 3 ms\n- ENV-1 decay 4 · 150 ms\n- ENV-1 sustain 8 · 80 %\n- ENV-1 release 3 · 67 ms\n- LFO waveform Sine\n- LFO rate 5.5 · 1.98 Hz\n- LFO delay time 3 · 660 ms\n- VCO modulator LFO depth 0.3 · 0 st\n- VCO modulator destination BOTH\n- Listen for: a breathing, singing flute.",
+          "why": "A gentle cutoff, a slow attack and a delayed vibrato.\n- Filter cutoff 5.5 · 933 Hz\n- Resonance 0 · 0 %\n- Filter envelope depth 1 · 10 %\n- Filter key follow 3 · 36 %\n- ENV-1 attack 1 · 3 ms\n- ENV-1 decay 4 · 150 ms\n- ENV-1 sustain 8 · 80 %\n- ENV-1 release 3 · 67 ms\n- LFO waveform sine\n- LFO rate 5.5 · 1.98 Hz\n- LFO delay time 3 · 660 ms\n- VCO modulator LFO depth 0.3 · 0 st\n- VCO modulator destination BOTH\n- Listen for: a breathing, singing flute.",
           "set": {
             "vcf.cutoff": 5.5,
             "vcf.res": 0,
@@ -8088,7 +8336,7 @@
         {
           "title": "Reed",
           "module": "osc",
-          "why": "A narrow pulse on VCO-1.\n- VCO-1 waveform Pulse\n- Pulse width 6.5 · 65 %\n- Source mix 0 · more VCO-1\n- Listen for: a thin, nasal tone.",
+          "why": "A narrow pulse on VCO-1.\n- VCO-1 waveform pulse\n- Pulse width 6.5 · 65 %\n- Source mix 0 · more VCO-1\n- Listen for: a thin, nasal tone.",
           "set": {
             "vco1.wave": "pulse",
             "pwm.amount": 6.5,
@@ -8098,7 +8346,7 @@
         {
           "title": "Honk",
           "module": "filter",
-          "why": "A 12 dB filter with resonance, a gentle vibrato.\n- Filter cutoff 5 · 663 Hz\n- Resonance 4 · 40 %\n- Filter envelope depth 1 · 10 %\n- Filter key follow 4 · 48 %\n- Filter slope -12dB/OCT\n- ENV-1 attack 0.5 · 2 ms\n- ENV-1 decay 4 · 150 ms\n- ENV-1 sustain 8 · 80 %\n- ENV-1 release 3 · 67 ms\n- LFO waveform Sine\n- LFO rate 5.5 · 1.98 Hz\n- LFO delay time 2.5 · 500 ms\n- VCO modulator LFO depth 0.3 · 0 st\n- VCO modulator destination BOTH\n- Listen for: a nasal, honking reed.",
+          "why": "A 12 dB filter with resonance, a gentle vibrato.\n- Filter cutoff 5 · 663 Hz\n- Resonance 4 · 40 %\n- Filter envelope depth 1 · 10 %\n- Filter key follow 4 · 48 %\n- Filter slope -12dB/OCT\n- ENV-1 attack 0.5 · 2 ms\n- ENV-1 decay 4 · 150 ms\n- ENV-1 sustain 8 · 80 %\n- ENV-1 release 3 · 67 ms\n- LFO waveform sine\n- LFO rate 5.5 · 1.98 Hz\n- LFO delay time 2.5 · 500 ms\n- VCO modulator LFO depth 0.25 · 0 st\n- VCO modulator destination BOTH\n- Listen for: a nasal, honking reed.",
           "set": {
             "vcf.cutoff": 5,
             "vcf.res": 4,
@@ -8166,7 +8414,7 @@
         {
           "title": "Bowed",
           "module": "osc",
-          "why": "Two saws, detuned a little.\n- VCO-1 waveform Sawtooth\n- VCO-2 waveform Sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 0.4 · +4 cents\n- Source mix 5 · both\n- Listen for: a rich, bowed tone.",
+          "why": "Two saws, detuned a little.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 0.4 · +4 cents\n- Source mix 5 · both\n- Listen for: a rich, bowed tone.",
           "set": {
             "vco1.wave": "saw",
             "vco2.wave": "saw",
@@ -8178,7 +8426,7 @@
         {
           "title": "Woody",
           "module": "filter",
-          "why": "A warm cutoff and a delayed vibrato.\n- Filter cutoff 4.5 · 472 Hz\n- Resonance 1 · 10 %\n- Filter envelope depth 1 · 10 %\n- Filter key follow 3 · 36 %\n- ENV-1 attack 1 · 3 ms\n- ENV-1 decay 4 · 150 ms\n- ENV-1 sustain 8 · 80 %\n- ENV-1 release 4 · 150 ms\n- LFO waveform Sine\n- LFO rate 5 · 1.41 Hz\n- LFO delay time 3 · 660 ms\n- VCO modulator LFO depth 0.4 · +0.1 st\n- VCO modulator destination BOTH\n- Listen for: a woody, singing tone.",
+          "why": "A warm cutoff and a delayed vibrato.\n- Filter cutoff 4.5 · 472 Hz\n- Resonance 1 · 10 %\n- Filter envelope depth 1 · 10 %\n- Filter key follow 3 · 36 %\n- ENV-1 attack 1 · 3 ms\n- ENV-1 decay 4 · 150 ms\n- ENV-1 sustain 8 · 80 %\n- ENV-1 release 4 · 150 ms\n- LFO waveform sine\n- LFO rate 5 · 1.41 Hz\n- LFO delay time 3 · 660 ms\n- VCO modulator LFO depth 0.35 · +0.1 st\n- VCO modulator destination BOTH\n- Listen for: a woody, singing tone.",
           "set": {
             "vcf.cutoff": 4.5,
             "vcf.res": 1,
@@ -8251,7 +8499,7 @@
         {
           "title": "Soft",
           "module": "osc",
-          "why": "A pulse and a saw, detuned.\n- VCO-1 waveform Pulse\n- Pulse width 1 · 10 %\n- VCO-2 waveform Sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 1.2 · +12 cents\n- Source mix 4 · more VCO-1\n- Listen for: a soft, beating tone.",
+          "why": "A pulse and a saw, detuned.\n- VCO-1 waveform pulse\n- Pulse width 1 · 10 %\n- VCO-2 waveform sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 1.2 · +12 cents\n- Source mix 4 · more VCO-1\n- Listen for: a soft, beating tone.",
           "set": {
             "vco1.wave": "pulse",
             "pwm.amount": 1,
@@ -8264,7 +8512,7 @@
         {
           "title": "Ooh",
           "module": "filter",
-          "why": "A low 12 dB cutoff with resonance.\n- High-pass cutoff 2 · 73 Hz\n- Filter cutoff 3.5 · 239 Hz\n- Resonance 4.5 · 45 %\n- Filter envelope depth 0.5 · 5 %\n- Filter key follow 0 · 0 %\n- Filter slope -12dB/OCT\n- ENV-1 attack 4 · 70 ms\n- ENV-1 decay 5 · 320 ms\n- ENV-1 sustain 8 · 80 %\n- ENV-1 release 6 · 700 ms\n- LFO waveform Sine\n- LFO rate 5 · 1.41 Hz\n- LFO delay time 3 · 660 ms\n- VCO modulator LFO depth 0.2 · 0 st\n- VCO modulator destination BOTH\n- Listen for: a dark “ooh” vowel.",
+          "why": "A low 12 dB cutoff with resonance.\n- High-pass cutoff 2 · 73 Hz\n- Filter cutoff 3.5 · 239 Hz\n- Resonance 4.5 · 45 %\n- Filter envelope depth 0.5 · 5 %\n- Filter key follow 0 · 0 %\n- Filter slope -12dB/OCT\n- ENV-1 attack 4 · 70 ms\n- ENV-1 decay 5 · 320 ms\n- ENV-1 sustain 8 · 80 %\n- ENV-1 release 6 · 700 ms\n- LFO waveform sine\n- LFO rate 5 · 1.41 Hz\n- LFO delay time 3 · 660 ms\n- VCO modulator LFO depth 0.2 · 0 st\n- VCO modulator destination BOTH\n- Listen for: a dark “ooh” vowel.",
           "set": {
             "hpf.cutoff": 2,
             "vcf.cutoff": 3.5,
@@ -8387,7 +8635,7 @@
         {
           "title": "Warble",
           "module": "osc",
-          "why": "A triangle with CROSS MOD from a sine, VCO-2 low.\n- VCO-1 waveform Triangle\n- VCO-2 waveform Sine\n- VCO-2 range 5 · -7 st\n- Cross mod 2 · 20 %\n- Source mix 0 · more VCO-1\n- Listen for: a warbling tone.",
+          "why": "A triangle with CROSS MOD from a sine, VCO-2 low.\n- VCO-1 waveform triangle\n- VCO-2 waveform sine\n- VCO-2 range 5 · -7 st\n- Cross mod 2 · 20 %\n- Source mix 0 · more VCO-1\n- Listen for: a warbling tone.",
           "set": {
             "vco1.wave": "tri",
             "vco2.wave": "sine",
@@ -8399,7 +8647,7 @@
         {
           "title": "Wobble",
           "module": "lfo",
-          "why": "A fast sine LFO on both VCOs.\n- Filter cutoff 7 · 2.6 kHz\n- Resonance 2 · 20 %\n- Filter envelope depth 0 · 0 %\n- Filter key follow 0 · 0 %\n- ENV-1 attack 0 · 1 ms\n- ENV-1 decay 4 · 150 ms\n- ENV-1 sustain 10 · 100 %\n- ENV-1 release 4 · 150 ms\n- LFO waveform Sine\n- LFO rate 6 · 2.76 Hz\n- VCO modulator LFO depth 1.2 · +0.7 st\n- VCO modulator destination BOTH\n- Listen for: an eerie wobble.",
+          "why": "A fast sine LFO on both VCOs.\n- Filter cutoff 7 · 2.6 kHz\n- Resonance 2 · 20 %\n- Filter envelope depth 0 · 0 %\n- Filter key follow 0 · 0 %\n- ENV-1 attack 0 · 1 ms\n- ENV-1 decay 4 · 150 ms\n- ENV-1 sustain 10 · 100 %\n- ENV-1 release 4 · 150 ms\n- LFO waveform sine\n- LFO rate 6 · 2.76 Hz\n- VCO modulator LFO depth 1.2 · +0.7 st\n- VCO modulator destination BOTH\n- Listen for: an eerie wobble.",
           "set": {
             "vcf.cutoff": 7,
             "vcf.res": 2,
@@ -8463,7 +8711,7 @@
         {
           "title": "Pitch drop",
           "module": "osc",
-          "why": "A triangle, with ENV-1 on the VCO modulator.\n- VCO-1 waveform Triangle\n- VCO-2 waveform noise\n- Source mix 2 · more VCO-1\n- VCO modulator ENV-1 depth 2.5 · +3.8 st\n- VCO modulator destination VCO-1\n- Listen for: a tone that drops.",
+          "why": "A triangle, with ENV-1 on the VCO modulator.\n- VCO-1 waveform triangle\n- VCO-2 waveform noise\n- Source mix 2 · more VCO-1\n- VCO modulator ENV-1 depth 2.5 · +3.8 st\n- VCO modulator destination VCO-1\n- Listen for: a tone that drops.",
           "set": {
             "vco1.wave": "tri",
             "vco2.wave": "noise",
@@ -8533,7 +8781,7 @@
         {
           "title": "Metal",
           "module": "osc",
-          "why": "A triangle with CROSS MOD from a sine an octave and a little up.\n- VCO-1 waveform Triangle\n- VCO-2 waveform Sine\n- VCO-2 range 27 · +15 st\n- VCO-2 fine tune 1.5 · +15 cents\n- Cross mod 1.5 · 15 %\n- Source mix 0 · more VCO-1\n- Listen for: a ringing metal tone.",
+          "why": "A triangle with CROSS MOD from a sine an octave and a little up.\n- VCO-1 waveform triangle\n- VCO-2 waveform sine\n- VCO-2 range 27 · +15 st\n- VCO-2 fine tune 1.5 · +15 cents\n- Cross mod 1.5 · 15 %\n- Source mix 0 · more VCO-1\n- Listen for: a ringing metal tone.",
           "set": {
             "vco1.wave": "tri",
             "vco2.wave": "sine",
@@ -8610,7 +8858,7 @@
         {
           "title": "Bright",
           "module": "osc",
-          "why": "A saw and a pulse an octave up.\n- VCO-1 waveform Sawtooth\n- VCO-2 waveform Pulse\n- VCO-2 range 24 · +12 st\n- Source mix 5 · both\n- Listen for: a bright, ringing tone.",
+          "why": "A saw and a pulse an octave up.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform pulse\n- VCO-2 range 24 · +12 st\n- Source mix 5 · both\n- Listen for: a bright, ringing tone.",
           "set": {
             "vco1.wave": "saw",
             "vco2.wave": "pulse",
@@ -8694,7 +8942,7 @@
         {
           "title": "Soft",
           "module": "osc",
-          "why": "A triangle and a sine an octave up.\n- VCO-1 waveform Triangle\n- VCO-2 waveform Sine\n- VCO-2 range 24 · +12 st\n- Source mix 4 · more VCO-1\n- Listen for: a soft, round tone.",
+          "why": "A triangle and a sine an octave up.\n- VCO-1 waveform triangle\n- VCO-2 waveform sine\n- VCO-2 range 24 · +12 st\n- Source mix 4 · more VCO-1\n- Listen for: a soft, round tone.",
           "set": {
             "vco1.wave": "tri",
             "vco2.wave": "sine",
@@ -8771,7 +9019,7 @@
         {
           "title": "Bass",
           "module": "osc",
-          "why": "Two saws, detuned a little.\n- VCO-1 waveform Sawtooth\n- VCO-2 waveform Sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 0.5 · +5 cents\n- Source mix 5 · both\n- Listen for: a fat bass.",
+          "why": "Two saws, detuned a little.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 0.5 · +5 cents\n- Source mix 5 · both\n- Listen for: a fat bass.",
           "set": {
             "vco1.wave": "saw",
             "vco2.wave": "saw",
@@ -8840,7 +9088,7 @@
         {
           "title": "Ripple",
           "module": "mode",
-          "why": "UP over two octaves at sixteenths.\n- Arpeggio mode UP\n- Arpeggio range 2 octaves\n- Arpeggio rate 6.9 · 7.81 Hz\n- Listen for: a rippling pattern.",
+          "why": "UP over two octaves at sixteenths.\n- Arpeggio mode UP\n- Arpeggio range 2 octaves\n- Arpeggio rate 6.86 · 7.81 Hz\n- Listen for: a rippling pattern.",
           "set": {
             "arp.mode": "up",
             "arp.range": 2,
@@ -8850,7 +9098,7 @@
         {
           "title": "Organ",
           "module": "osc",
-          "why": "A square and a pulse an octave up.\n- VCO-1 waveform square\n- VCO-2 waveform Pulse\n- VCO-2 range 24 · +12 st\n- Source mix 4 · more VCO-1\n- Listen for: a bright, organ-like tone.",
+          "why": "A square and a pulse an octave up.\n- VCO-1 waveform square\n- VCO-2 waveform pulse\n- VCO-2 range 24 · +12 st\n- Source mix 4 · more VCO-1\n- Listen for: a bright, organ-like tone.",
           "set": {
             "vco1.wave": "square",
             "vco2.wave": "pulse",
@@ -8916,7 +9164,7 @@
         {
           "title": "Bright",
           "module": "osc",
-          "why": "Two saws, VCO-2 an octave up.\n- VCO-1 waveform Sawtooth\n- VCO-2 waveform Sawtooth\n- VCO-2 range 24 · +12 st\n- VCO-2 fine tune 0.6 · +6 cents\n- Source mix 5 · both\n- Listen for: a bright, full lead.",
+          "why": "Two saws, VCO-2 an octave up.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform sawtooth\n- VCO-2 range 24 · +12 st\n- VCO-2 fine tune 0.6 · +6 cents\n- Source mix 5 · both\n- Listen for: a bright, full lead.",
           "set": {
             "vco1.wave": "saw",
             "vco2.wave": "saw",
@@ -8928,7 +9176,7 @@
         {
           "title": "Soar",
           "module": "filter",
-          "why": "A bright cutoff and a delayed vibrato.\n- Filter cutoff 6.5 · 1.8 kHz\n- Resonance 1.5 · 15 %\n- Filter envelope depth 1.5 · 15 %\n- Filter key follow 0 · 0 %\n- ENV-1 attack 0 · 1 ms\n- ENV-1 decay 4 · 150 ms\n- ENV-1 sustain 8 · 80 %\n- ENV-1 release 4 · 150 ms\n- LFO waveform Sine\n- LFO rate 5.5 · 1.98 Hz\n- LFO delay time 3.5 · 830 ms\n- VCO modulator LFO depth 0.4 · +0.1 st\n- VCO modulator destination BOTH\n- Listen for: a soaring tone.",
+          "why": "A bright cutoff and a delayed vibrato.\n- Filter cutoff 6.5 · 1.8 kHz\n- Resonance 1.5 · 15 %\n- Filter envelope depth 1.5 · 15 %\n- Filter key follow 0 · 0 %\n- ENV-1 attack 0 · 1 ms\n- ENV-1 decay 4 · 150 ms\n- ENV-1 sustain 8 · 80 %\n- ENV-1 release 4 · 150 ms\n- LFO waveform sine\n- LFO rate 5.5 · 1.98 Hz\n- LFO delay time 3.5 · 830 ms\n- VCO modulator LFO depth 0.35 · +0.1 st\n- VCO modulator destination BOTH\n- Listen for: a soaring tone.",
           "set": {
             "vcf.cutoff": 6.5,
             "vcf.res": 1.5,
@@ -9000,7 +9248,7 @@
         {
           "title": "Dark saws",
           "module": "osc",
-          "why": "Two saws, detuned.\n- VCO-1 waveform Sawtooth\n- VCO-2 waveform Sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 1 · +10 cents\n- Source mix 5 · both\n- Listen for: a thick stack.",
+          "why": "Two saws, detuned.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 1 · +10 cents\n- Source mix 5 · both\n- Listen for: a thick stack.",
           "set": {
             "vco1.wave": "saw",
             "vco2.wave": "saw",
@@ -9089,7 +9337,7 @@
         {
           "title": "Bright",
           "module": "osc",
-          "why": "A square and a saw an octave up.\n- VCO-1 waveform square\n- VCO-2 waveform Sawtooth\n- VCO-2 range 24 · +12 st\n- Source mix 5 · both\n- Listen for: a bright tone.",
+          "why": "A square and a saw an octave up.\n- VCO-1 waveform square\n- VCO-2 waveform sawtooth\n- VCO-2 range 24 · +12 st\n- Source mix 5 · both\n- Listen for: a bright tone.",
           "set": {
             "vco1.wave": "square",
             "vco2.wave": "saw",
@@ -9186,7 +9434,7 @@
         {
           "title": "Brass",
           "module": "osc",
-          "why": "Two saws, detuned, VCO-2 an octave up.\n- VCO-1 waveform Sawtooth\n- VCO-2 waveform Sawtooth\n- VCO-2 range 24 · +12 st\n- VCO-2 fine tune 0.8 · +8 cents\n- Source mix 5 · both\n- Listen for: a brassy stack.",
+          "why": "Two saws, detuned, VCO-2 an octave up.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform sawtooth\n- VCO-2 range 24 · +12 st\n- VCO-2 fine tune 0.8 · +8 cents\n- Source mix 5 · both\n- Listen for: a brassy stack.",
           "set": {
             "vco1.wave": "saw",
             "vco2.wave": "saw",
@@ -9268,7 +9516,7 @@
         {
           "title": "Soft",
           "module": "osc",
-          "why": "A triangle and a saw an octave up.\n- VCO-1 waveform Triangle\n- VCO-2 waveform Sawtooth\n- VCO-2 range 24 · +12 st\n- Source mix 3.5 · more VCO-1\n- Listen for: a soft tone.",
+          "why": "A triangle and a saw an octave up.\n- VCO-1 waveform triangle\n- VCO-2 waveform sawtooth\n- VCO-2 range 24 · +12 st\n- Source mix 3.5 · more VCO-1\n- Listen for: a soft tone.",
           "set": {
             "vco1.wave": "tri",
             "vco2.wave": "saw",
@@ -9427,7 +9675,7 @@
         {
           "title": "Reedy",
           "module": "osc",
-          "why": "A narrow pulse and a triangle an octave up.\n- VCO-1 waveform Pulse\n- Pulse width 5 · 50 %\n- VCO-2 waveform Sine\n- VCO-2 range 24 · +12 st\n- Source mix 4 · more VCO-1\n- Listen for: a reedy tone.",
+          "why": "A narrow pulse and a triangle an octave up.\n- VCO-1 waveform pulse\n- Pulse width 5 · 50 %\n- VCO-2 waveform sine\n- VCO-2 range 24 · +12 st\n- Source mix 4 · more VCO-1\n- Listen for: a reedy tone.",
           "set": {
             "vco1.wave": "pulse",
             "pwm.amount": 5,
@@ -9497,7 +9745,7 @@
         {
           "title": "Hollow",
           "module": "osc",
-          "why": "A square and a sine an octave and a fifth up.\n- VCO-1 waveform square\n- VCO-2 waveform Sine\n- VCO-2 range 31 · +19 st\n- Source mix 4 · more VCO-1\n- Listen for: a hollow, glassy tone.",
+          "why": "A square and a sine an octave and a fifth up.\n- VCO-1 waveform square\n- VCO-2 waveform sine\n- VCO-2 range 31 · +19 st\n- Source mix 4 · more VCO-1\n- Listen for: a hollow, glassy tone.",
           "set": {
             "vco1.wave": "square",
             "vco2.wave": "sine",
@@ -9575,7 +9823,7 @@
         {
           "title": "Gentle",
           "module": "mode",
-          "why": "UP over one octave at eighths.\n- Arpeggio mode UP\n- Arpeggio range 1 octave\n- Arpeggio rate 3.9 · 3.20 Hz\n- Listen for: a gentle arpeggio.",
+          "why": "UP over one octave at eighths.\n- Arpeggio mode UP\n- Arpeggio range 1 octave\n- Arpeggio rate 3.88 · 3.20 Hz\n- Listen for: a gentle arpeggio.",
           "set": {
             "arp.mode": "up",
             "arp.range": 1,
@@ -9645,7 +9893,7 @@
         {
           "title": "Cool pulse",
           "module": "osc",
-          "why": "A narrow pulse.\n- VCO-1 waveform Pulse\n- Pulse width 5 · 50 %\n- Source mix 0 · more VCO-1\n- Listen for: a thin, cool tone.",
+          "why": "A narrow pulse.\n- VCO-1 waveform pulse\n- Pulse width 5 · 50 %\n- Source mix 0 · more VCO-1\n- Listen for: a thin, cool tone.",
           "set": {
             "vco1.wave": "pulse",
             "pwm.amount": 5,
@@ -9720,7 +9968,7 @@
         {
           "title": "Warm",
           "module": "osc",
-          "why": "Two saws, detuned.\n- VCO-1 waveform Sawtooth\n- VCO-2 waveform Sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 0.9 · +9 cents\n- Source mix 5 · both\n- Listen for: a warm stack.",
+          "why": "Two saws, detuned.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 0.9 · +9 cents\n- Source mix 5 · both\n- Listen for: a warm stack.",
           "set": {
             "vco1.wave": "saw",
             "vco2.wave": "saw",
@@ -9808,7 +10056,7 @@
         {
           "title": "Bright",
           "module": "osc",
-          "why": "A pulse and a saw an octave up.\n- VCO-1 waveform Pulse\n- Pulse width 3 · 30 %\n- VCO-2 waveform Sawtooth\n- VCO-2 range 24 · +12 st\n- Source mix 5 · both\n- Listen for: a bright tone.",
+          "why": "A pulse and a saw an octave up.\n- VCO-1 waveform pulse\n- Pulse width 3 · 30 %\n- VCO-2 waveform sawtooth\n- VCO-2 range 24 · +12 st\n- Source mix 5 · both\n- Listen for: a bright tone.",
           "set": {
             "vco1.wave": "pulse",
             "pwm.amount": 3,
@@ -9877,7 +10125,7 @@
         {
           "title": "Halo",
           "module": "osc",
-          "why": "A triangle with a touch of CROSS MOD from a sine two octaves up.\n- VCO-1 waveform Triangle\n- VCO-2 waveform Sine\n- VCO-2 range 36 · +24 st\n- Cross mod 0.6 · 6 %\n- Source mix 0 · more VCO-1\n- Listen for: a soft, haloed tone.",
+          "why": "A triangle with a touch of CROSS MOD from a sine two octaves up.\n- VCO-1 waveform triangle\n- VCO-2 waveform sine\n- VCO-2 range 36 · +24 st\n- Cross mod 0.6 · 6 %\n- Source mix 0 · more VCO-1\n- Listen for: a soft, haloed tone.",
           "set": {
             "vco1.wave": "tri",
             "vco2.wave": "sine",
@@ -9949,7 +10197,7 @@
         {
           "title": "Glass",
           "module": "osc",
-          "why": "A triangle, the high-pass in.\n- VCO-1 waveform Triangle\n- Source mix 0 · more VCO-1\n- High-pass cutoff 3 · 113 Hz\n- Listen for: a glassy tone.",
+          "why": "A triangle, the high-pass in.\n- VCO-1 waveform triangle\n- Source mix 0 · more VCO-1\n- High-pass cutoff 3 · 113 Hz\n- Listen for: a glassy tone.",
           "set": {
             "vco1.wave": "tri",
             "mix.balance": 0,
@@ -10043,7 +10291,7 @@
         {
           "title": "Wood",
           "module": "osc",
-          "why": "A triangle on VCO-1.\n- VCO-1 waveform Triangle\n- Source mix 0 · more VCO-1\n- Listen for: a round tone.",
+          "why": "A triangle on VCO-1.\n- VCO-1 waveform triangle\n- Source mix 0 · more VCO-1\n- Listen for: a round tone.",
           "set": {
             "vco1.wave": "tri",
             "mix.balance": 0
@@ -10119,7 +10367,7 @@
         {
           "title": "Bowed",
           "module": "osc",
-          "why": "Two saws, slightly detuned, mostly VCO-1.\n- VCO-1 waveform Sawtooth\n- VCO-2 waveform Sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 0.5 · +5 cents\n- Source mix 4 · more VCO-1\n- Listen for: a soft, bowed tone.",
+          "why": "Two saws, slightly detuned, mostly VCO-1.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 0.5 · +5 cents\n- Source mix 4 · more VCO-1\n- Listen for: a soft, bowed tone.",
           "set": {
             "vco1.wave": "saw",
             "vco2.wave": "saw",
@@ -10279,7 +10527,7 @@
         {
           "title": "Pluck",
           "module": "osc",
-          "why": "A triangle and a pulse an octave up.\n- VCO-1 waveform Triangle\n- VCO-2 waveform Pulse\n- VCO-2 range 24 · +12 st\n- Source mix 3 · more VCO-1\n- Listen for: a soft, bright pluck.",
+          "why": "A triangle and a pulse an octave up.\n- VCO-1 waveform triangle\n- VCO-2 waveform pulse\n- VCO-2 range 24 · +12 st\n- Source mix 3 · more VCO-1\n- Listen for: a soft, bright pluck.",
           "set": {
             "vco1.wave": "tri",
             "vco2.wave": "pulse",
@@ -10346,7 +10594,7 @@
         {
           "title": "Soft stack",
           "module": "osc",
-          "why": "Two saws, detuned, mostly VCO-1.\n- VCO-1 waveform Sawtooth\n- VCO-2 waveform Sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 1 · +10 cents\n- Source mix 4 · more VCO-1\n- Listen for: a soft, beating stack.",
+          "why": "Two saws, detuned, mostly VCO-1.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 1 · +10 cents\n- Source mix 4 · more VCO-1\n- Listen for: a soft, beating stack.",
           "set": {
             "vco1.wave": "saw",
             "vco2.wave": "saw",
@@ -10424,7 +10672,7 @@
         {
           "title": "Warm",
           "module": "osc",
-          "why": "A triangle and a saw an octave up.\n- VCO-1 waveform Triangle\n- VCO-2 waveform Sawtooth\n- VCO-2 range 24 · +12 st\n- Source mix 3 · more VCO-1\n- Listen for: a warm tone.",
+          "why": "A triangle and a saw an octave up.\n- VCO-1 waveform triangle\n- VCO-2 waveform sawtooth\n- VCO-2 range 24 · +12 st\n- Source mix 3 · more VCO-1\n- Listen for: a warm tone.",
           "set": {
             "vco1.wave": "tri",
             "vco2.wave": "saw",
@@ -10496,7 +10744,7 @@
         {
           "title": "Saw",
           "module": "osc",
-          "why": "Two saws, VCO-2 an octave down.\n- VCO-1 waveform Sawtooth\n- VCO-2 waveform Sawtooth\n- VCO-2 range 0 · -12 st\n- VCO-2 fine tune 0.4 · +4 cents\n- Source mix 5 · both\n- Listen for: a deep saw.",
+          "why": "Two saws, VCO-2 an octave down.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform sawtooth\n- VCO-2 range 0 · -12 st\n- VCO-2 fine tune 0.4 · +4 cents\n- Source mix 5 · both\n- Listen for: a deep saw.",
           "set": {
             "vco1.wave": "saw",
             "vco2.wave": "saw",
@@ -10579,7 +10827,7 @@
         {
           "title": "Wide",
           "module": "osc",
-          "why": "A pulse swept by the LFO and a saw detuned wide.\n- VCO-1 waveform Pulse\n- Pulse width source LFO\n- Pulse width 5 · 50 %\n- LFO rate 4.5 · 1.01 Hz\n- VCO-2 waveform Sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 2 · +20 cents\n- Source mix 5 · both\n- Listen for: a blurry, shimmering tone.",
+          "why": "A pulse swept by the LFO and a saw detuned wide.\n- VCO-1 waveform pulse\n- Pulse width source LFO\n- Pulse width 5 · 50 %\n- LFO rate 4.5 · 1.01 Hz\n- VCO-2 waveform sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 2 · +20 cents\n- Source mix 5 · both\n- Listen for: a blurry, shimmering tone.",
           "set": {
             "vco1.wave": "pulse",
             "pwm.mode": "lfo",
@@ -10672,7 +10920,7 @@
         {
           "title": "Square",
           "module": "osc",
-          "why": "A square on VCO-1, a pulse an octave up.\n- VCO-1 waveform square\n- VCO-2 waveform Pulse\n- VCO-2 range 24 · +12 st\n- Source mix 3 · more VCO-1\n- Listen for: a bright, chip-like tone.",
+          "why": "A square on VCO-1, a pulse an octave up.\n- VCO-1 waveform square\n- VCO-2 waveform pulse\n- VCO-2 range 24 · +12 st\n- Source mix 3 · more VCO-1\n- Listen for: a bright, chip-like tone.",
           "set": {
             "vco1.wave": "square",
             "vco2.wave": "pulse",
@@ -10755,7 +11003,7 @@
         {
           "title": "Warm",
           "module": "osc",
-          "why": "A triangle and a pulse an octave up.\n- VCO-1 waveform Triangle\n- VCO-2 waveform Pulse\n- VCO-2 range 24 · +12 st\n- Source mix 3 · more VCO-1\n- Listen for: a warm, soft tone.",
+          "why": "A triangle and a pulse an octave up.\n- VCO-1 waveform triangle\n- VCO-2 waveform pulse\n- VCO-2 range 24 · +12 st\n- Source mix 3 · more VCO-1\n- Listen for: a warm, soft tone.",
           "set": {
             "vco1.wave": "tri",
             "vco2.wave": "pulse",
@@ -10835,7 +11083,7 @@
         {
           "title": "Glossy",
           "module": "osc",
-          "why": "Two saws, detuned, mostly VCO-1.\n- VCO-1 waveform Sawtooth\n- VCO-2 waveform Sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 0.8 · +8 cents\n- Source mix 4 · more VCO-1\n- Listen for: a smooth stack.",
+          "why": "Two saws, detuned, mostly VCO-1.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 0.8 · +8 cents\n- Source mix 4 · more VCO-1\n- Listen for: a smooth stack.",
           "set": {
             "vco1.wave": "saw",
             "vco2.wave": "saw",
@@ -10847,7 +11095,7 @@
         {
           "title": "Smooth",
           "module": "filter",
-          "why": "A soft cutoff, a gentle vibrato.\n- Filter cutoff 4.5 · 472 Hz\n- Resonance 1 · 10 %\n- Filter envelope depth 1 · 10 %\n- Filter key follow 0 · 0 %\n- ENV-1 attack 2 · 12 ms\n- ENV-1 decay 5 · 320 ms\n- ENV-1 sustain 8 · 80 %\n- ENV-1 release 5 · 320 ms\n- LFO waveform Sine\n- LFO rate 4.5 · 1.01 Hz\n- LFO delay time 2 · 360 ms\n- VCO modulator LFO depth 0.2 · 0 st\n- VCO modulator destination BOTH\n- Listen for: a smooth, glossy tone.",
+          "why": "A soft cutoff, a gentle vibrato.\n- Filter cutoff 4.5 · 472 Hz\n- Resonance 1 · 10 %\n- Filter envelope depth 1 · 10 %\n- Filter key follow 0 · 0 %\n- ENV-1 attack 2 · 12 ms\n- ENV-1 decay 5 · 320 ms\n- ENV-1 sustain 8 · 80 %\n- ENV-1 release 5 · 320 ms\n- LFO waveform sine\n- LFO rate 4.5 · 1.01 Hz\n- LFO delay time 2 · 360 ms\n- VCO modulator LFO depth 0.15 · 0 st\n- VCO modulator destination BOTH\n- Listen for: a smooth, glossy tone.",
           "set": {
             "vcf.cutoff": 4.5,
             "vcf.res": 1,
@@ -10915,7 +11163,7 @@
         {
           "title": "Bell",
           "module": "osc",
-          "why": "A triangle with CROSS MOD from a sine two octaves up.\n- VCO-1 waveform Triangle\n- VCO-2 waveform Sine\n- VCO-2 range 36 · +24 st\n- Cross mod 1.8 · 18 %\n- Source mix 0 · more VCO-1\n- Listen for: a glassy bell.",
+          "why": "A triangle with CROSS MOD from a sine two octaves up.\n- VCO-1 waveform triangle\n- VCO-2 waveform sine\n- VCO-2 range 36 · +24 st\n- Cross mod 1.8 · 18 %\n- Source mix 0 · more VCO-1\n- Listen for: a glassy bell.",
           "set": {
             "vco1.wave": "tri",
             "vco2.wave": "sine",
@@ -10990,7 +11238,7 @@
         {
           "title": "Nasal",
           "module": "osc",
-          "why": "A narrow pulse and a saw an octave up.\n- VCO-1 waveform Pulse\n- Pulse width 5 · 50 %\n- VCO-2 waveform Sawtooth\n- VCO-2 range 24 · +12 st\n- Source mix 4 · more VCO-1\n- Listen for: a nasal, buzzy tone.",
+          "why": "A narrow pulse and a saw an octave up.\n- VCO-1 waveform pulse\n- Pulse width 5 · 50 %\n- VCO-2 waveform sawtooth\n- VCO-2 range 24 · +12 st\n- Source mix 4 · more VCO-1\n- Listen for: a nasal, buzzy tone.",
           "set": {
             "vco1.wave": "pulse",
             "pwm.amount": 5,
@@ -11140,7 +11388,7 @@
         {
           "title": "Saws",
           "module": "osc",
-          "why": "Two saws, detuned.\n- VCO-1 waveform Sawtooth\n- VCO-2 waveform Sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 1 · +10 cents\n- Source mix 5 · both\n- Listen for: a thick stack.",
+          "why": "Two saws, detuned.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 1 · +10 cents\n- Source mix 5 · both\n- Listen for: a thick stack.",
           "set": {
             "vco1.wave": "saw",
             "vco2.wave": "saw",
@@ -11213,7 +11461,7 @@
         {
           "title": "Brass",
           "module": "osc",
-          "why": "Two saws, detuned, VCO-2 an octave up.\n- VCO-1 waveform Sawtooth\n- VCO-2 waveform Sawtooth\n- VCO-2 range 24 · +12 st\n- VCO-2 fine tune 0.8 · +8 cents\n- Source mix 5 · both\n- Listen for: a brassy stack.",
+          "why": "Two saws, detuned, VCO-2 an octave up.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform sawtooth\n- VCO-2 range 24 · +12 st\n- VCO-2 fine tune 0.8 · +8 cents\n- Source mix 5 · both\n- Listen for: a brassy stack.",
           "set": {
             "vco1.wave": "saw",
             "vco2.wave": "saw",
@@ -11225,7 +11473,7 @@
         {
           "title": "Swell",
           "module": "filter",
-          "why": "A lowish cutoff, a slow brassy swell and delayed vibrato.\n- Filter cutoff 3.5 · 239 Hz\n- Resonance 1.5 · 15 %\n- Filter envelope depth 6 · 60 %\n- Filter key follow 0 · 0 %\n- ENV-1 attack 4 · 70 ms\n- ENV-1 decay 5 · 320 ms\n- ENV-1 sustain 6 · 60 %\n- ENV-1 release 5 · 320 ms\n- LFO waveform Sine\n- LFO rate 5 · 1.41 Hz\n- LFO delay time 4 · 1.0 s\n- VCO modulator LFO depth 0.4 · +0.1 st\n- VCO modulator destination BOTH\n- Listen for: a slow brassy swell.",
+          "why": "A lowish cutoff, a slow brassy swell and delayed vibrato.\n- Filter cutoff 3.5 · 239 Hz\n- Resonance 1.5 · 15 %\n- Filter envelope depth 6 · 60 %\n- Filter key follow 0 · 0 %\n- ENV-1 attack 4 · 70 ms\n- ENV-1 decay 5 · 320 ms\n- ENV-1 sustain 6 · 60 %\n- ENV-1 release 5 · 320 ms\n- LFO waveform sine\n- LFO rate 5 · 1.41 Hz\n- LFO delay time 4 · 1.0 s\n- VCO modulator LFO depth 0.35 · +0.1 st\n- VCO modulator destination BOTH\n- Listen for: a slow brassy swell.",
           "set": {
             "vcf.cutoff": 3.5,
             "vcf.res": 1.5,
@@ -11288,7 +11536,7 @@
         {
           "title": "Long",
           "module": "mode",
-          "why": "U&D over three octaves at sixteenths.\n- Arpeggio mode U&D\n- Arpeggio range 3 octaves\n- Arpeggio rate 7.1 · 8.26 Hz\n- Listen for: a long rising and falling arpeggio.",
+          "why": "U&D over three octaves at sixteenths.\n- Arpeggio mode U&D\n- Arpeggio range 3 octaves\n- Arpeggio rate 7.05 · 8.26 Hz\n- Listen for: a long rising and falling arpeggio.",
           "set": {
             "arp.mode": "updown",
             "arp.range": 3,
@@ -11298,7 +11546,7 @@
         {
           "title": "Saw",
           "module": "osc",
-          "why": "A saw on VCO-1.\n- VCO-1 waveform Sawtooth\n- Source mix 0 · more VCO-1\n- Listen for: a bright saw.",
+          "why": "A saw on VCO-1.\n- VCO-1 waveform sawtooth\n- Source mix 0 · more VCO-1\n- Listen for: a bright saw.",
           "set": {
             "vco1.wave": "saw",
             "mix.balance": 0
@@ -11368,7 +11616,7 @@
         {
           "title": "Faded",
           "module": "osc",
-          "why": "A triangle and a saw, detuned; MASTER TUNE a little flat.\n- VCO-1 waveform Triangle\n- VCO-2 waveform Sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 1.5 · +15 cents\n- Source mix 4 · more VCO-1\n- Master tune −2 · -20 cents\n- Listen for: a faded, sour tone.",
+          "why": "A triangle and a saw, detuned; MASTER TUNE a little flat.\n- VCO-1 waveform triangle\n- VCO-2 waveform sawtooth\n- VCO-2 range 12 · 0 st\n- VCO-2 fine tune 1.5 · +15 cents\n- Source mix 4 · more VCO-1\n- Master tune −2 · -20 cents\n- Listen for: a faded, sour tone.",
           "set": {
             "vco1.wave": "tri",
             "vco2.wave": "saw",
@@ -11381,7 +11629,7 @@
         {
           "title": "Wobble",
           "module": "lfo",
-          "why": "A soft cutoff, a slow wobble on pitch.\n- Filter cutoff 4.5 · 472 Hz\n- Resonance 1 · 10 %\n- Filter envelope depth 1 · 10 %\n- Filter key follow 0 · 0 %\n- ENV-1 attack 2 · 12 ms\n- ENV-1 decay 5 · 320 ms\n- ENV-1 sustain 8 · 80 %\n- ENV-1 release 6 · 700 ms\n- LFO waveform Sine\n- LFO rate 2.5 · 0.27 Hz\n- LFO delay time 0 · none\n- VCO modulator LFO depth 0.5 · +0.1 st\n- VCO modulator destination BOTH\n- Listen for: a wobbling, warped tone.",
+          "why": "A soft cutoff, a slow wobble on pitch.\n- Filter cutoff 4.5 · 472 Hz\n- Resonance 1 · 10 %\n- Filter envelope depth 1 · 10 %\n- Filter key follow 0 · 0 %\n- ENV-1 attack 2 · 12 ms\n- ENV-1 decay 5 · 320 ms\n- ENV-1 sustain 8 · 80 %\n- ENV-1 release 6 · 700 ms\n- LFO waveform sine\n- LFO rate 2.5 · 0.27 Hz\n- LFO delay time 0 · none\n- VCO modulator LFO depth 0.5 · +0.1 st\n- VCO modulator destination BOTH\n- Listen for: a wobbling, warped tone.",
           "set": {
             "vcf.cutoff": 4.5,
             "vcf.res": 1,
@@ -11446,7 +11694,7 @@
         {
           "title": "Hazy",
           "module": "osc",
-          "why": "A triangle and a saw an octave up.\n- VCO-1 waveform Triangle\n- VCO-2 waveform Sawtooth\n- VCO-2 range 24 · +12 st\n- Source mix 3.5 · more VCO-1\n- Listen for: a soft, hazy tone.",
+          "why": "A triangle and a saw an octave up.\n- VCO-1 waveform triangle\n- VCO-2 waveform sawtooth\n- VCO-2 range 24 · +12 st\n- Source mix 3.5 · more VCO-1\n- Listen for: a soft, hazy tone.",
           "set": {
             "vco1.wave": "tri",
             "vco2.wave": "saw",
@@ -11457,7 +11705,7 @@
         {
           "title": "Pulse",
           "module": "amp",
-          "why": "TREMOLO at 1 on a slow LFO; a soft cutoff.\n- Filter cutoff 4.5 · 472 Hz\n- Resonance 2 · 20 %\n- Filter envelope depth 1 · 10 %\n- Filter key follow 0 · 0 %\n- ENV-1 attack 3 · 29 ms\n- ENV-1 decay 5 · 320 ms\n- ENV-1 sustain 8 · 80 %\n- ENV-1 release 6 · 700 ms\n- Tremolo depth 1\n- LFO waveform Sine\n- LFO rate 3 · 0.37 Hz\n- Listen for: a gently pulsing tone.",
+          "why": "TREMOLO at 1 on a slow LFO; a soft cutoff.\n- Filter cutoff 4.5 · 472 Hz\n- Resonance 2 · 20 %\n- Filter envelope depth 1 · 10 %\n- Filter key follow 0 · 0 %\n- ENV-1 attack 3 · 29 ms\n- ENV-1 decay 5 · 320 ms\n- ENV-1 sustain 8 · 80 %\n- ENV-1 release 6 · 700 ms\n- Tremolo depth 1\n- LFO waveform sine\n- LFO rate 3 · 0.37 Hz\n- Listen for: a gently pulsing tone.",
           "set": {
             "vcf.cutoff": 4.5,
             "vcf.res": 2,
@@ -11517,7 +11765,7 @@
         {
           "title": "Pure",
           "module": "osc",
-          "why": "A triangle on VCO-1.\n- VCO-1 waveform Triangle\n- Source mix 0 · more VCO-1\n- Listen for: a pure tone.",
+          "why": "A triangle on VCO-1.\n- VCO-1 waveform triangle\n- Source mix 0 · more VCO-1\n- Listen for: a pure tone.",
           "set": {
             "vco1.wave": "tri",
             "mix.balance": 0
@@ -11610,7 +11858,7 @@
         {
           "title": "Saw",
           "module": "osc",
-          "why": "A saw on VCO-1.\n- VCO-1 waveform Sawtooth\n- Source mix 0 · more VCO-1\n- Listen for: a bright saw.",
+          "why": "A saw on VCO-1.\n- VCO-1 waveform sawtooth\n- Source mix 0 · more VCO-1\n- Listen for: a bright saw.",
           "set": {
             "vco1.wave": "saw",
             "mix.balance": 0
@@ -11681,7 +11929,7 @@
         {
           "title": "Bright",
           "module": "osc",
-          "why": "A square and a saw an octave up.\n- VCO-1 waveform square\n- VCO-2 waveform Sawtooth\n- VCO-2 range 24 · +12 st\n- Source mix 4 · more VCO-1\n- Listen for: a bright tone.",
+          "why": "A square and a saw an octave up.\n- VCO-1 waveform square\n- VCO-2 waveform sawtooth\n- VCO-2 range 24 · +12 st\n- Source mix 4 · more VCO-1\n- Listen for: a bright tone.",
           "set": {
             "vco1.wave": "square",
             "vco2.wave": "saw",
@@ -11692,7 +11940,7 @@
         {
           "title": "Sing",
           "module": "filter",
-          "why": "A bright cutoff, a gentle vibrato.\n- Filter cutoff 6 · 1.3 kHz\n- Resonance 1 · 10 %\n- Filter envelope depth 1 · 10 %\n- Filter key follow 0 · 0 %\n- ENV-1 attack 0 · 1 ms\n- ENV-1 decay 4 · 150 ms\n- ENV-1 sustain 8 · 80 %\n- ENV-1 release 3 · 67 ms\n- LFO waveform Sine\n- LFO rate 5.5 · 1.98 Hz\n- LFO delay time 2 · 360 ms\n- VCO modulator LFO depth 0.3 · 0 st\n- VCO modulator destination BOTH\n- Listen for: a singing tone.",
+          "why": "A bright cutoff, a gentle vibrato.\n- Filter cutoff 6 · 1.3 kHz\n- Resonance 1 · 10 %\n- Filter envelope depth 1 · 10 %\n- Filter key follow 0 · 0 %\n- ENV-1 attack 0 · 1 ms\n- ENV-1 decay 4 · 150 ms\n- ENV-1 sustain 8 · 80 %\n- ENV-1 release 3 · 67 ms\n- LFO waveform sine\n- LFO rate 5.5 · 1.98 Hz\n- LFO delay time 2 · 360 ms\n- VCO modulator LFO depth 0.25 · 0 st\n- VCO modulator destination BOTH\n- Listen for: a singing tone.",
           "set": {
             "vcf.cutoff": 6,
             "vcf.res": 1,
@@ -11775,7 +12023,7 @@
         {
           "title": "Organ",
           "module": "osc",
-          "why": "A square and a pulse an octave up.\n- VCO-1 waveform square\n- VCO-2 waveform Pulse\n- VCO-2 range 24 · +12 st\n- Source mix 4 · more VCO-1\n- Listen for: an organ tone.",
+          "why": "A square and a pulse an octave up.\n- VCO-1 waveform square\n- VCO-2 waveform pulse\n- VCO-2 range 24 · +12 st\n- Source mix 4 · more VCO-1\n- Listen for: an organ tone.",
           "set": {
             "vco1.wave": "square",
             "vco2.wave": "pulse",
@@ -11786,7 +12034,7 @@
         {
           "title": "Spin",
           "module": "amp",
-          "why": "The filter open; TREMOLO at 2 on a medium LFO.\n- Filter cutoff 6.5 · 1.8 kHz\n- Resonance 0 · 0 %\n- Filter envelope depth 0 · 0 %\n- Filter key follow 0 · 0 %\n- ENV-1 attack 0 · 1 ms\n- ENV-1 decay 4 · 150 ms\n- ENV-1 sustain 10 · 100 %\n- ENV-1 release 3 · 67 ms\n- Tremolo depth 2\n- LFO waveform Sine\n- LFO rate 5.5 · 1.98 Hz\n- Listen for: a spinning tremolo.",
+          "why": "The filter open; TREMOLO at 2 on a medium LFO.\n- Filter cutoff 6.5 · 1.8 kHz\n- Resonance 0 · 0 %\n- Filter envelope depth 0 · 0 %\n- Filter key follow 0 · 0 %\n- ENV-1 attack 0 · 1 ms\n- ENV-1 decay 4 · 150 ms\n- ENV-1 sustain 10 · 100 %\n- ENV-1 release 3 · 67 ms\n- Tremolo depth 2\n- LFO waveform sine\n- LFO rate 5.5 · 1.98 Hz\n- Listen for: a spinning tremolo.",
           "set": {
             "vcf.cutoff": 6.5,
             "vcf.res": 0,
@@ -11859,7 +12107,7 @@
         {
           "title": "Buzz",
           "module": "osc",
-          "why": "VCO-2 synced to VCO-1, a saw just over an octave up, the mix all VCO-2.\n- VCO-2 sync On\n- VCO-2 waveform Sawtooth\n- VCO-2 range 25 · +13 st\n- Source mix 10 · more VCO-2\n- Listen for: a buzzy, metallic tone.",
+          "why": "VCO-2 synced to VCO-1, a saw just over an octave up, the mix all VCO-2.\n- VCO-2 sync on\n- VCO-2 waveform sawtooth\n- VCO-2 range 25 · +13 st\n- Source mix 10 · more VCO-2\n- Listen for: a buzzy, metallic tone.",
           "set": {
             "vco2.sync": true,
             "vco2.wave": "saw",
@@ -11938,7 +12186,7 @@
         {
           "title": "Saws",
           "module": "osc",
-          "why": "Two saws, detuned, VCO-2 an octave down.\n- VCO-1 waveform Sawtooth\n- VCO-2 waveform Sawtooth\n- VCO-2 range 0 · -12 st\n- VCO-2 fine tune 0.6 · +6 cents\n- Source mix 5 · both\n- Listen for: a huge low stack.",
+          "why": "Two saws, detuned, VCO-2 an octave down.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform sawtooth\n- VCO-2 range 0 · -12 st\n- VCO-2 fine tune 0.6 · +6 cents\n- Source mix 5 · both\n- Listen for: a huge low stack.",
           "set": {
             "vco1.wave": "saw",
             "vco2.wave": "saw",
@@ -12008,7 +12256,7 @@
         {
           "title": "Latched",
           "module": "mode",
-          "why": "UP over four octaves at eighths, with HOLD on.\n- Arpeggio mode UP\n- Arpeggio range 4 octaves\n- Arpeggio rate 2.9 · 2.40 Hz\n- Hold (upper) On\n- Listen for: an arpeggio that keeps turning.",
+          "why": "UP over four octaves at eighths, with HOLD on.\n- Arpeggio mode UP\n- Arpeggio range 4 octaves\n- Arpeggio rate 2.92 · 2.40 Hz\n- Hold (upper) lit\n- Listen for: an arpeggio that keeps turning.",
           "set": {
             "arp.mode": "up",
             "arp.range": 4,
@@ -12019,7 +12267,7 @@
         {
           "title": "Soft",
           "module": "osc",
-          "why": "A triangle and a sine an octave up.\n- VCO-1 waveform Triangle\n- VCO-2 waveform Sine\n- VCO-2 range 24 · +12 st\n- Source mix 4 · more VCO-1\n- Listen for: a soft, glassy tone.",
+          "why": "A triangle and a sine an octave up.\n- VCO-1 waveform triangle\n- VCO-2 waveform sine\n- VCO-2 range 24 · +12 st\n- Source mix 4 · more VCO-1\n- Listen for: a soft, glassy tone.",
           "set": {
             "vco1.wave": "tri",
             "vco2.wave": "sine",
@@ -12076,7 +12324,7 @@
         {
           "title": "Saw",
           "module": "osc",
-          "why": "A saw on VCO-1.\n- VCO-1 waveform Sawtooth\n- Source mix 0 · more VCO-1\n- Listen for: a low saw.",
+          "why": "A saw on VCO-1.\n- VCO-1 waveform sawtooth\n- Source mix 0 · more VCO-1\n- Listen for: a low saw.",
           "set": {
             "vco1.wave": "saw",
             "mix.balance": 0
@@ -12155,7 +12403,7 @@
         {
           "title": "Rich",
           "module": "osc",
-          "why": "Two saws, detuned, VCO-2 an octave up.\n- VCO-1 waveform Sawtooth\n- VCO-2 waveform Sawtooth\n- VCO-2 range 24 · +12 st\n- VCO-2 fine tune 0.8 · +8 cents\n- Source mix 5 · both\n- Listen for: a rich stack.",
+          "why": "Two saws, detuned, VCO-2 an octave up.\n- VCO-1 waveform sawtooth\n- VCO-2 waveform sawtooth\n- VCO-2 range 24 · +12 st\n- VCO-2 fine tune 0.8 · +8 cents\n- Source mix 5 · both\n- Listen for: a rich stack.",
           "set": {
             "vco1.wave": "saw",
             "vco2.wave": "saw",
@@ -12228,7 +12476,7 @@
         {
           "title": "Sync and cross mod",
           "module": "osc",
-          "why": "VCO-2 synced to VCO-1, a saw a twelfth up, also bending VCO-1 through CROSS MOD. Both heard.\n- VCO-2 sync On\n- VCO-2 waveform Sawtooth\n- VCO-2 range 31 · +19 st\n- VCO-1 waveform Sawtooth\n- Cross mod 2.5 · 25 %: adds the clang on top of the sync tear\n- Source mix 6 · more VCO-2\n- Listen for: a harsh, metallic, tearing tone.",
+          "why": "VCO-2 synced to VCO-1, a saw a twelfth up, also bending VCO-1 through CROSS MOD. Both heard.\n- VCO-2 sync on\n- VCO-2 waveform sawtooth\n- VCO-2 range 31 · +19 st\n- VCO-1 waveform sawtooth\n- Cross mod 2.5 · 25 %: adds the clang on top of the sync tear\n- Source mix 6 · more VCO-2\n- Listen for: a harsh, metallic, tearing tone.",
           "set": {
             "vco2.sync": true,
             "vco2.wave": "saw",
