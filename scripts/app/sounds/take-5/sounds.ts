@@ -293,7 +293,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Free Envelope 1 to sweep Oscillator 1',
         module: 'env',
-        why: 'ENV ROUTING decides what the envelopes do. Its second setting gives the filter and the volume to Envelope 2, and frees Envelope 1 for a destination of its own (Aux). ENV 1 DEST (on the display) ATTACK 0, DECAY 460 ms, SUSTAIN 0.',
+        why: 'ENV ROUTING decides what the envelopes do. Its second setting gives the filter and the volume to Envelope 2, and frees Envelope 1 for a destination of its own (Aux). ENV 1 DEST (on the display): Osc 1 Freq. ATTACK 0, DECAY 460 ms, SUSTAIN 0.',
         set: {
           'env.routing': 'aux-filteramp',
           'env1.dest': 'osc1',

@@ -95,6 +95,10 @@ const onlyRepeats = (
   return true;
 };
 
+/** A panel-mode control (`ui`): a page, a display, which envelope the faders move. */
+const isUi = (def: SynthDef, id: string): boolean =>
+  def.controls.find((x) => x.id === id)?.ui === true;
+
 /** A control's readout at `values`: its name, its position and what that position does. */
 export function readout(def: SynthDef, id: string, v: ControlValue, values: ControlValues): string {
   const c = def.controls.find((x) => x.id === id);
@@ -173,7 +177,11 @@ export function writeSounds(def: SynthDef, specs: SoundSpec[]): Preset[] {
         ),
         // A panel-mode control (`ui`: a page, a display, which envelope the faders move) is printed too: it changes
         // what the panel shows, not the sound, but the hand to set the step must press it (`Envelope select VCF`)
-        ...Object.entries(st.set ?? {}).map(([id, v]) => {
+        // first, as the hand presses it before the controls it shows
+        ...[
+          ...Object.entries(st.set ?? {}).filter(([id]) => isUi(def, id)),
+          ...Object.entries(st.set ?? {}).filter(([id]) => !isUi(def, id)),
+        ].map(([id, v]) => {
           const note = st.notes?.[id];
           return `- ${readout(def, id, v, at)}${note ? `: ${note}` : ''}`;
         }),

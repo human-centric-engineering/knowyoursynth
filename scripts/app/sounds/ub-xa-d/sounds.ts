@@ -3437,7 +3437,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two triangles',
         module: 'osc',
-        why: 'Two triangles give a woody, round tone: one at the key and a faint one two octaves up, like the overtone of a wooden bar. OSC 1 PULSE on (SAW stays on)',
+        why: 'Two triangles give a woody, round tone: one at the key and a faint one two octaves up, like the overtone of a wooden bar. OSC 1 PULSE on (SAW stays on).',
         set: {
           'out.volume': 10,
           'osc1.pulse': true,
@@ -4574,7 +4574,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'OSC 2: a triangle an octave higher still',
         module: 'osc',
-        why: 'A second triangle an octave higher still adds the faint ring above the bar, which makes the tone bell-like.',
+        why: 'A second triangle an octave higher still adds the faint ring above the bar, which makes the tone bell-like. OSC 2 SAW off (PULSE off).',
         set: {
           'osc2.saw': false,
           'osc2.freq': 48,
@@ -4691,7 +4691,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A sawtooth and a soft octave',
         module: 'osc',
-        why: 'A sawtooth with a soft triangle an octave above gives the clear tone of a harp string, bright but not buzzy.',
+        why: 'A sawtooth with a soft triangle an octave above gives the clear tone of a harp string, bright but not buzzy. OSC 2 SAW off (PULSE off).',
         set: {
           'osc2.saw': false,
           'osc2.freq': 36,
@@ -5335,7 +5335,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two triangles',
         module: 'osc',
-        why: 'Two triangles, one an octave above the other, give a pure, whistle-like tone with almost no overtones. OSC 1 PULSE on (SAW stays on)',
+        why: 'Two triangles, one an octave above the other, give a pure, whistle-like tone with almost no overtones. OSC 1 PULSE on (SAW stays on).',
         set: {
           'osc1.pulse': true,
           'osc2.saw': false,
@@ -5465,7 +5465,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two triangles, two octaves apart',
         module: 'osc',
-        why: 'Two triangles two octaves apart: a soft, round body from OSC 1 and a faint high ring from OSC 2, like a metal tine. OSC 1 PULSE on (SAW stays on)',
+        why: 'Two triangles two octaves apart: a soft, round body from OSC 1 and a faint high ring from OSC 2, like a metal tine. OSC 1 PULSE on (SAW stays on).',
         set: {
           'osc1.pulse': true,
           'osc2.saw': false,
@@ -6036,7 +6036,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two triangles',
         module: 'osc',
-        why: 'Two triangles, which have almost no overtones, make soft, pale chords. OSC 2 sits an octave up and a little sharp. OSC 1 PULSE on (SAW stays on) OSC 2 SAW off (PULSE stays off)',
+        why: 'Two triangles, which have almost no overtones, make soft, pale chords. OSC 2 sits an octave up and a little sharp. OSC 1 PULSE on (SAW stays on). OSC 2 SAW off (PULSE stays off).',
         set: {
           'osc1.pulse': true,
           'osc2.saw': false,
@@ -6181,7 +6181,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A saw and a soft octave',
         module: 'osc',
-        why: 'A saw with a soft triangle an octave above gives the tone a pure shine on top.',
+        why: 'A saw with a soft triangle an octave above gives the tone a pure shine on top. OSC 2 SAW off (PULSE off).',
         set: {
           'osc2.saw': false,
           'osc2.freq': 36,
@@ -10565,6 +10565,7 @@ export const SOUNDS: SoundSpec[] = [
           'lenv.release': 7,
         },
         notes: {
+          'mlfo.shape': 'a square.',
           'mlfo.vol': 'the LFO moves the volume.',
           'mlfo.depth2': 'deep chops.',
           'mlfo.rate': 'several chops a second.',
@@ -10794,6 +10795,7 @@ export const SOUNDS: SoundSpec[] = [
           'lenv.release': 4,
         },
         notes: {
+          'mlfo.shape': 'a square.',
           'mlfo.vol': 'the LFO moves the volume.',
           'mlfo.depth2': 'a flutter, not a full cut.',
           'mlfo.rate': 'very fast.',

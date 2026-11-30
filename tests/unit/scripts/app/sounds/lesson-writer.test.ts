@@ -109,9 +109,9 @@ describe('writeSounds', () => {
       })
     ).toEqual([
       'Texture up.',
-      '- Texture Volume 8: the strings in',
-      // a panel-mode control prints too: the page the hand must open
+      // a panel-mode control prints too, first: the page the hand must open before the faders it shows
       '- Texture envelope edited Amp Env',
+      '- Texture Volume 8: the strings in',
       '- Texture Amp Env Attack 6 · 250 ms',
       '- Listen for: strings.',
     ]);

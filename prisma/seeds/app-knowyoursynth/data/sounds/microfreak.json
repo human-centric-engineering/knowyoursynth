@@ -94,7 +94,7 @@
         {
           "title": "Send it to the pitch",
           "module": "mod",
-          "why": "The point at LFO and Pitch sets how far the LFO moves the pitch.\n- LFO > Pitch +30\n- Matrix point LFO > Pitch\n- Listen for: the note jumping to a new pitch four times a second.",
+          "why": "The point at LFO and Pitch sets how far the LFO moves the pitch.\n- Matrix point LFO > Pitch\n- LFO > Pitch +30\n- Listen for: the note jumping to a new pitch four times a second.",
           "set": {
             "mx.lfo.pitch": 30,
             "mx.sel": "lfo.pitch"
@@ -152,7 +152,7 @@
         {
           "title": "Send it to the pitch",
           "module": "mod",
-          "why": "The point at CycEnv and Pitch makes each note scoop upwards.\n- CycEnv > Pitch +20\n- Matrix point CycEnv > Pitch\n- Listen for: each note sliding up a couple of semitones as it starts.",
+          "why": "The point at CycEnv and Pitch makes each note scoop upwards.\n- Matrix point CycEnv > Pitch\n- CycEnv > Pitch +20\n- Listen for: each note sliding up a couple of semitones as it starts.",
           "set": {
             "mx.cycenv.pitch": 20,
             "mx.sel": "cycenv.pitch"
@@ -295,7 +295,7 @@
         {
           "title": "Sweep the vowels with the LFO",
           "module": "lfo",
-          "why": "A slow triangle, sent through the LFO’s point in the Assign 1 column, moves the vowel back and forth.\n- LFO shape Triangle\n- Rate (lfo) 20 · 0.26 Hz\n- LFO > Assign 1 +50\n- Matrix point LFO > Assign 1\n- Listen for: the voice slowly singing through its vowels.",
+          "why": "A slow triangle, sent through the LFO’s point in the Assign 1 column, moves the vowel back and forth.\n- Matrix point LFO > Assign 1\n- LFO shape Triangle\n- Rate (lfo) 20 · 0.26 Hz\n- LFO > Assign 1 +50\n- Listen for: the voice slowly singing through its vowels.",
           "set": {
             "lfo.shape": "tri",
             "lfo.rate": 20,
@@ -373,7 +373,7 @@
         {
           "title": "Let the cycling envelope drift the table",
           "module": "env",
-          "why": "Loop mode cycles the envelope from each chord; long Rise and Fall make it a slow swell, and its point in the Timbre column moves the place in the table.\n- Cycling envelope mode Loop\n- Rise 85 · 2.5 s\n- Fall 85 · 2.5 s\n- CycEnv > Timbre +40\n- Matrix point CycEnv > Timbre\n- Listen for: the tone slowly shifting and coming back as the chord holds.",
+          "why": "Loop mode cycles the envelope from each chord; long Rise and Fall make it a slow swell, and its point in the Timbre column moves the place in the table.\n- Matrix point CycEnv > Timbre\n- Cycling envelope mode Loop\n- Rise 85 · 2.5 s\n- Fall 85 · 2.5 s\n- CycEnv > Timbre +40\n- Listen for: the tone slowly shifting and coming back as the chord holds.",
           "set": {
             "cyc.mode": "loop",
             "cyc.rise": 85,
@@ -624,7 +624,7 @@
         {
           "title": "A snap on each note",
           "module": "mod",
-          "why": "The envelope with a short Decay/Rel and some Sustain, sent through its point in the Timbre column, brightens each note’s start.\n- Decay / Rel 38 · 72 ms\n- Sustain 40\n- Env > Timbre +50\n- Matrix point Env > Timbre\n- Listen for: a metallic snap at the start of each note.",
+          "why": "The envelope with a short Decay/Rel and some Sustain, sent through its point in the Timbre column, brightens each note’s start.\n- Matrix point Env > Timbre\n- Decay / Rel 38 · 72 ms\n- Sustain 40\n- Env > Timbre +50\n- Listen for: a metallic snap at the start of each note.",
           "set": {
             "env.decay": 38,
             "env.sustain": 40,
@@ -695,7 +695,7 @@
         {
           "title": "A little glide and vibrato",
           "module": "lfo",
-          "why": "Glide slides from note to note; a sine LFO at about 5 Hz, through a small point in the Pitch column, adds vibrato.\n- Glide 25 · 33 ms\n- LFO shape Sine\n- Rate (lfo) 60 · 5.14 Hz\n- LFO > Pitch +2\n- Matrix point LFO > Pitch\n- Listen for: notes sliding into each other, with a gentle wobble.",
+          "why": "Glide slides from note to note; a sine LFO at about 5 Hz, through a small point in the Pitch column, adds vibrato.\n- Matrix point LFO > Pitch\n- Glide 25 · 33 ms\n- LFO shape Sine\n- Rate (lfo) 60 · 5.14 Hz\n- LFO > Pitch +2\n- Listen for: notes sliding into each other, with a gentle wobble.",
           "set": {
             "glide.amount": 25,
             "lfo.shape": "sine",
@@ -768,7 +768,7 @@
         {
           "title": "Sweep the width",
           "module": "lfo",
-          "why": "A slow triangle through the LFO’s point in the Timbre column moves the width.\n- LFO shape Triangle\n- Rate (lfo) 30 · 0.56 Hz\n- LFO > Timbre +45\n- Matrix point LFO > Timbre\n- Listen for: the chord swirling gently.",
+          "why": "A slow triangle through the LFO’s point in the Timbre column moves the width.\n- Matrix point LFO > Timbre\n- LFO shape Triangle\n- Rate (lfo) 30 · 0.56 Hz\n- LFO > Timbre +45\n- Listen for: the chord swirling gently.",
           "set": {
             "lfo.shape": "tri",
             "lfo.rate": 30,
@@ -907,7 +907,7 @@
         {
           "title": "Wobble the filter",
           "module": "mod",
-          "why": "The cycling envelope’s point in the Cutoff column opens the filter on every cycle.\n- CycEnv > Cutoff +50\n- Matrix point CycEnv > Cutoff\n- Listen for: the bass wobbling, starting the wobble with each note.",
+          "why": "The cycling envelope’s point in the Cutoff column opens the filter on every cycle.\n- Matrix point CycEnv > Cutoff\n- CycEnv > Cutoff +50\n- Listen for: the bass wobbling, starting the wobble with each note.",
           "set": {
             "mx.cycenv.cutoff": 50,
             "mx.sel": "cycenv.cutoff"
@@ -987,7 +987,7 @@
         {
           "title": "Move the folding",
           "module": "lfo",
-          "why": "A slow triangle LFO through its point in the Timbre column folds the wave more and less.\n- LFO shape Triangle\n- Rate (lfo) 18 · 0.23 Hz\n- LFO > Timbre +35\n- Matrix point LFO > Timbre\n- Listen for: the arpeggio slowly growing brighter and darker.",
+          "why": "A slow triangle LFO through its point in the Timbre column folds the wave more and less.\n- Matrix point LFO > Timbre\n- LFO shape Triangle\n- Rate (lfo) 18 · 0.23 Hz\n- LFO > Timbre +35\n- Listen for: the arpeggio slowly growing brighter and darker.",
           "set": {
             "lfo.shape": "tri",
             "lfo.rate": 18,
@@ -1049,7 +1049,7 @@
         {
           "title": "Let the key move the formant",
           "module": "mod",
-          "why": "Key/Arp’s point in the Timbre column raises the formant on higher keys.\n- Key/Arp > Timbre +40\n- Matrix point Key/Arp > Timbre\n- Listen for: the higher notes brighter than the low ones.",
+          "why": "Key/Arp’s point in the Timbre column raises the formant on higher keys.\n- Matrix point Key/Arp > Timbre\n- Key/Arp > Timbre +40\n- Listen for: the higher notes brighter than the low ones.",
           "set": {
             "mx.key.timbre": 40,
             "mx.sel": "key.timbre"

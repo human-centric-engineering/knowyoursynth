@@ -187,7 +187,7 @@ describe('toStepSpec', () => {
       set: { 'balance.amount': 0 },
     };
     expect(toStepSpec(coast, st).spec.why).toBe(
-      'Start. BALANCE 0 (fully on the fundamental) Then set it to "warm"'
+      'Start. BALANCE 0 (fully on the fundamental). Then set it to "warm"'
     );
   });
 
@@ -447,7 +447,23 @@ describe('toStepSpec', () => {
       why: 'Dest.\n- ENV 1 DEST: Osc 1 Freq.',
       set: { 'env1.dest': 'osc1' },
     };
-    expect(toStepSpec(t5, st, at(t5, st)).spec.notes).toBeUndefined();
+    const { spec, moved } = toStepSpec(t5, st, at(t5, st));
+    expect(spec.notes).toBeUndefined();
+    expect(spec.why).toBe('Dest.');
+    expect(moved).toEqual([]);
+  });
+
+  it('keeps a line whole when its head says more and its note only repeats the readout', () => {
+    const t5 = defOf('take-5');
+    const st: PresetStep = {
+      title: 'Dest',
+      module: 'env',
+      why: 'Dest.\n- ENV 1 DEST (on the display): Osc 1 Freq.',
+      set: { 'env1.dest': 'osc1' },
+    };
+    const { spec, moved } = toStepSpec(t5, st, at(t5, st));
+    expect(moved).toEqual(['ENV 1 DEST (on the display): Osc 1 Freq.']);
+    expect(spec.why).toBe('Dest. ENV 1 DEST (on the display): Osc 1 Freq.');
   });
 
   it('takes prose that opens with A for prose, not a shorthand label', () => {
