@@ -33,7 +33,8 @@ export function splitNote(line: string): { head: string; note: string } {
     const rest = line.slice(at + 2);
     // a readout's own colon (`Ratio: 3/2`) is followed by a number and no prose; a note may start with one
     // (`8’ is the normal playing octave`)
-    if (/^[\d+\u2212-]/.test(rest) && !hasProse(rest.split(/(?<=\S): /)[0])) continue;
+    // (or a note name: `SPLIT: C2 to C4`)
+    if (/^(?:[\d+\u2212-]|[A-G]#?\d)/.test(rest) && !hasProse(rest.split(/(?<=\S): /)[0])) continue;
     // a module's settings after its name (`911 (1): T1 0, T2 10`) are more of the head: the note is after them
     if (READOUT_START.test(rest) && !hasProse(rest.split(/(?<=\S): /)[0])) continue;
     // settings to the first full stop, then prose (`VOLUME 7 each: 3 and 4 off. Two equal saws`): the settings are
@@ -48,7 +49,15 @@ export function splitNote(line: string): { head: string; note: string } {
 
 /** Whether text holds a word of prose: lower-case, three letters or more (`as loud as`), not a unit or `at`. */
 const hasProse = (text: string): boolean =>
-  (text.match(/\b[a-z]{3,}\b/g) ?? []).some((w) => !UNITS.has(w) && !SETTING_WORDS.has(w));
+  (text.match(/\b[a-z]{3,}\b/g) ?? []).some((w) => !UNITS.has(w) && !SETTING_WORDS.has(w)) ||
+  // and the short words a sentence is made of (`DDS 2 an octave up`), which a list of settings never holds; not
+  // `to` or `or` between numbers, a readout's range or choice (`2 to 12`, `1 or 2`)
+  /\b(?:an|up|of|is|it|as|by|to|so|or)\b/.test(
+    text.replace(
+      /[+\u2212-]?[A-G]?#?\d+(?:\.\d+)?\s+(?:to|or)\s+[+\u2212-]?[A-G]?#?\d+(?:\.\d+)?/g,
+      ''
+    )
+  );
 
 /** Words a list of settings is made of, which are not prose (`3 and 4 off`). */
 const SETTING_WORDS = new Set(['and', 'off', 'each', 'all', 'both', 'lit']);
@@ -131,9 +140,6 @@ function namesCable(
   return pairs.some(([a, b]) => [a, b].every((id) => names(id).some((n) => hasWords(h, n))));
 }
 
-const isUi = (def: SynthDef, id: string): boolean =>
-  def.controls.find((x) => x.id === id)?.ui === true;
-
 /** The words (three letters or more) a piece of text holds, lower-cased. */
 const words = (text: string): string[] => text.toLowerCase().match(/\p{L}{3,}/gu) ?? [];
 
@@ -180,16 +186,48 @@ const leftover = (text: string, known: string[], labels: string[] = []): string[
   const prefixes = [...new Set(known.flatMap(words))].filter((x) => !PLAIN.has(x));
   // The hand abbreviates: `Osc` for OSCILLATOR (a prefix), `amt` for AMOUNT, `saw` for Sawtooth. A prefix only of a
   // name, and only written as a label is, with a capital (`Osc 1`): `loud` in prose is not LOUDNESS.
-  const knows = (t: string) => {
+  const knows = (t: string, at: number) => {
     const w = t.toLowerCase();
     return (
       k.has(w) ||
       k.has(ABBREV[w] ?? '') ||
       (/^\p{Lu}/u.test(t) && printed.has(w)) ||
-      (/^\p{Lu}/u.test(t) && prefixes.some((x) => x.length > w.length && x.startsWith(w)))
+      (/^\p{Lu}/u.test(t) &&
+        prefixes.some(
+          (x) =>
+            (x.length > w.length && x.startsWith(w)) ||
+            // and the other way, for the abbreviations a panel uses: `ENV` for the hand's `Envelope`
+            (SPELLED[x]?.some((full) => w === full || w === `${full}s`) ?? false)
+        )) ||
+      // a spelled-out form in lower case too, but only as a label is placed, right before a number or a label
+      // (`VCA envelope A 4`): `release` in prose is prose
+      (/^\s+(?:[\d+\u2212-]|\p{Lu})/u.test(text.slice(at + t.length)) &&
+        prefixes.some((x) => SPELLED[x]?.some((full) => w === full || w === `${full}s`) ?? false))
     );
   };
-  return (text.match(/\p{L}{3,}/gu) ?? []).filter((t) => !knows(t)).map((t) => t.toLowerCase());
+  return [...text.matchAll(/\p{L}{3,}/gu)]
+    .filter((m) => !knows(m[0], m.index ?? 0))
+    .map((m) => m[0].toLowerCase());
+};
+
+/** A panel's abbreviations and what the hand spells them out as (`ENV` printed, `Envelope 2` written). */
+const SPELLED: Record<string, string[] | undefined> = {
+  env: ['envelope'],
+  osc: ['oscillator'],
+  vco: ['oscillator'],
+  freq: ['frequency'],
+  res: ['resonance'],
+  mod: ['modulation', 'modulator'],
+  amp: ['amplifier', 'amplitude'],
+  filt: ['filter'],
+  kbd: ['keyboard'],
+  vel: ['velocity'],
+  porta: ['portamento'],
+  lvl: ['level'],
+  sus: ['sustain'],
+  rel: ['release'],
+  atk: ['attack'],
+  dcy: ['decay'],
 };
 
 /** Short forms the hand writes that are not a prefix of the panel's word. */
@@ -287,7 +325,9 @@ function panelWords(def: SynthDef): string[] {
     const text = def.decor.flatMap((d) =>
       'text' in d && typeof d.text === 'string' ? [d.text] : []
     );
-    w = [...def.controls.flatMap((c) => knownOf(def, c.id, undefined)), ...text];
+    // only the panel's own text: section titles (LOUDNESS), and labels drawn as decor (`panelText` takes out those
+    // of the controls a step does not set)
+    w = text;
     PANEL.set(def, w);
   }
   return w;
@@ -324,6 +364,34 @@ const unbracketed = (text: string): string =>
     ''
   );
 
+/**
+ * The panel's text a step's lines may use (`panelWords`), without the label of a control the step does not set:
+ * ATTACK, printed beside a knob left as it is, is no restatement of the step (`ATTACK 0` is kept).
+ */
+function panelText(def: SynthDef, ids: string[]): string[] {
+  const set = new Set(ids);
+  // each unset control's whole label and whole name, one word or several (`ATTACK`, `ENV AMT`), as decor prints them
+  const others = new Set(
+    def.controls
+      .filter((c) => !set.has(c.id))
+      .flatMap((c) => [c.label])
+      .filter((x): x is string => !!x)
+      .map((x) => x.replace(/\s+/g, ' ').trim().toLowerCase())
+  );
+  return panelWords(def).filter((t) => !others.has(t.replace(/\s+/g, ' ').trim().toLowerCase()));
+}
+
+/** Words standing for one module, as hand and panel write them: VCF is the filter, VCA the amplifier. */
+const MODULE_WORDS: Record<string, string | undefined> = {
+  vcf: 'filter',
+  filt: 'filter',
+  fil: 'filter',
+  vca: 'amplifier',
+  amp: 'amplifier',
+  loudness: 'amplifier',
+};
+const moduleOf = (w: string): string => MODULE_WORDS[w] ?? w;
+
 /** A jack's names, as a line about a cable may print them. */
 const jackNames = (def: SynthDef, id: string): string[] => {
   const j = def.jacks.find((x) => x.id === id);
@@ -335,7 +403,8 @@ const join = (parts: string[]): string =>
   parts
     .map((p) => p.trim())
     .filter(Boolean)
-    .map((p) => (/[.!?:’”)"\]]$/.test(p) ? p : `${p}.`))
+    // a bracket ends a sentence only after one (`(on the display)` does not)
+    .map((p) => (/[.!?:’”"\]]$|[.!?]\)$/.test(p) ? p : `${p}.`))
     // each piece a sentence: one that was a note after a readout starts in lower case
     .map((p) => p.charAt(0).toUpperCase() + p.slice(1))
     .join(' ');
@@ -359,7 +428,12 @@ export function toStepSpec(
   const readouts: string[] = [];
   const readAt: number[] = [];
   const pairs = [...(st.cables ?? []), ...(st.unplug ?? [])];
-  const ids = Object.keys(st.set ?? {}).filter((id) => !isUi(def, id));
+  const ids = Object.keys(st.set ?? {});
+  // a control's name and label words, each module word as the module it stands for (VCF is the filter)
+  const nameWords = (id: string): string[] => {
+    const c = def.controls.find((x) => x.id === id);
+    return words([c?.name, c?.label].filter(Boolean).join(' ')).map(moduleOf);
+  };
   // a line that is exactly a control's readout is that readout, even when it names a cable's ends too
   // (`RHYTHM 1 SEQ 1 lit`: a switch named after two jacks, as the writer prints it)
   const isReadout = (head: string) =>
@@ -421,8 +495,11 @@ export function toStepSpec(
     // text's order is not always the step's); within each, the longest name first, so `Lines Volume` is not taken
     // for the `Volume` of the line before it.
     // a module's number and its settings, `911 (2): T1`, name the control `911 (2) T1`
+    // A line that names a module (`Filter ATTACK 0, DECAY 610 ms`) is not the line of a control of another module
+    // that shares the bare name (`decay` of the amplifier's envelope).
     const names = (l: string, n: string) =>
-      hasWords(splitNote(l).head.toLowerCase().replace(/\):\s/g, ') '), n);
+      hasWords(splitNote(l).head.toLowerCase().replace(/\):\s/g, ') '), n) &&
+      !otherModule(id, splitNote(l).head);
     const taken = new Set(ids.filter((x) => named.has(x)).map((x) => lineOf[x]));
     const tiers: ((k: number) => boolean)[] = [
       (k) => k >= at && !taken.has(k),
@@ -438,6 +515,23 @@ export function toStepSpec(
       [printed, () => true],
       [byId, () => true],
     ];
+    // First, a line no control has taken that gives this one's name and then its position (`ENV 3.5`): its own
+    // line, though an earlier line has the word (`VCF env A 0, D 3.4`); then by name alone, as below.
+    const v = st.set?.[id];
+    const byPosition = (l: string, n: string) =>
+      typeof v === 'number' &&
+      hasValue(splitNote(l).head.toLowerCase(), `${n} ${String(v)}`) &&
+      !otherModule(id, splitNote(l).head);
+    const own = readouts.findIndex(
+      (l, k) => !taken.has(k) && [...printed, ...byId].some((n) => byPosition(l, n))
+    );
+    if (own >= 0) {
+      at = own;
+      named.add(id);
+      if (printed.some((n) => byPosition(readouts[own], n))) byName.add(id);
+      lineOf[id] = at;
+      continue;
+    }
     search: for (const [group, ok] of passes)
       for (const n of group) {
         const found = readouts.findIndex((l, k) => ok(k) && names(l, n));
@@ -450,13 +544,61 @@ export function toStepSpec(
       }
     if (readouts.length) lineOf[id] = at;
   }
+  /**
+   * Whether a line names the module of another of the step's controls that shares a word of this one's name, and
+   * none of this one's: `Filter … DECAY` is the filter envelope's line, not the amplifier envelope's.
+   */
+  function otherModule(id: string, head: string): boolean {
+    const said = new Set(words(head).map(moduleOf));
+    const mine = nameWords(id);
+    return ids.some((other) => {
+      if (other === id) return false;
+      const theirs = nameWords(other);
+      if (!theirs.some((w) => mine.includes(w))) return false;
+      const theirOwn = theirs.filter((w) => !mine.includes(w));
+      const myOwn = mine.filter((w) => !theirs.includes(w));
+      return theirOwn.some((w) => said.has(w)) && !myOwn.some((w) => said.has(w));
+    });
+  }
   const notes: Record<string, string> = {};
-  /** A line's note goes on the last of its controls with no note yet; when all have one, into the intro. */
-  // and on one the line names by its printed name before one it only matched by its id (`cutoff` of `hpf.cutoff`)
+  /** Whether a note only says a control's setting again: every token of it, short words and numbers included. */
+  const repeatsOf =
+    (note: string) =>
+    (id: string): boolean => {
+      const v = st.set?.[id];
+      if (!values || !(typeof v === 'number' || typeof v === 'string' || typeof v === 'boolean'))
+        return false;
+      // the setting as the panel prints it, and the note: the same, but for case and a closing full stop
+      const c = def.controls.find((x) => x.id === id);
+      if (!c) return false;
+      const setting =
+        c.kind === 'bool'
+          ? v
+            ? c.type === 'button'
+              ? 'lit'
+              : 'on'
+            : 'off'
+          : c.kind === 'enum'
+            ? formatValue(c, v, values)
+            : shownOf(def, id, v, values);
+      const plain = (t: string) =>
+        t
+          .replace(/[.\s]+$/, '')
+          .trim()
+          .toLowerCase();
+      return !!plain(setting) && plain(setting) === plain(note);
+    };
+  const isUi = (id: string) => def.controls.find((x) => x.id === id)?.ui === true;
+  // A line's note goes on the last of its controls with no note yet, a control the line names by its printed name
+  // before one it only matched by its id (`cutoff` of `hpf.cutoff`), and one that makes the sound before a panel-mode
+  // one; when all have one, into the intro. A note that only says the setting again (`ENV 1 DEST: Osc 1 Freq`) is
+  // the readout's, which prints it.
   const place = (on: string[], note: string, move: (text: string) => void) => {
+    if (on.some(repeatsOf(note))) return;
     const free = on.filter((id) => !notes[id]);
-    const printedFree = free.filter((id) => byName.has(id));
-    const pick = printedFree.length ? printedFree : free;
+    const byKind = free.filter((id) => !isUi(id)).length ? free.filter((id) => !isUi(id)) : free;
+    const printedFree = byKind.filter((id) => byName.has(id));
+    const pick = printedFree.length ? printedFree : byKind;
     if (pick.length) notes[pick[pick.length - 1]] = note;
     else move(note);
   };
@@ -472,7 +614,7 @@ export function toStepSpec(
     ]);
     // words may be any the panel prints (`Loudness ATTACK`); numbers must be the step's own
     if (
-      leftover(head, known, panelWords(def)).length ||
+      leftover(head, known, panelText(def, ids)).length ||
       strayNumbers(unbracketed(head), known).length
     )
       return null;
@@ -586,7 +728,7 @@ export function toStepSpec(
         ...knownOf(def, id, st.set?.[id], values),
         positionOf(st.set?.[id]),
       ]);
-      const extra = leftover(head, known, panelWords(def)).length > 0;
+      const extra = leftover(head, known, panelText(def, ids)).length > 0;
       // A value in prose (`Hold the key 2 s`) is not shorthand: two of the step's readouts, or one after a word of
       // that control's own name as the hand abbreviates it (`A 500 ms` for VCF A I), in a line of nothing else.
       const labelled = byValue.some(
@@ -612,7 +754,13 @@ export function toStepSpec(
         move(l);
         return;
       }
-      if (extra || strayNumbers(unbracketed(head), known).length) move(head);
+      const headMoves = extra || strayNumbers(unbracketed(head), known).length > 0;
+      // a head kept for what else it says, with a note that only repeats a readout: the line stays whole
+      if (headMoves && note && byValue.some(repeatsOf(note))) {
+        move(`${head.replace(/^-\s*/, '')}: ${note}`);
+        return;
+      }
+      if (headMoves) move(head);
       // on a control no line names, so a later line's own note stays with it
       // (when every one is named on a line of its own, that line's note is the control's: this one goes to the intro)
       // (a control named on a line already read is free to take it: no later line of its own will want the place)
@@ -630,11 +778,14 @@ export function toStepSpec(
       ...knownOf(def, id, st.set?.[id], values),
       positionOf(st.set?.[id]),
     ]);
-    if (
-      leftover(head, known, values ? panelWords(def) : []).length ||
-      (values && strayNumbers(unbracketed(head), known).length)
-    )
-      move(head);
+    const headMoves =
+      leftover(head, known, values ? panelText(def, ids) : []).length > 0 ||
+      (!!values && strayNumbers(unbracketed(head), known).length > 0);
+    if (headMoves && note && mine.some(repeatsOf(note))) {
+      move(`${head}: ${note}`);
+      return;
+    }
+    if (headMoves) move(head);
     if (note) place(mine, note, move);
   });
   const moved = movedAt.sort((a, b) => a[0] - b[0]).map(([, text]) => text);

@@ -80,6 +80,19 @@ describe('splitNote', () => {
       note: '',
     });
   });
+  it('takes a note that opens with a module and a number as a note when it is a sentence', () => {
+    expect(splitNote('UPPER DDS 2 RANGE 4′: DDS 2 an octave up')).toEqual({
+      head: 'UPPER DDS 2 RANGE 4′',
+      note: 'DDS 2 an octave up',
+    });
+  });
+  it('keeps a readout’s range or choice in its head (−2 to +2, C2 to C4)', () => {
+    expect(splitNote('KEY RANGE: \u22122 to +2')).toEqual({
+      head: 'KEY RANGE: \u22122 to +2',
+      note: '',
+    });
+    expect(splitNote('SPLIT: C2 to C4')).toEqual({ head: 'SPLIT: C2 to C4', note: '' });
+  });
   it('leaves a line with no note whole', () => {
     expect(splitNote('CUTOFF 3.5 · 224 Hz')).toEqual({ head: 'CUTOFF 3.5 · 224 Hz', note: '' });
   });
@@ -181,7 +194,7 @@ describe('toStepSpec', () => {
       set: { 'balance.amount': 0 },
     };
     expect(toStepSpec(coast, st).spec.why).toBe(
-      'Start. BALANCE 0 (fully on the fundamental) Then set it to "warm"'
+      'Start. BALANCE 0 (fully on the fundamental). Then set it to "warm"'
     );
   });
 
@@ -392,6 +405,110 @@ describe('toStepSpec', () => {
       set: { 'env_a.attack': 3, 'env_a.decay': 5 },
     };
     expect(toStepSpec(j4, st, at(j4, st)).moved).toEqual(['VCA A 5, D 3: a slow wobble']);
+  });
+
+  it('reads a word the hand spells out where the panel abbreviates it (Envelope for ENV)', () => {
+    const t5 = defOf('take-5');
+    const st: PresetStep = {
+      title: 'Amount',
+      module: 'env',
+      why: 'Amount.\n- Envelope 2 AMOUNT 3: louder',
+      set: { 'env2.amount': 3 },
+    };
+    expect(toStepSpec(t5, st, at(t5, st))).toMatchObject({
+      spec: { notes: { 'env2.amount': 'louder' } },
+      moved: [],
+    });
+  });
+
+  it('keeps a setting for a control the step leaves as it is, though the panel prints its label', () => {
+    // the Take 5's ATTACK is printed beside its knob; the step does not set it, so `ATTACK 0` is not its readout
+    const t5 = defOf('take-5');
+    const st: PresetStep = {
+      title: 'Pluck',
+      module: 'env',
+      why: 'Pluck.\n- Envelope 1 AMOUNT +4.0, ATTACK 0, DECAY 75 ms.',
+      set: { 'env1.amount': 4, 'env1.decay': 3.5 },
+    };
+    expect(toStepSpec(t5, st, at(t5, st)).moved).toEqual([
+      'Envelope 1 AMOUNT +4.0, ATTACK 0, DECAY 75 ms.',
+    ]);
+  });
+
+  it('does not take a capitalised word for a name because it begins like one (Subtle, Little)', () => {
+    const t5 = defOf('take-5');
+    const st: PresetStep = {
+      title: 'Amount',
+      module: 'env',
+      why: 'Amount.\n- Envelope 2 AMOUNT 3 (Subtle Little)',
+      set: { 'env2.amount': 3 },
+    };
+    expect(toStepSpec(t5, st, at(t5, st)).moved).toEqual(['Envelope 2 AMOUNT 3 (Subtle Little)']);
+  });
+
+  it('drops a note that only says its readout’s setting again', () => {
+    const t5 = defOf('take-5');
+    const st: PresetStep = {
+      title: 'Dest',
+      module: 'env',
+      why: 'Dest.\n- ENV 1 DEST: Osc 1 Freq.',
+      set: { 'env1.dest': 'osc1' },
+    };
+    const { spec, moved } = toStepSpec(t5, st, at(t5, st));
+    expect(spec.notes).toBeUndefined();
+    expect(spec.why).toBe('Dest.');
+    expect(moved).toEqual([]);
+  });
+
+  it('keeps a line whole when its head says more and its note only repeats the readout', () => {
+    const t5 = defOf('take-5');
+    const st: PresetStep = {
+      title: 'Dest',
+      module: 'env',
+      why: 'Dest.\n- ENV 1 DEST (on the display): Osc 1 Freq.',
+      set: { 'env1.dest': 'osc1' },
+    };
+    const { spec, moved } = toStepSpec(t5, st, at(t5, st));
+    expect(moved).toEqual(['ENV 1 DEST (on the display): Osc 1 Freq.']);
+    expect(spec.why).toBe('Dest. ENV 1 DEST (on the display): Osc 1 Freq.');
+  });
+
+  it('pins a line naming one envelope to that envelope, not the other’s control of the same name', () => {
+    const p8 = defOf('pro-800');
+    const st: PresetStep = {
+      title: 'Envs',
+      module: 'env',
+      why: 'Envs.\n- Filter ATTACK 0, DECAY 610 ms: the sweep slides down.\n- Amplifier RELEASE 130 ms: a short tail.',
+      set: { 'fenv.attack': 0, 'fenv.decay': 6, 'aenv.attack': 0, 'aenv.release': 4.5 },
+    };
+    const notes = toStepSpec(p8, st, at(p8, st)).spec.notes ?? {};
+    expect(notes['fenv.decay']).toBe('the sweep slides down.');
+    expect(notes['aenv.release']).toBe('a short tail.');
+  });
+
+  it('takes a control’s own name-and-position line before an earlier one that only has the word', () => {
+    // the DeepMind's ENV is `ENV 3.5`, not the `VCF env A 0, D 3.4` line above it
+    const dm = defOf('deepmind-12d');
+    const st: PresetStep = {
+      title: 'Env',
+      module: 'filter',
+      why: 'Env.\n- VCF env A 0, D 3.4: a flick.\n- ENV 3.5: how far it opens.',
+      set: { 'vcf.env': 3.5, 'vcfEnv.attack': 0, 'vcfEnv.decay': 3.4 },
+    };
+    const notes = toStepSpec(dm, st, at(dm, st)).spec.notes ?? {};
+    expect(notes['vcf.env']).toBe('how far it opens.');
+  });
+
+  it('drops a note as a repeat only when it is the setting exactly', () => {
+    const t5 = defOf('take-5');
+    const st: PresetStep = {
+      title: 'Dest',
+      module: 'env',
+      why: 'Dest.\n- ENV 1 DEST: Osc 1.',
+      set: { 'env1.dest': 'osc1' },
+    };
+    // `Osc 1` is not the whole setting (Osc 1 Freq): it is kept
+    expect(toStepSpec(t5, st, at(t5, st)).spec.notes).toEqual({ 'env1.dest': 'Osc 1.' });
   });
 
   it('takes prose that opens with A for prose, not a shorthand label', () => {

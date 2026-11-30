@@ -95,10 +95,9 @@ const onlyRepeats = (
   return true;
 };
 
-/** A panel-mode control (`ui`): it changes what the panel shows, never the sound, so a lesson prints no readout for it. */
-function isUi(def: SynthDef, id: string): boolean {
-  return def.controls.find((x) => x.id === id)?.ui === true;
-}
+/** A panel-mode control (`ui`): a page, a display, which envelope the faders move. */
+const isUi = (def: SynthDef, id: string): boolean =>
+  def.controls.find((x) => x.id === id)?.ui === true;
 
 /** A control's readout at `values`: its name, its position and what that position does. */
 export function readout(def: SynthDef, id: string, v: ControlValue, values: ControlValues): string {
@@ -167,7 +166,7 @@ export function writeSounds(def: SynthDef, specs: SoundSpec[]): Preset[] {
     const steps: PresetStep[] = s.steps.map((st, k) => {
       const at = presetState(def, draft, k).values;
       for (const id of Object.keys(st.notes ?? {}))
-        if (!st.set || !(id in st.set) || isUi(def, id))
+        if (!st.set || !(id in st.set))
           throw new Error(
             `${def.id}: ${s.id} has a note for ${id}, which its step prints no readout for`
           );
@@ -176,12 +175,16 @@ export function writeSounds(def: SynthDef, specs: SoundSpec[]): Preset[] {
         ...(st.unplug ?? []).map(
           ([a, b]) => `- Unplug ${jackName(def, a)} from ${jackName(def, b)}`
         ),
-        ...Object.entries(st.set ?? {})
-          .filter(([id]) => !isUi(def, id))
-          .map(([id, v]) => {
-            const note = st.notes?.[id];
-            return `- ${readout(def, id, v, at)}${note ? `: ${note}` : ''}`;
-          }),
+        // A panel-mode control (`ui`: a page, a display, which envelope the faders move) is printed too: it changes
+        // what the panel shows, not the sound, but the hand to set the step must press it (`Envelope select VCF`)
+        // first, as the hand presses it before the controls it shows
+        ...[
+          ...Object.entries(st.set ?? {}).filter(([id]) => isUi(def, id)),
+          ...Object.entries(st.set ?? {}).filter(([id]) => !isUi(def, id)),
+        ].map(([id, v]) => {
+          const note = st.notes?.[id];
+          return `- ${readout(def, id, v, at)}${note ? `: ${note}` : ''}`;
+        }),
         ...(st.cables ?? []).map(([a, b]) => `- Patch ${jackName(def, a)} to ${jackName(def, b)}`),
         ...(st.listen ? [`- Listen for: ${st.listen}`] : []),
       ];

@@ -50,7 +50,7 @@
         {
           "title": "Let the strings swell",
           "module": "env",
-          "why": "A slower Attack and a long Release on the Amp envelope.\n- Texture Amp Env Attack 6 · 250 ms\n- Texture Amp Env Release 6 · 720 ms\n- Listen for: each chord swelling in and hanging after you let go.",
+          "why": "A slower Attack and a long Release on the Amp envelope.\n- Texture envelope edited Amp Env\n- Texture Amp Env Attack 6 · 250 ms\n- Texture Amp Env Release 6 · 720 ms\n- Listen for: each chord swelling in and hanging after you let go.",
           "set": {
             "tenv.amp.attack": 6,
             "tenv.amp.release": 6,
@@ -111,7 +111,7 @@
         {
           "title": "Bow it slowly",
           "module": "env",
-          "why": "A slow Attack and a long Release on the Amp envelope.\n- Texture Amp Env Attack 7.5 · 1.0 s\n- Texture Amp Env Release 7 · 1.7 s\n- Listen for: each chord swelling in over a second.",
+          "why": "A slow Attack and a long Release on the Amp envelope.\n- Texture envelope edited Amp Env\n- Texture Amp Env Attack 7.5 · 1.0 s\n- Texture Amp Env Release 7 · 1.7 s\n- Listen for: each chord swelling in over a second.",
           "set": {
             "tenv.amp.attack": 7.5,
             "tenv.amp.release": 7,
@@ -180,7 +180,7 @@
         {
           "title": "The widest ensemble",
           "module": "fx",
-          "why": "The Ensemble up, on its Str+Ch type (Shift + Amount).\n- Ensemble Type Str+Ch\n- Ensemble Amount 7\n- Listen for: one voice spreading into a slowly moving choir.",
+          "why": "The Ensemble up, on its Str+Ch type (Shift + Amount).\n- Shift lit\n- Ensemble Type Str+Ch\n- Ensemble Amount 7\n- Listen for: one voice spreading into a slowly moving choir.",
           "set": {
             "ens.type": "Str+Ch",
             "ens.amount": 7,
@@ -190,7 +190,7 @@
         {
           "title": "Breathe in and out",
           "module": "env",
-          "why": "A slow Attack and Release, and some reverb.\n- Texture Amp Env Attack 6.5 · 400 ms\n- Texture Amp Env Release 6 · 720 ms\n- Reverb Amount 5\n- Listen for: the choir fading in and out with each chord.",
+          "why": "A slow Attack and Release, and some reverb.\n- Texture envelope edited Amp Env\n- Shift off\n- Texture Amp Env Attack 6.5 · 400 ms\n- Texture Amp Env Release 6 · 720 ms\n- Reverb Amount 5\n- Listen for: the choir fading in and out with each chord.",
           "set": {
             "tenv.amp.attack": 6.5,
             "tenv.amp.release": 6,
@@ -263,7 +263,7 @@
         {
           "title": "Swell in, ring on",
           "module": "env",
-          "why": "A slower Attack and a long Release.\n- Texture Amp Env Attack 6 · 250 ms\n- Texture Amp Env Release 7 · 1.7 s\n- Listen for: the swirl carrying on as each chord fades.",
+          "why": "A slower Attack and a long Release.\n- Texture envelope edited Amp Env\n- Texture Amp Env Attack 6 · 250 ms\n- Texture Amp Env Release 7 · 1.7 s\n- Listen for: the swirl carrying on as each chord fades.",
           "set": {
             "tenv.amp.attack": 6,
             "tenv.amp.release": 7,
@@ -325,7 +325,7 @@
         {
           "title": "Add the octave above",
           "module": "osc",
-          "why": "Pitch (Shift + Attack) on Both mixes in the octave above.\n- Texture Pitch (Streichfett) Both\n- Listen for: a brighter, fuller organ.",
+          "why": "Pitch (Shift + Attack) on Both mixes in the octave above.\n- Shift lit\n- Texture Pitch (Streichfett) Both\n- Listen for: a brighter, fuller organ.",
           "set": {
             "tex.octave": "both",
             "ui.shift": true
@@ -334,7 +334,7 @@
         {
           "title": "A light chorus",
           "module": "fx",
-          "why": "The Ensemble on its Chorus type, part way up.\n- Ensemble Type Chorus\n- Ensemble Amount 5\n- Listen for: the organ gently widening, as through a rotating speaker’s slow setting.",
+          "why": "The Ensemble on its Chorus type, part way up.\n- Shift lit\n- Ensemble Type Chorus\n- Ensemble Amount 5\n- Listen for: the organ gently widening, as through a rotating speaker’s slow setting.",
           "set": {
             "ens.type": "Chorus",
             "ens.amount": 5,
@@ -383,7 +383,7 @@
         {
           "title": "Soft strings",
           "module": "osc",
-          "why": "Texture in and Lines out, Variation between Viola and Cello, the ensemble on, and a slow envelope.\n- Texture Volume 8\n- Lines Volume 0\n- Texture Variation 3 · Viola/Cello\n- Ensemble Amount 6\n- Texture Amp Env Attack 6.5 · 400 ms\n- Texture Amp Env Release 7 · 1.7 s\n- Listen for: soft strings swelling in.",
+          "why": "Texture in and Lines out, Variation between Viola and Cello, the ensemble on, and a slow envelope.\n- Texture envelope edited Amp Env\n- Texture Volume 8\n- Lines Volume 0\n- Texture Variation 3 · Viola/Cello\n- Ensemble Amount 6\n- Texture Amp Env Attack 6.5 · 400 ms\n- Texture Amp Env Release 7 · 1.7 s\n- Listen for: soft strings swelling in.",
           "set": {
             "tex_mix.volume": 8,
             "lines_mix.volume": 0,
@@ -467,7 +467,7 @@
         {
           "title": "Animate the table slowly",
           "module": "lfo",
-          "why": "Animate up, and on the Mods page AniSpeed down to a slow sweep.\n- Animate (AniDepth) 5\n- Animate speed (AniSpeed) 2 · 0.19 Hz\n- Listen for: the tone slowly brightening and darkening.",
+          "why": "Animate up, and on the Mods page AniSpeed down to a slow sweep.\n- Select MODS\n- Animate (AniDepth) 5\n- Animate speed (AniSpeed) 2 · 0.19 Hz\n- Listen for: the tone slowly brightening and darkening.",
           "set": {
             "tex.animate": 5,
             "tex.ani_speed": 2,
@@ -477,7 +477,7 @@
         {
           "title": "Swell and space",
           "module": "env",
-          "why": "A slower Attack, a long Release and some reverb.\n- Texture Amp Env Attack 6 · 250 ms\n- Texture Amp Env Release 6 · 720 ms\n- Reverb Amount 4\n- Listen for: the moving pad fading in and out.",
+          "why": "A slower Attack, a long Release and some reverb.\n- Texture envelope edited Amp Env\n- Texture Amp Env Attack 6 · 250 ms\n- Texture Amp Env Release 6 · 720 ms\n- Reverb Amount 4\n- Listen for: the moving pad fading in and out.",
           "set": {
             "tenv.amp.attack": 6,
             "tenv.amp.release": 6,
@@ -540,7 +540,7 @@
         {
           "title": "Strike and let it ring",
           "module": "env",
-          "why": "The Amp envelope with no Sustain, a short Decay and Release.\n- Texture Amp Env Decay 4 · 140 ms\n- Texture Amp Env Sustain 0\n- Texture Amp Env Release 4 · 140 ms\n- Listen for: each note dying away like a struck bar.",
+          "why": "The Amp envelope with no Sustain, a short Decay and Release.\n- Texture envelope edited Amp Env\n- Texture Amp Env Decay 4 · 140 ms\n- Texture Amp Env Sustain 0\n- Texture Amp Env Release 4 · 140 ms\n- Listen for: each note dying away like a struck bar.",
           "set": {
             "tenv.amp.decay": 4,
             "tenv.amp.sustain": 0,
@@ -551,7 +551,7 @@
         {
           "title": "A bright strike",
           "module": "env",
-          "why": "Depth sends the Wave envelope through the table; a quick Wave envelope Decay brings it back.\n- Texture Depth 3 · wave env +3.0\n- Texture Wave Env Decay 3 · 60 ms\n- Listen for: a brighter click at the start of each note.",
+          "why": "Depth sends the Wave envelope through the table; a quick Wave envelope Decay brings it back.\n- Texture envelope edited Wave Env\n- Texture Depth 3 · wave env +3.0\n- Texture Wave Env Decay 3 · 60 ms\n- Listen for: a brighter click at the start of each note.",
           "set": {
             "tex.depth": 3,
             "tenv.wave.decay": 3,
@@ -598,7 +598,7 @@
         {
           "title": "FM Bells, ringing on",
           "module": "osc",
-          "why": "Texture in and Lines out, Type on FM Bells with a little FM, and an Amp envelope with no Sustain and long tails.\n- Texture Volume 8\n- Lines Volume 0\n- Texture Type FM Bells\n- Texture Variation 3 · FM 3.0\n- Texture Amp Env Decay 7 · 1.7 s\n- Texture Amp Env Sustain 0\n- Texture Amp Env Release 7 · 1.7 s\n- Listen for: a soft, metallic tone ringing away.",
+          "why": "Texture in and Lines out, Type on FM Bells with a little FM, and an Amp envelope with no Sustain and long tails.\n- Texture envelope edited Amp Env\n- Texture Volume 8\n- Lines Volume 0\n- Texture Type FM Bells\n- Texture Variation 3 · FM 3.0\n- Texture Amp Env Decay 7 · 1.7 s\n- Texture Amp Env Sustain 0\n- Texture Amp Env Release 7 · 1.7 s\n- Listen for: a soft, metallic tone ringing away.",
           "set": {
             "tex_mix.volume": 8,
             "lines_mix.volume": 0,
@@ -613,7 +613,7 @@
         {
           "title": "A clang at the strike",
           "module": "env",
-          "why": "Depth sends the Mod envelope to the FM amount; its Decay lets it fall.\n- Texture Depth 4 · mod env +4.0\n- Texture Mod Env Decay 5 · 320 ms\n- Listen for: each bell starting bright and clangorous, then mellowing.",
+          "why": "Depth sends the Mod envelope to the FM amount; its Decay lets it fall.\n- Texture envelope edited Mod Env\n- Texture Depth 4 · mod env +4.0\n- Texture Mod Env Decay 5 · 320 ms\n- Listen for: each bell starting bright and clangorous, then mellowing.",
           "set": {
             "tex.depth": 4,
             "tenv.mod.decay": 5,
@@ -673,7 +673,7 @@
         {
           "title": "FM Keys, decaying",
           "module": "osc",
-          "why": "Texture in and Lines out, Type on FM Keys, and an Amp envelope that dies away while held.\n- Texture Volume 8\n- Lines Volume 0\n- Texture Type FM Keys\n- Texture Variation 2 · FM 2.0\n- Texture Amp Env Decay 7 · 1.7 s\n- Texture Amp Env Sustain 3\n- Texture Amp Env Release 4 · 140 ms\n- Listen for: a soft, round piano tone.",
+          "why": "Texture in and Lines out, Type on FM Keys, and an Amp envelope that dies away while held.\n- Texture envelope edited Amp Env\n- Texture Volume 8\n- Lines Volume 0\n- Texture Type FM Keys\n- Texture Variation 2 · FM 2.0\n- Texture Amp Env Decay 7 · 1.7 s\n- Texture Amp Env Sustain 3\n- Texture Amp Env Release 4 · 140 ms\n- Listen for: a soft, round piano tone.",
           "set": {
             "tex_mix.volume": 8,
             "lines_mix.volume": 0,
@@ -688,7 +688,7 @@
         {
           "title": "The bark at the strike",
           "module": "env",
-          "why": "Depth sends the Mod envelope to the FM amount, with a quick Decay and a little Sustain.\n- Texture Depth 3 · mod env +3.0\n- Texture Mod Env Decay 4 · 140 ms\n- Texture Mod Env Sustain 1\n- Listen for: a bright bark at the start of each note.",
+          "why": "Depth sends the Mod envelope to the FM amount, with a quick Decay and a little Sustain.\n- Texture envelope edited Mod Env\n- Texture Depth 3 · mod env +3.0\n- Texture Mod Env Decay 4 · 140 ms\n- Texture Mod Env Sustain 1\n- Listen for: a bright bark at the start of each note.",
           "set": {
             "tex.depth": 3,
             "tenv.mod.decay": 4,
@@ -699,7 +699,7 @@
         {
           "title": "Chorus it",
           "module": "fx",
-          "why": "Effect on Chorus 1, part way in.\n- Effect type Chorus 1\n- Effect Amount 4 · mix 4.0\n- Listen for: the piano widening and shimmering.",
+          "why": "Effect on Chorus 1, part way in.\n- Select EFFECTS\n- Effect type Chorus 1\n- Effect Amount 4 · mix 4.0\n- Listen for: the piano widening and shimmering.",
           "set": {
             "fx1.type": "chorus1",
             "fx1.amount": 4,
@@ -761,7 +761,7 @@
         {
           "title": "A pluck on every note",
           "module": "env",
-          "why": "Depth sends a quick Mod envelope to the FM amount.\n- Texture Depth 4 · mod env +4.0\n- Texture Mod Env Decay 3 · 60 ms\n- Listen for: each note starting with a bright snap.",
+          "why": "Depth sends a quick Mod envelope to the FM amount.\n- Texture envelope edited Mod Env\n- Texture Depth 4 · mod env +4.0\n- Texture Mod Env Decay 3 · 60 ms\n- Listen for: each note starting with a bright snap.",
           "set": {
             "tex.depth": 4,
             "tenv.mod.decay": 3,
@@ -771,7 +771,7 @@
         {
           "title": "Grit and a short release",
           "module": "osc",
-          "why": "Feedback on the Mods page, and the Amp envelope’s Release short.\n- FM Feedback 3\n- Texture Amp Env Release 1 · 11 ms\n- Listen for: a grittier, tighter bass that stops at once.",
+          "why": "Feedback on the Mods page, and the Amp envelope’s Release short.\n- Select MODS\n- Texture envelope edited Amp Env\n- FM Feedback 3\n- Texture Amp Env Release 1 · 11 ms\n- Listen for: a grittier, tighter bass that stops at once.",
           "set": {
             "tex.feedback": 3,
             "tenv.amp.release": 1,
@@ -827,7 +827,7 @@
         {
           "title": "Strings below, Lines above",
           "module": "mode",
-          "why": "Texture’s Volume up with the ensemble, and on the Texture Details page a split at C3, middle C.\n- Texture Volume 7\n- Ensemble Amount 7\n- Split 60 · C3\n- Listen for: strings from the left hand and the plain saw from the right.",
+          "why": "Texture’s Volume up with the ensemble, and on the Texture Details page a split at C3, middle C.\n- Select TEXTURE DETAILS\n- Texture Volume 7\n- Ensemble Amount 7\n- Split 60 · C3\n- Listen for: strings from the left hand and the plain saw from the right.",
           "set": {
             "tex_mix.volume": 7,
             "ens.amount": 7,
@@ -838,7 +838,7 @@
         {
           "title": "A pulse lead",
           "module": "osc",
-          "why": "On the Lines page, Pulse; Shape brings in the second oscillator, Detuned a little.\n- Lines Pulse/Saw Pulse\n- Lines Shape 5\n- Lines Detune 2 · 10 ct\n- Listen for: a hollow, slightly beating lead.",
+          "why": "On the Lines page, Pulse; Shape brings in the second oscillator, Detuned a little.\n- Select LINES\n- Lines Variation edited Detune\n- Lines Pulse/Saw Pulse\n- Lines Shape 5\n- Lines Detune 2 · 10 ct\n- Listen for: a hollow, slightly beating lead.",
           "set": {
             "lines.core": "pulse",
             "lines.shape": 5,
@@ -850,7 +850,7 @@
         {
           "title": "Glide between the notes",
           "module": "glide",
-          "why": "On the Lines Details page, Glide on.\n- Lines Glide On\n- Lines Glide Amount 3 · 40 ms\n- Listen for: the lead sliding from note to note.",
+          "why": "On the Lines Details page, Glide on.\n- Select LINES DETAILS\n- Lines Glide On\n- Lines Glide Amount 3 · 40 ms\n- Listen for: the lead sliding from note to note.",
           "set": {
             "lines.glide": "on",
             "lines.glide_amount": 3,
@@ -900,7 +900,7 @@
         {
           "title": "Switch the arpeggiator on",
           "module": "mode",
-          "why": "Shift + Play, Arp/Seq, on Arp; on the Arp page, up and back down two octaves.\n- Play / Arp-Seq Arp\n- Arp Play Direction Up-Down\n- Arp Octaves 2 · 2 Oct\n- Listen for: the held chord running up and down as sixteenths.",
+          "why": "Shift + Play, Arp/Seq, on Arp; on the Arp page, up and back down two octaves.\n- Select ARP\n- Play / Arp-Seq Arp\n- Arp Play Direction Up-Down\n- Arp Octaves 2 · 2 Oct\n- Listen for: the held chord running up and down as sixteenths.",
           "set": {
             "arp.mode": "arp",
             "arp.direction": "up_down",
@@ -919,7 +919,7 @@
         {
           "title": "Pluck each note",
           "module": "env",
-          "why": "The Lines envelope on Trigger (Shift + Decay): each note now dies away at Decay even while it is held.\n- Lines envelope mode Trigger\n- Listen for: each step plucked and dying away.",
+          "why": "The Lines envelope on Trigger (Shift + Decay): each note now dies away at Decay even while it is held.\n- Shift lit\n- Lines envelope mode Trigger\n- Listen for: each step plucked and dying away.",
           "set": {
             "lines_env.mode": "trigger",
             "ui.shift": true
@@ -928,7 +928,7 @@
         {
           "title": "Ping-pong echoes",
           "module": "fx",
-          "why": "On the Effects page, Delay 3, part way in, with some feedback.\n- Effect type Delay 3\n- Effect Amount 4 · mix 4.0\n- Effect Control 4 · feedback 4.0\n- Listen for: the steps echoing back between the two sides.",
+          "why": "On the Effects page, Delay 3, part way in, with some feedback.\n- Select EFFECTS\n- Shift off\n- Effect type Delay 3\n- Effect Amount 4 · mix 4.0\n- Effect Control 4 · feedback 4.0\n- Listen for: the steps echoing back between the two sides.",
           "set": {
             "fx1.type": "delay3",
             "fx1.amount": 4,

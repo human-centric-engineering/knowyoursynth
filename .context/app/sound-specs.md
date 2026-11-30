@@ -20,7 +20,7 @@ readout (a renamed control, a new `fmt`). Writing again is the fix in all three.
 `scripts/app/sounds/generated.ts` lists them: the Crema (t-347); the CS-80, Deckard's Dream,
 MicroFreak, Nymphes, Odyssey, Protein, Sub 37 and TEO-5 (t-348); the SH-09 (t-356); the DFAM, EDGE and
 Subharmonicon, whose specs are built with kits of their own (t-349); the Model D, Grandmother, Model
-15, Poly D and Systems 15, 35 and 55 (t-350); the Jupiter-4, -6 and -8, JP-8080, TB-303 and TD-3 (t-351). The rest are being converted, a family at a time, in
+15, Poly D and Systems 15, 35 and 55 (t-350); the Jupiter-4, -6 and -8, JP-8080, TB-303 and TD-3 (t-351); the PRO-800, UB-Xa D, DeepMind 12D, Take 5, e7, Super Gemini and minilogue xd (t-352). The rest are being converted, a family at a time, in
 `f-sound-specs`.
 
 A spec module may also export `PRESETS`: sounds a kit of its own writes, which follow the specs in the
@@ -50,8 +50,9 @@ from the definition, at that step's panel, so the lesson and the panel cannot di
 
 Three rules of the readout:
 
-- A panel-mode control (`ui: true`, such as the Crema's envelope page) is set but printed with no
-  readout, as it changes what the panel shows, not the sound. A note for one is refused.
+- A panel-mode control (`ui: true`, such as the Crema's envelope page) is printed too: it changes
+  what the panel shows, not the sound, but the hand must press it to set the step (`Texture envelope
+edited Amp Env`).
 - A readout whose `fmt` only ever repeats the position, across the knob's range (`8.0`, `+5.0`),
   is printed once (`Volume 8`). One that shows another unit prints it every time.
 - A note is for a control the step sets. One for any other control is refused.
