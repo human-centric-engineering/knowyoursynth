@@ -931,7 +931,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'xm1_vcf.modulation': 'how far ENV 2 lifts the band on each note.',
           'xm1_env1.sustain': 'an instant jump and a quick fall, with nothing held.',
-          'xm1_env1.decay':
+          'xm1_env2.sustain':
             'through the VCA (voltage-controlled amplifier), the volume falls to silence in about a quarter of a second even with the key held.',
         },
         listen:
@@ -1640,7 +1640,7 @@ export const SOUNDS: SoundSpec[] = [
             'a pulse and a saw, so the harmony has a different colour from XM1’s two saws.',
           'xm2_env1.decay':
             'a little darker than XM1, with the same release, so it sits behind the lead.',
-          'xm2.level': '60 %, 50 % to the right.',
+          'xm2.pan': '60 %, 50 % to the right.',
         },
         listen:
           'play the riff and hear a third above every note, a little to the right. Set XM2’s frequencies to 6.17 for parallel fifths.',
@@ -4888,9 +4888,9 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'xm1_vcf.response': 'BP passes only a band around the cutoff.',
-          'xm1_vcf.frequency': 'the band sits in the upper mids.',
+          'xm1_vcf.resonance': 'the band sits in the upper mids.',
           'xm1_vcf.modulation': 'a quick blip of the band upward on each note.',
-          'xm1_env1.attack': 'short notes, held at 60 %.',
+          'xm1_env1.sustain': 'short notes, held at 60 %.',
         },
         listen: 'a thin, honking, robotic riff.',
       },
@@ -4972,7 +4972,7 @@ export const SOUNDS: SoundSpec[] = [
           'xm1_env1.sustain': 7,
         },
         notes: {
-          'xm1_vcf.frequency': 'low-pass, low, with a little ring.',
+          'xm1_vcf.resonance': 'low-pass, low, with a little ring.',
           'xm1_vcf.modulation': 'each note snaps open briefly.',
         },
         listen: 'a bouncing, punchy boogie bass.',
@@ -5059,7 +5059,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'xm1_vcf.mod_source': 'on EXT, ENV 2 scaled by velocity.',
-          'xm1_vca.mode': 'loudness follows velocity too.',
+          'xm1_env1.sustain': 'loudness follows velocity too.',
         },
         listen: 'accents popping bright, ghost notes soft and dark.',
       },
@@ -5204,7 +5204,7 @@ export const SOUNDS: SoundSpec[] = [
           'xm1_env1.sustain': 7,
         },
         notes: {
-          'xm1_vco1.coarse': 'VCO 2 a few cents sharp.',
+          'xm1_vco2.fine': 'VCO 2 a few cents sharp.',
         },
         listen: 'a fat, bouncing funk bass.',
       },
@@ -5970,7 +5970,7 @@ export const SOUNDS: SoundSpec[] = [
           'xm1_env1.sustain': 3,
         },
         notes: {
-          'xm1_vcf.frequency': 'mostly low-pass, a little notch.',
+          'xm1_vcf.notch': 'mostly low-pass, a little notch.',
           'xm1_lfo.rate': 'the LFO moves the cutoff.',
         },
         listen: 'a rolling, drifting, phasing sequence.',
@@ -6451,7 +6451,7 @@ export const SOUNDS: SoundSpec[] = [
           'xm1_env1.sustain': 8,
         },
         notes: {
-          'xm1_vcf.frequency': 'part way to the notch, a hollow colour.',
+          'xm1_vcf.notch': 'part way to the notch, a hollow colour.',
         },
         listen: 'a hazy, hollow, smoky bass.',
       },
@@ -10975,7 +10975,7 @@ export const SOUNDS: SoundSpec[] = [
           'xm2_env1.decay': 6,
         },
         notes: {
-          'xm2_vcf.frequency': 'XM2 high-pass, all sparkle.',
+          'xm2_vcf.notch': 'XM2 high-pass, all sparkle.',
         },
         listen: 'a rising, glittering shimmer.',
       },
@@ -11857,7 +11857,7 @@ export const SOUNDS: SoundSpec[] = [
           'xm1_env1.sustain': 0,
         },
         notes: {
-          'xm1_vcf.frequency': 'high-pass, only the ting.',
+          'xm1_vcf.notch': 'high-pass, only the ting.',
         },
         listen: 'a bright, shimmering ting.',
       },
@@ -11965,7 +11965,7 @@ export const SOUNDS: SoundSpec[] = [
           'xm1_env1.sustain': 10,
         },
         notes: {
-          'xm1_env1.attack': 'full, then the gate slams shut when the note ends.',
+          'xm1_env1.sustain': 'full, then the gate slams shut when the note ends.',
         },
         listen: 'a huge, abruptly cut snare.',
       },

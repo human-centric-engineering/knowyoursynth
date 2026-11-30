@@ -75,7 +75,7 @@
         {
           "title": "Glide, vibrato and a little spring",
           "module": "glide",
-          "why": "Glide, vibrato and a little reverb make the lead sing like a guitar solo.\n- PORTAMENTO ON / OFF on\n- PORTAMENTO 2.5 · 190 ms: the pitch slides between notes like a string bend. Longer slides sound lazier; shorter ones tighter.\n- LFO (FM) 2.2 · 22%\n- LFO SPEED 5.6 · 3.30 Hz: the LFO (low-frequency oscillator, a slow wave for modulation) is pre-wired to VCO 1’s pitch. VCO 2 follows because it is synced. Keep it low; above 4 it becomes a siren.\n- REVERB LEFT 2 · 20%: a little of the spring reverb, which puts the lead in a room.\n- REVERB RIGHT 2 · 20%\n- Listen for: slides between notes played legato, and a gentle wobble on long notes. Play a fast run to hear the glide smear it.",
+          "why": "Glide, vibrato and a little reverb make the lead sing like a guitar solo.\n- PORTAMENTO ON / OFF on\n- PORTAMENTO 2.5 · 190 ms: the pitch slides between notes like a string bend. Longer slides sound lazier; shorter ones tighter.\n- LFO (FM) 2.2 · 22%\n- LFO SPEED 5.6 · 3.30 Hz: the LFO (low-frequency oscillator, a slow wave for modulation) is pre-wired to VCO 1’s pitch. VCO 2 follows because it is synced. Keep it low; above 4 it becomes a siren.\n- REVERB LEFT 2 · 20%\n- REVERB RIGHT 2 · 20%: a little of the spring reverb, which puts the lead in a room.\n- Listen for: slides between notes played legato, and a gentle wobble on long notes. Play a fast run to hear the glide smear it.",
           "set": {
             "porta.on": true,
             "porta.amount": 2.5,
@@ -185,7 +185,7 @@
         {
           "title": "A little space",
           "module": "fx",
-          "why": "A touch of spring reverb puts the droid in a small room instead of right in your ear.\n- REVERB LEFT 1.5 · 15%: low levels of the spring reverb. In this app both sliders add together.\n- REVERB RIGHT 1.5 · 15%\n- Listen for: a short, metallic tail after each blip. Push both sliders up to hear the spring rattle.",
+          "why": "A touch of spring reverb puts the droid in a small room instead of right in your ear.\n- REVERB LEFT 1.5 · 15%\n- REVERB RIGHT 1.5 · 15%: low levels of the spring reverb. In this app both sliders add together.\n- Listen for: a short, metallic tail after each blip. Push both sliders up to hear the spring rattle.",
           "set": {
             "rev.left": 1.5,
             "rev.right": 1.5
@@ -286,7 +286,7 @@
         {
           "title": "Spring reverb",
           "module": "fx",
-          "why": "The spring reverb spreads the surf into a wide, splashy space.\n- REVERB LEFT 5 · 50%: half of each reverb channel. In this app the two add together, so this is a lot of reverb.\n- REVERB RIGHT 5 · 50%\n- Listen for: the rush blurring into a longer wash. Pull both to 0 to hear the dry, closer sound.",
+          "why": "The spring reverb spreads the surf into a wide, splashy space.\n- REVERB LEFT 5 · 50%\n- REVERB RIGHT 5 · 50%: half of each reverb channel. In this app the two add together, so this is a lot of reverb.\n- Listen for: the rush blurring into a longer wash. Pull both to 0 to hear the dry, closer sound.",
           "set": {
             "rev.left": 5,
             "rev.right": 5
@@ -387,7 +387,7 @@
         {
           "title": "Slide and vibrato",
           "module": "glide",
-          "why": "Slides between notes and a light vibrato give the line its character.\n- PORTAMENTO ON / OFF on\n- PORTAMENTO 2.2 · 150 ms: pitch slides between notes. Short enough to stay in time, long enough to hear.\n- LFO (FM) 2 · 20%\n- LFO SPEED 5.2 · 2.74 Hz: the LFO (low-frequency oscillator) is pre-wired to VCO 1’s pitch only. FM is ARP’s name for pitch input. VCO 2 has none, so it also shimmers against VCO 1.\n- REVERB LEFT 2 · 20%: a little spring reverb for room.\n- REVERB RIGHT 2 · 20%\n- Listen for: slides between notes and a gentle wobble. Switch PORTAMENTO off to hear the notes jump.",
+          "why": "Slides between notes and a light vibrato give the line its character.\n- PORTAMENTO ON / OFF on\n- PORTAMENTO 2.2 · 150 ms: pitch slides between notes. Short enough to stay in time, long enough to hear.\n- LFO (FM) 2 · 20%\n- LFO SPEED 5.2 · 2.74 Hz: the LFO (low-frequency oscillator) is pre-wired to VCO 1’s pitch only. FM is ARP’s name for pitch input. VCO 2 has none, so it also shimmers against VCO 1.\n- REVERB LEFT 2 · 20%\n- REVERB RIGHT 2 · 20%: a little spring reverb for room.\n- Listen for: slides between notes and a gentle wobble. Switch PORTAMENTO off to hear the notes jump.",
           "set": {
             "porta.on": true,
             "porta.amount": 2.2,
@@ -586,7 +586,7 @@
         {
           "title": "Open filter and spring reverb",
           "module": "fx",
-          "why": "The filter opens fully so the new overtones pass, and reverb adds space. CUTOFF 8.7 (8 kHz), RESONANCE 1.\n- INITIAL FILTER FREQUENCY 8.71 · 8.0 kHz\n- RESONANCE 1 · 10%: almost wide open, with a little edge.\n- KYBD CV (VCF CONTROL) 10 · 100%: full key tracking, so the brightness follows the keys exactly.\n- REVERB LEFT 4 · 40%: plenty of spring reverb. With both up further it becomes a church.\n- REVERB RIGHT 4 · 40%\n- Listen for: a brighter, more shimmering bell with a tail. Lower CUTOFF to hear it go dull.",
+          "why": "The filter opens fully so the new overtones pass, and reverb adds space. CUTOFF 8.7 (8 kHz), RESONANCE 1.\n- INITIAL FILTER FREQUENCY 8.71 · 8.0 kHz\n- RESONANCE 1 · 10%: almost wide open, with a little edge.\n- KYBD CV (VCF CONTROL) 10 · 100%: full key tracking, so the brightness follows the keys exactly.\n- REVERB LEFT 4 · 40%\n- REVERB RIGHT 4 · 40%: plenty of spring reverb. With both up further it becomes a church.\n- Listen for: a brighter, more shimmering bell with a tail. Lower CUTOFF to hear it go dull.",
           "set": {
             "vcf.freq": 8.71,
             "vcf.res": 1,
@@ -686,7 +686,7 @@
         {
           "title": "Hold the note, add spring",
           "module": "env",
-          "why": "A held envelope keeps the note sounding while the filter steps, and reverb fills the gaps. RELEASE 570 ms: the burble carries on briefly after you let go.\n- ATTACK TIME (ADSR) 0 · 2 ms\n- SUS LEVEL (ADSR) 10 · 100%: the ADSR (attack, decay, sustain, release envelope) opens the VCA (voltage-controlled amplifier) fully and holds it, so the note stays at full level.\n- REL TIME (ADSR) 6 · 570 ms\n- REVERB LEFT 3 · 30%: spring reverb smears each step into the next.\n- REVERB RIGHT 3 · 30%\n- Listen for: a steady level under the stepping. Pull the reverb down to hear the steps dry and separate.",
+          "why": "A held envelope keeps the note sounding while the filter steps, and reverb fills the gaps. RELEASE 570 ms: the burble carries on briefly after you let go.\n- ATTACK TIME (ADSR) 0 · 2 ms\n- SUS LEVEL (ADSR) 10 · 100%: the ADSR (attack, decay, sustain, release envelope) opens the VCA (voltage-controlled amplifier) fully and holds it, so the note stays at full level.\n- REL TIME (ADSR) 6 · 570 ms\n- REVERB LEFT 3 · 30%\n- REVERB RIGHT 3 · 30%: spring reverb smears each step into the next.\n- Listen for: a steady level under the stepping. Pull the reverb down to hear the steps dry and separate.",
           "set": {
             "adsr.a": 0,
             "adsr.s": 10,
@@ -785,7 +785,7 @@
         {
           "title": "A little spring",
           "module": "fx",
-          "why": "A little spring reverb adds the ricochet.\n- REVERB LEFT 3 · 30%: the spring’s metallic tail sits behind each zap.\n- REVERB RIGHT 3 · 30%\n- Listen for: a “twang” after each shot. Push both sliders higher for a cavern.",
+          "why": "A little spring reverb adds the ricochet.\n- REVERB LEFT 3 · 30%\n- REVERB RIGHT 3 · 30%: the spring’s metallic tail sits behind each zap.\n- Listen for: a “twang” after each shot. Push both sliders higher for a cavern.",
           "set": {
             "rev.left": 3,
             "rev.right": 3
@@ -999,7 +999,7 @@
         {
           "title": "A little glide and space",
           "module": "glide",
-          "why": "Glide joins the notes, and reverb blends the two voices together.\n- PORTAMENTO ON / OFF on\n- PORTAMENTO 1.6 · 77 ms: a quick slide. Each voice slides from its own last note.\n- REVERB LEFT 2.5 · 25%: a little spring reverb.\n- REVERB RIGHT 2.5 · 25%\n- Listen for: both notes sliding when you move a pair of keys. Switch PORTAMENTO off to hear them jump.",
+          "why": "Glide joins the notes, and reverb blends the two voices together.\n- PORTAMENTO ON / OFF on\n- PORTAMENTO 1.6 · 77 ms: a quick slide. Each voice slides from its own last note.\n- REVERB LEFT 2.5 · 25%\n- REVERB RIGHT 2.5 · 25%: a little spring reverb.\n- Listen for: both notes sliding when you move a pair of keys. Switch PORTAMENTO off to hear them jump.",
           "set": {
             "porta.on": true,
             "porta.amount": 1.6,
@@ -1104,7 +1104,7 @@
         {
           "title": "A little spring",
           "module": "fx",
-          "why": "A little spring reverb blurs the trill slightly.\n- REVERB LEFT 2.5 · 25%: some spring tail behind each hop.\n- REVERB RIGHT 2.5 · 25%\n- Listen for: the two notes overlapping a little.",
+          "why": "A little spring reverb blurs the trill slightly.\n- REVERB LEFT 2.5 · 25%\n- REVERB RIGHT 2.5 · 25%: some spring tail behind each hop.\n- Listen for: the two notes overlapping a little.",
           "set": {
             "rev.left": 2.5,
             "rev.right": 2.5
@@ -1208,7 +1208,7 @@
         {
           "title": "Glide and reverb",
           "module": "fx",
-          "why": "A touch of glide connects the notes, and the spring adds a hall.\n- PORTAMENTO ON / OFF on\n- PORTAMENTO 1.8 · 97 ms: a quick slide between notes.\n- REVERB LEFT 3 · 30%: spring reverb around the lead.\n- REVERB RIGHT 3 · 30%\n- Listen for: small slides between legato notes and a tail behind each one.",
+          "why": "A touch of glide connects the notes, and the spring adds a hall.\n- PORTAMENTO ON / OFF on\n- PORTAMENTO 1.8 · 97 ms: a quick slide between notes.\n- REVERB LEFT 3 · 30%\n- REVERB RIGHT 3 · 30%: spring reverb around the lead.\n- Listen for: small slides between legato notes and a tail behind each one.",
           "set": {
             "porta.on": true,
             "porta.amount": 1.8,
@@ -1311,7 +1311,7 @@
         {
           "title": "A little spring",
           "module": "fx",
-          "why": "A little spring reverb softens the edges of the blips.\n- REVERB LEFT 2 · 20%: a short spring tail behind each blip.\n- REVERB RIGHT 2 · 20%\n- Listen for: the blips joining up a little. Pull both to 0 to hear them dry.",
+          "why": "A little spring reverb softens the edges of the blips.\n- REVERB LEFT 2 · 20%\n- REVERB RIGHT 2 · 20%: a short spring tail behind each blip.\n- Listen for: the blips joining up a little. Pull both to 0 to hear them dry.",
           "set": {
             "rev.left": 2,
             "rev.right": 2
@@ -1501,7 +1501,7 @@
         {
           "title": "Drown it in spring",
           "module": "fx",
-          "why": "The spring reverb is turned up high. Its wobbly, splashy tail is the point of this sound.\n- REVERB LEFT 8 · 80%: at this level the reverb is as loud as the drips.\n- REVERB RIGHT 8 · 80%\n- Listen for: each drop splashing and rattling in the spring. Pull both down to 2 to hear how dry the drips are.",
+          "why": "The spring reverb is turned up high. Its wobbly, splashy tail is the point of this sound.\n- REVERB LEFT 8 · 80%\n- REVERB RIGHT 8 · 80%: at this level the reverb is as loud as the drips.\n- Listen for: each drop splashing and rattling in the spring. Pull both down to 2 to hear how dry the drips are.",
           "set": {
             "rev.left": 8,
             "rev.right": 8
@@ -1590,7 +1590,7 @@
         {
           "title": "A struck envelope",
           "module": "env",
-          "why": "A struck envelope on both the loudness and the filter turns the clang into hits. CUTOFF 6.8 (1.5 kHz), ADSR (VCF CONTROL) 5.\n- ATTACK TIME (ADSR) 0 · 2 ms\n- DECAY TIME (ADSR) 5 · 270 ms: the same fall on key up.\n- SUS LEVEL (ADSR) 0 · 0%\n- REL TIME (ADSR) 5 · 270 ms: the ADSR (attack, decay, sustain, release envelope) hits and dies. It is pre-wired to the VCA (voltage-controlled amplifier).\n- INITIAL FILTER FREQUENCY 6.75 · 1.5 kHz\n- ADSR (VCF CONTROL) 5 · 50%: the filter rests dark and the ADSR opens it on each strike, so each hit starts bright.\n- RESONANCE 2 · 20%: a slight edge.\n- REVERB LEFT 3 · 30%: spring reverb behind each hit.\n- REVERB RIGHT 3 · 30%\n- Listen for: metallic strikes that fade. Sweep DECAY to change the length of each hit.",
+          "why": "A struck envelope on both the loudness and the filter turns the clang into hits. CUTOFF 6.8 (1.5 kHz), ADSR (VCF CONTROL) 5.\n- ATTACK TIME (ADSR) 0 · 2 ms\n- DECAY TIME (ADSR) 5 · 270 ms: the same fall on key up.\n- SUS LEVEL (ADSR) 0 · 0%\n- REL TIME (ADSR) 5 · 270 ms: the ADSR (attack, decay, sustain, release envelope) hits and dies. It is pre-wired to the VCA (voltage-controlled amplifier).\n- INITIAL FILTER FREQUENCY 6.75 · 1.5 kHz\n- ADSR (VCF CONTROL) 5 · 50%: the filter rests dark and the ADSR opens it on each strike, so each hit starts bright.\n- RESONANCE 2 · 20%: a slight edge.\n- REVERB LEFT 3 · 30%\n- REVERB RIGHT 3 · 30%: spring reverb behind each hit.\n- Listen for: metallic strikes that fade. Sweep DECAY to change the length of each hit.",
           "set": {
             "adsr.a": 0,
             "adsr.d": 5,
@@ -1703,7 +1703,7 @@
         {
           "title": "Slide only between held notes",
           "module": "glide",
-          "why": "Glide only between overlapping notes: the detail that makes the line sound played.\n- PORTAMENTO ON / OFF on\n- PORTAMENTO 1.4 · 59 ms: a short slide. Small amounts read as expression; large ones as an effect.\n- TRIG MODE SINGLE: ARP’s name for legato. Overlapping notes slide on one envelope; notes with a gap start again with a fresh quack.\n- REVERB LEFT 1.5 · 15%: a hint of spring.\n- REVERB RIGHT 1.5 · 15%\n- Listen for: play one pair of notes overlapped and one detached. The first slurs, the second quacks twice.",
+          "why": "Glide only between overlapping notes: the detail that makes the line sound played.\n- PORTAMENTO ON / OFF on\n- PORTAMENTO 1.4 · 59 ms: a short slide. Small amounts read as expression; large ones as an effect.\n- TRIG MODE SINGLE: ARP’s name for legato. Overlapping notes slide on one envelope; notes with a gap start again with a fresh quack.\n- REVERB LEFT 1.5 · 15%\n- REVERB RIGHT 1.5 · 15%: a hint of spring.\n- Listen for: play one pair of notes overlapped and one detached. The first slurs, the second quacks twice.",
           "set": {
             "porta.on": true,
             "porta.amount": 1.4,
@@ -2141,7 +2141,7 @@
         {
           "title": "A little room",
           "module": "fx",
-          "why": "Just enough spring to stop it sounding dry, not enough to smear the gaps.\n- REVERB LEFT 1.5 · 15%: a little spring reverb.\n- REVERB RIGHT 1.5 · 15%\n- Listen for: a faint tail. More than this and the gaps between notes fill in.",
+          "why": "Just enough spring to stop it sounding dry, not enough to smear the gaps.\n- REVERB LEFT 1.5 · 15%\n- REVERB RIGHT 1.5 · 15%: a little spring reverb.\n- Listen for: a faint tail. More than this and the gaps between notes fill in.",
           "set": {
             "rev.left": 1.5,
             "rev.right": 1.5
@@ -2343,7 +2343,7 @@
         {
           "title": "Drown it in spring",
           "module": "fx",
-          "why": "The spring adds the wobble and splash a dub mix would get from a plate and a tape delay.\n- REVERB LEFT 5 · 50%: a lot of spring. On a small speaker it may be most of what you hear.\n- REVERB RIGHT 5 · 50%\n- PORTAMENTO ON / OFF on\n- PORTAMENTO 1.8 · 97 ms: a short slide, which a sine makes very obvious.\n- PHONES 5.5: headphone level turned down a little from 7.\n- Listen for: the spring splash after each note and slides between notes.",
+          "why": "The spring adds the wobble and splash a dub mix would get from a plate and a tape delay.\n- REVERB LEFT 5 · 50%\n- REVERB RIGHT 5 · 50%: a lot of spring. On a small speaker it may be most of what you hear.\n- PORTAMENTO ON / OFF on\n- PORTAMENTO 1.8 · 97 ms: a short slide, which a sine makes very obvious.\n- PHONES 5.5: headphone level turned down a little from 7.\n- Listen for: the spring splash after each note and slides between notes.",
           "set": {
             "rev.left": 5,
             "rev.right": 5,
@@ -2448,7 +2448,7 @@
         {
           "title": "REPEAT on KYBD",
           "module": "mode",
-          "why": "REPEAT turns a held key into a stream. The same LFO sets the blip rate and the hops, so they stay locked.\n- REPEAT KYBD: a held key re-fires the envelopes at the LFO speed. AUTO keeps going with no key at all.\n- LFO SPEED 6.2 · 4.34 Hz: the speed of both the blips and the hops.\n- REVERB LEFT 3 · 30%: spring reverb joins the blips up.\n- REVERB RIGHT 3 · 30%\n- Listen for: hold one key and hear blips jumping up and down in time. Sweep LFO SPEED for the tempo.",
+          "why": "REPEAT turns a held key into a stream. The same LFO sets the blip rate and the hops, so they stay locked.\n- REPEAT KYBD: a held key re-fires the envelopes at the LFO speed. AUTO keeps going with no key at all.\n- LFO SPEED 6.2 · 4.34 Hz: the speed of both the blips and the hops.\n- REVERB LEFT 3 · 30%\n- REVERB RIGHT 3 · 30%: spring reverb joins the blips up.\n- Listen for: hold one key and hear blips jumping up and down in time. Sweep LFO SPEED for the tempo.",
           "set": {
             "kbd.repeat": "kybd",
             "lfo.speed": 6.2,
@@ -2540,7 +2540,7 @@
         {
           "title": "Random voltages through the lag processor",
           "module": "patch",
-          "why": "The sample-and-hold picks random voltages, and the lag processor turns each jump into a slide. Cable S/H OUT → LAG IN (7): the S&H (sample-and-hold) output goes into the lag processor, ARP’s name for a slew limiter. Cable LAG OUT → VCO 1 FM (S/H OUT): the slowed voltage replaces the plain S&H at VCO 1’s pitch input.\n- S&H RATE 3 · 1.05 Hz: about one new random value a second, slower than the pulse, so each note settles.\n- S&H LEVEL 7 · 70%\n- LAG TIME 5.5 · 65 ms: how long each slide takes. At 0 the pitch steps; high up it never arrives.\n- Patch S/H OUT to LAG IN (7)\n- Patch LAG OUT to VCO 1 FM (S/H OUT)\n- Listen for: no pitch change yet. VCO 1’s S/H OUT slider is still at 0.",
+          "why": "The sample-and-hold picks random voltages, and the lag processor turns each jump into a slide. Cable S/H OUT → LAG IN (7): the S&H (sample-and-hold) output goes into the lag processor, ARP’s name for a slew limiter. Cable LAG OUT → VCO 1 FM (S/H OUT): the slowed voltage replaces the plain S&H at VCO 1’s pitch input.\n- S&H RATE 3 · 1.05 Hz\n- S&H LEVEL 7 · 70%: about one new random value a second, slower than the pulse, so each note settles.\n- LAG TIME 5.5 · 65 ms: how long each slide takes. At 0 the pitch steps; high up it never arrives.\n- Patch S/H OUT to LAG IN (7)\n- Patch LAG OUT to VCO 1 FM (S/H OUT)\n- Listen for: no pitch change yet. VCO 1’s S/H OUT slider is still at 0.",
           "set": {
             "sh.rate": 3,
             "sh.level": 7,
@@ -2554,7 +2554,7 @@
         {
           "title": "Set the range of the wander",
           "module": "mod",
-          "why": "Raise the depth and the line starts to wander, sliding to a new random note every few pulses. S/H OUT (FM) 4.5 under VCO 1.\n- S/H OUT (FM) (vco1 fmSh) 4.5 · 45%: scales the slowed random voltage, how far the pitch wanders. Keep it modest or the line leaves its register.\n- REVERB LEFT 4 · 40%: plenty of spring behind the pulses.\n- REVERB RIGHT 4 · 40%\n- Listen for: the pitch gliding to a new note about once a second while the pulses carry on. Because the two rates do not line up, the pattern takes a long time to repeat.",
+          "why": "Raise the depth and the line starts to wander, sliding to a new random note every few pulses. S/H OUT (FM) 4.5 under VCO 1.\n- S/H OUT (FM) (vco1 fmSh) 4.5 · 45%: scales the slowed random voltage, how far the pitch wanders. Keep it modest or the line leaves its register.\n- REVERB LEFT 4 · 40%\n- REVERB RIGHT 4 · 40%: plenty of spring behind the pulses.\n- Listen for: the pitch gliding to a new note about once a second while the pulses carry on. Because the two rates do not line up, the pattern takes a long time to repeat.",
           "set": {
             "vco1.fmSh": 4.5,
             "rev.left": 4,
@@ -2666,7 +2666,7 @@
         {
           "title": "Space around it",
           "module": "fx",
-          "why": "Spring reverb fills the gaps between the plucks without blurring their attacks.\n- REVERB LEFT 3.5 · 35%: a moderate amount of spring.\n- REVERB RIGHT 3.5 · 35%\n- Listen for: a tail between plucks while each attack stays sharp.",
+          "why": "Spring reverb fills the gaps between the plucks without blurring their attacks.\n- REVERB LEFT 3.5 · 35%\n- REVERB RIGHT 3.5 · 35%: a moderate amount of spring.\n- Listen for: a tail between plucks while each attack stays sharp.",
           "set": {
             "rev.left": 3.5,
             "rev.right": 3.5
@@ -2776,7 +2776,7 @@
         {
           "title": "Some room",
           "module": "fx",
-          "why": "A little spring puts the bass in a space rather than on top of the speaker.\n- REVERB LEFT 2 · 20%: a small amount of spring.\n- REVERB RIGHT 2 · 20%\n- Listen for: a short tail after each note.",
+          "why": "A little spring puts the bass in a space rather than on top of the speaker.\n- REVERB LEFT 2 · 20%\n- REVERB RIGHT 2 · 20%: a small amount of spring.\n- Listen for: a short tail after each note.",
           "set": {
             "rev.left": 2,
             "rev.right": 2
@@ -2871,7 +2871,7 @@
         {
           "title": "A hall around it",
           "module": "fx",
-          "why": "Reverb pushes the note back behind the arrangement, where a pedal belongs.\n- REVERB LEFT 3 · 30%: a moderate amount of spring.\n- REVERB RIGHT 3 · 30%\n- PORTAMENTO ON / OFF on\n- PORTAMENTO 1.5 · 68 ms: a short slide between notes.\n- PHONES 5.5: headphone level down a little from 7.\n- Listen for: a small slide when moving between notes, and a tail behind each.",
+          "why": "Reverb pushes the note back behind the arrangement, where a pedal belongs.\n- REVERB LEFT 3 · 30%\n- REVERB RIGHT 3 · 30%: a moderate amount of spring.\n- PORTAMENTO ON / OFF on\n- PORTAMENTO 1.5 · 68 ms: a short slide between notes.\n- PHONES 5.5: headphone level down a little from 7.\n- Listen for: a small slide when moving between notes, and a tail behind each.",
           "set": {
             "rev.left": 3,
             "rev.right": 3,
@@ -2938,7 +2938,7 @@
         {
           "title": "VCO 2 becomes the voice",
           "module": "osc",
-          "why": "VCO 2 becomes the voice. VCO 1 keeps running, since it will do the modulating, but it is not heard directly.\n- VCO 1 (VCF AUDIO) 0 · 0%: VCO (voltage-controlled oscillator) 1 out of the VCF (voltage-controlled filter).\n- INITIAL OSCILLATOR FREQUENCY (vco2) 4.57 · 262 Hz (C4) · LF 0.79 Hz\n- PULSE WIDTH (vco2 pw) 45 · 45% duty: a near-square on the normal setting.\n- VCO 2 (VCF AUDIO) 8 · 80%: only VCO 2 into the filter.\n- VCO 3 (VCF AUDIO) 0 · 0%\n- Listen for: a plain square tone.",
+          "why": "VCO 2 becomes the voice. VCO 1 keeps running, since it will do the modulating, but it is not heard directly.\n- VCO 1 (VCF AUDIO) 0 · 0%: VCO (voltage-controlled oscillator) 1 out of the VCF (voltage-controlled filter).\n- INITIAL OSCILLATOR FREQUENCY (vco2) 4.57 · 262 Hz (C4) · LF 0.79 Hz\n- PULSE WIDTH (vco2 pw) 45 · 45% duty: a near-square on the normal setting.\n- VCO 2 (VCF AUDIO) 8 · 80%\n- VCO 3 (VCF AUDIO) 0 · 0%: only VCO 2 into the filter.\n- Listen for: a plain square tone.",
           "set": {
             "vcf.vco1": 0,
             "vco2.freq": 4.57,
@@ -3187,7 +3187,7 @@
         {
           "title": "Filter and space",
           "module": "filter",
-          "why": "Full key tracking keeps both octaves equally bright, and resonance gives each jump an edge. CUTOFF 5.9 (700 Hz), RESONANCE 5.\n- INITIAL FILTER FREQUENCY 5.85 · 699 Hz\n- RESONANCE 5 · 50%: dark with a clear peak.\n- KYBD CV (VCF CONTROL) 10 · 100%: full tracking, so the lower octave is not muffled next to the upper one.\n- ADSR (VCF CONTROL) 3 · 30%: a small filter bloom on each key press.\n- REVERB LEFT 2.5 · 25%: a little spring.\n- REVERB RIGHT 2.5 · 25%\n- Listen for: a sharper edge on each jump. Pull RESONANCE down to hear the steps go plain.",
+          "why": "Full key tracking keeps both octaves equally bright, and resonance gives each jump an edge. CUTOFF 5.9 (700 Hz), RESONANCE 5.\n- INITIAL FILTER FREQUENCY 5.85 · 699 Hz\n- RESONANCE 5 · 50%: dark with a clear peak.\n- KYBD CV (VCF CONTROL) 10 · 100%: full tracking, so the lower octave is not muffled next to the upper one.\n- ADSR (VCF CONTROL) 3 · 30%: a small filter bloom on each key press.\n- REVERB LEFT 2.5 · 25%\n- REVERB RIGHT 2.5 · 25%: a little spring.\n- Listen for: a sharper edge on each jump. Pull RESONANCE down to hear the steps go plain.",
           "set": {
             "vcf.freq": 5.85,
             "vcf.res": 5,
@@ -3298,7 +3298,7 @@
         {
           "title": "Ring shimmer and a long glide",
           "module": "fx",
-          "why": "The ring modulator multiplies VCO 1’s sawtooth by VCO 2’s sine and gives the sum and difference of the two pitches, which sounds metallic. Here it goes straight to the VCA, beside the filtered tone rather than through it. Portamento and spring reverb finish the lead.\n- INITIAL OSCILLATOR FREQUENCY (vco2) 5.58 · 620 Hz (D♯5) · LF 1.86 Hz: VCO 2 is not in the filter mix, so it is heard only through the ring modulator. Its pitch sets the colour of the shimmer.\n- RING MOD (VCA) 3 · 30%: the ring modulator at a low level into the VCA. It skips the filter, so it stays bright while the rest is dark.\n- PORTAMENTO ON / OFF on\n- PORTAMENTO 3.5 · 370 ms: the pitch slides between notes. Set near the length of a note, the line never quite settles.\n- REVERB LEFT 5 · 50%: plenty of spring reverb. The app plays in mono, so the two add together.\n- REVERB RIGHT 5 · 50%\n- Listen for: take RING MOD (VCA) to 0 and back. Without it the lead is smooth; with it a faint, clangy halo sits on top.",
+          "why": "The ring modulator multiplies VCO 1’s sawtooth by VCO 2’s sine and gives the sum and difference of the two pitches, which sounds metallic. Here it goes straight to the VCA, beside the filtered tone rather than through it. Portamento and spring reverb finish the lead.\n- INITIAL OSCILLATOR FREQUENCY (vco2) 5.58 · 620 Hz (D♯5) · LF 1.86 Hz: VCO 2 is not in the filter mix, so it is heard only through the ring modulator. Its pitch sets the colour of the shimmer.\n- RING MOD (VCA) 3 · 30%: the ring modulator at a low level into the VCA. It skips the filter, so it stays bright while the rest is dark.\n- PORTAMENTO ON / OFF on\n- PORTAMENTO 3.5 · 370 ms: the pitch slides between notes. Set near the length of a note, the line never quite settles.\n- REVERB LEFT 5 · 50%\n- REVERB RIGHT 5 · 50%: plenty of spring reverb. The app plays in mono, so the two add together.\n- Listen for: take RING MOD (VCA) to 0 and back. Without it the lead is smooth; with it a faint, clangy halo sits on top.",
           "set": {
             "vco2.freq": 5.58,
             "vca.ring": 3,
@@ -3403,7 +3403,7 @@
         {
           "title": "A little slide and a little room",
           "module": "glide",
-          "why": "Short portamento joins fast notes without smearing them, and a little spring reverb puts the solo in a room.\n- PORTAMENTO ON / OFF on: the pitch slides from one note to the next instead of jumping.\n- PORTAMENTO 1.2 · 43 ms: a very short glide. It joins notes without blurring them; too much and fast runs turn to mush.\n- REVERB LEFT 2 · 20%: a small amount of spring reverb. The app plays in mono, so the two sliders add together.\n- REVERB RIGHT 2 · 20%\n- Listen for: play a quick run with portamento off, then on. With it on, the notes join up and the line sounds slurred and vocal rather than stepped.",
+          "why": "Short portamento joins fast notes without smearing them, and a little spring reverb puts the solo in a room.\n- PORTAMENTO ON / OFF on: the pitch slides from one note to the next instead of jumping.\n- PORTAMENTO 1.2 · 43 ms: a very short glide. It joins notes without blurring them; too much and fast runs turn to mush.\n- REVERB LEFT 2 · 20%\n- REVERB RIGHT 2 · 20%: a small amount of spring reverb. The app plays in mono, so the two sliders add together.\n- Listen for: play a quick run with portamento off, then on. With it on, the notes join up and the line sounds slurred and vocal rather than stepped.",
           "set": {
             "porta.on": true,
             "porta.amount": 1.2,
@@ -3501,7 +3501,7 @@
         {
           "title": "Vibrato and spring",
           "module": "lfo",
-          "why": "The LFO (low-frequency oscillator, a slow wave used to move other controls) adds a small vibrato. With a short glide and plenty of spring reverb, it gives the wet, floating space this kind of line is usually heard in.\n- LFO (FM) 2 · 20%: vibrato depth. The LFO sine is pre-wired to VCO 1’s pitch; FM means frequency modulation. Above about 3 it turns into a warble.\n- LFO SPEED 6.5 · 4.99 Hz: a quick, singer-like vibrato rate.\n- REVERB LEFT 5 · 50%: the spring is half the sound. With both down the whistle is suddenly dry and small.\n- REVERB RIGHT 5 · 50%\n- PORTAMENTO ON / OFF on\n- PORTAMENTO 2 · 120 ms: short slides between notes.\n- Listen for: hold a long note for a gentle pitch wobble, then play two notes apart and hear the slide and the spring tail between them.",
+          "why": "The LFO (low-frequency oscillator, a slow wave used to move other controls) adds a small vibrato. With a short glide and plenty of spring reverb, it gives the wet, floating space this kind of line is usually heard in.\n- LFO (FM) 2 · 20%: vibrato depth. The LFO sine is pre-wired to VCO 1’s pitch; FM means frequency modulation. Above about 3 it turns into a warble.\n- LFO SPEED 6.5 · 4.99 Hz: a quick, singer-like vibrato rate.\n- REVERB LEFT 5 · 50%\n- REVERB RIGHT 5 · 50%: the spring is half the sound. With both down the whistle is suddenly dry and small.\n- PORTAMENTO ON / OFF on\n- PORTAMENTO 2 · 120 ms: short slides between notes.\n- Listen for: hold a long note for a gentle pitch wobble, then play two notes apart and hear the slide and the spring tail between them.",
           "set": {
             "vco1.fmLfo": 2,
             "lfo.speed": 6.5,
@@ -3604,7 +3604,7 @@
         {
           "title": "A small room",
           "module": "fx",
-          "why": "A little spring reverb stops the lead sounding like it was recorded in a cupboard, without pushing it to the back of the mix.\n- REVERB LEFT 2.5 · 25%: a low level of the 2600’s spring reverb. The app plays in mono, so the two sliders add together. Higher pushes the lead back and makes it splashier.\n- REVERB RIGHT 2.5 · 25%\n- Listen for: play short, detached notes. A faint, slightly metallic spring tail follows each one.",
+          "why": "A little spring reverb stops the lead sounding like it was recorded in a cupboard, without pushing it to the back of the mix.\n- REVERB LEFT 2.5 · 25%\n- REVERB RIGHT 2.5 · 25%: a low level of the 2600’s spring reverb. The app plays in mono, so the two sliders add together. Higher pushes the lead back and makes it splashier.\n- Listen for: play short, detached notes. A faint, slightly metallic spring tail follows each one.",
           "set": {
             "rev.left": 2.5,
             "rev.right": 2.5
@@ -3701,7 +3701,7 @@
         {
           "title": "Short, hard notes",
           "module": "env",
-          "why": "The ADSR is also pre-wired to the VCA (voltage-controlled amplifier), so these times set the volume as well as the filter. The riff hits and stops.\n- ATTACK TIME (ADSR) 0 · 2 ms: an instant hit.\n- DECAY TIME (ADSR) 4.8 · 230 ms: brightness and volume fall back quickly after the hit.\n- SUS LEVEL (ADSR) 5 · 50%: held notes drop back, so the riff has punch rather than being a wall of metal.\n- REL TIME (ADSR) 3.5 · 86 ms: a short tail; notes stop cleanly.\n- REVERB LEFT 3 · 30%: some spring reverb. The app plays in mono, so the two add together.\n- REVERB RIGHT 3 · 30%\n- Listen for: play a short, repeated riff. Each hit clangs, then drops back. Raise SUS LEVEL and it turns into a sustained sheet of metal.",
+          "why": "The ADSR is also pre-wired to the VCA (voltage-controlled amplifier), so these times set the volume as well as the filter. The riff hits and stops.\n- ATTACK TIME (ADSR) 0 · 2 ms: an instant hit.\n- DECAY TIME (ADSR) 4.8 · 230 ms: brightness and volume fall back quickly after the hit.\n- SUS LEVEL (ADSR) 5 · 50%: held notes drop back, so the riff has punch rather than being a wall of metal.\n- REL TIME (ADSR) 3.5 · 86 ms: a short tail; notes stop cleanly.\n- REVERB LEFT 3 · 30%\n- REVERB RIGHT 3 · 30%: some spring reverb. The app plays in mono, so the two add together.\n- Listen for: play a short, repeated riff. Each hit clangs, then drops back. Raise SUS LEVEL and it turns into a sustained sheet of metal.",
           "set": {
             "adsr.a": 0,
             "adsr.d": 4.8,
@@ -3901,7 +3901,7 @@
         {
           "title": "A simple envelope",
           "module": "env",
-          "why": "The ADSR is pre-wired to the VCA (voltage-controlled amplifier), so these settings mainly shape the volume: the note starts when you press the key and stops when you let go.\n- ATTACK TIME (ADSR) 0 · 2 ms: an instant start.\n- DECAY TIME (ADSR) 5 · 270 ms\n- SUS LEVEL (ADSR) 8 · 80%: a small drop to a high held level. High sustain makes it a lead; drop it and the same patch becomes a pluck.\n- REL TIME (ADSR) 3 · 59 ms: a short release, so notes stop cleanly.\n- REVERB LEFT 2 · 20%: a little spring reverb, summed to mono in this app.\n- REVERB RIGHT 2 · 20%\n- Listen for: short notes end crisply with a faint spring tail behind them.",
+          "why": "The ADSR is pre-wired to the VCA (voltage-controlled amplifier), so these settings mainly shape the volume: the note starts when you press the key and stops when you let go.\n- ATTACK TIME (ADSR) 0 · 2 ms: an instant start.\n- DECAY TIME (ADSR) 5 · 270 ms\n- SUS LEVEL (ADSR) 8 · 80%: a small drop to a high held level. High sustain makes it a lead; drop it and the same patch becomes a pluck.\n- REL TIME (ADSR) 3 · 59 ms: a short release, so notes stop cleanly.\n- REVERB LEFT 2 · 20%\n- REVERB RIGHT 2 · 20%: a little spring reverb, summed to mono in this app.\n- Listen for: short notes end crisply with a faint spring tail behind them.",
           "set": {
             "adsr.a": 0,
             "adsr.d": 5,
@@ -4001,7 +4001,7 @@
         {
           "title": "Vibrato, glide and a lot of spring",
           "module": "lfo",
-          "why": "The LFO (low-frequency oscillator, a slow wave that moves other controls) adds a small vibrato. A long portamento and plenty of spring reverb join the notes, so the line never quite stops.\n- LFO (FM) 1.8 · 18%: vibrato depth. The LFO sine is pre-wired to VCO 1’s pitch; FM means frequency modulation. Only VCO 1 moves, so it also varies the drift against VCO 3.\n- LFO SPEED 6 · 3.96 Hz: a moderate vibrato rate.\n- PORTAMENTO ON / OFF on\n- PORTAMENTO 2.5 · 190 ms: the slide between notes. Around a quarter of a note is enough to hear.\n- REVERB LEFT 6 · 60%: the tail that holds the line together. With both down, the notes suddenly sound separate.\n- REVERB RIGHT 6 · 60%\n- Listen for: play a slow melody. The notes glide into each other and the spring keeps the last one ringing under the next.",
+          "why": "The LFO (low-frequency oscillator, a slow wave that moves other controls) adds a small vibrato. A long portamento and plenty of spring reverb join the notes, so the line never quite stops.\n- LFO (FM) 1.8 · 18%: vibrato depth. The LFO sine is pre-wired to VCO 1’s pitch; FM means frequency modulation. Only VCO 1 moves, so it also varies the drift against VCO 3.\n- LFO SPEED 6 · 3.96 Hz: a moderate vibrato rate.\n- PORTAMENTO ON / OFF on\n- PORTAMENTO 2.5 · 190 ms: the slide between notes. Around a quarter of a note is enough to hear.\n- REVERB LEFT 6 · 60%\n- REVERB RIGHT 6 · 60%: the tail that holds the line together. With both down, the notes suddenly sound separate.\n- Listen for: play a slow melody. The notes glide into each other and the spring keeps the last one ringing under the next.",
           "set": {
             "vco1.fmLfo": 1.8,
             "lfo.speed": 6,
@@ -4106,7 +4106,7 @@
         {
           "title": "A short room",
           "module": "fx",
-          "why": "Enough spring reverb to stop the stabs sounding dry, not enough to smear them together.\n- REVERB LEFT 3 · 30%: a moderate level of the spring reverb, summed to mono in this app. Higher and the stabs start running into each other.\n- REVERB RIGHT 3 · 30%\n- Listen for: a short, metallic tail in the gaps between stabs. It fills the space without blurring the rhythm.",
+          "why": "Enough spring reverb to stop the stabs sounding dry, not enough to smear them together.\n- REVERB LEFT 3 · 30%\n- REVERB RIGHT 3 · 30%: a moderate level of the spring reverb, summed to mono in this app. Higher and the stabs start running into each other.\n- Listen for: a short, metallic tail in the gaps between stabs. It fills the space without blurring the rhythm.",
           "set": {
             "rev.left": 3,
             "rev.right": 3
@@ -4203,7 +4203,7 @@
         {
           "title": "A hall to play it in",
           "module": "fx",
-          "why": "Brass with no space around it sounds synthetic. A moderate amount of spring reverb puts it in a hall.\n- REVERB LEFT 3 · 30%: the 2600’s spring reverb, summed to mono in this app. More pushes the section further back.\n- REVERB RIGHT 3 · 30%\n- Listen for: short chords now leave a tail behind them. With both sliders down the section sounds close and boxy.",
+          "why": "Brass with no space around it sounds synthetic. A moderate amount of spring reverb puts it in a hall.\n- REVERB LEFT 3 · 30%\n- REVERB RIGHT 3 · 30%: the 2600’s spring reverb, summed to mono in this app. More pushes the section further back.\n- Listen for: short chords now leave a tail behind them. With both sliders down the section sounds close and boxy.",
           "set": {
             "rev.left": 3,
             "rev.right": 3
@@ -4306,7 +4306,7 @@
         {
           "title": "Bow the notes",
           "module": "env",
-          "why": "The ADSR is pre-wired to the VCA (voltage-controlled amplifier), so these times are the bow: the note is drawn rather than struck, and one note runs into the next. The reverb adds the room.\n- ATTACK TIME (ADSR) 6.5 · 400 ms: the bow. Too short and the string is plucked instead.\n- DECAY TIME (ADSR) 6 · 570 ms: notes fade out over half a second after you let go.\n- SUS LEVEL (ADSR) 8 · 80%\n- REL TIME (ADSR) 6 · 570 ms: a gentle settle to a high held level.\n- REVERB LEFT 5 · 50%: plenty of spring, summed to mono in this app.\n- REVERB RIGHT 5 · 50%\n- Listen for: each note swells in and fades away. Play a slow melody and the tails overlap.",
+          "why": "The ADSR is pre-wired to the VCA (voltage-controlled amplifier), so these times are the bow: the note is drawn rather than struck, and one note runs into the next. The reverb adds the room.\n- ATTACK TIME (ADSR) 6.5 · 400 ms: the bow. Too short and the string is plucked instead.\n- DECAY TIME (ADSR) 6 · 570 ms: notes fade out over half a second after you let go.\n- SUS LEVEL (ADSR) 8 · 80%\n- REL TIME (ADSR) 6 · 570 ms: a gentle settle to a high held level.\n- REVERB LEFT 5 · 50%\n- REVERB RIGHT 5 · 50%: plenty of spring, summed to mono in this app.\n- Listen for: each note swells in and fades away. Play a slow melody and the tails overlap.",
           "set": {
             "adsr.a": 6.5,
             "adsr.d": 6,
@@ -4411,7 +4411,7 @@
         {
           "title": "Almost dry",
           "module": "fx",
-          "why": "A comping part needs to stay in one place. Very little reverb keeps it forward and percussive.\n- REVERB LEFT 1.5 · 15%: just a touch of spring, summed to mono in this app. More and the spikes blur and the part moves back in the mix.\n- REVERB RIGHT 1.5 · 15%\n- Listen for: the part stays dry and close. A faint tail only shows on the last note of a phrase.",
+          "why": "A comping part needs to stay in one place. Very little reverb keeps it forward and percussive.\n- REVERB LEFT 1.5 · 15%\n- REVERB RIGHT 1.5 · 15%: just a touch of spring, summed to mono in this app. More and the spikes blur and the part moves back in the mix.\n- Listen for: the part stays dry and close. A faint tail only shows on the last note of a phrase.",
           "set": {
             "rev.left": 1.5,
             "rev.right": 1.5
@@ -4509,7 +4509,7 @@
         {
           "title": "A slow vibrato and a room",
           "module": "lfo",
-          "why": "Combo organs had a vibrato switch and were usually heard through an amplifier in a room. The LFO (low-frequency oscillator, a slow wave that moves other controls) supplies the vibrato and the spring reverb the room.\n- LFO (FM) 1.2 · 12%: a small vibrato. FM means frequency modulation, here the LFO sine moving VCO 1’s pitch. Only VCO 1 is pre-wired, so VCO 2 and VCO 3 stay steady. Small amounts only.\n- LFO SPEED 6 · 3.96 Hz: a moderate vibrato rate.\n- REVERB LEFT 3.5 · 35%: some spring, summed to mono in this app.\n- REVERB RIGHT 3.5 · 35%\n- Listen for: a slight wobble, a little chorus-like because only VCO 1 moves, and a short room tail when you let go.",
+          "why": "Combo organs had a vibrato switch and were usually heard through an amplifier in a room. The LFO (low-frequency oscillator, a slow wave that moves other controls) supplies the vibrato and the spring reverb the room.\n- LFO (FM) 1.2 · 12%: a small vibrato. FM means frequency modulation, here the LFO sine moving VCO 1’s pitch. Only VCO 1 is pre-wired, so VCO 2 and VCO 3 stay steady. Small amounts only.\n- LFO SPEED 6 · 3.96 Hz: a moderate vibrato rate.\n- REVERB LEFT 3.5 · 35%\n- REVERB RIGHT 3.5 · 35%: some spring, summed to mono in this app.\n- Listen for: a slight wobble, a little chorus-like because only VCO 1 moves, and a short room tail when you let go.",
           "set": {
             "vco1.fmLfo": 1.2,
             "lfo.speed": 6,
@@ -4606,7 +4606,7 @@
         {
           "title": "A player’s vibrato",
           "module": "lfo",
-          "why": "The LFO (low-frequency oscillator, a slow wave that moves other controls) adds just enough vibrato to sound like a person, and some spring gives it a room.\n- LFO (FM) 1.5 · 15%: vibrato depth. FM means frequency modulation, here the LFO sine moving VCO 1’s pitch. Reed players use less than you think.\n- LFO SPEED 6.3 · 4.55 Hz: a natural vibrato rate.\n- REVERB LEFT 3 · 30%: moderate spring, summed to mono in this app.\n- REVERB RIGHT 3 · 30%\n- Listen for: on a long note the pitch wavers just enough to sound played. Raise LFO (FM) to 4 and it becomes a synth again.",
+          "why": "The LFO (low-frequency oscillator, a slow wave that moves other controls) adds just enough vibrato to sound like a person, and some spring gives it a room.\n- LFO (FM) 1.5 · 15%: vibrato depth. FM means frequency modulation, here the LFO sine moving VCO 1’s pitch. Reed players use less than you think.\n- LFO SPEED 6.3 · 4.55 Hz: a natural vibrato rate.\n- REVERB LEFT 3 · 30%\n- REVERB RIGHT 3 · 30%: moderate spring, summed to mono in this app.\n- Listen for: on a long note the pitch wavers just enough to sound played. Raise LFO (FM) to 4 and it becomes a synth again.",
           "set": {
             "vco1.fmLfo": 1.5,
             "lfo.speed": 6.3,
@@ -4714,7 +4714,7 @@
         {
           "title": "Shape the notes",
           "module": "env",
-          "why": "The ADSR no longer reaches the filter directly, but it still sets the volume through the VCA, and the wah follows the volume. So the envelope still shapes the wah.\n- ATTACK TIME (ADSR) 0 · 2 ms: the note, and with it the wah, opens at once.\n- DECAY TIME (ADSR) 5 · 270 ms\n- SUS LEVEL (ADSR) 7 · 70%: the drop after the peak closes the wah part of the way.\n- REL TIME (ADSR) 3 · 59 ms: a short end.\n- REVERB LEFT 2 · 20%: a little spring, summed to mono in this app.\n- REVERB RIGHT 2 · 20%\n- Listen for: sweep DECAY TIME while playing. Longer decays give a slower, lazier “wow”; a lower SUS LEVEL closes it further on held notes.",
+          "why": "The ADSR no longer reaches the filter directly, but it still sets the volume through the VCA, and the wah follows the volume. So the envelope still shapes the wah.\n- ATTACK TIME (ADSR) 0 · 2 ms: the note, and with it the wah, opens at once.\n- DECAY TIME (ADSR) 5 · 270 ms\n- SUS LEVEL (ADSR) 7 · 70%: the drop after the peak closes the wah part of the way.\n- REL TIME (ADSR) 3 · 59 ms: a short end.\n- REVERB LEFT 2 · 20%\n- REVERB RIGHT 2 · 20%: a little spring, summed to mono in this app.\n- Listen for: sweep DECAY TIME while playing. Longer decays give a slower, lazier “wow”; a lower SUS LEVEL closes it further on held notes.",
           "set": {
             "adsr.a": 0,
             "adsr.d": 5,
@@ -4825,7 +4825,7 @@
         {
           "title": "Slow in, slow out, very wet",
           "module": "env",
-          "why": "The ADSR is pre-wired to the VCA (voltage-controlled amplifier), so these times shape the volume. A soft attack and a long release take the edge off every note, and a lot of spring puts it at the far end of the room.\n- ATTACK TIME (ADSR) 6 · 260 ms: notes fade in.\n- DECAY TIME (ADSR) 7 · 1.2 s\n- SUS LEVEL (ADSR) 6 · 60%: a slow sink to a lower held level.\n- REL TIME (ADSR) 8 · 2.6 s: notes hang for seconds after you let go.\n- REVERB LEFT 7 · 70%: the size of the room. At 7 the reverb is most of what you hear.\n- REVERB RIGHT 7 · 70%\n- Listen for: the tone arrives softly and lingers in the spring. Pull both reverb sliders down to hear how close and dry it really is.",
+          "why": "The ADSR is pre-wired to the VCA (voltage-controlled amplifier), so these times shape the volume. A soft attack and a long release take the edge off every note, and a lot of spring puts it at the far end of the room.\n- ATTACK TIME (ADSR) 6 · 260 ms: notes fade in.\n- DECAY TIME (ADSR) 7 · 1.2 s\n- SUS LEVEL (ADSR) 6 · 60%: a slow sink to a lower held level.\n- REL TIME (ADSR) 8 · 2.6 s: notes hang for seconds after you let go.\n- REVERB LEFT 7 · 70%\n- REVERB RIGHT 7 · 70%: the size of the room. At 7 the reverb is most of what you hear.\n- Listen for: the tone arrives softly and lingers in the spring. Pull both reverb sliders down to hear how close and dry it really is.",
           "set": {
             "adsr.a": 6,
             "adsr.d": 7,
@@ -4949,7 +4949,7 @@
         {
           "title": "Fire it from TRIG IN",
           "module": "mode",
-          "why": "The routing switch chooses what fires both envelopes. On TRIG IN, each key press fires one burst that rises and falls at once, however long you hold the key.\n- ENVELOPE ROUTING TRIG IN: every key press gives one identical hit, so a fast pattern stays even.\n- REVERB LEFT 2 · 20%: a little spring, summed to mono in this app.\n- REVERB RIGHT 2 · 20%\n- Listen for: hold a key down and the hit still stops after a fraction of a second. Play a fast pattern and every strike is the same length.",
+          "why": "The routing switch chooses what fires both envelopes. On TRIG IN, each key press fires one burst that rises and falls at once, however long you hold the key.\n- ENVELOPE ROUTING TRIG IN: every key press gives one identical hit, so a fast pattern stays even.\n- REVERB LEFT 2 · 20%\n- REVERB RIGHT 2 · 20%: a little spring, summed to mono in this app.\n- Listen for: hold a key down and the hit still stops after a fraction of a second. Play a fast pattern and every strike is the same length.",
           "set": {
             "env.src": "trig",
             "rev.left": 2,
@@ -5009,7 +5009,7 @@
         {
           "title": "Three oscillators, slightly apart",
           "module": "osc",
-          "why": "All three oscillators play together, slightly apart in tuning, so they beat against each other and the tone is never still. VCO means voltage-controlled oscillator.\n- INITIAL OSCILLATOR FREQUENCY (vco1) 4.57 · 262 Hz (C4) · LF 0.79 Hz\n- PULSE WIDTH (vco1 pw) 45 · 45% duty: a nearly square pulse on middle C.\n- VCO 1 (VCF AUDIO) 6 · 60%: the levels into the VCF (voltage-controlled filter). The two pulses match and the sawtooth sits a little under them.\n- INITIAL OSCILLATOR FREQUENCY (vco2) 4.57 · 262 Hz (C4) · LF 0.79 Hz\n- FINE TUNE (vco2) 0.3 · +0.1 st: the beating between the two pulses, and most of the movement in the tone.\n- PULSE WIDTH (vco2 pw) 55 · 55% duty\n- VCO 2 (VCF AUDIO) 6 · 60%: a second pulse on the same pitch, with a different width.\n- INITIAL OSCILLATOR FREQUENCY (vco3) 3.75 · 130 Hz (C3) · LF 0.39 Hz\n- VCO 3 (VCF AUDIO) 5 · 50%: an octave below, sent as a sawtooth for weight.\n- Listen for: hold a note. A slow, rolling beat runs through a thick, buzzy tone.",
+          "why": "All three oscillators play together, slightly apart in tuning, so they beat against each other and the tone is never still. VCO means voltage-controlled oscillator.\n- INITIAL OSCILLATOR FREQUENCY (vco1) 4.57 · 262 Hz (C4) · LF 0.79 Hz\n- PULSE WIDTH (vco1 pw) 45 · 45% duty: a nearly square pulse on middle C.\n- VCO 1 (VCF AUDIO) 6 · 60%: the levels into the VCF (voltage-controlled filter). The two pulses match and the sawtooth sits a little under them.\n- INITIAL OSCILLATOR FREQUENCY (vco2) 4.57 · 262 Hz (C4) · LF 0.79 Hz\n- FINE TUNE (vco2) 0.3 · +0.1 st: the beating between the two pulses, and most of the movement in the tone.\n- PULSE WIDTH (vco2 pw) 55 · 55% duty: a second pulse on the same pitch, with a different width.\n- VCO 2 (VCF AUDIO) 6 · 60%\n- INITIAL OSCILLATOR FREQUENCY (vco3) 3.75 · 130 Hz (C3) · LF 0.39 Hz\n- VCO 3 (VCF AUDIO) 5 · 50%: an octave below, sent as a sawtooth for weight.\n- Listen for: hold a note. A slow, rolling beat runs through a thick, buzzy tone.",
           "set": {
             "vco1.freq": 4.57,
             "vco1.pw": 45,
@@ -5057,7 +5057,7 @@
         {
           "title": "Let some through the mixer",
           "module": "mixer",
-          "why": "The mixer’s VCF channel takes the filter output straight to the outputs, bypassing the VCA. That is the bed underneath: it never stops, whatever the keys do.\n- VCF (MIXER) 2.5 · 25%: the continuous bed. At 0 the drone stops when you let go; raise it and it hums on.\n- VCA (MIXER) 8 · 80%: the normal level of played notes, left at the default.\n- REVERB LEFT 5 · 50%: plenty of spring, summed to mono in this app.\n- REVERB RIGHT 5 · 50%\n- Listen for: let go of every key. A quiet drone carries on, still rising and falling with the LFO. Play again and the notes swell up out of it.",
+          "why": "The mixer’s VCF channel takes the filter output straight to the outputs, bypassing the VCA. That is the bed underneath: it never stops, whatever the keys do.\n- VCF (MIXER) 2.5 · 25%: the continuous bed. At 0 the drone stops when you let go; raise it and it hums on.\n- VCA (MIXER) 8 · 80%: the normal level of played notes, left at the default.\n- REVERB LEFT 5 · 50%\n- REVERB RIGHT 5 · 50%: plenty of spring, summed to mono in this app.\n- Listen for: let go of every key. A quiet drone carries on, still rising and falling with the LFO. Play again and the notes swell up out of it.",
           "set": {
             "mix.vcf": 2.5,
             "mix.vca": 8,
@@ -5152,7 +5152,7 @@
         {
           "title": "Wash it out",
           "module": "fx",
-          "why": "Plenty of spring reverb keeps the sweep going past the end of the note.\n- REVERB LEFT 6 · 60%: a lot of spring, summed to mono in this app. Its metallic splash adds to the whistle.\n- REVERB RIGHT 6 · 60%\n- Listen for: let go of the key. The release and the spring tail carry the sound on for several seconds.",
+          "why": "Plenty of spring reverb keeps the sweep going past the end of the note.\n- REVERB LEFT 6 · 60%\n- REVERB RIGHT 6 · 60%: a lot of spring, summed to mono in this app. Its metallic splash adds to the whistle.\n- Listen for: let go of the key. The release and the spring tail carry the sound on for several seconds.",
           "set": {
             "rev.left": 6,
             "rev.right": 6
@@ -5250,7 +5250,7 @@
         {
           "title": "Fire it from TRIG IN",
           "module": "mode",
-          "why": "The routing switch chooses what fires the envelopes. On TRIG IN, each key press fires one burst that rises and falls straight away, so every hit is identical, which is what a drum part needs.\n- ENVELOPE ROUTING TRIG IN: the envelope ignores how long you hold the key.\n- REVERB LEFT 1.5 · 15%: a touch of spring, summed to mono in this app.\n- REVERB RIGHT 1.5 · 15%\n- Listen for: play a pattern with some keys held and some tapped. Every hit comes out the same.",
+          "why": "The routing switch chooses what fires the envelopes. On TRIG IN, each key press fires one burst that rises and falls straight away, so every hit is identical, which is what a drum part needs.\n- ENVELOPE ROUTING TRIG IN: the envelope ignores how long you hold the key.\n- REVERB LEFT 1.5 · 15%\n- REVERB RIGHT 1.5 · 15%: a touch of spring, summed to mono in this app.\n- Listen for: play a pattern with some keys held and some tapped. Every hit comes out the same.",
           "set": {
             "env.src": "trig",
             "rev.left": 1.5,
@@ -5359,7 +5359,7 @@
         {
           "title": "Fire it from TRIG IN",
           "module": "mode",
-          "why": "The routing switch chooses what fires both envelopes. On TRIG IN, each key press fires one burst that rises and falls at once, so each hit is the same however long you hold the key.\n- ENVELOPE ROUTING TRIG IN: the ADSR goes straight into its release, and the AR fires and falls.\n- REVERB LEFT 2 · 20%: a little spring, summed to mono in this app.\n- REVERB RIGHT 2 · 20%\n- Listen for: play a fill down a few keys. Every tom drops in pitch and fades the same way.",
+          "why": "The routing switch chooses what fires both envelopes. On TRIG IN, each key press fires one burst that rises and falls at once, so each hit is the same however long you hold the key.\n- ENVELOPE ROUTING TRIG IN: the ADSR goes straight into its release, and the AR fires and falls.\n- REVERB LEFT 2 · 20%\n- REVERB RIGHT 2 · 20%: a little spring, summed to mono in this app.\n- Listen for: play a fill down a few keys. Every tom drops in pitch and fades the same way.",
           "set": {
             "env.src": "trig",
             "rev.left": 2,
@@ -5461,7 +5461,7 @@
         {
           "title": "Fire it from TRIG IN",
           "module": "mode",
-          "why": "On TRIG IN the routing switch makes each key press fire one burst that rises and falls at once. A hat has to be identical every time, whatever the key does.\n- ENVELOPE ROUTING TRIG IN: every hit is the same length.\n- PHONES 9: raises your listening level from 7; it does not change the sound.\n- REVERB LEFT 1 · 10%: a trace of spring, summed to mono in this app.\n- REVERB RIGHT 1 · 10%\n- Listen for: play steady eighth notes and the ticks are even and tight. Raise REL TIME (AR) to 5 for an open hat.",
+          "why": "On TRIG IN the routing switch makes each key press fire one burst that rises and falls at once. A hat has to be identical every time, whatever the key does.\n- ENVELOPE ROUTING TRIG IN: every hit is the same length.\n- PHONES 9: raises your listening level from 7; it does not change the sound.\n- REVERB LEFT 1 · 10%\n- REVERB RIGHT 1 · 10%: a trace of spring, summed to mono in this app.\n- Listen for: play steady eighth notes and the ticks are even and tight. Raise REL TIME (AR) to 5 for an open hat.",
           "set": {
             "env.src": "trig",
             "out.phones": 9,
@@ -5565,7 +5565,7 @@
         {
           "title": "A short room",
           "module": "fx",
-          "why": "The spring reverb is the room the hands are clapping in, and it fills the gap after the bursts stop.\n- REVERB LEFT 4 · 40%: a medium amount of spring, summed to mono in this app. Without it the clap sounds like it is happening in a cupboard.\n- REVERB RIGHT 4 · 40%\n- PHONES 9: raises your listening level from 7; it does not change the sound.\n- Listen for: a short splash after each clap. Take both reverb sliders to 0 to hear how dry and small the bursts are.",
+          "why": "The spring reverb is the room the hands are clapping in, and it fills the gap after the bursts stop.\n- REVERB LEFT 4 · 40%\n- REVERB RIGHT 4 · 40%: a medium amount of spring, summed to mono in this app. Without it the clap sounds like it is happening in a cupboard.\n- PHONES 9: raises your listening level from 7; it does not change the sound.\n- Listen for: a short splash after each clap. Take both reverb sliders to 0 to hear how dry and small the bursts are.",
           "set": {
             "rev.left": 4,
             "rev.right": 4,
@@ -5671,7 +5671,7 @@
         {
           "title": "Fire it from TRIG IN",
           "module": "mode",
-          "why": "The routing switch chooses what fires the envelopes. On TRIG IN, each key press fires one burst that rises and falls at once, so every hit is the same length.\n- ENVELOPE ROUTING TRIG IN: identical hits, whatever the key does.\n- PHONES 9: raises your listening level from 7; it does not change the sound.\n- REVERB LEFT 2.5 · 25%: a little spring for the room, summed to mono in this app.\n- REVERB RIGHT 2.5 · 25%\n- Listen for: play a backbeat on two and four. Every snare is the same, with a short spring tail.",
+          "why": "The routing switch chooses what fires the envelopes. On TRIG IN, each key press fires one burst that rises and falls at once, so every hit is the same length.\n- ENVELOPE ROUTING TRIG IN: identical hits, whatever the key does.\n- PHONES 9: raises your listening level from 7; it does not change the sound.\n- REVERB LEFT 2.5 · 25%\n- REVERB RIGHT 2.5 · 25%: a little spring for the room, summed to mono in this app.\n- Listen for: play a backbeat on two and four. Every snare is the same, with a short spring tail.",
           "set": {
             "env.src": "trig",
             "out.phones": 9,
@@ -5766,7 +5766,7 @@
         {
           "title": "Drown it in spring",
           "module": "fx",
-          "why": "The spring reverb’s rattle is what turns a filtered noise swell into thunder.\n- REVERB LEFT 8 · 80%: both sliders high, summed to mono in this app. At this level the spring is doing half the work.\n- REVERB RIGHT 8 · 80%\n- Listen for: the crack now sets off a metallic, rattling tail. Pull the sliders down and it is just filtered noise again.",
+          "why": "The spring reverb’s rattle is what turns a filtered noise swell into thunder.\n- REVERB LEFT 8 · 80%\n- REVERB RIGHT 8 · 80%: both sliders high, summed to mono in this app. At this level the spring is doing half the work.\n- Listen for: the crack now sets off a metallic, rattling tail. Pull the sliders down and it is just filtered noise again.",
           "set": {
             "rev.left": 8,
             "rev.right": 8
@@ -5870,7 +5870,7 @@
         {
           "title": "A big room",
           "module": "fx",
-          "why": "Plenty of spring reverb, so the metal keeps moving after the key is let go.\n- REVERB LEFT 7 · 70%: a big spring, summed to mono in this app. The spring’s own ringing adds to the metal.\n- REVERB RIGHT 7 · 70%\n- Listen for: a long, splashy tail under the release. Strike again before it ends and the two overlap.",
+          "why": "Plenty of spring reverb, so the metal keeps moving after the key is let go.\n- REVERB LEFT 7 · 70%\n- REVERB RIGHT 7 · 70%: a big spring, summed to mono in this app. The spring’s own ringing adds to the metal.\n- Listen for: a long, splashy tail under the release. Strike again before it ends and the two overlap.",
           "set": {
             "rev.left": 7,
             "rev.right": 7
@@ -5974,7 +5974,7 @@
         {
           "title": "Put it under water",
           "module": "fx",
-          "why": "A wet spring is most of what sells it as being under the surface, together with the dark filter from the first step.\n- REVERB LEFT 6 · 60%: plenty of spring, summed to mono in this app.\n- REVERB RIGHT 6 · 60%\n- Listen for: each bloop now has a wobbly, splashy tail. Pull both sliders down and the bubbles sound dry and electronic.",
+          "why": "A wet spring is most of what sells it as being under the surface, together with the dark filter from the first step.\n- REVERB LEFT 6 · 60%\n- REVERB RIGHT 6 · 60%: plenty of spring, summed to mono in this app.\n- Listen for: each bloop now has a wobbly, splashy tail. Pull both sliders down and the bubbles sound dry and electronic.",
           "set": {
             "rev.left": 6,
             "rev.right": 6
@@ -6065,7 +6065,7 @@
         {
           "title": "Hold it on",
           "module": "env",
-          "why": "The ADSR is pre-wired to the VCA (voltage-controlled amplifier). Full sustain and a quick attack mean the alarm simply runs for as long as the key is down.\n- ATTACK TIME (ADSR) 1 · 4 ms: a fast start, just soft enough to avoid a click.\n- DECAY TIME (ADSR) 5 · 270 ms: has nothing to do with sustain at full.\n- SUS LEVEL (ADSR) 10 · 100%: full sustain keeps it running while the key is held.\n- REL TIME (ADSR) 3 · 59 ms: it stops soon after you let go.\n- REVERB LEFT 2 · 20%: a little spring, summed to mono in this app.\n- REVERB RIGHT 2 · 20%\n- Listen for: no drop in level after the start. The default 70% sustain left a small dip; now the alarm stays at full while you hold.",
+          "why": "The ADSR is pre-wired to the VCA (voltage-controlled amplifier). Full sustain and a quick attack mean the alarm simply runs for as long as the key is down.\n- ATTACK TIME (ADSR) 1 · 4 ms: a fast start, just soft enough to avoid a click.\n- DECAY TIME (ADSR) 5 · 270 ms: has nothing to do with sustain at full.\n- SUS LEVEL (ADSR) 10 · 100%: full sustain keeps it running while the key is held.\n- REL TIME (ADSR) 3 · 59 ms: it stops soon after you let go.\n- REVERB LEFT 2 · 20%\n- REVERB RIGHT 2 · 20%: a little spring, summed to mono in this app.\n- Listen for: no drop in level after the start. The default 70% sustain left a small dip; now the alarm stays at full while you hold.",
           "set": {
             "adsr.a": 1,
             "adsr.d": 5,
@@ -6176,7 +6176,7 @@
         {
           "title": "Hold it open",
           "module": "env",
-          "why": "The ADSR is pre-wired to the VCA (voltage-controlled amplifier). Full sustain and a quick attack keep the sound continuous, so the slide is never interrupted.\n- ATTACK TIME (ADSR) 0 · 2 ms: instant.\n- DECAY TIME (ADSR) 5 · 270 ms\n- SUS LEVEL (ADSR) 10 · 100%: full sustain, so there is no dip.\n- REL TIME (ADSR) 4 · 130 ms: a short tail after you let go.\n- REVERB LEFT 2 · 20%: a little spring, summed to mono in this app.\n- REVERB RIGHT 2 · 20%\n- Listen for: play the run legato, each note overlapping the next. With TRIG MODE on SINGLE the envelope does not restart, so the whole run is one unbroken squeal.",
+          "why": "The ADSR is pre-wired to the VCA (voltage-controlled amplifier). Full sustain and a quick attack keep the sound continuous, so the slide is never interrupted.\n- ATTACK TIME (ADSR) 0 · 2 ms: instant.\n- DECAY TIME (ADSR) 5 · 270 ms\n- SUS LEVEL (ADSR) 10 · 100%: full sustain, so there is no dip.\n- REL TIME (ADSR) 4 · 130 ms: a short tail after you let go.\n- REVERB LEFT 2 · 20%\n- REVERB RIGHT 2 · 20%: a little spring, summed to mono in this app.\n- Listen for: play the run legato, each note overlapping the next. With TRIG MODE on SINGLE the envelope does not restart, so the whole run is one unbroken squeal.",
           "set": {
             "adsr.a": 0,
             "adsr.d": 5,
@@ -6287,7 +6287,7 @@
         {
           "title": "A little room",
           "module": "fx",
-          "why": "A little spring suggests a space around the heartbeat, without being heard as reverb.\n- REVERB LEFT 3 · 30%: moderate spring, summed to mono in this app. This is how far away the listener is; more pushes it further off.\n- REVERB RIGHT 3 · 30%\n- Listen for: a faint tail after each thump. Pull both sliders down and the beat sounds closer and drier.",
+          "why": "A little spring suggests a space around the heartbeat, without being heard as reverb.\n- REVERB LEFT 3 · 30%\n- REVERB RIGHT 3 · 30%: moderate spring, summed to mono in this app. This is how far away the listener is; more pushes it further off.\n- Listen for: a faint tail after each thump. Pull both sliders down and the beat sounds closer and drier.",
           "set": {
             "rev.left": 3,
             "rev.right": 3
@@ -6402,7 +6402,7 @@
         {
           "title": "Spring reverb",
           "module": "fx",
-          "why": "The spring reverb carries each note over the start of the next.\n- REVERB LEFT 5 · 50%: plenty of spring, summed to mono in this app.\n- REVERB RIGHT 5 · 50%\n- Listen for: play slow, spaced notes. The spring tail fills the gaps, and the slow beating carries on inside it.",
+          "why": "The spring reverb carries each note over the start of the next.\n- REVERB LEFT 5 · 50%\n- REVERB RIGHT 5 · 50%: plenty of spring, summed to mono in this app.\n- Listen for: play slow, spaced notes. The spring tail fills the gaps, and the slow beating carries on inside it.",
           "set": {
             "rev.left": 5,
             "rev.right": 5
@@ -6530,7 +6530,7 @@
         {
           "title": "Spring reverb",
           "module": "fx",
-          "why": "The spring reverb sits after the mixer and puts the drone in a room.\n- REVERB LEFT 5 · 50%: this app plays in mono, so the two sliders add together. Half on each is a moderate amount of spring.\n- REVERB RIGHT 5 · 50%\n- Listen for: the beating blurs a little and the tone moves back, further from you. Pull both sliders down to hear how close and dry the drone was.",
+          "why": "The spring reverb sits after the mixer and puts the drone in a room.\n- REVERB LEFT 5 · 50%\n- REVERB RIGHT 5 · 50%: this app plays in mono, so the two sliders add together. Half on each is a moderate amount of spring.\n- Listen for: the beating blurs a little and the tone moves back, further from you. Pull both sliders down to hear how close and dry the drone was.",
           "set": {
             "rev.left": 5,
             "rev.right": 5
@@ -6642,7 +6642,7 @@
         {
           "title": "Reverb, and more level",
           "module": "fx",
-          "why": "Reverb gives the notes space to ring into each other, and the headphone level makes up for how quiet a ringing filter is.\n- REVERB LEFT 4.5 · 45%: a moderate amount of spring. The app plays in mono, so the two add together.\n- REVERB RIGHT 4.5 · 45%\n- PHONES 10: turned up because the filter on its own is much quieter than an oscillator.\n- Listen for: notes blur slightly as each one’s tail runs under the next. Pull the reverb down and the notes sound dry and separate.",
+          "why": "Reverb gives the notes space to ring into each other, and the headphone level makes up for how quiet a ringing filter is.\n- REVERB LEFT 4.5 · 45%\n- REVERB RIGHT 4.5 · 45%: a moderate amount of spring. The app plays in mono, so the two add together.\n- PHONES 10: turned up because the filter on its own is much quieter than an oscillator.\n- Listen for: notes blur slightly as each one’s tail runs under the next. Pull the reverb down and the notes sound dry and separate.",
           "set": {
             "rev.left": 4.5,
             "rev.right": 4.5,
@@ -6751,7 +6751,7 @@
         {
           "title": "Spring reverb",
           "module": "fx",
-          "why": "The spring reverb adds a little room around the plucks.\n- REVERB LEFT 4 · 40%: the app plays in mono, so the two add together. A moderate amount is enough to soften the gaps.\n- REVERB RIGHT 4 · 40%\n- Listen for: the silence between plucks fills with a short, soft tail. Pull both to 0 to hear how dry and clipped the notes were.",
+          "why": "The spring reverb adds a little room around the plucks.\n- REVERB LEFT 4 · 40%\n- REVERB RIGHT 4 · 40%: the app plays in mono, so the two add together. A moderate amount is enough to soften the gaps.\n- Listen for: the silence between plucks fills with a short, soft tail. Pull both to 0 to hear how dry and clipped the notes were.",
           "set": {
             "rev.left": 4,
             "rev.right": 4
@@ -6868,7 +6868,7 @@
         {
           "title": "Spring reverb",
           "module": "fx",
-          "why": "The spring reverb joins the drops into one sound.\n- REVERB LEFT 4 · 40%: the app plays in mono, so the two add together.\n- REVERB RIGHT 4 · 40%\n- Listen for: the separate ticks smear into a wash that sounds like rain. Pull both to 0 and it goes back to single, dry blips.",
+          "why": "The spring reverb joins the drops into one sound.\n- REVERB LEFT 4 · 40%\n- REVERB RIGHT 4 · 40%: the app plays in mono, so the two add together.\n- Listen for: the separate ticks smear into a wash that sounds like rain. Pull both to 0 and it goes back to single, dry blips.",
           "set": {
             "rev.left": 4,
             "rev.right": 4
@@ -6978,7 +6978,7 @@
         {
           "title": "Open filter, plenty of spring",
           "module": "fx",
-          "why": "The VCF (voltage-controlled filter) has little to do with a sine, so it is simply moved out of the way, and the reverb joins the notes.\n- INITIAL FILTER FREQUENCY 6.75 · 1.5 kHz: well above the notes, so nothing is cut.\n- RESONANCE 0 · 0%\n- KYBD CV (VCF CONTROL) 5 · 50%: half key tracking, the default.\n- ADSR (VCF CONTROL) 0 · 0%: no boost and no sweep, so the tone stays even.\n- REVERB LEFT 5 · 50%: plenty of spring. The app plays in mono, so the two add together.\n- REVERB RIGHT 5 · 50%\n- Listen for: each note’s tail runs under the next, so the staircase sounds like a slow, joined melody.",
+          "why": "The VCF (voltage-controlled filter) has little to do with a sine, so it is simply moved out of the way, and the reverb joins the notes.\n- INITIAL FILTER FREQUENCY 6.75 · 1.5 kHz: well above the notes, so nothing is cut.\n- RESONANCE 0 · 0%\n- KYBD CV (VCF CONTROL) 5 · 50%: half key tracking, the default.\n- ADSR (VCF CONTROL) 0 · 0%: no boost and no sweep, so the tone stays even.\n- REVERB LEFT 5 · 50%\n- REVERB RIGHT 5 · 50%: plenty of spring. The app plays in mono, so the two add together.\n- Listen for: each note’s tail runs under the next, so the staircase sounds like a slow, joined melody.",
           "set": {
             "vcf.freq": 6.75,
             "vcf.res": 0,
@@ -7094,7 +7094,7 @@
         {
           "title": "Bow the notes",
           "module": "env",
-          "why": "The envelope and reverb turn a buzzy tone into a bowed section. RELEASE 7 (1.2 s): notes fade after you let go, joining one note to the next.\n- ATTACK TIME (ADSR) 7.2 · 720 ms: ADSR stands for attack, decay, sustain, release. A slow attack is the bow. Too short and the section sounds struck.\n- DECAY TIME (ADSR) 6 · 570 ms: a gentle dip after the swell, then most of the level held.\n- SUS LEVEL (ADSR) 8.5 · 85%\n- REL TIME (ADSR) 7 · 1.2 s\n- REVERB LEFT 5 · 50%: plenty of spring. The app plays in mono, so the two add together.\n- REVERB RIGHT 5 · 50%\n- Listen for: notes swell in and fade out, overlapping in the reverb.",
+          "why": "The envelope and reverb turn a buzzy tone into a bowed section. RELEASE 7 (1.2 s): notes fade after you let go, joining one note to the next.\n- ATTACK TIME (ADSR) 7.2 · 720 ms: ADSR stands for attack, decay, sustain, release. A slow attack is the bow. Too short and the section sounds struck.\n- DECAY TIME (ADSR) 6 · 570 ms: a gentle dip after the swell, then most of the level held.\n- SUS LEVEL (ADSR) 8.5 · 85%\n- REL TIME (ADSR) 7 · 1.2 s\n- REVERB LEFT 5 · 50%\n- REVERB RIGHT 5 · 50%: plenty of spring. The app plays in mono, so the two add together.\n- Listen for: notes swell in and fade out, overlapping in the reverb.",
           "set": {
             "adsr.a": 7.2,
             "adsr.d": 6,
@@ -7212,7 +7212,7 @@
         {
           "title": "Slow in, slow out",
           "module": "env",
-          "why": "The envelope and reverb soften the start and end of each note so the pad sits back in a mix. RELEASE 8 (2.6 s): a long fade after you let go.\n- ATTACK TIME (ADSR) 6.8 · 510 ms: ADSR stands for attack, decay, sustain, release, the main envelope that opens the VCA (the voltage-controlled amplifier, the volume stage). Half a second of fade-in.\n- DECAY TIME (ADSR) 7 · 1.2 s: barely any dip; the pad holds almost at full.\n- SUS LEVEL (ADSR) 9 · 90%\n- REL TIME (ADSR) 8 · 2.6 s\n- REVERB LEFT 5 · 50%: plenty of spring. The app plays in mono, so the two add together.\n- REVERB RIGHT 5 · 50%\n- Listen for: notes fade in and out slowly, and the slide on the top note is blurred by the reverb.",
+          "why": "The envelope and reverb soften the start and end of each note so the pad sits back in a mix. RELEASE 8 (2.6 s): a long fade after you let go.\n- ATTACK TIME (ADSR) 6.8 · 510 ms: ADSR stands for attack, decay, sustain, release, the main envelope that opens the VCA (the voltage-controlled amplifier, the volume stage). Half a second of fade-in.\n- DECAY TIME (ADSR) 7 · 1.2 s: barely any dip; the pad holds almost at full.\n- SUS LEVEL (ADSR) 9 · 90%\n- REL TIME (ADSR) 8 · 2.6 s\n- REVERB LEFT 5 · 50%\n- REVERB RIGHT 5 · 50%: plenty of spring. The app plays in mono, so the two add together.\n- Listen for: notes fade in and out slowly, and the slide on the top note is blurred by the reverb.",
           "set": {
             "adsr.a": 6.8,
             "adsr.d": 7,
@@ -7325,7 +7325,7 @@
         {
           "title": "The growl, left on the slider",
           "module": "mod",
-          "why": "VCO 2 runs at the same pitch as the note, and its sine is pre-wired to the cutoff. A little of it makes the tone rough, and more of it is the growl.\n- VCO 2 (VCF CONTROL) 0.8 · 8%: at audio rate the cutoff shakes at the note’s own pitch, heard as roughness, not wobble. Push it up by hand on a long note for a growl; the mod wheel does not reach it.\n- LFO (FM) 1 · 10%: LFO stands for low-frequency oscillator, a slow wave; FM (frequency modulation) here means vibrato on VCO 1. Almost closed so the line starts straight. The mod wheel adds to this slider.\n- LFO SPEED 5.8 · 3.61 Hz: a natural vibrato rate.\n- REVERB LEFT 2.5 · 25%: a little spring, to put the horn in a room.\n- REVERB RIGHT 2.5 · 25%\n- Listen for: raise VCO 2 (VCF CONTROL) mid-note and the tone starts to snarl.",
+          "why": "VCO 2 runs at the same pitch as the note, and its sine is pre-wired to the cutoff. A little of it makes the tone rough, and more of it is the growl.\n- VCO 2 (VCF CONTROL) 0.8 · 8%: at audio rate the cutoff shakes at the note’s own pitch, heard as roughness, not wobble. Push it up by hand on a long note for a growl; the mod wheel does not reach it.\n- LFO (FM) 1 · 10%: LFO stands for low-frequency oscillator, a slow wave; FM (frequency modulation) here means vibrato on VCO 1. Almost closed so the line starts straight. The mod wheel adds to this slider.\n- LFO SPEED 5.8 · 3.61 Hz: a natural vibrato rate.\n- REVERB LEFT 2.5 · 25%\n- REVERB RIGHT 2.5 · 25%: a little spring, to put the horn in a room.\n- Listen for: raise VCO 2 (VCF CONTROL) mid-note and the tone starts to snarl.",
           "set": {
             "vcf.vco2cv": 0.8,
             "vco1.fmLfo": 1,
@@ -7438,7 +7438,7 @@
         {
           "title": "Vibrato on the mod wheel",
           "module": "mod",
-          "why": "The LFO (low-frequency oscillator, a slow wave for movement) is pre-wired to VCO 1’s pitch. Through sync, VCO 3 follows it.\n- LFO (FM) 1 · 10%: FM (frequency modulation) here means vibrato. Almost closed, so notes start straight. The mod wheel adds to this slider: push it up part-way through a long note and the vibrato arrives.\n- LFO SPEED 5.8 · 3.61 Hz: a natural vibrato rate.\n- REVERB LEFT 3 · 30%: a little spring, to put the trumpet in a room.\n- REVERB RIGHT 3 · 30%\n- Listen for: hold a long note and raise the mod wheel. The pitch wavers. Switch SYNC off and the wheel no longer reaches the sound.",
+          "why": "The LFO (low-frequency oscillator, a slow wave for movement) is pre-wired to VCO 1’s pitch. Through sync, VCO 3 follows it.\n- LFO (FM) 1 · 10%: FM (frequency modulation) here means vibrato. Almost closed, so notes start straight. The mod wheel adds to this slider: push it up part-way through a long note and the vibrato arrives.\n- LFO SPEED 5.8 · 3.61 Hz: a natural vibrato rate.\n- REVERB LEFT 3 · 30%\n- REVERB RIGHT 3 · 30%: a little spring, to put the trumpet in a room.\n- Listen for: hold a long note and raise the mod wheel. The pitch wavers. Switch SYNC off and the wheel no longer reaches the sound.",
           "set": {
             "vco1.fmLfo": 1,
             "lfo.speed": 5.8,
@@ -7548,7 +7548,7 @@
         {
           "title": "Vibrato that waits",
           "module": "patch",
-          "why": "The LFO (low-frequency oscillator, the slow wave behind vibrato) has a second output whose sine fades in after each new note. A cable brings it to VCO 1’s pitch. LFO SINE DELAYED → VCO 1 FM (LFO): replaces the plain LFO sine at that input. The mod wheel feeds the plain sine, so it does nothing here.\n- LFO (FM) 1.8 · 18%: FM (frequency modulation) here means vibrato depth. Clarinet vibrato is narrow: keep it under 3.\n- VIB DELAY 5 · 1.5 s: how long a note is held before the vibrato appears.\n- VIB DEPTH 7 · 70%: the strength of the delayed sine.\n- LFO SPEED 5.6 · 3.30 Hz: the vibrato rate.\n- REVERB LEFT 3 · 30%: a little room.\n- REVERB RIGHT 3 · 30%\n- Patch LFO SINE DELAYED to VCO 1 FM (LFO)\n- Listen for: short notes stay straight; hold one and it starts to waver after a second and a half.",
+          "why": "The LFO (low-frequency oscillator, the slow wave behind vibrato) has a second output whose sine fades in after each new note. A cable brings it to VCO 1’s pitch. LFO SINE DELAYED → VCO 1 FM (LFO): replaces the plain LFO sine at that input. The mod wheel feeds the plain sine, so it does nothing here.\n- LFO (FM) 1.8 · 18%: FM (frequency modulation) here means vibrato depth. Clarinet vibrato is narrow: keep it under 3.\n- VIB DELAY 5 · 1.5 s: how long a note is held before the vibrato appears.\n- VIB DEPTH 7 · 70%: the strength of the delayed sine.\n- LFO SPEED 5.6 · 3.30 Hz: the vibrato rate.\n- REVERB LEFT 3 · 30%\n- REVERB RIGHT 3 · 30%: a little room.\n- Patch LFO SINE DELAYED to VCO 1 FM (LFO)\n- Listen for: short notes stay straight; hold one and it starts to waver after a second and a half.",
           "set": {
             "vco1.fmLfo": 1.8,
             "lfo.vibDelay": 5,
@@ -7652,7 +7652,7 @@
         {
           "title": "Slurs and a little vibrato",
           "module": "glide",
-          "why": "Portamento slurs overlapping notes, and a little vibrato sits ready on the mod wheel.\n- PORTAMENTO ON / OFF on\n- PORTAMENTO 1.8 · 97 ms: pitch slides about a tenth of a second between notes.\n- TRIG MODE SINGLE: ARP’s name for legato. Overlapping notes run on one envelope.\n- LFO (FM) 1 · 10%: LFO is the low-frequency oscillator, pre-wired to VCO 1’s pitch; FM (frequency modulation) here means vibrato. Almost closed so notes start straight; the mod wheel pushes it up.\n- LFO SPEED 5 · 2.50 Hz: a slow, relaxed vibrato.\n- REVERB LEFT 3 · 30%: a little room.\n- REVERB RIGHT 3 · 30%\n- Listen for: push the mod wheel on a long note. Only VCO 1 wavers, so the beating between the two moves as well.",
+          "why": "Portamento slurs overlapping notes, and a little vibrato sits ready on the mod wheel.\n- PORTAMENTO ON / OFF on\n- PORTAMENTO 1.8 · 97 ms: pitch slides about a tenth of a second between notes.\n- TRIG MODE SINGLE: ARP’s name for legato. Overlapping notes run on one envelope.\n- LFO (FM) 1 · 10%: LFO is the low-frequency oscillator, pre-wired to VCO 1’s pitch; FM (frequency modulation) here means vibrato. Almost closed so notes start straight; the mod wheel pushes it up.\n- LFO SPEED 5 · 2.50 Hz: a slow, relaxed vibrato.\n- REVERB LEFT 3 · 30%\n- REVERB RIGHT 3 · 30%: a little room.\n- Listen for: push the mod wheel on a long note. Only VCO 1 wavers, so the beating between the two moves as well.",
           "set": {
             "porta.on": true,
             "porta.amount": 1.8,
@@ -7774,7 +7774,7 @@
         {
           "title": "Slurs, a wheel and a room",
           "module": "glide",
-          "why": "Portamento, legato and a room finish the line. Vibrato waits on the mod wheel.\n- PORTAMENTO ON / OFF on\n- PORTAMENTO 1.3 · 51 ms: a short slide between notes.\n- TRIG MODE SINGLE: ARP’s name for legato. Both envelopes hold on overlapping notes, so a slurred pair gets one chiff, not two.\n- LFO SPEED 5.4 · 3.01 Hz: the rate of the LFO (low-frequency oscillator). VCO 1’s LFO (FM) slider stays at 0, so the line is straight until the mod wheel raises it.\n- REVERB LEFT 3.5 · 35%: some spring.\n- REVERB RIGHT 3.5 · 35%\n- Listen for: slur two notes and the second has no chiff; push the mod wheel on a long note for vibrato.",
+          "why": "Portamento, legato and a room finish the line. Vibrato waits on the mod wheel.\n- PORTAMENTO ON / OFF on\n- PORTAMENTO 1.3 · 51 ms: a short slide between notes.\n- TRIG MODE SINGLE: ARP’s name for legato. Both envelopes hold on overlapping notes, so a slurred pair gets one chiff, not two.\n- LFO SPEED 5.4 · 3.01 Hz: the rate of the LFO (low-frequency oscillator). VCO 1’s LFO (FM) slider stays at 0, so the line is straight until the mod wheel raises it.\n- REVERB LEFT 3.5 · 35%\n- REVERB RIGHT 3.5 · 35%: some spring.\n- Listen for: slur two notes and the second has no chiff; push the mod wheel on a long note for vibrato.",
           "set": {
             "porta.on": true,
             "porta.amount": 1.3,
@@ -7890,7 +7890,7 @@
         {
           "title": "A little spring",
           "module": "fx",
-          "why": "A touch of spring reverb puts the knock in a room.\n- REVERB LEFT 1.5 · 15%: the app plays in mono, so the two add together. Kept low, because any more and the tail starts to compete with the next hit and muddies the low end.\n- REVERB RIGHT 1.5 · 15%\n- Listen for: a short, dark space behind each knock. Raise both sliders to hear the low end go muddy.",
+          "why": "A touch of spring reverb puts the knock in a room.\n- REVERB LEFT 1.5 · 15%\n- REVERB RIGHT 1.5 · 15%: the app plays in mono, so the two add together. Kept low, because any more and the tail starts to compete with the next hit and muddies the low end.\n- Listen for: a short, dark space behind each knock. Raise both sliders to hear the low end go muddy.",
           "set": {
             "rev.left": 1.5,
             "rev.right": 1.5
@@ -8119,7 +8119,7 @@
         {
           "title": "Fire it from TRIG IN",
           "module": "mode",
-          "why": "TRIG IN fires each hit identically, and the level and room are set.\n- ENVELOPE ROUTING TRIG IN: each key press fires the envelopes once, rising and falling at once, however long it is held.\n- VCA (MIXER) 9 · 90%\n- PHONES 8: level up.\n- REVERB LEFT 3 · 30%: a little spring.\n- REVERB RIGHT 3 · 30%\n- Listen for: even, short pings. Only the pitch changes, and that is out of your hands.",
+          "why": "TRIG IN fires each hit identically, and the level and room are set.\n- ENVELOPE ROUTING TRIG IN: each key press fires the envelopes once, rising and falling at once, however long it is held.\n- VCA (MIXER) 9 · 90%\n- PHONES 8: level up.\n- REVERB LEFT 3 · 30%\n- REVERB RIGHT 3 · 30%: a little spring.\n- Listen for: even, short pings. Only the pitch changes, and that is out of your hands.",
           "set": {
             "env.src": "trig",
             "mix.vca": 9,
@@ -8234,7 +8234,7 @@
         {
           "title": "Fire it from TRIG IN",
           "module": "mode",
-          "why": "TRIG IN makes every scrape the same length, and a little spring goes behind it.\n- ENVELOPE ROUTING TRIG IN: each key fires the envelopes once, rising and falling at once, whatever the key does.\n- VCA (MIXER) 8 · 80%: the default output level.\n- REVERB LEFT 2.5 · 25%: a little spring, adding up in this mono app.\n- REVERB RIGHT 2.5 · 25%\n- Listen for: short, dry scrapes of equal length. Try S&H RATE lower to hear the grains become separate ticks.",
+          "why": "TRIG IN makes every scrape the same length, and a little spring goes behind it.\n- ENVELOPE ROUTING TRIG IN: each key fires the envelopes once, rising and falling at once, whatever the key does.\n- VCA (MIXER) 8 · 80%: the default output level.\n- REVERB LEFT 2.5 · 25%\n- REVERB RIGHT 2.5 · 25%: a little spring, adding up in this mono app.\n- Listen for: short, dry scrapes of equal length. Try S&H RATE lower to hear the grains become separate ticks.",
           "set": {
             "env.src": "trig",
             "mix.vca": 8,
@@ -8335,7 +8335,7 @@
         {
           "title": "Both reverb sliders to the top",
           "module": "fx",
-          "why": "The reverb always hears the mixer, so the crack is already hitting the springs. These sliders set how much of the tank reaches the outputs.\n- REVERB LEFT 10 · 100%: both at the top. The app plays in mono, so they add together.\n- REVERB RIGHT 10 · 100%\n- Listen for: a boingy rattle, a falling chirp and a long metallic tail after each crack.",
+          "why": "The reverb always hears the mixer, so the crack is already hitting the springs. These sliders set how much of the tank reaches the outputs.\n- REVERB LEFT 10 · 100%\n- REVERB RIGHT 10 · 100%: both at the top. The app plays in mono, so they add together.\n- Listen for: a boingy rattle, a falling chirp and a long metallic tail after each crack.",
           "set": {
             "rev.left": 10,
             "rev.right": 10
@@ -8433,7 +8433,7 @@
         {
           "title": "Preamp output and noise into the filter",
           "module": "patch",
-          "why": "The clipped signal and some noise go into the VCF (voltage-controlled filter), which is left wide open. PREAMP OUTPUT → VCF AUDIO (VCO 2): replaces VCO 2’s pulse at this input.\n- VCO 2 (VCF AUDIO) 5 · 50%: now the level of the clipped glass.\n- NOISE GEN (VCF AUDIO) 8 · 80%\n- COLOR 10 · white: white noise for the air. The balance between these two sliders is most of the sound.\n- INITIAL FILTER FREQUENCY 9.52 · 16 kHz: at the top on purpose. Bring it down and the air goes first.\n- RESONANCE 1 · 10%: little colour, light tracking, no sweep.\n- KYBD CV (VCF CONTROL) 3 · 30%\n- ADSR (VCF CONTROL) 0 · 0%\n- Patch PREAMP OUTPUT to VCF AUDIO (VCO 2)\n- Listen for: a bright, glassy fizz with hiss on held notes.",
+          "why": "The clipped signal and some noise go into the VCF (voltage-controlled filter), which is left wide open. PREAMP OUTPUT → VCF AUDIO (VCO 2): replaces VCO 2’s pulse at this input.\n- VCO 2 (VCF AUDIO) 5 · 50%: now the level of the clipped glass.\n- NOISE GEN (VCF AUDIO) 8 · 80%\n- COLOR 10 · white: white noise for the air. The balance between these two sliders is most of the sound.\n- INITIAL FILTER FREQUENCY 9.52 · 16 kHz: at the top on purpose. Bring it down and the air goes first.\n- RESONANCE 1 · 10%\n- KYBD CV (VCF CONTROL) 3 · 30%\n- ADSR (VCF CONTROL) 0 · 0%: little colour, light tracking, no sweep.\n- Patch PREAMP OUTPUT to VCF AUDIO (VCO 2)\n- Listen for: a bright, glassy fizz with hiss on held notes.",
           "set": {
             "vcf.vco2": 5,
             "vcf.noise": 8,
@@ -8462,7 +8462,7 @@
         {
           "title": "Level and a little spring",
           "module": "fx",
-          "why": "Level and a little room finish the tick.\n- VCA (MIXER) 9 · 90%: slightly above the default.\n- PHONES 7: the default listening level.\n- REVERB LEFT 2 · 20%: bright sounds carry on their own, so a small amount is enough.\n- REVERB RIGHT 2 · 20%\n- Listen for: the ticks stop sounding stuck to the speaker and sit a little back. Pull the reverb to 0 to compare.",
+          "why": "Level and a little room finish the tick.\n- VCA (MIXER) 9 · 90%: slightly above the default.\n- PHONES 7: the default listening level.\n- REVERB LEFT 2 · 20%\n- REVERB RIGHT 2 · 20%: bright sounds carry on their own, so a small amount is enough.\n- Listen for: the ticks stop sounding stuck to the speaker and sit a little back. Pull the reverb to 0 to compare.",
           "set": {
             "mix.vca": 9,
             "out.phones": 7,
@@ -8578,7 +8578,7 @@
         {
           "title": "A little spring",
           "module": "fx",
-          "why": "A little spring reverb puts the piano in a room.\n- REVERB LEFT 2.5 · 25%: the app plays in mono, so the two add together. More starts to blur the bark.\n- REVERB RIGHT 2.5 · 25%\n- Listen for: the tails pick up a soft space. Raise both sliders and hear the bark lose its definition.",
+          "why": "A little spring reverb puts the piano in a room.\n- REVERB LEFT 2.5 · 25%\n- REVERB RIGHT 2.5 · 25%: the app plays in mono, so the two add together. More starts to blur the bark.\n- Listen for: the tails pick up a soft space. Raise both sliders and hear the bark lose its definition.",
           "set": {
             "rev.left": 2.5,
             "rev.right": 2.5
@@ -8691,7 +8691,7 @@
         {
           "title": "Spring reverb",
           "module": "fx",
-          "why": "The spring reverb carries the pulsing tail on after each note.\n- REVERB LEFT 3.5 · 35%: a moderate amount. The app plays in mono, so they add together.\n- REVERB RIGHT 3.5 · 35%\n- Listen for: notes overlap in a soft wash, still pulsing. Pull both to 0 to hear the tremolo dry.",
+          "why": "The spring reverb carries the pulsing tail on after each note.\n- REVERB LEFT 3.5 · 35%\n- REVERB RIGHT 3.5 · 35%: a moderate amount. The app plays in mono, so they add together.\n- Listen for: notes overlap in a soft wash, still pulsing. Pull both to 0 to hear the tremolo dry.",
           "set": {
             "rev.left": 3.5,
             "rev.right": 3.5
@@ -8810,7 +8810,7 @@
         {
           "title": "A blown envelope",
           "module": "env",
-          "why": "The ADSR envelope opens the VCA (voltage-controlled amplifier, the volume stage), shaped like a blown note. RELEASE 4.2 (150 ms): a short stop.\n- ATTACK TIME (ADSR) 4 · 46 ms: enough to soften the start without making it swell.\n- DECAY TIME (ADSR) 5 · 270 ms: a small dip, then most of the level held while the key is down.\n- SUS LEVEL (ADSR) 8.5 · 85%\n- REL TIME (ADSR) 4.2 · 150 ms\n- REVERB LEFT 2.5 · 25%: a little spring.\n- REVERB RIGHT 2.5 · 25%\n- Listen for: both voices speak softly, hold steady and stop cleanly.",
+          "why": "The ADSR envelope opens the VCA (voltage-controlled amplifier, the volume stage), shaped like a blown note. RELEASE 4.2 (150 ms): a short stop.\n- ATTACK TIME (ADSR) 4 · 46 ms: enough to soften the start without making it swell.\n- DECAY TIME (ADSR) 5 · 270 ms: a small dip, then most of the level held while the key is down.\n- SUS LEVEL (ADSR) 8.5 · 85%\n- REL TIME (ADSR) 4.2 · 150 ms\n- REVERB LEFT 2.5 · 25%\n- REVERB RIGHT 2.5 · 25%: a little spring.\n- Listen for: both voices speak softly, hold steady and stop cleanly.",
           "set": {
             "adsr.a": 4,
             "adsr.d": 5,
@@ -8935,7 +8935,7 @@
         {
           "title": "Spring reverb",
           "module": "fx",
-          "why": "Reverb behind the line.\n- REVERB LEFT 3.5 · 35%: a moderate amount of spring. The app plays in mono, so they add together.\n- REVERB RIGHT 3.5 · 35%\n- Listen for: each note hangs on a little after the next one starts, which helps the scoops sound joined.",
+          "why": "Reverb behind the line.\n- REVERB LEFT 3.5 · 35%\n- REVERB RIGHT 3.5 · 35%: a moderate amount of spring. The app plays in mono, so they add together.\n- Listen for: each note hangs on a little after the next one starts, which helps the scoops sound joined.",
           "set": {
             "rev.left": 3.5,
             "rev.right": 3.5
@@ -9041,7 +9041,7 @@
         {
           "title": "Spring reverb",
           "module": "fx",
-          "why": "The spring reverb joins the separate picks into one note.\n- REVERB LEFT 3.5 · 35%: a moderate amount. The app plays in mono, so they add together.\n- REVERB RIGHT 3.5 · 35%\n- Listen for: the picks blend into a shimmering sustain. Pull the reverb down to hear each pick on its own.",
+          "why": "The spring reverb joins the separate picks into one note.\n- REVERB LEFT 3.5 · 35%\n- REVERB RIGHT 3.5 · 35%: a moderate amount. The app plays in mono, so they add together.\n- Listen for: the picks blend into a shimmering sustain. Pull the reverb down to hear each pick on its own.",
           "set": {
             "rev.left": 3.5,
             "rev.right": 3.5
@@ -9152,7 +9152,7 @@
         {
           "title": "Plenty of spring",
           "module": "fx",
-          "why": "The 2600’s spring reverb takes the whole mixer output, so turning it up washes the arpeggio into a chord.\n- REVERB LEFT 6 · 60%: both well up. The app plays in mono, so they add together. With soft notes like these the spring does not twang; it spreads each note out.\n- REVERB RIGHT 6 · 60%\n- Listen for: an arpeggio blurs into a sustained chord. Pull both sliders down to hear separate plucks again.",
+          "why": "The 2600’s spring reverb takes the whole mixer output, so turning it up washes the arpeggio into a chord.\n- REVERB LEFT 6 · 60%\n- REVERB RIGHT 6 · 60%: both well up. The app plays in mono, so they add together. With soft notes like these the spring does not twang; it spreads each note out.\n- Listen for: an arpeggio blurs into a sustained chord. Pull both sliders down to hear separate plucks again.",
           "set": {
             "rev.left": 6,
             "rev.right": 6
@@ -9265,7 +9265,7 @@
         {
           "title": "A large space",
           "module": "fx",
-          "why": "Plenty of spring reverb puts the choir at the back of a hall.\n- REVERB LEFT 6 · 60%: well up. The app plays in mono, so they add together.\n- REVERB RIGHT 6 · 60%\n- Listen for: the voices move further off and blur into one another. Pull both sliders down and the choir comes right up close.",
+          "why": "Plenty of spring reverb puts the choir at the back of a hall.\n- REVERB LEFT 6 · 60%\n- REVERB RIGHT 6 · 60%: well up. The app plays in mono, so they add together.\n- Listen for: the voices move further off and blur into one another. Pull both sliders down and the choir comes right up close.",
           "set": {
             "rev.left": 6,
             "rev.right": 6
@@ -9325,7 +9325,7 @@
         {
           "title": "Two pulses and a sub",
           "module": "patch",
-          "why": "Three VCOs (voltage-controlled oscillators) make the pad: two pulses on the note and a sub an octave below. VCO 3 PULSE → VCF AUDIO (VCO 3): the pulse replaces VCO 3’s pre-wired sawtooth, because only a pulse has a width to move.\n- INITIAL OSCILLATOR FREQUENCY (vco1) 3.75 · 130 Hz (C3) · LF 0.39 Hz\n- PULSE WIDTH (vco1 pw) 50 · 50% duty\n- VCO 1 (VCF AUDIO) 3.5 · 35%: a square (PULSE WIDTH 50%) an octave down at a quiet 3.5, keeping the pad full.\n- INITIAL OSCILLATOR FREQUENCY (vco2) 4.57 · 262 Hz (C4) · LF 0.79 Hz\n- PULSE WIDTH (vco2 pw) 50 · 50% duty\n- FINE TUNE (vco2) 0.25 · +0.1 st: a few cents sharp, so VCO 2 and VCO 3 beat gently without cancelling.\n- VCO 2 (VCF AUDIO) 5.5 · 55%\n- INITIAL OSCILLATOR FREQUENCY (vco3) 4.57 · 262 Hz (C4) · LF 0.79 Hz: a square on the note, the loudest at 5.5.\n- PULSE WIDTH (vco3 pw) 50 · 50% duty\n- VCO 3 (VCF AUDIO) 3.5 · 35%: the third voice, at 3.5.\n- Patch VCO 3 PULSE to VCF AUDIO (VCO 3)\n- Listen for: a hollow, woody tone with weight under it and a slow beat.",
+          "why": "Three VCOs (voltage-controlled oscillators) make the pad: two pulses on the note and a sub an octave below. VCO 3 PULSE → VCF AUDIO (VCO 3): the pulse replaces VCO 3’s pre-wired sawtooth, because only a pulse has a width to move.\n- INITIAL OSCILLATOR FREQUENCY (vco1) 3.75 · 130 Hz (C3) · LF 0.39 Hz\n- PULSE WIDTH (vco1 pw) 50 · 50% duty\n- VCO 1 (VCF AUDIO) 3.5 · 35%: a square (PULSE WIDTH 50%) an octave down at a quiet 3.5, keeping the pad full.\n- INITIAL OSCILLATOR FREQUENCY (vco2) 4.57 · 262 Hz (C4) · LF 0.79 Hz\n- PULSE WIDTH (vco2 pw) 50 · 50% duty\n- FINE TUNE (vco2) 0.25 · +0.1 st\n- VCO 2 (VCF AUDIO) 5.5 · 55%: a few cents sharp, so VCO 2 and VCO 3 beat gently without cancelling.\n- INITIAL OSCILLATOR FREQUENCY (vco3) 4.57 · 262 Hz (C4) · LF 0.79 Hz: a square on the note, the loudest at 5.5.\n- PULSE WIDTH (vco3 pw) 50 · 50% duty: the third voice, at 3.5.\n- VCO 3 (VCF AUDIO) 3.5 · 35%\n- Patch VCO 3 PULSE to VCF AUDIO (VCO 3)\n- Listen for: a hollow, woody tone with weight under it and a slow beat.",
           "set": {
             "vco1.freq": 3.75,
             "vco1.pw": 50,
@@ -9379,7 +9379,7 @@
         {
           "title": "A soft filter and spring",
           "module": "filter",
-          "why": "The VCF (voltage-controlled filter) softens the pad, and reverb spreads it.\n- INITIAL FILTER FREQUENCY 6.58 · 1.3 kHz: a mellow cutoff.\n- RESONANCE 1.5 · 15%: a slight peak.\n- KYBD CV (VCF CONTROL) 5 · 50%: half key tracking.\n- ADSR (VCF CONTROL) 1.2 · 12%: a touch of envelope, so the pad brightens slightly as it swells.\n- REVERB LEFT 5 · 50%: plenty of spring. The app plays in mono, so they add together.\n- REVERB RIGHT 5 · 50%\n- Listen for: a softer, wider pad that brightens a little at the top of each swell.",
+          "why": "The VCF (voltage-controlled filter) softens the pad, and reverb spreads it.\n- INITIAL FILTER FREQUENCY 6.58 · 1.3 kHz: a mellow cutoff.\n- RESONANCE 1.5 · 15%: a slight peak.\n- KYBD CV (VCF CONTROL) 5 · 50%: half key tracking.\n- ADSR (VCF CONTROL) 1.2 · 12%: a touch of envelope, so the pad brightens slightly as it swells.\n- REVERB LEFT 5 · 50%\n- REVERB RIGHT 5 · 50%: plenty of spring. The app plays in mono, so they add together.\n- Listen for: a softer, wider pad that brightens a little at the top of each swell.",
           "set": {
             "vcf.freq": 6.58,
             "vcf.res": 1.5,
@@ -9501,7 +9501,7 @@
         {
           "title": "A siren waver and some spring",
           "module": "lfo",
-          "why": "The LFO (low-frequency oscillator) is pre-wired to VCO 1’s pitch. A fast setting makes the climb waver like a siren.\n- LFO (FM) 2.5 · 25%: a noticeable vibrato on VCO 1.\n- LFO SPEED 7 · 6.28 Hz: about six times a second.\n- REVERB LEFT 4 · 40%: spreads the top of the build out. The app plays in mono, so they add together.\n- REVERB RIGHT 4 · 40%\n- Listen for: the rising note wobbles as it climbs, and the peak rings on in the spring. Pull LFO (FM) to 0 for a smooth climb.",
+          "why": "The LFO (low-frequency oscillator) is pre-wired to VCO 1’s pitch. A fast setting makes the climb waver like a siren.\n- LFO (FM) 2.5 · 25%: a noticeable vibrato on VCO 1.\n- LFO SPEED 7 · 6.28 Hz: about six times a second.\n- REVERB LEFT 4 · 40%\n- REVERB RIGHT 4 · 40%: spreads the top of the build out. The app plays in mono, so they add together.\n- Listen for: the rising note wobbles as it climbs, and the peak rings on in the spring. Pull LFO (FM) to 0 for a smooth climb.",
           "set": {
             "vco1.fmLfo": 2.5,
             "lfo.speed": 7,
@@ -9631,7 +9631,7 @@
         {
           "title": "A little spring",
           "module": "fx",
-          "why": "A touch of spring puts the clicks in a room.\n- REVERB LEFT 2 · 20%: a small amount. The app plays in mono, so they add together.\n- REVERB RIGHT 2 · 20%\n- Listen for: each tick gets a short, metallic tail. Push the sliders up and the ticks start to blur together.",
+          "why": "A touch of spring puts the clicks in a room.\n- REVERB LEFT 2 · 20%\n- REVERB RIGHT 2 · 20%: a small amount. The app plays in mono, so they add together.\n- Listen for: each tick gets a short, metallic tail. Push the sliders up and the ticks start to blur together.",
           "set": {
             "rev.left": 2,
             "rev.right": 2
@@ -9740,7 +9740,7 @@
         {
           "title": "A vibrato that arrives late",
           "module": "lfo",
-          "why": "The LFO (low-frequency oscillator) has a delayed output that fades in after each note. On VCO 1 it moves both oscillators, because VCO 2 follows through the sync. LFO SINE DELAYED → VCO 1 FM (LFO): replaces the plain LFO at VCO 1’s pitch input.\n- LFO (FM) 2.5 · 25%: the width of the late vibrato.\n- LFO SPEED 5.5 · 3.15 Hz: a slow wobble.\n- VIB DELAY 3 · 900 ms: short notes stay straight.\n- VIB DEPTH 7 · 70%: strength of the delayed sine.\n- REVERB LEFT 2 · 20%: a little room.\n- REVERB RIGHT 2 · 20%\n- Patch LFO SINE DELAYED to VCO 1 FM (LFO)\n- Listen for: the long note at the end of a phrase starts to wobble within a second.",
+          "why": "The LFO (low-frequency oscillator) has a delayed output that fades in after each note. On VCO 1 it moves both oscillators, because VCO 2 follows through the sync. LFO SINE DELAYED → VCO 1 FM (LFO): replaces the plain LFO at VCO 1’s pitch input.\n- LFO (FM) 2.5 · 25%: the width of the late vibrato.\n- LFO SPEED 5.5 · 3.15 Hz: a slow wobble.\n- VIB DELAY 3 · 900 ms: short notes stay straight.\n- VIB DEPTH 7 · 70%: strength of the delayed sine.\n- REVERB LEFT 2 · 20%\n- REVERB RIGHT 2 · 20%: a little room.\n- Patch LFO SINE DELAYED to VCO 1 FM (LFO)\n- Listen for: the long note at the end of a phrase starts to wobble within a second.",
           "set": {
             "vco1.fmLfo": 2.5,
             "lfo.speed": 5.5,
@@ -9860,7 +9860,7 @@
         {
           "title": "A lot of spring reverb",
           "module": "fx",
-          "why": "A lot of spring reverb pushes the drone into the distance.\n- REVERB LEFT 7 · 70%: both well up. The app plays in mono, so they add together.\n- REVERB RIGHT 7 · 70%\n- Listen for: the buzz and the rumble sound further off than the low tone. Pull both sliders down to hear everything come forward.",
+          "why": "A lot of spring reverb pushes the drone into the distance.\n- REVERB LEFT 7 · 70%\n- REVERB RIGHT 7 · 70%: both well up. The app plays in mono, so they add together.\n- Listen for: the buzz and the rumble sound further off than the low tone. Pull both sliders down to hear everything come forward.",
           "set": {
             "rev.left": 7,
             "rev.right": 7
@@ -9924,7 +9924,7 @@
         {
           "title": "A warm lower voice",
           "module": "osc",
-          "why": "The lower voice is two pulses on the same note. VCO stands for voltage-controlled oscillator.\n- PULSE WIDTH (vco1 pw) 45 · 45% duty: near-square, round and woody.\n- VCO 1 (VCF AUDIO) 4 · 40%\n- PULSE WIDTH (vco2 pw) 40 · 40% duty: slightly thinner and quieter.\n- FINE TUNE (vco2) 0.12 · 0 st: a hair sharp, for a slow beat. Keep it small so it reads as warmth, not out of tune.\n- VCO 2 (VCF AUDIO) 3 · 30%\n- Listen for: a round tone with a slow shimmer. Both follow the key you play.",
+          "why": "The lower voice is two pulses on the same note. VCO stands for voltage-controlled oscillator.\n- PULSE WIDTH (vco1 pw) 45 · 45% duty: near-square, round and woody.\n- VCO 1 (VCF AUDIO) 4 · 40%\n- PULSE WIDTH (vco2 pw) 40 · 40% duty: slightly thinner and quieter.\n- FINE TUNE (vco2) 0.12 · 0 st\n- VCO 2 (VCF AUDIO) 3 · 30%: a hair sharp, for a slow beat. Keep it small so it reads as warmth, not out of tune.\n- Listen for: a round tone with a slow shimmer. Both follow the key you play.",
           "set": {
             "vco1.pw": 45,
             "vcf.vco1": 4,
@@ -9979,7 +9979,7 @@
         {
           "title": "Late vibrato and a wash of reverb",
           "module": "fx",
-          "why": "The LFO (low-frequency oscillator) has a delayed output for a late vibrato, and plenty of reverb washes the swells together. LFO SINE DELAYED → VCO 1 FM (LFO): replaces the plain LFO at VCO 1’s pitch input, so only the lower voice gets it.\n- LFO (FM) 1.5 · 15%: light, as a steel player’s vibrato is narrow.\n- LFO SPEED 4.5 · 1.99 Hz: slow.\n- VIB DELAY 5 · 1.5 s\n- VIB DEPTH 6 · 60%: arrives only on held notes.\n- REVERB LEFT 7 · 70%: a lot of spring. The app plays in mono, so they add together.\n- REVERB RIGHT 7 · 70%\n- Patch LFO SINE DELAYED to VCO 1 FM (LFO)\n- Listen for: long notes start to sway gently, and each swell blurs into the next.",
+          "why": "The LFO (low-frequency oscillator) has a delayed output for a late vibrato, and plenty of reverb washes the swells together. LFO SINE DELAYED → VCO 1 FM (LFO): replaces the plain LFO at VCO 1’s pitch input, so only the lower voice gets it.\n- LFO (FM) 1.5 · 15%: light, as a steel player’s vibrato is narrow.\n- LFO SPEED 4.5 · 1.99 Hz: slow.\n- VIB DELAY 5 · 1.5 s\n- VIB DEPTH 6 · 60%: arrives only on held notes.\n- REVERB LEFT 7 · 70%\n- REVERB RIGHT 7 · 70%: a lot of spring. The app plays in mono, so they add together.\n- Patch LFO SINE DELAYED to VCO 1 FM (LFO)\n- Listen for: long notes start to sway gently, and each swell blurs into the next.",
           "set": {
             "vco1.fmLfo": 1.5,
             "lfo.speed": 4.5,

@@ -44,7 +44,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'lpg1.levelCv': 'the gate is shut until the envelope opens it.',
-          'env.trig': 'it rises when you touch a key and holds while you hold it.',
+          'env.mode': 'it rises when you touch a key and holds while you hold it.',
         },
         cables: [['j.env3', 'j.lvl1']],
         listen: 'a note on each key that stops when you let go, with a soft tail.',
@@ -2419,7 +2419,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'pulser.periodCv': 'beats from 160 ms down to rolls.',
-          'cosc.pitchCv': 'up to two octaves. TIMBRE processing 8 · 80%.',
+          'cosc.pitchCv': 'up to two octaves.',
         },
         cables: [
           ['j.rnd1', 'j.period'],
@@ -2509,7 +2509,7 @@ export const SOUNDS: SoundSpec[] = [
           'env.trig':
             'keyboard, Envelope MODE SELECT: transient, attack 10 · 2 ms, sustain 9 · 7 ms, decay 6 · 200 ms.',
           'lpg1.mode': 'combination, Gate 1 LEVEL processing 10 · 100%, Gate 1 LEVEL 0 · 0%.',
-          'cosc.wave': 'triangle, TIMBRE 0.5 · 5%. TIMBRE processing 6 · 60%.',
+          'cosc.wave': 'triangle, TIMBRE 0.5 · 5%.',
         },
         cables: [
           ['j.env3', 'j.lvl1'],
@@ -2633,7 +2633,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'seq.stages':
-            'Sequencer level 1 at 0, level 2 at 6, level 3 at 3.5, level 4 at 5, level 5 at 1.5. PITCH processing 5 · 20 st full scale.',
+            'Sequencer level 1 at 0, level 2 at 6, level 3 at 3.5, level 4 at 5, level 5 at 1.5.',
         },
         cables: [['j.seq1', 'j.pitch']],
         listen: 'root, octave, fifth, seventh, minor third, rolling across the bar.',
@@ -2649,7 +2649,7 @@ export const SOUNDS: SoundSpec[] = [
           'cosc.timbreCv': 5,
         },
         notes: {
-          'cosc.wave': 'triangle, TIMBRE 1 · 10%. TIMBRE processing 5 · 50%.',
+          'cosc.wave': 'triangle, TIMBRE 1 · 10%.',
         },
         cables: [['j.env1', 'j.timbre']],
         listen: 'every note snapping bright and settling to a round tone.',
@@ -2758,7 +2758,7 @@ export const SOUNDS: SoundSpec[] = [
           'cosc.timbreCv': 7,
         },
         notes: {
-          'cosc.timbre': 'a plain sine before the voltage. TIMBRE processing 7 · 70%.',
+          'cosc.timbre': 'a plain sine before the voltage.',
         },
         cables: [
           ['j.seq2', 'j.invIn'],
@@ -2984,7 +2984,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'seq.trig':
-            'pulser, Sequencer STAGES: 5. Sequencer level 1 at 0, level 2 at 3, level 3 at 5, level 4 at 8, level 5 at 10. TIMBRE processing 6 · 60%.',
+            'pulser, Sequencer STAGES: 5. Sequencer level 1 at 0, level 2 at 3, level 3 at 5, level 4 at 8, level 5 at 10.',
         },
         cables: [['j.seq1', 'j.timbre']],
         listen: 'repeats that buzz more with each step of the sequence.',
@@ -3168,7 +3168,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'pulser.trig': 'self, Pulser mode: trans, PERIOD 5.7 · 250 ms.',
           'seq.trig':
-            'pulser, Sequencer STAGES: 4. Sequencer level 1 at 0, level 2 at 9.5, level 3 at 3, level 4 at 6.5. PITCH processing 5 · 20 st full scale.',
+            'pulser, Sequencer STAGES: 4. Sequencer level 1 at 0, level 2 at 9.5, level 3 at 3, level 4 at 6.5.',
           'env.trig':
             'pulser, Envelope MODE SELECT: transient, attack 10 · 2 ms, sustain 10 · 2 ms, decay 5.5 · 300 ms.',
           'lpg1.mode': 'combination, Gate 1 LEVEL processing 10 · 100%, Gate 1 LEVEL 0 · 0%.',
@@ -3563,7 +3563,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'seq.trig':
-            'pulser, Sequencer STAGES: 4. Sequencer level 1 at 8, level 2 at 0, level 3 at 3, level 4 at 0. TIMBRE processing 6 · 60%.',
+            'pulser, Sequencer STAGES: 4. Sequencer level 1 at 8, level 2 at 0, level 3 at 3, level 4 at 0.',
         },
         cables: [['j.seq1', 'j.timbre']],
         listen: 'a hard accent on the beat and a lighter one on the “and”.',
@@ -5021,7 +5021,7 @@ export const SOUNDS: SoundSpec[] = [
           'mosc.range':
             'high, Modulation oscillator KEYBOARD: on, Modulation oscillator FREQUENCY 4.7 · 261 Hz, Modulation oscillator waveshape: triangle, Modulation oscillator modulation: f.m. osc., Modulation (index) 1 · index 0.10: a little shimmer.',
           'lpg.src':
-            'mod osc, Gate 2 mode select: lo pass filter, Gate 2 LEVEL processing 8 · 80%, Gate 2 LEVEL 0 · 0%. channel B 4.',
+            'mod osc, Gate 2 mode select: lo pass filter, Gate 2 LEVEL processing 8 · 80%, Gate 2 LEVEL 0 · 0%.',
         },
         cables: [['j.env2', 'j.lvl2']],
         listen: 'an octave doubling, gently shimmering.',
@@ -5197,7 +5197,7 @@ export const SOUNDS: SoundSpec[] = [
           'cosc.timbreCv': 3,
         },
         notes: {
-          'cosc.wave': 'triangle, TIMBRE 0.5 · 5%. TIMBRE processing 3 · 30%.',
+          'cosc.wave': 'triangle, TIMBRE 0.5 · 5%.',
         },
         cables: [['j.env1', 'j.timbre']],
         listen: 'a rounder tone that gains a soft, glassy edge at the top of each swell.',
@@ -5927,7 +5927,7 @@ export const SOUNDS: SoundSpec[] = [
             'high, Modulation oscillator KEYBOARD: on, Modulation oscillator FREQUENCY 3 · 131 Hz, Modulation oscillator fine tune 5.2 · +0.1 st, Modulation oscillator waveshape: triangle.',
           'mosc.mode':
             'f.m. osc., Modulation (index) 0 · index 0.00: it does not touch the complex oscillator.',
-          'lpg.src': 'mod osc, Gate 2 mode select: combination, Gate 2 LEVEL 5 · 50%. channel B 5.',
+          'lpg.src': 'mod osc, Gate 2 mode select: combination, Gate 2 LEVEL 5 · 50%.',
         },
         listen: 'a slow beating, the drone swelling and thinning every couple of seconds.',
       },
@@ -6042,7 +6042,7 @@ export const SOUNDS: SoundSpec[] = [
           'mosc.range':
             'high, Modulation oscillator KEYBOARD: on, Modulation oscillator FREQUENCY 4 · 197 Hz, Modulation oscillator waveshape: square, Modulation oscillator modulation: f.m. osc., Modulation (index) 0 · index 0.00.',
           'lpg.src':
-            'mod osc, Gate 2 mode select: lo pass filter, Gate 2 LEVEL processing 8 · 80%, Gate 2 LEVEL 0 · 0%. channel B 4.',
+            'mod osc, Gate 2 mode select: lo pass filter, Gate 2 LEVEL processing 8 · 80%, Gate 2 LEVEL 0 · 0%.',
         },
         cables: [['j.env2', 'j.lvl2']],
         listen: 'a soft, still fifth above every note.',
@@ -6139,7 +6139,7 @@ export const SOUNDS: SoundSpec[] = [
           'mosc.range':
             'high, Modulation oscillator KEYBOARD: on, Modulation oscillator FREQUENCY 5.3 · 327 Hz, Modulation oscillator fine tune 5 · +0.0 st, Modulation oscillator waveshape: triangle, Modulation oscillator modulation: f.m. osc., Modulation (index) 0 · index 0.00.',
           'lpg.src':
-            'mod osc, Gate 2 mode select: combination, Gate 2 LEVEL processing 7 · 70%, Gate 2 LEVEL 0 · 0%. channel B 4.',
+            'mod osc, Gate 2 mode select: combination, Gate 2 LEVEL processing 7 · 70%, Gate 2 LEVEL 0 · 0%.',
         },
         cables: [['j.env2', 'j.lvl2']],
         listen: 'a sweet, perfectly still major tenth above each note.',
@@ -6441,7 +6441,7 @@ export const SOUNDS: SoundSpec[] = [
           'mosc.range':
             'high, Modulation oscillator KEYBOARD: on, Modulation oscillator FREQUENCY 6.4 · 523 Hz, Modulation oscillator waveshape: triangle, Modulation oscillator modulation: f.m. osc., Modulation (index) 0 · index 0.00.',
           'lpg.src':
-            'mod osc, Gate 2 mode select: combination, Gate 2 LEVEL processing 6 · 60%, Gate 2 LEVEL 0 · 0%. channel B 3.',
+            'mod osc, Gate 2 mode select: combination, Gate 2 LEVEL processing 6 · 60%, Gate 2 LEVEL 0 · 0%.',
         },
         cables: [['j.env2', 'j.lvl2']],
         listen: 'a faint, bright ring two octaves above each knock.',
@@ -6721,9 +6721,6 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'rvs.trig': 'pulser',
           'cosc.timbreCv': 3,
-        },
-        notes: {
-          'rvs.trig': 'pulser. TIMBRE processing 3 · 30%.',
         },
         cables: [['j.rnd1', 'j.timbre']],
         listen: 'the strikes glinting, some bright, some soft.',
@@ -7740,7 +7737,7 @@ export const SOUNDS: SoundSpec[] = [
           'mosc.range':
             'high, Modulation oscillator KEYBOARD: on, Modulation oscillator FREQUENCY 4.7 · 261 Hz, Modulation oscillator waveshape: square, Modulation oscillator modulation: f.m. osc., Modulation (index) 0 · index 0.00.',
           'lpg.src':
-            'mod osc, Gate 2 mode select: voltage cntrld amp, Gate 2 LEVEL processing 8 · 80%, Gate 2 LEVEL 0 · 0%. channel B 3.',
+            'mod osc, Gate 2 mode select: voltage cntrld amp, Gate 2 LEVEL processing 8 · 80%, Gate 2 LEVEL 0 · 0%.',
         },
         cables: [['j.env2', 'j.lvl2']],
         listen: 'every note doubled an octave up, brighter and more organ-like.',
@@ -8043,9 +8040,6 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'rvs.trig': 'kbd',
           'cosc.timbreCv': 4,
-        },
-        notes: {
-          'rvs.trig': 'keybd. TIMBRE processing 4 · 40%.',
         },
         cables: [['j.rnd1', 'j.timbre']],
         listen: 'each note a different shade, pure to glassy.',

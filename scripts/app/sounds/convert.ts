@@ -186,7 +186,11 @@ const leftover = (text: string, known: string[], labels: string[] = []): string[
   const prefixes = [...new Set(known.flatMap(words))].filter((x) => !PLAIN.has(x));
   // The hand abbreviates: `Osc` for OSCILLATOR (a prefix), `amt` for AMOUNT, `saw` for Sawtooth. A prefix only of a
   // name, and only written as a label is, with a capital (`Osc 1`): `loud` in prose is not LOUDNESS.
-  const knows = (t: string, at: number) => {
+  const knows = (word: string, at: number) => {
+    // the second half of a capitalised compound is written as a label too (`pass` of `Low-pass`)
+    const t = /\p{Lu}\p{L}*-$/u.test(text.slice(0, at))
+      ? word.charAt(0).toUpperCase() + word.slice(1)
+      : word;
     const w = t.toLowerCase();
     return (
       k.has(w) ||
@@ -257,11 +261,17 @@ function knownOf(def: SynthDef, id: string, v: unknown, values?: ControlValues):
   let shown = '';
   if (values && (typeof v === 'number' || typeof v === 'string' || typeof v === 'boolean'))
     shown = readout(def, id, v, values);
-  // and its name as the panel shows it (`CUTOFF FREQUENCY · lpf`), its hint spelled as the hand spells it
-  // (`Low-pass CUTOFF`)
+  // and its name as the panel shows it (`CUTOFF FREQUENCY · lpf`); its hint as the hand spells it is a label's
+  // word (`hintWords`), known only written as a label is
   const display = c ? displayName(def, c) : '';
-  const hints = words(display).flatMap((w) => HINT_WORDS[w] ?? []);
-  return [...namesOf(def, id), ...options, shown, id.replace(/[._-]/g, ' '), display, ...hints];
+  return [...namesOf(def, id), ...options, shown, id.replace(/[._-]/g, ' '), display];
+}
+
+/** A control's display-name hint as the hand spells it (`Low-pass` for the K-2's lpf). */
+function hintWords(def: SynthDef, id: string): string[] {
+  const c = def.controls.find((x) => x.id === id);
+  const display = c ? displayName(def, c) : '';
+  return (display.toLowerCase().match(/\p{L}{2,}/gu) ?? []).flatMap((w) => HINT_WORDS[w] ?? []);
 }
 
 /** A display name's hint as the hand writes it: `lpf` is the low-pass, `mg` the modulation generator. */
@@ -274,7 +284,6 @@ const HINT_WORDS: Record<string, string[] | undefined> = {
   env: ['envelope'],
   osc: ['oscillator'],
   mg: ['modulation', 'generator'],
-  lfo: ['lfo'],
   fmod: ['frequency', 'modulation'],
   lpmod: ['low', 'pass', 'modulation'],
   hpmod: ['high', 'pass', 'modulation'],
@@ -398,7 +407,11 @@ function panelText(def: SynthDef, ids: string[]): string[] {
       .filter((x): x is string => !!x)
       .map((x) => x.replace(/\s+/g, ' ').trim().toLowerCase())
   );
-  return panelWords(def).filter((t) => !others.has(t.replace(/\s+/g, ' ').trim().toLowerCase()));
+  return [
+    ...panelWords(def).filter((t) => !others.has(t.replace(/\s+/g, ' ').trim().toLowerCase())),
+    // and the step's controls' hints, as labels (capitalised: `Low-pass CUTOFF`, not `(low)`)
+    ...ids.flatMap((id) => hintWords(def, id)),
+  ];
 }
 
 /** Words standing for one module, as hand and panel write them: VCF is the filter, VCA the amplifier. */
@@ -613,15 +626,67 @@ export function toStepSpec(
           .replace(/[.\s]+$/, '')
           .trim()
           .toLowerCase();
-      return !!plain(setting) && plain(setting) === plain(note);
+      // the setting, or the part of the readout after its own colon (`manual: waits for a key`)
+      const tails = readout(def, id, v, values)
+        .split(/(?<=\S): /)
+        .slice(1)
+        .map(plain);
+      return !!plain(note) && (plain(setting) === plain(note) || tails.includes(plain(note)));
     };
   const isUi = (id: string) => def.controls.find((x) => x.id === id)?.ui === true;
   // A line's note goes on the last of its controls with no note yet, a control the line names by its printed name
   // before one it only matched by its id (`cutoff` of `hpf.cutoff`), and one that makes the sound before a panel-mode
   // one; when all have one, into the intro. A note that only says the setting again (`ENV 1 DEST: Osc 1 Freq`) is
   // the readout's, which prints it.
-  const place = (on: string[], note: string, move: (text: string) => void) => {
-    if (on.some(repeatsOf(note))) return;
+  const place = (on: string[], given: string, move: (text: string) => void, head = '') => {
+    // a sentence of the note that is exactly the readout of a control the step sets (`Filter LEVEL 7 · 1 V.`) is that
+    // readout's, which the writer prints
+    const readouts = new Set(
+      ids.flatMap((id) => {
+        const v = st.set?.[id];
+        if (!values || !(typeof v === 'number' || typeof v === 'string' || typeof v === 'boolean'))
+          return [];
+        return [readout(def, id, v, values).toLowerCase()];
+      })
+    );
+    // and a note that opens with a readout's own tail (`waits for a key: each note…`) loses it
+    const tails = on.flatMap((id) => {
+      const v = st.set?.[id];
+      if (!values || !(typeof v === 'number' || typeof v === 'string' || typeof v === 'boolean'))
+        return [];
+      return readout(def, id, v, values)
+        .split(/(?<=\S): /)
+        .slice(1)
+        .map((t) => t.trim().toLowerCase());
+    });
+    const cut = tails.find(
+      (t) => t && given.toLowerCase().startsWith(t) && /^[:.]\s/.test(given.slice(t.length))
+    );
+    const rest = cut ? given.slice(cut.length + 2) : given;
+    const note = rest
+      .split(/(?<=[.!?])\s+/)
+      .filter(
+        (sentence) =>
+          !readouts.has(
+            sentence
+              .replace(/[.\s]+$/, '')
+              .trim()
+              .toLowerCase()
+          )
+      )
+      .join(' ')
+      .trim();
+    if (!note || on.some(repeatsOf(note))) return;
+    // the control the line gives last, right before its colon (`…, SHAPE 6.2: just off centre`), when it is one of
+    // these and the line names it
+    const lastPart = (head.split(/[,;]\s*/).pop() ?? '').toLowerCase();
+    const atColon = on.filter(
+      (id) => !notes[id] && namesOf(def, id).some((n) => hasWords(lastPart, n))
+    );
+    if (atColon.length) {
+      notes[atColon[atColon.length - 1]] = note;
+      return;
+    }
     const free = on.filter((id) => !notes[id]);
     const byKind = free.filter((id) => !isUi(id)).length ? free.filter((id) => !isUi(id)) : free;
     const printedFree = byKind.filter((id) => byName.has(id));
@@ -793,7 +858,7 @@ export function toStepSpec(
       // (a control named on a line already read is free to take it: no later line of its own will want the place)
       const unnamed = biggestGroup(byValue.filter((id) => !named.has(id) || lineOf[id] < k));
       if (note) {
-        if (unnamed.length) place(unnamed, note, move);
+        if (unnamed.length) place(unnamed, note, move, head);
         else move(note);
       }
       return;
@@ -813,7 +878,7 @@ export function toStepSpec(
       return;
     }
     if (headMoves) move(head);
-    if (note) place(mine, note, move);
+    if (note) place(mine, note, move, head);
   });
   const moved = movedAt.sort((a, b) => a[0] - b[0]).map(([, text]) => text);
   const spec: StepSpec = {

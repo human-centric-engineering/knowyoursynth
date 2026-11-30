@@ -14941,7 +14941,7 @@ export const SOUNDS: SoundSpec[] = [
             'WIDTH only works strongly here. Turn to 2 (plain saw) and the shimmer later stops.',
           'osc2.width':
             'the sawtooths a fifth and a quarter of a cycle apart, a little different on each, so the two oscillators colour the sound differently. Near 5 the note loses its bottom octave.',
-          'osc2.range': 'same octave, equal blend on the crossfader.',
+          'osc.mix': 'same octave, equal blend on the crossfader.',
           'osc.para':
             'two held keys each get their own oscillator, sharing one filter, for two-note chords.',
         },
@@ -15078,7 +15078,7 @@ export const SOUNDS: SoundSpec[] = [
             'mostly sine, which keeps the sync soft. Towards 2 (saw) it becomes the familiar tearing sync lead.',
           'osc2.tune':
             'press RANGE until all three lamps light. TUNE 1 here is about an octave up, putting the peak on the second and third harmonics. Higher moves the vowel from “oo” towards “ee”.',
-          'osc.sync': 'mostly the synced oscillator.',
+          'osc.mix': 'mostly the synced oscillator.',
         },
         listen: 'a round, vocal “oo” tone at the pitch you play.',
       },
@@ -15344,7 +15344,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc2.shape': 'warm, with some edge left.',
-          'osc2.range': 'same octave, equal blend on the crossfader.',
+          'osc.mix': 'same octave, equal blend on the crossfader.',
           'osc.para': 'two notes at once, sharing one filter and one envelope.',
         },
         listen: 'hold a two-note chord and hear both notes, one on each oscillator.',
@@ -16239,7 +16239,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc1.shape': 'some edge. Towards saw is brighter, more like an overdriven steel.',
           'osc2.tune': 'a triangle a few cents sharp, for slow beating.',
-          'osc2.range': 'same octave, equal blend on the crossfader.',
+          'osc.mix': 'same octave, equal blend on the crossfader.',
         },
         listen: 'a warm, slightly shimmering tone.',
       },
