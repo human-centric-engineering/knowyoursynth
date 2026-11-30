@@ -314,7 +314,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two pulse waves with moving width',
         module: 'osc',
-        why: 'Pitch and width from the first 921A to two 921Bs; the 921, through CP35 attenuator 1, sweeps the width. the keyboard, frequency and width links; RECTANGULAR (1) and (2) to CP3A-M (1) INPUT 1 and 2; 921 SINE through CP35 attenuator 1 to 921A (1) WIDTH IN 1.',
+        why: 'Pitch and width from the first 921A to two 921Bs; the 921, through CP35 attenuator 1, sweeps the width. The keyboard, frequency and width links; RECTANGULAR (1) and (2) to CP3A-M (1) INPUT 1 and 2; 921 SINE through CP35 attenuator 1 to 921A (1) WIDTH IN 1.',
         set: {
           'm921b_2.frequency': 0.12,
           'm921.coarse': 'sub',
@@ -778,7 +778,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Short notes from the clock',
         module: 'env',
-        why: 'The 960 clock through the 961 to both 911s: one on the 902, one on the filter through the 992. the clock through the 961 to MULTIPLE A; MULTIPLE A 1 and 2 to the 911s; 911 (1) to 902 (1); 911 (2) to 992 CONTROL INPUT 1; 992 OUTPUT 1 to 904A CONTROL INPUT 1.',
+        why: 'The 960 clock through the 961 to both 911s: one on the 902, one on the filter through the 992. The clock through the 961 to MULTIPLE A; MULTIPLE A 1 and 2 to the 911s; 911 (1) to 902 (1); 911 (2) to 992 CONTROL INPUT 1; 992 OUTPUT 1 to 904A CONTROL INPUT 1.',
         set: {
           'm911_1.t1': 0,
           'm911_1.t2': 4.8,

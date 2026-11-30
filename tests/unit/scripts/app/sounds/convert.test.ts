@@ -94,7 +94,7 @@ describe('toStepSpec', () => {
     expect(spec).toEqual({
       title: drone.steps[1].title,
       module: 'patch',
-      why: 'A steady voltage from Voltage MATH takes CONTOUR’s place at DYNAMICS. CONTOUR is no longer heard: DYNAMICS takes its CV from the cable.',
+      why: 'A steady voltage from Voltage MATH takes CONTOUR’s place at DYNAMICS. Voltage MATH OUT 1 into DYNAMICS CV: CONTOUR is no longer heard: DYNAMICS takes its CV from the cable.',
       set: drone.steps[1].set,
       notes: {
         'vmath.ch2': 'a steady positive voltage, so the gate stays part open.',
@@ -105,7 +105,10 @@ describe('toStepSpec', () => {
       cables: [['j.vmath_out1', 'j.dynamics_cv']],
       listen: 'a tone that sounds with no key held, and changes pitch when one is.',
     });
-    expect(moved).toEqual(['CONTOUR is no longer heard: DYNAMICS takes its CV from the cable.']);
+    // a Patch line's note is the hand's, kept with the cable it is about
+    expect(moved).toEqual([
+      'Voltage MATH OUT 1 into DYNAMICS CV: CONTOUR is no longer heard: DYNAMICS takes its CV from the cable.',
+    ]);
   });
 
   it('moves prose between readouts, and a readout line no control is pinned to, into the intro', () => {
@@ -116,7 +119,8 @@ describe('toStepSpec', () => {
       set: { 'balance.amount': 0 },
     };
     const { spec, moved } = toStepSpec(coast, st);
-    expect(spec.why).toBe('Start here. and then. SOMETHING ELSE 3: a thing.');
+    // each piece a sentence
+    expect(spec.why).toBe('Start here. And then. SOMETHING ELSE 3: a thing.');
     expect(spec.notes).toEqual({ 'balance.amount': 'fully FUND' });
     expect(spec.listen).toBeUndefined();
     expect(moved).toEqual(['and then', 'SOMETHING ELSE 3: a thing']);

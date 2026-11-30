@@ -20,7 +20,7 @@ import type { LaneSoundSpec } from '@/scripts/app/sounds/lane-kit';
 import { buildLaneSet } from '@/scripts/app/sounds/model-d/lane-library';
 import { LANE_SOUNDS } from '@/scripts/app/sounds/model-d/lane-sounds';
 import { WHEEL_SOUNDS } from '@/scripts/app/sounds/model-d/wheel-sounds';
-import { writeLibrary } from '@/scripts/app/sounds/write';
+import { writeLibrarySounds } from '@/scripts/app/sounds/write';
 import { SOUNDS as HAND } from '@/scripts/app/sounds/model-d/sounds';
 import { librarySounds } from '@/scripts/app/sounds/generated';
 import modelD from '@/lib/app/synths/defs/model-d';
@@ -139,8 +139,10 @@ const mineBefore = new Set(
 );
 if (problems.length) throw new Error(problems.join('\n'));
 
-// the whole library as it will be written, before any file is: a refusal there leaves every file as it was
-librarySounds(modelD, { SOUNDS: HAND, PRESETS: sounds });
+// The whole library as it will be written, before any file is: a refusal there leaves every file as it was. Then
+// the library first, from what was checked here, and the batches and defaults after it.
+const library = librarySounds(modelD, { SOUNDS: HAND, PRESETS: sounds });
+writeLibrarySounds(modelD, library);
 
 const replaced = new Set([...ids, ...mineBefore]);
 for (const b of builds) writeFileSync(b.set.batch, `${JSON.stringify(batchOf(b), null, 2)}\n`);
@@ -170,16 +172,8 @@ execFileSync('npx', ['prettier', '--write', DEFAULTS, ...SETS.map((s) => s.batch
   cwd: ROOT,
   stdio: 'ignore',
 });
-// the sounds, into the library with the rest of the Model D's
-writeLibrary('model-d').then(
-  (n) => {
-    console.log(
-      `${builds.map((b) => `${b.sounds.length} (${b.set.task})`).join(' and ')} lane sounds' patterns written; the library has ${n}`
-    );
-    process.exit(0);
-  },
-  (e: unknown) => {
-    console.error(e);
-    process.exit(1);
-  }
+console.log(
+  `${builds.map((b) => `${b.sounds.length} (${b.set.task})`).join(' and ')} lane sounds' patterns written; the library has ${library.length}`
 );
+// a script that loads the definitions can otherwise stay open
+process.exit(0);

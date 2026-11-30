@@ -1871,7 +1871,7 @@
         {
           "title": "Patch the square LFO into both gate inputs",
           "module": "patch",
-          "why": "Two cables let the LFO press the “key” instead of you. Normally a key press starts both contours; the gate inputs let another signal do it. the square wave goes high and low, and each time it goes high it fires the loudness contour, like a key press. the same output fires the filter contour, so every pulse also gets its bright tick. On the hardware, two cables from one jack need a stacking cable or a splitter; here you can patch the same output twice.\n- Patch LFO (square) to LC GATE input\n- Patch LFO (square) to FC GATE input\n- Listen for: a steady stream of short notes at the LFO rate. Change keys and the running pulse changes pitch; the gates work without a key held, so the pulse keeps going after you let go. Turn LFO RATE to change the tempo.",
+          "why": "Two cables let the LFO press the “key” instead of you. Normally a key press starts both contours; the gate inputs let another signal do it. LFO (square) → LC GATE: the square wave goes high and low, and each time it goes high it fires the loudness contour, like a key press. LFO (square) → FC GATE: the same output fires the filter contour, so every pulse also gets its bright tick. On the hardware, two cables from one jack need a stacking cable or a splitter; here you can patch the same output twice.\n- Patch LFO (square) to LC GATE input\n- Patch LFO (square) to FC GATE input\n- Listen for: a steady stream of short notes at the LFO rate. Change keys and the running pulse changes pitch; the gates work without a key held, so the pulse keeps going after you let go. Turn LFO RATE to change the tempo.",
           "cables": [
             ["j.lfoSq", "j.lcGate"],
             ["j.lfoSq", "j.fcGate"]
@@ -1977,7 +1977,7 @@
         {
           "title": "Patch the filter contour into LFO CV",
           "module": "patch",
-          "why": "One cable makes the wobble start fast and slow down, like the real siren boxes. The filter contour is used here only as a voltage, not to move the filter. FILT CONT outputs the filter contour as a voltage whatever AMOUNT OF CONTOUR is set to. Into LFO CV it raises the LFO rate by up to three octaves.\n- ATTACK (filter env) 0 · 3 ms\n- DECAY (filter env) 7.2 · 2.6 s\n- SUSTAIN (filter env) 0: the contour jumps up at once and dies away over two to three seconds. DECAY sets how long the siren takes to slow down; raise SUSTAIN and a held note stays faster.\n- LFO RATE 3.9 · 1.27 Hz: turned down to make room. It is now the slowest speed, reached once the contour has died away.\n- Patch FILT CONT OUT to LFO CV input\n- Listen for: press and hold a key. The wail starts about eight times faster and slows over a few seconds.",
+          "why": "One cable makes the wobble start fast and slow down, like the real siren boxes. The filter contour is used here only as a voltage, not to move the filter. FILT CONT → LFO CV: FILT CONT outputs the filter contour as a voltage whatever AMOUNT OF CONTOUR is set to. Into LFO CV it raises the LFO rate by up to three octaves.\n- ATTACK (filter env) 0 · 3 ms\n- DECAY (filter env) 7.2 · 2.6 s\n- SUSTAIN (filter env) 0: the contour jumps up at once and dies away over two to three seconds. DECAY sets how long the siren takes to slow down; raise SUSTAIN and a held note stays faster.\n- LFO RATE 3.9 · 1.27 Hz: turned down to make room. It is now the slowest speed, reached once the contour has died away.\n- Patch FILT CONT OUT to LFO CV input\n- Listen for: press and hold a key. The wail starts about eight times faster and slows over a few seconds.",
           "set": {
             "fenv.attack": 0,
             "fenv.decay": 7.2,
@@ -2044,7 +2044,7 @@
         {
           "title": "Oscillators off, a trace of noise",
           "module": "mixer",
-          "why": "No oscillators this time. The VCF (voltage-controlled filter) will be the sound source, and the mixer only feeds it a trace of noise.\n- Osc 1 off\n- Osc 2 off\n- Osc 3 off: Oscillator 1 is on by default, so switching it off means no oscillator reaches the filter.\n- Noise on\n- NOISE VOLUME 2\n- Noise colour WHITE: a very small amount of noise gives the filter something to start ringing from, so the drum reaches full strength within a hit or two of loading the sound. More noise makes a rougher, less even drum.\n- Listen for: a faint hiss when you hold a key. That is all there is until the filter starts ringing in the next step.",
+          "why": "No oscillators this time. The VCF (voltage-controlled filter) will be the sound source, and the mixer only feeds it a trace of noise.\n- Osc 1 off\n- Osc 2 off\n- Osc 3 off: Oscillator 1 is on by default, so switching it off means no oscillator reaches the filter.\n- Noise on\n- NOISE VOLUME 2: a very small amount of noise gives the filter something to start ringing from, so the drum reaches full strength within a hit or two of loading the sound. More noise makes a rougher, less even drum.\n- Noise colour WHITE\n- Listen for: a faint hiss when you hold a key. That is all there is until the filter starts ringing in the next step.",
           "set": {
             "mix.osc1On": false,
             "mix.osc2On": false,
@@ -2093,7 +2093,7 @@
         {
           "title": "Patch the loudness contour into LOUD CV",
           "module": "patch",
-          "why": "One cable makes the drum punchier. LOUD CONT outputs the loudness contour as a voltage, and LOUD CV adds a voltage to the amplifier’s level. the loudness contour is added to itself at the amplifier. It opens further at the top of each hit and stays fully open a little longer.\n- Patch LOUD CONT OUT to LOUD CV input\n- Listen for: a louder, fuller hit. Pull the cable out and play again to hear the kick go thinner and quieter.",
+          "why": "One cable makes the drum punchier. LOUD CONT outputs the loudness contour as a voltage, and LOUD CV adds a voltage to the amplifier’s level. LOUD CONT → LOUD CV: the loudness contour is added to itself at the amplifier. It opens further at the top of each hit and stays fully open a little longer.\n- Patch LOUD CONT OUT to LOUD CV input\n- Listen for: a louder, fuller hit. Pull the cable out and play again to hear the kick go thinner and quieter.",
           "cables": [["j.loudCont", "j.loudCv"]]
         }
       ],
@@ -2205,7 +2205,7 @@
         {
           "title": "Patch the tremolo",
           "module": "patch",
-          "why": "Tremolo is a regular change in loudness, not pitch. The mod bus cannot reach the amplifier, so a cable does it. The LFO (low-frequency oscillator) is the slow wave that makes the pulse. the triangle LFO voltage is added to the loudness contour, so the level swings from near silence to well above normal. The cable is always full depth; there is no amount knob on this path.\n- LFO RATE 5.6 · 5.20 Hz: the tremolo speed. Around 5 Hz is the classic amp tremolo; near 3 Hz is slow and woozy.\n- Patch LFO (triangle) to LOUD CV input\n- Listen for: a steady pulse in the volume of held chords. Lower loudness SUSTAIN and the dips stay at zero longer, so the tremolo turns choppy.",
+          "why": "Tremolo is a regular change in loudness, not pitch. The mod bus cannot reach the amplifier, so a cable does it. The LFO (low-frequency oscillator) is the slow wave that makes the pulse. LFO (triangle) → LOUD CV: the triangle LFO voltage is added to the loudness contour, so the level swings from near silence to well above normal. The cable is always full depth; there is no amount knob on this path.\n- LFO RATE 5.6 · 5.20 Hz: the tremolo speed. Around 5 Hz is the classic amp tremolo; near 3 Hz is slow and woozy.\n- Patch LFO (triangle) to LOUD CV input\n- Listen for: a steady pulse in the volume of held chords. Lower loudness SUSTAIN and the dips stay at zero longer, so the tremolo turns choppy.",
           "set": {
             "lfo.rate": 5.6
           },
@@ -2525,7 +2525,7 @@
         {
           "title": "Two triangles for the shell",
           "module": "osc",
-          "why": "Analogue drum machines build a snare from a short pitched tone for the drum shell and a burst of noise for the wires. Two VCOs (voltage-controlled oscillators, the parts that make the raw tone) make the shell.\n- Osc 1 range 8': a nearly pure tone, like a drum skin, at about 196 Hz on the G the riff uses.\n- Osc 1 waveform Triangle\n- Osc 2 range 4'\n- Osc 2 waveform Triangle\n- Osc 2 frequency 0 · 0 st: an octave up, adding a ringing, tighter quality.\n- Osc 1 on\n- Osc 2 on: low levels, leaving room for the noise.\n- Osc 3 off\n- VOLUME (mixer osc 1) 5.5\n- VOLUME (mixer osc 2) 3.5\n- Listen for: on their own they sound like a soft organ note. The drum appears over the next steps. The keyboard tunes the shell: lower keys give a deeper snare.",
+          "why": "Analogue drum machines build a snare from a short pitched tone for the drum shell and a burst of noise for the wires. Two VCOs (voltage-controlled oscillators, the parts that make the raw tone) make the shell.\n- Osc 1 range 8': a nearly pure tone, like a drum skin, at about 196 Hz on the G the riff uses.\n- Osc 1 waveform Triangle\n- Osc 2 range 4': an octave up, adding a ringing, tighter quality.\n- Osc 2 waveform Triangle\n- Osc 2 frequency 0 · 0 st\n- Osc 1 on\n- Osc 2 on: low levels, leaving room for the noise.\n- Osc 3 off\n- VOLUME (mixer osc 1) 5.5\n- VOLUME (mixer osc 2) 3.5\n- Listen for: on their own they sound like a soft organ note. The drum appears over the next steps. The keyboard tunes the shell: lower keys give a deeper snare.",
           "set": {
             "osc1.range": "8",
             "osc1.wave": "tri",
@@ -2564,7 +2564,7 @@
         {
           "title": "A bright crack that closes quickly",
           "module": "filter",
-          "why": "The VCF (voltage-controlled filter) is a low-pass: it removes what is above the cutoff. The filter contour (Moog’s name for the filter envelope) gives the hit a bright crack. CUTOFF 3.4 (about 6.5 kHz)\n- CUTOFF FREQUENCY 3.4 · 6.6 kHz: the brightness of the tail, high enough to keep the noise crisp. Lower it to 1 and the noise turns to a dull thud after the crack.\n- EMPHASIS 1: Moog’s word for resonance. A trace only.\n- AMOUNT OF CONTOUR 2: how bright the crack is compared with the tail.\n- ATTACK (filter env) 0 · 3 ms\n- DECAY (filter env) 1.5 · 70 ms\n- SUSTAIN (filter env) 0: opens fully for the first instant and falls back in about 70 ms.\n- Filter decay on\n- Keyboard control 1 off: the filter treats every key the same.\n- Keyboard control 2 off\n- Listen for: a bright crack at the start, with a slightly duller tail.",
+          "why": "The VCF (voltage-controlled filter) is a low-pass: it removes what is above the cutoff. The filter contour (Moog’s name for the filter envelope) gives the hit a bright crack.\n- CUTOFF FREQUENCY 3.4 · 6.6 kHz: the brightness of the tail, high enough to keep the noise crisp. Lower it to 1 and the noise turns to a dull thud after the crack.\n- EMPHASIS 1: Moog’s word for resonance. A trace only.\n- AMOUNT OF CONTOUR 2: how bright the crack is compared with the tail.\n- ATTACK (filter env) 0 · 3 ms\n- DECAY (filter env) 1.5 · 70 ms\n- SUSTAIN (filter env) 0: opens fully for the first instant and falls back in about 70 ms.\n- Filter decay on\n- Keyboard control 1 off: the filter treats every key the same.\n- Keyboard control 2 off\n- Listen for: a bright crack at the start, with a slightly duller tail.",
           "set": {
             "filter.cutoff": 3.4,
             "filter.emphasis": 1,
@@ -2693,7 +2693,7 @@
         {
           "title": "Patch the square LFO into LC GATE",
           "module": "patch",
-          "why": "One cable makes the hats play themselves. The gate input lets the LFO act as a key press for the loudness contour. each time the square wave goes high it fires the loudness contour, so the hat repeats eight times a second with no hands. The gate works with no key held, so the hats keep running until you pull the cable or load another sound.\n- Patch LFO (square) to LC GATE input\n- Listen for: a steady run of sixteenth hats. Change keys and the hat tone changes, because keyboard tracking moves the filter. If you lengthen loudness DECAY past one LFO cycle, the ticks join up.",
+          "why": "One cable makes the hats play themselves. The gate input lets the LFO act as a key press for the loudness contour. LFO (square) → LC GATE: each time the square wave goes high it fires the loudness contour, so the hat repeats eight times a second with no hands. The gate works with no key held, so the hats keep running until you pull the cable or load another sound.\n- Patch LFO (square) to LC GATE input\n- Listen for: a steady run of sixteenth hats. Change keys and the hat tone changes, because keyboard tracking moves the filter. If you lengthen loudness DECAY past one LFO cycle, the ticks join up.",
           "cables": [["j.lfoSq", "j.lcGate"]]
         }
       ],
@@ -2887,7 +2887,7 @@
         {
           "title": "One triangle and a little noise",
           "module": "mixer",
-          "why": "The early-80s electronic tom is a triangle whose pitch falls during the hit, with a little noise on the front for the stick. One VCO (voltage-controlled oscillator, the part that makes the raw tone) is the skin.\n- Osc 1 range 8': the normal playing octave; a nearly pure tone, like a drum skin.\n- Osc 1 waveform Triangle\n- Osc 1 on: one strong tone into the filter.\n- VOLUME (mixer osc 1) 9\n- Osc 2 off\n- Osc 3 off\n- Noise on\n- NOISE VOLUME 3.5\n- Noise colour PINK: a small amount of deeper, softer noise for the stick. At 0 the tom is smooth and sounds more like a bass note.\n- Listen for: hold a key and you get a soft, plain tone with some hiss. The keyboard tunes the drum: two keys give a high and a low tom.",
+          "why": "The early-80s electronic tom is a triangle whose pitch falls during the hit, with a little noise on the front for the stick. One VCO (voltage-controlled oscillator, the part that makes the raw tone) is the skin.\n- Osc 1 range 8': the normal playing octave; a nearly pure tone, like a drum skin.\n- Osc 1 waveform Triangle\n- Osc 1 on: one strong tone into the filter.\n- VOLUME (mixer osc 1) 9\n- Osc 2 off\n- Osc 3 off\n- Noise on\n- NOISE VOLUME 3.5: a small amount of deeper, softer noise for the stick. At 0 the tom is smooth and sounds more like a bass note.\n- Noise colour PINK\n- Listen for: hold a key and you get a soft, plain tone with some hiss. The keyboard tunes the drum: two keys give a high and a low tom.",
           "set": {
             "osc1.range": "8",
             "osc1.wave": "tri",
@@ -3157,7 +3157,7 @@
         {
           "title": "Patch the filter contour into pitch",
           "module": "patch",
-          "why": "One cable sends the filter contour straight to pitch, further than the mod bus can reach (its limit is fourteen semitones). the contour is added to the keyboard pitch at full strength, which on this panel is two octaves at the top of the contour and nothing once it has died away. There is no amount knob on the cable; filter DECAY sets how long the fall takes.\n- Patch FILT CONT OUT to OSC 1V/OCT input\n- Listen for: the plain “dm” becoming “pew”. Raise filter SUSTAIN to 5 and a held note stops an octave sharp; add filter ATTACK and the pitch swoops up before it falls.",
+          "why": "One cable sends the filter contour straight to pitch, further than the mod bus can reach (its limit is fourteen semitones). FILT CONT → OSC 1V/OCT: the contour is added to the keyboard pitch at full strength, which on this panel is two octaves at the top of the contour and nothing once it has died away. There is no amount knob on the cable; filter DECAY sets how long the fall takes.\n- Patch FILT CONT OUT to OSC 1V/OCT input\n- Listen for: the plain “dm” becoming “pew”. Raise filter SUSTAIN to 5 and a held note stops an octave sharp; add filter ATTACK and the pitch swoops up before it falls.",
           "cables": [["j.filtCont", "j.oscCv"]]
         }
       ],
@@ -3219,7 +3219,7 @@
         {
           "title": "Square on top, triangle below",
           "module": "osc",
-          "why": "Two VCOs (voltage-controlled oscillators, the parts that make the raw tone) give a round bass with none of the buzz of a sawtooth: hollow on top, nearly pure underneath.\n- Osc 1 range 16': an octave below the usual 8’ (footage comes from organ pipes). The square gives the hollow, rounded top; a saw here would be buzzier and more ordinary.\n- Osc 1 waveform Square\n- Osc 2 range 32'\n- Osc 2 waveform Triangle\n- Osc 2 frequency 0 · 0 st: one octave lower, in tune. It adds weight without adding brightness.\n- Osc 1 on\n- Osc 2 on\n- Osc 3 off\n- VOLUME (mixer osc 1) 8\n- VOLUME (mixer osc 2) 8: equal levels, so the triangle’s weight balances the square’s edge. OSC 3 stays off.\n- Listen for: compare with the init sawtooth: this is much rounder. Turn Osc 2 down and the bass gets lighter, more like a low organ.",
+          "why": "Two VCOs (voltage-controlled oscillators, the parts that make the raw tone) give a round bass with none of the buzz of a sawtooth: hollow on top, nearly pure underneath.\n- Osc 1 range 16': an octave below the usual 8’ (footage comes from organ pipes). The square gives the hollow, rounded top; a saw here would be buzzier and more ordinary.\n- Osc 1 waveform Square\n- Osc 2 range 32': one octave lower, in tune. It adds weight without adding brightness.\n- Osc 2 waveform Triangle\n- Osc 2 frequency 0 · 0 st\n- Osc 1 on\n- Osc 2 on\n- Osc 3 off\n- VOLUME (mixer osc 1) 8\n- VOLUME (mixer osc 2) 8: equal levels, so the triangle’s weight balances the square’s edge. OSC 3 stays off.\n- Listen for: compare with the init sawtooth: this is much rounder. Turn Osc 2 down and the bass gets lighter, more like a low organ.",
           "set": {
             "osc1.range": "16",
             "osc1.wave": "sq",
@@ -3387,7 +3387,7 @@
         {
           "title": "Patch MIX into CUT CV",
           "module": "patch",
-          "why": "The MIX jack carries the raw oscillators before the filter. Patched into CUT CV, it moves the cutoff up and down once per cycle of the wave, far too fast to hear as a sweep. The filter reshapes each cycle instead, adding a hard, rasping edge the knobs alone do not give. there is no amount knob on the cable. With Oscillator 1 at 8 the sawtooth swings the cutoff about three octaves either way; at 4 the grit is mild.\n- VOLUME (out) 9: the filter now spends half of every cycle more closed, so the sound gets a little quieter. This makes up the level.\n- Patch MIX OUT to CUT CV input\n- Listen for: the dark bass gaining a hard, fizzing rasp while staying at the same pitch. Pull the cable out and back in to compare.",
+          "why": "The MIX jack carries the raw oscillators before the filter. Patched into CUT CV, it moves the cutoff up and down once per cycle of the wave, far too fast to hear as a sweep. The filter reshapes each cycle instead, adding a hard, rasping edge the knobs alone do not give. MIX → CUT CV: there is no amount knob on the cable. With Oscillator 1 at 8 the sawtooth swings the cutoff about three octaves either way; at 4 the grit is mild.\n- VOLUME (out) 9: the filter now spends half of every cycle more closed, so the sound gets a little quieter. This makes up the level.\n- Patch MIX OUT to CUT CV input\n- Listen for: the dark bass gaining a hard, fizzing rasp while staying at the same pitch. Pull the cable out and back in to compare.",
           "set": {
             "out.volume": 9
           },
@@ -3453,7 +3453,7 @@
         {
           "title": "Sawtooth, wide pulse and a low sawtooth",
           "module": "osc",
-          "why": "Three VCOs (voltage-controlled oscillators, the parts that make the raw tone) make a thick lead. The thickness matters because high resonance on a ladder filter thins out the low end.\n- Osc 1 range 8': the normal playing octave, bright and full.\n- Osc 1 waveform Sawtooth\n- Osc 2 range 8'\n- Osc 2 waveform Wide pulse\n- Osc 2 frequency 0.1 · +0.1 st\n- Osc 3 range 16': an octave below (footage comes from organ pipes; longer is lower), slightly flat, putting back the weight the resonance will take away.\n- Osc 3 waveform Sawtooth\n- Osc 3 frequency −0.06 · -0.1 st: same pitch, slightly sharp, for a reedy edge and slow beating.\n- Osc 1 on\n- Osc 2 on\n- Osc 3 on\n- VOLUME (mixer osc 1) 8\n- VOLUME (mixer osc 2) 6.5\n- VOLUME (mixer osc 3) 6: the upper saw leads.\n- Listen for: a wide, buzzy tone. Turn Osc 3 down later, after the filter is set, to hear how thin the lead becomes.",
+          "why": "Three VCOs (voltage-controlled oscillators, the parts that make the raw tone) make a thick lead. The thickness matters because high resonance on a ladder filter thins out the low end.\n- Osc 1 range 8': the normal playing octave, bright and full.\n- Osc 1 waveform Sawtooth\n- Osc 2 range 8': same pitch, slightly sharp, for a reedy edge and slow beating.\n- Osc 2 waveform Wide pulse\n- Osc 2 frequency 0.1 · +0.1 st\n- Osc 3 range 16': an octave below (footage comes from organ pipes; longer is lower), slightly flat, putting back the weight the resonance will take away.\n- Osc 3 waveform Sawtooth\n- Osc 3 frequency −0.06 · -0.1 st\n- Osc 1 on\n- Osc 2 on\n- Osc 3 on\n- VOLUME (mixer osc 1) 8\n- VOLUME (mixer osc 2) 6.5\n- VOLUME (mixer osc 3) 6: the upper saw leads.\n- Listen for: a wide, buzzy tone. Turn Osc 3 down later, after the filter is set, to hear how thin the lead becomes.",
           "set": {
             "osc1.range": "8",
             "osc1.wave": "saw",
@@ -3675,7 +3675,7 @@
         {
           "title": "Root, root and a fifth",
           "module": "osc",
-          "why": "The Model D plays one note at a time, but its three VCOs (voltage-controlled oscillators, the parts that make the raw tone) can be tuned to different notes, so one key plays an open chord.\n- Osc 1 range 16': two roots an octave below 8’, a few cents apart for slow beating. More detune makes the swirl faster.\n- Osc 1 waveform Sawtooth\n- Osc 2 range 16'\n- Osc 2 waveform Sawtooth\n- Osc 2 frequency 0.07 · +0.1 st\n- Osc 3 range 8'\n- Osc 3 waveform Wide pulse\n- Osc 3 frequency 7 · +7 st: an octave up plus seven semitones, a fifth. 5 gives a fourth; 0 a plain octave.\n- OSC 3 CONTROL on: Oscillator 3 follows the keys, so the fifth moves with the root.\n- Osc 1 on\n- Osc 2 on\n- Osc 3 on\n- VOLUME (mixer osc 1) 7\n- VOLUME (mixer osc 2) 7\n- VOLUME (mixer osc 3) 5: the fifth sits under the roots.\n- Listen for: the slow swirl between the two roots and the open interval on top.",
+          "why": "The Model D plays one note at a time, but its three VCOs (voltage-controlled oscillators, the parts that make the raw tone) can be tuned to different notes, so one key plays an open chord.\n- Osc 1 range 16': two roots an octave below 8’, a few cents apart for slow beating. More detune makes the swirl faster.\n- Osc 1 waveform Sawtooth\n- Osc 2 range 16'\n- Osc 2 waveform Sawtooth\n- Osc 2 frequency 0.07 · +0.1 st\n- Osc 3 range 8': an octave up plus seven semitones, a fifth. 5 gives a fourth; 0 a plain octave.\n- Osc 3 waveform Wide pulse\n- Osc 3 frequency 7 · +7 st\n- OSC 3 CONTROL on: Oscillator 3 follows the keys, so the fifth moves with the root.\n- Osc 1 on\n- Osc 2 on\n- Osc 3 on\n- VOLUME (mixer osc 1) 7\n- VOLUME (mixer osc 2) 7\n- VOLUME (mixer osc 3) 5: the fifth sits under the roots.\n- Listen for: the slow swirl between the two roots and the open interval on top.",
           "set": {
             "osc1.range": "16",
             "osc1.wave": "saw",
@@ -4352,13 +4352,13 @@
         {
           "title": "Patch the square LFO into FC GATE",
           "module": "patch",
-          "why": "A cable makes the LFO re-fire the filter contour. Each time the square wave goes high, the filter contour starts again as if you had pressed a new key, while loudness is left alone. Cable LFO (square) → FC GATE. FC GATE is the filter contour’s gate input. The square LFO switches it on and off four times a second.\n- Patch LFO (square) to FC GATE input\n- Listen for: hold a key and the “wub” now repeats four times a second while the level stays steady. The pulse keeps the LFO’s time, not yours: a new note joins the pulse that is already running. Change LFO RATE to speed it up or slow it down.",
+          "why": "A cable makes the LFO re-fire the filter contour. Each time the square wave goes high, the filter contour starts again as if you had pressed a new key, while loudness is left alone. Cable LFO (square) → FC GATE: FC GATE is the filter contour’s gate input. The square LFO switches it on and off four times a second.\n- Patch LFO (square) to FC GATE input\n- Listen for: hold a key and the “wub” now repeats four times a second while the level stays steady. The pulse keeps the LFO’s time, not yours: a new note joins the pulse that is already running. Change LFO RATE to speed it up or slow it down.",
           "cables": [["j.lfoSq", "j.fcGate"]]
         },
         {
           "title": "Patch the filter contour into LOUD CV",
           "module": "patch",
-          "why": "A second cable sends the filter contour to the loudness as well, so every pulse gets louder as well as brighter. Loudness sustain comes down to leave room for it. Cable FILT CONT → LOUD CV. FILT CONT is the filter contour as a voltage; LOUD CV is the loudness control input. The contour now pushes the level up on each pulse, whatever AMOUNT OF CONTOUR is set to.\n- SUSTAIN (loudness env) 4: the level between pulses. At 10 there is little room left and the throb is mostly a change of tone; near 0 the note almost stops between pulses.\n- Patch FILT CONT OUT to LOUD CV input\n- Listen for: the note sits at a lower level between pulses and jumps well above it on each one. It is a throb you feel as well as hear. Pull the cable out to compare.",
+          "why": "A second cable sends the filter contour to the loudness as well, so every pulse gets louder as well as brighter. Loudness sustain comes down to leave room for it. Cable FILT CONT → LOUD CV: FILT CONT is the filter contour as a voltage; LOUD CV is the loudness control input. The contour now pushes the level up on each pulse, whatever AMOUNT OF CONTOUR is set to.\n- SUSTAIN (loudness env) 4: the level between pulses. At 10 there is little room left and the throb is mostly a change of tone; near 0 the note almost stops between pulses.\n- Patch FILT CONT OUT to LOUD CV input\n- Listen for: the note sits at a lower level between pulses and jumps well above it on each one. It is a throb you feel as well as hear. Pull the cable out to compare.",
           "set": {
             "aenv.sustain": 4
           },
@@ -4589,7 +4589,7 @@
         {
           "title": "Send the contour to pitch",
           "module": "mod",
-          "why": "The mod bus sends the same filter contour to oscillator pitch. For the moment every note starts on the key and bends up two semitones sharp, so the riff is in the wrong key. MOD DEPTH 3.8.\n- Mod source A FILTER EG\n- MOD MIX 0: EG means envelope generator. Fully left, the bus carries only the filter contour.\n- OSCILLATOR MODULATION on: the contour goes to pitch. The filter already gets it directly.\n- Filter modulation off\n- MOD DEPTH 3.78: the size of the bend. 3.78 is two semitones; 2.67 is one. The mod wheel adds more, like a pitch wheel that only goes up.\n- Listen for: each note rising about a tone over 100 ms and holding there. It sounds out of tune for now.",
+          "why": "The mod bus sends the same filter contour to oscillator pitch. For the moment every note starts on the key and bends up two semitones sharp, so the riff is in the wrong key.\n- Mod source A FILTER EG\n- MOD MIX 0: EG means envelope generator. Fully left, the bus carries only the filter contour.\n- OSCILLATOR MODULATION on: the contour goes to pitch. The filter already gets it directly.\n- Filter modulation off\n- MOD DEPTH 3.78: the size of the bend. 3.78 is two semitones; 2.67 is one. The mod wheel adds more, like a pitch wheel that only goes up.\n- Listen for: each note rising about a tone over 100 ms and holding there. It sounds out of tune for now.",
           "set": {
             "mod.srcA": "eg",
             "mod.mix": 0,
@@ -4866,7 +4866,7 @@
         {
           "title": "Light vibrato",
           "module": "mod",
-          "why": "The LFO (low-frequency oscillator, a slow wave that moves other controls) adds a light vibrato to pitch. LFO shape triangle, RATE about 6.1 Hz.\n- Mod source B LFO\n- MOD MIX 10: fully right, so only the LFO is on the bus.\n- LFO wave shape Triangle\n- LFO RATE 5.8 · 6.14 Hz: a smooth, fairly quick vibrato, as a wind player would use.\n- OSCILLATOR MODULATION on\n- Filter modulation off: pitch only, so the reedy tone stays steady.\n- MOD DEPTH 1: about a seventh of a semitone either way. The mod wheel adds more.\n- Listen for: a slight waver on the long notes only. Turn MOD DEPTH to 0 and back to hear it.",
+          "why": "The LFO (low-frequency oscillator, a slow wave that moves other controls) adds a light vibrato to pitch.\n- Mod source B LFO\n- MOD MIX 10: fully right, so only the LFO is on the bus.\n- LFO wave shape Triangle\n- LFO RATE 5.8 · 6.14 Hz: a smooth, fairly quick vibrato, as a wind player would use.\n- OSCILLATOR MODULATION on\n- Filter modulation off: pitch only, so the reedy tone stays steady.\n- MOD DEPTH 1: about a seventh of a semitone either way. The mod wheel adds more.\n- Listen for: a slight waver on the long notes only. Turn MOD DEPTH to 0 and back to hear it.",
           "set": {
             "mod.srcB": "lfo",
             "mod.mix": 10,
@@ -5133,7 +5133,7 @@
         {
           "title": "Patch the triangle LFO into OSC 1V/OCT",
           "module": "patch",
-          "why": "A cable sends the same LFO to oscillator pitch. It reaches much further than the mod bus can: two octaves either way. Cable LFO (triangle) → OSC 1V/OCT. OSC 1V/OCT is the pitch control input, added to the keyboard. The LFO drops the pitch two octaves at the bottom of each cycle and raises it two at the top. There is no amount knob on the cable, so the sweep is always four octaves; the key you hold sets its centre.\n- Patch LFO (triangle) to OSC 1V/OCT input\n- Listen for: the tones and the swoosh now climbing and falling together, with the beating speeding up at the top and slowing at the bottom. Pull the cable to hear the tones stop.",
+          "why": "A cable sends the same LFO to oscillator pitch. It reaches much further than the mod bus can: two octaves either way. Cable LFO (triangle) → OSC 1V/OCT: OSC 1V/OCT is the pitch control input, added to the keyboard. The LFO drops the pitch two octaves at the bottom of each cycle and raises it two at the top. There is no amount knob on the cable, so the sweep is always four octaves; the key you hold sets its centre.\n- Patch LFO (triangle) to OSC 1V/OCT input\n- Listen for: the tones and the swoosh now climbing and falling together, with the beating speeding up at the top and slowing at the bottom. Pull the cable to hear the tones stop.",
           "cables": [["j.lfoTri", "j.oscCv"]]
         }
       ],
@@ -5239,7 +5239,7 @@
         {
           "title": "Patch the loudness contour into pitch",
           "module": "patch",
-          "why": "One cable makes the pitch follow the loudness. This is the swoop. Cable LOUD CONT → OSC 1V/OCT. LOUD CONT outputs the loudness contour as a voltage, and OSC 1V/OCT adds it to the pitch. The note starts on the key, climbs two octaves as it gets louder, and falls back as it fades. There is no amount knob, so full swoops are always two octaves.\n- Patch LOUD CONT OUT to OSC 1V/OCT input\n- Listen for: “whoo-OOP-ow” on every press. Short presses let go before the top and only get part of the way up; compare them with long presses. With SUSTAIN raised to 5, a held note would settle an octave above the key.",
+          "why": "One cable makes the pitch follow the loudness. This is the swoop. Cable LOUD CONT → OSC 1V/OCT: LOUD CONT outputs the loudness contour as a voltage, and OSC 1V/OCT adds it to the pitch. The note starts on the key, climbs two octaves as it gets louder, and falls back as it fades. There is no amount knob, so full swoops are always two octaves.\n- Patch LOUD CONT OUT to OSC 1V/OCT input\n- Listen for: “whoo-OOP-ow” on every press. Short presses let go before the top and only get part of the way up; compare them with long presses. With SUSTAIN raised to 5, a held note would settle an octave above the key.",
           "cables": [["j.loudCont", "j.oscCv"]]
         }
       ],
@@ -5313,7 +5313,7 @@
         {
           "title": "Make the filter ring and track the keys",
           "module": "filter",
-          "why": "The VCF (voltage-controlled filter) is pushed into self-oscillation: with EMPHASIS at 10 it feeds back so strongly that it rings at its cutoff as a sine wave. With full key tracking you can play it like an oscillator. CUTOFF −0.3 (about 520 Hz)\n- Filter mode LO: the classic low-pass setting.\n- CUTOFF FREQUENCY −0.28 · 521 Hz: now the tuning control. Tune it by ear against another instrument.\n- EMPHASIS 10: Moog’s word for resonance, at maximum. This is the sound source. Back it off to 9 and the whistle dies to a faint hiss.\n- AMOUNT OF CONTOUR 0: the filter envelope must not move the pitch.\n- Keyboard control 1 on: full tracking, one octave per octave. With only one on, notes come out squashed and out of tune.\n- Keyboard control 2 on\n- VOLUME (out) 10: a ringing filter is far quieter than an oscillator.\n- Listen for: a pure, steady whistle that follows the keys.",
+          "why": "The VCF (voltage-controlled filter) is pushed into self-oscillation: with EMPHASIS at 10 it feeds back so strongly that it rings at its cutoff as a sine wave. With full key tracking you can play it like an oscillator.\n- Filter mode LO: the classic low-pass setting.\n- CUTOFF FREQUENCY −0.28 · 521 Hz: now the tuning control. Tune it by ear against another instrument.\n- EMPHASIS 10: Moog’s word for resonance, at maximum. This is the sound source. Back it off to 9 and the whistle dies to a faint hiss.\n- AMOUNT OF CONTOUR 0: the filter envelope must not move the pitch.\n- Keyboard control 1 on: full tracking, one octave per octave. With only one on, notes come out squashed and out of tune.\n- Keyboard control 2 on\n- VOLUME (out) 10: a ringing filter is far quieter than an oscillator.\n- Listen for: a pure, steady whistle that follows the keys.",
           "set": {
             "filter.mode": "lp",
             "filter.cutoff": -0.28,
@@ -5442,7 +5442,7 @@
         {
           "title": "Send it to pitch",
           "module": "mod",
-          "why": "The mod bus carries the square wave to pitch and filter. The note now jumps between two pitches, though neither is the key you hold yet. OSCILLATOR MOD on: pitch jumps two and a half semitones above the key and two and a half below, a fourth apart. Filter mod on: the same square moves the cutoff about three quarters of an octave, so the upper note is always brighter, like an accent. MOD DEPTH 4.2.\n- Mod source A OSC 3\n- MOD MIX 0: fully left, only Oscillator 3 on the bus.\n- OSCILLATOR MODULATION on\n- Filter modulation on\n- MOD DEPTH 4.23: the gap between the notes. 4.23 is a fourth and needs TUNE at +2.5; other settings move both notes off the key. The mod wheel also widens the gap.\n- Listen for: a two-note pattern running by itself while you hold one key.",
+          "why": "The mod bus carries the square wave to pitch and filter. The note now jumps between two pitches, though neither is the key you hold yet. OSCILLATOR MOD on: pitch jumps two and a half semitones above the key and two and a half below, a fourth apart. Filter mod on: the same square moves the cutoff about three quarters of an octave, so the upper note is always brighter, like an accent.\n- Mod source A OSC 3\n- MOD MIX 0: fully left, only Oscillator 3 on the bus.\n- OSCILLATOR MODULATION on\n- Filter modulation on\n- MOD DEPTH 4.23: the gap between the notes. 4.23 is a fourth and needs TUNE at +2.5; other settings move both notes off the key. The mod wheel also widens the gap.\n- Listen for: a two-note pattern running by itself while you hold one key.",
           "set": {
             "mod.srcA": "osc3",
             "mod.mix": 0,
@@ -5478,7 +5478,7 @@
         {
           "title": "Patch the triangle LFO into CUT CV",
           "module": "patch",
-          "why": "The mod bus is busy with Oscillator 3, so a cable brings in the LFO to sweep the filter slowly with no hands. Cable LFO (triangle) → CUT CV. CUT CV adds a voltage to the cutoff knob. Through it the triangle moves the cutoff five octaves either way, with no amount knob.\n- LFO RATE 1.2 · 0.14 Hz: one cycle about every seven and a half seconds.\n- Patch LFO (triangle) to CUT CV input\n- Listen for: the pattern sinking until it is almost shut off, then opening to full brightness, over and over. Hold one key for 15 seconds to hear two full sweeps; nudge CUTOFF to shift where it spends its time.",
+          "why": "The mod bus is busy with Oscillator 3, so a cable brings in the LFO to sweep the filter slowly with no hands. Cable LFO (triangle) → CUT CV: CUT CV adds a voltage to the cutoff knob. Through it the triangle moves the cutoff five octaves either way, with no amount knob.\n- LFO RATE 1.2 · 0.14 Hz: one cycle about every seven and a half seconds.\n- Patch LFO (triangle) to CUT CV input\n- Listen for: the pattern sinking until it is almost shut off, then opening to full brightness, over and over. Hold one key for 15 seconds to hear two full sweeps; nudge CUTOFF to shift where it spends its time.",
           "set": {
             "lfo.rate": 1.2
           },
@@ -5602,7 +5602,7 @@
         {
           "title": "Two mod sources at once",
           "module": "mod",
-          "why": "The mod bus carries two sources at once here. The slow filter contour drags the pitch upward, and the LFO (low-frequency oscillator) adds a waver on top. both move pitch and cutoff.\n- Mod source A FILTER EG: EG means envelope generator, here the filter contour.\n- Mod source B LFO\n- MOD MIX 5: the centre, half of each. Fully left is only the creep; fully right only the waver.\n- LFO wave shape Triangle\n- LFO RATE 3.4 · 0.84 Hz: a slow waver, a little under once a second.\n- OSCILLATOR MODULATION on\n- Filter modulation on\n- MOD DEPTH 2.6: about half a semitone of creep and half of waver. The mod wheel adds more.\n- Listen for: over the first three seconds of a note, the pitch creeping sharp as the filter opens, with a slow waver on top.",
+          "why": "The mod bus carries two sources at once here. The slow filter contour drags the pitch upward, and the LFO (low-frequency oscillator) adds a waver on top. Both move pitch and cutoff.\n- Mod source A FILTER EG: EG means envelope generator, here the filter contour.\n- Mod source B LFO\n- MOD MIX 5: the centre, half of each. Fully left is only the creep; fully right only the waver.\n- LFO wave shape Triangle\n- LFO RATE 3.4 · 0.84 Hz: a slow waver, a little under once a second.\n- OSCILLATOR MODULATION on\n- Filter modulation on\n- MOD DEPTH 2.6: about half a semitone of creep and half of waver. The mod wheel adds more.\n- Listen for: over the first three seconds of a note, the pitch creeping sharp as the filter opens, with a slow waver on top.",
           "set": {
             "mod.srcA": "eg",
             "mod.srcB": "lfo",
@@ -5971,7 +5971,7 @@
         {
           "title": "A slow vibrato to start from",
           "module": "mod",
-          "why": "The LFO (low-frequency oscillator, a slow wave that moves other controls) adds vibrato to pitch. It is set slow on purpose, because the next step will speed it up. OSCILLATOR MOD on: the bus goes to pitch. LFO shape triangle, RATE about 1.2 Hz.\n- OSCILLATOR MODULATION on\n- Mod source B LFO\n- MOD MIX 10: fully right, only the LFO.\n- LFO wave shape Triangle\n- LFO RATE 3.8 · 1.17 Hz: very slow. This will be the slowest the vibrato gets.\n- MOD DEPTH 2: a little over half a semitone each way. The mod wheel adds more.\n- Listen for: a slow, seasick waver on held notes.",
+          "why": "The LFO (low-frequency oscillator, a slow wave that moves other controls) adds vibrato to pitch. It is set slow on purpose, because the next step will speed it up. OSCILLATOR MOD on: the bus goes to pitch.\n- OSCILLATOR MODULATION on\n- Mod source B LFO\n- MOD MIX 10: fully right, only the LFO.\n- LFO wave shape Triangle\n- LFO RATE 3.8 · 1.17 Hz: very slow. This will be the slowest the vibrato gets.\n- MOD DEPTH 2: a little over half a semitone each way. The mod wheel adds more.\n- Listen for: a slow, seasick waver on held notes.",
           "set": {
             "mod.toOsc": true,
             "mod.srcB": "lfo",
@@ -5984,7 +5984,7 @@
         {
           "title": "Patch the loudness contour into LFO CV",
           "module": "patch",
-          "why": "A cable lets the loudness contour set the LFO speed, so the vibrato speeds up as the note swells and slows as it fades, the way a player leans into a long note. Cable LOUD CONT → LFO CV. LOUD CONT is the loudness contour as a voltage; LFO CV controls the LFO rate. A full-level contour raises the rate by three octaves, up to eight times as fast. There is no depth knob: LFO RATE and loudness SUSTAIN set the amounts.\n- Patch LOUD CONT OUT to LFO CV input\n- Listen for: the vibrato running from about 1.2 Hz up to about 9 Hz at the peak, relaxing to about 5 Hz at the sustain level, then slowing right down as the note fades. Pull the cable to hear the steady slow waver again.",
+          "why": "A cable lets the loudness contour set the LFO speed, so the vibrato speeds up as the note swells and slows as it fades, the way a player leans into a long note. Cable LOUD CONT → LFO CV: LOUD CONT is the loudness contour as a voltage; LFO CV controls the LFO rate. A full-level contour raises the rate by three octaves, up to eight times as fast. There is no depth knob: LFO RATE and loudness SUSTAIN set the amounts.\n- Patch LOUD CONT OUT to LFO CV input\n- Listen for: the vibrato running from about 1.2 Hz up to about 9 Hz at the peak, relaxing to about 5 Hz at the sustain level, then slowing right down as the note fades. Pull the cable to hear the steady slow waver again.",
           "cables": [["j.loudCont", "j.lfoCv"]]
         }
       ],
@@ -6418,7 +6418,7 @@
         {
           "title": "Set the LFO to the tempo",
           "module": "lfo",
-          "why": "The LFO (low-frequency oscillator, a repeating wave) is set to the tempo of the pulses. Nothing changes yet, because it is not connected. LFO RATE 6.1 (about 7.9 Hz)\n- LFO RATE 6.1 · 7.87 Hz: sixteenth notes at about 118 bpm. The LFO runs freely, so it will drift against a drum machine unless you match it by ear.",
+          "why": "The LFO (low-frequency oscillator, a repeating wave) is set to the tempo of the pulses. Nothing changes yet, because it is not connected.\n- LFO RATE 6.1 · 7.87 Hz: sixteenth notes at about 118 bpm. The LFO runs freely, so it will drift against a drum machine unless you match it by ear.",
           "set": {
             "lfo.rate": 6.1
           }
@@ -6426,7 +6426,7 @@
         {
           "title": "Patch the square LFO into CUT CV",
           "module": "patch",
-          "why": "A cable turns the filter into a gate. The square LFO swings the cutoff so far that half of each cycle is silent. Cable LFO (square) → CUT CV. CUT CV adds a voltage to the cutoff, with no depth knob. The square sits at full positive for half a cycle and full negative for the other half, so the cutoff jumps between about 2.2 kHz and about 2 Hz.\n- Patch LFO (square) to CUT CV input\n- Listen for: hold a key and hear even sixteenth-note pulses of bass with silence between them. Raise CUTOFF above about 0 and the gaps start to fill in.",
+          "why": "A cable turns the filter into a gate. The square LFO swings the cutoff so far that half of each cycle is silent. Cable LFO (square) → CUT CV: CUT CV adds a voltage to the cutoff, with no depth knob. The square sits at full positive for half a cycle and full negative for the other half, so the cutoff jumps between about 2.2 kHz and about 2 Hz.\n- Patch LFO (square) to CUT CV input\n- Listen for: hold a key and hear even sixteenth-note pulses of bass with silence between them. Raise CUTOFF above about 0 and the gaps start to fill in.",
           "cables": [["j.lfoSq", "j.cutCv"]]
         },
         {
@@ -6551,7 +6551,7 @@
         {
           "title": "Light vibrato",
           "module": "mod",
-          "why": "The LFO (low-frequency oscillator, a slow wave that moves other controls) adds a light vibrato so long notes do not sound frozen. OSCILLATOR MOD on: the mod bus goes to pitch. LFO shape triangle, RATE about 4.8 Hz.\n- OSCILLATOR MODULATION on\n- Mod source B LFO\n- MOD MIX 10: fully right, only the LFO.\n- LFO wave shape Triangle\n- LFO RATE 5.5 · 4.79 Hz: a smooth, relaxed vibrato.\n- MOD DEPTH 1.2: about a fifth of a semitone each way. The mod wheel adds more for long notes.\n- Listen for: a gentle waver on held notes. Set MOD DEPTH to 0 to hear them go static.",
+          "why": "The LFO (low-frequency oscillator, a slow wave that moves other controls) adds a light vibrato so long notes do not sound frozen. OSCILLATOR MOD on: the mod bus goes to pitch.\n- OSCILLATOR MODULATION on\n- Mod source B LFO\n- MOD MIX 10: fully right, only the LFO.\n- LFO wave shape Triangle\n- LFO RATE 5.5 · 4.79 Hz: a smooth, relaxed vibrato.\n- MOD DEPTH 1.2: about a fifth of a semitone each way. The mod wheel adds more for long notes.\n- Listen for: a gentle waver on held notes. Set MOD DEPTH to 0 to hear them go static.",
           "set": {
             "mod.toOsc": true,
             "mod.srcB": "lfo",
@@ -6787,7 +6787,7 @@
         {
           "title": "Patch the loudness contour into CUT CV",
           "module": "patch",
-          "why": "A cable makes the loudness contour open the filter too, so brightness and loudness rise and fall together. Cable LOUD CONT → CUT CV. LOUD CONT is the loudness contour as a voltage; CUT CV adds it to the cutoff. At full level it moves the cutoff five octaves, from 46 Hz to about 1.5 kHz. At SUSTAIN 7 it holds three and a half octaves up, about 520 Hz. There is no depth knob, so CUTOFF and loudness SUSTAIN set the tone.\n- Patch LOUD CONT OUT to CUT CV input\n- Listen for: the brightness arriving with the loudness, easing back, and closing as the note fades. Pull the cable and the note goes back to a dull hum.",
+          "why": "A cable makes the loudness contour open the filter too, so brightness and loudness rise and fall together. Cable LOUD CONT → CUT CV: LOUD CONT is the loudness contour as a voltage; CUT CV adds it to the cutoff. At full level it moves the cutoff five octaves, from 46 Hz to about 1.5 kHz. At SUSTAIN 7 it holds three and a half octaves up, about 520 Hz. There is no depth knob, so CUTOFF and loudness SUSTAIN set the tone.\n- Patch LOUD CONT OUT to CUT CV input\n- Listen for: the brightness arriving with the loudness, easing back, and closing as the note fades. Pull the cable and the note goes back to a dull hum.",
           "cables": [["j.loudCont", "j.cutCv"]]
         }
       ],
@@ -7035,7 +7035,7 @@
         {
           "title": "Patch the square LFO into LOUD CV",
           "module": "patch",
-          "why": "A cable switches the amplifier on and off 74 times a second. The Model D has no ring modulator, but this gets a similar clang. Cable LFO (square) → LOUD CV. LOUD CV adds a voltage to the loudness contour. The square is fully positive for half its cycle and fully negative for the other half, so the amplifier is pushed wide open, then shut. That adds new tones 74 Hz above and below every harmonic of the note, outside its own harmonic series.\n- Patch LFO (square) to LOUD CV input\n- Listen for: a rough, metallic clang instead of tremolo. The LFO does not follow the keys, so the clang differs on every note: smoother where the note lines up with 74 Hz, harsher where it does not. Sweep LFO RATE to hear it change.",
+          "why": "A cable switches the amplifier on and off 74 times a second. The Model D has no ring modulator, but this gets a similar clang. Cable LFO (square) → LOUD CV: LOUD CV adds a voltage to the loudness contour. The square is fully positive for half its cycle and fully negative for the other half, so the amplifier is pushed wide open, then shut. That adds new tones 74 Hz above and below every harmonic of the note, outside its own harmonic series.\n- Patch LFO (square) to LOUD CV input\n- Listen for: a rough, metallic clang instead of tremolo. The LFO does not follow the keys, so the clang differs on every note: smoother where the note lines up with 74 Hz, harsher where it does not. Sweep LFO RATE to hear it change.",
           "cables": [["j.lfoSq", "j.loudCv"]]
         }
       ],
@@ -7805,7 +7805,7 @@
         {
           "title": "A soft, high wave",
           "module": "osc",
-          "why": "Two oscillators (the parts that make the raw tone) set up a soft, high voice with just enough edge for the filter to work on later. The upper one carries the melody; the lower one adds warmth underneath.\n- Osc 1 range 4'\n- Osc 1 waveform Triangle-saw: a Moog speciality, a triangle with a little sawtooth edge. Softer than a saw, brighter than a triangle.\n- Osc 2 range 8': footage comes from organ pipes, and 4’ is an octave above the 8’ you start on. That lifts the line into lead territory, above most of a mix.\n- Osc 2 waveform Triangle: a plain, flute-like triangle an octave below, for body without buzz.\n- Osc 2 frequency 0.05 · +0.1 st: a tenth of a semitone sharp, so the two beat gently and the tone moves a little.",
+          "why": "Two oscillators (the parts that make the raw tone) set up a soft, high voice with just enough edge for the filter to work on later. The upper one carries the melody; the lower one adds warmth underneath.\n- Osc 1 range 4': footage comes from organ pipes, and 4’ is an octave above the 8’ you start on. That lifts the line into lead territory, above most of a mix.\n- Osc 1 waveform Triangle-saw: a Moog speciality, a triangle with a little sawtooth edge. Softer than a saw, brighter than a triangle.\n- Osc 2 range 8'\n- Osc 2 waveform Triangle: a plain, flute-like triangle an octave below, for body without buzz.\n- Osc 2 frequency 0.05 · +0.1 st: a tenth of a semitone sharp, so the two beat gently and the tone moves a little.",
           "set": {
             "osc1.range": "4",
             "osc1.wave": "shark",
@@ -7837,7 +7837,7 @@
         {
           "title": "A filter that opens as you hold",
           "module": "filter",
-          "why": "The VCF (voltage-controlled filter) takes brightness out of the oscillators. The Model D’s is a low-pass ladder: it keeps the lows and cuts the highs. Here it starts nearly shut and opens slowly on each held note.\n- Filter mode LO\n- CUTOFF FREQUENCY −1 · 317 Hz: low-pass, resting low, so notes start muted. Turning this up by hand over a phrase is the main performance move.\n- EMPHASIS 2.5: Moog’s name for resonance, a boost at the cutoff. A little gives the opening a slight vocal edge.\n- AMOUNT OF CONTOUR 3.5: how far the filter envelope (Moog calls envelopes contours) lifts the cutoff. More makes held notes brighter.\n- Keyboard control 1 on: full key tracking, so high notes are as clear as low ones.\n- Keyboard control 2 on\n- ATTACK (filter env) 5.8 · 950 ms\n- DECAY (filter env) 6 · 1.0 s\n- SUSTAIN (filter env) 7: nearly a second to open, then it settles only a little lower, so held notes stay bright.\n- Filter decay on: after release the filter closes over the DECAY time rather than snapping shut.\n- Listen for: hold one note for two seconds. It starts muffled and blooms open.",
+          "why": "The VCF (voltage-controlled filter) takes brightness out of the oscillators. The Model D’s is a low-pass ladder: it keeps the lows and cuts the highs. Here it starts nearly shut and opens slowly on each held note.\n- Filter mode LO: low-pass, resting low, so notes start muted. Turning this up by hand over a phrase is the main performance move.\n- CUTOFF FREQUENCY −1 · 317 Hz\n- EMPHASIS 2.5: Moog’s name for resonance, a boost at the cutoff. A little gives the opening a slight vocal edge.\n- AMOUNT OF CONTOUR 3.5: how far the filter envelope (Moog calls envelopes contours) lifts the cutoff. More makes held notes brighter.\n- Keyboard control 1 on: full key tracking, so high notes are as clear as low ones.\n- Keyboard control 2 on\n- ATTACK (filter env) 5.8 · 950 ms\n- DECAY (filter env) 6 · 1.0 s\n- SUSTAIN (filter env) 7: nearly a second to open, then it settles only a little lower, so held notes stay bright.\n- Filter decay on: after release the filter closes over the DECAY time rather than snapping shut.\n- Listen for: hold one note for two seconds. It starts muffled and blooms open.",
           "set": {
             "filter.mode": "lp",
             "filter.cutoff": -1,
@@ -8399,7 +8399,7 @@
         {
           "title": "White noise only",
           "module": "mixer",
-          "why": "No oscillators here. The sound is noise through the filter, which will do the darkening.\n- Osc 1 off\n- Osc 2 off\n- Osc 3 off\n- Noise on: every oscillator is out of the mixer, so noise is the only source.\n- NOISE VOLUME 10\n- Noise colour WHITE: full level, bright and hissy. Pink would give a deeper, heavier wave, but its extra low end leaks through the shut filter as a faint rumble after you let go.\n- VOLUME (out) 8.5: the main output is raised because noise through a low filter is much quieter than an oscillator.\n- Listen for: at this point it is a harsh hiss while a key is held. The next steps turn it into surf.",
+          "why": "No oscillators here. The sound is noise through the filter, which will do the darkening.\n- Osc 1 off\n- Osc 2 off\n- Osc 3 off\n- Noise on: every oscillator is out of the mixer, so noise is the only source.\n- NOISE VOLUME 10: full level, bright and hissy. Pink would give a deeper, heavier wave, but its extra low end leaks through the shut filter as a faint rumble after you let go.\n- Noise colour WHITE\n- VOLUME (out) 8.5: the main output is raised because noise through a low filter is much quieter than an oscillator.\n- Listen for: at this point it is a harsh hiss while a key is held. The next steps turn it into surf.",
           "set": {
             "mix.osc1On": false,
             "mix.osc2On": false,
@@ -8413,7 +8413,7 @@
         {
           "title": "A filter that only opens while a key is held",
           "module": "filter",
-          "why": "The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. It is shut at rest and opened by the filter contour (Moog’s word for envelope) only while a key is held.\n- Filter mode LO\n- CUTOFF FREQUENCY −5 · 20 Hz: fully left, so the filter is shut when no key is down. That matters later, because the LFO keeps opening the amplifier either way.\n- EMPHASIS 1: Moog’s resonance. A little gives the wash a hollow tone; more makes it whistle like wind.\n- AMOUNT OF CONTOUR 6.5\n- Keyboard control 1 off\n- Keyboard control 2 off: the key you play makes no difference.\n- ATTACK (filter env) 5 · 770 ms\n- DECAY (filter env) 7 · 2.2 s\n- SUSTAIN (filter env) 10: lifts the cutoff about five and a half octaves to around 900 Hz and holds it there while the key is down. Lower the amount for surf heard from further away.\n- Filter decay on: opens over most of a second and closes over two seconds after release.",
+          "why": "The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. It is shut at rest and opened by the filter contour (Moog’s word for envelope) only while a key is held.\n- Filter mode LO: fully left, so the filter is shut when no key is down. That matters later, because the LFO keeps opening the amplifier either way.\n- CUTOFF FREQUENCY −5 · 20 Hz\n- EMPHASIS 1: Moog’s resonance. A little gives the wash a hollow tone; more makes it whistle like wind.\n- AMOUNT OF CONTOUR 6.5\n- Keyboard control 1 off\n- Keyboard control 2 off: the key you play makes no difference.\n- ATTACK (filter env) 5 · 770 ms\n- DECAY (filter env) 7 · 2.2 s\n- SUSTAIN (filter env) 10: lifts the cutoff about five and a half octaves to around 900 Hz and holds it there while the key is down. Lower the amount for surf heard from further away.\n- Filter decay on: opens over most of a second and closes over two seconds after release.",
           "set": {
             "filter.mode": "lp",
             "filter.cutoff": -5,
@@ -8455,7 +8455,7 @@
         {
           "title": "Patch the same LFO to loudness",
           "module": "patch",
-          "why": "A cable sends the same LFO to loudness. The mod bus has no route to the amplifier, so the patch point fills the gap and the wave gets louder as it gets brighter. the triangle LFO voltage is added to the loudness contour, always at full depth (MOD DEPTH does not affect the cable). At the top of its cycle the level is well above the sustain; at the bottom the sum drops below zero and the amplifier shuts. That is the pause between waves. Both routes come from one LFO, so the wave is always brightest when it is loudest.\n- Patch LFO (triangle) to LOUD CV input\n- Listen for: hold a key. Each wave swells, peaks bright, sinks back, then there is silence before the next. Raise loudness SUSTAIN to shorten the pause.",
+          "why": "A cable sends the same LFO to loudness. The mod bus has no route to the amplifier, so the patch point fills the gap and the wave gets louder as it gets brighter. LFO (triangle) → LOUD CV: the triangle LFO voltage is added to the loudness contour, always at full depth (MOD DEPTH does not affect the cable). At the top of its cycle the level is well above the sustain; at the bottom the sum drops below zero and the amplifier shuts. That is the pause between waves. Both routes come from one LFO, so the wave is always brightest when it is loudest.\n- Patch LFO (triangle) to LOUD CV input\n- Listen for: hold a key. Each wave swells, peaks bright, sinks back, then there is silence before the next. Raise loudness SUSTAIN to shorten the pause.",
           "cables": [["j.lfoTri", "j.loudCv"]]
         }
       ],
@@ -8530,7 +8530,7 @@
         {
           "title": "Shut the filter on it",
           "module": "filter",
-          "why": "The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. Here it is set to block the tone completely, so it can act as a gate.\n- Filter mode LO\n- CUTOFF FREQUENCY −1 · 317 Hz: more than three octaves below the tone. Raise it and sound leaks through between chirps.\n- EMPHASIS 0: Moog’s name for resonance. None, so the filter does not ring.\n- AMOUNT OF CONTOUR 0: the filter envelope (Moog calls it a contour) does nothing.\n- Keyboard control 1 off: the cutoff ignores the keys.\n- Keyboard control 2 off\n- Listen for: the sound disappears. From here on, only modulation opening the filter lets it through.",
+          "why": "The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. Here it is set to block the tone completely, so it can act as a gate.\n- Filter mode LO: more than three octaves below the tone. Raise it and sound leaks through between chirps.\n- CUTOFF FREQUENCY −1 · 317 Hz\n- EMPHASIS 0: Moog’s name for resonance. None, so the filter does not ring.\n- AMOUNT OF CONTOUR 0: the filter envelope (Moog calls it a contour) does nothing.\n- Keyboard control 1 off: the cutoff ignores the keys.\n- Keyboard control 2 off\n- Listen for: the sound disappears. From here on, only modulation opening the filter lets it through.",
           "set": {
             "filter.mode": "lp",
             "filter.cutoff": -1,
@@ -8797,7 +8797,7 @@
         {
           "title": "Light vibrato and a short glide",
           "module": "mod",
-          "why": "The LFO (low-frequency oscillator, a slow wave that moves something else) adds a light vibrato, and GLIDE joins the notes.\n- OSCILLATOR MODULATION on\n- Filter modulation off: the wobble goes to pitch only.\n- Mod source B LFO\n- MOD MIX 10: fully right uses only the LFO.\n- LFO wave shape Triangle\n- LFO RATE 5.4 · 4.41 Hz: a smooth vibrato at a natural playing speed.\n- MOD DEPTH 1: about a seventh of a semitone each way. The mod wheel adds more.\n- GLIDE 2 · 80 ms: a short slide between notes, like a player shifting position.\n- Listen for: turn MOD DEPTH to 0 and the line goes flat and synthetic.",
+          "why": "The LFO (low-frequency oscillator, a slow wave that moves something else) adds a light vibrato, and GLIDE joins the notes.\n- OSCILLATOR MODULATION on\n- Filter modulation off: the wobble goes to pitch only.\n- Mod source B LFO\n- MOD MIX 10: fully right uses only the LFO.\n- LFO wave shape Triangle: a smooth vibrato at a natural playing speed.\n- LFO RATE 5.4 · 4.41 Hz\n- MOD DEPTH 1: about a seventh of a semitone each way. The mod wheel adds more.\n- GLIDE 2 · 80 ms: a short slide between notes, like a player shifting position.\n- Listen for: turn MOD DEPTH to 0 and the line goes flat and synthetic.",
           "set": {
             "mod.toOsc": true,
             "mod.toFilter": false,
@@ -8889,7 +8889,7 @@
         {
           "title": "Levels, plus a little air",
           "module": "mixer",
-          "why": "The mixer sets how loud each source is going into the filter. The saw leads, the pulse sits under it, and a little noise adds breath.\n- Osc 1 on\n- Osc 2 on\n- Osc 3 off\n- VOLUME (mixer osc 1) 7.5: the sawtooth is in front.\n- VOLUME (mixer osc 2) 5.5\n- Noise on\n- NOISE VOLUME 3\n- Noise colour PINK: the air moving through the instrument. Pink is softer than white. At 3 it is just inside the tone; past about 5 the player sounds out of breath.\n- Listen for: switch NOISE off and back on. You should notice it only when you take it away.",
+          "why": "The mixer sets how loud each source is going into the filter. The saw leads, the pulse sits under it, and a little noise adds breath.\n- Osc 1 on\n- Osc 2 on\n- Osc 3 off\n- VOLUME (mixer osc 1) 7.5: the sawtooth is in front.\n- VOLUME (mixer osc 2) 5.5\n- Noise on: the air moving through the instrument. Pink is softer than white. At 3 it is just inside the tone; past about 5 the player sounds out of breath.\n- NOISE VOLUME 3\n- Noise colour PINK\n- Listen for: switch NOISE off and back on. You should notice it only when you take it away.",
           "set": {
             "mix.osc1On": true,
             "mix.osc2On": true,
@@ -8904,7 +8904,7 @@
         {
           "title": "A peak in the middle of the tone",
           "module": "filter",
-          "why": "The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. With resonance it builds a peak in the middle of the tone, which is what makes this read as a saxophone.\n- Filter mode LO\n- CUTOFF FREQUENCY 0.6 · 957 Hz: just above the notes. Lower it for a darker, breathier tenor; raise it and the tone gets hard and edgy.\n- EMPHASIS 4.2: Moog’s name for resonance, a boost at the cutoff. Below 2 it sounds like a generic lead; above 6 it turns thin and whistly.\n- Keyboard control 1 on: full tracking, so the peak moves with the line and the top stays as full as the bottom.\n- Keyboard control 2 on\n- Listen for: a nasal, honky middle to the tone. Sweep EMPHASIS from 2 to 6 to hear it go from plain to sax to whistle.",
+          "why": "The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. With resonance it builds a peak in the middle of the tone, which is what makes this read as a saxophone.\n- Filter mode LO: just above the notes. Lower it for a darker, breathier tenor; raise it and the tone gets hard and edgy.\n- CUTOFF FREQUENCY 0.6 · 957 Hz\n- EMPHASIS 4.2: Moog’s name for resonance, a boost at the cutoff. Below 2 it sounds like a generic lead; above 6 it turns thin and whistly.\n- Keyboard control 1 on: full tracking, so the peak moves with the line and the top stays as full as the bottom.\n- Keyboard control 2 on\n- Listen for: a nasal, honky middle to the tone. Sweep EMPHASIS from 2 to 6 to hear it go from plain to sax to whistle.",
           "set": {
             "filter.mode": "lp",
             "filter.cutoff": 0.6,
@@ -9168,7 +9168,7 @@
         {
           "title": "Low-pass just above the note",
           "module": "filter",
-          "why": "The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. It takes the hard top off the square and leaves the woody part.\n- Filter mode LO\n- CUTOFF FREQUENCY 0 · 632 Hz: lower it towards −1.5 for the dark bottom of the instrument; past 1.5 the tone gets hard and buzzy.\n- EMPHASIS 1.2: Moog’s name for resonance. Kept low: a clarinet has no strong peak, and adding one pushes it towards an oboe.\n- Keyboard control 1 on: full tracking, so the filter sits the same distance above every note and the register stays even.\n- Keyboard control 2 on\n- Listen for: the buzz softening into a round, woody tone.",
+          "why": "The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. It takes the hard top off the square and leaves the woody part.\n- Filter mode LO: lower it towards −1.5 for the dark bottom of the instrument; past 1.5 the tone gets hard and buzzy.\n- CUTOFF FREQUENCY 0 · 632 Hz\n- EMPHASIS 1.2: Moog’s name for resonance. Kept low: a clarinet has no strong peak, and adding one pushes it towards an oboe.\n- Keyboard control 1 on: full tracking, so the filter sits the same distance above every note and the register stays even.\n- Keyboard control 2 on\n- Listen for: the buzz softening into a round, woody tone.",
           "set": {
             "filter.mode": "lp",
             "filter.cutoff": 0,
@@ -9192,7 +9192,7 @@
         {
           "title": "A soft front and a clean stop",
           "module": "amp",
-          "why": "The loudness contour shapes volume, the job the VCA (voltage-controlled amplifier) envelope does on other synths. Soft front, clean stop. ATTACK 1.2 (34 ms)\n- ATTACK (loudness env) 1.15 · 34 ms: the time the reed takes to speak. Long enough to avoid a click, short enough that quick notes still land in time.\n- DECAY (loudness env) 1.9 · 160 ms\n- SUSTAIN (loudness env) 10: a held note does not sag.\n- Loudness decay on: the Model D has no release knob, so this switch makes DECAY the release. The line stops when you stop.\n- Listen for: play staccato. Each note is short and clean with no tail.",
+          "why": "The loudness contour shapes volume, the job the VCA (voltage-controlled amplifier) envelope does on other synths. Soft front, clean stop.\n- ATTACK (loudness env) 1.15 · 34 ms: the time the reed takes to speak. Long enough to avoid a click, short enough that quick notes still land in time.\n- DECAY (loudness env) 1.9 · 160 ms\n- SUSTAIN (loudness env) 10: a held note does not sag.\n- Loudness decay on: the Model D has no release knob, so this switch makes DECAY the release. The line stops when you stop.\n- Listen for: play staccato. Each note is short and clean with no tail.",
           "set": {
             "aenv.attack": 1.15,
             "aenv.decay": 1.9,
@@ -9302,7 +9302,7 @@
         {
           "title": "Rest the filter low",
           "module": "filter",
-          "why": "The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. A bassoon’s energy sits low, so the filter rests low.\n- Filter mode LO\n- CUTOFF FREQUENCY −0.4 · 480 Hz: keeps the tone dark. Past 0.5 the reed buzz takes over and it stops sounding like a bassoon.\n- EMPHASIS 3: Moog’s name for resonance, a boost at the cutoff. It gives the reed a slight honk. Below 1.5 it goes soft and horn-like; past 5 it turns nasal and thin, closer to an oboe.\n- Keyboard control 1 on: full tracking, so the bottom notes are not lost and the top ones stay dark.\n- Keyboard control 2 on\n- Listen for: a dark, slightly hoarse tone with a honk in the middle.",
+          "why": "The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. A bassoon’s energy sits low, so the filter rests low.\n- Filter mode LO: keeps the tone dark. Past 0.5 the reed buzz takes over and it stops sounding like a bassoon.\n- CUTOFF FREQUENCY −0.4 · 480 Hz\n- EMPHASIS 3: Moog’s name for resonance, a boost at the cutoff. It gives the reed a slight honk. Below 1.5 it goes soft and horn-like; past 5 it turns nasal and thin, closer to an oboe.\n- Keyboard control 1 on: full tracking, so the bottom notes are not lost and the top ones stay dark.\n- Keyboard control 2 on\n- Listen for: a dark, slightly hoarse tone with a honk in the middle.",
           "set": {
             "filter.mode": "lp",
             "filter.cutoff": -0.4,
@@ -9314,7 +9314,7 @@
         {
           "title": "A soft front to each note",
           "module": "env",
-          "why": "The filter contour (Moog’s word for envelope) lets each note find its tone rather than arriving fully formed. ATTACK 1.6 (90 ms)\n- AMOUNT OF CONTOUR 2.4: a small lift. More than about 4 and each note starts with a brass-like swell.\n- ATTACK (filter env) 1.62 · 90 ms: the tone arrives just after the note does.\n- DECAY (filter env) 3.2 · 390 ms\n- SUSTAIN (filter env) 4.5: it settles back down, so the note is darkest while it is held.\n- Filter decay on: closes over DECAY after release.\n- Listen for: a small “oo-ah” at the front of each note. Set ATTACK to 0 and notes start with a bark instead.",
+          "why": "The filter contour (Moog’s word for envelope) lets each note find its tone rather than arriving fully formed.\n- AMOUNT OF CONTOUR 2.4: a small lift. More than about 4 and each note starts with a brass-like swell.\n- ATTACK (filter env) 1.62 · 90 ms: the tone arrives just after the note does.\n- DECAY (filter env) 3.2 · 390 ms\n- SUSTAIN (filter env) 4.5: it settles back down, so the note is darkest while it is held.\n- Filter decay on: closes over DECAY after release.\n- Listen for: a small “oo-ah” at the front of each note. Set ATTACK to 0 and notes start with a bark instead.",
           "set": {
             "filter.contour": 2.4,
             "fenv.attack": 1.62,
@@ -9442,7 +9442,7 @@
         {
           "title": "Cutoff just above the notes",
           "module": "filter",
-          "why": "The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. It sits just above the notes, leaving the triangle almost untouched and holding back most of the noise.\n- Filter mode LO\n- CUTOFF FREQUENCY 1 · 1.3 kHz: lower it and the tone goes muffled and the chiff is swallowed; raise it and noise leaks into the held note.\n- EMPHASIS 1: Moog’s name for resonance. Just a trace.\n- Keyboard control 1 on: full tracking, so the filter stays the same distance above every note and the chiff sounds the same on all of them.\n- Keyboard control 2 on\n- Listen for: much of the hiss has gone, but the tone is the same.",
+          "why": "The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. It sits just above the notes, leaving the triangle almost untouched and holding back most of the noise.\n- Filter mode LO: lower it and the tone goes muffled and the chiff is swallowed; raise it and noise leaks into the held note.\n- CUTOFF FREQUENCY 1 · 1.3 kHz\n- EMPHASIS 1: Moog’s name for resonance. Just a trace.\n- Keyboard control 1 on: full tracking, so the filter stays the same distance above every note and the chiff sounds the same on all of them.\n- Keyboard control 2 on\n- Listen for: much of the hiss has gone, but the tone is the same.",
           "set": {
             "filter.mode": "lp",
             "filter.cutoff": 1,
@@ -9466,7 +9466,7 @@
         {
           "title": "Breath, not a key press",
           "module": "amp",
-          "why": "The loudness contour shapes volume, the job the VCA (voltage-controlled amplifier) envelope does on other synths. The note is blown on, not struck. ATTACK 1.1 (27 ms)\n- ATTACK (loudness env) 1.05 · 27 ms: a short fade-in, just behind the chiff.\n- DECAY (loudness env) 1.7 · 110 ms\n- SUSTAIN (loudness env) 10: held notes stay at full level.\n- Loudness decay on: the Model D has no release knob, so this switch makes DECAY the release. Short, so the line stops cleanly between phrases.\n- Listen for: short notes stay separate, each with its own chiff.",
+          "why": "The loudness contour shapes volume, the job the VCA (voltage-controlled amplifier) envelope does on other synths. The note is blown on, not struck.\n- ATTACK (loudness env) 1.05 · 27 ms: a short fade-in, just behind the chiff.\n- DECAY (loudness env) 1.7 · 110 ms\n- SUSTAIN (loudness env) 10: held notes stay at full level.\n- Loudness decay on: the Model D has no release knob, so this switch makes DECAY the release. Short, so the line stops cleanly between phrases.\n- Listen for: short notes stay separate, each with its own chiff.",
           "set": {
             "aenv.attack": 1.05,
             "aenv.decay": 1.7,
@@ -9632,7 +9632,7 @@
         {
           "title": "Oscillators off, a trace of noise",
           "module": "mixer",
-          "why": "No oscillators reach the filter here. The sound will come from the filter itself, and a trace of noise is enough to set it going.\n- Osc 1 off\n- Osc 2 off\n- Osc 3 off: all three oscillators out of the mixer.\n- Noise on\n- NOISE VOLUME 2\n- Noise colour WHITE: only a trace, to start the ringing. More and you hear the noise itself as a hiss on each hit.\n- Listen for: very little yet. A faint hiss while a key is held.",
+          "why": "No oscillators reach the filter here. The sound will come from the filter itself, and a trace of noise is enough to set it going.\n- Osc 1 off\n- Osc 2 off\n- Osc 3 off: all three oscillators out of the mixer.\n- Noise on: only a trace, to start the ringing. More and you hear the noise itself as a hiss on each hit.\n- NOISE VOLUME 2\n- Noise colour WHITE\n- Listen for: very little yet. A faint hiss while a key is held.",
           "set": {
             "mix.osc1On": false,
             "mix.osc2On": false,
@@ -9916,7 +9916,7 @@
         {
           "title": "Oscillators off, a trace of noise",
           "module": "mixer",
-          "why": "No oscillators reach the filter. The filter will be the sound source again, so it only needs a little noise to get it going.\n- Osc 1 off\n- Osc 2 off\n- Osc 3 off: all three oscillators out of the mixer.\n- Noise on\n- NOISE VOLUME 2\n- Noise colour WHITE: a trace, just enough to start the ringing.\n- Listen for: a faint hiss while a key is held.",
+          "why": "No oscillators reach the filter. The filter will be the sound source again, so it only needs a little noise to get it going.\n- Osc 1 off\n- Osc 2 off\n- Osc 3 off: all three oscillators out of the mixer.\n- Noise on: a trace, just enough to start the ringing.\n- NOISE VOLUME 2\n- Noise colour WHITE\n- Listen for: a faint hiss while a key is held.",
           "set": {
             "mix.osc1On": false,
             "mix.osc2On": false,
@@ -11213,7 +11213,7 @@
         {
           "title": "A squelch on the front of each note",
           "module": "filter",
-          "why": "The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. The filter contour (Moog’s word for envelope) and resonance add a squelch to the front of each note.\n- Filter mode LO\n- CUTOFF FREQUENCY 0.8 · 1.1 kHz: the resting brightness.\n- EMPHASIS 5.5: Moog’s name for resonance. It makes the filter ring a little. Above 7 it starts to whistle on top of the note.\n- Keyboard control 1 on: full tracking, so high and low notes have the same colour.\n- Keyboard control 2 on\n- AMOUNT OF CONTOUR 1.8: opens the filter about an octave and a half.\n- ATTACK (filter env) 0 · 3 ms\n- DECAY (filter env) 3 · 350 ms\n- SUSTAIN (filter env) 4: instant open, falling back over about a third of a second.\n- Filter decay on\n- Listen for: a small “yow” at the start of every note.",
+          "why": "The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. The filter contour (Moog’s word for envelope) and resonance add a squelch to the front of each note.\n- Filter mode LO: the resting brightness.\n- CUTOFF FREQUENCY 0.8 · 1.1 kHz\n- EMPHASIS 5.5: Moog’s name for resonance. It makes the filter ring a little. Above 7 it starts to whistle on top of the note.\n- Keyboard control 1 on: full tracking, so high and low notes have the same colour.\n- Keyboard control 2 on\n- AMOUNT OF CONTOUR 1.8: opens the filter about an octave and a half.\n- ATTACK (filter env) 0 · 3 ms\n- DECAY (filter env) 3 · 350 ms\n- SUSTAIN (filter env) 4: instant open, falling back over about a third of a second.\n- Filter decay on\n- Listen for: a small “yow” at the start of every note.",
           "set": {
             "filter.mode": "lp",
             "filter.cutoff": 0.8,
@@ -11348,7 +11348,7 @@
         {
           "title": "A mid filter with a bite",
           "module": "filter",
-          "why": "The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. The filter contour (Moog’s word for envelope) gives each note a bark before it settles to a growl.\n- Filter mode LO\n- CUTOFF FREQUENCY −0.5 · 448 Hz: the growl between barks. Raise it for a brighter, more guitar-like tone.\n- EMPHASIS 3.5: Moog’s name for resonance. A little gives the bark a vocal edge.\n- Keyboard control 1 on: a third of tracking.\n- Keyboard control 2 off\n- AMOUNT OF CONTOUR 3.8: opens about three octaves. Lower it for a duller, steadier drive.\n- ATTACK (filter env) 0 · 3 ms\n- DECAY (filter env) 2.5 · 260 ms\n- SUSTAIN (filter env) 3: at this tempo the bark just falls away before the next note.\n- Filter decay on\n- Listen for: a hard “bah” on each eighth note.",
+          "why": "The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. The filter contour (Moog’s word for envelope) gives each note a bark before it settles to a growl.\n- Filter mode LO: the growl between barks. Raise it for a brighter, more guitar-like tone.\n- CUTOFF FREQUENCY −0.5 · 448 Hz\n- EMPHASIS 3.5: Moog’s name for resonance. A little gives the bark a vocal edge.\n- Keyboard control 1 on: a third of tracking.\n- Keyboard control 2 off\n- AMOUNT OF CONTOUR 3.8: opens about three octaves. Lower it for a duller, steadier drive.\n- ATTACK (filter env) 0 · 3 ms\n- DECAY (filter env) 2.5 · 260 ms\n- SUSTAIN (filter env) 3: at this tempo the bark just falls away before the next note.\n- Filter decay on\n- Listen for: a hard “bah” on each eighth note.",
           "set": {
             "filter.mode": "lp",
             "filter.cutoff": -0.5,
@@ -11459,7 +11459,7 @@
         {
           "title": "A gentle filter",
           "module": "filter",
-          "why": "The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. It sets the warmth and opens gently with each swell.\n- Filter mode LO\n- CUTOFF FREQUENCY 0.3 · 778 Hz: warm. Raise it for a brighter, more metallic steel.\n- EMPHASIS 1: Moog’s name for resonance. Almost none.\n- Keyboard control 1 on: full tracking, so every note has the same colour.\n- Keyboard control 2 on\n- AMOUNT OF CONTOUR 1.5\n- ATTACK (filter env) 5 · 770 ms\n- DECAY (filter env) 7 · 2.2 s\n- SUSTAIN (filter env) 8: the filter envelope (Moog calls it a contour) opens the filter a little over most of a second, in step with the swell.\n- Filter decay on: closes slowly after release.\n- Listen for: each note warms and clears slightly as it sustains.",
+          "why": "The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. It sets the warmth and opens gently with each swell.\n- Filter mode LO: warm. Raise it for a brighter, more metallic steel.\n- CUTOFF FREQUENCY 0.3 · 778 Hz\n- EMPHASIS 1: Moog’s name for resonance. Almost none.\n- Keyboard control 1 on: full tracking, so every note has the same colour.\n- Keyboard control 2 on\n- AMOUNT OF CONTOUR 1.5\n- ATTACK (filter env) 5 · 770 ms\n- DECAY (filter env) 7 · 2.2 s\n- SUSTAIN (filter env) 8: the filter envelope (Moog calls it a contour) opens the filter a little over most of a second, in step with the swell.\n- Filter decay on: closes slowly after release.\n- Listen for: each note warms and clears slightly as it sustains.",
           "set": {
             "filter.mode": "lp",
             "filter.cutoff": 0.3,
@@ -11605,7 +11605,7 @@
         {
           "title": "Patch LOUD CONT → MOD SOURCE",
           "module": "patch",
-          "why": "The cable sends the loudness contour into the mod bus in place of noise, so each hit bends its own pitch: high at the strike, sliding down as it fades. the loudness contour becomes a modulation source. right-hand mod source NOISE, MOD MIX 10.\n- Mod source B NOISE\n- MOD MIX 10: the right-hand source, which the cable has replaced, and only that source.\n- OSCILLATOR MODULATION on: sends the mod bus to the oscillators’ pitch.\n- MOD DEPTH 5: a bend of a few semitones. The real drum bends about this far.\n- Patch LOUD CONT OUT to MOD SOURCE input\n- Listen for: each stroke \"talks\", dropping in pitch as it fades.",
+          "why": "The cable sends the loudness contour into the mod bus in place of noise, so each hit bends its own pitch: high at the strike, sliding down as it fades. LOUD CONT → MOD SOURCE: the loudness contour becomes a modulation source. Right-hand mod source NOISE, MOD MIX 10.\n- Mod source B NOISE\n- MOD MIX 10: the right-hand source, which the cable has replaced, and only that source.\n- OSCILLATOR MODULATION on: sends the mod bus to the oscillators’ pitch.\n- MOD DEPTH 5: a bend of a few semitones. The real drum bends about this far.\n- Patch LOUD CONT OUT to MOD SOURCE input\n- Listen for: each stroke \"talks\", dropping in pitch as it fades.",
           "set": {
             "mod.srcB": "noise",
             "mod.mix": 10,
@@ -11698,7 +11698,7 @@
         {
           "title": "Patch LOUD CONT → MOD SOURCE",
           "module": "patch",
-          "why": "The loudness contour, cabled into the mod bus, lowers the pitch slightly as the drum fades, the way a real head sags as it stops vibrating. the fading loudness bends the pitch. right-hand mod source NOISE, MOD MIX 10, OSCILLATOR MODULATION on.\n- Mod source B NOISE\n- MOD MIX 10\n- OSCILLATOR MODULATION on: the cable replaces noise as the right-hand source, and the bus goes to pitch.\n- MOD DEPTH 2.5: less than a semitone of sag. Much more and it turns into a disco tom.\n- Patch LOUD CONT OUT to MOD SOURCE input\n- Listen for: a slight downward settle in each ring.",
+          "why": "The loudness contour, cabled into the mod bus, lowers the pitch slightly as the drum fades, the way a real head sags as it stops vibrating. LOUD CONT → MOD SOURCE: the fading loudness bends the pitch. Right-hand mod source NOISE, MOD MIX 10, OSCILLATOR MODULATION on.\n- Mod source B NOISE\n- MOD MIX 10\n- OSCILLATOR MODULATION on: the cable replaces noise as the right-hand source, and the bus goes to pitch.\n- MOD DEPTH 2.5: less than a semitone of sag. Much more and it turns into a disco tom.\n- Patch LOUD CONT OUT to MOD SOURCE input\n- Listen for: a slight downward settle in each ring.",
           "set": {
             "mod.srcB": "noise",
             "mod.mix": 10,
@@ -11787,7 +11787,7 @@
         {
           "title": "A little vibrato",
           "module": "mod",
-          "why": "A section player adds a little vibrato. The LFO (low-frequency oscillator) supplies it through the mod bus. right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on. LFO RATE 5.2 (3.7 Hz), LFO shape triangle.\n- Mod source B LFO\n- MOD MIX 10\n- OSCILLATOR MODULATION on: the LFO on its own, to pitch.\n- LFO RATE 5.2 · 3.73 Hz\n- LFO wave shape Triangle: a smooth, singer-like wobble.\n- MOD DEPTH 1.5: only a fraction of a semitone.\n- Listen for: a gentle shimmer on held notes.",
+          "why": "A section player adds a little vibrato. The LFO (low-frequency oscillator) supplies it through the mod bus. Right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.\n- Mod source B LFO\n- MOD MIX 10\n- OSCILLATOR MODULATION on: the LFO on its own, to pitch.\n- LFO RATE 5.2 · 3.73 Hz: a smooth, singer-like wobble.\n- LFO wave shape Triangle\n- MOD DEPTH 1.5: only a fraction of a semitone.\n- Listen for: a gentle shimmer on held notes.",
           "set": {
             "mod.srcB": "lfo",
             "mod.mix": 10,
@@ -11935,7 +11935,7 @@
         {
           "title": "The tongue rhythm",
           "module": "mod",
-          "why": "Players pulse the vowel in a rhythm. The LFO sweeps the filter through the mod bus to do the same. right-hand mod source LFO, MOD MIX 10, FILTER MODULATION on.\n- Mod source B LFO\n- MOD MIX 10\n- Filter modulation on: the LFO alone, to the cutoff.\n- LFO RATE 3.5 · 0.91 Hz\n- LFO wave shape Triangle: about one sweep a second.\n- MOD DEPTH 6: from \"oo\" up to \"ah\" and back.\n- Listen for: \"wow-wow-wow\" in the drone.",
+          "why": "Players pulse the vowel in a rhythm. The LFO sweeps the filter through the mod bus to do the same. Right-hand mod source LFO, MOD MIX 10, FILTER MODULATION on.\n- Mod source B LFO\n- MOD MIX 10\n- Filter modulation on: the LFO alone, to the cutoff.\n- LFO RATE 3.5 · 0.91 Hz: about one sweep a second.\n- LFO wave shape Triangle\n- MOD DEPTH 6: from \"oo\" up to \"ah\" and back.\n- Listen for: \"wow-wow-wow\" in the drone.",
           "set": {
             "mod.srcB": "lfo",
             "mod.mix": 10,
@@ -12019,7 +12019,7 @@
         {
           "title": "Patch LFO (square) → LOUD CV",
           "module": "patch",
-          "why": "The square LFO, added to the loudness, cuts the sound on and off: each cut is a blade passing. chops the loudness.\n- LFO RATE 3.5 · 0.91 Hz: a slow chop, about one blade a second, to start from.\n- SUSTAIN (loudness env) 6: holds the loudness halfway, so the square can swing it fully on and fully off.\n- DECAY (loudness env) 3.5 · 460 ms\n- Patch LFO (square) to LOUD CV input\n- Listen for: a slow \"whup... whup\".",
+          "why": "The square LFO, added to the loudness, cuts the sound on and off: each cut is a blade passing. LFO (square) → LOUD CV: chops the loudness.\n- LFO RATE 3.5 · 0.91 Hz: a slow chop, about one blade a second, to start from.\n- SUSTAIN (loudness env) 6: holds the loudness halfway, so the square can swing it fully on and fully off.\n- DECAY (loudness env) 3.5 · 460 ms\n- Patch LFO (square) to LOUD CV input\n- Listen for: a slow \"whup... whup\".",
           "set": {
             "lfo.rate": 3.5,
             "aenv.sustain": 6,
@@ -12030,7 +12030,7 @@
         {
           "title": "Patch FILT CONT → LFO CV",
           "module": "patch",
-          "why": "The rising filter contour, cabled into LFO CV, speeds the LFO up as it rises, so the rotor winds up over the length of the note. the contour drives the LFO’s speed.\n- Patch FILT CONT OUT to LFO CV input\n- Listen for: the chop accelerating into a fast flutter. Let go and it winds down again as the contour falls.",
+          "why": "The rising filter contour, cabled into LFO CV, speeds the LFO up as it rises, so the rotor winds up over the length of the note. FILT CONT → LFO CV: the contour drives the LFO’s speed.\n- Patch FILT CONT OUT to LFO CV input\n- Listen for: the chop accelerating into a fast flutter. Let go and it winds down again as the contour falls.",
           "cables": [["j.filtCont", "j.lfoCv"]]
         }
       ],
@@ -12114,7 +12114,7 @@
         {
           "title": "Patch LFO (triangle) → LOUD CV",
           "module": "patch",
-          "why": "The triangle LFO, added to the loudness, makes it swell and dip: the vibraphone’s fans. pulses the loudness. LFO RATE 5.4 (4.4 Hz)\n- LFO RATE 5.4 · 4.41 Hz: a medium pulse, the motor on its usual setting.\n- Patch LFO (triangle) to LOUD CV input\n- Listen for: a gentle, regular pulse in every ringing note.",
+          "why": "The triangle LFO, added to the loudness, makes it swell and dip: the vibraphone’s fans. LFO (triangle) → LOUD CV: pulses the loudness.\n- LFO RATE 5.4 · 4.41 Hz: a medium pulse, the motor on its usual setting.\n- Patch LFO (triangle) to LOUD CV input\n- Listen for: a gentle, regular pulse in every ringing note.",
           "set": {
             "lfo.rate": 5.4
           },
@@ -12599,7 +12599,7 @@
         {
           "title": "Patch LFO (square) → FC GATE",
           "module": "patch",
-          "why": "The square LFO, cabled into the filter contour’s gate, fires a new puff on every cycle. retriggers the filter contour.\n- LFO RATE 3 · 0.60 Hz: about one puff every two seconds to start.\n- Patch LFO (square) to FC GATE input\n- Listen for: puffs repeating while you hold the key.",
+          "why": "The square LFO, cabled into the filter contour’s gate, fires a new puff on every cycle. LFO (square) → FC GATE: retriggers the filter contour.\n- LFO RATE 3 · 0.60 Hz: about one puff every two seconds to start.\n- Patch LFO (square) to FC GATE input\n- Listen for: puffs repeating while you hold the key.",
           "set": {
             "lfo.rate": 3
           },
@@ -12608,7 +12608,7 @@
         {
           "title": "Patch LOUD CONT → LFO CV",
           "module": "patch",
-          "why": "The loudness contour swells slowly and, cabled into LFO CV, speeds the LFO up as it does: the train gathers speed. the swell speeds the LFO.\n- ATTACK (loudness env) 7 · 2.2 s\n- DECAY (loudness env) 6 · 1.0 s\n- SUSTAIN (loudness env) 10: a swell of a couple of seconds, and a second of tail.\n- Patch LOUD CONT OUT to LFO CV input\n- Listen for: the puffs accelerating as the sound gets louder.",
+          "why": "The loudness contour swells slowly and, cabled into LFO CV, speeds the LFO up as it does: the train gathers speed. LOUD CONT → LFO CV: the swell speeds the LFO.\n- ATTACK (loudness env) 7 · 2.2 s\n- DECAY (loudness env) 6 · 1.0 s\n- SUSTAIN (loudness env) 10: a swell of a couple of seconds, and a second of tail.\n- Patch LOUD CONT OUT to LFO CV input\n- Listen for: the puffs accelerating as the sound gets louder.",
           "set": {
             "aenv.attack": 7,
             "aenv.decay": 6,
@@ -12691,7 +12691,7 @@
         {
           "title": "Slow vibrato",
           "module": "mod",
-          "why": "A slow, wide vibrato from the LFO. right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on. LFO RATE 4.8 (2.7 Hz), LFO shape triangle.\n- Mod source B LFO\n- MOD MIX 10\n- OSCILLATOR MODULATION on: LFO to pitch.\n- LFO RATE 4.8 · 2.68 Hz\n- LFO wave shape Triangle: a slow wobble.\n- MOD DEPTH 2: about half a semitone.\n- Listen for: a gentle, singing waver.",
+          "why": "A slow, wide vibrato from the LFO. Right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.\n- Mod source B LFO\n- MOD MIX 10\n- OSCILLATOR MODULATION on: LFO to pitch.\n- LFO RATE 4.8 · 2.68 Hz: a slow wobble.\n- LFO wave shape Triangle\n- MOD DEPTH 2: about half a semitone.\n- Listen for: a gentle, singing waver.",
           "set": {
             "mod.srcB": "lfo",
             "mod.mix": 10,
@@ -12845,7 +12845,7 @@
         {
           "title": "A slowly changing vowel",
           "module": "mod",
-          "why": "The LFO slowly moves the filter, so each call changes shape. right-hand mod source LFO, MOD MIX 10, FILTER MODULATION on.\n- Mod source B LFO\n- MOD MIX 10\n- Filter modulation on: LFO to cutoff.\n- LFO RATE 2.5 · 0.40 Hz\n- LFO wave shape Triangle: very slow.\n- MOD DEPTH 5: a wide sweep.\n- Listen for: calls that open and close.",
+          "why": "The LFO slowly moves the filter, so each call changes shape. Right-hand mod source LFO, MOD MIX 10, FILTER MODULATION on.\n- Mod source B LFO\n- MOD MIX 10\n- Filter modulation on: LFO to cutoff.\n- LFO RATE 2.5 · 0.40 Hz: very slow.\n- LFO wave shape Triangle\n- MOD DEPTH 5: a wide sweep.\n- Listen for: calls that open and close.",
           "set": {
             "mod.srcB": "lfo",
             "mod.mix": 10,
@@ -12927,7 +12927,7 @@
         {
           "title": "The pitch drop",
           "module": "mod",
-          "why": "The filter contour goes through the mod bus to pitch. left-hand mod source FILTER EG, MOD MIX 0.\n- Mod source A FILTER EG\n- MOD MIX 0: the left-hand source, the filter contour, and only that.\n- OSCILLATOR MODULATION on: to pitch.\n- MOD DEPTH 8: a drop of most of an octave.\n- Listen for: a \"boom\" with a click at the front.",
+          "why": "The filter contour goes through the mod bus to pitch. Left-hand mod source FILTER EG, MOD MIX 0.\n- Mod source A FILTER EG\n- MOD MIX 0: the left-hand source, the filter contour, and only that.\n- OSCILLATOR MODULATION on: to pitch.\n- MOD DEPTH 8: a drop of most of an octave.\n- Listen for: a \"boom\" with a click at the front.",
           "set": {
             "mod.srcA": "eg",
             "mod.mix": 0,
@@ -13164,7 +13164,7 @@
         {
           "title": "Lurching",
           "module": "mod",
-          "why": "Noise through the mod bus moves the cutoff at random, so the rumble rolls and crackles. right-hand mod source NOISE, MOD MIX 10, FILTER MODULATION on.\n- Mod source B NOISE\n- MOD MIX 10\n- Filter modulation on: noise to cutoff.\n- MOD DEPTH 5: quite wide.\n- Listen for: an uneven, rolling rumble.",
+          "why": "Noise through the mod bus moves the cutoff at random, so the rumble rolls and crackles. Right-hand mod source NOISE, MOD MIX 10, FILTER MODULATION on.\n- Mod source B NOISE\n- MOD MIX 10\n- Filter modulation on: noise to cutoff.\n- MOD DEPTH 5: quite wide.\n- Listen for: an uneven, rolling rumble.",
           "set": {
             "mod.srcB": "noise",
             "mod.mix": 10,
@@ -13256,7 +13256,7 @@
         {
           "title": "Vibrato",
           "module": "mod",
-          "why": "The LFO (low-frequency oscillator) adds vibrato through the mod bus. right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on. LFO RATE 5.3 (4.1 Hz), LFO shape triangle.\n- Mod source B LFO\n- MOD MIX 10\n- OSCILLATOR MODULATION on: the LFO alone, to pitch.\n- LFO RATE 5.3 · 4.06 Hz\n- LFO wave shape Triangle: a smooth wobble.\n- MOD DEPTH 1.8: a fraction of a semitone.\n- Listen for: a gentle, singing waver.",
+          "why": "The LFO (low-frequency oscillator) adds vibrato through the mod bus. Right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.\n- Mod source B LFO\n- MOD MIX 10\n- OSCILLATOR MODULATION on: the LFO alone, to pitch.\n- LFO RATE 5.3 · 4.06 Hz: a smooth wobble.\n- LFO wave shape Triangle\n- MOD DEPTH 1.8: a fraction of a semitone.\n- Listen for: a gentle, singing waver.",
           "set": {
             "mod.srcB": "lfo",
             "mod.mix": 10,
@@ -13500,7 +13500,7 @@
         {
           "title": "Vibrato",
           "module": "mod",
-          "why": "The LFO (low-frequency oscillator) adds vibrato through the mod bus. right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on. LFO RATE 5 (3.2 Hz), LFO shape triangle.\n- Mod source B LFO\n- MOD MIX 10\n- OSCILLATOR MODULATION on: the LFO alone, to pitch.\n- LFO RATE 5 · 3.16 Hz\n- LFO wave shape Triangle: a smooth wobble.\n- MOD DEPTH 2.8: a fraction of a semitone.\n- Listen for: a deep, wavering vibrato.",
+          "why": "The LFO (low-frequency oscillator) adds vibrato through the mod bus. Right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.\n- Mod source B LFO\n- MOD MIX 10\n- OSCILLATOR MODULATION on: the LFO alone, to pitch.\n- LFO RATE 5 · 3.16 Hz: a smooth wobble.\n- LFO wave shape Triangle\n- MOD DEPTH 2.8: a fraction of a semitone.\n- Listen for: a deep, wavering vibrato.",
           "set": {
             "mod.srcB": "lfo",
             "mod.mix": 10,
@@ -13677,7 +13677,7 @@
         {
           "title": "Vibrato",
           "module": "mod",
-          "why": "The LFO (low-frequency oscillator) adds vibrato through the mod bus. right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on. LFO RATE 5.4 (4.4 Hz), LFO shape triangle.\n- Mod source B LFO\n- MOD MIX 10\n- OSCILLATOR MODULATION on: the LFO alone, to pitch.\n- LFO RATE 5.4 · 4.41 Hz\n- LFO wave shape Triangle: a smooth wobble.\n- MOD DEPTH 2.2: a fraction of a semitone.\n- Listen for: a wide, emotional vibrato.",
+          "why": "The LFO (low-frequency oscillator) adds vibrato through the mod bus. Right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.\n- Mod source B LFO\n- MOD MIX 10\n- OSCILLATOR MODULATION on: the LFO alone, to pitch.\n- LFO RATE 5.4 · 4.41 Hz: a smooth wobble.\n- LFO wave shape Triangle\n- MOD DEPTH 2.2: a fraction of a semitone.\n- Listen for: a wide, emotional vibrato.",
           "set": {
             "mod.srcB": "lfo",
             "mod.mix": 10,
@@ -13852,7 +13852,7 @@
         {
           "title": "Vibrato",
           "module": "mod",
-          "why": "The LFO (low-frequency oscillator) adds vibrato through the mod bus. right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on. LFO RATE 6.2 (8.6 Hz), LFO shape triangle.\n- Mod source B LFO\n- MOD MIX 10\n- OSCILLATOR MODULATION on: the LFO alone, to pitch.\n- LFO RATE 6.2 · 8.56 Hz\n- LFO wave shape Triangle: a smooth wobble.\n- MOD DEPTH 1: a fraction of a semitone.\n- Listen for: the fast shimmer of a Leslie on its fast setting.",
+          "why": "The LFO (low-frequency oscillator) adds vibrato through the mod bus. Right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.\n- Mod source B LFO\n- MOD MIX 10\n- OSCILLATOR MODULATION on: the LFO alone, to pitch.\n- LFO RATE 6.2 · 8.56 Hz: a smooth wobble.\n- LFO wave shape Triangle\n- MOD DEPTH 1: a fraction of a semitone.\n- Listen for: the fast shimmer of a Leslie on its fast setting.",
           "set": {
             "mod.srcB": "lfo",
             "mod.mix": 10,
@@ -14279,7 +14279,7 @@
         {
           "title": "Vibrato",
           "module": "mod",
-          "why": "The LFO (low-frequency oscillator) adds vibrato through the mod bus. right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.\n- Mod source B LFO\n- MOD MIX 10\n- OSCILLATOR MODULATION on: the LFO alone, to pitch.\n- LFO RATE 5.6 · 5.20 Hz\n- LFO wave shape Triangle: a smooth wobble.\n- MOD DEPTH 1.6: a fraction of a semitone.\n- Listen for: a light, bubbly vibrato.",
+          "why": "The LFO (low-frequency oscillator) adds vibrato through the mod bus. Right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.\n- Mod source B LFO\n- MOD MIX 10\n- OSCILLATOR MODULATION on: the LFO alone, to pitch.\n- LFO RATE 5.6 · 5.20 Hz: a smooth wobble.\n- LFO wave shape Triangle\n- MOD DEPTH 1.6: a fraction of a semitone.\n- Listen for: a light, bubbly vibrato.",
           "set": {
             "mod.srcB": "lfo",
             "mod.mix": 10,
@@ -14447,7 +14447,7 @@
         {
           "title": "Vibrato",
           "module": "mod",
-          "why": "The LFO (low-frequency oscillator) adds vibrato through the mod bus. right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on. LFO RATE 5 (3.2 Hz), LFO shape triangle.\n- Mod source B LFO\n- MOD MIX 10\n- OSCILLATOR MODULATION on: the LFO alone, to pitch.\n- LFO RATE 5 · 3.16 Hz\n- LFO wave shape Triangle: a smooth wobble.\n- MOD DEPTH 1.2: a fraction of a semitone.\n- Listen for: a slow, ceremonial vibrato.",
+          "why": "The LFO (low-frequency oscillator) adds vibrato through the mod bus. Right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.\n- Mod source B LFO\n- MOD MIX 10\n- OSCILLATOR MODULATION on: the LFO alone, to pitch.\n- LFO RATE 5 · 3.16 Hz: a smooth wobble.\n- LFO wave shape Triangle\n- MOD DEPTH 1.2: a fraction of a semitone.\n- Listen for: a slow, ceremonial vibrato.",
           "set": {
             "mod.srcB": "lfo",
             "mod.mix": 10,
@@ -14696,7 +14696,7 @@
         {
           "title": "Vibrato",
           "module": "mod",
-          "why": "The LFO (low-frequency oscillator) adds vibrato through the mod bus. right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on. LFO RATE 5.5 (4.8 Hz), LFO shape triangle.\n- Mod source B LFO\n- MOD MIX 10\n- OSCILLATOR MODULATION on: the LFO alone, to pitch.\n- LFO RATE 5.5 · 4.79 Hz\n- LFO wave shape Triangle: a smooth wobble.\n- MOD DEPTH 1.2: a fraction of a semitone.\n- Listen for: a gentle wobble.",
+          "why": "The LFO (low-frequency oscillator) adds vibrato through the mod bus. Right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.\n- Mod source B LFO\n- MOD MIX 10\n- OSCILLATOR MODULATION on: the LFO alone, to pitch.\n- LFO RATE 5.5 · 4.79 Hz: a smooth wobble.\n- LFO wave shape Triangle\n- MOD DEPTH 1.2: a fraction of a semitone.\n- Listen for: a gentle wobble.",
           "set": {
             "mod.srcB": "lfo",
             "mod.mix": 10,
@@ -14927,7 +14927,7 @@
         {
           "title": "The wobble",
           "module": "mod",
-          "why": "The LFO swings the pitch up and down. right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on. LFO RATE 5 (3.2 Hz), LFO shape triangle.\n- Mod source B LFO\n- MOD MIX 10\n- OSCILLATOR MODULATION on: the LFO to pitch.\n- LFO RATE 5 · 3.16 Hz\n- LFO wave shape Triangle: a few wobbles a second.\n- MOD DEPTH 4: a couple of semitones each way.\n- Listen for: a regular \"woo-woo-woo\".",
+          "why": "The LFO swings the pitch up and down. Right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.\n- Mod source B LFO\n- MOD MIX 10\n- OSCILLATOR MODULATION on: the LFO to pitch.\n- LFO RATE 5 · 3.16 Hz: a few wobbles a second.\n- LFO wave shape Triangle\n- MOD DEPTH 4: a couple of semitones each way.\n- Listen for: a regular \"woo-woo-woo\".",
           "set": {
             "mod.srcB": "lfo",
             "mod.mix": 10,
@@ -14940,7 +14940,7 @@
         {
           "title": "Patch LFO (triangle) → LFO CV",
           "module": "patch",
-          "why": "The LFO’s triangle output goes back into its own rate input. As it swings up it speeds itself up; as it swings down it slows itself down. Each wobble is a different length. the LFO modulates its own speed.\n- Patch LFO (triangle) to LFO CV input\n- Listen for: the wobble rushing and dragging, like a saucer that cannot hold still.",
+          "why": "The LFO’s triangle output goes back into its own rate input. As it swings up it speeds itself up; as it swings down it slows itself down. Each wobble is a different length. LFO (triangle) → LFO CV: the LFO modulates its own speed.\n- Patch LFO (triangle) to LFO CV input\n- Listen for: the wobble rushing and dragging, like a saucer that cannot hold still.",
           "cables": [["j.lfoTri", "j.lfoCv"]]
         }
       ],
@@ -15000,7 +15000,7 @@
         {
           "title": "Patch LFO (square) → LC GATE",
           "module": "patch",
-          "why": "The square LFO fires the loudness contour once per cycle. retriggers the loudness contour.\n- LFO RATE 3.5 · 0.91 Hz: about one bounce a second to start.\n- Patch LFO (square) to LC GATE input\n- Listen for: bounces at a steady rate.",
+          "why": "The square LFO fires the loudness contour once per cycle. LFO (square) → LC GATE: retriggers the loudness contour.\n- LFO RATE 3.5 · 0.91 Hz: about one bounce a second to start.\n- Patch LFO (square) to LC GATE input\n- Listen for: bounces at a steady rate.",
           "set": {
             "lfo.rate": 3.5
           },
@@ -15009,7 +15009,7 @@
         {
           "title": "Patch FILT CONT → LFO CV",
           "module": "patch",
-          "why": "The filter contour rises slowly while the key is held. Cabled into LFO CV, it speeds up the bounces. the slow rise speeds the LFO.\n- AMOUNT OF CONTOUR 0: the contour does not move the cutoff.\n- ATTACK (filter env) 7.5 · 3.3 s\n- DECAY (filter env) 7 · 2.2 s\n- SUSTAIN (filter env) 10: a rise of about three seconds.\n- Patch FILT CONT OUT to LFO CV input\n- Listen for: the bounces closing up into a rattle, then stopping when you let go.",
+          "why": "The filter contour rises slowly while the key is held. Cabled into LFO CV, it speeds up the bounces. FILT CONT → LFO CV: the slow rise speeds the LFO.\n- AMOUNT OF CONTOUR 0: the contour does not move the cutoff.\n- ATTACK (filter env) 7.5 · 3.3 s\n- DECAY (filter env) 7 · 2.2 s\n- SUSTAIN (filter env) 10: a rise of about three seconds.\n- Patch FILT CONT OUT to LFO CV input\n- Listen for: the bounces closing up into a rattle, then stopping when you let go.",
           "set": {
             "filter.contour": 0,
             "fenv.attack": 7.5,
@@ -15084,7 +15084,7 @@
         {
           "title": "Patch LFO (square) → LC GATE",
           "module": "patch",
-          "why": "The square LFO fires a new ping on every cycle. fires the loudness contour.\n- LFO RATE 2.2 · 0.31 Hz: a ping about every three and a half seconds.\n- Patch LFO (square) to LC GATE input\n- Listen for: pings repeating in the dark.",
+          "why": "The square LFO fires a new ping on every cycle. LFO (square) → LC GATE: fires the loudness contour.\n- LFO RATE 2.2 · 0.31 Hz: a ping about every three and a half seconds.\n- Patch LFO (square) to LC GATE input\n- Listen for: pings repeating in the dark.",
           "set": {
             "lfo.rate": 2.2
           },
@@ -15135,7 +15135,7 @@
         {
           "title": "Oscillator 3 as a warble",
           "module": "mod",
-          "why": "Oscillator 3 in LO range runs far below hearing. With OSC 3 CONTROL off it ignores the keys and ticks over at a fixed rate, and the mod bus sends it to pitch. left-hand mod source OSC 3, MOD MIX 0, OSCILLATOR MODULATION on.\n- Osc 3 range LO\n- Osc 3 waveform Square\n- OSC 3 CONTROL off: a slow square, independent of the keys.\n- Osc 3 frequency 7.5 · +7.5 st: speeds it up to a fast warble, many times a second.\n- Mod source A OSC 3\n- MOD MIX 0\n- OSCILLATOR MODULATION on: Oscillator 3 alone, to pitch.\n- MOD DEPTH 4: a two-tone flip a few semitones apart.\n- Listen for: a fast two-tone trill.",
+          "why": "Oscillator 3 in LO range runs far below hearing. With OSC 3 CONTROL off it ignores the keys and ticks over at a fixed rate, and the mod bus sends it to pitch. Left-hand mod source OSC 3, MOD MIX 0, OSCILLATOR MODULATION on.\n- Osc 3 range LO\n- Osc 3 waveform Square\n- OSC 3 CONTROL off: a slow square, independent of the keys.\n- Osc 3 frequency 7.5 · +7.5 st: speeds it up to a fast warble, many times a second.\n- Mod source A OSC 3\n- MOD MIX 0\n- OSCILLATOR MODULATION on: Oscillator 3 alone, to pitch.\n- MOD DEPTH 4: a two-tone flip a few semitones apart.\n- Listen for: a fast two-tone trill.",
           "set": {
             "osc3.range": "lo",
             "osc3.wave": "sq",
@@ -15150,7 +15150,7 @@
         {
           "title": "Patch LFO (square) → LOUD CV",
           "module": "patch",
-          "why": "The LFO’s square, added to the loudness, switches the ring on and off. gates the ring.\n- LFO RATE 2.6 · 0.43 Hz: about two rings every three seconds.\n- SUSTAIN (loudness env) 5\n- ATTACK (loudness env) 0 · 3 ms\n- DECAY (loudness env) 2 · 200 ms: holds the loudness halfway, so the square swings it fully on and off.\n- Patch LFO (square) to LOUD CV input\n- Listen for: \"brrring... brrring\".",
+          "why": "The LFO’s square, added to the loudness, switches the ring on and off. LFO (square) → LOUD CV: gates the ring.\n- LFO RATE 2.6 · 0.43 Hz: about two rings every three seconds.\n- SUSTAIN (loudness env) 5\n- ATTACK (loudness env) 0 · 3 ms\n- DECAY (loudness env) 2 · 200 ms: holds the loudness halfway, so the square swings it fully on and off.\n- Patch LFO (square) to LOUD CV input\n- Listen for: \"brrring... brrring\".",
           "set": {
             "lfo.rate": 2.6,
             "aenv.sustain": 5,
@@ -15226,7 +15226,7 @@
         {
           "title": "Patch LOUD CONT → OSC 1V/OCT",
           "module": "patch",
-          "why": "The loudness contour is also a voltage. Into the pitch input it adds two octaves at the start of each shot and falls away with it. the fading loudness pulls the pitch down.\n- Patch LOUD CONT OUT to OSC 1V/OCT input\n- Listen for: \"pew\": a fast dive on every shot.",
+          "why": "The loudness contour is also a voltage. Into the pitch input it adds two octaves at the start of each shot and falls away with it. LOUD CONT → OSC 1V/OCT: the fading loudness pulls the pitch down.\n- Patch LOUD CONT OUT to OSC 1V/OCT input\n- Listen for: \"pew\": a fast dive on every shot.",
           "cables": [["j.loudCont", "j.oscCv"]]
         }
       ],
@@ -15295,7 +15295,7 @@
         {
           "title": "A pitch drop",
           "module": "mod",
-          "why": "The filter contour through the mod bus makes each beat thump downward. left-hand mod source FILTER EG, MOD MIX 0, OSCILLATOR MODULATION on.\n- Mod source A FILTER EG\n- MOD MIX 0\n- OSCILLATOR MODULATION on: filter contour to pitch.\n- MOD DEPTH 6: a few semitones of drop.\n- Listen for: a soft \"thud\".",
+          "why": "The filter contour through the mod bus makes each beat thump downward. Left-hand mod source FILTER EG, MOD MIX 0, OSCILLATOR MODULATION on.\n- Mod source A FILTER EG\n- MOD MIX 0\n- OSCILLATOR MODULATION on: filter contour to pitch.\n- MOD DEPTH 6: a few semitones of drop.\n- Listen for: a soft \"thud\".",
           "set": {
             "mod.srcA": "eg",
             "mod.mix": 0,
@@ -15373,7 +15373,7 @@
         {
           "title": "Drift and jitter",
           "module": "mod",
-          "why": "Oscillator 3 becomes a slow drift and is blended with noise on the mod bus. left-hand mod source OSC 3, right-hand mod source NOISE, MOD MIX 3.5.\n- Osc 3 range LO\n- Osc 3 waveform Triangle\n- OSC 3 CONTROL off\n- Osc 3 frequency −3 · -3 st: a very slow triangle, a few seconds per sweep.\n- Mod source A OSC 3\n- Mod source B NOISE\n- MOD MIX 3.5: mostly the drift, some noise.\n- OSCILLATOR MODULATION on\n- Filter modulation on: both pitch and filter.\n- MOD DEPTH 6.5: wide.\n- Listen for: whistles sweeping through and static flickering around them.",
+          "why": "Oscillator 3 becomes a slow drift and is blended with noise on the mod bus. Left-hand mod source OSC 3, right-hand mod source NOISE, MOD MIX 3.5.\n- Osc 3 range LO\n- Osc 3 waveform Triangle\n- OSC 3 CONTROL off\n- Osc 3 frequency −3 · -3 st: a very slow triangle, a few seconds per sweep.\n- Mod source A OSC 3\n- Mod source B NOISE\n- MOD MIX 3.5: mostly the drift, some noise.\n- OSCILLATOR MODULATION on\n- Filter modulation on: both pitch and filter.\n- MOD DEPTH 6.5: wide.\n- Listen for: whistles sweeping through and static flickering around them.",
           "set": {
             "osc3.range": "lo",
             "osc3.wave": "tri",
@@ -15437,7 +15437,7 @@
         {
           "title": "Patch MIX → MOD SOURCE",
           "module": "patch",
-          "why": "The mixer output, cabled into MOD SOURCE, replaces noise on the mod bus. Sent to pitch, the oscillators modulate themselves at audio rate, and the tone becomes clangorous. the oscillators modulate themselves. right-hand mod source NOISE, MOD MIX 10, OSCILLATOR MODULATION on. the cable, alone, to pitch.\n- Mod source B NOISE\n- MOD MIX 10\n- OSCILLATOR MODULATION on\n- MOD DEPTH 2.5: just enough to make metal. Much more and it turns to noise.\n- Patch MIX OUT to MOD SOURCE input\n- Listen for: a bright, metallic shimmer over the hum.",
+          "why": "The mixer output, cabled into MOD SOURCE, replaces noise on the mod bus. Sent to pitch, the oscillators modulate themselves at audio rate, and the tone becomes clangorous. MIX → MOD SOURCE: the oscillators modulate themselves. Right-hand mod source NOISE, MOD MIX 10, OSCILLATOR MODULATION on: the cable, alone, to pitch.\n- Mod source B NOISE\n- MOD MIX 10\n- OSCILLATOR MODULATION on\n- MOD DEPTH 2.5: just enough to make metal. Much more and it turns to noise.\n- Patch MIX OUT to MOD SOURCE input\n- Listen for: a bright, metallic shimmer over the hum.",
           "set": {
             "mod.srcB": "noise",
             "mod.mix": 10,
@@ -15685,7 +15685,7 @@
         {
           "title": "Breath",
           "module": "mod",
-          "why": "The players’ breath makes the tone waver. A slow LFO moves the filter. right-hand mod source LFO, MOD MIX 10, FILTER MODULATION on.\n- Mod source B LFO\n- MOD MIX 10\n- Filter modulation on: LFO to cutoff.\n- LFO RATE 3 · 0.60 Hz\n- LFO wave shape Triangle: slow.\n- MOD DEPTH 3.5: a gentle swell and fade in brightness.\n- Listen for: the blast slowly breathing.",
+          "why": "The players’ breath makes the tone waver. A slow LFO moves the filter. Right-hand mod source LFO, MOD MIX 10, FILTER MODULATION on.\n- Mod source B LFO\n- MOD MIX 10\n- Filter modulation on: LFO to cutoff.\n- LFO RATE 3 · 0.60 Hz: slow.\n- LFO wave shape Triangle\n- MOD DEPTH 3.5: a gentle swell and fade in brightness.\n- Listen for: the blast slowly breathing.",
           "set": {
             "mod.srcB": "lfo",
             "mod.mix": 10,
@@ -15857,7 +15857,7 @@
         {
           "title": "Vibrato",
           "module": "mod",
-          "why": "The LFO (low-frequency oscillator) adds vibrato through the mod bus. right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on. LFO RATE 5.9 (6.7 Hz), LFO shape triangle.\n- Mod source B LFO\n- MOD MIX 10\n- OSCILLATOR MODULATION on: the LFO alone, to pitch.\n- LFO RATE 5.9 · 6.67 Hz\n- LFO wave shape Triangle: a smooth wobble.\n- MOD DEPTH 2.2: how wide the vibrato is.\n- Listen for: a wide, operatic vibrato.",
+          "why": "The LFO (low-frequency oscillator) adds vibrato through the mod bus. Right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.\n- Mod source B LFO\n- MOD MIX 10\n- OSCILLATOR MODULATION on: the LFO alone, to pitch.\n- LFO RATE 5.9 · 6.67 Hz: a smooth wobble.\n- LFO wave shape Triangle\n- MOD DEPTH 2.2: how wide the vibrato is.\n- Listen for: a wide, operatic vibrato.",
           "set": {
             "mod.srcB": "lfo",
             "mod.mix": 10,
@@ -15930,7 +15930,7 @@
         {
           "title": "Vibrato",
           "module": "mod",
-          "why": "The LFO (low-frequency oscillator) adds vibrato through the mod bus. right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on. LFO RATE 5.5 (4.8 Hz), LFO shape triangle.\n- Mod source B LFO\n- MOD MIX 10\n- OSCILLATOR MODULATION on: the LFO alone, to pitch.\n- LFO RATE 5.5 · 4.79 Hz\n- LFO wave shape Triangle: a smooth wobble.\n- MOD DEPTH 2: how wide the vibrato is.\n- Listen for: a violinist’s vibrato.",
+          "why": "The LFO (low-frequency oscillator) adds vibrato through the mod bus. Right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.\n- Mod source B LFO\n- MOD MIX 10\n- OSCILLATOR MODULATION on: the LFO alone, to pitch.\n- LFO RATE 5.5 · 4.79 Hz: a smooth wobble.\n- LFO wave shape Triangle\n- MOD DEPTH 2: how wide the vibrato is.\n- Listen for: a violinist’s vibrato.",
           "set": {
             "mod.srcB": "lfo",
             "mod.mix": 10,
@@ -16007,7 +16007,7 @@
         {
           "title": "The mouth",
           "module": "mod",
-          "why": "Oscillator 3, slowed down and freed from the keys, sweeps the filter. left-hand mod source OSC 3, MOD MIX 0, FILTER MODULATION on.\n- Osc 3 range LO\n- Osc 3 waveform Triangle\n- OSC 3 CONTROL off\n- Osc 3 frequency 2 · +2 st: a slow sweep.\n- Mod source A OSC 3\n- MOD MIX 0\n- Filter modulation on: Oscillator 3 to the cutoff.\n- MOD DEPTH 5: a wide sweep of overtones.\n- Listen for: a melody of overtones over the drone.",
+          "why": "Oscillator 3, slowed down and freed from the keys, sweeps the filter. Left-hand mod source OSC 3, MOD MIX 0, FILTER MODULATION on.\n- Osc 3 range LO\n- Osc 3 waveform Triangle\n- OSC 3 CONTROL off\n- Osc 3 frequency 2 · +2 st: a slow sweep.\n- Mod source A OSC 3\n- MOD MIX 0\n- Filter modulation on: Oscillator 3 to the cutoff.\n- MOD DEPTH 5: a wide sweep of overtones.\n- Listen for: a melody of overtones over the drone.",
           "set": {
             "osc3.range": "lo",
             "osc3.wave": "tri",
@@ -16081,7 +16081,7 @@
         {
           "title": "Patch LFO (square) → FC GATE and LOUD CV",
           "module": "patch",
-          "why": "The square LFO goes to two places at once: LOUD CV switches each blast on and off, and FC GATE restarts the filter contour so every blast starts high. gates each blast. restarts the filter contour on each blast.\n- LFO RATE 3 · 0.60 Hz: a blast about every second and a half.\n- ATTACK (loudness env) 0 · 3 ms\n- DECAY (loudness env) 2 · 200 ms\n- SUSTAIN (loudness env) 5: loudness held halfway so the square switches it fully on and off.\n- Patch LFO (square) to LOUD CV input\n- Patch LFO (square) to FC GATE input\n- Listen for: \"aah... aah...\".",
+          "why": "The square LFO goes to two places at once: LOUD CV switches each blast on and off, and FC GATE restarts the filter contour so every blast starts high. LFO (square) → LOUD CV: gates each blast. LFO (square) → FC GATE: restarts the filter contour on each blast.\n- LFO RATE 3 · 0.60 Hz: a blast about every second and a half.\n- ATTACK (loudness env) 0 · 3 ms\n- DECAY (loudness env) 2 · 200 ms\n- SUSTAIN (loudness env) 5: loudness held halfway so the square switches it fully on and off.\n- Patch LFO (square) to LOUD CV input\n- Patch LFO (square) to FC GATE input\n- Listen for: \"aah... aah...\".",
           "set": {
             "lfo.rate": 3,
             "aenv.attack": 0,
@@ -16096,7 +16096,7 @@
         {
           "title": "The \"ooo-gah\" sag",
           "module": "mod",
-          "why": "The filter contour, restarted on each blast, pulls the pitch down through the mod bus. left-hand mod source FILTER EG, MOD MIX 0, OSCILLATOR MODULATION on.\n- Mod source A FILTER EG\n- MOD MIX 0\n- OSCILLATOR MODULATION on: filter contour to pitch.\n- MOD DEPTH 5: a few semitones.\n- AMOUNT OF CONTOUR 0\n- ATTACK (filter env) 2 · 200 ms\n- DECAY (filter env) 4 · 600 ms\n- SUSTAIN (filter env) 0: rises quickly, then sags over half a second; it moves only the pitch.\n- Listen for: \"aaoo-gah\": a rise and a sag in each blast.",
+          "why": "The filter contour, restarted on each blast, pulls the pitch down through the mod bus. Left-hand mod source FILTER EG, MOD MIX 0, OSCILLATOR MODULATION on.\n- Mod source A FILTER EG\n- MOD MIX 0\n- OSCILLATOR MODULATION on: filter contour to pitch.\n- MOD DEPTH 5: a few semitones.\n- AMOUNT OF CONTOUR 0\n- ATTACK (filter env) 2 · 200 ms\n- DECAY (filter env) 4 · 600 ms\n- SUSTAIN (filter env) 0: rises quickly, then sags over half a second; it moves only the pitch.\n- Listen for: \"aaoo-gah\": a rise and a sag in each blast.",
           "set": {
             "mod.srcA": "eg",
             "mod.mix": 0,
@@ -16153,7 +16153,7 @@
         {
           "title": "A chattering pitch",
           "module": "mod",
-          "why": "Oscillator 3 in LO range, freed from the keys, is a fast sawtooth LFO on the mod bus. left-hand mod source OSC 3, MOD MIX 0, OSCILLATOR MODULATION on.\n- Osc 3 range LO\n- Osc 3 waveform Sawtooth\n- OSC 3 CONTROL off\n- Osc 3 frequency 5 · +5 st: a few ramps a second.\n- Mod source A OSC 3\n- MOD MIX 0\n- OSCILLATOR MODULATION on: to pitch.\n- MOD DEPTH 7: sweeps of most of an octave.\n- Listen for: a rising, repeating \"bweep-bweep\".",
+          "why": "Oscillator 3 in LO range, freed from the keys, is a fast sawtooth LFO on the mod bus. Left-hand mod source OSC 3, MOD MIX 0, OSCILLATOR MODULATION on.\n- Osc 3 range LO\n- Osc 3 waveform Sawtooth\n- OSC 3 CONTROL off\n- Osc 3 frequency 5 · +5 st: a few ramps a second.\n- Mod source A OSC 3\n- MOD MIX 0\n- OSCILLATOR MODULATION on: to pitch.\n- MOD DEPTH 7: sweeps of most of an octave.\n- Listen for: a rising, repeating \"bweep-bweep\".",
           "set": {
             "osc3.range": "lo",
             "osc3.wave": "saw",
@@ -16168,7 +16168,7 @@
         {
           "title": "Patch LFO (square) → LOUD CV",
           "module": "patch",
-          "why": "The square LFO chops the sweep into separate bleeps. chops the sound. LFO RATE 6 (7.2 Hz)\n- LFO RATE 6 · 7.25 Hz: fast chopping.\n- SUSTAIN (loudness env) 5: loudness held halfway so the square chops fully.\n- DECAY (loudness env) 3.5 · 460 ms\n- Patch LFO (square) to LOUD CV input\n- Listen for: bleeps and bloops that never quite repeat the same way.",
+          "why": "The square LFO chops the sweep into separate bleeps. LFO (square) → LOUD CV: chops the sound.\n- LFO RATE 6 · 7.25 Hz: fast chopping.\n- SUSTAIN (loudness env) 5: loudness held halfway so the square chops fully.\n- DECAY (loudness env) 3.5 · 460 ms\n- Patch LFO (square) to LOUD CV input\n- Listen for: bleeps and bloops that never quite repeat the same way.",
           "set": {
             "lfo.rate": 6,
             "aenv.sustain": 5,
@@ -16330,7 +16330,7 @@
         {
           "title": "Vibrato",
           "module": "mod",
-          "why": "The LFO (low-frequency oscillator) adds vibrato through the mod bus. right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on. LFO RATE 5.3 (4.1 Hz), LFO shape triangle.\n- Mod source B LFO\n- MOD MIX 10\n- OSCILLATOR MODULATION on: the LFO alone, to pitch.\n- LFO RATE 5.3 · 4.06 Hz\n- LFO wave shape Triangle: a smooth wobble.\n- MOD DEPTH 1: how wide the vibrato is.\n- Listen for: a gentle string vibrato.",
+          "why": "The LFO (low-frequency oscillator) adds vibrato through the mod bus. Right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.\n- Mod source B LFO\n- MOD MIX 10\n- OSCILLATOR MODULATION on: the LFO alone, to pitch.\n- LFO RATE 5.3 · 4.06 Hz: a smooth wobble.\n- LFO wave shape Triangle\n- MOD DEPTH 1: how wide the vibrato is.\n- Listen for: a gentle string vibrato.",
           "set": {
             "mod.srcB": "lfo",
             "mod.mix": 10,
@@ -16497,7 +16497,7 @@
         {
           "title": "Vibrato",
           "module": "mod",
-          "why": "The LFO (low-frequency oscillator) adds vibrato through the mod bus. right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on. LFO RATE 6 (7.2 Hz), LFO shape triangle.\n- Mod source B LFO\n- MOD MIX 10\n- OSCILLATOR MODULATION on: the LFO alone, to pitch.\n- LFO RATE 6 · 7.25 Hz\n- LFO wave shape Triangle: a smooth wobble.\n- MOD DEPTH 1.6: how wide the vibrato is.\n- Listen for: a quick, intense vibrato.",
+          "why": "The LFO (low-frequency oscillator) adds vibrato through the mod bus. Right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.\n- Mod source B LFO\n- MOD MIX 10\n- OSCILLATOR MODULATION on: the LFO alone, to pitch.\n- LFO RATE 6 · 7.25 Hz: a smooth wobble.\n- LFO wave shape Triangle\n- MOD DEPTH 1.6: how wide the vibrato is.\n- Listen for: a quick, intense vibrato.",
           "set": {
             "mod.srcB": "lfo",
             "mod.mix": 10,
@@ -16584,7 +16584,7 @@
         {
           "title": "Vibrato",
           "module": "mod",
-          "why": "The LFO (low-frequency oscillator) adds vibrato through the mod bus. right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on. LFO RATE 5.2 (3.7 Hz), LFO shape triangle.\n- Mod source B LFO\n- MOD MIX 10\n- OSCILLATOR MODULATION on: the LFO alone, to pitch.\n- LFO RATE 5.2 · 3.73 Hz\n- LFO wave shape Triangle: a smooth wobble.\n- MOD DEPTH 2.2: how wide the vibrato is.\n- Listen for: a deep, sobbing vibrato.",
+          "why": "The LFO (low-frequency oscillator) adds vibrato through the mod bus. Right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.\n- Mod source B LFO\n- MOD MIX 10\n- OSCILLATOR MODULATION on: the LFO alone, to pitch.\n- LFO RATE 5.2 · 3.73 Hz: a smooth wobble.\n- LFO wave shape Triangle\n- MOD DEPTH 2.2: how wide the vibrato is.\n- Listen for: a deep, sobbing vibrato.",
           "set": {
             "mod.srcB": "lfo",
             "mod.mix": 10,
@@ -16673,7 +16673,7 @@
         {
           "title": "Vibrato",
           "module": "mod",
-          "why": "The LFO (low-frequency oscillator) adds vibrato through the mod bus. right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on. LFO RATE 5 (3.2 Hz), LFO shape triangle.\n- Mod source B LFO\n- MOD MIX 10\n- OSCILLATOR MODULATION on: the LFO alone, to pitch.\n- LFO RATE 5 · 3.16 Hz\n- LFO wave shape Triangle: a smooth wobble.\n- MOD DEPTH 1.4: how wide the vibrato is.\n- Listen for: a slow, gentle vibrato.",
+          "why": "The LFO (low-frequency oscillator) adds vibrato through the mod bus. Right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.\n- Mod source B LFO\n- MOD MIX 10\n- OSCILLATOR MODULATION on: the LFO alone, to pitch.\n- LFO RATE 5 · 3.16 Hz: a smooth wobble.\n- LFO wave shape Triangle\n- MOD DEPTH 1.4: how wide the vibrato is.\n- Listen for: a slow, gentle vibrato.",
           "set": {
             "mod.srcB": "lfo",
             "mod.mix": 10,
@@ -16764,7 +16764,7 @@
         {
           "title": "Vibrato",
           "module": "mod",
-          "why": "The LFO (low-frequency oscillator) adds vibrato through the mod bus. right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on. LFO RATE 5.2 (3.7 Hz), LFO shape triangle.\n- Mod source B LFO\n- MOD MIX 10\n- OSCILLATOR MODULATION on: the LFO alone, to pitch.\n- LFO RATE 5.2 · 3.73 Hz\n- LFO wave shape Triangle: a smooth wobble.\n- MOD DEPTH 1.3: how wide the vibrato is.\n- Listen for: a gentle, late vibrato.",
+          "why": "The LFO (low-frequency oscillator) adds vibrato through the mod bus. Right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.\n- Mod source B LFO\n- MOD MIX 10\n- OSCILLATOR MODULATION on: the LFO alone, to pitch.\n- LFO RATE 5.2 · 3.73 Hz: a smooth wobble.\n- LFO wave shape Triangle\n- MOD DEPTH 1.3: how wide the vibrato is.\n- Listen for: a gentle, late vibrato.",
           "set": {
             "mod.srcB": "lfo",
             "mod.mix": 10,
@@ -17081,7 +17081,7 @@
         {
           "title": "Patch LOUD CONT → CUT CV",
           "module": "patch",
-          "why": "The loudness contour is added to the cutoff, so the filter opens at the start of each note and darkens as it fades. the filter follows the loudness.\n- CUTOFF FREQUENCY −2.5 · 112 Hz: dark once the note has faded.\n- Patch LOUD CONT OUT to CUT CV input\n- Listen for: a gritty front that melts into a clean boom.",
+          "why": "The loudness contour is added to the cutoff, so the filter opens at the start of each note and darkens as it fades. LOUD CONT → CUT CV: the filter follows the loudness.\n- CUTOFF FREQUENCY −2.5 · 112 Hz: dark once the note has faded.\n- Patch LOUD CONT OUT to CUT CV input\n- Listen for: a gritty front that melts into a clean boom.",
           "set": {
             "filter.cutoff": -2.5
           },
@@ -17242,7 +17242,7 @@
         {
           "title": "Vibrato",
           "module": "mod",
-          "why": "The LFO (low-frequency oscillator) adds vibrato through the mod bus. right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on. LFO RATE 5.2 (3.7 Hz), LFO shape triangle.\n- Mod source B LFO\n- MOD MIX 10\n- OSCILLATOR MODULATION on: the LFO alone, to pitch.\n- LFO RATE 5.2 · 3.73 Hz\n- LFO wave shape Triangle: a smooth wobble.\n- MOD DEPTH 1.8: how wide the vibrato is.\n- Listen for: a slow, dramatic vibrato.",
+          "why": "The LFO (low-frequency oscillator) adds vibrato through the mod bus. Right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.\n- Mod source B LFO\n- MOD MIX 10\n- OSCILLATOR MODULATION on: the LFO alone, to pitch.\n- LFO RATE 5.2 · 3.73 Hz: a smooth wobble.\n- LFO wave shape Triangle\n- MOD DEPTH 1.8: how wide the vibrato is.\n- Listen for: a slow, dramatic vibrato.",
           "set": {
             "mod.srcB": "lfo",
             "mod.mix": 10,
@@ -17471,7 +17471,7 @@
         {
           "title": "Patch LFO (triangle) → CUT CV",
           "module": "patch",
-          "why": "The triangle LFO, added to the cutoff, makes the drone breathe in brightness. slowly opens and closes the filter.\n- LFO RATE 1.5 · 0.17 Hz: one breath every several seconds.\n- Patch LFO (triangle) to CUT CV input\n- Listen for: slow swells of brightness.",
+          "why": "The triangle LFO, added to the cutoff, makes the drone breathe in brightness. LFO (triangle) → CUT CV: slowly opens and closes the filter.\n- LFO RATE 1.5 · 0.17 Hz: one breath every several seconds.\n- Patch LFO (triangle) to CUT CV input\n- Listen for: slow swells of brightness.",
           "set": {
             "lfo.rate": 1.5
           },
@@ -17480,7 +17480,7 @@
         {
           "title": "Alive",
           "module": "mod",
-          "why": "A trace of noise on pitch keeps the drone from sounding static. right-hand mod source NOISE, MOD MIX 10, OSCILLATOR MODULATION on.\n- Mod source B NOISE\n- MOD MIX 10\n- OSCILLATOR MODULATION on: noise to pitch.\n- MOD DEPTH 0.5: tiny.\n- ATTACK (loudness env) 6 · 1.0 s\n- DECAY (loudness env) 7 · 2.2 s\n- SUSTAIN (loudness env) 10: a slow swell in.\n- Listen for: a living, breathing drone.",
+          "why": "A trace of noise on pitch keeps the drone from sounding static. Right-hand mod source NOISE, MOD MIX 10, OSCILLATOR MODULATION on.\n- Mod source B NOISE\n- MOD MIX 10\n- OSCILLATOR MODULATION on: noise to pitch.\n- MOD DEPTH 0.5: tiny.\n- ATTACK (loudness env) 6 · 1.0 s\n- DECAY (loudness env) 7 · 2.2 s\n- SUSTAIN (loudness env) 10: a slow swell in.\n- Listen for: a living, breathing drone.",
           "set": {
             "mod.srcB": "noise",
             "mod.mix": 10,
@@ -17802,7 +17802,7 @@
         {
           "title": "Patch LFO (square) → LOUD CV",
           "module": "patch",
-          "why": "The square LFO chops the loudness on and off. chops the note.\n- LFO RATE 6.3 · 9.30 Hz: about eight bursts a second.\n- Patch LFO (square) to LOUD CV input\n- Listen for: rat-a-tat stutter on every held note.",
+          "why": "The square LFO chops the loudness on and off. LFO (square) → LOUD CV: chops the note.\n- LFO RATE 6.3 · 9.30 Hz: about eight bursts a second.\n- Patch LFO (square) to LOUD CV input\n- Listen for: rat-a-tat stutter on every held note.",
           "set": {
             "lfo.rate": 6.3
           },
@@ -17893,7 +17893,7 @@
         {
           "title": "Vibrato",
           "module": "mod",
-          "why": "The LFO (low-frequency oscillator) adds vibrato through the mod bus. right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on. LFO RATE 5 (3.2 Hz), LFO shape triangle.\n- Mod source B LFO\n- MOD MIX 10\n- OSCILLATOR MODULATION on: the LFO alone, to pitch.\n- LFO RATE 5 · 3.16 Hz\n- LFO wave shape Triangle: a smooth wobble.\n- MOD DEPTH 1: how wide the vibrato is.\n- Listen for: a slight slide vibrato.",
+          "why": "The LFO (low-frequency oscillator) adds vibrato through the mod bus. Right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.\n- Mod source B LFO\n- MOD MIX 10\n- OSCILLATOR MODULATION on: the LFO alone, to pitch.\n- LFO RATE 5 · 3.16 Hz: a smooth wobble.\n- LFO wave shape Triangle\n- MOD DEPTH 1: how wide the vibrato is.\n- Listen for: a slight slide vibrato.",
           "set": {
             "mod.srcB": "lfo",
             "mod.mix": 10,
@@ -17956,7 +17956,7 @@
         {
           "title": "High-pass mute",
           "module": "filter",
-          "why": "In high-pass mode the VCF removes the lows instead of the highs. filter mode high-pass.\n- Filter mode HI: removes the body.\n- CUTOFF FREQUENCY 0.5 · 893 Hz: cuts below about 900 Hz.\n- EMPHASIS 4: a nasal buzz at the cutoff.\n- Keyboard control 1 on\n- Keyboard control 2 on: full tracking.\n- Listen for: a thin, nasal, muted tone.",
+          "why": "In high-pass mode the VCF removes the lows instead of the highs. Filter mode high-pass.\n- Filter mode HI: removes the body.\n- CUTOFF FREQUENCY 0.5 · 893 Hz: cuts below about 900 Hz.\n- EMPHASIS 4: a nasal buzz at the cutoff.\n- Keyboard control 1 on\n- Keyboard control 2 on: full tracking.\n- Listen for: a thin, nasal, muted tone.",
           "set": {
             "filter.mode": "hp",
             "filter.cutoff": 0.5,
@@ -17979,7 +17979,7 @@
         {
           "title": "Vibrato",
           "module": "mod",
-          "why": "The LFO (low-frequency oscillator) adds vibrato through the mod bus. right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on. LFO RATE 5.3 (4.1 Hz), LFO shape triangle.\n- Mod source B LFO\n- MOD MIX 10\n- OSCILLATOR MODULATION on: the LFO alone, to pitch.\n- LFO RATE 5.3 · 4.06 Hz\n- LFO wave shape Triangle: a smooth wobble.\n- MOD DEPTH 0.8: how wide the vibrato is.\n- Listen for: a very slight vibrato.",
+          "why": "The LFO (low-frequency oscillator) adds vibrato through the mod bus. Right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.\n- Mod source B LFO\n- MOD MIX 10\n- OSCILLATOR MODULATION on: the LFO alone, to pitch.\n- LFO RATE 5.3 · 4.06 Hz: a smooth wobble.\n- LFO wave shape Triangle\n- MOD DEPTH 0.8: how wide the vibrato is.\n- Listen for: a very slight vibrato.",
           "set": {
             "mod.srcB": "lfo",
             "mod.mix": 10,
@@ -18068,7 +18068,7 @@
         {
           "title": "Vibrato",
           "module": "mod",
-          "why": "The LFO (low-frequency oscillator) adds vibrato through the mod bus. right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on. LFO RATE 5.4 (4.4 Hz), LFO shape triangle.\n- Mod source B LFO\n- MOD MIX 10\n- OSCILLATOR MODULATION on: the LFO alone, to pitch.\n- LFO RATE 5.4 · 4.41 Hz\n- LFO wave shape Triangle: a smooth wobble.\n- MOD DEPTH 1: how wide the vibrato is.\n- Listen for: a gentle vibrato.",
+          "why": "The LFO (low-frequency oscillator) adds vibrato through the mod bus. Right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.\n- Mod source B LFO\n- MOD MIX 10\n- OSCILLATOR MODULATION on: the LFO alone, to pitch.\n- LFO RATE 5.4 · 4.41 Hz: a smooth wobble.\n- LFO wave shape Triangle\n- MOD DEPTH 1: how wide the vibrato is.\n- Listen for: a gentle vibrato.",
           "set": {
             "mod.srcB": "lfo",
             "mod.mix": 10,
@@ -18133,7 +18133,7 @@
         {
           "title": "Worn tape",
           "module": "mod",
-          "why": "Noise on the mod bus wobbles the pitch slightly and unevenly. right-hand mod source NOISE, MOD MIX 10, OSCILLATOR MODULATION on.\n- Mod source B NOISE\n- MOD MIX 10\n- OSCILLATOR MODULATION on: noise to pitch.\n- MOD DEPTH 1.2: a small, uneven wow.\n- ATTACK (loudness env) 4 · 600 ms\n- DECAY (loudness env) 7 · 2.2 s\n- SUSTAIN (loudness env) 6: soft in, long out, held at a level the cable can swing.\n- VOLUME (out) 9.5: up, since the cable keeps pulling the level down.\n- Listen for: a wavering, uneven pitch.",
+          "why": "Noise on the mod bus wobbles the pitch slightly and unevenly. Right-hand mod source NOISE, MOD MIX 10, OSCILLATOR MODULATION on.\n- Mod source B NOISE\n- MOD MIX 10\n- OSCILLATOR MODULATION on: noise to pitch.\n- MOD DEPTH 1.2: a small, uneven wow.\n- ATTACK (loudness env) 4 · 600 ms\n- DECAY (loudness env) 7 · 2.2 s\n- SUSTAIN (loudness env) 6: soft in, long out, held at a level the cable can swing.\n- VOLUME (out) 9.5: up, since the cable keeps pulling the level down.\n- Listen for: a wavering, uneven pitch.",
           "set": {
             "mod.srcB": "noise",
             "mod.mix": 10,
@@ -18148,7 +18148,7 @@
         {
           "title": "Patch LFO (triangle) → LOUD CV",
           "module": "patch",
-          "why": "The triangle LFO, added to the loudness, makes the loop dim and swell. swells and sinks the loudness.\n- LFO RATE 2.2 · 0.31 Hz: about one swell every three seconds.\n- Patch LFO (triangle) to LOUD CV input\n- Listen for: the phrase sinking almost out of hearing, then surfacing again.",
+          "why": "The triangle LFO, added to the loudness, makes the loop dim and swell. LFO (triangle) → LOUD CV: swells and sinks the loudness.\n- LFO RATE 2.2 · 0.31 Hz: about one swell every three seconds.\n- Patch LFO (triangle) to LOUD CV input\n- Listen for: the phrase sinking almost out of hearing, then surfacing again.",
           "set": {
             "lfo.rate": 2.2
           },
@@ -18428,7 +18428,7 @@
         {
           "title": "Vibrato",
           "module": "mod",
-          "why": "The LFO (low-frequency oscillator) adds vibrato through the mod bus. right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.\n- Mod source B LFO\n- MOD MIX 10\n- OSCILLATOR MODULATION on: the LFO alone, to pitch.\n- LFO RATE 5.6 · 5.20 Hz\n- LFO wave shape Triangle: a smooth wobble.\n- MOD DEPTH 0.8: how wide the vibrato is.\n- Listen for: a light vibrato on long notes.",
+          "why": "The LFO (low-frequency oscillator) adds vibrato through the mod bus. Right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.\n- Mod source B LFO\n- MOD MIX 10\n- OSCILLATOR MODULATION on: the LFO alone, to pitch.\n- LFO RATE 5.6 · 5.20 Hz: a smooth wobble.\n- LFO wave shape Triangle\n- MOD DEPTH 0.8: how wide the vibrato is.\n- Listen for: a light vibrato on long notes.",
           "set": {
             "mod.srcB": "lfo",
             "mod.mix": 10,
@@ -18587,7 +18587,7 @@
         {
           "title": "Vibrato",
           "module": "mod",
-          "why": "The LFO (low-frequency oscillator) adds vibrato through the mod bus. right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on. LFO RATE 6.2 (8.6 Hz), LFO shape triangle.\n- Mod source B LFO\n- MOD MIX 10\n- OSCILLATOR MODULATION on: the LFO alone, to pitch.\n- LFO RATE 6.2 · 8.56 Hz\n- LFO wave shape Triangle: a smooth wobble.\n- MOD DEPTH 1.6: how wide the vibrato is.\n- Listen for: a fast, wobbly vibrato.",
+          "why": "The LFO (low-frequency oscillator) adds vibrato through the mod bus. Right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.\n- Mod source B LFO\n- MOD MIX 10\n- OSCILLATOR MODULATION on: the LFO alone, to pitch.\n- LFO RATE 6.2 · 8.56 Hz: a smooth wobble.\n- LFO wave shape Triangle\n- MOD DEPTH 1.6: how wide the vibrato is.\n- Listen for: a fast, wobbly vibrato.",
           "set": {
             "mod.srcB": "lfo",
             "mod.mix": 10,
@@ -18734,7 +18734,7 @@
         {
           "title": "Oscillator 3 as a fast switch",
           "module": "mod",
-          "why": "Oscillator 3 at LO range, freed from the keys, is a square well above LFO speed. Through the mod bus it flips the pitch up and down. left-hand mod source OSC 3, MOD MIX 0, OSCILLATOR MODULATION on.\n- Osc 3 range LO\n- Osc 3 waveform Square\n- OSC 3 CONTROL off\n- Osc 3 frequency 7.5 · +7.5 st: flips many times a second.\n- Mod source A OSC 3\n- MOD MIX 0\n- OSCILLATOR MODULATION on: to pitch.\n- MOD DEPTH 6.5: about an octave of swing.\n- Listen for: a buzzing octave trill on every note.",
+          "why": "Oscillator 3 at LO range, freed from the keys, is a square well above LFO speed. Through the mod bus it flips the pitch up and down. Left-hand mod source OSC 3, MOD MIX 0, OSCILLATOR MODULATION on.\n- Osc 3 range LO\n- Osc 3 waveform Square\n- OSC 3 CONTROL off\n- Osc 3 frequency 7.5 · +7.5 st: flips many times a second.\n- Mod source A OSC 3\n- MOD MIX 0\n- OSCILLATOR MODULATION on: to pitch.\n- MOD DEPTH 6.5: about an octave of swing.\n- Listen for: a buzzing octave trill on every note.",
           "set": {
             "osc3.range": "lo",
             "osc3.wave": "sq",
@@ -18811,7 +18811,7 @@
         {
           "title": "The chirp",
           "module": "mod",
-          "why": "The filter contour goes to pitch through the mod bus. left-hand mod source FILTER EG, MOD MIX 0, OSCILLATOR MODULATION on.\n- Mod source A FILTER EG\n- MOD MIX 0\n- OSCILLATOR MODULATION on: the contour to pitch.\n- MOD DEPTH 6: a leap of several semitones.\n- ATTACK (filter env) 0.5 · 9 ms\n- DECAY (filter env) 2 · 200 ms\n- SUSTAIN (filter env) 0: up fast, down over about 200 ms.\n- Listen for: \"tweet\".",
+          "why": "The filter contour goes to pitch through the mod bus. Left-hand mod source FILTER EG, MOD MIX 0, OSCILLATOR MODULATION on.\n- Mod source A FILTER EG\n- MOD MIX 0\n- OSCILLATOR MODULATION on: the contour to pitch.\n- MOD DEPTH 6: a leap of several semitones.\n- ATTACK (filter env) 0.5 · 9 ms\n- DECAY (filter env) 2 · 200 ms\n- SUSTAIN (filter env) 0: up fast, down over about 200 ms.\n- Listen for: \"tweet\".",
           "set": {
             "mod.srcA": "eg",
             "mod.mix": 0,
@@ -18899,7 +18899,7 @@
         {
           "title": "Patch LFO (square) → FC GATE and LC GATE",
           "module": "patch",
-          "why": "The square LFO fires both contours on every cycle. retriggers loudness. retriggers the filter.\n- LFO RATE 6.5 · 11 Hz: about fifteen clicks a second.\n- VOLUME (out) 9: clicks are short, so a little more level.\n- Patch LFO (square) to LC GATE input\n- Patch LFO (square) to FC GATE input\n- Listen for: a rattling \"rrribbit\" on each held note.",
+          "why": "The square LFO fires both contours on every cycle. LFO (square) → LC GATE: retriggers loudness. LFO (square) → FC GATE: retriggers the filter.\n- LFO RATE 6.5 · 11 Hz: about fifteen clicks a second.\n- VOLUME (out) 9: clicks are short, so a little more level.\n- Patch LFO (square) to LC GATE input\n- Patch LFO (square) to FC GATE input\n- Listen for: a rattling \"rrribbit\" on each held note.",
           "set": {
             "lfo.rate": 6.5,
             "out.volume": 9
@@ -18967,7 +18967,7 @@
         {
           "title": "Patch LFO (square) → LC GATE",
           "module": "patch",
-          "why": "The square LFO fires the loudness on every cycle. fires each tick. LFO RATE 4.5 (2.1 Hz)\n- LFO RATE 4.5 · 2.09 Hz: about two ticks a second.\n- Patch LFO (square) to LC GATE input\n- Listen for: steady ticking.",
+          "why": "The square LFO fires the loudness on every cycle. LFO (square) → LC GATE: fires each tick.\n- LFO RATE 4.5 · 2.09 Hz: about two ticks a second.\n- Patch LFO (square) to LC GATE input\n- Listen for: steady ticking.",
           "set": {
             "lfo.rate": 4.5
           },
@@ -18976,7 +18976,7 @@
         {
           "title": "Tick and tock",
           "module": "mod",
-          "why": "Oscillator 3, slow and freed from the keys, moves the filter so alternate ticks sound different. left-hand mod source OSC 3, MOD MIX 0, FILTER MODULATION on.\n- Osc 3 range LO\n- Osc 3 waveform Square\n- OSC 3 CONTROL off\n- Osc 3 frequency −1 · -1 st: a slow square.\n- Mod source A OSC 3\n- MOD MIX 0\n- Filter modulation on: to the cutoff.\n- MOD DEPTH 4: a clear change in tone.\n- Listen for: \"tick... tock\".",
+          "why": "Oscillator 3, slow and freed from the keys, moves the filter so alternate ticks sound different. Left-hand mod source OSC 3, MOD MIX 0, FILTER MODULATION on.\n- Osc 3 range LO\n- Osc 3 waveform Square\n- OSC 3 CONTROL off\n- Osc 3 frequency −1 · -1 st: a slow square.\n- Mod source A OSC 3\n- MOD MIX 0\n- Filter modulation on: to the cutoff.\n- MOD DEPTH 4: a clear change in tone.\n- Listen for: \"tick... tock\".",
           "set": {
             "osc3.range": "lo",
             "osc3.wave": "sq",
@@ -19045,7 +19045,7 @@
         {
           "title": "Firing",
           "module": "mod",
-          "why": "Oscillator 3 as a fast flutter on pitch. left-hand mod source OSC 3, MOD MIX 0, OSCILLATOR MODULATION on.\n- Osc 3 range LO\n- Osc 3 waveform Square\n- OSC 3 CONTROL off\n- Osc 3 frequency 6 · +6 st: a fast flutter.\n- Mod source A OSC 3\n- MOD MIX 0\n- OSCILLATOR MODULATION on: to pitch.\n- MOD DEPTH 2.5: a small flutter.\n- Listen for: a chugging engine.",
+          "why": "Oscillator 3 as a fast flutter on pitch. Left-hand mod source OSC 3, MOD MIX 0, OSCILLATOR MODULATION on.\n- Osc 3 range LO\n- Osc 3 waveform Square\n- OSC 3 CONTROL off\n- Osc 3 frequency 6 · +6 st: a fast flutter.\n- Mod source A OSC 3\n- MOD MIX 0\n- OSCILLATOR MODULATION on: to pitch.\n- MOD DEPTH 2.5: a small flutter.\n- Listen for: a chugging engine.",
           "set": {
             "osc3.range": "lo",
             "osc3.wave": "sq",
@@ -19060,7 +19060,7 @@
         {
           "title": "Patch FILT CONT → OSC 1V/OCT",
           "module": "patch",
-          "why": "The filter contour adds pitch as it rises and falls. A slow attack is the rev, the release is the drop. the contour revs the pitch.\n- AMOUNT OF CONTOUR 0: the contour does not move the cutoff.\n- ATTACK (filter env) 6 · 1.0 s: a rise of about a second and a fall of about a second.\n- DECAY (filter env) 6 · 1.0 s\n- SUSTAIN (filter env) 10\n- ATTACK (loudness env) 0.5 · 9 ms\n- DECAY (loudness env) 5 · 770 ms\n- SUSTAIN (loudness env) 10: steady.\n- Patch FILT CONT OUT to OSC 1V/OCT input\n- Listen for: the engine revving up and dropping back.",
+          "why": "The filter contour adds pitch as it rises and falls. A slow attack is the rev, the release is the drop. FILT CONT → OSC 1V/OCT: the contour revs the pitch.\n- AMOUNT OF CONTOUR 0: the contour does not move the cutoff.\n- ATTACK (filter env) 6 · 1.0 s: a rise of about a second and a fall of about a second.\n- DECAY (filter env) 6 · 1.0 s\n- SUSTAIN (filter env) 10\n- ATTACK (loudness env) 0.5 · 9 ms\n- DECAY (loudness env) 5 · 770 ms\n- SUSTAIN (loudness env) 10: steady.\n- Patch FILT CONT OUT to OSC 1V/OCT input\n- Listen for: the engine revving up and dropping back.",
           "set": {
             "filter.contour": 0,
             "fenv.attack": 6,
@@ -19118,7 +19118,7 @@
         {
           "title": "Metal ring",
           "module": "filter",
-          "why": "High-pass mode with strong resonance makes the noise ring. filter mode high-pass.\n- Filter mode HI: removes the lows.\n- CUTOFF FREQUENCY 2.5 · 3.6 kHz: only the highest shimmer.\n- EMPHASIS 7.5: a strong metallic ring.\n- Keyboard control 1 on\n- Keyboard control 2 on: the ring follows the keys.\n- Listen for: a shimmering, metallic hiss.",
+          "why": "High-pass mode with strong resonance makes the noise ring. Filter mode high-pass.\n- Filter mode HI: removes the lows.\n- CUTOFF FREQUENCY 2.5 · 3.6 kHz: only the highest shimmer.\n- EMPHASIS 7.5: a strong metallic ring.\n- Keyboard control 1 on\n- Keyboard control 2 on: the ring follows the keys.\n- Listen for: a shimmering, metallic hiss.",
           "set": {
             "filter.mode": "hp",
             "filter.cutoff": 2.5,
@@ -19215,7 +19215,7 @@
         {
           "title": "Vibrato",
           "module": "mod",
-          "why": "The LFO (low-frequency oscillator) adds vibrato through the mod bus. right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on. LFO RATE 5 (3.2 Hz), LFO shape triangle.\n- Mod source B LFO\n- MOD MIX 10\n- OSCILLATOR MODULATION on: the LFO alone, to pitch.\n- LFO RATE 5 · 3.16 Hz\n- LFO wave shape Triangle: a smooth wobble.\n- MOD DEPTH 1: how wide the vibrato is.\n- Listen for: a slight waver.",
+          "why": "The LFO (low-frequency oscillator) adds vibrato through the mod bus. Right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.\n- Mod source B LFO\n- MOD MIX 10\n- OSCILLATOR MODULATION on: the LFO alone, to pitch.\n- LFO RATE 5 · 3.16 Hz: a smooth wobble.\n- LFO wave shape Triangle\n- MOD DEPTH 1: how wide the vibrato is.\n- Listen for: a slight waver.",
           "set": {
             "mod.srcB": "lfo",
             "mod.mix": 10,
@@ -19450,7 +19450,7 @@
         {
           "title": "Movement",
           "module": "mod",
-          "why": "A gentle LFO on the filter. right-hand mod source LFO, MOD MIX 10, FILTER MODULATION on. LFO RATE 4 (1.4 Hz), LFO shape triangle.\n- Mod source B LFO\n- MOD MIX 10\n- Filter modulation on: LFO to cutoff.\n- LFO RATE 4 · 1.38 Hz\n- LFO wave shape Triangle: slow.\n- MOD DEPTH 3: gentle.\n- ATTACK (loudness env) 0 · 3 ms\n- DECAY (loudness env) 3 · 350 ms\n- SUSTAIN (loudness env) 8: punchy.\n- Listen for: a bouncy, moving bass.",
+          "why": "A gentle LFO on the filter. Right-hand mod source LFO, MOD MIX 10, FILTER MODULATION on.\n- Mod source B LFO\n- MOD MIX 10\n- Filter modulation on: LFO to cutoff.\n- LFO RATE 4 · 1.38 Hz: slow.\n- LFO wave shape Triangle\n- MOD DEPTH 3: gentle.\n- ATTACK (loudness env) 0 · 3 ms\n- DECAY (loudness env) 3 · 350 ms\n- SUSTAIN (loudness env) 8: punchy.\n- Listen for: a bouncy, moving bass.",
           "set": {
             "mod.srcB": "lfo",
             "mod.mix": 10,
@@ -19679,7 +19679,7 @@
         {
           "title": "A sweeping filter",
           "module": "filter",
-          "why": "A resonant VCF slowly swept by the LFO. right-hand mod source LFO, MOD MIX 10, FILTER MODULATION on.\n- CUTOFF FREQUENCY 0.5 · 893 Hz: soft.\n- EMPHASIS 4.5: a whistling peak.\n- Mod source B LFO\n- MOD MIX 10\n- Filter modulation on: LFO to cutoff.\n- LFO RATE 3 · 0.60 Hz\n- LFO wave shape Triangle: slow.\n- MOD DEPTH 4: a wide, slow sweep.\n- Listen for: a phaser-like shimmer.",
+          "why": "A resonant VCF slowly swept by the LFO. Right-hand mod source LFO, MOD MIX 10, FILTER MODULATION on.\n- CUTOFF FREQUENCY 0.5 · 893 Hz: soft.\n- EMPHASIS 4.5: a whistling peak.\n- Mod source B LFO\n- MOD MIX 10\n- Filter modulation on: LFO to cutoff.\n- LFO RATE 3 · 0.60 Hz: slow.\n- LFO wave shape Triangle\n- MOD DEPTH 4: a wide, slow sweep.\n- Listen for: a phaser-like shimmer.",
           "set": {
             "filter.cutoff": 0.5,
             "filter.emphasis": 4.5,
@@ -19784,7 +19784,7 @@
         {
           "title": "Vibrato",
           "module": "mod",
-          "why": "The LFO (low-frequency oscillator) adds vibrato through the mod bus. right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on. LFO RATE 5.3 (4.1 Hz), LFO shape triangle.\n- Mod source B LFO\n- MOD MIX 10\n- OSCILLATOR MODULATION on: the LFO alone, to pitch.\n- LFO RATE 5.3 · 4.06 Hz\n- LFO wave shape Triangle: a smooth wobble.\n- MOD DEPTH 1.2: how wide the vibrato is.\n- Listen for: a soft vibrato.",
+          "why": "The LFO (low-frequency oscillator) adds vibrato through the mod bus. Right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.\n- Mod source B LFO\n- MOD MIX 10\n- OSCILLATOR MODULATION on: the LFO alone, to pitch.\n- LFO RATE 5.3 · 4.06 Hz: a smooth wobble.\n- LFO wave shape Triangle\n- MOD DEPTH 1.2: how wide the vibrato is.\n- Listen for: a soft vibrato.",
           "set": {
             "mod.srcB": "lfo",
             "mod.mix": 10,

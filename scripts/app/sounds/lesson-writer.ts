@@ -134,7 +134,11 @@ export function readout(def: SynthDef, id: string, v: ControlValue, values: Cont
 function jackName(def: SynthDef, id: string): string {
   const j = def.jacks.find((x) => x.id === id);
   if (!j) throw new Error(`${def.id}: no jack ${id}`);
-  return j.name ?? `${j.label} ${j.dir === 'in' ? 'input' : 'OUT'}`;
+  if (j.name) return j.name;
+  // a label that says which way already (`+ ENV OUT`, `CUTOFF IN`) is not said twice
+  const label = j.label.replace(/\s*\n\s*/g, ' ');
+  if (/\b(?:OUT|OUTPUT|IN|INPUT)$/i.test(label)) return label;
+  return `${label} ${j.dir === 'in' ? 'input' : 'OUT'}`;
 }
 
 /** The finished sounds, each step's text with its readouts. */

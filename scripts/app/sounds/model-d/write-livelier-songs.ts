@@ -22,7 +22,7 @@ import { PRESETS, SOUNDS as SPECS } from '@/scripts/app/sounds/model-d/sounds';
 import { librarySounds } from '@/scripts/app/sounds/generated';
 import { writeSounds } from '@/scripts/app/sounds/lesson-writer';
 import { writeModelDSpecs } from '@/scripts/app/sounds/model-d/spec-file';
-import { writeLibrary } from '@/scripts/app/sounds/write';
+import { writeLibrarySounds } from '@/scripts/app/sounds/write';
 import { PatternSchema, type Pattern } from '@/lib/app/sequencer/pattern';
 import { buildSong, checkHands, laneInWords, tweakNamesLane } from '@/scripts/app/sounds/lane-kit';
 import {
@@ -109,11 +109,16 @@ for (const b of built) {
   const phrase = phraseOf(b.pattern);
   b.own.bpm = phrase.bpm;
   b.own.riff = phrase.steps;
+  // the riff is the song's first loop as it plays: nothing shifts it
+  delete b.own.transpose;
   if (phrase.loop) delete b.own.loop;
   else b.own.loop = false;
 }
-// the whole library written from the specs as they now are, before any file is: a refusal leaves every file as it was
-librarySounds(modelD, { SOUNDS: SPECS, PRESETS });
+// The whole library written from the specs as they now are, before any file is: a refusal leaves every file as it
+// was. Then the specs and the library first, from what was checked here, and the batch and defaults after them.
+const library = librarySounds(modelD, { SOUNDS: SPECS, PRESETS });
+writeModelDSpecs(SPECS);
+writeLibrarySounds(modelD, library);
 
 /** No lead exists for a song written for its sound (`pattern-library.md`, Free leads, and a best guess). */
 const RULING =
@@ -183,17 +188,9 @@ execFileSync('npx', ['prettier', '--write', BATCH, DEFAULTS], {
   cwd: ROOT,
   stdio: 'ignore',
 });
-writeModelDSpecs(SPECS);
 const composed = built.filter((b) => !b.from).length;
-writeLibrary('model-d').then(
-  () => {
-    console.log(
-      `${built.length} songs written: ${composed} composed (their riffs moved), ${built.length - composed} on transcriptions`
-    );
-    process.exit(0);
-  },
-  (e: unknown) => {
-    console.error(e);
-    process.exit(1);
-  }
+console.log(
+  `${built.length} songs written: ${composed} composed (their riffs moved), ${built.length - composed} on transcriptions`
 );
+// a script that loads the definitions can otherwise stay open
+process.exit(0);

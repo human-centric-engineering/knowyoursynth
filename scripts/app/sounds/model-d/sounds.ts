@@ -2578,7 +2578,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch the square LFO into both gate inputs',
         module: 'patch',
-        why: 'Two cables let the LFO press the “key” instead of you. Normally a key press starts both contours; the gate inputs let another signal do it. the square wave goes high and low, and each time it goes high it fires the loudness contour, like a key press. the same output fires the filter contour, so every pulse also gets its bright tick. On the hardware, two cables from one jack need a stacking cable or a splitter; here you can patch the same output twice.',
+        why: 'Two cables let the LFO press the “key” instead of you. Normally a key press starts both contours; the gate inputs let another signal do it. LFO (square) → LC GATE: the square wave goes high and low, and each time it goes high it fires the loudness contour, like a key press. LFO (square) → FC GATE: the same output fires the filter contour, so every pulse also gets its bright tick. On the hardware, two cables from one jack need a stacking cable or a splitter; here you can patch the same output twice.',
         cables: [
           ['j.lfoSq', 'j.lcGate'],
           ['j.lfoSq', 'j.fcGate'],
@@ -2725,7 +2725,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch the filter contour into LFO CV',
         module: 'patch',
-        why: 'One cable makes the wobble start fast and slow down, like the real siren boxes. The filter contour is used here only as a voltage, not to move the filter. FILT CONT outputs the filter contour as a voltage whatever AMOUNT OF CONTOUR is set to. Into LFO CV it raises the LFO rate by up to three octaves.',
+        why: 'One cable makes the wobble start fast and slow down, like the real siren boxes. The filter contour is used here only as a voltage, not to move the filter. FILT CONT → LFO CV: FILT CONT outputs the filter contour as a voltage whatever AMOUNT OF CONTOUR is set to. Into LFO CV it raises the LFO rate by up to three octaves.',
         set: {
           'fenv.attack': 0,
           'fenv.decay': 7.2,
@@ -2815,7 +2815,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'mix.osc3On':
             'Oscillator 1 is on by default, so switching it off means no oscillator reaches the filter.',
-          'noise.colour':
+          'mix.noise':
             'a very small amount of noise gives the filter something to start ringing from, so the drum reaches full strength within a hit or two of loading the sound. More noise makes a rougher, less even drum.',
         },
         listen:
@@ -2885,7 +2885,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch the loudness contour into LOUD CV',
         module: 'patch',
-        why: 'One cable makes the drum punchier. LOUD CONT outputs the loudness contour as a voltage, and LOUD CV adds a voltage to the amplifier’s level. the loudness contour is added to itself at the amplifier. It opens further at the top of each hit and stays fully open a little longer.',
+        why: 'One cable makes the drum punchier. LOUD CONT outputs the loudness contour as a voltage, and LOUD CV adds a voltage to the amplifier’s level. LOUD CONT → LOUD CV: the loudness contour is added to itself at the amplifier. It opens further at the top of each hit and stays fully open a little longer.',
         cables: [['j.loudCont', 'j.loudCv']],
         listen:
           'a louder, fuller hit. Pull the cable out and play again to hear the kick go thinner and quieter.',
@@ -3032,7 +3032,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch the tremolo',
         module: 'patch',
-        why: 'Tremolo is a regular change in loudness, not pitch. The mod bus cannot reach the amplifier, so a cable does it. The LFO (low-frequency oscillator) is the slow wave that makes the pulse. the triangle LFO voltage is added to the loudness contour, so the level swings from near silence to well above normal. The cable is always full depth; there is no amount knob on this path.',
+        why: 'Tremolo is a regular change in loudness, not pitch. The mod bus cannot reach the amplifier, so a cable does it. The LFO (low-frequency oscillator) is the slow wave that makes the pulse. LFO (triangle) → LOUD CV: the triangle LFO voltage is added to the loudness contour, so the level swings from near silence to well above normal. The cable is always full depth; there is no amount knob on this path.',
         set: {
           'lfo.rate': 5.6,
         },
@@ -3457,7 +3457,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc1.range':
             'a nearly pure tone, like a drum skin, at about 196 Hz on the G the riff uses.',
-          'osc2.freq': 'an octave up, adding a ringing, tighter quality.',
+          'osc2.range': 'an octave up, adding a ringing, tighter quality.',
           'mix.osc2On': 'low levels, leaving room for the noise.',
         },
         listen:
@@ -3503,7 +3503,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A bright crack that closes quickly',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is a low-pass: it removes what is above the cutoff. The filter contour (Moog’s name for the filter envelope) gives the hit a bright crack. CUTOFF 3.4 (about 6.5 kHz)',
+        why: 'The VCF (voltage-controlled filter) is a low-pass: it removes what is above the cutoff. The filter contour (Moog’s name for the filter envelope) gives the hit a bright crack.',
         set: {
           'filter.cutoff': 3.4,
           'filter.emphasis': 1,
@@ -3684,7 +3684,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch the square LFO into LC GATE',
         module: 'patch',
-        why: 'One cable makes the hats play themselves. The gate input lets the LFO act as a key press for the loudness contour. each time the square wave goes high it fires the loudness contour, so the hat repeats eight times a second with no hands. The gate works with no key held, so the hats keep running until you pull the cable or load another sound.',
+        why: 'One cable makes the hats play themselves. The gate input lets the LFO act as a key press for the loudness contour. LFO (square) → LC GATE: each time the square wave goes high it fires the loudness contour, so the hat repeats eight times a second with no hands. The gate works with no key held, so the hats keep running until you pull the cable or load another sound.',
         cables: [['j.lfoSq', 'j.lcGate']],
         listen:
           'a steady run of sixteenth hats. Change keys and the hat tone changes, because keyboard tracking moves the filter. If you lengthen loudness DECAY past one LFO cycle, the ticks join up.',
@@ -3944,7 +3944,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc1.range': 'the normal playing octave; a nearly pure tone, like a drum skin.',
           'mix.osc1On': 'one strong tone into the filter.',
-          'noise.colour':
+          'mix.noise':
             'a small amount of deeper, softer noise for the stick. At 0 the tom is smooth and sounds more like a bass note.',
         },
         listen:
@@ -4298,7 +4298,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch the filter contour into pitch',
         module: 'patch',
-        why: 'One cable sends the filter contour straight to pitch, further than the mod bus can reach (its limit is fourteen semitones). the contour is added to the keyboard pitch at full strength, which on this panel is two octaves at the top of the contour and nothing once it has died away. There is no amount knob on the cable; filter DECAY sets how long the fall takes.',
+        why: 'One cable sends the filter contour straight to pitch, further than the mod bus can reach (its limit is fourteen semitones). FILT CONT → OSC 1V/OCT: the contour is added to the keyboard pitch at full strength, which on this panel is two octaves at the top of the contour and nothing once it has died away. There is no amount knob on the cable; filter DECAY sets how long the fall takes.',
         cables: [['j.filtCont', 'j.oscCv']],
         listen:
           'the plain “dm” becoming “pew”. Raise filter SUSTAIN to 5 and a held note stops an octave sharp; add filter ATTACK and the pitch swoops up before it falls.',
@@ -4381,7 +4381,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc1.range':
             'an octave below the usual 8’ (footage comes from organ pipes). The square gives the hollow, rounded top; a saw here would be buzzier and more ordinary.',
-          'osc2.freq': 'one octave lower, in tune. It adds weight without adding brightness.',
+          'osc2.range': 'one octave lower, in tune. It adds weight without adding brightness.',
           'mix.osc2':
             'equal levels, so the triangle’s weight balances the square’s edge. OSC 3 stays off.',
         },
@@ -4596,7 +4596,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch MIX into CUT CV',
         module: 'patch',
-        why: 'The MIX jack carries the raw oscillators before the filter. Patched into CUT CV, it moves the cutoff up and down once per cycle of the wave, far too fast to hear as a sweep. The filter reshapes each cycle instead, adding a hard, rasping edge the knobs alone do not give. there is no amount knob on the cable. With Oscillator 1 at 8 the sawtooth swings the cutoff about three octaves either way; at 4 the grit is mild.',
+        why: 'The MIX jack carries the raw oscillators before the filter. Patched into CUT CV, it moves the cutoff up and down once per cycle of the wave, far too fast to hear as a sweep. The filter reshapes each cycle instead, adding a hard, rasping edge the knobs alone do not give. MIX → CUT CV: there is no amount knob on the cable. With Oscillator 1 at 8 the sawtooth swings the cutoff about three octaves either way; at 4 the grit is mild.',
         set: {
           'out.volume': 9,
         },
@@ -4690,7 +4690,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc1.range': 'the normal playing octave, bright and full.',
-          'osc3.freq': 'same pitch, slightly sharp, for a reedy edge and slow beating.',
+          'osc2.range': 'same pitch, slightly sharp, for a reedy edge and slow beating.',
           'osc3.range':
             'an octave below (footage comes from organ pipes; longer is lower), slightly flat, putting back the weight the resonance will take away.',
           'mix.osc3': 'the upper saw leads.',
@@ -4983,7 +4983,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc1.range':
             'two roots an octave below 8’, a few cents apart for slow beating. More detune makes the swirl faster.',
-          'osc3.freq':
+          'osc3.range':
             'an octave up plus seven semitones, a fifth. 5 gives a fourth; 0 a plain octave.',
           'osc3.kbd': 'Oscillator 3 follows the keys, so the fifth moves with the root.',
           'mix.osc3': 'the fifth sits under the roots.',
@@ -5899,7 +5899,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch the square LFO into FC GATE',
         module: 'patch',
-        why: 'A cable makes the LFO re-fire the filter contour. Each time the square wave goes high, the filter contour starts again as if you had pressed a new key, while loudness is left alone. Cable LFO (square) → FC GATE. FC GATE is the filter contour’s gate input. The square LFO switches it on and off four times a second.',
+        why: 'A cable makes the LFO re-fire the filter contour. Each time the square wave goes high, the filter contour starts again as if you had pressed a new key, while loudness is left alone. Cable LFO (square) → FC GATE: FC GATE is the filter contour’s gate input. The square LFO switches it on and off four times a second.',
         cables: [['j.lfoSq', 'j.fcGate']],
         listen:
           'hold a key and the “wub” now repeats four times a second while the level stays steady. The pulse keeps the LFO’s time, not yours: a new note joins the pulse that is already running. Change LFO RATE to speed it up or slow it down.',
@@ -5907,7 +5907,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch the filter contour into LOUD CV',
         module: 'patch',
-        why: 'A second cable sends the filter contour to the loudness as well, so every pulse gets louder as well as brighter. Loudness sustain comes down to leave room for it. Cable FILT CONT → LOUD CV. FILT CONT is the filter contour as a voltage; LOUD CV is the loudness control input. The contour now pushes the level up on each pulse, whatever AMOUNT OF CONTOUR is set to.',
+        why: 'A second cable sends the filter contour to the loudness as well, so every pulse gets louder as well as brighter. Loudness sustain comes down to leave room for it. Cable FILT CONT → LOUD CV: FILT CONT is the filter contour as a voltage; LOUD CV is the loudness control input. The contour now pushes the level up on each pulse, whatever AMOUNT OF CONTOUR is set to.',
         set: {
           'aenv.sustain': 4,
         },
@@ -6210,7 +6210,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Send the contour to pitch',
         module: 'mod',
-        why: 'The mod bus sends the same filter contour to oscillator pitch. For the moment every note starts on the key and bends up two semitones sharp, so the riff is in the wrong key. MOD DEPTH 3.8.',
+        why: 'The mod bus sends the same filter contour to oscillator pitch. For the moment every note starts on the key and bends up two semitones sharp, so the riff is in the wrong key.',
         set: {
           'mod.srcA': 'eg',
           'mod.mix': 0,
@@ -6593,7 +6593,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Light vibrato',
         module: 'mod',
-        why: 'The LFO (low-frequency oscillator, a slow wave that moves other controls) adds a light vibrato to pitch. LFO shape triangle, RATE about 6.1 Hz.',
+        why: 'The LFO (low-frequency oscillator, a slow wave that moves other controls) adds a light vibrato to pitch.',
         set: {
           'mod.srcB': 'lfo',
           'mod.mix': 10,
@@ -6950,7 +6950,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch the triangle LFO into OSC 1V/OCT',
         module: 'patch',
-        why: 'A cable sends the same LFO to oscillator pitch. It reaches much further than the mod bus can: two octaves either way. Cable LFO (triangle) → OSC 1V/OCT. OSC 1V/OCT is the pitch control input, added to the keyboard. The LFO drops the pitch two octaves at the bottom of each cycle and raises it two at the top. There is no amount knob on the cable, so the sweep is always four octaves; the key you hold sets its centre.',
+        why: 'A cable sends the same LFO to oscillator pitch. It reaches much further than the mod bus can: two octaves either way. Cable LFO (triangle) → OSC 1V/OCT: OSC 1V/OCT is the pitch control input, added to the keyboard. The LFO drops the pitch two octaves at the bottom of each cycle and raises it two at the top. There is no amount knob on the cable, so the sweep is always four octaves; the key you hold sets its centre.',
         cables: [['j.lfoTri', 'j.oscCv']],
         listen:
           'the tones and the swoosh now climbing and falling together, with the beating speeding up at the top and slowing at the bottom. Pull the cable to hear the tones stop.',
@@ -7086,7 +7086,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch the loudness contour into pitch',
         module: 'patch',
-        why: 'One cable makes the pitch follow the loudness. This is the swoop. Cable LOUD CONT → OSC 1V/OCT. LOUD CONT outputs the loudness contour as a voltage, and OSC 1V/OCT adds it to the pitch. The note starts on the key, climbs two octaves as it gets louder, and falls back as it fades. There is no amount knob, so full swoops are always two octaves.',
+        why: 'One cable makes the pitch follow the loudness. This is the swoop. Cable LOUD CONT → OSC 1V/OCT: LOUD CONT outputs the loudness contour as a voltage, and OSC 1V/OCT adds it to the pitch. The note starts on the key, climbs two octaves as it gets louder, and falls back as it fades. There is no amount knob, so full swoops are always two octaves.',
         cables: [['j.loudCont', 'j.oscCv']],
         listen:
           '“whoo-OOP-ow” on every press. Short presses let go before the top and only get part of the way up; compare them with long presses. With SUSTAIN raised to 5, a held note would settle an octave above the key.',
@@ -7173,7 +7173,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Make the filter ring and track the keys',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is pushed into self-oscillation: with EMPHASIS at 10 it feeds back so strongly that it rings at its cutoff as a sine wave. With full key tracking you can play it like an oscillator. CUTOFF −0.3 (about 520 Hz)',
+        why: 'The VCF (voltage-controlled filter) is pushed into self-oscillation: with EMPHASIS at 10 it feeds back so strongly that it rings at its cutoff as a sine wave. With full key tracking you can play it like an oscillator.',
         set: {
           'filter.mode': 'lp',
           'filter.cutoff': -0.28,
@@ -7355,7 +7355,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Send it to pitch',
         module: 'mod',
-        why: 'The mod bus carries the square wave to pitch and filter. The note now jumps between two pitches, though neither is the key you hold yet. OSCILLATOR MOD on: pitch jumps two and a half semitones above the key and two and a half below, a fourth apart. Filter mod on: the same square moves the cutoff about three quarters of an octave, so the upper note is always brighter, like an accent. MOD DEPTH 4.2.',
+        why: 'The mod bus carries the square wave to pitch and filter. The note now jumps between two pitches, though neither is the key you hold yet. OSCILLATOR MOD on: pitch jumps two and a half semitones above the key and two and a half below, a fourth apart. Filter mod on: the same square moves the cutoff about three quarters of an octave, so the upper note is always brighter, like an accent.',
         set: {
           'mod.srcA': 'osc3',
           'mod.mix': 0,
@@ -7415,7 +7415,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch the triangle LFO into CUT CV',
         module: 'patch',
-        why: 'The mod bus is busy with Oscillator 3, so a cable brings in the LFO to sweep the filter slowly with no hands. Cable LFO (triangle) → CUT CV. CUT CV adds a voltage to the cutoff knob. Through it the triangle moves the cutoff five octaves either way, with no amount knob.',
+        why: 'The mod bus is busy with Oscillator 3, so a cable brings in the LFO to sweep the filter slowly with no hands. Cable LFO (triangle) → CUT CV: CUT CV adds a voltage to the cutoff knob. Through it the triangle moves the cutoff five octaves either way, with no amount knob.',
         set: {
           'lfo.rate': 1.2,
         },
@@ -7582,7 +7582,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two mod sources at once',
         module: 'mod',
-        why: 'The mod bus carries two sources at once here. The slow filter contour drags the pitch upward, and the LFO (low-frequency oscillator) adds a waver on top. both move pitch and cutoff.',
+        why: 'The mod bus carries two sources at once here. The slow filter contour drags the pitch upward, and the LFO (low-frequency oscillator) adds a waver on top. Both move pitch and cutoff.',
         set: {
           'mod.srcA': 'eg',
           'mod.srcB': 'lfo',
@@ -8059,7 +8059,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A slow vibrato to start from',
         module: 'mod',
-        why: 'The LFO (low-frequency oscillator, a slow wave that moves other controls) adds vibrato to pitch. It is set slow on purpose, because the next step will speed it up. OSCILLATOR MOD on: the bus goes to pitch. LFO shape triangle, RATE about 1.2 Hz.',
+        why: 'The LFO (low-frequency oscillator, a slow wave that moves other controls) adds vibrato to pitch. It is set slow on purpose, because the next step will speed it up. OSCILLATOR MOD on: the bus goes to pitch.',
         set: {
           'mod.toOsc': true,
           'mod.srcB': 'lfo',
@@ -8078,7 +8078,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch the loudness contour into LFO CV',
         module: 'patch',
-        why: 'A cable lets the loudness contour set the LFO speed, so the vibrato speeds up as the note swells and slows as it fades, the way a player leans into a long note. Cable LOUD CONT → LFO CV. LOUD CONT is the loudness contour as a voltage; LFO CV controls the LFO rate. A full-level contour raises the rate by three octaves, up to eight times as fast. There is no depth knob: LFO RATE and loudness SUSTAIN set the amounts.',
+        why: 'A cable lets the loudness contour set the LFO speed, so the vibrato speeds up as the note swells and slows as it fades, the way a player leans into a long note. Cable LOUD CONT → LFO CV: LOUD CONT is the loudness contour as a voltage; LFO CV controls the LFO rate. A full-level contour raises the rate by three octaves, up to eight times as fast. There is no depth knob: LFO RATE and loudness SUSTAIN set the amounts.',
         cables: [['j.loudCont', 'j.lfoCv']],
         listen:
           'the vibrato running from about 1.2 Hz up to about 9 Hz at the peak, relaxing to about 5 Hz at the sustain level, then slowing right down as the note fades. Pull the cable to hear the steady slow waver again.',
@@ -8651,7 +8651,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Set the LFO to the tempo',
         module: 'lfo',
-        why: 'The LFO (low-frequency oscillator, a repeating wave) is set to the tempo of the pulses. Nothing changes yet, because it is not connected. LFO RATE 6.1 (about 7.9 Hz)',
+        why: 'The LFO (low-frequency oscillator, a repeating wave) is set to the tempo of the pulses. Nothing changes yet, because it is not connected.',
         set: {
           'lfo.rate': 6.1,
         },
@@ -8663,7 +8663,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch the square LFO into CUT CV',
         module: 'patch',
-        why: 'A cable turns the filter into a gate. The square LFO swings the cutoff so far that half of each cycle is silent. Cable LFO (square) → CUT CV. CUT CV adds a voltage to the cutoff, with no depth knob. The square sits at full positive for half a cycle and full negative for the other half, so the cutoff jumps between about 2.2 kHz and about 2 Hz.',
+        why: 'A cable turns the filter into a gate. The square LFO swings the cutoff so far that half of each cycle is silent. Cable LFO (square) → CUT CV: CUT CV adds a voltage to the cutoff, with no depth knob. The square sits at full positive for half a cycle and full negative for the other half, so the cutoff jumps between about 2.2 kHz and about 2 Hz.',
         cables: [['j.lfoSq', 'j.cutCv']],
         listen:
           'hold a key and hear even sixteenth-note pulses of bass with silence between them. Raise CUTOFF above about 0 and the gaps start to fill in.',
@@ -8835,7 +8835,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Light vibrato',
         module: 'mod',
-        why: 'The LFO (low-frequency oscillator, a slow wave that moves other controls) adds a light vibrato so long notes do not sound frozen. OSCILLATOR MOD on: the mod bus goes to pitch. LFO shape triangle, RATE about 4.8 Hz.',
+        why: 'The LFO (low-frequency oscillator, a slow wave that moves other controls) adds a light vibrato so long notes do not sound frozen. OSCILLATOR MOD on: the mod bus goes to pitch.',
         set: {
           'mod.toOsc': true,
           'mod.srcB': 'lfo',
@@ -9143,7 +9143,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch the loudness contour into CUT CV',
         module: 'patch',
-        why: 'A cable makes the loudness contour open the filter too, so brightness and loudness rise and fall together. Cable LOUD CONT → CUT CV. LOUD CONT is the loudness contour as a voltage; CUT CV adds it to the cutoff. At full level it moves the cutoff five octaves, from 46 Hz to about 1.5 kHz. At SUSTAIN 7 it holds three and a half octaves up, about 520 Hz. There is no depth knob, so CUTOFF and loudness SUSTAIN set the tone.',
+        why: 'A cable makes the loudness contour open the filter too, so brightness and loudness rise and fall together. Cable LOUD CONT → CUT CV: LOUD CONT is the loudness contour as a voltage; CUT CV adds it to the cutoff. At full level it moves the cutoff five octaves, from 46 Hz to about 1.5 kHz. At SUSTAIN 7 it holds three and a half octaves up, about 520 Hz. There is no depth knob, so CUTOFF and loudness SUSTAIN set the tone.',
         cables: [['j.loudCont', 'j.cutCv']],
         listen:
           'the brightness arriving with the loudness, easing back, and closing as the note fades. Pull the cable and the note goes back to a dull hum.',
@@ -9460,7 +9460,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch the square LFO into LOUD CV',
         module: 'patch',
-        why: 'A cable switches the amplifier on and off 74 times a second. The Model D has no ring modulator, but this gets a similar clang. Cable LFO (square) → LOUD CV. LOUD CV adds a voltage to the loudness contour. The square is fully positive for half its cycle and fully negative for the other half, so the amplifier is pushed wide open, then shut. That adds new tones 74 Hz above and below every harmonic of the note, outside its own harmonic series.',
+        why: 'A cable switches the amplifier on and off 74 times a second. The Model D has no ring modulator, but this gets a similar clang. Cable LFO (square) → LOUD CV: LOUD CV adds a voltage to the loudness contour. The square is fully positive for half its cycle and fully negative for the other half, so the amplifier is pushed wide open, then shut. That adds new tones 74 Hz above and below every harmonic of the note, outside its own harmonic series.',
         cables: [['j.lfoSq', 'j.loudCv']],
         listen:
           'a rough, metallic clang instead of tremolo. The LFO does not follow the keys, so the clang differs on every note: smoother where the note lines up with 74 Hz, harsher where it does not. Sweep LFO RATE to hear it change.',
@@ -10459,7 +10459,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc2.freq': 0.05,
         },
         notes: {
-          'osc2.range':
+          'osc1.range':
             'footage comes from organ pipes, and 4’ is an octave above the 8’ you start on. That lifts the line into lead territory, above most of a mix.',
           'osc1.wave':
             'a Moog speciality, a triangle with a little sawtooth edge. Softer than a saw, brighter than a triangle.',
@@ -10521,7 +10521,7 @@ export const SOUNDS: SoundSpec[] = [
           'env.filterDecay': true,
         },
         notes: {
-          'filter.cutoff':
+          'filter.mode':
             'low-pass, resting low, so notes start muted. Turning this up by hand over a phrase is the main performance move.',
           'filter.emphasis':
             'Moog’s name for resonance, a boost at the cutoff. A little gives the opening a slight vocal edge.',
@@ -11304,7 +11304,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'mix.noiseOn': 'every oscillator is out of the mixer, so noise is the only source.',
-          'noise.colour':
+          'mix.noise':
             'full level, bright and hissy. Pink would give a deeper, heavier wave, but its extra low end leaks through the shut filter as a faint rumble after you let go.',
           'out.volume':
             'the main output is raised because noise through a low filter is much quieter than an oscillator.',
@@ -11329,7 +11329,7 @@ export const SOUNDS: SoundSpec[] = [
           'env.filterDecay': true,
         },
         notes: {
-          'filter.cutoff':
+          'filter.mode':
             'fully left, so the filter is shut when no key is down. That matters later, because the LFO keeps opening the amplifier either way.',
           'fenv.sustain':
             'lifts the cutoff about five and a half octaves to around 900 Hz and holds it there while the key is down. Lower the amount for surf heard from further away.',
@@ -11387,7 +11387,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch the same LFO to loudness',
         module: 'patch',
-        why: 'A cable sends the same LFO to loudness. The mod bus has no route to the amplifier, so the patch point fills the gap and the wave gets louder as it gets brighter. the triangle LFO voltage is added to the loudness contour, always at full depth (MOD DEPTH does not affect the cable). At the top of its cycle the level is well above the sustain; at the bottom the sum drops below zero and the amplifier shuts. That is the pause between waves. Both routes come from one LFO, so the wave is always brightest when it is loudest.',
+        why: 'A cable sends the same LFO to loudness. The mod bus has no route to the amplifier, so the patch point fills the gap and the wave gets louder as it gets brighter. LFO (triangle) → LOUD CV: the triangle LFO voltage is added to the loudness contour, always at full depth (MOD DEPTH does not affect the cable). At the top of its cycle the level is well above the sustain; at the bottom the sum drops below zero and the amplifier shuts. That is the pause between waves. Both routes come from one LFO, so the wave is always brightest when it is loudest.',
         cables: [['j.lfoTri', 'j.loudCv']],
         listen:
           'hold a key. Each wave swells, peaks bright, sinks back, then there is silence before the next. Raise loudness SUSTAIN to shorten the pause.',
@@ -11490,7 +11490,7 @@ export const SOUNDS: SoundSpec[] = [
           'filter.kbd2': false,
         },
         notes: {
-          'filter.cutoff':
+          'filter.mode':
             'more than three octaves below the tone. Raise it and sound leaks through between chirps.',
           'filter.emphasis': 'Moog’s name for resonance. None, so the filter does not ring.',
           'filter.contour': 'the filter envelope (Moog calls it a contour) does nothing.',
@@ -11865,7 +11865,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'mod.toFilter': 'the wobble goes to pitch only.',
           'mod.mix': 'fully right uses only the LFO.',
-          'lfo.rate': 'a smooth vibrato at a natural playing speed.',
+          'lfo.shape': 'a smooth vibrato at a natural playing speed.',
           'mod.depth': 'about a seventh of a semitone each way. The mod wheel adds more.',
           'ctl.glide': 'a short slide between notes, like a player shifting position.',
         },
@@ -11975,7 +11975,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'mix.osc1': 'the sawtooth is in front.',
-          'noise.colour':
+          'mix.noiseOn':
             'the air moving through the instrument. Pink is softer than white. At 3 it is just inside the tone; past about 5 the player sounds out of breath.',
         },
         listen: 'switch NOISE off and back on. You should notice it only when you take it away.',
@@ -11992,7 +11992,7 @@ export const SOUNDS: SoundSpec[] = [
           'filter.kbd2': true,
         },
         notes: {
-          'filter.cutoff':
+          'filter.mode':
             'just above the notes. Lower it for a darker, breathier tenor; raise it and the tone gets hard and edgy.',
           'filter.emphasis':
             'Moog’s name for resonance, a boost at the cutoff. Below 2 it sounds like a generic lead; above 6 it turns thin and whistly.',
@@ -12359,7 +12359,7 @@ export const SOUNDS: SoundSpec[] = [
           'filter.kbd2': true,
         },
         notes: {
-          'filter.cutoff':
+          'filter.mode':
             'lower it towards −1.5 for the dark bottom of the instrument; past 1.5 the tone gets hard and buzzy.',
           'filter.emphasis':
             'Moog’s name for resonance. Kept low: a clarinet has no strong peak, and adding one pushes it towards an oboe.',
@@ -12392,7 +12392,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A soft front and a clean stop',
         module: 'amp',
-        why: 'The loudness contour shapes volume, the job the VCA (voltage-controlled amplifier) envelope does on other synths. Soft front, clean stop. ATTACK 1.2 (34 ms)',
+        why: 'The loudness contour shapes volume, the job the VCA (voltage-controlled amplifier) envelope does on other synths. Soft front, clean stop.',
         set: {
           'aenv.attack': 1.15,
           'aenv.decay': 1.9,
@@ -12540,7 +12540,7 @@ export const SOUNDS: SoundSpec[] = [
           'filter.kbd2': true,
         },
         notes: {
-          'filter.cutoff':
+          'filter.mode':
             'keeps the tone dark. Past 0.5 the reed buzz takes over and it stops sounding like a bassoon.',
           'filter.emphasis':
             'Moog’s name for resonance, a boost at the cutoff. It gives the reed a slight honk. Below 1.5 it goes soft and horn-like; past 5 it turns nasal and thin, closer to an oboe.',
@@ -12552,7 +12552,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A soft front to each note',
         module: 'env',
-        why: 'The filter contour (Moog’s word for envelope) lets each note find its tone rather than arriving fully formed. ATTACK 1.6 (90 ms)',
+        why: 'The filter contour (Moog’s word for envelope) lets each note find its tone rather than arriving fully formed.',
         set: {
           'filter.contour': 2.4,
           'fenv.attack': 1.62,
@@ -12734,7 +12734,7 @@ export const SOUNDS: SoundSpec[] = [
           'filter.kbd2': true,
         },
         notes: {
-          'filter.cutoff':
+          'filter.mode':
             'lower it and the tone goes muffled and the chiff is swallowed; raise it and noise leaks into the held note.',
           'filter.emphasis': 'Moog’s name for resonance. Just a trace.',
           'filter.kbd1':
@@ -12766,7 +12766,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Breath, not a key press',
         module: 'amp',
-        why: 'The loudness contour shapes volume, the job the VCA (voltage-controlled amplifier) envelope does on other synths. The note is blown on, not struck. ATTACK 1.1 (27 ms)',
+        why: 'The loudness contour shapes volume, the job the VCA (voltage-controlled amplifier) envelope does on other synths. The note is blown on, not struck.',
         set: {
           'aenv.attack': 1.05,
           'aenv.decay': 1.7,
@@ -12990,7 +12990,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'mix.osc3On': 'all three oscillators out of the mixer.',
-          'noise.colour':
+          'mix.noiseOn':
             'only a trace, to start the ringing. More and you hear the noise itself as a hiss on each hit.',
         },
         listen: 'very little yet. A faint hiss while a key is held.',
@@ -13368,7 +13368,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'mix.osc3On': 'all three oscillators out of the mixer.',
-          'noise.colour': 'a trace, just enough to start the ringing.',
+          'mix.noiseOn': 'a trace, just enough to start the ringing.',
         },
         listen: 'a faint hiss while a key is held.',
       },
@@ -15101,7 +15101,7 @@ export const SOUNDS: SoundSpec[] = [
           'env.filterDecay': true,
         },
         notes: {
-          'filter.cutoff': 'the resting brightness.',
+          'filter.mode': 'the resting brightness.',
           'filter.kbd1': 'full tracking, so high and low notes have the same colour.',
           'filter.emphasis':
             'Moog’s name for resonance. It makes the filter ring a little. Above 7 it starts to whistle on top of the note.',
@@ -15279,8 +15279,7 @@ export const SOUNDS: SoundSpec[] = [
           'env.filterDecay': true,
         },
         notes: {
-          'filter.cutoff':
-            'the growl between barks. Raise it for a brighter, more guitar-like tone.',
+          'filter.mode': 'the growl between barks. Raise it for a brighter, more guitar-like tone.',
           'filter.emphasis': 'Moog’s name for resonance. A little gives the bark a vocal edge.',
           'filter.kbd1': 'a third of tracking.',
           'filter.contour': 'opens about three octaves. Lower it for a duller, steadier drive.',
@@ -15424,7 +15423,7 @@ export const SOUNDS: SoundSpec[] = [
           'env.filterDecay': true,
         },
         notes: {
-          'filter.cutoff': 'warm. Raise it for a brighter, more metallic steel.',
+          'filter.mode': 'warm. Raise it for a brighter, more metallic steel.',
           'filter.emphasis': 'Moog’s name for resonance. Almost none.',
           'filter.kbd1': 'full tracking, so every note has the same colour.',
           'fenv.sustain':
@@ -15605,7 +15604,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch LOUD CONT → MOD SOURCE',
         module: 'patch',
-        why: 'The cable sends the loudness contour into the mod bus in place of noise, so each hit bends its own pitch: high at the strike, sliding down as it fades. the loudness contour becomes a modulation source. right-hand mod source NOISE, MOD MIX 10.',
+        why: 'The cable sends the loudness contour into the mod bus in place of noise, so each hit bends its own pitch: high at the strike, sliding down as it fades. LOUD CONT → MOD SOURCE: the loudness contour becomes a modulation source. Right-hand mod source NOISE, MOD MIX 10.',
         set: {
           'mod.srcB': 'noise',
           'mod.mix': 10,
@@ -15720,7 +15719,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch LOUD CONT → MOD SOURCE',
         module: 'patch',
-        why: 'The loudness contour, cabled into the mod bus, lowers the pitch slightly as the drum fades, the way a real head sags as it stops vibrating. the fading loudness bends the pitch. right-hand mod source NOISE, MOD MIX 10, OSCILLATOR MODULATION on.',
+        why: 'The loudness contour, cabled into the mod bus, lowers the pitch slightly as the drum fades, the way a real head sags as it stops vibrating. LOUD CONT → MOD SOURCE: the fading loudness bends the pitch. Right-hand mod source NOISE, MOD MIX 10, OSCILLATOR MODULATION on.',
         set: {
           'mod.srcB': 'noise',
           'mod.mix': 10,
@@ -15830,7 +15829,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A little vibrato',
         module: 'mod',
-        why: 'A section player adds a little vibrato. The LFO (low-frequency oscillator) supplies it through the mod bus. right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on. LFO RATE 5.2 (3.7 Hz), LFO shape triangle.',
+        why: 'A section player adds a little vibrato. The LFO (low-frequency oscillator) supplies it through the mod bus. Right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.',
         set: {
           'mod.srcB': 'lfo',
           'mod.mix': 10,
@@ -15841,7 +15840,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'mod.toOsc': 'the LFO on its own, to pitch.',
-          'lfo.shape': 'a smooth, singer-like wobble.',
+          'lfo.rate': 'a smooth, singer-like wobble.',
           'mod.depth': 'only a fraction of a semitone.',
         },
         listen: 'a gentle shimmer on held notes.',
@@ -16007,7 +16006,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The tongue rhythm',
         module: 'mod',
-        why: 'Players pulse the vowel in a rhythm. The LFO sweeps the filter through the mod bus to do the same. right-hand mod source LFO, MOD MIX 10, FILTER MODULATION on.',
+        why: 'Players pulse the vowel in a rhythm. The LFO sweeps the filter through the mod bus to do the same. Right-hand mod source LFO, MOD MIX 10, FILTER MODULATION on.',
         set: {
           'mod.srcB': 'lfo',
           'mod.mix': 10,
@@ -16018,7 +16017,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'mod.toFilter': 'the LFO alone, to the cutoff.',
-          'lfo.shape': 'about one sweep a second.',
+          'lfo.rate': 'about one sweep a second.',
           'mod.depth': 'from "oo" up to "ah" and back.',
         },
         listen: '"wow-wow-wow" in the drone.',
@@ -16114,7 +16113,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch LFO (square) → LOUD CV',
         module: 'patch',
-        why: 'The square LFO, added to the loudness, cuts the sound on and off: each cut is a blade passing. chops the loudness.',
+        why: 'The square LFO, added to the loudness, cuts the sound on and off: each cut is a blade passing. LFO (square) → LOUD CV: chops the loudness.',
         set: {
           'lfo.rate': 3.5,
           'aenv.sustain': 6,
@@ -16131,7 +16130,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch FILT CONT → LFO CV',
         module: 'patch',
-        why: 'The rising filter contour, cabled into LFO CV, speeds the LFO up as it rises, so the rotor winds up over the length of the note. the contour drives the LFO’s speed.',
+        why: 'The rising filter contour, cabled into LFO CV, speeds the LFO up as it rises, so the rotor winds up over the length of the note. FILT CONT → LFO CV: the contour drives the LFO’s speed.',
         cables: [['j.filtCont', 'j.lfoCv']],
         listen:
           'the chop accelerating into a fast flutter. Let go and it winds down again as the contour falls.',
@@ -16231,7 +16230,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch LFO (triangle) → LOUD CV',
         module: 'patch',
-        why: 'The triangle LFO, added to the loudness, makes it swell and dip: the vibraphone’s fans. pulses the loudness. LFO RATE 5.4 (4.4 Hz)',
+        why: 'The triangle LFO, added to the loudness, makes it swell and dip: the vibraphone’s fans. LFO (triangle) → LOUD CV: pulses the loudness.',
         set: {
           'lfo.rate': 5.4,
         },
@@ -16807,7 +16806,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch LFO (square) → FC GATE',
         module: 'patch',
-        why: 'The square LFO, cabled into the filter contour’s gate, fires a new puff on every cycle. retriggers the filter contour.',
+        why: 'The square LFO, cabled into the filter contour’s gate, fires a new puff on every cycle. LFO (square) → FC GATE: retriggers the filter contour.',
         set: {
           'lfo.rate': 3,
         },
@@ -16820,7 +16819,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch LOUD CONT → LFO CV',
         module: 'patch',
-        why: 'The loudness contour swells slowly and, cabled into LFO CV, speeds the LFO up as it does: the train gathers speed. the swell speeds the LFO.',
+        why: 'The loudness contour swells slowly and, cabled into LFO CV, speeds the LFO up as it does: the train gathers speed. LOUD CONT → LFO CV: the swell speeds the LFO.',
         set: {
           'aenv.attack': 7,
           'aenv.decay': 6,
@@ -16919,7 +16918,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Slow vibrato',
         module: 'mod',
-        why: 'A slow, wide vibrato from the LFO. right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on. LFO RATE 4.8 (2.7 Hz), LFO shape triangle.',
+        why: 'A slow, wide vibrato from the LFO. Right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.',
         set: {
           'mod.srcB': 'lfo',
           'mod.mix': 10,
@@ -16930,7 +16929,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'mod.toOsc': 'LFO to pitch.',
-          'lfo.shape': 'a slow wobble.',
+          'lfo.rate': 'a slow wobble.',
           'mod.depth': 'about half a semitone.',
         },
         listen: 'a gentle, singing waver.',
@@ -17104,7 +17103,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A slowly changing vowel',
         module: 'mod',
-        why: 'The LFO slowly moves the filter, so each call changes shape. right-hand mod source LFO, MOD MIX 10, FILTER MODULATION on.',
+        why: 'The LFO slowly moves the filter, so each call changes shape. Right-hand mod source LFO, MOD MIX 10, FILTER MODULATION on.',
         set: {
           'mod.srcB': 'lfo',
           'mod.mix': 10,
@@ -17115,7 +17114,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'mod.toFilter': 'LFO to cutoff.',
-          'lfo.shape': 'very slow.',
+          'lfo.rate': 'very slow.',
           'mod.depth': 'a wide sweep.',
         },
         listen: 'calls that open and close.',
@@ -17204,7 +17203,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The pitch drop',
         module: 'mod',
-        why: 'The filter contour goes through the mod bus to pitch. left-hand mod source FILTER EG, MOD MIX 0.',
+        why: 'The filter contour goes through the mod bus to pitch. Left-hand mod source FILTER EG, MOD MIX 0.',
         set: {
           'mod.srcA': 'eg',
           'mod.mix': 0,
@@ -17492,7 +17491,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Lurching',
         module: 'mod',
-        why: 'Noise through the mod bus moves the cutoff at random, so the rumble rolls and crackles. right-hand mod source NOISE, MOD MIX 10, FILTER MODULATION on.',
+        why: 'Noise through the mod bus moves the cutoff at random, so the rumble rolls and crackles. Right-hand mod source NOISE, MOD MIX 10, FILTER MODULATION on.',
         set: {
           'mod.srcB': 'noise',
           'mod.mix': 10,
@@ -17606,7 +17605,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Vibrato',
         module: 'mod',
-        why: 'The LFO (low-frequency oscillator) adds vibrato through the mod bus. right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on. LFO RATE 5.3 (4.1 Hz), LFO shape triangle.',
+        why: 'The LFO (low-frequency oscillator) adds vibrato through the mod bus. Right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.',
         set: {
           'mod.srcB': 'lfo',
           'mod.mix': 10,
@@ -17617,7 +17616,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'mod.toOsc': 'the LFO alone, to pitch.',
-          'lfo.shape': 'a smooth wobble.',
+          'lfo.rate': 'a smooth wobble.',
           'mod.depth': 'a fraction of a semitone.',
         },
         listen: 'a gentle, singing waver.',
@@ -17892,7 +17891,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Vibrato',
         module: 'mod',
-        why: 'The LFO (low-frequency oscillator) adds vibrato through the mod bus. right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on. LFO RATE 5 (3.2 Hz), LFO shape triangle.',
+        why: 'The LFO (low-frequency oscillator) adds vibrato through the mod bus. Right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.',
         set: {
           'mod.srcB': 'lfo',
           'mod.mix': 10,
@@ -17903,7 +17902,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'mod.toOsc': 'the LFO alone, to pitch.',
-          'lfo.shape': 'a smooth wobble.',
+          'lfo.rate': 'a smooth wobble.',
           'mod.depth': 'a fraction of a semitone.',
         },
         listen: 'a deep, wavering vibrato.',
@@ -18103,7 +18102,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Vibrato',
         module: 'mod',
-        why: 'The LFO (low-frequency oscillator) adds vibrato through the mod bus. right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on. LFO RATE 5.4 (4.4 Hz), LFO shape triangle.',
+        why: 'The LFO (low-frequency oscillator) adds vibrato through the mod bus. Right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.',
         set: {
           'mod.srcB': 'lfo',
           'mod.mix': 10,
@@ -18114,7 +18113,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'mod.toOsc': 'the LFO alone, to pitch.',
-          'lfo.shape': 'a smooth wobble.',
+          'lfo.rate': 'a smooth wobble.',
           'mod.depth': 'a fraction of a semitone.',
         },
         listen: 'a wide, emotional vibrato.',
@@ -18310,7 +18309,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Vibrato',
         module: 'mod',
-        why: 'The LFO (low-frequency oscillator) adds vibrato through the mod bus. right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on. LFO RATE 6.2 (8.6 Hz), LFO shape triangle.',
+        why: 'The LFO (low-frequency oscillator) adds vibrato through the mod bus. Right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.',
         set: {
           'mod.srcB': 'lfo',
           'mod.mix': 10,
@@ -18321,7 +18320,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'mod.toOsc': 'the LFO alone, to pitch.',
-          'lfo.shape': 'a smooth wobble.',
+          'lfo.rate': 'a smooth wobble.',
           'mod.depth': 'a fraction of a semitone.',
         },
         listen: 'the fast shimmer of a Leslie on its fast setting.',
@@ -18810,7 +18809,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Vibrato',
         module: 'mod',
-        why: 'The LFO (low-frequency oscillator) adds vibrato through the mod bus. right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.',
+        why: 'The LFO (low-frequency oscillator) adds vibrato through the mod bus. Right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.',
         set: {
           'mod.srcB': 'lfo',
           'mod.mix': 10,
@@ -18821,7 +18820,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'mod.toOsc': 'the LFO alone, to pitch.',
-          'lfo.shape': 'a smooth wobble.',
+          'lfo.rate': 'a smooth wobble.',
           'mod.depth': 'a fraction of a semitone.',
         },
         listen: 'a light, bubbly vibrato.',
@@ -19010,7 +19009,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Vibrato',
         module: 'mod',
-        why: 'The LFO (low-frequency oscillator) adds vibrato through the mod bus. right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on. LFO RATE 5 (3.2 Hz), LFO shape triangle.',
+        why: 'The LFO (low-frequency oscillator) adds vibrato through the mod bus. Right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.',
         set: {
           'mod.srcB': 'lfo',
           'mod.mix': 10,
@@ -19021,7 +19020,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'mod.toOsc': 'the LFO alone, to pitch.',
-          'lfo.shape': 'a smooth wobble.',
+          'lfo.rate': 'a smooth wobble.',
           'mod.depth': 'a fraction of a semitone.',
         },
         listen: 'a slow, ceremonial vibrato.',
@@ -19306,7 +19305,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Vibrato',
         module: 'mod',
-        why: 'The LFO (low-frequency oscillator) adds vibrato through the mod bus. right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on. LFO RATE 5.5 (4.8 Hz), LFO shape triangle.',
+        why: 'The LFO (low-frequency oscillator) adds vibrato through the mod bus. Right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.',
         set: {
           'mod.srcB': 'lfo',
           'mod.mix': 10,
@@ -19317,7 +19316,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'mod.toOsc': 'the LFO alone, to pitch.',
-          'lfo.shape': 'a smooth wobble.',
+          'lfo.rate': 'a smooth wobble.',
           'mod.depth': 'a fraction of a semitone.',
         },
         listen: 'a gentle wobble.',
@@ -19582,7 +19581,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The wobble',
         module: 'mod',
-        why: 'The LFO swings the pitch up and down. right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on. LFO RATE 5 (3.2 Hz), LFO shape triangle.',
+        why: 'The LFO swings the pitch up and down. Right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.',
         set: {
           'mod.srcB': 'lfo',
           'mod.mix': 10,
@@ -19593,7 +19592,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'mod.toOsc': 'the LFO to pitch.',
-          'lfo.shape': 'a few wobbles a second.',
+          'lfo.rate': 'a few wobbles a second.',
           'mod.depth': 'a couple of semitones each way.',
         },
         listen: 'a regular "woo-woo-woo".',
@@ -19601,7 +19600,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch LFO (triangle) → LFO CV',
         module: 'patch',
-        why: 'The LFO’s triangle output goes back into its own rate input. As it swings up it speeds itself up; as it swings down it slows itself down. Each wobble is a different length. the LFO modulates its own speed.',
+        why: 'The LFO’s triangle output goes back into its own rate input. As it swings up it speeds itself up; as it swings down it slows itself down. Each wobble is a different length. LFO (triangle) → LFO CV: the LFO modulates its own speed.',
         cables: [['j.lfoTri', 'j.lfoCv']],
         listen: 'the wobble rushing and dragging, like a saucer that cannot hold still.',
       },
@@ -19671,7 +19670,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch LFO (square) → LC GATE',
         module: 'patch',
-        why: 'The square LFO fires the loudness contour once per cycle. retriggers the loudness contour.',
+        why: 'The square LFO fires the loudness contour once per cycle. LFO (square) → LC GATE: retriggers the loudness contour.',
         set: {
           'lfo.rate': 3.5,
         },
@@ -19684,7 +19683,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch FILT CONT → LFO CV',
         module: 'patch',
-        why: 'The filter contour rises slowly while the key is held. Cabled into LFO CV, it speeds up the bounces. the slow rise speeds the LFO.',
+        why: 'The filter contour rises slowly while the key is held. Cabled into LFO CV, it speeds up the bounces. FILT CONT → LFO CV: the slow rise speeds the LFO.',
         set: {
           'filter.contour': 0,
           'fenv.attack': 7.5,
@@ -19779,7 +19778,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch LFO (square) → LC GATE',
         module: 'patch',
-        why: 'The square LFO fires a new ping on every cycle. fires the loudness contour.',
+        why: 'The square LFO fires a new ping on every cycle. LFO (square) → LC GATE: fires the loudness contour.',
         set: {
           'lfo.rate': 2.2,
         },
@@ -19837,7 +19836,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Oscillator 3 as a warble',
         module: 'mod',
-        why: 'Oscillator 3 in LO range runs far below hearing. With OSC 3 CONTROL off it ignores the keys and ticks over at a fixed rate, and the mod bus sends it to pitch. left-hand mod source OSC 3, MOD MIX 0, OSCILLATOR MODULATION on.',
+        why: 'Oscillator 3 in LO range runs far below hearing. With OSC 3 CONTROL off it ignores the keys and ticks over at a fixed rate, and the mod bus sends it to pitch. Left-hand mod source OSC 3, MOD MIX 0, OSCILLATOR MODULATION on.',
         set: {
           'osc3.range': 'lo',
           'osc3.wave': 'sq',
@@ -19859,7 +19858,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch LFO (square) → LOUD CV',
         module: 'patch',
-        why: 'The LFO’s square, added to the loudness, switches the ring on and off. gates the ring.',
+        why: 'The LFO’s square, added to the loudness, switches the ring on and off. LFO (square) → LOUD CV: gates the ring.',
         set: {
           'lfo.rate': 2.6,
           'aenv.sustain': 5,
@@ -19948,7 +19947,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch LOUD CONT → OSC 1V/OCT',
         module: 'patch',
-        why: 'The loudness contour is also a voltage. Into the pitch input it adds two octaves at the start of each shot and falls away with it. the fading loudness pulls the pitch down.',
+        why: 'The loudness contour is also a voltage. Into the pitch input it adds two octaves at the start of each shot and falls away with it. LOUD CONT → OSC 1V/OCT: the fading loudness pulls the pitch down.',
         cables: [['j.loudCont', 'j.oscCv']],
         listen: '"pew": a fast dive on every shot.',
       },
@@ -20025,7 +20024,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A pitch drop',
         module: 'mod',
-        why: 'The filter contour through the mod bus makes each beat thump downward. left-hand mod source FILTER EG, MOD MIX 0, OSCILLATOR MODULATION on.',
+        why: 'The filter contour through the mod bus makes each beat thump downward. Left-hand mod source FILTER EG, MOD MIX 0, OSCILLATOR MODULATION on.',
         set: {
           'mod.srcA': 'eg',
           'mod.mix': 0,
@@ -20121,7 +20120,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Drift and jitter',
         module: 'mod',
-        why: 'Oscillator 3 becomes a slow drift and is blended with noise on the mod bus. left-hand mod source OSC 3, right-hand mod source NOISE, MOD MIX 3.5.',
+        why: 'Oscillator 3 becomes a slow drift and is blended with noise on the mod bus. Left-hand mod source OSC 3, right-hand mod source NOISE, MOD MIX 3.5.',
         set: {
           'osc3.range': 'lo',
           'osc3.wave': 'tri',
@@ -20196,7 +20195,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch MIX → MOD SOURCE',
         module: 'patch',
-        why: 'The mixer output, cabled into MOD SOURCE, replaces noise on the mod bus. Sent to pitch, the oscillators modulate themselves at audio rate, and the tone becomes clangorous. the oscillators modulate themselves. right-hand mod source NOISE, MOD MIX 10, OSCILLATOR MODULATION on. the cable, alone, to pitch.',
+        why: 'The mixer output, cabled into MOD SOURCE, replaces noise on the mod bus. Sent to pitch, the oscillators modulate themselves at audio rate, and the tone becomes clangorous. MIX → MOD SOURCE: the oscillators modulate themselves. Right-hand mod source NOISE, MOD MIX 10, OSCILLATOR MODULATION on: the cable, alone, to pitch.',
         set: {
           'mod.srcB': 'noise',
           'mod.mix': 10,
@@ -20499,7 +20498,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Breath',
         module: 'mod',
-        why: 'The players’ breath makes the tone waver. A slow LFO moves the filter. right-hand mod source LFO, MOD MIX 10, FILTER MODULATION on.',
+        why: 'The players’ breath makes the tone waver. A slow LFO moves the filter. Right-hand mod source LFO, MOD MIX 10, FILTER MODULATION on.',
         set: {
           'mod.srcB': 'lfo',
           'mod.mix': 10,
@@ -20510,7 +20509,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'mod.toFilter': 'LFO to cutoff.',
-          'lfo.shape': 'slow.',
+          'lfo.rate': 'slow.',
           'mod.depth': 'a gentle swell and fade in brightness.',
         },
         listen: 'the blast slowly breathing.',
@@ -20706,7 +20705,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Vibrato',
         module: 'mod',
-        why: 'The LFO (low-frequency oscillator) adds vibrato through the mod bus. right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on. LFO RATE 5.9 (6.7 Hz), LFO shape triangle.',
+        why: 'The LFO (low-frequency oscillator) adds vibrato through the mod bus. Right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.',
         set: {
           'mod.srcB': 'lfo',
           'mod.mix': 10,
@@ -20717,7 +20716,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'mod.toOsc': 'the LFO alone, to pitch.',
-          'lfo.shape': 'a smooth wobble.',
+          'lfo.rate': 'a smooth wobble.',
           'mod.depth': 'how wide the vibrato is.',
         },
         listen: 'a wide, operatic vibrato.',
@@ -20793,7 +20792,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Vibrato',
         module: 'mod',
-        why: 'The LFO (low-frequency oscillator) adds vibrato through the mod bus. right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on. LFO RATE 5.5 (4.8 Hz), LFO shape triangle.',
+        why: 'The LFO (low-frequency oscillator) adds vibrato through the mod bus. Right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.',
         set: {
           'mod.srcB': 'lfo',
           'mod.mix': 10,
@@ -20804,7 +20803,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'mod.toOsc': 'the LFO alone, to pitch.',
-          'lfo.shape': 'a smooth wobble.',
+          'lfo.rate': 'a smooth wobble.',
           'mod.depth': 'how wide the vibrato is.',
         },
         listen: 'a violinist’s vibrato.',
@@ -20883,7 +20882,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The mouth',
         module: 'mod',
-        why: 'Oscillator 3, slowed down and freed from the keys, sweeps the filter. left-hand mod source OSC 3, MOD MIX 0, FILTER MODULATION on.',
+        why: 'Oscillator 3, slowed down and freed from the keys, sweeps the filter. Left-hand mod source OSC 3, MOD MIX 0, FILTER MODULATION on.',
         set: {
           'osc3.range': 'lo',
           'osc3.wave': 'tri',
@@ -20973,7 +20972,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch LFO (square) → FC GATE and LOUD CV',
         module: 'patch',
-        why: 'The square LFO goes to two places at once: LOUD CV switches each blast on and off, and FC GATE restarts the filter contour so every blast starts high. gates each blast. restarts the filter contour on each blast.',
+        why: 'The square LFO goes to two places at once: LOUD CV switches each blast on and off, and FC GATE restarts the filter contour so every blast starts high. LFO (square) → LOUD CV: gates each blast. LFO (square) → FC GATE: restarts the filter contour on each blast.',
         set: {
           'lfo.rate': 3,
           'aenv.attack': 0,
@@ -20993,7 +20992,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The "ooo-gah" sag',
         module: 'mod',
-        why: 'The filter contour, restarted on each blast, pulls the pitch down through the mod bus. left-hand mod source FILTER EG, MOD MIX 0, OSCILLATOR MODULATION on.',
+        why: 'The filter contour, restarted on each blast, pulls the pitch down through the mod bus. Left-hand mod source FILTER EG, MOD MIX 0, OSCILLATOR MODULATION on.',
         set: {
           'mod.srcA': 'eg',
           'mod.mix': 0,
@@ -21059,7 +21058,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A chattering pitch',
         module: 'mod',
-        why: 'Oscillator 3 in LO range, freed from the keys, is a fast sawtooth LFO on the mod bus. left-hand mod source OSC 3, MOD MIX 0, OSCILLATOR MODULATION on.',
+        why: 'Oscillator 3 in LO range, freed from the keys, is a fast sawtooth LFO on the mod bus. Left-hand mod source OSC 3, MOD MIX 0, OSCILLATOR MODULATION on.',
         set: {
           'osc3.range': 'lo',
           'osc3.wave': 'saw',
@@ -21080,7 +21079,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch LFO (square) → LOUD CV',
         module: 'patch',
-        why: 'The square LFO chops the sweep into separate bleeps. chops the sound. LFO RATE 6 (7.2 Hz)',
+        why: 'The square LFO chops the sweep into separate bleeps. LFO (square) → LOUD CV: chops the sound.',
         set: {
           'lfo.rate': 6,
           'aenv.sustain': 5,
@@ -21274,7 +21273,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Vibrato',
         module: 'mod',
-        why: 'The LFO (low-frequency oscillator) adds vibrato through the mod bus. right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on. LFO RATE 5.3 (4.1 Hz), LFO shape triangle.',
+        why: 'The LFO (low-frequency oscillator) adds vibrato through the mod bus. Right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.',
         set: {
           'mod.srcB': 'lfo',
           'mod.mix': 10,
@@ -21285,7 +21284,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'mod.toOsc': 'the LFO alone, to pitch.',
-          'lfo.shape': 'a smooth wobble.',
+          'lfo.rate': 'a smooth wobble.',
           'mod.depth': 'how wide the vibrato is.',
         },
         listen: 'a gentle string vibrato.',
@@ -21473,7 +21472,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Vibrato',
         module: 'mod',
-        why: 'The LFO (low-frequency oscillator) adds vibrato through the mod bus. right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on. LFO RATE 6 (7.2 Hz), LFO shape triangle.',
+        why: 'The LFO (low-frequency oscillator) adds vibrato through the mod bus. Right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.',
         set: {
           'mod.srcB': 'lfo',
           'mod.mix': 10,
@@ -21484,7 +21483,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'mod.toOsc': 'the LFO alone, to pitch.',
-          'lfo.shape': 'a smooth wobble.',
+          'lfo.rate': 'a smooth wobble.',
           'mod.depth': 'how wide the vibrato is.',
         },
         listen: 'a quick, intense vibrato.',
@@ -21579,7 +21578,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Vibrato',
         module: 'mod',
-        why: 'The LFO (low-frequency oscillator) adds vibrato through the mod bus. right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on. LFO RATE 5.2 (3.7 Hz), LFO shape triangle.',
+        why: 'The LFO (low-frequency oscillator) adds vibrato through the mod bus. Right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.',
         set: {
           'mod.srcB': 'lfo',
           'mod.mix': 10,
@@ -21590,7 +21589,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'mod.toOsc': 'the LFO alone, to pitch.',
-          'lfo.shape': 'a smooth wobble.',
+          'lfo.rate': 'a smooth wobble.',
           'mod.depth': 'how wide the vibrato is.',
         },
         listen: 'a deep, sobbing vibrato.',
@@ -21688,7 +21687,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Vibrato',
         module: 'mod',
-        why: 'The LFO (low-frequency oscillator) adds vibrato through the mod bus. right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on. LFO RATE 5 (3.2 Hz), LFO shape triangle.',
+        why: 'The LFO (low-frequency oscillator) adds vibrato through the mod bus. Right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.',
         set: {
           'mod.srcB': 'lfo',
           'mod.mix': 10,
@@ -21699,7 +21698,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'mod.toOsc': 'the LFO alone, to pitch.',
-          'lfo.shape': 'a smooth wobble.',
+          'lfo.rate': 'a smooth wobble.',
           'mod.depth': 'how wide the vibrato is.',
         },
         listen: 'a slow, gentle vibrato.',
@@ -21799,7 +21798,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Vibrato',
         module: 'mod',
-        why: 'The LFO (low-frequency oscillator) adds vibrato through the mod bus. right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on. LFO RATE 5.2 (3.7 Hz), LFO shape triangle.',
+        why: 'The LFO (low-frequency oscillator) adds vibrato through the mod bus. Right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.',
         set: {
           'mod.srcB': 'lfo',
           'mod.mix': 10,
@@ -21810,7 +21809,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'mod.toOsc': 'the LFO alone, to pitch.',
-          'lfo.shape': 'a smooth wobble.',
+          'lfo.rate': 'a smooth wobble.',
           'mod.depth': 'how wide the vibrato is.',
         },
         listen: 'a gentle, late vibrato.',
@@ -22168,7 +22167,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch LOUD CONT → CUT CV',
         module: 'patch',
-        why: 'The loudness contour is added to the cutoff, so the filter opens at the start of each note and darkens as it fades. the filter follows the loudness.',
+        why: 'The loudness contour is added to the cutoff, so the filter opens at the start of each note and darkens as it fades. LOUD CONT → CUT CV: the filter follows the loudness.',
         set: {
           'filter.cutoff': -2.5,
         },
@@ -22359,7 +22358,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Vibrato',
         module: 'mod',
-        why: 'The LFO (low-frequency oscillator) adds vibrato through the mod bus. right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on. LFO RATE 5.2 (3.7 Hz), LFO shape triangle.',
+        why: 'The LFO (low-frequency oscillator) adds vibrato through the mod bus. Right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.',
         set: {
           'mod.srcB': 'lfo',
           'mod.mix': 10,
@@ -22370,7 +22369,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'mod.toOsc': 'the LFO alone, to pitch.',
-          'lfo.shape': 'a smooth wobble.',
+          'lfo.rate': 'a smooth wobble.',
           'mod.depth': 'how wide the vibrato is.',
         },
         listen: 'a slow, dramatic vibrato.',
@@ -22631,7 +22630,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch LFO (triangle) → CUT CV',
         module: 'patch',
-        why: 'The triangle LFO, added to the cutoff, makes the drone breathe in brightness. slowly opens and closes the filter.',
+        why: 'The triangle LFO, added to the cutoff, makes the drone breathe in brightness. LFO (triangle) → CUT CV: slowly opens and closes the filter.',
         set: {
           'lfo.rate': 1.5,
         },
@@ -22644,7 +22643,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Alive',
         module: 'mod',
-        why: 'A trace of noise on pitch keeps the drone from sounding static. right-hand mod source NOISE, MOD MIX 10, OSCILLATOR MODULATION on.',
+        why: 'A trace of noise on pitch keeps the drone from sounding static. Right-hand mod source NOISE, MOD MIX 10, OSCILLATOR MODULATION on.',
         set: {
           'mod.srcB': 'noise',
           'mod.mix': 10,
@@ -23021,7 +23020,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch LFO (square) → LOUD CV',
         module: 'patch',
-        why: 'The square LFO chops the loudness on and off. chops the note.',
+        why: 'The square LFO chops the loudness on and off. LFO (square) → LOUD CV: chops the note.',
         set: {
           'lfo.rate': 6.3,
         },
@@ -23134,7 +23133,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Vibrato',
         module: 'mod',
-        why: 'The LFO (low-frequency oscillator) adds vibrato through the mod bus. right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on. LFO RATE 5 (3.2 Hz), LFO shape triangle.',
+        why: 'The LFO (low-frequency oscillator) adds vibrato through the mod bus. Right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.',
         set: {
           'mod.srcB': 'lfo',
           'mod.mix': 10,
@@ -23145,7 +23144,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'mod.toOsc': 'the LFO alone, to pitch.',
-          'lfo.shape': 'a smooth wobble.',
+          'lfo.rate': 'a smooth wobble.',
           'mod.depth': 'how wide the vibrato is.',
         },
         listen: 'a slight slide vibrato.',
@@ -23205,7 +23204,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'High-pass mute',
         module: 'filter',
-        why: 'In high-pass mode the VCF removes the lows instead of the highs. filter mode high-pass.',
+        why: 'In high-pass mode the VCF removes the lows instead of the highs. Filter mode high-pass.',
         set: {
           'filter.mode': 'hp',
           'filter.cutoff': 0.5,
@@ -23240,7 +23239,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Vibrato',
         module: 'mod',
-        why: 'The LFO (low-frequency oscillator) adds vibrato through the mod bus. right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on. LFO RATE 5.3 (4.1 Hz), LFO shape triangle.',
+        why: 'The LFO (low-frequency oscillator) adds vibrato through the mod bus. Right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.',
         set: {
           'mod.srcB': 'lfo',
           'mod.mix': 10,
@@ -23251,7 +23250,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'mod.toOsc': 'the LFO alone, to pitch.',
-          'lfo.shape': 'a smooth wobble.',
+          'lfo.rate': 'a smooth wobble.',
           'mod.depth': 'how wide the vibrato is.',
         },
         listen: 'a very slight vibrato.',
@@ -23349,7 +23348,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Vibrato',
         module: 'mod',
-        why: 'The LFO (low-frequency oscillator) adds vibrato through the mod bus. right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on. LFO RATE 5.4 (4.4 Hz), LFO shape triangle.',
+        why: 'The LFO (low-frequency oscillator) adds vibrato through the mod bus. Right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.',
         set: {
           'mod.srcB': 'lfo',
           'mod.mix': 10,
@@ -23360,7 +23359,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'mod.toOsc': 'the LFO alone, to pitch.',
-          'lfo.shape': 'a smooth wobble.',
+          'lfo.rate': 'a smooth wobble.',
           'mod.depth': 'how wide the vibrato is.',
         },
         listen: 'a gentle vibrato.',
@@ -23426,7 +23425,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Worn tape',
         module: 'mod',
-        why: 'Noise on the mod bus wobbles the pitch slightly and unevenly. right-hand mod source NOISE, MOD MIX 10, OSCILLATOR MODULATION on.',
+        why: 'Noise on the mod bus wobbles the pitch slightly and unevenly. Right-hand mod source NOISE, MOD MIX 10, OSCILLATOR MODULATION on.',
         set: {
           'mod.srcB': 'noise',
           'mod.mix': 10,
@@ -23448,7 +23447,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch LFO (triangle) → LOUD CV',
         module: 'patch',
-        why: 'The triangle LFO, added to the loudness, makes the loop dim and swell. swells and sinks the loudness.',
+        why: 'The triangle LFO, added to the loudness, makes the loop dim and swell. LFO (triangle) → LOUD CV: swells and sinks the loudness.',
         set: {
           'lfo.rate': 2.2,
         },
@@ -23773,7 +23772,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Vibrato',
         module: 'mod',
-        why: 'The LFO (low-frequency oscillator) adds vibrato through the mod bus. right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.',
+        why: 'The LFO (low-frequency oscillator) adds vibrato through the mod bus. Right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.',
         set: {
           'mod.srcB': 'lfo',
           'mod.mix': 10,
@@ -23784,7 +23783,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'mod.toOsc': 'the LFO alone, to pitch.',
-          'lfo.shape': 'a smooth wobble.',
+          'lfo.rate': 'a smooth wobble.',
           'mod.depth': 'how wide the vibrato is.',
         },
         listen: 'a light vibrato on long notes.',
@@ -23960,7 +23959,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Vibrato',
         module: 'mod',
-        why: 'The LFO (low-frequency oscillator) adds vibrato through the mod bus. right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on. LFO RATE 6.2 (8.6 Hz), LFO shape triangle.',
+        why: 'The LFO (low-frequency oscillator) adds vibrato through the mod bus. Right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.',
         set: {
           'mod.srcB': 'lfo',
           'mod.mix': 10,
@@ -23971,7 +23970,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'mod.toOsc': 'the LFO alone, to pitch.',
-          'lfo.shape': 'a smooth wobble.',
+          'lfo.rate': 'a smooth wobble.',
           'mod.depth': 'how wide the vibrato is.',
         },
         listen: 'a fast, wobbly vibrato.',
@@ -24126,7 +24125,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Oscillator 3 as a fast switch',
         module: 'mod',
-        why: 'Oscillator 3 at LO range, freed from the keys, is a square well above LFO speed. Through the mod bus it flips the pitch up and down. left-hand mod source OSC 3, MOD MIX 0, OSCILLATOR MODULATION on.',
+        why: 'Oscillator 3 at LO range, freed from the keys, is a square well above LFO speed. Through the mod bus it flips the pitch up and down. Left-hand mod source OSC 3, MOD MIX 0, OSCILLATOR MODULATION on.',
         set: {
           'osc3.range': 'lo',
           'osc3.wave': 'sq',
@@ -24216,7 +24215,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The chirp',
         module: 'mod',
-        why: 'The filter contour goes to pitch through the mod bus. left-hand mod source FILTER EG, MOD MIX 0, OSCILLATOR MODULATION on.',
+        why: 'The filter contour goes to pitch through the mod bus. Left-hand mod source FILTER EG, MOD MIX 0, OSCILLATOR MODULATION on.',
         set: {
           'mod.srcA': 'eg',
           'mod.mix': 0,
@@ -24322,7 +24321,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch LFO (square) → FC GATE and LC GATE',
         module: 'patch',
-        why: 'The square LFO fires both contours on every cycle. retriggers loudness. retriggers the filter.',
+        why: 'The square LFO fires both contours on every cycle. LFO (square) → LC GATE: retriggers loudness. LFO (square) → FC GATE: retriggers the filter.',
         set: {
           'lfo.rate': 6.5,
           'out.volume': 9,
@@ -24404,7 +24403,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch LFO (square) → LC GATE',
         module: 'patch',
-        why: 'The square LFO fires the loudness on every cycle. fires each tick. LFO RATE 4.5 (2.1 Hz)',
+        why: 'The square LFO fires the loudness on every cycle. LFO (square) → LC GATE: fires each tick.',
         set: {
           'lfo.rate': 4.5,
         },
@@ -24417,7 +24416,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Tick and tock',
         module: 'mod',
-        why: 'Oscillator 3, slow and freed from the keys, moves the filter so alternate ticks sound different. left-hand mod source OSC 3, MOD MIX 0, FILTER MODULATION on.',
+        why: 'Oscillator 3, slow and freed from the keys, moves the filter so alternate ticks sound different. Left-hand mod source OSC 3, MOD MIX 0, FILTER MODULATION on.',
         set: {
           'osc3.range': 'lo',
           'osc3.wave': 'sq',
@@ -24498,7 +24497,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Firing',
         module: 'mod',
-        why: 'Oscillator 3 as a fast flutter on pitch. left-hand mod source OSC 3, MOD MIX 0, OSCILLATOR MODULATION on.',
+        why: 'Oscillator 3 as a fast flutter on pitch. Left-hand mod source OSC 3, MOD MIX 0, OSCILLATOR MODULATION on.',
         set: {
           'osc3.range': 'lo',
           'osc3.wave': 'sq',
@@ -24519,7 +24518,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch FILT CONT → OSC 1V/OCT',
         module: 'patch',
-        why: 'The filter contour adds pitch as it rises and falls. A slow attack is the rev, the release is the drop. the contour revs the pitch.',
+        why: 'The filter contour adds pitch as it rises and falls. A slow attack is the rev, the release is the drop. FILT CONT → OSC 1V/OCT: the contour revs the pitch.',
         set: {
           'filter.contour': 0,
           'fenv.attack': 6,
@@ -24586,7 +24585,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Metal ring',
         module: 'filter',
-        why: 'High-pass mode with strong resonance makes the noise ring. filter mode high-pass.',
+        why: 'High-pass mode with strong resonance makes the noise ring. Filter mode high-pass.',
         set: {
           'filter.mode': 'hp',
           'filter.cutoff': 2.5,
@@ -24708,7 +24707,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Vibrato',
         module: 'mod',
-        why: 'The LFO (low-frequency oscillator) adds vibrato through the mod bus. right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on. LFO RATE 5 (3.2 Hz), LFO shape triangle.',
+        why: 'The LFO (low-frequency oscillator) adds vibrato through the mod bus. Right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.',
         set: {
           'mod.srcB': 'lfo',
           'mod.mix': 10,
@@ -24719,7 +24718,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'mod.toOsc': 'the LFO alone, to pitch.',
-          'lfo.shape': 'a smooth wobble.',
+          'lfo.rate': 'a smooth wobble.',
           'mod.depth': 'how wide the vibrato is.',
         },
         listen: 'a slight waver.',
@@ -24980,7 +24979,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Movement',
         module: 'mod',
-        why: 'A gentle LFO on the filter. right-hand mod source LFO, MOD MIX 10, FILTER MODULATION on. LFO RATE 4 (1.4 Hz), LFO shape triangle.',
+        why: 'A gentle LFO on the filter. Right-hand mod source LFO, MOD MIX 10, FILTER MODULATION on.',
         set: {
           'mod.srcB': 'lfo',
           'mod.mix': 10,
@@ -24994,7 +24993,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'mod.toFilter': 'LFO to cutoff.',
-          'lfo.shape': 'slow.',
+          'lfo.rate': 'slow.',
           'mod.depth': 'gentle.',
           'aenv.sustain': 'punchy.',
         },
@@ -25243,7 +25242,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A sweeping filter',
         module: 'filter',
-        why: 'A resonant VCF slowly swept by the LFO. right-hand mod source LFO, MOD MIX 10, FILTER MODULATION on.',
+        why: 'A resonant VCF slowly swept by the LFO. Right-hand mod source LFO, MOD MIX 10, FILTER MODULATION on.',
         set: {
           'filter.cutoff': 0.5,
           'filter.emphasis': 4.5,
@@ -25258,7 +25257,7 @@ export const SOUNDS: SoundSpec[] = [
           'filter.cutoff': 'soft.',
           'filter.emphasis': 'a whistling peak.',
           'mod.toFilter': 'LFO to cutoff.',
-          'lfo.shape': 'slow.',
+          'lfo.rate': 'slow.',
           'mod.depth': 'a wide, slow sweep.',
         },
         listen: 'a phaser-like shimmer.',
@@ -25376,7 +25375,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Vibrato',
         module: 'mod',
-        why: 'The LFO (low-frequency oscillator) adds vibrato through the mod bus. right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on. LFO RATE 5.3 (4.1 Hz), LFO shape triangle.',
+        why: 'The LFO (low-frequency oscillator) adds vibrato through the mod bus. Right-hand mod source LFO, MOD MIX 10, OSCILLATOR MODULATION on.',
         set: {
           'mod.srcB': 'lfo',
           'mod.mix': 10,
@@ -25387,7 +25386,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'mod.toOsc': 'the LFO alone, to pitch.',
-          'lfo.shape': 'a smooth wobble.',
+          'lfo.rate': 'a smooth wobble.',
           'mod.depth': 'how wide the vibrato is.',
         },
         listen: 'a soft vibrato.',
