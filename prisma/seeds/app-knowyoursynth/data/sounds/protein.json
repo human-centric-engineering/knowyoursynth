@@ -29,7 +29,7 @@
         {
           "title": "A resonant table, at its start",
           "module": "osc",
-          "why": "Table 59, ResoSweep, rises from a soft wave to a sharp resonant one. Wave at 0 sits at its soft start.\n- Osc 1 Table 59 ResoSweep\n- Osc 1 Wave 0\n- Oscillator edited Osc 1\n- Listen for: a soft, hollow tone with none of the saw’s buzz.",
+          "why": "Table 59, ResoSweep, rises from a soft wave to a sharp resonant one. Wave at 0 sits at its soft start.\n- Oscillator edited Osc 1\n- Osc 1 Table 59 ResoSweep\n- Osc 1 Wave 0\n- Listen for: a soft, hollow tone with none of the saw’s buzz.",
           "set": {
             "osc1.table": 59,
             "osc1.wave": 0,
@@ -39,7 +39,7 @@
         {
           "title": "Sweep the table on each note",
           "module": "env",
-          "why": "Env Amnt sends the wave envelope through the table: at +5 it covers all of it. A quick Decay to a low Sustain brings each note back down.\n- Osc 1 Env Amnt +5\n- Wave Env Decay 6.5 · 1.1 s\n- Wave Env Sustain 2\n- Envelope stage edited Decay\n- Listen for: each chord starting bright and ringing, then sweeping down to the soft tone.",
+          "why": "Env Amnt sends the wave envelope through the table: at +5 it covers all of it. A quick Decay to a low Sustain brings each note back down.\n- Envelope stage edited Decay\n- Osc 1 Env Amnt +5\n- Wave Env Decay 6.5 · 1.1 s\n- Wave Env Sustain 2\n- Listen for: each chord starting bright and ringing, then sweeping down to the soft tone.",
           "set": {
             "osc1.env_amnt": 5,
             "wenv.decay": 6.5,
@@ -50,7 +50,7 @@
         {
           "title": "Let the chords ring",
           "module": "amp",
-          "why": "A longer Release on the Amp envelope lets each chord fade after you let go.\n- Amp Env Release 6 · 720 ms\n- Envelope stage edited Release\n- Listen for: the sweep finishing as the chord fades.",
+          "why": "A longer Release on the Amp envelope lets each chord fade after you let go.\n- Envelope stage edited Release\n- Amp Env Release 6 · 720 ms\n- Listen for: the sweep finishing as the chord fades.",
           "set": {
             "aenv.release": 6,
             "env.stage": "r"
@@ -102,7 +102,7 @@
         {
           "title": "Two oscillators on Glassy",
           "module": "osc",
-          "why": "Table 31, Glassy, on both. Oscillator 2 sits a little further in, quieter and detuned 8 cents up.\n- Osc 1 Table 31 Glassy\n- Osc 1 Wave 20\n- Osc 2 Table 31 Glassy\n- Osc 2 Wave 30\n- Osc 2 Level 7\n- Osc 2 Detune 0.4 · +8 ct\n- Oscillator edited Osc 2\n- Listen for: a clear, glassy tone with a slow beat in it.",
+          "why": "Table 31, Glassy, on both. Oscillator 2 sits a little further in, quieter and detuned 8 cents up.\n- Oscillator edited Osc 2\n- Osc 1 Table 31 Glassy\n- Osc 1 Wave 20\n- Osc 2 Table 31 Glassy\n- Osc 2 Wave 30\n- Osc 2 Level 7\n- Osc 2 Detune 0.4 · +8 ct\n- Listen for: a clear, glassy tone with a slow beat in it.",
           "set": {
             "osc1.table": 31,
             "osc1.wave": 20,
@@ -116,7 +116,7 @@
         {
           "title": "Fade it in and out",
           "module": "amp",
-          "why": "A slow Attack and a long Release on the Amp envelope.\n- Amp Env Attack 7.5 · 1.0 s\n- Amp Env Release 7 · 1.7 s\n- Envelope stage edited Attack\n- Listen for: chords that swell in and hang after you let go.",
+          "why": "A slow Attack and a long Release on the Amp envelope.\n- Envelope stage edited Attack\n- Amp Env Attack 7.5 · 1.0 s\n- Amp Env Release 7 · 1.7 s\n- Listen for: chords that swell in and hang after you let go.",
           "set": {
             "aenv.attack": 7.5,
             "aenv.release": 7,
@@ -126,7 +126,7 @@
         {
           "title": "Drift the tables on one slow LFO",
           "module": "mod",
-          "why": "LFO 1 slow and Global, one wave for every note. Slot 1 sends it forward through Oscillator 1’s table, slot 2 back through Oscillator 2’s.\n- LFO 1 Speed 2 · 0.08 Hz\n- LFO 1 Global/Voice Global\n- Slot 1 Source LFO1\n- Slot 1 Target Wave 1\n- Slot 1 Amount 35 · +0.35\n- Slot 2 Source LFO1\n- Slot 2 Target Wave 2\n- Slot 2 Amount −35 · −0.35\n- LFO edited LFO 1\n- Matrix slot edited Slot 2\n- Listen for: the colour slowly shifting as the chord holds.",
+          "why": "LFO 1 slow and Global, one wave for every note. Slot 1 sends it forward through Oscillator 1’s table, slot 2 back through Oscillator 2’s.\n- LFO edited LFO 1\n- Matrix slot edited Slot 2\n- LFO 1 Speed 2 · 0.08 Hz\n- LFO 1 Global/Voice Global\n- Slot 1 Source LFO1\n- Slot 1 Target Wave 1\n- Slot 1 Amount 35 · +0.35\n- Slot 2 Source LFO1\n- Slot 2 Target Wave 2\n- Slot 2 Amount −35 · −0.35\n- Listen for: the colour slowly shifting as the chord holds.",
           "set": {
             "lfo1.speed": 2,
             "lfo1.global": "global",
@@ -143,7 +143,7 @@
         {
           "title": "Chorus, then reverb",
           "module": "fx",
-          "why": "FX 1 a chorus, FX 2 a long reverb after it.\n- FX 1 Type Chorus\n- FX 1 Amount 4 · mix 4.0\n- FX 2 Type Reverb\n- FX 2 Amount 4 · mix 4.0\n- FX 2 Value 7 · time 3.5 s\n- Effect slot edited FX 2\n- Listen for: the pad widening and hanging in a hall.",
+          "why": "FX 1 a chorus, FX 2 a long reverb after it.\n- Effect slot edited FX 2\n- FX 1 Type Chorus\n- FX 1 Amount 4 · mix 4.0\n- FX 2 Type Reverb\n- FX 2 Amount 4 · mix 4.0\n- FX 2 Value 7 · time 3.5 s\n- Listen for: the pad widening and hanging in a hall.",
           "set": {
             "fx1.type": "chorus",
             "fx1.amount": 4,
@@ -196,7 +196,7 @@
         {
           "title": "A synced saw, part way in",
           "module": "osc",
-          "why": "Table 35, SawSync3, at Wave 10.\n- Osc 1 Table 35 SawSync3\n- Osc 1 Wave 10\n- Oscillator edited Osc 1\n- Listen for: a hard, nasal buzz.",
+          "why": "Table 35, SawSync3, at Wave 10.\n- Oscillator edited Osc 1\n- Osc 1 Table 35 SawSync3\n- Osc 1 Wave 10\n- Listen for: a hard, nasal buzz.",
           "set": {
             "osc1.table": 35,
             "osc1.wave": 10,
@@ -206,7 +206,7 @@
         {
           "title": "Tear open each note",
           "module": "env",
-          "why": "Env Amnt sends the wave envelope through the sync sweep; a medium Decay brings it back to a Sustain part way up.\n- Osc 1 Env Amnt +4\n- Wave Env Decay 5 · 320 ms\n- Wave Env Sustain 3\n- Envelope stage edited Decay\n- Listen for: each note starting with a tearing sweep.",
+          "why": "Env Amnt sends the wave envelope through the sync sweep; a medium Decay brings it back to a Sustain part way up.\n- Envelope stage edited Decay\n- Osc 1 Env Amnt +4\n- Wave Env Decay 5 · 320 ms\n- Wave Env Sustain 3\n- Listen for: each note starting with a tearing sweep.",
           "set": {
             "osc1.env_amnt": 4,
             "wenv.decay": 5,
@@ -217,7 +217,7 @@
         {
           "title": "One note at a time, sliding",
           "module": "glide",
-          "why": "Layer A’s Voice on Mono, with Glide.\n- Layer A Voice Mono\n- Glide 5 · 160 ms\n- Select LAYER A\n- Listen for: the lead sliding up into each note.",
+          "why": "Layer A’s Voice on Mono, with Glide.\n- Select LAYER A\n- Layer A Voice Mono\n- Glide 5 · 160 ms\n- Listen for: the lead sliding up into each note.",
           "set": {
             "layer_a.voice": "mono",
             "pitch.glide": 5,
@@ -266,7 +266,7 @@
         {
           "title": "Xmas Bell, and an octave above",
           "module": "osc",
-          "why": "Table 60, Xmas Bell, on both oscillators; Oscillator 2 an octave up and quieter.\n- Osc 1 Table 60 Xmas Bell\n- Osc 1 Wave 30\n- Osc 2 Table 60 Xmas Bell\n- Osc 2 Wave 30\n- Osc 2 Level 5\n- Osc 2 Semitone 12 · +12 st\n- Oscillator edited Osc 2\n- Listen for: a bright, metallic, organ-like tone.",
+          "why": "Table 60, Xmas Bell, on both oscillators; Oscillator 2 an octave up and quieter.\n- Oscillator edited Osc 2\n- Osc 1 Table 60 Xmas Bell\n- Osc 1 Wave 30\n- Osc 2 Table 60 Xmas Bell\n- Osc 2 Wave 30\n- Osc 2 Level 5\n- Osc 2 Semitone 12 · +12 st\n- Listen for: a bright, metallic, organ-like tone.",
           "set": {
             "osc1.table": 60,
             "osc1.wave": 30,
@@ -280,7 +280,7 @@
         {
           "title": "Strike and fade",
           "module": "amp",
-          "why": "No Sustain on the Amp envelope: each note falls away over its Decay, and rings on over a long Release.\n- Amp Env Decay 7 · 1.7 s\n- Amp Env Sustain 0\n- Amp Env Release 7 · 1.7 s\n- Envelope stage edited Sustain\n- Listen for: struck bells, fading away.",
+          "why": "No Sustain on the Amp envelope: each note falls away over its Decay, and rings on over a long Release.\n- Envelope stage edited Sustain\n- Amp Env Decay 7 · 1.7 s\n- Amp Env Sustain 0\n- Amp Env Release 7 · 1.7 s\n- Listen for: struck bells, fading away.",
           "set": {
             "aenv.decay": 7,
             "aenv.sustain": 0,
@@ -291,7 +291,7 @@
         {
           "title": "Echo them",
           "module": "fx",
-          "why": "FX 1 a delay, a third of a second.\n- FX 1 Type Delay\n- FX 1 Amount 3 · mix 3.0\n- FX 1 Value 6 · time 270 ms\n- Effect slot edited FX 1\n- Listen for: each bell repeating softly.",
+          "why": "FX 1 a delay, a third of a second.\n- Effect slot edited FX 1\n- FX 1 Type Delay\n- FX 1 Amount 3 · mix 3.0\n- FX 1 Value 6 · time 270 ms\n- Listen for: each bell repeating softly.",
           "set": {
             "fx1.type": "delay",
             "fx1.amount": 3,
@@ -344,7 +344,7 @@
         {
           "title": "Two pulses, detuned",
           "module": "osc",
-          "why": "Table 42, PWM Pulse, on both, near square; Oscillator 2 a few cents down.\n- Osc 1 Table 42 PWM Pulse\n- Osc 1 Wave 30\n- Osc 2 Table 42 PWM Pulse\n- Osc 2 Wave 30\n- Osc 2 Level 6\n- Osc 2 Detune −0.5 · −10 ct\n- Oscillator edited Osc 2\n- Listen for: a hollow, reedy tone.",
+          "why": "Table 42, PWM Pulse, on both, near square; Oscillator 2 a few cents down.\n- Oscillator edited Osc 2\n- Osc 1 Table 42 PWM Pulse\n- Osc 1 Wave 30\n- Osc 2 Table 42 PWM Pulse\n- Osc 2 Wave 30\n- Osc 2 Level 6\n- Osc 2 Detune −0.5 · −10 ct\n- Listen for: a hollow, reedy tone.",
           "set": {
             "osc1.table": 42,
             "osc1.wave": 30,
@@ -358,7 +358,7 @@
         {
           "title": "Move each width on its own LFO",
           "module": "mod",
-          "why": "LFO 1 and LFO 2 at slightly different speeds, each sent to one oscillator’s position.\n- LFO 1 Speed 5.5 · 0.89 Hz\n- LFO 2 Speed 5 · 0.63 Hz\n- Slot 1 Source LFO1\n- Slot 1 Target Wave 1\n- Slot 1 Amount 30 · +0.30\n- Slot 2 Source LFO2\n- Slot 2 Target Wave 2\n- Slot 2 Amount 30 · +0.30\n- LFO edited LFO 2\n- Matrix slot edited Slot 2\n- Listen for: the tone thickening and swirling.",
+          "why": "LFO 1 and LFO 2 at slightly different speeds, each sent to one oscillator’s position.\n- LFO edited LFO 2\n- Matrix slot edited Slot 2\n- LFO 1 Speed 5.5 · 0.89 Hz\n- LFO 2 Speed 5 · 0.63 Hz\n- Slot 1 Source LFO1\n- Slot 1 Target Wave 1\n- Slot 1 Amount 30 · +0.30\n- Slot 2 Source LFO2\n- Slot 2 Target Wave 2\n- Slot 2 Amount 30 · +0.30\n- Listen for: the tone thickening and swirling.",
           "set": {
             "lfo1.speed": 5.5,
             "lfo2.speed": 5,
@@ -375,7 +375,7 @@
         {
           "title": "Soften and swell",
           "module": "filter",
-          "why": "Cutoff down to take the edge off, a slow Attack and a long Release.\n- Cutoff 6.5 · 1.8 kHz\n- Amp Env Attack 6.5 · 400 ms\n- Amp Env Release 6 · 720 ms\n- Envelope stage edited Attack\n- Listen for: soft string chords that swell in.",
+          "why": "Cutoff down to take the edge off, a slow Attack and a long Release.\n- Envelope stage edited Attack\n- Cutoff 6.5 · 1.8 kHz\n- Amp Env Attack 6.5 · 400 ms\n- Amp Env Release 6 · 720 ms\n- Listen for: soft string chords that swell in.",
           "set": {
             "vcf.cutoff": 6.5,
             "aenv.attack": 6.5,
@@ -386,7 +386,7 @@
         {
           "title": "Thicken it",
           "module": "fx",
-          "why": "FX 1 a chorus.\n- FX 1 Type Chorus\n- FX 1 Amount 5 · mix 5.0\n- FX 1 Value 3 · speed 0.20 Hz\n- Effect slot edited FX 1\n- Listen for: a wide string ensemble.",
+          "why": "FX 1 a chorus.\n- Effect slot edited FX 1\n- FX 1 Type Chorus\n- FX 1 Amount 5 · mix 5.0\n- FX 1 Value 3 · speed 0.20 Hz\n- Listen for: a wide string ensemble.",
           "set": {
             "fx1.type": "chorus",
             "fx1.amount": 5,
@@ -437,7 +437,7 @@
         {
           "title": "A table of vowels",
           "module": "osc",
-          "why": "Table 28, FmntVocl, at its first vowel.\n- Osc 1 Table 28 FmntVocl\n- Osc 1 Wave 0\n- Oscillator edited Osc 1\n- Listen for: a voice-like “ah”.",
+          "why": "Table 28, FmntVocl, at its first vowel.\n- Oscillator edited Osc 1\n- Osc 1 Table 28 FmntVocl\n- Osc 1 Wave 0\n- Listen for: a voice-like “ah”.",
           "set": {
             "osc1.table": 28,
             "osc1.wave": 0,
@@ -447,7 +447,7 @@
         {
           "title": "Move through the vowels",
           "module": "mod",
-          "why": "LFO 2 very slow and Global; slot 1 sends it through the table.\n- LFO 2 Speed 1.5 · 0.06 Hz\n- LFO 2 Global/Voice Global\n- Slot 1 Source LFO2\n- Slot 1 Target Wave 1\n- Slot 1 Amount 80 · +0.80\n- LFO edited LFO 2\n- Matrix slot edited Slot 1\n- Listen for: the vowel slowly changing as you hold the chord.",
+          "why": "LFO 2 very slow and Global; slot 1 sends it through the table.\n- LFO edited LFO 2\n- Matrix slot edited Slot 1\n- LFO 2 Speed 1.5 · 0.06 Hz\n- LFO 2 Global/Voice Global\n- Slot 1 Source LFO2\n- Slot 1 Target Wave 1\n- Slot 1 Amount 80 · +0.80\n- Listen for: the vowel slowly changing as you hold the chord.",
           "set": {
             "lfo2.speed": 1.5,
             "lfo2.global": "global",
@@ -461,7 +461,7 @@
         {
           "title": "Breathe in, and a room",
           "module": "amp",
-          "why": "A slow Attack and long Release, and FX 1 a reverb.\n- Amp Env Attack 7.5 · 1.0 s\n- Amp Env Release 7 · 1.7 s\n- FX 1 Type Reverb\n- FX 1 Amount 4 · mix 4.0\n- FX 1 Value 6 · time 3.0 s\n- Envelope stage edited Attack\n- Effect slot edited FX 1\n- Listen for: a choir fading in, in a large space.",
+          "why": "A slow Attack and long Release, and FX 1 a reverb.\n- Envelope stage edited Attack\n- Effect slot edited FX 1\n- Amp Env Attack 7.5 · 1.0 s\n- Amp Env Release 7 · 1.7 s\n- FX 1 Type Reverb\n- FX 1 Amount 4 · mix 4.0\n- FX 1 Value 6 · time 3.0 s\n- Listen for: a choir fading in, in a large space.",
           "set": {
             "aenv.attack": 7.5,
             "aenv.release": 7,
@@ -517,7 +517,7 @@
         {
           "title": "A fuzzy table, one note at a time",
           "module": "osc",
-          "why": "Table 46, HeavyFuz, a little way in; Layer A on Mono.\n- Osc 1 Table 46 HeavyFuz\n- Osc 1 Wave 15\n- Layer A Voice Mono\n- Oscillator edited Osc 1\n- Select LAYER A\n- Listen for: a harsh, buzzing bass.",
+          "why": "Table 46, HeavyFuz, a little way in; Layer A on Mono.\n- Oscillator edited Osc 1\n- Select LAYER A\n- Osc 1 Table 46 HeavyFuz\n- Osc 1 Wave 15\n- Layer A Voice Mono\n- Listen for: a harsh, buzzing bass.",
           "set": {
             "osc1.table": 46,
             "osc1.wave": 15,
@@ -529,7 +529,7 @@
         {
           "title": "Close the filter, snap it open",
           "module": "filter",
-          "why": "Cutoff low with some Resonance; the filter envelope opens it on each note and falls quickly back with no Sustain.\n- Cutoff 3.5 · 224 Hz\n- Resonance 3 · 0.30\n- Filter Env Amnt +3\n- Filter Env Decay 4 · 140 ms\n- Envelope stage edited Decay\n- Listen for: each note snapping open, then dark.",
+          "why": "Cutoff low with some Resonance; the filter envelope opens it on each note and falls quickly back with no Sustain.\n- Envelope stage edited Decay\n- Cutoff 3.5 · 224 Hz\n- Resonance 3 · 0.30\n- Filter Env Amnt +3\n- Filter Env Decay 4 · 140 ms\n- Listen for: each note snapping open, then dark.",
           "set": {
             "vcf.cutoff": 3.5,
             "vcf.resonance": 3,
@@ -580,7 +580,7 @@
         {
           "title": "A square, and a saw an octave down",
           "module": "osc",
-          "why": "Wave 62 on Oscillator 1 is a square; Oscillator 2 on its saw, an octave below.\n- Osc 1 Wave 62 · square\n- Osc 2 Level 6\n- Osc 2 Semitone −12 · −12 st\n- Oscillator edited Osc 2\n- Listen for: a hollow square with a deeper buzz under it.",
+          "why": "Wave 62 on Oscillator 1 is a square; Oscillator 2 on its saw, an octave below.\n- Oscillator edited Osc 2\n- Osc 1 Wave 62 · square\n- Osc 2 Level 6\n- Osc 2 Semitone −12 · −12 st\n- Listen for: a hollow square with a deeper buzz under it.",
           "set": {
             "osc1.wave": 62,
             "osc2.level": 6,
@@ -591,7 +591,7 @@
         {
           "title": "One note, sliding",
           "module": "glide",
-          "why": "Layer A on Legato, so overlapping notes slide without restarting, with Glide.\n- Layer A Voice Legato\n- Glide 4.5 · 110 ms\n- Select LAYER A\n- Listen for: notes played together sliding into each other.",
+          "why": "Layer A on Legato, so overlapping notes slide without restarting, with Glide.\n- Select LAYER A\n- Layer A Voice Legato\n- Glide 4.5 · 110 ms\n- Listen for: notes played together sliding into each other.",
           "set": {
             "layer_a.voice": "legato",
             "pitch.glide": 4.5,
@@ -601,7 +601,7 @@
         {
           "title": "Vibrato on the mod wheel",
           "module": "mod",
-          "why": "LFO 1 at about 5 Hz. Slot 1 sends LFO1*MW, LFO 1 scaled by the mod wheel, to Pitch.\n- LFO 1 Speed 8 · 5.02 Hz\n- Slot 1 Source LFO1*MW\n- Slot 1 Target Pitch\n- Slot 1 Amount 3 · +0.03\n- LFO edited LFO 1\n- Matrix slot edited Slot 1\n- Listen for: nothing until you push the mod wheel, then a singing vibrato.",
+          "why": "LFO 1 at about 5 Hz. Slot 1 sends LFO1*MW, LFO 1 scaled by the mod wheel, to Pitch.\n- LFO edited LFO 1\n- Matrix slot edited Slot 1\n- LFO 1 Speed 8 · 5.02 Hz\n- Slot 1 Source LFO1*MW\n- Slot 1 Target Pitch\n- Slot 1 Amount 3 · +0.03\n- Listen for: nothing until you push the mod wheel, then a singing vibrato.",
           "set": {
             "lfo1.speed": 8,
             "mm.s1.source": "lfo1mw",
@@ -657,7 +657,7 @@
         {
           "title": "An electric-piano table",
           "module": "osc",
-          "why": "Table 20, Electr.P, near its mellow start.\n- Osc 1 Table 20 Electr.P\n- Osc 1 Wave 5\n- Oscillator edited Osc 1\n- Listen for: a round, bell-like tone.",
+          "why": "Table 20, Electr.P, near its mellow start.\n- Oscillator edited Osc 1\n- Osc 1 Table 20 Electr.P\n- Osc 1 Wave 5\n- Listen for: a round, bell-like tone.",
           "set": {
             "osc1.table": 20,
             "osc1.wave": 5,
@@ -667,7 +667,7 @@
         {
           "title": "Brighter for harder notes",
           "module": "osc",
-          "why": "A little Env Amnt, and with Shift, Vel adds more for harder notes. The wave envelope falls back over its Decay.\n- Osc 1 Env Amnt +1\n- Osc 1 Env Vel +3\n- Wave Env Decay 5 · 320 ms\n- Envelope stage edited Decay\n- Shift lit\n- Listen for: hard notes barking brightly, soft ones staying round.",
+          "why": "A little Env Amnt, and with Shift, Vel adds more for harder notes. The wave envelope falls back over its Decay.\n- Envelope stage edited Decay\n- Shift lit\n- Osc 1 Env Amnt +1\n- Osc 1 Env Vel +3\n- Wave Env Decay 5 · 320 ms\n- Listen for: hard notes barking brightly, soft ones staying round.",
           "set": {
             "osc1.env_amnt": 1,
             "osc1.env_vel": 3,
@@ -679,7 +679,7 @@
         {
           "title": "Struck, and louder when hit harder",
           "module": "amp",
-          "why": "No Sustain, so each note fades like a struck tine; Amp Vel makes harder notes louder.\n- Amp Env Decay 6.5 · 1.1 s\n- Amp Env Sustain 0\n- Amp Env Release 5 · 320 ms\n- Amp Vel Amnt 6\n- Envelope stage edited Sustain\n- Select ENVELOPES\n- Shift off\n- Listen for: notes fading away, the accented ones louder and brighter.",
+          "why": "No Sustain, so each note fades like a struck tine; Amp Vel makes harder notes louder.\n- Envelope stage edited Sustain\n- Select ENVELOPES\n- Shift off\n- Amp Env Decay 6.5 · 1.1 s\n- Amp Env Sustain 0\n- Amp Env Release 5 · 320 ms\n- Amp Vel Amnt 6\n- Listen for: notes fading away, the accented ones louder and brighter.",
           "set": {
             "aenv.decay": 6.5,
             "aenv.sustain": 0,
@@ -732,7 +732,7 @@
         {
           "title": "A triangle, and breath",
           "module": "osc",
-          "why": "Wave 61 is the triangle. With Shift, Resonance is Dirt: some white noise joins it.\n- Osc 1 Wave 61 · triangle\n- Dirt level 3\n- Oscillator edited Osc 1\n- Shift lit\n- Listen for: a soft tone with a hiss beside it.",
+          "why": "Wave 61 is the triangle. With Shift, Resonance is Dirt: some white noise joins it.\n- Oscillator edited Osc 1\n- Shift lit\n- Osc 1 Wave 61 · triangle\n- Dirt level 3\n- Listen for: a soft tone with a hiss beside it.",
           "set": {
             "osc1.wave": 61,
             "dirt.level": 3,
@@ -743,7 +743,7 @@
         {
           "title": "Soften the breath, and blow in",
           "module": "filter",
-          "why": "Cutoff down to take the top off the hiss, and a short Attack and Release.\n- Cutoff 6.5 · 1.8 kHz\n- Amp Env Attack 4.5 · 63 ms\n- Amp Env Release 3 · 60 ms\n- Envelope stage edited Attack\n- Shift off\n- Listen for: breathy notes that blow in.",
+          "why": "Cutoff down to take the top off the hiss, and a short Attack and Release.\n- Envelope stage edited Attack\n- Shift off\n- Cutoff 6.5 · 1.8 kHz\n- Amp Env Attack 4.5 · 63 ms\n- Amp Env Release 3 · 60 ms\n- Listen for: breathy notes that blow in.",
           "set": {
             "vcf.cutoff": 6.5,
             "aenv.attack": 4.5,
@@ -755,7 +755,7 @@
         {
           "title": "A gentle vibrato",
           "module": "mod",
-          "why": "LFO 1 at about 5 Hz, sent to Pitch by a small amount in slot 1.\n- LFO 1 Speed 8 · 5.02 Hz\n- Slot 1 Source LFO1\n- Slot 1 Target Pitch\n- Slot 1 Amount 2 · +0.02\n- LFO edited LFO 1\n- Matrix slot edited Slot 1\n- Listen for: a soft wobble in the pitch.",
+          "why": "LFO 1 at about 5 Hz, sent to Pitch by a small amount in slot 1.\n- LFO edited LFO 1\n- Matrix slot edited Slot 1\n- LFO 1 Speed 8 · 5.02 Hz\n- Slot 1 Source LFO1\n- Slot 1 Target Pitch\n- Slot 1 Amount 2 · +0.02\n- Listen for: a soft wobble in the pitch.",
           "set": {
             "lfo1.speed": 8,
             "mm.s1.source": "lfo1",
@@ -806,7 +806,7 @@
         {
           "title": "Two triangles a fifth apart",
           "module": "osc",
-          "why": "Both oscillators on the triangle (Wave 61), low; Oscillator 2 a fifth up and detuned.\n- Osc 1 Wave 61 · triangle\n- Osc 1 Level 4\n- Osc 2 Wave 61 · triangle\n- Osc 2 Level 4\n- Osc 2 Semitone 7 · +7 st\n- Osc 2 Detune 1.5 · +30 ct\n- Oscillator edited Osc 2\n- Listen for: a soft, slightly sour fifth.",
+          "why": "Both oscillators on the triangle (Wave 61), low; Oscillator 2 a fifth up and detuned.\n- Oscillator edited Osc 2\n- Osc 1 Wave 61 · triangle\n- Osc 1 Level 4\n- Osc 2 Wave 61 · triangle\n- Osc 2 Level 4\n- Osc 2 Semitone 7 · +7 st\n- Osc 2 Detune 1.5 · +30 ct\n- Listen for: a soft, slightly sour fifth.",
           "set": {
             "osc1.wave": 61,
             "osc1.level": 4,
@@ -820,7 +820,7 @@
         {
           "title": "Ring-modulate them",
           "module": "mixer",
-          "why": "Dirt on Ring, and with Shift, Dirt’s level up: the two oscillators multiplied together.\n- Dirt type Ring\n- Dirt level 10\n- Select FILTER\n- Shift lit\n- Listen for: a harsh, metallic clang on top.",
+          "why": "Dirt on Ring, and with Shift, Dirt’s level up: the two oscillators multiplied together.\n- Select FILTER\n- Shift lit\n- Dirt type Ring\n- Dirt level 10\n- Listen for: a harsh, metallic clang on top.",
           "set": {
             "dirt.type": "ring",
             "dirt.level": 10,
@@ -831,7 +831,7 @@
         {
           "title": "Strike and ring",
           "module": "amp",
-          "why": "No Sustain, and a long Decay and Release.\n- Amp Env Decay 7 · 1.7 s\n- Amp Env Sustain 0\n- Amp Env Release 7 · 1.7 s\n- Envelope stage edited Sustain\n- Shift off\n- Listen for: bells that ring and fade.",
+          "why": "No Sustain, and a long Decay and Release.\n- Envelope stage edited Sustain\n- Shift off\n- Amp Env Decay 7 · 1.7 s\n- Amp Env Sustain 0\n- Amp Env Release 7 · 1.7 s\n- Listen for: bells that ring and fade.",
           "set": {
             "aenv.decay": 7,
             "aenv.sustain": 0,
@@ -883,7 +883,7 @@
         {
           "title": "A saw, and a square an octave down",
           "module": "osc",
-          "why": "Oscillator 1 on its saw; Oscillator 2 the square (Wave 62), an octave down; Layer A on Mono.\n- Osc 2 Wave 62 · square\n- Osc 2 Level 7\n- Osc 2 Semitone −12 · −12 st\n- Layer A Voice Mono\n- Oscillator edited Osc 2\n- Select LAYER A\n- Listen for: a full, buzzy bass.",
+          "why": "Oscillator 1 on its saw; Oscillator 2 the square (Wave 62), an octave down; Layer A on Mono.\n- Oscillator edited Osc 2\n- Select LAYER A\n- Osc 2 Wave 62 · square\n- Osc 2 Level 7\n- Osc 2 Semitone −12 · −12 st\n- Layer A Voice Mono\n- Listen for: a full, buzzy bass.",
           "set": {
             "osc2.wave": 62,
             "osc2.level": 7,
@@ -896,7 +896,7 @@
         {
           "title": "Drive instead of filter",
           "module": "filter",
-          "why": "The filter slot on Drive: Cutoff is now the drive.\n- Filter type Drive\n- Cutoff 7 · drive 7.0\n- Select FILTER\n- Listen for: the bass growling and thickening.",
+          "why": "The filter slot on Drive: Cutoff is now the drive.\n- Select FILTER\n- Filter type Drive\n- Cutoff 7 · drive 7.0\n- Listen for: the bass growling and thickening.",
           "set": {
             "vcf.type": "drive",
             "vcf.cutoff": 7,
@@ -906,7 +906,7 @@
         {
           "title": "A shorter note",
           "module": "amp",
-          "why": "The Amp envelope falls to a lower Sustain.\n- Amp Env Decay 4 · 140 ms\n- Amp Env Sustain 6\n- Envelope stage edited Sustain\n- Listen for: a punchier start to each note.",
+          "why": "The Amp envelope falls to a lower Sustain.\n- Envelope stage edited Sustain\n- Amp Env Decay 4 · 140 ms\n- Amp Env Sustain 6\n- Listen for: a punchier start to each note.",
           "set": {
             "aenv.decay": 4,
             "aenv.sustain": 6,
@@ -956,7 +956,7 @@
         {
           "title": "Switch the arpeggiator on",
           "module": "mode",
-          "why": "Shift + Play, Arp/Seq, on Arp; on the Arp page, sixteenths up and down two octaves at a short gate.\n- Play / Arp-Seq Arp\n- Arp Play Direction Up-Down\n- Arp Octaves 2 · 2 Oct\n- Arp Gate 40 · 40 %\n- Select ARP\n- Listen for: the held chord playing as a running sequence of buzzy saws.",
+          "why": "Shift + Play, Arp/Seq, on Arp; on the Arp page, sixteenths up and down two octaves at a short gate.\n- Select ARP\n- Play / Arp-Seq Arp\n- Arp Play Direction Up-Down\n- Arp Octaves 2 · 2 Oct\n- Arp Gate 40 · 40 %\n- Listen for: the held chord playing as a running sequence of buzzy saws.",
           "set": {
             "arp.mode": "arp",
             "arp.direction": "up_down",
@@ -968,7 +968,7 @@
         {
           "title": "A percussive table, swept on each step",
           "module": "osc",
-          "why": "Table 19, Transient, swept by the wave envelope with a short Decay and no Sustain.\n- Osc 1 Table 19 Transient\n- Osc 1 Wave 10\n- Osc 1 Env Amnt +3\n- Wave Env Decay 3 · 60 ms\n- Oscillator edited Osc 1\n- Envelope stage edited Decay\n- Listen for: each step plinking brightly.",
+          "why": "Table 19, Transient, swept by the wave envelope with a short Decay and no Sustain.\n- Oscillator edited Osc 1\n- Envelope stage edited Decay\n- Osc 1 Table 19 Transient\n- Osc 1 Wave 10\n- Osc 1 Env Amnt +3\n- Wave Env Decay 3 · 60 ms\n- Listen for: each step plinking brightly.",
           "set": {
             "osc1.table": 19,
             "osc1.wave": 10,
@@ -981,7 +981,7 @@
         {
           "title": "Shorter steps, and echoes",
           "module": "fx",
-          "why": "A lower Amp Sustain to shorten each step, and FX 1 a delay.\n- Amp Env Decay 4 · 140 ms\n- Amp Env Sustain 6\n- FX 1 Type Delay\n- FX 1 Amount 3 · mix 3.0\n- FX 1 Value 5 · time 170 ms\n- Envelope stage edited Sustain\n- Effect slot edited FX 1\n- Listen for: the steps echoing between each other.",
+          "why": "A lower Amp Sustain to shorten each step, and FX 1 a delay.\n- Envelope stage edited Sustain\n- Effect slot edited FX 1\n- Amp Env Decay 4 · 140 ms\n- Amp Env Sustain 6\n- FX 1 Type Delay\n- FX 1 Amount 3 · mix 3.0\n- FX 1 Value 5 · time 170 ms\n- Listen for: the steps echoing between each other.",
           "set": {
             "aenv.decay": 4,
             "aenv.sustain": 6,

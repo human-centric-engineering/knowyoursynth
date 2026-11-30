@@ -2574,7 +2574,7 @@
         {
           "title": "Two triangles",
           "module": "osc",
-          "why": "Two triangles give a woody, round tone: one at the key and a faint one two octaves up, like the overtone of a wooden bar. OSC 1 PULSE on (SAW stays on)\n- VOLUME 10 · 100 %: the master output, turned right up because triangles are quiet.\n- OSC 1 pulse lit: on OSC 1 (oscillator 1) the two switches together make a triangle, a soft wave with few overtones.\n- OSC 2 saw off: with both switches off, OSC 2 plays a triangle too rather than falling silent.\n- OSC 2 frequency 48 · +24 st\n- OSC 2 at half level lit: two octaves up, about 5 dB below OSC 1, so it adds a faint ring rather than a second note.\n- Listen for: a soft whistle with a faint high shimmer. Switch HALF off to hear the overtone go.",
+          "why": "Two triangles give a woody, round tone: one at the key and a faint one two octaves up, like the overtone of a wooden bar. OSC 1 PULSE on (SAW stays on).\n- VOLUME 10 · 100 %: the master output, turned right up because triangles are quiet.\n- OSC 1 pulse lit: on OSC 1 (oscillator 1) the two switches together make a triangle, a soft wave with few overtones.\n- OSC 2 saw off: with both switches off, OSC 2 plays a triangle too rather than falling silent.\n- OSC 2 frequency 48 · +24 st\n- OSC 2 at half level lit: two octaves up, about 5 dB below OSC 1, so it adds a faint ring rather than a second note.\n- Listen for: a soft whistle with a faint high shimmer. Switch HALF off to hear the overtone go.",
           "set": {
             "out.volume": 10,
             "osc1.pulse": true,
@@ -3438,7 +3438,7 @@
         {
           "title": "OSC 2: a triangle an octave higher still",
           "module": "osc",
-          "why": "A second triangle an octave higher still adds the faint ring above the bar, which makes the tone bell-like.\n- OSC 2 saw off: with both switches off, OSC 2 plays a triangle rather than falling silent. This is the other way of making a triangle on this synth.\n- OSC 2 frequency 48 · +24 st: two octaves above the key, so an octave above OSC 1. Try 43 for a fifth above OSC 1, which sounds more like a glockenspiel.\n- OSC 2 at half level lit: brings OSC 2 in about 5 dB below OSC 1, a shimmer rather than a second note.\n- Listen for: switch HALF off and on. With OSC 2 in, the tone sounds more like metal and less like a flute.",
+          "why": "A second triangle an octave higher still adds the faint ring above the bar, which makes the tone bell-like. OSC 2 SAW off (PULSE off).\n- OSC 2 saw off: with both switches off, OSC 2 plays a triangle rather than falling silent. This is the other way of making a triangle on this synth.\n- OSC 2 frequency 48 · +24 st: two octaves above the key, so an octave above OSC 1. Try 43 for a fifth above OSC 1, which sounds more like a glockenspiel.\n- OSC 2 at half level lit: brings OSC 2 in about 5 dB below OSC 1, a shimmer rather than a second note.\n- Listen for: switch HALF off and on. With OSC 2 in, the tone sounds more like metal and less like a flute.",
           "set": {
             "osc2.saw": false,
             "osc2.freq": 48,
@@ -3527,7 +3527,7 @@
         {
           "title": "A sawtooth and a soft octave",
           "module": "osc",
-          "why": "A sawtooth with a soft triangle an octave above gives the clear tone of a harp string, bright but not buzzy.\n- OSC 2 saw off: OSC 2 (oscillator 2) plays a triangle when both its wave switches are off.\n- OSC 2 frequency 36 · +12 st: an octave above OSC 1, which stays on SAW. The octave is what makes it sound like a harp rather than a plain tone.\n- OSC 2 at half level lit: brings OSC 2 in about 5 dB below OSC 1. The triangle adds the octave without adding buzz.\n- Listen for: switch HALF off and on while holding a note. The octave makes the tone ring and sound more open.",
+          "why": "A sawtooth with a soft triangle an octave above gives the clear tone of a harp string, bright but not buzzy. OSC 2 SAW off (PULSE off).\n- OSC 2 saw off: OSC 2 (oscillator 2) plays a triangle when both its wave switches are off.\n- OSC 2 frequency 36 · +12 st: an octave above OSC 1, which stays on SAW. The octave is what makes it sound like a harp rather than a plain tone.\n- OSC 2 at half level lit: brings OSC 2 in about 5 dB below OSC 1. The triangle adds the octave without adding buzz.\n- Listen for: switch HALF off and on while holding a note. The octave makes the tone ring and sound more open.",
           "set": {
             "osc2.saw": false,
             "osc2.freq": 36,
@@ -4007,7 +4007,7 @@
         {
           "title": "Two triangles",
           "module": "osc",
-          "why": "Two triangles, one an octave above the other, give a pure, whistle-like tone with almost no overtones. OSC 1 PULSE on (SAW stays on)\n- OSC 1 pulse lit: on OSC 1 (oscillator 1) the two switches together make a triangle.\n- OSC 2 saw off: OSC 2 plays a triangle when both its wave switches are off.\n- OSC 2 frequency 36 · +12 st\n- OSC 2 at half level lit: an octave up, about 5 dB below OSC 1.\n- Listen for: a plain, soft whistle. Switch HALF off and on to hear the upper octave add a little air.",
+          "why": "Two triangles, one an octave above the other, give a pure, whistle-like tone with almost no overtones. OSC 1 PULSE on (SAW stays on).\n- OSC 1 pulse lit: on OSC 1 (oscillator 1) the two switches together make a triangle.\n- OSC 2 saw off: OSC 2 plays a triangle when both its wave switches are off.\n- OSC 2 frequency 36 · +12 st\n- OSC 2 at half level lit: an octave up, about 5 dB below OSC 1.\n- Listen for: a plain, soft whistle. Switch HALF off and on to hear the upper octave add a little air.",
           "set": {
             "osc1.pulse": true,
             "osc2.saw": false,
@@ -4106,7 +4106,7 @@
         {
           "title": "Two triangles, two octaves apart",
           "module": "osc",
-          "why": "Two triangles two octaves apart: a soft, round body from OSC 1 and a faint high ring from OSC 2, like a metal tine. OSC 1 PULSE on (SAW stays on)\n- OSC 1 pulse lit: on OSC 1 (oscillator 1) the two switches together make a triangle, which has few overtones.\n- OSC 2 saw off: OSC 2 plays a triangle when both its wave switches are off.\n- OSC 2 frequency 48 · +24 st: two octaves up, the high ring of the tine.\n- OSC 2 at half level lit: brings OSC 2 in about 5 dB below OSC 1, so it stays faint.\n- Listen for: a soft, flute-like tone with a whistle on top. Switch HALF off to hear the upper tine go.",
+          "why": "Two triangles two octaves apart: a soft, round body from OSC 1 and a faint high ring from OSC 2, like a metal tine. OSC 1 PULSE on (SAW stays on).\n- OSC 1 pulse lit: on OSC 1 (oscillator 1) the two switches together make a triangle, which has few overtones.\n- OSC 2 saw off: OSC 2 plays a triangle when both its wave switches are off.\n- OSC 2 frequency 48 · +24 st: two octaves up, the high ring of the tine.\n- OSC 2 at half level lit: brings OSC 2 in about 5 dB below OSC 1, so it stays faint.\n- Listen for: a soft, flute-like tone with a whistle on top. Switch HALF off to hear the upper tine go.",
           "set": {
             "osc1.pulse": true,
             "osc2.saw": false,
@@ -4528,7 +4528,7 @@
         {
           "title": "Two triangles",
           "module": "osc",
-          "why": "Two triangles, which have almost no overtones, make soft, pale chords. OSC 2 sits an octave up and a little sharp. OSC 1 PULSE on (SAW stays on) OSC 2 SAW off (PULSE stays off)\n- OSC 1 pulse lit: on OSC 1 (oscillator 1) both switches together give a triangle.\n- OSC 2 saw off: with both off, OSC 2 plays a triangle too.\n- OSC 2 frequency 36 · +12 st\n- OSC 2 at half level lit: an octave up, about 5 dB below OSC 1.\n- OSC 2 DETUNE 1.5 · +8 cents: a slight sharpness on the upper octave, so the drift in the next step always has something to beat against.\n- Listen for: a pale, whistle-like chord with a faint slow beating.",
+          "why": "Two triangles, which have almost no overtones, make soft, pale chords. OSC 2 sits an octave up and a little sharp. OSC 1 PULSE on (SAW stays on). OSC 2 SAW off (PULSE stays off).\n- OSC 1 pulse lit: on OSC 1 (oscillator 1) both switches together give a triangle.\n- OSC 2 saw off: with both off, OSC 2 plays a triangle too.\n- OSC 2 frequency 36 · +12 st\n- OSC 2 at half level lit: an octave up, about 5 dB below OSC 1.\n- OSC 2 DETUNE 1.5 · +8 cents: a slight sharpness on the upper octave, so the drift in the next step always has something to beat against.\n- Listen for: a pale, whistle-like chord with a faint slow beating.",
           "set": {
             "osc1.pulse": true,
             "osc2.saw": false,
@@ -4631,7 +4631,7 @@
         {
           "title": "A saw and a soft octave",
           "module": "osc",
-          "why": "A saw with a soft triangle an octave above gives the tone a pure shine on top.\n- OSC 2 saw off: OSC 2 (oscillator 2) plays a triangle with both switches off. OSC 1 stays on SAW.\n- OSC 2 frequency 36 · +12 st: an octave above OSC 1.\n- OSC 2 at half level lit: brings OSC 2 in about 5 dB below OSC 1, so it adds a quiet, bell-like shine rather than a second note.\n- Listen for: switch HALF off and on while holding a note. The octave gives the lead a clearer top.",
+          "why": "A saw with a soft triangle an octave above gives the tone a pure shine on top. OSC 2 SAW off (PULSE off).\n- OSC 2 saw off: OSC 2 (oscillator 2) plays a triangle with both switches off. OSC 1 stays on SAW.\n- OSC 2 frequency 36 · +12 st: an octave above OSC 1.\n- OSC 2 at half level lit: brings OSC 2 in about 5 dB below OSC 1, so it adds a quiet, bell-like shine rather than a second note.\n- Listen for: switch HALF off and on while holding a note. The octave gives the lead a clearer top.",
           "set": {
             "osc2.saw": false,
             "osc2.freq": 36,
@@ -8360,7 +8360,7 @@
         {
           "title": "Chop",
           "module": "mod",
-          "why": "The modulation LFO on SQUARE dips the volume, hard.\n- Modulation LFO waveform SQUARE\n- VOLUME MOD lit: the LFO moves the volume.\n- Modulation depth 2 9 · 90 %: deep chops.\n- Modulation LFO rate 6.2 · 3.88 Hz: several chops a second.\n- Loudness envelope attack 6 · 600 ms\n- Loudness envelope sustain 10 · 100 %\n- Loudness envelope release 7 · 1.3 s: a fade in, full, a fade out.\n- Listen for: blades chopping overhead.",
+          "why": "The modulation LFO on SQUARE dips the volume, hard.\n- Modulation LFO waveform SQUARE: a square.\n- VOLUME MOD lit: the LFO moves the volume.\n- Modulation depth 2 9 · 90 %: deep chops.\n- Modulation LFO rate 6.2 · 3.88 Hz: several chops a second.\n- Loudness envelope attack 6 · 600 ms\n- Loudness envelope sustain 10 · 100 %\n- Loudness envelope release 7 · 1.3 s: a fade in, full, a fade out.\n- Listen for: blades chopping overhead.",
           "set": {
             "mlfo.shape": "square",
             "mlfo.vol": true,
@@ -8552,7 +8552,7 @@
         {
           "title": "Many hands",
           "module": "mod",
-          "why": "A very fast square on the volume, and a short decay.\n- Modulation LFO waveform SQUARE\n- VOLUME MOD lit: the LFO moves the volume.\n- Modulation depth 2 3 · 30 %: a flutter, not a full cut.\n- Modulation LFO rate 8.5 · 18 Hz: very fast.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 5.5 · 400 ms\n- Loudness envelope sustain 0 · 0 %\n- Loudness envelope release 4 · 120 ms: a short clap.\n- Listen for: a snappy clap.",
+          "why": "A very fast square on the volume, and a short decay.\n- Modulation LFO waveform SQUARE: a square.\n- VOLUME MOD lit: the LFO moves the volume.\n- Modulation depth 2 3 · 30 %: a flutter, not a full cut.\n- Modulation LFO rate 8.5 · 18 Hz: very fast.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 5.5 · 400 ms\n- Loudness envelope sustain 0 · 0 %\n- Loudness envelope release 4 · 120 ms: a short clap.\n- Listen for: a snappy clap.",
           "set": {
             "mlfo.shape": "square",
             "mlfo.vol": true,

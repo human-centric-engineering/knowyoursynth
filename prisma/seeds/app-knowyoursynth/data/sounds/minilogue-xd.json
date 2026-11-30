@@ -436,7 +436,7 @@
         {
           "title": "A small room",
           "module": "fx",
-          "why": "The reverb’s type is on the EFFECTS page of the display; then DEL/REV/MOD at REV and the switch to ON.\n- EDIT MODE EFFECTS\n- REVERB type Room: a small room\n- DEL/REV/MOD REV\n- REVERB on\n- REVERB TIME 40 · 40 %\n- REVERB DEPTH 40 · 40 %: a short tail\n- Listen for: the stabs sitting in a space.",
+          "why": "The reverb’s type is on the EFFECTS page of the display; then DEL/REV/MOD at REV and the switch to ON.\n- EDIT MODE EFFECTS\n- DEL/REV/MOD REV\n- REVERB type Room: a small room\n- REVERB on\n- REVERB TIME 40 · 40 %\n- REVERB DEPTH 40 · 40 %: a short tail\n- Listen for: the stabs sitting in a space.",
           "set": {
             "ui.page": "fx",
             "rev.type": "room",
@@ -583,7 +583,7 @@
         {
           "title": "A plate",
           "module": "fx",
-          "why": "The plate reverb, on the EFFECTS page of the display.\n- EDIT MODE EFFECTS\n- REVERB type Plate: a bright metal plate\n- DEL/REV/MOD REV\n- REVERB on\n- REVERB TIME 55 · 55 %\n- REVERB DEPTH 50 · 50 %: a long tail\n- Listen for: the bell blooming out.",
+          "why": "The plate reverb, on the EFFECTS page of the display.\n- EDIT MODE EFFECTS\n- DEL/REV/MOD REV\n- REVERB type Plate: a bright metal plate\n- REVERB on\n- REVERB TIME 55 · 55 %\n- REVERB DEPTH 50 · 50 %: a long tail\n- Listen for: the bell blooming out.",
           "set": {
             "ui.page": "fx",
             "rev.type": "plate",
@@ -916,7 +916,7 @@
         {
           "title": "A small room",
           "module": "fx",
-          "why": "The room reverb, from the EFFECTS page of the display.\n- EDIT MODE EFFECTS\n- REVERB type Room\n- DEL/REV/MOD REV\n- REVERB on\n- REVERB TIME 30 · 30 %\n- REVERB DEPTH 35 · 35 %: a short room\n- Listen for: a bit of space around the hit.",
+          "why": "The room reverb, from the EFFECTS page of the display.\n- EDIT MODE EFFECTS\n- DEL/REV/MOD REV\n- REVERB type Room\n- REVERB on\n- REVERB TIME 30 · 30 %\n- REVERB DEPTH 35 · 35 %: a short room\n- Listen for: a bit of space around the hit.",
           "set": {
             "ui.page": "fx",
             "rev.type": "room",
@@ -977,7 +977,7 @@
         {
           "title": "Gusts",
           "module": "lfo",
-          "why": "The LFO on SHAPE; LFO Target OSC, on the LFO / VELOCITY page of the display, aims it at the MULTI ENGINE alone.\n- LFO TARGET SHAPE\n- LFO INT +300\n- LFO RATE 300 · 0.32 Hz: a slow, deep swing\n- EDIT MODE LFO / VELOCITY\n- LFO Target OSC Multi: the noise’s bandwidth\n- Listen for: the wind rising and falling.",
+          "why": "The LFO on SHAPE; LFO Target OSC, on the LFO / VELOCITY page of the display, aims it at the MULTI ENGINE alone.\n- EDIT MODE LFO / VELOCITY\n- LFO TARGET SHAPE\n- LFO INT +300\n- LFO RATE 300 · 0.32 Hz: a slow, deep swing\n- LFO Target OSC Multi: the noise’s bandwidth\n- Listen for: the wind rising and falling.",
           "set": {
             "lfo.target": "shape",
             "lfo.int": 300,
@@ -998,7 +998,7 @@
         {
           "title": "Open space",
           "module": "fx",
-          "why": "The Space reverb, from the EFFECTS page of the display.\n- EDIT MODE EFFECTS\n- REVERB type Space\n- DEL/REV/MOD REV\n- REVERB on\n- REVERB TIME 70 · 70 %\n- REVERB DEPTH 55 · 55 %: a long, unstable reverb\n- Listen for: the wind across a wide landscape.",
+          "why": "The Space reverb, from the EFFECTS page of the display.\n- EDIT MODE EFFECTS\n- DEL/REV/MOD REV\n- REVERB type Space\n- REVERB on\n- REVERB TIME 70 · 70 %\n- REVERB DEPTH 55 · 55 %: a long, unstable reverb\n- Listen for: the wind across a wide landscape.",
           "set": {
             "ui.page": "fx",
             "rev.type": "space",
@@ -1247,7 +1247,7 @@
         {
           "title": "Ping-pong in time",
           "module": "fx",
-          "why": "The delay type is on the EFFECTS page of the display; Ping BPM bounces between the speakers at the tempo.\n- EDIT MODE EFFECTS\n- DELAY type Ping BPM: echoes bouncing left and right, timed to the tempo\n- DEL/REV/MOD DEL\n- DELAY on\n- DELAY TIME 50 · 50 %\n- DELAY DEPTH 35 · 35 %: a few repeats\n- Listen for: the riff answering itself from side to side.",
+          "why": "The delay type is on the EFFECTS page of the display; Ping BPM bounces between the speakers at the tempo.\n- EDIT MODE EFFECTS\n- DEL/REV/MOD DEL\n- DELAY type Ping BPM: echoes bouncing left and right, timed to the tempo\n- DELAY on\n- DELAY TIME 50 · 50 %\n- DELAY DEPTH 35 · 35 %: a few repeats\n- Listen for: the riff answering itself from side to side.",
           "set": {
             "ui.page": "fx",
             "del.type": "pingbpm",
@@ -1407,7 +1407,7 @@
         {
           "title": "Sweep the width",
           "module": "lfo",
-          "why": "The LFO on SHAPE, aimed at the two VCOs with LFO Target OSC on the LFO / VELOCITY page of the display.\n- LFO TARGET SHAPE\n- LFO INT +220\n- LFO RATE 600 · 2.05 Hz: a moderate sweep, a couple of times a second\n- EDIT MODE LFO / VELOCITY\n- LFO Target OSC VCO1+2: both squares’ width\n- Listen for: the tone swirling like a section.",
+          "why": "The LFO on SHAPE, aimed at the two VCOs with LFO Target OSC on the LFO / VELOCITY page of the display.\n- EDIT MODE LFO / VELOCITY\n- LFO TARGET SHAPE\n- LFO INT +220\n- LFO RATE 600 · 2.05 Hz: a moderate sweep, a couple of times a second\n- LFO Target OSC VCO1+2: both squares’ width\n- Listen for: the tone swirling like a section.",
           "set": {
             "lfo.target": "shape",
             "lfo.int": 220,
@@ -1429,7 +1429,7 @@
         {
           "title": "Ensemble",
           "module": "fx",
-          "why": "The MOD effect’s type is on the EFFECTS page of the display: Ensemble.\n- EDIT MODE EFFECTS\n- MOD type Ensemble: a three-phase chorus\n- DEL/REV/MOD MOD\n- MOD on\n- MOD TIME 40 · 40 %\n- MOD DEPTH 60 · 60 %: a rich, moving sweep\n- Listen for: the lush string-machine sound.",
+          "why": "The MOD effect’s type is on the EFFECTS page of the display: Ensemble.\n- EDIT MODE EFFECTS\n- DEL/REV/MOD MOD\n- MOD type Ensemble: a three-phase chorus\n- MOD on\n- MOD TIME 40 · 40 %\n- MOD DEPTH 60 · 60 %: a rich, moving sweep\n- Listen for: the lush string-machine sound.",
           "set": {
             "ui.page": "fx",
             "mod.type": "ensemble",
@@ -1530,7 +1530,7 @@
         {
           "title": "Space",
           "module": "fx",
-          "why": "A big, modulated reverb.\n- DEL/REV/MOD REV\n- REVERB on\n- REVERB TIME 85 · 85 %\n- REVERB DEPTH 70 · 70 %\n- EDIT MODE EFFECTS\n- REVERB type Space: Space: a long, shimmering hall\n- Listen for: chords carried off into a vast space.",
+          "why": "A big, modulated reverb.\n- DEL/REV/MOD REV\n- EDIT MODE EFFECTS\n- REVERB on\n- REVERB TIME 85 · 85 %\n- REVERB DEPTH 70 · 70 %\n- REVERB type Space: Space: a long, shimmering hall\n- Listen for: chords carried off into a vast space.",
           "set": {
             "fx.select": "rev",
             "rev.on": true,
@@ -1617,7 +1617,7 @@
         {
           "title": "Ensemble",
           "module": "fx",
-          "why": "The Ensemble modulation effect.\n- DEL/REV/MOD MOD\n- MOD on\n- EDIT MODE EFFECTS\n- MOD type Ensemble\n- MOD TIME 40 · 40 %\n- MOD DEPTH 80 · 80 %\n- Listen for: a lush, swirling string machine.",
+          "why": "The Ensemble modulation effect.\n- DEL/REV/MOD MOD\n- EDIT MODE EFFECTS\n- MOD on\n- MOD type Ensemble\n- MOD TIME 40 · 40 %\n- MOD DEPTH 80 · 80 %\n- Listen for: a lush, swirling string machine.",
           "set": {
             "fx.select": "mod",
             "mod.on": true,
@@ -1877,7 +1877,7 @@
         {
           "title": "Dub echoes",
           "module": "fx",
-          "why": "The Tape delay, repeating long.\n- DEL/REV/MOD DEL\n- DELAY on\n- EDIT MODE EFFECTS\n- DELAY type Tape BPM: Tape BPM: warm echoes at the tempo\n- DELAY TIME 55 · 55 %\n- DELAY DEPTH 70 · 70 %\n- DELAY wet/dry 20 · Wet, dry 80 %\n- Listen for: stabs echoing into a long, warm trail.",
+          "why": "The Tape delay, repeating long.\n- DEL/REV/MOD DEL\n- EDIT MODE EFFECTS\n- DELAY on\n- DELAY type Tape BPM: Tape BPM: warm echoes at the tempo\n- DELAY TIME 55 · 55 %\n- DELAY DEPTH 70 · 70 %\n- DELAY wet/dry 20 · Wet, dry 80 %\n- Listen for: stabs echoing into a long, warm trail.",
           "set": {
             "fx.select": "del",
             "del.on": true,
@@ -1966,7 +1966,7 @@
         {
           "title": "Wash",
           "module": "fx",
-          "why": "The Riser reverb, long and deep.\n- DEL/REV/MOD REV\n- REVERB on\n- EDIT MODE EFFECTS\n- REVERB type Riser\n- REVERB TIME 95 · 95 %\n- REVERB DEPTH 90 · 90 %\n- REVERB wet/dry 40 · Wet, dry 60 %\n- Listen for: chords dissolving into a bright wash.",
+          "why": "The Riser reverb, long and deep.\n- DEL/REV/MOD REV\n- EDIT MODE EFFECTS\n- REVERB on\n- REVERB type Riser\n- REVERB TIME 95 · 95 %\n- REVERB DEPTH 90 · 90 %\n- REVERB wet/dry 40 · Wet, dry 60 %\n- Listen for: chords dissolving into a bright wash.",
           "set": {
             "fx.select": "rev",
             "rev.on": true,
@@ -2049,7 +2049,7 @@
         {
           "title": "Underwater",
           "module": "fx",
-          "why": "The Submarine reverb.\n- DEL/REV/MOD REV\n- REVERB on\n- EDIT MODE EFFECTS\n- REVERB type Submarine\n- REVERB TIME 85 · 85 %\n- REVERB DEPTH 80 · 80 %\n- Listen for: a drone heard through a hull.",
+          "why": "The Submarine reverb.\n- DEL/REV/MOD REV\n- EDIT MODE EFFECTS\n- REVERB on\n- REVERB type Submarine\n- REVERB TIME 85 · 85 %\n- REVERB DEPTH 80 · 80 %\n- Listen for: a drone heard through a hull.",
           "set": {
             "fx.select": "rev",
             "rev.on": true,
@@ -2135,7 +2135,7 @@
         {
           "title": "Dread",
           "module": "fx",
-          "why": "The Horror reverb.\n- DEL/REV/MOD REV\n- REVERB on\n- EDIT MODE EFFECTS\n- REVERB type Horror\n- REVERB TIME 80 · 80 %\n- REVERB DEPTH 70 · 70 %\n- Listen for: a warped, uneasy tail.",
+          "why": "The Horror reverb.\n- DEL/REV/MOD REV\n- EDIT MODE EFFECTS\n- REVERB on\n- REVERB type Horror\n- REVERB TIME 80 · 80 %\n- REVERB DEPTH 70 · 70 %\n- Listen for: a warped, uneasy tail.",
           "set": {
             "fx.select": "rev",
             "rev.on": true,
@@ -2220,7 +2220,7 @@
         {
           "title": "Plate",
           "module": "fx",
-          "why": "A plate reverb.\n- DEL/REV/MOD REV\n- REVERB on\n- EDIT MODE EFFECTS\n- REVERB type Plate\n- REVERB TIME 45 · 45 %\n- REVERB DEPTH 40 · 40 %\n- Listen for: a warm room.",
+          "why": "A plate reverb.\n- DEL/REV/MOD REV\n- EDIT MODE EFFECTS\n- REVERB on\n- REVERB type Plate\n- REVERB TIME 45 · 45 %\n- REVERB DEPTH 40 · 40 %\n- Listen for: a warm room.",
           "set": {
             "fx.select": "rev",
             "rev.on": true,
@@ -2298,7 +2298,7 @@
         {
           "title": "Jet",
           "module": "fx",
-          "why": "The Flanger, slow and deep.\n- DEL/REV/MOD MOD\n- MOD on\n- EDIT MODE EFFECTS\n- MOD type Flanger\n- MOD TIME 20 · 20 %\n- MOD DEPTH 85 · 85 %\n- Listen for: a roaring jet sweep.",
+          "why": "The Flanger, slow and deep.\n- DEL/REV/MOD MOD\n- EDIT MODE EFFECTS\n- MOD on\n- MOD type Flanger\n- MOD TIME 20 · 20 %\n- MOD DEPTH 85 · 85 %\n- Listen for: a roaring jet sweep.",
           "set": {
             "fx.select": "mod",
             "mod.on": true,
@@ -2376,7 +2376,7 @@
         {
           "title": "Swirl",
           "module": "fx",
-          "why": "The Phaser, slow.\n- DEL/REV/MOD MOD\n- MOD on\n- EDIT MODE EFFECTS\n- MOD type Phaser\n- MOD TIME 15 · 15 %\n- MOD DEPTH 75 · 75 %\n- Listen for: a dreamy, swirling string machine.",
+          "why": "The Phaser, slow.\n- DEL/REV/MOD MOD\n- EDIT MODE EFFECTS\n- MOD on\n- MOD type Phaser\n- MOD TIME 15 · 15 %\n- MOD DEPTH 75 · 75 %\n- Listen for: a dreamy, swirling string machine.",
           "set": {
             "fx.select": "mod",
             "mod.on": true,
@@ -2478,7 +2478,7 @@
         {
           "title": "Big",
           "module": "fx",
-          "why": "Chorus and delay.\n- DEL/REV/MOD DEL\n- MOD on\n- DELAY on\n- EDIT MODE EFFECTS\n- DELAY type Ping BPM\n- DELAY TIME 40 · 40 %\n- DELAY DEPTH 35 · 35 %\n- Listen for: an enormous lead bouncing side to side.",
+          "why": "Chorus and delay.\n- DEL/REV/MOD DEL\n- EDIT MODE EFFECTS\n- MOD on\n- DELAY on\n- DELAY type Ping BPM\n- DELAY TIME 40 · 40 %\n- DELAY DEPTH 35 · 35 %\n- Listen for: an enormous lead bouncing side to side.",
           "set": {
             "fx.select": "del",
             "mod.on": true,
@@ -2560,7 +2560,7 @@
         {
           "title": "Ping pong",
           "module": "fx",
-          "why": "The Ping Pong BPM delay.\n- DEL/REV/MOD DEL\n- DELAY on\n- EDIT MODE EFFECTS\n- DELAY type Ping BPM\n- DELAY TIME 50 · 50 %\n- DELAY DEPTH 40 · 40 %\n- Listen for: echoes bouncing left and right.",
+          "why": "The Ping Pong BPM delay.\n- DEL/REV/MOD DEL\n- EDIT MODE EFFECTS\n- DELAY on\n- DELAY type Ping BPM\n- DELAY TIME 50 · 50 %\n- DELAY DEPTH 40 · 40 %\n- Listen for: echoes bouncing left and right.",
           "set": {
             "fx.select": "del",
             "del.on": true,
@@ -2644,7 +2644,7 @@
         {
           "title": "Cloud",
           "module": "fx",
-          "why": "A long Space reverb.\n- DEL/REV/MOD REV\n- REVERB on\n- EDIT MODE EFFECTS\n- REVERB type Space\n- REVERB TIME 90 · 90 %\n- REVERB DEPTH 75 · 75 %\n- Listen for: a shimmering cloud of notes.",
+          "why": "A long Space reverb.\n- DEL/REV/MOD REV\n- EDIT MODE EFFECTS\n- REVERB on\n- REVERB type Space\n- REVERB TIME 90 · 90 %\n- REVERB DEPTH 75 · 75 %\n- Listen for: a shimmering cloud of notes.",
           "set": {
             "fx.select": "rev",
             "rev.on": true,
@@ -3000,7 +3000,7 @@
         {
           "title": "Room",
           "module": "fx",
-          "why": "A Room reverb, big.\n- DEL/REV/MOD REV\n- REVERB on\n- EDIT MODE EFFECTS\n- REVERB type Room\n- REVERB TIME 60 · 60 %\n- REVERB DEPTH 80 · 80 %\n- Listen for: a huge, booming, gated snare.",
+          "why": "A Room reverb, big.\n- DEL/REV/MOD REV\n- EDIT MODE EFFECTS\n- REVERB on\n- REVERB type Room\n- REVERB TIME 60 · 60 %\n- REVERB DEPTH 80 · 80 %\n- Listen for: a huge, booming, gated snare.",
           "set": {
             "fx.select": "rev",
             "rev.on": true,
@@ -3145,7 +3145,7 @@
         {
           "title": "Shore",
           "module": "env",
-          "why": "Slow ends and a hall.\n- AMP EG ATTACK 650 · 770 ms\n- AMP EG RELEASE 750 · 1.7 s\n- DEL/REV/MOD REV\n- REVERB on\n- REVERB TIME 60 · 60 %\n- REVERB DEPTH 40 · 40 %\n- Listen for: a shoreline.",
+          "why": "Slow ends and a hall.\n- DEL/REV/MOD REV\n- AMP EG ATTACK 650 · 770 ms\n- AMP EG RELEASE 750 · 1.7 s\n- REVERB on\n- REVERB TIME 60 · 60 %\n- REVERB DEPTH 40 · 40 %\n- Listen for: a shoreline.",
           "set": {
             "amp.attack": 650,
             "amp.release": 750,
@@ -3220,7 +3220,7 @@
         {
           "title": "One-shot",
           "module": "lfo",
-          "why": "The LFO in 1-SHOT on SHAPE, synced to each key.\n- LFO MODE 1-SHOT\n- LFO TARGET SHAPE\n- LFO WAVE Sawtooth\n- LFO RATE 520 · 1.25 Hz\n- LFO INT +380\n- EDIT MODE LFO / VELOCITY\n- LFO Key Sync On\n- Listen for: each note’s tone morphing once.",
+          "why": "The LFO in 1-SHOT on SHAPE, synced to each key.\n- EDIT MODE LFO / VELOCITY\n- LFO MODE 1-SHOT\n- LFO TARGET SHAPE\n- LFO WAVE Sawtooth\n- LFO RATE 520 · 1.25 Hz\n- LFO INT +380\n- LFO Key Sync On\n- Listen for: each note’s tone morphing once.",
           "set": {
             "lfo.mode": "oneshot",
             "lfo.target": "shape",
@@ -3387,7 +3387,7 @@
         {
           "title": "Tape",
           "module": "fx",
-          "why": "The Tape delay.\n- DEL/REV/MOD DEL\n- DELAY on\n- EDIT MODE EFFECTS\n- DELAY type Tape\n- DELAY TIME 55 · 55 %\n- DELAY DEPTH 50 · 50 %\n- Listen for: warm, smeared echoes.",
+          "why": "The Tape delay.\n- DEL/REV/MOD DEL\n- EDIT MODE EFFECTS\n- DELAY on\n- DELAY type Tape\n- DELAY TIME 55 · 55 %\n- DELAY DEPTH 50 · 50 %\n- Listen for: warm, smeared echoes.",
           "set": {
             "fx.select": "del",
             "del.on": true,
@@ -3464,7 +3464,7 @@
         {
           "title": "Double",
           "module": "fx",
-          "why": "The Doubling delay.\n- DEL/REV/MOD DEL\n- DELAY on\n- EDIT MODE EFFECTS\n- DELAY type Doubling\n- DELAY TIME 50 · 50 %\n- Listen for: a thicker, double-tracked lead.",
+          "why": "The Doubling delay.\n- DEL/REV/MOD DEL\n- EDIT MODE EFFECTS\n- DELAY on\n- DELAY type Doubling\n- DELAY TIME 50 · 50 %\n- Listen for: a thicker, double-tracked lead.",
           "set": {
             "fx.select": "del",
             "del.on": true,
@@ -3778,7 +3778,7 @@
         {
           "title": "The overtone",
           "module": "lfo",
-          "why": "A slow LFO on SHAPE, on the MULTI ENGINE only.\n- LFO TARGET SHAPE\n- LFO RATE 380 · 0.52 Hz\n- LFO INT +300\n- EDIT MODE LFO / VELOCITY\n- LFO Target OSC Multi: Multi: only the MULTI ENGINE’s shape moves\n- Listen for: a whistling overtone wandering above.",
+          "why": "A slow LFO on SHAPE, on the MULTI ENGINE only.\n- EDIT MODE LFO / VELOCITY\n- LFO TARGET SHAPE\n- LFO RATE 380 · 0.52 Hz\n- LFO INT +300\n- LFO Target OSC Multi: Multi: only the MULTI ENGINE’s shape moves\n- Listen for: a whistling overtone wandering above.",
           "set": {
             "lfo.target": "shape",
             "lfo.rate": 380,
@@ -4077,7 +4077,7 @@
         {
           "title": "Decay 2",
           "module": "osc",
-          "why": "VCO 1 off, VPM Decay 2, an octave down.\n- Mixer VCO 1 0 · 0 %\n- Mixer MULTI 1000 · 98 %\n- NOISE/VPM/USR VPM\n- TYPE (VPM) Decay2\n- MULTI ENGINE SHAPE 650 · 64 %\n- EDIT MODE MULTI ENGINE\n- Multi Octave 16'\n- Listen for: a snapping, metallic bass.",
+          "why": "VCO 1 off, VPM Decay 2, an octave down.\n- EDIT MODE MULTI ENGINE\n- Mixer VCO 1 0 · 0 %\n- Mixer MULTI 1000 · 98 %\n- NOISE/VPM/USR VPM\n- TYPE (VPM) Decay2\n- MULTI ENGINE SHAPE 650 · 64 %\n- Multi Octave 16'\n- Listen for: a snapping, metallic bass.",
           "set": {
             "mix.vco1": 0,
             "mix.multi": 1000,
@@ -4238,7 +4238,7 @@
         {
           "title": "Hit",
           "module": "env",
-          "why": "A short decay, no sustain.\n- AMP EG DECAY 580 · 430 ms\n- AMP EG SUSTAIN 0 · 0 %\n- AMP EG RELEASE 400 · 83 ms\n- Program Level 4 · +4.0 dB\n- EDIT MODE OTHER\n- Listen for: a booming kick.",
+          "why": "A short decay, no sustain.\n- EDIT MODE OTHER\n- AMP EG DECAY 580 · 430 ms\n- AMP EG SUSTAIN 0 · 0 %\n- AMP EG RELEASE 400 · 83 ms\n- Program Level 4 · +4.0 dB\n- Listen for: a booming kick.",
           "set": {
             "amp.decay": 580,
             "amp.sustain": 0,
@@ -4371,7 +4371,7 @@
         {
           "title": "Rippling",
           "module": "mode",
-          "why": "ARP/LATCH, RISE 2, fast.\n- VOICE MODE ARP/LATCH\n- VOICE MODE DEPTH (ARP) RISE 2\n- EDIT MODE OTHER\n- ARP Rate 24th\n- Listen for: the chords rippling upwards.",
+          "why": "ARP/LATCH, RISE 2, fast.\n- EDIT MODE OTHER\n- VOICE MODE ARP/LATCH\n- VOICE MODE DEPTH (ARP) RISE 2\n- ARP Rate 24th\n- Listen for: the chords rippling upwards.",
           "set": {
             "voice.mode": "arp",
             "voice.arp": "rise2",
@@ -4720,7 +4720,7 @@
         {
           "title": "Echo",
           "module": "fx",
-          "why": "A stereo delay.\n- DEL/REV/MOD DEL\n- DELAY on\n- EDIT MODE EFFECTS\n- DELAY type Stereo BPM\n- DELAY TIME 60 · 60 %\n- DELAY DEPTH 45 · 45 %\n- Listen for: echoing, melodic plucks.",
+          "why": "A stereo delay.\n- DEL/REV/MOD DEL\n- EDIT MODE EFFECTS\n- DELAY on\n- DELAY type Stereo BPM\n- DELAY TIME 60 · 60 %\n- DELAY DEPTH 45 · 45 %\n- Listen for: echoing, melodic plucks.",
           "set": {
             "fx.select": "del",
             "del.on": true,
@@ -4948,7 +4948,7 @@
         {
           "title": "Room",
           "module": "fx",
-          "why": "A small room.\n- DEL/REV/MOD REV\n- REVERB on\n- EDIT MODE EFFECTS\n- REVERB type Room\n- REVERB TIME 40 · 40 %\n- REVERB DEPTH 40 · 40 %\n- Listen for: a tense suspense cue.",
+          "why": "A small room.\n- DEL/REV/MOD REV\n- EDIT MODE EFFECTS\n- REVERB on\n- REVERB type Room\n- REVERB TIME 40 · 40 %\n- REVERB DEPTH 40 · 40 %\n- Listen for: a tense suspense cue.",
           "set": {
             "fx.select": "rev",
             "rev.on": true,
@@ -5098,7 +5098,7 @@
         {
           "title": "Slide",
           "module": "glide",
-          "why": "PORTAMENTO, always on.\n- PORTAMENTO 30 · 220 ms\n- EDIT MODE OTHER\n- Portamento Mode On: On: every new note slides\n- Listen for: chords sliding into each other.",
+          "why": "PORTAMENTO, always on.\n- EDIT MODE OTHER\n- PORTAMENTO 30 · 220 ms\n- Portamento Mode On: On: every new note slides\n- Listen for: chords sliding into each other.",
           "set": {
             "glide.time": 30,
             "ui.page": "other",
@@ -5121,7 +5121,7 @@
         {
           "title": "Hall",
           "module": "fx",
-          "why": "A big hall.\n- DEL/REV/MOD REV\n- REVERB on\n- EDIT MODE EFFECTS\n- REVERB type Arena\n- REVERB TIME 70 · 70 %\n- REVERB DEPTH 55 · 55 %\n- Listen for: cinematic, sliding brass.",
+          "why": "A big hall.\n- DEL/REV/MOD REV\n- EDIT MODE EFFECTS\n- REVERB on\n- REVERB type Arena\n- REVERB TIME 70 · 70 %\n- REVERB DEPTH 55 · 55 %\n- Listen for: cinematic, sliding brass.",
           "set": {
             "fx.select": "rev",
             "rev.on": true,
@@ -5408,7 +5408,7 @@
         {
           "title": "A halo of air",
           "module": "osc",
-          "why": "High noise, after the filter.\n- Mixer MULTI 350 · 34 %\n- NOISE/VPM/USR NOISE\n- TYPE (NOISE) High\n- EDIT MODE MULTI ENGINE\n- Multi Routing Post VCF: Post VCF: the noise skips the filter\n- Listen for: hiss floating above the pad.",
+          "why": "High noise, after the filter.\n- EDIT MODE MULTI ENGINE\n- Mixer MULTI 350 · 34 %\n- NOISE/VPM/USR NOISE\n- TYPE (NOISE) High\n- Multi Routing Post VCF: Post VCF: the noise skips the filter\n- Listen for: hiss floating above the pad.",
           "set": {
             "mix.multi": 350,
             "multi.engine": "noise",
@@ -5420,7 +5420,7 @@
         {
           "title": "Slow",
           "module": "env",
-          "why": "Slow ends and a hall.\n- AMP EG ATTACK 620 · 600 ms\n- AMP EG RELEASE 720 · 1.4 s\n- DEL/REV/MOD REV\n- REVERB on\n- REVERB TIME 80 · 80 %\n- REVERB DEPTH 50 · 50 %\n- Listen for: a hazy, breathing pad.",
+          "why": "Slow ends and a hall.\n- DEL/REV/MOD REV\n- AMP EG ATTACK 620 · 600 ms\n- AMP EG RELEASE 720 · 1.4 s\n- REVERB on\n- REVERB TIME 80 · 80 %\n- REVERB DEPTH 50 · 50 %\n- Listen for: a hazy, breathing pad.",
           "set": {
             "amp.attack": 620,
             "amp.release": 720,
@@ -5656,7 +5656,7 @@
         {
           "title": "Tape",
           "module": "fx",
-          "why": "The Tape delay.\n- DEL/REV/MOD DEL\n- DELAY on\n- EDIT MODE EFFECTS\n- DELAY type Tape BPM\n- DELAY TIME 60 · 60 %\n- DELAY DEPTH 35 · 35 %\n- Listen for: dusty, echoing keys.",
+          "why": "The Tape delay.\n- DEL/REV/MOD DEL\n- EDIT MODE EFFECTS\n- DELAY on\n- DELAY type Tape BPM\n- DELAY TIME 60 · 60 %\n- DELAY DEPTH 35 · 35 %\n- Listen for: dusty, echoing keys.",
           "set": {
             "fx.select": "del",
             "del.on": true,
@@ -5962,7 +5962,7 @@
         {
           "title": "Choir",
           "module": "fx",
-          "why": "The Ensemble effect.\n- DEL/REV/MOD MOD\n- MOD on\n- EDIT MODE EFFECTS\n- MOD type Ensemble\n- MOD DEPTH 70 · 70 %\n- Listen for: a breathy, wide choir.",
+          "why": "The Ensemble effect.\n- DEL/REV/MOD MOD\n- EDIT MODE EFFECTS\n- MOD on\n- MOD type Ensemble\n- MOD DEPTH 70 · 70 %\n- Listen for: a breathy, wide choir.",
           "set": {
             "fx.select": "mod",
             "mod.on": true,
@@ -6368,7 +6368,7 @@
         {
           "title": "Lush",
           "module": "fx",
-          "why": "The Ensemble effect.\n- DEL/REV/MOD MOD\n- MOD on\n- EDIT MODE EFFECTS\n- MOD type Ensemble\n- MOD DEPTH 70 · 70 %\n- Listen for: lush disco strings.",
+          "why": "The Ensemble effect.\n- DEL/REV/MOD MOD\n- EDIT MODE EFFECTS\n- MOD on\n- MOD type Ensemble\n- MOD DEPTH 70 · 70 %\n- Listen for: lush disco strings.",
           "set": {
             "fx.select": "mod",
             "mod.on": true,
@@ -6674,7 +6674,7 @@
         {
           "title": "Room",
           "module": "fx",
-          "why": "A plate.\n- DEL/REV/MOD REV\n- REVERB on\n- EDIT MODE EFFECTS\n- REVERB type Plate\n- REVERB TIME 45 · 45 %\n- REVERB DEPTH 30 · 30 %\n- Listen for: a sax solo.",
+          "why": "A plate.\n- DEL/REV/MOD REV\n- EDIT MODE EFFECTS\n- REVERB on\n- REVERB type Plate\n- REVERB TIME 45 · 45 %\n- REVERB DEPTH 30 · 30 %\n- Listen for: a sax solo.",
           "set": {
             "fx.select": "rev",
             "rev.on": true,
@@ -6758,7 +6758,7 @@
         {
           "title": "Bounce",
           "module": "fx",
-          "why": "The Ping Pong BPM delay.\n- DEL/REV/MOD DEL\n- DELAY on\n- EDIT MODE EFFECTS\n- DELAY type Ping BPM\n- DELAY TIME 50 · 50 %\n- DELAY DEPTH 40 · 40 %\n- Listen for: plucks bouncing side to side.",
+          "why": "The Ping Pong BPM delay.\n- DEL/REV/MOD DEL\n- EDIT MODE EFFECTS\n- DELAY on\n- DELAY type Ping BPM\n- DELAY TIME 50 · 50 %\n- DELAY DEPTH 40 · 40 %\n- Listen for: plucks bouncing side to side.",
           "set": {
             "fx.select": "del",
             "del.on": true,
@@ -6896,7 +6896,7 @@
         {
           "title": "Arp",
           "module": "mode",
-          "why": "ARP, RISE 1, eighths.\n- VOICE MODE ARP/LATCH\n- VOICE MODE DEPTH (ARP) RISE 1\n- EDIT MODE OTHER\n- ARP Rate 8th\n- Listen for: a running arpeggio.",
+          "why": "ARP, RISE 1, eighths.\n- EDIT MODE OTHER\n- VOICE MODE ARP/LATCH\n- VOICE MODE DEPTH (ARP) RISE 1\n- ARP Rate 8th\n- Listen for: a running arpeggio.",
           "set": {
             "voice.mode": "arp",
             "voice.arp": "rise1",
@@ -6921,7 +6921,7 @@
         {
           "title": "Echo",
           "module": "fx",
-          "why": "The Mono BPM delay.\n- DEL/REV/MOD DEL\n- DELAY on\n- EDIT MODE EFFECTS\n- DELAY type Mono BPM\n- DELAY TIME 60 · 60 %\n- DELAY DEPTH 40 · 40 %\n- Listen for: a menacing, echoing arpeggio.",
+          "why": "The Mono BPM delay.\n- DEL/REV/MOD DEL\n- EDIT MODE EFFECTS\n- DELAY on\n- DELAY type Mono BPM\n- DELAY TIME 60 · 60 %\n- DELAY DEPTH 40 · 40 %\n- Listen for: a menacing, echoing arpeggio.",
           "set": {
             "fx.select": "del",
             "del.on": true,
@@ -6996,7 +6996,7 @@
         {
           "title": "Space",
           "module": "fx",
-          "why": "A Space reverb.\n- DEL/REV/MOD REV\n- REVERB on\n- EDIT MODE EFFECTS\n- REVERB type Space\n- REVERB TIME 70 · 70 %\n- REVERB DEPTH 50 · 50 %\n- Listen for: a pulsing, eerie arpeggio.",
+          "why": "A Space reverb.\n- DEL/REV/MOD REV\n- EDIT MODE EFFECTS\n- REVERB on\n- REVERB type Space\n- REVERB TIME 70 · 70 %\n- REVERB DEPTH 50 · 50 %\n- Listen for: a pulsing, eerie arpeggio.",
           "set": {
             "fx.select": "rev",
             "rev.on": true,
@@ -7203,7 +7203,7 @@
         {
           "title": "Bubble",
           "module": "filter",
-          "why": "A resonant EG flick.\n- CUTOFF 420 · 341 Hz\n- RESONANCE 500 · 49 %\n- EG INT 40 · +40 %\n- EG DECAY 480 · 180 ms\n- EDIT MODE LFO / VELOCITY\n- EG Velocity 80\n- Listen for: a bubbly bass, accents harder.",
+          "why": "A resonant EG flick.\n- EDIT MODE LFO / VELOCITY\n- CUTOFF 420 · 341 Hz\n- RESONANCE 500 · 49 %\n- EG INT 40 · +40 %\n- EG DECAY 480 · 180 ms\n- EG Velocity 80\n- Listen for: a bubbly bass, accents harder.",
           "set": {
             "vcf.cutoff": 420,
             "vcf.resonance": 500,
@@ -7431,7 +7431,7 @@
         {
           "title": "Rise",
           "module": "lfo",
-          "why": "A slow 1-SHOT on the cutoff.\n- CUTOFF 580 · 1.0 kHz\n- RESONANCE 400 · 39 %\n- LFO MODE 1-SHOT\n- LFO WAVE Sawtooth\n- LFO TARGET CUTOFF\n- LFO RATE 260 · 0.25 Hz\n- LFO INT +500\n- EDIT MODE LFO / VELOCITY\n- LFO Key Sync On\n- Listen for: the whoosh rising for seconds.",
+          "why": "A slow 1-SHOT on the cutoff.\n- EDIT MODE LFO / VELOCITY\n- CUTOFF 580 · 1.0 kHz\n- RESONANCE 400 · 39 %\n- LFO MODE 1-SHOT\n- LFO WAVE Sawtooth\n- LFO TARGET CUTOFF\n- LFO RATE 260 · 0.25 Hz\n- LFO INT +500\n- LFO Key Sync On\n- Listen for: the whoosh rising for seconds.",
           "set": {
             "vcf.cutoff": 580,
             "vcf.resonance": 400,
@@ -7499,7 +7499,7 @@
         {
           "title": "Random",
           "module": "mode",
-          "why": "ARP, RANDOM 2, eighths.\n- VOICE MODE ARP/LATCH\n- VOICE MODE DEPTH (ARP) RANDOM 2\n- EDIT MODE OTHER\n- ARP Rate 8th\n- Listen for: notes at random.",
+          "why": "ARP, RANDOM 2, eighths.\n- EDIT MODE OTHER\n- VOICE MODE ARP/LATCH\n- VOICE MODE DEPTH (ARP) RANDOM 2\n- ARP Rate 8th\n- Listen for: notes at random.",
           "set": {
             "voice.mode": "arp",
             "voice.arp": "rand2",
@@ -7654,7 +7654,7 @@
         {
           "title": "Arp",
           "module": "mode",
-          "why": "ARP, RISE FALL 1, eighths.\n- VOICE MODE ARP/LATCH\n- VOICE MODE DEPTH (ARP) RISE FALL 1\n- EDIT MODE OTHER\n- ARP Rate 8th\n- Listen for: a rolling arpeggio.",
+          "why": "ARP, RISE FALL 1, eighths.\n- EDIT MODE OTHER\n- VOICE MODE ARP/LATCH\n- VOICE MODE DEPTH (ARP) RISE FALL 1\n- ARP Rate 8th\n- Listen for: a rolling arpeggio.",
           "set": {
             "voice.mode": "arp",
             "voice.arp": "risefall1",
@@ -7688,7 +7688,7 @@
         {
           "title": "Room",
           "module": "fx",
-          "why": "A small plate.\n- DEL/REV/MOD REV\n- REVERB on\n- EDIT MODE EFFECTS\n- REVERB type Plate\n- REVERB TIME 50 · 50 %\n- REVERB DEPTH 40 · 40 %\n- Listen for: an intimate, rippling arpeggio.",
+          "why": "A small plate.\n- DEL/REV/MOD REV\n- EDIT MODE EFFECTS\n- REVERB on\n- REVERB type Plate\n- REVERB TIME 50 · 50 %\n- REVERB DEPTH 40 · 40 %\n- Listen for: an intimate, rippling arpeggio.",
           "set": {
             "fx.select": "rev",
             "rev.on": true,
@@ -7748,7 +7748,7 @@
         {
           "title": "A tine",
           "module": "osc",
-          "why": "VCO 1 off, VPM Sin3, two octaves up.\n- Mixer VCO 1 0 · 0 %\n- Mixer MULTI 900 · 88 %\n- NOISE/VPM/USR VPM\n- TYPE (VPM) Sin3\n- MULTI ENGINE SHAPE 350 · 34 %\n- EDIT MODE MULTI ENGINE\n- Multi Octave 2'\n- Listen for: a tiny, bright tine.",
+          "why": "VCO 1 off, VPM Sin3, two octaves up.\n- EDIT MODE MULTI ENGINE\n- Mixer VCO 1 0 · 0 %\n- Mixer MULTI 900 · 88 %\n- NOISE/VPM/USR VPM\n- TYPE (VPM) Sin3\n- MULTI ENGINE SHAPE 350 · 34 %\n- Multi Octave 2'\n- Listen for: a tiny, bright tine.",
           "set": {
             "mix.vco1": 0,
             "mix.multi": 900,
@@ -8163,7 +8163,7 @@
         {
           "title": "Phaser",
           "module": "fx",
-          "why": "The Phaser.\n- DEL/REV/MOD MOD\n- MOD on\n- EDIT MODE EFFECTS\n- MOD type Phaser\n- MOD TIME 40 · 40 %\n- MOD DEPTH 50 · 50 %\n- Listen for: a funky, phased guitar chop.",
+          "why": "The Phaser.\n- DEL/REV/MOD MOD\n- EDIT MODE EFFECTS\n- MOD on\n- MOD type Phaser\n- MOD TIME 40 · 40 %\n- MOD DEPTH 50 · 50 %\n- Listen for: a funky, phased guitar chop.",
           "set": {
             "fx.select": "mod",
             "mod.on": true,
@@ -8244,7 +8244,7 @@
         {
           "title": "Wall",
           "module": "fx",
-          "why": "Ensemble and a hall.\n- DEL/REV/MOD REV\n- MOD on\n- EDIT MODE EFFECTS\n- MOD type Ensemble\n- MOD DEPTH 70 · 70 %\n- REVERB on\n- REVERB TIME 70 · 70 %\n- REVERB DEPTH 45 · 45 %\n- Listen for: a floating wall of voices.",
+          "why": "Ensemble and a hall.\n- DEL/REV/MOD REV\n- EDIT MODE EFFECTS\n- MOD on\n- MOD type Ensemble\n- MOD DEPTH 70 · 70 %\n- REVERB on\n- REVERB TIME 70 · 70 %\n- REVERB DEPTH 45 · 45 %\n- Listen for: a floating wall of voices.",
           "set": {
             "fx.select": "rev",
             "mod.on": true,
@@ -8308,7 +8308,7 @@
         {
           "title": "Sweep",
           "module": "lfo",
-          "why": "A slow LFO on VCO 2’s pitch only.\n- LFO RATE 330 · 0.39 Hz\n- LFO INT +300\n- EDIT MODE LFO / VELOCITY\n- LFO Target OSC VCO2: VCO2: only the synced oscillator moves, so it sweeps\n- Listen for: harmonics sweeping slowly.",
+          "why": "A slow LFO on VCO 2’s pitch only.\n- EDIT MODE LFO / VELOCITY\n- LFO RATE 330 · 0.39 Hz\n- LFO INT +300\n- LFO Target OSC VCO2: VCO2: only the synced oscillator moves, so it sweeps\n- Listen for: harmonics sweeping slowly.",
           "set": {
             "lfo.rate": 330,
             "lfo.int": 300,
@@ -8397,7 +8397,7 @@
         {
           "title": "Glacial",
           "module": "env",
-          "why": "A dark filter, slow ends, a long reverb.\n- CUTOFF 520 · 670 Hz\n- AMP EG ATTACK 700 · 1.2 s\n- AMP EG RELEASE 800 · 2.5 s\n- DEL/REV/MOD REV\n- REVERB on\n- REVERB TIME 90 · 90 %\n- REVERB DEPTH 60 · 60 %\n- Listen for: a glacial, churning drone.",
+          "why": "A dark filter, slow ends, a long reverb.\n- DEL/REV/MOD REV\n- CUTOFF 520 · 670 Hz\n- AMP EG ATTACK 700 · 1.2 s\n- AMP EG RELEASE 800 · 2.5 s\n- REVERB on\n- REVERB TIME 90 · 90 %\n- REVERB DEPTH 60 · 60 %\n- Listen for: a glacial, churning drone.",
           "set": {
             "vcf.cutoff": 520,
             "amp.attack": 700,
@@ -8527,7 +8527,7 @@
         {
           "title": "A sine",
           "module": "osc",
-          "why": "VCO 1 off, VPM Sin2, low.\n- Mixer VCO 1 0 · 0 %\n- Mixer MULTI 1000 · 98 %\n- NOISE/VPM/USR VPM\n- TYPE (VPM) Sin2\n- MULTI ENGINE SHAPE 150 · 15 %\n- EDIT MODE MULTI ENGINE\n- Multi Octave 16'\n- Listen for: a deep, round sub.",
+          "why": "VCO 1 off, VPM Sin2, low.\n- EDIT MODE MULTI ENGINE\n- Mixer VCO 1 0 · 0 %\n- Mixer MULTI 1000 · 98 %\n- NOISE/VPM/USR VPM\n- TYPE (VPM) Sin2\n- MULTI ENGINE SHAPE 150 · 15 %\n- Multi Octave 16'\n- Listen for: a deep, round sub.",
           "set": {
             "mix.vco1": 0,
             "mix.multi": 1000,
@@ -8690,7 +8690,7 @@
         {
           "title": "Cathedral",
           "module": "fx",
-          "why": "A long hall.\n- DEL/REV/MOD REV\n- REVERB on\n- EDIT MODE EFFECTS\n- REVERB type Arena\n- REVERB TIME 85 · 85 %\n- REVERB DEPTH 60 · 60 %\n- Listen for: bells ringing in a cathedral.",
+          "why": "A long hall.\n- DEL/REV/MOD REV\n- EDIT MODE EFFECTS\n- REVERB on\n- REVERB type Arena\n- REVERB TIME 85 · 85 %\n- REVERB DEPTH 60 · 60 %\n- Listen for: bells ringing in a cathedral.",
           "set": {
             "fx.select": "rev",
             "rev.on": true,
@@ -8758,7 +8758,7 @@
         {
           "title": "Glow",
           "module": "env",
-          "why": "Slow swell, long fade, Space reverb.\n- AMP EG ATTACK 700 · 1.2 s\n- AMP EG RELEASE 800 · 2.5 s\n- DEL/REV/MOD REV\n- REVERB on\n- EDIT MODE EFFECTS\n- REVERB type Space\n- REVERB TIME 95 · 95 %\n- REVERB DEPTH 70 · 70 %\n- Listen for: a glowing, endless drone.",
+          "why": "Slow swell, long fade, Space reverb.\n- DEL/REV/MOD REV\n- EDIT MODE EFFECTS\n- AMP EG ATTACK 700 · 1.2 s\n- AMP EG RELEASE 800 · 2.5 s\n- REVERB on\n- REVERB type Space\n- REVERB TIME 95 · 95 %\n- REVERB DEPTH 70 · 70 %\n- Listen for: a glowing, endless drone.",
           "set": {
             "amp.attack": 700,
             "amp.release": 800,
@@ -8835,7 +8835,7 @@
         {
           "title": "Ring",
           "module": "env",
-          "why": "A soft decay and a hall.\n- CUTOFF 700 · 2.3 kHz\n- AMP EG DECAY 740 · 1.6 s\n- AMP EG SUSTAIN 200 · 20 %\n- AMP EG RELEASE 620 · 600 ms\n- DEL/REV/MOD REV\n- REVERB on\n- REVERB TIME 60 · 60 %\n- REVERB DEPTH 40 · 40 %\n- Listen for: a tender, ringing lullaby.",
+          "why": "A soft decay and a hall.\n- DEL/REV/MOD REV\n- CUTOFF 700 · 2.3 kHz\n- AMP EG DECAY 740 · 1.6 s\n- AMP EG SUSTAIN 200 · 20 %\n- AMP EG RELEASE 620 · 600 ms\n- REVERB on\n- REVERB TIME 60 · 60 %\n- REVERB DEPTH 40 · 40 %\n- Listen for: a tender, ringing lullaby.",
           "set": {
             "vcf.cutoff": 700,
             "amp.decay": 740,
@@ -8899,7 +8899,7 @@
         {
           "title": "Bell",
           "module": "osc",
-          "why": "A triangle with VPM Sin1 an octave up.\n- VCO 1 WAVE Triangle\n- Mixer MULTI 450 · 44 %\n- NOISE/VPM/USR VPM\n- TYPE (VPM) Sin1\n- MULTI ENGINE SHAPE 250 · 24 %\n- EDIT MODE MULTI ENGINE\n- Multi Octave 4'\n- Listen for: a soft, bell-like tone.",
+          "why": "A triangle with VPM Sin1 an octave up.\n- EDIT MODE MULTI ENGINE\n- VCO 1 WAVE Triangle\n- Mixer MULTI 450 · 44 %\n- NOISE/VPM/USR VPM\n- TYPE (VPM) Sin1\n- MULTI ENGINE SHAPE 250 · 24 %\n- Multi Octave 4'\n- Listen for: a soft, bell-like tone.",
           "set": {
             "vco1.wave": "tri",
             "mix.multi": 450,
@@ -8923,7 +8923,7 @@
         {
           "title": "Bounce",
           "module": "fx",
-          "why": "The Ping Pong BPM delay.\n- DEL/REV/MOD DEL\n- DELAY on\n- EDIT MODE EFFECTS\n- DELAY type Ping BPM\n- DELAY TIME 50 · 50 %\n- DELAY DEPTH 45 · 45 %\n- Listen for: plucks bouncing side to side.",
+          "why": "The Ping Pong BPM delay.\n- DEL/REV/MOD DEL\n- EDIT MODE EFFECTS\n- DELAY on\n- DELAY type Ping BPM\n- DELAY TIME 50 · 50 %\n- DELAY DEPTH 45 · 45 %\n- Listen for: plucks bouncing side to side.",
           "set": {
             "fx.select": "del",
             "del.on": true,
@@ -9006,7 +9006,7 @@
         {
           "title": "Gallop",
           "module": "fx",
-          "why": "The Hipass BPM delay at a dotted eighth.\n- DEL/REV/MOD DEL\n- DELAY on\n- EDIT MODE EFFECTS\n- DELAY type Hipass BPM\n- DELAY TIME 30 · 30 %: a dotted eighth at this tempo\n- DELAY DEPTH 45 · 45 %\n- Listen for: a galloping, shimmering wash.",
+          "why": "The Hipass BPM delay at a dotted eighth.\n- DEL/REV/MOD DEL\n- EDIT MODE EFFECTS\n- DELAY on\n- DELAY type Hipass BPM\n- DELAY TIME 30 · 30 %: a dotted eighth at this tempo\n- DELAY DEPTH 45 · 45 %\n- Listen for: a galloping, shimmering wash.",
           "set": {
             "fx.select": "del",
             "del.on": true,
@@ -9081,7 +9081,7 @@
         {
           "title": "Box",
           "module": "fx",
-          "why": "The Early Ref reverb.\n- DEL/REV/MOD REV\n- REVERB on\n- EDIT MODE EFFECTS\n- REVERB type Early Ref\n- REVERB TIME 40 · 40 %\n- REVERB DEPTH 60 · 60 %\n- Listen for: a cracking rimshot.",
+          "why": "The Early Ref reverb.\n- DEL/REV/MOD REV\n- EDIT MODE EFFECTS\n- REVERB on\n- REVERB type Early Ref\n- REVERB TIME 40 · 40 %\n- REVERB DEPTH 60 · 60 %\n- Listen for: a cracking rimshot.",
           "set": {
             "fx.select": "rev",
             "rev.on": true,
@@ -9154,7 +9154,7 @@
         {
           "title": "Splash",
           "module": "fx",
-          "why": "A small room.\n- DEL/REV/MOD REV\n- REVERB on\n- EDIT MODE EFFECTS\n- REVERB type Room\n- REVERB TIME 35 · 35 %\n- REVERB DEPTH 50 · 50 %\n- Listen for: a splashy clap.",
+          "why": "A small room.\n- DEL/REV/MOD REV\n- EDIT MODE EFFECTS\n- REVERB on\n- REVERB type Room\n- REVERB TIME 35 · 35 %\n- REVERB DEPTH 50 · 50 %\n- Listen for: a splashy clap.",
           "set": {
             "fx.select": "rev",
             "rev.on": true,
@@ -9513,7 +9513,7 @@
         {
           "title": "Swim",
           "module": "fx",
-          "why": "The Flanger, slow.\n- DEL/REV/MOD MOD\n- MOD on\n- EDIT MODE EFFECTS\n- MOD type Flanger\n- MOD TIME 15 · 15 %\n- MOD DEPTH 80 · 80 %\n- Listen for: chords swimming into a dream.",
+          "why": "The Flanger, slow.\n- DEL/REV/MOD MOD\n- EDIT MODE EFFECTS\n- MOD on\n- MOD type Flanger\n- MOD TIME 15 · 15 %\n- MOD DEPTH 80 · 80 %\n- Listen for: chords swimming into a dream.",
           "set": {
             "fx.select": "mod",
             "mod.on": true,
@@ -9670,7 +9670,7 @@
         {
           "title": "Stab",
           "module": "env",
-          "why": "A quick flick, short.\n- CUTOFF 640 · 1.5 kHz\n- EG INT 30 · +30 %\n- EG DECAY 460 · 150 ms\n- AMP EG DECAY 540 · 310 ms\n- AMP EG SUSTAIN 0 · 0 %\n- AMP EG RELEASE 320 · 38 ms\n- DEL/REV/MOD REV\n- REVERB on\n- EDIT MODE EFFECTS\n- REVERB type Room\n- REVERB TIME 40 · 40 %\n- REVERB DEPTH 35 · 35 %\n- Listen for: urgent techno stabs.",
+          "why": "A quick flick, short.\n- DEL/REV/MOD REV\n- EDIT MODE EFFECTS\n- CUTOFF 640 · 1.5 kHz\n- EG INT 30 · +30 %\n- EG DECAY 460 · 150 ms\n- AMP EG DECAY 540 · 310 ms\n- AMP EG SUSTAIN 0 · 0 %\n- AMP EG RELEASE 320 · 38 ms\n- REVERB on\n- REVERB type Room\n- REVERB TIME 40 · 40 %\n- REVERB DEPTH 35 · 35 %\n- Listen for: urgent techno stabs.",
           "set": {
             "vcf.cutoff": 640,
             "eg.int": 30,
@@ -9764,7 +9764,7 @@
         {
           "title": "Float",
           "module": "fx",
-          "why": "A long Smooth reverb.\n- DEL/REV/MOD REV\n- REVERB on\n- EDIT MODE EFFECTS\n- REVERB type Smooth\n- REVERB TIME 90 · 90 %\n- REVERB DEPTH 65 · 65 %\n- Listen for: a rising, weightless pad.",
+          "why": "A long Smooth reverb.\n- DEL/REV/MOD REV\n- EDIT MODE EFFECTS\n- REVERB on\n- REVERB type Smooth\n- REVERB TIME 90 · 90 %\n- REVERB DEPTH 65 · 65 %\n- Listen for: a rising, weightless pad.",
           "set": {
             "fx.select": "rev",
             "rev.on": true,
@@ -9839,7 +9839,7 @@
         {
           "title": "Lead",
           "module": "glide",
-          "why": "A little portamento and a delay.\n- PORTAMENTO 12 · 36 ms\n- CUTOFF 780 · 3.9 kHz\n- AMP EG RELEASE 380 · 68 ms\n- DEL/REV/MOD DEL\n- DELAY on\n- DELAY TIME 35 · 35 %\n- DELAY DEPTH 30 · 30 %\n- Listen for: an animated pop lead.",
+          "why": "A little portamento and a delay.\n- DEL/REV/MOD DEL\n- PORTAMENTO 12 · 36 ms\n- CUTOFF 780 · 3.9 kHz\n- AMP EG RELEASE 380 · 68 ms\n- DELAY on\n- DELAY TIME 35 · 35 %\n- DELAY DEPTH 30 · 30 %\n- Listen for: an animated pop lead.",
           "set": {
             "glide.time": 12,
             "vcf.cutoff": 780,

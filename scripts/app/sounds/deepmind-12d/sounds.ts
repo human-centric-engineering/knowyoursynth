@@ -1689,7 +1689,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc1.pulse': 'the hollow square alone.',
           'osc1.pwm':
             'PWM (pulse-width modulation), set by hand, puts the width just off 50 %, adding a touch of edge. Higher gets nasal.',
-          'ui.page':
+          'osc2.range':
             'ranges are in organ-pipe feet; 16’ is an octave below the 8’ they start on. OSC 2 is still off, so only OSC 1’s drop is heard for now.',
         },
         listen:
@@ -3405,7 +3405,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc2.pitch': 'the speed of the churn. The further from 0, the faster the beating.',
           'osc2.toneMod':
             'cuts a gap into OSC 2’s square, making it buzzier and closer to the saw.',
-          'ui.page': 'both oscillators drop an octave into bass range.',
+          'osc2.range': 'both oscillators drop an octave into bass range.',
         },
         listen:
           'a slow, churning beat on a held low note. Move PITCH between 0.1 and 0.4 to hear it slow and speed up.',
@@ -4490,7 +4490,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A filter that opens slowly',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is a low-pass filter that trims the highs; its envelope moves the cutoff over time. This is the swell: the VCF envelope opens more slowly than the loudness, so each chord starts dark and brightens. VCF envelope (press VCF, CURVES off) A 6 (800 ms), D 5.5 (550 ms), S 7 (70 %), R 5 (380 ms)',
+        why: 'The VCF (voltage-controlled filter) is a low-pass filter that trims the highs; its envelope moves the cutoff over time. This is the swell: the VCF envelope opens more slowly than the loudness, so each chord starts dark and brightens. VCF envelope (press VCF, CURVES off) A 6 (800 ms), D 5.5 (550 ms), S 7 (70 %), R 5 (380 ms).',
         set: {
           'vcf.freq': 3.6,
           'vcf.res': 1.5,
@@ -4794,7 +4794,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A filter that follows the strike',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is a low-pass filter. Its envelope opens it on each strike and lets it fall, so notes start bright and soften as they ring. VCF envelope (press VCF, CURVES off) A 0, D 5 (380 ms), S 0, R 5 (380 ms)',
+        why: 'The VCF (voltage-controlled filter) is a low-pass filter. Its envelope opens it on each strike and lets it fall, so notes start bright and soften as they ring. VCF envelope (press VCF, CURVES off) A 0, D 5 (380 ms), S 0, R 5 (380 ms).',
         set: {
           'vcf.freq': 5.5,
           'vcf.kybd': 8,
@@ -4929,7 +4929,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Soft, with a small bark',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is a low-pass filter. It sits low-ish here so the tone is soft, and its envelope adds a small bark to the front of each chord, as an electric piano has. VCF envelope (press VCF, CURVES off) A 0, D 3.8 (150 ms), S 1 (10 %), R 4 (180 ms)',
+        why: 'The VCF (voltage-controlled filter) is a low-pass filter. It sits low-ish here so the tone is soft, and its envelope adds a small bark to the front of each chord, as an electric piano has. VCF envelope (press VCF, CURVES off) A 0, D 3.8 (150 ms), S 1 (10 %), R 4 (180 ms).',
         set: {
           'vcf.freq': 4.6,
           'vcf.kybd': 6,
@@ -5059,7 +5059,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A bright, snappy filter',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is a low-pass filter, and its envelope snaps it open on each note. That snap is the pick hitting the string. VCF envelope (press VCF, CURVES off) A 0, D 3 (73 ms), S 1 (10 %), R 2.5 (47 ms)',
+        why: 'The VCF (voltage-controlled filter) is a low-pass filter, and its envelope snaps it open on each note. That snap is the pick hitting the string. VCF envelope (press VCF, CURVES off) A 0, D 3 (73 ms), S 1 (10 %), R 2.5 (47 ms).',
         set: {
           'vcf.twoPole': true,
           'vcf.freq': 5,
@@ -5177,7 +5177,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bright, with a pluck',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is a low-pass filter. It stays fairly open so the brightness remains, with an envelope that adds extra edge at the very start of each note, like the pluck of a quill. VCF envelope (press VCF, CURVES off) A 0, D 3.4 (110 ms), S 0, R 3 (73 ms)',
+        why: 'The VCF (voltage-controlled filter) is a low-pass filter. It stays fairly open so the brightness remains, with an envelope that adds extra edge at the very start of each note, like the pluck of a quill. VCF envelope (press VCF, CURVES off) A 0, D 3.4 (110 ms), S 0, R 3 (73 ms).',
         set: {
           'vcf.freq': 6.5,
           'vcf.kybd': 7,
@@ -5727,7 +5727,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Breath',
         module: 'mixer',
-        why: 'Breath noise and a small puff of brightness at the start of each note, like the air that starts a flute note. VCF envelope (press VCF, CURVES off) A 1 (4 ms), D 4 (180 ms), S 2 (20 %), R 3.5 (120 ms)',
+        why: 'Breath noise and a small puff of brightness at the start of each note, like the air that starts a flute note. VCF envelope (press VCF, CURVES off) A 1 (4 ms), D 4 (180 ms), S 2 (20 %), R 3.5 (120 ms).',
         set: {
           'noise.level': 7,
           'vcf.env': 2.5,
@@ -6397,7 +6397,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A resonant pluck',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is a low-pass filter with RES (resonance) turned well up, and its envelope blips it open on each note. This is the squelchy Berlin pluck. VCF envelope (press VCF, CURVES off) A 0, D 3.4 (110 ms), S 0, R 3 (73 ms)',
+        why: 'The VCF (voltage-controlled filter) is a low-pass filter with RES (resonance) turned well up, and its envelope blips it open on each note. This is the squelchy Berlin pluck. VCF envelope (press VCF, CURVES off) A 0, D 3.4 (110 ms), S 0, R 3 (73 ms).',
         set: {
           'vcf.freq': 3.6,
           'vcf.res': 6.5,
@@ -6678,7 +6678,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bright, with the bass cut',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is a low-pass filter left bright, with its envelope adding a snap. The HPF (high-pass filter), on the mix of all voices, takes out the low end. VCF envelope (press VCF, CURVES off) A 0, D 3.8 (150 ms), S 3 (30 %), R 3 (73 ms)',
+        why: 'The VCF (voltage-controlled filter) is a low-pass filter left bright, with its envelope adding a snap. The HPF (high-pass filter), on the mix of all voices, takes out the low end. VCF envelope (press VCF, CURVES off) A 0, D 3.8 (150 ms), S 3 (30 %), R 3 (73 ms).',
         set: {
           'vcf.freq': 7.2,
           'vcf.env': 2.5,
@@ -8771,7 +8771,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two low squares, nearly matched',
         module: 'osc',
-        why: 'Two hollow square waves, both an octave down, tuned a hair apart. Nearly matched oscillators drift in and out of phase, so the drone swells and thins by itself. Both RANGES 16’ (in OSC EDIT): footage comes from organ pipes; 16’ is an octave below normal, so the drone sits in the sub range. PITCH 0 (a hair sharp)',
+        why: 'Two hollow square waves, both an octave down, tuned a hair apart. Nearly matched oscillators drift in and out of phase, so the drone swells and thins by itself. Both RANGES 16’ (in OSC EDIT): footage comes from organ pipes; 16’ is an octave below normal, so the drone sits in the sub range. PITCH 0 (a hair sharp).',
         set: {
           'osc1.saw': false,
           'osc1.pulse': true,

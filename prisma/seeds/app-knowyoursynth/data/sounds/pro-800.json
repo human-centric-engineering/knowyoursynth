@@ -1973,7 +1973,7 @@
         {
           "title": "A hollow pulse over a sawtooth",
           "module": "osc",
-          "why": "A hollow pulse on top and a sawtooth an octave below: the pulse gives the riff its nasal character, the sawtooth its weight. OSC A pulse only, PULSE WIDTH 3.8 (39 %)\n- OSC A sawtooth off\n- OSC A pulse on\n- OSC A pulse width 3.8 · 39 %: a little under a square, so slightly nasal.\n- OSC A level 5 · 50 %: clean.\n- OSC B frequency 2.5 · −1 oct: an octave below OSC A.\n- OSC B level 3.5 · 35 %: under OSC A, adding body.\n- OSC B fine tune 0.2 · +4 cents: a tiny detune for slight movement.\n- Listen for: a hollow tone with a solid low end.",
+          "why": "A hollow pulse on top and a sawtooth an octave below: the pulse gives the riff its nasal character, the sawtooth its weight. OSC A pulse only, PULSE WIDTH 3.8 (39 %).\n- OSC A sawtooth off\n- OSC A pulse on\n- OSC A pulse width 3.8 · 39 %: a little under a square, so slightly nasal.\n- OSC A level 5 · 50 %: clean.\n- OSC B frequency 2.5 · −1 oct: an octave below OSC A.\n- OSC B level 3.5 · 35 %: under OSC A, adding body.\n- OSC B fine tune 0.2 · +4 cents: a tiny detune for slight movement.\n- Listen for: a hollow tone with a solid low end.",
           "set": {
             "osc1.saw": false,
             "osc1.pulse": true,
@@ -5100,7 +5100,7 @@
         {
           "title": "An uneven partner",
           "module": "osc",
-          "why": "OSC B runs at an uneven ratio to OSC A. That is where the chime’s metal comes from.\n- OSC B frequency 7.5 · +1 oct: an octave up.\n- OSC B fine tune 2.2 · +44 cents: well sharp, so the ratio is uneven.\n- OSC B sawtooth off\n- OSC B triangle on\n- OSC B level 0 · 0 %: not heard.\n- Listen for: no change yet.",
+          "why": "OSC B runs at an uneven ratio to OSC A. That is where the chime’s metal comes from.\n- OSC B frequency 7.5 · +1 oct: an octave up.\n- OSC B fine tune 2.2 · +44 cents: well sharp, so the ratio is uneven.\n- OSC B sawtooth off\n- OSC B triangle on: OSC B is a triangle.\n- OSC B level 0 · 0 %: not heard.\n- Listen for: no change yet.",
           "set": {
             "osc2.freq": 7.5,
             "osc2.fine": 2.2,
@@ -7174,7 +7174,7 @@
         {
           "title": "A woody knock",
           "module": "osc",
-          "why": "A triangle with a silent OSC B two octaves up.\n- OSC A sawtooth off\n- OSC A triangle on: OSC A plays a triangle.\n- OSC B frequency 10 · +2 oct: two octaves up.\n- OSC B sawtooth off\n- OSC B triangle on\n- OSC B level 0 · 0 %: not heard.\n- Poly-Mod OSC B amount 2 · 20 %\n- Poly-Mod to OSC A frequency on: a little OSC B in OSC A’s pitch, for a woody knock.\n- Listen for: a soft, slightly knocking tone.",
+          "why": "A triangle with a silent OSC B two octaves up.\n- OSC A sawtooth off\n- OSC A triangle on: OSC A plays a triangle.\n- OSC B frequency 10 · +2 oct: two octaves up.\n- OSC B sawtooth off\n- OSC B triangle on: OSC B is a triangle.\n- OSC B level 0 · 0 %: not heard.\n- Poly-Mod OSC B amount 2 · 20 %\n- Poly-Mod to OSC A frequency on: a little OSC B in OSC A’s pitch, for a woody knock.\n- Listen for: a soft, slightly knocking tone.",
           "set": {
             "osc1.saw": false,
             "osc1.tri": true,
@@ -7934,7 +7934,7 @@
         {
           "title": "A glassy bell",
           "module": "osc",
-          "why": "A triangle with a silent modulator two octaves up.\n- OSC A sawtooth off\n- OSC A triangle on: OSC A plays a triangle.\n- OSC B frequency 10 · +2 oct: two octaves up.\n- OSC B sawtooth off\n- OSC B triangle on\n- OSC B level 0 · 0 %: not heard.\n- Poly-Mod OSC B amount 3.5 · 35 %\n- Poly-Mod to OSC A frequency on: OSC B moves OSC A’s pitch, for glass.\n- Listen for: a glassy, bell-like tone.",
+          "why": "A triangle with a silent modulator two octaves up.\n- OSC A sawtooth off\n- OSC A triangle on: OSC A plays a triangle.\n- OSC B frequency 10 · +2 oct: two octaves up.\n- OSC B sawtooth off\n- OSC B triangle on: OSC B is a triangle.\n- OSC B level 0 · 0 %: not heard.\n- Poly-Mod OSC B amount 3.5 · 35 %\n- Poly-Mod to OSC A frequency on: OSC B moves OSC A’s pitch, for glass.\n- Listen for: a glassy, bell-like tone.",
           "set": {
             "osc1.saw": false,
             "osc1.tri": true,
@@ -9523,7 +9523,7 @@
         {
           "title": "Steel",
           "module": "osc",
-          "why": "A triangle with a little Poly-Mod from OSC B an octave up.\n- OSC A sawtooth off\n- OSC A triangle on: OSC A plays a triangle.\n- OSC B frequency 7.5 · +1 oct: an octave up.\n- OSC B sawtooth off\n- OSC B triangle on\n- OSC B level 2 · 20 %: quietly heard, for a hollow body.\n- Poly-Mod OSC B amount 2.8 · 28 %\n- Poly-Mod to OSC A frequency on: OSC B moves OSC A’s pitch a little.\n- Listen for: a bright, slightly hollow tone.",
+          "why": "A triangle with a little Poly-Mod from OSC B an octave up.\n- OSC A sawtooth off\n- OSC A triangle on: OSC A plays a triangle.\n- OSC B frequency 7.5 · +1 oct: an octave up.\n- OSC B sawtooth off\n- OSC B triangle on: OSC B is a triangle.\n- OSC B level 2 · 20 %: quietly heard, for a hollow body.\n- Poly-Mod OSC B amount 2.8 · 28 %\n- Poly-Mod to OSC A frequency on: OSC B moves OSC A’s pitch a little.\n- Listen for: a bright, slightly hollow tone.",
           "set": {
             "osc1.saw": false,
             "osc1.tri": true,
@@ -10569,7 +10569,7 @@
         {
           "title": "Glass",
           "module": "osc",
-          "why": "A triangle with a gentle glass from OSC B.\n- OSC A sawtooth off\n- OSC A triangle on: OSC A plays a triangle.\n- OSC B frequency 10 · +2 oct: two octaves up.\n- OSC B sawtooth off\n- OSC B triangle on\n- OSC B level 0 · 0 %: not heard.\n- Poly-Mod OSC B amount 1.8 · 18 %\n- Poly-Mod to OSC A frequency on: a little OSC B in OSC A’s pitch.\n- Listen for: a soft, glassy chord.",
+          "why": "A triangle with a gentle glass from OSC B.\n- OSC A sawtooth off\n- OSC A triangle on: OSC A plays a triangle.\n- OSC B frequency 10 · +2 oct: two octaves up.\n- OSC B sawtooth off\n- OSC B triangle on: OSC B is a triangle.\n- OSC B level 0 · 0 %: not heard.\n- Poly-Mod OSC B amount 1.8 · 18 %\n- Poly-Mod to OSC A frequency on: a little OSC B in OSC A’s pitch.\n- Listen for: a soft, glassy chord.",
           "set": {
             "osc1.saw": false,
             "osc1.tri": true,
@@ -11864,7 +11864,7 @@
         {
           "title": "Steel teeth",
           "module": "osc",
-          "why": "A triangle with a little steel from OSC B.\n- OSC A sawtooth off\n- OSC A triangle on: OSC A plays a triangle.\n- OSC B frequency 10 · +2 oct: two octaves up.\n- OSC B sawtooth off\n- OSC B triangle on\n- OSC B level 0 · 0 %: not heard.\n- Poly-Mod OSC B amount 2.5 · 25 %\n- Poly-Mod to OSC A frequency on: a little OSC B in OSC A’s pitch.\n- Listen for: a bright, bell-like tone.",
+          "why": "A triangle with a little steel from OSC B.\n- OSC A sawtooth off\n- OSC A triangle on: OSC A plays a triangle.\n- OSC B frequency 10 · +2 oct: two octaves up.\n- OSC B sawtooth off\n- OSC B triangle on: OSC B is a triangle.\n- OSC B level 0 · 0 %: not heard.\n- Poly-Mod OSC B amount 2.5 · 25 %\n- Poly-Mod to OSC A frequency on: a little OSC B in OSC A’s pitch.\n- Listen for: a bright, bell-like tone.",
           "set": {
             "osc1.saw": false,
             "osc1.tri": true,

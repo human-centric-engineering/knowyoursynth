@@ -134,7 +134,7 @@
         {
           "title": "Pulse waves alone",
           "module": "osc",
-          "why": "Turn both main waves off and both pulses on.\n- VCO 1 WAVEFORM None: no lamp lit: VCO 1’s main wave is out.\n- VCO 1 PULSE lit: VCO 1 plays its pulse alone.\n- VCO 1 PULSE WIDTH 5 · 30 %: a mid-width pulse, reedy rather than hollow.\n- VCO 2 WAVEFORM None: VCO 2’s main wave out too.\n- VCO 2 PULSE lit\n- VCO 2 PULSE WIDTH 5 · 30 %: the same width.\n- Mixer OSC2 6 · 60 %: VCO 2 a little under VCO 1.\n- VCO 2 TUNE −1 · −10 cents: a few cents flat, for slow beating.\n- Listen for: a thin, nasal buzz, not yet like strings.",
+          "why": "Turn both main waves off and both pulses on.\n- VCO 1 WAVEFORM None: no lamp lit: VCO 1’s main wave is out.\n- VCO 1 PULSE lit: VCO 1 plays its pulse alone.\n- VCO 1 PULSE WIDTH 5 · 30 %: a mid-width pulse, reedy rather than hollow.\n- VCO 2 WAVEFORM None: VCO 2’s main wave out too.\n- VCO 2 PULSE lit: VCO 2’s pulse on.\n- VCO 2 PULSE WIDTH 5 · 30 %: the same width.\n- Mixer OSC2 6 · 60 %: VCO 2 a little under VCO 1.\n- VCO 2 TUNE −1 · −10 cents: a few cents flat, for slow beating.\n- Listen for: a thin, nasal buzz, not yet like strings.",
           "set": {
             "osc1.wave": "off",
             "osc1.pulse": true,

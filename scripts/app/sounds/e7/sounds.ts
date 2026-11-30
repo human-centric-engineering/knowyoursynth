@@ -173,6 +173,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc1.pulse': 'VCO 1 plays its pulse alone.',
           'osc1.pw': 'a mid-width pulse, reedy rather than hollow.',
           'osc2.wave': 'VCO 2’s main wave out too.',
+          'osc2.pulse': 'VCO 2’s pulse on.',
           'osc2.pw': 'the same width.',
           'mix.osc2': 'VCO 2 a little under VCO 1.',
           'osc2.tune': 'a few cents flat, for slow beating.',

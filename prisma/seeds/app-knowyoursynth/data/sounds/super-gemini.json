@@ -14112,7 +14112,7 @@
         {
           "title": "Swirl",
           "module": "lfo",
-          "why": "- UPPER LFO 1 RATE 4 · 0.58 Hz\n- UPPER VCF LFO 1 3.5 · 35 %\n- UPPER LFO 1 LR PHASE / SPREAD 8 · 80 %: left and right out of step\n- UPPER DELAY SEND 3 · 30 %\n- DELAY TIME 9 · 500 ms\n- Listen for: the pad swirling between your ears.",
+          "why": "- UPPER LFO 1 LR PHASE / SPREAD 8 · 80 %: left and right out of step\n- UPPER LFO 1 RATE 4 · 0.58 Hz\n- UPPER VCF LFO 1 3.5 · 35 %\n- UPPER DELAY SEND 3 · 30 %\n- DELAY TIME 9 · 500 ms\n- Listen for: the pad swirling between your ears.",
           "set": {
             "up.lfoRate": 4,
             "up.vcfLfo": 3.5,
