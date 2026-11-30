@@ -52,7 +52,7 @@
         {
           "title": "Flick it open on each note",
           "module": "env",
-          "why": "Envelope 2 now kicks the cutoff up at the start of every note and lets it fall back. The sweep past the resonant peak is the “wow” of an acid line. EG2/EXT (low-pass) 6.4.\n- EG2/EXT (lpmod) 6.4: EG2 is envelope generator 2, which shapes each note over time. This knob sets how far it pushes the low-pass cutoff; it is the size of the sweep and the knob to ride by hand while a pattern plays.\n- ATTACK TIME (eg2) 0 · 5 ms\n- DECAY TIME 4.4 · 190 ms: how long the squeal lasts. Short is percussive; long turns each note into a slow sweep.\n- SUSTAIN LEVEL 1.5\n- RELEASE TIME (eg2) 2 · 140 ms: the envelope settles low while held and dies quickly after. It also drives the VCA (voltage-controlled amplifier), so held notes get quieter too.\n- HOLD TIME 0 · none: the cutoff jumps up the instant you play and starts falling straight away, so the squeal lands on the beat.\n- Listen for: a sharp “wow” at the front of each note. Sweep DECAY while a riff plays to hear it tighten and loosen.",
+          "why": "Envelope 2 now kicks the cutoff up at the start of every note and lets it fall back. The sweep past the resonant peak is the “wow” of an acid line.\n- EG2/EXT (lpmod) 6.4: EG2 is envelope generator 2, which shapes each note over time. This knob sets how far it pushes the low-pass cutoff; it is the size of the sweep and the knob to ride by hand while a pattern plays.\n- ATTACK TIME (eg2) 0 · 5 ms\n- DECAY TIME 4.4 · 190 ms: how long the squeal lasts. Short is percussive; long turns each note into a slow sweep.\n- SUSTAIN LEVEL 1.5\n- RELEASE TIME (eg2) 2 · 140 ms: the envelope settles low while held and dies quickly after. It also drives the VCA (voltage-controlled amplifier), so held notes get quieter too.\n- HOLD TIME 0 · none: the cutoff jumps up the instant you play and starts falling straight away, so the squeal lands on the beat.\n- Listen for: a sharp “wow” at the front of each note. Sweep DECAY while a riff plays to hear it tighten and loosen.",
           "set": {
             "lpmod.eg2": 6.4,
             "eg2.attack": 0,
@@ -155,7 +155,7 @@
         {
           "title": "Let it bloom",
           "module": "env",
-          "why": "Envelope 2 shapes each note over time, and here it also nudges the low-pass open, so each note opens up slightly after it starts instead of arriving all at once. EG2/EXT (low-pass) 3.4.\n- EG2/EXT (lpmod) 3.4: EG2 is envelope generator 2. This knob sets how far it lifts the low-pass above 788 Hz, widening the band at the front of each note.\n- ATTACK TIME (eg2) 2.2 · 28 ms: a slightly soft start for brightness and loudness, since envelope 2 also opens the amplifier. It takes the click off without making the lead slow.\n- DECAY TIME 5.5 · 460 ms\n- SUSTAIN LEVEL 7: the bloom settles back over about half a second to a level that keeps held notes full.\n- RELEASE TIME (eg2) 4.5 · 630 ms: notes fade out over more than half a second, so a phrase joins up.\n- Listen for: held notes open, then settle a little. Set EG2/EXT to 0 and the band goes static.",
+          "why": "Envelope 2 shapes each note over time, and here it also nudges the low-pass open, so each note opens up slightly after it starts instead of arriving all at once.\n- EG2/EXT (lpmod) 3.4: EG2 is envelope generator 2. This knob sets how far it lifts the low-pass above 788 Hz, widening the band at the front of each note.\n- ATTACK TIME (eg2) 2.2 · 28 ms: a slightly soft start for brightness and loudness, since envelope 2 also opens the amplifier. It takes the click off without making the lead slow.\n- DECAY TIME 5.5 · 460 ms\n- SUSTAIN LEVEL 7: the bloom settles back over about half a second to a level that keeps held notes full.\n- RELEASE TIME (eg2) 4.5 · 630 ms: notes fade out over more than half a second, so a phrase joins up.\n- Listen for: held notes open, then settle a little. Set EG2/EXT to 0 and the band goes static.",
           "set": {
             "lpmod.eg2": 3.4,
             "eg2.attack": 2.2,
@@ -414,7 +414,7 @@
         {
           "title": "Filter it warm",
           "module": "filter",
-          "why": "A medium filter setting keeps the tone warm, so when the pitch climbs later it stays pleasant rather than piercing. EG2/EXT (low-pass) 1.6.\n- CUTOFF FREQUENCY (lpf) 5.6 · 902 Hz\n- PEAK (lpf) 3: the low-pass removes what is above 902 Hz, taking the fizz off the saw. PEAK, Korg’s word for resonance, adds a little colour at the cutoff.\n- CUTOFF FREQUENCY (HPF) 0.8 · 21 Hz: the high-pass is almost out of the way, only trimming sub-bass rumble.\n- EG2/EXT (lpmod) 1.6: EG2 is envelope generator 2. A small amount lifts the cutoff at the start of each note for a little brightness on the front.\n- Listen for: a rounder, darker note than before, with a faint brighter start.",
+          "why": "A medium filter setting keeps the tone warm, so when the pitch climbs later it stays pleasant rather than piercing.\n- CUTOFF FREQUENCY (lpf) 5.6 · 902 Hz\n- PEAK (lpf) 3: the low-pass removes what is above 902 Hz, taking the fizz off the saw. PEAK, Korg’s word for resonance, adds a little colour at the cutoff.\n- CUTOFF FREQUENCY (HPF) 0.8 · 21 Hz: the high-pass is almost out of the way, only trimming sub-bass rumble.\n- EG2/EXT (lpmod) 1.6: EG2 is envelope generator 2. A small amount lifts the cutoff at the start of each note for a little brightness on the front.\n- Listen for: a rounder, darker note than before, with a faint brighter start.",
           "set": {
             "lpf.cutoff": 5.6,
             "lpf.peak": 3,
@@ -615,7 +615,7 @@
         {
           "title": "Flick it open",
           "module": "env",
-          "why": "Envelope 2 now flicks the filter open at the start of every note and lets it close again. That quick flick is the rubbery quack. EG2/EXT (low-pass) 5.4.\n- EG2/EXT (lpmod) 5.4: EG2 is envelope generator 2. This knob sets how far it opens the low-pass above 232 Hz: lower for a smooth dub bass, higher for a sharper funk bass.\n- ATTACK TIME (eg2) 0 · 5 ms\n- DECAY TIME 4.6 · 220 ms\n- SUSTAIN LEVEL 3: the filter closes over about a fifth of a second to a low level. The same envelope drives the amplifier, so held notes also settle quieter.\n- RELEASE TIME (eg2) 2.2 · 150 ms: notes stop quickly after you let go.\n- HOLD TIME 0 · none: the filter opens instantly and starts closing at once, so the quack sits right on the beat.\n- Listen for: a soft “wow” on the front of each note. Sweep DECAY while playing a line to hear the bounce get shorter or longer.",
+          "why": "Envelope 2 now flicks the filter open at the start of every note and lets it close again. That quick flick is the rubbery quack.\n- EG2/EXT (lpmod) 5.4: EG2 is envelope generator 2. This knob sets how far it opens the low-pass above 232 Hz: lower for a smooth dub bass, higher for a sharper funk bass.\n- ATTACK TIME (eg2) 0 · 5 ms\n- DECAY TIME 4.6 · 220 ms\n- SUSTAIN LEVEL 3: the filter closes over about a fifth of a second to a low level. The same envelope drives the amplifier, so held notes also settle quieter.\n- RELEASE TIME (eg2) 2.2 · 150 ms: notes stop quickly after you let go.\n- HOLD TIME 0 · none: the filter opens instantly and starts closing at once, so the quack sits right on the beat.\n- Listen for: a soft “wow” on the front of each note. Sweep DECAY while playing a line to hear the bounce get shorter or longer.",
           "set": {
             "lpmod.eg2": 5.4,
             "eg2.attack": 0,
@@ -801,7 +801,7 @@
         {
           "title": "Drop the pitch on every hit",
           "module": "env",
-          "why": "Envelope 2 pushes the cutoff up sharply on every hit and lets it fall back. Because the cutoff is the pitch, that is a pitch drop, and the ear reads a fast pitch drop as the click and thump of a kick. EG2/EXT (low-pass) 3.8.\n- EG2/EXT (lpmod) 3.8: EG2 is envelope generator 2. This knob is the size of the drop: a little gives a soft thud; a lot gives a hard electro click.\n- ATTACK TIME (eg2) 0 · 5 ms\n- DECAY TIME 5 · 300 ms: the length of the hit. Longer turns the kick into a tom or a bass note.\n- SUSTAIN LEVEL 0: envelope 2 also opens the VCA (voltage-controlled amplifier), so with nothing sustained every hit dies away by itself, however long you hold the key.\n- HOLD TIME 0 · none: the cutoff jumps up the instant you play and starts falling straight away.\n- Listen for: the hum is gone, replaced by a “boom” with a click at the front. Sweep EG2/EXT while tapping a key.",
+          "why": "Envelope 2 pushes the cutoff up sharply on every hit and lets it fall back. Because the cutoff is the pitch, that is a pitch drop, and the ear reads a fast pitch drop as the click and thump of a kick.\n- EG2/EXT (lpmod) 3.8: EG2 is envelope generator 2. This knob is the size of the drop: a little gives a soft thud; a lot gives a hard electro click.\n- ATTACK TIME (eg2) 0 · 5 ms\n- DECAY TIME 5 · 300 ms: the length of the hit. Longer turns the kick into a tom or a bass note.\n- SUSTAIN LEVEL 0: envelope 2 also opens the VCA (voltage-controlled amplifier), so with nothing sustained every hit dies away by itself, however long you hold the key.\n- HOLD TIME 0 · none: the cutoff jumps up the instant you play and starts falling straight away.\n- Listen for: the hum is gone, replaced by a “boom” with a click at the front. Sweep EG2/EXT while tapping a key.",
           "set": {
             "lpmod.eg2": 3.8,
             "eg2.attack": 0,
@@ -1175,7 +1175,7 @@
         {
           "title": "Stab it",
           "module": "env",
-          "why": "Envelope 2 shapes both brightness and loudness here: every press is a short, bright hit that closes at once. EG2/EXT (low-pass) 4.\n- EG2/EXT (lpmod) 4: EG2 is envelope generator 2. This is the brightness flick at the front of each stab.\n- ATTACK TIME (eg2) 0 · 5 ms\n- DECAY TIME 5 · 300 ms\n- SUSTAIN LEVEL 0: it rings for under a third of a second and dies away even if you hold. Short keeps it percussive.\n- RELEASE TIME (eg2) 2.2 · 150 ms: a quick tail if you let go early.\n- HOLD TIME 0 · none: the stab hits instantly with no pause at the top.\n- VOLUME 8.5: the overall output.\n- Listen for: a stabbing off-beat chord. Play a syncopated one-finger pattern and lengthen DECAY to hear it turn into a pad.",
+          "why": "Envelope 2 shapes both brightness and loudness here: every press is a short, bright hit that closes at once.\n- EG2/EXT (lpmod) 4: EG2 is envelope generator 2. This is the brightness flick at the front of each stab.\n- ATTACK TIME (eg2) 0 · 5 ms\n- DECAY TIME 5 · 300 ms\n- SUSTAIN LEVEL 0: it rings for under a third of a second and dies away even if you hold. Short keeps it percussive.\n- RELEASE TIME (eg2) 2.2 · 150 ms: a quick tail if you let go early.\n- HOLD TIME 0 · none: the stab hits instantly with no pause at the top.\n- VOLUME 8.5: the overall output.\n- Listen for: a stabbing off-beat chord. Play a syncopated one-finger pattern and lengthen DECAY to hear it turn into a pad.",
           "set": {
             "lpmod.eg2": 4,
             "eg2.attack": 0,
@@ -1385,7 +1385,7 @@
         {
           "title": "Close the loop",
           "module": "mod",
-          "why": "ENV OUT, the envelope follower, goes to the low-pass cutoff. Louder opens the filter, which makes it louder still, until the filter shuts it down again. It never settles, which is the point. Cable ENV OUT → CUTOFF FREQ (low-pass): that socket takes envelope 2’s place at the low-pass EG2/EXT knob. EG2/EXT (low-pass) 4.6.\n- EG2/EXT (lpmod) 4.6: EG2 is envelope generator 2, but with the cable in, this knob is the feedback amount. Small values give a slow, heaving movement; large ones make it howl and tear.\n- Patch ENV OUT to CUTOFF FREQ (low-pass)\n- Listen for: hold a note and the tone surges and chokes by itself. Ride EG2/EXT from 2 to 7 to hear it go from growl to scream.",
+          "why": "ENV OUT, the envelope follower, goes to the low-pass cutoff. Louder opens the filter, which makes it louder still, until the filter shuts it down again. It never settles, which is the point. Cable ENV OUT → CUTOFF FREQ (low-pass): that socket takes envelope 2’s place at the low-pass EG2/EXT knob.\n- EG2/EXT (lpmod) 4.6: EG2 is envelope generator 2, but with the cable in, this knob is the feedback amount. Small values give a slow, heaving movement; large ones make it howl and tear.\n- Patch ENV OUT to CUTOFF FREQ (low-pass)\n- Listen for: hold a note and the tone surges and chokes by itself. Ride EG2/EXT from 2 to 7 to hear it go from growl to scream.",
           "set": {
             "lpmod.eg2": 4.6
           },
@@ -1581,7 +1581,7 @@
         {
           "title": "Shape each note",
           "module": "env",
-          "why": "Envelope 2 opens the amplifier and, through EG2/EXT, gives the filter a short sweep at the front of each note, so it bites and then settles. EG2/EXT (low-pass) 3.4.\n- EG2/EXT (lpmod) 3.4: EG2 is envelope generator 2. This sets how far it opens the low-pass on each note.\n- ATTACK TIME (eg2) 0 · 5 ms: the bite lands at once.\n- DECAY TIME 3.6 · 97 ms\n- SUSTAIN LEVEL 6: the sweep falls back within a tenth of a second to a level that keeps held notes growling.\n- RELEASE TIME (eg2) 2.4 · 170 ms\n- VOLUME 8: a short tail, and the overall output.\n- Listen for: a brighter snarl on the front of each note, then a steady growl. Play short, spaced notes to hear the bite.",
+          "why": "Envelope 2 opens the amplifier and, through EG2/EXT, gives the filter a short sweep at the front of each note, so it bites and then settles.\n- EG2/EXT (lpmod) 3.4: EG2 is envelope generator 2. This sets how far it opens the low-pass on each note.\n- ATTACK TIME (eg2) 0 · 5 ms: the bite lands at once.\n- DECAY TIME 3.6 · 97 ms\n- SUSTAIN LEVEL 6: the sweep falls back within a tenth of a second to a level that keeps held notes growling.\n- RELEASE TIME (eg2) 2.4 · 170 ms\n- VOLUME 8: a short tail, and the overall output.\n- Listen for: a brighter snarl on the front of each note, then a steady growl. Play short, spaced notes to hear the bite.",
           "set": {
             "lpmod.eg2": 3.4,
             "eg2.attack": 0,
@@ -1669,7 +1669,7 @@
         {
           "title": "A small flick, not a sweep",
           "module": "env",
-          "why": "Only a small flick of envelope on the cutoff. The note should arrive already buzzing, with a short edge on the front rather than a filter sweep. EG2/EXT (low-pass) 3.2.\n- EG2/EXT (lpmod) 3.2: EG2 is envelope generator 2. A small amount, just enough for a front edge.\n- ATTACK TIME (eg2) 0 · 5 ms\n- DECAY TIME 5.2 · 350 ms\n- SUSTAIN LEVEL 6: the edge falls back over a third of a second. High sustain keeps the note buzzing for its whole length; envelope 2 also sets loudness, so the level holds too.\n- RELEASE TIME (eg2) 2.2 · 150 ms: notes stop quickly.\n- HOLD TIME 0 · none: the edge lands at once.\n- Listen for: a slight “dt” on the front of each note, then steady buzz.",
+          "why": "Only a small flick of envelope on the cutoff. The note should arrive already buzzing, with a short edge on the front rather than a filter sweep.\n- EG2/EXT (lpmod) 3.2: EG2 is envelope generator 2. A small amount, just enough for a front edge.\n- ATTACK TIME (eg2) 0 · 5 ms\n- DECAY TIME 5.2 · 350 ms\n- SUSTAIN LEVEL 6: the edge falls back over a third of a second. High sustain keeps the note buzzing for its whole length; envelope 2 also sets loudness, so the level holds too.\n- RELEASE TIME (eg2) 2.2 · 150 ms: notes stop quickly.\n- HOLD TIME 0 · none: the edge lands at once.\n- Listen for: a slight “dt” on the front of each note, then steady buzz.",
           "set": {
             "lpmod.eg2": 3.2,
             "eg2.attack": 0,
@@ -1772,7 +1772,7 @@
         {
           "title": "Bite on every note",
           "module": "env",
-          "why": "A short sweep of the cutoff at the front of each note gives the riff its attack without softening the fuzz behind it. EG2/EXT (low-pass) 4.2.\n- EG2/EXT (lpmod) 4.2: EG2 is envelope generator 2. This sets how far it opens the low-pass on each note.\n- ATTACK TIME (eg2) 0 · 5 ms\n- DECAY TIME 4.6 · 220 ms\n- SUSTAIN LEVEL 7: the sweep falls back over about a fifth of a second, and the high sustain keeps held notes loud and fuzzed.\n- RELEASE TIME (eg2) 2 · 140 ms: notes stop short.\n- HOLD TIME 0 · none: the bite lands instantly.\n- Listen for: a harder “bap” on the front of each note of a riff.",
+          "why": "A short sweep of the cutoff at the front of each note gives the riff its attack without softening the fuzz behind it.\n- EG2/EXT (lpmod) 4.2: EG2 is envelope generator 2. This sets how far it opens the low-pass on each note.\n- ATTACK TIME (eg2) 0 · 5 ms\n- DECAY TIME 4.6 · 220 ms\n- SUSTAIN LEVEL 7: the sweep falls back over about a fifth of a second, and the high sustain keeps held notes loud and fuzzed.\n- RELEASE TIME (eg2) 2 · 140 ms: notes stop short.\n- HOLD TIME 0 · none: the bite lands instantly.\n- Listen for: a harder “bap” on the front of each note of a riff.",
           "set": {
             "lpmod.eg2": 4.2,
             "eg2.attack": 0,
@@ -2004,7 +2004,7 @@
         {
           "title": "Random values to the cutoff",
           "module": "mod",
-          "why": "Random values now go to the low-pass cutoff. One held key produces a line that sounds written. Cable S&H OUT → CUTOFF FREQ (low-pass): with nothing in S&H IN it reads noise, so each value is random. That socket takes envelope 2’s place at the low-pass EG2/EXT knob. EG2/EXT (low-pass) 4.2.\n- EG2/EXT (lpmod) 4.2: with the cable in, this sets how far each step moves the filter. Small values give a nervous flicker; large ones leap octaves.\n- Patch S&H OUT to CUTOFF FREQ (low-pass)\n- Listen for: a fast, bubbling run of resonant pitches over one held note. Keep portamento TIME at 0 so the steps snap; any glide smooths them into a slither.",
+          "why": "Random values now go to the low-pass cutoff. One held key produces a line that sounds written. Cable S&H OUT → CUTOFF FREQ (low-pass): with nothing in S&H IN it reads noise, so each value is random. That socket takes envelope 2’s place at the low-pass EG2/EXT knob.\n- EG2/EXT (lpmod) 4.2: with the cable in, this sets how far each step moves the filter. Small values give a nervous flicker; large ones leap octaves.\n- Patch S&H OUT to CUTOFF FREQ (low-pass)\n- Listen for: a fast, bubbling run of resonant pitches over one held note. Keep portamento TIME at 0 so the steps snap; any glide smooths them into a slither.",
           "set": {
             "lpmod.eg2": 4.2
           },
@@ -2090,7 +2090,7 @@
         {
           "title": "Pluck it",
           "module": "env",
-          "why": "The whole sound is in the envelope: a very short decay gives a pluck that stops dead, which keeps a fast repeated line readable. EG2/EXT (low-pass) 4.6.\n- EG2/EXT (lpmod) 4.6: EG2 is envelope generator 2. This is the brightness flick at the front, most of what makes it a pluck rather than a blip.\n- ATTACK TIME (eg2) 0 · 5 ms\n- DECAY TIME 4.2 · 160 ms\n- SUSTAIN LEVEL 0: the most important control here. Each note is over in about a sixth of a second; longer and the notes run together.\n- RELEASE TIME (eg2) 1.6 · 110 ms\n- HOLD TIME 0 · none: the pluck starts at once.\n- VOLUME 8.5: a short tail, and the overall output.\n- Listen for: play a fast repeated phrase. Every note is distinct. Slowly lengthen DECAY and hear the hook blur.",
+          "why": "The whole sound is in the envelope: a very short decay gives a pluck that stops dead, which keeps a fast repeated line readable.\n- EG2/EXT (lpmod) 4.6: EG2 is envelope generator 2. This is the brightness flick at the front, most of what makes it a pluck rather than a blip.\n- ATTACK TIME (eg2) 0 · 5 ms\n- DECAY TIME 4.2 · 160 ms\n- SUSTAIN LEVEL 0: the most important control here. Each note is over in about a sixth of a second; longer and the notes run together.\n- RELEASE TIME (eg2) 1.6 · 110 ms\n- HOLD TIME 0 · none: the pluck starts at once.\n- VOLUME 8.5: a short tail, and the overall output.\n- Listen for: play a fast repeated phrase. Every note is distinct. Slowly lengthen DECAY and hear the hook blur.",
           "set": {
             "lpmod.eg2": 4.6,
             "eg2.attack": 0,
@@ -2178,7 +2178,7 @@
         {
           "title": "Hold, then drop",
           "module": "env",
-          "why": "HOLD is doing the work. After the attack, envelope 2 sits at full for a set time and only then decays, so each note is bright and loud for a fixed moment and then drops. That plateau is what makes the line pump. EG2/EXT (low-pass) 5.4.\n- EG2/EXT (lpmod) 5.4: EG2 is envelope generator 2. This sets how far the filter opens during the hold.\n- ATTACK TIME (eg2) 0 · 5 ms: full at once.\n- HOLD TIME 3 · 88 ms: how long each note stays wide open before it shuts.\n- DECAY TIME 4.4 · 190 ms\n- SUSTAIN LEVEL 1.5: how hard it clamps once the hold is over. Short is a snap; long is a sag.\n- RELEASE TIME (eg2) 1.8 · 120 ms: notes stop short.\n- Listen for: a flat-topped “bwah” that cuts off. Turn HOLD from 0 to 5 while a line plays.",
+          "why": "HOLD is doing the work. After the attack, envelope 2 sits at full for a set time and only then decays, so each note is bright and loud for a fixed moment and then drops. That plateau is what makes the line pump.\n- EG2/EXT (lpmod) 5.4: EG2 is envelope generator 2. This sets how far the filter opens during the hold.\n- ATTACK TIME (eg2) 0 · 5 ms: full at once.\n- HOLD TIME 3 · 88 ms: how long each note stays wide open before it shuts.\n- DECAY TIME 4.4 · 190 ms\n- SUSTAIN LEVEL 1.5: how hard it clamps once the hold is over. Short is a snap; long is a sag.\n- RELEASE TIME (eg2) 1.8 · 120 ms: notes stop short.\n- Listen for: a flat-topped “bwah” that cuts off. Turn HOLD from 0 to 5 while a line plays.",
           "set": {
             "lpmod.eg2": 5.4,
             "eg2.attack": 0,
@@ -2282,7 +2282,7 @@
         {
           "title": "Short and hard",
           "module": "env",
-          "why": "A quick decay to a middling sustain: enough body to carry a club track, short enough to stay punchy. EG2/EXT (low-pass) 4.\n- EG2/EXT (lpmod) 4: EG2 is envelope generator 2. A moderate flick of the filter on every note.\n- ATTACK TIME (eg2) 0 · 5 ms: the hit lands at once.\n- DECAY TIME 4.6 · 220 ms\n- SUSTAIN LEVEL 5: the flick falls back over about a fifth of a second. Envelope 2 also sets loudness, so held notes settle at about half level.\n- RELEASE TIME (eg2) 1.8 · 120 ms\n- VOLUME 8.5: short tail, and the overall output.\n- Listen for: a hard, clipped front on each note, then a steady growl.",
+          "why": "A quick decay to a middling sustain: enough body to carry a club track, short enough to stay punchy.\n- EG2/EXT (lpmod) 4: EG2 is envelope generator 2. A moderate flick of the filter on every note.\n- ATTACK TIME (eg2) 0 · 5 ms: the hit lands at once.\n- DECAY TIME 4.6 · 220 ms\n- SUSTAIN LEVEL 5: the flick falls back over about a fifth of a second. Envelope 2 also sets loudness, so held notes settle at about half level.\n- RELEASE TIME (eg2) 1.8 · 120 ms\n- VOLUME 8.5: short tail, and the overall output.\n- Listen for: a hard, clipped front on each note, then a steady growl.",
           "set": {
             "lpmod.eg2": 4,
             "eg2.attack": 0,
@@ -2372,7 +2372,7 @@
         {
           "title": "A short bloom",
           "module": "env",
-          "why": "A modest filter sweep and a quick decay to a middling sustain. The note opens, settles and holds: precise rather than punchy. EG2/EXT (low-pass) 3.6.\n- EG2/EXT (lpmod) 3.6: EG2 is envelope generator 2. This is the small bloom at the start of each note.\n- ATTACK TIME (eg2) 0 · 5 ms\n- DECAY TIME 4.4 · 190 ms\n- SUSTAIN LEVEL 4: the bloom settles within a fifth of a second. Sustain is where the note sits after that, in brightness and loudness; it gives the line its evenness.\n- RELEASE TIME (eg2) 1.8 · 120 ms\n- HOLD TIME 0 · none: the note starts at once.\n- VOLUME 8.5: short tail, and the overall output.\n- Listen for: a small “bow” on the front of each note. Play a steady octave line and hear every note match.",
+          "why": "A modest filter sweep and a quick decay to a middling sustain. The note opens, settles and holds: precise rather than punchy.\n- EG2/EXT (lpmod) 3.6: EG2 is envelope generator 2. This is the small bloom at the start of each note.\n- ATTACK TIME (eg2) 0 · 5 ms\n- DECAY TIME 4.4 · 190 ms\n- SUSTAIN LEVEL 4: the bloom settles within a fifth of a second. Sustain is where the note sits after that, in brightness and loudness; it gives the line its evenness.\n- RELEASE TIME (eg2) 1.8 · 120 ms\n- HOLD TIME 0 · none: the note starts at once.\n- VOLUME 8.5: short tail, and the overall output.\n- Listen for: a small “bow” on the front of each note. Play a steady octave line and hear every note match.",
           "set": {
             "lpmod.eg2": 3.6,
             "eg2.attack": 0,
@@ -2665,7 +2665,7 @@
         {
           "title": "Cut every note short",
           "module": "env",
-          "why": "No sustain at all and a very quick decay. The gaps between notes are as much a part of this style as the notes. EG2/EXT (low-pass) 5.\n- EG2/EXT (lpmod) 5: EG2 is envelope generator 2. This is the brightness of the front edge.\n- ATTACK TIME (eg2) 0 · 5 ms\n- DECAY TIME 4 · 130 ms\n- SUSTAIN LEVEL 0: the length of each note, about an eighth of a second. This decides whether the line is hard or flowing.\n- RELEASE TIME (eg2) 1.4 · 94 ms\n- HOLD TIME 0 · none: every note starts at once.\n- VOLUME 8.5: a very short tail, and the overall output.\n- Listen for: short, clipped notes with silence between. Play a sixteenth-note pattern.",
+          "why": "No sustain at all and a very quick decay. The gaps between notes are as much a part of this style as the notes.\n- EG2/EXT (lpmod) 5: EG2 is envelope generator 2. This is the brightness of the front edge.\n- ATTACK TIME (eg2) 0 · 5 ms\n- DECAY TIME 4 · 130 ms\n- SUSTAIN LEVEL 0: the length of each note, about an eighth of a second. This decides whether the line is hard or flowing.\n- RELEASE TIME (eg2) 1.4 · 94 ms\n- HOLD TIME 0 · none: every note starts at once.\n- VOLUME 8.5: a very short tail, and the overall output.\n- Listen for: short, clipped notes with silence between. Play a sixteenth-note pattern.",
           "set": {
             "lpmod.eg2": 5,
             "eg2.attack": 0,
@@ -2762,7 +2762,7 @@
         {
           "title": "Open and shut on every note",
           "module": "env",
-          "why": "A decent sweep with a short decay: the filter opens and closes inside each note, which is the “wow” of an acid line. EG2/EXT (low-pass) 5.6.\n- EG2/EXT (lpmod) 5.6: EG2 is envelope generator 2. This sets how far the filter opens on each note.\n- ATTACK TIME (eg2) 0 · 5 ms\n- DECAY TIME 4.2 · 160 ms: how long the squelch lasts. Short is percussive; long turns each note into a sweep.\n- SUSTAIN LEVEL 1: the filter and the level fall almost to rest while the key is held.\n- RELEASE TIME (eg2) 1.8 · 120 ms: notes stop short.\n- HOLD TIME 0 · none: the sweep starts at once.\n- Listen for: a “wow” on every note. Ride EG2/EXT while a pattern plays.",
+          "why": "A decent sweep with a short decay: the filter opens and closes inside each note, which is the “wow” of an acid line.\n- EG2/EXT (lpmod) 5.6: EG2 is envelope generator 2. This sets how far the filter opens on each note.\n- ATTACK TIME (eg2) 0 · 5 ms\n- DECAY TIME 4.2 · 160 ms: how long the squelch lasts. Short is percussive; long turns each note into a sweep.\n- SUSTAIN LEVEL 1: the filter and the level fall almost to rest while the key is held.\n- RELEASE TIME (eg2) 1.8 · 120 ms: notes stop short.\n- HOLD TIME 0 · none: the sweep starts at once.\n- Listen for: a “wow” on every note. Ride EG2/EXT while a pattern plays.",
           "set": {
             "lpmod.eg2": 5.6,
             "eg2.attack": 0,
@@ -2956,7 +2956,7 @@
         {
           "title": "A soft front",
           "module": "env",
-          "why": "A slight attack rather than an instant one takes the click off the front of each note, which helps the sound pass as something recorded. EG2/EXT (low-pass) 3.4.\n- EG2/EXT (lpmod) 3.4: EG2 is envelope generator 2. A small lift of the filter on each note.\n- ATTACK TIME (eg2) 1.6 · 18 ms: the soft front. At 0 the note clicks, which gives the game away.\n- DECAY TIME 5 · 300 ms\n- SUSTAIN LEVEL 5: the note settles to half level and brightness while held.\n- RELEASE TIME (eg2) 2.4 · 170 ms\n- VOLUME 8.5: a short tail, and the overall output.\n- Listen for: rounded note starts. Set ATTACK to 0 and hear the click come back.",
+          "why": "A slight attack rather than an instant one takes the click off the front of each note, which helps the sound pass as something recorded.\n- EG2/EXT (lpmod) 3.4: EG2 is envelope generator 2. A small lift of the filter on each note.\n- ATTACK TIME (eg2) 1.6 · 18 ms: the soft front. At 0 the note clicks, which gives the game away.\n- DECAY TIME 5 · 300 ms\n- SUSTAIN LEVEL 5: the note settles to half level and brightness while held.\n- RELEASE TIME (eg2) 2.4 · 170 ms\n- VOLUME 8.5: a short tail, and the overall output.\n- Listen for: rounded note starts. Set ATTACK to 0 and hear the click come back.",
           "set": {
             "lpmod.eg2": 3.4,
             "eg2.attack": 1.6,
@@ -3069,7 +3069,7 @@
         {
           "title": "Two slow movements",
           "module": "mod",
-          "why": "One slow modulation generator now moves both the pitch and the low-pass, well under a cycle a second, so the line wanders in a way that has nothing to do with the notes. MG/T.EXT 1.5 (pitch). MG/T.EXT 2.6 (low-pass).\n- WAVE FORM (mg) 5 · triangle: MG is Korg’s name for the LFO (low-frequency oscillator), a source of slow, repeating movement. A triangle rises and falls smoothly; at 0.56 Hz one cycle takes nearly two seconds.\n- FREQUENCY 3.2 · 0.56 Hz\n- MG/T.EXT (fmod) 1.5: how far the MG moves the pitch of both oscillators. A fraction of a semitone, which sounds like an instrument drifting out of tune rather than vibrato. Past about 2 it turns into ordinary vibrato.\n- MG/T.EXT (lpmod) 2.6: how far the same MG sweeps the low-pass cutoff, so the tone opens and closes under the line in step with the drift.\n- Listen for: hold one long note and hear the pitch sag and lift while the tone brightens and darkens. Turn FREQUENCY up to hear it become a wobble.",
+          "why": "One slow modulation generator now moves both the pitch and the low-pass, well under a cycle a second, so the line wanders in a way that has nothing to do with the notes. MG/T.EXT 1.5 (pitch).\n- WAVE FORM (mg) 5 · triangle\n- FREQUENCY 3.2 · 0.56 Hz: MG is Korg’s name for the LFO (low-frequency oscillator), a source of slow, repeating movement. A triangle rises and falls smoothly; at 0.56 Hz one cycle takes nearly two seconds.\n- MG/T.EXT (fmod) 1.5: how far the MG moves the pitch of both oscillators. A fraction of a semitone, which sounds like an instrument drifting out of tune rather than vibrato. Past about 2 it turns into ordinary vibrato.\n- MG/T.EXT (lpmod) 2.6: how far the same MG sweeps the low-pass cutoff, so the tone opens and closes under the line in step with the drift.\n- Listen for: hold one long note and hear the pitch sag and lift while the tone brightens and darkens. Turn FREQUENCY up to hear it become a wobble.",
           "set": {
             "mg.wave": 5,
             "mg.freq": 3.2,
@@ -3170,7 +3170,7 @@
         {
           "title": "Darken it as it decays",
           "module": "filter",
-          "why": "Envelope 2 now sweeps the low-pass as well as the volume, so the tone dulls as the note dies, as a struck string does. EG2/EXT 3.4 (low-pass).\n- CUTOFF FREQUENCY (lpf) 4.6 · 457 Hz: the low-pass filter keeps the lows and cuts the highs. This is the resting point, fairly dark.\n- PEAK (lpf) 2.6: PEAK is Korg’s word for resonance, a boost at the cutoff. A little keeps the top from going woolly.\n- Filter type FILTER 1: the smoother of the two circuits.\n- EG2/EXT (lpmod) 3.4: how far envelope 2 lifts the cutoff on each note. The brightness arrives with the hit and falls with the decay.\n- CUTOFF FREQUENCY (HPF) 1.8 · 42 Hz: the high-pass filter trims only the sub-bass.\n- Listen for: a bright strike and a dark tail. Turn EG2/EXT to 0 and the decay sounds unnaturally even.",
+          "why": "Envelope 2 now sweeps the low-pass as well as the volume, so the tone dulls as the note dies, as a struck string does.\n- CUTOFF FREQUENCY (lpf) 4.6 · 457 Hz: the low-pass filter keeps the lows and cuts the highs. This is the resting point, fairly dark.\n- PEAK (lpf) 2.6: PEAK is Korg’s word for resonance, a boost at the cutoff. A little keeps the top from going woolly.\n- Filter type FILTER 1: the smoother of the two circuits.\n- EG2/EXT (lpmod) 3.4: how far envelope 2 lifts the cutoff on each note. The brightness arrives with the hit and falls with the decay.\n- CUTOFF FREQUENCY (HPF) 1.8 · 42 Hz: the high-pass filter trims only the sub-bass.\n- Listen for: a bright strike and a dark tail. Turn EG2/EXT to 0 and the decay sounds unnaturally even.",
           "set": {
             "lpf.cutoff": 4.6,
             "lpf.peak": 2.6,
@@ -3182,7 +3182,7 @@
         {
           "title": "Warp the pitch",
           "module": "mod",
-          "why": "A slow bend on the pitch gives the wow of a stretched tape. MG/T.EXT 2.2 (pitch).\n- WAVE FORM (mg) 5 · triangle: MG, the modulation generator, is Korg’s name for the LFO (low-frequency oscillator). A triangle at about a third of a cycle a second bends the pitch smoothly sharp and flat.\n- FREQUENCY 2.4 · 0.36 Hz\n- MG/T.EXT (fmod) 2.2: the depth of the bend on both oscillators, about half a semitone. This is the whole character of the patch. Less sounds like a slight detune; more sounds seasick.\n- Listen for: hold a note and hear the pitch lean flat and back, about one slow bend per note. Turn FREQUENCY up and it stops sounding like tape and becomes vibrato.",
+          "why": "A slow bend on the pitch gives the wow of a stretched tape. MG/T.EXT 2.2 (pitch).\n- WAVE FORM (mg) 5 · triangle\n- FREQUENCY 2.4 · 0.36 Hz: MG, the modulation generator, is Korg’s name for the LFO (low-frequency oscillator). A triangle at about a third of a cycle a second bends the pitch smoothly sharp and flat.\n- MG/T.EXT (fmod) 2.2: the depth of the bend on both oscillators, about half a semitone. This is the whole character of the patch. Less sounds like a slight detune; more sounds seasick.\n- Listen for: hold a note and hear the pitch lean flat and back, about one slow bend per note. Turn FREQUENCY up and it stops sounding like tape and becomes vibrato.",
           "set": {
             "mg.wave": 5,
             "mg.freq": 2.4,
@@ -3278,7 +3278,7 @@
         {
           "title": "Play it hard",
           "module": "amp",
-          "why": "Envelope 2 sets how each note is played: fast in, held nearly at full and stopped quickly, so the distortion is there from the first moment. EG2/EXT 2.4 (low-pass).\n- ATTACK TIME (eg2) 0.8 · 10 ms: envelope 2 (EG2) opens the VCA, the voltage-controlled amplifier. Ten milliseconds is effectively instant.\n- DECAY TIME 5.5 · 460 ms\n- SUSTAIN LEVEL 8.5: a small dip after the peak, then held notes stay close to full and keep grinding.\n- RELEASE TIME (eg2) 2.6 · 200 ms: a short tail, so notes end cleanly.\n- EG2/EXT (lpmod) 2.4: envelope 2 also lifts the low-pass cutoff a little at the start of each note, for extra bite on the front.\n- VOLUME 7: kept down because the driven filter is already loud.\n- Listen for: a brighter snarl at the start of each note that settles within half a second.",
+          "why": "Envelope 2 sets how each note is played: fast in, held nearly at full and stopped quickly, so the distortion is there from the first moment.\n- ATTACK TIME (eg2) 0.8 · 10 ms: envelope 2 (EG2) opens the VCA, the voltage-controlled amplifier. Ten milliseconds is effectively instant.\n- DECAY TIME 5.5 · 460 ms\n- SUSTAIN LEVEL 8.5: a small dip after the peak, then held notes stay close to full and keep grinding.\n- RELEASE TIME (eg2) 2.6 · 200 ms: a short tail, so notes end cleanly.\n- EG2/EXT (lpmod) 2.4: envelope 2 also lifts the low-pass cutoff a little at the start of each note, for extra bite on the front.\n- VOLUME 7: kept down because the driven filter is already loud.\n- Listen for: a brighter snarl at the start of each note that settles within half a second.",
           "set": {
             "eg2.attack": 0.8,
             "eg2.decay": 5.5,
@@ -3384,7 +3384,7 @@
         {
           "title": "A slow shimmer",
           "module": "mod",
-          "why": "A very slow movement on the low-pass cutoff moves the top edge up and down. Small enough that you notice it only when it stops. MG/T.EXT 2.2 (low-pass).\n- WAVE FORM (mg) 5 · triangle: MG, the modulation generator, is Korg’s name for the LFO (low-frequency oscillator). At 0.24 Hz one cycle takes about four seconds.\n- FREQUENCY 1.6 · 0.24 Hz\n- MG/T.EXT (lpmod) 2.2: how far the MG sweeps the low-pass cutoff. Keep it small; this pad is about stillness.\n- Listen for: hold a note for ten seconds and hear the shine rise and fall. Turn MG/T.EXT to 0 and the pad goes static.",
+          "why": "A very slow movement on the low-pass cutoff moves the top edge up and down. Small enough that you notice it only when it stops.\n- WAVE FORM (mg) 5 · triangle\n- FREQUENCY 1.6 · 0.24 Hz: MG, the modulation generator, is Korg’s name for the LFO (low-frequency oscillator). At 0.24 Hz one cycle takes about four seconds.\n- MG/T.EXT (lpmod) 2.2: how far the MG sweeps the low-pass cutoff. Keep it small; this pad is about stillness.\n- Listen for: hold a note for ten seconds and hear the shine rise and fall. Turn MG/T.EXT to 0 and the pad goes static.",
           "set": {
             "mg.wave": 5,
             "mg.freq": 1.6,
@@ -3477,7 +3477,7 @@
         {
           "title": "A front edge on each note",
           "module": "env",
-          "why": "Envelope 2 now sweeps the low-pass on each note as well as the volume, giving every note a front edge you can hear at speed. EG2/EXT 3.2 (low-pass).\n- EG2/EXT (lpmod) 3.2: how far envelope 2 (EG2, the main envelope generator) lifts the cutoff on each note. Raise it for a more percussive, plucked line.\n- ATTACK TIME (eg2) 0.4 · 7 ms: near instant, so the edge lands on the beat.\n- DECAY TIME 5.2 · 350 ms\n- SUSTAIN LEVEL 7.5: the brightness falls back over about a third of a second and settles a little lower while the note holds.\n- RELEASE TIME (eg2) 2.4 · 170 ms: short, so fast notes stay separate.\n- VOLUME 8.5: overall output level.\n- Listen for: a quick bright “tah” at the start of each note. Play a fast run with EG2/EXT at 0 and hear the notes run together.",
+          "why": "Envelope 2 now sweeps the low-pass on each note as well as the volume, giving every note a front edge you can hear at speed.\n- EG2/EXT (lpmod) 3.2: how far envelope 2 (EG2, the main envelope generator) lifts the cutoff on each note. Raise it for a more percussive, plucked line.\n- ATTACK TIME (eg2) 0.4 · 7 ms: near instant, so the edge lands on the beat.\n- DECAY TIME 5.2 · 350 ms\n- SUSTAIN LEVEL 7.5: the brightness falls back over about a third of a second and settles a little lower while the note holds.\n- RELEASE TIME (eg2) 2.4 · 170 ms: short, so fast notes stay separate.\n- VOLUME 8.5: overall output level.\n- Listen for: a quick bright “tah” at the start of each note. Play a fast run with EG2/EXT at 0 and hear the notes run together.",
           "set": {
             "lpmod.eg2": 3.2,
             "eg2.attack": 0.4,
@@ -3490,7 +3490,7 @@
         {
           "title": "A little vibrato",
           "module": "mod",
-          "why": "A light vibrato, shallow and about five cycles a second. It only shows on the long notes, which is where a player would use it. MG/T.EXT 1.2 (pitch).\n- WAVE FORM (mg) 5 · triangle: MG, the modulation generator, is Korg’s name for the LFO (low-frequency oscillator). Five to six cycles a second is about what a hand does.\n- FREQUENCY 7.2 · 4.86 Hz\n- MG/T.EXT (fmod) 1.2: the vibrato depth on both oscillators. Keep it under about 2 or it stops sounding like a player.\n- Listen for: long notes waver gently while short ones barely show it. Raise MG/T.EXT to 4 to hear it turn into a warble.",
+          "why": "A light vibrato, shallow and about five cycles a second. It only shows on the long notes, which is where a player would use it. MG/T.EXT 1.2 (pitch).\n- WAVE FORM (mg) 5 · triangle\n- FREQUENCY 7.2 · 4.86 Hz: MG, the modulation generator, is Korg’s name for the LFO (low-frequency oscillator). Five to six cycles a second is about what a hand does.\n- MG/T.EXT (fmod) 1.2: the vibrato depth on both oscillators. Keep it under about 2 or it stops sounding like a player.\n- Listen for: long notes waver gently while short ones barely show it. Raise MG/T.EXT to 4 to hear it turn into a warble.",
           "set": {
             "mg.wave": 5,
             "mg.freq": 7.2,
@@ -3600,7 +3600,7 @@
         {
           "title": "A blip of filter on each note",
           "module": "env",
-          "why": "The same envelope now opens the filter briefly on each note, putting a click of brightness on the front. Glide and vibrato stay off so nothing wanders. EG2/EXT 3 (low-pass). MG/T.EXT 0 (pitch).\n- EG2/EXT (lpmod) 3: how far envelope 2 lifts the low-pass cutoff at the start of each note. It is what makes a short note read as a note rather than a click.\n- TIME 0: portamento (glide) off. A slide would spoil the timing this patch depends on.\n- MG/T.EXT (fmod) 0: no modulation generator (Korg’s LFO) on pitch, so no vibrato.\n- Listen for: a brighter tick on the front of each short note. Turn EG2/EXT to 0 and short notes go flat and dull.",
+          "why": "The same envelope now opens the filter briefly on each note, putting a click of brightness on the front. Glide and vibrato stay off so nothing wanders. MG/T.EXT 0 (pitch).\n- EG2/EXT (lpmod) 3: how far envelope 2 lifts the low-pass cutoff at the start of each note. It is what makes a short note read as a note rather than a click.\n- TIME 0: portamento (glide) off. A slide would spoil the timing this patch depends on.\n- MG/T.EXT (fmod) 0: no modulation generator (Korg’s LFO) on pitch, so no vibrato.\n- Listen for: a brighter tick on the front of each short note. Turn EG2/EXT to 0 and short notes go flat and dull.",
           "set": {
             "lpmod.eg2": 3,
             "porta.time": 0,
@@ -3696,7 +3696,7 @@
         {
           "title": "Sung, not struck",
           "module": "amp",
-          "why": "Envelope 2 lets the notes sing: a short fade in, a high sustain so they hold their length, and a release short enough to keep the leaps separate. EG2/EXT 1.8 (low-pass).\n- ATTACK TIME (eg2) 1.6 · 18 ms: envelope 2 (EG2, envelope generator) opens the VCA, the voltage-controlled amplifier. A very short fade in that softens the start.\n- DECAY TIME 5.6 · 500 ms\n- SUSTAIN LEVEL 8.5: a slight settle, then each note stays near full for its length.\n- RELEASE TIME (eg2) 2.8 · 220 ms: short enough that octave leaps stay distinct.\n- EG2/EXT (lpmod) 1.8: envelope 2 lifts the cutoff a little at the start of each note, for slight brightness on the front.\n- VOLUME 8: overall output level.\n- Listen for: long notes staying full rather than fading, and a clean gap before each leap.",
+          "why": "Envelope 2 lets the notes sing: a short fade in, a high sustain so they hold their length, and a release short enough to keep the leaps separate.\n- ATTACK TIME (eg2) 1.6 · 18 ms: envelope 2 (EG2, envelope generator) opens the VCA, the voltage-controlled amplifier. A very short fade in that softens the start.\n- DECAY TIME 5.6 · 500 ms\n- SUSTAIN LEVEL 8.5: a slight settle, then each note stays near full for its length.\n- RELEASE TIME (eg2) 2.8 · 220 ms: short enough that octave leaps stay distinct.\n- EG2/EXT (lpmod) 1.8: envelope 2 lifts the cutoff a little at the start of each note, for slight brightness on the front.\n- VOLUME 8: overall output level.\n- Listen for: long notes staying full rather than fading, and a clean gap before each leap.",
           "set": {
             "eg2.attack": 1.6,
             "eg2.decay": 5.6,
@@ -3709,7 +3709,7 @@
         {
           "title": "A short glide and a little vibrato",
           "module": "glide",
-          "why": "A short glide rounds the front of each leap, and a light vibrato adds life to held notes. MG/T.EXT 1 (pitch).\n- TIME 1.4: portamento, about a tenth of a second. The pitch slides into each note instead of jumping. Above about 3 it becomes a slide and the leaps lose their snap.\n- WAVE FORM (mg) 5 · triangle: MG, the modulation generator, is Korg’s name for the LFO (low-frequency oscillator). Just over four cycles a second.\n- FREQUENCY 7 · 4.36 Hz\n- MG/T.EXT (fmod) 1: a shallow pitch wobble on both oscillators, only noticeable on held notes.\n- Listen for: play octave jumps and hear a quick scoop into the top note. Hold a note to hear the vibrato.",
+          "why": "A short glide rounds the front of each leap, and a light vibrato adds life to held notes. MG/T.EXT 1 (pitch).\n- TIME 1.4: portamento, about a tenth of a second. The pitch slides into each note instead of jumping. Above about 3 it becomes a slide and the leaps lose their snap.\n- WAVE FORM (mg) 5 · triangle\n- FREQUENCY 7 · 4.36 Hz: MG, the modulation generator, is Korg’s name for the LFO (low-frequency oscillator). Just over four cycles a second.\n- MG/T.EXT (fmod) 1: a shallow pitch wobble on both oscillators, only noticeable on held notes.\n- Listen for: play octave jumps and hear a quick scoop into the top note. Hold a note to hear the vibrato.",
           "set": {
             "porta.time": 1.4,
             "mg.wave": 5,
@@ -3805,7 +3805,7 @@
         {
           "title": "Open the tone as it swells",
           "module": "env",
-          "why": "Envelope 2 now moves the low-pass cutoff a long way as well as the volume. Each chord swells into its brightest moment, then pulls back while held. That shape is the brass. EG2/EXT 5.6 (low-pass).\n- EG2/EXT (lpmod) 5.6: how far envelope 2 (EG2, the main envelope generator) lifts the cutoff above 202 Hz. With ATTACK, this is the brass sound.\n- ATTACK TIME (eg2) 3.2 · 58 ms: the lean into the note. At 0 it is a hard stab; too high and the section sounds like it is waking up.\n- DECAY TIME 5.8 · 590 ms\n- SUSTAIN LEVEL 6: the brightness falls back over about half a second and settles at a middle level while the note is held.\n- RELEASE TIME (eg2) 3 · 250 ms: a short fade after you let go.\n- Listen for: a “bwah” on each note: dark, bright, then mellower. Sweep ATTACK from 0 to 6 to hear the stab turn into a swell.",
+          "why": "Envelope 2 now moves the low-pass cutoff a long way as well as the volume. Each chord swells into its brightest moment, then pulls back while held. That shape is the brass.\n- EG2/EXT (lpmod) 5.6: how far envelope 2 (EG2, the main envelope generator) lifts the cutoff above 202 Hz. With ATTACK, this is the brass sound.\n- ATTACK TIME (eg2) 3.2 · 58 ms: the lean into the note. At 0 it is a hard stab; too high and the section sounds like it is waking up.\n- DECAY TIME 5.8 · 590 ms\n- SUSTAIN LEVEL 6: the brightness falls back over about half a second and settles at a middle level while the note is held.\n- RELEASE TIME (eg2) 3 · 250 ms: a short fade after you let go.\n- Listen for: a “bwah” on each note: dark, bright, then mellower. Sweep ATTACK from 0 to 6 to hear the stab turn into a swell.",
           "set": {
             "lpmod.eg2": 5.6,
             "eg2.attack": 3.2,
@@ -3902,7 +3902,7 @@
         {
           "title": "No envelope at all",
           "module": "amp",
-          "why": "An organ has no attack and no decay: full the instant a key goes down, gone the instant it comes up. Envelope 2 is set to do nothing but switch. HOLD TIME 0, EG2/EXT 0 (low-pass).\n- ATTACK TIME (eg2) 0 · 5 ms: envelope 2 (EG2, envelope generator) opens the VCA, the voltage-controlled amplifier. At 0 the note is there at once.\n- DECAY TIME 10 · 15 s: with sustain at full the decay has nothing to fall to, so its time does not matter. Drop SUSTAIN and held notes fade under your fingers.\n- SUSTAIN LEVEL 10\n- RELEASE TIME (eg2) 1 · 74 ms: the note stops almost as soon as the key comes up. Above about 3 the organ starts to sound like a pad.\n- HOLD TIME 0 · none\n- EG2/EXT (lpmod) 0: no hold, and envelope 2 no longer moves the filter, so the tone is the same for the whole note.\n- Listen for: notes that switch on and off like a light, with a flat level in between.",
+          "why": "An organ has no attack and no decay: full the instant a key goes down, gone the instant it comes up. Envelope 2 is set to do nothing but switch.\n- ATTACK TIME (eg2) 0 · 5 ms: envelope 2 (EG2, envelope generator) opens the VCA, the voltage-controlled amplifier. At 0 the note is there at once.\n- DECAY TIME 10 · 15 s\n- SUSTAIN LEVEL 10: with sustain at full the decay has nothing to fall to, so its time does not matter. Drop SUSTAIN and held notes fade under your fingers.\n- RELEASE TIME (eg2) 1 · 74 ms: the note stops almost as soon as the key comes up. Above about 3 the organ starts to sound like a pad.\n- HOLD TIME 0 · none\n- EG2/EXT (lpmod) 0: no hold, and envelope 2 no longer moves the filter, so the tone is the same for the whole note.\n- Listen for: notes that switch on and off like a light, with a flat level in between.",
           "set": {
             "eg2.attack": 0,
             "eg2.decay": 10,
@@ -3927,7 +3927,7 @@
         {
           "title": "Stand in for the rotating speaker",
           "module": "mod",
-          "why": "A shallow vibrato at around five and a half cycles a second stands in for the rotating speaker. On the hardware this was the only movement a combo organ had, and it stops held notes sounding dead. MG/T.EXT 1.1 (pitch).\n- WAVE FORM (mg) 5 · triangle: MG, the modulation generator, is Korg’s name for the LFO (low-frequency oscillator). A triangle gives a smooth, even wobble.\n- FREQUENCY 7.4 · 5.41 Hz\n- MG/T.EXT (fmod) 1.1: how far the MG moves the pitch of both oscillators. Shallow, so it reads as shimmer rather than wobble.\n- VOLUME 7.5: overall output level.\n- Listen for: hold a note and hear the gentle waver. Turn MG/T.EXT to 0 and the organ goes flat and static.",
+          "why": "A shallow vibrato at around five and a half cycles a second stands in for the rotating speaker. On the hardware this was the only movement a combo organ had, and it stops held notes sounding dead. MG/T.EXT 1.1 (pitch).\n- WAVE FORM (mg) 5 · triangle\n- FREQUENCY 7.4 · 5.41 Hz: MG, the modulation generator, is Korg’s name for the LFO (low-frequency oscillator). A triangle gives a smooth, even wobble.\n- MG/T.EXT (fmod) 1.1: how far the MG moves the pitch of both oscillators. Shallow, so it reads as shimmer rather than wobble.\n- VOLUME 7.5: overall output level.\n- Listen for: hold a note and hear the gentle waver. Turn MG/T.EXT to 0 and the organ goes flat and static.",
           "set": {
             "mg.wave": 5,
             "mg.freq": 7.4,
@@ -4024,7 +4024,7 @@
         {
           "title": "Shape each note like a breath",
           "module": "amp",
-          "why": "Envelope 2 shapes each note like a breath: a moment to get going, a steady tone, and a stop when the air stops. EG2/EXT 2.4 (low-pass).\n- ATTACK TIME (eg2) 3.4 · 67 ms: envelope 2 (EG2, envelope generator) opens the VCA, the voltage-controlled amplifier. A soft start, as a player takes a moment to get a note speaking. Most of what makes it sound blown.\n- DECAY TIME 5.6 · 500 ms\n- SUSTAIN LEVEL 8.5: a gentle settle to a steady level.\n- RELEASE TIME (eg2) 2.8 · 220 ms: short, as a flute stops when the air does.\n- EG2/EXT (lpmod) 2.4: envelope 2 also lifts the low-pass cutoff a little as each note starts, so the breath is brighter at the front.\n- VOLUME 8: overall output level.\n- Listen for: a soft “fff” into each note. Set ATTACK to 0 and it starts like a keyboard rather than a flute.",
+          "why": "Envelope 2 shapes each note like a breath: a moment to get going, a steady tone, and a stop when the air stops.\n- ATTACK TIME (eg2) 3.4 · 67 ms: envelope 2 (EG2, envelope generator) opens the VCA, the voltage-controlled amplifier. A soft start, as a player takes a moment to get a note speaking. Most of what makes it sound blown.\n- DECAY TIME 5.6 · 500 ms\n- SUSTAIN LEVEL 8.5: a gentle settle to a steady level.\n- RELEASE TIME (eg2) 2.8 · 220 ms: short, as a flute stops when the air does.\n- EG2/EXT (lpmod) 2.4: envelope 2 also lifts the low-pass cutoff a little as each note starts, so the breath is brighter at the front.\n- VOLUME 8: overall output level.\n- Listen for: a soft “fff” into each note. Set ATTACK to 0 and it starts like a keyboard rather than a flute.",
           "set": {
             "eg2.attack": 3.4,
             "eg2.decay": 5.6,
@@ -4037,7 +4037,7 @@
         {
           "title": "A shallow vibrato",
           "module": "mod",
-          "why": "A shallow vibrato for the long notes, and a hint of glide between them. MG/T.EXT 1.2 (pitch).\n- WAVE FORM (mg) 5 · triangle: MG, the modulation generator, is Korg’s name for the LFO (low-frequency oscillator). Just over four cycles a second, a natural vibrato speed.\n- FREQUENCY 7 · 4.36 Hz\n- MG/T.EXT (fmod) 1.2: shallow depth, so the vibrato only shows on the long notes, where a flute player would put it.\n- TIME 0.8: a very short portamento (glide), so the pitch slurs slightly into each note.\n- Listen for: long notes wavering gently, and a small scoop between notes in a quick phrase.",
+          "why": "A shallow vibrato for the long notes, and a hint of glide between them. MG/T.EXT 1.2 (pitch).\n- WAVE FORM (mg) 5 · triangle\n- FREQUENCY 7 · 4.36 Hz: MG, the modulation generator, is Korg’s name for the LFO (low-frequency oscillator). Just over four cycles a second, a natural vibrato speed.\n- MG/T.EXT (fmod) 1.2: shallow depth, so the vibrato only shows on the long notes, where a flute player would put it.\n- TIME 0.8: a very short portamento (glide), so the pitch slurs slightly into each note.\n- Listen for: long notes wavering gently, and a small scoop between notes in a quick phrase.",
           "set": {
             "mg.wave": 5,
             "mg.freq": 7,
@@ -4125,7 +4125,7 @@
         {
           "title": "Hold the chord open",
           "module": "amp",
-          "why": "Envelope 2 holds the chord open so it is still sounding when the climb arrives, and lets it die away slowly afterwards.\n- ATTACK TIME (eg2) 5.5 · 320 ms: envelope 2 (EG2, the main envelope generator) opens the VCA, the voltage-controlled amplifier. A third of a second to fade in.\n- DECAY TIME 7 · 1.6 s: full sustain, so the chord stays at full for as long as you hold it and the decay has nowhere to fall.\n- SUSTAIN LEVEL 10\n- RELEASE TIME (eg2) 7.5 · 3.9 s: a long fade after you let go, so it dies away rather than stopping.\n- VOLUME 8.5: overall output level.\n- Listen for: a soft start, a steady hold and a long tail.",
+          "why": "Envelope 2 holds the chord open so it is still sounding when the climb arrives, and lets it die away slowly afterwards.\n- ATTACK TIME (eg2) 5.5 · 320 ms: envelope 2 (EG2, the main envelope generator) opens the VCA, the voltage-controlled amplifier. A third of a second to fade in.\n- DECAY TIME 7 · 1.6 s\n- SUSTAIN LEVEL 10: full sustain, so the chord stays at full for as long as you hold it and the decay has nowhere to fall.\n- RELEASE TIME (eg2) 7.5 · 3.9 s: a long fade after you let go, so it dies away rather than stopping.\n- VOLUME 8.5: overall output level.\n- Listen for: a soft start, a steady hold and a long tail.",
           "set": {
             "eg2.attack": 5.5,
             "eg2.decay": 7,
@@ -4147,7 +4147,7 @@
         {
           "title": "Put envelope 1 in charge of everything",
           "module": "patch",
-          "why": "One cable puts envelope 1 in charge of the pitch and both filters at once, so the held chord rises in pitch and brightness together. EG 1 OUT → TOTAL: carries envelope 1 into TOTAL, which replaces the modulation generator (Korg’s LFO) in every MG/T.EXT knob. Those knobs now set how far envelope 1 moves each thing. MG/T.EXT 2.2 (pitch). MG/T.EXT 3.6 (high-pass). MG/T.EXT 5.4 (low-pass).\n- MG/T.EXT (fmod) 2.2: the pitch rise. Keep it small: about half a semitone is enough to unsettle a held chord.\n- MG/T.EXT (hpmod) 3.6: the high-pass rises too, so the sound thins as it brightens, a lift rather than just an opening.\n- MG/T.EXT (lpmod) 5.4: the largest of the three moves, and the one you hear most.\n- Patch EG 1 OUT to TOTAL input\n- Listen for: hold a key. Half a second of stillness, then pitch and brightness climb together over most of a second and stay up until you let go.",
+          "why": "One cable puts envelope 1 in charge of the pitch and both filters at once, so the held chord rises in pitch and brightness together. EG 1 OUT → TOTAL: carries envelope 1 into TOTAL, which replaces the modulation generator (Korg’s LFO) in every MG/T.EXT knob. Those knobs now set how far envelope 1 moves each thing. MG/T.EXT 2.2 (pitch).\n- MG/T.EXT (fmod) 2.2: the pitch rise. Keep it small: about half a semitone is enough to unsettle a held chord.\n- MG/T.EXT (hpmod) 3.6: the high-pass rises too, so the sound thins as it brightens, a lift rather than just an opening.\n- MG/T.EXT (lpmod) 5.4: the largest of the three moves, and the one you hear most.\n- Patch EG 1 OUT to TOTAL input\n- Listen for: hold a key. Half a second of stillness, then pitch and brightness climb together over most of a second and stay up until you let go.",
           "set": {
             "fmod.mg": 2.2,
             "hpmod.mg": 3.6,
@@ -4235,7 +4235,7 @@
         {
           "title": "Fade up out of nothing",
           "module": "amp",
-          "why": "Envelope 2 fades the drone up out of nothing and lets it take far longer to leave.\n- ATTACK TIME (eg2) 7.6 · 1.5 s: envelope 2 (EG2, envelope generator) opens the VCA, the voltage-controlled amplifier. A second and a half to appear; any faster and it announces itself.\n- DECAY TIME 7.5 · 2.3 s: full sustain, so the drone holds at full level for as long as the key is down.\n- SUSTAIN LEVEL 10\n- RELEASE TIME (eg2) 9 · 9.8 s: nearly ten seconds to fade after you let go, so it never quite ends.\n- VOLUME 9: overall output level.\n- Listen for: press a key and hear the drone rise slowly; let go and time the fade.",
+          "why": "Envelope 2 fades the drone up out of nothing and lets it take far longer to leave.\n- ATTACK TIME (eg2) 7.6 · 1.5 s: envelope 2 (EG2, envelope generator) opens the VCA, the voltage-controlled amplifier. A second and a half to appear; any faster and it announces itself.\n- DECAY TIME 7.5 · 2.3 s\n- SUSTAIN LEVEL 10: full sustain, so the drone holds at full level for as long as the key is down.\n- RELEASE TIME (eg2) 9 · 9.8 s: nearly ten seconds to fade after you let go, so it never quite ends.\n- VOLUME 9: overall output level.\n- Listen for: press a key and hear the drone rise slowly; let go and time the fade.",
           "set": {
             "eg2.attack": 7.6,
             "eg2.decay": 7.5,
@@ -4247,7 +4247,7 @@
         {
           "title": "Move the band, very slowly",
           "module": "mod",
-          "why": "One very slow modulation generator moves both filters, so the band the drone sits in is never quite the same twice. MG/T.EXT 3.6 (low-pass). MG/T.EXT 2 (high-pass).\n- WAVE FORM (mg) 5 · triangle: MG, the modulation generator, is Korg’s name for the LFO (low-frequency oscillator). One cycle takes about five seconds. Keep it well under one cycle a second.\n- FREQUENCY 1.4 · 0.21 Hz\n- MG/T.EXT (lpmod) 3.6: how far the MG opens and closes the top edge. This is most of the life in the drone.\n- MG/T.EXT (hpmod) 2: the bottom edge moves with it, by less.\n- Listen for: hold a note for twenty seconds and hear the drone brighten and darken, far too slowly to sound like an effect.",
+          "why": "One very slow modulation generator moves both filters, so the band the drone sits in is never quite the same twice.\n- WAVE FORM (mg) 5 · triangle\n- FREQUENCY 1.4 · 0.21 Hz: MG, the modulation generator, is Korg’s name for the LFO (low-frequency oscillator). One cycle takes about five seconds. Keep it well under one cycle a second.\n- MG/T.EXT (lpmod) 3.6: how far the MG opens and closes the top edge. This is most of the life in the drone.\n- MG/T.EXT (hpmod) 2: the bottom edge moves with it, by less.\n- Listen for: hold a note for twenty seconds and hear the drone brighten and darken, far too slowly to sound like an effect.",
           "set": {
             "mg.wave": 5,
             "mg.freq": 1.4,
@@ -4338,7 +4338,7 @@
         {
           "title": "Swell the chord",
           "module": "amp",
-          "why": "Envelope 2 swells the chord in, holds it at full and lets it fade slowly. It also moves the upper edge of the vowel a little. EG2/EXT 2.6 (low-pass).\n- ATTACK TIME (eg2) 6.8 · 840 ms: envelope 2 (EG2, envelope generator) opens the VCA, the voltage-controlled amplifier. Nearly a second to arrive.\n- HOLD TIME 5 · 370 ms: keeps envelope 2 at full before the decay, so the chord does not begin to sink the moment it arrives.\n- DECAY TIME 7 · 1.6 s\n- SUSTAIN LEVEL 8.5: a slow, small drop to a high level.\n- RELEASE TIME (eg2) 7.5 · 3.9 s: a long fade after you let go.\n- EG2/EXT (lpmod) 2.6: envelope 2 lifts the low-pass cutoff as the note swells, so the upper edge opens with the volume.\n- VOLUME 9: overall output level.\n- Listen for: the voice fading in and getting slightly brighter as it arrives.",
+          "why": "Envelope 2 swells the chord in, holds it at full and lets it fade slowly. It also moves the upper edge of the vowel a little.\n- ATTACK TIME (eg2) 6.8 · 840 ms: envelope 2 (EG2, envelope generator) opens the VCA, the voltage-controlled amplifier. Nearly a second to arrive.\n- HOLD TIME 5 · 370 ms: keeps envelope 2 at full before the decay, so the chord does not begin to sink the moment it arrives.\n- DECAY TIME 7 · 1.6 s\n- SUSTAIN LEVEL 8.5: a slow, small drop to a high level.\n- RELEASE TIME (eg2) 7.5 · 3.9 s: a long fade after you let go.\n- EG2/EXT (lpmod) 2.6: envelope 2 lifts the low-pass cutoff as the note swells, so the upper edge opens with the volume.\n- VOLUME 9: overall output level.\n- Listen for: the voice fading in and getting slightly brighter as it arrives.",
           "set": {
             "eg2.attack": 6.8,
             "eg2.hold": 5,
@@ -4352,7 +4352,7 @@
         {
           "title": "Give the lower edge its own envelope",
           "module": "patch",
-          "why": "This cable gives the lower edge of the vowel its own envelope, so the two edges of the band can move on different timings. EG 1 OUT → CUTOFF FREQ (high-pass): carries envelope 1 (EG1) into the high-pass cutoff socket, replacing envelope 2 as the source for the high-pass EG2/EXT knob. EG2/EXT 4.2 (high-pass).\n- EG2/EXT (hpmod) 4.2: now sets how far envelope 1 lifts the lower edge. This is what makes the vowel change.\n- Patch EG 1 OUT to CUTOFF FREQ (high-pass)\n- Listen for: envelope 1 is still on its fast default (no delay, 3 ms attack), so the lower edge jumps up at once and the voice is thinner from the start. The next step slows it down.",
+          "why": "This cable gives the lower edge of the vowel its own envelope, so the two edges of the band can move on different timings. EG 1 OUT → CUTOFF FREQ (high-pass): carries envelope 1 (EG1) into the high-pass cutoff socket, replacing envelope 2 as the source for the high-pass EG2/EXT knob.\n- EG2/EXT (hpmod) 4.2: now sets how far envelope 1 lifts the lower edge. This is what makes the vowel change.\n- Patch EG 1 OUT to CUTOFF FREQ (high-pass)\n- Listen for: envelope 1 is still on its fast default (no delay, 3 ms attack), so the lower edge jumps up at once and the voice is thinner from the start. The next step slows it down.",
           "set": {
             "hpmod.eg2": 4.2
           },
@@ -4457,7 +4457,7 @@
         {
           "title": "Tune the tracking",
           "module": "mod",
-          "why": "The EG2/EXT knob scales whatever arrives at its socket, which is now the keyboard voltage rather than envelope 2. EG2/EXT 3.5 (low-pass).\n- EG2/EXT (lpmod) 3.5: about an octave of cutoff for an octave of keyboard, so the whistle plays in tune with the oscillator. Lower and it plays flatter intervals than the keys; higher and it plays wider ones.\n- Listen for: play a scale and hear the whistle follow it. Play octaves and nudge the knob until they sound true.",
+          "why": "The EG2/EXT knob scales whatever arrives at its socket, which is now the keyboard voltage rather than envelope 2.\n- EG2/EXT (lpmod) 3.5: about an octave of cutoff for an octave of keyboard, so the whistle plays in tune with the oscillator. Lower and it plays flatter intervals than the keys; higher and it plays wider ones.\n- Listen for: play a scale and hear the whistle follow it. Play octaves and nudge the knob until they sound true.",
           "set": {
             "lpmod.eg2": 3.5
           }
@@ -4530,7 +4530,7 @@
         {
           "title": "A triangle where a kick lives",
           "module": "osc",
-          "why": "A single triangle an octave down. It has a strong fundamental and little else, which is what a kick needs.\n- WAVE FORM (vco1) Triangle\n- SCALE (vco1) 16′: VCO means voltage-controlled oscillator. SCALE is the octave switch in organ-pipe feet; 16′ is an octave below 8′, so the C below middle C lands around 65 Hz, where a kick drum sits. Lower and it disappears on small speakers.\n- WAVE FORM (vco2) Reverse saw: Oscillator 2 stays out of it.\n- VCO1 LEVEL 9: loud, to drive the filter hard in the next step.\n- VCO2 LEVEL 0\n- Listen for: a low, soft hum while the key is held. It is not a drum yet; the envelope comes later.",
+          "why": "A single triangle an octave down. It has a strong fundamental and little else, which is what a kick needs.\n- WAVE FORM (vco1) Triangle\n- SCALE (vco1) 16′: VCO means voltage-controlled oscillator. SCALE is the octave switch in organ-pipe feet; 16′ is an octave below 8′, so the C below middle C lands around 65 Hz, where a kick drum sits. Lower and it disappears on small speakers.\n- WAVE FORM (vco2) Reverse saw\n- VCO1 LEVEL 9: loud, to drive the filter hard in the next step.\n- VCO2 LEVEL 0: Oscillator 2 stays out of it.\n- Listen for: a low, soft hum while the key is held. It is not a drum yet; the envelope comes later.",
           "set": {
             "vco1.wave": "tri",
             "vco1.scale": "16",
@@ -4554,7 +4554,7 @@
         {
           "title": "Put a click on the front",
           "module": "env",
-          "why": "A sweep of the low-pass at the start of each hit gives the beater click. Without it the kick is felt but not heard on a small speaker. EG2/EXT 4.6 (low-pass).\n- EG2/EXT (lpmod) 4.6: how far envelope 2 (EG2, the main envelope generator) lifts the low-pass cutoff on each note. Envelope 2 still has its default high sustain, so for now the filter opens and mostly stays open; the next step shortens it into a click.\n- Listen for: a brighter front on each note. Turn the knob to 0 and the kick sounds muffled.",
+          "why": "A sweep of the low-pass at the start of each hit gives the beater click. Without it the kick is felt but not heard on a small speaker.\n- EG2/EXT (lpmod) 4.6: how far envelope 2 (EG2, the main envelope generator) lifts the low-pass cutoff on each note. Envelope 2 still has its default high sustain, so for now the filter opens and mostly stays open; the next step shortens it into a click.\n- Listen for: a brighter front on each note. Turn the knob to 0 and the kick sounds muffled.",
           "set": {
             "lpmod.eg2": 4.6
           }
@@ -4662,7 +4662,7 @@
         {
           "title": "Strike it",
           "module": "env",
-          "why": "Envelope 2 turns the tone into a strike: all the energy at the front, then gone. EG2/EXT 3 (low-pass).\n- EG2/EXT (lpmod) 3: a short filter sweep that makes the first few milliseconds brighter than the rest.\n- ATTACK TIME (eg2) 0 · 5 ms\n- HOLD TIME 1 · 21 ms: envelope 2 (EG2, envelope generator) opens the VCA, the voltage-controlled amplifier, instantly and holds it at full for about 20 ms.\n- DECAY TIME 4.2 · 160 ms\n- SUSTAIN LEVEL 0: how long it rings. Short is a hammer on an anvil; long is a bin lid.\n- RELEASE TIME (eg2) 2 · 140 ms: a short tail if you let go early.\n- VOLUME 8.5: overall output level.\n- Listen for: a hard clank that dies away fast. Sweep DECAY from 2 to 7 to hear it go from anvil to bin lid.",
+          "why": "Envelope 2 turns the tone into a strike: all the energy at the front, then gone.\n- EG2/EXT (lpmod) 3: a short filter sweep that makes the first few milliseconds brighter than the rest.\n- ATTACK TIME (eg2) 0 · 5 ms: envelope 2 (EG2, envelope generator) opens the VCA, the voltage-controlled amplifier, instantly and holds it at full for about 20 ms.\n- HOLD TIME 1 · 21 ms\n- DECAY TIME 4.2 · 160 ms\n- SUSTAIN LEVEL 0: how long it rings. Short is a hammer on an anvil; long is a bin lid.\n- RELEASE TIME (eg2) 2 · 140 ms: a short tail if you let go early.\n- VOLUME 8.5: overall output level.\n- Listen for: a hard clank that dies away fast. Sweep DECAY from 2 to 7 to hear it go from anvil to bin lid.",
           "set": {
             "lpmod.eg2": 3,
             "eg2.attack": 0,
@@ -4833,7 +4833,7 @@
         {
           "title": "Let it ring out",
           "module": "env",
-          "why": "Envelope 2 lets the wash ring out on its own. With no sustain it fades away whether you hold the key or not.\n- ATTACK TIME (eg2) 0 · 5 ms\n- HOLD TIME 0 · none: envelope 2 (EG2, envelope generator) opens the VCA, the voltage-controlled amplifier, instantly, with no pause at full.\n- DECAY TIME 6.4 · 970 ms\n- SUSTAIN LEVEL 0: about a second to die away. Around 6 is an open hat; higher becomes a crash.\n- RELEASE TIME (eg2) 3.4 · 320 ms: if you let go early the sound fades over a third of a second instead of cutting off.\n- VOLUME 8.5: overall output level.\n- Listen for: a hit that dies away over about a second. Hold the key down and it still fades on its own.",
+          "why": "Envelope 2 lets the wash ring out on its own. With no sustain it fades away whether you hold the key or not.\n- ATTACK TIME (eg2) 0 · 5 ms: envelope 2 (EG2, envelope generator) opens the VCA, the voltage-controlled amplifier, instantly, with no pause at full.\n- HOLD TIME 0 · none\n- DECAY TIME 6.4 · 970 ms\n- SUSTAIN LEVEL 0: about a second to die away. Around 6 is an open hat; higher becomes a crash.\n- RELEASE TIME (eg2) 3.4 · 320 ms: if you let go early the sound fades over a third of a second instead of cutting off.\n- VOLUME 8.5: overall output level.\n- Listen for: a hit that dies away over about a second. Hold the key down and it still fades on its own.",
           "set": {
             "eg2.attack": 0,
             "eg2.hold": 0,
@@ -4846,7 +4846,7 @@
         {
           "title": "Let the shimmer fall",
           "module": "mod",
-          "why": "Envelope 2 now sweeps the high-pass as well, so the ringing band starts higher and drops as the sound dies. That fall is what the ear reads as a cymbal rather than a burst of noise. EG2/EXT 3.6 (high-pass).\n- EG2/EXT (hpmod) 3.6: how far envelope 2 lifts the high-pass cutoff on each hit. The ring starts high and bright and slides down with the decay.\n- Listen for: a shimmer that falls in pitch as it fades. Turn the knob to 0 and the ring stays on one pitch.",
+          "why": "Envelope 2 now sweeps the high-pass as well, so the ringing band starts higher and drops as the sound dies. That fall is what the ear reads as a cymbal rather than a burst of noise.\n- EG2/EXT (hpmod) 3.6: how far envelope 2 lifts the high-pass cutoff on each hit. The ring starts high and bright and slides down with the decay.\n- Listen for: a shimmer that falls in pitch as it fades. Turn the knob to 0 and the ring stays on one pitch.",
           "set": {
             "hpmod.eg2": 3.6
           }
@@ -4945,7 +4945,7 @@
         {
           "title": "Bursts, then tail",
           "module": "env",
-          "why": "Envelope 2 cuts the rattle down to one clap: two or three bursts, then a short tail.\n- ATTACK TIME (eg2) 0 · 5 ms\n- HOLD TIME 0 · none: envelope 2 (EG2, envelope generator) opens the VCA, the voltage-controlled amplifier, instantly.\n- DECAY TIME 4.4 · 190 ms\n- SUSTAIN LEVEL 0: how many bursts get through before the amplifier closes. This sets the size of the clap.\n- RELEASE TIME (eg2) 3.2 · 280 ms: the tail after the last burst. It is what makes the clap sound like it happened in a room.\n- VOLUME 9: overall output level.\n- Listen for: a clap with a slight flutter at the front. Sweep DECAY and hear more or fewer bursts get through.",
+          "why": "Envelope 2 cuts the rattle down to one clap: two or three bursts, then a short tail.\n- ATTACK TIME (eg2) 0 · 5 ms: envelope 2 (EG2, envelope generator) opens the VCA, the voltage-controlled amplifier, instantly.\n- HOLD TIME 0 · none\n- DECAY TIME 4.4 · 190 ms\n- SUSTAIN LEVEL 0: how many bursts get through before the amplifier closes. This sets the size of the clap.\n- RELEASE TIME (eg2) 3.2 · 280 ms: the tail after the last burst. It is what makes the clap sound like it happened in a room.\n- VOLUME 9: overall output level.\n- Listen for: a clap with a slight flutter at the front. Sweep DECAY and hear more or fewer bursts get through.",
           "set": {
             "eg2.attack": 0,
             "eg2.hold": 0,
@@ -5053,7 +5053,7 @@
         {
           "title": "Short and round",
           "module": "amp",
-          "why": "Envelope 2 makes it a drum: an instant hit, a decay of a few hundred milliseconds and no sustain.\n- ATTACK TIME (eg2) 0 · 5 ms\n- HOLD TIME 0.8 · 18 ms: envelope 2 (EG2) opens the VCA, the voltage-controlled amplifier, instantly and holds it at full for a moment.\n- DECAY TIME 5 · 300 ms\n- SUSTAIN LEVEL 0: the length of the hit. Longer turns the tom into a timpani.\n- RELEASE TIME (eg2) 3.4 · 320 ms: carries the tail past the end of the very short notes in the phrase, which is where the pitch fall happens.\n- VOLUME 9: overall output level.\n- Listen for: a round “doom” that bends down as it fades. Play a quick run down the keyboard for a tom fill.",
+          "why": "Envelope 2 makes it a drum: an instant hit, a decay of a few hundred milliseconds and no sustain.\n- ATTACK TIME (eg2) 0 · 5 ms: envelope 2 (EG2) opens the VCA, the voltage-controlled amplifier, instantly and holds it at full for a moment.\n- HOLD TIME 0.8 · 18 ms\n- DECAY TIME 5 · 300 ms\n- SUSTAIN LEVEL 0: the length of the hit. Longer turns the tom into a timpani.\n- RELEASE TIME (eg2) 3.4 · 320 ms: carries the tail past the end of the very short notes in the phrase, which is where the pitch fall happens.\n- VOLUME 9: overall output level.\n- Listen for: a round “doom” that bends down as it fades. Play a quick run down the keyboard for a tom fill.",
           "set": {
             "eg2.attack": 0,
             "eg2.hold": 0.8,
@@ -5138,7 +5138,7 @@
         {
           "title": "Ten milliseconds",
           "module": "env",
-          "why": "Envelope 2 cuts each note to about ten milliseconds: too short to hear a pitch, only the ring of the filter, which the ear reads as wood.\n- ATTACK TIME (eg2) 0 · 5 ms\n- HOLD TIME 0 · none: envelope 2 (EG2, envelope generator) opens the VCA, the voltage-controlled amplifier, instantly.\n- DECAY TIME 1.3 · 13 ms\n- SUSTAIN LEVEL 0: about as short as it usefully goes. Anything above about 2 and it stops being a click and becomes a blip.\n- RELEASE TIME (eg2) 1.4 · 94 ms: just long enough for the filter to stop ringing.\n- VOLUME 9.5: overall output level.\n- Listen for: a dry “tok”. Sweep the low-pass CUTOFF between 5 and 8 to move from woodblock to rimshot.",
+          "why": "Envelope 2 cuts each note to about ten milliseconds: too short to hear a pitch, only the ring of the filter, which the ear reads as wood.\n- ATTACK TIME (eg2) 0 · 5 ms: envelope 2 (EG2, envelope generator) opens the VCA, the voltage-controlled amplifier, instantly.\n- HOLD TIME 0 · none\n- DECAY TIME 1.3 · 13 ms\n- SUSTAIN LEVEL 0: about as short as it usefully goes. Anything above about 2 and it stops being a click and becomes a blip.\n- RELEASE TIME (eg2) 1.4 · 94 ms: just long enough for the filter to stop ringing.\n- VOLUME 9.5: overall output level.\n- Listen for: a dry “tok”. Sweep the low-pass CUTOFF between 5 and 8 to move from woodblock to rimshot.",
           "set": {
             "eg2.attack": 0,
             "eg2.hold": 0,
@@ -5219,7 +5219,7 @@
         {
           "title": "Throw the filter open and drop it",
           "module": "env",
-          "why": "A large amount of envelope 2 on the cutoff throws the filter wide open for the first few milliseconds and drops it several octaves as it falls, closing within about a tenth of a second. The crack and the thump are the same sound at two ends of that sweep. EG2/EXT 8 (low-pass).\n- EG2/EXT (lpmod) 8: how far envelope 2 (EG2, the main envelope generator) lifts the cutoff. Turn it down and you are left with a dull thud.\n- ATTACK TIME (eg2) 0 · 5 ms\n- HOLD TIME 0.6 · 15 ms: instant, and held at full for a moment so the crack has some length.\n- DECAY TIME 5.4 · 420 ms\n- SUSTAIN LEVEL 0: how fast the sweep falls, and so how fast the shot is over. Envelope 2 also runs the VCA (voltage-controlled amplifier), so the volume falls with it.\n- Listen for: a bright crack sliding down into a low thud.",
+          "why": "A large amount of envelope 2 on the cutoff throws the filter wide open for the first few milliseconds and drops it several octaves as it falls, closing within about a tenth of a second. The crack and the thump are the same sound at two ends of that sweep.\n- EG2/EXT (lpmod) 8: how far envelope 2 (EG2, the main envelope generator) lifts the cutoff. Turn it down and you are left with a dull thud.\n- ATTACK TIME (eg2) 0 · 5 ms: instant, and held at full for a moment so the crack has some length.\n- HOLD TIME 0.6 · 15 ms\n- DECAY TIME 5.4 · 420 ms\n- SUSTAIN LEVEL 0: how fast the sweep falls, and so how fast the shot is over. Envelope 2 also runs the VCA (voltage-controlled amplifier), so the volume falls with it.\n- Listen for: a bright crack sliding down into a low thud.",
           "set": {
             "lpmod.eg2": 8,
             "eg2.attack": 0,
@@ -5311,7 +5311,7 @@
         {
           "title": "Hold the note open",
           "module": "amp",
-          "why": "Envelope 2 holds the note fully open, so the alarm runs for as long as the key is held and the switching can do all the work.\n- ATTACK TIME (eg2) 0 · 5 ms: envelope 2 (EG2, envelope generator) opens the VCA, the voltage-controlled amplifier, instantly.\n- DECAY TIME 6 · 690 ms: full sustain, so the level never drops while you hold.\n- SUSTAIN LEVEL 10\n- RELEASE TIME (eg2) 1.6 · 110 ms: stops quickly when you let go.\n- VOLUME 7.5: overall output level.\n- Listen for: a flat, constant tone for as long as you hold the key.",
+          "why": "Envelope 2 holds the note fully open, so the alarm runs for as long as the key is held and the switching can do all the work.\n- ATTACK TIME (eg2) 0 · 5 ms: envelope 2 (EG2, envelope generator) opens the VCA, the voltage-controlled amplifier, instantly.\n- DECAY TIME 6 · 690 ms\n- SUSTAIN LEVEL 10: full sustain, so the level never drops while you hold.\n- RELEASE TIME (eg2) 1.6 · 110 ms: stops quickly when you let go.\n- VOLUME 7.5: overall output level.\n- Listen for: a flat, constant tone for as long as you hold the key.",
           "set": {
             "eg2.attack": 0,
             "eg2.decay": 6,
@@ -5504,7 +5504,7 @@
         {
           "title": "Plink",
           "module": "env",
-          "why": "Envelope 2 cuts the whistle short. The whole drip is over before you can hear it as a note.\n- ATTACK TIME (eg2) 0 · 5 ms\n- HOLD TIME 0 · none: envelope 2 (EG2, envelope generator) opens the VCA, the voltage-controlled amplifier, instantly.\n- DECAY TIME 4.2 · 160 ms\n- SUSTAIN LEVEL 0: the length of each drip. Longer and it becomes a plucked note rather than water.\n- RELEASE TIME (eg2) 2.4 · 170 ms: a short tail if you let go early.\n- VOLUME 9.5: overall output level.\n- Listen for: a “plink” on each key. The ring sits at the same pitch whichever key you play; the next two steps vary it.",
+          "why": "Envelope 2 cuts the whistle short. The whole drip is over before you can hear it as a note.\n- ATTACK TIME (eg2) 0 · 5 ms: envelope 2 (EG2, envelope generator) opens the VCA, the voltage-controlled amplifier, instantly.\n- HOLD TIME 0 · none\n- DECAY TIME 4.2 · 160 ms\n- SUSTAIN LEVEL 0: the length of each drip. Longer and it becomes a plucked note rather than water.\n- RELEASE TIME (eg2) 2.4 · 170 ms: a short tail if you let go early.\n- VOLUME 9.5: overall output level.\n- Listen for: a “plink” on each key. The ring sits at the same pitch whichever key you play; the next two steps vary it.",
           "set": {
             "eg2.attack": 0,
             "eg2.hold": 0,
@@ -5527,7 +5527,7 @@
         {
           "title": "Move the ring between drips",
           "module": "mod",
-          "why": "The sample and hold now moves the cutoff, and so the pitch of the ring, between one drip and the next. S&H OUT → CUTOFF FREQ (low-pass): carries the stepped voltage to the low-pass cutoff socket, where it takes envelope 2’s place at the EG2/EXT knob. With nothing at its input the S&H reads noise, so each step is random. EG2/EXT 3.2 (low-pass).\n- EG2/EXT (lpmod) 3.2: how far the S&H moves the ringing pitch. A little sounds like a tap; a lot sounds like a cave.\n- Patch S&H OUT to CUTOFF FREQ (low-pass)\n- Listen for: tap the key every so often and each plink lands on whatever pitch the S&H is holding. Play quickly and you catch the same pitch twice.",
+          "why": "The sample and hold now moves the cutoff, and so the pitch of the ring, between one drip and the next. S&H OUT → CUTOFF FREQ (low-pass): carries the stepped voltage to the low-pass cutoff socket, where it takes envelope 2’s place at the EG2/EXT knob. With nothing at its input the S&H reads noise, so each step is random.\n- EG2/EXT (lpmod) 3.2: how far the S&H moves the ringing pitch. A little sounds like a tap; a lot sounds like a cave.\n- Patch S&H OUT to CUTOFF FREQ (low-pass)\n- Listen for: tap the key every so often and each plink lands on whatever pitch the S&H is holding. Play quickly and you catch the same pitch twice.",
           "set": {
             "lpmod.eg2": 3.2
           },
@@ -5628,7 +5628,7 @@
         {
           "title": "Run it continuously",
           "module": "amp",
-          "why": "Envelope 2 lets the engine run: full sustain, so it idles for as long as the key is down rather than starting again with each press.\n- ATTACK TIME (eg2) 3 · 50 ms: envelope 2 (EG2, envelope generator) opens the VCA, the voltage-controlled amplifier. A short fade in so the engine does not click on.\n- DECAY TIME 6 · 690 ms: full sustain, so the level never drops while you hold.\n- SUSTAIN LEVEL 10\n- RELEASE TIME (eg2) 4.4 · 590 ms: the engine winds down over about half a second when you let go.\n- VOLUME 8.5: overall output level.\n- Listen for: hold a key for a steady idle. Turn the MG FREQUENCY knob while holding to rev it up and down.",
+          "why": "Envelope 2 lets the engine run: full sustain, so it idles for as long as the key is down rather than starting again with each press.\n- ATTACK TIME (eg2) 3 · 50 ms: envelope 2 (EG2, envelope generator) opens the VCA, the voltage-controlled amplifier. A short fade in so the engine does not click on.\n- DECAY TIME 6 · 690 ms\n- SUSTAIN LEVEL 10: full sustain, so the level never drops while you hold.\n- RELEASE TIME (eg2) 4.4 · 590 ms: the engine winds down over about half a second when you let go.\n- VOLUME 8.5: overall output level.\n- Listen for: hold a key for a steady idle. Turn the MG FREQUENCY knob while holding to rev it up and down.",
           "set": {
             "eg2.attack": 3,
             "eg2.decay": 6,
@@ -5828,7 +5828,7 @@
         {
           "title": "Jump the band about",
           "module": "mod",
-          "why": "The sample and hold (S&H), clocked fast, now throws the lower edge of the band around. That is the sound of a dial being swept between stations. MG OUT (pulse) → CLOCK: MG, the modulation generator, is Korg’s name for the LFO (low-frequency oscillator). Its pulse tells the S&H when to take a new reading; with nothing at its input it reads noise. S&H OUT → CUTOFF FREQ (high-pass): the random steps go to the high-pass cutoff socket, taking envelope 2’s place at that section’s EG2/EXT knob. EG2/EXT 4.6 (high-pass).\n- FREQUENCY 8.6 · 10 Hz\n- WAVE FORM (mg) 5 · triangle: ten jumps a second. Slow it right down and you hear each position as a separate squeal.\n- EG2/EXT (hpmod) 4.6: how wildly the dial swings.\n- Patch MG OUT (pulse) to CLOCK input\n- Patch S&H OUT to CUTOFF FREQ (high-pass)\n- Listen for: the whistle chattering to a new pitch ten times a second.",
+          "why": "The sample and hold (S&H), clocked fast, now throws the lower edge of the band around. That is the sound of a dial being swept between stations. MG OUT (pulse) → CLOCK: MG, the modulation generator, is Korg’s name for the LFO (low-frequency oscillator). Its pulse tells the S&H when to take a new reading; with nothing at its input it reads noise. S&H OUT → CUTOFF FREQ (high-pass): the random steps go to the high-pass cutoff socket, taking envelope 2’s place at that section’s EG2/EXT knob.\n- FREQUENCY 8.6 · 10 Hz\n- WAVE FORM (mg) 5 · triangle: ten jumps a second. Slow it right down and you hear each position as a separate squeal.\n- EG2/EXT (hpmod) 4.6: how wildly the dial swings.\n- Patch MG OUT (pulse) to CLOCK input\n- Patch S&H OUT to CUTOFF FREQ (high-pass)\n- Listen for: the whistle chattering to a new pitch ten times a second.",
           "set": {
             "mg.freq": 8.6,
             "mg.wave": 5,
@@ -5842,7 +5842,7 @@
         {
           "title": "Hold it",
           "module": "amp",
-          "why": "Envelope 2 holds the radio on while a key is down, so the chattering does the work.\n- ATTACK TIME (eg2) 1.5 · 16 ms: envelope 2 (EG2, envelope generator) opens the VCA, the voltage-controlled amplifier, with a very short fade in.\n- DECAY TIME 6 · 690 ms: full sustain, so the level never drops while you hold.\n- SUSTAIN LEVEL 10\n- RELEASE TIME (eg2) 3 · 250 ms: a short fade when you let go.\n- VOLUME 8.5: overall output level.\n- Listen for: a steady wash of chattering static. Raise VCO1 LEVEL while holding and the station comes up through it.",
+          "why": "Envelope 2 holds the radio on while a key is down, so the chattering does the work.\n- ATTACK TIME (eg2) 1.5 · 16 ms: envelope 2 (EG2, envelope generator) opens the VCA, the voltage-controlled amplifier, with a very short fade in.\n- DECAY TIME 6 · 690 ms\n- SUSTAIN LEVEL 10: full sustain, so the level never drops while you hold.\n- RELEASE TIME (eg2) 3 · 250 ms: a short fade when you let go.\n- VOLUME 8.5: overall output level.\n- Listen for: a steady wash of chattering static. Raise VCO1 LEVEL while holding and the station comes up through it.",
           "set": {
             "eg2.attack": 1.5,
             "eg2.decay": 6,
@@ -5935,7 +5935,7 @@
         {
           "title": "Open and shut",
           "module": "env",
-          "why": "Envelope 2 now sweeps the low-pass open and shut on each note, arriving and going in about a tenth of a second. That fast shut is the whole sound. EG2/EXT 4.6 (low-pass).\n- EG2/EXT (lpmod) 4.6: how far envelope 2 (EG2, the main envelope generator) lifts the cutoff. It sets how bright the front of each pluck is.\n- ATTACK TIME (eg2) 0 · 5 ms\n- HOLD TIME 0 · none: the envelope reaches full at once, so the brightness lands on the beat.\n- DECAY TIME 4 · 130 ms\n- SUSTAIN LEVEL 0: the length of the pluck, and the most important control here. Past about 5 it becomes a short note. Envelope 2 also runs the VCA (voltage-controlled amplifier), so the note dies on its own.\n- Listen for: a woody “tok” on each key. Sweep DECAY from 3 to 6 to hear pluck turn into note.",
+          "why": "Envelope 2 now sweeps the low-pass open and shut on each note, arriving and going in about a tenth of a second. That fast shut is the whole sound.\n- EG2/EXT (lpmod) 4.6: how far envelope 2 (EG2, the main envelope generator) lifts the cutoff. It sets how bright the front of each pluck is.\n- ATTACK TIME (eg2) 0 · 5 ms: the envelope reaches full at once, so the brightness lands on the beat.\n- HOLD TIME 0 · none\n- DECAY TIME 4 · 130 ms\n- SUSTAIN LEVEL 0: the length of the pluck, and the most important control here. Past about 5 it becomes a short note. Envelope 2 also runs the VCA (voltage-controlled amplifier), so the note dies on its own.\n- Listen for: a woody “tok” on each key. Sweep DECAY from 3 to 6 to hear pluck turn into note.",
           "set": {
             "lpmod.eg2": 4.6,
             "eg2.attack": 0,
@@ -6035,7 +6035,7 @@
         {
           "title": "The bow takes hold",
           "module": "env",
-          "why": "The bow takes hold: the note arrives and brightens together over about a third of a second, rather than switching on. EG2/EXT 3.2 (low-pass).\n- EG2/EXT (lpmod) 3.2: the same envelope opens the low-pass, so the tone brightens as the note arrives. Keep it in step with the attack.\n- ATTACK TIME (eg2) 5.5 · 320 ms: envelope 2 (EG2, envelope generator) opens the VCA, the voltage-controlled amplifier. This is the bow, and what separates a string from an organ; at 0 the patch loses the whole idea.\n- HOLD TIME 0 · none\n- DECAY TIME 6 · 690 ms\n- SUSTAIN LEVEL 8: a slight settle after the peak, then a steady level while bowing.\n- RELEASE TIME (eg2) 4.6 · 660 ms: the note dies away over about two thirds of a second after you let go.\n- Listen for: each note swelling in and getting brighter as it arrives.",
+          "why": "The bow takes hold: the note arrives and brightens together over about a third of a second, rather than switching on.\n- EG2/EXT (lpmod) 3.2: the same envelope opens the low-pass, so the tone brightens as the note arrives. Keep it in step with the attack.\n- ATTACK TIME (eg2) 5.5 · 320 ms: envelope 2 (EG2, envelope generator) opens the VCA, the voltage-controlled amplifier. This is the bow, and what separates a string from an organ; at 0 the patch loses the whole idea.\n- HOLD TIME 0 · none\n- DECAY TIME 6 · 690 ms\n- SUSTAIN LEVEL 8: a slight settle after the peak, then a steady level while bowing.\n- RELEASE TIME (eg2) 4.6 · 660 ms: the note dies away over about two thirds of a second after you let go.\n- Listen for: each note swelling in and getting brighter as it arrives.",
           "set": {
             "lpmod.eg2": 3.2,
             "eg2.attack": 5.5,
@@ -6048,7 +6048,7 @@
         {
           "title": "Never quite steady",
           "module": "mod",
-          "why": "A slow triangle on the pitch, kept small, so the note is never quite steady, as with a real player. MG/T.EXT 1.2 (pitch).\n- WAVE FORM (mg) 5 · triangle: MG, the modulation generator, is Korg’s name for the LFO (low-frequency oscillator). At 1.65 Hz this is slower than a player’s vibrato, which is around 5 to 6 Hz; turn FREQUENCY up to about 7.4 for that.\n- FREQUENCY 5.2 · 1.65 Hz\n- MG/T.EXT (fmod) 1.2: the depth, which decides whether it sounds human or seasick. Under about 2 it sounds played; over it, mechanical.\n- Listen for: a gentle waver in pitch on long notes.",
+          "why": "A slow triangle on the pitch, kept small, so the note is never quite steady, as with a real player. MG/T.EXT 1.2 (pitch).\n- WAVE FORM (mg) 5 · triangle\n- FREQUENCY 5.2 · 1.65 Hz: MG, the modulation generator, is Korg’s name for the LFO (low-frequency oscillator). At 1.65 Hz this is slower than a player’s vibrato, which is around 5 to 6 Hz; turn FREQUENCY up to about 7.4 for that.\n- MG/T.EXT (fmod) 1.2: the depth, which decides whether it sounds human or seasick. Under about 2 it sounds played; over it, mechanical.\n- Listen for: a gentle waver in pitch on long notes.",
           "set": {
             "mg.wave": 5,
             "mg.freq": 5.2,
@@ -6145,7 +6145,7 @@
         {
           "title": "Fade in, fade out",
           "module": "env",
-          "why": "An attack of about a second and a release of about four turn it into a pad. A small amount of envelope 2 on the low-pass makes each note brighten slightly as it arrives. EG2/EXT 2 (low-pass).\n- ATTACK TIME (eg2) 7 · 970 ms: envelope 2 (EG2, envelope generator) opens the VCA, the voltage-controlled amplifier. About a second to fade in.\n- HOLD TIME 0 · none\n- DECAY TIME 7 · 1.6 s\n- SUSTAIN LEVEL 8: a slow settle to a steady level.\n- RELEASE TIME (eg2) 7.5 · 3.9 s: the fade after you let go, long enough for one note to overlap the start of the next.\n- EG2/EXT (lpmod) 2: a little brightness that rises with the fade in.\n- VOLUME 7: overall output level.\n- Listen for: notes that swell in and hang on long after you let go.",
+          "why": "An attack of about a second and a release of about four turn it into a pad. A small amount of envelope 2 on the low-pass makes each note brighten slightly as it arrives.\n- ATTACK TIME (eg2) 7 · 970 ms: envelope 2 (EG2, envelope generator) opens the VCA, the voltage-controlled amplifier. About a second to fade in.\n- HOLD TIME 0 · none\n- DECAY TIME 7 · 1.6 s\n- SUSTAIN LEVEL 8: a slow settle to a steady level.\n- RELEASE TIME (eg2) 7.5 · 3.9 s: the fade after you let go, long enough for one note to overlap the start of the next.\n- EG2/EXT (lpmod) 2: a little brightness that rises with the fade in.\n- VOLUME 7: overall output level.\n- Listen for: notes that swell in and hang on long after you let go.",
           "set": {
             "eg2.attack": 7,
             "eg2.hold": 0,
@@ -7286,7 +7286,7 @@
         {
           "title": "One square wave, on its own",
           "module": "osc",
-          "why": "A clarinet is a pipe stopped at one end, so it makes mostly odd harmonics, which is exactly what a square wave is. One oscillator does the whole job. WAVE FORM (osc 1) Pulse, PW 0.8. SCALE (osc 1) 8′.\n- WAVE FORM (vco1) Pulse\n- PW 0.8: PW is pulse width. At 0 the wave is an exact square, the most hollow; nudged to 0.8 it is just off symmetrical, which stops it sounding like a test tone. Past about 3 the even harmonics come in and it turns nasal, more oboe than clarinet.\n- SCALE (vco1) 8′: SCALE is Korg’s octave switch, in organ-pipe feet.\n- VCO1 LEVEL 8.5\n- VCO2 LEVEL 0: one VCO (voltage-controlled oscillator) only. Oscillator 2’s wave is set to Square, but its level is at 0 so it is not heard.\n- WAVE FORM (vco2) Square\n- Listen for: a hollow, woody buzz.",
+          "why": "A clarinet is a pipe stopped at one end, so it makes mostly odd harmonics, which is exactly what a square wave is. One oscillator does the whole job. WAVE FORM (osc 1) Pulse, PW 0.8. SCALE (osc 1) 8′.\n- WAVE FORM (vco1) Pulse\n- PW 0.8\n- SCALE (vco1) 8′: SCALE is Korg’s octave switch, in organ-pipe feet.\n- VCO1 LEVEL 8.5\n- VCO2 LEVEL 0: one VCO (voltage-controlled oscillator) only. Oscillator 2’s wave is set to Square, but its level is at 0 so it is not heard.\n- WAVE FORM (vco2) Square: PW is pulse width. At 0 the wave is an exact square, the most hollow; nudged to 0.8 it is just off symmetrical, which stops it sounding like a test tone. Past about 3 the even harmonics come in and it turns nasal, more oboe than clarinet.\n- Listen for: a hollow, woody buzz.",
           "set": {
             "vco1.wave": "pulse",
             "vco1.pw": 0.8,
@@ -7557,7 +7557,7 @@
         {
           "title": "Hold the amplifier open with envelope 1",
           "module": "amp",
-          "why": "With envelope 2 sustaining at 1 the note would die as soon as it started. Envelope 1 (EG1) takes over the job of holding the amplifier open. Cable EG 1 OUT → INITIAL GAIN: INITIAL GAIN adds a voltage to the amplifier on top of envelope 2. Envelope 1 holds at full for as long as a key is down, so envelope 2 is free to be a pure transient.\n- DELAY TIME 0 · none\n- ATTACK TIME (eg1) 2.2 · 20 ms: the body arrives just behind the chiff. This is now the attack you hear.\n- RELEASE TIME (eg1) 2 · 110 ms: short, because a recorder stops when the air does.\n- VOLUME 5.5: low, because both envelopes add to the amplifier at the start of a note.\n- Patch EG 1 OUT to INITIAL GAIN input\n- Listen for: each note starts thin and breathy, then the hollow body comes in and holds.",
+          "why": "With envelope 2 sustaining at 1 the note would die as soon as it started. Envelope 1 (EG1) takes over the job of holding the amplifier open. Cable EG 1 OUT → INITIAL GAIN: INITIAL GAIN adds a voltage to the amplifier on top of envelope 2. Envelope 1 holds at full for as long as a key is down, so envelope 2 is free to be a pure transient.\n- DELAY TIME 0 · none: the body arrives just behind the chiff. This is now the attack you hear.\n- ATTACK TIME (eg1) 2.2 · 20 ms\n- RELEASE TIME (eg1) 2 · 110 ms: short, because a recorder stops when the air does.\n- VOLUME 5.5: low, because both envelopes add to the amplifier at the start of a note.\n- Patch EG 1 OUT to INITIAL GAIN input\n- Listen for: each note starts thin and breathy, then the hollow body comes in and holds.",
           "set": {
             "eg1.delay": 0,
             "eg1.attack": 2.2,

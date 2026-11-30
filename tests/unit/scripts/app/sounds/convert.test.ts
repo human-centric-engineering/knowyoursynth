@@ -539,17 +539,52 @@ describe('toStepSpec', () => {
     expect(notes['vcf.freq']).toBe('a woody knock.');
   });
 
-  it('puts a note on the control given right before its colon', () => {
+  it('gives a second sentence’s note to the control it restates that is set away from its default', () => {
+    const vcs3 = defOf('ems-vcs3');
+    const step = (shape: number): PresetStep => ({
+      title: 'LFO',
+      module: 'osc',
+      why:
+        'LFO.\n- Oscillator 3 FREQUENCY 3.5: a breath every two seconds. triangle LEVEL 5, SHAPE ' +
+        shape +
+        ': the swing.',
+      set: { 'osc3.freq': 3.5, 'osc3.tri': 5, 'osc3.shape': shape },
+    });
+    const notesAt = (shape: number) =>
+      toStepSpec(vcs3, step(shape), at(vcs3, step(shape))).spec.notes;
+    expect(notesAt(8)).toEqual({
+      'osc3.freq': 'a breath every two seconds.',
+      'osc3.shape': 'the swing.',
+    });
+    expect(notesAt(5)).toEqual({
+      'osc3.freq': 'a breath every two seconds.',
+      'osc3.tri': 'the swing.',
+    });
+  });
+
+  it('keeps a line’s note on the control it names in full, not the last one before the colon', () => {
     const vcs3 = defOf('ems-vcs3');
     const st: PresetStep = {
-      title: 'Shape',
-      module: 'osc',
-      why: 'Shape.\n- Oscillator 1 FREQUENCY 6, SHAPE 6.2: just off centre.',
-      set: { 'osc1.freq': 6, 'osc1.shape': 6.2 },
+      title: 'Ring',
+      module: 'filter',
+      why: 'Ring.\n- Filter FREQUENCY 5.2, RESPONSE 7, LEVEL 6: the filter whistles its own sine.',
+      set: { 'vcf.freq': 5.2, 'vcf.response': 7, 'vcf.level': 6 },
     };
     expect(toStepSpec(vcs3, st, at(vcs3, st)).spec.notes).toEqual({
-      'osc1.shape': 'just off centre.',
+      'vcf.freq': 'the filter whistles its own sine.',
     });
+  });
+
+  it('drops a readout the hand restated with “at”, and gives a restated readout’s own note to its control', () => {
+    const vcs3 = defOf('ems-vcs3');
+    const st: PresetStep = {
+      title: 'Env',
+      module: 'env',
+      why: 'Env.\n- Envelope OFF 10 · manual: waits for a key. PAN CHANNEL 1 at 2 · left of centre. Envelope SIGNAL LEVEL 10 · 2.5 V: full, to make up for it.',
+      set: { 'env.off': 10, 'out1.pan': 2, 'env.sigLevel': 10 },
+    };
+    const { spec } = toStepSpec(vcs3, st, at(vcs3, st));
+    expect(spec.notes).toEqual({ 'env.sigLevel': 'full, to make up for it.' });
   });
 
   it('reads a hint as the hand spells it only as a label (Low-pass, not low)', () => {
@@ -561,6 +596,16 @@ describe('toStepSpec', () => {
       set: { 'lpf.cutoff': 3.2 },
     };
     expect(toStepSpec(k2, label, at(k2, label)).moved).toEqual([]);
+    // a compound hint in brackets says which control, as a label does
+    const hint: PresetStep = {
+      title: 'Env',
+      module: 'filter',
+      why: 'Env.\n- EG2/EXT (low-pass) 6.4: the wow.',
+      set: { 'lpmod.eg2': 6.4 },
+    };
+    expect(toStepSpec(k2, hint, at(k2, hint)).moved).toEqual([]);
+    // and without the panel's values, a label hint is still known
+    expect(toStepSpec(k2, label).moved).toEqual([]);
     const prose: PresetStep = { ...label, why: 'Cut.\n- CUTOFF 3.2 (low)' };
     expect(toStepSpec(k2, prose, at(k2, prose)).moved).toEqual(['CUTOFF 3.2 (low)']);
   });

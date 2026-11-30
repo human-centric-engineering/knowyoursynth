@@ -27,7 +27,7 @@
         {
           "title": "Oscillator 1 through the envelope",
           "module": "osc",
-          "why": "The first pins: Oscillator 1’s ramp (row 2) into the envelope shaper (column D), and the shaped signal (row 12) into columns B and C, the two output channels. Pins D2, B12 and C12. Oscillator 1 FREQUENCY 6 (middle C), ramp LEVEL 5.\n- Oscillator 1 ramp LEVEL 5 · 0.5 V: the knob marked 2 sets how much reaches row 2, wherever it is pinned.\n- Oscillator 1 FREQUENCY 6 · 262 Hz\n- Envelope SIGNAL LEVEL 6 · 0.9 V: the knob marked 12.\n- Envelope ATTACK 0.5 · 3 ms\n- Envelope ON 0 · 0 ms\n- Envelope DECAY 3.5 · 59 ms\n- Envelope OFF 3 · repeats, off 220 ms: the envelope runs round on its own, so you hear repeated notes without touching a key.\n- OUTPUT LEVEL CHANNEL 1 8 · 60% open\n- OUTPUT LEVEL CHANNEL 2 8 · 60% open: the amplifiers only open past 5.\n- Patch Osc 1 ramp (row 2) to Envelope in (column D)\n- Patch Envelope signal (row 12) to Output ch 1 (column B)\n- Patch Envelope signal (row 12) to Output ch 2 (column C)\n- Listen for: a bright, buzzy note repeating about five times a second.",
+          "why": "The first pins: Oscillator 1’s ramp (row 2) into the envelope shaper (column D), and the shaped signal (row 12) into columns B and C, the two output channels. Pins D2, B12 and C12. Oscillator 1 FREQUENCY 6 (middle C), ramp LEVEL 5.\n- Oscillator 1 ramp LEVEL 5 · 0.5 V\n- Oscillator 1 FREQUENCY 6 · 262 Hz: the knob marked 2 sets how much reaches row 2, wherever it is pinned.\n- Envelope SIGNAL LEVEL 6 · 0.9 V: the knob marked 12.\n- Envelope ATTACK 0.5 · 3 ms\n- Envelope ON 0 · 0 ms\n- Envelope DECAY 3.5 · 59 ms\n- Envelope OFF 3 · repeats, off 220 ms: the envelope runs round on its own, so you hear repeated notes without touching a key.\n- OUTPUT LEVEL CHANNEL 1 8 · 60% open\n- OUTPUT LEVEL CHANNEL 2 8 · 60% open: the amplifiers only open past 5.\n- Patch Osc 1 ramp (row 2) to Envelope in (column D)\n- Patch Envelope signal (row 12) to Output ch 1 (column B)\n- Patch Envelope signal (row 12) to Output ch 2 (column C)\n- Listen for: a bright, buzzy note repeating about five times a second.",
           "set": {
             "osc1.ramp": 5,
             "osc1.freq": 6,
@@ -101,7 +101,7 @@
         {
           "title": "Noise through the filter",
           "module": "filter",
-          "why": "Noise (row 7) into the filter (column H), and the filter (row 10) into the envelope shaper (column D). Pin H7: noise into the filter. Pin D10: the filter into the envelope shaper. Nothing is heard yet: the shaper’s output has not been pinned anywhere.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Unplug Input ch 1 (keyboard) (row 8) from Osc 1 frequency (column I)\n- Noise LEVEL 7 · 0.7 V\n- Noise COLOUR 5: white noise, fairly hot.\n- Filter FREQUENCY 7.2 · 1.2 kHz\n- Filter RESPONSE 4.5 · sharp peak: a softened, slightly peaky hiss.\n- Filter LEVEL 9 · 1.6 V: the knob marked 10.\n- Patch Noise (row 7) to Filter in (column H)\n- Patch Filter (row 10) to Envelope in (column D)",
+          "why": "Noise (row 7) into the filter (column H), and the filter (row 10) into the envelope shaper (column D). Pin H7: noise into the filter. Pin D10: the filter into the envelope shaper. Nothing is heard yet: the shaper’s output has not been pinned anywhere.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Unplug Input ch 1 (keyboard) (row 8) from Osc 1 frequency (column I)\n- Noise LEVEL 7 · 0.7 V: white noise, fairly hot.\n- Noise COLOUR 5\n- Filter FREQUENCY 7.2 · 1.2 kHz: a softened, slightly peaky hiss.\n- Filter RESPONSE 4.5 · sharp peak\n- Filter LEVEL 9 · 1.6 V: the knob marked 10.\n- Patch Noise (row 7) to Filter in (column H)\n- Patch Filter (row 10) to Envelope in (column D)",
           "set": {
             "noise.level": 7,
             "noise.colour": 5,
@@ -213,7 +213,7 @@
         {
           "title": "Two sine sources",
           "module": "osc",
-          "why": "Oscillator 1 at middle C, and the filter turned into an oscillator by turning RESPONSE past 6. Nothing is pinned yet.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Unplug Input ch 1 (keyboard) (row 8) from Osc 1 frequency (column I)\n- Oscillator 1 FREQUENCY 6 · 262 Hz\n- Oscillator 1 sine LEVEL 6 · 0.5 V\n- Filter FREQUENCY 5.2 · 260 Hz\n- Filter RESPONSE 7 · oscillating\n- Filter LEVEL 6 · 0.7 V: the filter whistles its own sine at about the same pitch.\n- Oscillator 1 ramp LEVEL 0 · 0 V\n- Envelope ON 2 · 100 ms\n- Envelope DECAY 4 · 91 ms\n- Envelope SIGNAL LEVEL 0 · 0 V",
+          "why": "Oscillator 1 at middle C, and the filter turned into an oscillator by turning RESPONSE past 6. Nothing is pinned yet.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Unplug Input ch 1 (keyboard) (row 8) from Osc 1 frequency (column I)\n- Oscillator 1 FREQUENCY 6 · 262 Hz\n- Oscillator 1 sine LEVEL 6 · 0.5 V\n- Filter FREQUENCY 5.2 · 260 Hz: the filter whistles its own sine at about the same pitch.\n- Filter RESPONSE 7 · oscillating\n- Filter LEVEL 6 · 0.7 V\n- Oscillator 1 ramp LEVEL 0 · 0 V\n- Envelope ON 2 · 100 ms\n- Envelope DECAY 4 · 91 ms\n- Envelope SIGNAL LEVEL 0 · 0 V",
           "set": {
             "osc1.freq": 6,
             "osc1.sine": 6,
@@ -313,7 +313,7 @@
         {
           "title": "Filter and strike it",
           "module": "env",
-          "why": "The ring modulator goes through the filter (H13), the filter into the envelope shaper (D10), and the struck sound to output channel 2 (C12). Pins H13, D10 and C12.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Filter FREQUENCY 8 · 2.2 kHz\n- Filter RESPONSE 0 · low-pass\n- Filter LEVEL 10 · 2 V: a gentle top cut.\n- Envelope ATTACK 0 · 2 ms\n- Envelope ON 0 · 0 ms\n- Envelope DECAY 6 · 500 ms\n- Envelope OFF 3 · repeats, off 220 ms: an instant strike, a long ring, starting again after a short rest.\n- Envelope SIGNAL LEVEL 9 · 2 V\n- Patch Ring modulator (row 13) to Filter in (column H)\n- Patch Filter (row 10) to Envelope in (column D)\n- Patch Envelope signal (row 12) to Output ch 2 (column C)\n- Listen for: a bell struck again and again on the right.",
+          "why": "The ring modulator goes through the filter (H13), the filter into the envelope shaper (D10), and the struck sound to output channel 2 (C12). Pins H13, D10 and C12.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Filter FREQUENCY 8 · 2.2 kHz: a gentle top cut.\n- Filter RESPONSE 0 · low-pass\n- Filter LEVEL 10 · 2 V\n- Envelope ATTACK 0 · 2 ms\n- Envelope ON 0 · 0 ms\n- Envelope DECAY 6 · 500 ms\n- Envelope OFF 3 · repeats, off 220 ms: an instant strike, a long ring, starting again after a short rest.\n- Envelope SIGNAL LEVEL 9 · 2 V\n- Patch Ring modulator (row 13) to Filter in (column H)\n- Patch Filter (row 10) to Envelope in (column D)\n- Patch Envelope signal (row 12) to Output ch 2 (column C)\n- Listen for: a bell struck again and again on the right.",
           "set": {
             "vcf.freq": 8,
             "vcf.response": 0,
@@ -398,7 +398,7 @@
         {
           "title": "A low ramp through a sharp filter",
           "module": "filter",
-          "why": "Oscillator 1’s ramp into the filter, and the filter to both outputs. Pins H2, B10 and C10.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Unplug Envelope signal (row 12) from Output ch 1 (column B)\n- Unplug Envelope signal (row 12) from Output ch 2 (column C)\n- Unplug Input ch 1 (keyboard) (row 8) from Osc 1 frequency (column I)\n- Oscillator 1 FREQUENCY 4.5 · 55 Hz\n- Oscillator 1 ramp LEVEL 5 · 0.5 V\n- Filter FREQUENCY 5.5 · 327 Hz\n- Filter RESPONSE 5.8 · sharp peak: just short of oscillating, so it rings sharply.\n- Filter LEVEL 7 · 1 V\n- Envelope ON 2 · 100 ms\n- Envelope DECAY 4 · 91 ms\n- Envelope SIGNAL LEVEL 0 · 0 V\n- Patch Osc 1 ramp (row 2) to Filter in (column H)\n- Patch Filter (row 10) to Output ch 1 (column B)\n- Patch Filter (row 10) to Output ch 2 (column C)\n- Listen for: a low buzz with one harmonic ringing loudly over it.",
+          "why": "Oscillator 1’s ramp into the filter, and the filter to both outputs. Pins H2, B10 and C10.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Unplug Envelope signal (row 12) from Output ch 1 (column B)\n- Unplug Envelope signal (row 12) from Output ch 2 (column C)\n- Unplug Input ch 1 (keyboard) (row 8) from Osc 1 frequency (column I)\n- Oscillator 1 FREQUENCY 4.5 · 55 Hz\n- Oscillator 1 ramp LEVEL 5 · 0.5 V\n- Filter FREQUENCY 5.5 · 327 Hz: just short of oscillating, so it rings sharply.\n- Filter RESPONSE 5.8 · sharp peak\n- Filter LEVEL 7 · 1 V\n- Envelope ON 2 · 100 ms\n- Envelope DECAY 4 · 91 ms\n- Envelope SIGNAL LEVEL 0 · 0 V\n- Patch Osc 1 ramp (row 2) to Filter in (column H)\n- Patch Filter (row 10) to Output ch 1 (column B)\n- Patch Filter (row 10) to Output ch 2 (column C)\n- Listen for: a low buzz with one harmonic ringing loudly over it.",
           "set": {
             "osc1.freq": 4.5,
             "osc1.ramp": 5,
@@ -475,7 +475,7 @@
         {
           "title": "Oscillator 1 on both sides, from the keys",
           "module": "osc",
-          "why": "Sine and ramp mixed by pinning both rows to both outputs, and the keyboard on Oscillator 1. Pins B1, B2, C1, C2 and I8.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Unplug Envelope signal (row 12) from Output ch 1 (column B)\n- Unplug Envelope signal (row 12) from Output ch 2 (column C)\n- Oscillator 1 sine LEVEL 6 · 0.5 V\n- Oscillator 1 ramp LEVEL 3 · 0.2 V: mostly sine, a little edge.\n- Oscillator 1 FREQUENCY 6 · 262 Hz\n- INPUT LEVEL CHANNEL 1 5 · 1 semitone per key\n- Envelope ON 2 · 100 ms\n- Envelope DECAY 4 · 91 ms\n- Envelope SIGNAL LEVEL 0 · 0 V\n- Patch Osc 1 sine (row 1) to Output ch 1 (column B)\n- Patch Osc 1 ramp (row 2) to Output ch 1 (column B)\n- Patch Osc 1 sine (row 1) to Output ch 2 (column C)\n- Patch Osc 1 ramp (row 2) to Output ch 2 (column C)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 1 frequency (column I)\n- Listen for: a plain tone in both speakers, following the keys.",
+          "why": "Sine and ramp mixed by pinning both rows to both outputs, and the keyboard on Oscillator 1. Pins B1, B2, C1, C2 and I8.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Unplug Envelope signal (row 12) from Output ch 1 (column B)\n- Unplug Envelope signal (row 12) from Output ch 2 (column C)\n- Oscillator 1 sine LEVEL 6 · 0.5 V: mostly sine, a little edge.\n- Oscillator 1 ramp LEVEL 3 · 0.2 V\n- Oscillator 1 FREQUENCY 6 · 262 Hz\n- INPUT LEVEL CHANNEL 1 5 · 1 semitone per key\n- Envelope ON 2 · 100 ms\n- Envelope DECAY 4 · 91 ms\n- Envelope SIGNAL LEVEL 0 · 0 V\n- Patch Osc 1 sine (row 1) to Output ch 1 (column B)\n- Patch Osc 1 ramp (row 2) to Output ch 1 (column B)\n- Patch Osc 1 sine (row 1) to Output ch 2 (column C)\n- Patch Osc 1 ramp (row 2) to Output ch 2 (column C)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 1 frequency (column I)\n- Listen for: a plain tone in both speakers, following the keys.",
           "set": {
             "osc1.sine": 6,
             "osc1.ramp": 3,
@@ -735,7 +735,7 @@
         {
           "title": "Two low oscillators through the filter",
           "module": "osc",
-          "why": "Oscillator 1’s ramp and Oscillator 2’s square into the filter, both following the keys. Pins H2, H3, I8 and J8.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Oscillator 1 FREQUENCY 6 · 262 Hz\n- Oscillator 1 ramp LEVEL 6 · 0.7 V\n- Oscillator 2 FREQUENCY 6.02 · 267 Hz\n- Oscillator 2 square LEVEL 5 · 0.5 V: almost in tune, so they beat slowly. With the keyboard pinned, the dial sets the pitch of middle C; the riff plays low E, about 82 Hz.\n- INPUT LEVEL CHANNEL 1 5 · 1 semitone per key\n- Filter FREQUENCY 5 · 224 Hz\n- Filter RESPONSE 5 · sharp peak\n- Filter LEVEL 7 · 1 V: dark, with a ringing edge.\n- Envelope ON 2 · 100 ms\n- Envelope DECAY 4 · 91 ms\n- Envelope SIGNAL LEVEL 0 · 0 V\n- Patch Osc 1 ramp (row 2) to Filter in (column H)\n- Patch Osc 2 square (row 3) to Filter in (column H)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 1 frequency (column I)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 2 frequency (column J)",
+          "why": "Oscillator 1’s ramp and Oscillator 2’s square into the filter, both following the keys. Pins H2, H3, I8 and J8.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Oscillator 1 FREQUENCY 6 · 262 Hz\n- Oscillator 1 ramp LEVEL 6 · 0.7 V\n- Oscillator 2 FREQUENCY 6.02 · 267 Hz: almost in tune, so they beat slowly. With the keyboard pinned, the dial sets the pitch of middle C; the riff plays low E, about 82 Hz.\n- Oscillator 2 square LEVEL 5 · 0.5 V\n- INPUT LEVEL CHANNEL 1 5 · 1 semitone per key\n- Filter FREQUENCY 5 · 224 Hz: dark, with a ringing edge.\n- Filter RESPONSE 5 · sharp peak\n- Filter LEVEL 7 · 1 V\n- Envelope ON 2 · 100 ms\n- Envelope DECAY 4 · 91 ms\n- Envelope SIGNAL LEVEL 0 · 0 V\n- Patch Osc 1 ramp (row 2) to Filter in (column H)\n- Patch Osc 2 square (row 3) to Filter in (column H)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 1 frequency (column I)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 2 frequency (column J)",
           "set": {
             "osc1.freq": 6,
             "osc1.ramp": 6,
@@ -760,7 +760,7 @@
         {
           "title": "Into the reverb and out",
           "module": "fx",
-          "why": "The filter into the reverb (G10), and the reverb to both outputs (B14, C14).\n- Unplug Envelope signal (row 12) from Output ch 1 (column B)\n- Unplug Envelope signal (row 12) from Output ch 2 (column C)\n- Reverb MIX 4 · 38% spring\n- Reverb LEVEL 8 · 1.3 V: mostly dry, with a spring tail.\n- Patch Filter (row 10) to Reverb in (column G)\n- Patch Reverberation (row 14) to Output ch 1 (column B)\n- Patch Reverberation (row 14) to Output ch 2 (column C)\n- Listen for: a dark, steady drone.",
+          "why": "The filter into the reverb (G10), and the reverb to both outputs (B14, C14).\n- Unplug Envelope signal (row 12) from Output ch 1 (column B)\n- Unplug Envelope signal (row 12) from Output ch 2 (column C)\n- Reverb MIX 4 · 38% spring: mostly dry, with a spring tail.\n- Reverb LEVEL 8 · 1.3 V\n- Patch Filter (row 10) to Reverb in (column G)\n- Patch Reverberation (row 14) to Output ch 1 (column B)\n- Patch Reverberation (row 14) to Output ch 2 (column C)\n- Listen for: a dark, steady drone.",
           "set": {
             "rev.mix": 4,
             "rev.level": 8
@@ -854,7 +854,7 @@
         {
           "title": "A dark filter to both outputs",
           "module": "filter",
-          "why": "The filter (row 10) to both outputs. Pins B10 and C10.\n- Unplug Envelope signal (row 12) from Output ch 1 (column B)\n- Unplug Envelope signal (row 12) from Output ch 2 (column C)\n- Filter FREQUENCY 5.5 · 327 Hz\n- Filter RESPONSE 4.5 · sharp peak\n- Filter LEVEL 8 · 1.3 V: muffled, with a little ring.\n- Patch Filter (row 10) to Output ch 1 (column B)\n- Patch Filter (row 10) to Output ch 2 (column C)\n- Listen for: a dull organ tone.",
+          "why": "The filter (row 10) to both outputs. Pins B10 and C10.\n- Unplug Envelope signal (row 12) from Output ch 1 (column B)\n- Unplug Envelope signal (row 12) from Output ch 2 (column C)\n- Filter FREQUENCY 5.5 · 327 Hz: muffled, with a little ring.\n- Filter RESPONSE 4.5 · sharp peak\n- Filter LEVEL 8 · 1.3 V\n- Patch Filter (row 10) to Output ch 1 (column B)\n- Patch Filter (row 10) to Output ch 2 (column C)\n- Listen for: a dull organ tone.",
           "set": {
             "vcf.freq": 5.5,
             "vcf.response": 4.5,
@@ -943,7 +943,7 @@
         {
           "title": "Into the reverb",
           "module": "fx",
-          "why": "The filter into the reverb (G10), and the reverb to both outputs. Pins G10, B14 and C14.\n- Unplug Envelope signal (row 12) from Output ch 1 (column B)\n- Unplug Envelope signal (row 12) from Output ch 2 (column C)\n- Reverb MIX 6 · 57% spring\n- Reverb LEVEL 8 · 1.3 V: more spring than dry.\n- Patch Filter (row 10) to Reverb in (column G)\n- Patch Reverberation (row 14) to Output ch 1 (column B)\n- Patch Reverberation (row 14) to Output ch 2 (column C)\n- Listen for: a buzzing drone in a metallic space.",
+          "why": "The filter into the reverb (G10), and the reverb to both outputs. Pins G10, B14 and C14.\n- Unplug Envelope signal (row 12) from Output ch 1 (column B)\n- Unplug Envelope signal (row 12) from Output ch 2 (column C)\n- Reverb MIX 6 · 57% spring: more spring than dry.\n- Reverb LEVEL 8 · 1.3 V\n- Patch Filter (row 10) to Reverb in (column G)\n- Patch Reverberation (row 14) to Output ch 1 (column B)\n- Patch Reverberation (row 14) to Output ch 2 (column C)\n- Listen for: a buzzing drone in a metallic space.",
           "set": {
             "rev.mix": 6,
             "rev.level": 8
@@ -1185,7 +1185,7 @@
         {
           "title": "Noise through a howling filter",
           "module": "filter",
-          "why": "Noise into the filter. Pin H7.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Unplug Input ch 1 (keyboard) (row 8) from Osc 1 frequency (column I)\n- Noise LEVEL 8 · 1 V\n- Noise COLOUR 4: slightly dark.\n- Filter FREQUENCY 6.5 · 699 Hz\n- Filter RESPONSE 6.3 · sharp peak: just short of whistling on its own, so the noise howls.\n- Filter LEVEL 7 · 1 V\n- Oscillator 1 ramp LEVEL 0 · 0 V\n- Envelope ON 2 · 100 ms\n- Envelope DECAY 4 · 91 ms\n- Envelope SIGNAL LEVEL 0 · 0 V\n- Patch Noise (row 7) to Filter in (column H)",
+          "why": "Noise into the filter. Pin H7.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Unplug Input ch 1 (keyboard) (row 8) from Osc 1 frequency (column I)\n- Noise LEVEL 8 · 1 V: slightly dark.\n- Noise COLOUR 4\n- Filter FREQUENCY 6.5 · 699 Hz: just short of whistling on its own, so the noise howls.\n- Filter RESPONSE 6.3 · sharp peak\n- Filter LEVEL 7 · 1 V\n- Oscillator 1 ramp LEVEL 0 · 0 V\n- Envelope ON 2 · 100 ms\n- Envelope DECAY 4 · 91 ms\n- Envelope SIGNAL LEVEL 0 · 0 V\n- Patch Noise (row 7) to Filter in (column H)",
           "set": {
             "noise.level": 8,
             "noise.colour": 4,
@@ -1299,7 +1299,7 @@
         {
           "title": "A fifth from Oscillator 2",
           "module": "mod",
-          "why": "Oscillator 2’s square into Oscillator 1’s frequency (I3).\n- Oscillator 2 FREQUENCY 2 · 4.09 Hz\n- Oscillator 2 square LEVEL 2.4 · 0.1 V: just enough voltage to jump a fifth.\n- Patch Osc 2 square (row 3) to Osc 1 frequency (column I)\n- Listen for: the blips trilling between two notes a fifth apart.",
+          "why": "Oscillator 2’s square into Oscillator 1’s frequency (I3).\n- Oscillator 2 FREQUENCY 2 · 4.09 Hz: just enough voltage to jump a fifth.\n- Oscillator 2 square LEVEL 2.4 · 0.1 V\n- Patch Osc 2 square (row 3) to Osc 1 frequency (column I)\n- Listen for: the blips trilling between two notes a fifth apart.",
           "set": {
             "osc2.freq": 2,
             "osc2.square": 2.4
@@ -1309,7 +1309,7 @@
         {
           "title": "An octave from Oscillator 3",
           "module": "lfo",
-          "why": "Oscillator 3’s square, slower, into the same column (I5). It adds to Oscillator 2’s jump.\n- Oscillator 3 FREQUENCY 4.5 · 1.64 Hz\n- Oscillator 3 square LEVEL 3.2 · 0.2 V: an octave.\n- Patch Osc 3 square (row 5) to Osc 1 frequency (column I)\n- Listen for: the trill jumping up and down an octave, a four-note pattern.",
+          "why": "Oscillator 3’s square, slower, into the same column (I5). It adds to Oscillator 2’s jump.\n- Oscillator 3 FREQUENCY 4.5 · 1.64 Hz: an octave.\n- Oscillator 3 square LEVEL 3.2 · 0.2 V\n- Patch Osc 3 square (row 5) to Osc 1 frequency (column I)\n- Listen for: the trill jumping up and down an octave, a four-note pattern.",
           "set": {
             "osc3.freq": 4.5,
             "osc3.square": 3.2
@@ -1360,7 +1360,7 @@
         {
           "title": "A bass note through the envelope",
           "module": "osc",
-          "why": "Oscillator 1’s ramp through the envelope shaper to both outputs, following the keys. Pins D2, B12, C12 and I8.\n- Oscillator 1 FREQUENCY 6 · 262 Hz\n- Oscillator 1 ramp LEVEL 5 · 0.5 V: with the keyboard pinned the dial sets middle C, and the riff plays two octaves below it. INPUT LEVEL CHANNEL 1 at 5.\n- INPUT LEVEL CHANNEL 1 5 · 1 semitone per key\n- Envelope ATTACK 0 · 2 ms\n- Envelope ON 0 · 0 ms\n- Envelope DECAY 4.5 · 140 ms\n- Envelope OFF 10 · manual: waits for a key: the note holds while the key is down, then stops quickly.\n- Envelope SIGNAL LEVEL 7 · 1.2 V\n- Patch Osc 1 ramp (row 2) to Envelope in (column D)\n- Patch Envelope signal (row 12) to Output ch 1 (column B)\n- Patch Envelope signal (row 12) to Output ch 2 (column C)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 1 frequency (column I)",
+          "why": "Oscillator 1’s ramp through the envelope shaper to both outputs, following the keys. Pins D2, B12, C12 and I8.\n- Oscillator 1 FREQUENCY 6 · 262 Hz: with the keyboard pinned the dial sets middle C, and the riff plays two octaves below it. INPUT LEVEL CHANNEL 1 at 5.\n- Oscillator 1 ramp LEVEL 5 · 0.5 V\n- INPUT LEVEL CHANNEL 1 5 · 1 semitone per key\n- Envelope ATTACK 0 · 2 ms\n- Envelope ON 0 · 0 ms\n- Envelope DECAY 4.5 · 140 ms\n- Envelope OFF 10 · manual: waits for a key: the note holds while the key is down, then stops quickly.\n- Envelope SIGNAL LEVEL 7 · 1.2 V\n- Patch Osc 1 ramp (row 2) to Envelope in (column D)\n- Patch Envelope signal (row 12) to Output ch 1 (column B)\n- Patch Envelope signal (row 12) to Output ch 2 (column C)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 1 frequency (column I)",
           "set": {
             "osc1.freq": 6,
             "osc1.ramp": 5,
@@ -1813,7 +1813,7 @@
         {
           "title": "Through the reverb to both sides",
           "module": "fx",
-          "why": "The filter into the reverb (G10), and the reverb to both outputs. Pins G10, B14 and C14.\n- Unplug Envelope signal (row 12) from Output ch 1 (column B)\n- Unplug Envelope signal (row 12) from Output ch 2 (column C)\n- Reverb MIX 3 · 29% spring\n- Reverb LEVEL 8 · 1.3 V: mostly dry, with a spring tail.\n- Patch Filter (row 10) to Reverb in (column G)\n- Patch Reverberation (row 14) to Output ch 1 (column B)\n- Patch Reverberation (row 14) to Output ch 2 (column C)\n- Listen for: a steady, slightly beating buzz.",
+          "why": "The filter into the reverb (G10), and the reverb to both outputs. Pins G10, B14 and C14.\n- Unplug Envelope signal (row 12) from Output ch 1 (column B)\n- Unplug Envelope signal (row 12) from Output ch 2 (column C)\n- Reverb MIX 3 · 29% spring: mostly dry, with a spring tail.\n- Reverb LEVEL 8 · 1.3 V\n- Patch Filter (row 10) to Reverb in (column G)\n- Patch Reverberation (row 14) to Output ch 1 (column B)\n- Patch Reverberation (row 14) to Output ch 2 (column C)\n- Listen for: a steady, slightly beating buzz.",
           "set": {
             "rev.mix": 3,
             "rev.level": 8
@@ -1893,7 +1893,7 @@
         {
           "title": "Noise and a low square into the filter",
           "module": "filter",
-          "why": "Noise and Oscillator 2’s square both into the filter. Pins H7 and H3.\n- Unplug Input ch 1 (keyboard) (row 8) from Osc 1 frequency (column I)\n- Noise LEVEL 6 · 0.5 V\n- Noise COLOUR 6: a little brighter than white.\n- Oscillator 2 FREQUENCY 4.86 · 80 Hz\n- Oscillator 2 square LEVEL 5 · 0.5 V: the thud.\n- Filter FREQUENCY 6 · 478 Hz\n- Filter RESPONSE 4 · low-pass\n- Filter LEVEL 9 · 1.6 V\n- Oscillator 1 ramp LEVEL 0 · 0 V\n- Patch Noise (row 7) to Filter in (column H)\n- Patch Osc 2 square (row 3) to Filter in (column H)\n- Listen for: nothing yet. Row 10 goes to the envelope shaper next.",
+          "why": "Noise and Oscillator 2’s square both into the filter. Pins H7 and H3.\n- Unplug Input ch 1 (keyboard) (row 8) from Osc 1 frequency (column I)\n- Noise LEVEL 6 · 0.5 V: a little brighter than white.\n- Noise COLOUR 6\n- Oscillator 2 FREQUENCY 4.86 · 80 Hz: the thud.\n- Oscillator 2 square LEVEL 5 · 0.5 V\n- Filter FREQUENCY 6 · 478 Hz\n- Filter RESPONSE 4 · low-pass\n- Filter LEVEL 9 · 1.6 V\n- Oscillator 1 ramp LEVEL 0 · 0 V\n- Patch Noise (row 7) to Filter in (column H)\n- Patch Osc 2 square (row 3) to Filter in (column H)\n- Listen for: nothing yet. Row 10 goes to the envelope shaper next.",
           "set": {
             "noise.level": 6,
             "noise.colour": 6,
@@ -2023,7 +2023,7 @@
         {
           "title": "Into the springs, then the filter",
           "module": "fx",
-          "why": "The pluck into the reverb (G12), the reverb into the filter (H14), and the filter to both outputs (B10, C10). The filter starts wide open, so for now it changes little. Pins G12, H14, B10 and C10.\n- Unplug Envelope signal (row 12) from Output ch 1 (column B)\n- Unplug Envelope signal (row 12) from Output ch 2 (column C)\n- Reverb MIX 8 · 76% spring\n- Reverb LEVEL 7 · 1 V: mostly spring.\n- Filter FREQUENCY 8 · 2.2 kHz\n- Filter RESPONSE 0 · low-pass\n- Filter LEVEL 8 · 1.3 V\n- Patch Envelope signal (row 12) to Reverb in (column G)\n- Patch Reverberation (row 14) to Filter in (column H)\n- Patch Filter (row 10) to Output ch 1 (column B)\n- Patch Filter (row 10) to Output ch 2 (column C)\n- Listen for: short blips with a long, twangy spring tail.",
+          "why": "The pluck into the reverb (G12), the reverb into the filter (H14), and the filter to both outputs (B10, C10). The filter starts wide open, so for now it changes little. Pins G12, H14, B10 and C10.\n- Unplug Envelope signal (row 12) from Output ch 1 (column B)\n- Unplug Envelope signal (row 12) from Output ch 2 (column C)\n- Reverb MIX 8 · 76% spring: mostly spring.\n- Reverb LEVEL 7 · 1 V\n- Filter FREQUENCY 8 · 2.2 kHz\n- Filter RESPONSE 0 · low-pass\n- Filter LEVEL 8 · 1.3 V\n- Patch Envelope signal (row 12) to Reverb in (column G)\n- Patch Reverberation (row 14) to Filter in (column H)\n- Patch Filter (row 10) to Output ch 1 (column B)\n- Patch Filter (row 10) to Output ch 2 (column C)\n- Listen for: short blips with a long, twangy spring tail.",
           "set": {
             "rev.mix": 8,
             "rev.level": 7,
@@ -2045,7 +2045,7 @@
         {
           "title": "Make the filter ring",
           "module": "filter",
-          "why": "Bring the filter down and turn RESPONSE up until it nearly oscillates. Now every rattle of the springs sets it ringing at its own pitch.\n- Filter FREQUENCY 6.5 · 699 Hz\n- Filter RESPONSE 6 · sharp peak: right at the edge of oscillating.\n- Listen for: the spring tail turning into a pitched whistle that rings on after each pluck.",
+          "why": "Bring the filter down and turn RESPONSE up until it nearly oscillates. Now every rattle of the springs sets it ringing at its own pitch.\n- Filter FREQUENCY 6.5 · 699 Hz: right at the edge of oscillating.\n- Filter RESPONSE 6 · sharp peak\n- Listen for: the spring tail turning into a pitched whistle that rings on after each pluck.",
           "set": {
             "vcf.freq": 6.5,
             "vcf.response": 6
@@ -2100,7 +2100,7 @@
         {
           "title": "Dark noise through the filter",
           "module": "filter",
-          "why": "Noise into the filter, and the filter into the envelope shaper. Pins H7 and D10.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Unplug Input ch 1 (keyboard) (row 8) from Osc 1 frequency (column I)\n- Noise LEVEL 8 · 1 V\n- Noise COLOUR 3.5: darker than white, more rumble.\n- Filter FREQUENCY 6 · 478 Hz\n- Filter RESPONSE 2 · low-pass\n- Filter LEVEL 9 · 1.6 V\n- Oscillator 1 ramp LEVEL 0 · 0 V\n- Patch Noise (row 7) to Filter in (column H)\n- Patch Filter (row 10) to Envelope in (column D)\n- Listen for: nothing yet. The envelope shaper’s output is not pinned.",
+          "why": "Noise into the filter, and the filter into the envelope shaper. Pins H7 and D10.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Unplug Input ch 1 (keyboard) (row 8) from Osc 1 frequency (column I)\n- Noise LEVEL 8 · 1 V: darker than white, more rumble.\n- Noise COLOUR 3.5\n- Filter FREQUENCY 6 · 478 Hz\n- Filter RESPONSE 2 · low-pass\n- Filter LEVEL 9 · 1.6 V\n- Oscillator 1 ramp LEVEL 0 · 0 V\n- Patch Noise (row 7) to Filter in (column H)\n- Patch Filter (row 10) to Envelope in (column D)\n- Listen for: nothing yet. The envelope shaper’s output is not pinned.",
           "set": {
             "noise.level": 8,
             "noise.colour": 3.5,
@@ -2144,7 +2144,7 @@
         {
           "title": "The wash on the right",
           "module": "fx",
-          "why": "The shaped signal into the reverb (G12), and the reverb to channel 2 (C14), panned right. Pins G12 and C14.\n- Unplug Envelope signal (row 12) from Output ch 2 (column C)\n- Reverb MIX 9 · 86% spring\n- Reverb LEVEL 7 · 1 V: almost all spring.\n- PAN CHANNEL 2 9 · right\n- Patch Envelope signal (row 12) to Reverb in (column G)\n- Patch Reverberation (row 14) to Output ch 2 (column C)\n- Listen for: each wave breaking on the left and its spray spreading to the right.",
+          "why": "The shaped signal into the reverb (G12), and the reverb to channel 2 (C14), panned right. Pins G12 and C14.\n- Unplug Envelope signal (row 12) from Output ch 2 (column C)\n- Reverb MIX 9 · 86% spring: almost all spring.\n- Reverb LEVEL 7 · 1 V\n- PAN CHANNEL 2 9 · right\n- Patch Envelope signal (row 12) to Reverb in (column G)\n- Patch Reverberation (row 14) to Output ch 2 (column C)\n- Listen for: each wave breaking on the left and its spray spreading to the right.",
           "set": {
             "rev.mix": 9,
             "rev.level": 7,
@@ -2206,7 +2206,7 @@
         {
           "title": "A square pings the filter",
           "module": "filter",
-          "why": "Oscillator 2’s square into the filter, and the filter to both outputs. Pins H3, B10 and C10.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Unplug Envelope signal (row 12) from Output ch 1 (column B)\n- Unplug Envelope signal (row 12) from Output ch 2 (column C)\n- Oscillator 2 FREQUENCY 2.65 · 8.03 Hz\n- Oscillator 2 square LEVEL 6 · 0.7 V\n- Filter FREQUENCY 6 · 478 Hz\n- Filter RESPONSE 5.8 · sharp peak\n- Filter LEVEL 7 · 1 V: just short of oscillating, so each edge of the square rings.\n- Envelope ON 2 · 100 ms\n- Envelope DECAY 4 · 91 ms\n- Envelope SIGNAL LEVEL 0 · 0 V\n- Patch Osc 2 square (row 3) to Filter in (column H)\n- Patch Filter (row 10) to Output ch 1 (column B)\n- Patch Filter (row 10) to Output ch 2 (column C)\n- Listen for: an even run of ringing blips at one pitch.",
+          "why": "Oscillator 2’s square into the filter, and the filter to both outputs. Pins H3, B10 and C10.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Unplug Envelope signal (row 12) from Output ch 1 (column B)\n- Unplug Envelope signal (row 12) from Output ch 2 (column C)\n- Oscillator 2 FREQUENCY 2.65 · 8.03 Hz\n- Oscillator 2 square LEVEL 6 · 0.7 V\n- Filter FREQUENCY 6 · 478 Hz: just short of oscillating, so each edge of the square rings.\n- Filter RESPONSE 5.8 · sharp peak\n- Filter LEVEL 7 · 1 V\n- Envelope ON 2 · 100 ms\n- Envelope DECAY 4 · 91 ms\n- Envelope SIGNAL LEVEL 0 · 0 V\n- Patch Osc 2 square (row 3) to Filter in (column H)\n- Patch Filter (row 10) to Output ch 1 (column B)\n- Patch Filter (row 10) to Output ch 2 (column C)\n- Listen for: an even run of ringing blips at one pitch.",
           "set": {
             "osc2.freq": 2.65,
             "osc2.square": 6,
@@ -2231,7 +2231,7 @@
         {
           "title": "Oscillator 1 retunes each blip",
           "module": "mod",
-          "why": "Oscillator 1’s sine into the filter frequency (N1). Pin N1.\n- Oscillator 1 FREQUENCY 2.25 · 5.30 Hz\n- Oscillator 1 sine LEVEL 4 · 0.2 V: almost an octave each way.\n- Oscillator 1 ramp LEVEL 0 · 0 V\n- Patch Osc 1 sine (row 1) to Filter frequency (column N)\n- Listen for: the blips going up and down in pitch in a regular pattern.",
+          "why": "Oscillator 1’s sine into the filter frequency (N1). Pin N1.\n- Oscillator 1 FREQUENCY 2.25 · 5.30 Hz: almost an octave each way.\n- Oscillator 1 sine LEVEL 4 · 0.2 V\n- Oscillator 1 ramp LEVEL 0 · 0 V\n- Patch Osc 1 sine (row 1) to Filter frequency (column N)\n- Listen for: the blips going up and down in pitch in a regular pattern.",
           "set": {
             "osc1.freq": 2.25,
             "osc1.sine": 4,
@@ -2533,7 +2533,7 @@
         {
           "title": "Noise for the stick",
           "module": "osc",
-          "why": "A little noise into the envelope shaper too (D7), so each hit has a rattle on top. Pin D7.\n- Noise LEVEL 2.5 · 0.09 V\n- Noise COLOUR 7: thin and hissy.\n- Patch Noise (row 7) to Envelope in (column D)\n- Listen for: a crisper attack on each tom.",
+          "why": "A little noise into the envelope shaper too (D7), so each hit has a rattle on top. Pin D7.\n- Noise LEVEL 2.5 · 0.09 V: thin and hissy.\n- Noise COLOUR 7\n- Patch Noise (row 7) to Envelope in (column D)\n- Listen for: a crisper attack on each tom.",
           "set": {
             "noise.level": 2.5,
             "noise.colour": 7
@@ -2599,7 +2599,7 @@
         {
           "title": "Noise filtered into a slow random voltage",
           "module": "filter",
-          "why": "Noise into the filter (H7) with FREQUENCY almost at the bottom, so only its slowest movements get through. RESPONSE near the peak makes the filter ring on that band, which makes the voltage much bigger. The filter’s output is now a control voltage, not a sound. Pin H7.\n- Noise LEVEL 10 · 1.5 V\n- Noise COLOUR 0: the darkest noise has the most low movement in it.\n- Filter FREQUENCY 1.5 · 16 Hz\n- Filter RESPONSE 6 · sharp peak\n- Filter LEVEL 10 · 2 V\n- Patch Noise (row 7) to Filter in (column H)\n- Listen for: no change yet. Row 10 is not pinned.",
+          "why": "Noise into the filter (H7) with FREQUENCY almost at the bottom, so only its slowest movements get through. RESPONSE near the peak makes the filter ring on that band, which makes the voltage much bigger. The filter’s output is now a control voltage, not a sound. Pin H7.\n- Noise LEVEL 10 · 1.5 V: the darkest noise has the most low movement in it.\n- Noise COLOUR 0\n- Filter FREQUENCY 1.5 · 16 Hz\n- Filter RESPONSE 6 · sharp peak\n- Filter LEVEL 10 · 2 V\n- Patch Noise (row 7) to Filter in (column H)\n- Listen for: no change yet. Row 10 is not pinned.",
           "set": {
             "noise.level": 10,
             "noise.colour": 0,
@@ -2678,7 +2678,7 @@
         {
           "title": "Two oscillators an octave apart",
           "module": "osc",
-          "why": "Oscillator 1’s ramp and Oscillator 2’s square into the filter, both following the keyboard. Pins H2, H3, I8 and J8. Unpin D2. Oscillator 1 FREQUENCY 6 · 262 Hz, ramp LEVEL 6 · 0.7 V; Oscillator 2 FREQUENCY 5.3 · 131 Hz, an octave lower, square LEVEL 5 · 0.5 V, SHAPE 5.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Oscillator 1 FREQUENCY 6 · 262 Hz\n- Oscillator 1 ramp LEVEL 6 · 0.7 V\n- Oscillator 2 FREQUENCY 5.33 · 131 Hz\n- Oscillator 2 square LEVEL 5 · 0.5 V\n- Oscillator 2 SHAPE 5: a square.\n- INPUT LEVEL CHANNEL 1 5 · 1 semitone per key: both oscillators play in tune from the keys.\n- Filter FREQUENCY 5.5 · 327 Hz\n- Filter RESPONSE 4.5 · sharp peak\n- Filter LEVEL 8 · 1.3 V\n- Patch Osc 1 ramp (row 2) to Filter in (column H)\n- Patch Osc 2 square (row 3) to Filter in (column H)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 1 frequency (column I)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 2 frequency (column J)\n- Listen for: nothing yet: row 10 goes to the envelope shaper next.",
+          "why": "Oscillator 1’s ramp and Oscillator 2’s square into the filter, both following the keyboard. Pins H2, H3, I8 and J8. Unpin D2. Oscillator 1 FREQUENCY 6 · 262 Hz, ramp LEVEL 6 · 0.7 V; Oscillator 2 FREQUENCY 5.3 · 131 Hz, an octave lower, square LEVEL 5 · 0.5 V, SHAPE 5.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Oscillator 1 FREQUENCY 6 · 262 Hz\n- Oscillator 1 ramp LEVEL 6 · 0.7 V\n- Oscillator 2 FREQUENCY 5.33 · 131 Hz: a square.\n- Oscillator 2 square LEVEL 5 · 0.5 V\n- Oscillator 2 SHAPE 5\n- INPUT LEVEL CHANNEL 1 5 · 1 semitone per key: both oscillators play in tune from the keys.\n- Filter FREQUENCY 5.5 · 327 Hz\n- Filter RESPONSE 4.5 · sharp peak\n- Filter LEVEL 8 · 1.3 V\n- Patch Osc 1 ramp (row 2) to Filter in (column H)\n- Patch Osc 2 square (row 3) to Filter in (column H)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 1 frequency (column I)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 2 frequency (column J)\n- Listen for: nothing yet: row 10 goes to the envelope shaper next.",
           "set": {
             "osc1.freq": 6,
             "osc1.ramp": 6,
@@ -2886,7 +2886,7 @@
         {
           "title": "Sine and triangle through the envelope",
           "module": "osc",
-          "why": "Oscillator 1’s sine and Oscillator 2’s triangle, an octave up, straight into the envelope shaper, both following the keys. Pins D1, D4, I8, J8 and B12. Unpin D2.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Oscillator 1 FREQUENCY 6 · 262 Hz: a pure sine.\n- Oscillator 1 sine LEVEL 7 · 0.7 V\n- Oscillator 1 SHAPE 5\n- Oscillator 2 FREQUENCY 6.67 · 523 Hz\n- Oscillator 2 triangle LEVEL 5 · 0.4 V\n- Oscillator 2 SHAPE 5\n- INPUT LEVEL CHANNEL 1 5 · 1 semitone per key\n- Envelope ATTACK 1 · 4 ms\n- Envelope ON 0 · 0 ms\n- Envelope DECAY 5.5 · 320 ms\n- Envelope OFF 10 · manual: waits for a key\n- Envelope SIGNAL LEVEL 7 · 1.2 V\n- Oscillator 1 ramp LEVEL 0 · 0 V: the Default patch’s sawtooth is not used.\n- Patch Osc 1 sine (row 1) to Envelope in (column D)\n- Patch Osc 2 triangle (row 4) to Envelope in (column D)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 1 frequency (column I)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 2 frequency (column J)\n- Patch Envelope signal (row 12) to Output ch 1 (column B)\n- Listen for: a soft, round bass on the left.",
+          "why": "Oscillator 1’s sine and Oscillator 2’s triangle, an octave up, straight into the envelope shaper, both following the keys. Pins D1, D4, I8, J8 and B12. Unpin D2.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Oscillator 1 FREQUENCY 6 · 262 Hz\n- Oscillator 1 sine LEVEL 7 · 0.7 V\n- Oscillator 1 SHAPE 5: a pure sine.\n- Oscillator 2 FREQUENCY 6.67 · 523 Hz\n- Oscillator 2 triangle LEVEL 5 · 0.4 V\n- Oscillator 2 SHAPE 5\n- INPUT LEVEL CHANNEL 1 5 · 1 semitone per key\n- Envelope ATTACK 1 · 4 ms\n- Envelope ON 0 · 0 ms\n- Envelope DECAY 5.5 · 320 ms\n- Envelope OFF 10 · manual: waits for a key\n- Envelope SIGNAL LEVEL 7 · 1.2 V\n- Oscillator 1 ramp LEVEL 0 · 0 V: the Default patch’s sawtooth is not used.\n- Patch Osc 1 sine (row 1) to Envelope in (column D)\n- Patch Osc 2 triangle (row 4) to Envelope in (column D)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 1 frequency (column I)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 2 frequency (column J)\n- Patch Envelope signal (row 12) to Output ch 1 (column B)\n- Listen for: a soft, round bass on the left.",
           "set": {
             "osc1.freq": 6,
             "osc1.sine": 7,
@@ -3401,7 +3401,7 @@
         {
           "title": "The ring modulator through the filter",
           "module": "filter",
-          "why": "The ring modulator into the filter. Pin H13.\n- Ring modulator LEVEL 7 · ×2.6\n- Filter FREQUENCY 6.2 · 557 Hz\n- Filter RESPONSE 2 · low-pass\n- Filter LEVEL 8 · 1.3 V: the top softened.\n- Patch Ring modulator (row 13) to Filter in (column H)",
+          "why": "The ring modulator into the filter. Pin H13.\n- Ring modulator LEVEL 7 · ×2.6\n- Filter FREQUENCY 6.2 · 557 Hz: the top softened.\n- Filter RESPONSE 2 · low-pass\n- Filter LEVEL 8 · 1.3 V\n- Patch Ring modulator (row 13) to Filter in (column H)",
           "set": {
             "ring.level": 7,
             "vcf.freq": 6.2,
@@ -3997,7 +3997,7 @@
         {
           "title": "A ringing filter, straight out",
           "module": "filter",
-          "why": "The filter to both outputs. Pins B10 and C10.\n- Filter FREQUENCY 5.2 · 260 Hz\n- Filter RESPONSE 6 · sharp peak: each click rings, LEVEL 7 · 1 V.\n- Filter LEVEL 7 · 1 V\n- Patch Filter (row 10) to Output ch 1 (column B)\n- Patch Filter (row 10) to Output ch 2 (column C)\n- Listen for: a ticking, wooden ping, all on one pitch.",
+          "why": "The filter to both outputs. Pins B10 and C10.\n- Filter FREQUENCY 5.2 · 260 Hz: each click rings, LEVEL 7 · 1 V.\n- Filter RESPONSE 6 · sharp peak\n- Filter LEVEL 7 · 1 V\n- Patch Filter (row 10) to Output ch 1 (column B)\n- Patch Filter (row 10) to Output ch 2 (column C)\n- Listen for: a ticking, wooden ping, all on one pitch.",
           "set": {
             "vcf.freq": 5.2,
             "vcf.response": 6,
@@ -4759,7 +4759,7 @@
         {
           "title": "A sine and a triangle an octave up",
           "module": "osc",
-          "why": "Oscillator 1’s sine and Oscillator 2’s triangle straight into the envelope shaper, both following the keys. Pins D1, D4, I8 and J8. Unpin D2.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Oscillator 1 FREQUENCY 6 · 262 Hz: a sine with a little edge.\n- Oscillator 1 sine LEVEL 6 · 0.5 V\n- Oscillator 1 SHAPE 6.5\n- Oscillator 2 FREQUENCY 6.67 · 523 Hz\n- Oscillator 2 triangle LEVEL 3 · 0.1 V\n- Oscillator 2 SHAPE 5\n- INPUT LEVEL CHANNEL 1 5 · 1 semitone per key\n- Oscillator 1 ramp LEVEL 0 · 0 V: the Default patch’s sawtooth is not used.\n- Patch Osc 1 sine (row 1) to Envelope in (column D)\n- Patch Osc 2 triangle (row 4) to Envelope in (column D)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 1 frequency (column I)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 2 frequency (column J)",
+          "why": "Oscillator 1’s sine and Oscillator 2’s triangle straight into the envelope shaper, both following the keys. Pins D1, D4, I8 and J8. Unpin D2.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Oscillator 1 FREQUENCY 6 · 262 Hz\n- Oscillator 1 sine LEVEL 6 · 0.5 V\n- Oscillator 1 SHAPE 6.5: a sine with a little edge.\n- Oscillator 2 FREQUENCY 6.67 · 523 Hz\n- Oscillator 2 triangle LEVEL 3 · 0.1 V\n- Oscillator 2 SHAPE 5\n- INPUT LEVEL CHANNEL 1 5 · 1 semitone per key\n- Oscillator 1 ramp LEVEL 0 · 0 V: the Default patch’s sawtooth is not used.\n- Patch Osc 1 sine (row 1) to Envelope in (column D)\n- Patch Osc 2 triangle (row 4) to Envelope in (column D)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 1 frequency (column I)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 2 frequency (column J)",
           "set": {
             "osc1.freq": 6,
             "osc1.sine": 6,
@@ -5397,7 +5397,7 @@
         {
           "title": "A touch of spring",
           "module": "fx",
-          "why": "The envelope signal into the reverb, and the reverb to both outputs in place of the dry signal. Pins G12, B14 and C14. Unpin B12 and C12.\n- Unplug Envelope signal (row 12) from Output ch 1 (column B)\n- Unplug Envelope signal (row 12) from Output ch 2 (column C)\n- Reverb MIX 3 · 29% spring\n- Reverb LEVEL 8 · 1.3 V: mostly dry.\n- Patch Envelope signal (row 12) to Reverb in (column G)\n- Patch Reverberation (row 14) to Output ch 1 (column B)\n- Patch Reverberation (row 14) to Output ch 2 (column C)\n- Listen for: the run with a little room around it.",
+          "why": "The envelope signal into the reverb, and the reverb to both outputs in place of the dry signal. Pins G12, B14 and C14. Unpin B12 and C12.\n- Unplug Envelope signal (row 12) from Output ch 1 (column B)\n- Unplug Envelope signal (row 12) from Output ch 2 (column C)\n- Reverb MIX 3 · 29% spring: mostly dry.\n- Reverb LEVEL 8 · 1.3 V\n- Patch Envelope signal (row 12) to Reverb in (column G)\n- Patch Reverberation (row 14) to Output ch 1 (column B)\n- Patch Reverberation (row 14) to Output ch 2 (column C)\n- Listen for: the run with a little room around it.",
           "set": {
             "rev.mix": 3,
             "rev.level": 8
@@ -5736,7 +5736,7 @@
         {
           "title": "Noise turned into a whistle",
           "module": "filter",
-          "why": "Thin noise into a filter that is close to ringing on its own, and the keyboard into the filter frequency (N8). Pins H7 and N8. Unpin D2 and I8.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Unplug Input ch 1 (keyboard) (row 8) from Osc 1 frequency (column I)\n- Noise LEVEL 6 · 0.5 V\n- Noise COLOUR 7: thin, hissy noise.\n- Filter FREQUENCY 5.2 · 260 Hz\n- Filter RESPONSE 6.3 · sharp peak: just short of oscillation.\n- Filter LEVEL 9 · 1.6 V\n- INPUT LEVEL CHANNEL 1 3.1 · 0.6 semitones per key: the filter moves an octave per 0.2 V, so it needs less of the keyboard than the oscillators to play in tune.\n- Oscillator 1 ramp LEVEL 0 · 0 V: the Default patch’s sawtooth is not used.\n- Patch Noise (row 7) to Filter in (column H)\n- Patch Input ch 1 (keyboard) (row 8) to Filter frequency (column N)\n- Listen for: nothing yet: row 10 is not pinned anywhere.",
+          "why": "Thin noise into a filter that is close to ringing on its own, and the keyboard into the filter frequency (N8). Pins H7 and N8. Unpin D2 and I8.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Unplug Input ch 1 (keyboard) (row 8) from Osc 1 frequency (column I)\n- Noise LEVEL 6 · 0.5 V\n- Noise COLOUR 7: thin, hissy noise.\n- Filter FREQUENCY 5.2 · 260 Hz: just short of oscillation.\n- Filter RESPONSE 6.3 · sharp peak\n- Filter LEVEL 9 · 1.6 V\n- INPUT LEVEL CHANNEL 1 3.1 · 0.6 semitones per key: the filter moves an octave per 0.2 V, so it needs less of the keyboard than the oscillators to play in tune.\n- Oscillator 1 ramp LEVEL 0 · 0 V: the Default patch’s sawtooth is not used.\n- Patch Noise (row 7) to Filter in (column H)\n- Patch Input ch 1 (keyboard) (row 8) to Filter frequency (column N)\n- Listen for: nothing yet: row 10 is not pinned anywhere.",
           "set": {
             "noise.level": 6,
             "noise.colour": 7,
@@ -5830,7 +5830,7 @@
         {
           "title": "A fifth through a vowel",
           "module": "osc",
-          "why": "Oscillator 1’s ramp and Oscillator 2’s triangle a fifth above into the filter, both following the keys. Pins H2, H4, I8 and J8. Unpin D2. Oscillator 1 FREQUENCY 6 · 262 Hz, ramp LEVEL 5 · 0.5 V; Oscillator 2 FREQUENCY 6.4 · 392 Hz, a fifth up, triangle LEVEL 6 · 0.5 V, SHAPE 8.5.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Oscillator 1 FREQUENCY 6 · 262 Hz\n- Oscillator 1 ramp LEVEL 5 · 0.5 V\n- Oscillator 2 FREQUENCY 6.39 · 392 Hz\n- Oscillator 2 triangle LEVEL 6 · 0.5 V\n- Oscillator 2 SHAPE 8.5: the triangle leaning into a ramp.\n- INPUT LEVEL CHANNEL 1 5 · 1 semitone per key\n- Filter FREQUENCY 6.4 · 648 Hz\n- Filter RESPONSE 5 · sharp peak: a peak around 650 Hz, an open vowel.\n- Filter LEVEL 7 · 1 V\n- Patch Osc 1 ramp (row 2) to Filter in (column H)\n- Patch Osc 2 triangle (row 4) to Filter in (column H)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 1 frequency (column I)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 2 frequency (column J)\n- Listen for: nothing yet: row 10 is not pinned anywhere.",
+          "why": "Oscillator 1’s ramp and Oscillator 2’s triangle a fifth above into the filter, both following the keys. Pins H2, H4, I8 and J8. Unpin D2. Oscillator 1 FREQUENCY 6 · 262 Hz, ramp LEVEL 5 · 0.5 V; Oscillator 2 FREQUENCY 6.4 · 392 Hz, a fifth up, triangle LEVEL 6 · 0.5 V, SHAPE 8.5.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Oscillator 1 FREQUENCY 6 · 262 Hz\n- Oscillator 1 ramp LEVEL 5 · 0.5 V\n- Oscillator 2 FREQUENCY 6.39 · 392 Hz: the triangle leaning into a ramp.\n- Oscillator 2 triangle LEVEL 6 · 0.5 V\n- Oscillator 2 SHAPE 8.5\n- INPUT LEVEL CHANNEL 1 5 · 1 semitone per key\n- Filter FREQUENCY 6.4 · 648 Hz: a peak around 650 Hz, an open vowel.\n- Filter RESPONSE 5 · sharp peak\n- Filter LEVEL 7 · 1 V\n- Patch Osc 1 ramp (row 2) to Filter in (column H)\n- Patch Osc 2 triangle (row 4) to Filter in (column H)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 1 frequency (column I)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 2 frequency (column J)\n- Listen for: nothing yet: row 10 is not pinned anywhere.",
           "set": {
             "osc1.freq": 6,
             "osc1.ramp": 5,
@@ -6161,7 +6161,7 @@
         {
           "title": "Two tones across the speakers",
           "module": "out",
-          "why": "Each output channel has its own tone control. Set them apart.\n- OUTPUT FILTER CHANNEL 1 3 · treble cut\n- OUTPUT FILTER CHANNEL 2 6.5 · bass cut: darker on the left. OUTPUT FILTER CHANNEL 2 at 6.5 · bass cut: thinner on the right.\n- Listen for: the low body of the drone on the left and its airy top on the right.",
+          "why": "Each output channel has its own tone control. Set them apart.\n- OUTPUT FILTER CHANNEL 1 3 · treble cut: darker on the left.\n- OUTPUT FILTER CHANNEL 2 6.5 · bass cut: thinner on the right.\n- Listen for: the low body of the drone on the left and its airy top on the right.",
           "set": {
             "out1.filter": 3,
             "out2.filter": 6.5
@@ -6471,7 +6471,7 @@
         {
           "title": "Oscillator 3 tides the springs",
           "module": "fx",
-          "why": "Oscillator 3’s triangle, very slow and at full level, into the reverb MIX column (M6). Pin M6.\n- Oscillator 3 FREQUENCY 1.59 · 0.08 Hz: one cycle every twelve seconds. Oscillator 3 triangle LEVEL 10 · 1.5 V, SHAPE 5: the MIX swings from about a quarter to nearly all spring.\n- Oscillator 3 triangle LEVEL 10 · 1.5 V\n- Oscillator 3 SHAPE 5\n- Patch Osc 3 triangle (row 6) to Reverb mix (column M)\n- Listen for: the pad slowly drawing near and then retreating into a vast space.",
+          "why": "Oscillator 3’s triangle, very slow and at full level, into the reverb MIX column (M6). Pin M6.\n- Oscillator 3 FREQUENCY 1.59 · 0.08 Hz: one cycle every twelve seconds.\n- Oscillator 3 triangle LEVEL 10 · 1.5 V: the MIX swings from about a quarter to nearly all spring.\n- Oscillator 3 SHAPE 5\n- Patch Osc 3 triangle (row 6) to Reverb mix (column M)\n- Listen for: the pad slowly drawing near and then retreating into a vast space.",
           "set": {
             "osc3.freq": 1.59,
             "osc3.tri": 10,
@@ -6613,7 +6613,7 @@
         {
           "title": "Two sines",
           "module": "osc",
-          "why": "Oscillator 1’s sine into ring input A and the filter’s self-oscillating sine into ring input B. Pins E1 and F10. Unpin D2 and I8.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Unplug Input ch 1 (keyboard) (row 8) from Osc 1 frequency (column I)\n- Oscillator 1 FREQUENCY 5.8 · 212 Hz\n- Oscillator 1 sine LEVEL 6 · 0.5 V\n- Oscillator 1 SHAPE 5\n- Filter FREQUENCY 6.4 · 648 Hz\n- Filter RESPONSE 7.5 · oscillating: the filter sings on its own.\n- Filter LEVEL 5 · 0.5 V\n- Oscillator 1 ramp LEVEL 0 · 0 V: the Default patch’s sawtooth is not used.\n- Patch Osc 1 sine (row 1) to Ring mod A (column E)\n- Patch Filter (row 10) to Ring mod B (column F)\n- Listen for: nothing yet: the ring modulator is not pinned anywhere.",
+          "why": "Oscillator 1’s sine into ring input A and the filter’s self-oscillating sine into ring input B. Pins E1 and F10. Unpin D2 and I8.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Unplug Input ch 1 (keyboard) (row 8) from Osc 1 frequency (column I)\n- Oscillator 1 FREQUENCY 5.8 · 212 Hz\n- Oscillator 1 sine LEVEL 6 · 0.5 V\n- Oscillator 1 SHAPE 5\n- Filter FREQUENCY 6.4 · 648 Hz: the filter sings on its own.\n- Filter RESPONSE 7.5 · oscillating\n- Filter LEVEL 5 · 0.5 V\n- Oscillator 1 ramp LEVEL 0 · 0 V: the Default patch’s sawtooth is not used.\n- Patch Osc 1 sine (row 1) to Ring mod A (column E)\n- Patch Filter (row 10) to Ring mod B (column F)\n- Listen for: nothing yet: the ring modulator is not pinned anywhere.",
           "set": {
             "osc1.freq": 5.8,
             "osc1.sine": 6,
@@ -6758,7 +6758,7 @@
         {
           "title": "Oscillator 3 glides the tone",
           "module": "lfo",
-          "why": "Oscillator 3’s very slow triangle into the filter frequency (N6). Pin N6.\n- Oscillator 3 FREQUENCY 1.59 · 0.08 Hz: one cycle every twelve seconds. Oscillator 3 triangle LEVEL 4 · 0.2 V, SHAPE 5: almost an octave either way.\n- Oscillator 3 triangle LEVEL 4 · 0.2 V\n- Oscillator 3 SHAPE 5\n- Patch Osc 3 triangle (row 6) to Filter frequency (column N)\n- Listen for: the tone gliding slowly up and down like something calling from under the ocean.",
+          "why": "Oscillator 3’s very slow triangle into the filter frequency (N6). Pin N6.\n- Oscillator 3 FREQUENCY 1.59 · 0.08 Hz: one cycle every twelve seconds.\n- Oscillator 3 triangle LEVEL 4 · 0.2 V: almost an octave either way.\n- Oscillator 3 SHAPE 5\n- Patch Osc 3 triangle (row 6) to Filter frequency (column N)\n- Listen for: the tone gliding slowly up and down like something calling from under the ocean.",
           "set": {
             "osc3.freq": 1.59,
             "osc3.tri": 4,
@@ -6854,7 +6854,7 @@
         {
           "title": "Oscillator 3 bends the fifth",
           "module": "lfo",
-          "why": "Oscillator 3’s very slow triangle into Oscillator 2’s frequency (J6). Pin J6.\n- Oscillator 3 FREQUENCY 1.14 · 0.05 Hz: one cycle every twenty seconds. Oscillator 3 triangle LEVEL 3 · 0.1 V, SHAPE 5: a few semitones either way.\n- Oscillator 3 triangle LEVEL 3 · 0.1 V\n- Oscillator 3 SHAPE 5\n- Patch Osc 3 triangle (row 6) to Osc 2 frequency (column J)\n- Listen for: the halo slowly souring into a clang and resolving back into a pure fifth.",
+          "why": "Oscillator 3’s very slow triangle into Oscillator 2’s frequency (J6). Pin J6.\n- Oscillator 3 FREQUENCY 1.14 · 0.05 Hz: one cycle every twenty seconds.\n- Oscillator 3 triangle LEVEL 3 · 0.1 V: a few semitones either way.\n- Oscillator 3 SHAPE 5\n- Patch Osc 3 triangle (row 6) to Osc 2 frequency (column J)\n- Listen for: the halo slowly souring into a clang and resolving back into a pure fifth.",
           "set": {
             "osc3.freq": 1.14,
             "osc3.tri": 3,
@@ -6907,7 +6907,7 @@
         {
           "title": "A folded sine and a glassy partial",
           "module": "osc",
-          "why": "Oscillator 1’s sine and Oscillator 2’s triangle two octaves up into the envelope shaper, both following the keys. Pins D1, D4, I8 and J8. Unpin D2.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Oscillator 1 FREQUENCY 6 · 262 Hz: just off centre, a few soft harmonics.\n- Oscillator 1 sine LEVEL 7 · 0.7 V\n- Oscillator 1 SHAPE 6.2\n- Oscillator 2 FREQUENCY 7.33 · 1.0 kHz\n- Oscillator 2 triangle LEVEL 3 · 0.1 V\n- Oscillator 2 SHAPE 5\n- INPUT LEVEL CHANNEL 1 5 · 1 semitone per key\n- Oscillator 1 ramp LEVEL 0 · 0 V: the Default patch’s sawtooth is not used.\n- Patch Osc 1 sine (row 1) to Envelope in (column D)\n- Patch Osc 2 triangle (row 4) to Envelope in (column D)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 1 frequency (column I)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 2 frequency (column J)\n- Listen for: short blips through the Default patch’s quick envelope.",
+          "why": "Oscillator 1’s sine and Oscillator 2’s triangle two octaves up into the envelope shaper, both following the keys. Pins D1, D4, I8 and J8. Unpin D2.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Oscillator 1 FREQUENCY 6 · 262 Hz\n- Oscillator 1 sine LEVEL 7 · 0.7 V\n- Oscillator 1 SHAPE 6.2: just off centre, a few soft harmonics.\n- Oscillator 2 FREQUENCY 7.33 · 1.0 kHz\n- Oscillator 2 triangle LEVEL 3 · 0.1 V\n- Oscillator 2 SHAPE 5\n- INPUT LEVEL CHANNEL 1 5 · 1 semitone per key\n- Oscillator 1 ramp LEVEL 0 · 0 V: the Default patch’s sawtooth is not used.\n- Patch Osc 1 sine (row 1) to Envelope in (column D)\n- Patch Osc 2 triangle (row 4) to Envelope in (column D)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 1 frequency (column I)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 2 frequency (column J)\n- Listen for: short blips through the Default patch’s quick envelope.",
           "set": {
             "osc1.freq": 6,
             "osc1.sine": 7,
@@ -7009,7 +7009,7 @@
         {
           "title": "A soft, ringing tone",
           "module": "osc",
-          "why": "Oscillator 2’s triangle and Oscillator 1’s sine an octave up into the filter, both following the keys. Pins H4, H1, I8 and J8. Unpin D2.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Oscillator 2 FREQUENCY 6 · 262 Hz\n- Oscillator 2 triangle LEVEL 6 · 0.5 V\n- Oscillator 2 SHAPE 5\n- Oscillator 1 FREQUENCY 6.67 · 523 Hz\n- Oscillator 1 sine LEVEL 3 · 0.1 V\n- Oscillator 1 SHAPE 5\n- INPUT LEVEL CHANNEL 1 5 · 1 semitone per key\n- Filter FREQUENCY 6.2 · 557 Hz\n- Filter RESPONSE 5 · sharp peak: a gentle ring.\n- Filter LEVEL 7 · 1 V\n- Oscillator 1 ramp LEVEL 0 · 0 V: the Default patch’s sawtooth is not used.\n- Patch Osc 2 triangle (row 4) to Filter in (column H)\n- Patch Osc 1 sine (row 1) to Filter in (column H)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 1 frequency (column I)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 2 frequency (column J)\n- Listen for: nothing yet: row 10 is not pinned anywhere.",
+          "why": "Oscillator 2’s triangle and Oscillator 1’s sine an octave up into the filter, both following the keys. Pins H4, H1, I8 and J8. Unpin D2.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Oscillator 2 FREQUENCY 6 · 262 Hz\n- Oscillator 2 triangle LEVEL 6 · 0.5 V\n- Oscillator 2 SHAPE 5\n- Oscillator 1 FREQUENCY 6.67 · 523 Hz\n- Oscillator 1 sine LEVEL 3 · 0.1 V\n- Oscillator 1 SHAPE 5\n- INPUT LEVEL CHANNEL 1 5 · 1 semitone per key\n- Filter FREQUENCY 6.2 · 557 Hz: a gentle ring.\n- Filter RESPONSE 5 · sharp peak\n- Filter LEVEL 7 · 1 V\n- Oscillator 1 ramp LEVEL 0 · 0 V: the Default patch’s sawtooth is not used.\n- Patch Osc 2 triangle (row 4) to Filter in (column H)\n- Patch Osc 1 sine (row 1) to Filter in (column H)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 1 frequency (column I)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 2 frequency (column J)\n- Listen for: nothing yet: row 10 is not pinned anywhere.",
           "set": {
             "osc2.freq": 6,
             "osc2.tri": 6,
@@ -7664,7 +7664,7 @@
         {
           "title": "Oscillator 3 breathes the decay",
           "module": "lfo",
-          "why": "Oscillator 3’s slow triangle into the decay column (L6). Pin L6.\n- Oscillator 3 FREQUENCY 2.47 · 0.20 Hz: one breath every five seconds. Oscillator 3 triangle LEVEL 6 · 0.5 V, SHAPE 5: DECAY from about half to about twice the knob.\n- Oscillator 3 triangle LEVEL 6 · 0.5 V\n- Oscillator 3 SHAPE 5\n- Patch Osc 3 triangle (row 6) to Envelope decay (column L)\n- Listen for: the arpeggio slowly going from staccato to legato and back, as if it were breathing.",
+          "why": "Oscillator 3’s slow triangle into the decay column (L6). Pin L6.\n- Oscillator 3 FREQUENCY 2.47 · 0.20 Hz: one breath every five seconds.\n- Oscillator 3 triangle LEVEL 6 · 0.5 V: DECAY from about half to about twice the knob.\n- Oscillator 3 SHAPE 5\n- Patch Osc 3 triangle (row 6) to Envelope decay (column L)\n- Listen for: the arpeggio slowly going from staccato to legato and back, as if it were breathing.",
           "set": {
             "osc3.freq": 2.47,
             "osc3.tri": 6,
@@ -7734,7 +7734,7 @@
         {
           "title": "Triangle and ramp into a fixed peak",
           "module": "osc",
-          "why": "Oscillator 2’s triangle and a little of Oscillator 1’s ramp into the filter, both following the keys. The filter does not. Pins H4, H2, I8 and J8. Unpin D2.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Oscillator 2 FREQUENCY 6 · 262 Hz\n- Oscillator 2 triangle LEVEL 6 · 0.5 V\n- Oscillator 2 SHAPE 5\n- Oscillator 1 FREQUENCY 6 · 262 Hz\n- Oscillator 1 ramp LEVEL 2.5 · 0.1 V\n- INPUT LEVEL CHANNEL 1 5 · 1 semitone per key\n- Filter FREQUENCY 6.7 · 814 Hz\n- Filter RESPONSE 5.5 · sharp peak: a peak around 800 Hz.\n- Filter LEVEL 7 · 1 V\n- Patch Osc 2 triangle (row 4) to Filter in (column H)\n- Patch Osc 1 ramp (row 2) to Filter in (column H)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 1 frequency (column I)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 2 frequency (column J)\n- Listen for: nothing yet: row 10 is not pinned anywhere.",
+          "why": "Oscillator 2’s triangle and a little of Oscillator 1’s ramp into the filter, both following the keys. The filter does not. Pins H4, H2, I8 and J8. Unpin D2.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Oscillator 2 FREQUENCY 6 · 262 Hz\n- Oscillator 2 triangle LEVEL 6 · 0.5 V\n- Oscillator 2 SHAPE 5\n- Oscillator 1 FREQUENCY 6 · 262 Hz\n- Oscillator 1 ramp LEVEL 2.5 · 0.1 V\n- INPUT LEVEL CHANNEL 1 5 · 1 semitone per key\n- Filter FREQUENCY 6.7 · 814 Hz: a peak around 800 Hz.\n- Filter RESPONSE 5.5 · sharp peak\n- Filter LEVEL 7 · 1 V\n- Patch Osc 2 triangle (row 4) to Filter in (column H)\n- Patch Osc 1 ramp (row 2) to Filter in (column H)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 1 frequency (column I)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 2 frequency (column J)\n- Listen for: nothing yet: row 10 is not pinned anywhere.",
           "set": {
             "osc2.freq": 6,
             "osc2.tri": 6,
@@ -8141,7 +8141,7 @@
         {
           "title": "Ramp and pulse in unison",
           "module": "osc",
-          "why": "Oscillator 1’s ramp and Oscillator 2’s square into the filter, both following the keys. Pins H2, H3, I8 and J8. Unpin D2.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Oscillator 1 FREQUENCY 6 · 262 Hz\n- Oscillator 1 ramp LEVEL 3 · 0.2 V\n- Oscillator 2 FREQUENCY 6 · 262 Hz\n- Oscillator 2 square LEVEL 4 · 0.3 V\n- Oscillator 2 SHAPE 6.5: a slightly narrowed square. INPUT LEVEL CHANNEL 1 at 5 · 1 semitone per key.\n- INPUT LEVEL CHANNEL 1 5 · 1 semitone per key\n- Filter FREQUENCY 6.6 · 754 Hz\n- Filter RESPONSE 3.5 · low-pass\n- Filter LEVEL 7 · 1 V\n- Patch Osc 1 ramp (row 2) to Filter in (column H)\n- Patch Osc 2 square (row 3) to Filter in (column H)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 1 frequency (column I)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 2 frequency (column J)\n- Listen for: nothing yet: row 10 is not pinned anywhere.",
+          "why": "Oscillator 1’s ramp and Oscillator 2’s square into the filter, both following the keys. Pins H2, H3, I8 and J8. Unpin D2.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Oscillator 1 FREQUENCY 6 · 262 Hz\n- Oscillator 1 ramp LEVEL 3 · 0.2 V\n- Oscillator 2 FREQUENCY 6 · 262 Hz: a slightly narrowed square.\n- Oscillator 2 square LEVEL 4 · 0.3 V\n- Oscillator 2 SHAPE 6.5\n- INPUT LEVEL CHANNEL 1 5 · 1 semitone per key\n- Filter FREQUENCY 6.6 · 754 Hz\n- Filter RESPONSE 3.5 · low-pass\n- Filter LEVEL 7 · 1 V\n- Patch Osc 1 ramp (row 2) to Filter in (column H)\n- Patch Osc 2 square (row 3) to Filter in (column H)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 1 frequency (column I)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 2 frequency (column J)\n- Listen for: nothing yet: row 10 is not pinned anywhere.",
           "set": {
             "osc1.freq": 6,
             "osc1.ramp": 3,
@@ -8347,7 +8347,7 @@
         {
           "title": "Sine and triangle in unison",
           "module": "osc",
-          "why": "Oscillator 1’s sine and Oscillator 2’s triangle into the envelope shaper, both following the keys. Pins D1, D4, I8 and J8. Unpin D2.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Oscillator 1 FREQUENCY 6 · 262 Hz\n- Oscillator 1 sine LEVEL 6 · 0.5 V\n- Oscillator 1 SHAPE 6.5\n- Oscillator 2 FREQUENCY 6 · 262 Hz\n- Oscillator 2 triangle LEVEL 6 · 0.5 V\n- Oscillator 2 SHAPE 5: folded a little. Oscillator 2 FREQUENCY 6 · 262 Hz, triangle LEVEL 6 · 0.5 V, SHAPE 5. INPUT LEVEL CHANNEL 1 at 5 · 1 semitone per key.\n- INPUT LEVEL CHANNEL 1 5 · 1 semitone per key\n- Oscillator 1 ramp LEVEL 0 · 0 V: the Default patch’s sawtooth is not used.\n- Patch Osc 1 sine (row 1) to Envelope in (column D)\n- Patch Osc 2 triangle (row 4) to Envelope in (column D)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 1 frequency (column I)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 2 frequency (column J)\n- Listen for: short blips through the Default patch’s quick envelope.",
+          "why": "Oscillator 1’s sine and Oscillator 2’s triangle into the envelope shaper, both following the keys. Pins D1, D4, I8 and J8. Unpin D2.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Oscillator 1 FREQUENCY 6 · 262 Hz: folded a little. Oscillator 2 FREQUENCY 6 · 262 Hz, triangle LEVEL 6 · 0.5 V, SHAPE 5.\n- Oscillator 1 sine LEVEL 6 · 0.5 V\n- Oscillator 1 SHAPE 6.5\n- Oscillator 2 FREQUENCY 6 · 262 Hz\n- Oscillator 2 triangle LEVEL 6 · 0.5 V\n- Oscillator 2 SHAPE 5\n- INPUT LEVEL CHANNEL 1 5 · 1 semitone per key\n- Oscillator 1 ramp LEVEL 0 · 0 V: the Default patch’s sawtooth is not used.\n- Patch Osc 1 sine (row 1) to Envelope in (column D)\n- Patch Osc 2 triangle (row 4) to Envelope in (column D)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 1 frequency (column I)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 2 frequency (column J)\n- Listen for: short blips through the Default patch’s quick envelope.",
           "set": {
             "osc1.freq": 6,
             "osc1.sine": 6,
@@ -8750,7 +8750,7 @@
         {
           "title": "A closed pipe",
           "module": "osc",
-          "why": "Oscillator 2’s square an octave up and a little noise into the filter, the oscillator following the keys. Pins H3, H7 and J8. Unpin D2 and I8.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Unplug Input ch 1 (keyboard) (row 8) from Osc 1 frequency (column I)\n- Oscillator 2 FREQUENCY 6.67 · 523 Hz\n- Oscillator 2 square LEVEL 6 · 0.7 V\n- Oscillator 2 SHAPE 5: an even square, odd harmonics only. INPUT LEVEL CHANNEL 1 at 5 · 1 semitone per key.\n- INPUT LEVEL CHANNEL 1 5 · 1 semitone per key\n- Noise LEVEL 3 · 0.1 V\n- Noise COLOUR 6\n- Filter FREQUENCY 6.8 · 878 Hz\n- Filter RESPONSE 1.5 · low-pass\n- Filter LEVEL 8 · 1.3 V\n- Oscillator 1 ramp LEVEL 0 · 0 V: the Default patch’s sawtooth is not used.\n- Patch Osc 2 square (row 3) to Filter in (column H)\n- Patch Noise (row 7) to Filter in (column H)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 2 frequency (column J)\n- Listen for: nothing yet: row 10 is not pinned anywhere.",
+          "why": "Oscillator 2’s square an octave up and a little noise into the filter, the oscillator following the keys. Pins H3, H7 and J8. Unpin D2 and I8.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Unplug Input ch 1 (keyboard) (row 8) from Osc 1 frequency (column I)\n- Oscillator 2 FREQUENCY 6.67 · 523 Hz: an even square, odd harmonics only.\n- Oscillator 2 square LEVEL 6 · 0.7 V\n- Oscillator 2 SHAPE 5\n- INPUT LEVEL CHANNEL 1 5 · 1 semitone per key\n- Noise LEVEL 3 · 0.1 V\n- Noise COLOUR 6\n- Filter FREQUENCY 6.8 · 878 Hz\n- Filter RESPONSE 1.5 · low-pass\n- Filter LEVEL 8 · 1.3 V\n- Oscillator 1 ramp LEVEL 0 · 0 V: the Default patch’s sawtooth is not used.\n- Patch Osc 2 square (row 3) to Filter in (column H)\n- Patch Noise (row 7) to Filter in (column H)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 2 frequency (column J)\n- Listen for: nothing yet: row 10 is not pinned anywhere.",
           "set": {
             "osc2.freq": 6.667,
             "osc2.square": 6,
@@ -8857,7 +8857,7 @@
         {
           "title": "Odd harmonics",
           "module": "osc",
-          "why": "Oscillator 2’s square into the filter, following the keys. Pins H3 and J8. Unpin D2 and I8.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Unplug Input ch 1 (keyboard) (row 8) from Osc 1 frequency (column I)\n- Oscillator 2 FREQUENCY 6 · 262 Hz\n- Oscillator 2 square LEVEL 6 · 0.7 V\n- Oscillator 2 SHAPE 5: an even square. INPUT LEVEL CHANNEL 1 at 5 · 1 semitone per key.\n- INPUT LEVEL CHANNEL 1 5 · 1 semitone per key\n- Filter FREQUENCY 6.5 · 699 Hz\n- Filter RESPONSE 2 · low-pass\n- Filter LEVEL 8 · 1.3 V\n- Oscillator 1 ramp LEVEL 0 · 0 V: the Default patch’s sawtooth is not used.\n- Patch Osc 2 square (row 3) to Filter in (column H)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 2 frequency (column J)\n- Listen for: nothing yet: row 10 is not pinned anywhere.",
+          "why": "Oscillator 2’s square into the filter, following the keys. Pins H3 and J8. Unpin D2 and I8.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Unplug Input ch 1 (keyboard) (row 8) from Osc 1 frequency (column I)\n- Oscillator 2 FREQUENCY 6 · 262 Hz: an even square.\n- Oscillator 2 square LEVEL 6 · 0.7 V\n- Oscillator 2 SHAPE 5\n- INPUT LEVEL CHANNEL 1 5 · 1 semitone per key\n- Filter FREQUENCY 6.5 · 699 Hz\n- Filter RESPONSE 2 · low-pass\n- Filter LEVEL 8 · 1.3 V\n- Oscillator 1 ramp LEVEL 0 · 0 V: the Default patch’s sawtooth is not used.\n- Patch Osc 2 square (row 3) to Filter in (column H)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 2 frequency (column J)\n- Listen for: nothing yet: row 10 is not pinned anywhere.",
           "set": {
             "osc2.freq": 6,
             "osc2.square": 6,
@@ -8973,7 +8973,7 @@
         {
           "title": "The chanter",
           "module": "osc",
-          "why": "Oscillator 1’s ramp into a filter with a nasal peak, following the keys. Pins H2 and I8. Unpin D2 and C12.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Unplug Envelope signal (row 12) from Output ch 2 (column C)\n- Oscillator 1 FREQUENCY 6 · 262 Hz\n- Oscillator 1 ramp LEVEL 6 · 0.7 V\n- INPUT LEVEL CHANNEL 1 5 · 1 semitone per key\n- Filter FREQUENCY 7 · 1.0 kHz\n- Filter RESPONSE 4.5 · sharp peak: a peak around 1 kHz.\n- Filter LEVEL 8 · 1.3 V\n- Patch Osc 1 ramp (row 2) to Filter in (column H)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 1 frequency (column I)\n- Listen for: nothing yet: row 10 is not pinned anywhere.",
+          "why": "Oscillator 1’s ramp into a filter with a nasal peak, following the keys. Pins H2 and I8. Unpin D2 and C12.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Unplug Envelope signal (row 12) from Output ch 2 (column C)\n- Oscillator 1 FREQUENCY 6 · 262 Hz\n- Oscillator 1 ramp LEVEL 6 · 0.7 V\n- INPUT LEVEL CHANNEL 1 5 · 1 semitone per key\n- Filter FREQUENCY 7 · 1.0 kHz: a peak around 1 kHz.\n- Filter RESPONSE 4.5 · sharp peak\n- Filter LEVEL 8 · 1.3 V\n- Patch Osc 1 ramp (row 2) to Filter in (column H)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 1 frequency (column I)\n- Listen for: nothing yet: row 10 is not pinned anywhere.",
           "set": {
             "osc1.freq": 6,
             "osc1.ramp": 6,
@@ -9011,7 +9011,7 @@
         {
           "title": "The drone on channel 2",
           "module": "osc",
-          "why": "Oscillator 2’s triangle straight to channel 2 (C4), not through the envelope, so it never stops. Pin C4.\n- Oscillator 2 FREQUENCY 5.17 · 110 Hz: the A two octaves below the chanter. Oscillator 2 triangle LEVEL 5 · 0.4 V, SHAPE 8: leaning into a ramp, for a reedy buzz.\n- Oscillator 2 triangle LEVEL 5 · 0.4 V\n- Oscillator 2 SHAPE 8\n- PAN CHANNEL 2 7 · right of centre\n- Patch Osc 2 triangle (row 4) to Output ch 2 (column C)\n- Listen for: a steady, buzzing drone on the right under every note of the tune.",
+          "why": "Oscillator 2’s triangle straight to channel 2 (C4), not through the envelope, so it never stops. Pin C4.\n- Oscillator 2 FREQUENCY 5.17 · 110 Hz: the A two octaves below the chanter.\n- Oscillator 2 triangle LEVEL 5 · 0.4 V\n- Oscillator 2 SHAPE 8: leaning into a ramp, for a reedy buzz.\n- PAN CHANNEL 2 7 · right of centre\n- Patch Osc 2 triangle (row 4) to Output ch 2 (column C)\n- Listen for: a steady, buzzing drone on the right under every note of the tune.",
           "set": {
             "osc2.freq": 5.167,
             "osc2.tri": 5,
@@ -9179,7 +9179,7 @@
         {
           "title": "A buzzing pulse",
           "module": "osc",
-          "why": "Oscillator 2’s narrow pulse and Oscillator 1’s ramp into a filter with a high peak, both following the keys. Pins H3, H2, I8 and J8. Unpin D2.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Oscillator 2 FREQUENCY 6 · 262 Hz\n- Oscillator 2 square LEVEL 6 · 0.7 V\n- Oscillator 2 SHAPE 7.5: a narrow pulse. Oscillator 1 FREQUENCY 6 · 262 Hz, ramp LEVEL 3 · 0.2 V. INPUT LEVEL CHANNEL 1 at 5 · 1 semitone per key.\n- Oscillator 1 FREQUENCY 6 · 262 Hz\n- Oscillator 1 ramp LEVEL 3 · 0.2 V\n- INPUT LEVEL CHANNEL 1 5 · 1 semitone per key\n- Filter FREQUENCY 7.4 · 1.4 kHz\n- Filter RESPONSE 5.5 · sharp peak: a sharp peak around 1.5 kHz.\n- Filter LEVEL 6 · 0.7 V\n- Patch Osc 2 square (row 3) to Filter in (column H)\n- Patch Osc 1 ramp (row 2) to Filter in (column H)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 1 frequency (column I)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 2 frequency (column J)\n- Listen for: nothing yet: row 10 is not pinned anywhere.",
+          "why": "Oscillator 2’s narrow pulse and Oscillator 1’s ramp into a filter with a high peak, both following the keys. Pins H3, H2, I8 and J8. Unpin D2.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Oscillator 2 FREQUENCY 6 · 262 Hz: a narrow pulse. Oscillator 1 FREQUENCY 6 · 262 Hz, ramp LEVEL 3 · 0.2 V.\n- Oscillator 2 square LEVEL 6 · 0.7 V\n- Oscillator 2 SHAPE 7.5\n- Oscillator 1 FREQUENCY 6 · 262 Hz\n- Oscillator 1 ramp LEVEL 3 · 0.2 V\n- INPUT LEVEL CHANNEL 1 5 · 1 semitone per key\n- Filter FREQUENCY 7.4 · 1.4 kHz: a sharp peak around 1.5 kHz.\n- Filter RESPONSE 5.5 · sharp peak\n- Filter LEVEL 6 · 0.7 V\n- Patch Osc 2 square (row 3) to Filter in (column H)\n- Patch Osc 1 ramp (row 2) to Filter in (column H)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 1 frequency (column I)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 2 frequency (column J)\n- Listen for: nothing yet: row 10 is not pinned anywhere.",
           "set": {
             "osc2.freq": 6,
             "osc2.square": 6,
@@ -9485,7 +9485,7 @@
         {
           "title": "A small section",
           "module": "osc",
-          "why": "Oscillator 1’s ramp and Oscillator 2’s triangle a hair apart into a ringing filter, both following the keys. Pins H2, H4, I8 and J8. Unpin D2.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Oscillator 1 FREQUENCY 6 · 262 Hz\n- Oscillator 1 ramp LEVEL 5 · 0.5 V\n- Oscillator 2 FREQUENCY 6 · 262 Hz\n- Oscillator 2 triangle LEVEL 5 · 0.4 V\n- Oscillator 2 SHAPE 5\n- INPUT LEVEL CHANNEL 1 5 · 1 semitone per key\n- Filter FREQUENCY 6.3 · 601 Hz\n- Filter RESPONSE 4.5 · sharp peak: a woody ring.\n- Filter LEVEL 8 · 1.3 V\n- Patch Osc 1 ramp (row 2) to Filter in (column H)\n- Patch Osc 2 triangle (row 4) to Filter in (column H)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 1 frequency (column I)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 2 frequency (column J)\n- Listen for: nothing yet: row 10 is not pinned anywhere.",
+          "why": "Oscillator 1’s ramp and Oscillator 2’s triangle a hair apart into a ringing filter, both following the keys. Pins H2, H4, I8 and J8. Unpin D2.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Oscillator 1 FREQUENCY 6 · 262 Hz\n- Oscillator 1 ramp LEVEL 5 · 0.5 V\n- Oscillator 2 FREQUENCY 6 · 262 Hz\n- Oscillator 2 triangle LEVEL 5 · 0.4 V\n- Oscillator 2 SHAPE 5\n- INPUT LEVEL CHANNEL 1 5 · 1 semitone per key\n- Filter FREQUENCY 6.3 · 601 Hz: a woody ring.\n- Filter RESPONSE 4.5 · sharp peak\n- Filter LEVEL 8 · 1.3 V\n- Patch Osc 1 ramp (row 2) to Filter in (column H)\n- Patch Osc 2 triangle (row 4) to Filter in (column H)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 1 frequency (column I)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 2 frequency (column J)\n- Listen for: nothing yet: row 10 is not pinned anywhere.",
           "set": {
             "osc1.freq": 6,
             "osc1.ramp": 5,
@@ -9680,7 +9680,7 @@
         {
           "title": "A nasal string",
           "module": "osc",
-          "why": "Oscillator 2’s narrow pulse and Oscillator 1’s ramp into the filter, both following the keys. Pins H3, H2, I8 and J8. Unpin D2.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Oscillator 2 FREQUENCY 6 · 262 Hz\n- Oscillator 2 square LEVEL 5 · 0.5 V\n- Oscillator 2 SHAPE 2.5: a narrow pulse. Oscillator 1 FREQUENCY 6 · 262 Hz, ramp LEVEL 3 · 0.2 V. INPUT LEVEL CHANNEL 1 at 5 · 1 semitone per key.\n- Oscillator 1 FREQUENCY 6 · 262 Hz\n- Oscillator 1 ramp LEVEL 3 · 0.2 V\n- INPUT LEVEL CHANNEL 1 5 · 1 semitone per key\n- Filter FREQUENCY 6.8 · 878 Hz\n- Filter RESPONSE 3.5 · low-pass\n- Filter LEVEL 8 · 1.3 V\n- Patch Osc 2 square (row 3) to Filter in (column H)\n- Patch Osc 1 ramp (row 2) to Filter in (column H)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 1 frequency (column I)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 2 frequency (column J)\n- Listen for: nothing yet: row 10 is not pinned anywhere.",
+          "why": "Oscillator 2’s narrow pulse and Oscillator 1’s ramp into the filter, both following the keys. Pins H3, H2, I8 and J8. Unpin D2.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Oscillator 2 FREQUENCY 6 · 262 Hz: a narrow pulse. Oscillator 1 FREQUENCY 6 · 262 Hz, ramp LEVEL 3 · 0.2 V.\n- Oscillator 2 square LEVEL 5 · 0.5 V\n- Oscillator 2 SHAPE 2.5\n- Oscillator 1 FREQUENCY 6 · 262 Hz\n- Oscillator 1 ramp LEVEL 3 · 0.2 V\n- INPUT LEVEL CHANNEL 1 5 · 1 semitone per key\n- Filter FREQUENCY 6.8 · 878 Hz\n- Filter RESPONSE 3.5 · low-pass\n- Filter LEVEL 8 · 1.3 V\n- Patch Osc 2 square (row 3) to Filter in (column H)\n- Patch Osc 1 ramp (row 2) to Filter in (column H)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 1 frequency (column I)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 2 frequency (column J)\n- Listen for: nothing yet: row 10 is not pinned anywhere.",
           "set": {
             "osc2.freq": 6,
             "osc2.square": 5,
@@ -9798,7 +9798,7 @@
         {
           "title": "A folded, buzzing sine",
           "module": "osc",
-          "why": "Oscillator 1’s sine, folded hard, into a filter with a sharp peak, following the keys. Pins H1 and I8. Unpin D2.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Oscillator 1 FREQUENCY 6 · 262 Hz\n- Oscillator 1 sine LEVEL 7 · 0.7 V\n- Oscillator 1 SHAPE 8.5: folded nearly to a rectified wave. INPUT LEVEL CHANNEL 1 at 5 · 1 semitone per key.\n- INPUT LEVEL CHANNEL 1 5 · 1 semitone per key\n- Filter FREQUENCY 6.8 · 878 Hz\n- Filter RESPONSE 5.5 · sharp peak\n- Filter LEVEL 6 · 0.7 V\n- Oscillator 1 ramp LEVEL 0 · 0 V: the Default patch’s sawtooth is not used.\n- Patch Osc 1 sine (row 1) to Filter in (column H)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 1 frequency (column I)\n- Listen for: nothing yet: row 10 is not pinned anywhere.",
+          "why": "Oscillator 1’s sine, folded hard, into a filter with a sharp peak, following the keys. Pins H1 and I8. Unpin D2.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Oscillator 1 FREQUENCY 6 · 262 Hz: folded nearly to a rectified wave.\n- Oscillator 1 sine LEVEL 7 · 0.7 V\n- Oscillator 1 SHAPE 8.5\n- INPUT LEVEL CHANNEL 1 5 · 1 semitone per key\n- Filter FREQUENCY 6.8 · 878 Hz\n- Filter RESPONSE 5.5 · sharp peak\n- Filter LEVEL 6 · 0.7 V\n- Oscillator 1 ramp LEVEL 0 · 0 V: the Default patch’s sawtooth is not used.\n- Patch Osc 1 sine (row 1) to Filter in (column H)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 1 frequency (column I)\n- Listen for: nothing yet: row 10 is not pinned anywhere.",
           "set": {
             "osc1.freq": 6,
             "osc1.sine": 7,
@@ -10004,7 +10004,7 @@
         {
           "title": "The bar and its tuned overtone",
           "module": "osc",
-          "why": "Oscillator 2’s triangle and Oscillator 1’s sine two octaves up into the filter, both following the keys. Pins H4, H1, I8 and J8. Unpin D2.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Oscillator 2 FREQUENCY 6 · 262 Hz\n- Oscillator 2 triangle LEVEL 7 · 0.7 V\n- Oscillator 2 SHAPE 5\n- Oscillator 1 FREQUENCY 7.33 · 1.0 kHz\n- Oscillator 1 sine LEVEL 3 · 0.1 V\n- INPUT LEVEL CHANNEL 1 5 · 1 semitone per key\n- Filter FREQUENCY 6.8 · 878 Hz\n- Filter RESPONSE 4 · low-pass: a woody knock.\n- Filter LEVEL 8 · 1.3 V\n- Oscillator 1 ramp LEVEL 0 · 0 V: the Default patch’s sawtooth is not used.\n- Patch Osc 2 triangle (row 4) to Filter in (column H)\n- Patch Osc 1 sine (row 1) to Filter in (column H)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 1 frequency (column I)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 2 frequency (column J)\n- Listen for: nothing yet: row 10 is not pinned anywhere.",
+          "why": "Oscillator 2’s triangle and Oscillator 1’s sine two octaves up into the filter, both following the keys. Pins H4, H1, I8 and J8. Unpin D2.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Oscillator 2 FREQUENCY 6 · 262 Hz\n- Oscillator 2 triangle LEVEL 7 · 0.7 V\n- Oscillator 2 SHAPE 5\n- Oscillator 1 FREQUENCY 7.33 · 1.0 kHz\n- Oscillator 1 sine LEVEL 3 · 0.1 V\n- INPUT LEVEL CHANNEL 1 5 · 1 semitone per key\n- Filter FREQUENCY 6.8 · 878 Hz: a woody knock.\n- Filter RESPONSE 4 · low-pass\n- Filter LEVEL 8 · 1.3 V\n- Oscillator 1 ramp LEVEL 0 · 0 V: the Default patch’s sawtooth is not used.\n- Patch Osc 2 triangle (row 4) to Filter in (column H)\n- Patch Osc 1 sine (row 1) to Filter in (column H)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 1 frequency (column I)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 2 frequency (column J)\n- Listen for: nothing yet: row 10 is not pinned anywhere.",
           "set": {
             "osc2.freq": 6,
             "osc2.tri": 7,
@@ -10219,7 +10219,7 @@
         {
           "title": "Twins a hair apart",
           "module": "osc",
-          "why": "Oscillator 1’s sine and Oscillator 2’s triangle, a hair sharp, into the envelope shaper, both following the keys. Pins D1, D4, I8 and J8. Unpin D2.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Oscillator 1 FREQUENCY 6 · 262 Hz\n- Oscillator 1 sine LEVEL 7 · 0.7 V\n- Oscillator 2 FREQUENCY 6.01 · 265 Hz\n- Oscillator 2 triangle LEVEL 7 · 0.7 V\n- Oscillator 2 SHAPE 5: about 1% sharp. INPUT LEVEL CHANNEL 1 at 5 · 1 semitone per key.\n- INPUT LEVEL CHANNEL 1 5 · 1 semitone per key\n- Oscillator 1 ramp LEVEL 0 · 0 V: the Default patch’s sawtooth is not used.\n- Patch Osc 1 sine (row 1) to Envelope in (column D)\n- Patch Osc 2 triangle (row 4) to Envelope in (column D)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 1 frequency (column I)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 2 frequency (column J)\n- Listen for: quick, beating blips through the Default patch’s envelope.",
+          "why": "Oscillator 1’s sine and Oscillator 2’s triangle, a hair sharp, into the envelope shaper, both following the keys. Pins D1, D4, I8 and J8. Unpin D2.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Oscillator 1 FREQUENCY 6 · 262 Hz\n- Oscillator 1 sine LEVEL 7 · 0.7 V\n- Oscillator 2 FREQUENCY 6.01 · 265 Hz: about 1% sharp.\n- Oscillator 2 triangle LEVEL 7 · 0.7 V\n- Oscillator 2 SHAPE 5\n- INPUT LEVEL CHANNEL 1 5 · 1 semitone per key\n- Oscillator 1 ramp LEVEL 0 · 0 V: the Default patch’s sawtooth is not used.\n- Patch Osc 1 sine (row 1) to Envelope in (column D)\n- Patch Osc 2 triangle (row 4) to Envelope in (column D)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 1 frequency (column I)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 2 frequency (column J)\n- Listen for: quick, beating blips through the Default patch’s envelope.",
           "set": {
             "osc1.freq": 6,
             "osc1.sine": 7,
@@ -10636,7 +10636,7 @@
         {
           "title": "A low sine",
           "module": "osc",
-          "why": "Oscillator 1’s sine into the envelope shaper, following the keys. Pins D1 and I8. Unpin D2.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Oscillator 1 FREQUENCY 5.64 · 180 Hz: the C two octaves below middle C plays about 45 Hz. Oscillator 1 sine LEVEL 7 · 0.7 V, SHAPE 5. INPUT LEVEL CHANNEL 1 at 5 · 1 semitone per key.\n- Oscillator 1 sine LEVEL 7 · 0.7 V\n- Oscillator 1 SHAPE 5\n- INPUT LEVEL CHANNEL 1 5 · 1 semitone per key\n- Oscillator 1 ramp LEVEL 0 · 0 V: the Default patch’s sawtooth is not used.\n- Patch Osc 1 sine (row 1) to Envelope in (column D)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 1 frequency (column I)\n- Listen for: very short low thumps through the Default patch’s envelope.",
+          "why": "Oscillator 1’s sine into the envelope shaper, following the keys. Pins D1 and I8. Unpin D2.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Oscillator 1 FREQUENCY 5.64 · 180 Hz: the C two octaves below middle C plays about 45 Hz. Oscillator 1 sine LEVEL 7 · 0.7 V, SHAPE 5.\n- Oscillator 1 sine LEVEL 7 · 0.7 V\n- Oscillator 1 SHAPE 5\n- INPUT LEVEL CHANNEL 1 5 · 1 semitone per key\n- Oscillator 1 ramp LEVEL 0 · 0 V: the Default patch’s sawtooth is not used.\n- Patch Osc 1 sine (row 1) to Envelope in (column D)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 1 frequency (column I)\n- Listen for: very short low thumps through the Default patch’s envelope.",
           "set": {
             "osc1.freq": 5.64,
             "osc1.sine": 7,
@@ -11134,7 +11134,7 @@
         {
           "title": "A ringing, pitched skin",
           "module": "osc",
-          "why": "Oscillator 1’s folded sine into the envelope shaper, following the keys. Pins D1 and I8. Unpin D2.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Oscillator 1 FREQUENCY 6 · 262 Hz\n- Oscillator 1 sine LEVEL 8 · 1 V\n- Oscillator 1 SHAPE 6.5: a few soft harmonics. INPUT LEVEL CHANNEL 1 at 5 · 1 semitone per key.\n- INPUT LEVEL CHANNEL 1 5 · 1 semitone per key\n- Oscillator 1 ramp LEVEL 0 · 0 V: the Default patch’s sawtooth is not used.\n- Patch Osc 1 sine (row 1) to Envelope in (column D)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 1 frequency (column I)\n- Listen for: short, pitched blips through the Default patch’s envelope.",
+          "why": "Oscillator 1’s folded sine into the envelope shaper, following the keys. Pins D1 and I8. Unpin D2.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Oscillator 1 FREQUENCY 6 · 262 Hz: a few soft harmonics.\n- Oscillator 1 sine LEVEL 8 · 1 V\n- Oscillator 1 SHAPE 6.5\n- INPUT LEVEL CHANNEL 1 5 · 1 semitone per key\n- Oscillator 1 ramp LEVEL 0 · 0 V: the Default patch’s sawtooth is not used.\n- Patch Osc 1 sine (row 1) to Envelope in (column D)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 1 frequency (column I)\n- Listen for: short, pitched blips through the Default patch’s envelope.",
           "set": {
             "osc1.freq": 6,
             "osc1.sine": 8,
@@ -11634,7 +11634,7 @@
         {
           "title": "Oscillator 3 picks the drum",
           "module": "lfo",
-          "why": "Oscillator 3’s slow square into Oscillator 1’s frequency (I5): low drum, high drum. Pin I5.\n- Oscillator 3 FREQUENCY 3.9 · 0.88 Hz: just under one cycle a second. Oscillator 3 square LEVEL 3 · 0.2 V, SHAPE 5: the drums about ten semitones apart.\n- Oscillator 3 square LEVEL 3 · 0.2 V\n- Oscillator 3 SHAPE 5\n- Patch Osc 3 square (row 5) to Osc 1 frequency (column I)\n- Listen for: the hits now alternating between a low conga and a high one in a drifting pattern.",
+          "why": "Oscillator 3’s slow square into Oscillator 1’s frequency (I5): low drum, high drum. Pin I5.\n- Oscillator 3 FREQUENCY 3.9 · 0.88 Hz: just under one cycle a second.\n- Oscillator 3 square LEVEL 3 · 0.2 V: the drums about ten semitones apart.\n- Oscillator 3 SHAPE 5\n- Patch Osc 3 square (row 5) to Osc 1 frequency (column I)\n- Listen for: the hits now alternating between a low conga and a high one in a drifting pattern.",
           "set": {
             "osc3.freq": 3.9,
             "osc3.square": 3,
@@ -11800,7 +11800,7 @@
         {
           "title": "A buzzing larynx",
           "module": "osc",
-          "why": "Oscillator 2’s narrow pulse into a resonant filter, Oscillator 2 following the keys only a little. Pins H3 and J8. Unpin D2 and I8.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Unplug Input ch 1 (keyboard) (row 8) from Osc 1 frequency (column I)\n- Oscillator 2 FREQUENCY 5.17 · 110 Hz\n- Oscillator 2 square LEVEL 7 · 1 V\n- Oscillator 2 SHAPE 3: a narrow, buzzing pulse.\n- INPUT LEVEL CHANNEL 1 1.5 · 0.3 semitones per key: turned right down, so a key moves the pitch only a fraction of a semitone.\n- Filter FREQUENCY 6.8 · 878 Hz\n- Filter RESPONSE 5 · sharp peak\n- Filter LEVEL 7 · 1 V: one formant.\n- Oscillator 1 ramp LEVEL 0 · 0 V: the Default patch’s sawtooth is not used.\n- Patch Osc 2 square (row 3) to Filter in (column H)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 2 frequency (column J)\n- Listen for: nothing yet: row 10 is not pinned anywhere.",
+          "why": "Oscillator 2’s narrow pulse into a resonant filter, Oscillator 2 following the keys only a little. Pins H3 and J8. Unpin D2 and I8.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Unplug Input ch 1 (keyboard) (row 8) from Osc 1 frequency (column I)\n- Oscillator 2 FREQUENCY 5.17 · 110 Hz\n- Oscillator 2 square LEVEL 7 · 1 V\n- Oscillator 2 SHAPE 3: a narrow, buzzing pulse.\n- INPUT LEVEL CHANNEL 1 1.5 · 0.3 semitones per key: turned right down, so a key moves the pitch only a fraction of a semitone.\n- Filter FREQUENCY 6.8 · 878 Hz: one formant.\n- Filter RESPONSE 5 · sharp peak\n- Filter LEVEL 7 · 1 V\n- Oscillator 1 ramp LEVEL 0 · 0 V: the Default patch’s sawtooth is not used.\n- Patch Osc 2 square (row 3) to Filter in (column H)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 2 frequency (column J)\n- Listen for: nothing yet: row 10 is not pinned anywhere.",
           "set": {
             "osc2.freq": 5.167,
             "osc2.square": 7,
@@ -11937,7 +11937,7 @@
         {
           "title": "One sweep, two places",
           "module": "lfo",
-          "why": "Oscillator 3’s slow triangle into the filter frequency (N6) and into the reverb MIX (M6). Pins N6 and M6.\n- Oscillator 3 FREQUENCY 3.6 · 0.64 Hz: about two heaves every three seconds. triangle LEVEL 5 · 0.4 V, SHAPE 7: a slow rise and a quicker fall.\n- Oscillator 3 triangle LEVEL 5 · 0.4 V\n- Oscillator 3 SHAPE 7\n- Patch Osc 3 triangle (row 6) to Filter frequency (column N)\n- Patch Osc 3 triangle (row 6) to Reverb mix (column M)\n- Listen for: the wheeze: the pitch heaving up and down, the springs swelling with every heave.",
+          "why": "Oscillator 3’s slow triangle into the filter frequency (N6) and into the reverb MIX (M6). Pins N6 and M6.\n- Oscillator 3 FREQUENCY 3.6 · 0.64 Hz: about two heaves every three seconds.\n- Oscillator 3 triangle LEVEL 5 · 0.4 V\n- Oscillator 3 SHAPE 7: a slow rise and a quicker fall.\n- Patch Osc 3 triangle (row 6) to Filter frequency (column N)\n- Patch Osc 3 triangle (row 6) to Reverb mix (column M)\n- Listen for: the wheeze: the pitch heaving up and down, the springs swelling with every heave.",
           "set": {
             "osc3.freq": 3.6,
             "osc3.tri": 5,
@@ -12177,7 +12177,7 @@
         {
           "title": "The siren tone, left",
           "module": "osc",
-          "why": "Oscillator 1’s ramp into the filter and through the envelope to channel 1 only. Pins H2, D10 and B12. Unpin D2, C12 and I8.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Unplug Envelope signal (row 12) from Output ch 2 (column C)\n- Unplug Input ch 1 (keyboard) (row 8) from Osc 1 frequency (column I)\n- Oscillator 1 FREQUENCY 6.5 · 440 Hz\n- Oscillator 1 ramp LEVEL 6 · 0.7 V\n- Filter FREQUENCY 7.5 · 1.5 kHz\n- Filter RESPONSE 3 · low-pass\n- Filter LEVEL 7 · 1 V\n- Envelope ATTACK 0 · 2 ms\n- Envelope ON 10 · 2.5 s\n- Envelope DECAY 5 · 210 ms\n- Envelope OFF 10 · manual: waits for a key: PAN CHANNEL 1 at 2 · left of centre.\n- Envelope SIGNAL LEVEL 6 · 0.9 V\n- PAN CHANNEL 1 2 · left of centre\n- Patch Osc 1 ramp (row 2) to Filter in (column H)\n- Patch Filter (row 10) to Envelope in (column D)\n- Patch Envelope signal (row 12) to Output ch 1 (column B)\n- Listen for: a steady, nasal tone on the left while the key is held.",
+          "why": "Oscillator 1’s ramp into the filter and through the envelope to channel 1 only. Pins H2, D10 and B12. Unpin D2, C12 and I8.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Unplug Envelope signal (row 12) from Output ch 2 (column C)\n- Unplug Input ch 1 (keyboard) (row 8) from Osc 1 frequency (column I)\n- Oscillator 1 FREQUENCY 6.5 · 440 Hz\n- Oscillator 1 ramp LEVEL 6 · 0.7 V\n- Filter FREQUENCY 7.5 · 1.5 kHz\n- Filter RESPONSE 3 · low-pass\n- Filter LEVEL 7 · 1 V\n- Envelope ATTACK 0 · 2 ms\n- Envelope ON 10 · 2.5 s\n- Envelope DECAY 5 · 210 ms\n- Envelope OFF 10 · manual: waits for a key\n- Envelope SIGNAL LEVEL 6 · 0.9 V\n- PAN CHANNEL 1 2 · left of centre\n- Patch Osc 1 ramp (row 2) to Filter in (column H)\n- Patch Filter (row 10) to Envelope in (column D)\n- Patch Envelope signal (row 12) to Output ch 1 (column B)\n- Listen for: a steady, nasal tone on the left while the key is held.",
           "set": {
             "osc1.freq": 6.5,
             "osc1.ramp": 6,
@@ -12205,7 +12205,7 @@
         {
           "title": "Whoop",
           "module": "lfo",
-          "why": "Oscillator 3’s triangle, leaned into a ramp, into Oscillator 1’s frequency (I6). Pin I6.\n- Oscillator 3 FREQUENCY 4.2 · 1.20 Hz: a little over once a second. triangle LEVEL 5 · 0.4 V, SHAPE 9.5: a slow climb and a sudden drop.\n- Oscillator 3 triangle LEVEL 5 · 0.4 V\n- Oscillator 3 SHAPE 9.5\n- Patch Osc 3 triangle (row 6) to Osc 1 frequency (column I)\n- Listen for: the tone whooping up nearly an octave, again and again.",
+          "why": "Oscillator 3’s triangle, leaned into a ramp, into Oscillator 1’s frequency (I6). Pin I6.\n- Oscillator 3 FREQUENCY 4.2 · 1.20 Hz: a little over once a second.\n- Oscillator 3 triangle LEVEL 5 · 0.4 V\n- Oscillator 3 SHAPE 9.5: a slow climb and a sudden drop.\n- Patch Osc 3 triangle (row 6) to Osc 1 frequency (column I)\n- Listen for: the tone whooping up nearly an octave, again and again.",
           "set": {
             "osc3.freq": 4.2,
             "osc3.tri": 5,
@@ -12216,7 +12216,7 @@
         {
           "title": "The klaxon, right",
           "module": "out",
-          "why": "Oscillator 2’s square straight to channel 2 (C3), and Oscillator 3’s square into channel 2’s level (P5). Pins C3 and P5.\n- Oscillator 2 FREQUENCY 4.9 · 83 Hz\n- Oscillator 2 square LEVEL 5 · 0.5 V\n- Oscillator 2 SHAPE 5\n- Oscillator 3 square LEVEL 6 · 0.7 V\n- OUTPUT LEVEL CHANNEL 2 5 · shut (opens past 5): shut, so only Oscillator 3’s square opens it. PAN CHANNEL 2 at 8 · right of centre.\n- PAN CHANNEL 2 8 · right of centre\n- Patch Osc 2 square (row 3) to Output ch 2 (column C)\n- Patch Osc 3 square (row 5) to Output ch 2 level (column P)\n- Listen for: a low, buzzing klaxon on the right, sounding on every other half of the whoop.",
+          "why": "Oscillator 2’s square straight to channel 2 (C3), and Oscillator 3’s square into channel 2’s level (P5). Pins C3 and P5.\n- Oscillator 2 FREQUENCY 4.9 · 83 Hz\n- Oscillator 2 square LEVEL 5 · 0.5 V\n- Oscillator 2 SHAPE 5\n- Oscillator 3 square LEVEL 6 · 0.7 V\n- OUTPUT LEVEL CHANNEL 2 5 · shut (opens past 5): shut, so only Oscillator 3’s square opens it.\n- PAN CHANNEL 2 8 · right of centre\n- Patch Osc 2 square (row 3) to Output ch 2 (column C)\n- Patch Osc 3 square (row 5) to Output ch 2 level (column P)\n- Listen for: a low, buzzing klaxon on the right, sounding on every other half of the whoop.",
           "set": {
             "osc2.freq": 4.9,
             "osc2.square": 5,
@@ -12359,7 +12359,7 @@
         {
           "title": "A near-sine",
           "module": "osc",
-          "why": "Oscillator 1’s sine through a slow envelope to both outputs, Oscillator 1 following the keys. Pins D1, I8, B12 and C12. Unpin D2.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Oscillator 1 FREQUENCY 6 · 262 Hz\n- Oscillator 1 sine LEVEL 7 · 0.7 V\n- Oscillator 1 SHAPE 5.8: a pure sine with a hint of edge. INPUT LEVEL CHANNEL 1 at 5 · 1 semitone per key.\n- INPUT LEVEL CHANNEL 1 5 · 1 semitone per key\n- Envelope ATTACK 7 · 150 ms\n- Envelope ON 10 · 2.5 s\n- Envelope DECAY 7 · 1.2 s\n- Envelope OFF 10 · manual: waits for a key\n- Envelope SIGNAL LEVEL 6 · 0.9 V\n- Oscillator 1 ramp LEVEL 0 · 0 V: the Default patch’s sawtooth is not used.\n- Patch Osc 1 sine (row 1) to Envelope in (column D)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 1 frequency (column I)\n- Patch Envelope signal (row 12) to Output ch 1 (column B)\n- Patch Envelope signal (row 12) to Output ch 2 (column C)\n- Listen for: a pure, hollow tone that swells into each note.",
+          "why": "Oscillator 1’s sine through a slow envelope to both outputs, Oscillator 1 following the keys. Pins D1, I8, B12 and C12. Unpin D2.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Oscillator 1 FREQUENCY 6 · 262 Hz: a pure sine with a hint of edge.\n- Oscillator 1 sine LEVEL 7 · 0.7 V\n- Oscillator 1 SHAPE 5.8\n- INPUT LEVEL CHANNEL 1 5 · 1 semitone per key\n- Envelope ATTACK 7 · 150 ms\n- Envelope ON 10 · 2.5 s\n- Envelope DECAY 7 · 1.2 s\n- Envelope OFF 10 · manual: waits for a key\n- Envelope SIGNAL LEVEL 6 · 0.9 V\n- Oscillator 1 ramp LEVEL 0 · 0 V: the Default patch’s sawtooth is not used.\n- Patch Osc 1 sine (row 1) to Envelope in (column D)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 1 frequency (column I)\n- Patch Envelope signal (row 12) to Output ch 1 (column B)\n- Patch Envelope signal (row 12) to Output ch 2 (column C)\n- Listen for: a pure, hollow tone that swells into each note.",
           "set": {
             "osc1.freq": 6,
             "osc1.sine": 7,
@@ -12584,7 +12584,7 @@
         {
           "title": "Chuff, chuff",
           "module": "env",
-          "why": "The filter through the envelope shaper to channel 1 only, the envelope cycling on its own. Pins D10 and B12.\n- Envelope ATTACK 2 · 7 ms\n- Envelope ON 0 · 0 ms\n- Envelope DECAY 4.5 · 140 ms\n- Envelope OFF 2.5 · repeats, off 130 ms: about three chuffs a second. PAN CHANNEL 1 at 3 · left of centre.\n- Envelope SIGNAL LEVEL 9 · 2 V\n- PAN CHANNEL 1 3 · left of centre\n- Patch Filter (row 10) to Envelope in (column D)\n- Patch Envelope signal (row 12) to Output ch 1 (column B)\n- Listen for: steam chuffing on its own, left of centre.",
+          "why": "The filter through the envelope shaper to channel 1 only, the envelope cycling on its own. Pins D10 and B12.\n- Envelope ATTACK 2 · 7 ms\n- Envelope ON 0 · 0 ms\n- Envelope DECAY 4.5 · 140 ms\n- Envelope OFF 2.5 · repeats, off 130 ms: about three chuffs a second.\n- Envelope SIGNAL LEVEL 9 · 2 V\n- PAN CHANNEL 1 3 · left of centre\n- Patch Filter (row 10) to Envelope in (column D)\n- Patch Envelope signal (row 12) to Output ch 1 (column B)\n- Listen for: steam chuffing on its own, left of centre.",
           "set": {
             "env.attack": 2,
             "env.on": 0,
@@ -12785,7 +12785,7 @@
         {
           "title": "Chopped in the amplifiers",
           "module": "out",
-          "why": "Oscillator 3’s pulse into both output level columns (O5, P5), with both OUTPUT LEVEL knobs nearly shut. Pins O5 and P5.\n- Oscillator 3 FREQUENCY 6.15 · 9.13 Hz: about nine times a second. square LEVEL 7 · 1 V, SHAPE 3: short open, long shut.\n- Oscillator 3 square LEVEL 7 · 1 V\n- Oscillator 3 SHAPE 3\n- OUTPUT LEVEL CHANNEL 1 5.5 · 10% open\n- OUTPUT LEVEL CHANNEL 2 5.5 · 10% open\n- Patch Osc 3 square (row 5) to Output ch 1 level (column O)\n- Patch Osc 3 square (row 5) to Output ch 2 level (column P)\n- Listen for: the roar chopped into the thud-thud-thud of rotor blades.",
+          "why": "Oscillator 3’s pulse into both output level columns (O5, P5), with both OUTPUT LEVEL knobs nearly shut. Pins O5 and P5.\n- Oscillator 3 FREQUENCY 6.15 · 9.13 Hz: about nine times a second.\n- Oscillator 3 square LEVEL 7 · 1 V\n- Oscillator 3 SHAPE 3: short open, long shut.\n- OUTPUT LEVEL CHANNEL 1 5.5 · 10% open\n- OUTPUT LEVEL CHANNEL 2 5.5 · 10% open\n- Patch Osc 3 square (row 5) to Output ch 1 level (column O)\n- Patch Osc 3 square (row 5) to Output ch 2 level (column P)\n- Listen for: the roar chopped into the thud-thud-thud of rotor blades.",
           "set": {
             "osc3.freq": 6.15,
             "osc3.square": 7,
@@ -13048,7 +13048,7 @@
         {
           "title": "A cricket, left",
           "module": "osc",
-          "why": "Oscillator 1’s high sine through the envelope shaper to channel 1 only, the envelope cycling fast on its own. Pins D1 and B12. Unpin D2, C12 and I8.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Unplug Envelope signal (row 12) from Output ch 2 (column C)\n- Unplug Input ch 1 (keyboard) (row 8) from Osc 1 frequency (column I)\n- Oscillator 1 FREQUENCY 8.7 · 4.3 kHz\n- Oscillator 1 sine LEVEL 6 · 0.5 V\n- Oscillator 1 SHAPE 3: about 4 kHz, a little edged.\n- Envelope ATTACK 0 · 2 ms\n- Envelope ON 0 · 0 ms\n- Envelope DECAY 2.5 · 25 ms\n- Envelope OFF 1.5 · repeats, off 47 ms: a trill. PAN CHANNEL 1 at 2 · left of centre.\n- Envelope SIGNAL LEVEL 8 · 1.6 V\n- PAN CHANNEL 1 2 · left of centre\n- Oscillator 1 ramp LEVEL 0 · 0 V: the Default patch’s sawtooth is not used.\n- Patch Osc 1 sine (row 1) to Envelope in (column D)\n- Patch Envelope signal (row 12) to Output ch 1 (column B)\n- Listen for: a high, fast trill on the left.",
+          "why": "Oscillator 1’s high sine through the envelope shaper to channel 1 only, the envelope cycling fast on its own. Pins D1 and B12. Unpin D2, C12 and I8.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Unplug Envelope signal (row 12) from Output ch 2 (column C)\n- Unplug Input ch 1 (keyboard) (row 8) from Osc 1 frequency (column I)\n- Oscillator 1 FREQUENCY 8.7 · 4.3 kHz\n- Oscillator 1 sine LEVEL 6 · 0.5 V\n- Oscillator 1 SHAPE 3: about 4 kHz, a little edged.\n- Envelope ATTACK 0 · 2 ms\n- Envelope ON 0 · 0 ms\n- Envelope DECAY 2.5 · 25 ms\n- Envelope OFF 1.5 · repeats, off 47 ms: a trill.\n- Envelope SIGNAL LEVEL 8 · 1.6 V\n- PAN CHANNEL 1 2 · left of centre\n- Oscillator 1 ramp LEVEL 0 · 0 V: the Default patch’s sawtooth is not used.\n- Patch Osc 1 sine (row 1) to Envelope in (column D)\n- Patch Envelope signal (row 12) to Output ch 1 (column B)\n- Listen for: a high, fast trill on the left.",
           "set": {
             "osc1.freq": 8.7,
             "osc1.sine": 6,
@@ -13260,7 +13260,7 @@
         {
           "title": "Bubbles, left",
           "module": "osc",
-          "why": "Oscillator 1’s sine and Oscillator 2’s triangle through the envelope shaper to channel 1, and the random voltage into both their frequencies (I10, J10). Pins D1, D4, I10, J10 and B12.\n- Oscillator 1 FREQUENCY 7.2 · 911 Hz\n- Oscillator 1 sine LEVEL 6 · 0.5 V\n- Oscillator 1 SHAPE 5\n- Oscillator 2 FREQUENCY 6.8 · 601 Hz\n- Oscillator 2 triangle LEVEL 6 · 0.5 V\n- Oscillator 2 SHAPE 5\n- Envelope ATTACK 6 · 83 ms\n- Envelope ON 10 · 2.5 s\n- Envelope DECAY 8 · 2.7 s\n- Envelope OFF 10 · manual: waits for a key: PAN CHANNEL 1 at 2 · left of centre.\n- Envelope SIGNAL LEVEL 6 · 0.9 V\n- PAN CHANNEL 1 2 · left of centre\n- Patch Osc 1 sine (row 1) to Envelope in (column D)\n- Patch Osc 2 triangle (row 4) to Envelope in (column D)\n- Patch Filter (row 10) to Osc 1 frequency (column I)\n- Patch Filter (row 10) to Osc 2 frequency (column J)\n- Patch Envelope signal (row 12) to Output ch 1 (column B)\n- Listen for: two tones bubbling and gurgling at random on the left.",
+          "why": "Oscillator 1’s sine and Oscillator 2’s triangle through the envelope shaper to channel 1, and the random voltage into both their frequencies (I10, J10). Pins D1, D4, I10, J10 and B12.\n- Oscillator 1 FREQUENCY 7.2 · 911 Hz\n- Oscillator 1 sine LEVEL 6 · 0.5 V\n- Oscillator 1 SHAPE 5\n- Oscillator 2 FREQUENCY 6.8 · 601 Hz\n- Oscillator 2 triangle LEVEL 6 · 0.5 V\n- Oscillator 2 SHAPE 5\n- Envelope ATTACK 6 · 83 ms\n- Envelope ON 10 · 2.5 s\n- Envelope DECAY 8 · 2.7 s\n- Envelope OFF 10 · manual: waits for a key\n- Envelope SIGNAL LEVEL 6 · 0.9 V\n- PAN CHANNEL 1 2 · left of centre\n- Patch Osc 1 sine (row 1) to Envelope in (column D)\n- Patch Osc 2 triangle (row 4) to Envelope in (column D)\n- Patch Filter (row 10) to Osc 1 frequency (column I)\n- Patch Filter (row 10) to Osc 2 frequency (column J)\n- Patch Envelope signal (row 12) to Output ch 1 (column B)\n- Listen for: two tones bubbling and gurgling at random on the left.",
           "set": {
             "osc1.freq": 7.2,
             "osc1.sine": 6,
@@ -13331,7 +13331,7 @@
         {
           "title": "A high tone, right",
           "module": "osc",
-          "why": "Oscillator 2’s triangle straight to channel 2 (C4). Pin C4. Unpin D2, C12 and I8.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Unplug Envelope signal (row 12) from Output ch 2 (column C)\n- Unplug Input ch 1 (keyboard) (row 8) from Osc 1 frequency (column I)\n- Oscillator 2 FREQUENCY 7.92 · 1.9 kHz: about 1.9 kHz. Oscillator 2 triangle LEVEL 5 · 0.4 V, SHAPE 5. PAN CHANNEL 2 at 10 · right.\n- Oscillator 2 triangle LEVEL 5 · 0.4 V\n- Oscillator 2 SHAPE 5\n- PAN CHANNEL 2 10 · right\n- Oscillator 1 ramp LEVEL 0 · 0 V: the Default patch’s sawtooth is not used.\n- Patch Osc 2 triangle (row 4) to Output ch 2 (column C)\n- Listen for: a steady, piercing high tone on the right.",
+          "why": "Oscillator 2’s triangle straight to channel 2 (C4). Pin C4. Unpin D2, C12 and I8.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Unplug Envelope signal (row 12) from Output ch 2 (column C)\n- Unplug Input ch 1 (keyboard) (row 8) from Osc 1 frequency (column I)\n- Oscillator 2 FREQUENCY 7.92 · 1.9 kHz: about 1.9 kHz. Oscillator 2 triangle LEVEL 5 · 0.4 V, SHAPE 5.\n- Oscillator 2 triangle LEVEL 5 · 0.4 V\n- Oscillator 2 SHAPE 5\n- PAN CHANNEL 2 10 · right\n- Oscillator 1 ramp LEVEL 0 · 0 V: the Default patch’s sawtooth is not used.\n- Patch Osc 2 triangle (row 4) to Output ch 2 (column C)\n- Listen for: a steady, piercing high tone on the right.",
           "set": {
             "osc2.freq": 7.92,
             "osc2.tri": 5,
@@ -13349,7 +13349,7 @@
         {
           "title": "Its partner, left",
           "module": "osc",
-          "why": "Oscillator 1’s sine through a slow envelope to channel 1 only. Pins D1 and B12.\n- Oscillator 1 FREQUENCY 8 · 2.1 kHz: about 2.1 kHz. Oscillator 1 sine LEVEL 5 · 0.4 V, SHAPE 5.\n- Oscillator 1 sine LEVEL 5 · 0.4 V\n- Oscillator 1 SHAPE 5\n- Envelope ATTACK 10 · 1.0 s\n- Envelope ON 10 · 2.5 s\n- Envelope DECAY 9 · 6.4 s\n- Envelope OFF 10 · manual: waits for a key: PAN CHANNEL 1 at 0 · left.\n- Envelope SIGNAL LEVEL 6 · 0.9 V\n- PAN CHANNEL 1 0 · left\n- Patch Osc 1 sine (row 1) to Envelope in (column D)\n- Patch Envelope signal (row 12) to Output ch 1 (column B)\n- Listen for: a second tone swelling in on the left, and between them a low, buzzing third tone.",
+          "why": "Oscillator 1’s sine through a slow envelope to channel 1 only. Pins D1 and B12.\n- Oscillator 1 FREQUENCY 8 · 2.1 kHz: about 2.1 kHz. Oscillator 1 sine LEVEL 5 · 0.4 V, SHAPE 5.\n- Oscillator 1 sine LEVEL 5 · 0.4 V\n- Oscillator 1 SHAPE 5\n- Envelope ATTACK 10 · 1.0 s\n- Envelope ON 10 · 2.5 s\n- Envelope DECAY 9 · 6.4 s\n- Envelope OFF 10 · manual: waits for a key\n- Envelope SIGNAL LEVEL 6 · 0.9 V\n- PAN CHANNEL 1 0 · left\n- Patch Osc 1 sine (row 1) to Envelope in (column D)\n- Patch Envelope signal (row 12) to Output ch 1 (column B)\n- Listen for: a second tone swelling in on the left, and between them a low, buzzing third tone.",
           "set": {
             "osc1.freq": 8,
             "osc1.sine": 5,
@@ -13439,7 +13439,7 @@
         {
           "title": "Through the springs to a slow envelope",
           "module": "env",
-          "why": "The filter into the reverb (G10), the reverb into the envelope shaper (D14), and the envelope to both outputs. Pins G10, D14, B12 and C12.\n- Reverb MIX 8 · 76% spring: mostly spring. Reverb LEVEL 3.5 · 0.2 V: low, because this is also the loop’s gain.\n- Reverb LEVEL 3.5 · 0.2 V\n- Envelope ATTACK 10 · 1.0 s\n- Envelope ON 10 · 2.5 s\n- Envelope DECAY 9.5 · 9.8 s\n- Envelope OFF 10 · manual: waits for a key: Envelope SIGNAL LEVEL 10 · 2.5 V: full, to make up for it.\n- Envelope SIGNAL LEVEL 10 · 2.5 V\n- Patch Filter (row 10) to Reverb in (column G)\n- Patch Reverberation (row 14) to Envelope in (column D)\n- Patch Envelope signal (row 12) to Output ch 1 (column B)\n- Patch Envelope signal (row 12) to Output ch 2 (column C)\n- Listen for: a low, beating drone swelling in from a distance.",
+          "why": "The filter into the reverb (G10), the reverb into the envelope shaper (D14), and the envelope to both outputs. Pins G10, D14, B12 and C12.\n- Reverb MIX 8 · 76% spring: mostly spring.\n- Reverb LEVEL 3.5 · 0.2 V: low, because this is also the loop’s gain.\n- Envelope ATTACK 10 · 1.0 s\n- Envelope ON 10 · 2.5 s\n- Envelope DECAY 9.5 · 9.8 s\n- Envelope OFF 10 · manual: waits for a key\n- Envelope SIGNAL LEVEL 10 · 2.5 V: full, to make up for it.\n- Patch Filter (row 10) to Reverb in (column G)\n- Patch Reverberation (row 14) to Envelope in (column D)\n- Patch Envelope signal (row 12) to Output ch 1 (column B)\n- Patch Envelope signal (row 12) to Output ch 2 (column C)\n- Listen for: a low, beating drone swelling in from a distance.",
           "set": {
             "rev.mix": 8,
             "rev.level": 3.5,
@@ -13850,7 +13850,7 @@
         {
           "title": "Breathing",
           "module": "lfo",
-          "why": "Oscillator 3’s slow ramp into the decay column (L6) and Oscillator 1’s frequency (I6). Pins L6 and I6.\n- Oscillator 3 FREQUENCY 3.5 · 0.58 Hz: a breath every two seconds. triangle LEVEL 5 · 0.4 V, SHAPE 8: a slow rise and a quick fall.\n- Oscillator 3 triangle LEVEL 5 · 0.4 V\n- Oscillator 3 SHAPE 8\n- Patch Osc 3 triangle (row 6) to Envelope decay (column L)\n- Patch Osc 3 triangle (row 6) to Osc 1 frequency (column I)\n- Listen for: the ticks slowing and sinking, then rushing and climbing: a gesture that breathes.",
+          "why": "Oscillator 3’s slow ramp into the decay column (L6) and Oscillator 1’s frequency (I6). Pins L6 and I6.\n- Oscillator 3 FREQUENCY 3.5 · 0.58 Hz: a breath every two seconds.\n- Oscillator 3 triangle LEVEL 5 · 0.4 V\n- Oscillator 3 SHAPE 8: a slow rise and a quick fall.\n- Patch Osc 3 triangle (row 6) to Envelope decay (column L)\n- Patch Osc 3 triangle (row 6) to Osc 1 frequency (column I)\n- Listen for: the ticks slowing and sinking, then rushing and climbing: a gesture that breathes.",
           "set": {
             "osc3.freq": 3.5,
             "osc3.tri": 5,
@@ -13906,7 +13906,7 @@
         {
           "title": "The melody, left",
           "module": "osc",
-          "why": "Oscillator 1’s ramp into a nasal filter and through the envelope to channel 1, following the keys. Pins H2, I8, D10 and B12. Unpin D2 and C12.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Unplug Envelope signal (row 12) from Output ch 2 (column C)\n- Oscillator 1 FREQUENCY 6 · 262 Hz\n- Oscillator 1 ramp LEVEL 6 · 0.7 V\n- INPUT LEVEL CHANNEL 1 5 · 1 semitone per key\n- Filter FREQUENCY 7 · 1.0 kHz\n- Filter RESPONSE 4 · low-pass\n- Filter LEVEL 7 · 1 V\n- Envelope ATTACK 1 · 4 ms\n- Envelope ON 3 · 220 ms\n- Envelope DECAY 5 · 210 ms\n- Envelope OFF 10 · manual: waits for a key: PAN CHANNEL 1 at 2 · left of centre.\n- Envelope SIGNAL LEVEL 6 · 0.9 V\n- PAN CHANNEL 1 2 · left of centre\n- Patch Osc 1 ramp (row 2) to Filter in (column H)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 1 frequency (column I)\n- Patch Filter (row 10) to Envelope in (column D)\n- Patch Envelope signal (row 12) to Output ch 1 (column B)\n- Listen for: a twangy, nasal melody on the left.",
+          "why": "Oscillator 1’s ramp into a nasal filter and through the envelope to channel 1, following the keys. Pins H2, I8, D10 and B12. Unpin D2 and C12.\n- Unplug Osc 1 ramp (row 2) from Envelope in (column D)\n- Unplug Envelope signal (row 12) from Output ch 2 (column C)\n- Oscillator 1 FREQUENCY 6 · 262 Hz\n- Oscillator 1 ramp LEVEL 6 · 0.7 V\n- INPUT LEVEL CHANNEL 1 5 · 1 semitone per key\n- Filter FREQUENCY 7 · 1.0 kHz\n- Filter RESPONSE 4 · low-pass\n- Filter LEVEL 7 · 1 V\n- Envelope ATTACK 1 · 4 ms\n- Envelope ON 3 · 220 ms\n- Envelope DECAY 5 · 210 ms\n- Envelope OFF 10 · manual: waits for a key\n- Envelope SIGNAL LEVEL 6 · 0.9 V\n- PAN CHANNEL 1 2 · left of centre\n- Patch Osc 1 ramp (row 2) to Filter in (column H)\n- Patch Input ch 1 (keyboard) (row 8) to Osc 1 frequency (column I)\n- Patch Filter (row 10) to Envelope in (column D)\n- Patch Envelope signal (row 12) to Output ch 1 (column B)\n- Listen for: a twangy, nasal melody on the left.",
           "set": {
             "osc1.freq": 6,
             "osc1.ramp": 6,
@@ -13935,7 +13935,7 @@
         {
           "title": "The drone, right",
           "module": "osc",
-          "why": "Oscillator 2’s square straight to channel 2 (C3). Pin C3.\n- Oscillator 2 FREQUENCY 4.78 · 73 Hz: a low D. Oscillator 2 square LEVEL 5 · 0.5 V, SHAPE 6. PAN CHANNEL 2 at 8 · right of centre.\n- Oscillator 2 square LEVEL 5 · 0.5 V\n- Oscillator 2 SHAPE 6\n- PAN CHANNEL 2 8 · right of centre\n- Patch Osc 2 square (row 3) to Output ch 2 (column C)\n- Listen for: a buzzing drone on the right that never stops.",
+          "why": "Oscillator 2’s square straight to channel 2 (C3). Pin C3.\n- Oscillator 2 FREQUENCY 4.78 · 73 Hz: a low D. Oscillator 2 square LEVEL 5 · 0.5 V, SHAPE 6.\n- Oscillator 2 square LEVEL 5 · 0.5 V\n- Oscillator 2 SHAPE 6\n- PAN CHANNEL 2 8 · right of centre\n- Patch Osc 2 square (row 3) to Output ch 2 (column C)\n- Listen for: a buzzing drone on the right that never stops.",
           "set": {
             "osc2.freq": 4.778,
             "osc2.square": 5,
@@ -14417,7 +14417,7 @@
         {
           "title": "A click train, right",
           "module": "out",
-          "why": "Oscillator 3’s pulse straight to channel 2 (C5): each edge clicks. Pin C5.\n- Oscillator 3 FREQUENCY 6.4 · 12 Hz: about twelve cycles a second. square LEVEL 5 · 0.5 V, SHAPE 2. PAN CHANNEL 2 at 7 · right of centre.\n- Oscillator 3 square LEVEL 5 · 0.5 V\n- Oscillator 3 SHAPE 2\n- PAN CHANNEL 2 7 · right of centre\n- Patch Osc 3 square (row 5) to Output ch 2 (column C)\n- Listen for: a dry, buzzing click train on the right.",
+          "why": "Oscillator 3’s pulse straight to channel 2 (C5): each edge clicks. Pin C5.\n- Oscillator 3 FREQUENCY 6.4 · 12 Hz: about twelve cycles a second. square LEVEL 5 · 0.5 V, SHAPE 2.\n- Oscillator 3 square LEVEL 5 · 0.5 V\n- Oscillator 3 SHAPE 2\n- PAN CHANNEL 2 7 · right of centre\n- Patch Osc 3 square (row 5) to Output ch 2 (column C)\n- Listen for: a dry, buzzing click train on the right.",
           "set": {
             "osc3.freq": 6.4,
             "osc3.square": 5,
@@ -14603,7 +14603,7 @@
         {
           "title": "Into the springs",
           "module": "fx",
-          "why": "The filter into the reverb (G10), and the reverb to both channels in its place. Pins G10, B14 and C14. Unpin B10 and C10.\n- Unplug Filter (row 10) from Output ch 1 (column B)\n- Unplug Filter (row 10) from Output ch 2 (column C)\n- Reverb MIX 5 · 48% spring\n- Reverb LEVEL 5 · 0.5 V: no higher, because it will also be the loop’s gain.\n- Patch Filter (row 10) to Reverb in (column G)\n- Patch Reverberation (row 14) to Output ch 1 (column B)\n- Patch Reverberation (row 14) to Output ch 2 (column C)\n- Listen for: each knock blooming in the springs.",
+          "why": "The filter into the reverb (G10), and the reverb to both channels in its place. Pins G10, B14 and C14. Unpin B10 and C10.\n- Unplug Filter (row 10) from Output ch 1 (column B)\n- Unplug Filter (row 10) from Output ch 2 (column C)\n- Reverb MIX 5 · 48% spring: no higher, because it will also be the loop’s gain.\n- Reverb LEVEL 5 · 0.5 V\n- Patch Filter (row 10) to Reverb in (column G)\n- Patch Reverberation (row 14) to Output ch 1 (column B)\n- Patch Reverberation (row 14) to Output ch 2 (column C)\n- Listen for: each knock blooming in the springs.",
           "set": {
             "rev.mix": 5,
             "rev.level": 5

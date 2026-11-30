@@ -44,7 +44,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'lpg1.levelCv': 'the gate is shut until the envelope opens it.',
-          'env.mode': 'it rises when you touch a key and holds while you hold it.',
+          'env.trig': 'it rises when you touch a key and holds while you hold it.',
         },
         cables: [['j.env3', 'j.lvl1']],
         listen: 'a note on each key that stops when you let go, with a soft tail.',
@@ -2050,8 +2050,9 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'pulser.trig': 'self, Pulser mode: trans, PERIOD 6.3 · 150 ms: sixteenths at 100.',
+          'cosc.pitchCv': 'a slider step is one semitone.',
           'seq.trig':
-            'pulser, Sequencer STAGES: 4. Sequencer level 1 at 0, level 2 at 7, level 3 at 3, level 4 at 10. PITCH processing 2.5 · 10 st full scale: a slider step is one semitone.',
+            'pulser, Sequencer STAGES: 4. Sequencer level 1 at 0, level 2 at 7, level 3 at 3, level 4 at 10.',
           'env.trig':
             'pulser, Envelope MODE SELECT: transient, attack 10 · 2 ms, sustain 9 · 7 ms, decay 6.3 · 150 ms.',
         },
@@ -4921,7 +4922,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'mosc.range':
             'low, Modulation oscillator KEYBOARD: off, Modulation oscillator FREQUENCY 2 · 1.00 Hz, Modulation oscillator waveshape: triangle, Modulation oscillator modulation: f.m. osc., Modulation (index) 1.5 · index 0.15.',
-          'rvs.trig': 'keybd. PITCH processing 0.3 · 1.2 st full scale: up to about a semitone.',
+          'cosc.pitchCv': 'up to about a semitone.',
         },
         cables: [['j.rnd1', 'j.pitch']],
         listen: 'a slow sway, and notes landing a little out of tune.',

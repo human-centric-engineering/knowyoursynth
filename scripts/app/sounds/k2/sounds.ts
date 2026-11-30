@@ -79,7 +79,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Flick it open on each note',
         module: 'env',
-        why: 'Envelope 2 now kicks the cutoff up at the start of every note and lets it fall back. The sweep past the resonant peak is the “wow” of an acid line. EG2/EXT (low-pass) 6.4.',
+        why: 'Envelope 2 now kicks the cutoff up at the start of every note and lets it fall back. The sweep past the resonant peak is the “wow” of an acid line.',
         set: {
           'lpmod.eg2': 6.4,
           'eg2.attack': 0,
@@ -231,7 +231,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Let it bloom',
         module: 'env',
-        why: 'Envelope 2 shapes each note over time, and here it also nudges the low-pass open, so each note opens up slightly after it starts instead of arriving all at once. EG2/EXT (low-pass) 3.4.',
+        why: 'Envelope 2 shapes each note over time, and here it also nudges the low-pass open, so each note opens up slightly after it starts instead of arriving all at once.',
         set: {
           'lpmod.eg2': 3.4,
           'eg2.attack': 2.2,
@@ -587,7 +587,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Filter it warm',
         module: 'filter',
-        why: 'A medium filter setting keeps the tone warm, so when the pitch climbs later it stays pleasant rather than piercing. EG2/EXT (low-pass) 1.6.',
+        why: 'A medium filter setting keeps the tone warm, so when the pitch climbs later it stays pleasant rather than piercing.',
         set: {
           'lpf.cutoff': 5.6,
           'lpf.peak': 3,
@@ -876,7 +876,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Flick it open',
         module: 'env',
-        why: 'Envelope 2 now flicks the filter open at the start of every note and lets it close again. That quick flick is the rubbery quack. EG2/EXT (low-pass) 5.4.',
+        why: 'Envelope 2 now flicks the filter open at the start of every note and lets it close again. That quick flick is the rubbery quack.',
         set: {
           'lpmod.eg2': 5.4,
           'eg2.attack': 0,
@@ -1133,7 +1133,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Drop the pitch on every hit',
         module: 'env',
-        why: 'Envelope 2 pushes the cutoff up sharply on every hit and lets it fall back. Because the cutoff is the pitch, that is a pitch drop, and the ear reads a fast pitch drop as the click and thump of a kick. EG2/EXT (low-pass) 3.8.',
+        why: 'Envelope 2 pushes the cutoff up sharply on every hit and lets it fall back. Because the cutoff is the pitch, that is a pitch drop, and the ear reads a fast pitch drop as the click and thump of a kick.',
         set: {
           'lpmod.eg2': 3.8,
           'eg2.attack': 0,
@@ -1639,7 +1639,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Stab it',
         module: 'env',
-        why: 'Envelope 2 shapes both brightness and loudness here: every press is a short, bright hit that closes at once. EG2/EXT (low-pass) 4.',
+        why: 'Envelope 2 shapes both brightness and loudness here: every press is a short, bright hit that closes at once.',
         set: {
           'lpmod.eg2': 4,
           'eg2.attack': 0,
@@ -1924,7 +1924,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Close the loop',
         module: 'mod',
-        why: 'ENV OUT, the envelope follower, goes to the low-pass cutoff. Louder opens the filter, which makes it louder still, until the filter shuts it down again. It never settles, which is the point. Cable ENV OUT → CUTOFF FREQ (low-pass): that socket takes envelope 2’s place at the low-pass EG2/EXT knob. EG2/EXT (low-pass) 4.6.',
+        why: 'ENV OUT, the envelope follower, goes to the low-pass cutoff. Louder opens the filter, which makes it louder still, until the filter shuts it down again. It never settles, which is the point. Cable ENV OUT → CUTOFF FREQ (low-pass): that socket takes envelope 2’s place at the low-pass EG2/EXT knob.',
         set: {
           'lpmod.eg2': 4.6,
         },
@@ -2188,7 +2188,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Shape each note',
         module: 'env',
-        why: 'Envelope 2 opens the amplifier and, through EG2/EXT, gives the filter a short sweep at the front of each note, so it bites and then settles. EG2/EXT (low-pass) 3.4.',
+        why: 'Envelope 2 opens the amplifier and, through EG2/EXT, gives the filter a short sweep at the front of each note, so it bites and then settles.',
         set: {
           'lpmod.eg2': 3.4,
           'eg2.attack': 0,
@@ -2306,7 +2306,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A small flick, not a sweep',
         module: 'env',
-        why: 'Only a small flick of envelope on the cutoff. The note should arrive already buzzing, with a short edge on the front rather than a filter sweep. EG2/EXT (low-pass) 3.2.',
+        why: 'Only a small flick of envelope on the cutoff. The note should arrive already buzzing, with a short edge on the front rather than a filter sweep.',
         set: {
           'lpmod.eg2': 3.2,
           'eg2.attack': 0,
@@ -2441,7 +2441,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bite on every note',
         module: 'env',
-        why: 'A short sweep of the cutoff at the front of each note gives the riff its attack without softening the fuzz behind it. EG2/EXT (low-pass) 4.2.',
+        why: 'A short sweep of the cutoff at the front of each note gives the riff its attack without softening the fuzz behind it.',
         set: {
           'lpmod.eg2': 4.2,
           'eg2.attack': 0,
@@ -2766,7 +2766,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Random values to the cutoff',
         module: 'mod',
-        why: 'Random values now go to the low-pass cutoff. One held key produces a line that sounds written. Cable S&H OUT → CUTOFF FREQ (low-pass): with nothing in S&H IN it reads noise, so each value is random. That socket takes envelope 2’s place at the low-pass EG2/EXT knob. EG2/EXT (low-pass) 4.2.',
+        why: 'Random values now go to the low-pass cutoff. One held key produces a line that sounds written. Cable S&H OUT → CUTOFF FREQ (low-pass): with nothing in S&H IN it reads noise, so each value is random. That socket takes envelope 2’s place at the low-pass EG2/EXT knob.',
         set: {
           'lpmod.eg2': 4.2,
         },
@@ -2874,7 +2874,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Pluck it',
         module: 'env',
-        why: 'The whole sound is in the envelope: a very short decay gives a pluck that stops dead, which keeps a fast repeated line readable. EG2/EXT (low-pass) 4.6.',
+        why: 'The whole sound is in the envelope: a very short decay gives a pluck that stops dead, which keeps a fast repeated line readable.',
         set: {
           'lpmod.eg2': 4.6,
           'eg2.attack': 0,
@@ -2990,7 +2990,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Hold, then drop',
         module: 'env',
-        why: 'HOLD is doing the work. After the attack, envelope 2 sits at full for a set time and only then decays, so each note is bright and loud for a fixed moment and then drops. That plateau is what makes the line pump. EG2/EXT (low-pass) 5.4.',
+        why: 'HOLD is doing the work. After the attack, envelope 2 sits at full for a set time and only then decays, so each note is bright and loud for a fixed moment and then drops. That plateau is what makes the line pump.',
         set: {
           'lpmod.eg2': 5.4,
           'eg2.attack': 0,
@@ -3135,7 +3135,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Short and hard',
         module: 'env',
-        why: 'A quick decay to a middling sustain: enough body to carry a club track, short enough to stay punchy. EG2/EXT (low-pass) 4.',
+        why: 'A quick decay to a middling sustain: enough body to carry a club track, short enough to stay punchy.',
         set: {
           'lpmod.eg2': 4,
           'eg2.attack': 0,
@@ -3250,7 +3250,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A short bloom',
         module: 'env',
-        why: 'A modest filter sweep and a quick decay to a middling sustain. The note opens, settles and holds: precise rather than punchy. EG2/EXT (low-pass) 3.6.',
+        why: 'A modest filter sweep and a quick decay to a middling sustain. The note opens, settles and holds: precise rather than punchy.',
         set: {
           'lpmod.eg2': 3.6,
           'eg2.attack': 0,
@@ -3640,7 +3640,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Cut every note short',
         module: 'env',
-        why: 'No sustain at all and a very quick decay. The gaps between notes are as much a part of this style as the notes. EG2/EXT (low-pass) 5.',
+        why: 'No sustain at all and a very quick decay. The gaps between notes are as much a part of this style as the notes.',
         set: {
           'lpmod.eg2': 5,
           'eg2.attack': 0,
@@ -3769,7 +3769,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Open and shut on every note',
         module: 'env',
-        why: 'A decent sweep with a short decay: the filter opens and closes inside each note, which is the “wow” of an acid line. EG2/EXT (low-pass) 5.6.',
+        why: 'A decent sweep with a short decay: the filter opens and closes inside each note, which is the “wow” of an acid line.',
         set: {
           'lpmod.eg2': 5.6,
           'eg2.attack': 0,
@@ -4034,7 +4034,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A soft front',
         module: 'env',
-        why: 'A slight attack rather than an instant one takes the click off the front of each note, which helps the sound pass as something recorded. EG2/EXT (low-pass) 3.4.',
+        why: 'A slight attack rather than an instant one takes the click off the front of each note, which helps the sound pass as something recorded.',
         set: {
           'lpmod.eg2': 3.4,
           'eg2.attack': 1.6,
@@ -4196,7 +4196,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two slow movements',
         module: 'mod',
-        why: 'One slow modulation generator now moves both the pitch and the low-pass, well under a cycle a second, so the line wanders in a way that has nothing to do with the notes. MG/T.EXT 1.5 (pitch). MG/T.EXT 2.6 (low-pass).',
+        why: 'One slow modulation generator now moves both the pitch and the low-pass, well under a cycle a second, so the line wanders in a way that has nothing to do with the notes. MG/T.EXT 1.5 (pitch).',
         set: {
           'mg.wave': 5,
           'mg.freq': 3.2,
@@ -4204,7 +4204,7 @@ export const SOUNDS: SoundSpec[] = [
           'lpmod.mg': 2.6,
         },
         notes: {
-          'mg.wave':
+          'mg.freq':
             'MG is Korg’s name for the LFO (low-frequency oscillator), a source of slow, repeating movement. A triangle rises and falls smoothly; at 0.56 Hz one cycle takes nearly two seconds.',
           'fmod.mg':
             'how far the MG moves the pitch of both oscillators. A fraction of a semitone, which sounds like an instrument drifting out of tune rather than vibrato. Past about 2 it turns into ordinary vibrato.',
@@ -4338,7 +4338,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Darken it as it decays',
         module: 'filter',
-        why: 'Envelope 2 now sweeps the low-pass as well as the volume, so the tone dulls as the note dies, as a struck string does. EG2/EXT 3.4 (low-pass).',
+        why: 'Envelope 2 now sweeps the low-pass as well as the volume, so the tone dulls as the note dies, as a struck string does.',
         set: {
           'lpf.cutoff': 4.6,
           'lpf.peak': 2.6,
@@ -4369,7 +4369,7 @@ export const SOUNDS: SoundSpec[] = [
           'fmod.mg': 2.2,
         },
         notes: {
-          'mg.wave':
+          'mg.freq':
             'MG, the modulation generator, is Korg’s name for the LFO (low-frequency oscillator). A triangle at about a third of a cycle a second bends the pitch smoothly sharp and flat.',
           'fmod.mg':
             'the depth of the bend on both oscillators, about half a semitone. This is the whole character of the patch. Less sounds like a slight detune; more sounds seasick.',
@@ -4498,7 +4498,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Play it hard',
         module: 'amp',
-        why: 'Envelope 2 sets how each note is played: fast in, held nearly at full and stopped quickly, so the distortion is there from the first moment. EG2/EXT 2.4 (low-pass).',
+        why: 'Envelope 2 sets how each note is played: fast in, held nearly at full and stopped quickly, so the distortion is there from the first moment.',
         set: {
           'eg2.attack': 0.8,
           'eg2.decay': 5.5,
@@ -4649,14 +4649,14 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A slow shimmer',
         module: 'mod',
-        why: 'A very slow movement on the low-pass cutoff moves the top edge up and down. Small enough that you notice it only when it stops. MG/T.EXT 2.2 (low-pass).',
+        why: 'A very slow movement on the low-pass cutoff moves the top edge up and down. Small enough that you notice it only when it stops.',
         set: {
           'mg.wave': 5,
           'mg.freq': 1.6,
           'lpmod.mg': 2.2,
         },
         notes: {
-          'mg.wave':
+          'mg.freq':
             'MG, the modulation generator, is Korg’s name for the LFO (low-frequency oscillator). At 0.24 Hz one cycle takes about four seconds.',
           'lpmod.mg':
             'how far the MG sweeps the low-pass cutoff. Keep it small; this pad is about stillness.',
@@ -4771,7 +4771,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A front edge on each note',
         module: 'env',
-        why: 'Envelope 2 now sweeps the low-pass on each note as well as the volume, giving every note a front edge you can hear at speed. EG2/EXT 3.2 (low-pass).',
+        why: 'Envelope 2 now sweeps the low-pass on each note as well as the volume, giving every note a front edge you can hear at speed.',
         set: {
           'lpmod.eg2': 3.2,
           'eg2.attack': 0.4,
@@ -4802,7 +4802,7 @@ export const SOUNDS: SoundSpec[] = [
           'fmod.mg': 1.2,
         },
         notes: {
-          'mg.wave':
+          'mg.freq':
             'MG, the modulation generator, is Korg’s name for the LFO (low-frequency oscillator). Five to six cycles a second is about what a hand does.',
           'fmod.mg':
             'the vibrato depth on both oscillators. Keep it under about 2 or it stops sounding like a player.',
@@ -4943,7 +4943,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A blip of filter on each note',
         module: 'env',
-        why: 'The same envelope now opens the filter briefly on each note, putting a click of brightness on the front. Glide and vibrato stay off so nothing wanders. EG2/EXT 3 (low-pass). MG/T.EXT 0 (pitch).',
+        why: 'The same envelope now opens the filter briefly on each note, putting a click of brightness on the front. Glide and vibrato stay off so nothing wanders. MG/T.EXT 0 (pitch).',
         set: {
           'lpmod.eg2': 3,
           'porta.time': 0,
@@ -5067,7 +5067,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Sung, not struck',
         module: 'amp',
-        why: 'Envelope 2 lets the notes sing: a short fade in, a high sustain so they hold their length, and a release short enough to keep the leaps separate. EG2/EXT 1.8 (low-pass).',
+        why: 'Envelope 2 lets the notes sing: a short fade in, a high sustain so they hold their length, and a release short enough to keep the leaps separate.',
         set: {
           'eg2.attack': 1.6,
           'eg2.decay': 5.6,
@@ -5100,7 +5100,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'porta.time':
             'portamento, about a tenth of a second. The pitch slides into each note instead of jumping. Above about 3 it becomes a slide and the leaps lose their snap.',
-          'mg.wave':
+          'mg.freq':
             'MG, the modulation generator, is Korg’s name for the LFO (low-frequency oscillator). Just over four cycles a second.',
           'fmod.mg': 'a shallow pitch wobble on both oscillators, only noticeable on held notes.',
         },
@@ -5215,7 +5215,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Open the tone as it swells',
         module: 'env',
-        why: 'Envelope 2 now moves the low-pass cutoff a long way as well as the volume. Each chord swells into its brightest moment, then pulls back while held. That shape is the brass. EG2/EXT 5.6 (low-pass).',
+        why: 'Envelope 2 now moves the low-pass cutoff a long way as well as the volume. Each chord swells into its brightest moment, then pulls back while held. That shape is the brass.',
         set: {
           'lpmod.eg2': 5.6,
           'eg2.attack': 3.2,
@@ -5341,7 +5341,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'No envelope at all',
         module: 'amp',
-        why: 'An organ has no attack and no decay: full the instant a key goes down, gone the instant it comes up. Envelope 2 is set to do nothing but switch. HOLD TIME 0, EG2/EXT 0 (low-pass).',
+        why: 'An organ has no attack and no decay: full the instant a key goes down, gone the instant it comes up. Envelope 2 is set to do nothing but switch.',
         set: {
           'eg2.attack': 0,
           'eg2.decay': 10,
@@ -5353,7 +5353,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'eg2.attack':
             'envelope 2 (EG2, envelope generator) opens the VCA, the voltage-controlled amplifier. At 0 the note is there at once.',
-          'eg2.decay':
+          'eg2.sustain':
             'with sustain at full the decay has nothing to fall to, so its time does not matter. Drop SUSTAIN and held notes fade under your fingers.',
           'eg2.release':
             'the note stops almost as soon as the key comes up. Above about 3 the organ starts to sound like a pad.',
@@ -5394,7 +5394,7 @@ export const SOUNDS: SoundSpec[] = [
           'out.volume': 7.5,
         },
         notes: {
-          'mg.wave':
+          'mg.freq':
             'MG, the modulation generator, is Korg’s name for the LFO (low-frequency oscillator). A triangle gives a smooth, even wobble.',
           'fmod.mg':
             'how far the MG moves the pitch of both oscillators. Shallow, so it reads as shimmer rather than wobble.',
@@ -5515,7 +5515,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Shape each note like a breath',
         module: 'amp',
-        why: 'Envelope 2 shapes each note like a breath: a moment to get going, a steady tone, and a stop when the air stops. EG2/EXT 2.4 (low-pass).',
+        why: 'Envelope 2 shapes each note like a breath: a moment to get going, a steady tone, and a stop when the air stops.',
         set: {
           'eg2.attack': 3.4,
           'eg2.decay': 5.6,
@@ -5547,7 +5547,7 @@ export const SOUNDS: SoundSpec[] = [
           'porta.time': 0.8,
         },
         notes: {
-          'mg.wave':
+          'mg.freq':
             'MG, the modulation generator, is Korg’s name for the LFO (low-frequency oscillator). Just over four cycles a second, a natural vibrato speed.',
           'fmod.mg':
             'shallow depth, so the vibrato only shows on the long notes, where a flute player would put it.',
@@ -5665,7 +5665,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'eg2.attack':
             'envelope 2 (EG2, the main envelope generator) opens the VCA, the voltage-controlled amplifier. A third of a second to fade in.',
-          'eg2.decay':
+          'eg2.sustain':
             'full sustain, so the chord stays at full for as long as you hold it and the decay has nowhere to fall.',
           'eg2.release': 'a long fade after you let go, so it dies away rather than stopping.',
           'out.volume': 'overall output level.',
@@ -5694,7 +5694,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Put envelope 1 in charge of everything',
         module: 'patch',
-        why: 'One cable puts envelope 1 in charge of the pitch and both filters at once, so the held chord rises in pitch and brightness together. EG 1 OUT → TOTAL: carries envelope 1 into TOTAL, which replaces the modulation generator (Korg’s LFO) in every MG/T.EXT knob. Those knobs now set how far envelope 1 moves each thing. MG/T.EXT 2.2 (pitch). MG/T.EXT 3.6 (high-pass). MG/T.EXT 5.4 (low-pass).',
+        why: 'One cable puts envelope 1 in charge of the pitch and both filters at once, so the held chord rises in pitch and brightness together. EG 1 OUT → TOTAL: carries envelope 1 into TOTAL, which replaces the modulation generator (Korg’s LFO) in every MG/T.EXT knob. Those knobs now set how far envelope 1 moves each thing. MG/T.EXT 2.2 (pitch).',
         set: {
           'fmod.mg': 2.2,
           'hpmod.mg': 3.6,
@@ -5824,7 +5824,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'eg2.attack':
             'envelope 2 (EG2, envelope generator) opens the VCA, the voltage-controlled amplifier. A second and a half to appear; any faster and it announces itself.',
-          'eg2.decay':
+          'eg2.sustain':
             'full sustain, so the drone holds at full level for as long as the key is down.',
           'eg2.release': 'nearly ten seconds to fade after you let go, so it never quite ends.',
           'out.volume': 'overall output level.',
@@ -5834,7 +5834,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Move the band, very slowly',
         module: 'mod',
-        why: 'One very slow modulation generator moves both filters, so the band the drone sits in is never quite the same twice. MG/T.EXT 3.6 (low-pass). MG/T.EXT 2 (high-pass).',
+        why: 'One very slow modulation generator moves both filters, so the band the drone sits in is never quite the same twice.',
         set: {
           'mg.wave': 5,
           'mg.freq': 1.4,
@@ -5842,7 +5842,7 @@ export const SOUNDS: SoundSpec[] = [
           'hpmod.mg': 2,
         },
         notes: {
-          'mg.wave':
+          'mg.freq':
             'MG, the modulation generator, is Korg’s name for the LFO (low-frequency oscillator). One cycle takes about five seconds. Keep it well under one cycle a second.',
           'lpmod.mg':
             'how far the MG opens and closes the top edge. This is most of the life in the drone.',
@@ -5952,7 +5952,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Swell the chord',
         module: 'amp',
-        why: 'Envelope 2 swells the chord in, holds it at full and lets it fade slowly. It also moves the upper edge of the vowel a little. EG2/EXT 2.6 (low-pass).',
+        why: 'Envelope 2 swells the chord in, holds it at full and lets it fade slowly. It also moves the upper edge of the vowel a little.',
         set: {
           'eg2.attack': 6.8,
           'eg2.hold': 5,
@@ -5978,7 +5978,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Give the lower edge its own envelope',
         module: 'patch',
-        why: 'This cable gives the lower edge of the vowel its own envelope, so the two edges of the band can move on different timings. EG 1 OUT → CUTOFF FREQ (high-pass): carries envelope 1 (EG1) into the high-pass cutoff socket, replacing envelope 2 as the source for the high-pass EG2/EXT knob. EG2/EXT 4.2 (high-pass).',
+        why: 'This cable gives the lower edge of the vowel its own envelope, so the two edges of the band can move on different timings. EG 1 OUT → CUTOFF FREQ (high-pass): carries envelope 1 (EG1) into the high-pass cutoff socket, replacing envelope 2 as the source for the high-pass EG2/EXT knob.',
         set: {
           'hpmod.eg2': 4.2,
         },
@@ -6118,7 +6118,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Tune the tracking',
         module: 'mod',
-        why: 'The EG2/EXT knob scales whatever arrives at its socket, which is now the keyboard voltage rather than envelope 2. EG2/EXT 3.5 (low-pass).',
+        why: 'The EG2/EXT knob scales whatever arrives at its socket, which is now the keyboard voltage rather than envelope 2.',
         set: {
           'lpmod.eg2': 3.5,
         },
@@ -6219,7 +6219,7 @@ export const SOUNDS: SoundSpec[] = [
           'vco1.scale':
             'VCO means voltage-controlled oscillator. SCALE is the octave switch in organ-pipe feet; 16′ is an octave below 8′, so the C below middle C lands around 65 Hz, where a kick drum sits. Lower and it disappears on small speakers.',
           'mix.vco1': 'loud, to drive the filter hard in the next step.',
-          'vco2.wave': 'Oscillator 2 stays out of it.',
+          'mix.vco2': 'Oscillator 2 stays out of it.',
         },
         listen:
           'a low, soft hum while the key is held. It is not a drum yet; the envelope comes later.',
@@ -6250,7 +6250,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Put a click on the front',
         module: 'env',
-        why: 'A sweep of the low-pass at the start of each hit gives the beater click. Without it the kick is felt but not heard on a small speaker. EG2/EXT 4.6 (low-pass).',
+        why: 'A sweep of the low-pass at the start of each hit gives the beater click. Without it the kick is felt but not heard on a small speaker.',
         set: {
           'lpmod.eg2': 4.6,
         },
@@ -6401,7 +6401,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Strike it',
         module: 'env',
-        why: 'Envelope 2 turns the tone into a strike: all the energy at the front, then gone. EG2/EXT 3 (low-pass).',
+        why: 'Envelope 2 turns the tone into a strike: all the energy at the front, then gone.',
         set: {
           'lpmod.eg2': 3,
           'eg2.attack': 0,
@@ -6412,7 +6412,7 @@ export const SOUNDS: SoundSpec[] = [
           'out.volume': 8.5,
         },
         notes: {
-          'eg2.hold':
+          'eg2.attack':
             'envelope 2 (EG2, envelope generator) opens the VCA, the voltage-controlled amplifier, instantly and holds it at full for about 20 ms.',
           'eg2.sustain': 'how long it rings. Short is a hammer on an anvil; long is a bin lid.',
           'eg2.release': 'a short tail if you let go early.',
@@ -6639,7 +6639,7 @@ export const SOUNDS: SoundSpec[] = [
           'out.volume': 8.5,
         },
         notes: {
-          'eg2.hold':
+          'eg2.attack':
             'envelope 2 (EG2, envelope generator) opens the VCA, the voltage-controlled amplifier, instantly, with no pause at full.',
           'eg2.sustain':
             'about a second to die away. Around 6 is an open hat; higher becomes a crash.',
@@ -6653,7 +6653,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Let the shimmer fall',
         module: 'mod',
-        why: 'Envelope 2 now sweeps the high-pass as well, so the ringing band starts higher and drops as the sound dies. That fall is what the ear reads as a cymbal rather than a burst of noise. EG2/EXT 3.6 (high-pass).',
+        why: 'Envelope 2 now sweeps the high-pass as well, so the ringing band starts higher and drops as the sound dies. That fall is what the ear reads as a cymbal rather than a burst of noise.',
         set: {
           'hpmod.eg2': 3.6,
         },
@@ -6790,7 +6790,7 @@ export const SOUNDS: SoundSpec[] = [
           'out.volume': 9,
         },
         notes: {
-          'eg2.hold':
+          'eg2.attack':
             'envelope 2 (EG2, envelope generator) opens the VCA, the voltage-controlled amplifier, instantly.',
           'eg2.sustain':
             'how many bursts get through before the amplifier closes. This sets the size of the clap.',
@@ -6942,7 +6942,7 @@ export const SOUNDS: SoundSpec[] = [
           'out.volume': 9,
         },
         notes: {
-          'eg2.hold':
+          'eg2.attack':
             'envelope 2 (EG2) opens the VCA, the voltage-controlled amplifier, instantly and holds it at full for a moment.',
           'eg2.sustain': 'the length of the hit. Longer turns the tom into a timpani.',
           'eg2.release':
@@ -7052,7 +7052,7 @@ export const SOUNDS: SoundSpec[] = [
           'out.volume': 9.5,
         },
         notes: {
-          'eg2.hold':
+          'eg2.attack':
             'envelope 2 (EG2, envelope generator) opens the VCA, the voltage-controlled amplifier, instantly.',
           'eg2.sustain':
             'about as short as it usefully goes. Anything above about 2 and it stops being a click and becomes a blip.',
@@ -7149,7 +7149,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Throw the filter open and drop it',
         module: 'env',
-        why: 'A large amount of envelope 2 on the cutoff throws the filter wide open for the first few milliseconds and drops it several octaves as it falls, closing within about a tenth of a second. The crack and the thump are the same sound at two ends of that sweep. EG2/EXT 8 (low-pass).',
+        why: 'A large amount of envelope 2 on the cutoff throws the filter wide open for the first few milliseconds and drops it several octaves as it falls, closing within about a tenth of a second. The crack and the thump are the same sound at two ends of that sweep.',
         set: {
           'lpmod.eg2': 8,
           'eg2.attack': 0,
@@ -7160,7 +7160,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'lpmod.eg2':
             'how far envelope 2 (EG2, the main envelope generator) lifts the cutoff. Turn it down and you are left with a dull thud.',
-          'eg2.hold': 'instant, and held at full for a moment so the crack has some length.',
+          'eg2.attack': 'instant, and held at full for a moment so the crack has some length.',
           'eg2.sustain':
             'how fast the sweep falls, and so how fast the shot is over. Envelope 2 also runs the VCA (voltage-controlled amplifier), so the volume falls with it.',
         },
@@ -7282,7 +7282,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'eg2.attack':
             'envelope 2 (EG2, envelope generator) opens the VCA, the voltage-controlled amplifier, instantly.',
-          'eg2.decay': 'full sustain, so the level never drops while you hold.',
+          'eg2.sustain': 'full sustain, so the level never drops while you hold.',
           'eg2.release': 'stops quickly when you let go.',
           'out.volume': 'overall output level.',
         },
@@ -7539,7 +7539,7 @@ export const SOUNDS: SoundSpec[] = [
           'out.volume': 9.5,
         },
         notes: {
-          'eg2.hold':
+          'eg2.attack':
             'envelope 2 (EG2, envelope generator) opens the VCA, the voltage-controlled amplifier, instantly.',
           'eg2.sustain':
             'the length of each drip. Longer and it becomes a plucked note rather than water.',
@@ -7569,7 +7569,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Move the ring between drips',
         module: 'mod',
-        why: 'The sample and hold now moves the cutoff, and so the pitch of the ring, between one drip and the next. S&H OUT → CUTOFF FREQ (low-pass): carries the stepped voltage to the low-pass cutoff socket, where it takes envelope 2’s place at the EG2/EXT knob. With nothing at its input the S&H reads noise, so each step is random. EG2/EXT 3.2 (low-pass).',
+        why: 'The sample and hold now moves the cutoff, and so the pitch of the ring, between one drip and the next. S&H OUT → CUTOFF FREQ (low-pass): carries the stepped voltage to the low-pass cutoff socket, where it takes envelope 2’s place at the EG2/EXT knob. With nothing at its input the S&H reads noise, so each step is random.',
         set: {
           'lpmod.eg2': 3.2,
         },
@@ -7719,7 +7719,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'eg2.attack':
             'envelope 2 (EG2, envelope generator) opens the VCA, the voltage-controlled amplifier. A short fade in so the engine does not click on.',
-          'eg2.decay': 'full sustain, so the level never drops while you hold.',
+          'eg2.sustain': 'full sustain, so the level never drops while you hold.',
           'eg2.release': 'the engine winds down over about half a second when you let go.',
           'out.volume': 'overall output level.',
         },
@@ -7976,7 +7976,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Jump the band about',
         module: 'mod',
-        why: 'The sample and hold (S&H), clocked fast, now throws the lower edge of the band around. That is the sound of a dial being swept between stations. MG OUT (pulse) → CLOCK: MG, the modulation generator, is Korg’s name for the LFO (low-frequency oscillator). Its pulse tells the S&H when to take a new reading; with nothing at its input it reads noise. S&H OUT → CUTOFF FREQ (high-pass): the random steps go to the high-pass cutoff socket, taking envelope 2’s place at that section’s EG2/EXT knob. EG2/EXT 4.6 (high-pass).',
+        why: 'The sample and hold (S&H), clocked fast, now throws the lower edge of the band around. That is the sound of a dial being swept between stations. MG OUT (pulse) → CLOCK: MG, the modulation generator, is Korg’s name for the LFO (low-frequency oscillator). Its pulse tells the S&H when to take a new reading; with nothing at its input it reads noise. S&H OUT → CUTOFF FREQ (high-pass): the random steps go to the high-pass cutoff socket, taking envelope 2’s place at that section’s EG2/EXT knob.',
         set: {
           'mg.freq': 8.6,
           'mg.wave': 5,
@@ -8007,7 +8007,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'eg2.attack':
             'envelope 2 (EG2, envelope generator) opens the VCA, the voltage-controlled amplifier, with a very short fade in.',
-          'eg2.decay': 'full sustain, so the level never drops while you hold.',
+          'eg2.sustain': 'full sustain, so the level never drops while you hold.',
           'eg2.release': 'a short fade when you let go.',
           'out.volume': 'overall output level.',
         },
@@ -8116,7 +8116,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Open and shut',
         module: 'env',
-        why: 'Envelope 2 now sweeps the low-pass open and shut on each note, arriving and going in about a tenth of a second. That fast shut is the whole sound. EG2/EXT 4.6 (low-pass).',
+        why: 'Envelope 2 now sweeps the low-pass open and shut on each note, arriving and going in about a tenth of a second. That fast shut is the whole sound.',
         set: {
           'lpmod.eg2': 4.6,
           'eg2.attack': 0,
@@ -8127,7 +8127,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'lpmod.eg2':
             'how far envelope 2 (EG2, the main envelope generator) lifts the cutoff. It sets how bright the front of each pluck is.',
-          'eg2.hold': 'the envelope reaches full at once, so the brightness lands on the beat.',
+          'eg2.attack': 'the envelope reaches full at once, so the brightness lands on the beat.',
           'eg2.sustain':
             'the length of the pluck, and the most important control here. Past about 5 it becomes a short note. Envelope 2 also runs the VCA (voltage-controlled amplifier), so the note dies on its own.',
         },
@@ -8247,7 +8247,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The bow takes hold',
         module: 'env',
-        why: 'The bow takes hold: the note arrives and brightens together over about a third of a second, rather than switching on. EG2/EXT 3.2 (low-pass).',
+        why: 'The bow takes hold: the note arrives and brightens together over about a third of a second, rather than switching on.',
         set: {
           'lpmod.eg2': 3.2,
           'eg2.attack': 5.5,
@@ -8276,7 +8276,7 @@ export const SOUNDS: SoundSpec[] = [
           'fmod.mg': 1.2,
         },
         notes: {
-          'mg.wave':
+          'mg.freq':
             'MG, the modulation generator, is Korg’s name for the LFO (low-frequency oscillator). At 1.65 Hz this is slower than a player’s vibrato, which is around 5 to 6 Hz; turn FREQUENCY up to about 7.4 for that.',
           'fmod.mg':
             'the depth, which decides whether it sounds human or seasick. Under about 2 it sounds played; over it, mechanical.',
@@ -8396,7 +8396,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Fade in, fade out',
         module: 'env',
-        why: 'An attack of about a second and a release of about four turn it into a pad. A small amount of envelope 2 on the low-pass makes each note brighten slightly as it arrives. EG2/EXT 2 (low-pass).',
+        why: 'An attack of about a second and a release of about four turn it into a pad. A small amount of envelope 2 on the low-pass makes each note brighten slightly as it arrives.',
         set: {
           'eg2.attack': 7,
           'eg2.hold': 0,
@@ -10005,7 +10005,7 @@ export const SOUNDS: SoundSpec[] = [
           'vco2.wave': 'sq',
         },
         notes: {
-          'vco1.pw':
+          'vco2.wave':
             'PW is pulse width. At 0 the wave is an exact square, the most hollow; nudged to 0.8 it is just off symmetrical, which stops it sounding like a test tone. Past about 3 the even harmonics come in and it turns nasal, more oboe than clarinet.',
           'vco1.scale': 'SCALE is Korg’s octave switch, in organ-pipe feet.',
           'mix.vco2':
@@ -10386,7 +10386,7 @@ export const SOUNDS: SoundSpec[] = [
           'out.volume': 5.5,
         },
         notes: {
-          'eg1.attack': 'the body arrives just behind the chiff. This is now the attack you hear.',
+          'eg1.delay': 'the body arrives just behind the chiff. This is now the attack you hear.',
           'eg1.release': 'short, because a recorder stops when the air does.',
           'out.volume': 'low, because both envelopes add to the amplifier at the start of a note.',
         },

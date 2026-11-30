@@ -892,7 +892,7 @@ const pitchHear =
   (_v, x) => {
     if (x.kind !== 'kbd') return null;
     const per = x.amount / 12;
-    return `Oscillator ${n} now follows the keyboard: ${Math.round(per * 100) / 100} semitones per key${Math.abs(per - 1) < 0.04 ? ', in tune' : per < 1 ? ', so scales come out squeezed' : ', so scales come out stretched'}. FREQUENCY still sets where the keyboard starts.${n === 3 ? ' Oscillator 3 is more sensitive than the other two, so the same INPUT LEVEL spreads its notes wider.' : ''}`;
+    return `Oscillator ${n} now follows the keyboard: ${Math.round(per * 100) / 100} ${Math.round(per * 100) === 100 ? 'semitone' : 'semitones'} per key${Math.abs(per - 1) < 0.04 ? ', in tune' : per < 1 ? ', so scales come out squeezed' : ', so scales come out stretched'}. FREQUENCY still sets where the keyboard starts.${n === 3 ? ' Oscillator 3 is more sensitive than the other two, so the same INPUT LEVEL spreads its notes wider.' : ''}`;
   };
 col(
   8,
