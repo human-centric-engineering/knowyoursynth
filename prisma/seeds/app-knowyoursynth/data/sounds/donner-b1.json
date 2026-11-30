@@ -15,35 +15,35 @@
         "bpm": 122,
         "loop": true,
         "steps": [
-          [0.0, 36, 0.1375, 0.8],
+          [0, 36, 0.1375, 0.8],
           [0.25, 36, 0.1375, 0.8],
-          [0.5, 48, 0.1375, 1.0],
+          [0.5, 48, 0.1375, 1],
           [0.75, 36, 0.1375, 0.8],
-          [1.0, 39, 0.28, 0.8],
+          [1, 39, 0.28, 0.8],
           [1.25, 41, 0.1375, 0.8],
           [1.5, 36, 0.1375, 0.8],
-          [1.75, 36, 0.1375, 1.0],
-          [2.0, 31, 0.1375, 0.8],
+          [1.75, 36, 0.1375, 1],
+          [2, 31, 0.1375, 0.8],
           [2.25, 36, 0.1375, 0.8],
           [2.5, 34, 0.28, 0.8],
           [2.75, 36, 0.1375, 0.8],
-          [3.0, 48, 0.1375, 1.0],
+          [3, 48, 0.1375, 1],
           [3.25, 36, 0.1375, 0.8],
           [3.5, 41, 0.28, 0.8],
           [3.75, 39, 0.1375, 0.8],
-          [4.0, 36, 0.1375, 0.8],
+          [4, 36, 0.1375, 0.8],
           [4.25, 36, 0.1375, 0.8],
-          [4.5, 48, 0.1375, 1.0],
+          [4.5, 48, 0.1375, 1],
           [4.75, 36, 0.1375, 0.8],
-          [5.0, 39, 0.28, 0.8],
+          [5, 39, 0.28, 0.8],
           [5.25, 41, 0.1375, 0.8],
           [5.5, 36, 0.1375, 0.8],
-          [5.75, 36, 0.1375, 1.0],
-          [6.0, 43, 0.1375, 1.0],
+          [5.75, 36, 0.1375, 1],
+          [6, 43, 0.1375, 1],
           [6.25, 41, 0.1375, 0.8],
           [6.5, 39, 0.28, 0.8],
           [6.75, 36, 0.1375, 0.8],
-          [7.0, 34, 0.1375, 0.8],
+          [7, 34, 0.1375, 0.8],
           [7.25, 36, 0.1375, 0.8],
           [7.5, 31, 0.28, 0.8],
           [7.75, 34, 0.1375, 0.8]
@@ -53,7 +53,7 @@
         {
           "title": "A sawtooth, filter fairly low",
           "module": "osc",
-          "why": "Everything starts with the one oscillator. The sawtooth carries every harmonic, so it gives the filter the most to work on.\n- WAVE sawtooth: bright and buzzy.\n- CUTOFF 3.5 (about 520 Hz): low, so between notes the sound is dark.\n- RESONANCE 2 and DEPTH 2: almost no squelch yet.\n- Listen for: play the riff. It is a dull, plodding bass for now.",
+          "why": "Everything starts with the one oscillator. The sawtooth carries every harmonic, so it gives the filter the most to work on.\n- WAVE Sawtooth: bright and buzzy.\n- CUTOFF 3.5 · 522 Hz: low, so between notes the sound is dark.\n- RESONANCE 2\n- DEPTH (envelope to filter) 2: almost no squelch yet.\n- DECAY 4 · 380 ms\n- ACCENT (VCA) 0\n- Listen for: play the riff. It is a dull, plodding bass for now.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 3.5,
@@ -74,7 +74,7 @@
         {
           "title": "Let the envelope open it",
           "module": "filter",
-          "why": "DEPTH sets how far the envelope opens the filter on each note before DECAY closes it. With high resonance that sweep is the acid sound.\n- DEPTH 6: a big sweep on every note.\n- DECAY 3.5 (about 340 ms): each note closes fairly quickly, so the line stays tight.\n- Listen for: the squelch gets wider. Turn DECAY up and the notes smear into long \"wows\".",
+          "why": "DEPTH sets how far the envelope opens the filter on each note before DECAY closes it. With high resonance that sweep is the acid sound.\n- DEPTH (envelope to filter) 6: a big sweep on every note.\n- DECAY 3.5 · 330 ms: each note closes fairly quickly, so the line stays tight.\n- Listen for: the squelch gets wider. Turn DECAY up and the notes smear into long \"wows\".",
           "set": {
             "vcf.depth": 6,
             "env.decay": 3.5
@@ -83,7 +83,7 @@
         {
           "title": "Accents",
           "module": "env",
-          "why": "The riff has accented steps. ACCENT sets how much they stand out: louder, and with an extra sweep of the filter that grows with RESONANCE.\n- ACCENT 7: the accented notes jump out with a sharp shriek.\n- Listen for: the pattern of loud and quiet notes. Turn ACCENT to 0 and the line goes flat.",
+          "why": "The riff has accented steps. ACCENT sets how much they stand out: louder, and with an extra sweep of the filter that grows with RESONANCE.\n- ACCENT (VCA) 7: the accented notes jump out with a sharp shriek.\n- Listen for: the pattern of loud and quiet notes. Turn ACCENT to 0 and the line goes flat.",
           "set": {
             "vca.accent": 7
           }
@@ -122,35 +122,35 @@
         "bpm": 138,
         "loop": true,
         "steps": [
-          [0.0, 33, 0.1375, 1.0],
+          [0, 33, 0.1375, 1],
           [0.25, 33, 0.1375, 0.8],
           [0.5, 45, 0.1375, 0.8],
           [0.75, 33, 0.1375, 0.8],
-          [1.0, 33, 0.28, 0.8],
+          [1, 33, 0.28, 0.8],
           [1.25, 36, 0.1375, 0.8],
           [1.5, 33, 0.1375, 0.8],
-          [1.75, 45, 0.1375, 1.0],
-          [2.0, 33, 0.1375, 0.8],
+          [1.75, 45, 0.1375, 1],
+          [2, 33, 0.1375, 0.8],
           [2.25, 33, 0.1375, 0.8],
           [2.5, 43, 0.28, 0.8],
           [2.75, 45, 0.1375, 0.8],
-          [3.0, 33, 0.1375, 1.0],
+          [3, 33, 0.1375, 1],
           [3.25, 33, 0.1375, 0.8],
           [3.5, 40, 0.28, 0.8],
           [3.75, 41, 0.1375, 0.8],
-          [4.0, 33, 0.1375, 1.0],
+          [4, 33, 0.1375, 1],
           [4.25, 33, 0.1375, 0.8],
           [4.5, 45, 0.1375, 0.8],
           [4.75, 33, 0.1375, 0.8],
-          [5.0, 33, 0.28, 0.8],
+          [5, 33, 0.28, 0.8],
           [5.25, 36, 0.1375, 0.8],
           [5.5, 33, 0.1375, 0.8],
-          [5.75, 45, 0.1375, 1.0],
-          [6.0, 36, 0.1375, 1.0],
+          [5.75, 45, 0.1375, 1],
+          [6, 36, 0.1375, 1],
           [6.25, 33, 0.1375, 0.8],
           [6.5, 43, 0.28, 0.8],
           [6.75, 45, 0.1375, 0.8],
-          [7.0, 48, 0.1375, 1.0],
+          [7, 48, 0.1375, 1],
           [7.25, 45, 0.1375, 0.8],
           [7.5, 43, 0.28, 0.8],
           [7.75, 40, 0.1375, 0.8]
@@ -160,7 +160,7 @@
         {
           "title": "A squelchy start",
           "module": "filter",
-          "why": "Set up a strong acid voice first, so the saturation has a peak to work on.\n- WAVE sawtooth, CUTOFF 4, RESONANCE 9: a sharp, ringing peak.\n- DEPTH 5, DECAY 5 (about 510 ms): each note opens and closes slowly.\n- ACCENT 6: the accents stand out.\n- Listen for: a loud, wet squelch, still clean.",
+          "why": "Set up a strong acid voice first, so the saturation has a peak to work on.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 9: a sharp, ringing peak.\n- DEPTH (envelope to filter) 5\n- DECAY 5 · 510 ms: each note opens and closes slowly.\n- ACCENT (VCA) 6: the accents stand out.\n- Listen for: a loud, wet squelch, still clean.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 4,
@@ -173,7 +173,7 @@
         {
           "title": "Switch the saturation on",
           "module": "fx",
-          "why": "SATURATION comes after the VCA, so it shapes the whole note.\n- SATURATION on, DRIVE 7: the line is pushed hard into the clipper.\n- Listen for: the notes get louder and longer, and the quiet ends of each note are lifted up.",
+          "why": "SATURATION comes after the VCA, so it shapes the whole note.\n- SATURATION ON/OFF on\n- Saturation DRIVE 7: the line is pushed hard into the clipper.\n- Listen for: the notes get louder and longer, and the quiet ends of each note are lifted up.",
           "set": {
             "sat.on": true,
             "sat.drive": 7
@@ -182,7 +182,7 @@
         {
           "title": "Shape the scream with TONE",
           "module": "fx",
-          "why": "TONE is a brightness control after the clipping. Turned up, it lets the harsh new harmonics through.\n- TONE 7: a bright, cutting scream on every accent.\n- Listen for: the top end biting. Turn TONE to 2 for a darker, woollier roar.",
+          "why": "TONE is a brightness control after the clipping. Turned up, it lets the harsh new harmonics through.\n- Saturation TONE 7: a bright, cutting scream on every accent.\n- Listen for: the top end biting. Turn TONE to 2 for a darker, woollier roar.",
           "set": {
             "sat.tone": 7
           }
@@ -219,18 +219,18 @@
         "bpm": 96,
         "loop": true,
         "steps": [
-          [0.0, 36, 0.1375, 1.0],
+          [0, 36, 0.1375, 1],
           [0.75, 36, 0.1375, 0.8],
           [1.5, 43, 0.28, 0.8],
           [1.75, 41, 0.1375, 0.8],
           [2.5, 36, 0.1375, 0.8],
-          [3.0, 39, 0.1375, 1.0],
-          [4.0, 36, 0.1375, 1.0],
+          [3, 39, 0.1375, 1],
+          [4, 36, 0.1375, 1],
           [4.75, 36, 0.1375, 0.8],
           [5.5, 46, 0.28, 0.8],
           [5.75, 43, 0.1375, 0.8],
           [6.5, 41, 0.1375, 0.8],
-          [7.0, 39, 0.28, 0.8],
+          [7, 39, 0.28, 0.8],
           [7.25, 36, 0.1375, 0.8]
         ]
       },
@@ -238,7 +238,7 @@
         {
           "title": "A round, slow voice",
           "module": "filter",
-          "why": "Dub likes a fat, soft bass, with the squelch kept low.\n- WAVE sawtooth, CUTOFF 3, RESONANCE 6: dark with a gentle peak.\n- DEPTH 4, DECAY 6 (about 690 ms): each note opens softly and dies slowly.\n- Listen for: a slow, rubbery line with lots of space.",
+          "why": "Dub likes a fat, soft bass, with the squelch kept low.\n- WAVE Sawtooth\n- CUTOFF 3 · 432 Hz\n- RESONANCE 6: dark with a gentle peak.\n- DEPTH (envelope to filter) 4\n- DECAY 6 · 690 ms: each note opens softly and dies slowly.\n- ACCENT (VCA) 5\n- Listen for: a slow, rubbery line with lots of space.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 3,
@@ -251,7 +251,7 @@
         {
           "title": "Turn the delay on",
           "module": "fx",
-          "why": "The delay repeats the sound after the saturation, so it echoes whatever you hear.\n- DELAY on, TIME 9 (about 390 ms): close to three sixteenths at 96 BPM, so the echoes fall off the beat.\n- LEVEL 5: the echoes sit a little under the dry line.\n- FEEDBACK 0: one echo per note.\n- Listen for: every note answered once, in the gaps.",
+          "why": "The delay repeats the sound after the saturation, so it echoes whatever you hear.\n- DELAY ON/OFF on\n- Delay TIME 9 · 390 ms: close to three sixteenths at 96 BPM, so the echoes fall off the beat.\n- Delay LEVEL 5: the echoes sit a little under the dry line.\n- Delay FEEDBACK 0: one echo per note.\n- Listen for: every note answered once, in the gaps.",
           "set": {
             "dly.on": true,
             "dly.time": 9,
@@ -262,7 +262,7 @@
         {
           "title": "Feed it back",
           "module": "fx",
-          "why": "FEEDBACK sends the echo back into the delay, so each echo makes another, quieter one.\n- FEEDBACK 6: four or five echoes that fade away.\n- Listen for: the line turns into a cloud of repeats. Above 9 the echoes take a long time to die; drop it when the cloud gets muddy.",
+          "why": "FEEDBACK sends the echo back into the delay, so each echo makes another, quieter one.\n- Delay FEEDBACK 6: four or five echoes that fade away.\n- Listen for: the line turns into a cloud of repeats. Above 9 the echoes take a long time to die; drop it when the cloud gets muddy.",
           "set": {
             "dly.feedback": 6
           }
@@ -299,46 +299,46 @@
         "bpm": 132,
         "loop": true,
         "steps": [
-          [0.0, 36, 0.1375, 1.0],
+          [0, 36, 0.1375, 1],
           [0.25, 36, 0.1375, 0.8],
           [0.5, 36, 0.0625, 0.8],
           [0.625, 36, 0.0625, 0.8],
           [0.75, 48, 0.1375, 0.8],
-          [1.0, 36, 0.1375, 0.8],
+          [1, 36, 0.1375, 0.8],
           [1.25, 39, 0.1375, 0.8],
           [1.5, 36, 0.0417, 0.8],
           [1.5833, 36, 0.0417, 0.8],
           [1.6667, 36, 0.0417, 0.8],
-          [1.75, 41, 0.1375, 1.0],
-          [2.0, 36, 0.1375, 0.8],
+          [1.75, 41, 0.1375, 1],
+          [2, 36, 0.1375, 0.8],
           [2.25, 36, 0.1375, 0.8],
           [2.5, 34, 0.0625, 0.8],
           [2.625, 34, 0.0625, 0.8],
           [2.75, 36, 0.1375, 0.8],
-          [3.0, 48, 0.1375, 1.0],
+          [3, 48, 0.1375, 1],
           [3.25, 36, 0.0312, 0.8],
           [3.3125, 36, 0.0312, 0.8],
           [3.375, 36, 0.0312, 0.8],
           [3.4375, 36, 0.0312, 0.8],
           [3.5, 43, 0.1375, 0.8],
           [3.75, 41, 0.1375, 0.8],
-          [4.0, 36, 0.1375, 1.0],
+          [4, 36, 0.1375, 1],
           [4.25, 36, 0.1375, 0.8],
           [4.5, 36, 0.0625, 0.8],
           [4.625, 36, 0.0625, 0.8],
           [4.75, 48, 0.1375, 0.8],
-          [5.0, 36, 0.1375, 0.8],
+          [5, 36, 0.1375, 0.8],
           [5.25, 39, 0.1375, 0.8],
           [5.5, 36, 0.0417, 0.8],
           [5.5833, 36, 0.0417, 0.8],
           [5.6667, 36, 0.0417, 0.8],
-          [5.75, 41, 0.1375, 1.0],
-          [6.0, 36, 0.1375, 1.0],
+          [5.75, 41, 0.1375, 1],
+          [6, 36, 0.1375, 1],
           [6.25, 36, 0.1375, 0.8],
           [6.5, 46, 0.0625, 0.8],
           [6.625, 46, 0.0625, 0.8],
           [6.75, 43, 0.1375, 0.8],
-          [7.0, 41, 0.0417, 0.8],
+          [7, 41, 0.0417, 0.8],
           [7.0833, 41, 0.0417, 0.8],
           [7.1667, 41, 0.0417, 0.8],
           [7.25, 39, 0.1375, 0.8],
@@ -353,7 +353,7 @@
         {
           "title": "A tight, short voice",
           "module": "env",
-          "why": "Ratchets only work if each repeat is heard on its own, so the notes have to be short.\n- WAVE sawtooth, CUTOFF 4.5, RESONANCE 7, DEPTH 5.\n- DECAY 2 (about 215 ms): each note closes quickly.\n- ACCENT 6.\n- Listen for: the rolls ticking clearly, like a drum roll on the bass.",
+          "why": "Ratchets only work if each repeat is heard on its own, so the notes have to be short.\n- WAVE Sawtooth\n- CUTOFF 4.5 · 760 Hz\n- RESONANCE 7\n- DEPTH (envelope to filter) 5\n- DECAY 2 · 210 ms: each note closes quickly.\n- ACCENT (VCA) 6\n- Listen for: the rolls ticking clearly, like a drum roll on the bass.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 4.5,
@@ -366,7 +366,7 @@
         {
           "title": "Hear what DECAY does to a roll",
           "module": "env",
-          "why": "With a long decay the repeats run into each other and the roll turns into a smear.\n- DECAY 5: about half a second.\n- Listen for: the rolls blurring into single, wobbling notes. Bring it back down when you have heard it.",
+          "why": "With a long decay the repeats run into each other and the roll turns into a smear.\n- DECAY 5 · 510 ms: about half a second.\n- Listen for: the rolls blurring into single, wobbling notes. Bring it back down when you have heard it.",
           "set": {
             "env.decay": 5
           }
@@ -374,7 +374,7 @@
         {
           "title": "Back to tight, with some grit",
           "module": "fx",
-          "why": "A little saturation makes the repeats sound like one instrument.\n- DECAY 2.5: crisp again.\n- SATURATION on, DRIVE 4, TONE 5: some warmth and weight, not a scream.\n- Listen for: a punchy, rolling line that sits on the beat.",
+          "why": "A little saturation makes the repeats sound like one instrument.\n- DECAY 2.5 · 250 ms: crisp again.\n- SATURATION ON/OFF on\n- Saturation DRIVE 4\n- Saturation TONE 5: some warmth and weight, not a scream.\n- Listen for: a punchy, rolling line that sits on the beat.",
           "set": {
             "env.decay": 2.5,
             "sat.on": true,
@@ -413,22 +413,22 @@
         "bpm": 112,
         "loop": true,
         "steps": [
-          [0.0, 36, 0.07, 0.8],
+          [0, 36, 0.07, 0.8],
           [0.5, 36, 0.07, 0.8],
           [0.75, 48, 0.07, 0.8],
           [1.25, 36, 0.07, 0.8],
           [1.75, 46, 0.21, 0.8],
-          [2.0, 36, 0.07, 0.8],
+          [2, 36, 0.07, 0.8],
           [2.5, 36, 0.07, 0.8],
           [2.75, 43, 0.07, 0.8],
           [3.25, 41, 0.07, 0.8],
           [3.5, 39, 0.07, 0.8],
-          [4.0, 36, 0.07, 0.8],
+          [4, 36, 0.07, 0.8],
           [4.5, 36, 0.07, 0.8],
           [4.75, 48, 0.07, 0.8],
           [5.25, 36, 0.07, 0.8],
           [5.75, 46, 0.21, 0.8],
-          [6.0, 34, 0.07, 0.8],
+          [6, 34, 0.07, 0.8],
           [6.5, 34, 0.07, 0.8],
           [6.75, 46, 0.07, 0.8],
           [7.25, 43, 0.21, 0.8],
@@ -439,7 +439,7 @@
         {
           "title": "Switch to the square wave",
           "module": "osc",
-          "why": "WAVE picks the oscillator’s shape. The square has half the harmonics of the sawtooth, all the odd ones.\n- WAVE square: hollow and woody.\n- CUTOFF 4.5, RESONANCE 3: the filter softens it a little without squelching.\n- Listen for: a rounder, more muted bass than a sawtooth.",
+          "why": "WAVE picks the oscillator’s shape. The square has half the harmonics of the sawtooth, all the odd ones.\n- WAVE Square: hollow and woody.\n- CUTOFF 4.5 · 760 Hz\n- RESONANCE 3: the filter softens it a little without squelching.\n- DEPTH (envelope to filter) 3\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 4\n- Listen for: a rounder, more muted bass than a sawtooth.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 4.5,
@@ -452,7 +452,7 @@
         {
           "title": "Short notes for bounce",
           "module": "env",
-          "why": "The riff uses short gate lengths on most steps and a long one now and then. DECAY is kept short so the short notes stay short.\n- DECAY 2: a quick pluck.\n- DEPTH 5: a small \"pop\" at the start of each note.\n- Listen for: the gaps between the notes. They are as much a part of the groove as the notes.",
+          "why": "The riff uses short gate lengths on most steps and a long one now and then. DECAY is kept short so the short notes stay short.\n- DECAY 2 · 210 ms: a quick pluck.\n- DEPTH (envelope to filter) 5: a small \"pop\" at the start of each note.\n- Listen for: the gaps between the notes. They are as much a part of the groove as the notes.",
           "set": {
             "env.decay": 2,
             "vcf.depth": 5
@@ -489,35 +489,35 @@
         "bpm": 136,
         "loop": true,
         "steps": [
-          [0.0, 36, 0.1375, 1.0],
+          [0, 36, 0.1375, 1],
           [0.25, 36, 0.28, 0.8],
           [0.5, 48, 0.28, 0.8],
           [0.75, 46, 0.1375, 0.8],
-          [1.0, 36, 0.1375, 0.8],
+          [1, 36, 0.1375, 0.8],
           [1.25, 36, 0.28, 0.8],
           [1.5, 43, 0.28, 0.8],
           [1.75, 41, 0.28, 0.8],
-          [2.0, 39, 0.1375, 0.8],
-          [2.25, 36, 0.1375, 1.0],
+          [2, 39, 0.1375, 0.8],
+          [2.25, 36, 0.1375, 1],
           [2.5, 36, 0.28, 0.8],
           [2.75, 51, 0.28, 0.8],
-          [3.0, 48, 0.1375, 0.8],
+          [3, 48, 0.1375, 0.8],
           [3.25, 46, 0.28, 0.8],
           [3.5, 43, 0.28, 0.8],
           [3.75, 41, 0.1375, 0.8],
-          [4.0, 36, 0.1375, 1.0],
+          [4, 36, 0.1375, 1],
           [4.25, 36, 0.28, 0.8],
           [4.5, 48, 0.28, 0.8],
           [4.75, 46, 0.1375, 0.8],
-          [5.0, 36, 0.1375, 0.8],
+          [5, 36, 0.1375, 0.8],
           [5.25, 36, 0.28, 0.8],
           [5.5, 43, 0.28, 0.8],
           [5.75, 46, 0.28, 0.8],
-          [6.0, 48, 0.1375, 1.0],
+          [6, 48, 0.1375, 1],
           [6.25, 51, 0.28, 0.8],
           [6.5, 48, 0.28, 0.8],
           [6.75, 46, 0.1375, 0.8],
-          [7.0, 43, 0.28, 0.8],
+          [7, 43, 0.28, 0.8],
           [7.25, 41, 0.28, 0.8],
           [7.5, 39, 0.28, 0.8],
           [7.75, 36, 0.1375, 0.8]
@@ -527,7 +527,7 @@
         {
           "title": "A singing voice",
           "module": "filter",
-          "why": "A slide only sings if the note is long enough to hear it, so the decay is longer than usual.\n- WAVE sawtooth, CUTOFF 5, RESONANCE 7, DEPTH 4.\n- DECAY 6: long notes.\n- Listen for: the pitch gliding between most of the notes.",
+          "why": "A slide only sings if the note is long enough to hear it, so the decay is longer than usual.\n- WAVE Sawtooth\n- CUTOFF 5 · 917 Hz\n- RESONANCE 7\n- DEPTH (envelope to filter) 4\n- DECAY 6 · 690 ms: long notes.\n- ACCENT (VCA) 5\n- Listen for: the pitch gliding between most of the notes.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 5,
@@ -576,17 +576,17 @@
         "bpm": 120,
         "loop": true,
         "steps": [
-          [0.0, 33, 0.1375, 0.8],
+          [0, 33, 0.1375, 0.8],
           [0.75, 33, 0.21, 0.8],
           [1.5, 33, 0.1375, 0.8],
-          [2.0, 36, 0.1375, 0.8],
+          [2, 36, 0.1375, 0.8],
           [2.75, 36, 0.21, 0.8],
           [3.25, 38, 0.28, 0.8],
           [3.5, 40, 0.1375, 0.8],
-          [4.0, 33, 0.1375, 0.8],
+          [4, 33, 0.1375, 0.8],
           [4.75, 33, 0.21, 0.8],
           [5.5, 33, 0.1375, 0.8],
-          [6.0, 31, 0.1375, 0.8],
+          [6, 31, 0.1375, 0.8],
           [6.75, 31, 0.21, 0.8],
           [7.25, 33, 0.28, 0.8],
           [7.5, 36, 0.1375, 0.8]
@@ -596,7 +596,7 @@
         {
           "title": "Close the filter",
           "module": "filter",
-          "why": "A low CUTOFF lets through only the lowest harmonics.\n- WAVE square, CUTOFF 2 (about 300 Hz): dark and round.\n- RESONANCE 1, DEPTH 1: no peak and almost no movement.\n- DECAY 6: long, steady notes.\n- Listen for: a warm, heavy bass with no squelch at all.",
+          "why": "A low CUTOFF lets through only the lowest harmonics.\n- WAVE Square\n- CUTOFF 2 · 297 Hz: dark and round.\n- RESONANCE 1\n- DEPTH (envelope to filter) 1: no peak and almost no movement.\n- DECAY 6 · 690 ms: long, steady notes.\n- ACCENT (VCA) 2\n- Listen for: a warm, heavy bass with no squelch at all.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 2,
@@ -609,7 +609,7 @@
         {
           "title": "A touch of warmth",
           "module": "fx",
-          "why": "Low saturation adds harmonics that let a deep bass be heard on small speakers.\n- SATURATION on, DRIVE 2, TONE 3.\n- Listen for: the same bass, a little fuller, especially on headphones or laptop speakers.",
+          "why": "Low saturation adds harmonics that let a deep bass be heard on small speakers.\n- SATURATION ON/OFF on\n- Saturation DRIVE 2\n- Saturation TONE 3\n- Listen for: the same bass, a little fuller, especially on headphones or laptop speakers.",
           "set": {
             "sat.on": true,
             "sat.drive": 2,
@@ -647,22 +647,22 @@
         "bpm": 124,
         "loop": true,
         "steps": [
-          [0.0, 48, 0.1375, 1.0],
+          [0, 48, 0.1375, 1],
           [0.5, 55, 0.1375, 0.8],
-          [1.0, 58, 0.28, 0.8],
+          [1, 58, 0.28, 0.8],
           [1.25, 60, 0.1375, 0.8],
           [1.75, 55, 0.1375, 0.8],
           [2.25, 53, 0.1375, 0.8],
           [2.75, 51, 0.28, 0.8],
-          [3.0, 48, 0.1375, 0.8],
-          [4.0, 48, 0.1375, 1.0],
+          [3, 48, 0.1375, 0.8],
+          [4, 48, 0.1375, 1],
           [4.5, 55, 0.1375, 0.8],
-          [5.0, 58, 0.28, 0.8],
+          [5, 58, 0.28, 0.8],
           [5.25, 60, 0.1375, 0.8],
-          [5.75, 63, 0.1375, 1.0],
+          [5.75, 63, 0.1375, 1],
           [6.25, 60, 0.1375, 0.8],
           [6.75, 58, 0.28, 0.8],
-          [7.0, 55, 0.1375, 0.8],
+          [7, 55, 0.1375, 0.8],
           [7.5, 53, 0.28, 0.8],
           [7.75, 51, 0.1375, 0.8]
         ]
@@ -671,7 +671,7 @@
         {
           "title": "Tune it up",
           "module": "osc",
-          "why": "PITCH tunes the oscillator up to seven semitones either way.\n- PITCH +7: a fifth up.\n- WAVE sawtooth, CUTOFF 5.5, RESONANCE 8, DEPTH 5, DECAY 4.\n- Listen for: a bright, whistling line, higher than any of the basses.",
+          "why": "PITCH tunes the oscillator up to seven semitones either way.\n- WAVE Sawtooth\n- PITCH 7 · +7 st: a fifth up.\n- CUTOFF 5.5 · 1.1 kHz\n- RESONANCE 8\n- DEPTH (envelope to filter) 5\n- DECAY 4 · 380 ms\n- ACCENT (VCA) 6\n- Listen for: a bright, whistling line, higher than any of the basses.",
           "set": {
             "vco.wave": "saw",
             "vco.pitch": 7,
@@ -685,7 +685,7 @@
         {
           "title": "Give it echoes",
           "module": "fx",
-          "why": "A lead with gaps sounds bigger with the delay filling them.\n- DELAY on, TIME 8 (about 300 ms), LEVEL 4, FEEDBACK 4.\n- Listen for: each phrase answered by a trail of echoes.",
+          "why": "A lead with gaps sounds bigger with the delay filling them.\n- DELAY ON/OFF on\n- Delay TIME 8 · 300 ms\n- Delay LEVEL 4\n- Delay FEEDBACK 4\n- Listen for: each phrase answered by a trail of echoes.",
           "set": {
             "dly.on": true,
             "dly.time": 8,
@@ -724,22 +724,22 @@
         "bpm": 124,
         "loop": true,
         "steps": [
-          [0.0, 48, 0.1375, 1.0],
+          [0, 48, 0.1375, 1],
           [0.75, 60, 0.1375, 0.8],
           [1.5, 48, 0.0417, 0.8],
           [1.5833, 48, 0.0417, 0.8],
           [1.6667, 48, 0.0417, 0.8],
-          [2.25, 55, 0.1375, 1.0],
-          [3.0, 60, 0.0625, 0.8],
+          [2.25, 55, 0.1375, 1],
+          [3, 60, 0.0625, 0.8],
           [3.125, 60, 0.0625, 0.8],
           [3.5, 48, 0.1375, 0.8],
-          [4.0, 48, 0.1375, 1.0],
+          [4, 48, 0.1375, 1],
           [4.75, 60, 0.1375, 0.8],
           [5.5, 48, 0.0312, 0.8],
           [5.5625, 48, 0.0312, 0.8],
           [5.625, 48, 0.0312, 0.8],
           [5.6875, 48, 0.0312, 0.8],
-          [6.0, 63, 0.1375, 1.0],
+          [6, 63, 0.1375, 1],
           [6.75, 55, 0.1375, 0.8],
           [7.25, 60, 0.0417, 0.8],
           [7.3333, 60, 0.0417, 0.8],
@@ -750,7 +750,7 @@
         {
           "title": "Make the filter ring",
           "module": "filter",
-          "why": "At the top of RESONANCE the filter rings on its own.\n- RESONANCE 10, CUTOFF 2: a low, ringing note under the sawtooth.\n- WAVE sawtooth, DEPTH 3, DECAY 3.\n- Listen for: a whistle on every note.",
+          "why": "At the top of RESONANCE the filter rings on its own.\n- WAVE Sawtooth\n- CUTOFF 2 · 297 Hz\n- RESONANCE 10: a low, ringing note under the sawtooth.\n- DEPTH (envelope to filter) 3\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 5\n- Listen for: a whistle on every note.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 2,
@@ -763,7 +763,7 @@
         {
           "title": "Sweep it fast",
           "module": "env",
-          "why": "The zap is the ring swept from high to low very quickly.\n- DEPTH 10: the envelope throws the cutoff right to the top.\n- DECAY 1 (about 160 ms): and drops it straight back.\n- Listen for: \"pew\" on every note.",
+          "why": "The zap is the ring swept from high to low very quickly.\n- DEPTH (envelope to filter) 10: the envelope throws the cutoff right to the top.\n- DECAY 1 · 160 ms: and drops it straight back.\n- Listen for: \"pew\" on every note.",
           "set": {
             "vcf.depth": 10,
             "env.decay": 1
@@ -772,7 +772,7 @@
         {
           "title": "Accents make bigger zaps",
           "module": "env",
-          "why": "ACCENT adds its own sweep of the filter, so the accented zaps go further.\n- ACCENT 10.\n- DELAY on, TIME 6, FEEDBACK 5, LEVEL 4: the zaps bounce into the distance.\n- Listen for: the accented zaps jumping out above the others.",
+          "why": "ACCENT adds its own sweep of the filter, so the accented zaps go further.\n- ACCENT (VCA) 10\n- DELAY ON/OFF on\n- Delay TIME 6 · 180 ms\n- Delay FEEDBACK 5\n- Delay LEVEL 4: the zaps bounce into the distance.\n- Listen for: the accented zaps jumping out above the others.",
           "set": {
             "vca.accent": 10,
             "dly.on": true,
@@ -813,34 +813,34 @@
         "bpm": 128,
         "loop": true,
         "steps": [
-          [0.0, 36, 0.1375, 1.0],
+          [0, 36, 0.1375, 1],
           [0.25, 36, 0.07, 0.8],
           [0.5, 36, 0.07, 0.8],
           [0.75, 36, 0.21, 0.8],
           [1.25, 36, 0.07, 0.8],
-          [1.5, 36, 0.1375, 1.0],
+          [1.5, 36, 0.1375, 1],
           [1.75, 36, 0.07, 0.8],
-          [2.0, 36, 0.21, 0.8],
+          [2, 36, 0.21, 0.8],
           [2.25, 36, 0.07, 0.8],
-          [2.75, 36, 0.1375, 1.0],
-          [3.0, 36, 0.07, 0.8],
+          [2.75, 36, 0.1375, 1],
+          [3, 36, 0.07, 0.8],
           [3.25, 36, 0.21, 0.8],
           [3.5, 36, 0.07, 0.8],
           [3.75, 36, 0.07, 0.8],
-          [4.0, 36, 0.1375, 1.0],
+          [4, 36, 0.1375, 1],
           [4.25, 36, 0.07, 0.8],
           [4.5, 36, 0.07, 0.8],
           [4.75, 36, 0.21, 0.8],
           [5.25, 36, 0.07, 0.8],
-          [5.5, 36, 0.1375, 1.0],
+          [5.5, 36, 0.1375, 1],
           [5.75, 36, 0.07, 0.8],
-          [6.0, 36, 0.21, 0.8],
+          [6, 36, 0.21, 0.8],
           [6.25, 36, 0.07, 0.8],
-          [6.75, 36, 0.1375, 1.0],
-          [7.0, 36, 0.0625, 0.8],
+          [6.75, 36, 0.1375, 1],
+          [7, 36, 0.0625, 0.8],
           [7.125, 36, 0.0625, 0.8],
           [7.25, 36, 0.21, 0.8],
-          [7.5, 36, 0.1375, 1.0],
+          [7.5, 36, 0.1375, 1],
           [7.75, 36, 0.07, 0.8]
         ]
       },
@@ -848,7 +848,7 @@
         {
           "title": "A long voice, so the gate decides",
           "module": "env",
-          "why": "With a long DECAY the note keeps sounding until its gate ends, so the gate lengths in the pattern are what you hear.\n- WAVE sawtooth, CUTOFF 4, RESONANCE 7, DEPTH 4.\n- DECAY 7: long.\n- Listen for: some notes clipped short, some held. Same pitch every time, still a groove.",
+          "why": "With a long DECAY the note keeps sounding until its gate ends, so the gate lengths in the pattern are what you hear.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 7\n- DEPTH (envelope to filter) 4\n- DECAY 7 · 920 ms: long.\n- ACCENT (VCA) 7\n- Listen for: some notes clipped short, some held. Same pitch every time, still a groove.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 4,
@@ -861,7 +861,7 @@
         {
           "title": "Shorten DECAY and lose it",
           "module": "env",
-          "why": "Once DECAY is shorter than the shortest gate, every note dies on its own and the gate lengths stop mattering.\n- DECAY 1.\n- Listen for: the groove going flat, every note the same click. Turn DECAY back up to bring the gate lengths back.",
+          "why": "Once DECAY is shorter than the shortest gate, every note dies on its own and the gate lengths stop mattering.\n- DECAY 1 · 160 ms\n- Listen for: the groove going flat, every note the same click. Turn DECAY back up to bring the gate lengths back.",
           "set": {
             "env.decay": 1
           }
@@ -869,7 +869,7 @@
         {
           "title": "Back up, with saturation",
           "module": "fx",
-          "why": "Saturation makes the held notes louder for longer, so the long gates stand out more.\n- DECAY 6.\n- SATURATION on, DRIVE 5, TONE 6.\n- Listen for: a pumping, stabbing groove on one note.",
+          "why": "Saturation makes the held notes louder for longer, so the long gates stand out more.\n- DECAY 6 · 690 ms\n- SATURATION ON/OFF on\n- Saturation DRIVE 5\n- Saturation TONE 6\n- Listen for: a pumping, stabbing groove on one note.",
           "set": {
             "env.decay": 6,
             "sat.on": true,
@@ -930,7 +930,7 @@
         {
           "title": "A plucked tone",
           "module": "filter",
-          "why": "A sawtooth with the cutoff part way up and some DEPTH, so each note has a bright pick.\n- WAVE Sawtooth\n- CUTOFF 5 · 917 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 3.5\n- DECAY 3.5 · 330 ms: the one envelope also sets how long the note sounds\n- ACCENT 0\n- Listen for: plain, plucked eighth notes.",
+          "why": "A sawtooth with the cutoff part way up and some DEPTH, so each note has a bright pick.\n- WAVE Sawtooth\n- CUTOFF 5 · 917 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 3.5\n- DECAY 3.5 · 330 ms: the one envelope also sets how long the note sounds\n- ACCENT (VCA) 0\n- Listen for: plain, plucked eighth notes.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 5,
@@ -943,7 +943,7 @@
         {
           "title": "The dotted echo",
           "module": "fx",
-          "why": "The delay repeats each note three-sixteenths later, which lands it between the next two notes. A little feedback adds a second, quieter repeat.\n- DELAY ON/OFF On\n- Delay TIME 9.5 · 440 ms: about a dotted eighth at 100 BPM\n- Delay FEEDBACK 3\n- Delay LEVEL 6: loud enough to sound like part of the riff\n- Listen for: the eighths turn into a chiming, galloping sixteenth pattern.",
+          "why": "The delay repeats each note three-sixteenths later, which lands it between the next two notes. A little feedback adds a second, quieter repeat.\n- DELAY ON/OFF on\n- Delay TIME 9.5 · 440 ms: about a dotted eighth at 100 BPM\n- Delay FEEDBACK 3\n- Delay LEVEL 6: loud enough to sound like part of the riff\n- Listen for: the eighths turn into a chiming, galloping sixteenth pattern.",
           "set": {
             "dly.on": true,
             "dly.time": 9.5,
@@ -999,7 +999,7 @@
         {
           "title": "Round bass",
           "module": "filter",
-          "why": "A square into a low cutoff with a little DEPTH; a long decay so each note sustains.\n- WAVE Square\n- CUTOFF 2 · 297 Hz\n- RESONANCE 1\n- DEPTH (envelope to filter) 2\n- DECAY 7 · 920 ms\n- ACCENT 0\n- Listen for: a deep, round bass.",
+          "why": "A square into a low cutoff with a little DEPTH; a long decay so each note sustains.\n- WAVE Square\n- CUTOFF 2 · 297 Hz\n- RESONANCE 1\n- DEPTH (envelope to filter) 2\n- DECAY 7 · 920 ms\n- ACCENT (VCA) 0\n- Listen for: a deep, round bass.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 2,
@@ -1012,7 +1012,7 @@
         {
           "title": "Tape warmth",
           "module": "fx",
-          "why": "Saturation with a dark tone, like a tape machine driven hot.\n- SATURATION ON/OFF On\n- Saturation DRIVE 5\n- Saturation TONE 3\n- Listen for: a warmer, thicker bass.",
+          "why": "Saturation with a dark tone, like a tape machine driven hot.\n- SATURATION ON/OFF on\n- Saturation DRIVE 5\n- Saturation TONE 3\n- Listen for: a warmer, thicker bass.",
           "set": {
             "sat.on": true,
             "sat.drive": 5,
@@ -1022,7 +1022,7 @@
         {
           "title": "The Ark",
           "module": "fx",
-          "why": "An eighth-note echo at 72 BPM is about 420 ms. High feedback keeps it repeating.\n- DELAY ON/OFF On\n- Delay TIME 9.4 · 430 ms\n- Delay FEEDBACK 6.5: high, so the echoes keep coming back\n- Delay LEVEL 5\n- Listen for: a deep bass trailing long, fading echoes.",
+          "why": "An eighth-note echo at 72 BPM is about 420 ms. High feedback keeps it repeating.\n- DELAY ON/OFF on\n- Delay TIME 9.4 · 430 ms\n- Delay FEEDBACK 6.5: high, so the echoes keep coming back\n- Delay LEVEL 5\n- Listen for: a deep bass trailing long, fading echoes.",
           "set": {
             "dly.on": true,
             "dly.time": 9.4,
@@ -1074,7 +1074,7 @@
         {
           "title": "Reed",
           "module": "filter",
-          "why": "A square with a middle cutoff and a touch of resonance is reedy, like a melodica. A long decay sustains the notes.\n- WAVE Square\n- CUTOFF 5 · 917 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 1\n- DECAY 8 · 1.2 s\n- ACCENT 0\n- Listen for: a reedy, wheezy tone.",
+          "why": "A square with a middle cutoff and a touch of resonance is reedy, like a melodica. A long decay sustains the notes.\n- WAVE Square\n- CUTOFF 5 · 917 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 1\n- DECAY 8 · 1.2 s\n- ACCENT (VCA) 0\n- Listen for: a reedy, wheezy tone.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 5,
@@ -1087,7 +1087,7 @@
         {
           "title": "Echo chamber",
           "module": "fx",
-          "why": "At 76 BPM an eighth is about 390 ms; medium feedback.\n- DELAY ON/OFF On\n- Delay TIME 9 · 390 ms\n- Delay FEEDBACK 5\n- Delay LEVEL 5\n- Listen for: a haunting melody trailing echoes.",
+          "why": "At 76 BPM an eighth is about 390 ms; medium feedback.\n- DELAY ON/OFF on\n- Delay TIME 9 · 390 ms\n- Delay FEEDBACK 5\n- Delay LEVEL 5\n- Listen for: a haunting melody trailing echoes.",
           "set": {
             "dly.on": true,
             "dly.time": 9,
@@ -1140,7 +1140,7 @@
         {
           "title": "Soft pluck",
           "module": "filter",
-          "why": "A saw with a middle cutoff, some DEPTH and gentle resonance; a medium decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 3\n- DECAY 3 · 290 ms\n- ACCENT 0\n- Listen for: a soft, plucky pulse.",
+          "why": "A saw with a middle cutoff, some DEPTH and gentle resonance; a medium decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 3\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 0\n- Listen for: a soft, plucky pulse.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 4,
@@ -1153,7 +1153,7 @@
         {
           "title": "Shimmer",
           "module": "fx",
-          "why": "A sixteenth-note echo at 124 BPM is about 120 ms, which fills in the gaps; some feedback.\n- DELAY ON/OFF On\n- Delay TIME 4.5 · 120 ms\n- Delay FEEDBACK 4.5\n- Delay LEVEL 5\n- Listen for: a pulse that shimmers into a hypnotic blur.",
+          "why": "A sixteenth-note echo at 124 BPM is about 120 ms, which fills in the gaps; some feedback.\n- DELAY ON/OFF on\n- Delay TIME 4.5 · 120 ms\n- Delay FEEDBACK 4.5\n- Delay LEVEL 5\n- Listen for: a pulse that shimmers into a hypnotic blur.",
           "set": {
             "dly.on": true,
             "dly.time": 4.5,
@@ -1222,7 +1222,7 @@
         {
           "title": "Slap bass",
           "module": "filter",
-          "why": "A square with a middle cutoff and a quick DEPTH pluck; a short decay.\n- WAVE Square\n- CUTOFF 3.5 · 522 Hz\n- RESONANCE 1\n- DEPTH (envelope to filter) 4\n- DECAY 2 · 210 ms\n- ACCENT 0\n- Listen for: a plucky walking bass.",
+          "why": "A square with a middle cutoff and a quick DEPTH pluck; a short decay.\n- WAVE Square\n- CUTOFF 3.5 · 522 Hz\n- RESONANCE 1\n- DEPTH (envelope to filter) 4\n- DECAY 2 · 210 ms\n- ACCENT (VCA) 0\n- Listen for: a plucky walking bass.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 3.5,
@@ -1235,7 +1235,7 @@
         {
           "title": "Slapback",
           "module": "fx",
-          "why": "About 110 ms with no feedback: one quick repeat right behind each note.\n- DELAY ON/OFF On\n- Delay TIME 4 · 110 ms\n- Delay FEEDBACK 0\n- Delay LEVEL 6\n- Listen for: the classic rockabilly slap.",
+          "why": "About 110 ms with no feedback: one quick repeat right behind each note.\n- DELAY ON/OFF on\n- Delay TIME 4 · 110 ms\n- Delay FEEDBACK 0\n- Delay LEVEL 6\n- Listen for: the classic rockabilly slap.",
           "set": {
             "dly.on": true,
             "dly.time": 4,
@@ -1280,7 +1280,7 @@
         {
           "title": "Plip",
           "module": "filter",
-          "why": "Low cutoff, high resonance and plenty of DEPTH: the filter swoops on each note. A short decay.\n- WAVE Sawtooth\n- CUTOFF 2 · 297 Hz\n- RESONANCE 9\n- DEPTH (envelope to filter) 6\n- DECAY 1 · 160 ms\n- ACCENT 0\n- Listen for: a liquid plip.",
+          "why": "Low cutoff, high resonance and plenty of DEPTH: the filter swoops on each note. A short decay.\n- WAVE Sawtooth\n- CUTOFF 2 · 297 Hz\n- RESONANCE 9\n- DEPTH (envelope to filter) 6\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a liquid plip.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 2,
@@ -1293,7 +1293,7 @@
         {
           "title": "Cave",
           "module": "fx",
-          "why": "The longest TIME with high feedback, like a big stone space.\n- DELAY ON/OFF On\n- Delay TIME 10 · 500 ms\n- Delay FEEDBACK 7\n- Delay LEVEL 5\n- MASTER 10: up, because the drips are few and far between\n- Listen for: drips echoing around a cave.",
+          "why": "The longest TIME with high feedback, like a big stone space.\n- DELAY ON/OFF on\n- Delay TIME 10 · 500 ms\n- Delay FEEDBACK 7\n- Delay LEVEL 5\n- MASTER 10: up, because the drips are few and far between\n- Listen for: drips echoing around a cave.",
           "set": {
             "dly.on": true,
             "dly.time": 10,
@@ -1334,7 +1334,7 @@
         {
           "title": "Muffled stab",
           "module": "filter",
-          "why": "A saw with a low cutoff, some resonance and a quick DEPTH; a short decay.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 5\n- DEPTH (envelope to filter) 4\n- DECAY 1.5 · 190 ms\n- ACCENT 0\n- Listen for: a short, muffled stab.",
+          "why": "A saw with a low cutoff, some resonance and a quick DEPTH; a short decay.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 5\n- DEPTH (envelope to filter) 4\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a short, muffled stab.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 2.5,
@@ -1347,7 +1347,7 @@
         {
           "title": "Haze",
           "module": "fx",
-          "why": "A dotted-eighth echo at 120 BPM is about 375 ms; high feedback.\n- DELAY ON/OFF On\n- Delay TIME 8.8 · 370 ms\n- Delay FEEDBACK 7.5\n- Delay LEVEL 6\n- MASTER 10: up, because there is only one stab a bar\n- Listen for: a stab dissolving into hazy echoes.",
+          "why": "A dotted-eighth echo at 120 BPM is about 375 ms; high feedback.\n- DELAY ON/OFF on\n- Delay TIME 8.8 · 370 ms\n- Delay FEEDBACK 7.5\n- Delay LEVEL 6\n- MASTER 10: up, because there is only one stab a bar\n- Listen for: a stab dissolving into hazy echoes.",
           "set": {
             "dly.on": true,
             "dly.time": 8.8,
@@ -1389,7 +1389,7 @@
         {
           "title": "Dark",
           "module": "filter",
-          "why": "A square with a very low cutoff and a little resonance; a medium decay.\n- WAVE Square\n- CUTOFF 1.5 · 246 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 2.5\n- DECAY 4 · 380 ms\n- ACCENT 0\n- Listen for: a dark, low pulse.",
+          "why": "A square with a very low cutoff and a little resonance; a medium decay.\n- WAVE Square\n- CUTOFF 1.5 · 246 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 2.5\n- DECAY 4 · 380 ms\n- ACCENT (VCA) 0\n- Listen for: a dark, low pulse.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 1.5,
@@ -1402,7 +1402,7 @@
         {
           "title": "Swallowed",
           "module": "fx",
-          "why": "A long TIME with medium-high feedback.\n- DELAY ON/OFF On\n- Delay TIME 9.5 · 440 ms\n- Delay FEEDBACK 6\n- Delay LEVEL 5\n- Listen for: sparse pulses swallowed by echo.",
+          "why": "A long TIME with medium-high feedback.\n- DELAY ON/OFF on\n- Delay TIME 9.5 · 440 ms\n- Delay FEEDBACK 6\n- Delay LEVEL 5\n- Listen for: sparse pulses swallowed by echo.",
           "set": {
             "dly.on": true,
             "dly.time": 9.5,
@@ -1446,7 +1446,7 @@
         {
           "title": "Bleep",
           "module": "filter",
-          "why": "A square with a bright cutoff and a little resonance; a short decay.\n- WAVE Square\n- CUTOFF 7 · 1.9 kHz\n- RESONANCE 3\n- DEPTH (envelope to filter) 1\n- DECAY 1 · 160 ms\n- ACCENT 0\n- Listen for: a clean, high bleep.",
+          "why": "A square with a bright cutoff and a little resonance; a short decay.\n- WAVE Square\n- CUTOFF 7 · 1.9 kHz\n- RESONANCE 3\n- DEPTH (envelope to filter) 1\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a clean, high bleep.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 7,
@@ -1459,7 +1459,7 @@
         {
           "title": "Stars",
           "module": "fx",
-          "why": "A long TIME and high feedback.\n- DELAY ON/OFF On\n- Delay TIME 10 · 500 ms\n- Delay FEEDBACK 7\n- Delay LEVEL 5\n- Listen for: twinkling stars in a sky of echoes.",
+          "why": "A long TIME and high feedback.\n- DELAY ON/OFF on\n- Delay TIME 10 · 500 ms\n- Delay FEEDBACK 7\n- Delay LEVEL 5\n- Listen for: twinkling stars in a sky of echoes.",
           "set": {
             "dly.on": true,
             "dly.time": 10,
@@ -1498,7 +1498,7 @@
         {
           "title": "One shot",
           "module": "filter",
-          "why": "A saw with a middle cutoff and some resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 4.5 · 760 Hz\n- RESONANCE 5\n- DEPTH (envelope to filter) 3\n- DECAY 2 · 210 ms\n- ACCENT 0\n- Listen for: a single, short note.",
+          "why": "A saw with a middle cutoff and some resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 4.5 · 760 Hz\n- RESONANCE 5\n- DEPTH (envelope to filter) 3\n- DECAY 2 · 210 ms\n- ACCENT (VCA) 0\n- Listen for: a single, short note.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 4.5,
@@ -1511,7 +1511,7 @@
         {
           "title": "Throw",
           "module": "fx",
-          "why": "A long TIME, the feedback near the top and the LEVEL high.\n- DELAY ON/OFF On\n- Delay TIME 9.4 · 430 ms\n- Delay FEEDBACK 8.5: near the top, so the echo barely dies\n- Delay LEVEL 7\n- MASTER 10: up, because there is only one note\n- Listen for: the note echoing on and on, swelling and smearing.",
+          "why": "A long TIME, the feedback near the top and the LEVEL high.\n- DELAY ON/OFF on\n- Delay TIME 9.4 · 430 ms\n- Delay FEEDBACK 8.5: near the top, so the echo barely dies\n- Delay LEVEL 7\n- MASTER 10: up, because there is only one note\n- Listen for: the note echoing on and on, swelling and smearing.",
           "set": {
             "dly.on": true,
             "dly.time": 9.4,
@@ -1567,7 +1567,7 @@
         {
           "title": "Sweet",
           "module": "filter",
-          "why": "A square with a middle cutoff, a little DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 4.5 · 760 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 2\n- DECAY 3 · 290 ms\n- ACCENT 0\n- Listen for: a sweet, round tone.",
+          "why": "A square with a middle cutoff, a little DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 4.5 · 760 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 2\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 0\n- Listen for: a sweet, round tone.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 4.5,
@@ -1580,7 +1580,7 @@
         {
           "title": "Friendly echo",
           "module": "fx",
-          "why": "An eighth-note echo at 112 BPM is about 270 ms; moderate feedback.\n- DELAY ON/OFF On\n- Delay TIME 7.5 · 270 ms\n- Delay FEEDBACK 4\n- Delay LEVEL 5\n- Listen for: a sunny, looping melody with friendly echoes.",
+          "why": "An eighth-note echo at 112 BPM is about 270 ms; moderate feedback.\n- DELAY ON/OFF on\n- Delay TIME 7.5 · 270 ms\n- Delay FEEDBACK 4\n- Delay LEVEL 5\n- Listen for: a sunny, looping melody with friendly echoes.",
           "set": {
             "dly.on": true,
             "dly.time": 7.5,
@@ -1633,7 +1633,7 @@
         {
           "title": "Clean guitar",
           "module": "filter",
-          "why": "A saw with a brighter cutoff, a quick pluck and a little resonance; a medium decay.\n- WAVE Sawtooth\n- CUTOFF 5 · 917 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 3\n- DECAY 3.5 · 330 ms\n- ACCENT 0\n- Listen for: a clean, plucked tone.",
+          "why": "A saw with a brighter cutoff, a quick pluck and a little resonance; a medium decay.\n- WAVE Sawtooth\n- CUTOFF 5 · 917 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 3\n- DECAY 3.5 · 330 ms\n- ACCENT (VCA) 0\n- Listen for: a clean, plucked tone.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 5,
@@ -1646,7 +1646,7 @@
         {
           "title": "Room",
           "module": "fx",
-          "why": "A dotted-eighth at 96 BPM is about 470 ms; moderate feedback.\n- DELAY ON/OFF On\n- Delay TIME 9.8 · 480 ms\n- Delay FEEDBACK 4.5\n- Delay LEVEL 5.5\n- Listen for: delicate, echoing arpeggios.",
+          "why": "A dotted-eighth at 96 BPM is about 470 ms; moderate feedback.\n- DELAY ON/OFF on\n- Delay TIME 9.8 · 480 ms\n- Delay FEEDBACK 4.5\n- Delay LEVEL 5.5\n- Listen for: delicate, echoing arpeggios.",
           "set": {
             "dly.on": true,
             "dly.time": 9.8,
@@ -1715,7 +1715,7 @@
         {
           "title": "Bright",
           "module": "filter",
-          "why": "A square with a brighter cutoff, a little DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 5.5 · 1.1 kHz\n- RESONANCE 2\n- DEPTH (envelope to filter) 2\n- DECAY 1.5 · 190 ms\n- ACCENT 0\n- Listen for: a bright, fast pattern.",
+          "why": "A square with a brighter cutoff, a little DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 5.5 · 1.1 kHz\n- RESONANCE 2\n- DEPTH (envelope to filter) 2\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a bright, fast pattern.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 5.5,
@@ -1728,7 +1728,7 @@
         {
           "title": "Web",
           "module": "fx",
-          "why": "A dotted-eighth at 132 BPM is about 340 ms; medium feedback.\n- DELAY ON/OFF On\n- Delay TIME 8.5 · 340 ms\n- Delay FEEDBACK 5\n- Delay LEVEL 5\n- Listen for: a shimmering web of echoing patterns.",
+          "why": "A dotted-eighth at 132 BPM is about 340 ms; medium feedback.\n- DELAY ON/OFF on\n- Delay TIME 8.5 · 340 ms\n- Delay FEEDBACK 5\n- Delay LEVEL 5\n- Listen for: a shimmering web of echoing patterns.",
           "set": {
             "dly.on": true,
             "dly.time": 8.5,
@@ -1770,7 +1770,7 @@
         {
           "title": "Long notes",
           "module": "filter",
-          "why": "A saw with a middle cutoff, no DEPTH and a little resonance; the longest decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 0\n- DECAY 10 · 2.2 s\n- ACCENT 0\n- Listen for: long, soft notes.",
+          "why": "A saw with a middle cutoff, no DEPTH and a little resonance; the longest decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 0\n- DECAY 10 · 2.2 s\n- ACCENT (VCA) 0\n- Listen for: long, soft notes.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 4,
@@ -1783,7 +1783,7 @@
         {
           "title": "The loop",
           "module": "fx",
-          "why": "The longest TIME and the feedback high, so each note keeps coming back under the next.\n- DELAY ON/OFF On\n- Delay TIME 10 · 500 ms\n- Delay FEEDBACK 8\n- Delay LEVEL 5\n- Listen for: notes stacking up into a slowly shifting chord.",
+          "why": "The longest TIME and the feedback high, so each note keeps coming back under the next.\n- DELAY ON/OFF on\n- Delay TIME 10 · 500 ms\n- Delay FEEDBACK 8\n- Delay LEVEL 5\n- Listen for: notes stacking up into a slowly shifting chord.",
           "set": {
             "dly.on": true,
             "dly.time": 10,
@@ -1838,7 +1838,7 @@
         {
           "title": "Bright pluck",
           "module": "filter",
-          "why": "A saw with a middle cutoff, a big DEPTH and some resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3.5 · 522 Hz\n- RESONANCE 4\n- DEPTH (envelope to filter) 6\n- DECAY 1 · 160 ms\n- ACCENT 0\n- Listen for: a bright, short pluck.",
+          "why": "A saw with a middle cutoff, a big DEPTH and some resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3.5 · 522 Hz\n- RESONANCE 4\n- DEPTH (envelope to filter) 6\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a bright, short pluck.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 3.5,
@@ -1851,7 +1851,7 @@
         {
           "title": "Echo",
           "module": "fx",
-          "why": "An eighth at 138 BPM is about 220 ms; moderate feedback.\n- DELAY ON/OFF On\n- Delay TIME 6.8 · 220 ms\n- Delay FEEDBACK 4\n- Delay LEVEL 5.5\n- Listen for: a plucked riff with an echo filling the gaps.",
+          "why": "An eighth at 138 BPM is about 220 ms; moderate feedback.\n- DELAY ON/OFF on\n- Delay TIME 6.8 · 220 ms\n- Delay FEEDBACK 4\n- Delay LEVEL 5.5\n- Listen for: a plucked riff with an echo filling the gaps.",
           "set": {
             "dly.on": true,
             "dly.time": 6.8,
@@ -1895,7 +1895,7 @@
         {
           "title": "Soft keys",
           "module": "filter",
-          "why": "A square with a middle cutoff, no resonance and a little DEPTH; a medium-long decay.\n- WAVE Square\n- CUTOFF 3.5 · 522 Hz\n- RESONANCE 0\n- DEPTH (envelope to filter) 2\n- DECAY 6 · 690 ms\n- ACCENT 0\n- Listen for: a soft, round key.",
+          "why": "A square with a middle cutoff, no resonance and a little DEPTH; a medium-long decay.\n- WAVE Square\n- CUTOFF 3.5 · 522 Hz\n- RESONANCE 0\n- DEPTH (envelope to filter) 2\n- DECAY 6 · 690 ms\n- ACCENT (VCA) 0\n- Listen for: a soft, round key.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 3.5,
@@ -1908,7 +1908,7 @@
         {
           "title": "Dusty tape",
           "module": "fx",
-          "why": "Gentle saturation with a dark tone, and an echo of about 380 ms.\n- SATURATION ON/OFF On\n- Saturation DRIVE 3.5\n- Saturation TONE 2.5\n- DELAY ON/OFF On\n- Delay TIME 9 · 390 ms\n- Delay FEEDBACK 3.5\n- Delay LEVEL 4.5\n- Listen for: a soft, dusty melody with a tape echo.",
+          "why": "Gentle saturation with a dark tone, and an echo of about 380 ms.\n- SATURATION ON/OFF on\n- Saturation DRIVE 3.5\n- Saturation TONE 2.5\n- DELAY ON/OFF on\n- Delay TIME 9 · 390 ms\n- Delay FEEDBACK 3.5\n- Delay LEVEL 4.5\n- Listen for: a soft, dusty melody with a tape echo.",
           "set": {
             "sat.on": true,
             "sat.drive": 3.5,
@@ -1989,7 +1989,7 @@
         {
           "title": "Squeal",
           "module": "filter",
-          "why": "A middle cutoff, strong DEPTH and high resonance; a short decay; strong accent.\n- CUTOFF 3.5 · 522 Hz\n- RESONANCE 8.5\n- DEPTH (envelope to filter) 6.5\n- DECAY 2 · 210 ms\n- ACCENT 8\n- Listen for: a squealing acid line.",
+          "why": "A middle cutoff, strong DEPTH and high resonance; a short decay; strong accent.\n- CUTOFF 3.5 · 522 Hz\n- RESONANCE 8.5\n- DEPTH (envelope to filter) 6.5\n- DECAY 2 · 210 ms\n- ACCENT (VCA) 8\n- Listen for: a squealing acid line.",
           "set": {
             "vcf.cutoff": 3.5,
             "vcf.resonance": 8.5,
@@ -2001,7 +2001,7 @@
         {
           "title": "Saturate and echo",
           "module": "fx",
-          "why": "Heavy saturation with a bright tone, and a short sixteenth echo.\n- SATURATION ON/OFF On\n- Saturation DRIVE 8\n- Saturation TONE 7\n- DELAY ON/OFF On\n- Delay TIME 4.5 · 120 ms\n- Delay FEEDBACK 2\n- Delay LEVEL 4\n- Listen for: a saturated, squealing lead.",
+          "why": "Heavy saturation with a bright tone, and a short sixteenth echo.\n- SATURATION ON/OFF on\n- Saturation DRIVE 8\n- Saturation TONE 7\n- DELAY ON/OFF on\n- Delay TIME 4.5 · 120 ms\n- Delay FEEDBACK 2\n- Delay LEVEL 4\n- Listen for: a saturated, squealing lead.",
           "set": {
             "sat.on": true,
             "sat.drive": 8,
@@ -2057,7 +2057,7 @@
         {
           "title": "Bow",
           "module": "filter",
-          "why": "A saw with a low cutoff, a big DEPTH and a little resonance; a short-medium decay.\n- WAVE Sawtooth\n- CUTOFF 2 · 297 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 6.5\n- DECAY 2.5 · 250 ms\n- ACCENT 0\n- Listen for: a bowed funk bass.",
+          "why": "A saw with a low cutoff, a big DEPTH and a little resonance; a short-medium decay.\n- WAVE Sawtooth\n- CUTOFF 2 · 297 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 6.5\n- DECAY 2.5 · 250 ms\n- ACCENT (VCA) 0\n- Listen for: a bowed funk bass.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 2,
@@ -2070,7 +2070,7 @@
         {
           "title": "Amp",
           "module": "fx",
-          "why": "Saturation with a middle tone.\n- SATURATION ON/OFF On\n- Saturation DRIVE 5\n- Saturation TONE 5\n- Listen for: a punchy, saturated funk bass.",
+          "why": "Saturation with a middle tone.\n- SATURATION ON/OFF on\n- Saturation DRIVE 5\n- Saturation TONE 5\n- Listen for: a punchy, saturated funk bass.",
           "set": {
             "sat.on": true,
             "sat.drive": 5,
@@ -2122,7 +2122,7 @@
         {
           "title": "Round",
           "module": "filter",
-          "why": "A square into a low cutoff with a small DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 1\n- DEPTH (envelope to filter) 2\n- DECAY 3.5 · 330 ms\n- ACCENT 0\n- Listen for: a round, warm bass.",
+          "why": "A square into a low cutoff with a small DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 1\n- DEPTH (envelope to filter) 2\n- DECAY 3.5 · 330 ms\n- ACCENT (VCA) 0\n- Listen for: a round, warm bass.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 2.5,
@@ -2135,7 +2135,7 @@
         {
           "title": "Tape",
           "module": "fx",
-          "why": "Gentle saturation with a dark tone.\n- SATURATION ON/OFF On\n- Saturation DRIVE 3\n- Saturation TONE 3\n- Listen for: a warm, melodic soul bass.",
+          "why": "Gentle saturation with a dark tone.\n- SATURATION ON/OFF on\n- Saturation DRIVE 3\n- Saturation TONE 3\n- Listen for: a warm, melodic soul bass.",
           "set": {
             "sat.on": true,
             "sat.drive": 3,
@@ -2183,7 +2183,7 @@
         {
           "title": "Deep",
           "module": "filter",
-          "why": "A square into a low cutoff, no resonance; a long decay.\n- WAVE Square\n- CUTOFF 1.5 · 246 Hz\n- RESONANCE 0\n- DEPTH (envelope to filter) 1.5\n- DECAY 7 · 920 ms\n- ACCENT 0\n- Listen for: a deep, round bass.",
+          "why": "A square into a low cutoff, no resonance; a long decay.\n- WAVE Square\n- CUTOFF 1.5 · 246 Hz\n- RESONANCE 0\n- DEPTH (envelope to filter) 1.5\n- DECAY 7 · 920 ms\n- ACCENT (VCA) 0\n- Listen for: a deep, round bass.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 1.5,
@@ -2196,7 +2196,7 @@
         {
           "title": "Background echo",
           "module": "fx",
-          "why": "A long TIME with medium feedback at a low LEVEL.\n- DELAY ON/OFF On\n- Delay TIME 9.4 · 430 ms\n- Delay FEEDBACK 5\n- Delay LEVEL 3\n- Listen for: a deep dub bass with echoes far behind it.",
+          "why": "A long TIME with medium feedback at a low LEVEL.\n- DELAY ON/OFF on\n- Delay TIME 9.4 · 430 ms\n- Delay FEEDBACK 5\n- Delay LEVEL 3\n- Listen for: a deep dub bass with echoes far behind it.",
           "set": {
             "dly.on": true,
             "dly.time": 9.4,
@@ -2241,7 +2241,7 @@
         {
           "title": "Drop",
           "module": "filter",
-          "why": "A saw with a low-mid cutoff, high resonance and DEPTH; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 432 Hz\n- RESONANCE 7.5\n- DEPTH (envelope to filter) 5\n- DECAY 1.5 · 190 ms\n- ACCENT 0\n- Listen for: a soft, liquid drop.",
+          "why": "A saw with a low-mid cutoff, high resonance and DEPTH; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 432 Hz\n- RESONANCE 7.5\n- DEPTH (envelope to filter) 5\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a soft, liquid drop.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 3,
@@ -2254,7 +2254,7 @@
         {
           "title": "Ripples",
           "module": "fx",
-          "why": "An eighth-note echo at 84 BPM, about 360 ms; medium feedback.\n- DELAY ON/OFF On\n- Delay TIME 8.6 · 350 ms\n- Delay FEEDBACK 5\n- Delay LEVEL 5\n- Listen for: drops rippling outwards on a still pond.",
+          "why": "An eighth-note echo at 84 BPM, about 360 ms; medium feedback.\n- DELAY ON/OFF on\n- Delay TIME 8.6 · 350 ms\n- Delay FEEDBACK 5\n- Delay LEVEL 5\n- Listen for: drops rippling outwards on a still pond.",
           "set": {
             "dly.on": true,
             "dly.time": 8.6,
@@ -2323,7 +2323,7 @@
         {
           "title": "Soft",
           "module": "filter",
-          "why": "A square with a middle cutoff, a little resonance and DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 4 · 629 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 2.5\n- DECAY 3.5 · 330 ms\n- ACCENT 0\n- Listen for: a soft, round arpeggio.",
+          "why": "A square with a middle cutoff, a little resonance and DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 4 · 629 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 2.5\n- DECAY 3.5 · 330 ms\n- ACCENT (VCA) 0\n- Listen for: a soft, round arpeggio.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 4,
@@ -2336,7 +2336,7 @@
         {
           "title": "Bloom",
           "module": "fx",
-          "why": "A dotted-eighth at 90 BPM is 500 ms, the delay at its longest; medium feedback.\n- DELAY ON/OFF On\n- Delay TIME 10 · 500 ms\n- Delay FEEDBACK 5\n- Delay LEVEL 5\n- Listen for: an arpeggio blooming into a warm haze.",
+          "why": "A dotted-eighth at 90 BPM is 500 ms, the delay at its longest; medium feedback.\n- DELAY ON/OFF on\n- Delay TIME 10 · 500 ms\n- Delay FEEDBACK 5\n- Delay LEVEL 5\n- Listen for: an arpeggio blooming into a warm haze.",
           "set": {
             "dly.on": true,
             "dly.time": 10,
@@ -2392,7 +2392,7 @@
         {
           "title": "Squelch",
           "module": "filter",
-          "why": "A saw with a low cutoff, a wide DEPTH and high resonance; a short decay; strong accent.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 8.5\n- DEPTH (envelope to filter) 6.5\n- DECAY 2 · 210 ms\n- ACCENT 8\n- Listen for: a squelching acid line.",
+          "why": "A saw with a low cutoff, a wide DEPTH and high resonance; a short decay; strong accent.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 8.5\n- DEPTH (envelope to filter) 6.5\n- DECAY 2 · 210 ms\n- ACCENT (VCA) 8\n- Listen for: a squelching acid line.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 2.5,
@@ -2405,7 +2405,7 @@
         {
           "title": "Ghosts",
           "module": "fx",
-          "why": "A dotted-eighth at 132 BPM, about 340 ms; light feedback; a lower LEVEL so the repeats sit behind.\n- DELAY ON/OFF On\n- Delay TIME 8.5 · 340 ms\n- Delay FEEDBACK 3\n- Delay LEVEL 4\n- Listen for: acid with echoing ghost notes.",
+          "why": "A dotted-eighth at 132 BPM, about 340 ms; light feedback; a lower LEVEL so the repeats sit behind.\n- DELAY ON/OFF on\n- Delay TIME 8.5 · 340 ms\n- Delay FEEDBACK 3\n- Delay LEVEL 4\n- Listen for: acid with echoing ghost notes.",
           "set": {
             "dly.on": true,
             "dly.time": 8.5,
@@ -2449,7 +2449,7 @@
         {
           "title": "Siren",
           "module": "filter",
-          "why": "A square with a bright cutoff and resonance, no DEPTH; a long decay.\n- WAVE Square\n- CUTOFF 6 · 1.3 kHz\n- RESONANCE 5\n- DEPTH (envelope to filter) 0\n- DECAY 9 · 1.6 s\n- ACCENT 0\n- Listen for: a swooping siren.",
+          "why": "A square with a bright cutoff and resonance, no DEPTH; a long decay.\n- WAVE Square\n- CUTOFF 6 · 1.3 kHz\n- RESONANCE 5\n- DEPTH (envelope to filter) 0\n- DECAY 9 · 1.6 s\n- ACCENT (VCA) 0\n- Listen for: a swooping siren.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 6,
@@ -2462,7 +2462,7 @@
         {
           "title": "Chase",
           "module": "fx",
-          "why": "A medium TIME with high feedback.\n- DELAY ON/OFF On\n- Delay TIME 8 · 300 ms\n- Delay FEEDBACK 7\n- Delay LEVEL 5\n- Listen for: a siren chased by its own echoes.",
+          "why": "A medium TIME with high feedback.\n- DELAY ON/OFF on\n- Delay TIME 8 · 300 ms\n- Delay FEEDBACK 7\n- Delay LEVEL 5\n- Listen for: a siren chased by its own echoes.",
           "set": {
             "dly.on": true,
             "dly.time": 8,
@@ -2507,7 +2507,7 @@
         {
           "title": "Pluck",
           "module": "filter",
-          "why": "A saw with a middle cutoff, some resonance and DEPTH; a short decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 4\n- DEPTH (envelope to filter) 4\n- DECAY 1.5 · 190 ms\n- ACCENT 0\n- Listen for: a short pluck.",
+          "why": "A saw with a middle cutoff, some resonance and DEPTH; a short decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 4\n- DEPTH (envelope to filter) 4\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a short pluck.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 4,
@@ -2520,7 +2520,7 @@
         {
           "title": "Flutter",
           "module": "fx",
-          "why": "The shortest TIME, the feedback high.\n- DELAY ON/OFF On\n- Delay TIME 0 · 40 ms: its shortest, 40 ms\n- Delay FEEDBACK 8\n- Delay LEVEL 6\n- Listen for: each pluck turns into a fluttering, metallic buzz.",
+          "why": "The shortest TIME, the feedback high.\n- DELAY ON/OFF on\n- Delay TIME 0 · 40 ms: its shortest, 40 ms\n- Delay FEEDBACK 8\n- Delay LEVEL 6\n- Listen for: each pluck turns into a fluttering, metallic buzz.",
           "set": {
             "dly.on": true,
             "dly.time": 0,
@@ -2569,7 +2569,7 @@
         {
           "title": "Singing",
           "module": "filter",
-          "why": "A saw with a brighter cutoff, a little resonance, no DEPTH; a long decay.\n- WAVE Sawtooth\n- CUTOFF 5 · 917 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 0\n- DECAY 8 · 1.2 s\n- ACCENT 0\n- Listen for: a singing, sustained lead.",
+          "why": "A saw with a brighter cutoff, a little resonance, no DEPTH; a long decay.\n- WAVE Sawtooth\n- CUTOFF 5 · 917 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 0\n- DECAY 8 · 1.2 s\n- ACCENT (VCA) 0\n- Listen for: a singing, sustained lead.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 5,
@@ -2582,7 +2582,7 @@
         {
           "title": "Into space",
           "module": "fx",
-          "why": "Saturation with a middle tone, and a long echo with high feedback.\n- SATURATION ON/OFF On\n- Saturation DRIVE 5.5\n- Saturation TONE 5\n- DELAY ON/OFF On\n- Delay TIME 9.6 · 450 ms\n- Delay FEEDBACK 6.5\n- Delay LEVEL 5\n- Listen for: a lead drifting in a spacey echo.",
+          "why": "Saturation with a middle tone, and a long echo with high feedback.\n- SATURATION ON/OFF on\n- Saturation DRIVE 5.5\n- Saturation TONE 5\n- DELAY ON/OFF on\n- Delay TIME 9.6 · 450 ms\n- Delay FEEDBACK 6.5\n- Delay LEVEL 5\n- Listen for: a lead drifting in a spacey echo.",
           "set": {
             "sat.on": true,
             "sat.drive": 5.5,
@@ -2630,7 +2630,7 @@
         {
           "title": "Chop",
           "module": "filter",
-          "why": "A square with a brighter cutoff, a quick DEPTH; the shortest decay.\n- WAVE Square\n- CUTOFF 5 · 917 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 3\n- DECAY 0 · 120 ms\n- ACCENT 0\n- Listen for: a short, choppy skank.",
+          "why": "A square with a brighter cutoff, a quick DEPTH; the shortest decay.\n- WAVE Square\n- CUTOFF 5 · 917 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 3\n- DECAY 0 · 120 ms\n- ACCENT (VCA) 0\n- Listen for: a short, choppy skank.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 5,
@@ -2643,7 +2643,7 @@
         {
           "title": "Bounce",
           "module": "fx",
-          "why": "An eighth-note echo at 80 BPM is 375 ms; moderate feedback.\n- DELAY ON/OFF On\n- Delay TIME 8.8 · 370 ms\n- Delay FEEDBACK 4\n- Delay LEVEL 5\n- Listen for: offbeat chops bouncing in echo.",
+          "why": "An eighth-note echo at 80 BPM is 375 ms; moderate feedback.\n- DELAY ON/OFF on\n- Delay TIME 8.8 · 370 ms\n- Delay FEEDBACK 4\n- Delay LEVEL 5\n- Listen for: offbeat chops bouncing in echo.",
           "set": {
             "dly.on": true,
             "dly.time": 8.8,
@@ -2698,7 +2698,7 @@
         {
           "title": "Dreamy",
           "module": "filter",
-          "why": "A square with a middle cutoff, gentle resonance and some DEPTH; a short-medium decay.\n- WAVE Square\n- CUTOFF 3.5 · 522 Hz\n- RESONANCE 5\n- DEPTH (envelope to filter) 3\n- DECAY 2.5 · 250 ms\n- ACCENT 0\n- Listen for: a soft, glassy sequence.",
+          "why": "A square with a middle cutoff, gentle resonance and some DEPTH; a short-medium decay.\n- WAVE Square\n- CUTOFF 3.5 · 522 Hz\n- RESONANCE 5\n- DEPTH (envelope to filter) 3\n- DECAY 2.5 · 250 ms\n- ACCENT (VCA) 0\n- Listen for: a soft, glassy sequence.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 3.5,
@@ -2711,7 +2711,7 @@
         {
           "title": "Cosmic",
           "module": "fx",
-          "why": "A dotted-eighth echo at 124 BPM is about 360 ms; moderate feedback.\n- DELAY ON/OFF On\n- Delay TIME 8.7 · 360 ms\n- Delay FEEDBACK 4.5\n- Delay LEVEL 4.5\n- Listen for: a dreamy, echoing Detroit sequence.",
+          "why": "A dotted-eighth echo at 124 BPM is about 360 ms; moderate feedback.\n- DELAY ON/OFF on\n- Delay TIME 8.7 · 360 ms\n- Delay FEEDBACK 4.5\n- Delay LEVEL 4.5\n- Listen for: a dreamy, echoing Detroit sequence.",
           "set": {
             "dly.on": true,
             "dly.time": 8.7,
@@ -2780,7 +2780,7 @@
         {
           "title": "Bright",
           "module": "filter",
-          "why": "A saw with a middle cutoff, a quick DEPTH and a little resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 3.5\n- DECAY 1.5 · 190 ms\n- ACCENT 0\n- Listen for: a bright, ticking sequence.",
+          "why": "A saw with a middle cutoff, a quick DEPTH and a little resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 3.5\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a bright, ticking sequence.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 4,
@@ -2793,7 +2793,7 @@
         {
           "title": "Space",
           "module": "fx",
-          "why": "A light echo, about 120 ms, low feedback.\n- DELAY ON/OFF On\n- Delay TIME 4.5 · 120 ms\n- Delay FEEDBACK 2\n- Delay LEVEL 3.5\n- Listen for: an urgent, melodic techno sequence.",
+          "why": "A light echo, about 120 ms, low feedback.\n- DELAY ON/OFF on\n- Delay TIME 4.5 · 120 ms\n- Delay FEEDBACK 2\n- Delay LEVEL 3.5\n- Listen for: an urgent, melodic techno sequence.",
           "set": {
             "dly.on": true,
             "dly.time": 4.5,
@@ -2843,7 +2843,7 @@
         {
           "title": "Robotic",
           "module": "filter",
-          "why": "A square with a low-mid cutoff, a quick DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 3 · 432 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 4.5\n- DECAY 1 · 160 ms\n- ACCENT 0\n- Listen for: a clipped, robotic bass.",
+          "why": "A square with a low-mid cutoff, a quick DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 3 · 432 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 4.5\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a clipped, robotic bass.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 3,
@@ -2856,7 +2856,7 @@
         {
           "title": "Futurist",
           "module": "fx",
-          "why": "A sixteenth echo of about 120 ms; light feedback.\n- DELAY ON/OFF On\n- Delay TIME 4.5 · 120 ms\n- Delay FEEDBACK 2.5\n- Delay LEVEL 4\n- Listen for: a robotic Detroit electro bass.",
+          "why": "A sixteenth echo of about 120 ms; light feedback.\n- DELAY ON/OFF on\n- Delay TIME 4.5 · 120 ms\n- Delay FEEDBACK 2.5\n- Delay LEVEL 4\n- Listen for: a robotic Detroit electro bass.",
           "set": {
             "dly.on": true,
             "dly.time": 4.5,
@@ -2911,7 +2911,7 @@
         {
           "title": "Clipped",
           "module": "filter",
-          "why": "A square with a low cutoff and a big DEPTH; the shortest decay.\n- WAVE Square\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 4\n- DEPTH (envelope to filter) 7\n- DECAY 0 · 120 ms\n- ACCENT 0\n- Listen for: hard, clipped blips.",
+          "why": "A square with a low cutoff and a big DEPTH; the shortest decay.\n- WAVE Square\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 4\n- DEPTH (envelope to filter) 7\n- DECAY 0 · 120 ms\n- ACCENT (VCA) 0\n- Listen for: hard, clipped blips.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 2.5,
@@ -2974,7 +2974,7 @@
         {
           "title": "Square",
           "module": "filter",
-          "why": "A square with a brighter cutoff, a little DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 5 · 917 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 2.5\n- DECAY 1 · 160 ms\n- ACCENT 0\n- Listen for: a bright, bouncy square.",
+          "why": "A square with a brighter cutoff, a little DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 5 · 917 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 2.5\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a bright, bouncy square.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 5,
@@ -3025,7 +3025,7 @@
         {
           "title": "Bell",
           "module": "filter",
-          "why": "A square with a middle cutoff, a little resonance and DEPTH; a long decay.\n- WAVE Square\n- CUTOFF 4.5 · 760 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 2\n- DECAY 7 · 920 ms\n- ACCENT 0\n- Listen for: a soft, bell-like tone.",
+          "why": "A square with a middle cutoff, a little resonance and DEPTH; a long decay.\n- WAVE Square\n- CUTOFF 4.5 · 760 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 2\n- DECAY 7 · 920 ms\n- ACCENT (VCA) 0\n- Listen for: a soft, bell-like tone.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 4.5,
@@ -3038,7 +3038,7 @@
         {
           "title": "Air",
           "module": "fx",
-          "why": "A long echo with gentle feedback at a low LEVEL.\n- DELAY ON/OFF On\n- Delay TIME 10 · 500 ms\n- Delay FEEDBACK 4\n- Delay LEVEL 3.5\n- Listen for: a delicate melody hanging in the air.",
+          "why": "A long echo with gentle feedback at a low LEVEL.\n- DELAY ON/OFF on\n- Delay TIME 10 · 500 ms\n- Delay FEEDBACK 4\n- Delay LEVEL 3.5\n- Listen for: a delicate melody hanging in the air.",
           "set": {
             "dly.on": true,
             "dly.time": 10,
@@ -3092,7 +3092,7 @@
         {
           "title": "Singing",
           "module": "filter",
-          "why": "A saw with a middle cutoff, a little resonance, no DEPTH; a long decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 0\n- DECAY 8 · 1.2 s\n- ACCENT 0\n- Listen for: a warm, singing tone.",
+          "why": "A saw with a middle cutoff, a little resonance, no DEPTH; a long decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 0\n- DECAY 8 · 1.2 s\n- ACCENT (VCA) 0\n- Listen for: a warm, singing tone.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 4,
@@ -3105,7 +3105,7 @@
         {
           "title": "Nostalgia",
           "module": "fx",
-          "why": "A quarter-note echo at 96 BPM is 625 ms, longer than the B1 reaches, so an eighth (about 310 ms) instead; gentle feedback.\n- DELAY ON/OFF On\n- Delay TIME 8.2 · 320 ms\n- Delay FEEDBACK 3.5\n- Delay LEVEL 4\n- Listen for: a sweeping, nostalgic waltz.",
+          "why": "A quarter-note echo at 96 BPM is 625 ms, longer than the B1 reaches, so an eighth (about 310 ms) instead; gentle feedback.\n- DELAY ON/OFF on\n- Delay TIME 8.2 · 320 ms\n- Delay FEEDBACK 3.5\n- Delay LEVEL 4\n- Listen for: a sweeping, nostalgic waltz.",
           "set": {
             "dly.on": true,
             "dly.time": 8.2,
@@ -3158,7 +3158,7 @@
         {
           "title": "Crystal",
           "module": "filter",
-          "why": "A square with a bright cutoff, resonance and a quick DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 6 · 1.3 kHz\n- RESONANCE 6\n- DEPTH (envelope to filter) 3\n- DECAY 1 · 160 ms\n- ACCENT 0\n- Listen for: tiny, crystalline notes.",
+          "why": "A square with a bright cutoff, resonance and a quick DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 6 · 1.3 kHz\n- RESONANCE 6\n- DEPTH (envelope to filter) 3\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: tiny, crystalline notes.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 6,
@@ -3171,7 +3171,7 @@
         {
           "title": "Swirl",
           "module": "fx",
-          "why": "A dotted-eighth echo at 100 BPM, about 450 ms; medium feedback.\n- DELAY ON/OFF On\n- Delay TIME 9.6 · 450 ms\n- Delay FEEDBACK 5\n- Delay LEVEL 5\n- Listen for: snowflakes swirling in an echo.",
+          "why": "A dotted-eighth echo at 100 BPM, about 450 ms; medium feedback.\n- DELAY ON/OFF on\n- Delay TIME 9.6 · 450 ms\n- Delay FEEDBACK 5\n- Delay LEVEL 5\n- Listen for: snowflakes swirling in an echo.",
           "set": {
             "dly.on": true,
             "dly.time": 9.6,
@@ -3256,7 +3256,7 @@
         {
           "title": "Pluck",
           "module": "filter",
-          "why": "A saw with a middle-bright cutoff, a quick DEPTH and a little resonance; a medium decay.\n- WAVE Sawtooth\n- CUTOFF 4.5 · 760 Hz\n- RESONANCE 2.5\n- DEPTH (envelope to filter) 3.5\n- DECAY 3 · 290 ms\n- ACCENT 0\n- Listen for: a bright, plucked triplet.",
+          "why": "A saw with a middle-bright cutoff, a quick DEPTH and a little resonance; a medium decay.\n- WAVE Sawtooth\n- CUTOFF 4.5 · 760 Hz\n- RESONANCE 2.5\n- DEPTH (envelope to filter) 3.5\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 0\n- Listen for: a bright, plucked triplet.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 4.5,
@@ -3269,7 +3269,7 @@
         {
           "title": "Grandeur",
           "module": "fx",
-          "why": "An echo of about 290 ms, one triplet behind at 70 BPM; moderate feedback.\n- DELAY ON/OFF On\n- Delay TIME 7.9 · 290 ms\n- Delay FEEDBACK 4\n- Delay LEVEL 4.5\n- Listen for: rolling, triumphant triplet arpeggios.",
+          "why": "An echo of about 290 ms, one triplet behind at 70 BPM; moderate feedback.\n- DELAY ON/OFF on\n- Delay TIME 7.9 · 290 ms\n- Delay FEEDBACK 4\n- Delay LEVEL 4.5\n- Listen for: rolling, triumphant triplet arpeggios.",
           "set": {
             "dly.on": true,
             "dly.time": 7.9,
@@ -3340,7 +3340,7 @@
         {
           "title": "Crisp",
           "module": "filter",
-          "why": "A square with a bright cutoff, a quick DEPTH and a little resonance; a short decay.\n- WAVE Square\n- CUTOFF 5.5 · 1.1 kHz\n- RESONANCE 2\n- DEPTH (envelope to filter) 3\n- DECAY 1.5 · 190 ms\n- ACCENT 0\n- Listen for: a crisp, harpsichord-like tone.",
+          "why": "A square with a bright cutoff, a quick DEPTH and a little resonance; a short decay.\n- WAVE Square\n- CUTOFF 5.5 · 1.1 kHz\n- RESONANCE 2\n- DEPTH (envelope to filter) 3\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a crisp, harpsichord-like tone.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 5.5,
@@ -3411,7 +3411,7 @@
         {
           "title": "Light",
           "module": "filter",
-          "why": "A square with a middle-bright cutoff, a quick DEPTH; a short-medium decay.\n- WAVE Square\n- CUTOFF 5 · 917 Hz\n- RESONANCE 1\n- DEPTH (envelope to filter) 2.5\n- DECAY 2.5 · 250 ms\n- ACCENT 0\n- Listen for: a light, crisp tone.",
+          "why": "A square with a middle-bright cutoff, a quick DEPTH; a short-medium decay.\n- WAVE Square\n- CUTOFF 5 · 917 Hz\n- RESONANCE 1\n- DEPTH (envelope to filter) 2.5\n- DECAY 2.5 · 250 ms\n- ACCENT (VCA) 0\n- Listen for: a light, crisp tone.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 5,
@@ -3464,7 +3464,7 @@
         {
           "title": "Rolling",
           "module": "filter",
-          "why": "A square with a low cutoff and a little DEPTH; a long decay.\n- WAVE Square\n- CUTOFF 2 · 297 Hz\n- RESONANCE 1\n- DEPTH (envelope to filter) 2\n- DECAY 6 · 690 ms\n- ACCENT 0\n- Listen for: a rolling, round bass.",
+          "why": "A square with a low cutoff and a little DEPTH; a long decay.\n- WAVE Square\n- CUTOFF 2 · 297 Hz\n- RESONANCE 1\n- DEPTH (envelope to filter) 2\n- DECAY 6 · 690 ms\n- ACCENT (VCA) 0\n- Listen for: a rolling, round bass.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 2,
@@ -3477,7 +3477,7 @@
         {
           "title": "Playful echo",
           "module": "fx",
-          "why": "Light saturation and an eighth echo of about 400 ms with moderate feedback.\n- SATURATION ON/OFF On\n- Saturation DRIVE 3\n- Saturation TONE 3\n- DELAY ON/OFF On\n- Delay TIME 9.2 · 410 ms\n- Delay FEEDBACK 5\n- Delay LEVEL 4\n- Listen for: a rolling bass with bouncing echoes.",
+          "why": "Light saturation and an eighth echo of about 400 ms with moderate feedback.\n- SATURATION ON/OFF on\n- Saturation DRIVE 3\n- Saturation TONE 3\n- DELAY ON/OFF on\n- Delay TIME 9.2 · 410 ms\n- Delay FEEDBACK 5\n- Delay LEVEL 4\n- Listen for: a rolling bass with bouncing echoes.",
           "set": {
             "sat.on": true,
             "sat.drive": 3,
@@ -3526,7 +3526,7 @@
         {
           "title": "Deep",
           "module": "filter",
-          "why": "A square with a low cutoff, a little DEPTH; a long decay.\n- WAVE Square\n- CUTOFF 2 · 297 Hz\n- RESONANCE 1\n- DEPTH (envelope to filter) 2.5\n- DECAY 6 · 690 ms\n- ACCENT 0\n- Listen for: a deep, round bass.",
+          "why": "A square with a low cutoff, a little DEPTH; a long decay.\n- WAVE Square\n- CUTOFF 2 · 297 Hz\n- RESONANCE 1\n- DEPTH (envelope to filter) 2.5\n- DECAY 6 · 690 ms\n- ACCENT (VCA) 0\n- Listen for: a deep, round bass.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 2,
@@ -3539,7 +3539,7 @@
         {
           "title": "Echo carries on",
           "module": "fx",
-          "why": "An eighth echo at 76 BPM, about 390 ms, with high feedback so it fills the empty bar.\n- DELAY ON/OFF On\n- Delay TIME 9 · 390 ms\n- Delay FEEDBACK 7\n- Delay LEVEL 5.5\n- Listen for: the bass dropping out and its echoes carrying on.",
+          "why": "An eighth echo at 76 BPM, about 390 ms, with high feedback so it fills the empty bar.\n- DELAY ON/OFF on\n- Delay TIME 9 · 390 ms\n- Delay FEEDBACK 7\n- Delay LEVEL 5.5\n- Listen for: the bass dropping out and its echoes carrying on.",
           "set": {
             "dly.on": true,
             "dly.time": 9,
@@ -3586,7 +3586,7 @@
         {
           "title": "Warm",
           "module": "filter",
-          "why": "A square into a low cutoff, a little DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 1\n- DEPTH (envelope to filter) 2\n- DECAY 4 · 380 ms\n- ACCENT 0\n- Listen for: a warm, round bass.",
+          "why": "A square into a low cutoff, a little DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 1\n- DEPTH (envelope to filter) 2\n- DECAY 4 · 380 ms\n- ACCENT (VCA) 0\n- Listen for: a warm, round bass.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 2.5,
@@ -3599,7 +3599,7 @@
         {
           "title": "Tape",
           "module": "fx",
-          "why": "Gentle saturation with a dark tone.\n- SATURATION ON/OFF On\n- Saturation DRIVE 3\n- Saturation TONE 2.5\n- Listen for: a lazy, swaying, behind-the-beat bass.",
+          "why": "Gentle saturation with a dark tone.\n- SATURATION ON/OFF on\n- Saturation DRIVE 3\n- Saturation TONE 2.5\n- Listen for: a lazy, swaying, behind-the-beat bass.",
           "set": {
             "sat.on": true,
             "sat.drive": 3,
@@ -3641,7 +3641,7 @@
         {
           "title": "Heavy",
           "module": "filter",
-          "why": "A saw into a low cutoff with a little resonance and DEPTH; a long decay.\n- WAVE Sawtooth\n- CUTOFF 2 · 297 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 2.5\n- DECAY 6 · 690 ms\n- ACCENT 0\n- Listen for: a dark, heavy pulse.",
+          "why": "A saw into a low cutoff with a little resonance and DEPTH; a long decay.\n- WAVE Sawtooth\n- CUTOFF 2 · 297 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 2.5\n- DECAY 6 · 690 ms\n- ACCENT (VCA) 0\n- Listen for: a dark, heavy pulse.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 2,
@@ -3654,7 +3654,7 @@
         {
           "title": "Shadow",
           "module": "fx",
-          "why": "Light saturation, and a long echo at a low LEVEL.\n- SATURATION ON/OFF On\n- Saturation DRIVE 3\n- Saturation TONE 2\n- DELAY ON/OFF On\n- Delay TIME 9.8 · 480 ms\n- Delay FEEDBACK 4\n- Delay LEVEL 3\n- Listen for: a dark pulse with a shadow of echo.",
+          "why": "Light saturation, and a long echo at a low LEVEL.\n- SATURATION ON/OFF on\n- Saturation DRIVE 3\n- Saturation TONE 2\n- DELAY ON/OFF on\n- Delay TIME 9.8 · 480 ms\n- Delay FEEDBACK 4\n- Delay LEVEL 3\n- Listen for: a dark pulse with a shadow of echo.",
           "set": {
             "sat.on": true,
             "sat.drive": 3,
@@ -3703,7 +3703,7 @@
         {
           "title": "Eerie",
           "module": "filter",
-          "why": "A square into a middle cutoff, no DEPTH, a little resonance; the longest decay.\n- WAVE Square\n- CUTOFF 4 · 629 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 0\n- DECAY 10 · 2.2 s\n- ACCENT 0\n- Listen for: a soft, eerie tone with slides.",
+          "why": "A square into a middle cutoff, no DEPTH, a little resonance; the longest decay.\n- WAVE Square\n- CUTOFF 4 · 629 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 0\n- DECAY 10 · 2.2 s\n- ACCENT (VCA) 0\n- Listen for: a soft, eerie tone with slides.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 4,
@@ -3716,7 +3716,7 @@
         {
           "title": "Smoke",
           "module": "fx",
-          "why": "An echo of about 390 ms with moderate feedback.\n- DELAY ON/OFF On\n- Delay TIME 9 · 390 ms\n- Delay FEEDBACK 4.5\n- Delay LEVEL 4.5\n- Listen for: an eerie, sliding spy-film line.",
+          "why": "An echo of about 390 ms with moderate feedback.\n- DELAY ON/OFF on\n- Delay TIME 9 · 390 ms\n- Delay FEEDBACK 4.5\n- Delay LEVEL 4.5\n- Listen for: an eerie, sliding spy-film line.",
           "set": {
             "dly.on": true,
             "dly.time": 9,
@@ -3761,7 +3761,7 @@
         {
           "title": "House bass",
           "module": "filter",
-          "why": "A saw with a low cutoff and a medium DEPTH; a short-medium decay.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 4\n- DECAY 2.5 · 250 ms\n- ACCENT 0\n- Listen for: a simple house bass.",
+          "why": "A saw with a low cutoff and a medium DEPTH; a short-medium decay.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 4\n- DECAY 2.5 · 250 ms\n- ACCENT (VCA) 0\n- Listen for: a simple house bass.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 2.5,
@@ -3774,7 +3774,7 @@
         {
           "title": "Broken tape",
           "module": "fx",
-          "why": "Heavy saturation with a dark tone.\n- SATURATION ON/OFF On\n- Saturation DRIVE 8\n- Saturation TONE 2.5\n- Listen for: a warm, broken-sounding house bass.",
+          "why": "Heavy saturation with a dark tone.\n- SATURATION ON/OFF on\n- Saturation DRIVE 8\n- Saturation TONE 2.5\n- Listen for: a warm, broken-sounding house bass.",
           "set": {
             "sat.on": true,
             "sat.drive": 8,
@@ -3822,7 +3822,7 @@
         {
           "title": "Percussive",
           "module": "filter",
-          "why": "A square with a low cutoff and a quick DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 2 · 297 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 4.5\n- DECAY 1.5 · 190 ms\n- ACCENT 0\n- Listen for: a deep, percussive bass.",
+          "why": "A square with a low cutoff and a quick DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 2 · 297 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 4.5\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a deep, percussive bass.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 2,
@@ -3835,7 +3835,7 @@
         {
           "title": "Movement",
           "module": "fx",
-          "why": "A short echo of about 120 ms, light feedback, at a low LEVEL.\n- DELAY ON/OFF On\n- Delay TIME 4.5 · 120 ms\n- Delay FEEDBACK 2\n- Delay LEVEL 3\n- Listen for: a rolling Afro house groove.",
+          "why": "A short echo of about 120 ms, light feedback, at a low LEVEL.\n- DELAY ON/OFF on\n- Delay TIME 4.5 · 120 ms\n- Delay FEEDBACK 2\n- Delay LEVEL 3\n- Listen for: a rolling Afro house groove.",
           "set": {
             "dly.on": true,
             "dly.time": 4.5,
@@ -3892,7 +3892,7 @@
         {
           "title": "Squelch",
           "module": "filter",
-          "why": "A saw with a low cutoff, a wide DEPTH and high resonance; a medium decay; a strong accent.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 8\n- DEPTH (envelope to filter) 6\n- DECAY 3 · 290 ms\n- ACCENT 7\n- Listen for: a classic squelch.",
+          "why": "A saw with a low cutoff, a wide DEPTH and high resonance; a medium decay; a strong accent.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 8\n- DEPTH (envelope to filter) 6\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 7\n- Listen for: a classic squelch.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 2.5,
@@ -3905,7 +3905,7 @@
         {
           "title": "Grit and echo",
           "module": "fx",
-          "why": "Moderate saturation and a short, low echo.\n- SATURATION ON/OFF On\n- Saturation DRIVE 5\n- Saturation TONE 5\n- DELAY ON/OFF On\n- Delay TIME 5 · 140 ms\n- Delay FEEDBACK 2.5\n- Delay LEVEL 3\n- Listen for: a loose, home-made acid jam.",
+          "why": "Moderate saturation and a short, low echo.\n- SATURATION ON/OFF on\n- Saturation DRIVE 5\n- Saturation TONE 5\n- DELAY ON/OFF on\n- Delay TIME 5 · 140 ms\n- Delay FEEDBACK 2.5\n- Delay LEVEL 3\n- Listen for: a loose, home-made acid jam.",
           "set": {
             "sat.on": true,
             "sat.drive": 5,
@@ -3961,7 +3961,7 @@
         {
           "title": "Driving",
           "module": "filter",
-          "why": "A saw with a low-mid cutoff, a quick DEPTH; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 432 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 3.5\n- DECAY 1.5 · 190 ms\n- ACCENT 0\n- Listen for: a driving eighth-note bass.",
+          "why": "A saw with a low-mid cutoff, a quick DEPTH; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 432 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 3.5\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a driving eighth-note bass.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 3,
@@ -3974,7 +3974,7 @@
         {
           "title": "Doubled",
           "module": "fx",
-          "why": "A sixteenth echo at 112 BPM is about 135 ms; no feedback, so each note doubles once.\n- DELAY ON/OFF On\n- Delay TIME 4.9 · 140 ms\n- Delay FEEDBACK 0\n- Delay LEVEL 5\n- Listen for: eighths doubled into racing sixteenths.",
+          "why": "A sixteenth echo at 112 BPM is about 135 ms; no feedback, so each note doubles once.\n- DELAY ON/OFF on\n- Delay TIME 4.9 · 140 ms\n- Delay FEEDBACK 0\n- Delay LEVEL 5\n- Listen for: eighths doubled into racing sixteenths.",
           "set": {
             "dly.on": true,
             "dly.time": 4.9,
@@ -4015,7 +4015,7 @@
         {
           "title": "Click",
           "module": "filter",
-          "why": "A saw with a low cutoff, high resonance and a big DEPTH; the shortest decay.\n- WAVE Sawtooth\n- CUTOFF 2 · 297 Hz\n- RESONANCE 7\n- DEPTH (envelope to filter) 6\n- DECAY 0 · 120 ms\n- ACCENT 0\n- Listen for: tiny, resonant clicks.",
+          "why": "A saw with a low cutoff, high resonance and a big DEPTH; the shortest decay.\n- WAVE Sawtooth\n- CUTOFF 2 · 297 Hz\n- RESONANCE 7\n- DEPTH (envelope to filter) 6\n- DECAY 0 · 120 ms\n- ACCENT (VCA) 0\n- Listen for: tiny, resonant clicks.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 2,
@@ -4028,7 +4028,7 @@
         {
           "title": "Haze",
           "module": "fx",
-          "why": "A dotted-eighth echo at 124 BPM, about 360 ms, with high feedback.\n- DELAY ON/OFF On\n- Delay TIME 8.7 · 360 ms\n- Delay FEEDBACK 7.5\n- Delay LEVEL 6\n- MASTER 10: up, because the clicks are tiny\n- Listen for: clicks smeared into an echoing haze.",
+          "why": "A dotted-eighth echo at 124 BPM, about 360 ms, with high feedback.\n- DELAY ON/OFF on\n- Delay TIME 8.7 · 360 ms\n- Delay FEEDBACK 7.5\n- Delay LEVEL 6\n- MASTER 10: up, because the clicks are tiny\n- Listen for: clicks smeared into an echoing haze.",
           "set": {
             "dly.on": true,
             "dly.time": 8.7,
@@ -4080,7 +4080,7 @@
         {
           "title": "Rubbery",
           "module": "filter",
-          "why": "A saw with a low cutoff, a wide DEPTH and a little resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 2 · 297 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 5.5\n- DECAY 1.5 · 190 ms\n- ACCENT 0\n- Listen for: a rubbery, rolling bass.",
+          "why": "A saw with a low cutoff, a wide DEPTH and a little resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 2 · 297 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 5.5\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a rubbery, rolling bass.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 2,
@@ -4093,7 +4093,7 @@
         {
           "title": "Warm",
           "module": "fx",
-          "why": "Gentle saturation with a middle tone.\n- SATURATION ON/OFF On\n- Saturation DRIVE 3.5\n- Saturation TONE 4.5\n- Listen for: a dark, rolling deep-tech line.",
+          "why": "Gentle saturation with a middle tone.\n- SATURATION ON/OFF on\n- Saturation DRIVE 3.5\n- Saturation TONE 4.5\n- Listen for: a dark, rolling deep-tech line.",
           "set": {
             "sat.on": true,
             "sat.drive": 3.5,
@@ -4141,7 +4141,7 @@
         {
           "title": "Boom",
           "module": "filter",
-          "why": "A square into a low cutoff with a quick DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 1.5 · 246 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 4\n- DECAY 3 · 290 ms\n- ACCENT 0\n- Listen for: a booming electro bass.",
+          "why": "A square into a low cutoff with a quick DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 1.5 · 246 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 4\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 0\n- Listen for: a booming electro bass.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 1.5,
@@ -4154,7 +4154,7 @@
         {
           "title": "Laser echo",
           "module": "fx",
-          "why": "An eighth echo at 130 BPM, about 230 ms; moderate feedback.\n- DELAY ON/OFF On\n- Delay TIME 7 · 230 ms\n- Delay FEEDBACK 4\n- Delay LEVEL 4\n- Listen for: a booming bass with spacey echoes.",
+          "why": "An eighth echo at 130 BPM, about 230 ms; moderate feedback.\n- DELAY ON/OFF on\n- Delay TIME 7 · 230 ms\n- Delay FEEDBACK 4\n- Delay LEVEL 4\n- Listen for: a booming bass with spacey echoes.",
           "set": {
             "dly.on": true,
             "dly.time": 7,
@@ -4199,7 +4199,7 @@
         {
           "title": "Soft",
           "module": "filter",
-          "why": "A square with a low-mid cutoff, a little resonance and DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 3 · 432 Hz\n- RESONANCE 4\n- DEPTH (envelope to filter) 2.5\n- DECAY 3 · 290 ms\n- ACCENT 0\n- Listen for: a soft, round pulse.",
+          "why": "A square with a low-mid cutoff, a little resonance and DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 3 · 432 Hz\n- RESONANCE 4\n- DEPTH (envelope to filter) 2.5\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 0\n- Listen for: a soft, round pulse.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 3,
@@ -4212,7 +4212,7 @@
         {
           "title": "Echoes",
           "module": "fx",
-          "why": "An eighth at 80 BPM is 375 ms; medium feedback.\n- DELAY ON/OFF On\n- Delay TIME 8.8 · 370 ms\n- Delay FEEDBACK 5\n- Delay LEVEL 5\n- Listen for: a calm, slow pulse in the dark.",
+          "why": "An eighth at 80 BPM is 375 ms; medium feedback.\n- DELAY ON/OFF on\n- Delay TIME 8.8 · 370 ms\n- Delay FEEDBACK 5\n- Delay LEVEL 5\n- Listen for: a calm, slow pulse in the dark.",
           "set": {
             "dly.on": true,
             "dly.time": 8.8,
@@ -4256,7 +4256,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square into a low cutoff, a little DEPTH; a long decay.\n- WAVE Square\n- CUTOFF 1.5 · 246 Hz\n- RESONANCE 1\n- DEPTH (envelope to filter) 2\n- DECAY 6 · 690 ms\n- ACCENT 0\n- Listen for: a deep, slow bass.",
+          "why": "A square into a low cutoff, a little DEPTH; a long decay.\n- WAVE Square\n- CUTOFF 1.5 · 246 Hz\n- RESONANCE 1\n- DEPTH (envelope to filter) 2\n- DECAY 6 · 690 ms\n- ACCENT (VCA) 0\n- Listen for: a deep, slow bass.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 1.5,
@@ -4269,7 +4269,7 @@
         {
           "title": "Dub space",
           "module": "fx",
-          "why": "Gentle saturation, and an eighth echo of about 310 ms with moderate feedback.\n- SATURATION ON/OFF On\n- Saturation DRIVE 2.5\n- Saturation TONE 3\n- DELAY ON/OFF On\n- Delay TIME 8.2 · 320 ms\n- Delay FEEDBACK 5\n- Delay LEVEL 4\n- Listen for: a warm bass drifting through dub echoes.",
+          "why": "Gentle saturation, and an eighth echo of about 310 ms with moderate feedback.\n- SATURATION ON/OFF on\n- Saturation DRIVE 2.5\n- Saturation TONE 3\n- DELAY ON/OFF on\n- Delay TIME 8.2 · 320 ms\n- Delay FEEDBACK 5\n- Delay LEVEL 4\n- Listen for: a warm bass drifting through dub echoes.",
           "set": {
             "sat.on": true,
             "sat.drive": 2.5,
@@ -4317,7 +4317,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a low-mid cutoff, a glow of resonance and DEPTH; a medium decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 432 Hz\n- RESONANCE 6\n- DEPTH (envelope to filter) 3\n- DECAY 4 · 380 ms\n- ACCENT 0\n- Listen for: a soft, glowing pulse.",
+          "why": "A saw with a low-mid cutoff, a glow of resonance and DEPTH; a medium decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 432 Hz\n- RESONANCE 6\n- DEPTH (envelope to filter) 3\n- DECAY 4 · 380 ms\n- ACCENT (VCA) 0\n- Listen for: a soft, glowing pulse.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 3,
@@ -4330,7 +4330,7 @@
         {
           "title": "Bloom",
           "module": "fx",
-          "why": "A long echo, about 470 ms, with medium-high feedback.\n- DELAY ON/OFF On\n- Delay TIME 9.8 · 480 ms\n- Delay FEEDBACK 6\n- Delay LEVEL 5\n- Listen for: a blooming, slowly swelling pulse.",
+          "why": "A long echo, about 470 ms, with medium-high feedback.\n- DELAY ON/OFF on\n- Delay TIME 9.8 · 480 ms\n- Delay FEEDBACK 6\n- Delay LEVEL 5\n- Listen for: a blooming, slowly swelling pulse.",
           "set": {
             "dly.on": true,
             "dly.time": 9.8,
@@ -4431,7 +4431,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a middle cutoff, a little resonance and DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 4 · 629 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 2.5\n- DECAY 1.5 · 190 ms\n- ACCENT 0\n- Listen for: a soft, rippling arpeggio.",
+          "why": "A square with a middle cutoff, a little resonance and DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 4 · 629 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 2.5\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a soft, rippling arpeggio.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 4,
@@ -4444,7 +4444,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "A dotted-eighth echo at 126 BPM, about 360 ms; moderate feedback.\n- DELAY ON/OFF On\n- Delay TIME 8.7 · 360 ms\n- Delay FEEDBACK 4\n- Delay LEVEL 4\n- Listen for: a hopeful, rolling arpeggio.",
+          "why": "A dotted-eighth echo at 126 BPM, about 360 ms; moderate feedback.\n- DELAY ON/OFF on\n- Delay TIME 8.7 · 360 ms\n- Delay FEEDBACK 4\n- Delay LEVEL 4\n- Listen for: a hopeful, rolling arpeggio.",
           "set": {
             "dly.on": true,
             "dly.time": 8.7,
@@ -4513,7 +4513,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a low cutoff, a medium DEPTH and resonance; a short decay; a moderate accent.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 5\n- DEPTH (envelope to filter) 4.5\n- DECAY 1 · 160 ms\n- ACCENT 5\n- Listen for: a rolling, tight line.",
+          "why": "A saw with a low cutoff, a medium DEPTH and resonance; a short decay; a moderate accent.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 5\n- DEPTH (envelope to filter) 4.5\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 5\n- Listen for: a rolling, tight line.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 2.5,
@@ -4526,7 +4526,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "Moderate saturation and a short, low echo.\n- SATURATION ON/OFF On\n- Saturation DRIVE 4.5\n- Saturation TONE 5\n- DELAY ON/OFF On\n- Delay TIME 4.4 · 120 ms\n- Delay FEEDBACK 2\n- Delay LEVEL 3\n- Listen for: a relentless, building line.",
+          "why": "Moderate saturation and a short, low echo.\n- SATURATION ON/OFF on\n- Saturation DRIVE 4.5\n- Saturation TONE 5\n- DELAY ON/OFF on\n- Delay TIME 4.4 · 120 ms\n- Delay FEEDBACK 2\n- Delay LEVEL 3\n- Listen for: a relentless, building line.",
           "set": {
             "sat.on": true,
             "sat.drive": 4.5,
@@ -4576,7 +4576,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square into a low cutoff, a medium DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 1.5 · 246 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 3.5\n- DECAY 3.5 · 330 ms\n- ACCENT 0\n- Listen for: a deep, heavy bass.",
+          "why": "A square into a low cutoff, a medium DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 1.5 · 246 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 3.5\n- DECAY 3.5 · 330 ms\n- ACCENT (VCA) 0\n- Listen for: a deep, heavy bass.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 1.5,
@@ -4589,7 +4589,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "Light saturation and a dotted-eighth echo with moderate feedback.\n- SATURATION ON/OFF On\n- Saturation DRIVE 3\n- Saturation TONE 3\n- DELAY ON/OFF On\n- Delay TIME 8.7 · 360 ms\n- Delay FEEDBACK 4.5\n- Delay LEVEL 4\n- Listen for: a heavy, dubby house bass.",
+          "why": "Light saturation and a dotted-eighth echo with moderate feedback.\n- SATURATION ON/OFF on\n- Saturation DRIVE 3\n- Saturation TONE 3\n- DELAY ON/OFF on\n- Delay TIME 8.7 · 360 ms\n- Delay FEEDBACK 4.5\n- Delay LEVEL 4\n- Listen for: a heavy, dubby house bass.",
           "set": {
             "sat.on": true,
             "sat.drive": 3,
@@ -4641,7 +4641,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square into a low cutoff, a little resonance and DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 1.5 · 246 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 3\n- DECAY 3 · 290 ms\n- ACCENT 0\n- Listen for: a deep, pulsing bass.",
+          "why": "A square into a low cutoff, a little resonance and DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 1.5 · 246 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 3\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 0\n- Listen for: a deep, pulsing bass.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 1.5,
@@ -4654,7 +4654,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "A long echo with moderate feedback at a low LEVEL.\n- DELAY ON/OFF On\n- Delay TIME 9.4 · 430 ms\n- Delay FEEDBACK 4.5\n- Delay LEVEL 3\n- Listen for: a hypnotic pulse in a dreamscape.",
+          "why": "A long echo with moderate feedback at a low LEVEL.\n- DELAY ON/OFF on\n- Delay TIME 9.4 · 430 ms\n- Delay FEEDBACK 4.5\n- Delay LEVEL 3\n- Listen for: a hypnotic pulse in a dreamscape.",
           "set": {
             "dly.on": true,
             "dly.time": 9.4,
@@ -4710,7 +4710,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a bright cutoff, resonance and a quick DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 5.5 · 1.1 kHz\n- RESONANCE 5.5\n- DEPTH (envelope to filter) 3\n- DECAY 1.5 · 190 ms\n- ACCENT 0\n- Listen for: a bell-like, plucked tone.",
+          "why": "A square with a bright cutoff, resonance and a quick DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 5.5 · 1.1 kHz\n- RESONANCE 5.5\n- DEPTH (envelope to filter) 3\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a bell-like, plucked tone.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 5.5,
@@ -4723,7 +4723,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "An echo of about 270 ms, an eighth at 112 BPM; light feedback.\n- DELAY ON/OFF On\n- Delay TIME 7.5 · 270 ms\n- Delay FEEDBACK 3\n- Delay LEVEL 4\n- Listen for: an intricate, skipping melody.",
+          "why": "An echo of about 270 ms, an eighth at 112 BPM; light feedback.\n- DELAY ON/OFF on\n- Delay TIME 7.5 · 270 ms\n- Delay FEEDBACK 3\n- Delay LEVEL 4\n- Listen for: an intricate, skipping melody.",
           "set": {
             "dly.on": true,
             "dly.time": 7.5,
@@ -4776,7 +4776,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a low-mid cutoff, high resonance and a medium DEPTH; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 432 Hz\n- RESONANCE 7\n- DEPTH (envelope to filter) 4\n- DECAY 1.5 · 190 ms\n- ACCENT 0\n- Listen for: a cold, resonant tone.",
+          "why": "A saw with a low-mid cutoff, high resonance and a medium DEPTH; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 432 Hz\n- RESONANCE 7\n- DEPTH (envelope to filter) 4\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a cold, resonant tone.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 3,
@@ -4789,7 +4789,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "An echo of about 430 ms with moderate feedback.\n- DELAY ON/OFF On\n- Delay TIME 9.4 · 430 ms\n- Delay FEEDBACK 4.5\n- Delay LEVEL 4.5\n- Listen for: a cold, melancholic sequence.",
+          "why": "An echo of about 430 ms with moderate feedback.\n- DELAY ON/OFF on\n- Delay TIME 9.4 · 430 ms\n- Delay FEEDBACK 4.5\n- Delay LEVEL 4.5\n- Listen for: a cold, melancholic sequence.",
           "set": {
             "dly.on": true,
             "dly.time": 9.4,
@@ -4858,7 +4858,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a middle cutoff, a quick DEPTH and a little resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3.5 · 522 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 4\n- DECAY 1 · 160 ms\n- ACCENT 0\n- Listen for: a plucky, fretless-like tone.",
+          "why": "A saw with a middle cutoff, a quick DEPTH and a little resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3.5 · 522 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 4\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a plucky, fretless-like tone.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 3.5,
@@ -4871,7 +4871,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "Light saturation for a bass amp.\n- SATURATION ON/OFF On\n- Saturation DRIVE 3\n- Saturation TONE 5\n- Listen for: fast, jazzy bass runs.",
+          "why": "Light saturation for a bass amp.\n- SATURATION ON/OFF on\n- Saturation DRIVE 3\n- Saturation TONE 5\n- Listen for: fast, jazzy bass runs.",
           "set": {
             "sat.on": true,
             "sat.drive": 3,
@@ -4923,7 +4923,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a middle cutoff, a quick DEPTH and gentle resonance; a medium decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 3.5\n- DECAY 3 · 290 ms\n- ACCENT 0\n- Listen for: a warm, plucked tone.",
+          "why": "A saw with a middle cutoff, a quick DEPTH and gentle resonance; a medium decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 3.5\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 0\n- Listen for: a warm, plucked tone.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 4,
@@ -4936,7 +4936,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "Gentle saturation and an echo of about 330 ms.\n- SATURATION ON/OFF On\n- Saturation DRIVE 2\n- Saturation TONE 3\n- DELAY ON/OFF On\n- Delay TIME 8.4 · 330 ms\n- Delay FEEDBACK 3.5\n- Delay LEVEL 4\n- Listen for: a warm, organic plucked melody.",
+          "why": "Gentle saturation and an echo of about 330 ms.\n- SATURATION ON/OFF on\n- Saturation DRIVE 2\n- Saturation TONE 3\n- DELAY ON/OFF on\n- Delay TIME 8.4 · 330 ms\n- Delay FEEDBACK 3.5\n- Delay LEVEL 4\n- Listen for: a warm, organic plucked melody.",
           "set": {
             "sat.on": true,
             "sat.drive": 2,
@@ -4988,7 +4988,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a middle cutoff, a little resonance, no DEPTH; a long decay.\n- WAVE Sawtooth\n- CUTOFF 3.5 · 522 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 0\n- DECAY 8 · 1.2 s\n- ACCENT 0\n- Listen for: a soft, warm lead.",
+          "why": "A saw with a middle cutoff, a little resonance, no DEPTH; a long decay.\n- WAVE Sawtooth\n- CUTOFF 3.5 · 522 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 0\n- DECAY 8 · 1.2 s\n- ACCENT (VCA) 0\n- Listen for: a soft, warm lead.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 3.5,
@@ -5001,7 +5001,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "Gentle saturation for tape warmth, and a dotted-eighth echo at 100 BPM.\n- SATURATION ON/OFF On\n- Saturation DRIVE 2.5\n- Saturation TONE 3\n- DELAY ON/OFF On\n- Delay TIME 9.6 · 450 ms\n- Delay FEEDBACK 3.5\n- Delay LEVEL 4\n- Listen for: a warm, sunlit melody.",
+          "why": "Gentle saturation for tape warmth, and a dotted-eighth echo at 100 BPM.\n- SATURATION ON/OFF on\n- Saturation DRIVE 2.5\n- Saturation TONE 3\n- DELAY ON/OFF on\n- Delay TIME 9.6 · 450 ms\n- Delay FEEDBACK 3.5\n- Delay LEVEL 4\n- Listen for: a warm, sunlit melody.",
           "set": {
             "sat.on": true,
             "sat.drive": 2.5,
@@ -5061,7 +5061,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a low cutoff, a medium DEPTH and resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 2 · 297 Hz\n- RESONANCE 4\n- DEPTH (envelope to filter) 4\n- DECAY 1.5 · 190 ms\n- ACCENT 0\n- Listen for: a deep, pulsing bass.",
+          "why": "A saw with a low cutoff, a medium DEPTH and resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 2 · 297 Hz\n- RESONANCE 4\n- DEPTH (envelope to filter) 4\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a deep, pulsing bass.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 2,
@@ -5074,7 +5074,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "Heavy saturation with a warm, dark tone.\n- SATURATION ON/OFF On\n- Saturation DRIVE 8\n- Saturation TONE 3\n- Listen for: a deep, saturated, pulsing bass.",
+          "why": "Heavy saturation with a warm, dark tone.\n- SATURATION ON/OFF on\n- Saturation DRIVE 8\n- Saturation TONE 3\n- Listen for: a deep, saturated, pulsing bass.",
           "set": {
             "sat.on": true,
             "sat.drive": 8,
@@ -5134,7 +5134,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a middle cutoff, a quick DEPTH and a little resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 2.5\n- DEPTH (envelope to filter) 3.5\n- DECAY 1.5 · 190 ms\n- ACCENT 0\n- Listen for: a delicate, plucked tone.",
+          "why": "A saw with a middle cutoff, a quick DEPTH and a little resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 2.5\n- DEPTH (envelope to filter) 3.5\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a delicate, plucked tone.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 4,
@@ -5147,7 +5147,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "A short echo of about 135 ms, light feedback.\n- DELAY ON/OFF On\n- Delay TIME 4.9 · 140 ms\n- Delay FEEDBACK 2.5\n- Delay LEVEL 4\n- Listen for: a delicate, homemade plucked loop.",
+          "why": "A short echo of about 135 ms, light feedback.\n- DELAY ON/OFF on\n- Delay TIME 4.9 · 140 ms\n- Delay FEEDBACK 2.5\n- Delay LEVEL 4\n- Listen for: a delicate, homemade plucked loop.",
           "set": {
             "dly.on": true,
             "dly.time": 4.9,
@@ -5216,7 +5216,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a middle-low cutoff, a medium DEPTH and resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 432 Hz\n- RESONANCE 4.5\n- DEPTH (envelope to filter) 4\n- DECAY 1 · 160 ms\n- ACCENT 0\n- Listen for: a warm, pulsing riff.",
+          "why": "A saw with a middle-low cutoff, a medium DEPTH and resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 432 Hz\n- RESONANCE 4.5\n- DEPTH (envelope to filter) 4\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a warm, pulsing riff.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 3,
@@ -5229,7 +5229,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "Moderate saturation and a dotted-eighth echo.\n- SATURATION ON/OFF On\n- Saturation DRIVE 5\n- Saturation TONE 4\n- DELAY ON/OFF On\n- Delay TIME 8.8 · 370 ms\n- Delay FEEDBACK 4\n- Delay LEVEL 4\n- Listen for: a warm, psychedelic pulsing riff.",
+          "why": "Moderate saturation and a dotted-eighth echo.\n- SATURATION ON/OFF on\n- Saturation DRIVE 5\n- Saturation TONE 4\n- DELAY ON/OFF on\n- Delay TIME 8.8 · 370 ms\n- Delay FEEDBACK 4\n- Delay LEVEL 4\n- Listen for: a warm, psychedelic pulsing riff.",
           "set": {
             "sat.on": true,
             "sat.drive": 5,
@@ -5275,7 +5275,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square into a low cutoff, no resonance; a long decay.\n- WAVE Square\n- CUTOFF 1.5 · 246 Hz\n- RESONANCE 0\n- DEPTH (envelope to filter) 1.5\n- DECAY 7 · 920 ms\n- ACCENT 0\n- Listen for: a deep, warm sub.",
+          "why": "A square into a low cutoff, no resonance; a long decay.\n- WAVE Square\n- CUTOFF 1.5 · 246 Hz\n- RESONANCE 0\n- DEPTH (envelope to filter) 1.5\n- DECAY 7 · 920 ms\n- ACCENT (VCA) 0\n- Listen for: a deep, warm sub.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 1.5,
@@ -5288,7 +5288,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "Warm saturation with a dark tone, and a long, low echo.\n- SATURATION ON/OFF On\n- Saturation DRIVE 5\n- Saturation TONE 2\n- DELAY ON/OFF On\n- Delay TIME 9.2 · 410 ms\n- Delay FEEDBACK 4\n- Delay LEVEL 2.5\n- Listen for: a dark, warm, rainy sub.",
+          "why": "Warm saturation with a dark tone, and a long, low echo.\n- SATURATION ON/OFF on\n- Saturation DRIVE 5\n- Saturation TONE 2\n- DELAY ON/OFF on\n- Delay TIME 9.2 · 410 ms\n- Delay FEEDBACK 4\n- Delay LEVEL 2.5\n- Listen for: a dark, warm, rainy sub.",
           "set": {
             "sat.on": true,
             "sat.drive": 5,
@@ -5344,7 +5344,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square into a low-mid cutoff, no resonance and a small DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 3 · 432 Hz\n- RESONANCE 0\n- DEPTH (envelope to filter) 2\n- DECAY 3 · 290 ms\n- ACCENT 0\n- Listen for: a soft, felted tone.",
+          "why": "A square into a low-mid cutoff, no resonance and a small DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 3 · 432 Hz\n- RESONANCE 0\n- DEPTH (envelope to filter) 2\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 0\n- Listen for: a soft, felted tone.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 3,
@@ -5357,7 +5357,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "An eighth echo of about 250 ms with gentle feedback.\n- DELAY ON/OFF On\n- Delay TIME 7.2 · 250 ms\n- Delay FEEDBACK 3.5\n- Delay LEVEL 4\n- Listen for: a soft, minimal, emotional pulse.",
+          "why": "An eighth echo of about 250 ms with gentle feedback.\n- DELAY ON/OFF on\n- Delay TIME 7.2 · 250 ms\n- Delay FEEDBACK 3.5\n- Delay LEVEL 4\n- Listen for: a soft, minimal, emotional pulse.",
           "set": {
             "dly.on": true,
             "dly.time": 7.2,
@@ -5407,7 +5407,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square into a low cutoff, a little DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 1\n- DEPTH (envelope to filter) 2\n- DECAY 3.5 · 330 ms\n- ACCENT 0\n- Listen for: a warm, round bass.",
+          "why": "A square into a low cutoff, a little DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 1\n- DEPTH (envelope to filter) 2\n- DECAY 3.5 · 330 ms\n- ACCENT (VCA) 0\n- Listen for: a warm, round bass.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 2.5,
@@ -5420,7 +5420,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "Gentle saturation with a dark tone.\n- SATURATION ON/OFF On\n- Saturation DRIVE 2.5\n- Saturation TONE 2.5\n- Listen for: a warm, retro lounge bass.",
+          "why": "Gentle saturation with a dark tone.\n- SATURATION ON/OFF on\n- Saturation DRIVE 2.5\n- Saturation TONE 2.5\n- Listen for: a warm, retro lounge bass.",
           "set": {
             "sat.on": true,
             "sat.drive": 2.5,
@@ -5468,7 +5468,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a low cutoff, a medium DEPTH and a little resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 4\n- DECAY 1.5 · 190 ms\n- ACCENT 0\n- Listen for: a rolling, punchy bass.",
+          "why": "A saw with a low cutoff, a medium DEPTH and a little resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 4\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a rolling, punchy bass.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 2.5,
@@ -5481,7 +5481,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "A sixteenth echo of about 120 ms; light feedback.\n- DELAY ON/OFF On\n- Delay TIME 4.5 · 120 ms\n- Delay FEEDBACK 2.5\n- Delay LEVEL 3.5\n- Listen for: a rolling, hypnotic progressive bass.",
+          "why": "A sixteenth echo of about 120 ms; light feedback.\n- DELAY ON/OFF on\n- Delay TIME 4.5 · 120 ms\n- Delay FEEDBACK 2.5\n- Delay LEVEL 3.5\n- Listen for: a rolling, hypnotic progressive bass.",
           "set": {
             "dly.on": true,
             "dly.time": 4.5,
@@ -5532,7 +5532,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a low cutoff, a wide DEPTH and resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 2 · 297 Hz\n- RESONANCE 4\n- DEPTH (envelope to filter) 5.5\n- DECAY 1.5 · 190 ms\n- ACCENT 0\n- Listen for: a rubbery, bouncy bass.",
+          "why": "A saw with a low cutoff, a wide DEPTH and resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 2 · 297 Hz\n- RESONANCE 4\n- DEPTH (envelope to filter) 5.5\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a rubbery, bouncy bass.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 2,
@@ -5545,7 +5545,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "Light saturation with a middle tone.\n- SATURATION ON/OFF On\n- Saturation DRIVE 3\n- Saturation TONE 5\n- Listen for: a groovy tech-house bass.",
+          "why": "Light saturation with a middle tone.\n- SATURATION ON/OFF on\n- Saturation DRIVE 3\n- Saturation TONE 5\n- Listen for: a groovy tech-house bass.",
           "set": {
             "sat.on": true,
             "sat.drive": 3,
@@ -5645,7 +5645,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a low-mid cutoff, a medium DEPTH and resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 432 Hz\n- RESONANCE 5\n- DEPTH (envelope to filter) 4\n- DECAY 1 · 160 ms\n- ACCENT 0\n- Listen for: a dark, rolling arpeggio.",
+          "why": "A saw with a low-mid cutoff, a medium DEPTH and resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 432 Hz\n- RESONANCE 5\n- DEPTH (envelope to filter) 4\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a dark, rolling arpeggio.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 3,
@@ -5658,7 +5658,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "A dotted-eighth echo at 122 BPM, about 370 ms; medium-high feedback.\n- DELAY ON/OFF On\n- Delay TIME 8.8 · 370 ms\n- Delay FEEDBACK 6\n- Delay LEVEL 4.5\n- Listen for: an emotional, epic, rolling arpeggio.",
+          "why": "A dotted-eighth echo at 122 BPM, about 370 ms; medium-high feedback.\n- DELAY ON/OFF on\n- Delay TIME 8.8 · 370 ms\n- Delay FEEDBACK 6\n- Delay LEVEL 4.5\n- Listen for: an emotional, epic, rolling arpeggio.",
           "set": {
             "dly.on": true,
             "dly.time": 8.8,
@@ -5715,7 +5715,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a middle cutoff, a small DEPTH; the shortest decay so every chop is clean.\n- WAVE Sawtooth\n- CUTOFF 4.5 · 760 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 2\n- DECAY 0 · 120 ms\n- ACCENT 0\n- Listen for: a chopped, stuttering tone.",
+          "why": "A saw with a middle cutoff, a small DEPTH; the shortest decay so every chop is clean.\n- WAVE Sawtooth\n- CUTOFF 4.5 · 760 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 2\n- DECAY 0 · 120 ms\n- ACCENT (VCA) 0\n- Listen for: a chopped, stuttering tone.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 4.5,
@@ -5728,7 +5728,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "A short echo, about 110 ms, for shimmer.\n- DELAY ON/OFF On\n- Delay TIME 4 · 110 ms\n- Delay FEEDBACK 3\n- Delay LEVEL 3.5\n- Listen for: a stuttering trance gate.",
+          "why": "A short echo, about 110 ms, for shimmer.\n- DELAY ON/OFF on\n- Delay TIME 4 · 110 ms\n- Delay FEEDBACK 3\n- Delay LEVEL 3.5\n- Listen for: a stuttering trance gate.",
           "set": {
             "dly.on": true,
             "dly.time": 4,
@@ -5790,7 +5790,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a low cutoff, a wide DEPTH and high resonance; a short decay; a strong accent.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 8.5\n- DEPTH (envelope to filter) 6.5\n- DECAY 2.5 · 250 ms\n- ACCENT 8\n- Listen for: a raw squelch.",
+          "why": "A saw with a low cutoff, a wide DEPTH and high resonance; a short decay; a strong accent.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 8.5\n- DEPTH (envelope to filter) 6.5\n- DECAY 2.5 · 250 ms\n- ACCENT (VCA) 8\n- Listen for: a raw squelch.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 2.5,
@@ -5803,7 +5803,7 @@
         {
           "title": "Loud",
           "module": "fx",
-          "why": "Saturation with a bright tone.\n- SATURATION ON/OFF On\n- Saturation DRIVE 6\n- Saturation TONE 7\n- Listen for: a raw, jacking acid line.",
+          "why": "Saturation with a bright tone.\n- SATURATION ON/OFF on\n- Saturation DRIVE 6\n- Saturation TONE 7\n- Listen for: a raw, jacking acid line.",
           "set": {
             "sat.on": true,
             "sat.drive": 6,
@@ -5855,7 +5855,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a middle cutoff, a small DEPTH and gentle resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 3.5\n- DEPTH (envelope to filter) 2.5\n- DECAY 1.5 · 190 ms\n- ACCENT 0\n- Listen for: a soft, wistful tone.",
+          "why": "A saw with a middle cutoff, a small DEPTH and gentle resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 3.5\n- DEPTH (envelope to filter) 2.5\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a soft, wistful tone.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 4,
@@ -5868,7 +5868,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "Light saturation and a dotted-eighth echo.\n- SATURATION ON/OFF On\n- Saturation DRIVE 2.5\n- Saturation TONE 4\n- DELAY ON/OFF On\n- Delay TIME 8.7 · 360 ms\n- Delay FEEDBACK 4\n- Delay LEVEL 4\n- Listen for: a wistful, rolling melodic loop.",
+          "why": "Light saturation and a dotted-eighth echo.\n- SATURATION ON/OFF on\n- Saturation DRIVE 2.5\n- Saturation TONE 4\n- DELAY ON/OFF on\n- Delay TIME 8.7 · 360 ms\n- Delay FEEDBACK 4\n- Delay LEVEL 4\n- Listen for: a wistful, rolling melodic loop.",
           "set": {
             "sat.on": true,
             "sat.drive": 2.5,
@@ -5940,7 +5940,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square into a low-mid cutoff, no resonance and a small DEPTH; a short-medium decay.\n- WAVE Square\n- CUTOFF 3 · 432 Hz\n- RESONANCE 0\n- DEPTH (envelope to filter) 2\n- DECAY 2 · 210 ms\n- ACCENT 0\n- Listen for: a soft, felted tone.",
+          "why": "A square into a low-mid cutoff, no resonance and a small DEPTH; a short-medium decay.\n- WAVE Square\n- CUTOFF 3 · 432 Hz\n- RESONANCE 0\n- DEPTH (envelope to filter) 2\n- DECAY 2 · 210 ms\n- ACCENT (VCA) 0\n- Listen for: a soft, felted tone.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 3,
@@ -5953,7 +5953,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "A short echo of about 110 ms, light feedback, at a low LEVEL.\n- DELAY ON/OFF On\n- Delay TIME 4 · 110 ms\n- Delay FEEDBACK 2.5\n- Delay LEVEL 3\n- Listen for: a soft, hypnotic piano-like pulse.",
+          "why": "A short echo of about 110 ms, light feedback, at a low LEVEL.\n- DELAY ON/OFF on\n- Delay TIME 4 · 110 ms\n- Delay FEEDBACK 2.5\n- Delay LEVEL 3\n- Listen for: a soft, hypnotic piano-like pulse.",
           "set": {
             "dly.on": true,
             "dly.time": 4,
@@ -6010,7 +6010,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a low-mid cutoff, a medium DEPTH and resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 5\n- DEPTH (envelope to filter) 4\n- DECAY 1.5 · 190 ms\n- ACCENT 0\n- Listen for: a deep, filtered sequence.",
+          "why": "A saw with a low-mid cutoff, a medium DEPTH and resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 5\n- DEPTH (envelope to filter) 4\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a deep, filtered sequence.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 2.5,
@@ -6023,7 +6023,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "A dotted-eighth echo with moderate feedback.\n- DELAY ON/OFF On\n- Delay TIME 8.7 · 360 ms\n- Delay FEEDBACK 4.5\n- Delay LEVEL 4\n- Listen for: a deep, hypnotic, unfolding sequence.",
+          "why": "A dotted-eighth echo with moderate feedback.\n- DELAY ON/OFF on\n- Delay TIME 8.7 · 360 ms\n- Delay FEEDBACK 4.5\n- Delay LEVEL 4\n- Listen for: a deep, hypnotic, unfolding sequence.",
           "set": {
             "dly.on": true,
             "dly.time": 8.7,
@@ -6066,7 +6066,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square into a very low cutoff, no resonance; a long decay.\n- WAVE Square\n- CUTOFF 1 · 204 Hz\n- RESONANCE 0\n- DEPTH (envelope to filter) 2\n- DECAY 8 · 1.2 s\n- ACCENT 0\n- Listen for: a deep sub.",
+          "why": "A square into a very low cutoff, no resonance; a long decay.\n- WAVE Square\n- CUTOFF 1 · 204 Hz\n- RESONANCE 0\n- DEPTH (envelope to filter) 2\n- DECAY 8 · 1.2 s\n- ACCENT (VCA) 0\n- Listen for: a deep sub.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 1,
@@ -6079,7 +6079,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "Saturation with a middle tone.\n- SATURATION ON/OFF On\n- Saturation DRIVE 6\n- Saturation TONE 5\n- Listen for: a booming sub that cuts through.",
+          "why": "Saturation with a middle tone.\n- SATURATION ON/OFF on\n- Saturation DRIVE 6\n- Saturation TONE 5\n- Listen for: a booming sub that cuts through.",
           "set": {
             "sat.on": true,
             "sat.drive": 6,
@@ -6125,7 +6125,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a low cutoff, a moderate DEPTH and resonance; a long decay.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 7\n- DEPTH (envelope to filter) 4\n- DECAY 6 · 690 ms\n- ACCENT 0\n- Listen for: a soft, glowing squelch.",
+          "why": "A saw with a low cutoff, a moderate DEPTH and resonance; a long decay.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 7\n- DEPTH (envelope to filter) 4\n- DECAY 6 · 690 ms\n- ACCENT (VCA) 0\n- Listen for: a soft, glowing squelch.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 2.5,
@@ -6138,7 +6138,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "A long echo with moderate feedback.\n- DELAY ON/OFF On\n- Delay TIME 9.6 · 450 ms\n- Delay FEEDBACK 5\n- Delay LEVEL 4.5\n- Listen for: a slow acid line floating in echo.",
+          "why": "A long echo with moderate feedback.\n- DELAY ON/OFF on\n- Delay TIME 9.6 · 450 ms\n- Delay FEEDBACK 5\n- Delay LEVEL 4.5\n- Listen for: a slow acid line floating in echo.",
           "set": {
             "dly.on": true,
             "dly.time": 9.6,
@@ -6180,7 +6180,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a low cutoff, resonance and a medium DEPTH; a short decay.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 6\n- DEPTH (envelope to filter) 4\n- DECAY 1.5 · 190 ms\n- ACCENT 0\n- Listen for: a muffled stab.",
+          "why": "A saw with a low cutoff, resonance and a medium DEPTH; a short decay.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 6\n- DEPTH (envelope to filter) 4\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a muffled stab.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 2.5,
@@ -6193,7 +6193,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "A dotted-eighth echo with high feedback, the MASTER up because the stab is short.\n- DELAY ON/OFF On\n- Delay TIME 8.7 · 360 ms\n- Delay FEEDBACK 7.5\n- Delay LEVEL 6\n- MASTER 10\n- Listen for: a stab dissolving into hazy echoes.",
+          "why": "A dotted-eighth echo with high feedback, the MASTER up because the stab is short.\n- DELAY ON/OFF on\n- Delay TIME 8.7 · 360 ms\n- Delay FEEDBACK 7.5\n- Delay LEVEL 6\n- MASTER 10\n- Listen for: a stab dissolving into hazy echoes.",
           "set": {
             "dly.on": true,
             "dly.time": 8.7,
@@ -6263,7 +6263,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a brighter cutoff, a small DEPTH; a short decay.\n- WAVE Sawtooth\n- CUTOFF 4.5 · 760 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 2.5\n- DECAY 1 · 160 ms\n- ACCENT 0\n- Listen for: a bright, driving figure.",
+          "why": "A saw with a brighter cutoff, a small DEPTH; a short decay.\n- WAVE Sawtooth\n- CUTOFF 4.5 · 760 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 2.5\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a bright, driving figure.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 4.5,
@@ -6276,7 +6276,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "An eighth echo of about 210 ms, moderate feedback.\n- DELAY ON/OFF On\n- Delay TIME 6.5 · 210 ms\n- Delay FEEDBACK 4\n- Delay LEVEL 4\n- Listen for: a chiming, driving motorik figure.",
+          "why": "An eighth echo of about 210 ms, moderate feedback.\n- DELAY ON/OFF on\n- Delay TIME 6.5 · 210 ms\n- Delay FEEDBACK 4\n- Delay LEVEL 4\n- Listen for: a chiming, driving motorik figure.",
           "set": {
             "dly.on": true,
             "dly.time": 6.5,
@@ -6321,7 +6321,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a middle cutoff, high resonance and a quick DEPTH; a long decay.\n- WAVE Square\n- CUTOFF 4 · 629 Hz\n- RESONANCE 7\n- DEPTH (envelope to filter) 4\n- DECAY 8 · 1.2 s\n- ACCENT 0\n- Listen for: a ringing, bell-like tone.",
+          "why": "A square with a middle cutoff, high resonance and a quick DEPTH; a long decay.\n- WAVE Square\n- CUTOFF 4 · 629 Hz\n- RESONANCE 7\n- DEPTH (envelope to filter) 4\n- DECAY 8 · 1.2 s\n- ACCENT (VCA) 0\n- Listen for: a ringing, bell-like tone.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 4,
@@ -6334,7 +6334,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "A long echo with moderate feedback, like a stone tower.\n- DELAY ON/OFF On\n- Delay TIME 10 · 500 ms\n- Delay FEEDBACK 5\n- Delay LEVEL 4.5\n- Listen for: the clock-tower chime ringing out.",
+          "why": "A long echo with moderate feedback, like a stone tower.\n- DELAY ON/OFF on\n- Delay TIME 10 · 500 ms\n- Delay FEEDBACK 5\n- Delay LEVEL 4.5\n- Listen for: the clock-tower chime ringing out.",
           "set": {
             "dly.on": true,
             "dly.time": 10,
@@ -6389,7 +6389,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a bright cutoff, resonance and a quick DEPTH; a short-medium decay.\n- WAVE Square\n- CUTOFF 5.5 · 1.1 kHz\n- RESONANCE 5\n- DEPTH (envelope to filter) 3\n- DECAY 2.5 · 250 ms\n- ACCENT 0\n- Listen for: a twinkling, bell-like tone.",
+          "why": "A square with a bright cutoff, resonance and a quick DEPTH; a short-medium decay.\n- WAVE Square\n- CUTOFF 5.5 · 1.1 kHz\n- RESONANCE 5\n- DEPTH (envelope to filter) 3\n- DECAY 2.5 · 250 ms\n- ACCENT (VCA) 0\n- Listen for: a twinkling, bell-like tone.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 5.5,
@@ -6402,7 +6402,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "A short echo, about 160 ms, light feedback.\n- DELAY ON/OFF On\n- Delay TIME 5.5 · 160 ms\n- Delay FEEDBACK 2.5\n- Delay LEVEL 3.5\n- Listen for: a delicate, twinkling celesta.",
+          "why": "A short echo, about 160 ms, light feedback.\n- DELAY ON/OFF on\n- Delay TIME 5.5 · 160 ms\n- Delay FEEDBACK 2.5\n- Delay LEVEL 3.5\n- Listen for: a delicate, twinkling celesta.",
           "set": {
             "dly.on": true,
             "dly.time": 5.5,
@@ -6474,7 +6474,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a brighter cutoff, a quick DEPTH and a little resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 5 · 917 Hz\n- RESONANCE 2.5\n- DEPTH (envelope to filter) 3.5\n- DECAY 1 · 160 ms\n- ACCENT 0\n- Listen for: a bright, plucked tone.",
+          "why": "A saw with a brighter cutoff, a quick DEPTH and a little resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 5 · 917 Hz\n- RESONANCE 2.5\n- DEPTH (envelope to filter) 3.5\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a bright, plucked tone.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 5,
@@ -6487,7 +6487,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "Light saturation, like a body resonating.\n- SATURATION ON/OFF On\n- Saturation DRIVE 2\n- Saturation TONE 5\n- Listen for: fiery, strummed flamenco cadences.",
+          "why": "Light saturation, like a body resonating.\n- SATURATION ON/OFF on\n- Saturation DRIVE 2\n- Saturation TONE 5\n- Listen for: fiery, strummed flamenco cadences.",
           "set": {
             "sat.on": true,
             "sat.drive": 2,
@@ -6547,7 +6547,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a brighter cutoff, a quick DEPTH and resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 5 · 917 Hz\n- RESONANCE 6\n- DEPTH (envelope to filter) 4\n- DECAY 1.5 · 190 ms\n- ACCENT 0\n- Listen for: a bright, twangy pluck.",
+          "why": "A saw with a brighter cutoff, a quick DEPTH and resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 5 · 917 Hz\n- RESONANCE 6\n- DEPTH (envelope to filter) 4\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a bright, twangy pluck.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 5,
@@ -6650,7 +6650,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a bright cutoff, a little resonance and DEPTH; the shortest decay so each strum is clear.\n- WAVE Sawtooth\n- CUTOFF 5.5 · 1.1 kHz\n- RESONANCE 2\n- DEPTH (envelope to filter) 2\n- DECAY 0 · 120 ms\n- ACCENT 0\n- Listen for: a bright, strummed tremolo.",
+          "why": "A saw with a bright cutoff, a little resonance and DEPTH; the shortest decay so each strum is clear.\n- WAVE Sawtooth\n- CUTOFF 5.5 · 1.1 kHz\n- RESONANCE 2\n- DEPTH (envelope to filter) 2\n- DECAY 0 · 120 ms\n- ACCENT (VCA) 0\n- Listen for: a bright, strummed tremolo.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 5.5,
@@ -6737,7 +6737,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a bright cutoff, resonance for metal, and a quick DEPTH; the shortest decay.\n- WAVE Sawtooth\n- CUTOFF 6 · 1.3 kHz\n- RESONANCE 5\n- DEPTH (envelope to filter) 3\n- DECAY 0 · 120 ms\n- ACCENT 0\n- Listen for: a bright, metallic pluck.",
+          "why": "A saw with a bright cutoff, resonance for metal, and a quick DEPTH; the shortest decay.\n- WAVE Sawtooth\n- CUTOFF 6 · 1.3 kHz\n- RESONANCE 5\n- DEPTH (envelope to filter) 3\n- DECAY 0 · 120 ms\n- ACCENT (VCA) 0\n- Listen for: a bright, metallic pluck.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 6,
@@ -6872,7 +6872,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a bright cutoff, a little resonance; the shortest decay.\n- WAVE Sawtooth\n- CUTOFF 5.5 · 1.1 kHz\n- RESONANCE 2.5\n- DEPTH (envelope to filter) 2\n- DECAY 0 · 120 ms\n- ACCENT 0\n- Listen for: a bright, tremolo-picked tone.",
+          "why": "A saw with a bright cutoff, a little resonance; the shortest decay.\n- WAVE Sawtooth\n- CUTOFF 5.5 · 1.1 kHz\n- RESONANCE 2.5\n- DEPTH (envelope to filter) 2\n- DECAY 0 · 120 ms\n- ACCENT (VCA) 0\n- Listen for: a bright, tremolo-picked tone.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 5.5,
@@ -6885,7 +6885,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "A short echo of about 120 ms, light feedback.\n- DELAY ON/OFF On\n- Delay TIME 4.5 · 120 ms\n- Delay FEEDBACK 2\n- Delay LEVEL 3\n- Listen for: a sweet Neapolitan serenade.",
+          "why": "A short echo of about 120 ms, light feedback.\n- DELAY ON/OFF on\n- Delay TIME 4.5 · 120 ms\n- Delay FEEDBACK 2\n- Delay LEVEL 3\n- Listen for: a sweet Neapolitan serenade.",
           "set": {
             "dly.on": true,
             "dly.time": 4.5,
@@ -6937,7 +6937,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a middle cutoff, high resonance and DEPTH; a medium-long decay.\n- WAVE Square\n- CUTOFF 3.5 · 522 Hz\n- RESONANCE 7\n- DEPTH (envelope to filter) 4\n- DECAY 5 · 510 ms\n- ACCENT 0\n- Listen for: a ringing steel tone.",
+          "why": "A square with a middle cutoff, high resonance and DEPTH; a medium-long decay.\n- WAVE Square\n- CUTOFF 3.5 · 522 Hz\n- RESONANCE 7\n- DEPTH (envelope to filter) 4\n- DECAY 5 · 510 ms\n- ACCENT (VCA) 0\n- Listen for: a ringing steel tone.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 3.5,
@@ -6950,7 +6950,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "A long echo with gentle feedback.\n- DELAY ON/OFF On\n- Delay TIME 9.6 · 450 ms\n- Delay FEEDBACK 4\n- Delay LEVEL 4\n- Listen for: calm, ringing handpan tones.",
+          "why": "A long echo with gentle feedback.\n- DELAY ON/OFF on\n- Delay TIME 9.6 · 450 ms\n- Delay FEEDBACK 4\n- Delay LEVEL 4\n- Listen for: calm, ringing handpan tones.",
           "set": {
             "dly.on": true,
             "dly.time": 9.6,
@@ -7013,7 +7013,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a bright cutoff, resonance and a quick DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 5.5 · 1.1 kHz\n- RESONANCE 5\n- DEPTH (envelope to filter) 3\n- DECAY 1.5 · 190 ms\n- ACCENT 0\n- Listen for: a bright, hammered tone.",
+          "why": "A square with a bright cutoff, resonance and a quick DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 5.5 · 1.1 kHz\n- RESONANCE 5\n- DEPTH (envelope to filter) 3\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a bright, hammered tone.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 5.5,
@@ -7026,7 +7026,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "A short echo of about 140 ms.\n- DELAY ON/OFF On\n- Delay TIME 5 · 140 ms\n- Delay FEEDBACK 3\n- Delay LEVEL 3.5\n- Listen for: bright, rippling yangqin patterns.",
+          "why": "A short echo of about 140 ms.\n- DELAY ON/OFF on\n- Delay TIME 5 · 140 ms\n- Delay FEEDBACK 3\n- Delay LEVEL 3.5\n- Listen for: bright, rippling yangqin patterns.",
           "set": {
             "dly.on": true,
             "dly.time": 5,
@@ -7093,7 +7093,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a bright cutoff, resonance and a quick DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 5.5 · 1.1 kHz\n- RESONANCE 5.5\n- DEPTH (envelope to filter) 3.5\n- DECAY 1 · 160 ms\n- ACCENT 0\n- Listen for: a bright, hammered tone.",
+          "why": "A square with a bright cutoff, resonance and a quick DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 5.5 · 1.1 kHz\n- RESONANCE 5.5\n- DEPTH (envelope to filter) 3.5\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a bright, hammered tone.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 5.5,
@@ -7162,7 +7162,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a middle-bright cutoff, resonance and a quick DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 5 · 917 Hz\n- RESONANCE 5\n- DEPTH (envelope to filter) 3\n- DECAY 3 · 290 ms\n- ACCENT 0\n- Listen for: a shimmering, hammered tone.",
+          "why": "A square with a middle-bright cutoff, resonance and a quick DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 5 · 917 Hz\n- RESONANCE 5\n- DEPTH (envelope to filter) 3\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 0\n- Listen for: a shimmering, hammered tone.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 5,
@@ -7175,7 +7175,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "A short echo for shimmer.\n- DELAY ON/OFF On\n- Delay TIME 5.5 · 160 ms\n- Delay FEEDBACK 3\n- Delay LEVEL 3.5\n- Listen for: shimmering santoor rolls.",
+          "why": "A short echo for shimmer.\n- DELAY ON/OFF on\n- Delay TIME 5.5 · 160 ms\n- Delay FEEDBACK 3\n- Delay LEVEL 3.5\n- Listen for: shimmering santoor rolls.",
           "set": {
             "dly.on": true,
             "dly.time": 5.5,
@@ -7244,7 +7244,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a middle cutoff, a quick DEPTH and a little resonance; a short-medium decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 2.5\n- DEPTH (envelope to filter) 3.5\n- DECAY 2 · 210 ms\n- ACCENT 0\n- Listen for: a soft, plucked harp tone.",
+          "why": "A saw with a middle cutoff, a quick DEPTH and a little resonance; a short-medium decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 2.5\n- DEPTH (envelope to filter) 3.5\n- DECAY 2 · 210 ms\n- ACCENT (VCA) 0\n- Listen for: a soft, plucked harp tone.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 4,
@@ -7290,7 +7290,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square into a middle cutoff with no resonance or DEPTH: nearly pure. The longest decay.\n- WAVE Square\n- CUTOFF 4 · 629 Hz\n- RESONANCE 0\n- DEPTH (envelope to filter) 0\n- DECAY 10 · 2.2 s\n- ACCENT 0\n- Listen for: a pure, singing tone.",
+          "why": "A square into a middle cutoff with no resonance or DEPTH: nearly pure. The longest decay.\n- WAVE Square\n- CUTOFF 4 · 629 Hz\n- RESONANCE 0\n- DEPTH (envelope to filter) 0\n- DECAY 10 · 2.2 s\n- ACCENT (VCA) 0\n- Listen for: a pure, singing tone.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 4,
@@ -7303,7 +7303,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "A long echo, gentle feedback, at a low LEVEL.\n- DELAY ON/OFF On\n- Delay TIME 10 · 500 ms\n- Delay FEEDBACK 4\n- Delay LEVEL 3\n- Listen for: pure, eerie glass tones.",
+          "why": "A long echo, gentle feedback, at a low LEVEL.\n- DELAY ON/OFF on\n- Delay TIME 10 · 500 ms\n- Delay FEEDBACK 4\n- Delay LEVEL 3\n- Listen for: pure, eerie glass tones.",
           "set": {
             "dly.on": true,
             "dly.time": 10,
@@ -7347,7 +7347,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a middle cutoff, a glow of resonance, no DEPTH; the longest decay.\n- WAVE Sawtooth\n- CUTOFF 3.5 · 522 Hz\n- RESONANCE 4\n- DEPTH (envelope to filter) 0\n- DECAY 10 · 2.2 s\n- ACCENT 0\n- Listen for: a soft, singing tone that glides.",
+          "why": "A saw with a middle cutoff, a glow of resonance, no DEPTH; the longest decay.\n- WAVE Sawtooth\n- CUTOFF 3.5 · 522 Hz\n- RESONANCE 4\n- DEPTH (envelope to filter) 0\n- DECAY 10 · 2.2 s\n- ACCENT (VCA) 0\n- Listen for: a soft, singing tone that glides.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 3.5,
@@ -7360,7 +7360,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "An echo of about 300 ms, moderate feedback.\n- DELAY ON/OFF On\n- Delay TIME 8 · 300 ms\n- Delay FEEDBACK 4.5\n- Delay LEVEL 4\n- Listen for: an otherworldly, gliding song.",
+          "why": "An echo of about 300 ms, moderate feedback.\n- DELAY ON/OFF on\n- Delay TIME 8 · 300 ms\n- Delay FEEDBACK 4.5\n- Delay LEVEL 4\n- Listen for: an otherworldly, gliding song.",
           "set": {
             "dly.on": true,
             "dly.time": 8,
@@ -7423,7 +7423,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a middle cutoff, resonance for the ring, and a quick DEPTH; a medium-long decay.\n- WAVE Square\n- CUTOFF 4 · 629 Hz\n- RESONANCE 5\n- DEPTH (envelope to filter) 3\n- DECAY 5 · 510 ms\n- ACCENT 0\n- Listen for: a soft, ringing mallet tone.",
+          "why": "A square with a middle cutoff, resonance for the ring, and a quick DEPTH; a medium-long decay.\n- WAVE Square\n- CUTOFF 4 · 629 Hz\n- RESONANCE 5\n- DEPTH (envelope to filter) 3\n- DECAY 5 · 510 ms\n- ACCENT (VCA) 0\n- Listen for: a soft, ringing mallet tone.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 4,
@@ -7436,7 +7436,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "A short echo of about 90 ms, light feedback, like the vibraphone’s motor shimmer.\n- DELAY ON/OFF On\n- Delay TIME 3.5 · 97 ms\n- Delay FEEDBACK 3\n- Delay LEVEL 3\n- Listen for: a cool, swinging vibes line.",
+          "why": "A short echo of about 90 ms, light feedback, like the vibraphone’s motor shimmer.\n- DELAY ON/OFF on\n- Delay TIME 3.5 · 97 ms\n- Delay FEEDBACK 3\n- Delay LEVEL 3\n- Listen for: a cool, swinging vibes line.",
           "set": {
             "dly.on": true,
             "dly.time": 3.5,
@@ -7485,7 +7485,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a middle cutoff, a little resonance and DEPTH; a long decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 2\n- DECAY 7 · 920 ms\n- ACCENT 0\n- Listen for: a sweet, singing tone.",
+          "why": "A saw with a middle cutoff, a little resonance and DEPTH; a long decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 2\n- DECAY 7 · 920 ms\n- ACCENT (VCA) 0\n- Listen for: a sweet, singing tone.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 4,
@@ -7498,7 +7498,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "A gentle echo of about 380 ms.\n- DELAY ON/OFF On\n- Delay TIME 9 · 390 ms\n- Delay FEEDBACK 3.5\n- Delay LEVEL 4\n- Listen for: a sweet, sliding steel-guitar melody.",
+          "why": "A gentle echo of about 380 ms.\n- DELAY ON/OFF on\n- Delay TIME 9 · 390 ms\n- Delay FEEDBACK 3.5\n- Delay LEVEL 4\n- Listen for: a sweet, sliding steel-guitar melody.",
           "set": {
             "dly.on": true,
             "dly.time": 9,
@@ -7554,7 +7554,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a middle-bright cutoff and a little resonance; a long decay.\n- WAVE Square\n- CUTOFF 5 · 917 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 1\n- DECAY 7 · 920 ms\n- ACCENT 0\n- Listen for: a reedy accordion tone.",
+          "why": "A square with a middle-bright cutoff and a little resonance; a long decay.\n- WAVE Square\n- CUTOFF 5 · 917 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 1\n- DECAY 7 · 920 ms\n- ACCENT (VCA) 0\n- Listen for: a reedy accordion tone.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 5,
@@ -7567,7 +7567,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "The tiniest echo, about 45 ms with some feedback, thickens the reed like an accordion’s detuned reeds.\n- DELAY ON/OFF On\n- Delay TIME 0.5 · 45 ms\n- Delay FEEDBACK 4\n- Delay LEVEL 4\n- Listen for: a lilting musette waltz.",
+          "why": "The tiniest echo, about 45 ms with some feedback, thickens the reed like an accordion’s detuned reeds.\n- DELAY ON/OFF on\n- Delay TIME 0.5 · 45 ms\n- Delay FEEDBACK 4\n- Delay LEVEL 4\n- Listen for: a lilting musette waltz.",
           "set": {
             "dly.on": true,
             "dly.time": 0.5,
@@ -7608,7 +7608,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a middle cutoff, very high resonance and DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 4 · 629 Hz\n- RESONANCE 9\n- DEPTH (envelope to filter) 5\n- DECAY 4 · 380 ms\n- ACCENT 0\n- Listen for: a pure, resonant ping.",
+          "why": "A square with a middle cutoff, very high resonance and DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 4 · 629 Hz\n- RESONANCE 9\n- DEPTH (envelope to filter) 5\n- DECAY 4 · 380 ms\n- ACCENT (VCA) 0\n- Listen for: a pure, resonant ping.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 4,
@@ -7621,7 +7621,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "The longest TIME with high feedback, and MASTER up because there is only one ping.\n- DELAY ON/OFF On\n- Delay TIME 10 · 500 ms\n- Delay FEEDBACK 7\n- Delay LEVEL 5\n- MASTER 10\n- Listen for: a sonar ping in deep water.",
+          "why": "The longest TIME with high feedback, and MASTER up because there is only one ping.\n- DELAY ON/OFF on\n- Delay TIME 10 · 500 ms\n- Delay FEEDBACK 7\n- Delay LEVEL 5\n- MASTER 10\n- Listen for: a sonar ping in deep water.",
           "set": {
             "dly.on": true,
             "dly.time": 10,
@@ -7670,7 +7670,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a bright cutoff, a little resonance; a short decay.\n- WAVE Square\n- CUTOFF 7 · 1.9 kHz\n- RESONANCE 2\n- DEPTH (envelope to filter) 1\n- DECAY 0.5 · 140 ms\n- ACCENT 0\n- Listen for: clean, short beeps.",
+          "why": "A square with a bright cutoff, a little resonance; a short decay.\n- WAVE Square\n- CUTOFF 7 · 1.9 kHz\n- RESONANCE 2\n- DEPTH (envelope to filter) 1\n- DECAY 0.5 · 140 ms\n- ACCENT (VCA) 0\n- Listen for: clean, short beeps.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 7,
@@ -7683,7 +7683,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "A short echo of about 110 ms.\n- DELAY ON/OFF On\n- Delay TIME 4 · 110 ms\n- Delay FEEDBACK 3\n- Delay LEVEL 4\n- Listen for: a computer chattering on the bridge.",
+          "why": "A short echo of about 110 ms.\n- DELAY ON/OFF on\n- Delay TIME 4 · 110 ms\n- Delay FEEDBACK 3\n- Delay LEVEL 4\n- Listen for: a computer chattering on the bridge.",
           "set": {
             "dly.on": true,
             "dly.time": 4,
@@ -7729,7 +7729,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a middle cutoff, a big DEPTH and resonance for the knock; the shortest decay.\n- WAVE Square\n- CUTOFF 3 · 432 Hz\n- RESONANCE 5\n- DEPTH (envelope to filter) 7\n- DECAY 0 · 120 ms\n- ACCENT 0\n- Listen for: a ping-pong ball bouncing to rest.",
+          "why": "A square with a middle cutoff, a big DEPTH and resonance for the knock; the shortest decay.\n- WAVE Square\n- CUTOFF 3 · 432 Hz\n- RESONANCE 5\n- DEPTH (envelope to filter) 7\n- DECAY 0 · 120 ms\n- ACCENT (VCA) 0\n- Listen for: a ping-pong ball bouncing to rest.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 3,
@@ -7774,7 +7774,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a middle cutoff, full DEPTH and very high resonance; the shortest decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 9.5\n- DEPTH (envelope to filter) 10\n- DECAY 0 · 120 ms\n- ACCENT 8\n- Listen for: a fast, resonant zap.",
+          "why": "A saw with a middle cutoff, full DEPTH and very high resonance; the shortest decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 9.5\n- DEPTH (envelope to filter) 10\n- DECAY 0 · 120 ms\n- ACCENT (VCA) 8\n- Listen for: a fast, resonant zap.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 4,
@@ -7787,7 +7787,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "A short echo with high feedback for the spiral.\n- DELAY ON/OFF On\n- Delay TIME 2.5 · 75 ms\n- Delay FEEDBACK 7\n- Delay LEVEL 5\n- Listen for: ray-gun shots spiralling away.",
+          "why": "A short echo with high feedback for the spiral.\n- DELAY ON/OFF on\n- Delay TIME 2.5 · 75 ms\n- Delay FEEDBACK 7\n- Delay LEVEL 5\n- Listen for: ray-gun shots spiralling away.",
           "set": {
             "dly.on": true,
             "dly.time": 2.5,
@@ -7823,7 +7823,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a middle-low cutoff, high resonance and DEPTH; the longest decay.\n- WAVE Square\n- CUTOFF 3 · 432 Hz\n- RESONANCE 8\n- DEPTH (envelope to filter) 4\n- DECAY 10 · 2.2 s\n- ACCENT 0\n- Listen for: a deep, ringing bell.",
+          "why": "A square with a middle-low cutoff, high resonance and DEPTH; the longest decay.\n- WAVE Square\n- CUTOFF 3 · 432 Hz\n- RESONANCE 8\n- DEPTH (envelope to filter) 4\n- DECAY 10 · 2.2 s\n- ACCENT (VCA) 0\n- Listen for: a deep, ringing bell.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 3,
@@ -7836,7 +7836,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "The longest TIME with moderate feedback.\n- DELAY ON/OFF On\n- Delay TIME 10 · 500 ms\n- Delay FEEDBACK 5.5\n- Delay LEVEL 4.5\n- Listen for: a deep bell tolling across a valley.",
+          "why": "The longest TIME with moderate feedback.\n- DELAY ON/OFF on\n- Delay TIME 10 · 500 ms\n- Delay FEEDBACK 5.5\n- Delay LEVEL 4.5\n- Listen for: a deep bell tolling across a valley.",
           "set": {
             "dly.on": true,
             "dly.time": 10,
@@ -7875,7 +7875,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a middle cutoff, very high resonance and a small DEPTH; the longest decay.\n- WAVE Square\n- CUTOFF 4 · 629 Hz\n- RESONANCE 9\n- DEPTH (envelope to filter) 3\n- DECAY 10 · 2.2 s\n- ACCENT 0\n- Listen for: a pure, ringing tone.",
+          "why": "A square with a middle cutoff, very high resonance and a small DEPTH; the longest decay.\n- WAVE Square\n- CUTOFF 4 · 629 Hz\n- RESONANCE 9\n- DEPTH (envelope to filter) 3\n- DECAY 10 · 2.2 s\n- ACCENT (VCA) 0\n- Listen for: a pure, ringing tone.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 4,
@@ -7888,7 +7888,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "A short echo with high feedback for the shimmer, and MASTER up.\n- DELAY ON/OFF On\n- Delay TIME 3 · 85 ms\n- Delay FEEDBACK 7\n- Delay LEVEL 4.5\n- MASTER 10\n- Listen for: a singing bowl ringing on.",
+          "why": "A short echo with high feedback for the shimmer, and MASTER up.\n- DELAY ON/OFF on\n- Delay TIME 3 · 85 ms\n- Delay FEEDBACK 7\n- Delay LEVEL 4.5\n- MASTER 10\n- Listen for: a singing bowl ringing on.",
           "set": {
             "dly.on": true,
             "dly.time": 3,
@@ -7934,7 +7934,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a low-mid cutoff, some resonance, no DEPTH; the longest decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 432 Hz\n- RESONANCE 5\n- DEPTH (envelope to filter) 0\n- DECAY 10 · 2.2 s\n- ACCENT 0\n- Listen for: a long, swooping moan.",
+          "why": "A saw with a low-mid cutoff, some resonance, no DEPTH; the longest decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 432 Hz\n- RESONANCE 5\n- DEPTH (envelope to filter) 0\n- DECAY 10 · 2.2 s\n- ACCENT (VCA) 0\n- Listen for: a long, swooping moan.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 3,
@@ -7947,7 +7947,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "The longest TIME with high feedback.\n- DELAY ON/OFF On\n- Delay TIME 10 · 500 ms\n- Delay FEEDBACK 7\n- Delay LEVEL 5\n- Listen for: whale calls echoing through the ocean.",
+          "why": "The longest TIME with high feedback.\n- DELAY ON/OFF on\n- Delay TIME 10 · 500 ms\n- Delay FEEDBACK 7\n- Delay LEVEL 5\n- Listen for: whale calls echoing through the ocean.",
           "set": {
             "dly.on": true,
             "dly.time": 10,
@@ -7994,7 +7994,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a bright cutoff, high resonance and a quick DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 6 · 1.3 kHz\n- RESONANCE 7\n- DEPTH (envelope to filter) 3\n- DECAY 3 · 290 ms\n- ACCENT 0\n- Listen for: a bright, metallic ping.",
+          "why": "A square with a bright cutoff, high resonance and a quick DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 6 · 1.3 kHz\n- RESONANCE 7\n- DEPTH (envelope to filter) 3\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 0\n- Listen for: a bright, metallic ping.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 6,
@@ -8007,7 +8007,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "An echo of about 300 ms with moderate feedback.\n- DELAY ON/OFF On\n- Delay TIME 8 · 300 ms\n- Delay FEEDBACK 4.5\n- Delay LEVEL 4.5\n- Listen for: chimes tinkling in a breeze.",
+          "why": "An echo of about 300 ms with moderate feedback.\n- DELAY ON/OFF on\n- Delay TIME 8 · 300 ms\n- Delay FEEDBACK 4.5\n- Delay LEVEL 4.5\n- Listen for: chimes tinkling in a breeze.",
           "set": {
             "dly.on": true,
             "dly.time": 8,
@@ -8052,7 +8052,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a low-mid cutoff and a full DEPTH for the click; the shortest decay.\n- WAVE Square\n- CUTOFF 3 · 432 Hz\n- RESONANCE 4\n- DEPTH (envelope to filter) 8\n- DECAY 0 · 120 ms\n- ACCENT 0\n- Listen for: a clock ticking and tocking.",
+          "why": "A square with a low-mid cutoff and a full DEPTH for the click; the shortest decay.\n- WAVE Square\n- CUTOFF 3 · 432 Hz\n- RESONANCE 4\n- DEPTH (envelope to filter) 8\n- DECAY 0 · 120 ms\n- ACCENT (VCA) 0\n- Listen for: a clock ticking and tocking.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 3,
@@ -8104,7 +8104,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a low-mid cutoff, full DEPTH and some resonance; the shortest decay.\n- WAVE Square\n- CUTOFF 3 · 432 Hz\n- RESONANCE 5\n- DEPTH (envelope to filter) 10\n- DECAY 0 · 120 ms\n- ACCENT 0\n- Listen for: typewriter clatter and a bell.",
+          "why": "A square with a low-mid cutoff, full DEPTH and some resonance; the shortest decay.\n- WAVE Square\n- CUTOFF 3 · 432 Hz\n- RESONANCE 5\n- DEPTH (envelope to filter) 10\n- DECAY 0 · 120 ms\n- ACCENT (VCA) 0\n- Listen for: typewriter clatter and a bell.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 3,
@@ -8166,7 +8166,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a middle cutoff, high resonance, no DEPTH; a long decay so it sustains like a bowed wheel.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 7\n- DEPTH (envelope to filter) 0\n- DECAY 7 · 920 ms\n- ACCENT 0\n- Listen for: a nasal, sustained tone.",
+          "why": "A saw with a middle cutoff, high resonance, no DEPTH; a long decay so it sustains like a bowed wheel.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 7\n- DEPTH (envelope to filter) 0\n- DECAY 7 · 920 ms\n- ACCENT (VCA) 0\n- Listen for: a nasal, sustained tone.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 4,
@@ -8179,7 +8179,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "Saturation with a bright tone for the buzzing bridge.\n- SATURATION ON/OFF On\n- Saturation DRIVE 4\n- Saturation TONE 7\n- Listen for: a buzzing medieval dance.",
+          "why": "Saturation with a bright tone for the buzzing bridge.\n- SATURATION ON/OFF on\n- Saturation DRIVE 4\n- Saturation TONE 7\n- Listen for: a buzzing medieval dance.",
           "set": {
             "sat.on": true,
             "sat.drive": 4,
@@ -8235,7 +8235,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a middle cutoff, a quick DEPTH and a little resonance; a medium-long decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 2.5\n- DEPTH (envelope to filter) 3\n- DECAY 5 · 510 ms\n- ACCENT 0\n- Listen for: a ringing harp pluck.",
+          "why": "A saw with a middle cutoff, a quick DEPTH and a little resonance; a medium-long decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 2.5\n- DEPTH (envelope to filter) 3\n- DECAY 5 · 510 ms\n- ACCENT (VCA) 0\n- Listen for: a ringing harp pluck.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 4,
@@ -8248,7 +8248,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "An echo of about 280 ms with gentle feedback.\n- DELAY ON/OFF On\n- Delay TIME 7.8 · 290 ms\n- Delay FEEDBACK 3\n- Delay LEVEL 3.5\n- Listen for: a graceful harp tune in three.",
+          "why": "An echo of about 280 ms with gentle feedback.\n- DELAY ON/OFF on\n- Delay TIME 7.8 · 290 ms\n- Delay FEEDBACK 3\n- Delay LEVEL 3.5\n- Listen for: a graceful harp tune in three.",
           "set": {
             "dly.on": true,
             "dly.time": 7.8,
@@ -8317,7 +8317,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a bright cutoff, a quick DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 5 · 917 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 3\n- DECAY 1 · 160 ms\n- ACCENT 0\n- Listen for: a bright, bouncy square.",
+          "why": "A square with a bright cutoff, a quick DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 5 · 917 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 3\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a bright, bouncy square.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 5,
@@ -8330,7 +8330,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "A short echo, about 110 ms.\n- DELAY ON/OFF On\n- Delay TIME 4 · 110 ms\n- Delay FEEDBACK 2.5\n- Delay LEVEL 3.5\n- Listen for: a hooky synth-pop sequence.",
+          "why": "A short echo, about 110 ms.\n- DELAY ON/OFF on\n- Delay TIME 4 · 110 ms\n- Delay FEEDBACK 2.5\n- Delay LEVEL 3.5\n- Listen for: a hooky synth-pop sequence.",
           "set": {
             "dly.on": true,
             "dly.time": 4,
@@ -8399,7 +8399,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a low cutoff, a medium DEPTH and resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 4.5\n- DEPTH (envelope to filter) 4\n- DECAY 1 · 160 ms\n- ACCENT 0\n- Listen for: a dark, driving sequence.",
+          "why": "A saw with a low cutoff, a medium DEPTH and resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 4.5\n- DEPTH (envelope to filter) 4\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a dark, driving sequence.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 2.5,
@@ -8412,7 +8412,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "Saturation with a bright tone for a metallic edge.\n- SATURATION ON/OFF On\n- Saturation DRIVE 5\n- Saturation TONE 7\n- Listen for: a dark, metallic synth-pop bass.",
+          "why": "Saturation with a bright tone for a metallic edge.\n- SATURATION ON/OFF on\n- Saturation DRIVE 5\n- Saturation TONE 7\n- Listen for: a dark, metallic synth-pop bass.",
           "set": {
             "sat.on": true,
             "sat.drive": 5,
@@ -8480,7 +8480,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a low-mid cutoff, a quick DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 3 · 432 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 3.5\n- DECAY 1 · 160 ms\n- ACCENT 0\n- Listen for: a pumping octave sequence.",
+          "why": "A square with a low-mid cutoff, a quick DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 3 · 432 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 3.5\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a pumping octave sequence.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 3,
@@ -8537,7 +8537,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a low-mid cutoff, a medium DEPTH and a little resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 432 Hz\n- RESONANCE 2.5\n- DEPTH (envelope to filter) 4\n- DECAY 1.5 · 190 ms\n- ACCENT 0\n- Listen for: a punchy, glossy bass.",
+          "why": "A saw with a low-mid cutoff, a medium DEPTH and a little resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 432 Hz\n- RESONANCE 2.5\n- DEPTH (envelope to filter) 4\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a punchy, glossy bass.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 3,
@@ -8608,7 +8608,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a low-mid cutoff, a medium DEPTH and resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 432 Hz\n- RESONANCE 4\n- DEPTH (envelope to filter) 4\n- DECAY 1 · 160 ms\n- ACCENT 0\n- Listen for: a cool, ticking bass.",
+          "why": "A saw with a low-mid cutoff, a medium DEPTH and resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 432 Hz\n- RESONANCE 4\n- DEPTH (envelope to filter) 4\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a cool, ticking bass.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 3,
@@ -8621,7 +8621,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "A short echo at a low LEVEL.\n- DELAY ON/OFF On\n- Delay TIME 4.5 · 120 ms\n- Delay FEEDBACK 2\n- Delay LEVEL 3\n- Listen for: a hypnotic sequenced riff.",
+          "why": "A short echo at a low LEVEL.\n- DELAY ON/OFF on\n- Delay TIME 4.5 · 120 ms\n- Delay FEEDBACK 2\n- Delay LEVEL 3\n- Listen for: a hypnotic sequenced riff.",
           "set": {
             "dly.on": true,
             "dly.time": 4.5,
@@ -8672,7 +8672,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a middle cutoff, a little resonance; a medium decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 2\n- DECAY 4 · 380 ms\n- ACCENT 0\n- Listen for: a cold, plain riff.",
+          "why": "A saw with a middle cutoff, a little resonance; a medium decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 2\n- DECAY 4 · 380 ms\n- ACCENT (VCA) 0\n- Listen for: a cold, plain riff.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 4,
@@ -8685,7 +8685,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "Saturation with a middle tone, and a short echo.\n- SATURATION ON/OFF On\n- Saturation DRIVE 6\n- Saturation TONE 5\n- DELAY ON/OFF On\n- Delay TIME 5 · 140 ms\n- Delay FEEDBACK 2\n- Delay LEVEL 3\n- Listen for: a cold, heavy machine riff.",
+          "why": "Saturation with a middle tone, and a short echo.\n- SATURATION ON/OFF on\n- Saturation DRIVE 6\n- Saturation TONE 5\n- DELAY ON/OFF on\n- Delay TIME 5 · 140 ms\n- Delay FEEDBACK 2\n- Delay LEVEL 3\n- Listen for: a cold, heavy machine riff.",
           "set": {
             "sat.on": true,
             "sat.drive": 6,
@@ -8741,7 +8741,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a middle cutoff, a quick DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 3.5 · 522 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 3.5\n- DECAY 1.5 · 190 ms\n- ACCENT 0\n- Listen for: a crisp, bouncy bass.",
+          "why": "A square with a middle cutoff, a quick DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 3.5 · 522 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 3.5\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a crisp, bouncy bass.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 3.5,
@@ -8796,7 +8796,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a low-mid cutoff and a little DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 3 · 432 Hz\n- RESONANCE 1.5\n- DEPTH (envelope to filter) 2.5\n- DECAY 2.5 · 250 ms\n- ACCENT 0\n- Listen for: a round, bouncy bass.",
+          "why": "A square with a low-mid cutoff and a little DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 3 · 432 Hz\n- RESONANCE 1.5\n- DEPTH (envelope to filter) 2.5\n- DECAY 2.5 · 250 ms\n- ACCENT (VCA) 0\n- Listen for: a round, bouncy bass.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 3,
@@ -8809,7 +8809,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "A short echo, about 140 ms.\n- DELAY ON/OFF On\n- Delay TIME 5 · 140 ms\n- Delay FEEDBACK 2\n- Delay LEVEL 3\n- Listen for: a relaxed, rolling drive.",
+          "why": "A short echo, about 140 ms.\n- DELAY ON/OFF on\n- Delay TIME 5 · 140 ms\n- Delay FEEDBACK 2\n- Delay LEVEL 3\n- Listen for: a relaxed, rolling drive.",
           "set": {
             "dly.on": true,
             "dly.time": 5,
@@ -8854,7 +8854,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a low-mid cutoff, a medium DEPTH; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 432 Hz\n- RESONANCE 2.5\n- DEPTH (envelope to filter) 4\n- DECAY 1.5 · 190 ms\n- ACCENT 0\n- Listen for: a pumping offbeat bass.",
+          "why": "A saw with a low-mid cutoff, a medium DEPTH; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 432 Hz\n- RESONANCE 2.5\n- DEPTH (envelope to filter) 4\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a pumping offbeat bass.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 3,
@@ -8925,7 +8925,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a middle cutoff, a quick DEPTH; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3.5 · 522 Hz\n- RESONANCE 2.5\n- DEPTH (envelope to filter) 3.5\n- DECAY 1 · 160 ms\n- ACCENT 0\n- Listen for: a bright, galloping bass.",
+          "why": "A saw with a middle cutoff, a quick DEPTH; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3.5 · 522 Hz\n- RESONANCE 2.5\n- DEPTH (envelope to filter) 3.5\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a bright, galloping bass.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 3.5,
@@ -8938,7 +8938,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "Light saturation for punch.\n- SATURATION ON/OFF On\n- Saturation DRIVE 3\n- Saturation TONE 6\n- Listen for: a breakneck Eurobeat octave bass.",
+          "why": "Light saturation for punch.\n- SATURATION ON/OFF on\n- Saturation DRIVE 3\n- Saturation TONE 6\n- Listen for: a breakneck Eurobeat octave bass.",
           "set": {
             "sat.on": true,
             "sat.drive": 3,
@@ -8997,7 +8997,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with the filter almost open, no resonance or DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 9 · 4.1 kHz\n- RESONANCE 0\n- DEPTH (envelope to filter) 0\n- DECAY 1.5 · 190 ms\n- ACCENT 0\n- Listen for: a raw, bright square.",
+          "why": "A square with the filter almost open, no resonance or DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 9 · 4.1 kHz\n- RESONANCE 0\n- DEPTH (envelope to filter) 0\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a raw, bright square.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 9,
@@ -9010,7 +9010,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "A short echo at a low LEVEL, like a chiptune’s fake echo channel.\n- DELAY ON/OFF On\n- Delay TIME 4.5 · 120 ms\n- Delay FEEDBACK 1\n- Delay LEVEL 3\n- Listen for: a cheerful pocket-console melody.",
+          "why": "A short echo at a low LEVEL, like a chiptune’s fake echo channel.\n- DELAY ON/OFF on\n- Delay TIME 4.5 · 120 ms\n- Delay FEEDBACK 1\n- Delay LEVEL 3\n- Listen for: a cheerful pocket-console melody.",
           "set": {
             "dly.on": true,
             "dly.time": 4.5,
@@ -9063,7 +9063,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a bright cutoff, no resonance, a little DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 7 · 1.9 kHz\n- RESONANCE 0\n- DEPTH (envelope to filter) 1\n- DECAY 3 · 290 ms\n- ACCENT 0\n- Listen for: a bold, heroic 8-bit melody.",
+          "why": "A square with a bright cutoff, no resonance, a little DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 7 · 1.9 kHz\n- RESONANCE 0\n- DEPTH (envelope to filter) 1\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 0\n- Listen for: a bold, heroic 8-bit melody.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 7,
@@ -9129,7 +9129,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a low cutoff, a big DEPTH and medium-high resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 7\n- DEPTH (envelope to filter) 6.5\n- DECAY 1 · 160 ms\n- ACCENT 0\n- Listen for: a scratchy “wacka” on every note.",
+          "why": "A saw with a low cutoff, a big DEPTH and medium-high resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 7\n- DEPTH (envelope to filter) 6.5\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a scratchy “wacka” on every note.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 2.5,
@@ -9142,7 +9142,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "An eighth echo of about 290 ms.\n- DELAY ON/OFF On\n- Delay TIME 7.9 · 290 ms\n- Delay FEEDBACK 3\n- Delay LEVEL 3.5\n- Listen for: scratchy wah funk with an echo.",
+          "why": "An eighth echo of about 290 ms.\n- DELAY ON/OFF on\n- Delay TIME 7.9 · 290 ms\n- Delay FEEDBACK 3\n- Delay LEVEL 3.5\n- Listen for: scratchy wah funk with an echo.",
           "set": {
             "dly.on": true,
             "dly.time": 7.9,
@@ -9191,7 +9191,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square into a low cutoff, a quick DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 2 · 297 Hz\n- RESONANCE 1\n- DEPTH (envelope to filter) 3\n- DECAY 2.5 · 250 ms\n- ACCENT 0\n- Listen for: a warm, bouncy bass.",
+          "why": "A square into a low cutoff, a quick DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 2 · 297 Hz\n- RESONANCE 1\n- DEPTH (envelope to filter) 3\n- DECAY 2.5 · 250 ms\n- ACCENT (VCA) 0\n- Listen for: a warm, bouncy bass.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 2,
@@ -9262,7 +9262,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a brighter cutoff, a quick DEPTH and a little resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 5 · 917 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 3\n- DECAY 1 · 160 ms\n- ACCENT 0\n- Listen for: a sweet, bright guitar figure.",
+          "why": "A saw with a brighter cutoff, a quick DEPTH and a little resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 5 · 917 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 3\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a sweet, bright guitar figure.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 5,
@@ -9333,7 +9333,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a bright cutoff, a quick DEPTH and a little resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 5.5 · 1.1 kHz\n- RESONANCE 2.5\n- DEPTH (envelope to filter) 3\n- DECAY 0.5 · 140 ms\n- ACCENT 0\n- Listen for: a sparkling, bright pluck.",
+          "why": "A saw with a bright cutoff, a quick DEPTH and a little resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 5.5 · 1.1 kHz\n- RESONANCE 2.5\n- DEPTH (envelope to filter) 3\n- DECAY 0.5 · 140 ms\n- ACCENT (VCA) 0\n- Listen for: a sparkling, bright pluck.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 5.5,
@@ -9346,7 +9346,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "A short echo of about 110 ms.\n- DELAY ON/OFF On\n- Delay TIME 4 · 110 ms\n- Delay FEEDBACK 2\n- Delay LEVEL 3\n- Listen for: a sparkling, cascading sebene.",
+          "why": "A short echo of about 110 ms.\n- DELAY ON/OFF on\n- Delay TIME 4 · 110 ms\n- Delay FEEDBACK 2\n- Delay LEVEL 3\n- Listen for: a sparkling, cascading sebene.",
           "set": {
             "dly.on": true,
             "dly.time": 4,
@@ -9399,7 +9399,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square into a low cutoff with a quick DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 2 · 297 Hz\n- RESONANCE 1\n- DEPTH (envelope to filter) 3.5\n- DECAY 2 · 210 ms\n- ACCENT 0\n- Listen for: a deep, bouncing samba bass.",
+          "why": "A square into a low cutoff with a quick DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 2 · 297 Hz\n- RESONANCE 1\n- DEPTH (envelope to filter) 3.5\n- DECAY 2 · 210 ms\n- ACCENT (VCA) 0\n- Listen for: a deep, bouncing samba bass.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 2,
@@ -9455,7 +9455,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a low-mid cutoff, a quick DEPTH; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 432 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 4\n- DECAY 1 · 160 ms\n- ACCENT 0\n- Listen for: a punchy, stomping bass.",
+          "why": "A saw with a low-mid cutoff, a quick DEPTH; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 432 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 4\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a punchy, stomping bass.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 3,
@@ -9468,7 +9468,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "Light saturation, like a bowed bass dug in hard.\n- SATURATION ON/OFF On\n- Saturation DRIVE 3\n- Saturation TONE 4\n- Listen for: a dramatic tango marcato.",
+          "why": "Light saturation, like a bowed bass dug in hard.\n- SATURATION ON/OFF on\n- Saturation DRIVE 3\n- Saturation TONE 4\n- Listen for: a dramatic tango marcato.",
           "set": {
             "sat.on": true,
             "sat.drive": 3,
@@ -9520,7 +9520,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a low-mid cutoff, a little DEPTH; a medium decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 432 Hz\n- RESONANCE 1.5\n- DEPTH (envelope to filter) 2.5\n- DECAY 3 · 290 ms\n- ACCENT 0\n- Listen for: a round, brassy tone.",
+          "why": "A saw with a low-mid cutoff, a little DEPTH; a medium decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 432 Hz\n- RESONANCE 1.5\n- DEPTH (envelope to filter) 2.5\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 0\n- Listen for: a round, brassy tone.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 3,
@@ -9533,7 +9533,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "Saturation with a middle tone for the blat.\n- SATURATION ON/OFF On\n- Saturation DRIVE 4.5\n- Saturation TONE 5\n- Listen for: a strutting second-line sousaphone.",
+          "why": "Saturation with a middle tone for the blat.\n- SATURATION ON/OFF on\n- Saturation DRIVE 4.5\n- Saturation TONE 5\n- Listen for: a strutting second-line sousaphone.",
           "set": {
             "sat.on": true,
             "sat.drive": 4.5,
@@ -9600,7 +9600,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a middle cutoff, a quick DEPTH; a short-medium decay, like a harpsichord.\n- WAVE Square\n- CUTOFF 4 · 629 Hz\n- RESONANCE 1.5\n- DEPTH (envelope to filter) 3\n- DECAY 2 · 210 ms\n- ACCENT 0\n- Listen for: a steady, walking baroque bass.",
+          "why": "A square with a middle cutoff, a quick DEPTH; a short-medium decay, like a harpsichord.\n- WAVE Square\n- CUTOFF 4 · 629 Hz\n- RESONANCE 1.5\n- DEPTH (envelope to filter) 3\n- DECAY 2 · 210 ms\n- ACCENT (VCA) 0\n- Listen for: a steady, walking baroque bass.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 4,
@@ -9655,7 +9655,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a middle cutoff, a quick DEPTH; a short decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 1.5\n- DEPTH (envelope to filter) 3.5\n- DECAY 1.5 · 190 ms\n- ACCENT 0\n- Listen for: a bouncing stride left hand.",
+          "why": "A saw with a middle cutoff, a quick DEPTH; a short decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 1.5\n- DEPTH (envelope to filter) 3.5\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a bouncing stride left hand.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 4,
@@ -9714,7 +9714,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a low-mid cutoff, a medium DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 3 · 432 Hz\n- RESONANCE 1.5\n- DEPTH (envelope to filter) 3.5\n- DECAY 1.5 · 190 ms\n- ACCENT 0\n- Listen for: a fluid, funky bass.",
+          "why": "A square with a low-mid cutoff, a medium DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 3 · 432 Hz\n- RESONANCE 1.5\n- DEPTH (envelope to filter) 3.5\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a fluid, funky bass.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 3,
@@ -9769,7 +9769,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a low-mid cutoff, a quick DEPTH; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 432 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 3.5\n- DECAY 1.5 · 190 ms\n- ACCENT 0\n- Listen for: a bouncing octave bass.",
+          "why": "A saw with a low-mid cutoff, a quick DEPTH; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 432 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 3.5\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a bouncing octave bass.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 3,
@@ -9782,7 +9782,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "A sixteenth echo at 120 BPM, about 125 ms; no feedback.\n- DELAY ON/OFF On\n- Delay TIME 4.7 · 130 ms\n- Delay FEEDBACK 0\n- Delay LEVEL 4.5\n- Listen for: a doubled, bouncing disco bass.",
+          "why": "A sixteenth echo at 120 BPM, about 125 ms; no feedback.\n- DELAY ON/OFF on\n- Delay TIME 4.7 · 130 ms\n- Delay FEEDBACK 0\n- Delay LEVEL 4.5\n- Listen for: a doubled, bouncing disco bass.",
           "set": {
             "dly.on": true,
             "dly.time": 4.7,
@@ -9851,7 +9851,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a middle cutoff, gentle resonance and DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 3.5 · 522 Hz\n- RESONANCE 3.5\n- DEPTH (envelope to filter) 2.5\n- DECAY 3 · 290 ms\n- ACCENT 0\n- Listen for: a soft, round arpeggio.",
+          "why": "A square with a middle cutoff, gentle resonance and DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 3.5 · 522 Hz\n- RESONANCE 3.5\n- DEPTH (envelope to filter) 2.5\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 0\n- Listen for: a soft, round arpeggio.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 3.5,
@@ -9864,7 +9864,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "At 84 BPM a dotted eighth is about 535 ms, just past the B1’s longest; the longest TIME is close. Medium feedback.\n- DELAY ON/OFF On\n- Delay TIME 10 · 500 ms\n- Delay FEEDBACK 5\n- Delay LEVEL 5\n- Listen for: a soft arpeggio rippling like moonlight.",
+          "why": "At 84 BPM a dotted eighth is about 535 ms, just past the B1’s longest; the longest TIME is close. Medium feedback.\n- DELAY ON/OFF on\n- Delay TIME 10 · 500 ms\n- Delay FEEDBACK 5\n- Delay LEVEL 5\n- Listen for: a soft arpeggio rippling like moonlight.",
           "set": {
             "dly.on": true,
             "dly.time": 10,
@@ -9914,7 +9914,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square into a middle-low cutoff, no resonance, a small DEPTH; a long decay.\n- WAVE Square\n- CUTOFF 3.5 · 522 Hz\n- RESONANCE 0\n- DEPTH (envelope to filter) 1.5\n- DECAY 8 · 1.2 s\n- ACCENT 0\n- Listen for: a soft, round tone.",
+          "why": "A square into a middle-low cutoff, no resonance, a small DEPTH; a long decay.\n- WAVE Square\n- CUTOFF 3.5 · 522 Hz\n- RESONANCE 0\n- DEPTH (envelope to filter) 1.5\n- DECAY 8 · 1.2 s\n- ACCENT (VCA) 0\n- Listen for: a soft, round tone.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 3.5,
@@ -9927,7 +9927,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "A long echo, gentle feedback, low LEVEL.\n- DELAY ON/OFF On\n- Delay TIME 10 · 500 ms\n- Delay FEEDBACK 3.5\n- Delay LEVEL 3.5\n- Listen for: a soft lullaby echoing gently.",
+          "why": "A long echo, gentle feedback, low LEVEL.\n- DELAY ON/OFF on\n- Delay TIME 10 · 500 ms\n- Delay FEEDBACK 3.5\n- Delay LEVEL 3.5\n- Listen for: a soft lullaby echoing gently.",
           "set": {
             "dly.on": true,
             "dly.time": 10,
@@ -9971,7 +9971,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a middle-low cutoff, a glow of resonance, no DEPTH; the longest decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 432 Hz\n- RESONANCE 5\n- DEPTH (envelope to filter) 0\n- DECAY 10 · 2.2 s\n- ACCENT 0\n- Listen for: a soft, glowing tone.",
+          "why": "A saw with a middle-low cutoff, a glow of resonance, no DEPTH; the longest decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 432 Hz\n- RESONANCE 5\n- DEPTH (envelope to filter) 0\n- DECAY 10 · 2.2 s\n- ACCENT (VCA) 0\n- Listen for: a soft, glowing tone.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 3,
@@ -9984,7 +9984,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "The longest TIME with medium-high feedback.\n- DELAY ON/OFF On\n- Delay TIME 10 · 500 ms\n- Delay FEEDBACK 6\n- Delay LEVEL 4.5\n- Listen for: slow, glowing notes drifting like northern lights.",
+          "why": "The longest TIME with medium-high feedback.\n- DELAY ON/OFF on\n- Delay TIME 10 · 500 ms\n- Delay FEEDBACK 6\n- Delay LEVEL 4.5\n- Listen for: slow, glowing notes drifting like northern lights.",
           "set": {
             "dly.on": true,
             "dly.time": 10,
@@ -10025,7 +10025,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square into a low cutoff, a little resonance, no DEPTH; the longest decay.\n- WAVE Square\n- CUTOFF 2 · 297 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 0\n- DECAY 10 · 2.2 s\n- ACCENT 0\n- Listen for: a deep, slow tone.",
+          "why": "A square into a low cutoff, a little resonance, no DEPTH; the longest decay.\n- WAVE Square\n- CUTOFF 2 · 297 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 0\n- DECAY 10 · 2.2 s\n- ACCENT (VCA) 0\n- Listen for: a deep, slow tone.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 2,
@@ -10038,7 +10038,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "A long echo with high feedback.\n- DELAY ON/OFF On\n- Delay TIME 10 · 500 ms\n- Delay FEEDBACK 7\n- Delay LEVEL 4.5\n- Listen for: a bass rising and falling like the tide.",
+          "why": "A long echo with high feedback.\n- DELAY ON/OFF on\n- Delay TIME 10 · 500 ms\n- Delay FEEDBACK 7\n- Delay LEVEL 4.5\n- Listen for: a bass rising and falling like the tide.",
           "set": {
             "dly.on": true,
             "dly.time": 10,
@@ -10089,7 +10089,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a middle cutoff, a quick DEPTH and a little resonance; a medium decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 3\n- DECAY 3.5 · 330 ms\n- ACCENT 0\n- Listen for: a warm, plucked tone.",
+          "why": "A saw with a middle cutoff, a quick DEPTH and a little resonance; a medium decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 3\n- DECAY 3.5 · 330 ms\n- ACCENT (VCA) 0\n- Listen for: a warm, plucked tone.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 4,
@@ -10102,7 +10102,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "An eighth echo of about 375 ms.\n- DELAY ON/OFF On\n- Delay TIME 8.8 · 370 ms\n- Delay FEEDBACK 3.5\n- Delay LEVEL 4\n- Listen for: a warm, glowing plucked melody.",
+          "why": "An eighth echo of about 375 ms.\n- DELAY ON/OFF on\n- Delay TIME 8.8 · 370 ms\n- Delay FEEDBACK 3.5\n- Delay LEVEL 4\n- Listen for: a warm, glowing plucked melody.",
           "set": {
             "dly.on": true,
             "dly.time": 8.8,
@@ -10147,7 +10147,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a bright cutoff, a little resonance; the shortest decay.\n- WAVE Square\n- CUTOFF 7 · 1.9 kHz\n- RESONANCE 3\n- DEPTH (envelope to filter) 1\n- DECAY 0 · 120 ms\n- ACCENT 0\n- Listen for: tiny, high blips.",
+          "why": "A square with a bright cutoff, a little resonance; the shortest decay.\n- WAVE Square\n- CUTOFF 7 · 1.9 kHz\n- RESONANCE 3\n- DEPTH (envelope to filter) 1\n- DECAY 0 · 120 ms\n- ACCENT (VCA) 0\n- Listen for: tiny, high blips.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 7,
@@ -10160,7 +10160,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "A short echo with moderate feedback, and MASTER up because the blips are tiny.\n- DELAY ON/OFF On\n- Delay TIME 5 · 140 ms\n- Delay FEEDBACK 4.5\n- Delay LEVEL 5\n- MASTER 10\n- Listen for: fireflies winking in a summer field.",
+          "why": "A short echo with moderate feedback, and MASTER up because the blips are tiny.\n- DELAY ON/OFF on\n- Delay TIME 5 · 140 ms\n- Delay FEEDBACK 4.5\n- Delay LEVEL 5\n- MASTER 10\n- Listen for: fireflies winking in a summer field.",
           "set": {
             "dly.on": true,
             "dly.time": 5,
@@ -10202,7 +10202,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw into a low cutoff, gentle resonance, no DEPTH; the longest decay.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 0\n- DECAY 10 · 2.2 s\n- ACCENT 0\n- Listen for: a soft, low tone.",
+          "why": "A saw into a low cutoff, gentle resonance, no DEPTH; the longest decay.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 0\n- DECAY 10 · 2.2 s\n- ACCENT (VCA) 0\n- Listen for: a soft, low tone.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 2.5,
@@ -10215,7 +10215,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "The longest TIME with high feedback: each note keeps returning under the next.\n- DELAY ON/OFF On\n- Delay TIME 10 · 500 ms\n- Delay FEEDBACK 8\n- Delay LEVEL 5\n- Listen for: slow notes piling into a soft, glowing chord.",
+          "why": "The longest TIME with high feedback: each note keeps returning under the next.\n- DELAY ON/OFF on\n- Delay TIME 10 · 500 ms\n- Delay FEEDBACK 8\n- Delay LEVEL 5\n- Listen for: slow notes piling into a soft, glowing chord.",
           "set": {
             "dly.on": true,
             "dly.time": 10,
@@ -10285,7 +10285,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a middle cutoff, a quick DEPTH and a little resonance; a medium decay.\n- WAVE Sawtooth\n- CUTOFF 4.5 · 760 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 3\n- DECAY 3 · 290 ms\n- ACCENT 0\n- Listen for: a light, plucked tone.",
+          "why": "A saw with a middle cutoff, a quick DEPTH and a little resonance; a medium decay.\n- WAVE Sawtooth\n- CUTOFF 4.5 · 760 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 3\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 0\n- Listen for: a light, plucked tone.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 4.5,
@@ -10298,7 +10298,7 @@
         {
           "title": "Effects",
           "module": "fx",
-          "why": "A gentle echo of about 310 ms.\n- DELAY ON/OFF On\n- Delay TIME 8.2 · 320 ms\n- Delay FEEDBACK 3\n- Delay LEVEL 3.5\n- Listen for: a light pastoral tune in six-eight.",
+          "why": "A gentle echo of about 310 ms.\n- DELAY ON/OFF on\n- Delay TIME 8.2 · 320 ms\n- Delay FEEDBACK 3\n- Delay LEVEL 3.5\n- Listen for: a light pastoral tune in six-eight.",
           "set": {
             "dly.on": true,
             "dly.time": 8.2,
