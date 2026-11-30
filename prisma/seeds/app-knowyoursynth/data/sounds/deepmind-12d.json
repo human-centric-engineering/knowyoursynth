@@ -564,7 +564,7 @@
         {
           "title": "A short, dark chord",
           "module": "filter",
-          "why": "The synth part of this sound is only a short, muffled chord; the echoes come later from the effects. Two detuned oscillators, a low filter and a quick filter envelope give a soft thud with a flick of brightness. How far that envelope opens the cutoff. Kept low for a dub chord.\n- Envelope select VCF envelope\n- CURVES off\n- Sawtooth lit\n- LEVEL (osc 2) 7 · -14.4 dB\n- PITCH 0.1 · +0.1 st: OSC 1’s saw plus OSC 2 (the second oscillator) at −14.4 dB, a tenth of a semitone sharp, so each note is slightly thick.\n- FREQ (VCF) 5 · 1.0 kHz\n- RES 3 · 30 %: the VCF (voltage-controlled filter, a low-pass) cuts most of the top; the resonance adds a slight hollow edge.\n- ENV 3.5 · 35 %: A, D, S and R (attack, decay, sustain, release) now set the filter envelope: an instant flick that falls back in about 110 ms.\n- A (VCF env attack) 0 · 1 ms\n- D (VCF env decay) 3.4 · 110 ms\n- S (VCF env sustain) 0 · 0 %\n- R (VCF env release) 3 · 73 ms\n- Listen for: a dark chord with a small click of brightness at the start. Raise ENV and the stab gets harder.",
+          "why": "The synth part of this sound is only a short, muffled chord; the echoes come later from the effects. Two detuned oscillators, a low filter and a quick filter envelope give a soft thud with a flick of brightness.\n- Envelope select VCF envelope\n- CURVES off\n- Sawtooth lit\n- LEVEL (osc 2) 7 · -14.4 dB\n- PITCH 0.1 · +0.1 st: OSC 1’s saw plus OSC 2 (the second oscillator) at −14.4 dB, a tenth of a semitone sharp, so each note is slightly thick.\n- FREQ (VCF) 5 · 1.0 kHz\n- RES 3 · 30 %: the VCF (voltage-controlled filter, a low-pass) cuts most of the top; the resonance adds a slight hollow edge.\n- ENV 3.5 · 35 %: how far that envelope opens the cutoff. Kept low for a dub chord.\n- A (VCF env attack) 0 · 1 ms\n- D (VCF env decay) 3.4 · 110 ms\n- S (VCF env sustain) 0 · 0 %\n- R (VCF env release) 3 · 73 ms: A, D, S and R (attack, decay, sustain, release) now set the filter envelope: an instant flick that falls back in about 110 ms.\n- Listen for: a dark chord with a small click of brightness at the start. Raise ENV and the stab gets harder.",
           "set": {
             "osc1.saw": true,
             "osc2.level": 7,
@@ -604,7 +604,7 @@
         {
           "title": "A ping-pong delay in slot 1",
           "module": "fx",
-          "why": "The DeepMind has four effects slots behind the FX button. Slot 1 gets a stereo delay in ping-pong mode, so each stab bounces between the speakers.\n- Display page FX\n- FX edit page SLOT 1\n- FX parameter page 1-7: opens the effects engine and shows slot 1’s first seven settings. These change the view, not the sound.\n- FX slot 1 type Delay: loads the stereo delay.\n- FX 1 Stereo Delay: Time 375 · 375 ms: a dotted eighth at 120 BPM, the classic dub echo spacing. Shorter is tighter; longer spaces the echoes wider.\n- FX 1 Stereo Delay: Mode P-P: ping-pong, so the echoes bounce from left to right. ST would keep each side to itself.\n- FX 1 Stereo Delay: Mix 40 · 40 %: the echo against the dry chord. Higher pushes the stab back into its echoes.\n- Listen for: each stab repeating a few times, alternating sides. Play on the beat and hear the echoes land off it.",
+          "why": "The DeepMind has four effects slots behind the FX button. Slot 1 gets a stereo delay in ping-pong mode, so each stab bounces between the speakers.\n- Display page FX: opens the effects engine and shows slot 1’s first seven settings. These change the view, not the sound.\n- FX edit page SLOT 1\n- FX parameter page 1-7\n- FX slot 1 type Delay: loads the stereo delay.\n- FX 1 Stereo Delay: Time 375 · 375 ms: a dotted eighth at 120 BPM, the classic dub echo spacing. Shorter is tighter; longer spaces the echoes wider.\n- FX 1 Stereo Delay: Mode P-P: ping-pong, so the echoes bounce from left to right. ST would keep each side to itself.\n- FX 1 Stereo Delay: Mix 40 · 40 %: the echo against the dry chord. Higher pushes the stab back into its echoes.\n- Listen for: each stab repeating a few times, alternating sides. Play on the beat and hear the echoes land off it.",
           "set": {
             "ui.page": "fx",
             "ui.fxSlot": "1",
@@ -628,7 +628,7 @@
         {
           "title": "A chamber reverb after it",
           "module": "fx",
-          "why": "A reverb in slot 2 puts the stab and its echoes in a room. With the routing on M-1 the slots run in a row, so the reverb catches the chord and every echo.\n- FX edit page SLOT 2\n- FX parameter page 1-7: shows slot 2’s first settings.\n- FX slot 2 type ChamberRev: loads the chamber reverb.\n- FX 2 Chamber Reverb: Decay 2.6 · 2.6 s: how long the room rings on. Longer blurs the stabs together.\n- FX 2 Chamber Reverb: Mix 30 · 30 %: how much room there is round the chords and echoes.\n- FX 2 Chamber Reverb: Damping 4000 · 4.0 kHz: the treble dies away quickly inside the tail, like a room with soft furnishings, so the space stays dark.\n- Listen for: the echoes now fade into a dark space rather than stopping dry. Set Mix to 0 and back to compare.",
+          "why": "A reverb in slot 2 puts the stab and its echoes in a room. With the routing on M-1 the slots run in a row, so the reverb catches the chord and every echo.\n- FX edit page SLOT 2: shows slot 2’s first settings.\n- FX parameter page 1-7\n- FX slot 2 type ChamberRev: loads the chamber reverb.\n- FX 2 Chamber Reverb: Decay 2.6 · 2.6 s: how long the room rings on. Longer blurs the stabs together.\n- FX 2 Chamber Reverb: Mix 30 · 30 %: how much room there is round the chords and echoes.\n- FX 2 Chamber Reverb: Damping 4000 · 4.0 kHz: the treble dies away quickly inside the tail, like a room with soft furnishings, so the space stays dark.\n- Listen for: the echoes now fade into a dark space rather than stopping dry. Set Mix to 0 and back to compare.",
           "set": {
             "ui.fxSlot": "2",
             "ui.fxPart": "a",
@@ -716,7 +716,7 @@
         {
           "title": "Load the rotary speaker",
           "module": "fx",
-          "why": "The ROTARYSPKR effect imitates a Leslie cabinet: a treble horn and a bass drum spinning at different speeds, heard by two microphones. The spinning makes the pitch and level swirl.\n- Display page FX\n- FX edit page SLOT 1\n- FX parameter page 1-7: opens the effects engine and shows slot 1. These change the view, not the sound.\n- FX slot 1 type RotarySpkr: loads the rotary speaker. It starts on SLOW, so the rotors turn gently.\n- Listen for: hold a chord. The tone swirls and shimmers. Set slot 1’s type back to NONE to hear how static the organ was without it.",
+          "why": "The ROTARYSPKR effect imitates a Leslie cabinet: a treble horn and a bass drum spinning at different speeds, heard by two microphones. The spinning makes the pitch and level swirl.\n- Display page FX: opens the effects engine and shows slot 1. These change the view, not the sound.\n- FX edit page SLOT 1\n- FX parameter page 1-7\n- FX slot 1 type RotarySpkr: loads the rotary speaker. It starts on SLOW, so the rotors turn gently.\n- Listen for: hold a chord. The tone swirls and shimmers. Set slot 1’s type back to NONE to hear how static the organ was without it.",
           "set": {
             "ui.page": "fx",
             "ui.fxSlot": "1",
@@ -795,7 +795,7 @@
         {
           "title": "A long hall in slot 3",
           "module": "fx",
-          "why": "A long hall reverb in slot 3 is the space the shimmer will grow in. It goes in slot 3 because the feedback routing chosen next loops slots 3 and 4 back through 1 and 2.\n- Display page FX\n- FX edit page SLOT 3\n- FX parameter page 1-7: opens the effects engine at slot 3.\n- FX slot 3 type HallRev: loads the hall reverb.\n- FX 3 Hall Reverb: Decay 4.9 · 4.9 s: the longest this hall goes, so the tail hangs in the air.\n- FX 3 Hall Reverb: Size 160: a big imaginary space; its echoes spread further apart and build up more slowly.\n- FX 3 Hall Reverb: Mix 45 · 45 %: nearly half reverb, so the pad sits well back in the room.\n- Listen for: long, smooth tails after each chord. No shimmer yet: the routing still runs the slots in a row and slots 1, 2 and 4 are empty.",
+          "why": "A long hall reverb in slot 3 is the space the shimmer will grow in. It goes in slot 3 because the feedback routing chosen next loops slots 3 and 4 back through 1 and 2.\n- Display page FX: opens the effects engine at slot 3.\n- FX edit page SLOT 3\n- FX parameter page 1-7\n- FX slot 3 type HallRev: loads the hall reverb.\n- FX 3 Hall Reverb: Decay 4.9 · 4.9 s: the longest this hall goes, so the tail hangs in the air.\n- FX 3 Hall Reverb: Size 160: a big imaginary space; its echoes spread further apart and build up more slowly.\n- FX 3 Hall Reverb: Mix 45 · 45 %: nearly half reverb, so the pad sits well back in the room.\n- Listen for: long, smooth tails after each chord. No shimmer yet: the routing still runs the slots in a row and slots 1, 2 and 4 are empty.",
           "set": {
             "ui.page": "fx",
             "ui.fxSlot": "3",
@@ -926,7 +926,7 @@
         {
           "title": "A chorus to widen it",
           "module": "fx",
-          "why": "A stereo chorus in slot 1 of the effects widens the sound, the way the chorus built into a Juno does.\n- Display page FX\n- FX edit page SLOT 1\n- FX parameter page 1-7: opens the effects engine at slot 1. These change the view, not the sound.\n- FX slot 1 type Chorus: loads the stereo chorus, which copies the sound and moves the copy’s pitch slightly.\n- FX 1 Stereo Chorus: Speed 0.5 · 0.50 Hz: slow, a gentle shimmer rather than a warble.\n- FX 1 Stereo Chorus: Mix 45 · 45 %: nearly half effect, so it spreads across the speakers. At 0 it sits in the middle and sounds plainer.\n- Listen for: the keys open out to both sides. Set Mix to 0 and back to hear the width.",
+          "why": "A stereo chorus in slot 1 of the effects widens the sound, the way the chorus built into a Juno does.\n- Display page FX: opens the effects engine at slot 1. These change the view, not the sound.\n- FX edit page SLOT 1\n- FX parameter page 1-7\n- FX slot 1 type Chorus: loads the stereo chorus, which copies the sound and moves the copy’s pitch slightly.\n- FX 1 Stereo Chorus: Speed 0.5 · 0.50 Hz: slow, a gentle shimmer rather than a warble.\n- FX 1 Stereo Chorus: Mix 45 · 45 %: nearly half effect, so it spreads across the speakers. At 0 it sits in the middle and sounds plainer.\n- Listen for: the keys open out to both sides. Set Mix to 0 and back to hear the width.",
           "set": {
             "ui.page": "fx",
             "ui.fxSlot": "1",
@@ -1025,7 +1025,7 @@
         {
           "title": "Chorus",
           "module": "fx",
-          "why": "A stereo chorus in slot 1 makes the chords shimmer and spreads them wide. It is set a little faster and deeper than a subtle setting.\n- Display page FX\n- FX edit page SLOT 1\n- FX parameter page 1-7: opens the effects engine at slot 1.\n- FX slot 1 type Chorus: loads the stereo chorus.\n- FX 1 Stereo Chorus: Speed 0.8 · 0.80 Hz: how fast the copy’s pitch moves. Faster turns into a warble.\n- FX 1 Stereo Chorus: WidthL 55 · 55 %\n- FX 1 Stereo Chorus: WidthR 55 · 55 %: how far each side’s delay moves, and so how much its pitch wobbles. More is deeper.\n- FX 1 Stereo Chorus: Mix 50 · 50 %: half effect. At 0 the chords are narrower and still.\n- Listen for: a gentle, even shimmer on held chords, with the sound spread to both speakers.",
+          "why": "A stereo chorus in slot 1 makes the chords shimmer and spreads them wide. It is set a little faster and deeper than a subtle setting.\n- Display page FX: opens the effects engine at slot 1.\n- FX edit page SLOT 1\n- FX parameter page 1-7\n- FX slot 1 type Chorus: loads the stereo chorus.\n- FX 1 Stereo Chorus: Speed 0.8 · 0.80 Hz: how fast the copy’s pitch moves. Faster turns into a warble.\n- FX 1 Stereo Chorus: WidthL 55 · 55 %\n- FX 1 Stereo Chorus: WidthR 55 · 55 %: how far each side’s delay moves, and so how much its pitch wobbles. More is deeper.\n- FX 1 Stereo Chorus: Mix 50 · 50 %: half effect. At 0 the chords are narrower and still.\n- Listen for: a gentle, even shimmer on held chords, with the sound spread to both speakers.",
           "set": {
             "ui.page": "fx",
             "ui.fxSlot": "1",
@@ -1095,7 +1095,7 @@
         {
           "title": "Make it ring",
           "module": "filter",
-          "why": "The VCF (voltage-controlled filter, a low-pass) adds a resonant ring that moves with the note, and a quick filter envelope makes it ping. A small push from that envelope.\n- Envelope select VCF envelope\n- CURVES off\n- FREQ (VCF) 5.5 · 1.3 kHz: the middle of the range.\n- RES 5 · 50 %: resonance, a boost at the cutoff. This is the ring: more sounds more like metal, less like a plucked string.\n- KYBD 8 · 80 %: strong keyboard tracking, so the ring follows the note up the keyboard.\n- ENV 3 · 30 %: with Envelope select on VCF, the A, D, S and R faders (attack, decay, sustain, release) make the filter jump open and drop back in under a tenth of a second.\n- A (VCF env attack) 0 · 1 ms\n- D (VCF env decay) 3 · 73 ms\n- S (VCF env sustain) 0 · 0 %\n- R (VCF env release) 3 · 73 ms\n- Listen for: a short ping at the start of each note with a ringing edge. Lower RES to 2 and it turns dull.",
+          "why": "The VCF (voltage-controlled filter, a low-pass) adds a resonant ring that moves with the note, and a quick filter envelope makes it ping.\n- Envelope select VCF envelope\n- CURVES off\n- FREQ (VCF) 5.5 · 1.3 kHz: the middle of the range.\n- RES 5 · 50 %: resonance, a boost at the cutoff. This is the ring: more sounds more like metal, less like a plucked string.\n- KYBD 8 · 80 %: strong keyboard tracking, so the ring follows the note up the keyboard.\n- ENV 3 · 30 %: a small push from that envelope.\n- A (VCF env attack) 0 · 1 ms\n- D (VCF env decay) 3 · 73 ms\n- S (VCF env sustain) 0 · 0 %\n- R (VCF env release) 3 · 73 ms: with Envelope select on VCF, the A, D, S and R faders (attack, decay, sustain, release) make the filter jump open and drop back in under a tenth of a second.\n- Listen for: a short ping at the start of each note with a ringing edge. Lower RES to 2 and it turns dull.",
           "set": {
             "vcf.freq": 5.5,
             "vcf.res": 5,
@@ -1141,7 +1141,7 @@
         {
           "title": "A little room",
           "module": "fx",
-          "why": "A plate reverb in slot 1 lets the strikes ring on a little, as they would in a room, without washing them out.\n- Display page FX\n- FX edit page SLOT 1\n- FX parameter page 1-7: opens the effects engine at slot 1. These change the view, not the sound.\n- FX slot 1 type PlateRev: loads the plate reverb.\n- FX 1 Plate Reverb: Mix 20 · 20 %: low, so the notes stay clear and close. Higher pushes them further back.\n- Listen for: a short shine after each strike. Set Mix to 0 and the notes stop dry.",
+          "why": "A plate reverb in slot 1 lets the strikes ring on a little, as they would in a room, without washing them out.\n- Display page FX: opens the effects engine at slot 1. These change the view, not the sound.\n- FX edit page SLOT 1\n- FX parameter page 1-7\n- FX slot 1 type PlateRev: loads the plate reverb.\n- FX 1 Plate Reverb: Mix 20 · 20 %: low, so the notes stay clear and close. Higher pushes them further back.\n- Listen for: a short shine after each strike. Set Mix to 0 and the notes stop dry.",
           "set": {
             "ui.page": "fx",
             "ui.fxSlot": "1",
@@ -1345,7 +1345,7 @@
         {
           "title": "Heavy chorus",
           "module": "fx",
-          "why": "Heavy chorus is half of the hoover sound. It copies the stack, moves the copy’s pitch and spreads it across the speakers.\n- Display page FX\n- FX edit page SLOT 1\n- FX parameter page 1-7: opens the effects engine at slot 1. These change the view, not the sound.\n- FX slot 1 type Chorus: loads the stereo chorus.\n- FX 1 Stereo Chorus: Speed 1.2 · 1.20 Hz: faster than a gentle chorus, so it adds a warble.\n- FX 1 Stereo Chorus: WidthL 70 · 70 %\n- FX 1 Stereo Chorus: WidthR 70 · 70 %: how far each side’s delay moves, and so how much its pitch wobbles. Deep here.\n- FX 1 Stereo Chorus: Mix 55 · 55 %: a little more effect than dry sound.\n- Listen for: the drone becomes wider, more seasick and more vacuum-like. Set Mix to 0 and back to hear how much of the sound is the chorus.",
+          "why": "Heavy chorus is half of the hoover sound. It copies the stack, moves the copy’s pitch and spreads it across the speakers.\n- Display page FX: opens the effects engine at slot 1. These change the view, not the sound.\n- FX edit page SLOT 1\n- FX parameter page 1-7\n- FX slot 1 type Chorus: loads the stereo chorus.\n- FX 1 Stereo Chorus: Speed 1.2 · 1.20 Hz: faster than a gentle chorus, so it adds a warble.\n- FX 1 Stereo Chorus: WidthL 70 · 70 %\n- FX 1 Stereo Chorus: WidthR 70 · 70 %: how far each side’s delay moves, and so how much its pitch wobbles. Deep here.\n- FX 1 Stereo Chorus: Mix 55 · 55 %: a little more effect than dry sound.\n- Listen for: the drone becomes wider, more seasick and more vacuum-like. Set Mix to 0 and back to hear how much of the sound is the chorus.",
           "set": {
             "ui.page": "fx",
             "ui.fxSlot": "1",
@@ -1448,7 +1448,7 @@
         {
           "title": "The chorus",
           "module": "fx",
-          "why": "The chorus copies the sound, moves the copy’s pitch slowly and spreads it across the speakers, so one oscillator sounds like many players.\n- Display page FX\n- FX edit page SLOT 1\n- FX parameter page 1-7: opens the effects engine at slot 1. These change the view, not the sound.\n- FX slot 1 type Chorus: loads the stereo chorus.\n- FX 1 Stereo Chorus: Speed 0.8 · 0.80 Hz: slow, so it shimmers rather than warbles.\n- FX 1 Stereo Chorus: WidthL 60 · 60 %\n- FX 1 Stereo Chorus: WidthR 60 · 60 %: fairly deep; how far each side’s pitch wobbles.\n- FX 1 Stereo Chorus: Mix 50 · 50 %: half effect. At 0 you hear the single sawtooth underneath.\n- Listen for: switch slot 1 between Chorus and NONE while a chord holds. The one sawtooth becomes a wide, soft section.",
+          "why": "The chorus copies the sound, moves the copy’s pitch slowly and spreads it across the speakers, so one oscillator sounds like many players.\n- Display page FX: opens the effects engine at slot 1. These change the view, not the sound.\n- FX edit page SLOT 1\n- FX parameter page 1-7\n- FX slot 1 type Chorus: loads the stereo chorus.\n- FX 1 Stereo Chorus: Speed 0.8 · 0.80 Hz: slow, so it shimmers rather than warbles.\n- FX 1 Stereo Chorus: WidthL 60 · 60 %\n- FX 1 Stereo Chorus: WidthR 60 · 60 %: fairly deep; how far each side’s pitch wobbles.\n- FX 1 Stereo Chorus: Mix 50 · 50 %: half effect. At 0 you hear the single sawtooth underneath.\n- Listen for: switch slot 1 between Chorus and NONE while a chord holds. The one sawtooth becomes a wide, soft section.",
           "set": {
             "ui.page": "fx",
             "ui.fxSlot": "1",
@@ -1543,7 +1543,7 @@
         {
           "title": "Scatter them",
           "module": "fx",
-          "why": "A ping-pong delay in slot 1 scatters each bleep across the speakers, bouncing it from one side to the other.\n- Display page FX\n- FX edit page SLOT 1\n- FX parameter page 1-7: opens the effects engine at slot 1.\n- FX slot 1 type Delay: loads the stereo delay.\n- FX 1 Stereo Delay: Mode P-P: ping-pong, so the echoes bounce left and right. ST keeps each side to itself.\n- FX 1 Stereo Delay: Time 409 · 409 ms: the gap before the first echo, a little longer than the bleep spacing, so echoes fall between new bleeps.\n- FX 1 Stereo Delay: Mix 30 · 30 %: the echoes sit under the dry bleeps.\n- Listen for: the pattern now spreads across the stereo field, with quieter copies answering from the other side.",
+          "why": "A ping-pong delay in slot 1 scatters each bleep across the speakers, bouncing it from one side to the other.\n- Display page FX: opens the effects engine at slot 1.\n- FX edit page SLOT 1\n- FX parameter page 1-7\n- FX slot 1 type Delay: loads the stereo delay.\n- FX 1 Stereo Delay: Mode P-P: ping-pong, so the echoes bounce left and right. ST keeps each side to itself.\n- FX 1 Stereo Delay: Time 409 · 409 ms: the gap before the first echo, a little longer than the bleep spacing, so echoes fall between new bleeps.\n- FX 1 Stereo Delay: Mix 30 · 30 %: the echoes sit under the dry bleeps.\n- Listen for: the pattern now spreads across the stereo field, with quieter copies answering from the other side.",
           "set": {
             "ui.page": "fx",
             "ui.fxSlot": "1",
@@ -1656,7 +1656,7 @@
         {
           "title": "A chorus",
           "module": "fx",
-          "why": "A stereo chorus in slot 1 widens the notes across the speakers, as the Jupiter-4’s own chorus did.\n- Display page FX\n- FX edit page SLOT 1\n- FX parameter page 1-7: opens the effects engine at slot 1. These change the view, not the sound.\n- FX slot 1 type Chorus: loads the stereo chorus.\n- FX 1 Stereo Chorus: Speed 0.6 · 0.60 Hz: slow, so it spreads rather than wobbles.\n- FX 1 Stereo Chorus: Mix 40 · 40 %: some width without blurring the notes.\n- Listen for: the scattered line spreads to both speakers. Set Mix to 0 to hear it narrow.",
+          "why": "A stereo chorus in slot 1 widens the notes across the speakers, as the Jupiter-4’s own chorus did.\n- Display page FX: opens the effects engine at slot 1. These change the view, not the sound.\n- FX edit page SLOT 1\n- FX parameter page 1-7\n- FX slot 1 type Chorus: loads the stereo chorus.\n- FX 1 Stereo Chorus: Speed 0.6 · 0.60 Hz: slow, so it spreads rather than wobbles.\n- FX 1 Stereo Chorus: Mix 40 · 40 %: some width without blurring the notes.\n- Listen for: the scattered line spreads to both speakers. Set Mix to 0 to hear it narrow.",
           "set": {
             "ui.page": "fx",
             "ui.fxSlot": "1",
@@ -1763,7 +1763,7 @@
         {
           "title": "A few repeats",
           "module": "fx",
-          "why": "A short delay in slot 1 adds quiet echoes of the notes, which makes the pattern busier without making it louder.\n- Display page FX\n- FX edit page SLOT 1\n- FX parameter page 1-7: opens the effects engine at slot 1. These change the view, not the sound.\n- FX slot 1 type Delay: loads the stereo delay.\n- FX 1 Stereo Delay: Time 351 · 351 ms: the gap before each echo, exactly three sixteenth steps at 128 BPM, so each repeat lands on a later note.\n- FX 1 Stereo Delay: Mix 22 · 22 %: low, so the echoes sit behind the dry notes. At 0 the arpeggio is dry and tight.\n- Listen for: faint extra blips in the gaps. Set Mix to 0 and back to hear them.",
+          "why": "A short delay in slot 1 adds quiet echoes of the notes, which makes the pattern busier without making it louder.\n- Display page FX: opens the effects engine at slot 1. These change the view, not the sound.\n- FX edit page SLOT 1\n- FX parameter page 1-7\n- FX slot 1 type Delay: loads the stereo delay.\n- FX 1 Stereo Delay: Time 351 · 351 ms: the gap before each echo, exactly three sixteenth steps at 128 BPM, so each repeat lands on a later note.\n- FX 1 Stereo Delay: Mix 22 · 22 %: low, so the echoes sit behind the dry notes. At 0 the arpeggio is dry and tight.\n- Listen for: faint extra blips in the gaps. Set Mix to 0 and back to hear them.",
           "set": {
             "ui.page": "fx",
             "ui.fxSlot": "1",
@@ -1882,7 +1882,7 @@
         {
           "title": "A stage",
           "module": "fx",
-          "why": "A plate reverb in slot 1 puts the riff on a stage. A short decay and low mix add size without blurring the stabs.\n- Display page FX\n- FX edit page SLOT 1\n- FX parameter page 1-7: opens the effects engine at slot 1. These change the view, not the sound.\n- FX slot 1 type PlateRev: loads the plate reverb.\n- FX 1 Plate Reverb: Decay 1.4 · 1.4 s: short, so the tail is gone before the next stab.\n- FX 1 Plate Reverb: Mix 22 · 22 %: low, so the stabs stay up front. Higher pushes them back.\n- Listen for: a short bloom after each stab. Set Mix to 0 and back to hear the space.",
+          "why": "A plate reverb in slot 1 puts the riff on a stage. A short decay and low mix add size without blurring the stabs.\n- Display page FX: opens the effects engine at slot 1. These change the view, not the sound.\n- FX edit page SLOT 1\n- FX parameter page 1-7\n- FX slot 1 type PlateRev: loads the plate reverb.\n- FX 1 Plate Reverb: Decay 1.4 · 1.4 s: short, so the tail is gone before the next stab.\n- FX 1 Plate Reverb: Mix 22 · 22 %: low, so the stabs stay up front. Higher pushes them back.\n- Listen for: a short bloom after each stab. Set Mix to 0 and back to hear the space.",
           "set": {
             "ui.page": "fx",
             "ui.fxSlot": "1",
@@ -2073,7 +2073,7 @@
         {
           "title": "A Juno-style chorus",
           "module": "fx",
-          "why": "Most of the warmth is the chorus. The Juno-60’s own chorus ran at about half a cycle a second, and this one is set the same.\n- Display page FX\n- FX edit page SLOT 1\n- FX parameter page 1-7: opens the effects engine at slot 1. These change the view, not the sound.\n- FX slot 1 type Chorus: loads the stereo chorus, which copies the sound and moves the copy’s pitch.\n- FX 1 Stereo Chorus: Speed 0.5 · 0.50 Hz: close to the Juno-60’s slower setting.\n- FX 1 Stereo Chorus: WidthL 50 · 50 %\n- FX 1 Stereo Chorus: WidthR 50 · 50 %: a medium depth of pitch wobble on each side.\n- FX 1 Stereo Chorus: Mix 50 · 50 %: half effect. At 0 the pad is plain and sits in the middle.\n- Listen for: switch slot 1 between Chorus and NONE. The pad goes from flat and central to warm and wide.",
+          "why": "Most of the warmth is the chorus. The Juno-60’s own chorus ran at about half a cycle a second, and this one is set the same.\n- Display page FX: opens the effects engine at slot 1. These change the view, not the sound.\n- FX edit page SLOT 1\n- FX parameter page 1-7\n- FX slot 1 type Chorus: loads the stereo chorus, which copies the sound and moves the copy’s pitch.\n- FX 1 Stereo Chorus: Speed 0.5 · 0.50 Hz: close to the Juno-60’s slower setting.\n- FX 1 Stereo Chorus: WidthL 50 · 50 %\n- FX 1 Stereo Chorus: WidthR 50 · 50 %: a medium depth of pitch wobble on each side.\n- FX 1 Stereo Chorus: Mix 50 · 50 %: half effect. At 0 the pad is plain and sits in the middle.\n- Listen for: switch slot 1 between Chorus and NONE. The pad goes from flat and central to warm and wide.",
           "set": {
             "ui.page": "fx",
             "ui.fxSlot": "1",
@@ -2181,7 +2181,7 @@
         {
           "title": "A delay in time",
           "module": "fx",
-          "why": "A delay set to the tempo fills the gaps between plucks. At 112 BPM an eighth note is about 268 ms, so the echoes land between the chords.\n- Display page FX\n- FX edit page SLOT 1\n- FX parameter page 1-7: opens the effects engine at slot 1. These change the view, not the sound.\n- FX slot 1 type Delay: loads the stereo delay.\n- FX 1 Stereo Delay: Time 268 · 268 ms: an eighth note at 112 BPM.\n- FX 1 Stereo Delay: Mix 28 · 28 %: the echoes sit under the dry chords.\n- Listen for: play chords on the beat at 112 BPM and hear the echoes fill the off-beats. Set Mix to 0 and the gaps are empty.",
+          "why": "A delay set to the tempo fills the gaps between plucks. At 112 BPM an eighth note is about 268 ms, so the echoes land between the chords.\n- Display page FX: opens the effects engine at slot 1. These change the view, not the sound.\n- FX edit page SLOT 1\n- FX parameter page 1-7\n- FX slot 1 type Delay: loads the stereo delay.\n- FX 1 Stereo Delay: Time 268 · 268 ms: an eighth note at 112 BPM.\n- FX 1 Stereo Delay: Mix 28 · 28 %: the echoes sit under the dry chords.\n- Listen for: play chords on the beat at 112 BPM and hear the echoes fill the off-beats. Set Mix to 0 and the gaps are empty.",
           "set": {
             "ui.page": "fx",
             "ui.fxSlot": "1",
@@ -2274,7 +2274,7 @@
         {
           "title": "Distance",
           "module": "fx",
-          "why": "A hall reverb in slot 1 gives the wind distance, as if heard across open space.\n- Display page FX\n- FX edit page SLOT 1\n- FX parameter page 1-7: opens the effects engine at slot 1. These change the view, not the sound.\n- FX slot 1 type HallRev: loads the hall reverb.\n- FX 1 Hall Reverb: Decay 4 · 4.0 s: a long tail that blends the gusts together.\n- FX 1 Hall Reverb: Mix 40 · 40 %: a good share of reverb, so the wind sits further back.\n- Listen for: the wind now fills the space and trails off after you let go. Set Mix to 0 and it is close and dry.",
+          "why": "A hall reverb in slot 1 gives the wind distance, as if heard across open space.\n- Display page FX: opens the effects engine at slot 1. These change the view, not the sound.\n- FX edit page SLOT 1\n- FX parameter page 1-7\n- FX slot 1 type HallRev: loads the hall reverb.\n- FX 1 Hall Reverb: Decay 4 · 4.0 s: a long tail that blends the gusts together.\n- FX 1 Hall Reverb: Mix 40 · 40 %: a good share of reverb, so the wind sits further back.\n- Listen for: the wind now fills the space and trails off after you let go. Set Mix to 0 and it is close and dry.",
           "set": {
             "ui.page": "fx",
             "ui.fxSlot": "1",
@@ -8136,7 +8136,7 @@
         {
           "title": "A moving vowel",
           "module": "fx",
-          "why": "The FX engine is the DeepMind’s built-in effects processor, with four slots. A resonant band-pass filter with its own slow LFO picks a narrow band out of the pad and moves it, like a voice changing vowels.\n- Display page FX\n- FX edit page SLOT 1\n- FX parameter page 1-7: this only picks what the screen shows. The FX mode is INSERT.\n- FX slot 1 type MoodFilter\n- FX 1 Mood Filter: Type BP: band-pass, which keeps only a band around the cutoff.\n- FX 1 Mood Filter: Resonance 70 · 70 %: a strong peak. Lower is a plain filter sweep.\n- FX 1 Mood Filter: Base Freq 800 · 800 Hz: where the sweep starts. Low is \"oo\", higher towards \"ah\" and \"ee\".\n- FX 1 Mood Filter: Speed 0.15 · 0.15 Hz\n- FX 1 Mood Filter: Depth 55 · 55 %\n- FX 1 Mood Filter: Wave SIN: a smooth sweep about every seven seconds.\n- FX 1 Mood Filter: Mix 100 · 100 %: only the filtered sound.\n- Listen for: a held chord drifting between \"oo\", \"oh\" and \"ah\".",
+          "why": "The FX engine is the DeepMind’s built-in effects processor, with four slots. A resonant band-pass filter with its own slow LFO picks a narrow band out of the pad and moves it, like a voice changing vowels.\n- Display page FX\n- FX edit page SLOT 1\n- FX parameter page 1-7: this only picks what the screen shows. The FX mode is INSERT.\n- FX slot 1 type MoodFilter: band-pass, which keeps only a band around the cutoff.\n- FX 1 Mood Filter: Type BP\n- FX 1 Mood Filter: Resonance 70 · 70 %: a strong peak. Lower is a plain filter sweep.\n- FX 1 Mood Filter: Base Freq 800 · 800 Hz: where the sweep starts. Low is \"oo\", higher towards \"ah\" and \"ee\".\n- FX 1 Mood Filter: Speed 0.15 · 0.15 Hz\n- FX 1 Mood Filter: Depth 55 · 55 %\n- FX 1 Mood Filter: Wave SIN: a smooth sweep about every seven seconds.\n- FX 1 Mood Filter: Mix 100 · 100 %: only the filtered sound.\n- Listen for: a held chord drifting between \"oo\", \"oh\" and \"ah\".",
           "set": {
             "ui.page": "fx",
             "ui.fxSlot": "1",
@@ -8880,7 +8880,7 @@
         {
           "title": "An envelope filter",
           "module": "fx",
-          "why": "The FX engine is the DeepMind’s built-in effects processor, with four slots. A resonant band-pass filter in slot 1 will become the wah; for now its own LFO is switched off so it does not move.\n- Display page FX\n- FX edit page SLOT 1\n- FX parameter page 1-7: this only picks what the screen shows. The FX mode is INSERT.\n- FX slot 1 type MoodFilter\n- FX 1 Mood Filter: Type BP: band-pass, keeping only a band of the tone.\n- FX 1 Mood Filter: Resonance 50 · 50 %: a fairly strong peak, the vocal edge of the wah.\n- FX 1 Mood Filter: Base Freq 450 · 450 Hz: where each sweep starts. Low, so the resting tone is dark and nasal.\n- FX 1 Mood Filter: Depth 0 · 0 %: the effect’s LFO does nothing.\n- FX 1 Mood Filter: Mix 80 · 80 %: keeps a little dry piano under the wah.\n- Listen for: a honky, nasal piano that does not move yet.",
+          "why": "The FX engine is the DeepMind’s built-in effects processor, with four slots. A resonant band-pass filter in slot 1 will become the wah; for now its own LFO is switched off so it does not move.\n- Display page FX\n- FX edit page SLOT 1\n- FX parameter page 1-7: this only picks what the screen shows. The FX mode is INSERT.\n- FX slot 1 type MoodFilter: band-pass, keeping only a band of the tone.\n- FX 1 Mood Filter: Type BP\n- FX 1 Mood Filter: Resonance 50 · 50 %: a fairly strong peak, the vocal edge of the wah.\n- FX 1 Mood Filter: Base Freq 450 · 450 Hz: where each sweep starts. Low, so the resting tone is dark and nasal.\n- FX 1 Mood Filter: Depth 0 · 0 %: the effect’s LFO does nothing.\n- FX 1 Mood Filter: Mix 80 · 80 %: keeps a little dry piano under the wah.\n- Listen for: a honky, nasal piano that does not move yet.",
           "set": {
             "ui.page": "fx",
             "ui.fxSlot": "1",
@@ -13693,7 +13693,7 @@
         {
           "title": "A section",
           "module": "osc",
-          "why": "OSC 2 joins, and drift puts every voice slightly off.\n- Display page POLY EDIT\n- LEVEL (VCA) −2.5 · -7.5 dB: as loud as OSC 1.\n- LEVEL (osc 2) 10 · 0.0 dB: lowered, as chords on two oscillators add up.\n- OSC DRIFT 4 · 102: each voice wanders a little, like separate players.\n- Listen for: a wide, buzzing chord.",
+          "why": "OSC 2 joins, and drift puts every voice slightly off.\n- Display page POLY EDIT\n- LEVEL (VCA) −2.5 · -7.5 dB: lowered, as chords on two oscillators add up.\n- LEVEL (osc 2) 10 · 0.0 dB: as loud as OSC 1.\n- OSC DRIFT 4 · 102: each voice wanders a little, like separate players.\n- Listen for: a wide, buzzing chord.",
           "set": {
             "vca.level": -2.5,
             "osc2.level": 10,
@@ -13862,7 +13862,7 @@
         {
           "title": "A scoop into each note",
           "module": "osc",
-          "why": "The MOD envelope bends both oscillators for an instant at the start.\n- Display page OSC EDIT\n- Envelope select MOD envelope\n- LEVEL (VCA) −2 · -6.6 dB: OSC 2 joins.\n- LEVEL (osc 2) 9 · -4.8 dB: lowered, as chords on two oscillators add up.\n- OSC1 PMOD SRC MOD ENV: pitch mod from the MOD envelope.\n- PITCH MOD (osc 1) 0.6 · +0.1 st: a small bend.\n- A (MOD env attack) 0 · 1 ms\n- D (MOD env decay) 3.5 · 120 ms\n- S (MOD env sustain) 0 · 0 %: a quick dip.\n- Listen for: each chord scooping up into pitch.",
+          "why": "The MOD envelope bends both oscillators for an instant at the start.\n- Display page OSC EDIT\n- Envelope select MOD envelope\n- LEVEL (VCA) −2 · -6.6 dB: lowered, as chords on two oscillators add up.\n- LEVEL (osc 2) 9 · -4.8 dB: OSC 2 joins.\n- OSC1 PMOD SRC MOD ENV: pitch mod from the MOD envelope.\n- PITCH MOD (osc 1) 0.6 · +0.1 st: a small bend.\n- A (MOD env attack) 0 · 1 ms\n- D (MOD env decay) 3.5 · 120 ms\n- S (MOD env sustain) 0 · 0 %: a quick dip.\n- Listen for: each chord scooping up into pitch.",
           "set": {
             "vca.level": -2,
             "osc2.level": 9,
@@ -13952,7 +13952,7 @@
         {
           "title": "A section",
           "module": "osc",
-          "why": "OSC 2 joins, a few cents off.\n- Display page POLY EDIT\n- LEVEL (VCA) −3 · -8.4 dB: as loud as OSC 1.\n- LEVEL (osc 2) 10 · 0.0 dB: lowered, as chords on two oscillators add up.\n- OSC DRIFT 3 · 77: each voice wanders a little.\n- Listen for: a wide, bold tone.",
+          "why": "OSC 2 joins, a few cents off.\n- Display page POLY EDIT\n- LEVEL (VCA) −3 · -8.4 dB: lowered, as chords on two oscillators add up.\n- LEVEL (osc 2) 10 · 0.0 dB: as loud as OSC 1.\n- OSC DRIFT 3 · 77: each voice wanders a little.\n- Listen for: a wide, bold tone.",
           "set": {
             "vca.level": -3,
             "osc2.level": 10,

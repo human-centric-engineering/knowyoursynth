@@ -490,7 +490,7 @@
         {
           "title": "Sync VCO 2",
           "module": "osc",
-          "why": "Hear VCO 2 alone, synced to VCO 1 and tuned above it.\n- SYNC on: VCO 2 restarts with VCO 1\n- Mixer VCO 1 0 · 0 %: VCO 2 alone\n- Mixer VCO 2 1023 · 100 %\n- VCO 2 PITCH 700 · +700 cents: its pitch now sets the tone\n- Listen for: a hard, nasal tone at VCO 1’s pitch.",
+          "why": "Hear VCO 2 alone, synced to VCO 1 and tuned above it.\n- SYNC on: VCO 2 restarts with VCO 1\n- Mixer VCO 1 0 · 0 %\n- Mixer VCO 2 1023 · 100 %: VCO 2 alone\n- VCO 2 PITCH 700 · +700 cents: its pitch now sets the tone\n- Listen for: a hard, nasal tone at VCO 1’s pitch.",
           "set": {
             "vco2.sync": true,
             "mix.vco1": 0,
@@ -1326,7 +1326,7 @@
         {
           "title": "A pluck",
           "module": "env",
-          "why": "Close the filter and let the EG flick it, with no sustain.\n- CUTOFF 450 · 418 Hz\n- RESONANCE 350 · 34 %: dark and resonant\n- EG INT 45 · +45 %: a quick flick open\n- EG DECAY 400 · 83 ms\n- AMP EG DECAY 450 · 140 ms\n- AMP EG SUSTAIN 0 · 0 %\n- AMP EG RELEASE 380 · 68 ms: short notes\n- Listen for: a \"pew\" on every step.",
+          "why": "Close the filter and let the EG flick it, with no sustain.\n- CUTOFF 450 · 418 Hz\n- RESONANCE 350 · 34 %: dark and resonant\n- EG INT 45 · +45 %\n- EG DECAY 400 · 83 ms: a quick flick open\n- AMP EG DECAY 450 · 140 ms\n- AMP EG SUSTAIN 0 · 0 %\n- AMP EG RELEASE 380 · 68 ms: short notes\n- Listen for: a \"pew\" on every step.",
           "set": {
             "vcf.cutoff": 450,
             "vcf.resonance": 350,

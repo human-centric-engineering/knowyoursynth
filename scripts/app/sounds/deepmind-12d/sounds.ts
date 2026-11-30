@@ -789,7 +789,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A short, dark chord',
         module: 'filter',
-        why: 'The synth part of this sound is only a short, muffled chord; the echoes come later from the effects. Two detuned oscillators, a low filter and a quick filter envelope give a soft thud with a flick of brightness. How far that envelope opens the cutoff. Kept low for a dub chord.',
+        why: 'The synth part of this sound is only a short, muffled chord; the echoes come later from the effects. Two detuned oscillators, a low filter and a quick filter envelope give a soft thud with a flick of brightness.',
         set: {
           'osc1.saw': true,
           'osc2.level': 7,
@@ -809,8 +809,9 @@ export const SOUNDS: SoundSpec[] = [
             'OSC 1’s saw plus OSC 2 (the second oscillator) at −14.4 dB, a tenth of a semitone sharp, so each note is slightly thick.',
           'vcf.res':
             'the VCF (voltage-controlled filter, a low-pass) cuts most of the top; the resonance adds a slight hollow edge.',
-          'vcf.env':
+          'vcfEnv.release':
             'A, D, S and R (attack, decay, sustain, release) now set the filter envelope: an instant flick that falls back in about 110 ms.',
+          'vcf.env': 'how far that envelope opens the cutoff. Kept low for a dub chord.',
         },
         listen:
           'a dark chord with a small click of brightness at the start. Raise ENV and the stab gets harder.',
@@ -865,7 +866,7 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.delay.mix': 40,
         },
         notes: {
-          'ui.fxPart':
+          'ui.page':
             'opens the effects engine and shows slot 1’s first seven settings. These change the view, not the sound.',
           'fx1.type': 'loads the stereo delay.',
           'fx1.delay.tim':
@@ -910,7 +911,7 @@ export const SOUNDS: SoundSpec[] = [
           'fx2.chamberrev.dmp': 4000,
         },
         notes: {
-          'ui.fxPart': 'shows slot 2’s first settings.',
+          'ui.fxSlot': 'shows slot 2’s first settings.',
           'fx2.type': 'loads the chamber reverb.',
           'fx2.chamberrev.dcy': 'how long the room rings on. Longer blurs the stabs together.',
           'fx2.chamberrev.mix': 'how much room there is round the chords and echoes.',
@@ -1025,7 +1026,7 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.type': 'rotaryspkr',
         },
         notes: {
-          'ui.fxPart':
+          'ui.page':
             'opens the effects engine and shows slot 1. These change the view, not the sound.',
           'fx1.type': 'loads the rotary speaker. It starts on SLOW, so the rotors turn gently.',
         },
@@ -1130,7 +1131,7 @@ export const SOUNDS: SoundSpec[] = [
           'fx3.hallrev.mix': 45,
         },
         notes: {
-          'ui.fxPart': 'opens the effects engine at slot 3.',
+          'ui.page': 'opens the effects engine at slot 3.',
           'fx3.type': 'loads the hall reverb.',
           'fx3.hallrev.dcy': 'the longest this hall goes, so the tail hangs in the air.',
           'fx3.hallrev.siz':
@@ -1323,7 +1324,7 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.chorus.mix': 45,
         },
         notes: {
-          'ui.fxPart': 'opens the effects engine at slot 1. These change the view, not the sound.',
+          'ui.page': 'opens the effects engine at slot 1. These change the view, not the sound.',
           'fx1.type':
             'loads the stereo chorus, which copies the sound and moves the copy’s pitch slightly.',
           'fx1.chorus.spd': 'slow, a gentle shimmer rather than a warble.',
@@ -1462,7 +1463,7 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.chorus.mix': 50,
         },
         notes: {
-          'ui.fxPart': 'opens the effects engine at slot 1.',
+          'ui.page': 'opens the effects engine at slot 1.',
           'fx1.type': 'loads the stereo chorus.',
           'fx1.chorus.spd': 'how fast the copy’s pitch moves. Faster turns into a warble.',
           'fx1.chorus.wdr':
@@ -1538,7 +1539,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Make it ring',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter, a low-pass) adds a resonant ring that moves with the note, and a quick filter envelope makes it ping. A small push from that envelope.',
+        why: 'The VCF (voltage-controlled filter, a low-pass) adds a resonant ring that moves with the note, and a quick filter envelope makes it ping.',
         set: {
           'vcf.freq': 5.5,
           'vcf.res': 5,
@@ -1556,8 +1557,9 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res':
             'resonance, a boost at the cutoff. This is the ring: more sounds more like metal, less like a plucked string.',
           'vcf.kybd': 'strong keyboard tracking, so the ring follows the note up the keyboard.',
-          'vcf.env':
+          'vcfEnv.release':
             'with Envelope select on VCF, the A, D, S and R faders (attack, decay, sustain, release) make the filter jump open and drop back in under a tenth of a second.',
+          'vcf.env': 'a small push from that envelope.',
         },
         listen:
           'a short ping at the start of each note with a ringing edge. Lower RES to 2 and it turns dull.',
@@ -1622,7 +1624,7 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.platerev.mix': 20,
         },
         notes: {
-          'ui.fxPart': 'opens the effects engine at slot 1. These change the view, not the sound.',
+          'ui.page': 'opens the effects engine at slot 1. These change the view, not the sound.',
           'fx1.type': 'loads the plate reverb.',
           'fx1.platerev.mix':
             'low, so the notes stay clear and close. Higher pushes them further back.',
@@ -1910,7 +1912,7 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.chorus.mix': 55,
         },
         notes: {
-          'ui.fxPart': 'opens the effects engine at slot 1. These change the view, not the sound.',
+          'ui.page': 'opens the effects engine at slot 1. These change the view, not the sound.',
           'fx1.type': 'loads the stereo chorus.',
           'fx1.chorus.spd': 'faster than a gentle chorus, so it adds a warble.',
           'fx1.chorus.wdr':
@@ -2055,7 +2057,7 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.chorus.mix': 50,
         },
         notes: {
-          'ui.fxPart': 'opens the effects engine at slot 1. These change the view, not the sound.',
+          'ui.page': 'opens the effects engine at slot 1. These change the view, not the sound.',
           'fx1.type': 'loads the stereo chorus.',
           'fx1.chorus.spd': 'slow, so it shimmers rather than warbles.',
           'fx1.chorus.wdr': 'fairly deep; how far each side’s pitch wobbles.',
@@ -2185,7 +2187,7 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.delay.mix': 30,
         },
         notes: {
-          'ui.fxPart': 'opens the effects engine at slot 1.',
+          'ui.page': 'opens the effects engine at slot 1.',
           'fx1.type': 'loads the stereo delay.',
           'fx1.delay.mod':
             'ping-pong, so the echoes bounce left and right. ST keeps each side to itself.',
@@ -2341,7 +2343,7 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.chorus.mix': 40,
         },
         notes: {
-          'ui.fxPart': 'opens the effects engine at slot 1. These change the view, not the sound.',
+          'ui.page': 'opens the effects engine at slot 1. These change the view, not the sound.',
           'fx1.type': 'loads the stereo chorus.',
           'fx1.chorus.spd': 'slow, so it spreads rather than wobbles.',
           'fx1.chorus.mix': 'some width without blurring the notes.',
@@ -2488,7 +2490,7 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.delay.mix': 22,
         },
         notes: {
-          'ui.fxPart': 'opens the effects engine at slot 1. These change the view, not the sound.',
+          'ui.page': 'opens the effects engine at slot 1. These change the view, not the sound.',
           'fx1.type': 'loads the stereo delay.',
           'fx1.delay.tim':
             'the gap before each echo, exactly three sixteenth steps at 128 BPM, so each repeat lands on a later note.',
@@ -2651,7 +2653,7 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.platerev.mix': 22,
         },
         notes: {
-          'ui.fxPart': 'opens the effects engine at slot 1. These change the view, not the sound.',
+          'ui.page': 'opens the effects engine at slot 1. These change the view, not the sound.',
           'fx1.type': 'loads the plate reverb.',
           'fx1.platerev.dcy': 'short, so the tail is gone before the next stab.',
           'fx1.platerev.mix': 'low, so the stabs stay up front. Higher pushes them back.',
@@ -2904,7 +2906,7 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.chorus.mix': 50,
         },
         notes: {
-          'ui.fxPart': 'opens the effects engine at slot 1. These change the view, not the sound.',
+          'ui.page': 'opens the effects engine at slot 1. These change the view, not the sound.',
           'fx1.type': 'loads the stereo chorus, which copies the sound and moves the copy’s pitch.',
           'fx1.chorus.spd': 'close to the Juno-60’s slower setting.',
           'fx1.chorus.wdr': 'a medium depth of pitch wobble on each side.',
@@ -3044,7 +3046,7 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.delay.mix': 28,
         },
         notes: {
-          'ui.fxPart': 'opens the effects engine at slot 1. These change the view, not the sound.',
+          'ui.page': 'opens the effects engine at slot 1. These change the view, not the sound.',
           'fx1.type': 'loads the stereo delay.',
           'fx1.delay.tim': 'an eighth note at 112 BPM.',
           'fx1.delay.mix': 'the echoes sit under the dry chords.',
@@ -3175,7 +3177,7 @@ export const SOUNDS: SoundSpec[] = [
           'fx1.hallrev.mix': 40,
         },
         notes: {
-          'ui.fxPart': 'opens the effects engine at slot 1. These change the view, not the sound.',
+          'ui.page': 'opens the effects engine at slot 1. These change the view, not the sound.',
           'fx1.type': 'loads the hall reverb.',
           'fx1.hallrev.dcy': 'a long tail that blends the gusts together.',
           'fx1.hallrev.mix': 'a good share of reverb, so the wind sits further back.',
@@ -11119,7 +11121,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'ui.fxPart': 'this only picks what the screen shows. The FX mode is INSERT.',
-          'fx1.moodfilter.typ': 'band-pass, which keeps only a band around the cutoff.',
+          'fx1.type': 'band-pass, which keeps only a band around the cutoff.',
           'fx1.moodfilter.res': 'a strong peak. Lower is a plain filter sweep.',
           'fx1.moodfilter.frq':
             'where the sweep starts. Low is "oo", higher towards "ah" and "ee".',
@@ -12103,7 +12105,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'ui.fxPart': 'this only picks what the screen shows. The FX mode is INSERT.',
-          'fx1.moodfilter.typ': 'band-pass, keeping only a band of the tone.',
+          'fx1.type': 'band-pass, keeping only a band of the tone.',
           'fx1.moodfilter.res': 'a fairly strong peak, the vocal edge of the wah.',
           'fx1.moodfilter.frq':
             'where each sweep starts. Low, so the resting tone is dark and nasal.',
@@ -18427,9 +18429,9 @@ export const SOUNDS: SoundSpec[] = [
           'voice.drift': 4,
         },
         notes: {
-          'vca.level': 'as loud as OSC 1.',
+          'osc2.level': 'as loud as OSC 1.',
           'voice.drift': 'each voice wanders a little, like separate players.',
-          'osc2.level': 'lowered, as chords on two oscillators add up.',
+          'vca.level': 'lowered, as chords on two oscillators add up.',
         },
         listen: 'a wide, buzzing chord.',
       },
@@ -18631,11 +18633,11 @@ export const SOUNDS: SoundSpec[] = [
           'modEnv.sustain': 0,
         },
         notes: {
-          'vca.level': 'OSC 2 joins.',
+          'osc2.level': 'OSC 2 joins.',
           'osc1.pmSrc': 'pitch mod from the MOD envelope.',
           'osc1.pitchMod': 'a small bend.',
           'modEnv.sustain': 'a quick dip.',
-          'osc2.level': 'lowered, as chords on two oscillators add up.',
+          'vca.level': 'lowered, as chords on two oscillators add up.',
         },
         listen: 'each chord scooping up into pitch.',
       },
@@ -18734,9 +18736,9 @@ export const SOUNDS: SoundSpec[] = [
           'voice.drift': 3,
         },
         notes: {
-          'vca.level': 'as loud as OSC 1.',
+          'osc2.level': 'as loud as OSC 1.',
           'voice.drift': 'each voice wanders a little.',
-          'osc2.level': 'lowered, as chords on two oscillators add up.',
+          'vca.level': 'lowered, as chords on two oscillators add up.',
         },
         listen: 'a wide, bold tone.',
       },

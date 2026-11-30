@@ -86,6 +86,13 @@ describe('splitNote', () => {
       note: 'DDS 2 an octave up',
     });
   });
+  it('keeps a readout’s range or choice in its head (−2 to +2, C2 to C4)', () => {
+    expect(splitNote('KEY RANGE: \u22122 to +2')).toEqual({
+      head: 'KEY RANGE: \u22122 to +2',
+      note: '',
+    });
+    expect(splitNote('SPLIT: C2 to C4')).toEqual({ head: 'SPLIT: C2 to C4', note: '' });
+  });
   it('leaves a line with no note whole', () => {
     expect(splitNote('CUTOFF 3.5 · 224 Hz')).toEqual({ head: 'CUTOFF 3.5 · 224 Hz', note: '' });
   });
@@ -464,6 +471,44 @@ describe('toStepSpec', () => {
     const { spec, moved } = toStepSpec(t5, st, at(t5, st));
     expect(moved).toEqual(['ENV 1 DEST (on the display): Osc 1 Freq.']);
     expect(spec.why).toBe('Dest. ENV 1 DEST (on the display): Osc 1 Freq.');
+  });
+
+  it('pins a line naming one envelope to that envelope, not the other’s control of the same name', () => {
+    const p8 = defOf('pro-800');
+    const st: PresetStep = {
+      title: 'Envs',
+      module: 'env',
+      why: 'Envs.\n- Filter ATTACK 0, DECAY 610 ms: the sweep slides down.\n- Amplifier RELEASE 130 ms: a short tail.',
+      set: { 'fenv.attack': 0, 'fenv.decay': 6, 'aenv.attack': 0, 'aenv.release': 4.5 },
+    };
+    const notes = toStepSpec(p8, st, at(p8, st)).spec.notes ?? {};
+    expect(notes['fenv.decay']).toBe('the sweep slides down.');
+    expect(notes['aenv.release']).toBe('a short tail.');
+  });
+
+  it('takes a control’s own name-and-position line before an earlier one that only has the word', () => {
+    // the DeepMind's ENV is `ENV 3.5`, not the `VCF env A 0, D 3.4` line above it
+    const dm = defOf('deepmind-12d');
+    const st: PresetStep = {
+      title: 'Env',
+      module: 'filter',
+      why: 'Env.\n- VCF env A 0, D 3.4: a flick.\n- ENV 3.5: how far it opens.',
+      set: { 'vcf.env': 3.5, 'vcfEnv.attack': 0, 'vcfEnv.decay': 3.4 },
+    };
+    const notes = toStepSpec(dm, st, at(dm, st)).spec.notes ?? {};
+    expect(notes['vcf.env']).toBe('how far it opens.');
+  });
+
+  it('drops a note as a repeat only when it is the setting exactly', () => {
+    const t5 = defOf('take-5');
+    const st: PresetStep = {
+      title: 'Dest',
+      module: 'env',
+      why: 'Dest.\n- ENV 1 DEST: Osc 1.',
+      set: { 'env1.dest': 'osc1' },
+    };
+    // `Osc 1` is not the whole setting (Osc 1 Freq): it is kept
+    expect(toStepSpec(t5, st, at(t5, st)).spec.notes).toEqual({ 'env1.dest': 'Osc 1.' });
   });
 
   it('takes prose that opens with A for prose, not a shorthand label', () => {
