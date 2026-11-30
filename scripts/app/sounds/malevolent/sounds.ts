@@ -237,7 +237,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Every wave',
         module: 'osc',
-        why: 'All three buttons on both VCOs: each sends its saw, triangle and pulse together.',
+        why: 'All three buttons on both VCOs: each sends its saw, triangle and pulse together. VCO 1 SAW, TRIANGLE and PULSE lit, LEVEL 6.',
         set: {
           'vco1.tri': true,
           'vco1.pulse': true,
@@ -329,7 +329,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two saws',
         module: 'osc',
-        why: 'VCO 1 and VCO 2 on their saws, VCO 2 an octave up.',
+        why: 'VCO 1 and VCO 2 on their saws, VCO 2 an octave up. VCO 1 SAW lit, LEVEL 7.',
         set: {
           'vco1.level': 7,
           'vco2.saw': true,
@@ -422,7 +422,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Saws and triangles, low',
         module: 'osc',
-        why: 'Both VCOs on their saw and triangle, two octaves down.',
+        why: 'Both VCOs on their saw and triangle, two octaves down. VCO 1 SAW and TRIANGLE lit, LEVEL 7, COARSE 2.5.',
         set: {
           'vco1.tri': true,
           'vco1.level': 7,
@@ -508,7 +508,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Three waves',
         module: 'osc',
-        why: 'VCO 1 sends its saw and triangle, VCO 2 its saw, a touch sharp.',
+        why: 'VCO 1 sends its saw and triangle, VCO 2 its saw, a touch sharp. VCO 1 SAW and TRIANGLE lit, LEVEL 7.',
         set: {
           'vco1.tri': true,
           'vco1.level': 7,
@@ -578,7 +578,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Three waves',
         module: 'osc',
-        why: 'VCO 1 sends its saw and triangle, VCO 2 its saw, a touch sharp.',
+        why: 'VCO 1 sends its saw and triangle, VCO 2 its saw, a touch sharp. VCO 1 SAW and TRIANGLE lit, LEVEL 7.',
         set: {
           'vco1.tri': true,
           'vco1.level': 7,
@@ -1382,7 +1382,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two saws',
         module: 'osc',
-        why: '',
+        why: 'VCO 1 SAW lit, LEVEL 7.',
         set: {
           'vco1.level': 7,
           'vco2.saw': true,

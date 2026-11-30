@@ -204,7 +204,7 @@
         {
           "title": "Every wave",
           "module": "osc",
-          "why": "All three buttons on both VCOs: each sends its saw, triangle and pulse together.\n- VCO 1 triangle button lit\n- VCO 1 pulse button lit\n- VCO 1 LEVEL 6\n- VCO 2 sawtooth button lit\n- VCO 2 triangle button lit\n- VCO 2 pulse button lit\n- VCO 2 LEVEL 6\n- VCO 2 FINE 5.3 · +0.1 st: a little sharp, so the two phase.\n- Listen for: a thick, phasing tone.",
+          "why": "All three buttons on both VCOs: each sends its saw, triangle and pulse together. VCO 1 SAW, TRIANGLE and PULSE lit, LEVEL 6.\n- VCO 1 triangle button lit\n- VCO 1 pulse button lit\n- VCO 1 LEVEL 6\n- VCO 2 sawtooth button lit\n- VCO 2 triangle button lit\n- VCO 2 pulse button lit\n- VCO 2 LEVEL 6\n- VCO 2 FINE 5.3 · +0.1 st: a little sharp, so the two phase.\n- Listen for: a thick, phasing tone.",
           "set": {
             "vco1.tri": true,
             "vco1.pulse": true,
@@ -290,7 +290,7 @@
         {
           "title": "Two saws",
           "module": "osc",
-          "why": "VCO 1 and VCO 2 on their saws, VCO 2 an octave up.\n- VCO 1 LEVEL 7\n- VCO 2 sawtooth button lit\n- VCO 2 LEVEL 5\n- VCO 2 COARSE 6.25 · +12 st\n- Listen for: a bright, buzzy octave.",
+          "why": "VCO 1 and VCO 2 on their saws, VCO 2 an octave up. VCO 1 SAW lit, LEVEL 7.\n- VCO 1 LEVEL 7\n- VCO 2 sawtooth button lit\n- VCO 2 LEVEL 5\n- VCO 2 COARSE 6.25 · +12 st\n- Listen for: a bright, buzzy octave.",
           "set": {
             "vco1.level": 7,
             "vco2.saw": true,
@@ -377,7 +377,7 @@
         {
           "title": "Saws and triangles, low",
           "module": "osc",
-          "why": "Both VCOs on their saw and triangle, two octaves down.\n- VCO 1 triangle button lit\n- VCO 1 LEVEL 7\n- VCO 1 COARSE 2.5 · -24 st\n- VCO 2 sawtooth button lit\n- VCO 2 triangle button lit\n- VCO 2 LEVEL 7\n- VCO 2 COARSE 2.5 · -24 st\n- VCO 2 FINE 5.2 · 0 st\n- Listen for: a big, slightly beating bass.",
+          "why": "Both VCOs on their saw and triangle, two octaves down. VCO 1 SAW and TRIANGLE lit, LEVEL 7, COARSE 2.5.\n- VCO 1 triangle button lit\n- VCO 1 LEVEL 7\n- VCO 1 COARSE 2.5 · -24 st\n- VCO 2 sawtooth button lit\n- VCO 2 triangle button lit\n- VCO 2 LEVEL 7\n- VCO 2 COARSE 2.5 · -24 st\n- VCO 2 FINE 5.2 · 0 st\n- Listen for: a big, slightly beating bass.",
           "set": {
             "vco1.tri": true,
             "vco1.level": 7,
@@ -458,7 +458,7 @@
         {
           "title": "Three waves",
           "module": "osc",
-          "why": "VCO 1 sends its saw and triangle, VCO 2 its saw, a touch sharp.\n- VCO 1 triangle button lit\n- VCO 1 LEVEL 7\n- VCO 2 sawtooth button lit\n- VCO 2 LEVEL 6\n- VCO 2 FINE 5.4 · +0.1 st\n- Listen for: a full, gently beating tone.",
+          "why": "VCO 1 sends its saw and triangle, VCO 2 its saw, a touch sharp. VCO 1 SAW and TRIANGLE lit, LEVEL 7.\n- VCO 1 triangle button lit\n- VCO 1 LEVEL 7\n- VCO 2 sawtooth button lit\n- VCO 2 LEVEL 6\n- VCO 2 FINE 5.4 · +0.1 st\n- Listen for: a full, gently beating tone.",
           "set": {
             "vco1.tri": true,
             "vco1.level": 7,
@@ -527,7 +527,7 @@
         {
           "title": "Three waves",
           "module": "osc",
-          "why": "VCO 1 sends its saw and triangle, VCO 2 its saw, a touch sharp.\n- VCO 1 triangle button lit\n- VCO 1 LEVEL 7\n- VCO 2 sawtooth button lit\n- VCO 2 LEVEL 6\n- VCO 2 FINE 5.4 · +0.1 st\n- Listen for: a full, gently beating tone.",
+          "why": "VCO 1 sends its saw and triangle, VCO 2 its saw, a touch sharp. VCO 1 SAW and TRIANGLE lit, LEVEL 7.\n- VCO 1 triangle button lit\n- VCO 1 LEVEL 7\n- VCO 2 sawtooth button lit\n- VCO 2 LEVEL 6\n- VCO 2 FINE 5.4 · +0.1 st\n- Listen for: a full, gently beating tone.",
           "set": {
             "vco1.tri": true,
             "vco1.level": 7,
@@ -1279,7 +1279,7 @@
         {
           "title": "Two saws",
           "module": "osc",
-          "why": "- VCO 1 LEVEL 7\n- VCO 2 sawtooth button lit\n- VCO 2 LEVEL 7\n- VCO 2 FINE 5.3 · +0.1 st\n- Listen for: a thick, bright tone.",
+          "why": "VCO 1 SAW lit, LEVEL 7.\n- VCO 1 LEVEL 7\n- VCO 2 sawtooth button lit\n- VCO 2 LEVEL 7\n- VCO 2 FINE 5.3 · +0.1 st\n- Listen for: a thick, bright tone.",
           "set": {
             "vco1.level": 7,
             "vco2.saw": true,

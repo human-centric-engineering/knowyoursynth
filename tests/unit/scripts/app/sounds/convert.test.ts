@@ -693,9 +693,55 @@ describe('toStepSpec', () => {
       why: 'Hats.\n- CH 2 SWEEP OFF: noise has no pitch to sweep.',
       set: { 'ch2.sweep': 'off', 'ch1.sweep': 'down' },
     };
-    expect(toStepSpec(sy, st, at(sy, st)).spec.notes).toEqual({
-      'ch2.sweep': 'noise has no pitch to sweep.',
+    const { spec, moved } = toStepSpec(sy, st, at(sy, st));
+    expect(spec.notes).toEqual({ 'ch2.sweep': 'noise has no pitch to sweep.' });
+    expect(moved).toEqual([]);
+    // channel 1's SWEEP by its bracketed name, in a step that sets only channel 2's, is the hand's instruction
+    const other: PresetStep = {
+      title: 'Hats',
+      module: 'osc',
+      why: 'Hats.\n- SWEEP (channel 1) Down',
+      set: { 'ch2.sweep': 'off' },
+    };
+    expect(toStepSpec(sy, other, at(sy, other)).moved).toEqual(['SWEEP (channel 1) Down']);
+  });
+
+  it('keeps an unset control the hand names by its section and id (`VCO 1 SAW lit`)', () => {
+    const mal = defOf('malevolent');
+    const st: PresetStep = {
+      title: 'Saws',
+      module: 'osc',
+      why: 'Saws.\n- VCO 1 SAW lit, LEVEL 7.',
+      set: { 'vco1.level': 7, 'vco2.saw': true },
+    };
+    expect(toStepSpec(mal, st, at(mal, st)).moved).toEqual(['VCO 1 SAW lit, LEVEL 7.']);
+  });
+
+  it('gives a second readout’s note in a line to its own control, by its name without brackets', () => {
+    const mantis = defOf('mantis');
+    const st: PresetStep = {
+      title: 'Clock',
+      module: 'arp',
+      why: 'Clock.\n- SYNC 7.5: sixteenths. BPM 5.11: about 100 BPM.',
+      set: { 'arp.sync': 7.5, 'arp.bpm': 5.11 },
+    };
+    expect(toStepSpec(mantis, st, at(mantis, st)).spec.notes).toEqual({
+      'arp.sync': 'sixteenths.',
+      'arp.bpm': 'about 100 BPM.',
     });
+  });
+
+  it('does not read the start of the step’s own position as another one (`Up` of `Up-Down`)', () => {
+    const crema = defOf('crema');
+    const st: PresetStep = {
+      title: 'Arp',
+      module: 'mode',
+      why: 'Arp.\n- Arp Play Direction Up-Down: back and forth.',
+      set: { 'arp.direction': 'up_down' },
+    };
+    const { spec, moved } = toStepSpec(crema, st, at(crema, st));
+    expect(moved).toEqual([]);
+    expect(spec.notes).toEqual({ 'arp.direction': 'back and forth.' });
   });
 
   it('keeps a line’s note on the control it names in full, not the last one before the colon', () => {

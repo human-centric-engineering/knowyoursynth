@@ -125,7 +125,13 @@ function nameGroups(def: SynthDef, id: string): string[][] {
     def.controls.filter((x) => x.label?.replace(/\s*\n\s*/g, ' ').toLowerCase() === label).length >
       1
   ) {
-    const section = (id.split('.')[0] ?? '').replace(/([a-zA-Z])(\d)/g, '$1 $2').toLowerCase();
+    const section = id
+      .split('.')
+      .slice(0, -1)
+      .join(' ')
+      .replace(/([a-z])([A-Z])/g, '$1 $2')
+      .replace(/([a-zA-Z])(\d)/g, '$1 $2')
+      .toLowerCase();
     const bracket = /\(([^)]+)\)\s*$/.exec(c?.name ?? '')?.[1]?.toLowerCase();
     for (const q of [section, bracket])
       if (q && !printed.includes(`${q} ${label}`)) printed.push(`${q} ${label}`);
@@ -167,7 +173,16 @@ function ownPhrases(def: SynthDef, id: string): string[] {
   if (!m) phrases.set(def, (m = new Map<string, string[]>()));
   let got = m.get(id);
   if (!got) {
-    got = nameGroups(def, id)[0].flatMap((n) => {
+    // and the id as the hand writes it, its section and its last part (`VCO 1 SAW` of `vco1.saw`)
+    const parts = id.split('.').map((p) =>
+      p
+        .replace(/([a-z])([A-Z])/g, '$1 $2')
+        .replace(/([a-zA-Z])(\d)/g, '$1 $2')
+        .replace(/[_-]/g, ' ')
+        .toLowerCase()
+    );
+    const byId = parts.length > 1 ? [parts.join(' ')] : [];
+    got = [...nameGroups(def, id)[0], ...byId].flatMap((n) => {
       const w = n.split(' ');
       return w
         .flatMap((_, i) => w.slice(i).map((__, j) => w.slice(i, i + j + 1).join(' ')))
@@ -742,11 +757,10 @@ export function toStepSpec(
   // the set controls' sections (`contour` of `contour.sustain`): a word for them, not for a control of their own
   const sections = new Set(ids.map((id) => (id.split('.')[0] ?? '').toLowerCase()));
   const aboutOthers = (head: string): boolean => {
-    // the line's own words: not a readout's figure after its ` · ` (`feedback 4.0`), nor a bracket
-    const h = head
-      .split(/\s+·\s+/)[0]
-      .replace(/\([^)]*\)/g, ' ')
-      .toLowerCase();
+    // the line's own words: not a readout's figure after its ` · ` (`feedback 4.0`), nor a bracket; an unset
+    // control's bracketed name (`SWEEP (channel 1)`) is looked for with its brackets
+    const withBrackets = head.split(/\s+·\s+/)[0].toLowerCase();
+    const h = withBrackets.replace(/\([^)]*\)/g, ' ');
     // by any run of its name's words no other control's name has (`ATTACK` of `Trapezoid ATTACK`, `DELAY / REVERB` of
     // `DELAY / REVERB switch`)
     const unset = def.controls.some(
@@ -756,7 +770,7 @@ export function toStepSpec(
           (n) =>
             !setNames.some((m) => m.includes(n)) &&
             !n.split(' ').every((w) => sections.has(w)) &&
-            hasWords(h, n)
+            (hasWords(h, n) || hasWords(withBrackets, n))
         )
     );
     if (unset) return true;
@@ -773,7 +787,9 @@ export function toStepSpec(
       });
       // each position as the panel prints it (an option drawn with no label of its own by its name: `LINES DETAILS`)
       const shownOf = (v: string | number) => formatValue(c, v, values ?? {}).toLowerCase();
-      const ownShown = shownOf(st.set?.[id] as string | number);
+      const set = st.set?.[id];
+      if (typeof set !== 'string' && typeof set !== 'number') return false;
+      const ownShown = shownOf(set);
       return (c.options ?? []).some((o) => {
         if (String(o.v) === at) return false;
         const shown = shownOf(o.v);
@@ -817,8 +833,11 @@ export function toStepSpec(
     // none or several (two oscillators' SHAPE 5)
     const saidBy = (part: string): string | undefined => {
       if (!/\d/.test(part)) return undefined;
+      // the readout, its name and position alone, and either with its name's brackets taken off (`TEMPO BPM 5.11`)
       const hits = readouts.filter(([r]) =>
-        [r, r.split(' · ')[0]].some((x) => x === part || x.endsWith(` ${part}`))
+        [r, r.split(' · ')[0]]
+          .flatMap((x) => [x, x.replace(/[()]/g, '')])
+          .some((x) => x === part || x.endsWith(` ${part}`))
       );
       return hits.length === 1 ? hits[0][1] : undefined;
     };
