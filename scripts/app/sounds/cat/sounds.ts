@@ -2925,7 +2925,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A slow drift in pitch',
         module: 'mod',
-        why: 'A very slow LFO (low-frequency oscillator) moves only VCO 2’s pitch, by a fraction of a semitone, so the interval slowly goes in and out of tune like worn tape.',
+        why: 'A very slow LFO (low-frequency oscillator) moves only VCO 2’s pitch, by a fraction of a semitone, so the interval slowly goes in and out of tune like worn tape. How far the lower note drifts. A little sounds like worn tape; much more sounds seasick.',
         set: {
           'vco2.mod1Src': 'sine',
           'vco2.mod1Depth': 1.2,
@@ -2934,8 +2934,6 @@ export const SOUNDS: SoundSpec[] = [
           'lfo.delay': 0,
         },
         notes: {
-          'vco2.mod1Depth':
-            'how far the lower note drifts. A little sounds like worn tape; much more sounds seasick.',
           'vco1.mod1Depth': 'VCO 1 stays steady, so the two notes pull apart and back.',
           'lfo.rate':
             'about one cycle every four seconds. Faster turns it into an ordinary vibrato.',
@@ -3102,7 +3100,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A slight shimmer',
         module: 'lfo',
-        why: 'A very small, late vibrato on VCO 1 only, so long upper notes move a little while the drone stays still.',
+        why: 'A very small, late vibrato on VCO 1 only, so long upper notes move a little while the drone stays still. A slight shimmer from the LFO (low-frequency oscillator). Keep it small; a steel is held steady.',
         set: {
           'vco1.mod1Src': 'sine',
           'vco1.mod1Depth': 0.8,
@@ -3111,8 +3109,6 @@ export const SOUNDS: SoundSpec[] = [
           'lfo.delay': 3,
         },
         notes: {
-          'vco1.mod1Depth':
-            'a slight shimmer from the LFO (low-frequency oscillator). Keep it small; a steel is held steady.',
           'vco2.mod1Depth': 'the drone stays still.',
           'lfo.rate': 'a slow, gentle movement.',
           'lfo.delay': 'it only fades in on notes held for a second or more.',
@@ -3218,7 +3214,7 @@ export const SOUNDS: SoundSpec[] = [
           'adsr.release': 2.5,
         },
         notes: {
-          'vcf.kbd': 'a resonant filter flicked open on each note.',
+          'vcf.mod2Depth': 'a resonant filter flicked open on each note.',
         },
         listen: 'a bubbly, rubbery groove with a squeaky answer.',
       },
@@ -4580,7 +4576,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.mod1Depth': 1.5,
         },
         notes: {
-          'lfo.rate': 'a fast, subtle flutter on the cutoff.',
+          'vcf.mod1Depth': 'a fast, subtle flutter on the cutoff.',
         },
         listen: 'a deep, hypnotic, fluttering bass.',
       },
@@ -5624,7 +5620,7 @@ export const SOUNDS: SoundSpec[] = [
           'out.volume': 10,
         },
         notes: {
-          'lfo.rate': 'a fast square on the cutoff.',
+          'vcf.mod1Depth': 'a fast square on the cutoff.',
         },
         listen: 'a stiff, buzzing machine voice.',
       },
@@ -6289,7 +6285,7 @@ export const SOUNDS: SoundSpec[] = [
           'out.volume': 10,
         },
         notes: {
-          'vcf.kbd': 'the AR envelope, not the ADSR, sweeps the filter.',
+          'vcf.mod2Depth': 'the AR envelope, not the ADSR, sweeps the filter.',
           'ar.attack': 'a breath-like rise.',
         },
         listen: 'each note blowing open like a breath.',
@@ -11138,7 +11134,7 @@ export const SOUNDS: SoundSpec[] = [
           'out.volume': 9,
         },
         notes: {
-          'lfo.rate': 'the square flips the pitch up and down.',
+          'vco1.mod1Depth': 'the square flips the pitch up and down.',
         },
         listen: '"brrring... brrring".',
       },
