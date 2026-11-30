@@ -34,7 +34,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Switch the arpeggio on',
         module: 'mode',
-        why: 'The arpeggio turns a held chord into single notes. On the Jupiter-4 its speed comes from the trigger generator in the MODIFIER section. TRIG RATE 7.5 (9.3 steps a second)',
+        why: 'The arpeggio turns a held chord into single notes. On the Jupiter-4 its speed comes from the trigger generator in the MODIFIER section.',
         set: {
           'kbd.arpMode': 'up',
           'trig.rate': 7.5,
@@ -1280,7 +1280,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'LFO at audio rate',
         module: 'lfo',
-        why: 'An LFO this fast no longer wobbles the pitch; it adds new frequencies to the tone. LFO RATE 9.6 (63 Hz), WAVE FORM sine.',
+        why: 'An LFO this fast no longer wobbles the pitch; it adds new frequencies to the tone.',
         set: {
           'lfo.rate': 9.6,
           'vco.lfoMod': 4.5,
@@ -1354,7 +1354,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Random order, held',
         module: 'mode',
-        why: 'RANDOM picks the next held note at random each step, and HOLD keeps the pattern running after you let go. TRIG RATE 7 (7.7 steps a second).',
+        why: 'RANDOM picks the next held note at random each step, and HOLD keeps the pattern running after you let go.',
         set: {
           'kbd.arpMode': 'random',
           'kbd.hold': true,
@@ -1581,7 +1581,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bubble',
         module: 'mode',
-        why: 'Arpeggio UP, the trigger rate at sixteenths. Trigger rate 7 · 7.61 Hz · 114 BPM.',
+        why: 'Arpeggio UP, the trigger rate at sixteenths.',
         set: {
           'kbd.arpMode': 'up',
           'trig.rate': 6.96,
@@ -1895,7 +1895,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Waiting vibrato',
         module: 'lfo',
-        why: 'The low-pass bright; LFO on the VCO with DELAY. LFO rate 6 · 5.48 Hz.',
+        why: 'The low-pass bright; LFO on the VCO with DELAY.',
         set: {
           'vcf.cutoff': 6.5,
           'vcf.res': 2,
@@ -2876,7 +2876,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Whistle',
         module: 'lfo',
-        why: 'The low-pass low with full key follow; LFO vibrato with DELAY. LFO rate 6 · 5.48 Hz.',
+        why: 'The low-pass low with full key follow; LFO vibrato with DELAY.',
         set: {
           'vcf.cutoff': 4,
           'vcf.res': 1,
@@ -3646,7 +3646,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Blown',
         module: 'filter',
-        why: 'The low-pass with resonance and a slow envelope attack; a wide vibrato with DELAY. LFO rate 6 · 5.48 Hz.',
+        why: 'The low-pass with resonance and a slow envelope attack; a wide vibrato with DELAY.',
         set: {
           'vcf.cutoff': 5,
           'vcf.res': 3,
@@ -5562,7 +5562,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Breathing',
         module: 'osc',
-        why: 'A pulse with PW MOD and the sub-oscillator. LFO rate 1 · 0.20 Hz.',
+        why: 'A pulse with PW MOD and the sub-oscillator.',
         set: {
           'vco.waveform': 'pulse',
           'vco.range': '8',
@@ -11896,7 +11896,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Lyrical',
         module: 'lfo',
-        why: 'The low-pass warm with a little resonance; LFO vibrato with DELAY. LFO rate 6 · 5.48 Hz.',
+        why: 'The low-pass warm with a little resonance; LFO vibrato with DELAY.',
         set: {
           'vcf.cutoff': 5.5,
           'vcf.res': 2,

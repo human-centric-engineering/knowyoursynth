@@ -152,7 +152,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Start the arpeggio',
         module: 'mode',
-        why: 'The arpeggio turns a held chord into a run of single notes. RATE 6.5 (7 notes a second)',
+        why: 'The arpeggio turns a held chord into a run of single notes.',
         set: {
           'arp.mode': 'up',
           'arp.range': 2,
@@ -1324,7 +1324,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Tremolo',
         module: 'amp',
-        why: 'The LFO dips the volume up and down. LFO RATE 6 (2.8 Hz), sine.',
+        why: 'The LFO dips the volume up and down.',
         set: {
           'vca.lfo': 2,
           'lfo.rate': 6,
@@ -1450,7 +1450,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Random over three octaves',
         module: 'mode',
-        why: 'RANDOM picks a held note at random on each step. MODE RANDOM, RANGE 3, RATE 7 (about 8 notes a second).',
+        why: 'RANDOM picks a held note at random on each step.',
         set: {
           'arp.mode': 'random',
           'arp.range': 3,

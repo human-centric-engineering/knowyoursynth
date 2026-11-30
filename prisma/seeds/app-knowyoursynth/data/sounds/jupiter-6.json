@@ -326,7 +326,7 @@
         {
           "title": "One note at a time, sliding",
           "module": "mode",
-          "why": "A lead plays one line, and a slide between notes sounds like a bent guitar string. PORTAMENTO lit, TIME 2.5 (0.10 s an octave)\n- SOLO lit: one note at a time; the last key wins.\n- PORTAMENTO lit: each note slides from the last.\n- Glide time 2.5 · 100 ms/oct\n- Listen for: overlapping notes slide into each other and the sweep starts again on each.",
+          "why": "A lead plays one line, and a slide between notes sounds like a bent guitar string.\n- SOLO lit: one note at a time; the last key wins.\n- PORTAMENTO lit: each note slides from the last.\n- Glide time 2.5 · 100 ms/oct\n- Listen for: overlapping notes slide into each other and the sweep starts again on each.",
           "set": {
             "voice.solo": true,
             "glide.porta": true,
@@ -468,7 +468,7 @@
         {
           "title": "Start the arpeggio",
           "module": "mode",
-          "why": "UP starts the arpeggio: hold a chord and its notes play one at a time from the bottom up. RATE 5.5 (5.9 notes a second)\n- Arpeggio up lit\n- Arpeggio rate 5.5 · 5.87 Hz (88 BPM): a quick, even run.\n- Arpeggio range 2 OCT: press until the 2 lamp lights, so the pattern climbs two octaves before it starts again.\n- Listen for: the pattern is there, but still a plain saw.",
+          "why": "UP starts the arpeggio: hold a chord and its notes play one at a time from the bottom up.\n- Arpeggio up lit\n- Arpeggio rate 5.5 · 5.87 Hz (88 BPM): a quick, even run.\n- Arpeggio range 2 OCT: press until the 2 lamp lights, so the pattern climbs two octaves before it starts again.\n- Listen for: the pattern is there, but still a plain saw.",
           "set": {
             "arp.up": true,
             "arp.rate": 5.5,
@@ -1269,7 +1269,7 @@
         {
           "title": "Polyphonic portamento",
           "module": "glide",
-          "why": "Every voice slides from its last note. PORTAMENTO lit, TIME 4 (0.26 s an octave). POLY-2 lit: on the hardware POLY-2 keeps a key on the same voice, which suits glide.\n- PORTAMENTO lit\n- Glide time 4 · 260 ms/oct\n- Assign mode POLY-2\n- Listen for: chords that bend into each other.",
+          "why": "Every voice slides from its last note. POLY-2 lit: on the hardware POLY-2 keeps a key on the same voice, which suits glide.\n- PORTAMENTO lit\n- Glide time 4 · 260 ms/oct\n- Assign mode POLY-2\n- Listen for: chords that bend into each other.",
           "set": {
             "glide.porta": true,
             "glide.time": 4,
@@ -1421,7 +1421,7 @@
         {
           "title": "Random steps",
           "module": "lfo",
-          "why": "LFO-1 RANDOM picks a new value each cycle. WAVEFORM RANDOM, RATE 5.5 (3 steps a second).\n- LFO-1 waveform Random\n- LFO-1 rate 5.5 · 2.96 Hz\n- VCF LFO depth 5 · 50 %: how far each step can move the cutoff.\n- ENV-2 attack 5 · 270 ms\n- ENV-2 decay 5 · 320 ms\n- ENV-2 sustain 10 · 100 %\n- ENV-2 release 7 · 1.5 s\n- Listen for: the whistle jumping about.",
+          "why": "LFO-1 RANDOM picks a new value each cycle.\n- LFO-1 waveform Random\n- LFO-1 rate 5.5 · 2.96 Hz\n- VCF LFO depth 5 · 50 %: how far each step can move the cutoff.\n- ENV-2 attack 5 · 270 ms\n- ENV-2 decay 5 · 320 ms\n- ENV-2 sustain 10 · 100 %\n- ENV-2 release 7 · 1.5 s\n- Listen for: the whistle jumping about.",
           "set": {
             "lfo.wave": "rnd",
             "lfo.rate": 5.5,
@@ -7158,7 +7158,7 @@
         {
           "title": "Sweep",
           "module": "mode",
-          "why": "UP over four octaves, fast. Arpeggio rate 7 · 9.61 Hz (144 BPM)\n- Arpeggio up lit\n- Arpeggio down off\n- Arpeggio range 4 OCT\n- Arpeggio rate 7.03 · 9.61 Hz (144 BPM)\n- Listen for: sweeps pouring up four octaves.",
+          "why": "UP over four octaves, fast.\n- Arpeggio up lit\n- Arpeggio down off\n- Arpeggio range 4 OCT\n- Arpeggio rate 7.03 · 9.61 Hz (144 BPM)\n- Listen for: sweeps pouring up four octaves.",
           "set": {
             "arp.up": true,
             "arp.down": false,
