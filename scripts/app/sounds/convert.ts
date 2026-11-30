@@ -8,7 +8,7 @@
  * The CLI is `convert-synth.ts`. See `.context/app/sound-specs.md`.
  */
 import type { ControlValues, Preset, PresetStep, SynthDef } from '@/lib/app/synths/contract';
-import { formatValue, presetState } from '@/lib/app/synths/lib/patch';
+import { displayName, formatValue, presetState } from '@/lib/app/synths/lib/patch';
 import { validatePreset } from '@/lib/app/synths/validate';
 import { z } from 'zod';
 import { readout, type SoundSpec, type StepSpec } from '@/scripts/app/sounds/lesson-writer';
@@ -257,8 +257,28 @@ function knownOf(def: SynthDef, id: string, v: unknown, values?: ControlValues):
   let shown = '';
   if (values && (typeof v === 'number' || typeof v === 'string' || typeof v === 'boolean'))
     shown = readout(def, id, v, values);
-  return [...namesOf(def, id), ...options, shown, id.replace(/[._-]/g, ' ')];
+  // and its name as the panel shows it (`CUTOFF FREQUENCY · lpf`), its hint spelled as the hand spells it
+  // (`Low-pass CUTOFF`)
+  const display = c ? displayName(def, c) : '';
+  const hints = words(display).flatMap((w) => HINT_WORDS[w] ?? []);
+  return [...namesOf(def, id), ...options, shown, id.replace(/[._-]/g, ' '), display, ...hints];
 }
+
+/** A display name's hint as the hand writes it: `lpf` is the low-pass, `mg` the modulation generator. */
+const HINT_WORDS: Record<string, string[] | undefined> = {
+  lpf: ['low', 'pass', 'lowpass'],
+  hpf: ['high', 'pass', 'highpass'],
+  bpf: ['band', 'pass', 'bandpass'],
+  vcf: ['filter'],
+  vca: ['amplifier'],
+  env: ['envelope'],
+  osc: ['oscillator'],
+  mg: ['modulation', 'generator'],
+  lfo: ['lfo'],
+  fmod: ['frequency', 'modulation'],
+  lpmod: ['low', 'pass', 'modulation'],
+  hpmod: ['high', 'pass', 'modulation'],
+};
 
 /** What a control's readout shows after its position (`500 ms` of `VCF A I 9 · 500 ms`), or '' without a `fmt`. */
 function shownOf(def: SynthDef, id: string, v: unknown, values?: ControlValues): string {
@@ -454,6 +474,9 @@ export function toStepSpec(
       l.startsWith('- Unplug ') ||
       l.startsWith('- Unplug: ') ||
       l.startsWith('- Cables: ') ||
+      l.startsWith('- Cable ') ||
+      l.startsWith('- Cord: ') ||
+      l.startsWith('- Cords: ') ||
       (pairs.length > 0 &&
         / to | from /.test(l) &&
         !leftover(splitNote(l).head, cableWords).length &&
@@ -467,7 +490,11 @@ export function toStepSpec(
       // the writer prints the cable again; what else the line says is kept
       // A list of cables (`Cables: A to B; C to D`, `Unplug (Default patch): …`) the writer prints again; what else it
       // says is kept. A Patch line's note is the hand's, always kept, with the cable it is about.
-      const list = l.startsWith('- Cables: ') || l.startsWith('- Unplug');
+      const list =
+        l.startsWith('- Cables: ') ||
+        l.startsWith('- Cord: ') ||
+        l.startsWith('- Cords: ') ||
+        l.startsWith('- Unplug');
       const says = (t: string) => leftover(t, cableWords).length > 0 || /\d+\s*%/.test(t);
       if (!note) {
         if (says(head)) move(head.slice(2));
