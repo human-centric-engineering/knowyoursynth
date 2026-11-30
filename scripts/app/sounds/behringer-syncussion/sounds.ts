@@ -127,7 +127,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'ch2.mode': 'noise, no oscillators.',
           'ch2.tune': 'the filter sits an octave above that, so only the top of the hiss is left.',
-          'ch1.sweep': 'noise has no pitch to sweep.',
+          'ch2.sweep': 'noise has no pitch to sweep.',
         },
         listen: 'a thin hiss from middle C up.',
       },
@@ -406,7 +406,7 @@ export const SOUNDS: SoundSpec[] = [
           'ch1.sweep': 'down',
         },
         notes: {
-          'ch1.sweep': 'the pitch rises from where it is struck.',
+          'ch2.sweep': 'the pitch rises from where it is struck.',
           'ch2.sweepSpeed': 'two octaves up, quickly.',
         },
         listen: 'little upward chirps from middle C up.',

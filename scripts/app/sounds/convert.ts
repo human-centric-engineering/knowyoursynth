@@ -117,6 +117,19 @@ function nameGroups(def: SynthDef, id: string): string[][] {
   const camel = last.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[_-]/g, ' ');
   // joined as the hand may write it (`VCO1 6`), and split (`VCO 1`)
   const split = camel.replace(/([a-zA-Z])(\d)/g, '$1 $2').replace(/(\d)([a-zA-Z])/g, '$1 $2');
+  // A label several controls share (both Syncussion channels' SWEEP) as the hand qualifies it: by the id's section
+  // (`CH 2 SWEEP`) or by the name's bracket put first (`channel 2 SWEEP`)
+  const label = c?.label?.replace(/\s*\n\s*/g, ' ').toLowerCase();
+  if (
+    label &&
+    def.controls.filter((x) => x.label?.replace(/\s*\n\s*/g, ' ').toLowerCase() === label).length >
+      1
+  ) {
+    const section = (id.split('.')[0] ?? '').replace(/([a-zA-Z])(\d)/g, '$1 $2').toLowerCase();
+    const bracket = /\(([^)]+)\)\s*$/.exec(c?.name ?? '')?.[1]?.toLowerCase();
+    for (const q of [section, bracket])
+      if (q && !printed.includes(`${q} ${label}`)) printed.push(`${q} ${label}`);
+  }
   // and how a lesson points at it on the panel (`right switch`, `ГЕНЕРАТОР I`): shared by a section's controls (the
   // CAT's three `right switch`es), it is told apart by the qualifier tiers as a shared label is; one word (`right`)
   // only as the hand writes it, after the name (`FILTER CONTROL (right)`)
@@ -127,6 +140,42 @@ function nameGroups(def: SynthDef, id: string): string[][] {
     if (named && !printed.includes(named)) printed.push(named);
   }
   return [printed, clean([camel, split])];
+}
+
+/** Every control's names, once per definition: the phrase checks below ask of them for every line. */
+const allNames = new WeakMap<SynthDef, Map<string, string[]>>();
+function namesById(def: SynthDef): Map<string, string[]> {
+  let m = allNames.get(def);
+  if (!m) {
+    m = new Map(def.controls.map((c) => [c.id, namesOf(def, c.id)]));
+    allNames.set(def, m);
+  }
+  return m;
+}
+
+/** Whether `t` is in this control's names alone: no other control's name holds it as whole words. */
+function onlyNames(def: SynthDef, id: string, t: string): boolean {
+  for (const [other, names] of namesById(def))
+    if (other !== id && names.some((m) => hasWords(m, t))) return false;
+  return true;
+}
+
+/** Runs of a control's printed names' words, five letters or more, that no other control's name holds. */
+const phrases = new WeakMap<SynthDef, Map<string, string[]>>();
+function ownPhrases(def: SynthDef, id: string): string[] {
+  let m = phrases.get(def);
+  if (!m) phrases.set(def, (m = new Map<string, string[]>()));
+  let got = m.get(id);
+  if (!got) {
+    got = nameGroups(def, id)[0].flatMap((n) => {
+      const w = n.split(' ');
+      return w
+        .flatMap((_, i) => w.slice(i).map((__, j) => w.slice(i, i + j + 1).join(' ')))
+        .filter((t) => t.replace(/[^\p{L}]/gu, '').length >= 5 && onlyNames(def, id, t));
+    });
+    m.set(id, got);
+  }
+  return got;
 }
 
 /** The 1–3 letter abbreviations a name gives in brackets (`q` of `Resonance (Q)`), lower case. */
@@ -618,6 +667,25 @@ export function toStepSpec(
    * none of this one's: `Filter … DECAY` is the filter envelope's line, not the amplifier envelope's.
    */
   function otherModule(id: string, head: string): boolean {
+    // a label two of the step's controls share, qualified by the other's section (`CH 2 SWEEP` for both channels'
+    // SWEEP) and not this one's: the line is the other's
+    const h = head.toLowerCase();
+    const label = (x: string) =>
+      def.controls
+        .find((c) => c.id === x)
+        ?.label?.replace(/\s*\n\s*/g, ' ')
+        .toLowerCase();
+    const qualified = (x: string) =>
+      namesOf(def, x).filter((n) => n !== label(x) && n.endsWith(` ${label(x)}`));
+    if (
+      label(id) &&
+      ids.some(
+        (other) =>
+          other !== id && label(other) === label(id) && qualified(other).some((n) => hasWords(h, n))
+      ) &&
+      !qualified(id).some((n) => hasWords(h, n))
+    )
+      return true;
     const said = new Set(words(head).map(moduleOf));
     const mine = nameWords(id);
     return ids.some((other) => {
@@ -667,6 +735,62 @@ export function toStepSpec(
   const onlyWord = Object.values(st.set ?? {}).some((v) => v === false || v === 'off')
     ? ['only']
     : [];
+  // A line about a control the step does not set (`ARP MODE Up`), or a position a set switch does not end on
+  // (`CONTROL Osc1 Pitch` where the step ends on Osc2 Pitch), is not a readout the writer prints: it goes into the
+  // intro, as the hand's instruction
+  const setNames = ids.flatMap((id) => namesOf(def, id));
+  // the set controls' sections (`contour` of `contour.sustain`): a word for them, not for a control of their own
+  const sections = new Set(ids.map((id) => (id.split('.')[0] ?? '').toLowerCase()));
+  const aboutOthers = (head: string): boolean => {
+    // the line's own words: not a readout's figure after its ` · ` (`feedback 4.0`), nor a bracket
+    const h = head
+      .split(/\s+·\s+/)[0]
+      .replace(/\([^)]*\)/g, ' ')
+      .toLowerCase();
+    // by any run of its name's words no other control's name has (`ATTACK` of `Trapezoid ATTACK`, `DELAY / REVERB` of
+    // `DELAY / REVERB switch`)
+    const unset = def.controls.some(
+      (c) =>
+        !ids.includes(c.id) &&
+        ownPhrases(def, c.id).some(
+          (n) =>
+            !setNames.some((m) => m.includes(n)) &&
+            !n.split(' ').every((w) => sections.has(w)) &&
+            hasWords(h, n)
+        )
+    );
+    if (unset) return true;
+    return ids.some((id) => {
+      const c = def.controls.find((x) => x.id === id);
+      if (!c || c.kind !== 'enum') return false;
+      const at = String(st.set?.[id]);
+      const tails = namesOf(def, id).flatMap((n) => {
+        const w = n.split(' ');
+        // a tail of the name no other control's name holds (`control` of `MOD ROUTES CONTROL`, not the two VCOs' `wave`)
+        return w
+          .map((_, k) => w.slice(k).join(' '))
+          .filter((t) => t.length >= 4 && onlyNames(def, id, t));
+      });
+      // each position as the panel prints it (an option drawn with no label of its own by its name: `LINES DETAILS`)
+      const shownOf = (v: string | number) => formatValue(c, v, values ?? {}).toLowerCase();
+      const ownShown = shownOf(st.set?.[id] as string | number);
+      return (c.options ?? []).some((o) => {
+        if (String(o.v) === at) return false;
+        const shown = shownOf(o.v);
+        // a named position (`Osc1 Pitch`), not a number (`÷2`)
+        return (
+          shown.length >= 3 &&
+          /\p{L}/u.test(shown) &&
+          tails.some(
+            (t) =>
+              hasWords(h, `${t} ${shown}`) &&
+              // not the start of the step's own position (`Up` of `Up-Down`)
+              !(ownShown.startsWith(shown) && h.includes(`${t} ${ownShown}`))
+          )
+        );
+      });
+    });
+  };
   const isUi = (id: string) => def.controls.find((x) => x.id === id)?.ui === true;
   // A line's note goes on the last of its controls with no note yet, a control the line names by its printed name
   // before one it only matched by its id (`cutoff` of `hpf.cutoff`), and one that makes the sound before a panel-mode
@@ -758,6 +882,7 @@ export function toStepSpec(
     ]);
     // words may be any the panel prints (`Loudness ATTACK`); numbers must be the step's own
     if (
+      aboutOthers(head) ||
       leftover(head, known, panelText(def, ids)).length ||
       strayNumbers(unbracketed(head), known).length
     )
@@ -873,7 +998,7 @@ export function toStepSpec(
         positionOf(st.set?.[id]),
         ...onlyWord,
       ]);
-      const extra = leftover(head, known, panelText(def, ids)).length > 0;
+      const extra = aboutOthers(head) || leftover(head, known, panelText(def, ids)).length > 0;
       // A value in prose (`Hold the key 2 s`) is not shorthand: two of the step's readouts, or one after a word of
       // that control's own name as the hand abbreviates it (`A 500 ms` for VCF A I), in a line of nothing else.
       const labelled = byValue.some(
@@ -925,6 +1050,7 @@ export function toStepSpec(
       ...onlyWord,
     ]);
     const headMoves =
+      aboutOthers(head) ||
       leftover(head, known, values ? panelText(def, ids) : ids.flatMap((id) => hintWords(def, id)))
         .length > 0 ||
       (!!values && strayNumbers(unbracketed(head), known).length > 0);

@@ -691,7 +691,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The arpeggiator',
         module: 'mode',
-        why: 'BPM 6.9 (138), SYNC 7.5 (sixteenths).',
+        why: 'ARP on, ARP MODE Up, OCTAVE 2. BPM 6.9 (138), SYNC 7.5 (sixteenths).',
         set: {
           'arp.on': true,
           'arp.octaves': '2',
@@ -1103,7 +1103,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Vibrato under the wheel',
         module: 'mod',
-        why: "Both pitch routes start on LFO 1; their SCALE becomes aftertouch (the app's mod wheel).",
+        why: "Both pitch routes start on LFO 1; their SCALE becomes aftertouch (the app's mod wheel). CONTROL Osc1 Pitch, SCALE Aftertouch; CONTROL Osc2 Pitch, SCALE Aftertouch.",
         set: {
           'route.edit': 'osc2Pitch',
           'route.osc1Pitch.scale': 'aftertouch',
@@ -3745,7 +3745,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The swoop',
         module: 'mod',
-        why: 'The Osc1 Pitch and Osc2 Pitch routes, their sources changed from LFO 1 to Envelope 2.',
+        why: 'The Osc1 Pitch and Osc2 Pitch routes, their sources changed from LFO 1 to Envelope 2. CONTROL Osc1 Pitch, SOURCE Env 2; CONTROL Osc2 Pitch, SOURCE Env 2.',
         set: {
           'route.edit': 'osc2Pitch',
           'route.osc1Pitch.source': 'env2',
@@ -5044,7 +5044,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The sinking',
         module: 'mod',
-        why: 'The Osc1 Pitch and Osc2 Pitch routes, their sources changed from LFO 1 to Envelope 2.',
+        why: 'The Osc1 Pitch and Osc2 Pitch routes, their sources changed from LFO 1 to Envelope 2. CONTROL Osc1 Pitch, SOURCE Env 2; CONTROL Osc2 Pitch, SOURCE Env 2.',
         set: {
           'route.edit': 'osc2Pitch',
           'route.osc1Pitch.source': 'env2',

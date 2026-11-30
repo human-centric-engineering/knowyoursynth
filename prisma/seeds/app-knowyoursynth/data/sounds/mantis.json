@@ -640,7 +640,7 @@
         {
           "title": "The arpeggiator",
           "module": "mode",
-          "why": "BPM 6.9 (138), SYNC 7.5 (sixteenths).\n- ARP lit\n- ARP OCTAVES 2\n- TEMPO (BPM) 6.9 · 138 BPM\n- ARP SYNC 7.5 · 1/16\n- Listen for: the chord running up two octaves.",
+          "why": "ARP on, ARP MODE Up, OCTAVE 2. BPM 6.9 (138), SYNC 7.5 (sixteenths).\n- ARP lit\n- ARP OCTAVES 2\n- TEMPO (BPM) 6.9 · 138 BPM\n- ARP SYNC 7.5 · 1/16\n- Listen for: the chord running up two octaves.",
           "set": {
             "arp.on": true,
             "arp.octaves": "2",
@@ -1035,7 +1035,7 @@
         {
           "title": "Vibrato under the wheel",
           "module": "mod",
-          "why": "Both pitch routes start on LFO 1; their SCALE becomes aftertouch (the app's mod wheel).\n- MOD ROUTES CONTROL Osc2 Pitch\n- Osc1 Pitch SCALE Aftertouch\n- Osc2 Pitch SCALE Aftertouch\n- OSC 1 PITCH MOD 0.6 · +0.3 st\n- OSC 2 PITCH MOD 0.6 · +0.3 st\n- LFO 1 RATE 6.5 · 4.46 Hz\n- LFO 1 FADE −2 · in 380 ms: the vibrato fades in.\n- Listen for: push the mod wheel up for vibrato on held notes.",
+          "why": "Both pitch routes start on LFO 1; their SCALE becomes aftertouch (the app's mod wheel). CONTROL Osc1 Pitch, SCALE Aftertouch; CONTROL Osc2 Pitch, SCALE Aftertouch.\n- MOD ROUTES CONTROL Osc2 Pitch\n- Osc1 Pitch SCALE Aftertouch\n- Osc2 Pitch SCALE Aftertouch\n- OSC 1 PITCH MOD 0.6 · +0.3 st\n- OSC 2 PITCH MOD 0.6 · +0.3 st\n- LFO 1 RATE 6.5 · 4.46 Hz\n- LFO 1 FADE −2 · in 380 ms: the vibrato fades in.\n- Listen for: push the mod wheel up for vibrato on held notes.",
           "set": {
             "route.edit": "osc2Pitch",
             "route.osc1Pitch.scale": "aftertouch",
@@ -3475,7 +3475,7 @@
         {
           "title": "The swoop",
           "module": "mod",
-          "why": "The Osc1 Pitch and Osc2 Pitch routes, their sources changed from LFO 1 to Envelope 2.\n- MOD ROUTES CONTROL Osc2 Pitch\n- Osc1 Pitch SOURCE Env 2\n- Osc2 Pitch SOURCE Env 2\n- OSC 1 PITCH MOD −2 · -3.8 st\n- OSC 2 PITCH MOD −2 · -3.8 st: nearly four semitones down at the start.\n- ENV 2 DECAY 5.5 · 260 ms\n- ENV 2 SUSTAIN 0\n- Listen for: each chord sliding up into tune.",
+          "why": "The Osc1 Pitch and Osc2 Pitch routes, their sources changed from LFO 1 to Envelope 2. CONTROL Osc1 Pitch, SOURCE Env 2; CONTROL Osc2 Pitch, SOURCE Env 2.\n- MOD ROUTES CONTROL Osc2 Pitch\n- Osc1 Pitch SOURCE Env 2\n- Osc2 Pitch SOURCE Env 2\n- OSC 1 PITCH MOD −2 · -3.8 st\n- OSC 2 PITCH MOD −2 · -3.8 st: nearly four semitones down at the start.\n- ENV 2 DECAY 5.5 · 260 ms\n- ENV 2 SUSTAIN 0\n- Listen for: each chord sliding up into tune.",
           "set": {
             "route.edit": "osc2Pitch",
             "route.osc1Pitch.source": "env2",
@@ -4730,7 +4730,7 @@
         {
           "title": "The sinking",
           "module": "mod",
-          "why": "The Osc1 Pitch and Osc2 Pitch routes, their sources changed from LFO 1 to Envelope 2.\n- MOD ROUTES CONTROL Osc2 Pitch\n- Osc1 Pitch SOURCE Env 2\n- Osc2 Pitch SOURCE Env 2\n- OSC 1 PITCH MOD −1.5 · -2.2 st\n- OSC 2 PITCH MOD −1.5 · -2.2 st: about two semitones down.\n- ENV 2 ATTACK 7.5 · 1.0 s\n- ENV 2 DECAY 5 · 170 ms\n- ENV 2 SUSTAIN 10\n- Listen for: each long note sliding down as it is held.",
+          "why": "The Osc1 Pitch and Osc2 Pitch routes, their sources changed from LFO 1 to Envelope 2. CONTROL Osc1 Pitch, SOURCE Env 2; CONTROL Osc2 Pitch, SOURCE Env 2.\n- MOD ROUTES CONTROL Osc2 Pitch\n- Osc1 Pitch SOURCE Env 2\n- Osc2 Pitch SOURCE Env 2\n- OSC 1 PITCH MOD −1.5 · -2.2 st\n- OSC 2 PITCH MOD −1.5 · -2.2 st: about two semitones down.\n- ENV 2 ATTACK 7.5 · 1.0 s\n- ENV 2 DECAY 5 · 170 ms\n- ENV 2 SUSTAIN 10\n- Listen for: each long note sliding down as it is held.",
           "set": {
             "route.edit": "osc2Pitch",
             "route.osc1Pitch.source": "env2",

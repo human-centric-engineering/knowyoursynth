@@ -104,7 +104,7 @@
         {
           "title": "Noise only",
           "module": "osc",
-          "why": "- OSC MODE (channel 2) F: noise only: noise, no oscillators.\n- TUNE (channel 2) 9.5 · 2.1 kHz: the filter sits an octave above that, so only the top of the hiss is left.\n- SWEEP (channel 2) Off\n- SWEEP (channel 1) Down: noise has no pitch to sweep.\n- Listen for: a thin hiss from middle C up.",
+          "why": "- OSC MODE (channel 2) F: noise only: noise, no oscillators.\n- TUNE (channel 2) 9.5 · 2.1 kHz: the filter sits an octave above that, so only the top of the hiss is left.\n- SWEEP (channel 2) Off: noise has no pitch to sweep.\n- SWEEP (channel 1) Down\n- Listen for: a thin hiss from middle C up.",
           "set": {
             "ch2.mode": "F",
             "ch2.tune": 9.5,
@@ -344,7 +344,7 @@
         {
           "title": "Sweep up",
           "module": "mod",
-          "why": "- SWEEP (channel 2) Up\n- SWEEP SPEED (channel 2) 6 · 140 ms: two octaves up, quickly.\n- SWEEP RANGE (channel 2) 7 · +25.2 st\n- SWEEP (channel 1) Down: the pitch rises from where it is struck.\n- Listen for: little upward chirps from middle C up.",
+          "why": "- SWEEP (channel 2) Up: the pitch rises from where it is struck.\n- SWEEP SPEED (channel 2) 6 · 140 ms: two octaves up, quickly.\n- SWEEP RANGE (channel 2) 7 · +25.2 st\n- SWEEP (channel 1) Down\n- Listen for: little upward chirps from middle C up.",
           "set": {
             "ch2.sweep": "up",
             "ch2.sweepSpeed": 6,

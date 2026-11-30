@@ -529,7 +529,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Send it to the delay',
         module: 'fx',
-        why: 'Set F12 (the VCA into the Effects column) and A14 (the effect, row 14, to Ch1 Output).',
+        why: 'Set F12 (the VCA into the Effects column) and A14 (the effect, row 14, to Ch1 Output). DELAY / REVERB at DELAY, TIME 6, FEEDBACK 5, LEVEL 6.',
         set: {
           'fx.time': 6,
           'fx.feedback': 5,
@@ -604,7 +604,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A bell’s long decay',
         module: 'env',
-        why: 'A bell is struck and rings away. The trapezoid stays up while a key is held, so strike the keys briefly.',
+        why: 'A bell is struck and rings away. The trapezoid stays up while a key is held, so strike the keys briefly. ATTACK 0, ON 0, DECAY 9.',
         set: {
           'trap.on': 0,
           'trap.decay': 9,

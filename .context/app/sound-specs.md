@@ -96,11 +96,14 @@ writes again:
   which the writer prints again.
 
 Nothing written by hand is dropped. Text it cannot pin to a control (prose between readouts, a
-readout of a control the step does not set, a cable's note) goes into the intro, and the command
+readout of a control the step does not set, a position a set switch does not end on, such as the
+Mantis's `CONTROL Osc1 Pitch` before its `CONTROL Osc2 Pitch`, a cable's note) goes into the intro, and the command
 prints each piece so the conversion can be read. So does any line, readout or cable, holding words
 the writer will not print again: words that are none of its controls' or jacks' names, their
 options, or the writer's own readout for them (`- CUTOFF 3.5 (dark at rest)`, `- Patch A to B, so
 the LFO opens it`). A line that is exactly a control's readout is that readout, even when it also
-names a cable's ends. The readouts that change are the lessons coming
+names a cable's ends. A label several controls share (both Syncussion channels' `SWEEP`) is told apart by the
+section the line gives it (`CH 2 SWEEP`); a bracketed figure the readout replaces (`TUNE 6 (about
+5 Hz)`) is not kept, so read the diff where it and the readout disagree. The readouts that change are the lessons coming
 into line with their definitions; a PR that converts a library summarises them by kind. The
 converter refuses to overwrite a spec file: after conversion the specs are the source.

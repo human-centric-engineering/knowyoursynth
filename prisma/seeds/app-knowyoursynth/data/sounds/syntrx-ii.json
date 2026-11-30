@@ -508,7 +508,7 @@
         {
           "title": "Send it to the delay",
           "module": "fx",
-          "why": "Set F12 (the VCA into the Effects column) and A14 (the effect, row 14, to Ch1 Output).\n- Effects TIME 6 · 200 ms\n- Effects FEEDBACK 5 · 50 %\n- Effects LEVEL 6 · ×0.72\n- Patch Env. signal (row 12) to Effects (column F)\n- Patch Effects (row 14) to Ch1 Output (column A)\n- Listen for: each note followed by fading repeats.",
+          "why": "Set F12 (the VCA into the Effects column) and A14 (the effect, row 14, to Ch1 Output). DELAY / REVERB at DELAY, TIME 6, FEEDBACK 5, LEVEL 6.\n- Effects TIME 6 · 200 ms\n- Effects FEEDBACK 5 · 50 %\n- Effects LEVEL 6 · ×0.72\n- Patch Env. signal (row 12) to Effects (column F)\n- Patch Effects (row 14) to Ch1 Output (column A)\n- Listen for: each note followed by fading repeats.",
           "set": {
             "fx.time": 6,
             "fx.feedback": 5,
@@ -580,7 +580,7 @@
         {
           "title": "A bell’s long decay",
           "module": "env",
-          "why": "A bell is struck and rings away. The trapezoid stays up while a key is held, so strike the keys briefly.\n- Trapezoid ON 0 · 0 ms\n- Trapezoid DECAY 9 · 1.2 s\n- Listen for: bright strikes that fade over about a second.",
+          "why": "A bell is struck and rings away. The trapezoid stays up while a key is held, so strike the keys briefly. ATTACK 0, ON 0, DECAY 9.\n- Trapezoid ON 0 · 0 ms\n- Trapezoid DECAY 9 · 1.2 s\n- Listen for: bright strikes that fade over about a second.",
           "set": {
             "trap.on": 0,
             "trap.decay": 9

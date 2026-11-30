@@ -651,6 +651,53 @@ describe('toStepSpec', () => {
     expect(toStepSpec(pro1, zero, at(pro1, zero)).moved).toEqual(['Osc B sawtooth only']);
   });
 
+  it('keeps in the intro a line about a control the step does not set, or a position it does not end on', () => {
+    const mantis = defOf('mantis');
+    const arp: PresetStep = {
+      title: 'Arp',
+      module: 'arp',
+      why: 'Arp.\n- ARP on, ARP MODE Up, OCTAVE 2.',
+      set: { 'arp.on': true, 'arp.octaves': '2' },
+    };
+    expect(toStepSpec(mantis, arp, at(mantis, arp)).moved).toEqual([
+      'ARP on, ARP MODE Up, OCTAVE 2.',
+    ]);
+    const routes: PresetStep = {
+      title: 'Routes',
+      module: 'mod',
+      why: 'Routes.\n- CONTROL Osc1 Pitch, SCALE Aftertouch; CONTROL Osc2 Pitch, SCALE Aftertouch.',
+      set: {
+        'route.edit': 'osc2Pitch',
+        'route.osc1Pitch.scale': 'aftertouch',
+        'route.osc2Pitch.scale': 'aftertouch',
+      },
+    };
+    expect(toStepSpec(mantis, routes, at(mantis, routes)).moved).toEqual([
+      'CONTROL Osc1 Pitch, SCALE Aftertouch; CONTROL Osc2 Pitch, SCALE Aftertouch.',
+    ]);
+    // the 0-COAST's CONTOUR names the set controls' section, not the unset CONTOUR Vari-Response
+    const contour: PresetStep = {
+      title: 'C',
+      module: 'env',
+      why: 'C.\n- CONTOUR SUSTAIN 0, DECAY 4: set, but not heard.',
+      set: { 'contour.sustain': 0, 'contour.decay': 4 },
+    };
+    expect(toStepSpec(coast, contour, at(coast, contour)).moved).toEqual([]);
+  });
+
+  it('gives a line qualified by one channel to that channel’s control, where two share a label', () => {
+    const sy = defOf('behringer-syncussion');
+    const st: PresetStep = {
+      title: 'Hats',
+      module: 'osc',
+      why: 'Hats.\n- CH 2 SWEEP OFF: noise has no pitch to sweep.',
+      set: { 'ch2.sweep': 'off', 'ch1.sweep': 'down' },
+    };
+    expect(toStepSpec(sy, st, at(sy, st)).spec.notes).toEqual({
+      'ch2.sweep': 'noise has no pitch to sweep.',
+    });
+  });
+
   it('keeps a line’s note on the control it names in full, not the last one before the colon', () => {
     const vcs3 = defOf('ems-vcs3');
     const st: PresetStep = {
