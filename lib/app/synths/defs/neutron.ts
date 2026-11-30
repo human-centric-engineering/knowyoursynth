@@ -710,12 +710,16 @@ knob('porta.time', 1486, 392, {
 knob('att.1', 1362, 528, {
   def: 5,
   label: '1',
+  // the panel prints only the number, under ATTENUATORS: a readout says which
+  name: 'ATT 1',
   module: 'util',
   help: 'Attenuator 1: a level control for whatever is patched into ATT1 IN. It is voltage controlled, so it can also act as a spare amplifier.',
 });
 knob('att.2', 1486, 528, {
   def: 0,
   label: '2',
+  // the panel prints only the number, under ATTENUATORS: a readout says which
+  name: 'ATT 2',
   module: 'mod',
   help: 'Attenuator 2. With nothing patched, it carries the LFO and feeds both oscillators’ pulse-width inputs, so this knob is pulse-width modulation depth. Patch its jacks and it becomes a general-purpose level control.',
 });

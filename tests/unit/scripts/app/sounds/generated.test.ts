@@ -30,7 +30,7 @@ vi.mock('node:fs', async (importOriginal) => {
     writeFileSync: (file: string, text: string, opts?: { flag?: string }) => {
       // `wx` refuses a file that is there, as the real one does; a file a test writes exists only in `written`
       if (broken.has(file)) throw Object.assign(new Error(`EACCES: ${file}`), { code: 'EACCES' });
-      if (opts?.flag === 'wx' && (written.has(file) || fs.existsSync(file)))
+      if (opts?.flag === 'wx' && (written.has(file) || (!missing.has(file) && fs.existsSync(file))))
         throw Object.assign(new Error(`EEXIST: ${file}`), { code: 'EEXIST' });
       written.set(file, text);
     },
@@ -195,7 +195,23 @@ describe('write.ts as a command', () => {
   });
 });
 
+/**
+ * The 0-COAST as a synth whose sounds are not yet written from specs: off the list `convert-synth.ts` reads, and its
+ * spec file not there. (Its library was converted in t-353; the commands' tests need one that is not.)
+ */
+function asUnconverted(): void {
+  vi.doMock('@/scripts/app/sounds/generated', async (importOriginal) => {
+    const real = await importOriginal<typeof import('@/scripts/app/sounds/generated')>();
+    const { '0-coast': _gone, ...rest } = real.GENERATED;
+    void _gone;
+    return { ...real, GENERATED: rest };
+  });
+  missing.add(join(process.cwd(), 'scripts/app/sounds/0-coast/sounds.ts'));
+}
+
 describe('convert-synth.ts as a command', () => {
+  beforeEach(asUnconverted);
+  afterEach(() => vi.doUnmock('@/scripts/app/sounds/generated'));
   it('prints the spec file and what it moved', async () => {
     const { done } = await runAsCommand('convert-synth', ['0-coast', 't-0']);
     await done;
@@ -223,6 +239,8 @@ describe('convert-synth.ts as a command', () => {
 });
 
 describe('convert-synth.ts', () => {
+  beforeEach(asUnconverted);
+  afterEach(() => vi.doUnmock('@/scripts/app/sounds/generated'));
   it('writes a spec file whose specs write back every sound, step and setting of the library', async () => {
     const { convertSynth } = await import('@/scripts/app/sounds/convert-synth');
     // the 0-COAST's sounds are not specs yet, so its spec file does not exist

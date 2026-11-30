@@ -100,7 +100,22 @@ describe('splitNote', () => {
 
 describe('toStepSpec', () => {
   const coast = defOf('0-coast');
-  const drone = soundOf('0-coast', 'zc-drone');
+  // the 0-COAST's `zc-drone` step as it was written by hand, before its library was converted (t-353)
+  const handStep: PresetStep = {
+    title: 'Hold the gate open',
+    module: 'patch',
+    why: [
+      'A steady voltage from Voltage MATH takes CONTOUR’s place at DYNAMICS.',
+      '- Voltage MATH OUT 1 into DYNAMICS CV: CONTOUR is no longer heard: DYNAMICS takes its CV from the cable.',
+      '- CH2 3: a steady positive voltage, so the gate stays part open.',
+      '- DYNAMICS 8: how far that voltage opens it.',
+      '- CONTOUR SUSTAIN 0, DECAY 4: set, but not heard here.',
+      '- Listen for: a tone that sounds with no key held, and changes pitch when one is.',
+    ].join('\n'),
+    set: { 'vmath.ch2': 3, 'dynamics.amount': 8, 'contour.sustain': 0, 'contour.decay': 4 },
+    cables: [['j.vmath_out1', 'j.dynamics_cv']],
+  };
+  const drone = { steps: [handStep, handStep] };
 
   it('keeps the intro and Listen line, puts each note on its control, and moves a cable’s note into the intro', () => {
     const { spec, moved } = toStepSpec(coast, drone.steps[1]);
