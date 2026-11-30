@@ -135,7 +135,7 @@
         {
           "title": "Swell in, fade out",
           "module": "amp",
-          "why": "The VCA envelope shapes each chord’s volume like a string section. VCA A 6.3 (360 ms), D 5, S 10, R 6.8 (1.2 s): chords take a moment to rise and fade over about a second.\n- Loudness envelope attack 6.3 · 360 ms\n- Loudness envelope decay 5 · 400 ms\n- Loudness envelope sustain 10 · 100 %\n- Loudness envelope release 6.8 · 1.4 s\n- Ensemble on: the stereo chorus thickens and widens the chord.\n- Listen for: chord changes overlapping smoothly. Set A to 0 to hear it start like an organ.",
+          "why": "The VCA envelope shapes each chord’s volume like a string section.\n- Loudness envelope attack 6.3 · 360 ms\n- Loudness envelope decay 5 · 400 ms\n- Loudness envelope sustain 10 · 100 %\n- Loudness envelope release 6.8 · 1.4 s: chords take a moment to rise and fade over about a second.\n- Ensemble on: the stereo chorus thickens and widens the chord.\n- Listen for: chord changes overlapping smoothly. Set A to 0 to hear it start like an organ.",
           "set": {
             "env_a.attack": 6.3,
             "env_a.decay": 5,
@@ -191,7 +191,7 @@
         {
           "title": "Stack the voices",
           "module": "mode",
-          "why": "KEY ASSIGNMENT at UNISON 1 is where the weight comes from: all four voices play the same key. UNISON 1: one note at a time, four voices on it, slightly detuned against each other.\n- Key assignment uni1\n- Sub-oscillator on: a square an octave under the VCO.\n- Listen for: a thick, slowly churning note. Turn back to POLY 1 to hear how thin one voice is.",
+          "why": "KEY ASSIGNMENT at UNISON 1 is where the weight comes from: all four voices play the same key. UNISON 1: one note at a time, four voices on it, slightly detuned against each other.\n- Key assignment UNISON 1\n- Sub-oscillator on: a square an octave under the VCO.\n- Listen for: a thick, slowly churning note. Turn back to POLY 1 to hear how thin one voice is.",
           "set": {
             "kbd.assign": "uni1",
             "vco.sub": true
@@ -214,7 +214,7 @@
         {
           "title": "Tight notes",
           "module": "amp",
-          "why": "A bass that drives a track wants notes that hit at once and stop clean. VCA A 0, D 5, S 9, R 2.5 (75 ms): full level at once, held, and gone soon after you let go.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 5 · 400 ms\n- Loudness envelope sustain 9 · 90 %\n- Loudness envelope release 2.5 · 71 ms\n- Listen for: the gaps in a fast line. Raise R and the notes run together.",
+          "why": "A bass that drives a track wants notes that hit at once and stop clean.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 5 · 400 ms\n- Loudness envelope sustain 9 · 90 %\n- Loudness envelope release 2.5 · 71 ms: full level at once, held, and gone soon after you let go.\n- Listen for: the gaps in a fast line. Raise R and the notes run together.",
           "set": {
             "env_a.attack": 0,
             "env_a.decay": 5,
@@ -281,7 +281,7 @@
         {
           "title": "The brass bite",
           "module": "env",
-          "why": "The filter envelope pushes the cutoff up at the start of each chord and lets it settle: the brassy attack. Filter A 3 (24 ms), D 5.5 (560 ms), S 4, R 4: a quick swell, then down to a held brightness.\n- VCF envelope amount 5 · 50 %: how far it opens the filter.\n- Filter envelope attack 3 · 24 ms\n- Filter envelope decay 5.5 · 570 ms\n- Filter envelope sustain 4 · 40 %\n- Filter envelope release 4 · 200 ms\n- Loudness envelope attack 2 · 10 ms\n- Loudness envelope decay 5 · 400 ms\n- Loudness envelope sustain 10 · 100 %\n- Loudness envelope release 4 · 200 ms: full level held, a short tail.\n- Listen for: stabs that bark and then darken. Set ENV MOD to 0 to hear the bite go.",
+          "why": "The filter envelope pushes the cutoff up at the start of each chord and lets it settle: the brassy attack.\n- VCF envelope amount 5 · 50 %: how far it opens the filter.\n- Filter envelope attack 3 · 24 ms\n- Filter envelope decay 5.5 · 570 ms\n- Filter envelope sustain 4 · 40 %\n- Filter envelope release 4 · 200 ms: a quick swell, then down to a held brightness.\n- Loudness envelope attack 2 · 10 ms\n- Loudness envelope decay 5 · 400 ms\n- Loudness envelope sustain 10 · 100 %\n- Loudness envelope release 4 · 200 ms: full level held, a short tail.\n- Listen for: stabs that bark and then darken. Set ENV MOD to 0 to hear the bite go.",
           "set": {
             "vcf.envMod": 5,
             "env_f.attack": 3,
@@ -344,7 +344,7 @@
         {
           "title": "A resonant filter",
           "module": "filter",
-          "why": "High resonance turns each change of cutoff into an audible “bloop”. LPF CUTOFF 5.5 (770 Hz)\n- LPF cutoff 5.5 · 763 Hz: the middle of the range, so random jumps can go both ways.\n- Resonance 8 · 80 %: strong ringing at the cutoff, short of whistling on its own.\n- Listen for: a nasal, ringing tone on a held note.",
+          "why": "High resonance turns each change of cutoff into an audible “bloop”.\n- LPF cutoff 5.5 · 763 Hz: the middle of the range, so random jumps can go both ways.\n- Resonance 8 · 80 %: strong ringing at the cutoff, short of whistling on its own.\n- Listen for: a nasal, ringing tone on a held note.",
           "set": {
             "vcf.cutoff": 5.5,
             "vcf.res": 8
@@ -353,7 +353,7 @@
         {
           "title": "Random steps on the cutoff",
           "module": "mod",
-          "why": "The sample-and-hold makes the random steps. It lives in the MODIFIER section, so it plays live over any sound. TRIG RATE 6.8 (7 Hz)\n- Sample-and-hold depth 6 · 60 %: how far each random step moves the cutoff.\n- Trigger rate 6.8 · 7.15 Hz · 107 BPM: seven new random values a second. Slower is a lazy bubbling; faster a chatter.\n- Listen for: the tone jumping around at random while the note stays put.",
+          "why": "The sample-and-hold makes the random steps. It lives in the MODIFIER section, so it plays live over any sound.\n- Sample-and-hold depth 6 · 60 %: how far each random step moves the cutoff.\n- Trigger rate 6.8 · 7.15 Hz · 107 BPM: seven new random values a second. Slower is a lazy bubbling; faster a chatter.\n- Listen for: the tone jumping around at random while the note stays put.",
           "set": {
             "trig.vcfMod": 6,
             "trig.rate": 6.8
@@ -427,7 +427,7 @@
         {
           "title": "Thin out the bottom",
           "module": "filter",
-          "why": "The high-pass filter takes the body out, leaving the snap. HPF CUTOFF 4 (275 Hz)\n- HPF cutoff 4 · 276 Hz: low notes lose their weight.\n- LPF cutoff 6 · 1.1 kHz: the low-pass filter opens briefly for each note.\n- VCF envelope amount 4.5 · 45 %\n- Resonance 2 · 20 %\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 3.5 · 140 ms\n- Filter envelope sustain 0 · 0 %: a fast pluck.\n- Filter envelope release 3 · 100 ms\n- Listen for: a sharp, percussive attack. Lower the HPF to hear the body come back.",
+          "why": "The high-pass filter takes the body out, leaving the snap.\n- HPF cutoff 4 · 276 Hz: low notes lose their weight.\n- LPF cutoff 6 · 1.1 kHz: the low-pass filter opens briefly for each note.\n- VCF envelope amount 4.5 · 45 %\n- Resonance 2 · 20 %\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 3.5 · 140 ms\n- Filter envelope sustain 0 · 0 %: a fast pluck.\n- Filter envelope release 3 · 100 ms\n- Listen for: a sharp, percussive attack. Lower the HPF to hear the body come back.",
           "set": {
             "hpf.cutoff": 4,
             "vcf.cutoff": 6,
@@ -442,7 +442,7 @@
         {
           "title": "A short note",
           "module": "amp",
-          "why": "Like a struck string, each note dies away on its own. VCA A 0, D 5.5 (560 ms), S 0, R 3 (100 ms): the note fades within half a second and stops quickly when let go.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 5.5 · 570 ms\n- Loudness envelope sustain 0 · 0 %\n- Loudness envelope release 3 · 100 ms\n- Listen for: short, choppy chords. Raise S for an organ-like hold.",
+          "why": "Like a struck string, each note dies away on its own.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 5.5 · 570 ms\n- Loudness envelope sustain 0 · 0 %\n- Loudness envelope release 3 · 100 ms: the note fades within half a second and stops quickly when let go.\n- Listen for: short, choppy chords. Raise S for an organ-like hold.",
           "set": {
             "env_a.attack": 0,
             "env_a.decay": 5.5,
@@ -508,7 +508,7 @@
         {
           "title": "Dark and slow",
           "module": "filter",
-          "why": "The filter keeps the pad behind everything else, and a slow filter envelope lifts it as each chord grows. Filter A 7 (575 ms), D 7, S 6, R 7.\n- LPF cutoff 4.8 · 466 Hz: dark, opening a little as the chord swells.\n- VCF envelope amount 3 · 30 %\n- Filter envelope attack 7 · 570 ms\n- Filter envelope decay 7 · 1.5 s\n- Filter envelope sustain 6 · 60 %\n- Filter envelope release 7 · 1.5 s\n- Listen for: chords that get slightly brighter as they bloom.",
+          "why": "The filter keeps the pad behind everything else, and a slow filter envelope lifts it as each chord grows.\n- LPF cutoff 4.8 · 466 Hz: dark, opening a little as the chord swells.\n- VCF envelope amount 3 · 30 %\n- Filter envelope attack 7 · 570 ms\n- Filter envelope decay 7 · 1.5 s\n- Filter envelope sustain 6 · 60 %\n- Filter envelope release 7 · 1.5 s\n- Listen for: chords that get slightly brighter as they bloom.",
           "set": {
             "vcf.cutoff": 4.8,
             "vcf.envMod": 3,
@@ -521,7 +521,7 @@
         {
           "title": "Swell and spread",
           "module": "amp",
-          "why": "Long VCA times and the ensemble turn the chord into a pad. VCA A 7.5 (840 ms), D 6, S 9, R 7.6 (2.4 s).\n- Loudness envelope attack 7.5 · 790 ms\n- Loudness envelope decay 6 · 800 ms\n- Loudness envelope sustain 9 · 90 %\n- Loudness envelope release 7.6 · 2.3 s\n- Ensemble on: stereo width.\n- Listen for: each chord fading under the next.",
+          "why": "Long VCA times and the ensemble turn the chord into a pad.\n- Loudness envelope attack 7.5 · 790 ms\n- Loudness envelope decay 6 · 800 ms\n- Loudness envelope sustain 9 · 90 %\n- Loudness envelope release 7.6 · 2.3 s\n- Ensemble on: stereo width.\n- Listen for: each chord fading under the next.",
           "set": {
             "env_a.attack": 7.5,
             "env_a.decay": 6,
@@ -649,7 +649,7 @@
         {
           "title": "A reedy pulse with breath",
           "module": "osc",
-          "why": "A pulse at 40 % sounds reedy, and noise adds the breath. UNISON 1: one note at a time, four voices thick.\n- VCO waveform Pulse\n- Pulse width 3 · 40 % / 30 %: the second of the four steps.\n- Noise on: a hiss under the tone.\n- Key assignment uni1\n- Listen for: a nasal, slightly breathy line.",
+          "why": "A pulse at 40 % sounds reedy, and noise adds the breath. UNISON 1: one note at a time, four voices thick.\n- VCO waveform Pulse\n- Pulse width 3 · 40 % / 30 %: the second of the four steps.\n- Noise on: a hiss under the tone.\n- Key assignment UNISON 1\n- Listen for: a nasal, slightly breathy line.",
           "set": {
             "vco.waveform": "pulse",
             "vco.pw": 3,
@@ -660,7 +660,7 @@
         {
           "title": "Blow each note open",
           "module": "filter",
-          "why": "A sax gets brighter as the player blows harder. The filter envelope opens the tone at the start of each note and lets it settle. HPF CUTOFF 2.5 (140 Hz)\n- LPF cutoff 4.8 · 466 Hz\n- VCF envelope amount 4 · 40 %\n- Resonance 2 · 20 %\n- Filter envelope attack 3.5 · 38 ms\n- Filter envelope decay 5.5 · 570 ms\n- Filter envelope sustain 5 · 50 %\n- Filter envelope release 4 · 200 ms\n- HPF cutoff 2.5 · 134 Hz: removes the low hiss so the noise stays as breath.\n- Listen for: a soft “wah” at the start of every note.",
+          "why": "A sax gets brighter as the player blows harder. The filter envelope opens the tone at the start of each note and lets it settle.\n- LPF cutoff 4.8 · 466 Hz\n- VCF envelope amount 4 · 40 %\n- Resonance 2 · 20 %\n- Filter envelope attack 3.5 · 38 ms\n- Filter envelope decay 5.5 · 570 ms\n- Filter envelope sustain 5 · 50 %\n- Filter envelope release 4 · 200 ms\n- HPF cutoff 2.5 · 134 Hz: removes the low hiss so the noise stays as breath.\n- Listen for: a soft “wah” at the start of every note.",
           "set": {
             "vcf.cutoff": 4.8,
             "vcf.envMod": 4,
@@ -804,7 +804,7 @@
         {
           "title": "A howling filter",
           "module": "filter",
-          "why": "Resonance picks out a narrow band of the noise, which sounds like wind whistling. LFO MOD 6, LFO RATE 2.2 (0.23 Hz)\n- LPF cutoff 5.4 · 711 Hz\n- Resonance 7.5 · 75 %\n- VCF LFO mod 6 · 60 %\n- LFO rate 2.2 · 0.44 Hz: the cutoff rises and falls every four seconds or so.\n- Listen for: the hiss turning into a gusting howl.",
+          "why": "Resonance picks out a narrow band of the noise, which sounds like wind whistling.\n- LPF cutoff 5.4 · 711 Hz\n- Resonance 7.5 · 75 %\n- VCF LFO mod 6 · 60 %\n- LFO rate 2.2 · 0.44 Hz: the cutoff rises and falls every four seconds or so.\n- Listen for: the hiss turning into a gusting howl.",
           "set": {
             "vcf.cutoff": 5.4,
             "vcf.res": 7.5,
@@ -866,7 +866,7 @@
         {
           "title": "A fat single line",
           "module": "mode",
-          "why": "UNISON 1 puts all four voices on one note, and portamento slides between notes. UNISON 1.\n- Key assignment uni1\n- Portamento time 2.5 · 75 ms / oct\n- Portamento switch on\n- LPF cutoff 7 · 2.2 kHz: bright with a little edge.\n- Resonance 2.5 · 25 %\n- Listen for: a thick lead that glides.",
+          "why": "UNISON 1 puts all four voices on one note, and portamento slides between notes. UNISON 1.\n- Key assignment UNISON 1\n- Portamento time 2.5 · 75 ms / oct\n- Portamento switch on\n- LPF cutoff 7 · 2.2 kHz: bright with a little edge.\n- Resonance 2.5 · 25 %\n- Listen for: a thick lead that glides.",
           "set": {
             "kbd.assign": "uni1",
             "kbd.portamento": 2.5,
@@ -935,7 +935,7 @@
         {
           "title": "Portamento on every voice",
           "module": "glide",
-          "why": "Each voice slides from the note it played last.\n- Portamento time 4 · 190 ms / oct\n- Portamento switch on: about a fifth of a second per octave.\n- Key assignment poly2\n- Listen for: chord changes that smear into each other.",
+          "why": "Each voice slides from the note it played last.\n- Portamento time 4 · 190 ms / oct\n- Portamento switch on: about a fifth of a second per octave.\n- Key assignment POLY 2\n- Listen for: chord changes that smear into each other.",
           "set": {
             "kbd.portamento": 4,
             "kbd.portaOn": true,
@@ -1010,7 +1010,7 @@
         {
           "title": "Slow envelopes",
           "module": "env",
-          "why": "Slow times turn the dip into a long swell. Filter A 7.5 (840 ms), D 6, S 7, R 7.\n- Filter envelope attack 7.5 · 790 ms\n- Filter envelope decay 6 · 800 ms\n- Filter envelope sustain 7 · 70 %\n- Filter envelope release 7 · 1.5 s\n- Loudness envelope attack 5.5 · 200 ms\n- Loudness envelope decay 5 · 400 ms\n- Loudness envelope sustain 10 · 100 %\n- Loudness envelope release 7 · 1.5 s\n- Ensemble on\n- Listen for: the tone opening up again after you let go.",
+          "why": "Slow times turn the dip into a long swell.\n- Filter envelope attack 7.5 · 790 ms\n- Filter envelope decay 6 · 800 ms\n- Filter envelope sustain 7 · 70 %\n- Filter envelope release 7 · 1.5 s\n- Loudness envelope attack 5.5 · 200 ms\n- Loudness envelope decay 5 · 400 ms\n- Loudness envelope sustain 10 · 100 %\n- Loudness envelope release 7 · 1.5 s\n- Ensemble on\n- Listen for: the tone opening up again after you let go.",
           "set": {
             "env_f.attack": 7.5,
             "env_f.decay": 6,
@@ -1279,7 +1279,7 @@
         {
           "title": "All voices on one note",
           "module": "mode",
-          "why": "UNISON 1 makes the lead thick enough to cut through. UNISON 1.\n- Key assignment uni1\n- Sub-oscillator on: extra weight.\n- LPF cutoff 7.2 · 2.5 kHz\n- Resonance 3 · 30 %\n- VCF envelope amount 3 · 30 %\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 5.5 · 570 ms\n- Filter envelope sustain 6 · 60 %\n- Filter envelope release 4 · 200 ms\n- Listen for: a fat, bright lead with a slight bite on each note.",
+          "why": "UNISON 1 makes the lead thick enough to cut through. UNISON 1.\n- Key assignment UNISON 1\n- Sub-oscillator on: extra weight.\n- LPF cutoff 7.2 · 2.5 kHz\n- Resonance 3 · 30 %\n- VCF envelope amount 3 · 30 %\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 5.5 · 570 ms\n- Filter envelope sustain 6 · 60 %\n- Filter envelope release 4 · 200 ms\n- Listen for: a fat, bright lead with a slight bite on each note.",
           "set": {
             "kbd.assign": "uni1",
             "vco.sub": true,
@@ -1529,7 +1529,7 @@
         {
           "title": "Unison glide",
           "module": "mode",
-          "why": "UNISON 1, a short PORTAMENTO.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 4 · 200 ms\n- Loudness envelope sustain 8 · 80 %\n- Loudness envelope release 2.5 · 71 ms\n- Key assignment uni1\n- Portamento switch on\n- Portamento time 1.5 · 27 ms / oct\n- Listen for: a cheerful, gliding hook.",
+          "why": "UNISON 1, a short PORTAMENTO.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 4 · 200 ms\n- Loudness envelope sustain 8 · 80 %\n- Loudness envelope release 2.5 · 71 ms\n- Key assignment UNISON 1\n- Portamento switch on\n- Portamento time 1.5 · 27 ms / oct\n- Listen for: a cheerful, gliding hook.",
           "set": {
             "env_a.attack": 0,
             "env_a.decay": 4,
@@ -1604,7 +1604,7 @@
         {
           "title": "Unison",
           "module": "mode",
-          "why": "UNISON 1, the VCA up.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 3.5 · 140 ms\n- Loudness envelope sustain 7 · 70 %\n- Loudness envelope release 2 · 50 ms\n- Key assignment uni1\n- VCA level 9 · 90 %\n- Listen for: a punchy, resonant disco riff.",
+          "why": "UNISON 1, the VCA up.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 3.5 · 140 ms\n- Loudness envelope sustain 7 · 70 %\n- Loudness envelope release 2 · 50 ms\n- Key assignment UNISON 1\n- VCA level 9 · 90 %\n- Listen for: a punchy, resonant disco riff.",
           "set": {
             "env_a.attack": 0,
             "env_a.decay": 3.5,
@@ -1753,7 +1753,7 @@
         {
           "title": "Glide",
           "module": "glide",
-          "why": "UNISON 1, PORTAMENTO; the ensemble on.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 4 · 200 ms\n- Loudness envelope sustain 10 · 100 %\n- Loudness envelope release 4 · 200 ms\n- Key assignment uni1\n- Portamento switch on\n- Portamento time 3 · 110 ms / oct\n- Ensemble on\n- Listen for: a smooth, cosmic, gliding lead.",
+          "why": "UNISON 1, PORTAMENTO; the ensemble on.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 4 · 200 ms\n- Loudness envelope sustain 10 · 100 %\n- Loudness envelope release 4 · 200 ms\n- Key assignment UNISON 1\n- Portamento switch on\n- Portamento time 3 · 110 ms / oct\n- Ensemble on\n- Listen for: a smooth, cosmic, gliding lead.",
           "set": {
             "env_a.attack": 0,
             "env_a.decay": 4,
@@ -1897,7 +1897,7 @@
         {
           "title": "Slide",
           "module": "glide",
-          "why": "UNISON 1, PORTAMENTO, the VCA up.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 4 · 200 ms\n- Loudness envelope sustain 9 · 90 %\n- Loudness envelope release 2.5 · 71 ms\n- Key assignment uni1\n- Portamento switch on\n- Portamento time 1.5 · 27 ms / oct\n- VCA level 9 · 90 %\n- Listen for: a deep, sliding, rubbery bass.",
+          "why": "UNISON 1, PORTAMENTO, the VCA up.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 4 · 200 ms\n- Loudness envelope sustain 9 · 90 %\n- Loudness envelope release 2.5 · 71 ms\n- Key assignment UNISON 1\n- Portamento switch on\n- Portamento time 1.5 · 27 ms / oct\n- VCA level 9 · 90 %\n- Listen for: a deep, sliding, rubbery bass.",
           "set": {
             "env_a.attack": 0,
             "env_a.decay": 4,
@@ -1994,7 +1994,7 @@
         {
           "title": "Drive",
           "module": "mode",
-          "why": "UNISON 1, a short decay, the VCA full.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 3 · 100 ms\n- Loudness envelope sustain 4 · 40 %\n- Loudness envelope release 1.5 · 36 ms\n- Key assignment uni1\n- VCA level 10 · 100 %\n- Listen for: a hard, driving EBM bass.",
+          "why": "UNISON 1, a short decay, the VCA full.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 3 · 100 ms\n- Loudness envelope sustain 4 · 40 %\n- Loudness envelope release 1.5 · 36 ms\n- Key assignment UNISON 1\n- VCA level 10 · 100 %\n- Listen for: a hard, driving EBM bass.",
           "set": {
             "env_a.attack": 0,
             "env_a.decay": 3,
@@ -2396,7 +2396,7 @@
         {
           "title": "Glide",
           "module": "glide",
-          "why": "UNISON 1, a short PORTAMENTO.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 4 · 200 ms\n- Loudness envelope sustain 9 · 90 %\n- Loudness envelope release 3 · 100 ms\n- Key assignment uni1\n- Portamento switch on\n- Portamento time 1.2 · 17 ms / oct\n- Listen for: a fast, dancing lead.",
+          "why": "UNISON 1, a short PORTAMENTO.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 4 · 200 ms\n- Loudness envelope sustain 9 · 90 %\n- Loudness envelope release 3 · 100 ms\n- Key assignment UNISON 1\n- Portamento switch on\n- Portamento time 1.2 · 17 ms / oct\n- Listen for: a fast, dancing lead.",
           "set": {
             "env_a.attack": 0,
             "env_a.decay": 4,
@@ -2574,7 +2574,7 @@
         {
           "title": "Whirl",
           "module": "glide",
-          "why": "UNISON 1, a tiny PORTAMENTO, the VCA full.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 3 · 100 ms\n- Loudness envelope sustain 9 · 90 %\n- Loudness envelope release 1.5 · 36 ms\n- Key assignment uni1\n- Portamento switch on\n- Portamento time 0.8 · 8 ms / oct\n- VCA level 10 · 100 %\n- Listen for: a frantic, whirling dabke lead.",
+          "why": "UNISON 1, a tiny PORTAMENTO, the VCA full.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 3 · 100 ms\n- Loudness envelope sustain 9 · 90 %\n- Loudness envelope release 1.5 · 36 ms\n- Key assignment UNISON 1\n- Portamento switch on\n- Portamento time 0.8 · 8 ms / oct\n- VCA level 10 · 100 %\n- Listen for: a frantic, whirling dabke lead.",
           "set": {
             "env_a.attack": 0,
             "env_a.decay": 3,
@@ -3343,7 +3343,7 @@
         {
           "title": "Bend",
           "module": "glide",
-          "why": "UNISON 1, a long PORTAMENTO; the ensemble on.\n- Loudness envelope attack 2 · 10 ms\n- Loudness envelope decay 4 · 200 ms\n- Loudness envelope sustain 10 · 100 %\n- Loudness envelope release 5 · 400 ms\n- Key assignment uni1\n- Portamento switch on\n- Portamento time 2.5 · 75 ms / oct\n- Ensemble on\n- Listen for: a bending, floating horn.",
+          "why": "UNISON 1, a long PORTAMENTO; the ensemble on.\n- Loudness envelope attack 2 · 10 ms\n- Loudness envelope decay 4 · 200 ms\n- Loudness envelope sustain 10 · 100 %\n- Loudness envelope release 5 · 400 ms\n- Key assignment UNISON 1\n- Portamento switch on\n- Portamento time 2.5 · 75 ms / oct\n- Ensemble on\n- Listen for: a bending, floating horn.",
           "set": {
             "env_a.attack": 2,
             "env_a.decay": 4,
@@ -3503,7 +3503,7 @@
         {
           "title": "Swoop",
           "module": "glide",
-          "why": "UNISON 1, PORTAMENTO; the ensemble on.\n- Loudness envelope attack 1.5 · 5 ms\n- Loudness envelope decay 4 · 200 ms\n- Loudness envelope sustain 10 · 100 %\n- Loudness envelope release 5 · 400 ms\n- Key assignment uni1\n- Portamento switch on\n- Portamento time 1.5 · 27 ms / oct\n- Ensemble on\n- Listen for: a breathy, swooping flute.",
+          "why": "UNISON 1, PORTAMENTO; the ensemble on.\n- Loudness envelope attack 1.5 · 5 ms\n- Loudness envelope decay 4 · 200 ms\n- Loudness envelope sustain 10 · 100 %\n- Loudness envelope release 5 · 400 ms\n- Key assignment UNISON 1\n- Portamento switch on\n- Portamento time 1.5 · 27 ms / oct\n- Ensemble on\n- Listen for: a breathy, swooping flute.",
           "set": {
             "env_a.attack": 1.5,
             "env_a.decay": 4,
@@ -3746,7 +3746,7 @@
         {
           "title": "Glide",
           "module": "glide",
-          "why": "UNISON 1, a short PORTAMENTO, the VCA up.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 4 · 200 ms\n- Loudness envelope sustain 8 · 80 %\n- Loudness envelope release 2.5 · 71 ms\n- Key assignment uni1\n- Portamento switch on\n- Portamento time 1.2 · 17 ms / oct\n- VCA level 9 · 90 %\n- Listen for: a smooth, gliding boogie bass.",
+          "why": "UNISON 1, a short PORTAMENTO, the VCA up.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 4 · 200 ms\n- Loudness envelope sustain 8 · 80 %\n- Loudness envelope release 2.5 · 71 ms\n- Key assignment UNISON 1\n- Portamento switch on\n- Portamento time 1.2 · 17 ms / oct\n- VCA level 9 · 90 %\n- Listen for: a smooth, gliding boogie bass.",
           "set": {
             "env_a.attack": 0,
             "env_a.decay": 4,
@@ -4416,7 +4416,7 @@
         {
           "title": "Unison",
           "module": "mode",
-          "why": "UNISON 1, the VCA up.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 4 · 200 ms\n- Loudness envelope sustain 7 · 70 %\n- Loudness envelope release 2 · 50 ms\n- Key assignment uni1\n- VCA level 9 · 90 %\n- Listen for: a deep, walking bass.",
+          "why": "UNISON 1, the VCA up.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 4 · 200 ms\n- Loudness envelope sustain 7 · 70 %\n- Loudness envelope release 2 · 50 ms\n- Key assignment UNISON 1\n- VCA level 9 · 90 %\n- Listen for: a deep, walking bass.",
           "set": {
             "env_a.attack": 0,
             "env_a.decay": 4,
@@ -4767,7 +4767,7 @@
         {
           "title": "Strut",
           "module": "mode",
-          "why": "UNISON 1, a short decay with sustain, the VCA up.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 3 · 100 ms\n- Loudness envelope sustain 4 · 40 %\n- Loudness envelope release 2 · 50 ms\n- Key assignment uni1\n- VCA level 9 · 90 %\n- Listen for: a strutting funk riff.",
+          "why": "UNISON 1, a short decay with sustain, the VCA up.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 3 · 100 ms\n- Loudness envelope sustain 4 · 40 %\n- Loudness envelope release 2 · 50 ms\n- Key assignment UNISON 1\n- VCA level 9 · 90 %\n- Listen for: a strutting funk riff.",
           "set": {
             "env_a.attack": 0,
             "env_a.decay": 3,
@@ -5105,7 +5105,7 @@
         {
           "title": "Unison",
           "module": "mode",
-          "why": "UNISON 1, the VCA up.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 3.5 · 140 ms\n- Loudness envelope sustain 6 · 60 %\n- Loudness envelope release 2 · 50 ms\n- Key assignment uni1\n- VCA level 9 · 90 %\n- Listen for: a zappy Italo lead.",
+          "why": "UNISON 1, the VCA up.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 3.5 · 140 ms\n- Loudness envelope sustain 6 · 60 %\n- Loudness envelope release 2 · 50 ms\n- Key assignment UNISON 1\n- VCA level 9 · 90 %\n- Listen for: a zappy Italo lead.",
           "set": {
             "env_a.attack": 0,
             "env_a.decay": 3.5,
@@ -5274,7 +5274,7 @@
         {
           "title": "Drive",
           "module": "mode",
-          "why": "UNISON 1, a short decay, the VCA up.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 3 · 100 ms\n- Loudness envelope sustain 3 · 30 %\n- Loudness envelope release 1.5 · 36 ms\n- Key assignment uni1\n- VCA level 9 · 90 %\n- Listen for: a dark, driving minimal-wave bass.",
+          "why": "UNISON 1, a short decay, the VCA up.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 3 · 100 ms\n- Loudness envelope sustain 3 · 30 %\n- Loudness envelope release 1.5 · 36 ms\n- Key assignment UNISON 1\n- VCA level 9 · 90 %\n- Listen for: a dark, driving minimal-wave bass.",
           "set": {
             "env_a.attack": 0,
             "env_a.decay": 3,
@@ -5664,7 +5664,7 @@
         {
           "title": "Dream",
           "module": "glide",
-          "why": "UNISON 1, a short PORTAMENTO; the ensemble on.\n- Loudness envelope attack 0.5 · 1 ms\n- Loudness envelope decay 4 · 200 ms\n- Loudness envelope sustain 10 · 100 %\n- Loudness envelope release 4 · 200 ms\n- Key assignment uni1\n- Portamento switch on\n- Portamento time 1 · 12 ms / oct\n- Ensemble on\n- Listen for: a dreamy, chorused lead.",
+          "why": "UNISON 1, a short PORTAMENTO; the ensemble on.\n- Loudness envelope attack 0.5 · 1 ms\n- Loudness envelope decay 4 · 200 ms\n- Loudness envelope sustain 10 · 100 %\n- Loudness envelope release 4 · 200 ms\n- Key assignment UNISON 1\n- Portamento switch on\n- Portamento time 1 · 12 ms / oct\n- Ensemble on\n- Listen for: a dreamy, chorused lead.",
           "set": {
             "env_a.attack": 0.5,
             "env_a.decay": 4,
@@ -6633,7 +6633,7 @@
         {
           "title": "Doubled",
           "module": "mode",
-          "why": "UNISON 2: two voices a note; a slow attack, a long release; the ensemble on.\n- Loudness envelope attack 6 · 300 ms\n- Loudness envelope decay 5 · 400 ms\n- Loudness envelope sustain 10 · 100 %\n- Loudness envelope release 7.5 · 2.2 s\n- Key assignment uni2\n- Ensemble on\n- Listen for: a vast, doubled choir in fifths.",
+          "why": "UNISON 2: two voices a note; a slow attack, a long release; the ensemble on.\n- Loudness envelope attack 6 · 300 ms\n- Loudness envelope decay 5 · 400 ms\n- Loudness envelope sustain 10 · 100 %\n- Loudness envelope release 7.5 · 2.2 s\n- Key assignment UNISON 2\n- Ensemble on\n- Listen for: a vast, doubled choir in fifths.",
           "set": {
             "env_a.attack": 6,
             "env_a.decay": 5,
@@ -6968,7 +6968,7 @@
         {
           "title": "Unison",
           "module": "mode",
-          "why": "UNISON 1, the VCA up.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 4 · 200 ms\n- Loudness envelope sustain 6 · 60 %\n- Loudness envelope release 2.5 · 71 ms\n- Key assignment uni1\n- VCA level 9 · 90 %\n- Listen for: a hypnotic house riff.",
+          "why": "UNISON 1, the VCA up.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 4 · 200 ms\n- Loudness envelope sustain 6 · 60 %\n- Loudness envelope release 2.5 · 71 ms\n- Key assignment UNISON 1\n- VCA level 9 · 90 %\n- Listen for: a hypnotic house riff.",
           "set": {
             "env_a.attack": 0,
             "env_a.decay": 4,
@@ -7043,7 +7043,7 @@
         {
           "title": "Unison",
           "module": "mode",
-          "why": "UNISON 1, the VCA up.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 3.5 · 140 ms\n- Loudness envelope sustain 6 · 60 %\n- Loudness envelope release 2 · 50 ms\n- Key assignment uni1\n- VCA level 9 · 90 %\n- Listen for: a cold, robotic electro bass.",
+          "why": "UNISON 1, the VCA up.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 3.5 · 140 ms\n- Loudness envelope sustain 6 · 60 %\n- Loudness envelope release 2 · 50 ms\n- Key assignment UNISON 1\n- VCA level 9 · 90 %\n- Listen for: a cold, robotic electro bass.",
           "set": {
             "env_a.attack": 0,
             "env_a.decay": 3.5,
@@ -7194,7 +7194,7 @@
         {
           "title": "Swing",
           "module": "mode",
-          "why": "UNISON 1, a medium decay with sustain, the VCA up.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 4 · 200 ms\n- Loudness envelope sustain 6 · 60 %\n- Loudness envelope release 2 · 50 ms\n- Key assignment uni1\n- VCA level 9 · 90 %\n- Listen for: a deep, swinging house bass.",
+          "why": "UNISON 1, a medium decay with sustain, the VCA up.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 4 · 200 ms\n- Loudness envelope sustain 6 · 60 %\n- Loudness envelope release 2 · 50 ms\n- Key assignment UNISON 1\n- VCA level 9 · 90 %\n- Listen for: a deep, swinging house bass.",
           "set": {
             "env_a.attack": 0,
             "env_a.decay": 4,
@@ -7446,7 +7446,7 @@
         {
           "title": "Slide",
           "module": "glide",
-          "why": "UNISON 1, PORTAMENTO, the VCA up.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 4 · 200 ms\n- Loudness envelope sustain 8 · 80 %\n- Loudness envelope release 2.5 · 71 ms\n- Key assignment uni1\n- Portamento switch on\n- Portamento time 1.5 · 27 ms / oct\n- VCA level 9 · 90 %\n- Listen for: a wonky, sliding beat-tape bass.",
+          "why": "UNISON 1, PORTAMENTO, the VCA up.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 4 · 200 ms\n- Loudness envelope sustain 8 · 80 %\n- Loudness envelope release 2.5 · 71 ms\n- Key assignment UNISON 1\n- Portamento switch on\n- Portamento time 1.5 · 27 ms / oct\n- VCA level 9 · 90 %\n- Listen for: a wonky, sliding beat-tape bass.",
           "set": {
             "env_a.attack": 0,
             "env_a.decay": 4,
@@ -7703,7 +7703,7 @@
         {
           "title": "Sinuous",
           "module": "mode",
-          "why": "A soft attack, full sustain; UNISON 1.\n- Loudness envelope attack 1 · 2 ms\n- Loudness envelope decay 4 · 200 ms\n- Loudness envelope sustain 10 · 100 %\n- Loudness envelope release 3 · 100 ms\n- Key assignment uni1\n- Listen for: a sinuous, coiling reed melody.",
+          "why": "A soft attack, full sustain; UNISON 1.\n- Loudness envelope attack 1 · 2 ms\n- Loudness envelope decay 4 · 200 ms\n- Loudness envelope sustain 10 · 100 %\n- Loudness envelope release 3 · 100 ms\n- Key assignment UNISON 1\n- Listen for: a sinuous, coiling reed melody.",
           "set": {
             "env_a.attack": 1,
             "env_a.decay": 4,
@@ -7776,7 +7776,7 @@
         {
           "title": "Line",
           "module": "mode",
-          "why": "A soft attack, full sustain; UNISON 1.\n- Loudness envelope attack 0.5 · 1 ms\n- Loudness envelope decay 4 · 200 ms\n- Loudness envelope sustain 10 · 100 %\n- Loudness envelope release 2.5 · 71 ms\n- Key assignment uni1\n- Listen for: a haunting melodica line.",
+          "why": "A soft attack, full sustain; UNISON 1.\n- Loudness envelope attack 0.5 · 1 ms\n- Loudness envelope decay 4 · 200 ms\n- Loudness envelope sustain 10 · 100 %\n- Loudness envelope release 2.5 · 71 ms\n- Key assignment UNISON 1\n- Listen for: a haunting melodica line.",
           "set": {
             "env_a.attack": 0.5,
             "env_a.decay": 4,
@@ -7919,7 +7919,7 @@
         {
           "title": "Bounce",
           "module": "mode",
-          "why": "UNISON 1, a short decay with sustain, the VCA up.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 3 · 100 ms\n- Loudness envelope sustain 5 · 50 %\n- Loudness envelope release 1.5 · 36 ms\n- Key assignment uni1\n- VCA level 9 · 90 %\n- Listen for: a bouncy digital dancehall bass.",
+          "why": "UNISON 1, a short decay with sustain, the VCA up.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 3 · 100 ms\n- Loudness envelope sustain 5 · 50 %\n- Loudness envelope release 1.5 · 36 ms\n- Key assignment UNISON 1\n- VCA level 9 · 90 %\n- Listen for: a bouncy digital dancehall bass.",
           "set": {
             "env_a.attack": 0,
             "env_a.decay": 3,
@@ -7993,7 +7993,7 @@
         {
           "title": "Wail",
           "module": "glide",
-          "why": "UNISON 1, PORTAMENTO; the ensemble on.\n- Loudness envelope attack 0.5 · 1 ms\n- Loudness envelope decay 4 · 200 ms\n- Loudness envelope sustain 10 · 100 %\n- Loudness envelope release 4 · 200 ms\n- Key assignment uni1\n- Portamento switch on\n- Portamento time 2.5 · 75 ms / oct\n- Ensemble on\n- Listen for: an eerie, falling wail.",
+          "why": "UNISON 1, PORTAMENTO; the ensemble on.\n- Loudness envelope attack 0.5 · 1 ms\n- Loudness envelope decay 4 · 200 ms\n- Loudness envelope sustain 10 · 100 %\n- Loudness envelope release 4 · 200 ms\n- Key assignment UNISON 1\n- Portamento switch on\n- Portamento time 2.5 · 75 ms / oct\n- Ensemble on\n- Listen for: an eerie, falling wail.",
           "set": {
             "env_a.attack": 0.5,
             "env_a.decay": 4,
@@ -8603,7 +8603,7 @@
         {
           "title": "Glide",
           "module": "glide",
-          "why": "UNISON 1, a short PORTAMENTO; the ensemble on.\n- Loudness envelope attack 0.5 · 1 ms\n- Loudness envelope decay 4 · 200 ms\n- Loudness envelope sustain 10 · 100 %\n- Loudness envelope release 4.5 · 280 ms\n- Key assignment uni1\n- Portamento switch on\n- Portamento time 1.5 · 27 ms / oct\n- Ensemble on\n- Listen for: a dreamy, gliding lead.",
+          "why": "UNISON 1, a short PORTAMENTO; the ensemble on.\n- Loudness envelope attack 0.5 · 1 ms\n- Loudness envelope decay 4 · 200 ms\n- Loudness envelope sustain 10 · 100 %\n- Loudness envelope release 4.5 · 280 ms\n- Key assignment UNISON 1\n- Portamento switch on\n- Portamento time 1.5 · 27 ms / oct\n- Ensemble on\n- Listen for: a dreamy, gliding lead.",
           "set": {
             "env_a.attack": 0.5,
             "env_a.decay": 4,
@@ -8779,7 +8779,7 @@
         {
           "title": "Sweep",
           "module": "mode",
-          "why": "UNISON 1, sustain; the ensemble on.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 4 · 200 ms\n- Loudness envelope sustain 6 · 60 %\n- Loudness envelope release 3 · 100 ms\n- Key assignment uni1\n- Ensemble on\n- Listen for: a bright, sweeping Eurodance riff.",
+          "why": "UNISON 1, sustain; the ensemble on.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 4 · 200 ms\n- Loudness envelope sustain 6 · 60 %\n- Loudness envelope release 3 · 100 ms\n- Key assignment UNISON 1\n- Ensemble on\n- Listen for: a bright, sweeping Eurodance riff.",
           "set": {
             "env_a.attack": 0,
             "env_a.decay": 4,
@@ -9353,7 +9353,7 @@
         {
           "title": "Punch",
           "module": "mode",
-          "why": "A quick attack, sustain; UNISON 1.\n- Loudness envelope attack 0.3 · 1 ms\n- Loudness envelope decay 4 · 200 ms\n- Loudness envelope sustain 9 · 90 %\n- Loudness envelope release 2 · 50 ms\n- Key assignment uni1\n- Listen for: a punchy jazz-funk flute riff.",
+          "why": "A quick attack, sustain; UNISON 1.\n- Loudness envelope attack 0.3 · 1 ms\n- Loudness envelope decay 4 · 200 ms\n- Loudness envelope sustain 9 · 90 %\n- Loudness envelope release 2 · 50 ms\n- Key assignment UNISON 1\n- Listen for: a punchy jazz-funk flute riff.",
           "set": {
             "env_a.attack": 0.3,
             "env_a.decay": 4,
@@ -9601,7 +9601,7 @@
         {
           "title": "Glide",
           "module": "glide",
-          "why": "UNISON 1, a short PORTAMENTO.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 4 · 200 ms\n- Loudness envelope sustain 10 · 100 %\n- Loudness envelope release 2.5 · 71 ms\n- Key assignment uni1\n- Portamento switch on\n- Portamento time 1 · 12 ms / oct\n- Listen for: a thin, quavering clavioline.",
+          "why": "UNISON 1, a short PORTAMENTO.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 4 · 200 ms\n- Loudness envelope sustain 10 · 100 %\n- Loudness envelope release 2.5 · 71 ms\n- Key assignment UNISON 1\n- Portamento switch on\n- Portamento time 1 · 12 ms / oct\n- Listen for: a thin, quavering clavioline.",
           "set": {
             "env_a.attack": 0,
             "env_a.decay": 4,
@@ -9697,7 +9697,7 @@
         {
           "title": "Prowl",
           "module": "mode",
-          "why": "UNISON 1, a medium decay with sustain, the VCA up.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 3.5 · 140 ms\n- Loudness envelope sustain 6 · 60 %\n- Loudness envelope release 2 · 50 ms\n- Key assignment uni1\n- VCA level 9 · 90 %\n- Listen for: a cool, prowling ostinato.",
+          "why": "UNISON 1, a medium decay with sustain, the VCA up.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 3.5 · 140 ms\n- Loudness envelope sustain 6 · 60 %\n- Loudness envelope release 2 · 50 ms\n- Key assignment UNISON 1\n- VCA level 9 · 90 %\n- Listen for: a cool, prowling ostinato.",
           "set": {
             "env_a.attack": 0,
             "env_a.decay": 3.5,
@@ -9777,7 +9777,7 @@
         {
           "title": "Tense",
           "module": "mode",
-          "why": "UNISON 1, sustain, the VCA up.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 3.5 · 140 ms\n- Loudness envelope sustain 7 · 70 %\n- Loudness envelope release 2 · 50 ms\n- Key assignment uni1\n- VCA level 9 · 90 %\n- Listen for: a tense spy bass in five.",
+          "why": "UNISON 1, sustain, the VCA up.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 3.5 · 140 ms\n- Loudness envelope sustain 7 · 70 %\n- Loudness envelope release 2 · 50 ms\n- Key assignment UNISON 1\n- VCA level 9 · 90 %\n- Listen for: a tense spy bass in five.",
           "set": {
             "env_a.attack": 0,
             "env_a.decay": 3.5,
@@ -9928,7 +9928,7 @@
         {
           "title": "Funky",
           "module": "mode",
-          "why": "UNISON 1, a short decay with sustain, the VCA up.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 3.5 · 140 ms\n- Loudness envelope sustain 5 · 50 %\n- Loudness envelope release 2 · 50 ms\n- Key assignment uni1\n- VCA level 9 · 90 %\n- Listen for: a quacking novelty bass.",
+          "why": "UNISON 1, a short decay with sustain, the VCA up.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 3.5 · 140 ms\n- Loudness envelope sustain 5 · 50 %\n- Loudness envelope release 2 · 50 ms\n- Key assignment UNISON 1\n- VCA level 9 · 90 %\n- Listen for: a quacking novelty bass.",
           "set": {
             "env_a.attack": 0,
             "env_a.decay": 3.5,
@@ -11188,7 +11188,7 @@
         {
           "title": "Weight",
           "module": "mode",
-          "why": "UNISON 1, sustain, the VCA full.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 4 · 200 ms\n- Loudness envelope sustain 8 · 80 %\n- Loudness envelope release 2 · 50 ms\n- Key assignment uni1\n- VCA level 10 · 100 %\n- Listen for: a deep, heavy reggae bass.",
+          "why": "UNISON 1, sustain, the VCA full.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 4 · 200 ms\n- Loudness envelope sustain 8 · 80 %\n- Loudness envelope release 2 · 50 ms\n- Key assignment UNISON 1\n- VCA level 10 · 100 %\n- Listen for: a deep, heavy reggae bass.",
           "set": {
             "env_a.attack": 0,
             "env_a.decay": 4,
@@ -11516,7 +11516,7 @@
         {
           "title": "Stomp",
           "module": "mode",
-          "why": "UNISON 1, a short decay with sustain.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 3 · 100 ms\n- Loudness envelope sustain 4 · 40 %\n- Loudness envelope release 2 · 50 ms\n- Key assignment uni1\n- Listen for: a robotic arena-rock riff.",
+          "why": "UNISON 1, a short decay with sustain.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 3 · 100 ms\n- Loudness envelope sustain 4 · 40 %\n- Loudness envelope release 2 · 50 ms\n- Key assignment UNISON 1\n- Listen for: a robotic arena-rock riff.",
           "set": {
             "env_a.attack": 0,
             "env_a.decay": 3,
@@ -11753,7 +11753,7 @@
         {
           "title": "Soar",
           "module": "glide",
-          "why": "UNISON 1, a soft PORTAMENTO; the ensemble on.\n- Loudness envelope attack 0.5 · 1 ms\n- Loudness envelope decay 4 · 200 ms\n- Loudness envelope sustain 10 · 100 %\n- Loudness envelope release 4 · 200 ms\n- Key assignment uni1\n- Portamento switch on\n- Portamento time 1.5 · 27 ms / oct\n- Ensemble on\n- Listen for: a gentle, soaring prog lead.",
+          "why": "UNISON 1, a soft PORTAMENTO; the ensemble on.\n- Loudness envelope attack 0.5 · 1 ms\n- Loudness envelope decay 4 · 200 ms\n- Loudness envelope sustain 10 · 100 %\n- Loudness envelope release 4 · 200 ms\n- Key assignment UNISON 1\n- Portamento switch on\n- Portamento time 1.5 · 27 ms / oct\n- Ensemble on\n- Listen for: a gentle, soaring prog lead.",
           "set": {
             "env_a.attack": 0.5,
             "env_a.decay": 4,
@@ -11834,7 +11834,7 @@
         {
           "title": "Bounce",
           "module": "mode",
-          "why": "UNISON 1, a short decay with sustain, the VCA up.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 3 · 100 ms\n- Loudness envelope sustain 3 · 30 %\n- Loudness envelope release 1.5 · 36 ms\n- Key assignment uni1\n- VCA level 9 · 90 %\n- Listen for: a bouncy boogie bass.",
+          "why": "UNISON 1, a short decay with sustain, the VCA up.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 3 · 100 ms\n- Loudness envelope sustain 3 · 30 %\n- Loudness envelope release 1.5 · 36 ms\n- Key assignment UNISON 1\n- VCA level 9 · 90 %\n- Listen for: a bouncy boogie bass.",
           "set": {
             "env_a.attack": 0,
             "env_a.decay": 3,
@@ -11912,7 +11912,7 @@
         {
           "title": "Glide",
           "module": "glide",
-          "why": "UNISON 1, a short PORTAMENTO; the ensemble on.\n- Loudness envelope attack 0.5 · 1 ms\n- Loudness envelope decay 4 · 200 ms\n- Loudness envelope sustain 10 · 100 %\n- Loudness envelope release 3 · 100 ms\n- Key assignment uni1\n- Portamento switch on\n- Portamento time 1 · 12 ms / oct\n- Ensemble on\n- Listen for: a breathy synthwave sax.",
+          "why": "UNISON 1, a short PORTAMENTO; the ensemble on.\n- Loudness envelope attack 0.5 · 1 ms\n- Loudness envelope decay 4 · 200 ms\n- Loudness envelope sustain 10 · 100 %\n- Loudness envelope release 3 · 100 ms\n- Key assignment UNISON 1\n- Portamento switch on\n- Portamento time 1 · 12 ms / oct\n- Ensemble on\n- Listen for: a breathy synthwave sax.",
           "set": {
             "env_a.attack": 0.5,
             "env_a.decay": 4,
@@ -11993,7 +11993,7 @@
         {
           "title": "Hammer",
           "module": "mode",
-          "why": "UNISON 1, a short decay with sustain, the VCA up.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 3 · 100 ms\n- Loudness envelope sustain 4 · 40 %\n- Loudness envelope release 1.5 · 36 ms\n- Key assignment uni1\n- VCA level 9 · 90 %\n- Listen for: a hammering rave riff.",
+          "why": "UNISON 1, a short decay with sustain, the VCA up.\n- Loudness envelope attack 0 · 1 ms\n- Loudness envelope decay 3 · 100 ms\n- Loudness envelope sustain 4 · 40 %\n- Loudness envelope release 1.5 · 36 ms\n- Key assignment UNISON 1\n- VCA level 9 · 90 %\n- Listen for: a hammering rave riff.",
           "set": {
             "env_a.attack": 0,
             "env_a.decay": 3,

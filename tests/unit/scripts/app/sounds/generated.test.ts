@@ -154,6 +154,22 @@ describe('write.ts', () => {
     expect(written.size).toBe(0);
   });
 
+  it('refuses a registered synth whose sounds are not written from specs', async () => {
+    const { writeLibrary } = await import('@/scripts/app/sounds/write');
+    // a synth with a definition but no spec module: the Crema, taken out of the list write.ts reads for the test
+    const { GENERATED: list } = await import('@/scripts/app/sounds/generated');
+    const crema = list.crema;
+    delete list.crema;
+    try {
+      await expect(writeLibrary('crema')).rejects.toThrow(
+        'crema is not a synth whose sounds are written from specs'
+      );
+    } finally {
+      list.crema = crema;
+    }
+    expect(written.size).toBe(0);
+  });
+
   it('refuses a synth whose sounds are not written from specs', async () => {
     const { writeLibrary } = await import('@/scripts/app/sounds/write');
     await expect(writeLibrary('no-such-synth')).rejects.toThrow(

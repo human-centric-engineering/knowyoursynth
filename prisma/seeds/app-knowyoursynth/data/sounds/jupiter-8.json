@@ -56,7 +56,7 @@
         {
           "title": "ENV-1 opens the filter",
           "module": "env",
-          "why": "ENV-1 is an ADSR (attack, decay, sustain, release) that runs on every note. Here it pushes the cutoff up and lets it settle: the “blat” of a brass section. ENV MOD 5.5 (55 %), selector at ENV-1. A 2.5 (19 ms): quick but not instant, like a breath. D 5 (320 ms): the length of the bite.\n- Filter envelope depth 5.5 · 55 %: how far the envelope opens the filter.\n- ENV-1 attack 2.5 · 19 ms\n- ENV-1 decay 5 · 320 ms\n- ENV-1 sustain 4 · 40 %\n- ENV-1 release 4 · 150 ms: held chords stay a little brighter than at rest, and close quickly after you let go.\n- Listen for: stabs that bark and then darken. Move ENV MOD between 3 and 7.",
+          "why": "ENV-1 is an ADSR (attack, decay, sustain, release) that runs on every note. Here it pushes the cutoff up and lets it settle: the “blat” of a brass section. ENV MOD 5.5 (55 %), selector at ENV-1.\n- Filter envelope depth 5.5 · 55 %: how far the envelope opens the filter.\n- ENV-1 attack 2.5 · 19 ms: quick but not instant, like a breath.\n- ENV-1 decay 5 · 320 ms: the length of the bite.\n- ENV-1 sustain 4 · 40 %\n- ENV-1 release 4 · 150 ms: held chords stay a little brighter than at rest, and close quickly after you let go.\n- Listen for: stabs that bark and then darken. Move ENV MOD between 3 and 7.",
           "set": {
             "vcf.env": 5.5,
             "env1.attack": 2.5,
@@ -68,7 +68,7 @@
         {
           "title": "Shape the loudness",
           "module": "amp",
-          "why": "ENV-2 shapes the volume. Brass stabs want full level while held and a clean stop. A 1.5 (6 ms): fast, so the chord lands on the beat. S 10 (100 %): held chords stay at full level, so D does nothing. R 3.5 (100 ms): short, so each stab stops soon after you lift your hands.\n- ENV-2 attack 1.5 · 6 ms\n- ENV-2 decay 4 · 150 ms\n- ENV-2 sustain 10 · 100 %\n- ENV-2 release 3.5 · 100 ms\n- Listen for: the gaps between the stabs. Turn R up to 6 and hear them blur.",
+          "why": "ENV-2 shapes the volume. Brass stabs want full level while held and a clean stop.\n- ENV-2 attack 1.5 · 6 ms: fast, so the chord lands on the beat.\n- ENV-2 decay 4 · 150 ms\n- ENV-2 sustain 10 · 100 %: held chords stay at full level, so D does nothing.\n- ENV-2 release 3.5 · 100 ms: short, so each stab stops soon after you lift your hands.\n- Listen for: the gaps between the stabs. Turn R up to 6 and hear them blur.",
           "set": {
             "env2.attack": 1.5,
             "env2.decay": 4,
@@ -244,7 +244,7 @@
         {
           "title": "Swell in, fade out",
           "module": "amp",
-          "why": "ENV-2 makes each chord swell in like a string section and fade over a second or two. A 6.5 (500 ms): a gentle swell. S 10: full level while held. R 7 (1.3 s): chords hang over into the next.\n- ENV-2 attack 6.5 · 490 ms\n- ENV-2 decay 5 · 320 ms\n- ENV-2 sustain 10 · 100 %\n- ENV-2 release 7 · 1.3 s\n- Listen for: each new chord rising in while the last one fades.",
+          "why": "ENV-2 makes each chord swell in like a string section and fade over a second or two.\n- ENV-2 attack 6.5 · 490 ms: a gentle swell.\n- ENV-2 decay 5 · 320 ms\n- ENV-2 sustain 10 · 100 %: full level while held.\n- ENV-2 release 7 · 1.3 s: chords hang over into the next.\n- Listen for: each new chord rising in while the last one fades.",
           "set": {
             "env2.attack": 6.5,
             "env2.decay": 5,
@@ -793,7 +793,7 @@
         {
           "title": "Fade in and out",
           "module": "amp",
-          "why": "Slow envelopes keep the wind from starting and stopping abruptly. ENV-2 A 7.5 (1 s), S 10, R 8.\n- ENV-2 attack 7.5 · 990 ms\n- ENV-2 decay 5 · 320 ms\n- ENV-2 sustain 10 · 100 %\n- ENV-2 release 8 · 2.6 s\n- VCA level 10 · 100 %\n- VOLUME 9 · 90 %: a narrow band of noise is quiet, so both are turned up.\n- Listen for: the wind rising in and dying away.",
+          "why": "Slow envelopes keep the wind from starting and stopping abruptly.\n- ENV-2 attack 7.5 · 990 ms\n- ENV-2 decay 5 · 320 ms\n- ENV-2 sustain 10 · 100 %\n- ENV-2 release 8 · 2.6 s\n- VCA level 10 · 100 %\n- VOLUME 9 · 90 %: a narrow band of noise is quiet, so both are turned up.\n- Listen for: the wind rising in and dying away.",
           "set": {
             "env2.attack": 7.5,
             "env2.decay": 5,
@@ -1007,7 +1007,7 @@
         {
           "title": "VCO-2 as a modulator",
           "module": "osc",
-          "why": "LOW FREQ drops VCO-2 to a few cycles a second, and CROSS MOD lets it move VCO-1. VCO-2 NORMAL/LOW FREQ at LOW FREQ, WAVEFORM sine, RANGE 22 (about 3.6 Hz).\n- VCO-2 low frequency on\n- VCO-2 waveform sine\n- VCO-2 range 22 · +10 st\n- Cross mod 2.5 · 25 %: a gentle wobble. More turns it into a siren.\n- Listen for: a fast, even vibrato on every note.",
+          "why": "LOW FREQ drops VCO-2 to a few cycles a second, and CROSS MOD lets it move VCO-1.\n- VCO-2 low frequency on\n- VCO-2 waveform sine\n- VCO-2 range 22 · +10 st\n- Cross mod 2.5 · 25 %: a gentle wobble. More turns it into a siren.\n- Listen for: a fast, even vibrato on every note.",
           "set": {
             "vco2.lowFreq": true,
             "vco2.wave": "sine",
@@ -1092,7 +1092,7 @@
         {
           "title": "Vibrato that rises",
           "module": "mod",
-          "why": "The performance LFO is a second, sine LFO for playing vibrato. RISE TIME 6 (about 0.9 s)\n- Performance LFO on lit\n- Performance LFO to the VCOs on\n- Performance vibrato depth 4 · 40 %: a moderate vibrato.\n- Performance LFO rise time 6 · 930 ms: it fades in after each new note.\n- Listen for: long notes blooming into vibrato. Turn the button off to compare.",
+          "why": "The performance LFO is a second, sine LFO for playing vibrato.\n- Performance LFO on lit\n- Performance LFO to the VCOs on\n- Performance vibrato depth 4 · 40 %: a moderate vibrato.\n- Performance LFO rise time 6 · 930 ms: it fades in after each new note.\n- Listen for: long notes blooming into vibrato. Turn the button off to compare.",
           "set": {
             "plfo.on": true,
             "plfo.vco": true,

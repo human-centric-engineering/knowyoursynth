@@ -1073,7 +1073,7 @@
         {
           "title": "A long decay",
           "module": "env",
-          "why": "DECAY sets how slowly the filter closes after each note. DECAY 8 (about 1.5 s)\n- DECAY 8 · 1.3 s: each note brightens and then fades back over more than a second.\n- Listen for: the notes run into each other in a slow, rolling swell instead of separate plucks.",
+          "why": "DECAY sets how slowly the filter closes after each note.\n- DECAY 8 · 1.3 s: each note brightens and then fades back over more than a second.\n- Listen for: the notes run into each other in a slow, rolling swell instead of separate plucks.",
           "set": {
             "env.decay": 8
           }
@@ -1161,7 +1161,7 @@
         {
           "title": "Square wave, mellow filter",
           "module": "osc",
-          "why": "Start with the hollow wave and a filter that only rounds it off. CUTOFF 4.5, RESONANCE 3, ENVELOPE 3, DECAY 6 (about 900 ms).\n- WAVEFORM Square\n- CUTOFF 4.5 · 766 Hz\n- RESONANCE 3\n- ENVELOPE (env mod) 3\n- DECAY 6 · 800 ms\n- ACCENT (amp) 0\n- Listen for: a soft, woody arpeggio. The slid notes bend into place without a new attack.",
+          "why": "Start with the hollow wave and a filter that only rounds it off.\n- WAVEFORM Square\n- CUTOFF 4.5 · 766 Hz\n- RESONANCE 3\n- ENVELOPE (env mod) 3\n- DECAY 6 · 800 ms\n- ACCENT (amp) 0\n- Listen for: a soft, woody arpeggio. The slid notes bend into place without a new attack.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 4.5,
@@ -1348,7 +1348,7 @@
         {
           "title": "Strike each note",
           "module": "env",
-          "why": "A larger envelope moves the cutoff, and the ringing peak with it, a long way on each note. DECAY 7 (about 1.2 s)\n- ENVELOPE (env mod) 6\n- DECAY 7 · 1.0 s: the ring falls slowly back down.\n- Listen for: a bright \"ting\" at the start of every note that slides down and fades, like a struck bell.",
+          "why": "A larger envelope moves the cutoff, and the ringing peak with it, a long way on each note.\n- ENVELOPE (env mod) 6\n- DECAY 7 · 1.0 s: the ring falls slowly back down.\n- Listen for: a bright \"ting\" at the start of every note that slides down and fades, like a struck bell.",
           "set": {
             "filter.envMod": 6,
             "env.decay": 7
@@ -1423,7 +1423,7 @@
         {
           "title": "A tight country bass",
           "module": "filter",
-          "why": "Start with short, round notes so the root–fifth rhythm is clear. ENVELOPE 4, DECAY 2.5 (about 380 ms).\n- WAVEFORM Sawtooth\n- CUTOFF 3.5 · 541 Hz\n- RESONANCE 4\n- ENVELOPE (env mod) 4\n- DECAY 2.5 · 360 ms\n- ACCENT (amp) 4\n- Listen for: a bouncing bass, low note on the beat, higher note on the next.",
+          "why": "Start with short, round notes so the root–fifth rhythm is clear.\n- WAVEFORM Sawtooth\n- CUTOFF 3.5 · 541 Hz\n- RESONANCE 4\n- ENVELOPE (env mod) 4\n- DECAY 2.5 · 360 ms\n- ACCENT (amp) 4\n- Listen for: a bouncing bass, low note on the beat, higher note on the next.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3.5,
@@ -1510,7 +1510,7 @@
         {
           "title": "A growling bass",
           "module": "filter",
-          "why": "Start from a low, squelchy voice. ENVELOPE 5, DECAY 3 (about 440 ms).\n- WAVEFORM Sawtooth\n- CUTOFF 3 · 455 Hz\n- RESONANCE 6.5\n- ENVELOPE (env mod) 5\n- DECAY 3 · 400 ms\n- ACCENT (amp) 6\n- Listen for: the shuffle: each pair of notes is long-short, not even. The B flat slides up into B, and D slides up into E.",
+          "why": "Start from a low, squelchy voice.\n- WAVEFORM Sawtooth\n- CUTOFF 3 · 455 Hz\n- RESONANCE 6.5\n- ENVELOPE (env mod) 5\n- DECAY 3 · 400 ms\n- ACCENT (amp) 6\n- Listen for: the shuffle: each pair of notes is long-short, not even. The B flat slides up into B, and D slides up into E.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3,

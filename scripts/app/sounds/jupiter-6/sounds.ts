@@ -77,7 +77,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'ENV-1 pushes the filter open',
         module: 'env',
-        why: 'ENV-1 is an ADSR envelope (attack, decay, sustain, release): a shape that runs on every note. Sent to the filter it lifts the cutoff at the start of each chord and lets it settle, which is the brassy push. ENV-1 D 5 (324 ms), S 3.5 (35 %)',
+        why: 'ENV-1 is an ADSR envelope (attack, decay, sustain, release): a shape that runs on every note. Sent to the filter it lifts the cutoff at the start of each chord and lets it settle, which is the brassy push.',
         set: {
           'vcf.env': 5,
           'env1.attack': 2,
@@ -436,7 +436,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'One note at a time, sliding',
         module: 'mode',
-        why: 'A lead plays one line, and a slide between notes sounds like a bent guitar string. PORTAMENTO lit, TIME 2.5 (0.10 s an octave)',
+        why: 'A lead plays one line, and a slide between notes sounds like a bent guitar string.',
         set: {
           'voice.solo': true,
           'glide.porta': true,
@@ -823,7 +823,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Move the vowel',
         module: 'lfo',
-        why: 'LFO-1 slides the band up and down, so the vowel changes. LFO-1 DELAY 5 (0.6 s)',
+        why: 'LFO-1 slides the band up and down, so the vowel changes.',
         set: {
           'vcf.lfo': 4,
           'lfo.rate': 3,
@@ -881,7 +881,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two triangles',
         module: 'osc',
-        why: 'Triangle waves are soft and round, the body of an electric piano. VCO-2 TRIANGLE lit, RANGE 4’ (+12 st)',
+        why: 'Triangle waves are soft and round, the body of an electric piano.',
         set: {
           'vco1.saw': false,
           'vco1.tri': true,
@@ -1308,7 +1308,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Combine the waves',
         module: 'osc',
-        why: 'The waveform buttons can be combined, like organ drawbars. VCO-2 PULSE lit, RANGE 4’ (+12 st)',
+        why: 'The waveform buttons can be combined, like organ drawbars.',
         set: {
           'vco1.saw': false,
           'vco1.tri': true,
@@ -1407,7 +1407,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bring in LFO-2',
         module: 'mod',
-        why: 'LFO MOD switches on LFO-2, a sine kept for playing vibrato. RISE 6 (0.3 s)',
+        why: 'LFO MOD switches on LFO-2, a sine kept for playing vibrato.',
         set: {
           'lfo2.on': true,
           'lfo2.vco': 4,
@@ -1494,7 +1494,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Polyphonic portamento',
         module: 'glide',
-        why: 'Every voice slides from its last note. PORTAMENTO lit, TIME 4 (0.26 s an octave). POLY-2 lit: on the hardware POLY-2 keeps a key on the same voice, which suits glide.',
+        why: 'Every voice slides from its last note. POLY-2 lit: on the hardware POLY-2 keeps a key on the same voice, which suits glide.',
         set: {
           'glide.porta': true,
           'glide.time': 4,

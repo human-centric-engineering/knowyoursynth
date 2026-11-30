@@ -1228,7 +1228,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A long decay',
         module: 'env',
-        why: 'DECAY sets how slowly the filter closes after each note. DECAY 8 (about 1.5 s)',
+        why: 'DECAY sets how slowly the filter closes after each note.',
         set: {
           'env.decay': 8,
         },
@@ -1322,7 +1322,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Square wave, mellow filter',
         module: 'osc',
-        why: 'Start with the hollow wave and a filter that only rounds it off. CUTOFF 4.5, RESONANCE 3, ENVELOPE 3, DECAY 6 (about 900 ms).',
+        why: 'Start with the hollow wave and a filter that only rounds it off.',
         set: {
           'osc.wave': 'sq',
           'filter.cutoff': 4.5,
@@ -1523,7 +1523,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Strike each note',
         module: 'env',
-        why: 'A larger envelope moves the cutoff, and the ringing peak with it, a long way on each note. DECAY 7 (about 1.2 s)',
+        why: 'A larger envelope moves the cutoff, and the ringing peak with it, a long way on each note.',
         set: {
           'filter.envMod': 6,
           'env.decay': 7,
@@ -1605,7 +1605,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A tight country bass',
         module: 'filter',
-        why: 'Start with short, round notes so the root–fifth rhythm is clear. ENVELOPE 4, DECAY 2.5 (about 380 ms).',
+        why: 'Start with short, round notes so the root–fifth rhythm is clear.',
         set: {
           'osc.wave': 'saw',
           'filter.cutoff': 3.5,
@@ -1695,7 +1695,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A growling bass',
         module: 'filter',
-        why: 'Start from a low, squelchy voice. ENVELOPE 5, DECAY 3 (about 440 ms).',
+        why: 'Start from a low, squelchy voice.',
         set: {
           'osc.wave': 'saw',
           'filter.cutoff': 3,

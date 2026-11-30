@@ -54,7 +54,7 @@
         {
           "title": "ENV-1 pushes the filter open",
           "module": "env",
-          "why": "ENV-1 is an ADSR envelope (attack, decay, sustain, release): a shape that runs on every note. Sent to the filter it lifts the cutoff at the start of each chord and lets it settle, which is the brassy push. ENV-1 D 5 (324 ms), S 3.5 (35 %)\n- VCF envelope depth 5 · 50 %: how far the envelope opens the filter. The ENV-1 button beside it is lit, so ENV-1 is the one used.\n- ENV-1 attack 2 · 20 ms: quick but not instant, so the brightness pushes in like a breath.\n- ENV-1 decay 5 · 320 ms: the push lasts about a third of a second, then the chord settles a little brighter than the resting filter.\n- ENV-1 sustain 3.5 · 35 %\n- ENV-1 release 4 · 150 ms: the filter closes quickly when you let go.\n- Listen for: a “baah” on every stab. Pull VCF ENV to 0 and the chords lose their bite.",
+          "why": "ENV-1 is an ADSR envelope (attack, decay, sustain, release): a shape that runs on every note. Sent to the filter it lifts the cutoff at the start of each chord and lets it settle, which is the brassy push.\n- VCF envelope depth 5 · 50 %: how far the envelope opens the filter. The ENV-1 button beside it is lit, so ENV-1 is the one used.\n- ENV-1 attack 2 · 20 ms: quick but not instant, so the brightness pushes in like a breath.\n- ENV-1 decay 5 · 320 ms: the push lasts about a third of a second, then the chord settles a little brighter than the resting filter.\n- ENV-1 sustain 3.5 · 35 %\n- ENV-1 release 4 · 150 ms: the filter closes quickly when you let go.\n- Listen for: a “baah” on every stab. Pull VCF ENV to 0 and the chords lose their bite.",
           "set": {
             "vcf.env": 5,
             "env1.attack": 2,
@@ -326,7 +326,7 @@
         {
           "title": "One note at a time, sliding",
           "module": "mode",
-          "why": "A lead plays one line, and a slide between notes sounds like a bent guitar string. PORTAMENTO lit, TIME 2.5 (0.10 s an octave)\n- SOLO lit: one note at a time; the last key wins.\n- PORTAMENTO lit: each note slides from the last.\n- Glide time 2.5 · 100 ms/oct\n- Listen for: overlapping notes slide into each other and the sweep starts again on each.",
+          "why": "A lead plays one line, and a slide between notes sounds like a bent guitar string.\n- SOLO lit: one note at a time; the last key wins.\n- PORTAMENTO lit: each note slides from the last.\n- Glide time 2.5 · 100 ms/oct\n- Listen for: overlapping notes slide into each other and the sweep starts again on each.",
           "set": {
             "voice.solo": true,
             "glide.porta": true,
@@ -652,7 +652,7 @@
         {
           "title": "Move the vowel",
           "module": "lfo",
-          "why": "LFO-1 slides the band up and down, so the vowel changes. LFO-1 DELAY 5 (0.6 s)\n- VCF LFO depth 4 · 40 %\n- LFO-1 rate 3 · 0.42 Hz\n- LFO-1 delay time 5 · 630 ms: each new chord starts still, then the movement fades in.\n- ENV-2 attack 4.5 · 180 ms: a soft start and a fading tail.\n- ENV-2 decay 5 · 320 ms\n- ENV-2 sustain 10 · 100 %\n- ENV-2 release 6 · 700 ms\n- Listen for: “aah-ooh-aah” across each held chord.",
+          "why": "LFO-1 slides the band up and down, so the vowel changes.\n- VCF LFO depth 4 · 40 %\n- LFO-1 rate 3 · 0.42 Hz\n- LFO-1 delay time 5 · 630 ms: each new chord starts still, then the movement fades in.\n- ENV-2 attack 4.5 · 180 ms: a soft start and a fading tail.\n- ENV-2 decay 5 · 320 ms\n- ENV-2 sustain 10 · 100 %\n- ENV-2 release 6 · 700 ms\n- Listen for: “aah-ooh-aah” across each held chord.",
           "set": {
             "vcf.lfo": 4,
             "lfo.rate": 3,
@@ -708,7 +708,7 @@
         {
           "title": "Two triangles",
           "module": "osc",
-          "why": "Triangle waves are soft and round, the body of an electric piano. VCO-2 TRIANGLE lit, RANGE 4’ (+12 st)\n- VCO-1 sawtooth off\n- VCO-1 triangle lit\n- VCO-2 triangle lit: an octave up for the bright tine.\n- VCO-2 range 48 · 4'\n- Mix (VCO-1 / VCO-2) 3.5 · VCO-1 + 70 % VCO-2: VCO-2 at 70 %, under VCO-1.\n- Listen for: a pure, flute-like organ tone.",
+          "why": "Triangle waves are soft and round, the body of an electric piano.\n- VCO-1 sawtooth off\n- VCO-1 triangle lit\n- VCO-2 triangle lit: an octave up for the bright tine.\n- VCO-2 range 48 · 4'\n- Mix (VCO-1 / VCO-2) 3.5 · VCO-1 + 70 % VCO-2: VCO-2 at 70 %, under VCO-1.\n- Listen for: a pure, flute-like organ tone.",
           "set": {
             "vco1.saw": false,
             "vco1.tri": true,
@@ -1096,7 +1096,7 @@
         {
           "title": "Combine the waves",
           "module": "osc",
-          "why": "The waveform buttons can be combined, like organ drawbars. VCO-2 PULSE lit, RANGE 4’ (+12 st)\n- VCO-1 sawtooth off\n- VCO-1 triangle lit\n- VCO-1 square lit\n- VCO-2 pulse lit: with PW at 0 the pulse is a square, an octave up.\n- VCO-2 range 48 · 4'\n- Mix (VCO-1 / VCO-2) 5 · equal\n- Volume 6 · 60 %\n- Listen for: a hollow, reedy organ.",
+          "why": "The waveform buttons can be combined, like organ drawbars.\n- VCO-1 sawtooth off\n- VCO-1 triangle lit\n- VCO-1 square lit\n- VCO-2 pulse lit: with PW at 0 the pulse is a square, an octave up.\n- VCO-2 range 48 · 4'\n- Mix (VCO-1 / VCO-2) 5 · equal\n- Volume 6 · 60 %\n- Listen for: a hollow, reedy organ.",
           "set": {
             "vco1.saw": false,
             "vco1.tri": true,
@@ -1185,7 +1185,7 @@
         {
           "title": "Bring in LFO-2",
           "module": "mod",
-          "why": "LFO MOD switches on LFO-2, a sine kept for playing vibrato. RISE 6 (0.3 s)\n- LFO MOD (LFO-2 on) lit\n- LFO-2 depth (VCOs) 4 · ±19 cents\n- LFO-2 rate 5.5 · 3.55 Hz\n- LFO-2 rise time 6 · 300 ms: the vibrato waits and then swells in on each new note.\n- Listen for: long notes start straight and begin to sing.",
+          "why": "LFO MOD switches on LFO-2, a sine kept for playing vibrato.\n- LFO MOD (LFO-2 on) lit\n- LFO-2 depth (VCOs) 4 · ±19 cents\n- LFO-2 rate 5.5 · 3.55 Hz\n- LFO-2 rise time 6 · 300 ms: the vibrato waits and then swells in on each new note.\n- Listen for: long notes start straight and begin to sing.",
           "set": {
             "lfo2.on": true,
             "lfo2.vco": 4,
@@ -1269,7 +1269,7 @@
         {
           "title": "Polyphonic portamento",
           "module": "glide",
-          "why": "Every voice slides from its last note. PORTAMENTO lit, TIME 4 (0.26 s an octave). POLY-2 lit: on the hardware POLY-2 keeps a key on the same voice, which suits glide.\n- PORTAMENTO lit\n- Glide time 4 · 260 ms/oct\n- Assign mode POLY-2\n- Listen for: chords that bend into each other.",
+          "why": "Every voice slides from its last note. POLY-2 lit: on the hardware POLY-2 keeps a key on the same voice, which suits glide.\n- PORTAMENTO lit\n- Glide time 4 · 260 ms/oct\n- Assign mode POLY-2\n- Listen for: chords that bend into each other.",
           "set": {
             "glide.porta": true,
             "glide.time": 4,

@@ -391,7 +391,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Sawtooth, filter low',
         module: 'osc',
-        why: 'Start from the plain acid voice: one sawtooth and a filter that is mostly closed. CUT OFF FREQ 3 (about 450 Hz)',
+        why: 'Start from the plain acid voice: one sawtooth and a filter that is mostly closed.',
         set: {
           'osc.wave': 'saw',
           'filter.cutoff': 3,
@@ -540,7 +540,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Open it by hand',
         module: 'filter',
-        why: 'Records like this are performed on CUT OFF FREQ, opening the filter over many bars. Set a middle point to hear where it is heading. CUT OFF FREQ 4 (about 650 Hz).',
+        why: 'Records like this are performed on CUT OFF FREQ, opening the filter over many bars. Set a middle point to hear where it is heading.',
         set: {
           'filter.cutoff': 4,
         },
@@ -695,7 +695,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Sawtooth, middle filter',
         module: 'osc',
-        why: 'A sawtooth with the filter half open, so the notes are bright enough to carry a melody. CUT OFF FREQ 4 (about 650 Hz).',
+        why: 'A sawtooth with the filter half open, so the notes are bright enough to carry a melody.',
         set: {
           'osc.wave': 'saw',
           'filter.cutoff': 4,
@@ -1144,7 +1144,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Sawtooth, filter half closed',
         module: 'osc',
-        why: 'A sawtooth through a filter set fairly low, so the arpeggio is warm rather than buzzy. CUT OFF FREQ 4 (about 650 Hz).',
+        why: 'A sawtooth through a filter set fairly low, so the arpeggio is warm rather than buzzy.',
         set: {
           'osc.wave': 'saw',
           'filter.cutoff': 4,
@@ -1241,7 +1241,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Low, gentle filter',
         module: 'filter',
-        why: 'The filter is low with little resonance and a small sweep, so each note has a soft start and no squelch. CUT OFF FREQ 3 (about 450 Hz).',
+        why: 'The filter is low with little resonance and a small sweep, so each note has a soft start and no squelch.',
         set: {
           'filter.cutoff': 3,
           'filter.res': 1,
@@ -1684,7 +1684,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Sawtooth, filter low',
         module: 'osc',
-        why: 'A sawtooth with a low cutoff gives a dark, heavy note. CUT OFF FREQ 3 (about 450 Hz).',
+        why: 'A sawtooth with a low cutoff gives a dark, heavy note.',
         set: {
           'osc.wave': 'saw',
           'filter.cutoff': 3,
@@ -1788,7 +1788,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Sawtooth, filter low',
         module: 'osc',
-        why: 'The usual acid start: one sawtooth and a mostly closed filter. CUT OFF FREQ 3 (about 450 Hz).',
+        why: 'The usual acid start: one sawtooth and a mostly closed filter.',
         set: {
           'osc.wave': 'saw',
           'filter.cutoff': 3,
