@@ -29,7 +29,7 @@
         {
           "title": "Switch the arpeggio on",
           "module": "mode",
-          "why": "The arpeggio turns a held chord into single notes. On the Jupiter-4 its speed comes from the trigger generator in the MODIFIER section. TRIG RATE 7.5 (9.3 steps a second)\n- Arpeggio up: the held notes play from the bottom up, again and again.\n- Trigger rate 7.5 · 9.40 Hz · 141 BPM: fast enough to sound like a sequencer rather than a strummed chord. Lower is a lazier run.\n- Listen for: hold a chord and hear the notes run upwards. On the plain starting sound they are bright saws that run into each other.",
+          "why": "The arpeggio turns a held chord into single notes. On the Jupiter-4 its speed comes from the trigger generator in the MODIFIER section.\n- Arpeggio up: the held notes play from the bottom up, again and again.\n- Trigger rate 7.5 · 9.40 Hz · 141 BPM: fast enough to sound like a sequencer rather than a strummed chord. Lower is a lazier run.\n- Listen for: hold a chord and hear the notes run upwards. On the plain starting sound they are bright saws that run into each other.",
           "set": {
             "kbd.arpMode": "up",
             "trig.rate": 7.5
@@ -1134,7 +1134,7 @@
         {
           "title": "LFO at audio rate",
           "module": "lfo",
-          "why": "An LFO this fast no longer wobbles the pitch; it adds new frequencies to the tone. LFO RATE 9.6 (63 Hz), WAVE FORM sine.\n- LFO rate 9.6 · 61 Hz\n- VCO LFO mod 4.5 · +2.4 st: how much it bends the VCO. Higher is clangier.\n- VCO waveform square: a plain tone to start from.\n- Listen for: a rough, metallic tone. Because the LFO runs at a fixed rate, low and high notes clang differently.",
+          "why": "An LFO this fast no longer wobbles the pitch; it adds new frequencies to the tone.\n- LFO rate 9.6 · 61 Hz\n- VCO LFO mod 4.5 · +2.4 st: how much it bends the VCO. Higher is clangier.\n- VCO waveform square: a plain tone to start from.\n- Listen for: a rough, metallic tone. Because the LFO runs at a fixed rate, low and high notes clang differently.",
           "set": {
             "lfo.rate": 9.6,
             "vco.lfoMod": 4.5,
@@ -1201,7 +1201,7 @@
         {
           "title": "Random order, held",
           "module": "mode",
-          "why": "RANDOM picks the next held note at random each step, and HOLD keeps the pattern running after you let go. TRIG RATE 7 (7.7 steps a second).\n- Arpeggio random\n- HOLD lit\n- Trigger rate 7 · 7.73 Hz · 116 BPM\n- Listen for: an endless, wandering line from one chord.",
+          "why": "RANDOM picks the next held note at random each step, and HOLD keeps the pattern running after you let go.\n- Arpeggio random\n- HOLD lit\n- Trigger rate 7 · 7.73 Hz · 116 BPM\n- Listen for: an endless, wandering line from one chord.",
           "set": {
             "kbd.arpMode": "random",
             "kbd.hold": true,
@@ -1421,7 +1421,7 @@
         {
           "title": "Bubble",
           "module": "mode",
-          "why": "Arpeggio UP, the trigger rate at sixteenths. Trigger rate 7 · 7.61 Hz · 114 BPM.\n- Arpeggio up\n- Trigger rate 6.96 · 7.61 Hz · 114 BPM\n- Listen for: the chord stepped one note at a time.",
+          "why": "Arpeggio UP, the trigger rate at sixteenths.\n- Arpeggio up\n- Trigger rate 6.96 · 7.61 Hz · 114 BPM\n- Listen for: the chord stepped one note at a time.",
           "set": {
             "kbd.arpMode": "up",
             "trig.rate": 6.96
@@ -1734,7 +1734,7 @@
         {
           "title": "Waiting vibrato",
           "module": "lfo",
-          "why": "The low-pass bright; LFO on the VCO with DELAY. LFO rate 6 · 5.48 Hz.\n- LPF cutoff 6.5 · 1.5 kHz\n- Resonance 2 · 20 %\n- VCF envelope amount 1 · 10 %\n- Keyboard follow 40\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 4 · 200 ms\n- Filter envelope sustain 8 · 80 %\n- Filter envelope release 4 · 200 ms\n- VCO LFO mod 2 · +0.5 st\n- LFO waveform Sine\n- LFO rate 5.99 · 5.48 Hz\n- LFO delay time 4 · 1.6 s\n- Listen for: vibrato blooming on held notes.",
+          "why": "The low-pass bright; LFO on the VCO with DELAY.\n- LPF cutoff 6.5 · 1.5 kHz\n- Resonance 2 · 20 %\n- VCF envelope amount 1 · 10 %\n- Keyboard follow 40\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 4 · 200 ms\n- Filter envelope sustain 8 · 80 %\n- Filter envelope release 4 · 200 ms\n- VCO LFO mod 2 · +0.5 st\n- LFO waveform Sine\n- LFO rate 5.99 · 5.48 Hz\n- LFO delay time 4 · 1.6 s\n- Listen for: vibrato blooming on held notes.",
           "set": {
             "vcf.cutoff": 6.5,
             "vcf.res": 2,
@@ -2715,7 +2715,7 @@
         {
           "title": "Whistle",
           "module": "lfo",
-          "why": "The low-pass low with full key follow; LFO vibrato with DELAY. LFO rate 6 · 5.48 Hz.\n- LPF cutoff 4 · 266 Hz\n- Resonance 1 · 10 %\n- VCF envelope amount 0 · 0 %\n- Keyboard follow 100\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 4 · 200 ms\n- Filter envelope sustain 10 · 100 %\n- Filter envelope release 4 · 200 ms\n- VCO LFO mod 1.8 · +0.4 st\n- LFO rate 5.99 · 5.48 Hz\n- LFO delay time 4 · 1.6 s\n- Listen for: a pure, whistled tone with a late vibrato.",
+          "why": "The low-pass low with full key follow; LFO vibrato with DELAY.\n- LPF cutoff 4 · 266 Hz\n- Resonance 1 · 10 %\n- VCF envelope amount 0 · 0 %\n- Keyboard follow 100\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 4 · 200 ms\n- Filter envelope sustain 10 · 100 %\n- Filter envelope release 4 · 200 ms\n- VCO LFO mod 1.8 · +0.4 st\n- LFO rate 5.99 · 5.48 Hz\n- LFO delay time 4 · 1.6 s\n- Listen for: a pure, whistled tone with a late vibrato.",
           "set": {
             "vcf.cutoff": 4,
             "vcf.res": 1,
@@ -3485,7 +3485,7 @@
         {
           "title": "Blown",
           "module": "filter",
-          "why": "The low-pass with resonance and a slow envelope attack; a wide vibrato with DELAY. LFO rate 6 · 5.48 Hz.\n- LPF cutoff 5 · 537 Hz\n- Resonance 3 · 30 %\n- VCF envelope amount 3 · 30 %\n- Keyboard follow 40\n- Filter envelope attack 2 · 10 ms\n- Filter envelope decay 5 · 400 ms\n- Filter envelope sustain 7 · 70 %\n- Filter envelope release 4 · 200 ms\n- VCO LFO mod 2.5 · +0.8 st\n- LFO rate 5.99 · 5.48 Hz\n- LFO delay time 4 · 1.6 s\n- Listen for: a blown swell and a wide vibrato.",
+          "why": "The low-pass with resonance and a slow envelope attack; a wide vibrato with DELAY.\n- LPF cutoff 5 · 537 Hz\n- Resonance 3 · 30 %\n- VCF envelope amount 3 · 30 %\n- Keyboard follow 40\n- Filter envelope attack 2 · 10 ms\n- Filter envelope decay 5 · 400 ms\n- Filter envelope sustain 7 · 70 %\n- Filter envelope release 4 · 200 ms\n- VCO LFO mod 2.5 · +0.8 st\n- LFO rate 5.99 · 5.48 Hz\n- LFO delay time 4 · 1.6 s\n- Listen for: a blown swell and a wide vibrato.",
           "set": {
             "vcf.cutoff": 5,
             "vcf.res": 3,
@@ -5402,7 +5402,7 @@
         {
           "title": "Breathing",
           "module": "osc",
-          "why": "A pulse with PW MOD and the sub-oscillator. LFO rate 1 · 0.20 Hz.\n- VCO waveform Pulse\n- VCO range 8'\n- PW switch MOD\n- Pulse width 6 · 20 % / 60 %\n- Sub-oscillator on\n- LFO waveform Sine\n- LFO rate 1.04 · 0.20 Hz\n- Listen for: a slowly breathing tone.",
+          "why": "A pulse with PW MOD and the sub-oscillator.\n- VCO waveform Pulse\n- VCO range 8'\n- PW switch MOD\n- Pulse width 6 · 20 % / 60 %\n- Sub-oscillator on\n- LFO waveform Sine\n- LFO rate 1.04 · 0.20 Hz\n- Listen for: a slowly breathing tone.",
           "set": {
             "vco.waveform": "pulse",
             "vco.range": "8",
@@ -11735,7 +11735,7 @@
         {
           "title": "Lyrical",
           "module": "lfo",
-          "why": "The low-pass warm with a little resonance; LFO vibrato with DELAY. LFO rate 6 · 5.48 Hz.\n- LPF cutoff 5.5 · 763 Hz\n- Resonance 2 · 20 %\n- VCF envelope amount 1 · 10 %\n- Keyboard follow 40\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 4 · 200 ms\n- Filter envelope sustain 8 · 80 %\n- Filter envelope release 4 · 200 ms\n- VCO LFO mod 1.8 · +0.4 st\n- LFO rate 5.99 · 5.48 Hz\n- LFO delay time 4 · 1.6 s\n- Listen for: a lyrical tone with a late vibrato.",
+          "why": "The low-pass warm with a little resonance; LFO vibrato with DELAY.\n- LPF cutoff 5.5 · 763 Hz\n- Resonance 2 · 20 %\n- VCF envelope amount 1 · 10 %\n- Keyboard follow 40\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 4 · 200 ms\n- Filter envelope sustain 8 · 80 %\n- Filter envelope release 4 · 200 ms\n- VCO LFO mod 1.8 · +0.4 st\n- LFO rate 5.99 · 5.48 Hz\n- LFO delay time 4 · 1.6 s\n- Listen for: a lyrical tone with a late vibrato.",
           "set": {
             "vcf.cutoff": 5.5,
             "vcf.res": 2,

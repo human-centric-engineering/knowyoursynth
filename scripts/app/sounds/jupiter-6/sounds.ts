@@ -436,7 +436,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'One note at a time, sliding',
         module: 'mode',
-        why: 'A lead plays one line, and a slide between notes sounds like a bent guitar string. PORTAMENTO lit, TIME 2.5 (0.10 s an octave)',
+        why: 'A lead plays one line, and a slide between notes sounds like a bent guitar string.',
         set: {
           'voice.solo': true,
           'glide.porta': true,
@@ -602,7 +602,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Start the arpeggio',
         module: 'mode',
-        why: 'UP starts the arpeggio: hold a chord and its notes play one at a time from the bottom up. RATE 5.5 (5.9 notes a second)',
+        why: 'UP starts the arpeggio: hold a chord and its notes play one at a time from the bottom up.',
         set: {
           'arp.up': true,
           'arp.rate': 5.5,
@@ -1494,7 +1494,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Polyphonic portamento',
         module: 'glide',
-        why: 'Every voice slides from its last note. PORTAMENTO lit, TIME 4 (0.26 s an octave). POLY-2 lit: on the hardware POLY-2 keeps a key on the same voice, which suits glide.',
+        why: 'Every voice slides from its last note. POLY-2 lit: on the hardware POLY-2 keeps a key on the same voice, which suits glide.',
         set: {
           'glide.porta': true,
           'glide.time': 4,
@@ -1654,7 +1654,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Random steps',
         module: 'lfo',
-        why: 'LFO-1 RANDOM picks a new value each cycle. WAVEFORM RANDOM, RATE 5.5 (3 steps a second).',
+        why: 'LFO-1 RANDOM picks a new value each cycle.',
         set: {
           'lfo.wave': 'rnd',
           'lfo.rate': 5.5,
@@ -7392,7 +7392,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Sweep',
         module: 'mode',
-        why: 'UP over four octaves, fast. Arpeggio rate 7 · 9.61 Hz (144 BPM)',
+        why: 'UP over four octaves, fast.',
         set: {
           'arp.up': true,
           'arp.down': false,

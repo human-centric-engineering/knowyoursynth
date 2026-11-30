@@ -383,15 +383,15 @@ describe('toStepSpec', () => {
   });
 
   it('takes a position only after the control’s own label, not any capital word', () => {
-    // LFO 5, VCF 3 gives the values swapped: neither label is the other control's
+    // `A 5, D 3` gives the attack's and the decay's positions swapped: each label is the other control's
     const j4 = defOf('jupiter-4');
     const st: PresetStep = {
       title: 'Swap',
-      module: 'mod',
-      why: 'Swap.\n- WOBBLE 5, SWEEP 3: a slow wobble',
+      module: 'amp',
+      why: 'Swap.\n- VCA A 5, D 3: a slow wobble',
       set: { 'env_a.attack': 3, 'env_a.decay': 5 },
     };
-    expect(toStepSpec(j4, st, at(j4, st)).moved).toEqual(['WOBBLE 5, SWEEP 3: a slow wobble']);
+    expect(toStepSpec(j4, st, at(j4, st)).moved).toEqual(['VCA A 5, D 3: a slow wobble']);
   });
 
   it('takes prose that opens with A for prose, not a shorthand label', () => {

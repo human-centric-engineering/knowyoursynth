@@ -121,7 +121,7 @@
         {
           "title": "Start the arpeggio",
           "module": "mode",
-          "why": "The arpeggio turns a held chord into a run of single notes. RATE 6.5 (7 notes a second)\n- Arpeggio mode UP: the notes play from the bottom up. Press it again to stop.\n- Arpeggio range 2 octaves: after the first octave the pattern repeats an octave higher.\n- Arpeggio rate 6.5 · 7.01 Hz: a steady sixteenth-note pulse at about 105 BPM.\n- Listen for: a bright saw arpeggio. The next steps soften it into a pluck.",
+          "why": "The arpeggio turns a held chord into a run of single notes.\n- Arpeggio mode UP: the notes play from the bottom up. Press it again to stop.\n- Arpeggio range 2 octaves: after the first octave the pattern repeats an octave higher.\n- Arpeggio rate 6.5 · 7.01 Hz: a steady sixteenth-note pulse at about 105 BPM.\n- Listen for: a bright saw arpeggio. The next steps soften it into a pluck.",
           "set": {
             "arp.mode": "up",
             "arp.range": 2,
@@ -1167,7 +1167,7 @@
         {
           "title": "Tremolo",
           "module": "amp",
-          "why": "The LFO dips the volume up and down. LFO RATE 6 (2.8 Hz), sine.\n- Tremolo depth 2\n- LFO rate 6 · 2.76 Hz\n- Listen for: a gentle, regular pulsing. Step 3 is deeper; 0 is off.",
+          "why": "The LFO dips the volume up and down.\n- Tremolo depth 2\n- LFO rate 6 · 2.76 Hz\n- Listen for: a gentle, regular pulsing. Step 3 is deeper; 0 is off.",
           "set": {
             "vca.lfo": 2,
             "lfo.rate": 6
@@ -1295,7 +1295,7 @@
         {
           "title": "Random over three octaves",
           "module": "mode",
-          "why": "RANDOM picks a held note at random on each step. MODE RANDOM, RANGE 3, RATE 7 (about 8 notes a second).\n- Arpeggio mode RANDOM\n- Arpeggio range 3 octaves\n- Arpeggio rate 7 · 8.14 Hz\n- Listen for: a scattered, changing pattern.",
+          "why": "RANDOM picks a held note at random on each step.\n- Arpeggio mode RANDOM\n- Arpeggio range 3 octaves\n- Arpeggio rate 7 · 8.14 Hz\n- Listen for: a scattered, changing pattern.",
           "set": {
             "arp.mode": "random",
             "arp.range": 3,
