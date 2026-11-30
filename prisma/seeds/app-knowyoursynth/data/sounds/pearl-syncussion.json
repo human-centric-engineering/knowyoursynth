@@ -30,7 +30,7 @@
         {
           "title": "One oscillator, tuned low",
           "module": "osc",
-          "why": "OSC MODE starts at A, one oscillator, the classic drum-synth sound. TUNE sets the pitch the drum is struck at.\n- Channel 1 TUNE 3.5 (177 Hz): a floor tom. The keys below middle C strike channel 1 at this pitch whichever key you press.\n- Listen for: a short, dull knock. It is still a click of a drum; the next steps give it length and its fall.",
+          "why": "OSC MODE starts at A, one oscillator, the classic drum-synth sound. TUNE sets the pitch the drum is struck at.\n- TUNE (channel 1) 3.5 · 177 Hz: a floor tom. The keys below middle C strike channel 1 at this pitch whichever key you press.\n- SWEEP (channel 1) Down\n- Listen for: a short, dull knock. It is still a click of a drum; the next steps give it length and its fall.",
           "set": {
             "ch1.tune": 3.5,
             "ch1.sweep": "down"
@@ -39,7 +39,7 @@
         {
           "title": "Let it ring",
           "module": "env",
-          "why": "DECAY sets how long the drum rings, and the same decay closes the filter as it fades.\n- Channel 1 DECAY 6.5 (300 ms): long enough to hear the pitch move.\n- Channel 1 WIDTH 3 (1.8 oct): the strike opens the filter almost two octaves above TUNE and it falls back as the drum dies, a soft attack rather than a crack.\n- Listen for: a round tone with a little brightness at the front. Play some keys softly: a gentle hit is quieter and duller, as on a pad.",
+          "why": "DECAY sets how long the drum rings, and the same decay closes the filter as it fades.\n- DECAY (channel 1) 6.5 · 300 ms: long enough to hear the pitch move.\n- WIDTH (channel 1) 3 · 1.8 oct: the strike opens the filter almost two octaves above TUNE and it falls back as the drum dies, a soft attack rather than a crack.\n- Listen for: a round tone with a little brightness at the front. Play some keys softly: a gentle hit is quieter and duller, as on a pad.",
           "set": {
             "ch1.decay": 6.5,
             "ch1.width": 3
@@ -48,7 +48,7 @@
         {
           "title": "The falling sweep",
           "module": "mod",
-          "why": "SWEEP is already DOWN: every strike starts at TUNE and slides down by RANGE at SPEED. This fall is the sound of the Syncussion.\n- Channel 1 SWEEP SPEED 4 (360 ms): the time the fall takes. Slower is a lazy “peeew”, faster a thump.\n- Channel 1 SWEEP RANGE 3.5 (+12.6 st): a fall of just over an octave.\n- Listen for: each hit dropping in pitch as it fades. Set SWEEP to OFF and the tom turns into a plain knock.",
+          "why": "SWEEP is already DOWN: every strike starts at TUNE and slides down by RANGE at SPEED. This fall is the sound of the Syncussion.\n- SWEEP SPEED (channel 1) 4 · 360 ms: the time the fall takes. Slower is a lazy “peeew”, faster a thump.\n- SWEEP RANGE (channel 1) 3.5 · +12.6 st: a fall of just over an octave.\n- Listen for: each hit dropping in pitch as it fades. Set SWEEP to OFF and the tom turns into a plain knock.",
           "set": {
             "ch1.sweepSpeed": 4,
             "ch1.sweepRange": 3.5
@@ -57,7 +57,7 @@
         {
           "title": "A second, higher tom",
           "module": "osc",
-          "why": "Channel 2 is a whole second drum, played from middle C up. Set it like channel 1, a little higher.\n- Channel 2 TUNE 5 (330 Hz), DECAY 6 (220 ms), WIDTH 3 (1.8 oct): a rack tom, a little shorter.\n- Channel 2 SWEEP SPEED 4 (360 ms), RANGE 3.5 (+12.6 st): the same fall.\n- Listen for: the fill moving between a low and a high tom.",
+          "why": "Channel 2 is a whole second drum, played from middle C up. Set it like channel 1, a little higher.\n- TUNE (channel 2) 5 · 330 Hz\n- DECAY (channel 2) 6 · 220 ms\n- WIDTH (channel 2) 3 · 1.8 oct: a rack tom, a little shorter.\n- SWEEP SPEED (channel 2) 4 · 360 ms: the same fall.\n- SWEEP RANGE (channel 2) 3.5 · +12.6 st\n- SWEEP (channel 2) Down\n- Listen for: the fill moving between a low and a high tom.",
           "set": {
             "ch2.tune": 5,
             "ch2.decay": 6,
@@ -108,7 +108,7 @@
         {
           "title": "Strike it high",
           "module": "osc",
-          "why": "A laser starts where a tom would be a bell.\n- Channel 2 TUNE 9 (1.7 kHz): high and piercing.\n- Listen for: a short high ping on the keys from middle C up.",
+          "why": "A laser starts where a tom would be a bell.\n- TUNE (channel 2) 9 · 1.7 kHz: high and piercing.\n- SWEEP (channel 2) Down\n- Listen for: a short high ping on the keys from middle C up.",
           "set": {
             "ch2.tune": 9,
             "ch2.sweep": "down"
@@ -117,7 +117,7 @@
         {
           "title": "A long, deep dive",
           "module": "mod",
-          "why": "SWEEP is DOWN. Make the fall long and wide.\n- Channel 2 SWEEP RANGE 10 (+36 st): three octaves, the whole range.\n- Channel 2 SWEEP SPEED 3 (590 ms): slow enough to hear the whole dive.\n- Listen for: a “pyeeew” falling right down.",
+          "why": "SWEEP is DOWN. Make the fall long and wide.\n- SWEEP RANGE (channel 2) 10 · +36 st: three octaves, the whole range.\n- SWEEP SPEED (channel 2) 3 · 590 ms: slow enough to hear the whole dive.\n- SWEEP (channel 1) Down\n- Listen for: a “pyeeew” falling right down.",
           "set": {
             "ch2.sweepRange": 10,
             "ch2.sweepSpeed": 3,
@@ -127,7 +127,7 @@
         {
           "title": "Let it ring, keep it pure",
           "module": "env",
-          "why": "DECAY has to outlast the dive, and a narrow WIDTH keeps the tone a clean whistle.\n- Channel 2 DECAY 7.5 (550 ms): the shot rings through its fall.\n- Channel 2 WIDTH 2 (1.2 oct): only a little brightness on the strike.\n- Listen for: the full laser. Raise WIDTH and it gains a harsher, buzzier edge.",
+          "why": "DECAY has to outlast the dive, and a narrow WIDTH keeps the tone a clean whistle.\n- DECAY (channel 2) 7.5 · 550 ms: the shot rings through its fall.\n- WIDTH (channel 2) 2 · 1.2 oct: only a little brightness on the strike.\n- Listen for: the full laser. Raise WIDTH and it gains a harsher, buzzier edge.",
           "set": {
             "ch2.decay": 7.5,
             "ch2.width": 2
@@ -174,7 +174,7 @@
         {
           "title": "Switch to FM",
           "module": "osc",
-          "why": "OSC MODE B: oscillator 1 frequency-modulates oscillator 2, and only oscillator 2 is heard.\n- Channel 2 OSC MODE B: the tone turns hard and metallic at once.\n- Channel 2 TUNE 6 (500 Hz): a mid bell.\n- Listen for: a clang instead of a knock. Turn OSC MODE back to A to hear the plain oscillator again.",
+          "why": "OSC MODE B: oscillator 1 frequency-modulates oscillator 2, and only oscillator 2 is heard.\n- OSC MODE (channel 2) B: FM, metallic: the tone turns hard and metallic at once.\n- TUNE (channel 2) 6 · 500 Hz: a mid bell.\n- Listen for: a clang instead of a knock. Turn OSC MODE back to A to hear the plain oscillator again.",
           "set": {
             "ch2.mode": "B",
             "ch2.tune": 6
@@ -183,7 +183,7 @@
         {
           "title": "Hold the pitch",
           "module": "mod",
-          "why": "A bell does not fall in pitch, so turn the sweep off.\n- Channel 2 SWEEP OFF.\n- Listen for: a steady, ringing pitch.",
+          "why": "A bell does not fall in pitch, so turn the sweep off.\n- SWEEP (channel 2) Off\n- SWEEP (channel 1) Down\n- Listen for: a steady, ringing pitch.",
           "set": {
             "ch2.sweep": "off",
             "ch1.sweep": "down"
@@ -192,7 +192,7 @@
         {
           "title": "Let it ring bright",
           "module": "env",
-          "why": "- Channel 2 DECAY 8.5 (1.0 s): a full second of ring.\n- Channel 2 WIDTH 5 (3.0 oct): the strike opens the filter three octaves, so the clang is bright, then mellows as it dies.\n- Listen for: the brightness fading while the bell keeps ringing. The soft hit in the riff is darker as well as quieter.",
+          "why": "- DECAY (channel 2) 8.5 · 1.0 s: a full second of ring.\n- WIDTH (channel 2) 5 · 3.0 oct: the strike opens the filter three octaves, so the clang is bright, then mellows as it dies.\n- Listen for: the brightness fading while the bell keeps ringing. The soft hit in the riff is darker as well as quieter.",
           "set": {
             "ch2.decay": 8.5,
             "ch2.width": 5
@@ -240,7 +240,7 @@
         {
           "title": "The body: a short, tuned knock",
           "module": "osc",
-          "why": "Channel 1 is the drum skin.\n- Channel 1 TUNE 4.5 (268 Hz): the snare’s note.\n- Channel 1 DECAY 4.5 (91 ms): short, a knock not a tom.\n- Listen for: a woody tock on the keys below middle C.",
+          "why": "Channel 1 is the drum skin.\n- TUNE (channel 1) 4.5 · 268 Hz: the snare’s note.\n- DECAY (channel 1) 4.5 · 91 ms: short, a knock not a tom.\n- SWEEP (channel 1) Down\n- Listen for: a woody tock on the keys below middle C.",
           "set": {
             "ch1.tune": 4.5,
             "ch1.decay": 4.5,
@@ -250,7 +250,7 @@
         {
           "title": "A quick drop on the body",
           "module": "mod",
-          "why": "A fast, small sweep gives the skin its snap.\n- Channel 1 SWEEP SPEED 7 (85 ms), RANGE 2 (+7.2 st): a fifth down, very fast.\n- Listen for: a tighter, punchier tock.",
+          "why": "A fast, small sweep gives the skin its snap.\n- SWEEP SPEED (channel 1) 7 · 85 ms: a fifth down, very fast.\n- SWEEP RANGE (channel 1) 2 · +7.2 st\n- Listen for: a tighter, punchier tock.",
           "set": {
             "ch1.sweepSpeed": 7,
             "ch1.sweepRange": 2
@@ -259,7 +259,7 @@
         {
           "title": "The wires: noise on channel 2",
           "module": "osc",
-          "why": "OSC MODE F is noise alone. TUNE still sets the filter, so here it sets the noise’s colour.\n- Channel 2 OSC MODE F.\n- Channel 2 TUNE 7.5 (932 Hz): the filter sits about an octave above that, a mid hiss.\n- Channel 2 WIDTH 6 (3.6 oct) and DECAY 5 (120 ms): a bright burst that dies quickly.\n- Listen for: the two together on each beat. The riff strikes both channels at once, a key below middle C and one above.",
+          "why": "OSC MODE F is noise alone. TUNE still sets the filter, so here it sets the noise’s colour.\n- OSC MODE (channel 2) F: noise only\n- TUNE (channel 2) 7.5 · 932 Hz: the filter sits about an octave above that, a mid hiss.\n- WIDTH (channel 2) 6 · 3.6 oct\n- DECAY (channel 2) 5 · 120 ms: a bright burst that dies quickly.\n- SWEEP (channel 2) Down\n- Listen for: the two together on each beat. The riff strikes both channels at once, a key below middle C and one above.",
           "set": {
             "ch2.mode": "F",
             "ch2.tune": 7.5,
@@ -309,7 +309,7 @@
         {
           "title": "A ringing FM tone",
           "module": "osc",
-          "why": "- Channel 1 OSC MODE B: the metallic FM mode.\n- Channel 1 TUNE 5.5 (406 Hz).\n- Channel 1 SWEEP OFF, so the pitch only moves where the sample and hold puts it.\n- Listen for: a steady clang below middle C.",
+          "why": "Channel 1 SWEEP OFF, so the pitch only moves where the sample and hold puts it.\n- OSC MODE (channel 1) B: FM, metallic: the metallic FM mode.\n- TUNE (channel 1) 5.5 · 406 Hz\n- SWEEP (channel 1) Off\n- Listen for: a steady clang below middle C.",
           "set": {
             "ch1.mode": "B",
             "ch1.tune": 5.5,
@@ -319,7 +319,7 @@
         {
           "title": "Ring long enough to talk",
           "module": "env",
-          "why": "- Channel 1 DECAY 7 (410 ms).\n- Listen for: each hit ringing on through the beat.",
+          "why": "- DECAY (channel 1) 7 · 410 ms\n- Listen for: each hit ringing on through the beat.",
           "set": {
             "ch1.decay": 7
           }
@@ -327,7 +327,7 @@
         {
           "title": "Switch on the sample and hold",
           "module": "lfo",
-          "why": "S/H takes a new random pitch at LFO SPEED, by up to LFO DEPTH. The LFO WAVE switch stays OFF.\n- Channel 1 S/H ON.\n- Channel 1 LFO SPEED 7 (12 Hz): twelve new pitches a second.\n- Channel 1 LFO DEPTH 6 (+4.3 st): up to a third either way.\n- Listen for: the chatter. Slow the LFO SPEED right down and it becomes a random melody instead.",
+          "why": "S/H takes a new random pitch at LFO SPEED, by up to LFO DEPTH. The LFO WAVE switch stays OFF.\n- S/H (channel 1) on\n- LFO SPEED (channel 1) 7 · 12 Hz: twelve new pitches a second.\n- LFO DEPTH (channel 1) 6 · +4.3 st: up to a third either way.\n- SWEEP (channel 2) Down\n- Listen for: the chatter. Slow the LFO SPEED right down and it becomes a random melody instead.",
           "set": {
             "ch1.sh": true,
             "ch1.lfoSpeed": 7,
@@ -379,7 +379,7 @@
         {
           "title": "Switch to mode D",
           "module": "osc",
-          "why": "OSC MODE D mixes the two oscillators, and the SWEEP faders no longer do anything: the hit sets the sweep.\n- Channel 1 OSC MODE D.\n- Channel 1 TUNE 4 (217 Hz).\n- Listen for: two tones, slightly apart, swooping up into pitch as they are struck.",
+          "why": "OSC MODE D mixes the two oscillators, and the SWEEP faders no longer do anything: the hit sets the sweep.\n- OSC MODE (channel 1) D: two oscillators, swept by the hit\n- TUNE (channel 1) 4 · 217 Hz\n- SWEEP (channel 1) Down\n- SWEEP (channel 2) Down\n- Listen for: two tones, slightly apart, swooping up into pitch as they are struck.",
           "set": {
             "ch1.mode": "D",
             "ch1.tune": 4,
@@ -390,7 +390,7 @@
         {
           "title": "Give the hits room",
           "module": "env",
-          "why": "- Channel 1 DECAY 6.5 (300 ms).\n- Channel 1 WIDTH 5 (3.0 oct): hard hits are brighter as well as louder, because the hit also sets how far the decay opens the filter.\n- Listen for: the riff’s soft and hard notes. Soft ones are quiet thuds; the hard ones on the beat swoop and crack.",
+          "why": "- DECAY (channel 1) 6.5 · 300 ms\n- WIDTH (channel 1) 5 · 3.0 oct: hard hits are brighter as well as louder, because the hit also sets how far the decay opens the filter.\n- Listen for: the riff’s soft and hard notes. Soft ones are quiet thuds; the hard ones on the beat swoop and crack.",
           "set": {
             "ch1.decay": 6.5,
             "ch1.width": 5

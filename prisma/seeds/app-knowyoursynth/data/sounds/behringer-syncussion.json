@@ -26,7 +26,7 @@
         {
           "title": "Tune it right down",
           "module": "osc",
-          "why": "- CH 1 TUNE 0.5 (51 Hz): the bottom of the kick, the boom you feel.\n- Listen for: a soft low knock below middle C.",
+          "why": "- TUNE (channel 1) 0.5 · 51 Hz: the bottom of the kick, the boom you feel.\n- SWEEP (channel 1) Down\n- Listen for: a soft low knock below middle C.",
           "set": {
             "ch1.tune": 0.5,
             "ch1.sweep": "down"
@@ -35,7 +35,7 @@
         {
           "title": "The thump: a fast, wide drop",
           "module": "mod",
-          "why": "SWEEP is DOWN. A very fast sweep across more than an octave is heard as a punch rather than a fall.\n- CH 1 SWEEP SPEED 7 (85 ms).\n- CH 1 SWEEP RANGE 4 (+14.4 st).\n- Listen for: a click-thump at the front of each hit. Slow SWEEP SPEED down and it turns into a tom.",
+          "why": "SWEEP is DOWN. A very fast sweep across more than an octave is heard as a punch rather than a fall.\n- SWEEP SPEED (channel 1) 7 · 85 ms\n- SWEEP RANGE (channel 1) 4 · +14.4 st\n- SWEEP (channel 2) Down\n- Listen for: a click-thump at the front of each hit. Slow SWEEP SPEED down and it turns into a tom.",
           "set": {
             "ch1.sweepSpeed": 7,
             "ch1.sweepRange": 4,
@@ -45,7 +45,7 @@
         {
           "title": "A dark boom",
           "module": "env",
-          "why": "- CH 1 DECAY 6 (220 ms): long enough to boom, short enough to stay tight.\n- CH 1 WIDTH 1 (0.6 oct): almost no filter sweep, so the kick stays round.\n- Listen for: a clean, deep kick.",
+          "why": "- DECAY (channel 1) 6 · 220 ms: long enough to boom, short enough to stay tight.\n- WIDTH (channel 1) 1 · 0.6 oct: almost no filter sweep, so the kick stays round.\n- Listen for: a clean, deep kick.",
           "set": {
             "ch1.decay": 6,
             "ch1.width": 1
@@ -82,19 +82,19 @@
         "bpm": 120,
         "loop": true,
         "steps": [
-          [0.0, 72, 0.12, 0.45],
+          [0, 72, 0.12, 0.45],
           [0.25, 72, 0.12, 0.45],
           [0.5, 72, 0.12, 1],
           [0.75, 72, 0.12, 0.45],
-          [1.0, 72, 0.12, 0.45],
+          [1, 72, 0.12, 0.45],
           [1.25, 72, 0.12, 0.45],
           [1.5, 72, 0.12, 1],
           [1.75, 72, 0.12, 0.45],
-          [2.0, 72, 0.12, 0.45],
+          [2, 72, 0.12, 0.45],
           [2.25, 72, 0.12, 0.45],
           [2.5, 72, 0.12, 1],
           [2.75, 72, 0.12, 0.45],
-          [3.0, 72, 0.12, 0.45],
+          [3, 72, 0.12, 0.45],
           [3.25, 72, 0.12, 0.45],
           [3.5, 72, 0.12, 1],
           [3.75, 72, 0.12, 0.45]
@@ -104,7 +104,7 @@
         {
           "title": "Noise only",
           "module": "osc",
-          "why": "- CH 2 OSC MODE F: noise, no oscillators.\n- CH 2 TUNE 9.5 (2.1 kHz): the filter sits an octave above that, so only the top of the hiss is left.\n- CH 2 SWEEP OFF: noise has no pitch to sweep.\n- Listen for: a thin hiss from middle C up.",
+          "why": "- OSC MODE (channel 2) F: noise only: noise, no oscillators.\n- TUNE (channel 2) 9.5 · 2.1 kHz: the filter sits an octave above that, so only the top of the hiss is left.\n- SWEEP (channel 2) Off: noise has no pitch to sweep.\n- SWEEP (channel 1) Down\n- Listen for: a thin hiss from middle C up.",
           "set": {
             "ch2.mode": "F",
             "ch2.tune": 9.5,
@@ -115,7 +115,7 @@
         {
           "title": "Make it a tick",
           "module": "env",
-          "why": "- CH 2 DECAY 2.5 (27 ms): a closed hat, gone almost at once.\n- CH 2 WIDTH 7 (4.2 oct): bright on the strike.\n- Listen for: the accented off-beats standing out from the quieter sixteenths. Raise DECAY to 5 for an open hat.",
+          "why": "- DECAY (channel 2) 2.5 · 27 ms: a closed hat, gone almost at once.\n- WIDTH (channel 2) 7 · 4.2 oct: bright on the strike.\n- Listen for: the accented off-beats standing out from the quieter sixteenths. Raise DECAY to 5 for an open hat.",
           "set": {
             "ch2.decay": 2.5,
             "ch2.width": 7
@@ -161,7 +161,7 @@
         {
           "title": "Two oscillators, a little apart",
           "module": "osc",
-          "why": "- CH 2 OSC MODE C: both oscillators mixed, oscillator 1 a little quieter.\n- CH 2 TUNE 6.5 (615 Hz) and FINE 7 (+0.4 st): FINE trims the pitch to the key of the music once TUNE is close.\n- CH 2 SWEEP OFF: a mallet does not bend.\n- Listen for: a pure tone with a slow shimmer from the two oscillators beating.",
+          "why": "- OSC MODE (channel 2) C: two oscillators, vibraphone-like: both oscillators mixed, oscillator 1 a little quieter.\n- TUNE (channel 2) 6.5 · 615 Hz\n- FINE (channel 2) 7 · +0.4 st: FINE trims the pitch to the key of the music once TUNE is close.\n- SWEEP (channel 2) Off: a mallet does not bend.\n- Listen for: a pure tone with a slow shimmer from the two oscillators beating.",
           "set": {
             "ch2.mode": "C",
             "ch2.tune": 6.5,
@@ -172,7 +172,7 @@
         {
           "title": "Ring like a bar",
           "module": "env",
-          "why": "- CH 2 DECAY 9 (1.4 s): the long ring of a metal bar.\n- CH 2 WIDTH 3 (1.8 oct): a soft mallet, not a hard one.\n- Listen for: notes that overlap and fade slowly.",
+          "why": "- DECAY (channel 2) 9 · 1.4 s: the long ring of a metal bar.\n- WIDTH (channel 2) 3 · 1.8 oct: a soft mallet, not a hard one.\n- Listen for: notes that overlap and fade slowly.",
           "set": {
             "ch2.decay": 9,
             "ch2.width": 3
@@ -181,7 +181,7 @@
         {
           "title": "A slow vibrato",
           "module": "lfo",
-          "why": "- CH 2 LFO WAVE triangle: a smooth swing.\n- CH 2 LFO SPEED 5 (4.47 Hz), DEPTH 2.5 (+0.8 st): a gentle wobble, like the vibraphone’s motor.\n- Listen for: the pitch swaying as each note rings. Switch the LFO OFF to hear how still it was.",
+          "why": "- LFO WAVE (channel 2) Triangle: a smooth swing.\n- LFO SPEED (channel 2) 5 · 4.47 Hz: a gentle wobble, like the vibraphone’s motor.\n- LFO DEPTH (channel 2) 2.5 · +0.8 st\n- SWEEP (channel 1) Down\n- Listen for: the pitch swaying as each note rings. Switch the LFO OFF to hear how still it was.",
           "set": {
             "ch2.lfoWave": "triangle",
             "ch2.lfoSpeed": 5,
@@ -230,7 +230,7 @@
         {
           "title": "FM and noise",
           "module": "osc",
-          "why": "- CH 2 OSC MODE E: oscillator 1 bends oscillator 2 for the clang, and noise is mixed in.\n- CH 2 TUNE 7 (757 Hz).\n- Listen for: a harsh, hissing clang from middle C up.",
+          "why": "- OSC MODE (channel 2) E: FM plus noise, thin metal: oscillator 1 bends oscillator 2 for the clang, and noise is mixed in.\n- TUNE (channel 2) 7 · 757 Hz\n- SWEEP (channel 2) Down\n- Listen for: a harsh, hissing clang from middle C up.",
           "set": {
             "ch2.mode": "E",
             "ch2.tune": 7,
@@ -240,7 +240,7 @@
         {
           "title": "A sharp edge",
           "module": "mod",
-          "why": "- CH 2 SWEEP SPEED 8 (53 ms), RANGE 1 (+3.6 st): a tiny, fast drop at the strike.\n- Listen for: a crisper front to each hit.",
+          "why": "- SWEEP SPEED (channel 2) 8 · 53 ms: a tiny, fast drop at the strike.\n- SWEEP RANGE (channel 2) 1 · +3.6 st\n- SWEEP (channel 1) Down\n- Listen for: a crisper front to each hit.",
           "set": {
             "ch2.sweepSpeed": 8,
             "ch2.sweepRange": 1,
@@ -250,7 +250,7 @@
         {
           "title": "Bright, then gone",
           "module": "env",
-          "why": "- CH 2 DECAY 6 (220 ms).\n- CH 2 WIDTH 6 (3.6 oct): the strike opens the filter wide, so the hiss sizzles before it darkens.\n- Listen for: a metallic smack. Lower WIDTH for a duller, more distant one.",
+          "why": "- DECAY (channel 2) 6 · 220 ms\n- WIDTH (channel 2) 6 · 3.6 oct: the strike opens the filter wide, so the hiss sizzles before it darkens.\n- Listen for: a metallic smack. Lower WIDTH for a duller, more distant one.",
           "set": {
             "ch2.decay": 6,
             "ch2.width": 6
@@ -289,7 +289,7 @@
         {
           "title": "A held tone",
           "module": "osc",
-          "why": "- CH 1 TUNE 5 (330 Hz).\n- CH 1 SWEEP OFF.\n- CH 1 DECAY 8.5 (1.0 s): the trill needs time to be heard.\n- Listen for: a plain, ringing tone below middle C.",
+          "why": "- TUNE (channel 1) 5 · 330 Hz\n- SWEEP (channel 1) Off\n- DECAY (channel 1) 8.5 · 1.0 s: the trill needs time to be heard.\n- Listen for: a plain, ringing tone below middle C.",
           "set": {
             "ch1.tune": 5,
             "ch1.sweep": "off",
@@ -299,7 +299,7 @@
         {
           "title": "The square LFO",
           "module": "lfo",
-          "why": "- CH 1 LFO WAVE square: the pitch jumps instead of gliding.\n- CH 1 LFO SPEED 6 (7.25 Hz): about seven flips a second.\n- CH 1 LFO DEPTH 5 (+3 st): three semitones either way.\n- Listen for: the trill. Switch to the triangle and it becomes a siren.",
+          "why": "- LFO WAVE (channel 1) Square: the pitch jumps instead of gliding.\n- LFO SPEED (channel 1) 6 · 7.25 Hz: about seven flips a second.\n- LFO DEPTH (channel 1) 5 · +3 st: three semitones either way.\n- SWEEP (channel 2) Down\n- Listen for: the trill. Switch to the triangle and it becomes a siren.",
           "set": {
             "ch1.lfoWave": "square",
             "ch1.lfoSpeed": 6,
@@ -344,7 +344,7 @@
         {
           "title": "Sweep up",
           "module": "mod",
-          "why": "- CH 2 SWEEP UP: the pitch rises from where it is struck.\n- CH 2 SWEEP SPEED 6 (140 ms), RANGE 7 (+25.2 st): two octaves up, quickly.\n- Listen for: little upward chirps from middle C up.",
+          "why": "- SWEEP (channel 2) Up: the pitch rises from where it is struck.\n- SWEEP SPEED (channel 2) 6 · 140 ms: two octaves up, quickly.\n- SWEEP RANGE (channel 2) 7 · +25.2 st\n- SWEEP (channel 1) Down\n- Listen for: little upward chirps from middle C up.",
           "set": {
             "ch2.sweep": "up",
             "ch2.sweepSpeed": 6,
@@ -355,7 +355,7 @@
         {
           "title": "Pitch and length",
           "module": "osc",
-          "why": "- CH 2 TUNE 6 (500 Hz): where the blip starts.\n- CH 2 DECAY 5 (120 ms) and WIDTH 5 (3.0 oct): short and bright.\n- Listen for: a crisp, chirpy blip.",
+          "why": "- TUNE (channel 2) 6 · 500 Hz: where the blip starts.\n- DECAY (channel 2) 5 · 120 ms\n- WIDTH (channel 2) 5 · 3.0 oct: short and bright.\n- Listen for: a crisp, chirpy blip.",
           "set": {
             "ch2.tune": 6,
             "ch2.decay": 5,

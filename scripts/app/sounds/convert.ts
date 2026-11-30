@@ -104,12 +104,100 @@ function nameGroups(def: SynthDef, id: string): string[][] {
       .map((x) => x.toLowerCase())
       .sort((a, b) => b.length - a.length);
   const printed = clean([c?.name, c?.label?.replace(/\n/g, ' ')]);
+  // and the panel's abbreviation a name gives in brackets (`Q` of `Resonance (Q)`, `Fc` of `Cutoff (Fc)`), which the
+  // hand writes alone, one letter or not: only one this control alone has (not the CAT's six `(LFO)`s)
+  for (const a of bracketAbbrevs(c?.name))
+    if (
+      !printed.includes(a) &&
+      def.controls.every((x) => x === c || !bracketAbbrevs(x.name).includes(a))
+    )
+      printed.push(a);
   // `envMod` reads `env mod`
   const last = id.split('.').pop() ?? '';
   const camel = last.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[_-]/g, ' ');
   // joined as the hand may write it (`VCO1 6`), and split (`VCO 1`)
   const split = camel.replace(/([a-zA-Z])(\d)/g, '$1 $2').replace(/(\d)([a-zA-Z])/g, '$1 $2');
+  // A label several controls share (both Syncussion channels' SWEEP) as the hand qualifies it: by the id's section
+  // (`CH 2 SWEEP`) or by the name's bracket put first (`channel 2 SWEEP`)
+  const label = c?.label?.replace(/\s*\n\s*/g, ' ').toLowerCase();
+  if (
+    label &&
+    def.controls.filter((x) => x.label?.replace(/\s*\n\s*/g, ' ').toLowerCase() === label).length >
+      1
+  ) {
+    const section = id.split('.').slice(0, -1).map(spoken).join(' ');
+    const bracket = /\(([^)]+)\)\s*$/.exec(c?.name ?? '')?.[1]?.toLowerCase();
+    for (const q of [section, bracket])
+      if (q && !printed.includes(`${q} ${label}`)) printed.push(`${q} ${label}`);
+  }
+  // and how a lesson points at it on the panel (`right switch`, `ГЕНЕРАТОР I`): shared by a section's controls (the
+  // CAT's three `right switch`es), it is told apart by the qualifier tiers as a shared label is; one word (`right`)
+  // only as the hand writes it, after the name (`FILTER CONTROL (right)`)
+  const hint = c?.panelHint?.replace(/\s*\n\s*/g, ' ').toLowerCase();
+  if (hint) {
+    const base = (c?.name ?? '').replace(/\s*\([^)]*\)\s*$/, '').toLowerCase();
+    const named = /\s/.test(hint) ? hint : base ? `${base} (${hint})` : '';
+    if (named && !printed.includes(named)) printed.push(named);
+  }
   return [printed, clean([camel, split])];
+}
+
+/** An id's part as the hand writes it: camelCase, letters and digits, and `_`/`-` split (`env_mod` → `env mod`). */
+const spoken = (part: string): string =>
+  part
+    .replace(/([a-z])([A-Z])/g, '$1 $2')
+    .replace(/([a-zA-Z])(\d)/g, '$1 $2')
+    .replace(/(\d)([a-zA-Z])/g, '$1 $2')
+    .replace(/[_-]/g, ' ')
+    .toLowerCase();
+
+/** Every control's names, once per definition: the phrase checks below ask of them for every line. */
+const allNames = new WeakMap<SynthDef, Map<string, string[]>>();
+function namesById(def: SynthDef): Map<string, string[]> {
+  let m = allNames.get(def);
+  if (!m) {
+    m = new Map(def.controls.map((c) => [c.id, namesOf(def, c.id)]));
+    allNames.set(def, m);
+  }
+  return m;
+}
+
+/** Whether `t` is in this control's names alone: no other control's name holds it as whole words. */
+function onlyNames(def: SynthDef, id: string, t: string): boolean {
+  for (const [other, names] of namesById(def))
+    if (other !== id && names.some((m) => hasWords(m, t))) return false;
+  return true;
+}
+
+/** Runs of a control's printed names' words, five letters or more, that no other control's name holds. */
+const phrases = new WeakMap<SynthDef, Map<string, string[]>>();
+function ownPhrases(def: SynthDef, id: string): string[] {
+  let m = phrases.get(def);
+  if (!m) phrases.set(def, (m = new Map<string, string[]>()));
+  let got = m.get(id);
+  if (!got) {
+    // and the id as the hand writes it, its section and its last part (`VCO 1 SAW` of `vco1.saw`)
+    // whole, never its bare section (`filter` of `filter.cutoff` is every filter control's)
+    const parts = id.split('.').map(spoken);
+    const byId = parts.join(' ');
+    got = nameGroups(def, id)[0].flatMap((n) => {
+      const w = n.split(' ');
+      return w
+        .flatMap((_, i) => w.slice(i).map((__, j) => w.slice(i, i + j + 1).join(' ')))
+        .filter((t) => t.replace(/[^\p{L}]/gu, '').length >= 5 && onlyNames(def, id, t));
+    });
+    if (parts.length > 1 && byId.replace(/[^\p{L}]/gu, '').length >= 5 && onlyNames(def, id, byId))
+      got.push(byId);
+    m.set(id, got);
+  }
+  return got;
+}
+
+/** The 1–3 letter abbreviations a name gives in brackets (`q` of `Resonance (Q)`), lower case. */
+function bracketAbbrevs(name: string | undefined): string[] {
+  return [...(name ?? '').matchAll(/\(([\p{L}\d]{1,3})\)/gu)]
+    .map((m) => m[1].toLowerCase())
+    .filter((a) => !/^\d+$/.test(a));
 }
 
 /** Whether `text` holds `name` as whole words: `in` is not in `Lines`. */
@@ -594,6 +682,25 @@ export function toStepSpec(
    * none of this one's: `Filter … DECAY` is the filter envelope's line, not the amplifier envelope's.
    */
   function otherModule(id: string, head: string): boolean {
+    // a label two of the step's controls share, qualified by the other's section (`CH 2 SWEEP` for both channels'
+    // SWEEP) and not this one's: the line is the other's
+    const h = head.toLowerCase();
+    const label = (x: string) =>
+      def.controls
+        .find((c) => c.id === x)
+        ?.label?.replace(/\s*\n\s*/g, ' ')
+        .toLowerCase();
+    const qualified = (x: string) =>
+      namesOf(def, x).filter((n) => n !== label(x) && n.endsWith(` ${label(x)}`));
+    if (
+      label(id) &&
+      ids.some(
+        (other) =>
+          other !== id && label(other) === label(id) && qualified(other).some((n) => hasWords(h, n))
+      ) &&
+      !qualified(id).some((n) => hasWords(h, n))
+    )
+      return true;
     const said = new Set(words(head).map(moduleOf));
     const mine = nameWords(id);
     return ids.some((other) => {
@@ -638,6 +745,68 @@ export function toStepSpec(
         .map(plain);
       return !!plain(note) && (plain(setting) === plain(note) || tails.includes(plain(note)));
     };
+  // `Osc B sawtooth only` restates a step that switches the others off, which the readouts print (not one with a knob
+  // at 0)
+  const onlyWord = Object.values(st.set ?? {}).some((v) => v === false || v === 'off')
+    ? ['only']
+    : [];
+  // A line about a control the step does not set (`ARP MODE Up`), or a position a set switch does not end on
+  // (`CONTROL Osc1 Pitch` where the step ends on Osc2 Pitch), is not a readout the writer prints: it goes into the
+  // intro, as the hand's instruction
+  const setNames = ids.flatMap((id) => namesOf(def, id));
+  // the set controls' sections (`contour` of `contour.sustain`): a word for them, not for a control of their own
+  const sections = new Set(ids.flatMap((id) => spoken(id.split('.')[0] ?? '').split(' ')));
+  const aboutOthers = (head: string): boolean => {
+    // the line's own words: not a readout's figure after its ` · ` (`feedback 4.0`), nor a bracket; an unset
+    // control's bracketed name (`SWEEP (channel 1)`) is looked for with its brackets
+    const withBrackets = head.split(/\s+·\s+/)[0].toLowerCase();
+    const h = withBrackets.replace(/\([^)]*\)/g, ' ');
+    // by any run of its name's words no other control's name has (`ATTACK` of `Trapezoid ATTACK`, `DELAY / REVERB` of
+    // `DELAY / REVERB switch`)
+    const unset = def.controls.some(
+      (c) =>
+        !ids.includes(c.id) &&
+        ownPhrases(def, c.id).some(
+          (n) =>
+            !setNames.some((m) => m.includes(n)) &&
+            !n.split(' ').every((w) => sections.has(w)) &&
+            (hasWords(h, n) || (n.includes('(') && hasWords(withBrackets, n)))
+        )
+    );
+    if (unset) return true;
+    return ids.some((id) => {
+      const c = def.controls.find((x) => x.id === id);
+      if (!c || c.kind !== 'enum') return false;
+      const at = String(st.set?.[id]);
+      const tails = namesOf(def, id).flatMap((n) => {
+        const w = n.split(' ');
+        // a tail of the name no other control's name holds (`control` of `MOD ROUTES CONTROL`, not the two VCOs' `wave`)
+        return w
+          .map((_, k) => w.slice(k).join(' '))
+          .filter((t) => t.length >= 4 && onlyNames(def, id, t));
+      });
+      // each position as the panel prints it (an option drawn with no label of its own by its name: `LINES DETAILS`)
+      const shownOf = (v: string | number) => formatValue(c, v, values ?? {}).toLowerCase();
+      const set = st.set?.[id];
+      if (typeof set !== 'string' && typeof set !== 'number') return false;
+      const ownShown = shownOf(set);
+      return (c.options ?? []).some((o) => {
+        if (String(o.v) === at) return false;
+        const shown = shownOf(o.v);
+        // a named position (`Osc1 Pitch`), not a number (`÷2`)
+        return (
+          shown.length >= 3 &&
+          /\p{L}/u.test(shown) &&
+          tails.some(
+            (t) =>
+              hasWords(h, `${t} ${shown}`) &&
+              // not the start of the step's own position (`Up` of `Up-Down`)
+              !(ownShown.startsWith(shown) && h.includes(`${t} ${ownShown}`))
+          )
+        );
+      });
+    });
+  };
   const isUi = (id: string) => def.controls.find((x) => x.id === id)?.ui === true;
   // A line's note goes on the last of its controls with no note yet, a control the line names by its printed name
   // before one it only matched by its id (`cutoff` of `hpf.cutoff`), and one that makes the sound before a panel-mode
@@ -664,9 +833,16 @@ export function toStepSpec(
     // none or several (two oscillators' SHAPE 5)
     const saidBy = (part: string): string | undefined => {
       if (!/\d/.test(part)) return undefined;
-      const hits = readouts.filter(([r]) =>
-        [r, r.split(' · ')[0]].some((x) => x === part || x.endsWith(` ${part}`))
-      );
+      // the readout, or its name and position alone; failing those, either with its name's brackets taken off
+      // (`TEMPO BPM 5.11`)
+      const matches = (strip: boolean) =>
+        readouts.filter(([r]) =>
+          [r, r.split(' · ')[0]]
+            .map((x) => (strip ? x.replace(/[()]/g, '') : x))
+            .some((x) => x === part || x.endsWith(` ${part}`))
+        );
+      const written = matches(false);
+      const hits = written.length ? written : matches(true);
       return hits.length === 1 ? hits[0][1] : undefined;
     };
     // a sentence that only restates readouts (`Oscillator 2 FREQUENCY 6 · 262 Hz, SHAPE 5.`)
@@ -725,9 +901,11 @@ export function toStepSpec(
     const known = on.flatMap((id) => [
       ...knownOf(def, id, st.set?.[id], at),
       positionOf(st.set?.[id]),
+      ...onlyWord,
     ]);
     // words may be any the panel prints (`Loudness ATTACK`); numbers must be the step's own
     if (
+      aboutOthers(head) ||
       leftover(head, known, panelText(def, ids)).length ||
       strayNumbers(unbracketed(head), known).length
     )
@@ -841,8 +1019,9 @@ export function toStepSpec(
       const known = ids.flatMap((id) => [
         ...knownOf(def, id, st.set?.[id], values),
         positionOf(st.set?.[id]),
+        ...onlyWord,
       ]);
-      const extra = leftover(head, known, panelText(def, ids)).length > 0;
+      const extra = aboutOthers(head) || leftover(head, known, panelText(def, ids)).length > 0;
       // A value in prose (`Hold the key 2 s`) is not shorthand: two of the step's readouts, or one after a word of
       // that control's own name as the hand abbreviates it (`A 500 ms` for VCF A I), in a line of nothing else.
       const labelled = byValue.some(
@@ -891,8 +1070,10 @@ export function toStepSpec(
     const known = ids.flatMap((id) => [
       ...knownOf(def, id, st.set?.[id], values),
       positionOf(st.set?.[id]),
+      ...onlyWord,
     ]);
     const headMoves =
+      aboutOthers(head) ||
       leftover(head, known, values ? panelText(def, ids) : ids.flatMap((id) => hintWords(def, id)))
         .length > 0 ||
       (!!values && strayNumbers(unbracketed(head), known).length > 0);

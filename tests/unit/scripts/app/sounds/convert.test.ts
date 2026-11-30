@@ -585,6 +585,177 @@ describe('toStepSpec', () => {
     });
   });
 
+  it('reads a name’s bracketed abbreviation as a name only when that control alone has it', () => {
+    const cat = defOf('cat');
+    const q: PresetStep = {
+      title: 'Q',
+      module: 'filter',
+      why: 'Q.\n- Q 3 (30 %): a vocal edge.',
+      set: { 'vcf.q': 3 },
+    };
+    expect(toStepSpec(cat, q, at(cat, q)).spec.notes).toEqual({ 'vcf.q': 'a vocal edge.' });
+    // `(LFO)` ends six of the CAT's names, so `LFO FREQUENCY` is the LFO's, not a mod depth's
+    const lfo: PresetStep = {
+      title: 'LFO',
+      module: 'lfo',
+      why: 'LFO.\n- LFO FREQUENCY 7.2: about four a second.',
+      set: { 'vcf.mod1Depth': 2, 'lfo.rate': 7.2 },
+    };
+    expect(toStepSpec(cat, lfo, at(cat, lfo)).spec.notes).toEqual({
+      'lfo.rate': 'about four a second.',
+    });
+  });
+
+  it('reads a one-word panel hint only after its control’s name', () => {
+    const wasp = defOf('wasp-deluxe');
+    const st = (line: string): PresetStep => ({
+      title: 'F',
+      module: 'filter',
+      why: `F.\n- ${line}`,
+      set: { 'vcf.envAmt': 3, 'vcf.freq': 2 },
+    });
+    expect(
+      toStepSpec(wasp, st('FILTER CONTROL (right) +3: a lift.'), at(wasp, st(''))).spec.notes
+    ).toEqual({
+      'vcf.envAmt': 'a lift.',
+    });
+    expect(toStepSpec(wasp, st('FREQ 2, right down: dark.'), at(wasp, st(''))).spec.notes).toEqual({
+      'vcf.freq': 'dark.',
+    });
+  });
+
+  it('reads a hint a section’s controls share by the section the line names (the CAT’s left switch)', () => {
+    const cat = defOf('cat');
+    const st: PresetStep = {
+      title: 'Flutter',
+      module: 'filter',
+      why: 'Flutter.\n- Filter left switch LFO square, left DEPTH 1.5: a fast flutter on the cutoff.',
+      set: { 'vcf.mod1Src': 'square', 'vcf.mod1Depth': 1.5, 'vcf.kbd': 5, 'lfo.rate': 7 },
+    };
+    expect(toStepSpec(cat, st, at(cat, st)).spec.notes).toEqual({
+      'vcf.mod1Depth': 'a fast flutter on the cutoff.',
+    });
+  });
+
+  it('reads `only` as filler only in a step that switches something off', () => {
+    const pro1 = defOf('pro-1');
+    const step = (set: PresetStep['set']): PresetStep => ({
+      title: 'Osc',
+      module: 'osc',
+      why: 'Osc.\n- Osc B sawtooth only',
+      set,
+    });
+    const off = step({ 'oscB.saw': true, 'oscB.tri': false });
+    expect(toStepSpec(pro1, off, at(pro1, off)).moved).toEqual([]);
+    const zero = step({ 'oscB.saw': true, 'oscB.freq': 0 });
+    expect(toStepSpec(pro1, zero, at(pro1, zero)).moved).toEqual(['Osc B sawtooth only']);
+  });
+
+  it('keeps in the intro a line about a control the step does not set, or a position it does not end on', () => {
+    const mantis = defOf('mantis');
+    const arp: PresetStep = {
+      title: 'Arp',
+      module: 'mode',
+      why: 'Arp.\n- ARP on, ARP MODE Up, OCTAVE 2.',
+      set: { 'arp.on': true, 'arp.octaves': '2' },
+    };
+    expect(toStepSpec(mantis, arp, at(mantis, arp)).moved).toEqual([
+      'ARP on, ARP MODE Up, OCTAVE 2.',
+    ]);
+    const routes: PresetStep = {
+      title: 'Routes',
+      module: 'mod',
+      why: 'Routes.\n- CONTROL Osc1 Pitch, SCALE Aftertouch; CONTROL Osc2 Pitch, SCALE Aftertouch.',
+      set: {
+        'route.edit': 'osc2Pitch',
+        'route.osc1Pitch.scale': 'aftertouch',
+        'route.osc2Pitch.scale': 'aftertouch',
+      },
+    };
+    expect(toStepSpec(mantis, routes, at(mantis, routes)).moved).toEqual([
+      'CONTROL Osc1 Pitch, SCALE Aftertouch; CONTROL Osc2 Pitch, SCALE Aftertouch.',
+    ]);
+    // the 0-COAST's CONTOUR names the set controls' section, not the unset CONTOUR Vari-Response
+    const contour: PresetStep = {
+      title: 'C',
+      module: 'env',
+      why: 'C.\n- CONTOUR SUSTAIN 0, DECAY 4: set, but not heard.',
+      set: { 'contour.sustain': 0, 'contour.decay': 4 },
+    };
+    expect(toStepSpec(coast, contour, at(coast, contour)).moved).toEqual([]);
+  });
+
+  it('gives a line qualified by one channel to that channel’s control, where two share a label', () => {
+    const sy = defOf('behringer-syncussion');
+    const st: PresetStep = {
+      title: 'Hats',
+      module: 'osc',
+      why: 'Hats.\n- CH 2 SWEEP OFF: noise has no pitch to sweep.',
+      set: { 'ch2.sweep': 'off', 'ch1.sweep': 'down' },
+    };
+    const { spec, moved } = toStepSpec(sy, st, at(sy, st));
+    expect(spec.notes).toEqual({ 'ch2.sweep': 'noise has no pitch to sweep.' });
+    expect(moved).toEqual([]);
+    // channel 1's SWEEP by its bracketed name, in a step that sets only channel 2's, is the hand's instruction
+    const other: PresetStep = {
+      title: 'Hats',
+      module: 'osc',
+      why: 'Hats.\n- SWEEP (channel 1) Down',
+      set: { 'ch2.sweep': 'off' },
+    };
+    expect(toStepSpec(sy, other, at(sy, other)).moved).toEqual(['SWEEP (channel 1) Down']);
+  });
+
+  it('keeps an unset control the hand names by its section and id (`VCO 1 SAW lit`)', () => {
+    const mal = defOf('malevolent');
+    const st: PresetStep = {
+      title: 'Saws',
+      module: 'osc',
+      why: 'Saws.\n- VCO 1 SAW lit, LEVEL 7.',
+      set: { 'vco1.level': 7, 'vco2.saw': true },
+    };
+    expect(toStepSpec(mal, st, at(mal, st)).moved).toEqual(['VCO 1 SAW lit, LEVEL 7.']);
+  });
+
+  it('gives a second readout’s note in a line to its own control, by its name without brackets', () => {
+    const mantis = defOf('mantis');
+    const st: PresetStep = {
+      title: 'Clock',
+      module: 'mode',
+      why: 'Clock.\n- SYNC 7.5: sixteenths. BPM 5.11: about 100 BPM.',
+      set: { 'arp.sync': 7.5, 'arp.bpm': 5.11 },
+    };
+    expect(toStepSpec(mantis, st, at(mantis, st)).spec.notes).toEqual({
+      'arp.sync': 'sixteenths.',
+      'arp.bpm': 'about 100 BPM.',
+    });
+  });
+
+  it('does not read an aside in brackets as a line about another control', () => {
+    const syntrx = defOf('syntrx-ii');
+    const st: PresetStep = {
+      title: 'Dark',
+      module: 'filter',
+      why: 'Dark.\n- LPF 5 (the trapezoid ATTACK stays at 0): dark.',
+      set: { 'vcf.lpf': 5 },
+    };
+    const { spec } = toStepSpec(syntrx, st, at(syntrx, st));
+    expect(spec.notes).toEqual({ 'vcf.lpf': 'dark.' });
+  });
+
+  it('does not read the start of the step’s own position as another one (`Up` of `Up-Down`)', () => {
+    const crema = defOf('crema');
+    const st: PresetStep = {
+      title: 'Arp',
+      module: 'mode',
+      why: 'Arp.\n- Arp Play Direction Up-Down: back and forth.',
+      set: { 'arp.direction': 'up_down' },
+    };
+    const { spec, moved } = toStepSpec(crema, st, at(crema, st));
+    expect(moved).toEqual([]);
+    expect(spec.notes).toEqual({ 'arp.direction': 'back and forth.' });
+  });
+
   it('keeps a line’s note on the control it names in full, not the last one before the colon', () => {
     const vcs3 = defOf('ems-vcs3');
     const st: PresetStep = {

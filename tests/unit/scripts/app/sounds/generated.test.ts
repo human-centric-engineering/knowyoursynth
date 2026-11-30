@@ -1,6 +1,6 @@
 /**
- * The guard on the libraries written from specs (`f-sound-specs` t-347): every synth in `generated.ts` has a
- * library on disk that is exactly what its specs write, so a library edited by hand, a spec edited without running
+ * The guard on the libraries written from specs (`f-sound-specs` t-347): every library on disk is written from specs
+ * (t-355), and every synth in `generated.ts` has a library on disk that is exactly what its specs write, so a library edited by hand, a spec edited without running
  * `write.ts`, or a definition change that moves a readout fails here until the library is written again. And the two
  * commands: `write.ts` writes a library from its specs, `convert-synth.ts` turns one into specs once.
  *
@@ -8,7 +8,7 @@
  * @see scripts/app/sounds/write.ts
  * @see scripts/app/sounds/convert-synth.ts
  */
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from 'vitest';
 import { z } from 'zod';
@@ -87,6 +87,16 @@ describe('the libraries written from specs', () => {
 
   it('include the Crema', () => {
     expect(ids).toContain('crema');
+  });
+
+  // every synth's: a library added as JSON, or one left out of `generated.ts`, fails here until it is written from
+  // specs (`convert-synth.ts` turns a JSON library into them once)
+  it('are every library there is', () => {
+    const libraries = readdirSync(SOUNDS)
+      .filter((f) => f.endsWith('.json'))
+      .map((f) => f.slice(0, -'.json'.length));
+    expect(libraries.filter((id) => !ids.includes(id))).toEqual([]);
+    expect(libraries.length).toBeGreaterThan(50);
   });
 
   it.each(ids)('%s: the library on disk is what its specs write', async (id) => {
