@@ -247,12 +247,21 @@ describe('convert-synth.ts', () => {
     expect(() => convertSynth('0-coast', 't-0')).toThrow('EACCES');
   });
 
-  it('refuses a synth whose specs are in a writer of its own', async () => {
+  it('refuses a synth whose sounds are partly written by a writer of its own', async () => {
+    // the Model D's lane sounds are written by model-d/write-*.ts; it is in no list of written synths yet
     const { convertSynth } = await import('@/scripts/app/sounds/convert-synth');
-    expect(() => convertSynth('subharmonicon', 't-0')).toThrow(
-      'subharmonicon’s sounds are written from specs already'.replace('’', "'")
+    expect(GENERATED['model-d']).toBeUndefined();
+    expect(() => convertSynth('model-d', 't-0')).toThrow(
+      "model-d's sounds are written from specs already"
     );
     expect(written.size).toBe(0);
+  });
+
+  it('refuses a synth already written from specs', async () => {
+    const { convertSynth } = await import('@/scripts/app/sounds/convert-synth');
+    expect(() => convertSynth('subharmonicon', 't-0')).toThrow(
+      "subharmonicon's sounds are written from specs already"
+    );
   });
 
   it('refuses a synth that does not exist', async () => {

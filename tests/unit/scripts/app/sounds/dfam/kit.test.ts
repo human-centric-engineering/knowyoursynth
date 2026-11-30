@@ -1,16 +1,12 @@
 /**
- * The DFAM's and the EDGE's sound libraries (t-269, t-270): the files on disk are what the specs write, so a spec
- * edited without running `write.ts` (or a library edited by hand) fails here. And the kit's numbers are the
- * definition's own mapping run backwards: each one, put through `defs/dfam-kit.ts`, gives back what it was asked for.
- * What the seed requires of every sound is tested in `seed-data.test.ts`.
+ * The DFAM's and the EDGE's sound kit (t-269, t-270): the kit's numbers are the definition's own mapping run
+ * backwards, so each one, put through `defs/dfam-kit.ts`, gives back what it was asked for. That their libraries on
+ * disk are what their specs write is `generated.test.ts`'s (t-349); what the seed requires of every sound is
+ * `seed-data.test.ts`'s.
  *
- * @see scripts/app/sounds/dfam/write.ts
  * @see scripts/app/sounds/dfam/kit.ts
  */
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { describe, expect, it, vi } from 'vitest';
-import { z } from 'zod';
+import { describe, expect, it } from 'vitest';
 import {
   cutoffHz,
   decayS,
@@ -33,36 +29,6 @@ import {
   vcfEg,
   vels,
 } from '@/scripts/app/sounds/dfam/kit';
-
-const written = vi.hoisted(() => new Map<string, string>());
-vi.mock('node:fs', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('node:fs')>()),
-  writeFileSync: (file: string, text: string) => written.set(file, text),
-}));
-vi.mock('node:child_process', () => ({ execFileSync: vi.fn() }));
-vi.spyOn(console, 'log').mockImplementation(() => {});
-
-const Library = z.object({ sounds: z.array(z.unknown()) });
-const SOUNDS = join(process.cwd(), 'prisma/seeds/app-knowyoursynth/data/sounds');
-
-describe('the libraries on disk', () => {
-  it('are what the specs write, the DFAM’s 32 and the EDGE’s 12', async () => {
-    await import('@/scripts/app/sounds/dfam/write');
-    expect([...written.keys()].map((f) => f.slice(SOUNDS.length + 1))).toEqual([
-      'dfam.json',
-      'edge.json',
-    ]);
-    for (const [file, text] of written) {
-      const disk: unknown = JSON.parse(readFileSync(file, 'utf8'));
-      // prettier only re-wraps the file the writer prints, so the two parse to the same thing
-      expect(JSON.parse(text), file).toEqual(disk);
-    }
-    const count = (f: string) =>
-      Library.parse(JSON.parse(written.get(join(SOUNDS, f)) ?? '{}')).sounds.length;
-    expect(count('dfam.json')).toBe(32);
-    expect(count('edge.json')).toBe(12);
-  });
-});
 
 describe('the sound kit', () => {
   it('names notes as MIDI numbers, and refuses what is not a note', () => {
