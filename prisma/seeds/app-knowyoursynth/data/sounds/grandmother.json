@@ -43,7 +43,7 @@
         {
           "title": "A low ladder filter",
           "module": "filter",
-          "why": "The 24 dB ladder filter takes most of the brightness away, leaving a round, dark body. The next step opens it on each note.\n- Cutoff 3.5 · 224 Hz\n- Resonance 3 · 30 %: a little ring at the cutoff, which will give the snap an edge.\n- Keyboard tracking 1:2: the cutoff follows the keys half as far as the pitch, so the high notes of the riff stay bright enough.\n- High pass 3 · 121 Hz: low, so the buzz is gone and you hear the body.\n- Listen for: a much darker, rounder bass.",
+          "why": "The 24 dB ladder filter takes most of the brightness away, leaving a round, dark body. The next step opens it on each note.\n- Cutoff 3.5 · 224 Hz: low, so the buzz is gone and you hear the body.\n- Resonance 3 · 30 %: a little ring at the cutoff, which will give the snap an edge.\n- Keyboard tracking 1:2: the cutoff follows the keys half as far as the pitch, so the high notes of the riff stay bright enough.\n- High pass 3 · 121 Hz\n- Listen for: a much darker, rounder bass.",
           "set": {
             "vcf.cutoff": 3.5,
             "vcf.res": 3,
@@ -54,7 +54,7 @@
         {
           "title": "Snap it open",
           "module": "env",
-          "why": "The envelope opens the filter at the start of each note and lets it close again. Short and deep, that is the classic Moog bass pluck. ENVELOPE AMT +3 (+3.4 octaves): how far the envelope lifts the cutoff. Anticlockwise would make each note dip darker instead.\n- Envelope amount 3 · +3.4 oct\n- Attack 0 · 2 ms: the snap lands right on the beat.\n- Decay 4 · 60 ms: how fast it closes again. Shorter is a click; longer turns it into a wah.\n- Sustain 2 · 20 %: held notes settle low, both in brightness and, with VCA MODE on ENV, in level.\n- Release 2 · 11 ms: notes stop as soon as the key comes up.\n- Listen for: a firm “dow” on every note. Sweep DECAY between 3 and 5 while the riff plays.",
+          "why": "The envelope opens the filter at the start of each note and lets it close again. Short and deep, that is the classic Moog bass pluck.\n- Envelope amount 3 · +3.4 oct: how far the envelope lifts the cutoff. Anticlockwise would make each note dip darker instead.\n- Attack 0 · 2 ms: the snap lands right on the beat.\n- Decay 4 · 60 ms: how fast it closes again. Shorter is a click; longer turns it into a wah.\n- Sustain 2 · 20 %: held notes settle low, both in brightness and, with VCA MODE on ENV, in level.\n- Release 2 · 11 ms: notes stop as soon as the key comes up.\n- Listen for: a firm “dow” on every note. Sweep DECAY between 3 and 5 while the riff plays.",
           "set": {
             "vcf.env": 3,
             "env.attack": 0,
@@ -134,7 +134,7 @@
         {
           "title": "Patch the envelope to Oscillator 2",
           "module": "mod",
-          "why": "A cable from + ENV OUT to Oscillator 2’s PITCH IN adds the envelope to its pitch, so its tone sweeps on every note. Because Oscillator 2 is synced, you hear a tearing sweep, not a pitch bend. Cable + ENV OUT → OSC 2 PITCH IN. it adds to the keys rather than replacing them. DECAY 5.5 (about 0.2 s), SUSTAIN 3.\n- Decay 5.5 · 220 ms\n- Sustain 3 · 30 %: the sweep falls quickly and settles part way.\n- Patch + ENV OUT OUT to OSC 2 PITCH IN\n- Listen for: each note starting with a bright tear that falls away. Shorter DECAY makes it a bark.",
+          "why": "A cable from + ENV OUT to Oscillator 2’s PITCH IN adds the envelope to its pitch, so its tone sweeps on every note. Because Oscillator 2 is synced, you hear a tearing sweep, not a pitch bend. Cable + ENV OUT → OSC 2 PITCH IN: it adds to the keys rather than replacing them. DECAY 5.5 (about 0.2 s), SUSTAIN 3.\n- Decay 5.5 · 220 ms\n- Sustain 3 · 30 %: the sweep falls quickly and settles part way.\n- Patch + ENV OUT to OSC 2 PITCH IN\n- Listen for: each note starting with a bright tear that falls away. Shorter DECAY makes it a bark.",
           "set": {
             "env.decay": 5.5,
             "env.sustain": 3
@@ -213,7 +213,7 @@
         {
           "title": "A pluck",
           "module": "env",
-          "why": "With no sustain, every note is a quick ping that dies away by itself, which suits fast arpeggios. CUTOFF 4 (about 320 Hz), ENVELOPE AMT +3.5 (+4.3 octaves), RESONANCE 4.\n- Oscillator 1 waveform Sawtooth\n- Oscillator 1 octave 8\n- Oscillator 2 waveform Square\n- Oscillator 2 octave 8\n- Oscillator 2 frequency 0.08 · +0.1 st: two shapes at the same pitch, a hair apart, for a fuller tone.\n- Mixer: Oscillator 1 6 · 60 %\n- Mixer: Oscillator 2 5 · 50 %\n- Attack 0 · 2 ms\n- Decay 5 · 140 ms\n- Sustain 0 · 0 %\n- Release 4 · 60 ms: a fast pluck.\n- Cutoff 4 · 317 Hz\n- Envelope amount 3.5 · +4.2 oct\n- Resonance 4 · 40 %\n- High pass 3 · 121 Hz: the envelope snaps the filter open and shut with each note.\n- Listen for: short, bright pings on each key.",
+          "why": "With no sustain, every note is a quick ping that dies away by itself, which suits fast arpeggios.\n- Oscillator 1 waveform Sawtooth\n- Oscillator 1 octave 8\n- Oscillator 2 waveform Square\n- Oscillator 2 octave 8\n- Oscillator 2 frequency 0.08 · +0.1 st: two shapes at the same pitch, a hair apart, for a fuller tone.\n- Mixer: Oscillator 1 6 · 60 %\n- Mixer: Oscillator 2 5 · 50 %\n- Attack 0 · 2 ms\n- Decay 5 · 140 ms\n- Sustain 0 · 0 %\n- Release 4 · 60 ms: a fast pluck.\n- Cutoff 4 · 317 Hz\n- Envelope amount 3.5 · +4.2 oct\n- Resonance 4 · 40 %: the envelope snaps the filter open and shut with each note.\n- High pass 3 · 121 Hz\n- Listen for: short, bright pings on each key.",
           "set": {
             "osc1.wave": "saw",
             "osc1.oct": "8",
@@ -294,7 +294,7 @@
         {
           "title": "A bright source and a ringing filter",
           "module": "filter",
-          "why": "A sawtooth gives the filter plenty to work on, and high resonance makes the filter ring wherever its cutoff lands.\n- Oscillator 1 waveform Sawtooth\n- Mixer: Oscillator 1 7 · 70 %\n- Cutoff 4.5 · 448 Hz\n- Resonance 7.5 · 75 %: strong, so each new cutoff whistles.\n- Envelope amount 0 · 0.0 oct: the envelope leaves the filter alone; only the cable will move it.\n- High pass 3 · 121 Hz: the middle of the range, so random steps can go either way.\n- Listen for: a held, resonant tone, ready to move.",
+          "why": "A sawtooth gives the filter plenty to work on, and high resonance makes the filter ring wherever its cutoff lands.\n- Oscillator 1 waveform Sawtooth\n- Mixer: Oscillator 1 7 · 70 %\n- Cutoff 4.5 · 448 Hz: the middle of the range, so random steps can go either way.\n- Resonance 7.5 · 75 %: strong, so each new cutoff whistles.\n- Envelope amount 0 · 0.0 oct: the envelope leaves the filter alone; only the cable will move it.\n- High pass 3 · 121 Hz\n- Listen for: a held, resonant tone, ready to move.",
           "set": {
             "osc1.wave": "saw",
             "mix.osc1": 7,
@@ -307,7 +307,7 @@
         {
           "title": "Random steps into the cutoff",
           "module": "mod",
-          "why": "The sample and hold puts out a new random level every time the LFO goes round. Patched into CUTOFF IN, it moves the filter to a new random place on each step. Cable S/H OUT → CUTOFF IN. the cutoff input adds to the CUTOFF knob. LFO RATE 4.5 (about 6 Hz)\n- LFO rate 4.5 · 5.84 Hz: how often a new step comes. The red RATE lamp flashes at that speed.\n- Patch S/H OUT OUT to CUTOFF IN input\n- Listen for: a held note turning into a string of random, computer-like tones.",
+          "why": "The sample and hold puts out a new random level every time the LFO goes round. Patched into CUTOFF IN, it moves the filter to a new random place on each step. Cable S/H OUT → CUTOFF IN: the cutoff input adds to the CUTOFF knob. LFO RATE 4.5 (about 6 Hz)\n- LFO rate 4.5 · 5.84 Hz: how often a new step comes. The red RATE lamp flashes at that speed.\n- Patch S/H OUT to CUTOFF IN\n- Listen for: a held note turning into a string of random, computer-like tones.",
           "set": {
             "lfo.rate": 4.5
           },
@@ -454,7 +454,7 @@
         {
           "title": "Two sawtooths, slightly apart",
           "module": "osc",
-          "why": "Two sawtooths at the same octave, a little out of tune with each other, beat slowly. That gives the lead its width and movement.\n- Oscillator 1 waveform Sawtooth\n- Oscillator 1 octave 8\n- Oscillator 2 waveform Sawtooth\n- Oscillator 2 octave 8\n- Oscillator 2 frequency 0.12 · +0.1 st: Oscillator 2 a fraction sharp. Too little to sound out of tune, enough to beat.\n- Mixer: Oscillator 1 6 · 60 %\n- Mixer: Oscillator 2 6 · 60 %\n- Cutoff 5.5 · 893 Hz\n- Resonance 2.5 · 25 %\n- Envelope amount 2.5 · +2.7 oct\n- Keyboard tracking 1:2: a half-open filter with a small push at the start of each note.\n- Attack 0 · 2 ms\n- Decay 5.5 · 220 ms\n- Sustain 6 · 60 %\n- Release 4 · 60 ms: the push settles to a held tone.\n- Listen for: a full, gently swirling tone.",
+          "why": "Two sawtooths at the same octave, a little out of tune with each other, beat slowly. That gives the lead its width and movement.\n- Oscillator 1 waveform Sawtooth\n- Oscillator 1 octave 8\n- Oscillator 2 waveform Sawtooth\n- Oscillator 2 octave 8\n- Oscillator 2 frequency 0.12 · +0.1 st: Oscillator 2 a fraction sharp. Too little to sound out of tune, enough to beat.\n- Mixer: Oscillator 1 6 · 60 %\n- Mixer: Oscillator 2 6 · 60 %\n- Cutoff 5.5 · 893 Hz\n- Resonance 2.5 · 25 %: a half-open filter with a small push at the start of each note.\n- Envelope amount 2.5 · +2.7 oct\n- Keyboard tracking 1:2\n- Attack 0 · 2 ms\n- Decay 5.5 · 220 ms\n- Sustain 6 · 60 %\n- Release 4 · 60 ms: the push settles to a held tone.\n- Listen for: a full, gently swirling tone.",
           "set": {
             "osc1.wave": "saw",
             "osc1.oct": "8",
@@ -488,7 +488,7 @@
         {
           "title": "Split it to both oscillators",
           "module": "util",
-          "why": "The MULT copies one signal to three jacks, so the turned-down LFO can reach both oscillators. Cable ATTENUATOR OUTPUT → MULT (top left). both pitches move together, so the two stay in tune with each other.\n- Glide 4 · 98 ms: each note slides from the last.\n- Reverb mix 3 · 30 % wet: a short spring tail.\n- Patch ATTENUATOR OUTPUT to MULT input\n- Patch MULT copy (2) to OSC 1 PITCH IN\n- Patch MULT copy (3) to OSC 2 PITCH IN\n- Listen for: a slight waver on the long notes, and notes sliding into each other. Turn the ATTENUATOR further and the vibrato widens.",
+          "why": "The MULT copies one signal to three jacks, so the turned-down LFO can reach both oscillators. Cable ATTENUATOR OUTPUT → MULT (top left). Cables MULT → OSC 1 PITCH IN and MULT → OSC 2 PITCH IN: both pitches move together, so the two stay in tune with each other.\n- Glide 4 · 98 ms: each note slides from the last.\n- Reverb mix 3 · 30 % wet: a short spring tail.\n- Patch ATTENUATOR OUTPUT to MULT input\n- Patch MULT copy (2) to OSC 1 PITCH IN\n- Patch MULT copy (3) to OSC 2 PITCH IN\n- Listen for: a slight waver on the long notes, and notes sliding into each other. Turn the ATTENUATOR further and the vibrato widens.",
           "set": {
             "glide": 4,
             "rev.mix": 3
@@ -557,7 +557,7 @@
         {
           "title": "Make the filter ring",
           "module": "filter",
-          "why": "At full resonance the ladder filter feeds back on itself and rings at its cutoff: a pure, whistling tone. CUTOFF 3.7 (about 260 Hz, near middle C)\n- Resonance 10 · 100 %: full. The filter now makes a sound with no input.\n- Keyboard tracking 1:1: the cutoff moves with the keys, one octave per octave, so the whistle plays the notes.\n- Cutoff 3.7 · 258 Hz\n- Envelope amount 0 · 0.0 oct: the envelope leaves the pitch alone.\n- High pass 3 · 121 Hz: sets where the whistle sits, close to in tune with the keys.\n- Listen for: a clean, flute-like tone following the keys.",
+          "why": "At full resonance the ladder filter feeds back on itself and rings at its cutoff: a pure, whistling tone. CUTOFF 3.7 (about 260 Hz, near middle C)\n- Resonance 10 · 100 %: full. The filter now makes a sound with no input.\n- Keyboard tracking 1:1: the cutoff moves with the keys, one octave per octave, so the whistle plays the notes.\n- Cutoff 3.7 · 258 Hz: sets where the whistle sits, close to in tune with the keys.\n- Envelope amount 0 · 0.0 oct: the envelope leaves the pitch alone.\n- High pass 3 · 121 Hz\n- Listen for: a clean, flute-like tone following the keys.",
           "set": {
             "vcf.res": 10,
             "vcf.kbd": "full",
@@ -735,7 +735,7 @@
         {
           "title": "A saw with a sub octave",
           "module": "osc",
-          "why": "Oscillator 1 carries the tone; Oscillator 2 an octave below adds the floor.\n- Oscillator 1 octave 8: the bright main voice.\n- Oscillator 1 waveform Sawtooth\n- Oscillator 2 octave 16\n- Oscillator 2 waveform Square: a square an octave down, round and solid.\n- Oscillator 2 frequency 0 · 0 st\n- Mixer: Oscillator 1 6 · 60 %\n- Mixer: Oscillator 2 4 · 40 %: the saw leads, the square sits under it.\n- Listen for: a full, buzzy tone with weight at the bottom.",
+          "why": "Oscillator 1 carries the tone; Oscillator 2 an octave below adds the floor.\n- Oscillator 1 octave 8: the bright main voice.\n- Oscillator 1 waveform Sawtooth\n- Oscillator 2 octave 16: a square an octave down, round and solid.\n- Oscillator 2 waveform Square\n- Oscillator 2 frequency 0 · 0 st\n- Mixer: Oscillator 1 6 · 60 %\n- Mixer: Oscillator 2 4 · 40 %: the saw leads, the square sits under it.\n- Listen for: a full, buzzy tone with weight at the bottom.",
           "set": {
             "osc1.oct": "8",
             "osc1.wave": "saw",
@@ -749,7 +749,7 @@
         {
           "title": "Close the filter",
           "module": "filter",
-          "why": "The ladder filter keeps the buzz in check so the sixteenths do not tire the ear.\n- Cutoff 3.8 · 276 Hz\n- Resonance 3 · 30 %\n- Keyboard tracking 1:2: dark, with a little ring; the high octave notes stay clear.\n- High pass 1 · 36 Hz: the separate high pass only trims the very bottom.\n- Listen for: a rounder, warmer pulse.",
+          "why": "The ladder filter keeps the buzz in check so the sixteenths do not tire the ear.\n- Cutoff 3.8 · 276 Hz\n- Resonance 3 · 30 %: dark, with a little ring; the high octave notes stay clear.\n- Keyboard tracking 1:2\n- High pass 1 · 36 Hz: the separate high pass only trims the very bottom.\n- Listen for: a rounder, warmer pulse.",
           "set": {
             "vcf.cutoff": 3.8,
             "vcf.res": 3,
@@ -815,7 +815,7 @@
         {
           "title": "A soft, singing tone",
           "module": "osc",
-          "why": "- Oscillator 1 octave 8: a triangle, pure and flute-like.\n- Oscillator 1 waveform Triangle\n- Oscillator 2 octave 4\n- Oscillator 2 waveform Sawtooth: a sawtooth an octave up, a touch sharp, for shimmer.\n- Oscillator 2 frequency 0.08 · +0.1 st\n- Mixer: Oscillator 1 6 · 60 %\n- Mixer: Oscillator 2 2 · 20 %: mostly triangle; the saw is a sheen.\n- Listen for: a smooth, slightly glassy tone.",
+          "why": "- Oscillator 1 octave 8: a triangle, pure and flute-like.\n- Oscillator 1 waveform Triangle\n- Oscillator 2 octave 4: a sawtooth an octave up, a touch sharp, for shimmer.\n- Oscillator 2 waveform Sawtooth\n- Oscillator 2 frequency 0.08 · +0.1 st\n- Mixer: Oscillator 1 6 · 60 %\n- Mixer: Oscillator 2 2 · 20 %: mostly triangle; the saw is a sheen.\n- Listen for: a smooth, slightly glassy tone.",
           "set": {
             "osc1.oct": "8",
             "osc1.wave": "tri",
@@ -829,7 +829,7 @@
         {
           "title": "Warm filter",
           "module": "filter",
-          "why": "- Cutoff 5.5 · 893 Hz\n- Resonance 1.5 · 15 %\n- Keyboard tracking 1:1: warm, and the high notes keep their brightness.\n- Envelope amount 0.8 · +0.5 oct\n- High pass 2 · 66 Hz: a slight lift on each note; the high pass clears the mud.\n- Listen for: a gentle, rounded voice.",
+          "why": "- Cutoff 5.5 · 893 Hz\n- Resonance 1.5 · 15 %: warm, and the high notes keep their brightness.\n- Keyboard tracking 1:1\n- Envelope amount 0.8 · +0.5 oct\n- High pass 2 · 66 Hz: a slight lift on each note; the high pass clears the mud.\n- Listen for: a gentle, rounded voice.",
           "set": {
             "vcf.cutoff": 5.5,
             "vcf.res": 1.5,
@@ -914,7 +914,7 @@
         {
           "title": "One saw",
           "module": "osc",
-          "why": "- Oscillator 1 octave 8\n- Oscillator 1 waveform Sawtooth: a single sawtooth.\n- Mixer: Oscillator 1 6 · 60 %\n- Mixer: Oscillator 2 0 · 0 %: Oscillator 2 out of the mix.\n- Listen for: a plain buzz.",
+          "why": "- Oscillator 1 octave 8: a single sawtooth.\n- Oscillator 1 waveform Sawtooth\n- Mixer: Oscillator 1 6 · 60 %\n- Mixer: Oscillator 2 0 · 0 %: Oscillator 2 out of the mix.\n- Listen for: a plain buzz.",
           "set": {
             "osc1.oct": "8",
             "osc1.wave": "saw",
@@ -925,7 +925,7 @@
         {
           "title": "Resonance up, cutoff down",
           "module": "filter",
-          "why": "- Cutoff 3.5 · 224 Hz\n- Resonance 7.5 · 75 %\n- Keyboard tracking 1:2: a low cutoff with a strong peak, the squelch.\n- High pass 1 · 36 Hz: nothing trimmed but the deepest rumble.\n- Listen for: a whistling, nasal tone.",
+          "why": "- Cutoff 3.5 · 224 Hz\n- Resonance 7.5 · 75 %: a low cutoff with a strong peak, the squelch.\n- Keyboard tracking 1:2\n- High pass 1 · 36 Hz: nothing trimmed but the deepest rumble.\n- Listen for: a whistling, nasal tone.",
           "set": {
             "vcf.cutoff": 3.5,
             "vcf.res": 7.5,
@@ -1006,7 +1006,7 @@
         {
           "title": "Two soft waves, a little apart",
           "module": "osc",
-          "why": "- Oscillator 1 octave 8: a soft triangle.\n- Oscillator 1 waveform Triangle\n- Oscillator 2 octave 8\n- Oscillator 2 waveform Square: a square, slightly sharp, so the two drift against each other.\n- Oscillator 2 frequency 0.15 · +0.2 st\n- Mixer: Oscillator 1 6 · 60 %\n- Mixer: Oscillator 2 3 · 30 %\n- Listen for: a mellow, gently wobbling tone.",
+          "why": "- Oscillator 1 octave 8: a soft triangle.\n- Oscillator 1 waveform Triangle\n- Oscillator 2 octave 8: a square, slightly sharp, so the two drift against each other.\n- Oscillator 2 waveform Square\n- Oscillator 2 frequency 0.15 · +0.2 st\n- Mixer: Oscillator 1 6 · 60 %\n- Mixer: Oscillator 2 3 · 30 %\n- Listen for: a mellow, gently wobbling tone.",
           "set": {
             "osc1.oct": "8",
             "osc1.wave": "tri",
@@ -1090,7 +1090,7 @@
         {
           "title": "A bright, plucky tone",
           "module": "osc",
-          "why": "- Oscillator 1 octave 8: bright.\n- Oscillator 1 waveform Sawtooth\n- Oscillator 2 octave 8\n- Oscillator 2 waveform Narrow pulse: a thin pulse just sharp, for sparkle.\n- Oscillator 2 frequency 0.05 · +0.1 st\n- Mixer: Oscillator 1 5 · 50 %\n- Mixer: Oscillator 2 4 · 40 %\n- Cutoff 5 · 632 Hz\n- Resonance 3 · 30 %\n- Keyboard tracking 1:2\n- Envelope amount 2.5 · +2.7 oct\n- High pass 2 · 66 Hz: fairly bright, with a blink on each note.\n- Attack 0 · 2 ms\n- Decay 4.8 · 120 ms\n- Sustain 2 · 20 %\n- Release 4 · 60 ms: short notes.\n- Listen for: crisp, short notes.",
+          "why": "- Oscillator 1 octave 8: bright.\n- Oscillator 1 waveform Sawtooth\n- Oscillator 2 octave 8: a thin pulse just sharp, for sparkle.\n- Oscillator 2 waveform Narrow pulse\n- Oscillator 2 frequency 0.05 · +0.1 st\n- Mixer: Oscillator 1 5 · 50 %\n- Mixer: Oscillator 2 4 · 40 %\n- Cutoff 5 · 632 Hz\n- Resonance 3 · 30 %\n- Keyboard tracking 1:2\n- Envelope amount 2.5 · +2.7 oct\n- High pass 2 · 66 Hz: fairly bright, with a blink on each note.\n- Attack 0 · 2 ms\n- Decay 4.8 · 120 ms\n- Sustain 2 · 20 %\n- Release 4 · 60 ms: short notes.\n- Listen for: crisp, short notes.",
           "set": {
             "osc1.oct": "8",
             "osc1.wave": "saw",
@@ -1113,7 +1113,7 @@
         {
           "title": "Start the arpeggiator",
           "module": "mode",
-          "why": "- ARP/SEQ mode ARP\n- Play / tie lit: the keys you hold play one at a time.\n- ARP/SEQ direction FWD/BKWD: up and back down, across two octaves.\n- ARP octaves / SEQ slot 2\n- ARP/SEQ rate 6.4 · 108 BPM: the speed, sixteenth notes.\n- Listen for: each chord turned into a running line.",
+          "why": "- ARP/SEQ mode ARP: the keys you hold play one at a time.\n- Play / tie lit\n- ARP/SEQ direction FWD/BKWD: up and back down, across two octaves.\n- ARP octaves / SEQ slot 2\n- ARP/SEQ rate 6.4 · 108 BPM: the speed, sixteenth notes.\n- Listen for: each chord turned into a running line.",
           "set": {
             "arp.mode": "arp",
             "arp.play": true,
@@ -1174,7 +1174,7 @@
         {
           "title": "Two saws, detuned",
           "module": "osc",
-          "why": "- Oscillator 1 octave 16: low.\n- Oscillator 1 waveform Sawtooth\n- Oscillator 2 octave 16\n- Oscillator 2 waveform Sawtooth: the same octave, a quarter of a semitone sharp, so they beat.\n- Oscillator 2 frequency 0.25 · +0.3 st\n- Mixer: Oscillator 1 7 · 70 %\n- Mixer: Oscillator 2 7 · 70 %: past 6 the mixer overdrives the filter, adding grit.\n- Listen for: a churning, phasing buzz.",
+          "why": "- Oscillator 1 octave 16: low.\n- Oscillator 1 waveform Sawtooth\n- Oscillator 2 octave 16: the same octave, a quarter of a semitone sharp, so they beat.\n- Oscillator 2 waveform Sawtooth\n- Oscillator 2 frequency 0.25 · +0.3 st\n- Mixer: Oscillator 1 7 · 70 %\n- Mixer: Oscillator 2 7 · 70 %: past 6 the mixer overdrives the filter, adding grit.\n- Listen for: a churning, phasing buzz.",
           "set": {
             "osc1.oct": "16",
             "osc1.wave": "saw",
@@ -1238,7 +1238,7 @@
         {
           "title": "A plucky square",
           "module": "osc",
-          "why": "- Oscillator 1 octave 8\n- Oscillator 1 waveform Square: hollow.\n- Mixer: Oscillator 1 6 · 60 %\n- Mixer: Oscillator 2 0 · 0 %\n- Cutoff 4.5 · 448 Hz\n- Resonance 4 · 40 %\n- Keyboard tracking 1:2\n- Envelope amount 2.5 · +2.7 oct\n- High pass 2 · 66 Hz: a blink on each note.\n- Attack 0 · 2 ms\n- Decay 5.2 · 170 ms\n- Sustain 0 · 0 %\n- Release 4.5 · 92 ms: a short pluck.\n- Volume 9 · 90 %: a little louder, as each pluck is brief.\n- Listen for: one pluck when the key goes down.",
+          "why": "- Oscillator 1 octave 8: hollow.\n- Oscillator 1 waveform Square\n- Mixer: Oscillator 1 6 · 60 %\n- Mixer: Oscillator 2 0 · 0 %\n- Cutoff 4.5 · 448 Hz\n- Resonance 4 · 40 %\n- Keyboard tracking 1:2\n- Envelope amount 2.5 · +2.7 oct\n- High pass 2 · 66 Hz: a blink on each note.\n- Attack 0 · 2 ms\n- Decay 5.2 · 170 ms\n- Sustain 0 · 0 %\n- Release 4.5 · 92 ms: a short pluck.\n- Volume 9 · 90 %: a little louder, as each pluck is brief.\n- Listen for: one pluck when the key goes down.",
           "set": {
             "osc1.oct": "8",
             "osc1.wave": "sq",
@@ -1259,7 +1259,7 @@
         {
           "title": "Random pitch",
           "module": "patch",
-          "why": "the random steps go into the attenuator. Patch Attenuator OUTPUT to Oscillator 1 PITCH IN. and onto the pitch.\n- LFO rate 3.4 · 1.98 Hz\n- LFO waveform square: the LFO is the clock, a little over two steps a second.\n- Attenuator 1.2 · +24 %: about a quarter of full range, so the steps stay within an octave or so.\n- Patch S/H OUT OUT to ATTENUATOR INPUT\n- Patch ATTENUATOR OUTPUT to OSC 1 PITCH IN\n- Listen for: the held note jumping to a new random pitch on every step.",
+          "why": "Patch S/H OUT to Attenuator INPUT: the random steps go into the attenuator. Patch Attenuator OUTPUT to Oscillator 1 PITCH IN: and onto the pitch.\n- LFO rate 3.4 · 1.98 Hz: the LFO is the clock, a little over two steps a second.\n- LFO waveform square\n- Attenuator 1.2 · +24 %: about a quarter of full range, so the steps stay within an octave or so.\n- Patch S/H OUT to ATTENUATOR INPUT\n- Patch ATTENUATOR OUTPUT to OSC 1 PITCH IN\n- Listen for: the held note jumping to a new random pitch on every step.",
           "set": {
             "lfo.rate": 3.4,
             "lfo.wave": "square",
@@ -1273,7 +1273,7 @@
         {
           "title": "Fire the envelope each step",
           "module": "env",
-          "why": "the square LFO plays the envelope in place of the key, once per cycle.\n- Reverb mix 3 · 30 % wet: a little spring.\n- Patch LFO WAVE OUT to TRIGGER IN input\n- Listen for: a plucked, wandering melody that plays itself.",
+          "why": "Patch LFO WAVE OUT to TRIGGER IN: the square LFO plays the envelope in place of the key, once per cycle.\n- Reverb mix 3 · 30 % wet: a little spring.\n- Patch LFO WAVE OUT to TRIGGER IN\n- Listen for: a plucked, wandering melody that plays itself.",
           "set": {
             "rev.mix": 3
           },
@@ -1325,7 +1325,7 @@
         {
           "title": "A deep triangle",
           "module": "osc",
-          "why": "- Oscillator 1 octave 16: a nearly pure tone an octave down.\n- Oscillator 1 waveform Triangle\n- Oscillator 2 octave 16\n- Oscillator 2 waveform Square: a square underneath for a touch of body.\n- Oscillator 2 frequency 0 · 0 st\n- Mixer: Oscillator 1 7 · 70 %\n- Mixer: Oscillator 2 2 · 20 %\n- Listen for: a deep, round hum.",
+          "why": "- Oscillator 1 octave 16: a nearly pure tone an octave down.\n- Oscillator 1 waveform Triangle\n- Oscillator 2 octave 16: a square underneath for a touch of body.\n- Oscillator 2 waveform Square\n- Oscillator 2 frequency 0 · 0 st\n- Mixer: Oscillator 1 7 · 70 %\n- Mixer: Oscillator 2 2 · 20 %\n- Listen for: a deep, round hum.",
           "set": {
             "osc1.oct": "16",
             "osc1.wave": "tri",
@@ -1408,7 +1408,7 @@
         {
           "title": "Tone and breath",
           "module": "osc",
-          "why": "- Oscillator 1 octave 4\n- Oscillator 1 waveform Triangle: a pure, high triangle.\n- Mixer: Oscillator 1 6 · 60 %\n- Mixer: Oscillator 2 0 · 0 %\n- Mixer: noise 1.5 · 15 %: a little white noise for the breath.\n- Cutoff 6.5 · 1.8 kHz\n- Resonance 1 · 10 %\n- Keyboard tracking 1:1\n- Envelope amount 1 · +0.7 oct\n- High pass 4 · 220 Hz: the high pass thins it to a flute's weight.\n- Listen for: a pure tone with a hiss on top.",
+          "why": "- Oscillator 1 octave 4: a pure, high triangle.\n- Oscillator 1 waveform Triangle\n- Mixer: Oscillator 1 6 · 60 %\n- Mixer: Oscillator 2 0 · 0 %\n- Mixer: noise 1.5 · 15 %: a little white noise for the breath.\n- Cutoff 6.5 · 1.8 kHz\n- Resonance 1 · 10 %\n- Keyboard tracking 1:1\n- Envelope amount 1 · +0.7 oct\n- High pass 4 · 220 Hz: the high pass thins it to a flute's weight.\n- Listen for: a pure tone with a hiss on top.",
           "set": {
             "osc1.oct": "4",
             "osc1.wave": "tri",
@@ -1436,7 +1436,7 @@
         {
           "title": "Vibrato by cable",
           "module": "patch",
-          "why": "Patch Attenuator OUTPUT to Oscillator 1 PITCH IN. onto the triangle's pitch.\n- LFO rate 4.4 · 5.29 Hz\n- LFO waveform Sine: about five wobbles a second.\n- Attenuator 0.1 · +2 %: a tiny fraction of the LFO, a fifth of a semitone or so.\n- Reverb mix 2.5 · 25 % wet: a small room.\n- Patch LFO WAVE OUT to ATTENUATOR INPUT\n- Patch ATTENUATOR OUTPUT to OSC 1 PITCH IN\n- Listen for: a gentle, natural waver on held notes.",
+          "why": "Patch Attenuator OUTPUT to Oscillator 1 PITCH IN: onto the triangle's pitch.\n- LFO rate 4.4 · 5.29 Hz: about five wobbles a second.\n- LFO waveform Sine\n- Attenuator 0.1 · +2 %: a tiny fraction of the LFO, a fifth of a semitone or so.\n- Reverb mix 2.5 · 25 % wet: a small room.\n- Patch LFO WAVE OUT to ATTENUATOR INPUT\n- Patch ATTENUATOR OUTPUT to OSC 1 PITCH IN\n- Listen for: a gentle, natural waver on held notes.",
           "set": {
             "lfo.rate": 4.4,
             "lfo.wave": "sine",
@@ -1498,7 +1498,7 @@
         {
           "title": "Saw and square",
           "module": "osc",
-          "why": "- Oscillator 1 octave 16\n- Oscillator 1 waveform Sawtooth\n- Oscillator 2 octave 16\n- Oscillator 2 waveform Square: both low.\n- Oscillator 2 frequency 0 · 0 st\n- Mixer: Oscillator 1 5 · 50 %\n- Mixer: Oscillator 2 5 · 50 %\n- Listen for: a full low tone.",
+          "why": "- Oscillator 1 octave 16\n- Oscillator 1 waveform Sawtooth\n- Oscillator 2 octave 16: both low.\n- Oscillator 2 waveform Square\n- Oscillator 2 frequency 0 · 0 st\n- Mixer: Oscillator 1 5 · 50 %\n- Mixer: Oscillator 2 5 · 50 %\n- Listen for: a full low tone.",
           "set": {
             "osc1.oct": "16",
             "osc1.wave": "saw",
@@ -1512,7 +1512,7 @@
         {
           "title": "The quack",
           "module": "filter",
-          "why": "- Cutoff 2.8 · 138 Hz\n- Resonance 5.5 · 55 %\n- Keyboard tracking 1:2: low with a vocal peak.\n- Envelope amount 3.5 · +4.2 oct\n- High pass 0 · 20 Hz: each note sweeps up through the peak.\n- Attack 0.5 · 3 ms\n- Decay 5 · 140 ms\n- Sustain 2.5 · 25 %\n- Release 2.5 · 17 ms: the sweep takes about a tenth of a second to come back down.\n- Reverb mix 0 · 0 % wet\n- Listen for: \"wow-wow\" on every note.",
+          "why": "- Cutoff 2.8 · 138 Hz\n- Resonance 5.5 · 55 %: low with a vocal peak.\n- Keyboard tracking 1:2\n- Envelope amount 3.5 · +4.2 oct\n- High pass 0 · 20 Hz: each note sweeps up through the peak.\n- Attack 0.5 · 3 ms\n- Decay 5 · 140 ms\n- Sustain 2.5 · 25 %\n- Release 2.5 · 17 ms: the sweep takes about a tenth of a second to come back down.\n- Reverb mix 0 · 0 % wet\n- Listen for: \"wow-wow\" on every note.",
           "set": {
             "vcf.cutoff": 2.8,
             "vcf.res": 5.5,
@@ -1565,7 +1565,7 @@
         {
           "title": "Two close tones",
           "module": "osc",
-          "why": "- Oscillator 1 octave 16: deep.\n- Oscillator 1 waveform Triangle\n- Oscillator 2 octave 8\n- Oscillator 2 waveform Triangle: an octave up, a hair sharp, so it beats very slowly.\n- Oscillator 2 frequency 0.06 · +0.1 st\n- Mixer: Oscillator 1 6 · 60 %\n- Mixer: Oscillator 2 5 · 50 %\n- Cutoff 4.5 · 448 Hz\n- Resonance 3 · 30 %\n- Keyboard tracking OFF\n- Envelope amount 0 · 0.0 oct\n- High pass 1 · 36 Hz: soft, with a slight ring.\n- Listen for: a deep, softly pulsing tone.",
+          "why": "- Oscillator 1 octave 16: deep.\n- Oscillator 1 waveform Triangle\n- Oscillator 2 octave 8: an octave up, a hair sharp, so it beats very slowly.\n- Oscillator 2 waveform Triangle\n- Oscillator 2 frequency 0.06 · +0.1 st\n- Mixer: Oscillator 1 6 · 60 %\n- Mixer: Oscillator 2 5 · 50 %\n- Cutoff 4.5 · 448 Hz\n- Resonance 3 · 30 %\n- Keyboard tracking OFF\n- Envelope amount 0 · 0.0 oct\n- High pass 1 · 36 Hz: soft, with a slight ring.\n- Listen for: a deep, softly pulsing tone.",
           "set": {
             "osc1.oct": "16",
             "osc1.wave": "tri",
@@ -1594,7 +1594,7 @@
         {
           "title": "Breathe",
           "module": "patch",
-          "why": "in DRONE the LFO takes over the loudness.\n- LFO rate 0.6 · 0.13 Hz\n- LFO waveform Sine: one breath every seven seconds or so.\n- Reverb mix 6 · 60 % wet: a deep spring wash.\n- Patch LFO WAVE OUT to VCA AMT IN input\n- Listen for: the drone swelling and fading by itself.",
+          "why": "Patch LFO WAVE OUT to VCA AMT IN: in DRONE the LFO takes over the loudness.\n- LFO rate 0.6 · 0.13 Hz: one breath every seven seconds or so.\n- LFO waveform Sine\n- Reverb mix 6 · 60 % wet: a deep spring wash.\n- Patch LFO WAVE OUT to VCA AMT IN\n- Listen for: the drone swelling and fading by itself.",
           "set": {
             "lfo.rate": 0.6,
             "lfo.wave": "sine",
@@ -1651,7 +1651,7 @@
         {
           "title": "A raw square",
           "module": "osc",
-          "why": "- Oscillator 1 octave 8\n- Oscillator 1 waveform Square: hollow and bright.\n- Mixer: Oscillator 1 6 · 60 %\n- Mixer: Oscillator 2 0 · 0 %\n- Cutoff 8.5 · 7.1 kHz\n- Resonance 0 · 0 %\n- Keyboard tracking OFF\n- Envelope amount 0 · 0.0 oct\n- High pass 3 · 121 Hz: almost open, thinned a little.\n- Attack 0 · 2 ms\n- Decay 5 · 140 ms\n- Sustain 10 · 100 %\n- Release 1 · 5 ms: an organ gate.\n- Listen for: a plain, beepy square.",
+          "why": "- Oscillator 1 octave 8: hollow and bright.\n- Oscillator 1 waveform Square\n- Mixer: Oscillator 1 6 · 60 %\n- Mixer: Oscillator 2 0 · 0 %\n- Cutoff 8.5 · 7.1 kHz\n- Resonance 0 · 0 %\n- Keyboard tracking OFF\n- Envelope amount 0 · 0.0 oct\n- High pass 3 · 121 Hz: almost open, thinned a little.\n- Attack 0 · 2 ms\n- Decay 5 · 140 ms\n- Sustain 10 · 100 %\n- Release 1 · 5 ms: an organ gate.\n- Listen for: a plain, beepy square.",
           "set": {
             "osc1.oct": "8",
             "osc1.wave": "sq",
@@ -1671,7 +1671,7 @@
         {
           "title": "Fast arpeggio",
           "module": "mode",
-          "why": "- ARP/SEQ mode ARP\n- Play / tie lit: the held notes in the order pressed.\n- ARP/SEQ direction ORDR\n- ARP octaves / SEQ slot 1\n- ARP/SEQ rate 8.5 · 188 BPM: very fast, so the chord blurs into a buzzing shimmer.\n- Reverb mix 0 · 0 % wet\n- Listen for: a chord that trills.",
+          "why": "- ARP/SEQ mode ARP: the held notes in the order pressed.\n- Play / tie lit\n- ARP/SEQ direction ORDR\n- ARP octaves / SEQ slot 1\n- ARP/SEQ rate 8.5 · 188 BPM: very fast, so the chord blurs into a buzzing shimmer.\n- Reverb mix 0 · 0 % wet\n- Listen for: a chord that trills.",
           "set": {
             "arp.mode": "arp",
             "arp.play": true,
@@ -1732,7 +1732,7 @@
         {
           "title": "Saw and fifth",
           "module": "osc",
-          "why": "- Oscillator 1 octave 8: main voice.\n- Oscillator 1 waveform Sawtooth\n- Oscillator 2 octave 8\n- Oscillator 2 waveform Sawtooth: a fifth up, a hint of the classic Moog lead colour.\n- Oscillator 2 frequency 7 · +7 st\n- Mixer: Oscillator 1 6 · 60 %\n- Mixer: Oscillator 2 3 · 30 %\n- Listen for: a thick, harmonised tone.",
+          "why": "- Oscillator 1 octave 8: main voice.\n- Oscillator 1 waveform Sawtooth\n- Oscillator 2 octave 8: a fifth up, a hint of the classic Moog lead colour.\n- Oscillator 2 waveform Sawtooth\n- Oscillator 2 frequency 7 · +7 st\n- Mixer: Oscillator 1 6 · 60 %\n- Mixer: Oscillator 2 3 · 30 %\n- Listen for: a thick, harmonised tone.",
           "set": {
             "osc1.oct": "8",
             "osc1.wave": "saw",
@@ -1809,7 +1809,7 @@
         {
           "title": "Bright saw",
           "module": "osc",
-          "why": "- Oscillator 1 octave 8\n- Oscillator 1 waveform Sawtooth\n- Oscillator 2 octave 8\n- Oscillator 2 waveform Narrow pulse\n- Oscillator 2 frequency 0.1 · +0.1 st\n- Mixer: Oscillator 1 6 · 60 %\n- Mixer: Oscillator 2 4 · 40 %\n- Cutoff 5.8 · 1.1 kHz\n- Resonance 3.5 · 35 %\n- Keyboard tracking 1:2: the top of the band.\n- Envelope amount 1.5 · +1.3 oct\n- Attack 0 · 2 ms\n- Decay 5 · 140 ms\n- Sustain 7 · 70 %\n- Release 3 · 26 ms\n- Listen for: a fairly bright lead.",
+          "why": "- Oscillator 1 octave 8\n- Oscillator 1 waveform Sawtooth\n- Oscillator 2 octave 8\n- Oscillator 2 waveform Narrow pulse\n- Oscillator 2 frequency 0.1 · +0.1 st\n- Mixer: Oscillator 1 6 · 60 %\n- Mixer: Oscillator 2 4 · 40 %\n- Cutoff 5.8 · 1.1 kHz\n- Resonance 3.5 · 35 %: the top of the band.\n- Keyboard tracking 1:2\n- Envelope amount 1.5 · +1.3 oct\n- Attack 0 · 2 ms\n- Decay 5 · 140 ms\n- Sustain 7 · 70 %\n- Release 3 · 26 ms\n- Listen for: a fairly bright lead.",
           "set": {
             "osc1.oct": "8",
             "osc1.wave": "saw",
@@ -1831,7 +1831,7 @@
         {
           "title": "High pass after the ladder",
           "module": "patch",
-          "why": "the ladder's output into the high pass. and the high pass into the VCA, in place of the ladder.\n- High pass 6.5 · 983 Hz: the bottom of the band, high enough to cut the body away.\n- Reverb mix 1.5 · 15 % wet\n- Patch FILTER OUTPUT to HIGH PASS INPUT\n- Patch HIGH PASS OUTPUT to VCA IN input\n- Listen for: a thin, nasal, telephone-like lead.",
+          "why": "Patch Filter OUTPUT to High pass INPUT: the ladder's output into the high pass. Patch High pass OUTPUT to VCA IN: and the high pass into the VCA, in place of the ladder.\n- High pass 6.5 · 983 Hz: the bottom of the band, high enough to cut the body away.\n- Reverb mix 1.5 · 15 % wet\n- Patch FILTER OUTPUT to HIGH PASS INPUT\n- Patch HIGH PASS OUTPUT to VCA IN\n- Listen for: a thin, nasal, telephone-like lead.",
           "set": {
             "hpf.cutoff": 6.5,
             "rev.mix": 1.5
@@ -1901,7 +1901,7 @@
         {
           "title": "Chirp",
           "module": "patch",
-          "why": "Patch + ENV OUT to Oscillator 1 PITCH IN. the envelope bends the pitch: up at the start of each note, then down.\n- Attack 0 · 2 ms\n- Decay 3.8 · 51 ms\n- Sustain 0 · 0 %\n- Release 3.8 · 51 ms: a very short sweep, so it chirps.\n- Reverb mix 6 · 60 % wet\n- Volume 10 · 100 %: the spring for a woodland echo, and the output up, since the chirps are short.\n- Patch + ENV OUT OUT to OSC 1 PITCH IN\n- Listen for: twittering, swooping calls.",
+          "why": "Patch + ENV OUT to Oscillator 1 PITCH IN: the envelope bends the pitch: up at the start of each note, then down.\n- Attack 0 · 2 ms\n- Decay 3.8 · 51 ms\n- Sustain 0 · 0 %\n- Release 3.8 · 51 ms: a very short sweep, so it chirps.\n- Reverb mix 6 · 60 % wet\n- Volume 10 · 100 %: the spring for a woodland echo, and the output up, since the chirps are short.\n- Patch + ENV OUT to OSC 1 PITCH IN\n- Listen for: twittering, swooping calls.",
           "set": {
             "env.attack": 0,
             "env.decay": 3.8,
@@ -2128,7 +2128,7 @@
         {
           "title": "Envelope to its pitch",
           "module": "patch",
-          "why": "Patch + ENV OUT to Oscillator 2 PITCH IN. each note sweeps the synced pitch down.\n- Attack 0 · 2 ms\n- Decay 5.5 · 220 ms\n- Sustain 3 · 30 %\n- Release 3 · 26 ms\n- Cutoff 7 · 2.5 kHz\n- Resonance 1.5 · 15 %\n- Keyboard tracking 1:2\n- Envelope amount 0.5 · +0.3 oct\n- High pass 3 · 121 Hz\n- Reverb mix 1.5 · 15 % wet\n- Patch + ENV OUT OUT to OSC 2 PITCH IN\n- Listen for: a tearing \"neeow\" at the front of each note.",
+          "why": "Patch + ENV OUT to Oscillator 2 PITCH IN: each note sweeps the synced pitch down.\n- Attack 0 · 2 ms\n- Decay 5.5 · 220 ms\n- Sustain 3 · 30 %\n- Release 3 · 26 ms\n- Cutoff 7 · 2.5 kHz\n- Resonance 1.5 · 15 %\n- Keyboard tracking 1:2\n- Envelope amount 0.5 · +0.3 oct\n- High pass 3 · 121 Hz\n- Reverb mix 1.5 · 15 % wet\n- Patch + ENV OUT to OSC 2 PITCH IN\n- Listen for: a tearing \"neeow\" at the front of each note.",
           "set": {
             "env.attack": 0,
             "env.decay": 5.5,
@@ -2214,7 +2214,7 @@
         {
           "title": "Wow",
           "module": "patch",
-          "why": "Patch Attenuator OUTPUT to the MULT input. into the mult, so one signal feeds both oscillators. Patch a MULT output to Oscillator 1 PITCH IN. Patch a second MULT output to Oscillator 2 PITCH IN.\n- LFO rate 2 · 0.50 Hz\n- LFO waveform Sine: slow.\n- Attenuator 0.08 · +2 %: tiny.\n- Reverb mix 4 · 40 % wet: and the spring.\n- Patch LFO WAVE OUT to ATTENUATOR INPUT\n- Patch ATTENUATOR OUTPUT to MULT input\n- Patch MULT copy (2) to OSC 1 PITCH IN\n- Patch MULT copy (3) to OSC 2 PITCH IN\n- Listen for: a lazy, seasick drift in the pitch.",
+          "why": "Patch Attenuator OUTPUT to the MULT input: into the mult, so one signal feeds both oscillators. Patch a MULT output to Oscillator 1 PITCH IN. Patch a second MULT output to Oscillator 2 PITCH IN.\n- LFO rate 2 · 0.50 Hz: slow.\n- LFO waveform Sine\n- Attenuator 0.08 · +2 %: tiny.\n- Reverb mix 4 · 40 % wet: and the spring.\n- Patch LFO WAVE OUT to ATTENUATOR INPUT\n- Patch ATTENUATOR OUTPUT to MULT input\n- Patch MULT copy (2) to OSC 1 PITCH IN\n- Patch MULT copy (3) to OSC 2 PITCH IN\n- Listen for: a lazy, seasick drift in the pitch.",
           "set": {
             "lfo.rate": 2,
             "lfo.wave": "sine",
@@ -2300,7 +2300,7 @@
         {
           "title": "Random cutoff",
           "module": "patch",
-          "why": "- LFO rate 4.2 · 4.35 Hz\n- LFO waveform square: the S/H clock.\n- Attenuator 2.5 · +50 %: half the range.\n- Reverb mix 1 · 10 % wet\n- Patch S/H OUT OUT to ATTENUATOR INPUT\n- Patch ATTENUATOR OUTPUT to CUTOFF IN input\n- Listen for: each step of the line a different shade, never the same twice.",
+          "why": "- LFO rate 4.2 · 4.35 Hz: the S/H clock.\n- LFO waveform square\n- Attenuator 2.5 · +50 %: half the range.\n- Reverb mix 1 · 10 % wet\n- Patch S/H OUT to ATTENUATOR INPUT\n- Patch ATTENUATOR OUTPUT to CUTOFF IN\n- Listen for: each step of the line a different shade, never the same twice.",
           "set": {
             "lfo.rate": 4.2,
             "lfo.wave": "square",
@@ -2354,7 +2354,7 @@
         {
           "title": "A glassy pluck",
           "module": "osc",
-          "why": "- Oscillator 1 octave 8\n- Oscillator 1 waveform Triangle\n- Oscillator 2 octave 4\n- Oscillator 2 waveform Square: a triangle with a soft square an octave up, a hair sharp.\n- Oscillator 2 frequency 0.04 · 0 st\n- Mixer: Oscillator 1 6 · 60 %\n- Mixer: Oscillator 2 2 · 20 %\n- Cutoff 5.2 · 726 Hz\n- Resonance 2 · 20 %\n- Keyboard tracking 1:1\n- Envelope amount 1.5 · +1.3 oct\n- High pass 2 · 66 Hz\n- Attack 0.5 · 3 ms\n- Decay 6 · 330 ms\n- Sustain 2 · 20 %\n- Release 6.5 · 510 ms: soft strikes with long tails.\n- Listen for: gentle, bell-like notes that hang.",
+          "why": "- Oscillator 1 octave 8\n- Oscillator 1 waveform Triangle\n- Oscillator 2 octave 4: a triangle with a soft square an octave up, a hair sharp.\n- Oscillator 2 waveform Square\n- Oscillator 2 frequency 0.04 · 0 st\n- Mixer: Oscillator 1 6 · 60 %\n- Mixer: Oscillator 2 2 · 20 %\n- Cutoff 5.2 · 726 Hz\n- Resonance 2 · 20 %\n- Keyboard tracking 1:1\n- Envelope amount 1.5 · +1.3 oct\n- High pass 2 · 66 Hz\n- Attack 0.5 · 3 ms\n- Decay 6 · 330 ms\n- Sustain 2 · 20 %\n- Release 6.5 · 510 ms: soft strikes with long tails.\n- Listen for: gentle, bell-like notes that hang.",
           "set": {
             "osc1.oct": "8",
             "osc1.wave": "tri",
@@ -2433,7 +2433,7 @@
         {
           "title": "Two squares",
           "module": "osc",
-          "why": "- Oscillator 1 octave 8\n- Oscillator 1 waveform Square\n- Oscillator 2 octave 4\n- Oscillator 2 waveform Square: a square with another an octave up, organ-like.\n- Oscillator 2 frequency 0 · 0 st\n- Mixer: Oscillator 1 6 · 60 %\n- Mixer: Oscillator 2 3 · 30 %\n- Cutoff 5.5 · 893 Hz\n- Resonance 1 · 10 %\n- Keyboard tracking 1:2\n- Envelope amount 1 · +0.7 oct\n- High pass 2 · 66 Hz",
+          "why": "- Oscillator 1 octave 8\n- Oscillator 1 waveform Square\n- Oscillator 2 octave 4: a square with another an octave up, organ-like.\n- Oscillator 2 waveform Square\n- Oscillator 2 frequency 0 · 0 st\n- Mixer: Oscillator 1 6 · 60 %\n- Mixer: Oscillator 2 3 · 30 %\n- Cutoff 5.5 · 893 Hz\n- Resonance 1 · 10 %\n- Keyboard tracking 1:2\n- Envelope amount 1 · +0.7 oct\n- High pass 2 · 66 Hz",
           "set": {
             "osc1.oct": "8",
             "osc1.wave": "sq",
@@ -2535,7 +2535,7 @@
         {
           "title": "Velocity to cutoff",
           "module": "patch",
-          "why": "how hard each key is played, as a voltage.\n- Attenuator 2.5 · +50 %: about half of it, so the range is wide but musical.\n- Reverb mix 0 · 0 % wet\n- Patch KB VEL OUT OUT to ATTENUATOR INPUT\n- Patch ATTENUATOR OUTPUT to CUTOFF IN input\n- Listen for: accented notes popping bright, ghost notes staying dark.",
+          "why": "Patch KB VEL OUT to Attenuator INPUT: how hard each key is played, as a voltage.\n- Attenuator 2.5 · +50 %: about half of it, so the range is wide but musical.\n- Reverb mix 0 · 0 % wet\n- Patch KB VEL OUT to ATTENUATOR INPUT\n- Patch ATTENUATOR OUTPUT to CUTOFF IN\n- Listen for: accented notes popping bright, ghost notes staying dark.",
           "set": {
             "att.amount": 2.5,
             "rev.mix": 0
@@ -2607,7 +2607,7 @@
         {
           "title": "Upside-down envelope",
           "module": "patch",
-          "why": "the envelope, inverted, closes the filter as each note starts.\n- Attack 0 · 2 ms\n- Decay 8 · 1.8 s\n- Sustain 0 · 0 %\n- Release 6 · 330 ms: then over a second or two it falls away and the filter opens.\n- VCA mode KB RLS: the loudness follows the keys instead of the envelope; on ENV the note would fade out just as it opens.\n- Glide 3 · 55 ms\n- Reverb mix 6 · 60 % wet: a little slide, and the spring.\n- Patch − ENV OUT OUT to CUTOFF IN input\n- Listen for: each note starting muffled and blooming bright.",
+          "why": "Patch − ENV OUT to CUTOFF IN: the envelope, inverted, closes the filter as each note starts.\n- Attack 0 · 2 ms\n- Decay 8 · 1.8 s\n- Sustain 0 · 0 %\n- Release 6 · 330 ms: then over a second or two it falls away and the filter opens.\n- VCA mode KB RLS: the loudness follows the keys instead of the envelope; on ENV the note would fade out just as it opens.\n- Glide 3 · 55 ms\n- Reverb mix 6 · 60 % wet: a little slide, and the spring.\n- Patch − ENV OUT to CUTOFF IN\n- Listen for: each note starting muffled and blooming bright.",
           "set": {
             "env.attack": 0,
             "env.decay": 8,
@@ -2666,7 +2666,7 @@
         {
           "title": "A saw into an overdriven mixer",
           "module": "osc",
-          "why": "- Oscillator 1 octave 16\n- Oscillator 1 waveform Sawtooth: past 6 the mixer drives the filter hard.\n- Mixer: Oscillator 1 8 · 80 %\n- Mixer: Oscillator 2 0 · 0 %\n- Cutoff 5 · 632 Hz\n- Resonance 4 · 40 %\n- Keyboard tracking 1:2\n- Envelope amount 1.5 · +1.3 oct\n- High pass 2 · 66 Hz\n- Attack 0 · 2 ms\n- Decay 5 · 140 ms\n- Sustain 6 · 60 %\n- Release 2.5 · 17 ms",
+          "why": "- Oscillator 1 octave 16: past 6 the mixer drives the filter hard.\n- Oscillator 1 waveform Sawtooth\n- Mixer: Oscillator 1 8 · 80 %\n- Mixer: Oscillator 2 0 · 0 %\n- Cutoff 5 · 632 Hz\n- Resonance 4 · 40 %\n- Keyboard tracking 1:2\n- Envelope amount 1.5 · +1.3 oct\n- High pass 2 · 66 Hz\n- Attack 0 · 2 ms\n- Decay 5 · 140 ms\n- Sustain 6 · 60 %\n- Release 2.5 · 17 ms",
           "set": {
             "osc1.oct": "16",
             "osc1.wave": "saw",
@@ -2686,7 +2686,7 @@
         {
           "title": "LFO at audio rate",
           "module": "patch",
-          "why": "Patch Attenuator OUTPUT to Oscillator 1 PITCH IN.\n- LFO rate 8 · 182 Hz\n- LFO waveform Sine: hundreds of times a second, a pitch of its own.\n- Attenuator 0.6 · +12 %: a little FM goes a long way.\n- Reverb mix 1 · 10 % wet\n- Patch LFO WAVE OUT to ATTENUATOR INPUT\n- Patch ATTENUATOR OUTPUT to OSC 1 PITCH IN\n- Listen for: a metallic, snarling growl.",
+          "why": "Patch Attenuator OUTPUT to Oscillator 1 PITCH IN.\n- LFO rate 8 · 182 Hz: hundreds of times a second, a pitch of its own.\n- LFO waveform Sine\n- Attenuator 0.6 · +12 %: a little FM goes a long way.\n- Reverb mix 1 · 10 % wet\n- Patch LFO WAVE OUT to ATTENUATOR INPUT\n- Patch ATTENUATOR OUTPUT to OSC 1 PITCH IN\n- Listen for: a metallic, snarling growl.",
           "set": {
             "lfo.rate": 8,
             "lfo.wave": "sine",
@@ -2759,7 +2759,7 @@
         {
           "title": "Drop the pitch",
           "module": "patch",
-          "why": "Patch + ENV OUT to the MULT input. the envelope into the mult. Patch a MULT output to Oscillator 1 PITCH IN. Patch a second MULT output to Oscillator 2 PITCH IN. both oscillators fall together.\n- Attack 0 · 2 ms\n- Decay 4.5 · 92 ms\n- Sustain 0 · 0 %\n- Release 4.5 · 92 ms: a fast fall and a short boom.\n- Reverb mix 0 · 0 % wet\n- Volume 9 · 90 %\n- Patch + ENV OUT OUT to MULT input\n- Patch MULT copy (2) to OSC 1 PITCH IN\n- Patch MULT copy (3) to OSC 2 PITCH IN\n- Listen for: a deep, punchy \"boom\".",
+          "why": "Patch + ENV OUT to the MULT input: the envelope into the mult. Patch a MULT output to Oscillator 1 PITCH IN. Patch a second MULT output to Oscillator 2 PITCH IN: both oscillators fall together.\n- Attack 0 · 2 ms\n- Decay 4.5 · 92 ms\n- Sustain 0 · 0 %\n- Release 4.5 · 92 ms: a fast fall and a short boom.\n- Reverb mix 0 · 0 % wet\n- Volume 9 · 90 %\n- Patch + ENV OUT to MULT input\n- Patch MULT copy (2) to OSC 1 PITCH IN\n- Patch MULT copy (3) to OSC 2 PITCH IN\n- Listen for: a deep, punchy \"boom\".",
           "set": {
             "env.attack": 0,
             "env.decay": 4.5,
@@ -2874,7 +2874,7 @@
         {
           "title": "Hiss only",
           "module": "osc",
-          "why": "- Mixer: Oscillator 1 0 · 0 %\n- Mixer: Oscillator 2 0 · 0 %\n- Mixer: noise 8 · 80 %\n- High pass 8.5 · 3.3 kHz\n- Cutoff 9 · 10 kHz\n- Resonance 0 · 0 %\n- Keyboard tracking OFF: only the top of the noise.\n- Envelope amount 0 · 0.0 oct\n- Attack 0 · 2 ms\n- Decay 3.5 · 39 ms\n- Sustain 0 · 0 %\n- Release 3.5 · 39 ms: a tick.\n- Reverb mix 0 · 0 % wet\n- Volume 9 · 90 %\n- Listen for: a crisp \"tss\" on the offbeats.",
+          "why": "- Mixer: Oscillator 1 0 · 0 %\n- Mixer: Oscillator 2 0 · 0 %\n- Mixer: noise 8 · 80 %\n- High pass 8.5 · 3.3 kHz\n- Cutoff 9 · 10 kHz\n- Resonance 0 · 0 %: only the top of the noise.\n- Keyboard tracking OFF\n- Envelope amount 0 · 0.0 oct\n- Attack 0 · 2 ms\n- Decay 3.5 · 39 ms\n- Sustain 0 · 0 %\n- Release 3.5 · 39 ms: a tick.\n- Reverb mix 0 · 0 % wet\n- Volume 9 · 90 %\n- Listen for: a crisp \"tss\" on the offbeats.",
           "set": {
             "mix.osc1": 0,
             "mix.osc2": 0,
@@ -2954,7 +2954,7 @@
         {
           "title": "Swoop",
           "module": "patch",
-          "why": "Patch + ENV OUT to the MULT input. Patch a MULT output to Oscillator 1 PITCH IN. Patch a second MULT output to Oscillator 2 PITCH IN.\n- Attack 0 · 2 ms\n- Decay 4.6 · 100 ms\n- Sustain 0 · 0 %\n- Release 4.6 · 100 ms: a quick fall from an octave above.\n- Reverb mix 2 · 20 % wet\n- Volume 9 · 90 %\n- Patch + ENV OUT OUT to MULT input\n- Patch MULT copy (2) to OSC 1 PITCH IN\n- Patch MULT copy (3) to OSC 2 PITCH IN\n- Listen for: \"pew-pew\" laser shots.",
+          "why": "Patch + ENV OUT to the MULT input. Patch a MULT output to Oscillator 1 PITCH IN. Patch a second MULT output to Oscillator 2 PITCH IN.\n- Attack 0 · 2 ms\n- Decay 4.6 · 100 ms\n- Sustain 0 · 0 %\n- Release 4.6 · 100 ms: a quick fall from an octave above.\n- Reverb mix 2 · 20 % wet\n- Volume 9 · 90 %\n- Patch + ENV OUT to MULT input\n- Patch MULT copy (2) to OSC 1 PITCH IN\n- Patch MULT copy (3) to OSC 2 PITCH IN\n- Listen for: \"pew-pew\" laser shots.",
           "set": {
             "env.attack": 0,
             "env.decay": 4.6,
@@ -3023,7 +3023,7 @@
         {
           "title": "Waves",
           "module": "patch",
-          "why": "- LFO rate 1 · 0.19 Hz\n- LFO waveform Sine: one wave every five seconds or so.\n- Attenuator 2 · +40 %: a sweep of a few octaves.\n- Reverb mix 6 · 60 % wet\n- Patch LFO WAVE OUT to ATTENUATOR INPUT\n- Patch ATTENUATOR OUTPUT to CUTOFF IN input\n- Listen for: the hiss rising and falling like waves.",
+          "why": "- LFO rate 1 · 0.19 Hz: one wave every five seconds or so.\n- LFO waveform Sine\n- Attenuator 2 · +40 %: a sweep of a few octaves.\n- Reverb mix 6 · 60 % wet\n- Patch LFO WAVE OUT to ATTENUATOR INPUT\n- Patch ATTENUATOR OUTPUT to CUTOFF IN\n- Listen for: the hiss rising and falling like waves.",
           "set": {
             "lfo.rate": 1,
             "lfo.wave": "sine",
@@ -4206,7 +4206,7 @@
         {
           "title": "A tritone pair",
           "module": "osc",
-          "why": "- Oscillator 1 octave 16\n- Oscillator 1 waveform Sawtooth\n- Oscillator 2 octave 8\n- Oscillator 2 waveform Square: Oscillator 2 a tritone up.\n- Oscillator 2 frequency 6 · +6 st\n- Mixer: Oscillator 1 6 · 60 %\n- Mixer: Oscillator 2 2.5 · 25 %\n- Cutoff 4.5 · 448 Hz\n- Resonance 3.5 · 35 %\n- Keyboard tracking 1:2\n- Envelope amount 2 · +1.9 oct\n- High pass 1 · 36 Hz\n- Attack 0 · 2 ms\n- Decay 5 · 140 ms\n- Sustain 3 · 30 %\n- Release 3 · 26 ms\n- Reverb mix 3 · 30 % wet\n- Listen for: an eerie, clanging pulse.",
+          "why": "- Oscillator 1 octave 16\n- Oscillator 1 waveform Sawtooth\n- Oscillator 2 octave 8: Oscillator 2 a tritone up.\n- Oscillator 2 waveform Square\n- Oscillator 2 frequency 6 · +6 st\n- Mixer: Oscillator 1 6 · 60 %\n- Mixer: Oscillator 2 2.5 · 25 %\n- Cutoff 4.5 · 448 Hz\n- Resonance 3.5 · 35 %\n- Keyboard tracking 1:2\n- Envelope amount 2 · +1.9 oct\n- High pass 1 · 36 Hz\n- Attack 0 · 2 ms\n- Decay 5 · 140 ms\n- Sustain 3 · 30 %\n- Release 3 · 26 ms\n- Reverb mix 3 · 30 % wet\n- Listen for: an eerie, clanging pulse.",
           "set": {
             "osc1.oct": "16",
             "osc1.wave": "saw",
@@ -4565,7 +4565,7 @@
         {
           "title": "Slow drift",
           "module": "patch",
-          "why": "- LFO rate 0.4 · 0.10 Hz\n- LFO waveform Sine\n- Attenuator 1 · +20 %\n- Reverb mix 6 · 60 % wet\n- Patch LFO WAVE OUT to ATTENUATOR INPUT\n- Patch ATTENUATOR OUTPUT to CUTOFF IN input\n- Listen for: a calm, slowly breathing fifth.",
+          "why": "- LFO rate 0.4 · 0.10 Hz\n- LFO waveform Sine\n- Attenuator 1 · +20 %\n- Reverb mix 6 · 60 % wet\n- Patch LFO WAVE OUT to ATTENUATOR INPUT\n- Patch ATTENUATOR OUTPUT to CUTOFF IN\n- Listen for: a calm, slowly breathing fifth.",
           "set": {
             "lfo.rate": 0.4,
             "lfo.wave": "sine",
@@ -4687,7 +4687,7 @@
         {
           "title": "Bell",
           "module": "patch",
-          "why": "Patch Oscillator 1 WAVE OUT to Oscillator 2 LIN FM IN. Oscillator 1, an octave above, gently modulates Oscillator 2.\n- Oscillator 1 octave 4\n- Oscillator 1 waveform Triangle\n- Oscillator 2 octave 8\n- Oscillator 2 waveform Triangle\n- Oscillator 2 frequency 0 · 0 st\n- Mixer: Oscillator 1 0 · 0 %\n- Mixer: Oscillator 2 6 · 60 %\n- Cutoff 5 · 632 Hz\n- Resonance 0 · 0 %\n- Keyboard tracking 1:1\n- Envelope amount 1.5 · +1.3 oct\n- High pass 2 · 66 Hz\n- Patch OSC 1 WAVE OUT to OSC 2 LIN FM IN",
+          "why": "Patch Oscillator 1 WAVE OUT to Oscillator 2 LIN FM IN: Oscillator 1, an octave above, gently modulates Oscillator 2.\n- Oscillator 1 octave 4\n- Oscillator 1 waveform Triangle\n- Oscillator 2 octave 8\n- Oscillator 2 waveform Triangle\n- Oscillator 2 frequency 0 · 0 st\n- Mixer: Oscillator 1 0 · 0 %\n- Mixer: Oscillator 2 6 · 60 %\n- Cutoff 5 · 632 Hz\n- Resonance 0 · 0 %\n- Keyboard tracking 1:1\n- Envelope amount 1.5 · +1.3 oct\n- High pass 2 · 66 Hz\n- Patch OSC 1 WAVE OUT to OSC 2 LIN FM IN",
           "set": {
             "osc1.oct": "4",
             "osc1.wave": "tri",
@@ -4766,7 +4766,7 @@
         {
           "title": "A tiny tine",
           "module": "osc",
-          "why": "Patch Oscillator 1 WAVE OUT to Oscillator 2 LIN FM IN. a little metal on the tine.\n- Oscillator 1 octave 4\n- Oscillator 1 waveform Square\n- Oscillator 2 octave 2\n- Oscillator 2 waveform Triangle\n- Oscillator 2 frequency 0 · 0 st\n- Mixer: Oscillator 1 0 · 0 %\n- Mixer: Oscillator 2 6 · 60 %\n- Cutoff 7 · 2.5 kHz\n- Resonance 0 · 0 %\n- Keyboard tracking 1:1\n- Envelope amount 1 · +0.7 oct\n- High pass 4.5 · 296 Hz\n- Attack 0 · 2 ms\n- Decay 6 · 330 ms\n- Sustain 0 · 0 %\n- Release 6 · 330 ms\n- Reverb mix 3 · 30 % wet\n- Patch OSC 1 WAVE OUT to OSC 2 LIN FM IN\n- Listen for: a delicate, tinkling lullaby.",
+          "why": "Patch Oscillator 1 WAVE OUT to Oscillator 2 LIN FM IN: a little metal on the tine.\n- Oscillator 1 octave 4\n- Oscillator 1 waveform Square\n- Oscillator 2 octave 2\n- Oscillator 2 waveform Triangle\n- Oscillator 2 frequency 0 · 0 st\n- Mixer: Oscillator 1 0 · 0 %\n- Mixer: Oscillator 2 6 · 60 %\n- Cutoff 7 · 2.5 kHz\n- Resonance 0 · 0 %\n- Keyboard tracking 1:1\n- Envelope amount 1 · +0.7 oct\n- High pass 4.5 · 296 Hz\n- Attack 0 · 2 ms\n- Decay 6 · 330 ms\n- Sustain 0 · 0 %\n- Release 6 · 330 ms\n- Reverb mix 3 · 30 % wet\n- Patch OSC 1 WAVE OUT to OSC 2 LIN FM IN\n- Listen for: a delicate, tinkling lullaby.",
           "set": {
             "osc1.oct": "4",
             "osc1.wave": "sq",
@@ -4843,7 +4843,7 @@
         {
           "title": "Chatter",
           "module": "patch",
-          "why": "Patch Attenuator OUTPUT to Oscillator 1 PITCH IN. the rising ramp sweeps the filter each cycle.\n- LFO rate 4.7 · 7.10 Hz\n- LFO waveform ramp\n- Attenuator 2.5 · +50 %\n- Reverb mix 5 · 50 % wet\n- Patch S/H OUT OUT to ATTENUATOR INPUT\n- Patch ATTENUATOR OUTPUT to OSC 1 PITCH IN\n- Patch LFO WAVE OUT to CUTOFF IN input\n- Listen for: chattering, burbling alien voices.",
+          "why": "Patch Attenuator OUTPUT to Oscillator 1 PITCH IN. Patch LFO WAVE OUT to CUTOFF IN: the rising ramp sweeps the filter each cycle.\n- LFO rate 4.7 · 7.10 Hz\n- LFO waveform ramp\n- Attenuator 2.5 · +50 %\n- Reverb mix 5 · 50 % wet\n- Patch S/H OUT to ATTENUATOR INPUT\n- Patch ATTENUATOR OUTPUT to OSC 1 PITCH IN\n- Patch LFO WAVE OUT to CUTOFF IN\n- Listen for: chattering, burbling alien voices.",
           "set": {
             "lfo.rate": 4.7,
             "lfo.wave": "ramp",
@@ -4991,7 +4991,7 @@
         {
           "title": "Siren",
           "module": "patch",
-          "why": "Patch Attenuator OUTPUT to Oscillator 1 PITCH IN.\n- LFO rate 3.2 · 1.63 Hz\n- LFO waveform ramp: a rising ramp, so the pitch whoops up and drops.\n- Attenuator 0.6 · +12 %\n- Reverb mix 7 · 70 % wet\n- Patch LFO WAVE OUT to ATTENUATOR INPUT\n- Patch ATTENUATOR OUTPUT to OSC 1 PITCH IN\n- Listen for: \"whoop-whoop-whoop\" echoing out.",
+          "why": "Patch Attenuator OUTPUT to Oscillator 1 PITCH IN.\n- LFO rate 3.2 · 1.63 Hz: a rising ramp, so the pitch whoops up and drops.\n- LFO waveform ramp\n- Attenuator 0.6 · +12 %\n- Reverb mix 7 · 70 % wet\n- Patch LFO WAVE OUT to ATTENUATOR INPUT\n- Patch ATTENUATOR OUTPUT to OSC 1 PITCH IN\n- Listen for: \"whoop-whoop-whoop\" echoing out.",
           "set": {
             "lfo.rate": 3.2,
             "lfo.wave": "ramp",
@@ -5063,7 +5063,7 @@
         {
           "title": "Falling pitch",
           "module": "patch",
-          "why": "Patch + ENV OUT to the MULT input. Patch a MULT output to Oscillator 1 PITCH IN. Patch a second MULT output to Oscillator 2 PITCH IN.\n- Attack 0 · 2 ms\n- Decay 5.3 · 180 ms\n- Sustain 0 · 0 %\n- Release 5.3 · 180 ms\n- Reverb mix 2.5 · 25 % wet\n- Volume 9 · 90 %\n- Patch + ENV OUT OUT to MULT input\n- Patch MULT copy (2) to OSC 1 PITCH IN\n- Patch MULT copy (3) to OSC 2 PITCH IN\n- Listen for: \"pew-pew\" disco toms.",
+          "why": "Patch + ENV OUT to the MULT input. Patch a MULT output to Oscillator 1 PITCH IN. Patch a second MULT output to Oscillator 2 PITCH IN.\n- Attack 0 · 2 ms\n- Decay 5.3 · 180 ms\n- Sustain 0 · 0 %\n- Release 5.3 · 180 ms\n- Reverb mix 2.5 · 25 % wet\n- Volume 9 · 90 %\n- Patch + ENV OUT to MULT input\n- Patch MULT copy (2) to OSC 1 PITCH IN\n- Patch MULT copy (3) to OSC 2 PITCH IN\n- Listen for: \"pew-pew\" disco toms.",
           "set": {
             "env.attack": 0,
             "env.decay": 5.3,
@@ -5350,7 +5350,7 @@
         {
           "title": "Restarting vibrato",
           "module": "patch",
-          "why": "Patch Attenuator OUTPUT to Oscillator 1 PITCH IN. every new note restarts the vibrato from the same point.\n- LFO rate 4.5 · 5.84 Hz\n- LFO waveform Sine\n- Attenuator 0.1 · +2 %\n- Glide 2.5 · 42 ms\n- Reverb mix 3.5 · 35 % wet\n- Patch LFO WAVE OUT to ATTENUATOR INPUT\n- Patch ATTENUATOR OUTPUT to OSC 1 PITCH IN\n- Patch GATE OUT OUT to SYNC IN input\n- Listen for: a crying, bending lead.",
+          "why": "Patch Attenuator OUTPUT to Oscillator 1 PITCH IN. Patch GATE OUT to LFO SYNC IN: every new note restarts the vibrato from the same point.\n- LFO rate 4.5 · 5.84 Hz\n- LFO waveform Sine\n- Attenuator 0.1 · +2 %\n- Glide 2.5 · 42 ms\n- Reverb mix 3.5 · 35 % wet\n- Patch LFO WAVE OUT to ATTENUATOR INPUT\n- Patch ATTENUATOR OUTPUT to OSC 1 PITCH IN\n- Patch GATE OUT to SYNC IN\n- Listen for: a crying, bending lead.",
           "set": {
             "lfo.rate": 4.5,
             "lfo.wave": "sine",
@@ -5639,7 +5639,7 @@
         {
           "title": "Breathing pulse width",
           "module": "patch",
-          "why": "Patch LFO WAVE OUT to Oscillator 1 PWM IN. the LFO widens and narrows Oscillator 1's pulse.\n- LFO rate 1.6 · 0.34 Hz\n- LFO waveform Sine\n- Glide 2 · 31 ms\n- Reverb mix 5.5 · 55 % wet\n- Patch LFO WAVE OUT to OSC 1 PWM IN\n- Listen for: slow, vast, softly shifting swells.",
+          "why": "Patch LFO WAVE OUT to Oscillator 1 PWM IN: the LFO widens and narrows Oscillator 1's pulse.\n- LFO rate 1.6 · 0.34 Hz\n- LFO waveform Sine\n- Glide 2 · 31 ms\n- Reverb mix 5.5 · 55 % wet\n- Patch LFO WAVE OUT to OSC 1 PWM IN\n- Listen for: slow, vast, softly shifting swells.",
           "set": {
             "lfo.rate": 1.6,
             "lfo.wave": "sine",
@@ -5704,7 +5704,7 @@
         {
           "title": "Slow decay",
           "module": "patch",
-          "why": "- LFO rate 0.5 · 0.11 Hz\n- LFO waveform Sine\n- Attenuator 1.5 · +30 %\n- Reverb mix 7.5 · 75 % wet\n- Patch LFO WAVE OUT to ATTENUATOR INPUT\n- Patch ATTENUATOR OUTPUT to CUTOFF IN input\n- Listen for: a melancholy, slowly breathing wash.",
+          "why": "- LFO rate 0.5 · 0.11 Hz\n- LFO waveform Sine\n- Attenuator 1.5 · +30 %\n- Reverb mix 7.5 · 75 % wet\n- Patch LFO WAVE OUT to ATTENUATOR INPUT\n- Patch ATTENUATOR OUTPUT to CUTOFF IN\n- Listen for: a melancholy, slowly breathing wash.",
           "set": {
             "lfo.rate": 0.5,
             "lfo.wave": "sine",
@@ -6273,7 +6273,7 @@
         {
           "title": "Low saws",
           "module": "osc",
-          "why": "- Oscillator 1 octave 32\n- Oscillator 1 waveform Square\n- Oscillator 2 octave 16\n- Oscillator 2 waveform Sawtooth: a square two octaves down for the sub, a saw above it for the wobble to bite on.\n- Oscillator 2 frequency 0 · 0 st\n- Mixer: Oscillator 1 6 · 60 %\n- Mixer: Oscillator 2 5 · 50 %\n- Cutoff 3.2 · 182 Hz\n- Resonance 4.5 · 45 %\n- Keyboard tracking OFF\n- Envelope amount 0 · 0.0 oct\n- High pass 0 · 20 Hz\n- Attack 0 · 2 ms\n- Decay 6 · 330 ms\n- Sustain 10 · 100 %\n- Release 2.5 · 17 ms",
+          "why": "- Oscillator 1 octave 32\n- Oscillator 1 waveform Square\n- Oscillator 2 octave 16: a square two octaves down for the sub, a saw above it for the wobble to bite on.\n- Oscillator 2 waveform Sawtooth\n- Oscillator 2 frequency 0 · 0 st\n- Mixer: Oscillator 1 6 · 60 %\n- Mixer: Oscillator 2 5 · 50 %\n- Cutoff 3.2 · 182 Hz\n- Resonance 4.5 · 45 %\n- Keyboard tracking OFF\n- Envelope amount 0 · 0.0 oct\n- High pass 0 · 20 Hz\n- Attack 0 · 2 ms\n- Decay 6 · 330 ms\n- Sustain 10 · 100 %\n- Release 2.5 · 17 ms",
           "set": {
             "osc1.oct": "32",
             "osc1.wave": "sq",
@@ -6296,7 +6296,7 @@
         {
           "title": "Wobble",
           "module": "patch",
-          "why": "- LFO rate 3.5 · 2.18 Hz\n- LFO waveform Sine: about two wobbles a second, eighth notes at 140.\n- Attenuator 2.5 · +50 %\n- Reverb mix 0 · 0 % wet\n- Patch LFO WAVE OUT to ATTENUATOR INPUT\n- Patch ATTENUATOR OUTPUT to CUTOFF IN input\n- Listen for: \"wub-wub-wub\".",
+          "why": "- LFO rate 3.5 · 2.18 Hz: about two wobbles a second, eighth notes at 140.\n- LFO waveform Sine\n- Attenuator 2.5 · +50 %\n- Reverb mix 0 · 0 % wet\n- Patch LFO WAVE OUT to ATTENUATOR INPUT\n- Patch ATTENUATOR OUTPUT to CUTOFF IN\n- Listen for: \"wub-wub-wub\".",
           "set": {
             "lfo.rate": 3.5,
             "lfo.wave": "sine",
@@ -6451,7 +6451,7 @@
         {
           "title": "Feed it back",
           "module": "patch",
-          "why": "the mixer's own output into its third channel.\n- Mixer: noise 5 · 50 %: how much comes back round: the dirt.\n- Reverb mix 1.5 · 15 % wet\n- Patch MIXER OUTPUT to NOISE IN input\n- Listen for: a fuzzy, snarling, unstable pulse.",
+          "why": "Patch Mixer OUTPUT to Mixer NOISE IN: the mixer's own output into its third channel.\n- Mixer: noise 5 · 50 %: how much comes back round: the dirt.\n- Reverb mix 1.5 · 15 % wet\n- Patch MIXER OUTPUT to NOISE IN\n- Listen for: a fuzzy, snarling, unstable pulse.",
           "set": {
             "mix.noise": 5,
             "rev.mix": 1.5
@@ -6528,7 +6528,7 @@
         {
           "title": "Key-tracked vibrato",
           "module": "patch",
-          "why": "higher keys speed the LFO up. Patch Attenuator OUTPUT to Oscillator 1 PITCH IN.\n- LFO rate 3.4 · 1.98 Hz\n- LFO waveform Sine\n- Attenuator 0.08 · +2 %\n- Reverb mix 2.5 · 25 % wet\n- Patch KB OUT OUT to RATE IN input\n- Patch LFO WAVE OUT to ATTENUATOR INPUT\n- Patch ATTENUATOR OUTPUT to OSC 1 PITCH IN\n- Listen for: a vibrato that quickens as the line climbs.",
+          "why": "Patch KB OUT to LFO RATE IN: higher keys speed the LFO up. Patch Attenuator OUTPUT to Oscillator 1 PITCH IN.\n- LFO rate 3.4 · 1.98 Hz\n- LFO waveform Sine\n- Attenuator 0.08 · +2 %\n- Reverb mix 2.5 · 25 % wet\n- Patch KB OUT to RATE IN\n- Patch LFO WAVE OUT to ATTENUATOR INPUT\n- Patch ATTENUATOR OUTPUT to OSC 1 PITCH IN\n- Listen for: a vibrato that quickens as the line climbs.",
           "set": {
             "lfo.rate": 3.4,
             "lfo.wave": "sine",
@@ -7342,7 +7342,7 @@
         {
           "title": "Rolling mouth",
           "module": "patch",
-          "why": "- LFO rate 2.6 · 0.90 Hz\n- LFO waveform Sine\n- Attenuator 1.3 · +26 %\n- Reverb mix 2.5 · 25 % wet\n- Volume 9 · 90 %\n- Patch LFO WAVE OUT to ATTENUATOR INPUT\n- Patch ATTENUATOR OUTPUT to CUTOFF IN input\n- Listen for: a deep, rhythmic \"wow-wow\" drone.",
+          "why": "- LFO rate 2.6 · 0.90 Hz\n- LFO waveform Sine\n- Attenuator 1.3 · +26 %\n- Reverb mix 2.5 · 25 % wet\n- Volume 9 · 90 %\n- Patch LFO WAVE OUT to ATTENUATOR INPUT\n- Patch ATTENUATOR OUTPUT to CUTOFF IN\n- Listen for: a deep, rhythmic \"wow-wow\" drone.",
           "set": {
             "lfo.rate": 2.6,
             "lfo.wave": "sine",
@@ -7788,7 +7788,7 @@
         {
           "title": "Twang",
           "module": "patch",
-          "why": "Patch + ENV OUT to Oscillator 2 PITCH IN. a quick overtone sweep at each pluck.\n- Attack 0 · 2 ms\n- Decay 6 · 330 ms\n- Sustain 2 · 20 %\n- Release 5.5 · 220 ms\n- Glide 2.5 · 42 ms\n- Reverb mix 4.5 · 45 % wet\n- Volume 9 · 90 %\n- Patch + ENV OUT OUT to OSC 2 PITCH IN\n- Listen for: a twanging, buzzing pluck with slides.",
+          "why": "Patch + ENV OUT to Oscillator 2 PITCH IN: a quick overtone sweep at each pluck.\n- Attack 0 · 2 ms\n- Decay 6 · 330 ms\n- Sustain 2 · 20 %\n- Release 5.5 · 220 ms\n- Glide 2.5 · 42 ms\n- Reverb mix 4.5 · 45 % wet\n- Volume 9 · 90 %\n- Patch + ENV OUT to OSC 2 PITCH IN\n- Listen for: a twanging, buzzing pluck with slides.",
           "set": {
             "env.attack": 0,
             "env.decay": 6,
@@ -8475,7 +8475,7 @@
         {
           "title": "Pulse and swoop",
           "module": "patch",
-          "why": "Patch LFO WAVE OUT to the MULT input. the square fires the envelope, a steady pulse. Patch a second MULT output to Attenuator INPUT. Patch Attenuator OUTPUT to Oscillator 2 PITCH IN. and flips Oscillator 2 between two notes.\n- LFO rate 3.6 · 2.41 Hz\n- LFO waveform square\n- Attenuator 0.3 · +6 %\n- Reverb mix 3 · 30 % wet\n- Patch LFO WAVE OUT to MULT input\n- Patch MULT copy (2) to TRIGGER IN input\n- Patch MULT copy (3) to ATTENUATOR INPUT\n- Patch ATTENUATOR OUTPUT to OSC 2 PITCH IN\n- Listen for: a throbbing, two-note psychedelic pulse.",
+          "why": "Patch LFO WAVE OUT to the MULT input. Patch a MULT output to TRIGGER IN: the square fires the envelope, a steady pulse. Patch a second MULT output to Attenuator INPUT. Patch Attenuator OUTPUT to Oscillator 2 PITCH IN: and flips Oscillator 2 between two notes.\n- LFO rate 3.6 · 2.41 Hz\n- LFO waveform square\n- Attenuator 0.3 · +6 %\n- Reverb mix 3 · 30 % wet\n- Patch LFO WAVE OUT to MULT input\n- Patch MULT copy (2) to TRIGGER IN\n- Patch MULT copy (3) to ATTENUATOR INPUT\n- Patch ATTENUATOR OUTPUT to OSC 2 PITCH IN\n- Listen for: a throbbing, two-note psychedelic pulse.",
           "set": {
             "lfo.rate": 3.6,
             "lfo.wave": "square",
@@ -9226,7 +9226,7 @@
         {
           "title": "Drop and distort",
           "module": "patch",
-          "why": "Patch + ENV OUT to the MULT input. Patch a MULT output to Oscillator 1 PITCH IN. Patch a second MULT output to Oscillator 2 PITCH IN. feedback into the mixer.\n- Mixer: noise 8 · 80 %: lots of it, for distortion.\n- Attack 0 · 2 ms\n- Decay 5 · 140 ms\n- Sustain 0 · 0 %\n- Release 4.5 · 92 ms\n- Reverb mix 0 · 0 % wet\n- Patch + ENV OUT OUT to MULT input\n- Patch MULT copy (2) to OSC 1 PITCH IN\n- Patch MULT copy (3) to OSC 2 PITCH IN\n- Patch MIXER OUTPUT to NOISE IN input\n- Listen for: a crushing, distorted thud.",
+          "why": "Patch + ENV OUT to the MULT input. Patch a MULT output to Oscillator 1 PITCH IN. Patch a second MULT output to Oscillator 2 PITCH IN. Patch Mixer OUTPUT to Mixer NOISE IN: feedback into the mixer.\n- Mixer: noise 8 · 80 %: lots of it, for distortion.\n- Attack 0 · 2 ms\n- Decay 5 · 140 ms\n- Sustain 0 · 0 %\n- Release 4.5 · 92 ms\n- Reverb mix 0 · 0 % wet\n- Patch + ENV OUT to MULT input\n- Patch MULT copy (2) to OSC 1 PITCH IN\n- Patch MULT copy (3) to OSC 2 PITCH IN\n- Patch MIXER OUTPUT to NOISE IN\n- Listen for: a crushing, distorted thud.",
           "set": {
             "mix.noise": 8,
             "env.attack": 0,
@@ -9671,7 +9671,7 @@
         {
           "title": "Rushing",
           "module": "mode",
-          "why": "- ARP/SEQ mode ARP\n- Play / tie lit\n- ARP/SEQ direction ORDR\n- ARP octaves / SEQ slot 3\n- ARP/SEQ rate 7 · 127 BPM\n- LFO rate 0.8 · 0.15 Hz\n- LFO waveform Sine\n- Attenuator 1.2 · +24 %\n- Reverb mix 5 · 50 % wet\n- Patch LFO WAVE OUT to ATTENUATOR INPUT\n- Patch ATTENUATOR OUTPUT to CUTOFF IN input\n- Listen for: a glittering, swelling rush of notes.",
+          "why": "- ARP/SEQ mode ARP\n- Play / tie lit\n- ARP/SEQ direction ORDR\n- ARP octaves / SEQ slot 3\n- ARP/SEQ rate 7 · 127 BPM\n- LFO rate 0.8 · 0.15 Hz\n- LFO waveform Sine\n- Attenuator 1.2 · +24 %\n- Reverb mix 5 · 50 % wet\n- Patch LFO WAVE OUT to ATTENUATOR INPUT\n- Patch ATTENUATOR OUTPUT to CUTOFF IN\n- Listen for: a glittering, swelling rush of notes.",
           "set": {
             "arp.mode": "arp",
             "arp.play": true,
@@ -10412,7 +10412,7 @@
         {
           "title": "Restless",
           "module": "patch",
-          "why": "- LFO rate 2.2 · 0.61 Hz\n- LFO waveform Sine\n- Attenuator 1.2 · +24 %\n- Glide 3 · 55 ms\n- Reverb mix 6 · 60 % wet\n- Patch S/H OUT OUT to ATTENUATOR INPUT\n- Patch ATTENUATOR OUTPUT to CUTOFF IN input\n- Listen for: a warm tone shifting in soft, random steps.",
+          "why": "- LFO rate 2.2 · 0.61 Hz\n- LFO waveform Sine\n- Attenuator 1.2 · +24 %\n- Glide 3 · 55 ms\n- Reverb mix 6 · 60 % wet\n- Patch S/H OUT to ATTENUATOR INPUT\n- Patch ATTENUATOR OUTPUT to CUTOFF IN\n- Listen for: a warm tone shifting in soft, random steps.",
           "set": {
             "lfo.rate": 2.2,
             "lfo.wave": "sine",
@@ -10543,7 +10543,7 @@
         {
           "title": "Shifting overtones",
           "module": "patch",
-          "why": "- LFO rate 0.3 · 0.09 Hz\n- LFO waveform Sine\n- Attenuator 1.2 · +24 %\n- Reverb mix 8 · 80 % wet\n- Patch LFO WAVE OUT to ATTENUATOR INPUT\n- Patch ATTENUATOR OUTPUT to CUTOFF IN input\n- Listen for: overtones slowly singing out of the drone.",
+          "why": "- LFO rate 0.3 · 0.09 Hz\n- LFO waveform Sine\n- Attenuator 1.2 · +24 %\n- Reverb mix 8 · 80 % wet\n- Patch LFO WAVE OUT to ATTENUATOR INPUT\n- Patch ATTENUATOR OUTPUT to CUTOFF IN\n- Listen for: overtones slowly singing out of the drone.",
           "set": {
             "lfo.rate": 0.3,
             "lfo.wave": "sine",
@@ -10593,7 +10593,7 @@
         {
           "title": "Metal partials",
           "module": "patch",
-          "why": "Patch Oscillator 1 WAVE OUT to Oscillator 2 LIN FM IN.\n- Oscillator 1 octave 4\n- Oscillator 1 waveform Triangle\n- Oscillator 2 octave 8\n- Oscillator 2 waveform Triangle: off a simple ratio, so the partials clash and beat.\n- Oscillator 2 frequency 0.35 · +0.4 st\n- Mixer: Oscillator 1 0 · 0 %\n- Mixer: Oscillator 2 6 · 60 %\n- Cutoff 5.5 · 893 Hz\n- Resonance 1 · 10 %\n- Keyboard tracking 1:1\n- Envelope amount 0.5 · +0.3 oct\n- High pass 2 · 66 Hz\n- Attack 1 · 5 ms\n- Decay 9 · 4.3 s\n- Sustain 0 · 0 %\n- Release 9 · 4.3 s\n- Reverb mix 5 · 50 % wet\n- Patch OSC 1 WAVE OUT to OSC 2 LIN FM IN\n- Listen for: a beating, shimmering ring that fades for seconds.",
+          "why": "Patch Oscillator 1 WAVE OUT to Oscillator 2 LIN FM IN.\n- Oscillator 1 octave 4\n- Oscillator 1 waveform Triangle\n- Oscillator 2 octave 8: off a simple ratio, so the partials clash and beat.\n- Oscillator 2 waveform Triangle\n- Oscillator 2 frequency 0.35 · +0.4 st\n- Mixer: Oscillator 1 0 · 0 %\n- Mixer: Oscillator 2 6 · 60 %\n- Cutoff 5.5 · 893 Hz\n- Resonance 1 · 10 %\n- Keyboard tracking 1:1\n- Envelope amount 0.5 · +0.3 oct\n- High pass 2 · 66 Hz\n- Attack 1 · 5 ms\n- Decay 9 · 4.3 s\n- Sustain 0 · 0 %\n- Release 9 · 4.3 s\n- Reverb mix 5 · 50 % wet\n- Patch OSC 1 WAVE OUT to OSC 2 LIN FM IN\n- Listen for: a beating, shimmering ring that fades for seconds.",
           "set": {
             "osc1.oct": "4",
             "osc1.wave": "tri",
@@ -10672,7 +10672,7 @@
         {
           "title": "Throb",
           "module": "patch",
-          "why": "in DRONE the LFO sets the level, so it throbs.\n- LFO rate 2.4 · 0.74 Hz\n- LFO waveform Sine\n- Reverb mix 3 · 30 % wet\n- Patch LFO WAVE OUT to VCA AMT IN input\n- Listen for: a deep, mechanical throb.",
+          "why": "Patch LFO WAVE OUT to VCA AMT IN: in DRONE the LFO sets the level, so it throbs.\n- LFO rate 2.4 · 0.74 Hz\n- LFO waveform Sine\n- Reverb mix 3 · 30 % wet\n- Patch LFO WAVE OUT to VCA AMT IN\n- Listen for: a deep, mechanical throb.",
           "set": {
             "lfo.rate": 2.4,
             "lfo.wave": "sine",
@@ -10734,7 +10734,7 @@
         {
           "title": "Cracks",
           "module": "patch",
-          "why": "random jumps of the cutoff, the crackle.\n- LFO rate 3.8 · 2.93 Hz\n- LFO waveform square\n- Reverb mix 6 · 60 % wet\n- Volume 10 · 100 %\n- Patch S/H OUT OUT to CUTOFF IN input\n- Listen for: a crackling, rolling thunderclap.",
+          "why": "Patch S/H OUT to CUTOFF IN: random jumps of the cutoff, the crackle.\n- LFO rate 3.8 · 2.93 Hz\n- LFO waveform square\n- Reverb mix 6 · 60 % wet\n- Volume 10 · 100 %\n- Patch S/H OUT to CUTOFF IN\n- Listen for: a crackling, rolling thunderclap.",
           "set": {
             "lfo.rate": 3.8,
             "lfo.wave": "square",
@@ -10798,7 +10798,7 @@
         {
           "title": "Random lullaby",
           "module": "patch",
-          "why": "Patch LFO WAVE OUT to the MULT input. Patch Attenuator OUTPUT to Oscillator 1 PITCH IN.\n- LFO rate 2.9 · 1.21 Hz\n- LFO waveform square\n- Attenuator 0.8 · +16 %\n- Reverb mix 4 · 40 % wet\n- Patch LFO WAVE OUT to MULT input\n- Patch MULT copy (2) to TRIGGER IN input\n- Patch S/H OUT OUT to ATTENUATOR INPUT\n- Patch ATTENUATOR OUTPUT to OSC 1 PITCH IN\n- Listen for: soft, random bleeps, like a mobile over a cot.",
+          "why": "Patch LFO WAVE OUT to the MULT input. Patch Attenuator OUTPUT to Oscillator 1 PITCH IN.\n- LFO rate 2.9 · 1.21 Hz\n- LFO waveform square\n- Attenuator 0.8 · +16 %\n- Reverb mix 4 · 40 % wet\n- Patch LFO WAVE OUT to MULT input\n- Patch MULT copy (2) to TRIGGER IN\n- Patch S/H OUT to ATTENUATOR INPUT\n- Patch ATTENUATOR OUTPUT to OSC 1 PITCH IN\n- Listen for: soft, random bleeps, like a mobile over a cot.",
           "set": {
             "lfo.rate": 2.9,
             "lfo.wave": "square",
@@ -10871,7 +10871,7 @@
         {
           "title": "Random strikes",
           "module": "patch",
-          "why": "Patch Attenuator OUTPUT to the MULT input. Patch a MULT output to Oscillator 1 PITCH IN. Patch a second MULT output to Oscillator 2 PITCH IN.\n- LFO rate 3.2 · 1.63 Hz\n- LFO waveform square\n- Attenuator 0.9 · +18 %\n- Reverb mix 6 · 60 % wet\n- Patch LFO WAVE OUT to TRIGGER IN input\n- Patch S/H OUT OUT to ATTENUATOR INPUT\n- Patch ATTENUATOR OUTPUT to MULT input\n- Patch MULT copy (2) to OSC 1 PITCH IN\n- Patch MULT copy (3) to OSC 2 PITCH IN\n- Listen for: shimmering, random chimes.",
+          "why": "Patch Attenuator OUTPUT to the MULT input. Patch a MULT output to Oscillator 1 PITCH IN. Patch a second MULT output to Oscillator 2 PITCH IN.\n- LFO rate 3.2 · 1.63 Hz\n- LFO waveform square\n- Attenuator 0.9 · +18 %\n- Reverb mix 6 · 60 % wet\n- Patch LFO WAVE OUT to TRIGGER IN\n- Patch S/H OUT to ATTENUATOR INPUT\n- Patch ATTENUATOR OUTPUT to MULT input\n- Patch MULT copy (2) to OSC 1 PITCH IN\n- Patch MULT copy (3) to OSC 2 PITCH IN\n- Listen for: shimmering, random chimes.",
           "set": {
             "lfo.rate": 3.2,
             "lfo.wave": "square",
@@ -11097,7 +11097,7 @@
         {
           "title": "Sweeping colour",
           "module": "patch",
-          "why": "- LFO rate 1.3 · 0.25 Hz\n- LFO waveform Sine\n- Attenuator 1.5 · +30 %\n- Reverb mix 3 · 30 % wet\n- Volume 9 · 90 %\n- Patch LFO WAVE OUT to ATTENUATOR INPUT\n- Patch ATTENUATOR OUTPUT to CUTOFF IN input\n- Listen for: a racing, swirling sequence.",
+          "why": "- LFO rate 1.3 · 0.25 Hz\n- LFO waveform Sine\n- Attenuator 1.5 · +30 %\n- Reverb mix 3 · 30 % wet\n- Volume 9 · 90 %\n- Patch LFO WAVE OUT to ATTENUATOR INPUT\n- Patch ATTENUATOR OUTPUT to CUTOFF IN\n- Listen for: a racing, swirling sequence.",
           "set": {
             "lfo.rate": 1.3,
             "lfo.wave": "sine",
@@ -11165,7 +11165,7 @@
         {
           "title": "Scatter",
           "module": "patch",
-          "why": "Patch LFO WAVE OUT to the MULT input. Patch Attenuator OUTPUT to Oscillator 1 PITCH IN.\n- LFO rate 3.8 · 2.93 Hz\n- LFO waveform square\n- Attenuator 1.5 · +30 %\n- Reverb mix 4 · 40 % wet\n- Volume 9 · 90 %\n- Patch LFO WAVE OUT to MULT input\n- Patch MULT copy (2) to TRIGGER IN input\n- Patch S/H OUT OUT to ATTENUATOR INPUT\n- Patch ATTENUATOR OUTPUT to OSC 1 PITCH IN\n- Listen for: playful, bubbling, random bells.",
+          "why": "Patch LFO WAVE OUT to the MULT input. Patch Attenuator OUTPUT to Oscillator 1 PITCH IN.\n- LFO rate 3.8 · 2.93 Hz\n- LFO waveform square\n- Attenuator 1.5 · +30 %\n- Reverb mix 4 · 40 % wet\n- Volume 9 · 90 %\n- Patch LFO WAVE OUT to MULT input\n- Patch MULT copy (2) to TRIGGER IN\n- Patch S/H OUT to ATTENUATOR INPUT\n- Patch ATTENUATOR OUTPUT to OSC 1 PITCH IN\n- Listen for: playful, bubbling, random bells.",
           "set": {
             "lfo.rate": 3.8,
             "lfo.wave": "square",

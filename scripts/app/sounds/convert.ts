@@ -168,7 +168,7 @@ const PLAIN = new Set([
  */
 const leftover = (text: string, known: string[], labels: string[] = []): string[] => {
   const names = new Set(known.flatMap(words));
-  const k = new Set([...PLAIN, ...names]);
+  const k = new Set([...PLAIN, ...UNITS, ...names]);
   // the panel's own text (LOUD DECAY), only as a label is written, with a capital: `loud` in prose is prose
   const printed = new Set(labels.flatMap(words));
   // a prefix of the line's own controls' names only, not of every name on the panel (`Low` is not every LOW PASS)
@@ -236,6 +236,8 @@ const escapeRe = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 /** The numbers a piece of text holds that none of `known` prints: a value the writer will not print again. */
 const strayNumbers = (text: string, known: string[]): string[] => {
+  // a whole number one off a readout is the hand's rounding only where it says so (`about 105 Hz`)
+  const approx = /\babout\b/i.test(text);
   // by value, so the hand's `6.0` is the writer's `6`
   const nums = (t: string) => (t.match(/\d+(?:\.\d+)?/g) ?? []).map(Number);
   const k = known.flatMap(nums);
@@ -246,11 +248,11 @@ const strayNumbers = (text: string, known: string[]): string[] => {
     const n = Number(s);
     return k.some((x) => {
       if (x === n) return true;
-      if (Math.abs(x) < 10) return false;
       const dot = s.indexOf('.');
-      if (dot >= 0) return Math.abs(n - x) <= 10 ** -(s.length - dot - 1);
+      if (dot >= 0) return Math.abs(n - x) <= 10 ** -(s.length - dot - 1) + 1e-9;
+      if (Math.abs(x) < 10) return false;
       const zeros = s.length - s.replace(/0+$/, '').length;
-      if (!zeros) return Math.abs(n - x) <= 1;
+      if (!zeros) return approx && Math.abs(n - x) <= 1;
       const place = 10 ** zeros;
       return Math.round(x / place) * place === n && Math.abs(n - x) <= 0.05 * Math.abs(x);
     });
@@ -290,6 +292,8 @@ const join = (parts: string[]): string =>
     .map((p) => p.trim())
     .filter(Boolean)
     .map((p) => (/[.!?:’”)"\]]$/.test(p) ? p : `${p}.`))
+    // each piece a sentence: one that was a note after a readout starts in lower case
+    .map((p) => p.charAt(0).toUpperCase() + p.slice(1))
     .join(' ');
 
 /** One step back to its spec, and the text it had to move into the intro. */
@@ -343,10 +347,17 @@ export function toStepSpec(
     ) {
       const { head, note } = splitNote(l);
       // the writer prints the cable again; what else the line says is kept
-      if (leftover(head, cableWords).length) move(head.slice(2));
-      // `- Unplug (Default patch): A from B; C from D.` lists the cables, a note only for what is not a jack's name
-      // a note that only names the step's jacks lists its cables (`Cables: A to B; C to D`), which the writer prints
-      if (note && leftover(note, cableWords).length) move(note);
+      // A list of cables (`Cables: A to B; C to D`, `Unplug (Default patch): …`) the writer prints again; what else it
+      // says is kept. A Patch line's note is the hand's, always kept, with the cable it is about.
+      const list = l.startsWith('- Cables: ') || l.startsWith('- Unplug');
+      const says = (t: string) => leftover(t, cableWords).length > 0 || /\d+\s*%/.test(t);
+      if (!note) {
+        if (says(head)) move(head.slice(2));
+      } else if (!list) move(`${head.slice(2)}: ${note}`);
+      else {
+        if (says(head)) move(head.slice(2));
+        if (says(note)) move(note);
+      }
     } else {
       readouts.push(l.slice(2));
       readAt.push(i);
@@ -358,6 +369,7 @@ export function toStepSpec(
   // the line names, never on one only carried onto it, which may not be in its text at all.
   const lineOf: Record<string, number> = {};
   const named = new Set<string>();
+  const byName = new Set<string>();
   let at = 0;
   for (const id of ids) {
     // The printed names first, everywhere, then the id's last part. For each, in turn: a line from here on that no
@@ -388,6 +400,7 @@ export function toStepSpec(
         if (found >= 0) {
           at = found;
           named.add(id);
+          if (group === printed) byName.add(id);
           break search;
         }
       }
@@ -395,9 +408,12 @@ export function toStepSpec(
   }
   const notes: Record<string, string> = {};
   /** A line's note goes on the last of its controls with no note yet; when all have one, into the intro. */
+  // and on one the line names by its printed name before one it only matched by its id (`cutoff` of `hpf.cutoff`)
   const place = (on: string[], note: string, move: (text: string) => void) => {
     const free = on.filter((id) => !notes[id]);
-    if (free.length) notes[free[free.length - 1]] = note;
+    const printedFree = free.filter((id) => byName.has(id));
+    const pick = printedFree.length ? printedFree : free;
+    if (pick.length) notes[pick[pick.length - 1]] = note;
     else move(note);
   };
   /**

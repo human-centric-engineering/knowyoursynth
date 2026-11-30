@@ -169,7 +169,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Mixer, filter, amplifier',
         module: 'mixer',
-        why: 'Both sawtooths into the CP3A-M, the mix into the 904A, the 904A into the first 902, and that to the output. both SAWTOOTH outputs to CP3A-M INPUT 1 and 2, then CP3A-M OUTPUT + to 904A SIG IN, 904A SIG OUT to 902 (1), 902 (1) to OUTPUT. Not heard yet: the 902 is shut until an envelope opens it.',
+        why: 'Both sawtooths into the CP3A-M, the mix into the 904A, the 904A into the first 902, and that to the output. Both SAWTOOTH outputs to CP3A-M INPUT 1 and 2, then CP3A-M OUTPUT + to 904A SIG IN, 904A SIG OUT to 902 (1), 902 (1) to OUTPUT. Not heard yet: the 902 is shut until an envelope opens it.',
         set: {
           'cp3am_1.gain1': 6,
           'cp3am_1.gain2': 6,
@@ -485,7 +485,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Triangle and sawtooth',
         module: 'osc',
-        why: 'Two linked 921Bs: the first’s TRIANGLE and the second’s SAWTOOTH into the mixer, then the usual filter and amplifier. the keyboard to the 921A and both 921Bs; TRIANGLE (1) to CP3A-M INPUT 1, SAWTOOTH (2) to INPUT 2; CP3A-M to 904A to 902 (1) to OUTPUT.',
+        why: 'Two linked 921Bs: the first’s TRIANGLE and the second’s SAWTOOTH into the mixer, then the usual filter and amplifier. The keyboard to the 921A and both 921Bs; TRIANGLE (1) to CP3A-M INPUT 1, SAWTOOTH (2) to INPUT 2; CP3A-M to 904A to 902 (1) to OUTPUT.',
         set: {
           'm921b_2.frequency': 0.08,
           'cp3am_1.gain1': 7,
@@ -597,7 +597,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two oscillators an octave apart',
         module: 'osc',
-        why: 'The first 921B’s SAWTOOTH at 8’ and the second’s RECTANGULAR an octave down at 16’, both from the keyboard. the keyboard to both 921Bs; SAWTOOTH (1) to INPUT 1, RECTANGULAR (2) to INPUT 2; CP3A-M to 904A to 902 (1) to OUTPUT.',
+        why: 'The first 921B’s SAWTOOTH at 8’ and the second’s RECTANGULAR an octave down at 16’, both from the keyboard. The keyboard to both 921Bs; SAWTOOTH (1) to INPUT 1, RECTANGULAR (2) to INPUT 2; CP3A-M to 904A to 902 (1) to OUTPUT.',
         set: {
           'm921b_1.range': "8'",
           'm921b_2.range': "16'",
@@ -624,7 +624,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Snappy envelopes',
         module: 'env',
-        why: 'Both 911s with no attack. The first opens the 902 (on EXP), the second snaps the closed filter open. T1 0, T2 6, E SUS 9, T3 3.5 (on EXP the sustain needs to be high to be heard). 911 (2): T1 0, T2 5, E SUS 2, T3 3.5. the triggers to both 911s; 911 (1) to 902 (1) CONTROL INPUT 1; 911 (2) to 904A CONTROL INPUT 1.',
+        why: 'Both 911s with no attack. The first opens the 902 (on EXP), the second snaps the closed filter open. 911 (1): T1 0, T2 6, E SUS 9, T3 3.5 (on EXP the sustain needs to be high to be heard). 911 (2): T1 0, T2 5, E SUS 2, T3 3.5. The triggers to both 911s; 911 (1) to 902 (1) CONTROL INPUT 1; 911 (2) to 904A CONTROL INPUT 1.',
         set: {
           'm902_1.mode': 'exp',
           'm911_1.t1': 0,
@@ -699,7 +699,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Lock one oscillator to the other',
         module: 'osc',
-        why: 'Both 921Bs follow the keyboard. The first’s SAWTOOTH goes to the second’s SYNC IN, and only the second is heard. the keyboard to both 921Bs; SAWTOOTH (1) to 921B (2) SYNC IN; SAWTOOTH (2) to CP3A-M INPUT 1; then the usual filter, amplifier and envelope on the 902.',
+        why: 'Both 921Bs follow the keyboard. The first’s SAWTOOTH goes to the second’s SYNC IN, and only the second is heard. The keyboard to both 921Bs; SAWTOOTH (1) to 921B (2) SYNC IN; SAWTOOTH (2) to CP3A-M INPUT 1; then the usual filter, amplifier and envelope on the 902.',
         set: {
           'm921b_2.sync': 'strong',
           'm921b_2.frequency': 5,
@@ -796,7 +796,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Into the filter bank, all bands open',
         module: 'filter',
-        why: 'A RECTANGULAR and a SAWTOOTH mixed and sent through the 914 instead of the 904A, then the 902 and its envelope. the keyboard to both 921Bs; RECTANGULAR (1) and SAWTOOTH (2) to the mixer; CP3A-M OUTPUT + to 914 INPUT 1; 914 OUTPUT 1 to 902 (1) SIG IN +; 902 (1) to OUTPUT; CM1A TRIG to 911 (1); 911 (1) to 902 (1). Every 914 knob at 10: the bank is flat, so the sound is plain.',
+        why: 'A RECTANGULAR and a SAWTOOTH mixed and sent through the 914 instead of the 904A, then the 902 and its envelope. The keyboard to both 921Bs; RECTANGULAR (1) and SAWTOOTH (2) to the mixer; CP3A-M OUTPUT + to 914 INPUT 1; 914 OUTPUT 1 to 902 (1) SIG IN +; 902 (1) to OUTPUT; CM1A TRIG to 911 (1); 911 (1) to 902 (1). Every 914 knob at 10: the bank is flat, so the sound is plain.',
         set: {
           'cp3am_1.gain1': 5,
           'cp3am_1.gain2': 5,
@@ -976,7 +976,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two detuned sawtooths',
         module: 'osc',
-        why: 'Both 921B SAWTOOTH outputs mixed, the second a few cents sharp, through the usual voice. the keyboard to both 921Bs; both SAWTOOTHs to the mixer; CP3A-M to 904A to 902 (1) to OUTPUT.',
+        why: 'Both 921B SAWTOOTH outputs mixed, the second a few cents sharp, through the usual voice. The keyboard to both 921Bs; both SAWTOOTHs to the mixer; CP3A-M to 904A to 902 (1) to OUTPUT.',
         set: {
           'm921b_2.frequency': 0.12,
           'cp3am_1.gain1': 6,
@@ -1002,7 +1002,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Loudness, then brightness',
         module: 'env',
-        why: 'The first 911 opens the amplifier; the second opens the filter a little later and further. triggers to both 911s; 911 (1) to 902 (1); 911 (2) to 904A CONTROL INPUT 1.',
+        why: 'The first 911 opens the amplifier; the second opens the filter a little later and further. Triggers to both 911s; 911 (1) to 902 (1); 911 (2) to 904A CONTROL INPUT 1.',
         set: {
           'm911_1.t1': 3.5,
           'm911_1.t2': 6,
@@ -1073,7 +1073,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A pure sine, struck',
         module: 'osc',
-        why: 'The first 921B’s SINE straight into the 902, with a percussive envelope. the keyboard to the 921A and 921B (1); SINE (1) to 902 (1) SIG IN +; 902 (1) to OUTPUT; CM1A TRIG to 911 (1); 911 (1) to 902 (1).',
+        why: 'The first 921B’s SINE straight into the 902, with a percussive envelope. The keyboard to the 921A and 921B (1); SINE (1) to 902 (1) SIG IN +; 902 (1) to OUTPUT; CM1A TRIG to 911 (1); 911 (1) to 902 (1).',
         set: {
           'm902_1.mode': 'exp',
           'm911_1.t1': 0,
@@ -1095,7 +1095,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The 921 at an odd ratio',
         module: 'mod',
-        why: 'The 921 in its audio range, following the keys and tuned 7.9 semitones above the 921B at 4’, goes through CP35 attenuator 1 into the 921B’s AC MOD. 921 COARSE RNG on AUDIO, RANGE 4’, SCALE ±12 SEMI, FREQUENCY 3.95 (7.9 semitones).',
+        why: 'The 921 in its audio range, following the keys and tuned 7.9 semitones above the 921B at 4’, goes through CP35 attenuator 1 into the 921B’s AC MOD.',
         set: {
           'm921.coarse': 'audio',
           'm921.range': "4'",
@@ -1152,7 +1152,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A V-trigger into an S-trigger input',
         module: 'env',
-        why: 'The usual voice, but with the CM1A set to send V-triggers. the keyboard to the 921A and 921B (1); SAWTOOTH (1) to 904A SIG IN; 904A to 902 (1) to OUTPUT; CM1A TRIG (upper) to 911 (1) S-TRIG IN; 911 (1) to 902 (1).',
+        why: 'The usual voice, but with the CM1A set to send V-triggers. The keyboard to the 921A and 921B (1); SAWTOOTH (1) to 904A SIG IN; 904A to 902 (1) to OUTPUT; CM1A TRIG (upper) to 911 (1) S-TRIG IN; 911 (1) to 902 (1).',
         set: {
           'cm1a.trig_mode': 'v_trig',
           'm904a.fixed_cv': 2,
@@ -8129,7 +8129,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A 921B as a wobbly LFO',
         module: 'lfo',
-        why: 'The second 921B, unlinked, on LO and turned up; its SINE through CP35 attenuator 1 into the first 921B’s DC MOD. 921B (2): RANGE LO, FREQUENCY 12 · +12 st. CP35 ATTENUATOR 1 0.2.',
+        why: 'The second 921B, unlinked, on LO and turned up; its SINE through CP35 attenuator 1 into the first 921B’s DC MOD. 921B (2): RANGE LO, FREQUENCY 12 · +12 st.',
         set: {
           'm921b_2.range': 'LO',
           'm921b_2.frequency': 12,

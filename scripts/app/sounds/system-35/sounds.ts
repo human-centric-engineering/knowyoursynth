@@ -155,7 +155,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two pulse waves with moving width',
         module: 'osc',
-        why: 'Pitch and width from the first 921A to two 921Bs; the 921, through CP35 attenuator 1, sweeps the width. the keyboard, frequency and width links; RECTANGULAR (1) and (2) to CP3A-M (1) INPUT 1 and 2; 921 SINE through CP35 attenuator 1 to 921A (1) WIDTH IN 1.',
+        why: 'Pitch and width from the first 921A to two 921Bs; the 921, through CP35 attenuator 1, sweeps the width. The keyboard, frequency and width links; RECTANGULAR (1) and (2) to CP3A-M (1) INPUT 1 and 2; 921 SINE through CP35 attenuator 1 to 921A (1) WIDTH IN 1.',
         set: {
           'm921b_2.frequency': 0.12,
           'm921.coarse': 'sub',
@@ -586,7 +586,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two banks from one keyboard',
         module: 'osc',
-        why: 'CM1A CV 1 into CP35 MULTIPLE B, then to both 921As. Bank 1 at 8’, bank 2 at 16’, each pair detuned. All four SAWTOOTHs into the first CP3A-M at GAIN 4, MASTER 8. the keyboard through MULTIPLE B to both 921As; each 921A to its pair of 921Bs; the four SAWTOOTHs to INPUTs 1–4; CP3A-M (1) to 904A to 902 (1) to OUTPUT.',
+        why: 'CM1A CV 1 into CP35 MULTIPLE B, then to both 921As. Bank 1 at 8’, bank 2 at 16’, each pair detuned. All four SAWTOOTHs into the first CP3A-M at GAIN 4, MASTER 8. The keyboard through MULTIPLE B to both 921As; each 921A to its pair of 921Bs; the four SAWTOOTHs to INPUTs 1–4; CP3A-M (1) to 904A to 902 (1) to OUTPUT.',
         set: {
           'm921b_2.frequency': 0.1,
           'm921b_3.range': "16'",
@@ -623,7 +623,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Snap and track',
         module: 'filter',
-        why: 'The first 911 opens the amplifier, the second snaps the filter, and CM1A CV 2 tracks it. triggers to both 911s; 911 (1) to 902 (1); 911 (2) to 904A CONTROL INPUT 1; CM1A CV 2 to 904A CONTROL INPUT 2.',
+        why: 'The first 911 opens the amplifier, the second snaps the filter, and CM1A CV 2 tracks it. Triggers to both 911s; 911 (1) to 902 (1); 911 (2) to 904A CONTROL INPUT 1; CM1A CV 2 to 904A CONTROL INPUT 2.',
         set: {
           'm911_1.t1': 0,
           'm911_1.t2': 6,

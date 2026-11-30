@@ -11,6 +11,7 @@
 import { readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
+import type { Preset, SynthDef } from '@/lib/app/synths/contract';
 import { getSynthDef } from '@/lib/app/synths/defs';
 import { GENERATED, librarySounds } from '@/scripts/app/sounds/generated';
 import { z } from 'zod';
@@ -38,17 +39,25 @@ export async function writeLibrary(id: string): Promise<number> {
   const load = GENERATED[id];
   const def = getSynthDef(id);
   if (!load || !def) throw new Error(`${id} is not a synth whose sounds are written from specs`);
-  const file = join(DIR, `${id}.json`);
+  const sounds = librarySounds(def, await load());
+  writeLibrarySounds(def, sounds);
+  return sounds.length;
+}
+
+/**
+ * Writes a synth's library file with these sounds, already written (`librarySounds`): for a writer that changed its
+ * specs and checked the library before writing any file (`model-d/write-livelier-songs.ts`).
+ */
+export function writeLibrarySounds(def: SynthDef & { version: number }, sounds: Preset[]): void {
+  const file = join(DIR, `${def.id}.json`);
   // a new synth's first library has no file yet: it is made on the definition's version (read, not checked first,
   // so nothing can come between a check and the read)
-  const data = readHead(file) ?? { synth: id, version: def.version };
-  const sounds = librarySounds(def, await load());
+  const data = readHead(file) ?? { synth: def.id, version: def.version };
   writeFileSync(
     file,
     `${JSON.stringify({ synth: data.synth, version: data.version, sounds }, null, 2)}\n`
   );
   execFileSync('npx', ['prettier', '--write', file], { cwd: ROOT, stdio: 'ignore' });
-  return sounds.length;
 }
 
 export async function main(args: string[]): Promise<void> {

@@ -43,7 +43,7 @@
         {
           "title": "A low ladder filter",
           "module": "filter",
-          "why": "The 24 dB ladder filter takes most of the brightness away, leaving a round, dark body. The next step opens it on each note.\n- Cutoff 3.5 · 224 Hz\n- Resonance 3 · 30 %: a little ring at the cutoff, which will give the snap an edge.\n- Key tracking 1:2: the cutoff follows the keys half as far as the pitch, so the high notes of the riff stay bright enough.\n- Hi pass filter 3 · 121 Hz: low, so the buzz is gone and you hear the body.\n- Listen for: a much darker, rounder bass.",
+          "why": "The 24 dB ladder filter takes most of the brightness away, leaving a round, dark body. The next step opens it on each note.\n- Cutoff 3.5 · 224 Hz: low, so the buzz is gone and you hear the body.\n- Resonance 3 · 30 %: a little ring at the cutoff, which will give the snap an edge.\n- Key tracking 1:2: the cutoff follows the keys half as far as the pitch, so the high notes of the riff stay bright enough.\n- Hi pass filter 3 · 121 Hz\n- Listen for: a much darker, rounder bass.",
           "set": {
             "vcf.cutoff": 3.5,
             "vcf.res": 3,
@@ -54,7 +54,7 @@
         {
           "title": "Snap it open",
           "module": "env",
-          "why": "The envelope opens the filter at the start of each note and lets it close again. Short and deep, that is the classic Moog bass pluck. ENV AMT +3 (+3.4 octaves)\n- Envelope amount 3 · +3.4 oct: how far the envelope lifts the cutoff. Anticlockwise would make each note dip darker instead.\n- Attack 0 · 2 ms: the snap lands right on the beat.\n- Decay 3.5 · 64 ms: how fast it closes again. Shorter is a click; longer turns it into a wah.\n- Sustain 2 · 20 %: held notes settle low, both in brightness and, with VCA MODE on ENV, in level.\n- Release 2 · 13 ms: notes stop as soon as the key comes up.\n- Listen for: a firm “dow” on every note. Sweep DECAY between 3 and 5 while the riff plays.",
+          "why": "The envelope opens the filter at the start of each note and lets it close again. Short and deep, that is the classic Moog bass pluck.\n- Envelope amount 3 · +3.4 oct: how far the envelope lifts the cutoff. Anticlockwise would make each note dip darker instead.\n- Attack 0 · 2 ms: the snap lands right on the beat.\n- Decay 3.5 · 64 ms: how fast it closes again. Shorter is a click; longer turns it into a wah.\n- Sustain 2 · 20 %: held notes settle low, both in brightness and, with VCA MODE on ENV, in level.\n- Release 2 · 13 ms: notes stop as soon as the key comes up.\n- Listen for: a firm “dow” on every note. Sweep DECAY between 3 and 5 while the riff plays.",
           "set": {
             "vcf.env": 3,
             "env.attack": 0,
@@ -134,7 +134,7 @@
         {
           "title": "Patch the envelope to Oscillator 2",
           "module": "mod",
-          "why": "A cable from ENV to OSC 2 CV adds the envelope to Oscillator 2’s pitch, so its tone sweeps on every note. Because Oscillator 2 is synced, you hear a tearing sweep, not a pitch bend. Cable ENV → OSC 2 CV. the envelope output into Oscillator 2’s pitch input. It adds to the keys rather than replacing them. DECAY 5.5 (about 0.5 s), SUSTAIN 3.\n- Decay 5.5 · 460 ms\n- Sustain 3 · 30 %: the sweep falls over half a second and settles part way.\n- Patch ENV output to OSC 2 CV input\n- Listen for: each note starting with a bright tear that falls away. Shorter DECAY makes it a bark.",
+          "why": "A cable from ENV to OSC 2 CV adds the envelope to Oscillator 2’s pitch, so its tone sweeps on every note. Because Oscillator 2 is synced, you hear a tearing sweep, not a pitch bend. Cable ENV → OSC 2 CV: the envelope output into Oscillator 2’s pitch input. It adds to the keys rather than replacing them. DECAY 5.5 (about 0.5 s), SUSTAIN 3.\n- Decay 5.5 · 460 ms\n- Sustain 3 · 30 %: the sweep falls over half a second and settles part way.\n- Patch ENV output to OSC 2 CV input\n- Listen for: each note starting with a bright tear that falls away. Shorter DECAY makes it a bark.",
           "set": {
             "env.decay": 5.5,
             "env.sustain": 3
@@ -144,7 +144,7 @@
         {
           "title": "Filter open, loudness held",
           "module": "amp",
-          "why": "The filter opens wide so the sweep is heard in full, and the VCA holds the note at full level while the key is down.\n- Cutoff 7.5 · 3.6 kHz\n- Envelope amount 0 · 0.0 oct: the filter stays open and does not move.\n- VCA mode RELEASE: full level while the key is held, fading over RELEASE after. The envelope only does the sweep, not the loudness.\n- Release 4 · 80 ms: a short fade so notes do not click.\n- Resonance 2 · 20 %\n- Listen for: every note at full level while the tone sweeps inside it.",
+          "why": "The filter opens wide so the sweep is heard in full, and the VCA holds the note at full level while the key is down.\n- Cutoff 7.5 · 3.6 kHz: the filter stays open and does not move.\n- Envelope amount 0 · 0.0 oct\n- VCA mode RELEASE: full level while the key is held, fading over RELEASE after. The envelope only does the sweep, not the loudness.\n- Release 4 · 80 ms: a short fade so notes do not click.\n- Resonance 2 · 20 %\n- Listen for: every note at full level while the tone sweeps inside it.",
           "set": {
             "vcf.cutoff": 7.5,
             "vcf.env": 0,
@@ -213,7 +213,7 @@
         {
           "title": "A pluck",
           "module": "env",
-          "why": "With no sustain, every note is a quick ping that dies away by itself, which suits fast arpeggios. CUTOFF 4 (about 320 Hz), ENV AMT +3.5 (+4.3 octaves), RESONANCE 4.\n- Oscillator 1 waveform Sawtooth\n- Oscillator 1 octave 8\n- Oscillator 2 / sub waveform Square\n- Oscillator 2 octave 8\n- Oscillator 2 frequency 0.08 · +0.1 st: two shapes at the same pitch, a hair apart, for a fuller tone.\n- Mixer 1 (Oscillator 1) 6 · 60 %\n- Mixer 2 (Oscillator 2) 5 · 50 %\n- Attack 0 · 2 ms\n- Decay 4.5 · 170 ms\n- Sustain 0 · 0 %\n- Release 4 · 80 ms: a fast pluck.\n- Cutoff 4 · 317 Hz\n- Envelope amount 3.5 · +4.2 oct\n- Resonance 4 · 40 %\n- Hi pass filter 3 · 121 Hz: the envelope snaps the filter open and shut with each note.\n- Listen for: short, bright pings on each key.",
+          "why": "With no sustain, every note is a quick ping that dies away by itself, which suits fast arpeggios.\n- Oscillator 1 waveform Sawtooth\n- Oscillator 1 octave 8\n- Oscillator 2 / sub waveform Square\n- Oscillator 2 octave 8\n- Oscillator 2 frequency 0.08 · +0.1 st: two shapes at the same pitch, a hair apart, for a fuller tone.\n- Mixer 1 (Oscillator 1) 6 · 60 %\n- Mixer 2 (Oscillator 2) 5 · 50 %\n- Attack 0 · 2 ms\n- Decay 4.5 · 170 ms\n- Sustain 0 · 0 %\n- Release 4 · 80 ms: a fast pluck.\n- Cutoff 4 · 317 Hz\n- Envelope amount 3.5 · +4.2 oct\n- Resonance 4 · 40 %: the envelope snaps the filter open and shut with each note.\n- Hi pass filter 3 · 121 Hz\n- Listen for: short, bright pings on each key.",
           "set": {
             "osc1.wave": "saw",
             "osc1.oct": "8",
@@ -294,7 +294,7 @@
         {
           "title": "A bright source and a ringing filter",
           "module": "filter",
-          "why": "A sawtooth gives the filter plenty to work on, and high resonance makes the filter ring wherever its cutoff lands.\n- Oscillator 1 waveform Sawtooth\n- Mixer 1 (Oscillator 1) 7 · 70 %\n- Cutoff 4.5 · 448 Hz\n- Resonance 7.5 · 75 %: strong, so each new cutoff whistles.\n- Envelope amount 0 · 0.0 oct: the envelope leaves the filter alone; only the cable will move it.\n- Hi pass filter 3 · 121 Hz: the middle of the range, so random steps can go either way.\n- Listen for: a held, resonant tone, ready to move.",
+          "why": "A sawtooth gives the filter plenty to work on, and high resonance makes the filter ring wherever its cutoff lands.\n- Oscillator 1 waveform Sawtooth\n- Mixer 1 (Oscillator 1) 7 · 70 %\n- Cutoff 4.5 · 448 Hz: the middle of the range, so random steps can go either way.\n- Resonance 7.5 · 75 %: strong, so each new cutoff whistles.\n- Envelope amount 0 · 0.0 oct: the envelope leaves the filter alone; only the cable will move it.\n- Hi pass filter 3 · 121 Hz\n- Listen for: a held, resonant tone, ready to move.",
           "set": {
             "osc1.wave": "saw",
             "mix.1": 7,
@@ -307,7 +307,7 @@
         {
           "title": "Random steps into the cutoff",
           "module": "mod",
-          "why": "The sample and hold puts out a new random level every time the LFO goes round. Patched into CUTOFF, it moves the filter to a new random place on each step. Cable S&H → CUTOFF. the S&H output into the filter’s cutoff input, which adds to the CUTOFF knob. LFO RATE 4.5 (about 6 Hz)\n- LFO rate 4.5 · 5.84 Hz: how often a new step comes.\n- Patch S&H output to CUTOFF input\n- Listen for: a held note turning into a string of random, computer-like tones.",
+          "why": "The sample and hold puts out a new random level every time the LFO goes round. Patched into CUTOFF, it moves the filter to a new random place on each step. Cable S&H → CUTOFF: the S&H output into the filter’s cutoff input, which adds to the CUTOFF knob. LFO RATE 4.5 (about 6 Hz)\n- LFO rate 4.5 · 5.84 Hz: how often a new step comes.\n- Patch S&H output to CUTOFF input\n- Listen for: a held note turning into a string of random, computer-like tones.",
           "set": {
             "lfo.rate": 4.5
           },
@@ -394,7 +394,7 @@
         {
           "title": "Open the VCA for good",
           "module": "amp",
-          "why": "VCA MODE ON leaves the amplifier open, so the drone sounds without a key held. Playing a key only sets the pitch.\n- VCA mode ON\n- Cutoff 5 · 632 Hz\n- Resonance 3 · 30 %\n- Envelope amount 0 · 0.0 oct: a warm, steady filter that the envelope does not move.\n- Reverb mix 5 · 50 % wet: the spring spreads the drone out.\n- Sustain 7 · 70 %\n- Release 3 · 32 ms\n- Listen for: the drone carrying on between notes. Press a key to change its pitch.",
+          "why": "VCA MODE ON leaves the amplifier open, so the drone sounds without a key held. Playing a key only sets the pitch.\n- VCA mode ON\n- Cutoff 5 · 632 Hz\n- Resonance 3 · 30 %: a warm, steady filter that the envelope does not move.\n- Envelope amount 0 · 0.0 oct\n- Reverb mix 5 · 50 % wet: the spring spreads the drone out.\n- Sustain 7 · 70 %\n- Release 3 · 32 ms\n- Listen for: the drone carrying on between notes. Press a key to change its pitch.",
           "set": {
             "vca.mode": "on",
             "vcf.cutoff": 5,
@@ -469,7 +469,7 @@
         {
           "title": "A half-open filter with a push",
           "module": "filter",
-          "why": "The filter rounds off the top of the sawtooths, and the envelope opens it a little at the start of each note so the notes speak. ENV AMT +2.5 (+2.7 octaves).\n- Cutoff 5.5 · 893 Hz\n- Resonance 2.5 · 25 %\n- Envelope amount 2.5 · +2.7 oct\n- Attack 0 · 2 ms\n- Decay 5 · 280 ms\n- Sustain 6 · 60 %\n- Release 4 · 80 ms: a quick push that settles to a held tone.\n- Key tracking 1:2: higher notes stay bright enough.\n- Hi pass filter 3 · 121 Hz\n- Listen for: each note starting a little brighter, then settling.",
+          "why": "The filter rounds off the top of the sawtooths, and the envelope opens it a little at the start of each note so the notes speak.\n- Cutoff 5.5 · 893 Hz\n- Resonance 2.5 · 25 %\n- Envelope amount 2.5 · +2.7 oct\n- Attack 0 · 2 ms\n- Decay 5 · 280 ms\n- Sustain 6 · 60 %\n- Release 4 · 80 ms: a quick push that settles to a held tone.\n- Key tracking 1:2: higher notes stay bright enough.\n- Hi pass filter 3 · 121 Hz\n- Listen for: each note starting a little brighter, then settling.",
           "set": {
             "vcf.cutoff": 5.5,
             "vcf.res": 2.5,
@@ -565,7 +565,7 @@
         {
           "title": "Keep the filter low",
           "module": "filter",
-          "why": "A low cutoff with a short push from the envelope keeps the bass round, with just enough attack to be heard. ENV AMT +2.5 (+2.7 octaves), ATTACK 0, DECAY 4.5 (about 170 ms), SUSTAIN 4, RELEASE 2.\n- Cutoff 3 · 159 Hz\n- Resonance 1 · 10 %\n- Envelope amount 2.5 · +2.7 oct\n- Attack 0 · 2 ms\n- Decay 4.5 · 170 ms\n- Sustain 4 · 40 %\n- Release 2 · 13 ms\n- Reverb mix 0 · 0 % wet: a bass stays dry.\n- Hi pass filter 3 · 121 Hz\n- Listen for: a short thump at the start of each note, then a deep, steady tone.",
+          "why": "A low cutoff with a short push from the envelope keeps the bass round, with just enough attack to be heard.\n- Cutoff 3 · 159 Hz\n- Resonance 1 · 10 %\n- Envelope amount 2.5 · +2.7 oct\n- Attack 0 · 2 ms\n- Decay 4.5 · 170 ms\n- Sustain 4 · 40 %\n- Release 2 · 13 ms\n- Reverb mix 0 · 0 % wet: a bass stays dry.\n- Hi pass filter 3 · 121 Hz\n- Listen for: a short thump at the start of each note, then a deep, steady tone.",
           "set": {
             "vcf.cutoff": 3,
             "vcf.res": 1,
@@ -636,7 +636,7 @@
         {
           "title": "Make the filter ring",
           "module": "filter",
-          "why": "At full resonance the ladder filter feeds back on itself and rings at its cutoff: a pure, whistling tone. CUTOFF 3.7 (about 260 Hz, middle C)\n- Resonance 10 · 100 %: full. The filter now makes a sound with no input.\n- Key tracking 1:1: the cutoff moves with the keys, one octave per octave, so the whistle plays the notes.\n- Cutoff 3.7 · 258 Hz\n- Envelope amount 0 · 0.0 oct: the envelope leaves the pitch alone.\n- Hi pass filter 3 · 121 Hz: sets where the whistle sits; here it is close to in tune with the keys.\n- Listen for: a clean, flute-like tone following the keys.",
+          "why": "At full resonance the ladder filter feeds back on itself and rings at its cutoff: a pure, whistling tone. CUTOFF 3.7 (about 260 Hz, middle C)\n- Resonance 10 · 100 %: full. The filter now makes a sound with no input.\n- Key tracking 1:1: the cutoff moves with the keys, one octave per octave, so the whistle plays the notes.\n- Cutoff 3.7 · 258 Hz: sets where the whistle sits; here it is close to in tune with the keys.\n- Envelope amount 0 · 0.0 oct: the envelope leaves the pitch alone.\n- Hi pass filter 3 · 121 Hz\n- Listen for: a clean, flute-like tone following the keys.",
           "set": {
             "vcf.res": 10,
             "vcf.kbd": "full",
@@ -707,7 +707,7 @@
         {
           "title": "Oscillator 2 alone",
           "module": "osc",
-          "why": "Only Oscillator 2 is heard; Oscillator 1 will be used as the modulator, out of the mix. still running, an octave up, though not in the mix.\n- Mixer 1 (Oscillator 1) 0 · 0 %\n- Mixer 2 (Oscillator 2) 8 · 80 %\n- Oscillator 2 / sub waveform Triangle\n- Oscillator 2 octave 8\n- Oscillator 1 waveform Triangle: a soft tone for the modulation to roughen.\n- Oscillator 1 octave 4\n- Hi pass filter 3 · 121 Hz\n- Listen for: a soft, plain tone.",
+          "why": "Only Oscillator 2 is heard; Oscillator 1 will be used as the modulator, out of the mix. Still running, an octave up, though not in the mix.\n- Mixer 1 (Oscillator 1) 0 · 0 %\n- Mixer 2 (Oscillator 2) 8 · 80 %\n- Oscillator 2 / sub waveform Triangle\n- Oscillator 2 octave 8\n- Oscillator 1 waveform Triangle: a soft tone for the modulation to roughen.\n- Oscillator 1 octave 4\n- Hi pass filter 3 · 121 Hz\n- Listen for: a soft, plain tone.",
           "set": {
             "mix.1": 0,
             "mix.2": 8,
@@ -730,7 +730,7 @@
         {
           "title": "Let it ring",
           "module": "env",
-          "why": "A bell has a hard strike and a long fade with no sustain. ATTACK 0, DECAY 6 (about 0.75 s), SUSTAIN 0, RELEASE 6 (0.5 s).\n- Attack 0 · 2 ms\n- Decay 6 · 760 ms\n- Sustain 0 · 0 %\n- Release 6 · 500 ms\n- Cutoff 7.5 · 3.6 kHz\n- Envelope amount 1.5 · +1.3 oct: the filter mostly open, a little brighter at the strike.\n- Reverb mix 4 · 40 % wet: the spring gives the bell a room.\n- Resonance 2 · 20 %\n- Listen for: each note struck and fading away, metallic in the tail.",
+          "why": "A bell has a hard strike and a long fade with no sustain. ATTACK 0, DECAY 6 (about 0.75 s), SUSTAIN 0, RELEASE 6 (0.5 s).\n- Attack 0 · 2 ms\n- Decay 6 · 760 ms\n- Sustain 0 · 0 %\n- Release 6 · 500 ms\n- Cutoff 7.5 · 3.6 kHz: the filter mostly open, a little brighter at the strike.\n- Envelope amount 1.5 · +1.3 oct\n- Reverb mix 4 · 40 % wet: the spring gives the bell a room.\n- Resonance 2 · 20 %\n- Listen for: each note struck and fading away, metallic in the tail.",
           "set": {
             "env.attack": 0,
             "env.decay": 6,
@@ -951,7 +951,7 @@
         {
           "title": "A plucked tone",
           "module": "env",
-          "why": "A sawtooth and a square, with a short envelope and no sustain, give a quick pluck. ATTACK 0, DECAY 4 (about 100 ms), SUSTAIN 0, RELEASE 3. CUTOFF 5 (about 630 Hz), ENV AMT +3 (+3.4 octaves), RESONANCE 3.\n- Oscillator 1 waveform Sawtooth\n- Oscillator 1 octave 8\n- Oscillator 2 / sub waveform Square\n- Oscillator 2 octave 8\n- Mixer 1 (Oscillator 1) 8 · 80 %\n- Mixer 2 (Oscillator 2) 7 · 70 %: loud, because the high-pass filter will take a lot away.\n- Attack 0 · 2 ms\n- Decay 4 · 110 ms\n- Sustain 0 · 0 %\n- Release 3 · 32 ms\n- Cutoff 5 · 632 Hz\n- Envelope amount 3 · +3.4 oct\n- Resonance 3 · 30 %\n- Listen for: short, bright plucks with a full low end.",
+          "why": "A sawtooth and a square, with a short envelope and no sustain, give a quick pluck. ATTACK 0, DECAY 4 (about 100 ms), SUSTAIN 0, RELEASE 3.\n- Oscillator 1 waveform Sawtooth\n- Oscillator 1 octave 8\n- Oscillator 2 / sub waveform Square\n- Oscillator 2 octave 8\n- Mixer 1 (Oscillator 1) 8 · 80 %\n- Mixer 2 (Oscillator 2) 7 · 70 %: loud, because the high-pass filter will take a lot away.\n- Attack 0 · 2 ms\n- Decay 4 · 110 ms\n- Sustain 0 · 0 %\n- Release 3 · 32 ms\n- Cutoff 5 · 632 Hz\n- Envelope amount 3 · +3.4 oct\n- Resonance 3 · 30 %\n- Listen for: short, bright plucks with a full low end.",
           "set": {
             "osc1.wave": "saw",
             "osc1.oct": "8",
@@ -971,7 +971,7 @@
         {
           "title": "Patch the high-pass filter in",
           "module": "util",
-          "why": "Two cables put the HI PASS filter between the VCA and the reverb. Cable VCA → HI PASS (input) the VCA’s output into the high-pass filter. Cable HI PASS (output) → REVERB (input) the filtered pluck into the reverb, in place of the plain VCA output.\n- Hi pass filter 5 · 400 Hz: the low end is cut away.\n- Patch VCA output to HI PASS input\n- Patch HI PASS output to REVERB input\n- Listen for: the pluck losing its body and turning light and glassy. Turn HI PASS FILTER to 0 and the body comes back.",
+          "why": "Two cables put the HI PASS filter between the VCA and the reverb. Cable VCA → HI PASS (input): the VCA’s output into the high-pass filter. Cable HI PASS (output) → REVERB (input): the filtered pluck into the reverb, in place of the plain VCA output.\n- Hi pass filter 5 · 400 Hz: the low end is cut away.\n- Patch VCA output to HI PASS input\n- Patch HI PASS output to REVERB input\n- Listen for: the pluck losing its body and turning light and glassy. Turn HI PASS FILTER to 0 and the body comes back.",
           "set": {
             "hpf.cutoff": 5
           },
@@ -1079,7 +1079,7 @@
         {
           "title": "Velocity into the cutoff",
           "module": "util",
-          "why": "The riff plays its octave jumps harder than its low notes. VELOCITY is a voltage for how hard each key went down; through the attenuator it nudges the cutoff, so harder notes are brighter. Cable VELOCITY output to ATT input. how hard each note was played. Cable ATT output to CUTOFF input. scaled, it lifts the cutoff.\n- Attenuator 2 · +40 %: passes 40 % of the velocity, about two octaves of cutoff for the hardest notes.\n- Patch VELOCITY output to ATT input\n- Patch ATT output to CUTOFF input\n- Listen for: the high octaves biting brighter than the low ones, the bounce of a disco bass.",
+          "why": "The riff plays its octave jumps harder than its low notes. VELOCITY is a voltage for how hard each key went down; through the attenuator it nudges the cutoff, so harder notes are brighter. Cable VELOCITY output to ATT input: how hard each note was played. Cable ATT output to CUTOFF input: scaled, it lifts the cutoff.\n- Attenuator 2 · +40 %: passes 40 % of the velocity, about two octaves of cutoff for the hardest notes.\n- Patch VELOCITY output to ATT input\n- Patch ATT output to CUTOFF input\n- Listen for: the high octaves biting brighter than the low ones, the bounce of a disco bass.",
           "set": {
             "att.amount": 2
           },
@@ -1256,7 +1256,7 @@
         {
           "title": "High-pass first",
           "module": "util",
-          "why": "Two cables put the separate HI PASS filter before the ladder filter. The low end goes, so the line is all squelch and no boom, room for a techno kick. Cable MIXER output to HI PASS input. the oscillators into the high-pass. Cable HI PASS output to FILTER input. its output into the ladder filter, in place of the mixer.\n- Hi pass filter 2.5 · 89 Hz: about 90 Hz, under the line’s fundamental but enough to lean it out.\n- Patch MIXER output to HI PASS input\n- Patch HI PASS output to FILTER input\n- Listen for: a leaner line, with less weight under it.",
+          "why": "Two cables put the separate HI PASS filter before the ladder filter. The low end goes, so the line is all squelch and no boom, room for a techno kick. Cable MIXER output to HI PASS input: the oscillators into the high-pass. Cable HI PASS output to FILTER input: its output into the ladder filter, in place of the mixer.\n- Hi pass filter 2.5 · 89 Hz: about 90 Hz, under the line’s fundamental but enough to lean it out.\n- Patch MIXER output to HI PASS input\n- Patch HI PASS output to FILTER input\n- Listen for: a leaner line, with less weight under it.",
           "set": {
             "hpf.cutoff": 2.5
           },
@@ -1351,7 +1351,7 @@
         {
           "title": "Pitch punch from the envelope",
           "module": "mod",
-          "why": "The envelope is now not setting the loudness, so it can move the pitch. Through the attenuator it starts each note about seven semitones sharp and drops fast. Cable ENV output to ATT input. Cable ATT output to OSC 1 CV input. the scaled envelope moves Oscillator 1’s pitch.\n- Attack 0 · 2 ms\n- Decay 3.5 · 64 ms: a fast drop.\n- Sustain 0 · 0 %\n- Attenuator 3 · +60 %: about seven semitones of punch.\n- Patch ENV output to ATT input\n- Patch ATT output to OSC 1 CV input\n- Listen for: a knock at the start of every note, then the boom.",
+          "why": "The envelope is now not setting the loudness, so it can move the pitch. Through the attenuator it starts each note about seven semitones sharp and drops fast. Cable ENV output to ATT input. Cable ATT output to OSC 1 CV input: the scaled envelope moves Oscillator 1’s pitch.\n- Attack 0 · 2 ms\n- Decay 3.5 · 64 ms: a fast drop.\n- Sustain 0 · 0 %\n- Attenuator 3 · +60 %: about seven semitones of punch.\n- Patch ENV output to ATT input\n- Patch ATT output to OSC 1 CV input\n- Listen for: a knock at the start of every note, then the boom.",
           "set": {
             "env.attack": 0,
             "env.decay": 3.5,
@@ -1441,7 +1441,7 @@
         {
           "title": "A pulse-width quack on every note",
           "module": "lfo",
-          "why": "The LFO’s sawtooth falls and jumps back; into PULSE WIDTH it narrows the square and lets it widen. GATE into LFO TRIG starts that fall afresh with each note, so the LFO acts like a second envelope. Cable GATE output to LFO TRIG input. each note restarts the LFO.\n- LFO waveform Sawtooth\n- LFO rate 4 · 3.57 Hz: about three falls a second.\n- LFO pulse width 8 · 80 %: deep, so the pulse gets thin.\n- Modulation 7 · 70 %\n- Attack 0 · 2 ms\n- Decay 4.5 · 170 ms\n- Sustain 3 · 30 %\n- Release 3 · 32 ms\n- Patch GATE output to LFO TRIG input\n- Listen for: a “kwow” in each note, even before the filter does anything.",
+          "why": "The LFO’s sawtooth falls and jumps back; into PULSE WIDTH it narrows the square and lets it widen. GATE into LFO TRIG starts that fall afresh with each note, so the LFO acts like a second envelope. Cable GATE output to LFO TRIG input: each note restarts the LFO.\n- LFO waveform Sawtooth\n- LFO rate 4 · 3.57 Hz: about three falls a second.\n- LFO pulse width 8 · 80 %: deep, so the pulse gets thin.\n- Modulation 7 · 70 %\n- Attack 0 · 2 ms\n- Decay 4.5 · 170 ms\n- Sustain 3 · 30 %\n- Release 3 · 32 ms\n- Patch GATE output to LFO TRIG input\n- Listen for: a “kwow” in each note, even before the filter does anything.",
           "set": {
             "lfo.wave": "saw",
             "lfo.rate": 4,
@@ -1551,7 +1551,7 @@
         {
           "title": "A wah that restarts",
           "module": "lfo",
-          "why": "The LFO’s ramp rises and drops, about three times a second, into the cutoff. On its own it would drift against the riff; GATE into LFO TRIG starts it from the bottom on every note. Cable GATE output to LFO TRIG input. each new note restarts the LFO.\n- LFO waveform ramp\n- LFO rate 4 · 3.57 Hz: one rise in about a third of a second.\n- LFO filter mod 6 · 60 %\n- Modulation 6 · 60 %: nearly two octaves of sweep.\n- Patch GATE output to LFO TRIG input\n- Listen for: every note opening the same way, “bwaow”, whatever its timing.",
+          "why": "The LFO’s ramp rises and drops, about three times a second, into the cutoff. On its own it would drift against the riff; GATE into LFO TRIG starts it from the bottom on every note. Cable GATE output to LFO TRIG input: each new note restarts the LFO.\n- LFO waveform ramp\n- LFO rate 4 · 3.57 Hz: one rise in about a third of a second.\n- LFO filter mod 6 · 60 %\n- Modulation 6 · 60 %: nearly two octaves of sweep.\n- Patch GATE output to LFO TRIG input\n- Listen for: every note opening the same way, “bwaow”, whatever its timing.",
           "set": {
             "lfo.wave": "ramp",
             "lfo.rate": 4,
@@ -2012,7 +2012,7 @@
         {
           "title": "The scoop",
           "module": "mod",
-          "why": "ENV into the attenuator, turned anticlockwise to turn it upside down, then into MULTI 1, whose copies feed both oscillators’ pitch. Cable ENV output to ATT input. Cable ATT output to MULTI 1 input. Cable MULTI 1 copy (2) to OSC 1 CV input. one copy to Oscillator 1. Cable MULTI 1 copy (3) to OSC 2 CV input. and one to Oscillator 2.\n- Attenuator −0.8 · −16 %: inverted, about two semitones.\n- Patch ENV output to ATT input\n- Patch ATT output to MULTI 1 input\n- Patch MULTI 1 copy (2) to OSC 1 CV input\n- Patch MULTI 1 copy (3) to OSC 2 CV input\n- Listen for: each note bending up into pitch, “bwom”, like a fretless bass.",
+          "why": "ENV into the attenuator, turned anticlockwise to turn it upside down, then into MULTI 1, whose copies feed both oscillators’ pitch. Cable ENV output to ATT input. Cable ATT output to MULTI 1 input. Cable MULTI 1 copy (2) to OSC 1 CV input: one copy to Oscillator 1. Cable MULTI 1 copy (3) to OSC 2 CV input: and one to Oscillator 2.\n- Attenuator −0.8 · −16 %: inverted, about two semitones.\n- Patch ENV output to ATT input\n- Patch ATT output to MULTI 1 input\n- Patch MULTI 1 copy (2) to OSC 1 CV input\n- Patch MULTI 1 copy (3) to OSC 2 CV input\n- Listen for: each note bending up into pitch, “bwom”, like a fretless bass.",
           "set": {
             "att.amount": -0.8
           },
@@ -2160,7 +2160,7 @@
         {
           "title": "The sub on its own",
           "module": "util",
-          "why": "Oscillator 2’s waveform under the SUB bracket starts the sub-oscillator. SUB into FILTER takes the mixer out. Oscillator 2 / sub waveform triangle + sub. Cable SUB output to FILTER input. the sub straight into the ladder filter, in place of the mixer.\n- Oscillator 2 / sub waveform tri+sub: the sub runs an octave under Oscillator 2.\n- Oscillator 2 octave 8\n- Hi pass filter 0 · 20 Hz: nothing is patched into the HI PASS input, so this filter is out of the sound.\n- Reverb mix 0 · 0 % wet: no reverb, so the line stays tight and dry.\n- Patch SUB output to FILTER input\n- Listen for: a hollow square, an octave under the keys.",
+          "why": "Oscillator 2’s waveform under the SUB bracket starts the sub-oscillator. SUB into FILTER takes the mixer out. Oscillator 2 / sub waveform triangle + sub. Cable SUB output to FILTER input: the sub straight into the ladder filter, in place of the mixer.\n- Oscillator 2 / sub waveform tri+sub: the sub runs an octave under Oscillator 2.\n- Oscillator 2 octave 8\n- Hi pass filter 0 · 20 Hz: nothing is patched into the HI PASS input, so this filter is out of the sound.\n- Reverb mix 0 · 0 % wet: no reverb, so the line stays tight and dry.\n- Patch SUB output to FILTER input\n- Listen for: a hollow square, an octave under the keys.",
           "set": {
             "osc2.wave": "tri+sub",
             "osc2.oct": "8",
@@ -2444,7 +2444,7 @@
         {
           "title": "The LFO plays the VCA",
           "module": "amp",
-          "why": "VCA MODE ON and LFO into VCA CV: the square wave switches the level on and off. Cable LFO output to VCA CV input. the square opens and shuts the VCA.\n- VCA mode ON: the VCA no longer follows the keys.\n- LFO waveform square\n- LFO rate 4.8 · 7.84 Hz: about sixteenths at this tempo.\n- Patch LFO output to VCA CV input\n- Listen for: the long notes chopped into a ticking pulse, darkening as each note goes on.",
+          "why": "VCA MODE ON and LFO into VCA CV: the square wave switches the level on and off. Cable LFO output to VCA CV input: the square opens and shuts the VCA.\n- VCA mode ON: the VCA no longer follows the keys.\n- LFO waveform square\n- LFO rate 4.8 · 7.84 Hz: about sixteenths at this tempo.\n- Patch LFO output to VCA CV input\n- Listen for: the long notes chopped into a ticking pulse, darkening as each note goes on.",
           "set": {
             "vca.mode": "on",
             "lfo.wave": "square",
@@ -2628,7 +2628,7 @@
         {
           "title": "A clean, glassy tail",
           "module": "fx",
-          "why": "VCA into HI PASS, and HI PASS into the REVERB input: the reverb gets the pluck with its low end taken away. Cable VCA output to HI PASS input. Cable HI PASS output to REVERB input. in place of the plain VCA output.\n- Hi pass filter 4 · 220 Hz: about 220 Hz.\n- Reverb mix 6 · 60 % wet: more than half wet.\n- Patch VCA output to HI PASS input\n- Patch HI PASS output to REVERB input\n- Listen for: the line turning light and glassy, with a long, clear shimmer.",
+          "why": "VCA into HI PASS, and HI PASS into the REVERB input: the reverb gets the pluck with its low end taken away. Cable VCA output to HI PASS input. Cable HI PASS output to REVERB input: in place of the plain VCA output.\n- Hi pass filter 4 · 220 Hz: about 220 Hz.\n- Reverb mix 6 · 60 % wet: more than half wet.\n- Patch VCA output to HI PASS input\n- Patch HI PASS output to REVERB input\n- Listen for: the line turning light and glassy, with a long, clear shimmer.",
           "set": {
             "hpf.cutoff": 4,
             "rev.mix": 6
@@ -3284,7 +3284,7 @@
         {
           "title": "Ratchets",
           "module": "mod",
-          "why": "LFO square into ENV TRIG: the envelope now fires on each rise of the square. At about twice the step rate, and restarted by GATE into LFO TRIG, every step plays twice. Cable LFO output to ENV TRIG input. the LFO fires the envelope. Cable GATE output to LFO TRIG input. each step restarts the LFO.\n- LFO waveform square\n- LFO rate 5.3 · 13 Hz: about thirteen a second, two per step.\n- Reverb mix 3 · 30 % wet\n- Patch LFO output to ENV TRIG input\n- Patch GATE output to LFO TRIG input\n- Listen for: each step stuttering, “tk-tk”, the ratchet of a modular sequencer.",
+          "why": "LFO square into ENV TRIG: the envelope now fires on each rise of the square. At about twice the step rate, and restarted by GATE into LFO TRIG, every step plays twice. Cable LFO output to ENV TRIG input: the LFO fires the envelope. Cable GATE output to LFO TRIG input: each step restarts the LFO.\n- LFO waveform square\n- LFO rate 5.3 · 13 Hz: about thirteen a second, two per step.\n- Reverb mix 3 · 30 % wet\n- Patch LFO output to ENV TRIG input\n- Patch GATE output to LFO TRIG input\n- Listen for: each step stuttering, “tk-tk”, the ratchet of a modular sequencer.",
           "set": {
             "lfo.wave": "square",
             "lfo.rate": 5.3,
@@ -3548,7 +3548,7 @@
         {
           "title": "Square and sub",
           "module": "util",
-          "why": "Oscillator 2 a square at 4’; SUB into MIX 1 puts its sub-octave square on mixer 1. Oscillator 2 / sub waveform square + sub, Oscillator 2 octave 4’, Mixer 1 (Oscillator 1) 6 · 60 %, Mixer 2 (Oscillator 2) 5 · 50 %. Cable SUB output to MIX 1 input. the sub replaces Oscillator 1.\n- Oscillator 2 / sub waveform sq+sub\n- Oscillator 2 octave 4\n- Mixer 1 (Oscillator 1) 6 · 60 %\n- Mixer 2 (Oscillator 2) 5 · 50 %\n- Mixer 3 (sub / white noise) 0 · 0 %: the sub reaches the mix through MIX 1 instead.\n- Hi pass filter 0 · 20 Hz: nothing is patched into the HI PASS input, so this filter is out of the sound.\n- Reverb mix 0 · 0 % wet: no reverb, so the line stays tight and dry.\n- Patch SUB output to MIX 1 input\n- Listen for: two hollow squares, two octaves apart.",
+          "why": "Oscillator 2 a square at 4’; SUB into MIX 1 puts its sub-octave square on mixer 1. Oscillator 2 / sub waveform square + sub, Oscillator 2 octave 4’, Mixer 1 (Oscillator 1) 6 · 60 %, Mixer 2 (Oscillator 2) 5 · 50 %. Cable SUB output to MIX 1 input: the sub replaces Oscillator 1.\n- Oscillator 2 / sub waveform sq+sub\n- Oscillator 2 octave 4\n- Mixer 1 (Oscillator 1) 6 · 60 %\n- Mixer 2 (Oscillator 2) 5 · 50 %\n- Mixer 3 (sub / white noise) 0 · 0 %: the sub reaches the mix through MIX 1 instead.\n- Hi pass filter 0 · 20 Hz: nothing is patched into the HI PASS input, so this filter is out of the sound.\n- Reverb mix 0 · 0 % wet: no reverb, so the line stays tight and dry.\n- Patch SUB output to MIX 1 input\n- Listen for: two hollow squares, two octaves apart.",
           "set": {
             "osc2.wave": "sq+sub",
             "osc2.oct": "4",
@@ -4032,7 +4032,7 @@
         {
           "title": "The filter as the gate",
           "module": "filter",
-          "why": "FILTER into REVERB: the VCA is out of the path. The cutoff starts at the bottom; the envelope, at full, opens it on each note. Cable FILTER output to REVERB input. in place of the VCA.\n- Cutoff 1 · 40 Hz: closed: silence between notes.\n- Resonance 1 · 10 %\n- Envelope amount 5 · +7.0 oct: seven octaves of opening.\n- Attack 0 · 2 ms\n- Decay 5 · 280 ms\n- Sustain 0 · 0 %\n- Release 5 · 200 ms\n- Patch FILTER output to REVERB input\n- Listen for: each note blooming and closing softly.",
+          "why": "FILTER into REVERB: the VCA is out of the path. The cutoff starts at the bottom; the envelope, at full, opens it on each note. Cable FILTER output to REVERB input: in place of the VCA.\n- Cutoff 1 · 40 Hz: closed: silence between notes.\n- Resonance 1 · 10 %\n- Envelope amount 5 · +7.0 oct: seven octaves of opening.\n- Attack 0 · 2 ms\n- Decay 5 · 280 ms\n- Sustain 0 · 0 %\n- Release 5 · 200 ms\n- Patch FILTER output to REVERB input\n- Listen for: each note blooming and closing softly.",
           "set": {
             "vcf.cutoff": 1,
             "vcf.res": 1,
@@ -4126,7 +4126,7 @@
         {
           "title": "The inverted envelope sweeps the sync",
           "module": "mod",
-          "why": "VCA MODE RELEASE sets the level by the key; the envelope, with no sustain, only shapes. ENV INV into OSC 2 CV pulls Oscillator 2 down at the start of each note, and it climbs back as the envelope decays. Cable ENV INV output to OSC 2 CV input. the upside-down envelope pulls Oscillator 2 down.\n- VCA mode RELEASE\n- Attack 0 · 2 ms\n- Decay 5.5 · 460 ms: about half a second of sweep.\n- Sustain 0 · 0 %\n- Release 4 · 80 ms\n- Patch ENV INV output to OSC 2 CV input\n- Listen for: each note opening from hollow to bright, a rising “wah”.",
+          "why": "VCA MODE RELEASE sets the level by the key; the envelope, with no sustain, only shapes. ENV INV into OSC 2 CV pulls Oscillator 2 down at the start of each note, and it climbs back as the envelope decays. Cable ENV INV output to OSC 2 CV input: the upside-down envelope pulls Oscillator 2 down.\n- VCA mode RELEASE\n- Attack 0 · 2 ms\n- Decay 5.5 · 460 ms: about half a second of sweep.\n- Sustain 0 · 0 %\n- Release 4 · 80 ms\n- Patch ENV INV output to OSC 2 CV input\n- Listen for: each note opening from hollow to bright, a rising “wah”.",
           "set": {
             "vca.mode": "release",
             "env.attack": 0,
@@ -4816,7 +4816,7 @@
         {
           "title": "A zap that turns to vibrato",
           "module": "lfo",
-          "why": "ENV into LFO RATE: at the peak the LFO runs about sixteen times faster. Cable ENV output to LFO RATE input. the envelope speeds the LFO up.\n- LFO waveform Sine\n- LFO rate 4.4 · 5.29 Hz\n- LFO pitch mod 3 · 30 %\n- Modulation 3 · 30 %\n- LFO filter mod 2 · 20 %\n- Reverb mix 2 · 20 % wet\n- Patch ENV output to LFO RATE input\n- Listen for: a buzzing zap at each note’s start, slowing into a vibrato.",
+          "why": "ENV into LFO RATE: at the peak the LFO runs about sixteen times faster. Cable ENV output to LFO RATE input: the envelope speeds the LFO up.\n- LFO waveform Sine\n- LFO rate 4.4 · 5.29 Hz\n- LFO pitch mod 3 · 30 %\n- Modulation 3 · 30 %\n- LFO filter mod 2 · 20 %\n- Reverb mix 2 · 20 % wet\n- Patch ENV output to LFO RATE input\n- Listen for: a buzzing zap at each note’s start, slowing into a vibrato.",
           "set": {
             "lfo.wave": "sine",
             "lfo.rate": 4.4,
@@ -5272,7 +5272,7 @@
         {
           "title": "The LFO plays the envelope",
           "module": "mod",
-          "why": "LFO square into ENV TRIG; GATE into LFO TRIG. Cable LFO output to ENV TRIG input. the LFO fires the envelope. Cable GATE output to LFO TRIG input. each new note restarts the LFO.\n- LFO waveform square\n- LFO rate 4.8 · 7.84 Hz: about sixteenths at this tempo.\n- Reverb mix 3 · 30 % wet\n- Patch LFO output to ENV TRIG input\n- Patch GATE output to LFO TRIG input\n- Listen for: each held note pulsing in sixteenths, a heartbeat under the melody.",
+          "why": "LFO square into ENV TRIG; GATE into LFO TRIG. Cable LFO output to ENV TRIG input: the LFO fires the envelope. Cable GATE output to LFO TRIG input: each new note restarts the LFO.\n- LFO waveform square\n- LFO rate 4.8 · 7.84 Hz: about sixteenths at this tempo.\n- Reverb mix 3 · 30 % wet\n- Patch LFO output to ENV TRIG input\n- Patch GATE output to LFO TRIG input\n- Listen for: each held note pulsing in sixteenths, a heartbeat under the melody.",
           "set": {
             "lfo.wave": "square",
             "lfo.rate": 4.8,
@@ -5648,7 +5648,7 @@
         {
           "title": "A singer’s envelope",
           "module": "env",
-          "why": "A slow start and a long release; vibrato that restarts with each note. Cable GATE output to LFO TRIG input. the vibrato starts from the same point on every note.\n- Attack 6 · 440 ms\n- Decay 6 · 760 ms\n- Sustain 10 · 100 %\n- Release 7 · 1.3 s\n- LFO waveform Sine\n- LFO rate 4.2 · 4.35 Hz\n- LFO pitch mod 1.5 · 15 %\n- Modulation 5 · 50 %\n- Patch GATE output to LFO TRIG input\n- Listen for: each note swelling in with a steady, even vibrato.",
+          "why": "A slow start and a long release; vibrato that restarts with each note. Cable GATE output to LFO TRIG input: the vibrato starts from the same point on every note.\n- Attack 6 · 440 ms\n- Decay 6 · 760 ms\n- Sustain 10 · 100 %\n- Release 7 · 1.3 s\n- LFO waveform Sine\n- LFO rate 4.2 · 4.35 Hz\n- LFO pitch mod 1.5 · 15 %\n- Modulation 5 · 50 %\n- Patch GATE output to LFO TRIG input\n- Listen for: each note swelling in with a steady, even vibrato.",
           "set": {
             "env.attack": 6,
             "env.decay": 6,
@@ -7620,7 +7620,7 @@
         {
           "title": "A changing shape",
           "module": "osc",
-          "why": "ENV output into OSC 1 PWM. Cable ENV output to OSC 1 PWM. the envelope narrows the pulse at the strike.\n- Reverb mix 4 · 40 % wet\n- Patch ENV output to OSC 1 PWM input\n- Listen for: each note starting thin and nasal and rounding out as it rings.",
+          "why": "ENV output into OSC 1 PWM. Cable ENV output to OSC 1 PWM: the envelope narrows the pulse at the strike.\n- Reverb mix 4 · 40 % wet\n- Patch ENV output to OSC 1 PWM input\n- Listen for: each note starting thin and nasal and rounding out as it rings.",
           "set": {
             "rev.mix": 4
           },
@@ -8810,7 +8810,7 @@
         {
           "title": "Self-playing",
           "module": "env",
-          "why": "LFO output into ENV TRIG, the LFO a square. Cable LFO output to ENV TRIG input. in place of the keys’ gate.\n- LFO waveform square\n- LFO rate 3.8 · 2.93 Hz: about three drops a second.\n- Patch LFO output to ENV TRIG input\n- Listen for: drops falling steadily by themselves.",
+          "why": "LFO output into ENV TRIG, the LFO a square. Cable LFO output to ENV TRIG input: in place of the keys’ gate.\n- LFO waveform square\n- LFO rate 3.8 · 2.93 Hz: about three drops a second.\n- Patch LFO output to ENV TRIG input\n- Listen for: drops falling steadily by themselves.",
           "set": {
             "lfo.wave": "square",
             "lfo.rate": 3.8
@@ -8898,7 +8898,7 @@
         {
           "title": "Self-playing pulse",
           "module": "env",
-          "why": "LFO output into ENV TRIG; GATE output into LFO TRIG. Cable LFO output to ENV TRIG input. the LFO plays the envelope. Cable GATE output to LFO TRIG input. the pulse starts with the key.\n- LFO waveform square\n- LFO rate 3.9 · 3.24 Hz: about eighth notes at 100 BPM.\n- Patch LFO output to ENV TRIG input\n- Patch GATE output to LFO TRIG input\n- Listen for: a steady, soft pulse that the held notes only re-pitch.",
+          "why": "LFO output into ENV TRIG; GATE output into LFO TRIG. Cable LFO output to ENV TRIG input: the LFO plays the envelope. Cable GATE output to LFO TRIG input: the pulse starts with the key.\n- LFO waveform square\n- LFO rate 3.9 · 3.24 Hz: about eighth notes at 100 BPM.\n- Patch LFO output to ENV TRIG input\n- Patch GATE output to LFO TRIG input\n- Listen for: a steady, soft pulse that the held notes only re-pitch.",
           "set": {
             "lfo.wave": "square",
             "lfo.rate": 3.9
@@ -10188,7 +10188,7 @@
         {
           "title": "A drone that holds",
           "module": "osc",
-          "why": "NOTE CV output into ATT input, and ATT output into OSC 2 CV. Cable NOTE CV output to ATT input. Cable ATT output to OSC 2 CV input. Oscillator 2 now stays on one D.\n- Attenuator −5 · −100 %: fully upside down: exactly cancels the keys.\n- Patch NOTE CV output to ATT input\n- Patch ATT output to OSC 2 CV input\n- Listen for: the low voice locked on one note while the tune moves above it.",
+          "why": "NOTE CV output into ATT input, and ATT output into OSC 2 CV. Cable NOTE CV output to ATT input. Cable ATT output to OSC 2 CV input: Oscillator 2 now stays on one D.\n- Attenuator −5 · −100 %: fully upside down: exactly cancels the keys.\n- Patch NOTE CV output to ATT input\n- Patch ATT output to OSC 2 CV input\n- Listen for: the low voice locked on one note while the tune moves above it.",
           "set": {
             "att.amount": -5
           },
@@ -11629,7 +11629,7 @@
         {
           "title": "Pitch dive",
           "module": "osc",
-          "why": "ENV output into MULTI 1 input; MULTI 1 copies into OSC 1 CV and OSC 2 CV. Cable ENV output to MULTI 1 input. one envelope, split two ways. Cable MULTI 1 copy (2) to OSC 1 CV input. an octave up at the hit. Cable MULTI 1 copy (3) to OSC 2 CV input. the same, for Oscillator 2.\n- Reverb mix 1 · 10 % wet\n- Patch ENV output to MULTI 1 input\n- Patch MULTI 1 copy (2) to OSC 1 CV input\n- Patch MULTI 1 copy (3) to OSC 2 CV input\n- Listen for: a booming kick diving down on every beat.",
+          "why": "ENV output into MULTI 1 input; MULTI 1 copies into OSC 1 CV and OSC 2 CV. Cable ENV output to MULTI 1 input: one envelope, split two ways. Cable MULTI 1 copy (2) to OSC 1 CV input: an octave up at the hit. Cable MULTI 1 copy (3) to OSC 2 CV input: the same, for Oscillator 2.\n- Reverb mix 1 · 10 % wet\n- Patch ENV output to MULTI 1 input\n- Patch MULTI 1 copy (2) to OSC 1 CV input\n- Patch MULTI 1 copy (3) to OSC 2 CV input\n- Listen for: a booming kick diving down on every beat.",
           "set": {
             "rev.mix": 1
           },
@@ -11719,7 +11719,7 @@
         {
           "title": "Sticks",
           "module": "env",
-          "why": "VCA MODE RELEASE; LFO output into ENV TRIG; GATE output into LFO TRIG. Cable LFO output to ENV TRIG input. the LFO plays the strokes. Cable GATE output to LFO TRIG input. each key starts on a stroke.\n- VCA mode RELEASE\n- LFO waveform square\n- LFO rate 5.4 · 14 Hz: about fourteen strokes a second.\n- Release 3 · 32 ms: the drum’s tail after the sticks stop.\n- Reverb mix 2.5 · 25 % wet\n- Patch LFO output to ENV TRIG input\n- Patch GATE output to LFO TRIG input\n- Listen for: taps for single hits, held keys for rolls.",
+          "why": "VCA MODE RELEASE; LFO output into ENV TRIG; GATE output into LFO TRIG. Cable LFO output to ENV TRIG input: the LFO plays the strokes. Cable GATE output to LFO TRIG input: each key starts on a stroke.\n- VCA mode RELEASE\n- LFO waveform square\n- LFO rate 5.4 · 14 Hz: about fourteen strokes a second.\n- Release 3 · 32 ms: the drum’s tail after the sticks stop.\n- Reverb mix 2.5 · 25 % wet\n- Patch LFO output to ENV TRIG input\n- Patch GATE output to LFO TRIG input\n- Listen for: taps for single hits, held keys for rolls.",
           "set": {
             "vca.mode": "release",
             "lfo.wave": "square",
@@ -12285,7 +12285,7 @@
         {
           "title": "Hand strokes",
           "module": "filter",
-          "why": "VELOCITY output into CUTOFF. Cable VELOCITY output to CUTOFF input. harder strokes up to five octaves brighter.\n- Reverb mix 3 · 30 % wet\n- Patch VELOCITY output to CUTOFF input\n- Listen for: soft touches, a cracking slap, booming open tones.",
+          "why": "VELOCITY output into CUTOFF. Cable VELOCITY output to CUTOFF input: harder strokes up to five octaves brighter.\n- Reverb mix 3 · 30 % wet\n- Patch VELOCITY output to CUTOFF input\n- Listen for: soft touches, a cracking slap, booming open tones.",
           "set": {
             "rev.mix": 3
           },
@@ -12367,7 +12367,7 @@
         {
           "title": "A new drum each hit",
           "module": "mod",
-          "why": "S&H output into MULTI 2 input; MULTI 2 copies into ATT input and OSC 1 CV; ATT output into CUTOFF. Cable S&H output to MULTI 2 input. Cable MULTI 2 copy (2) to ATT input. Cable ATT output to CUTOFF input. dark or bright. Cable MULTI 2 copy (3) to OSC 1 CV input. up to an octave lower or higher.\n- Attenuator 1.5 · +30 %: up to an octave and a half brighter or darker.\n- Reverb mix 4 · 40 % wet\n- Patch S&H output to MULTI 2 input\n- Patch MULTI 2 copy (2) to ATT input\n- Patch ATT output to CUTOFF input\n- Patch MULTI 2 copy (3) to OSC 1 CV input\n- Listen for: a lurching, random rhythm-box groove.",
+          "why": "S&H output into MULTI 2 input; MULTI 2 copies into ATT input and OSC 1 CV; ATT output into CUTOFF. Cable S&H output to MULTI 2 input. Cable MULTI 2 copy (2) to ATT input. Cable ATT output to CUTOFF input: dark or bright. Cable MULTI 2 copy (3) to OSC 1 CV input: up to an octave lower or higher.\n- Attenuator 1.5 · +30 %: up to an octave and a half brighter or darker.\n- Reverb mix 4 · 40 % wet\n- Patch S&H output to MULTI 2 input\n- Patch MULTI 2 copy (2) to ATT input\n- Patch ATT output to CUTOFF input\n- Patch MULTI 2 copy (3) to OSC 1 CV input\n- Listen for: a lurching, random rhythm-box groove.",
           "set": {
             "att.amount": 1.5,
             "rev.mix": 4
@@ -12448,7 +12448,7 @@
         {
           "title": "Kick dive",
           "module": "osc",
-          "why": "ENV output into OSC 1 CV. Cable ENV output to OSC 1 CV input. an octave of dive on every hit.\n- Patch ENV output to OSC 1 CV input\n- Listen for: the low hit diving like a kick.",
+          "why": "ENV output into OSC 1 CV. Cable ENV output to OSC 1 CV input: an octave of dive on every hit.\n- Patch ENV output to OSC 1 CV input\n- Listen for: the low hit diving like a kick.",
           "set": {},
           "cables": [["j.env_out", "j.osc1_cv"]]
         },
@@ -12549,7 +12549,7 @@
         {
           "title": "Pew",
           "module": "osc",
-          "why": "ENV output into MULTI 1 input; one copy into OSC 1 CV, the other into ATT input; ATT output into OSC 2 CV. Cable ENV output to MULTI 1 input. Cable MULTI 1 copy (2) to OSC 1 CV input. the whole shot dives an octave. Cable MULTI 1 copy (3) to ATT input. Cable ATT output to OSC 2 CV input. the overtones tear down.\n- Attenuator 5 · +100 %: a full octave of extra sweep on the synced oscillator.\n- Reverb mix 4 · 40 % wet\n- Patch ENV output to MULTI 1 input\n- Patch MULTI 1 copy (2) to OSC 1 CV input\n- Patch MULTI 1 copy (3) to ATT input\n- Patch ATT output to OSC 2 CV input\n- Listen for: laser shots diving and tearing.",
+          "why": "ENV output into MULTI 1 input; one copy into OSC 1 CV, the other into ATT input; ATT output into OSC 2 CV. Cable ENV output to MULTI 1 input. Cable MULTI 1 copy (2) to OSC 1 CV input: the whole shot dives an octave. Cable MULTI 1 copy (3) to ATT input. Cable ATT output to OSC 2 CV input: the overtones tear down.\n- Attenuator 5 · +100 %: a full octave of extra sweep on the synced oscillator.\n- Reverb mix 4 · 40 % wet\n- Patch ENV output to MULTI 1 input\n- Patch MULTI 1 copy (2) to OSC 1 CV input\n- Patch MULTI 1 copy (3) to ATT input\n- Patch ATT output to OSC 2 CV input\n- Listen for: laser shots diving and tearing.",
           "set": {
             "att.amount": 5,
             "rev.mix": 4
@@ -12792,7 +12792,7 @@
         {
           "title": "Chirps",
           "module": "env",
-          "why": "LFO output into ENV TRIG; ENV output into OSC 2 FM; a quick envelope. Cable LFO output to ENV TRIG input. Cable ENV output to OSC 2 FM input. an octave swoop on each chirp.\n- LFO waveform square\n- LFO rate 4.7 · 7.10 Hz: about seven chirps a second.\n- Attack 2 · 12 ms\n- Decay 3.8 · 86 ms\n- Sustain 0 · 0 %\n- Release 3.5 · 50 ms\n- Patch LFO output to ENV TRIG input\n- Patch ENV output to OSC 2 FM input\n- Listen for: a fast, regular twitter.",
+          "why": "LFO output into ENV TRIG; ENV output into OSC 2 FM; a quick envelope. Cable LFO output to ENV TRIG input. Cable ENV output to OSC 2 FM input: an octave swoop on each chirp.\n- LFO waveform square\n- LFO rate 4.7 · 7.10 Hz: about seven chirps a second.\n- Attack 2 · 12 ms\n- Decay 3.8 · 86 ms\n- Sustain 0 · 0 %\n- Release 3.5 · 50 ms\n- Patch LFO output to ENV TRIG input\n- Patch ENV output to OSC 2 FM input\n- Listen for: a fast, regular twitter.",
           "set": {
             "lfo.wave": "square",
             "lfo.rate": 4.7,
@@ -13431,7 +13431,7 @@
         {
           "title": "Cross FM",
           "module": "osc",
-          "why": "OSC 1 output into OSC 2 FM. Cable OSC 1 output to OSC 2 FM input. Oscillator 1 bends Oscillator 2 an octave each way, hundreds of times a second.\n- Patch OSC 1 output to OSC 2 FM input\n- Listen for: a clangy, metallic tone.",
+          "why": "OSC 1 output into OSC 2 FM. Cable OSC 1 output to OSC 2 FM input: Oscillator 1 bends Oscillator 2 an octave each way, hundreds of times a second.\n- Patch OSC 1 output to OSC 2 FM input\n- Listen for: a clangy, metallic tone.",
           "set": {},
           "cables": [["j.osc1_out", "j.osc2_fm"]]
         },
@@ -13603,7 +13603,7 @@
         {
           "title": "The loop",
           "module": "mixer",
-          "why": "FILTER output into MIX 2. Cable FILTER output to MIX 2 input. the filter fed back into its own input.\n- Mixer 2 (Oscillator 2) 6 · 60 %\n- Patch FILTER output to MIX 2 input\n- Listen for: the tone thickening and growling.",
+          "why": "FILTER output into MIX 2. Cable FILTER output to MIX 2 input: the filter fed back into its own input.\n- Mixer 2 (Oscillator 2) 6 · 60 %\n- Patch FILTER output to MIX 2 input\n- Listen for: the tone thickening and growling.",
           "set": {
             "mix.2": 6
           },

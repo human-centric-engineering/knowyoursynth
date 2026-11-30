@@ -50,7 +50,6 @@ function bySound(file: unknown): unknown {
 }
 
 let exit: MockInstance<typeof process.exit>;
-let error: MockInstance<typeof console.error>;
 beforeEach(() => {
   written.clear();
   unreadable.clear();
@@ -64,13 +63,15 @@ beforeEach(() => {
   vi.resetModules();
   exit = vi.spyOn(process, 'exit').mockImplementation((() => undefined) as never);
   vi.spyOn(console, 'log').mockImplementation(() => {});
-  error = vi.spyOn(console, 'error').mockImplementation(() => {});
+  vi.spyOn(console, 'error').mockImplementation(() => {});
 });
 
 /** `write.ts` with its library write failing. */
 const failingWrite = () =>
   vi.doMock('@/scripts/app/sounds/write', () => ({
-    writeLibrary: () => Promise.reject(new Error('no library')),
+    writeLibrarySounds: () => {
+      throw new Error('no library');
+    },
   }));
 
 describe('lane-library.ts', () => {
@@ -204,11 +205,12 @@ describe('write-lane-sounds.ts, refusing', () => {
     expect(written.size).toBe(0);
   });
 
-  it('exits 1 when the library cannot be written', async () => {
+  it('stops when the library cannot be written, before its batches and defaults', async () => {
     failingWrite();
-    await import('@/scripts/app/sounds/model-d/write-lane-sounds');
-    await vi.waitFor(() => expect(exit).toHaveBeenCalledWith(1));
-    expect(String(error.mock.calls[0]?.[0])).toContain('no library');
+    await expect(import('@/scripts/app/sounds/model-d/write-lane-sounds')).rejects.toThrow(
+      'no library'
+    );
+    expect(written.size).toBe(0);
   });
 });
 
@@ -263,10 +265,13 @@ describe('write-livelier-songs.ts, refusing', () => {
     await expect(runWith([composed])).rejects.toThrow("not in the Model D's specs");
   });
 
-  it('exits 1 when the library cannot be written', async () => {
+  it('stops when the library cannot be written, before its batch and defaults', async () => {
     failingWrite();
-    await import('@/scripts/app/sounds/model-d/write-livelier-songs');
-    await vi.waitFor(() => expect(exit).toHaveBeenCalledWith(1));
-    expect(String(error.mock.calls[0]?.[0])).toContain('no library');
+    const { SPEC_FILE } = await import('@/scripts/app/sounds/model-d/spec-file');
+    await expect(import('@/scripts/app/sounds/model-d/write-livelier-songs')).rejects.toThrow(
+      'no library'
+    );
+    // only the specs, written first
+    expect([...written.keys()]).toEqual([SPEC_FILE]);
   });
 });

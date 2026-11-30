@@ -65,7 +65,7 @@ export const SOUNDS: SoundSpec[] = [
           'hpf.cutoff': 3,
         },
         notes: {
-          'hpf.cutoff': 'low, so the buzz is gone and you hear the body.',
+          'vcf.cutoff': 'low, so the buzz is gone and you hear the body.',
           'vcf.res': 'a little ring at the cutoff, which will give the snap an edge.',
           'vcf.kbd':
             'the cutoff follows the keys half as far as the pitch, so the high notes of the riff stay bright enough.',
@@ -75,7 +75,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Snap it open',
         module: 'env',
-        why: 'The envelope opens the filter at the start of each note and lets it close again. Short and deep, that is the classic Moog bass pluck. ENVELOPE AMT +3 (+3.4 octaves): how far the envelope lifts the cutoff. Anticlockwise would make each note dip darker instead.',
+        why: 'The envelope opens the filter at the start of each note and lets it close again. Short and deep, that is the classic Moog bass pluck.',
         set: {
           'vcf.env': 3,
           'env.attack': 0,
@@ -84,6 +84,8 @@ export const SOUNDS: SoundSpec[] = [
           'env.release': 2,
         },
         notes: {
+          'vcf.env':
+            'how far the envelope lifts the cutoff. Anticlockwise would make each note dip darker instead.',
           'env.attack': 'the snap lands right on the beat.',
           'env.decay': 'how fast it closes again. Shorter is a click; longer turns it into a wah.',
           'env.sustain':
@@ -172,7 +174,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patch the envelope to Oscillator 2',
         module: 'mod',
-        why: 'A cable from + ENV OUT to Oscillator 2’s PITCH IN adds the envelope to its pitch, so its tone sweeps on every note. Because Oscillator 2 is synced, you hear a tearing sweep, not a pitch bend. Cable + ENV OUT → OSC 2 PITCH IN. it adds to the keys rather than replacing them. DECAY 5.5 (about 0.2 s), SUSTAIN 3.',
+        why: 'A cable from + ENV OUT to Oscillator 2’s PITCH IN adds the envelope to its pitch, so its tone sweeps on every note. Because Oscillator 2 is synced, you hear a tearing sweep, not a pitch bend. Cable + ENV OUT → OSC 2 PITCH IN: it adds to the keys rather than replacing them. DECAY 5.5 (about 0.2 s), SUSTAIN 3.',
         set: {
           'env.decay': 5.5,
           'env.sustain': 3,
@@ -266,7 +268,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A pluck',
         module: 'env',
-        why: 'With no sustain, every note is a quick ping that dies away by itself, which suits fast arpeggios. CUTOFF 4 (about 320 Hz), ENVELOPE AMT +3.5 (+4.3 octaves), RESONANCE 4.',
+        why: 'With no sustain, every note is a quick ping that dies away by itself, which suits fast arpeggios.',
         set: {
           'osc1.wave': 'saw',
           'osc1.oct': '8',
@@ -287,7 +289,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc2.freq': 'two shapes at the same pitch, a hair apart, for a fuller tone.',
           'env.release': 'a fast pluck.',
-          'hpf.cutoff': 'the envelope snaps the filter open and shut with each note.',
+          'vcf.res': 'the envelope snaps the filter open and shut with each note.',
         },
         listen: 'short, bright pings on each key.',
       },
@@ -371,7 +373,7 @@ export const SOUNDS: SoundSpec[] = [
           'hpf.cutoff': 3,
         },
         notes: {
-          'hpf.cutoff': 'the middle of the range, so random steps can go either way.',
+          'vcf.cutoff': 'the middle of the range, so random steps can go either way.',
           'vcf.res': 'strong, so each new cutoff whistles.',
           'vcf.env': 'the envelope leaves the filter alone; only the cable will move it.',
         },
@@ -380,7 +382,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Random steps into the cutoff',
         module: 'mod',
-        why: 'The sample and hold puts out a new random level every time the LFO goes round. Patched into CUTOFF IN, it moves the filter to a new random place on each step. Cable S/H OUT → CUTOFF IN. the cutoff input adds to the CUTOFF knob. LFO RATE 4.5 (about 6 Hz)',
+        why: 'The sample and hold puts out a new random level every time the LFO goes round. Patched into CUTOFF IN, it moves the filter to a new random place on each step. Cable S/H OUT → CUTOFF IN: the cutoff input adds to the CUTOFF knob. LFO RATE 4.5 (about 6 Hz)',
         set: {
           'lfo.rate': 4.5,
         },
@@ -567,7 +569,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc2.freq':
             'Oscillator 2 a fraction sharp. Too little to sound out of tune, enough to beat.',
-          'vcf.kbd': 'a half-open filter with a small push at the start of each note.',
+          'vcf.res': 'a half-open filter with a small push at the start of each note.',
           'env.release': 'the push settles to a held tone.',
         },
         listen: 'a full, gently swirling tone.',
@@ -593,7 +595,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Split it to both oscillators',
         module: 'util',
-        why: 'The MULT copies one signal to three jacks, so the turned-down LFO can reach both oscillators. Cable ATTENUATOR OUTPUT → MULT (top left). both pitches move together, so the two stay in tune with each other.',
+        why: 'The MULT copies one signal to three jacks, so the turned-down LFO can reach both oscillators. Cable ATTENUATOR OUTPUT → MULT (top left). Cables MULT → OSC 1 PITCH IN and MULT → OSC 2 PITCH IN: both pitches move together, so the two stay in tune with each other.',
         set: {
           glide: 4,
           'rev.mix': 3,
@@ -678,7 +680,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'full. The filter now makes a sound with no input.',
           'vcf.kbd':
             'the cutoff moves with the keys, one octave per octave, so the whistle plays the notes.',
-          'hpf.cutoff': 'sets where the whistle sits, close to in tune with the keys.',
+          'vcf.cutoff': 'sets where the whistle sits, close to in tune with the keys.',
           'vcf.env': 'the envelope leaves the pitch alone.',
         },
         listen: 'a clean, flute-like tone following the keys.',
@@ -884,7 +886,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc1.oct': 'the bright main voice.',
-          'osc2.wave': 'a square an octave down, round and solid.',
+          'osc2.oct': 'a square an octave down, round and solid.',
           'mix.osc2': 'the saw leads, the square sits under it.',
         },
         listen: 'a full, buzzy tone with weight at the bottom.',
@@ -900,7 +902,7 @@ export const SOUNDS: SoundSpec[] = [
           'hpf.cutoff': 1,
         },
         notes: {
-          'vcf.kbd': 'dark, with a little ring; the high octave notes stay clear.',
+          'vcf.res': 'dark, with a little ring; the high octave notes stay clear.',
           'hpf.cutoff': 'the separate high pass only trims the very bottom.',
         },
         listen: 'a rounder, warmer pulse.',
@@ -978,7 +980,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc1.oct': 'a triangle, pure and flute-like.',
-          'osc2.wave': 'a sawtooth an octave up, a touch sharp, for shimmer.',
+          'osc2.oct': 'a sawtooth an octave up, a touch sharp, for shimmer.',
           'mix.osc2': 'mostly triangle; the saw is a sheen.',
         },
         listen: 'a smooth, slightly glassy tone.',
@@ -995,7 +997,7 @@ export const SOUNDS: SoundSpec[] = [
           'hpf.cutoff': 2,
         },
         notes: {
-          'vcf.kbd': 'warm, and the high notes keep their brightness.',
+          'vcf.res': 'warm, and the high notes keep their brightness.',
           'hpf.cutoff': 'a slight lift on each note; the high pass clears the mud.',
         },
         listen: 'a gentle, rounded voice.',
@@ -1087,7 +1089,7 @@ export const SOUNDS: SoundSpec[] = [
           'mix.osc2': 0,
         },
         notes: {
-          'osc1.wave': 'a single sawtooth.',
+          'osc1.oct': 'a single sawtooth.',
           'mix.osc2': 'Oscillator 2 out of the mix.',
         },
         listen: 'a plain buzz.',
@@ -1103,7 +1105,7 @@ export const SOUNDS: SoundSpec[] = [
           'hpf.cutoff': 1,
         },
         notes: {
-          'vcf.kbd': 'a low cutoff with a strong peak, the squelch.',
+          'vcf.res': 'a low cutoff with a strong peak, the squelch.',
           'hpf.cutoff': 'nothing trimmed but the deepest rumble.',
         },
         listen: 'a whistling, nasal tone.',
@@ -1196,7 +1198,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc1.oct': 'a soft triangle.',
-          'osc2.wave': 'a square, slightly sharp, so the two drift against each other.',
+          'osc2.oct': 'a square, slightly sharp, so the two drift against each other.',
         },
         listen: 'a mellow, gently wobbling tone.',
       },
@@ -1300,7 +1302,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc1.oct': 'bright.',
-          'osc2.wave': 'a thin pulse just sharp, for sparkle.',
+          'osc2.oct': 'a thin pulse just sharp, for sparkle.',
           'hpf.cutoff': 'fairly bright, with a blink on each note.',
           'env.release': 'short notes.',
         },
@@ -1318,7 +1320,7 @@ export const SOUNDS: SoundSpec[] = [
           'arp.rate': 6.4,
         },
         notes: {
-          'arp.play': 'the keys you hold play one at a time.',
+          'arp.mode': 'the keys you hold play one at a time.',
           'arp.dir': 'up and back down, across two octaves.',
           'arp.rate': 'the speed, sixteenth notes.',
         },
@@ -1388,7 +1390,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc1.oct': 'low.',
-          'osc2.wave': 'the same octave, a quarter of a semitone sharp, so they beat.',
+          'osc2.oct': 'the same octave, a quarter of a semitone sharp, so they beat.',
           'mix.osc2': 'past 6 the mixer overdrives the filter, adding grit.',
         },
         listen: 'a churning, phasing buzz.',
@@ -1468,7 +1470,7 @@ export const SOUNDS: SoundSpec[] = [
           'out.volume': 9,
         },
         notes: {
-          'osc1.wave': 'hollow.',
+          'osc1.oct': 'hollow.',
           'hpf.cutoff': 'a blink on each note.',
           'env.release': 'a short pluck.',
           'out.volume': 'a little louder, as each pluck is brief.',
@@ -1478,14 +1480,14 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Random pitch',
         module: 'patch',
-        why: 'the random steps go into the attenuator. Patch Attenuator OUTPUT to Oscillator 1 PITCH IN. and onto the pitch.',
+        why: 'Patch S/H OUT to Attenuator INPUT: the random steps go into the attenuator. Patch Attenuator OUTPUT to Oscillator 1 PITCH IN: and onto the pitch.',
         set: {
           'lfo.rate': 3.4,
           'lfo.wave': 'square',
           'att.amount': 1.2,
         },
         notes: {
-          'lfo.wave': 'the LFO is the clock, a little over two steps a second.',
+          'lfo.rate': 'the LFO is the clock, a little over two steps a second.',
           'att.amount': 'about a quarter of full range, so the steps stay within an octave or so.',
         },
         cables: [
@@ -1497,7 +1499,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Fire the envelope each step',
         module: 'env',
-        why: 'the square LFO plays the envelope in place of the key, once per cycle.',
+        why: 'Patch LFO WAVE OUT to TRIGGER IN: the square LFO plays the envelope in place of the key, once per cycle.',
         set: {
           'rev.mix': 3,
         },
@@ -1562,7 +1564,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc1.oct': 'a nearly pure tone an octave down.',
-          'osc2.wave': 'a square underneath for a touch of body.',
+          'osc2.oct': 'a square underneath for a touch of body.',
         },
         listen: 'a deep, round hum.',
       },
@@ -1656,7 +1658,7 @@ export const SOUNDS: SoundSpec[] = [
           'hpf.cutoff': 4,
         },
         notes: {
-          'osc1.wave': 'a pure, high triangle.',
+          'osc1.oct': 'a pure, high triangle.',
           'mix.noise': 'a little white noise for the breath.',
           'hpf.cutoff': "the high pass thins it to a flute's weight.",
         },
@@ -1680,7 +1682,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Vibrato by cable',
         module: 'patch',
-        why: "Patch Attenuator OUTPUT to Oscillator 1 PITCH IN. onto the triangle's pitch.",
+        why: "Patch Attenuator OUTPUT to Oscillator 1 PITCH IN: onto the triangle's pitch.",
         set: {
           'lfo.rate': 4.4,
           'lfo.wave': 'sine',
@@ -1688,7 +1690,7 @@ export const SOUNDS: SoundSpec[] = [
           'rev.mix': 2.5,
         },
         notes: {
-          'lfo.wave': 'about five wobbles a second.',
+          'lfo.rate': 'about five wobbles a second.',
           'att.amount': 'a tiny fraction of the LFO, a fifth of a semitone or so.',
           'rev.mix': 'a small room.',
         },
@@ -1756,7 +1758,7 @@ export const SOUNDS: SoundSpec[] = [
           'mix.osc2': 5,
         },
         notes: {
-          'osc2.wave': 'both low.',
+          'osc2.oct': 'both low.',
         },
         listen: 'a full low tone.',
       },
@@ -1777,7 +1779,7 @@ export const SOUNDS: SoundSpec[] = [
           'rev.mix': 0,
         },
         notes: {
-          'vcf.kbd': 'low with a vocal peak.',
+          'vcf.res': 'low with a vocal peak.',
           'hpf.cutoff': 'each note sweeps up through the peak.',
           'env.release': 'the sweep takes about a tenth of a second to come back down.',
         },
@@ -1837,7 +1839,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc1.oct': 'deep.',
-          'osc2.wave': 'an octave up, a hair sharp, so it beats very slowly.',
+          'osc2.oct': 'an octave up, a hair sharp, so it beats very slowly.',
           'hpf.cutoff': 'soft, with a slight ring.',
         },
         listen: 'a deep, softly pulsing tone.',
@@ -1860,14 +1862,14 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Breathe',
         module: 'patch',
-        why: 'in DRONE the LFO takes over the loudness.',
+        why: 'Patch LFO WAVE OUT to VCA AMT IN: in DRONE the LFO takes over the loudness.',
         set: {
           'lfo.rate': 0.6,
           'lfo.wave': 'sine',
           'rev.mix': 6,
         },
         notes: {
-          'lfo.wave': 'one breath every seven seconds or so.',
+          'lfo.rate': 'one breath every seven seconds or so.',
           'rev.mix': 'a deep spring wash.',
         },
         cables: [['j.lfo_out', 'j.vca_cv']],
@@ -1936,7 +1938,7 @@ export const SOUNDS: SoundSpec[] = [
           'env.release': 1,
         },
         notes: {
-          'osc1.wave': 'hollow and bright.',
+          'osc1.oct': 'hollow and bright.',
           'hpf.cutoff': 'almost open, thinned a little.',
           'env.release': 'an organ gate.',
         },
@@ -1955,7 +1957,7 @@ export const SOUNDS: SoundSpec[] = [
           'rev.mix': 0,
         },
         notes: {
-          'arp.play': 'the held notes in the order pressed.',
+          'arp.mode': 'the held notes in the order pressed.',
           'arp.rate': 'very fast, so the chord blurs into a buzzing shimmer.',
         },
         listen: 'a chord that trills.',
@@ -2020,7 +2022,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc1.oct': 'main voice.',
-          'osc2.wave': 'a fifth up, a hint of the classic Moog lead colour.',
+          'osc2.oct': 'a fifth up, a hint of the classic Moog lead colour.',
         },
         listen: 'a thick, harmonised tone.',
       },
@@ -2111,14 +2113,14 @@ export const SOUNDS: SoundSpec[] = [
           'env.release': 3,
         },
         notes: {
-          'vcf.kbd': 'the top of the band.',
+          'vcf.res': 'the top of the band.',
         },
         listen: 'a fairly bright lead.',
       },
       {
         title: 'High pass after the ladder',
         module: 'patch',
-        why: "the ladder's output into the high pass. and the high pass into the VCA, in place of the ladder.",
+        why: "Patch Filter OUTPUT to High pass INPUT: the ladder's output into the high pass. Patch High pass OUTPUT to VCA IN: and the high pass into the VCA, in place of the ladder.",
         set: {
           'hpf.cutoff': 6.5,
           'rev.mix': 1.5,
@@ -2194,7 +2196,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Chirp',
         module: 'patch',
-        why: 'Patch + ENV OUT to Oscillator 1 PITCH IN. the envelope bends the pitch: up at the start of each note, then down.',
+        why: 'Patch + ENV OUT to Oscillator 1 PITCH IN: the envelope bends the pitch: up at the start of each note, then down.',
         set: {
           'env.attack': 0,
           'env.decay': 3.8,
@@ -2437,7 +2439,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Envelope to its pitch',
         module: 'patch',
-        why: 'Patch + ENV OUT to Oscillator 2 PITCH IN. each note sweeps the synced pitch down.',
+        why: 'Patch + ENV OUT to Oscillator 2 PITCH IN: each note sweeps the synced pitch down.',
         set: {
           'env.attack': 0,
           'env.decay': 5.5,
@@ -2522,7 +2524,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Wow',
         module: 'patch',
-        why: 'Patch Attenuator OUTPUT to the MULT input. into the mult, so one signal feeds both oscillators. Patch a MULT output to Oscillator 1 PITCH IN. Patch a second MULT output to Oscillator 2 PITCH IN.',
+        why: 'Patch Attenuator OUTPUT to the MULT input: into the mult, so one signal feeds both oscillators. Patch a MULT output to Oscillator 1 PITCH IN. Patch a second MULT output to Oscillator 2 PITCH IN.',
         set: {
           'lfo.rate': 2,
           'lfo.wave': 'sine',
@@ -2530,7 +2532,7 @@ export const SOUNDS: SoundSpec[] = [
           'rev.mix': 4,
         },
         notes: {
-          'lfo.wave': 'slow.',
+          'lfo.rate': 'slow.',
           'att.amount': 'tiny.',
           'rev.mix': 'and the spring.',
         },
@@ -2619,7 +2621,7 @@ export const SOUNDS: SoundSpec[] = [
           'rev.mix': 1,
         },
         notes: {
-          'lfo.wave': 'the S/H clock.',
+          'lfo.rate': 'the S/H clock.',
           'att.amount': 'half the range.',
         },
         cables: [
@@ -2688,7 +2690,7 @@ export const SOUNDS: SoundSpec[] = [
           'env.release': 6.5,
         },
         notes: {
-          'osc2.wave': 'a triangle with a soft square an octave up, a hair sharp.',
+          'osc2.oct': 'a triangle with a soft square an octave up, a hair sharp.',
           'env.release': 'soft strikes with long tails.',
         },
         listen: 'gentle, bell-like notes that hang.',
@@ -2771,7 +2773,7 @@ export const SOUNDS: SoundSpec[] = [
           'hpf.cutoff': 2,
         },
         notes: {
-          'osc2.wave': 'a square with another an octave up, organ-like.',
+          'osc2.oct': 'a square with another an octave up, organ-like.',
         },
       },
       {
@@ -2863,7 +2865,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Velocity to cutoff',
         module: 'patch',
-        why: 'how hard each key is played, as a voltage.',
+        why: 'Patch KB VEL OUT to Attenuator INPUT: how hard each key is played, as a voltage.',
         set: {
           'att.amount': 2.5,
           'rev.mix': 0,
@@ -2937,7 +2939,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Upside-down envelope',
         module: 'patch',
-        why: 'the envelope, inverted, closes the filter as each note starts.',
+        why: 'Patch − ENV OUT to CUTOFF IN: the envelope, inverted, closes the filter as each note starts.',
         set: {
           'env.attack': 0,
           'env.decay': 8,
@@ -3018,7 +3020,7 @@ export const SOUNDS: SoundSpec[] = [
           'env.release': 2.5,
         },
         notes: {
-          'osc1.wave': 'past 6 the mixer drives the filter hard.',
+          'osc1.oct': 'past 6 the mixer drives the filter hard.',
         },
       },
       {
@@ -3032,7 +3034,7 @@ export const SOUNDS: SoundSpec[] = [
           'rev.mix': 1,
         },
         notes: {
-          'lfo.wave': 'hundreds of times a second, a pitch of its own.',
+          'lfo.rate': 'hundreds of times a second, a pitch of its own.',
           'att.amount': 'a little FM goes a long way.',
         },
         cables: [
@@ -3099,7 +3101,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Drop the pitch',
         module: 'patch',
-        why: 'Patch + ENV OUT to the MULT input. the envelope into the mult. Patch a MULT output to Oscillator 1 PITCH IN. Patch a second MULT output to Oscillator 2 PITCH IN. both oscillators fall together.',
+        why: 'Patch + ENV OUT to the MULT input: the envelope into the mult. Patch a MULT output to Oscillator 1 PITCH IN. Patch a second MULT output to Oscillator 2 PITCH IN: both oscillators fall together.',
         set: {
           'env.attack': 0,
           'env.decay': 4.5,
@@ -3236,7 +3238,7 @@ export const SOUNDS: SoundSpec[] = [
           'out.volume': 9,
         },
         notes: {
-          'vcf.kbd': 'only the top of the noise.',
+          'vcf.res': 'only the top of the noise.',
           'env.release': 'a tick.',
         },
         listen: 'a crisp "tss" on the offbeats.',
@@ -3381,7 +3383,7 @@ export const SOUNDS: SoundSpec[] = [
           'rev.mix': 6,
         },
         notes: {
-          'lfo.wave': 'one wave every five seconds or so.',
+          'lfo.rate': 'one wave every five seconds or so.',
           'att.amount': 'a sweep of a few octaves.',
         },
         cables: [
@@ -4579,7 +4581,7 @@ export const SOUNDS: SoundSpec[] = [
           'rev.mix': 3,
         },
         notes: {
-          'osc2.wave': 'Oscillator 2 a tritone up.',
+          'osc2.oct': 'Oscillator 2 a tritone up.',
         },
         listen: 'an eerie, clanging pulse.',
       },
@@ -5040,7 +5042,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bell',
         module: 'patch',
-        why: 'Patch Oscillator 1 WAVE OUT to Oscillator 2 LIN FM IN. Oscillator 1, an octave above, gently modulates Oscillator 2.',
+        why: 'Patch Oscillator 1 WAVE OUT to Oscillator 2 LIN FM IN: Oscillator 1, an octave above, gently modulates Oscillator 2.',
         set: {
           'osc1.oct': '4',
           'osc1.wave': 'tri',
@@ -5117,7 +5119,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A tiny tine',
         module: 'osc',
-        why: 'Patch Oscillator 1 WAVE OUT to Oscillator 2 LIN FM IN. a little metal on the tine.',
+        why: 'Patch Oscillator 1 WAVE OUT to Oscillator 2 LIN FM IN: a little metal on the tine.',
         set: {
           'osc1.oct': '4',
           'osc1.wave': 'sq',
@@ -5193,7 +5195,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Chatter',
         module: 'patch',
-        why: 'Patch Attenuator OUTPUT to Oscillator 1 PITCH IN. the rising ramp sweeps the filter each cycle.',
+        why: 'Patch Attenuator OUTPUT to Oscillator 1 PITCH IN. Patch LFO WAVE OUT to CUTOFF IN: the rising ramp sweeps the filter each cycle.',
         set: {
           'lfo.rate': 4.7,
           'lfo.wave': 'ramp',
@@ -5346,7 +5348,7 @@ export const SOUNDS: SoundSpec[] = [
           'rev.mix': 7,
         },
         notes: {
-          'lfo.wave': 'a rising ramp, so the pitch whoops up and drops.',
+          'lfo.rate': 'a rising ramp, so the pitch whoops up and drops.',
         },
         cables: [
           ['j.lfo_out', 'j.att_in'],
@@ -5693,7 +5695,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Restarting vibrato',
         module: 'patch',
-        why: 'Patch Attenuator OUTPUT to Oscillator 1 PITCH IN. every new note restarts the vibrato from the same point.',
+        why: 'Patch Attenuator OUTPUT to Oscillator 1 PITCH IN. Patch GATE OUT to LFO SYNC IN: every new note restarts the vibrato from the same point.',
         set: {
           'lfo.rate': 4.5,
           'lfo.wave': 'sine',
@@ -5979,7 +5981,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Breathing pulse width',
         module: 'patch',
-        why: "Patch LFO WAVE OUT to Oscillator 1 PWM IN. the LFO widens and narrows Oscillator 1's pulse.",
+        why: "Patch LFO WAVE OUT to Oscillator 1 PWM IN: the LFO widens and narrows Oscillator 1's pulse.",
         set: {
           'lfo.rate': 1.6,
           'lfo.wave': 'sine',
@@ -6618,7 +6620,7 @@ export const SOUNDS: SoundSpec[] = [
           'env.release': 2.5,
         },
         notes: {
-          'osc2.wave':
+          'osc2.oct':
             'a square two octaves down for the sub, a saw above it for the wobble to bite on.',
         },
       },
@@ -6633,7 +6635,7 @@ export const SOUNDS: SoundSpec[] = [
           'rev.mix': 0,
         },
         notes: {
-          'lfo.wave': 'about two wobbles a second, eighth notes at 140.',
+          'lfo.rate': 'about two wobbles a second, eighth notes at 140.',
         },
         cables: [
           ['j.lfo_out', 'j.att_in'],
@@ -6780,7 +6782,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Feed it back',
         module: 'patch',
-        why: "the mixer's own output into its third channel.",
+        why: "Patch Mixer OUTPUT to Mixer NOISE IN: the mixer's own output into its third channel.",
         set: {
           'mix.noise': 5,
           'rev.mix': 1.5,
@@ -6859,7 +6861,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Key-tracked vibrato',
         module: 'patch',
-        why: 'higher keys speed the LFO up. Patch Attenuator OUTPUT to Oscillator 1 PITCH IN.',
+        why: 'Patch KB OUT to LFO RATE IN: higher keys speed the LFO up. Patch Attenuator OUTPUT to Oscillator 1 PITCH IN.',
         set: {
           'lfo.rate': 3.4,
           'lfo.wave': 'sine',
@@ -8094,7 +8096,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Twang',
         module: 'patch',
-        why: 'Patch + ENV OUT to Oscillator 2 PITCH IN. a quick overtone sweep at each pluck.',
+        why: 'Patch + ENV OUT to Oscillator 2 PITCH IN: a quick overtone sweep at each pluck.',
         set: {
           'env.attack': 0,
           'env.decay': 6,
@@ -8772,7 +8774,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Pulse and swoop',
         module: 'patch',
-        why: 'Patch LFO WAVE OUT to the MULT input. the square fires the envelope, a steady pulse. Patch a second MULT output to Attenuator INPUT. Patch Attenuator OUTPUT to Oscillator 2 PITCH IN. and flips Oscillator 2 between two notes.',
+        why: 'Patch LFO WAVE OUT to the MULT input. Patch a MULT output to TRIGGER IN: the square fires the envelope, a steady pulse. Patch a second MULT output to Attenuator INPUT. Patch Attenuator OUTPUT to Oscillator 2 PITCH IN: and flips Oscillator 2 between two notes.',
         set: {
           'lfo.rate': 3.6,
           'lfo.wave': 'square',
@@ -9505,7 +9507,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Drop and distort',
         module: 'patch',
-        why: 'Patch + ENV OUT to the MULT input. Patch a MULT output to Oscillator 1 PITCH IN. Patch a second MULT output to Oscillator 2 PITCH IN. feedback into the mixer.',
+        why: 'Patch + ENV OUT to the MULT input. Patch a MULT output to Oscillator 1 PITCH IN. Patch a second MULT output to Oscillator 2 PITCH IN. Patch Mixer OUTPUT to Mixer NOISE IN: feedback into the mixer.',
         set: {
           'mix.noise': 8,
           'env.attack': 0,
@@ -10863,7 +10865,7 @@ export const SOUNDS: SoundSpec[] = [
           'rev.mix': 5,
         },
         notes: {
-          'osc2.wave': 'off a simple ratio, so the partials clash and beat.',
+          'osc2.oct': 'off a simple ratio, so the partials clash and beat.',
         },
         cables: [['j.osc1_out', 'j.osc2_fm']],
         listen: 'a beating, shimmering ring that fades for seconds.',
@@ -10922,7 +10924,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Throb',
         module: 'patch',
-        why: 'in DRONE the LFO sets the level, so it throbs.',
+        why: 'Patch LFO WAVE OUT to VCA AMT IN: in DRONE the LFO sets the level, so it throbs.',
         set: {
           'lfo.rate': 2.4,
           'lfo.wave': 'sine',
@@ -10982,7 +10984,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Cracks',
         module: 'patch',
-        why: 'random jumps of the cutoff, the crackle.',
+        why: 'Patch S/H OUT to CUTOFF IN: random jumps of the cutoff, the crackle.',
         set: {
           'lfo.rate': 3.8,
           'lfo.wave': 'square',
