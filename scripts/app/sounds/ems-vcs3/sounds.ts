@@ -46,7 +46,7 @@ export const SOUNDS: SoundSpec[] = [
           'out2.level': 8,
         },
         notes: {
-          'osc1.ramp': 'the knob marked 2 sets how much reaches row 2, wherever it is pinned.',
+          'osc1.freq': 'the knob marked 2 sets how much reaches row 2, wherever it is pinned.',
           'env.sigLevel': 'the knob marked 12.',
           'env.off':
             'the envelope runs round on its own, so you hear repeated notes without touching a key.',
@@ -135,8 +135,8 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.level': 9,
         },
         notes: {
-          'noise.colour': 'white noise, fairly hot.',
-          'vcf.response': 'a softened, slightly peaky hiss.',
+          'noise.level': 'white noise, fairly hot.',
+          'vcf.freq': 'a softened, slightly peaky hiss.',
           'vcf.level': 'the knob marked 10.',
         },
         unplug: [
@@ -264,7 +264,7 @@ export const SOUNDS: SoundSpec[] = [
           'env.sigLevel': 0,
         },
         notes: {
-          'vcf.level': 'the filter whistles its own sine at about the same pitch.',
+          'vcf.freq': 'the filter whistles its own sine at about the same pitch.',
         },
         unplug: [
           ['r.osc1ramp', 'c.env'],
@@ -376,7 +376,7 @@ export const SOUNDS: SoundSpec[] = [
           'env.sigLevel': 9,
         },
         notes: {
-          'vcf.level': 'a gentle top cut.',
+          'vcf.freq': 'a gentle top cut.',
           'env.off': 'an instant strike, a long ring, starting again after a short rest.',
         },
         unplug: [['r.osc1ramp', 'c.env']],
@@ -467,7 +467,7 @@ export const SOUNDS: SoundSpec[] = [
           'env.sigLevel': 0,
         },
         notes: {
-          'vcf.response': 'just short of oscillating, so it rings sharply.',
+          'vcf.freq': 'just short of oscillating, so it rings sharply.',
         },
         unplug: [
           ['r.osc1ramp', 'c.env'],
@@ -552,7 +552,7 @@ export const SOUNDS: SoundSpec[] = [
           'env.sigLevel': 0,
         },
         notes: {
-          'osc1.ramp': 'mostly sine, a little edge.',
+          'osc1.sine': 'mostly sine, a little edge.',
         },
         unplug: [
           ['r.osc1ramp', 'c.env'],
@@ -835,9 +835,9 @@ export const SOUNDS: SoundSpec[] = [
           'env.sigLevel': 0,
         },
         notes: {
-          'osc2.square':
+          'osc2.freq':
             'almost in tune, so they beat slowly. With the keyboard pinned, the dial sets the pitch of middle C; the riff plays low E, about 82 Hz.',
-          'vcf.level': 'dark, with a ringing edge.',
+          'vcf.freq': 'dark, with a ringing edge.',
         },
         unplug: [['r.osc1ramp', 'c.env']],
         cables: [
@@ -856,7 +856,7 @@ export const SOUNDS: SoundSpec[] = [
           'rev.level': 8,
         },
         notes: {
-          'rev.level': 'mostly dry, with a spring tail.',
+          'rev.mix': 'mostly dry, with a spring tail.',
         },
         unplug: [
           ['r.envsig', 'c.out1'],
@@ -957,7 +957,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.level': 8,
         },
         notes: {
-          'vcf.level': 'muffled, with a little ring.',
+          'vcf.freq': 'muffled, with a little ring.',
         },
         unplug: [
           ['r.envsig', 'c.out1'],
@@ -1053,7 +1053,7 @@ export const SOUNDS: SoundSpec[] = [
           'rev.level': 8,
         },
         notes: {
-          'rev.level': 'more spring than dry.',
+          'rev.mix': 'more spring than dry.',
         },
         unplug: [
           ['r.envsig', 'c.out1'],
@@ -1316,8 +1316,8 @@ export const SOUNDS: SoundSpec[] = [
           'env.sigLevel': 0,
         },
         notes: {
-          'noise.colour': 'slightly dark.',
-          'vcf.response': 'just short of whistling on its own, so the noise howls.',
+          'noise.level': 'slightly dark.',
+          'vcf.freq': 'just short of whistling on its own, so the noise howls.',
         },
         unplug: [
           ['r.osc1ramp', 'c.env'],
@@ -1433,7 +1433,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc2.square': 2.4,
         },
         notes: {
-          'osc2.square': 'just enough voltage to jump a fifth.',
+          'osc2.freq': 'just enough voltage to jump a fifth.',
         },
         cables: [['r.osc2sq', 'c.osc1']],
         listen: 'the blips trilling between two notes a fifth apart.',
@@ -1447,7 +1447,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc3.square': 3.2,
         },
         notes: {
-          'osc3.square': 'an octave.',
+          'osc3.freq': 'an octave.',
         },
         cables: [['r.osc3sq', 'c.osc1']],
         listen: 'the trill jumping up and down an octave, a four-note pattern.',
@@ -1506,7 +1506,7 @@ export const SOUNDS: SoundSpec[] = [
           'env.sigLevel': 7,
         },
         notes: {
-          'osc1.ramp':
+          'osc1.freq':
             'with the keyboard pinned the dial sets middle C, and the riff plays two octaves below it. INPUT LEVEL CHANNEL 1 at 5.',
           'env.off': 'the note holds while the key is down, then stops quickly.',
         },
@@ -2001,7 +2001,7 @@ export const SOUNDS: SoundSpec[] = [
           'rev.level': 8,
         },
         notes: {
-          'rev.level': 'mostly dry, with a spring tail.',
+          'rev.mix': 'mostly dry, with a spring tail.',
         },
         unplug: [
           ['r.envsig', 'c.out1'],
@@ -2096,8 +2096,8 @@ export const SOUNDS: SoundSpec[] = [
           'osc1.ramp': 0,
         },
         notes: {
-          'noise.colour': 'a little brighter than white.',
-          'osc2.square': 'the thud.',
+          'noise.level': 'a little brighter than white.',
+          'osc2.freq': 'the thud.',
         },
         unplug: [['r.in1', 'c.osc1']],
         cables: [
@@ -2237,7 +2237,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.level': 8,
         },
         notes: {
-          'rev.level': 'mostly spring.',
+          'rev.mix': 'mostly spring.',
         },
         unplug: [
           ['r.envsig', 'c.out1'],
@@ -2260,7 +2260,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.response': 6,
         },
         notes: {
-          'vcf.response': 'right at the edge of oscillating.',
+          'vcf.freq': 'right at the edge of oscillating.',
         },
         listen: 'the spring tail turning into a pitched whistle that rings on after each pluck.',
       },
@@ -2326,7 +2326,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc1.ramp': 0,
         },
         notes: {
-          'noise.colour': 'darker than white, more rumble.',
+          'noise.level': 'darker than white, more rumble.',
         },
         unplug: [
           ['r.osc1ramp', 'c.env'],
@@ -2376,7 +2376,7 @@ export const SOUNDS: SoundSpec[] = [
           'out2.pan': 9,
         },
         notes: {
-          'rev.level': 'almost all spring.',
+          'rev.mix': 'almost all spring.',
         },
         unplug: [['r.envsig', 'c.out2']],
         cables: [
@@ -2449,7 +2449,7 @@ export const SOUNDS: SoundSpec[] = [
           'env.sigLevel': 0,
         },
         notes: {
-          'vcf.level': 'just short of oscillating, so each edge of the square rings.',
+          'vcf.freq': 'just short of oscillating, so each edge of the square rings.',
         },
         unplug: [
           ['r.osc1ramp', 'c.env'],
@@ -2473,7 +2473,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc1.ramp': 0,
         },
         notes: {
-          'osc1.sine': 'almost an octave each way.',
+          'osc1.freq': 'almost an octave each way.',
         },
         cables: [['r.osc1sine', 'c.cutoff']],
         listen: 'the blips going up and down in pitch in a regular pattern.',
@@ -2802,7 +2802,7 @@ export const SOUNDS: SoundSpec[] = [
           'noise.colour': 7,
         },
         notes: {
-          'noise.colour': 'thin and hissy.',
+          'noise.level': 'thin and hissy.',
         },
         cables: [['r.noise', 'c.env']],
         listen: 'a crisper attack on each tom.',
@@ -2878,7 +2878,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.level': 10,
         },
         notes: {
-          'noise.colour': 'the darkest noise has the most low movement in it.',
+          'noise.level': 'the darkest noise has the most low movement in it.',
         },
         cables: [['r.noise', 'c.vcf']],
         listen: 'no change yet. Row 10 is not pinned.',
@@ -2968,7 +2968,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.level': 8,
         },
         notes: {
-          'osc2.shape': 'a square.',
+          'osc2.freq': 'a square.',
           'in.ch1': 'both oscillators play in tune from the keys.',
         },
         unplug: [['r.osc1ramp', 'c.env']],
@@ -3199,7 +3199,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc1.ramp': 0,
         },
         notes: {
-          'osc1.freq': 'a pure sine.',
+          'osc1.shape': 'a pure sine.',
           'osc1.ramp': 'the Default patch’s sawtooth is not used.',
         },
         unplug: [['r.osc1ramp', 'c.env']],
@@ -3745,7 +3745,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.level': 8,
         },
         notes: {
-          'vcf.level': 'the top softened.',
+          'vcf.freq': 'the top softened.',
         },
         cables: [['r.ring', 'c.vcf']],
       },
@@ -4372,7 +4372,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.level': 7,
         },
         notes: {
-          'vcf.response': 'each click rings, LEVEL 7 · 1 V.',
+          'vcf.freq': 'each click rings, LEVEL 7 · 1 V.',
         },
         cables: [
           ['r.vcf', 'c.out1'],
@@ -5168,7 +5168,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc1.ramp': 0,
         },
         notes: {
-          'osc1.freq': 'a sine with a little edge.',
+          'osc1.shape': 'a sine with a little edge.',
           'osc1.ramp': 'the Default patch’s sawtooth is not used.',
         },
         unplug: [['r.osc1ramp', 'c.env']],
@@ -5833,7 +5833,7 @@ export const SOUNDS: SoundSpec[] = [
           'rev.level': 8,
         },
         notes: {
-          'rev.level': 'mostly dry.',
+          'rev.mix': 'mostly dry.',
         },
         unplug: [
           ['r.envsig', 'c.out1'],
@@ -6192,7 +6192,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'noise.colour': 'thin, hissy noise.',
-          'vcf.response': 'just short of oscillation.',
+          'vcf.freq': 'just short of oscillation.',
           'in.ch1':
             'the filter moves an octave per 0.2 V, so it needs less of the keyboard than the oscillators to play in tune.',
           'osc1.ramp': 'the Default patch’s sawtooth is not used.',
@@ -6298,8 +6298,8 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.level': 7,
         },
         notes: {
-          'osc2.shape': 'the triangle leaning into a ramp.',
-          'vcf.response': 'a peak around 650 Hz, an open vowel.',
+          'osc2.freq': 'the triangle leaning into a ramp.',
+          'vcf.freq': 'a peak around 650 Hz, an open vowel.',
         },
         unplug: [['r.osc1ramp', 'c.env']],
         cables: [
@@ -6651,8 +6651,8 @@ export const SOUNDS: SoundSpec[] = [
           'out2.filter': 6.5,
         },
         notes: {
-          'out2.filter':
-            'darker on the left. OUTPUT FILTER CHANNEL 2 at 6.5 · bass cut: thinner on the right.',
+          'out2.filter': 'thinner on the right.',
+          'out1.filter': 'darker on the left.',
         },
         listen: 'the low body of the drone on the left and its airy top on the right.',
       },
@@ -6985,8 +6985,8 @@ export const SOUNDS: SoundSpec[] = [
           'osc3.shape': 5,
         },
         notes: {
-          'osc3.freq':
-            'one cycle every twelve seconds. Oscillator 3 triangle LEVEL 10 · 1.5 V, SHAPE 5: the MIX swings from about a quarter to nearly all spring.',
+          'osc3.tri': 'the MIX swings from about a quarter to nearly all spring.',
+          'osc3.freq': 'one cycle every twelve seconds.',
         },
         cables: [['r.osc3tri', 'c.revMix']],
         listen: 'the pad slowly drawing near and then retreating into a vast space.',
@@ -7139,7 +7139,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc1.ramp': 0,
         },
         notes: {
-          'vcf.response': 'the filter sings on its own.',
+          'vcf.freq': 'the filter sings on its own.',
           'osc1.ramp': 'the Default patch’s sawtooth is not used.',
         },
         unplug: [
@@ -7295,8 +7295,8 @@ export const SOUNDS: SoundSpec[] = [
           'osc3.shape': 5,
         },
         notes: {
-          'osc3.freq':
-            'one cycle every twelve seconds. Oscillator 3 triangle LEVEL 4 · 0.2 V, SHAPE 5: almost an octave either way.',
+          'osc3.tri': 'almost an octave either way.',
+          'osc3.freq': 'one cycle every twelve seconds.',
         },
         cables: [['r.osc3tri', 'c.cutoff']],
         listen: 'the tone gliding slowly up and down like something calling from under the ocean.',
@@ -7402,8 +7402,8 @@ export const SOUNDS: SoundSpec[] = [
           'osc3.shape': 5,
         },
         notes: {
-          'osc3.freq':
-            'one cycle every twenty seconds. Oscillator 3 triangle LEVEL 3 · 0.1 V, SHAPE 5: a few semitones either way.',
+          'osc3.tri': 'a few semitones either way.',
+          'osc3.freq': 'one cycle every twenty seconds.',
         },
         cables: [['r.osc3tri', 'c.osc2']],
         listen: 'the halo slowly souring into a clang and resolving back into a pure fifth.',
@@ -7463,7 +7463,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc1.ramp': 0,
         },
         notes: {
-          'osc1.freq': 'just off centre, a few soft harmonics.',
+          'osc1.shape': 'just off centre, a few soft harmonics.',
           'osc1.ramp': 'the Default patch’s sawtooth is not used.',
         },
         unplug: [['r.osc1ramp', 'c.env']],
@@ -7576,7 +7576,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc1.ramp': 0,
         },
         notes: {
-          'vcf.response': 'a gentle ring.',
+          'vcf.freq': 'a gentle ring.',
           'osc1.ramp': 'the Default patch’s sawtooth is not used.',
         },
         unplug: [['r.osc1ramp', 'c.env']],
@@ -8274,8 +8274,8 @@ export const SOUNDS: SoundSpec[] = [
           'osc3.shape': 5,
         },
         notes: {
-          'osc3.freq':
-            'one breath every five seconds. Oscillator 3 triangle LEVEL 6 · 0.5 V, SHAPE 5: DECAY from about half to about twice the knob.',
+          'osc3.tri': 'DECAY from about half to about twice the knob.',
+          'osc3.freq': 'one breath every five seconds.',
         },
         cables: [['r.osc3tri', 'c.decay']],
         listen:
@@ -8354,7 +8354,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.level': 7,
         },
         notes: {
-          'vcf.response': 'a peak around 800 Hz.',
+          'vcf.freq': 'a peak around 800 Hz.',
         },
         unplug: [['r.osc1ramp', 'c.env']],
         cables: [
@@ -8785,8 +8785,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.level': 7,
         },
         notes: {
-          'osc2.shape':
-            'a slightly narrowed square. INPUT LEVEL CHANNEL 1 at 5 · 1 semitone per key.',
+          'osc2.freq': 'a slightly narrowed square.',
         },
         unplug: [['r.osc1ramp', 'c.env']],
         cables: [
@@ -9006,8 +9005,8 @@ export const SOUNDS: SoundSpec[] = [
           'osc1.ramp': 0,
         },
         notes: {
-          'osc2.shape':
-            'folded a little. Oscillator 2 FREQUENCY 6 · 262 Hz, triangle LEVEL 6 · 0.5 V, SHAPE 5. INPUT LEVEL CHANNEL 1 at 5 · 1 semitone per key.',
+          'osc1.freq':
+            'folded a little. Oscillator 2 FREQUENCY 6 · 262 Hz, triangle LEVEL 6 · 0.5 V, SHAPE 5.',
           'osc1.ramp': 'the Default patch’s sawtooth is not used.',
         },
         unplug: [['r.osc1ramp', 'c.env']],
@@ -9456,8 +9455,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc1.ramp': 0,
         },
         notes: {
-          'osc2.shape':
-            'an even square, odd harmonics only. INPUT LEVEL CHANNEL 1 at 5 · 1 semitone per key.',
+          'osc2.freq': 'an even square, odd harmonics only.',
           'osc1.ramp': 'the Default patch’s sawtooth is not used.',
         },
         unplug: [
@@ -9570,7 +9568,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc1.ramp': 0,
         },
         notes: {
-          'osc2.shape': 'an even square. INPUT LEVEL CHANNEL 1 at 5 · 1 semitone per key.',
+          'osc2.freq': 'an even square.',
           'osc1.ramp': 'the Default patch’s sawtooth is not used.',
         },
         unplug: [
@@ -9694,7 +9692,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.level': 8,
         },
         notes: {
-          'vcf.response': 'a peak around 1 kHz.',
+          'vcf.freq': 'a peak around 1 kHz.',
         },
         unplug: [
           ['r.osc1ramp', 'c.env'],
@@ -9738,8 +9736,8 @@ export const SOUNDS: SoundSpec[] = [
           'out2.pan': 7,
         },
         notes: {
-          'osc2.freq':
-            'the A two octaves below the chanter. Oscillator 2 triangle LEVEL 5 · 0.4 V, SHAPE 8: leaning into a ramp, for a reedy buzz.',
+          'osc2.shape': 'leaning into a ramp, for a reedy buzz.',
+          'osc2.freq': 'the A two octaves below the chanter.',
         },
         cables: [['r.osc2tri', 'c.out2']],
         listen: 'a steady, buzzing drone on the right under every note of the tune.',
@@ -9921,9 +9919,8 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.level': 6,
         },
         notes: {
-          'osc2.shape':
-            'a narrow pulse. Oscillator 1 FREQUENCY 6 · 262 Hz, ramp LEVEL 3 · 0.2 V. INPUT LEVEL CHANNEL 1 at 5 · 1 semitone per key.',
-          'vcf.response': 'a sharp peak around 1.5 kHz.',
+          'osc2.freq': 'a narrow pulse. Oscillator 1 FREQUENCY 6 · 262 Hz, ramp LEVEL 3 · 0.2 V.',
+          'vcf.freq': 'a sharp peak around 1.5 kHz.',
         },
         unplug: [['r.osc1ramp', 'c.env']],
         cables: [
@@ -10251,7 +10248,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.level': 8,
         },
         notes: {
-          'vcf.response': 'a woody ring.',
+          'vcf.freq': 'a woody ring.',
         },
         unplug: [['r.osc1ramp', 'c.env']],
         cables: [
@@ -10462,8 +10459,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.level': 8,
         },
         notes: {
-          'osc2.shape':
-            'a narrow pulse. Oscillator 1 FREQUENCY 6 · 262 Hz, ramp LEVEL 3 · 0.2 V. INPUT LEVEL CHANNEL 1 at 5 · 1 semitone per key.',
+          'osc2.freq': 'a narrow pulse. Oscillator 1 FREQUENCY 6 · 262 Hz, ramp LEVEL 3 · 0.2 V.',
         },
         unplug: [['r.osc1ramp', 'c.env']],
         cables: [
@@ -10589,8 +10585,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc1.ramp': 0,
         },
         notes: {
-          'osc1.shape':
-            'folded nearly to a rectified wave. INPUT LEVEL CHANNEL 1 at 5 · 1 semitone per key.',
+          'osc1.freq': 'folded nearly to a rectified wave.',
           'osc1.ramp': 'the Default patch’s sawtooth is not used.',
         },
         unplug: [['r.osc1ramp', 'c.env']],
@@ -10813,7 +10808,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc1.ramp': 0,
         },
         notes: {
-          'vcf.response': 'a woody knock.',
+          'vcf.freq': 'a woody knock.',
           'osc1.ramp': 'the Default patch’s sawtooth is not used.',
         },
         unplug: [['r.osc1ramp', 'c.env']],
@@ -11035,7 +11030,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc1.ramp': 0,
         },
         notes: {
-          'osc2.shape': 'about 1% sharp. INPUT LEVEL CHANNEL 1 at 5 · 1 semitone per key.',
+          'osc2.freq': 'about 1% sharp.',
           'osc1.ramp': 'the Default patch’s sawtooth is not used.',
         },
         unplug: [['r.osc1ramp', 'c.env']],
@@ -11487,7 +11482,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc1.freq':
-            'the C two octaves below middle C plays about 45 Hz. Oscillator 1 sine LEVEL 7 · 0.7 V, SHAPE 5. INPUT LEVEL CHANNEL 1 at 5 · 1 semitone per key.',
+            'the C two octaves below middle C plays about 45 Hz. Oscillator 1 sine LEVEL 7 · 0.7 V, SHAPE 5.',
           'osc1.ramp': 'the Default patch’s sawtooth is not used.',
         },
         unplug: [['r.osc1ramp', 'c.env']],
@@ -12025,7 +12020,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc1.ramp': 0,
         },
         notes: {
-          'osc1.shape': 'a few soft harmonics. INPUT LEVEL CHANNEL 1 at 5 · 1 semitone per key.',
+          'osc1.freq': 'a few soft harmonics.',
           'osc1.ramp': 'the Default patch’s sawtooth is not used.',
         },
         unplug: [['r.osc1ramp', 'c.env']],
@@ -12569,8 +12564,8 @@ export const SOUNDS: SoundSpec[] = [
           'osc3.shape': 5,
         },
         notes: {
-          'osc3.freq':
-            'just under one cycle a second. Oscillator 3 square LEVEL 3 · 0.2 V, SHAPE 5: the drums about ten semitones apart.',
+          'osc3.square': 'the drums about ten semitones apart.',
+          'osc3.freq': 'just under one cycle a second.',
         },
         cables: [['r.osc3sq', 'c.osc1']],
         listen:
@@ -12754,7 +12749,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'osc2.shape': 'a narrow, buzzing pulse.',
           'in.ch1': 'turned right down, so a key moves the pitch only a fraction of a semitone.',
-          'vcf.level': 'one formant.',
+          'vcf.freq': 'one formant.',
           'osc1.ramp': 'the Default patch’s sawtooth is not used.',
         },
         unplug: [
@@ -12904,8 +12899,8 @@ export const SOUNDS: SoundSpec[] = [
           'osc3.shape': 7,
         },
         notes: {
-          'osc3.freq':
-            'about two heaves every three seconds. triangle LEVEL 5 · 0.4 V, SHAPE 7: a slow rise and a quicker fall.',
+          'osc3.shape': 'a slow rise and a quicker fall.',
+          'osc3.freq': 'about two heaves every three seconds.',
         },
         cables: [
           ['r.osc3tri', 'c.cutoff'],
@@ -13170,9 +13165,6 @@ export const SOUNDS: SoundSpec[] = [
           'env.sigLevel': 6,
           'out1.pan': 2,
         },
-        notes: {
-          'env.off': 'PAN CHANNEL 1 at 2 · left of centre.',
-        },
         unplug: [
           ['r.osc1ramp', 'c.env'],
           ['r.envsig', 'c.out2'],
@@ -13195,8 +13187,8 @@ export const SOUNDS: SoundSpec[] = [
           'osc3.shape': 9.5,
         },
         notes: {
-          'osc3.freq':
-            'a little over once a second. triangle LEVEL 5 · 0.4 V, SHAPE 9.5: a slow climb and a sudden drop.',
+          'osc3.shape': 'a slow climb and a sudden drop.',
+          'osc3.freq': 'a little over once a second.',
         },
         cables: [['r.osc3tri', 'c.osc1']],
         listen: 'the tone whooping up nearly an octave, again and again.',
@@ -13214,8 +13206,7 @@ export const SOUNDS: SoundSpec[] = [
           'out2.pan': 8,
         },
         notes: {
-          'out2.level':
-            'shut, so only Oscillator 3’s square opens it. PAN CHANNEL 2 at 8 · right of centre.',
+          'out2.level': 'shut, so only Oscillator 3’s square opens it.',
         },
         cables: [
           ['r.osc2sq', 'c.out2'],
@@ -13373,8 +13364,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc1.ramp': 0,
         },
         notes: {
-          'osc1.shape':
-            'a pure sine with a hint of edge. INPUT LEVEL CHANNEL 1 at 5 · 1 semitone per key.',
+          'osc1.freq': 'a pure sine with a hint of edge.',
           'osc1.ramp': 'the Default patch’s sawtooth is not used.',
         },
         unplug: [['r.osc1ramp', 'c.env']],
@@ -13619,7 +13609,7 @@ export const SOUNDS: SoundSpec[] = [
           'out1.pan': 3,
         },
         notes: {
-          'env.off': 'about three chuffs a second. PAN CHANNEL 1 at 3 · left of centre.',
+          'env.off': 'about three chuffs a second.',
         },
         cables: [
           ['r.vcf', 'c.env'],
@@ -13835,8 +13825,8 @@ export const SOUNDS: SoundSpec[] = [
           'out2.level': 5.5,
         },
         notes: {
-          'osc3.freq':
-            'about nine times a second. square LEVEL 7 · 1 V, SHAPE 3: short open, long shut.',
+          'osc3.shape': 'short open, long shut.',
+          'osc3.freq': 'about nine times a second.',
         },
         cables: [
           ['r.osc3sq', 'c.lvl1'],
@@ -14124,7 +14114,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc1.shape': 'about 4 kHz, a little edged.',
-          'env.off': 'a trill. PAN CHANNEL 1 at 2 · left of centre.',
+          'env.off': 'a trill.',
           'osc1.ramp': 'the Default patch’s sawtooth is not used.',
         },
         unplug: [
@@ -14357,9 +14347,6 @@ export const SOUNDS: SoundSpec[] = [
           'env.sigLevel': 6,
           'out1.pan': 2,
         },
-        notes: {
-          'env.off': 'PAN CHANNEL 1 at 2 · left of centre.',
-        },
         cables: [
           ['r.osc1sine', 'c.env'],
           ['r.osc2tri', 'c.env'],
@@ -14426,8 +14413,7 @@ export const SOUNDS: SoundSpec[] = [
           'osc1.ramp': 0,
         },
         notes: {
-          'osc2.freq':
-            'about 1.9 kHz. Oscillator 2 triangle LEVEL 5 · 0.4 V, SHAPE 5. PAN CHANNEL 2 at 10 · right.',
+          'osc2.freq': 'about 1.9 kHz. Oscillator 2 triangle LEVEL 5 · 0.4 V, SHAPE 5.',
           'osc1.ramp': 'the Default patch’s sawtooth is not used.',
         },
         unplug: [
@@ -14455,7 +14441,6 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'osc1.freq': 'about 2.1 kHz. Oscillator 1 sine LEVEL 5 · 0.4 V, SHAPE 5.',
-          'env.off': 'PAN CHANNEL 1 at 0 · left.',
         },
         cables: [
           ['r.osc1sine', 'c.env'],
@@ -14553,9 +14538,9 @@ export const SOUNDS: SoundSpec[] = [
           'env.sigLevel': 10,
         },
         notes: {
-          'rev.mix':
-            'mostly spring. Reverb LEVEL 3.5 · 0.2 V: low, because this is also the loop’s gain.',
-          'env.off': 'Envelope SIGNAL LEVEL 10 · 2.5 V: full, to make up for it.',
+          'rev.level': 'low, because this is also the loop’s gain.',
+          'rev.mix': 'mostly spring.',
+          'env.sigLevel': 'full, to make up for it.',
         },
         cables: [
           ['r.vcf', 'c.rev'],
@@ -14991,8 +14976,8 @@ export const SOUNDS: SoundSpec[] = [
           'osc3.shape': 8,
         },
         notes: {
-          'osc3.freq':
-            'a breath every two seconds. triangle LEVEL 5 · 0.4 V, SHAPE 8: a slow rise and a quick fall.',
+          'osc3.shape': 'a slow rise and a quick fall.',
+          'osc3.freq': 'a breath every two seconds.',
         },
         cables: [
           ['r.osc3tri', 'c.decay'],
@@ -15059,9 +15044,6 @@ export const SOUNDS: SoundSpec[] = [
           'env.sigLevel': 6,
           'out1.pan': 2,
         },
-        notes: {
-          'env.off': 'PAN CHANNEL 1 at 2 · left of centre.',
-        },
         unplug: [
           ['r.osc1ramp', 'c.env'],
           ['r.envsig', 'c.out2'],
@@ -15085,8 +15067,7 @@ export const SOUNDS: SoundSpec[] = [
           'out2.pan': 8,
         },
         notes: {
-          'osc2.freq':
-            'a low D. Oscillator 2 square LEVEL 5 · 0.5 V, SHAPE 6. PAN CHANNEL 2 at 8 · right of centre.',
+          'osc2.freq': 'a low D. Oscillator 2 square LEVEL 5 · 0.5 V, SHAPE 6.',
         },
         cables: [['r.osc2sq', 'c.out2']],
         listen: 'a buzzing drone on the right that never stops.',
@@ -15603,8 +15584,7 @@ export const SOUNDS: SoundSpec[] = [
           'out2.pan': 7,
         },
         notes: {
-          'osc3.freq':
-            'about twelve cycles a second. square LEVEL 5 · 0.5 V, SHAPE 2. PAN CHANNEL 2 at 7 · right of centre.',
+          'osc3.freq': 'about twelve cycles a second. square LEVEL 5 · 0.5 V, SHAPE 2.',
         },
         cables: [['r.osc3sq', 'c.out2']],
         listen: 'a dry, buzzing click train on the right.',
@@ -15807,7 +15787,7 @@ export const SOUNDS: SoundSpec[] = [
           'rev.level': 5,
         },
         notes: {
-          'rev.level': 'no higher, because it will also be the loop’s gain.',
+          'rev.mix': 'no higher, because it will also be the loop’s gain.',
         },
         unplug: [
           ['r.vcf', 'c.out1'],

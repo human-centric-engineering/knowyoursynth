@@ -27,7 +27,7 @@
         {
           "title": "Envelope into Gate 1",
           "module": "env",
-          "why": "Patch an orange envelope jack into the black LEVEL 1 jack, and raise LEVEL 1’s processing slider so the envelope gets through. Cord. Gate 1 LEVEL processing 10, LEVEL offset 0.\n- Gate 1 LEVEL processing 10 · 100%: the gate is shut until the envelope opens it.\n- Gate 1 LEVEL 0 · 0%\n- Envelope TRIGGER SOURCE keyboard\n- Envelope MODE SELECT sustained: it rises when you touch a key and holds while you hold it.\n- Envelope attack 9 · 7 ms\n- Envelope decay 6 · 200 ms\n- Patch envelope 3 to LEVEL 1 input\n- Listen for: a note on each key that stops when you let go, with a soft tail.",
+          "why": "Patch an orange envelope jack into the black LEVEL 1 jack, and raise LEVEL 1’s processing slider so the envelope gets through. Cord. Gate 1 LEVEL processing 10, LEVEL offset 0.\n- Gate 1 LEVEL processing 10 · 100%: the gate is shut until the envelope opens it.\n- Gate 1 LEVEL 0 · 0%\n- Envelope TRIGGER SOURCE keyboard: it rises when you touch a key and holds while you hold it.\n- Envelope MODE SELECT sustained\n- Envelope attack 9 · 7 ms\n- Envelope decay 6 · 200 ms\n- Patch envelope 3 to LEVEL 1 input\n- Listen for: a note on each key that stops when you let go, with a soft tail.",
           "set": {
             "lpg1.levelCv": 10,
             "lpg1.level": 0,
@@ -1907,7 +1907,7 @@
         {
           "title": "A clocked sequence",
           "module": "lfo",
-          "why": "The pulser clocks the sequencer and fires the envelope; the sequencer plays the tune on PITCH. Cord.\n- Pulser TRIGGER SOURCE self: self, Pulser mode: trans, PERIOD 6.3 · 150 ms: sixteenths at 100.\n- Pulser mode trans\n- PERIOD 6.28 · 150 ms\n- Sequencer TRIGGER SOURCE pulser: pulser, Sequencer STAGES: 4. Sequencer level 1 at 0, level 2 at 7, level 3 at 3, level 4 at 10. PITCH processing 2.5 · 10 st full scale: a slider step is one semitone.\n- Sequencer STAGES 4\n- Sequencer level 1 0\n- Sequencer level 2 7\n- Sequencer level 3 3\n- Sequencer level 4 10\n- PITCH processing 2.5 · 10 st full scale\n- Envelope TRIGGER SOURCE pulser: pulser, Envelope MODE SELECT: transient, attack 10 · 2 ms, sustain 9 · 7 ms, decay 6.3 · 150 ms.\n- Envelope MODE SELECT transient\n- Envelope attack 10 · 2 ms\n- Envelope sustain 9 · 7 ms\n- Envelope decay 6.3 · 150 ms\n- Patch sequencer 1 to PITCH input\n- Listen for: a fast four-note square-wave figure.",
+          "why": "The pulser clocks the sequencer and fires the envelope; the sequencer plays the tune on PITCH. Cord.\n- Pulser TRIGGER SOURCE self: self, Pulser mode: trans, PERIOD 6.3 · 150 ms: sixteenths at 100.\n- Pulser mode trans\n- PERIOD 6.28 · 150 ms\n- Sequencer TRIGGER SOURCE pulser: pulser, Sequencer STAGES: 4. Sequencer level 1 at 0, level 2 at 7, level 3 at 3, level 4 at 10.\n- Sequencer STAGES 4\n- Sequencer level 1 0\n- Sequencer level 2 7\n- Sequencer level 3 3\n- Sequencer level 4 10\n- PITCH processing 2.5 · 10 st full scale: a slider step is one semitone.\n- Envelope TRIGGER SOURCE pulser: pulser, Envelope MODE SELECT: transient, attack 10 · 2 ms, sustain 9 · 7 ms, decay 6.3 · 150 ms.\n- Envelope MODE SELECT transient\n- Envelope attack 10 · 2 ms\n- Envelope sustain 9 · 7 ms\n- Envelope decay 6.3 · 150 ms\n- Patch sequencer 1 to PITCH input\n- Listen for: a fast four-note square-wave figure.",
           "set": {
             "pulser.trig": "self",
             "pulser.mode": "trans",
@@ -4418,7 +4418,7 @@
         {
           "title": "Wow and chance",
           "module": "lfo",
-          "why": "A slow FM wow, and random 1 into PITCH, new on each touch. Cord.\n- Modulation oscillator range low: low, Modulation oscillator KEYBOARD: off, Modulation oscillator FREQUENCY 2 · 1.00 Hz, Modulation oscillator waveshape: triangle, Modulation oscillator modulation: f.m. osc., Modulation (index) 1.5 · index 0.15.\n- Modulation oscillator KEYBOARD off\n- Modulation oscillator FREQUENCY 2 · 1.00 Hz (low) / 88 Hz (high)\n- Modulation oscillator waveshape Triangle\n- Modulation oscillator modulation f.m. osc.\n- Modulation (index) 1.5 · index 0.15\n- Random TRIGGER SOURCE keybd: keybd. PITCH processing 0.3 · 1.2 st full scale: up to about a semitone.\n- PITCH processing 0.3 · 1.2 st full scale\n- Patch random 1 to PITCH input\n- Listen for: a slow sway, and notes landing a little out of tune.",
+          "why": "A slow FM wow, and random 1 into PITCH, new on each touch. Cord.\n- Modulation oscillator range low: low, Modulation oscillator KEYBOARD: off, Modulation oscillator FREQUENCY 2 · 1.00 Hz, Modulation oscillator waveshape: triangle, Modulation oscillator modulation: f.m. osc., Modulation (index) 1.5 · index 0.15.\n- Modulation oscillator KEYBOARD off\n- Modulation oscillator FREQUENCY 2 · 1.00 Hz (low) / 88 Hz (high)\n- Modulation oscillator waveshape Triangle\n- Modulation oscillator modulation f.m. osc.\n- Modulation (index) 1.5 · index 0.15\n- Random TRIGGER SOURCE keybd\n- PITCH processing 0.3 · 1.2 st full scale: up to about a semitone.\n- Patch random 1 to PITCH input\n- Listen for: a slow sway, and notes landing a little out of tune.",
           "set": {
             "mosc.range": "low",
             "mosc.kbd": false,

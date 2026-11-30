@@ -127,7 +127,7 @@ export const SOUNDS: SoundSpec[] = [
             'the pitch slides between notes like a string bend. Longer slides sound lazier; shorter ones tighter.',
           'lfo.speed':
             'the LFO (low-frequency oscillator, a slow wave for modulation) is pre-wired to VCO 1’s pitch. VCO 2 follows because it is synced. Keep it low; above 4 it becomes a siren.',
-          'rev.right': 'a little of the spring reverb, which puts the lead in a room.',
+          'rev.left': 'a little of the spring reverb, which puts the lead in a room.',
         },
         listen:
           'slides between notes played legato, and a gentle wobble on long notes. Play a fast run to hear the glide smear it.',
@@ -269,7 +269,7 @@ export const SOUNDS: SoundSpec[] = [
           'rev.right': 1.5,
         },
         notes: {
-          'rev.right': 'low levels of the spring reverb. In this app both sliders add together.',
+          'rev.left': 'low levels of the spring reverb. In this app both sliders add together.',
         },
         listen:
           'a short, metallic tail after each blip. Push both sliders up to hear the spring rattle.',
@@ -405,7 +405,7 @@ export const SOUNDS: SoundSpec[] = [
           'rev.right': 5,
         },
         notes: {
-          'rev.right':
+          'rev.left':
             'half of each reverb channel. In this app the two add together, so this is a lot of reverb.',
         },
         listen:
@@ -538,7 +538,7 @@ export const SOUNDS: SoundSpec[] = [
             'pitch slides between notes. Short enough to stay in time, long enough to hear.',
           'lfo.speed':
             'the LFO (low-frequency oscillator) is pre-wired to VCO 1’s pitch only. FM is ARP’s name for pitch input. VCO 2 has none, so it also shimmers against VCO 1.',
-          'rev.right': 'a little spring reverb for room.',
+          'rev.left': 'a little spring reverb for room.',
         },
         listen:
           'slides between notes and a gentle wobble. Switch PORTAMENTO off to hear the notes jump.',
@@ -793,7 +793,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcf.res': 'almost wide open, with a little edge.',
           'vcf.kbd': 'full key tracking, so the brightness follows the keys exactly.',
-          'rev.right': 'plenty of spring reverb. With both up further it becomes a church.',
+          'rev.left': 'plenty of spring reverb. With both up further it becomes a church.',
         },
         listen: 'a brighter, more shimmering bell with a tail. Lower CUTOFF to hear it go dull.',
       },
@@ -925,7 +925,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'adsr.s':
             'the ADSR (attack, decay, sustain, release envelope) opens the VCA (voltage-controlled amplifier) fully and holds it, so the note stays at full level.',
-          'rev.right': 'spring reverb smears each step into the next.',
+          'rev.left': 'spring reverb smears each step into the next.',
         },
         listen:
           'a steady level under the stepping. Pull the reverb down to hear the steps dry and separate.',
@@ -1048,7 +1048,7 @@ export const SOUNDS: SoundSpec[] = [
           'rev.right': 3,
         },
         notes: {
-          'rev.right': 'the spring’s metallic tail sits behind each zap.',
+          'rev.left': 'the spring’s metallic tail sits behind each zap.',
         },
         listen: 'a “twang” after each shot. Push both sliders higher for a cavern.',
       },
@@ -1322,7 +1322,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'porta.amount': 'a quick slide. Each voice slides from its own last note.',
-          'rev.right': 'a little spring reverb.',
+          'rev.left': 'a little spring reverb.',
         },
         listen:
           'both notes sliding when you move a pair of keys. Switch PORTAMENTO off to hear them jump.',
@@ -1450,7 +1450,7 @@ export const SOUNDS: SoundSpec[] = [
           'rev.right': 2.5,
         },
         notes: {
-          'rev.right': 'some spring tail behind each hop.',
+          'rev.left': 'some spring tail behind each hop.',
         },
         listen: 'the two notes overlapping a little.',
       },
@@ -1587,7 +1587,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'porta.amount': 'a quick slide between notes.',
-          'rev.right': 'spring reverb around the lead.',
+          'rev.left': 'spring reverb around the lead.',
         },
         listen: 'small slides between legato notes and a tail behind each one.',
       },
@@ -1717,7 +1717,7 @@ export const SOUNDS: SoundSpec[] = [
           'rev.right': 2,
         },
         notes: {
-          'rev.right': 'a short spring tail behind each blip.',
+          'rev.left': 'a short spring tail behind each blip.',
         },
         listen: 'the blips joining up a little. Pull both to 0 to hear them dry.',
       },
@@ -1956,7 +1956,7 @@ export const SOUNDS: SoundSpec[] = [
           'rev.right': 8,
         },
         notes: {
-          'rev.right': 'at this level the reverb is as loud as the drips.',
+          'rev.left': 'at this level the reverb is as loud as the drips.',
         },
         listen:
           'each drop splashing and rattling in the spring. Pull both down to 2 to hear how dry the drips are.',
@@ -2077,7 +2077,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.adsr':
             'the filter rests dark and the ADSR opens it on each strike, so each hit starts bright.',
           'vcf.res': 'a slight edge.',
-          'rev.right': 'spring reverb behind each hit.',
+          'rev.left': 'spring reverb behind each hit.',
         },
         listen: 'metallic strikes that fade. Sweep DECAY to change the length of each hit.',
       },
@@ -2225,7 +2225,7 @@ export const SOUNDS: SoundSpec[] = [
             'a short slide. Small amounts read as expression; large ones as an effect.',
           'kbd.trig':
             'ARP’s name for legato. Overlapping notes slide on one envelope; notes with a gap start again with a fresh quack.',
-          'rev.right': 'a hint of spring.',
+          'rev.left': 'a hint of spring.',
         },
         listen:
           'play one pair of notes overlapped and one detached. The first slurs, the second quacks twice.',
@@ -2799,7 +2799,7 @@ export const SOUNDS: SoundSpec[] = [
           'rev.right': 1.5,
         },
         notes: {
-          'rev.right': 'a little spring reverb.',
+          'rev.left': 'a little spring reverb.',
         },
         listen: 'a faint tail. More than this and the gaps between notes fill in.',
       },
@@ -3061,7 +3061,7 @@ export const SOUNDS: SoundSpec[] = [
           'out.phones': 5.5,
         },
         notes: {
-          'rev.right': 'a lot of spring. On a small speaker it may be most of what you hear.',
+          'rev.left': 'a lot of spring. On a small speaker it may be most of what you hear.',
           'porta.amount': 'a short slide, which a sine makes very obvious.',
           'out.phones': 'headphone level turned down a little from 7.',
         },
@@ -3197,7 +3197,7 @@ export const SOUNDS: SoundSpec[] = [
           'kbd.repeat':
             'a held key re-fires the envelopes at the LFO speed. AUTO keeps going with no key at all.',
           'lfo.speed': 'the speed of both the blips and the hops.',
-          'rev.right': 'spring reverb joins the blips up.',
+          'rev.left': 'spring reverb joins the blips up.',
         },
         listen:
           'hold one key and hear blips jumping up and down in time. Sweep LFO SPEED for the tempo.',
@@ -3314,7 +3314,7 @@ export const SOUNDS: SoundSpec[] = [
           'vp.lag': 5.5,
         },
         notes: {
-          'sh.level':
+          'sh.rate':
             'about one new random value a second, slower than the pulse, so each note settles.',
           'vp.lag': 'how long each slide takes. At 0 the pitch steps; high up it never arrives.',
         },
@@ -3336,7 +3336,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vco1.fmSh':
             'scales the slowed random voltage, how far the pitch wanders. Keep it modest or the line leaves its register.',
-          'rev.right': 'plenty of spring behind the pulses.',
+          'rev.left': 'plenty of spring behind the pulses.',
         },
         listen:
           'the pitch gliding to a new note about once a second while the pulses carry on. Because the two rates do not line up, the pattern takes a long time to repeat.',
@@ -3481,7 +3481,7 @@ export const SOUNDS: SoundSpec[] = [
           'rev.right': 3.5,
         },
         notes: {
-          'rev.right': 'a moderate amount of spring.',
+          'rev.left': 'a moderate amount of spring.',
         },
         listen: 'a tail between plucks while each attack stays sharp.',
       },
@@ -3623,7 +3623,7 @@ export const SOUNDS: SoundSpec[] = [
           'rev.right': 2,
         },
         notes: {
-          'rev.right': 'a small amount of spring.',
+          'rev.left': 'a small amount of spring.',
         },
         listen: 'a short tail after each note.',
       },
@@ -3747,7 +3747,7 @@ export const SOUNDS: SoundSpec[] = [
           'out.phones': 5.5,
         },
         notes: {
-          'rev.right': 'a moderate amount of spring.',
+          'rev.left': 'a moderate amount of spring.',
           'porta.amount': 'a short slide between notes.',
           'out.phones': 'headphone level down a little from 7.',
         },
@@ -3824,7 +3824,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.vco1':
             'VCO (voltage-controlled oscillator) 1 out of the VCF (voltage-controlled filter).',
           'vco2.pw': 'a near-square on the normal setting.',
-          'vcf.vco3': 'only VCO 2 into the filter.',
+          'vcf.vco2': 'only VCO 2 into the filter.',
         },
         listen: 'a plain square tone.',
       },
@@ -4156,7 +4156,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'dark with a clear peak.',
           'vcf.kbd': 'full tracking, so the lower octave is not muffled next to the upper one.',
           'vcf.adsr': 'a small filter bloom on each key press.',
-          'rev.right': 'a little spring.',
+          'rev.left': 'a little spring.',
         },
         listen: 'a sharper edge on each jump. Pull RESONANCE down to hear the steps go plain.',
       },
@@ -4318,7 +4318,7 @@ export const SOUNDS: SoundSpec[] = [
             'the ring modulator at a low level into the VCA. It skips the filter, so it stays bright while the rest is dark.',
           'porta.amount':
             'the pitch slides between notes. Set near the length of a note, the line never quite settles.',
-          'rev.right': 'plenty of spring reverb. The app plays in mono, so the two add together.',
+          'rev.left': 'plenty of spring reverb. The app plays in mono, so the two add together.',
         },
         listen:
           'take RING MOD (VCA) to 0 and back. Without it the lead is smooth; with it a faint, clangy halo sits on top.',
@@ -4465,7 +4465,7 @@ export const SOUNDS: SoundSpec[] = [
           'porta.on': 'the pitch slides from one note to the next instead of jumping.',
           'porta.amount':
             'a very short glide. It joins notes without blurring them; too much and fast runs turn to mush.',
-          'rev.right':
+          'rev.left':
             'a small amount of spring reverb. The app plays in mono, so the two sliders add together.',
         },
         listen:
@@ -4601,7 +4601,7 @@ export const SOUNDS: SoundSpec[] = [
             'vibrato depth. The LFO sine is pre-wired to VCO 1’s pitch; FM means frequency modulation. Above about 3 it turns into a warble.',
           'lfo.speed': 'a quick, singer-like vibrato rate.',
           'porta.amount': 'short slides between notes.',
-          'rev.right':
+          'rev.left':
             'the spring is half the sound. With both down the whistle is suddenly dry and small.',
         },
         listen:
@@ -4737,7 +4737,7 @@ export const SOUNDS: SoundSpec[] = [
           'rev.right': 2.5,
         },
         notes: {
-          'rev.right':
+          'rev.left':
             'a low level of the 2600’s spring reverb. The app plays in mono, so the two sliders add together. Higher pushes the lead back and makes it splashier.',
         },
         listen:
@@ -4876,7 +4876,7 @@ export const SOUNDS: SoundSpec[] = [
           'adsr.s':
             'held notes drop back, so the riff has punch rather than being a wall of metal.',
           'adsr.r': 'a short tail; notes stop cleanly.',
-          'rev.right': 'some spring reverb. The app plays in mono, so the two add together.',
+          'rev.left': 'some spring reverb. The app plays in mono, so the two add together.',
         },
         listen:
           'play a short, repeated riff. Each hit clangs, then drops back. Raise SUS LEVEL and it turns into a sustained sheet of metal.',
@@ -5146,7 +5146,7 @@ export const SOUNDS: SoundSpec[] = [
           'adsr.s':
             'a small drop to a high held level. High sustain makes it a lead; drop it and the same patch becomes a pluck.',
           'adsr.r': 'a short release, so notes stop cleanly.',
-          'rev.right': 'a little spring reverb, summed to mono in this app.',
+          'rev.left': 'a little spring reverb, summed to mono in this app.',
         },
         listen: 'short notes end crisply with a faint spring tail behind them.',
       },
@@ -5284,7 +5284,7 @@ export const SOUNDS: SoundSpec[] = [
             'vibrato depth. The LFO sine is pre-wired to VCO 1’s pitch; FM means frequency modulation. Only VCO 1 moves, so it also varies the drift against VCO 3.',
           'lfo.speed': 'a moderate vibrato rate.',
           'porta.amount': 'the slide between notes. Around a quarter of a note is enough to hear.',
-          'rev.right':
+          'rev.left':
             'the tail that holds the line together. With both down, the notes suddenly sound separate.',
         },
         listen:
@@ -5423,7 +5423,7 @@ export const SOUNDS: SoundSpec[] = [
           'rev.right': 3,
         },
         notes: {
-          'rev.right':
+          'rev.left':
             'a moderate level of the spring reverb, summed to mono in this app. Higher and the stabs start running into each other.',
         },
         listen:
@@ -5551,7 +5551,7 @@ export const SOUNDS: SoundSpec[] = [
           'rev.right': 3,
         },
         notes: {
-          'rev.right':
+          'rev.left':
             'the 2600’s spring reverb, summed to mono in this app. More pushes the section further back.',
         },
         listen:
@@ -5698,7 +5698,7 @@ export const SOUNDS: SoundSpec[] = [
           'adsr.a': 'the bow. Too short and the string is plucked instead.',
           'adsr.r': 'a gentle settle to a high held level.',
           'adsr.d': 'notes fade out over half a second after you let go.',
-          'rev.right': 'plenty of spring, summed to mono in this app.',
+          'rev.left': 'plenty of spring, summed to mono in this app.',
         },
         listen: 'each note swells in and fades away. Play a slow melody and the tails overlap.',
       },
@@ -5828,7 +5828,7 @@ export const SOUNDS: SoundSpec[] = [
           'rev.right': 1.5,
         },
         notes: {
-          'rev.right':
+          'rev.left':
             'just a touch of spring, summed to mono in this app. More and the spikes blur and the part moves back in the mix.',
         },
         listen:
@@ -5962,7 +5962,7 @@ export const SOUNDS: SoundSpec[] = [
           'vco1.fmLfo':
             'a small vibrato. FM means frequency modulation, here the LFO sine moving VCO 1’s pitch. Only VCO 1 is pre-wired, so VCO 2 and VCO 3 stay steady. Small amounts only.',
           'lfo.speed': 'a moderate vibrato rate.',
-          'rev.right': 'some spring, summed to mono in this app.',
+          'rev.left': 'some spring, summed to mono in this app.',
         },
         listen:
           'a slight wobble, a little chorus-like because only VCO 1 moves, and a short room tail when you let go.',
@@ -6086,7 +6086,7 @@ export const SOUNDS: SoundSpec[] = [
           'vco1.fmLfo':
             'vibrato depth. FM means frequency modulation, here the LFO sine moving VCO 1’s pitch. Reed players use less than you think.',
           'lfo.speed': 'a natural vibrato rate.',
-          'rev.right': 'moderate spring, summed to mono in this app.',
+          'rev.left': 'moderate spring, summed to mono in this app.',
         },
         listen:
           'on a long note the pitch wavers just enough to sound played. Raise LFO (FM) to 4 and it becomes a synth again.',
@@ -6232,7 +6232,7 @@ export const SOUNDS: SoundSpec[] = [
           'adsr.a': 'the note, and with it the wah, opens at once.',
           'adsr.s': 'the drop after the peak closes the wah part of the way.',
           'adsr.r': 'a short end.',
-          'rev.right': 'a little spring, summed to mono in this app.',
+          'rev.left': 'a little spring, summed to mono in this app.',
         },
         listen:
           'sweep DECAY TIME while playing. Longer decays give a slower, lazier “wow”; a lower SUS LEVEL closes it further on held notes.',
@@ -6381,7 +6381,7 @@ export const SOUNDS: SoundSpec[] = [
           'adsr.a': 'notes fade in.',
           'adsr.s': 'a slow sink to a lower held level.',
           'adsr.r': 'notes hang for seconds after you let go.',
-          'rev.right': 'the size of the room. At 7 the reverb is most of what you hear.',
+          'rev.left': 'the size of the room. At 7 the reverb is most of what you hear.',
         },
         listen:
           'the tone arrives softly and lingers in the spring. Pull both reverb sliders down to hear how close and dry it really is.',
@@ -6548,7 +6548,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'env.src': 'every key press gives one identical hit, so a fast pattern stays even.',
-          'rev.right': 'a little spring, summed to mono in this app.',
+          'rev.left': 'a little spring, summed to mono in this app.',
         },
         listen:
           'hold a key down and the hit still stops after a fraction of a second. Play a fast pattern and every strike is the same length.',
@@ -6619,7 +6619,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'vco1.pw': 'a nearly square pulse on middle C.',
-          'vco2.pw': 'a second pulse on the same pitch, with a different width.',
+          'vcf.vco2': 'a second pulse on the same pitch, with a different width.',
           'vco2.fine': 'the beating between the two pulses, and most of the movement in the tone.',
           'vcf.vco3': 'an octave below, sent as a sawtooth for weight.',
           'vcf.vco1':
@@ -6697,7 +6697,7 @@ export const SOUNDS: SoundSpec[] = [
           'mix.vcf':
             'the continuous bed. At 0 the drone stops when you let go; raise it and it hums on.',
           'mix.vca': 'the normal level of played notes, left at the default.',
-          'rev.right': 'plenty of spring, summed to mono in this app.',
+          'rev.left': 'plenty of spring, summed to mono in this app.',
         },
         listen:
           'let go of every key. A quiet drone carries on, still rising and falling with the LFO. Play again and the notes swell up out of it.',
@@ -6821,7 +6821,7 @@ export const SOUNDS: SoundSpec[] = [
           'rev.right': 6,
         },
         notes: {
-          'rev.right':
+          'rev.left':
             'a lot of spring, summed to mono in this app. Its metallic splash adds to the whistle.',
         },
         listen:
@@ -6949,7 +6949,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'env.src': 'the envelope ignores how long you hold the key.',
-          'rev.right': 'a touch of spring, summed to mono in this app.',
+          'rev.left': 'a touch of spring, summed to mono in this app.',
         },
         listen: 'play a pattern with some keys held and some tapped. Every hit comes out the same.',
       },
@@ -7094,7 +7094,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'env.src': 'the ADSR goes straight into its release, and the AR fires and falls.',
-          'rev.right': 'a little spring, summed to mono in this app.',
+          'rev.left': 'a little spring, summed to mono in this app.',
         },
         listen: 'play a fill down a few keys. Every tom drops in pitch and fades the same way.',
       },
@@ -7224,7 +7224,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'env.src': 'every hit is the same length.',
           'out.phones': 'raises your listening level from 7; it does not change the sound.',
-          'rev.right': 'a trace of spring, summed to mono in this app.',
+          'rev.left': 'a trace of spring, summed to mono in this app.',
         },
         listen:
           'play steady eighth notes and the ticks are even and tight. Raise REL TIME (AR) to 5 for an open hat.',
@@ -7358,7 +7358,7 @@ export const SOUNDS: SoundSpec[] = [
           'out.phones': 9,
         },
         notes: {
-          'rev.right':
+          'rev.left':
             'a medium amount of spring, summed to mono in this app. Without it the clap sounds like it is happening in a cupboard.',
           'out.phones': 'raises your listening level from 7; it does not change the sound.',
         },
@@ -7501,7 +7501,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'env.src': 'identical hits, whatever the key does.',
           'out.phones': 'raises your listening level from 7; it does not change the sound.',
-          'rev.right': 'a little spring for the room, summed to mono in this app.',
+          'rev.left': 'a little spring for the room, summed to mono in this app.',
         },
         listen:
           'play a backbeat on two and four. Every snare is the same, with a short spring tail.',
@@ -7622,7 +7622,7 @@ export const SOUNDS: SoundSpec[] = [
           'rev.right': 8,
         },
         notes: {
-          'rev.right':
+          'rev.left':
             'both sliders high, summed to mono in this app. At this level the spring is doing half the work.',
         },
         listen:
@@ -7764,7 +7764,7 @@ export const SOUNDS: SoundSpec[] = [
           'rev.right': 7,
         },
         notes: {
-          'rev.right':
+          'rev.left':
             'a big spring, summed to mono in this app. The spring’s own ringing adds to the metal.',
         },
         listen:
@@ -7837,7 +7837,8 @@ export const SOUNDS: SoundSpec[] = [
           'vco1.pw': 'a square, hollow and round.',
           'vcf.vco1': 'VCO 1’s level into the filter.',
           'vcf.freq': 'nearly closed. This is how deep under the surface you are.',
-          'vcf.res': 'the hollow ring on each blip. KYBD CV (VCF CONTROL) 6: key tracking.',
+          'vcf.kbd': 'key tracking.',
+          'vcf.res': 'the hollow ring on each blip.',
         },
         listen: 'a dark, hollow, ringing tone.',
       },
@@ -7904,7 +7905,7 @@ export const SOUNDS: SoundSpec[] = [
           'rev.right': 6,
         },
         notes: {
-          'rev.right': 'plenty of spring, summed to mono in this app.',
+          'rev.left': 'plenty of spring, summed to mono in this app.',
         },
         listen:
           'each bloop now has a wobbly, splashy tail. Pull both sliders down and the bubbles sound dry and electronic.',
@@ -8027,7 +8028,7 @@ export const SOUNDS: SoundSpec[] = [
           'adsr.d': 'has nothing to do with sustain at full.',
           'adsr.s': 'full sustain keeps it running while the key is held.',
           'adsr.r': 'it stops soon after you let go.',
-          'rev.right': 'a little spring, summed to mono in this app.',
+          'rev.left': 'a little spring, summed to mono in this app.',
         },
         listen:
           'no drop in level after the start. The default 70% sustain left a small dip; now the alarm stays at full while you hold.',
@@ -8175,7 +8176,7 @@ export const SOUNDS: SoundSpec[] = [
           'adsr.a': 'instant.',
           'adsr.s': 'full sustain, so there is no dip.',
           'adsr.r': 'a short tail after you let go.',
-          'rev.right': 'a little spring, summed to mono in this app.',
+          'rev.left': 'a little spring, summed to mono in this app.',
         },
         listen:
           'play the run legato, each note overlapping the next. With TRIG MODE on SINGLE the envelope does not restart, so the whole run is one unbroken squeal.',
@@ -8317,7 +8318,7 @@ export const SOUNDS: SoundSpec[] = [
           'rev.right': 3,
         },
         notes: {
-          'rev.right':
+          'rev.left':
             'moderate spring, summed to mono in this app. This is how far away the listener is; more pushes it further off.',
         },
         listen:
@@ -8469,7 +8470,7 @@ export const SOUNDS: SoundSpec[] = [
           'rev.right': 5,
         },
         notes: {
-          'rev.right': 'plenty of spring, summed to mono in this app.',
+          'rev.left': 'plenty of spring, summed to mono in this app.',
         },
         listen:
           'play slow, spaced notes. The spring tail fills the gaps, and the slow beating carries on inside it.',
@@ -8653,7 +8654,7 @@ export const SOUNDS: SoundSpec[] = [
           'rev.right': 5,
         },
         notes: {
-          'rev.right':
+          'rev.left':
             'this app plays in mono, so the two sliders add together. Half on each is a moderate amount of spring.',
         },
         listen:
@@ -8809,7 +8810,7 @@ export const SOUNDS: SoundSpec[] = [
           'out.phones': 10,
         },
         notes: {
-          'rev.right':
+          'rev.left':
             'a moderate amount of spring. The app plays in mono, so the two add together.',
           'out.phones':
             'turned up because the filter on its own is much quieter than an oscillator.',
@@ -8956,7 +8957,7 @@ export const SOUNDS: SoundSpec[] = [
           'rev.right': 4,
         },
         notes: {
-          'rev.right':
+          'rev.left':
             'the app plays in mono, so the two add together. A moderate amount is enough to soften the gaps.',
         },
         listen:
@@ -9113,7 +9114,7 @@ export const SOUNDS: SoundSpec[] = [
           'rev.right': 4,
         },
         notes: {
-          'rev.right': 'the app plays in mono, so the two add together.',
+          'rev.left': 'the app plays in mono, so the two add together.',
         },
         listen:
           'the separate ticks smear into a wash that sounds like rain. Pull both to 0 and it goes back to single, dry blips.',
@@ -9270,7 +9271,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.freq': 'well above the notes, so nothing is cut.',
           'vcf.adsr': 'no boost and no sweep, so the tone stays even.',
           'vcf.kbd': 'half key tracking, the default.',
-          'rev.right': 'plenty of spring. The app plays in mono, so the two add together.',
+          'rev.left': 'plenty of spring. The app plays in mono, so the two add together.',
         },
         listen:
           'each note’s tail runs under the next, so the staircase sounds like a slow, joined melody.',
@@ -9425,7 +9426,7 @@ export const SOUNDS: SoundSpec[] = [
           'adsr.a':
             'ADSR stands for attack, decay, sustain, release. A slow attack is the bow. Too short and the section sounds struck.',
           'adsr.d': 'a gentle dip after the swell, then most of the level held.',
-          'rev.right': 'plenty of spring. The app plays in mono, so the two add together.',
+          'rev.left': 'plenty of spring. The app plays in mono, so the two add together.',
         },
         listen: 'notes swell in and fade out, overlapping in the reverb.',
       },
@@ -9583,7 +9584,7 @@ export const SOUNDS: SoundSpec[] = [
           'adsr.a':
             'ADSR stands for attack, decay, sustain, release, the main envelope that opens the VCA (the voltage-controlled amplifier, the volume stage). Half a second of fade-in.',
           'adsr.d': 'barely any dip; the pad holds almost at full.',
-          'rev.right': 'plenty of spring. The app plays in mono, so the two add together.',
+          'rev.left': 'plenty of spring. The app plays in mono, so the two add together.',
         },
         listen:
           'notes fade in and out slowly, and the slide on the top note is blurred by the reverb.',
@@ -9739,7 +9740,7 @@ export const SOUNDS: SoundSpec[] = [
           'vco1.fmLfo':
             'LFO stands for low-frequency oscillator, a slow wave; FM (frequency modulation) here means vibrato on VCO 1. Almost closed so the line starts straight. The mod wheel adds to this slider.',
           'lfo.speed': 'a natural vibrato rate.',
-          'rev.right': 'a little spring, to put the horn in a room.',
+          'rev.left': 'a little spring, to put the horn in a room.',
         },
         listen: 'raise VCO 2 (VCF CONTROL) mid-note and the tone starts to snarl.',
       },
@@ -9894,7 +9895,7 @@ export const SOUNDS: SoundSpec[] = [
           'vco1.fmLfo':
             'FM (frequency modulation) here means vibrato. Almost closed, so notes start straight. The mod wheel adds to this slider: push it up part-way through a long note and the vibrato arrives.',
           'lfo.speed': 'a natural vibrato rate.',
-          'rev.right': 'a little spring, to put the trumpet in a room.',
+          'rev.left': 'a little spring, to put the trumpet in a room.',
         },
         listen:
           'hold a long note and raise the mod wheel. The pitch wavers. Switch SYNC off and the wheel no longer reaches the sound.',
@@ -10047,7 +10048,7 @@ export const SOUNDS: SoundSpec[] = [
           'lfo.vibDelay': 'how long a note is held before the vibrato appears.',
           'lfo.vibDepth': 'the strength of the delayed sine.',
           'lfo.speed': 'the vibrato rate.',
-          'rev.right': 'a little room.',
+          'rev.left': 'a little room.',
         },
         cables: [['j.lfoDelayed', 'j.vco1Lfo']],
         listen:
@@ -10186,7 +10187,7 @@ export const SOUNDS: SoundSpec[] = [
           'vco1.fmLfo':
             'LFO is the low-frequency oscillator, pre-wired to VCO 1’s pitch; FM (frequency modulation) here means vibrato. Almost closed so notes start straight; the mod wheel pushes it up.',
           'lfo.speed': 'a slow, relaxed vibrato.',
-          'rev.right': 'a little room.',
+          'rev.left': 'a little room.',
         },
         listen:
           'push the mod wheel on a long note. Only VCO 1 wavers, so the beating between the two moves as well.',
@@ -10359,7 +10360,7 @@ export const SOUNDS: SoundSpec[] = [
             'ARP’s name for legato. Both envelopes hold on overlapping notes, so a slurred pair gets one chiff, not two.',
           'lfo.speed':
             'the rate of the LFO (low-frequency oscillator). VCO 1’s LFO (FM) slider stays at 0, so the line is straight until the mod wheel raises it.',
-          'rev.right': 'some spring.',
+          'rev.left': 'some spring.',
         },
         listen:
           'slur two notes and the second has no chiff; push the mod wheel on a long note for vibrato.',
@@ -10506,7 +10507,7 @@ export const SOUNDS: SoundSpec[] = [
           'rev.right': 1.5,
         },
         notes: {
-          'rev.right':
+          'rev.left':
             'the app plays in mono, so the two add together. Kept low, because any more and the tail starts to compete with the next hit and muddies the low end.',
         },
         listen:
@@ -10814,7 +10815,7 @@ export const SOUNDS: SoundSpec[] = [
           'env.src':
             'each key press fires the envelopes once, rising and falling at once, however long it is held.',
           'out.phones': 'level up.',
-          'rev.right': 'a little spring.',
+          'rev.left': 'a little spring.',
         },
         listen: 'even, short pings. Only the pitch changes, and that is out of your hands.',
       },
@@ -10964,7 +10965,7 @@ export const SOUNDS: SoundSpec[] = [
           'env.src':
             'each key fires the envelopes once, rising and falling at once, whatever the key does.',
           'mix.vca': 'the default output level.',
-          'rev.right': 'a little spring, adding up in this mono app.',
+          'rev.left': 'a little spring, adding up in this mono app.',
         },
         listen:
           'short, dry scrapes of equal length. Try S&H RATE lower to hear the grains become separate ticks.',
@@ -11089,7 +11090,7 @@ export const SOUNDS: SoundSpec[] = [
           'rev.right': 10,
         },
         notes: {
-          'rev.right': 'both at the top. The app plays in mono, so they add together.',
+          'rev.left': 'both at the top. The app plays in mono, so they add together.',
         },
         listen: 'a boingy rattle, a falling chirp and a long metallic tail after each crack.',
       },
@@ -11220,7 +11221,7 @@ export const SOUNDS: SoundSpec[] = [
           'noise.color':
             'white noise for the air. The balance between these two sliders is most of the sound.',
           'vcf.freq': 'at the top on purpose. Bring it down and the air goes first.',
-          'vcf.adsr': 'little colour, light tracking, no sweep.',
+          'vcf.res': 'little colour, light tracking, no sweep.',
         },
         cables: [['j.preOut', 'j.vcfVco2']],
         listen: 'a bright, glassy fizz with hiss on held notes.',
@@ -11258,7 +11259,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'mix.vca': 'slightly above the default.',
           'out.phones': 'the default listening level.',
-          'rev.right': 'bright sounds carry on their own, so a small amount is enough.',
+          'rev.left': 'bright sounds carry on their own, so a small amount is enough.',
         },
         listen:
           'the ticks stop sounding stuck to the speaker and sit a little back. Pull the reverb to 0 to compare.',
@@ -11411,7 +11412,7 @@ export const SOUNDS: SoundSpec[] = [
           'rev.right': 2.5,
         },
         notes: {
-          'rev.right':
+          'rev.left':
             'the app plays in mono, so the two add together. More starts to blur the bark.',
         },
         listen:
@@ -11564,7 +11565,7 @@ export const SOUNDS: SoundSpec[] = [
           'rev.right': 3.5,
         },
         notes: {
-          'rev.right': 'a moderate amount. The app plays in mono, so they add together.',
+          'rev.left': 'a moderate amount. The app plays in mono, so they add together.',
         },
         listen:
           'notes overlap in a soft wash, still pulsing. Pull both to 0 to hear the tremolo dry.',
@@ -11726,7 +11727,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'adsr.a': 'enough to soften the start without making it swell.',
           'adsr.d': 'a small dip, then most of the level held while the key is down.',
-          'rev.right': 'a little spring.',
+          'rev.left': 'a little spring.',
         },
         listen: 'both voices speak softly, hold steady and stop cleanly.',
       },
@@ -11886,7 +11887,7 @@ export const SOUNDS: SoundSpec[] = [
           'rev.right': 3.5,
         },
         notes: {
-          'rev.right': 'a moderate amount of spring. The app plays in mono, so they add together.',
+          'rev.left': 'a moderate amount of spring. The app plays in mono, so they add together.',
         },
         listen:
           'each note hangs on a little after the next one starts, which helps the scoops sound joined.',
@@ -12022,7 +12023,7 @@ export const SOUNDS: SoundSpec[] = [
           'rev.right': 3.5,
         },
         notes: {
-          'rev.right': 'a moderate amount. The app plays in mono, so they add together.',
+          'rev.left': 'a moderate amount. The app plays in mono, so they add together.',
         },
         listen:
           'the picks blend into a shimmering sustain. Pull the reverb down to hear each pick on its own.',
@@ -12161,7 +12162,7 @@ export const SOUNDS: SoundSpec[] = [
           'rev.right': 6,
         },
         notes: {
-          'rev.right':
+          'rev.left':
             'both well up. The app plays in mono, so they add together. With soft notes like these the spring does not twang; it spreads each note out.',
         },
         listen:
@@ -12312,7 +12313,7 @@ export const SOUNDS: SoundSpec[] = [
           'rev.right': 6,
         },
         notes: {
-          'rev.right': 'well up. The app plays in mono, so they add together.',
+          'rev.left': 'well up. The app plays in mono, so they add together.',
         },
         listen:
           'the voices move further off and blur into one another. Pull both sliders down and the choir comes right up close.',
@@ -12388,8 +12389,8 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.vco1':
             'a square (PULSE WIDTH 50%) an octave down at a quiet 3.5, keeping the pad full.',
           'vco3.freq': 'a square on the note, the loudest at 5.5.',
-          'vcf.vco2': 'a few cents sharp, so VCO 2 and VCO 3 beat gently without cancelling.',
-          'vco3.pw': 'the third voice, at 3.5.',
+          'vco2.fine': 'a few cents sharp, so VCO 2 and VCO 3 beat gently without cancelling.',
+          'vcf.vco3': 'the third voice, at 3.5.',
         },
         cables: [['j.vco3pulse', 'j.vcfVco3']],
         listen: 'a hollow, woody tone with weight under it and a slow beat.',
@@ -12471,7 +12472,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.res': 'a slight peak.',
           'vcf.kbd': 'half key tracking.',
           'vcf.adsr': 'a touch of envelope, so the pad brightens slightly as it swells.',
-          'rev.right': 'plenty of spring. The app plays in mono, so they add together.',
+          'rev.left': 'plenty of spring. The app plays in mono, so they add together.',
         },
         listen: 'a softer, wider pad that brightens a little at the top of each swell.',
       },
@@ -12633,7 +12634,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vco1.fmLfo': 'a noticeable vibrato on VCO 1.',
           'lfo.speed': 'about six times a second.',
-          'rev.right':
+          'rev.left':
             'spreads the top of the build out. The app plays in mono, so they add together.',
         },
         listen:
@@ -12807,7 +12808,7 @@ export const SOUNDS: SoundSpec[] = [
           'rev.right': 2,
         },
         notes: {
-          'rev.right': 'a small amount. The app plays in mono, so they add together.',
+          'rev.left': 'a small amount. The app plays in mono, so they add together.',
         },
         listen:
           'each tick gets a short, metallic tail. Push the sliders up and the ticks start to blur together.',
@@ -12958,7 +12959,7 @@ export const SOUNDS: SoundSpec[] = [
           'lfo.speed': 'a slow wobble.',
           'lfo.vibDelay': 'short notes stay straight.',
           'lfo.vibDepth': 'strength of the delayed sine.',
-          'rev.right': 'a little room.',
+          'rev.left': 'a little room.',
         },
         cables: [['j.lfoDelayed', 'j.vco1Lfo']],
         listen: 'the long note at the end of a phrase starts to wobble within a second.',
@@ -13114,7 +13115,7 @@ export const SOUNDS: SoundSpec[] = [
           'rev.right': 7,
         },
         notes: {
-          'rev.right': 'both well up. The app plays in mono, so they add together.',
+          'rev.left': 'both well up. The app plays in mono, so they add together.',
         },
         listen:
           'the buzz and the rumble sound further off than the low tone. Pull both sliders down to hear everything come forward.',
@@ -13190,7 +13191,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vco1.pw': 'near-square, round and woody.',
           'vco2.pw': 'slightly thinner and quieter.',
-          'vcf.vco2':
+          'vco2.fine':
             'a hair sharp, for a slow beat. Keep it small so it reads as warmth, not out of tune.',
         },
         listen: 'a round tone with a slow shimmer. Both follow the key you play.',
@@ -13285,7 +13286,7 @@ export const SOUNDS: SoundSpec[] = [
           'vco1.fmLfo': 'light, as a steel player’s vibrato is narrow.',
           'lfo.speed': 'slow.',
           'lfo.vibDepth': 'arrives only on held notes.',
-          'rev.right': 'a lot of spring. The app plays in mono, so they add together.',
+          'rev.left': 'a lot of spring. The app plays in mono, so they add together.',
         },
         cables: [['j.lfoDelayed', 'j.vco1Lfo']],
         listen: 'long notes start to sway gently, and each swell blurs into the next.',

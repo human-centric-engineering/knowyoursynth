@@ -177,11 +177,16 @@ const PLAIN = new Set([
  * writer's own readout) and none of {@link PLAIN}. Empty when the line is only a readout; else the line goes into the
  * intro, so prose with no `: ` before it (`- CUTOFF 3.5 (dark at rest)`) is kept.
  */
-const leftover = (text: string, known: string[], labels: string[] = []): string[] => {
+const leftover = (given: string, known: string[], labels: string[] = []): string[] => {
   const names = new Set(known.flatMap(words));
   const k = new Set([...PLAIN, ...UNITS, ...names]);
   // the panel's own text (LOUD DECAY), only as a label is written, with a capital: `loud` in prose is prose
   const printed = new Set(labels.flatMap(words));
+  // a qualifier in brackets that is a compound of labels (`(low-pass)` after the K-2's EG2/EXT) says which control,
+  // as a label does; a lone `(low)` is prose
+  const text = given.replace(/\((\p{L}+)-(\p{L}+)\)/gu, (m: string, a: string, b: string) =>
+    printed.has(a.toLowerCase()) && printed.has(b.toLowerCase()) ? '' : m
+  );
   // a prefix of the line's own controls' names only, not of every name on the panel (`Low` is not every LOW PASS)
   const prefixes = [...new Set(known.flatMap(words))].filter((x) => !PLAIN.has(x));
   // The hand abbreviates: `Osc` for OSCILLATOR (a prefix), `amt` for AMOUNT, `saw` for Sawtooth. A prefix only of a
@@ -638,17 +643,49 @@ export function toStepSpec(
   // before one it only matched by its id (`cutoff` of `hpf.cutoff`), and one that makes the sound before a panel-mode
   // one; when all have one, into the intro. A note that only says the setting again (`ENV 1 DEST: Osc 1 Freq`) is
   // the readout's, which prints it.
-  const place = (on: string[], given: string, move: (text: string) => void, head = '') => {
+  const place = (on: string[], given: string, move: (text: string) => void) => {
     // a sentence of the note that is exactly the readout of a control the step sets (`Filter LEVEL 7 · 1 V.`) is that
     // readout's, which the writer prints
-    const readouts = new Set(
-      ids.flatMap((id) => {
+    // (the hand's `PAN CHANNEL 1 at 2 · left of centre` too); one that goes on to its own note (`Envelope SIGNAL
+    // LEVEL 10 · 2.5 V: full`) gives that note to its control
+    const bare = (t: string) =>
+      t
+        .replace(/[.\s]+$/, '')
+        .replace(/ at (?=[\u2212+-]?\d)/, ' ')
+        .trim()
+        .toLowerCase();
+    const readouts = new Map(
+      ids.flatMap((id): [string, string][] => {
         const v = st.set?.[id];
         if (!values || !(typeof v === 'number' || typeof v === 'string' || typeof v === 'boolean'))
           return [];
-        return [readout(def, id, v, values).toLowerCase()];
+        return [[bare(readout(def, id, v, values)), id]];
       })
     );
+    // A sentence that restates set controls before its own note (`triangle LEVEL 5 · 0.4 V, SHAPE 8: a slow rise`)
+    // loses the readouts, which the writer prints, and its note goes on the last of them set away from its default
+    // (SHAPE 8, not a centred SHAPE 5), else the first
+    const ownNote = (sentence: string): boolean => {
+      const i = sentence.indexOf(': ');
+      if (i < 0) return false;
+      const parts = sentence.slice(0, i).split(/,\s*/).map(bare);
+      const said = parts.map((part) =>
+        /\d/.test(part)
+          ? [...readouts].find(([r]) =>
+              [r, r.split(' · ')[0]].some((x) => x === part || x.endsWith(` ${part}`))
+            )?.[1]
+          : undefined
+      );
+      if (!said.length || said.some((id) => !id)) return false;
+      const free = said.filter((id): id is string => !!id && !notes[id]);
+      if (!free.length) return false;
+      const moved = free.filter((id) => {
+        const c = def.controls.find((x) => x.id === id);
+        return c && 'def' in c && c.def !== st.set?.[id];
+      });
+      notes[moved.length ? moved[moved.length - 1] : free[0]] = sentence.slice(i + 2).trim();
+      return true;
+    };
     // and a note that opens with a readout's own tail (`waits for a key: each note…`) loses it
     const tails = on.flatMap((id) => {
       const v = st.set?.[id];
@@ -665,28 +702,10 @@ export function toStepSpec(
     const rest = cut ? given.slice(cut.length + 2) : given;
     const note = rest
       .split(/(?<=[.!?])\s+/)
-      .filter(
-        (sentence) =>
-          !readouts.has(
-            sentence
-              .replace(/[.\s]+$/, '')
-              .trim()
-              .toLowerCase()
-          )
-      )
+      .filter((sentence) => !readouts.has(bare(sentence)) && !ownNote(sentence))
       .join(' ')
       .trim();
     if (!note || on.some(repeatsOf(note))) return;
-    // the control the line gives last, right before its colon (`…, SHAPE 6.2: just off centre`), when it is one of
-    // these and the line names it
-    const lastPart = (head.split(/[,;]\s*/).pop() ?? '').toLowerCase();
-    const atColon = on.filter(
-      (id) => !notes[id] && namesOf(def, id).some((n) => hasWords(lastPart, n))
-    );
-    if (atColon.length) {
-      notes[atColon[atColon.length - 1]] = note;
-      return;
-    }
     const free = on.filter((id) => !notes[id]);
     const byKind = free.filter((id) => !isUi(id)).length ? free.filter((id) => !isUi(id)) : free;
     const printedFree = byKind.filter((id) => byName.has(id));
@@ -858,7 +877,7 @@ export function toStepSpec(
       // (a control named on a line already read is free to take it: no later line of its own will want the place)
       const unnamed = biggestGroup(byValue.filter((id) => !named.has(id) || lineOf[id] < k));
       if (note) {
-        if (unnamed.length) place(unnamed, note, move, head);
+        if (unnamed.length) place(unnamed, note, move);
         else move(note);
       }
       return;
@@ -871,14 +890,15 @@ export function toStepSpec(
       positionOf(st.set?.[id]),
     ]);
     const headMoves =
-      leftover(head, known, values ? panelText(def, ids) : []).length > 0 ||
+      leftover(head, known, values ? panelText(def, ids) : ids.flatMap((id) => hintWords(def, id)))
+        .length > 0 ||
       (!!values && strayNumbers(unbracketed(head), known).length > 0);
     if (headMoves && note && mine.some(repeatsOf(note))) {
       move(`${head}: ${note}`);
       return;
     }
     if (headMoves) move(head);
-    if (note) place(mine, note, move, head);
+    if (note) place(mine, note, move);
   });
   const moved = movedAt.sort((a, b) => a[0] - b[0]).map(([, text]) => text);
   const spec: StepSpec = {
