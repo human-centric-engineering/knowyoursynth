@@ -619,9 +619,36 @@ describe('toStepSpec', () => {
     ).toEqual({
       'vcf.envAmt': 'a lift.',
     });
-    expect(
-      toStepSpec(wasp, st('FREQ 2, right down: dark.'), at(wasp, st(''))).spec.notes
-    ).not.toHaveProperty('vcf.envAmt');
+    expect(toStepSpec(wasp, st('FREQ 2, right down: dark.'), at(wasp, st(''))).spec.notes).toEqual({
+      'vcf.freq': 'dark.',
+    });
+  });
+
+  it('reads a hint a section’s controls share by the section the line names (the CAT’s left switch)', () => {
+    const cat = defOf('cat');
+    const st: PresetStep = {
+      title: 'Flutter',
+      module: 'filter',
+      why: 'Flutter.\n- Filter left switch LFO square, left DEPTH 1.5: a fast flutter on the cutoff.',
+      set: { 'vcf.mod1Src': 'square', 'vcf.mod1Depth': 1.5, 'vcf.kbd': 5, 'lfo.rate': 7 },
+    };
+    expect(toStepSpec(cat, st, at(cat, st)).spec.notes).toEqual({
+      'vcf.mod1Depth': 'a fast flutter on the cutoff.',
+    });
+  });
+
+  it('reads `only` as filler only in a step that switches something off', () => {
+    const pro1 = defOf('pro-1');
+    const step = (set: PresetStep['set']): PresetStep => ({
+      title: 'Osc',
+      module: 'osc',
+      why: 'Osc.\n- Osc B sawtooth only',
+      set,
+    });
+    const off = step({ 'oscB.saw': true, 'oscB.tri': false });
+    expect(toStepSpec(pro1, off, at(pro1, off)).moved).toEqual([]);
+    const zero = step({ 'oscB.saw': true, 'oscB.freq': 0 });
+    expect(toStepSpec(pro1, zero, at(pro1, zero)).moved).toEqual(['Osc B sawtooth only']);
   });
 
   it('keeps a line’s note on the control it names in full, not the last one before the colon', () => {

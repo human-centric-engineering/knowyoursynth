@@ -117,11 +117,11 @@ function nameGroups(def: SynthDef, id: string): string[][] {
   const camel = last.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[_-]/g, ' ');
   // joined as the hand may write it (`VCO1 6`), and split (`VCO 1`)
   const split = camel.replace(/([a-zA-Z])(\d)/g, '$1 $2').replace(/(\d)([a-zA-Z])/g, '$1 $2');
-  // and how a lesson points at it on the panel (`right switch`, `ГЕНЕРАТОР I`), when this control alone has it; one
-  // word (`right`) only as the hand writes it, after the name (`FILTER CONTROL (right)`)
+  // and how a lesson points at it on the panel (`right switch`, `ГЕНЕРАТОР I`): shared by a section's controls (the
+  // CAT's three `right switch`es), it is told apart by the qualifier tiers as a shared label is; one word (`right`)
+  // only as the hand writes it, after the name (`FILTER CONTROL (right)`)
   const hint = c?.panelHint?.replace(/\s*\n\s*/g, ' ').toLowerCase();
-  const shared = def.controls.some((x) => x !== c && x.panelHint === c?.panelHint);
-  if (hint && !shared) {
+  if (hint) {
     const base = (c?.name ?? '').replace(/\s*\([^)]*\)\s*$/, '').toLowerCase();
     const named = /\s/.test(hint) ? hint : base ? `${base} (${hint})` : '';
     if (named && !printed.includes(named)) printed.push(named);
@@ -662,8 +662,9 @@ export function toStepSpec(
         .map(plain);
       return !!plain(note) && (plain(setting) === plain(note) || tails.includes(plain(note)));
     };
-  // `Osc B sawtooth only` restates a step that sets the others off, which the readouts print
-  const onlyWord = Object.values(st.set ?? {}).some((v) => v === false || v === 0 || v === 'off')
+  // `Osc B sawtooth only` restates a step that switches the others off, which the readouts print (not one with a knob
+  // at 0)
+  const onlyWord = Object.values(st.set ?? {}).some((v) => v === false || v === 'off')
     ? ['only']
     : [];
   const isUi = (id: string) => def.controls.find((x) => x.id === id)?.ui === true;

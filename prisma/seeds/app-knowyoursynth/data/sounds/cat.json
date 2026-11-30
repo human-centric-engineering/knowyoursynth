@@ -2175,7 +2175,7 @@
         {
           "title": "A slow drift in pitch",
           "module": "mod",
-          "why": "A very slow LFO (low-frequency oscillator) moves only VCO 2’s pitch, by a fraction of a semitone, so the interval slowly goes in and out of tune like worn tape.\n- VCO 2 mod source (LFO, left switch) LFO sine\n- VCO 2 mod depth (LFO, left DEPTH) 1.2 · 12 %: how far the lower note drifts. A little sounds like worn tape; much more sounds seasick.\n- VCO 1 mod depth (LFO, left DEPTH) 0 · 0 %: VCO 1 stays steady, so the two notes pull apart and back.\n- LFO frequency 3 · 0.24 Hz: about one cycle every four seconds. Faster turns it into an ordinary vibrato.\n- LFO delay 0 · off: the drift runs all the time.\n- Listen for: hold two keys for a while. The interval slowly sours and comes back into tune.",
+          "why": "A very slow LFO (low-frequency oscillator) moves only VCO 2’s pitch, by a fraction of a semitone, so the interval slowly goes in and out of tune like worn tape. How far the lower note drifts. A little sounds like worn tape; much more sounds seasick.\n- VCO 2 mod source (LFO, left switch) LFO sine\n- VCO 2 mod depth (LFO, left DEPTH) 1.2 · 12 %\n- VCO 1 mod depth (LFO, left DEPTH) 0 · 0 %: VCO 1 stays steady, so the two notes pull apart and back.\n- LFO frequency 3 · 0.24 Hz: about one cycle every four seconds. Faster turns it into an ordinary vibrato.\n- LFO delay 0 · off: the drift runs all the time.\n- Listen for: hold two keys for a while. The interval slowly sours and comes back into tune.",
           "set": {
             "vco2.mod1Src": "sine",
             "vco2.mod1Depth": 1.2,
@@ -2301,7 +2301,7 @@
         {
           "title": "A slight shimmer",
           "module": "lfo",
-          "why": "A very small, late vibrato on VCO 1 only, so long upper notes move a little while the drone stays still.\n- VCO 1 mod source (LFO, left switch) LFO sine\n- VCO 1 mod depth (LFO, left DEPTH) 0.8 · 8 %: a slight shimmer from the LFO (low-frequency oscillator). Keep it small; a steel is held steady.\n- VCO 2 mod depth (LFO, left DEPTH) 0 · 0 %: the drone stays still.\n- LFO frequency 5.8 · 1.65 Hz: a slow, gentle movement.\n- LFO delay 3 · 1.5 s: it only fades in on notes held for a second or more.\n- Listen for: long upper notes gaining a faint waver while the drone underneath stays steady.",
+          "why": "A very small, late vibrato on VCO 1 only, so long upper notes move a little while the drone stays still. A slight shimmer from the LFO (low-frequency oscillator). Keep it small; a steel is held steady.\n- VCO 1 mod source (LFO, left switch) LFO sine\n- VCO 1 mod depth (LFO, left DEPTH) 0.8 · 8 %\n- VCO 2 mod depth (LFO, left DEPTH) 0 · 0 %: the drone stays still.\n- LFO frequency 5.8 · 1.65 Hz: a slow, gentle movement.\n- LFO delay 3 · 1.5 s: it only fades in on notes held for a second or more.\n- Listen for: long upper notes gaining a faint waver while the drone underneath stays steady.",
           "set": {
             "vco1.mod1Src": "sine",
             "vco1.mod1Depth": 0.8,
@@ -2389,7 +2389,7 @@
         {
           "title": "Bubble",
           "module": "filter",
-          "why": "- Cutoff (Fc) 4.4 · 369 Hz\n- Resonance (Q) 4 · 40 %\n- Filter keyboard control 5 · 50 %: a resonant filter flicked open on each note.\n- Filter mod source (envelope, right switch) ADSR\n- Filter mod depth (envelope, right DEPTH) 4.5 · +2.7 oct\n- ADSR attack 0 · 3 ms\n- ADSR decay 3.8 · 78 ms\n- ADSR sustain 4 · 40 %\n- ADSR release 2.5 · 31 ms\n- Listen for: a bubbly, rubbery groove with a squeaky answer.",
+          "why": "- Cutoff (Fc) 4.4 · 369 Hz\n- Resonance (Q) 4 · 40 %\n- Filter keyboard control 5 · 50 %\n- Filter mod source (envelope, right switch) ADSR\n- Filter mod depth (envelope, right DEPTH) 4.5 · +2.7 oct: a resonant filter flicked open on each note.\n- ADSR attack 0 · 3 ms\n- ADSR decay 3.8 · 78 ms\n- ADSR sustain 4 · 40 %\n- ADSR release 2.5 · 31 ms\n- Listen for: a bubbly, rubbery groove with a squeaky answer.",
           "set": {
             "vcf.fc": 4.4,
             "vcf.q": 4,
@@ -3756,7 +3756,7 @@
         {
           "title": "Pulse",
           "module": "lfo",
-          "why": "- LFO frequency 7.5 · 5.33 Hz: a fast, subtle flutter on the cutoff.\n- LFO delay 0 · off\n- Filter mod source (LFO, left switch) LFO square\n- Filter mod depth (LFO, left DEPTH) 1.5 · 15 %\n- Listen for: a deep, hypnotic, fluttering bass.",
+          "why": "- LFO frequency 7.5 · 5.33 Hz\n- LFO delay 0 · off\n- Filter mod source (LFO, left switch) LFO square\n- Filter mod depth (LFO, left DEPTH) 1.5 · 15 %: a fast, subtle flutter on the cutoff.\n- Listen for: a deep, hypnotic, fluttering bass.",
           "set": {
             "lfo.rate": 7.5,
             "lfo.delay": 0,
@@ -4810,7 +4810,7 @@
         {
           "title": "Stutter",
           "module": "lfo",
-          "why": "- LFO frequency 8.5 · 11 Hz: a fast square on the cutoff.\n- LFO delay 0 · off\n- Filter mod source (LFO, left switch) LFO square\n- Filter mod depth (LFO, left DEPTH) 3 · 30 %\n- Volume 10 · 100 %\n- Listen for: a stiff, buzzing machine voice.",
+          "why": "- LFO frequency 8.5 · 11 Hz\n- LFO delay 0 · off\n- Filter mod source (LFO, left switch) LFO square\n- Filter mod depth (LFO, left DEPTH) 3 · 30 %: a fast square on the cutoff.\n- Volume 10 · 100 %\n- Listen for: a stiff, buzzing machine voice.",
           "set": {
             "lfo.rate": 8.5,
             "lfo.delay": 0,
@@ -5477,7 +5477,7 @@
         {
           "title": "Reedy",
           "module": "osc",
-          "why": "- VCO 1 keyboard control MONO\n- VCO 1 sawtooth 4\n- VCO 1 pulse 8\n- Pulse width 3.5 · 35 %\n- Cutoff (Fc) 3.8 · 240 Hz\n- Resonance (Q) 3 · 30 %\n- Filter keyboard control 6 · 60 %: the AR envelope, not the ADSR, sweeps the filter.\n- Filter mod source (envelope, right switch) AR\n- Filter mod depth (envelope, right DEPTH) 4 · +2.4 oct\n- AR attack 4.5 · 98 ms: a breath-like rise.\n- AR release 3.5 · 63 ms\n- ADSR attack 1 · 6 ms\n- ADSR decay 5 · 190 ms\n- ADSR sustain 10 · 100 %\n- ADSR release 3 · 44 ms\n- Glide 1.5 · 38 ms\n- Volume 10 · 100 %\n- Listen for: each note blowing open like a breath.",
+          "why": "- VCO 1 keyboard control MONO\n- VCO 1 sawtooth 4\n- VCO 1 pulse 8\n- Pulse width 3.5 · 35 %\n- Cutoff (Fc) 3.8 · 240 Hz\n- Resonance (Q) 3 · 30 %\n- Filter keyboard control 6 · 60 %\n- Filter mod source (envelope, right switch) AR\n- Filter mod depth (envelope, right DEPTH) 4 · +2.4 oct: the AR envelope, not the ADSR, sweeps the filter.\n- AR attack 4.5 · 98 ms: a breath-like rise.\n- AR release 3.5 · 63 ms\n- ADSR attack 1 · 6 ms\n- ADSR decay 5 · 190 ms\n- ADSR sustain 10 · 100 %\n- ADSR release 3 · 44 ms\n- Glide 1.5 · 38 ms\n- Volume 10 · 100 %\n- Listen for: each note blowing open like a breath.",
           "set": {
             "pitch.kbdCtrl": "mono",
             "vco1.saw": 4,
@@ -10394,7 +10394,7 @@
         {
           "title": "Trill",
           "module": "lfo",
-          "why": "- LFO frequency 8.4 · 9.93 Hz: the square flips the pitch up and down.\n- LFO delay 0 · off\n- VCO 1 mod source (LFO, left switch) LFO square\n- VCO 1 mod depth (LFO, left DEPTH) 3 · 30 %\n- Volume 9 · 90 %\n- Listen for: \"brrring... brrring\".",
+          "why": "- LFO frequency 8.4 · 9.93 Hz\n- LFO delay 0 · off\n- VCO 1 mod source (LFO, left switch) LFO square\n- VCO 1 mod depth (LFO, left DEPTH) 3 · 30 %: the square flips the pitch up and down.\n- Volume 9 · 90 %\n- Listen for: \"brrring... brrring\".",
           "set": {
             "lfo.rate": 8.4,
             "lfo.delay": 0,
