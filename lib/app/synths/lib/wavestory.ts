@@ -81,7 +81,7 @@ const STAGES: [StageId, string, string[]][] = [
   [
     'shape',
     'The shape itself',
-    ['osc.mix', 'osc.morph', 'osc.syncTo', 'noise.color', 'noise.tone', 'ring'],
+    ['osc.mix', 'osc.morph', 'osc.syncTo', 'osc.syncWeak', 'noise.color', 'noise.tone', 'ring'],
   ],
   [
     'pitch',
@@ -106,7 +106,7 @@ const STAGES: [StageId, string, string[]][] = [
     'How much of each source',
     ['osc.level', 'noise.level', 'noise.gain', 'ext.level', 'preamp'],
   ],
-  ['filter', 'What the filter takes off', ['filter', 'hpf', 'post']],
+  ['filter', 'What the filter takes off', ['filter', 'hpf', 'bpf', 'post']],
   ['amp', 'Swell and fall of each note', ['env1', 'env2', 'env3', 'vca', 'trig']],
   [
     'move',
@@ -158,7 +158,7 @@ const GATES: [string[], (p: StoryParams) => boolean][] = [
 
 /** True if this parameter belongs to a source or a unit that is off, so changing it cannot show on the trace. */
 function gated(path: string, p: StoryParams): boolean {
-  const m = /^osc\.(\d+)\.(mix|pw|semi|kbd|fixedNote|syncTo)/.exec(path);
+  const m = /^osc\.(\d+)\.(mix|pw|semi|kbd|fixedNote|syncTo|syncWeak)/.exec(path);
   if (m) {
     const o = (p.osc || [])[Number(m[1])];
     return !o || !(o.level > 0);
@@ -323,7 +323,7 @@ function pitchText(def: SynthDef, p: StoryParams): string {
       );
   }
   const sync = src.find((s) => (s.o.syncTo ?? -1) >= 0);
-  if (sync && sync.o.syncWeak)
+  if (sync && (sync.o.syncWeak ?? 0) > 0)
     bits.push(
       `${sync.name} is weakly synced: tuned close to a simple interval with its master it is pulled into step and holds still on the screen, and tuned between them it runs free.`
     );
@@ -446,7 +446,7 @@ function ampText(def: SynthDef, p: StoryParams): string {
     bits.push(
       `The amplifier is held ${pct(p.vca.bias)} open with no key down (a drone), so there is a trace on screen even when you are not playing.`
     );
-  if (p.trig && p.trig.repeat)
+  if (p.trig && (p.trig.repeat || (p.trig.src ?? []).some((s) => s === 'lfo')))
     bits.push('the envelopes are being retriggered by the LFO, so the height pulses on its own.');
   return sentences(bits);
 }

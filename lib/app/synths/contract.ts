@@ -1951,9 +1951,10 @@ export interface GlideParams {
 
 /**
  * What fires an envelope: dest `gateIn`, a pulse on each rise of `trigIn` (or each note), `envClk`, LFO 1's square
- * (`'lfo'`: high for its first half cycle, key or no key, as `envClk` is, and a key does not restart it), or nothing
- * (`'none'`: an external trigger jack with nothing in it). `'lfo'` with no key held is for a single voice: a voice of a
- * `poly` or `dual` synth with no key is idle and runs nothing.
+ * (`'lfo'`: high for its first half cycle, key or no key, as `envClk` is), or nothing (`'none'`: an external trigger
+ * jack with nothing in it, which `drone` and `auto` do not override). A key still restarts an envelope on `'sh'` or
+ * `'lfo'` while its gate is high unless the envelope is `free`. `'lfo'` with no key held is for a single voice: a voice
+ * of a `poly` or `dual` synth with no key is idle and runs nothing.
  */
 export type EnvTrigSource = 'gate' | 'trig' | 'sh' | 'lfo' | 'none';
 

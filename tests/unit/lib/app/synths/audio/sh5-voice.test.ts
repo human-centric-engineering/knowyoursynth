@@ -91,6 +91,15 @@ describe('the band-pass filter beside the main one (bpf)', () => {
     expect(midOff).toBeGreaterThan(narrowOff * 2);
   });
 
+  it('stays a number when its cutoff is not one', () => {
+    // Arrange + Act: a cutoff that is NaN
+    const out = sine({ cutoff: Number.NaN, res: 0.5 });
+
+    // Assert: the band-pass falls back to its middle rather than filling the voice with NaN
+    expect(allFinite(out)).toBe(true);
+    expect(level(out)).toBeGreaterThan(0.001);
+  });
+
   it('changes nothing when nothing is routed into it', () => {
     // Arrange + Act: the plain voice with and without a band-pass nobody feeds
     const without = render(monoParams(), { sr: SR, len: SR / 4 }).out;
@@ -159,12 +168,25 @@ describe('weak sync (syncWeak)', () => {
     expect(Math.abs(hard - 880)).toBeLessThanOrEqual(0.7);
   });
 
-  it('keeps the sub-octave an octave below a locked slave', () => {
-    // Arrange + Act: the slave's sub-octave square alone, locked from the sharp side
-    const sub = hz(slave(0.2, weak, { sub: 1 }));
+  it('locks a slave tuned just flat of unison, pulling it forward', () => {
+    // Arrange + Act: 0.2 semitones flat, free and weakly synced
+    const free = hz(slave(-0.2, {}));
+    const locked = hz(slave(-0.2, weak));
 
-    // Assert: half the master's 880 Hz, since a pull is no restart for the sub to count
-    expect(Math.abs(sub - 440)).toBeLessThanOrEqual(0.7);
+    // Assert: 870 Hz free; the master's 880 synced
+    expect(free).toBeLessThan(872);
+    expect(Math.abs(locked - 880)).toBeLessThanOrEqual(0.7);
+  });
+
+  it('keeps the sub-octave an octave below a slave locked from either side', () => {
+    // Arrange + Act: the slave's sub-octave square alone, locked sharp (pulled back) and flat (pulled forward)
+    const sharp = hz(slave(0.2, weak, { sub: 1 }));
+    const flat = slave(-0.2, weak, { sub: 1 });
+
+    // Assert: half the master's 880 Hz both ways, and every sample a number
+    expect(Math.abs(sharp - 440)).toBeLessThanOrEqual(0.7);
+    expect(Math.abs(hz(flat) - 440)).toBeLessThanOrEqual(0.7);
+    expect(allFinite(flat)).toBe(true);
   });
 });
 
@@ -197,15 +219,15 @@ describe('envelope trigger sources lfo and none, and Envelope 3 its own', () => 
     expect(Math.abs(opens - 4)).toBeLessThanOrEqual(1);
   });
 
-  it('does not restart an envelope on the LFO when a key is struck', () => {
-    // Arrange: Envelope 1 on the LFO's square (1 Hz, high for the first half second), its sustain low, so a restart
-    // would be heard as the attack's rise back to full
+  it('leaves a free envelope on the LFO to the LFO when a key is struck', () => {
+    // Arrange: Envelope 1 on the LFO's square (1 Hz, high for the first half second) and `free`, its sustain low, so a
+    // restart would be heard as the attack's rise back to full
     const run = (events: Timed[]) =>
       render(
         monoParams({
           osc: [{ level: 0.5, mix: { saw: 1 }, semi: 0 }],
           filter: OPEN,
-          env1: { a: 0.02, d: 0.05, s: 0.3, r: 0.05 },
+          env1: { a: 0.02, d: 0.05, s: 0.3, r: 0.05, free: true },
           vca: { envSrc: 'env1', bias: 0 },
           lfo: { rate: 1, mix: { tri: 1 }, keySync: false },
           trig: { retrig: true, drone: false, repeat: false, src: ['lfo', 'gate'] },
@@ -230,6 +252,22 @@ describe('envelope trigger sources lfo and none, and Envelope 3 its own', () => 
         env1: ENV,
         vca: { envSrc: 'env1', bias: 0 },
         trig: { retrig: true, drone: false, repeat: false, src: ['none', 'gate'] },
+      }),
+      { sr: SR, len: LEN / 2, events: held(60) }
+    ).out;
+
+    // Assert
+    expect(rms(out)).toBeLessThan(1e-4);
+  });
+
+  it('never fires an envelope on none, even with drone or auto set', () => {
+    // Arrange + Act: Envelope 1 on nothing, with the drone and the LFO's auto firing both on
+    const out = render(
+      monoParams({
+        filter: OPEN,
+        env1: ENV,
+        vca: { envSrc: 'env1', bias: 0 },
+        trig: { retrig: true, drone: true, repeat: false, auto: true, src: ['none', 'gate'] },
       }),
       { sr: SR, len: LEN / 2, events: held(60) }
     ).out;

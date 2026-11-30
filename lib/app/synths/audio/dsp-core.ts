@@ -1225,13 +1225,9 @@ function createVoice(
     volT = p.volume == null ? 0.7 : p.volume;
     noiseLT = p.noise ? p.noise.level : 0;
     wheel = p.wheel || 0;
-    const tSrc = p.trig.src;
     [p.env1, p.env2, p.env3].forEach((e, i) => {
       if (!e) return;
       const t = env[i];
-      // an envelope on the LFO's square (`trig.src` 'lfo') answers that alone: a key does not restart it. Envelope 3
-      // with no source of its own goes with Envelope 2's
-      const src = tSrc ? (tSrc[i] ?? (i === 2 ? tSrc[1] : undefined)) : undefined;
       t.a = e.a;
       t.d = e.d;
       t.s = e.s;
@@ -1258,7 +1254,7 @@ function createVoice(
       t.loop = !!e.loop;
       t.loopAll = !!e.loop && !!e.loopAll;
       t.freeze = !!e.freeze;
-      t.free = !!e.free || src === 'lfo';
+      t.free = !!e.free;
     });
     if (first) {
       cutLog = cutLogT;
@@ -2300,10 +2296,10 @@ function createVoice(
 
   /** Gate for envelope k when the SynthDef picks each envelope's source (`trig.src`): 'gate' | 'trig' | 'sh' | 'lfo' | 'none'. */
   function gateFor(tr: TrigParams, k: number, src: EnvTrigSource, rep: boolean, sqV: number) {
+    // nothing fires it (an external trigger jack with nothing in it), whatever else is set
+    if (src === 'none') return false;
     if (tr.drone) return true;
     if (tr.auto) return sqV > 0;
-    // nothing fires it (an external trigger jack with nothing in it)
-    if (src === 'none') return false;
     let on;
     if (src === 'sh') on = ev(DI.envClk) > 0.5;
     // LFO 1's square gates it, key or no key, as the S/H clock does through `envClk`
@@ -2411,13 +2407,15 @@ function createVoice(
     // `bpf` (SH-5): a band-pass of its own, dest `bpfIn` → signal `bpf`; a Q of 0.7 at `res` 0 to about 15 at 1, and its
     // peak at unit gain (the SVF's band-pass times k)
     const bpfP = p.bpf || null;
-    const bpfG = bpfP
-      ? Math.tan(
-          (Math.PI * Math.min(Math.max(bpfP.cutoff == null ? 1000 : bpfP.cutoff, 20), sr * 0.45)) /
-            sr
-        )
-      : 0;
-    const bpfK = bpfP ? 1 / (0.7 * Math.pow(22, Math.min(Math.max(bpfP.res || 0, 0), 1))) : 0;
+    const bpfHz = bpfP && Number.isFinite(bpfP.cutoff) ? bpfP.cutoff : 1000;
+    const bpfRes = bpfP && Number.isFinite(bpfP.res) ? bpfP.res : 0;
+    const bpfG = bpfP ? Math.tan((Math.PI * Math.min(Math.max(bpfHz, 20), sr * 0.45)) / sr) : 0;
+    const bpfK = bpfP ? 1 / (0.7 * Math.pow(22, Math.min(Math.max(bpfRes, 0), 1))) : 0;
+    // with no band-pass, nothing a route reads from it lingers
+    if (!bpfP) {
+      S[SI.bpf] = 0;
+      bpfI1 = bpfI2 = 0;
+    }
     const bpfA1 = bpfP ? 1 / (1 + bpfG * (bpfG + bpfK)) : 0,
       bpfA2 = bpfG * bpfA1,
       bpfA3 = bpfG * bpfA2;
@@ -2891,13 +2889,22 @@ function createVoice(
               if (!o.wrapped) o.subSt ^= 1;
             } else {
               // weak sync (`syncW`): where it was at the moment its master's cycle began; within the window of its own
-              // start or end it is pulled half way to it. That never crosses a cycle's end, so it is no restart (nothing
-              // for the anti-aliasing or the sub-octave to count), and it holds the oscillator in step at whole-number
-              // ratios close to its tuning while leaving it free between them
+              // start or end it is pulled half way to it. Pulled back, it is no restart (nothing for the anti-aliasing
+              // or the sub-octave to count). It holds the oscillator in step at whole-number ratios close to its tuning
+              // and leaves it free between them
               let at = o.phase - since;
               if (at < 0) at += 1;
               if (at < o.syncW) o.phase -= WEAK_PULL * at;
-              else if (at > 1 - o.syncW) o.phase += WEAK_PULL * (1 - at);
+              else if (at > 1 - o.syncW) {
+                o.phase += WEAK_PULL * (1 - at);
+                // pulled forward over its cycle's end, it starts the next one a little early: a wrap like any other
+                if (o.phase >= 1) {
+                  o.phase -= 1;
+                  o.wrapped = true;
+                  o.wrapFrac = o.phase / o.inc;
+                  o.subSt ^= 1;
+                }
+              }
             }
           }
           const ph = o.phase,

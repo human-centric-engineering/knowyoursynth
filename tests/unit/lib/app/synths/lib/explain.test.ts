@@ -153,8 +153,9 @@ describe('explainCable: pitch group', () => {
       osc: base.osc.map((o, i) => (i === 0 ? { ...o, syncTo: 1, syncWeak: 0.03 } : o)),
     }));
     const r = explainCable(weakDef, 'env1.out', 'pitch1.in', weakDef.init, []);
+    expect(r).toBeDefined();
+    expect(r?.hear).toContain('follows the envelope');
     expect(r?.hear).not.toContain('hard-synced');
-    expect(r?.hear).not.toContain('classic sync sweep');
   });
 
   it('kbd forward, a whole number of semitones: wide leaping patterns, not backwards', () => {
