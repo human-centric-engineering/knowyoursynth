@@ -21,7 +21,7 @@
     "lint:fix": "node scripts/run-capped.mjs eslint . --fix --cache --cache-strategy content",
     "lint:staged": "lint-staged",
     "clean:cache": "node -e \"for (const f of ['.eslintcache', '.prettiercache']) require('node:fs').rmSync(f, { force: true })\"",
-    "type-check": "node scripts/run-capped.mjs tsc --noEmit",
+    "type-check": "node scripts/run-capped.mjs tsc --noEmit && node scripts/run-capped.mjs tsc --noEmit -p scripts/app/sounds && node scripts/run-capped.mjs tsc --noEmit -p tests/unit/scripts/app/sounds",
     "format": "prettier --write --cache --cache-strategy content --cache-location .prettiercache .",
     "format:check": "prettier --check --cache --cache-strategy content --cache-location .prettiercache .",
     "format:prisma": "prisma format --schema prisma/schema",
