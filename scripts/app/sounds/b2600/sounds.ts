@@ -6619,11 +6619,11 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'vco1.pw': 'a nearly square pulse on middle C.',
-          'vcf.vco2': 'a second pulse on the same pitch, with a different width.',
-          'vco2.fine': 'the beating between the two pulses, and most of the movement in the tone.',
-          'vcf.vco3': 'an octave below, sent as a sawtooth for weight.',
           'vcf.vco1':
             'the levels into the VCF (voltage-controlled filter). The two pulses match and the sawtooth sits a little under them.',
+          'vco2.fine': 'the beating between the two pulses, and most of the movement in the tone.',
+          'vco2.pw': 'a second pulse on the same pitch, with a different width.',
+          'vcf.vco3': 'an octave below, sent as a sawtooth for weight.',
         },
         listen: 'hold a note. A slow, rolling beat runs through a thick, buzzy tone.',
       },

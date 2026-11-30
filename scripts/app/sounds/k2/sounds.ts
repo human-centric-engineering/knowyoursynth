@@ -10386,7 +10386,7 @@ export const SOUNDS: SoundSpec[] = [
           'out.volume': 5.5,
         },
         notes: {
-          'eg1.delay': 'the body arrives just behind the chiff. This is now the attack you hear.',
+          'eg1.attack': 'the body arrives just behind the chiff. This is now the attack you hear.',
           'eg1.release': 'short, because a recorder stops when the air does.',
           'out.volume': 'low, because both envelopes add to the amplifier at the start of a note.',
         },
