@@ -105,19 +105,35 @@ function nameGroups(def: SynthDef, id: string): string[][] {
       .sort((a, b) => b.length - a.length);
   const printed = clean([c?.name, c?.label?.replace(/\n/g, ' ')]);
   // and the panel's abbreviation a name gives in brackets (`Q` of `Resonance (Q)`, `Fc` of `Cutoff (Fc)`), which the
-  // hand writes alone, one letter or not
-  for (const m of (c?.name ?? '').matchAll(/\(([\p{L}\d]{1,3})\)/gu))
-    if (!/^\d+$/.test(m[1]) && !printed.includes(m[1].toLowerCase()))
-      printed.push(m[1].toLowerCase());
+  // hand writes alone, one letter or not: only one this control alone has (not the CAT's six `(LFO)`s)
+  for (const a of bracketAbbrevs(c?.name))
+    if (
+      !printed.includes(a) &&
+      def.controls.every((x) => x === c || !bracketAbbrevs(x.name).includes(a))
+    )
+      printed.push(a);
   // `envMod` reads `env mod`
   const last = id.split('.').pop() ?? '';
   const camel = last.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[_-]/g, ' ');
   // joined as the hand may write it (`VCO1 6`), and split (`VCO 1`)
   const split = camel.replace(/([a-zA-Z])(\d)/g, '$1 $2').replace(/(\d)([a-zA-Z])/g, '$1 $2');
-  // and how a lesson points at it on the panel (`right switch`, `ГЕНЕРАТОР I`)
+  // and how a lesson points at it on the panel (`right switch`, `ГЕНЕРАТОР I`), when this control alone has it; one
+  // word (`right`) only as the hand writes it, after the name (`FILTER CONTROL (right)`)
   const hint = c?.panelHint?.replace(/\s*\n\s*/g, ' ').toLowerCase();
-  if (hint && !printed.includes(hint)) printed.push(hint);
+  const shared = def.controls.some((x) => x !== c && x.panelHint === c?.panelHint);
+  if (hint && !shared) {
+    const base = (c?.name ?? '').replace(/\s*\([^)]*\)\s*$/, '').toLowerCase();
+    const named = /\s/.test(hint) ? hint : base ? `${base} (${hint})` : '';
+    if (named && !printed.includes(named)) printed.push(named);
+  }
   return [printed, clean([camel, split])];
+}
+
+/** The 1–3 letter abbreviations a name gives in brackets (`q` of `Resonance (Q)`), lower case. */
+function bracketAbbrevs(name: string | undefined): string[] {
+  return [...(name ?? '').matchAll(/\(([\p{L}\d]{1,3})\)/gu)]
+    .map((m) => m[1].toLowerCase())
+    .filter((a) => !/^\d+$/.test(a));
 }
 
 /** Whether `text` holds `name` as whole words: `in` is not in `Lines`. */
@@ -154,8 +170,6 @@ const words = (text: string): string[] => text.toLowerCase().match(/\p{L}{3,}/gu
 /** Words a readout or cable line prints besides names and values, which the writer prints again. */
 const PLAIN = new Set([
   'about',
-  // `Osc B sawtooth only`: the readouts print the other waves off
-  'only',
   'all',
   'with',
   'then',
@@ -648,6 +662,10 @@ export function toStepSpec(
         .map(plain);
       return !!plain(note) && (plain(setting) === plain(note) || tails.includes(plain(note)));
     };
+  // `Osc B sawtooth only` restates a step that sets the others off, which the readouts print
+  const onlyWord = Object.values(st.set ?? {}).some((v) => v === false || v === 0 || v === 'off')
+    ? ['only']
+    : [];
   const isUi = (id: string) => def.controls.find((x) => x.id === id)?.ui === true;
   // A line's note goes on the last of its controls with no note yet, a control the line names by its printed name
   // before one it only matched by its id (`cutoff` of `hpf.cutoff`), and one that makes the sound before a panel-mode
@@ -735,6 +753,7 @@ export function toStepSpec(
     const known = on.flatMap((id) => [
       ...knownOf(def, id, st.set?.[id], at),
       positionOf(st.set?.[id]),
+      ...onlyWord,
     ]);
     // words may be any the panel prints (`Loudness ATTACK`); numbers must be the step's own
     if (
@@ -851,6 +870,7 @@ export function toStepSpec(
       const known = ids.flatMap((id) => [
         ...knownOf(def, id, st.set?.[id], values),
         positionOf(st.set?.[id]),
+        ...onlyWord,
       ]);
       const extra = leftover(head, known, panelText(def, ids)).length > 0;
       // A value in prose (`Hold the key 2 s`) is not shorthand: two of the step's readouts, or one after a word of
@@ -901,6 +921,7 @@ export function toStepSpec(
     const known = ids.flatMap((id) => [
       ...knownOf(def, id, st.set?.[id], values),
       positionOf(st.set?.[id]),
+      ...onlyWord,
     ]);
     const headMoves =
       leftover(head, known, values ? panelText(def, ids) : ids.flatMap((id) => hintWords(def, id)))

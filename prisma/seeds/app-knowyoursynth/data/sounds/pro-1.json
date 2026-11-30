@@ -1839,7 +1839,7 @@
         {
           "title": "Square wave carrier, fixed modulator",
           "module": "osc",
-          "why": "Oscillator A is the carrier, the tone you hear. Oscillator B is set up as the modulator: fixed at one pitch so it has no simple relation to the notes you play.\n- Osc A sawtooth off\n- Osc A pulse on\n- PULSE WIDTH (osc A pw) 5 · 50 %\n- OCTAVE (osc A) 3: the modulator’s pitch. Low settings pack the extra overtones close for a dense clang; higher ones spread them for a thinner, glassier hit.\n- FREQUENCY (osc A) 0 · 0 st\n- Sync off: A runs freely.\n- Osc B sawtooth off\n- Osc B triangle on: the smoothest modulator shape, giving the most bell-like result.\n- Osc B pulse off\n- OCTAVE (osc B) 1: a high square wave in tune (octaves run 0 to 3), saw off.\n- FREQUENCY (osc B) 4.1 · +5.7 st\n- Osc B low frequency NORMAL\n- Osc B keyboard off: B stays at one audio-rate pitch whatever you play.\n- Listen for: a high square. B is silent, so nothing else changes yet.",
+          "why": "Oscillator A is the carrier, the tone you hear. Oscillator B is set up as the modulator: fixed at one pitch so it has no simple relation to the notes you play.\n- Osc A sawtooth off\n- Osc A pulse on\n- PULSE WIDTH (osc A pw) 5 · 50 %\n- OCTAVE (osc A) 3: a high square wave in tune (octaves run 0 to 3), saw off.\n- FREQUENCY (osc A) 0 · 0 st\n- Sync off: A runs freely.\n- Osc B sawtooth off\n- Osc B triangle on: the smoothest modulator shape, giving the most bell-like result.\n- Osc B pulse off\n- OCTAVE (osc B) 1\n- FREQUENCY (osc B) 4.1 · +5.7 st: the modulator’s pitch. Low settings pack the extra overtones close for a dense clang; higher ones spread them for a thinner, glassier hit.\n- Osc B low frequency NORMAL\n- Osc B keyboard off: B stays at one audio-rate pitch whatever you play.\n- Listen for: a high square. B is silent, so nothing else changes yet.",
           "set": {
             "oscA.saw": false,
             "oscA.pulse": true,
@@ -6805,7 +6805,7 @@
         {
           "title": "Half-open filter with a soft pluck",
           "module": "filter",
-          "why": "A half-open low-pass filter with a soft pluck. The filter envelope, an ADSR (attack, decay, sustain, release), brightens the front of each note. CUTOFF 5.6 (just under 1 kHz), RESONANCE 2.\n- CUTOFF 5.6 · 957 Hz\n- RESONANCE 2: half open with a small peak.\n- ENVELOPE AMOUNT 3.5: opens nearly three octaves at the start.\n- KEYBOARD AMOUNT 6: slightly more than half tracking.\n- ATTACK (filter env) 0 · 2 ms\n- DECAY (filter env) 5.5 · 270 ms\n- SUSTAIN (filter env) 4: with ATTACK 0 and RELEASE 140 ms, at once, then settling back over about a quarter of a second.\n- RELEASE (filter env) 4.5 · 140 ms\n- Listen for: each note starting bright and settling, with the waver carrying on underneath.",
+          "why": "A half-open low-pass filter with a soft pluck. The filter envelope, an ADSR (attack, decay, sustain, release), brightens the front of each note.\n- CUTOFF 5.6 · 957 Hz\n- RESONANCE 2: half open with a small peak.\n- ENVELOPE AMOUNT 3.5: opens nearly three octaves at the start.\n- KEYBOARD AMOUNT 6: slightly more than half tracking.\n- ATTACK (filter env) 0 · 2 ms\n- DECAY (filter env) 5.5 · 270 ms\n- SUSTAIN (filter env) 4: with ATTACK 0 and RELEASE 140 ms, at once, then settling back over about a quarter of a second.\n- RELEASE (filter env) 4.5 · 140 ms\n- Listen for: each note starting bright and settling, with the waver carrying on underneath.",
           "set": {
             "filter.cutoff": 5.6,
             "filter.res": 2,
@@ -8972,7 +8972,7 @@
         {
           "title": "Mellow filter",
           "module": "filter",
-          "why": "The filter takes the fizz off the top and adds a slight brightening after each note starts. ENVELOPE AMOUNT 1.5, slow filter ADSR.\n- CUTOFF 5.6 · 957 Hz: mellow, a little under 1 kHz. Higher and the strings get harsh.\n- RESONANCE 0.5: almost none, so no peak.\n- KEYBOARD AMOUNT 6: higher notes open the filter more than halfway, so the top of a chord keeps its air.\n- ENVELOPE AMOUNT 1.5: the filter envelope (ADSR: attack, decay, sustain, release) lifts the cutoff slightly on each note. ATTACK 380 ms makes it slow; DECAY 660 ms, SUSTAIN 7 and RELEASE 920 ms keep it smooth.\n- ATTACK (filter env) 6.5 · 380 ms\n- DECAY (filter env) 6.5 · 660 ms\n- SUSTAIN (filter env) 7\n- RELEASE (filter env) 6.5 · 920 ms\n- Listen for: notes start slightly darker and brighten a little over the first half second.",
+          "why": "The filter takes the fizz off the top and adds a slight brightening after each note starts.\n- CUTOFF 5.6 · 957 Hz: mellow, a little under 1 kHz. Higher and the strings get harsh.\n- RESONANCE 0.5: almost none, so no peak.\n- KEYBOARD AMOUNT 6: higher notes open the filter more than halfway, so the top of a chord keeps its air.\n- ENVELOPE AMOUNT 1.5: the filter envelope (ADSR: attack, decay, sustain, release) lifts the cutoff slightly on each note. ATTACK 380 ms makes it slow; DECAY 660 ms, SUSTAIN 7 and RELEASE 920 ms keep it smooth.\n- ATTACK (filter env) 6.5 · 380 ms\n- DECAY (filter env) 6.5 · 660 ms\n- SUSTAIN (filter env) 7\n- RELEASE (filter env) 6.5 · 920 ms\n- Listen for: notes start slightly darker and brighten a little over the first half second.",
           "set": {
             "filter.cutoff": 5.6,
             "filter.res": 0.5,
