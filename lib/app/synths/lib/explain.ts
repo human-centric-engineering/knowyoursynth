@@ -1043,7 +1043,7 @@ function lfoInUse(ctx: Ctx): boolean {
   const { ep } = ctx;
   const viaLfo = (sig: string, g = 1) =>
     resolve(ctx, sig).some((l) => l.root.startsWith('lfo') && Math.abs(l.gain * g) > 0.001);
-  if (ep.trig && ep.trig.repeat) return true;
+  if (ep.trig && (ep.trig.repeat || (ep.trig.src ?? []).some((s) => s === 'lfo'))) return true;
   if ((ep.routes || []).some((r) => r.src.startsWith('lfo') && Math.abs(r.amt) > 0.0005))
     return true;
   if (
@@ -1259,7 +1259,12 @@ export function explainCable(
       smooth: leaf.root === 'random' && shOf(ep).glide > 0.25,
       doubles: group === 'amp' && !replaced && leaf.root === ep.vca.envSrc,
       self: oscIdx >= 0 && leaf.root === `osc${oscIdx + 1}`,
-      synced: oscIdx >= 0 && !!ep.osc[oscIdx] && (ep.osc[oscIdx].syncTo ?? -1) >= 0,
+      // hard sync only: a weakly synced oscillator's pitch still moves
+      synced:
+        oscIdx >= 0 &&
+        !!ep.osc[oscIdx] &&
+        (ep.osc[oscIdx].syncTo ?? -1) >= 0 &&
+        !((ep.osc[oscIdx].syncWeak ?? 0) > 0),
     };
     if (leaf.cancel)
       return `Nothing. Two copies of ${sigName(def, leaf.cancel)} meet on the way to this cable, equal and opposite, so they cancel. Turn one of them down and the rest gets through.`;
@@ -1405,7 +1410,7 @@ export function explainCable(
     );
   const widest = Math.max(0, ...live.map((l) => Math.abs(l.gain * jackAmt)));
   const syncedOsc = /^pitch\d$/.test(bDest) ? ep.osc[Number(bDest.slice(5)) - 1] : undefined;
-  const synced = !!syncedOsc && (syncedOsc.syncTo ?? -1) >= 0;
+  const synced = !!syncedOsc && (syncedOsc.syncTo ?? -1) >= 0 && !((syncedOsc.syncWeak ?? 0) > 0);
   const viaAtt = live.some((l) => l.path.includes('att1') || l.path.includes('att2'));
   if (
     group === 'pitch' &&

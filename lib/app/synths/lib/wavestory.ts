@@ -88,6 +88,7 @@ const STAGES: [StageId, string, string[]][] = [
     'How often it repeats',
     [
       'osc.semi',
+      'osc.syncWeak',
       'osc.kbd',
       'osc.fixedNote',
       'tune',
@@ -106,7 +107,7 @@ const STAGES: [StageId, string, string[]][] = [
     'How much of each source',
     ['osc.level', 'noise.level', 'noise.gain', 'ext.level', 'preamp'],
   ],
-  ['filter', 'What the filter takes off', ['filter', 'hpf', 'post']],
+  ['filter', 'What the filter takes off', ['filter', 'hpf', 'bpf', 'post']],
   ['amp', 'Swell and fall of each note', ['env1', 'env2', 'env3', 'vca', 'trig']],
   [
     'move',
@@ -158,7 +159,7 @@ const GATES: [string[], (p: StoryParams) => boolean][] = [
 
 /** True if this parameter belongs to a source or a unit that is off, so changing it cannot show on the trace. */
 function gated(path: string, p: StoryParams): boolean {
-  const m = /^osc\.(\d+)\.(mix|pw|semi|kbd|fixedNote|syncTo)/.exec(path);
+  const m = /^osc\.(\d+)\.(mix|pw|semi|kbd|fixedNote|syncTo|syncWeak)/.exec(path);
   if (m) {
     const o = (p.osc || [])[Number(m[1])];
     return !o || !(o.level > 0);
@@ -323,7 +324,11 @@ function pitchText(def: SynthDef, p: StoryParams): string {
       );
   }
   const sync = src.find((s) => (s.o.syncTo ?? -1) >= 0);
-  if (sync)
+  if (sync && (sync.o.syncWeak ?? 0) > 0)
+    bits.push(
+      `${sync.name} is weakly synced: tuned close to a simple interval with its master it is pulled into step and holds still on the screen, and tuned between them it runs free.`
+    );
+  else if (sync)
     bits.push(
       `${sync.name} is hard-synced: it is restarted by its master every cycle, so its shape is cut off part-way through and the trace keeps a fixed number of cycles across the screen however far you tune it.`
     );
@@ -375,7 +380,13 @@ function filterText(def: SynthDef, p: StoryParams): string {
   const morph = f.morph ?? NaN;
   const fm = f.mode === 'morph' ? (morph < 0.3 ? 'lp' : morph > 0.7 ? 'hp' : 'notch') : f.mode;
   const mode = MODE_WORD[fm] || fm;
-  const kind = f.type === 'ladder' ? '24 dB ladder' : 'state-variable';
+  // the ladder's high-pass taken after one stage (`hpPoles: 1`, the MS-5) is 6 dB, not 24
+  const kind =
+    f.type !== 'ladder'
+      ? 'state-variable'
+      : fm === 'hp' && f.hpPoles === 1
+        ? '6 dB ladder'
+        : '24 dB ladder';
   const bits = [`The ${kind} filter is ${mode} at ${hz(f.cutoff)}.`];
   if (fm === 'lp')
     bits.push(
@@ -406,6 +417,11 @@ function filterText(def: SynthDef, p: StoryParams): string {
       `${envName(def, f.envSrc || 'env1')} moves the cutoff by ${Math.abs(f.envAmt).toFixed(1)} octaves ${f.envAmt > 0 ? 'up' : 'down'} on each note, so hold a note and watch the corners ${f.envAmt > 0 ? 'sharpen and then soften' : 'soften'} as the envelope moves.`
     );
   if (p.hpf) bits.push(`there is also a high-pass stage before it, at ${hz(p.hpf.cutoff)}.`);
+  // the SH-5's band-pass beside it, when something is heard through it
+  if (p.bpf && routings(p).some((r) => r.src === 'bpf'))
+    bits.push(
+      `a band-pass filter beside it passes only a band round ${hz(p.bpf.cutoff)}, the hump in the middle of the harmonics that gives a vowel its colour.`
+    );
   return sentences(bits);
 }
 
@@ -436,7 +452,7 @@ function ampText(def: SynthDef, p: StoryParams): string {
     bits.push(
       `The amplifier is held ${pct(p.vca.bias)} open with no key down (a drone), so there is a trace on screen even when you are not playing.`
     );
-  if (p.trig && p.trig.repeat)
+  if (p.trig && (p.trig.repeat || (p.trig.src ?? []).some((s) => s === 'lfo')))
     bits.push('the envelopes are being retriggered by the LFO, so the height pulses on its own.');
   return sentences(bits);
 }

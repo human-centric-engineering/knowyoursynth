@@ -138,6 +138,33 @@ describe('waveStory — pitch and width', () => {
     expect(text).toContain('ignores the keyboard');
   });
 
+  it('says a weakly synced oscillator is pulled into step, not restarted', () => {
+    const def = withExtra((p) => {
+      const osc = [...p.osc];
+      osc[1] = { ...osc[1], syncTo: 0, syncWeak: 0.03 };
+      return { ...p, osc };
+    });
+    const story = waveStory(def, { ...def.init, 'mix.osc2': 5 }, [], 0);
+    const text = story.stages.find((s) => s.id === 'pitch')?.text ?? '';
+
+    expect(text).toContain('weakly synced');
+    expect(text).not.toContain('hard-synced');
+  });
+
+  it('names the band-pass beside the filter only while something is heard through it', () => {
+    const quiet = withExtra((p) => ({ ...p, bpf: { cutoff: 800, res: 0.5 } }));
+    const heard = withExtra((p) => ({
+      ...p,
+      bpf: { cutoff: 800, res: 0.5 },
+      routes: [{ src: 'bpf', dst: 'vcaIn', amt: 1 }],
+    }));
+    const text = (def: typeof quiet) =>
+      waveStory(def, def.init, [], 0).stages.find((s) => s.id === 'filter')?.text ?? '';
+
+    expect(text(quiet)).not.toContain('band-pass');
+    expect(text(heard)).toContain('band-pass filter beside it passes only a band round 800 Hz');
+  });
+
   it('reports the gap in semitones for a wide, non-octave spread', () => {
     const def = makeMiniD();
     const story = waveStory(def, { ...def.init, 'mix.osc2': 5, 'osc2.detune': 7 }, [], 0);

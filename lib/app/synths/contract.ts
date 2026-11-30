@@ -1636,6 +1636,13 @@ export interface OscParams {
   /** Index of the master oscillator for hard sync, or −1 (default). */
   syncTo?: number;
   /**
+   * Weak sync with `syncTo` (the SH-5's SYNC WEAK), 0..0.5: at each cycle of its master, an oscillator within this
+   * fraction of a cycle of its own start or end is pulled half way to it, never restarted. So it locks to the master at
+   * whole-number ratios near where it is tuned (a fifth every second master cycle), with no beating, and runs free
+   * between them, where hard sync would make it a sync sound. Absent or 0: hard sync. Reasoned, not measured.
+   */
+  syncWeak?: number;
+  /**
    * Linear FM (the DFAM's 1→2 FM AMOUNT): the oscillator's frequency is multiplied by 1 + `depth` × oscillator
    * `from`'s output (−1..1), so at depth 1 it swings from nothing to twice its pitch. Dest `fmLinAmt` adds to the
    * depth. Unlike a route into `pitch2`, the swing is the same in hertz above and below the pitch, so the pitch heard
@@ -1833,6 +1840,11 @@ export interface FilterParams {
    * The resonance is always fed back from the fourth, so a 1- or 2-pole slope still peaks and self-oscillates.
    */
   poles?: 1 | 2 | 3 | 4;
+  /**
+   * Ladder only: `1` takes the high-pass after the first of its four stages, 6 dB/oct (the MS-5's 1-pole high-pass
+   * beside its 4-pole low-pass); absent, it is the four-stage high-pass. The resonance is still fed back from the fourth.
+   */
+  hpPoles?: 1;
   /** 0..1 for `mode: 'morph'`. */
   morph?: number;
 }
@@ -1937,16 +1949,25 @@ export interface GlideParams {
   steps?: boolean;
 }
 
-/** What fires an envelope: dest `gateIn`, a pulse on each rise of `trigIn` (or each note), or `envClk`. */
-export type EnvTrigSource = 'gate' | 'trig' | 'sh';
+/**
+ * What fires an envelope: dest `gateIn`, a pulse on each rise of `trigIn` (or each note), `envClk`, LFO 1's square
+ * (`'lfo'`: high for its first half cycle, key or no key, as `envClk` is), or nothing (`'none'`: an external trigger
+ * jack with nothing in it, which `drone` and `auto` do not override). A key still restarts an envelope on `'sh'` or
+ * `'lfo'` while its gate is high unless the envelope is `free`. `'lfo'` with no key held is for a single voice: a voice
+ * of a `poly` or `dual` synth with no key is idle and runs nothing.
+ */
+export type EnvTrigSource = 'gate' | 'trig' | 'sh' | 'lfo' | 'none';
 
 export interface TrigParams {
   retrig: boolean;
   drone: boolean;
   /** Envelopes gated by the LFO square. */
   repeat: boolean;
-  /** Per envelope `[env1, env2]`. */
-  src?: [EnvTrigSource, EnvTrigSource];
+  /**
+   * Per envelope `[env1, env2]`, or `[env1, env2, env3]`: the third gives Envelope 3 a source of its own (the SH-5's
+   * fixed envelope on the keys while the ADSR runs from the S/H clock). Without it Envelope 3 fires with Envelope 2.
+   */
+  src?: [EnvTrigSource, EnvTrigSource] | [EnvTrigSource, EnvTrigSource, EnvTrigSource];
   /** Fire the envelopes from the LFO square with no key held. */
   auto?: boolean;
 }
@@ -2693,6 +2714,12 @@ export interface EngineParams {
   hpf?: HighPassParams;
   /** A 6 dB high-pass utility with nothing wired in: dest `hp6In` → signal `hp6`. */
   hp6?: { cutoff: number };
+  /**
+   * A band-pass filter of its own, beside the main one (the SH-5's BAND PASS FILTER): dest `bpfIn` → signal `bpf`, with
+   * nothing wired in. `cutoff` is its centre in Hz; `res` 0..1 narrows the band, from a Q of 0.7 to about 15. Its peak
+   * passes at unit gain whatever the width. No modulation input. Reasoned, not measured.
+   */
+  bpf?: { cutoff: number; res: number };
   /** Signal `sub` carries Oscillator 2's sub-octave square. */
   subOut?: boolean;
   poly?: PolyParams;
