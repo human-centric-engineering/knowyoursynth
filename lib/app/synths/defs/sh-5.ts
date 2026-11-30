@@ -150,7 +150,7 @@ jack('j.exprOut', SX(9), 'EXPR OUT', {
   dir: 'out',
   signal: 'vca',
   name: 'EXPRESSION OUTPUT',
-  help: 'The VCA’s output, for a loop through an effect or a volume pedal back into EXPRESSION INPUT.',
+  help: 'The VCA’s output before OUT LEVEL, for a loop through an effect or a volume pedal back into EXPRESSION INPUT.',
 });
 jack('j.exprIn', SX(10), 'EXPR IN', {
   dir: 'in',
@@ -164,19 +164,19 @@ jack('j.outR', SX(11), 'R', {
   dir: 'out',
   signal: 'out',
   name: 'OUTPUT R',
-  help: 'The right output. A cable here takes the VCA’s output before PANNING and the LEVEL switch.',
+  help: 'The right output. A cable here takes the VCA’s output before OUT LEVEL, PANNING and the LEVEL switch.',
 });
 jack('j.outL', SX(12), 'L', {
   dir: 'out',
   signal: 'out',
   name: 'OUTPUT L',
-  help: 'The left output. A cable here takes the VCA’s output before PANNING and the LEVEL switch.',
+  help: 'The left output. A cable here takes the VCA’s output before OUT LEVEL, PANNING and the LEVEL switch.',
 });
 jack('j.outMono', SX(13), 'MONO', {
   dir: 'out',
   signal: 'out',
   name: 'MONO',
-  help: 'The one output, for a single amplifier. A cable here takes the VCA’s output before the LEVEL switch.',
+  help: 'The one output, for a single amplifier. A cable here takes the VCA’s output before OUT LEVEL and the LEVEL switch.',
 });
 p.slide('out.level', SX(14), JY - 3, 26, 10, 'h');
 p.text(SX(14) - 9, JY - 14, 'H', 5.5, { fill: LIGHT });

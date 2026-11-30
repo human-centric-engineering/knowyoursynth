@@ -404,13 +404,13 @@
         {
           "title": "Let it drift",
           "module": "lfo",
-          "why": "The sample and hold on RANDOM, slow, with a long lag, on the VCF’s cutoff.\n- Sample and hold source Random\n- Sample time 2 · 750 ms\n- Lag time 9 · 410 ms\n- VCF mod source S/H\n- VCF mod 9\n- Listen for: the whistle rising and falling like wind.",
+          "why": "The sample and hold on RANDOM, slow, with a long lag, on the VCF’s cutoff.\n- Sample and hold source Random\n- Sample time 2 · 750 ms\n- Lag time 9 · 410 ms\n- VCF mod source S/H\n- VCF mod 5\n- Listen for: the whistle rising and falling like wind.",
           "set": {
             "sh.src": "random",
             "sh.time": 2,
             "sh.lag": 9,
             "vcf.mod_src": "sh",
-            "vcf.mod": 9
+            "vcf.mod": 5
           }
         }
       ],

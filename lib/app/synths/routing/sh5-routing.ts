@@ -217,7 +217,7 @@ function edges(): RoutingEdge[] {
       signal: 'cv',
       label: 'cutoff',
       when: eq('vcf.mod_src', v),
-      levels: ['vcf.mod'],
+      levels: [{ id: 'vcf.mod', pow: 2 }],
     })
   );
   (
@@ -268,6 +268,7 @@ function edges(): RoutingEdge[] {
     from: 'vca',
     to: 'pan',
     signal: 'audio',
+    levels: [{ id: 'vca.out', pow: 1.7 }],
     breaks: 'j.exprIn',
   });
   // what fires the envelopes, and the keys restarting LFO-2's delay

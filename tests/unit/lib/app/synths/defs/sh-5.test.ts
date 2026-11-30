@@ -186,6 +186,14 @@ describe('Roland SH-5 toEngine, switch by switch', () => {
       6
     );
     expect(cut({ 'ctrl.transpose': 'h', 'vcf.kybd': 0 })).toBe(cut({ 'vcf.kybd': 0 }));
+    // as it carries TUNE and the bender on the VCOs: a fifth's bend moves a following cutoff a fifth
+    expect(cut({ 'ctrl.tune': 1.5, 'vcf.kybd': 10 })).toBeCloseTo(
+      cut({ 'vcf.kybd': 10 }) * Math.pow(2, 1.5 / 12),
+      6
+    );
+    const bent = run({ 'vcf.kybd': 10, 'ctrl.bend_range': 'quint' }, { ...CTX, bend: 1 });
+    expect(bent.tune).toBe(7);
+    expect(bent.filter.cutoff).toBeCloseTo(cut({ 'vcf.kybd': 10 }) * Math.pow(2, 7 / 12), 6);
     expect(run({ 'ctrl.tune': -1.5 }).tune).toBe(-1.5);
     expect(readout('vco1.pitch', 3)).toBe('+3 st');
   });
@@ -218,9 +226,11 @@ describe('Roland SH-5 toEngine, switch by switch', () => {
       4.8,
       10
     );
-    // squared as MOD (VCO) is: half an octave at 5, two at 10
-    expect(route({ 'vcf.mod_src': 'sh', 'vcf.mod': 5 }, 'sh', 'cutoff')?.amt).toBeCloseTo(0.5, 10);
-    expect(route({ 'vcf.mod_src': 'sh', 'vcf.mod': 10 }, 'sh', 'cutoff')?.amt).toBeCloseTo(2, 10);
+    // through the guide's marks: an eighth of an octave at 2.5, three at 7.5, four at 10
+    const mod = (m: number) => route({ 'vcf.mod_src': 'sh', 'vcf.mod': m }, 'sh', 'cutoff')?.amt;
+    expect(mod(2.5)).toBeCloseTo(0.125, 10);
+    expect(mod(7.5)).toBeCloseTo(3, 10);
+    expect(mod(10)).toBeCloseTo(4, 10);
     expect(readout('vcf.cutoff', 0)).toBe('20 Hz');
   });
 

@@ -1422,7 +1422,7 @@
       "routes": [
         { "amt": 1, "dst": "ringA", "src": "osc1" },
         { "amt": 1, "dst": "ringB", "src": "osc2" },
-        { "amt": 0.5, "dst": "cutoff", "src": "lfo2" },
+        { "amt": 1.5625, "dst": "cutoff", "src": "lfo2" },
         { "amt": 1, "dst": "amp", "src": "env2" }
       ]
     },
@@ -1430,7 +1430,7 @@
       "routes": [
         { "amt": 1, "dst": "ringA", "src": "osc1" },
         { "amt": 1, "dst": "ringB", "src": "osc2" },
-        { "amt": 1.125, "dst": "cutoff", "src": "lfo2" },
+        { "amt": 3, "dst": "cutoff", "src": "lfo2" },
         { "amt": 1, "dst": "amp", "src": "env2" }
       ]
     },
@@ -1438,7 +1438,7 @@
       "routes": [
         { "amt": 1, "dst": "ringA", "src": "osc1" },
         { "amt": 1, "dst": "ringB", "src": "osc2" },
-        { "amt": 2, "dst": "cutoff", "src": "lfo2" },
+        { "amt": 4, "dst": "cutoff", "src": "lfo2" },
         { "amt": 1, "dst": "amp", "src": "env2" }
       ]
     },
@@ -3167,7 +3167,7 @@
       "routes": [
         { "amt": 1, "dst": "ringA", "src": "osc1" },
         { "amt": 1, "dst": "ringB", "src": "osc2" },
-        { "amt": 0.5, "dst": "cutoff", "src": "lfo2" },
+        { "amt": 1.5625, "dst": "cutoff", "src": "lfo2" },
         { "amt": 1, "dst": "amp", "src": "env2" }
       ]
     },
@@ -3175,7 +3175,7 @@
       "routes": [
         { "amt": 1, "dst": "ringA", "src": "osc1" },
         { "amt": 1, "dst": "ringB", "src": "osc2" },
-        { "amt": 1.125, "dst": "cutoff", "src": "lfo2" },
+        { "amt": 3, "dst": "cutoff", "src": "lfo2" },
         { "amt": 1, "dst": "amp", "src": "env2" }
       ]
     },
@@ -3183,7 +3183,7 @@
       "routes": [
         { "amt": 1, "dst": "ringA", "src": "osc1" },
         { "amt": 1, "dst": "ringB", "src": "osc2" },
-        { "amt": 2, "dst": "cutoff", "src": "lfo2" },
+        { "amt": 4, "dst": "cutoff", "src": "lfo2" },
         { "amt": 1, "dst": "amp", "src": "env2" }
       ]
     },

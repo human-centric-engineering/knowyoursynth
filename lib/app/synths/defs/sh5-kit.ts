@@ -107,11 +107,17 @@ export const PORTA_FIXED_S = 20;
 /** MOD (VCO) at 10 swings the pitch two octaves either way, squared so vibrato sits low on the knob. */
 export const vcoModSemi = (v: number): number => 24 * Math.pow(v / 10, 2);
 /**
- * MOD (VCF) at 10 moves the cutoff two octaves either way, squared as MOD (VCO) is, so the same mark moves the cutoff
- * as far as it moves the pitch: the guide sets both at 2 to 2.5 for a gentle waver (its trombone, vibraphone and
- * whistle), and at 7.5 for bubbles.
+ * MOD (VCF): how many octaves either way the modulation moves the cutoff, through the guide's marks. Its charts set it
+ * at 2 to 2.5 for a gentle waver (the trombone, vibraphone and whistle, where an eighth of an octave is a semitone and
+ * a half of the whistle's pitch) and at 7.5 for the comical bubble's wide random jumps (three octaves); at 10, four.
  */
-export const vcfModOct = (v: number): number => 2 * Math.pow(v / 10, 2);
+export const vcfModOct = (v: number): number =>
+  pwl(v, [
+    [0, 0],
+    [2.5, 0.125],
+    [7.5, 3],
+    [10, 4],
+  ]);
 /** SENS at 10 opens the cutoff eight octaves at the envelope's peak. */
 export const sensOct = (v: number): number => 8 * (v / 10);
 /** The fixed envelope's smaller range than the ADSR's (Amazona, on the MS-5): reasoned, not measured. */
@@ -292,10 +298,14 @@ export function sh5Engine(v: ControlValues, ctx: EngineContext, variant: Variant
       type: 'ladder',
       mode: mode === 'hpf' ? 'hp' : mode === 'bpf' ? 'bp' : 'lp',
       hpPoles: 1,
-      // TRANSPOSE shifts the keyboard's voltage, so KYBD FOLLOW carries it to the cutoff as it does the keys
+      // TRANSPOSE, TUNE and the bender are on the keyboard's voltage (spec c03, c05), so KYBD FOLLOW carries them to
+      // the cutoff as it does the keys
       cutoff:
         cutHz(num(v, 'vcf.cutoff'), variant) *
-        Math.pow(2, (transpose / 12) * (num(v, 'vcf.kybd') / 10)),
+        Math.pow(
+          2,
+          ((transpose + num(v, 'ctrl.tune') + bendSemi) / 12) * (num(v, 'vcf.kybd') / 10)
+        ),
       res: clamp(num(v, 'vcf.res') / 8, 0, 1.1),
       envAmt: 0,
       envSrc: 'env1',
@@ -976,7 +986,7 @@ export function sh5Specs(variant: Variant): Record<string, Spec> {
       max: ms5 ? 2 : 1.5,
       def: 0,
       fmt: fmtSemi,
-      help: `Tunes both VCOs together, up to ${ms5 ? 'two semitones' : 'a semitone and a half'} either way.`,
+      help: `Tunes both VCOs together, up to ${ms5 ? 'two semitones' : 'a semitone and a half'} either way. VCO-2 off the keys keeps its pitch.`,
     },
     'ctrl.bend_range': options(
       'mod',
@@ -1023,7 +1033,7 @@ export function sh5Specs(variant: Variant): Record<string, Spec> {
         ['vco', 'VCO'],
         ['vcf', 'VCF'],
       ],
-      'What the BENDER lever moves: the pitch of both VCOs, or the VCF’s cutoff, for a wah by hand (example 15).'
+      'What the BENDER lever moves: the pitch of both VCOs (VCO-2 off the keys keeps its pitch), or the VCF’s cutoff, for a wah by hand (example 15).'
     ),
     // Outputs
     'out.phones': ten(
