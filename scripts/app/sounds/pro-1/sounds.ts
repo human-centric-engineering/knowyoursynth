@@ -37,7 +37,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Saw and pulse together',
         module: 'osc',
-        why: 'Oscillator A gets two waveforms at once, which most synths cannot do, and Oscillator B is set up as a second saw to widen it. Together they give a bright, full riff tone with plenty of harmonics for the filter to work on. Osc B sawtooth only, FREQUENCY +0.1 st.',
+        why: 'Oscillator A gets two waveforms at once, which most synths cannot do, and Oscillator B is set up as a second saw to widen it. Together they give a bright, full riff tone with plenty of harmonics for the filter to work on.',
         set: {
           'oscA.saw': true,
           'oscA.pulse': true,
@@ -561,7 +561,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Let the LFO move both pulse widths',
         module: 'mod',
-        why: 'The LFO (low-frequency oscillator) is a slow wave used to move other settings. Here it moves the pulse width of both oscillators through the modulation section, which the ear hears as several detuned oscillators. LFO triangle only.',
+        why: 'The LFO (low-frequency oscillator) is a slow wave used to move other settings. Here it moves the pulse width of both oscillators through the modulation section, which the ear hears as several detuned oscillators.',
         set: {
           'lfo.tri': true,
           'lfo.saw': false,
@@ -846,7 +846,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'LFO sweeps the filter',
         module: 'mod',
-        why: 'The LFO (low-frequency oscillator) is a slow wave. Sent through the modulation section to the filter cutoff, it sweeps the brightness up and down to make a wobble. LFO triangle only, FREQUENCY 5 (1.55 Hz).',
+        why: 'The LFO (low-frequency oscillator) is a slow wave. Sent through the modulation section to the filter cutoff, it sweeps the brightness up and down to make a wobble.',
         set: {
           'lfo.tri': true,
           'lfo.saw': false,
@@ -1257,7 +1257,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two pulse waves, an octave apart',
         module: 'osc',
-        why: 'Two pulse waves and no saw: a square for the hollow body and a narrower pulse an octave up for edge. This is the core of a clean, bright pop lead. Osc B pulse only, PULSE WIDTH 2.5 (27 %).',
+        why: 'Two pulse waves and no saw: a square for the hollow body and a narrower pulse an octave up for edge. This is the core of a clean, bright pop lead.',
         set: {
           'oscA.saw': false,
           'oscA.pulse': true,
@@ -1786,7 +1786,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Pulse on top, saw an octave below',
         module: 'osc',
-        why: 'A pulse on top and a saw an octave below give a low bass with both pitch definition and weight. Osc B sawtooth only, OCTAVE 0.',
+        why: 'A pulse on top and a saw an octave below give a low bass with both pitch definition and weight.',
         set: {
           'oscA.saw': false,
           'oscA.pulse': true,
@@ -1854,7 +1854,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Slow LFO',
         module: 'lfo',
-        why: 'The LFO (low-frequency oscillator) is a slow wave used to move other settings. It is set very slow here, to drift the tone over several bars. LFO triangle only.',
+        why: 'The LFO (low-frequency oscillator) is a slow wave used to move other settings. It is set very slow here, to drift the tone over several bars.',
         set: {
           'lfo.tri': true,
           'lfo.saw': false,
@@ -2463,7 +2463,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Square wave carrier, fixed modulator',
         module: 'osc',
-        why: 'Oscillator A is the carrier, the tone you hear. Oscillator B is set up as the modulator: fixed at one pitch so it has no simple relation to the notes you play. Osc B triangle only.',
+        why: 'Oscillator A is the carrier, the tone you hear. Oscillator B is set up as the modulator: fixed at one pitch so it has no simple relation to the notes you play.',
         set: {
           'oscA.saw': false,
           'oscA.pulse': true,
@@ -2612,7 +2612,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Oscillator B’s triangle as the drum',
         module: 'osc',
-        why: 'Oscillator B is used as the drum because it has a triangle wave, which is close to the plain tone of a drum shell. Oscillator A has only saw and pulse, so it is muted. Osc B triangle only.',
+        why: 'Oscillator B is used as the drum because it has a triangle wave, which is close to the plain tone of a drum shell. Oscillator A has only saw and pulse, so it is muted.',
         set: {
           'mix.oscA': 0,
           'mix.oscB': 9,
@@ -3055,7 +3055,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Saw below, pulse above',
         module: 'osc',
-        why: 'A saw below and a narrow pulse above give the filter a lot of overtones to open up, so each filter pulse later will be bright and obvious. Osc B pulse only, PULSE WIDTH 3 (31 %).',
+        why: 'A saw below and a narrow pulse above give the filter a lot of overtones to open up, so each filter pulse later will be bright and obvious.',
         set: {
           'oscA.saw': true,
           'oscA.pulse': false,
@@ -3227,7 +3227,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Saw and square, low',
         module: 'osc',
-        why: 'A saw and a square, low and slightly detuned, make a full, ordinary bass tone to start from. Osc B pulse only, PULSE WIDTH 5 (50 %).',
+        why: 'A saw and a square, low and slightly detuned, make a full, ordinary bass tone to start from.',
         set: {
           'oscA.saw': true,
           'oscA.pulse': false,
@@ -3438,7 +3438,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Vibrato from the LFO',
         module: 'mod',
-        why: 'The LFO (low-frequency oscillator) adds vibrato. The filter is the oscillator here, so vibrato means moving the cutoff through the modulation section’s DIRECT bus (always on). LFO triangle only.',
+        why: 'The LFO (low-frequency oscillator) adds vibrato. The filter is the oscillator here, so vibrato means moving the cutoff through the modulation section’s DIRECT bus (always on).',
         set: {
           'lfo.tri': true,
           'lfo.saw': false,
@@ -3559,7 +3559,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Triangle at a fixed low pitch',
         module: 'osc',
-        why: 'The triangle has very few overtones, the plainest shape on the synth and the closest to a drum skin. Taking B off the keyboard parks it at one low pitch, so every key gives the same drum. Osc B triangle only.',
+        why: 'The triangle has very few overtones, the plainest shape on the synth and the closest to a drum skin. Taking B off the keyboard parks it at one low pitch, so every key gives the same drum.',
         set: {
           'oscB.saw': false,
           'oscB.tri': true,
@@ -3728,7 +3728,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Triangle body at a fixed pitch',
         module: 'osc',
-        why: 'Oscillator B’s triangle becomes the drum shell, fixed at one pitch so every key gives the same drum. Osc B triangle only.',
+        why: 'Oscillator B’s triangle becomes the drum shell, fixed at one pitch so every key gives the same drum.',
         set: {
           'oscB.saw': false,
           'oscB.tri': true,
@@ -4147,7 +4147,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two square waves, not quite a fifth apart',
         module: 'osc',
-        why: 'A drum-machine cowbell is two square waves a little under a fifth apart. The two oscillators do the same here, deliberately out of tune so they beat like struck metal rather than a chord. Pulse only on both, PULSE WIDTH 5 (50 %).',
+        why: 'A drum-machine cowbell is two square waves a little under a fifth apart. The two oscillators do the same here, deliberately out of tune so they beat like struck metal rather than a chord.',
         set: {
           'oscA.saw': false,
           'oscA.pulse': true,
@@ -4432,7 +4432,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Pulse below, triangle above',
         module: 'osc',
-        why: 'A narrowish pulse gives the pluck its reedy colour, and a triangle an octave above adds a soft, glassy top without any buzz. Osc A pulse only, PULSE WIDTH 3.4 (35 %). Osc B triangle only.',
+        why: 'A narrowish pulse gives the pluck its reedy colour, and a triangle an octave above adds a soft, glassy top without any buzz.',
         set: {
           'oscA.saw': false,
           'oscA.pulse': true,
@@ -4696,7 +4696,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Vibrato on both oscillators',
         module: 'mod',
-        why: 'The LFO (low-frequency oscillator) adds vibrato through the modulation section’s DIRECT bus (always on). It goes to both oscillators so the saws stay the same distance apart. LFO triangle only, FREQUENCY 7 (5.07 Hz).',
+        why: 'The LFO (low-frequency oscillator) adds vibrato through the modulation section’s DIRECT bus (always on). It goes to both oscillators so the saws stay the same distance apart.',
         set: {
           'lfo.tri': true,
           'lfo.saw': false,
@@ -4797,7 +4797,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Saw plus pulse',
         module: 'osc',
-        why: 'A saw plus a pulse at the same octave: the saw gives the buzz of brass and the pulse fills in underneath it. Osc B pulse only, PULSE WIDTH 5 (50 %).',
+        why: 'A saw plus a pulse at the same octave: the saw gives the buzz of brass and the pulse fills in underneath it.',
         set: {
           'oscA.saw': true,
           'oscA.pulse': false,
@@ -4978,7 +4978,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Low saw, narrow pulse an octave above',
         module: 'osc',
-        why: 'A low saw gives the weight and a narrow pulse an octave above adds a hard, nasal upper edge. Osc B pulse only, PULSE WIDTH 3 (31 %).',
+        why: 'A low saw gives the weight and a narrow pulse an octave above adds a hard, nasal upper edge.',
         set: {
           'oscA.saw': true,
           'oscA.pulse': false,
@@ -5731,7 +5731,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Oscillator B as a half-speed square LFO',
         module: 'osc',
-        why: 'Oscillator B becomes a second clock. Switched to low frequency it runs far below hearing and works as a second LFO, here a square wave at half the speed of the first. Osc B pulse only, PULSE WIDTH 5.',
+        why: 'Oscillator B becomes a second clock. Switched to low frequency it runs far below hearing and works as a second LFO, here a square wave at half the speed of the first.',
         set: {
           'oscB.saw': false,
           'oscB.tri': false,
@@ -6003,7 +6003,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Triangle and square',
         module: 'osc',
-        why: 'A soft pair of waves for a gentle lead: Oscillator B’s triangle, the softest shape on the panel, and a square from Oscillator A for an outline. Osc A pulse only, PULSE WIDTH 5. Osc B triangle only.',
+        why: 'A soft pair of waves for a gentle lead: Oscillator B’s triangle, the softest shape on the panel, and a square from Oscillator A for an outline.',
         set: {
           'oscA.saw': false,
           'oscA.pulse': true,
@@ -6092,7 +6092,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A small, steady waver',
         module: 'mod',
-        why: 'The LFO (low-frequency oscillator) adds the waver: a small, steady wobble in pitch that sounds slightly unsteady, like a toy instrument, without going out of tune. LFO triangle only.',
+        why: 'The LFO (low-frequency oscillator) adds the waver: a small, steady wobble in pitch that sounds slightly unsteady, like a toy instrument, without going out of tune.',
         set: {
           'lfo.tri': true,
           'lfo.saw': false,
@@ -6713,7 +6713,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Turn Oscillator B into a 6 Hz LFO',
         module: 'osc',
-        why: 'Oscillator B becomes a second LFO (low-frequency oscillator). LO FREQ drops it far below hearing, and the real LFO stays free for wheel vibrato or REPEAT. Osc B triangle only.',
+        why: 'Oscillator B becomes a second LFO (low-frequency oscillator). LO FREQ drops it far below hearing, and the real LFO stays free for wheel vibrato or REPEAT.',
         set: {
           'oscB.lo': 'lo',
           'oscB.kbd': false,
@@ -6906,7 +6906,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Vibrato on the WHEEL bus',
         module: 'mod',
-        why: 'The LFO (low-frequency oscillator) is set up for vibrato, but on the WHEEL bus, so it is silent until you push the mod wheel. One bus is fixed and the other is played by hand. LFO triangle only.',
+        why: 'The LFO (low-frequency oscillator) is set up for vibrato, but on the WHEEL bus, so it is silent until you push the mod wheel. One bus is fixed and the other is played by hand.',
         set: {
           'lfo.tri': true,
           'lfo.saw': false,
@@ -7008,7 +7008,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'One square wave to listen to',
         module: 'osc',
-        why: 'One square wave to listen to. Oscillator B comes out of the mixer: you will hear what it does to Oscillator A, not Oscillator B itself. Osc A pulse only, PULSE WIDTH 5.',
+        why: 'One square wave to listen to. Oscillator B comes out of the mixer: you will hear what it does to Oscillator A, not Oscillator B itself.',
         set: {
           'oscA.saw': false,
           'oscA.pulse': true,
@@ -7031,7 +7031,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Oscillator B: fixed pitch, triangle',
         module: 'osc',
-        why: 'Oscillator B is set up as a fixed-pitch modulator. It is still at audio rate, but no longer follows the keys. Osc B triangle only.',
+        why: 'Oscillator B is set up as a fixed-pitch modulator. It is still at audio rate, but no longer follows the keys.',
         set: {
           'oscB.saw': false,
           'oscB.tri': true,
@@ -7072,7 +7072,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A very slow LFO on the same bus',
         module: 'mod',
-        why: 'A very slow LFO (low-frequency oscillator) joins Oscillator B on the DIRECT bus, so nothing ever settles. LFO triangle only.',
+        why: 'A very slow LFO (low-frequency oscillator) joins Oscillator B on the DIRECT bus, so nothing ever settles.',
         set: {
           'lfo.tri': true,
           'lfo.saw': false,
@@ -7276,7 +7276,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'LFO at a speed unrelated to the tempo',
         module: 'lfo',
-        why: 'The LFO (low-frequency oscillator) is set to a speed that has nothing to do with the tempo. It will move the pulse width, so every step catches it at a different point. LFO triangle only.',
+        why: 'The LFO (low-frequency oscillator) is set to a speed that has nothing to do with the tempo. It will move the pulse width, so every step catches it at a different point.',
         set: {
           'lfo.tri': true,
           'lfo.saw': false,
@@ -7553,7 +7553,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'LFO at about 3 Hz',
         module: 'lfo',
-        why: 'The LFO (low-frequency oscillator) will turn Oscillator A’s frequency for you, three times a second. LFO triangle only.',
+        why: 'The LFO (low-frequency oscillator) will turn Oscillator A’s frequency for you, three times a second.',
         set: {
           'lfo.tri': true,
           'lfo.saw': false,
@@ -8005,7 +8005,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Triangle with a little saw',
         module: 'osc',
-        why: 'Synth brass with the blare taken out starts from a soft wave: mostly Oscillator B’s triangle, with a quieter saw from Oscillator A for a little buzz. Osc B triangle only.',
+        why: 'Synth brass with the blare taken out starts from a soft wave: mostly Oscillator B’s triangle, with a quieter saw from Oscillator A for a little buzz.',
         set: {
           'oscA.saw': true,
           'oscA.pulse': false,
@@ -8090,7 +8090,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Shallow vibrato',
         module: 'mod',
-        why: 'The LFO (low-frequency oscillator) adds a shallow vibrato to both oscillators, which makes a slow line sing. LFO triangle only.',
+        why: 'The LFO (low-frequency oscillator) adds a shallow vibrato to both oscillators, which makes a slow line sing.',
         set: {
           'lfo.tri': true,
           'lfo.saw': false,
@@ -8193,7 +8193,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Triangle with a square outline',
         module: 'osc',
-        why: 'An electric piano note is a soft thud followed by a nearly pure tone. Oscillator B’s triangle gives the pure tone, and a square wave from Oscillator A a hollow outline. Osc B triangle only. Osc A pulse only, PULSE WIDTH 5.',
+        why: 'An electric piano note is a soft thud followed by a nearly pure tone. Oscillator B’s triangle gives the pure tone, and a square wave from Oscillator A a hollow outline.',
         set: {
           'oscA.saw': false,
           'oscA.pulse': true,
@@ -8591,7 +8591,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Plain vibrato first',
         module: 'mod',
-        why: 'The LFO (low-frequency oscillator) starts as plain vibrato on both oscillators. The next step bends it out of shape. LFO triangle only.',
+        why: 'The LFO (low-frequency oscillator) starts as plain vibrato on both oscillators. The next step bends it out of shape.',
         set: {
           'lfo.tri': true,
           'lfo.saw': false,
@@ -8690,7 +8690,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Square wave with a triangle on top',
         module: 'osc',
-        why: 'A square wave with a triangle an octave above gives a clean, computer-like bleep. Osc A pulse only, PULSE WIDTH 5. Osc B triangle only, OCTAVE 3.',
+        why: 'A square wave with a triangle an octave above gives a clean, computer-like bleep.',
         set: {
           'oscA.saw': false,
           'oscA.pulse': true,
@@ -9009,7 +9009,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Send the LFO to Oscillator B only',
         module: 'mod',
-        why: 'The LFO (low-frequency oscillator) goes to Oscillator B only. Oscillator A holds still, so the two drift in and out of tune with each other. LFO triangle only.',
+        why: 'The LFO (low-frequency oscillator) goes to Oscillator B only. Oscillator A holds still, so the two drift in and out of tune with each other.',
         set: {
           'lfo.tri': true,
           'lfo.saw': false,
@@ -9644,7 +9644,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A very slow LFO on the filter',
         module: 'mod',
-        why: 'A very slow LFO (low-frequency oscillator) opens and closes the filter, like an organ’s swell pedal. LFO triangle only.',
+        why: 'A very slow LFO (low-frequency oscillator) opens and closes the filter, like an organ’s swell pedal.',
         set: {
           'lfo.tri': true,
           'lfo.saw': false,
@@ -10525,7 +10525,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Slow pulse-width movement',
         module: 'mod',
-        why: 'A very slow LFO (low-frequency oscillator) moves the pulse width of Oscillator B. Moving pulse width is PWM (pulse-width modulation), and it keeps the tone shifting without any vibrato. LFO triangle only, FREQUENCY 2.5 (0.35 Hz).',
+        why: 'A very slow LFO (low-frequency oscillator) moves the pulse width of Oscillator B. Moving pulse width is PWM (pulse-width modulation), and it keeps the tone shifting without any vibrato.',
         set: {
           'lfo.tri': true,
           'lfo.saw': false,
@@ -10845,7 +10845,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Fix Oscillator B on a low C',
         module: 'osc',
-        why: 'Oscillator B becomes the pedal note, a low note that stays still whatever you play. Osc B triangle only.',
+        why: 'Oscillator B becomes the pedal note, a low note that stays still whatever you play.',
         set: {
           'oscB.saw': false,
           'oscB.tri': true,
@@ -11018,7 +11018,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Triangle body, quiet square an octave up',
         module: 'osc',
-        why: 'Two oscillators build a soft keyboard tone: a triangle for the body and a square an octave up for a faint bell-like top. Osc B triangle only, OCTAVE 2. Osc A pulse only, PULSE WIDTH 5 (50 %).',
+        why: 'Two oscillators build a soft keyboard tone: a triangle for the body and a square an octave up for a faint bell-like top.',
         set: {
           'oscA.saw': false,
           'oscA.pulse': true,
@@ -11209,7 +11209,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Oscillator B’s triangle alone',
         module: 'osc',
-        why: 'The whole pitched part of the sound is one triangle wave. A triangle is smooth, with almost no buzz, so later the filter can shape the noise without changing the note. Osc B triangle only.',
+        why: 'The whole pitched part of the sound is one triangle wave. A triangle is smooth, with almost no buzz, so later the filter can shape the noise without changing the note.',
         set: {
           'oscB.saw': false,
           'oscB.tri': true,
@@ -11572,7 +11572,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Turn Oscillator B into a slow switch',
         module: 'osc',
-        why: 'Oscillator B is turned into a slow switch that will move the pitch between two positions. It makes no sound, because its mixer level is 0. Osc B pulse only, PULSE WIDTH 5 (50 %).',
+        why: 'Oscillator B is turned into a slow switch that will move the pitch between two positions. It makes no sound, because its mixer level is 0.',
         set: {
           'oscB.lo': 'lo',
           'oscB.kbd': false,
@@ -11678,7 +11678,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Pulse wave over a quiet low saw',
         module: 'osc',
-        why: 'A pulse wave with a quiet saw an octave below gives a soft, slightly hollow tone for a broken-chord pattern. Osc A pulse only, PULSE WIDTH 4 (41 %).',
+        why: 'A pulse wave with a quiet saw an octave below gives a soft, slightly hollow tone for a broken-chord pattern.',
         set: {
           'oscA.saw': false,
           'oscA.pulse': true,
@@ -11873,7 +11873,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Slow movement from Oscillator B',
         module: 'osc',
-        why: 'Oscillator B becomes a slow second LFO (low-frequency oscillator) and moves Oscillator A’s pulse width. Moving pulse width (PWM, pulse width modulation) gives a shifting, chorus-like tone. Osc B triangle only.',
+        why: 'Oscillator B becomes a slow second LFO (low-frequency oscillator) and moves Oscillator A’s pulse width. Moving pulse width (PWM, pulse width modulation) gives a shifting, chorus-like tone.',
         set: {
           'oscB.lo': 'lo',
           'oscB.kbd': false,
@@ -12017,7 +12017,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Saw plus a narrow pulse',
         module: 'osc',
-        why: 'Two oscillators build a reedy tone: a full saw with a thin pulse under it, tuned a hair apart so the pair beat slowly. That slow beating stops it sounding like one static oscillator. Osc A sawtooth only. Osc B pulse only, PULSE WIDTH 3.5 (36 %).',
+        why: 'Two oscillators build a reedy tone: a full saw with a thin pulse under it, tuned a hair apart so the pair beat slowly. That slow beating stops it sounding like one static oscillator.',
         set: {
           'oscA.saw': true,
           'oscA.pulse': false,
@@ -12428,7 +12428,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'One square wave',
         module: 'osc',
-        why: 'A clarinet produces mainly odd harmonics, and so does a square wave. One square is the whole tone. Osc A pulse only, PULSE WIDTH 5 (50 %). Osc B all waveforms off: B stays out of the sound. LO FREQ NORMAL and KYBD on leave it in its normal state.',
+        why: 'A clarinet produces mainly odd harmonics, and so does a square wave. One square is the whole tone. Osc B all waveforms off: B stays out of the sound. LO FREQ NORMAL and KYBD on leave it in its normal state.',
         set: {
           'oscA.saw': false,
           'oscA.pulse': true,
@@ -12619,7 +12619,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Narrow pulse over a saw',
         module: 'osc',
-        why: 'A double reed makes a narrow, buzzy pulse, so the main voice is a thin pulse wave with a saw underneath for weight. Osc A pulse only, PULSE WIDTH 3 (31 %). Osc B sawtooth only. Osc B FREQUENCY +0.1: B a touch sharp, so the two move against each other slightly.',
+        why: 'A double reed makes a narrow, buzzy pulse, so the main voice is a thin pulse wave with a saw underneath for weight. Osc B FREQUENCY +0.1: B a touch sharp, so the two move against each other slightly.',
         set: {
           'oscA.saw': false,
           'oscA.pulse': true,
@@ -12822,7 +12822,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'One triangle',
         module: 'osc',
-        why: 'A flute is close to a pure tone, so the voice is one triangle wave, the softest shape on the panel. Osc B triangle only.',
+        why: 'A flute is close to a pure tone, so the voice is one triangle wave, the softest shape on the panel.',
         set: {
           'oscB.saw': false,
           'oscB.tri': true,
@@ -13015,7 +13015,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A pulse with almost no width',
         module: 'osc',
-        why: 'Oscillator A’s pulse is squeezed to a sliver, which on its own is a thin, quiet buzz. Oscillator A is the whole sound; B is not used. Osc A pulse only. Osc B all waveforms off, NORMAL, KYBD on: B makes no sound and is not used as a modulator.',
+        why: 'Oscillator A’s pulse is squeezed to a sliver, which on its own is a thin, quiet buzz. Oscillator A is the whole sound; B is not used. Osc B all waveforms off, NORMAL, KYBD on: B makes no sound and is not used as a modulator.',
         set: {
           'oscA.saw': false,
           'oscA.pulse': true,
@@ -13179,7 +13179,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Oscillator B holds the pitch',
         module: 'osc',
-        why: 'Oscillator B is set up to hold the pitch. It will be the master of the sync, so it sets the note you hear, but it stays out of the mixer. Osc B sawtooth only, OCTAVE 2, FREQUENCY 0.',
+        why: 'Oscillator B is set up to hold the pitch. It will be the master of the sync, so it sets the note you hear, but it stays out of the mixer.',
         set: {
           'oscB.saw': true,
           'oscB.tri': false,
@@ -13204,7 +13204,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Sync Oscillator A on top of it',
         module: 'osc',
-        why: 'Sync (hard sync) forces Oscillator A to restart every time Oscillator B completes a cycle. B then sets the pitch, and A’s tuning picks which overtone of that pitch comes through. On the Pro-1 it is A that gets reset. Osc A sawtooth only, OCTAVE 3.',
+        why: 'Sync (hard sync) forces Oscillator A to restart every time Oscillator B completes a cycle. B then sets the pitch, and A’s tuning picks which overtone of that pitch comes through. On the Pro-1 it is A that gets reset.',
         set: {
           'oscA.saw': true,
           'oscA.pulse': false,
@@ -13510,7 +13510,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A square wave up high',
         module: 'osc',
-        why: 'A square wave up high is the raw tone that will be chopped into a rattle. Osc A pulse only, PULSE WIDTH 5 (50 %).',
+        why: 'A square wave up high is the raw tone that will be chopped into a rattle.',
         set: {
           'oscA.saw': false,
           'oscA.pulse': true,
@@ -13529,7 +13529,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Oscillator B fixed, and silent',
         module: 'osc',
-        why: 'Oscillator B is fixed at one pitch and kept silent. It is a modulator, not a sound. Osc B triangle only.',
+        why: 'Oscillator B is fixed at one pitch and kept silent. It is a modulator, not a sound.',
         set: {
           'oscB.saw': false,
           'oscB.tri': true,
@@ -13673,7 +13673,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'One narrow pulse, up high',
         module: 'osc',
-        why: 'One narrow pulse up high. A narrow pulse has plenty of high harmonics, which makes a tick read as hard rather than soft. Osc A pulse only, PULSE WIDTH 1.5 (17 %). Osc B all waveforms off: B is not used.',
+        why: 'One narrow pulse up high. A narrow pulse has plenty of high harmonics, which makes a tick read as hard rather than soft. Osc B all waveforms off: B is not used.',
         set: {
           'oscA.saw': false,
           'oscA.pulse': true,
@@ -13964,7 +13964,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A square wave to be modulated',
         module: 'osc',
-        why: 'A square wave is the tone that will be modulated into a bell. It is the only thing in the mixer. Osc A pulse only, PULSE WIDTH 5 (50 %).',
+        why: 'A square wave is the tone that will be modulated into a bell. It is the only thing in the mixer.',
         set: {
           'oscA.saw': false,
           'oscA.pulse': true,
@@ -13985,7 +13985,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Oscillator B a tritone up, out of the mixer',
         module: 'osc',
-        why: 'Oscillator B is tuned a tritone above A and kept out of the mixer. You will not hear it, only what it does to Oscillator A. Osc B triangle only.',
+        why: 'Oscillator B is tuned a tritone above A and kept out of the mixer. You will not hear it, only what it does to Oscillator A.',
         set: {
           'oscB.saw': false,
           'oscB.tri': true,
@@ -14110,7 +14110,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A square wave and a triangle at the same pitch',
         module: 'osc',
-        why: 'A square and a triangle at the same pitch are the raw material for the piano. Oscillator B will soon be a modulator as well as a quiet voice. Osc A pulse only, PULSE WIDTH 5 (50 %). Osc B triangle only, OCTAVE 2, FREQUENCY 0.',
+        why: 'A square and a triangle at the same pitch are the raw material for the piano. Oscillator B will soon be a modulator as well as a quiet voice.',
         set: {
           'oscA.saw': false,
           'oscA.pulse': true,
@@ -14254,7 +14254,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A square wave on its own',
         module: 'osc',
-        why: 'A square wave on its own is the tone that will be turned to glass. Osc A pulse only, PULSE WIDTH 5 (50 %).',
+        why: 'A square wave on its own is the tone that will be turned to glass.',
         set: {
           'oscA.saw': false,
           'oscA.pulse': true,
@@ -14275,7 +14275,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Oscillator B well above, between the harmonics',
         module: 'osc',
-        why: 'Oscillator B goes well above A, at a pitch that falls between A’s harmonics. Osc B triangle only.',
+        why: 'Oscillator B goes well above A, at a pitch that falls between A’s harmonics.',
         set: {
           'oscB.saw': false,
           'oscB.tri': true,
@@ -14416,7 +14416,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Oscillator B eight cents sharp',
         module: 'osc',
-        why: 'Oscillator B is tuned about eight cents sharp. It will drive the shimmer, and it also adds a quiet second voice. Osc B triangle only.',
+        why: 'Oscillator B is tuned about eight cents sharp. It will drive the shimmer, and it also adds a quiet second voice.',
         set: {
           'oscB.saw': false,
           'oscB.tri': true,
@@ -14536,7 +14536,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A saw with a triangle above',
         module: 'osc',
-        why: 'A saw with a triangle an octave above, exactly in tune so they blend without beating. Osc A sawtooth only, OCTAVE 2, FREQUENCY 0. Osc B triangle only, OCTAVE 3, FREQUENCY 0.',
+        why: 'A saw with a triangle an octave above, exactly in tune so they blend without beating.',
         set: {
           'oscA.saw': true,
           'oscA.pulse': false,
@@ -14683,7 +14683,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Sync A to B',
         module: 'osc',
-        why: 'Sync (hard sync) makes Oscillator A restart every time Oscillator B completes a cycle. B sets the pitch and A’s tuning only changes the tone. On the Pro-1 it is A that follows B, the reverse of most synths. Osc B triangle only, OCTAVE 2, FREQUENCY 0.',
+        why: 'Sync (hard sync) makes Oscillator A restart every time Oscillator B completes a cycle. B sets the pitch and A’s tuning only changes the tone. On the Pro-1 it is A that follows B, the reverse of most synths.',
         set: {
           'oscA.saw': true,
           'oscA.pulse': false,
@@ -14815,7 +14815,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Saw and pulse, with a detuned saw',
         module: 'osc',
-        why: 'Oscillator A with saw and pulse together, and a detuned saw from B for a slow beating. Osc B sawtooth only, OCTAVE 2, FREQUENCY +0.1.',
+        why: 'Oscillator A with saw and pulse together, and a detuned saw from B for a slow beating.',
         set: {
           'oscA.saw': true,
           'oscA.pulse': true,
@@ -14868,7 +14868,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Slow envelopes',
         module: 'env',
-        why: 'Slow ADSR (attack, decay, sustain, release) envelopes on filter and volume make each firing a swell and fade. How gently each breath swells. Keep it shorter than half an LFO cycle or the swell never reaches the top.',
+        why: 'Slow ADSR (attack, decay, sustain, release) envelopes on filter and volume make each firing a swell and fade.',
         set: {
           'filter.cutoff': 4.5,
           'filter.res': 1,
@@ -14884,11 +14884,13 @@ export const SOUNDS: SoundSpec[] = [
           'aenv.release': 7.5,
         },
         notes: {
+          'filter.cutoff': 'with RESONANCE 1 and KEYBOARD AMOUNT 6, a dark resting tone.',
+          'fenv.attack':
+            'with DECAY 2.5 s, SUSTAIN 6 and RELEASE 2.4 s, the filter opens a little with each swell.',
+          'aenv.attack':
+            'how gently each breath swells. Keep it shorter than half an LFO cycle or the swell never reaches the top.',
           'aenv.release':
             'with SUSTAIN 8, these set how far each breath fades before the next. Longer and the note never quite goes away.',
-          'filter.cutoff': 'with RESONANCE 1 and KEYBOARD AMOUNT 6, a dark resting tone.',
-          'aenv.attack':
-            'with DECAY 2.5 s, SUSTAIN 6 and RELEASE 2.4 s, the filter opens a little with each swell.',
         },
         listen: 'one held note swells in and stays.',
       },
@@ -14964,7 +14966,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Sync A to B',
         module: 'osc',
-        why: 'Sync (hard sync) makes Oscillator A restart every time Oscillator B completes a cycle, so B holds the pitch steady and A’s tuning only changes the tone. On the Pro-1 it is A that follows B. Osc B triangle only, OCTAVE 2, FREQUENCY 0.',
+        why: 'Sync (hard sync) makes Oscillator A restart every time Oscillator B completes a cycle, so B holds the pitch steady and A’s tuning only changes the tone. On the Pro-1 it is A that follows B.',
         set: {
           'oscA.saw': true,
           'oscA.pulse': false,
@@ -15110,7 +15112,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A narrow pulse with a saw beside it',
         module: 'osc',
-        why: 'A narrow pulse gives the thin, nasal edge; a saw beside it adds a little body. Osc A pulse only, PULSE WIDTH 2 (22 %). Osc B sawtooth only, OCTAVE 2, FREQUENCY +0.1.',
+        why: 'A narrow pulse gives the thin, nasal edge; a saw beside it adds a little body.',
         set: {
           'oscA.saw': false,
           'oscA.pulse': true,
@@ -15268,7 +15270,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Square on top, triangle underneath',
         module: 'osc',
-        why: 'A square on top and a triangle an octave below make a round, hollow bass with little buzz. Osc B triangle only, OCTAVE 0.',
+        why: 'A square on top and a triangle an octave below make a round, hollow bass with little buzz.',
         set: {
           'oscA.saw': false,
           'oscA.pulse': true,
@@ -15428,7 +15430,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Saw and a slightly detuned square',
         module: 'osc',
-        why: 'A saw and a slightly detuned square make a lead that sounds wider than one oscillator. Osc A sawtooth only, OCTAVE 2, FREQUENCY 0. Osc B pulse only, PULSE WIDTH 5 (50 %).',
+        why: 'A saw and a slightly detuned square make a lead that sounds wider than one oscillator.',
         set: {
           'oscA.saw': true,
           'oscA.pulse': false,
@@ -15742,7 +15744,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A triangle with a little saw',
         module: 'osc',
-        why: 'A triangle with a little saw gives a warm tone with a string-like edge. Osc B triangle only, OCTAVE 2, FREQUENCY 0. Osc A sawtooth only, OCTAVE 2, FREQUENCY −0.1.',
+        why: 'A triangle with a little saw gives a warm tone with a string-like edge.',
         set: {
           'oscA.saw': true,
           'oscA.pulse': false,

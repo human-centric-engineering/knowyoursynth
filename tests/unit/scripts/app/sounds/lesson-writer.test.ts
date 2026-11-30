@@ -91,6 +91,15 @@ describe('readout', () => {
     expect(readout(defOf('teo-5'), 'osc2.saw', true, {})).toBe('OSC 2 SAW lit');
     expect(readout(defOf('teo-5'), 'osc2.saw', false, {})).toBe('OSC 2 SAW off');
   });
+  it('names a control beside what the panel prints for it, in the name’s own brackets if it has some', () => {
+    const pv = defOf('polivoks');
+    expect(readout(pv, 'vcf.mode', 'band_pass', {})).toBe('Filter mode (ПФ / ФНЧ) Band-pass');
+    const rel = pv.controls.find((c) => c.panelHint && /\)$/.test(c.name ?? ''));
+    if (!rel?.name || !rel.panelHint) throw new Error('no bracketed Polivoks name');
+    expect(readout(pv, rel.id, rel.def as number, {})).toContain(
+      `${rel.name.slice(0, -1)}, ${rel.panelHint})`
+    );
+  });
   it('refuses a control the synth does not have', () => {
     expect(() => readout(crema, 'nope', 1, {})).toThrow('crema: no control nope');
   });

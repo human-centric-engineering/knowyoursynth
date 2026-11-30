@@ -30,6 +30,7 @@ import type {
   Jack,
   KnobControl,
   LfoMix,
+  OptionValue,
   OscParams,
   OutputJack,
   SynthDef,
@@ -47,7 +48,9 @@ type KnobRest = Omit<ControlCommon, 'id' | 'x' | 'y'> &
     def?: number;
     fmt?: (v: number) => string;
   };
-type RotaryRest = Pick<ControlCommon, 'name' | 'module' | 'help'>;
+type RotaryRest = Pick<ControlCommon, 'name' | 'module' | 'help'> & {
+  fmt?: (v: OptionValue) => string;
+};
 type JackRest<J extends Jack> = Omit<J, 'id' | 'x' | 'y' | 'r' | 'labelPos' | 'dir'>;
 
 // ── Ranges and tapers ─────────────────────────────────────────────────────
@@ -439,8 +442,18 @@ const CTRL_OPTS: ControlOption[] = [
   { v: 'noise', label: '', a: 32 },
   { v: 'rnd', label: '', a: 62 },
 ];
+/** The control oscillator's shapes by name: the panel draws the first four and prints NOISE and RND. */
+const CTRL_NAMES: Record<string, string> = {
+  sine: 'Sine',
+  up: 'Rising sawtooth',
+  down: 'Falling sawtooth',
+  square: 'Square',
+  noise: 'NOISE',
+  rnd: 'RND',
+};
 rotary('ctrl.wave', 709, 543, CTRL_OPTS, 'sine', {
   name: 'Control osc waveform',
+  fmt: (v) => CTRL_NAMES[String(v)] ?? String(v),
   module: 'lfo',
   help: 'The control oscillator’s shape: sine (smooth vibrato and sweeps), rising or falling sawtooth (ramps that repeat), square (jumps between two values, a trill), NOISE (fast random wobble, a rough edge), or RND (a new random value each cycle: stepped, computer-like patterns).',
 });
@@ -492,6 +505,7 @@ knob('vcf.oscAmt', 830, 543, {
   max: 5,
   def: 0,
   ring: false,
+  panelHint: 'left',
   name: 'Filter control (control osc)',
   module: 'filter',
   fmt: (v) => `${v > 0 ? '+' : ''}${signed(v, 4).toFixed(1)} oct`,
@@ -503,6 +517,7 @@ knob('vcf.envAmt', 949, 543, {
   max: 5,
   def: 1.5,
   ring: false,
+  panelHint: 'right',
   name: 'Filter control (control env)',
   module: 'filter',
   fmt: (v) => `${v > 0 ? '+' : ''}${signed(v, 7).toFixed(1)} oct`,

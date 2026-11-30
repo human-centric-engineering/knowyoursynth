@@ -104,11 +104,19 @@ function nameGroups(def: SynthDef, id: string): string[][] {
       .map((x) => x.toLowerCase())
       .sort((a, b) => b.length - a.length);
   const printed = clean([c?.name, c?.label?.replace(/\n/g, ' ')]);
+  // and the panel's abbreviation a name gives in brackets (`Q` of `Resonance (Q)`, `Fc` of `Cutoff (Fc)`), which the
+  // hand writes alone, one letter or not
+  for (const m of (c?.name ?? '').matchAll(/\(([\p{L}\d]{1,3})\)/gu))
+    if (!/^\d+$/.test(m[1]) && !printed.includes(m[1].toLowerCase()))
+      printed.push(m[1].toLowerCase());
   // `envMod` reads `env mod`
   const last = id.split('.').pop() ?? '';
   const camel = last.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[_-]/g, ' ');
   // joined as the hand may write it (`VCO1 6`), and split (`VCO 1`)
   const split = camel.replace(/([a-zA-Z])(\d)/g, '$1 $2').replace(/(\d)([a-zA-Z])/g, '$1 $2');
+  // and how a lesson points at it on the panel (`right switch`, `ГЕНЕРАТОР I`)
+  const hint = c?.panelHint?.replace(/\s*\n\s*/g, ' ').toLowerCase();
+  if (hint && !printed.includes(hint)) printed.push(hint);
   return [printed, clean([camel, split])];
 }
 
@@ -146,6 +154,8 @@ const words = (text: string): string[] => text.toLowerCase().match(/\p{L}{3,}/gu
 /** Words a readout or cable line prints besides names and values, which the writer prints again. */
 const PLAIN = new Set([
   'about',
+  // `Osc B sawtooth only`: the readouts print the other waves off
+  'only',
   'all',
   'with',
   'then',

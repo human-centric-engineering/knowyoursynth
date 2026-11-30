@@ -440,6 +440,12 @@ export interface ControlCommon {
   label?: string;
   /** The name used wherever the control is listed (search, cards), instead of `label` made unique. */
   name?: string;
+  /**
+   * How a lesson's readout points at it on the panel, beside its name, when the name does not: what the panel prints
+   * for it (the Polivoks's Russian, drawn as decor: `Generator I level (ГЕНЕРАТОР I)`) or where it sits (the CAT's
+   * `right switch`). The converter reads it as a name the hand gave the control.
+   */
+  panelHint?: string;
   /** A `\n` label at `left` / `right` is stacked and centred on the control. */
   labelPos?: LabelPos;
   /** Default 17 (knobs) / 12 (switches). */

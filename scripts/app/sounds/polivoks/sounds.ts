@@ -558,7 +558,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Repeat while held',
         module: 'env',
-        why: 'Switch both envelopes to repeat. Amplifier envelope mode repeat (накат). Filter envelope mode repeat (накат).',
+        why: 'Switch both envelopes to repeat.',
         set: {
           'aenv.mode': 'repeat',
           'fenv.mode': 'repeat',
@@ -1390,7 +1390,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A triangle, low',
         module: 'osc',
-        why: 'Choose the purest waveform and drop it an octave. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'Choose the purest waveform and drop it an octave.',
         set: {
           'fenv.decay': 0,
           'vcf.env': 0,
@@ -1547,7 +1547,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two sawtooths',
         module: 'osc',
-        why: 'Two sawtooths at 16′, Generator II pulled a little sharp. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'Two sawtooths at 16′, Generator II pulled a little sharp.',
         set: {
           'fenv.decay': 0,
           'vcf.env': 0,
@@ -1785,7 +1785,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Thick and low',
         module: 'osc',
-        why: 'Both generators an octave down. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'Both generators an octave down.',
         set: {
           'fenv.decay': 0,
           'vcf.env': 0,
@@ -2269,7 +2269,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Round and low',
         module: 'osc',
-        why: 'A triangle and a square an octave down. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'A triangle and a square an octave down.',
         set: {
           'fenv.decay': 0,
           'vcf.env': 0,
@@ -2346,7 +2346,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A high triangle',
         module: 'osc',
-        why: 'Generator I’s triangle two octaves up. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'Generator I’s triangle two octaves up.',
         set: {
           'fenv.decay': 0,
           'vcf.env': 0,
@@ -2503,7 +2503,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A soft voice',
         module: 'osc',
-        why: 'Generator I’s triangle. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'Generator I’s triangle.',
         set: {
           'fenv.decay': 0,
           'vcf.env': 0,
@@ -2778,7 +2778,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A narrow pulse',
         module: 'osc',
-        why: 'Generator I’s second pulse, an octave up. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Cutoff (ЧАСТОТА СРЕЗА) 6 · 10 kHz, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'Generator I’s second pulse, an octave up.',
         set: {
           'fenv.decay': 0,
           'vcf.cutoff': 6,
@@ -2924,7 +2924,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A whistle',
         module: 'osc',
-        why: 'A triangle an octave up. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'A triangle an octave up.',
         set: {
           'fenv.decay': 0,
           'vcf.env': 0,
@@ -3062,7 +3062,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Tone and breath',
         module: 'mixer',
-        why: 'A triangle with a little noise. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'A triangle with a little noise.',
         set: {
           'fenv.decay': 0,
           'vcf.env': 0,
@@ -3231,7 +3231,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two voices',
         module: 'mode',
-        why: 'One generator a key. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'One generator a key.',
         set: {
           'fenv.decay': 0,
           'vcf.env': 0,
@@ -3314,7 +3314,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two sawtooths',
         module: 'osc',
-        why: 'Generator II a sawtooth, detuned. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'Generator II a sawtooth, detuned.',
         set: {
           'fenv.decay': 0,
           'vcf.env': 0,
@@ -3368,7 +3368,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Hold the key',
         module: 'mode',
-        why: 'Key memory keeps the last note going. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'Key memory keeps the last note going.',
         set: {
           'fenv.decay': 0,
           'vcf.env': 0,
@@ -3447,7 +3447,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Only noise',
         module: 'mixer',
-        why: 'Turn Generator I off and the noise up. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'Turn Generator I off and the noise up.',
         set: {
           'fenv.decay': 0,
           'vcf.env': 0,
@@ -3518,7 +3518,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A soft tone',
         module: 'osc',
-        why: 'A triangle with a quiet square an octave down. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'A triangle with a quiet square an octave down.',
         set: {
           'fenv.decay': 0,
           'vcf.env': 0,
@@ -3594,7 +3594,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Many voices',
         module: 'osc',
-        why: 'Two sawtooths, detuned. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'Two sawtooths, detuned.',
         set: {
           'fenv.decay': 0,
           'vcf.env': 0,
@@ -3663,7 +3663,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two sawtooths',
         module: 'osc',
-        why: 'Generator II a sawtooth, a little sharp. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'Generator II a sawtooth, a little sharp.',
         set: {
           'fenv.decay': 0,
           'vcf.env': 0,
@@ -3735,7 +3735,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two voices',
         module: 'mode',
-        why: 'One generator a key. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'One generator a key.',
         set: {
           'fenv.decay': 0,
           'vcf.env': 0,
@@ -3808,7 +3808,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Noise and tone',
         module: 'mixer',
-        why: 'Mostly noise, a little sawtooth. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'Mostly noise, a little sawtooth.',
         set: {
           'fenv.decay': 0,
           'vcf.env': 0,
@@ -4601,7 +4601,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A wide tone',
         module: 'osc',
-        why: 'Two detuned sawtooths. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'Two detuned sawtooths.',
         set: {
           'fenv.decay': 0,
           'vcf.env': 0,
@@ -4744,7 +4744,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A glassy tone',
         module: 'osc',
-        why: 'A triangle. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'A triangle.',
         set: {
           'fenv.decay': 0,
           'vcf.env': 0,
@@ -4906,7 +4906,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two voices',
         module: 'mode',
-        why: 'One generator a key. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'One generator a key.',
         set: {
           'fenv.decay': 0,
           'vcf.env': 0,
@@ -5043,7 +5043,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Cheap organ',
         module: 'osc',
-        why: 'A square with a sawtooth an octave down. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Cutoff (ЧАСТОТА СРЕЗА) 6 · 10 kHz, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'A square with a sawtooth an octave down.',
         set: {
           'fenv.decay': 0,
           'vcf.cutoff': 6,
@@ -5176,7 +5176,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A sawtooth',
         module: 'osc',
-        why: 'Generator I’s sawtooth. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'Generator I’s sawtooth.',
         set: {
           'fenv.decay': 0,
           'vcf.env': 0,
@@ -5539,7 +5539,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A string',
         module: 'osc',
-        why: 'Generator I’s sawtooth, an octave down. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'Generator I’s sawtooth, an octave down.',
         set: {
           'fenv.decay': 0,
           'vcf.env': 0,
@@ -5612,7 +5612,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two voices',
         module: 'mode',
-        why: 'One generator a key. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'One generator a key.',
         set: {
           'fenv.decay': 0,
           'vcf.env': 0,
@@ -5700,7 +5700,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A reed',
         module: 'osc',
-        why: 'Generator I’s second pulse. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'Generator I’s second pulse.',
         set: {
           'fenv.decay': 0,
           'vcf.env': 0,
@@ -5851,7 +5851,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Hollow',
         module: 'osc',
-        why: 'Generator I’s square. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'Generator I’s square.',
         set: {
           'fenv.decay': 0,
           'vcf.env': 0,
@@ -5935,7 +5935,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two voices',
         module: 'mode',
-        why: 'One generator a key. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'One generator a key.',
         set: {
           'fenv.decay': 0,
           'vcf.env': 0,
@@ -6077,7 +6077,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A reed',
         module: 'osc',
-        why: 'Generator I’s first pulse. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'Generator I’s first pulse.',
         set: {
           'fenv.decay': 0,
           'vcf.env': 0,
@@ -6214,7 +6214,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'An eerie tone',
         module: 'osc',
-        why: 'A triangle, softened. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'A triangle, softened.',
         set: {
           'fenv.decay': 0,
           'vcf.env': 0,
@@ -6280,7 +6280,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A square',
         module: 'osc',
-        why: 'Generator I’s square. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Cutoff (ЧАСТОТА СРЕЗА) 6 · 10 kHz, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'Generator I’s square.',
         set: {
           'fenv.decay': 0,
           'vcf.cutoff': 6,
@@ -6339,7 +6339,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Noise',
         module: 'mixer',
-        why: 'Noise only. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'Noise only.',
         set: {
           'fenv.decay': 0,
           'vcf.env': 0,
@@ -6552,7 +6552,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Squeal',
         module: 'mod',
-        why: 'Heavy FM from Generator II. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'Heavy FM from Generator II.',
         set: {
           'fenv.decay': 0,
           'vcf.env': 0,
@@ -6625,7 +6625,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A soft tone',
         module: 'osc',
-        why: 'A triangle an octave up. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'A triangle an octave up.',
         set: {
           'fenv.decay': 0,
           'vcf.env': 0,
@@ -6697,7 +6697,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A vocal buzz',
         module: 'osc',
-        why: 'A narrow pulse, low. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'A narrow pulse, low.',
         set: {
           'fenv.decay': 0,
           'vcf.env': 0,
@@ -6753,7 +6753,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Low machines',
         module: 'osc',
-        why: 'Both generators at 32′, a little apart. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'Both generators at 32′, a little apart.',
         set: {
           'fenv.decay': 0,
           'vcf.env': 0,
@@ -6824,7 +6824,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A whistle',
         module: 'osc',
-        why: 'A softened triangle. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'A softened triangle.',
         set: {
           'fenv.decay': 0,
           'vcf.env': 0,
@@ -6882,7 +6882,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'High',
         module: 'osc',
-        why: 'A narrow pulse an octave up. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'A narrow pulse an octave up.',
         set: {
           'fenv.decay': 0,
           'vcf.env': 0,
@@ -7034,7 +7034,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Noise',
         module: 'mixer',
-        why: 'Noise only. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'Noise only.',
         set: {
           'fenv.decay': 0,
           'vcf.env': 0,
@@ -7185,7 +7185,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Noise',
         module: 'mixer',
-        why: 'Noise only. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'Noise only.',
         set: {
           'fenv.decay': 0,
           'vcf.env': 0,
@@ -7261,7 +7261,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two voices',
         module: 'mode',
-        why: 'One generator a key. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'One generator a key.',
         set: {
           'fenv.decay': 0,
           'vcf.env': 0,
@@ -7414,7 +7414,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two squares',
         module: 'osc',
-        why: 'Squares at 8′ and 4′, the upper one a little off. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'Squares at 8′ and 4′, the upper one a little off.',
         set: {
           'fenv.decay': 0,
           'vcf.env': 0,
@@ -7480,7 +7480,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Drawbars',
         module: 'osc',
-        why: 'A square and a sawtooth an octave down. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'A square and a sawtooth an octave down.',
         set: {
           'fenv.decay': 0,
           'vcf.env': 0,
@@ -7785,7 +7785,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Sour',
         module: 'osc',
-        why: 'Two sawtooths, far apart. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'Two sawtooths, far apart.',
         set: {
           'fenv.decay': 0,
           'vcf.env': 0,
@@ -7925,7 +7925,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two voices',
         module: 'mode',
-        why: 'One generator a key. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'One generator a key.',
         set: {
           'fenv.decay': 0,
           'vcf.env': 0,
@@ -8007,7 +8007,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A tine',
         module: 'osc',
-        why: 'A triangle two octaves up. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Cutoff (ЧАСТОТА СРЕЗА) 6 · 10 kHz, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'A triangle two octaves up.',
         set: {
           'fenv.decay': 0,
           'vcf.cutoff': 6,
@@ -8078,7 +8078,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Blur',
         module: 'osc',
-        why: 'Two sawtooths far apart, with noise. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'Two sawtooths far apart, with noise.',
         set: {
           'fenv.decay': 0,
           'vcf.env': 0,
@@ -8632,7 +8632,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A square',
         module: 'osc',
-        why: 'Generator I’s square. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'Generator I’s square.',
         set: {
           'fenv.decay': 0,
           'vcf.env': 0,
@@ -8705,7 +8705,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A near-sine',
         module: 'osc',
-        why: 'A triangle with the edge taken off. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'A triangle with the edge taken off.',
         set: {
           'fenv.decay': 0,
           'vcf.env': 0,
@@ -8984,7 +8984,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two sawtooths',
         module: 'osc',
-        why: 'Detuned sawtooths. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'Detuned sawtooths.',
         set: {
           'fenv.decay': 0,
           'vcf.env': 0,
@@ -9234,7 +9234,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A thin string',
         module: 'osc',
-        why: 'Generator I’s first pulse. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'Generator I’s first pulse.',
         set: {
           'fenv.decay': 0,
           'vcf.env': 0,
@@ -9312,7 +9312,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two reeds',
         module: 'osc',
-        why: 'Two pulses, a little apart. Leave as the Default patch has them: Filter decay (ЗАТУХАНИЕ) 0 · 10 ms, Filter envelope depth (ОГИБАЮЩАЯ) 0 · 0 %.',
+        why: 'Two pulses, a little apart.',
         set: {
           'fenv.decay': 0,
           'vcf.env': 0,

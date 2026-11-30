@@ -55,7 +55,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Filter with a little bite',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is a 24 dB low-pass: it keeps the lows and cuts the highs. This step takes the edge off the saws and gives each note a small lift at the start. Q 3 (30 %): Q is resonance, a boost right at the cutoff. A little adds a vocal edge to the tone; much more and it starts to squelch. Right switch ADSR, DEPTH 4 (+2.4 oct): the envelope opens the filter by up to 2.4 octaves when a note starts, then lets it settle.',
+        why: 'The VCF (voltage-controlled filter) is a 24 dB low-pass: it keeps the lows and cuts the highs. This step takes the edge off the saws and gives each note a small lift at the start.',
         set: {
           'vcf.fc': 5.2,
           'vcf.q': 3,
@@ -66,8 +66,12 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcf.fc':
             'Fc is the cutoff frequency. Here it is part way up, so the saws keep some bite but lose their fizz. Down is darker, up is brighter.',
+          'vcf.q':
+            'Q is resonance, a boost right at the cutoff. A little adds a vocal edge to the tone; much more and it starts to squelch.',
           'vcf.kbd':
             'the cutoff follows the keys part way, so the upper line stays bright against the held note below.',
+          'vcf.mod2Depth':
+            'the envelope opens the filter by up to 2.4 octaves when a note starts, then lets it settle.',
         },
         listen:
           'a slight brightening at the front of each new note. Turn DEPTH to 0 and every note starts at the same, flatter tone.',
@@ -188,7 +192,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Sweep VCO 1 with the ADSR',
         module: 'mod',
-        why: 'The ADSR (attack, decay, sustain, release envelope) is sent to VCO 1’s pitch. Because of the sync, that sweep is heard as a tearing change in tone on every note, not a pitch bend. VCO 1 right switch ADSR, DEPTH 6 (60 %): each note starts with VCO 1 pushed about an octave further up, then falls back to where COARSE put it. More depth is a wider sweep.',
+        why: 'The ADSR (attack, decay, sustain, release envelope) is sent to VCO 1’s pitch. Because of the sync, that sweep is heard as a tearing change in tone on every note, not a pitch bend.',
         set: {
           'vco1.mod2Src': 'adsr',
           'vco1.mod2Depth': 6,
@@ -198,6 +202,8 @@ export const SOUNDS: SoundSpec[] = [
           'adsr.release': 4,
         },
         notes: {
+          'vco1.mod2Depth':
+            'each note starts with VCO 1 pushed about an octave further up, then falls back to where COARSE put it. More depth is a wider sweep.',
           'adsr.attack': 'the sweep starts at its highest point straight away.',
           'adsr.decay':
             'how long the sweep takes to settle. Shorter is a bark, longer a slow “yow”.',
@@ -210,7 +216,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Filter open, loudness on AR',
         module: 'filter',
-        why: 'The sync sweep already does the tone work, so the VCF (voltage-controlled filter) is left mostly open. The loudness moves to the AR envelope so the ADSR is free for the sweep. Q 1 (10 %): Q is resonance. Kept low so it does not fight the sync harmonics.',
+        why: 'The sync sweep already does the tone work, so the VCF (voltage-controlled filter) is left mostly open. The loudness moves to the AR envelope so the ADSR is free for the sweep.',
         set: {
           'vcf.fc': 8,
           'vcf.q': 1,
@@ -223,6 +229,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcf.fc':
             'Fc is the cutoff. This high, the tearing top end passes through; lower it and the lead gets darker and loses its edge.',
+          'vcf.q': 'Q is resonance. Kept low so it does not fight the sync harmonics.',
           'vcf.mod2Depth':
             'no envelope on the filter, so each note’s colour comes from the sync only.',
           'ar.attack':
@@ -306,7 +313,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A closed filter',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is a 24 dB low-pass, which cuts the highs. Here it is shut right down, so between notes only a dull thump is left. Q 3.5 (35 %): Q is resonance, a boost at the cutoff. A moderate amount gives the snap in the next step a little edge.',
+        why: 'The VCF (voltage-controlled filter) is a 24 dB low-pass, which cuts the highs. Here it is shut right down, so between notes only a dull thump is left.',
         set: {
           'vcf.fc': 2.6,
           'vcf.q': 3.5,
@@ -315,6 +322,8 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcf.fc':
             'Fc is the cutoff. This low takes nearly all the buzz off; raise it and the bass gets brighter and more present.',
+          'vcf.q':
+            'Q is resonance, a boost at the cutoff. A moderate amount gives the snap in the next step a little edge.',
           'vcf.kbd': 'the cutoff follows the keys half way, so higher notes open a bit more.',
         },
         listen:
@@ -323,7 +332,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A quick sweep from the ADSR',
         module: 'env',
-        why: 'The ADSR (attack, decay, sustain, release envelope) is used as a quick filter sweep: each note opens the filter and shuts it again fast. That is the snap at the front of every bass note. Right switch ADSR, DEPTH 5 (+3.0 oct): each note lifts the cutoff by up to three octaves. More is a harder, brighter snap.',
+        why: 'The ADSR (attack, decay, sustain, release envelope) is used as a quick filter sweep: each note opens the filter and shuts it again fast. That is the snap at the front of every bass note.',
         set: {
           'vcf.mod2Src': 'adsr',
           'vcf.mod2Depth': 5,
@@ -333,6 +342,8 @@ export const SOUNDS: SoundSpec[] = [
           'adsr.release': 2.5,
         },
         notes: {
+          'vcf.mod2Depth':
+            'each note lifts the cutoff by up to three octaves. More is a harder, brighter snap.',
           'adsr.attack': 'the filter opens at once, right on the beat.',
           'adsr.decay': 'very short, so the snap is a click, not a “wow”.',
           'adsr.sustain': 'the filter closes right back to the thump while the key is held.',
@@ -449,7 +460,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A soft filter',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is a 24 dB low-pass. Here it just trims the fizz off the top so the strings sound warm, with no movement on each note. Q 1 (10 %): Q is resonance. Kept low so the filter does not add its own colour.',
+        why: 'The VCF (voltage-controlled filter) is a 24 dB low-pass. Here it just trims the fizz off the top so the strings sound warm, with no movement on each note.',
         set: {
           'vcf.fc': 5.8,
           'vcf.q': 1,
@@ -459,6 +470,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcf.fc':
             'Fc is the cutoff. Enough to keep the shimmer clear without the saw sounding harsh. Lower is more muted, higher more wiry.',
+          'vcf.q': 'Q is resonance. Kept low so the filter does not add its own colour.',
           'vcf.mod2Depth':
             'no envelope opening the filter, so every note has the same even tone, as a string section should.',
           'vcf.kbd': 'the cutoff follows the keys half way, so higher chords do not go dull.',
@@ -548,7 +560,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Random steps on the cutoff',
         module: 'mod',
-        why: 'The S+H (sample and hold) measures noise once per LFO cycle and holds the value, giving random steps. Sent to the filter cutoff with high resonance, each step becomes a new whistling blip. Filter left switch S+H, DEPTH 6 (60 %): the random steps move the cutoff. More depth spreads the blips further apart in pitch. Q 7.5 (75 %): Q is resonance. This high the filter rings at each new cutoff. Lower it and the blips become dull ticks.',
+        why: 'The S+H (sample and hold) measures noise once per LFO cycle and holds the value, giving random steps. Sent to the filter cutoff with high resonance, each step becomes a new whistling blip.',
         set: {
           'sh.src': 'noise',
           'vcf.mod1Src': 'sh',
@@ -560,7 +572,11 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'sh.src': 'random values, a new one each LFO cycle.',
+          'vcf.mod1Depth':
+            'the random steps move the cutoff. More depth spreads the blips further apart in pitch.',
           'vcf.fc': 'Fc is the cutoff, the centre the steps jump around.',
+          'vcf.q':
+            'Q is resonance. This high the filter rings at each new cutoff. Lower it and the blips become dull ticks.',
           'lfo.rate':
             'the LFO (low-frequency oscillator) is the S+H clock, so about two steps a second. One fader sets the LFO, the S+H and the repeat.',
         },
@@ -661,7 +677,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Feed VCO 1 into VCO 2',
         module: 'mod',
-        why: 'FM (frequency modulation) at audio rate: VCO 1’s wave shakes VCO 2’s pitch hundreds of times a second. That adds new partials outside the normal harmonic series, which is what makes a tone sound metallic. VCO 2 right switch VCO 1: the right-hand switch usually picks an envelope; on VCO 1 it feeds that oscillator into VCO 2’s pitch.',
+        why: 'FM (frequency modulation) at audio rate: VCO 1’s wave shakes VCO 2’s pitch hundreds of times a second. That adds new partials outside the normal harmonic series, which is what makes a tone sound metallic.',
         set: {
           'vco2.square': 7,
           'vco2.mod2Src': 'vco1',
@@ -669,6 +685,8 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'vco2.square': 'the sound you hear. On its own a hollow square.',
+          'vco2.mod2Src':
+            'the right-hand switch usually picks an envelope; on VCO 1 it feeds that oscillator into VCO 2’s pitch.',
           'vco2.mod2Depth':
             'the amount of clang. At 0 it is a plain square; more gets more metallic, and past about 6 it turns to noise.',
         },
@@ -678,7 +696,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Filter follows the keys',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) follows the keys exactly, so the bell sounds the same brightness across the range, and the AR envelope lifts it while a note is held. Q 0: Q is resonance. Off, so the filter adds no ringing of its own on top of the clang. Right switch AR, DEPTH 2 (+1.2 oct): the AR (attack, release) envelope raises the cutoff while the key is down.',
+        why: 'The VCF (voltage-controlled filter) follows the keys exactly, so the bell sounds the same brightness across the range, and the AR envelope lifts it while a note is held.',
         set: {
           'vcf.fc': 6.6,
           'vcf.q': 0,
@@ -691,8 +709,12 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcf.fc':
             'Fc is the cutoff. Fairly open so the metallic partials come through; lower it for a duller, woodier bell.',
+          'vcf.q':
+            'Q is resonance. Off, so the filter adds no ringing of its own on top of the clang.',
           'vcf.kbd':
             'the cutoff follows the keys one to one, so high and low notes are equally bright.',
+          'vcf.mod2Depth':
+            'the AR (attack, release) envelope raises the cutoff while the key is down.',
           'ar.attack': 'the lift is instant and falls back over about a fifth of a second.',
         },
         listen: 'play low and high notes and compare. Both keep the same sparkle.',
@@ -783,7 +805,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Q to the top',
         module: 'filter',
-        why: 'Q at the top makes the filter ring on its own as a pure sine: it is now the oscillator. KEYBOARD CONTROL keeps that whistle in tune with the keys. The cutoff follows the keys one to one, so the whistle plays in tune. At half way each octave on the keys moves it only half an octave.',
+        why: 'Q at the top makes the filter ring on its own as a pure sine: it is now the oscillator. KEYBOARD CONTROL keeps that whistle in tune with the keys.',
         set: {
           'vcf.q': 10,
           'vcf.kbd': 10,
@@ -791,8 +813,10 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.mod2Depth': 0,
         },
         notes: {
-          'vcf.kbd':
+          'vcf.q':
             'Q is resonance. At the top the filter self-oscillates. Pull it down and you are back to silence.',
+          'vcf.kbd':
+            'the cutoff follows the keys one to one, so the whistle plays in tune. At half way each octave on the keys moves it only half an octave.',
           'vcf.fc':
             'Fc is the cutoff, and now it sets the pitch of the whistle, which octave it plays in.',
           'vcf.mod2Depth':
@@ -924,7 +948,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Steps move VCO 2',
         module: 'mod',
-        why: 'The S+H steps now move VCO 2’s pitch, and VCO 2 is made audible. The readings become a short, looping run of notes on one held key. VCO 2 left switch S+H, DEPTH 6 (60 %): the steps move VCO 2’s pitch. More depth makes wider intervals; less squeezes the pattern into a narrow range.',
+        why: 'The S+H steps now move VCO 2’s pitch, and VCO 2 is made audible. The readings become a short, looping run of notes on one held key.',
         set: {
           'vco2.mod1Src': 'sh',
           'vco2.mod1Depth': 6,
@@ -932,6 +956,8 @@ export const SOUNDS: SoundSpec[] = [
           'vco2.sub': 3,
         },
         notes: {
+          'vco2.mod1Depth':
+            'the steps move VCO 2’s pitch. More depth makes wider intervals; less squeezes the pattern into a narrow range.',
           'vco2.saw': 'a bright saw with a little weight an octave below.',
         },
         listen:
@@ -959,7 +985,7 @@ export const SOUNDS: SoundSpec[] = [
             'attack 3 ms, decay 160 ms, sustain 30 %, release 91 ms. A quick pluck on each step that falls to a lower level.',
           'vca.mode':
             'the same ADSR (attack, decay, sustain, release) shapes loudness, so the notes are separated.',
-          'vcf.fc':
+          'vcf.q':
             'Fc is the cutoff, Q the resonance. A darkish, resonant filter so each pluck has a squelch.',
           'vcf.mod2Depth': 'each pluck opens the filter by up to three octaves.',
         },
@@ -1050,7 +1076,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'VCO 1 sweeps the filter',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) takes the slow VCO 1 as its modulation, so the pad’s brightness rises and falls on its own. Filter right switch VCO 1, DEPTH 4: the right switch usually picks an envelope; here it picks VCO 1, and the depth sets how wide the sweep is. Q 4 (40 %): Q is resonance. Enough to make the sweep audible as a vowel-like movement.',
+        why: 'The VCF (voltage-controlled filter) takes the slow VCO 1 as its modulation, so the pad’s brightness rises and falls on its own.',
         set: {
           'vcf.mod2Src': 'vco1',
           'vcf.mod2Depth': 4,
@@ -1059,7 +1085,10 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.kbd': 5,
         },
         notes: {
+          'vcf.mod2Depth':
+            'the right switch usually picks an envelope; here it picks VCO 1, and the depth sets how wide the sweep is.',
           'vcf.fc': 'Fc is the cutoff, the centre of the sweep. Lower is darker overall.',
+          'vcf.q': 'Q is resonance. Enough to make the sweep audible as a vowel-like movement.',
           'vcf.kbd': 'the cutoff follows the keys half way.',
         },
         listen:
@@ -1167,7 +1196,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Trill both VCOs',
         module: 'mod',
-        why: 'The LFO (low-frequency oscillator) square jumps between two values, so on pitch it makes a trill: the note flips between two pitches at the LFO rate. VCO 1 and VCO 2 left switch LFO SQUARE: the square jumps rather than glides. On sine it would be a wide vibrato instead.',
+        why: 'The LFO (low-frequency oscillator) square jumps between two values, so on pitch it makes a trill: the note flips between two pitches at the LFO rate.',
         set: {
           'vco1.mod1Src': 'square',
           'vco1.mod1Depth': 2.04,
@@ -1177,6 +1206,8 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'vco2.mod1Depth':
+            'the square jumps rather than glides. On sine it would be a wide vibrato instead.',
+          'vco1.mod1Depth':
             'the trill interval, about a whole tone. Higher gives a third, then a fourth; much higher sounds like a siren. Keep both the same so the VCOs move together.',
           'lfo.rate': 'how fast the trill flutters, about four flips a second.',
         },
@@ -1197,7 +1228,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.kbd': 5,
         },
         notes: {
-          'vcf.fc': 'Fc is the cutoff, Q the resonance. Bright but not harsh, with a little edge.',
+          'vcf.q': 'Fc is the cutoff, Q the resonance. Bright but not harsh, with a little edge.',
           'vcf.mod2Depth': 'the ADSR lifts the cutoff a little at the start of each note.',
           'adsr.attack': 'almost instant.',
           'adsr.sustain':
@@ -1264,7 +1295,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A whistling band',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) picks a band out of the hiss. With high resonance it starts to whistle, the way wind does through a gap. Q 7 (70 %): Q is resonance. High Q narrows the band into a whistle; low Q sounds more like surf.',
+        why: 'The VCF (voltage-controlled filter) picks a band out of the hiss. With high resonance it starts to whistle, the way wind does through a gap.',
         set: {
           'vcf.fc': 5,
           'vcf.q': 7,
@@ -1274,6 +1305,8 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcf.fc':
             'Fc is the cutoff, the centre of the band. Lower sounds like distant rumble, higher like a thin whistle.',
+          'vcf.q':
+            'Q is resonance. High Q narrows the band into a whistle; low Q sounds more like surf.',
           'vcf.mod2Depth':
             'no envelope on the filter, so the colour does not jump at the start of each note.',
           'vcf.kbd': 'the cutoff ignores the keys, so every key gives the same wind.',
@@ -1400,7 +1433,7 @@ export const SOUNDS: SoundSpec[] = [
           'adsr.sustain':
             'each note is a quick pluck that dies away. Longer DECAY blurs the pulses together once they repeat.',
           'adsr.release': 'a short tail.',
-          'vcf.fc': 'Fc is the cutoff, Q the resonance. Dark at rest, with a little edge.',
+          'vcf.q': 'Fc is the cutoff, Q the resonance. Dark at rest, with a little edge.',
           'vcf.mod2Depth': 'the pluck opens the filter wide and shuts it again.',
         },
         listen: 'each chord is now a single short pluck, however long you hold it.',
@@ -1520,7 +1553,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.kbd': 5,
         },
         notes: {
-          'vcf.fc':
+          'vcf.q':
             'Fc is the cutoff, Q the resonance. Open enough for the rough top end, with a little edge.',
           'vcf.mod2Depth': 'the ADSR lifts the cutoff slightly at the start of each note.',
           'ar.attack': 'a 4 ms start and a 91 ms tail.',
@@ -1593,7 +1626,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A darker filter',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is set low, so the resting tone is mellow. The next step opens it on each note. Q 1.5 (15 %): Q is resonance. Just a touch, so the brass keeps a warm edge without squelching.',
+        why: 'The VCF (voltage-controlled filter) is set low, so the resting tone is mellow. The next step opens it on each note.',
         set: {
           'vcf.fc': 3.8,
           'vcf.q': 1.5,
@@ -1602,6 +1635,8 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcf.fc':
             'Fc is the cutoff. This low the saws become soft and muted. Higher gives a brighter resting tone.',
+          'vcf.q':
+            'Q is resonance. Just a touch, so the brass keeps a warm edge without squelching.',
           'vcf.kbd':
             'the cutoff follows the keys part way, so high notes are brighter, as they are on a real horn.',
         },
@@ -1720,7 +1755,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.mod2Depth': 1,
         },
         notes: {
-          'vcf.fc':
+          'vcf.q':
             'Fc is the cutoff, Q the resonance. Low, so the breath is gentle rather than hissy.',
           'vcf.kbd': 'the cutoff follows the keys exactly, so high notes do not go dull.',
           'vcf.mod2Depth':
@@ -1830,7 +1865,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The pitch drop',
         module: 'mod',
-        why: 'The ADSR (attack, decay, sustain, release envelope) is sent to VCO 2’s pitch, so each hit starts high and drops: the “pew” of 70s disco synth drums. VCO 2 right switch ADSR, DEPTH 5 (50 %): the size of the pitch drop, several semitones. More is a laser-like zap.',
+        why: 'The ADSR (attack, decay, sustain, release envelope) is sent to VCO 2’s pitch, so each hit starts high and drops: the “pew” of 70s disco synth drums.',
         set: {
           'vco2.mod2Src': 'adsr',
           'vco2.mod2Depth': 5,
@@ -1840,6 +1875,8 @@ export const SOUNDS: SoundSpec[] = [
           'adsr.release': 4.4,
         },
         notes: {
+          'vco2.mod2Depth':
+            'the size of the pitch drop, several semitones. More is a laser-like zap.',
           'adsr.attack': 'the pitch starts at the top.',
           'adsr.sustain':
             'the pitch falls back fast. The same ADSR is on the VCA (voltage-controlled amplifier), so the hit dies away over the same time.',
@@ -1851,7 +1888,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A dark, round filter',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is set low and round, with some resonance for body and a little lift at the start of each hit. Q 4 (40 %): Q is resonance. It adds a ringing body to the tom.',
+        why: 'The VCF (voltage-controlled filter) is set low and round, with some resonance for body and a little lift at the start of each hit.',
         set: {
           'vcf.fc': 4.2,
           'vcf.q': 4,
@@ -1861,6 +1898,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'vcf.fc': 'Fc is the cutoff. Low, so the drum sounds dark and round.',
+          'vcf.q': 'Q is resonance. It adds a ringing body to the tom.',
           'vcf.kbd': 'the cutoff follows the keys closely, so higher toms are brighter.',
           'vcf.mod2Depth': 'the hit opens the filter briefly, which gives the stick more click.',
         },
@@ -1965,7 +2003,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A snapping filter',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) snaps open on every note and closes again, which gives each note its bark. Q 4 (40 %): Q is resonance. Enough to give the snap a nasal edge.',
+        why: 'The VCF (voltage-controlled filter) snaps open on every note and closes again, which gives each note its bark.',
         set: {
           'vcf.fc': 5.2,
           'vcf.q': 4,
@@ -1975,6 +2013,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'vcf.fc': 'Fc is the cutoff, the resting tone between barks.',
+          'vcf.q': 'Q is resonance. Enough to give the snap a nasal edge.',
           'vcf.kbd': 'the cutoff follows the keys part way, so higher notes stay bright.',
           'vcf.mod2Depth':
             'the ADSR (attack, decay, sustain, release) envelope opens the filter at the start of each note. More is a harder bark.',
@@ -2078,7 +2117,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A bright filter',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is left fairly open, with some resonance and a small lift on each note: bright without being harsh. Q 3 (30 %): Q is resonance. A little edge on top.',
+        why: 'The VCF (voltage-controlled filter) is left fairly open, with some resonance and a small lift on each note: bright without being harsh.',
         set: {
           'vcf.fc': 6,
           'vcf.q': 3,
@@ -2088,6 +2127,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'vcf.fc': 'Fc is the cutoff. Well up, so the lead is bright.',
+          'vcf.q': 'Q is resonance. A little edge on top.',
           'vcf.kbd':
             'the cutoff follows the keys closely, so the high notes of the break stay bright.',
           'vcf.mod2Depth':
@@ -2209,7 +2249,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A resonant, closed filter',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is shut low with high resonance, so it rings at the cutoff. The next step sweeps it. Q 7.5 (75 %): Q is resonance, a boost right at the cutoff. This high it rings: that ring is the squelch once the cutoff moves. Lower it and the riff becomes a plain, round bass.',
+        why: 'The VCF (voltage-controlled filter) is shut low with high resonance, so it rings at the cutoff. The next step sweeps it.',
         set: {
           'vcf.fc': 3.4,
           'vcf.q': 7.5,
@@ -2217,6 +2257,8 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'vcf.fc': 'Fc is the cutoff. Very low, so the resting tone is dark.',
+          'vcf.q':
+            'Q is resonance, a boost right at the cutoff. This high it rings: that ring is the squelch once the cutoff moves. Lower it and the riff becomes a plain, round bass.',
           'vcf.kbd': 'the cutoff follows the keys half way.',
         },
         listen: 'a dark, slightly hollow tone with a ring at the bottom.',
@@ -2339,7 +2381,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The pitch drop',
         module: 'mod',
-        why: 'The ADSR (attack, decay, sustain, release envelope) is sent to VCO 2’s pitch, so each hit starts high and falls fast. That fast drop is the punch of a synth kick. VCO 2 right switch ADSR, DEPTH 6 (60 %): the size of the drop, about an octave. Turn it up for a laser-like zap.',
+        why: 'The ADSR (attack, decay, sustain, release envelope) is sent to VCO 2’s pitch, so each hit starts high and falls fast. That fast drop is the punch of a synth kick.',
         set: {
           'vco2.mod2Src': 'adsr',
           'vco2.mod2Depth': 6,
@@ -2349,6 +2391,8 @@ export const SOUNDS: SoundSpec[] = [
           'adsr.release': 4.2,
         },
         notes: {
+          'vco2.mod2Depth':
+            'the size of the drop, about an octave. Turn it up for a laser-like zap.',
           'adsr.attack': 'the pitch starts at the top.',
           'adsr.sustain':
             'the pitch falls back fast. The VCA (voltage-controlled amplifier) already follows the ADSR, so the hit dies away with it.',
@@ -2359,7 +2403,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A filter that follows the keys',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) follows the keys exactly. That turns one patch into a kit: low keys stay dark, high keys open up and let the noise through as a snare. Q 2 (20 %): Q is resonance. A little body.',
+        why: 'The VCF (voltage-controlled filter) follows the keys exactly. That turns one patch into a kit: low keys stay dark, high keys open up and let the noise through as a snare.',
         set: {
           'vcf.fc': 3.4,
           'vcf.q': 2,
@@ -2369,6 +2413,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'vcf.fc': 'Fc is the cutoff. Low, so the bottom keys are a dark thump.',
+          'vcf.q': 'Q is resonance. A little body.',
           'vcf.kbd':
             'the cutoff follows the keys one to one. At OFF every key sounds like the same muffled drum.',
           'vcf.mod2Depth': 'the ADSR opens the filter briefly on each hit, a click at the front.',
@@ -2476,7 +2521,7 @@ export const SOUNDS: SoundSpec[] = [
           'adsr.release': 3,
         },
         notes: {
-          'vcf.fc': 'Fc is the cutoff, Q the resonance. Low and warm, with a slight edge.',
+          'vcf.q': 'Fc is the cutoff, Q the resonance. Low and warm, with a slight edge.',
           'vcf.kbd': 'the cutoff follows the keys half way.',
           'vcf.mod2Depth':
             'each note opens the filter by about two octaves. More is a sharper pluck.',
@@ -2593,7 +2638,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A fixed filter',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is set once and left alone. With no envelope on it, every note has exactly the same colour. Q 2 (20 %): Q is resonance. A little edge.',
+        why: 'The VCF (voltage-controlled filter) is set once and left alone. With no envelope on it, every note has exactly the same colour.',
         set: {
           'vcf.fc': 5.2,
           'vcf.q': 2,
@@ -2603,6 +2648,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vcf.fc':
             'Fc is the cutoff, the one tone setting for the whole line. Lower is duller and more distant.',
+          'vcf.q': 'Q is resonance. A little edge.',
           'vcf.kbd': 'the cutoff follows the keys half way.',
           'vcf.mod2Depth': 'at 0 on purpose, so no note is brighter than any other.',
         },
@@ -2629,7 +2675,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'No glide, no vibrato',
         module: 'glide',
-        why: 'Nothing wavers and nothing slides: the line should sound mechanical, like a march played by a machine. VCO 1 and VCO 2 left DEPTH 0.',
+        why: 'Nothing wavers and nothing slides: the line should sound mechanical, like a march played by a machine.',
         set: {
           'pitch.glide': 0,
           'vco1.mod1Depth': 0,
@@ -2719,7 +2765,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A low, resonant filter',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) sits low with high resonance, so it rings at the cutoff. The squelch comes when the next step sweeps it. Q 6.5 (65 %): Q is resonance. The ring that turns a sweep into a squelch. Lower it and the lead becomes a plain, round tone.',
+        why: 'The VCF (voltage-controlled filter) sits low with high resonance, so it rings at the cutoff. The squelch comes when the next step sweeps it.',
         set: {
           'vcf.fc': 3.6,
           'vcf.q': 6.5,
@@ -2727,6 +2773,8 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'vcf.fc': 'Fc is the cutoff. Low, so the resting tone is dark.',
+          'vcf.q':
+            'Q is resonance. The ring that turns a sweep into a squelch. Lower it and the lead becomes a plain, round tone.',
           'vcf.kbd': 'the cutoff follows the keys part way, so high notes do not go dull.',
         },
         listen: 'a darker tone with a ringing, hollow quality.',
@@ -2859,7 +2907,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A low filter',
         module: 'filter',
-        why: 'The VCF (voltage-controlled filter) is set low to take the buzz off the sawtooth and keep the pad dark. Q 2 (20 %): Q is resonance. Just a little.',
+        why: 'The VCF (voltage-controlled filter) is set low to take the buzz off the sawtooth and keep the pad dark.',
         set: {
           'vcf.fc': 4,
           'vcf.q': 2,
@@ -2868,6 +2916,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'vcf.fc': 'Fc is the cutoff. Raise it and the pad starts to sound like strings.',
+          'vcf.q': 'Q is resonance. Just a little.',
           'vcf.kbd': 'the cutoff follows the keys half way.',
           'vcf.mod2Depth': 'no envelope on the filter, so chords do not brighten at the start.',
         },
@@ -2876,7 +2925,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A slow drift in pitch',
         module: 'mod',
-        why: 'A very slow LFO (low-frequency oscillator) moves only VCO 2’s pitch, by a fraction of a semitone, so the interval slowly goes in and out of tune like worn tape. VCO 1 left DEPTH 0: VCO 1 stays steady, so the two notes pull apart and back.',
+        why: 'A very slow LFO (low-frequency oscillator) moves only VCO 2’s pitch, by a fraction of a semitone, so the interval slowly goes in and out of tune like worn tape.',
         set: {
           'vco2.mod1Src': 'sine',
           'vco2.mod1Depth': 1.2,
@@ -2887,6 +2936,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vco2.mod1Depth':
             'how far the lower note drifts. A little sounds like worn tape; much more sounds seasick.',
+          'vco1.mod1Depth': 'VCO 1 stays steady, so the two notes pull apart and back.',
           'lfo.rate':
             'about one cycle every four seconds. Faster turns it into an ordinary vibrato.',
           'lfo.delay': 'the drift runs all the time.',
@@ -3007,7 +3057,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.mod2Depth': 0,
         },
         notes: {
-          'vcf.fc': 'Fc is the cutoff, Q the resonance. Warm, with a slight edge.',
+          'vcf.q': 'Fc is the cutoff, Q the resonance. Warm, with a slight edge.',
           'vcf.kbd':
             'the cutoff follows the keys part way, so the upper line stays brighter than the drone.',
           'vcf.mod2Depth': 'no envelope on the filter, so notes do not brighten at the start.',
@@ -3052,7 +3102,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A slight shimmer',
         module: 'lfo',
-        why: 'A very small, late vibrato on VCO 1 only, so long upper notes move a little while the drone stays still. VCO 2 left DEPTH 0: the drone stays still.',
+        why: 'A very small, late vibrato on VCO 1 only, so long upper notes move a little while the drone stays still.',
         set: {
           'vco1.mod1Src': 'sine',
           'vco1.mod1Depth': 0.8,
@@ -3063,6 +3113,7 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vco1.mod1Depth':
             'a slight shimmer from the LFO (low-frequency oscillator). Keep it small; a steel is held steady.',
+          'vco2.mod1Depth': 'the drone stays still.',
           'lfo.rate': 'a slow, gentle movement.',
           'lfo.delay': 'it only fades in on notes held for a second or more.',
         },
@@ -3154,7 +3205,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bubble',
         module: 'filter',
-        why: 'Fc 4.4 (369 Hz), Q 4 (40 %), Filter KEYBOARD CONTROL 5 (50 %), right switch ADSR, right DEPTH 4.5 (+2.7 oct).',
+        why: '',
         set: {
           'vcf.fc': 4.4,
           'vcf.q': 4,
@@ -3167,7 +3218,7 @@ export const SOUNDS: SoundSpec[] = [
           'adsr.release': 2.5,
         },
         notes: {
-          'vcf.kbd': 'a resonant filter flicked open on each note.',
+          'vcf.mod2Depth': 'a resonant filter flicked open on each note.',
         },
         listen: 'a bubbly, rubbery groove with a squeaky answer.',
       },
@@ -3228,7 +3279,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bass and zap',
         module: 'osc',
-        why: "VCO 1 right switch ADSR, right DEPTH 3.5 (35 %): the ADSR kicks VCO 1's pitch up at the start of each note, a zap.",
+        why: '',
         set: {
           'pitch.kbdCtrl': 'poly',
           'vco1.saw': 6,
@@ -3241,12 +3292,13 @@ export const SOUNDS: SoundSpec[] = [
         notes: {
           'vco1.saw': 'VCO 1, the top line.',
           'vco2.saw': 'VCO 2, the bass.',
+          'vco1.mod2Depth': "the ADSR kicks VCO 1's pitch up at the start of each note, a zap.",
         },
       },
       {
         title: 'Punch',
         module: 'filter',
-        why: 'Fc 4 (277 Hz), Q 3 (30 %), Filter KEYBOARD CONTROL 4 (40 %), right switch ADSR, right DEPTH 5 (+3.0 oct).',
+        why: '',
         set: {
           'vcf.fc': 4,
           'vcf.q': 3,
@@ -3321,7 +3373,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Thump',
         module: 'filter',
-        why: 'Fc 3.6 (208 Hz), Q 2.5 (25 %), Filter KEYBOARD CONTROL 3 (30 %), right switch ADSR, right DEPTH 4.5 (+2.7 oct).',
+        why: '',
         set: {
           'vcf.fc': 3.6,
           'vcf.q': 2.5,
@@ -3413,7 +3465,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Squelch',
         module: 'filter',
-        why: 'Fc 3.8 (240 Hz), Q 5 (50 %), Filter KEYBOARD CONTROL 5 (50 %), right switch ADSR, right DEPTH 4 (+2.4 oct).',
+        why: '',
         set: {
           'vcf.fc': 3.8,
           'vcf.q': 5,
@@ -3500,7 +3552,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Stutter',
         module: 'filter',
-        why: 'Fc 4.2 (320 Hz), Q 3.5 (35 %), Filter KEYBOARD CONTROL 5 (50 %), right switch ADSR, right DEPTH 4 (+2.4 oct).',
+        why: '',
         set: {
           'vcf.fc': 4.2,
           'vcf.q': 3.5,
@@ -3591,7 +3643,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Breathing filter',
         module: 'filter',
-        why: 'Fc 3.8 (240 Hz), Q 4 (40 %), Filter KEYBOARD CONTROL 5 (50 %), right switch ADSR, right DEPTH 3 (+1.8 oct). Filter left switch LFO sine, left DEPTH 5 (50 %), LFO FREQUENCY 4 (0.48 Hz), DELAY 0 (off).',
+        why: '',
         set: {
           'vcf.fc': 3.8,
           'vcf.q': 4,
@@ -3655,7 +3707,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Singing',
         module: 'osc',
-        why: 'Fc 5.4 (752 Hz), Q 2 (20 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 1 (+0.6 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 4,
@@ -3675,7 +3727,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Delayed vibrato',
         module: 'lfo',
-        why: 'VCO 1 left switch LFO sine, left DEPTH 1.5 (15 %), VCO 2 left switch LFO sine, left DEPTH 1.5 (15 %).',
+        why: '',
         set: {
           'lfo.rate': 6.5,
           'lfo.delay': 3,
@@ -3739,7 +3791,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bright',
         module: 'osc',
-        why: 'Fc 4 (277 Hz), Q 2.5 (25 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 4 (+2.4 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 7,
@@ -3809,7 +3861,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Round',
         module: 'osc',
-        why: 'Fc 3.4 (181 Hz), Q 2 (20 %), Filter KEYBOARD CONTROL 4 (40 %), right switch ADSR, right DEPTH 3 (+1.8 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 4,
@@ -3868,7 +3920,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Plink',
         module: 'osc',
-        why: 'Fc 5.6 (868 Hz), Q 1.5 (15 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 2 (+1.2 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 0,
@@ -3929,7 +3981,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Spooky',
         module: 'osc',
-        why: 'Fc 5 (566 Hz), Q 4 (40 %), Filter KEYBOARD CONTROL 5 (50 %), right switch ADSR, right DEPTH 1.5 (+0.9 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 6,
@@ -3949,7 +4001,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Waver',
         module: 'lfo',
-        why: 'VCO 1 left switch LFO sine, left DEPTH 2 (20 %), VCO 2 left switch LFO sine, left DEPTH 2 (20 %).',
+        why: '',
         set: {
           'lfo.rate': 6.8,
           'lfo.delay': 0,
@@ -4009,7 +4061,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bleep',
         module: 'osc',
-        why: 'VCO 1 right switch AR, right DEPTH 4 (40 %): the AR envelope bends the pitch up at the start.',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 0,
@@ -4021,13 +4073,14 @@ export const SOUNDS: SoundSpec[] = [
           'ar.release': 2,
         },
         notes: {
+          'vco1.mod2Depth': 'the AR envelope bends the pitch up at the start.',
           'ar.attack': 'a quick bend.',
         },
       },
       {
         title: 'Pluck',
         module: 'filter',
-        why: 'Fc 5.6 (868 Hz), Q 2 (20 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 2 (+1.2 oct).',
+        why: '',
         set: {
           'vcf.fc': 5.6,
           'vcf.q': 2,
@@ -4088,7 +4141,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Snake',
         module: 'osc',
-        why: 'Fc 5.2 (652 Hz), Q 3.5 (35 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 1.5 (+0.9 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 5,
@@ -4108,7 +4161,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Slither',
         module: 'glide',
-        why: 'VCO 1 left switch LFO sine, left DEPTH 1.5 (15 %).',
+        why: '',
         set: {
           'pitch.glide': 3,
           'lfo.rate': 7.2,
@@ -4159,7 +4212,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Smooth',
         module: 'osc',
-        why: 'Fc 3.4 (181 Hz), Q 1.5 (15 %), Filter KEYBOARD CONTROL 4 (40 %), right switch ADSR, right DEPTH 1.5 (+0.9 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 0,
@@ -4228,7 +4281,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Fat',
         module: 'osc',
-        why: 'Fc 3.8 (240 Hz), Q 3 (30 %), Filter KEYBOARD CONTROL 5 (50 %), right switch ADSR, right DEPTH 4.5 (+2.7 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 7,
@@ -4293,7 +4346,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Warm',
         module: 'osc',
-        why: 'Fc 3.4 (181 Hz), Q 3.5 (35 %), Filter KEYBOARD CONTROL 4 (40 %), right switch ADSR, right DEPTH 3 (+1.8 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 5,
@@ -4355,7 +4408,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bright hook',
         module: 'osc',
-        why: 'Fc 5 (566 Hz), Q 3.5 (35 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 2.5 (+1.5 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 8,
@@ -4433,7 +4486,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two parts',
         module: 'osc',
-        why: 'Fc 5.2 (652 Hz), Q 2.5 (25 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 2.5 (+1.5 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'poly',
           'vco1.saw': 8,
@@ -4499,7 +4552,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Minimal',
         module: 'osc',
-        why: 'Fc 3.6 (208 Hz), Q 4 (40 %), Filter KEYBOARD CONTROL 4 (40 %), right switch ADSR, right DEPTH 3.5 (+2.1 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 4,
@@ -4519,7 +4572,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Pulse',
         module: 'lfo',
-        why: 'LFO FREQUENCY 7.5 (5.33 Hz), DELAY 0 (off), Filter left switch LFO square, left DEPTH 1.5 (15 %).',
+        why: '',
         set: {
           'lfo.rate': 7.5,
           'lfo.delay': 0,
@@ -4527,7 +4580,7 @@ export const SOUNDS: SoundSpec[] = [
           'vcf.mod1Depth': 1.5,
         },
         notes: {
-          'lfo.rate': 'a fast, subtle flutter on the cutoff.',
+          'vcf.mod1Depth': 'a fast, subtle flutter on the cutoff.',
         },
         listen: 'a deep, hypnotic, fluttering bass.',
       },
@@ -4596,7 +4649,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Galloping',
         module: 'osc',
-        why: 'Fc 4 (277 Hz), Q 3 (30 %), Filter KEYBOARD CONTROL 5 (50 %), right switch ADSR, right DEPTH 4 (+2.4 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 9,
@@ -4663,7 +4716,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Wistful',
         module: 'osc',
-        why: 'Fc 5 (566 Hz), Q 2 (20 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 1.5 (+0.9 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 0,
@@ -4684,7 +4737,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Vibrato',
         module: 'lfo',
-        why: 'VCO 1 left switch LFO sine, left DEPTH 1.5 (15 %).',
+        why: '',
         set: {
           'lfo.rate': 6.6,
           'lfo.delay': 2,
@@ -4740,7 +4793,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bright runs',
         module: 'osc',
-        why: 'Fc 5.8 (1.0 kHz), Q 3 (30 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 1.5 (+0.9 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 8,
@@ -4808,7 +4861,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Gritty',
         module: 'osc',
-        why: 'Fc 4.4 (369 Hz), Q 5 (50 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 3.5 (+2.1 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 8,
@@ -4874,7 +4927,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Fat saws',
         module: 'osc',
-        why: 'Fc 5.4 (752 Hz), Q 3.5 (35 %), Filter KEYBOARD CONTROL 5 (50 %), right switch ADSR, right DEPTH 1.5 (+0.9 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 9,
@@ -4897,7 +4950,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Swagger',
         module: 'lfo',
-        why: 'VCO 1 left switch LFO sine, left DEPTH 2.2 (22 %), VCO 2 left switch LFO sine, left DEPTH 2.2 (22 %).',
+        why: '',
         set: {
           'lfo.rate': 6.8,
           'lfo.delay': 1.5,
@@ -4959,7 +5012,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Wah',
         module: 'osc',
-        why: 'Fc 4.6 (425 Hz), Q 5 (50 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 3 (+1.8 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 8,
@@ -4980,7 +5033,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Space wobble',
         module: 'lfo',
-        why: 'VCO 1 right switch AR, right DEPTH 2.5 (25 %), AR ATTACK 0 (3 ms), RELEASE 3 (44 ms). LFO FREQUENCY 6 (1.89 Hz), DELAY 0 (off), Filter left switch LFO sine, left DEPTH 2 (20 %).',
+        why: '',
         set: {
           'vco1.mod2Src': 'ar',
           'vco1.mod2Depth': 2.5,
@@ -5038,7 +5091,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Dreamy',
         module: 'osc',
-        why: 'Fc 5 (566 Hz), Q 1.5 (15 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 1 (+0.6 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 4,
@@ -5058,7 +5111,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Float',
         module: 'glide',
-        why: 'VCO 1 left switch LFO sine, left DEPTH 1.5 (15 %).',
+        why: '',
         set: {
           'pitch.glide': 5,
           'lfo.rate': 6.2,
@@ -5118,7 +5171,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Brass in fifths',
         module: 'osc',
-        why: 'Fc 4.6 (425 Hz), Q 1.5 (15 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 3.5 (+2.1 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'poly',
           'vco1.saw': 8,
@@ -5185,7 +5238,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Nasal',
         module: 'osc',
-        why: 'Fc 5 (566 Hz), Q 3.5 (35 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 2.5 (+1.5 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 0,
@@ -5259,7 +5312,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Sync bite',
         module: 'osc',
-        why: 'VCO 1 right switch ADSR, right DEPTH 3.5 (35 %): the ADSR sweeps the synced pitch. Fc 6 (1.2 kHz), Q 2 (20 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 1 (+0.6 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.sync': 'mode_b',
@@ -5281,6 +5334,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'vco1.sync': 'VCO 1 locked to VCO 2.',
+          'vco1.mod2Depth': 'the ADSR sweeps the synced pitch.',
         },
         listen: 'a biting, cutting run.',
       },
@@ -5328,7 +5382,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bright',
         module: 'osc',
-        why: 'Fc 5.6 (868 Hz), Q 2 (20 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 2 (+1.2 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 8,
@@ -5392,7 +5446,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Singing',
         module: 'osc',
-        why: 'Fc 5.2 (652 Hz), Q 1.5 (15 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 1 (+0.6 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 3,
@@ -5411,7 +5465,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Vibrato',
         module: 'lfo',
-        why: 'VCO 1 left switch LFO sine, left DEPTH 1.5 (15 %).',
+        why: '',
         set: {
           'lfo.rate': 6.3,
           'lfo.delay': 2.5,
@@ -5464,7 +5518,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Soaring',
         module: 'osc',
-        why: 'Fc 5.4 (752 Hz), Q 1 (10 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 0.5 (+0.3 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 0,
@@ -5484,7 +5538,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Slide and sing',
         module: 'glide',
-        why: 'VCO 1 left switch LFO sine, left DEPTH 1.8 (18 %).',
+        why: '',
         set: {
           'pitch.glide': 4.5,
           'lfo.rate': 5.8,
@@ -5541,7 +5595,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Robot',
         module: 'osc',
-        why: 'Fc 4.8 (490 Hz), Q 5 (50 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 1.5 (+0.9 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 0,
@@ -5561,7 +5615,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Stutter',
         module: 'lfo',
-        why: 'LFO FREQUENCY 8.5 (11 Hz), DELAY 0 (off), Filter left switch LFO square, left DEPTH 3 (30 %).',
+        why: '',
         set: {
           'lfo.rate': 8.5,
           'lfo.delay': 0,
@@ -5570,7 +5624,7 @@ export const SOUNDS: SoundSpec[] = [
           'out.volume': 10,
         },
         notes: {
-          'lfo.rate': 'a fast square on the cutoff.',
+          'vcf.mod1Depth': 'a fast square on the cutoff.',
         },
         listen: 'a stiff, buzzing machine voice.',
       },
@@ -5620,7 +5674,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Electric violin',
         module: 'osc',
-        why: 'Fc 6.2 (1.3 kHz), Q 2.5 (25 %), Filter KEYBOARD CONTROL 7 (70 %), right switch ADSR, right DEPTH 1 (+0.6 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 9,
@@ -5639,7 +5693,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Vibrato',
         module: 'lfo',
-        why: 'VCO 1 left switch LFO sine, left DEPTH 1.8 (18 %).',
+        why: '',
         set: {
           'lfo.rate': 7,
           'lfo.delay': 1,
@@ -5709,7 +5763,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Articulate',
         module: 'osc',
-        why: 'Fc 5.4 (752 Hz), Q 2.5 (25 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 2.5 (+1.5 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 8,
@@ -5785,7 +5839,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two brass parts',
         module: 'osc',
-        why: 'Fc 4.6 (425 Hz), Q 1.5 (15 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 3.5 (+2.1 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'poly',
           'vco1.saw': 8,
@@ -5852,7 +5906,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bright fifths',
         module: 'osc',
-        why: 'Fc 5.4 (752 Hz), Q 1.5 (15 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 2.5 (+1.5 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'poly',
           'vco1.saw': 8,
@@ -5920,7 +5974,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Sunny brass',
         module: 'osc',
-        why: 'Fc 4.8 (490 Hz), Q 1.5 (15 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 3 (+1.8 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 8,
@@ -5984,7 +6038,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Breath',
         module: 'osc',
-        why: 'Fc 5.8 (1.0 kHz), Q 1.5 (15 %), Filter KEYBOARD CONTROL 7 (70 %), right switch ADSR, right DEPTH 2 (+1.2 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 0,
@@ -6004,7 +6058,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Vibrato',
         module: 'lfo',
-        why: 'VCO 1 left switch LFO sine, left DEPTH 1.5 (15 %).',
+        why: '',
         set: {
           'lfo.rate': 7.2,
           'lfo.delay': 0.5,
@@ -6060,7 +6114,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Honk',
         module: 'osc',
-        why: 'Fc 5.2 (652 Hz), Q 4 (40 %), Filter KEYBOARD CONTROL 7 (70 %), right switch ADSR, right DEPTH 2 (+1.2 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 6,
@@ -6081,7 +6135,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Vibrato',
         module: 'lfo',
-        why: 'VCO 1 left switch LFO sine, left DEPTH 1.6 (16 %).',
+        why: '',
         set: {
           'lfo.rate': 6.8,
           'lfo.delay': 1.5,
@@ -6136,7 +6190,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Silky',
         module: 'osc',
-        why: 'Fc 5.6 (868 Hz), Q 3 (30 %), Filter KEYBOARD CONTROL 7 (70 %), right switch ADSR, right DEPTH 1 (+0.6 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 3,
@@ -6157,7 +6211,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Sweet vibrato',
         module: 'lfo',
-        why: 'VCO 1 left switch LFO sine, left DEPTH 1.4 (14 %).',
+        why: '',
         set: {
           'lfo.rate': 6.6,
           'lfo.delay': 2,
@@ -6214,7 +6268,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Reedy',
         module: 'osc',
-        why: 'Fc 3.8 (240 Hz), Q 3 (30 %), Filter KEYBOARD CONTROL 6 (60 %), right switch AR, right DEPTH 4 (+2.4 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 4,
@@ -6235,7 +6289,7 @@ export const SOUNDS: SoundSpec[] = [
           'out.volume': 10,
         },
         notes: {
-          'vcf.kbd': 'the AR envelope, not the ADSR, sweeps the filter.',
+          'vcf.mod2Depth': 'the AR envelope, not the ADSR, sweeps the filter.',
           'ar.attack': 'a breath-like rise.',
         },
         listen: 'each note blowing open like a breath.',
@@ -6286,7 +6340,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two soft parts',
         module: 'osc',
-        why: 'Fc 4.6 (425 Hz), Q 1 (10 %), Filter KEYBOARD CONTROL 5 (50 %), right switch ADSR, right DEPTH 1 (+0.6 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'poly',
           'vco1.saw': 0,
@@ -6311,7 +6365,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Sway',
         module: 'lfo',
-        why: 'VCO 1 left switch LFO sine, left DEPTH 1.2 (12 %).',
+        why: '',
         set: {
           'lfo.rate': 5.6,
           'lfo.delay': 2,
@@ -6358,7 +6412,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Open interval',
         module: 'osc',
-        why: 'Fc 5 (566 Hz), Q 2.5 (25 %), Filter KEYBOARD CONTROL 5 (50 %), right switch ADSR, right DEPTH 1 (+0.6 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'poly',
           'vco1.saw': 4,
@@ -6385,7 +6439,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Shimmer',
         module: 'lfo',
-        why: 'Filter left switch LFO sine, left DEPTH 1.5 (15 %).',
+        why: '',
         set: {
           'lfo.rate': 4.6,
           'lfo.delay': 0,
@@ -6431,7 +6485,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Low and wide',
         module: 'osc',
-        why: 'Fc 3.8 (240 Hz), Q 2 (20 %), Filter KEYBOARD CONTROL 4 (40 %), right switch ADSR, right DEPTH 1.5 (+0.9 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'poly',
           'vco1.saw': 6,
@@ -6452,7 +6506,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Breathe',
         module: 'lfo',
-        why: 'LFO FREQUENCY 1.5 (0.08 Hz), DELAY 0 (off), Filter left switch LFO sine, left DEPTH 3 (30 %).',
+        why: '',
         set: {
           'lfo.rate': 1.5,
           'lfo.delay': 0,
@@ -6501,7 +6555,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Drone and voice',
         module: 'osc',
-        why: 'Fc 4.4 (369 Hz), Q 3 (30 %), Filter KEYBOARD CONTROL 5 (50 %), right switch ADSR, right DEPTH 1.5 (+0.9 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'poly',
           'vco1.saw': 0,
@@ -6524,7 +6578,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Waver',
         module: 'lfo',
-        why: "S+H source NOISE, VCO 1 left switch S+H, left DEPTH 1.4 (14 %): the sample and hold nudges VCO 1's pitch at random.",
+        why: '',
         set: {
           'lfo.rate': 4.2,
           'lfo.delay': 0,
@@ -6532,6 +6586,9 @@ export const SOUNDS: SoundSpec[] = [
           'vco1.mod1Src': 'sh',
           'vco1.mod1Depth': 1.4,
           'out.volume': 10,
+        },
+        notes: {
+          'vco1.mod1Depth': "the sample and hold nudges VCO 1's pitch at random.",
         },
         listen: 'a dusky, wavering, otherworldly haze.',
       },
@@ -6579,7 +6636,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Duet',
         module: 'osc',
-        why: 'Fc 4.8 (490 Hz), Q 1 (10 %), Filter KEYBOARD CONTROL 5 (50 %), right switch ADSR, right DEPTH 1.5 (+0.9 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'poly',
           'vco1.saw': 0,
@@ -6635,7 +6692,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Watery',
         module: 'osc',
-        why: 'Fc 4.4 (369 Hz), Q 4.5 (45 %), Filter KEYBOARD CONTROL 4 (40 %), right switch ADSR, right DEPTH 1 (+0.6 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'poly',
           'vco1.saw': 7,
@@ -6655,7 +6712,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Ripples',
         module: 'lfo',
-        why: 'S+H source NOISE, Filter left switch S+H, left DEPTH 2.5 (25 %).',
+        why: '',
         set: {
           'lfo.rate': 5.2,
           'lfo.delay': 0,
@@ -6707,7 +6764,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Tender',
         module: 'osc',
-        why: 'Fc 4.2 (320 Hz), Q 1 (10 %), Filter KEYBOARD CONTROL 5 (50 %), right switch ADSR, right DEPTH 1 (+0.6 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'poly',
           'vco1.saw': 3,
@@ -6772,7 +6829,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Hymn',
         module: 'osc',
-        why: 'Fc 4.8 (490 Hz), Q 1.5 (15 %), Filter KEYBOARD CONTROL 5 (50 %), right switch ADSR, right DEPTH 1.5 (+0.9 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'poly',
           'vco1.saw': 4,
@@ -6845,7 +6902,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Hazy',
         module: 'osc',
-        why: 'Fc 4.2 (320 Hz), Q 2 (20 %), Filter KEYBOARD CONTROL 5 (50 %), right switch ADSR, right DEPTH 1.5 (+0.9 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'poly',
           'vco1.saw': 6,
@@ -6866,7 +6923,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Warble',
         module: 'lfo',
-        why: 'VCO 1 left switch LFO sine, left DEPTH 1 (10 %), VCO 2 left switch LFO sine, left DEPTH 1 (10 %).',
+        why: '',
         set: {
           'lfo.rate': 4,
           'lfo.delay': 0,
@@ -6919,7 +6976,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Aah',
         module: 'osc',
-        why: 'Fc 4.8 (490 Hz), Q 5 (50 %), Filter KEYBOARD CONTROL 4 (40 %), right switch ADSR, right DEPTH 1 (+0.6 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'poly',
           'vco1.saw': 7,
@@ -6940,7 +6997,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Breath',
         module: 'lfo',
-        why: 'VCO 1 left switch LFO sine, left DEPTH 1 (10 %), VCO 2 left switch LFO sine, left DEPTH 1 (10 %).',
+        why: '',
         set: {
           'lfo.rate': 5.8,
           'lfo.delay': 1.5,
@@ -6987,7 +7044,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Drone',
         module: 'osc',
-        why: 'Fc 6 (1.2 kHz), Q 2 (20 %), Filter KEYBOARD CONTROL 4 (40 %), right switch ADSR, right DEPTH 0 (+0.0 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'poly',
           'vco1.saw': 9,
@@ -7045,7 +7102,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Still',
         module: 'osc',
-        why: 'Fc 4 (277 Hz), Q 0 %, Filter KEYBOARD CONTROL 4 (40 %), right switch ADSR, right DEPTH 0 (+0.0 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'poly',
           'vco1.saw': 0,
@@ -7103,7 +7160,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Near-unison',
         module: 'osc',
-        why: 'Fc 4.4 (369 Hz), Q 5 (50 %), Filter KEYBOARD CONTROL 4 (40 %), right switch ADSR, right DEPTH 0 (+0.0 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'poly',
           'vco1.saw': 8,
@@ -7162,7 +7219,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Deep',
         module: 'osc',
-        why: 'Fc 3.8 (240 Hz), Q 2.5 (25 %), Filter KEYBOARD CONTROL 3 (30 %), right switch ADSR, right DEPTH 0 (+0.0 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'poly',
           'vco1.saw': 4,
@@ -7222,7 +7279,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Heavy',
         module: 'osc',
-        why: 'Fc 3.8 (240 Hz), Q 3 (30 %), Filter KEYBOARD CONTROL 2 (20 %), right switch ADSR, right DEPTH 0 (+0.0 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'poly',
           'vco1.saw': 10,
@@ -7283,7 +7340,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Ice',
         module: 'osc',
-        why: 'Fc 3.4 (181 Hz), Q 4 (40 %), Filter KEYBOARD CONTROL 3 (30 %), right switch ADSR, right DEPTH 0 (+0.0 oct). LFO FREQUENCY 0.8 (0.05 Hz), DELAY 0 (off), Filter left switch LFO sine, left DEPTH 3 (30 %).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'poly',
           'vco1.saw': 7,
@@ -7358,7 +7415,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two string parts',
         module: 'osc',
-        why: 'Fc 5.4 (752 Hz), Q 1 (10 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 1 (+0.6 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'poly',
           'vco1.saw': 8,
@@ -7378,7 +7435,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Vibrato',
         module: 'lfo',
-        why: 'VCO 1 left switch LFO sine, left DEPTH 1.3 (13 %), VCO 2 left switch LFO sine, left DEPTH 1.3 (13 %).',
+        why: '',
         set: {
           'lfo.rate': 6.6,
           'lfo.delay': 1,
@@ -7439,7 +7496,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bright stabs',
         module: 'osc',
-        why: 'Fc 5.8 (1.0 kHz), Q 1 (10 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 1.5 (+0.9 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'poly',
           'vco1.saw': 8,
@@ -7503,7 +7560,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Tight',
         module: 'osc',
-        why: 'Fc 5.8 (1.0 kHz), Q 1 (10 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 1.5 (+0.9 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 9,
@@ -7559,7 +7616,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Cold',
         module: 'osc',
-        why: 'Fc 4.6 (425 Hz), Q 1.5 (15 %), Filter KEYBOARD CONTROL 5 (50 %), right switch ADSR, right DEPTH 0.5 (+0.3 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 3,
@@ -7630,7 +7687,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Ground and line',
         module: 'osc',
-        why: 'Fc 5 (566 Hz), Q 1 (10 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 1 (+0.6 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'poly',
           'vco1.saw': 8,
@@ -7655,7 +7712,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Vibrato',
         module: 'lfo',
-        why: 'VCO 1 left switch LFO sine, left DEPTH 1.3 (13 %).',
+        why: '',
         set: {
           'lfo.rate': 6.4,
           'lfo.delay': 1.5,
@@ -7730,7 +7787,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bubbly',
         module: 'osc',
-        why: 'Fc 4 (277 Hz), Q 4.5 (45 %), Filter KEYBOARD CONTROL 5 (50 %), right switch ADSR, right DEPTH 4 (+2.4 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 9,
@@ -7814,7 +7871,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Sunny',
         module: 'osc',
-        why: 'Fc 4.6 (425 Hz), Q 2.5 (25 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 3.5 (+2.1 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 9,
@@ -7871,7 +7928,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Short stabs',
         module: 'osc',
-        why: 'Fc 3.8 (240 Hz), Q 3 (30 %), Filter KEYBOARD CONTROL 5 (50 %), right switch ADSR, right DEPTH 4 (+2.4 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 9,
@@ -7952,7 +8009,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Buzzy',
         module: 'osc',
-        why: 'Fc 4.4 (369 Hz), Q 3 (30 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 4 (+2.4 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 9,
@@ -8033,7 +8090,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two patterns',
         module: 'osc',
-        why: 'Fc 4.6 (425 Hz), Q 2.5 (25 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 2 (+1.2 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'poly',
           'vco1.saw': 0,
@@ -8112,7 +8169,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Organ',
         module: 'osc',
-        why: 'Fc 5.4 (752 Hz), Q 0 %, Filter KEYBOARD CONTROL 5 (50 %), right switch ADSR, right DEPTH 0 (+0.0 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'poly',
           'vco1.saw': 0,
@@ -8198,7 +8255,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Pluck',
         module: 'osc',
-        why: 'Fc 4 (277 Hz), Q 4 (40 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 3 (+1.8 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 9,
@@ -8218,7 +8275,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Swell',
         module: 'lfo',
-        why: 'LFO FREQUENCY 1.5 (0.08 Hz), DELAY 0 (off), Filter left switch LFO sine, left DEPTH 4 (40 %).',
+        why: '',
         set: {
           'lfo.rate': 1.5,
           'lfo.delay': 0,
@@ -8277,7 +8334,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Chime',
         module: 'osc',
-        why: 'Fc 5.4 (752 Hz), Q 2.5 (25 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 2.5 (+1.5 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 4,
@@ -8350,7 +8407,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Pulses',
         module: 'osc',
-        why: 'Fc 4.2 (320 Hz), Q 5 (50 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 3 (+1.8 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 0,
@@ -8370,7 +8427,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Random colour',
         module: 'lfo',
-        why: 'LFO FREQUENCY 7.8 (6.56 Hz), DELAY 0 (off), S+H source NOISE, Filter left switch S+H, left DEPTH 2.5 (25 %).',
+        why: '',
         set: {
           'lfo.rate': 7.8,
           'lfo.delay': 0,
@@ -8446,7 +8503,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Mellow acid',
         module: 'osc',
-        why: 'Fc 3.6 (208 Hz), Q 6 (60 %), Filter KEYBOARD CONTROL 5 (50 %), right switch ADSR, right DEPTH 3 (+1.8 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 9,
@@ -8501,7 +8558,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Patterned pitch',
         module: 'osc',
-        why: "VCO 2 left switch S+H, left DEPTH 4 (40 %): the sampled levels move VCO 2's pitch.",
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vcf.vco1Audio': false,
@@ -8516,14 +8573,15 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'vcf.vco1Audio': "VCO 1 is only the S+H's source; it is not heard.",
-          'lfo.rate': "the S+H samples VCO 1 at the LFO's rate.",
+          'vco2.mod1Src': "the S+H samples VCO 1 at the LFO's rate.",
+          'vco2.mod1Depth': "the sampled levels move VCO 2's pitch.",
           'vco1.coarse': "VCO 1's pitch decides the pattern. Small moves give new melodies.",
         },
       },
       {
         title: 'Pluck each step',
         module: 'env',
-        why: 'Fc 4.6 (425 Hz), Q 3.5 (35 %), Filter KEYBOARD CONTROL 5 (50 %), right switch ADSR, right DEPTH 2.5 (+1.5 oct).',
+        why: '',
         set: {
           'trig.repeat': 'gated',
           'vcf.fc': 4.6,
@@ -8592,7 +8650,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Drive',
         module: 'osc',
-        why: 'Fc 4 (277 Hz), Q 2.5 (25 %), Filter KEYBOARD CONTROL 5 (50 %), right switch ADSR, right DEPTH 4 (+2.4 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 9,
@@ -8653,7 +8711,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Heavy',
         module: 'osc',
-        why: 'Fc 3.6 (208 Hz), Q 2 (20 %), Filter KEYBOARD CONTROL 4 (40 %), right switch ADSR, right DEPTH 2.5 (+1.5 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 9,
@@ -8721,7 +8779,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Rubbery',
         module: 'osc',
-        why: 'Fc 3.8 (240 Hz), Q 4 (40 %), Filter KEYBOARD CONTROL 5 (50 %), right switch ADSR, right DEPTH 4 (+2.4 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 4,
@@ -8786,7 +8844,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Slinky',
         module: 'osc',
-        why: 'Fc 3.6 (208 Hz), Q 4.5 (45 %), Filter KEYBOARD CONTROL 5 (50 %), right switch ADSR, right DEPTH 3.5 (+2.1 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 8,
@@ -8854,7 +8912,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Fat',
         module: 'osc',
-        why: 'Fc 3.6 (208 Hz), Q 3 (30 %), Filter KEYBOARD CONTROL 5 (50 %), right switch ADSR, right DEPTH 4.5 (+2.7 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 9,
@@ -8919,7 +8977,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Round',
         module: 'osc',
-        why: 'Fc 3.4 (181 Hz), Q 2 (20 %), Filter KEYBOARD CONTROL 4 (40 %), right switch ADSR, right DEPTH 3 (+1.8 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 4,
@@ -8987,7 +9045,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bouncing',
         module: 'osc',
-        why: 'Fc 3.8 (240 Hz), Q 3.5 (35 %), Filter KEYBOARD CONTROL 5 (50 %), right switch ADSR, right DEPTH 4 (+2.4 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 8,
@@ -9052,7 +9110,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Dubby',
         module: 'osc',
-        why: 'Fc 3.4 (181 Hz), Q 1.5 (15 %), Filter KEYBOARD CONTROL 4 (40 %), right switch ADSR, right DEPTH 2.5 (+1.5 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 3,
@@ -9136,7 +9194,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Gallop',
         module: 'osc',
-        why: 'Fc 3.8 (240 Hz), Q 3 (30 %), Filter KEYBOARD CONTROL 5 (50 %), right switch ADSR, right DEPTH 4 (+2.4 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 9,
@@ -9197,7 +9255,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Reedy',
         module: 'osc',
-        why: 'Fc 5.2 (652 Hz), Q 4 (40 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 1 (+0.6 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 0,
@@ -9217,7 +9275,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Warble',
         module: 'lfo',
-        why: 'VCO 1 left switch LFO sine, left DEPTH 1.6 (16 %).',
+        why: '',
         set: {
           'lfo.rate': 7.4,
           'lfo.delay': 0,
@@ -9290,7 +9348,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two hands',
         module: 'osc',
-        why: 'Fc 4.6 (425 Hz), Q 3.5 (35 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 3.5 (+2.1 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'poly',
           'vco1.saw': 7,
@@ -9375,7 +9433,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Twang',
         module: 'osc',
-        why: 'Fc 5 (566 Hz), Q 4 (40 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 4 (+2.4 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 7,
@@ -9458,7 +9516,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Glowing',
         module: 'osc',
-        why: 'Fc 5 (566 Hz), Q 1.5 (15 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 2 (+1.2 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 3,
@@ -9514,7 +9572,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Pluck',
         module: 'osc',
-        why: 'Fc 5 (566 Hz), Q 3 (30 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 3 (+1.8 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 8,
@@ -9589,7 +9647,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Pluck',
         module: 'osc',
-        why: 'Fc 4.8 (490 Hz), Q 3 (30 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 3 (+1.8 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 8,
@@ -9608,7 +9666,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bend',
         module: 'mod',
-        why: 'VCO 1 right switch AR, right DEPTH 2.4 (24 %), AR ATTACK 5.5 (210 ms), RELEASE 3 (44 ms).',
+        why: '',
         set: {
           'vco1.mod2Src': 'ar',
           'vco1.mod2Depth': 2.4,
@@ -9665,7 +9723,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Warm lute',
         module: 'osc',
-        why: 'Fc 4.2 (320 Hz), Q 3 (30 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 3 (+1.8 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 8,
@@ -9743,7 +9801,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Mallets',
         module: 'osc',
-        why: 'Fc 4.6 (425 Hz), Q 4 (40 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 2.5 (+1.5 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'poly',
           'vco1.saw': 0,
@@ -9811,7 +9869,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two hands',
         module: 'osc',
-        why: 'Fc 5.2 (652 Hz), Q 1.5 (15 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 2.5 (+1.5 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'poly',
           'vco1.saw': 6,
@@ -9882,7 +9940,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Tines',
         module: 'osc',
-        why: 'Fc 4.8 (490 Hz), Q 1.5 (15 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 2 (+1.2 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 0,
@@ -9903,7 +9961,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Rainy tremolo',
         module: 'lfo',
-        why: 'LFO FREQUENCY 6.6 (2.86 Hz), DELAY 0 (off), Filter left switch LFO sine, left DEPTH 1.2 (12 %).',
+        why: '',
         set: {
           'lfo.rate': 6.6,
           'lfo.delay': 0,
@@ -9969,7 +10027,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Organ hands',
         module: 'osc',
-        why: 'Fc 5 (566 Hz), Q 1 (10 %), Filter KEYBOARD CONTROL 5 (50 %), right switch ADSR, right DEPTH 0.5 (+0.3 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'poly',
           'vco1.saw': 4,
@@ -10036,7 +10094,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Hymn',
         module: 'osc',
-        why: 'Fc 5 (566 Hz), Q 0 %, Filter KEYBOARD CONTROL 5 (50 %), right switch ADSR, right DEPTH 0 (+0.0 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'poly',
           'vco1.saw': 0,
@@ -10059,7 +10117,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Leslie-like shimmer',
         module: 'lfo',
-        why: 'VCO 1 left switch LFO sine, left DEPTH 0.9 (9 %), VCO 2 left switch LFO sine, left DEPTH 0.9 (9 %).',
+        why: '',
         set: {
           'lfo.rate': 6.8,
           'lfo.delay': 0,
@@ -10129,7 +10187,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Piano hands',
         module: 'osc',
-        why: 'Fc 5.2 (652 Hz), Q 1 (10 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 2.5 (+1.5 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'poly',
           'vco1.saw': 7,
@@ -10195,7 +10253,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Piano',
         module: 'osc',
-        why: 'Fc 5 (566 Hz), Q 1 (10 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 2 (+1.2 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'poly',
           'vco1.saw': 6,
@@ -10292,7 +10350,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Honky-tonk',
         module: 'osc',
-        why: 'Fc 5.4 (752 Hz), Q 1 (10 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 2 (+1.2 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'poly',
           'vco1.saw': 8,
@@ -10377,7 +10435,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Quill',
         module: 'osc',
-        why: 'Fc 5.6 (868 Hz), Q 2 (20 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 3 (+1.8 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'poly',
           'vco1.saw': 6,
@@ -10439,7 +10497,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Horn octaves',
         module: 'osc',
-        why: 'Fc 4.4 (369 Hz), Q 1.5 (15 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 4 (+2.4 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'poly',
           'vco1.saw': 8,
@@ -10498,7 +10556,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bright',
         module: 'osc',
-        why: 'Fc 5 (566 Hz), Q 2 (20 %), Filter KEYBOARD CONTROL 7 (70 %), right switch ADSR, right DEPTH 3.5 (+2.1 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 9,
@@ -10518,7 +10576,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Scoop',
         module: 'mod',
-        why: 'VCO 1 right switch AR, right DEPTH 2.2 (22 %), AR ATTACK 3.5 (45 ms), RELEASE 2 (21 ms).',
+        why: '',
         set: {
           'vco1.mod2Src': 'ar',
           'vco1.mod2Depth': 2.2,
@@ -10577,7 +10635,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Hollow',
         module: 'osc',
-        why: 'Fc 5.2 (652 Hz), Q 0.5 (5 %), Filter KEYBOARD CONTROL 7 (70 %), right switch ADSR, right DEPTH 1 (+0.6 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 0,
@@ -10597,7 +10655,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Vibrato',
         module: 'lfo',
-        why: 'VCO 1 left switch LFO sine, left DEPTH 1.3 (13 %).',
+        why: '',
         set: {
           'lfo.rate': 6.6,
           'lfo.delay': 1.5,
@@ -10656,7 +10714,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two recorders',
         module: 'osc',
-        why: 'Fc 5 (566 Hz), Q 1 (10 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 1.5 (+0.9 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'poly',
           'vco1.saw': 0,
@@ -10727,7 +10785,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Whistle',
         module: 'osc',
-        why: 'Fc 6 (1.2 kHz), Q 1 (10 %), Filter KEYBOARD CONTROL 7 (70 %), right switch ADSR, right DEPTH 1.5 (+0.9 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 2,
@@ -10785,7 +10843,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Signal',
         module: 'osc',
-        why: 'Fc 5.2 (652 Hz), Q 1 (10 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 0.5 (+0.3 oct). LFO FREQUENCY 6.2 (2.17 Hz), DELAY 1.5 (750 ms), VCO 1 left switch LFO sine, left DEPTH 1 (10 %).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 0,
@@ -10847,7 +10905,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Zap',
         module: 'osc',
-        why: 'VCO 1 right switch ADSR, right DEPTH 6.5 (65 %): the ADSR throws the pitch way up at the start. Fc 6.4 (1.5 kHz), Q 2 (20 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 1 (+0.6 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 4,
@@ -10865,11 +10923,14 @@ export const SOUNDS: SoundSpec[] = [
           'adsr.sustain': 0,
           'adsr.release': 4,
         },
+        notes: {
+          'vco1.mod2Depth': 'the ADSR throws the pitch way up at the start.',
+        },
       },
       {
         title: 'Wobble',
         module: 'lfo',
-        why: 'LFO FREQUENCY 8.6 (11 Hz), DELAY 0 (off), VCO 1 left switch LFO square, left DEPTH 2.5 (25 %).',
+        why: '',
         set: {
           'lfo.rate': 8.6,
           'lfo.delay': 0,
@@ -10916,7 +10977,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Squeal',
         module: 'osc',
-        why: 'VCO 1 right switch AR, right DEPTH 5 (50 %), AR ATTACK 3.5 (45 ms), RELEASE 5 (190 ms). Fc 6.2 (1.3 kHz), Q 4 (40 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 0 (+0.0 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.sync': 'mode_b',
@@ -10975,7 +11036,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Chirp',
         module: 'osc',
-        why: 'Fc 7 (2.4 kHz), Q 5 (50 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 1 (+0.6 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 0,
@@ -10995,7 +11056,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Self-firing',
         module: 'mod',
-        why: 'S+H source NOISE, VCO 1 left switch S+H, left DEPTH 1.2 (12 %): tiny random pitch changes between chirps.',
+        why: '',
         set: {
           'trig.repeat': 'auto',
           'lfo.rate': 8.3,
@@ -11007,6 +11068,7 @@ export const SOUNDS: SoundSpec[] = [
         },
         notes: {
           'lfo.rate': 'the ADSR fires by itself.',
+          'vco1.mod1Depth': 'tiny random pitch changes between chirps.',
         },
         listen: 'a chirping chorus of crickets.',
       },
@@ -11046,7 +11108,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two tones',
         module: 'osc',
-        why: 'Fc 6 (1.2 kHz), Q 1 (10 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 0 (+0.0 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 0,
@@ -11067,7 +11129,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Trill',
         module: 'lfo',
-        why: 'LFO FREQUENCY 8.4 (9.93 Hz), DELAY 0 (off), VCO 1 left switch LFO square, left DEPTH 3 (30 %).',
+        why: '',
         set: {
           'lfo.rate': 8.4,
           'lfo.delay': 0,
@@ -11076,7 +11138,7 @@ export const SOUNDS: SoundSpec[] = [
           'out.volume': 9,
         },
         notes: {
-          'lfo.rate': 'the square flips the pitch up and down.',
+          'vco1.mod1Depth': 'the square flips the pitch up and down.',
         },
         listen: '"brrring... brrring".',
       },
@@ -11112,7 +11174,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Beep',
         module: 'osc',
-        why: 'Fc 5.6 (868 Hz), Q 1 (10 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 0 (+0.0 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 0,
@@ -11184,7 +11246,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Warble',
         module: 'osc',
-        why: 'Fc 6.5 (1.6 kHz), Q 0 %, Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 0 (+0.0 oct). LFO FREQUENCY 8.8 (13 Hz), DELAY 0 (off), VCO 1 left switch LFO sine, left DEPTH 2.2 (22 %).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 0,
@@ -11242,7 +11304,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Blare',
         module: 'osc',
-        why: 'Fc 5 (566 Hz), Q 4 (40 %), Filter KEYBOARD CONTROL 4 (40 %), right switch ADSR, right DEPTH 1 (+0.6 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 8,
@@ -11311,7 +11373,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Whistle',
         module: 'osc',
-        why: 'Fc 5.8 (1.0 kHz), Q 1 (10 %), Filter KEYBOARD CONTROL 7 (70 %), right switch ADSR, right DEPTH 0 (+0.0 oct). LFO FREQUENCY 6.4 (2.50 Hz), DELAY 1.5 (750 ms), VCO 1 left switch LFO sine, left DEPTH 1.2 (12 %).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 0,
@@ -11365,7 +11427,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Drop',
         module: 'osc',
-        why: 'Fc 5 (566 Hz), Q 7 (70 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 3 (+1.8 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 0,
@@ -11384,7 +11446,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Random drips',
         module: 'mod',
-        why: 'S+H source NOISE, VCO 1 left switch S+H, left DEPTH 3 (30 %), Filter left switch S+H, left DEPTH 2 (20 %).',
+        why: '',
         set: {
           'trig.repeat': 'auto',
           'lfo.rate': 6.8,
@@ -11441,7 +11503,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Skin',
         module: 'osc',
-        why: 'VCO 1 right switch ADSR, right DEPTH 3 (30 %): a small pitch drop at each hit. Fc 5 (566 Hz), Q 2.5 (25 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 1.5 (+0.9 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 0,
@@ -11459,6 +11521,9 @@ export const SOUNDS: SoundSpec[] = [
           'adsr.sustain': 0,
           'adsr.release': 3.5,
           'out.volume': 10,
+        },
+        notes: {
+          'vco1.mod2Depth': 'a small pitch drop at each hit.',
         },
         listen: 'bouncing, pitched conga hits.',
       },
@@ -11504,7 +11569,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Shell',
         module: 'osc',
-        why: 'VCO 1 right switch ADSR, right DEPTH 3.5 (35 %). Fc 6 (1.2 kHz), Q 4 (40 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 1.5 (+0.9 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 0,
@@ -11574,7 +11639,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Toms',
         module: 'osc',
-        why: 'VCO 1 right switch ADSR, right DEPTH 4.2 (42 %). Fc 4.8 (490 Hz), Q 2 (20 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 2 (+1.2 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 0,
@@ -11645,7 +11710,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Swish',
         module: 'osc',
-        why: 'Fc 7.8 (4.2 kHz), Q 1 (10 %), Filter KEYBOARD CONTROL 0 %, right switch ADSR, right DEPTH 0 (+0.0 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 0,
@@ -11704,7 +11769,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two drums',
         module: 'osc',
-        why: 'VCO 1 right switch ADSR, right DEPTH 3 (30 %), VCO 2 right switch ADSR, right DEPTH 4 (40 %). Fc 5.4 (752 Hz), Q 1 (10 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 1.5 (+0.9 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'poly',
           'vco1.saw': 0,
@@ -11773,7 +11838,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two bells',
         module: 'osc',
-        why: "VCO 2 right switch VCO 1, right DEPTH 2.5 (25 %): VCO 1 rattles VCO 2's pitch, a metallic clang. Fc 6 (1.2 kHz), Q 3 (30 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 1 (+0.6 oct).",
+        why: '',
         set: {
           'pitch.kbdCtrl': 'poly',
           'vco1.saw': 0,
@@ -11792,6 +11857,9 @@ export const SOUNDS: SoundSpec[] = [
           'adsr.sustain': 0,
           'adsr.release': 3.5,
           'out.volume': 10,
+        },
+        notes: {
+          'vco2.mod2Depth': "VCO 1 rattles VCO 2's pitch, a metallic clang.",
         },
         listen: 'high and low ringing samba bells.',
       },
@@ -11841,7 +11909,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Drum',
         module: 'osc',
-        why: 'Fc 4.8 (490 Hz), Q 4 (40 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 2 (+1.2 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 0,
@@ -11861,7 +11929,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Bend',
         module: 'mod',
-        why: 'VCO 1 right switch AR, right DEPTH 2.4 (24 %), AR ATTACK 4.5 (98 ms), RELEASE 3 (44 ms).',
+        why: '',
         set: {
           'vco1.mod2Src': 'ar',
           'vco1.mod2Depth': 2.4,
@@ -11915,7 +11983,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Wooden boom',
         module: 'osc',
-        why: 'VCO 1 right switch ADSR, right DEPTH 2.5 (25 %). Fc 3.6 (208 Hz), Q 4 (40 %), Filter KEYBOARD CONTROL 5 (50 %), right switch ADSR, right DEPTH 3 (+1.8 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 0,
@@ -11975,7 +12043,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Clank',
         module: 'osc',
-        why: 'VCO 1 right switch ADSR, right DEPTH 6 (60 %). Filter right switch VCO 1, right DEPTH 3 (+1.8 oct): VCO 1 rattles the cutoff for a metallic grind.',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.sync': 'mode_b',
@@ -11993,6 +12061,9 @@ export const SOUNDS: SoundSpec[] = [
           'adsr.sustain': 0,
           'adsr.release': 3,
           'out.volume': 9,
+        },
+        notes: {
+          'vcf.mod2Depth': 'VCO 1 rattles the cutoff for a metallic grind.',
         },
         listen: 'harsh, scrap-metal clanks.',
       },
@@ -12041,7 +12112,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Slap',
         module: 'osc',
-        why: 'Fc 4.8 (490 Hz), Q 4.5 (45 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 4 (+2.4 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 6,
@@ -12103,7 +12174,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Breath',
         module: 'osc',
-        why: 'Fc 5.2 (652 Hz), Q 1 (10 %), Filter KEYBOARD CONTROL 6 (60 %), right switch ADSR, right DEPTH 0.5 (+0.3 oct).',
+        why: '',
         set: {
           'pitch.kbdCtrl': 'mono',
           'vco1.saw': 0,
@@ -12123,7 +12194,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Slides',
         module: 'glide',
-        why: 'LFO FREQUENCY 5.8 (1.65 Hz), DELAY 2.5 (1.3 s), VCO 1 left switch LFO sine, left DEPTH 1.5 (15 %).',
+        why: '',
         set: {
           'pitch.glide': 3.5,
           'lfo.rate': 5.8,
