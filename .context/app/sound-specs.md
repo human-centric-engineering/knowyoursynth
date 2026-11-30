@@ -20,8 +20,9 @@ readout (a renamed control, a new `fmt`). Writing again is the fix in all three.
 `scripts/app/sounds/generated.ts` lists them: the Crema (t-347); the CS-80, Deckard's Dream,
 MicroFreak, Nymphes, Odyssey, Protein, Sub 37 and TEO-5 (t-348); the SH-09 (t-356); the DFAM, EDGE and
 Subharmonicon, whose specs are built with kits of their own (t-349); the Model D, Grandmother, Model
-15, Poly D and Systems 15, 35 and 55 (t-350); the Jupiter-4, -6 and -8, JP-8080, TB-303 and TD-3 (t-351); the PRO-800, UB-Xa D, DeepMind 12D, Take 5, e7, Super Gemini and minilogue xd (t-352); the 2600, K-2, 2-XM, Neutron, VCS3, Music Easel, 0-COAST and Kobol (t-353); the CAT, PRO-1, WASP Deluxe, Polivoks and Donner B1 (t-354). The rest are being converted, a family at a time, in
-`f-sound-specs`.
+15, Poly D and Systems 15, 35 and 55 (t-350); the Jupiter-4, -6 and -8, JP-8080, TB-303 and TD-3 (t-351); the PRO-800, UB-Xa D, DeepMind 12D, Take 5, e7, Super Gemini and minilogue xd (t-352); the 2600, K-2, 2-XM, Neutron, VCS3, Music Easel, 0-COAST and Kobol (t-353); the CAT, PRO-1, WASP Deluxe, Polivoks and Donner B1 (t-354); the Malevolent, Mantis, SYNTRX II, SOLAR 42N and both
+Syncussions (t-355). That is every library: the guard also fails for a JSON library in
+`prisma/seeds/app-knowyoursynth/data/sounds/` that is not listed, so a new synth's sounds start as specs.
 
 A spec module may also export `PRESETS`: sounds a kit of its own writes, which follow the specs in the
 library. The Model D's lane and wheel sounds are these, built by `model-d/lane-library.ts`; its lane
@@ -48,7 +49,7 @@ from the definition, at that step's panel, so the lesson and the panel cannot di
 | `cables`    | `- Patch <jack> to <jack>`.                                              |
 | `listen`    | `- Listen for: …`, last. No line when left out.                          |
 
-Three rules of the readout:
+The rules of the readout:
 
 - A panel-mode control (`ui: true`, such as the Crema's envelope page) is printed too: it changes
   what the panel shows, not the sound, but the hand must press it to set the step (`Texture envelope
@@ -62,13 +63,17 @@ edited Amp Env`).
   prints its position's label (`CHORUS On`). A knob either side of zero whose readout is only its
   position keeps its plus (`EG AMT +3.5`); beside a `fmt` the `fmt` carries the sign
   (`DETUNE 0.5 · +0.1 st`), as on the panel.
+- A control whose name does not say how to find it on the panel can give a `panelHint`, printed in the
+  name's brackets: what the panel prints for it (the Polivoks's Russian, `Amplifier after-sound
+(release, ПОСЛЕЗВУЧ.)`) or where it sits (the CAT's `Filter mod source (envelope, right switch)`).
+  Only the readout and the converter read it; the app's names stay as they are.
 
 New sounds can be written straight into a synth's `sounds.ts`, or in a kit of helpers beside it, as
 DFAM's and Subharmonicon's are (`.context/app/sequencer-synths.md`).
 
 ## Converting a library written as JSON
 
-Once per synth, when its sounds move to specs:
+Every library is converted (t-355). For a library that arrives as JSON (from an upstream or an older branch), once:
 
 ```bash
 npx tsx scripts/app/sounds/convert-synth.ts <id> <task>   # writes scripts/app/sounds/<id>/sounds.ts
