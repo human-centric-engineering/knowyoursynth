@@ -76,7 +76,8 @@ describe('Roland SH-5 toEngine at the init patch (the Default Saw)', () => {
     expect(route({}, 'env2', 'amp')).toEqual({ src: 'env2', dst: 'amp', amt: 1 });
     expect(p.env2).toMatchObject({ s: 1, curve: { a: 0.5, d: 0.5, r: 0.5 }, free: false });
     expect(p.env2.a).toBeCloseTo(0.002, 10);
-    expect(p.env2.r).toBeCloseTo(exp(0.1, 0.002, 15), 10);
+    // RELEASE 1, half way up the taper's first leg (2 ms at 0, 100 ms at 2)
+    expect(p.env2.r).toBeCloseTo(0.002 * Math.sqrt(50), 10);
     expect(p.env1).toMatchObject({ s: 1, free: false });
     expect(p.env3).toMatchObject({ a: 0.35, s: 1, r: 0.7 });
     expect(p.trig).toEqual({
@@ -89,7 +90,8 @@ describe('Roland SH-5 toEngine at the init patch (the Default Saw)', () => {
 
   it('runs both LFOs from each key, sets the sample and hold, and holds the outputs in the middle', () => {
     expect(p.lfo).toMatchObject({ mix: { tri: 1 }, keySync: true, vibDelay: 0, vibDepth: 1 });
-    expect(p.lfo.rate).toBeCloseTo(exp(0.5, 0.1, 20), 10);
+    // RATE 5: the taper's middle point, a vibrato speed
+    expect(p.lfo.rate).toBeCloseTo(4, 10);
     expect(p.lfo2).toMatchObject({ mix: { rsaw: 1 }, keySync: true });
     expect(p.sh?.rate).toBeCloseTo(1 / exp(0.5, 2, 0.015), 10);
     expect(p.sh?.glide).toBe(0);
@@ -131,7 +133,7 @@ describe('Roland SH-5 toEngine, switch by switch', () => {
     const p = run({ 'bpf.freq': 10, 'bpf.res': 7, 'bpf.level': 10 });
     expect(p.bpf?.cutoff).toBeCloseTo(10000, 6);
     expect(p.bpf?.res).toBeCloseTo(0.7, 10);
-    expect(route({ 'bpf.level': 10 }, 'bpf', 'vcaIn')?.amt).toBeCloseTo(1.5, 10);
+    expect(route({ 'bpf.level': 10 }, 'bpf', 'vcaIn')?.amt).toBeCloseTo(1, 10);
     expect(readout('bpf.freq', 0)).toBe('100 Hz');
   });
 

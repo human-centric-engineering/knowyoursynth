@@ -51,7 +51,7 @@ import type {
   WaveShape,
 } from '@/lib/app/synths/contract';
 import { num } from '@/lib/app/synths/lib/def-kit';
-import { clamp, expMap, fmtHz, fmtSemi, fmtTime, level10 } from '@/lib/app/synths/lib/maps';
+import { clamp, expMap, fmtHz, fmtSemi, fmtTime, level10, pwl } from '@/lib/app/synths/lib/maps';
 
 /** Which panel: Roland's original or Behringer's reproduction. */
 export type Variant = 'sh5' | 'ms5';
@@ -60,7 +60,19 @@ export type Variant = 'sh5' | 'ms5';
 // From the specs: both LFOs 0.1–20 Hz, LFO-2's delay 0–4 s, sample time 2 s to 15 ms, lag 0–0.5 s (the MS-5's), cutoff
 // 20 Hz–20 kHz (MS-5: 35 Hz), the band-pass 100 Hz–10 kHz, attack 0–7 s (MS-5: 0–10 s), decay and release 0–15 s,
 // portamento 0–6 s or a fixed 20 s, the pitch knobs ±7 semitones and TUNE ±1.5 (MS-5: ±2). Knob depths are the app's.
-export const lfoHz = (v: number): number => expMap(v / 10, 0.1, 20);
+// Neither source gives a slider's taper, so the LFO and envelope curves are reasoned from the guide's own charts: its
+// vibrato is drawn with RATE about 5 and its plucks and swells with the envelope sliders low, so the middle of each
+// slider is a vibrato speed and a few tenths of a second, the ends the specs' ranges.
+export const lfoHz = (v: number): number =>
+  pwl(
+    v,
+    [
+      [0, 0.1],
+      [5, 4],
+      [10, 20],
+    ],
+    true
+  );
 export const delayS = (v: number): number => 4 * (v / 10);
 export const sampleS = (v: number): number => expMap(v / 10, 2, 0.015);
 export const lagS = (v: number): number => 0.5 * Math.pow(v / 10, 2);
@@ -68,8 +80,27 @@ export const cutHz = (v: number, variant: Variant): number =>
   expMap(v / 10, variant === 'ms5' ? 35 : 20, 20000);
 export const bpfHz = (v: number): number => expMap(v / 10, 100, 10000);
 export const attackS = (v: number, variant: Variant): number =>
-  expMap(v / 10, 0.002, variant === 'ms5' ? 10 : 7);
-export const fallS = (v: number): number => expMap(v / 10, 0.002, 15);
+  pwl(
+    v,
+    [
+      [0, 0.002],
+      [2, 0.05],
+      [5, 0.4],
+      [10, variant === 'ms5' ? 10 : 7],
+    ],
+    true
+  );
+export const fallS = (v: number): number =>
+  pwl(
+    v,
+    [
+      [0, 0.002],
+      [2, 0.1],
+      [5, 0.8],
+      [10, 15],
+    ],
+    true
+  );
 export const portaS = (v: number): number => 6 * Math.pow(v / 10, 2);
 /** PORTAMENTO FIXED: "longer than the time available with the PORTAMENTO TIME control" (manual p13); 20 s, the spec. */
 export const PORTA_FIXED_S = 20;
@@ -208,7 +239,7 @@ export function sh5Engine(v: ControlValues, ctx: EngineContext, variant: Variant
     if (dest === 'bpf' || dest === 'vcf_bpf') route(signal, 'bpfIn', g);
     if (dest === 'vca') route(signal, 'vcaIn', g);
   }
-  route('bpf', 'vcaIn', 1.5 * (num(v, 'bpf.level') / 10));
+  route('bpf', 'vcaIn', num(v, 'bpf.level') / 10);
 
   // The VCF: its envelope by SENS (the fixed one over a smaller range), its modulation, and the keyboard.
   const vcfEnv = s('vcf.env');
