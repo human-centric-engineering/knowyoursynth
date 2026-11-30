@@ -3,26 +3,51 @@
  * when its sounds are converted (`convert-synth.ts`) or first written as specs; `generated.test.ts` then fails when
  * its JSON is not what the specs write. See `.context/app/sound-specs.md`.
  *
- * The Model D's lane, livelier and wheel sounds have writers of their own (`model-d/write-*.ts`), which write its
- * pattern batches too; its library joins here once its hand-written sounds are converted (t-350).
+ * The Model D's lane sounds are written by its lane kit (`model-d/lane-library.ts`) and follow its specs as PRESETS;
+ * its lane and livelier writers write their patterns into the pattern batches (t-350).
  */
-import type { SoundSpec } from '@/scripts/app/sounds/lesson-writer';
+import type { Preset, SynthDef } from '@/lib/app/synths/contract';
+import { writeSounds, type SoundSpec } from '@/scripts/app/sounds/lesson-writer';
 
-export const GENERATED: Record<string, () => Promise<{ SOUNDS: SoundSpec[] }>> = {
+/**
+ * A synth's spec module: its specs, and sounds written by a kit of its own that follow them in the library (the Model
+ * D's lane sounds).
+ */
+export interface SpecModule {
+  SOUNDS: SoundSpec[];
+  PRESETS?: Preset[];
+}
+
+/** A synth's library as its spec module writes it; throws on two sounds with one id. */
+export function librarySounds(def: SynthDef, mod: SpecModule): Preset[] {
+  const sounds = [...writeSounds(def, mod.SOUNDS), ...(mod.PRESETS ?? [])];
+  const ids = new Set<string>();
+  for (const s of sounds) {
+    if (ids.has(s.id)) throw new Error(`${def.id}: two sounds are ${s.id}`);
+    ids.add(s.id);
+  }
+  return sounds;
+}
+
+export const GENERATED: Record<string, () => Promise<SpecModule>> = {
   'behringer-odyssey': () => import('@/scripts/app/sounds/behringer-odyssey/sounds'),
   crema: () => import('@/scripts/app/sounds/crema/sounds'),
   'cs-80': () => import('@/scripts/app/sounds/cs-80/sounds'),
   'deckards-dream': () => import('@/scripts/app/sounds/deckards-dream/sounds'),
   dfam: () => import('@/scripts/app/sounds/dfam/sounds'),
   edge: () => import('@/scripts/app/sounds/edge/sounds'),
+  grandmother: () => import('@/scripts/app/sounds/grandmother/sounds'),
   microfreak: () => import('@/scripts/app/sounds/microfreak/sounds'),
+  'model-d': () => import('@/scripts/app/sounds/model-d/sounds'),
+  'model-15': () => import('@/scripts/app/sounds/model-15/sounds'),
   nymphes: () => import('@/scripts/app/sounds/nymphes/sounds'),
+  'poly-d': () => import('@/scripts/app/sounds/poly-d/sounds'),
   protein: () => import('@/scripts/app/sounds/protein/sounds'),
   'sh-09': () => import('@/scripts/app/sounds/sh-09/sounds'),
   'sub-37': () => import('@/scripts/app/sounds/sub-37/sounds'),
   subharmonicon: () => import('@/scripts/app/sounds/subharmonicon/sounds'),
+  'system-15': () => import('@/scripts/app/sounds/system-15/sounds'),
+  'system-35': () => import('@/scripts/app/sounds/system-35/sounds'),
+  'system-55': () => import('@/scripts/app/sounds/system-55/sounds'),
   'teo-5': () => import('@/scripts/app/sounds/teo-5/sounds'),
 };
-
-/** Synths whose sounds are partly written by writers of their own (the Model D's, until t-350): never converted here. */
-export const OWN_WRITERS: readonly string[] = ['model-d'];

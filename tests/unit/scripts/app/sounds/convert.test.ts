@@ -57,6 +57,29 @@ describe('splitNote', () => {
       note: 'bright',
     });
   });
+  it('reads a module’s settings after its name as more of the head', () => {
+    expect(splitNote('911 (1): T1 0, T2 10: held open')).toEqual({
+      head: '911 (1): T1 0, T2 10',
+      note: 'held open',
+    });
+    // but a note that opens with a module's name is prose
+    expect(splitNote('MIXER OSC2 70 %: VCO 2 as loud as VCO 1.')).toEqual({
+      head: 'MIXER OSC2 70 %',
+      note: 'VCO 2 as loud as VCO 1.',
+    });
+  });
+  it('reads settings up to the first full stop as more of the head, the prose after it as the note', () => {
+    expect(splitNote('OSC 1 and 2 on, VOLUME 7 each: 3 and 4 off. Two equal saws.')).toEqual({
+      head: 'OSC 1 and 2 on, VOLUME 7 each: 3 and 4 off',
+      note: 'Two equal saws.',
+    });
+  });
+  it('keeps a readout and its unit together', () => {
+    expect(splitNote('Transpose: 7 semitones')).toEqual({
+      head: 'Transpose: 7 semitones',
+      note: '',
+    });
+  });
   it('leaves a line with no note whole', () => {
     expect(splitNote('CUTOFF 3.5 · 224 Hz')).toEqual({ head: 'CUTOFF 3.5 · 224 Hz', note: '' });
   });
@@ -71,7 +94,7 @@ describe('toStepSpec', () => {
     expect(spec).toEqual({
       title: drone.steps[1].title,
       module: 'patch',
-      why: 'A steady voltage from Voltage MATH takes CONTOUR’s place at DYNAMICS. CONTOUR is no longer heard: DYNAMICS takes its CV from the cable.',
+      why: 'A steady voltage from Voltage MATH takes CONTOUR’s place at DYNAMICS. Voltage MATH OUT 1 into DYNAMICS CV: CONTOUR is no longer heard: DYNAMICS takes its CV from the cable.',
       set: drone.steps[1].set,
       notes: {
         'vmath.ch2': 'a steady positive voltage, so the gate stays part open.',
@@ -82,7 +105,10 @@ describe('toStepSpec', () => {
       cables: [['j.vmath_out1', 'j.dynamics_cv']],
       listen: 'a tone that sounds with no key held, and changes pitch when one is.',
     });
-    expect(moved).toEqual(['CONTOUR is no longer heard: DYNAMICS takes its CV from the cable.']);
+    // a Patch line's note is the hand's, kept with the cable it is about
+    expect(moved).toEqual([
+      'Voltage MATH OUT 1 into DYNAMICS CV: CONTOUR is no longer heard: DYNAMICS takes its CV from the cable.',
+    ]);
   });
 
   it('moves prose between readouts, and a readout line no control is pinned to, into the intro', () => {
@@ -93,7 +119,8 @@ describe('toStepSpec', () => {
       set: { 'balance.amount': 0 },
     };
     const { spec, moved } = toStepSpec(coast, st);
-    expect(spec.why).toBe('Start here. and then. SOMETHING ELSE 3: a thing.');
+    // each piece a sentence
+    expect(spec.why).toBe('Start here. And then. SOMETHING ELSE 3: a thing.');
     expect(spec.notes).toEqual({ 'balance.amount': 'fully FUND' });
     expect(spec.listen).toBeUndefined();
     expect(moved).toEqual(['and then', 'SOMETHING ELSE 3: a thing']);
@@ -141,11 +168,9 @@ describe('toStepSpec', () => {
       set: { 'balance.amount': 0, 'dynamics.amount': 8 },
     };
     const { moved, spec } = toStepSpec(coast, st);
-    expect(moved).toEqual([
-      'BALANCE 0 (fully on the fundamental)',
-      'DYNAMICS 8: 2 octaves of opening',
-    ]);
-    expect(spec.notes).toBeUndefined();
+    // a note may start with a number when it is prose
+    expect(moved).toEqual(['BALANCE 0 (fully on the fundamental)']);
+    expect(spec.notes).toEqual({ 'dynamics.amount': '2 octaves of opening' });
   });
 
   it('keeps the moved text in the order it was written, and a closing quote as it is', () => {
@@ -247,6 +272,51 @@ describe('toStepSpec', () => {
     expect(toStepSpec(cs80, st, at(cs80, st)).spec.notes).toEqual({ 'ch1.fd': 'a slow fall' });
   });
 
+  it('drops a restatement in the hand’s module shorthand, its note on the last control it gives', () => {
+    const s55 = defOf('system-55');
+    const st: PresetStep = {
+      title: 'Hold',
+      module: 'env',
+      why: 'Hold.\n- 911 (1): T1 0, T2 10, E SUS 10, T3 0: on while the key is held',
+      set: { 'm911_1.t1': 0, 'm911_1.t2': 10, 'm911_1.esus': 10, 'm911_1.t3': 0 },
+    };
+    const { spec, moved } = toStepSpec(s55, st, at(s55, st));
+    expect(spec.notes).toEqual({ 'm911_1.t3': 'on while the key is held' });
+    expect(moved).toEqual([]);
+  });
+
+  it('keeps a module shorthand line that says more than the step sets', () => {
+    const s55 = defOf('system-55');
+    const st: PresetStep = {
+      title: 'Bands',
+      module: 'filter',
+      why: 'Bands.\n- 914: 125 at 4, everything else 0',
+      set: { 'm914.band_125': 4 },
+    };
+    expect(toStepSpec(s55, st, at(s55, st)).moved).toEqual(['914: 125 at 4, everything else 0']);
+  });
+
+  it('keeps a word of prose that only begins like a name, and a figure the hand gave that the panel does not', () => {
+    // `loud` is not LOUDNESS, written in lower case; 1000 Hz is not the 1040 Hz a readout might print
+    const md = defOf('model-d');
+    const st: PresetStep = {
+      title: 'Loud',
+      module: 'mixer',
+      why: 'Loud.\n- Osc 1 VOLUME 10 (loud)',
+      set: { 'mix.osc1': 10 },
+    };
+    expect(toStepSpec(md, st, at(md, st)).moved).toEqual(['Osc 1 VOLUME 10 (loud)']);
+    // a round figure the hand gave is the panel's only to its own precision
+    const cut: PresetStep = {
+      title: 'Cut',
+      module: 'filter',
+      why: 'Cut.\n- A 500 ms, D 2.5 s, 1000 Hz: a slow swell',
+      set: { 'ch1.fa': 9, 'ch1.fd': 8 },
+    };
+    const cs80 = defOf('cs-80');
+    expect(toStepSpec(cs80, cut, at(cs80, cut)).moved).toEqual(['A 500 ms, D 2.5 s, 1000 Hz']);
+  });
+
   it('takes prose that opens with A for prose, not a shorthand label', () => {
     const cs80 = defOf('cs-80');
     const st: PresetStep = {
@@ -283,7 +353,11 @@ describe('toStepSpec', () => {
       why: 'Both.\n- CUT (cutoff) 5 and HPF 3: both\n- CUT (cutoff) 5: dark',
       set: { 'vcf.cutoff': 5, 'hpf.cutoff': 3 },
     };
-    expect(toStepSpec(nym, st, at(nym, st)).spec.notes).toEqual({ 'hpf.cutoff': 'both' });
+    // and the second line, which only restates the low-pass, keeps its note on it
+    expect(toStepSpec(nym, st, at(nym, st)).spec.notes).toEqual({
+      'hpf.cutoff': 'both',
+      'vcf.cutoff': 'dark',
+    });
   });
 
   it('finds a control’s line before the one the control before it took', () => {

@@ -19,10 +19,14 @@ readout (a renamed control, a new `fmt`). Writing again is the fix in all three.
 
 `scripts/app/sounds/generated.ts` lists them: the Crema (t-347); the CS-80, Deckard's Dream,
 MicroFreak, Nymphes, Odyssey, Protein, Sub 37 and TEO-5 (t-348); the SH-09 (t-356); the DFAM, EDGE and
-Subharmonicon, whose specs are built with kits of their own (t-349). The Model D's lane, livelier and
-wheel sounds are written by the same lesson writer through `model-d/write-*.ts`, which also write
-their pattern batches; the Model D joins the list once its hand-written sounds are converted (t-350).
-The rest are being converted, a family at a time, in `f-sound-specs`.
+Subharmonicon, whose specs are built with kits of their own (t-349); the Model D, Grandmother, Model
+15, Poly D and Systems 15, 35 and 55 (t-350). The rest are being converted, a family at a time, in
+`f-sound-specs`.
+
+A spec module may also export `PRESETS`: sounds a kit of its own writes, which follow the specs in the
+library. The Model D's lane and wheel sounds are these, built by `model-d/lane-library.ts`; its lane
+and livelier writers (`model-d/write-*.ts`) write their patterns into the pattern batches, the livelier
+writer its composed songs' riffs into the Model D's specs, and both write the library with `write.ts`.
 
 A synth's specs are its `scripts/app/sounds/<id>/sounds.ts`, which exports `SOUNDS`: written out in
 full, as a converted library's are, or put together from a kit, as the DFAM's

@@ -155,7 +155,8 @@ describe('writeSounds', () => {
       'Swap.',
       '- Unplug Voltage MATH OUT 1 from DYNAMICS CV',
       `- ${readout(coast, 'balance.amount', 0, {})}`,
-      '- Patch Oscillator SQUARE to BALANCE IN input',
+      // BALANCE IN says which way already, so it is not BALANCE IN input
+      '- Patch Oscillator SQUARE to BALANCE IN',
       '- Listen for: a square.',
     ]);
   });
