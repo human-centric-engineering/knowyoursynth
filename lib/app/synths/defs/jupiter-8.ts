@@ -1779,7 +1779,7 @@ function wholeVoice(v: ControlValues, ctx?: Partial<EngineContext>): EngineParam
       mono,
       detune: assign === 'unison' ? 0.1 : 0,
       // HOLD with the arpeggio off holds the notes; with it on, it latches the arpeggio
-      hold: v['arp.mode'] === 'off' && !!(v['kbd.holdLower'] || v['kbd.holdUpper']),
+      hold: !arpOn && !!(v['kbd.holdLower'] || v['kbd.holdUpper']),
     },
     arp: {
       on: arpOn,
@@ -1834,7 +1834,7 @@ function toEngine(v: ControlValues, ctx?: Partial<EngineContext>): EngineParams 
   if (mode === 'dual') return { ...p, vca: half(Math.min(1, 1 + bal)), poly: polyOf, layer: lower };
   // SPLIT: four voices a side; the arpeggio plays the lower section, which HOLD LOWER latches (or, with the arpeggio
   // off, holds), and HOLD UPPER holds the upper section's notes
-  const arpEngaged = v['arp.mode'] !== 'off';
+  const arpEngaged = !!p.arp?.on;
   const holdLower = !!v['kbd.holdLower'];
   return {
     ...p,

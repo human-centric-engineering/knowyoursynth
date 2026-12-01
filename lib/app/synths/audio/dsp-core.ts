@@ -3735,6 +3735,10 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
     arpOff = 0,
     arpCur = -1,
     arpRun = false;
+  // the side of a split the arpeggio's current note plays on, for its note-off
+  let arpSide: boolean | null = null;
+  // keys the arpeggiator took when they went down, so their let-go goes to it whatever has changed since
+  const arpKeys = new Set<number>();
   // phrase player
   let phrase: SynthPhrase | null = null,
     phrasePos = 0,
@@ -3870,7 +3874,7 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
     for (const k of Array.from(sustained))
       if (!holds(k)) {
         sustained.delete(k);
-        if (!keys.includes(k)) voiceOff(k);
+        if (!keys.includes(k)) voiceOff(k, sideOf(k));
       }
     for (let i = 0; i < voices.length; i++) {
       voices[i].handle({ type: 'params', p: paramsFor(i) });
@@ -3906,7 +3910,8 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
       });
       return;
     }
-    let g = groups.findIndex((x) => x.held && x.note === n);
+    // a key held again on its own side reuses its group; the same pitch on the other side of a split is another note
+    let g = groups.findIndex((x) => x.held && x.note === n && x.below === below);
     if (g < 0) {
       let best = -1,
         rank = 9,
@@ -3951,9 +3956,10 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
     x.t = ++clock;
     x.below = below;
   }
-  function voiceOff(n: number) {
+  /** Lets note `n` go: on side `below` of a split when given (an arpeggio note), else wherever it sounds. */
+  function voiceOff(n: number, side?: boolean | null) {
     if (P!.poly!.mono) {
-      const below = monoSide.has(n) ? monoSide.get(n)! : sideOf(n);
+      const below = side !== undefined ? side : monoSide.has(n) ? monoSide.get(n)! : sideOf(n);
       monoSide.delete(n);
       groupVoices(0, (v, i) => {
         if (plays(i, below)) v.handle({ type: 'noteOff', n });
@@ -3961,7 +3967,7 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
       return;
     }
     groups.forEach((x, g) => {
-      if (x.held && x.note === n) {
+      if (x.held && x.note === n && (side === undefined || x.below === side)) {
         x.held = false;
         x.t = ++clock;
         groupVoices(g, (v, i) => {
@@ -4201,7 +4207,7 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
   }
   function arpStep() {
     if (arpCur >= 0) {
-      voiceOff(arpCur);
+      voiceOff(arpCur, arpSide);
       arpCur = -1;
     }
     if (!arpNotes.length) {
@@ -4218,14 +4224,15 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
     arpWait = len;
     const g = Math.min(Math.max(P!.arp!.gate, 0), 1);
     if (g > 0) {
-      voiceOn(n, arpBelow() ? true : sideOf(n));
+      arpSide = arpBelow() ? true : sideOf(n);
+      voiceOn(n, arpSide);
       arpCur = n;
       arpOff = Math.max(1, Math.round(len * g));
       if (g >= 1) arpOff = len + 1;
     } else arpOff = 0;
   }
   function arpStop() {
-    if (arpCur >= 0) voiceOff(arpCur);
+    if (arpCur >= 0) voiceOff(arpCur, arpSide);
     arpCur = -1;
     arpRun = false;
     arpNotes = [];
@@ -4245,6 +4252,7 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
       return;
     }
     if (arpTakes(n)) {
+      arpKeys.add(n);
       // a fresh chord replaces the latched one
       if (P!.arp!.hold && keys.filter(arpTakes).length === 1) arpNotes = [];
       if (!arpNotes.includes(n)) arpNotes.push(n);
@@ -4267,8 +4275,9 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
       dualAssign(-1);
       return;
     }
-    if (arpTakes(n)) {
-      if (!P!.arp!.hold) arpNotes = arpNotes.filter((x) => x !== n);
+    // a key the arpeggiator took goes back to it, even if the arpeggio or the split has changed since
+    if (arpKeys.delete(n)) {
+      if (!(arpOn() && P!.arp!.hold)) arpNotes = arpNotes.filter((x) => x !== n);
       return;
     }
     // HOLD keeps the note sounding until it is turned off
@@ -4276,13 +4285,14 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
       sustained.add(n);
       return;
     }
-    voiceOff(n);
+    voiceOff(n, sideOf(n));
   }
   function panic() {
     keys.length = 0;
     phraseHeld.clear();
     sustained.clear();
     monoSide.clear();
+    arpKeys.clear();
     arpStop();
     voices.forEach((v) => v.handle({ type: 'panic' }));
     groups.forEach((x) => {
@@ -4419,7 +4429,7 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
     }
     if (arpRun && arpOn()) {
       if (arpOff > 0 && arpOff <= 0.5 && arpCur >= 0) {
-        voiceOff(arpCur);
+        voiceOff(arpCur, arpSide);
         arpCur = -1;
       }
       if (arpWait <= 0) arpStep();

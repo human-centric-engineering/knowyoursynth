@@ -158,23 +158,6 @@ const capBtn = (id, x, y, color, rest, w = BW, h = BH) => {
 };
 /** A coloured button that is printed but not modelled: cap and lamp as artwork. `on` lights its lamp for good. */
 const deadBtn = (x, y, color, on, w = BW, h = BH) => capTop(x, y, color, on ? 'power' : null, w, h);
-/** A knob printed but not modelled. */
-const deadKnob = (x, y) => {
-  decor.push({ t: 'circle', x: x + 3, y: y + 5, r: 27, fill: '#000', stroke: 'none', sw: 0 });
-  decor.push({ t: 'circle', x, y, r: 27.5, fill: '#121214', stroke: '#000', sw: 1.5 });
-  decor.push({ t: 'circle', x, y, r: 15, fill: '#d3d0c4', stroke: '#0008', sw: 1 });
-  line(x, y - 18, x, y - 27, 2.6, { stroke: '#f4f4ef' });
-};
-const ticks = (x, y, labels = ['0', '10']) => {
-  for (let i = 0; i <= 10; i++) {
-    const a = ((-150 + 30 * i) * Math.PI) / 180;
-    line(r1(x + Math.sin(a) * 33), r1(y - Math.cos(a) * 33), r1(x + Math.sin(a) * 40), r1(y - Math.cos(a) * 40), 2);
-  }
-  if (labels) {
-    text(r1(x + Math.sin((-150 * Math.PI) / 180) * 50), r1(y - Math.cos((-150 * Math.PI) / 180) * 50), labels[0], 11);
-    text(r1(x + Math.sin((150 * Math.PI) / 180) * 50), r1(y - Math.cos((150 * Math.PI) / 180) * 50), labels[1], 11);
-  }
-};
 
 // ══ Top row ═══════════════════════════════════════════════════════════════
 // VOLUME
@@ -1005,7 +988,7 @@ function toEngine(v, ctx) {
   const p = wholeVoice(v, ctx);
   const mode = v['kbd.keyMode'];
   if (mode !== 'split1' && mode !== 'split2') return p;
-  const bal = Math.max(-1, Math.min(1, v['out.balance'] / 5));
+  const bal = Math.max(-1, Math.min(1, (v['out.balance'] ?? 0) / 5));
   const half = (gain) => ({ ...p.vca, gain: (p.vca.gain ?? 1) * gain });
   const { volume, poly, arp, ...voice } = p;
   return {

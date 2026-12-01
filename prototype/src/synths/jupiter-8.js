@@ -738,7 +738,7 @@ function wholeVoice(v, ctx = {}) {
     glide: { time: v['glide.mode'] === 'off' ? 0 : portaTime(v['glide.time']), legato: false },
     trig: { retrig: true, drone: false, repeat: false },
     paraphonic: false,
-    poly: { voices: 8, stack: assign === 'unison' ? 8 : 1, mono, detune: assign === 'unison' ? 0.1 : 0, hold: v['arp.mode'] === 'off' && !!(v['kbd.holdLower'] || v['kbd.holdUpper']) },
+    poly: { voices: 8, stack: assign === 'unison' ? 8 : 1, mono, detune: assign === 'unison' ? 0.1 : 0, hold: !arpOn && !!(v['kbd.holdLower'] || v['kbd.holdUpper']) },
     arp: { on: arpOn, bpm: arpHz(v['arp.rate']) * 15, gate: 0.5, mode: arpOn ? v['arp.mode'] : 'up', octaves: v['arp.range'], hold: !!(v['kbd.holdLower'] || v['kbd.holdUpper']) },
     routes,
     normals: {},
@@ -912,7 +912,7 @@ function toEngine(v, ctx = {}) {
   const p = wholeVoice(v, ctx);
   const mode = v['kbd.keyMode'];
   if (mode !== 'split' && mode !== 'dual') return p;
-  const bal = Math.max(-1, Math.min(1, v['out.balance'] / 5));
+  const bal = Math.max(-1, Math.min(1, (v['out.balance'] ?? 0) / 5));
   const both = mode === 'dual' ? 0.75 : 1;
   const half = (gain) => ({ ...p.vca, gain: (p.vca.gain ?? 1) * both * gain });
   const { volume, poly, arp, ...voice } = p;
@@ -926,7 +926,7 @@ function toEngine(v, ctx = {}) {
   if (mode === 'dual') return { ...p, vca: half(Math.min(1, 1 + bal)), poly: polyOf, layer: lower };
   // SPLIT: four voices a side; the arpeggio plays the lower section, which HOLD LOWER latches (or, with the arpeggio
   // off, holds), and HOLD UPPER holds the upper section's notes
-  const arpEngaged = v['arp.mode'] !== 'off';
+  const arpEngaged = !!p.arp?.on;
   const holdLower = !!v['kbd.holdLower'];
   return {
     ...p,

@@ -159,4 +159,36 @@ describe('the arpeggiator below the split (arp.below)', () => {
     );
     expect(kept).toBeGreaterThan(crossed * 1.2);
   });
+  it('leaves a held upper key alone when the arpeggio climbs to the same pitch', () => {
+    // lower key 52 arpeggiated over two octaves plays 52 and 64 on the lower (silent) side; the upper key 64 is held on
+    // the loud side, and must sound all through
+    const p = split(true, { arp: arp(true, 2) });
+    const r = render(p, {
+      len: ms(1200),
+      events: [
+        [0, { type: 'noteOn', n: 64 }],
+        [ms(10), { type: 'noteOn', n: 52 }],
+      ],
+    });
+    const steady = render(split(true), { len: ms(1200), events: [[0, { type: 'noteOn', n: 64 }]] });
+    const late = (b: Float32Array) => rms(b, ms(600), ms(1200));
+    expect(late(r.out)).toBeGreaterThan(late(steady.out) * 0.9);
+  });
+
+  it('stops arpeggiating a key let go after the split moved under it', () => {
+    // 72 held while the whole keyboard arpeggiates, then the split arrives (72 now above it) and 72 is let go. The
+    // lower side is the loud one, where a stuck arpeggio note would go on playing
+    const whole: EngineParams = { ...split(false), arp: arp(false) };
+    const { split: _s, ...noSplit } = whole.layer!;
+    const before: EngineParams = { ...whole, layer: noSplit };
+    const r = render(before, {
+      len: ms(900),
+      events: [
+        [0, { type: 'noteOn', n: 72 }],
+        [ms(100), { type: 'params', p: split(false, { arp: arp(true) }) }],
+        [ms(150), { type: 'noteOff', n: 72 }],
+      ],
+    });
+    expect(rms(r.out, ms(600), ms(900))).toBeLessThan(1e-4);
+  });
 });

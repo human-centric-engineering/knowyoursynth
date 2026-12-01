@@ -91,6 +91,19 @@ describe('Jupiter-8 KEY MODE', () => {
     expect(arp.arp?.hold).toBe(true);
   });
 
+  it('holds the notes with an arpeggio mode lit but the clock at EXT, where the arpeggio does not run', () => {
+    const ext = jp8({ 'kbd.holdLower': true, 'arp.mode': 'up', 'arp.clock': 'ext' });
+    expect(ext.arp?.on).toBe(false);
+    expect(ext.poly?.hold).toBe(true);
+    const split = jp8({
+      'kbd.keyMode': 'split',
+      'kbd.holdLower': true,
+      'arp.mode': 'up',
+      'arp.clock': 'ext',
+    });
+    expect(split.layer?.hold).toBe(true);
+  });
+
   it('holds each half of a split by its own HOLD button', () => {
     const upper = jp8({ 'kbd.keyMode': 'split', 'kbd.holdUpper': true });
     expect(upper.poly?.hold).toBe(true);
