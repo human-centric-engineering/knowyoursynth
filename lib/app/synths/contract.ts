@@ -310,7 +310,8 @@ export interface Theme {
   ink: string;
   /**
    * Lettering printed straight on `panel`, where `ink` is for plates of another colour (the SH-5's dark ink on grey
-   * plates over a black case): the rails along the panel's head and foot and the share card. Absent, `ink`.
+   * plates over a black case): the rails along the panel's head and foot, the Sound Design strip and lesson card drawn in
+   * the faceplate's colours, and the share card. Absent, `ink`.
    */
   caseInk?: string;
   /** `din` = Barlow Semi Condensed, `helv` = Archivo Narrow. */

@@ -484,7 +484,13 @@ describe('SynthPage layout', () => {
     try {
       page();
       const head = screen.getByRole('group', { name: 'Layers over the panel' }).parentElement;
-      expect(head?.style.getPropertyValue('--rail-print')).toBe('#dcdcd6');
+      const foot = screen.getByRole('group', { name: 'Panel settings' }).parentElement;
+      for (const rail of [head, foot])
+        expect(rail?.style.getPropertyValue('--rail-print')).toBe('#dcdcd6');
+      // the outline drawing keeps its own ink
+      fireEvent.click(setting('Outline'));
+      for (const rail of [head, foot])
+        expect(rail?.style.getPropertyValue('--rail-print')).toBe(INK);
     } finally {
       def.theme = theme;
     }

@@ -2919,7 +2919,8 @@ function Synth({
   // the primary pointer, and its arrival ends the first one's tap.
   const tapRef = useRef<{ x: number; y: number } | null>(null);
   const focusBefore = useRef<ReturnType<typeof focusStore.get>>(null);
-  // The rails along the panel's head and foot are of its faceplate: its colour and its silkscreen ink, or the outline
+  // The rails along the panel's head and foot are of its faceplate: its colour and its case ink (`caseInk`, else the
+  // silkscreen `ink`; the strip and lesson card take their roles from the same), or the outline
   // drawing's paper and ink. The width of the panel, zoomed with it, up to the screen's. With the routing view showing,
   // the whole width: the view is not the panel's shape, so a tall, narrow panel's width would squeeze it (t-223), and
   // the rails stay the same width as the view between them.
