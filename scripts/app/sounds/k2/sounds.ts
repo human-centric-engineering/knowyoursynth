@@ -18,7 +18,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['bass', 'techno', '90s'],
     level: 1,
     blurb: 'A snarling, resonant bass line that squeals as the filter closes on each note.',
-    how: 'One reverse sawtooth into a low-pass filter with PEAK almost at its limit, so the filter rings at its own pitch. Envelope 2 flicks the cutoff open at the start of every note and lets it fall back. The FILTER 2 circuit is the more aggressive of the two, which is what gives the squeal its edge.',
+    how: 'One reverse sawtooth into a low-pass filter with PEAK almost at its limit, so the filter rings at its own pitch. Envelope 2 flicks the cutoff open at the start of every note and lets it fall back. The FILTER 1 circuit is the more aggressive of the two, which is what gives the squeal its edge.',
     bpm: 128,
     riff: [
       [0, 36, 0.22],
@@ -60,7 +60,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'lpf.cutoff': 3.2,
           'lpf.peak': 8.6,
-          'lpf.type': '2',
+          'lpf.type': '1',
           'hpf.cutoff': 0,
         },
         notes: {
@@ -69,7 +69,7 @@ export const SOUNDS: SoundSpec[] = [
           'lpf.peak':
             'PEAK is Korg’s word for resonance, a boost right at the cutoff. Near the top the filter rings at its own pitch. Below about 7 this turns into an ordinary filtered bass.',
           'lpf.type':
-            'the harder of the two filter circuits, and the switch covers both filters. It distorts sooner and sounds angrier; FILTER 1 gives a rounder, more polite version.',
+            'the harder of the two filter circuits, and the switch covers both filters. It distorts sooner and sounds angrier; FILTER 2 gives a rounder, more polite version.',
           'hpf.cutoff':
             'the high-pass filter removes bass below its cutoff. At 12 Hz it lets everything through.',
         },
@@ -128,7 +128,7 @@ export const SOUNDS: SoundSpec[] = [
       'eg2.decay':
         'How long the squeal lasts. Short is percussive; long turns each note into a slow sweep.',
       'lpf.type':
-        'FILTER 2 is the harder-edged circuit. Switch to FILTER 1 for a rounder, more polite version of the same patch.',
+        'FILTER 1 is the harder-edged circuit. Switch to FILTER 2 for a rounder, more polite version of the same patch.',
     },
     tweaks: [
       {
@@ -138,7 +138,7 @@ export const SOUNDS: SoundSpec[] = [
       },
       {
         id: 'lpf.type',
-        try: 'Switch to FILTER 1',
+        try: 'Switch to FILTER 2',
         hear: 'Same shape, less bite: the resonance is smoother and the distortion backs off.',
       },
       {
@@ -215,7 +215,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'lpf.cutoff': 5.4,
           'lpf.peak': 4.6,
-          'lpf.type': '1',
+          'lpf.type': '2',
         },
         notes: {
           'lpf.cutoff':
@@ -722,7 +722,7 @@ export const SOUNDS: SoundSpec[] = [
           'hpf.peak': 6,
           'lpf.cutoff': 5,
           'lpf.peak': 6.8,
-          'lpf.type': '1',
+          'lpf.type': '2',
         },
         notes: {
           'hpf.cutoff':
@@ -814,7 +814,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['bass', 'house', '90s'],
     level: 1,
     blurb: 'A round, bouncing bass with a soft quack on the front of every note.',
-    how: 'Two oscillators an octave apart give weight and definition at once. The low-pass sits fairly closed with moderate resonance, and envelope 2 flicks it open for a fraction of a second on each note — that flick is the quack. FILTER 1 is the rounder of the two circuits, which keeps it warm rather than harsh.',
+    how: 'Two oscillators an octave apart give weight and definition at once. The low-pass sits fairly closed with moderate resonance, and envelope 2 flicks it open for a fraction of a second on each note — that flick is the quack. FILTER 2 is the rounder of the two circuits, which keeps it warm rather than harsh.',
     bpm: 118,
     riff: [
       [0, 36, 0.35],
@@ -858,7 +858,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'lpf.cutoff': 3.6,
           'lpf.peak': 4.4,
-          'lpf.type': '1',
+          'lpf.type': '2',
           'hpf.cutoff': 0,
           'hpf.peak': 0,
         },
@@ -937,7 +937,7 @@ export const SOUNDS: SoundSpec[] = [
       },
       {
         id: 'lpf.type',
-        try: 'Switch to FILTER 2',
+        try: 'Switch to FILTER 1',
         hear: 'Harder and dirtier. The same patch moves from house towards techno.',
       },
     ],
@@ -988,7 +988,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'lpf.cutoff': 3,
           'lpf.peak': 7.4,
-          'lpf.type': '2',
+          'lpf.type': '1',
           'hpf.cutoff': 0,
         },
         notes: {
@@ -1114,7 +1114,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'lpf.cutoff': 2.4,
           'lpf.peak': 9.8,
-          'lpf.type': '1',
+          'lpf.type': '2',
           'hpf.cutoff': 0,
           'hpf.peak': 0,
         },
@@ -1243,7 +1243,7 @@ export const SOUNDS: SoundSpec[] = [
           'hpf.peak': 3.2,
           'lpf.cutoff': 8,
           'lpf.peak': 2.6,
-          'lpf.type': '2',
+          'lpf.type': '1',
         },
         notes: {
           'hpf.cutoff':
@@ -1488,7 +1488,7 @@ export const SOUNDS: SoundSpec[] = [
           'hpf.peak': 6.2,
           'lpf.cutoff': 6,
           'lpf.peak': 5.8,
-          'lpf.type': '1',
+          'lpf.type': '2',
         },
         notes: {
           'hpf.cutoff':
@@ -1625,7 +1625,7 @@ export const SOUNDS: SoundSpec[] = [
           'hpf.peak': 2,
           'lpf.cutoff': 6.4,
           'lpf.peak': 4.8,
-          'lpf.type': '2',
+          'lpf.type': '1',
         },
         notes: {
           'hpf.cutoff':
@@ -1728,7 +1728,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'lpf.cutoff': 5,
           'lpf.peak': 6,
-          'lpf.type': '1',
+          'lpf.type': '2',
           'hpf.cutoff': 0.5,
         },
         notes: {
@@ -1870,11 +1870,11 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Set the filter low and angry',
         module: 'filter',
-        why: 'The cutoff starts almost closed so there is somewhere for the feedback to push it. FILTER 2 and high PEAK give the loop its bite.',
+        why: 'The cutoff starts almost closed so there is somewhere for the feedback to push it. FILTER 1 and high PEAK give the loop its bite.',
         set: {
           'lpf.cutoff': 2.8,
           'lpf.peak': 7.8,
-          'lpf.type': '2',
+          'lpf.type': '1',
           'hpf.cutoff': 1.2,
           'hpf.peak': 3,
         },
@@ -2009,7 +2009,7 @@ export const SOUNDS: SoundSpec[] = [
           'hpf.peak': 3.6,
           'lpf.cutoff': 5.2,
           'lpf.peak': 5.2,
-          'lpf.type': '1',
+          'lpf.type': '2',
         },
         notes: {
           'hpf.cutoff':
@@ -2171,7 +2171,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'lpf.cutoff': 5.6,
           'lpf.peak': 5.6,
-          'lpf.type': '2',
+          'lpf.type': '1',
           'hpf.cutoff': 2.4,
           'hpf.peak': 4,
         },
@@ -2244,7 +2244,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['bass', 'electro', '90s'],
     level: 1,
     blurb: 'A thick, buzzing bass that sits low and refuses to move.',
-    how: 'Almost all of this is in the mixer and the filter type. Both oscillators are run high enough to push the filter into distortion, FILTER 2 is the circuit that distorts soonest, and the cutoff stays put rather than sweeping. What movement there is comes from a small flick of envelope 2, just enough to give each note a front edge.',
+    how: 'Almost all of this is in the mixer and the filter type. Both oscillators are run high enough to push the filter into distortion, FILTER 1 is the circuit that distorts soonest, and the cutoff stays put rather than sweeping. What movement there is comes from a small flick of envelope 2, just enough to give each note a front edge.',
     bpm: 104,
     riff: [
       [0, 34, 0.45],
@@ -2283,11 +2283,11 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Overload the filter',
         module: 'filter',
-        why: 'With both mixer levels up, the filter is fed more than it can take cleanly. FILTER 2, the circuit that distorts soonest, gives the buzz its dirt.',
+        why: 'With both mixer levels up, the filter is fed more than it can take cleanly. FILTER 1, the circuit that distorts soonest, gives the buzz its dirt.',
         set: {
           'lpf.cutoff': 4.2,
           'lpf.peak': 5.6,
-          'lpf.type': '2',
+          'lpf.type': '1',
           'hpf.cutoff': 0,
           'hpf.peak': 0,
         },
@@ -2297,11 +2297,11 @@ export const SOUNDS: SoundSpec[] = [
           'lpf.peak':
             'PEAK is Korg’s word for resonance, a boost at the cutoff. A little emphasis; too much and the low end drains away.',
           'lpf.type':
-            'the harder-edged circuit, covering both filters. On FILTER 1 the same patch is clean and much politer.',
+            'the harder-edged circuit, covering both filters. On FILTER 2 the same patch is clean and much politer.',
           'hpf.peak': 'the high-pass is fully out of the way.',
         },
         listen:
-          'flip FILTER 1 and 2 on a held note. FILTER 2 fuzzes; FILTER 1 is round. Then turn VCO1 LEVEL down to hear the dirt go.',
+          'flip FILTER 1 and 2 on a held note. FILTER 1 fuzzes; FILTER 2 is round. Then turn VCO1 LEVEL down to hear the dirt go.',
       },
       {
         title: 'A small flick, not a sweep',
@@ -2342,7 +2342,7 @@ export const SOUNDS: SoundSpec[] = [
     ],
     context: {
       'lpf.type':
-        'FILTER 2 is where the dirt comes from. On FILTER 1 the same patch is clean and much politer.',
+        'FILTER 1 is where the dirt comes from. On FILTER 2 the same patch is clean and much politer.',
       'mix.vco1':
         'How hard the filter is driven. This is a distortion control as much as a level control.',
       'lpf.cutoff': 'How buzzy the bass sits. Low is a thud; past about 6 it turns harsh.',
@@ -2365,7 +2365,7 @@ export const SOUNDS: SoundSpec[] = [
       },
       {
         id: 'lpf.type',
-        try: 'Switch to FILTER 1',
+        try: 'Switch to FILTER 2',
         hear: 'The dirt goes. Useful for hearing how much of this sound is the filter circuit.',
       },
       {
@@ -2383,7 +2383,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['bass', 'rave', '00s'],
     level: 2,
     blurb: 'A snarling riff bass, badly detuned and driven until it fuzzes.',
-    how: 'Two sawtooths tuned far enough apart to fight each other, both run hard into FILTER 2 so the filter clips. A slow movement from the modulation generator keeps the tone shifting, so a repeated riff never sounds quite the same twice. The high-pass takes out the rumble that all that detuning creates.',
+    how: 'Two sawtooths tuned far enough apart to fight each other, both run hard into FILTER 1 so the filter clips. A slow movement from the modulation generator keeps the tone shifting, so a repeated riff never sounds quite the same twice. The high-pass takes out the rumble that all that detuning creates.',
     bpm: 132,
     riff: [
       [0, 40, 0.45],
@@ -2420,11 +2420,11 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Drive the filter and take the rumble out',
         module: 'filter',
-        why: 'Both levels near the top overload FILTER 2. The high-pass then removes the low beating from the detune, which stops the riff turning to mud.',
+        why: 'Both levels near the top overload FILTER 1. The high-pass then removes the low beating from the detune, which stops the riff turning to mud.',
         set: {
           'lpf.cutoff': 5,
           'lpf.peak': 6,
-          'lpf.type': '2',
+          'lpf.type': '1',
           'hpf.cutoff': 1.8,
           'hpf.peak': 2.4,
         },
@@ -2559,7 +2559,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'lpf.cutoff': 5.2,
           'lpf.peak': 6,
-          'lpf.type': '2',
+          'lpf.type': '1',
           'hpf.cutoff': 2.2,
           'hpf.peak': 4.6,
         },
@@ -2715,7 +2715,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'lpf.cutoff': 3.4,
           'lpf.peak': 7.4,
-          'lpf.type': '2',
+          'lpf.type': '1',
           'hpf.cutoff': 2,
         },
         notes: {
@@ -2860,7 +2860,7 @@ export const SOUNDS: SoundSpec[] = [
           'hpf.peak': 2.6,
           'lpf.cutoff': 6.2,
           'lpf.peak': 5.4,
-          'lpf.type': '1',
+          'lpf.type': '2',
         },
         notes: {
           'hpf.cutoff':
@@ -2973,7 +2973,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'lpf.cutoff': 3.4,
           'lpf.peak': 6.6,
-          'lpf.type': '2',
+          'lpf.type': '1',
           'hpf.cutoff': 1.4,
         },
         notes: {
@@ -2982,7 +2982,7 @@ export const SOUNDS: SoundSpec[] = [
           'lpf.peak':
             'PEAK is Korg’s word for resonance, the edge on the sweep. It also thins the low end, which is why the square is there.',
           'lpf.type':
-            'the grittier of the two circuits, covering both filters. FILTER 1 makes the same shape smoother and more polite.',
+            'the grittier of the two circuits, covering both filters. FILTER 2 makes the same shape smoother and more polite.',
           'hpf.cutoff': 'the high-pass trims only the lowest rumble.',
         },
         listen: 'a dark, slightly whistling note.',
@@ -3034,7 +3034,7 @@ export const SOUNDS: SoundSpec[] = [
       'lpf.peak':
         'The edge on the sweep. It also thins the low end, which is why the square is there.',
       'lpf.type':
-        'FILTER 2 for the grit. FILTER 1 makes the same shape sound smoother and more polite.',
+        'FILTER 1 for the grit. FILTER 2 makes the same shape sound smoother and more polite.',
     },
     tweaks: [
       {
@@ -3119,7 +3119,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'lpf.cutoff': 4.4,
           'lpf.peak': 4.8,
-          'lpf.type': '2',
+          'lpf.type': '1',
           'hpf.cutoff': 1.2,
         },
         notes: {
@@ -3161,7 +3161,7 @@ export const SOUNDS: SoundSpec[] = [
         'The interval feeding the ring modulator. At 0 it is a clean octave and the edge stays in tune with the note; move it and you get clashing metallic tones instead.',
       'lpf.cutoff':
         'How much of the metallic edge survives. Low keeps it as grit rather than clang.',
-      'lpf.type': 'FILTER 2 adds its own distortion on top of the ring modulation.',
+      'lpf.type': 'FILTER 1 adds its own distortion on top of the ring modulation.',
       'vco1.pw': 'Near 0 is a square. Any higher and the bass thins out quickly.',
     },
     tweaks: [
@@ -3190,7 +3190,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['bass', 'synth-pop', '70s'],
     level: 1,
     blurb: 'A clean, rounded bass with a short bloom on every note.',
-    how: 'The opposite approach to most bass patches here: nothing is driven hard. A triangle carries the weight, a square adds just enough edge to be heard, and FILTER 1 — the smoother circuit — keeps the whole thing polite. All the character is in a short, precise envelope.',
+    how: 'The opposite approach to most bass patches here: nothing is driven hard. A triangle carries the weight, a square adds just enough edge to be heard, and FILTER 2 — the smoother circuit — keeps the whole thing polite. All the character is in a short, precise envelope.',
     bpm: 116,
     riff: [
       [0, 40, 0.4],
@@ -3229,11 +3229,11 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'The smoother filter',
         module: 'filter',
-        why: 'FILTER 1 with modest resonance. This patch is about restraint, and the other circuit would add a dirt that does not belong here.',
+        why: 'FILTER 2 with modest resonance. This patch is about restraint, and the other circuit would add a dirt that does not belong here.',
         set: {
           'lpf.cutoff': 4.4,
           'lpf.peak': 3.4,
-          'lpf.type': '1',
+          'lpf.type': '2',
           'hpf.cutoff': 0,
           'hpf.peak': 0,
         },
@@ -3242,7 +3242,7 @@ export const SOUNDS: SoundSpec[] = [
             'the low-pass removes what is above 399 Hz. This patch lives fairly low; raise it and it turns into an ordinary buzzy bass.',
           'lpf.peak': 'PEAK is Korg’s word for resonance, a small boost at the cutoff.',
           'lpf.type':
-            'the smoother of the two circuits, covering both filters. On FILTER 2 the patch loses its cleanness.',
+            'the smoother of the two circuits, covering both filters. On FILTER 1 the patch loses its cleanness.',
           'hpf.peak': 'the high-pass is fully out of the way.',
         },
         listen: 'a warm, rounded bass with the square’s edge softened.',
@@ -3296,7 +3296,7 @@ export const SOUNDS: SoundSpec[] = [
       'lpmod.eg2': 'The small bloom at the start of each note.',
       'eg2.sustain':
         'Where the note settles after the bloom. This is what gives the line its evenness.',
-      'lpf.type': 'FILTER 1 is the point. On FILTER 2 the same patch loses its cleanness.',
+      'lpf.type': 'FILTER 2 is the point. On FILTER 1 the same patch loses its cleanness.',
     },
     tweaks: [
       {
@@ -3306,7 +3306,7 @@ export const SOUNDS: SoundSpec[] = [
       },
       {
         id: 'lpf.type',
-        try: 'Switch to FILTER 2',
+        try: 'Switch to FILTER 1',
         hear: 'A grit arrives that this style does not want — useful for hearing what the switch does.',
       },
       {
@@ -3358,11 +3358,11 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Dirty filter',
         module: 'filter',
-        why: 'FILTER 2 with the cutoff part closed and a good deal of resonance. The high-pass stops the bottom from thumping each time the gate opens.',
+        why: 'FILTER 1 with the cutoff part closed and a good deal of resonance. The high-pass stops the bottom from thumping each time the gate opens.',
         set: {
           'lpf.cutoff': 4,
           'lpf.peak': 6.4,
-          'lpf.type': '2',
+          'lpf.type': '1',
           'hpf.cutoff': 1.6,
           'hpf.peak': 3,
         },
@@ -3496,7 +3496,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'lpf.cutoff': 2.6,
           'lpf.peak': 1.8,
-          'lpf.type': '1',
+          'lpf.type': '2',
           'hpf.cutoff': 0,
           'hpf.peak': 0,
         },
@@ -3626,7 +3626,7 @@ export const SOUNDS: SoundSpec[] = [
           'hpf.peak': 3.4,
           'lpf.cutoff': 5,
           'lpf.peak': 5.5,
-          'lpf.type': '2',
+          'lpf.type': '1',
         },
         notes: {
           'hpf.cutoff':
@@ -3715,7 +3715,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['seq', 'acid', '80s'],
     level: 2,
     blurb: 'A squelchy line where every note slides into the next.',
-    how: 'The sliding is the point. Portamento is set long enough that notes never quite arrive before the next one starts, and the filter is closed with a fair amount of resonance so each note squelches as the envelope opens it. FILTER 1 keeps it rubbery rather than screaming.',
+    how: 'The sliding is the point. Portamento is set long enough that notes never quite arrive before the next one starts, and the filter is closed with a fair amount of resonance so each note squelches as the envelope opens it. FILTER 2 keeps it rubbery rather than screaming.',
     bpm: 125,
     riff: [
       [0, 40, 0.22],
@@ -3749,11 +3749,11 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Closed and resonant',
         module: 'filter',
-        why: 'A low cutoff with enough resonance to squelch. FILTER 1 is the rounder circuit, which keeps this on the rubbery side.',
+        why: 'A low cutoff with enough resonance to squelch. FILTER 2 is the rounder circuit, which keeps this on the rubbery side.',
         set: {
           'lpf.cutoff': 3.4,
           'lpf.peak': 7.2,
-          'lpf.type': '1',
+          'lpf.type': '2',
           'hpf.cutoff': 1,
         },
         notes: {
@@ -3761,7 +3761,7 @@ export const SOUNDS: SoundSpec[] = [
           'lpf.peak':
             'PEAK is Korg’s word for resonance, the squelch. Around 7 is rubbery; above 9 the filter starts to whistle over the line.',
           'lpf.type':
-            'the rounder of the two circuits, covering both filters. FILTER 2 gives a harsher squelch.',
+            'the rounder of the two circuits, covering both filters. FILTER 1 gives a harsher squelch.',
           'hpf.cutoff': 'the high-pass trims only sub rumble.',
         },
         listen: 'a dark, whistling note.',
@@ -3814,7 +3814,7 @@ export const SOUNDS: SoundSpec[] = [
       'lpmod.eg2': 'How far the filter opens on each note.',
       'eg2.decay':
         'How long the squelch lasts. Short is percussive, long turns each note into a sweep.',
-      'lpf.type': 'FILTER 1 for a round squelch, FILTER 2 for a harsher one.',
+      'lpf.type': 'FILTER 2 for a round squelch, FILTER 1 for a harsher one.',
     },
     tweaks: [
       {
@@ -3829,7 +3829,7 @@ export const SOUNDS: SoundSpec[] = [
       },
       {
         id: 'lpf.type',
-        try: 'Switch to FILTER 2',
+        try: 'Switch to FILTER 1',
         hear: 'Harder and dirtier. The same line moves from Chicago towards modern techno.',
       },
     ],
@@ -3877,7 +3877,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'lpf.cutoff': 3.2,
           'lpf.peak': 7,
-          'lpf.type': '2',
+          'lpf.type': '1',
           'hpf.cutoff': 1.4,
         },
         notes: {
@@ -4019,7 +4019,7 @@ export const SOUNDS: SoundSpec[] = [
           'hpf.peak': 2.4,
           'lpf.cutoff': 4.2,
           'lpf.peak': 5,
-          'lpf.type': '2',
+          'lpf.type': '1',
         },
         notes: {
           'hpf.cutoff':
@@ -4106,7 +4106,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['lead', 'electronic', '10s'],
     level: 2,
     blurb: 'A thin, nervous lead that slides between notes and never quite sits still.',
-    how: 'Two narrow pulses a hair apart give a reedy tone with a slow beat in it. The high-pass takes the body out so the line sits above a track rather than in it, and FILTER 2 adds an edge. What makes it restless is two very slow movements that have nothing to do with the notes: a fraction of a semitone of drift on the pitch, and a slow rise and fall of the low-pass. Portamento slurs every note into the next.',
+    how: 'Two narrow pulses a hair apart give a reedy tone with a slow beat in it. The high-pass takes the body out so the line sits above a track rather than in it, and FILTER 1 adds an edge. What makes it restless is two very slow movements that have nothing to do with the notes: a fraction of a semitone of drift on the pitch, and a slow rise and fall of the low-pass. Portamento slurs every note into the next.',
     bpm: 92,
     riff: [
       [0, 64, 0.9],
@@ -4155,7 +4155,7 @@ export const SOUNDS: SoundSpec[] = [
           'hpf.peak': 3,
           'lpf.cutoff': 5.2,
           'lpf.peak': 5.4,
-          'lpf.type': '2',
+          'lpf.type': '1',
         },
         notes: {
           'hpf.cutoff':
@@ -4168,7 +4168,7 @@ export const SOUNDS: SoundSpec[] = [
             'the harder of the two circuits, and it switches both filters. It gives the top an edge.',
         },
         listen:
-          'the tone going from buzzy to narrow and vocal. Flip between FILTER 1 and FILTER 2 on a held note to hear the edge come and go.',
+          'the tone going from buzzy to narrow and vocal. Flip between FILTER 2 and FILTER 1 on a held note to hear the edge come and go.',
       },
       {
         title: 'Soft front, long tail',
@@ -4256,7 +4256,7 @@ export const SOUNDS: SoundSpec[] = [
       },
       {
         id: 'lpf.type',
-        try: 'Switch to FILTER 1',
+        try: 'Switch to FILTER 2',
         hear: 'Rounder and politer: the same line with the edge sanded off.',
       },
       {
@@ -4342,7 +4342,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'lpf.cutoff': 4.6,
           'lpf.peak': 2.6,
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpmod.eg2': 3.4,
           'hpf.cutoff': 1.8,
         },
@@ -4422,7 +4422,7 @@ export const SOUNDS: SoundSpec[] = [
     level: 2,
     blurb:
       'A hard, wiry lead with two oscillators pulled far enough apart to grind against each other.',
-    how: 'Both oscillators run at almost full level into FILTER 2, which distorts as it is driven — that is where the grit comes from rather than from any effect. They are detuned by well over a semitone, so instead of a pleasant chorus you get a fast, sour beating. The high-pass takes the bottom out and a fair amount of PEAK on the low-pass gives the midrange its nasal bite.',
+    how: 'Both oscillators run at almost full level into FILTER 1, which distorts as it is driven — that is where the grit comes from rather than from any effect. They are detuned by well over a semitone, so instead of a pleasant chorus you get a fast, sour beating. The high-pass takes the bottom out and a fair amount of PEAK on the low-pass gives the midrange its nasal bite.',
     bpm: 84,
     riff: [
       [0, 58, 1.4],
@@ -4459,13 +4459,13 @@ export const SOUNDS: SoundSpec[] = [
           'a fast, sour beating on every note. Set PITCH to 0 and hear it go clean and still.',
       },
       {
-        title: 'Drive FILTER 2',
+        title: 'Drive FILTER 1',
         module: 'filter',
-        why: 'The low-pass closes to the midrange and FILTER 2 is driven hard by the loud mixer, so the grit comes from the filter itself rather than from an effect.',
+        why: 'The low-pass closes to the midrange and FILTER 1 is driven hard by the loud mixer, so the grit comes from the filter itself rather than from an effect.',
         set: {
           'lpf.cutoff': 4.8,
           'lpf.peak': 7,
-          'lpf.type': '2',
+          'lpf.type': '1',
         },
         notes: {
           'lpf.cutoff':
@@ -4473,10 +4473,10 @@ export const SOUNDS: SoundSpec[] = [
           'lpf.peak':
             'PEAK is Korg’s word for resonance, a boost at the cutoff. At 7 it gives the midrange a nasal bite; past 8 it starts to whistle over the note.',
           'lpf.type':
-            'the more aggressive circuit. It overloads sooner than FILTER 1, and with both oscillators near full it answers with distortion.',
+            'the more aggressive circuit. It overloads sooner than FILTER 2, and with both oscillators near full it answers with distortion.',
         },
         listen:
-          'flip to FILTER 1 on a held note. The patch stays loud but goes clean; back on FILTER 2 the grit returns.',
+          'flip to FILTER 2 on a held note. The patch stays loud but goes clean; back on FILTER 1 the grit returns.',
       },
       {
         title: 'Take the bottom out',
@@ -4523,7 +4523,7 @@ export const SOUNDS: SoundSpec[] = [
     context: {
       'vco2.pitch':
         'The sourness. Around 0.6 is a fast grinding beat; pull it back under 0.2 and the lead turns sweet.',
-      'lpf.type': 'FILTER 2 is doing the distorting. On FILTER 1 the same patch is loud but clean.',
+      'lpf.type': 'FILTER 1 is doing the distorting. On FILTER 2 the same patch is loud but clean.',
       'lpf.peak':
         'The nasal bite. Past 8 the resonance starts to whistle over the top of the note.',
       'hpf.cutoff':
@@ -4546,7 +4546,7 @@ export const SOUNDS: SoundSpec[] = [
       },
       {
         id: 'lpf.type',
-        try: 'Switch to FILTER 1',
+        try: 'Switch to FILTER 2',
         hear: 'Same notes, no dirt — you can hear exactly what the circuit was adding.',
       },
       {
@@ -4605,7 +4605,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'lpf.cutoff': 7,
           'lpf.peak': 3.4,
-          'lpf.type': '1',
+          'lpf.type': '2',
           'hpf.cutoff': 2.6,
           'hpf.peak': 1.5,
         },
@@ -4754,7 +4754,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'lpf.cutoff': 6.4,
           'lpf.peak': 3.6,
-          'lpf.type': '1',
+          'lpf.type': '2',
           'hpf.cutoff': 1.4,
         },
         notes: {
@@ -4901,7 +4901,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'lpf.cutoff': 6.8,
           'lpf.peak': 2.4,
-          'lpf.type': '1',
+          'lpf.type': '2',
           'hpf.cutoff': 1.6,
         },
         notes: {
@@ -5051,7 +5051,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'lpf.cutoff': 7.2,
           'lpf.peak': 3,
-          'lpf.type': '1',
+          'lpf.type': '2',
           'hpf.cutoff': 1.8,
         },
         notes: {
@@ -5197,7 +5197,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'lpf.cutoff': 3.4,
           'lpf.peak': 4,
-          'lpf.type': '1',
+          'lpf.type': '2',
           'hpf.cutoff': 2.4,
           'hpf.peak': 1.5,
         },
@@ -5282,7 +5282,7 @@ export const SOUNDS: SoundSpec[] = [
       },
       {
         id: 'lpf.type',
-        try: 'Switch to FILTER 2',
+        try: 'Switch to FILTER 1',
         hear: 'A harder, more aggressive section with some dirt on the loud chords.',
       },
     ],
@@ -5371,7 +5371,7 @@ export const SOUNDS: SoundSpec[] = [
           'hpf.peak': 2,
           'lpf.cutoff': 7.4,
           'lpf.peak': 2,
-          'lpf.type': '1',
+          'lpf.type': '2',
         },
         notes: {
           'hpf.cutoff':
@@ -5496,7 +5496,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'lpf.cutoff': 5.4,
           'lpf.peak': 3.6,
-          'lpf.type': '1',
+          'lpf.type': '2',
           'hpf.cutoff': 3.4,
           'hpf.peak': 2.4,
         },
@@ -5640,7 +5640,7 @@ export const SOUNDS: SoundSpec[] = [
           'hpf.peak': 3.4,
           'lpf.cutoff': 3.6,
           'lpf.peak': 4.6,
-          'lpf.type': '1',
+          'lpf.type': '2',
         },
         notes: {
           'hpf.cutoff':
@@ -5799,7 +5799,7 @@ export const SOUNDS: SoundSpec[] = [
           'hpf.peak': 4,
           'lpf.cutoff': 4.6,
           'lpf.peak': 5,
-          'lpf.type': '1',
+          'lpf.type': '2',
         },
         notes: {
           'hpf.cutoff':
@@ -5937,7 +5937,7 @@ export const SOUNDS: SoundSpec[] = [
           'hpf.peak': 6,
           'lpf.cutoff': 5.6,
           'lpf.peak': 5.4,
-          'lpf.type': '1',
+          'lpf.type': '2',
         },
         notes: {
           'hpf.cutoff':
@@ -6093,7 +6093,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'lpf.cutoff': 3.8,
           'lpf.peak': 9.4,
-          'lpf.type': '1',
+          'lpf.type': '2',
           'hpf.cutoff': 2.4,
         },
         notes: {
@@ -6195,7 +6195,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['perc', 'techno', '00s'],
     level: 1,
     blurb: 'A short, hard kick with a click on the front and a flat, driven body.',
-    how: 'The oscillator is the drum here, not the filter. A triangle an octave down gives the weight, a fast sweep of the low-pass puts the click on the front, and FILTER 2 — the dirtier of the two circuits — saturates the body rather than filtering it politely. The HOLD stage keeps the hit at full level for a moment before it collapses, which is what makes a techno kick sound solid rather than plucked.',
+    how: 'The oscillator is the drum here, not the filter. A triangle an octave down gives the weight, a fast sweep of the low-pass puts the click on the front, and FILTER 1 — the dirtier of the two circuits — saturates the body rather than filtering it politely. The HOLD stage keeps the hit at full level for a moment before it collapses, which is what makes a techno kick sound solid rather than plucked.',
     bpm: 140,
     riff: [
       [0, 48, 0.25],
@@ -6225,13 +6225,13 @@ export const SOUNDS: SoundSpec[] = [
           'a low, soft hum while the key is held. It is not a drum yet; the envelope comes later.',
       },
       {
-        title: 'Drive it through FILTER 2',
+        title: 'Drive it through FILTER 1',
         module: 'filter',
-        why: 'FILTER 2 saturates the body rather than filtering it politely. With the cutoff low and the level high, the triangle leaves the filter squared off at the edges, which is the hardness.',
+        why: 'FILTER 1 saturates the body rather than filtering it politely. With the cutoff low and the level high, the triangle leaves the filter squared off at the edges, which is the hardness.',
         set: {
           'lpf.cutoff': 3.4,
           'lpf.peak': 5.8,
-          'lpf.type': '2',
+          'lpf.type': '1',
           'hpf.cutoff': 1,
           'hpf.peak': 0,
         },
@@ -6240,12 +6240,12 @@ export const SOUNDS: SoundSpec[] = [
             'the low-pass filter cuts highs above about 200 Hz. It sets the pitch centre of the kick and how hard it drives; raise it and the drum gets buzzier and less solid.',
           'lpf.peak': 'PEAK is Korg’s word for resonance, a boost at the cutoff.',
           'lpf.type':
-            'the dirtier circuit, and where the distortion comes from. On FILTER 1 the same patch is a clean, polite kick.',
+            'the dirtier circuit, and where the distortion comes from. On FILTER 2 the same patch is a clean, polite kick.',
           'hpf.peak':
             'the high-pass filter tightens the very bottom so kicks do not smear together at speed.',
         },
         listen:
-          'the hum getting thicker and slightly distorted. Flip to FILTER 1 to hear it clean up.',
+          'the hum getting thicker and slightly distorted. Flip to FILTER 2 to hear it clean up.',
       },
       {
         title: 'Put a click on the front',
@@ -6289,7 +6289,7 @@ export const SOUNDS: SoundSpec[] = [
       'lpf.cutoff':
         'The pitch centre of the kick and how hard it drives. Raise it and the drum gets buzzier and less solid.',
       'lpf.type':
-        'FILTER 2 is where the distortion comes from. On FILTER 1 the same patch is a clean, polite kick.',
+        'FILTER 1 is where the distortion comes from. On FILTER 2 the same patch is a clean, polite kick.',
       'lpmod.eg2': 'The click on the front. Turn it off and the kick sounds muffled.',
       'eg2.hold':
         'How long the body stays at full level before it falls. This is what separates a techno kick from a plucked bass note.',
@@ -6305,7 +6305,7 @@ export const SOUNDS: SoundSpec[] = [
       },
       {
         id: 'lpf.type',
-        try: 'Switch to FILTER 1',
+        try: 'Switch to FILTER 2',
         hear: 'The distortion backs off and the same kick turns clean and round — house rather than techno.',
       },
       {
@@ -6328,7 +6328,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['perc', 'industrial', '80s'],
     level: 2,
     blurb: 'A hard, tuneless clang, like something heavy being struck.',
-    how: 'The RING position on Oscillator 2’s waveform switch multiplies the two oscillators together instead of adding them. What comes out is the sum and difference of their frequencies, which do not line up as harmonics, so the ear hears metal rather than a note. The high-pass takes the body away so it reads as a strike, and FILTER 2 adds the dirt.',
+    how: 'The RING position on Oscillator 2’s waveform switch multiplies the two oscillators together instead of adding them. What comes out is the sum and difference of their frequencies, which do not line up as harmonics, so the ear hears metal rather than a note. The high-pass takes the body away so it reads as a strike, and FILTER 1 adds the dirt.',
     bpm: 108,
     riff: [
       [0, 48, 0.25],
@@ -6379,13 +6379,13 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Take the body out and dirty it',
         module: 'filter',
-        why: 'The high-pass removes the weight that would make this a bass note, and FILTER 2 saturates the clang so it sounds hit rather than played.',
+        why: 'The high-pass removes the weight that would make this a bass note, and FILTER 1 saturates the clang so it sounds hit rather than played.',
         set: {
           'hpf.cutoff': 4.4,
           'hpf.peak': 4,
           'lpf.cutoff': 8,
           'lpf.peak': 3.6,
-          'lpf.type': '2',
+          'lpf.type': '1',
         },
         notes: {
           'hpf.cutoff':
@@ -6393,7 +6393,7 @@ export const SOUNDS: SoundSpec[] = [
           'lpf.peak':
             'the low-pass filter opens above where it started, keeping the bright top of the clang.',
           'lpf.type':
-            'the dirtier circuit. FILTER 1 gives the same hit clean, which sounds far more polite.',
+            'the dirtier circuit. FILTER 2 gives the same hit clean, which sounds far more polite.',
         },
         listen:
           'the clang losing its bottom and gaining grit. Sweep the high-pass CUTOFF to change the size of the object.',
@@ -6432,7 +6432,7 @@ export const SOUNDS: SoundSpec[] = [
       'hpf.cutoff': 'How heavy the object is. Low sounds like a girder, high like a sheet of tin.',
       'eg2.decay': 'How long it rings. Short is a hammer on an anvil; long is a bin lid.',
       'lpf.type':
-        'FILTER 2 is doing the damage. FILTER 1 gives the same hit clean, which sounds far more polite.',
+        'FILTER 1 is doing the damage. FILTER 2 gives the same hit clean, which sounds far more polite.',
     },
     tweaks: [
       {
@@ -6505,7 +6505,7 @@ export const SOUNDS: SoundSpec[] = [
           'hpf.peak': 2.4,
           'lpf.cutoff': 9.4,
           'lpf.peak': 1.5,
-          'lpf.type': '2',
+          'lpf.type': '1',
         },
         notes: {
           'hpf.cutoff':
@@ -6612,7 +6612,7 @@ export const SOUNDS: SoundSpec[] = [
           'hpf.peak': 7.2,
           'lpf.cutoff': 9.4,
           'lpf.peak': 2.8,
-          'lpf.type': '1',
+          'lpf.type': '2',
         },
         notes: {
           'hpf.cutoff':
@@ -6766,7 +6766,7 @@ export const SOUNDS: SoundSpec[] = [
           'hpf.peak': 3.4,
           'lpf.cutoff': 7.6,
           'lpf.peak': 4.8,
-          'lpf.type': '2',
+          'lpf.type': '1',
         },
         notes: {
           'hpf.cutoff':
@@ -6882,7 +6882,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'lpf.cutoff': 4.6,
           'lpf.peak': 4.2,
-          'lpf.type': '1',
+          'lpf.type': '2',
           'hpf.cutoff': 0.8,
           'hpf.peak': 0,
         },
@@ -7027,7 +7027,7 @@ export const SOUNDS: SoundSpec[] = [
           'hpf.peak': 5.6,
           'lpf.cutoff': 7,
           'lpf.peak': 7.4,
-          'lpf.type': '2',
+          'lpf.type': '1',
         },
         notes: {
           'hpf.cutoff':
@@ -7098,7 +7098,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['fx', 'games', '80s'],
     level: 2,
     blurb: 'A hard crack with a low thump behind it.',
-    how: 'A gunshot is a crack and a thump arriving together. The noise generator supplies both, and the trick is the filter: envelope 2 throws the cutoff wide open for the first few milliseconds and drops it several octaves as it falls, so the sound starts as a bright crack and ends as a low thud. FILTER 2 saturates the front of it, which is what stops it sounding like a polite burst of static.',
+    how: 'A gunshot is a crack and a thump arriving together. The noise generator supplies both, and the trick is the filter: envelope 2 throws the cutoff wide open for the first few milliseconds and drops it several octaves as it falls, so the sound starts as a bright crack and ends as a low thud. FILTER 1 saturates the front of it, which is what stops it sounding like a polite burst of static.',
     bpm: 90,
     riff: [
       [0, 60, 0.2],
@@ -7127,11 +7127,11 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Start low and dirty',
         module: 'filter',
-        why: 'The cutoff rests low, so that is where the sound ends up. FILTER 2 and a fair amount of PEAK give the report its body.',
+        why: 'The cutoff rests low, so that is where the sound ends up. FILTER 1 and a fair amount of PEAK give the report its body.',
         set: {
           'lpf.cutoff': 2.6,
           'lpf.peak': 6.4,
-          'lpf.type': '2',
+          'lpf.type': '1',
           'hpf.cutoff': 0.6,
           'hpf.peak': 0,
         },
@@ -7255,7 +7255,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'lpf.cutoff': 8,
           'lpf.peak': 3.2,
-          'lpf.type': '2',
+          'lpf.type': '1',
           'hpf.cutoff': 3.4,
           'hpf.peak': 2.6,
         },
@@ -7376,7 +7376,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'lpf.cutoff': 7,
           'lpf.peak': 5.4,
-          'lpf.type': '2',
+          'lpf.type': '1',
           'hpf.cutoff': 3.2,
           'hpf.peak': 2,
         },
@@ -7513,7 +7513,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'lpf.cutoff': 6.4,
           'lpf.peak': 9.6,
-          'lpf.type': '1',
+          'lpf.type': '2',
           'hpf.cutoff': 3.6,
           'hpf.peak': 1.5,
         },
@@ -7626,7 +7626,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['fx', 'sci-fi', '70s'],
     level: 2,
     blurb: 'A low mechanical chug with loose rattle over the top.',
-    how: 'Two things make an engine: a regular thump, and a rattle that is not regular at all. The thump comes from the modulation generator shaking the pitch at about twelve cycles a second — too fast to hear as separate notes, slow enough to hear as a chug. The rattle comes from noise patched in through the side, which never lines up with the chug. FILTER 2 keeps the whole thing dirty.',
+    how: 'Two things make an engine: a regular thump, and a rattle that is not regular at all. The thump comes from the modulation generator shaking the pitch at about twelve cycles a second — too fast to hear as separate notes, slow enough to hear as a chug. The rattle comes from noise patched in through the side, which never lines up with the chug. FILTER 1 keeps the whole thing dirty.',
     bpm: 60,
     riff: [
       [0, 29, 3.8],
@@ -7687,11 +7687,11 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Keep it dark and dirty',
         module: 'filter',
-        why: 'The low-pass sits low so most of the noise is buried and only the rumble comes through. FILTER 2 saturates as the chug peaks, which adds the knock.',
+        why: 'The low-pass sits low so most of the noise is buried and only the rumble comes through. FILTER 1 saturates as the chug peaks, which adds the knock.',
         set: {
           'lpf.cutoff': 3.4,
           'lpf.peak': 5,
-          'lpf.type': '2',
+          'lpf.type': '1',
           'hpf.cutoff': 0,
           'hpf.peak': 0,
         },
@@ -7804,7 +7804,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'lpf.cutoff': 5.8,
           'lpf.peak': 3.6,
-          'lpf.type': '1',
+          'lpf.type': '2',
           'hpf.cutoff': 1,
           'hpf.peak': 0,
         },
@@ -7962,7 +7962,7 @@ export const SOUNDS: SoundSpec[] = [
           'hpf.peak': 7.4,
           'lpf.cutoff': 7.2,
           'lpf.peak': 6.4,
-          'lpf.type': '2',
+          'lpf.type': '1',
         },
         notes: {
           'hpf.cutoff':
@@ -8057,7 +8057,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['pluck', 'pop', '80s'],
     level: 1,
     blurb: 'A short, woody pluck that stops dead, for lines that need to stay out of the way.',
-    how: 'Everything here is in the envelope. Envelope 2 opens the amplifier and the low-pass together, with no sustain and a decay of about a tenth of a second, so the note is over before you have let the key go. The high-pass takes the body out so the pluck reads as wood rather than as a bass note, and FILTER 1 keeps it rounded. A touch of PEAK gives each pluck a pitch of its own on the front.',
+    how: 'Everything here is in the envelope. Envelope 2 opens the amplifier and the low-pass together, with no sustain and a decay of about a tenth of a second, so the note is over before you have let the key go. The high-pass takes the body out so the pluck reads as wood rather than as a bass note, and FILTER 2 keeps it rounded. A touch of PEAK gives each pluck a pitch of its own on the front.',
     bpm: 116,
     riff: [
       [0, 64, 0.25],
@@ -8102,7 +8102,7 @@ export const SOUNDS: SoundSpec[] = [
           'hpf.peak': 2.5,
           'lpf.cutoff': 4.6,
           'lpf.peak': 4.8,
-          'lpf.type': '1',
+          'lpf.type': '2',
         },
         notes: {
           'hpf.cutoff':
@@ -8233,7 +8233,7 @@ export const SOUNDS: SoundSpec[] = [
           'hpf.peak': 3.4,
           'lpf.cutoff': 5.4,
           'lpf.peak': 4.4,
-          'lpf.type': '1',
+          'lpf.type': '2',
         },
         notes: {
           'hpf.cutoff':
@@ -8379,7 +8379,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'lpf.cutoff': 5.4,
           'lpf.peak': 1,
-          'lpf.type': '1',
+          'lpf.type': '2',
           'hpf.cutoff': 1.5,
           'hpf.peak': 0,
         },
@@ -8538,7 +8538,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'hpf.cutoff': 3.2,
           'hpf.peak': 9.2,
-          'lpf.type': '1',
+          'lpf.type': '2',
         },
         notes: {
           'hpf.cutoff':
@@ -8744,7 +8744,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'lpf.cutoff': 4.6,
           'lpf.peak': 1,
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpmod.eg2': 5.6,
           'hpf.cutoff': 1.5,
           'hpf.peak': 0,
@@ -8868,7 +8868,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'lpf.cutoff': 4.4,
           'lpf.peak': 2,
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpmod.eg2': 4.4,
         },
         notes: {
@@ -9015,7 +9015,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'lpf.cutoff': 4.8,
           'lpf.peak': 0.5,
-          'lpf.type': '1',
+          'lpf.type': '2',
           'hpf.cutoff': 3,
           'hpf.peak': 0,
         },
@@ -9177,7 +9177,7 @@ export const SOUNDS: SoundSpec[] = [
           'hpf.peak': 3,
           'lpf.cutoff': 7.6,
           'lpf.peak': 1,
-          'lpf.type': '1',
+          'lpf.type': '2',
         },
         notes: {
           'hpf.cutoff':
@@ -9337,7 +9337,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'lpf.cutoff': 3,
           'lpf.peak': 7.8,
-          'lpf.type': '1',
+          'lpf.type': '2',
           'hpf.cutoff': 2.8,
           'hpf.peak': 0,
         },
@@ -9516,7 +9516,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'lpf.cutoff': 4.6,
           'lpf.peak': 3.5,
-          'lpf.type': '1',
+          'lpf.type': '2',
           'hpf.cutoff': 2,
           'hpf.peak': 2,
         },
@@ -9646,7 +9646,7 @@ export const SOUNDS: SoundSpec[] = [
     level: 3,
     blurb:
       'A reedy solo voice with grit in the body, where the vibrato only arrives once a note has been held.',
-    how: 'A sawtooth and a narrow pulse a few cents apart give the two-tone rasp of a reed. Both mixer levels are high and FILTER 2 is selected, so the filter input is driven into distortion — that is the grit. The high-pass takes the weight out from below and the low-pass leaves a resonant peak around the middle of the range, which is where a saxophone body resonates. Three cables handle the vibrato: the modulation generator goes through the patch-panel VCA, envelope 1 opens that VCA half a second after each note starts, and the VCA output goes to TOTAL, where it takes the modulation generator’s place at the MG/T.EXT knobs. Short notes stay plain; long ones start to waver.',
+    how: 'A sawtooth and a narrow pulse a few cents apart give the two-tone rasp of a reed. Both mixer levels are high and FILTER 1 is selected, so the filter input is driven into distortion — that is the grit. The high-pass takes the weight out from below and the low-pass leaves a resonant peak around the middle of the range, which is where a saxophone body resonates. Three cables handle the vibrato: the modulation generator goes through the patch-panel VCA, envelope 1 opens that VCA half a second after each note starts, and the VCA output goes to TOTAL, where it takes the modulation generator’s place at the MG/T.EXT knobs. Short notes stay plain; long ones start to waver.',
     bpm: 92,
     riff: [
       [0, 58, 1.15],
@@ -9686,9 +9686,9 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Drive the filters and squeeze a band out',
         module: 'filter',
-        why: 'The filters squeeze the tone into a band and FILTER 2 roughs it up. EG2/EXT (LPF mod) 1.8.',
+        why: 'The filters squeeze the tone into a band and FILTER 1 roughs it up. EG2/EXT (LPF mod) 1.8.',
         set: {
-          'lpf.type': '2',
+          'lpf.type': '1',
           'hpf.cutoff': 4.1,
           'hpf.peak': 3,
           'lpf.cutoff': 6.3,
@@ -9782,7 +9782,7 @@ export const SOUNDS: SoundSpec[] = [
     ],
     context: {
       'lpf.type':
-        'FILTER 2 is where the grit comes from: it distorts sooner, and both mixer levels are high enough to make it do so.',
+        'FILTER 1 is where the grit comes from: it distorts sooner, and both mixer levels are high enough to make it do so.',
       'lpf.cutoff':
         'The top of the band and the main tone control. Down towards 5 gives a soft, low-register subtone; up past 7 gives a hard, honking top.',
       'lpf.peak':
@@ -9818,7 +9818,7 @@ export const SOUNDS: SoundSpec[] = [
       },
       {
         id: 'lpf.type',
-        try: 'Switch to FILTER 1',
+        try: 'Switch to FILTER 2',
         hear: 'The grit backs off and the tone turns polite — closer to a soft alto than a driven tenor.',
       },
     ],
@@ -9873,7 +9873,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'The filters take out the weight a sawtooth has and a trumpet has not, and close the top so the note has somewhere to open to.',
         set: {
-          'lpf.type': '1',
+          'lpf.type': '2',
           'hpf.cutoff': 3.2,
           'hpf.peak': 2,
           'lpf.cutoff': 5.6,
@@ -10018,7 +10018,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'The low-pass filter (LPF: it removes everything above its cutoff) keeps the upper odd harmonics down, which is what makes the low register woody rather than buzzy.',
         set: {
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpf.cutoff': 5.5,
           'lpf.peak': 2.2,
           'hpf.cutoff': 2.2,
@@ -10181,7 +10181,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'The low-pass filter (LPF) closes in from above. With both filters used together there is a narrow band left, with an emphasis at each end: a formant peak no single filter can make.',
         set: {
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpf.cutoff': 7.1,
           'lpf.peak': 4.2,
         },
@@ -10335,7 +10335,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'Both filters close in to leave a narrow band, which makes the tone read as a pipe rather than an oscillator. EG2/EXT (LPF mod) 0.8.',
         set: {
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpf.cutoff': 6,
           'lpf.peak': 3.5,
           'hpf.cutoff': 3,
@@ -10521,7 +10521,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'lpf.cutoff': 2.3,
           'lpf.peak': 5,
-          'lpf.type': '1',
+          'lpf.type': '2',
         },
         notes: {
           'lpf.cutoff':
@@ -10660,7 +10660,7 @@ export const SOUNDS: SoundSpec[] = [
           'hpf.peak': 7,
           'lpf.cutoff': 4.4,
           'lpf.peak': 6.5,
-          'lpf.type': '2',
+          'lpf.type': '1',
         },
         notes: {
           'hpf.cutoff':
@@ -10815,7 +10815,7 @@ export const SOUNDS: SoundSpec[] = [
           'hpf.peak': 6,
           'lpf.cutoff': 5.2,
           'lpf.peak': 7,
-          'lpf.type': '2',
+          'lpf.type': '1',
         },
         notes: {
           'hpf.cutoff':
@@ -10969,7 +10969,7 @@ export const SOUNDS: SoundSpec[] = [
           'hpf.peak': 8,
           'lpf.cutoff': 6,
           'lpf.peak': 8.5,
-          'lpf.type': '2',
+          'lpf.type': '1',
         },
         notes: {
           'hpf.cutoff':
@@ -11123,7 +11123,7 @@ export const SOUNDS: SoundSpec[] = [
           'hpf.peak': 8.8,
           'lpf.cutoff': 8.6,
           'lpf.peak': 8,
-          'lpf.type': '2',
+          'lpf.type': '1',
         },
         notes: {
           'hpf.cutoff':
@@ -11257,7 +11257,7 @@ export const SOUNDS: SoundSpec[] = [
           'hpf.peak': 6,
           'lpf.cutoff': 10,
           'lpf.peak': 2,
-          'lpf.type': '2',
+          'lpf.type': '1',
         },
         notes: {
           'hpf.cutoff':
@@ -11397,7 +11397,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'lpf.cutoff': 5,
           'lpf.peak': 2,
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpmod.eg2': 6.5,
           'hpf.cutoff': 2.4,
           'hpf.peak': 0,
@@ -11545,7 +11545,7 @@ export const SOUNDS: SoundSpec[] = [
           'hpf.peak': 1,
           'lpf.cutoff': 4.4,
           'lpf.peak': 2,
-          'lpf.type': '1',
+          'lpf.type': '2',
         },
         notes: {
           'hpf.cutoff':
@@ -11691,7 +11691,7 @@ export const SOUNDS: SoundSpec[] = [
           'hpf.peak': 0,
           'lpf.cutoff': 5.4,
           'lpf.peak': 2.5,
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpmod.eg2': 5.5,
         },
         notes: {
@@ -11848,7 +11848,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'lpf.cutoff': 6,
           'lpf.peak': 1,
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpmod.eg2': 2,
           'hpf.cutoff': 2,
           'hpf.peak': 0,
@@ -11977,7 +11977,7 @@ export const SOUNDS: SoundSpec[] = [
           'hpf.peak': 5,
           'lpf.cutoff': 6.2,
           'lpf.peak': 4.5,
-          'lpf.type': '1',
+          'lpf.type': '2',
         },
         notes: {
           'hpf.cutoff':
@@ -12127,7 +12127,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'lpf.cutoff': 6.2,
           'lpf.peak': 2,
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpmod.eg2': 2,
           'hpf.cutoff': 3,
           'hpf.peak': 0,
@@ -12136,7 +12136,7 @@ export const SOUNDS: SoundSpec[] = [
           'lpf.cutoff':
             'the low-pass filter (LPF) removes everything above its cutoff. At about 1.4 kHz the fizz goes but the tone stays clear.',
           'lpf.peak':
-            'PEAK is Korg’s word for resonance. A little gives some definition; FILTER 1 is the gentler circuit.',
+            'PEAK is Korg’s word for resonance. A little gives some definition; FILTER 2 is the gentler circuit.',
           'lpmod.eg2': 'envelope 2 (EG2) brightens each note slightly as it starts.',
           'hpf.peak':
             'the high-pass filter (HPF) removes everything below its cutoff; here only the lowest rumble.',
@@ -12268,7 +12268,7 @@ export const SOUNDS: SoundSpec[] = [
           'hpf.peak': 3.5,
           'lpf.cutoff': 5.8,
           'lpf.peak': 3.5,
-          'lpf.type': '1',
+          'lpf.type': '2',
         },
         notes: {
           'hpf.cutoff':
@@ -12425,7 +12425,7 @@ export const SOUNDS: SoundSpec[] = [
           'hpf.peak': 1,
           'lpf.cutoff': 6.6,
           'lpf.peak': 2,
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpmod.eg2': 2.5,
         },
         notes: {
@@ -12512,7 +12512,7 @@ export const SOUNDS: SoundSpec[] = [
     level: 3,
     blurb:
       'A hard, snarling riff sound that is driven until it tears, with a nasal bite on every note.',
-    how: 'Two sawtooths an octave apart are pushed hard into FILTER 2, the circuit that distorts sooner. The high-pass takes out the low rumble and its PEAK adds a nasal honk, while the low-pass has a high PEAK and a quick flick from envelope 2 on every note. The snarl comes from the patch panel: the output goes round to the external signal processor, whose preamp saturates it, and the saturated copy is sent back into the filters through EXT SIGNAL IN. The riff is then heard through two stages of distortion, one inside the filter and one in the loop.',
+    how: 'Two sawtooths an octave apart are pushed hard into FILTER 1, the circuit that distorts sooner. The high-pass takes out the low rumble and its PEAK adds a nasal honk, while the low-pass has a high PEAK and a quick flick from envelope 2 on every note. The snarl comes from the patch panel: the output goes round to the external signal processor, whose preamp saturates it, and the saturated copy is sent back into the filters through EXT SIGNAL IN. The riff is then heard through two stages of distortion, one inside the filter and one in the loop.',
     bpm: 120,
     riff: [
       [0, 45, 0.2],
@@ -12567,7 +12567,7 @@ export const SOUNDS: SoundSpec[] = [
           'hpf.peak': 4,
           'lpf.cutoff': 5,
           'lpf.peak': 7,
-          'lpf.type': '2',
+          'lpf.type': '1',
         },
         notes: {
           'hpf.cutoff':
@@ -12578,7 +12578,7 @@ export const SOUNDS: SoundSpec[] = [
           'lpf.type': 'the harder circuit, which distorts sooner.',
         },
         listen:
-          'play a note and switch between FILTER 1 and FILTER 2 to hear how much harder the second circuit bites.',
+          'play a note and switch between FILTER 2 and FILTER 1 to hear how much harder the second circuit bites.',
       },
       {
         title: 'A flick on every note',
@@ -12635,7 +12635,7 @@ export const SOUNDS: SoundSpec[] = [
       'lpf.peak':
         'In this sound: the scream on each flick. Above about 8.5 it whistles over the notes.',
       'lpf.type':
-        'In this sound: FILTER 2, the harder circuit. FILTER 1 gives the same shape with less bite.',
+        'In this sound: FILTER 1, the harder circuit. FILTER 2 gives the same shape with less bite.',
       'lpmod.eg2': 'In this sound: the size of the "yow" at the start of each note.',
       'eg2.decay': 'In this sound: how long the "yow" lasts.',
       'esp.level':
@@ -12713,7 +12713,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'lpf.cutoff': 4,
           'lpf.peak': 4.5,
-          'lpf.type': '1',
+          'lpf.type': '2',
           'hpf.cutoff': 0,
           'hpf.peak': 0,
         },
@@ -12777,7 +12777,7 @@ export const SOUNDS: SoundSpec[] = [
       },
       {
         id: 'lpf.type',
-        try: 'Switch to FILTER 2',
+        try: 'Switch to FILTER 1',
         hear: 'The clicks harden and pick up grit.',
       },
     ],
@@ -12834,7 +12834,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'lpf.cutoff': 4.8,
           'lpf.peak': 6.5,
-          'lpf.type': '1',
+          'lpf.type': '2',
           'hpf.cutoff': 0,
           'hpf.peak': 0,
         },
@@ -12968,7 +12968,7 @@ export const SOUNDS: SoundSpec[] = [
     level: 2,
     blurb:
       'A harsh, buzzing line that saws back and forth on every held note, with a clanging edge from ring modulation.',
-    how: 'Oscillator 2 is switched to RING, so it adds the two oscillators multiplied together, tuned a tritone apart for a clanging, out-of-key edge under the sawtooth. FILTER 2 roughens it further. The sawing is the modulation generator on its sawtooth shape at about 7 Hz, sweeping the low-pass cutoff: each cycle opens the filter and snaps it shut, so the note sounds as though something is being dragged back and forth across it. This describes the rough texture of the track, not its instruments.',
+    how: 'Oscillator 2 is switched to RING, so it adds the two oscillators multiplied together, tuned a tritone apart for a clanging, out-of-key edge under the sawtooth. FILTER 1 roughens it further. The sawing is the modulation generator on its sawtooth shape at about 7 Hz, sweeping the low-pass cutoff: each cycle opens the filter and snaps it shut, so the note sounds as though something is being dragged back and forth across it. This describes the rough texture of the track, not its instruments.',
     bpm: 84,
     riff: [
       [0, 50, 1.8],
@@ -13012,14 +13012,14 @@ export const SOUNDS: SoundSpec[] = [
           'hpf.peak': 3,
           'lpf.cutoff': 5.5,
           'lpf.peak': 5.5,
-          'lpf.type': '2',
+          'lpf.type': '1',
         },
         notes: {
           'hpf.cutoff':
             'the high-pass filter (HPF) removes everything below its cutoff, so the line sits in the middle like a treated guitar. PEAK is Korg’s word for resonance; here it adds a nasal honk.',
           'lpf.cutoff': 'the low-pass filter (LPF) removes everything above.',
           'lpf.peak': 'how much each saw stroke rings as it passes, once the sawing is added.',
-          'lpf.type': 'the rougher circuit, which distorts sooner than FILTER 1.',
+          'lpf.type': 'the rougher circuit, which distorts sooner than FILTER 2.',
         },
         listen: 'a thinner, grittier, more nasal tone.',
       },
@@ -13072,7 +13072,7 @@ export const SOUNDS: SoundSpec[] = [
         'In this sound: the interval behind the ring modulation. 2.5 is a tritone; 2.92 is a fifth, which is smoother; odd settings clang more.',
       'mix.vco2':
         'In this sound: how much ring modulation. Above about 7 the clang drowns the note.',
-      'lpf.type': 'In this sound: FILTER 2, the rougher circuit.',
+      'lpf.type': 'In this sound: FILTER 1, the rougher circuit.',
       'lpf.peak': 'In this sound: how much each saw stroke rings as it passes.',
       'hpf.cutoff':
         'In this sound: takes the weight out so the line sits in the middle like a treated guitar.',
@@ -13147,7 +13147,7 @@ export const SOUNDS: SoundSpec[] = [
         set: {
           'lpf.cutoff': 5.6,
           'lpf.peak': 1.5,
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpmod.eg2': 2.5,
           'hpf.cutoff': 2,
           'hpf.peak': 0,
@@ -13344,7 +13344,7 @@ export const SOUNDS: SoundSpec[] = [
     level: 2,
     blurb:
       'A driving sixteenth-note bass with a rubbery snap on every note, the engine room of early EBM.',
-    how: 'A pulse wave into a resonant FILTER 2 low-pass that envelope 2 snaps open and shut on every note, so even a held run of sixteenths has a pluck on each one. A sawtooth an octave up on Oscillator 2 adds bite. This describes the style of playing, not the exact sound on the record.',
+    how: 'A pulse wave into a resonant FILTER 1 low-pass that envelope 2 snaps open and shut on every note, so even a held run of sixteenths has a pluck on each one. A sawtooth an octave up on Oscillator 2 adds bite. This describes the style of playing, not the exact sound on the record.',
     bpm: 124,
     riff: [
       [0, 48, 0.2],
@@ -13389,9 +13389,9 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A resonant, aggressive filter',
         module: 'filter',
-        why: 'FILTER 2 is the harder of the two circuits; with PEAK up it bites as it opens. EG2/EXT (LPF mod) 5.',
+        why: 'FILTER 1 is the harder of the two circuits; with PEAK up it bites as it opens. EG2/EXT (LPF mod) 5.',
         set: {
-          'lpf.type': '2',
+          'lpf.type': '1',
           'lpf.cutoff': 3.6,
           'lpf.peak': 6,
           'lpmod.eg2': 5,
@@ -13433,7 +13433,7 @@ export const SOUNDS: SoundSpec[] = [
       },
       {
         id: 'lpf.type',
-        try: 'Switch to FILTER 1',
+        try: 'Switch to FILTER 2',
         hear: 'A rounder, politer bass with less bite.',
       },
     ],
@@ -13486,7 +13486,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'The low-pass only shaves the very top; a little high-pass keeps the mud out. EG2/EXT (LPF mod) 1.5.',
         set: {
-          'lpf.type': '2',
+          'lpf.type': '1',
           'lpf.cutoff': 6.8,
           'lpf.peak': 3,
           'lpmod.eg2': 1.5,
@@ -13572,7 +13572,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'The low-pass sits low with some peak, so the movement to come is heard. EG2/EXT (LPF mod) 1.5.',
         set: {
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpf.cutoff': 3.8,
           'lpf.peak': 5,
           'lpmod.eg2': 1.5,
@@ -13639,7 +13639,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['bass', 'techno', 'dark', '10s'],
     level: 3,
     blurb: 'A menacing, distorted off-beat bass, its own output fed back in for grit.',
-    how: 'SIGNAL OUT patched back into EXT SIGNAL IN feeds the synth’s output into its own filters. A little of it thickens and distorts the tone; with FILTER 2’s harder circuit it snarls. The notes sit off the beat, leaving room for a kick. This describes the style of playing, not the exact sound on the record.',
+    how: 'SIGNAL OUT patched back into EXT SIGNAL IN feeds the synth’s output into its own filters. A little of it thickens and distorts the tone; with FILTER 1’s harder circuit it snarls. The notes sit off the beat, leaving room for a kick. This describes the style of playing, not the exact sound on the record.',
     bpm: 125,
     riff: [
       [0, 45, 0.3],
@@ -13670,9 +13670,9 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A hard, closed filter',
         module: 'filter',
-        why: 'FILTER 2 with PEAK up, closed down so each note is a short snarl. EG2/EXT (LPF mod) 4.5.',
+        why: 'FILTER 1 with PEAK up, closed down so each note is a short snarl. EG2/EXT (LPF mod) 4.5.',
         set: {
-          'lpf.type': '2',
+          'lpf.type': '1',
           'lpf.cutoff': 3.4,
           'lpf.peak': 5.5,
           'lpmod.eg2': 4.5,
@@ -13731,7 +13731,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['bass', 'electro', 'rave', '00s'],
     level: 3,
     blurb: 'A huge, saturated bass riff that sounds like a synth turned up until it breaks.',
-    how: 'The feedback cable from SIGNAL OUT into EXT SIGNAL IN overdrives the filters. FILTER 2 and a high-pass peak give it a nasal, fuzzy edge, and a slow envelope 2 decay gives every note a long, bright snarl. This describes the style of playing, not the exact sound on the record.',
+    how: 'The feedback cable from SIGNAL OUT into EXT SIGNAL IN overdrives the filters. FILTER 1 and a high-pass peak give it a nasal, fuzzy edge, and a slow envelope 2 decay gives every note a long, bright snarl. This describes the style of playing, not the exact sound on the record.',
     bpm: 130,
     riff: [
       [0, 40, 0.7],
@@ -13767,7 +13767,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'The high-pass peak gives the fuzz its honk; the low-pass opens on each note. EG2/EXT (LPF mod) 4.',
         set: {
-          'lpf.type': '2',
+          'lpf.type': '1',
           'lpf.cutoff': 4.6,
           'lpf.peak': 4,
           'lpmod.eg2': 4,
@@ -13856,7 +13856,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'The low-pass sits low with a little peak; the high-pass stays open for the sub. EG2/EXT (LPF mod) 0.',
         set: {
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpf.cutoff': 4.2,
           'lpf.peak': 2.5,
           'lpmod.eg2': 0,
@@ -13946,7 +13946,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'The low-pass takes off the last of the triangle’s edge. EG2/EXT (LPF mod) 0.',
         set: {
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpf.cutoff': 4.5,
           'lpf.peak': 0,
           'lpmod.eg2': 0,
@@ -14038,7 +14038,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'Envelope 2 opens the low-pass at the start of each note. EG2/EXT (LPF mod) 4.5.',
         set: {
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpf.cutoff': 4,
           'lpf.peak': 3,
           'lpmod.eg2': 4.5,
@@ -14121,7 +14121,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'The high-pass peak rings above the fundamental; the low-pass stays open. EG2/EXT (LPF mod) 1.',
         set: {
-          'lpf.type': '2',
+          'lpf.type': '1',
           'lpf.cutoff': 6.5,
           'lpf.peak': 2,
           'lpmod.eg2': 1,
@@ -14205,7 +14205,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'Only a little of the saw gets through, and only at the start of each note. EG2/EXT (LPF mod) 3.',
         set: {
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpf.cutoff': 3.6,
           'lpf.peak': 2,
           'lpmod.eg2': 3,
@@ -14249,7 +14249,7 @@ export const SOUNDS: SoundSpec[] = [
     level: 2,
     blurb:
       'A wild, screaming lead with both filters peaking at once, so it shrieks and whistles over a pounding riff.',
-    how: 'Both PEAK knobs high, with the high-pass and low-pass cutoffs close together, leaves a narrow band that rings hard. FILTER 2 distorts it. The modulation generator sweeps both cutoffs so the scream moves. This describes the style of playing, not the exact sound on the record.',
+    how: 'Both PEAK knobs high, with the high-pass and low-pass cutoffs close together, leaves a narrow band that rings hard. FILTER 1 distorts it. The modulation generator sweeps both cutoffs so the scream moves. This describes the style of playing, not the exact sound on the record.',
     bpm: 120,
     riff: [
       [0, 57, 0.4],
@@ -14287,7 +14287,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'The two cutoffs close together leave a narrow band; both peaks make it scream. EG2/EXT (LPF mod) 2.',
         set: {
-          'lpf.type': '2',
+          'lpf.type': '1',
           'hpf.cutoff': 5.5,
           'hpf.peak': 7,
           'lpf.cutoff': 6.4,
@@ -14385,7 +14385,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'The low-pass rounds the square off. EG2/EXT (LPF mod) 1.',
         set: {
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpf.cutoff': 5.4,
           'lpf.peak': 1.5,
           'lpmod.eg2': 1,
@@ -14478,7 +14478,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'Only a little rounding. EG2/EXT (LPF mod) 1.5.',
         set: {
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpf.cutoff': 6.6,
           'lpf.peak': 1,
           'lpmod.eg2': 1.5,
@@ -14552,7 +14552,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'Some peak, and the filter opens a little on each note. EG2/EXT (LPF mod) 2.',
         set: {
-          'lpf.type': '2',
+          'lpf.type': '1',
           'lpf.cutoff': 6,
           'lpf.peak': 3.5,
           'lpmod.eg2': 2,
@@ -14670,7 +14670,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'The high-pass takes away the low body and the low-pass the fizz, leaving a vocal band. EG2/EXT (LPF mod) 0.',
         set: {
-          'lpf.type': '1',
+          'lpf.type': '2',
           'hpf.cutoff': 4,
           'hpf.peak': 3,
           'lpf.cutoff': 7,
@@ -14755,7 +14755,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'The low-pass removes the last of the edge. EG2/EXT (LPF mod) 0.',
         set: {
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpf.cutoff': 5.6,
           'lpf.peak': 0,
           'lpmod.eg2': 0,
@@ -14865,7 +14865,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'Peak up, cutoff in the middle. EG2/EXT (LPF mod) 0.',
         set: {
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpf.cutoff': 4.8,
           'lpf.peak': 5.5,
           'lpmod.eg2': 0,
@@ -14965,7 +14965,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'Envelope 2 flicks the low-pass open on every sixteenth. EG2/EXT (LPF mod) 3.5.',
         set: {
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpf.cutoff': 4.2,
           'lpf.peak': 6,
           'lpmod.eg2': 3.5,
@@ -15072,7 +15072,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'The high-pass trims the bottom; the low-pass rounds the top. EG2/EXT (LPF mod) 1.5.',
         set: {
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpf.cutoff': 6.2,
           'lpf.peak': 1,
           'lpmod.eg2': 1.5,
@@ -15181,7 +15181,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'Mostly open, with a short flick from envelope 2. EG2/EXT (LPF mod) 2.5.',
         set: {
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpf.cutoff': 5.6,
           'lpf.peak': 2,
           'lpmod.eg2': 2.5,
@@ -15257,7 +15257,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'Opened a little on each chop. EG2/EXT (LPF mod) 3.',
         set: {
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpf.cutoff': 5.4,
           'lpf.peak': 3,
           'lpmod.eg2': 3,
@@ -15351,7 +15351,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'A resonant low-pass, steady. EG2/EXT (LPF mod) 0.',
         set: {
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpf.cutoff': 5.6,
           'lpf.peak': 4,
           'lpmod.eg2': 0,
@@ -15462,7 +15462,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'The high-pass removes the body. EG2/EXT (LPF mod) 1.',
         set: {
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpf.cutoff': 6.5,
           'lpf.peak': 1,
           'lpmod.eg2': 1,
@@ -15547,7 +15547,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'The low-pass rounds the top so the bells are sweet rather than harsh. EG2/EXT (LPF mod) 1.5.',
         set: {
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpf.cutoff': 6.4,
           'lpf.peak': 0.5,
           'lpmod.eg2': 1.5,
@@ -15628,7 +15628,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'The low-pass sits low and rings. EG2/EXT (LPF mod) 3.',
         set: {
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpf.cutoff': 3.8,
           'lpf.peak': 5.5,
           'lpmod.eg2': 3,
@@ -15689,7 +15689,7 @@ export const SOUNDS: SoundSpec[] = [
     level: 2,
     blurb:
       'A relentless, squelching sixteenth-note line with both filters sweeping, the acid engine of Goa trance.',
-    how: 'A sawtooth through FILTER 2 with both PEAK knobs up. The modulation generator moves the high-pass and the low-pass at once, so the squelch twists rather than just opening and closing. Envelope 2 snaps each sixteenth. This describes the style of playing, not the exact sound on the record.',
+    how: 'A sawtooth through FILTER 1 with both PEAK knobs up. The modulation generator moves the high-pass and the low-pass at once, so the squelch twists rather than just opening and closing. Envelope 2 snaps each sixteenth. This describes the style of playing, not the exact sound on the record.',
     bpm: 145,
     riff: [
       [0, 40, 0.2],
@@ -15725,9 +15725,9 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Two peaks',
         module: 'filter',
-        why: 'FILTER 2, with both filters resonant. EG2/EXT (LPF mod) 4.',
+        why: 'FILTER 1, with both filters resonant. EG2/EXT (LPF mod) 4.',
         set: {
-          'lpf.type': '2',
+          'lpf.type': '1',
           'lpf.cutoff': 4.2,
           'lpf.peak': 6.5,
           'lpmod.eg2': 4,
@@ -15816,7 +15816,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'The two filters leave a warm, vocal band. EG2/EXT (LPF mod) 1.5.',
         set: {
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpf.cutoff': 5,
           'lpf.peak': 1.5,
           'lpmod.eg2': 1.5,
@@ -15906,7 +15906,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'No envelope, no movement. EG2/EXT (LPF mod) 0.',
         set: {
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpf.cutoff': 5,
           'lpf.peak': 2,
           'lpmod.eg2': 0,
@@ -15984,7 +15984,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'The low-pass smooths the last of the edge. EG2/EXT (LPF mod) 1.',
         set: {
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpf.cutoff': 5.4,
           'lpf.peak': 0,
           'lpmod.eg2': 1,
@@ -16047,7 +16047,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'The high-pass removes the rumble, the low-pass the hiss. EG2/EXT (LPF mod) 0.',
         set: {
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpf.cutoff': 5.5,
           'lpf.peak': 1,
           'lpmod.eg2': 0,
@@ -16142,7 +16142,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'The low-pass starts dark.',
         set: {
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpf.cutoff': 3.8,
           'lpf.peak': 2.5,
           'hpf.cutoff': 1,
@@ -16245,7 +16245,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'The low-pass rounds the square; the high-pass keeps the breath airy. EG2/EXT (LPF mod) 1.5.',
         set: {
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpf.cutoff': 5.8,
           'lpf.peak': 0.5,
           'lpmod.eg2': 1.5,
@@ -16331,7 +16331,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'The low-pass takes off most of the brightness. EG2/EXT (LPF mod) 1.',
         set: {
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpf.cutoff': 4.4,
           'lpf.peak': 1.5,
           'lpmod.eg2': 1,
@@ -16424,7 +16424,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'Envelope 2 opens the filter a little on each note. EG2/EXT (LPF mod) 3.',
         set: {
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpf.cutoff': 4.6,
           'lpf.peak': 1,
           'lpmod.eg2': 3,
@@ -16511,7 +16511,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'The low-pass rounds off the shimmer. EG2/EXT (LPF mod) 1.5.',
         set: {
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpf.cutoff': 6.2,
           'lpf.peak': 0.5,
           'lpmod.eg2': 1.5,
@@ -16578,7 +16578,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'Warm and a little resonant. EG2/EXT (LPF mod) 0.',
         set: {
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpf.cutoff': 4.4,
           'lpf.peak': 3,
           'lpmod.eg2': 0,
@@ -16664,7 +16664,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'The high-pass peak high, so the cutoff rings. EG2/EXT (LPF mod) 0.',
         set: {
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpf.cutoff': 6.8,
           'lpf.peak': 0,
           'lpmod.eg2': 0,
@@ -16764,7 +16764,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'The low-pass well down. EG2/EXT (LPF mod) 1.',
         set: {
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpf.cutoff': 3.6,
           'lpf.peak': 1,
           'lpmod.eg2': 1,
@@ -16844,7 +16844,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'The high-pass and low-pass together keep only the middle. EG2/EXT (LPF mod) 0.',
         set: {
-          'lpf.type': '1',
+          'lpf.type': '2',
           'hpf.cutoff': 5,
           'hpf.peak': 2,
           'lpf.cutoff': 7,
@@ -16887,7 +16887,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['perc', 'industrial', 'metallic', '80s'],
     level: 2,
     blurb: 'Harsh, clanging hits like struck sheet metal, each at a different, unmusical pitch.',
-    how: 'The ring position multiplies the two oscillators at an awkward ratio, giving clangorous partials that belong to no scale. FILTER 2 and a high-pass peak make them harsh, and a short envelope makes each a hit.',
+    how: 'The ring position multiplies the two oscillators at an awkward ratio, giving clangorous partials that belong to no scale. FILTER 1 and a high-pass peak make them harsh, and a short envelope makes each a hit.',
     bpm: 110,
     riff: [
       [0, 48, 0.2],
@@ -16916,9 +16916,9 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Make it harsh',
         module: 'filter',
-        why: 'FILTER 2 and a peaked high-pass. EG2/EXT (LPF mod) 1.5.',
+        why: 'FILTER 1 and a peaked high-pass. EG2/EXT (LPF mod) 1.5.',
         set: {
-          'lpf.type': '2',
+          'lpf.type': '1',
           'hpf.cutoff': 3.5,
           'hpf.peak': 5,
           'lpf.cutoff': 7.5,
@@ -17018,7 +17018,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'A harpsichord has little low body. EG2/EXT (LPF mod) 1.5.',
         set: {
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpf.cutoff': 7.5,
           'lpf.peak': 0,
           'lpmod.eg2': 1.5,
@@ -17088,7 +17088,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'Take off the harshest top. EG2/EXT (LPF mod) 0.',
         set: {
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpf.cutoff': 5.5,
           'lpf.peak': 0,
           'lpmod.eg2': 0,
@@ -17165,7 +17165,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'A resonant low-pass, closed, with a nasal high-pass peak. EG2/EXT (LPF mod) 5.',
         set: {
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpf.cutoff': 3.6,
           'lpf.peak': 5.5,
           'hpf.cutoff': 3,
@@ -17271,7 +17271,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'Keep the shine, lose the buzz. EG2/EXT (LPF mod) 2.',
         set: {
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpf.cutoff': 6.4,
           'lpf.peak': 0.5,
           'lpmod.eg2': 2,
@@ -17346,7 +17346,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'A peaked high-pass gives the jangle. EG2/EXT (LPF mod) 1.5.',
         set: {
-          'lpf.type': '2',
+          'lpf.type': '1',
           'lpf.cutoff': 7.5,
           'lpf.peak': 1,
           'lpmod.eg2': 1.5,
@@ -17438,7 +17438,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'Mostly open. EG2/EXT (LPF mod) 0.',
         set: {
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpf.cutoff': 6.5,
           'lpf.peak': 3,
           'lpmod.eg2': 0,
@@ -17554,7 +17554,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'Round off the clang. EG2/EXT (LPF mod) 1.5.',
         set: {
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpf.cutoff': 6.2,
           'lpf.peak': 0.5,
           'lpmod.eg2': 1.5,
@@ -17638,7 +17638,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'The low-pass rounds it; a little high-pass takes the boom. EG2/EXT (LPF mod) 2.5.',
         set: {
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpf.cutoff': 5.6,
           'lpf.peak': 1,
           'lpmod.eg2': 2.5,
@@ -17717,7 +17717,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'Nothing taken away. EG2/EXT (LPF mod) 0.',
         set: {
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpf.cutoff': 9,
           'lpf.peak': 0,
           'lpmod.eg2': 0,
@@ -17826,9 +17826,9 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A singing filter',
         module: 'filter',
-        why: 'FILTER 2, peaked, so an overtone rings out. EG2/EXT (LPF mod) 1.',
+        why: 'FILTER 1, peaked, so an overtone rings out. EG2/EXT (LPF mod) 1.',
         set: {
-          'lpf.type': '2',
+          'lpf.type': '1',
           'lpf.cutoff': 6,
           'lpf.peak': 6.5,
           'lpmod.eg2': 1,
@@ -17916,7 +17916,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'A gentle low-pass. EG2/EXT (LPF mod) 1.5.',
         set: {
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpf.cutoff': 5.6,
           'lpf.peak': 1,
           'lpmod.eg2': 1.5,
@@ -18006,7 +18006,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'Envelope 2 opens the resonant low-pass on each stab. EG2/EXT (LPF mod) 4.',
         set: {
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpf.cutoff': 4.2,
           'lpf.peak': 5,
           'lpmod.eg2': 4,
@@ -18050,7 +18050,7 @@ export const SOUNDS: SoundSpec[] = [
     level: 2,
     blurb:
       'A heavy, slow, menacing bass, EBM pitched down to a crawl the way Belgian clubs played it.',
-    how: 'Belgian new beat began with EBM records played slower than they were cut. A sawtooth and a square an octave down, through a resonant FILTER 2, plucked so each note snarls, at a slow, heavy tempo. This describes the style of playing, not the exact sound on the record.',
+    how: 'Belgian new beat began with EBM records played slower than they were cut. A sawtooth and a square an octave down, through a resonant FILTER 1, plucked so each note snarls, at a slow, heavy tempo. This describes the style of playing, not the exact sound on the record.',
     bpm: 108,
     riff: [
       [0, 48, 0.4],
@@ -18082,9 +18082,9 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'A snarling filter',
         module: 'filter',
-        why: 'FILTER 2 with peak, plucked by envelope 2. EG2/EXT (LPF mod) 4.5.',
+        why: 'FILTER 1 with peak, plucked by envelope 2. EG2/EXT (LPF mod) 4.5.',
         set: {
-          'lpf.type': '2',
+          'lpf.type': '1',
           'lpf.cutoff': 3.6,
           'lpf.peak': 5.5,
           'lpmod.eg2': 4.5,
@@ -18165,7 +18165,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'A soft low-pass, opened slightly as each note is struck. EG2/EXT (LPF mod) 2.',
         set: {
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpf.cutoff': 5,
           'lpf.peak': 0,
           'lpmod.eg2': 2,
@@ -18251,7 +18251,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'Rounded, and not moving. EG2/EXT (LPF mod) 0.',
         set: {
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpf.cutoff': 5.8,
           'lpf.peak': 0,
           'lpmod.eg2': 0,
@@ -18328,7 +18328,7 @@ export const SOUNDS: SoundSpec[] = [
         module: 'filter',
         why: 'Plucked by envelope 2. EG2/EXT (LPF mod) 4.',
         set: {
-          'lpf.type': '1',
+          'lpf.type': '2',
           'lpf.cutoff': 3.8,
           'lpf.peak': 3.5,
           'lpmod.eg2': 4,

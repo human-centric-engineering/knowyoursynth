@@ -9,7 +9,8 @@
  * than waiting for a cable as the spec says. The mod wheel turns the FREQUENCY MG/T.EXT knob further, and each depth
  * knob is squared, as `toEngine()` reads them. Each source into the mod bus carries the knobs it reaches, so the
  * modulation generator goes dark when every MG/T.EXT knob (and the wheel) is at 0. The FILTER 1/2 switch changes
- * only the low-pass filter's drive in the engine, so it sits on the low-pass block.
+ * both filters' resonance curve and the low-pass filter's drive in the engine; it sits on the low-pass block, beside
+ * which it is mounted.
  */
 import type { RoutingLevel, SynthRouting } from '@/lib/app/synths/contract';
 import { WHEEL } from '@/lib/app/synths/lib/patch';

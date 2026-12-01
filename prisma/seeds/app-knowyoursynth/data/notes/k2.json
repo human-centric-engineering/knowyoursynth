@@ -35,7 +35,7 @@
     },
     {
       "target": "lpf.type",
-      "text": "A switch between two filter circuits, which almost no other synth offers. The manual says only \"filter type 1 or 2\" and never explains the difference; on the MS-20 this is the early Korg 35 design against the later discrete one, and they part company at high resonance. It governs both filters, not just the low-pass it sits next to."
+      "text": "A switch between two filter circuits, which almost no other synth offers. The manual says only \"filter type 1 or 2\" and never explains the difference; on the MS-20 this is the early Korg 35 design against the later one, and they part company at high resonance. FILTER 1 is the early, rougher circuit and FILTER 2 the later, cleaner one. It governs both filters, not just the low-pass it sits next to."
     },
     {
       "target": "fmod.mg",

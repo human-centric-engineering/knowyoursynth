@@ -1122,7 +1122,7 @@
         "type": "ladder"
       }
     },
-    "lpf.type=\"2\"": {
+    "lpf.type=\"1\"": {
       "filter": {
         "cutoff": 2338.8359045497127,
         "drive": 1.3,
@@ -2282,7 +2282,7 @@
         "type": "ladder"
       }
     },
-    "patched:* lpf.type=\"2\"": {
+    "patched:* lpf.type=\"1\"": {
       "filter": {
         "cutoff": 2338.8359045497127,
         "drive": 1.3,
