@@ -1834,7 +1834,7 @@ export interface FilterParams {
   cutoff: number;
   /** 0..1.1; ≥ 1 self-oscillates. */
   res: number;
-  /** Octaves; may be negative. */
+  /** Octaves; may be negative. Dest `envAmt` adds to it, in octaves (an envelope-amount CV input). */
   envAmt: number;
   envSrc: EnvSignal;
   /** Key tracking 0..1. */

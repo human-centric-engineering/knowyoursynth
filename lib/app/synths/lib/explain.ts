@@ -280,6 +280,7 @@ const DEST_NAMES: Record<string, string | undefined> = {
   env1Rate: 'the speed of Envelope 1',
   lfo2Rate: 'the speed of LFO 2',
   noiseLvl: 'the noise level',
+  envAmt: 'how far the envelope moves the filter',
   res: 'the resonance',
   dryIn: 'the output',
 };

@@ -548,6 +548,8 @@ export const DESTS: string[] = [
   'mTimbre',
   'mShape',
   'bpfIn',
+  // added to the filter's `envAmt`, in octaves (the Grandmother's and Model 15's ENV AMT IN)
+  'envAmt',
 ];
 
 /** Audio path and gates the voice always has unless a SynthDef's `normals` or a cable overrides them. */
@@ -3143,7 +3145,9 @@ function createVoice(
 
         // ── filter (2× oversampled) ──
         let fc = Math.exp(
-          cutLog + (f.envAmt * S[envSrcIdx] + f.kbd * kbdOct + ev(DI.cutoff) + accCut) * Math.LN2
+          cutLog +
+            ((f.envAmt + ev(DI.envAmt)) * S[envSrcIdx] + f.kbd * kbdOct + ev(DI.cutoff) + accCut) *
+              Math.LN2
         );
         fcNow = fc;
         fc = fc < 12 ? 12 : fc > sr * 0.42 ? sr * 0.42 : fc;
