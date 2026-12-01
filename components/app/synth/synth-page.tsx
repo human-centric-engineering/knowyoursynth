@@ -2927,7 +2927,7 @@ function Synth({
   const lightFace = !view.outline && isLightFace(def.theme.panel);
   const plate = view.outline ? PAPER : def.theme.panel;
   const plate2 = view.outline ? PAPER : def.theme.panel2 || def.theme.panel;
-  const print = view.outline ? INK : def.theme.ink;
+  const print = view.outline ? INK : (def.theme.caseInk ?? def.theme.ink);
   const railStyle: CSSProperties & Record<'--rail-face' | '--rail-face2' | '--rail-print', string> =
     {
       ...(routingOn && routing ? { width: '100%' } : panelRailStyle(faceView(def), scale)),

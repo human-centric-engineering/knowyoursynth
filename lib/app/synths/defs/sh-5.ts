@@ -679,6 +679,7 @@ const sh5: SynthDef & { version: number } = {
     panel: '#121314',
     panel2: '#0a0a0b',
     ink: INK,
+    caseInk: LIGHT,
     font: 'helv',
     cheeks: 'none',
     cheekW: 0,
