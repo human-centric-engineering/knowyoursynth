@@ -9,7 +9,7 @@
 
 import { describe, it, expect } from 'vitest';
 
-import type { EngineParams, LayerParams } from '@/lib/app/synths/contract';
+import type { ArpParams, EngineParams, LayerParams } from '@/lib/app/synths/contract';
 import { monoParams, render, rms, type Timed } from '@/tests/unit/lib/app/synths/audio/render';
 
 const SR = 48000;
@@ -119,7 +119,7 @@ describe('HOLD (poly.hold, layer.hold)', () => {
 });
 
 describe('the arpeggiator below the split (arp.below)', () => {
-  const arp = (below: boolean, octaves = 1): EngineParams['arp'] => ({
+  const arp = (below: boolean, octaves = 1): ArpParams => ({
     on: true,
     bpm: 120,
     gate: 0.1,
@@ -199,7 +199,7 @@ describe('the arpeggiator below the split (arp.below)', () => {
   it('lets an upper key out of a latched arpeggio when the split arrives', () => {
     // 72 latched in an arpeggio over the whole keyboard, key let go; then SPLIT with the arpeggio below it. The lower
     // side is the loud one: were 72 kept, the arpeggio would go on playing it there
-    const latch = (below: boolean): EngineParams['arp'] => ({ ...arp(below), hold: true });
+    const latch = (below: boolean): ArpParams => ({ ...arp(below), hold: true });
     const whole: EngineParams = { ...split(false), arp: latch(false) };
     const { split: _s, ...noSplit } = whole.layer!;
     const r = render(
