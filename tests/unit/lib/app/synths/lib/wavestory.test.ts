@@ -101,6 +101,16 @@ describe('waveStory — cable attribution', () => {
   });
 });
 
+describe('waveStory — diode ladder filter', () => {
+  it('names the diode ladder, and reads it as low-pass whatever its mode says', () => {
+    const def = withExtra((p) => ({ ...p, filter: { ...p.filter, type: 'diode', mode: 'hp' } }));
+    const text = waveStory(def, def.init, [], 0).stages.find((s) => s.id === 'filter')?.text;
+
+    expect(text).toContain('The diode ladder filter is low-pass at');
+    expect(text).not.toContain('high-pass');
+  });
+});
+
 describe('waveStory — mix stage', () => {
   it('flags an overloaded mixer when the sources add past what the filter wants', () => {
     const def = makeMiniD();

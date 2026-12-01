@@ -272,6 +272,7 @@ when absent**, added synth by synth:
 | Filter slopes, full-stage envelope loop | filter `poles`, env `loopAll`; dests `lfo2Rate`, `noiseLvl`, `env1Rate`                                                                                                                                                                        | Moog Sub 37        |
 | Subharmonics, polyrhythmic sequencers   | `subharm` (replaces the oscillators; the voice's filter, envelopes and VCA follow)                                                                                                                                                             | Moog Subharmonicon |
 | Parallel band-pass, weak sync, triggers | `bpf` (dest `bpfIn` → signal `bpf`), osc `syncWeak`, filter `hpPoles`; `trig.src` sources `lfo` and `none`, and a third entry for Envelope 3                                                                                                   | Roland SH-5        |
+| Diode ladder filter                     | filter `type: 'diode'` (four coupled stages: rolls off earlier, peaks softer and loses more bass than the ladder; low-pass only; self-oscillates on the cutoff at `res` ≥ 1)                                                                   | Roland TB-303      |
 
 A synth whose sound path is `easel`, `moog` or `solar` still returns the core stubs (`osc: []` etc.).
 `solar` runs eight voices of three kinds (`drone`, `srapa`, `vco`), each with its own gate and envelope, into

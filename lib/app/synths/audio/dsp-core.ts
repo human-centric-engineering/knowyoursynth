@@ -2337,7 +2337,8 @@ function createVoice(
     }
     const p = P;
     const f = p.filter;
-    const ladder = f.type !== 'svf';
+    const diode = f.type === 'diode';
+    const ladder = !diode && f.type !== 'svf';
     const poles = f.poles === 1 || f.poles === 2 || f.poles === 3 ? f.poles : 4;
     const hp1 = f.hpPoles === 1;
     const morph = f.morph == null ? 0 : f.morph < 0 ? 0 : f.morph > 1 ? 1 : f.morph;
@@ -3155,7 +3156,51 @@ function createVoice(
         // the SVF's band-pass and high-pass inputs, read for either filter type so the previous samples stay current
         const fBp = mmOn ? ev(DI.vcfBpIn) : 0,
           fHp = mmOn ? ev(DI.vcfHpIn) : 0;
-        if (ladder) {
+        if (diode) {
+          // The TB-303's diode ladder: four stages, each loading the one before, so the poles spread apart and the
+          // resonance peaks softer and lower than the transistor ladder's. Per stage (the first with twice the gain):
+          //   y1' = 2ω(u − y1 + y2), y2' = ω(y1 − 2y2 + y3), y3' = ω(y2 − 2y3 + y4), y4' = ω(y3 − 2y4)
+          // Its DC gain is 1, its loop self-oscillates at k = 17, and the peak sits at √2·ω, so ω is set to the cutoff
+          // over √2 to put the peak (and the self-oscillating whistle) on the cutoff, as the ladder's is. Each step
+          // integrates by the trapezoid rule, the four stages solved together (a tridiagonal system); the feedback is
+          // solved as linear, then saturated, as the ladder's is.
+          const gd = Math.tan((Math.PI * fc * Math.SQRT1_2) / (sr * 2)),
+            k = rr * 17.4;
+          // forward elimination: y1 = A1 + B1·u + b1·y2, y2 = A2 + B2·u + b2·y3, y3 = A3 + B3·u + b3·y4
+          const d1 = 1 + 2 * gd,
+            b1 = (2 * gd) / d1,
+            B1 = b1,
+            d2 = 1 + 2 * gd - gd * b1,
+            b2 = gd / d2,
+            B2 = (gd * B1) / d2,
+            d3 = 1 + 2 * gd - gd * b2,
+            b3 = gd / d3,
+            B3 = (gd * B2) / d3,
+            d4 = 1 + 2 * gd - gd * b3,
+            G = (gd * B3) / d4;
+          // the resonance takes the passband down by 1 + k; this gives most of it back
+          const comp = 1 + rr * 5.4;
+          for (let os = 0; os < 2; os++) {
+            const x =
+              ((os ? fin : (fin + fPrevIn) * 0.5) * comp + (Math.random() - 0.5) * 2e-5) * fDrive;
+            const A1 = s1 / d1,
+              A2 = (s2 + gd * A1) / d2,
+              A3 = (s3 + gd * A2) / d3,
+              S = (s4 + gd * A3) / d4;
+            // y4 = S + G·u, with u = x − k·y4
+            const u = Math.tanh(x - (k * (S + G * x)) / (1 + G * k));
+            const y4 = S + G * u,
+              y3 = A3 + B3 * u + b3 * y4,
+              y2 = A2 + B2 * u + b2 * y3,
+              y1 = A1 + B1 * u + b1 * y2;
+            s1 = 2 * y1 - s1;
+            s2 = 2 * y2 - s2;
+            s3 = 2 * y3 - s3;
+            s4 = 2 * y4 - s4;
+            // low-pass only: both outputs carry it, whatever `mode` and `mode2` say
+            if (os) v1o = v2o = y4 * 1.25;
+          }
+        } else if (ladder) {
           const G = g / (1 + g),
             b = 1 / (1 + g),
             k4 = rr * 4.1;
