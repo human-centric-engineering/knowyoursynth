@@ -158,7 +158,8 @@ jack('j.syncOut', 525, 182, 'SYNC OUT', {
 // ── Top row: wave, VCO, filter, envelope, accent ──────────────────────────
 const TOP = 100;
 const BELOW = 134;
-const cutHz = (v: number): number => expMap(v / 10, 140, 6000);
+// the diode ladder starts rolling off well below its peak, so the sweep sits a third of an octave above the TB-303-style range
+const cutHz = (v: number): number => expMap(v / 10, 140, 6000) * Math.pow(2, 0.35);
 const decayS = (v: number): number => expMap(v / 10, 0.12, 2.2);
 
 text(636, 58, 'WAVE', 20);
@@ -708,7 +709,7 @@ function toEngine(v: ControlValues): EngineParams {
     noise: { level: 0, color: 'white' },
     ext: { level: 0 },
     filter: {
-      type: 'ladder',
+      type: 'diode',
       mode: 'lp',
       cutoff: cutHz(num(v, 'vcf.cutoff')),
       res: res * 1.05,
@@ -720,7 +721,7 @@ function toEngine(v: ControlValues): EngineParams {
     // The one envelope runs the VCA too (Sound On Sound). Its volume half dies away a little slower than the filter
     // half, so a short DECAY still leaves a note to hear.
     env2: { a: 0.003, d: 0.15 + decay * 1.5, s: 0, r: 0.012 },
-    vca: { envSrc: 'env2', bias: 0 },
+    vca: { envSrc: 'env2', bias: 0, gain: 1.35 },
     acid: {
       thresh: 0.9,
       force: !!v['seq.accent'],

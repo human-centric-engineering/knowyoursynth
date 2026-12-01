@@ -192,7 +192,8 @@ const TOP: [id: string, x: number, label: string][] = [
   ['amp.accent', 623, 'ACCENT'],
 ];
 TOP.forEach(([, x, label]) => text(x, 120, label, 14));
-const cutHz = (v: number): number => expMap(v / 10, 160, 5200);
+// the diode ladder starts rolling off well below its peak, so the sweep sits a third of an octave above the analysed range
+const cutHz = (v: number): number => expMap(v / 10, 160, 5200) * Math.pow(2, 0.35);
 const decayS = (v: number): number => expMap(v / 10, 0.2, 2);
 knob('osc.tuning', 343, 148, 13, {
   kind: 'cont',
@@ -731,7 +732,7 @@ function toEngine(v: ControlValues): EngineParams {
     ext: { level: 0 },
     // ENV MOD also pulls the filter's resting point down a little, as on the hardware
     filter: {
-      type: 'ladder',
+      type: 'diode',
       mode: 'lp',
       cutoff: cutHz(num(v, 'filter.cutoff')) * Math.pow(2, -0.9 * env),
       res: res * 0.97,
@@ -741,7 +742,7 @@ function toEngine(v: ControlValues): EngineParams {
     },
     env1: { a: 0.003, d: decay, s: 0, r: decay },
     env2: { a: 0.003, d: 3.5, s: 0, r: 0.012 },
-    vca: { envSrc: 'env2', bias: 0 },
+    vca: { envSrc: 'env2', bias: 0, gain: 1.35 },
     acid: {
       thresh: 0.9,
       force: !!v['seq.accent'],

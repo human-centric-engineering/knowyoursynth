@@ -121,7 +121,8 @@ const TOPY = 445;
     ['LEVEL', 1073],
   ] as [string, number][]
 ).forEach(([t, x]) => text(x, 398, t, 19, { weight: 600 }));
-const cutHz = (v: number): number => expMap(v / 10, 160, 5200);
+// the diode ladder starts rolling off well below its peak, so the sweep sits a third of an octave above the analysed range
+const cutHz = (v: number): number => expMap(v / 10, 160, 5200) * Math.pow(2, 0.35);
 const decayS = (v: number): number => expMap(v / 10, 0.2, 2);
 knob('osc.tune', 118, TOPY, 21, {
   kind: 'cont',
@@ -790,7 +791,7 @@ function toEngine(v: ControlValues): EngineParams {
     ext: { level: 0 },
     // ENVELOPE also pulls the filter's resting point down a little, as on the 303 circuit it copies
     filter: {
-      type: 'ladder',
+      type: 'diode',
       mode: 'lp',
       cutoff: cutHz(num(v, 'filter.cutoff')) * Math.pow(2, -0.9 * env),
       res: res * 1.05,
@@ -800,7 +801,7 @@ function toEngine(v: ControlValues): EngineParams {
     },
     env1: { a: 0.003, d: decay, s: 0, r: decay },
     env2: { a: 0.003, d: 3.5, s: 0, r: 0.012 },
-    vca: { envSrc: 'env2', bias: 0 },
+    vca: { envSrc: 'env2', bias: 0, gain: 1.35 },
     acid: {
       thresh: 0.9,
       force: !!v['seq.accent'],

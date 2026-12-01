@@ -38,9 +38,10 @@ describe('Donner B1 toEngine at the init patch', () => {
   });
 
   it('maps the filter from CUT OFF, RESONANCE and DEPTH', () => {
-    // CUT OFF 4 is 0.4 of the way up a 140 Hz–6 kHz log sweep; DEPTH 5 is half of 4.5.
-    expect(p.filter).toMatchObject({ type: 'ladder', mode: 'lp', envSrc: 'env1', kbd: 0 });
-    expect(p.filter.cutoff).toBeCloseTo(exp(0.4, 140, 6000), 6);
+    // CUT OFF 4 is 0.4 of the way up a 140 Hz–6 kHz log sweep, raised a third of an octave for the diode ladder's
+    // early roll-off; DEPTH 5 is half of 4.5.
+    expect(p.filter).toMatchObject({ type: 'diode', mode: 'lp', envSrc: 'env1', kbd: 0 });
+    expect(p.filter.cutoff).toBeCloseTo(exp(0.4, 140, 6000) * Math.pow(2, 0.35), 6);
     expect(p.filter.res).toBeCloseTo(0.5 * 1.05, 10);
     expect(p.filter.envAmt).toBeCloseTo(2.25, 10);
   });
@@ -52,7 +53,7 @@ describe('Donner B1 toEngine at the init patch', () => {
     expect(p.env1.r).toBeCloseTo(decay, 10);
     expect(p.env2).toMatchObject({ a: 0.003, s: 0, r: 0.012 });
     expect(p.env2.d).toBeCloseTo(0.15 + decay * 1.5, 10);
-    expect(p.vca).toEqual({ envSrc: 'env2', bias: 0 });
+    expect(p.vca).toEqual({ envSrc: 'env2', bias: 0, gain: 1.35 });
   });
 
   it('routes filter → VCA → saturation → delay, with both effects off', () => {
@@ -125,7 +126,8 @@ describe('Donner B1 toEngine, control by control', () => {
 
 describe('Donner B1 readouts', () => {
   it('reads CUT OFF, DECAY and TIME in units', () => {
-    expect(readout('vcf.cutoff', 0)).toMatch(/140 ?Hz/);
+    // the bottom of the 140 Hz sweep, a third of an octave up for the diode ladder: what the filter plays at
+    expect(readout('vcf.cutoff', 0)).toMatch(/178 ?Hz/);
     expect(readout('env.decay', 10)).toMatch(/2\.2 ?s/);
     expect(readout('dly.time', 10)).toMatch(/500 ?ms/);
     expect(readout('seq.tempo', 120)).toBe('120');
