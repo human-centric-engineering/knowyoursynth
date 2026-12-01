@@ -2081,7 +2081,8 @@ export interface PolyParams {
   /**
    * Notes keep sounding after their keys are let go, as with a sustain pedal (the Jupiters' HOLD with the arpeggio
    * off), until `hold` is turned off; a held key struck again plays afresh. With `layer.split` it holds the keys from
-   * the split up, and `layer.hold` the keys below it. The arpeggiator's own latch is `arp.hold`.
+   * the split up, and `layer.hold` the keys below it. It holds the notes a riff or pattern plays as well, as a pedal
+   * would, so they ring on after it stops until `hold` is off. The arpeggiator's own latch is `arp.hold`.
    */
   hold?: boolean;
 }

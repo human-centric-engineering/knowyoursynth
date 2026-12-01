@@ -196,4 +196,23 @@ describe('the arpeggiator below the split (arp.below)', () => {
     });
     expect(rms(r.out, ms(600), ms(900))).toBeLessThan(1e-4);
   });
+  it('lets an upper key out of a latched arpeggio when the split arrives', () => {
+    // 72 latched in an arpeggio over the whole keyboard, key let go; then SPLIT with the arpeggio below it. The lower
+    // side is the loud one: were 72 kept, the arpeggio would go on playing it there
+    const latch = (below: boolean): EngineParams['arp'] => ({ ...arp(below), hold: true });
+    const whole: EngineParams = { ...split(false), arp: latch(false) };
+    const { split: _s, ...noSplit } = whole.layer!;
+    const r = render(
+      { ...whole, layer: noSplit },
+      {
+        len: ms(900),
+        events: [
+          [0, { type: 'noteOn', n: 72 }],
+          [ms(50), { type: 'noteOff', n: 72 }],
+          [ms(100), { type: 'params', p: split(false, { arp: latch(true) }) }],
+        ],
+      }
+    );
+    expect(rms(r.out, ms(400), ms(900))).toBeLessThan(1e-4);
+  });
 });

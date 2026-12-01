@@ -3774,8 +3774,6 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
   const sustained = new Set<number>();
   let holdUp = false,
     holdLo = false;
-  /** The mono path's side for each sounding note, for its note-off (an arpeggio note may sit above the split). */
-  const monoSide = new Map<number, boolean | null>();
   const blockOf = (): number => stackOf() * (layerP ? 2 : 1);
   /** Voice `i` is in the first stack of its note (the top-level settings, which the meter follows). */
   const firstStack = (i: number): boolean => i % blockOf() < stackOf();
@@ -3864,7 +3862,6 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
       shape = want;
       groups = Array.from({ length: n }, () => ({ note: -1, held: false, t: 0, below: null }));
       sustained.clear();
-      monoSide.clear();
       // stop the arpeggiator's current note as well: it belonged to a voice layout that no longer exists
       arpCur = -1;
     }
@@ -3882,6 +3879,11 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
       phaseLfo3(i);
     }
     if (!(p.arp && p.arp.on) && arpRun) arpStop();
+    // the arpeggio now takes only the keys below a split: those from it up leave it, to be played as keys again
+    if (arpBelow()) {
+      arpNotes = arpNotes.filter((k) => k < split!);
+      for (const k of Array.from(arpKeys)) if (k >= split!) arpKeys.delete(k);
+    }
   }
 
   /** A voice about to play a note picks up the `common` LFOs where they are: it ran no LFO while it was silent. */
@@ -3899,7 +3901,6 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
   /** Plays note `n` on side `below` of any split (its key's own side, unless the arpeggiator gives it another). */
   function voiceOn(n: number, below: boolean | null = sideOf(n)) {
     if (P!.poly!.mono) {
-      monoSide.set(n, below);
       groupVoices(0, (v, i) => {
         if (!plays(i, below)) return;
         v.handle({ type: 'offset', semi: offsetOf(i % stackOf()) });
@@ -3956,18 +3957,19 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
     x.t = ++clock;
     x.below = below;
   }
-  /** Lets note `n` go: on side `below` of a split when given (an arpeggio note), else wherever it sounds. */
-  function voiceOff(n: number, side?: boolean | null) {
+  /**
+   * Lets note `n` go on side `side` of a split (null with none): a key's own side, or the arpeggio note's, which may
+   * sit above the split. The same pitch on the other side is another note and is left sounding.
+   */
+  function voiceOff(n: number, side: boolean | null) {
     if (P!.poly!.mono) {
-      const below = side !== undefined ? side : monoSide.has(n) ? monoSide.get(n)! : sideOf(n);
-      monoSide.delete(n);
       groupVoices(0, (v, i) => {
-        if (plays(i, below)) v.handle({ type: 'noteOff', n });
+        if (plays(i, side)) v.handle({ type: 'noteOff', n });
       });
       return;
     }
     groups.forEach((x, g) => {
-      if (x.held && x.note === n && (side === undefined || x.below === side)) {
+      if (x.held && x.note === n && x.below === side) {
         x.held = false;
         x.t = ++clock;
         groupVoices(g, (v, i) => {
@@ -4303,7 +4305,6 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
     keys.length = 0;
     phraseHeld.clear();
     sustained.clear();
-    monoSide.clear();
     arpKeys.clear();
     arpStop();
     voices.forEach((v) => v.handle({ type: 'panic' }));
