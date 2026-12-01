@@ -535,7 +535,13 @@ icons` (the toggles' icons and LEDs without their words, which stay in their too
   stands on the dock outside its height, so the page measures it into `--kys-strip-h` as it slides,
   and the card rises with it (t-174). The inspector
   (Inspect) and the effects rack (Effects, in the bar) open in the same card, so there is one card
-  at a time; below `lg` the rack stays under the keyboard.
+  at a time; below `lg` the rack stays under the keyboard. As the Inspector the card keeps off what it explains
+  (t-369): the section of the control, jack or cable's jacks being inspected (or a box round one outside every section,
+  or the section or mark itself) is drawn unseen by `InspectTargetLayer` (`data-inspect-target`), and when the docked
+  card is over it, the card crosses to the other side if it would be over less of it there (`crossesOver`). It does not
+  follow the pointer: it stays put until the subject comes under it, measures only once the subject has stayed the
+  same for `INSPECT_DWELL_MS` (so a pointer crossing the panel does not send it about), and never moves while the
+  pointer is on it. Dragged or docked with ⇆, it stays where it is put, as for a lesson.
 - **The tutor slides in over the panel** (`TutorDrawer`, `drawers.tsx`) rather than pushing the
   player narrower. It is rendered all the time, the drawer `hidden` while closed, so an answer
   streams on and a closed one is out of the accessibility tree. Ask AI, the drawer's ✕ and Escape
