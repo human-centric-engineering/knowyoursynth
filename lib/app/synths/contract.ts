@@ -2109,6 +2109,12 @@ export interface ArpParams {
    * Jupiter-8's split, where the arpeggio plays the lower section). Without a split it does nothing.
    */
   below?: boolean;
+  /**
+   * Clocked by LFO 1 instead of `bpm` (the Pro-1's arpeggiator): the first note plays at once, and each next one as the
+   * LFO starts a new cycle, the square's rising edge, so it stays in step with the LFO. Needs `lfo.common`; without it
+   * the arpeggio falls back to `bpm`.
+   */
+  lfoClock?: boolean;
 }
 
 /** One effects slot: an algorithm with its parameters in display units, or empty. */

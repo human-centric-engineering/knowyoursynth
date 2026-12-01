@@ -55,6 +55,12 @@ type JackRest<J extends Jack> = Omit<J, 'id' | 'x' | 'y' | 'r' | 'label' | 'labe
 // The envelope knobs print a time ring as well as 1–10: 10 ms at nine o'clock, .1 (s) at twelve, 1 (s) at three. That is
 // one decade per 2.7 knob units, which gives about 2 ms at 1 and 4.6 s at 10. The guide itself gives no times.
 const envTime = (v: number): number => 0.1 * Math.pow(10, (v - 5.5) / 2.7);
+/**
+ * ADS 1 DECAY input: octaves of rate for a full-scale source. It sums with the knob (the spec's `combine: sum`), so a
+ * rising voltage makes the time longer, as turning DECAY clockwise does; a full-scale source moves it as far as half
+ * the knob, 5 units of a decade per 2.7. The guide gives no scale: a reasoned choice.
+ */
+const DECAY_CV_OCT = -(5 / 2.7) * Math.log2(10);
 const lfoHz = (v: number): number => 0.01 * Math.pow(10, v * 0.4); // 0.01 Hz to 100 Hz, as printed
 const vcfHz = (v: number): number => expMap(v / 10, 16, 16000); // 16 Hz to 16 kHz, as printed
 /** VCO FREQUENCY: 440 Hz at the centre, 10 Hz to 10 kHz across the knob, so one knob unit is about an octave. */
@@ -716,9 +722,15 @@ jackIn('j.ads1Attack', 1390, 78, 'ATTACK', {
 });
 jackIn('j.ads1Decay', 1545, 78, 'DECAY', {
   name: 'ADS 1 DECAY',
-  signal: null,
-  dest: null,
-  help: 'Voltage control of ADS 1’s decay and release time. Not modelled in this app: a cable can be drawn but does nothing.',
+  dest: 'env1DecRate',
+  // DECAY OFF takes the stages off the DECAY control altogether, so the input goes with the knob
+  amt: (v) => (v['ads1.decayOff'] ? 0 : DECAY_CV_OCT),
+  add: true,
+  check: (v) =>
+    v['ads1.decayOff']
+      ? 'DECAY OFF is on, so neither the knob nor this input sets the decay: switch it off.'
+      : null,
+  help: 'Adds to ADS 1’s DECAY knob, which sets both the decay and the release of the loudness envelope. A rising voltage makes them longer, as turning the knob clockwise does. With DECAY OFF on, it does nothing.',
 });
 jackIn('j.ads1Sustain', 1701, 78, 'SUSTAIN', {
   name: 'ADS 1 SUSTAIN',
@@ -1050,7 +1062,7 @@ const kobol: SynthDef & { version: number } = {
     invert: 'REV OUT',
     noise: 'the noise generator',
   },
-  destNames: { multIn: 'the pitch of the VCOs' },
+  destNames: { multIn: 'the pitch of the VCOs', env1DecRate: 'ADS 1 DECAY' },
   decor,
   areas,
   controls,

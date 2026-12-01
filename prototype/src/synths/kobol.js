@@ -16,6 +16,8 @@ import moreSounds from '@/synths/sounds/kobol.js';
 // The envelope knobs print a time ring as well as 1–10: 10 ms at nine o'clock, .1 (s) at twelve, 1 (s) at three. That is
 // one decade per 2.7 knob units, which gives about 2 ms at 1 and 4.6 s at 10. The guide itself gives no times.
 const envTime = (v) => 0.1 * Math.pow(10, (v - 5.5) / 2.7);
+// ADS 1 DECAY input: octaves of rate for a full-scale source, as far as half the knob; a rising voltage lengthens it
+const DECAY_CV_OCT = -(5 / 2.7) * Math.log2(10);
 const lfoHz = (v) => 0.01 * Math.pow(10, v * 0.4); // 0.01 Hz to 100 Hz, as printed
 const vcfHz = (v) => expMap(v / 10, 16, 16000); // 16 Hz to 16 kHz, as printed
 /** VCO FREQUENCY: 440 Hz at the centre, 10 Hz to 10 kHz across the knob, so one knob unit is about an octave. */
@@ -300,7 +302,7 @@ jack('j.vcfFreq', 1077, 78, 'VCF FREQUENCY', 'in', { dest: 'cutoff', amt: 5, add
 jack('j.res', 1233, 78, 'RESONANCE', 'in', { dest: 'res', amt: 1, add: true, help: 'Voltage control of resonance, added to the RESONANCE knob.' });
 jack('j.gateIn', 1311, 78, 'GATE IN', 'in', { dest: 'gateIn', amt: 1, help: 'An outside gate for both envelopes, in place of the notes played. Patch LFO OUT 2 with the square LFO here and the envelopes fire on their own, in time with the LFO.' });
 jack('j.ads1Attack', 1390, 78, 'ATTACK', 'in', { name: 'ADS 1 ATTACK', signal: null, dest: null, help: 'Voltage control of ADS 1’s attack time. Not modelled in this app: a cable can be drawn but does nothing.' });
-jack('j.ads1Decay', 1545, 78, 'DECAY', 'in', { name: 'ADS 1 DECAY', signal: null, dest: null, help: 'Voltage control of ADS 1’s decay and release time. Not modelled in this app: a cable can be drawn but does nothing.' });
+jack('j.ads1Decay', 1545, 78, 'DECAY', 'in', { name: 'ADS 1 DECAY', dest: 'env1DecRate', amt: (v) => (v['ads1.decayOff'] ? 0 : DECAY_CV_OCT), add: true, check: (v) => (v['ads1.decayOff'] ? 'DECAY OFF is on, so neither the knob nor this input sets the decay: switch it off.' : null), help: 'Adds to ADS 1’s DECAY knob, which sets both the decay and the release of the loudness envelope. A rising voltage makes them longer, as turning the knob clockwise does. With DECAY OFF on, it does nothing.' });
 jack('j.ads1Sustain', 1701, 78, 'SUSTAIN', 'in', { name: 'ADS 1 SUSTAIN', signal: null, dest: null, help: 'Voltage control of ADS 1’s sustain level. Not modelled in this app: a cable can be drawn but does nothing.' });
 jack('j.ads1Out', 1779, 78, 'ADS 1 OUT', 'out', { signal: 'env1', help: 'ADS 1, the loudness envelope, as a voltage.' });
 
@@ -637,7 +639,7 @@ export default {
     att1: 'the LFO at LFO VOLUME’s level', mult: 'the VCO modulation bus', sum1: 'the voltage processor output', invert: 'REV OUT',
     noise: 'the noise generator',
   },
-  destNames: { multIn: 'the pitch of the VCOs' },
+  destNames: { multIn: 'the pitch of the VCOs', env1DecRate: 'ADS 1 DECAY' },
   lineage,
   decor, areas, controls, jacks, init, toEngine, presets: [...presets, ...moreSounds],
 };

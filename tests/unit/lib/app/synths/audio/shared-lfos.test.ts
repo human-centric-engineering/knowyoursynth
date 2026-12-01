@@ -138,3 +138,55 @@ describe('LFOs shared by every voice (common)', () => {
     });
   });
 });
+
+describe('arpeggiator clocked by LFO 1 (arp.lfoClock)', () => {
+  /**
+   * One voice in the poly wrapper arpeggiating C4 and C5 under a 10 Hz common LFO, whose cycles start every 4800
+   * samples. The keys go down 1200 samples into the first cycle, so the step to C5 comes at 4800 on the LFO's clock and
+   * at 6000 counted from the key press. The step is read from the pitch, a bare saw's rising zero crossings.
+   */
+  function arp(lfoClock: boolean): EngineParams {
+    return monoParams({
+      osc: [{ level: 0.8, mix: { saw: 1 }, semi: 0 }],
+      filter: {
+        type: 'ladder',
+        mode: 'lp',
+        cutoff: 16000,
+        res: 0,
+        envAmt: 0,
+        envSrc: 'env1',
+        kbd: 0,
+      },
+      lfo: { rate: 10, mix: { tri: 1 }, keySync: false, common: true },
+      poly: { voices: 1, stack: 1, mono: true },
+      // the sixteenth at 150 bpm is one 10 Hz cycle: the same rate, but counted from the key press
+      arp: { on: true, bpm: 150, gate: 0.5, mode: 'up', octaves: 1, hold: false, lfoClock },
+    });
+  }
+  const held: Timed[] = [
+    [1200, { type: 'noteOn', n: 60 }],
+    [1200, { type: 'noteOn', n: 72 }],
+  ];
+  /** Rising zero crossings per second between `from` and `to`: about the pitch in Hz. */
+  const hz = (b: Float32Array, from: number, to: number): number => {
+    let mean = 0;
+    for (let i = from; i < to; i++) mean += b[i] / (to - from);
+    let n = 0;
+    for (let i = from + 1; i < to; i++) if (b[i - 1] - mean < 0 && b[i] - mean >= 0) n++;
+    return (n * 48000) / (to - from);
+  };
+
+  it('plays the first note at once and steps to the next as the LFO starts its next cycle', () => {
+    const r = render(arp(true), { len: 15000, events: held });
+    expect(hz(r.out, 1800, 4600)).toBeLessThan(400); // C4, 262 Hz
+    // C5, 523 Hz, for the whole cycle from the wrap at 4800: one step per wrap, not a second one on its heels
+    expect(hz(r.out, 4900, 9500)).toBeGreaterThan(400);
+    expect(hz(r.out, 9700, 14300)).toBeLessThan(400); // back to C4 at the next wrap, 9600
+  });
+
+  it('without it, counts whole steps from the key press, out of step with the LFO', () => {
+    const r = render(arp(false), { len: 7200, events: held });
+    expect(hz(r.out, 4900, 5900)).toBeLessThan(400); // still C4 past the wrap
+    expect(hz(r.out, 6100, 7100)).toBeGreaterThan(400); // C5 a full step from the key press
+  });
+});

@@ -2564,8 +2564,14 @@
     "patched:* out.volume=7.5": { "volume": 0.61320282613276 },
     "patched:* out.volume=10": { "volume": 1 }
   },
-  "checks": {},
+  "checks": {
+    "j.ads1Decay": {
+      "init": null,
+      "ads1.decayOff=true": "DECAY OFF is on, so neither the knob nor this input sets the decay: switch it off."
+    }
+  },
   "depths": {
+    "j.ads1Decay": { "init": -6.151718694235855, "ads1.decayOff=true": 0 },
     "j.vpIn1": {
       "init": 1,
       "vp.in1=0": 0,

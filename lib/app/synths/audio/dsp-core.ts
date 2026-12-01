@@ -4204,6 +4204,17 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
   /** Whether the arpeggiator takes key `n`, rather than the key playing as usual. */
   const arpTakes = (n: number): boolean => arpOn() && !(arpBelow() && n >= split!);
   const stepLen = (): number => Math.max(1, Math.round((60 / Math.max(P!.arp!.bpm, 1) / 4) * sr));
+  /** Samples to the next arpeggio step: a sixteenth at `bpm`, or with `lfoClock` until LFO 1's shared phase next wraps. */
+  const arpLen = (): number => {
+    const hz = lfoRates[0];
+    if (!P!.arp!.lfoClock || !hz) return stepLen();
+    const ph = lfoShared[0],
+      cyc = sr / hz;
+    // a step that lands on the wrap can find the phase a hair short of it: that wrap is this step's, so wait for the next
+    let left = (Math.floor(ph) + 1 - ph) * cyc;
+    if (left < 0.5) left += cyc;
+    return Math.max(1, Math.round(left));
+  };
   /** The arpeggio's notes in order, and beside each the key it came from (its side of a split, not its octave's). */
   function arpSeq(): { seq: number[]; src: number[] } {
     const a = P!.arp!;
@@ -4243,7 +4254,7 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
       P!.arp!.mode === 'random' ? Math.floor(Math.random() * seq.length) : arpPos % seq.length;
     const n = seq[at];
     arpPos++;
-    const len = stepLen();
+    const len = arpLen();
     arpWait = len;
     const g = Math.min(Math.max(P!.arp!.gate, 0), 1);
     if (g > 0) {

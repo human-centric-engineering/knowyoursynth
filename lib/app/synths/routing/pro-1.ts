@@ -3,9 +3,10 @@
  * block and edge ids are the spec's module and connection ids; switches, levels and jacks are the definition's
  * (`defs/pro-1.ts`).
  *
- * Where the definition says less than the spec, it decides. Its sequencer and arpeggiator switches are on the panel
- * but `toEngine()` ignores them, so those modules and their connections are omitted, the keyboard pitch (`c01`) is
- * drawn fixed, and the switches sit on the pitch block, which the spec says picks the note source. A cable in EXT
+ * Where the definition says less than the spec, it decides. Its sequencer switches are on the panel but `toEngine()`
+ * ignores them, so that module and its connections are omitted and the switches sit on the pitch block, which the
+ * spec says picks the note source. The arpeggiator is the engine's, clocked by the LFO alone (GATE/CLK does not
+ * clock it), so `c21` is drawn unbroken, and the keyboard reaches the pitch directly (`c01`) only with ARP off. A cable in EXT
  * takes the noise's place at the NOISE/EXT level, as `toEngine()` does, so the EXT jack breaks the noise normal
  * (`c72`) and the external input needs no block of its own. GATE/CLK re-fires only the filter envelope.
  *
@@ -74,9 +75,21 @@ export const routing: SynthRouting = {
       id: 'pitch_bus',
       name: 'Pitch',
       module: 'glide',
-      controls: ['out.tune', 'glide.rate', 'glide.mode', 'seq.select', 'seq.transport', 'arp.mode'],
+      controls: ['out.tune', 'glide.rate', 'glide.mode', 'seq.select', 'seq.transport'],
       description:
-        'Adds the OSC CV input and MASTER TUNE to the keyboard pitch, applies GLIDE, and feeds the oscillators and filter tracking. The sequencer and arpeggiator switches are not modelled.',
+        'Adds the OSC CV input and MASTER TUNE to the keyboard pitch, or the arpeggiator’s, applies GLIDE, and feeds the oscillators and filter tracking. The sequencer switches are not modelled.',
+    },
+    {
+      id: 'arpeggiator',
+      name: 'Arpeggiator',
+      module: 'mode',
+      controls: ['arp.mode'],
+      description:
+        'Plays the held keys one after another, UP or UP/DOWN, one note per cycle of the LFO.',
+      specs: [
+        { label: 'Orders', value: 'Up, up/down' },
+        { label: 'Clock', value: 'The LFO' },
+      ],
     },
     {
       id: 'gate_logic',
@@ -93,7 +106,7 @@ export const routing: SynthRouting = {
       controls: ['lfo.rate', 'lfo.saw', 'lfo.tri', 'lfo.pulse'],
       meter: 'lfo',
       description:
-        'A low-frequency oscillator whose three shapes switch on together. A source in the matrix and the clock for REPEAT.',
+        'A low-frequency oscillator whose three shapes switch on together. A source in the matrix and the clock for REPEAT and the arpeggiator.',
       specs: [
         { label: 'Rate', value: '0.08 to 30 Hz' },
         { label: 'Shapes', value: 'Sawtooth, triangle, pulse' },
@@ -235,7 +248,14 @@ export const routing: SynthRouting = {
     },
   ],
   edges: [
-    { id: 'c01', from: 'midi', to: 'pitch_bus', signal: 'cv', label: 'pitch' },
+    {
+      id: 'c01',
+      from: 'midi',
+      to: 'pitch_bus',
+      signal: 'cv',
+      label: 'pitch',
+      when: { id: 'arp.mode', eq: 'off' },
+    },
     { id: 'c02', from: 'midi', to: 'gate_logic', signal: 'gate' },
     {
       id: 'c03',
@@ -245,6 +265,30 @@ export const routing: SynthRouting = {
       label: 'mod wheel',
       levels: [WHEEL],
     },
+    {
+      id: 'c06',
+      from: 'midi',
+      to: 'arpeggiator',
+      signal: 'cv',
+      label: 'held keys',
+      when: { id: 'arp.mode', in: ['up', 'updown'] },
+    },
+    {
+      id: 'c12',
+      from: 'arpeggiator',
+      to: 'pitch_bus',
+      signal: 'cv',
+      label: 'pitch',
+      when: { id: 'arp.mode', in: ['up', 'updown'] },
+    },
+    {
+      id: 'c13',
+      from: 'arpeggiator',
+      to: 'gate_logic',
+      signal: 'gate',
+      when: { id: 'arp.mode', in: ['up', 'updown'] },
+    },
+    { id: 'c21', from: 'lfo', to: 'arpeggiator', signal: 'gate', label: 'clock' },
     {
       id: 'c22',
       from: 'lfo',
@@ -338,18 +382,13 @@ export const routing: SynthRouting = {
   },
   omitted: {
     sequencer: 'Not modelled: toEngine() ignores the sequencer switches.',
-    arpeggiator: 'Not modelled: toEngine() ignores the ARP switch.',
     ext_in:
       'Drawn as the EXT jack on the mixer: a cable there breaks c72 and plays at its NOISE/EXT level.',
     c04: 'Sequencer recording is not modelled.',
     c05: 'Sequencer recording is not modelled.',
-    c06: 'The arpeggiator is not modelled.',
     c10: 'The sequencer is not modelled.',
     c11: 'The sequencer is not modelled.',
-    c12: 'The arpeggiator is not modelled.',
-    c13: 'The arpeggiator is not modelled.',
     c20: 'The sequencer clock is not modelled.',
-    c21: 'The arpeggiator clock is not modelled.',
     c73: 'A cable in EXT takes the place of the noise on c72.',
   },
 };

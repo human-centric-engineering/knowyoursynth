@@ -17922,7 +17922,7 @@ export const SOUNDS: SoundSpec[] = [
     tags: ['seq', 'new wave', '80s', 'arp'],
     level: 1,
     blurb: 'A chiming, flanged-sounding arpeggio pattern, the spacey new wave guitar-synth sound.',
-    how: "The Pro-1's arpeggiator is not modelled, so the pattern is written as a riff. A saw and a pulse a few cents apart, through a resonant filter, chime and beat like a flanger.",
+    how: 'The pattern is written as a riff, so it keeps its tempo whatever the LFO is doing. A saw and a pulse a few cents apart, through a resonant filter, chime and beat like a flanger.',
     bpm: 145,
     riff: [
       [0, 59, 0.15],

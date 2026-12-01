@@ -1136,8 +1136,32 @@
     "seq.select=\"seq1\"": {},
     "seq.select=\"seq2\"": {},
     "seq.transport=\"record\"": {},
-    "arp.mode=\"up\"": {},
-    "arp.mode=\"updown\"": {},
+    "arp.mode=\"up\"": {
+      "arp": {
+        "bpm": 23.237900077244504,
+        "gate": 0.5,
+        "hold": false,
+        "lfoClock": true,
+        "mode": "up",
+        "octaves": 1,
+        "on": true
+      },
+      "lfo": { "common": true, "keySync": false, "mix": { "tri": 1 }, "rate": 1.5491933384829668 },
+      "poly": { "mono": true, "stack": 1, "voices": 1 }
+    },
+    "arp.mode=\"updown\"": {
+      "arp": {
+        "bpm": 23.237900077244504,
+        "gate": 0.5,
+        "hold": false,
+        "lfoClock": true,
+        "mode": "updown",
+        "octaves": 1,
+        "on": true
+      },
+      "lfo": { "common": true, "keySync": false, "mix": { "tri": 1 }, "rate": 1.5491933384829668 },
+      "poly": { "mono": true, "stack": 1, "voices": 1 }
+    },
     "mode.poly=true": {},
     "mode.retrig=true": { "trig": { "drone": false, "repeat": false, "retrig": true } },
     "mode.repeat=true": { "trig": { "drone": false, "repeat": true, "retrig": false } },
@@ -2459,8 +2483,32 @@
     "patched:* seq.select=\"seq1\"": {},
     "patched:* seq.select=\"seq2\"": {},
     "patched:* seq.transport=\"record\"": {},
-    "patched:* arp.mode=\"up\"": {},
-    "patched:* arp.mode=\"updown\"": {},
+    "patched:* arp.mode=\"up\"": {
+      "arp": {
+        "bpm": 23.237900077244504,
+        "gate": 0.5,
+        "hold": false,
+        "lfoClock": true,
+        "mode": "up",
+        "octaves": 1,
+        "on": true
+      },
+      "lfo": { "common": true, "keySync": false, "mix": { "tri": 1 }, "rate": 1.5491933384829668 },
+      "poly": { "mono": true, "stack": 1, "voices": 1 }
+    },
+    "patched:* arp.mode=\"updown\"": {
+      "arp": {
+        "bpm": 23.237900077244504,
+        "gate": 0.5,
+        "hold": false,
+        "lfoClock": true,
+        "mode": "updown",
+        "octaves": 1,
+        "on": true
+      },
+      "lfo": { "common": true, "keySync": false, "mix": { "tri": 1 }, "rate": 1.5491933384829668 },
+      "poly": { "mono": true, "stack": 1, "voices": 1 }
+    },
     "patched:* mode.poly=true": {},
     "patched:* mode.retrig=true": { "trig": { "drone": false, "repeat": false, "retrig": true } },
     "patched:* mode.repeat=true": { "trig": { "drone": false, "repeat": true, "retrig": false } },

@@ -135,15 +135,15 @@
     }
   ],
   "limits": {
-    "intro": "The two oscillators, the ladder filter, both envelopes and the whole of the direct and wheel modulation matrix are modelled, as is the patch bay.",
+    "intro": "The two oscillators, the ladder filter, both envelopes, the arpeggiator and the whole of the direct and wheel modulation matrix are modelled, as is the patch bay.",
     "items": [
       {
         "title": "Sequencer",
         "text": "SEQUENCE A/B and the RECORD / PLAY switch are not modelled. Use the Play button on the player bar to hear a sound in motion."
       },
       {
-        "title": "Arpeggiator",
-        "text": "The ARPEGGIATOR switch, which on the hardware steps through the keys you hold at the LFO rate, is not modelled."
+        "title": "Arpeggiator clock",
+        "text": "The arpeggiator follows the LFO alone. A clock patched into GATE/CLK, which drives it on the hardware, only re-triggers the filter envelope here, and a voltage at LFO CV changes the wobble but not the arpeggio's speed."
       },
       {
         "title": "POLY / MONO",
