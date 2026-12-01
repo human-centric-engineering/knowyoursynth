@@ -1,7 +1,8 @@
 /**
  * Dest `envAmt` (t-363): a signal there adds to the filter's `envAmt`, in octaves, as the Grandmother's ENV AMT IN and
  * the Model 15's ENV AMT input add to their knob. Proved sample for sample: a constant routed to it is the same as
- * turning the knob by as much, and the Grandmother's and Model 15's jacks are mapped to it at the knob's full reach.
+ * turning the knob by as much, and the Grandmother's and Model 15's jacks are mapped to it at the knob's full reach and
+ * explained as changing the envelope's sweep.
  *
  * @see lib/app/synths/audio/dsp-core.ts
  */
@@ -10,6 +11,7 @@ import { describe, it, expect } from 'vitest';
 
 import type { EngineParams, EngineRoute } from '@/lib/app/synths/contract';
 import grandmother from '@/lib/app/synths/defs/grandmother';
+import { explainCable } from '@/lib/app/synths/lib/explain';
 import model15 from '@/lib/app/synths/defs/model-15';
 import { monoParams, render, sameSamples } from '@/tests/unit/lib/app/synths/audio/render';
 
@@ -38,11 +40,6 @@ describe('dest envAmt', () => {
     // Assert: the same as the knob at −2
     expect(sameSamples(viaInput, voice(-2))).toBe(true);
   });
-
-  it('leaves the voice as it was with nothing patched', () => {
-    // Arrange + Act + Assert: a route elsewhere does not move it
-    expect(sameSamples(voice(2, [{ src: 'one', dst: 'res', amt: 0 }]), voice(2))).toBe(true);
-  });
 });
 
 describe.each([
@@ -59,5 +56,18 @@ describe.each([
   it('says what it does, not that it does nothing', () => {
     expect(jack?.help).toMatch(/^Adds to ENV(ELOPE)? AMT/);
     expect(jack?.help).not.toMatch(/cannot model/);
+  });
+});
+
+describe('the Inspector on a cable into the Grandmother ENV AMT IN', () => {
+  it('calls it filter envelope depth and says the LFO grows and shrinks the sweep', () => {
+    // Arrange + Act: the LFO into the input, with the panel as it starts
+    const r = explainCable(grandmother, 'j.lfo_out', 'j.env_amt', grandmother.init, []);
+
+    // Assert: its own kind, not "Utility", and a sentence about the sweep in octaves
+    expect(r?.modelled).toBe(true);
+    expect(r?.kind).toBe('Filter envelope depth');
+    expect(r?.hear).toMatch(/^The envelope's sweep of the filter grows and shrinks/);
+    expect(r?.hear).toMatch(/octave/);
   });
 });

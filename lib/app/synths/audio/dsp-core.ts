@@ -652,7 +652,9 @@ function createVoice(
   /** Whether anything reaches dest `env2Rate` / `env1DecRate`, so the envelopes skip them otherwise. */
   let env2RateOn = false,
     env1DecOn = false,
-    env1RateOn = false;
+    env1RateOn = false,
+    /** Dest `envAmt` has a source (`compile`), so the cutoff reads it; otherwise it is never read. */
+    envAmtOn = false;
   /** Whether anything reads signal `eoc` / `eon`, so they are worked out only then. */
   let eocOn = false,
     eonOn = false;
@@ -1101,6 +1103,7 @@ function createVoice(
     env2RateOn = fed(DI.env2Rate);
     env1DecOn = fed(DI.env1DecRate);
     env1RateOn = fed(DI.env1Rate);
+    envAmtOn = fed(DI.envAmt);
     if (!env2RateOn) env[1].rA = env[1].rD = 1;
     if (!env1RateOn) env[0].rA = 1;
     if (!env1DecOn && !env1RateOn) env[0].rD = 1;
@@ -3146,7 +3149,10 @@ function createVoice(
         // ── filter (2× oversampled) ──
         let fc = Math.exp(
           cutLog +
-            ((f.envAmt + ev(DI.envAmt)) * S[envSrcIdx] + f.kbd * kbdOct + ev(DI.cutoff) + accCut) *
+            ((envAmtOn ? f.envAmt + ev(DI.envAmt) : f.envAmt) * S[envSrcIdx] +
+              f.kbd * kbdOct +
+              ev(DI.cutoff) +
+              accCut) *
               Math.LN2
         );
         fcNow = fc;

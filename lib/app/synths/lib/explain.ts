@@ -241,6 +241,8 @@ const GROUP: Record<string, string | undefined> = {
   wave2: 'wave',
   lvl1: 'level',
   lvl2: 'level',
+  // the Grandmother's and Model 15's ENV AMT inputs: how far the envelope sweeps the cutoff
+  envAmt: 'envAmt',
   extIn: 'audioIn',
   vcfIn: 'audioIn',
   vcfBpIn: 'audioIn',
@@ -298,6 +300,7 @@ const KIND_LABEL: Record<string, string> = {
   level: 'Level control',
   trig: 'Trigger',
   audioIn: 'Audio re-route',
+  envAmt: 'Filter envelope depth',
   util: 'Utility',
 };
 const UNIT: Record<string, string | undefined> = {
@@ -310,6 +313,7 @@ const UNIT: Record<string, string | undefined> = {
   amp: 'the loudness',
   lfoRate: 'the LFO speed',
   delayTime: 'the delay time',
+  envAmt: 'how far the envelope sweeps the filter',
 };
 const LFO_SHAPES: Record<string, string | undefined> = {
   tri: 'triangle',
@@ -661,7 +665,7 @@ function sizeText(group: string, amount: number): string {
       ? `${Math.max(1, Math.round(a * 100))} cents`
       : `${r1(a)} semitone${r1(a) === '1' ? '' : 's'}`;
   }
-  if (group === 'cutoff' || group === 'lfoRate' || group === 'delayTime')
+  if (group === 'cutoff' || group === 'envAmt' || group === 'lfoRate' || group === 'delayTime')
     return a < 0.1 ? 'a small fraction of an octave' : `${r1(a)} octave${r1(a) === '1' ? '' : 's'}`;
   return `${Math.round(a * 100)}% of its range`;
 }
@@ -756,6 +760,26 @@ const HEAR: Record<string, Record<string, HearFn | undefined> | undefined> = {
       `Key tracking by cable: the cutoff moves ${x.depth}, so ${x.sign < 0 ? 'higher notes get duller' : 'higher notes stay as bright as low ones (or brighter)'}.`,
     random: (x) =>
       `The cutoff moves to ${x.live} (${x.depth}).${x.smooth ? ' With the glide this long the steps blur into a slow, aimless drift in brightness.' : ' With resonance up, each step rings at its own pitch: the burbling "computer" effect.'}`,
+  },
+  envAmt: {
+    lfo: (x) =>
+      `The envelope's sweep of the filter grows and shrinks ${times(x.hz)} (${x.depth}). Notes played as it grows start brighter and pluckier; notes played as it shrinks barely open the filter. Held notes change their sweep as the LFO moves.`,
+    fast: (x) =>
+      `The LFO is at ${fmtHz(x.hz)}, so it shakes the envelope's sweep faster than you can follow: while the envelope is moving, the cutoff gains a rasping edge at the LFO rate. Between notes, when the envelope is at rest, nothing is heard.`,
+    audio: (x) =>
+      `${cap(x.src)} shakes the envelope's sweep at audio rate (${x.depth} at full level): a rasp on top of each note while its envelope is moving, gone once the envelope settles.`,
+    noise: (x) =>
+      `Noise jitters the envelope's sweep (${x.depth}), so each filter pluck comes out rough and a little different.`,
+    env: (x) =>
+      x.sign < 0
+        ? `The envelope narrows its own sweep as it rises (by as much as ${x.size}), so the filter opens less than the knob says and the pluck is softened.`
+        : `The envelope widens its own sweep as it rises (by as much as ${x.size}), so the filter opens further and faster: a sharper, snappier pluck.`,
+    gate: (x) =>
+      `While a key is held the envelope sweeps the filter ${x.sign < 0 ? 'less' : 'further'}, by ${x.size}. Every note is the same, so it is like turning the envelope-amount knob ${x.sign < 0 ? 'down' : 'up'}.`,
+    kbd: (x) =>
+      `The envelope's sweep follows the keyboard (${x.depth}): ${x.sign < 0 ? 'higher notes get a smaller sweep, so they pluck less' : 'higher notes get a wider sweep, so they pluck harder'}.`,
+    random: (x) =>
+      `The envelope's sweep moves to ${x.live} (${x.depth}), so some notes pluck hard and others barely open the filter.`,
   },
   res: {
     lfo: (x) =>
