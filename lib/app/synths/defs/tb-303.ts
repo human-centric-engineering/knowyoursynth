@@ -731,9 +731,9 @@ function toEngine(v: ControlValues): EngineParams {
     ext: { level: 0 },
     // ENV MOD also pulls the filter's resting point down a little, as on the hardware
     filter: {
-      type: 'ladder',
+      type: 'diode',
       mode: 'lp',
-      cutoff: cutHz(num(v, 'filter.cutoff')) * Math.pow(2, -0.9 * env),
+      cutoff: cutHz(num(v, 'filter.cutoff')) * Math.pow(2, 0.35 - 0.9 * env),
       res: res * 0.97,
       envAmt: 0.5 + env * 4,
       envSrc: 'env1',
@@ -741,7 +741,7 @@ function toEngine(v: ControlValues): EngineParams {
     },
     env1: { a: 0.003, d: decay, s: 0, r: decay },
     env2: { a: 0.003, d: 3.5, s: 0, r: 0.012 },
-    vca: { envSrc: 'env2', bias: 0 },
+    vca: { envSrc: 'env2', bias: 0, gain: 1.35 },
     acid: {
       thresh: 0.9,
       force: !!v['seq.accent'],

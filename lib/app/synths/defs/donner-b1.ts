@@ -708,9 +708,9 @@ function toEngine(v: ControlValues): EngineParams {
     noise: { level: 0, color: 'white' },
     ext: { level: 0 },
     filter: {
-      type: 'ladder',
+      type: 'diode',
       mode: 'lp',
-      cutoff: cutHz(num(v, 'vcf.cutoff')),
+      cutoff: cutHz(num(v, 'vcf.cutoff')) * Math.pow(2, 0.35),
       res: res * 1.05,
       envAmt: depth * 4.5,
       envSrc: 'env1',
@@ -720,7 +720,7 @@ function toEngine(v: ControlValues): EngineParams {
     // The one envelope runs the VCA too (Sound On Sound). Its volume half dies away a little slower than the filter
     // half, so a short DECAY still leaves a note to hear.
     env2: { a: 0.003, d: 0.15 + decay * 1.5, s: 0, r: 0.012 },
-    vca: { envSrc: 'env2', bias: 0 },
+    vca: { envSrc: 'env2', bias: 0, gain: 1.35 },
     acid: {
       thresh: 0.9,
       force: !!v['seq.accent'],
