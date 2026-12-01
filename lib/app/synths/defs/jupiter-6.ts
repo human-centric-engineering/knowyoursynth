@@ -1046,7 +1046,7 @@ capBtn('arp.hold', X(642), Y(BY), LILAC, {
   label: 'HOLD',
   name: 'Hold',
   module: 'mode',
-  help: 'Latches the arpeggio, so it keeps playing after you let go; a new chord replaces the held one. On the hardware HOLD also sustains notes without the arpeggio, which is not modelled here.',
+  help: 'With the arpeggio on, latches it, so it keeps playing after you let go and a new chord replaces the held one; with it off, holds the notes you play, so they keep sounding after you let go, until HOLD is turned off. In a split it holds both halves.',
 });
 
 // KEY MODE; PANEL MODE printed, not modelled (both halves play the one panel).
@@ -1076,7 +1076,7 @@ controls.push({
   label: 'KEY MODE',
   name: 'Key mode',
   module: 'mode',
-  help: 'WHOLE plays one half of the synth on all six voices. SPLIT-1 and SPLIT-2 put the lower half below middle C and the upper half from middle C up; on the hardware SPLIT-1 gives the lower half four voices and the upper two, SPLIT-2 the reverse, and here the six are shared across the keyboard, so the two play alike. The hardware gives each half its own patch; here both play the panel, so a split is the same sound either side unless BALANCE sets them apart. On the hardware the split point can be moved; here it stays at middle C.',
+  help: 'WHOLE plays one half of the synth on all six voices. SPLIT-1 and SPLIT-2 put the lower half below middle C and the upper half from middle C up; SPLIT-1 gives the lower half four voices and the upper two, SPLIT-2 the reverse. The hardware gives each half its own patch; here both play the panel, so a split is the same sound either side unless BALANCE sets them apart. On the hardware the split point can be moved; here it stays at middle C.',
 });
 T(770, LB2, 'LOWER', 11.5);
 T(791, LB2, 'UPPER', 11.5);
@@ -1475,7 +1475,7 @@ const areas: Area[] = [
     module: 'mode',
     keywords: 'split whole lower upper layer',
     rects: [R(663, TY1, 812, BY1)],
-    help: 'KEY MODE splits the keyboard into a lower and an upper half at middle C (SPLIT-1 gives four voices to the lower half, SPLIT-2 two; here they share the six) or plays one half on the whole keyboard. PANEL MODE chooses which half the panel edits; here both play the one panel, so it is printed only.',
+    help: 'KEY MODE splits the keyboard into a lower and an upper half at middle C (SPLIT-1 gives four voices to the lower half, SPLIT-2 two) or plays one half on the whole keyboard. PANEL MODE chooses which half the panel edits; here both play the one panel, so it is printed only.',
   },
   {
     id: 'memory',
@@ -1670,7 +1670,8 @@ function wholeVoice(v: ControlValues, ctx?: Partial<EngineContext>): EngineParam
     },
     trig: { retrig: true, drone: false, repeat: false },
     paraphonic: false,
-    poly,
+    // HOLD with the arpeggio off holds the notes; with it on, it latches the arpeggio
+    poly: { ...poly, hold: !(up || down) && !!v['arp.hold'] },
     arp: {
       on: up || down,
       bpm: arpHz(num(v, 'arp.rate')) * 15,
@@ -1694,8 +1695,8 @@ function wholeVoice(v: ControlValues, ctx?: Partial<EngineContext>): EngineParam
 /**
  * KEY MODE. WHOLE is the panel on all six voices. SPLIT-1 and SPLIT-2 play the panel on both halves (t-364: one panel,
  * so both halves are the same patch), the upper half the top level and the lower half the engine's `layer`, split at
- * middle C. `poly.voices` counts notes across the split keyboard, so the six are shared rather than given four and two
- * as on the hardware, and SPLIT-1 and SPLIT-2 play alike; SOLO UNISON stacks three a half. BALANCE fades one half.
+ * middle C, with four voices below and two above (SPLIT-1) or the reverse (SPLIT-2, `layer.voices`); SOLO UNISON
+ * stacks three a half. BALANCE fades one half, and HOLD holds both halves.
  */
 function toEngine(v: ControlValues, ctx?: Partial<EngineContext>): EngineParams {
   const p = wholeVoice(v, ctx);
@@ -1711,7 +1712,14 @@ function toEngine(v: ControlValues, ctx?: Partial<EngineContext>): EngineParams 
     ...p,
     vca: half(Math.min(1, 1 + bal)),
     poly: poly && poly.stack === 6 ? { ...poly, stack: 3 } : poly,
-    layer: { ...voice, vca: half(Math.min(1, 1 - bal)), split: 60 },
+    // SPLIT-1 gives the lower section four of the six voices, SPLIT-2 two; HOLD holds both sections
+    layer: {
+      ...voice,
+      vca: half(Math.min(1, 1 - bal)),
+      split: 60,
+      voices: mode === 'split1' ? 4 : 2,
+      hold: !!poly?.hold,
+    },
   };
 }
 

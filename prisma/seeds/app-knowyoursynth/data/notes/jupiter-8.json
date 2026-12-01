@@ -67,7 +67,7 @@
     "items": [
       {
         "title": "Two patches at once",
-        "text": "The Jupiter-8 holds an upper and a lower patch and plays them whole, split or layered (DUAL, four voices each). Here KEY MODE splits the keyboard at middle C or layers it, BALANCE sets one half against the other and portamento’s UPPER ONLY glides the upper half alone, but both halves play the one panel: DUAL doubles each note, and a split is the same sound either side unless BALANCE or UPPER ONLY sets them apart. PANEL MODE, which picks the half the panel edits, does not change the sound. The eight voices are shared across a split rather than four a side, and the split point does not move. The arpeggio plays across the whole keyboard, where the hardware gives it to the lower half in a split, so the two HOLD buttons both latch it."
+        "text": "The Jupiter-8 holds an upper and a lower patch and plays them whole, split or layered (DUAL, four voices each). Here KEY MODE splits the keyboard at middle C or layers it, BALANCE sets one half against the other and portamento’s UPPER ONLY glides the upper half alone, but both halves play the one panel: DUAL doubles each note, and a split is the same sound either side unless BALANCE or UPPER ONLY sets them apart. PANEL MODE, which picks the half the panel edits, does not change the sound. In a split each half has four voices, the arpeggio plays the lower half, and each HOLD button holds its own half. The split point stays at middle C; on the hardware it can be moved."
       },
       {
         "title": "Ranges are estimates",
@@ -83,7 +83,7 @@
       },
       {
         "title": "Hold and the arpeggio clock",
-        "text": "HOLD latches the arpeggio; holding notes without the arpeggio is not modelled. Arpeggio EXT waits for a clock at a rear socket, which this app does not have, so the arpeggio stops."
+        "text": "HOLD latches the arpeggio, and with the arpeggio off it holds the notes played. Arpeggio EXT waits for a clock at a rear socket, which this app does not have, so the arpeggio stops."
       },
       {
         "title": "Patch memory and printed parts",

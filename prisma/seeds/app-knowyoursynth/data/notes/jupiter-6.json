@@ -107,7 +107,7 @@
     "items": [
       {
         "title": "Two patches at once",
-        "text": "The Jupiter-6 can split the keyboard into a lower and an upper patch (SPLIT-1 four voices low and two high, SPLIT-2 the reverse). Here KEY MODE splits the keyboard at middle C and BALANCE sets one half against the other, but both halves play the one panel, so they are the same sound unless BALANCE sets them apart; PANEL MODE, which picks the half the panel edits, does not change the sound. The six voices are shared across the split rather than given four and two, so SPLIT-1 and SPLIT-2 play alike. The split point does not move, and the BENDER switch beside BALANCE is not modelled."
+        "text": "The Jupiter-6 can split the keyboard into a lower and an upper patch (SPLIT-1 four voices low and two high, SPLIT-2 the reverse). Here KEY MODE splits the keyboard at middle C and BALANCE sets one half against the other, but both halves play the one panel, so they are the same sound unless BALANCE sets them apart; PANEL MODE, which picks the half the panel edits, does not change the sound. SPLIT-1 and SPLIT-2 share the six voices out four and two as on the hardware. The split point stays at middle C, where the hardware can move it, and the BENDER switch beside BALANCE is not modelled."
       },
       {
         "title": "The bender is the mod wheel",
@@ -123,7 +123,7 @@
       },
       {
         "title": "Arpeggio",
-        "text": "UP, DOWN and both together (up and down) work, with RATE, RANGE and HOLD. D&U, down then up, which the hardware gives when DOWN is pressed before UP, plays as U&D here. The arpeggio always runs from the internal rate; ARPEGGIO CLOCK IN is not modelled. HOLD only latches the arpeggio: on the hardware it also sustains notes with the arpeggio off."
+        "text": "UP, DOWN and both together (up and down) work, with RATE, RANGE and HOLD. D&U, down then up, which the hardware gives when DOWN is pressed before UP, plays as U&D here. The arpeggio always runs from the internal rate; ARPEGGIO CLOCK IN is not modelled. HOLD latches the arpeggio, and with the arpeggio off it holds the notes played, as on the hardware."
       },
       {
         "title": "LFO MOD latches",

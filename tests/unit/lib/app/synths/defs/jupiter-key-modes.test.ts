@@ -1,8 +1,9 @@
 /**
  * The Jupiter-6's and Jupiter-8's KEY MODE (t-364). Both halves play the one panel (the owner's ruling): WHOLE is the
  * panel alone; SPLIT puts a copy below middle C as the engine's `layer.split`; DUAL (Jupiter-8) plays both on every
- * key. BALANCE fades one half, the Jupiter-8's PORTAMENTO UPPER ONLY glides the upper half alone, and the voices are
- * counted as notes under `layer`.
+ * key. BALANCE fades one half, the Jupiter-8's PORTAMENTO UPPER ONLY glides the upper half alone, each half of a
+ * split has its own share of the voices, HOLD holds notes (each half its own on the Jupiter-8), and the Jupiter-8's
+ * arpeggio plays the lower half of a split.
  *
  * @see lib/app/synths/defs/jupiter-8.ts
  * @see lib/app/synths/defs/jupiter-6.ts
@@ -75,6 +76,37 @@ describe('Jupiter-8 KEY MODE', () => {
     expect(on.layer?.glide.time).toBe(on.glide.time);
   });
 
+  it('gives each half of a split four voices, and the arpeggio to the lower half', () => {
+    const p = jp8({ 'kbd.keyMode': 'split', 'arp.mode': 'up' });
+    expect(p.layer?.voices).toBe(4);
+    expect(p.arp).toMatchObject({ on: true, below: true });
+    expect(jp8({ 'kbd.keyMode': 'dual', 'arp.mode': 'up' }).arp?.below).toBeUndefined();
+  });
+
+  it('holds the notes with HOLD and the arpeggio off, and latches the arpeggio with it on', () => {
+    expect(jp8({ 'kbd.holdUpper': true }).poly?.hold).toBe(true);
+    expect(jp8({ 'kbd.holdLower': true }).poly?.hold).toBe(true);
+    const arp = jp8({ 'kbd.holdUpper': true, 'arp.mode': 'up' });
+    expect(arp.poly?.hold).toBe(false);
+    expect(arp.arp?.hold).toBe(true);
+  });
+
+  it('holds each half of a split by its own HOLD button', () => {
+    const upper = jp8({ 'kbd.keyMode': 'split', 'kbd.holdUpper': true });
+    expect(upper.poly?.hold).toBe(true);
+    expect(upper.layer?.hold).toBe(false);
+    const lower = jp8({ 'kbd.keyMode': 'split', 'kbd.holdLower': true });
+    expect(lower.poly?.hold).toBe(false);
+    expect(lower.layer?.hold).toBe(true);
+    // with the arpeggio on, HOLD LOWER latches the arpeggio on the lower half instead
+    const latched = jp8({ 'kbd.keyMode': 'split', 'kbd.holdLower': true, 'arp.mode': 'up' });
+    expect(latched.arp?.hold).toBe(true);
+    expect(latched.layer?.hold).toBe(false);
+    expect(jp8({ 'kbd.keyMode': 'split', 'kbd.holdUpper': true, 'arp.mode': 'up' }).arp?.hold).toBe(
+      false
+    );
+  });
+
   it('stacks a half’s four voices with UNISON', () => {
     expect(jp8({ 'assign.mode': 'unison' }).poly).toMatchObject({ voices: 8, stack: 8 });
     expect(jp8({ 'kbd.keyMode': 'split', 'assign.mode': 'unison' }).poly).toMatchObject({
@@ -98,12 +130,28 @@ describe('Jupiter-6 KEY MODE', () => {
     expect(whole.poly).toMatchObject({ voices: 6 });
   });
 
-  it.each(['split1', 'split2'])('splits at middle C at %s, sharing the six voices', (mode) => {
-    const p = jp6({ 'kbd.keyMode': mode });
-    expect(p.layer?.split).toBe(60);
-    expect(p.poly).toMatchObject({ voices: 6, stack: 1 });
-    expect(p.layer?.filter).toEqual(p.filter);
-    expect(p.vca.gain).toBeCloseTo(gain, 10);
+  it.each(['split1', 'split2'])(
+    'splits at middle C at %s, the six voices across the keyboard',
+    (mode) => {
+      const p = jp6({ 'kbd.keyMode': mode });
+      expect(p.layer?.split).toBe(60);
+      expect(p.poly).toMatchObject({ voices: 6, stack: 1 });
+      expect(p.layer?.filter).toEqual(p.filter);
+      expect(p.vca.gain).toBeCloseTo(gain, 10);
+    }
+  );
+
+  it('gives the lower half four voices at SPLIT-1 and two at SPLIT-2', () => {
+    expect(jp6({ 'kbd.keyMode': 'split1' }).layer?.voices).toBe(4);
+    expect(jp6({ 'kbd.keyMode': 'split2' }).layer?.voices).toBe(2);
+  });
+
+  it('holds the notes with HOLD and the arpeggio off, on both halves of a split', () => {
+    expect(jp6({ 'arp.hold': true }).poly?.hold).toBe(true);
+    expect(jp6({ 'arp.hold': true, 'arp.up': true }).poly?.hold).toBe(false);
+    const p = jp6({ 'kbd.keyMode': 'split1', 'arp.hold': true });
+    expect(p.poly?.hold).toBe(true);
+    expect(p.layer?.hold).toBe(true);
   });
 
   it('fades one half with BALANCE', () => {

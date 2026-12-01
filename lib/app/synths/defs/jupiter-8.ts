@@ -8,8 +8,8 @@
  * The Jupiter-8 holds an upper and a lower patch and plays them whole, split or layered (DUAL). This app keeps one
  * panel, so both halves play it (t-364, the owner's ruling): KEY MODE plays it whole, on both halves of every key
  * (the engine's `layer`, four notes) or split at C4 (`layer.split`), BALANCE sets the halves against each other and
- * PORTAMENTO UPPER ONLY glides the upper half alone. PANEL MODE is printed, and both HOLD buttons latch the one
- * arpeggio, which plays across the keyboard. The patch memory, the
+ * PORTAMENTO UPPER ONLY glides the upper half alone. In SPLIT each half has four voices, the arpeggio plays the lower
+ * half, and each HOLD button holds its own half. PANEL MODE is printed. The patch memory, the
  * display and the tape memory are printed only. The bender is drawn for reference: the app's mod wheel stands in for
  * it pushed to the right.
  *
@@ -1147,7 +1147,7 @@ ML(694, 430, 704, 430, 1.1);
     module: 'mode',
     label: `HOLD ${t}`,
     name: `Hold (${t.toLowerCase()})`,
-    help: `Latches the arpeggio, so it keeps playing after you let go; a new chord replaces the held one. On the hardware LOWER and UPPER hold each half of a split keyboard; here the one arpeggiator plays across the whole keyboard, so either one latches it. Holding notes without the arpeggio is not modelled.`,
+    help: `With the arpeggio on, latches it, so it keeps playing after you let go and a new chord replaces the held one; with it off, holds the notes you play, so they keep sounding after you let go, until HOLD is turned off. With KEY MODE at SPLIT each button holds its own half: the arpeggio plays the lower half, so HOLD LOWER latches it, and HOLD UPPER holds the upper half's notes. At WHOLE or DUAL either one does the lot.`,
   });
   T(px, 507, t, 7);
 });
@@ -1166,7 +1166,7 @@ sel(
     module: 'mode',
     label: 'KEY MODE',
     name: 'Key mode',
-    help: 'How the keyboard plays the two halves of the synth. WHOLE: one half on all eight voices. SPLIT: the lower half below middle C and the upper half from middle C up, sharing the eight voices. DUAL: both halves on every key, four notes at a time, thicker and louder. The hardware gives each half its own patch; here both play the panel, so DUAL doubles each note and SPLIT is the same sound either side unless BALANCE or PORTAMENTO UPPER ONLY sets them apart. On the hardware the split point can be moved; here it stays at middle C.',
+    help: 'How the keyboard plays the two halves of the synth. WHOLE: one half on all eight voices. SPLIT: the lower half below middle C and the upper half from middle C up, four voices each, with the arpeggio on the lower half. DUAL: both halves on every key, four notes at a time, thicker and louder. The hardware gives each half its own patch; here both play the panel, so DUAL doubles each note and SPLIT is the same sound either side unless BALANCE or PORTAMENTO UPPER ONLY sets them apart. On the hardware the split point can be moved; here it stays at middle C.',
   }
 );
 (['DUAL', 'SPLIT', 'WHOLE'] as const).forEach((t, i) => T(740 + 30 * i, 507, t, 7));
@@ -1778,6 +1778,8 @@ function wholeVoice(v: ControlValues, ctx?: Partial<EngineContext>): EngineParam
       stack: assign === 'unison' ? 8 : 1,
       mono,
       detune: assign === 'unison' ? 0.1 : 0,
+      // HOLD with the arpeggio off holds the notes; with it on, it latches the arpeggio
+      hold: v['arp.mode'] === 'off' && !!(v['kbd.holdLower'] || v['kbd.holdUpper']),
     },
     arp: {
       on: arpOn,
@@ -1802,9 +1804,10 @@ function wholeVoice(v: ControlValues, ctx?: Partial<EngineContext>): EngineParam
 /**
  * KEY MODE. WHOLE is the panel on all eight voices. SPLIT and DUAL play the panel on both halves (t-364: one panel, so
  * both halves are the same patch): the upper half is the top level and the lower half the engine's `layer`, split at
- * middle C or on every key. `poly.voices` counts notes under `layer`: eight across a split keyboard (the hardware's
- * four a side, though here one side may take more), four in DUAL, and UNISON stacks a half's four voices. BALANCE
- * fades one half; DUAL turns each down, as two on every key are summed. UPPER ONLY glides the upper half alone.
+ * middle C or on every key. `poly.voices` counts notes under `layer`: eight across a split keyboard, four a side
+ * (`layer.voices`), four in DUAL, and UNISON stacks a half's four voices. BALANCE fades one half; DUAL turns each
+ * down, as two on every key are summed. UPPER ONLY glides the upper half alone. HOLD holds notes with the arpeggio
+ * off and latches it with it on; split, the arpeggio takes the lower half (`arp.below`) and each button its own half.
  */
 function toEngine(v: ControlValues, ctx?: Partial<EngineContext>): EngineParams {
   const p = wholeVoice(v, ctx);
@@ -1823,15 +1826,22 @@ function toEngine(v: ControlValues, ctx?: Partial<EngineContext>): EngineParams 
     vca: half(Math.min(1, 1 - bal)),
     glide: v['glide.mode'] === 'upper' ? { ...p.glide, time: 0 } : p.glide,
   };
+  const polyOf = {
+    ...(poly ?? { mono: false, detune: 0 }),
+    voices: mode === 'split' ? 8 : 4,
+    stack: unison ? 4 : 1,
+  };
+  if (mode === 'dual') return { ...p, vca: half(Math.min(1, 1 + bal)), poly: polyOf, layer: lower };
+  // SPLIT: four voices a side; the arpeggio plays the lower section, which HOLD LOWER latches (or, with the arpeggio
+  // off, holds), and HOLD UPPER holds the upper section's notes
+  const arpEngaged = v['arp.mode'] !== 'off';
+  const holdLower = !!v['kbd.holdLower'];
   return {
     ...p,
     vca: half(Math.min(1, 1 + bal)),
-    poly: {
-      ...(poly ?? { mono: false, detune: 0 }),
-      voices: mode === 'split' ? 8 : 4,
-      stack: unison ? 4 : 1,
-    },
-    layer: mode === 'split' ? { ...lower, split: 60 } : lower,
+    poly: { ...polyOf, hold: !!v['kbd.holdUpper'] },
+    ...(p.arp ? { arp: { ...p.arp, hold: holdLower, below: true } } : {}),
+    layer: { ...lower, split: 60, voices: 4, hold: holdLower && !arpEngaged },
   };
 }
 
