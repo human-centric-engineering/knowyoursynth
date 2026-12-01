@@ -63,11 +63,11 @@
     }
   ],
   "limits": {
-    "intro": "One patch is modelled on all eight voices: both VCOs with cross mod, sync and LOW FREQ, the source mix, the 6 dB high-pass filter, the 12/24 dB low-pass filter, both envelopes with key follow and ENV-1 polarity, the LFO with delay, the VCA with its tremolo steps, the performance LFO, portamento, the four assign modes and the arpeggiator.",
+    "intro": "One patch is modelled, played whole, split or layered by KEY MODE: both VCOs with cross mod, sync and LOW FREQ, the source mix, the 6 dB high-pass filter, the 12/24 dB low-pass filter, both envelopes with key follow and ENV-1 polarity, the LFO with delay, the VCA with its tremolo steps, the performance LFO, portamento, the four assign modes and the arpeggiator.",
     "items": [
       {
         "title": "Two patches at once",
-        "text": "The Jupiter-8 holds an upper and a lower patch and plays them whole, split or layered (DUAL, four voices each). This app plays one patch, so KEY MODE, PANEL MODE and BALANCE do not change the sound. The two HOLD buttons both latch the arpeggio, and portamento’s UPPER ONLY glides the one patch."
+        "text": "The Jupiter-8 holds an upper and a lower patch and plays them whole, split or layered (DUAL, four voices each). Here KEY MODE splits the keyboard at middle C or layers it, BALANCE sets one half against the other and portamento’s UPPER ONLY glides the upper half alone, but both halves play the one panel: DUAL doubles each note, and a split is the same sound either side unless BALANCE or UPPER ONLY sets them apart. PANEL MODE, which picks the half the panel edits, does not change the sound. In a split each half has four voices, the arpeggio plays the lower half, and each HOLD button holds its own half. The split point stays at middle C; on the hardware it can be moved."
       },
       {
         "title": "Ranges are estimates",
@@ -83,7 +83,7 @@
       },
       {
         "title": "Hold and the arpeggio clock",
-        "text": "HOLD latches the arpeggio; holding notes without the arpeggio is not modelled. Arpeggio EXT waits for a clock at a rear socket, which this app does not have, so the arpeggio stops."
+        "text": "HOLD latches the arpeggio, and with the arpeggio off it holds the notes played. Arpeggio EXT waits for a clock at a rear socket, which this app does not have, so the arpeggio stops."
       },
       {
         "title": "Patch memory and printed parts",

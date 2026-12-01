@@ -82,6 +82,13 @@ describe('renderNote', () => {
 });
 
 describe('renderHeld', () => {
+  it('measures the release even with HOLD on, which would otherwise keep the note sounding', () => {
+    // a poly voice with HOLD: the probe lets the key go and must hear the release, exactly as without HOLD
+    const base = monoParams({ poly: { voices: 4, stack: 1, mono: false } });
+    const held = { ...base, poly: { ...base.poly!, hold: true } };
+    expect(sameSamples(renderHeld(held, 60, 0.2, 0.3), renderHeld(base, 60, 0.2, 0.3))).toBe(true);
+  });
+
   it('holds the note, lets it go, and listens to the release, repeatably', () => {
     // A release of 50 ms: well under the 0.2 s tail.
     const p = monoParams({ env2: { a: 0.003, d: 0.2, s: 0.8, r: 0.05 } });

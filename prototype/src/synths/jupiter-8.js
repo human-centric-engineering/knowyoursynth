@@ -4,8 +4,8 @@
 // The data model is the Jupiter-8 synth.json (Roland's specification list, the PLUG-OUT manual and secondary sources).
 //
 // The Jupiter-8 holds an upper and a lower patch and plays them whole, split or layered (DUAL). This app has one voice
-// pool, so it models one patch on all eight voices: KEY MODE, PANEL MODE and BALANCE are printed but do not change the
-// sound, and the controls that come in pairs (HOLD LOWER/UPPER) both act on the one patch. The patch memory, the display
+// pool; both halves play the one panel (t-364): KEY MODE plays it whole, on both halves of every key or split at C4,
+// BALANCE sets the halves against each other, and each HOLD button holds its own half of a split. The patch memory, the display
 // and the tape memory are printed only. The bender is drawn for reference: the app's mod wheel stands in for it pushed
 // to the right.
 import { annotate, clamp, expMap, pwl, level10, fmtTime, fmtHz, fmtSemi } from '@/lib/maps.js';
@@ -141,7 +141,7 @@ knob('out.balance', 205, 340, {
   min: -5, max: 5, def: 0, module: 'out', label: 'BALANCE',
   fmt: (v) => (Math.abs(v) < 0.25 ? 'centre' : v < 0 ? `lower ${Math.round(-v * 20)} %` : `upper ${Math.round(v * 20)} %`),
   scale: { labels: [], ticks: 11, size: 7.5 },
-  help: 'The level of the lower patch against the upper one when the keyboard is split or layered. This app plays one patch, so BALANCE does not change the sound here.',
+  help: 'The level of the lower half against the upper one when KEY MODE is SPLIT or DUAL: turned towards LOWER the upper half fades, towards UPPER the lower half fades, and in the centre both play at full level. With KEY MODE at WHOLE only the upper half plays, so BALANCE does nothing.',
 });
 T(205, 299, 'BALANCE', 8.5);
 T(186, 365, 'LOWER', 7);
@@ -474,14 +474,18 @@ ML(660, 430, 670, 430, 1.1); ML(694, 430, 704, 430, 1.1);
   controls.push({
     id, type: 'button', x: X(px), y: Y(BY), ...BTN, capColor: CAP.green, capLamp: true, kind: 'bool', def: false, labelPos: 'none', module: 'mode',
     label: `HOLD ${t}`, name: `Hold (${t.toLowerCase()})`,
-    help: `Latches the arpeggio, so it keeps playing after you let go; a new chord replaces the held one. On the hardware LOWER and UPPER hold each half of a split keyboard; this app plays one patch, so either one latches it. Holding notes without the arpeggio is not modelled.`,
+    help: `With the arpeggio on, latches it, so it keeps playing after you let go and a new chord replaces the held one; with it off, holds the notes you play, so they keep sounding after you let go, until HOLD is turned off. With KEY MODE at SPLIT each button holds its own half: the arpeggio plays the lower half, so HOLD LOWER latches it, and HOLD UPPER holds the upper half's notes. At WHOLE or DUAL either one does the lot.`,
   });
   T(px, 507, t, 7);
 });
 
 // ── Key mode and panel mode (printed) ─────────────────────────────────────
 T(770, 430, 'KEY MODE', 8);
-[[740, 'DUAL'], [770, 'SPLIT'], [800, 'WHOLE']].forEach(([px, t]) => { deadButton(px, CAP.teal, t === 'WHOLE'); T(px, 507, t, 7); });
+sel('kbd.keyMode', [['dual', 740, 'DUAL', CAP.teal], ['split', 770, 'SPLIT', CAP.teal], ['whole', 800, 'WHOLE', CAP.teal]], {
+  def: 'whole', module: 'mode', label: 'KEY MODE', name: 'Key mode',
+  help: 'How the keyboard plays the two halves of the synth. WHOLE: one half on all eight voices. SPLIT: the lower half below middle C and the upper half from middle C up, four voices each, with the arpeggio on the lower half. DUAL: both halves on every key, four notes at a time, thicker and louder. The hardware gives each half its own patch; here both play the panel, so DUAL doubles each note and SPLIT is the same sound either side unless BALANCE or PORTAMENTO UPPER ONLY sets them apart. On the hardware the split point can be moved; here it stays at middle C.',
+});
+['DUAL', 'SPLIT', 'WHOLE'].forEach((t, i) => T(740 + 30 * i, 507, t, 7));
 T(857, 426, 'PANEL', 7.5);
 T(857, 435, 'MODE', 7.5);
 [[842, 'LOWER'], [872, 'UPPER']].forEach(([px, t]) => { deadButton(px, CAP.blue, t === 'UPPER'); T(px, 507, t, 7); });
@@ -554,7 +558,7 @@ LT(288, 728, 'LFO MODULATION', 7);
 lslide('glide.mode', 355, 707, 3, {
   kind: 'enum', options: [{ v: 'upper', label: 'UPPER ONLY' }, { v: 'off', label: 'OFF' }, { v: 'on', label: 'ON' }], def: 'off', module: 'glide',
   label: 'PORTAMENTO switch', name: 'Portamento switch',
-  help: 'Turns portamento on. UPPER ONLY glides only the upper patch of a split keyboard; this app plays one patch, which counts as the upper one, so UPPER ONLY glides it too.',
+  help: 'Turns portamento on. UPPER ONLY glides only the upper half when KEY MODE is SPLIT or DUAL; with KEY MODE at WHOLE the one half playing is the upper one, so UPPER ONLY glides it too.',
 });
 [['UPPER ONLY', 696], ['OFF', 707], ['ON', 718]].forEach(([t, py]) => LT(366, py, t, 6, { anchor: 'start' }));
 lfader('bend.vcoSens', 128, {
@@ -593,7 +597,7 @@ const RL = (x0, y0, x1, y1) => ({ x: LX(x0), y: LY(y0), w: LX(x1) - LX(x0), h: L
 const areas = [
   { id: 'output', label: 'Volume and tuning', module: 'out', keywords: 'master volume level balance tune tuning auto-tune',
     rects: [RP(90, 212, 247, 416), RP(90, 416, 248, 529)],
-    help: 'VOLUME sets the overall level and MASTER TUNE the pitch of the whole synth. BALANCE sets the lower patch against the upper one when the keyboard is split or layered, and TUNE retunes all sixteen oscillators automatically. Neither of those two changes the sound here.' },
+    help: 'VOLUME sets the overall level and MASTER TUNE the pitch of the whole synth. BALANCE sets the lower half against the upper one when the keyboard is split or layered. TUNE retunes all sixteen oscillators automatically; it does not change the sound here.' },
   { id: 'arp', label: 'Arpeggio', module: 'mode', keywords: 'arp arpeggiator rate range octave up down random',
     rects: [RP(247, 212, 320, 416), RP(248, 416, 515, 529)],
     help: 'Hold a chord and the arpeggio plays its notes one at a time. RATE sets the speed, the four orange buttons how many octaves it climbs, and the four yellow MODE buttons the order: UP, DOWN, up and down, or RANDOM. Press the lit MODE button again to stop it.' },
@@ -629,10 +633,10 @@ const areas = [
     help: 'The ADSR envelope that shapes the volume of every note, and can drive the filter too. KEY FOLLOW makes it faster on high notes, so the top of the keyboard dies away sooner.' },
   { id: 'assign', label: 'Assign mode and hold', module: 'mode', keywords: 'solo unison poly mono voices stack hold latch',
     rects: [RP(515, 416, 718, 529)],
-    help: 'How the eight voices are used: SOLO for one note at a time, UNISON for all eight on one note, POLY 1 and POLY 2 for chords. The two HOLD buttons latch the arpeggio.' },
+    help: 'How the eight voices are used: SOLO for one note at a time, UNISON for all eight on one note, POLY 1 and POLY 2 for chords. The two HOLD buttons latch the arpeggio, or with it off hold the notes played; in a split, each holds its own half.' },
   { id: 'keymode', label: 'Key mode and panel mode', module: 'mode', keywords: 'split dual layer whole lower upper bi-timbral',
     rects: [RP(718, 416, 893, 529)],
-    help: 'The Jupiter-8 holds two patches. KEY MODE plays one over the whole keyboard (WHOLE), one each side of a split point (SPLIT), or both on every key with four voices each (DUAL). PANEL MODE picks which of the two the panel edits. This app plays one patch, so these are printed only.' },
+    help: 'The Jupiter-8 holds two patches. KEY MODE plays one over the whole keyboard (WHOLE), one each side of middle C (SPLIT), or both on every key, four notes at a time (DUAL). Here both halves play the one panel, so PANEL MODE, which picks the half the panel edits, is printed only.' },
   { id: 'memory', label: 'Patch memory', module: 'util', keywords: 'program preset memory store write tape display',
     rects: [RP(893, 416, 1910, 529)],
     help: 'The display, the patch number buttons 11 to 88, MANUAL, the eight patch presets (which store a split or dual pair with the performance settings), WRITE with its protect lamp, and the tape memory. Printed only: this app keeps its sounds in the library.' },
@@ -656,7 +660,7 @@ const envOf = (v, e) => ({
   a: attTime(v[`${e}.attack`]), d: drTime(v[`${e}.decay`]), s: v[`${e}.sustain`] / 10, r: drTime(v[`${e}.release`]), kf: v[`${e}.kf`] ? 1 : 0,
 });
 
-function toEngine(v, ctx = {}) {
+function wholeVoice(v, ctx = {}) {
   const routes = [];
   const route = (src, dst, amt, by) => { if (amt !== 0) routes.push(by ? { src, dst, amt, by } : { src, dst, amt }); };
   const inv = v['env1.polarity'] === 'inverted' ? -1 : 1;
@@ -734,7 +738,7 @@ function toEngine(v, ctx = {}) {
     glide: { time: v['glide.mode'] === 'off' ? 0 : portaTime(v['glide.time']), legato: false },
     trig: { retrig: true, drone: false, repeat: false },
     paraphonic: false,
-    poly: { voices: 8, stack: assign === 'unison' ? 8 : 1, mono, detune: assign === 'unison' ? 0.1 : 0 },
+    poly: { voices: 8, stack: assign === 'unison' ? 8 : 1, mono, detune: assign === 'unison' ? 0.1 : 0, hold: !arpOn && !!(v['kbd.holdLower'] || v['kbd.holdUpper']) },
     arp: { on: arpOn, bpm: arpHz(v['arp.rate']) * 15, gate: 0.5, mode: arpOn ? v['arp.mode'] : 'up', octaves: v['arp.range'], hold: !!(v['kbd.holdLower'] || v['kbd.holdUpper']) },
     routes,
     normals: {},
@@ -902,6 +906,36 @@ const presets = [
     ],
   },
 ];
+
+// KEY MODE (t-364): SPLIT and DUAL play the panel on both halves, the lower one the engine's `layer`.
+function toEngine(v, ctx = {}) {
+  const p = wholeVoice(v, ctx);
+  const mode = v['kbd.keyMode'];
+  if (mode !== 'split' && mode !== 'dual') return p;
+  const bal = Math.max(-1, Math.min(1, (v['out.balance'] ?? 0) / 5));
+  const both = mode === 'dual' ? 0.75 : 1;
+  const half = (gain) => ({ ...p.vca, gain: (p.vca.gain ?? 1) * both * gain });
+  const { volume, poly, arp, ...voice } = p;
+  const unison = poly ? poly.stack > 1 : false;
+  const lower = { ...voice, vca: half(Math.min(1, 1 - bal)), glide: v['glide.mode'] === 'upper' ? { ...p.glide, time: 0 } : p.glide };
+  const polyOf = {
+    ...(poly ?? { mono: false, detune: 0 }),
+    voices: mode === 'split' ? 8 : 4,
+    stack: unison ? 4 : 1,
+  };
+  if (mode === 'dual') return { ...p, vca: half(Math.min(1, 1 + bal)), poly: polyOf, layer: lower };
+  // SPLIT: four voices a side; the arpeggio plays the lower section, which HOLD LOWER latches (or, with the arpeggio
+  // off, holds), and HOLD UPPER holds the upper section's notes
+  const arpEngaged = !!p.arp?.on;
+  const holdLower = !!v['kbd.holdLower'];
+  return {
+    ...p,
+    vca: half(Math.min(1, 1 + bal)),
+    poly: { ...polyOf, hold: !!v['kbd.holdUpper'] },
+    ...(p.arp ? { arp: { ...p.arp, hold: holdLower, below: true } } : {}),
+    layer: { ...lower, split: 60, voices: 4, hold: holdLower && !arpEngaged },
+  };
+}
 
 const init = Object.fromEntries(controls.map((c) => [c.id, c.def]));
 

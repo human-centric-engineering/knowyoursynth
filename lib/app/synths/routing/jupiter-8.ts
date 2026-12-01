@@ -43,6 +43,7 @@ export const routing: SynthRouting = {
       symbol: 'midi',
       meter: 'gate',
       controls: [
+        'kbd.keyMode',
         'assign.mode',
         'arp.mode',
         'arp.rate',

@@ -3713,7 +3713,8 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
   /** Whether voice `i` has had its own `lfo3` phase: drawn when it first plays settings with an `lfo3`. */
   const lfo3Phased: boolean[] = [];
   const meters: MeterEvent[] = [];
-  let groups: { note: number; held: boolean; t: number }[] = [];
+  // `below`: the side of a split the note was given to (null with no split), kept for its note-off
+  let groups: { note: number; held: boolean; t: number; below: boolean | null }[] = [];
   let shape = '';
   let clock = 0,
     lead = 0;
@@ -3744,6 +3745,10 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
     arpOff = 0,
     arpCur = -1,
     arpRun = false;
+  // the side of a split the arpeggio's current note plays on, for its note-off
+  let arpSide: boolean | null = null;
+  // keys the arpeggiator took when they went down, so their let-go goes to it whatever has changed since
+  const arpKeys = new Set<number>();
   // phrase player
   let phrase: SynthPhrase | null = null,
     phrasePos = 0,
@@ -3773,6 +3778,12 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
   let layerP: VoiceParams | null = null;
   // `layer.split` (Super Gemini SPLIT): a key plays only one of its block's two stacks, the layer's below the split
   let split: number | null = null;
+  // `layer.voices` (Jupiter-6 SPLIT-1): the first `lo` groups take the keys below the split, the rest those from it up
+  let lo: number | null = null;
+  // `poly.hold` / `layer.hold` (the Jupiters' HOLD): let-go keys whose notes are held, and whether each side holds
+  const sustained = new Set<number>();
+  let holdUp = false,
+    holdLo = false;
   const blockOf = (): number => stackOf() * (layerP ? 2 : 1);
   /** Voice `i` is in the first stack of its note (the top-level settings, which the meter follows). */
   const firstStack = (i: number): boolean => i % blockOf() < stackOf();
@@ -3818,8 +3829,16 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
     const b = blockOf();
     for (let j = 0; j < b; j++) f(voice(g * b + j), g * b + j);
   };
-  /** Voice `i` plays key `n`: always, unless a split gives the key to the other stack of the block. */
-  const plays = (i: number, n: number): boolean => split === null || firstStack(i) === n >= split;
+  /** The side of the split key `n` falls on: true below it, null with no split. */
+  const sideOf = (n: number): boolean | null => (split === null ? null : n < split);
+  /** Voice `i` plays a note on side `below`: always, unless a split gives that side to the other stack of the block. */
+  const plays = (i: number, below: boolean | null): boolean =>
+    below === null || firstStack(i) !== below;
+  /** Group `g` may take a note on side `below`: any group, unless `layer.voices` divides them between the sides. */
+  const groupSide = (g: number, below: boolean | null): boolean =>
+    lo === null || below === null || g < lo === below;
+  /** Whether a let-go key `n` is held by HOLD, on its side of any split. */
+  const holds = (n: number): boolean => (sideOf(n) === true ? holdLo : holdUp);
 
   function setParams(p: EngineParams) {
     P = p;
@@ -3829,30 +3848,52 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
     lfoRates[2] = p.lfo3 ? r(p.lfo3.common, p.lfo3.rate) : 0;
     fx.set(p.fx);
     const q = p.poly!;
-    let layerSplit: number | undefined;
+    let layerSplit: number | undefined,
+      layerVoices: number | undefined,
+      layerHold: boolean | undefined;
     if (p.layer) {
-      const { split: s, ...lp } = p.layer;
+      const { split: s, voices: lv, hold: lh, ...lp } = p.layer;
       layerP = { ...lp, wheel: p.wheel };
       layerSplit = s;
+      layerVoices = lv;
+      layerHold = lh;
     } else layerP = null;
     split = layerP && layerSplit != null ? layerSplit : null;
     const st = stackOf();
+    const n = q.mono ? 1 : Math.max(1, Math.floor(q.voices / st));
+    lo =
+      split !== null && layerVoices != null && n > 1
+        ? Math.min(n - 1, Math.max(1, Math.floor(layerVoices / st)))
+        : null;
     // a new split point starts afresh too: a held key's note-off would otherwise miss a stack it had been played on
-    const want = `${q.voices}/${st}/${q.mono ? 'm' : 'p'}/${layerP ? 2 : 1}/${split ?? ''}`;
+    const want = `${q.voices}/${st}/${q.mono ? 'm' : 'p'}/${layerP ? 2 : 1}/${split ?? ''}/${lo ?? ''}`;
     if (want !== shape) {
       voices.forEach((v) => v.handle({ type: 'panic' }));
       shape = want;
-      const n = q.mono ? 1 : Math.max(1, Math.floor(q.voices / st));
-      groups = Array.from({ length: n }, () => ({ note: -1, held: false, t: 0 }));
+      groups = Array.from({ length: n }, () => ({ note: -1, held: false, t: 0, below: null }));
+      sustained.clear();
       // stop the arpeggiator's current note as well: it belonged to a voice layout that no longer exists
       arpCur = -1;
     }
+    holdUp = !!q.hold;
+    holdLo = split !== null ? !!layerHold : holdUp;
+    // HOLD let go: the notes it kept stop, unless their keys are down again
+    for (const k of Array.from(sustained))
+      if (!holds(k)) {
+        sustained.delete(k);
+        if (!keys.includes(k)) voiceOff(k, sideOf(k));
+      }
     for (let i = 0; i < voices.length; i++) {
       voices[i].handle({ type: 'params', p: paramsFor(i) });
       voices[i].handle({ type: 'offset', semi: offsetOf(i % st) });
       phaseLfo3(i);
     }
     if (!(p.arp && p.arp.on) && arpRun) arpStop();
+    // the arpeggio now takes only the keys below a split: those from it up leave it, to be played as keys again
+    if (arpBelow()) {
+      arpNotes = arpNotes.filter((k) => k < split!);
+      for (const k of Array.from(arpKeys)) if (k >= split!) arpKeys.delete(k);
+    }
   }
 
   /** A voice about to play a note picks up the `common` LFOs where they are: it ran no LFO while it was silent. */
@@ -3867,10 +3908,11 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
     });
   }
 
-  function voiceOn(n: number) {
+  /** Plays note `n` on side `below` of any split (its key's own side, unless the arpeggiator gives it another). */
+  function voiceOn(n: number, below: boolean | null = sideOf(n)) {
     if (P!.poly!.mono) {
       groupVoices(0, (v, i) => {
-        if (!plays(i, n)) return;
+        if (!plays(i, below)) return;
         v.handle({ type: 'offset', semi: offsetOf(i % stackOf()) });
         syncLfos(v);
         v.handle({ type: 'noteOn', n, v: vel });
@@ -3879,12 +3921,14 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
       });
       return;
     }
-    let g = groups.findIndex((x) => x.held && x.note === n);
+    // a key held again on its own side reuses its group; the same pitch on the other side of a split is another note
+    let g = groups.findIndex((x) => x.held && x.note === n && x.below === below);
     if (g < 0) {
       let best = -1,
         rank = 9,
         bt = Infinity;
       groups.forEach((x, i) => {
+        if (!groupSide(i, below)) return;
         let silent = !x.held;
         if (silent)
           groupVoices(i, (v) => {
@@ -3900,12 +3944,19 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
       g = best;
     }
     const x = groups[g];
-    if (x.held && x.note !== n)
+    if (x.held && x.note !== n) {
       groupVoices(g, (v, i) => {
-        if (plays(i, x.note)) v.handle({ type: 'noteOff', n: x.note });
+        if (plays(i, x.below)) v.handle({ type: 'noteOff', n: x.note });
+      });
+      sustained.delete(x.note);
+    }
+    // a key struck again on the other side of a split (an arpeggio note) lets the old side's note go first
+    if (x.held && x.note === n && x.below !== below)
+      groupVoices(g, (v, i) => {
+        if (plays(i, x.below)) v.handle({ type: 'noteOff', n });
       });
     groupVoices(g, (v, i) => {
-      if (!plays(i, n)) return;
+      if (!plays(i, below)) return;
       if (x.held && x.note === n) v.handle({ type: 'noteOff', n });
       syncLfos(v);
       v.handle({ type: 'noteOn', n, v: vel });
@@ -3914,20 +3965,25 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
     x.note = n;
     x.held = true;
     x.t = ++clock;
+    x.below = below;
   }
-  function voiceOff(n: number) {
+  /**
+   * Lets note `n` go on side `side` of a split (null with none): a key's own side, or the arpeggio note's, which may
+   * sit above the split. The same pitch on the other side is another note and is left sounding.
+   */
+  function voiceOff(n: number, side: boolean | null) {
     if (P!.poly!.mono) {
       groupVoices(0, (v, i) => {
-        if (plays(i, n)) v.handle({ type: 'noteOff', n });
+        if (plays(i, side)) v.handle({ type: 'noteOff', n });
       });
       return;
     }
     groups.forEach((x, g) => {
-      if (x.held && x.note === n) {
+      if (x.held && x.note === n && x.below === side) {
         x.held = false;
         x.t = ++clock;
         groupVoices(g, (v, i) => {
-          if (plays(i, n)) v.handle({ type: 'noteOff', n });
+          if (plays(i, x.below)) v.handle({ type: 'noteOff', n });
         });
       }
     });
@@ -4143,47 +4199,64 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
 
   // ── arpeggiator: 16th notes at the master BPM ──
   const arpOn = () => !!(P && P.arp && P.arp.on);
+  /** `arp.below` with a split: the arpeggiator takes only the keys below it, and plays its notes on that side. */
+  const arpBelow = (): boolean => !!(P && P.arp && P.arp.below) && split !== null;
+  /** Whether the arpeggiator takes key `n`, rather than the key playing as usual. */
+  const arpTakes = (n: number): boolean => arpOn() && !(arpBelow() && n >= split!);
   const stepLen = (): number => Math.max(1, Math.round((60 / Math.max(P!.arp!.bpm, 1) / 4) * sr));
-  function arpSeq() {
+  /** The arpeggio's notes in order, and beside each the key it came from (its side of a split, not its octave's). */
+  function arpSeq(): { seq: number[]; src: number[] } {
     const a = P!.arp!;
     const base =
       a.mode === 'played' || a.mode === 'playedupdown' || a.mode === 'random'
         ? arpNotes.slice()
         : arpNotes.slice().sort((x, y) => x - y);
-    const seq: number[] = [];
-    for (let o = 0; o < Math.max(1, a.octaves || 1); o++) base.forEach((n) => seq.push(n + 12 * o));
-    if (a.mode === 'down' || a.mode === 'downup') seq.reverse();
+    const seq: number[] = [],
+      src: number[] = [];
+    for (let o = 0; o < Math.max(1, a.octaves || 1); o++)
+      base.forEach((n) => {
+        seq.push(n + 12 * o);
+        src.push(n);
+      });
+    if (a.mode === 'down' || a.mode === 'downup') {
+      seq.reverse();
+      src.reverse();
+    }
     if ((a.mode === 'updown' || a.mode === 'downup' || a.mode === 'playedupdown') && seq.length > 2)
-      for (let i = seq.length - 2; i > 0; i--) seq.push(seq[i]);
-    return seq;
+      for (let i = seq.length - 2; i > 0; i--) {
+        seq.push(seq[i]);
+        src.push(src[i]);
+      }
+    return { seq, src };
   }
   function arpStep() {
     if (arpCur >= 0) {
-      voiceOff(arpCur);
+      voiceOff(arpCur, arpSide);
       arpCur = -1;
     }
     if (!arpNotes.length) {
       arpRun = false;
       return;
     }
-    const seq = arpSeq();
-    const n =
-      P!.arp!.mode === 'random'
-        ? seq[Math.floor(Math.random() * seq.length)]
-        : seq[arpPos % seq.length];
+    const { seq, src } = arpSeq();
+    const at =
+      P!.arp!.mode === 'random' ? Math.floor(Math.random() * seq.length) : arpPos % seq.length;
+    const n = seq[at];
     arpPos++;
     const len = stepLen();
     arpWait = len;
     const g = Math.min(Math.max(P!.arp!.gate, 0), 1);
     if (g > 0) {
-      voiceOn(n);
+      // the note plays on its key's side of a split, wherever its octave lands
+      arpSide = arpBelow() ? true : sideOf(src[at]);
+      voiceOn(n, arpSide);
       arpCur = n;
       arpOff = Math.max(1, Math.round(len * g));
       if (g >= 1) arpOff = len + 1;
     } else arpOff = 0;
   }
   function arpStop() {
-    if (arpCur >= 0) voiceOff(arpCur);
+    if (arpCur >= 0) voiceOff(arpCur, arpSide);
     arpCur = -1;
     arpRun = false;
     arpNotes = [];
@@ -4202,8 +4275,10 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
       dualAssign(n);
       return;
     }
-    if (arpOn()) {
-      if (P!.arp!.hold && keys.length === 1) arpNotes = []; // a fresh chord replaces the latched one
+    if (arpTakes(n)) {
+      arpKeys.add(n);
+      // a fresh chord replaces the latched one
+      if (P!.arp!.hold && keys.filter(arpTakes).length === 1) arpNotes = [];
       if (!arpNotes.includes(n)) arpNotes.push(n);
       if (!arpRun) {
         arpRun = true;
@@ -4212,6 +4287,7 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
       }
       return;
     }
+    sustained.delete(n);
     voiceOn(n);
   }
   function keyUp(n: number) {
@@ -4223,20 +4299,29 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
       dualAssign(-1);
       return;
     }
-    if (arpOn()) {
-      if (!P!.arp!.hold) arpNotes = arpNotes.filter((x) => x !== n);
+    // a key the arpeggiator took goes back to it, even if the arpeggio or the split has changed since
+    if (arpKeys.delete(n)) {
+      if (!(arpOn() && P!.arp!.hold)) arpNotes = arpNotes.filter((x) => x !== n);
       return;
     }
-    voiceOff(n);
+    // HOLD keeps the note sounding until it is turned off
+    if (holds(n)) {
+      sustained.add(n);
+      return;
+    }
+    voiceOff(n, sideOf(n));
   }
   function panic() {
     keys.length = 0;
     phraseHeld.clear();
+    sustained.clear();
+    arpKeys.clear();
     arpStop();
     voices.forEach((v) => v.handle({ type: 'panic' }));
     groups.forEach((x) => {
       x.held = false;
       x.note = -1;
+      x.below = null;
     });
     parts.forEach((v) => v.handle({ type: 'panic' }));
     rmStage = rmEnv = 0;
@@ -4367,7 +4452,7 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
     }
     if (arpRun && arpOn()) {
       if (arpOff > 0 && arpOff <= 0.5 && arpCur >= 0) {
-        voiceOff(arpCur);
+        voiceOff(arpCur, arpSide);
         arpCur = -1;
       }
       if (arpWait <= 0) arpStep();

@@ -479,7 +479,7 @@
         { "kbd": true, "level": 0.36, "mix": { "saw": 1 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
       ],
       "paraphonic": false,
-      "poly": { "detune": 0, "mono": false, "stack": 1, "voices": 8 },
+      "poly": { "detune": 0, "hold": false, "mono": false, "stack": 1, "voices": 8 },
       "routes": [],
       "sh": { "glide": 0, "rate": 5 },
       "slew": { "time": 0.1 },
@@ -1219,8 +1219,12 @@
         "on": true
       }
     },
-    "assign.mode=\"solo\"": { "poly": { "detune": 0, "mono": true, "stack": 1, "voices": 8 } },
-    "assign.mode=\"unison\"": { "poly": { "detune": 0.1, "mono": true, "stack": 8, "voices": 8 } },
+    "assign.mode=\"solo\"": {
+      "poly": { "detune": 0, "hold": false, "mono": true, "stack": 1, "voices": 8 }
+    },
+    "assign.mode=\"unison\"": {
+      "poly": { "detune": 0.1, "hold": false, "mono": true, "stack": 8, "voices": 8 }
+    },
     "assign.mode=\"poly2\"": {},
     "kbd.holdLower=true": {
       "arp": {
@@ -1230,7 +1234,8 @@
         "mode": "up",
         "octaves": 1,
         "on": false
-      }
+      },
+      "poly": { "detune": 0, "hold": true, "mono": false, "stack": 1, "voices": 8 }
     },
     "kbd.holdUpper=true": {
       "arp": {
@@ -1240,6 +1245,91 @@
         "mode": "up",
         "octaves": 1,
         "on": false
+      },
+      "poly": { "detune": 0, "hold": true, "mono": false, "stack": 1, "voices": 8 }
+    },
+    "kbd.keyMode=\"dual\"": {
+      "layer": {
+        "att": [1, 1],
+        "delay": { "on": false },
+        "env1": { "a": 0.001, "d": 0.15, "kf": 0, "r": 0.0670820393249937, "s": 0.5 },
+        "env2": { "a": 0.001, "d": 0.15, "kf": 0, "r": 0.0670820393249937, "s": 1 },
+        "ext": { "level": 0 },
+        "filter": {
+          "cutoff": 20000,
+          "envAmt": 0,
+          "envSrc": "env1",
+          "kbd": 0,
+          "mode": "lp",
+          "res": 0,
+          "type": "ladder"
+        },
+        "glide": { "legato": false, "time": 0 },
+        "lfo": { "delay": 0, "keySync": false, "mix": { "sine": 1 }, "rate": 1.4142135623730951 },
+        "lfo2": { "delay": 0, "keySync": false, "mix": { "sine": 1 }, "rate": 6 },
+        "noise": { "color": "white", "level": 0 },
+        "normals": {},
+        "od": { "on": false },
+        "osc": [
+          { "kbd": true, "level": 0.36, "mix": { "saw": 1 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+          { "kbd": true, "level": 0.36, "mix": { "saw": 1 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+        ],
+        "paraphonic": false,
+        "routes": [],
+        "sh": { "glide": 0, "rate": 5 },
+        "slew": { "time": 0.1 },
+        "trig": { "drone": false, "repeat": false, "retrig": true },
+        "tune": 0,
+        "vca": { "bias": 0, "envSrc": "env2", "gain": 0.6415407599947129 }
+      },
+      "poly": { "detune": 0, "hold": false, "mono": false, "stack": 1, "voices": 4 },
+      "vca": { "bias": 0, "envSrc": "env2", "gain": 0.6415407599947129 }
+    },
+    "kbd.keyMode=\"split\"": {
+      "arp": {
+        "below": true,
+        "bpm": 67.0820393249937,
+        "gate": 0.5,
+        "hold": false,
+        "mode": "up",
+        "octaves": 1,
+        "on": false
+      },
+      "layer": {
+        "att": [1, 1],
+        "delay": { "on": false },
+        "env1": { "a": 0.001, "d": 0.15, "kf": 0, "r": 0.0670820393249937, "s": 0.5 },
+        "env2": { "a": 0.001, "d": 0.15, "kf": 0, "r": 0.0670820393249937, "s": 1 },
+        "ext": { "level": 0 },
+        "filter": {
+          "cutoff": 20000,
+          "envAmt": 0,
+          "envSrc": "env1",
+          "kbd": 0,
+          "mode": "lp",
+          "res": 0,
+          "type": "ladder"
+        },
+        "glide": { "legato": false, "time": 0 },
+        "hold": false,
+        "lfo": { "delay": 0, "keySync": false, "mix": { "sine": 1 }, "rate": 1.4142135623730951 },
+        "lfo2": { "delay": 0, "keySync": false, "mix": { "sine": 1 }, "rate": 6 },
+        "noise": { "color": "white", "level": 0 },
+        "normals": {},
+        "od": { "on": false },
+        "osc": [
+          { "kbd": true, "level": 0.36, "mix": { "saw": 1 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+          { "kbd": true, "level": 0.36, "mix": { "saw": 1 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+        ],
+        "paraphonic": false,
+        "routes": [],
+        "sh": { "glide": 0, "rate": 5 },
+        "slew": { "time": 0.1 },
+        "split": 60,
+        "trig": { "drone": false, "repeat": false, "retrig": true },
+        "tune": 0,
+        "vca": { "bias": 0, "envSrc": "env2", "gain": 0.8553876799929505 },
+        "voices": 4
       }
     },
     "bend.vco1=false": {},
@@ -2046,10 +2136,10 @@
       }
     },
     "patched:* assign.mode=\"solo\"": {
-      "poly": { "detune": 0, "mono": true, "stack": 1, "voices": 8 }
+      "poly": { "detune": 0, "hold": false, "mono": true, "stack": 1, "voices": 8 }
     },
     "patched:* assign.mode=\"unison\"": {
-      "poly": { "detune": 0.1, "mono": true, "stack": 8, "voices": 8 }
+      "poly": { "detune": 0.1, "hold": false, "mono": true, "stack": 8, "voices": 8 }
     },
     "patched:* assign.mode=\"poly2\"": {},
     "patched:* kbd.holdLower=true": {
@@ -2060,7 +2150,8 @@
         "mode": "up",
         "octaves": 1,
         "on": false
-      }
+      },
+      "poly": { "detune": 0, "hold": true, "mono": false, "stack": 1, "voices": 8 }
     },
     "patched:* kbd.holdUpper=true": {
       "arp": {
@@ -2070,6 +2161,91 @@
         "mode": "up",
         "octaves": 1,
         "on": false
+      },
+      "poly": { "detune": 0, "hold": true, "mono": false, "stack": 1, "voices": 8 }
+    },
+    "patched:* kbd.keyMode=\"dual\"": {
+      "layer": {
+        "att": [1, 1],
+        "delay": { "on": false },
+        "env1": { "a": 0.001, "d": 0.15, "kf": 0, "r": 0.0670820393249937, "s": 0.5 },
+        "env2": { "a": 0.001, "d": 0.15, "kf": 0, "r": 0.0670820393249937, "s": 1 },
+        "ext": { "level": 0 },
+        "filter": {
+          "cutoff": 20000,
+          "envAmt": 0,
+          "envSrc": "env1",
+          "kbd": 0,
+          "mode": "lp",
+          "res": 0,
+          "type": "ladder"
+        },
+        "glide": { "legato": false, "time": 0 },
+        "lfo": { "delay": 0, "keySync": false, "mix": { "sine": 1 }, "rate": 1.4142135623730951 },
+        "lfo2": { "delay": 0, "keySync": false, "mix": { "sine": 1 }, "rate": 6 },
+        "noise": { "color": "white", "level": 0 },
+        "normals": {},
+        "od": { "on": false },
+        "osc": [
+          { "kbd": true, "level": 0.36, "mix": { "saw": 1 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+          { "kbd": true, "level": 0.36, "mix": { "saw": 1 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+        ],
+        "paraphonic": false,
+        "routes": [],
+        "sh": { "glide": 0, "rate": 5 },
+        "slew": { "time": 0.1 },
+        "trig": { "drone": false, "repeat": false, "retrig": true },
+        "tune": 0,
+        "vca": { "bias": 0, "envSrc": "env2", "gain": 0.6415407599947129 }
+      },
+      "poly": { "detune": 0, "hold": false, "mono": false, "stack": 1, "voices": 4 },
+      "vca": { "bias": 0, "envSrc": "env2", "gain": 0.6415407599947129 }
+    },
+    "patched:* kbd.keyMode=\"split\"": {
+      "arp": {
+        "below": true,
+        "bpm": 67.0820393249937,
+        "gate": 0.5,
+        "hold": false,
+        "mode": "up",
+        "octaves": 1,
+        "on": false
+      },
+      "layer": {
+        "att": [1, 1],
+        "delay": { "on": false },
+        "env1": { "a": 0.001, "d": 0.15, "kf": 0, "r": 0.0670820393249937, "s": 0.5 },
+        "env2": { "a": 0.001, "d": 0.15, "kf": 0, "r": 0.0670820393249937, "s": 1 },
+        "ext": { "level": 0 },
+        "filter": {
+          "cutoff": 20000,
+          "envAmt": 0,
+          "envSrc": "env1",
+          "kbd": 0,
+          "mode": "lp",
+          "res": 0,
+          "type": "ladder"
+        },
+        "glide": { "legato": false, "time": 0 },
+        "hold": false,
+        "lfo": { "delay": 0, "keySync": false, "mix": { "sine": 1 }, "rate": 1.4142135623730951 },
+        "lfo2": { "delay": 0, "keySync": false, "mix": { "sine": 1 }, "rate": 6 },
+        "noise": { "color": "white", "level": 0 },
+        "normals": {},
+        "od": { "on": false },
+        "osc": [
+          { "kbd": true, "level": 0.36, "mix": { "saw": 1 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+          { "kbd": true, "level": 0.36, "mix": { "saw": 1 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+        ],
+        "paraphonic": false,
+        "routes": [],
+        "sh": { "glide": 0, "rate": 5 },
+        "slew": { "time": 0.1 },
+        "split": 60,
+        "trig": { "drone": false, "repeat": false, "retrig": true },
+        "tune": 0,
+        "vca": { "bias": 0, "envSrc": "env2", "gain": 0.8553876799929505 },
+        "voices": 4
       }
     },
     "patched:* bend.vco1=false": {},

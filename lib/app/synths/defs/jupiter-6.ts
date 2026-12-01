@@ -7,9 +7,10 @@
  * The view is the main panel with the small plate from the left of the keyboard stood beside it, as on the Poly D: the
  * bender and the performance LFO live there and the instrument is not complete without them.
  *
- * The Jupiter-6 holds two patches (lower and upper) and splits them across the keyboard. This app has one voice pool,
- * so it models one patch on all six voices (KEY MODE at WHOLE): KEY MODE, PANEL MODE, BALANCE and BENDER are printed
- * but do not change the sound (see the "What is not modelled" notes). The memory, bank, number, tape and tune buttons
+ * The Jupiter-6 holds two patches (lower and upper) and splits them across the keyboard. This app keeps one panel, so
+ * both halves play it (t-364, the owner's ruling): KEY MODE plays it whole or split at C4 (the engine's `layer.split`),
+ * and BALANCE sets the halves against each other. PANEL MODE and BENDER are printed but do not change the sound (see
+ * the "What is not modelled" notes). The memory, bank, number, tape and tune buttons
  * are printed as artwork.
  *
  * Transliterated from the prototype file `src/synths/jupiter-6.js` (D3), the way `defs/model-d.ts` was: no content
@@ -416,39 +417,6 @@ const capBtn = (
 /** A coloured button that is printed but not modelled: cap and lamp as artwork. `on` lights its lamp for good. */
 const deadBtn = (x: number, y: number, color: string, on: boolean, w = BW, h = BH): void =>
   capTop(x, y, color, on ? 'power' : null, w, h);
-/** A knob printed but not modelled. */
-const deadKnob = (x: number, y: number): void => {
-  decor.push({ t: 'circle', x: x + 3, y: y + 5, r: 27, fill: '#000', stroke: 'none', sw: 0 });
-  decor.push({ t: 'circle', x, y, r: 27.5, fill: '#121214', stroke: '#000', sw: 1.5 });
-  decor.push({ t: 'circle', x, y, r: 15, fill: '#d3d0c4', stroke: '#0008', sw: 1 });
-  line(x, y - 18, x, y - 27, 2.6, { stroke: '#f4f4ef' });
-};
-const ticks = (x: number, y: number, labels: [string, string] | null = ['0', '10']): void => {
-  for (let i = 0; i <= 10; i++) {
-    const a = ((-150 + 30 * i) * Math.PI) / 180;
-    line(
-      r1(x + Math.sin(a) * 33),
-      r1(y - Math.cos(a) * 33),
-      r1(x + Math.sin(a) * 40),
-      r1(y - Math.cos(a) * 40),
-      2
-    );
-  }
-  if (labels) {
-    text(
-      r1(x + Math.sin((-150 * Math.PI) / 180) * 50),
-      r1(y - Math.cos((-150 * Math.PI) / 180) * 50),
-      labels[0],
-      11
-    );
-    text(
-      r1(x + Math.sin((150 * Math.PI) / 180) * 50),
-      r1(y - Math.cos((150 * Math.PI) / 180) * 50),
-      labels[1],
-      11
-    );
-  }
-};
 
 // ══ Top row ═══════════════════════════════════════════════════════════════
 // VOLUME
@@ -922,10 +890,23 @@ ENVS.forEach(([e, name, xs, kx, defs, role]) => {
 });
 
 // ══ Lower row ═════════════════════════════════════════════════════════════
-// BALANCE and BENDER: printed, not modelled (one patch here).
+// BALANCE (the two halves of a split); BENDER printed, not modelled.
 T(119, LB2, 'BALANCE', 12);
-deadKnob(X(115), Y(BY));
-ticks(X(115), Y(BY), null);
+knob('out.balance', X(115), Y(BY), {
+  min: -5,
+  max: 5,
+  def: 0,
+  name: 'Balance',
+  module: 'out',
+  scale: { ...S10, labels: [] },
+  fmt: (v) =>
+    Math.abs(v) < 0.25
+      ? 'centre'
+      : v < 0
+        ? `lower ${Math.round(-v * 20)} %`
+        : `upper ${Math.round(v * 20)} %`,
+  help: 'The level of the lower half against the upper one when KEY MODE is SPLIT-1 or SPLIT-2: turned towards LOWER the upper half fades, towards UPPER the lower half fades, and in the centre both play at full level. With KEY MODE at WHOLE only the upper half plays, so BALANCE does nothing.',
+});
 text(X(115) - 44, Y(BY) + 42, 'LOWER', 9.5);
 text(X(115) + 44, Y(BY) + 42, 'UPPER', 9.5);
 T(173, LB2, 'BENDER', 12);
@@ -1065,18 +1046,38 @@ capBtn('arp.hold', X(642), Y(BY), LILAC, {
   label: 'HOLD',
   name: 'Hold',
   module: 'mode',
-  help: 'Latches the arpeggio, so it keeps playing after you let go; a new chord replaces the held one. On the hardware HOLD also sustains notes without the arpeggio, which is not modelled here.',
+  help: 'With the arpeggio on, latches it, so it keeps playing after you let go and a new chord replaces the held one; with it off, holds the notes you play, so they keep sounding after you let go, until HOLD is turned off. In a split it holds both halves.',
 });
 
-// KEY MODE and PANEL MODE: printed, not modelled (WHOLE is what this app plays).
+// KEY MODE; PANEL MODE printed, not modelled (both halves play the one panel).
 T(685, LB2 - 5, 'SPLIT-1', 10.5);
 T(685, LB2 + 1, '4-2', 10.5);
 T(707, LB2 - 5, 'SPLIT-2', 10.5);
 T(707, LB2 + 1, '2-4', 10.5);
 T(728, LB2, 'WHOLE', 11.5);
-deadBtn(X(685), Y(BY), PERI, false);
-deadBtn(X(707), Y(BY), PERI, false);
-deadBtn(X(728), Y(BY), PERI, true);
+controls.push({
+  id: 'kbd.keyMode',
+  type: 'select',
+  x: X(685),
+  y: Y(BY),
+  w: BW,
+  h: BH,
+  capColor: PERI,
+  kind: 'enum',
+  labelPos: 'none',
+  options: (
+    [
+      ['split1', 685, 'SPLIT-1'],
+      ['split2', 707, 'SPLIT-2'],
+      ['whole', 728, 'WHOLE'],
+    ] as const
+  ).map(([v, px, label]) => ({ v, x: X(px), y: Y(BY), label })),
+  def: 'whole',
+  label: 'KEY MODE',
+  name: 'Key mode',
+  module: 'mode',
+  help: 'WHOLE plays one half of the synth on all six voices. SPLIT-1 and SPLIT-2 put the lower half below middle C and the upper half from middle C up; SPLIT-1 gives the lower half four voices and the upper two, SPLIT-2 the reverse. The hardware gives each half its own patch; here both play the panel, so a split is the same sound either side unless BALANCE sets them apart. On the hardware the split point can be moved; here it stays at middle C.',
+});
 T(770, LB2, 'LOWER', 11.5);
 T(791, LB2, 'UPPER', 11.5);
 deadBtn(X(770), Y(BY), PERI, false);
@@ -1442,7 +1443,7 @@ const areas: Area[] = [
     module: 'util',
     keywords: 'balance lower upper split bender enable',
     rects: [R(84, TY1, 194, BY1)],
-    help: 'BALANCE sets the level of the lower patch against the upper one in a split, and BENDER lets one half of a split respond to the bender. This app plays one patch on the whole keyboard, so both are printed only.',
+    help: 'BALANCE sets the level of the lower half against the upper one in a split. BENDER lets one half of a split respond to the bender; here both halves play the one panel, so it is printed only.',
   },
   {
     id: 'glide',
@@ -1466,7 +1467,7 @@ const areas: Area[] = [
     module: 'mode',
     keywords: 'unison solo poly mono voice detune hold',
     rects: [R(466, TY1, 663, BY1)],
-    help: 'How the six voices are shared out. POLY-1 and POLY-2 give each key its own voice; UNISON doubles voices up on each key; SOLO plays one note at a time, and with UNISON as well stacks all six on that note. UNISON DETUNE spreads the stacked voices. HOLD latches the arpeggio.',
+    help: 'How the six voices are shared out. POLY-1 and POLY-2 give each key its own voice; UNISON doubles voices up on each key; SOLO plays one note at a time, and with UNISON as well stacks all six on that note. UNISON DETUNE spreads the stacked voices. HOLD latches the arpeggio, or with the arpeggio off holds the notes played.',
   },
   {
     id: 'keymode',
@@ -1474,7 +1475,7 @@ const areas: Area[] = [
     module: 'mode',
     keywords: 'split whole lower upper layer',
     rects: [R(663, TY1, 812, BY1)],
-    help: 'KEY MODE splits the keyboard into a lower and an upper patch (SPLIT-1 gives four voices to the lower half, SPLIT-2 two) or plays one patch on the whole keyboard; PANEL MODE chooses which half the panel edits. This app plays one patch on all six voices, as at WHOLE, so these are printed only.',
+    help: 'KEY MODE splits the keyboard into a lower and an upper half at middle C (SPLIT-1 gives four voices to the lower half, SPLIT-2 two) or plays one half on the whole keyboard. PANEL MODE chooses which half the panel edits; here both play the one panel, so it is printed only.',
   },
   {
     id: 'memory',
@@ -1512,7 +1513,8 @@ const envOf = (v: ControlValues, e: string): EnvParams => ({
 });
 type Waves = { tri: number; saw: number; pulse: number };
 
-function toEngine(v: ControlValues, ctx?: Partial<EngineContext>): EngineParams {
+/** The panel as one patch on the whole keyboard (KEY MODE WHOLE), and the upper half when split. */
+function wholeVoice(v: ControlValues, ctx?: Partial<EngineContext>): EngineParams {
   const routes: EngineRoute[] = [];
   const route = (src: string, dst: string, amt: number, by?: string): void => {
     if (amt !== 0) routes.push(by ? { src, dst, amt, by } : { src, dst, amt });
@@ -1668,7 +1670,8 @@ function toEngine(v: ControlValues, ctx?: Partial<EngineContext>): EngineParams 
     },
     trig: { retrig: true, drone: false, repeat: false },
     paraphonic: false,
-    poly,
+    // HOLD with the arpeggio off holds the notes; with it on, it latches the arpeggio
+    poly: { ...poly, hold: !(up || down) && !!v['arp.hold'] },
     arp: {
       on: up || down,
       bpm: arpHz(num(v, 'arp.rate')) * 15,
@@ -1686,6 +1689,38 @@ function toEngine(v: ControlValues, ctx?: Partial<EngineContext>): EngineParams 
     att: [1, 1],
     tune: num(v, 'out.tune') / 10,
     volume: level10(num(v, 'out.volume'), 1),
+  };
+}
+
+/**
+ * KEY MODE. WHOLE is the panel on all six voices. SPLIT-1 and SPLIT-2 play the panel on both halves (t-364: one panel,
+ * so both halves are the same patch), the upper half the top level and the lower half the engine's `layer`, split at
+ * middle C, with four voices below and two above (SPLIT-1) or the reverse (SPLIT-2, `layer.voices`); SOLO UNISON
+ * stacks three a half. BALANCE fades one half, and HOLD holds both halves.
+ */
+function toEngine(v: ControlValues, ctx?: Partial<EngineContext>): EngineParams {
+  const p = wholeVoice(v, ctx);
+  const mode = v['kbd.keyMode'];
+  if (mode !== 'split1' && mode !== 'split2') return p;
+  // a panel saved before BALANCE was a control has none: the centre
+  const bal = Math.max(-1, Math.min(1, Number(v['out.balance'] ?? 0) / 5));
+  const half = (gain: number): EngineParams['vca'] => ({
+    ...p.vca,
+    gain: (p.vca.gain ?? 1) * gain,
+  });
+  const { volume: _volume, poly, arp: _arp, ...voice } = p;
+  return {
+    ...p,
+    vca: half(Math.min(1, 1 + bal)),
+    poly: poly && poly.stack === 6 ? { ...poly, stack: 3 } : poly,
+    // SPLIT-1 gives the lower section four of the six voices, SPLIT-2 two; HOLD holds both sections
+    layer: {
+      ...voice,
+      vca: half(Math.min(1, 1 - bal)),
+      split: 60,
+      voices: mode === 'split1' ? 4 : 2,
+      hold: !!poly?.hold,
+    },
   };
 }
 
@@ -1760,8 +1795,8 @@ const jupiter6: SynthDef & { version: number } = {
       {
         title: 'Set the volume and tuning, and play it as a plain polysynth',
         module: 'mode',
-        why: 'Volume at 7 is the level every patch here assumes, and Master tune at the centre keeps it at concert pitch. Assign mode on POLY-1, with SOLO, Hold and both arpeggio buttons unlit, means each key plays a note of its own. With PORTAMENTO and GLISSANDO unlit, notes land on their pitch at once.',
-        controls: ['out.*', 'voice.*', 'arp.*', 'glide.*'],
+        why: 'Volume at 7 is the level every patch here assumes, and Master tune at the centre keeps it at concert pitch. KEY MODE on WHOLE plays one half on all six voices, with BALANCE at the centre. Assign mode on POLY-1, with SOLO, Hold and both arpeggio buttons unlit, means each key plays a note of its own. With PORTAMENTO and GLISSANDO unlit, notes land on their pitch at once.',
+        controls: ['out.*', 'kbd.*', 'voice.*', 'arp.*', 'glide.*'],
       },
       {
         title: 'Set VCO-1 to the sawtooth alone',

@@ -152,7 +152,13 @@ export function renderHeld(
     const off = Math.round((hold * PROBE_SR) / 128) * 128;
     const buf = new Float32Array(len);
     const syn = createSynth(PROBE_SR, () => {});
-    syn.handle({ type: 'params', p });
+    // HOLD would keep the note past its let-go, and the tail is what the probe has come to measure
+    const unheld: EngineParams = {
+      ...p,
+      ...(p.poly ? { poly: { ...p.poly, hold: false } } : {}),
+      ...(p.layer ? { layer: { ...p.layer, hold: false } } : {}),
+    };
+    syn.handle({ type: 'params', p: unheld });
     syn.handle({ type: 'noteOn', n: note, v: 0.85 });
     for (let o = 0; o < len; o += 128) {
       if (tail > 0 && o === off) syn.handle({ type: 'noteOff', n: note });

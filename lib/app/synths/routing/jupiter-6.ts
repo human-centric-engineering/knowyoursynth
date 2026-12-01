@@ -49,6 +49,7 @@ export const routing: SynthRouting = {
       module: 'util',
       meter: 'gate',
       controls: [
+        'kbd.keyMode',
         'voice.assign',
         'voice.solo',
         'voice.detune',
@@ -243,7 +244,7 @@ export const routing: SynthRouting = {
       id: 'out',
       name: 'Output',
       module: 'out',
-      controls: ['out.volume'],
+      controls: ['out.volume', 'out.balance'],
       description: 'Master VOLUME to the outputs and headphones.',
       specs: [
         { label: 'Unbalanced', value: '1/4-inch jack, 0, −15 or −30 dBm' },
