@@ -652,10 +652,11 @@ function createVoice(
   /** Whether anything reaches dests `mWave`, `mTimbre` or `mShape`, so a `mix.macro` oscillator skips them otherwise. */
   let macOn = false;
   /**
-   * Whether anything reaches dests `wave1` / `wave2`, which a `mix.macro` oscillator 1 / 2 adds to its TIMBRE and a
-   * `waveScan` one to its crossfade's position.
+   * Whether anything reaches dests `wave1` / `wave2`, which a `mix.macro` oscillator 1 / 2 adds to its TIMBRE.
    */
   let macWaveOn = false;
+  /** Whether anything reaches dest `wave1` / `wave2` alone: a `waveScan` oscillator redraws its crossfade only then. */
+  const waveOn = [false, false];
   /** Whether anything reaches dest `env2Rate` / `env1DecRate`, so the envelopes skip them otherwise. */
   let env2RateOn = false,
     env1DecOn = false,
@@ -1108,7 +1109,9 @@ function createVoice(
     if (!mmOn) fPrevBp = fPrevHp = 0;
     ovtInOn = fed(DI.ovtIn);
     macOn = fed(DI.mWave) || fed(DI.mTimbre) || fed(DI.mShape);
-    macWaveOn = fed(DI.wave1) || fed(DI.wave2);
+    waveOn[0] = fed(DI.wave1);
+    waveOn[1] = fed(DI.wave2);
+    macWaveOn = waveOn[0] || waveOn[1];
     env2RateOn = fed(DI.env2Rate);
     env1DecOn = fed(DI.env1DecRate);
     env1RateOn = fed(DI.env1Rate);
@@ -2970,7 +2973,7 @@ function createVoice(
             mixSum += y * Math.max(0, o.level + (k < 2 ? ev(DI.lvl1 + k) : 0));
             continue;
           }
-          if (o.scan && k < 2 && macWaveOn) {
+          if (o.scan && k < 2 && waveOn[k]) {
             // `waveScan` with a cable at the wave dest: the crossfade `mix` holds, redrawn at the knob's position plus it
             const sh = o.scan,
               last = sh.length - 1;

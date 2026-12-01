@@ -11,6 +11,7 @@ import { describe, expect, it } from 'vitest';
 
 import type { ControlValues, EngineParams, InputJack } from '@/lib/app/synths/contract';
 import neutron from '@/lib/app/synths/defs/neutron';
+import { explainCable } from '@/lib/app/synths/lib/explain';
 import { cablesToEngine } from '@/lib/app/synths/lib/patch';
 import { render, rms, sameSamples } from '@/tests/unit/lib/app/synths/audio/render';
 
@@ -74,6 +75,27 @@ describe.each([1, 2] as const)('Neutron SHAPE %i input', (n) => {
       new RegExp(`^Voltage control of Oscillator ${n}’s SHAPE, added`)
     );
     expect(jack(id)?.help).not.toMatch(/Not modelled/);
+  });
+});
+
+describe('Neutron SHAPE inputs explained', () => {
+  it('give their reach in shapes, not as a percentage of a 0..1 range', () => {
+    const e = explainCable(neutron, 'j.lfo', 'j.shape1', neutron.init);
+    expect(e?.does).toMatch(
+      /^A full-strength signal here moves SHAPE by as much as two of its five shapes/
+    );
+    expect(e?.does).not.toMatch(/%/);
+    expect(e?.hear).toMatch(
+      /^Oscillator 1’s SHAPE sweeps back and forth .*up to 2 shapes either way/
+    );
+  });
+
+  it('say a rising envelope starts each note smoother, as up the knob is towards sine', () => {
+    const e = explainCable(neutron, 'j.env1', 'j.shape2', neutron.init);
+    expect(e?.hear).toMatch(
+      /^Oscillator 2’s SHAPE follows the envelope, by up to 2 shapes: each note starts smoother and grows buzzier/
+    );
+    expect(e?.hear).not.toMatch(/WAVEFORM/);
   });
 });
 

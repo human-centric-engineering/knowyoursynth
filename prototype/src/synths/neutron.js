@@ -323,8 +323,24 @@ jin('j.osc1In', 0, 0, 'OSC 1', 'pitch1', 24, 'Pitch control for Oscillator 1 onl
 jin('j.osc2In', 1, 0, 'OSC 2', 'pitch2', 24, 'Pitch control for Oscillator 2 only. With OSC SYNC on, anything patched here changes the tone rather than the pitch.', true);
 jin('j.osc12In', 2, 0, 'OSC 1+2', 'pitchAll', 24, 'Pitch control for both oscillators together. A full-strength signal moves the pitch a long way, so send it through an attenuator first.', true);
 jin('j.invertIn', 3, 0, 'INVERT IN', 'invertIn', 1, 'Input of the inverter. With nothing patched it carries Envelope 2.');
-jin('j.shape1', 0, 1, 'SHAPE 1', 'wave1', 2, 'Voltage control of Oscillator 1’s SHAPE, added to the knob: a rising voltage moves it towards sine, a falling one towards tone mod. A full-scale source moves it two shapes either way, so an LFO here sweeps the waveform.');
-jin('j.shape2', 1, 1, 'SHAPE 2', 'wave2', 2, 'Voltage control of Oscillator 2’s SHAPE, added to the knob: a rising voltage moves it towards sine, a falling one towards tone mod. A full-scale source moves it two shapes either way, so an LFO here sweeps the waveform.');
+// SHAPE 1 / SHAPE 2 inputs: the generic waveform text reads a 0..1 range and the Kobol's direction (up = brighter),
+// where the Neutron's SHAPE runs over five shapes and up is smoother. Other sources keep the generic sentence.
+const shapesText = (a) => {
+  const r = Math.round(Math.abs(a) * 10) / 10;
+  return r === 0.5 ? 'half a shape' : `${r} shape${r === 1 ? '' : 's'}`;
+};
+const shapeHear = (n) => (_v, x) => {
+  const osc = `Oscillator ${n}`;
+  const size = shapesText(x.amount);
+  if (x.kind === 'lfo') return `${osc}’s SHAPE sweeps back and forth ${x.hz < 1 ? 'slowly' : `${Math.round(x.hz * 10) / 10} times a second`}, up to ${size} either way: the tone swings between buzzy and smooth, like a filter sweep that stays in step with the oscillator.`;
+  if (x.kind === 'env') return `${osc}’s SHAPE follows the envelope, by up to ${size}: each note starts ${x.sign < 0 ? 'buzzier and grows smoother' : 'smoother and grows buzzier'} as the envelope falls.`;
+  if (x.kind === 'gate') return `While a key is held ${osc}’s SHAPE moves ${size} ${x.sign < 0 ? 'towards tone mod, buzzier' : 'towards sine, smoother'}, the same as turning its SHAPE knob.`;
+  if (x.kind === 'kbd') return `${osc}’s SHAPE follows the keyboard, ${size} for each octave: higher notes are ${x.sign < 0 ? 'buzzier' : 'smoother'}.`;
+  return null;
+};
+const shapeDoes = 'A full-strength signal here moves SHAPE by as much as two of its five shapes, half the knob: towards sine when the signal is positive, towards tone mod when it is negative.';
+jin('j.shape1', 0, 1, 'SHAPE 1', 'wave1', 2, 'Voltage control of Oscillator 1’s SHAPE, added to the knob: a rising voltage moves it towards sine, a falling one towards tone mod. A full-scale source moves it two shapes either way, so an LFO here sweeps the waveform.', false, { does: shapeDoes, hear: shapeHear(1) });
+jin('j.shape2', 1, 1, 'SHAPE 2', 'wave2', 2, 'Voltage control of Oscillator 2’s SHAPE, added to the knob: a rising voltage moves it towards sine, a falling one towards tone mod. A full-scale source moves it two shapes either way, so an LFO here sweeps the waveform.', false, { does: shapeDoes, hear: shapeHear(2) });
 jin('j.pw1', 2, 1, 'PW 1', 'pw1', 0.45, 'Pulse-width control for Oscillator 1. Normally fed by Attenuator 2 (the LFO); a cable here replaces that.');
 jin('j.pw2', 3, 1, 'PW 2', 'pw2', 0.45, 'Pulse-width control for Oscillator 2. Normally fed by Attenuator 2 (the LFO); a cable here replaces that.');
 jin('j.vcfIn', 0, 2, 'VCF IN', 'vcfIn', 1, 'Audio input of the filter. Normally the oscillator mix and noise; a cable here replaces them.');

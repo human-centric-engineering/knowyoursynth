@@ -740,7 +740,7 @@ const jin = (
   amt: InputJack['amt'],
   help: string,
   add = false,
-  rest: Partial<Pick<InputJack, 'check'>> = {}
+  rest: Partial<Pick<InputJack, 'check' | 'does' | 'hear'>> = {}
 ): void => {
   jacks.push({
     id,
@@ -784,10 +784,38 @@ const jout = (
 // MOD DEPTH in octaves. The mod wheel turns the knob on top of where you left it, so the LFO can be
 // ridden into the filter while a note sounds. The jack's own `amt` takes no wheel — a cable carries
 // its own depth — so only the normalled LFO follows the wheel.
-// SHAPE 1 / SHAPE 2 inputs: shapes of the five-shape crossfade per unit of a full-scale source, half the knob
-const SHAPE_CV = 2;
 const freqModAmt = (v: ControlValues, wheel = 0): number =>
   (clamp(num(v, 'vcf.modDepth') + wheel * 10, 0, 10) / 10) * 5;
+
+// SHAPE 1 / SHAPE 2 inputs: shapes of the five-shape crossfade per unit of a full-scale source, half the knob
+const SHAPE_CV = 2;
+/** A move along SHAPE in its own unit: "2 shapes", "half a shape". */
+const shapesText = (a: number): string => {
+  const r = Math.round(Math.abs(a) * 10) / 10;
+  return r === 0.5 ? 'half a shape' : `${r} shape${r === 1 ? '' : 's'}`;
+};
+/**
+ * The SHAPE inputs' own "what you will hear": the generic waveform text reads a 0..1 range and the Kobol's direction
+ * (up = brighter), where the Neutron's SHAPE runs over five shapes and up is smoother. Other sources keep the generic
+ * sentence, which names no size or direction.
+ */
+const shapeHear =
+  (n: 1 | 2): InputJack['hear'] =>
+  (_v, x) => {
+    const osc = `Oscillator ${n}`;
+    const size = shapesText(x.amount);
+    if (x.kind === 'lfo')
+      return `${osc}’s SHAPE sweeps back and forth ${x.hz < 1 ? 'slowly' : `${Math.round(x.hz * 10) / 10} times a second`}, up to ${size} either way: the tone swings between buzzy and smooth, like a filter sweep that stays in step with the oscillator.`;
+    if (x.kind === 'env')
+      return `${osc}’s SHAPE follows the envelope, by up to ${size}: each note starts ${x.sign < 0 ? 'buzzier and grows smoother' : 'smoother and grows buzzier'} as the envelope falls.`;
+    if (x.kind === 'gate')
+      return `While a key is held ${osc}’s SHAPE moves ${size} ${x.sign < 0 ? 'towards tone mod, buzzier' : 'towards sine, smoother'}, the same as turning its SHAPE knob.`;
+    if (x.kind === 'kbd')
+      return `${osc}’s SHAPE follows the keyboard, ${size} for each octave: higher notes are ${x.sign < 0 ? 'buzzier' : 'smoother'}.`;
+    return null;
+  };
+const shapeDoes =
+  'A full-strength signal here moves SHAPE by as much as two of its five shapes, half the knob: towards sine when the signal is positive, towards tone mod when it is negative.';
 
 jin(
   'j.osc1In',
@@ -835,7 +863,9 @@ jin(
   'SHAPE 1',
   'wave1',
   SHAPE_CV,
-  'Voltage control of Oscillator 1’s SHAPE, added to the knob: a rising voltage moves it towards sine, a falling one towards tone mod. A full-scale source moves it two shapes either way, so an LFO here sweeps the waveform.'
+  'Voltage control of Oscillator 1’s SHAPE, added to the knob: a rising voltage moves it towards sine, a falling one towards tone mod. A full-scale source moves it two shapes either way, so an LFO here sweeps the waveform.',
+  false,
+  { does: shapeDoes, hear: shapeHear(1) }
 );
 jin(
   'j.shape2',
@@ -844,7 +874,9 @@ jin(
   'SHAPE 2',
   'wave2',
   SHAPE_CV,
-  'Voltage control of Oscillator 2’s SHAPE, added to the knob: a rising voltage moves it towards sine, a falling one towards tone mod. A full-scale source moves it two shapes either way, so an LFO here sweeps the waveform.'
+  'Voltage control of Oscillator 2’s SHAPE, added to the knob: a rising voltage moves it towards sine, a falling one towards tone mod. A full-scale source moves it two shapes either way, so an LFO here sweeps the waveform.',
+  false,
+  { does: shapeDoes, hear: shapeHear(2) }
 );
 jin(
   'j.pw1',

@@ -3016,5 +3016,24 @@
       "vcf.modDepth=10": 5
     }
   },
-  "hears": {}
+  "hears": {
+    "j.shape1": {
+      "lfo@init": "Oscillator 1’s SHAPE sweeps back and forth 5 times a second, up to 1 shape either way: the tone swings between buzzy and smooth, like a filter sweep that stays in step with the oscillator.",
+      "audio@init": null,
+      "noise@init": null,
+      "fast@init": null,
+      "env@init": "Oscillator 1’s SHAPE follows the envelope, by up to 1 shape: each note starts smoother and grows buzzier as the envelope falls.",
+      "kbd@init": "Oscillator 1’s SHAPE follows the keyboard, 1 shape for each octave: higher notes are smoother.",
+      "kbd2@init": "Oscillator 1’s SHAPE follows the keyboard, 1 shape for each octave: higher notes are smoother."
+    },
+    "j.shape2": {
+      "lfo@init": "Oscillator 2’s SHAPE sweeps back and forth 5 times a second, up to 1 shape either way: the tone swings between buzzy and smooth, like a filter sweep that stays in step with the oscillator.",
+      "audio@init": null,
+      "noise@init": null,
+      "fast@init": null,
+      "env@init": "Oscillator 2’s SHAPE follows the envelope, by up to 1 shape: each note starts smoother and grows buzzier as the envelope falls.",
+      "kbd@init": "Oscillator 2’s SHAPE follows the keyboard, 1 shape for each octave: higher notes are smoother.",
+      "kbd2@init": "Oscillator 2’s SHAPE follows the keyboard, 1 shape for each octave: higher notes are smoother."
+    }
+  }
 }
