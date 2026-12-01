@@ -103,11 +103,11 @@
     }
   ],
   "limits": {
-    "intro": "One patch is modelled on all six voices, as at KEY MODE WHOLE: both VCOs with their combinable waveforms, RANGE in half steps with LOW and HIGH, cross mod by hand and from ENV-1, sync either way round, PW and PWM, the mixer and noise, the low-, high- and band-pass filter, the VCA with tremolo, both envelopes with key follow and ENV-1 polarity, LFO-1 with its delay, LFO-2, the arpeggio, portamento, the assign modes and unison detune.",
+    "intro": "One patch is modelled, played whole or split by KEY MODE: both VCOs with their combinable waveforms, RANGE in half steps with LOW and HIGH, cross mod by hand and from ENV-1, sync either way round, PW and PWM, the mixer and noise, the low-, high- and band-pass filter, the VCA with tremolo, both envelopes with key follow and ENV-1 polarity, LFO-1 with its delay, LFO-2, the arpeggio, portamento, the assign modes and unison detune.",
     "items": [
       {
         "title": "Two patches at once",
-        "text": "The Jupiter-6 can split the keyboard into a lower and an upper patch (SPLIT-1 four voices low and two high, SPLIT-2 the reverse). This app plays one patch on the whole keyboard, so KEY MODE, PANEL MODE, BALANCE and the BENDER switch beside it do not change the sound. WHOLE is shown lit."
+        "text": "The Jupiter-6 can split the keyboard into a lower and an upper patch (SPLIT-1 four voices low and two high, SPLIT-2 the reverse). Here KEY MODE splits the keyboard at middle C and BALANCE sets one half against the other, but both halves play the one panel, so they are the same sound unless BALANCE sets them apart; PANEL MODE, which picks the half the panel edits, does not change the sound. The six voices are shared across the split rather than given four and two, so SPLIT-1 and SPLIT-2 play alike. The split point does not move, and the BENDER switch beside BALANCE is not modelled."
       },
       {
         "title": "The bender is the mod wheel",
