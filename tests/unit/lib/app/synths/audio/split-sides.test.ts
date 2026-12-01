@@ -145,20 +145,25 @@ describe('the arpeggiator below the split (arp.below)', () => {
     expect(octave(tri(false))).toBeGreaterThan(0.1);
   });
 
-  it('plays its notes on the lower side, even an octave that climbs past the split', () => {
-    // two octaves from 48: 48 and 60. Only the lower side is loud, so 60 is heard only if it stays there
-    const kept = rms(
-      render(split(false, { arp: arp(true, 2) }), { len: ms(1200), events: held(48) }).out,
+  it('plays each note on its key’s side, even an octave that climbs past the split', () => {
+    // two octaves from 48: 48 and 60. Only the lower side is loud, so 60 is heard only if it stays on 48's side,
+    // whether the arpeggio is held below the split (Jupiter-8) or takes every key (Jupiter-6)
+    const level = (below: boolean) =>
+      rms(
+        render(split(false, { arp: arp(below, 2) }), { len: ms(1200), events: held(48) }).out,
+        0,
+        ms(1200)
+      );
+    // one octave alone: 48 only, every step heard
+    const oneOctave = rms(
+      render(split(false, { arp: arp(true, 1) }), { len: ms(1200), events: held(48) }).out,
       0,
       ms(1200)
     );
-    const crossed = rms(
-      render(split(false, { arp: arp(false, 2) }), { len: ms(1200), events: held(48) }).out,
-      0,
-      ms(1200)
-    );
-    expect(kept).toBeGreaterThan(crossed * 1.2);
+    expect(level(true)).toBeGreaterThan(oneOctave * 0.9);
+    expect(level(false)).toBeGreaterThan(oneOctave * 0.9);
   });
+
   it('leaves a held upper key alone when the arpeggio climbs to the same pitch', () => {
     // lower key 52 arpeggiated over two octaves plays 52 and 64 on the lower (silent) side; the upper key 64 is held on
     // the loud side, and must sound all through

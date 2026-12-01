@@ -633,7 +633,7 @@ const areas = [
     help: 'The ADSR envelope that shapes the volume of every note, and can drive the filter too. KEY FOLLOW makes it faster on high notes, so the top of the keyboard dies away sooner.' },
   { id: 'assign', label: 'Assign mode and hold', module: 'mode', keywords: 'solo unison poly mono voices stack hold latch',
     rects: [RP(515, 416, 718, 529)],
-    help: 'How the eight voices are used: SOLO for one note at a time, UNISON for all eight on one note, POLY 1 and POLY 2 for chords. The two HOLD buttons latch the arpeggio.' },
+    help: 'How the eight voices are used: SOLO for one note at a time, UNISON for all eight on one note, POLY 1 and POLY 2 for chords. The two HOLD buttons latch the arpeggio, or with it off hold the notes played; in a split, each holds its own half.' },
   { id: 'keymode', label: 'Key mode and panel mode', module: 'mode', keywords: 'split dual layer whole lower upper bi-timbral',
     rects: [RP(718, 416, 893, 529)],
     help: 'The Jupiter-8 holds two patches. KEY MODE plays one over the whole keyboard (WHOLE), one each side of middle C (SPLIT), or both on every key, four notes at a time (DUAL). Here both halves play the one panel, so PANEL MODE, which picks the half the panel edits, is printed only.' },

@@ -687,7 +687,7 @@ const areas = [
     help: 'Plays held notes one at a time. UP and DOWN start it (both lit play up and down), RATE sets the speed and RANGE how many octaves it climbs.' },
   { id: 'assign', label: 'Assign', module: 'mode', keywords: 'unison solo poly mono voice detune hold',
     rects: [R(466, TY1, 663, BY1)],
-    help: 'How the six voices are shared out. POLY-1 and POLY-2 give each key its own voice; UNISON doubles voices up on each key; SOLO plays one note at a time, and with UNISON as well stacks all six on that note. UNISON DETUNE spreads the stacked voices. HOLD latches the arpeggio.' },
+    help: 'How the six voices are shared out. POLY-1 and POLY-2 give each key its own voice; UNISON doubles voices up on each key; SOLO plays one note at a time, and with UNISON as well stacks all six on that note. UNISON DETUNE spreads the stacked voices. HOLD latches the arpeggio, or with the arpeggio off holds the notes played.' },
   { id: 'keymode', label: 'Key mode and panel mode', module: 'mode', keywords: 'split whole lower upper layer',
     rects: [R(663, TY1, 812, BY1)],
     help: 'KEY MODE splits the keyboard into a lower and an upper half at middle C (SPLIT-1 gives four voices to the lower half, SPLIT-2 two) or plays one half on the whole keyboard. PANEL MODE chooses which half the panel edits; here both play the one panel, so it is printed only.' },

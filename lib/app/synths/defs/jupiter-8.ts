@@ -1565,7 +1565,7 @@ const areas: Area[] = [
     module: 'mode',
     keywords: 'solo unison poly mono voices stack hold latch',
     rects: [RP(515, 416, 718, 529)],
-    help: 'How the eight voices are used: SOLO for one note at a time, UNISON for all eight on one note, POLY 1 and POLY 2 for chords. The two HOLD buttons latch the arpeggio.',
+    help: 'How the eight voices are used: SOLO for one note at a time, UNISON for all eight on one note, POLY 1 and POLY 2 for chords. The two HOLD buttons latch the arpeggio, or with it off hold the notes played; in a split, each holds its own half.',
   },
   {
     id: 'keymode',

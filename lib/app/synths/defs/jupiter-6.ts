@@ -1467,7 +1467,7 @@ const areas: Area[] = [
     module: 'mode',
     keywords: 'unison solo poly mono voice detune hold',
     rects: [R(466, TY1, 663, BY1)],
-    help: 'How the six voices are shared out. POLY-1 and POLY-2 give each key its own voice; UNISON doubles voices up on each key; SOLO plays one note at a time, and with UNISON as well stacks all six on that note. UNISON DETUNE spreads the stacked voices. HOLD latches the arpeggio.',
+    help: 'How the six voices are shared out. POLY-1 and POLY-2 give each key its own voice; UNISON doubles voices up on each key; SOLO plays one note at a time, and with UNISON as well stacks all six on that note. UNISON DETUNE spreads the stacked voices. HOLD latches the arpeggio, or with the arpeggio off holds the notes played.',
   },
   {
     id: 'keymode',
@@ -1702,7 +1702,8 @@ function toEngine(v: ControlValues, ctx?: Partial<EngineContext>): EngineParams 
   const p = wholeVoice(v, ctx);
   const mode = v['kbd.keyMode'];
   if (mode !== 'split1' && mode !== 'split2') return p;
-  const bal = Math.max(-1, Math.min(1, num(v, 'out.balance') / 5));
+  // a panel saved before BALANCE was a control has none: the centre
+  const bal = Math.max(-1, Math.min(1, Number(v['out.balance'] ?? 0) / 5));
   const half = (gain: number): EngineParams['vca'] => ({
     ...p.vca,
     gain: (p.vca.gain ?? 1) * gain,

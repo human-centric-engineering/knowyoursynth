@@ -4192,18 +4192,30 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
   /** Whether the arpeggiator takes key `n`, rather than the key playing as usual. */
   const arpTakes = (n: number): boolean => arpOn() && !(arpBelow() && n >= split!);
   const stepLen = (): number => Math.max(1, Math.round((60 / Math.max(P!.arp!.bpm, 1) / 4) * sr));
-  function arpSeq() {
+  /** The arpeggio's notes in order, and beside each the key it came from (its side of a split, not its octave's). */
+  function arpSeq(): { seq: number[]; src: number[] } {
     const a = P!.arp!;
     const base =
       a.mode === 'played' || a.mode === 'playedupdown' || a.mode === 'random'
         ? arpNotes.slice()
         : arpNotes.slice().sort((x, y) => x - y);
-    const seq: number[] = [];
-    for (let o = 0; o < Math.max(1, a.octaves || 1); o++) base.forEach((n) => seq.push(n + 12 * o));
-    if (a.mode === 'down' || a.mode === 'downup') seq.reverse();
+    const seq: number[] = [],
+      src: number[] = [];
+    for (let o = 0; o < Math.max(1, a.octaves || 1); o++)
+      base.forEach((n) => {
+        seq.push(n + 12 * o);
+        src.push(n);
+      });
+    if (a.mode === 'down' || a.mode === 'downup') {
+      seq.reverse();
+      src.reverse();
+    }
     if ((a.mode === 'updown' || a.mode === 'downup' || a.mode === 'playedupdown') && seq.length > 2)
-      for (let i = seq.length - 2; i > 0; i--) seq.push(seq[i]);
-    return seq;
+      for (let i = seq.length - 2; i > 0; i--) {
+        seq.push(seq[i]);
+        src.push(src[i]);
+      }
+    return { seq, src };
   }
   function arpStep() {
     if (arpCur >= 0) {
@@ -4214,17 +4226,17 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
       arpRun = false;
       return;
     }
-    const seq = arpSeq();
-    const n =
-      P!.arp!.mode === 'random'
-        ? seq[Math.floor(Math.random() * seq.length)]
-        : seq[arpPos % seq.length];
+    const { seq, src } = arpSeq();
+    const at =
+      P!.arp!.mode === 'random' ? Math.floor(Math.random() * seq.length) : arpPos % seq.length;
+    const n = seq[at];
     arpPos++;
     const len = stepLen();
     arpWait = len;
     const g = Math.min(Math.max(P!.arp!.gate, 0), 1);
     if (g > 0) {
-      arpSide = arpBelow() ? true : sideOf(n);
+      // the note plays on its key's side of a split, wherever its octave lands
+      arpSide = arpBelow() ? true : sideOf(src[at]);
       voiceOn(n, arpSide);
       arpCur = n;
       arpOff = Math.max(1, Math.round(len * g));
