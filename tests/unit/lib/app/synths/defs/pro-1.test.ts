@@ -1,7 +1,8 @@
 /**
  * Pro-1 arpeggiator (t-365): the ARP switch turns on the engine's arpeggiator, which steps through the held keys one
- * note per LFO cycle, so LFO FREQUENCY sets its speed. The engine counts in sixteenths, so the tempo is the one whose
- * sixteenth lasts one LFO cycle: 15 × the LFO's rate in Hz. Only with ARP on does the voice go into the poly wrapper,
+ * note per LFO cycle, so LFO FREQUENCY sets its speed. It is clocked by the LFO's own cycle (`lfoClock`, with the LFO
+ * `common` so it runs on while the voice rests); its fallback tempo is the one whose sixteenth lasts one LFO cycle:
+ * 15 × the LFO's rate in Hz. Only with ARP on does the voice go into the poly wrapper,
  * whose output stage differs from the bare voice's, so every sound that leaves ARP off renders as it always has.
  *
  * @see lib/app/synths/defs/pro-1.ts
@@ -28,12 +29,18 @@ describe('Pro-1 arpeggiator', () => {
     expect(p.poly).toEqual({ voices: 1, stack: 1, mono: true });
     expect(p.arp).toEqual({
       on: true,
+      lfoClock: true,
       bpm: lfoHz(5) * 15,
       gate: 0.5,
       mode: 'up',
       octaves: 1,
       hold: false,
     });
+  });
+
+  it('steps on the LFO itself, whose phase runs on through the rests: common with ARP on, per voice with it off', () => {
+    expect(run({ 'arp.mode': 'up' }).lfo.common).toBe(true);
+    expect(run().lfo.common).toBeUndefined();
   });
 
   it('plays UP/DOWN', () => {

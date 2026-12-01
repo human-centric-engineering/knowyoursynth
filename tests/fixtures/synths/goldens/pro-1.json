@@ -1141,10 +1141,12 @@
         "bpm": 23.237900077244504,
         "gate": 0.5,
         "hold": false,
+        "lfoClock": true,
         "mode": "up",
         "octaves": 1,
         "on": true
       },
+      "lfo": { "common": true, "keySync": false, "mix": { "tri": 1 }, "rate": 1.5491933384829668 },
       "poly": { "mono": true, "stack": 1, "voices": 1 }
     },
     "arp.mode=\"updown\"": {
@@ -1152,10 +1154,12 @@
         "bpm": 23.237900077244504,
         "gate": 0.5,
         "hold": false,
+        "lfoClock": true,
         "mode": "updown",
         "octaves": 1,
         "on": true
       },
+      "lfo": { "common": true, "keySync": false, "mix": { "tri": 1 }, "rate": 1.5491933384829668 },
       "poly": { "mono": true, "stack": 1, "voices": 1 }
     },
     "mode.poly=true": {},
@@ -2484,10 +2488,12 @@
         "bpm": 23.237900077244504,
         "gate": 0.5,
         "hold": false,
+        "lfoClock": true,
         "mode": "up",
         "octaves": 1,
         "on": true
       },
+      "lfo": { "common": true, "keySync": false, "mix": { "tri": 1 }, "rate": 1.5491933384829668 },
       "poly": { "mono": true, "stack": 1, "voices": 1 }
     },
     "patched:* arp.mode=\"updown\"": {
@@ -2495,10 +2501,12 @@
         "bpm": 23.237900077244504,
         "gate": 0.5,
         "hold": false,
+        "lfoClock": true,
         "mode": "updown",
         "octaves": 1,
         "on": true
       },
+      "lfo": { "common": true, "keySync": false, "mix": { "tri": 1 }, "rate": 1.5491933384829668 },
       "poly": { "mono": true, "stack": 1, "voices": 1 }
     },
     "patched:* mode.poly=true": {},

@@ -38,6 +38,7 @@ export const LIMITS = {
     intro: 'The two oscillators, the ladder filter, both envelopes, the arpeggiator and the whole of the direct and wheel modulation matrix are modelled, as is the patch bay.',
     items: [
       ['Sequencer', 'SEQUENCE A/B and the RECORD / PLAY switch are not modelled. Use the Play riff button under the keyboard to hear a sound in motion.'],
+      ['Arpeggiator clock', 'The arpeggiator follows the LFO alone. A clock patched into GATE/CLK, which drives it on the hardware, only re-triggers the filter envelope here, and a voltage at LFO CV changes the wobble but not the arpeggio\'s speed.'],
       ['POLY / MONO', 'This switch is for chaining several Pro-1s together to play chords. It has no effect on a single unit, or here.'],
       ['MOD WH CV input', 'Voltage control of the wheel bus depth is not modelled. The mod wheel beside the keyboard does that job.'],
     ],

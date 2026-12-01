@@ -723,9 +723,14 @@ jackIn('j.ads1Attack', 1390, 78, 'ATTACK', {
 jackIn('j.ads1Decay', 1545, 78, 'DECAY', {
   name: 'ADS 1 DECAY',
   dest: 'env1DecRate',
-  amt: DECAY_CV_OCT,
+  // DECAY OFF takes the stages off the DECAY control altogether, so the input goes with the knob
+  amt: (v) => (v['ads1.decayOff'] ? 0 : DECAY_CV_OCT),
   add: true,
-  help: 'Adds to ADS 1’s DECAY knob, which sets both the decay and the release of the loudness envelope. A rising voltage makes them longer, as turning the knob clockwise does.',
+  check: (v) =>
+    v['ads1.decayOff']
+      ? 'DECAY OFF is on, so neither the knob nor this input sets the decay: switch it off.'
+      : null,
+  help: 'Adds to ADS 1’s DECAY knob, which sets both the decay and the release of the loudness envelope. A rising voltage makes them longer, as turning the knob clockwise does. With DECAY OFF on, it does nothing.',
 });
 jackIn('j.ads1Sustain', 1701, 78, 'SUSTAIN', {
   name: 'ADS 1 SUSTAIN',

@@ -955,6 +955,7 @@ function toEngine(v: ControlValues, ctx: EngineContext): EngineParams {
         ['sq', v['lfo.pulse']],
       ]),
       keySync: false,
+      ...(arpMode === 'off' ? {} : { common: true }),
     },
     glide: { time: Math.pow(num(v, 'glide.rate') / 10, 2) * 3, legato: v['glide.mode'] === 'auto' },
     trig: { retrig: !!v['mode.retrig'], drone: !!v['mode.drone'], repeat: !!v['mode.repeat'] },
@@ -966,16 +967,19 @@ function toEngine(v: ControlValues, ctx: EngineContext): EngineParams {
     sh: { rate: 5, glide: 0 },
     slew: { time: 0.1 },
     att: [1, 1],
-    // With ARP on, the one voice goes into the poly wrapper so the engine's arpeggiator can play it, one note per LFO
-    // cycle: the engine steps in sixteenths, so the tempo whose sixteenth is one cycle. With it off the voice stays bare,
-    // as it always was, so every sound that leaves ARP off renders exactly as before (the wrapper's output stage is not
-    // the bare voice's). Switching ARP over stops a held note.
+    // With ARP on, the one voice goes into the poly wrapper so the engine's arpeggiator can play it, clocked by the LFO:
+    // a new note on each rising edge of its square, as the hardware steps on the LFO, so REPEAT and the LFO's sweeps
+    // stay in step with the notes. The LFO is `common` so it runs on through the rests between notes, when the wrapper
+    // leaves the voice idle (`bpm`, the tempo whose sixteenth is one cycle, is the fallback). With ARP off the voice
+    // stays bare, as it always was, so every sound that leaves ARP off renders exactly as before (the wrapper's output
+    // stage is not the bare voice's). Switching ARP over stops a held note.
     ...(arpMode === 'off'
       ? {}
       : {
           poly: { voices: 1, stack: 1, mono: true },
           arp: {
             on: true,
+            lfoClock: true,
             bpm: lfoHz(num(v, 'lfo.rate')) * 15,
             gate: 0.5,
             mode: arpMode === 'updown' ? ('updown' as const) : ('up' as const),

@@ -9,10 +9,14 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import type { InputJack } from '@/lib/app/synths/contract';
+import type { ControlValues, InputJack } from '@/lib/app/synths/contract';
 import kobol from '@/lib/app/synths/defs/kobol';
 
 const jack = (id: string) => kobol.jacks.find((j): j is InputJack => j.id === id && j.dir === 'in');
+const amtOf = (v: ControlValues): number | undefined => {
+  const a = jack('j.ads1Decay')?.amt;
+  return typeof a === 'function' ? a(v) : a;
+};
 
 describe('Kobol ADS 1 DECAY input', () => {
   it('drives Envelope 1’s decay and release, the VCA’s envelope', () => {
@@ -22,7 +26,17 @@ describe('Kobol ADS 1 DECAY input', () => {
 
   it('slows them as the voltage rises, a full-scale source as far as half the knob', () => {
     // half the knob is 5 units at a decade per 2.7: that many octaves of rate, negative so the time grows
-    expect(jack('j.ads1Decay')?.amt).toBeCloseTo(-(5 / 2.7) * Math.log2(10), 9);
+    expect(amtOf({ ...kobol.init, 'ads1.decayOff': false })).toBeCloseTo(
+      -(5 / 2.7) * Math.log2(10),
+      9
+    );
+  });
+
+  it('does nothing with DECAY OFF on, which takes both stages off the DECAY control', () => {
+    const off = { ...kobol.init, 'ads1.decayOff': true };
+    expect(amtOf(off)).toBe(0);
+    expect(jack('j.ads1Decay')?.check?.(off)).toMatch(/^DECAY OFF is on/);
+    expect(jack('j.ads1Decay')?.check?.({ ...off, 'ads1.decayOff': false })).toBeNull();
   });
 
   it('says it adds to the knob, not that it does nothing', () => {

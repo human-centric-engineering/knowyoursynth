@@ -359,7 +359,7 @@ function toEngine(v, ctx) {
     env1: { a: attackT(v['fenv.attack']), d: decayT(v['fenv.decay']), s: v['fenv.sustain'] / 10, r: releaseT(v['fenv.release']) },
     env2: { a: attackT(v['aenv.attack']), d: decayT(v['aenv.decay']), s: v['aenv.sustain'] / 10, r: releaseT(v['aenv.release']) },
     vca: { envSrc: 'env2', bias: 0 },
-    lfo: { rate: lfoHz(v['lfo.rate']), mix: shapeMix([['saw', v['lfo.saw']], ['tri', v['lfo.tri']], ['sq', v['lfo.pulse']]]), keySync: false },
+    lfo: { rate: lfoHz(v['lfo.rate']), mix: shapeMix([['saw', v['lfo.saw']], ['tri', v['lfo.tri']], ['sq', v['lfo.pulse']]]), keySync: false, ...(arpMode === 'off' ? {} : { common: true }) },
     glide: { time: Math.pow(v['glide.rate'] / 10, 2) * 3, legato: v['glide.mode'] === 'auto' },
     trig: { retrig: !!v['mode.retrig'], drone: !!v['mode.drone'], repeat: !!v['mode.repeat'] },
     paraphonic: false,
@@ -367,11 +367,11 @@ function toEngine(v, ctx) {
     normals: {},
     od: { on: false }, delay: { on: false },
     sh: { rate: 5, glide: 0 }, slew: { time: 0.1 }, att: [1, 1],
-    // With ARP on, the one voice goes into the poly wrapper so the engine's arpeggiator can play it, one note per LFO
-    // cycle (the engine steps in sixteenths). With it off the voice stays bare, so ARP-off sounds render as before.
+    // With ARP on, the one voice goes into the poly wrapper so the engine's arpeggiator can play it, a note on each new
+    // LFO cycle (`lfoClock`; `bpm` is the fallback). With it off the voice stays bare, so ARP-off sounds render as before.
     ...(arpMode === 'off' ? {} : {
       poly: { voices: 1, stack: 1, mono: true },
-      arp: { on: true, bpm: lfoHz(v['lfo.rate']) * 15, gate: 0.5, mode: arpMode === 'updown' ? 'updown' : 'up', octaves: 1, hold: false },
+      arp: { on: true, lfoClock: true, bpm: lfoHz(v['lfo.rate']) * 15, gate: 0.5, mode: arpMode === 'updown' ? 'updown' : 'up', octaves: 1, hold: false },
     }),
     tune: 0,
     volume: level10(v['out.volume'], 1),
