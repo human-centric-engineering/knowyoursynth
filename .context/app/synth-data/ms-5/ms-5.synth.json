@@ -1,0 +1,3859 @@
+{
+  "schema_version": "0.13.0",
+  "device": {
+    "id": "behringer-ms-5",
+    "manufacturer": "Behringer (Music Tribe)",
+    "model": "MS-5",
+    "category": "Analogue monophonic synthesiser, 37 keys, reproduction of the Roland SH-5",
+    "based_on": "Behringer's reproduction of the Roland SH-5 circuit, with MIDI/USB, auto-tune, a hinged panel and a smaller keyboard.",
+    "sources": [
+      {
+        "id": "manual",
+        "title": "Behringer MS-5 Quick Start Guide (V 0.0)",
+        "kind": "user_manual",
+        "file": "Behringer_MS-5_Manual.pdf",
+        "note": "(c) Music Tribe 2023. Multilingual QSG; English controls list (1-92) on pp16-17 and specifications on p40. No MIDI implementation chart."
+      },
+      {
+        "id": "manualsplus",
+        "title": "Behringer MS-5 37-key Analog Synthesizer User Manual (manuals.plus)",
+        "kind": "other",
+        "file": "MS-5_behringer.pdf",
+        "note": "Generic third-party summary (6 pages); calls the QSG 'this manual'; no technical detail beyond the product page."
+      },
+      {
+        "id": "amazona",
+        "title": "Amazona: Test Behringer MS-5 (7 September 2024, updated 5 November 2024)",
+        "kind": "review",
+        "url": "https://www.amazona.de/test-behringer-ms-5-synthesizer-nach-roland-sh-5/",
+        "note": "EUR 598; developed with Rob Keeble (AMSynths); no MIDI CC control of the panel; MS-5 ignores incoming velocity; SynthTribe settings listed; 24 dB LP, 1-pole HP and VCA on CA3080 OTAs; LM1496 ring mod; BPF measured 82 Hz-11 kHz; LFOs retrigger on each key; ext input inverted; bugs."
+      },
+      {
+        "id": "bonedo",
+        "title": "Bonedo: Behringer MS-5 Test (5 November 2024)",
+        "kind": "review",
+        "url": "https://www.bonedo.de/artikel/behringer-ms-5-test/",
+        "note": "OS 1.2.4; EUR 598 street (21 October 2024); slow envelopes; key click."
+      },
+      {
+        "id": "emp",
+        "title": "Elektronische Musik Produzieren: Behringer MS-5 Test (8 January 2025)",
+        "kind": "review",
+        "url": "https://elektronische-musik-produzieren.de/behringer-ms-5-test/",
+        "note": "About EUR 498; LFOs retrigger with every key."
+      },
+      {
+        "id": "keyboards_de",
+        "title": "Keyboards: Test Behringer MS-5 (27 November 2024)",
+        "kind": "review",
+        "url": "https://www.keyboards.de/equipment/test-behringer-ms-5-analoger-synthesizer/",
+        "note": "Hinged panel cannot be locked for transport."
+      },
+      {
+        "id": "synthanatomy",
+        "title": "Synth Anatomy: Behringer MS-5, the $599 Roland SH-5 clone is out now (29 May 2024)",
+        "kind": "news",
+        "url": "https://synthanatomy.com/tag/behringer-ms-5",
+        "note": "USD 599; first announced 2021."
+      },
+      {
+        "id": "behringer_page",
+        "title": "Behringer: MS-5 product page",
+        "kind": "other",
+        "url": "https://www.behringer.com/en/products/0722-AAR"
+      },
+      {
+        "id": "gear4music",
+        "title": "Gear4music: Behringer MS-5",
+        "kind": "other",
+        "url": "https://www.gear4music.com/us/en/Keyboards-and-Pianos/Behringer-MS-5-Analog-Synthesizer/5ZC7",
+        "note": "Velocity-sensitive keys."
+      }
+    ],
+    "firmware": "OS 1.2.4 (as tested by Bonedo, late 2024); no release notes found",
+    "history": [
+      {
+        "version": "MS-5",
+        "date": "announced 2021; shipping May 2024",
+        "note": "Developed with Rob Keeble (AMSynths).",
+        "confidence": "stated"
+      }
+    ],
+    "launch": {
+      "price_usd": 599,
+      "price_eur": 598,
+      "confidence": "stated",
+      "note": "EUR 598 street at review (October 2024); later about EUR 370-500."
+    },
+    "sibling_files": ["roland-sh-5"]
+  },
+  "architecture": {
+    "synthesis": "subtractive",
+    "signal_path": "analogue",
+    "signal_path_note": "Analogue audio path; digital MIDI/USB interface and auto-tune.",
+    "synthesis_note": "Two VCOs (tri, saw, square, pulse; sync weak/strong), ring modulator, white/pink noise and external input into a five-channel mixer whose sources each route to the VCF, VCF + BPF, BPF or straight to the VCA. Multimode VCF (LPF/BPF/HPF) and a parallel band-pass filter feed a VCA with panning and stereo out. Two LFOs, sample and hold, AR and ADSR envelopes plus a fixed envelope shape.",
+    "voices": 1,
+    "polyphony_mode": "monophonic",
+    "polyphony_note": "Specifications say 'Number of voices: 2 Monophonic'; this appears to mean two oscillators, not duophonic play (see source_inconsistencies).",
+    "patch_memory": false,
+    "patch_memory_note": "No memory. Settings (MIDI channel, key priority, velocity) are edited in SynthTribe.",
+    "semi_modular": false,
+    "semi_modular_note": "No patch bay; rear keyboard CV/trigger in/out, VCF and VCO pedal inputs, VCA insert loop (expression out/in), external trigger and audio in.",
+    "panel_counts": {
+      "knobs": 26,
+      "sliders": 21,
+      "switches": 21,
+      "keys": 37,
+      "levers": 1,
+      "buttons": 2,
+      "leds": 6
+    },
+    "panel_counts_note": "Knobs: VCO-1/2 mod, PW, pitch, waveform, range (wave and range are rotary) (12 incl. rotaries), BPF freq/res/level, VCF mod, kybd follow, sens, VCA mod, hold, panning, out level, tune, portamento time (26 with rotaries). Sliders: LFO-1 rate, LFO-2 rate and delay, S/H sample and lag, 5 mixer levels, VCF cutoff and resonance, AR A/R, ADSR A/D/S/R, headphone level (19-21 by version). Switches: reverse, LFO/S&H selectors, noise, mod and PW selectors, sync, VCO-2 follow, ring-mod X/Y/shape, 5 destinations, filter mode, VCF/VCA env, trig x2, transpose, portamento, bender range and VCO/VCF. Counted from figures; approximate.",
+    "summary": "Keyboard (or CV in) > portamento > VCO-1, VCO-2 (sync, kybd follow on/off) + ring mod + noise + ext in > mixer (each to VCF, VCF+BPF, BPF or VCA) > VCF (LPF/BPF/HPF) and BPF in parallel > VCA (AR, fixed or ADSR; LFO tremolo; hold) > insert loop > panning > stereo out."
+  },
+  "modules": [
+    {
+      "id": "kbd",
+      "type": "manual_controller",
+      "name": "Keyboard",
+      "panel_section": "keyboard",
+      "description": "37-key keyboard, semi-weighted, velocity-sensitive. Produces keyboard voltage and trigger.",
+      "inputs": [],
+      "outputs": ["kbd.cv", "kbd.trig"]
+    },
+    {
+      "id": "exttrig",
+      "type": "external_input",
+      "name": "External trigger input",
+      "panel_section": "rear",
+      "description": "TRIG input for envelopes set to EXT (e.g. DP-1 pedal or drum machine).",
+      "inputs": ["exttrig.in"],
+      "outputs": ["exttrig.out"]
+    },
+    {
+      "id": "cvin",
+      "type": "external_input",
+      "name": "Keyboard CV/trigger inputs",
+      "panel_section": "rear",
+      "description": "External keyboard voltage and trigger inputs (gate 0/5 V).",
+      "inputs": ["cvin.cv", "cvin.trig"],
+      "outputs": ["cvin.cv_out", "cvin.trig_out"]
+    },
+    {
+      "id": "midi",
+      "type": "midi_to_cv",
+      "name": "MIDI/USB interface",
+      "panel_section": "rear",
+      "description": "MIDI in/out/thru and class-compliant USB MIDI; channel, key priority and velocity set in SynthTribe. No CC map published.",
+      "inputs": ["midi.din_in", "midi.usb_in"],
+      "outputs": ["midi.cv", "midi.gate", "midi.out"]
+    },
+    {
+      "id": "ctrl",
+      "type": "pitch_control",
+      "name": "Controllers (tune, transpose, portamento, bender)",
+      "panel_section": "controllers",
+      "description": "Tune (+/-2), transpose L/M/H octaves, portamento variable/off/fixed, bender to VCO (semi, whole, fifth) or VCF.",
+      "inputs": ["ctrl.in", "ctrl.pedal"],
+      "outputs": ["ctrl.out", "ctrl.bend_vcf"]
+    },
+    {
+      "id": "lfo1",
+      "type": "lfo",
+      "name": "LFO-1",
+      "panel_section": "lfo1",
+      "description": "Sawtooth or reverse sawtooth, 0.1-20 Hz. Source for VCO/VCF/VCA modulation, S/H and ring mod.",
+      "properties": {
+        "waveforms": ["sawtooth", "reverse sawtooth"],
+        "range_hz": [0.1, 20]
+      },
+      "inputs": [],
+      "outputs": ["lfo1.saw"]
+    },
+    {
+      "id": "lfo2",
+      "type": "lfo",
+      "name": "LFO-2",
+      "panel_section": "lfo2",
+      "description": "Triangle, sine and square, 0.1-20 Hz; delay 0-4 s on the sine; rate lamp.",
+      "properties": {
+        "waveforms": ["triangle", "sine", "square"],
+        "range_hz": [0.1, 20],
+        "delay_s": [0, 4]
+      },
+      "inputs": ["lfo2.gate"],
+      "outputs": ["lfo2.tri", "lfo2.sine", "lfo2.square"]
+    },
+    {
+      "id": "sh",
+      "type": "sample_hold",
+      "name": "Sample and Hold",
+      "panel_section": "sample_hold",
+      "description": "Samples LFO-1 saw, LFO-2 triangle or noise (random) at 2 s to 15 ms; lag smooths steps; its clock can trigger the envelopes.",
+      "inputs": ["sh.in"],
+      "outputs": ["sh.out", "sh.clock"]
+    },
+    {
+      "id": "noise",
+      "type": "noise",
+      "name": "Noise Generator",
+      "panel_section": "noise",
+      "description": "White or pink noise.",
+      "properties": {
+        "colour": ["white", "pink"]
+      },
+      "inputs": [],
+      "outputs": ["noise.out"]
+    },
+    {
+      "id": "vco1",
+      "type": "oscillator",
+      "name": "VCO-1",
+      "panel_section": "vco1",
+      "description": "Triangle, sawtooth, square, pulse (50-98%); 32'-2'; pitch +/-7 semitones; LFO/S/H frequency modulation; PW by LFO or manual. Sync switch (weak/off/strong) is on VCO-1 and slaves VCO-2.",
+      "properties": {
+        "waveforms": ["triangle", "sawtooth", "square", "pulse"],
+        "footages": ["32'", "16'", "8'", "4'", "2'"]
+      },
+      "inputs": ["vco1.pitch", "vco1.pw"],
+      "outputs": ["vco1.out"]
+    },
+    {
+      "id": "vco2",
+      "type": "oscillator",
+      "name": "VCO-2",
+      "panel_section": "vco2",
+      "description": "Triangle, sawtooth, square, pulse (50-98%); 32'-2'; pitch +/-7 semitones; LFO/ADSR frequency modulation; PW by ADSR or manual. Keyboard follow on/off.",
+      "properties": {
+        "waveforms": ["triangle", "sawtooth", "square", "pulse"],
+        "footages": ["32'", "16'", "8'", "4'", "2'"]
+      },
+      "inputs": ["vco2.pitch", "vco2.pw", "vco2.sync"],
+      "outputs": ["vco2.out"]
+    },
+    {
+      "id": "ring",
+      "type": "ring_modulator",
+      "name": "Ring Modulator",
+      "panel_section": "ring_mod",
+      "description": "X = EXT IN or VCO-1; Y = VCO-2 or a shape (LFO saw, sine, square or noise).",
+      "inputs": ["ring.x", "ring.y"],
+      "outputs": ["ring.out"]
+    },
+    {
+      "id": "mixer",
+      "type": "mixer",
+      "name": "Mixer",
+      "panel_section": "mixer",
+      "description": "Five levels (noise, VCO-1, VCO-2, ring mod, ext in), each with a four-way destination switch: VCF, VCF + BPF, BPF, VCA. Signal lamps on VCF, BPF and VCA.",
+      "inputs": ["mixer.noise", "mixer.vco1", "mixer.vco2", "mixer.ring", "mixer.ext"],
+      "outputs": ["mixer.to_vcf", "mixer.to_bpf", "mixer.to_vca"]
+    },
+    {
+      "id": "vcf",
+      "type": "filter",
+      "name": "VCF",
+      "panel_section": "vcf",
+      "description": "Multimode filter: LPF / BPF / HPF; 4-pole low pass, 1-pole high pass, 35 Hz-20 kHz; resonance self-oscillates above 8; keyboard follow; envelope (AR, fixed or ADSR) with sensitivity; LFO or S/H modulation; VCF pedal and bender.",
+      "properties": {
+        "modes": ["lowpass", "bandpass", "highpass"],
+        "range_hz": [35, 20000],
+        "self_oscillation": true,
+        "slopes": {
+          "lowpass": "4-pole",
+          "highpass": "1-pole"
+        }
+      },
+      "inputs": ["vcf.in", "vcf.cutoff_cv"],
+      "outputs": ["vcf.out"]
+    },
+    {
+      "id": "bpf",
+      "type": "filter",
+      "name": "Band Pass Filter",
+      "panel_section": "bpf",
+      "description": "Separate band-pass filter, 100 Hz-10 kHz, with resonance (bandwidth) and level; no modulation input.",
+      "properties": {
+        "mode": "bandpass",
+        "range_hz": [100, 10000]
+      },
+      "inputs": ["bpf.in"],
+      "outputs": ["bpf.out"]
+    },
+    {
+      "id": "ar",
+      "type": "envelope",
+      "name": "AR envelope",
+      "panel_section": "env",
+      "description": "Attack 0-10 s, release 0-15 s; trigger KYBD, S/H, LFO-2 or EXT.",
+      "properties": {
+        "stages": "AR"
+      },
+      "inputs": ["ar.trig"],
+      "outputs": ["ar.out"]
+    },
+    {
+      "id": "adsr",
+      "type": "envelope",
+      "name": "ADSR envelope",
+      "panel_section": "env",
+      "description": "Attack 0-10 s, decay 0-15 s, sustain 0-7 V, release 0-15 s; trigger KYBD, S/H, LFO-2 or EXT. Also modulates VCO-2 pitch and pulse width.",
+      "properties": {
+        "stages": "ADSR"
+      },
+      "inputs": ["adsr.trig"],
+      "outputs": ["adsr.out"]
+    },
+    {
+      "id": "fixenv",
+      "type": "envelope",
+      "name": "Fixed envelope",
+      "panel_section": "vcf/vca",
+      "description": "Preset envelope selectable at the VCF and VCA (middle position of their envelope switches); no controls; slow attack and release, roughly violin-like, smaller CV range than the ADSR (Amazona, on the MS-5 reproduction).",
+      "properties": {
+        "stages": "fixed"
+      },
+      "inputs": ["fixenv.trig"],
+      "outputs": ["fixenv.out"]
+    },
+    {
+      "id": "vca",
+      "type": "vca",
+      "name": "VCA",
+      "panel_section": "vca",
+      "description": "Envelope (AR, fixed or ADSR), LFO tremolo (saw, sine, square), HOLD (opens the VCA regardless of envelope), output level.",
+      "inputs": ["vca.in", "vca.cv"],
+      "outputs": ["vca.out"]
+    },
+    {
+      "id": "pan",
+      "type": "output",
+      "name": "Panning and outputs",
+      "panel_section": "vca",
+      "description": "Insert point (expression out/in) then panning to stereo outputs; output level switch L/M/H; headphones with own level.",
+      "inputs": ["pan.in"],
+      "outputs": []
+    }
+  ],
+  "parameters": [
+    {
+      "id": "lfo1.reverse",
+      "module": "lfo1",
+      "label": "Reverse",
+      "kind": "enum",
+      "manual_ref": 11,
+      "values": [
+        {
+          "value": "saw",
+          "label": "sawtooth (ramp down)"
+        },
+        {
+          "value": "rev",
+          "label": "reverse (ramp up)"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "Normal or reverse sawtooth for LFO-1."
+    },
+    {
+      "id": "lfo1.rate",
+      "module": "lfo1",
+      "label": "Rate (LFO-1)",
+      "kind": "continuous",
+      "manual_ref": 11,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale"
+      },
+      "physical": {
+        "min": 0.1,
+        "max": 20,
+        "unit": "Hz"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slider"
+        }
+      ],
+      "function": "LFO-1 speed."
+    },
+    {
+      "id": "lfo2.rate",
+      "module": "lfo2",
+      "label": "Rate (LFO-2)",
+      "kind": "continuous",
+      "manual_ref": 11,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale"
+      },
+      "physical": {
+        "min": 0.1,
+        "max": 20,
+        "unit": "Hz"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slider"
+        }
+      ],
+      "function": "LFO-2 speed; also the envelope retrigger rate in LFO-2 trigger mode."
+    },
+    {
+      "id": "lfo2.delay",
+      "module": "lfo2",
+      "label": "Delay Time",
+      "kind": "continuous",
+      "manual_ref": 11,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale"
+      },
+      "physical": {
+        "min": 0,
+        "max": 4,
+        "unit": "s"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slider"
+        }
+      ],
+      "function": "Delay from key press until the LFO-2 sine starts (sine only)."
+    },
+    {
+      "id": "sh.src",
+      "module": "sh",
+      "label": "S/H source",
+      "kind": "enum",
+      "manual_ref": 11,
+      "values": [
+        {
+          "value": "saw",
+          "label": "LFO-1 sawtooth (or reverse)"
+        },
+        {
+          "value": "tri",
+          "label": "LFO-2 triangle"
+        },
+        {
+          "value": "random",
+          "label": "RANDOM (noise)"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "Signal sampled."
+    },
+    {
+      "id": "sh.time",
+      "module": "sh",
+      "label": "Sample Time",
+      "kind": "continuous",
+      "manual_ref": 11,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale"
+      },
+      "physical": {
+        "min": 2,
+        "max": 0.015,
+        "unit": "s",
+        "note": "2 s at 0 to 15 ms at 10"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slider"
+        }
+      ],
+      "function": "Sampling rate; also clocks S/H envelope triggering."
+    },
+    {
+      "id": "sh.lag",
+      "module": "sh",
+      "label": "Lag Time",
+      "kind": "continuous",
+      "manual_ref": 11,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale"
+      },
+      "physical": {
+        "min": 0,
+        "max": 0.5,
+        "unit": "s"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slider"
+        }
+      ],
+      "function": "Glide between sampled values."
+    },
+    {
+      "id": "noise.colour",
+      "module": "noise",
+      "label": "White/Pink",
+      "kind": "enum",
+      "manual_ref": 7,
+      "values": [
+        {
+          "value": "white"
+        },
+        {
+          "value": "pink"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "Noise colour."
+    },
+    {
+      "id": "vco1.mod_src",
+      "module": "vco1",
+      "label": "Mod source (VCO-1)",
+      "kind": "enum",
+      "manual_ref": 5,
+      "values": [
+        {
+          "value": "saw",
+          "label": "LFO-1 saw (or reverse)"
+        },
+        {
+          "value": "sine",
+          "label": "LFO-2 sine (delayable)"
+        },
+        {
+          "value": "square",
+          "label": "LFO-2 square"
+        },
+        {
+          "value": "sh",
+          "label": "S/H"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "Frequency modulation source."
+    },
+    {
+      "id": "vco1.mod",
+      "module": "vco1",
+      "label": "MOD (VCO-1)",
+      "kind": "continuous",
+      "manual_ref": 5,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Frequency modulation depth."
+    },
+    {
+      "id": "vco1.pw_src",
+      "module": "vco1",
+      "label": "PW source (VCO-1)",
+      "kind": "enum",
+      "manual_ref": 5,
+      "values": [
+        {
+          "value": "tri",
+          "label": "LFO-2 triangle"
+        },
+        {
+          "value": "square",
+          "label": "LFO-2 square"
+        },
+        {
+          "value": "manual",
+          "label": "MANUAL"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "Pulse width: fixed by the PW knob (manual) or modulated by the chosen LFO shape with PW as depth.",
+      "note": "QSG lists triangle/square/manual; the SH-5 also offers LFO-1 saw (see source_inconsistencies)."
+    },
+    {
+      "id": "vco1.pw",
+      "module": "vco1",
+      "label": "Pulse Width (VCO-1)",
+      "kind": "continuous",
+      "manual_ref": 5,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale"
+      },
+      "physical": {
+        "min": 50,
+        "max": 98,
+        "unit": "% duty"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Manual width (50% square at 0 to 98% at 10) or modulation depth."
+    },
+    {
+      "id": "vco1.pitch",
+      "module": "vco1",
+      "label": "Pitch (VCO-1)",
+      "kind": "continuous",
+      "manual_ref": 5,
+      "panel_scale": {
+        "min": -7,
+        "max": 7,
+        "note": "printed -/0/+; +/-5 degrees = +/-7 semitones"
+      },
+      "physical": {
+        "min": -7,
+        "max": 7,
+        "unit": "semitones"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Fine tune over a perfect fifth either way; centre click stop."
+    },
+    {
+      "id": "vco1.wave",
+      "module": "vco1",
+      "label": "Wave Form (VCO-1)",
+      "kind": "enum",
+      "manual_ref": 5,
+      "values": [
+        {
+          "value": "tri",
+          "label": "triangle"
+        },
+        {
+          "value": "saw",
+          "label": "sawtooth"
+        },
+        {
+          "value": "square",
+          "label": "square"
+        },
+        {
+          "value": "pulse",
+          "label": "pulse"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "rotary_switch"
+        }
+      ],
+      "function": "Waveform."
+    },
+    {
+      "id": "vco1.range",
+      "module": "vco1",
+      "label": "Range (VCO-1)",
+      "kind": "enum",
+      "manual_ref": 5,
+      "values": [
+        {
+          "value": "32",
+          "label": "32'"
+        },
+        {
+          "value": "16",
+          "label": "16'"
+        },
+        {
+          "value": "8",
+          "label": "8'"
+        },
+        {
+          "value": "4",
+          "label": "4'"
+        },
+        {
+          "value": "2",
+          "label": "2'"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "rotary_switch"
+        }
+      ],
+      "function": "Footage."
+    },
+    {
+      "id": "vco2.mod_src",
+      "module": "vco2",
+      "label": "Mod source (VCO-2)",
+      "kind": "enum",
+      "manual_ref": 7,
+      "values": [
+        {
+          "value": "saw",
+          "label": "LFO-1 saw (or reverse)"
+        },
+        {
+          "value": "sine",
+          "label": "LFO-2 sine (delayable)"
+        },
+        {
+          "value": "square",
+          "label": "LFO-2 square"
+        },
+        {
+          "value": "adsr",
+          "label": "ADSR"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "Frequency modulation source."
+    },
+    {
+      "id": "vco2.mod",
+      "module": "vco2",
+      "label": "MOD (VCO-2)",
+      "kind": "continuous",
+      "manual_ref": 7,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Frequency modulation depth."
+    },
+    {
+      "id": "vco2.pw_src",
+      "module": "vco2",
+      "label": "PW source (VCO-2)",
+      "kind": "enum",
+      "manual_ref": 7,
+      "values": [
+        {
+          "value": "adsr",
+          "label": "ADSR"
+        },
+        {
+          "value": "manual",
+          "label": "MANUAL"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "Pulse width: manual or following the ADSR."
+    },
+    {
+      "id": "vco2.pw",
+      "module": "vco2",
+      "label": "Pulse Width (VCO-2)",
+      "kind": "continuous",
+      "manual_ref": 7,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale"
+      },
+      "physical": {
+        "min": 50,
+        "max": 98,
+        "unit": "% duty"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Manual width (50% square at 0 to 98% at 10) or modulation depth."
+    },
+    {
+      "id": "vco2.pitch",
+      "module": "vco2",
+      "label": "Pitch (VCO-2)",
+      "kind": "continuous",
+      "manual_ref": 7,
+      "panel_scale": {
+        "min": -7,
+        "max": 7,
+        "note": "printed -/0/+; +/-5 degrees = +/-7 semitones"
+      },
+      "physical": {
+        "min": -7,
+        "max": 7,
+        "unit": "semitones"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Fine tune over a perfect fifth either way; centre click stop."
+    },
+    {
+      "id": "vco2.wave",
+      "module": "vco2",
+      "label": "Wave Form (VCO-2)",
+      "kind": "enum",
+      "manual_ref": 7,
+      "values": [
+        {
+          "value": "tri",
+          "label": "triangle"
+        },
+        {
+          "value": "saw",
+          "label": "sawtooth"
+        },
+        {
+          "value": "square",
+          "label": "square"
+        },
+        {
+          "value": "pulse",
+          "label": "pulse"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "rotary_switch"
+        }
+      ],
+      "function": "Waveform."
+    },
+    {
+      "id": "vco2.range",
+      "module": "vco2",
+      "label": "Range (VCO-2)",
+      "kind": "enum",
+      "manual_ref": 7,
+      "values": [
+        {
+          "value": "32",
+          "label": "32'"
+        },
+        {
+          "value": "16",
+          "label": "16'"
+        },
+        {
+          "value": "8",
+          "label": "8'"
+        },
+        {
+          "value": "4",
+          "label": "4'"
+        },
+        {
+          "value": "2",
+          "label": "2'"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "rotary_switch"
+        }
+      ],
+      "function": "Footage."
+    },
+    {
+      "id": "vco.sync",
+      "module": "vco1",
+      "label": "Sync",
+      "kind": "enum",
+      "manual_ref": 5,
+      "values": [
+        {
+          "value": "weak",
+          "label": "WEAK"
+        },
+        {
+          "value": "off",
+          "label": "OFF"
+        },
+        {
+          "value": "strong",
+          "label": "STRONG"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "Strong: VCO-2 locks exactly to VCO-1 (no beating at unison/octaves). Weak: VCO-2 can be set to other intervals without beating."
+    },
+    {
+      "id": "vco2.kybd",
+      "module": "vco2",
+      "label": "Kybd Follow (VCO-2)",
+      "kind": "enum",
+      "manual_ref": 7,
+      "values": [
+        {
+          "value": "on"
+        },
+        {
+          "value": "off"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "Off: VCO-2 holds the pitch set by PITCH and RANGE whatever key is played."
+    },
+    {
+      "id": "ring.x",
+      "module": "ring",
+      "label": "Ring mod X",
+      "kind": "enum",
+      "manual_ref": 7,
+      "values": [
+        {
+          "value": "ext",
+          "label": "EXT IN"
+        },
+        {
+          "value": "vco1",
+          "label": "VCO-1"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "X input."
+    },
+    {
+      "id": "ring.y",
+      "module": "ring",
+      "label": "Ring mod Y",
+      "kind": "enum",
+      "manual_ref": 7,
+      "values": [
+        {
+          "value": "vco2",
+          "label": "VCO-2"
+        },
+        {
+          "value": "shape",
+          "label": "shape selector"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "Y input."
+    },
+    {
+      "id": "ring.shape",
+      "module": "ring",
+      "label": "Ring mod shape",
+      "kind": "enum",
+      "manual_ref": 7,
+      "values": [
+        {
+          "value": "saw",
+          "label": "LFO-1 saw"
+        },
+        {
+          "value": "sine",
+          "label": "LFO-2 sine"
+        },
+        {
+          "value": "square",
+          "label": "LFO-2 square"
+        },
+        {
+          "value": "noise",
+          "label": "NOISE"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "Shape used when Y = shape."
+    },
+    {
+      "id": "mixer.noise",
+      "module": "mixer",
+      "label": "Noise level",
+      "kind": "continuous",
+      "manual_ref": 8,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slider"
+        }
+      ],
+      "function": "Noise level."
+    },
+    {
+      "id": "mixer.noise_dest",
+      "module": "mixer",
+      "label": "Noise destination",
+      "kind": "enum",
+      "manual_ref": 8,
+      "values": [
+        {
+          "value": "vcf",
+          "label": "VCF"
+        },
+        {
+          "value": "vcf_bpf",
+          "label": "VCF + BPF"
+        },
+        {
+          "value": "bpf",
+          "label": "BPF"
+        },
+        {
+          "value": "vca",
+          "label": "VCA"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "Where Noise goes."
+    },
+    {
+      "id": "mixer.vco1",
+      "module": "mixer",
+      "label": "VCO-1 level",
+      "kind": "continuous",
+      "manual_ref": 8,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slider"
+        }
+      ],
+      "function": "VCO-1 level."
+    },
+    {
+      "id": "mixer.vco1_dest",
+      "module": "mixer",
+      "label": "VCO-1 destination",
+      "kind": "enum",
+      "manual_ref": 8,
+      "values": [
+        {
+          "value": "vcf",
+          "label": "VCF"
+        },
+        {
+          "value": "vcf_bpf",
+          "label": "VCF + BPF"
+        },
+        {
+          "value": "bpf",
+          "label": "BPF"
+        },
+        {
+          "value": "vca",
+          "label": "VCA"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "Where VCO-1 goes."
+    },
+    {
+      "id": "mixer.vco2",
+      "module": "mixer",
+      "label": "VCO-2 level",
+      "kind": "continuous",
+      "manual_ref": 8,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slider"
+        }
+      ],
+      "function": "VCO-2 level."
+    },
+    {
+      "id": "mixer.vco2_dest",
+      "module": "mixer",
+      "label": "VCO-2 destination",
+      "kind": "enum",
+      "manual_ref": 8,
+      "values": [
+        {
+          "value": "vcf",
+          "label": "VCF"
+        },
+        {
+          "value": "vcf_bpf",
+          "label": "VCF + BPF"
+        },
+        {
+          "value": "bpf",
+          "label": "BPF"
+        },
+        {
+          "value": "vca",
+          "label": "VCA"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "Where VCO-2 goes."
+    },
+    {
+      "id": "mixer.ring",
+      "module": "mixer",
+      "label": "Ring Mod level",
+      "kind": "continuous",
+      "manual_ref": 8,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slider"
+        }
+      ],
+      "function": "Ring Mod level."
+    },
+    {
+      "id": "mixer.ring_dest",
+      "module": "mixer",
+      "label": "Ring Mod destination",
+      "kind": "enum",
+      "manual_ref": 8,
+      "values": [
+        {
+          "value": "vcf",
+          "label": "VCF"
+        },
+        {
+          "value": "vcf_bpf",
+          "label": "VCF + BPF"
+        },
+        {
+          "value": "bpf",
+          "label": "BPF"
+        },
+        {
+          "value": "vca",
+          "label": "VCA"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "Where Ring Mod goes."
+    },
+    {
+      "id": "mixer.ext",
+      "module": "mixer",
+      "label": "Ext In level",
+      "kind": "continuous",
+      "manual_ref": 8,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slider"
+        }
+      ],
+      "function": "Ext In level."
+    },
+    {
+      "id": "mixer.ext_dest",
+      "module": "mixer",
+      "label": "Ext In destination",
+      "kind": "enum",
+      "manual_ref": 8,
+      "values": [
+        {
+          "value": "vcf",
+          "label": "VCF"
+        },
+        {
+          "value": "vcf_bpf",
+          "label": "VCF + BPF"
+        },
+        {
+          "value": "bpf",
+          "label": "BPF"
+        },
+        {
+          "value": "vca",
+          "label": "VCA"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "Where Ext In goes."
+    },
+    {
+      "id": "bpf.freq",
+      "module": "bpf",
+      "label": "Frequency (BPF)",
+      "kind": "continuous",
+      "manual_ref": 9,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale"
+      },
+      "physical": {
+        "min": 100,
+        "max": 10000,
+        "unit": "Hz"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Centre frequency."
+    },
+    {
+      "id": "bpf.res",
+      "module": "bpf",
+      "label": "Resonance (BPF)",
+      "kind": "continuous",
+      "manual_ref": 9,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Narrows the band."
+    },
+    {
+      "id": "bpf.level",
+      "module": "bpf",
+      "label": "Level (BPF)",
+      "kind": "continuous",
+      "manual_ref": 9,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "BPF output level, to balance against the VCF."
+    },
+    {
+      "id": "vcf.mod_src",
+      "module": "vcf",
+      "label": "VCF mod source",
+      "kind": "enum",
+      "manual_ref": 9,
+      "values": [
+        {
+          "value": "saw",
+          "label": "LFO-1 saw"
+        },
+        {
+          "value": "sine",
+          "label": "LFO-2 sine (delayable)"
+        },
+        {
+          "value": "square",
+          "label": "LFO-2 square"
+        },
+        {
+          "value": "sh",
+          "label": "S/H"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "Cutoff modulation source."
+    },
+    {
+      "id": "vcf.mod",
+      "module": "vcf",
+      "label": "MOD (VCF)",
+      "kind": "continuous",
+      "manual_ref": 9,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Cutoff modulation depth."
+    },
+    {
+      "id": "vcf.mode",
+      "module": "vcf",
+      "label": "LPF/BPF/HPF",
+      "kind": "enum",
+      "manual_ref": 8,
+      "values": [
+        {
+          "value": "lpf",
+          "label": "LPF"
+        },
+        {
+          "value": "bpf",
+          "label": "BPF"
+        },
+        {
+          "value": "hpf",
+          "label": "HPF"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "Filter type."
+    },
+    {
+      "id": "vcf.cutoff",
+      "module": "vcf",
+      "label": "Cutoff Freq.",
+      "kind": "continuous",
+      "manual_ref": 8,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale"
+      },
+      "physical": {
+        "min": 35,
+        "max": 20000,
+        "unit": "Hz"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slider"
+        }
+      ],
+      "function": "Cutoff (LPF: high = open; HPF: low = open)."
+    },
+    {
+      "id": "vcf.res",
+      "module": "vcf",
+      "label": "Resonance (VCF)",
+      "kind": "continuous",
+      "manual_ref": 8,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slider"
+        }
+      ],
+      "function": "Emphasis; oscillates above 8."
+    },
+    {
+      "id": "vcf.kybd",
+      "module": "vcf",
+      "label": "Kybd Follow (VCF)",
+      "kind": "continuous",
+      "manual_ref": 8,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Keyboard tracking of cutoff, none to 1 V/oct (100%)."
+    },
+    {
+      "id": "vcf.sens",
+      "module": "vcf",
+      "label": "Sens.",
+      "kind": "continuous",
+      "manual_ref": 8,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Envelope depth to cutoff."
+    },
+    {
+      "id": "vcf.env",
+      "module": "vcf",
+      "label": "VCF envelope",
+      "kind": "enum",
+      "manual_ref": 8,
+      "values": [
+        {
+          "value": "ar",
+          "label": "AR"
+        },
+        {
+          "value": "fixed",
+          "label": "fixed shape"
+        },
+        {
+          "value": "adsr",
+          "label": "ADSR"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "Envelope for the VCF."
+    },
+    {
+      "id": "vca.mod_src",
+      "module": "vca",
+      "label": "VCA mod source",
+      "kind": "enum",
+      "manual_ref": 10,
+      "values": [
+        {
+          "value": "saw",
+          "label": "LFO-1 saw"
+        },
+        {
+          "value": "sine",
+          "label": "LFO-2 sine (delayable)"
+        },
+        {
+          "value": "square",
+          "label": "LFO-2 square"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "Tremolo source."
+    },
+    {
+      "id": "vca.mod",
+      "module": "vca",
+      "label": "MOD (VCA)",
+      "kind": "continuous",
+      "manual_ref": 10,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Tremolo depth; weakened as HOLD is raised."
+    },
+    {
+      "id": "vca.hold",
+      "module": "vca",
+      "label": "Hold",
+      "kind": "continuous",
+      "manual_ref": 10,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Opens the VCA without a key; at 10 the VCA envelope is bypassed."
+    },
+    {
+      "id": "vca.pan",
+      "module": "pan",
+      "label": "Panning",
+      "kind": "continuous",
+      "manual_ref": 10,
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "L to R"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Stereo position between L and R outputs."
+    },
+    {
+      "id": "vca.env",
+      "module": "vca",
+      "label": "VCA envelope",
+      "kind": "enum",
+      "manual_ref": 10,
+      "values": [
+        {
+          "value": "ar",
+          "label": "AR"
+        },
+        {
+          "value": "fixed",
+          "label": "fixed shape"
+        },
+        {
+          "value": "adsr",
+          "label": "ADSR"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "Envelope for the VCA."
+    },
+    {
+      "id": "vca.out",
+      "module": "vca",
+      "label": "Out Level",
+      "kind": "continuous",
+      "manual_ref": 10,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Overall VCA output level."
+    },
+    {
+      "id": "adsr.trig_src",
+      "module": "adsr",
+      "label": "Trig (ADSR)",
+      "kind": "enum",
+      "manual_ref": 12,
+      "values": [
+        {
+          "value": "kybd",
+          "label": "KYBD"
+        },
+        {
+          "value": "sh",
+          "label": "S/H"
+        },
+        {
+          "value": "lfo2",
+          "label": "LFO-2"
+        },
+        {
+          "value": "ext",
+          "label": "EXT"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "ADSR trigger source."
+    },
+    {
+      "id": "ar.trig_src",
+      "module": "ar",
+      "label": "Trig (AR)",
+      "kind": "enum",
+      "manual_ref": 12,
+      "values": [
+        {
+          "value": "kybd",
+          "label": "KYBD"
+        },
+        {
+          "value": "sh",
+          "label": "S/H"
+        },
+        {
+          "value": "lfo2",
+          "label": "LFO-2"
+        },
+        {
+          "value": "ext",
+          "label": "EXT"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "AR trigger source."
+    },
+    {
+      "id": "ar.attack",
+      "module": "ar",
+      "label": "Attack (AR)",
+      "kind": "continuous",
+      "manual_ref": 12,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale"
+      },
+      "physical": {
+        "min": 0,
+        "max": 10,
+        "unit": "s"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slider"
+        }
+      ],
+      "function": "Attack time."
+    },
+    {
+      "id": "ar.release",
+      "module": "ar",
+      "label": "Release (AR)",
+      "kind": "continuous",
+      "manual_ref": 12,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale"
+      },
+      "physical": {
+        "min": 0,
+        "max": 15,
+        "unit": "s"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slider"
+        }
+      ],
+      "function": "Release time; sustain is fixed at maximum."
+    },
+    {
+      "id": "adsr.attack",
+      "module": "adsr",
+      "label": "Attack (ADSR)",
+      "kind": "continuous",
+      "manual_ref": 12,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale"
+      },
+      "physical": {
+        "min": 0,
+        "max": 10,
+        "unit": "s"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slider"
+        }
+      ],
+      "function": "Attack time."
+    },
+    {
+      "id": "adsr.decay",
+      "module": "adsr",
+      "label": "Decay (ADSR)",
+      "kind": "continuous",
+      "manual_ref": 12,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale"
+      },
+      "physical": {
+        "min": 0,
+        "max": 15,
+        "unit": "s"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slider"
+        }
+      ],
+      "function": "Decay time."
+    },
+    {
+      "id": "adsr.sustain",
+      "module": "adsr",
+      "label": "Sustain (ADSR)",
+      "kind": "continuous",
+      "manual_ref": 12,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale"
+      },
+      "physical": {
+        "min": 0,
+        "max": 7,
+        "unit": "V"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slider"
+        }
+      ],
+      "function": "Sustain level."
+    },
+    {
+      "id": "adsr.release",
+      "module": "adsr",
+      "label": "Release (ADSR)",
+      "kind": "continuous",
+      "manual_ref": 12,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale"
+      },
+      "physical": {
+        "min": 0,
+        "max": 15,
+        "unit": "s"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slider"
+        }
+      ],
+      "function": "Release time."
+    },
+    {
+      "id": "ctrl.tune",
+      "module": "ctrl",
+      "label": "Tune",
+      "kind": "continuous",
+      "manual_ref": 13,
+      "panel_scale": {
+        "min": -2,
+        "max": 2,
+        "note": "semitones"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Master tune for both VCOs."
+    },
+    {
+      "id": "ctrl.transpose",
+      "module": "ctrl",
+      "label": "Transpose",
+      "kind": "enum",
+      "manual_ref": 13,
+      "values": [
+        {
+          "value": "l",
+          "label": "L"
+        },
+        {
+          "value": "m",
+          "label": "M"
+        },
+        {
+          "value": "h",
+          "label": "H"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "Octave shift for both VCOs (each step +1 octave / +1 V)."
+    },
+    {
+      "id": "ctrl.porta_mode",
+      "module": "ctrl",
+      "label": "Portamento",
+      "kind": "enum",
+      "manual_ref": 13,
+      "values": [
+        {
+          "value": "variable",
+          "label": "VARIABLE"
+        },
+        {
+          "value": "off",
+          "label": "OFF"
+        },
+        {
+          "value": "fixed",
+          "label": "FIXED",
+          "meaning": "about 20 s"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "Variable (time knob), off, or fixed (about 20 s)."
+    },
+    {
+      "id": "ctrl.porta_time",
+      "module": "ctrl",
+      "label": "Portamento Time",
+      "kind": "continuous",
+      "manual_ref": 13,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale"
+      },
+      "physical": {
+        "min": 0,
+        "max": 6,
+        "unit": "s"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Glide time 0-6 s."
+    },
+    {
+      "id": "ctrl.bend_dest",
+      "module": "ctrl",
+      "label": "Bender VCO/VCF",
+      "kind": "enum",
+      "manual_ref": 13,
+      "values": [
+        {
+          "value": "vco"
+        },
+        {
+          "value": "vcf"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "Bender destination.",
+      "note": "Specification lists VCO / VCA; controls list says VCO or VCF."
+    },
+    {
+      "id": "ctrl.bend_range",
+      "module": "ctrl",
+      "label": "Bender Range",
+      "kind": "enum",
+      "manual_ref": 13,
+      "values": [
+        {
+          "value": "semi",
+          "label": "SEMI"
+        },
+        {
+          "value": "whole",
+          "label": "WHOLE"
+        },
+        {
+          "value": "quint",
+          "label": "QUINT",
+          "meaning": "perfect fifth"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "Pitch bend amount (VCO only)."
+    },
+    {
+      "id": "ctrl.bender",
+      "module": "ctrl",
+      "label": "Bender",
+      "kind": "continuous",
+      "manual_ref": 13,
+      "panel_scale": {
+        "min": -1,
+        "max": 1,
+        "note": "- / 0 / +"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "lever"
+        }
+      ],
+      "function": "Lever bend of pitch or cutoff."
+    },
+    {
+      "id": "out.phones",
+      "module": "pan",
+      "label": "Volume (headphones)",
+      "kind": "continuous",
+      "manual_ref": 13,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed 0-10 scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Headphone level."
+    },
+    {
+      "id": "out.level",
+      "module": "pan",
+      "label": "Output Level",
+      "kind": "enum",
+      "manual_ref": 3,
+      "values": [
+        {
+          "value": "l",
+          "label": "L",
+          "meaning": "-24 dB"
+        },
+        {
+          "value": "m",
+          "label": "M",
+          "meaning": "-12 dB"
+        },
+        {
+          "value": "h",
+          "label": "H",
+          "meaning": "unity"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "Output level range."
+    },
+    {
+      "id": "ext.level",
+      "module": "pan",
+      "label": "Input Level",
+      "kind": "enum",
+      "manual_ref": 3,
+      "values": [
+        {
+          "value": "h",
+          "label": "H",
+          "meaning": "line / organ"
+        },
+        {
+          "value": "m",
+          "label": "M",
+          "meaning": "guitar"
+        },
+        {
+          "value": "l",
+          "label": "L",
+          "meaning": "microphone"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "External input gain: H organ/line, M guitar, L microphone."
+    },
+    {
+      "id": "sys.power",
+      "module": "pan",
+      "label": "Power",
+      "kind": "boolean",
+      "manual_ref": 13,
+      "memory": "none",
+      "access": [
+        {
+          "type": "rear_panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "Power switch (rocker)."
+    },
+    {
+      "id": "sys.autotune",
+      "module": "vco1",
+      "label": "Auto-Tune",
+      "kind": "boolean",
+      "manual_ref": 17,
+      "memory": "none",
+      "access": [
+        {
+          "type": "rear_panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Hold until the power LED flashes; tunes the VCOs in about 2 minutes."
+    },
+    {
+      "id": "midi.rx_channel",
+      "module": "midi",
+      "label": "MIDI receive channel",
+      "kind": "integer",
+      "manual_ref": 17,
+      "range": {
+        "min": 1,
+        "max": 16
+      },
+      "memory": "global",
+      "access": [
+        {
+          "type": "app",
+          "note": "Behringer SynthTribe"
+        }
+      ],
+      "function": "Receive channel. Set in SynthTribe.",
+      "confidence": "stated",
+      "note": "From the Amazona review (2024); not in the QSG."
+    },
+    {
+      "id": "midi.tx_channel",
+      "module": "midi",
+      "label": "MIDI send channel",
+      "kind": "integer",
+      "manual_ref": 17,
+      "range": {
+        "min": 1,
+        "max": 16
+      },
+      "memory": "global",
+      "access": [
+        {
+          "type": "app",
+          "note": "Behringer SynthTribe"
+        }
+      ],
+      "function": "Transmit channel. Set in SynthTribe.",
+      "confidence": "stated",
+      "note": "From the Amazona review (2024); not in the QSG."
+    },
+    {
+      "id": "midi.priority",
+      "module": "midi",
+      "label": "Key priority",
+      "kind": "enum",
+      "manual_ref": 17,
+      "values": [
+        {
+          "value": "low"
+        },
+        {
+          "value": "high"
+        },
+        {
+          "value": "last"
+        }
+      ],
+      "memory": "global",
+      "access": [
+        {
+          "type": "app",
+          "note": "Behringer SynthTribe"
+        }
+      ],
+      "function": "Note priority. Set in SynthTribe.",
+      "confidence": "stated",
+      "note": "From the Amazona review (2024); not in the QSG."
+    },
+    {
+      "id": "midi.multi_trigger",
+      "module": "midi",
+      "label": "Envelope multi-trigger",
+      "kind": "boolean",
+      "manual_ref": 17,
+      "memory": "global",
+      "access": [
+        {
+          "type": "app",
+          "note": "Behringer SynthTribe"
+        }
+      ],
+      "function": "Envelopes retrigger on every new note when on. Set in SynthTribe.",
+      "confidence": "stated",
+      "note": "From the Amazona review (2024); not in the QSG."
+    },
+    {
+      "id": "midi.transpose",
+      "module": "midi",
+      "label": "MIDI transpose",
+      "kind": "integer",
+      "manual_ref": 17,
+      "memory": "global",
+      "access": [
+        {
+          "type": "app",
+          "note": "Behringer SynthTribe"
+        }
+      ],
+      "function": "Independent MIDI transposition. Set in SynthTribe.",
+      "confidence": "stated",
+      "note": "From the Amazona review (2024); not in the QSG."
+    },
+    {
+      "id": "midi.bend_range",
+      "module": "midi",
+      "label": "MIDI pitch bend range",
+      "kind": "integer",
+      "manual_ref": 17,
+      "memory": "global",
+      "access": [
+        {
+          "type": "app",
+          "note": "Behringer SynthTribe"
+        }
+      ],
+      "function": "Range for incoming MIDI pitch bend. Set in SynthTribe.",
+      "confidence": "stated",
+      "note": "From the Amazona review (2024); not in the QSG."
+    },
+    {
+      "id": "midi.velocity",
+      "module": "midi",
+      "label": "Velocity",
+      "kind": "enum",
+      "manual_ref": 17,
+      "values": [
+        {
+          "value": "dynamic"
+        },
+        {
+          "value": "static"
+        }
+      ],
+      "memory": "global",
+      "access": [
+        {
+          "type": "app",
+          "note": "Behringer SynthTribe"
+        }
+      ],
+      "function": "Keyboard velocity sent over MIDI: dynamic or static, set separately for note-on and note-off, with a curve. Applies only to the keyboard's MIDI output; the MS-5 ignores velocity for its own sound. Set in SynthTribe.",
+      "confidence": "stated",
+      "note": "From the Amazona review (2024); not in the QSG."
+    }
+  ],
+  "ports": [
+    {
+      "id": "jack.kv_out",
+      "label": "KYBD CV OUTPUT",
+      "location": "rear",
+      "direction": "out",
+      "signal": "cv",
+      "connector": "3.5 mm TS",
+      "node": "kbd.cv",
+      "function": "0-10 V."
+    },
+    {
+      "id": "jack.kv_in",
+      "label": "KYBD CV INPUT",
+      "location": "rear",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm TS",
+      "node": "cvin.cv",
+      "function": "0-10 V."
+    },
+    {
+      "id": "jack.kt_out",
+      "label": "KYBD GATE OUTPUT",
+      "location": "rear",
+      "direction": "out",
+      "signal": "gate",
+      "connector": "3.5 mm TS",
+      "node": "kbd.trig",
+      "function": "0 V off, 5 V on."
+    },
+    {
+      "id": "jack.kt_in",
+      "label": "KYBD GATE INPUT",
+      "location": "rear",
+      "direction": "in",
+      "signal": "gate",
+      "connector": "3.5 mm TS",
+      "node": "cvin.trig",
+      "function": "0 V off, 5 V on."
+    },
+    {
+      "id": "jack.ped_vcf",
+      "label": "VCF (pedal)",
+      "location": "rear",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "1/4 in",
+      "node": "vcf.cutoff_cv",
+      "function": "Foot pedal (FV-1 output) sweeps the cutoff upwards from the slider setting; TRS, 10k pot, +2.5 octaves."
+    },
+    {
+      "id": "jack.ped_vco",
+      "label": "VCO (pedal)",
+      "location": "rear",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "1/4 in",
+      "node": "ctrl.pedal",
+      "function": "Foot pedal sweeps both VCOs downwards; TRS, 10k pot, -1.5 octaves."
+    },
+    {
+      "id": "jack.expr_out",
+      "label": "EXPRESSION OUTPUT",
+      "location": "rear",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "1/4 in",
+      "node": "vca.out",
+      "function": "VCA output for an insert loop (effect or volume pedal). The four expression jacks take pedals, not CV (Amazona)."
+    },
+    {
+      "id": "jack.expr_in",
+      "label": "EXPRESSION INPUT",
+      "location": "rear",
+      "direction": "in",
+      "signal": "audio",
+      "connector": "1/4 in",
+      "node": "pan.in",
+      "function": "Return into HOLD/PANNING stage; breaks the internal VCA-to-panning link."
+    },
+    {
+      "id": "jack.trig_in",
+      "label": "TRIG (external input)",
+      "location": "rear",
+      "direction": "in",
+      "signal": "trigger",
+      "connector": "1/4 in",
+      "node": "exttrig.in",
+      "function": "External trigger (e.g. DP-1 pedal) for envelopes set to EXT; 0 V to +10 V, triggers above +3 V."
+    },
+    {
+      "id": "jack.audio_in",
+      "label": "AUDIO (external input)",
+      "location": "rear",
+      "direction": "in",
+      "signal": "audio",
+      "connector": "1/4 in",
+      "node": "mixer.ext",
+      "function": "External audio; level switch H/M/L. Polarity inverted by default (Amazona)."
+    },
+    {
+      "id": "jack.out_l",
+      "label": "OUTPUT L",
+      "location": "rear",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "1/4 in",
+      "node": "pan.in",
+      "function": "Stereo left. TRS servo-balanced, +13 dBu max.",
+      "note": "Node shown at the panning stage input; panning is a parameter."
+    },
+    {
+      "id": "jack.out_r",
+      "label": "OUTPUT R",
+      "location": "rear",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "1/4 in",
+      "node": "pan.in",
+      "function": "Stereo right. TRS servo-balanced, +13 dBu max."
+    },
+    {
+      "id": "jack.phones",
+      "label": "PHONES",
+      "location": "front",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "1/4 in TRS",
+      "node": "pan.in",
+      "function": "Headphones, TRS, +9 dBu, 32 ohm min."
+    },
+    {
+      "id": "jack.midi_in",
+      "label": "MIDI IN",
+      "location": "rear",
+      "direction": "in",
+      "signal": "midi",
+      "connector": "5-pin DIN",
+      "node": "midi.din_in",
+      "function": "MIDI input."
+    },
+    {
+      "id": "jack.midi_out",
+      "label": "MIDI OUT",
+      "location": "rear",
+      "direction": "out",
+      "signal": "midi",
+      "connector": "5-pin DIN",
+      "node": "midi.out",
+      "function": "MIDI output."
+    },
+    {
+      "id": "jack.midi_thru",
+      "label": "MIDI THRU",
+      "location": "rear",
+      "direction": "out",
+      "signal": "midi",
+      "connector": "5-pin DIN",
+      "node": "midi.din_in",
+      "function": "Copy of MIDI IN."
+    },
+    {
+      "id": "jack.usb",
+      "label": "USB",
+      "location": "rear",
+      "direction": "in",
+      "signal": "midi",
+      "connector": "USB B",
+      "node": "midi.usb_in",
+      "function": "USB 2.0 type B, class compliant MIDI; firmware via SynthTribe."
+    },
+    {
+      "id": "power",
+      "label": "Power",
+      "location": "rear",
+      "direction": "in",
+      "signal": "power",
+      "connector": "12 V DC socket",
+      "node": null,
+      "function": "12 V DC 1000 mA adaptor, 12 W max."
+    }
+  ],
+  "connections": [
+    {
+      "id": "c01",
+      "from": "kbd.cv",
+      "to": "ctrl.in",
+      "signal": "cv",
+      "kind": "normalled",
+      "broken_by": "jack.kv_in",
+      "note": "keyboard voltage normalled through KYBD IN (replacement inferred)",
+      "confidence": "inferred"
+    },
+    {
+      "id": "c02",
+      "from": "cvin.cv_out",
+      "to": "ctrl.in",
+      "signal": "cv",
+      "kind": "fixed"
+    },
+    {
+      "id": "c03",
+      "from": "midi.cv",
+      "to": "ctrl.in",
+      "signal": "cv",
+      "kind": "fixed",
+      "note": "MIDI notes"
+    },
+    {
+      "id": "c04",
+      "from": "ctrl.out",
+      "to": "vco1.pitch",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "ctrl.porta_time",
+      "note": "portamento, tune, transpose, bender (VCO) and VCO pedal"
+    },
+    {
+      "id": "c05",
+      "from": "ctrl.out",
+      "to": "vco2.pitch",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vco2.kybd",
+        "equals": "on"
+      },
+      "amount": "ctrl.porta_time"
+    },
+    {
+      "id": "c06",
+      "from": "ctrl.out",
+      "to": "vcf.cutoff_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "vcf.kybd",
+      "note": "keyboard follow"
+    },
+    {
+      "id": "c07",
+      "from": "ctrl.bend_vcf",
+      "to": "vcf.cutoff_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "ctrl.bend_dest",
+        "equals": "vcf"
+      }
+    },
+    {
+      "id": "c08",
+      "from": "lfo1.saw",
+      "to": "vco1.pitch",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vco1.mod_src",
+        "equals": "saw"
+      },
+      "amount": "vco1.mod"
+    },
+    {
+      "id": "c09",
+      "from": "lfo2.sine",
+      "to": "vco1.pitch",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vco1.mod_src",
+        "equals": "sine"
+      },
+      "amount": "vco1.mod"
+    },
+    {
+      "id": "c10",
+      "from": "lfo2.square",
+      "to": "vco1.pitch",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vco1.mod_src",
+        "equals": "square"
+      },
+      "amount": "vco1.mod"
+    },
+    {
+      "id": "c11",
+      "from": "sh.out",
+      "to": "vco1.pitch",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vco1.mod_src",
+        "equals": "sh"
+      },
+      "amount": "vco1.mod"
+    },
+    {
+      "id": "c12",
+      "from": "lfo1.saw",
+      "to": "vco2.pitch",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vco2.mod_src",
+        "equals": "saw"
+      },
+      "amount": "vco2.mod"
+    },
+    {
+      "id": "c13",
+      "from": "lfo2.sine",
+      "to": "vco2.pitch",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vco2.mod_src",
+        "equals": "sine"
+      },
+      "amount": "vco2.mod"
+    },
+    {
+      "id": "c14",
+      "from": "lfo2.square",
+      "to": "vco2.pitch",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vco2.mod_src",
+        "equals": "square"
+      },
+      "amount": "vco2.mod"
+    },
+    {
+      "id": "c15",
+      "from": "adsr.out",
+      "to": "vco2.pitch",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vco2.mod_src",
+        "equals": "adsr"
+      },
+      "amount": "vco2.mod"
+    },
+    {
+      "id": "c16",
+      "from": "lfo2.tri",
+      "to": "vco1.pw",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vco1.pw_src",
+        "equals": "tri"
+      },
+      "amount": "vco1.pw"
+    },
+    {
+      "id": "c17",
+      "from": "lfo2.square",
+      "to": "vco1.pw",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vco1.pw_src",
+        "equals": "square"
+      },
+      "amount": "vco1.pw"
+    },
+    {
+      "id": "c18",
+      "from": "adsr.out",
+      "to": "vco2.pw",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vco2.pw_src",
+        "equals": "adsr"
+      },
+      "amount": "vco2.pw"
+    },
+    {
+      "id": "c19",
+      "from": "vco1.out",
+      "to": "vco2.sync",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vco.sync",
+        "not_equals": "off"
+      },
+      "note": "weak or strong"
+    },
+    {
+      "id": "c20",
+      "from": "lfo1.saw",
+      "to": "sh.in",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "sh.src",
+        "equals": "saw"
+      }
+    },
+    {
+      "id": "c21",
+      "from": "lfo2.tri",
+      "to": "sh.in",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "sh.src",
+        "equals": "tri"
+      }
+    },
+    {
+      "id": "c22",
+      "from": "noise.out",
+      "to": "sh.in",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "sh.src",
+        "equals": "random"
+      }
+    },
+    {
+      "id": "c23",
+      "from": "vco1.out",
+      "to": "ring.x",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "ring.x",
+        "equals": "vco1"
+      }
+    },
+    {
+      "id": "c24",
+      "from": "vco2.out",
+      "to": "ring.y",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "ring.y",
+        "equals": "vco2"
+      }
+    },
+    {
+      "id": "c25",
+      "from": "lfo1.saw",
+      "to": "ring.y",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "all": [
+          {
+            "param": "ring.y",
+            "equals": "shape"
+          },
+          {
+            "param": "ring.shape",
+            "equals": "saw"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c26",
+      "from": "lfo2.sine",
+      "to": "ring.y",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "all": [
+          {
+            "param": "ring.y",
+            "equals": "shape"
+          },
+          {
+            "param": "ring.shape",
+            "equals": "sine"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c27",
+      "from": "lfo2.square",
+      "to": "ring.y",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "all": [
+          {
+            "param": "ring.y",
+            "equals": "shape"
+          },
+          {
+            "param": "ring.shape",
+            "equals": "square"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c28",
+      "from": "noise.out",
+      "to": "ring.y",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "all": [
+          {
+            "param": "ring.y",
+            "equals": "shape"
+          },
+          {
+            "param": "ring.shape",
+            "equals": "noise"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c29",
+      "from": "noise.out",
+      "to": "mixer.noise",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "mixer.noise"
+    },
+    {
+      "id": "c30",
+      "from": "vco1.out",
+      "to": "mixer.vco1",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "mixer.vco1"
+    },
+    {
+      "id": "c31",
+      "from": "vco2.out",
+      "to": "mixer.vco2",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "mixer.vco2"
+    },
+    {
+      "id": "c32",
+      "from": "ring.out",
+      "to": "mixer.ring",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "mixer.ring"
+    },
+    {
+      "id": "c33",
+      "from": "mixer.to_vcf",
+      "to": "vcf.in",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "any": [
+          {
+            "param": "mixer.noise_dest",
+            "equals": "vcf"
+          },
+          {
+            "param": "mixer.noise_dest",
+            "equals": "vcf_bpf"
+          }
+        ]
+      },
+      "note": "noise routed to VCF"
+    },
+    {
+      "id": "c34",
+      "from": "mixer.to_bpf",
+      "to": "bpf.in",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "any": [
+          {
+            "param": "mixer.noise_dest",
+            "equals": "bpf"
+          },
+          {
+            "param": "mixer.noise_dest",
+            "equals": "vcf_bpf"
+          }
+        ]
+      },
+      "note": "noise routed to BPF"
+    },
+    {
+      "id": "c35",
+      "from": "mixer.to_vca",
+      "to": "vca.in",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "mixer.noise_dest",
+        "equals": "vca"
+      },
+      "note": "noise routed straight to VCA"
+    },
+    {
+      "id": "c36",
+      "from": "mixer.to_vcf",
+      "to": "vcf.in",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "any": [
+          {
+            "param": "mixer.vco1_dest",
+            "equals": "vcf"
+          },
+          {
+            "param": "mixer.vco1_dest",
+            "equals": "vcf_bpf"
+          }
+        ]
+      },
+      "note": "vco1 routed to VCF"
+    },
+    {
+      "id": "c37",
+      "from": "mixer.to_bpf",
+      "to": "bpf.in",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "any": [
+          {
+            "param": "mixer.vco1_dest",
+            "equals": "bpf"
+          },
+          {
+            "param": "mixer.vco1_dest",
+            "equals": "vcf_bpf"
+          }
+        ]
+      },
+      "note": "vco1 routed to BPF"
+    },
+    {
+      "id": "c38",
+      "from": "mixer.to_vca",
+      "to": "vca.in",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "mixer.vco1_dest",
+        "equals": "vca"
+      },
+      "note": "vco1 routed straight to VCA"
+    },
+    {
+      "id": "c39",
+      "from": "mixer.to_vcf",
+      "to": "vcf.in",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "any": [
+          {
+            "param": "mixer.vco2_dest",
+            "equals": "vcf"
+          },
+          {
+            "param": "mixer.vco2_dest",
+            "equals": "vcf_bpf"
+          }
+        ]
+      },
+      "note": "vco2 routed to VCF"
+    },
+    {
+      "id": "c40",
+      "from": "mixer.to_bpf",
+      "to": "bpf.in",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "any": [
+          {
+            "param": "mixer.vco2_dest",
+            "equals": "bpf"
+          },
+          {
+            "param": "mixer.vco2_dest",
+            "equals": "vcf_bpf"
+          }
+        ]
+      },
+      "note": "vco2 routed to BPF"
+    },
+    {
+      "id": "c41",
+      "from": "mixer.to_vca",
+      "to": "vca.in",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "mixer.vco2_dest",
+        "equals": "vca"
+      },
+      "note": "vco2 routed straight to VCA"
+    },
+    {
+      "id": "c42",
+      "from": "mixer.to_vcf",
+      "to": "vcf.in",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "any": [
+          {
+            "param": "mixer.ring_dest",
+            "equals": "vcf"
+          },
+          {
+            "param": "mixer.ring_dest",
+            "equals": "vcf_bpf"
+          }
+        ]
+      },
+      "note": "ring routed to VCF"
+    },
+    {
+      "id": "c43",
+      "from": "mixer.to_bpf",
+      "to": "bpf.in",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "any": [
+          {
+            "param": "mixer.ring_dest",
+            "equals": "bpf"
+          },
+          {
+            "param": "mixer.ring_dest",
+            "equals": "vcf_bpf"
+          }
+        ]
+      },
+      "note": "ring routed to BPF"
+    },
+    {
+      "id": "c44",
+      "from": "mixer.to_vca",
+      "to": "vca.in",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "mixer.ring_dest",
+        "equals": "vca"
+      },
+      "note": "ring routed straight to VCA"
+    },
+    {
+      "id": "c45",
+      "from": "mixer.to_vcf",
+      "to": "vcf.in",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "any": [
+          {
+            "param": "mixer.ext_dest",
+            "equals": "vcf"
+          },
+          {
+            "param": "mixer.ext_dest",
+            "equals": "vcf_bpf"
+          }
+        ]
+      },
+      "note": "ext routed to VCF"
+    },
+    {
+      "id": "c46",
+      "from": "mixer.to_bpf",
+      "to": "bpf.in",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "any": [
+          {
+            "param": "mixer.ext_dest",
+            "equals": "bpf"
+          },
+          {
+            "param": "mixer.ext_dest",
+            "equals": "vcf_bpf"
+          }
+        ]
+      },
+      "note": "ext routed to BPF"
+    },
+    {
+      "id": "c47",
+      "from": "mixer.to_vca",
+      "to": "vca.in",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "mixer.ext_dest",
+        "equals": "vca"
+      },
+      "note": "ext routed straight to VCA"
+    },
+    {
+      "id": "c48",
+      "from": "lfo1.saw",
+      "to": "vcf.cutoff_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vcf.mod_src",
+        "equals": "saw"
+      },
+      "amount": "vcf.mod"
+    },
+    {
+      "id": "c49",
+      "from": "lfo2.sine",
+      "to": "vcf.cutoff_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vcf.mod_src",
+        "equals": "sine"
+      },
+      "amount": "vcf.mod"
+    },
+    {
+      "id": "c50",
+      "from": "lfo2.square",
+      "to": "vcf.cutoff_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vcf.mod_src",
+        "equals": "square"
+      },
+      "amount": "vcf.mod"
+    },
+    {
+      "id": "c51",
+      "from": "sh.out",
+      "to": "vcf.cutoff_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vcf.mod_src",
+        "equals": "sh"
+      },
+      "amount": "vcf.mod"
+    },
+    {
+      "id": "c52",
+      "from": "ar.out",
+      "to": "vcf.cutoff_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vcf.env",
+        "equals": "ar"
+      },
+      "amount": "vcf.sens"
+    },
+    {
+      "id": "c53",
+      "from": "ar.out",
+      "to": "vca.cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vca.env",
+        "equals": "ar"
+      }
+    },
+    {
+      "id": "c54",
+      "from": "fixenv.out",
+      "to": "vcf.cutoff_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vcf.env",
+        "equals": "fixed"
+      },
+      "amount": "vcf.sens"
+    },
+    {
+      "id": "c55",
+      "from": "fixenv.out",
+      "to": "vca.cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vca.env",
+        "equals": "fixed"
+      }
+    },
+    {
+      "id": "c56",
+      "from": "adsr.out",
+      "to": "vcf.cutoff_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vcf.env",
+        "equals": "adsr"
+      },
+      "amount": "vcf.sens"
+    },
+    {
+      "id": "c57",
+      "from": "adsr.out",
+      "to": "vca.cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vca.env",
+        "equals": "adsr"
+      }
+    },
+    {
+      "id": "c58",
+      "from": "vcf.out",
+      "to": "vca.in",
+      "signal": "audio",
+      "kind": "fixed"
+    },
+    {
+      "id": "c59",
+      "from": "bpf.out",
+      "to": "vca.in",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "bpf.level"
+    },
+    {
+      "id": "c60",
+      "from": "lfo1.saw",
+      "to": "vca.cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vca.mod_src",
+        "equals": "saw"
+      },
+      "amount": "vca.mod"
+    },
+    {
+      "id": "c61",
+      "from": "lfo2.sine",
+      "to": "vca.cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vca.mod_src",
+        "equals": "sine"
+      },
+      "amount": "vca.mod"
+    },
+    {
+      "id": "c62",
+      "from": "lfo2.square",
+      "to": "vca.cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vca.mod_src",
+        "equals": "square"
+      },
+      "amount": "vca.mod"
+    },
+    {
+      "id": "c63",
+      "from": "vca.out",
+      "to": "pan.in",
+      "signal": "audio",
+      "kind": "normalled",
+      "broken_by": "jack.expr_in",
+      "amount": "vca.out"
+    },
+    {
+      "id": "c64",
+      "from": "kbd.trig",
+      "to": "adsr.trig",
+      "signal": "trigger",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "adsr.trig_src",
+        "equals": "kybd"
+      }
+    },
+    {
+      "id": "c65",
+      "from": "cvin.trig_out",
+      "to": "adsr.trig",
+      "signal": "trigger",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "adsr.trig_src",
+        "equals": "kybd"
+      },
+      "note": "external keyboard trigger"
+    },
+    {
+      "id": "c66",
+      "from": "sh.clock",
+      "to": "adsr.trig",
+      "signal": "trigger",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "adsr.trig_src",
+        "equals": "sh"
+      }
+    },
+    {
+      "id": "c67",
+      "from": "exttrig.out",
+      "to": "adsr.trig",
+      "signal": "trigger",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "adsr.trig_src",
+        "equals": "ext"
+      }
+    },
+    {
+      "id": "c68",
+      "from": "midi.gate",
+      "to": "adsr.trig",
+      "signal": "gate",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "adsr.trig_src",
+        "equals": "kybd"
+      },
+      "note": "MIDI notes trigger like the keyboard",
+      "confidence": "inferred"
+    },
+    {
+      "id": "c69",
+      "from": "lfo2.square",
+      "to": "adsr.trig",
+      "signal": "trigger",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "adsr.trig_src",
+        "equals": "lfo2"
+      },
+      "note": "retrigger at LFO-2 rate"
+    },
+    {
+      "id": "c70",
+      "from": "kbd.trig",
+      "to": "ar.trig",
+      "signal": "trigger",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "ar.trig_src",
+        "equals": "kybd"
+      }
+    },
+    {
+      "id": "c71",
+      "from": "cvin.trig_out",
+      "to": "ar.trig",
+      "signal": "trigger",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "ar.trig_src",
+        "equals": "kybd"
+      },
+      "note": "external keyboard trigger"
+    },
+    {
+      "id": "c72",
+      "from": "sh.clock",
+      "to": "ar.trig",
+      "signal": "trigger",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "ar.trig_src",
+        "equals": "sh"
+      }
+    },
+    {
+      "id": "c73",
+      "from": "exttrig.out",
+      "to": "ar.trig",
+      "signal": "trigger",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "ar.trig_src",
+        "equals": "ext"
+      }
+    },
+    {
+      "id": "c74",
+      "from": "midi.gate",
+      "to": "ar.trig",
+      "signal": "gate",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "ar.trig_src",
+        "equals": "kybd"
+      },
+      "note": "MIDI notes trigger like the keyboard",
+      "confidence": "inferred"
+    },
+    {
+      "id": "c75",
+      "from": "lfo2.square",
+      "to": "ar.trig",
+      "signal": "trigger",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "ar.trig_src",
+        "equals": "lfo2"
+      },
+      "note": "retrigger at LFO-2 rate"
+    },
+    {
+      "id": "c76",
+      "from": "kbd.trig",
+      "to": "fixenv.trig",
+      "signal": "trigger",
+      "kind": "fixed",
+      "note": "fixed envelope trigger source not stated",
+      "confidence": "inferred"
+    },
+    {
+      "id": "c77",
+      "from": "kbd.trig",
+      "to": "lfo2.gate",
+      "signal": "trigger",
+      "kind": "fixed",
+      "note": "starts the sine delay"
+    }
+  ],
+  "indicators": [
+    {
+      "id": "lfo1_lamp",
+      "module": "lfo1",
+      "label": "LFO-1 speed lamp",
+      "kind": "led",
+      "function": "Flashes at LFO-1 rate."
+    },
+    {
+      "id": "lfo2_lamp",
+      "module": "lfo2",
+      "label": "LFO-2 speed lamp",
+      "kind": "led",
+      "function": "Flashes at LFO-2 rate."
+    },
+    {
+      "id": "vcf_lamp",
+      "module": "vcf",
+      "label": "VCF signal lamp",
+      "kind": "led",
+      "function": "Lit when the VCF receives signal."
+    },
+    {
+      "id": "bpf_lamp",
+      "module": "bpf",
+      "label": "BPF signal lamp",
+      "kind": "led",
+      "function": "Lit when the BPF receives signal."
+    },
+    {
+      "id": "vca_lamp",
+      "module": "vca",
+      "label": "VCA signal lamp",
+      "kind": "led",
+      "function": "Lit when the VCA receives signal directly."
+    },
+    {
+      "id": "power_led",
+      "module": "pan",
+      "label": "Power LED",
+      "kind": "led",
+      "function": "Power; flashes during auto-tune."
+    }
+  ],
+  "behaviours": [
+    {
+      "id": "b01",
+      "name": "Five-way source routing",
+      "applies_to": ["mixer"],
+      "rule": "Each source has its own destination: through the VCF, through both filters in parallel, through the BPF only, or straight to the VCA unfiltered."
+    },
+    {
+      "id": "b02",
+      "name": "Parallel filters",
+      "applies_to": ["vcf", "bpf"],
+      "rule": "VCF and BPF run side by side into the VCA; BPF LEVEL balances them. The BPF has no modulation, so combine a static formant (BPF) with a moving VCF."
+    },
+    {
+      "id": "b03",
+      "name": "Weak and strong sync",
+      "applies_to": ["vco1", "vco2"],
+      "rule": "Strong locks VCO-2 to VCO-1 at unison or octaves with no beating; weak lets VCO-2 sit at other intervals without beating. Behringer calls the switch SYNC OUT."
+    },
+    {
+      "id": "b04",
+      "name": "Hold over envelope",
+      "applies_to": ["vca"],
+      "rule": "HOLD opens the VCA with no key; at 10 the VCA envelope stops acting and tremolo weakens. With the VCF cut fully and HOLD at 10, raising VCF SENS gives the note shape from the VCF envelope instead."
+    },
+    {
+      "id": "b05",
+      "name": "S/H and LFO triggering",
+      "applies_to": ["ar", "adsr"],
+      "rule": "Envelopes can retrigger from the S/H clock or LFO-2; if release exceeds the repeat time the sound becomes steady, and if attack exceeds it there is no sound."
+    },
+    {
+      "id": "b06",
+      "name": "VCO-2 off keyboard",
+      "applies_to": ["vco2"],
+      "rule": "With KYBD FOLLOW off, VCO-2 holds a fixed pitch for drones and ring-mod effects."
+    },
+    {
+      "id": "b07",
+      "name": "Envelope effect lost at extremes",
+      "applies_to": ["vcf"],
+      "rule": "With the cutoff already fully open (LPF high, HPF low), too much SENS or MOD loses the effect."
+    },
+    {
+      "id": "b08",
+      "name": "AR equals ADSR",
+      "applies_to": ["ar", "adsr"],
+      "rule": "AR behaves as the ADSR with decay at 10 and sustain at 10."
+    },
+    {
+      "id": "b09",
+      "name": "Delayed vibrato",
+      "applies_to": ["lfo2"],
+      "rule": "LFO-2 DELAY TIME only affects the sine output."
+    },
+    {
+      "id": "b11",
+      "name": "LFO key retrigger",
+      "applies_to": ["lfo1", "lfo2"],
+      "rule": "Both LFOs restart on each key press; there is no free-run switch (reported on the MS-5).",
+      "confidence": "stated"
+    },
+    {
+      "id": "b12",
+      "name": "LFO-2 square polarity",
+      "applies_to": ["lfo2"],
+      "rule": "The LFO-2 square is inverted at every second destination (reported on the MS-5).",
+      "confidence": "stated"
+    },
+    {
+      "id": "b13",
+      "name": "Punchier AR",
+      "applies_to": ["ar", "vca"],
+      "rule": "The AR and fixed envelopes have a smaller CV range than the ADSR; feeding the keyboard gate into EXT TRIG is a user trick for a punchier AR (MS-5 reports).",
+      "confidence": "inferred"
+    },
+    {
+      "id": "b10",
+      "name": "Warm-up and auto-tune",
+      "applies_to": ["vco1", "vco2"],
+      "rule": "Allow 15 minutes or more warm-up; hold AUTO-TUNE about 2 minutes to tune the VCOs."
+    }
+  ],
+  "example_patches": [
+    {
+      "id": "default",
+      "name": "MS-5 Default Patch",
+      "source": "QSG p41",
+      "settings": {
+        "vco1.wave": "saw",
+        "vco2.wave": "saw"
+      },
+      "description": "Both oscillators in mono, saw, no modulation.",
+      "confidence": "stated"
+    },
+    {
+      "id": "ex1_heavy",
+      "name": "2 VCOs for heavy sound",
+      "source": "Roland SH-5 Owner's Guide p6 (applies to the MS-5 reproduction)",
+      "settings": {},
+      "description": "VCOs tuned a major third apart.",
+      "confidence": "inferred"
+    },
+    {
+      "id": "ex2_pwm",
+      "name": "Pulse width modulation",
+      "source": "Roland SH-5 Owner's Guide p6 (applies to the MS-5 reproduction)",
+      "settings": {
+        "vco1.wave": "pulse",
+        "vco1.pw_src": "tri"
+      },
+      "description": "LFO PWM; move LFO rate while holding a key.",
+      "confidence": "inferred"
+    },
+    {
+      "id": "ex3_vibrato",
+      "name": "Vibrato",
+      "source": "Roland SH-5 Owner's Guide p6 (applies to the MS-5 reproduction)",
+      "settings": {
+        "vco1.mod_src": "sine"
+      },
+      "description": "LFO-2 sine to VCO.",
+      "confidence": "inferred"
+    },
+    {
+      "id": "ex4_delay_vib",
+      "name": "Delayed vibrato",
+      "source": "Roland SH-5 Owner's Guide p6 (applies to the MS-5 reproduction)",
+      "settings": {
+        "vco1.mod_src": "sine"
+      },
+      "description": "Raise LFO-2 DELAY TIME.",
+      "confidence": "inferred"
+    },
+    {
+      "id": "ex5_sync",
+      "name": "VCO sync",
+      "source": "Roland SH-5 Owner's Guide p6 (applies to the MS-5 reproduction)",
+      "settings": {
+        "vco.sync": "strong"
+      },
+      "description": "Unison or octaves without beating.",
+      "confidence": "inferred"
+    }
+  ],
+  "midi": {
+    "receives": [
+      {
+        "message": "note_on",
+        "note": "velocity ignored"
+      },
+      {
+        "message": "note_off"
+      },
+      {
+        "message": "pitch_bend",
+        "note": "range set in SynthTribe"
+      }
+    ],
+    "transmits": [
+      {
+        "message": "note_on",
+        "note": "with velocity (dynamic or static)"
+      },
+      {
+        "message": "note_off",
+        "note": "with release velocity"
+      }
+    ],
+    "thru": true,
+    "usb": "class compliant USB 2.0 MIDI",
+    "cc_map": {},
+    "cc_map_note": "Panel controls are not sent or received as CCs (Amazona); no MIDI implementation chart published. Settings in SynthTribe."
+  },
+  "specifications": {
+    "keys": "37 semi-weighted full-size; C0-C9 reachable with range and transpose",
+    "vco": "2; 32'-2'; tri, saw, square, pulse; PW 50-98%; pitch +/-7 semitones",
+    "lfo1": "saw/reverse, 0.1-20 Hz",
+    "lfo2": "tri, square, sine, 0.1-20 Hz, delay 0-4 s (sine)",
+    "sample_hold": "saw/tri/random, sample 2 s-15 ms, lag 0-500 ms",
+    "noise": "white, pink",
+    "vcf": "4-pole LP, 1-pole HP (and BP), 35 Hz-20 kHz",
+    "bpf": "100 Hz-10 kHz",
+    "ar": "A 0-10 s, R 0-15 s",
+    "adsr": "A 0-10 s, D 0-15 s, S 0-7 V, R 0-15 s",
+    "portamento": "0-6 s variable, fixed 20 s",
+    "tune": "+/-2 semitones",
+    "cv_gate": "KYBD CV in/out 0-10 V; gate in/out 0/5 V (3.5 mm TS)",
+    "ext_trig": "1/4 in TS, 0 to +10 V, triggers above +3 V",
+    "ext_audio": "+13 dBu max; gain L +44 dB, M +20 dB, H unity",
+    "outputs": "2 x 1/4 in TRS servo-balanced, +13 dBu; level L -24 dB, M -12 dB, H unity; phones +9 dBu, 32 ohm",
+    "pedals": "VCF +2.5 oct, VCO -1.5 oct (10k TRS); expression out/in +13 dBu",
+    "midi": "in/out/thru DIN, USB 2.0 class compliant",
+    "power": "12 V DC 1000 mA, 12 W max",
+    "dimensions_mm": {
+      "width": 647.5,
+      "depth": 360.7,
+      "height": 90
+    },
+    "weight_kg": 9.88,
+    "warm_up": "15 minutes or more",
+    "circuit": "24 dB LP and 1-pole HP and VCA on CA3080-type OTAs; LM1496 ring modulator (Amazona)",
+    "bpf_measured": "82 Hz-11 kHz (Amazona)",
+    "trigger_threshold": "about 5 V (lowered from the SH-5's +10 V)",
+    "noise_floor": "VCA about -88 dBFS (Amazona)",
+    "manual_date": "2023 (QSG V 0.0)"
+  },
+  "omitted_from_source": [
+    "safety, warranty and legal text in 11 languages",
+    "connection diagrams",
+    "blank patch sheet"
+  ],
+  "not_in_source": [
+    "published MIDI implementation chart",
+    "SynthTribe option ranges (transpose, bend range, velocity curves)",
+    "firmware release notes (none found)",
+    "fixed envelope times",
+    "whether KYBD CV/gate inputs replace the keyboard"
+  ],
+  "source_inconsistencies": [
+    "Velocity: QSG and retailers say velocity-sensitive keys; Amazona finds velocity only affects the MIDI output and the MS-5 ignores incoming velocity.",
+    "Trigger threshold: QSG controls list says 0-5 V; specification says 0 to +10 V triggering above +3 V; Amazona says Behringer lowered it to 5 V for Eurorack.",
+    "BPF range: specification 100 Hz-10 kHz; Amazona measured 82 Hz-11 kHz.",
+    "Price: Synth Anatomy USD 599; reviews EUR 598 (October 2024); later street prices EUR 370-500.",
+    "Number of voices: specification says '2 Monophonic' (product page '2-voice monophonic'); the instrument has two oscillators and one voice path.",
+    "Ring mod Y input: controls list says VCO 2 or shape; specification says 'VCO 1 / sawtooth / sine / square / noise'.",
+    "Bender destination: controls list says VCO or VCF; specification says 'VCO / VCA'.",
+    "VCO 2 controls 21 and 22 say 'adjust the pitch of VCO 1' and 'select VCO 1 wave shape' (copy errors).",
+    "VCO 1 PW source: QSG lists triangle, square, manual; the SH-5 also has LFO-1 sawtooth.",
+    "VCF and VCA envelope switches: controls list says 'AR, ENV or ADSR'; specification says 'AR / Fixed / ADSR'.",
+    "TRIG IN: controls list says 0-5 V; specification says 0 to +10 V with a +3 V threshold.",
+    "VCF: specification says 4-pole low pass and 1-pole high pass but the switch also offers band pass; MusicRadar called it a '24 dB diode filter'.",
+    "Attack times: 0-10 s on the MS-5 against 0-7 s on the SH-5.",
+    "Keyboard velocity: retailers and Bonedo say velocity-sensitive; the QSG never mentions velocity.",
+    "manuals.plus document claims audio output on 'a standard 1/4-inch TS cable' and a POWER button; the QSG lists TRS servo-balanced outputs and a rocker switch."
+  ],
+  "modelling_gaps": [
+    {
+      "topic": "Mixer routing",
+      "detail": "Mixer modelled with three outputs (to VCF, to BPF, to VCA) and one switched connection per source and destination; per-source signal is approximated by the shared outputs."
+    },
+    {
+      "topic": "Outputs",
+      "detail": "Stereo, mono and phones jacks attach to the panning stage input; panning is a parameter."
+    },
+    {
+      "topic": "Keyboard inputs",
+      "detail": "Keyboard voltage modelled as normalled through the KYBD input (replacement inferred, as on other Roland CV synths)."
+    },
+    {
+      "topic": "Fixed envelope",
+      "detail": "Shape and trigger not described; modelled as keyboard-triggered."
+    },
+    {
+      "topic": "Pedals",
+      "detail": "VCO pedal enters the controller pitch path; VCF pedal adds to cutoff CV."
+    },
+    {
+      "topic": "MIDI",
+      "detail": "No CC map (panel not MIDI-controllable); SynthTribe settings modelled as app parameters from the Amazona review; option ranges undocumented."
+    },
+    {
+      "topic": "Known bugs (OS 1.2.4 era)",
+      "detail": "Amazona: pitch bender dead zone then jump; with portamento VARIABLE, MIDI notes play at the transpose-switch octave; some controls stop responding after octave-range changes until the next key."
+    }
+  ]
+}

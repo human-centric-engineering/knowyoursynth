@@ -746,6 +746,7 @@
       "maker": "Behringer",
       "year": "2024",
       "kind": "mono",
+      "recreationOf": "roland-sh-5",
       "text": "A reproduction of the Roland SH-5 circuit with two VCOs, a multimode VCF plus a separate band-pass filter, a ring modulator, two analogue LFOs, sample and hold, and 37 keys in a folding case.",
       "source": "https://musictech.com/news/gear/behringer-ms-5/"
     },
@@ -5072,15 +5073,6 @@
       "kind": "poly",
       "text": "Roland's string synthesiser released in 1975 and succeeded by the RS-202.",
       "source": "https://en.wikipedia.org/wiki/Roland_RS-202"
-    },
-    {
-      "id": "roland-sh-5",
-      "name": "Roland SH-5",
-      "maker": "Roland",
-      "year": "1975",
-      "kind": "mono",
-      "text": "Roland's first two-VCO analogue synthesiser, and the first Roland synth to have pitch-bender levers.",
-      "source": "https://www.rolandus.com/blog/2014/02/19/roland-synth-chronicle-1973-through-2013/"
     },
     {
       "id": "roland-rs-202",

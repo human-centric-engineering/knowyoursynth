@@ -21,7 +21,7 @@ python3 validate_synth.py --schema synth-blueprint.schema.json */*.synth.json
 
 Without `jsonschema` installed it runs the referential checks only.
 
-## In the app (52)
+## In the app (54)
 
 | Folder                                                     | Synth                                                                                                                                                            | Spec schema |
 | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
@@ -54,6 +54,7 @@ Without `jsonschema` installed it runs the referential checks only.
 | [`minilogue-xd`](./minilogue-xd/README.md)                 | Korg minilogue xd                                                                                                                                                | 0.12.0      |
 | [`model-15`](./model-15/README.md)                         | Behringer MODEL 15 Analog Semi-Modular Synthesizer                                                                                                               | 0.10.0      |
 | [`model-d`](./model-d/README.md)                           | Behringer MODEL D                                                                                                                                                | 0.1.0       |
+| [`ms-5`](./ms-5/README.md)                                 | Behringer MS-5                                                                                                                                                   | 0.13.0      |
 | [`neutron`](./neutron/README.md)                           | Behringer NEUTRON                                                                                                                                                | 0.2.0       |
 | [`nymphes`](./nymphes/README.md)                           | Dreadbox Nymphes                                                                                                                                                 | 0.12.0      |
 | [`pearl-syncussion`](./pearl-syncussion/README.md)         | Pearl Syncussion SY-1 (Syncussion-1) control board                                                                                                               | 0.10.0      |
@@ -63,6 +64,7 @@ Without `jsonschema` installed it runs the referential checks only.
 | [`pro-800`](./pro-800/README.md)                           | Behringer PRO-800                                                                                                                                                | 0.7.0       |
 | [`protein`](./protein/README.md)                           | Waldorf Protein                                                                                                                                                  | 0.13.0      |
 | [`sh-09`](./sh-09/README.md)                               | Roland SH-09                                                                                                                                                     | 0.13.0      |
+| [`sh-5`](./sh-5/README.md)                                 | Roland SH-5                                                                                                                                                      | 0.13.0      |
 | [`solar-42n`](./solar-42n/README.md)                       | Elta Music SOLAR 42N (spec: the original SOLAR 42 Ambient Machine)                                                                                               | 0.12.0      |
 | [`sub-37`](./sub-37/README.md)                             | Moog Music Sub 37 Tribute Edition                                                                                                                                | 0.11.0      |
 | [`subharmonicon`](./subharmonicon/README.md)               | Moog Music Subharmonicon                                                                                                                                         | 0.13.0      |

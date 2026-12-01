@@ -84,6 +84,8 @@ const EXPORTED: {
   { id: 'protein', sounds: 13, timeline: 6, relatives: 3, unusual: 9, limits: 3 },
   { id: 'crema', sounds: 13, timeline: 5, relatives: 3, unusual: 7, limits: 3 },
   { id: 'sh-09', sounds: 13, timeline: 5, relatives: 3, unusual: 9, limits: 4 },
+  { id: 'sh-5', sounds: 16, timeline: 7, relatives: 3, unusual: 10, limits: 5 },
+  { id: 'ms-5', sounds: 10, timeline: 4, relatives: 2, unusual: 8, limits: 4 },
   { id: 'jupiter-4', sounds: 150, timeline: 5, relatives: 3, unusual: 12, limits: 8 },
   { id: 'jupiter-6', sounds: 150, timeline: 5, relatives: 3, unusual: 25, limits: 10 },
   { id: 'jupiter-8', sounds: 150, timeline: 5, relatives: 3, unusual: 15, limits: 6 },
@@ -163,6 +165,8 @@ describe('the exported content', () => {
       { id: 'protein', order: 49, listed: true },
       { id: 'crema', order: 50, listed: true },
       { id: 'sh-09', order: 51, listed: true },
+      { id: 'sh-5', order: 52, listed: true },
+      { id: 'ms-5', order: 53, listed: true },
     ]);
   });
 

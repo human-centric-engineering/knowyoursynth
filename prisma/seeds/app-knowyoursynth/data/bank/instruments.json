@@ -1011,6 +1011,16 @@
       "app": ["crema"],
       "text": "A compact desktop ensemble and pad synthesiser with two engines: Texture, built on the Streichfett string engine with wavetables and four-operator FM, and Lines, a polyphonic virtual analogue, through shared effects with a shimmer reverb.",
       "source": "https://sonicstate.com/news/2026/10/29/waldorf-music-releases-crema/"
+    },
+    {
+      "id": "roland-sh-5",
+      "name": "Roland SH-5",
+      "maker": "Roland",
+      "year": "1975",
+      "kind": "mono",
+      "app": ["sh-5", "ms-5"],
+      "text": "Roland's first two-VCO analogue synthesiser, and the first Roland synth to have pitch-bender levers.",
+      "source": "https://www.rolandus.com/blog/2014/02/19/roland-synth-chronicle-1973-through-2013/"
     }
   ]
 }

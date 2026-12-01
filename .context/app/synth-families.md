@@ -75,7 +75,8 @@ Every family passes `checkFamilies` before it is written, from the seed or from 
 in the Hub research document `synth-families-originals-and-clones` (t-324): Minimoog, MS-20, Odyssey,
 2600, Pro-One, Prophet-600, OB-Xa, Two Voice, Cat, Wasp, Kobol Expander, Polivoks, CS-80, Jupiter-8
 and Music Easel, with the TB-03 in the TB-303's and Moog's own systems in the Moog one. Most add one
-modelled synth and its unmodelled original or clone.
+modelled synth and its unmodelled original or clone. The SH-5 family (t-359) has both members modelled: the
+Roland SH-5 and Behringer's MS-5, which opens it, sharing one voice kit (`defs/sh5-kit.ts`).
 
 - **A revision is an original of its own.** The Odyssey's Mk I, Mk II and Mk III are each their own
   databank instrument (`arp-odyssey`, `arp-odyssey-mk-ii`, `arp-odyssey-mk-iii`), so the picker and the

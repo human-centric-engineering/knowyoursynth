@@ -37,6 +37,8 @@ export const NATIVE_SYNTHS: readonly string[] = [
   'protein',
   'crema',
   'sh-09',
+  'sh-5',
+  'ms-5',
 ];
 
 export const isNativeSynth = (id: string): boolean => NATIVE_SYNTHS.includes(id);

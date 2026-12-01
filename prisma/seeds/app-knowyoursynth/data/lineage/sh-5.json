@@ -1,0 +1,61 @@
+{
+  "synth": "sh-5",
+  "title": "Roland’s first SH synths, from the SH-1000 to the SH-7",
+  "intro": "The SH-5 was Roland’s flagship monosynth of the mid-1970s and its first with two VCOs. It sold for 260,000 yen in Japan and was made until about 1981. Sources date it differently: Roland’s own history gives 1975, while its owner’s guide was printed in January 1976 and its service notes in October 1976.",
+  "timeline": [
+    {
+      "year": "1973",
+      "name": "Roland SH-1000",
+      "text": "Roland’s first synthesizer and the first compact synthesizer made in Japan: one VCO with sub-oscillator tabs, a resonant low-pass filter and ten presets."
+    },
+    {
+      "year": "1974",
+      "name": "Roland SH-3",
+      "text": "A one-VCO monosynth with additive-style oscillation, later revised as the SH-3A."
+    },
+    {
+      "year": "1975",
+      "name": "Roland System-100",
+      "text": "A set of small units wired to play without cables, with patch points for joining them: Roland’s first modular-style system for home studios."
+    },
+    {
+      "year": "1975–76",
+      "name": "Roland SH-5",
+      "tag": "This synth",
+      "text": "Two VCOs, a ring modulator, a five-channel mixer that sends each source through the VCF, a separate band-pass filter, both or straight to the VCA, two LFOs, sample and hold, an AR, an ADSR and a fixed envelope, panning to stereo outputs, and 44 keys."
+    },
+    {
+      "year": "1978",
+      "name": "Roland SH-7",
+      "text": "Its successor: two VCOs in a smaller case, able to play two voices."
+    },
+    {
+      "year": "1978",
+      "name": "Roland System-100M",
+      "text": "Roland’s compact modular system, whose M-150 ring modulator uses the same LM1496 chip as the SH-5’s."
+    },
+    {
+      "year": "2024",
+      "name": "Behringer MS-5",
+      "text": "Behringer’s reproduction of the SH-5’s circuit, developed with Rob Keeble of AMSynths, with MIDI, USB, auto-tune and 37 keys."
+    }
+  ],
+  "relatives": [
+    {
+      "name": "Roland SH-7",
+      "years": "1978",
+      "text": "The SH-5’s successor, in a smaller case and able to play two voices."
+    },
+    {
+      "name": "Roland System-100M",
+      "years": "1978",
+      "text": "Roland’s modular system, with the same ring modulator chip."
+    },
+    {
+      "name": "Behringer MS-5",
+      "years": "2024",
+      "text": "A reproduction of its circuit, at a fraction of its weight: 9.9 kg against the SH-5’s 22 kg in its case."
+    }
+  ],
+  "note": "Great Synthesizers reports that its +10 V trigger input is hard for other gear to meet (a +5 V modification exists), that its keyboard can double-trigger, and that its envelopes are linear."
+}
