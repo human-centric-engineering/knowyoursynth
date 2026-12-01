@@ -75,7 +75,7 @@
       },
       {
         "title": "Jacks that do nothing here",
-        "text": "ENV AMT IN (voltage control of the envelope amount) can be patched but has no effect. VCA AMT IN adds to the envelope in ENV and KB RLS, where the hardware scales the envelope by it. In the app the top-left MULT jack is the input and the other three are copies."
+        "text": "VCA AMT IN adds to the envelope in ENV and KB RLS, where the hardware scales the envelope by it. In the app the top-left MULT jack is the input and the other three are copies."
       },
       {
         "title": "The keyboard and the rear panel",
