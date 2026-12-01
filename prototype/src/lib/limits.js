@@ -35,10 +35,9 @@ export const LIMITS = {
     ],
   },
   'pro-1': {
-    intro: 'The two oscillators, the ladder filter, both envelopes and the whole of the direct and wheel modulation matrix are modelled, as is the patch bay.',
+    intro: 'The two oscillators, the ladder filter, both envelopes, the arpeggiator and the whole of the direct and wheel modulation matrix are modelled, as is the patch bay.',
     items: [
       ['Sequencer', 'SEQUENCE A/B and the RECORD / PLAY switch are not modelled. Use the Play riff button under the keyboard to hear a sound in motion.'],
-      ['Arpeggiator', 'The ARPEGGIATOR switch, which on the hardware steps through the keys you hold at the LFO rate, is not modelled.'],
       ['POLY / MONO', 'This switch is for chaining several Pro-1s together to play chords. It has no effect on a single unit, or here.'],
       ['MOD WH CV input', 'Voltage control of the wheel bus depth is not modelled. The mod wheel beside the keyboard does that job.'],
     ],
@@ -109,7 +108,7 @@ LIMITS.kobol = {
   intro: 'The whole voice is modelled: both VCOs with their morphing WAVEFORM knobs, sync and BEAT, the VCA on each VCO, the 24 dB filter with keyboard tracking to 200 % and the bipolar ADS CONTROL, both ADS envelopes with DECAY OFF, the LFO with its normal to the VCOs’ pitch, the PWM source switch, noise and the voltage processor. The patch points work, including the VCO 2 OUT insert and the CV inputs to each VCO’s waveform and level.',
   items: [
     ['Ranges are estimates', 'The Quick Start Guide gives no envelope times, and the envelope times here are read from the time ring printed round the knobs (about 2 ms to 4.6 s). The panel prints the VCO, filter and LFO ranges, and this app uses them. The waveform morph law, the depths of the LFO and pulse-width modulation, the resonance law and the scaling of the CV inputs are this app’s choices.'],
-    ['Envelope and envelope-depth CV inputs', 'The ATTACK, DECAY and SUSTAIN inputs of both envelopes and ADS CTRL are not modelled. A cable can be drawn to them but does nothing. The knobs themselves work.'],
+    ['Envelope and envelope-depth CV inputs', 'ADS 1’s DECAY input works: it adds to the knob, lengthening the loudness envelope’s decay and release. The ATTACK and SUSTAIN inputs of both envelopes, ADS 2’s DECAY input and ADS CTRL are not modelled. A cable can be drawn to them but does nothing. The knobs themselves work.'],
     ['VCO 2 OUT return', 'On the hardware VCO 2 OUT is a stereo insert: a Y-cable sends VCO 2 out on the tip and returns it on the ring. Here a cable takes VCO 2 out of the filter’s input, as a mono plug does; patch it back in at VCF AUDIO IN to return it.'],
     ['Gate polarity, poly chain and MIDI', 'The SynthTRIBE settings (gate polarity, poly chaining), the MIDI channel switches, MIDI IN and the power LED are drawn for reference or not modelled. The specifications also list a sample-and-hold LFO shape that the panel does not have; it is not modelled.'],
   ],

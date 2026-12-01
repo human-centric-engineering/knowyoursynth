@@ -75,7 +75,7 @@
       },
       {
         "title": "Envelope and envelope-depth CV inputs",
-        "text": "The ATTACK, DECAY and SUSTAIN inputs of both envelopes and ADS CTRL are not modelled. A cable can be drawn to them but does nothing. The knobs themselves work."
+        "text": "ADS 1’s DECAY input works: it adds to the knob, lengthening the loudness envelope’s decay and release. The ATTACK and SUSTAIN inputs of both envelopes, ADS 2’s DECAY input and ADS CTRL are not modelled. A cable can be drawn to them but does nothing. The knobs themselves work."
       },
       {
         "title": "VCO 2 OUT return",

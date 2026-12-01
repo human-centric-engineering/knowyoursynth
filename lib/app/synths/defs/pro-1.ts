@@ -424,7 +424,7 @@ knob('lfo.rate', 470, 524, {
   label: 'FREQUENCY',
   module: 'lfo',
   fmt: (v) => fmtHz(lfoHz(v)),
-  help: 'Speed of the LFO, from one cycle every 12 seconds up to 30 Hz. It is also the clock for REPEAT.',
+  help: 'Speed of the LFO, from one cycle every 12 seconds up to 30 Hz. It is also the clock for REPEAT and the arpeggiator: one note per cycle.',
 });
 slide('lfo.saw', 576, 510, {
   kind: 'bool',
@@ -454,7 +454,7 @@ decor.push(
 );
 text(646, 562, 'SHAPE', 11);
 
-// ── Sequencer / Arp (on the panel, not modelled) ─────────────────────────
+// ── Sequencer (on the panel, not modelled) / Arp ─────────────────────────
 slide('seq.select', 832, 514, {
   kind: 'enum',
   options: [
@@ -491,7 +491,7 @@ slide('arp.mode', 1018, 514, {
   def: 'off',
   module: 'mode',
   label: 'Arpeggiator',
-  help: 'On the hardware this steps through held notes at the LFO rate. It is not modelled here.',
+  help: 'Plays the keys you hold one after another, one note per cycle of the LFO, so the LFO FREQUENCY knob sets its speed. UP climbs from the lowest key to the highest and starts again; UP/DOWN climbs and then comes back down. OFF plays the keys as usual.',
 });
 ends(1018, 514, 'UP', 'UP/DOWN');
 text(1036, 518, 'OFF', 9, { anchor: 'start' });
@@ -805,7 +805,7 @@ const areas: Area[] = [
     module: 'mode',
     keywords: 'arpeggio up down',
     rects: [{ x: 966, y: 440, w: 104, h: 156 }],
-    help: 'On the hardware this steps through the keys you hold, at the LFO rate. It is not modelled in this app.',
+    help: 'Steps through the keys you hold, one note per cycle of the LFO: the LFO FREQUENCY knob is its speed. UP plays them from the lowest up, UP/DOWN up and back down.',
   },
   {
     id: 'mode',
@@ -919,6 +919,7 @@ function toEngine(v: ControlValues, ctx: EngineContext): EngineParams {
     });
   });
   const extPatched = !!ctx.patched['j.ext'];
+  const arpMode = String(v['arp.mode']);
   const noiseExt = level10(num(v, 'mix.noise'), extPatched ? 1 : 0.8);
   return {
     osc,
@@ -965,6 +966,23 @@ function toEngine(v: ControlValues, ctx: EngineContext): EngineParams {
     sh: { rate: 5, glide: 0 },
     slew: { time: 0.1 },
     att: [1, 1],
+    // With ARP on, the one voice goes into the poly wrapper so the engine's arpeggiator can play it, one note per LFO
+    // cycle: the engine steps in sixteenths, so the tempo whose sixteenth is one cycle. With it off the voice stays bare,
+    // as it always was, so every sound that leaves ARP off renders exactly as before (the wrapper's output stage is not
+    // the bare voice's). Switching ARP over stops a held note.
+    ...(arpMode === 'off'
+      ? {}
+      : {
+          poly: { voices: 1, stack: 1, mono: true },
+          arp: {
+            on: true,
+            bpm: lfoHz(num(v, 'lfo.rate')) * 15,
+            gate: 0.5,
+            mode: arpMode === 'updown' ? ('updown' as const) : ('up' as const),
+            octaves: 1,
+            hold: false,
+          },
+        }),
     tune: 0,
     volume: level10(num(v, 'out.volume'), 1),
   };

@@ -159,7 +159,7 @@ slide('lfo.pulse', 712, 510, { kind: 'bool', def: false, module: 'lfo', label: '
 decor.push({ t: 'wave', x: 576, y: 470, size: 10, shape: 'saw' }, { t: 'wave', x: 646, y: 470, size: 10, shape: 'tri' }, { t: 'wave', x: 712, y: 470, size: 10, shape: 'sq' });
 text(646, 562, 'SHAPE', 11);
 
-// ── Sequencer / Arp (on the panel, not modelled) ─────────────────────────
+// ── Sequencer (on the panel, not modelled) / Arp ─────────────────────────
 slide('seq.select', 832, 514, {
   kind: 'enum', options: [{ v: 'seq1', label: 'SEQ 1' }, { v: 'off', label: 'OFF' }, { v: 'seq2', label: 'SEQ 2' }], def: 'off', module: 'mode', label: 'Sequencer select',
   help: 'On the hardware this picks one of two 64-note sequences. It is not modelled here: use the riff player under the keyboard instead.',
@@ -173,7 +173,7 @@ slide('seq.transport', 906, 514, {
 ends(906, 514, 'RECORD', 'PLAY');
 slide('arp.mode', 1018, 514, {
   kind: 'enum', options: [{ v: 'up', label: 'UP' }, { v: 'off', label: 'OFF' }, { v: 'updown', label: 'UP/DOWN' }], def: 'off', module: 'mode', label: 'Arpeggiator',
-  help: 'On the hardware this steps through held notes at the LFO rate. It is not modelled here.',
+  help: 'Plays the keys you hold one after another, one note per cycle of the LFO, so the LFO FREQUENCY knob sets its speed. UP climbs from the lowest key to the highest and starts again; UP/DOWN climbs and then comes back down. OFF plays the keys as usual.',
 });
 ends(1018, 514, 'UP', 'UP/DOWN');
 text(1036, 518, 'OFF', 9, { anchor: 'start' });
@@ -279,7 +279,7 @@ const areas = [
     help: 'On the hardware this records and plays two 64-note sequences at the LFO rate. It is not modelled in this app: use the riff player under the keyboard instead.' },
   { id: 'arp', label: 'Arpeggiator', module: 'mode', keywords: 'arpeggio up down',
     rects: [{ x: 966, y: 440, w: 104, h: 156 }],
-    help: 'On the hardware this steps through the keys you hold, at the LFO rate. It is not modelled in this app.' },
+    help: 'Steps through the keys you hold, one note per cycle of the LFO: the LFO FREQUENCY knob is its speed. UP plays them from the lowest up, UP/DOWN up and back down.' },
   { id: 'mode', label: 'Mode', module: 'mode', keywords: 'retrigger legato repeat drone poly',
     rects: [{ x: 1082, y: 440, w: 324, h: 156 }],
     help: 'How key presses fire the envelopes. RETRIG restarts them on every key press, REPEAT re-fires them at the LFO rate while a key is held, and DRONE holds the note on with no key pressed.' },
@@ -346,6 +346,7 @@ function toEngine(v, ctx) {
     });
   });
   const extPatched = !!ctx.patched['j.ext'];
+  const arpMode = String(v['arp.mode']);
   const noiseExt = level10(v['mix.noise'], extPatched ? 1 : 0.8);
   return {
     osc,
@@ -366,6 +367,12 @@ function toEngine(v, ctx) {
     normals: {},
     od: { on: false }, delay: { on: false },
     sh: { rate: 5, glide: 0 }, slew: { time: 0.1 }, att: [1, 1],
+    // With ARP on, the one voice goes into the poly wrapper so the engine's arpeggiator can play it, one note per LFO
+    // cycle (the engine steps in sixteenths). With it off the voice stays bare, so ARP-off sounds render as before.
+    ...(arpMode === 'off' ? {} : {
+      poly: { voices: 1, stack: 1, mono: true },
+      arp: { on: true, bpm: lfoHz(v['lfo.rate']) * 15, gate: 0.5, mode: arpMode === 'updown' ? 'updown' : 'up', octaves: 1, hold: false },
+    }),
     tune: 0,
     volume: level10(v['out.volume'], 1),
   };
