@@ -2078,6 +2078,12 @@ export interface PolyParams {
    * are then ignored). With `mono`, a new key moves the whole chord.
    */
   chord?: number[];
+  /**
+   * Notes keep sounding after their keys are let go, as with a sustain pedal (the Jupiters' HOLD with the arpeggio
+   * off), until `hold` is turned off; a held key struck again plays afresh. With `layer.split` it holds the keys from
+   * the split up, and `layer.hold` the keys below it. The arpeggiator's own latch is `arp.hold`.
+   */
+  hold?: boolean;
 }
 
 /** How many voices one note takes in `poly`: its chord's length (up to `voices`), or `stack`; at least one. */
@@ -2097,6 +2103,11 @@ export interface ArpParams {
   mode: ArpMode;
   octaves: number;
   hold: boolean;
+  /**
+   * With `layer.split`, only the keys below the split are arpeggiated, and keys from the split up play as usual (the
+   * Jupiter-8's split, where the arpeggio plays the lower section). Without a split it does nothing.
+   */
+  below?: boolean;
 }
 
 /** One effects slot: an algorithm with its parameters in display units, or empty. */
@@ -2171,6 +2182,14 @@ export type LayerParams = Omit<
    * split keyboard do, and the meter follows the side of the last key played.
    */
   split?: number;
+  /**
+   * With `split`: how many of `poly.voices` the keys below the split may take (the Jupiter-6's SPLIT-1, four of six);
+   * the keys from the split up take the rest, and neither side steals from the other. Each side keeps at least one
+   * note. Absent, the two sides share every voice.
+   */
+  voices?: number;
+  /** With `split`: holds the notes of the keys below the split, as `poly.hold` does those from it up. */
+  hold?: boolean;
 };
 
 /** Signal `velp`: each note's velocity, decaying from its key to nothing (the CS-80's key timing pulse). */
