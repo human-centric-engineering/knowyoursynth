@@ -477,6 +477,25 @@ describe('SynthPage layout', () => {
     expect(button('Zoom in').closest('.kys-rail')).toHaveClass('is-foot');
   });
 
+  it("prints the rails in the case's own ink where the theme gives one (the SH-5's light lettering on its black case)", () => {
+    if (!def) throw new Error('model-d is not registered');
+    const theme = def.theme;
+    def.theme = { ...theme, caseInk: '#dcdcd6' };
+    try {
+      page();
+      const head = screen.getByRole('group', { name: 'Layers over the panel' }).parentElement;
+      const foot = screen.getByRole('group', { name: 'Panel settings' }).parentElement;
+      for (const rail of [head, foot])
+        expect(rail?.style.getPropertyValue('--rail-print')).toBe('#dcdcd6');
+      // the outline drawing keeps its own ink
+      fireEvent.click(setting('Outline'));
+      for (const rail of [head, foot])
+        expect(rail?.style.getPropertyValue('--rail-print')).toBe(INK);
+    } finally {
+      def.theme = theme;
+    }
+  });
+
   it("draws the panel's rails in its faceplate's colour and ink, and in the outline's paper and ink", () => {
     if (!def) throw new Error('model-d is not registered');
     page();

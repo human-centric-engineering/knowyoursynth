@@ -52,6 +52,16 @@ describe('SocialCard with a panel', () => {
     expect(out).toContain(theme.ink);
   });
 
+  it('letters a case of another colour from its plates in the case ink, with a panel and without', () => {
+    const cased = { ...theme, caseInk: '#dcdcd6' };
+    for (const p of [panel, null]) {
+      const out = card({ theme: cased, panel: p });
+      expect(out).toContain('color:#dcdcd6');
+      expect(out).not.toContain(`color:${theme.ink}`);
+    }
+    expect(card({ theme: cased, panel: null })).toContain('2px solid #dcdcd6');
+  });
+
   it('lets a long name give way, with an ellipsis, and never the byline', () => {
     const out = card({ name: 'A very long name indeed', author: 'abcdefghijklmnopqrstuvwx' });
     const name = /<div style="([^"]*)">A very long name indeed<\/div>/.exec(out)?.[1];
