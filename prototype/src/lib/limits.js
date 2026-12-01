@@ -29,7 +29,6 @@ export const LIMITS = {
   neutron: {
     intro: 'The whole voice is modelled, including the overdrive and the analogue-style delay, plus the patch bay’s attenuators, summer, inverter, slew and sample-and-hold.',
     items: [
-      ['SHAPE 1 and SHAPE 2 inputs', 'Voltage control of each oscillator’s waveshape is not modelled. A cable into either jack can be drawn but has no audible effect; the SHAPE knobs themselves work.'],
       ['LFO SHAPE input', 'Voltage control of the LFO’s shape morph is not modelled. The LFO SHAPE knob works.'],
       ['ASSIGN output', 'On the hardware this is assignable over MIDI. Here it always carries the keyboard pitch.'],
     ],
