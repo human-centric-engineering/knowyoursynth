@@ -68,6 +68,40 @@ const tweakBadges = (p: Preset): string[] => [...new Set(p.tweaks.map((t) => t.i
 /** How far the card stands off the sections it is beside, in px. */
 const GAP = 16;
 
+/**
+ * How long the Inspector's subject has to stay the same before the card moves off it, in ms: long enough that a pointer
+ * crossing the panel, on its way to the card or elsewhere, does not send it across the screen (t-369).
+ */
+export const INSPECT_DWELL_MS = 350;
+
+/** A box on screen, as `getBoundingClientRect` gives one. */
+export interface ScreenBox {
+  left: number;
+  top: number;
+  right: number;
+  bottom: number;
+}
+
+/** How much of the targets lies within `GAP` of the card, in square px. */
+const covered = (card: ScreenBox, targets: readonly ScreenBox[]) =>
+  targets.reduce((sum, t) => {
+    const w = Math.min(card.right + GAP, t.right) - Math.max(card.left - GAP, t.left);
+    const h = Math.min(card.bottom + GAP, t.bottom) - Math.max(card.top - GAP, t.top);
+    return w > 0 && h > 0 ? sum + w * h : sum;
+  }, 0);
+
+/**
+ * Whether the docked Inspector card should cross to the other side of a screen `vw` wide to keep off what it explains
+ * (`targets`): only when it is over some of it, and the same card docked on the other side, its mirror image, would be
+ * over less. Otherwise it stays where it is, so it does not follow the pointer around (t-369).
+ */
+export function crossesOver(card: ScreenBox, targets: readonly ScreenBox[], vw: number): boolean {
+  const here = covered(card, targets);
+  if (here === 0) return false;
+  const there = { ...card, left: vw - card.right, right: vw - card.left };
+  return covered(there, targets) < here;
+}
+
 /** How close a dragged card may come to the screen's edges, in px. */
 const EDGE = 8;
 /** How much of a dragged card stays on screen at the bottom: the header and a little of the body, in px. */
@@ -177,6 +211,10 @@ export function LessonCard({
   const [pinned, setPinned] = useState(false);
   // Where the card stands beside the step's sections, and the side ⇆ would dock it on; `null` while docked.
   const [beside, setBeside] = useState<{ x: number; dock: 'left' | 'right' } | null>(null);
+  // As the Inspector, crossed to the other side of the panel to keep off what it explains (t-369).
+  const [away, setAway] = useState(false);
+  // The pointer is on the card: it is being read or used, so it stays put.
+  const pointerIn = useRef(false);
   const n = preset?.steps.length ?? 0;
   const starting = !!preset && step === START_STEP;
   const current = preset && step != null && !starting ? preset.steps[step] : undefined;
@@ -297,8 +335,47 @@ export function LessonCard({
     };
   }, [placing, areaKey, sizeW]);
   const besideX = placing ? (beside?.x ?? null) : null;
+
+  // As the Inspector, docked and left to place itself, the card keeps off what it explains: when the section being
+  // looked at (`data-inspect-target`, drawn by `InspectTargetLayer`) is under it, it crosses to the other side, if it
+  // would be over less of it there. Otherwise it stays where it is, rather than following the pointer about. Measured
+  // once the subject has stayed the same a moment, and not while the pointer is on the card (t-369).
+  const inspecting = section === 'inspector' && !pinned && pos == null;
+  const subject = useStore(focusStore, (f) => (f ? `${f.kind}:${f.id}` : ''));
+  useEffect(() => {
+    if (!inspecting || !subject) return undefined;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const check = () => {
+      const el = ref.current;
+      if (!el || pointerIn.current) return;
+      // Not while the panel is turned away for the routing view: what it draws is still laid out, unseen.
+      const targets = [...document.querySelectorAll('[data-inspect-target]')]
+        .filter((r) => !r.closest('.is-away'))
+        .map((r) => r.getBoundingClientRect());
+      if (crossesOver(el.getBoundingClientRect(), targets, window.innerWidth)) setAway((a) => !a);
+    };
+    const later = () => {
+      clearTimeout(timer);
+      timer = setTimeout(check, INSPECT_DWELL_MS);
+    };
+    // Scrolling the card's own text moves nothing it keeps off.
+    const onScroll = (e: Event) => {
+      if (e.target instanceof Node && ref.current?.contains(e.target)) return;
+      later();
+    };
+    later();
+    window.addEventListener('resize', later);
+    window.addEventListener('scroll', onScroll, true);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('resize', later);
+      window.removeEventListener('scroll', onScroll, true);
+    };
+  }, [inspecting, subject]);
+  const shownSide = inspecting && away ? (side === 'right' ? 'left' : 'right') : side;
+
   // Where ⇆ sends the card: beside the sections, the side away from them; docked, the other side.
-  const dockTo = besideX != null && beside ? beside.dock : side === 'right' ? 'left' : 'right';
+  const dockTo = besideX != null && beside ? beside.dock : shownSide === 'right' ? 'left' : 'right';
 
   // Closed from inside (Escape or ×), focus goes back to what opened the card rather than dropping to the page. The
   // opener is whatever focus last came into the card from, so a section switched from the bar is the one returned to.
@@ -725,7 +802,7 @@ export function LessonCard({
     <aside
       ref={ref}
       className={`kys-card ${lesson ? 'is-faced' : ''}`}
-      data-side={side}
+      data-side={shownSide}
       data-detached={pos ? '' : undefined}
       data-beside={besideX != null ? '' : undefined}
       style={{
@@ -741,6 +818,12 @@ export function LessonCard({
       }}
       aria-labelledby="kys-card-h"
       data-testid="lesson-card"
+      onPointerEnter={() => {
+        pointerIn.current = true;
+      }}
+      onPointerLeave={() => {
+        pointerIn.current = false;
+      }}
     >
       <header
         className={`kys-card-head ${lesson ? 'kys-face' : ''}`}

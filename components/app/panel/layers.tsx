@@ -16,10 +16,10 @@ import {
   mapStore,
   useStore,
 } from '@/components/app/synth/stores';
-import type { ItemFocus, MapCellState } from '@/components/app/synth/stores';
+import type { Focus, ItemFocus, MapCellState } from '@/components/app/synth/stores';
 import { panelCells } from '@/lib/app/synths/lib/cells';
 import { moduleOf } from '@/lib/app/synths/lib/modules';
-import { areaMap, areaPath, rectsPath } from '@/lib/app/synths/lib/areas';
+import { areaMap, areaOf, areaPath, rectsPath } from '@/lib/app/synths/lib/areas';
 import {
   controlMap,
   controlReach,
@@ -209,6 +209,58 @@ export function LessonAreaLayer({ def, quiet = false }: { def: SynthDef; quiet?:
           </g>
         );
       })}
+    </g>
+  );
+}
+
+/** Half the side of the box taken for a control or jack outside every section, in panel units: about a knob's reach. */
+const ITEM_HALF = 32;
+
+/**
+ * Where on the panel is what is being inspected, in panel units: the section a control, jack or cable's jacks are in,
+ * or a box around one outside every section; a section, its own rects; a mark, its rect. The section rather than the
+ * item, because the item is read in its section's company: the card keeps off the part of the panel being looked at
+ * (t-369).
+ */
+export function inspectRects(def: SynthDef, f: Focus | null): ViewRect[] {
+  if (!f) return [];
+  if (f.kind === 'area') return areaMap(def)[f.id]?.rects ?? [];
+  if (f.kind === 'mark') {
+    const m = def.marks?.find((k) => k.id === f.id);
+    return m ? [m.rect] : [];
+  }
+  const cm = controlMap(def);
+  const jm = jackMap(def);
+  const ats =
+    f.kind === 'cable' ? [jm[f.from], jm[f.to]] : [f.kind === 'control' ? cm[f.id] : jm[f.id]];
+  const seen = new Set<string>();
+  const out: ViewRect[] = [];
+  for (const at of ats) {
+    if (!at) continue;
+    const a = areaOf(def, at);
+    if (!a) {
+      out.push({ x: at.x - ITEM_HALF, y: at.y - ITEM_HALF, w: 2 * ITEM_HALF, h: 2 * ITEM_HALF });
+    } else if (!seen.has(a.id)) {
+      seen.add(a.id);
+      out.push(...a.rects);
+    }
+  }
+  return out;
+}
+
+/**
+ * What the Inspector is explaining, drawn unseen (`data-inspect-target`), so the card over the panel can measure where
+ * it is on screen and keep off it (t-369). Nothing here takes the pointer or shows.
+ */
+export function InspectTargetLayer({ def }: { def: SynthDef }) {
+  const f = useStore(focusStore);
+  const rects = inspectRects(def, f);
+  if (rects.length === 0) return null;
+  return (
+    <g pointerEvents="none" data-testid="inspect-target">
+      {rects.map((r, i) => (
+        <rect key={i} data-inspect-target="" x={r.x} y={r.y} width={r.w} height={r.h} fill="none" />
+      ))}
     </g>
   );
 }

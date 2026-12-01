@@ -43,6 +43,7 @@ import { controlMap, faceView, isShown } from '@/lib/app/synths/lib/patch';
 import { rebase } from '@/lib/app/sequencer/lanes';
 import {
   AreaLayer,
+  InspectTargetLayer,
   LessonAreaLayer,
   DimLayer,
   DoorRings,
@@ -576,6 +577,7 @@ export function SynthPanel({
         <Leds decor={decor} ctx={ctx} values={values} />
         {heatOn && !areasOn && <HeatLayer def={shown} values={values} outline={outline} />}
         <LessonAreaLayer def={shown} quiet={areasOn} />
+        <InspectTargetLayer def={shown} />
         {/* under the controls, so a control inside a mark (the 960 CLOCK's rocker) keeps its own card */}
         {def.marks?.map((m) => (
           <Mark key={m.id} m={m} />

@@ -8,12 +8,13 @@
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { LessonCard } from '@/components/app/synth/lesson-card';
+import { INSPECT_DWELL_MS, LessonCard, crossesOver } from '@/components/app/synth/lesson-card';
 import { faceRoles } from '@/components/app/synth/face-roles';
 import { INK, PAPER } from '@/components/app/panel/parts';
 import { stepBadges } from '@/lib/app/synths/lib/history';
 import {
   badgeStore,
+  focusStore,
   highlightStore,
   lessonAreaStore,
   moveStore,
@@ -856,5 +857,212 @@ describe("LessonCard beside the step's sections (t-297)", () => {
     card.getBoundingClientRect = () => new DOMRect(960, 100, 400, 500);
     page.style.setProperty('--kys-strip-h', '200px');
     await waitFor(() => expect(card.style.left).toBe('516px'));
+  });
+});
+
+describe('crossesOver (t-369)', () => {
+  // A docked card 400 wide on the right of a 1400 screen; its mirror image is at 40..440.
+  const card = { left: 960, top: 300, right: 1360, bottom: 800 };
+  const box = (left: number, right: number, top = 400, bottom = 600) => ({
+    left,
+    top,
+    right,
+    bottom,
+  });
+
+  it('stays when it is over none of the targets, though they are close by on the other side', () => {
+    expect(crossesOver(card, [box(100, 300)], 1400)).toBe(false);
+    expect(crossesOver(card, [], 1400)).toBe(false);
+  });
+
+  it('crosses when it is over a target and would be over less of it on the other side', () => {
+    expect(crossesOver(card, [box(1000, 1200)], 1400)).toBe(true);
+    expect(crossesOver(card, [box(500, 1100)], 1400)).toBe(true);
+  });
+
+  it('counts a target within the gap as under it', () => {
+    expect(crossesOver(card, [box(900, 950)], 1400)).toBe(true);
+  });
+
+  it('stays when it would be over as much or more on the other side', () => {
+    expect(crossesOver(card, [box(0, 1400)], 1400)).toBe(false);
+    expect(crossesOver(card, [box(1300, 1400), box(0, 400)], 1400)).toBe(false);
+  });
+
+  it('counts only what is level with it', () => {
+    expect(crossesOver(card, [box(1000, 1200, 0, 200)], 1400)).toBe(false);
+  });
+});
+
+describe('LessonCard as the Inspector keeps off what it explains (t-369)', () => {
+  let targets: HTMLElement[] = [];
+  // What `InspectTargetLayer` draws, at a screen span level with the card (happy-dom lays nothing out).
+  const inspected = (left: number, right: number) => {
+    const el = document.createElement('div');
+    el.setAttribute('data-inspect-target', '');
+    el.getBoundingClientRect = () => new DOMRect(left, 400, right - left, 200);
+    document.body.appendChild(el);
+    targets.push(el);
+    return el;
+  };
+  const look = (id = 'filter.cutoff') =>
+    act(() => focusStore.set({ kind: 'control', id, x: 0, y: 0, tip: true }));
+  const wait = (ms = INSPECT_DWELL_MS) => {
+    act(() => {
+      vi.advanceTimersByTime(ms);
+    });
+  };
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+  afterEach(() => {
+    act(() => focusStore.set(null));
+    targets.forEach((el) => el.remove());
+    targets = [];
+    cleanup();
+    vi.useRealTimers();
+  });
+
+  function open(section: 'inspector' | 'fx' = 'inspector') {
+    const onSide = vi.fn();
+    render(
+      <LessonCard
+        def={def}
+        preset={null}
+        step={null}
+        onStep={vi.fn()}
+        section={section}
+        onClose={vi.fn()}
+        side="right"
+        onSide={onSide}
+        inspector={<p>inspector</p>}
+        effects={<p>rack</p>}
+      />
+    );
+    const card = screen.getByTestId('lesson-card');
+    // Docked 400 wide, on whichever side it is shown on.
+    card.getBoundingClientRect = () =>
+      card.getAttribute('data-side') === 'left'
+        ? new DOMRect(40, 300, 400, 500)
+        : new DOMRect(960, 300, 400, 500);
+    return { card, onSide };
+  }
+
+  it('crosses to the other side once the section under it has been looked at a moment', () => {
+    const { card } = open();
+    inspected(1000, 1200);
+    look();
+    wait(INSPECT_DWELL_MS - 1);
+    expect(card).toHaveAttribute('data-side', 'right');
+    wait(1);
+    expect(card).toHaveAttribute('data-side', 'left');
+  });
+
+  it('stays where it is for a section it is not over, and does not come back when the next one is clear', () => {
+    const { card } = open();
+    const far = inspected(100, 300);
+    look();
+    wait();
+    expect(card).toHaveAttribute('data-side', 'right');
+
+    far.getBoundingClientRect = () => new DOMRect(1000, 400, 200, 200);
+    look('filter.emphasis');
+    wait();
+    expect(card).toHaveAttribute('data-side', 'left');
+
+    far.getBoundingClientRect = () => new DOMRect(1000, 400, 200, 200);
+    look('filter.cutoff');
+    wait();
+    expect(card).toHaveAttribute('data-side', 'left');
+  });
+
+  it('does not move for a subject the pointer only passes over', () => {
+    const { card } = open();
+    inspected(1000, 1200);
+    look();
+    wait(INSPECT_DWELL_MS / 2);
+    act(() => focusStore.set(null));
+    wait(INSPECT_DWELL_MS * 2);
+    expect(card).toHaveAttribute('data-side', 'right');
+  });
+
+  it('does not move while the pointer is on the card', () => {
+    const { card } = open();
+    inspected(1000, 1200);
+    fireEvent.pointerEnter(card);
+    look();
+    wait();
+    expect(card).toHaveAttribute('data-side', 'right');
+
+    fireEvent.pointerLeave(card);
+    look('filter.emphasis');
+    wait();
+    expect(card).toHaveAttribute('data-side', 'left');
+  });
+
+  it('docks from ⇆ on the side it was not crossed to, and then stays there', () => {
+    const { card, onSide } = open();
+    inspected(1000, 1200);
+    look();
+    wait();
+    expect(card).toHaveAttribute('data-side', 'left');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Move the card to the right' }));
+    expect(onSide).not.toHaveBeenCalled();
+    expect(card).toHaveAttribute('data-side', 'right');
+
+    look('filter.emphasis');
+    wait();
+    expect(card).toHaveAttribute('data-side', 'right');
+  });
+
+  it('stays where it is dragged to', () => {
+    const { card } = open();
+    const head = card.querySelector('header');
+    if (!head) throw new Error('no header');
+    fireEvent.pointerDown(head, { pointerId: 1, button: 0, clientX: 1000, clientY: 320 });
+    fireEvent.pointerMove(head, { pointerId: 1, clientX: 1010, clientY: 330 });
+    fireEvent.pointerUp(head, { pointerId: 1, clientX: 1010, clientY: 330 });
+    inspected(1000, 1200);
+    look();
+    wait();
+    expect(card).toHaveAttribute('data-side', 'right');
+    expect(card).toHaveAttribute('data-detached');
+  });
+
+  it('measures again when the window changes size', () => {
+    const { card } = open();
+    const t = inspected(100, 300);
+    look();
+    wait();
+    expect(card).toHaveAttribute('data-side', 'right');
+
+    t.getBoundingClientRect = () => new DOMRect(1000, 400, 200, 200);
+    act(() => {
+      window.dispatchEvent(new Event('resize'));
+    });
+    wait();
+    expect(card).toHaveAttribute('data-side', 'left');
+  });
+
+  it('ignores what is drawn on a panel turned away for the routing view', () => {
+    const { card } = open();
+    const away = document.createElement('div');
+    away.className = 'is-away';
+    document.body.appendChild(away);
+    targets.push(away);
+    away.appendChild(inspected(1000, 1200));
+    look();
+    wait();
+    expect(card).toHaveAttribute('data-side', 'right');
+  });
+
+  it('leaves the effects where they are docked', () => {
+    const { card } = open('fx');
+    inspected(1000, 1200);
+    look();
+    wait();
+    expect(card).toHaveAttribute('data-side', 'right');
   });
 });
