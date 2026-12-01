@@ -51,7 +51,7 @@
       },
       {
         "title": "The circuit is approximated",
-        "text": "Donner’s manual does not give the filter’s slope or circuit, the envelope times, or the order of the effects. Here the filter is the app’s diode ladder, as on a 303, and the envelope times, accent sweep and cutoff range follow the app’s TB-303-style voices, since reviewers find the B1’s filter close to a 303’s. The saturation is the app’s generic overdrive. The B1’s delay is digital and tape-style by reviewers’ accounts, up to about half a second; here it is the app’s clean delay over the same range. Saturation comes before the delay, as the panel is laid out."
+        "text": "Donner’s manual does not give the filter’s slope or circuit, the envelope times, or the order of the effects. Here the filter is the app’s diode ladder, as on a 303, and the envelope times, accent sweep and cutoff range follow the app’s TB-303-style voices (the CUT OFF sweep raised a third of an octave, as theirs is, for the diode’s early roll-off), since reviewers find the B1’s filter close to a 303’s. The saturation is the app’s generic overdrive. The B1’s delay is digital and tape-style by reviewers’ accounts, up to about half a second; here it is the app’s clean delay over the same range. Saturation comes before the delay, as the panel is laid out."
       }
     ]
   }

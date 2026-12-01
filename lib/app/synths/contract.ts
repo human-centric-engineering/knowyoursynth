@@ -1827,8 +1827,8 @@ export type EnvSignal = 'env1' | 'env2' | 'env1v' | 'env2v';
  * `'diode'` is the TB-303's diode ladder: four stages that each load the one before, so its resonance peaks softer
  * and takes more of the bass than the transistor ladder's, and it starts rolling off well below the cutoff. It is
  * low-pass only: `vcf1` and `vcf2` both carry the low-pass, whatever `mode` and `mode2` say. It ignores `poles`,
- * `hpPoles` and the band-pass and high-pass inputs, as it ignores `morph`. The resonant peak sits on the cutoff and
- * `res` ≥ 1 self-oscillates, as the ladder's does.
+ * `hpPoles` and the band-pass and high-pass inputs, as it ignores `morph`. The resonant peak sits on the cutoff, and it
+ * self-oscillates from just under `res` 1 (about 0.98), as the ladder does.
  */
 export interface FilterParams {
   type: 'ladder' | 'svf' | 'diode';

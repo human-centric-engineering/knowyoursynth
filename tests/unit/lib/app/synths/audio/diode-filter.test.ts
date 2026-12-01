@@ -86,7 +86,7 @@ describe("diode ladder filter (the TB-303's)", () => {
     // Act: the 4th harmonic (440 Hz, an octave under the cutoff) against the fundamental
     const below = (o: Float32Array) => power(o, 440) / power(o, 110);
 
-    // Assert: the diode has already taken it down well over 3 dB more than the ladder has
+    // Assert: the diode has already taken it down over 3 dB more than the ladder has
     expect(allFinite(diode)).toBe(true);
     expect(below(ladder)).toBeGreaterThan(below(diode) * 2);
   });
@@ -103,7 +103,7 @@ describe("diode ladder filter (the TB-303's)", () => {
     expect(peak(ladder)).toBeGreaterThan(peak(diode) * 10);
   });
 
-  it('self-oscillates at res 1, and not below', () => {
+  it('self-oscillates at res 1, and not at 0.9', () => {
     // Arrange + Act: the filter with nothing into it
     const on = ringing(1);
     const off = ringing(0.9);

@@ -3179,7 +3179,8 @@ function createVoice(
             B3 = (gd * B2) / d3,
             d4 = 1 + 2 * gd - gd * b3,
             G = (gd * B3) / d4;
-          // the resonance takes the passband down by 1 + k; this gives most of it back
+          // the resonance takes the passband down by 1 + k; this gives back about a third of it (at res 1, 9 dB down rather
+          // than 25), and the synths' VCA level makes up the rest
           const comp = 1 + rr * 5.4;
           for (let os = 0; os < 2; os++) {
             const x =
