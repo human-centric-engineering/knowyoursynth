@@ -60,14 +60,14 @@ describe.each([
 });
 
 describe('the Inspector on a cable into the Grandmother ENV AMT IN', () => {
-  it('calls it filter envelope depth and says the LFO grows and shrinks the sweep', () => {
+  it('calls it filter envelope depth and says the LFO moves the envelope amount', () => {
     // Arrange + Act: the LFO into the input, with the panel as it starts
     const r = explainCable(grandmother, 'j.lfo_out', 'j.env_amt', grandmother.init, []);
 
-    // Assert: its own kind, not "Utility", and a sentence about the sweep in octaves
+    // Assert: its own kind, not "Utility", and a sentence about the amount in octaves
     expect(r?.modelled).toBe(true);
     expect(r?.kind).toBe('Filter envelope depth');
-    expect(r?.hear).toMatch(/^The envelope's sweep of the filter grows and shrinks/);
+    expect(r?.hear).toMatch(/^The envelope amount rises and falls/);
     expect(r?.hear).toMatch(/octave/);
   });
 });

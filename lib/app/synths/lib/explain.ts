@@ -313,7 +313,7 @@ const UNIT: Record<string, string | undefined> = {
   amp: 'the loudness',
   lfoRate: 'the LFO speed',
   delayTime: 'the delay time',
-  envAmt: 'how far the envelope sweeps the filter',
+  envAmt: 'the envelope amount',
 };
 const LFO_SHAPES: Record<string, string | undefined> = {
   tri: 'triangle',
@@ -763,23 +763,21 @@ const HEAR: Record<string, Record<string, HearFn | undefined> | undefined> = {
   },
   envAmt: {
     lfo: (x) =>
-      `The envelope's sweep of the filter grows and shrinks ${times(x.hz)} (${x.depth}). Notes played as it grows start brighter and pluckier; notes played as it shrinks barely open the filter. Held notes change their sweep as the LFO moves.`,
+      `The envelope amount rises and falls ${times(x.hz)} (${x.depth}), so each note's filter sweep depends on where the LFO is when it is played, and a held note's sweep changes as the LFO moves.`,
     fast: (x) =>
-      `The LFO is at ${fmtHz(x.hz)}, so it shakes the envelope's sweep faster than you can follow: while the envelope is moving, the cutoff gains a rasping edge at the LFO rate. Between notes, when the envelope is at rest, nothing is heard.`,
+      `The LFO is at ${fmtHz(x.hz)}, so it shakes the envelope amount faster than you can follow: the cutoff gains a rasping edge at the LFO rate wherever the envelope is above zero, through the sustain as well, and none between notes.`,
     audio: (x) =>
-      `${cap(x.src)} shakes the envelope's sweep at audio rate (${x.depth} at full level): a rasp on top of each note while its envelope is moving, gone once the envelope settles.`,
+      `${cap(x.src)} shakes the envelope amount at audio rate (${x.depth} at full level): a rasp on top of each note for as long as its envelope is above zero.`,
     noise: (x) =>
-      `Noise jitters the envelope's sweep (${x.depth}), so each filter pluck comes out rough and a little different.`,
+      `Noise jitters the envelope amount (${x.depth}), so each filter sweep comes out rough and a little different.`,
     env: (x) =>
-      x.sign < 0
-        ? `The envelope narrows its own sweep as it rises (by as much as ${x.size}), so the filter opens less than the knob says and the pluck is softened.`
-        : `The envelope widens its own sweep as it rises (by as much as ${x.size}), so the filter opens further and faster: a sharper, snappier pluck.`,
+      `The envelope ${x.sign < 0 ? 'lowers' : 'raises'} its own amount as it rises, by as much as ${x.size}, so the filter moves most at the envelope's peak and much less as it falls away.`,
     gate: (x) =>
-      `While a key is held the envelope sweeps the filter ${x.sign < 0 ? 'less' : 'further'}, by ${x.size}. Every note is the same, so it is like turning the envelope-amount knob ${x.sign < 0 ? 'down' : 'up'}.`,
+      `While a key is held the envelope amount is ${x.sign < 0 ? 'lowered' : 'raised'} by ${x.size}. Every note is the same, so it is like turning the envelope-amount knob ${x.sign < 0 ? 'down' : 'up'}.`,
     kbd: (x) =>
-      `The envelope's sweep follows the keyboard (${x.depth}): ${x.sign < 0 ? 'higher notes get a smaller sweep, so they pluck less' : 'higher notes get a wider sweep, so they pluck harder'}.`,
+      `The envelope amount follows the keyboard (${x.depth}): it is ${x.sign < 0 ? 'lower' : 'higher'} on higher notes.`,
     random: (x) =>
-      `The envelope's sweep moves to ${x.live} (${x.depth}), so some notes pluck hard and others barely open the filter.`,
+      `The envelope amount moves to ${x.live} (${x.depth}), so each step gives the filter a different sweep.`,
   },
   res: {
     lfo: (x) =>
