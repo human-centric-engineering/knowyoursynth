@@ -1242,6 +1242,79 @@
         "on": false
       }
     },
+    "kbd.keyMode=\"dual\"": {
+      "layer": {
+        "att": [1, 1],
+        "delay": { "on": false },
+        "env1": { "a": 0.001, "d": 0.15, "kf": 0, "r": 0.0670820393249937, "s": 0.5 },
+        "env2": { "a": 0.001, "d": 0.15, "kf": 0, "r": 0.0670820393249937, "s": 1 },
+        "ext": { "level": 0 },
+        "filter": {
+          "cutoff": 20000,
+          "envAmt": 0,
+          "envSrc": "env1",
+          "kbd": 0,
+          "mode": "lp",
+          "res": 0,
+          "type": "ladder"
+        },
+        "glide": { "legato": false, "time": 0 },
+        "lfo": { "delay": 0, "keySync": false, "mix": { "sine": 1 }, "rate": 1.4142135623730951 },
+        "lfo2": { "delay": 0, "keySync": false, "mix": { "sine": 1 }, "rate": 6 },
+        "noise": { "color": "white", "level": 0 },
+        "normals": {},
+        "od": { "on": false },
+        "osc": [
+          { "kbd": true, "level": 0.36, "mix": { "saw": 1 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+          { "kbd": true, "level": 0.36, "mix": { "saw": 1 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+        ],
+        "paraphonic": false,
+        "routes": [],
+        "sh": { "glide": 0, "rate": 5 },
+        "slew": { "time": 0.1 },
+        "trig": { "drone": false, "repeat": false, "retrig": true },
+        "tune": 0,
+        "vca": { "bias": 0, "envSrc": "env2", "gain": 0.6415407599947129 }
+      },
+      "poly": { "detune": 0, "mono": false, "stack": 1, "voices": 4 },
+      "vca": { "bias": 0, "envSrc": "env2", "gain": 0.6415407599947129 }
+    },
+    "kbd.keyMode=\"split\"": {
+      "layer": {
+        "att": [1, 1],
+        "delay": { "on": false },
+        "env1": { "a": 0.001, "d": 0.15, "kf": 0, "r": 0.0670820393249937, "s": 0.5 },
+        "env2": { "a": 0.001, "d": 0.15, "kf": 0, "r": 0.0670820393249937, "s": 1 },
+        "ext": { "level": 0 },
+        "filter": {
+          "cutoff": 20000,
+          "envAmt": 0,
+          "envSrc": "env1",
+          "kbd": 0,
+          "mode": "lp",
+          "res": 0,
+          "type": "ladder"
+        },
+        "glide": { "legato": false, "time": 0 },
+        "lfo": { "delay": 0, "keySync": false, "mix": { "sine": 1 }, "rate": 1.4142135623730951 },
+        "lfo2": { "delay": 0, "keySync": false, "mix": { "sine": 1 }, "rate": 6 },
+        "noise": { "color": "white", "level": 0 },
+        "normals": {},
+        "od": { "on": false },
+        "osc": [
+          { "kbd": true, "level": 0.36, "mix": { "saw": 1 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+          { "kbd": true, "level": 0.36, "mix": { "saw": 1 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+        ],
+        "paraphonic": false,
+        "routes": [],
+        "sh": { "glide": 0, "rate": 5 },
+        "slew": { "time": 0.1 },
+        "split": 60,
+        "trig": { "drone": false, "repeat": false, "retrig": true },
+        "tune": 0,
+        "vca": { "bias": 0, "envSrc": "env2", "gain": 0.8553876799929505 }
+      }
+    },
     "bend.vco1=false": {},
     "bend.vco2=false": {},
     "bend.vcf=true": {},
@@ -2070,6 +2143,79 @@
         "mode": "up",
         "octaves": 1,
         "on": false
+      }
+    },
+    "patched:* kbd.keyMode=\"dual\"": {
+      "layer": {
+        "att": [1, 1],
+        "delay": { "on": false },
+        "env1": { "a": 0.001, "d": 0.15, "kf": 0, "r": 0.0670820393249937, "s": 0.5 },
+        "env2": { "a": 0.001, "d": 0.15, "kf": 0, "r": 0.0670820393249937, "s": 1 },
+        "ext": { "level": 0 },
+        "filter": {
+          "cutoff": 20000,
+          "envAmt": 0,
+          "envSrc": "env1",
+          "kbd": 0,
+          "mode": "lp",
+          "res": 0,
+          "type": "ladder"
+        },
+        "glide": { "legato": false, "time": 0 },
+        "lfo": { "delay": 0, "keySync": false, "mix": { "sine": 1 }, "rate": 1.4142135623730951 },
+        "lfo2": { "delay": 0, "keySync": false, "mix": { "sine": 1 }, "rate": 6 },
+        "noise": { "color": "white", "level": 0 },
+        "normals": {},
+        "od": { "on": false },
+        "osc": [
+          { "kbd": true, "level": 0.36, "mix": { "saw": 1 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+          { "kbd": true, "level": 0.36, "mix": { "saw": 1 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+        ],
+        "paraphonic": false,
+        "routes": [],
+        "sh": { "glide": 0, "rate": 5 },
+        "slew": { "time": 0.1 },
+        "trig": { "drone": false, "repeat": false, "retrig": true },
+        "tune": 0,
+        "vca": { "bias": 0, "envSrc": "env2", "gain": 0.6415407599947129 }
+      },
+      "poly": { "detune": 0, "mono": false, "stack": 1, "voices": 4 },
+      "vca": { "bias": 0, "envSrc": "env2", "gain": 0.6415407599947129 }
+    },
+    "patched:* kbd.keyMode=\"split\"": {
+      "layer": {
+        "att": [1, 1],
+        "delay": { "on": false },
+        "env1": { "a": 0.001, "d": 0.15, "kf": 0, "r": 0.0670820393249937, "s": 0.5 },
+        "env2": { "a": 0.001, "d": 0.15, "kf": 0, "r": 0.0670820393249937, "s": 1 },
+        "ext": { "level": 0 },
+        "filter": {
+          "cutoff": 20000,
+          "envAmt": 0,
+          "envSrc": "env1",
+          "kbd": 0,
+          "mode": "lp",
+          "res": 0,
+          "type": "ladder"
+        },
+        "glide": { "legato": false, "time": 0 },
+        "lfo": { "delay": 0, "keySync": false, "mix": { "sine": 1 }, "rate": 1.4142135623730951 },
+        "lfo2": { "delay": 0, "keySync": false, "mix": { "sine": 1 }, "rate": 6 },
+        "noise": { "color": "white", "level": 0 },
+        "normals": {},
+        "od": { "on": false },
+        "osc": [
+          { "kbd": true, "level": 0.36, "mix": { "saw": 1 }, "pw": 0.5, "semi": 0, "syncTo": -1 },
+          { "kbd": true, "level": 0.36, "mix": { "saw": 1 }, "pw": 0.5, "semi": 0, "syncTo": -1 }
+        ],
+        "paraphonic": false,
+        "routes": [],
+        "sh": { "glide": 0, "rate": 5 },
+        "slew": { "time": 0.1 },
+        "split": 60,
+        "trig": { "drone": false, "repeat": false, "retrig": true },
+        "tune": 0,
+        "vca": { "bias": 0, "envSrc": "env2", "gain": 0.8553876799929505 }
       }
     },
     "patched:* bend.vco1=false": {},

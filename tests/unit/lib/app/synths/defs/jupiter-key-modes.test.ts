@@ -1,0 +1,128 @@
+/**
+ * The Jupiter-6's and Jupiter-8's KEY MODE (t-364). Both halves play the one panel (the owner's ruling): WHOLE is the
+ * panel alone; SPLIT puts a copy below middle C as the engine's `layer.split`; DUAL (Jupiter-8) plays both on every
+ * key. BALANCE fades one half, the Jupiter-8's PORTAMENTO UPPER ONLY glides the upper half alone, and the voices are
+ * counted as notes under `layer`.
+ *
+ * @see lib/app/synths/defs/jupiter-8.ts
+ * @see lib/app/synths/defs/jupiter-6.ts
+ */
+import { describe, expect, it } from 'vitest';
+import type { ControlValues, EngineContext } from '@/lib/app/synths/contract';
+import jupiter6 from '@/lib/app/synths/defs/jupiter-6';
+import jupiter8 from '@/lib/app/synths/defs/jupiter-8';
+
+const CTX: EngineContext = { wheel: 0, patched: {} };
+const jp8 = (set: ControlValues = {}) => jupiter8.toEngine({ ...jupiter8.init, ...set }, CTX);
+const jp6 = (set: ControlValues = {}) => jupiter6.toEngine({ ...jupiter6.init, ...set }, CTX);
+
+describe('Jupiter-8 KEY MODE', () => {
+  const whole = jp8();
+  const gain = whole.vca.gain ?? 1;
+
+  it('plays the panel alone at WHOLE, the default, on all eight voices', () => {
+    expect(jupiter8.init['kbd.keyMode']).toBe('whole');
+    expect(whole.layer).toBeUndefined();
+    expect(whole.poly).toMatchObject({ voices: 8, stack: 1 });
+  });
+
+  it('plays the panel on both halves of every key at DUAL, four notes, each half turned down', () => {
+    const p = jp8({ 'kbd.keyMode': 'dual' });
+    expect(p.layer).toBeDefined();
+    expect(p.layer?.split).toBeUndefined();
+    expect(p.poly).toMatchObject({ voices: 4, stack: 1 });
+    expect(p.vca.gain).toBeCloseTo(gain * 0.75, 10);
+    expect(p.layer?.vca.gain).toBeCloseTo(gain * 0.75, 10);
+    // the lower half is the same patch as the upper
+    expect(p.layer?.filter).toEqual(p.filter);
+    expect(p.layer?.osc).toEqual(p.osc);
+  });
+
+  it('splits at middle C at SPLIT, eight notes across the keyboard, both halves at full level', () => {
+    const p = jp8({ 'kbd.keyMode': 'split' });
+    expect(p.layer?.split).toBe(60);
+    expect(p.poly).toMatchObject({ voices: 8, stack: 1 });
+    expect(p.vca.gain).toBeCloseTo(gain, 10);
+    expect(p.layer?.vca.gain).toBeCloseTo(gain, 10);
+  });
+
+  it('keeps the wrapper settings at the top level only', () => {
+    const p = jp8({ 'kbd.keyMode': 'split' });
+    const layer: Record<string, unknown> = { ...p.layer };
+    expect(layer.poly).toBeUndefined();
+    expect(layer.arp).toBeUndefined();
+    expect(layer.volume).toBeUndefined();
+  });
+
+  it('fades the upper half towards LOWER and the lower half towards UPPER with BALANCE', () => {
+    const lowerWay = jp8({ 'kbd.keyMode': 'split', 'out.balance': -2.5 });
+    expect(lowerWay.layer?.vca.gain).toBeCloseTo(gain, 10);
+    expect(lowerWay.vca.gain).toBeCloseTo(gain * 0.5, 10);
+    const upperWay = jp8({ 'kbd.keyMode': 'split', 'out.balance': 5 });
+    expect(upperWay.vca.gain).toBeCloseTo(gain, 10);
+    expect(upperWay.layer?.vca.gain).toBeCloseTo(0, 10);
+  });
+
+  it('leaves WHOLE as it was whatever BALANCE says', () => {
+    expect(jp8({ 'out.balance': 5 })).toEqual(whole);
+  });
+
+  it('glides the upper half alone with PORTAMENTO UPPER ONLY, and both with ON', () => {
+    const upper = jp8({ 'kbd.keyMode': 'split', 'glide.mode': 'upper', 'glide.time': 5 });
+    expect(upper.glide.time).toBeGreaterThan(0);
+    expect(upper.layer?.glide.time).toBe(0);
+    const on = jp8({ 'kbd.keyMode': 'split', 'glide.mode': 'on', 'glide.time': 5 });
+    expect(on.layer?.glide.time).toBe(on.glide.time);
+  });
+
+  it('stacks a half’s four voices with UNISON', () => {
+    expect(jp8({ 'assign.mode': 'unison' }).poly).toMatchObject({ voices: 8, stack: 8 });
+    expect(jp8({ 'kbd.keyMode': 'split', 'assign.mode': 'unison' }).poly).toMatchObject({
+      voices: 8,
+      stack: 4,
+    });
+    expect(jp8({ 'kbd.keyMode': 'dual', 'assign.mode': 'unison' }).poly).toMatchObject({
+      voices: 4,
+      stack: 4,
+    });
+  });
+});
+
+describe('Jupiter-6 KEY MODE', () => {
+  const whole = jp6();
+  const gain = whole.vca.gain ?? 1;
+
+  it('plays the panel alone at WHOLE, the default', () => {
+    expect(jupiter6.init['kbd.keyMode']).toBe('whole');
+    expect(whole.layer).toBeUndefined();
+    expect(whole.poly).toMatchObject({ voices: 6 });
+  });
+
+  it.each(['split1', 'split2'])('splits at middle C at %s, sharing the six voices', (mode) => {
+    const p = jp6({ 'kbd.keyMode': mode });
+    expect(p.layer?.split).toBe(60);
+    expect(p.poly).toMatchObject({ voices: 6, stack: 1 });
+    expect(p.layer?.filter).toEqual(p.filter);
+    expect(p.vca.gain).toBeCloseTo(gain, 10);
+  });
+
+  it('fades one half with BALANCE', () => {
+    const p = jp6({ 'kbd.keyMode': 'split1', 'out.balance': -5 });
+    expect(p.vca.gain).toBeCloseTo(0, 10);
+    expect(p.layer?.vca.gain).toBeCloseTo(gain, 10);
+  });
+
+  it('stacks three a half with SOLO UNISON when split', () => {
+    const solo = { 'voice.solo': true, 'voice.assign': 'unison' };
+    expect(jp6(solo).poly).toMatchObject({ voices: 6, stack: 6, mono: true });
+    expect(jp6({ ...solo, 'kbd.keyMode': 'split1' }).poly).toMatchObject({ voices: 6, stack: 3 });
+  });
+
+  it('reads BALANCE as a level either side of centre', () => {
+    const c = jupiter6.controls.find((x) => x.id === 'out.balance');
+    if (!c || c.kind !== 'cont' || !c.fmt) throw new Error('no BALANCE readout');
+    expect(c.fmt(0)).toBe('centre');
+    expect(c.fmt(-2.5)).toBe('lower 50 %');
+    expect(c.fmt(5)).toBe('upper 100 %');
+  });
+});

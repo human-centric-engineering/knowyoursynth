@@ -391,6 +391,19 @@
       "108 %",
       "120 %"
     ],
+    "out.balance": [
+      "lower 100 %",
+      "lower 80 %",
+      "lower 60 %",
+      "lower 40 %",
+      "lower 20 %",
+      "centre",
+      "upper 20 %",
+      "upper 40 %",
+      "upper 60 %",
+      "upper 80 %",
+      "upper 100 %"
+    ],
     "glide.time": [
       "instant",
       "16 ms/oct",
@@ -1583,6 +1596,10 @@
     "env2.kf=10": {
       "env2": { "a": 0.002, "d": 0.32403703492039304, "kf": 1.2, "r": 0.15, "s": 1 }
     },
+    "out.balance=-5": {},
+    "out.balance=-2.5": {},
+    "out.balance=2.5": {},
+    "out.balance=5": {},
     "glide.time=0": {},
     "glide.time=2.5": {},
     "glide.time=5": {},
@@ -1687,6 +1704,118 @@
         "mode": "up",
         "octaves": 1,
         "on": false
+      }
+    },
+    "kbd.keyMode=\"split1\"": {
+      "layer": {
+        "att": [1, 1],
+        "delay": { "on": false },
+        "env1": { "a": 0.002, "d": 0.32403703492039304, "kf": 0, "r": 0.15, "s": 0.4 },
+        "env2": { "a": 0.002, "d": 0.32403703492039304, "kf": 0, "r": 0.15, "s": 1 },
+        "ext": { "level": 0 },
+        "filter": {
+          "cutoff": 20000,
+          "envAmt": 0,
+          "envSrc": "env1",
+          "kbd": 0,
+          "mode": "lp",
+          "res": 0,
+          "type": "ladder"
+        },
+        "glide": { "legato": false, "time": 0 },
+        "lfo": { "delay": 0, "keySync": false, "mix": { "tri": 1 }, "rate": 2 },
+        "lfo2": {
+          "delay": 0.12282280261157903,
+          "keySync": false,
+          "mix": { "sine": 1 },
+          "rate": 3.548133892335755
+        },
+        "noise": { "color": "white", "level": 0 },
+        "normals": {},
+        "od": { "on": false },
+        "osc": [
+          {
+            "kbd": true,
+            "level": 0.38,
+            "mix": { "pulse": 0, "saw": 1, "tri": 0 },
+            "pw": 0.5,
+            "semi": 0,
+            "syncTo": -1
+          },
+          {
+            "fixedNote": 60,
+            "kbd": true,
+            "level": 0,
+            "mix": { "pulse": 0, "saw": 0, "tri": 0 },
+            "pw": 0.5,
+            "semi": 0,
+            "syncTo": -1
+          }
+        ],
+        "paraphonic": false,
+        "routes": [],
+        "sh": { "glide": 0, "rate": 5 },
+        "slew": { "time": 0.1 },
+        "split": 60,
+        "trig": { "drone": false, "repeat": false, "retrig": true },
+        "tune": 0,
+        "vca": { "bias": 0, "envSrc": "env2", "gain": 0.8604285719968117 }
+      }
+    },
+    "kbd.keyMode=\"split2\"": {
+      "layer": {
+        "att": [1, 1],
+        "delay": { "on": false },
+        "env1": { "a": 0.002, "d": 0.32403703492039304, "kf": 0, "r": 0.15, "s": 0.4 },
+        "env2": { "a": 0.002, "d": 0.32403703492039304, "kf": 0, "r": 0.15, "s": 1 },
+        "ext": { "level": 0 },
+        "filter": {
+          "cutoff": 20000,
+          "envAmt": 0,
+          "envSrc": "env1",
+          "kbd": 0,
+          "mode": "lp",
+          "res": 0,
+          "type": "ladder"
+        },
+        "glide": { "legato": false, "time": 0 },
+        "lfo": { "delay": 0, "keySync": false, "mix": { "tri": 1 }, "rate": 2 },
+        "lfo2": {
+          "delay": 0.12282280261157903,
+          "keySync": false,
+          "mix": { "sine": 1 },
+          "rate": 3.548133892335755
+        },
+        "noise": { "color": "white", "level": 0 },
+        "normals": {},
+        "od": { "on": false },
+        "osc": [
+          {
+            "kbd": true,
+            "level": 0.38,
+            "mix": { "pulse": 0, "saw": 1, "tri": 0 },
+            "pw": 0.5,
+            "semi": 0,
+            "syncTo": -1
+          },
+          {
+            "fixedNote": 60,
+            "kbd": true,
+            "level": 0,
+            "mix": { "pulse": 0, "saw": 0, "tri": 0 },
+            "pw": 0.5,
+            "semi": 0,
+            "syncTo": -1
+          }
+        ],
+        "paraphonic": false,
+        "routes": [],
+        "sh": { "glide": 0, "rate": 5 },
+        "slew": { "time": 0.1 },
+        "split": 60,
+        "trig": { "drone": false, "repeat": false, "retrig": true },
+        "tune": 0,
+        "vca": { "bias": 0, "envSrc": "env2", "gain": 0.8604285719968117 }
       }
     },
     "out.tune=-5": { "tune": -0.5 },
@@ -2816,6 +2945,10 @@
     "patched:* env2.kf=10": {
       "env2": { "a": 0.002, "d": 0.32403703492039304, "kf": 1.2, "r": 0.15, "s": 1 }
     },
+    "patched:* out.balance=-5": {},
+    "patched:* out.balance=-2.5": {},
+    "patched:* out.balance=2.5": {},
+    "patched:* out.balance=5": {},
     "patched:* glide.time=0": {},
     "patched:* glide.time=2.5": {},
     "patched:* glide.time=5": {},
@@ -2920,6 +3053,118 @@
         "mode": "up",
         "octaves": 1,
         "on": false
+      }
+    },
+    "patched:* kbd.keyMode=\"split1\"": {
+      "layer": {
+        "att": [1, 1],
+        "delay": { "on": false },
+        "env1": { "a": 0.002, "d": 0.32403703492039304, "kf": 0, "r": 0.15, "s": 0.4 },
+        "env2": { "a": 0.002, "d": 0.32403703492039304, "kf": 0, "r": 0.15, "s": 1 },
+        "ext": { "level": 0 },
+        "filter": {
+          "cutoff": 20000,
+          "envAmt": 0,
+          "envSrc": "env1",
+          "kbd": 0,
+          "mode": "lp",
+          "res": 0,
+          "type": "ladder"
+        },
+        "glide": { "legato": false, "time": 0 },
+        "lfo": { "delay": 0, "keySync": false, "mix": { "tri": 1 }, "rate": 2 },
+        "lfo2": {
+          "delay": 0.12282280261157903,
+          "keySync": false,
+          "mix": { "sine": 1 },
+          "rate": 3.548133892335755
+        },
+        "noise": { "color": "white", "level": 0 },
+        "normals": {},
+        "od": { "on": false },
+        "osc": [
+          {
+            "kbd": true,
+            "level": 0.38,
+            "mix": { "pulse": 0, "saw": 1, "tri": 0 },
+            "pw": 0.5,
+            "semi": 0,
+            "syncTo": -1
+          },
+          {
+            "fixedNote": 60,
+            "kbd": true,
+            "level": 0,
+            "mix": { "pulse": 0, "saw": 0, "tri": 0 },
+            "pw": 0.5,
+            "semi": 0,
+            "syncTo": -1
+          }
+        ],
+        "paraphonic": false,
+        "routes": [],
+        "sh": { "glide": 0, "rate": 5 },
+        "slew": { "time": 0.1 },
+        "split": 60,
+        "trig": { "drone": false, "repeat": false, "retrig": true },
+        "tune": 0,
+        "vca": { "bias": 0, "envSrc": "env2", "gain": 0.8604285719968117 }
+      }
+    },
+    "patched:* kbd.keyMode=\"split2\"": {
+      "layer": {
+        "att": [1, 1],
+        "delay": { "on": false },
+        "env1": { "a": 0.002, "d": 0.32403703492039304, "kf": 0, "r": 0.15, "s": 0.4 },
+        "env2": { "a": 0.002, "d": 0.32403703492039304, "kf": 0, "r": 0.15, "s": 1 },
+        "ext": { "level": 0 },
+        "filter": {
+          "cutoff": 20000,
+          "envAmt": 0,
+          "envSrc": "env1",
+          "kbd": 0,
+          "mode": "lp",
+          "res": 0,
+          "type": "ladder"
+        },
+        "glide": { "legato": false, "time": 0 },
+        "lfo": { "delay": 0, "keySync": false, "mix": { "tri": 1 }, "rate": 2 },
+        "lfo2": {
+          "delay": 0.12282280261157903,
+          "keySync": false,
+          "mix": { "sine": 1 },
+          "rate": 3.548133892335755
+        },
+        "noise": { "color": "white", "level": 0 },
+        "normals": {},
+        "od": { "on": false },
+        "osc": [
+          {
+            "kbd": true,
+            "level": 0.38,
+            "mix": { "pulse": 0, "saw": 1, "tri": 0 },
+            "pw": 0.5,
+            "semi": 0,
+            "syncTo": -1
+          },
+          {
+            "fixedNote": 60,
+            "kbd": true,
+            "level": 0,
+            "mix": { "pulse": 0, "saw": 0, "tri": 0 },
+            "pw": 0.5,
+            "semi": 0,
+            "syncTo": -1
+          }
+        ],
+        "paraphonic": false,
+        "routes": [],
+        "sh": { "glide": 0, "rate": 5 },
+        "slew": { "time": 0.1 },
+        "split": 60,
+        "trig": { "drone": false, "repeat": false, "retrig": true },
+        "tune": 0,
+        "vca": { "bias": 0, "envSrc": "env2", "gain": 0.8604285719968117 }
       }
     },
     "patched:* out.tune=-5": { "tune": -0.5 },
