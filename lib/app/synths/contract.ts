@@ -1626,6 +1626,9 @@ export interface OscMix {
   macro?: number;
 }
 
+/** The waves `OscParams.waveScan` can crossfade over: the `mix` waves drawn from the oscillator's own phase. */
+export type ScanShape = 'tri' | 'shark' | 'saw' | 'rsaw' | 'pulse' | 'sine' | 'tmod';
+
 /** One oscillator (up to four; the fourth has signal `osc4`, dest `pitch4` and shares `pw2`). */
 export interface OscParams {
   /** 0..1 into the filter. */
@@ -1657,6 +1660,14 @@ export interface OscParams {
   fmLin?: { from: number; depth: number };
   /** One morphing waveform instead of `mix`: 0 triangle → 0.5 saw → 2/3 square → 1 narrow pulse (Kobol). */
   morph?: number;
+  /**
+   * Says what `mix` is: a linear crossfade at position `pos` over `shapes`, so 0 is `shapes[0]` alone, 1.5 is
+   * `shapes[1]` and `shapes[2]` at half each, and so on (the Neutron's SHAPE). The oscillator's wave destination
+   * (`wave1` / `wave2`, oscillators 1 and 2 only) adds to the position, in shapes, clamped to the two ends, and the
+   * crossfade is redrawn there every sample. With nothing routed to either wave destination it is not read: `mix`
+   * plays as given, so it should be the crossfade at `pos`. Other waves in `mix` are left as they are.
+   */
+  waveScan?: { shapes: ScanShape[]; pos: number };
   /** Silent for the second half of each master cycle as well as synced (CAT SYNC MODE A). */
   syncGate?: boolean;
   /** 0..1: the triangle output leans into a ramp (VCS3). */

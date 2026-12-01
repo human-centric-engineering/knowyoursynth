@@ -12,6 +12,7 @@ import type {
   SubharmPress,
   NormalSource,
   OscMix,
+  ScanShape,
   MultiNoiseParams,
   VpmParams,
   OverdriveParams,
@@ -177,6 +178,9 @@ interface VoiceOsc {
   mo: boolean;
   morph: number;
   morphT: number;
+  /** `OscParams.waveScan`: the shapes its `mix` crossfades over and the knob's position, or null. */
+  scan: ScanShape[] | null;
+  scanPos: number;
   sub: number;
   subSt: number;
   syncGate: boolean;
@@ -647,7 +651,10 @@ function createVoice(
   let ovtInOn = false;
   /** Whether anything reaches dests `mWave`, `mTimbre` or `mShape`, so a `mix.macro` oscillator skips them otherwise. */
   let macOn = false;
-  /** Whether anything reaches dests `wave1` / `wave2`, which a `mix.macro` oscillator 1 / 2 adds to its TIMBRE. */
+  /**
+   * Whether anything reaches dests `wave1` / `wave2`, which a `mix.macro` oscillator 1 / 2 adds to its TIMBRE and a
+   * `waveScan` one to its crossfade's position.
+   */
   let macWaveOn = false;
   /** Whether anything reaches dest `env2Rate` / `env1DecRate`, so the envelopes skip them otherwise. */
   let env2RateOn = false,
@@ -703,6 +710,8 @@ function createVoice(
     mo: false,
     morph: 0,
     morphT: 0,
+    scan: null,
+    scanPos: 0,
     sub: 0,
     subSt: 0,
     syncGate: false,
@@ -1205,6 +1214,9 @@ function createVoice(
       // `morph` 0..1 (Kobol): one continuous waveform control, triangle → sawtooth → square → narrowing pulse with PWM
       o.mo = q.morph != null;
       o.morphT = o.mo ? q.morph! : 0;
+      // `waveScan` (Neutron SHAPE): a crossfade needs two shapes; the wave dest redraws it per sample (see the render)
+      o.scan = q.waveScan && q.waveScan.shapes.length > 1 ? q.waveScan.shapes : null;
+      o.scanPos = q.waveScan ? q.waveScan.pos : 0;
       o.semiT = q.semi || 0;
       o.kbd = q.kbd !== false;
       o.fixed = q.fixedNote == null ? 60 : q.fixedNote;
@@ -2957,6 +2969,17 @@ function createVoice(
             S[OSC_SI[k]] = y;
             mixSum += y * Math.max(0, o.level + (k < 2 ? ev(DI.lvl1 + k) : 0));
             continue;
+          }
+          if (o.scan && k < 2 && macWaveOn) {
+            // `waveScan` with a cable at the wave dest: the crossfade `mix` holds, redrawn at the knob's position plus it
+            const sh = o.scan,
+              last = sh.length - 1;
+            let at = o.scanPos + ev(DI.wave1 + k);
+            at = at < 0 ? 0 : at > last ? last : at;
+            const i = at >= last ? last - 1 : Math.floor(at);
+            for (let s = 0; s <= last; s++) o[sh[s]] = 0;
+            o[sh[i]] = i + 1 - at;
+            o[sh[i + 1]] = at - i;
           }
           if (outs || o.saw || o.rsaw || o.shark || o.tmod || o.ssaw || o.fbk || o.sfold)
             saw = 2 * ph - 1 - blep(ph, dt);

@@ -323,8 +323,8 @@ jin('j.osc1In', 0, 0, 'OSC 1', 'pitch1', 24, 'Pitch control for Oscillator 1 onl
 jin('j.osc2In', 1, 0, 'OSC 2', 'pitch2', 24, 'Pitch control for Oscillator 2 only. With OSC SYNC on, anything patched here changes the tone rather than the pitch.', true);
 jin('j.osc12In', 2, 0, 'OSC 1+2', 'pitchAll', 24, 'Pitch control for both oscillators together. A full-strength signal moves the pitch a long way, so send it through an attenuator first.', true);
 jin('j.invertIn', 3, 0, 'INVERT IN', 'invertIn', 1, 'Input of the inverter. With nothing patched it carries Envelope 2.');
-jin('j.shape1', 0, 1, 'SHAPE 1', null, 0, 'Voltage control of Oscillator 1’s SHAPE. Not modelled in this app: a cable here has no audible effect.');
-jin('j.shape2', 1, 1, 'SHAPE 2', null, 0, 'Voltage control of Oscillator 2’s SHAPE. Not modelled in this app: a cable here has no audible effect.');
+jin('j.shape1', 0, 1, 'SHAPE 1', 'wave1', 2, 'Voltage control of Oscillator 1’s SHAPE, added to the knob: a rising voltage moves it towards sine, a falling one towards tone mod. A full-scale source moves it two shapes either way, so an LFO here sweeps the waveform.');
+jin('j.shape2', 1, 1, 'SHAPE 2', 'wave2', 2, 'Voltage control of Oscillator 2’s SHAPE, added to the knob: a rising voltage moves it towards sine, a falling one towards tone mod. A full-scale source moves it two shapes either way, so an LFO here sweeps the waveform.');
 jin('j.pw1', 2, 1, 'PW 1', 'pw1', 0.45, 'Pulse-width control for Oscillator 1. Normally fed by Attenuator 2 (the LFO); a cable here replaces that.');
 jin('j.pw2', 3, 1, 'PW 2', 'pw2', 0.45, 'Pulse-width control for Oscillator 2. Normally fed by Attenuator 2 (the LFO); a cable here replaces that.');
 jin('j.vcfIn', 0, 2, 'VCF IN', 'vcfIn', 1, 'Audio input of the filter. Normally the oscillator mix and noise; a cable here replaces them.');
@@ -449,6 +449,8 @@ function toEngine(v, ctx) {
     return {
       level: (n === 1 ? 1 - mix : mix) * 0.95,
       mix: morph(v[`osc${n}.shape`], OSC_SHAPES),
+      // the SHAPE inputs (dests wave1 / wave2) move the same crossfade, in shapes
+      waveScan: { shapes: OSC_SHAPES, pos: clamp(v[`osc${n}.shape`], 0, 4) },
       pw: clamp(0.05 + (v[`osc${n}.width`] / 10) * 0.9, 0.03, 0.97),
       semi: RANGE_SEMI[range] + (v[`osc${n}.tune`] / 5) * (range === 'wide' ? 60 : 12),
       kbd: true, fixedNote: 60, syncTo: n === 2 && v['osc.sync'] ? 0 : -1,
