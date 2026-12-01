@@ -406,8 +406,8 @@ jack('j.filter_in', 2383, 172, 'in', { label: 'INPUT', name: 'FILTER INPUT', des
 text(2383, 235, 'INPUT', 12, { fill: DARK, weight: 700 });
 jack('j.filter_out', 2839, 170, 'out', { label: 'OUTPUT', name: 'FILTER OUTPUT', signal: 'vcf1', help: 'The ladder filter’s output, before the VCA.' });
 plate(2839, 235, 'OUTPUT', DARK, C.green, 92);
-jack('j.env_amt', 2530, 292, 'in', { label: 'ENV AMT IN', dest: null,
-  help: 'On the hardware, a voltage here adds to ENVELOPE AMT, so velocity or an LFO can change how far the envelope sweeps the filter. This app cannot model it: a cable here changes nothing.' });
+jack('j.env_amt', 2530, 292, 'in', { label: 'ENV AMT IN', dest: 'envAmt', amt: 7, add: true,
+  help: 'Adds to ENVELOPE AMT, so velocity or an LFO can change how far the envelope sweeps the filter on each note. A positive voltage opens the sweep further; a negative one closes it, and past zero turns it downwards.' });
 text(2530, 350, 'ENV AMT IN', 12, { fill: DARK, weight: 700 });
 jack('j.cutoff', 2689, 292, 'in', { label: 'CUTOFF IN', dest: 'cutoff', amt: 5, add: true, help: 'Moves the filter cutoff, adding to the CUTOFF knob, the envelope and the LFO.' });
 text(2689, 350, 'CUTOFF IN', 12, { fill: DARK, weight: 700 });
