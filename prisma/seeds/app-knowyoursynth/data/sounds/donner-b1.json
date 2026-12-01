@@ -53,7 +53,7 @@
         {
           "title": "A sawtooth, filter fairly low",
           "module": "osc",
-          "why": "Everything starts with the one oscillator. The sawtooth carries every harmonic, so it gives the filter the most to work on.\n- WAVE Sawtooth: bright and buzzy.\n- CUTOFF 3.5 · 522 Hz: low, so between notes the sound is dark.\n- RESONANCE 2\n- DEPTH (envelope to filter) 2: almost no squelch yet.\n- DECAY 4 · 380 ms\n- ACCENT (VCA) 0\n- Listen for: play the riff. It is a dull, plodding bass for now.",
+          "why": "Everything starts with the one oscillator. The sawtooth carries every harmonic, so it gives the filter the most to work on.\n- WAVE Sawtooth: bright and buzzy.\n- CUTOFF 3.5 · 665 Hz: low, so between notes the sound is dark.\n- RESONANCE 2\n- DEPTH (envelope to filter) 2: almost no squelch yet.\n- DECAY 4 · 380 ms\n- ACCENT (VCA) 0\n- Listen for: play the riff. It is a dull, plodding bass for now.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 3.5,
@@ -160,7 +160,7 @@
         {
           "title": "A squelchy start",
           "module": "filter",
-          "why": "Set up a strong acid voice first, so the saturation has a peak to work on.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 9: a sharp, ringing peak.\n- DEPTH (envelope to filter) 5\n- DECAY 5 · 510 ms: each note opens and closes slowly.\n- ACCENT (VCA) 6: the accents stand out.\n- Listen for: a loud, wet squelch, still clean.",
+          "why": "Set up a strong acid voice first, so the saturation has a peak to work on.\n- WAVE Sawtooth\n- CUTOFF 4 · 802 Hz\n- RESONANCE 9: a sharp, ringing peak.\n- DEPTH (envelope to filter) 5\n- DECAY 5 · 510 ms: each note opens and closes slowly.\n- ACCENT (VCA) 6: the accents stand out.\n- Listen for: a loud, wet squelch, still clean.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 4,
@@ -238,7 +238,7 @@
         {
           "title": "A round, slow voice",
           "module": "filter",
-          "why": "Dub likes a fat, soft bass, with the squelch kept low.\n- WAVE Sawtooth\n- CUTOFF 3 · 432 Hz\n- RESONANCE 6: dark with a gentle peak.\n- DEPTH (envelope to filter) 4\n- DECAY 6 · 690 ms: each note opens softly and dies slowly.\n- ACCENT (VCA) 5\n- Listen for: a slow, rubbery line with lots of space.",
+          "why": "Dub likes a fat, soft bass, with the squelch kept low.\n- WAVE Sawtooth\n- CUTOFF 3 · 551 Hz\n- RESONANCE 6: dark with a gentle peak.\n- DEPTH (envelope to filter) 4\n- DECAY 6 · 690 ms: each note opens softly and dies slowly.\n- ACCENT (VCA) 5\n- Listen for: a slow, rubbery line with lots of space.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 3,
@@ -353,7 +353,7 @@
         {
           "title": "A tight, short voice",
           "module": "env",
-          "why": "Ratchets only work if each repeat is heard on its own, so the notes have to be short.\n- WAVE Sawtooth\n- CUTOFF 4.5 · 760 Hz\n- RESONANCE 7\n- DEPTH (envelope to filter) 5\n- DECAY 2 · 210 ms: each note closes quickly.\n- ACCENT (VCA) 6\n- Listen for: the rolls ticking clearly, like a drum roll on the bass.",
+          "why": "Ratchets only work if each repeat is heard on its own, so the notes have to be short.\n- WAVE Sawtooth\n- CUTOFF 4.5 · 968 Hz\n- RESONANCE 7\n- DEPTH (envelope to filter) 5\n- DECAY 2 · 210 ms: each note closes quickly.\n- ACCENT (VCA) 6\n- Listen for: the rolls ticking clearly, like a drum roll on the bass.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 4.5,
@@ -439,7 +439,7 @@
         {
           "title": "Switch to the square wave",
           "module": "osc",
-          "why": "WAVE picks the oscillator’s shape. The square has half the harmonics of the sawtooth, all the odd ones.\n- WAVE Square: hollow and woody.\n- CUTOFF 4.5 · 760 Hz\n- RESONANCE 3: the filter softens it a little without squelching.\n- DEPTH (envelope to filter) 3\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 4\n- Listen for: a rounder, more muted bass than a sawtooth.",
+          "why": "WAVE picks the oscillator’s shape. The square has half the harmonics of the sawtooth, all the odd ones.\n- WAVE Square: hollow and woody.\n- CUTOFF 4.5 · 968 Hz\n- RESONANCE 3: the filter softens it a little without squelching.\n- DEPTH (envelope to filter) 3\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 4\n- Listen for: a rounder, more muted bass than a sawtooth.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 4.5,
@@ -527,7 +527,7 @@
         {
           "title": "A singing voice",
           "module": "filter",
-          "why": "A slide only sings if the note is long enough to hear it, so the decay is longer than usual.\n- WAVE Sawtooth\n- CUTOFF 5 · 917 Hz\n- RESONANCE 7\n- DEPTH (envelope to filter) 4\n- DECAY 6 · 690 ms: long notes.\n- ACCENT (VCA) 5\n- Listen for: the pitch gliding between most of the notes.",
+          "why": "A slide only sings if the note is long enough to hear it, so the decay is longer than usual.\n- WAVE Sawtooth\n- CUTOFF 5 · 1.2 kHz\n- RESONANCE 7\n- DEPTH (envelope to filter) 4\n- DECAY 6 · 690 ms: long notes.\n- ACCENT (VCA) 5\n- Listen for: the pitch gliding between most of the notes.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 5,
@@ -596,7 +596,7 @@
         {
           "title": "Close the filter",
           "module": "filter",
-          "why": "A low CUTOFF lets through only the lowest harmonics.\n- WAVE Square\n- CUTOFF 2 · 297 Hz: dark and round.\n- RESONANCE 1\n- DEPTH (envelope to filter) 1: no peak and almost no movement.\n- DECAY 6 · 690 ms: long, steady notes.\n- ACCENT (VCA) 2\n- Listen for: a warm, heavy bass with no squelch at all.",
+          "why": "A low CUTOFF lets through only the lowest harmonics.\n- WAVE Square\n- CUTOFF 2 · 378 Hz: dark and round.\n- RESONANCE 1\n- DEPTH (envelope to filter) 1: no peak and almost no movement.\n- DECAY 6 · 690 ms: long, steady notes.\n- ACCENT (VCA) 2\n- Listen for: a warm, heavy bass with no squelch at all.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 2,
@@ -671,7 +671,7 @@
         {
           "title": "Tune it up",
           "module": "osc",
-          "why": "PITCH tunes the oscillator up to seven semitones either way.\n- WAVE Sawtooth\n- PITCH 7 · +7 st: a fifth up.\n- CUTOFF 5.5 · 1.1 kHz\n- RESONANCE 8\n- DEPTH (envelope to filter) 5\n- DECAY 4 · 380 ms\n- ACCENT (VCA) 6\n- Listen for: a bright, whistling line, higher than any of the basses.",
+          "why": "PITCH tunes the oscillator up to seven semitones either way.\n- WAVE Sawtooth\n- PITCH 7 · +7 st: a fifth up.\n- CUTOFF 5.5 · 1.4 kHz\n- RESONANCE 8\n- DEPTH (envelope to filter) 5\n- DECAY 4 · 380 ms\n- ACCENT (VCA) 6\n- Listen for: a bright, whistling line, higher than any of the basses.",
           "set": {
             "vco.wave": "saw",
             "vco.pitch": 7,
@@ -750,7 +750,7 @@
         {
           "title": "Make the filter ring",
           "module": "filter",
-          "why": "At the top of RESONANCE the filter rings on its own.\n- WAVE Sawtooth\n- CUTOFF 2 · 297 Hz\n- RESONANCE 10: a low, ringing note under the sawtooth.\n- DEPTH (envelope to filter) 3\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 5\n- Listen for: a whistle on every note.",
+          "why": "At the top of RESONANCE the filter rings on its own.\n- WAVE Sawtooth\n- CUTOFF 2 · 378 Hz\n- RESONANCE 10: a low, ringing note under the sawtooth.\n- DEPTH (envelope to filter) 3\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 5\n- Listen for: a whistle on every note.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 2,
@@ -848,7 +848,7 @@
         {
           "title": "A long voice, so the gate decides",
           "module": "env",
-          "why": "With a long DECAY the note keeps sounding until its gate ends, so the gate lengths in the pattern are what you hear.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 7\n- DEPTH (envelope to filter) 4\n- DECAY 7 · 920 ms: long.\n- ACCENT (VCA) 7\n- Listen for: some notes clipped short, some held. Same pitch every time, still a groove.",
+          "why": "With a long DECAY the note keeps sounding until its gate ends, so the gate lengths in the pattern are what you hear.\n- WAVE Sawtooth\n- CUTOFF 4 · 802 Hz\n- RESONANCE 7\n- DEPTH (envelope to filter) 4\n- DECAY 7 · 920 ms: long.\n- ACCENT (VCA) 7\n- Listen for: some notes clipped short, some held. Same pitch every time, still a groove.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 4,
@@ -930,7 +930,7 @@
         {
           "title": "A plucked tone",
           "module": "filter",
-          "why": "A sawtooth with the cutoff part way up and some DEPTH, so each note has a bright pick.\n- WAVE Sawtooth\n- CUTOFF 5 · 917 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 3.5\n- DECAY 3.5 · 330 ms: the one envelope also sets how long the note sounds\n- ACCENT (VCA) 0\n- Listen for: plain, plucked eighth notes.",
+          "why": "A sawtooth with the cutoff part way up and some DEPTH, so each note has a bright pick.\n- WAVE Sawtooth\n- CUTOFF 5 · 1.2 kHz\n- RESONANCE 2\n- DEPTH (envelope to filter) 3.5\n- DECAY 3.5 · 330 ms: the one envelope also sets how long the note sounds\n- ACCENT (VCA) 0\n- Listen for: plain, plucked eighth notes.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 5,
@@ -999,7 +999,7 @@
         {
           "title": "Round bass",
           "module": "filter",
-          "why": "A square into a low cutoff with a little DEPTH; a long decay so each note sustains.\n- WAVE Square\n- CUTOFF 2 · 297 Hz\n- RESONANCE 1\n- DEPTH (envelope to filter) 2\n- DECAY 7 · 920 ms\n- ACCENT (VCA) 0\n- Listen for: a deep, round bass.",
+          "why": "A square into a low cutoff with a little DEPTH; a long decay so each note sustains.\n- WAVE Square\n- CUTOFF 2 · 378 Hz\n- RESONANCE 1\n- DEPTH (envelope to filter) 2\n- DECAY 7 · 920 ms\n- ACCENT (VCA) 0\n- Listen for: a deep, round bass.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 2,
@@ -1074,7 +1074,7 @@
         {
           "title": "Reed",
           "module": "filter",
-          "why": "A square with a middle cutoff and a touch of resonance is reedy, like a melodica. A long decay sustains the notes.\n- WAVE Square\n- CUTOFF 5 · 917 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 1\n- DECAY 8 · 1.2 s\n- ACCENT (VCA) 0\n- Listen for: a reedy, wheezy tone.",
+          "why": "A square with a middle cutoff and a touch of resonance is reedy, like a melodica. A long decay sustains the notes.\n- WAVE Square\n- CUTOFF 5 · 1.2 kHz\n- RESONANCE 3\n- DEPTH (envelope to filter) 1\n- DECAY 8 · 1.2 s\n- ACCENT (VCA) 0\n- Listen for: a reedy, wheezy tone.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 5,
@@ -1140,7 +1140,7 @@
         {
           "title": "Soft pluck",
           "module": "filter",
-          "why": "A saw with a middle cutoff, some DEPTH and gentle resonance; a medium decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 3\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 0\n- Listen for: a soft, plucky pulse.",
+          "why": "A saw with a middle cutoff, some DEPTH and gentle resonance; a medium decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 802 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 3\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 0\n- Listen for: a soft, plucky pulse.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 4,
@@ -1222,7 +1222,7 @@
         {
           "title": "Slap bass",
           "module": "filter",
-          "why": "A square with a middle cutoff and a quick DEPTH pluck; a short decay.\n- WAVE Square\n- CUTOFF 3.5 · 522 Hz\n- RESONANCE 1\n- DEPTH (envelope to filter) 4\n- DECAY 2 · 210 ms\n- ACCENT (VCA) 0\n- Listen for: a plucky walking bass.",
+          "why": "A square with a middle cutoff and a quick DEPTH pluck; a short decay.\n- WAVE Square\n- CUTOFF 3.5 · 665 Hz\n- RESONANCE 1\n- DEPTH (envelope to filter) 4\n- DECAY 2 · 210 ms\n- ACCENT (VCA) 0\n- Listen for: a plucky walking bass.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 3.5,
@@ -1280,7 +1280,7 @@
         {
           "title": "Plip",
           "module": "filter",
-          "why": "Low cutoff, high resonance and plenty of DEPTH: the filter swoops on each note. A short decay.\n- WAVE Sawtooth\n- CUTOFF 2 · 297 Hz\n- RESONANCE 9\n- DEPTH (envelope to filter) 6\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a liquid plip.",
+          "why": "Low cutoff, high resonance and plenty of DEPTH: the filter swoops on each note. A short decay.\n- WAVE Sawtooth\n- CUTOFF 2 · 378 Hz\n- RESONANCE 9\n- DEPTH (envelope to filter) 6\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a liquid plip.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 2,
@@ -1334,7 +1334,7 @@
         {
           "title": "Muffled stab",
           "module": "filter",
-          "why": "A saw with a low cutoff, some resonance and a quick DEPTH; a short decay.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 5\n- DEPTH (envelope to filter) 4\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a short, muffled stab.",
+          "why": "A saw with a low cutoff, some resonance and a quick DEPTH; a short decay.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 457 Hz\n- RESONANCE 5\n- DEPTH (envelope to filter) 4\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a short, muffled stab.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 2.5,
@@ -1389,7 +1389,7 @@
         {
           "title": "Dark",
           "module": "filter",
-          "why": "A square with a very low cutoff and a little resonance; a medium decay.\n- WAVE Square\n- CUTOFF 1.5 · 246 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 2.5\n- DECAY 4 · 380 ms\n- ACCENT (VCA) 0\n- Listen for: a dark, low pulse.",
+          "why": "A square with a very low cutoff and a little resonance; a medium decay.\n- WAVE Square\n- CUTOFF 1.5 · 314 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 2.5\n- DECAY 4 · 380 ms\n- ACCENT (VCA) 0\n- Listen for: a dark, low pulse.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 1.5,
@@ -1446,7 +1446,7 @@
         {
           "title": "Bleep",
           "module": "filter",
-          "why": "A square with a bright cutoff and a little resonance; a short decay.\n- WAVE Square\n- CUTOFF 7 · 1.9 kHz\n- RESONANCE 3\n- DEPTH (envelope to filter) 1\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a clean, high bleep.",
+          "why": "A square with a bright cutoff and a little resonance; a short decay.\n- WAVE Square\n- CUTOFF 7 · 2.5 kHz\n- RESONANCE 3\n- DEPTH (envelope to filter) 1\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a clean, high bleep.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 7,
@@ -1498,7 +1498,7 @@
         {
           "title": "One shot",
           "module": "filter",
-          "why": "A saw with a middle cutoff and some resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 4.5 · 760 Hz\n- RESONANCE 5\n- DEPTH (envelope to filter) 3\n- DECAY 2 · 210 ms\n- ACCENT (VCA) 0\n- Listen for: a single, short note.",
+          "why": "A saw with a middle cutoff and some resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 4.5 · 968 Hz\n- RESONANCE 5\n- DEPTH (envelope to filter) 3\n- DECAY 2 · 210 ms\n- ACCENT (VCA) 0\n- Listen for: a single, short note.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 4.5,
@@ -1567,7 +1567,7 @@
         {
           "title": "Sweet",
           "module": "filter",
-          "why": "A square with a middle cutoff, a little DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 4.5 · 760 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 2\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 0\n- Listen for: a sweet, round tone.",
+          "why": "A square with a middle cutoff, a little DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 4.5 · 968 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 2\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 0\n- Listen for: a sweet, round tone.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 4.5,
@@ -1633,7 +1633,7 @@
         {
           "title": "Clean guitar",
           "module": "filter",
-          "why": "A saw with a brighter cutoff, a quick pluck and a little resonance; a medium decay.\n- WAVE Sawtooth\n- CUTOFF 5 · 917 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 3\n- DECAY 3.5 · 330 ms\n- ACCENT (VCA) 0\n- Listen for: a clean, plucked tone.",
+          "why": "A saw with a brighter cutoff, a quick pluck and a little resonance; a medium decay.\n- WAVE Sawtooth\n- CUTOFF 5 · 1.2 kHz\n- RESONANCE 2\n- DEPTH (envelope to filter) 3\n- DECAY 3.5 · 330 ms\n- ACCENT (VCA) 0\n- Listen for: a clean, plucked tone.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 5,
@@ -1715,7 +1715,7 @@
         {
           "title": "Bright",
           "module": "filter",
-          "why": "A square with a brighter cutoff, a little DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 5.5 · 1.1 kHz\n- RESONANCE 2\n- DEPTH (envelope to filter) 2\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a bright, fast pattern.",
+          "why": "A square with a brighter cutoff, a little DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 5.5 · 1.4 kHz\n- RESONANCE 2\n- DEPTH (envelope to filter) 2\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a bright, fast pattern.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 5.5,
@@ -1770,7 +1770,7 @@
         {
           "title": "Long notes",
           "module": "filter",
-          "why": "A saw with a middle cutoff, no DEPTH and a little resonance; the longest decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 0\n- DECAY 10 · 2.2 s\n- ACCENT (VCA) 0\n- Listen for: long, soft notes.",
+          "why": "A saw with a middle cutoff, no DEPTH and a little resonance; the longest decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 802 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 0\n- DECAY 10 · 2.2 s\n- ACCENT (VCA) 0\n- Listen for: long, soft notes.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 4,
@@ -1838,7 +1838,7 @@
         {
           "title": "Bright pluck",
           "module": "filter",
-          "why": "A saw with a middle cutoff, a big DEPTH and some resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3.5 · 522 Hz\n- RESONANCE 4\n- DEPTH (envelope to filter) 6\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a bright, short pluck.",
+          "why": "A saw with a middle cutoff, a big DEPTH and some resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3.5 · 665 Hz\n- RESONANCE 4\n- DEPTH (envelope to filter) 6\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a bright, short pluck.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 3.5,
@@ -1895,7 +1895,7 @@
         {
           "title": "Soft keys",
           "module": "filter",
-          "why": "A square with a middle cutoff, no resonance and a little DEPTH; a medium-long decay.\n- WAVE Square\n- CUTOFF 3.5 · 522 Hz\n- RESONANCE 0\n- DEPTH (envelope to filter) 2\n- DECAY 6 · 690 ms\n- ACCENT (VCA) 0\n- Listen for: a soft, round key.",
+          "why": "A square with a middle cutoff, no resonance and a little DEPTH; a medium-long decay.\n- WAVE Square\n- CUTOFF 3.5 · 665 Hz\n- RESONANCE 0\n- DEPTH (envelope to filter) 2\n- DECAY 6 · 690 ms\n- ACCENT (VCA) 0\n- Listen for: a soft, round key.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 3.5,
@@ -1989,7 +1989,7 @@
         {
           "title": "Squeal",
           "module": "filter",
-          "why": "A middle cutoff, strong DEPTH and high resonance; a short decay; strong accent.\n- CUTOFF 3.5 · 522 Hz\n- RESONANCE 8.5\n- DEPTH (envelope to filter) 6.5\n- DECAY 2 · 210 ms\n- ACCENT (VCA) 8\n- Listen for: a squealing acid line.",
+          "why": "A middle cutoff, strong DEPTH and high resonance; a short decay; strong accent.\n- CUTOFF 3.5 · 665 Hz\n- RESONANCE 8.5\n- DEPTH (envelope to filter) 6.5\n- DECAY 2 · 210 ms\n- ACCENT (VCA) 8\n- Listen for: a squealing acid line.",
           "set": {
             "vcf.cutoff": 3.5,
             "vcf.resonance": 8.5,
@@ -2057,7 +2057,7 @@
         {
           "title": "Bow",
           "module": "filter",
-          "why": "A saw with a low cutoff, a big DEPTH and a little resonance; a short-medium decay.\n- WAVE Sawtooth\n- CUTOFF 2 · 297 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 6.5\n- DECAY 2.5 · 250 ms\n- ACCENT (VCA) 0\n- Listen for: a bowed funk bass.",
+          "why": "A saw with a low cutoff, a big DEPTH and a little resonance; a short-medium decay.\n- WAVE Sawtooth\n- CUTOFF 2 · 378 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 6.5\n- DECAY 2.5 · 250 ms\n- ACCENT (VCA) 0\n- Listen for: a bowed funk bass.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 2,
@@ -2122,7 +2122,7 @@
         {
           "title": "Round",
           "module": "filter",
-          "why": "A square into a low cutoff with a small DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 1\n- DEPTH (envelope to filter) 2\n- DECAY 3.5 · 330 ms\n- ACCENT (VCA) 0\n- Listen for: a round, warm bass.",
+          "why": "A square into a low cutoff with a small DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 2.5 · 457 Hz\n- RESONANCE 1\n- DEPTH (envelope to filter) 2\n- DECAY 3.5 · 330 ms\n- ACCENT (VCA) 0\n- Listen for: a round, warm bass.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 2.5,
@@ -2183,7 +2183,7 @@
         {
           "title": "Deep",
           "module": "filter",
-          "why": "A square into a low cutoff, no resonance; a long decay.\n- WAVE Square\n- CUTOFF 1.5 · 246 Hz\n- RESONANCE 0\n- DEPTH (envelope to filter) 1.5\n- DECAY 7 · 920 ms\n- ACCENT (VCA) 0\n- Listen for: a deep, round bass.",
+          "why": "A square into a low cutoff, no resonance; a long decay.\n- WAVE Square\n- CUTOFF 1.5 · 314 Hz\n- RESONANCE 0\n- DEPTH (envelope to filter) 1.5\n- DECAY 7 · 920 ms\n- ACCENT (VCA) 0\n- Listen for: a deep, round bass.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 1.5,
@@ -2241,7 +2241,7 @@
         {
           "title": "Drop",
           "module": "filter",
-          "why": "A saw with a low-mid cutoff, high resonance and DEPTH; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 432 Hz\n- RESONANCE 7.5\n- DEPTH (envelope to filter) 5\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a soft, liquid drop.",
+          "why": "A saw with a low-mid cutoff, high resonance and DEPTH; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 551 Hz\n- RESONANCE 7.5\n- DEPTH (envelope to filter) 5\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a soft, liquid drop.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 3,
@@ -2323,7 +2323,7 @@
         {
           "title": "Soft",
           "module": "filter",
-          "why": "A square with a middle cutoff, a little resonance and DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 4 · 629 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 2.5\n- DECAY 3.5 · 330 ms\n- ACCENT (VCA) 0\n- Listen for: a soft, round arpeggio.",
+          "why": "A square with a middle cutoff, a little resonance and DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 4 · 802 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 2.5\n- DECAY 3.5 · 330 ms\n- ACCENT (VCA) 0\n- Listen for: a soft, round arpeggio.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 4,
@@ -2392,7 +2392,7 @@
         {
           "title": "Squelch",
           "module": "filter",
-          "why": "A saw with a low cutoff, a wide DEPTH and high resonance; a short decay; strong accent.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 8.5\n- DEPTH (envelope to filter) 6.5\n- DECAY 2 · 210 ms\n- ACCENT (VCA) 8\n- Listen for: a squelching acid line.",
+          "why": "A saw with a low cutoff, a wide DEPTH and high resonance; a short decay; strong accent.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 457 Hz\n- RESONANCE 8.5\n- DEPTH (envelope to filter) 6.5\n- DECAY 2 · 210 ms\n- ACCENT (VCA) 8\n- Listen for: a squelching acid line.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 2.5,
@@ -2449,7 +2449,7 @@
         {
           "title": "Siren",
           "module": "filter",
-          "why": "A square with a bright cutoff and resonance, no DEPTH; a long decay.\n- WAVE Square\n- CUTOFF 6 · 1.3 kHz\n- RESONANCE 5\n- DEPTH (envelope to filter) 0\n- DECAY 9 · 1.6 s\n- ACCENT (VCA) 0\n- Listen for: a swooping siren.",
+          "why": "A square with a bright cutoff and resonance, no DEPTH; a long decay.\n- WAVE Square\n- CUTOFF 6 · 1.7 kHz\n- RESONANCE 5\n- DEPTH (envelope to filter) 0\n- DECAY 9 · 1.6 s\n- ACCENT (VCA) 0\n- Listen for: a swooping siren.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 6,
@@ -2507,7 +2507,7 @@
         {
           "title": "Pluck",
           "module": "filter",
-          "why": "A saw with a middle cutoff, some resonance and DEPTH; a short decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 4\n- DEPTH (envelope to filter) 4\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a short pluck.",
+          "why": "A saw with a middle cutoff, some resonance and DEPTH; a short decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 802 Hz\n- RESONANCE 4\n- DEPTH (envelope to filter) 4\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a short pluck.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 4,
@@ -2569,7 +2569,7 @@
         {
           "title": "Singing",
           "module": "filter",
-          "why": "A saw with a brighter cutoff, a little resonance, no DEPTH; a long decay.\n- WAVE Sawtooth\n- CUTOFF 5 · 917 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 0\n- DECAY 8 · 1.2 s\n- ACCENT (VCA) 0\n- Listen for: a singing, sustained lead.",
+          "why": "A saw with a brighter cutoff, a little resonance, no DEPTH; a long decay.\n- WAVE Sawtooth\n- CUTOFF 5 · 1.2 kHz\n- RESONANCE 3\n- DEPTH (envelope to filter) 0\n- DECAY 8 · 1.2 s\n- ACCENT (VCA) 0\n- Listen for: a singing, sustained lead.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 5,
@@ -2630,7 +2630,7 @@
         {
           "title": "Chop",
           "module": "filter",
-          "why": "A square with a brighter cutoff, a quick DEPTH; the shortest decay.\n- WAVE Square\n- CUTOFF 5 · 917 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 3\n- DECAY 0 · 120 ms\n- ACCENT (VCA) 0\n- Listen for: a short, choppy skank.",
+          "why": "A square with a brighter cutoff, a quick DEPTH; the shortest decay.\n- WAVE Square\n- CUTOFF 5 · 1.2 kHz\n- RESONANCE 2\n- DEPTH (envelope to filter) 3\n- DECAY 0 · 120 ms\n- ACCENT (VCA) 0\n- Listen for: a short, choppy skank.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 5,
@@ -2698,7 +2698,7 @@
         {
           "title": "Dreamy",
           "module": "filter",
-          "why": "A square with a middle cutoff, gentle resonance and some DEPTH; a short-medium decay.\n- WAVE Square\n- CUTOFF 3.5 · 522 Hz\n- RESONANCE 5\n- DEPTH (envelope to filter) 3\n- DECAY 2.5 · 250 ms\n- ACCENT (VCA) 0\n- Listen for: a soft, glassy sequence.",
+          "why": "A square with a middle cutoff, gentle resonance and some DEPTH; a short-medium decay.\n- WAVE Square\n- CUTOFF 3.5 · 665 Hz\n- RESONANCE 5\n- DEPTH (envelope to filter) 3\n- DECAY 2.5 · 250 ms\n- ACCENT (VCA) 0\n- Listen for: a soft, glassy sequence.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 3.5,
@@ -2780,7 +2780,7 @@
         {
           "title": "Bright",
           "module": "filter",
-          "why": "A saw with a middle cutoff, a quick DEPTH and a little resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 3.5\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a bright, ticking sequence.",
+          "why": "A saw with a middle cutoff, a quick DEPTH and a little resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 802 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 3.5\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a bright, ticking sequence.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 4,
@@ -2843,7 +2843,7 @@
         {
           "title": "Robotic",
           "module": "filter",
-          "why": "A square with a low-mid cutoff, a quick DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 3 · 432 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 4.5\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a clipped, robotic bass.",
+          "why": "A square with a low-mid cutoff, a quick DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 3 · 551 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 4.5\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a clipped, robotic bass.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 3,
@@ -2911,7 +2911,7 @@
         {
           "title": "Clipped",
           "module": "filter",
-          "why": "A square with a low cutoff and a big DEPTH; the shortest decay.\n- WAVE Square\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 4\n- DEPTH (envelope to filter) 7\n- DECAY 0 · 120 ms\n- ACCENT (VCA) 0\n- Listen for: hard, clipped blips.",
+          "why": "A square with a low cutoff and a big DEPTH; the shortest decay.\n- WAVE Square\n- CUTOFF 2.5 · 457 Hz\n- RESONANCE 4\n- DEPTH (envelope to filter) 7\n- DECAY 0 · 120 ms\n- ACCENT (VCA) 0\n- Listen for: hard, clipped blips.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 2.5,
@@ -2974,7 +2974,7 @@
         {
           "title": "Square",
           "module": "filter",
-          "why": "A square with a brighter cutoff, a little DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 5 · 917 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 2.5\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a bright, bouncy square.",
+          "why": "A square with a brighter cutoff, a little DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 5 · 1.2 kHz\n- RESONANCE 2\n- DEPTH (envelope to filter) 2.5\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a bright, bouncy square.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 5,
@@ -3025,7 +3025,7 @@
         {
           "title": "Bell",
           "module": "filter",
-          "why": "A square with a middle cutoff, a little resonance and DEPTH; a long decay.\n- WAVE Square\n- CUTOFF 4.5 · 760 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 2\n- DECAY 7 · 920 ms\n- ACCENT (VCA) 0\n- Listen for: a soft, bell-like tone.",
+          "why": "A square with a middle cutoff, a little resonance and DEPTH; a long decay.\n- WAVE Square\n- CUTOFF 4.5 · 968 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 2\n- DECAY 7 · 920 ms\n- ACCENT (VCA) 0\n- Listen for: a soft, bell-like tone.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 4.5,
@@ -3092,7 +3092,7 @@
         {
           "title": "Singing",
           "module": "filter",
-          "why": "A saw with a middle cutoff, a little resonance, no DEPTH; a long decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 0\n- DECAY 8 · 1.2 s\n- ACCENT (VCA) 0\n- Listen for: a warm, singing tone.",
+          "why": "A saw with a middle cutoff, a little resonance, no DEPTH; a long decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 802 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 0\n- DECAY 8 · 1.2 s\n- ACCENT (VCA) 0\n- Listen for: a warm, singing tone.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 4,
@@ -3158,7 +3158,7 @@
         {
           "title": "Crystal",
           "module": "filter",
-          "why": "A square with a bright cutoff, resonance and a quick DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 6 · 1.3 kHz\n- RESONANCE 6\n- DEPTH (envelope to filter) 3\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: tiny, crystalline notes.",
+          "why": "A square with a bright cutoff, resonance and a quick DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 6 · 1.7 kHz\n- RESONANCE 6\n- DEPTH (envelope to filter) 3\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: tiny, crystalline notes.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 6,
@@ -3256,7 +3256,7 @@
         {
           "title": "Pluck",
           "module": "filter",
-          "why": "A saw with a middle-bright cutoff, a quick DEPTH and a little resonance; a medium decay.\n- WAVE Sawtooth\n- CUTOFF 4.5 · 760 Hz\n- RESONANCE 2.5\n- DEPTH (envelope to filter) 3.5\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 0\n- Listen for: a bright, plucked triplet.",
+          "why": "A saw with a middle-bright cutoff, a quick DEPTH and a little resonance; a medium decay.\n- WAVE Sawtooth\n- CUTOFF 4.5 · 968 Hz\n- RESONANCE 2.5\n- DEPTH (envelope to filter) 3.5\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 0\n- Listen for: a bright, plucked triplet.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 4.5,
@@ -3340,7 +3340,7 @@
         {
           "title": "Crisp",
           "module": "filter",
-          "why": "A square with a bright cutoff, a quick DEPTH and a little resonance; a short decay.\n- WAVE Square\n- CUTOFF 5.5 · 1.1 kHz\n- RESONANCE 2\n- DEPTH (envelope to filter) 3\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a crisp, harpsichord-like tone.",
+          "why": "A square with a bright cutoff, a quick DEPTH and a little resonance; a short decay.\n- WAVE Square\n- CUTOFF 5.5 · 1.4 kHz\n- RESONANCE 2\n- DEPTH (envelope to filter) 3\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a crisp, harpsichord-like tone.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 5.5,
@@ -3411,7 +3411,7 @@
         {
           "title": "Light",
           "module": "filter",
-          "why": "A square with a middle-bright cutoff, a quick DEPTH; a short-medium decay.\n- WAVE Square\n- CUTOFF 5 · 917 Hz\n- RESONANCE 1\n- DEPTH (envelope to filter) 2.5\n- DECAY 2.5 · 250 ms\n- ACCENT (VCA) 0\n- Listen for: a light, crisp tone.",
+          "why": "A square with a middle-bright cutoff, a quick DEPTH; a short-medium decay.\n- WAVE Square\n- CUTOFF 5 · 1.2 kHz\n- RESONANCE 1\n- DEPTH (envelope to filter) 2.5\n- DECAY 2.5 · 250 ms\n- ACCENT (VCA) 0\n- Listen for: a light, crisp tone.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 5,
@@ -3464,7 +3464,7 @@
         {
           "title": "Rolling",
           "module": "filter",
-          "why": "A square with a low cutoff and a little DEPTH; a long decay.\n- WAVE Square\n- CUTOFF 2 · 297 Hz\n- RESONANCE 1\n- DEPTH (envelope to filter) 2\n- DECAY 6 · 690 ms\n- ACCENT (VCA) 0\n- Listen for: a rolling, round bass.",
+          "why": "A square with a low cutoff and a little DEPTH; a long decay.\n- WAVE Square\n- CUTOFF 2 · 378 Hz\n- RESONANCE 1\n- DEPTH (envelope to filter) 2\n- DECAY 6 · 690 ms\n- ACCENT (VCA) 0\n- Listen for: a rolling, round bass.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 2,
@@ -3526,7 +3526,7 @@
         {
           "title": "Deep",
           "module": "filter",
-          "why": "A square with a low cutoff, a little DEPTH; a long decay.\n- WAVE Square\n- CUTOFF 2 · 297 Hz\n- RESONANCE 1\n- DEPTH (envelope to filter) 2.5\n- DECAY 6 · 690 ms\n- ACCENT (VCA) 0\n- Listen for: a deep, round bass.",
+          "why": "A square with a low cutoff, a little DEPTH; a long decay.\n- WAVE Square\n- CUTOFF 2 · 378 Hz\n- RESONANCE 1\n- DEPTH (envelope to filter) 2.5\n- DECAY 6 · 690 ms\n- ACCENT (VCA) 0\n- Listen for: a deep, round bass.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 2,
@@ -3586,7 +3586,7 @@
         {
           "title": "Warm",
           "module": "filter",
-          "why": "A square into a low cutoff, a little DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 1\n- DEPTH (envelope to filter) 2\n- DECAY 4 · 380 ms\n- ACCENT (VCA) 0\n- Listen for: a warm, round bass.",
+          "why": "A square into a low cutoff, a little DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 2.5 · 457 Hz\n- RESONANCE 1\n- DEPTH (envelope to filter) 2\n- DECAY 4 · 380 ms\n- ACCENT (VCA) 0\n- Listen for: a warm, round bass.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 2.5,
@@ -3641,7 +3641,7 @@
         {
           "title": "Heavy",
           "module": "filter",
-          "why": "A saw into a low cutoff with a little resonance and DEPTH; a long decay.\n- WAVE Sawtooth\n- CUTOFF 2 · 297 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 2.5\n- DECAY 6 · 690 ms\n- ACCENT (VCA) 0\n- Listen for: a dark, heavy pulse.",
+          "why": "A saw into a low cutoff with a little resonance and DEPTH; a long decay.\n- WAVE Sawtooth\n- CUTOFF 2 · 378 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 2.5\n- DECAY 6 · 690 ms\n- ACCENT (VCA) 0\n- Listen for: a dark, heavy pulse.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 2,
@@ -3703,7 +3703,7 @@
         {
           "title": "Eerie",
           "module": "filter",
-          "why": "A square into a middle cutoff, no DEPTH, a little resonance; the longest decay.\n- WAVE Square\n- CUTOFF 4 · 629 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 0\n- DECAY 10 · 2.2 s\n- ACCENT (VCA) 0\n- Listen for: a soft, eerie tone with slides.",
+          "why": "A square into a middle cutoff, no DEPTH, a little resonance; the longest decay.\n- WAVE Square\n- CUTOFF 4 · 802 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 0\n- DECAY 10 · 2.2 s\n- ACCENT (VCA) 0\n- Listen for: a soft, eerie tone with slides.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 4,
@@ -3761,7 +3761,7 @@
         {
           "title": "House bass",
           "module": "filter",
-          "why": "A saw with a low cutoff and a medium DEPTH; a short-medium decay.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 4\n- DECAY 2.5 · 250 ms\n- ACCENT (VCA) 0\n- Listen for: a simple house bass.",
+          "why": "A saw with a low cutoff and a medium DEPTH; a short-medium decay.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 457 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 4\n- DECAY 2.5 · 250 ms\n- ACCENT (VCA) 0\n- Listen for: a simple house bass.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 2.5,
@@ -3822,7 +3822,7 @@
         {
           "title": "Percussive",
           "module": "filter",
-          "why": "A square with a low cutoff and a quick DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 2 · 297 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 4.5\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a deep, percussive bass.",
+          "why": "A square with a low cutoff and a quick DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 2 · 378 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 4.5\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a deep, percussive bass.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 2,
@@ -3892,7 +3892,7 @@
         {
           "title": "Squelch",
           "module": "filter",
-          "why": "A saw with a low cutoff, a wide DEPTH and high resonance; a medium decay; a strong accent.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 8\n- DEPTH (envelope to filter) 6\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 7\n- Listen for: a classic squelch.",
+          "why": "A saw with a low cutoff, a wide DEPTH and high resonance; a medium decay; a strong accent.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 457 Hz\n- RESONANCE 8\n- DEPTH (envelope to filter) 6\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 7\n- Listen for: a classic squelch.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 2.5,
@@ -3961,7 +3961,7 @@
         {
           "title": "Driving",
           "module": "filter",
-          "why": "A saw with a low-mid cutoff, a quick DEPTH; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 432 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 3.5\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a driving eighth-note bass.",
+          "why": "A saw with a low-mid cutoff, a quick DEPTH; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 551 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 3.5\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a driving eighth-note bass.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 3,
@@ -4015,7 +4015,7 @@
         {
           "title": "Click",
           "module": "filter",
-          "why": "A saw with a low cutoff, high resonance and a big DEPTH; the shortest decay.\n- WAVE Sawtooth\n- CUTOFF 2 · 297 Hz\n- RESONANCE 7\n- DEPTH (envelope to filter) 6\n- DECAY 0 · 120 ms\n- ACCENT (VCA) 0\n- Listen for: tiny, resonant clicks.",
+          "why": "A saw with a low cutoff, high resonance and a big DEPTH; the shortest decay.\n- WAVE Sawtooth\n- CUTOFF 2 · 378 Hz\n- RESONANCE 7\n- DEPTH (envelope to filter) 6\n- DECAY 0 · 120 ms\n- ACCENT (VCA) 0\n- Listen for: tiny, resonant clicks.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 2,
@@ -4080,7 +4080,7 @@
         {
           "title": "Rubbery",
           "module": "filter",
-          "why": "A saw with a low cutoff, a wide DEPTH and a little resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 2 · 297 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 5.5\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a rubbery, rolling bass.",
+          "why": "A saw with a low cutoff, a wide DEPTH and a little resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 2 · 378 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 5.5\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a rubbery, rolling bass.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 2,
@@ -4141,7 +4141,7 @@
         {
           "title": "Boom",
           "module": "filter",
-          "why": "A square into a low cutoff with a quick DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 1.5 · 246 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 4\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 0\n- Listen for: a booming electro bass.",
+          "why": "A square into a low cutoff with a quick DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 1.5 · 314 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 4\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 0\n- Listen for: a booming electro bass.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 1.5,
@@ -4199,7 +4199,7 @@
         {
           "title": "Soft",
           "module": "filter",
-          "why": "A square with a low-mid cutoff, a little resonance and DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 3 · 432 Hz\n- RESONANCE 4\n- DEPTH (envelope to filter) 2.5\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 0\n- Listen for: a soft, round pulse.",
+          "why": "A square with a low-mid cutoff, a little resonance and DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 3 · 551 Hz\n- RESONANCE 4\n- DEPTH (envelope to filter) 2.5\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 0\n- Listen for: a soft, round pulse.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 3,
@@ -4256,7 +4256,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square into a low cutoff, a little DEPTH; a long decay.\n- WAVE Square\n- CUTOFF 1.5 · 246 Hz\n- RESONANCE 1\n- DEPTH (envelope to filter) 2\n- DECAY 6 · 690 ms\n- ACCENT (VCA) 0\n- Listen for: a deep, slow bass.",
+          "why": "A square into a low cutoff, a little DEPTH; a long decay.\n- WAVE Square\n- CUTOFF 1.5 · 314 Hz\n- RESONANCE 1\n- DEPTH (envelope to filter) 2\n- DECAY 6 · 690 ms\n- ACCENT (VCA) 0\n- Listen for: a deep, slow bass.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 1.5,
@@ -4317,7 +4317,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a low-mid cutoff, a glow of resonance and DEPTH; a medium decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 432 Hz\n- RESONANCE 6\n- DEPTH (envelope to filter) 3\n- DECAY 4 · 380 ms\n- ACCENT (VCA) 0\n- Listen for: a soft, glowing pulse.",
+          "why": "A saw with a low-mid cutoff, a glow of resonance and DEPTH; a medium decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 551 Hz\n- RESONANCE 6\n- DEPTH (envelope to filter) 3\n- DECAY 4 · 380 ms\n- ACCENT (VCA) 0\n- Listen for: a soft, glowing pulse.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 3,
@@ -4431,7 +4431,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a middle cutoff, a little resonance and DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 4 · 629 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 2.5\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a soft, rippling arpeggio.",
+          "why": "A square with a middle cutoff, a little resonance and DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 4 · 802 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 2.5\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a soft, rippling arpeggio.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 4,
@@ -4513,7 +4513,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a low cutoff, a medium DEPTH and resonance; a short decay; a moderate accent.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 5\n- DEPTH (envelope to filter) 4.5\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 5\n- Listen for: a rolling, tight line.",
+          "why": "A saw with a low cutoff, a medium DEPTH and resonance; a short decay; a moderate accent.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 457 Hz\n- RESONANCE 5\n- DEPTH (envelope to filter) 4.5\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 5\n- Listen for: a rolling, tight line.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 2.5,
@@ -4576,7 +4576,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square into a low cutoff, a medium DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 1.5 · 246 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 3.5\n- DECAY 3.5 · 330 ms\n- ACCENT (VCA) 0\n- Listen for: a deep, heavy bass.",
+          "why": "A square into a low cutoff, a medium DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 1.5 · 314 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 3.5\n- DECAY 3.5 · 330 ms\n- ACCENT (VCA) 0\n- Listen for: a deep, heavy bass.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 1.5,
@@ -4641,7 +4641,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square into a low cutoff, a little resonance and DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 1.5 · 246 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 3\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 0\n- Listen for: a deep, pulsing bass.",
+          "why": "A square into a low cutoff, a little resonance and DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 1.5 · 314 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 3\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 0\n- Listen for: a deep, pulsing bass.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 1.5,
@@ -4710,7 +4710,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a bright cutoff, resonance and a quick DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 5.5 · 1.1 kHz\n- RESONANCE 5.5\n- DEPTH (envelope to filter) 3\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a bell-like, plucked tone.",
+          "why": "A square with a bright cutoff, resonance and a quick DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 5.5 · 1.4 kHz\n- RESONANCE 5.5\n- DEPTH (envelope to filter) 3\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a bell-like, plucked tone.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 5.5,
@@ -4776,7 +4776,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a low-mid cutoff, high resonance and a medium DEPTH; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 432 Hz\n- RESONANCE 7\n- DEPTH (envelope to filter) 4\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a cold, resonant tone.",
+          "why": "A saw with a low-mid cutoff, high resonance and a medium DEPTH; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 551 Hz\n- RESONANCE 7\n- DEPTH (envelope to filter) 4\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a cold, resonant tone.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 3,
@@ -4858,7 +4858,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a middle cutoff, a quick DEPTH and a little resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3.5 · 522 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 4\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a plucky, fretless-like tone.",
+          "why": "A saw with a middle cutoff, a quick DEPTH and a little resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3.5 · 665 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 4\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a plucky, fretless-like tone.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 3.5,
@@ -4923,7 +4923,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a middle cutoff, a quick DEPTH and gentle resonance; a medium decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 3.5\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 0\n- Listen for: a warm, plucked tone.",
+          "why": "A saw with a middle cutoff, a quick DEPTH and gentle resonance; a medium decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 802 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 3.5\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 0\n- Listen for: a warm, plucked tone.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 4,
@@ -4988,7 +4988,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a middle cutoff, a little resonance, no DEPTH; a long decay.\n- WAVE Sawtooth\n- CUTOFF 3.5 · 522 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 0\n- DECAY 8 · 1.2 s\n- ACCENT (VCA) 0\n- Listen for: a soft, warm lead.",
+          "why": "A saw with a middle cutoff, a little resonance, no DEPTH; a long decay.\n- WAVE Sawtooth\n- CUTOFF 3.5 · 665 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 0\n- DECAY 8 · 1.2 s\n- ACCENT (VCA) 0\n- Listen for: a soft, warm lead.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 3.5,
@@ -5061,7 +5061,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a low cutoff, a medium DEPTH and resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 2 · 297 Hz\n- RESONANCE 4\n- DEPTH (envelope to filter) 4\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a deep, pulsing bass.",
+          "why": "A saw with a low cutoff, a medium DEPTH and resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 2 · 378 Hz\n- RESONANCE 4\n- DEPTH (envelope to filter) 4\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a deep, pulsing bass.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 2,
@@ -5134,7 +5134,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a middle cutoff, a quick DEPTH and a little resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 2.5\n- DEPTH (envelope to filter) 3.5\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a delicate, plucked tone.",
+          "why": "A saw with a middle cutoff, a quick DEPTH and a little resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 802 Hz\n- RESONANCE 2.5\n- DEPTH (envelope to filter) 3.5\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a delicate, plucked tone.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 4,
@@ -5216,7 +5216,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a middle-low cutoff, a medium DEPTH and resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 432 Hz\n- RESONANCE 4.5\n- DEPTH (envelope to filter) 4\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a warm, pulsing riff.",
+          "why": "A saw with a middle-low cutoff, a medium DEPTH and resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 551 Hz\n- RESONANCE 4.5\n- DEPTH (envelope to filter) 4\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a warm, pulsing riff.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 3,
@@ -5275,7 +5275,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square into a low cutoff, no resonance; a long decay.\n- WAVE Square\n- CUTOFF 1.5 · 246 Hz\n- RESONANCE 0\n- DEPTH (envelope to filter) 1.5\n- DECAY 7 · 920 ms\n- ACCENT (VCA) 0\n- Listen for: a deep, warm sub.",
+          "why": "A square into a low cutoff, no resonance; a long decay.\n- WAVE Square\n- CUTOFF 1.5 · 314 Hz\n- RESONANCE 0\n- DEPTH (envelope to filter) 1.5\n- DECAY 7 · 920 ms\n- ACCENT (VCA) 0\n- Listen for: a deep, warm sub.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 1.5,
@@ -5344,7 +5344,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square into a low-mid cutoff, no resonance and a small DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 3 · 432 Hz\n- RESONANCE 0\n- DEPTH (envelope to filter) 2\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 0\n- Listen for: a soft, felted tone.",
+          "why": "A square into a low-mid cutoff, no resonance and a small DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 3 · 551 Hz\n- RESONANCE 0\n- DEPTH (envelope to filter) 2\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 0\n- Listen for: a soft, felted tone.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 3,
@@ -5407,7 +5407,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square into a low cutoff, a little DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 1\n- DEPTH (envelope to filter) 2\n- DECAY 3.5 · 330 ms\n- ACCENT (VCA) 0\n- Listen for: a warm, round bass.",
+          "why": "A square into a low cutoff, a little DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 2.5 · 457 Hz\n- RESONANCE 1\n- DEPTH (envelope to filter) 2\n- DECAY 3.5 · 330 ms\n- ACCENT (VCA) 0\n- Listen for: a warm, round bass.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 2.5,
@@ -5468,7 +5468,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a low cutoff, a medium DEPTH and a little resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 4\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a rolling, punchy bass.",
+          "why": "A saw with a low cutoff, a medium DEPTH and a little resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 457 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 4\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a rolling, punchy bass.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 2.5,
@@ -5532,7 +5532,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a low cutoff, a wide DEPTH and resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 2 · 297 Hz\n- RESONANCE 4\n- DEPTH (envelope to filter) 5.5\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a rubbery, bouncy bass.",
+          "why": "A saw with a low cutoff, a wide DEPTH and resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 2 · 378 Hz\n- RESONANCE 4\n- DEPTH (envelope to filter) 5.5\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a rubbery, bouncy bass.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 2,
@@ -5645,7 +5645,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a low-mid cutoff, a medium DEPTH and resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 432 Hz\n- RESONANCE 5\n- DEPTH (envelope to filter) 4\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a dark, rolling arpeggio.",
+          "why": "A saw with a low-mid cutoff, a medium DEPTH and resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 551 Hz\n- RESONANCE 5\n- DEPTH (envelope to filter) 4\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a dark, rolling arpeggio.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 3,
@@ -5715,7 +5715,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a middle cutoff, a small DEPTH; the shortest decay so every chop is clean.\n- WAVE Sawtooth\n- CUTOFF 4.5 · 760 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 2\n- DECAY 0 · 120 ms\n- ACCENT (VCA) 0\n- Listen for: a chopped, stuttering tone.",
+          "why": "A saw with a middle cutoff, a small DEPTH; the shortest decay so every chop is clean.\n- WAVE Sawtooth\n- CUTOFF 4.5 · 968 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 2\n- DECAY 0 · 120 ms\n- ACCENT (VCA) 0\n- Listen for: a chopped, stuttering tone.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 4.5,
@@ -5790,7 +5790,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a low cutoff, a wide DEPTH and high resonance; a short decay; a strong accent.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 8.5\n- DEPTH (envelope to filter) 6.5\n- DECAY 2.5 · 250 ms\n- ACCENT (VCA) 8\n- Listen for: a raw squelch.",
+          "why": "A saw with a low cutoff, a wide DEPTH and high resonance; a short decay; a strong accent.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 457 Hz\n- RESONANCE 8.5\n- DEPTH (envelope to filter) 6.5\n- DECAY 2.5 · 250 ms\n- ACCENT (VCA) 8\n- Listen for: a raw squelch.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 2.5,
@@ -5855,7 +5855,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a middle cutoff, a small DEPTH and gentle resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 3.5\n- DEPTH (envelope to filter) 2.5\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a soft, wistful tone.",
+          "why": "A saw with a middle cutoff, a small DEPTH and gentle resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 802 Hz\n- RESONANCE 3.5\n- DEPTH (envelope to filter) 2.5\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a soft, wistful tone.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 4,
@@ -5940,7 +5940,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square into a low-mid cutoff, no resonance and a small DEPTH; a short-medium decay.\n- WAVE Square\n- CUTOFF 3 · 432 Hz\n- RESONANCE 0\n- DEPTH (envelope to filter) 2\n- DECAY 2 · 210 ms\n- ACCENT (VCA) 0\n- Listen for: a soft, felted tone.",
+          "why": "A square into a low-mid cutoff, no resonance and a small DEPTH; a short-medium decay.\n- WAVE Square\n- CUTOFF 3 · 551 Hz\n- RESONANCE 0\n- DEPTH (envelope to filter) 2\n- DECAY 2 · 210 ms\n- ACCENT (VCA) 0\n- Listen for: a soft, felted tone.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 3,
@@ -6010,7 +6010,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a low-mid cutoff, a medium DEPTH and resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 5\n- DEPTH (envelope to filter) 4\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a deep, filtered sequence.",
+          "why": "A saw with a low-mid cutoff, a medium DEPTH and resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 457 Hz\n- RESONANCE 5\n- DEPTH (envelope to filter) 4\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a deep, filtered sequence.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 2.5,
@@ -6066,7 +6066,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square into a very low cutoff, no resonance; a long decay.\n- WAVE Square\n- CUTOFF 1 · 204 Hz\n- RESONANCE 0\n- DEPTH (envelope to filter) 2\n- DECAY 8 · 1.2 s\n- ACCENT (VCA) 0\n- Listen for: a deep sub.",
+          "why": "A square into a very low cutoff, no resonance; a long decay.\n- WAVE Square\n- CUTOFF 1 · 260 Hz\n- RESONANCE 0\n- DEPTH (envelope to filter) 2\n- DECAY 8 · 1.2 s\n- ACCENT (VCA) 0\n- Listen for: a deep sub.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 1,
@@ -6125,7 +6125,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a low cutoff, a moderate DEPTH and resonance; a long decay.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 7\n- DEPTH (envelope to filter) 4\n- DECAY 6 · 690 ms\n- ACCENT (VCA) 0\n- Listen for: a soft, glowing squelch.",
+          "why": "A saw with a low cutoff, a moderate DEPTH and resonance; a long decay.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 457 Hz\n- RESONANCE 7\n- DEPTH (envelope to filter) 4\n- DECAY 6 · 690 ms\n- ACCENT (VCA) 0\n- Listen for: a soft, glowing squelch.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 2.5,
@@ -6180,7 +6180,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a low cutoff, resonance and a medium DEPTH; a short decay.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 6\n- DEPTH (envelope to filter) 4\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a muffled stab.",
+          "why": "A saw with a low cutoff, resonance and a medium DEPTH; a short decay.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 457 Hz\n- RESONANCE 6\n- DEPTH (envelope to filter) 4\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a muffled stab.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 2.5,
@@ -6263,7 +6263,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a brighter cutoff, a small DEPTH; a short decay.\n- WAVE Sawtooth\n- CUTOFF 4.5 · 760 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 2.5\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a bright, driving figure.",
+          "why": "A saw with a brighter cutoff, a small DEPTH; a short decay.\n- WAVE Sawtooth\n- CUTOFF 4.5 · 968 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 2.5\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a bright, driving figure.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 4.5,
@@ -6321,7 +6321,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a middle cutoff, high resonance and a quick DEPTH; a long decay.\n- WAVE Square\n- CUTOFF 4 · 629 Hz\n- RESONANCE 7\n- DEPTH (envelope to filter) 4\n- DECAY 8 · 1.2 s\n- ACCENT (VCA) 0\n- Listen for: a ringing, bell-like tone.",
+          "why": "A square with a middle cutoff, high resonance and a quick DEPTH; a long decay.\n- WAVE Square\n- CUTOFF 4 · 802 Hz\n- RESONANCE 7\n- DEPTH (envelope to filter) 4\n- DECAY 8 · 1.2 s\n- ACCENT (VCA) 0\n- Listen for: a ringing, bell-like tone.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 4,
@@ -6389,7 +6389,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a bright cutoff, resonance and a quick DEPTH; a short-medium decay.\n- WAVE Square\n- CUTOFF 5.5 · 1.1 kHz\n- RESONANCE 5\n- DEPTH (envelope to filter) 3\n- DECAY 2.5 · 250 ms\n- ACCENT (VCA) 0\n- Listen for: a twinkling, bell-like tone.",
+          "why": "A square with a bright cutoff, resonance and a quick DEPTH; a short-medium decay.\n- WAVE Square\n- CUTOFF 5.5 · 1.4 kHz\n- RESONANCE 5\n- DEPTH (envelope to filter) 3\n- DECAY 2.5 · 250 ms\n- ACCENT (VCA) 0\n- Listen for: a twinkling, bell-like tone.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 5.5,
@@ -6474,7 +6474,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a brighter cutoff, a quick DEPTH and a little resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 5 · 917 Hz\n- RESONANCE 2.5\n- DEPTH (envelope to filter) 3.5\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a bright, plucked tone.",
+          "why": "A saw with a brighter cutoff, a quick DEPTH and a little resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 5 · 1.2 kHz\n- RESONANCE 2.5\n- DEPTH (envelope to filter) 3.5\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a bright, plucked tone.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 5,
@@ -6547,7 +6547,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a brighter cutoff, a quick DEPTH and resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 5 · 917 Hz\n- RESONANCE 6\n- DEPTH (envelope to filter) 4\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a bright, twangy pluck.",
+          "why": "A saw with a brighter cutoff, a quick DEPTH and resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 5 · 1.2 kHz\n- RESONANCE 6\n- DEPTH (envelope to filter) 4\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a bright, twangy pluck.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 5,
@@ -6650,7 +6650,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a bright cutoff, a little resonance and DEPTH; the shortest decay so each strum is clear.\n- WAVE Sawtooth\n- CUTOFF 5.5 · 1.1 kHz\n- RESONANCE 2\n- DEPTH (envelope to filter) 2\n- DECAY 0 · 120 ms\n- ACCENT (VCA) 0\n- Listen for: a bright, strummed tremolo.",
+          "why": "A saw with a bright cutoff, a little resonance and DEPTH; the shortest decay so each strum is clear.\n- WAVE Sawtooth\n- CUTOFF 5.5 · 1.4 kHz\n- RESONANCE 2\n- DEPTH (envelope to filter) 2\n- DECAY 0 · 120 ms\n- ACCENT (VCA) 0\n- Listen for: a bright, strummed tremolo.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 5.5,
@@ -6737,7 +6737,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a bright cutoff, resonance for metal, and a quick DEPTH; the shortest decay.\n- WAVE Sawtooth\n- CUTOFF 6 · 1.3 kHz\n- RESONANCE 5\n- DEPTH (envelope to filter) 3\n- DECAY 0 · 120 ms\n- ACCENT (VCA) 0\n- Listen for: a bright, metallic pluck.",
+          "why": "A saw with a bright cutoff, resonance for metal, and a quick DEPTH; the shortest decay.\n- WAVE Sawtooth\n- CUTOFF 6 · 1.7 kHz\n- RESONANCE 5\n- DEPTH (envelope to filter) 3\n- DECAY 0 · 120 ms\n- ACCENT (VCA) 0\n- Listen for: a bright, metallic pluck.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 6,
@@ -6872,7 +6872,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a bright cutoff, a little resonance; the shortest decay.\n- WAVE Sawtooth\n- CUTOFF 5.5 · 1.1 kHz\n- RESONANCE 2.5\n- DEPTH (envelope to filter) 2\n- DECAY 0 · 120 ms\n- ACCENT (VCA) 0\n- Listen for: a bright, tremolo-picked tone.",
+          "why": "A saw with a bright cutoff, a little resonance; the shortest decay.\n- WAVE Sawtooth\n- CUTOFF 5.5 · 1.4 kHz\n- RESONANCE 2.5\n- DEPTH (envelope to filter) 2\n- DECAY 0 · 120 ms\n- ACCENT (VCA) 0\n- Listen for: a bright, tremolo-picked tone.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 5.5,
@@ -6937,7 +6937,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a middle cutoff, high resonance and DEPTH; a medium-long decay.\n- WAVE Square\n- CUTOFF 3.5 · 522 Hz\n- RESONANCE 7\n- DEPTH (envelope to filter) 4\n- DECAY 5 · 510 ms\n- ACCENT (VCA) 0\n- Listen for: a ringing steel tone.",
+          "why": "A square with a middle cutoff, high resonance and DEPTH; a medium-long decay.\n- WAVE Square\n- CUTOFF 3.5 · 665 Hz\n- RESONANCE 7\n- DEPTH (envelope to filter) 4\n- DECAY 5 · 510 ms\n- ACCENT (VCA) 0\n- Listen for: a ringing steel tone.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 3.5,
@@ -7013,7 +7013,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a bright cutoff, resonance and a quick DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 5.5 · 1.1 kHz\n- RESONANCE 5\n- DEPTH (envelope to filter) 3\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a bright, hammered tone.",
+          "why": "A square with a bright cutoff, resonance and a quick DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 5.5 · 1.4 kHz\n- RESONANCE 5\n- DEPTH (envelope to filter) 3\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a bright, hammered tone.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 5.5,
@@ -7093,7 +7093,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a bright cutoff, resonance and a quick DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 5.5 · 1.1 kHz\n- RESONANCE 5.5\n- DEPTH (envelope to filter) 3.5\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a bright, hammered tone.",
+          "why": "A square with a bright cutoff, resonance and a quick DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 5.5 · 1.4 kHz\n- RESONANCE 5.5\n- DEPTH (envelope to filter) 3.5\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a bright, hammered tone.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 5.5,
@@ -7162,7 +7162,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a middle-bright cutoff, resonance and a quick DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 5 · 917 Hz\n- RESONANCE 5\n- DEPTH (envelope to filter) 3\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 0\n- Listen for: a shimmering, hammered tone.",
+          "why": "A square with a middle-bright cutoff, resonance and a quick DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 5 · 1.2 kHz\n- RESONANCE 5\n- DEPTH (envelope to filter) 3\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 0\n- Listen for: a shimmering, hammered tone.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 5,
@@ -7244,7 +7244,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a middle cutoff, a quick DEPTH and a little resonance; a short-medium decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 2.5\n- DEPTH (envelope to filter) 3.5\n- DECAY 2 · 210 ms\n- ACCENT (VCA) 0\n- Listen for: a soft, plucked harp tone.",
+          "why": "A saw with a middle cutoff, a quick DEPTH and a little resonance; a short-medium decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 802 Hz\n- RESONANCE 2.5\n- DEPTH (envelope to filter) 3.5\n- DECAY 2 · 210 ms\n- ACCENT (VCA) 0\n- Listen for: a soft, plucked harp tone.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 4,
@@ -7290,7 +7290,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square into a middle cutoff with no resonance or DEPTH: nearly pure. The longest decay.\n- WAVE Square\n- CUTOFF 4 · 629 Hz\n- RESONANCE 0\n- DEPTH (envelope to filter) 0\n- DECAY 10 · 2.2 s\n- ACCENT (VCA) 0\n- Listen for: a pure, singing tone.",
+          "why": "A square into a middle cutoff with no resonance or DEPTH: nearly pure. The longest decay.\n- WAVE Square\n- CUTOFF 4 · 802 Hz\n- RESONANCE 0\n- DEPTH (envelope to filter) 0\n- DECAY 10 · 2.2 s\n- ACCENT (VCA) 0\n- Listen for: a pure, singing tone.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 4,
@@ -7347,7 +7347,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a middle cutoff, a glow of resonance, no DEPTH; the longest decay.\n- WAVE Sawtooth\n- CUTOFF 3.5 · 522 Hz\n- RESONANCE 4\n- DEPTH (envelope to filter) 0\n- DECAY 10 · 2.2 s\n- ACCENT (VCA) 0\n- Listen for: a soft, singing tone that glides.",
+          "why": "A saw with a middle cutoff, a glow of resonance, no DEPTH; the longest decay.\n- WAVE Sawtooth\n- CUTOFF 3.5 · 665 Hz\n- RESONANCE 4\n- DEPTH (envelope to filter) 0\n- DECAY 10 · 2.2 s\n- ACCENT (VCA) 0\n- Listen for: a soft, singing tone that glides.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 3.5,
@@ -7423,7 +7423,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a middle cutoff, resonance for the ring, and a quick DEPTH; a medium-long decay.\n- WAVE Square\n- CUTOFF 4 · 629 Hz\n- RESONANCE 5\n- DEPTH (envelope to filter) 3\n- DECAY 5 · 510 ms\n- ACCENT (VCA) 0\n- Listen for: a soft, ringing mallet tone.",
+          "why": "A square with a middle cutoff, resonance for the ring, and a quick DEPTH; a medium-long decay.\n- WAVE Square\n- CUTOFF 4 · 802 Hz\n- RESONANCE 5\n- DEPTH (envelope to filter) 3\n- DECAY 5 · 510 ms\n- ACCENT (VCA) 0\n- Listen for: a soft, ringing mallet tone.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 4,
@@ -7485,7 +7485,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a middle cutoff, a little resonance and DEPTH; a long decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 2\n- DECAY 7 · 920 ms\n- ACCENT (VCA) 0\n- Listen for: a sweet, singing tone.",
+          "why": "A saw with a middle cutoff, a little resonance and DEPTH; a long decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 802 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 2\n- DECAY 7 · 920 ms\n- ACCENT (VCA) 0\n- Listen for: a sweet, singing tone.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 4,
@@ -7554,7 +7554,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a middle-bright cutoff and a little resonance; a long decay.\n- WAVE Square\n- CUTOFF 5 · 917 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 1\n- DECAY 7 · 920 ms\n- ACCENT (VCA) 0\n- Listen for: a reedy accordion tone.",
+          "why": "A square with a middle-bright cutoff and a little resonance; a long decay.\n- WAVE Square\n- CUTOFF 5 · 1.2 kHz\n- RESONANCE 3\n- DEPTH (envelope to filter) 1\n- DECAY 7 · 920 ms\n- ACCENT (VCA) 0\n- Listen for: a reedy accordion tone.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 5,
@@ -7608,7 +7608,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a middle cutoff, very high resonance and DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 4 · 629 Hz\n- RESONANCE 9\n- DEPTH (envelope to filter) 5\n- DECAY 4 · 380 ms\n- ACCENT (VCA) 0\n- Listen for: a pure, resonant ping.",
+          "why": "A square with a middle cutoff, very high resonance and DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 4 · 802 Hz\n- RESONANCE 9\n- DEPTH (envelope to filter) 5\n- DECAY 4 · 380 ms\n- ACCENT (VCA) 0\n- Listen for: a pure, resonant ping.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 4,
@@ -7670,7 +7670,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a bright cutoff, a little resonance; a short decay.\n- WAVE Square\n- CUTOFF 7 · 1.9 kHz\n- RESONANCE 2\n- DEPTH (envelope to filter) 1\n- DECAY 0.5 · 140 ms\n- ACCENT (VCA) 0\n- Listen for: clean, short beeps.",
+          "why": "A square with a bright cutoff, a little resonance; a short decay.\n- WAVE Square\n- CUTOFF 7 · 2.5 kHz\n- RESONANCE 2\n- DEPTH (envelope to filter) 1\n- DECAY 0.5 · 140 ms\n- ACCENT (VCA) 0\n- Listen for: clean, short beeps.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 7,
@@ -7729,7 +7729,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a middle cutoff, a big DEPTH and resonance for the knock; the shortest decay.\n- WAVE Square\n- CUTOFF 3 · 432 Hz\n- RESONANCE 5\n- DEPTH (envelope to filter) 7\n- DECAY 0 · 120 ms\n- ACCENT (VCA) 0\n- Listen for: a ping-pong ball bouncing to rest.",
+          "why": "A square with a middle cutoff, a big DEPTH and resonance for the knock; the shortest decay.\n- WAVE Square\n- CUTOFF 3 · 551 Hz\n- RESONANCE 5\n- DEPTH (envelope to filter) 7\n- DECAY 0 · 120 ms\n- ACCENT (VCA) 0\n- Listen for: a ping-pong ball bouncing to rest.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 3,
@@ -7774,7 +7774,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a middle cutoff, full DEPTH and very high resonance; the shortest decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 9.5\n- DEPTH (envelope to filter) 10\n- DECAY 0 · 120 ms\n- ACCENT (VCA) 8\n- Listen for: a fast, resonant zap.",
+          "why": "A saw with a middle cutoff, full DEPTH and very high resonance; the shortest decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 802 Hz\n- RESONANCE 9.5\n- DEPTH (envelope to filter) 10\n- DECAY 0 · 120 ms\n- ACCENT (VCA) 8\n- Listen for: a fast, resonant zap.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 4,
@@ -7823,7 +7823,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a middle-low cutoff, high resonance and DEPTH; the longest decay.\n- WAVE Square\n- CUTOFF 3 · 432 Hz\n- RESONANCE 8\n- DEPTH (envelope to filter) 4\n- DECAY 10 · 2.2 s\n- ACCENT (VCA) 0\n- Listen for: a deep, ringing bell.",
+          "why": "A square with a middle-low cutoff, high resonance and DEPTH; the longest decay.\n- WAVE Square\n- CUTOFF 3 · 551 Hz\n- RESONANCE 8\n- DEPTH (envelope to filter) 4\n- DECAY 10 · 2.2 s\n- ACCENT (VCA) 0\n- Listen for: a deep, ringing bell.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 3,
@@ -7875,7 +7875,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a middle cutoff, very high resonance and a small DEPTH; the longest decay.\n- WAVE Square\n- CUTOFF 4 · 629 Hz\n- RESONANCE 9\n- DEPTH (envelope to filter) 3\n- DECAY 10 · 2.2 s\n- ACCENT (VCA) 0\n- Listen for: a pure, ringing tone.",
+          "why": "A square with a middle cutoff, very high resonance and a small DEPTH; the longest decay.\n- WAVE Square\n- CUTOFF 4 · 802 Hz\n- RESONANCE 9\n- DEPTH (envelope to filter) 3\n- DECAY 10 · 2.2 s\n- ACCENT (VCA) 0\n- Listen for: a pure, ringing tone.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 4,
@@ -7934,7 +7934,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a low-mid cutoff, some resonance, no DEPTH; the longest decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 432 Hz\n- RESONANCE 5\n- DEPTH (envelope to filter) 0\n- DECAY 10 · 2.2 s\n- ACCENT (VCA) 0\n- Listen for: a long, swooping moan.",
+          "why": "A saw with a low-mid cutoff, some resonance, no DEPTH; the longest decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 551 Hz\n- RESONANCE 5\n- DEPTH (envelope to filter) 0\n- DECAY 10 · 2.2 s\n- ACCENT (VCA) 0\n- Listen for: a long, swooping moan.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 3,
@@ -7994,7 +7994,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a bright cutoff, high resonance and a quick DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 6 · 1.3 kHz\n- RESONANCE 7\n- DEPTH (envelope to filter) 3\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 0\n- Listen for: a bright, metallic ping.",
+          "why": "A square with a bright cutoff, high resonance and a quick DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 6 · 1.7 kHz\n- RESONANCE 7\n- DEPTH (envelope to filter) 3\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 0\n- Listen for: a bright, metallic ping.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 6,
@@ -8052,7 +8052,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a low-mid cutoff and a full DEPTH for the click; the shortest decay.\n- WAVE Square\n- CUTOFF 3 · 432 Hz\n- RESONANCE 4\n- DEPTH (envelope to filter) 8\n- DECAY 0 · 120 ms\n- ACCENT (VCA) 0\n- Listen for: a clock ticking and tocking.",
+          "why": "A square with a low-mid cutoff and a full DEPTH for the click; the shortest decay.\n- WAVE Square\n- CUTOFF 3 · 551 Hz\n- RESONANCE 4\n- DEPTH (envelope to filter) 8\n- DECAY 0 · 120 ms\n- ACCENT (VCA) 0\n- Listen for: a clock ticking and tocking.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 3,
@@ -8104,7 +8104,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a low-mid cutoff, full DEPTH and some resonance; the shortest decay.\n- WAVE Square\n- CUTOFF 3 · 432 Hz\n- RESONANCE 5\n- DEPTH (envelope to filter) 10\n- DECAY 0 · 120 ms\n- ACCENT (VCA) 0\n- Listen for: typewriter clatter and a bell.",
+          "why": "A square with a low-mid cutoff, full DEPTH and some resonance; the shortest decay.\n- WAVE Square\n- CUTOFF 3 · 551 Hz\n- RESONANCE 5\n- DEPTH (envelope to filter) 10\n- DECAY 0 · 120 ms\n- ACCENT (VCA) 0\n- Listen for: typewriter clatter and a bell.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 3,
@@ -8166,7 +8166,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a middle cutoff, high resonance, no DEPTH; a long decay so it sustains like a bowed wheel.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 7\n- DEPTH (envelope to filter) 0\n- DECAY 7 · 920 ms\n- ACCENT (VCA) 0\n- Listen for: a nasal, sustained tone.",
+          "why": "A saw with a middle cutoff, high resonance, no DEPTH; a long decay so it sustains like a bowed wheel.\n- WAVE Sawtooth\n- CUTOFF 4 · 802 Hz\n- RESONANCE 7\n- DEPTH (envelope to filter) 0\n- DECAY 7 · 920 ms\n- ACCENT (VCA) 0\n- Listen for: a nasal, sustained tone.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 4,
@@ -8235,7 +8235,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a middle cutoff, a quick DEPTH and a little resonance; a medium-long decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 2.5\n- DEPTH (envelope to filter) 3\n- DECAY 5 · 510 ms\n- ACCENT (VCA) 0\n- Listen for: a ringing harp pluck.",
+          "why": "A saw with a middle cutoff, a quick DEPTH and a little resonance; a medium-long decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 802 Hz\n- RESONANCE 2.5\n- DEPTH (envelope to filter) 3\n- DECAY 5 · 510 ms\n- ACCENT (VCA) 0\n- Listen for: a ringing harp pluck.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 4,
@@ -8317,7 +8317,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a bright cutoff, a quick DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 5 · 917 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 3\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a bright, bouncy square.",
+          "why": "A square with a bright cutoff, a quick DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 5 · 1.2 kHz\n- RESONANCE 2\n- DEPTH (envelope to filter) 3\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a bright, bouncy square.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 5,
@@ -8399,7 +8399,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a low cutoff, a medium DEPTH and resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 4.5\n- DEPTH (envelope to filter) 4\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a dark, driving sequence.",
+          "why": "A saw with a low cutoff, a medium DEPTH and resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 457 Hz\n- RESONANCE 4.5\n- DEPTH (envelope to filter) 4\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a dark, driving sequence.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 2.5,
@@ -8480,7 +8480,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a low-mid cutoff, a quick DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 3 · 432 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 3.5\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a pumping octave sequence.",
+          "why": "A square with a low-mid cutoff, a quick DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 3 · 551 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 3.5\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a pumping octave sequence.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 3,
@@ -8537,7 +8537,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a low-mid cutoff, a medium DEPTH and a little resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 432 Hz\n- RESONANCE 2.5\n- DEPTH (envelope to filter) 4\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a punchy, glossy bass.",
+          "why": "A saw with a low-mid cutoff, a medium DEPTH and a little resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 551 Hz\n- RESONANCE 2.5\n- DEPTH (envelope to filter) 4\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a punchy, glossy bass.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 3,
@@ -8608,7 +8608,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a low-mid cutoff, a medium DEPTH and resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 432 Hz\n- RESONANCE 4\n- DEPTH (envelope to filter) 4\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a cool, ticking bass.",
+          "why": "A saw with a low-mid cutoff, a medium DEPTH and resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 551 Hz\n- RESONANCE 4\n- DEPTH (envelope to filter) 4\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a cool, ticking bass.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 3,
@@ -8672,7 +8672,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a middle cutoff, a little resonance; a medium decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 2\n- DECAY 4 · 380 ms\n- ACCENT (VCA) 0\n- Listen for: a cold, plain riff.",
+          "why": "A saw with a middle cutoff, a little resonance; a medium decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 802 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 2\n- DECAY 4 · 380 ms\n- ACCENT (VCA) 0\n- Listen for: a cold, plain riff.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 4,
@@ -8741,7 +8741,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a middle cutoff, a quick DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 3.5 · 522 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 3.5\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a crisp, bouncy bass.",
+          "why": "A square with a middle cutoff, a quick DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 3.5 · 665 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 3.5\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a crisp, bouncy bass.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 3.5,
@@ -8796,7 +8796,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a low-mid cutoff and a little DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 3 · 432 Hz\n- RESONANCE 1.5\n- DEPTH (envelope to filter) 2.5\n- DECAY 2.5 · 250 ms\n- ACCENT (VCA) 0\n- Listen for: a round, bouncy bass.",
+          "why": "A square with a low-mid cutoff and a little DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 3 · 551 Hz\n- RESONANCE 1.5\n- DEPTH (envelope to filter) 2.5\n- DECAY 2.5 · 250 ms\n- ACCENT (VCA) 0\n- Listen for: a round, bouncy bass.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 3,
@@ -8854,7 +8854,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a low-mid cutoff, a medium DEPTH; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 432 Hz\n- RESONANCE 2.5\n- DEPTH (envelope to filter) 4\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a pumping offbeat bass.",
+          "why": "A saw with a low-mid cutoff, a medium DEPTH; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 551 Hz\n- RESONANCE 2.5\n- DEPTH (envelope to filter) 4\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a pumping offbeat bass.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 3,
@@ -8925,7 +8925,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a middle cutoff, a quick DEPTH; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3.5 · 522 Hz\n- RESONANCE 2.5\n- DEPTH (envelope to filter) 3.5\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a bright, galloping bass.",
+          "why": "A saw with a middle cutoff, a quick DEPTH; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3.5 · 665 Hz\n- RESONANCE 2.5\n- DEPTH (envelope to filter) 3.5\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a bright, galloping bass.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 3.5,
@@ -8997,7 +8997,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with the filter almost open, no resonance or DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 9 · 4.1 kHz\n- RESONANCE 0\n- DEPTH (envelope to filter) 0\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a raw, bright square.",
+          "why": "A square with the filter almost open, no resonance or DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 9 · 5.3 kHz\n- RESONANCE 0\n- DEPTH (envelope to filter) 0\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a raw, bright square.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 9,
@@ -9063,7 +9063,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a bright cutoff, no resonance, a little DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 7 · 1.9 kHz\n- RESONANCE 0\n- DEPTH (envelope to filter) 1\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 0\n- Listen for: a bold, heroic 8-bit melody.",
+          "why": "A square with a bright cutoff, no resonance, a little DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 7 · 2.5 kHz\n- RESONANCE 0\n- DEPTH (envelope to filter) 1\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 0\n- Listen for: a bold, heroic 8-bit melody.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 7,
@@ -9129,7 +9129,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a low cutoff, a big DEPTH and medium-high resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 7\n- DEPTH (envelope to filter) 6.5\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a scratchy “wacka” on every note.",
+          "why": "A saw with a low cutoff, a big DEPTH and medium-high resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 457 Hz\n- RESONANCE 7\n- DEPTH (envelope to filter) 6.5\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a scratchy “wacka” on every note.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 2.5,
@@ -9191,7 +9191,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square into a low cutoff, a quick DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 2 · 297 Hz\n- RESONANCE 1\n- DEPTH (envelope to filter) 3\n- DECAY 2.5 · 250 ms\n- ACCENT (VCA) 0\n- Listen for: a warm, bouncy bass.",
+          "why": "A square into a low cutoff, a quick DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 2 · 378 Hz\n- RESONANCE 1\n- DEPTH (envelope to filter) 3\n- DECAY 2.5 · 250 ms\n- ACCENT (VCA) 0\n- Listen for: a warm, bouncy bass.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 2,
@@ -9262,7 +9262,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a brighter cutoff, a quick DEPTH and a little resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 5 · 917 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 3\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a sweet, bright guitar figure.",
+          "why": "A saw with a brighter cutoff, a quick DEPTH and a little resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 5 · 1.2 kHz\n- RESONANCE 2\n- DEPTH (envelope to filter) 3\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a sweet, bright guitar figure.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 5,
@@ -9333,7 +9333,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a bright cutoff, a quick DEPTH and a little resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 5.5 · 1.1 kHz\n- RESONANCE 2.5\n- DEPTH (envelope to filter) 3\n- DECAY 0.5 · 140 ms\n- ACCENT (VCA) 0\n- Listen for: a sparkling, bright pluck.",
+          "why": "A saw with a bright cutoff, a quick DEPTH and a little resonance; a short decay.\n- WAVE Sawtooth\n- CUTOFF 5.5 · 1.4 kHz\n- RESONANCE 2.5\n- DEPTH (envelope to filter) 3\n- DECAY 0.5 · 140 ms\n- ACCENT (VCA) 0\n- Listen for: a sparkling, bright pluck.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 5.5,
@@ -9399,7 +9399,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square into a low cutoff with a quick DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 2 · 297 Hz\n- RESONANCE 1\n- DEPTH (envelope to filter) 3.5\n- DECAY 2 · 210 ms\n- ACCENT (VCA) 0\n- Listen for: a deep, bouncing samba bass.",
+          "why": "A square into a low cutoff with a quick DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 2 · 378 Hz\n- RESONANCE 1\n- DEPTH (envelope to filter) 3.5\n- DECAY 2 · 210 ms\n- ACCENT (VCA) 0\n- Listen for: a deep, bouncing samba bass.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 2,
@@ -9455,7 +9455,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a low-mid cutoff, a quick DEPTH; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 432 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 4\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a punchy, stomping bass.",
+          "why": "A saw with a low-mid cutoff, a quick DEPTH; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 551 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 4\n- DECAY 1 · 160 ms\n- ACCENT (VCA) 0\n- Listen for: a punchy, stomping bass.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 3,
@@ -9520,7 +9520,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a low-mid cutoff, a little DEPTH; a medium decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 432 Hz\n- RESONANCE 1.5\n- DEPTH (envelope to filter) 2.5\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 0\n- Listen for: a round, brassy tone.",
+          "why": "A saw with a low-mid cutoff, a little DEPTH; a medium decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 551 Hz\n- RESONANCE 1.5\n- DEPTH (envelope to filter) 2.5\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 0\n- Listen for: a round, brassy tone.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 3,
@@ -9600,7 +9600,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a middle cutoff, a quick DEPTH; a short-medium decay, like a harpsichord.\n- WAVE Square\n- CUTOFF 4 · 629 Hz\n- RESONANCE 1.5\n- DEPTH (envelope to filter) 3\n- DECAY 2 · 210 ms\n- ACCENT (VCA) 0\n- Listen for: a steady, walking baroque bass.",
+          "why": "A square with a middle cutoff, a quick DEPTH; a short-medium decay, like a harpsichord.\n- WAVE Square\n- CUTOFF 4 · 802 Hz\n- RESONANCE 1.5\n- DEPTH (envelope to filter) 3\n- DECAY 2 · 210 ms\n- ACCENT (VCA) 0\n- Listen for: a steady, walking baroque bass.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 4,
@@ -9655,7 +9655,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a middle cutoff, a quick DEPTH; a short decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 1.5\n- DEPTH (envelope to filter) 3.5\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a bouncing stride left hand.",
+          "why": "A saw with a middle cutoff, a quick DEPTH; a short decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 802 Hz\n- RESONANCE 1.5\n- DEPTH (envelope to filter) 3.5\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a bouncing stride left hand.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 4,
@@ -9714,7 +9714,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a low-mid cutoff, a medium DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 3 · 432 Hz\n- RESONANCE 1.5\n- DEPTH (envelope to filter) 3.5\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a fluid, funky bass.",
+          "why": "A square with a low-mid cutoff, a medium DEPTH; a short decay.\n- WAVE Square\n- CUTOFF 3 · 551 Hz\n- RESONANCE 1.5\n- DEPTH (envelope to filter) 3.5\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a fluid, funky bass.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 3,
@@ -9769,7 +9769,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a low-mid cutoff, a quick DEPTH; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 432 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 3.5\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a bouncing octave bass.",
+          "why": "A saw with a low-mid cutoff, a quick DEPTH; a short decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 551 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 3.5\n- DECAY 1.5 · 190 ms\n- ACCENT (VCA) 0\n- Listen for: a bouncing octave bass.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 3,
@@ -9851,7 +9851,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a middle cutoff, gentle resonance and DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 3.5 · 522 Hz\n- RESONANCE 3.5\n- DEPTH (envelope to filter) 2.5\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 0\n- Listen for: a soft, round arpeggio.",
+          "why": "A square with a middle cutoff, gentle resonance and DEPTH; a medium decay.\n- WAVE Square\n- CUTOFF 3.5 · 665 Hz\n- RESONANCE 3.5\n- DEPTH (envelope to filter) 2.5\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 0\n- Listen for: a soft, round arpeggio.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 3.5,
@@ -9914,7 +9914,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square into a middle-low cutoff, no resonance, a small DEPTH; a long decay.\n- WAVE Square\n- CUTOFF 3.5 · 522 Hz\n- RESONANCE 0\n- DEPTH (envelope to filter) 1.5\n- DECAY 8 · 1.2 s\n- ACCENT (VCA) 0\n- Listen for: a soft, round tone.",
+          "why": "A square into a middle-low cutoff, no resonance, a small DEPTH; a long decay.\n- WAVE Square\n- CUTOFF 3.5 · 665 Hz\n- RESONANCE 0\n- DEPTH (envelope to filter) 1.5\n- DECAY 8 · 1.2 s\n- ACCENT (VCA) 0\n- Listen for: a soft, round tone.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 3.5,
@@ -9971,7 +9971,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a middle-low cutoff, a glow of resonance, no DEPTH; the longest decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 432 Hz\n- RESONANCE 5\n- DEPTH (envelope to filter) 0\n- DECAY 10 · 2.2 s\n- ACCENT (VCA) 0\n- Listen for: a soft, glowing tone.",
+          "why": "A saw with a middle-low cutoff, a glow of resonance, no DEPTH; the longest decay.\n- WAVE Sawtooth\n- CUTOFF 3 · 551 Hz\n- RESONANCE 5\n- DEPTH (envelope to filter) 0\n- DECAY 10 · 2.2 s\n- ACCENT (VCA) 0\n- Listen for: a soft, glowing tone.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 3,
@@ -10025,7 +10025,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square into a low cutoff, a little resonance, no DEPTH; the longest decay.\n- WAVE Square\n- CUTOFF 2 · 297 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 0\n- DECAY 10 · 2.2 s\n- ACCENT (VCA) 0\n- Listen for: a deep, slow tone.",
+          "why": "A square into a low cutoff, a little resonance, no DEPTH; the longest decay.\n- WAVE Square\n- CUTOFF 2 · 378 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 0\n- DECAY 10 · 2.2 s\n- ACCENT (VCA) 0\n- Listen for: a deep, slow tone.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 2,
@@ -10089,7 +10089,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a middle cutoff, a quick DEPTH and a little resonance; a medium decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 629 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 3\n- DECAY 3.5 · 330 ms\n- ACCENT (VCA) 0\n- Listen for: a warm, plucked tone.",
+          "why": "A saw with a middle cutoff, a quick DEPTH and a little resonance; a medium decay.\n- WAVE Sawtooth\n- CUTOFF 4 · 802 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 3\n- DECAY 3.5 · 330 ms\n- ACCENT (VCA) 0\n- Listen for: a warm, plucked tone.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 4,
@@ -10147,7 +10147,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A square with a bright cutoff, a little resonance; the shortest decay.\n- WAVE Square\n- CUTOFF 7 · 1.9 kHz\n- RESONANCE 3\n- DEPTH (envelope to filter) 1\n- DECAY 0 · 120 ms\n- ACCENT (VCA) 0\n- Listen for: tiny, high blips.",
+          "why": "A square with a bright cutoff, a little resonance; the shortest decay.\n- WAVE Square\n- CUTOFF 7 · 2.5 kHz\n- RESONANCE 3\n- DEPTH (envelope to filter) 1\n- DECAY 0 · 120 ms\n- ACCENT (VCA) 0\n- Listen for: tiny, high blips.",
           "set": {
             "vco.wave": "sq",
             "vcf.cutoff": 7,
@@ -10202,7 +10202,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw into a low cutoff, gentle resonance, no DEPTH; the longest decay.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 358 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 0\n- DECAY 10 · 2.2 s\n- ACCENT (VCA) 0\n- Listen for: a soft, low tone.",
+          "why": "A saw into a low cutoff, gentle resonance, no DEPTH; the longest decay.\n- WAVE Sawtooth\n- CUTOFF 2.5 · 457 Hz\n- RESONANCE 3\n- DEPTH (envelope to filter) 0\n- DECAY 10 · 2.2 s\n- ACCENT (VCA) 0\n- Listen for: a soft, low tone.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 2.5,
@@ -10285,7 +10285,7 @@
         {
           "title": "The voice",
           "module": "filter",
-          "why": "A saw with a middle cutoff, a quick DEPTH and a little resonance; a medium decay.\n- WAVE Sawtooth\n- CUTOFF 4.5 · 760 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 3\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 0\n- Listen for: a light, plucked tone.",
+          "why": "A saw with a middle cutoff, a quick DEPTH and a little resonance; a medium decay.\n- WAVE Sawtooth\n- CUTOFF 4.5 · 968 Hz\n- RESONANCE 2\n- DEPTH (envelope to filter) 3\n- DECAY 3 · 290 ms\n- ACCENT (VCA) 0\n- Listen for: a light, plucked tone.",
           "set": {
             "vco.wave": "saw",
             "vcf.cutoff": 4.5,

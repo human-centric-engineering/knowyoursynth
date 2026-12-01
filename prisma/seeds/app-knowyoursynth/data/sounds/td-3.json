@@ -37,7 +37,7 @@
         {
           "title": "A sawtooth, filter half open",
           "module": "osc",
-          "why": "Everything starts with one oscillator. The sawtooth carries every harmonic, so it gives the filter the most to work on.\n- WAVEFORM Sawtooth: bright and buzzy.\n- CUTOFF 3.5 · 541 Hz: fairly low, so between notes the sound is dark.\n- RESONANCE 2\n- ENVELOPE (env mod) 3\n- DECAY 4 · 500 ms\n- Listen for: play the riff. It is a dull, plodding bass for now.",
+          "why": "Everything starts with one oscillator. The sawtooth carries every harmonic, so it gives the filter the most to work on.\n- WAVEFORM Sawtooth: bright and buzzy.\n- CUTOFF 3.5 · 690 Hz: fairly low, so between notes the sound is dark.\n- RESONANCE 2\n- ENVELOPE (env mod) 3\n- DECAY 4 · 500 ms\n- Listen for: play the riff. It is a dull, plodding bass for now.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3.5,
@@ -132,7 +132,7 @@
         {
           "title": "Saw, high resonance",
           "module": "filter",
-          "why": "Start from a squelchy acid voice.\n- WAVEFORM Sawtooth\n- CUTOFF 4 · 644 Hz\n- RESONANCE 9\n- ENVELOPE (env mod) 5\n- DECAY 5.5 · 710 ms: a long, wet sweep on each note.\n- ACCENT (amp) 7\n- Listen for: a loud, singing squelch.",
+          "why": "Start from a squelchy acid voice.\n- WAVEFORM Sawtooth\n- CUTOFF 4 · 821 Hz\n- RESONANCE 9\n- ENVELOPE (env mod) 5\n- DECAY 5.5 · 710 ms: a long, wet sweep on each note.\n- ACCENT (amp) 7\n- Listen for: a loud, singing squelch.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 4,
@@ -216,7 +216,7 @@
         {
           "title": "A dark, gentle filter",
           "module": "filter",
-          "why": "The filter is kept low with little resonance, so it only rounds the tone.\n- CUTOFF 3 · 455 Hz\n- RESONANCE 1: soft and round.\n- ENVELOPE (env mod) 3\n- DECAY 3 · 400 ms: a small thump at the start of each note.\n- ACCENT (amp) 3\n- Listen for: a bass that sits under a song instead of shouting over it.",
+          "why": "The filter is kept low with little resonance, so it only rounds the tone.\n- CUTOFF 3 · 579 Hz\n- RESONANCE 1: soft and round.\n- ENVELOPE (env mod) 3\n- DECAY 3 · 400 ms: a small thump at the start of each note.\n- ACCENT (amp) 3\n- Listen for: a bass that sits under a song instead of shouting over it.",
           "set": {
             "filter.cutoff": 3,
             "filter.res": 1,
@@ -273,7 +273,7 @@
         {
           "title": "A ringing filter",
           "module": "filter",
-          "why": "Set the filter up to ring: high RESONANCE and a short envelope.\n- WAVEFORM Sawtooth\n- CUTOFF 5.5 · 1.1 kHz\n- RESONANCE 9.4\n- ENVELOPE (env mod) 4\n- DECAY 2 · 320 ms\n- ACCENT (amp) 6\n- Listen for: a very squelchy acid voice for now.",
+          "why": "Set the filter up to ring: high RESONANCE and a short envelope.\n- WAVEFORM Sawtooth\n- CUTOFF 5.5 · 1.4 kHz\n- RESONANCE 9.4\n- ENVELOPE (env mod) 4\n- DECAY 2 · 320 ms\n- ACCENT (amp) 6\n- Listen for: a very squelchy acid voice for now.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 5.5,
@@ -371,7 +371,7 @@
         {
           "title": "A tight acid voice",
           "module": "filter",
-          "why": "At 136 BPM each sixteenth lasts about 110 ms, so the filter has to close quickly or the notes run together.\n- WAVEFORM Sawtooth\n- CUTOFF 3.5 · 541 Hz\n- RESONANCE 7.5\n- ENVELOPE (env mod) 5\n- DECAY 2 · 320 ms: a sharp blip on each note that is mostly gone before the next.\n- ACCENT (amp) 5\n- Listen for: a busy, chattering line where every step is a separate squelch.",
+          "why": "At 136 BPM each sixteenth lasts about 110 ms, so the filter has to close quickly or the notes run together.\n- WAVEFORM Sawtooth\n- CUTOFF 3.5 · 690 Hz\n- RESONANCE 7.5\n- ENVELOPE (env mod) 5\n- DECAY 2 · 320 ms: a sharp blip on each note that is mostly gone before the next.\n- ACCENT (amp) 5\n- Listen for: a busy, chattering line where every step is a separate squelch.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3.5,
@@ -461,7 +461,7 @@
         {
           "title": "A squelchy, fast voice",
           "module": "filter",
-          "why": "Start from a clean acid voice set for a fast tempo.\n- WAVEFORM Sawtooth\n- CUTOFF 4 · 644 Hz\n- RESONANCE 8.5\n- ENVELOPE (env mod) 6\n- DECAY 3 · 400 ms: a strong sweep on each note that closes before the next one.\n- ACCENT (amp) 8: big jumps on the accented steps.\n- Listen for: a sharp, squelchy line, still clean.",
+          "why": "Start from a clean acid voice set for a fast tempo.\n- WAVEFORM Sawtooth\n- CUTOFF 4 · 821 Hz\n- RESONANCE 8.5\n- ENVELOPE (env mod) 6\n- DECAY 3 · 400 ms: a strong sweep on each note that closes before the next one.\n- ACCENT (amp) 8: big jumps on the accented steps.\n- Listen for: a sharp, squelchy line, still clean.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 4,
@@ -543,7 +543,7 @@
         {
           "title": "A dark, held bass",
           "module": "filter",
-          "why": "The filter is kept low and the envelope slow, so the notes are round and long.\n- WAVEFORM Sawtooth\n- CUTOFF 2.5 · 382 Hz\n- RESONANCE 5\n- ENVELOPE (env mod) 5\n- DECAY 6 · 800 ms: each note opens the filter part way and closes slowly.\n- ACCENT (amp) 5\n- Listen for: a low, plain bass. The tied notes hold for several steps.",
+          "why": "The filter is kept low and the envelope slow, so the notes are round and long.\n- WAVEFORM Sawtooth\n- CUTOFF 2.5 · 487 Hz\n- RESONANCE 5\n- ENVELOPE (env mod) 5\n- DECAY 6 · 800 ms: each note opens the filter part way and closes slowly.\n- ACCENT (amp) 5\n- Listen for: a low, plain bass. The tied notes hold for several steps.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2.5,
@@ -636,7 +636,7 @@
         {
           "title": "Short notes, low filter",
           "module": "filter",
-          "why": "A funk bass needs notes that stop cleanly, so the envelope is short.\n- WAVEFORM Sawtooth\n- CUTOFF 3 · 455 Hz\n- RESONANCE 4\n- ENVELOPE (env mod) 5\n- DECAY 1.5 · 280 ms: a quick bright start that is gone almost at once.\n- ACCENT (amp) 4\n- Listen for: a punchy, plucked bass. The rests between notes stay clear.",
+          "why": "A funk bass needs notes that stop cleanly, so the envelope is short.\n- WAVEFORM Sawtooth\n- CUTOFF 3 · 579 Hz\n- RESONANCE 4\n- ENVELOPE (env mod) 5\n- DECAY 1.5 · 280 ms: a quick bright start that is gone almost at once.\n- ACCENT (amp) 4\n- Listen for: a punchy, plucked bass. The rests between notes stay clear.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3,
@@ -716,7 +716,7 @@
         {
           "title": "Square wave",
           "module": "osc",
-          "why": "Switch the oscillator from sawtooth to square.\n- WAVEFORM Square: hollow, like a clarinet next to the sawtooth’s brass.\n- CUTOFF 4 · 644 Hz\n- RESONANCE 3\n- ENVELOPE (env mod) 4\n- DECAY 4 · 500 ms\n- ACCENT (amp) 5\n- Listen for: play the riff and flip WAVEFORM back and forth. The sawtooth is buzzier; the square is rounder and a little quieter.",
+          "why": "Switch the oscillator from sawtooth to square.\n- WAVEFORM Square: hollow, like a clarinet next to the sawtooth’s brass.\n- CUTOFF 4 · 821 Hz\n- RESONANCE 3\n- ENVELOPE (env mod) 4\n- DECAY 4 · 500 ms\n- ACCENT (amp) 5\n- Listen for: play the riff and flip WAVEFORM back and forth. The sawtooth is buzzier; the square is rounder and a little quieter.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 4,
@@ -810,7 +810,7 @@
         {
           "title": "A brighter filter for a high riff",
           "module": "filter",
-          "why": "High notes need the filter further open, or the cutoff sits below the note and it goes dull.\n- WAVEFORM Sawtooth\n- CUTOFF 5.5 · 1.1 kHz\n- RESONANCE 6\n- ENVELOPE (env mod) 4\n- DECAY 5 · 630 ms: a gentle opening on each note.\n- ACCENT (amp) 5\n- Listen for: a clear, buzzy lead line. The tied notes hold and the slid notes bend into place.",
+          "why": "High notes need the filter further open, or the cutoff sits below the note and it goes dull.\n- WAVEFORM Sawtooth\n- CUTOFF 5.5 · 1.4 kHz\n- RESONANCE 6\n- ENVELOPE (env mod) 4\n- DECAY 5 · 630 ms: a gentle opening on each note.\n- ACCENT (amp) 5\n- Listen for: a clear, buzzy lead line. The tied notes hold and the slid notes bend into place.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 5.5,
@@ -894,7 +894,7 @@
         {
           "title": "A long decay",
           "module": "env",
-          "why": "DECAY sets how long the filter takes to close after each note starts.\n- WAVEFORM Sawtooth\n- CUTOFF 2.5 · 382 Hz\n- RESONANCE 7\n- ENVELOPE (env mod) 4\n- DECAY 9 · 1.6 s: the filter is still closing long after the next note has started.\n- ACCENT (amp) 3\n- Listen for: each note opening and closing slowly in one long \"wow\".",
+          "why": "DECAY sets how long the filter takes to close after each note starts.\n- WAVEFORM Sawtooth\n- CUTOFF 2.5 · 487 Hz\n- RESONANCE 7\n- ENVELOPE (env mod) 4\n- DECAY 9 · 1.6 s: the filter is still closing long after the next note has started.\n- ACCENT (amp) 3\n- Listen for: each note opening and closing slowly in one long \"wow\".",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2.5,
@@ -972,7 +972,7 @@
         {
           "title": "Resonance to the top",
           "module": "filter",
-          "why": "Near 10 the filter starts to whistle at the cutoff on its own.\n- WAVEFORM Sawtooth\n- CUTOFF 5 · 912 Hz\n- RESONANCE 10\n- ENVELOPE (env mod) 3\n- DECAY 3 · 400 ms\n- ACCENT (amp) 4\n- Listen for: a thin whistle riding on each note, with the bass thinned out underneath. Turn CUTOFF and the whistle changes pitch.",
+          "why": "Near 10 the filter starts to whistle at the cutoff on its own.\n- WAVEFORM Sawtooth\n- CUTOFF 5 · 1.2 kHz\n- RESONANCE 10\n- ENVELOPE (env mod) 3\n- DECAY 3 · 400 ms\n- ACCENT (amp) 4\n- Listen for: a thin whistle riding on each note, with the bass thinned out underneath. Turn CUTOFF and the whistle changes pitch.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 5,
@@ -1060,7 +1060,7 @@
         {
           "title": "A soft, open filter",
           "module": "filter",
-          "why": "For an ambient arpeggio the filter should round the notes off, not squelch.\n- WAVEFORM Sawtooth\n- CUTOFF 4 · 644 Hz\n- RESONANCE 2\n- ENVELOPE (env mod) 3: a small opening on each note.\n- DECAY 4 · 500 ms\n- ACCENT (amp) 0\n- Listen for: a mellow, slightly buzzy arpeggio with no squelch.",
+          "why": "For an ambient arpeggio the filter should round the notes off, not squelch.\n- WAVEFORM Sawtooth\n- CUTOFF 4 · 821 Hz\n- RESONANCE 2\n- ENVELOPE (env mod) 3: a small opening on each note.\n- DECAY 4 · 500 ms\n- ACCENT (amp) 0\n- Listen for: a mellow, slightly buzzy arpeggio with no squelch.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 4,
@@ -1161,7 +1161,7 @@
         {
           "title": "Square wave, mellow filter",
           "module": "osc",
-          "why": "Start with the hollow wave and a filter that only rounds it off.\n- WAVEFORM Square\n- CUTOFF 4.5 · 766 Hz\n- RESONANCE 3\n- ENVELOPE (env mod) 3\n- DECAY 6 · 800 ms\n- ACCENT (amp) 0\n- Listen for: a soft, woody arpeggio. The slid notes bend into place without a new attack.",
+          "why": "Start with the hollow wave and a filter that only rounds it off.\n- WAVEFORM Square\n- CUTOFF 4.5 · 977 Hz\n- RESONANCE 3\n- ENVELOPE (env mod) 3\n- DECAY 6 · 800 ms\n- ACCENT (amp) 0\n- Listen for: a soft, woody arpeggio. The slid notes bend into place without a new attack.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 4.5,
@@ -1251,7 +1251,7 @@
         {
           "title": "A slow squelch",
           "module": "filter",
-          "why": "At 88 BPM each note has time to open and close the filter fully.\n- WAVEFORM Sawtooth\n- CUTOFF 2.5 · 382 Hz\n- RESONANCE 8\n- ENVELOPE (env mod) 6\n- DECAY 5 · 630 ms\n- ACCENT (amp) 4\n- Listen for: each note is a slow, wet squelch with silence after it.",
+          "why": "At 88 BPM each note has time to open and close the filter fully.\n- WAVEFORM Sawtooth\n- CUTOFF 2.5 · 487 Hz\n- RESONANCE 8\n- ENVELOPE (env mod) 6\n- DECAY 5 · 630 ms\n- ACCENT (amp) 4\n- Listen for: each note is a slow, wet squelch with silence after it.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2.5,
@@ -1335,7 +1335,7 @@
         {
           "title": "Square wave, high resonance",
           "module": "filter",
-          "why": "The filter is set close to ringing on its own.\n- WAVEFORM Square\n- CUTOFF 3.5 · 541 Hz\n- RESONANCE 9.5: a strong, narrow peak.\n- ENVELOPE (env mod) 3\n- DECAY 4 · 500 ms\n- ACCENT (amp) 0\n- Listen for: each note has a thin whistle riding on it.",
+          "why": "The filter is set close to ringing on its own.\n- WAVEFORM Square\n- CUTOFF 3.5 · 690 Hz\n- RESONANCE 9.5: a strong, narrow peak.\n- ENVELOPE (env mod) 3\n- DECAY 4 · 500 ms\n- ACCENT (amp) 0\n- Listen for: each note has a thin whistle riding on it.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 3.5,
@@ -1357,7 +1357,7 @@
         {
           "title": "Find the bell pitch",
           "module": "filter",
-          "why": "The ring follows the cutoff, not the notes, so CUTOFF picks where it sits.\n- CUTOFF 4 · 644 Hz\n- Listen for: the ring now lands above most notes. Move CUTOFF a little either side while the riff plays and keep it where the ring sounds clearest.",
+          "why": "The ring follows the cutoff, not the notes, so CUTOFF picks where it sits.\n- CUTOFF 4 · 821 Hz\n- Listen for: the ring now lands above most notes. Move CUTOFF a little either side while the riff plays and keep it where the ring sounds clearest.",
           "set": {
             "filter.cutoff": 4
           }
@@ -1423,7 +1423,7 @@
         {
           "title": "A tight country bass",
           "module": "filter",
-          "why": "Start with short, round notes so the root–fifth rhythm is clear.\n- WAVEFORM Sawtooth\n- CUTOFF 3.5 · 541 Hz\n- RESONANCE 4\n- ENVELOPE (env mod) 4\n- DECAY 2.5 · 360 ms\n- ACCENT (amp) 4\n- Listen for: a bouncing bass, low note on the beat, higher note on the next.",
+          "why": "Start with short, round notes so the root–fifth rhythm is clear.\n- WAVEFORM Sawtooth\n- CUTOFF 3.5 · 690 Hz\n- RESONANCE 4\n- ENVELOPE (env mod) 4\n- DECAY 2.5 · 360 ms\n- ACCENT (amp) 4\n- Listen for: a bouncing bass, low note on the beat, higher note on the next.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3.5,
@@ -1510,7 +1510,7 @@
         {
           "title": "A growling bass",
           "module": "filter",
-          "why": "Start from a low, squelchy voice.\n- WAVEFORM Sawtooth\n- CUTOFF 3 · 455 Hz\n- RESONANCE 6.5\n- ENVELOPE (env mod) 5\n- DECAY 3 · 400 ms\n- ACCENT (amp) 6\n- Listen for: the shuffle: each pair of notes is long-short, not even. The B flat slides up into B, and D slides up into E.",
+          "why": "Start from a low, squelchy voice.\n- WAVEFORM Sawtooth\n- CUTOFF 3 · 579 Hz\n- RESONANCE 6.5\n- ENVELOPE (env mod) 5\n- DECAY 3 · 400 ms\n- ACCENT (amp) 6\n- Listen for: the shuffle: each pair of notes is long-short, not even. The B flat slides up into B, and D slides up into E.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3,
@@ -1599,7 +1599,7 @@
         {
           "title": "A warm bass voice",
           "module": "filter",
-          "why": "Start with a rounded, medium-bright voice.\n- WAVEFORM Sawtooth\n- CUTOFF 3.5 · 541 Hz\n- RESONANCE 5\n- ENVELOPE (env mod) 4\n- DECAY 4 · 500 ms\n- ACCENT (amp) 4\n- Listen for: the call on F and the answer on B flat. Each one rises through the chord to a held high note.",
+          "why": "Start with a rounded, medium-bright voice.\n- WAVEFORM Sawtooth\n- CUTOFF 3.5 · 690 Hz\n- RESONANCE 5\n- ENVELOPE (env mod) 4\n- DECAY 4 · 500 ms\n- ACCENT (amp) 4\n- Listen for: the call on F and the answer on B flat. Each one rises through the chord to a held high note.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3.5,
@@ -1689,7 +1689,7 @@
         {
           "title": "A heavy, dark groove",
           "module": "filter",
-          "why": "Start almost without resonance, so the line is a plain, low groove.\n- WAVEFORM Sawtooth\n- CUTOFF 2.5 · 382 Hz\n- RESONANCE 2\n- ENVELOPE (env mod) 5\n- DECAY 6 · 800 ms\n- ACCENT (amp) 5\n- Listen for: a slow, dark blues bass with the slides from C up to D, and in the second bar C through D sharp to E.",
+          "why": "Start almost without resonance, so the line is a plain, low groove.\n- WAVEFORM Sawtooth\n- CUTOFF 2.5 · 487 Hz\n- RESONANCE 2\n- ENVELOPE (env mod) 5\n- DECAY 6 · 800 ms\n- ACCENT (amp) 5\n- Listen for: a slow, dark blues bass with the slides from C up to D, and in the second bar C through D sharp to E.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2.5,
@@ -1796,7 +1796,7 @@
         {
           "title": "Squelch first",
           "module": "filter",
-          "why": "A low cutoff with a big envelope and high resonance, so the accents scream before the distortion even starts.\n- WAVEFORM Sawtooth\n- CUTOFF 3 · 455 Hz\n- ENVELOPE (env mod) 7\n- RESONANCE 9\n- DECAY 3 · 400 ms\n- ACCENT (amp) 9\n- Listen for: a hard, wet acid squelch.",
+          "why": "A low cutoff with a big envelope and high resonance, so the accents scream before the distortion even starts.\n- WAVEFORM Sawtooth\n- CUTOFF 3 · 579 Hz\n- ENVELOPE (env mod) 7\n- RESONANCE 9\n- DECAY 3 · 400 ms\n- ACCENT (amp) 9\n- Listen for: a hard, wet acid squelch.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3,
@@ -1885,7 +1885,7 @@
         {
           "title": "Rough squelch",
           "module": "filter",
-          "why": "A low cutoff, wide envelope and high resonance.\n- WAVEFORM Sawtooth\n- CUTOFF 2.5 · 382 Hz\n- ENVELOPE (env mod) 7.5\n- RESONANCE 8.5\n- DECAY 2.5 · 360 ms\n- ACCENT (amp) 9\n- Listen for: a hard, rough squelch.",
+          "why": "A low cutoff, wide envelope and high resonance.\n- WAVEFORM Sawtooth\n- CUTOFF 2.5 · 487 Hz\n- ENVELOPE (env mod) 7.5\n- RESONANCE 8.5\n- DECAY 2.5 · 360 ms\n- ACCENT (amp) 9\n- Listen for: a hard, rough squelch.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2.5,
@@ -1967,7 +1967,7 @@
         {
           "title": "Pounding",
           "module": "filter",
-          "why": "A low cutoff, strong envelope and high resonance with full accent.\n- WAVEFORM Sawtooth\n- CUTOFF 2.5 · 382 Hz\n- ENVELOPE (env mod) 6.5\n- RESONANCE 8.5\n- DECAY 2 · 320 ms\n- ACCENT (amp) 10\n- Listen for: a pounding squelch.",
+          "why": "A low cutoff, strong envelope and high resonance with full accent.\n- WAVEFORM Sawtooth\n- CUTOFF 2.5 · 487 Hz\n- ENVELOPE (env mod) 6.5\n- RESONANCE 8.5\n- DECAY 2 · 320 ms\n- ACCENT (amp) 10\n- Listen for: a pounding squelch.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2.5,
@@ -2049,7 +2049,7 @@
         {
           "title": "Fast squelch",
           "module": "filter",
-          "why": "A middle cutoff with a big envelope and high resonance; a short decay for speed.\n- WAVEFORM Sawtooth\n- CUTOFF 3.5 · 541 Hz\n- ENVELOPE (env mod) 7\n- RESONANCE 8.5\n- DECAY 1 · 250 ms\n- ACCENT (amp) 9\n- Listen for: a fast, wet squelch.",
+          "why": "A middle cutoff with a big envelope and high resonance; a short decay for speed.\n- WAVEFORM Sawtooth\n- CUTOFF 3.5 · 690 Hz\n- ENVELOPE (env mod) 7\n- RESONANCE 8.5\n- DECAY 1 · 250 ms\n- ACCENT (amp) 9\n- Listen for: a fast, wet squelch.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3.5,
@@ -2108,7 +2108,7 @@
         {
           "title": "Thump",
           "module": "filter",
-          "why": "A very low cutoff with a big, fast envelope makes the thump; the decay is a little longer for the boom.\n- WAVEFORM Square\n- CUTOFF 1 · 227 Hz\n- ENVELOPE (env mod) 8\n- RESONANCE 4\n- DECAY 2 · 320 ms\n- ACCENT (amp) 8\n- Listen for: a low thump.",
+          "why": "A very low cutoff with a big, fast envelope makes the thump; the decay is a little longer for the boom.\n- WAVEFORM Square\n- CUTOFF 1 · 289 Hz\n- ENVELOPE (env mod) 8\n- RESONANCE 4\n- DECAY 2 · 320 ms\n- ACCENT (amp) 8\n- Listen for: a low thump.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 1,
@@ -2180,7 +2180,7 @@
         {
           "title": "Mechanical",
           "module": "filter",
-          "why": "A square with a low cutoff, a strong envelope and medium resonance; a short decay.\n- WAVEFORM Square\n- CUTOFF 2.5 · 382 Hz\n- ENVELOPE (env mod) 6\n- RESONANCE 6\n- DECAY 1.5 · 280 ms\n- ACCENT (amp) 7\n- Listen for: a hard, mechanical pulse.",
+          "why": "A square with a low cutoff, a strong envelope and medium resonance; a short decay.\n- WAVEFORM Square\n- CUTOFF 2.5 · 487 Hz\n- ENVELOPE (env mod) 6\n- RESONANCE 6\n- DECAY 1.5 · 280 ms\n- ACCENT (amp) 7\n- Listen for: a hard, mechanical pulse.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 2.5,
@@ -2262,7 +2262,7 @@
         {
           "title": "Stomp",
           "module": "filter",
-          "why": "A saw with a low cutoff, a medium envelope and resonance; accents on the beat.\n- WAVEFORM Sawtooth\n- CUTOFF 2.5 · 382 Hz\n- ENVELOPE (env mod) 5\n- RESONANCE 5\n- DECAY 1 · 250 ms\n- ACCENT (amp) 8\n- Listen for: a stomping sixteenth bass.",
+          "why": "A saw with a low cutoff, a medium envelope and resonance; accents on the beat.\n- WAVEFORM Sawtooth\n- CUTOFF 2.5 · 487 Hz\n- ENVELOPE (env mod) 5\n- RESONANCE 5\n- DECAY 1 · 250 ms\n- ACCENT (amp) 8\n- Listen for: a stomping sixteenth bass.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2.5,
@@ -2333,7 +2333,7 @@
         {
           "title": "Heavy",
           "module": "filter",
-          "why": "A low cutoff with a wide envelope and high resonance; a longer decay.\n- WAVEFORM Sawtooth\n- CUTOFF 2.5 · 382 Hz\n- ENVELOPE (env mod) 6\n- RESONANCE 8\n- DECAY 5 · 630 ms\n- ACCENT (amp) 7\n- Listen for: a heavy, swaggering squelch.",
+          "why": "A low cutoff with a wide envelope and high resonance; a longer decay.\n- WAVEFORM Sawtooth\n- CUTOFF 2.5 · 487 Hz\n- ENVELOPE (env mod) 6\n- RESONANCE 8\n- DECAY 5 · 630 ms\n- ACCENT (amp) 7\n- Listen for: a heavy, swaggering squelch.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2.5,
@@ -2405,7 +2405,7 @@
         {
           "title": "Aggressive",
           "module": "filter",
-          "why": "A middle cutoff with a strong envelope and resonance.\n- WAVEFORM Sawtooth\n- CUTOFF 4 · 644 Hz\n- ENVELOPE (env mod) 6\n- RESONANCE 7\n- DECAY 1.5 · 280 ms\n- ACCENT (amp) 8\n- Listen for: a hard, aggressive tone.",
+          "why": "A middle cutoff with a strong envelope and resonance.\n- WAVEFORM Sawtooth\n- CUTOFF 4 · 821 Hz\n- ENVELOPE (env mod) 6\n- RESONANCE 7\n- DECAY 1.5 · 280 ms\n- ACCENT (amp) 8\n- Listen for: a hard, aggressive tone.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 4,
@@ -2485,7 +2485,7 @@
         {
           "title": "Chaos",
           "module": "filter",
-          "why": "A middle cutoff, big envelope and high resonance; the shortest decay so the ratchets shred.\n- WAVEFORM Sawtooth\n- CUTOFF 3.5 · 541 Hz\n- ENVELOPE (env mod) 7\n- RESONANCE 8\n- DECAY 0 · 200 ms\n- ACCENT (amp) 8\n- Listen for: a chaotic, ratcheting squelch.",
+          "why": "A middle cutoff, big envelope and high resonance; the shortest decay so the ratchets shred.\n- WAVEFORM Sawtooth\n- CUTOFF 3.5 · 690 Hz\n- ENVELOPE (env mod) 7\n- RESONANCE 8\n- DECAY 0 · 200 ms\n- ACCENT (amp) 8\n- Listen for: a chaotic, ratcheting squelch.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3.5,
@@ -2552,7 +2552,7 @@
         {
           "title": "Round bass",
           "module": "filter",
-          "why": "A square with a low-mid cutoff and almost no envelope: a plain bass guitar.\n- WAVEFORM Square\n- CUTOFF 3 · 455 Hz\n- ENVELOPE (env mod) 1.5\n- RESONANCE 1\n- DECAY 3.5 · 450 ms\n- ACCENT (amp) 0\n- Listen for: a plain, round bass.",
+          "why": "A square with a low-mid cutoff and almost no envelope: a plain bass guitar.\n- WAVEFORM Square\n- CUTOFF 3 · 579 Hz\n- ENVELOPE (env mod) 1.5\n- RESONANCE 1\n- DECAY 3.5 · 450 ms\n- ACCENT (amp) 0\n- Listen for: a plain, round bass.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 3,
@@ -2629,7 +2629,7 @@
         {
           "title": "Thick",
           "module": "filter",
-          "why": "A low-mid cutoff with a little envelope and resonance.\n- CUTOFF 3 · 455 Hz\n- ENVELOPE (env mod) 2.5\n- RESONANCE 3\n- DECAY 5 · 630 ms\n- ACCENT (amp) 0\n- Listen for: a thick, low riff.",
+          "why": "A low-mid cutoff with a little envelope and resonance.\n- CUTOFF 3 · 579 Hz\n- ENVELOPE (env mod) 2.5\n- RESONANCE 3\n- DECAY 5 · 630 ms\n- ACCENT (amp) 0\n- Listen for: a thick, low riff.",
           "set": {
             "filter.cutoff": 3,
             "filter.envMod": 2.5,
@@ -2693,7 +2693,7 @@
         {
           "title": "Dark and long",
           "module": "filter",
-          "why": "A low cutoff, no envelope and a little resonance; the longest decay.\n- CUTOFF 2.5 · 382 Hz\n- ENVELOPE (env mod) 0\n- RESONANCE 3\n- DECAY 10 · 2.0 s\n- ACCENT (amp) 0\n- Listen for: a dark, steady drone.",
+          "why": "A low cutoff, no envelope and a little resonance; the longest decay.\n- CUTOFF 2.5 · 487 Hz\n- ENVELOPE (env mod) 0\n- RESONANCE 3\n- DECAY 10 · 2.0 s\n- ACCENT (amp) 0\n- Listen for: a dark, steady drone.",
           "set": {
             "filter.cutoff": 2.5,
             "filter.envMod": 0,
@@ -2774,7 +2774,7 @@
         {
           "title": "Muted",
           "module": "filter",
-          "why": "A low cutoff, a strong envelope and the shortest decay: a muted chug.\n- WAVEFORM Sawtooth\n- CUTOFF 2.5 · 382 Hz\n- ENVELOPE (env mod) 6\n- RESONANCE 3\n- DECAY 0 · 200 ms\n- ACCENT (amp) 8\n- Listen for: a tight, muted chug.",
+          "why": "A low cutoff, a strong envelope and the shortest decay: a muted chug.\n- WAVEFORM Sawtooth\n- CUTOFF 2.5 · 487 Hz\n- ENVELOPE (env mod) 6\n- RESONANCE 3\n- DECAY 0 · 200 ms\n- ACCENT (amp) 8\n- Listen for: a tight, muted chug.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2.5,
@@ -2841,7 +2841,7 @@
         {
           "title": "Raw",
           "module": "filter",
-          "why": "A square with a bright cutoff, a small envelope and a medium decay.\n- WAVEFORM Square\n- CUTOFF 5.5 · 1.1 kHz\n- ENVELOPE (env mod) 2\n- RESONANCE 2\n- DECAY 4 · 500 ms\n- ACCENT (amp) 0\n- Listen for: a raw, hollow tone.",
+          "why": "A square with a bright cutoff, a small envelope and a medium decay.\n- WAVEFORM Square\n- CUTOFF 5.5 · 1.4 kHz\n- ENVELOPE (env mod) 2\n- RESONANCE 2\n- DECAY 4 · 500 ms\n- ACCENT (amp) 0\n- Listen for: a raw, hollow tone.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 5.5,
@@ -2909,7 +2909,7 @@
         {
           "title": "Reed",
           "module": "filter",
-          "why": "A square with a middle cutoff and some resonance: a nasal, reedy harmonica tone.\n- WAVEFORM Square\n- CUTOFF 4.5 · 766 Hz\n- ENVELOPE (env mod) 2.5\n- RESONANCE 5.5: gives the reed its nasal honk\n- DECAY 6 · 800 ms\n- ACCENT (amp) 0\n- Listen for: a reedy, nasal tone with bends.",
+          "why": "A square with a middle cutoff and some resonance: a nasal, reedy harmonica tone.\n- WAVEFORM Square\n- CUTOFF 4.5 · 977 Hz\n- ENVELOPE (env mod) 2.5\n- RESONANCE 5.5: gives the reed its nasal honk\n- DECAY 6 · 800 ms\n- ACCENT (amp) 0\n- Listen for: a reedy, nasal tone with bends.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 4.5,
@@ -2978,7 +2978,7 @@
         {
           "title": "Singing",
           "module": "filter",
-          "why": "A saw with a bright cutoff, a little resonance and a long decay.\n- WAVEFORM Sawtooth\n- CUTOFF 5 · 912 Hz\n- ENVELOPE (env mod) 2\n- RESONANCE 3\n- DECAY 8 · 1.3 s\n- ACCENT (amp) 0\n- Listen for: a bright, sustaining tone.",
+          "why": "A saw with a bright cutoff, a little resonance and a long decay.\n- WAVEFORM Sawtooth\n- CUTOFF 5 · 1.2 kHz\n- ENVELOPE (env mod) 2\n- RESONANCE 3\n- DECAY 8 · 1.3 s\n- ACCENT (amp) 0\n- Listen for: a bright, sustaining tone.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 5,
@@ -3046,7 +3046,7 @@
         {
           "title": "Bright",
           "module": "filter",
-          "why": "A middle cutoff, strong envelope and resonance.\n- WAVEFORM Sawtooth\n- CUTOFF 4 · 644 Hz\n- ENVELOPE (env mod) 6\n- RESONANCE 7\n- DECAY 2 · 320 ms\n- ACCENT (amp) 8\n- Listen for: a bright, punchy squelch.",
+          "why": "A middle cutoff, strong envelope and resonance.\n- WAVEFORM Sawtooth\n- CUTOFF 4 · 821 Hz\n- ENVELOPE (env mod) 6\n- RESONANCE 7\n- DECAY 2 · 320 ms\n- ACCENT (amp) 8\n- Listen for: a bright, punchy squelch.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 4,
@@ -3120,7 +3120,7 @@
         {
           "title": "Tight",
           "module": "filter",
-          "why": "A low-mid cutoff with a quick envelope; the shortest decay.\n- WAVEFORM Sawtooth\n- CUTOFF 2.5 · 382 Hz\n- ENVELOPE (env mod) 5\n- RESONANCE 3\n- DECAY 0 · 200 ms\n- ACCENT (amp) 0\n- Listen for: a tight, clicky bass.",
+          "why": "A low-mid cutoff with a quick envelope; the shortest decay.\n- WAVEFORM Sawtooth\n- CUTOFF 2.5 · 487 Hz\n- ENVELOPE (env mod) 5\n- RESONANCE 3\n- DECAY 0 · 200 ms\n- ACCENT (amp) 0\n- Listen for: a tight, clicky bass.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2.5,
@@ -3202,7 +3202,7 @@
         {
           "title": "Twisted",
           "module": "filter",
-          "why": "A middle cutoff, strong envelope and high resonance; a short decay.\n- WAVEFORM Sawtooth\n- CUTOFF 3.5 · 541 Hz\n- ENVELOPE (env mod) 6.5\n- RESONANCE 9\n- DECAY 1.5 · 280 ms\n- ACCENT (amp) 8\n- Listen for: a twisted, squelchy tone.",
+          "why": "A middle cutoff, strong envelope and high resonance; a short decay.\n- WAVEFORM Sawtooth\n- CUTOFF 3.5 · 690 Hz\n- ENVELOPE (env mod) 6.5\n- RESONANCE 9\n- DECAY 1.5 · 280 ms\n- ACCENT (amp) 8\n- Listen for: a twisted, squelchy tone.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3.5,
@@ -3274,7 +3274,7 @@
         {
           "title": "Brash",
           "module": "filter",
-          "why": "A middle cutoff with a strong envelope and high resonance.\n- WAVEFORM Sawtooth\n- CUTOFF 3.5 · 541 Hz\n- ENVELOPE (env mod) 6.5\n- RESONANCE 8\n- DECAY 2.5 · 360 ms\n- ACCENT (amp) 8\n- Listen for: a brash squelch.",
+          "why": "A middle cutoff with a strong envelope and high resonance.\n- WAVEFORM Sawtooth\n- CUTOFF 3.5 · 690 Hz\n- ENVELOPE (env mod) 6.5\n- RESONANCE 8\n- DECAY 2.5 · 360 ms\n- ACCENT (amp) 8\n- Listen for: a brash squelch.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3.5,
@@ -3343,7 +3343,7 @@
         {
           "title": "Square riff",
           "module": "filter",
-          "why": "A square with a low-mid cutoff, a medium envelope and some resonance.\n- WAVEFORM Square\n- CUTOFF 3 · 455 Hz\n- ENVELOPE (env mod) 5\n- RESONANCE 4\n- DECAY 3 · 400 ms\n- ACCENT (amp) 5\n- Listen for: a hollow, punchy riff.",
+          "why": "A square with a low-mid cutoff, a medium envelope and some resonance.\n- WAVEFORM Square\n- CUTOFF 3 · 579 Hz\n- ENVELOPE (env mod) 5\n- RESONANCE 4\n- DECAY 3 · 400 ms\n- ACCENT (amp) 5\n- Listen for: a hollow, punchy riff.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 3,
@@ -3414,7 +3414,7 @@
         {
           "title": "Funky squelch",
           "module": "filter",
-          "why": "A low cutoff, wide envelope and high resonance.\n- WAVEFORM Sawtooth\n- CUTOFF 2.5 · 382 Hz\n- ENVELOPE (env mod) 6.5\n- RESONANCE 8\n- DECAY 3.5 · 450 ms\n- ACCENT (amp) 7\n- Listen for: a funky squelch.",
+          "why": "A low cutoff, wide envelope and high resonance.\n- WAVEFORM Sawtooth\n- CUTOFF 2.5 · 487 Hz\n- ENVELOPE (env mod) 6.5\n- RESONANCE 8\n- DECAY 3.5 · 450 ms\n- ACCENT (amp) 7\n- Listen for: a funky squelch.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2.5,
@@ -3480,7 +3480,7 @@
         {
           "title": "Low rumble",
           "module": "filter",
-          "why": "A very low cutoff, a small envelope and some resonance; a long decay.\n- WAVEFORM Sawtooth\n- CUTOFF 1.5 · 270 Hz\n- ENVELOPE (env mod) 3\n- RESONANCE 4\n- DECAY 6 · 800 ms\n- ACCENT (amp) 0\n- Listen for: a deep, rumbling throb.",
+          "why": "A very low cutoff, a small envelope and some resonance; a long decay.\n- WAVEFORM Sawtooth\n- CUTOFF 1.5 · 344 Hz\n- ENVELOPE (env mod) 3\n- RESONANCE 4\n- DECAY 6 · 800 ms\n- ACCENT (amp) 0\n- Listen for: a deep, rumbling throb.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 1.5,
@@ -3571,7 +3571,7 @@
         {
           "title": "Scream",
           "module": "filter",
-          "why": "A middle cutoff, strong envelope and very high resonance.\n- CUTOFF 4 · 644 Hz\n- ENVELOPE (env mod) 6\n- RESONANCE 9.5\n- DECAY 2.5 · 360 ms\n- ACCENT (amp) 8\n- Listen for: a screaming, whistling squelch.",
+          "why": "A middle cutoff, strong envelope and very high resonance.\n- CUTOFF 4 · 821 Hz\n- ENVELOPE (env mod) 6\n- RESONANCE 9.5\n- DECAY 2.5 · 360 ms\n- ACCENT (amp) 8\n- Listen for: a screaming, whistling squelch.",
           "set": {
             "filter.cutoff": 4,
             "filter.envMod": 6,
@@ -3633,7 +3633,7 @@
         {
           "title": "Boom",
           "module": "filter",
-          "why": "A square into a very low cutoff with a small envelope knock; a medium-long decay.\n- WAVEFORM Square\n- CUTOFF 1 · 227 Hz\n- ENVELOPE (env mod) 3\n- RESONANCE 0\n- DECAY 5 · 630 ms\n- ACCENT (amp) 0\n- Listen for: a deep, booming bass.",
+          "why": "A square into a very low cutoff with a small envelope knock; a medium-long decay.\n- WAVEFORM Square\n- CUTOFF 1 · 289 Hz\n- ENVELOPE (env mod) 3\n- RESONANCE 0\n- DECAY 5 · 630 ms\n- ACCENT (amp) 0\n- Listen for: a deep, booming bass.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 1,
@@ -3698,7 +3698,7 @@
         {
           "title": "Stab",
           "module": "filter",
-          "why": "A saw with a low-mid cutoff, a quick envelope and a short decay.\n- WAVEFORM Sawtooth\n- CUTOFF 2.5 · 382 Hz\n- ENVELOPE (env mod) 5\n- RESONANCE 3\n- DECAY 1 · 250 ms\n- ACCENT (amp) 0\n- Listen for: short, punchy stabs.",
+          "why": "A saw with a low-mid cutoff, a quick envelope and a short decay.\n- WAVEFORM Sawtooth\n- CUTOFF 2.5 · 487 Hz\n- ENVELOPE (env mod) 5\n- RESONANCE 3\n- DECAY 1 · 250 ms\n- ACCENT (amp) 0\n- Listen for: short, punchy stabs.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2.5,
@@ -3755,7 +3755,7 @@
         {
           "title": "Thud",
           "module": "filter",
-          "why": "A very low cutoff with a fast envelope thud and a medium decay.\n- WAVEFORM Square\n- CUTOFF 1 · 227 Hz\n- ENVELOPE (env mod) 6\n- RESONANCE 3\n- DECAY 3 · 400 ms\n- ACCENT (amp) 0\n- Listen for: a low, dark thud.",
+          "why": "A very low cutoff with a fast envelope thud and a medium decay.\n- WAVEFORM Square\n- CUTOFF 1 · 289 Hz\n- ENVELOPE (env mod) 6\n- RESONANCE 3\n- DECAY 3 · 400 ms\n- ACCENT (amp) 0\n- Listen for: a low, dark thud.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 1,
@@ -3821,7 +3821,7 @@
         {
           "title": "Raw",
           "module": "filter",
-          "why": "A saw with a middle-low cutoff, a medium envelope and some resonance.\n- WAVEFORM Sawtooth\n- CUTOFF 3 · 455 Hz\n- ENVELOPE (env mod) 5\n- RESONANCE 5\n- DECAY 1.5 · 280 ms\n- ACCENT (amp) 0\n- Listen for: a raw, punchy bass.",
+          "why": "A saw with a middle-low cutoff, a medium envelope and some resonance.\n- WAVEFORM Sawtooth\n- CUTOFF 3 · 579 Hz\n- ENVELOPE (env mod) 5\n- RESONANCE 5\n- DECAY 1.5 · 280 ms\n- ACCENT (amp) 0\n- Listen for: a raw, punchy bass.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3,
@@ -3885,7 +3885,7 @@
         {
           "title": "Bwow",
           "module": "filter",
-          "why": "A low cutoff with a wide envelope and medium resonance: the envelope filter’s “bwow”.\n- WAVEFORM Sawtooth\n- CUTOFF 2 · 321 Hz\n- ENVELOPE (env mod) 7.5\n- RESONANCE 6\n- DECAY 3.5 · 450 ms\n- ACCENT (amp) 3\n- Listen for: a rubbery “bwow” on every note.",
+          "why": "A low cutoff with a wide envelope and medium resonance: the envelope filter’s “bwow”.\n- WAVEFORM Sawtooth\n- CUTOFF 2 · 409 Hz\n- ENVELOPE (env mod) 7.5\n- RESONANCE 6\n- DECAY 3.5 · 450 ms\n- ACCENT (amp) 3\n- Listen for: a rubbery “bwow” on every note.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2,
@@ -3957,7 +3957,7 @@
         {
           "title": "Whine",
           "module": "filter",
-          "why": "The filter fairly open, no envelope, a little resonance; a long decay to sustain.\n- CUTOFF 6 · 1.3 kHz\n- ENVELOPE (env mod) 0\n- RESONANCE 2\n- DECAY 9 · 1.6 s\n- ACCENT (amp) 0\n- Listen for: a sustained, whining lead with swoops.",
+          "why": "The filter fairly open, no envelope, a little resonance; a long decay to sustain.\n- CUTOFF 6 · 1.6 kHz\n- ENVELOPE (env mod) 0\n- RESONANCE 2\n- DECAY 9 · 1.6 s\n- ACCENT (amp) 0\n- Listen for: a sustained, whining lead with swoops.",
           "set": {
             "filter.cutoff": 6,
             "filter.envMod": 0,
@@ -4007,7 +4007,7 @@
         {
           "title": "Deep and punchy",
           "module": "filter",
-          "why": "A square with a low cutoff, a quick envelope; a medium decay.\n- WAVEFORM Square\n- CUTOFF 2 · 321 Hz\n- ENVELOPE (env mod) 4\n- RESONANCE 1\n- DECAY 3 · 400 ms\n- ACCENT (amp) 0\n- Listen for: a deep, punchy bass.",
+          "why": "A square with a low cutoff, a quick envelope; a medium decay.\n- WAVEFORM Square\n- CUTOFF 2 · 409 Hz\n- ENVELOPE (env mod) 4\n- RESONANCE 1\n- DECAY 3 · 400 ms\n- ACCENT (amp) 0\n- Listen for: a deep, punchy bass.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 2,
@@ -4070,7 +4070,7 @@
         {
           "title": "Round",
           "module": "filter",
-          "why": "A square with the cutoff very low, no resonance; a long decay.\n- WAVEFORM Square\n- CUTOFF 1.5 · 270 Hz\n- ENVELOPE (env mod) 1.5\n- RESONANCE 0\n- DECAY 6 · 800 ms\n- ACCENT (amp) 0\n- Listen for: a round, heavy bass.",
+          "why": "A square with the cutoff very low, no resonance; a long decay.\n- WAVEFORM Square\n- CUTOFF 1.5 · 344 Hz\n- ENVELOPE (env mod) 1.5\n- RESONANCE 0\n- DECAY 6 · 800 ms\n- ACCENT (amp) 0\n- Listen for: a round, heavy bass.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 1.5,
@@ -4138,7 +4138,7 @@
         {
           "title": "Deep",
           "module": "filter",
-          "why": "A square with a low cutoff and a little envelope; a medium decay.\n- WAVEFORM Square\n- CUTOFF 2 · 321 Hz\n- ENVELOPE (env mod) 2\n- RESONANCE 1\n- DECAY 3 · 400 ms\n- ACCENT (amp) 0\n- Listen for: a deep, rolling bass.",
+          "why": "A square with a low cutoff and a little envelope; a medium decay.\n- WAVEFORM Square\n- CUTOFF 2 · 409 Hz\n- ENVELOPE (env mod) 2\n- RESONANCE 1\n- DECAY 3 · 400 ms\n- ACCENT (amp) 0\n- Listen for: a deep, rolling bass.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 2,
@@ -4205,7 +4205,7 @@
         {
           "title": "Warm",
           "module": "filter",
-          "why": "A saw with a low-mid cutoff, a small envelope; a short-medium decay.\n- WAVEFORM Sawtooth\n- CUTOFF 3 · 455 Hz\n- ENVELOPE (env mod) 2.5\n- RESONANCE 2\n- DECAY 2.5 · 360 ms\n- ACCENT (amp) 0\n- Listen for: a warm, plain bass.",
+          "why": "A saw with a low-mid cutoff, a small envelope; a short-medium decay.\n- WAVEFORM Sawtooth\n- CUTOFF 3 · 579 Hz\n- ENVELOPE (env mod) 2.5\n- RESONANCE 2\n- DECAY 2.5 · 360 ms\n- ACCENT (amp) 0\n- Listen for: a warm, plain bass.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3,
@@ -4287,7 +4287,7 @@
         {
           "title": "Loud",
           "module": "filter",
-          "why": "A saw with a middle cutoff and a small envelope; a short decay.\n- WAVEFORM Sawtooth\n- CUTOFF 4 · 644 Hz\n- ENVELOPE (env mod) 2\n- RESONANCE 2\n- DECAY 2 · 320 ms\n- ACCENT (amp) 0\n- Listen for: a bright, driving bass.",
+          "why": "A saw with a middle cutoff and a small envelope; a short decay.\n- WAVEFORM Sawtooth\n- CUTOFF 4 · 821 Hz\n- ENVELOPE (env mod) 2\n- RESONANCE 2\n- DECAY 2 · 320 ms\n- ACCENT (amp) 0\n- Listen for: a bright, driving bass.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 4,
@@ -4350,7 +4350,7 @@
         {
           "title": "Soft",
           "module": "filter",
-          "why": "A middle-low cutoff, no envelope, a little resonance; the longest decay.\n- CUTOFF 3.5 · 541 Hz\n- ENVELOPE (env mod) 0\n- RESONANCE 2\n- DECAY 10 · 2.0 s\n- ACCENT (amp) 0\n- Listen for: long, soft notes.",
+          "why": "A middle-low cutoff, no envelope, a little resonance; the longest decay.\n- CUTOFF 3.5 · 690 Hz\n- ENVELOPE (env mod) 0\n- RESONANCE 2\n- DECAY 10 · 2.0 s\n- ACCENT (amp) 0\n- Listen for: long, soft notes.",
           "set": {
             "filter.cutoff": 3.5,
             "filter.envMod": 0,
@@ -4431,7 +4431,7 @@
         {
           "title": "Punky",
           "module": "filter",
-          "why": "A saw with a middle cutoff and a medium envelope; a short decay.\n- WAVEFORM Sawtooth\n- CUTOFF 3.5 · 541 Hz\n- ENVELOPE (env mod) 4\n- RESONANCE 4\n- DECAY 1.5 · 280 ms\n- ACCENT (amp) 0\n- Listen for: a punchy, punky tone.",
+          "why": "A saw with a middle cutoff and a medium envelope; a short decay.\n- WAVEFORM Sawtooth\n- CUTOFF 3.5 · 690 Hz\n- ENVELOPE (env mod) 4\n- RESONANCE 4\n- DECAY 1.5 · 280 ms\n- ACCENT (amp) 0\n- Listen for: a punchy, punky tone.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3.5,
@@ -4488,7 +4488,7 @@
         {
           "title": "Smooth sub",
           "module": "filter",
-          "why": "A square into a low cutoff, no resonance; a long decay.\n- WAVEFORM Square\n- CUTOFF 1.5 · 270 Hz\n- ENVELOPE (env mod) 1\n- RESONANCE 0\n- DECAY 8 · 1.3 s\n- ACCENT (amp) 0\n- Listen for: a smooth, warm sub.",
+          "why": "A square into a low cutoff, no resonance; a long decay.\n- WAVEFORM Square\n- CUTOFF 1.5 · 344 Hz\n- ENVELOPE (env mod) 1\n- RESONANCE 0\n- DECAY 8 · 1.3 s\n- ACCENT (amp) 0\n- Listen for: a smooth, warm sub.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 1.5,
@@ -4564,7 +4564,7 @@
         {
           "title": "Gnarly",
           "module": "filter",
-          "why": "A saw with a low cutoff, a big envelope and resonance; a short decay.\n- WAVEFORM Sawtooth\n- CUTOFF 2 · 321 Hz\n- ENVELOPE (env mod) 7\n- RESONANCE 6\n- DECAY 1 · 250 ms\n- ACCENT (amp) 8\n- Listen for: a gnarly, bouncing bass.",
+          "why": "A saw with a low cutoff, a big envelope and resonance; a short decay.\n- WAVEFORM Sawtooth\n- CUTOFF 2 · 409 Hz\n- ENVELOPE (env mod) 7\n- RESONANCE 6\n- DECAY 1 · 250 ms\n- ACCENT (amp) 8\n- Listen for: a gnarly, bouncing bass.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2,
@@ -4630,7 +4630,7 @@
         {
           "title": "Fat",
           "module": "filter",
-          "why": "A saw with a low-mid cutoff, a medium envelope and a little resonance; a medium decay.\n- WAVEFORM Sawtooth\n- CUTOFF 2.5 · 382 Hz\n- ENVELOPE (env mod) 5\n- RESONANCE 3\n- DECAY 3 · 400 ms\n- ACCENT (amp) 0\n- Listen for: a fat, bowed bass.",
+          "why": "A saw with a low-mid cutoff, a medium envelope and a little resonance; a medium decay.\n- WAVEFORM Sawtooth\n- CUTOFF 2.5 · 487 Hz\n- ENVELOPE (env mod) 5\n- RESONANCE 3\n- DECAY 3 · 400 ms\n- ACCENT (amp) 0\n- Listen for: a fat, bowed bass.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2.5,
@@ -4692,7 +4692,7 @@
         {
           "title": "Percussive",
           "module": "filter",
-          "why": "A square with a low-mid cutoff and a quick envelope; a short decay.\n- WAVEFORM Square\n- CUTOFF 2.5 · 382 Hz\n- ENVELOPE (env mod) 5\n- RESONANCE 2\n- DECAY 1.5 · 280 ms\n- ACCENT (amp) 0\n- Listen for: a percussive, bouncy bass.",
+          "why": "A square with a low-mid cutoff and a quick envelope; a short decay.\n- WAVEFORM Square\n- CUTOFF 2.5 · 487 Hz\n- ENVELOPE (env mod) 5\n- RESONANCE 2\n- DECAY 1.5 · 280 ms\n- ACCENT (amp) 0\n- Listen for: a percussive, bouncy bass.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 2.5,
@@ -4758,7 +4758,7 @@
         {
           "title": "Rubbery",
           "module": "filter",
-          "why": "A saw with a low cutoff, a wide envelope and a little resonance; a medium decay.\n- WAVEFORM Sawtooth\n- CUTOFF 2 · 321 Hz\n- ENVELOPE (env mod) 6.5\n- RESONANCE 3\n- DECAY 3.5 · 450 ms\n- ACCENT (amp) 0\n- Listen for: a rubbery, fat bass.",
+          "why": "A saw with a low cutoff, a wide envelope and a little resonance; a medium decay.\n- WAVEFORM Sawtooth\n- CUTOFF 2 · 409 Hz\n- ENVELOPE (env mod) 6.5\n- RESONANCE 3\n- DECAY 3.5 · 450 ms\n- ACCENT (amp) 0\n- Listen for: a rubbery, fat bass.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2,
@@ -4840,7 +4840,7 @@
         {
           "title": "Hard",
           "module": "filter",
-          "why": "A saw with a middle cutoff and a small envelope; a short decay.\n- WAVEFORM Sawtooth\n- CUTOFF 3.5 · 541 Hz\n- ENVELOPE (env mod) 2.5\n- RESONANCE 2\n- DECAY 2 · 320 ms\n- ACCENT (amp) 0\n- Listen for: a hard, picked bass.",
+          "why": "A saw with a middle cutoff and a small envelope; a short decay.\n- WAVEFORM Sawtooth\n- CUTOFF 3.5 · 690 Hz\n- ENVELOPE (env mod) 2.5\n- RESONANCE 2\n- DECAY 2 · 320 ms\n- ACCENT (amp) 0\n- Listen for: a hard, picked bass.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3.5,
@@ -4900,7 +4900,7 @@
         {
           "title": "Weight",
           "module": "filter",
-          "why": "A low cutoff, a wide envelope and high resonance; a long decay.\n- WAVEFORM Sawtooth\n- CUTOFF 2 · 321 Hz\n- ENVELOPE (env mod) 6\n- RESONANCE 8\n- DECAY 7 · 1.0 s\n- ACCENT (amp) 6\n- Listen for: a heavy, squelchy weight.",
+          "why": "A low cutoff, a wide envelope and high resonance; a long decay.\n- WAVEFORM Sawtooth\n- CUTOFF 2 · 409 Hz\n- ENVELOPE (env mod) 6\n- RESONANCE 8\n- DECAY 7 · 1.0 s\n- ACCENT (amp) 6\n- Listen for: a heavy, squelchy weight.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2,
@@ -4964,7 +4964,7 @@
         {
           "title": "Tough",
           "module": "filter",
-          "why": "A saw with a low cutoff, a medium envelope and some resonance; a short decay.\n- WAVEFORM Sawtooth\n- CUTOFF 2.5 · 382 Hz\n- ENVELOPE (env mod) 4.5\n- RESONANCE 5\n- DECAY 1.5 · 280 ms\n- ACCENT (amp) 0\n- Listen for: a tough, punchy bass.",
+          "why": "A saw with a low cutoff, a medium envelope and some resonance; a short decay.\n- WAVEFORM Sawtooth\n- CUTOFF 2.5 · 487 Hz\n- ENVELOPE (env mod) 4.5\n- RESONANCE 5\n- DECAY 1.5 · 280 ms\n- ACCENT (amp) 0\n- Listen for: a tough, punchy bass.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2.5,
@@ -5036,7 +5036,7 @@
         {
           "title": "Warm",
           "module": "filter",
-          "why": "A saw with a middle-low cutoff, a medium envelope; a short decay.\n- WAVEFORM Sawtooth\n- CUTOFF 3 · 455 Hz\n- ENVELOPE (env mod) 4\n- RESONANCE 2\n- DECAY 2 · 320 ms\n- ACCENT (amp) 0\n- Listen for: a warm, plucky bass.",
+          "why": "A saw with a middle-low cutoff, a medium envelope; a short decay.\n- WAVEFORM Sawtooth\n- CUTOFF 3 · 579 Hz\n- ENVELOPE (env mod) 4\n- RESONANCE 2\n- DECAY 2 · 320 ms\n- ACCENT (amp) 0\n- Listen for: a warm, plucky bass.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3,
@@ -5093,7 +5093,7 @@
         {
           "title": "Huge",
           "module": "filter",
-          "why": "A square into a very low cutoff, no resonance; a long decay.\n- WAVEFORM Square\n- CUTOFF 1.5 · 270 Hz\n- ENVELOPE (env mod) 1.5\n- RESONANCE 0\n- DECAY 8 · 1.3 s\n- ACCENT (amp) 0\n- Listen for: a huge, deep sub.",
+          "why": "A square into a very low cutoff, no resonance; a long decay.\n- WAVEFORM Square\n- CUTOFF 1.5 · 344 Hz\n- ENVELOPE (env mod) 1.5\n- RESONANCE 0\n- DECAY 8 · 1.3 s\n- ACCENT (amp) 0\n- Listen for: a huge, deep sub.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 1.5,
@@ -5155,7 +5155,7 @@
         {
           "title": "Cold",
           "module": "filter",
-          "why": "A square with a low cutoff and a medium envelope; a short decay.\n- WAVEFORM Square\n- CUTOFF 2.5 · 382 Hz\n- ENVELOPE (env mod) 5\n- RESONANCE 3\n- DECAY 2 · 320 ms\n- ACCENT (amp) 0\n- Listen for: a cold, bowed bass.",
+          "why": "A square with a low cutoff and a medium envelope; a short decay.\n- WAVEFORM Square\n- CUTOFF 2.5 · 487 Hz\n- ENVELOPE (env mod) 5\n- RESONANCE 3\n- DECAY 2 · 320 ms\n- ACCENT (amp) 0\n- Listen for: a cold, bowed bass.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 2.5,
@@ -5221,7 +5221,7 @@
         {
           "title": "Buzz",
           "module": "filter",
-          "why": "A saw with a middle cutoff, a small envelope; a short decay.\n- WAVEFORM Sawtooth\n- CUTOFF 3.5 · 541 Hz\n- ENVELOPE (env mod) 3\n- RESONANCE 3\n- DECAY 2 · 320 ms\n- ACCENT (amp) 0\n- Listen for: a buzzy bass.",
+          "why": "A saw with a middle cutoff, a small envelope; a short decay.\n- WAVEFORM Sawtooth\n- CUTOFF 3.5 · 690 Hz\n- ENVELOPE (env mod) 3\n- RESONANCE 3\n- DECAY 2 · 320 ms\n- ACCENT (amp) 0\n- Listen for: a buzzy bass.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3.5,
@@ -5276,7 +5276,7 @@
         {
           "title": "Howl",
           "module": "filter",
-          "why": "A middle cutoff with resonance near the top, no envelope; the longest decay.\n- WAVEFORM Sawtooth\n- CUTOFF 5 · 912 Hz\n- ENVELOPE (env mod) 0\n- RESONANCE 9.5\n- DECAY 10 · 2.0 s\n- ACCENT (amp) 0\n- Listen for: a whistling, ringing tone.",
+          "why": "A middle cutoff with resonance near the top, no envelope; the longest decay.\n- WAVEFORM Sawtooth\n- CUTOFF 5 · 1.2 kHz\n- ENVELOPE (env mod) 0\n- RESONANCE 9.5\n- DECAY 10 · 2.0 s\n- ACCENT (amp) 0\n- Listen for: a whistling, ringing tone.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 5,
@@ -5380,7 +5380,7 @@
         {
           "title": "Chaos",
           "module": "filter",
-          "why": "A middle cutoff, full envelope and very high resonance; the shortest decay.\n- WAVEFORM Sawtooth\n- CUTOFF 5 · 912 Hz\n- ENVELOPE (env mod) 10\n- RESONANCE 10\n- DECAY 0 · 200 ms\n- ACCENT (amp) 10\n- Listen for: squealing, chattering chaos.",
+          "why": "A middle cutoff, full envelope and very high resonance; the shortest decay.\n- WAVEFORM Sawtooth\n- CUTOFF 5 · 1.2 kHz\n- ENVELOPE (env mod) 10\n- RESONANCE 10\n- DECAY 0 · 200 ms\n- ACCENT (amp) 10\n- Listen for: squealing, chattering chaos.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 5,
@@ -5467,7 +5467,7 @@
         {
           "title": "Click",
           "module": "filter",
-          "why": "A low cutoff with a full envelope; the shortest decay.\n- WAVEFORM Square\n- CUTOFF 2 · 321 Hz\n- ENVELOPE (env mod) 10\n- RESONANCE 4\n- DECAY 0 · 200 ms\n- ACCENT (amp) 0\n- Listen for: tiny clicks.",
+          "why": "A low cutoff with a full envelope; the shortest decay.\n- WAVEFORM Square\n- CUTOFF 2 · 409 Hz\n- ENVELOPE (env mod) 10\n- RESONANCE 4\n- DECAY 0 · 200 ms\n- ACCENT (amp) 0\n- Listen for: tiny clicks.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 2,
@@ -5557,7 +5557,7 @@
         {
           "title": "Chip square",
           "module": "filter",
-          "why": "A square with the filter almost open, no resonance or envelope; a short decay.\n- WAVEFORM Square\n- CUTOFF 8 · 2.6 kHz\n- ENVELOPE (env mod) 0\n- RESONANCE 0\n- DECAY 2 · 320 ms\n- ACCENT (amp) 0\n- Listen for: a bright square.",
+          "why": "A square with the filter almost open, no resonance or envelope; a short decay.\n- WAVEFORM Square\n- CUTOFF 8 · 3.3 kHz\n- ENVELOPE (env mod) 0\n- RESONANCE 0\n- DECAY 2 · 320 ms\n- ACCENT (amp) 0\n- Listen for: a bright square.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 8,
@@ -5610,7 +5610,7 @@
         {
           "title": "Boom",
           "module": "filter",
-          "why": "Very low cutoff with a full envelope; a long decay.\n- WAVEFORM Sawtooth\n- CUTOFF 1 · 227 Hz\n- ENVELOPE (env mod) 10\n- RESONANCE 5\n- DECAY 7 · 1.0 s\n- ACCENT (amp) 8\n- Listen for: a deep boom.",
+          "why": "Very low cutoff with a full envelope; a long decay.\n- WAVEFORM Sawtooth\n- CUTOFF 1 · 289 Hz\n- ENVELOPE (env mod) 10\n- RESONANCE 5\n- DECAY 7 · 1.0 s\n- ACCENT (amp) 8\n- Listen for: a deep boom.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 1,
@@ -5668,7 +5668,7 @@
         {
           "title": "Engine",
           "module": "filter",
-          "why": "A saw with a low-mid cutoff, no envelope and some resonance; a long decay.\n- WAVEFORM Sawtooth\n- CUTOFF 3 · 455 Hz\n- ENVELOPE (env mod) 0\n- RESONANCE 5\n- DECAY 9 · 1.6 s\n- ACCENT (amp) 0\n- Listen for: a buzzing, nasal drone.",
+          "why": "A saw with a low-mid cutoff, no envelope and some resonance; a long decay.\n- WAVEFORM Sawtooth\n- CUTOFF 3 · 579 Hz\n- ENVELOPE (env mod) 0\n- RESONANCE 5\n- DECAY 9 · 1.6 s\n- ACCENT (amp) 0\n- Listen for: a buzzing, nasal drone.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3,
@@ -5782,7 +5782,7 @@
         {
           "title": "Thud",
           "module": "filter",
-          "why": "Very low cutoff with a big envelope; the shortest decay.\n- WAVEFORM Square\n- CUTOFF 1 · 227 Hz\n- ENVELOPE (env mod) 8\n- RESONANCE 2\n- DECAY 0 · 200 ms\n- ACCENT (amp) 0\n- Listen for: fast low thuds.",
+          "why": "Very low cutoff with a big envelope; the shortest decay.\n- WAVEFORM Square\n- CUTOFF 1 · 289 Hz\n- ENVELOPE (env mod) 8\n- RESONANCE 2\n- DECAY 0 · 200 ms\n- ACCENT (amp) 0\n- Listen for: fast low thuds.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 1,
@@ -5836,7 +5836,7 @@
         {
           "title": "Harsh",
           "module": "filter",
-          "why": "A square with a bright cutoff and resonance; a long decay.\n- WAVEFORM Square\n- CUTOFF 6.5 · 1.5 kHz\n- ENVELOPE (env mod) 0\n- RESONANCE 6\n- DECAY 8 · 1.3 s\n- ACCENT (amp) 0\n- Listen for: a harsh, ringing tone.",
+          "why": "A square with a bright cutoff and resonance; a long decay.\n- WAVEFORM Square\n- CUTOFF 6.5 · 2.0 kHz\n- ENVELOPE (env mod) 0\n- RESONANCE 6\n- DECAY 8 · 1.3 s\n- ACCENT (amp) 0\n- Listen for: a harsh, ringing tone.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 6.5,
@@ -5902,7 +5902,7 @@
         {
           "title": "Vowels",
           "module": "filter",
-          "why": "A low cutoff with a big envelope and resonance near the top; a medium decay.\n- WAVEFORM Sawtooth\n- CUTOFF 2 · 321 Hz\n- ENVELOPE (env mod) 7\n- RESONANCE 9.5\n- DECAY 4 · 500 ms\n- ACCENT (amp) 8\n- Listen for: a vocal “wah-yow” on each note.",
+          "why": "A low cutoff with a big envelope and resonance near the top; a medium decay.\n- WAVEFORM Sawtooth\n- CUTOFF 2 · 409 Hz\n- ENVELOPE (env mod) 7\n- RESONANCE 9.5\n- DECAY 4 · 500 ms\n- ACCENT (amp) 8\n- Listen for: a vocal “wah-yow” on each note.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2,
@@ -5961,7 +5961,7 @@
         {
           "title": "Kick",
           "module": "filter",
-          "why": "Very low cutoff, big envelope; a long decay for the tail.\n- WAVEFORM Square\n- CUTOFF 1 · 227 Hz\n- ENVELOPE (env mod) 8\n- RESONANCE 3\n- DECAY 6 · 800 ms\n- ACCENT (amp) 7\n- Listen for: a kick with a tail.",
+          "why": "Very low cutoff, big envelope; a long decay for the tail.\n- WAVEFORM Square\n- CUTOFF 1 · 289 Hz\n- ENVELOPE (env mod) 8\n- RESONANCE 3\n- DECAY 6 · 800 ms\n- ACCENT (amp) 7\n- Listen for: a kick with a tail.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 1,
@@ -6020,7 +6020,7 @@
         {
           "title": "Punch",
           "module": "filter",
-          "why": "Very low cutoff, big envelope; a short decay.\n- WAVEFORM Square\n- CUTOFF 1 · 227 Hz\n- ENVELOPE (env mod) 9\n- RESONANCE 4\n- DECAY 1 · 250 ms\n- ACCENT (amp) 8\n- Listen for: a short, punchy kick.",
+          "why": "Very low cutoff, big envelope; a short decay.\n- WAVEFORM Square\n- CUTOFF 1 · 289 Hz\n- ENVELOPE (env mod) 9\n- RESONANCE 4\n- DECAY 1 · 250 ms\n- ACCENT (amp) 8\n- Listen for: a short, punchy kick.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 1,
@@ -6077,7 +6077,7 @@
         {
           "title": "Zap",
           "module": "filter",
-          "why": "A middle cutoff, full envelope, high resonance; the shortest decay.\n- WAVEFORM Sawtooth\n- CUTOFF 3 · 455 Hz\n- ENVELOPE (env mod) 10\n- RESONANCE 8\n- DECAY 0 · 200 ms\n- ACCENT (amp) 8\n- Listen for: a zappy hit.",
+          "why": "A middle cutoff, full envelope, high resonance; the shortest decay.\n- WAVEFORM Sawtooth\n- CUTOFF 3 · 579 Hz\n- ENVELOPE (env mod) 10\n- RESONANCE 8\n- DECAY 0 · 200 ms\n- ACCENT (amp) 8\n- Listen for: a zappy hit.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3,
@@ -6139,7 +6139,7 @@
         {
           "title": "Clank",
           "module": "filter",
-          "why": "A square with a bright cutoff, quick envelope and very high resonance; a short decay.\n- WAVEFORM Square\n- CUTOFF 6 · 1.3 kHz\n- ENVELOPE (env mod) 5\n- RESONANCE 9.5\n- DECAY 1 · 250 ms\n- ACCENT (amp) 7\n- Listen for: a ringing, metallic clank.",
+          "why": "A square with a bright cutoff, quick envelope and very high resonance; a short decay.\n- WAVEFORM Square\n- CUTOFF 6 · 1.6 kHz\n- ENVELOPE (env mod) 5\n- RESONANCE 9.5\n- DECAY 1 · 250 ms\n- ACCENT (amp) 7\n- Listen for: a ringing, metallic clank.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 6,
@@ -6191,7 +6191,7 @@
         {
           "title": "Low and round",
           "module": "filter",
-          "why": "A square into a low cutoff, no resonance; the longest decay.\n- WAVEFORM Square\n- CUTOFF 1.5 · 270 Hz\n- ENVELOPE (env mod) 0\n- RESONANCE 0\n- DECAY 10 · 2.0 s\n- ACCENT (amp) 0\n- Listen for: a deep, smooth tone.",
+          "why": "A square into a low cutoff, no resonance; the longest decay.\n- WAVEFORM Square\n- CUTOFF 1.5 · 344 Hz\n- ENVELOPE (env mod) 0\n- RESONANCE 0\n- DECAY 10 · 2.0 s\n- ACCENT (amp) 0\n- Listen for: a deep, smooth tone.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 1.5,
@@ -6252,7 +6252,7 @@
         {
           "title": "Bright",
           "module": "filter",
-          "why": "A saw with a middle cutoff, no envelope and resonance; the longest decay.\n- WAVEFORM Sawtooth\n- CUTOFF 5 · 912 Hz\n- ENVELOPE (env mod) 0\n- RESONANCE 7\n- DECAY 10 · 2.0 s\n- ACCENT (amp) 0\n- Listen for: a bright, singing tone.",
+          "why": "A saw with a middle cutoff, no envelope and resonance; the longest decay.\n- WAVEFORM Sawtooth\n- CUTOFF 5 · 1.2 kHz\n- ENVELOPE (env mod) 0\n- RESONANCE 7\n- DECAY 10 · 2.0 s\n- ACCENT (amp) 0\n- Listen for: a bright, singing tone.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 5,
@@ -6310,7 +6310,7 @@
         {
           "title": "Wail",
           "module": "filter",
-          "why": "A square with a bright cutoff and resonance; a long decay.\n- WAVEFORM Square\n- CUTOFF 7 · 1.8 kHz\n- ENVELOPE (env mod) 0\n- RESONANCE 5\n- DECAY 9 · 1.6 s\n- ACCENT (amp) 0\n- Listen for: a bright wail.",
+          "why": "A square with a bright cutoff and resonance; a long decay.\n- WAVEFORM Square\n- CUTOFF 7 · 2.3 kHz\n- ENVELOPE (env mod) 0\n- RESONANCE 5\n- DECAY 9 · 1.6 s\n- ACCENT (amp) 0\n- Listen for: a bright wail.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 7,
@@ -6363,7 +6363,7 @@
         {
           "title": "Whistle",
           "module": "filter",
-          "why": "A square with a bright cutoff and a little resonance; the longest decay.\n- WAVEFORM Square\n- CUTOFF 7 · 1.8 kHz\n- ENVELOPE (env mod) 3\n- RESONANCE 3\n- DECAY 10 · 2.0 s\n- ACCENT (amp) 8\n- Listen for: a long falling whistle.",
+          "why": "A square with a bright cutoff and a little resonance; the longest decay.\n- WAVEFORM Square\n- CUTOFF 7 · 2.3 kHz\n- ENVELOPE (env mod) 3\n- RESONANCE 3\n- DECAY 10 · 2.0 s\n- ACCENT (amp) 8\n- Listen for: a long falling whistle.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 7,
@@ -6433,7 +6433,7 @@
         {
           "title": "Click",
           "module": "filter",
-          "why": "A full envelope with the cutoff low: a click and nothing else. The shortest decay.\n- WAVEFORM Square\n- CUTOFF 2 · 321 Hz\n- ENVELOPE (env mod) 10\n- RESONANCE 2\n- DECAY 0 · 200 ms\n- ACCENT (amp) 0\n- Listen for: tiny clicks.",
+          "why": "A full envelope with the cutoff low: a click and nothing else. The shortest decay.\n- WAVEFORM Square\n- CUTOFF 2 · 409 Hz\n- ENVELOPE (env mod) 10\n- RESONANCE 2\n- DECAY 0 · 200 ms\n- ACCENT (amp) 0\n- Listen for: tiny clicks.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 2,
@@ -6611,7 +6611,7 @@
         {
           "title": "Twang",
           "module": "filter",
-          "why": "A saw with a bright cutoff, a small envelope and some resonance; the shortest decay so every pick is separate.\n- WAVEFORM Sawtooth\n- CUTOFF 5 · 912 Hz\n- ENVELOPE (env mod) 3\n- RESONANCE 4\n- DECAY 0 · 200 ms\n- ACCENT (amp) 0\n- Listen for: a twangy, fast-picked tone.",
+          "why": "A saw with a bright cutoff, a small envelope and some resonance; the shortest decay so every pick is separate.\n- WAVEFORM Sawtooth\n- CUTOFF 5 · 1.2 kHz\n- ENVELOPE (env mod) 3\n- RESONANCE 4\n- DECAY 0 · 200 ms\n- ACCENT (amp) 0\n- Listen for: a twangy, fast-picked tone.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 5,
@@ -6683,7 +6683,7 @@
         {
           "title": "Twang",
           "module": "filter",
-          "why": "A square with a middle-bright cutoff, a quick envelope and some resonance; a medium decay.\n- WAVEFORM Square\n- CUTOFF 4.5 · 766 Hz\n- ENVELOPE (env mod) 4\n- RESONANCE 5\n- DECAY 3 · 400 ms\n- ACCENT (amp) 0\n- Listen for: a twangy, low guitar.",
+          "why": "A square with a middle-bright cutoff, a quick envelope and some resonance; a medium decay.\n- WAVEFORM Square\n- CUTOFF 4.5 · 977 Hz\n- ENVELOPE (env mod) 4\n- RESONANCE 5\n- DECAY 3 · 400 ms\n- ACCENT (amp) 0\n- Listen for: a twangy, low guitar.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 4.5,
@@ -6745,7 +6745,7 @@
         {
           "title": "Whistle",
           "module": "filter",
-          "why": "A square into a middle cutoff, no resonance or envelope: almost a pure whistle. A long decay.\n- WAVEFORM Square\n- CUTOFF 4.5 · 766 Hz\n- ENVELOPE (env mod) 0\n- RESONANCE 0\n- DECAY 9 · 1.6 s\n- ACCENT (amp) 0\n- Listen for: a soft, pure whistle.",
+          "why": "A square into a middle cutoff, no resonance or envelope: almost a pure whistle. A long decay.\n- WAVEFORM Square\n- CUTOFF 4.5 · 977 Hz\n- ENVELOPE (env mod) 0\n- RESONANCE 0\n- DECAY 9 · 1.6 s\n- ACCENT (amp) 0\n- Listen for: a soft, pure whistle.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 4.5,
@@ -6878,7 +6878,7 @@
         {
           "title": "Tones",
           "module": "filter",
-          "why": "A square with a bright cutoff and high resonance; a short decay.\n- WAVEFORM Square\n- CUTOFF 7 · 1.8 kHz\n- ENVELOPE (env mod) 2\n- RESONANCE 7\n- DECAY 1 · 250 ms\n- ACCENT (amp) 0\n- Listen for: bright, squealing tones.",
+          "why": "A square with a bright cutoff and high resonance; a short decay.\n- WAVEFORM Square\n- CUTOFF 7 · 2.3 kHz\n- ENVELOPE (env mod) 2\n- RESONANCE 7\n- DECAY 1 · 250 ms\n- ACCENT (amp) 0\n- Listen for: bright, squealing tones.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 7,
@@ -6960,7 +6960,7 @@
         {
           "title": "Urgent",
           "module": "filter",
-          "why": "A saw with a middle-bright cutoff, a small envelope and some resonance; a short decay.\n- WAVEFORM Sawtooth\n- CUTOFF 5 · 912 Hz\n- ENVELOPE (env mod) 3\n- RESONANCE 4\n- DECAY 1 · 250 ms\n- ACCENT (amp) 0\n- Listen for: a bright, urgent tone.",
+          "why": "A saw with a middle-bright cutoff, a small envelope and some resonance; a short decay.\n- WAVEFORM Sawtooth\n- CUTOFF 5 · 1.2 kHz\n- ENVELOPE (env mod) 3\n- RESONANCE 4\n- DECAY 1 · 250 ms\n- ACCENT (amp) 0\n- Listen for: a bright, urgent tone.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 5,
@@ -7026,7 +7026,7 @@
         {
           "title": "Whine",
           "module": "filter",
-          "why": "A square with a middle cutoff, no envelope and very high resonance; the longest decay.\n- WAVEFORM Square\n- CUTOFF 5 · 912 Hz\n- ENVELOPE (env mod) 0\n- RESONANCE 9\n- DECAY 10 · 2.0 s\n- ACCENT (amp) 0\n- Listen for: a ringing whine.",
+          "why": "A square with a middle cutoff, no envelope and very high resonance; the longest decay.\n- WAVEFORM Square\n- CUTOFF 5 · 1.2 kHz\n- ENVELOPE (env mod) 0\n- RESONANCE 9\n- DECAY 10 · 2.0 s\n- ACCENT (amp) 0\n- Listen for: a ringing whine.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 5,
@@ -7105,7 +7105,7 @@
         {
           "title": "Soft ripple",
           "module": "filter",
-          "why": "A square with a middle cutoff, a little envelope and some resonance for shimmer; a medium decay.\n- WAVEFORM Square\n- CUTOFF 4 · 644 Hz\n- ENVELOPE (env mod) 2.5\n- RESONANCE 5\n- DECAY 4.5 · 560 ms\n- ACCENT (amp) 0\n- Listen for: a soft, rippling sequence.",
+          "why": "A square with a middle cutoff, a little envelope and some resonance for shimmer; a medium decay.\n- WAVEFORM Square\n- CUTOFF 4 · 821 Hz\n- ENVELOPE (env mod) 2.5\n- RESONANCE 5\n- DECAY 4.5 · 560 ms\n- ACCENT (amp) 0\n- Listen for: a soft, rippling sequence.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 4,
@@ -7177,7 +7177,7 @@
         {
           "title": "Soft",
           "module": "filter",
-          "why": "A middle-low cutoff, little envelope; a long decay.\n- CUTOFF 3.5 · 541 Hz\n- ENVELOPE (env mod) 1.5\n- DECAY 8 · 1.3 s\n- RESONANCE 0\n- ACCENT (amp) 0\n- Listen for: a soft, long tone.",
+          "why": "A middle-low cutoff, little envelope; a long decay.\n- CUTOFF 3.5 · 690 Hz\n- ENVELOPE (env mod) 1.5\n- DECAY 8 · 1.3 s\n- RESONANCE 0\n- ACCENT (amp) 0\n- Listen for: a soft, long tone.",
           "set": {
             "filter.cutoff": 3.5,
             "filter.envMod": 1.5,
@@ -7238,7 +7238,7 @@
         {
           "title": "Glow",
           "module": "filter",
-          "why": "A saw with a middle cutoff, a little envelope and a glow of resonance; a long decay.\n- WAVEFORM Sawtooth\n- CUTOFF 3.5 · 541 Hz\n- ENVELOPE (env mod) 2\n- RESONANCE 4\n- DECAY 7 · 1.0 s\n- ACCENT (amp) 0\n- Listen for: a smooth, glowing bass.",
+          "why": "A saw with a middle cutoff, a little envelope and a glow of resonance; a long decay.\n- WAVEFORM Sawtooth\n- CUTOFF 3.5 · 690 Hz\n- ENVELOPE (env mod) 2\n- RESONANCE 4\n- DECAY 7 · 1.0 s\n- ACCENT (amp) 0\n- Listen for: a smooth, glowing bass.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3.5,
@@ -7349,7 +7349,7 @@
         {
           "title": "Soft",
           "module": "filter",
-          "why": "A square into a middle-low cutoff with a small envelope; a medium decay.\n- WAVEFORM Square\n- CUTOFF 3.5 · 541 Hz\n- ENVELOPE (env mod) 2\n- DECAY 4 · 500 ms\n- RESONANCE 0\n- ACCENT (amp) 0\n- Listen for: a soft, round arpeggio.",
+          "why": "A square into a middle-low cutoff with a small envelope; a medium decay.\n- WAVEFORM Square\n- CUTOFF 3.5 · 690 Hz\n- ENVELOPE (env mod) 2\n- DECAY 4 · 500 ms\n- RESONANCE 0\n- ACCENT (amp) 0\n- Listen for: a soft, round arpeggio.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 3.5,
@@ -7410,7 +7410,7 @@
         {
           "title": "Pluck",
           "module": "filter",
-          "why": "A saw with a middle cutoff, a quick envelope and gentle resonance; a medium decay.\n- WAVEFORM Sawtooth\n- CUTOFF 3.5 · 541 Hz\n- ENVELOPE (env mod) 4\n- RESONANCE 5\n- DECAY 5 · 630 ms\n- ACCENT (amp) 0\n- Listen for: a soft pluck with a glow.",
+          "why": "A saw with a middle cutoff, a quick envelope and gentle resonance; a medium decay.\n- WAVEFORM Sawtooth\n- CUTOFF 3.5 · 690 Hz\n- ENVELOPE (env mod) 4\n- RESONANCE 5\n- DECAY 5 · 630 ms\n- ACCENT (amp) 0\n- Listen for: a soft pluck with a glow.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3.5,
@@ -7513,7 +7513,7 @@
         {
           "title": "Strings",
           "module": "filter",
-          "why": "A saw with a brighter cutoff, a quick pluck and a little resonance; a long decay so the strings ring.\n- WAVEFORM Sawtooth\n- CUTOFF 5 · 912 Hz\n- ENVELOPE (env mod) 3\n- RESONANCE 3\n- DECAY 6 · 800 ms\n- ACCENT (amp) 0\n- Listen for: bright, ringing harp strings.",
+          "why": "A saw with a brighter cutoff, a quick pluck and a little resonance; a long decay so the strings ring.\n- WAVEFORM Sawtooth\n- CUTOFF 5 · 1.2 kHz\n- ENVELOPE (env mod) 3\n- RESONANCE 3\n- DECAY 6 · 800 ms\n- ACCENT (amp) 0\n- Listen for: bright, ringing harp strings.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 5,
@@ -7577,7 +7577,7 @@
         {
           "title": "Buzz",
           "module": "filter",
-          "why": "A saw with a middle cutoff, a quick pluck and high resonance; a long decay.\n- WAVEFORM Sawtooth\n- CUTOFF 4 · 644 Hz\n- ENVELOPE (env mod) 4\n- RESONANCE 8\n- DECAY 7 · 1.0 s\n- ACCENT (amp) 0\n- Listen for: a buzzing, nasal pluck.",
+          "why": "A saw with a middle cutoff, a quick pluck and high resonance; a long decay.\n- WAVEFORM Sawtooth\n- CUTOFF 4 · 821 Hz\n- ENVELOPE (env mod) 4\n- RESONANCE 8\n- DECAY 7 · 1.0 s\n- ACCENT (amp) 0\n- Listen for: a buzzing, nasal pluck.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 4,
@@ -7644,7 +7644,7 @@
         {
           "title": "Bowed",
           "module": "filter",
-          "why": "A saw with a middle cutoff, no envelope and resonance for the nasal tone; a long decay.\n- WAVEFORM Sawtooth\n- CUTOFF 4.5 · 766 Hz\n- ENVELOPE (env mod) 0\n- RESONANCE 6\n- DECAY 9 · 1.6 s\n- ACCENT (amp) 0\n- Listen for: a nasal, bowed tone.",
+          "why": "A saw with a middle cutoff, no envelope and resonance for the nasal tone; a long decay.\n- WAVEFORM Sawtooth\n- CUTOFF 4.5 · 977 Hz\n- ENVELOPE (env mod) 0\n- RESONANCE 6\n- DECAY 9 · 1.6 s\n- ACCENT (amp) 0\n- Listen for: a nasal, bowed tone.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 4.5,
@@ -7699,7 +7699,7 @@
         {
           "title": "Breath",
           "module": "filter",
-          "why": "A square with a middle cutoff and no resonance: soft and airy. The longest decay.\n- WAVEFORM Square\n- CUTOFF 4 · 644 Hz\n- ENVELOPE (env mod) 0.5\n- DECAY 10 · 2.0 s\n- RESONANCE 0\n- ACCENT (amp) 0\n- Listen for: a soft, flute-like tone.",
+          "why": "A square with a middle cutoff and no resonance: soft and airy. The longest decay.\n- WAVEFORM Square\n- CUTOFF 4 · 821 Hz\n- ENVELOPE (env mod) 0.5\n- DECAY 10 · 2.0 s\n- RESONANCE 0\n- ACCENT (amp) 0\n- Listen for: a soft, flute-like tone.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 4,
@@ -7760,7 +7760,7 @@
         {
           "title": "Hollow",
           "module": "filter",
-          "why": "A square into a middle cutoff, a hint of envelope; a medium decay.\n- WAVEFORM Square\n- CUTOFF 4.5 · 766 Hz\n- ENVELOPE (env mod) 1.5\n- DECAY 5 · 630 ms\n- RESONANCE 0\n- ACCENT (amp) 0\n- Listen for: a hollow, breathy tone.",
+          "why": "A square into a middle cutoff, a hint of envelope; a medium decay.\n- WAVEFORM Square\n- CUTOFF 4.5 · 977 Hz\n- ENVELOPE (env mod) 1.5\n- DECAY 5 · 630 ms\n- RESONANCE 0\n- ACCENT (amp) 0\n- Listen for: a hollow, breathy tone.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 4.5,
@@ -7816,7 +7816,7 @@
         {
           "title": "Low whistle",
           "module": "filter",
-          "why": "A square with a middle cutoff and no resonance; a long decay.\n- WAVEFORM Square\n- CUTOFF 4 · 644 Hz\n- ENVELOPE (env mod) 0.5\n- DECAY 8 · 1.3 s\n- RESONANCE 0\n- ACCENT (amp) 0\n- Listen for: a soft, mournful whistle.",
+          "why": "A square with a middle cutoff and no resonance; a long decay.\n- WAVEFORM Square\n- CUTOFF 4 · 821 Hz\n- ENVELOPE (env mod) 0.5\n- DECAY 8 · 1.3 s\n- RESONANCE 0\n- ACCENT (amp) 0\n- Listen for: a soft, mournful whistle.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 4,
@@ -7879,7 +7879,7 @@
         {
           "title": "Singing",
           "module": "filter",
-          "why": "A saw with a middle cutoff, no envelope and a touch of resonance: a soft, reedy organ. A long decay.\n- WAVEFORM Sawtooth\n- CUTOFF 3.5 · 541 Hz\n- ENVELOPE (env mod) 0\n- RESONANCE 2\n- DECAY 9 · 1.6 s\n- ACCENT (amp) 0\n- Listen for: a soft, reedy tone.",
+          "why": "A saw with a middle cutoff, no envelope and a touch of resonance: a soft, reedy organ. A long decay.\n- WAVEFORM Sawtooth\n- CUTOFF 3.5 · 690 Hz\n- ENVELOPE (env mod) 0\n- RESONANCE 2\n- DECAY 9 · 1.6 s\n- ACCENT (amp) 0\n- Listen for: a soft, reedy tone.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3.5,
@@ -7956,7 +7956,7 @@
         {
           "title": "Bright",
           "module": "filter",
-          "why": "A saw with a brighter cutoff, a little envelope; a medium decay.\n- WAVEFORM Sawtooth\n- CUTOFF 5 · 912 Hz\n- ENVELOPE (env mod) 2\n- DECAY 5 · 630 ms\n- RESONANCE 0\n- ACCENT (amp) 0\n- Listen for: a bright, clear tune.",
+          "why": "A saw with a brighter cutoff, a little envelope; a medium decay.\n- WAVEFORM Sawtooth\n- CUTOFF 5 · 1.2 kHz\n- ENVELOPE (env mod) 2\n- DECAY 5 · 630 ms\n- RESONANCE 0\n- ACCENT (amp) 0\n- Listen for: a bright, clear tune.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 5,
@@ -8030,7 +8030,7 @@
         {
           "title": "Fortepiano",
           "module": "filter",
-          "why": "A square with a middle cutoff and a quick pluck; a medium decay.\n- WAVEFORM Square\n- CUTOFF 4.5 · 766 Hz\n- ENVELOPE (env mod) 3\n- RESONANCE 1\n- DECAY 4 · 500 ms\n- ACCENT (amp) 0\n- Listen for: a soft, plucked keyboard tone.",
+          "why": "A square with a middle cutoff and a quick pluck; a medium decay.\n- WAVEFORM Square\n- CUTOFF 4.5 · 977 Hz\n- ENVELOPE (env mod) 3\n- RESONANCE 1\n- DECAY 4 · 500 ms\n- ACCENT (amp) 0\n- Listen for: a soft, plucked keyboard tone.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 4.5,
@@ -8117,7 +8117,7 @@
         {
           "title": "Hushed",
           "module": "filter",
-          "why": "A square into a low-middle cutoff with no envelope and no resonance; a long decay.\n- WAVEFORM Square\n- CUTOFF 3 · 455 Hz\n- ENVELOPE (env mod) 0\n- DECAY 8 · 1.3 s\n- RESONANCE 0\n- ACCENT (amp) 0\n- Listen for: soft, round, hushed notes.",
+          "why": "A square into a low-middle cutoff with no envelope and no resonance; a long decay.\n- WAVEFORM Square\n- CUTOFF 3 · 579 Hz\n- ENVELOPE (env mod) 0\n- DECAY 8 · 1.3 s\n- RESONANCE 0\n- ACCENT (amp) 0\n- Listen for: soft, round, hushed notes.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 3,
@@ -8172,7 +8172,7 @@
         {
           "title": "Organ",
           "module": "filter",
-          "why": "A saw with the filter fairly open, no envelope or resonance; the longest decay so it sustains.\n- WAVEFORM Sawtooth\n- CUTOFF 6.5 · 1.5 kHz\n- ENVELOPE (env mod) 0\n- DECAY 10 · 2.0 s\n- RESONANCE 0\n- ACCENT (amp) 0\n- Listen for: a bright, sustained organ.",
+          "why": "A saw with the filter fairly open, no envelope or resonance; the longest decay so it sustains.\n- WAVEFORM Sawtooth\n- CUTOFF 6.5 · 2.0 kHz\n- ENVELOPE (env mod) 0\n- DECAY 10 · 2.0 s\n- RESONANCE 0\n- ACCENT (amp) 0\n- Listen for: a bright, sustained organ.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 6.5,
@@ -8248,7 +8248,7 @@
         {
           "title": "Sneaking",
           "module": "filter",
-          "why": "A saw with a low-mid cutoff and a quick envelope; a short decay for staccato.\n- WAVEFORM Sawtooth\n- CUTOFF 3 · 455 Hz\n- ENVELOPE (env mod) 4\n- RESONANCE 3\n- DECAY 1 · 250 ms\n- ACCENT (amp) 0\n- Listen for: short, sneaking notes.",
+          "why": "A saw with a low-mid cutoff and a quick envelope; a short decay for staccato.\n- WAVEFORM Sawtooth\n- CUTOFF 3 · 579 Hz\n- ENVELOPE (env mod) 4\n- RESONANCE 3\n- DECAY 1 · 250 ms\n- ACCENT (amp) 0\n- Listen for: short, sneaking notes.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3,
@@ -8346,7 +8346,7 @@
         {
           "title": "Buzz",
           "module": "filter",
-          "why": "A saw with a middle-bright cutoff and resonance for the buzz; a short decay.\n- WAVEFORM Sawtooth\n- CUTOFF 4.5 · 766 Hz\n- ENVELOPE (env mod) 2\n- RESONANCE 5\n- DECAY 1 · 250 ms\n- ACCENT (amp) 0\n- Listen for: a buzzing, nasal tone.",
+          "why": "A saw with a middle-bright cutoff and resonance for the buzz; a short decay.\n- WAVEFORM Sawtooth\n- CUTOFF 4.5 · 977 Hz\n- ENVELOPE (env mod) 2\n- RESONANCE 5\n- DECAY 1 · 250 ms\n- ACCENT (amp) 0\n- Listen for: a buzzing, nasal tone.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 4.5,
@@ -8415,7 +8415,7 @@
         {
           "title": "Sultry",
           "module": "filter",
-          "why": "A saw with a middle cutoff, a little resonance and no envelope; a long decay.\n- WAVEFORM Sawtooth\n- CUTOFF 4 · 644 Hz\n- ENVELOPE (env mod) 0\n- RESONANCE 3\n- DECAY 8 · 1.3 s\n- ACCENT (amp) 0\n- Listen for: a smooth, sultry tone.",
+          "why": "A saw with a middle cutoff, a little resonance and no envelope; a long decay.\n- WAVEFORM Sawtooth\n- CUTOFF 4 · 821 Hz\n- ENVELOPE (env mod) 0\n- RESONANCE 3\n- DECAY 8 · 1.3 s\n- ACCENT (amp) 0\n- Listen for: a smooth, sultry tone.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 4,
@@ -8486,7 +8486,7 @@
         {
           "title": "Round",
           "module": "filter",
-          "why": "A square with a low-mid cutoff, no envelope or resonance; a long decay.\n- WAVEFORM Square\n- CUTOFF 3 · 455 Hz\n- ENVELOPE (env mod) 0\n- DECAY 7 · 1.0 s\n- RESONANCE 0\n- ACCENT (amp) 0\n- Listen for: a soft, round bass.",
+          "why": "A square with a low-mid cutoff, no envelope or resonance; a long decay.\n- WAVEFORM Square\n- CUTOFF 3 · 579 Hz\n- ENVELOPE (env mod) 0\n- DECAY 7 · 1.0 s\n- RESONANCE 0\n- ACCENT (amp) 0\n- Listen for: a soft, round bass.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 3,
@@ -8541,7 +8541,7 @@
         {
           "title": "Wistful",
           "module": "filter",
-          "why": "A square with a middle cutoff, a little resonance and no envelope; a long decay.\n- WAVEFORM Square\n- CUTOFF 4 · 644 Hz\n- ENVELOPE (env mod) 0\n- RESONANCE 2\n- DECAY 8 · 1.3 s\n- ACCENT (amp) 0\n- Listen for: a soft, wistful tone.",
+          "why": "A square with a middle cutoff, a little resonance and no envelope; a long decay.\n- WAVEFORM Square\n- CUTOFF 4 · 821 Hz\n- ENVELOPE (env mod) 0\n- RESONANCE 2\n- DECAY 8 · 1.3 s\n- ACCENT (amp) 0\n- Listen for: a soft, wistful tone.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 4,
@@ -8602,7 +8602,7 @@
         {
           "title": "Koto",
           "module": "filter",
-          "why": "A saw with a middle cutoff, a quick pluck and resonance; a medium decay.\n- WAVEFORM Sawtooth\n- CUTOFF 4 · 644 Hz\n- ENVELOPE (env mod) 4\n- RESONANCE 5\n- DECAY 4.5 · 560 ms\n- ACCENT (amp) 0\n- Listen for: a plucked, koto-like tone.",
+          "why": "A saw with a middle cutoff, a quick pluck and resonance; a medium decay.\n- WAVEFORM Sawtooth\n- CUTOFF 4 · 821 Hz\n- ENVELOPE (env mod) 4\n- RESONANCE 5\n- DECAY 4.5 · 560 ms\n- ACCENT (amp) 0\n- Listen for: a plucked, koto-like tone.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 4,
@@ -8689,7 +8689,7 @@
         {
           "title": "Guitar",
           "module": "filter",
-          "why": "A saw with a middle cutoff and a quick pluck, a little resonance; a medium-long decay.\n- WAVEFORM Sawtooth\n- CUTOFF 4 · 644 Hz\n- ENVELOPE (env mod) 3.5\n- RESONANCE 2\n- DECAY 5 · 630 ms\n- ACCENT (amp) 0\n- Listen for: a plucked, guitar-like tone.",
+          "why": "A saw with a middle cutoff and a quick pluck, a little resonance; a medium-long decay.\n- WAVEFORM Sawtooth\n- CUTOFF 4 · 821 Hz\n- ENVELOPE (env mod) 3.5\n- RESONANCE 2\n- DECAY 5 · 630 ms\n- ACCENT (amp) 0\n- Listen for: a plucked, guitar-like tone.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 4,
@@ -8787,7 +8787,7 @@
         {
           "title": "Bowed",
           "module": "filter",
-          "why": "A saw with a middle cutoff, a little envelope and resonance; a short decay for crisp bow strokes.\n- WAVEFORM Sawtooth\n- CUTOFF 4.5 · 766 Hz\n- ENVELOPE (env mod) 2\n- RESONANCE 3\n- DECAY 2 · 320 ms\n- ACCENT (amp) 0\n- Listen for: crisp, bowed notes.",
+          "why": "A saw with a middle cutoff, a little envelope and resonance; a short decay for crisp bow strokes.\n- WAVEFORM Sawtooth\n- CUTOFF 4.5 · 977 Hz\n- ENVELOPE (env mod) 2\n- RESONANCE 3\n- DECAY 2 · 320 ms\n- ACCENT (amp) 0\n- Listen for: crisp, bowed notes.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 4.5,
@@ -8849,7 +8849,7 @@
         {
           "title": "Flute",
           "module": "filter",
-          "why": "A square with a middle cutoff, no resonance and a hint of envelope; a long decay.\n- WAVEFORM Square\n- CUTOFF 4.5 · 766 Hz\n- ENVELOPE (env mod) 0.5\n- DECAY 8 · 1.3 s\n- RESONANCE 0\n- ACCENT (amp) 0\n- Listen for: a soft, flute-like melody.",
+          "why": "A square with a middle cutoff, no resonance and a hint of envelope; a long decay.\n- WAVEFORM Square\n- CUTOFF 4.5 · 977 Hz\n- ENVELOPE (env mod) 0.5\n- DECAY 8 · 1.3 s\n- RESONANCE 0\n- ACCENT (amp) 0\n- Listen for: a soft, flute-like melody.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 4.5,
@@ -8907,7 +8907,7 @@
         {
           "title": "Plucky",
           "module": "filter",
-          "why": "A saw with a low-mid cutoff, a quick pluck; a short decay.\n- WAVEFORM Sawtooth\n- CUTOFF 3 · 455 Hz\n- ENVELOPE (env mod) 4\n- RESONANCE 2\n- DECAY 2 · 320 ms\n- ACCENT (amp) 0\n- Listen for: a bouncy, plucked bass.",
+          "why": "A saw with a low-mid cutoff, a quick pluck; a short decay.\n- WAVEFORM Sawtooth\n- CUTOFF 3 · 579 Hz\n- ENVELOPE (env mod) 4\n- RESONANCE 2\n- DECAY 2 · 320 ms\n- ACCENT (amp) 0\n- Listen for: a bouncy, plucked bass.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3,
@@ -8977,7 +8977,7 @@
         {
           "title": "Hard loop",
           "module": "filter",
-          "why": "A saw with a low cutoff, a medium envelope and resonance; a short decay.\n- WAVEFORM Sawtooth\n- CUTOFF 2.5 · 382 Hz\n- ENVELOPE (env mod) 5\n- RESONANCE 6\n- DECAY 1.5 · 280 ms\n- ACCENT (amp) 0\n- Listen for: a hard, hypnotic loop.",
+          "why": "A saw with a low cutoff, a medium envelope and resonance; a short decay.\n- WAVEFORM Sawtooth\n- CUTOFF 2.5 · 487 Hz\n- ENVELOPE (env mod) 5\n- RESONANCE 6\n- DECAY 1.5 · 280 ms\n- ACCENT (amp) 0\n- Listen for: a hard, hypnotic loop.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2.5,
@@ -9039,7 +9039,7 @@
         {
           "title": "Stab",
           "module": "filter",
-          "why": "A square with a middle cutoff, a strong envelope and resonance; a short decay.\n- WAVEFORM Square\n- CUTOFF 3 · 455 Hz\n- ENVELOPE (env mod) 6\n- RESONANCE 6\n- DECAY 1 · 250 ms\n- ACCENT (amp) 0\n- Listen for: a hard, short stab.",
+          "why": "A square with a middle cutoff, a strong envelope and resonance; a short decay.\n- WAVEFORM Square\n- CUTOFF 3 · 579 Hz\n- ENVELOPE (env mod) 6\n- RESONANCE 6\n- DECAY 1 · 250 ms\n- ACCENT (amp) 0\n- Listen for: a hard, short stab.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 3,
@@ -9107,7 +9107,7 @@
         {
           "title": "Funky acid",
           "module": "filter",
-          "why": "A saw with a low cutoff, a wide envelope and high resonance; a short decay.\n- WAVEFORM Sawtooth\n- CUTOFF 2.5 · 382 Hz\n- ENVELOPE (env mod) 6.5\n- RESONANCE 8\n- DECAY 2 · 320 ms\n- ACCENT (amp) 8\n- Listen for: a tight, funky squelch.",
+          "why": "A saw with a low cutoff, a wide envelope and high resonance; a short decay.\n- WAVEFORM Sawtooth\n- CUTOFF 2.5 · 487 Hz\n- ENVELOPE (env mod) 6.5\n- RESONANCE 8\n- DECAY 2 · 320 ms\n- ACCENT (amp) 8\n- Listen for: a tight, funky squelch.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2.5,
@@ -9189,7 +9189,7 @@
         {
           "title": "Bubbles",
           "module": "filter",
-          "why": "A square with a low-mid cutoff, a medium envelope and high resonance; a medium decay.\n- WAVEFORM Square\n- CUTOFF 2.5 · 382 Hz\n- ENVELOPE (env mod) 4.5\n- RESONANCE 8.5\n- DECAY 3 · 400 ms\n- ACCENT (amp) 0\n- Listen for: soft, bubbling notes.",
+          "why": "A square with a low-mid cutoff, a medium envelope and high resonance; a medium decay.\n- WAVEFORM Square\n- CUTOFF 2.5 · 487 Hz\n- ENVELOPE (env mod) 4.5\n- RESONANCE 8.5\n- DECAY 3 · 400 ms\n- ACCENT (amp) 0\n- Listen for: soft, bubbling notes.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 2.5,
@@ -9261,7 +9261,7 @@
         {
           "title": "Classic",
           "module": "filter",
-          "why": "A saw with a low cutoff, a wide envelope and high resonance; a medium decay.\n- WAVEFORM Sawtooth\n- CUTOFF 2.5 · 382 Hz\n- ENVELOPE (env mod) 6.5\n- RESONANCE 8.5\n- DECAY 3 · 400 ms\n- ACCENT (amp) 8\n- Listen for: a classic, crisp squelch.",
+          "why": "A saw with a low cutoff, a wide envelope and high resonance; a medium decay.\n- WAVEFORM Sawtooth\n- CUTOFF 2.5 · 487 Hz\n- ENVELOPE (env mod) 6.5\n- RESONANCE 8.5\n- DECAY 3 · 400 ms\n- ACCENT (amp) 8\n- Listen for: a classic, crisp squelch.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2.5,
@@ -9335,7 +9335,7 @@
         {
           "title": "Rolling",
           "module": "filter",
-          "why": "A saw with a low cutoff and a quick envelope; the shortest decay.\n- WAVEFORM Sawtooth\n- CUTOFF 2.5 · 382 Hz\n- ENVELOPE (env mod) 5\n- RESONANCE 4\n- DECAY 0 · 200 ms\n- ACCENT (amp) 0\n- Listen for: a tight, rolling bass.",
+          "why": "A saw with a low cutoff and a quick envelope; the shortest decay.\n- WAVEFORM Sawtooth\n- CUTOFF 2.5 · 487 Hz\n- ENVELOPE (env mod) 5\n- RESONANCE 4\n- DECAY 0 · 200 ms\n- ACCENT (amp) 0\n- Listen for: a tight, rolling bass.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2.5,
@@ -9426,7 +9426,7 @@
         {
           "title": "Twisting",
           "module": "filter",
-          "why": "A middle cutoff, strong envelope and high resonance; a short decay.\n- CUTOFF 3.5 · 541 Hz\n- ENVELOPE (env mod) 6\n- RESONANCE 8.5\n- DECAY 2 · 320 ms\n- ACCENT (amp) 7\n- Listen for: a twisting, squelchy lead.",
+          "why": "A middle cutoff, strong envelope and high resonance; a short decay.\n- CUTOFF 3.5 · 690 Hz\n- ENVELOPE (env mod) 6\n- RESONANCE 8.5\n- DECAY 2 · 320 ms\n- ACCENT (amp) 7\n- Listen for: a twisting, squelchy lead.",
           "set": {
             "filter.cutoff": 3.5,
             "filter.envMod": 6,
@@ -9491,7 +9491,7 @@
         {
           "title": "Punchy",
           "module": "filter",
-          "why": "A saw with a low-mid cutoff, a medium envelope; a short decay.\n- WAVEFORM Sawtooth\n- CUTOFF 3 · 455 Hz\n- ENVELOPE (env mod) 4.5\n- RESONANCE 2\n- DECAY 2 · 320 ms\n- ACCENT (amp) 0\n- Listen for: a punchy, bowed bass.",
+          "why": "A saw with a low-mid cutoff, a medium envelope; a short decay.\n- WAVEFORM Sawtooth\n- CUTOFF 3 · 579 Hz\n- ENVELOPE (env mod) 4.5\n- RESONANCE 2\n- DECAY 2 · 320 ms\n- ACCENT (amp) 0\n- Listen for: a punchy, bowed bass.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3,
@@ -9573,7 +9573,7 @@
         {
           "title": "Cheap organ",
           "module": "filter",
-          "why": "A square with a middle cutoff, a little envelope; a short decay.\n- WAVEFORM Square\n- CUTOFF 4 · 644 Hz\n- ENVELOPE (env mod) 2\n- RESONANCE 1\n- DECAY 1.5 · 280 ms\n- ACCENT (amp) 0\n- Listen for: a plain, cheap pulse.",
+          "why": "A square with a middle cutoff, a little envelope; a short decay.\n- WAVEFORM Square\n- CUTOFF 4 · 821 Hz\n- ENVELOPE (env mod) 2\n- RESONANCE 1\n- DECAY 1.5 · 280 ms\n- ACCENT (amp) 0\n- Listen for: a plain, cheap pulse.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 4,
@@ -9639,7 +9639,7 @@
         {
           "title": "Cold",
           "module": "filter",
-          "why": "A square with a middle cutoff, little envelope and a touch of resonance; a medium decay.\n- WAVEFORM Square\n- CUTOFF 3.5 · 541 Hz\n- ENVELOPE (env mod) 2\n- RESONANCE 3\n- DECAY 3 · 400 ms\n- ACCENT (amp) 0\n- Listen for: a cold, plain bass.",
+          "why": "A square with a middle cutoff, little envelope and a touch of resonance; a medium decay.\n- WAVEFORM Square\n- CUTOFF 3.5 · 690 Hz\n- ENVELOPE (env mod) 2\n- RESONANCE 3\n- DECAY 3 · 400 ms\n- ACCENT (amp) 0\n- Listen for: a cold, plain bass.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 3.5,
@@ -9706,7 +9706,7 @@
         {
           "title": "Bright",
           "module": "filter",
-          "why": "A bright cutoff, a quick envelope; a short decay.\n- CUTOFF 5.5 · 1.1 kHz\n- ENVELOPE (env mod) 4\n- RESONANCE 3\n- DECAY 1.5 · 280 ms\n- ACCENT (amp) 0\n- Listen for: a bright, bouncy tone.",
+          "why": "A bright cutoff, a quick envelope; a short decay.\n- CUTOFF 5.5 · 1.4 kHz\n- ENVELOPE (env mod) 4\n- RESONANCE 3\n- DECAY 1.5 · 280 ms\n- ACCENT (amp) 0\n- Listen for: a bright, bouncy tone.",
           "set": {
             "filter.cutoff": 5.5,
             "filter.envMod": 4,
@@ -9762,7 +9762,7 @@
         {
           "title": "Sub",
           "module": "filter",
-          "why": "A square into a low cutoff with a small knock; a long decay.\n- WAVEFORM Square\n- CUTOFF 1.5 · 270 Hz\n- ENVELOPE (env mod) 2\n- RESONANCE 0\n- DECAY 8 · 1.3 s\n- ACCENT (amp) 0\n- Listen for: a deep sub.",
+          "why": "A square into a low cutoff with a small knock; a long decay.\n- WAVEFORM Square\n- CUTOFF 1.5 · 344 Hz\n- ENVELOPE (env mod) 2\n- RESONANCE 0\n- DECAY 8 · 1.3 s\n- ACCENT (amp) 0\n- Listen for: a deep sub.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 1.5,
@@ -9823,7 +9823,7 @@
         {
           "title": "Thump",
           "module": "filter",
-          "why": "A square with a low cutoff and a knock; a long decay.\n- WAVEFORM Square\n- CUTOFF 1.5 · 270 Hz\n- ENVELOPE (env mod) 3\n- RESONANCE 1\n- DECAY 6 · 800 ms\n- ACCENT (amp) 0\n- Listen for: a thumping sub.",
+          "why": "A square with a low cutoff and a knock; a long decay.\n- WAVEFORM Square\n- CUTOFF 1.5 · 344 Hz\n- ENVELOPE (env mod) 3\n- RESONANCE 1\n- DECAY 6 · 800 ms\n- ACCENT (amp) 0\n- Listen for: a thumping sub.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 1.5,
@@ -9878,7 +9878,7 @@
         {
           "title": "Deep",
           "module": "filter",
-          "why": "A square with a very low cutoff, no resonance; a long decay.\n- WAVEFORM Square\n- CUTOFF 1.5 · 270 Hz\n- ENVELOPE (env mod) 1\n- RESONANCE 0\n- DECAY 8 · 1.3 s\n- ACCENT (amp) 0\n- Listen for: a deep, rolling sub.",
+          "why": "A square with a very low cutoff, no resonance; a long decay.\n- WAVEFORM Square\n- CUTOFF 1.5 · 344 Hz\n- ENVELOPE (env mod) 1\n- RESONANCE 0\n- DECAY 8 · 1.3 s\n- ACCENT (amp) 0\n- Listen for: a deep, rolling sub.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 1.5,
@@ -9946,7 +9946,7 @@
         {
           "title": "Bouncy",
           "module": "filter",
-          "why": "A saw with a low-mid cutoff, a quick envelope and resonance; a short decay.\n- WAVEFORM Sawtooth\n- CUTOFF 3 · 455 Hz\n- ENVELOPE (env mod) 5\n- RESONANCE 5\n- DECAY 2 · 320 ms\n- ACCENT (amp) 0\n- Listen for: a bouncy, squelchy bass.",
+          "why": "A saw with a low-mid cutoff, a quick envelope and resonance; a short decay.\n- WAVEFORM Sawtooth\n- CUTOFF 3 · 579 Hz\n- ENVELOPE (env mod) 5\n- RESONANCE 5\n- DECAY 2 · 320 ms\n- ACCENT (amp) 0\n- Listen for: a bouncy, squelchy bass.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3,
@@ -10002,7 +10002,7 @@
         {
           "title": "Bow",
           "module": "filter",
-          "why": "A saw with a low cutoff, a wide envelope and resonance; a medium decay.\n- WAVEFORM Sawtooth\n- CUTOFF 2 · 321 Hz\n- ENVELOPE (env mod) 7\n- RESONANCE 6\n- DECAY 4 · 500 ms\n- ACCENT (amp) 0\n- Listen for: a deep “bwow” on each note.",
+          "why": "A saw with a low cutoff, a wide envelope and resonance; a medium decay.\n- WAVEFORM Sawtooth\n- CUTOFF 2 · 409 Hz\n- ENVELOPE (env mod) 7\n- RESONANCE 6\n- DECAY 4 · 500 ms\n- ACCENT (amp) 0\n- Listen for: a deep “bwow” on each note.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2,
@@ -10066,7 +10066,7 @@
         {
           "title": "Chunky",
           "module": "filter",
-          "why": "A saw with a low-mid cutoff, a strong envelope and resonance; a short decay.\n- WAVEFORM Sawtooth\n- CUTOFF 3 · 455 Hz\n- ENVELOPE (env mod) 6\n- RESONANCE 5\n- DECAY 2 · 320 ms\n- ACCENT (amp) 0\n- Listen for: a chunky, bowed bass.",
+          "why": "A saw with a low-mid cutoff, a strong envelope and resonance; a short decay.\n- WAVEFORM Sawtooth\n- CUTOFF 3 · 579 Hz\n- ENVELOPE (env mod) 6\n- RESONANCE 5\n- DECAY 2 · 320 ms\n- ACCENT (amp) 0\n- Listen for: a chunky, bowed bass.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3,
@@ -10138,7 +10138,7 @@
         {
           "title": "Dark",
           "module": "filter",
-          "why": "A saw with a low cutoff, a medium envelope and resonance; a short decay.\n- WAVEFORM Sawtooth\n- CUTOFF 2.5 · 382 Hz\n- ENVELOPE (env mod) 5\n- RESONANCE 6\n- DECAY 1.5 · 280 ms\n- ACCENT (amp) 0\n- Listen for: a dark, tight sequence.",
+          "why": "A saw with a low cutoff, a medium envelope and resonance; a short decay.\n- WAVEFORM Sawtooth\n- CUTOFF 2.5 · 487 Hz\n- ENVELOPE (env mod) 5\n- RESONANCE 6\n- DECAY 1.5 · 280 ms\n- ACCENT (amp) 0\n- Listen for: a dark, tight sequence.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2.5,
@@ -10198,7 +10198,7 @@
         {
           "title": "Pluck",
           "module": "filter",
-          "why": "A saw with a middle cutoff, a quick envelope and a little resonance; a medium decay.\n- WAVEFORM Sawtooth\n- CUTOFF 4 · 644 Hz\n- ENVELOPE (env mod) 3.5\n- RESONANCE 2\n- DECAY 3.5 · 450 ms\n- ACCENT (amp) 0\n- Listen for: a plucked, guitar-like tone.",
+          "why": "A saw with a middle cutoff, a quick envelope and a little resonance; a medium decay.\n- WAVEFORM Sawtooth\n- CUTOFF 4 · 821 Hz\n- ENVELOPE (env mod) 3.5\n- RESONANCE 2\n- DECAY 3.5 · 450 ms\n- ACCENT (amp) 0\n- Listen for: a plucked, guitar-like tone.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 4,
@@ -10273,7 +10273,7 @@
         {
           "title": "Slap",
           "module": "filter",
-          "why": "A saw with a brighter cutoff and a quick envelope; a short decay.\n- WAVEFORM Sawtooth\n- CUTOFF 4.5 · 766 Hz\n- ENVELOPE (env mod) 5\n- RESONANCE 2\n- DECAY 1.5 · 280 ms\n- ACCENT (amp) 0\n- Listen for: a snappy, slap-like tone.",
+          "why": "A saw with a brighter cutoff and a quick envelope; a short decay.\n- WAVEFORM Sawtooth\n- CUTOFF 4.5 · 977 Hz\n- ENVELOPE (env mod) 5\n- RESONANCE 2\n- DECAY 1.5 · 280 ms\n- ACCENT (amp) 0\n- Listen for: a snappy, slap-like tone.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 4.5,
@@ -10349,7 +10349,7 @@
         {
           "title": "Sludge",
           "module": "filter",
-          "why": "A middle cutoff, a little envelope; a medium decay.\n- CUTOFF 3.5 · 541 Hz\n- ENVELOPE (env mod) 2\n- RESONANCE 2\n- DECAY 4 · 500 ms\n- ACCENT (amp) 0\n- Listen for: a thick, sludgy tone.",
+          "why": "A middle cutoff, a little envelope; a medium decay.\n- CUTOFF 3.5 · 690 Hz\n- ENVELOPE (env mod) 2\n- RESONANCE 2\n- DECAY 4 · 500 ms\n- ACCENT (amp) 0\n- Listen for: a thick, sludgy tone.",
           "set": {
             "filter.cutoff": 3.5,
             "filter.envMod": 2,
@@ -10426,7 +10426,7 @@
         {
           "title": "Clean pluck",
           "module": "filter",
-          "why": "A saw with a brighter cutoff, a quick pluck; a short decay.\n- WAVEFORM Sawtooth\n- CUTOFF 5 · 912 Hz\n- ENVELOPE (env mod) 3.5\n- RESONANCE 2\n- DECAY 1.5 · 280 ms\n- ACCENT (amp) 0\n- Listen for: a clean, tapped tone.",
+          "why": "A saw with a brighter cutoff, a quick pluck; a short decay.\n- WAVEFORM Sawtooth\n- CUTOFF 5 · 1.2 kHz\n- ENVELOPE (env mod) 3.5\n- RESONANCE 2\n- DECAY 1.5 · 280 ms\n- ACCENT (amp) 0\n- Listen for: a clean, tapped tone.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 5,
@@ -10505,7 +10505,7 @@
         {
           "title": "Round",
           "module": "filter",
-          "why": "A square with a low-mid cutoff, a small envelope; a short decay.\n- WAVEFORM Square\n- CUTOFF 3 · 455 Hz\n- ENVELOPE (env mod) 3\n- RESONANCE 1\n- DECAY 2 · 320 ms\n- ACCENT (amp) 0\n- Listen for: a round, plucky bass.",
+          "why": "A square with a low-mid cutoff, a small envelope; a short decay.\n- WAVEFORM Square\n- CUTOFF 3 · 579 Hz\n- ENVELOPE (env mod) 3\n- RESONANCE 1\n- DECAY 2 · 320 ms\n- ACCENT (amp) 0\n- Listen for: a round, plucky bass.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 3,
@@ -10565,7 +10565,7 @@
         {
           "title": "Stomp",
           "module": "filter",
-          "why": "A square with a low-mid cutoff and a little envelope; a short decay.\n- WAVEFORM Square\n- CUTOFF 3 · 455 Hz\n- ENVELOPE (env mod) 2.5\n- RESONANCE 1\n- DECAY 2 · 320 ms\n- ACCENT (amp) 0\n- Listen for: a round, stomping bass.",
+          "why": "A square with a low-mid cutoff and a little envelope; a short decay.\n- WAVEFORM Square\n- CUTOFF 3 · 579 Hz\n- ENVELOPE (env mod) 2.5\n- RESONANCE 1\n- DECAY 2 · 320 ms\n- ACCENT (amp) 0\n- Listen for: a round, stomping bass.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 3,
@@ -10608,7 +10608,7 @@
         {
           "title": "Soft",
           "module": "filter",
-          "why": "A saw with a low cutoff, no envelope and gentle resonance; the longest decay.\n- WAVEFORM Sawtooth\n- CUTOFF 2.5 · 382 Hz\n- ENVELOPE (env mod) 0\n- RESONANCE 4\n- DECAY 10 · 2.0 s\n- ACCENT (amp) 0\n- Listen for: a soft, glowing tone.",
+          "why": "A saw with a low cutoff, no envelope and gentle resonance; the longest decay.\n- WAVEFORM Sawtooth\n- CUTOFF 2.5 · 487 Hz\n- ENVELOPE (env mod) 0\n- RESONANCE 4\n- DECAY 10 · 2.0 s\n- ACCENT (amp) 0\n- Listen for: a soft, glowing tone.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2.5,
@@ -10690,7 +10690,7 @@
         {
           "title": "Low strings",
           "module": "filter",
-          "why": "A saw with a low-mid cutoff, a small envelope and a little resonance; a short decay.\n- WAVEFORM Sawtooth\n- CUTOFF 3 · 455 Hz\n- ENVELOPE (env mod) 3\n- RESONANCE 2\n- DECAY 1.5 · 280 ms\n- ACCENT (amp) 5\n- Listen for: a tense, low string-like tone.",
+          "why": "A saw with a low-mid cutoff, a small envelope and a little resonance; a short decay.\n- WAVEFORM Sawtooth\n- CUTOFF 3 · 579 Hz\n- ENVELOPE (env mod) 3\n- RESONANCE 2\n- DECAY 1.5 · 280 ms\n- ACCENT (amp) 5\n- Listen for: a tense, low string-like tone.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3,
@@ -10804,7 +10804,7 @@
         {
           "title": "Brooding",
           "module": "filter",
-          "why": "A saw with a middle cutoff, a small envelope and gentle resonance; a short decay.\n- WAVEFORM Sawtooth\n- CUTOFF 3.5 · 541 Hz\n- ENVELOPE (env mod) 3\n- RESONANCE 4\n- DECAY 1.5 · 280 ms\n- ACCENT (amp) 0\n- Listen for: a warm, ticking arpeggio.",
+          "why": "A saw with a middle cutoff, a small envelope and gentle resonance; a short decay.\n- WAVEFORM Sawtooth\n- CUTOFF 3.5 · 690 Hz\n- ENVELOPE (env mod) 3\n- RESONANCE 4\n- DECAY 1.5 · 280 ms\n- ACCENT (amp) 0\n- Listen for: a warm, ticking arpeggio.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3.5,
@@ -10867,7 +10867,7 @@
         {
           "title": "Gentle squelch",
           "module": "filter",
-          "why": "A saw with a low-mid cutoff, a moderate envelope and resonance; a long decay.\n- WAVEFORM Sawtooth\n- CUTOFF 3 · 455 Hz\n- ENVELOPE (env mod) 4\n- RESONANCE 7\n- DECAY 6 · 800 ms\n- ACCENT (amp) 2\n- Listen for: a soft, gentle squelch.",
+          "why": "A saw with a low-mid cutoff, a moderate envelope and resonance; a long decay.\n- WAVEFORM Sawtooth\n- CUTOFF 3 · 579 Hz\n- ENVELOPE (env mod) 4\n- RESONANCE 7\n- DECAY 6 · 800 ms\n- ACCENT (amp) 2\n- Listen for: a soft, gentle squelch.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3,
@@ -10949,7 +10949,7 @@
         {
           "title": "Buzz",
           "module": "filter",
-          "why": "A square with a brighter cutoff, no envelope and a little resonance; a short decay.\n- WAVEFORM Square\n- CUTOFF 5 · 912 Hz\n- ENVELOPE (env mod) 0\n- RESONANCE 3\n- DECAY 1 · 250 ms\n- ACCENT (amp) 0\n- Listen for: a buzzy, plain oscillator.",
+          "why": "A square with a brighter cutoff, no envelope and a little resonance; a short decay.\n- WAVEFORM Square\n- CUTOFF 5 · 1.2 kHz\n- ENVELOPE (env mod) 0\n- RESONANCE 3\n- DECAY 1 · 250 ms\n- ACCENT (amp) 0\n- Listen for: a buzzy, plain oscillator.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 5,
@@ -11023,7 +11023,7 @@
         {
           "title": "Sweet squelch",
           "module": "filter",
-          "why": "A saw with a middle cutoff, a moderate envelope and resonance; a medium decay.\n- WAVEFORM Sawtooth\n- CUTOFF 3.5 · 541 Hz\n- ENVELOPE (env mod) 3.5\n- RESONANCE 6.5\n- DECAY 4.5 · 560 ms\n- ACCENT (amp) 0\n- Listen for: a soft, singing squelch.",
+          "why": "A saw with a middle cutoff, a moderate envelope and resonance; a medium decay.\n- WAVEFORM Sawtooth\n- CUTOFF 3.5 · 690 Hz\n- ENVELOPE (env mod) 3.5\n- RESONANCE 6.5\n- DECAY 4.5 · 560 ms\n- ACCENT (amp) 0\n- Listen for: a soft, singing squelch.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3.5,
