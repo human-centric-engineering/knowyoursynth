@@ -2,7 +2,7 @@ import type { Theme } from '@/lib/app/synths/contract';
 
 /**
  * A shared sound's social card (`f-sharing` h2, owner ruling): its name, the synth, and `@username` as the byline rule
- * allows, in the synth's own faceplate colours (`SynthDef.theme`: `panel` to `panel2` behind, `ink` for the lettering),
+ * allows, in the synth's own faceplate colours (`SynthDef.theme`: `panel` to `panel2` behind, `caseInk` or else `ink` for the lettering),
  * never fixed ones.
  *
  * With `panel` (t-50), the card shows the sound itself: the faceplate with this sound's values and cables
@@ -31,7 +31,7 @@ export interface SocialCardInput {
   maker: string;
   /** Null when the byline rule shows none. */
   author: string | null;
-  theme: Pick<Theme, 'panel' | 'panel2' | 'ink'>;
+  theme: Pick<Theme, 'panel' | 'panel2' | 'ink' | 'caseInk'>;
   brand: string;
   /** The sound's panel; null for the text card. */
   panel?: SocialCardPanel | null;
@@ -57,7 +57,7 @@ export function SocialCard({
         justifyContent: 'space-between',
         padding: 72,
         background: `linear-gradient(180deg, ${theme.panel} 0%, ${theme.panel2} 100%)`,
-        color: theme.ink,
+        color: theme.caseInk ?? theme.ink,
       }}
     >
       <div style={{ display: 'flex', fontSize: 30, letterSpacing: 4, textTransform: 'uppercase' }}>
@@ -75,7 +75,7 @@ export function SocialCard({
         style={{
           display: 'flex',
           fontSize: 26,
-          borderTop: `2px solid ${theme.ink}`,
+          borderTop: `2px solid ${theme.caseInk ?? theme.ink}`,
           paddingTop: 20,
         }}
       >
@@ -105,7 +105,7 @@ function PanelCard({
         flexDirection: 'column',
         padding: '36px 48px 48px',
         background: `linear-gradient(180deg, ${theme.panel} 0%, ${theme.panel2} 100%)`,
-        color: theme.ink,
+        color: theme.caseInk ?? theme.ink,
       }}
     >
       <div
