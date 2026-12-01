@@ -1149,8 +1149,11 @@ plate(2839, 235, 'OUTPUT', DARK, C.green, 92);
 jack('j.env_amt', 2530, 292, {
   dir: 'in',
   label: 'ENV AMT IN',
-  dest: null,
-  help: 'On the hardware, a voltage here adds to ENVELOPE AMT, so velocity or an LFO can change how far the envelope sweeps the filter. This app cannot model it: a cable here changes nothing.',
+  // summed with ENVELOPE AMT (the spec): a full-scale source moves it as far as the knob does at either end, 7 octaves
+  dest: 'envAmt',
+  amt: 7,
+  add: true,
+  help: 'Adds to ENVELOPE AMT, so velocity or an LFO can change how far the envelope sweeps the filter on each note. A positive voltage opens the sweep further; a negative one closes it, and past zero turns it downwards.',
 });
 text(2530, 350, 'ENV AMT IN', 12, { fill: DARK, weight: 700 });
 jack('j.cutoff', 2689, 292, {

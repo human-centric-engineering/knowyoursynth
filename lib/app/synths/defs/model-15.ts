@@ -976,9 +976,12 @@ const BAY: [
     C.red,
     {
       dir: 'in',
-      dest: null,
+      // summed with ENV AMT (the spec): a full-scale source moves it as far as the knob does at either end, 7 octaves
+      dest: 'envAmt',
+      amt: 7,
+      add: true,
       name: 'ENV AMT input',
-      help: 'On the hardware, a voltage here sets how far the envelope moves the cutoff, so velocity or an LFO can change the filter sweep. This app cannot model it: a cable here changes nothing.',
+      help: 'Adds to ENV AMT, so velocity or an LFO can change how far the envelope moves the cutoff on each note. A positive voltage opens the sweep further; a negative one closes it, and past zero turns it downwards.',
     },
   ],
   [
