@@ -158,7 +158,8 @@ jack('j.syncOut', 525, 182, 'SYNC OUT', {
 // ── Top row: wave, VCO, filter, envelope, accent ──────────────────────────
 const TOP = 100;
 const BELOW = 134;
-const cutHz = (v: number): number => expMap(v / 10, 140, 6000);
+// the diode ladder starts rolling off well below its peak, so the sweep sits a third of an octave above the TB-303-style range
+const cutHz = (v: number): number => expMap(v / 10, 140, 6000) * Math.pow(2, 0.35);
 const decayS = (v: number): number => expMap(v / 10, 0.12, 2.2);
 
 text(636, 58, 'WAVE', 20);
@@ -710,7 +711,7 @@ function toEngine(v: ControlValues): EngineParams {
     filter: {
       type: 'diode',
       mode: 'lp',
-      cutoff: cutHz(num(v, 'vcf.cutoff')) * Math.pow(2, 0.35),
+      cutoff: cutHz(num(v, 'vcf.cutoff')),
       res: res * 1.05,
       envAmt: depth * 4.5,
       envSrc: 'env1',

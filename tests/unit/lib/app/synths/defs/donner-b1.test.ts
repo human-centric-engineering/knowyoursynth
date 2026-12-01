@@ -126,7 +126,8 @@ describe('Donner B1 toEngine, control by control', () => {
 
 describe('Donner B1 readouts', () => {
   it('reads CUT OFF, DECAY and TIME in units', () => {
-    expect(readout('vcf.cutoff', 0)).toMatch(/140 ?Hz/);
+    // the bottom of the 140 Hz sweep, a third of an octave up for the diode ladder: what the filter plays at
+    expect(readout('vcf.cutoff', 0)).toMatch(/178 ?Hz/);
     expect(readout('env.decay', 10)).toMatch(/2\.2 ?s/);
     expect(readout('dly.time', 10)).toMatch(/500 ?ms/);
     expect(readout('seq.tempo', 120)).toBe('120');

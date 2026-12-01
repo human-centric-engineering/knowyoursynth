@@ -3161,10 +3161,11 @@ function createVoice(
           // resonance peaks softer and lower than the transistor ladder's. Per stage (the first with twice the gain):
           //   y1' = 2ω(u − y1 + y2), y2' = ω(y1 − 2y2 + y3), y3' = ω(y2 − 2y3 + y4), y4' = ω(y3 − 2y4)
           // Its DC gain is 1, its loop self-oscillates at k = 17, and the peak sits at √2·ω, so ω is set to the cutoff
-          // over √2 to put the peak (and the self-oscillating whistle) on the cutoff, as the ladder's is. Each step
-          // integrates by the trapezoid rule, the four stages solved together (a tridiagonal system); the feedback is
-          // solved as linear, then saturated, as the ladder's is.
-          const gd = Math.tan((Math.PI * fc * Math.SQRT1_2) / (sr * 2)),
+          // over √2 to put the peak (and the self-oscillating whistle) on the cutoff, as the ladder's is: prewarped at
+          // the cutoff itself, then scaled, so the peak lands on it at any height. Each step integrates by the trapezoid
+          // rule, the four stages solved together (a tridiagonal system); the feedback is solved as linear, then
+          // saturated, as the ladder's is.
+          const gd = g * Math.SQRT1_2,
             k = rr * 17.4;
           // forward elimination: y1 = A1 + B1·u + b1·y2, y2 = A2 + B2·u + b2·y3, y3 = A3 + B3·u + b3·y4
           const d1 = 1 + 2 * gd,

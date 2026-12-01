@@ -78,7 +78,7 @@ const TOP = [
   ['filter.envMod', 513, 'ENV MOD'], ['env.decay', 569, 'DECAY'], ['amp.accent', 623, 'ACCENT'],
 ];
 TOP.forEach(([, x, label]) => text(x, 120, label, 14));
-const cutHz = (v) => expMap(v / 10, 160, 5200);
+const cutHz = (v) => expMap(v / 10, 160, 5200) * Math.pow(2, 0.35);
 const decayS = (v) => expMap(v / 10, 0.2, 2);
 knob('osc.tuning', 343, 148, 13, {
   kind: 'cont', min: -5, max: 5, def: 0, module: 'osc', label: 'TUNING',
@@ -350,7 +350,7 @@ function toEngine(v) {
     noise: { level: 0, color: 'white' },
     ext: { level: 0 },
     // ENV MOD also pulls the filter's resting point down a little, as on the hardware
-    filter: { type: 'diode', mode: 'lp', cutoff: cutHz(v['filter.cutoff']) * Math.pow(2, 0.35 - 0.9 * env), res: res * 0.97, envAmt: 0.5 + env * 4, envSrc: 'env1', kbd: 0 },
+    filter: { type: 'diode', mode: 'lp', cutoff: cutHz(v['filter.cutoff']) * Math.pow(2, -0.9 * env), res: res * 0.97, envAmt: 0.5 + env * 4, envSrc: 'env1', kbd: 0 },
     env1: { a: 0.003, d: decay, s: 0, r: decay },
     env2: { a: 0.003, d: 3.5, s: 0, r: 0.012 },
     vca: { envSrc: 'env2', bias: 0, gain: 1.35 },
