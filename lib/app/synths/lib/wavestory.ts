@@ -378,15 +378,27 @@ function filterText(def: SynthDef, p: StoryParams): string {
   if (!f) return '';
   // `morph` (the SEM's NOTCH knob) reads as whichever end it is nearer, or as a notch in the middle
   const morph = f.morph ?? NaN;
-  const fm = f.mode === 'morph' ? (morph < 0.3 ? 'lp' : morph > 0.7 ? 'hp' : 'notch') : f.mode;
+  // the diode ladder is low-pass whatever its mode says
+  const fm =
+    f.type === 'diode'
+      ? 'lp'
+      : f.mode === 'morph'
+        ? morph < 0.3
+          ? 'lp'
+          : morph > 0.7
+            ? 'hp'
+            : 'notch'
+        : f.mode;
   const mode = MODE_WORD[fm] || fm;
   // the ladder's high-pass taken after one stage (`hpPoles: 1`, the MS-5) is 6 dB, not 24
   const kind =
-    f.type !== 'ladder'
-      ? 'state-variable'
-      : fm === 'hp' && f.hpPoles === 1
-        ? '6 dB ladder'
-        : '24 dB ladder';
+    f.type === 'diode'
+      ? 'diode ladder'
+      : f.type !== 'ladder'
+        ? 'state-variable'
+        : fm === 'hp' && f.hpPoles === 1
+          ? '6 dB ladder'
+          : '24 dB ladder';
   const bits = [`The ${kind} filter is ${mode} at ${hz(f.cutoff)}.`];
   if (fm === 'lp')
     bits.push(

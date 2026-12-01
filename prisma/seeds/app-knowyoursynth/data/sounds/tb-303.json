@@ -37,7 +37,7 @@
         {
           "title": "A sawtooth, filter half open",
           "module": "osc",
-          "why": "Everything starts with one oscillator. The sawtooth carries every harmonic, so it gives the filter the most to work on.\n- WAVEFORM Sawtooth: bright and buzzy.\n- CUT OFF FREQ 3.5 · 541 Hz: fairly low, so between notes the sound is dark.\n- RESONANCE 2\n- ENV MOD 3\n- DECAY 4 · 500 ms\n- Listen for: play the riff. It is a dull, plodding bass for now.",
+          "why": "Everything starts with one oscillator. The sawtooth carries every harmonic, so it gives the filter the most to work on.\n- WAVEFORM Sawtooth: bright and buzzy.\n- CUT OFF FREQ 3.5 · 690 Hz: fairly low, so between notes the sound is dark.\n- RESONANCE 2\n- ENV MOD 3\n- DECAY 4 · 500 ms\n- Listen for: play the riff. It is a dull, plodding bass for now.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3.5,
@@ -134,7 +134,7 @@
         {
           "title": "A dark, gentle filter",
           "module": "filter",
-          "why": "The filter is kept low with little resonance, so it only rounds the tone.\n- CUT OFF FREQ 3 · 455 Hz\n- RESONANCE 1: soft and round.\n- ENV MOD 3\n- DECAY 3 · 400 ms: a small thump at the start of each note.\n- Listen for: a bass that sits under a song instead of shouting over it.",
+          "why": "The filter is kept low with little resonance, so it only rounds the tone.\n- CUT OFF FREQ 3 · 579 Hz\n- RESONANCE 1: soft and round.\n- ENV MOD 3\n- DECAY 3 · 400 ms: a small thump at the start of each note.\n- Listen for: a bass that sits under a song instead of shouting over it.",
           "set": {
             "filter.cutoff": 3,
             "filter.res": 1,
@@ -204,7 +204,7 @@
         {
           "title": "Sawtooth and a low filter",
           "module": "osc",
-          "why": "The usual acid start: a sawtooth through a filter that is mostly closed.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3 · 455 Hz\n- Listen for: the riff is dull for now.",
+          "why": "The usual acid start: a sawtooth through a filter that is mostly closed.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3 · 579 Hz\n- Listen for: the riff is dull for now.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3
@@ -282,7 +282,7 @@
         {
           "title": "Closed filter",
           "module": "filter",
-          "why": "The filter starts almost shut, so ordinary notes are just a low thud.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2 · 321 Hz\n- ENV MOD 1.5\n- DECAY 3 · 400 ms\n- Listen for: a dark, muted pulse.",
+          "why": "The filter starts almost shut, so ordinary notes are just a low thud.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2 · 409 Hz\n- ENV MOD 1.5\n- DECAY 3 · 400 ms\n- Listen for: a dark, muted pulse.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2,
@@ -356,7 +356,7 @@
         {
           "title": "Sawtooth, filter low",
           "module": "osc",
-          "why": "Start from the plain acid voice: one sawtooth and a filter that is mostly closed.\n- WAVEFORM Sawtooth: every harmonic, so the filter has plenty to work on.\n- CUT OFF FREQ 3 · 455 Hz: dark between notes.\n- RESONANCE 3\n- ENV MOD 2\n- DECAY 3 · 400 ms\n- Listen for: a dull, thudding line. The tied notes on the first and ninth steps last twice as long as the rest.",
+          "why": "Start from the plain acid voice: one sawtooth and a filter that is mostly closed.\n- WAVEFORM Sawtooth: every harmonic, so the filter has plenty to work on.\n- CUT OFF FREQ 3 · 579 Hz: dark between notes.\n- RESONANCE 3\n- ENV MOD 2\n- DECAY 3 · 400 ms\n- Listen for: a dull, thudding line. The tied notes on the first and ninth steps last twice as long as the rest.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3,
@@ -455,7 +455,7 @@
         {
           "title": "Sawtooth, tight and low",
           "module": "osc",
-          "why": "A sawtooth with the filter low and a short DECAY, so each of the sixteen notes in a bar stays separate.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2.5 · 382 Hz\n- ENV MOD 3\n- DECAY 2 · 320 ms\n- Listen for: a fast, muffled rolling pulse with octave jumps.",
+          "why": "A sawtooth with the filter low and a short DECAY, so each of the sixteen notes in a bar stays separate.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2.5 · 487 Hz\n- ENV MOD 3\n- DECAY 2 · 320 ms\n- Listen for: a fast, muffled rolling pulse with octave jumps.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2.5,
@@ -482,7 +482,7 @@
         {
           "title": "Open it by hand",
           "module": "filter",
-          "why": "Records like this are performed on CUT OFF FREQ, opening the filter over many bars. Set a middle point to hear where it is heading.\n- CUT OFF FREQ 4 · 644 Hz\n- Listen for: the whole line gets brighter and harder. Keep turning towards 7 and it starts to scream.",
+          "why": "Records like this are performed on CUT OFF FREQ, opening the filter over many bars. Set a middle point to hear where it is heading.\n- CUT OFF FREQ 4 · 821 Hz\n- Listen for: the whole line gets brighter and harder. Keep turning towards 7 and it starts to scream.",
           "set": {
             "filter.cutoff": 4
           }
@@ -548,7 +548,7 @@
         {
           "title": "Short, dark notes",
           "module": "filter",
-          "why": "The ordinary notes are kept dark and short so they sit in the background.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3 · 455 Hz\n- ENV MOD 2.5\n- DECAY 2 · 320 ms\n- Listen for: an even sixteenth-note pulse with little to mark out the groups.",
+          "why": "The ordinary notes are kept dark and short so they sit in the background.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3 · 579 Hz\n- ENV MOD 2.5\n- DECAY 2 · 320 ms\n- Listen for: an even sixteenth-note pulse with little to mark out the groups.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3,
@@ -631,7 +631,7 @@
         {
           "title": "Sawtooth, middle filter",
           "module": "osc",
-          "why": "A sawtooth with the filter half open, so the notes are bright enough to carry a melody.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 4 · 644 Hz\n- Listen for: the shape of the riff, with its gaps and off-beat notes.",
+          "why": "A sawtooth with the filter half open, so the notes are bright enough to carry a melody.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 4 · 821 Hz\n- Listen for: the shape of the riff, with its gaps and off-beat notes.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 4
@@ -727,7 +727,7 @@
         {
           "title": "Acid filter settings",
           "module": "filter",
-          "why": "The usual acid filter: low cutoff, high resonance, and a medium envelope.\n- CUT OFF FREQ 4 · 644 Hz\n- RESONANCE 8\n- ENV MOD 5\n- DECAY 4 · 500 ms\n- Listen for: a squelch on each note, softer and rounder than on the sawtooth.",
+          "why": "The usual acid filter: low cutoff, high resonance, and a medium envelope.\n- CUT OFF FREQ 4 · 821 Hz\n- RESONANCE 8\n- ENV MOD 5\n- DECAY 4 · 500 ms\n- Listen for: a squelch on each note, softer and rounder than on the sawtooth.",
           "set": {
             "filter.cutoff": 4,
             "filter.res": 8,
@@ -814,7 +814,7 @@
         {
           "title": "Sawtooth in the lead range",
           "module": "osc",
-          "why": "The riff sits an octave above the other sounds, up to middle C. Higher notes need a higher cutoff, or the filter dulls them.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 5 · 912 Hz\n- Listen for: a melody rather than a bass line.",
+          "why": "The riff sits an octave above the other sounds, up to middle C. Higher notes need a higher cutoff, or the filter dulls them.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 5 · 1.2 kHz\n- Listen for: a melody rather than a bass line.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 5
@@ -887,7 +887,7 @@
         {
           "title": "Dark sawtooth",
           "module": "osc",
-          "why": "A sawtooth with the filter low, so the notes are deep and round at rest.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2.5 · 382 Hz\n- Listen for: long, dark notes with plenty of space between them.",
+          "why": "A sawtooth with the filter low, so the notes are deep and round at rest.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2.5 · 487 Hz\n- Listen for: long, dark notes with plenty of space between them.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2.5
@@ -963,7 +963,7 @@
         {
           "title": "Closed filter, big envelope",
           "module": "filter",
-          "why": "With the filter almost closed and ENV MOD high, each note is a short burst of brightness on a dark background.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 1.5 · 270 Hz\n- ENV MOD 9: a large opening. It also lowers the resting cutoff, so between blips there is almost nothing.\n- DECAY 0 · 200 ms: the shortest close.\n- Listen for: short, high clicks spaced across the bar.",
+          "why": "With the filter almost closed and ENV MOD high, each note is a short burst of brightness on a dark background.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 1.5 · 344 Hz\n- ENV MOD 9: a large opening. It also lowers the resting cutoff, so between blips there is almost nothing.\n- DECAY 0 · 200 ms: the shortest close.\n- Listen for: short, high clicks spaced across the bar.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 1.5,
@@ -1050,7 +1050,7 @@
         {
           "title": "Sawtooth, filter half closed",
           "module": "osc",
-          "why": "A sawtooth through a filter set fairly low, so the arpeggio is warm rather than buzzy.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 4 · 644 Hz\n- RESONANCE 3\n- ENV MOD 4\n- DECAY 4 · 500 ms\n- Listen for: the broken chord going up and down. The notes are evenly spaced eighth notes.",
+          "why": "A sawtooth through a filter set fairly low, so the arpeggio is warm rather than buzzy.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 4 · 821 Hz\n- RESONANCE 3\n- ENV MOD 4\n- DECAY 4 · 500 ms\n- Listen for: the broken chord going up and down. The notes are evenly spaced eighth notes.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 4,
@@ -1140,7 +1140,7 @@
         {
           "title": "Low, gentle filter",
           "module": "filter",
-          "why": "The filter is low with little resonance and a small sweep, so each note has a soft start and no squelch.\n- CUT OFF FREQ 3 · 455 Hz\n- RESONANCE 1\n- ENV MOD 2\n- Listen for: a round, muted pulse that does not draw attention.",
+          "why": "The filter is low with little resonance and a small sweep, so each note has a soft start and no squelch.\n- CUT OFF FREQ 3 · 579 Hz\n- RESONANCE 1\n- ENV MOD 2\n- Listen for: a round, muted pulse that does not draw attention.",
           "set": {
             "filter.cutoff": 3,
             "filter.res": 1,
@@ -1205,7 +1205,7 @@
         {
           "title": "Square wave, middle register",
           "module": "osc",
-          "why": "The melody sits an octave or so above a bass line, so it is played as a lead. The square wave is softer than the sawtooth up here.\n- WAVEFORM Square\n- CUT OFF FREQ 4.5 · 766 Hz\n- RESONANCE 3\n- ENV MOD 4\n- DECAY 4 · 500 ms\n- Listen for: a slow tune of A, C, E, D, then C, A, G, A.",
+          "why": "The melody sits an octave or so above a bass line, so it is played as a lead. The square wave is softer than the sawtooth up here.\n- WAVEFORM Square\n- CUT OFF FREQ 4.5 · 977 Hz\n- RESONANCE 3\n- ENV MOD 4\n- DECAY 4 · 500 ms\n- Listen for: a slow tune of A, C, E, D, then C, A, G, A.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 4.5,
@@ -1309,7 +1309,7 @@
         {
           "title": "Sawtooth, filter low",
           "module": "osc",
-          "why": "A sawtooth gives every note a clear pitch, and a low cutoff takes the edge off.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3.5 · 541 Hz\n- RESONANCE 3\n- ENV MOD 4\n- DECAY 4 · 500 ms\n- Listen for: a steady stream of sixteenth notes moving through four chords.",
+          "why": "A sawtooth gives every note a clear pitch, and a low cutoff takes the edge off.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3.5 · 690 Hz\n- RESONANCE 3\n- ENV MOD 4\n- DECAY 4 · 500 ms\n- Listen for: a steady stream of sixteenth notes moving through four chords.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3.5,
@@ -1391,7 +1391,7 @@
         {
           "title": "Square wave, round tone",
           "module": "osc",
-          "why": "The square wave is hollow and round, closer to a plucked bass than the sawtooth.\n- WAVEFORM Square\n- CUT OFF FREQ 3.5 · 541 Hz\n- RESONANCE 3\n- ENV MOD 4\n- DECAY 4 · 500 ms\n- Listen for: the walk up and down through the A chord, then D, then E.",
+          "why": "The square wave is hollow and round, closer to a plucked bass than the sawtooth.\n- WAVEFORM Square\n- CUT OFF FREQ 3.5 · 690 Hz\n- RESONANCE 3\n- ENV MOD 4\n- DECAY 4 · 500 ms\n- Listen for: the walk up and down through the A chord, then D, then E.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 3.5,
@@ -1479,7 +1479,7 @@
         {
           "title": "Sawtooth, filter low",
           "module": "osc",
-          "why": "A sawtooth through a low filter gives a full, dark bass.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3.5 · 541 Hz\n- RESONANCE 3\n- ENV MOD 4\n- DECAY 4 · 500 ms\n- Listen for: the octave jumps on C and F, and the walk up from A to C at the end of the first bar.",
+          "why": "A sawtooth through a low filter gives a full, dark bass.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3.5 · 690 Hz\n- RESONANCE 3\n- ENV MOD 4\n- DECAY 4 · 500 ms\n- Listen for: the octave jumps on C and F, and the walk up from A to C at the end of the first bar.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3.5,
@@ -1561,7 +1561,7 @@
         {
           "title": "Sawtooth, filter low",
           "module": "osc",
-          "why": "A sawtooth with a low cutoff gives a dark, heavy note.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3 · 455 Hz\n- RESONANCE 3\n- ENV MOD 4\n- DECAY 4 · 500 ms\n- Listen for: a slow line on E that keeps reaching up to A and falling back.",
+          "why": "A sawtooth with a low cutoff gives a dark, heavy note.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3 · 579 Hz\n- RESONANCE 3\n- ENV MOD 4\n- DECAY 4 · 500 ms\n- Listen for: a slow line on E that keeps reaching up to A and falling back.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3,
@@ -1663,7 +1663,7 @@
         {
           "title": "Sawtooth, filter low",
           "module": "osc",
-          "why": "The usual acid start: one sawtooth and a mostly closed filter.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3 · 455 Hz\n- RESONANCE 3\n- ENV MOD 4\n- DECAY 4 · 500 ms\n- Listen for: a busy line on A, climbing through D, E flat and E.",
+          "why": "The usual acid start: one sawtooth and a mostly closed filter.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3 · 579 Hz\n- RESONANCE 3\n- ENV MOD 4\n- DECAY 4 · 500 ms\n- Listen for: a busy line on A, climbing through D, E flat and E.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3,
@@ -1749,7 +1749,7 @@
         {
           "title": "A dark sawtooth",
           "module": "filter",
-          "why": "The filter is pulled well down, so the saw is a muffled growl rather than a buzz.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2.5 · 382 Hz: low, so the line lurks\n- ENV MOD 3.5: enough to open each note a little\n- Listen for: a low, muffled line with a slight “wah” on every note.",
+          "why": "The filter is pulled well down, so the saw is a muffled growl rather than a buzz.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2.5 · 487 Hz: low, so the line lurks\n- ENV MOD 3.5: enough to open each note a little\n- Listen for: a low, muffled line with a slight “wah” on every note.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2.5,
@@ -1838,7 +1838,7 @@
         {
           "title": "Saw, half open",
           "module": "filter",
-          "why": "A middle cutoff with some envelope makes a round, rubbery tone.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 4 · 644 Hz\n- ENV MOD 5\n- Listen for: a round, slightly wah-ing bass.",
+          "why": "A middle cutoff with some envelope makes a round, rubbery tone.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 4 · 821 Hz\n- ENV MOD 5\n- Listen for: a round, slightly wah-ing bass.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 4,
@@ -1917,7 +1917,7 @@
         {
           "title": "Saw into a lively filter",
           "module": "filter",
-          "why": "Cutoff low-ish but with a big envelope, so each note opens wide and shuts again.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3 · 455 Hz\n- ENV MOD 7\n- Listen for: a strong “yow” on the front of every note.",
+          "why": "Cutoff low-ish but with a big envelope, so each note opens wide and shuts again.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3 · 579 Hz\n- ENV MOD 7\n- Listen for: a strong “yow” on the front of every note.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3,
@@ -1994,7 +1994,7 @@
         {
           "title": "Bright and open",
           "module": "filter",
-          "why": "A middle cutoff and some envelope keep the line bright and bouncy.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 5 · 912 Hz\n- ENV MOD 4\n- RESONANCE 6\n- Listen for: a bright bass with a friendly squelch.",
+          "why": "A middle cutoff and some envelope keep the line bright and bouncy.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 5 · 1.2 kHz\n- ENV MOD 4\n- RESONANCE 6\n- Listen for: a bright bass with a friendly squelch.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 5,
@@ -2074,7 +2074,7 @@
         {
           "title": "One note, low filter",
           "module": "filter",
-          "why": "The cutoff sits low so plain notes stay muted.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2 · 321 Hz\n- ENV MOD 3\n- Listen for: a soft, even pulse.",
+          "why": "The cutoff sits low so plain notes stay muted.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2 · 409 Hz\n- ENV MOD 3\n- Listen for: a soft, even pulse.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2,
@@ -2143,7 +2143,7 @@
         {
           "title": "Saw and envelope",
           "module": "filter",
-          "why": "A low cutoff with a decent envelope, so the accents have room to open.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3 · 455 Hz\n- ENV MOD 5\n- Listen for: a dark line with a soft wah.",
+          "why": "A low cutoff with a decent envelope, so the accents have room to open.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3 · 579 Hz\n- ENV MOD 5\n- Listen for: a dark line with a soft wah.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3,
@@ -2237,7 +2237,7 @@
         {
           "title": "Cold filter",
           "module": "filter",
-          "why": "A middle cutoff with moderate resonance keeps it clear and cold.\n- CUT OFF FREQ 3.5 · 541 Hz\n- RESONANCE 7\n- ENV MOD 5\n- Listen for: a clean, hard-edged tone with a little squelch.",
+          "why": "A middle cutoff with moderate resonance keeps it clear and cold.\n- CUT OFF FREQ 3.5 · 690 Hz\n- RESONANCE 7\n- ENV MOD 5\n- Listen for: a clean, hard-edged tone with a little squelch.",
           "set": {
             "filter.cutoff": 3.5,
             "filter.res": 7,
@@ -2316,7 +2316,7 @@
         {
           "title": "Octave bounce",
           "module": "filter",
-          "why": "A fairly open filter so the bounce is clear.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 4.5 · 766 Hz\n- ENV MOD 5\n- RESONANCE 7\n- Listen for: a bright, bouncy bass.",
+          "why": "A fairly open filter so the bounce is clear.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 4.5 · 977 Hz\n- ENV MOD 5\n- RESONANCE 7\n- Listen for: a bright, bouncy bass.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 4.5,
@@ -2383,7 +2383,7 @@
         {
           "title": "Smooth saw",
           "module": "filter",
-          "why": "A middle cutoff and a modest envelope give a smooth, singing tone.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 4 · 644 Hz\n- ENV MOD 3\n- Listen for: a soft, singing line.",
+          "why": "A middle cutoff and a modest envelope give a smooth, singing tone.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 4 · 821 Hz\n- ENV MOD 3\n- Listen for: a soft, singing line.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 4,
@@ -2467,7 +2467,7 @@
         {
           "title": "A wide envelope",
           "module": "filter",
-          "why": "A low cutoff and a wide envelope give each fresh note a big sweep.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2.5 · 382 Hz\n- ENV MOD 6.5\n- Listen for: a deep line where each note opens wide.",
+          "why": "A low cutoff and a wide envelope give each fresh note a big sweep.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2.5 · 487 Hz\n- ENV MOD 6.5\n- Listen for: a deep line where each note opens wide.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2.5,
@@ -2535,7 +2535,7 @@
         {
           "title": "Low and rubbery",
           "module": "filter",
-          "why": "A low cutoff with a strong envelope makes each note boing.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2 · 321 Hz\n- ENV MOD 6\n- Listen for: a rubbery boing on every note.",
+          "why": "A low cutoff with a strong envelope makes each note boing.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2 · 409 Hz\n- ENV MOD 6\n- Listen for: a rubbery boing on every note.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2,
@@ -2611,7 +2611,7 @@
         {
           "title": "Funky middle",
           "module": "filter",
-          "why": "A middle cutoff with some envelope keeps it funky, not screaming.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3.5 · 541 Hz\n- ENV MOD 5\n- RESONANCE 7\n- Listen for: a warm, funky acid tone.",
+          "why": "A middle cutoff with some envelope keeps it funky, not screaming.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3.5 · 690 Hz\n- ENV MOD 5\n- RESONANCE 7\n- Listen for: a warm, funky acid tone.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3.5,
@@ -2678,7 +2678,7 @@
         {
           "title": "Bright saw",
           "module": "filter",
-          "why": "A brighter cutoff for a hook that cuts through.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 4.5 · 766 Hz\n- ENV MOD 6\n- RESONANCE 8\n- Listen for: a bright, singing squelch.",
+          "why": "A brighter cutoff for a hook that cuts through.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 4.5 · 977 Hz\n- ENV MOD 6\n- RESONANCE 8\n- Listen for: a bright, singing squelch.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 4.5,
@@ -2745,7 +2745,7 @@
         {
           "title": "Heavy tone",
           "module": "filter",
-          "why": "A low cutoff for weight, with a wide envelope for movement.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2.5 · 382 Hz\n- ENV MOD 6\n- RESONANCE 7.5\n- Listen for: a heavy, growling line.",
+          "why": "A low cutoff for weight, with a wide envelope for movement.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2.5 · 487 Hz\n- ENV MOD 6\n- RESONANCE 7.5\n- Listen for: a heavy, growling line.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2.5,
@@ -2821,7 +2821,7 @@
         {
           "title": "Wonky squelch",
           "module": "filter",
-          "why": "A low cutoff and strong envelope with high resonance.\n- CUT OFF FREQ 2.5 · 382 Hz\n- ENV MOD 6.5\n- RESONANCE 8.5\n- Listen for: a wet, wobbling squelch.",
+          "why": "A low cutoff and strong envelope with high resonance.\n- CUT OFF FREQ 2.5 · 487 Hz\n- ENV MOD 6.5\n- RESONANCE 8.5\n- Listen for: a wet, wobbling squelch.",
           "set": {
             "filter.cutoff": 2.5,
             "filter.envMod": 6.5,
@@ -2900,7 +2900,7 @@
         {
           "title": "Tight tone",
           "module": "filter",
-          "why": "A middle-low cutoff with a strong envelope.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3 · 455 Hz\n- ENV MOD 6\n- RESONANCE 8\n- Listen for: a tight, squelchy tone.",
+          "why": "A middle-low cutoff with a strong envelope.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3 · 579 Hz\n- ENV MOD 6\n- RESONANCE 8\n- Listen for: a tight, squelchy tone.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3,
@@ -2961,7 +2961,7 @@
         {
           "title": "Soft saw",
           "module": "filter",
-          "why": "A middle cutoff with only a little envelope, so the notes sing.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3.5 · 541 Hz\n- ENV MOD 2.5\n- Listen for: a soft, mellow tone.",
+          "why": "A middle cutoff with only a little envelope, so the notes sing.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3.5 · 690 Hz\n- ENV MOD 2.5\n- Listen for: a soft, mellow tone.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3.5,
@@ -3036,7 +3036,7 @@
         {
           "title": "Raw squelch",
           "module": "filter",
-          "why": "A low cutoff, wide envelope and high resonance.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2.5 · 382 Hz\n- ENV MOD 7\n- RESONANCE 9\n- Listen for: a raw, rubbery squelch.",
+          "why": "A low cutoff, wide envelope and high resonance.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2.5 · 487 Hz\n- ENV MOD 7\n- RESONANCE 9\n- Listen for: a raw, rubbery squelch.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2.5,
@@ -3114,7 +3114,7 @@
         {
           "title": "High and bright",
           "module": "filter",
-          "why": "Played high with a brighter cutoff, the 303 becomes a lead.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 5 · 912 Hz\n- ENV MOD 5\n- RESONANCE 7\n- Listen for: a bright, chirpy lead.",
+          "why": "Played high with a brighter cutoff, the 303 becomes a lead.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 5 · 1.2 kHz\n- ENV MOD 5\n- RESONANCE 7\n- Listen for: a bright, chirpy lead.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 5,
@@ -3177,7 +3177,7 @@
         {
           "title": "Bouncing tone",
           "module": "filter",
-          "why": "A middle cutoff and wide envelope.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3.5 · 541 Hz\n- ENV MOD 6\n- RESONANCE 8\n- Listen for: a bouncy squelch.",
+          "why": "A middle cutoff and wide envelope.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3.5 · 690 Hz\n- ENV MOD 6\n- RESONANCE 8\n- Listen for: a bouncy squelch.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3.5,
@@ -3246,7 +3246,7 @@
         {
           "title": "A melodic tone",
           "module": "filter",
-          "why": "A brighter cutoff and modest resonance for a clear melody.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 5 · 912 Hz\n- ENV MOD 4\n- RESONANCE 6\n- Listen for: a clear, singing lead.",
+          "why": "A brighter cutoff and modest resonance for a clear melody.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 5 · 1.2 kHz\n- ENV MOD 4\n- RESONANCE 6\n- Listen for: a clear, singing lead.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 5,
@@ -3326,7 +3326,7 @@
         {
           "title": "Twisting squelch",
           "module": "filter",
-          "why": "A middle cutoff, wide envelope and high resonance for a twisting tone.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3.5 · 541 Hz\n- ENV MOD 6.5\n- RESONANCE 8.5\n- Listen for: a wet, twisting tone.",
+          "why": "A middle cutoff, wide envelope and high resonance for a twisting tone.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3.5 · 690 Hz\n- ENV MOD 6.5\n- RESONANCE 8.5\n- Listen for: a wet, twisting tone.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3.5,
@@ -3393,7 +3393,7 @@
         {
           "title": "Quick squelch",
           "module": "filter",
-          "why": "A low cutoff and a big envelope for punch.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2.5 · 382 Hz\n- ENV MOD 7\n- RESONANCE 8\n- Listen for: a punchy squelch on every note.",
+          "why": "A low cutoff and a big envelope for punch.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2.5 · 487 Hz\n- ENV MOD 7\n- RESONANCE 8\n- Listen for: a punchy squelch on every note.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2.5,
@@ -3459,7 +3459,7 @@
         {
           "title": "Low and heavy",
           "module": "filter",
-          "why": "A very low cutoff and a medium envelope for a heavy growl.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2 · 321 Hz\n- ENV MOD 5\n- RESONANCE 7\n- Listen for: a deep, dark growl.",
+          "why": "A very low cutoff and a medium envelope for a heavy growl.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2 · 409 Hz\n- ENV MOD 5\n- RESONANCE 7\n- Listen for: a deep, dark growl.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2,
@@ -3529,7 +3529,7 @@
         {
           "title": "Breathing filter",
           "module": "filter",
-          "why": "A middle cutoff with a gentle envelope, and resonance for a glassy ring.\n- CUT OFF FREQ 3.5 · 541 Hz\n- ENV MOD 3.5\n- RESONANCE 6.5: enough to ring, not enough to squelch\n- Listen for: each note glows as it starts.",
+          "why": "A middle cutoff with a gentle envelope, and resonance for a glassy ring.\n- CUT OFF FREQ 3.5 · 690 Hz\n- ENV MOD 3.5\n- RESONANCE 6.5: enough to ring, not enough to squelch\n- Listen for: each note glows as it starts.",
           "set": {
             "filter.cutoff": 3.5,
             "filter.envMod": 3.5,
@@ -3613,7 +3613,7 @@
         {
           "title": "Round sawtooth",
           "module": "filter",
-          "why": "A low cutoff with very little envelope makes a soft, round pulse.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3 · 455 Hz\n- ENV MOD 2\n- RESONANCE 4\n- Listen for: a soft, warm sixteenth pulse.",
+          "why": "A low cutoff with very little envelope makes a soft, round pulse.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3 · 579 Hz\n- ENV MOD 2\n- RESONANCE 4\n- Listen for: a soft, warm sixteenth pulse.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3,
@@ -3693,7 +3693,7 @@
         {
           "title": "Clean saw",
           "module": "filter",
-          "why": "A fairly open filter with no resonance gives a plain, clean tone like an electric organ.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 5 · 912 Hz\n- RESONANCE 0\n- ENV MOD 2\n- Listen for: a clean, bright tone with no squelch.",
+          "why": "A fairly open filter with no resonance gives a plain, clean tone like an electric organ.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 5 · 1.2 kHz\n- RESONANCE 0\n- ENV MOD 2\n- Listen for: a clean, bright tone with no squelch.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 5,
@@ -3781,7 +3781,7 @@
         {
           "title": "Marimba-like",
           "module": "filter",
-          "why": "A middle cutoff with a quick envelope gives each note a soft mallet attack.\n- CUT OFF FREQ 3.5 · 541 Hz\n- ENV MOD 4\n- RESONANCE 3\n- Listen for: a soft knock at the start of every note.",
+          "why": "A middle cutoff with a quick envelope gives each note a soft mallet attack.\n- CUT OFF FREQ 3.5 · 690 Hz\n- ENV MOD 4\n- RESONANCE 3\n- Listen for: a soft knock at the start of every note.",
           "set": {
             "filter.cutoff": 3.5,
             "filter.envMod": 4,
@@ -3900,7 +3900,7 @@
         {
           "title": "Woody filter",
           "module": "filter",
-          "why": "A middle cutoff with a little envelope and a touch of resonance: woody, like a cello body.\n- CUT OFF FREQ 4 · 644 Hz\n- ENV MOD 2.5\n- RESONANCE 3.5\n- Listen for: a warm, woody tone.",
+          "why": "A middle cutoff with a little envelope and a touch of resonance: woody, like a cello body.\n- CUT OFF FREQ 4 · 821 Hz\n- ENV MOD 2.5\n- RESONANCE 3.5\n- Listen for: a warm, woody tone.",
           "set": {
             "filter.cutoff": 4,
             "filter.envMod": 2.5,
@@ -3987,7 +3987,7 @@
         {
           "title": "Soft filter",
           "module": "filter",
-          "why": "A lowish cutoff and almost no envelope: no squelch at all.\n- CUT OFF FREQ 3.5 · 541 Hz\n- ENV MOD 1\n- RESONANCE 1\n- Listen for: a soft, warm tone.",
+          "why": "A lowish cutoff and almost no envelope: no squelch at all.\n- CUT OFF FREQ 3.5 · 690 Hz\n- ENV MOD 1\n- RESONANCE 1\n- Listen for: a soft, warm tone.",
           "set": {
             "filter.cutoff": 3.5,
             "filter.envMod": 1,
@@ -4051,7 +4051,7 @@
         {
           "title": "No bite",
           "module": "filter",
-          "why": "A lowish cutoff, little envelope and no resonance keep it soft.\n- CUT OFF FREQ 4 · 644 Hz\n- ENV MOD 1.5\n- RESONANCE 0\n- Listen for: a soft, rounded note.",
+          "why": "A lowish cutoff, little envelope and no resonance keep it soft.\n- CUT OFF FREQ 4 · 821 Hz\n- ENV MOD 1.5\n- RESONANCE 0\n- Listen for: a soft, rounded note.",
           "set": {
             "filter.cutoff": 4,
             "filter.envMod": 1.5,
@@ -4116,7 +4116,7 @@
         {
           "title": "A reedy saw",
           "module": "filter",
-          "why": "A middle cutoff with a little resonance gives a reedy, recorder-like tone.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 4.5 · 766 Hz\n- ENV MOD 2\n- RESONANCE 4\n- Listen for: a reedy, nasal tone.",
+          "why": "A middle cutoff with a little resonance gives a reedy, recorder-like tone.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 4.5 · 977 Hz\n- ENV MOD 2\n- RESONANCE 4\n- Listen for: a reedy, nasal tone.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 4.5,
@@ -4193,7 +4193,7 @@
         {
           "title": "Metal teeth",
           "module": "filter",
-          "why": "A bright cutoff, a quick envelope and some resonance add a metallic ping.\n- CUT OFF FREQ 6 · 1.3 kHz\n- ENV MOD 4\n- RESONANCE 6.5\n- Listen for: a pinging, metallic attack.",
+          "why": "A bright cutoff, a quick envelope and some resonance add a metallic ping.\n- CUT OFF FREQ 6 · 1.6 kHz\n- ENV MOD 4\n- RESONANCE 6.5\n- Listen for: a pinging, metallic attack.",
           "set": {
             "filter.cutoff": 6,
             "filter.envMod": 4,
@@ -4251,7 +4251,7 @@
         {
           "title": "A liquid filter",
           "module": "filter",
-          "why": "Low cutoff, high resonance and a fast envelope make the resonance swoop down on every note: a liquid plip.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2 · 321 Hz\n- ENV MOD 6\n- RESONANCE 9\n- Listen for: each note becomes a watery drop.",
+          "why": "Low cutoff, high resonance and a fast envelope make the resonance swoop down on every note: a liquid plip.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2 · 409 Hz\n- ENV MOD 6\n- RESONANCE 9\n- Listen for: each note becomes a watery drop.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2,
@@ -4311,7 +4311,7 @@
         {
           "title": "A glowing tone",
           "module": "filter",
-          "why": "A middle cutoff with a small envelope and medium resonance: warm with a glow.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3.5 · 541 Hz\n- ENV MOD 2.5\n- RESONANCE 6\n- Listen for: a warm, glowing tone.",
+          "why": "A middle cutoff with a small envelope and medium resonance: warm with a glow.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3.5 · 690 Hz\n- ENV MOD 2.5\n- RESONANCE 6\n- Listen for: a warm, glowing tone.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3.5,
@@ -4370,7 +4370,7 @@
         {
           "title": "Warm square",
           "module": "filter",
-          "why": "A square with a low cutoff and a little envelope makes a round, warm bass.\n- WAVEFORM Square\n- CUT OFF FREQ 2.5 · 382 Hz\n- ENV MOD 3\n- RESONANCE 2\n- Listen for: a round, warm bass.",
+          "why": "A square with a low cutoff and a little envelope makes a round, warm bass.\n- WAVEFORM Square\n- CUT OFF FREQ 2.5 · 487 Hz\n- ENV MOD 3\n- RESONANCE 2\n- Listen for: a round, warm bass.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 2.5,
@@ -4425,7 +4425,7 @@
         {
           "title": "Round square",
           "module": "filter",
-          "why": "A square into a low cutoff with no resonance is almost a sine: round and soft.\n- WAVEFORM Square\n- CUT OFF FREQ 2 · 321 Hz\n- ENV MOD 1.5\n- RESONANCE 0\n- Listen for: a soft, round thump.",
+          "why": "A square into a low cutoff with no resonance is almost a sine: round and soft.\n- WAVEFORM Square\n- CUT OFF FREQ 2 · 409 Hz\n- ENV MOD 1.5\n- RESONANCE 0\n- Listen for: a soft, round thump.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 2,
@@ -4479,7 +4479,7 @@
         {
           "title": "Nearly shut",
           "module": "filter",
-          "why": "The cutoff very low, a moderate envelope and a little resonance for the throb.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 1.5 · 270 Hz\n- ENV MOD 4\n- RESONANCE 5\n- Listen for: a muffled throb.",
+          "why": "The cutoff very low, a moderate envelope and a little resonance for the throb.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 1.5 · 344 Hz\n- ENV MOD 4\n- RESONANCE 5\n- Listen for: a muffled throb.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 1.5,
@@ -4545,7 +4545,7 @@
         {
           "title": "Soft and warm",
           "module": "filter",
-          "why": "A lowish cutoff, little envelope and gentle resonance.\n- CUT OFF FREQ 3.5 · 541 Hz\n- ENV MOD 1.5\n- RESONANCE 3\n- Listen for: a soft, warm tone.",
+          "why": "A lowish cutoff, little envelope and gentle resonance.\n- CUT OFF FREQ 3.5 · 690 Hz\n- ENV MOD 1.5\n- RESONANCE 3\n- Listen for: a soft, warm tone.",
           "set": {
             "filter.cutoff": 3.5,
             "filter.envMod": 1.5,
@@ -4656,7 +4656,7 @@
         {
           "title": "Soft and bright",
           "module": "filter",
-          "why": "A middle-bright cutoff with gentle resonance and a small envelope.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 4.5 · 766 Hz\n- ENV MOD 2.5\n- RESONANCE 4.5\n- Listen for: a soft, bright tone.",
+          "why": "A middle-bright cutoff with gentle resonance and a small envelope.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 4.5 · 977 Hz\n- ENV MOD 2.5\n- RESONANCE 4.5\n- Listen for: a soft, bright tone.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 4.5,
@@ -4766,7 +4766,7 @@
         {
           "title": "Bright square",
           "module": "filter",
-          "why": "The square with the filter fully open is pure chip sound. No resonance and no envelope.\n- WAVEFORM Square\n- CUT OFF FREQ 10 · 5.2 kHz\n- ENV MOD 0\n- RESONANCE 0\n- Listen for: a raw, bright square wave.",
+          "why": "The square with the filter fully open is pure chip sound. No resonance and no envelope.\n- WAVEFORM Square\n- CUT OFF FREQ 10 · 6.6 kHz\n- ENV MOD 0\n- RESONANCE 0\n- Listen for: a raw, bright square wave.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 10,
@@ -4858,7 +4858,7 @@
         {
           "title": "A whistle",
           "module": "filter",
-          "why": "A square at a brightish cutoff with a touch of resonance: breathy and hollow, like a tin whistle.\n- WAVEFORM Square\n- CUT OFF FREQ 6 · 1.3 kHz\n- ENV MOD 2\n- RESONANCE 3\n- Listen for: a hollow, whistle-like tone.",
+          "why": "A square at a brightish cutoff with a touch of resonance: breathy and hollow, like a tin whistle.\n- WAVEFORM Square\n- CUT OFF FREQ 6 · 1.6 kHz\n- ENV MOD 2\n- RESONANCE 3\n- Listen for: a hollow, whistle-like tone.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 6,
@@ -4946,7 +4946,7 @@
         {
           "title": "Cold and clear",
           "module": "filter",
-          "why": "A clear, slightly bright tone with no squelch.\n- WAVEFORM Square\n- CUT OFF FREQ 5 · 912 Hz\n- ENV MOD 1.5\n- RESONANCE 2\n- Listen for: a cold, clear tone.",
+          "why": "A clear, slightly bright tone with no squelch.\n- WAVEFORM Square\n- CUT OFF FREQ 5 · 1.2 kHz\n- ENV MOD 1.5\n- RESONANCE 2\n- Listen for: a cold, clear tone.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 5,
@@ -5010,7 +5010,7 @@
         {
           "title": "Clean square",
           "module": "filter",
-          "why": "A square with a medium-bright cutoff and a small envelope.\n- WAVEFORM Square\n- CUT OFF FREQ 5 · 912 Hz\n- ENV MOD 3\n- RESONANCE 3\n- Listen for: a clean, electronic tone.",
+          "why": "A square with a medium-bright cutoff and a small envelope.\n- WAVEFORM Square\n- CUT OFF FREQ 5 · 1.2 kHz\n- ENV MOD 3\n- RESONANCE 3\n- Listen for: a clean, electronic tone.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 5,
@@ -5088,7 +5088,7 @@
         {
           "title": "Bright tick",
           "module": "filter",
-          "why": "A middle cutoff with a quick envelope gives a tick on every note.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 4 · 644 Hz\n- ENV MOD 4\n- RESONANCE 3\n- Listen for: a bright tick at the start of each note.",
+          "why": "A middle cutoff with a quick envelope gives a tick on every note.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 4 · 821 Hz\n- ENV MOD 4\n- RESONANCE 3\n- Listen for: a bright tick at the start of each note.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 4,
@@ -5166,7 +5166,7 @@
         {
           "title": "Bouncy square",
           "module": "filter",
-          "why": "A square with a middle cutoff and some resonance.\n- WAVEFORM Square\n- CUT OFF FREQ 4 · 644 Hz\n- ENV MOD 3\n- RESONANCE 5\n- Listen for: a bouncy, slightly nasal bass.",
+          "why": "A square with a middle cutoff and some resonance.\n- WAVEFORM Square\n- CUT OFF FREQ 4 · 821 Hz\n- ENV MOD 3\n- RESONANCE 5\n- Listen for: a bouncy, slightly nasal bass.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 4,
@@ -5222,7 +5222,7 @@
         {
           "title": "Ringing water",
           "module": "filter",
-          "why": "Very high resonance and a low cutoff: the filter almost rings by itself.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 1.5 · 270 Hz\n- RESONANCE 9.5\n- ENV MOD 5\n- Listen for: a watery ringing on every note.",
+          "why": "Very high resonance and a low cutoff: the filter almost rings by itself.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 1.5 · 344 Hz\n- RESONANCE 9.5\n- ENV MOD 5\n- Listen for: a watery ringing on every note.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 1.5,
@@ -5284,7 +5284,7 @@
         {
           "title": "Smoky",
           "module": "filter",
-          "why": "A low cutoff, a small envelope and a hint of resonance.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2.5 · 382 Hz\n- ENV MOD 2.5\n- RESONANCE 4\n- Listen for: a smoky, round tone.",
+          "why": "A low cutoff, a small envelope and a hint of resonance.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2.5 · 487 Hz\n- ENV MOD 2.5\n- RESONANCE 4\n- Listen for: a smoky, round tone.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2.5,
@@ -5343,7 +5343,7 @@
         {
           "title": "Warm and round",
           "module": "filter",
-          "why": "A square with a low cutoff and a small envelope.\n- WAVEFORM Square\n- CUT OFF FREQ 2.5 · 382 Hz\n- ENV MOD 3.5\n- RESONANCE 3\n- Listen for: a warm, rubbery bass.",
+          "why": "A square with a low cutoff and a small envelope.\n- WAVEFORM Square\n- CUT OFF FREQ 2.5 · 487 Hz\n- ENV MOD 3.5\n- RESONANCE 3\n- Listen for: a warm, rubbery bass.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 2.5,
@@ -5410,7 +5410,7 @@
         {
           "title": "Finger-bass tone",
           "module": "filter",
-          "why": "A square with a low cutoff and a little envelope sounds like a flatwound bass played with a finger.\n- WAVEFORM Square\n- CUT OFF FREQ 3 · 455 Hz\n- ENV MOD 2.5\n- RESONANCE 1\n- Listen for: a round, thumpy tone.",
+          "why": "A square with a low cutoff and a little envelope sounds like a flatwound bass played with a finger.\n- WAVEFORM Square\n- CUT OFF FREQ 3 · 579 Hz\n- ENV MOD 2.5\n- RESONANCE 1\n- Listen for: a round, thumpy tone.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 3,
@@ -5470,7 +5470,7 @@
         {
           "title": "Deep and round",
           "module": "filter",
-          "why": "A square into a very low cutoff, no resonance, almost no envelope.\n- WAVEFORM Square\n- CUT OFF FREQ 1.5 · 270 Hz\n- ENV MOD 1\n- RESONANCE 0\n- Listen for: a deep, round boom.",
+          "why": "A square into a very low cutoff, no resonance, almost no envelope.\n- WAVEFORM Square\n- CUT OFF FREQ 1.5 · 344 Hz\n- ENV MOD 1\n- RESONANCE 0\n- Listen for: a deep, round boom.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 1.5,
@@ -5540,7 +5540,7 @@
         {
           "title": "Plucky saw",
           "module": "filter",
-          "why": "A middle cutoff with a quick envelope gives a pluck on every note.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3.5 · 541 Hz\n- ENV MOD 4.5\n- RESONANCE 2\n- Listen for: a bright, plucky bass.",
+          "why": "A middle cutoff with a quick envelope gives a pluck on every note.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3.5 · 690 Hz\n- ENV MOD 4.5\n- RESONANCE 2\n- Listen for: a bright, plucky bass.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3.5,
@@ -5603,7 +5603,7 @@
         {
           "title": "Mid tone",
           "module": "filter",
-          "why": "A middle-low cutoff with a modest envelope.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3 · 455 Hz\n- ENV MOD 3.5\n- RESONANCE 3\n- Listen for: a warm, mid-range bass.",
+          "why": "A middle-low cutoff with a modest envelope.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3 · 579 Hz\n- ENV MOD 3.5\n- RESONANCE 3\n- Listen for: a warm, mid-range bass.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3,
@@ -5661,7 +5661,7 @@
         {
           "title": "Soft upright",
           "module": "filter",
-          "why": "A square into a low cutoff with no resonance.\n- WAVEFORM Square\n- CUT OFF FREQ 2.5 · 382 Hz\n- ENV MOD 1.5\n- RESONANCE 0\n- Listen for: a soft, round upright-bass tone.",
+          "why": "A square into a low cutoff with no resonance.\n- WAVEFORM Square\n- CUT OFF FREQ 2.5 · 487 Hz\n- ENV MOD 1.5\n- RESONANCE 0\n- Listen for: a soft, round upright-bass tone.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 2.5,
@@ -5723,7 +5723,7 @@
         {
           "title": "Round tone",
           "module": "filter",
-          "why": "A square at a lowish cutoff with a little envelope.\n- WAVEFORM Square\n- CUT OFF FREQ 3 · 455 Hz\n- ENV MOD 2.5\n- RESONANCE 1\n- Listen for: a round, bouncy tone.",
+          "why": "A square at a lowish cutoff with a little envelope.\n- WAVEFORM Square\n- CUT OFF FREQ 3 · 579 Hz\n- ENV MOD 2.5\n- RESONANCE 1\n- Listen for: a round, bouncy tone.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 3,
@@ -5787,7 +5787,7 @@
         {
           "title": "Plain bass",
           "module": "filter",
-          "why": "A square with a low-mid cutoff and almost no envelope: a plain electric bass.\n- WAVEFORM Square\n- CUT OFF FREQ 3 · 455 Hz\n- ENV MOD 1\n- RESONANCE 0\n- Listen for: a plain, solid bass tone.",
+          "why": "A square with a low-mid cutoff and almost no envelope: a plain electric bass.\n- WAVEFORM Square\n- CUT OFF FREQ 3 · 579 Hz\n- ENV MOD 1\n- RESONANCE 0\n- Listen for: a plain, solid bass tone.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 3,
@@ -5865,7 +5865,7 @@
         {
           "title": "Hard saw",
           "module": "filter",
-          "why": "A saw at a middle cutoff with a quick envelope for pick attack.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 4 · 644 Hz\n- ENV MOD 3\n- RESONANCE 1\n- Listen for: a hard, picked bass.",
+          "why": "A saw at a middle cutoff with a quick envelope for pick attack.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 4 · 821 Hz\n- ENV MOD 3\n- RESONANCE 1\n- Listen for: a hard, picked bass.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 4,
@@ -5929,7 +5929,7 @@
         {
           "title": "Bright and twangy",
           "module": "filter",
-          "why": "A bright cutoff with a little resonance and envelope gives a chorused-bass twang.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 5 · 912 Hz\n- ENV MOD 3\n- RESONANCE 4\n- Listen for: a bright, twangy high bass.",
+          "why": "A bright cutoff with a little resonance and envelope gives a chorused-bass twang.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 5 · 1.2 kHz\n- ENV MOD 3\n- RESONANCE 4\n- Listen for: a bright, twangy high bass.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 5,
@@ -6007,7 +6007,7 @@
         {
           "title": "Bubbly",
           "module": "filter",
-          "why": "A square with a medium-bright cutoff, a little resonance and a quick envelope.\n- WAVEFORM Square\n- CUT OFF FREQ 4.5 · 766 Hz\n- ENV MOD 3.5\n- RESONANCE 4\n- Listen for: a bright, bubbly tone.",
+          "why": "A square with a medium-bright cutoff, a little resonance and a quick envelope.\n- WAVEFORM Square\n- CUT OFF FREQ 4.5 · 977 Hz\n- ENV MOD 3.5\n- RESONANCE 4\n- Listen for: a bright, bubbly tone.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 4.5,
@@ -6075,7 +6075,7 @@
         {
           "title": "Buzzy",
           "module": "filter",
-          "why": "A saw with a medium-bright cutoff and a quick envelope.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 4.5 · 766 Hz\n- ENV MOD 4\n- RESONANCE 3\n- Listen for: a bright, buzzy tone.",
+          "why": "A saw with a medium-bright cutoff and a quick envelope.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 4.5 · 977 Hz\n- ENV MOD 4\n- RESONANCE 3\n- Listen for: a bright, buzzy tone.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 4.5,
@@ -6153,7 +6153,7 @@
         {
           "title": "Hard square",
           "module": "filter",
-          "why": "A square with a middle cutoff, a strong envelope and moderate resonance.\n- WAVEFORM Square\n- CUT OFF FREQ 3 · 455 Hz\n- ENV MOD 6\n- RESONANCE 5\n- Listen for: a hard, punchy square bass.",
+          "why": "A square with a middle cutoff, a strong envelope and moderate resonance.\n- WAVEFORM Square\n- CUT OFF FREQ 3 · 579 Hz\n- ENV MOD 6\n- RESONANCE 5\n- Listen for: a hard, punchy square bass.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 3,
@@ -6214,7 +6214,7 @@
         {
           "title": "Rubbery",
           "module": "filter",
-          "why": "A low cutoff with a big envelope and modest resonance gives a rubbery bow.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2.5 · 382 Hz\n- ENV MOD 6\n- RESONANCE 4\n- Listen for: a rubbery bow on every note.",
+          "why": "A low cutoff with a big envelope and modest resonance gives a rubbery bow.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2.5 · 487 Hz\n- ENV MOD 6\n- RESONANCE 4\n- Listen for: a rubbery bow on every note.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2.5,
@@ -6268,7 +6268,7 @@
         {
           "title": "Boom",
           "module": "filter",
-          "why": "A square into the lowest cutoff with no resonance and a touch of envelope for a thump.\n- WAVEFORM Square\n- CUT OFF FREQ 1 · 227 Hz\n- ENV MOD 2\n- RESONANCE 0\n- Listen for: a deep, thumping boom.",
+          "why": "A square into the lowest cutoff with no resonance and a touch of envelope for a thump.\n- WAVEFORM Square\n- CUT OFF FREQ 1 · 289 Hz\n- ENV MOD 2\n- RESONANCE 0\n- Listen for: a deep, thumping boom.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 1,
@@ -6325,7 +6325,7 @@
         {
           "title": "Warm sub",
           "module": "filter",
-          "why": "A square with a low cutoff and a quick envelope.\n- WAVEFORM Square\n- CUT OFF FREQ 2.5 · 382 Hz\n- ENV MOD 4\n- RESONANCE 2\n- Listen for: a warm, subby bass with a little bite.",
+          "why": "A square with a low cutoff and a quick envelope.\n- WAVEFORM Square\n- CUT OFF FREQ 2.5 · 487 Hz\n- ENV MOD 4\n- RESONANCE 2\n- Listen for: a warm, subby bass with a little bite.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 2.5,
@@ -6382,7 +6382,7 @@
         {
           "title": "Bare square",
           "module": "filter",
-          "why": "A square with the filter almost fully open and no envelope or resonance.\n- WAVEFORM Square\n- CUT OFF FREQ 8 · 2.6 kHz\n- ENV MOD 0\n- RESONANCE 0\n- Listen for: a raw, cold square wave.",
+          "why": "A square with the filter almost fully open and no envelope or resonance.\n- WAVEFORM Square\n- CUT OFF FREQ 8 · 3.3 kHz\n- ENV MOD 0\n- RESONANCE 0\n- Listen for: a raw, cold square wave.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 8,
@@ -6446,7 +6446,7 @@
         {
           "title": "Woody",
           "module": "filter",
-          "why": "A square into a low cutoff with a little envelope, like an upright bass.\n- WAVEFORM Square\n- CUT OFF FREQ 2.5 · 382 Hz\n- ENV MOD 2\n- RESONANCE 1\n- Listen for: a woody, round tone.",
+          "why": "A square into a low cutoff with a little envelope, like an upright bass.\n- WAVEFORM Square\n- CUT OFF FREQ 2.5 · 487 Hz\n- ENV MOD 2\n- RESONANCE 1\n- Listen for: a woody, round tone.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 2.5,
@@ -6524,7 +6524,7 @@
         {
           "title": "Piano-ish",
           "module": "filter",
-          "why": "A saw with a middle cutoff and a quick envelope: a percussive, piano-like attack.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3.5 · 541 Hz\n- ENV MOD 4\n- RESONANCE 1\n- Listen for: a percussive, piano-ish attack.",
+          "why": "A saw with a middle cutoff and a quick envelope: a percussive, piano-like attack.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3.5 · 690 Hz\n- ENV MOD 4\n- RESONANCE 1\n- Listen for: a percussive, piano-ish attack.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3.5,
@@ -6591,7 +6591,7 @@
         {
           "title": "Twangy",
           "module": "filter",
-          "why": "A square at a medium cutoff with a little envelope and resonance.\n- WAVEFORM Square\n- CUT OFF FREQ 4 · 644 Hz\n- ENV MOD 3\n- RESONANCE 3\n- Listen for: a bright, twangy tone.",
+          "why": "A square at a medium cutoff with a little envelope and resonance.\n- WAVEFORM Square\n- CUT OFF FREQ 4 · 821 Hz\n- ENV MOD 3\n- RESONANCE 3\n- Listen for: a bright, twangy tone.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 4,
@@ -6669,7 +6669,7 @@
         {
           "title": "Steady tone",
           "module": "filter",
-          "why": "A saw with a middle-low cutoff and a little envelope.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3.5 · 541 Hz\n- ENV MOD 2\n- RESONANCE 2\n- Listen for: a steady, warm tone.",
+          "why": "A saw with a middle-low cutoff and a little envelope.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3.5 · 690 Hz\n- ENV MOD 2\n- RESONANCE 2\n- Listen for: a steady, warm tone.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3.5,
@@ -6747,7 +6747,7 @@
         {
           "title": "Bright saw",
           "module": "filter",
-          "why": "A saw with a medium cutoff, a quick envelope and a touch of resonance.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3.5 · 541 Hz\n- ENV MOD 4\n- RESONANCE 3\n- Listen for: a bright, ticking tone.",
+          "why": "A saw with a medium cutoff, a quick envelope and a touch of resonance.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3.5 · 690 Hz\n- ENV MOD 4\n- RESONANCE 3\n- Listen for: a bright, ticking tone.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3.5,
@@ -6809,7 +6809,7 @@
         {
           "title": "Punchy",
           "module": "filter",
-          "why": "A saw with a middle cutoff and a quick envelope.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3.5 · 541 Hz\n- ENV MOD 4.5\n- RESONANCE 2\n- Listen for: a punchy, bright bass.",
+          "why": "A saw with a middle cutoff and a quick envelope.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3.5 · 690 Hz\n- ENV MOD 4.5\n- RESONANCE 2\n- Listen for: a punchy, bright bass.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3.5,
@@ -6879,7 +6879,7 @@
         {
           "title": "Tight",
           "module": "filter",
-          "why": "A saw with a low-mid cutoff and a quick envelope.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2.5 · 382 Hz\n- ENV MOD 5\n- RESONANCE 3\n- Listen for: a tight, clicky low bass.",
+          "why": "A saw with a low-mid cutoff and a quick envelope.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2.5 · 487 Hz\n- ENV MOD 5\n- RESONANCE 3\n- Listen for: a tight, clicky low bass.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2.5,
@@ -6940,7 +6940,7 @@
         {
           "title": "Cold square",
           "module": "filter",
-          "why": "A square with a low cutoff, a strong envelope and some resonance.\n- WAVEFORM Square\n- CUT OFF FREQ 2 · 321 Hz\n- ENV MOD 5.5\n- RESONANCE 5\n- Listen for: a cold, bowed square bass.",
+          "why": "A square with a low cutoff, a strong envelope and some resonance.\n- WAVEFORM Square\n- CUT OFF FREQ 2 · 409 Hz\n- ENV MOD 5.5\n- RESONANCE 5\n- Listen for: a cold, bowed square bass.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 2,
@@ -6998,7 +6998,7 @@
         {
           "title": "Organ pop",
           "module": "filter",
-          "why": "A square with a bright cutoff, a little envelope and no resonance.\n- WAVEFORM Square\n- CUT OFF FREQ 5.5 · 1.1 kHz\n- ENV MOD 2\n- RESONANCE 0\n- Listen for: a bright, organ-ish tone.",
+          "why": "A square with a bright cutoff, a little envelope and no resonance.\n- WAVEFORM Square\n- CUT OFF FREQ 5.5 · 1.4 kHz\n- ENV MOD 2\n- RESONANCE 0\n- Listen for: a bright, organ-ish tone.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 5.5,
@@ -7055,7 +7055,7 @@
         {
           "title": "Dive",
           "module": "filter",
-          "why": "Cutoff low, envelope full and resonance near the top: the filter shoots up and dives back on each note.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2 · 321 Hz\n- ENV MOD 10: full, so the sweep is as big as it gets\n- RESONANCE 9.5\n- Listen for: a resonant “pew” on every note.",
+          "why": "Cutoff low, envelope full and resonance near the top: the filter shoots up and dives back on each note.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2 · 409 Hz\n- ENV MOD 10: full, so the sweep is as big as it gets\n- RESONANCE 9.5\n- Listen for: a resonant “pew” on every note.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2,
@@ -7125,7 +7125,7 @@
         {
           "title": "Whistle",
           "module": "filter",
-          "why": "A middle cutoff with a big envelope and near-top resonance: every note whistles.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 4 · 644 Hz\n- ENV MOD 7\n- RESONANCE 9.5\n- Listen for: a whistling, chirping tone.",
+          "why": "A middle cutoff with a big envelope and near-top resonance: every note whistles.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 4 · 821 Hz\n- ENV MOD 7\n- RESONANCE 9.5\n- Listen for: a whistling, chirping tone.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 4,
@@ -7177,7 +7177,7 @@
         {
           "title": "Harsh",
           "module": "filter",
-          "why": "The filter open with some resonance makes a harsh, buzzy tone.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 8 · 2.6 kHz\n- ENV MOD 0\n- RESONANCE 5\n- Listen for: a harsh, buzzy tone.",
+          "why": "The filter open with some resonance makes a harsh, buzzy tone.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 8 · 3.3 kHz\n- ENV MOD 0\n- RESONANCE 5\n- Listen for: a harsh, buzzy tone.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 8,
@@ -7233,7 +7233,7 @@
         {
           "title": "Thump",
           "module": "filter",
-          "why": "Cutoff low with a big envelope: the filter flicks open for the click and shuts for the boom.\n- WAVEFORM Square\n- CUT OFF FREQ 1 · 227 Hz\n- ENV MOD 8\n- RESONANCE 4\n- Listen for: a thump with a click on the front.",
+          "why": "Cutoff low with a big envelope: the filter flicks open for the click and shuts for the boom.\n- WAVEFORM Square\n- CUT OFF FREQ 1 · 289 Hz\n- ENV MOD 8\n- RESONANCE 4\n- Listen for: a thump with a click on the front.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 1,
@@ -7290,7 +7290,7 @@
         {
           "title": "Tuned drum",
           "module": "filter",
-          "why": "Low cutoff, high resonance and a big envelope give a tuned drop on each note.\n- WAVEFORM Square\n- CUT OFF FREQ 1.5 · 270 Hz\n- ENV MOD 7\n- RESONANCE 8.5\n- Listen for: a tuned “doom” on each note.",
+          "why": "Low cutoff, high resonance and a big envelope give a tuned drop on each note.\n- WAVEFORM Square\n- CUT OFF FREQ 1.5 · 344 Hz\n- ENV MOD 7\n- RESONANCE 8.5\n- Listen for: a tuned “doom” on each note.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 1.5,
@@ -7347,7 +7347,7 @@
         {
           "title": "Clank",
           "module": "filter",
-          "why": "A bright cutoff, a quick envelope and resonance for a metallic clank.\n- WAVEFORM Square\n- CUT OFF FREQ 6.5 · 1.5 kHz\n- ENV MOD 4\n- RESONANCE 7\n- Listen for: a metallic, clanky tone.",
+          "why": "A bright cutoff, a quick envelope and resonance for a metallic clank.\n- WAVEFORM Square\n- CUT OFF FREQ 6.5 · 2.0 kHz\n- ENV MOD 4\n- RESONANCE 7\n- Listen for: a metallic, clanky tone.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 6.5,
@@ -7412,7 +7412,7 @@
         {
           "title": "Bubble",
           "module": "filter",
-          "why": "Low cutoff, near-top resonance and a big envelope.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2.5 · 382 Hz\n- ENV MOD 7\n- RESONANCE 9.5\n- Listen for: a watery, bubbling tone.",
+          "why": "Low cutoff, near-top resonance and a big envelope.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2.5 · 487 Hz\n- ENV MOD 7\n- RESONANCE 9.5\n- Listen for: a watery, bubbling tone.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2.5,
@@ -7467,7 +7467,7 @@
         {
           "title": "Clean beep",
           "module": "filter",
-          "why": "A square, filter open, no envelope, no resonance.\n- WAVEFORM Square\n- CUT OFF FREQ 7 · 1.8 kHz\n- ENV MOD 0\n- RESONANCE 0\n- Listen for: a clean electronic beep.",
+          "why": "A square, filter open, no envelope, no resonance.\n- WAVEFORM Square\n- CUT OFF FREQ 7 · 2.3 kHz\n- ENV MOD 0\n- RESONANCE 0\n- Listen for: a clean electronic beep.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 7,
@@ -7515,7 +7515,7 @@
         {
           "title": "Thump",
           "module": "filter",
-          "why": "A very low cutoff and a quick envelope.\n- WAVEFORM Square\n- CUT OFF FREQ 0.5 · 190 Hz\n- ENV MOD 6\n- RESONANCE 3\n- Listen for: a soft, deep thump.",
+          "why": "A very low cutoff and a quick envelope.\n- WAVEFORM Square\n- CUT OFF FREQ 0.5 · 243 Hz\n- ENV MOD 6\n- RESONANCE 3\n- Listen for: a soft, deep thump.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 0.5,
@@ -7590,7 +7590,7 @@
         {
           "title": "Chirp",
           "module": "filter",
-          "why": "A bright cutoff with resonance and a quick envelope.\n- WAVEFORM Square\n- CUT OFF FREQ 6 · 1.3 kHz\n- ENV MOD 3\n- RESONANCE 6\n- Listen for: a high, chirping tone.",
+          "why": "A bright cutoff with resonance and a quick envelope.\n- WAVEFORM Square\n- CUT OFF FREQ 6 · 1.6 kHz\n- ENV MOD 3\n- RESONANCE 6\n- Listen for: a high, chirping tone.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 6,
@@ -7668,7 +7668,7 @@
         {
           "title": "Wah",
           "module": "filter",
-          "why": "Low cutoff, big envelope and medium-high resonance: each note says “wah”.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2.5 · 382 Hz\n- ENV MOD 6.5\n- RESONANCE 7\n- Listen for: a “wacka” on every note.",
+          "why": "Low cutoff, big envelope and medium-high resonance: each note says “wah”.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2.5 · 487 Hz\n- ENV MOD 6.5\n- RESONANCE 7\n- Listen for: a “wacka” on every note.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2.5,
@@ -7735,7 +7735,7 @@
         {
           "title": "Bite",
           "module": "filter",
-          "why": "A square with a bright cutoff, a quick envelope and some resonance for twang.\n- WAVEFORM Square\n- CUT OFF FREQ 5 · 912 Hz\n- ENV MOD 4\n- RESONANCE 5\n- Listen for: a twangy, biting tone.",
+          "why": "A square with a bright cutoff, a quick envelope and some resonance for twang.\n- WAVEFORM Square\n- CUT OFF FREQ 5 · 1.2 kHz\n- ENV MOD 4\n- RESONANCE 5\n- Listen for: a twangy, biting tone.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 5,
@@ -7807,7 +7807,7 @@
         {
           "title": "Twang",
           "module": "filter",
-          "why": "Low cutoff, high resonance and a big envelope: a twangy “boing”.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2.5 · 382 Hz\n- ENV MOD 6\n- RESONANCE 9\n- Listen for: a twanging boing.",
+          "why": "Low cutoff, high resonance and a big envelope: a twangy “boing”.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2.5 · 487 Hz\n- ENV MOD 6\n- RESONANCE 9\n- Listen for: a twanging boing.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2.5,
@@ -7869,7 +7869,7 @@
         {
           "title": "Buzz",
           "module": "filter",
-          "why": "A saw with a low cutoff and high resonance: a buzzy, nasal drone.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2 · 321 Hz\n- ENV MOD 3.5\n- RESONANCE 8\n- Listen for: a low, buzzing drone.",
+          "why": "A saw with a low cutoff and high resonance: a buzzy, nasal drone.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2 · 409 Hz\n- ENV MOD 3.5\n- RESONANCE 8\n- Listen for: a low, buzzing drone.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2,
@@ -7923,7 +7923,7 @@
         {
           "title": "Buzzing bridge",
           "module": "filter",
-          "why": "A middle cutoff and some resonance give the jivari, the tanpura’s buzzing shimmer.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 4 · 644 Hz\n- ENV MOD 2\n- RESONANCE 6\n- Listen for: a buzzy, shimmering tone.",
+          "why": "A middle cutoff and some resonance give the jivari, the tanpura’s buzzing shimmer.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 4 · 821 Hz\n- ENV MOD 2\n- RESONANCE 6\n- Listen for: a buzzy, shimmering tone.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 4,
@@ -8001,7 +8001,7 @@
         {
           "title": "Twang",
           "module": "filter",
-          "why": "A square with a bright cutoff, a quick envelope and a touch of resonance.\n- WAVEFORM Square\n- CUT OFF FREQ 6 · 1.3 kHz\n- ENV MOD 4\n- RESONANCE 3\n- Listen for: a bright, twangy pluck.",
+          "why": "A square with a bright cutoff, a quick envelope and a touch of resonance.\n- WAVEFORM Square\n- CUT OFF FREQ 6 · 1.6 kHz\n- ENV MOD 4\n- RESONANCE 3\n- Listen for: a bright, twangy pluck.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 6,
@@ -8064,7 +8064,7 @@
         {
           "title": "Plucked string",
           "module": "filter",
-          "why": "A saw with a medium-bright cutoff, a quick envelope and some resonance gives a plucked, twangy string.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 4.5 · 766 Hz\n- ENV MOD 4\n- RESONANCE 5\n- Listen for: a twangy, plucked tone.",
+          "why": "A saw with a medium-bright cutoff, a quick envelope and some resonance gives a plucked, twangy string.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 4.5 · 977 Hz\n- ENV MOD 4\n- RESONANCE 5\n- Listen for: a twangy, plucked tone.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 4.5,
@@ -8128,7 +8128,7 @@
         {
           "title": "Metal",
           "module": "filter",
-          "why": "A square with a bright cutoff, resonance and a quick envelope.\n- WAVEFORM Square\n- CUT OFF FREQ 5.5 · 1.1 kHz\n- ENV MOD 3.5\n- RESONANCE 6.5\n- Listen for: a bright, metallic tone.",
+          "why": "A square with a bright cutoff, resonance and a quick envelope.\n- WAVEFORM Square\n- CUT OFF FREQ 5.5 · 1.4 kHz\n- ENV MOD 3.5\n- RESONANCE 6.5\n- Listen for: a bright, metallic tone.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 5.5,
@@ -8190,7 +8190,7 @@
         {
           "title": "Brassy",
           "module": "filter",
-          "why": "A saw with a middle-low cutoff and a little envelope for a brassy blat.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3 · 455 Hz\n- ENV MOD 3\n- RESONANCE 1\n- Listen for: a round, brassy tone.",
+          "why": "A saw with a middle-low cutoff and a little envelope for a brassy blat.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3 · 579 Hz\n- ENV MOD 3\n- RESONANCE 1\n- Listen for: a round, brassy tone.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3,
@@ -8268,7 +8268,7 @@
         {
           "title": "Bright and resonant",
           "module": "filter",
-          "why": "A middle cutoff with a strong envelope and high resonance.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 4.5 · 766 Hz\n- ENV MOD 6\n- RESONANCE 8\n- Listen for: a bright, singing squelch.",
+          "why": "A middle cutoff with a strong envelope and high resonance.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 4.5 · 977 Hz\n- ENV MOD 6\n- RESONANCE 8\n- Listen for: a bright, singing squelch.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 4.5,
@@ -8346,7 +8346,7 @@
         {
           "title": "Hard squelch",
           "module": "filter",
-          "why": "Low cutoff, big envelope, high resonance.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2.5 · 382 Hz\n- ENV MOD 8\n- RESONANCE 9\n- Listen for: a hard, wet squelch.",
+          "why": "Low cutoff, big envelope, high resonance.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2.5 · 487 Hz\n- ENV MOD 8\n- RESONANCE 9\n- Listen for: a hard, wet squelch.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2.5,
@@ -8430,7 +8430,7 @@
         {
           "title": "Closed to start",
           "module": "filter",
-          "why": "The filter starts low so there is room to build.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2 · 321 Hz\n- ENV MOD 5\n- RESONANCE 7\n- Listen for: a dark, patient loop.",
+          "why": "The filter starts low so there is room to build.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2 · 409 Hz\n- ENV MOD 5\n- RESONANCE 7\n- Listen for: a dark, patient loop.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2,
@@ -8496,7 +8496,7 @@
         {
           "title": "Rumble",
           "module": "filter",
-          "why": "A low cutoff, a strong envelope and high resonance.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2 · 321 Hz\n- ENV MOD 6\n- RESONANCE 8\n- Listen for: a rumbling low squelch.",
+          "why": "A low cutoff, a strong envelope and high resonance.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2 · 409 Hz\n- ENV MOD 6\n- RESONANCE 8\n- Listen for: a rumbling low squelch.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2,
@@ -8556,7 +8556,7 @@
         {
           "title": "Square squelch",
           "module": "filter",
-          "why": "A square with a low cutoff, big envelope and high resonance.\n- WAVEFORM Square\n- CUT OFF FREQ 2 · 321 Hz\n- ENV MOD 6.5\n- RESONANCE 8\n- Listen for: a hollow squelch.",
+          "why": "A square with a low cutoff, big envelope and high resonance.\n- WAVEFORM Square\n- CUT OFF FREQ 2 · 409 Hz\n- ENV MOD 6.5\n- RESONANCE 8\n- Listen for: a hollow squelch.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 2,
@@ -8614,7 +8614,7 @@
         {
           "title": "Glow",
           "module": "filter",
-          "why": "A middle-low cutoff, little envelope and high-ish resonance.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3 · 455 Hz\n- ENV MOD 2.5\n- RESONANCE 7.5\n- Listen for: a soft, glowing tone.",
+          "why": "A middle-low cutoff, little envelope and high-ish resonance.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3 · 579 Hz\n- ENV MOD 2.5\n- RESONANCE 7.5\n- Listen for: a soft, glowing tone.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3,
@@ -8671,7 +8671,7 @@
         {
           "title": "Wail",
           "module": "filter",
-          "why": "A bright cutoff with resonance and no envelope keeps the wail steady.\n- WAVEFORM Square\n- CUT OFF FREQ 6 · 1.3 kHz\n- ENV MOD 0\n- RESONANCE 6\n- Listen for: a steady, buzzing wail.",
+          "why": "A bright cutoff with resonance and no envelope keeps the wail steady.\n- WAVEFORM Square\n- CUT OFF FREQ 6 · 1.6 kHz\n- ENV MOD 0\n- RESONANCE 6\n- Listen for: a steady, buzzing wail.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 6,
@@ -8735,7 +8735,7 @@
         {
           "title": "Warm and soft",
           "module": "filter",
-          "why": "A middle-low cutoff with a moderate envelope and some resonance.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3 · 455 Hz\n- ENV MOD 4\n- RESONANCE 6.5\n- Listen for: a warm, slightly squelchy tone.",
+          "why": "A middle-low cutoff with a moderate envelope and some resonance.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3 · 579 Hz\n- ENV MOD 4\n- RESONANCE 6.5\n- Listen for: a warm, slightly squelchy tone.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3,
@@ -8802,7 +8802,7 @@
         {
           "title": "Open and bright",
           "module": "filter",
-          "why": "A brighter cutoff with a strong envelope and high resonance.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 4.5 · 766 Hz\n- ENV MOD 5.5\n- RESONANCE 7.5\n- Listen for: a bright, squelchy riff.",
+          "why": "A brighter cutoff with a strong envelope and high resonance.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 4.5 · 977 Hz\n- ENV MOD 5.5\n- RESONANCE 7.5\n- Listen for: a bright, squelchy riff.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 4.5,
@@ -8859,7 +8859,7 @@
         {
           "title": "Pure square",
           "module": "filter",
-          "why": "A square with a low cutoff and no resonance: the low notes are a sub, and the high ones are pure bleeps.\n- WAVEFORM Square\n- CUT OFF FREQ 3 · 455 Hz\n- ENV MOD 1\n- RESONANCE 0\n- Listen for: a deep sub and clean, pure bleeps.",
+          "why": "A square with a low cutoff and no resonance: the low notes are a sub, and the high ones are pure bleeps.\n- WAVEFORM Square\n- CUT OFF FREQ 3 · 579 Hz\n- ENV MOD 1\n- RESONANCE 0\n- Listen for: a deep sub and clean, pure bleeps.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 3,
@@ -8920,7 +8920,7 @@
         {
           "title": "Woody knock",
           "module": "filter",
-          "why": "A square with a low cutoff, a big envelope and some resonance: a woody knock.\n- WAVEFORM Square\n- CUT OFF FREQ 2 · 321 Hz\n- ENV MOD 6.5\n- RESONANCE 5.5\n- Listen for: a knocking, woody bass.",
+          "why": "A square with a low cutoff, a big envelope and some resonance: a woody knock.\n- WAVEFORM Square\n- CUT OFF FREQ 2 · 409 Hz\n- ENV MOD 6.5\n- RESONANCE 5.5\n- Listen for: a knocking, woody bass.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 2,
@@ -8976,7 +8976,7 @@
         {
           "title": "Sub",
           "module": "filter",
-          "why": "A square into a very low cutoff with no resonance: nearly a sine.\n- WAVEFORM Square\n- CUT OFF FREQ 1.5 · 270 Hz\n- ENV MOD 1\n- RESONANCE 0\n- Listen for: a deep sub bass.",
+          "why": "A square into a very low cutoff with no resonance: nearly a sine.\n- WAVEFORM Square\n- CUT OFF FREQ 1.5 · 344 Hz\n- ENV MOD 1\n- RESONANCE 0\n- Listen for: a deep sub bass.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 1.5,
@@ -9031,7 +9031,7 @@
         {
           "title": "Boom",
           "module": "filter",
-          "why": "A square into the lowest cutoff with a touch of envelope for a knock.\n- WAVEFORM Square\n- CUT OFF FREQ 1 · 227 Hz\n- ENV MOD 2\n- RESONANCE 0\n- Listen for: a booming sub.",
+          "why": "A square into the lowest cutoff with a touch of envelope for a knock.\n- WAVEFORM Square\n- CUT OFF FREQ 1 · 289 Hz\n- ENV MOD 2\n- RESONANCE 0\n- Listen for: a booming sub.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 1,
@@ -9096,7 +9096,7 @@
         {
           "title": "Clank",
           "module": "filter",
-          "why": "A square, bright cutoff, quick envelope and high resonance.\n- WAVEFORM Square\n- CUT OFF FREQ 6 · 1.3 kHz\n- ENV MOD 4.5\n- RESONANCE 7.5\n- Listen for: a clanky, metallic tone.",
+          "why": "A square, bright cutoff, quick envelope and high resonance.\n- WAVEFORM Square\n- CUT OFF FREQ 6 · 1.6 kHz\n- ENV MOD 4.5\n- RESONANCE 7.5\n- Listen for: a clanky, metallic tone.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 6,
@@ -9156,7 +9156,7 @@
         {
           "title": "Punchy",
           "module": "filter",
-          "why": "A square with a low cutoff and a quick envelope.\n- WAVEFORM Square\n- CUT OFF FREQ 2 · 321 Hz\n- ENV MOD 5\n- RESONANCE 2\n- Listen for: a punchy low bass.",
+          "why": "A square with a low cutoff and a quick envelope.\n- WAVEFORM Square\n- CUT OFF FREQ 2 · 409 Hz\n- ENV MOD 5\n- RESONANCE 2\n- Listen for: a punchy low bass.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 2,
@@ -9214,7 +9214,7 @@
         {
           "title": "Round",
           "module": "filter",
-          "why": "A square with a low cutoff and a little envelope.\n- WAVEFORM Square\n- CUT OFF FREQ 2.5 · 382 Hz\n- ENV MOD 3\n- RESONANCE 1\n- Listen for: a round, punchy bass.",
+          "why": "A square with a low cutoff and a little envelope.\n- WAVEFORM Square\n- CUT OFF FREQ 2.5 · 487 Hz\n- ENV MOD 3\n- RESONANCE 1\n- Listen for: a round, punchy bass.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 2.5,
@@ -9276,7 +9276,7 @@
         {
           "title": "Pop",
           "module": "filter",
-          "why": "A saw with a middle cutoff, a quick envelope and a touch of resonance: the pop of a slapped string.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 4 · 644 Hz\n- ENV MOD 5\n- RESONANCE 2.5\n- Listen for: a poppy, bright bass.",
+          "why": "A saw with a middle cutoff, a quick envelope and a touch of resonance: the pop of a slapped string.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 4 · 821 Hz\n- ENV MOD 5\n- RESONANCE 2.5\n- Listen for: a poppy, bright bass.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 4,
@@ -9339,7 +9339,7 @@
         {
           "title": "Haunted",
           "module": "filter",
-          "why": "A low cutoff with high resonance whistling inside the tone.\n- CUT OFF FREQ 2 · 321 Hz\n- ENV MOD 3\n- RESONANCE 8.5\n- Listen for: a ghostly whistle in a dark tone.",
+          "why": "A low cutoff with high resonance whistling inside the tone.\n- CUT OFF FREQ 2 · 409 Hz\n- ENV MOD 3\n- RESONANCE 8.5\n- Listen for: a ghostly whistle in a dark tone.",
           "set": {
             "filter.cutoff": 2,
             "filter.envMod": 3,
@@ -9406,7 +9406,7 @@
         {
           "title": "Smooth",
           "module": "filter",
-          "why": "A low-mid cutoff with a little envelope and no resonance.\n- CUT OFF FREQ 3 · 455 Hz\n- ENV MOD 2\n- RESONANCE 0\n- Listen for: a smooth, round tone.",
+          "why": "A low-mid cutoff with a little envelope and no resonance.\n- CUT OFF FREQ 3 · 579 Hz\n- ENV MOD 2\n- RESONANCE 0\n- Listen for: a smooth, round tone.",
           "set": {
             "filter.cutoff": 3,
             "filter.envMod": 2,
@@ -9470,7 +9470,7 @@
         {
           "title": "Twang",
           "module": "filter",
-          "why": "A bright cutoff, a quick envelope and resonance for a twang.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 5.5 · 1.1 kHz\n- ENV MOD 5\n- RESONANCE 7\n- Listen for: a high, twanging pluck.",
+          "why": "A bright cutoff, a quick envelope and resonance for a twang.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 5.5 · 1.4 kHz\n- ENV MOD 5\n- RESONANCE 7\n- Listen for: a high, twanging pluck.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 5.5,
@@ -9541,7 +9541,7 @@
         {
           "title": "Reedy",
           "module": "filter",
-          "why": "A saw with a medium-bright cutoff and some resonance: reedy like a clarinet.\n- WAVEFORM Square\n- CUT OFF FREQ 5 · 912 Hz\n- ENV MOD 2.5\n- RESONANCE 4\n- Listen for: a reedy, woody tone.",
+          "why": "A saw with a medium-bright cutoff and some resonance: reedy like a clarinet.\n- WAVEFORM Square\n- CUT OFF FREQ 5 · 1.2 kHz\n- ENV MOD 2.5\n- RESONANCE 4\n- Listen for: a reedy, woody tone.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 5,
@@ -9605,7 +9605,7 @@
         {
           "title": "Nasal",
           "module": "filter",
-          "why": "A middle cutoff with resonance for a nasal, nay-like tone.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 4.5 · 766 Hz\n- ENV MOD 2\n- RESONANCE 5.5\n- Listen for: a nasal, reedy tone.",
+          "why": "A middle cutoff with resonance for a nasal, nay-like tone.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 4.5 · 977 Hz\n- ENV MOD 2\n- RESONANCE 5.5\n- Listen for: a nasal, reedy tone.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 4.5,
@@ -9670,7 +9670,7 @@
         {
           "title": "Bronze",
           "module": "filter",
-          "why": "A square, bright cutoff, quick envelope and high resonance.\n- WAVEFORM Square\n- CUT OFF FREQ 5.5 · 1.1 kHz\n- ENV MOD 4\n- RESONANCE 7.5\n- Listen for: a bright, ringing bell tone.",
+          "why": "A square, bright cutoff, quick envelope and high resonance.\n- WAVEFORM Square\n- CUT OFF FREQ 5.5 · 1.4 kHz\n- ENV MOD 4\n- RESONANCE 7.5\n- Listen for: a bright, ringing bell tone.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 5.5,
@@ -9732,7 +9732,7 @@
         {
           "title": "Warm",
           "module": "filter",
-          "why": "A square with a low-mid cutoff and a small envelope.\n- WAVEFORM Square\n- CUT OFF FREQ 3 · 455 Hz\n- ENV MOD 3\n- RESONANCE 2\n- Listen for: a warm, round bass.",
+          "why": "A square with a low-mid cutoff and a small envelope.\n- WAVEFORM Square\n- CUT OFF FREQ 3 · 579 Hz\n- ENV MOD 3\n- RESONANCE 2\n- Listen for: a warm, round bass.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 3,
@@ -9810,7 +9810,7 @@
         {
           "title": "Plucked metal",
           "module": "filter",
-          "why": "A square with a middle cutoff, a quick envelope and a little resonance.\n- WAVEFORM Square\n- CUT OFF FREQ 4 · 644 Hz\n- ENV MOD 3.5\n- RESONANCE 4.5\n- Listen for: a soft, plucked metal tone.",
+          "why": "A square with a middle cutoff, a quick envelope and a little resonance.\n- WAVEFORM Square\n- CUT OFF FREQ 4 · 821 Hz\n- ENV MOD 3.5\n- RESONANCE 4.5\n- Listen for: a soft, plucked metal tone.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 4,
@@ -9877,7 +9877,7 @@
         {
           "title": "Nasal reed",
           "module": "filter",
-          "why": "A saw with a bright cutoff and high resonance: piercing and nasal.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 6 · 1.3 kHz\n- ENV MOD 0\n- RESONANCE 7\n- Listen for: a piercing, nasal reed.",
+          "why": "A saw with a bright cutoff and high resonance: piercing and nasal.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 6 · 1.6 kHz\n- ENV MOD 0\n- RESONANCE 7\n- Listen for: a piercing, nasal reed.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 6,
@@ -9933,7 +9933,7 @@
         {
           "title": "Pure and soft",
           "module": "filter",
-          "why": "A square into a low cutoff with no resonance and no envelope: almost a sine.\n- WAVEFORM Square\n- CUT OFF FREQ 4 · 644 Hz\n- ENV MOD 0\n- RESONANCE 0\n- Listen for: a soft, pure, whistling tone.",
+          "why": "A square into a low cutoff with no resonance and no envelope: almost a sine.\n- WAVEFORM Square\n- CUT OFF FREQ 4 · 821 Hz\n- ENV MOD 0\n- RESONANCE 0\n- Listen for: a soft, pure, whistling tone.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 4,
@@ -9985,7 +9985,7 @@
         {
           "title": "Soft",
           "module": "filter",
-          "why": "A square with a middle cutoff, a small envelope and a little resonance.\n- WAVEFORM Square\n- CUT OFF FREQ 4 · 644 Hz\n- ENV MOD 2\n- RESONANCE 3\n- Listen for: a soft, glassy tone.",
+          "why": "A square with a middle cutoff, a small envelope and a little resonance.\n- WAVEFORM Square\n- CUT OFF FREQ 4 · 821 Hz\n- ENV MOD 2\n- RESONANCE 3\n- Listen for: a soft, glassy tone.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 4,
@@ -10055,7 +10055,7 @@
         {
           "title": "Round",
           "module": "filter",
-          "why": "A square with a low-mid cutoff, almost no envelope and no resonance.\n- WAVEFORM Square\n- CUT OFF FREQ 3.5 · 541 Hz\n- ENV MOD 1\n- RESONANCE 0\n- Listen for: a soft, round tone.",
+          "why": "A square with a low-mid cutoff, almost no envelope and no resonance.\n- WAVEFORM Square\n- CUT OFF FREQ 3.5 · 690 Hz\n- ENV MOD 1\n- RESONANCE 0\n- Listen for: a soft, round tone.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 3.5,
@@ -10122,7 +10122,7 @@
         {
           "title": "Chirp",
           "module": "filter",
-          "why": "A bright cutoff with resonance and a small envelope.\n- WAVEFORM Square\n- CUT OFF FREQ 7 · 1.8 kHz\n- ENV MOD 2\n- RESONANCE 5\n- Listen for: a high, chirping tone.",
+          "why": "A bright cutoff with resonance and a small envelope.\n- WAVEFORM Square\n- CUT OFF FREQ 7 · 2.3 kHz\n- ENV MOD 2\n- RESONANCE 5\n- Listen for: a high, chirping tone.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 7,
@@ -10176,7 +10176,7 @@
         {
           "title": "Fat",
           "module": "filter",
-          "why": "A square into a low cutoff with a touch of envelope.\n- WAVEFORM Square\n- CUT OFF FREQ 2 · 321 Hz\n- ENV MOD 2\n- RESONANCE 1\n- Listen for: a fat, round tone.",
+          "why": "A square into a low cutoff with a touch of envelope.\n- WAVEFORM Square\n- CUT OFF FREQ 2 · 409 Hz\n- ENV MOD 2\n- RESONANCE 1\n- Listen for: a fat, round tone.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 2,
@@ -10240,7 +10240,7 @@
         {
           "title": "Cheap and raw",
           "module": "filter",
-          "why": "A square with the filter nearly open and no resonance: plasticky and raw.\n- WAVEFORM Square\n- CUT OFF FREQ 7 · 1.8 kHz\n- ENV MOD 0\n- RESONANCE 0\n- Listen for: a raw, plastic square.",
+          "why": "A square with the filter nearly open and no resonance: plasticky and raw.\n- WAVEFORM Square\n- CUT OFF FREQ 7 · 2.3 kHz\n- ENV MOD 0\n- RESONANCE 0\n- Listen for: a raw, plastic square.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 7,
@@ -10295,7 +10295,7 @@
         {
           "title": "Click",
           "module": "filter",
-          "why": "A low cutoff with a big envelope: a click on each note.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2 · 321 Hz\n- ENV MOD 7\n- RESONANCE 5\n- Listen for: a clicky, rubbery blip.",
+          "why": "A low cutoff with a big envelope: a click on each note.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2 · 409 Hz\n- ENV MOD 7\n- RESONANCE 5\n- Listen for: a clicky, rubbery blip.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2,
@@ -10354,7 +10354,7 @@
         {
           "title": "Dark",
           "module": "filter",
-          "why": "A low cutoff with a moderate envelope and resonance.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2.5 · 382 Hz\n- ENV MOD 4\n- RESONANCE 7\n- Listen for: a dark, slightly squelchy tone.",
+          "why": "A low cutoff with a moderate envelope and resonance.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2.5 · 487 Hz\n- ENV MOD 4\n- RESONANCE 7\n- Listen for: a dark, slightly squelchy tone.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2.5,
@@ -10432,7 +10432,7 @@
         {
           "title": "Rolling",
           "module": "filter",
-          "why": "A low cutoff with a moderate envelope and a little resonance.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2.5 · 382 Hz\n- ENV MOD 4\n- RESONANCE 4.5\n- Listen for: a rolling low bass.",
+          "why": "A low cutoff with a moderate envelope and a little resonance.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 2.5 · 487 Hz\n- ENV MOD 4\n- RESONANCE 4.5\n- Listen for: a rolling low bass.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 2.5,
@@ -10494,7 +10494,7 @@
         {
           "title": "Stiff",
           "module": "filter",
-          "why": "A square with a brighter cutoff, a small envelope and no resonance.\n- WAVEFORM Square\n- CUT OFF FREQ 5 · 912 Hz\n- ENV MOD 2\n- RESONANCE 0\n- Listen for: a stiff, buzzy square.",
+          "why": "A square with a brighter cutoff, a small envelope and no resonance.\n- WAVEFORM Square\n- CUT OFF FREQ 5 · 1.2 kHz\n- ENV MOD 2\n- RESONANCE 0\n- Listen for: a stiff, buzzy square.",
           "set": {
             "osc.wave": "sq",
             "filter.cutoff": 5,
@@ -10604,7 +10604,7 @@
         {
           "title": "Spacey",
           "module": "filter",
-          "why": "A middle cutoff with a moderate envelope and resonance.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3.5 · 541 Hz\n- ENV MOD 4.5\n- RESONANCE 6.5\n- Listen for: a bright, spacey tone.",
+          "why": "A middle cutoff with a moderate envelope and resonance.\n- WAVEFORM Sawtooth\n- CUT OFF FREQ 3.5 · 690 Hz\n- ENV MOD 4.5\n- RESONANCE 6.5\n- Listen for: a bright, spacey tone.",
           "set": {
             "osc.wave": "saw",
             "filter.cutoff": 3.5,

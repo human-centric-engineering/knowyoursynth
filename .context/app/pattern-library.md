@@ -1700,9 +1700,9 @@ octave above its key, or is thin at the bottom (the low note 9 dB or more below 
 
 #### Agreement with the library
 
-Measured on 2026-11-29 over the library's 6,177 sounds:
+Measured on 2026-12-01 over the library's 6,203 sounds:
 
-- **The detector reads the sound's own category for 2,819 of them (45.6%).** Picking the commonest category, bass, every
+- **The detector reads the sound's own category for 2,820 of them (45.5%).** Picking the commonest category, bass, every
   time would get 16.2%.
 - **Cross-validated: 2,758 (44.8%)**, over the 6,151 of 2026-11-29 (not re-measured since). Each fifth of the library is measured on a model fitted to the other four fifths.
 - **15 sounds are silent on the probe notes**: `model-d/just-intonation-drone`, `model-d/slow-breaking-waves`,
@@ -1726,7 +1726,11 @@ The 13 since are the Deckard's Dream's (t-338). They agree on 4, so the figure m
 a refit to the 6,138 read 2,784 right, fewer than the committed model's 2,796. The 13 since are the Protein's (t-340),
 which agree on 9, so the figure moved to 45.60%. Not refit. The 13 since are the Crema's (t-342), which agree on 7, so
 it moved to 45.62%. Not refit. The 13 since are the SH-09's (t-346), which agree on 7, so it moved to 45.64%. Not
-refit.
+refit. The 26 since are the SH-5's and MS-5's (t-358, t-359), which agree on 14, so it moved to 45.67%. Then t-362 moved
+the TB-303, TD-3 and Donner B1 onto the diode ladder, darker below the cutoff than the transistor ladder the model
+was fitted on: their 450 sounds agree on 216 where they agreed on 229, so it moved to 45.46%. Not refit: a refit to
+the 6,203 read 2,803 right, fewer than the committed model's 2,820. The floor was lowered on purpose: the sounds
+changed because the filter is now the 303's, not because the detector got worse at reading what it was fitted to.
 
 When it was last measured there (t-191), CI's Linux x64 read one fx sound as lead instead: the renders are seeded, but
 the platforms' maths can differ in the last bit, and a sound near a feature's threshold can tip. The figures here are

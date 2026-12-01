@@ -51,7 +51,7 @@
       },
       {
         "title": "The circuit is approximated",
-        "text": "The filter is the app’s 24 dB ladder rather than the diode ladder of the 303 design. The envelope times, slide time, accent sweep and cutoff range come from analyses of the original TB-303 and are assumed to carry over. The distortion circuit is not documented: here it is the app’s generic overdrive with DISTORTION, TONE and LEVEL. The TEMPO range is taken from the TB-303."
+        "text": "The filter is a diode ladder like the 303 design’s, worked from the circuit’s design rather than measured from a unit. The envelope times, slide time, accent sweep and cutoff range come from analyses of the original TB-303 and are assumed to carry over; the CUTOFF sweep sits a third of an octave above that range to make up for the diode’s early roll-off. The distortion circuit is not documented: here it is the app’s generic overdrive with DISTORTION, TONE and LEVEL. The TEMPO range is taken from the TB-303."
       },
       {
         "title": "Not modelled",
