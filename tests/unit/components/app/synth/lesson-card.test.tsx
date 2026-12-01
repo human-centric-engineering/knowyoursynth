@@ -926,7 +926,7 @@ describe('LessonCard as the Inspector keeps off what it explains (t-369)', () =>
 
   function open(section: 'inspector' | 'fx' = 'inspector') {
     const onSide = vi.fn();
-    render(
+    const ui = (section: 'inspector' | 'fx') => (
       <LessonCard
         def={def}
         preset={null}
@@ -940,13 +940,15 @@ describe('LessonCard as the Inspector keeps off what it explains (t-369)', () =>
         effects={<p>rack</p>}
       />
     );
+    const { rerender } = render(ui(section));
+    const show = (next: 'inspector' | 'fx') => rerender(ui(next));
     const card = screen.getByTestId('lesson-card');
     // Docked 400 wide, on whichever side it is shown on.
     card.getBoundingClientRect = () =>
       card.getAttribute('data-side') === 'left'
         ? new DOMRect(40, 300, 400, 500)
         : new DOMRect(960, 300, 400, 500);
-    return { card, onSide };
+    return { card, onSide, show };
   }
 
   it('crosses to the other side once the section under it has been looked at a moment', () => {
@@ -971,7 +973,7 @@ describe('LessonCard as the Inspector keeps off what it explains (t-369)', () =>
     wait();
     expect(card).toHaveAttribute('data-side', 'left');
 
-    far.getBoundingClientRect = () => new DOMRect(1000, 400, 200, 200);
+    far.getBoundingClientRect = () => new DOMRect(500, 400, 200, 200);
     look('filter.cutoff');
     wait();
     expect(card).toHaveAttribute('data-side', 'left');
@@ -999,6 +1001,56 @@ describe('LessonCard as the Inspector keeps off what it explains (t-369)', () =>
     look('filter.emphasis');
     wait();
     expect(card).toHaveAttribute('data-side', 'left');
+  });
+
+  it('checks again once the pointer leaves the card, for the same subject', () => {
+    const { card } = open();
+    inspected(1000, 1200);
+    fireEvent.pointerEnter(card);
+    look();
+    wait();
+    expect(card).toHaveAttribute('data-side', 'right');
+
+    fireEvent.pointerLeave(card);
+    wait(INSPECT_DWELL_MS - 1);
+    expect(card).toHaveAttribute('data-side', 'right');
+    wait(1);
+    expect(card).toHaveAttribute('data-side', 'left');
+  });
+
+  it('goes back to its own side for another section, and is not crossed on coming back', () => {
+    const { card, show } = open();
+    const target = inspected(1000, 1200);
+    look();
+    wait();
+    expect(card).toHaveAttribute('data-side', 'left');
+
+    show('fx');
+    expect(card).toHaveAttribute('data-side', 'right');
+
+    target.getBoundingClientRect = () => new DOMRect(500, 400, 200, 200);
+    show('inspector');
+    wait();
+    expect(card).toHaveAttribute('data-side', 'right');
+  });
+
+  it('does not move for a cable being dragged over a jack', () => {
+    const { card } = open();
+    inspected(1000, 1200);
+    act(() =>
+      focusStore.set({
+        kind: 'cable',
+        id: 'vco.out>vcf.in',
+        from: 'vco.out',
+        to: 'vcf.in',
+        x: 0,
+        y: 0,
+        tip: true,
+        prospect: true,
+      })
+    );
+    wait(INSPECT_DWELL_MS * 2);
+    expect(card).toHaveAttribute('data-side', 'right');
   });
 
   it('docks from ⇆ on the side it was not crossed to, and then stays there', () => {

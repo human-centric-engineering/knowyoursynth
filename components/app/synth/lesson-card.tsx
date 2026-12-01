@@ -215,6 +215,8 @@ export function LessonCard({
   const [away, setAway] = useState(false);
   // The pointer is on the card: it is being read or used, so it stays put.
   const pointerIn = useRef(false);
+  // The Inspector's pending check, run again when the pointer leaves the card (a check is skipped while it is on it).
+  const recheck = useRef<(() => void) | null>(null);
   const n = preset?.steps.length ?? 0;
   const starting = !!preset && step === START_STEP;
   const current = preset && step != null && !starting ? preset.steps[step] : undefined;
@@ -341,7 +343,14 @@ export function LessonCard({
   // would be over less of it there. Otherwise it stays where it is, rather than following the pointer about. Measured
   // once the subject has stayed the same a moment, and not while the pointer is on the card (t-369).
   const inspecting = section === 'inspector' && !pinned && pos == null;
-  const subject = useStore(focusStore, (f) => (f ? `${f.kind}:${f.id}` : ''));
+  // Not a cable being dragged: the jack it is over changes as it goes, and the card would cross over where it is headed.
+  const subject = useStore(focusStore, (f) =>
+    f && !(f.kind === 'cable' && f.prospect) ? `${f.kind}:${f.id}` : ''
+  );
+  // Back on its own side once it is not the Inspector placing itself, so another section or a later look starts there.
+  useEffect(() => {
+    if (!inspecting) setAway(false);
+  }, [inspecting]);
   useEffect(() => {
     if (!inspecting || !subject) return undefined;
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -364,10 +373,12 @@ export function LessonCard({
       later();
     };
     later();
+    recheck.current = later;
     window.addEventListener('resize', later);
     window.addEventListener('scroll', onScroll, true);
     return () => {
       clearTimeout(timer);
+      recheck.current = null;
       window.removeEventListener('resize', later);
       window.removeEventListener('scroll', onScroll, true);
     };
@@ -823,6 +834,7 @@ export function LessonCard({
       }}
       onPointerLeave={() => {
         pointerIn.current = false;
+        recheck.current?.();
       }}
     >
       <header
