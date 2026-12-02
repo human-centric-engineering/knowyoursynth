@@ -56,24 +56,40 @@ export function LivePanel({
   const [explain, setExplain] = useState(false);
   const [octave, setOctave] = useState(0);
   const [hold, setHold] = useState(false);
-  // Hold: a key stays down once pressed, until Hold goes off.
+  // Hold, as the synth page has it: a note started under Hold keeps sounding after its key comes up, until a fresh
+  // press (with every key up) replaces it, or Hold goes off. A note started before Hold went on still stops on release.
+  const down = useRef(new Map<number, number>());
   const held = useRef(new Set<number>());
   const keyOn = useCallback(
     (n: number) => {
-      if (hold) held.current.add(n);
+      if (hold) {
+        if (down.current.size === 0) {
+          held.current.forEach((h) => noteOff(h));
+          held.current.clear();
+        }
+        held.current.add(n);
+      }
+      down.current.set(n, (down.current.get(n) ?? 0) + 1);
       noteOn(n);
     },
-    [hold, noteOn]
+    [hold, noteOn, noteOff]
   );
   const keyOff = useCallback(
     (n: number) => {
-      if (!hold) noteOff(n);
+      const presses = down.current.get(n) ?? 0;
+      if (presses > 1) down.current.set(n, presses - 1);
+      else down.current.delete(n);
+      if (hold && held.current.has(n)) return;
+      noteOff(n);
     },
     [hold, noteOff]
   );
   const onHold = (h: boolean) => {
     if (!h) {
-      held.current.forEach((n) => noteOff(n));
+      // Only notes whose key is up: one still pressed stops when it comes up.
+      held.current.forEach((n) => {
+        if (!down.current.has(n)) noteOff(n);
+      });
       held.current.clear();
     }
     setHold(h);
@@ -110,7 +126,7 @@ export function LivePanel({
                   onChange={onChange}
                   onConnect={onConnect}
                   onRemoveCable={onRemoveCable}
-                  onNote={(n, on) => (on ? noteOn(n) : noteOff(n))}
+                  onNote={(n, on) => (on ? keyOn(n) : keyOff(n))}
                   design={design}
                 />
               </div>

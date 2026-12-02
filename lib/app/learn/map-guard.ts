@@ -18,6 +18,7 @@ import {
 } from '@/lib/app/learn/lesson-map';
 import { wordsFor } from '@/lib/app/learn/maker-words';
 import type { Control, ControlValue, SynthDef } from '@/lib/app/synths/contract';
+import { layoutDef } from '@/lib/app/synths/lib/layout';
 import { controlMap } from '@/lib/app/synths/lib/patch';
 import { validateSound } from '@/lib/app/synths/validate';
 
@@ -76,13 +77,15 @@ export function mapProblems(map: LessonMap, def: SynthDef, maker: string): strin
     if (!checked.ok) checked.problems.forEach((p) => problems.push(`sound ${name}: ${p.message}`));
   }
 
-  const areaIds = new Set(def.areas.map((a) => a.id));
+  // The close-ups frame the panel as it is drawn (`layoutDef`: a compact or modular synth is laid out anew).
+  const drawn = layoutDef(def);
+  const areaIds = new Set(drawn.areas.map((a) => a.id));
   for (const id of CROP_IDS) {
     const spec = map.crops[id];
     spec.areas
       .filter((a) => !areaIds.has(a))
       .forEach((a) => problems.push(`close-up ${id}: ${def.id} has no area ${a}`));
-    const around = areasRect(def.areas, spec.areas);
+    const around = areasRect(drawn.areas, spec.areas);
     const r = spec.rect;
     if (r && around) {
       const slack = 4;

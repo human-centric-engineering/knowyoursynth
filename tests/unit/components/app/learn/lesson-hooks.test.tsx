@@ -102,4 +102,24 @@ describe('useLessonEngine', () => {
     });
     await waitFor(() => expect(result.current.audio).toBe('error'));
   });
+
+  it('plays nothing for a lesson that went while sound was starting', async () => {
+    let started: () => void = () => undefined;
+    engine.resume.mockImplementation(
+      () => new Promise<undefined>((r) => (started = () => r(undefined)))
+    );
+    const { result, unmount } = renderHook(() => useLessonEngine(modelD, modelD.init, [], 0));
+    let playing: Promise<void> = Promise.resolve();
+    act(() => {
+      playing = result.current.play({ bpm: 60, loop: false, steps: [[0, 48, 1]] }, modelD.init, []);
+    });
+    unmount();
+    await act(async () => {
+      started();
+      await playing;
+    });
+    const types = engine.send.mock.calls.map(([m]) => (m as { type: string }).type);
+    expect(types).toContain('panic');
+    expect(types).not.toContain('phrase');
+  });
 });

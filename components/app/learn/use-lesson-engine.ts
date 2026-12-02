@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { getEngine } from '@/components/app/synth/engine';
 import { focusStore, highlightStore, meterStore } from '@/components/app/synth/stores';
@@ -53,16 +53,21 @@ export function useLessonEngine(
   const engine = useMemo(() => (typeof window === 'undefined' ? null : getEngine()), []);
   const [audio, setAudio] = useState<AudioState>(() => (engine?.running ? 'on' : 'off'));
   const [error, setError] = useState('');
+  // Whether the lesson using it is still here: a "Load and play" waiting for sound to start plays nothing once it has
+  // gone (the lesson is keyed by synth, so picking another synth is going).
+  const here = useRef(true);
 
   useEffect(() => {
+    here.current = true;
     if (!engine) return undefined;
     return () => {
+      here.current = false;
       // Leaving the lesson (or the synth) stops what it was playing, and what it lit.
       engine.send({ type: 'panic' });
       highlightStore.set([]);
       focusStore.set(null);
     };
-  }, [engine, def]);
+  }, [engine]);
 
   useEffect(() => {
     if (!engine || !def) return;
@@ -113,7 +118,7 @@ export function useLessonEngine(
   const play = useCallback(
     async (phrase: Phrase, panel: ControlValues, panelCables: PatchCable[]) => {
       if (!engine || !def) return;
-      if (!(await ensureAudio())) return;
+      if (!(await ensureAudio()) || !here.current) return;
       engine.send({ type: 'stopPhrase' });
       try {
         engine.send({ type: 'params', p: engineParams(def, panel, panelCables, wheel) });

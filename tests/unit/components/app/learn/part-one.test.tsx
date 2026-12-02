@@ -98,6 +98,9 @@ vi.mock('@/components/app/synth/keyboard', () => ({
       <button type="button" onPointerDown={() => noteOn(48)} onPointerUp={() => noteOff(48)}>
         Key C3
       </button>
+      <button type="button" onPointerDown={() => noteOn(52)} onPointerUp={() => noteOff(52)}>
+        Key E3
+      </button>
       <button type="button" onClick={() => onHold(true)}>
         Hold on
       </button>
@@ -275,21 +278,47 @@ describe('Part 1', () => {
     expect(Element.prototype.scrollIntoView).toHaveBeenCalled();
   });
 
-  it('plays the keyboard through the engine, and Hold keeps a key down until it goes off', async () => {
+  it('plays the keyboard through the engine', async () => {
     await renderLesson();
     const key = screen.getByRole('button', { name: 'Key C3' });
     fireEvent.pointerDown(key);
     await waitFor(() => expect(sent('noteOn')).toEqual([{ type: 'noteOn', n: 48, v: 0.85 }]));
     expect(engine.resume).toHaveBeenCalled();
     fireEvent.pointerUp(key);
-    expect(sent('noteOff')).toHaveLength(1);
+    expect(sent('noteOff')).toEqual([{ type: 'noteOff', n: 48 }]);
+  });
 
+  it('holds a note started under Hold until a fresh press replaces it, or Hold goes off', async () => {
+    await renderLesson();
+    const c = screen.getByRole('button', { name: 'Key C3' });
+    const e = screen.getByRole('button', { name: 'Key E3' });
+    const offs = () => sent('noteOff').map((m) => (m as unknown as { n: number }).n);
     fireEvent.click(screen.getByRole('button', { name: 'Hold on' }));
-    fireEvent.pointerDown(key);
-    fireEvent.pointerUp(key);
-    expect(sent('noteOff')).toHaveLength(1);
+    fireEvent.pointerDown(c);
+    fireEvent.pointerUp(c);
+    expect(offs()).toEqual([]);
+    // A fresh press, every key up: C goes, E is held.
+    fireEvent.pointerDown(e);
+    fireEvent.pointerUp(e);
+    expect(offs()).toEqual([48]);
     fireEvent.click(screen.getByRole('button', { name: 'Hold off' }));
-    expect(sent('noteOff')).toHaveLength(2);
+    expect(offs()).toEqual([48, 52]);
+  });
+
+  it('stops a note started before Hold when its key comes up, and keeps one still pressed when Hold goes off', async () => {
+    await renderLesson();
+    const c = screen.getByRole('button', { name: 'Key C3' });
+    const offs = () => sent('noteOff').map((m) => (m as unknown as { n: number }).n);
+    fireEvent.pointerDown(c);
+    fireEvent.click(screen.getByRole('button', { name: 'Hold on' }));
+    fireEvent.pointerUp(c);
+    expect(offs()).toEqual([48]);
+
+    fireEvent.pointerDown(c);
+    fireEvent.click(screen.getByRole('button', { name: 'Hold off' }));
+    expect(offs()).toEqual([48]);
+    fireEvent.pointerUp(c);
+    expect(offs()).toEqual([48, 48]);
   });
 
   it('puts a dot on the envelope where the engine’s envelope is', async () => {
