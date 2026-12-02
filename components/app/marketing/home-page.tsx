@@ -49,6 +49,13 @@ const features: { title: string; body: string[]; link: { href: string; label: st
     link: { href: '/synths', label: 'Open a synth' },
   },
   {
+    title: 'Learn how any synth works',
+    body: [
+      'Sound Design Intro teaches the ideas under every patch: what the oscillator, filter and amplifier do, and the names each maker gives them. Every idea has a drawing that changes as you move its controls, and a close-up of where it sits on a real panel.',
+    ],
+    link: { href: '/sound-design-intro', label: 'Start Sound Design Intro' },
+  },
+  {
     title: 'Ask the tutor',
     body: [
       'The tutor knows the panel in front of you. Ask why a patch behaves the way it does, or how to make it darker, and it suggests changes you can apply and undo. Describe a patch and it builds one on this synth, with its own lesson. Under each answer it says where the answer came from, or that it came from what the tutor already knows.',

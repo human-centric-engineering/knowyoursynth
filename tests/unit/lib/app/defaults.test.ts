@@ -398,12 +398,13 @@ const SEAM_DEFAULTS: SeamDefault[] = [
   {
     seam: 'lib/app/public-nav.ts',
     risk: 'a stray non-null list would silently REPLACE the marketing nav',
-    // Know Your Synth fills the header list: pinned to its four links, so a stray change still fails. The footers
+    // Know Your Synth fills the header list: pinned to its five links, so a stray change still fails. The footers
     // stay null.
     assert: () => {
       expect(publicNavItems?.map(({ href, label }) => ({ href, label }))).toEqual([
         { href: '/', label: 'Home' },
         { href: '/explore', label: 'Explore' },
+        { href: '/sound-design-intro', label: 'Sound Design Intro' },
         { href: '/about', label: 'About' },
         { href: '/contact', label: 'Contact' },
       ]);
@@ -414,13 +415,14 @@ const SEAM_DEFAULTS: SeamDefault[] = [
   {
     seam: 'lib/app/protected-nav.ts',
     risk: 'a stray non-null list would silently REPLACE the authenticated nav',
-    // Know Your Synth fills this seam: pinned to its five links, so a stray change still fails.
+    // Know Your Synth fills this seam: pinned to its six links, so a stray change still fails.
     assert: () =>
       expect(
         protectedNavItems?.map(({ href, label, adminOnly }) => ({ href, label, adminOnly }))
       ).toEqual([
         { href: '/dashboard', label: 'My synths', adminOnly: undefined },
         { href: '/explore', label: 'Explore', adminOnly: undefined },
+        { href: '/sound-design-intro', label: 'Sound Design Intro', adminOnly: undefined },
         { href: '/profile', label: 'Profile', adminOnly: undefined },
         { href: '/settings', label: 'Settings', adminOnly: undefined },
         { href: '/admin', label: 'Admin', adminOnly: true },

@@ -1,0 +1,133 @@
+/**
+ * The Sound Design Intro lesson's drawing maths (`f-learn` t-375): the harmonics each wave shape is drawn with, the
+ * low-pass filter's curve, and the envelope over a held note. Each test checks the textbook behaviour the lesson's
+ * copy teaches, so a wrong formula fails here before it draws a wrong picture.
+ *
+ * @see lib/app/learn/illustrate.ts
+ */
+import { describe, expect, it } from 'vitest';
+
+import {
+  cutoffHz,
+  envelopeAt,
+  formatHz,
+  formatSeconds,
+  knobSeconds,
+  lowPassGain,
+  rangeMultiplier,
+  relativeHarmonics,
+  waveAt,
+  waveCoefficients,
+} from '@/lib/app/learn/illustrate';
+
+describe('wave harmonics', () => {
+  it('gives a sawtooth every harmonic, at 1/n', () => {
+    const h = relativeHarmonics(waveCoefficients('saw'));
+    for (const n of [1, 2, 3, 4, 7, 10, 33]) expect(h[n - 1]).toBeCloseTo(1 / n, 9);
+  });
+
+  it('gives a square only the odd harmonics, at 1/n', () => {
+    const h = relativeHarmonics(waveCoefficients('sq'));
+    for (const n of [2, 4, 6, 20]) expect(h[n - 1]).toBe(0);
+    for (const n of [1, 3, 5, 9, 21]) expect(h[n - 1]).toBeCloseTo(1 / n, 9);
+  });
+
+  it('gives a triangle only the odd harmonics, at 1/n², so far fewer to filter', () => {
+    const h = relativeHarmonics(waveCoefficients('tri'));
+    expect(h[1]).toBe(0);
+    expect(h[2]).toBeCloseTo(1 / 9, 9);
+    expect(h[4]).toBeCloseTo(1 / 25, 9);
+  });
+
+  it('takes out every tenth harmonic of a 10% pulse', () => {
+    const h = relativeHarmonics(waveCoefficients('narrow'));
+    expect(h[9]).toBeCloseTo(0, 9);
+    expect(h[19]).toBeCloseTo(0, 9);
+    expect(h[4]).toBeGreaterThan(0.5);
+  });
+
+  it('draws a square as two flat halves', () => {
+    const c = waveCoefficients('sq');
+    expect(waveAt(c, 0.25)).toBeCloseTo(1, 1);
+    expect(waveAt(c, 0.75)).toBeCloseTo(-1, 1);
+  });
+
+  it('silences the harmonics a gain of zero removes', () => {
+    const c = waveCoefficients('saw');
+    // Only the fundamental left: a sine of the sawtooth's first coefficient.
+    expect(waveAt(c, 0.25, (n) => (n === 1 ? 1 : 0))).toBeCloseTo(2 / Math.PI, 9);
+  });
+});
+
+describe('low-pass filter curve', () => {
+  it('passes what is well below the cutoff', () => {
+    expect(lowPassGain(100, 1000, 0)).toBeCloseTo(1, 3);
+  });
+
+  it('falls about 24 dB an octave above the cutoff', () => {
+    const db = (g: number) => 20 * Math.log10(g);
+    const drop = db(lowPassGain(8000, 1000, 0)) - db(lowPassGain(16000, 1000, 0));
+    expect(drop).toBeGreaterThan(23);
+    expect(drop).toBeLessThan(25);
+  });
+
+  it('boosts the cutoff itself as resonance rises', () => {
+    const none = lowPassGain(1000, 1000, 0);
+    const some = lowPassGain(1000, 1000, 5);
+    const lots = lowPassGain(1000, 1000, 10);
+    expect(some).toBeGreaterThan(none);
+    expect(lots).toBeGreaterThan(some);
+    // The boost is at the line, not well below it.
+    expect(lowPassGain(250, 1000, 10)).toBeCloseTo(1, 1);
+  });
+});
+
+describe('envelope', () => {
+  const env = { attack: 0.1, decay: 0.4, sustain: 0.6, release: 0.5 };
+
+  it('rises to full over the attack', () => {
+    expect(envelopeAt(0, env, 10)).toBe(0);
+    expect(envelopeAt(0.05, env, 10)).toBeCloseTo(0.5, 9);
+    expect(envelopeAt(0.1, env, 10)).toBeCloseTo(1, 9);
+  });
+
+  it('reaches the sustain level after attack and decay, and holds it', () => {
+    expect(envelopeAt(0.5, env, 10)).toBeCloseTo(0.6, 1);
+    expect(envelopeAt(5, env, 10)).toBeCloseTo(0.6, 6);
+  });
+
+  it('falls to zero over the release once the key is let go', () => {
+    expect(envelopeAt(2, env, 2)).toBeCloseTo(0.6, 6);
+    expect(envelopeAt(2.25, env, 2)).toBeLessThan(0.6 * 0.2);
+    expect(envelopeAt(2.5, env, 2)).toBeLessThan(0.02);
+  });
+});
+
+describe('knobs and readings', () => {
+  it('spreads envelope times from 2 ms to 10 s', () => {
+    expect(knobSeconds(0)).toBeCloseTo(0.002, 9);
+    expect(knobSeconds(10)).toBeCloseTo(10, 9);
+  });
+
+  it('counts octaves in feet, 8 feet the written note', () => {
+    expect(rangeMultiplier('8')).toBe(1);
+    expect(rangeMultiplier('16')).toBe(0.5);
+    expect(rangeMultiplier('2')).toBe(4);
+  });
+
+  it('moves the cutoff an octave a knob step, and opens it with the envelope amount', () => {
+    expect(cutoffHz(0, 0, 0)).toBe(500);
+    expect(cutoffHz(1, 0, 0)).toBe(1000);
+    expect(cutoffHz(0, 10, 1)).toBe(500 * 32);
+    expect(cutoffHz(5, 10, 1)).toBe(18000);
+  });
+
+  it('reads times and frequencies as people say them', () => {
+    expect(formatSeconds(0.04)).toBe('40 ms');
+    expect(formatSeconds(1.25)).toBe('1.3 s');
+    expect(formatSeconds(12)).toBe('12 s');
+    expect(formatHz(130.81)).toBe('131 Hz');
+    expect(formatHz(2400)).toBe('2.4 kHz');
+    expect(formatHz(16000)).toBe('16 kHz');
+  });
+});
