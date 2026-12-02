@@ -7,11 +7,12 @@
  * not need.
  */
 
-import { CHECKLIST, KNOB_KEYS } from '@/lib/app/learn/lesson';
+import { CHECKLIST, KNOB_KEYS, MORE_KNOB_KEYS } from '@/lib/app/learn/lesson';
 import {
   areasRect,
   controlsFor,
   CROP_IDS,
+  PART_ONE_CROPS,
   type KnobLink,
   type LessonMap,
   type OptionLink,
@@ -66,11 +67,14 @@ export function mapProblems(map: LessonMap, def: SynthDef, maker: string): strin
     if (link.kind === 'knob') knob({ control: link.control, at: [link.off, link.on] }, key);
     else values(link.control, [link.on, link.off], key);
   }
-  for (const key of ['oscLevel', 'lfoRate', 'lfoDepth', 'glide', 'noise'] as const)
-    knob(map.more[key], key);
+  // Part 2's ideas (t-377): every synth the lesson is shown on needs each of them.
+  for (const key of MORE_KNOB_KEYS) knob(map.more[key], key);
+  if (!map.more.keyTrack.length)
+    problems.push('keyTrack: no switch makes the cutoff follow the keys');
   const switches = [map.more.lfoToFilter, ...map.more.keyTrack];
   if (map.more.noiseOn) switches.push(map.more.noiseOn);
   switches.forEach((s) => values(s.control, [s.on, s.off], 'Part 2 switch'));
+  for (const [id, v] of Object.entries(map.more.lfoRoute)) values(id, [v], 'lfoRoute');
 
   for (const [name, panel] of [['base', map.base], ...Object.entries(map.sounds)] as const) {
     const checked = validateSound(def, { values: panel, cables: [] });
@@ -99,7 +103,8 @@ export function mapProblems(map: LessonMap, def: SynthDef, maker: string): strin
     }
   }
 
-  const cropped = new Set(CROP_IDS.flatMap((id) => controlsFor(map, map.crops[id].settings)));
+  // "Show me" is on Part 1's page, so only its close-ups count.
+  const cropped = new Set(PART_ONE_CROPS.flatMap((id) => controlsFor(map, map.crops[id].settings)));
   for (const step of CHECKLIST) {
     if (!map.where[step.id]) problems.push(`checklist ${step.id}: no place on the panel`);
     const first = controlsFor(map, step.settings)[0];

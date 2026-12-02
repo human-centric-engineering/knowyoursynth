@@ -10,7 +10,7 @@
  * Copy is the approved mock-up's (the Hub document `learn-approaching-sound-design-mock-up`).
  */
 
-import type { Phrase } from '@/lib/app/synths/contract';
+import type { Phrase, PhraseNote } from '@/lib/app/synths/contract';
 import {
   cutoffHz,
   knobSeconds,
@@ -40,13 +40,42 @@ export interface LessonSettings {
   /** The Model D's Decay switches: on, the release copies the decay time; off, the note stops dead. */
   filterRelease: boolean;
   loudRelease: boolean;
+  /** Part 2 (t-377): the oscillator's level into the filter, and the noise's, 0–10. */
+  oscLevel: number;
+  noise: number;
+  /** The LFO's speed, how far it moves what it is sent to, and whether it is sent to the filter. */
+  lfoRate: number;
+  lfoDepth: number;
+  lfoToFilter: boolean;
+  /** How long a note takes to slide to the next (portamento), 0–10. */
+  glide: number;
+  /** Full key tracking: the cutoff follows the notes played, an octave an octave. */
+  keyTrack: boolean;
 }
 
 export type SettingKey = keyof LessonSettings;
 
-/** The settings a knob stands for, and the switches. */
-export type KnobKey = Exclude<SettingKey, 'wave' | 'range' | 'filterRelease' | 'loudRelease'>;
+/** Part 1's knob settings: the filter, its envelope and the loudness envelope. */
+export type KnobKey =
+  | 'cutoff'
+  | 'emphasis'
+  | 'amount'
+  | 'filterAttack'
+  | 'filterDecay'
+  | 'filterSustain'
+  | 'loudAttack'
+  | 'loudDecay'
+  | 'loudSustain';
 export type SwitchKey = 'filterRelease' | 'loudRelease';
+/** Part 2's knob settings, each 0–10. */
+export type MoreKnobKey = 'oscLevel' | 'noise' | 'lfoRate' | 'lfoDepth' | 'glide';
+export const MORE_KNOB_KEYS: readonly MoreKnobKey[] = [
+  'oscLevel',
+  'noise',
+  'lfoRate',
+  'lfoDepth',
+  'glide',
+];
 
 export const KNOB_KEYS: readonly KnobKey[] = [
   'cutoff',
@@ -61,7 +90,7 @@ export const KNOB_KEYS: readonly KnobKey[] = [
 ];
 
 /** A knob setting's range in the lesson: the cutoff −5…5, every other knob 0–10. */
-export function knobRange(key: KnobKey): [number, number] {
+export function knobRange(key: KnobKey | MoreKnobKey): [number, number] {
   return key === 'cutoff' ? [-5, 5] : [0, 10];
 }
 
@@ -80,6 +109,13 @@ export const DEFAULT_SETTINGS: LessonSettings = {
   loudSustain: 6.5,
   filterRelease: true,
   loudRelease: true,
+  oscLevel: 8,
+  noise: 0,
+  lfoRate: 4.5,
+  lfoDepth: 0,
+  lfoToFilter: false,
+  glide: 0,
+  keyTrack: false,
 };
 
 /** The names the lesson gives each wave shape. */
@@ -97,9 +133,13 @@ export function noteHz(s: LessonSettings): number {
   return LESSON_NOTE_HZ * rangeMultiplier(s.range);
 }
 
-/** The filter's cutoff with its envelope at `env` (0 closed … 1 fully open). */
+/**
+ * The filter's cutoff with its envelope at `env` (0 closed … 1 fully open), for the lesson's note. With key tracking on
+ * it follows the note's octave from where it sits at 8'.
+ */
 export function lessonCutoffHz(s: LessonSettings, env = 0): number {
-  return cutoffHz(s.cutoff, s.amount, env);
+  const hz = cutoffHz(s.cutoff, s.amount, env);
+  return s.keyTrack ? Math.min(18000, hz * rangeMultiplier(s.range)) : hz;
 }
 
 /** The filter envelope's times and level. */
@@ -253,3 +293,73 @@ export const SOUNDS: LessonSound[] = [
     },
   },
 ];
+
+/**
+ * A setting-up button in Part 2 (t-377): the settings it sets, whether over the lesson's start or over what the panel
+ * has now, and the phrase it plays on them (none for "Back to normal").
+ */
+export interface LessonPreset {
+  over: 'start' | 'now';
+  settings: Partial<LessonSettings>;
+  phrase?: Phrase;
+}
+
+/** Notes one after another, each held for 90% of its length, as the mock-up's phrases play. */
+function legato(notes: [note: number, beats: number][]): Phrase {
+  let at = 0;
+  const steps: PhraseNote[] = [];
+  for (const [note, beats] of notes) {
+    steps.push([Math.round(at * 1000) / 1000, note, Math.round(beats * 0.9 * 1000) / 1000]);
+    at += beats;
+  }
+  return { bpm: 60, loop: false, steps };
+}
+
+/** "Make wind from noise": noise alone through a ringing filter, the LFO slowly sweeping it, a slow swell. */
+export const WIND: LessonPreset = {
+  over: 'start',
+  settings: {
+    oscLevel: 0,
+    noise: 8,
+    emphasis: 7,
+    cutoff: -0.5,
+    amount: 0,
+    lfoToFilter: true,
+    lfoDepth: 4.5,
+    lfoRate: 1.4,
+    loudAttack: 6,
+    loudDecay: 7,
+    loudSustain: 10,
+  },
+  phrase: legato([[48, 4.5]]),
+};
+
+/**
+ * "Try it", the filter's own voice: the oscillator off, the contour off, Emphasis full so the filter rings, key
+ * tracking on so the ring plays in tune, a touch of noise and glide.
+ */
+export const SING: LessonPreset = {
+  over: 'now',
+  settings: {
+    oscLevel: 0,
+    noise: 1,
+    amount: 0,
+    cutoff: 0,
+    emphasis: 10,
+    keyTrack: true,
+    glide: 2.5,
+    loudAttack: 0.5,
+    loudSustain: 10,
+    loudRelease: true,
+    loudDecay: 4.5,
+  },
+  phrase: legato([
+    [48, 0.9],
+    [52, 0.5],
+    [55, 0.5],
+    [60, 1.6],
+  ]),
+};
+
+/** "Back to normal": the lesson's start. */
+export const BACK_TO_START: LessonPreset = { over: 'start', settings: {} };

@@ -17,8 +17,10 @@ import {
   DEFAULT_SETTINGS,
   KNOB_KEYS,
   knobRange,
+  MORE_KNOB_KEYS,
   type KnobKey,
   type LessonSettings,
+  type MoreKnobKey,
   type SettingKey,
   type SoundId,
   type SwitchKey,
@@ -68,8 +70,10 @@ export interface SwitchLink {
   off: ControlValue;
 }
 
-/** The close-ups each chapter shows. */
-export const CROP_IDS = ['oscbank', 'filter', 'contours', 'loudness'] as const;
+/** The close-ups each chapter shows: Part 1's, then Part 2's (t-377). */
+export const PART_ONE_CROPS = ['oscbank', 'filter', 'contours', 'loudness'] as const;
+export const PART_TWO_CROPS = ['mixer', 'controllers', 'voice'] as const;
+export const CROP_IDS = [...PART_ONE_CROPS, ...PART_TWO_CROPS] as const;
 export type CropId = (typeof CROP_IDS)[number];
 
 export interface CropSpec {
@@ -90,18 +94,21 @@ export interface LessonMap {
   knobs: Record<KnobKey, KnobLink>;
   release: Record<SwitchKey, ReleaseLink>;
   /**
-   * The ideas Part 2 (t-377) uses: the LFO, sending it to the filter, glide, key tracking and noise. Here so the map's
-   * shape is settled with the first synth; nothing in Part 1 reads them.
+   * Part 2's ideas (t-377): the oscillator's and the noise's levels, the LFO and sending it to the filter, glide and
+   * key tracking.
    */
-  more: {
-    oscLevel: KnobLink;
-    lfoRate: KnobLink;
-    lfoDepth: KnobLink;
-    lfoToFilter: SwitchLink;
-    glide: KnobLink;
-    keyTrack: SwitchLink[];
-    noise: KnobLink;
+  more: Record<MoreKnobKey, KnobLink> & {
+    /** A switch that lets the noise into the mixer, where the synth has one: on whenever its level is above 0. */
     noiseOn?: SwitchLink;
+    /** The switch that sends the modulation to the filter. */
+    lfoToFilter: SwitchLink;
+    /**
+     * What else makes that modulation the LFO, set with the switch: on the Model D, MOD MIX fully right with the LFO
+     * as its right source. Empty on a synth whose LFO has a filter route of its own.
+     */
+    lfoRoute: ControlValues;
+    /** The switches that together make the cutoff follow the keyboard fully. */
+    keyTrack: SwitchLink[];
   };
   /** The panel the lesson starts from, over the synth's Default patch: one oscillator heard, the lesson's start. */
   base: ControlValues;
@@ -117,14 +124,14 @@ export interface LessonMap {
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
 /** A lesson knob value as the control's value. */
-export function knobToPanel(key: KnobKey, link: KnobLink, v: number): number {
+export function knobToPanel(key: KnobKey | MoreKnobKey, link: KnobLink, v: number): number {
   const [lo, hi] = knobRange(key);
   const t = clamp((v - lo) / (hi - lo), 0, 1);
   return link.at[0] + t * (link.at[1] - link.at[0]);
 }
 
 /** A control's value as the lesson's knob value, to one decimal place as the lesson's sliders step. */
-export function knobFromPanel(key: KnobKey, link: KnobLink, v: number): number {
+export function knobFromPanel(key: KnobKey | MoreKnobKey, link: KnobLink, v: number): number {
   const [lo, hi] = knobRange(key);
   const span = link.at[1] - link.at[0];
   const t = span === 0 ? 0 : clamp((v - link.at[0]) / span, 0, 1);
@@ -158,6 +165,19 @@ export function toPanel(map: LessonMap, patch: Partial<LessonSettings>): Control
     const v = patch[key];
     if (v !== undefined) out[map.release[key].control] = releaseToPanel(map.release[key], v);
   }
+  const { more } = map;
+  for (const key of MORE_KNOB_KEYS) {
+    const v = patch[key];
+    if (v !== undefined) out[more[key].control] = knobToPanel(key, more[key], v);
+  }
+  if (patch.noise !== undefined && more.noiseOn)
+    out[more.noiseOn.control] = patch.noise > 0 ? more.noiseOn.on : more.noiseOn.off;
+  if (patch.lfoToFilter !== undefined) {
+    if (patch.lfoToFilter) Object.assign(out, more.lfoRoute);
+    out[more.lfoToFilter.control] = patch.lfoToFilter ? more.lfoToFilter.on : more.lfoToFilter.off;
+  }
+  if (patch.keyTrack !== undefined)
+    for (const sw of more.keyTrack) out[sw.control] = patch.keyTrack ? sw.on : sw.off;
   return out;
 }
 
@@ -189,21 +209,49 @@ export function fromPanel(
     const link = map.release[key];
     if (link.control in values) s[key] = releaseFromPanel(link, values[link.control]);
   }
+  const { more } = map;
+  for (const key of MORE_KNOB_KEYS) {
+    const v = values[more[key].control];
+    if (typeof v === 'number') s[key] = knobFromPanel(key, more[key], v);
+  }
+  // Noise switched out of the mixer is no noise, whatever its level.
+  if (more.noiseOn && values[more.noiseOn.control] === more.noiseOn.off) s.noise = 0;
+  if (more.lfoToFilter.control in values)
+    s.lfoToFilter = values[more.lfoToFilter.control] === more.lfoToFilter.on;
+  if (more.keyTrack.some((sw) => sw.control in values))
+    s.keyTrack = more.keyTrack.every((sw) => values[sw.control] === sw.on);
   return s;
+}
+
+/** The controls one setting stands for, the one it is turned on first. */
+function settingControls(map: LessonMap, key: SettingKey): string[] {
+  const { more } = map;
+  switch (key) {
+    case 'wave':
+    case 'range':
+      return [map[key].control];
+    case 'filterRelease':
+    case 'loudRelease':
+      return [map.release[key].control];
+    case 'noise':
+      return more.noiseOn ? [more.noise.control, more.noiseOn.control] : [more.noise.control];
+    case 'lfoToFilter':
+      return [more.lfoToFilter.control, ...Object.keys(more.lfoRoute)];
+    case 'keyTrack':
+      return more.keyTrack.map((sw) => sw.control);
+    case 'oscLevel':
+    case 'lfoRate':
+    case 'lfoDepth':
+    case 'glide':
+      return [more[key].control];
+    default:
+      return [map.knobs[key].control];
+  }
 }
 
 /** The controls the given settings stand for, in order, each once. */
 export function controlsFor(map: LessonMap, keys: readonly SettingKey[]): string[] {
-  const ids = keys.map((key) =>
-    key === 'wave'
-      ? map.wave.control
-      : key === 'range'
-        ? map.range.control
-        : key === 'filterRelease' || key === 'loudRelease'
-          ? map.release[key].control
-          : map.knobs[key].control
-  );
-  return [...new Set(ids)];
+  return [...new Set(keys.flatMap((key) => settingControls(map, key)))];
 }
 
 /** A sound's panel values: the lesson's start with the sound's own over it. */

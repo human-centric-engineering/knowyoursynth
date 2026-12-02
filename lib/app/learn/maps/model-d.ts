@@ -8,14 +8,27 @@ import type { LessonMap } from '@/lib/app/learn/lesson-map';
  * The sounds are the approved mock-up's settings (`learn-approaching-sound-design-mock-up`), on Oscillator 1 alone.
  */
 
-/** Every sound starts from this: Oscillator 1 alone at 8 into the filter, nothing moving, no glide, no key tracking. */
+/**
+ * The LFO as the modulation: MOD MIX fully right, where its right source is, with the LFO as that source, its wave a
+ * triangle for a smooth sweep. With MOD DEPTH at 0 and both modulation switches off it moves nothing.
+ */
+const LFO_ROUTE = { 'mod.mix': 10, 'mod.srcB': 'lfo', 'lfo.shape': 'tri' };
+
+/**
+ * Every sound starts from this: Oscillator 1 alone at 8 into the filter, nothing moving, no glide, no key tracking.
+ * The LFO is already the modulation source at a middling rate, so Part 2's FILTER MODULATION switch on the panel does
+ * what the lesson says.
+ */
 const QUIET = {
   'mix.osc1': 8,
   'mix.osc1On': true,
   'mix.osc2On': false,
   'mix.osc3On': false,
+  'mix.noise': 0,
   'mix.noiseOn': false,
   'mix.extOn': false,
+  ...LFO_ROUTE,
+  'lfo.rate': 4.5,
   'mod.toFilter': false,
   'mod.toOsc': false,
   'mod.depth': 0,
@@ -55,6 +68,7 @@ export const modelDMap: LessonMap = {
     lfoRate: { control: 'lfo.rate', at: [0, 10] },
     lfoDepth: { control: 'mod.depth', at: [0, 10] },
     lfoToFilter: { control: 'mod.toFilter', on: true, off: false },
+    lfoRoute: LFO_ROUTE,
     glide: { control: 'ctl.glide', at: [0, 10] },
     keyTrack: [
       { control: 'filter.kbd1', on: true, off: false },
@@ -190,6 +204,23 @@ export const modelDMap: LessonMap = {
       rect: { x: 1250, y: 420, w: 465, h: 270 },
       settings: ['loudAttack', 'loudDecay', 'loudSustain'],
       caption: 'The loudness contour is the Model D’s amplifier envelope.',
+    },
+    mixer: {
+      areas: ['mixer'],
+      settings: ['oscLevel', 'noise'],
+      caption:
+        'The mixer: a volume and a rocker for each oscillator, the external input and noise.',
+    },
+    controllers: {
+      areas: ['controllers'],
+      settings: ['lfoRate', 'lfoDepth', 'glide', 'lfoToFilter'],
+      caption: 'The controllers column holds the LFO, MOD MIX, MOD DEPTH and GLIDE.',
+    },
+    voice: {
+      areas: ['switches', 'filter'],
+      rect: { x: 1250, y: 112, w: 465, h: 300 },
+      settings: ['keyTrack', 'emphasis', 'cutoff', 'amount'],
+      caption: 'KEYBOARD CONTROL 1 and 2 are the blue rockers left of the filter knobs.',
     },
   },
   where: {

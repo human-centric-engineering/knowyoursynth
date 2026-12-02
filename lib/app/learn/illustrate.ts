@@ -200,6 +200,17 @@ export function cutoffHz(knob: number, amount: number, env: number): number {
   return Math.min(18000, 500 * 2 ** knob * 2 ** ((amount / 10) * 5 * env));
 }
 
+/** An LFO's rate knob (0–10) as Hz: 0.2 Hz at 0, a slow sweep, up to about 26 Hz at 10, a growl. */
+export function lfoHz(knob: number): number {
+  return 0.2 * 2 ** ((knob / 10) * 7);
+}
+
+/** A triangle wave at `phase` (in cycles): −1 at the start of each cycle, 1 halfway. */
+export function triangleAt(phase: number): number {
+  const p = phase - Math.floor(phase);
+  return 1 - 4 * Math.abs(p - 0.5);
+}
+
 /** A time to read: "40 ms", "1.2 s", "12 s". */
 export function formatSeconds(t: number): string {
   if (t < 1) return `${Math.round(t * 1000)} ms`;

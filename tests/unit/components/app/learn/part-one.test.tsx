@@ -9,6 +9,7 @@
  * chunk loader: what is under test is the lesson's wiring between them.
  *
  * @see components/app/learn/part-one.tsx
+ * @see components/app/learn/lesson-page.tsx
  * @see components/app/learn/live-panel.tsx
  * @see components/app/learn/use-lesson-engine.ts
  */
@@ -115,7 +116,7 @@ vi.mock('@/components/app/synth/keyboard', () => ({
   ),
 }));
 
-import { PartOne, type LessonSynth } from '@/components/app/learn/part-one';
+import { LessonPage, type LessonSynth } from '@/components/app/learn/lesson-page';
 import { SoundDesignLesson } from '@/components/app/learn/sound-design-lesson';
 import { highlightStore, meterStore } from '@/components/app/synth/stores';
 import { modelDMap } from '@/lib/app/learn/maps/model-d';
@@ -164,7 +165,9 @@ beforeEach(() => {
 afterEach(cleanup);
 
 async function renderLesson(onPick = vi.fn(), synths = [MODEL_D]) {
-  const view = render(<PartOne synth={MODEL_D} synths={synths} onPick={onPick} map={modelDMap} />);
+  const view = render(
+    <LessonPage part={1} synth={MODEL_D} synths={synths} onPick={onPick} map={modelDMap} />
+  );
   await screen.findByText('Turn the panel’s cutoff to 3');
   return view;
 }
@@ -483,7 +486,9 @@ describe('before and without the panel', () => {
   it('shows the drawings while the panel loads, and says so when it cannot', async () => {
     let arrive: (d: typeof def) => void = () => undefined;
     loadSynthDef.mockImplementation(() => new Promise((r) => (arrive = r)));
-    render(<PartOne synth={MODEL_D} synths={[MODEL_D]} onPick={vi.fn()} map={modelDMap} />);
+    render(
+      <LessonPage part={1} synth={MODEL_D} synths={[MODEL_D]} onPick={vi.fn()} map={modelDMap} />
+    );
     expect(screen.getByText('Loading the Behringer Model D panel…')).toBeInTheDocument();
     for (const b of screen.getAllByRole('button', { name: 'Load and play' }))
       expect(b).toBeDisabled();
@@ -493,7 +498,9 @@ describe('before and without the panel', () => {
     cleanup();
 
     loadSynthDef.mockImplementation(() => Promise.reject(new Error('chunk lost')));
-    render(<PartOne synth={MODEL_D} synths={[MODEL_D]} onPick={vi.fn()} map={modelDMap} />);
+    render(
+      <LessonPage part={1} synth={MODEL_D} synths={[MODEL_D]} onPick={vi.fn()} map={modelDMap} />
+    );
     expect(
       await screen.findByText(/The Behringer Model D panel could not be loaded\./)
     ).toBeInTheDocument();
@@ -502,17 +509,19 @@ describe('before and without the panel', () => {
     cleanup();
 
     loadSynthDef.mockImplementation(() => null);
-    render(<PartOne synth={MODEL_D} synths={[MODEL_D]} onPick={vi.fn()} map={modelDMap} />);
+    render(
+      <LessonPage part={1} synth={MODEL_D} synths={[MODEL_D]} onPick={vi.fn()} map={modelDMap} />
+    );
     expect(
       await screen.findByText(/The Behringer Model D panel could not be loaded\./)
     ).toBeInTheDocument();
   });
 
   it('opens on the first synth with a map, and shows nothing with none', async () => {
-    render(<SoundDesignLesson synths={[MODEL_D]} />);
+    render(<SoundDesignLesson synths={[MODEL_D]} part={1} />);
     expect(await screen.findByText('Turn the panel’s cutoff to 3')).toBeInTheDocument();
     cleanup();
-    const { container } = render(<SoundDesignLesson synths={[]} />);
+    const { container } = render(<SoundDesignLesson synths={[]} part={1} />);
     expect(container).toBeEmptyDOMElement();
   });
 });

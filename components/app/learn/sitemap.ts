@@ -13,5 +13,10 @@ export function learnSitemapPaths(): SitemapPath[] {
       priority: 0.6,
       changeFrequency: 'monthly',
     },
+    {
+      path: '/sound-design-intro/approaching-sound-design/going-further',
+      priority: 0.6,
+      changeFrequency: 'monthly',
+    },
   ];
 }
