@@ -467,7 +467,15 @@
   color: var(--kys-muted);
 }
 .kys-learn .flash {
-  animation: kys-learn-flash 1.4s ease-out 2;
+  animation: kys-learn-flash 1.4s ease-out 2 forwards;
+}
+@keyframes kys-learn-flash-still {
+  0% {
+    stroke-opacity: 1;
+  }
+  100% {
+    stroke-opacity: 0;
+  }
 }
 @keyframes kys-learn-flash {
   0% {
@@ -759,7 +767,8 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .kys-learn .flash {
-    animation: none;
+    /* No pulse: the ring shows, still, then goes. */
+    animation: kys-learn-flash-still 2.8s steps(1, end) forwards;
   }
   .kys-learn .st,
   .kys-learn .lessons a {

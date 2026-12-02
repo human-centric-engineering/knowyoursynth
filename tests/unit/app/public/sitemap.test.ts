@@ -1,5 +1,5 @@
 /**
- * The sitemap: the platform's public pages, then the databank's, then Explore and the published sounds.
+ * The sitemap: the platform's public pages, then the databank's, Explore and the published sounds, then the lessons.
  *
  * @see app/sitemap.ts
  */
@@ -29,7 +29,7 @@ describe('sitemap', () => {
     expect(dynamic).toBe('force-dynamic');
   });
 
-  it("lists the site's pages, then the databank's, then the sharing ones, as absolute URLs", async () => {
+  it("lists the site's pages, then the databank's, the sharing ones and the lessons, as absolute URLs", async () => {
     vi.stubEnv('NEXT_PUBLIC_APP_URL', 'https://example.test');
     const entries = await sitemap();
     const base = 'https://example.test';
@@ -43,8 +43,10 @@ describe('sitemap', () => {
       `${base}/bank/artists/kraftwerk`,
       `${base}/explore`,
       `${base}/synths/model-d/s/abcdefghjk`,
+      `${base}/sound-design-intro`,
+      `${base}/sound-design-intro/approaching-sound-design`,
     ]);
-    expect(entries.at(-1)).toMatchObject({ priority: 0.4, changeFrequency: 'monthly' });
+    expect(entries.at(-3)).toMatchObject({ priority: 0.4, changeFrequency: 'monthly' });
   });
 
   it('falls back to localhost when the app URL is not set', async () => {

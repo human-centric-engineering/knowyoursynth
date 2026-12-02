@@ -58,7 +58,10 @@ function Figure({
   );
 }
 
-/** `cycles` of the wave as a path in the box, scaled to its own unfiltered peak so filtering visibly shrinks it. */
+/**
+ * `cycles` of the wave as a path in the box, scaled to its own unfiltered peak so filtering visibly shrinks it. When
+ * Emphasis lifts the filtered wave above that peak, it is scaled to its own peak instead, so it stays in the box.
+ */
 function wavePath(
   c: WaveCoefficients,
   box: { x: number; y: number; w: number; h: number },
@@ -73,6 +76,7 @@ function wavePath(
     ref = Math.max(ref, Math.abs(waveAt(c, t)));
     ys.push(waveAt(c, t, gain));
   }
+  for (const y of ys) ref = Math.max(ref, Math.abs(y));
   return (
     'M' +
     ys
@@ -128,7 +132,7 @@ function Harmonics({
     const f = fundamental * (i + 1);
     if (f > F_MAX || a < 1e-4) return;
     const x = xOf(f) - bw / 2;
-    const raw = barHeight(a) * h;
+    const raw = Math.min(h, barHeight(a) * h);
     bars.push(
       <rect
         key={`r${i}`}
@@ -141,7 +145,7 @@ function Harmonics({
       />
     );
     if (filter) {
-      const v = barHeight(a * lowPassGain(f, filter.cutoff, filter.resonance)) * h;
+      const v = Math.min(h, barHeight(a * lowPassGain(f, filter.cutoff, filter.resonance)) * h);
       bars.push(
         <rect key={`f${i}`} x={x} y={y0 + h - v} width={bw} height={v} fill="var(--filter)" />
       );

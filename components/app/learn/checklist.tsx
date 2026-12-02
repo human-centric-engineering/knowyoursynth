@@ -10,13 +10,22 @@ import { useLocalStorage } from '@/lib/hooks/use-local-storage';
 
 export const CHECKLIST_STORAGE_KEY = 'kys.learn.first-look.v1';
 
+/** The known step ids in what was stored; anything else this browser holds under the key counts as nothing ticked. */
+function tickedSteps(stored: unknown): string[] {
+  if (!Array.isArray(stored)) return [];
+  return stored.filter(
+    (id): id is string => typeof id === 'string' && CHECKLIST.some((s) => s.id === id)
+  );
+}
+
 export function Checklist({ onShow }: { onShow: (step: ChecklistStep) => void }) {
-  const [ticked, setTicked] = useLocalStorage<string[]>(CHECKLIST_STORAGE_KEY, []);
-  const done = new Set(ticked.filter((id) => CHECKLIST.some((s) => s.id === id)));
+  const [ticked, setTicked] = useLocalStorage<unknown>(CHECKLIST_STORAGE_KEY, []);
+  const done = new Set(tickedSteps(ticked));
   const toggle = (id: string, on: boolean) =>
-    setTicked((prev) =>
-      on ? [...prev.filter((x) => x !== id), id] : prev.filter((x) => x !== id)
-    );
+    setTicked((prev: unknown) => {
+      const kept = tickedSteps(prev).filter((x) => x !== id);
+      return on ? [...kept, id] : kept;
+    });
   return (
     <>
       <div

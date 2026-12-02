@@ -74,7 +74,7 @@ async function renderLesson() {
 describe('lessonPanel', () => {
   it('draws the panel in its catalogue design and sends only the controls the lesson marks', async () => {
     const panel = await lessonPanel(def);
-    expect(drawHeroPanel).toHaveBeenCalledWith(def, 'faithful');
+    expect(drawHeroPanel).toHaveBeenCalledWith(def, 'faithful', 'Sound design lesson');
     expect(panel.svg).toBe('<rect id="face" width="2000" height="716"/>');
     const wave = panel.controls.find((c) => c.id === 'osc1.wave');
     expect(wave?.r).toBe(38);
@@ -90,7 +90,7 @@ describe('lessonPanel', () => {
     getListedSynthDesign.mockResolvedValue(null);
     drawHeroPanel.mockResolvedValue(null);
     const panel = await lessonPanel(def);
-    expect(drawHeroPanel).toHaveBeenCalledWith(def, 'neutral');
+    expect(drawHeroPanel).toHaveBeenCalledWith(def, 'neutral', 'Sound design lesson');
     expect(panel.svg).toBe('');
   });
 });

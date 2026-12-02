@@ -37,6 +37,31 @@ describe('first-look checklist', () => {
     ]);
   });
 
+  it('treats a stored value that is not a list of steps as nothing ticked, and can still tick', async () => {
+    const user = userEvent.setup();
+    window.localStorage.setItem(CHECKLIST_STORAGE_KEY, JSON.stringify({ stages: true }));
+    render(<Checklist onShow={() => {}} />);
+    expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '0');
+    await user.click(screen.getByRole('checkbox', { name: /Spot the three stages/ }));
+    expect(JSON.parse(window.localStorage.getItem(CHECKLIST_STORAGE_KEY) ?? '[]')).toEqual([
+      'stages',
+    ]);
+  });
+
+  it('drops ids it does not know when it saves', async () => {
+    const user = userEvent.setup();
+    window.localStorage.setItem(CHECKLIST_STORAGE_KEY, JSON.stringify(['gone', 7, 'octave']));
+    render(<Checklist onShow={() => {}} />);
+    await waitFor(() =>
+      expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '1')
+    );
+    await user.click(screen.getByRole('checkbox', { name: /Spot the three stages/ }));
+    expect(JSON.parse(window.localStorage.getItem(CHECKLIST_STORAGE_KEY) ?? '[]')).toEqual([
+      'octave',
+      'stages',
+    ]);
+  });
+
   it('forgets a tick taken off', async () => {
     const user = userEvent.setup();
     window.localStorage.setItem(CHECKLIST_STORAGE_KEY, JSON.stringify(['octave', 'waves']));

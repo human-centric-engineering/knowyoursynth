@@ -26,7 +26,7 @@ function innerSvg(svg: string): string {
 /** A synth the catalogue does not list is drawn neutral: its maker’s marks are shown only where approved. */
 export async function lessonPanel(def: AppSynthDef): Promise<LessonPanel> {
   const design = (await getListedSynthDesign(def.id)) ?? 'neutral';
-  const drawn = await drawHeroPanel(def, design);
+  const drawn = await drawHeroPanel(def, design, 'Sound design lesson');
   const named = new Set(NAMED_CONTROLS);
   const controls: LessonControl[] = def.controls
     .filter((c) => named.has(c.id))
