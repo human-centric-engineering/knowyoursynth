@@ -42,8 +42,11 @@ export interface LessonEngine {
   ensureAudio: () => Promise<boolean>;
   noteOn: (n: number, v?: number) => void;
   noteOff: (n: number) => void;
-  /** Play `phrase` on the panel as it is once sound has started (a sound just loaded, or what was changed since). */
-  play: (phrase: Phrase) => Promise<void>;
+  /**
+   * Play `phrase` on `panel` (a sound just loaded) once sound has started, or on the lesson's panel as it is then if it
+   * has changed since the call.
+   */
+  play: (phrase: Phrase, panel: { values: ControlValues; cables: PatchCable[] }) => Promise<void>;
 }
 
 export function useLessonEngine(
@@ -129,15 +132,17 @@ export function useLessonEngine(
   );
 
   /**
-   * Once sound has started, set the voice to the panel as it is then and play `phrase` on it. As it is then, not as it
-   * was when asked: a knob turned while sound was starting is what the reader sees, so it is what they hear.
+   * Once sound has started, set the voice and play `phrase` on it. The voice is `panel`, the sound just loaded, unless
+   * the lesson has rendered since the call: then it is the panel as it is now, which holds the sound and any knob
+   * turned while sound was starting, since that is what the reader sees.
    */
   const play = useCallback(
-    async (phrase: Phrase) => {
+    async (phrase: Phrase, panel: { values: ControlValues; cables: PatchCable[] }) => {
       if (!engine || !def) return;
+      const asked = latest.current;
       if (!(await ensureAudio()) || !here.current) return;
       engine.send({ type: 'stopPhrase' });
-      const now = latest.current;
+      const now = latest.current === asked ? { ...panel, wheel: asked.wheel } : latest.current;
       try {
         engine.send({ type: 'params', p: engineParams(def, now.values, now.cables, now.wheel) });
       } catch {

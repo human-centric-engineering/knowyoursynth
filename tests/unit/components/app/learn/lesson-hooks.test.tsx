@@ -72,7 +72,9 @@ describe('useLessonEngine', () => {
   it('plays nothing before the synth is here', async () => {
     const { result } = renderHook(() => useLessonEngine(null, {}, [], 0));
     act(() => result.current.noteOn(60));
-    await act(() => result.current.play({ bpm: 60, loop: false, steps: [] }));
+    await act(() =>
+      result.current.play({ bpm: 60, loop: false, steps: [] }, { values: {}, cables: [] })
+    );
     expect(engine.send).not.toHaveBeenCalled();
     expect(result.current.audio).toBe('off');
   });
@@ -118,7 +120,10 @@ describe('useLessonEngine', () => {
     const { result, unmount } = renderHook(() => useLessonEngine(modelD, modelD.init, [], 0));
     let playing: Promise<void> = Promise.resolve();
     act(() => {
-      playing = result.current.play({ bpm: 60, loop: false, steps: [[0, 48, 1]] });
+      playing = result.current.play(
+        { bpm: 60, loop: false, steps: [[0, 48, 1]] },
+        { values: modelD.init, cables: [] }
+      );
     });
     unmount();
     await act(async () => {

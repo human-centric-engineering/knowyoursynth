@@ -81,8 +81,12 @@ export function LivePanel({
   const keyOff = useCallback(
     (n: number) => {
       const presses = down.current.get(n) ?? 0;
-      if (presses > 1) down.current.set(n, presses - 1);
-      else down.current.delete(n);
+      // Another input still pressing this note keeps it sounding.
+      if (presses > 1) {
+        down.current.set(n, presses - 1);
+        return;
+      }
+      down.current.delete(n);
       if (hold && held.current.has(n)) return;
       noteOff(n);
     },
@@ -96,6 +100,8 @@ export function LivePanel({
       });
       held.current.clear();
     }
+    // Hold starts clean: a release that never arrived does not keep it from replacing what it holds.
+    down.current.clear();
     setHold(h);
   };
   const face = def ? faceView(def) : null;

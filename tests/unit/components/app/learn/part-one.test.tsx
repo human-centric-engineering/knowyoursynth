@@ -252,6 +252,9 @@ describe('Part 1', () => {
     expect(bass).toHaveClass('on');
     expect(screen.getByLabelText('Panel cutoff')).toHaveTextContent('-1.6');
     await waitFor(() => expect(sent('phrase')).toHaveLength(1));
+    // The phrase's voice is the bass, sent just before it.
+    const params = sent('params') as unknown as { p: unknown }[];
+    expect(params.at(-1)?.p).toEqual(params.at(-2)?.p);
     expect(engine.resume).toHaveBeenCalled();
     // The voice is set to the sound before its phrase starts.
     const types = engine.send.mock.calls.map(([m]) => (m as { type: string }).type);
@@ -307,6 +310,19 @@ describe('Part 1', () => {
     expect(offs()).toEqual([48]);
     fireEvent.click(screen.getByRole('button', { name: 'Hold off' }));
     expect(offs()).toEqual([48, 52]);
+  });
+
+  it('keeps a note sounding while another input still holds it', async () => {
+    await renderLesson();
+    const offs = () => sent('noteOff').map((m) => (m as unknown as { n: number }).n);
+    const key = screen.getByRole('button', { name: 'Key C3' });
+    fireEvent.pointerDown(key);
+    // The panel's own key plate is the same note in the stub: C3 is 48, the plate 60, so use C3 twice.
+    fireEvent.pointerDown(key);
+    fireEvent.pointerUp(key);
+    expect(offs()).toEqual([]);
+    fireEvent.pointerUp(key);
+    expect(offs()).toEqual([48]);
   });
 
   it('stops a note started before Hold when its key comes up, and keeps one still pressed when Hold goes off', async () => {
@@ -469,6 +485,8 @@ describe('before and without the panel', () => {
     loadSynthDef.mockImplementation(() => new Promise((r) => (arrive = r)));
     render(<PartOne synth={MODEL_D} synths={[MODEL_D]} onPick={vi.fn()} map={modelDMap} />);
     expect(screen.getByText('Loading the Behringer Model D panel…')).toBeInTheDocument();
+    for (const b of screen.getAllByRole('button', { name: 'Load and play' }))
+      expect(b).toBeDisabled();
     expect(screen.getByText('cutoff 707 Hz')).toBeInTheDocument();
     await act(async () => arrive(def));
     expect(await screen.findByText('Turn the panel’s cutoff to 3')).toBeInTheDocument();

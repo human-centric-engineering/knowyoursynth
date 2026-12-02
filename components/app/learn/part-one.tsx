@@ -184,7 +184,10 @@ export function PartOne({ synth, synths, onPick, map }: PartOneProps) {
     setOwn(next);
     setOwnCables(null);
     setLoaded(sd.id);
-    void sound.play(sd.phrase);
+    void sound.play(sd.phrase, {
+      values: { ...start?.values, ...next },
+      cables: start?.cables ?? [],
+    });
   };
 
   const [flash, setFlash] = useState<{ ids: string[]; n: number }>({ ids: [], n: 0 });
@@ -785,7 +788,12 @@ export function PartOne({ synth, synths, onPick, map }: PartOneProps) {
                     </li>
                   </ul>
                   <div className="acts">
-                    <button type="button" className="play" onClick={() => load(sound)}>
+                    <button
+                      type="button"
+                      className="play"
+                      disabled={!def}
+                      onClick={() => load(sound)}
+                    >
                       Load and play
                     </button>
                   </div>
