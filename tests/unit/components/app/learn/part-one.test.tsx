@@ -92,6 +92,13 @@ describe('lessonPanel', () => {
     expect(drawHeroPanel).toHaveBeenCalledWith(def, 'neutral', 'Sound design lesson');
     expect(panel.svg).toBe('');
   });
+
+  it('draws neutral and still serves the lesson when the design cannot be read', async () => {
+    getListedSynthDesign.mockRejectedValue(new Error('database down'));
+    const panel = await lessonPanel(def);
+    expect(drawHeroPanel).toHaveBeenCalledWith(def, 'neutral', 'Sound design lesson');
+    expect(panel.svg).toContain('id="face"');
+  });
 });
 
 describe('Part 1', () => {

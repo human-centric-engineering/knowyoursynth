@@ -2,6 +2,7 @@ import { drawHeroPanel } from '@/components/app/marketing/hero-panel';
 import type { LessonControl } from '@/components/app/learn/panel-crop';
 import { getListedSynthDesign } from '@/lib/app/catalogue/read';
 import { NAMED_CONTROLS } from '@/lib/app/learn/model-d';
+import { logger } from '@/lib/logging';
 import type { AppSynthDef } from '@/lib/app/synths/defs';
 
 /**
@@ -23,9 +24,18 @@ function innerSvg(svg: string): string {
   return start >= 0 && end > start ? svg.slice(start + 1, end) : '';
 }
 
-/** A synth the catalogue does not list is drawn neutral: its maker’s marks are shown only where approved. */
+/**
+ * A synth the catalogue does not list is drawn neutral: its maker’s marks are shown only where approved. So is one whose
+ * design could not be read (logged): the lesson needs nothing else from the tables, so it is still served.
+ */
 export async function lessonPanel(def: AppSynthDef): Promise<LessonPanel> {
-  const design = (await getListedSynthDesign(def.id)) ?? 'neutral';
+  const design =
+    (await getListedSynthDesign(def.id).catch((err: unknown) => {
+      logger.error('Sound design lesson: the panel design could not be read, drawn neutral', err, {
+        synthId: def.id,
+      });
+      return null;
+    })) ?? 'neutral';
   const drawn = await drawHeroPanel(def, design, 'Sound design lesson');
   const named = new Set(NAMED_CONTROLS);
   const controls: LessonControl[] = def.controls

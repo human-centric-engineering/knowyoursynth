@@ -396,7 +396,8 @@ export function envelopeTimes(env: Adsr, releaseOn: boolean): string {
 export function NoteFigure({ s }: { s: LessonSettings }) {
   const fe = filterEnvelope(s);
   const ae = loudEnvelope(s);
-  const hold = Math.max(0.6, (ae.attack + ae.decay) * 0.9, (fe.attack + fe.decay) * 0.6);
+  // Held past the loudness attack and decay, so the sustain shows.
+  const hold = Math.max(0.6, ae.attack + ae.decay + 0.3, (fe.attack + fe.decay) * 0.6);
   const T = hold + Math.max(ae.release, 0.08) * 1.1;
   return (
     <Figure label="One held note: loudness as its outline, the filter as its colour">

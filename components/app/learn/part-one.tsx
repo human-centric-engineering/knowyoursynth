@@ -138,9 +138,12 @@ export function PartOne({ synthName, controls, words }: PartOneProps) {
       CROP_IDS[c].includes(step.controls[0])
     );
     if (target)
-      document
-        .getElementById(`crop-${target}`)
-        ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      document.getElementById(`crop-${target}`)?.scrollIntoView({
+        behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+          ? 'auto'
+          : 'smooth',
+        block: 'center',
+      });
     setFlash((f) => ({ ids: step.controls, n: f.n + 1 }));
   };
 

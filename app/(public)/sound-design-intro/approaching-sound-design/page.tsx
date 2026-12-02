@@ -13,7 +13,7 @@ import { getSynthDef } from '@/lib/app/synths/defs';
 
 /**
  * `/sound-design-intro/approaching-sound-design`: Part 1 of the first lesson (`f-learn` t-375), drawn on the Model
- * D. The panel is drawn here on the server and put in the page once; the lesson, a client component, is handed only
+ * D. The panel is drawn here on the server and rendered by a server component; the lesson, a client component, is handed only
  * the controls the close-ups mark.
  */
 
