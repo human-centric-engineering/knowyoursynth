@@ -528,7 +528,7 @@ controls.push({
   id: 'kbd.keyMode', type: 'select', x: X(685), y: Y(BY), w: BW, h: BH, capColor: PERI, kind: 'enum', labelPos: 'none',
   options: [['split1', 685, 'SPLIT-1'], ['split2', 707, 'SPLIT-2'], ['whole', 728, 'WHOLE']].map(([v, px, label]) => ({ v, x: X(px), y: Y(BY), label })),
   def: 'whole', label: 'KEY MODE', name: 'Key mode', module: 'mode',
-  help: 'WHOLE plays one half of the synth on all six voices. SPLIT-1 and SPLIT-2 put the lower half below middle C and the upper half from middle C up; SPLIT-1 gives the lower half four voices and the upper two, SPLIT-2 the reverse. The hardware gives each half its own patch; here both play the panel, so a split is the same sound either side unless BALANCE sets them apart. On the hardware the split point can be moved; here it stays at middle C.',
+  help: 'WHOLE plays one half of the synth on all six voices. SPLIT-1 and SPLIT-2 put the lower half below the split point (middle C at first) and the upper half from it up; SPLIT-1 gives the lower half four voices and the upper two, SPLIT-2 the reverse. The hardware gives each half its own patch; here both play the panel, so a split is the same sound either side unless BALANCE sets them apart. Hold a SPLIT button and press a key to move the split: that key becomes the lowest of the upper half. As on the hardware, the split is not stored: it is back at middle C when the synth opens.',
 });
 T(770, LB2, 'LOWER', 11.5);
 T(791, LB2, 'UPPER', 11.5);
@@ -690,7 +690,7 @@ const areas = [
     help: 'How the six voices are shared out. POLY-1 and POLY-2 give each key its own voice; UNISON doubles voices up on each key; SOLO plays one note at a time, and with UNISON as well stacks all six on that note. UNISON DETUNE spreads the stacked voices. HOLD latches the arpeggio, or with the arpeggio off holds the notes played.' },
   { id: 'keymode', label: 'Key mode and panel mode', module: 'mode', keywords: 'split whole lower upper layer',
     rects: [R(663, TY1, 812, BY1)],
-    help: 'KEY MODE splits the keyboard into a lower and an upper half at middle C (SPLIT-1 gives four voices to the lower half, SPLIT-2 two) or plays one half on the whole keyboard. PANEL MODE chooses which half the panel edits; here both play the one panel, so it is printed only.' },
+    help: 'KEY MODE splits the keyboard into a lower and an upper half, at middle C until you hold a SPLIT button and press a key (SPLIT-1 gives four voices to the lower half, SPLIT-2 two) or plays one half on the whole keyboard. PANEL MODE chooses which half the panel edits; here both play the one panel, so it is printed only.' },
   { id: 'memory', label: 'Patch memory', module: 'util', keywords: 'preset bank number manual write protect tape save load',
     rects: [R(812, TY1, 1383, BY1)],
     help: 'The patch memory: 48 patches in banks A to F and 32 patch presets that also store the key mode and performance settings, MANUAL to play the panel as set, WRITE, and the tape save and load. Printed only: this app keeps its sounds in the library.' },

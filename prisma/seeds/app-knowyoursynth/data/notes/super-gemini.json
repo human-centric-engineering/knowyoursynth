@@ -51,7 +51,7 @@
     "items": [
       {
         "title": "What is not modelled",
-        "text": "The modulation matrix (MOD ASSIGN, MOD AMOUNT and the sixteen select buttons): it is left empty, so velocity reaches only what DYNAMICS sets, and aftertouch, expression, the ribbon and note number move nothing. The bender’s left-right movement (BENDER DDS and VCF) and the ribbon, since the app’s keyboard has neither pitch bend nor pressure. The 64-step sequencer (SEQ REC, TRACK and MODE on SEQ, which stops the arpeggiator here; the app’s sequencer under the panel stands in), SWING, SYNC of LFO 1 and the delay to the tempo, and HOLD without the arpeggiator. Program memory: PERF, PATCH, MANUAL, INIT PATCH and the 32 alternative waves, which play a sawtooth here. SHIFT + MIX (PAN), U. SIZE, global transpose, the split point (fixed at C4), delay freeze, the pedals, MIDI and the rear sockets."
+        "text": "The modulation matrix (MOD ASSIGN, MOD AMOUNT and the sixteen select buttons): it is left empty, so velocity reaches only what DYNAMICS sets, and aftertouch, expression, the ribbon and note number move nothing. The bender’s left-right movement (BENDER DDS and VCF) and the ribbon, since the app’s keyboard has neither pitch bend nor pressure. The 64-step sequencer (SEQ REC, TRACK and MODE on SEQ, which stops the arpeggiator here; the app’s sequencer under the panel stands in), SWING, SYNC of LFO 1 and the delay to the tempo, and HOLD without the arpeggiator. Program memory: PERF, PATCH, MANUAL, INIT PATCH and the 32 alternative waves, which play a sawtooth here. SHIFT + MIX (PAN), U. SIZE, global transpose, delay freeze, the pedals, MIDI and the rear sockets."
       },
       {
         "title": "Two layers in one engine",

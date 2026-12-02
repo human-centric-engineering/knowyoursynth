@@ -67,7 +67,7 @@
     "items": [
       {
         "title": "Two patches at once",
-        "text": "The Jupiter-8 holds an upper and a lower patch and plays them whole, split or layered (DUAL, four voices each). Here KEY MODE splits the keyboard at middle C or layers it, BALANCE sets one half against the other and portamento’s UPPER ONLY glides the upper half alone, but both halves play the one panel: DUAL doubles each note, and a split is the same sound either side unless BALANCE or UPPER ONLY sets them apart. PANEL MODE, which picks the half the panel edits, does not change the sound. In a split each half has four voices, the arpeggio plays the lower half, and each HOLD button holds its own half. The split point stays at middle C; on the hardware it can be moved."
+        "text": "The Jupiter-8 holds an upper and a lower patch and plays them whole, split or layered (DUAL, four voices each). Here KEY MODE splits the keyboard (at middle C until you hold SPLIT and press a key) or layers it, BALANCE sets one half against the other and portamento’s UPPER ONLY glides the upper half alone, but both halves play the one panel: DUAL doubles each note, and a split is the same sound either side unless BALANCE or UPPER ONLY sets them apart. PANEL MODE, which picks the half the panel edits, does not change the sound. In a split each half has four voices, the arpeggio plays the lower half, and each HOLD button holds its own half."
       },
       {
         "title": "Ranges are estimates",

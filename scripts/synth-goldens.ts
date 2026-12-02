@@ -119,6 +119,7 @@ function hearContext(source: Pick<JackHearContext, 'src' | 'kind' | 'root'>): Ja
     same: false,
     plural: false,
     uni: false,
+    slewed: false,
     slowOsc: false,
     slowAttack: '',
     leaks: '',

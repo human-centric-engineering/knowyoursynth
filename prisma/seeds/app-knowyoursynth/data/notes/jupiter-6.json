@@ -107,7 +107,7 @@
     "items": [
       {
         "title": "Two patches at once",
-        "text": "The Jupiter-6 can split the keyboard into a lower and an upper patch (SPLIT-1 four voices low and two high, SPLIT-2 the reverse). Here KEY MODE splits the keyboard at middle C and BALANCE sets one half against the other, but both halves play the one panel, so they are the same sound unless BALANCE sets them apart; PANEL MODE, which picks the half the panel edits, does not change the sound. SPLIT-1 and SPLIT-2 share the six voices out four and two as on the hardware. The split point stays at middle C, where the hardware can move it, and the BENDER switch beside BALANCE is not modelled."
+        "text": "The Jupiter-6 can split the keyboard into a lower and an upper patch (SPLIT-1 four voices low and two high, SPLIT-2 the reverse). Here KEY MODE splits the keyboard (at middle C until you hold a SPLIT button and press a key) and BALANCE sets one half against the other, but both halves play the one panel, so they are the same sound unless BALANCE sets them apart; PANEL MODE, which picks the half the panel edits, does not change the sound. SPLIT-1 and SPLIT-2 share the six voices out four and two as on the hardware. The BENDER switch beside BALANCE is not modelled."
       },
       {
         "title": "The bender is the mod wheel",

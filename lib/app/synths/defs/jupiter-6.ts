@@ -8,7 +8,8 @@
  * bender and the performance LFO live there and the instrument is not complete without them.
  *
  * The Jupiter-6 holds two patches (lower and upper) and splits them across the keyboard. This app keeps one panel, so
- * both halves play it (t-364, the owner's ruling): KEY MODE plays it whole or split at C4 (the engine's `layer.split`),
+ * both halves play it (t-364, the owner's ruling): KEY MODE plays it whole or split (the engine's `layer.split`) at
+ * C4, or where the player moved it by holding a SPLIT button and pressing a key (`performance.split`, t-372),
  * and BALANCE sets the halves against each other. PANEL MODE and BENDER are printed but do not change the sound (see
  * the "What is not modelled" notes). The memory, bank, number, tape and tune buttons
  * are printed as artwork.
@@ -1076,7 +1077,7 @@ controls.push({
   label: 'KEY MODE',
   name: 'Key mode',
   module: 'mode',
-  help: 'WHOLE plays one half of the synth on all six voices. SPLIT-1 and SPLIT-2 put the lower half below middle C and the upper half from middle C up; SPLIT-1 gives the lower half four voices and the upper two, SPLIT-2 the reverse. The hardware gives each half its own patch; here both play the panel, so a split is the same sound either side unless BALANCE sets them apart. On the hardware the split point can be moved; here it stays at middle C.',
+  help: 'WHOLE plays one half of the synth on all six voices. SPLIT-1 and SPLIT-2 put the lower half below the split point (middle C at first) and the upper half from it up; SPLIT-1 gives the lower half four voices and the upper two, SPLIT-2 the reverse. The hardware gives each half its own patch; here both play the panel, so a split is the same sound either side unless BALANCE sets them apart. Hold a SPLIT button and press a key to move the split: that key becomes the lowest of the upper half. As on the hardware, the split is not stored: it is back at middle C when the synth opens.',
 });
 T(770, LB2, 'LOWER', 11.5);
 T(791, LB2, 'UPPER', 11.5);
@@ -1475,7 +1476,7 @@ const areas: Area[] = [
     module: 'mode',
     keywords: 'split whole lower upper layer',
     rects: [R(663, TY1, 812, BY1)],
-    help: 'KEY MODE splits the keyboard into a lower and an upper half at middle C (SPLIT-1 gives four voices to the lower half, SPLIT-2 two) or plays one half on the whole keyboard. PANEL MODE chooses which half the panel edits; here both play the one panel, so it is printed only.',
+    help: 'KEY MODE splits the keyboard into a lower and an upper half, at middle C until you hold a SPLIT button and press a key (SPLIT-1 gives four voices to the lower half, SPLIT-2 two) or plays one half on the whole keyboard. PANEL MODE chooses which half the panel edits; here both play the one panel, so it is printed only.',
   },
   {
     id: 'memory',
@@ -1692,10 +1693,13 @@ function wholeVoice(v: ControlValues, ctx?: Partial<EngineContext>): EngineParam
   };
 }
 
+/** Middle C: where the keyboard splits until the player moves it. */
+const SPLIT_AT = 60;
+
 /**
  * KEY MODE. WHOLE is the panel on all six voices. SPLIT-1 and SPLIT-2 play the panel on both halves (t-364: one panel,
  * so both halves are the same patch), the upper half the top level and the lower half the engine's `layer`, split at
- * middle C, with four voices below and two above (SPLIT-1) or the reverse (SPLIT-2, `layer.voices`); SOLO UNISON
+ * the player's split point (middle C at first), with four voices below and two above (SPLIT-1) or the reverse (SPLIT-2, `layer.voices`); SOLO UNISON
  * stacks three a half. BALANCE fades one half, and HOLD holds both halves.
  */
 function toEngine(v: ControlValues, ctx?: Partial<EngineContext>): EngineParams {
@@ -1717,7 +1721,7 @@ function toEngine(v: ControlValues, ctx?: Partial<EngineContext>): EngineParams 
     layer: {
       ...voice,
       vca: half(Math.min(1, 1 - bal)),
-      split: 60,
+      split: ctx?.split ?? SPLIT_AT,
       voices: mode === 'split1' ? 4 : 2,
       hold: !!poly?.hold,
     },
@@ -1787,6 +1791,7 @@ const jupiter6: SynthDef & { version: number } = {
   areas,
   controls,
   jacks: [],
+  performance: { split: { control: 'kbd.keyMode', on: ['split1', 'split2'], at: SPLIT_AT } },
   init,
   // Init is already the Default patch; the checklist sets it on the hardware from any state.
   defaultPatch: {

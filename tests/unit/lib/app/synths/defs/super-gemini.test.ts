@@ -536,3 +536,18 @@ describe('Super Gemini readouts and marks', () => {
     }
   });
 });
+
+describe('Super Gemini split point (t-372)', () => {
+  it('splits at C4 until moved, then at the key played while SPLIT is held', () => {
+    expect(run({ 'kbd.mode': 'split' }).layer?.split).toBe(60);
+    expect(run({ 'kbd.mode': 'split' }, { ...CTX, split: 67 }).layer?.split).toBe(67);
+    expect(run({ 'kbd.mode': 'dual' }, { ...CTX, split: 67 }).layer?.split).toBeUndefined();
+  });
+
+  it('names KEYBOARD SPLIT as what moves it, and its help no longer says the split stays put', () => {
+    expect(sg.performance?.split).toEqual({ control: 'kbd.mode', on: ['split'], at: 60 });
+    const help = control('kbd.mode').help;
+    expect(help).toMatch(/Hold SPLIT and play a key to move the split/);
+    expect(help).not.toMatch(/stays at C4/);
+  });
+});

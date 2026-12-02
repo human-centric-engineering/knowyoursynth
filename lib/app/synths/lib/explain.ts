@@ -324,10 +324,13 @@ const LFO_SHAPES: Record<string, string | undefined> = {
 };
 
 const r1 = (n: number) => String(Math.round(n * 10) / 10).replace(/\.0$/, '');
-const times = (hz: number) =>
-  hz >= 0.95
-    ? `${hz < 10 ? r1(hz) : Math.round(hz)} times a second`
-    : `once every ${r1(1 / hz)} seconds`;
+/** A rate in running text: "5.2 times a second", "once a second" at about 1 Hz, or "once every 4 seconds" below it. */
+export const times = (hz: number): string =>
+  hz < 0.95
+    ? `once every ${r1(1 / hz)} seconds`
+    : r1(hz) === '1'
+      ? 'once a second'
+      : `${hz < 10 ? r1(hz) : Math.round(hz)} times a second`;
 const list = (xs: string[]) =>
   xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`;
 
@@ -1258,6 +1261,7 @@ export function explainCable(
       target: targetName(ctx, bDest),
       plural: bDest === 'pitchAll',
       uni: unipolar(leaf),
+      slewed: !leaf.lagOnly && leaf.path.includes('slew'),
       size: sizeText(group, amount),
       depth: depthText(group, amount, leaf),
       normal: normalSig ? sigName(def, normalSig) : '',

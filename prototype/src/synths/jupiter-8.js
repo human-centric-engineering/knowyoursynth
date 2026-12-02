@@ -483,7 +483,7 @@ ML(660, 430, 670, 430, 1.1); ML(694, 430, 704, 430, 1.1);
 T(770, 430, 'KEY MODE', 8);
 sel('kbd.keyMode', [['dual', 740, 'DUAL', CAP.teal], ['split', 770, 'SPLIT', CAP.teal], ['whole', 800, 'WHOLE', CAP.teal]], {
   def: 'whole', module: 'mode', label: 'KEY MODE', name: 'Key mode',
-  help: 'How the keyboard plays the two halves of the synth. WHOLE: one half on all eight voices. SPLIT: the lower half below middle C and the upper half from middle C up, four voices each, with the arpeggio on the lower half. DUAL: both halves on every key, four notes at a time, thicker and louder. The hardware gives each half its own patch; here both play the panel, so DUAL doubles each note and SPLIT is the same sound either side unless BALANCE or PORTAMENTO UPPER ONLY sets them apart. On the hardware the split point can be moved; here it stays at middle C.',
+  help: 'How the keyboard plays the two halves of the synth. WHOLE: one half on all eight voices. SPLIT: the lower half below the split point (middle C at first) and the upper half from it up, four voices each, with the arpeggio on the lower half. DUAL: both halves on every key, four notes at a time, thicker and louder. The hardware gives each half its own patch; here both play the panel, so DUAL doubles each note and SPLIT is the same sound either side unless BALANCE or PORTAMENTO UPPER ONLY sets them apart. Hold SPLIT and press a key to move the split: that key becomes the lowest of the upper half. As on the hardware, the split is not stored: it is back at middle C when the synth opens.',
 });
 ['DUAL', 'SPLIT', 'WHOLE'].forEach((t, i) => T(740 + 30 * i, 507, t, 7));
 T(857, 426, 'PANEL', 7.5);
@@ -636,7 +636,7 @@ const areas = [
     help: 'How the eight voices are used: SOLO for one note at a time, UNISON for all eight on one note, POLY 1 and POLY 2 for chords. The two HOLD buttons latch the arpeggio, or with it off hold the notes played; in a split, each holds its own half.' },
   { id: 'keymode', label: 'Key mode and panel mode', module: 'mode', keywords: 'split dual layer whole lower upper bi-timbral',
     rects: [RP(718, 416, 893, 529)],
-    help: 'The Jupiter-8 holds two patches. KEY MODE plays one over the whole keyboard (WHOLE), one each side of middle C (SPLIT), or both on every key, four notes at a time (DUAL). Here both halves play the one panel, so PANEL MODE, which picks the half the panel edits, is printed only.' },
+    help: 'The Jupiter-8 holds two patches. KEY MODE plays one over the whole keyboard (WHOLE), one each side of a split point you move by holding SPLIT and pressing a key (SPLIT), or both on every key, four notes at a time (DUAL). Here both halves play the one panel, so PANEL MODE, which picks the half the panel edits, is printed only.' },
   { id: 'memory', label: 'Patch memory', module: 'util', keywords: 'program preset memory store write tape display',
     rects: [RP(893, 416, 1910, 529)],
     help: 'The display, the patch number buttons 11 to 88, MANUAL, the eight patch presets (which store a split or dual pair with the performance settings), WRITE with its protect lamp, and the tape memory. Printed only: this app keeps its sounds in the library.' },
