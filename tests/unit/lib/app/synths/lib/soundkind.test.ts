@@ -152,6 +152,27 @@ describe('soundFeatures', () => {
     );
   });
 
+  it('counts a layered patch’s notes as the engine does: its voices over its stack, the layer taking no more', () => {
+    const layer = monoParams();
+    const poly = (voices: number, stack: number) => ({ voices, stack, mono: false });
+    // The Jupiter-8's SPLIT and DUAL
+    expect(voicesOf(monoParams({ poly: poly(8, 1), layer }))).toBe(8);
+    expect(voicesOf(monoParams({ poly: poly(4, 1), layer }))).toBe(4);
+    // a split alone leaves every group to either side (the Super Gemini's SPLIT)
+    expect(voicesOf(monoParams({ poly: poly(6, 2), layer: { ...layer, split: 60 } }))).toBe(3);
+    // the Jupiter-6's SPLIT-1 with UNISON: 2 groups below the split, 1 above, so a chord counts on 1
+    expect(
+      voicesOf(monoParams({ poly: poly(6, 2), layer: { ...layer, split: 60, voices: 4 } }))
+    ).toBe(1);
+    // an even division counts on either side's share
+    expect(
+      voicesOf(monoParams({ poly: poly(6, 1), layer: { ...layer, split: 60, voices: 3 } }))
+    ).toBe(3);
+    // the same voices without a layer read the same
+    expect(voicesOf(monoParams({ poly: poly(8, 1) }))).toBe(8);
+    expect(voicesOf(monoParams({ poly: poly(6, 2) }))).toBe(3);
+  });
+
   it('counts a note per oscillator when they are assigned to notes, and two for a duophonic keyboard', () => {
     expect(voicesOf(monoParams({ oscAssign: { mode: 'poly' } }))).toBe(3);
     const oneOffKeys = monoParams().osc.map((o, i) => (i === 2 ? { ...o, kbd: false } : o));
