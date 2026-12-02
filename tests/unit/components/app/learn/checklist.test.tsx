@@ -12,6 +12,7 @@ import userEvent from '@testing-library/user-event';
 
 import { Checklist, CHECKLIST_STORAGE_KEY } from '@/components/app/learn/checklist';
 import { CHECKLIST } from '@/lib/app/learn/lesson';
+import { modelDMap } from '@/lib/app/learn/maps/model-d';
 
 beforeEach(() => window.localStorage.clear());
 afterEach(cleanup);
@@ -19,7 +20,7 @@ afterEach(cleanup);
 describe('first-look checklist', () => {
   it('keeps a tick across a remount', async () => {
     const user = userEvent.setup();
-    const first = render(<Checklist onShow={() => {}} />);
+    const first = render(<Checklist onShow={() => {}} where={modelDMap.where} />);
     const box = screen.getByRole('checkbox', { name: /Make it lower, then higher/ });
     expect(box).not.toBeChecked();
     await user.click(box);
@@ -27,7 +28,7 @@ describe('first-look checklist', () => {
     expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '1');
     first.unmount();
 
-    render(<Checklist onShow={() => {}} />);
+    render(<Checklist onShow={() => {}} where={modelDMap.where} />);
     await waitFor(() =>
       expect(screen.getByRole('checkbox', { name: /Make it lower, then higher/ })).toBeChecked()
     );
@@ -40,7 +41,7 @@ describe('first-look checklist', () => {
   it('treats a stored value that is not a list of steps as nothing ticked, and can still tick', async () => {
     const user = userEvent.setup();
     window.localStorage.setItem(CHECKLIST_STORAGE_KEY, JSON.stringify({ stages: true }));
-    render(<Checklist onShow={() => {}} />);
+    render(<Checklist onShow={() => {}} where={modelDMap.where} />);
     expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '0');
     await user.click(screen.getByRole('checkbox', { name: /Spot the three stages/ }));
     expect(JSON.parse(window.localStorage.getItem(CHECKLIST_STORAGE_KEY) ?? '[]')).toEqual([
@@ -51,7 +52,7 @@ describe('first-look checklist', () => {
   it('drops ids it does not know when it saves', async () => {
     const user = userEvent.setup();
     window.localStorage.setItem(CHECKLIST_STORAGE_KEY, JSON.stringify(['gone', 7, 'octave']));
-    render(<Checklist onShow={() => {}} />);
+    render(<Checklist onShow={() => {}} where={modelDMap.where} />);
     await waitFor(() =>
       expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '1')
     );
@@ -65,7 +66,7 @@ describe('first-look checklist', () => {
   it('forgets a tick taken off', async () => {
     const user = userEvent.setup();
     window.localStorage.setItem(CHECKLIST_STORAGE_KEY, JSON.stringify(['octave', 'waves']));
-    render(<Checklist onShow={() => {}} />);
+    render(<Checklist onShow={() => {}} where={modelDMap.where} />);
     const box = screen.getByRole('checkbox', { name: /Try each waveform/ });
     await waitFor(() => expect(box).toBeChecked());
     await user.click(box);
@@ -77,7 +78,7 @@ describe('first-look checklist', () => {
   it('hands "Show me" the step it belongs to', async () => {
     const user = userEvent.setup();
     const onShow = vi.fn();
-    render(<Checklist onShow={onShow} />);
+    render(<Checklist onShow={onShow} where={modelDMap.where} />);
     await user.click(screen.getAllByRole('button', { name: 'Show me' })[3]);
     expect(onShow).toHaveBeenCalledWith(CHECKLIST[3]);
   });

@@ -1,9 +1,13 @@
 'use client';
 
 import Link from 'next/link';
-import { useState, type CSSProperties } from 'react';
+import { useMemo, useState, type CSSProperties } from 'react';
 
 import { Checklist } from '@/components/app/learn/checklist';
+import { LivePanel } from '@/components/app/learn/live-panel';
+import { useLessonEngine } from '@/components/app/learn/use-lesson-engine';
+import { useLessonSynth } from '@/components/app/learn/use-lesson-synth';
+import { highlightStore, meterStore, useStore } from '@/components/app/synth/stores';
 import {
   EnvelopeFigure,
   envelopeTimes,
@@ -13,10 +17,9 @@ import {
   SoundEnvelopes,
   WaveGlyph,
 } from '@/components/app/learn/figures';
-import { PanelCrop, type LessonControl } from '@/components/app/learn/panel-crop';
-import { formatHz, RANGES, WAVE_SHAPES } from '@/lib/app/learn/illustrate';
+import { PanelCrop } from '@/components/app/learn/panel-crop';
+import { formatHz, RANGES, WAVE_SHAPES, type Adsr } from '@/lib/app/learn/illustrate';
 import {
-  DEFAULT_SETTINGS,
   filterEnvelope,
   lessonCutoffHz,
   loudEnvelope,
@@ -25,45 +28,69 @@ import {
   WAVE_NAMES,
   type ChecklistStep,
   type LessonSettings,
+  type LessonSound,
   type SettingKey,
 } from '@/lib/app/learn/lesson';
-import type { MakerWords } from '@/lib/app/learn/maker-words';
-import type { CropId } from '@/lib/app/learn/model-d';
+import {
+  controlsFor,
+  CROP_IDS,
+  fromPanel,
+  soundPanel,
+  toPanel,
+  type CropId,
+  type LessonMap,
+} from '@/lib/app/learn/lesson-map';
+import { wordsFor } from '@/lib/app/learn/maker-words';
+import { useTimeout } from '@/lib/hooks/use-timeout';
+import type { SynthDesign } from '@/lib/app/catalogue/designs';
+import type { ControlValue, ControlValues, PatchCable } from '@/lib/app/synths/contract';
+import { layoutDef } from '@/lib/app/synths/lib/layout';
+import { CABLE_COLORS } from '@/lib/app/synths/lib/modules';
+import { presetState } from '@/lib/app/synths/lib/patch';
 
 /**
  * Part 1 of "How to approach sound design" (`f-learn` t-375): the signal path, the maker's words for the basics, one
  * chapter each for the oscillator, filter, envelopes and amplifier, the first-look checklist and five sounds. The copy
  * and layout are the approved mock-up's (Hub document `learn-approaching-sound-design-mock-up`).
  *
- * Every drawing reads one set of lesson settings, so a slider in one chapter moves the drawings in the others. The
- * live panel, the inspector and sound come with t-376; until then the panel appears as close-ups.
+ * The lesson's state is the picked synth's panel (t-376): the live panel, its inspector and keyboard play it, and
+ * every drawing reads the lesson's settings off it through the synth's lesson map (`lib/app/learn/lesson-map.ts`). So a
+ * slider in one chapter turns the knob on the panel, and a knob turned on the panel moves the slider and the drawings.
  */
 
+/** A synth the lesson can be shown on, as the server lists it for the picker. */
+export interface LessonSynth {
+  id: string;
+  /** Maker and name, as the picker and the copy say it. */
+  name: string;
+  maker: string;
+  design: SynthDesign;
+}
+
 export interface PartOneProps {
-  synthName: string;
-  controls: LessonControl[];
-  words: MakerWords;
+  synth: LessonSynth;
+  /** Every synth the picker lists. */
+  synths: LessonSynth[];
+  onPick: (id: string) => void;
+  map: LessonMap;
+}
+
+/** How long "Show me" keeps its controls lit on the panel, in ms. */
+const SHOW_MS = 6000;
+
+/** An envelope drawing whose dot follows the engine's envelope while a note plays. */
+function LiveEnvelope({ env, color, meter }: { env: Adsr; color: string; meter: 'env1' | 'env2' }) {
+  const stage = useStore(
+    meterStore,
+    (m) => (m.power ? (meter === 'env1' ? m.env1Stage : m.env2Stage) : undefined) ?? 'idle'
+  );
+  const level = useStore(meterStore, (m) => (meter === 'env1' ? m.env1 : m.env2) ?? 0);
+  return (
+    <EnvelopeFigure env={env} color={color} live={stage === 'idle' ? null : { stage, level }} />
+  );
 }
 
 const vars = (v: Record<string, string>) => v as CSSProperties;
-
-/** The close-ups, by chapter: which crop, and which controls it rings. */
-const CROP_IDS: Record<CropId, string[]> = {
-  oscbank: ['osc1.range', 'osc1.wave'],
-  filter: ['filter.cutoff', 'filter.emphasis'],
-  contours: [
-    'fenv.attack',
-    'fenv.decay',
-    'fenv.sustain',
-    'aenv.attack',
-    'aenv.decay',
-    'aenv.sustain',
-    'env.filterDecay',
-    'env.loudDecay',
-    'filter.contour',
-  ],
-  loudness: ['aenv.attack', 'aenv.decay', 'aenv.sustain'],
-};
 
 function Slider({
   id,
@@ -109,34 +136,79 @@ function Toggle({ on, onClick, children }: { on: boolean; onClick: () => void; c
   );
 }
 
-export function PartOne({ synthName, controls, words }: PartOneProps) {
-  const [s, setS] = useState<LessonSettings>(DEFAULT_SETTINGS);
+export function PartOne({ synth, synths, onPick, map }: PartOneProps) {
+  const synthName = `${synth.maker} ${synth.name}`;
+  const words = wordsFor(synth.id, synth.maker);
+  const { def, failed } = useLessonSynth(synth.id);
+  // The synth's own panel before the lesson touches it: its Default patch, once the definition is here.
+  const start = useMemo(() => (def ? presetState(def) : null), [def]);
+  const face = useMemo(() => (def ? layoutDef(def) : null), [def]);
+  // What the lesson has set, over that: its start (`map.base`), then every change by hand or by a loaded sound.
+  const [own, setOwn] = useState<ControlValues>(map.base);
+  const [ownCables, setOwnCables] = useState<PatchCable[] | null>(null);
+  const values = useMemo(() => ({ ...start?.values, ...own }), [start, own]);
+  const cables = ownCables ?? start?.cables ?? [];
+  const [wheel, setWheel] = useState(0);
+  const sound = useLessonEngine(def, values, cables, wheel);
+  // The lesson's settings, read off the panel: a wave or octave the lesson does not draw keeps the lesson's start.
+  const s = useMemo(() => fromPanel(map, values, fromPanel(map, map.base)), [map, values]);
+
   const [envTab, setEnvTab] = useState<'filter' | 'loud'>('filter');
   const [loaded, setLoaded] = useState<string | null>(null);
   /** A change by hand: the drawings no longer show the sound that was loaded. */
   const set = (p: Partial<LessonSettings>) => {
     setLoaded(null);
-    setS((prev) => ({ ...prev, ...p }));
+    setOwn((prev) => ({ ...prev, ...toPanel(map, p) }));
   };
-  const [flash, setFlash] = useState<{ ids: string[]; n: number }>({ ids: [], n: 0 });
+  /** A control turned on the panel or in the inspector; `null` puts it back where the lesson started it. */
+  const onPanelChange = (id: string, v: ControlValue | null) => {
+    setLoaded(null);
+    setOwn((prev) => ({ ...prev, [id]: v ?? map.base[id] ?? start?.values[id] ?? prev[id] }));
+  };
+  const onConnect = (from: string, to: string) =>
+    setOwnCables((prev) => {
+      const now = prev ?? start?.cables ?? [];
+      if (now.some((c) => c.from === from && c.to === to)) return now;
+      return [...now, { from, to, color: CABLE_COLORS[now.length % CABLE_COLORS.length] }];
+    });
+  const onRemoveCable = (i: number) =>
+    setOwnCables((prev) => (prev ?? start?.cables ?? []).filter((_, k) => k !== i));
+  const onUnplug = (from: string, to: string) =>
+    setOwnCables((prev) =>
+      (prev ?? start?.cables ?? []).filter((c) => !(c.from === from && c.to === to))
+    );
 
-  const crop = (id: CropId, caption: string) => (
+  /** "Load and play": the sound's panel, then its phrase on it. */
+  const load = (sd: LessonSound) => {
+    const next = soundPanel(map, sd.id);
+    setOwn(next);
+    setOwnCables(null);
+    setLoaded(sd.id);
+    void sound.play(sd.phrase, {
+      values: { ...start?.values, ...next },
+      cables: start?.cables ?? [],
+    });
+  };
+
+  const [flash, setFlash] = useState<{ ids: string[]; n: number }>({ ids: [], n: 0 });
+  const schedule = useTimeout();
+  const cropIds = (id: CropId) => controlsFor(map, map.crops[id].settings);
+  const crop = (id: CropId) => (
     <PanelCrop
+      id={id}
+      failed={failed}
       synthName={synthName}
-      crop={id}
-      ids={CROP_IDS[id]}
-      controls={controls}
-      settings={s}
+      def={face}
+      spec={map.crops[id]}
+      ids={cropIds(id)}
       flash={flash}
-      caption={caption}
     />
   );
 
-  /** "Show me": go to the first close-up holding the step's controls, and flash them there. */
+  /** "Show me": light the step's controls on the panel, and go to the first close-up holding them and flash them. */
   const show = (step: ChecklistStep) => {
-    const target = (Object.keys(CROP_IDS) as CropId[]).find((c) =>
-      CROP_IDS[c].includes(step.controls[0])
-    );
+    const ids = controlsFor(map, step.settings);
+    const target = CROP_IDS.find((c) => cropIds(c).includes(ids[0]));
     if (target)
       document.getElementById(`crop-${target}`)?.scrollIntoView({
         behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
@@ -144,7 +216,9 @@ export function PartOne({ synthName, controls, words }: PartOneProps) {
           : 'smooth',
         block: 'center',
       });
-    setFlash((f) => ({ ids: step.controls, n: f.n + 1 }));
+    highlightStore.set(ids);
+    schedule(() => highlightStore.set((lit) => (lit === ids ? [] : lit)), SHOW_MS);
+    setFlash((f) => ({ ids, n: f.n + 1 }));
   };
 
   const fe = filterEnvelope(s);
@@ -173,8 +247,12 @@ export function PartOne({ synthName, controls, words }: PartOneProps) {
               <label className="kys-label" htmlFor="lesson-synth">
                 Show me on
               </label>
-              <select id="lesson-synth" defaultValue="model-d">
-                <option value="model-d">{synthName}</option>
+              <select id="lesson-synth" value={synth.id} onChange={(e) => onPick(e.target.value)}>
+                {synths.map((o) => (
+                  <option key={o.id} value={o.id}>
+                    {o.maker} {o.name}
+                  </option>
+                ))}
               </select>
               <small>
                 Every drawing and every maker&apos;s word on this page follows the synth you pick.
@@ -269,49 +347,70 @@ export function PartOne({ synthName, controls, words }: PartOneProps) {
         </div>
       </section>
 
-      <section className="band ch" id="words" style={vars({ '--c': 'var(--kys-accent)' })}>
-        <div className="wrap chgrid">
-          <div>
-            <div className="step">
-              <span className="n small">Aa</span>
-              <h2>Speak {words.brand}</h2>
+      <LivePanel
+        synthName={synthName}
+        def={face}
+        failed={failed}
+        design={synth.design}
+        values={values}
+        cables={cables}
+        onChange={onPanelChange}
+        onConnect={onConnect}
+        onRemoveCable={onRemoveCable}
+        onUnplug={onUnplug}
+        wheel={wheel}
+        onWheel={setWheel}
+        noteOn={sound.noteOn}
+        noteOff={sound.noteOff}
+        error={sound.error}
+        audio={sound.audio}
+      />
+
+      {words && (
+        <section className="band ch" id="words" style={vars({ '--c': 'var(--kys-accent)' })}>
+          <div className="wrap chgrid">
+            <div>
+              <div className="step">
+                <span className="n small">Aa</span>
+                <h2>Speak {words.brand}</h2>
+              </div>
+              <p className="say">
+                Every maker has its own words for the same few ideas. Learn the idea once, then
+                learn each maker&apos;s name for it. This page uses the {synthName}&apos;s words
+                from here on.
+              </p>
+              <div className="note">
+                <span className="kys-label">Why the odd names</span>
+                {words.why}
+              </div>
             </div>
-            <p className="say">
-              Every maker has its own words for the same few ideas. Learn the idea once, then learn
-              each maker&apos;s name for it. This page uses the {synthName}&apos;s words from here
-              on.
-            </p>
-            <div className="note">
-              <span className="kys-label">Why the odd names</span>
-              {words.why}
-            </div>
-          </div>
-          <div className="card scroll">
-            <table className="gl stack">
-              <thead>
-                <tr>
-                  <th className="kys-label">The idea</th>
-                  <th className="kys-label">{words.brand} says</th>
-                  <th className="kys-label">What it means</th>
-                </tr>
-              </thead>
-              <tbody>
-                {words.basics.map(([idea, says, meaning]) => (
-                  <tr key={idea}>
-                    <td data-l="The idea">{idea}</td>
-                    <td data-l={`${words.brand} says`}>{says}</td>
-                    <td>{meaning}</td>
+            <div className="card scroll">
+              <table className="gl stack">
+                <thead>
+                  <tr>
+                    <th className="kys-label">The idea</th>
+                    <th className="kys-label">{words.brand} says</th>
+                    <th className="kys-label">What it means</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-            <p className="crumb" style={{ margin: '10px 0 0' }}>
-              More in Part 2. Elsewhere: Roland panels often say <b>Res</b> and <b>Portamento</b>;
-              Korg&apos;s MS-20 says <b>Peak</b>.
-            </p>
+                </thead>
+                <tbody>
+                  {words.basics.map(([idea, says, meaning]) => (
+                    <tr key={idea}>
+                      <td data-l="The idea">{idea}</td>
+                      <td data-l={`${words.brand} says`}>{says}</td>
+                      <td>{meaning}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p className="crumb" style={{ margin: '10px 0 0' }}>
+                More in Part 2. Elsewhere: Roland panels often say <b>Res</b> and <b>Portamento</b>;
+                Korg&apos;s MS-20 says <b>Peak</b>.
+              </p>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       <section className="band ch" id="ch-osc" style={vars({ '--c': 'var(--osc)' })}>
         <div className="wrap chgrid">
@@ -357,7 +456,7 @@ export function PartOne({ synthName, controls, words }: PartOneProps) {
                     <button
                       key={w}
                       type="button"
-                      aria-pressed={s.wave === w}
+                      aria-pressed={values[map.wave.control] === map.wave.options[w]}
                       onClick={() => set({ wave: w })}
                     >
                       <WaveGlyph shape={w} />
@@ -373,7 +472,7 @@ export function PartOne({ synthName, controls, words }: PartOneProps) {
                     <button
                       key={r}
                       type="button"
-                      aria-pressed={s.range === r}
+                      aria-pressed={values[map.range.control] === map.range.options[r]}
                       onClick={() => set({ range: r })}
                     >
                       {r}&apos;
@@ -382,10 +481,7 @@ export function PartOne({ synthName, controls, words }: PartOneProps) {
                 </div>
               </div>
             </div>
-            {crop(
-              'oscbank',
-              'Oscillator 1’s RANGE and WAVEFORM knobs, top row of the oscillator bank.'
-            )}
+            {crop('oscbank')}
           </div>
         </div>
       </section>
@@ -446,7 +542,7 @@ export function PartOne({ synthName, controls, words }: PartOneProps) {
                 set={set}
               />
             </div>
-            {crop('filter', 'CUTOFF FREQUENCY and EMPHASIS, top row of the filter section.')}
+            {crop('filter')}
           </div>
         </div>
       </section>
@@ -495,12 +591,14 @@ export function PartOne({ synthName, controls, words }: PartOneProps) {
                 Loudness contour
               </button>
             </div>
-            <EnvelopeFigure
+            <LiveEnvelope
+              key={envTab}
               env={envFilter ? fe : ae}
               color={envFilter ? 'var(--filter)' : 'var(--amp)'}
+              meter={envFilter ? map.meters.filter : map.meters.loud}
             />
             <p className="figcap">
-              <span>Move the knobs and watch the shape change.</span>
+              <span>Hold a key on the keyboard and watch the dot.</span>
               <span className="mono">
                 {envelopeTimes(envFilter ? fe : ae, envFilter ? s.filterRelease : s.loudRelease)}
               </span>
@@ -592,10 +690,7 @@ export function PartOne({ synthName, controls, words }: PartOneProps) {
                 </>
               )}
             </div>
-            {crop(
-              'contours',
-              'The two contours share one block: filter contour on top, loudness contour below, DECAY switches on the left.'
-            )}
+            {crop('contours')}
           </div>
         </div>
       </section>
@@ -633,7 +728,7 @@ export function PartOne({ synthName, controls, words }: PartOneProps) {
                 filter {formatHz(lessonCutoffHz(s, 0))} → {formatHz(lessonCutoffHz(s, 1))}
               </span>
             </p>
-            {crop('loudness', 'The loudness contour is the Model D’s amplifier envelope.')}
+            {crop('loudness')}
           </div>
         </div>
       </section>
@@ -648,7 +743,7 @@ export function PartOne({ synthName, controls, words }: PartOneProps) {
             Six small jobs, one stage at a time. Tick them off as you go; &ldquo;Show me&rdquo;
             lights the controls on the panel.
           </p>
-          <Checklist onShow={show} />
+          <Checklist onShow={show} where={map.where} />
         </div>
       </section>
 
@@ -660,11 +755,11 @@ export function PartOne({ synthName, controls, words }: PartOneProps) {
           </div>
           <p className="say wide">
             Each leans on a different stage. Try it yourself first, then load ours to compare: it
-            sets every drawing on this page.
+            sets every drawing on this page and plays a phrase.
           </p>
           <div className="recipes">
             {SOUNDS.map((sound) => {
-              const p: LessonSettings = { ...DEFAULT_SETTINGS, ...sound.settings };
+              const p = fromPanel(map, soundPanel(map, sound.id), fromPanel(map, map.base));
               return (
                 <div key={sound.id} className={loaded === sound.id ? 'rc on' : 'rc'}>
                   <h3>{sound.name}</h3>
@@ -696,12 +791,10 @@ export function PartOne({ synthName, controls, words }: PartOneProps) {
                     <button
                       type="button"
                       className="play"
-                      onClick={() => {
-                        setS(p);
-                        setLoaded(sound.id);
-                      }}
+                      disabled={!def}
+                      onClick={() => load(sound)}
                     >
-                      Load
+                      Load and play
                     </button>
                   </div>
                 </div>

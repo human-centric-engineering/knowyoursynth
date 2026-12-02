@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
   barHeight,
   envelopeAt,
+  envelopeDotTime,
   formatHz,
   formatSeconds,
   lowPassGain,
@@ -12,6 +13,7 @@ import {
   waveAt,
   waveCoefficients,
   type Adsr,
+  type EnvelopeStage,
   type WaveCoefficients,
   type WaveShape,
 } from '@/lib/app/learn/illustrate';
@@ -307,11 +309,23 @@ function holdFor(env: Adsr): number {
   return Math.max(0.35, (env.attack + env.decay) * 0.6);
 }
 
-/** One envelope: its shape over a held note, with the four stages marked. */
-export function EnvelopeFigure({ env, color }: { env: Adsr; color: string }) {
+/**
+ * One envelope: its shape over a held note, with the four stages marked. `live` is where the engine's envelope is
+ * while a note plays: a dot follows it along the shape.
+ */
+export function EnvelopeFigure({
+  env,
+  color,
+  live = null,
+}: {
+  env: Adsr;
+  color: string;
+  live?: { stage: EnvelopeStage; level: number } | null;
+}) {
   const hold = holdFor(env);
   const gate = env.attack + env.decay + hold;
   const T = gate + Math.max(env.release, 0.05);
+  const dotAt = live ? envelopeDotTime(env, gate, live.stage, live.level) : null;
   return (
     <Figure label="The envelope's shape over one held note">
       {(W, H) => {
@@ -380,6 +394,17 @@ export function EnvelopeFigure({ env, color }: { env: Adsr; color: string }) {
             </text>
             <path d={`${p}L${X(T)},${bot}L${X(0)},${bot}Z`} fill={color} opacity={0.14} />
             <path d={p} fill="none" stroke={color} strokeWidth={3} />
+            {dotAt !== null && live && (
+              <circle
+                className="dot"
+                cx={X(Math.min(T, dotAt))}
+                cy={Y(Math.min(1, Math.max(0, live.level)))}
+                r={7}
+                fill={color}
+                stroke="var(--kys-surface)"
+                strokeWidth={2}
+              />
+            )}
           </>
         );
       }}
