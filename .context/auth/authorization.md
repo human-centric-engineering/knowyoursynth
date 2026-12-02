@@ -13,6 +13,7 @@ stated as plainly as the capabilities — the parts of the read axis that are
 - **The module:** [`lib/auth/authorization.ts`](../../lib/auth/authorization.ts)
 - **The fork's file:** [`lib/app/authorization.ts`](../../lib/app/authorization.ts) — ships empty
 - **Guards that consult it:** [`lib/auth/guards.ts`](../../lib/auth/guards.ts)
+- **Asking a route's question later:** [`lib/auth/route-admission.ts`](../../lib/auth/route-admission.ts). `adminRouteAdmits(principal, entry, { tier, requires, pathname })` asks `canAdminister` exactly as `withAdminAuth` would for that route, with the same `tierScope` and inside the org. It is for a credential that acts as a person after the request that minted it: the MCP transport asks it of a key's creator on every request (t-1132), so a policy that narrows the mint route narrows the key too, unless the policy answers [`canUseMcpKey`](#mcp-keys-canusemcpkey).
 
 > **Scope of this page.** It describes what ships today. The org input ships
 > as of §106 (the guard enters an org for every request and the default
@@ -378,13 +379,18 @@ export function initAppOrgTierAdminPages(): void {
 | Page     | `registerOrgTierAdminPage(pattern, { tier: 'page_designs' })`    | the registration is the listing                        |
 | Nav item | `tier: 'page_designs'` on the `NavItem` (`lib/app/admin-nav.ts`) | (none)                                                 |
 
+A tier registered **without** a `holds()` is held by the platform's grant
+instead (t-1123): see [Granting named tiers](#granting-named-tiers) below.
+Give a `holds()` only when who holds the tier is decided by your own rows.
+
 **Who opens a named-tier surface.** The default policy admits:
 
 - the org's `OWNER`/`ADMIN`, as on an `'org'` surface, without asking `holds()`.
   This is the owner's ruling on t-999. It means moving a page from `'org'` to a
   named tier only adds people, and never locks the client's own admins out of
   it;
-- whoever `holds(viewer)` says holds the tier;
+- whoever `holds(viewer)` says holds the tier, or, for a tier registered
+  without one, a MEMBER whose grant lists it;
 - a platform admin, as everywhere.
 
 **What a holder does not open.** `holds()` is asked about the tier the surface
@@ -456,6 +462,69 @@ init throws.
 
 It also holds named-tier routes and pages to every check an `'org'` one meets.
 
+<a id="granting-named-tiers"></a>
+
+**Granting named tiers: the platform's record of who holds them** (t-1123).
+Most apps that register a tier need the same record: which tiers a person
+holds in an org. Sunrise keeps it, so an app's tiers only need names. It is an
+`OrgMembershipGrant` beside a MEMBER membership, listing the tiers it opens
+(`lib/tenancy/tier-grants.ts`).
+
+```ts
+// lib/app/admin-tier.ts — no holds(): the grant answers
+registerAdminTier('media', {
+  label: 'Media library',
+  description: 'Upload and manage the images used across the site.',
+});
+registerOrgTierAdminPage('/admin/media', { tier: 'media' });
+```
+
+- **It widens a MEMBER and nobody else.** A MEMBER reaches nothing in the
+  console; a grant only adds tiers to that, so it fails closed. OWNER/ADMIN
+  already open every named tier. A grant beside another role is refused (409
+  `GRANT_NEEDS_MEMBER`), and **a role change away from MEMBER deletes it**,
+  so demoting someone later cannot quietly hand back tiers granted long ago.
+  The default `holds()` also re-reads the row's role, not only the session's.
+- **A closed list, checked on write.** Only a registered tier that is
+  `grantable` can be written (400 `TIER_NOT_GRANTABLE`, naming the rest).
+  **Nothing is grantable at `TENANCY_MODE=single`**: the tier arm admits
+  nobody there, so a grant would open nothing, and the Members page offers
+  no ticks. A
+  tier with no `holds()` is grantable; one with its own is not unless it
+  sets `grantable: true`, which it should do only when that `holds()` calls
+  `membershipGrantHolds(viewer, tier)` to read the grant as part of its
+  answer. `grantable: false` with no `holds()` is refused at registration:
+  nobody but the org's admins could ever hold it.
+- **Written, never bound on read.** An org admin sets it with
+  `PUT /api/v1/orgs/[id]/members/[userId]/tiers` (or the Members page), or
+  the org invitation carries it (`tiers` on `POST /api/v1/orgs/[id]/invitations`,
+  stored in the invitation's metadata) and acceptance writes it **with the
+  membership**: a new account in the membership's own INSERT
+  (`membershipForNewUser`), an existing one in `addMember`'s transaction.
+  Acceptance keeps only the tiers still grantable then. A signup whose
+  membership write failed keeps its tiers on the user row
+  (`User.signupOrgTiers`, beside t-838's `signupOrgId` / `signupOrgRole`), so
+  the sign-in heal writes the grant too. A signup decision that failed
+  (`undecidedMembershipsForNewUser`) writes a plain MEMBER: fails closed.
+- **Erased and exported with the membership.** The grant cascades with its
+  membership, so removing the member or erasing them or their org removes
+  it. It has no `userId` or `orgId` of its own, so it rides inside the
+  `OrgMembership` rows of both export manifests rather than as a source.
+- **On the Members page** it shows only when the app registered a grantable
+  tier: ticks under the role on the invite form (Member only), and a Console
+  access column whose MEMBER rows open a dialog. `GET /api/v1/orgs/[id]/members`
+  returns each member's `tiers` and the `grantableTiers`, named in the
+  viewer's language from the tier's `label` / `description`.
+- **What stays yours:** what a grant is called on your screens, bundles of
+  tiers ("presets"), and any fields of your own (an agency's name), in your
+  own table keyed on `OrgMembershipGrant.membershipId` or the membership.
+
+**`registerAdminTier` must stay client-safe.** Client components (the sidebar,
+the tier gate) import `lib/auth/admin-tier.ts`, so it may not reference the
+grant reader, even lazily: Turbopack bundles a lazy `import()` for the browser
+too, and Prisma there fails the page. The policy reads the grant instead, and
+`tests/unit/lib/auth/admin-tier.test.ts` holds the file to that.
+
 **If you replace `canAdminister`,** a named tier arrives as `scope.tier`, the
 same as `'org'`. Delegate to `DEFAULT_AUTHORIZATION_POLICY.canAdminister`
 for tiers you do not answer yourself, or the named tier admits nobody. That is
@@ -512,7 +581,10 @@ routes still refuse. Like the gate, that is the reader's lock: the page still
 renders on the server, so it reads its rows through its routes. `refusalMessage` replaces the sentence on the 403 and on
 the locked item and page, and `upgradeUrl` (a path on this site or an
 `https://` address, checked at registration) rides on the 403 as
-`details.upgradeUrl` and is the locked item's and page's link. Neither is used
+`details.upgradeUrl` and is the locked item's and page's link. With no
+`upgradeUrl` and billing on, a viewer the policy admits to the org tier gets
+`/admin/billing` instead, except in the install org, which is never billed
+(§139 t-1095). Neither is used
 when the org's switches could not be read: the route says it could not check,
 and the item and page stay hidden, so nobody is told to buy what their org may
 have. A surface is locked only when the tier admits the viewer and the org's
@@ -749,6 +821,57 @@ one does not: `target.resource.orgId === scope.org` is `undefined === undefined`
 on this path, which is **`true`**, granting ownerless reads the policy was
 written to refuse. Answer `'any-row-of-this-kind'` from the principal alone and
 keep resource-reading logic on the `'this-row'` branch.
+
+### MCP keys: `canUseMcpKey`
+
+An optional fourth face (#1403):
+
+```ts
+canUseMcpKey?(viewer: AuthorizationPrincipal,
+              scope: AuthorizationScope): Promise<boolean>;
+```
+
+An MCP key runs every call as its creator, so the transport asks, on every
+request, whether the creator may still use it in the key's org (and key
+rotation asks it of the creator and of the admin rotating). **Leave the face
+out** and the answer is the admin mint route's: `adminRouteAdmits()` asks
+`canAdminister` what `withAdminAuth` would ask for
+`POST /api/v1/admin/orchestration/mcp/keys`. That is the right rule while
+keys are only made there.
+
+**Answer it when your app lets people make keys somewhere else.** A product
+that keeps core's admin console to platform staff narrows `canAdminister`, and
+without this face that also stops every key its own settings route minted for
+a customer. Answer "who may keep a key" here instead, and `canAdminister` goes
+back to meaning only the console:
+
+```ts
+registerAuthorizationPolicy({
+  ...DEFAULT_AUTHORIZATION_POLICY,
+  canAdminister: async (viewer, resource, scope) =>
+    viewer.role === 'ADMIN' &&
+    (await DEFAULT_AUTHORIZATION_POLICY.canAdminister(viewer, resource, scope)),
+  // The rule your own key route mints under.
+  canUseMcpKey: (viewer) =>
+    Promise.resolve(viewer.orgRole === 'OWNER' || viewer.orgRole === 'ADMIN'),
+});
+```
+
+- `viewer` is the creator as the guard builds their own session
+  (`credential: 'session'`, with `orgId` / `orgRole` for the key's org), and
+  `scope` is `{ org }`. It is asked inside that org, with the tenant context's
+  source `'mcp-key'`.
+- **Membership comes first and is not yours to widen.** Someone who is no
+  longer a member of the key's org is refused before the face is asked, as is
+  a key whose creator was erased.
+- A face that throws refuses the key, logged as any other face is, and safe
+  mode refuses every key.
+- It runs on the MCP hot path: cache what you look up.
+
+Do not instead recognise the standing check by the shape of its
+`canAdminister` question (a `'mcp-key'` source, no resource, `tier: 'org'`).
+That works, but any other administer question asked with that shape during an
+MCP call gets the wider answer too.
 
 ### What a failure does
 
