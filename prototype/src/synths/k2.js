@@ -14,7 +14,11 @@ const S10T = { nums: [0, 2, 4, 6, 8, 10], ticks: 11, numR: 1.58, tickR: 1.28, si
 /** Panel 0–10 → Hz. The manual gives 10 Hz–20 kHz for both filters but no taper, so both are exponential. */
 const hpHz = (v) => expMap(v / 10, 12, 12000);
 const lpHz = (v) => expMap(v / 10, 20, 18000);
-const peak = (v) => (v / 10) * 1.08;
+// FILTER 1 is the early Korg 35 (rougher: resonance rises sooner, harder drive); FILTER 2 the later, cleaner circuit (t-367).
+const FILTER_CIRCUITS = {
+  1: { peak: (v) => Math.pow(v / 10, 0.8) * 1.1, drive: 1.3 },
+  2: { peak: (v) => (v / 10) * 1.08, drive: 0.85 },
+};
 const mgHz = (v) => expMap(v / 10, 0.1, 22); // specifications: 0.1 Hz – 22 Hz
 // Envelope times straight off the specifications table.
 const eg1Dly = (v) => (v <= 0 ? 0 : expMap(v / 10, 0.01, 5.5));
@@ -163,8 +167,8 @@ k10('lpf.peak', 890, 330, 32, 'PEAK', 'filter', 0,
   'Resonance for the low-pass filter. Past about 7 the filter starts to scream, which is what this instrument is known for.');
 controls.push({
   id: 'lpf.type', type: 'slide', orient: 'v', x: 794, y: 300, w: 22, h: 58, kind: 'enum', module: 'filter',
-  options: [{ v: '1', label: 'FILTER 1' }, { v: '2', label: 'FILTER 2' }], def: '1', label: 'Filter type', labelPos: 'none',
-  help: 'Picks between two filter circuits. FILTER 2 is the more aggressive of the two: it distorts sooner and screams harder when PEAK is up. The switch governs both filters, not just the low-pass.',
+  options: [{ v: '1', label: 'FILTER 1' }, { v: '2', label: 'FILTER 2' }], def: '2', label: 'Filter type', labelPos: 'none',
+  help: 'Picks between the MS-20’s two filter circuits. FILTER 1 is the original, rougher one: PEAK bites sooner on both filters and the low-pass distorts more, so it screams harder. FILTER 2 is the later, cleaner circuit: the resonance comes in more gradually and the tone stays smoother. The switch governs both filters, not just the low-pass.',
 });
 text(794, 258, 'FILTER 1', 10);
 text(794, 378, 'FILTER 2', 10);
@@ -422,7 +426,7 @@ const areas = [
     help: 'How far the modulation generator and envelope 2 sweep the high-pass cutoff. Patching the high-pass CUTOFF FREQ jack puts something else in envelope 2’s place.' },
   { id: 'lpf', label: 'Low-pass filter', module: 'filter', keywords: 'lowpass cutoff peak resonance brightness scream filter 1 2 korg 35',
     rects: [{ x: 768, y: 20, w: 214, h: 440 }],
-    help: 'The main tone control. CUTOFF FREQUENCY sets how bright the sound is and PEAK adds resonance; past about 7 it screams. The FILTER 1 / FILTER 2 switch picks between two circuits, the second more aggressive than the first, and it governs the high-pass filter too.' },
+    help: 'The main tone control. CUTOFF FREQUENCY sets how bright the sound is and PEAK adds resonance; past about 7 it screams. The FILTER 1 / FILTER 2 switch picks between two circuits, the first rougher than the second, and it governs the high-pass filter too.' },
   { id: 'lpmod', label: 'Low-pass cutoff modulation', module: 'mod', keywords: 'sweep wah wobble depth mg eg2 pluck',
     rects: [{ x: 768, y: 465, w: 214, h: 280 }],
     help: 'How far the modulation generator and envelope 2 sweep the low-pass cutoff. EG2/EXT is the usual filter pluck or swell; MG/T.EXT is the wobble.' },
@@ -495,16 +499,16 @@ function toEngine(v, ctx) {
   add(lpEg, 'cutoff', dep(v['lpmod.eg2'], 8));
   if (w2 === 'ring') add('ring', 'vcfIn', lvl2);
 
-  const f2 = v['lpf.type'] === '2';
+  const circuit = FILTER_CIRCUITS[v['lpf.type'] === '2' ? 2 : 1];
   return {
     osc,
     oscOuts: true,
     noise: { level: w1 === 'noise' ? level10(v['mix.vco1'], 0.8) : 0, color: 'white', tone: 0.9, gain: 1 },
     ext: { level: 0 },
-    hpf: { cutoff: hpHz(v['hpf.cutoff']), res: peak(v['hpf.peak']), envAmt: 0, envSrc: 'env2', kbd: 0 },
+    hpf: { cutoff: hpHz(v['hpf.cutoff']), res: circuit.peak(v['hpf.peak']), envAmt: 0, envSrc: 'env2', kbd: 0 },
     filter: {
-      type: 'ladder', mode: 'lp', cutoff: lpHz(v['lpf.cutoff']), res: peak(v['lpf.peak']),
-      envAmt: 0, envSrc: 'env2', kbd: 0, drive: f2 ? 1.3 : 0.85,
+      type: 'ladder', mode: 'lp', cutoff: lpHz(v['lpf.cutoff']), res: circuit.peak(v['lpf.peak']),
+      envAmt: 0, envSrc: 'env2', kbd: 0, drive: circuit.drive,
     },
     // EG1 is delay–attack–release: it climbs to full and stays there until the key is let go.
     env1: { a: eg1Att(v['eg1.attack']), d: 0.01, s: 1, r: eg1Rel(v['eg1.release']), dly: eg1Dly(v['eg1.delay']) },

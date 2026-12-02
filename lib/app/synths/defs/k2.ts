@@ -59,7 +59,18 @@ const S10T: KnobScale = {
 /** Panel 0–10 → Hz. The manual gives 10 Hz–20 kHz for both filters but no taper, so both are exponential. */
 const hpHz = (v: number): number => expMap(v / 10, 12, 12000);
 const lpHz = (v: number): number => expMap(v / 10, 20, 18000);
-const peak = (v: number): number => (v / 10) * 1.08;
+/**
+ * The FILTER 1/2 switch (t-367). The spec reads the two positions as the MS-20's two filter circuits, the early Korg 35
+ * and the later one, in that order; reviews of the K-2 say the same (FILTER 1 the original MS-20's, FILTER 2 the MS-20
+ * mini's), and describe the Korg 35's resonance as the rough, fuzzy one and the later circuit as the cleaner. So FILTER 1
+ * is the harsher: its PEAK rises sooner on both filters (self-oscillating from about 8.7 rather than 9.1) and the
+ * low-pass is driven harder into its saturation. FILTER 2 keeps the straight resonance curve and the lighter drive.
+ * Both stay 24 dB/oct ladders, as the spec gives both filters.
+ */
+const FILTER_CIRCUITS = {
+  '1': { peak: (v: number): number => Math.pow(v / 10, 0.8) * 1.1, drive: 1.3 },
+  '2': { peak: (v: number): number => (v / 10) * 1.08, drive: 0.85 },
+} as const;
 const mgHz = (v: number): number => expMap(v / 10, 0.1, 22); // specifications: 0.1 Hz – 22 Hz
 // Envelope times straight off the specifications table.
 const eg1Dly = (v: number): number => (v <= 0 ? 0 : expMap(v / 10, 0.01, 5.5));
@@ -570,10 +581,12 @@ controls.push({
     { v: '1', label: 'FILTER 1' },
     { v: '2', label: 'FILTER 2' },
   ],
-  def: '1',
+  // FILTER 2, the cleaner circuit, so the init patch and every library sound that leaves the switch alone keep the
+  // sound they had before the two circuits were told apart (t-367).
+  def: '2',
   label: 'Filter type',
   labelPos: 'none',
-  help: 'Picks between two filter circuits. FILTER 2 is the more aggressive of the two: it distorts sooner and screams harder when PEAK is up. The switch governs both filters, not just the low-pass.',
+  help: 'Picks between the MS-20’s two filter circuits. FILTER 1 is the original, rougher one: PEAK bites sooner on both filters and the low-pass distorts more, so it screams harder. FILTER 2 is the later, cleaner circuit: the resonance comes in more gradually and the tone stays smoother. The switch governs both filters, not just the low-pass.',
 });
 text(794, 258, 'FILTER 1', 10);
 text(794, 378, 'FILTER 2', 10);
@@ -1224,7 +1237,7 @@ const areas: Area[] = [
     module: 'filter',
     keywords: 'lowpass cutoff peak resonance brightness scream filter 1 2 korg 35',
     rects: [{ x: 768, y: 20, w: 214, h: 440 }],
-    help: 'The main tone control. CUTOFF FREQUENCY sets how bright the sound is and PEAK adds resonance; past about 7 it screams. The FILTER 1 / FILTER 2 switch picks between two circuits, the second more aggressive than the first, and it governs the high-pass filter too.',
+    help: 'The main tone control. CUTOFF FREQUENCY sets how bright the sound is and PEAK adds resonance; past about 7 it screams. The FILTER 1 / FILTER 2 switch picks between two circuits, the first rougher than the second, and it governs the high-pass filter too.',
   },
   {
     id: 'lpmod',
@@ -1368,7 +1381,7 @@ function toEngine(v: ControlValues, ctx: EngineContext): EngineParams {
   add(lpEg, 'cutoff', dep(num(v, 'lpmod.eg2'), 8));
   if (w2 === 'ring') add('ring', 'vcfIn', lvl2);
 
-  const f2 = v['lpf.type'] === '2';
+  const circuit = FILTER_CIRCUITS[v['lpf.type'] === '2' ? '2' : '1'];
   return {
     osc,
     oscOuts: true,
@@ -1381,7 +1394,7 @@ function toEngine(v: ControlValues, ctx: EngineContext): EngineParams {
     ext: { level: 0 },
     hpf: {
       cutoff: hpHz(num(v, 'hpf.cutoff')),
-      res: peak(num(v, 'hpf.peak')),
+      res: circuit.peak(num(v, 'hpf.peak')),
       envAmt: 0,
       envSrc: 'env2',
       kbd: 0,
@@ -1390,11 +1403,11 @@ function toEngine(v: ControlValues, ctx: EngineContext): EngineParams {
       type: 'ladder',
       mode: 'lp',
       cutoff: lpHz(num(v, 'lpf.cutoff')),
-      res: peak(num(v, 'lpf.peak')),
+      res: circuit.peak(num(v, 'lpf.peak')),
       envAmt: 0,
       envSrc: 'env2',
       kbd: 0,
-      drive: f2 ? 1.3 : 0.85,
+      drive: circuit.drive,
     },
     // EG1 is delay–attack–release: it climbs to full and stays there until the key is let go.
     env1: {
