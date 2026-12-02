@@ -34,12 +34,36 @@ vi.mock('@/components/app/panel/synth-panel', () => ({
   PANEL_ALL_ID: 'kysPanelAll',
   SynthPanel: ({
     values,
+    cables,
+    areasOn,
     onChange,
+    onConnect,
+    onRemoveCable,
+    onNote,
   }: {
     values: ControlValues;
+    cables: { from: string; to: string }[];
+    areasOn: boolean;
     onChange: (id: string, v: ControlValue | null) => void;
+    onConnect: (from: string, to: string) => void;
+    onRemoveCable: (i: number) => void;
+    onNote: (n: number, on: boolean) => void;
   }) => (
-    <div>
+    <div data-explain={String(areasOn)}>
+      <output aria-label="Panel cables">{cables.map((c) => `${c.from}>${c.to}`).join(',')}</output>
+      <button type="button" onClick={() => onConnect('lfo.out', 'filter.cv')}>
+        Patch a cable
+      </button>
+      <button type="button" onClick={() => onRemoveCable(0)}>
+        Pull the first cable
+      </button>
+      <button
+        type="button"
+        onPointerDown={() => onNote(60, true)}
+        onPointerUp={() => onNote(60, false)}
+      >
+        Touch plate
+      </button>
       <output aria-label="Panel cutoff">{String(values['filter.cutoff'])}</output>
       <output aria-label="Panel loudness decay switch">{String(values['env.loudDecay'])}</output>
       <button type="button" onClick={() => onChange('filter.cutoff', 3)}>
@@ -51,7 +75,15 @@ vi.mock('@/components/app/panel/synth-panel', () => ({
     </div>
   ),
 }));
-vi.mock('@/components/app/synth/inspector', () => ({ Inspector: () => <aside>Inspector</aside> }));
+vi.mock('@/components/app/synth/inspector', () => ({
+  Inspector: ({ onUnplug }: { onUnplug: (from: string, to: string) => void }) => (
+    <aside>
+      <button type="button" onClick={() => onUnplug('lfo.out', 'filter.cv')}>
+        Unplug in the inspector
+      </button>
+    </aside>
+  ),
+}));
 vi.mock('@/components/app/synth/keyboard', () => ({
   Keyboard: ({
     noteOn,
@@ -113,8 +145,11 @@ beforeAll(() => {
 beforeEach(() => {
   window.localStorage.clear();
   engine.running = false;
-  engine.send.mockClear();
-  engine.resume.mockClear();
+  engine.send.mockReset();
+  engine.resume.mockReset();
+  engine.resume.mockImplementation(async () => {
+    engine.running = true;
+  });
   highlightStore.set([]);
   meterStore.set({ gate: false, lfo: 0, overload: 0, power: false });
   loadSynthDef.mockImplementation((id: string) => (id === 'model-d' ? Promise.resolve(def) : null));
@@ -273,6 +308,86 @@ describe('Part 1', () => {
   });
 });
 
+describe('the live panel', () => {
+  it('shows its sections when Explain is on', async () => {
+    await renderLesson();
+    const explain = screen.getByRole('button', { name: 'Explain sections' });
+    expect(explain).toHaveAttribute('aria-pressed', 'false');
+    fireEvent.click(explain);
+    expect(explain).toHaveAttribute('aria-pressed', 'true');
+    expect(document.querySelector('[data-explain="true"]')).not.toBeNull();
+  });
+
+  it('plays a note from the panel itself', async () => {
+    await renderLesson();
+    const plate = screen.getByRole('button', { name: 'Touch plate' });
+    fireEvent.pointerDown(plate);
+    fireEvent.pointerUp(plate);
+    await waitFor(() => expect(sent('noteOn')).toEqual([{ type: 'noteOn', n: 60, v: 0.85 }]));
+    expect(sent('noteOff')).toEqual([{ type: 'noteOff', n: 60 }]);
+  });
+
+  it('patches, pulls and unplugs cables, and a loaded sound clears them', async () => {
+    await renderLesson();
+    const cables = screen.getByLabelText('Panel cables');
+    fireEvent.click(screen.getByRole('button', { name: 'Patch a cable' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Patch a cable' }));
+    expect(cables).toHaveTextContent(/^lfo\.out>filter\.cv$/);
+    fireEvent.click(screen.getByRole('button', { name: 'Pull the first cable' }));
+    expect(cables).toBeEmptyDOMElement();
+    fireEvent.click(screen.getByRole('button', { name: 'Patch a cable' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Unplug in the inspector' }));
+    expect(cables).toBeEmptyDOMElement();
+    fireEvent.click(screen.getByRole('button', { name: 'Patch a cable' }));
+    const pad = screen
+      .getByRole('heading', { name: 'Slow-blooming pad' })
+      .closest('.rc') as HTMLElement;
+    fireEvent.click(within(pad).getByRole('button', { name: 'Load and play' }));
+    expect(cables).toBeEmptyDOMElement();
+  });
+
+  it('says so when the engine cannot take the panel, and keeps the drawings', async () => {
+    engine.send.mockImplementation((m: { type: string }) => {
+      if (m.type === 'params') throw new Error('no voice');
+    });
+    await renderLesson();
+    expect(await screen.findByRole('alert')).toHaveTextContent('The sound could not start');
+    expect(screen.getByText('cutoff 707 Hz')).toBeInTheDocument();
+    // Load and play stops at the panel it could not set: no phrase.
+    const bass = screen
+      .getByRole('heading', { name: 'Warm held bass' })
+      .closest('.rc') as HTMLElement;
+    fireEvent.click(within(bass).getByRole('button', { name: 'Load and play' }));
+    await waitFor(() => expect(engine.resume).toHaveBeenCalled());
+    expect(sent('phrase')).toHaveLength(0);
+  });
+
+  it('plays nothing when the browser will not start sound', async () => {
+    engine.resume.mockRejectedValueOnce(new Error('not allowed'));
+    await renderLesson();
+    const bass = screen
+      .getByRole('heading', { name: 'Warm held bass' })
+      .closest('.rc') as HTMLElement;
+    fireEvent.click(within(bass).getByRole('button', { name: 'Load and play' }));
+    await waitFor(() => expect(engine.resume).toHaveBeenCalled());
+    expect(sent('phrase')).toHaveLength(0);
+    // Sound already on: no second start.
+    engine.running = true;
+    engine.resume.mockClear();
+    fireEvent.click(within(bass).getByRole('button', { name: 'Load and play' }));
+    await waitFor(() => expect(sent('phrase')).toHaveLength(1));
+    expect(engine.resume).not.toHaveBeenCalled();
+  });
+
+  it('stops what it played, and what it lit, when it goes', async () => {
+    const view = await renderLesson();
+    highlightStore.set(['filter.cutoff']);
+    view.unmount();
+    expect(sent('panic')).not.toHaveLength(0);
+    expect(highlightStore.get()).toEqual([]);
+  });
+});
+
 describe('before and without the panel', () => {
   it('shows the drawings while the panel loads, and says so when it cannot', async () => {
     let arrive: (d: typeof def) => void = () => undefined;
@@ -282,6 +397,13 @@ describe('before and without the panel', () => {
     expect(screen.getByText('cutoff 707 Hz')).toBeInTheDocument();
     await act(async () => arrive(def));
     expect(await screen.findByText('Turn the panel’s cutoff to 3')).toBeInTheDocument();
+    cleanup();
+
+    loadSynthDef.mockImplementation(() => Promise.reject(new Error('chunk lost')));
+    render(<PartOne synth={MODEL_D} synths={[MODEL_D]} onPick={vi.fn()} map={modelDMap} />);
+    expect(
+      await screen.findByText(/The Behringer Model D panel could not be loaded\./)
+    ).toBeInTheDocument();
     cleanup();
 
     loadSynthDef.mockImplementation(() => null);
