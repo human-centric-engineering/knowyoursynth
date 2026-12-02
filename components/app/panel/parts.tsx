@@ -6,7 +6,13 @@
 // Transliterated from the prototype file `prototype/src/panel/parts.jsx` (decision D3): same parts, same order, same drawing.
 import { Fragment, memo, useEffect, useRef, useState } from 'react';
 import type { CSSProperties, KeyboardEvent, MouseEvent, PointerEvent, ReactNode } from 'react';
-import { focusStore, highlightStore, meterStore, useStore } from '@/components/app/synth/stores';
+import {
+  focusStore,
+  heldButtonStore,
+  highlightStore,
+  meterStore,
+  useStore,
+} from '@/components/app/synth/stores';
 import type { ItemFocus } from '@/components/app/synth/stores';
 import { moduleOf } from '@/lib/app/synths/lib/modules';
 import { matrixClick } from '@/lib/app/synths/lib/matrix-points';
@@ -1361,6 +1367,15 @@ export function RingButton({ c, lit, ctx }: { c: ButtonControl; lit: boolean; ct
  * A row of backlit buttons that choose one of several options (radio buttons): one control, one button per option at
  * the option's own `x, y`. Used for panel modes such as the DeepMind's envelope select and its EDIT buttons.
  */
+/** Lets go of the held button (`heldButtonStore`) wherever the pointer is released. */
+const releaseHeld = (): void => heldButtonStore.set(null);
+/** A select's button pressed and not yet let go: the split gesture (hold SPLIT, press a key) reads it. */
+const holdButton = (id: string, v: string): void => {
+  heldButtonStore.set({ id, v });
+  window.addEventListener('pointerup', releaseHeld, { once: true });
+  window.addEventListener('pointercancel', releaseHeld, { once: true });
+};
+
 export const Select = memo(function Select({
   c,
   value,
@@ -1478,12 +1493,19 @@ export const Select = memo(function Select({
                 });
                 onChange(c.id, pick(c, o, value));
               }}
+              onPointerDown={() => holdButton(c.id, String(o.v))}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault();
+                  if (e.repeat) return;
+                  heldButtonStore.set({ id: c.id, v: String(o.v) });
                   onChange(c.id, pick(c, o, value));
                 }
               }}
+              onKeyUp={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') releaseHeld();
+              }}
+              onBlur={releaseHeld}
             />
           </g>
         );

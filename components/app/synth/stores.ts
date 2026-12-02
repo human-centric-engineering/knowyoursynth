@@ -172,6 +172,8 @@ export const moveStore = createStore<{ id: string; ids: string[] } | null>(null)
 export const pendingStore = createStore<string | null>(null); // jack id of a cable the player has started but not yet plugged in
 export const lensStore = createStore<PanelPoint | null>(null); // { x, y } in panel units while the magnifier is over the faceplate
 export const findStore = createStore<FindTarget | null>(null); // { kind: 'control' | 'jack' | 'area', id } the search is pointing at
+/** The panel button being held down now (pointer or key), as the control and the value it picks: the split gesture reads it. */
+export const heldButtonStore = createStore<{ id: string; v: string } | null>(null);
 /**
  * The sound map (src/lib/soundmap.js): `state[id]` is 'on' | 'zero' | 'dead' for controls and 'from>to' cables, `heat[id]`
  * 0..1 for knobs and sliders. `why[id]` = the ways in to a dead control, once it has been pointed at and worked out:

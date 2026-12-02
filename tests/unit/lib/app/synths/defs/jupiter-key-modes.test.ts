@@ -187,3 +187,39 @@ describe('Jupiter-6 KEY MODE', () => {
     expect(c.fmt(5)).toBe('upper 100 %');
   });
 });
+
+describe('the split point the player moves (t-372)', () => {
+  const MOVED: EngineContext = { ...CTX, split: 53 };
+
+  it.each([
+    ['Jupiter-6 SPLIT-1', jupiter6, 'split1'],
+    ['Jupiter-6 SPLIT-2', jupiter6, 'split2'],
+    ['Jupiter-8 SPLIT', jupiter8, 'split'],
+  ] as const)('%s splits at middle C until moved, then at the key pressed', (_n, def, mode) => {
+    const v = { ...def.init, 'kbd.keyMode': mode };
+    expect(def.toEngine(v, CTX).layer?.split).toBe(60);
+    expect(def.toEngine(v, MOVED).layer?.split).toBe(53);
+  });
+
+  it('has no split at WHOLE, or in the Jupiter-8’s DUAL, wherever the point was moved', () => {
+    expect(jupiter6.toEngine(jupiter6.init, MOVED).layer).toBeUndefined();
+    expect(
+      jupiter8.toEngine({ ...jupiter8.init, 'kbd.keyMode': 'dual' }, MOVED).layer?.split
+    ).toBeUndefined();
+  });
+
+  it.each([
+    ['Jupiter-6', jupiter6, ['split1', 'split2']],
+    ['Jupiter-8', jupiter8, ['split']],
+  ] as const)(
+    'the %s names its KEY MODE split buttons as what moves it, from middle C',
+    (_n, def, on) => {
+      expect(def.performance?.split).toEqual({ control: 'kbd.keyMode', on, at: 60 });
+      const keyMode = def.controls.find((c) => c.id === 'kbd.keyMode');
+      const values = keyMode?.type === 'select' ? keyMode.options.map((o) => o.v) : [];
+      expect(values).toEqual(expect.arrayContaining([...on]));
+      expect(keyMode?.help).toMatch(/press a key to move the split/);
+      expect(keyMode?.help).not.toMatch(/stays at middle C/);
+    }
+  );
+});

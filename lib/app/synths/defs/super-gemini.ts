@@ -10,7 +10,8 @@
  * 2, which can ring-modulate, sync or become an LFO with a sub-oscillator; MIX; a 6 dB high-pass into a 24 dB low-pass
  * with drive; a VCA with ENV 2 or a fixed envelope; ENV 1 with hold stages, invert and loop; LFO 1; and a delay send.
  * KEYBOARD plays one layer (SINGLE, the one LAYER picks), both stacked (DUAL, the engine's `layer`) or one each side of
- * C4 (SPLIT, `layer.split`, t-133). The view adds the performance section beside the keys and the top of the keys.
+ * a split point (SPLIT, `layer.split`, t-133): C4, or the key played while SPLIT is held (`performance.split`,
+ * t-372). The view adds the performance section beside the keys and the top of the keys.
  * That is the full (Long) view; the synth opens compact (`compact`), with the keys left out.
  *
  * Approximations, all in the notes' limits: DDS 1's super core is the centre oscillator and two detuned sisters (three
@@ -1100,7 +1101,7 @@ controls.push({
   name: 'KEYBOARD',
   label: 'KEYBOARD',
   labelPos: 'none',
-  help: 'How the two layers share the keys: SINGLE plays the layer LAYER picks across the whole keyboard; DUAL stacks both on every key; SPLIT puts the lower layer below C4 and the upper from C4 up. On the hardware hold SPLIT and play a key to move the split; here it stays at C4.',
+  help: 'How the two layers share the keys: SINGLE plays the layer LAYER picks across the whole keyboard; DUAL stacks both on every key; SPLIT puts the lower layer below the split point and the upper from it up. Hold SPLIT and play a key to move the split: that key becomes the lowest of the upper layer. The split is not stored: it is back at C4 when the synth opens.',
   kind: 'enum',
   def: 'single',
   options: [
@@ -1798,7 +1799,7 @@ const areas: Area[] = [
     module: 'mode',
     keywords: 'hold single dual split layer bi-timbral performance',
     rects: [R(280, 466, 714, 608)],
-    help: 'KEYBOARD sets how the two layers share the keys: one layer (SINGLE), both on every key (DUAL) or one each side of C4 (SPLIT). LAYER picks the layer SINGLE plays. HOLD keeps each layer’s arpeggio running after the keys are let go.',
+    help: 'KEYBOARD sets how the two layers share the keys: one layer (SINGLE), both on every key (DUAL) or one each side of a split point (SPLIT: C4 until you hold SPLIT and play a key). LAYER picks the layer SINGLE plays. HOLD keeps each layer’s arpeggio running after the keys are let go.',
   },
   {
     id: 'voice',
@@ -2194,6 +2195,9 @@ function delayFx(v: ControlValues, sides: Side[]): FxParams {
   };
 }
 
+/** C4: where the keyboard splits until the player moves it. */
+const SPLIT_AT = 60;
+
 function toEngine(v: ControlValues, ctx: EngineContext): EngineParams {
   const mode = String(v['kbd.mode']);
   const single = mode === 'single';
@@ -2234,7 +2238,7 @@ function toEngine(v: ControlValues, ctx: EngineContext): EngineParams {
   return {
     ...top,
     poly: { voices, stack, mono, detune: unison ? 0.15 : 0 },
-    ...(single ? {} : { layer: mode === 'split' ? { ...lo, split: 60 } : lo }),
+    ...(single ? {} : { layer: mode === 'split' ? { ...lo, split: ctx.split ?? SPLIT_AT } : lo }),
     arp: {
       on: v['arp.on'] === true && arpMode !== undefined,
       // the arpeggiator steps in sixteenths, so the tempo is scaled to the CLK DIV's note value
@@ -2284,6 +2288,7 @@ const superGemini: SynthDef & { version: number } = {
   areas,
   controls,
   jacks: [],
+  performance: { split: { control: 'kbd.mode', on: ['split'], at: SPLIT_AT } },
   init,
   // Init is already the upper layer's DDS 1 sawtooth alone, with the loudness an organ gate. The Default patch opens
   // its low-pass filter all the way, with no keyboard tracking.

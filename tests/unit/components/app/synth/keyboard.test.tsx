@@ -582,3 +582,15 @@ describe('Keyboard wheels played along with (`f-performance-wheels` t-311)', () 
     expect(sign().getAttribute('role')).toBe('status');
   });
 });
+
+describe('Keyboard split readout (t-372)', () => {
+  it('says where a split keyboard divides, by note name', () => {
+    setup({ split: 53 });
+    expect(screen.getByText('Split F3')).toBeInTheDocument();
+  });
+
+  it('says nothing when the keyboard is not split', () => {
+    setup({ split: null });
+    expect(screen.queryByText(/^Split /)).toBeNull();
+  });
+});

@@ -7,7 +7,8 @@
  *
  * The Jupiter-8 holds an upper and a lower patch and plays them whole, split or layered (DUAL). This app keeps one
  * panel, so both halves play it (t-364, the owner's ruling): KEY MODE plays it whole, on both halves of every key
- * (the engine's `layer`, four notes) or split at C4 (`layer.split`), BALANCE sets the halves against each other and
+ * (the engine's `layer`, four notes) or split (`layer.split`) at C4 or where the player moved it by holding SPLIT and
+ * pressing a key (`performance.split`, t-372), BALANCE sets the halves against each other and
  * PORTAMENTO UPPER ONLY glides the upper half alone. In SPLIT each half has four voices, the arpeggio plays the lower
  * half, and each HOLD button holds its own half. PANEL MODE is printed. The patch memory, the
  * display and the tape memory are printed only. The bender is drawn for reference: the app's mod wheel stands in for
@@ -1166,7 +1167,7 @@ sel(
     module: 'mode',
     label: 'KEY MODE',
     name: 'Key mode',
-    help: 'How the keyboard plays the two halves of the synth. WHOLE: one half on all eight voices. SPLIT: the lower half below middle C and the upper half from middle C up, four voices each, with the arpeggio on the lower half. DUAL: both halves on every key, four notes at a time, thicker and louder. The hardware gives each half its own patch; here both play the panel, so DUAL doubles each note and SPLIT is the same sound either side unless BALANCE or PORTAMENTO UPPER ONLY sets them apart. On the hardware the split point can be moved; here it stays at middle C.',
+    help: 'How the keyboard plays the two halves of the synth. WHOLE: one half on all eight voices. SPLIT: the lower half below the split point (middle C at first) and the upper half from it up, four voices each, with the arpeggio on the lower half. DUAL: both halves on every key, four notes at a time, thicker and louder. The hardware gives each half its own patch; here both play the panel, so DUAL doubles each note and SPLIT is the same sound either side unless BALANCE or PORTAMENTO UPPER ONLY sets them apart. Hold SPLIT and press a key to move the split: that key becomes the lowest of the upper half. As on the hardware, the split is not stored: it is back at middle C when the synth opens.',
   }
 );
 (['DUAL', 'SPLIT', 'WHOLE'] as const).forEach((t, i) => T(740 + 30 * i, 507, t, 7));
@@ -1573,7 +1574,7 @@ const areas: Area[] = [
     module: 'mode',
     keywords: 'split dual layer whole lower upper bi-timbral',
     rects: [RP(718, 416, 893, 529)],
-    help: 'The Jupiter-8 holds two patches. KEY MODE plays one over the whole keyboard (WHOLE), one each side of middle C (SPLIT), or both on every key, four notes at a time (DUAL). Here both halves play the one panel, so PANEL MODE, which picks the half the panel edits, is printed only.',
+    help: 'The Jupiter-8 holds two patches. KEY MODE plays one over the whole keyboard (WHOLE), one each side of a split point you move by holding SPLIT and pressing a key (SPLIT), or both on every key, four notes at a time (DUAL). Here both halves play the one panel, so PANEL MODE, which picks the half the panel edits, is printed only.',
   },
   {
     id: 'memory',
@@ -1801,10 +1802,13 @@ function wholeVoice(v: ControlValues, ctx?: Partial<EngineContext>): EngineParam
   };
 }
 
+/** Middle C: where the keyboard splits until the player moves it. */
+const SPLIT_AT = 60;
+
 /**
  * KEY MODE. WHOLE is the panel on all eight voices. SPLIT and DUAL play the panel on both halves (t-364: one panel, so
  * both halves are the same patch): the upper half is the top level and the lower half the engine's `layer`, split at
- * middle C or on every key. `poly.voices` counts notes under `layer`: eight across a split keyboard, four a side
+ * the player's split point or on every key. `poly.voices` counts notes under `layer`: eight across a split keyboard, four a side
  * (`layer.voices`), four in DUAL, and UNISON stacks a half's four voices. BALANCE fades one half; DUAL turns each
  * down, as two on every key are summed. UPPER ONLY glides the upper half alone. HOLD holds notes with the arpeggio
  * off and latches it with it on; split, the arpeggio takes the lower half (`arp.below`) and each button its own half.
@@ -1841,7 +1845,7 @@ function toEngine(v: ControlValues, ctx?: Partial<EngineContext>): EngineParams 
     vca: half(Math.min(1, 1 + bal)),
     poly: { ...polyOf, hold: !!v['kbd.holdUpper'] },
     ...(p.arp ? { arp: { ...p.arp, hold: holdLower, below: true } } : {}),
-    layer: { ...lower, split: 60, voices: 4, hold: holdLower && !arpEngaged },
+    layer: { ...lower, split: ctx?.split ?? SPLIT_AT, voices: 4, hold: holdLower && !arpEngaged },
   };
 }
 
@@ -1900,6 +1904,7 @@ const jupiter8: SynthDef & { version: number } = {
   areas,
   controls,
   jacks: [],
+  performance: { split: { control: 'kbd.keyMode', on: ['split'], at: SPLIT_AT } },
   init,
   // Init has both VCOs' sawtooths in the SOURCE MIX, VCO-2 an octave up. The Default patch turns the mix all the way to
   // VCO-1, alone; the filter is already open, and ENV-2 (the loudness) already an organ gate.

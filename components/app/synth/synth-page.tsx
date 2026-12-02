@@ -271,6 +271,7 @@ import { logger } from '@/lib/logging';
 import { Tour } from '@/components/app/synth/tour';
 import type { TutorDesign } from '@/components/app/tutor/apply';
 import { TutorPanel } from '@/components/app/tutor/tutor-panel';
+import { useSplitPoint } from '@/components/app/synth/split-point';
 import { useMidi } from '@/components/app/synth/use-midi';
 import { useMidiOut } from '@/components/app/sequencer/use-midi-out';
 import { useClockIn } from '@/components/app/sequencer/use-clock-in';
@@ -1234,6 +1235,15 @@ function Synth({
     }
   }, [engine]);
 
+  // Hold a SPLIT button and press a key: the key moves the split point and does not play (`performance.split`). The
+  // keyboard says where it is while the panel is split.
+  const splitPoint = useSplitPoint(synthDef);
+  const takeSplit = splitPoint.take;
+  const splitSpec = synthDef.performance?.split;
+  const splitShown =
+    splitSpec && splitSpec.on.includes(String(sess.values[splitSpec.control]))
+      ? splitPoint.at
+      : null;
   // The voice's settings for a set of panel values: the panel's own, or (mod lanes) with a lane's values in them.
   // `at` and `b` are the mod and pitch wheels the settings are for: the hand's, or a lane's (`performance.ts`).
   const engineParams = useCallback(
@@ -1242,12 +1252,13 @@ function Synth({
         wheel: at,
         bend: b,
         patched: patchedJacks(sess.cables),
+        ...(splitPoint.at != null ? { split: splitPoint.at } : {}),
       });
       p.cables = cablesToEngine(synthDef, sess.cables, values);
       p.wheel = at;
       return p;
     },
-    [synthDef, sess.cables, wheel, bend]
+    [synthDef, sess.cables, wheel, bend, splitPoint.at]
   );
 
   // The error is set only when it changes: this runs on every frame of a glide, and setting state each time (even to
@@ -1386,6 +1397,7 @@ function Synth({
       // Dropped, not queued, while a patch loads: from the keys, MIDI in and the scope's keyboard alike. And while an
       // unmodelled member's blank panel is in the panel's place, as there is nothing there to play.
       if (!engine || isLoading() || blankRef.current) return;
+      if (takeSplit(n)) return;
       void ensureAudio();
       if (noteToSeq.current(n, v)) {
         seqTook.current.set(n, (seqTook.current.get(n) ?? 0) + 1);
@@ -1406,7 +1418,7 @@ function Synth({
       engine.send({ type: 'noteOn', n, v });
       setSounding(true);
     },
-    [engine, ensureAudio, hold, isLoading, setSounding]
+    [engine, ensureAudio, hold, isLoading, setSounding, takeSplit]
   );
   // Hold keeps only the notes started under it: one already sounding when Hold went on still stops when released.
   const noteOff = useCallback(
@@ -4082,6 +4094,7 @@ function Synth({
                     along={along}
                     hold={hold}
                     onHold={setHoldMode}
+                    split={splitShown}
                     noteOn={noteOn}
                     noteOff={noteOff}
                   />

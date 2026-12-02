@@ -209,6 +209,12 @@ export interface PerformanceInputs {
    * hears as itself: there is no CC to name. It springs back to the centre when let go.
    */
   bend?: { range: number };
+  /**
+   * A split point the player moves: hold one of the `on` buttons of select `control` and press a key (on screen or
+   * MIDI), and that key becomes the split instead of playing. It is the page's, like the wheels: not saved with the
+   * panel, and back at `at` (a MIDI note) when the page opens. `toEngine()` hears it as `EngineContext.split`.
+   */
+  split?: { control: string; on: string[]; at: number };
 }
 
 /** The language a panel is printed in, and the English for each printed string. */
@@ -296,6 +302,11 @@ export interface EngineContext {
    * synth that declares a pitch wheel (`SynthDef.performance.bend`), which adds it to pitch scaled by its range.
    */
   bend?: number;
+  /**
+   * Where the player has moved the split point (`SynthDef.performance.split`), a MIDI note: the lowest key of the
+   * upper half. Absent is the synth's own `at`.
+   */
+  split?: number;
   /** Which jacks have a cable, inputs and outputs alike (an output flag is for insert jacks such as the Kobol's VCO 2 OUT). */
   patched: Record<string, boolean>;
 }

@@ -16,6 +16,7 @@ import type { CSSProperties, Dispatch, PointerEvent, SetStateAction } from 'reac
 import { useWheelWanted } from '@/components/app/synth/sound-map';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { notesStore, useStore } from '@/components/app/synth/stores';
+import { noteName } from '@/components/app/sequencer/labels';
 import type { WheelSays } from '@/lib/app/synths/lib/performance';
 import type { FollowSign } from '@/lib/app/sequencer/play-along';
 
@@ -364,6 +365,8 @@ export interface KeyboardProps {
   along?: WheelsAlong | null;
   hold: boolean;
   onHold: (h: boolean) => void;
+  /** Where a split keyboard divides (a MIDI note, the upper half's lowest key), said under Hold. Absent: not split. */
+  split?: number | null;
   noteOn: (n: number) => void;
   noteOff: (n: number) => void;
 }
@@ -379,6 +382,7 @@ export function Keyboard({
   along = null,
   hold,
   onHold,
+  split = null,
   noteOn,
   noteOff,
 }: KeyboardProps) {
@@ -575,6 +579,14 @@ export function Keyboard({
         >
           Hold
         </button>
+        {split != null && (
+          <span
+            className="kys-label text-center text-(--kys-faint)"
+            title="Hold a SPLIT button on the panel and press a key to move the split"
+          >
+            Split {noteName(split)}
+          </span>
+        )}
       </div>
     </div>
   );
