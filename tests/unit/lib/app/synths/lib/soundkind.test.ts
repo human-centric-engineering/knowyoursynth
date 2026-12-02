@@ -152,6 +152,20 @@ describe('soundFeatures', () => {
     );
   });
 
+  it('counts a layered patch’s notes as the engine does: its voices over its stack, the layer taking no more', () => {
+    const layer = monoParams();
+    const poly = (voices: number, stack: number) => ({ voices, stack, mono: false });
+    // The Jupiter-8's SPLIT and DUAL, and the Jupiter-6's SPLIT-1 with UNISON
+    expect(voicesOf(monoParams({ poly: poly(8, 1), layer }))).toBe(8);
+    expect(voicesOf(monoParams({ poly: poly(4, 1), layer }))).toBe(4);
+    expect(
+      voicesOf(monoParams({ poly: poly(6, 2), layer: { ...layer, split: 60, voices: 4 } }))
+    ).toBe(3);
+    // the same voices without a layer read the same
+    expect(voicesOf(monoParams({ poly: poly(8, 1) }))).toBe(8);
+    expect(voicesOf(monoParams({ poly: poly(6, 2) }))).toBe(3);
+  });
+
   it('counts a note per oscillator when they are assigned to notes, and two for a duophonic keyboard', () => {
     expect(voicesOf(monoParams({ oscAssign: { mode: 'poly' } }))).toBe(3);
     const oneOffKeys = monoParams().osc.map((o, i) => (i === 2 ? { ...o, kbd: false } : o));

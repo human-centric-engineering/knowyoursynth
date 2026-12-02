@@ -1700,11 +1700,11 @@ octave above its key, or is thin at the bottom (the low note 9 dB or more below 
 
 #### Agreement with the library
 
-Measured on 2026-12-01 over the library's 6,203 sounds:
+Measured on 2026-12-02 over the library's 6,203 sounds:
 
-- **The detector reads the sound's own category for 2,820 of them (45.5%).** Picking the commonest category, bass, every
+- **The detector reads the sound's own category for 2,819 of them (45.4%).** Picking the commonest category, bass, every
   time would get 16.2%.
-- **Cross-validated: 2,758 (44.8%)**, over the 6,151 of 2026-11-29 (not re-measured since). Each fifth of the library is measured on a model fitted to the other four fifths.
+- **Cross-validated: 2,791 (45.0%)**. Each fifth of the library is measured on a model fitted to the other four fifths.
 - **15 sounds are silent on the probe notes**: `model-d/just-intonation-drone`, `model-d/slow-breaking-waves`,
   `pro-1/filter-clave`, `nymphes/nym-filter-whistle`, `malevolent/mal-extreme`, `grandmother/gm-ringing-ladder-ping`, `buchla-easel/easel-rainforest-cross-feedback` and `buchla-easel/easel-sonar-ping`, and six System 55 sequences whose 960 follows the app's clock and so stands on
   stage 1 under a held note with no transport (`s55-hi-nrg`, `s55-moroder-gallop`, `s55-newcleus-dotted`,
@@ -1732,11 +1732,18 @@ was fitted on: their 450 sounds agree on 216 where they agreed on 229, so it mov
 the 6,203 read 2,803 right, fewer than the committed model's 2,820. The floor was lowered on purpose: the sounds
 changed because the filter is now the 303's, not because the detector got worse at reading what it was fitted to.
 
+Then t-373 counted a layered patch's notes as the engine does, `poly.voices` over its stack, where the detector had
+halved them, so the 64 layered sounds (the CS-80's, Super Gemini's, Crema's, Deckard's Dream's, and the JP-8080's five
+dual ones) read twice the voices or more (the CS-80's 4 now 8). They agree on 27 before and after: `cs-80/cs-trill` now reads keys rather than lead,
+and `super-gemini/sg-crockett-pad` pad rather than lead. The library already read 2,819 before it, one fewer than at
+t-362, from the Jupiter, Neutron, Pro-1, Kobol and K-2 work since (t-364 to t-372; the sound has not been traced). Not
+refit: a refit read 2,804 right, fewer than the committed model's 2,819. The floor moves to one sound below that.
+
 When it was last measured there (t-191), CI's Linux x64 read one fx sound as lead instead: the renders are seeded, but
 the platforms' maths can differ in the last bit, and a sound near a feature's threshold can tip. The figures here are
 the macOS ones.
 
-`soundkind-library.test.ts` pins the 45.6% (its floor is one sound below the macOS count, for that tip), so a change to the probe, the engine, the features or the library can't
+`soundkind-library.test.ts` pins the 45.4% (its floor is one sound below the macOS count, for that tip), so a change to the probe, the engine, the features or the library can't
 make the detector worse without someone deciding it should. It renders the whole library, about three minutes of CPU,
 so it is the slowest test in the app. It sweeps on two worker threads rather than one per core: a sweep across every
 core starved the tests vitest runs alongside it into timeouts. It runs when something it imports changes (the probe
@@ -1747,18 +1754,18 @@ sound was read as strings or wind, so those columns are left out.
 
 | Label   |    bass |    lead |     pad |  pluck |    keys |      fx |  drone |    perc |     seq | brass | silent | Agree |
 | ------- | ------: | ------: | ------: | -----: | ------: | ------: | -----: | ------: | ------: | ----: | -----: | ----: |
-| bass    | **766** |      70 |       9 |      9 |      41 |       3 |     14 |      25 |      47 |     2 |      2 |   78% |
-| lead    |     118 | **601** |      61 |     10 |      67 |      26 |      3 |       6 |      39 |     1 |      1 |   64% |
-| pad     |       5 |      47 | **408** |      1 |      23 |      13 |     21 |       1 |      22 |     · |      1 |   75% |
-| pluck   |      49 |      30 |       6 | **75** |     134 |       4 |      1 |      24 |      35 |     · |      1 |   21% |
-| keys    |      86 |      92 |      31 |     53 | **307** |      15 |      4 |      17 |      54 |     4 |      · |   46% |
-| fx      |      53 |     143 |      36 |     13 |      22 | **187** |     16 |      53 |      48 |     · |      4 |   33% |
-| drone   |      25 |      55 |      93 |      · |      11 |      18 | **51** |       · |      15 |     · |      1 |   19% |
-| perc    |      76 |      32 |       · |     21 |      49 |      38 |      4 | **186** |      31 |     · |      3 |   42% |
-| seq     |     128 |      89 |      46 |     35 |      81 |      35 |     18 |      61 | **180** |     · |      1 |   27% |
-| brass   |      41 |      60 |      44 |      · |      43 |       1 |      1 |       1 |       · | **6** |      · |    3% |
-| strings |      16 |      48 |     114 |      · |      19 |       2 |      2 |       · |       7 |     · |      · |    0% |
-| wind    |      29 |     142 |      17 |      · |       2 |      11 |      2 |       · |      11 |     2 |      · |    0% |
+| bass    | **779** |      69 |       9 |      8 |      40 |       4 |     14 |      24 |      52 |     2 |      2 |   78% |
+| lead    |     130 | **605** |      61 |     10 |      66 |      26 |      3 |       6 |      40 |     1 |      1 |   64% |
+| pad     |       5 |      47 | **417** |      1 |      24 |      13 |     22 |       1 |      21 |     · |      1 |   76% |
+| pluck   |      57 |      30 |       6 | **70** |     135 |       4 |      1 |      23 |      37 |     · |      1 |   19% |
+| keys    |      91 |      96 |      31 |     53 | **312** |      15 |      4 |      18 |      56 |     4 |      · |   46% |
+| fx      |      57 |     148 |      36 |     10 |      24 | **191** |     16 |      59 |      49 |     · |      4 |   32% |
+| drone   |      26 |      53 |      93 |      · |      11 |      18 | **51** |       · |      16 |     · |      2 |   19% |
+| perc    |      89 |      29 |       · |     21 |      50 |      38 |      4 | **204** |      32 |     · |      3 |   43% |
+| seq     |     129 |      91 |      46 |     32 |      84 |      36 |     18 |      64 | **184** |     · |      1 |   27% |
+| brass   |      41 |      59 |      47 |      · |      45 |       1 |      1 |       1 |       · | **6** |      · |    3% |
+| strings |      18 |      50 |     119 |      · |      19 |       2 |      2 |       · |       7 |     · |      · |    0% |
+| wind    |      30 |     143 |      17 |      · |       2 |      11 |      2 |       · |      11 |     2 |      · |    0% |
 
 #### The disagreements
 

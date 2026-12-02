@@ -23,7 +23,11 @@ import { KIND_MODEL } from '@/lib/app/synths/lib/soundkind-model';
 import { sweepLibrary, sweepShard } from '@/scripts/soundkind-sweep';
 
 /**
- * Measured 2026-12-01 over the library's 6,203 sounds: 2,820 agree (45.46%) on macOS arm64, after t-362 moved the
+ * Measured 2026-12-02 over the library's 6,203 sounds: 2,819 agree (45.45%) on macOS arm64, after t-373 counted a
+ * layered patch's notes as the engine does (`poly.voices` over its stack, not halved): the 64 layered sounds agree on 27
+ * before and after, one gained and one lost. The library already read 2,819 before t-373, one fewer than below, from
+ * t-364 to t-372 (not traced). Not refit: a refit read 2,804 right, fewer than the committed model. So the floor is one
+ * sound below, 2,818 (45.43%), cut to four places. Before that, 2026-12-01: 2,820 agree (45.46%), after t-362 moved the
  * TB-303, TD-3 and Donner B1 onto the diode ladder: their 450 sounds agree on 216 where they agreed on 229. Not refit: a
  * refit read 2,803 right, fewer than the committed model. The floor is lowered on purpose: the sounds changed because the
  * filter is now the 303's. Before that, the SH-5's and MS-5's 26 sounds (t-358, t-359) agree on 14: 2,833 (45.67%).
@@ -40,9 +44,9 @@ import { sweepLibrary, sweepShard } from '@/scripts/soundkind-sweep';
  * Subharmonicon patchbay sounds; 2026-11-20 over 5,994: 2,746 (45.81%); 2026-11-14
  * over 5,829 sounds: 2,693 (46.20%); t-289's 98 Subharmonicon sounds, its own sequencers, agree on 9. At an earlier measure
  * (2,998 sounds), CI's Linux x64 read one fx sound as lead: renders are seeded, but the platforms' maths can differ in
- * the last bit. So the floor is one sound below, 2,819 (45.44%), cut to four places.
+ * the last bit, hence the sound below.
  */
-const MEASURED = 0.4544;
+const MEASURED = 0.4542;
 
 /** Threads for the sweep (see above). */
 const SWEEP_THREADS = 2;

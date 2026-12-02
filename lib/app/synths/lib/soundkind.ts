@@ -196,9 +196,8 @@ const semis = (a: number, b: number): number => (a > 0 && b > 0 ? 12 * Math.log2
 export function voicesOf(p: EngineParams): number {
   if (p.poly) {
     if (p.poly.mono) return 1;
-    // A layer plays every note on two stacks of voices.
-    const block = polyStack(p.poly) * (p.layer ? 2 : 1);
-    return Math.max(1, Math.floor(p.poly.voices / block));
+    // Under a `layer` `poly.voices` already counts notes (each takes a block of both stacks), as the engine reads it.
+    return Math.max(1, Math.floor(p.poly.voices / polyStack(p.poly)));
   }
   // The engine assigns notes to the first four oscillators that follow the keyboard.
   if (p.oscAssign?.mode === 'poly')
