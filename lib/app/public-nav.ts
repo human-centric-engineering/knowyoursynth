@@ -24,16 +24,17 @@
  *
  * Full guide: CUSTOMIZATION.md §4 · lib/public-nav/types.ts
  */
-import { Compass, Home, Info, Mail } from 'lucide-react';
+import { Compass, GraduationCap, Home, Info, Mail } from 'lucide-react';
 
 import type { PublicNavItem } from '@/lib/public-nav/types';
 
 /** Header nav. `null` = platform default; a non-null array replaces it. */
-// Know Your Synth: the platform's three links with Explore (`f-sharing` h2) after Home. Retyped rather than spread
-// from `DEFAULT_PUBLIC_NAV`, as `protected-nav.ts` is, because it goes in the middle. The footers keep the default.
+// Know Your Synth: the platform's three links with Explore (`f-sharing` h2) and Sound Design Intro (`f-learn`) after
+// Home. Retyped rather than spread from `DEFAULT_PUBLIC_NAV`, as `protected-nav.ts` is, because it goes in the middle. The footers keep the default.
 export const publicNavItems: PublicNavItem[] | null = [
   { href: '/', label: 'Home', icon: Home },
   { href: '/explore', label: 'Explore', icon: Compass },
+  { href: '/sound-design-intro', label: 'Sound Design Intro', icon: GraduationCap },
   { href: '/about', label: 'About', icon: Info },
   { href: '/contact', label: 'Contact', icon: Mail },
 ];

@@ -61,6 +61,7 @@ export const appOwnModules: readonly string[] = [
   'lib/app/bank/',
   'lib/app/catalogue/',
   'lib/app/families/',
+  'lib/app/learn/',
   'lib/app/links/',
   'lib/app/midi/',
   'lib/app/patterns/',

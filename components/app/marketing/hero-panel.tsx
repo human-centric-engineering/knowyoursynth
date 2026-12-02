@@ -23,10 +23,11 @@ export interface DrawnPanel {
 
 const drawn = new Map<string, DrawnPanel>();
 
-/** The panel's SVG, or null (logged) when it could not be drawn. */
+/** The panel's SVG, or null (logged, under `page`) when it could not be drawn. */
 export async function drawHeroPanel(
   def: AppSynthDef,
-  design: SynthDesign
+  design: SynthDesign,
+  page = 'Home page'
 ): Promise<DrawnPanel | null> {
   const key = `${def.id}:${def.version}:${design}`;
   const kept = drawn.get(key);
@@ -38,7 +39,7 @@ export async function drawHeroPanel(
     return panel;
   } catch (err) {
     // Not kept: the next visit tries again.
-    logger.error('Home page: the panel could not be drawn', err, { synthId: def.id });
+    logger.error(`${page}: the panel could not be drawn`, err, { synthId: def.id });
     return null;
   }
 }
