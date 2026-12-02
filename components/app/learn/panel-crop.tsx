@@ -10,7 +10,8 @@ import { moduleOf } from '@/lib/app/synths/lib/modules';
  * framed on one section, so every knob in it turns as the panel's does. The controls a chapter talks about are ringed;
  * after "Show me" they flash.
  *
- * Until the synth's definition arrives there is no panel to show, so the close-up keeps its place, empty.
+ * Until the synth's definition arrives there is no panel to show, so the close-up keeps its place, empty; if it
+ * cannot arrive, the close-up is left out.
  */
 
 /** Where a control sits and how big it is, for its ring. */
@@ -52,6 +53,7 @@ export function PanelCrop({
   id,
   synthName,
   def,
+  failed,
   spec,
   ids,
   flash,
@@ -60,12 +62,15 @@ export function PanelCrop({
   synthName: string;
   /** The picked synth's definition, once it has arrived. */
   def: SynthDef | null;
+  /** The definition could not be fetched: there will be no panel to show. */
+  failed: boolean;
   spec: CropSpec;
   /** The controls to ring. */
   ids: string[];
   /** Controls to flash after "Show me", and a count that changes each time. */
   flash: { ids: string[]; n: number };
 }) {
+  if (failed) return null;
   const r = def ? cropRect(spec, def.areas) : null;
   const shown = def
     ? ids

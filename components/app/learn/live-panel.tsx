@@ -5,6 +5,7 @@ import { useCallback, useRef, useState } from 'react';
 import { SynthPanel } from '@/components/app/panel/synth-panel';
 import { Inspector } from '@/components/app/synth/inspector';
 import { Keyboard } from '@/components/app/synth/keyboard';
+import type { AudioState } from '@/components/app/learn/use-lesson-engine';
 import type { SynthDesign } from '@/lib/app/catalogue/designs';
 import type { ControlValue, ControlValues, PatchCable, SynthDef } from '@/lib/app/synths/contract';
 import { faceView } from '@/lib/app/synths/lib/patch';
@@ -34,6 +35,8 @@ export interface LivePanelProps {
   noteOff: (n: number) => void;
   /** The engine could not take this panel. */
   error: string;
+  /** Whether sound has started: `error` when the browser would not start it. */
+  audio: AudioState;
 }
 
 export function LivePanel({
@@ -52,6 +55,7 @@ export function LivePanel({
   noteOn,
   noteOff,
   error,
+  audio,
 }: LivePanelProps) {
   const [explain, setExplain] = useState(false);
   const [octave, setOctave] = useState(0);
@@ -135,6 +139,11 @@ export function LivePanel({
                 {failed
                   ? `The ${synthName} panel could not be loaded. The drawings below still work.`
                   : `Loading the ${synthName} panel…`}
+              </p>
+            )}
+            {audio === 'error' && (
+              <p className="live-error" role="alert">
+                The browser did not start the sound. Press a key again to try once more.
               </p>
             )}
             {error && (

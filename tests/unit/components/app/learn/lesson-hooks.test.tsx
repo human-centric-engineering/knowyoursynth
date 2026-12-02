@@ -16,6 +16,7 @@ const { engine, loadSynthDef } = vi.hoisted(() => {
     running: false,
     resume: vi.fn(async () => undefined),
     send: vi.fn(),
+    setFx: vi.fn(),
   };
   return { engine, loadSynthDef: vi.fn() };
 });
@@ -24,6 +25,7 @@ vi.mock('@/lib/app/synths/defs/load', () => ({ loadSynthDef }));
 
 import { useLessonEngine } from '@/components/app/learn/use-lesson-engine';
 import { useLessonSynth } from '@/components/app/learn/use-lesson-synth';
+import { meterStore } from '@/components/app/synth/stores';
 import { getSynthDef, type AppSynthDef } from '@/lib/app/synths/defs';
 
 const modelD = getSynthDef('model-d') as AppSynthDef;
@@ -70,18 +72,23 @@ describe('useLessonEngine', () => {
   it('plays nothing before the synth is here', async () => {
     const { result } = renderHook(() => useLessonEngine(null, {}, [], 0));
     act(() => result.current.noteOn(60));
-    await act(() => result.current.play({ bpm: 60, loop: false, steps: [] }, {}, []));
+    await act(() => result.current.play({ bpm: 60, loop: false, steps: [] }));
     expect(engine.send).not.toHaveBeenCalled();
     expect(result.current.audio).toBe('off');
   });
 
   it('starts on when the sound is already on, and says so once asked', async () => {
     engine.running = true;
+    meterStore.set((m) => ({ ...m, power: false }));
     const { result } = renderHook(() => useLessonEngine(modelD, modelD.init, [], 0.5));
     expect(result.current.audio).toBe('on');
+    // Dry, whatever a synth page left on the rack.
+    expect(engine.setFx).toHaveBeenCalledWith(expect.objectContaining({ on: false }));
     await act(async () => {
       expect(await result.current.ensureAudio()).toBe(true);
     });
+    // Started by a gesture after a refused start: the meters count it as on, so the envelope's dot shows.
+    expect(meterStore.get().power).toBe(true);
     const params = engine.send.mock.calls.map(
       ([m]) => m as { type: string; p?: { wheel: number } }
     );
@@ -111,7 +118,7 @@ describe('useLessonEngine', () => {
     const { result, unmount } = renderHook(() => useLessonEngine(modelD, modelD.init, [], 0));
     let playing: Promise<void> = Promise.resolve();
     act(() => {
-      playing = result.current.play({ bpm: 60, loop: false, steps: [[0, 48, 1]] }, modelD.init, []);
+      playing = result.current.play({ bpm: 60, loop: false, steps: [[0, 48, 1]] });
     });
     unmount();
     await act(async () => {

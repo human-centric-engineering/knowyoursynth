@@ -6,6 +6,7 @@ import { getEngine } from '@/components/app/synth/engine';
 import { focusStore, highlightStore, meterStore } from '@/components/app/synth/stores';
 import type { AppSynthDef } from '@/lib/app/synths/defs';
 import type { ControlValues, PatchCable, Phrase } from '@/lib/app/synths/contract';
+import { FX_DEFAULT } from '@/lib/app/synths/audio/fx';
 import { cablesToEngine } from '@/lib/app/synths/lib/patch';
 
 /**
@@ -41,7 +42,8 @@ export interface LessonEngine {
   ensureAudio: () => Promise<boolean>;
   noteOn: (n: number, v?: number) => void;
   noteOff: (n: number) => void;
-  play: (phrase: Phrase, panel: ControlValues, cables: PatchCable[]) => Promise<void>;
+  /** Play `phrase` on the panel as it is once sound has started (a sound just loaded, or what was changed since). */
+  play: (phrase: Phrase) => Promise<void>;
 }
 
 export function useLessonEngine(
@@ -56,10 +58,17 @@ export function useLessonEngine(
   // Whether the lesson using it is still here: a "Load and play" waiting for sound to start plays nothing once it has
   // gone (the lesson is keyed by synth, so picking another synth is going).
   const here = useRef(true);
+  // The panel as the engine last heard it, for a phrase that starts after sound has.
+  const latest = useRef({ values, cables, wheel });
+  // The last error shown: the params effect runs on every frame of a drag, and setting state each time (even to the
+  // same '') is the update loop the synth page avoids the same way.
+  const shownError = useRef('');
 
   useEffect(() => {
     here.current = true;
     if (!engine) return undefined;
+    // The lesson plays dry, whatever the last synth page left on the shared engine's effects rack.
+    engine.setFx(FX_DEFAULT);
     return () => {
       here.current = false;
       // Leaving the lesson (or the synth) stops what it was playing, and what it lit.
@@ -70,6 +79,7 @@ export function useLessonEngine(
   }, [engine]);
 
   useEffect(() => {
+    latest.current = { values, cables, wheel };
     if (!engine || !def) return;
     let failed = '';
     try {
@@ -77,13 +87,17 @@ export function useLessonEngine(
     } catch (err) {
       failed = err instanceof Error ? err.message : String(err);
     }
+    if (failed === shownError.current) return;
+    shownError.current = failed;
     setError(failed);
   }, [engine, def, values, cables, wheel]);
 
   const ensureAudio = useCallback(async () => {
     if (!engine) return false;
     if (engine.running) {
+      // Running already: started here, or by a gesture after a start here failed (iOS). Either way it is on.
       setAudio('on');
+      meterStore.set((m) => (m.power ? m : { ...m, power: true }));
       return true;
     }
     setAudio('starting');
@@ -114,20 +128,24 @@ export function useLessonEngine(
     [engine]
   );
 
-  /** Set the voice to `panel` at once (not on the next render) and play `phrase` on it. */
+  /**
+   * Once sound has started, set the voice to the panel as it is then and play `phrase` on it. As it is then, not as it
+   * was when asked: a knob turned while sound was starting is what the reader sees, so it is what they hear.
+   */
   const play = useCallback(
-    async (phrase: Phrase, panel: ControlValues, panelCables: PatchCable[]) => {
+    async (phrase: Phrase) => {
       if (!engine || !def) return;
       if (!(await ensureAudio()) || !here.current) return;
       engine.send({ type: 'stopPhrase' });
+      const now = latest.current;
       try {
-        engine.send({ type: 'params', p: engineParams(def, panel, panelCables, wheel) });
+        engine.send({ type: 'params', p: engineParams(def, now.values, now.cables, now.wheel) });
       } catch {
         return;
       }
       engine.send({ type: 'phrase', phrase });
     },
-    [engine, def, ensureAudio, wheel]
+    [engine, def, ensureAudio]
   );
 
   return { audio, error, ensureAudio, noteOn, noteOff, play };

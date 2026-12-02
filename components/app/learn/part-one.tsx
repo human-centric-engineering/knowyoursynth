@@ -184,7 +184,7 @@ export function PartOne({ synth, synths, onPick, map }: PartOneProps) {
     setOwn(next);
     setOwnCables(null);
     setLoaded(sd.id);
-    void sound.play(sd.phrase, { ...start?.values, ...next }, start?.cables ?? []);
+    void sound.play(sd.phrase);
   };
 
   const [flash, setFlash] = useState<{ ids: string[]; n: number }>({ ids: [], n: 0 });
@@ -193,6 +193,7 @@ export function PartOne({ synth, synths, onPick, map }: PartOneProps) {
   const crop = (id: CropId) => (
     <PanelCrop
       id={id}
+      failed={failed}
       synthName={synthName}
       def={face}
       spec={map.crops[id]}
@@ -359,6 +360,7 @@ export function PartOne({ synth, synths, onPick, map }: PartOneProps) {
         noteOn={sound.noteOn}
         noteOff={sound.noteOff}
         error={sound.error}
+        audio={sound.audio}
       />
 
       {words && (
@@ -451,7 +453,7 @@ export function PartOne({ synth, synths, onPick, map }: PartOneProps) {
                     <button
                       key={w}
                       type="button"
-                      aria-pressed={s.wave === w}
+                      aria-pressed={values[map.wave.control] === map.wave.options[w]}
                       onClick={() => set({ wave: w })}
                     >
                       <WaveGlyph shape={w} />
@@ -467,7 +469,7 @@ export function PartOne({ synth, synths, onPick, map }: PartOneProps) {
                     <button
                       key={r}
                       type="button"
-                      aria-pressed={s.range === r}
+                      aria-pressed={values[map.range.control] === map.range.options[r]}
                       onClick={() => set({ range: r })}
                     >
                       {r}&apos;

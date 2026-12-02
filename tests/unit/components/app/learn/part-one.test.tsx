@@ -25,6 +25,7 @@ const { engine, loadSynthDef } = vi.hoisted(() => {
       engine.running = true;
     }),
     send: vi.fn(),
+    setFx: vi.fn(),
   };
   return { engine, loadSynthDef: vi.fn() };
 });
@@ -71,6 +72,9 @@ vi.mock('@/components/app/panel/synth-panel', () => ({
       </button>
       <button type="button" onClick={() => onChange('filter.cutoff', null)}>
         Put the cutoff back
+      </button>
+      <button type="button" onClick={() => onChange('osc1.range', 'lo')}>
+        Turn RANGE to LO
       </button>
     </div>
   ),
@@ -329,6 +333,45 @@ describe('Part 1', () => {
     expect(fig.querySelector('.dot')).not.toBeNull();
   });
 
+  it('presses no octave button for an octave the lesson does not draw', async () => {
+    const user = userEvent.setup();
+    await renderLesson();
+    expect(screen.getByRole('button', { name: "8'" })).toHaveAttribute('aria-pressed', 'true');
+    await user.click(screen.getByRole('button', { name: 'Turn RANGE to LO' }));
+    for (const r of ["32'", "16'", "8'", "4'", "2'"])
+      expect(screen.getByRole('button', { name: r })).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  it('plays a phrase on the panel as it is when sound starts, not as it was when asked', async () => {
+    let started: () => void = () => undefined;
+    engine.resume.mockImplementationOnce(
+      () =>
+        new Promise<void>((r) => {
+          started = () => {
+            engine.running = true;
+            r();
+          };
+        })
+    );
+    await renderLesson();
+    const pad = screen
+      .getByRole('heading', { name: 'Slow-blooming pad' })
+      .closest('.rc') as HTMLElement;
+    fireEvent.click(within(pad).getByRole('button', { name: 'Load and play' }));
+    // Turned while sound is starting.
+    fireEvent.change(screen.getByLabelText('Cutoff'), { target: { value: '4' } });
+    await act(async () => started());
+    await waitFor(() => expect(sent('phrase')).toHaveLength(1));
+    // The phrase's voice is the one the cutoff turn gave, not the pad as it was loaded.
+    const params = sent('params') as unknown as { p: unknown }[];
+    const loadedPad = params.find(
+      (m, k) => k > 0 && JSON.stringify(m.p) !== JSON.stringify(params[k - 1].p)
+    );
+    expect(params.at(-1)?.p).toEqual(params.at(-2)?.p);
+    expect(params.at(-1)?.p).not.toEqual(loadedPad?.p);
+    expect(screen.getByLabelText('Panel cutoff')).toHaveTextContent('4');
+  });
+
   it('offers every synth with a map, and hands the pick back', async () => {
     const onPick = vi.fn();
     await renderLesson(onPick, [MODEL_D, { ...MODEL_D, id: 'other', name: 'Other' }]);
@@ -391,7 +434,7 @@ describe('the live panel', () => {
     expect(sent('phrase')).toHaveLength(0);
   });
 
-  it('plays nothing when the browser will not start sound', async () => {
+  it('plays nothing when the browser will not start sound, and says so', async () => {
     engine.resume.mockRejectedValueOnce(new Error('not allowed'));
     await renderLesson();
     const bass = screen
@@ -400,6 +443,9 @@ describe('the live panel', () => {
     fireEvent.click(within(bass).getByRole('button', { name: 'Load and play' }));
     await waitFor(() => expect(engine.resume).toHaveBeenCalled());
     expect(sent('phrase')).toHaveLength(0);
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'The browser did not start the sound.'
+    );
     // Sound already on: no second start.
     engine.running = true;
     engine.resume.mockClear();
@@ -433,6 +479,8 @@ describe('before and without the panel', () => {
     expect(
       await screen.findByText(/The Behringer Model D panel could not be loaded\./)
     ).toBeInTheDocument();
+    // No close-ups without a panel: their captions go too.
+    expect(screen.queryByText(/top row of the filter section/)).not.toBeInTheDocument();
     cleanup();
 
     loadSynthDef.mockImplementation(() => null);
