@@ -103,7 +103,7 @@ describe('Neutron SHAPE inputs explained', () => {
 
   it('give the LFO rate in the explainer’s words, not "1 times a second" or "slowly"', () => {
     const at1 = explainCable(neutron, 'j.lfo', 'j.shape1', { ...neutron.init, 'lfo.rate': oneHz });
-    expect(at1?.hear).toMatch(/^Oscillator 1’s SHAPE sweeps back and forth 1 times a second,/);
+    expect(at1?.hear).toMatch(/^Oscillator 1’s SHAPE sweeps back and forth once a second,/);
     const slow = explainCable(neutron, 'j.lfo', 'j.shape1', {
       ...neutron.init,
       'lfo.rate': oneHz - 1,

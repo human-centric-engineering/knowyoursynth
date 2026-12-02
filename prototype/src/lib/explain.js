@@ -68,7 +68,7 @@ const UNIT = { pitch: 'the pitch', pw: 'the pulse width', wave: 'the waveform', 
 const LFO_SHAPES = { tri: 'triangle', saw: 'rising ramp', rsaw: 'falling ramp', sq: 'square', sine: 'sine' };
 
 const r1 = (n) => String(Math.round(n * 10) / 10).replace(/\.0$/, '');
-export const times = (hz) => (hz >= 0.95 ? `${hz < 10 ? r1(hz) : Math.round(hz)} times a second` : `once every ${r1(1 / hz)} seconds`);
+export const times = (hz) => (hz < 0.95 ? `once every ${r1(1 / hz)} seconds` : r1(hz) === '1' ? 'once a second' : `${hz < 10 ? r1(hz) : Math.round(hz)} times a second`);
 const list = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
 
 /**

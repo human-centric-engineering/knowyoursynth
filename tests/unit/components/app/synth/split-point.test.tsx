@@ -3,7 +3,8 @@
 /**
  * Moving a split keyboard's split point (t-372): hold a SPLIT button on the panel and press a key, and that key
  * becomes the split instead of playing. The panel's Select marks the held button (`heldButtonStore`) from pointer down
- * to pointer up anywhere, or while Enter / Space is held on it; `useSplitPoint` reads it when a key arrives.
+ * until that pointer is let go anywhere, or while Enter / Space is held on it; `useSplitPoint` reads it when a key
+ * arrives.
  *
  * @see components/app/synth/split-point.ts
  * @see components/app/panel/parts.tsx
@@ -60,7 +61,7 @@ describe('holding SPLIT and pressing a key', () => {
     const { result } = renderHook(() => useSplitPoint(def));
     expect(result.current.at).toBe(60);
 
-    fireEvent.pointerDown(screen.getByRole('radio', { name }));
+    fireEvent.pointerDown(screen.getByRole('radio', { name }), { pointerId: 1 });
     let took = false;
     act(() => {
       took = result.current.take(53);
@@ -70,7 +71,7 @@ describe('holding SPLIT and pressing a key', () => {
 
     // let go anywhere: keys play again, and the split stays where it was put
     act(() => {
-      window.dispatchEvent(new Event('pointerup'));
+      window.dispatchEvent(new PointerEvent('pointerup', { pointerId: 1 }));
     });
     act(() => {
       took = result.current.take(72);
@@ -107,6 +108,44 @@ describe('holding SPLIT and pressing a key', () => {
 
     fireEvent.keyUp(split, { key: 'Enter' });
     expect(result.current.take(40)).toBe(false);
+  });
+
+  it('keeps the button held while another finger plays and lets go: only its own pointer releases it', () => {
+    panel(jupiter6);
+    const { result } = renderHook(() => useSplitPoint(jupiter6));
+    fireEvent.pointerDown(screen.getByRole('radio', { name: 'KEY MODE: SPLIT-1' }), {
+      pointerId: 1,
+    });
+    act(() => {
+      window.dispatchEvent(new PointerEvent('pointerup', { pointerId: 2 }));
+      window.dispatchEvent(new PointerEvent('pointercancel', { pointerId: 2 }));
+    });
+    act(() => {
+      expect(result.current.take(55)).toBe(true);
+    });
+    act(() => {
+      window.dispatchEvent(new PointerEvent('pointercancel', { pointerId: 1 }));
+    });
+    expect(heldButtonStore.get()).toBeNull();
+  });
+
+  it('lets go when the window loses focus, so a release that never arrives leaves no key moving the split', () => {
+    panel(jupiter8);
+    const split = screen.getByRole('radio', { name: 'KEY MODE: SPLIT' });
+    fireEvent.keyDown(split, { key: 'Enter' });
+    expect(heldButtonStore.get()).toEqual({ id: 'kbd.keyMode', v: 'split' });
+    act(() => {
+      window.dispatchEvent(new Event('blur'));
+    });
+    expect(heldButtonStore.get()).toBeNull();
+  });
+
+  it('lets go when the held button leaves the page mid-press', () => {
+    panel(jupiter8);
+    fireEvent.pointerDown(screen.getByRole('radio', { name: 'KEY MODE: SPLIT' }), { pointerId: 1 });
+    expect(heldButtonStore.get()).not.toBeNull();
+    cleanup();
+    expect(heldButtonStore.get()).toBeNull();
   });
 
   it('opens each synth at its own split, not one moved on another', () => {

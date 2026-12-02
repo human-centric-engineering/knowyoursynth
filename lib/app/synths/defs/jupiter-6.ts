@@ -1693,15 +1693,15 @@ function wholeVoice(v: ControlValues, ctx?: Partial<EngineContext>): EngineParam
   };
 }
 
+/** Middle C: where the keyboard splits until the player moves it. */
+const SPLIT_AT = 60;
+
 /**
  * KEY MODE. WHOLE is the panel on all six voices. SPLIT-1 and SPLIT-2 play the panel on both halves (t-364: one panel,
  * so both halves are the same patch), the upper half the top level and the lower half the engine's `layer`, split at
  * the player's split point (middle C at first), with four voices below and two above (SPLIT-1) or the reverse (SPLIT-2, `layer.voices`); SOLO UNISON
  * stacks three a half. BALANCE fades one half, and HOLD holds both halves.
  */
-/** Middle C: where the keyboard splits until the player moves it. */
-const SPLIT_AT = 60;
-
 function toEngine(v: ControlValues, ctx?: Partial<EngineContext>): EngineParams {
   const p = wholeVoice(v, ctx);
   const mode = v['kbd.keyMode'];

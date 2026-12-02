@@ -1363,19 +1363,41 @@ export function RingButton({ c, lit, ctx }: { c: ButtonControl; lit: boolean; ct
   );
 }
 
+/** The listeners that end the hold now, removed when it ends. */
+let endHold: (() => void) | null = null;
+/** Lets go of the held button (`heldButtonStore`). */
+const releaseHeld = (): void => {
+  endHold?.();
+  endHold = null;
+  heldButtonStore.set(null);
+};
+/**
+ * A select's button pressed and not yet let go: the split gesture (hold SPLIT, press a key) reads it. A pointer hold
+ * ends when that pointer is let go (another finger playing a key leaves it held); either kind ends when the window
+ * loses focus, so a release that never arrives cannot leave every key moving the split.
+ */
+const holdButton = (id: string, v: string, pointerId?: number): void => {
+  releaseHeld();
+  heldButtonStore.set({ id, v });
+  const up = (e: globalThis.PointerEvent) => {
+    if (e.pointerId === pointerId) releaseHeld();
+  };
+  if (pointerId !== undefined) {
+    window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', up);
+  }
+  window.addEventListener('blur', releaseHeld);
+  endHold = () => {
+    window.removeEventListener('pointerup', up);
+    window.removeEventListener('pointercancel', up);
+    window.removeEventListener('blur', releaseHeld);
+  };
+};
+
 /**
  * A row of backlit buttons that choose one of several options (radio buttons): one control, one button per option at
  * the option's own `x, y`. Used for panel modes such as the DeepMind's envelope select and its EDIT buttons.
  */
-/** Lets go of the held button (`heldButtonStore`) wherever the pointer is released. */
-const releaseHeld = (): void => heldButtonStore.set(null);
-/** A select's button pressed and not yet let go: the split gesture (hold SPLIT, press a key) reads it. */
-const holdButton = (id: string, v: string): void => {
-  heldButtonStore.set({ id, v });
-  window.addEventListener('pointerup', releaseHeld, { once: true });
-  window.addEventListener('pointercancel', releaseHeld, { once: true });
-};
-
 export const Select = memo(function Select({
   c,
   value,
@@ -1386,6 +1408,13 @@ export const Select = memo(function Select({
 }: ControlPartProps<SelectControl> & { values?: ControlValues }) {
   const hover = useHover('control', c.id);
   const hl = useStore(highlightStore, (ids) => ids.includes(c.id));
+  // A button held as the select goes (a view change mid-press) gets no release of its own: let go of it here.
+  useEffect(
+    () => () => {
+      if (heldButtonStore.get()?.id === c.id) releaseHeld();
+    },
+    [c.id]
+  );
   const col = moduleOf(c.module).color;
   // a matrix without the panel's values would read every point as off: drawn as plain buttons instead
   if (c.matrix && values)
@@ -1493,12 +1522,12 @@ export const Select = memo(function Select({
                 });
                 onChange(c.id, pick(c, o, value));
               }}
-              onPointerDown={() => holdButton(c.id, String(o.v))}
+              onPointerDown={(e) => holdButton(c.id, String(o.v), e.pointerId)}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault();
                   if (e.repeat) return;
-                  heldButtonStore.set({ id: c.id, v: String(o.v) });
+                  holdButton(c.id, String(o.v));
                   onChange(c.id, pick(c, o, value));
                 }
               }}

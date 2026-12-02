@@ -1392,20 +1392,28 @@ function Synth({
   const seqNoteOut = useRef<(n: number) => void>(() => undefined);
   // Presses per note, like `downRef`: the arp lets a note go when its last key does.
   const seqTook = useRef(new Map<number, number>());
+  // Presses per note that moved the split instead of playing (`takeSplit`): their release is swallowed, so it stops
+  // nothing another input is still holding on that note.
+  const splitTook = useRef(new Map<number, number>());
   const noteOn = useCallback(
     (n: number, v = 0.85) => {
       // Dropped, not queued, while a patch loads: from the keys, MIDI in and the scope's keyboard alike. And while an
       // unmodelled member's blank panel is in the panel's place, as there is nothing there to play.
       if (!engine || isLoading() || blankRef.current) return;
-      if (takeSplit(n)) return;
+      if (takeSplit(n)) {
+        splitTook.current.set(n, (splitTook.current.get(n) ?? 0) + 1);
+        return;
+      }
       void ensureAudio();
       if (noteToSeq.current(n, v)) {
         seqTook.current.set(n, (seqTook.current.get(n) ?? 0) + 1);
         setSounding(true);
         return;
       }
-      // The page sounds this one: an arp count left for the note (a release that never arrived) is not its release.
+      // The page sounds this one: an arp or split count left for the note (a release that never arrived) is not its
+      // release.
       seqTook.current.delete(n);
+      splitTook.current.delete(n);
       if (hold) {
         // A fresh press, with every key up, replaces what is held.
         if (downRef.current.size === 0) {
@@ -1423,6 +1431,12 @@ function Synth({
   // Hold keeps only the notes started under it: one already sounding when Hold went on still stops when released.
   const noteOff = useCallback(
     (n: number) => {
+      const moved = splitTook.current.get(n);
+      if (moved !== undefined) {
+        if (moved > 1) splitTook.current.set(n, moved - 1);
+        else splitTook.current.delete(n);
+        return;
+      }
       const took = seqTook.current.get(n);
       if (took !== undefined) {
         if (took > 1) seqTook.current.set(n, took - 1);
@@ -1457,6 +1471,7 @@ function Synth({
       // And a release that never arrived (a key let go outside the window) is forgotten, so Hold starts clean.
       downRef.current.clear();
       seqTook.current.clear();
+      splitTook.current.clear();
     }
     syncSounding(h);
   };
