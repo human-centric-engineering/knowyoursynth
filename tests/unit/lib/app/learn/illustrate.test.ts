@@ -10,6 +10,7 @@ import { describe, expect, it } from 'vitest';
 import {
   cutoffHz,
   envelopeAt,
+  envelopeDotTime,
   formatHz,
   formatSeconds,
   knobSeconds,
@@ -100,6 +101,33 @@ describe('envelope', () => {
     expect(envelopeAt(2, env, 2)).toBeCloseTo(0.6, 6);
     expect(envelopeAt(2.25, env, 2)).toBeLessThan(0.6 * 0.2);
     expect(envelopeAt(2.5, env, 2)).toBeLessThan(0.02);
+  });
+});
+
+describe('the dot that follows a played note', () => {
+  const env = { attack: 1, decay: 2, sustain: 0.5, release: 2 };
+  const gate = 5;
+
+  it('finds the time on the drawn shape at which it has the engine’s level', () => {
+    expect(envelopeDotTime(env, gate, 'idle', 0)).toBeNull();
+    expect(envelopeDotTime(env, gate, 'attack', 0.25)).toBeCloseTo(0.25, 9);
+    // Each time it gives, the drawing's own curve is at that level.
+    for (const [stage, level] of [
+      ['decay', 0.8],
+      ['release', 0.2],
+    ] as const) {
+      const t = envelopeDotTime(env, gate, stage, level);
+      expect(t).not.toBeNull();
+      expect(envelopeAt(t ?? 0, env, gate)).toBeCloseTo(level, 6);
+    }
+    expect(envelopeDotTime(env, gate, 'release', 0.2)).toBeGreaterThan(gate);
+  });
+
+  it('sits halfway along the sustain, and at the ends of a stage it has passed', () => {
+    expect(envelopeDotTime(env, gate, 'sustain', 0.5)).toBeCloseTo((3 + 5) / 2, 9);
+    expect(envelopeDotTime(env, gate, 'decay', 1)).toBe(1);
+    expect(envelopeDotTime(env, gate, 'decay', 0.4)).toBe(3);
+    expect(envelopeDotTime(env, gate, 'release', 0)).toBe(gate + 2);
   });
 });
 

@@ -1,20 +1,17 @@
 import '@/components/app/marketing/faces';
+import '@/components/app/synth/synth.css';
 import '@/components/app/learn/learn.css';
 
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
-import { lessonPanel } from '@/components/app/learn/lesson-panel';
-import { LessonPanelDefs } from '@/components/app/learn/panel-defs';
-import { PartOne } from '@/components/app/learn/part-one';
-import { wordsFor } from '@/lib/app/learn/maker-words';
-import { LESSON_SYNTH_ID } from '@/lib/app/learn/model-d';
-import { getSynthDef } from '@/lib/app/synths/defs';
+import { lessonSynths } from '@/components/app/learn/lesson-synths';
+import { SoundDesignLesson } from '@/components/app/learn/sound-design-lesson';
 
 /**
- * `/sound-design-intro/approaching-sound-design`: Part 1 of the first lesson (`f-learn` t-375), drawn on the Model
- * D. The panel is drawn here on the server and rendered by a server component; the lesson, a client component, is handed only
- * the controls the close-ups mark.
+ * `/sound-design-intro/approaching-sound-design`: Part 1 of the first lesson (`f-learn` t-375), on the live panel of a
+ * synth the reader picks (t-376). The server lists the synths that have a lesson map; the picked one's definition is
+ * fetched in the browser, where the panel plays.
  */
 
 export const metadata: Metadata = {
@@ -25,14 +22,11 @@ export const metadata: Metadata = {
 };
 
 export default async function ApproachingSoundDesignPage() {
-  const def = getSynthDef(LESSON_SYNTH_ID);
-  const words = def ? wordsFor(def.id, def.maker) : null;
-  if (!def || !words) notFound();
-  const panel = await lessonPanel(def);
+  const synths = await lessonSynths();
+  if (!synths.length) notFound();
   return (
     <div className="kys-frame">
-      <LessonPanelDefs svg={panel.svg} />
-      <PartOne synthName={`${def.maker} ${def.name}`} controls={panel.controls} words={words} />
+      <SoundDesignLesson synths={synths} />
     </div>
   );
 }

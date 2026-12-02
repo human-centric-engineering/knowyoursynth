@@ -138,6 +138,48 @@ export function envelopeAt(t: number, env: Adsr, gate: number): number {
   return held(gate) * Math.exp(-(t - gate) / (release / 4));
 }
 
+/** Where the engine's envelope is: its stage, and its level 0–1 (`MeterEvent.env1Stage`, `.env1`). */
+export type EnvelopeStage = 'idle' | 'delay' | 'attack' | 'hold' | 'decay' | 'sustain' | 'release';
+
+/**
+ * The time on the drawn envelope (held for `gate` seconds) at which it is at `level` in `stage`: where the drawing puts
+ * the dot that follows a played note. The sustain has no time of its own, so the dot sits halfway along it. Null at
+ * rest.
+ */
+export function envelopeDotTime(
+  env: Adsr,
+  gate: number,
+  stage: EnvelopeStage,
+  level: number
+): number | null {
+  const v = Math.min(1, Math.max(0, level));
+  const peak = env.attack + env.decay;
+  switch (stage) {
+    case 'idle':
+      return null;
+    case 'delay':
+      return 0;
+    case 'attack':
+      return v * env.attack;
+    case 'hold':
+      return env.attack;
+    case 'decay': {
+      if (v >= 1 || env.sustain >= 1) return env.attack;
+      if (v <= env.sustain) return peak;
+      const t = env.attack - (env.decay / 4) * Math.log((v - env.sustain) / (1 - env.sustain));
+      return Math.min(peak, t);
+    }
+    case 'sustain':
+      return (peak + gate) / 2;
+    case 'release': {
+      const from = envelopeAt(gate, env, gate);
+      if (from <= 0 || v <= 0) return gate + Math.max(env.release, 1e-4);
+      const t = gate - (Math.max(env.release, 1e-4) / 4) * Math.log(Math.min(1, v / from));
+      return Math.min(gate + Math.max(env.release, 1e-4), t);
+    }
+  }
+}
+
 /** An octave setting in feet: 8' is the written note, each halving of the length an octave up. */
 export const RANGES = ['32', '16', '8', '4', '2'] as const;
 export type Range = (typeof RANGES)[number];

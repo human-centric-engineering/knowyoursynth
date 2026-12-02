@@ -1,32 +1,94 @@
 // @vitest-environment happy-dom
 
 /**
- * Part 1 of the sound design lesson (`f-learn` t-375): one set of lesson settings drives every drawing, caption and
- * panel close-up, so a control in one chapter moves the others; a sound loads its settings; "Show me" flashes the
- * step's controls on the close-ups. The panel comes from `lessonPanel`, with the drawing and the catalogue mocked.
+ * Part 1 of the sound design lesson (`f-learn` t-375, t-376): the lesson's state is the picked synth's panel, so a
+ * lesson slider turns the panel's knob and a knob turned on the panel moves the slider and every drawing; a sound
+ * loads its panel and plays its phrase through the engine; "Show me" lights the step's controls; the keyboard plays.
+ *
+ * The panel, inspector and keyboard are stubbed (their own tests cover them), as are the engine and the definition's
+ * chunk loader: what is under test is the lesson's wiring between them.
  *
  * @see components/app/learn/part-one.tsx
- * @see components/app/learn/lesson-panel.ts
+ * @see components/app/learn/live-panel.tsx
+ * @see components/app/learn/use-lesson-engine.ts
  */
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
-const { drawHeroPanel, getListedSynthDesign } = vi.hoisted(() => ({
-  drawHeroPanel: vi.fn(),
-  getListedSynthDesign: vi.fn(),
+import type { ControlValue, ControlValues } from '@/lib/app/synths/contract';
+
+const { engine, loadSynthDef } = vi.hoisted(() => {
+  const engine = {
+    running: false,
+    resume: vi.fn(async () => {
+      engine.running = true;
+    }),
+    send: vi.fn(),
+  };
+  return { engine, loadSynthDef: vi.fn() };
+});
+vi.mock('@/components/app/synth/engine', () => ({ getEngine: () => engine }));
+vi.mock('@/lib/app/synths/defs/load', () => ({ loadSynthDef }));
+vi.mock('@/components/app/panel/synth-panel', () => ({
+  PANEL_ALL_ID: 'kysPanelAll',
+  SynthPanel: ({
+    values,
+    onChange,
+  }: {
+    values: ControlValues;
+    onChange: (id: string, v: ControlValue | null) => void;
+  }) => (
+    <div>
+      <output aria-label="Panel cutoff">{String(values['filter.cutoff'])}</output>
+      <output aria-label="Panel loudness decay switch">{String(values['env.loudDecay'])}</output>
+      <button type="button" onClick={() => onChange('filter.cutoff', 3)}>
+        Turn the panel’s cutoff to 3
+      </button>
+      <button type="button" onClick={() => onChange('filter.cutoff', null)}>
+        Put the cutoff back
+      </button>
+    </div>
+  ),
 }));
-vi.mock('@/components/app/marketing/hero-panel', () => ({ drawHeroPanel }));
-vi.mock('@/lib/app/catalogue/read', () => ({ getListedSynthDesign }));
+vi.mock('@/components/app/synth/inspector', () => ({ Inspector: () => <aside>Inspector</aside> }));
+vi.mock('@/components/app/synth/keyboard', () => ({
+  Keyboard: ({
+    noteOn,
+    noteOff,
+    onHold,
+  }: {
+    noteOn: (n: number) => void;
+    noteOff: (n: number) => void;
+    onHold: (h: boolean) => void;
+  }) => (
+    <div>
+      <button type="button" onPointerDown={() => noteOn(48)} onPointerUp={() => noteOff(48)}>
+        Key C3
+      </button>
+      <button type="button" onClick={() => onHold(true)}>
+        Hold on
+      </button>
+      <button type="button" onClick={() => onHold(false)}>
+        Hold off
+      </button>
+    </div>
+  ),
+}));
 
-import { lessonPanel } from '@/components/app/learn/lesson-panel';
-import { LessonPanelDefs } from '@/components/app/learn/panel-defs';
-import { PartOne } from '@/components/app/learn/part-one';
-import { wordsFor } from '@/lib/app/learn/maker-words';
-import { getSynthDef, type AppSynthDef } from '@/lib/app/synths/defs';
+import { PartOne, type LessonSynth } from '@/components/app/learn/part-one';
+import { SoundDesignLesson } from '@/components/app/learn/sound-design-lesson';
+import { highlightStore, meterStore } from '@/components/app/synth/stores';
+import { modelDMap } from '@/lib/app/learn/maps/model-d';
+import { getSynthDef } from '@/lib/app/synths/defs';
 
-const def = getSynthDef('model-d') as AppSynthDef;
-const words = wordsFor('model-d', 'Behringer');
+const def = getSynthDef('model-d');
+const MODEL_D: LessonSynth = {
+  id: 'model-d',
+  name: 'Model D',
+  maker: 'Behringer',
+  design: 'faithful',
+};
 
 beforeAll(() => {
   // happy-dom lays nothing out: give the drawing boxes a size, and a ResizeObserver that never fires.
@@ -50,56 +112,23 @@ beforeAll(() => {
 
 beforeEach(() => {
   window.localStorage.clear();
-  getListedSynthDesign.mockResolvedValue('faithful');
-  drawHeroPanel.mockResolvedValue({
-    svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 716"><rect id="face" width="2000" height="716"/></svg>',
-    width: 2000,
-    height: 716,
-  });
+  engine.running = false;
+  engine.send.mockClear();
+  engine.resume.mockClear();
+  highlightStore.set([]);
+  meterStore.set({ gate: false, lfo: 0, overload: 0, power: false });
+  loadSynthDef.mockImplementation((id: string) => (id === 'model-d' ? Promise.resolve(def) : null));
 });
 afterEach(cleanup);
 
-async function renderLesson() {
-  const panel = await lessonPanel(def);
-  if (!words) throw new Error('no Moog words');
-  return render(
-    <>
-      <LessonPanelDefs svg={panel.svg} />
-      <PartOne synthName="Behringer Model D" controls={panel.controls} words={words} />
-    </>
-  );
+async function renderLesson(onPick = vi.fn(), synths = [MODEL_D]) {
+  const view = render(<PartOne synth={MODEL_D} synths={synths} onPick={onPick} map={modelDMap} />);
+  await screen.findByText('Turn the panel’s cutoff to 3');
+  return view;
 }
 
-describe('lessonPanel', () => {
-  it('draws the panel in its catalogue design and sends only the controls the lesson marks', async () => {
-    const panel = await lessonPanel(def);
-    expect(drawHeroPanel).toHaveBeenCalledWith(def, 'faithful', 'Sound design lesson');
-    expect(panel.svg).toBe('<rect id="face" width="2000" height="716"/>');
-    const wave = panel.controls.find((c) => c.id === 'osc1.wave');
-    expect(wave?.r).toBe(38);
-    expect(wave?.options).toContainEqual({ v: 'saw', a: -20 });
-    expect(panel.controls.find((c) => c.id === 'env.loudDecay')).toMatchObject({
-      r: null,
-      options: null,
-    });
-    expect(panel.controls.some((c) => c.id === 'osc2.wave')).toBe(false);
-  });
-
-  it('draws an unlisted synth neutral, and gives no markup when the drawing fails', async () => {
-    getListedSynthDesign.mockResolvedValue(null);
-    drawHeroPanel.mockResolvedValue(null);
-    const panel = await lessonPanel(def);
-    expect(drawHeroPanel).toHaveBeenCalledWith(def, 'neutral', 'Sound design lesson');
-    expect(panel.svg).toBe('');
-  });
-
-  it('draws neutral and still serves the lesson when the design cannot be read', async () => {
-    getListedSynthDesign.mockRejectedValue(new Error('database down'));
-    const panel = await lessonPanel(def);
-    expect(drawHeroPanel).toHaveBeenCalledWith(def, 'neutral', 'Sound design lesson');
-    expect(panel.svg).toContain('id="face"');
-  });
-});
+const sent = (type: string) =>
+  engine.send.mock.calls.map(([m]) => m as { type: string }).filter((m) => m.type === type);
 
 describe('Part 1', () => {
   it('shows the basics in the maker’s words', async () => {
@@ -130,15 +159,26 @@ describe('Part 1', () => {
     expect(osc.querySelectorAll('rect').length).toBeLessThan(sawBars * 0.7);
   });
 
-  it('moves the cutoff reading and the close-up ring with the cutoff slider', async () => {
+  it('turns the panel’s knob with the lesson’s slider, and moves the slider with the panel’s knob', async () => {
+    const user = userEvent.setup();
     await renderLesson();
     expect(screen.getByText('cutoff 707 Hz')).toBeInTheDocument();
-    const crop = screen.getByRole('img', { name: /CUTOFF FREQUENCY and EMPHASIS/ });
-    const ring = () => crop.querySelectorAll('path')[1]?.getAttribute('d');
-    const before = ring();
+    expect(screen.getByLabelText('Panel cutoff')).toHaveTextContent('0.5');
+
     fireEvent.change(screen.getByLabelText('Cutoff'), { target: { value: '2' } });
     expect(screen.getByText('cutoff 2.0 kHz')).toBeInTheDocument();
-    expect(ring()).not.toBe(before);
+    expect(screen.getByLabelText('Panel cutoff')).toHaveTextContent('2');
+
+    await user.click(screen.getByRole('button', { name: 'Turn the panel’s cutoff to 3' }));
+    expect(screen.getByLabelText('Cutoff')).toHaveValue('3');
+    expect(screen.getByText('cutoff 4.0 kHz')).toBeInTheDocument();
+    // The engine hears the panel as it is now.
+    const last = sent('params').at(-1) as { p: unknown } | undefined;
+    expect(last?.p).toBeTruthy();
+
+    // Put back: where the lesson started it.
+    await user.click(screen.getByRole('button', { name: 'Put the cutoff back' }));
+    expect(screen.getByLabelText('Cutoff')).toHaveValue('0.5');
   });
 
   it('switches the envelope chapter between the two contours', async () => {
@@ -153,18 +193,30 @@ describe('Part 1', () => {
     expect(screen.queryByLabelText('Amount')).not.toBeInTheDocument();
     const toggle = screen.getByRole('button', { name: 'DECAY switch (release = decay)' });
     expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    await user.click(toggle);
+    expect(screen.getByLabelText('Panel loudness decay switch')).toHaveTextContent('false');
+    await user.click(toggle);
     fireEvent.change(screen.getByLabelText('Attack'), { target: { value: '5' } });
     expect(screen.getByText(/^A 141 ms/)).toBeInTheDocument();
   });
 
-  it('loads a sound’s settings into every drawing', async () => {
+  it('loads a sound onto the panel and every drawing, and plays its phrase', async () => {
     const user = userEvent.setup();
     await renderLesson();
     const bass = screen
       .getByRole('heading', { name: 'Warm held bass' })
       .closest('.rc') as HTMLElement;
-    await user.click(within(bass).getByRole('button', { name: 'Load' }));
+    await user.click(within(bass).getByRole('button', { name: 'Load and play' }));
     expect(bass).toHaveClass('on');
+    expect(screen.getByLabelText('Panel cutoff')).toHaveTextContent('-1.6');
+    await waitFor(() => expect(sent('phrase')).toHaveLength(1));
+    expect(engine.resume).toHaveBeenCalled();
+    // The voice is set to the sound before its phrase starts.
+    const types = engine.send.mock.calls.map(([m]) => (m as { type: string }).type);
+    expect(types.lastIndexOf('params')).toBeLessThan(types.lastIndexOf('phrase'));
+    expect(sent('phrase')[0]).toMatchObject({
+      phrase: { steps: [[0, 36, 0.81], expect.anything(), expect.anything(), expect.anything()] },
+    });
     // A change by hand: the card no longer stands for what the drawings show.
     await user.click(screen.getByRole('button', { name: 'Square' }));
     expect(bass).not.toHaveClass('on');
@@ -172,16 +224,78 @@ describe('Part 1', () => {
     expect(screen.getByLabelText('Cutoff')).toHaveValue('-1.6');
   });
 
-  it('flashes a checklist step’s controls on the close-up, again on each press', async () => {
+  it('lights a checklist step’s controls on the panel, and flashes them on its close-up', async () => {
     const user = userEvent.setup();
     await renderLesson();
     const crop = screen.getByRole('img', { name: /CUTOFF FREQUENCY and EMPHASIS/ });
+    expect(crop.querySelector('use')?.getAttribute('href')).toBe('#kysPanelAll');
     expect(crop.querySelectorAll('.flash')).toHaveLength(0);
     const step = screen
       .getByText('Make it darker, then add a little squelch')
       .closest('li') as HTMLElement;
+    expect(within(step).getByText('CUTOFF FREQUENCY, then EMPHASIS')).toBeInTheDocument();
     await user.click(within(step).getByRole('button', { name: 'Show me' }));
     await waitFor(() => expect(crop.querySelectorAll('.flash')).toHaveLength(2));
+    expect(highlightStore.get()).toEqual(['filter.cutoff', 'filter.emphasis']);
     expect(Element.prototype.scrollIntoView).toHaveBeenCalled();
+  });
+
+  it('plays the keyboard through the engine, and Hold keeps a key down until it goes off', async () => {
+    await renderLesson();
+    const key = screen.getByRole('button', { name: 'Key C3' });
+    fireEvent.pointerDown(key);
+    await waitFor(() => expect(sent('noteOn')).toEqual([{ type: 'noteOn', n: 48, v: 0.85 }]));
+    expect(engine.resume).toHaveBeenCalled();
+    fireEvent.pointerUp(key);
+    expect(sent('noteOff')).toHaveLength(1);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Hold on' }));
+    fireEvent.pointerDown(key);
+    fireEvent.pointerUp(key);
+    expect(sent('noteOff')).toHaveLength(1);
+    fireEvent.click(screen.getByRole('button', { name: 'Hold off' }));
+    expect(sent('noteOff')).toHaveLength(2);
+  });
+
+  it('puts a dot on the envelope where the engine’s envelope is', async () => {
+    await renderLesson();
+    const fig = screen.getByRole('img', { name: "The envelope's shape over one held note" });
+    expect(fig.querySelector('.dot')).toBeNull();
+    act(() => meterStore.set((m) => ({ ...m, power: true, env1Stage: 'attack', env1: 0.5 })));
+    expect(fig.querySelector('.dot')).not.toBeNull();
+  });
+
+  it('offers every synth with a map, and hands the pick back', async () => {
+    const onPick = vi.fn();
+    await renderLesson(onPick, [MODEL_D, { ...MODEL_D, id: 'other', name: 'Other' }]);
+    fireEvent.change(screen.getByLabelText('Show me on'), { target: { value: 'other' } });
+    expect(onPick).toHaveBeenCalledWith('other');
+  });
+});
+
+describe('before and without the panel', () => {
+  it('shows the drawings while the panel loads, and says so when it cannot', async () => {
+    let arrive: (d: typeof def) => void = () => undefined;
+    loadSynthDef.mockImplementation(() => new Promise((r) => (arrive = r)));
+    render(<PartOne synth={MODEL_D} synths={[MODEL_D]} onPick={vi.fn()} map={modelDMap} />);
+    expect(screen.getByText('Loading the Behringer Model D panel…')).toBeInTheDocument();
+    expect(screen.getByText('cutoff 707 Hz')).toBeInTheDocument();
+    await act(async () => arrive(def));
+    expect(await screen.findByText('Turn the panel’s cutoff to 3')).toBeInTheDocument();
+    cleanup();
+
+    loadSynthDef.mockImplementation(() => null);
+    render(<PartOne synth={MODEL_D} synths={[MODEL_D]} onPick={vi.fn()} map={modelDMap} />);
+    expect(
+      await screen.findByText(/The Behringer Model D panel could not be loaded\./)
+    ).toBeInTheDocument();
+  });
+
+  it('opens on the first synth with a map, and shows nothing with none', async () => {
+    render(<SoundDesignLesson synths={[MODEL_D]} />);
+    expect(await screen.findByText('Turn the panel’s cutoff to 3')).toBeInTheDocument();
+    cleanup();
+    const { container } = render(<SoundDesignLesson synths={[]} />);
+    expect(container).toBeEmptyDOMElement();
   });
 });

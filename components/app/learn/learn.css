@@ -460,6 +460,48 @@
   height: auto;
   margin: 0 auto;
 }
+/* A close-up waiting for the synth's definition: its place kept, empty. */
+.kys-learn .crop-wait {
+  height: 180px;
+}
+
+/* The live panel (t-376): the faceplate, the inspector beside it on a wide screen, the keyboard under both. */
+.kys-learn .live-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.kys-learn .live-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 300px);
+  gap: 16px;
+  margin-top: 16px;
+  align-items: start;
+}
+.kys-learn .live-panel {
+  overflow-x: auto;
+  border-radius: 8px;
+}
+.kys-learn .live-frame {
+  min-width: 760px;
+}
+.kys-learn .live-wait,
+.kys-learn .live-error {
+  margin: 0;
+  padding: 24px;
+  border: 1px dashed var(--kys-line);
+  border-radius: 8px;
+  color: var(--kys-muted);
+}
+.kys-learn .live-error {
+  margin-top: 12px;
+  border-style: solid;
+}
+.kys-learn .live-keys {
+  margin-top: 16px;
+}
 .kys-learn .crop figcaption {
   background: var(--kys-surface);
   padding: 7px 12px;
@@ -679,6 +721,9 @@
 }
 
 @media (max-width: 1100px) {
+  .kys-learn .live-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .kys-learn .recipes {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }

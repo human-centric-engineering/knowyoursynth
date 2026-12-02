@@ -3,12 +3,14 @@
  * drawings read, the six-step checklist and the five sounds.
  *
  * The settings are the lesson's, not a synth's: knobs 0–10, the cutoff −5…5, an octave in feet. Every drawing reads
- * them through `lib/app/learn/illustrate.ts`. Which panel control each one stands for on the Model D is
- * `lib/app/learn/model-d.ts`; t-376 turns that into a lesson map per synth.
+ * them through `lib/app/learn/illustrate.ts`. Which panel control each one stands for on a synth, and the five sounds
+ * as that synth's panel values, are its lesson map (`lib/app/learn/maps/`, t-376): the lesson reads its settings off
+ * the live panel through the map, and writes them back the same way.
  *
  * Copy is the approved mock-up's (the Hub document `learn-approaching-sound-design-mock-up`).
  */
 
+import type { Phrase } from '@/lib/app/synths/contract';
 import {
   cutoffHz,
   knobSeconds,
@@ -41,6 +43,27 @@ export interface LessonSettings {
 }
 
 export type SettingKey = keyof LessonSettings;
+
+/** The settings a knob stands for, and the switches. */
+export type KnobKey = Exclude<SettingKey, 'wave' | 'range' | 'filterRelease' | 'loudRelease'>;
+export type SwitchKey = 'filterRelease' | 'loudRelease';
+
+export const KNOB_KEYS: readonly KnobKey[] = [
+  'cutoff',
+  'emphasis',
+  'amount',
+  'filterAttack',
+  'filterDecay',
+  'filterSustain',
+  'loudAttack',
+  'loudDecay',
+  'loudSustain',
+];
+
+/** A knob setting's range in the lesson: the cutoff −5…5, every other knob 0–10. */
+export function knobRange(key: KnobKey): [number, number] {
+  return key === 'cutoff' ? [-5, 5] : [0, 10];
+}
 
 /** Where the lesson starts: a bright sawtooth at 8', the filter half open, a short pluck that holds. */
 export const DEFAULT_SETTINGS: LessonSettings = {
@@ -99,160 +122,134 @@ export function loudEnvelope(s: LessonSettings): Adsr {
   };
 }
 
-/** One step of "A first look at any new synth": what to do, where on the panel, and the controls "Show me" lights. */
+/**
+ * One step of "A first look at any new synth": what to do, and the settings whose controls "Show me" lights. Where they
+ * are on the panel is the synth's (its lesson map's `where`).
+ */
 export interface ChecklistStep {
   id: string;
   title: string;
-  where: string;
-  controls: string[];
+  settings: SettingKey[];
 }
 
 export const CHECKLIST: ChecklistStep[] = [
   {
     id: 'stages',
     title: 'Spot the three stages',
-    where: 'Oscillator bank, Filter, Loudness contour',
-    controls: ['osc1.wave', 'filter.cutoff', 'aenv.sustain'],
+    settings: ['wave', 'cutoff', 'loudSustain'],
   },
   {
     id: 'octave',
     title: 'Make it lower, then higher',
-    where: 'RANGE on Oscillator 1',
-    controls: ['osc1.range'],
+    settings: ['range'],
   },
   {
     id: 'waves',
     title: 'Try each waveform',
-    where: 'WAVEFORM on Oscillator 1',
-    controls: ['osc1.wave'],
+    settings: ['wave'],
   },
   {
     id: 'filter',
     title: 'Make it darker, then add a little squelch',
-    where: 'CUTOFF FREQUENCY, then EMPHASIS',
-    controls: ['filter.cutoff', 'filter.emphasis'],
+    settings: ['cutoff', 'emphasis'],
   },
   {
     id: 'contour',
     title: 'Make the filter open on each note',
-    where: 'AMOUNT OF CONTOUR, then the filter contour knobs',
-    controls: ['filter.contour', 'fenv.attack', 'fenv.decay', 'fenv.sustain'],
+    settings: ['amount', 'filterAttack', 'filterDecay', 'filterSustain'],
   },
   {
     id: 'fade',
     title: 'Make it fade in and fade out',
-    where: 'The loudness contour knobs and its DECAY switch',
-    controls: ['aenv.attack', 'aenv.decay', 'aenv.sustain', 'env.loudDecay'],
+    settings: ['loudAttack', 'loudDecay', 'loudSustain', 'loudRelease'],
   },
 ];
 
-/** One of the five sounds: what it is, and the lesson settings that make it. */
+/**
+ * One of the five sounds: what it is, and the phrase "Load and play" plays (the mock-up's notes, one after another, a
+ * beat a second). The settings that make it are panel values on each synth (its lesson map's `sounds`).
+ */
 export interface LessonSound {
-  id: string;
+  id: SoundId;
   name: string;
   about: string;
-  settings: Partial<LessonSettings>;
+  phrase: Phrase;
 }
+
+export const SOUND_IDS = ['bass', 'acid', 'pluck', 'pad', 'wow'] as const;
+export type SoundId = (typeof SOUND_IDS)[number];
 
 export const SOUNDS: LessonSound[] = [
   {
     id: 'bass',
     name: 'Warm held bass',
     about: 'Deep and round. The filter does a little plucked bite, then holds.',
-    settings: {
-      wave: 'saw',
-      range: '16',
-      cutoff: -1.6,
-      emphasis: 2,
-      amount: 4,
-      filterAttack: 0,
-      filterDecay: 4.5,
-      filterSustain: 3,
-      loudAttack: 0,
-      loudDecay: 4,
-      loudSustain: 10,
-      filterRelease: true,
-      loudRelease: true,
+    phrase: {
+      bpm: 60,
+      loop: false,
+      steps: [
+        [0, 36, 0.81],
+        [0.9, 36, 0.36],
+        [1.3, 43, 0.45],
+        [1.8, 38, 0.81],
+      ],
     },
   },
   {
     id: 'acid',
     name: 'Squelchy acid line',
     about: 'Short, rude and vocal. Emphasis high, the filter envelope snapping shut.',
-    settings: {
-      wave: 'sq',
-      range: '8',
-      cutoff: -2.2,
-      emphasis: 8.6,
-      amount: 7,
-      filterAttack: 0,
-      filterDecay: 3.2,
-      filterSustain: 0,
-      loudAttack: 0,
-      loudDecay: 4,
-      loudSustain: 8,
-      filterRelease: true,
-      loudRelease: false,
+    phrase: {
+      bpm: 60,
+      loop: false,
+      steps: [
+        [0, 36, 0.162],
+        [0.18, 48, 0.162],
+        [0.36, 36, 0.162],
+        [0.54, 39, 0.162],
+        [0.72, 36, 0.162],
+        [0.9, 46, 0.27],
+        [1.2, 43, 0.162],
+        [1.38, 36, 0.27],
+      ],
     },
   },
   {
     id: 'pluck',
     name: 'Plucked lead',
     about: 'High and quick. No sustain anywhere, a short decay does the work.',
-    settings: {
-      wave: 'saw',
-      range: '4',
-      cutoff: -1,
-      emphasis: 3,
-      amount: 6,
-      filterAttack: 0,
-      filterDecay: 3,
-      filterSustain: 0,
-      loudAttack: 0,
-      loudDecay: 4.2,
-      loudSustain: 0,
-      filterRelease: true,
-      loudRelease: true,
+    phrase: {
+      bpm: 60,
+      loop: false,
+      steps: [
+        [0, 48, 0.18],
+        [0.2, 52, 0.18],
+        [0.4, 55, 0.18],
+        [0.6, 60, 0.36],
+        [1.0, 55, 0.18],
+        [1.2, 52, 0.36],
+      ],
     },
   },
   {
     id: 'pad',
     name: 'Slow-blooming pad',
     about: 'Long attack, long tail. Add reverb from the app’s effects rack for space.',
-    settings: {
-      wave: 'shark',
-      range: '8',
-      cutoff: -0.4,
-      emphasis: 1.5,
-      amount: 3,
-      filterAttack: 7.2,
-      filterDecay: 7,
-      filterSustain: 6,
-      loudAttack: 7.6,
-      loudDecay: 7,
-      loudSustain: 10,
-      filterRelease: true,
-      loudRelease: true,
-    },
+    phrase: { bpm: 60, loop: false, steps: [[0, 48, 2.88]] },
   },
   {
     id: 'wow',
     name: 'Talking “wow”',
     about: 'The filter contour rises then falls on every note: a mouth opening and closing.',
-    settings: {
-      wave: 'sq',
-      range: '16',
-      cutoff: -2.4,
-      emphasis: 6,
-      amount: 7.5,
-      filterAttack: 5.2,
-      filterDecay: 5.6,
-      filterSustain: 1,
-      loudAttack: 0,
-      loudDecay: 5,
-      loudSustain: 10,
-      filterRelease: true,
-      loudRelease: true,
+    phrase: {
+      bpm: 60,
+      loop: false,
+      steps: [
+        [0, 48, 0.99],
+        [1.1, 48, 0.99],
+        [2.2, 51, 0.99],
+        [3.3, 46, 1.26],
+      ],
     },
   },
 ];

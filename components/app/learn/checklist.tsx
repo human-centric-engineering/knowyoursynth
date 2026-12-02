@@ -18,7 +18,14 @@ function tickedSteps(stored: unknown): string[] {
   );
 }
 
-export function Checklist({ onShow }: { onShow: (step: ChecklistStep) => void }) {
+export function Checklist({
+  onShow,
+  where,
+}: {
+  onShow: (step: ChecklistStep) => void;
+  /** Where each step's controls are on the picked synth, by step id. */
+  where: Record<string, string>;
+}) {
   const [ticked, setTicked] = useLocalStorage<unknown>(CHECKLIST_STORAGE_KEY, []);
   const done = new Set(tickedSteps(ticked));
   const toggle = (id: string, on: boolean) =>
@@ -49,7 +56,7 @@ export function Checklist({ onShow }: { onShow: (step: ChecklistStep) => void })
             />
             <label htmlFor={`first-look-${step.id}`}>
               <b>{step.title}</b>
-              <span>{step.where}</span>
+              <span>{where[step.id]}</span>
             </label>
             <button type="button" onClick={() => onShow(step)}>
               Show me
