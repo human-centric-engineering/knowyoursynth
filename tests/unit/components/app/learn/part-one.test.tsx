@@ -20,6 +20,7 @@ vi.mock('@/components/app/marketing/hero-panel', () => ({ drawHeroPanel }));
 vi.mock('@/lib/app/catalogue/read', () => ({ getListedSynthDesign }));
 
 import { lessonPanel } from '@/components/app/learn/lesson-panel';
+import { LessonPanelDefs } from '@/components/app/learn/panel-defs';
 import { PartOne } from '@/components/app/learn/part-one';
 import { wordsFor } from '@/lib/app/learn/maker-words';
 import { getSynthDef, type AppSynthDef } from '@/lib/app/synths/defs';
@@ -62,12 +63,10 @@ async function renderLesson() {
   const panel = await lessonPanel(def);
   if (!words) throw new Error('no Moog words');
   return render(
-    <PartOne
-      synthName="Behringer Model D"
-      panelSvg={panel.svg}
-      controls={panel.controls}
-      words={words}
-    />
+    <>
+      <LessonPanelDefs svg={panel.svg} />
+      <PartOne synthName="Behringer Model D" controls={panel.controls} words={words} />
+    </>
   );
 }
 
@@ -159,6 +158,9 @@ describe('Part 1', () => {
       .closest('.rc') as HTMLElement;
     await user.click(within(bass).getByRole('button', { name: 'Load' }));
     expect(bass).toHaveClass('on');
+    // A change by hand: the card no longer stands for what the drawings show.
+    await user.click(screen.getByRole('button', { name: 'Square' }));
+    expect(bass).not.toHaveClass('on');
     expect(screen.getByText("C at 16' = 65 Hz")).toBeInTheDocument();
     expect(screen.getByLabelText('Cutoff')).toHaveValue('-1.6');
   });

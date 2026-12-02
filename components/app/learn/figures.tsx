@@ -130,7 +130,7 @@ function Harmonics({
   const bars: ReactNode[] = [];
   rel.forEach((a, i) => {
     const f = fundamental * (i + 1);
-    if (f > F_MAX || a < 1e-4) return;
+    if (f < F_MIN || f > F_MAX || a < 1e-4) return;
     const x = xOf(f) - bw / 2;
     const raw = Math.min(h, barHeight(a) * h);
     bars.push(
@@ -159,7 +159,9 @@ function Harmonics({
       curve += `${i ? 'L' : 'M'}${xOf(f).toFixed(1)},${(y0 + h - v).toFixed(1)}`;
     }
   }
-  const xc = filter ? xOf(filter.cutoff) : 0;
+  // A cutoff or a note below the plot's lowest frequency is marked at its left edge.
+  const inPlot = (x: number) => Math.min(x0 + w, Math.max(x0, x));
+  const xc = filter ? inPlot(xOf(filter.cutoff)) : 0;
   return (
     <g>
       {[100, 1000, 10000].map((f) => (
@@ -193,7 +195,12 @@ function Harmonics({
           </text>
         </>
       )}
-      <text x={xOf(fundamental)} y={y0 - 6} textAnchor="middle" style={{ fill: 'var(--kys-text)' }}>
+      <text
+        x={inPlot(xOf(fundamental))}
+        y={y0 - 6}
+        textAnchor="middle"
+        style={{ fill: 'var(--kys-text)' }}
+      >
         note
       </text>
     </g>

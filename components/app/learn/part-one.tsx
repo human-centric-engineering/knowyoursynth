@@ -13,7 +13,7 @@ import {
   SoundEnvelopes,
   WaveGlyph,
 } from '@/components/app/learn/figures';
-import { LessonPanelDefs, PanelCrop, type LessonControl } from '@/components/app/learn/panel-crop';
+import { PanelCrop, type LessonControl } from '@/components/app/learn/panel-crop';
 import { formatHz, RANGES, WAVE_SHAPES } from '@/lib/app/learn/illustrate';
 import {
   DEFAULT_SETTINGS,
@@ -41,7 +41,6 @@ import type { CropId } from '@/lib/app/learn/model-d';
 
 export interface PartOneProps {
   synthName: string;
-  panelSvg: string;
   controls: LessonControl[];
   words: MakerWords;
 }
@@ -110,11 +109,15 @@ function Toggle({ on, onClick, children }: { on: boolean; onClick: () => void; c
   );
 }
 
-export function PartOne({ synthName, panelSvg, controls, words }: PartOneProps) {
+export function PartOne({ synthName, controls, words }: PartOneProps) {
   const [s, setS] = useState<LessonSettings>(DEFAULT_SETTINGS);
-  const set = (p: Partial<LessonSettings>) => setS((prev) => ({ ...prev, ...p }));
   const [envTab, setEnvTab] = useState<'filter' | 'loud'>('filter');
   const [loaded, setLoaded] = useState<string | null>(null);
+  /** A change by hand: the drawings no longer show the sound that was loaded. */
+  const set = (p: Partial<LessonSettings>) => {
+    setLoaded(null);
+    setS((prev) => ({ ...prev, ...p }));
+  };
   const [flash, setFlash] = useState<{ ids: string[]; n: number }>({ ids: [], n: 0 });
 
   const crop = (id: CropId, caption: string) => (
@@ -147,8 +150,6 @@ export function PartOne({ synthName, panelSvg, controls, words }: PartOneProps) 
 
   return (
     <div className="kys-learn">
-      <LessonPanelDefs svg={panelSvg} />
-
       <section className="band">
         <div className="wrap">
           <p className="crumb">

@@ -20,11 +20,7 @@ vi.mock('@/components/app/learn/lesson-panel', () => ({ lessonPanel }));
 vi.mock('@/lib/app/synths/defs', () => ({ getSynthDef }));
 vi.mock('next/navigation', () => ({ notFound }));
 vi.mock('@/components/app/learn/part-one', () => ({
-  PartOne: ({ synthName, panelSvg }: { synthName: string; panelSvg: string }) => (
-    <p>
-      {synthName}:{panelSvg}
-    </p>
-  ),
+  PartOne: ({ synthName }: { synthName: string }) => <p>{synthName}</p>,
 }));
 
 import IndexRoute, { metadata as indexMetadata } from '@/app/(public)/sound-design-intro/page';
@@ -53,7 +49,9 @@ describe('Sound Design Intro', () => {
     expect(lessonMetadata.title).toBe('How to approach sound design');
     render(await LessonRoute());
     expect(getSynthDef).toHaveBeenCalledWith('model-d');
-    expect(screen.getByText('Behringer Model D:<g/>')).toBeInTheDocument();
+    expect(screen.getByText('Behringer Model D')).toBeInTheDocument();
+    // The panel's drawing is in the page once, from the server, not handed to the client lesson.
+    expect(document.getElementById('kys-learn-panel')?.innerHTML).toBe('<g></g>');
   });
 
   it('is not found when the synth it is drawn on is gone', async () => {

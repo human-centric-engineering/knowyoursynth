@@ -2,6 +2,7 @@
 
 import type { ReactNode } from 'react';
 
+import { PANEL_DEF_ID } from '@/components/app/learn/panel-defs';
 import type { LessonSettings } from '@/lib/app/learn/lesson';
 import { CROPS, KNOBS, SELECTORS, SWITCHES, type CropId } from '@/lib/app/learn/model-d';
 import { moduleOf } from '@/lib/app/synths/lib/modules';
@@ -21,21 +22,6 @@ export interface LessonControl {
   module: string;
   label: string;
   options: { v: string; a: number }[] | null;
-}
-
-/** The id the panel's drawing is defined under, for close-ups to `<use>`. */
-export const PANEL_DEF_ID = 'kys-learn-panel';
-
-/** The synth's panel, drawn once and hidden, for every close-up on the page to reuse. */
-export function LessonPanelDefs({ svg }: { svg: string }) {
-  return (
-    <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
-      <defs>
-        {/* The app's own faceplate markup (`panelSvg`) for a definition's starting values: no user input. */}
-        <g id={PANEL_DEF_ID} dangerouslySetInnerHTML={{ __html: svg }} />
-      </defs>
-    </svg>
-  );
 }
 
 const point = (x: number, y: number, r: number, deg: number): [number, number] => [

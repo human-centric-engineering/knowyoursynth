@@ -5,6 +5,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
 import { lessonPanel } from '@/components/app/learn/lesson-panel';
+import { LessonPanelDefs } from '@/components/app/learn/panel-defs';
 import { PartOne } from '@/components/app/learn/part-one';
 import { wordsFor } from '@/lib/app/learn/maker-words';
 import { LESSON_SYNTH_ID } from '@/lib/app/learn/model-d';
@@ -12,7 +13,8 @@ import { getSynthDef } from '@/lib/app/synths/defs';
 
 /**
  * `/sound-design-intro/approaching-sound-design`: Part 1 of the first lesson (`f-learn` t-375), drawn on the Model
- * D. The panel is drawn here on the server and only the controls the close-ups mark go to the browser.
+ * D. The panel is drawn here on the server and put in the page once; the lesson, a client component, is handed only
+ * the controls the close-ups mark.
  */
 
 export const metadata: Metadata = {
@@ -29,12 +31,8 @@ export default async function ApproachingSoundDesignPage() {
   const panel = await lessonPanel(def);
   return (
     <div className="kys-frame">
-      <PartOne
-        synthName={`${def.maker} ${def.name}`}
-        panelSvg={panel.svg}
-        controls={panel.controls}
-        words={words}
-      />
+      <LessonPanelDefs svg={panel.svg} />
+      <PartOne synthName={`${def.maker} ${def.name}`} controls={panel.controls} words={words} />
     </div>
   );
 }
