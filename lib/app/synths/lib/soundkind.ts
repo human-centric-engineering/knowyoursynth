@@ -196,8 +196,15 @@ const semis = (a: number, b: number): number => (a > 0 && b > 0 ? 12 * Math.log2
 export function voicesOf(p: EngineParams): number {
   if (p.poly) {
     if (p.poly.mono) return 1;
-    // Under a `layer` `poly.voices` already counts notes (each takes a block of both stacks), as the engine reads it.
-    return Math.max(1, Math.floor(p.poly.voices / polyStack(p.poly)));
+    // Under a `layer` `poly.voices` already counts notes, whether a note sounds on both stacks or, with a split, on one.
+    const n = Math.max(1, Math.floor(p.poly.voices / polyStack(p.poly)));
+    // `layer.voices` divides the notes between the sides of a split (the Jupiter-6's SPLIT-1), as the engine does: a
+    // chord only reaches the groups on its own side, so the smaller side is what one can count on.
+    if (p.layer?.split != null && p.layer.voices != null && n > 1) {
+      const lo = Math.min(n - 1, Math.max(1, Math.floor(p.layer.voices / polyStack(p.poly))));
+      return Math.min(lo, n - lo);
+    }
+    return n;
   }
   // The engine assigns notes to the first four oscillators that follow the keyboard.
   if (p.oscAssign?.mode === 'poly')
