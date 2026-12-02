@@ -27,6 +27,7 @@ import type {
 } from '@/lib/app/synths/contract';
 import { type OmitEach, num } from '@/lib/app/synths/lib/def-kit';
 import { clamp, expMap, fmtHz, fmtSemi, fmtTime, level10 } from '@/lib/app/synths/lib/maps';
+import { times } from '@/lib/app/synths/lib/explain';
 
 type KnobRest = Omit<ControlCommon, 'id' | 'x' | 'y'> & {
   def: number;
@@ -792,27 +793,31 @@ const SHAPE_CV = 2;
 /** A move along SHAPE in its own unit: "2 shapes", "half a shape". */
 const shapesText = (a: number): string => {
   const r = Math.round(Math.abs(a) * 10) / 10;
+  if (r === 0) return 'less than a tenth of a shape';
   return r === 0.5 ? 'half a shape' : `${r} shape${r === 1 ? '' : 's'}`;
 };
 /**
  * The SHAPE inputs' own "what you will hear": the generic waveform text reads a 0..1 range and the Kobol's direction
  * (up = brighter), where the Neutron's SHAPE runs over five shapes and up is smoother. Other sources keep the generic
- * sentence, which names no size or direction.
+ * sentence, which names no size or direction, and so does a key gate through the slew limiter: that is a slide in and
+ * back out, which the generic slewed-gate text describes.
  */
 const shapeHear =
   (n: 1 | 2): InputJack['hear'] =>
   (_v, x) => {
     const osc = `Oscillator ${n}`;
+    const known = ['lfo', 'env', 'gate', 'kbd'].includes(x.kind);
+    if (!known || (x.kind === 'gate' && x.slewed)) return null;
+    if (x.amount < 0.0005)
+      return `${osc}’s SHAPE moves by nothing at all until the depth is turned up.`;
     const size = shapesText(x.amount);
     if (x.kind === 'lfo')
-      return `${osc}’s SHAPE sweeps back and forth ${x.hz < 1 ? 'slowly' : `${Math.round(x.hz * 10) / 10} times a second`}, up to ${size} either way: the tone swings between buzzy and smooth, like a filter sweep that stays in step with the oscillator.`;
+      return `${osc}’s SHAPE sweeps back and forth ${times(x.hz)}, ${x.uni ? `up to ${size} towards ${x.sign < 0 ? 'tone mod' : 'sine'} and back` : `up to ${size} either way`}: the tone swings between buzzy and smooth, like a filter sweep that stays in step with the oscillator.`;
     if (x.kind === 'env')
       return `${osc}’s SHAPE follows the envelope, by up to ${size}: each note starts ${x.sign < 0 ? 'buzzier and grows smoother' : 'smoother and grows buzzier'} as the envelope falls.`;
     if (x.kind === 'gate')
       return `While a key is held ${osc}’s SHAPE moves ${size} ${x.sign < 0 ? 'towards tone mod, buzzier' : 'towards sine, smoother'}, the same as turning its SHAPE knob.`;
-    if (x.kind === 'kbd')
-      return `${osc}’s SHAPE follows the keyboard, ${size} for each octave: higher notes are ${x.sign < 0 ? 'buzzier' : 'smoother'}.`;
-    return null;
+    return `${osc}’s SHAPE follows the keyboard, ${size} for each octave: higher notes are ${x.sign < 0 ? 'buzzier' : 'smoother'}.`;
   };
 const shapeDoes =
   'A full-strength signal here moves SHAPE by as much as two of its five shapes, half the knob: towards sine when the signal is positive, towards tone mod when it is negative.';

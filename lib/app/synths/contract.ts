@@ -799,6 +799,8 @@ export interface JackHearContext {
   same: boolean;
   plural: boolean;
   uni: boolean;
+  /** The source reaches this input through the slew limiter (its slewed copy, not the difference from it). */
+  slewed: boolean;
   slowOsc: boolean;
   slowAttack: string;
   leaks: string;

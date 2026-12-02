@@ -1,6 +1,7 @@
 // Behringer Neutron — SynthDef. Coordinates: faceplate crop of the 1200×1200 product photo, ×2
 // (panel x = (photoX − 75) × 2, y = (photoY − 445) × 2).
 import { annotate, clamp, expMap, level10, fmtTime, fmtHz, fmtSemi } from '@/lib/maps.js';
+import { times } from '@/lib/explain.js';
 import moreSounds from '@/synths/sounds/neutron.js';
 import lineage from '@/synths/lineage/neutron.js';
 import unusual from '@/synths/unusual/neutron.js';
@@ -324,19 +325,23 @@ jin('j.osc2In', 1, 0, 'OSC 2', 'pitch2', 24, 'Pitch control for Oscillator 2 onl
 jin('j.osc12In', 2, 0, 'OSC 1+2', 'pitchAll', 24, 'Pitch control for both oscillators together. A full-strength signal moves the pitch a long way, so send it through an attenuator first.', true);
 jin('j.invertIn', 3, 0, 'INVERT IN', 'invertIn', 1, 'Input of the inverter. With nothing patched it carries Envelope 2.');
 // SHAPE 1 / SHAPE 2 inputs: the generic waveform text reads a 0..1 range and the Kobol's direction (up = brighter),
-// where the Neutron's SHAPE runs over five shapes and up is smoother. Other sources keep the generic sentence.
+// where the Neutron's SHAPE runs over five shapes and up is smoother. Other sources keep the generic sentence, and so
+// does a key gate through the slew limiter: a slide in and back out, which the generic slewed-gate text describes.
 const shapesText = (a) => {
   const r = Math.round(Math.abs(a) * 10) / 10;
+  if (r === 0) return 'less than a tenth of a shape';
   return r === 0.5 ? 'half a shape' : `${r} shape${r === 1 ? '' : 's'}`;
 };
 const shapeHear = (n) => (_v, x) => {
   const osc = `Oscillator ${n}`;
+  const known = ['lfo', 'env', 'gate', 'kbd'].includes(x.kind);
+  if (!known || (x.kind === 'gate' && x.slewed)) return null;
+  if (x.amount < 0.0005) return `${osc}’s SHAPE moves by nothing at all until the depth is turned up.`;
   const size = shapesText(x.amount);
-  if (x.kind === 'lfo') return `${osc}’s SHAPE sweeps back and forth ${x.hz < 1 ? 'slowly' : `${Math.round(x.hz * 10) / 10} times a second`}, up to ${size} either way: the tone swings between buzzy and smooth, like a filter sweep that stays in step with the oscillator.`;
+  if (x.kind === 'lfo') return `${osc}’s SHAPE sweeps back and forth ${times(x.hz)}, ${x.uni ? `up to ${size} towards ${x.sign < 0 ? 'tone mod' : 'sine'} and back` : `up to ${size} either way`}: the tone swings between buzzy and smooth, like a filter sweep that stays in step with the oscillator.`;
   if (x.kind === 'env') return `${osc}’s SHAPE follows the envelope, by up to ${size}: each note starts ${x.sign < 0 ? 'buzzier and grows smoother' : 'smoother and grows buzzier'} as the envelope falls.`;
   if (x.kind === 'gate') return `While a key is held ${osc}’s SHAPE moves ${size} ${x.sign < 0 ? 'towards tone mod, buzzier' : 'towards sine, smoother'}, the same as turning its SHAPE knob.`;
-  if (x.kind === 'kbd') return `${osc}’s SHAPE follows the keyboard, ${size} for each octave: higher notes are ${x.sign < 0 ? 'buzzier' : 'smoother'}.`;
-  return null;
+  return `${osc}’s SHAPE follows the keyboard, ${size} for each octave: higher notes are ${x.sign < 0 ? 'buzzier' : 'smoother'}.`;
 };
 const shapeDoes = 'A full-strength signal here moves SHAPE by as much as two of its five shapes, half the knob: towards sine when the signal is positive, towards tone mod when it is negative.';
 jin('j.shape1', 0, 1, 'SHAPE 1', 'wave1', 2, 'Voltage control of Oscillator 1’s SHAPE, added to the knob: a rising voltage moves it towards sine, a falling one towards tone mod. A full-scale source moves it two shapes either way, so an LFO here sweeps the waveform.', false, { does: shapeDoes, hear: shapeHear(1) });

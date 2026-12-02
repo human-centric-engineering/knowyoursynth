@@ -97,6 +97,45 @@ describe('Neutron SHAPE inputs explained', () => {
     );
     expect(e?.hear).not.toMatch(/WAVEFORM/);
   });
+
+  // lfo.rate maps 0..10 to 0.02..2000 Hz exponentially: this is the knob position for exactly 1 Hz
+  const oneHz = (10 * Math.log(1 / 0.02)) / Math.log(2000 / 0.02);
+
+  it('give the LFO rate in the explainer’s words, not "1 times a second" or "slowly"', () => {
+    const at1 = explainCable(neutron, 'j.lfo', 'j.shape1', { ...neutron.init, 'lfo.rate': oneHz });
+    expect(at1?.hear).toMatch(/^Oscillator 1’s SHAPE sweeps back and forth 1 times a second,/);
+    const slow = explainCable(neutron, 'j.lfo', 'j.shape1', {
+      ...neutron.init,
+      'lfo.rate': oneHz - 1,
+    });
+    expect(slow?.hear).toMatch(/sweeps back and forth once every \d+(\.\d)? seconds,/);
+    expect(slow?.hear).not.toMatch(/slowly/);
+  });
+
+  it('drop "either way" for the unipolar LFO, and say which way it goes', () => {
+    const e = explainCable(neutron, 'j.lfoUni', 'j.shape2', neutron.init);
+    expect(e?.hear).toMatch(/^Oscillator 2’s SHAPE sweeps back and forth .*towards sine and back:/);
+    expect(e?.hear).not.toMatch(/either way/);
+  });
+
+  it('never say "0 shapes" through a nearly closed attenuator', () => {
+    const cables = [{ from: 'j.lfo', to: 'j.att1In' }];
+    const hear = (att: number) =>
+      explainCable(neutron, 'j.att1', 'j.shape1', { ...neutron.init, 'att.1': att }, cables)?.hear;
+    expect(hear(0.2)).toMatch(/less than a tenth of a shape/);
+    expect(hear(0)).toBe(
+      'Oscillator 1’s SHAPE moves by nothing at all until the depth is turned up.'
+    );
+    expect(hear(0.2)).not.toMatch(/\b0 shapes/);
+  });
+
+  it('describe a key gate through the slew limiter as a slide in and back out, not a fixed shift', () => {
+    const cables = [{ from: 'j.midiGate', to: 'j.slewIn' }];
+    const e = explainCable(neutron, 'j.slew', 'j.shape2', neutron.init, cables);
+    expect(e?.hear).toMatch(/^The slew limiter turns the key gate into a slow rise and fall\./);
+    expect(e?.hear).toMatch(/slides back over the same time when you let go/);
+    expect(e?.hear).not.toMatch(/the same as turning its SHAPE knob/);
+  });
 });
 
 describe('Neutron LFO SHAPE input', () => {
