@@ -14,12 +14,15 @@ import {
   formatHz,
   formatSeconds,
   knobSeconds,
+  lfoHz,
   lowPassGain,
   rangeMultiplier,
   relativeHarmonics,
+  triangleAt,
   waveAt,
   waveCoefficients,
 } from '@/lib/app/learn/illustrate';
+import { DEFAULT_SETTINGS, lessonCutoffHz, SING, WIND } from '@/lib/app/learn/lesson';
 
 describe('wave harmonics', () => {
   it('gives a sawtooth every harmonic, at 1/n', () => {
@@ -157,5 +160,39 @@ describe('knobs and readings', () => {
     expect(formatHz(130.81)).toBe('131 Hz');
     expect(formatHz(2400)).toBe('2.4 kHz');
     expect(formatHz(16000)).toBe('16 kHz');
+  });
+});
+
+describe('Part 2’s maths (t-377)', () => {
+  it('runs the LFO from a slow sweep to a growl, doubling every 10/7 of a step', () => {
+    expect(lfoHz(0)).toBeCloseTo(0.2, 9);
+    expect(lfoHz(10)).toBeCloseTo(25.6, 9);
+    expect(lfoHz(10 / 7)).toBeCloseTo(0.4, 9);
+  });
+
+  it('draws the LFO as a triangle, low at each cycle’s start and high halfway', () => {
+    expect(triangleAt(0)).toBe(-1);
+    expect(triangleAt(0.25)).toBe(0);
+    expect(triangleAt(0.5)).toBe(1);
+    expect(triangleAt(1.5)).toBe(1);
+    expect(triangleAt(-0.5)).toBe(1);
+  });
+
+  it('moves the cutoff with the octave only when key tracking is on', () => {
+    const low = { ...DEFAULT_SETTINGS, cutoff: 0, amount: 0, range: '16' as const };
+    expect(lessonCutoffHz(low)).toBe(500);
+    expect(lessonCutoffHz({ ...low, keyTrack: true })).toBe(250);
+    expect(lessonCutoffHz({ ...low, range: '2', keyTrack: true })).toBe(2000);
+    expect(lessonCutoffHz({ ...low, cutoff: 5, range: '2', keyTrack: true })).toBe(18000);
+  });
+
+  it('plays the buttons’ phrases one note after another, each held for 90% of its length', () => {
+    expect(SING.phrase?.steps).toEqual([
+      [0, 48, 0.81],
+      [0.9, 52, 0.45],
+      [1.4, 55, 0.45],
+      [1.9, 60, 1.44],
+    ]);
+    expect(WIND.phrase?.steps).toEqual([[0, 48, 4.05]]);
   });
 });
