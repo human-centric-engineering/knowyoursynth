@@ -10,9 +10,10 @@ import { lessonStart, selector, type LessonMap, type MapLinks } from '@/lib/app/
  * - **OCTAVE runs 16' to 2'**: there is no 32'.
  * - **The LFO is MOD 2's.** MOD 1's depth is the mod wheel's as the Sub 37 ships (its MOD WHEEL depth at 100 %), so
  *   with the wheel at rest it does nothing; MOD 2's is always there. `base` keeps MOD 2's SOURCE on LFO 2's triangle,
- *   its other amounts at 0, and MOD 1 at 0 throughout.
+ *   its other amounts at 0, and MOD 1 at 0 throughout. The lesson reads the LFO as on the filter only on the triangle,
+ *   the wave it draws: on another SOURCE the cutoff still moves, but the drawing is not of it.
  * - **KB TRACK is a knob** that follows the keys exactly at half way (1:1) and twice as far at the top (2:1), so the
- *   lesson's key tracking is 5.
+ *   lesson's key tracking is 5, and a knob within 0.5 of it reads as on.
  * - **The envelopes' knobs have two pages.** KNOB SHIFT turns them into DELAY, HOLD, VEL AMT and KB TRACK. `base` keeps
  *   it off, so the close-ups show ATTACK, DECAY, SUSTAIN and RELEASE, the only ones the map names.
  * - **GLIDE has an ON button** as well as TIME. `base` lights it, so the lesson's glide is TIME alone: at 0 none.
@@ -34,7 +35,8 @@ const LFO_ROUTE = { 'mod2.source': 'triangle' };
 
 /**
  * Every sound starts from this: OSC 1 alone into the 24 dB filter (the sub oscillator, OSC 2 and the feedback channel
- * down), no MultiDrive, no duo mode or sync, both mod buses moving nothing, KNOB SHIFT off with nothing on the shifted
+ * down), no MultiDrive, no duo mode or sync, both mod buses moving nothing and MOD 2's depth all its own (no
+ * controller claims a share of it), KNOB SHIFT off with nothing on the shifted
  * knobs, no looping or latched envelope, GLIDE on at no time, the arpeggiator off.
  */
 const QUIET = {
@@ -51,8 +53,14 @@ const QUIET = {
   'mod2.pitchAmt': 0,
   'mod2.modAmt': 0,
   'mod2.wheelDepth': 0,
+  'mod2.velDepth': 0,
+  'mod2.atDepth': 0,
+  'mod2.ctrl4Depth': 0,
   ...LFO_ROUTE,
   'lfo2.hiRange': false,
+  'lfo2.sync': false,
+  'lfo2.kbReset': false,
+  'lfo2.kbTrack': 0,
   'env.knobShift': false,
   'envF.delay': 0,
   'envF.hold': 0,
@@ -73,8 +81,9 @@ const QUIET = {
 const LINKS: MapLinks = {
   wave: {
     control: 'osc1.wave',
-    // The square, wide and narrow sit closer together than the rest; where two are near enough, the nearest wins.
-    near: 0.75,
+    // The square, wide and narrow sit closer together than the rest; where two are near enough, the nearest wins. The
+    // whole pulse end reads as a pulse; the blends of triangle and sawtooth, and of sawtooth and square, read as none.
+    near: 1.15,
     options: {
       tri: { 'osc1.wave': WAVE.tri },
       saw: { 'osc1.wave': WAVE.saw },
@@ -108,7 +117,8 @@ const LINKS: MapLinks = {
     lfoDepth: { control: 'mod2.filterAmt', at: [0, 5] },
     lfoRoute: LFO_ROUTE,
     glide: { control: 'glide.time', at: [0, 10] },
-    keyTrack: [{ control: 'vcf.kbTrack', on: 5, off: 0 }],
+    // 1:1 is mid-travel, so a knob turned by hand to about half way reads as on.
+    keyTrack: [{ control: 'vcf.kbTrack', on: 5, off: 0, near: 0.5 }],
   },
 };
 
@@ -142,7 +152,7 @@ export const sub37Map: LessonMap = {
   ...LINKS,
   absent: {
     lfoToFilter: {
-      why: 'No switch: MOD 2’s FILTER AMT is both. With its SOURCE on an LFO wave, turned right of centre LFO 2 moves the cutoff; at the centre it does not.',
+      why: 'No switch: MOD 2’s FILTER AMT is both. With its SOURCE on the triangle, the wave the lesson draws, turned right of centre LFO 2 moves the cutoff; at the centre it does not.',
     },
   },
   base: lessonStart(LINKS, QUIET),

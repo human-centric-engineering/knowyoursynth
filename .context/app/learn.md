@@ -108,7 +108,8 @@ no definition, so the drawings render on the server.
   modulation to the filter and `lfoRoute`, what else makes that modulation the LFO (the Model D's
   MOD MIX right with the LFO as its source; `base` sets it too, so the panel's own switch does
   what the lesson says), and the switches that together make the cutoff follow the keys (a knob
-  at its top counts as one: the Pro-1's KEYBOARD AMOUNT).
+  at its top counts as one: the Pro-1's KEYBOARD AMOUNT; a knob whose 1:1 is mid-travel gives a `near`, so a
+  hand-set knob about there reads as on: the Sub 37's KB TRACK at 5).
   Part 2's buttons (`WIND`, `SING`, `BACK_TO_START` in `lesson.ts`) are lesson settings too, set
   over the lesson's start or over the panel as it is.
 - **`absent`**: the ideas the synth does not have, each with `why`, what the lesson shows in
