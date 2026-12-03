@@ -1,0 +1,78 @@
+{
+  "synth": "d-mini",
+  "unusual": [
+    {
+      "target": "voice.mode",
+      "text": "Most monosynths with three oscillators play them on one note. The D MINI’s MODE decides: three notes at once (POLY), one note three times (UNI), octaves (OCT), a fifth and an octave (5TH), or the ring modulator’s mix of two oscillators on one note or dealt out like POLY. It is a rotary switch, so the change is instant."
+    },
+    {
+      "target": "mode",
+      "text": "POLY is paraphonic, not polyphonic: each of three keys gets an oscillator, but all three share one filter and one contour. A new key starts the contour again for every note that is sounding, so chords move together, and a fourth key takes over one of the three."
+    },
+    {
+      "target": "osc.wave",
+      "text": "One WAVEFORM for all three oscillators, where the Minimoog has one each. The guide lists a ramp beside the sawtooth without saying how they differ; here the ramp is the Minimoog’s triangle-sawtooth, the second position on its oscillators."
+    },
+    {
+      "target": "osc.scale",
+      "text": "One SCALE for all three oscillators, in organ-pipe feet like the Minimoog’s RANGE, but reaching 1′, an octave above the Minimoog’s highest, and with no LO setting for sub-audio."
+    },
+    {
+      "target": "osc.detune",
+      "text": "DETUNE replaces the Minimoog’s per-oscillator FREQUENCY knobs. It pulls the oscillators apart from one another either side of the centre, for thickness rather than intervals: the intervals are MODE’s job."
+    },
+    {
+      "target": "mix.noise",
+      "text": "Noise is the only thing in the mixer with a level. The oscillators go into the filter at a fixed level, with no volume or on/off switch of their own."
+    },
+    {
+      "target": "contour.decayOn",
+      "text": "One contour shapes both the filter and the loudness, where the Minimoog has two. As on the Minimoog, there is no release knob: CONTOUR DECAY on makes DECAY the release too, and off stops the note the moment you let go."
+    },
+    {
+      "target": "lfo.shape",
+      "text": "The LFO’s wave is chosen on the touch keys (41 to 44), not on a panel switch, and one of its four waves is RAND, a sample and hold: a new random level each cycle, which the Minimoog can only get from noise."
+    },
+    {
+      "target": "lfo.keySync",
+      "text": "TRIGGER SYNC, on key 45, restarts the LFO with each new key, so a fast LFO gives every note the same swoop. The Minimoog’s LFO runs free."
+    },
+    {
+      "target": "mod.depth",
+      "text": "One MOD DEPTH for both destinations: OSC MOD and FILTER MODULATION each switch the LFO on to the pitch or the cutoff at the same depth. A mod wheel on MIDI CC 1 adds to it."
+    },
+    {
+      "target": "keys",
+      "text": "The touch keys’ white keys double as function keys, printed on them: ten sequence memories (M1 to M10), the sequencer’s clearing, speed, metronome, step trigger, freestyle and motion recording, and the LFO’s wave and sync. The keys light to show what is on."
+    },
+    {
+      "target": "seq.tempo",
+      "text": "TEMPO runs from 10 to 600 beats a minute, or 56 to 240 in the narrow band set in the menu, so it reaches into audio-rate clocking at the top."
+    },
+    {
+      "target": "sequencer",
+      "text": "Sequences store notes, and knob moves when motion recording is on, but not the panel: change the sound and a stored sequence plays it with the new one."
+    }
+  ],
+  "limits": {
+    "intro": "Every control on the voice is modelled: MODE and its six ways of playing the three oscillators, SCALE, DETUNE, WAVEFORM, noise, the 24 dB low-pass filter, the contour and the LFO with its four waves and trigger sync.",
+    "items": [
+      {
+        "title": "What is not modelled",
+        "text": "The sequencer’s own memories, recording and editing: PLAY/ACTIVE and RECORD/ERASE drive the app’s sequencer under the panel, and TEMPO is its tempo, but MEMORY/WRITE, FUNC, the sequencer SCALE keys, metronome, step trigger, freestyle and motion recording do nothing here. The touch keys themselves: the app’s keyboard plays the synth. The menu settings held on FUNC and the keys: auto power off, the sync jacks’ polarity and rate, the tempo band, the clock source, MIDI receive and channels, the envelope trigger and note priority. SYNC IN and SYNC OUT, MIDI IN and USB. The power-up calibration and the 15 minutes of warm-up the guide asks for."
+      },
+      {
+        "title": "Where the app differs",
+        "text": "The voice plays the last key pressed. The hardware also offers low, high and, in POLY, nearest-note priority, where a new note steals the voice closest in pitch; nearest is not in the app’s engine. Every new key starts the contour again (multi-trigger); the guide does not say which of its two trigger modes is the default. The ring modulator multiplies oscillators 1 and 2, a guess, since the guide does not say which oscillators it takes or whether any dry ones are left in."
+      },
+      {
+        "title": "Ranges that are the app’s own",
+        "text": "The guide gives the LFO’s range (0.065 to 200 Hz), the contour’s times (attack 1 ms to 7.5 s, decay 2 ms to 23 s, release 2 ms to 20 s) and the tempo’s, which the app follows. It does not give the cutoff’s range or the filter’s design, DETUNE’s range (here half a semitone either way), the intervals of OCT (here an octave above and below) and 5TH (here a fifth above and an octave below), the knobs’ tapers, or whether the filter follows the keys (here it does not). The two pulses’ widths, 75 % and 90 %, are from the Chinese specification only."
+      },
+      {
+        "title": "Where its guide disagrees with itself",
+        "text": "The specification lists one ADSR envelope, but there is no release knob: DECAY doubles as release. The MIDI chart’s Release, LFO Pitch Modulation and LFO VCF Modulation are 0 to 127 controls, where the panel has a switch for each. Motion recording leaves out emphasis, tempo and waveform in one place and scale, mode, waveform and emphasis in another. Several steps of the procedures give the wrong item number for WRITE, RECORD and PLAY."
+      }
+    ]
+  }
+}
