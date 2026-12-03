@@ -184,7 +184,7 @@ describe('Part 2', () => {
       name: "The oscillator's harmonics and the noise, after the filter",
     });
     expect(mix.querySelectorAll('path[fill="var(--mix)"]')).toHaveLength(0);
-    expect(screen.getByText('osc 1 8.0: driving the filter')).toBeInTheDocument();
+    expect(screen.getByText('Oscillator 1 8.0: driving the filter')).toBeInTheDocument();
 
     fireEvent.change(screen.getByLabelText('Noise'), { target: { value: '6' } });
     expect(panel('mix.noise')).toBe('6');
@@ -194,7 +194,7 @@ describe('Part 2', () => {
 
     fireEvent.change(screen.getByLabelText('Oscillator 1'), { target: { value: '4' } });
     expect(panel('mix.osc1')).toBe('4');
-    expect(screen.getByText('osc 1 4.0')).toBeInTheDocument();
+    expect(screen.getByText('Oscillator 1 4.0')).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText('Noise'), { target: { value: '0' } });
     expect(panel('mix.noiseOn')).toBe('false');
     expect(voice()?.noise.level).toBe(0);

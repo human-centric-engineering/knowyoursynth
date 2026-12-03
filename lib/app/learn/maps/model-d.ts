@@ -1,4 +1,4 @@
-import type { LessonMap } from '@/lib/app/learn/lesson-map';
+import { selector, type LessonMap } from '@/lib/app/learn/lesson-map';
 
 /**
  * The lesson on the Behringer Model D (`f-learn` t-376). Its panel is where the lesson's settings come from: the knobs
@@ -42,14 +42,15 @@ const QUIET = {
 
 export const modelDMap: LessonMap = {
   synthId: 'model-d',
-  wave: {
-    control: 'osc1.wave',
-    options: { tri: 'tri', shark: 'shark', saw: 'saw', sq: 'sq', wide: 'wide', narrow: 'narrow' },
-  },
-  range: {
-    control: 'osc1.range',
-    options: { '32': '32', '16': '16', '8': '8', '4': '4', '2': '2' },
-  },
+  wave: selector('osc1.wave', {
+    tri: 'tri',
+    shark: 'shark',
+    saw: 'saw',
+    sq: 'sq',
+    wide: 'wide',
+    narrow: 'narrow',
+  }),
+  range: selector('osc1.range', { '32': '32', '16': '16', '8': '8', '4': '4', '2': '2' }),
   knobs: {
     cutoff: { control: 'filter.cutoff', at: [-5, 5] },
     emphasis: { control: 'filter.emphasis', at: [0, 10] },
@@ -235,4 +236,30 @@ export const modelDMap: LessonMap = {
     fade: 'The loudness contour knobs and its DECAY switch',
   },
   meters: { filter: 'env1', loud: 'env2' },
+  copy: {
+    stations: { osc: 'Oscillator bank', filter: 'Filter', amp: 'Loudness contour' },
+    envelopes: { filter: 'filter contour', loud: 'loudness contour' },
+    octave: "The Model D counts in organ-pipe feet: 16' is an octave below 8', 4' an octave above.",
+    osc: 'There are three oscillators. Learn on one: Oscillator 1 on in the mixer, 2 and 3 switched off.',
+    env: 'Moog calls envelopes contours, and there’s no Release knob. A DECAY switch makes the release copy the decay time; switch it off and the note stops dead when you let go.',
+    release: 'DECAY switch (release = decay)',
+    mixer:
+      'Each source has a volume knob and its own on/off rocker, so you can keep a level set and drop the source in and out. The noise switch picks white or pink.',
+    lfo: 'No single “LFO to filter” knob. Turn MOD MIX fully right so the LFO is the source, set MOD DEPTH, then flip the FILTER MODULATION switch on.',
+    voice: [
+      'Hold a note and raise Emphasis slowly. Listen for a thin whistle on top.',
+      'Set Amount of contour to zero, so only the Cutoff knob sets the whistle’s pitch.',
+      'Turn Oscillator 1 down in the mixer. The whistle is now the whole sound.',
+      'Switch on both KEYBOARD CONTROL rockers. Together they move the cutoff an octave for every octave you play, so the whistle plays in tune.',
+      'Leave a touch of noise in the mixer for a breathy, flute-like edge.',
+    ],
+    labels: {
+      osc: 'Oscillator 1',
+      emphasis: 'Emphasis',
+      amount: 'Amount',
+      envAmount: 'Contour amount',
+      depth: 'Mod depth',
+      toFilter: 'Filter modulation',
+    },
+  },
 };

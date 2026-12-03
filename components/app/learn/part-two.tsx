@@ -3,10 +3,11 @@
 import Link from 'next/link';
 
 import { LfoFigure, MixFigure } from '@/components/app/learn/figures';
-import { Slider, Toggle, vars } from '@/components/app/learn/lesson-controls';
+import { Missing, Slider, Toggle, vars } from '@/components/app/learn/lesson-controls';
 import type { LessonKit } from '@/components/app/learn/lesson-page';
 import { lfoHz } from '@/lib/app/learn/illustrate';
 import { BACK_TO_START, SING, WIND } from '@/lib/app/learn/lesson';
+import { absentWhy } from '@/lib/app/learn/lesson-map';
 
 /**
  * Part 2 of "How to approach sound design" (`f-learn` t-377): the mixer, movement (the LFO and glide), the filter's
@@ -15,10 +16,18 @@ import { BACK_TO_START, SING, WIND } from '@/lib/app/learn/lesson';
  *
  * Filter drive is described, not drawn: the mixer's drawing shows each source's level, and the engine does not model
  * the overdrive (the mock-up's ruling).
+ *
+ * What is the picked synth's own, its notes, its names for the controls, the filter's voice step by step and what it
+ * lacks, is its lesson map's (`map.copy`, `map.absent`; t-378). A synth with no noise source of its own has no wind
+ * to make, so that button is not offered.
  */
 export function PartTwo({ kit }: { kit: LessonKit }) {
-  const { synthName, words, s, ready, set, crop, apply } = kit;
+  const { map, name, synthName, words, s, ready, set, crop, apply } = kit;
+  const { copy } = map;
   const rate = lfoHz(s.lfoRate);
+  const noNoise = absentWhy(map, 'noise');
+  const noSwitch = absentWhy(map, 'lfoToFilter');
+  const missing = (k: Parameters<typeof absentWhy>[1]) => absentWhy(map, k);
 
   return (
     <>
@@ -57,9 +66,8 @@ export function PartTwo({ kit }: { kit: LessonKit }) {
               </li>
             </ul>
             <div className="note">
-              <span className="kys-label">On the Model D</span>Each source has a volume knob and its
-              own on/off rocker, so you can keep a level set and drop the source in and out. The
-              noise switch picks white or pink.
+              <span className="kys-label">On the {name}</span>
+              {copy.mixer}
             </div>
           </div>
           <div className="card">
@@ -70,31 +78,43 @@ export function PartTwo({ kit }: { kit: LessonKit }) {
                 filter.
               </span>
               <span className="mono">
-                osc 1 {s.oscLevel.toFixed(1)}
+                {copy.labels.osc} {s.oscLevel.toFixed(1)}
                 {s.oscLevel > 6 ? ': driving the filter' : ''}
               </span>
             </p>
             <div className="ctl">
               <Slider
                 id="lesson-osc-level"
-                label="Oscillator 1"
+                label={copy.labels.osc}
                 k="oscLevel"
+                missing={missing('oscLevel')}
                 min={0}
                 max={10}
                 s={s}
                 set={set}
               />
-              <Slider id="lesson-noise" label="Noise" k="noise" min={0} max={10} s={s} set={set} />
-              <div>
-                <button
-                  type="button"
-                  className="ghost"
-                  disabled={!ready}
-                  onClick={() => apply(WIND)}
-                >
-                  Make wind from noise
-                </button>
-              </div>
+              <Slider
+                id="lesson-noise"
+                label="Noise"
+                k="noise"
+                min={0}
+                max={10}
+                s={s}
+                set={set}
+                missing={noNoise}
+              />
+              {!noNoise && (
+                <div>
+                  <button
+                    type="button"
+                    className="ghost"
+                    disabled={!ready}
+                    onClick={() => apply(WIND)}
+                  >
+                    Make wind from noise
+                  </button>
+                </div>
+              )}
             </div>
             {crop('mixer')}
           </div>
@@ -121,9 +141,8 @@ export function PartTwo({ kit }: { kit: LessonKit }) {
               </li>
             </ul>
             <div className="note">
-              <span className="kys-label">On the Model D</span>No single &ldquo;LFO to filter&rdquo;
-              knob. Turn MOD MIX fully right so the LFO is the source, set MOD DEPTH, then flip the
-              FILTER MODULATION switch on.
+              <span className="kys-label">On the {name}</span>
+              {copy.lfo}
             </div>
           </div>
           <div className="card">
@@ -133,15 +152,20 @@ export function PartTwo({ kit }: { kit: LessonKit }) {
               <span className="mono">{rate.toFixed(rate < 10 ? 1 : 0)} Hz</span>
             </p>
             <div className="ctl">
-              <div>
-                <Toggle on={s.lfoToFilter} onClick={() => set({ lfoToFilter: !s.lfoToFilter })}>
-                  Filter modulation
-                </Toggle>
-              </div>
+              {noSwitch ? (
+                <Missing label="Filter modulation switch" why={noSwitch} />
+              ) : (
+                <div>
+                  <Toggle on={s.lfoToFilter} onClick={() => set({ lfoToFilter: !s.lfoToFilter })}>
+                    {copy.labels.toFilter}
+                  </Toggle>
+                </div>
+              )}
               <Slider
                 id="lesson-lfo-rate"
                 label="LFO rate"
                 k="lfoRate"
+                missing={missing('lfoRate')}
                 min={0}
                 max={10}
                 s={s}
@@ -149,8 +173,9 @@ export function PartTwo({ kit }: { kit: LessonKit }) {
               />
               <Slider
                 id="lesson-lfo-depth"
-                label="Mod depth"
+                label={copy.labels.depth}
                 k="lfoDepth"
+                missing={missing('lfoDepth')}
                 min={0}
                 max={10}
                 s={s}
@@ -161,6 +186,7 @@ export function PartTwo({ kit }: { kit: LessonKit }) {
                   id="lesson-glide"
                   label="Glide"
                   k="glide"
+                  missing={missing('glide')}
                   min={0}
                   max={10}
                   s={s}
@@ -181,9 +207,9 @@ export function PartTwo({ kit }: { kit: LessonKit }) {
               <h2>The filter&apos;s own voice</h2>
             </div>
             <p className="say">
-              Turn Emphasis right up and the filter rings at its cutoff, with a pitch of its own.
-              It&apos;s been riding on top of the oscillator all along. Take the oscillator away and
-              that ring is all that&apos;s left.
+              Turn {copy.labels.emphasis} right up and the filter rings at its cutoff, with a pitch
+              of its own. It&apos;s been riding on top of the oscillator all along. Take the
+              oscillator away and that ring is all that&apos;s left.
             </p>
             <div className="warn">
               <b>Start quiet.</b> A ringing filter can be far louder than the sound you came from,
@@ -192,17 +218,9 @@ export function PartTwo({ kit }: { kit: LessonKit }) {
           </div>
           <div className="card">
             <ol className="ol">
-              <li>Hold a note and raise Emphasis slowly. Listen for a thin whistle on top.</li>
-              <li>
-                Set Amount of contour to zero, so only the Cutoff knob sets the whistle&apos;s
-                pitch.
-              </li>
-              <li>Turn Oscillator 1 down in the mixer. The whistle is now the whole sound.</li>
-              <li>
-                Switch on both KEYBOARD CONTROL rockers. Together they move the cutoff an octave for
-                every octave you play, so the whistle plays in tune.
-              </li>
-              <li>Leave a touch of noise in the mixer for a breathy, flute-like edge.</li>
+              {copy.voice.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
             </ol>
             <div className="acts">
               <button type="button" className="play" disabled={!ready} onClick={() => apply(SING)}>

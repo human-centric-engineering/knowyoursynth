@@ -7,12 +7,13 @@
  * not need.
  */
 
-import { CHECKLIST, KNOB_KEYS, MORE_KNOB_KEYS } from '@/lib/app/learn/lesson';
+import { CHECKLIST, DEFAULT_SETTINGS, KNOB_KEYS, MORE_KNOB_KEYS } from '@/lib/app/learn/lesson';
 import {
   areasRect,
   controlsFor,
   CROP_IDS,
   PART_ONE_CROPS,
+  type AbsentKey,
   type KnobLink,
   type LessonMap,
   type OptionLink,
@@ -46,11 +47,18 @@ export function mapProblems(map: LessonMap, def: SynthDef, maker: string): strin
       problems.push(`${what}: ${link.at.join('…')} is outside ${link.control}'s ${c.min}…${c.max}`);
   };
   const options = <T extends string>(link: OptionLink<T>, what: string) => {
-    const c = control(link.control, what);
-    if (!c) return;
-    for (const [lesson, v] of Object.entries(link.options))
-      if (typeof v === 'string' && !legal(c, v))
-        problems.push(`${what}: ${link.control} has no option ${v} (for ${lesson})`);
+    control(link.control, what);
+    const sets = Object.entries(link.options) as [string, Record<string, ControlValue>][];
+    if (!sets.length) problems.push(`${what}: no lesson value is on the panel`);
+    if (!sets.some(([, set]) => link.control in set))
+      problems.push(`${what}: no option sets ${link.control}`);
+    for (const [lesson, set] of sets)
+      for (const [id, v] of Object.entries(set)) {
+        const c = cm[id];
+        if (!c) problems.push(`${what}: ${def.id} has no control ${id}`);
+        else if (!legal(c, v))
+          problems.push(`${what}: ${id} has no option ${String(v)} (for ${lesson})`);
+      }
   };
   const values = (id: string, vs: ControlValue[], what: string) => {
     const c = control(id, what);
@@ -62,16 +70,60 @@ export function mapProblems(map: LessonMap, def: SynthDef, maker: string): strin
 
   options(map.wave, 'wave');
   options(map.range, 'range');
-  for (const key of KNOB_KEYS) knob(map.knobs[key], key);
+  // The lesson's start, and so `base`, needs its wave and octave.
+  if (!map.wave.options[DEFAULT_SETTINGS.wave])
+    problems.push(`wave: no ${DEFAULT_SETTINGS.wave}, the lesson's start`);
+  if (!map.range.options[DEFAULT_SETTINGS.range])
+    problems.push(`range: no ${DEFAULT_SETTINGS.range}', the lesson's start`);
+
+  // Every idea is on the panel or marked absent with what to do instead, never both (t-378).
+  const absent = map.absent ?? {};
+  const linked: Record<AbsentKey, boolean> = {
+    ...(Object.fromEntries(KNOB_KEYS.map((k) => [k, Boolean(map.knobs[k])])) as Record<
+      (typeof KNOB_KEYS)[number],
+      boolean
+    >),
+    ...(Object.fromEntries(MORE_KNOB_KEYS.map((k) => [k, Boolean(map.more[k])])) as Record<
+      (typeof MORE_KNOB_KEYS)[number],
+      boolean
+    >),
+    filterRelease: Boolean(map.release.filterRelease),
+    loudRelease: Boolean(map.release.loudRelease),
+    lfoToFilter: Boolean(map.more.lfoToFilter),
+    keyTrack: map.more.keyTrack.length > 0,
+  };
+  for (const [key, has] of Object.entries(linked) as [AbsentKey, boolean][]) {
+    const a = absent[key];
+    if (has && a) problems.push(`${key}: on the panel and marked absent`);
+    if (!has && !a)
+      problems.push(
+        key === 'keyTrack'
+          ? 'keyTrack: no switch makes the cutoff follow the keys'
+          : `${key}: not on the panel, and not marked absent`
+      );
+    if (a && !a.why.trim()) problems.push(`${key}: marked absent with nothing to say instead`);
+    if (a?.reads !== undefined && typeof a.reads !== typeof DEFAULT_SETTINGS[key])
+      problems.push(`${key}: reads a ${typeof a.reads}, not a ${typeof DEFAULT_SETTINGS[key]}`);
+  }
+  if (!map.more.lfoToFilter && absent.lfoToFilter && !map.more.lfoDepth)
+    problems.push('lfoToFilter: no switch and no depth to stand for it');
+
+  for (const key of KNOB_KEYS) {
+    const link = map.knobs[key];
+    if (link) knob(link, key);
+  }
   for (const [key, link] of Object.entries(map.release)) {
+    if (!link) continue;
     if (link.kind === 'knob') knob({ control: link.control, at: [link.off, link.on] }, key);
     else values(link.control, [link.on, link.off], key);
   }
-  // Part 2's ideas (t-377): every synth the lesson is shown on needs each of them.
-  for (const key of MORE_KNOB_KEYS) knob(map.more[key], key);
-  if (!map.more.keyTrack.length)
-    problems.push('keyTrack: no switch makes the cutoff follow the keys');
-  const switches = [map.more.lfoToFilter, ...map.more.keyTrack];
+  // Part 2's ideas (t-377): every synth the lesson is shown on needs each of them, or says why not.
+  for (const key of MORE_KNOB_KEYS) {
+    const link = map.more[key];
+    if (link) knob(link, key);
+  }
+  const switches = [...map.more.keyTrack];
+  if (map.more.lfoToFilter) switches.push(map.more.lfoToFilter);
   if (map.more.oscOn) switches.push(map.more.oscOn);
   if (map.more.noiseOn) switches.push(map.more.noiseOn);
   switches.forEach((s) => values(s.control, [s.on, s.off], 'Part 2 switch'));
@@ -109,12 +161,15 @@ export function mapProblems(map: LessonMap, def: SynthDef, maker: string): strin
   for (const step of CHECKLIST) {
     if (!map.where[step.id]) problems.push(`checklist ${step.id}: no place on the panel`);
     const first = controlsFor(map, step.settings)[0];
-    if (first && !cropped.has(first))
+    if (!first)
+      problems.push(`checklist ${step.id}: every setting is absent, so "Show me" lights nothing`);
+    else if (!cropped.has(first))
       problems.push(
         `checklist ${step.id}: no close-up shows ${first}, so "Show me" has nowhere to go`
       );
   }
 
   if (!wordsFor(def.id, maker)) problems.push(`the lesson has no maker's words for ${maker}`);
-  return problems;
+  // A control named by several links (an option set's control and its options) is reported once.
+  return [...new Set(problems)];
 }

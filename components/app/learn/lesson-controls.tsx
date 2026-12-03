@@ -32,7 +32,17 @@ export function LiveEnvelope({
   );
 }
 
-/** A lesson knob as a slider, 0.1 a step. */
+/** What a synth says in place of a control it lacks (`LessonMap.absent`): the idea's name, then what to do instead. */
+export function Missing({ label, why }: { label: string; why: string }) {
+  return (
+    <div className="row missing">
+      <span className="kys-label">{label}</span>
+      <p>{why}</p>
+    </div>
+  );
+}
+
+/** A lesson knob as a slider, 0.1 a step; on a synth that lacks it, what to do instead (`missing`). */
 export function Slider({
   id,
   label,
@@ -41,6 +51,7 @@ export function Slider({
   max,
   s,
   set,
+  missing,
 }: {
   id: string;
   label: string;
@@ -49,7 +60,9 @@ export function Slider({
   max: number;
   s: LessonSettings;
   set: (p: Partial<LessonSettings>) => void;
+  missing?: string | null;
 }) {
+  if (missing) return <Missing label={label} why={missing} />;
   const v = Number(s[k]);
   return (
     <div className="row">

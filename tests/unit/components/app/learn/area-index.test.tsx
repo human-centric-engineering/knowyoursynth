@@ -8,7 +8,7 @@
  * @see components/app/learn/lesson-synths.ts
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, render, screen, within } from '@testing-library/react';
 
 const { getSynthDef, getListedSynthDesign, loggerError, notFound } = vi.hoisted(() => ({
   getSynthDef: vi.fn(),
@@ -48,8 +48,15 @@ import PartTwoRoute, {
   metadata as partTwoMetadata,
 } from '@/app/(public)/sound-design-intro/approaching-sound-design/going-further/page';
 import { learnSitemapPaths } from '@/components/app/learn/sitemap';
+import { LESSON_MAPS } from '@/lib/app/learn/maps';
 
 afterEach(cleanup);
+
+/** The definitions read as the Model D's alone: every other synth on the picker reads as unknown. */
+const onlyModelD = () =>
+  getSynthDef.mockImplementation((id: string) =>
+    id === 'model-d' ? { id: 'model-d', name: 'Model D', maker: 'Behringer' } : null
+  );
 
 describe('Sound Design Intro', () => {
   it('lists the first lesson on the area’s index', () => {
@@ -73,7 +80,7 @@ describe('Sound Design Intro', () => {
   });
 
   it('serves Part 2 on its own page, and lists both parts in the sitemap', async () => {
-    getSynthDef.mockReturnValue({ id: 'model-d', name: 'Model D', maker: 'Behringer' });
+    onlyModelD();
     getListedSynthDesign.mockResolvedValue('faithful');
     expect(partTwoMetadata.title).toBe('How to approach sound design: going further');
     render(await PartTwoRoute());
@@ -89,21 +96,24 @@ describe('Sound Design Intro', () => {
       '/sound-design-intro/approaching-sound-design/going-further',
     ]);
 
-    getSynthDef.mockReturnValue(null);
+    getSynthDef.mockImplementation(() => null);
     await expect(PartTwoRoute()).rejects.toThrow('NEXT_NOT_FOUND');
   });
 
-  it('serves Part 1 with a picker of the synths that have a lesson map', async () => {
-    getSynthDef.mockReturnValue({ id: 'model-d', name: 'Model D', maker: 'Behringer' });
+  it('serves Part 1 with a picker of the synths that have a lesson map, in the maps’ order', async () => {
+    getSynthDef.mockImplementation((id: string) => ({ id, name: id, maker: 'Maker' }));
     getListedSynthDesign.mockResolvedValue('faithful');
     expect(lessonMetadata.title).toBe('How to approach sound design');
     render(await LessonRoute());
-    expect(getSynthDef).toHaveBeenCalledWith('model-d');
-    expect(screen.getByText('Behringer Model D (faithful)')).toBeInTheDocument();
+    expect(
+      within(screen.getByRole('list', { name: 'Part 1' }))
+        .getAllByRole('listitem')
+        .map((li) => li.textContent)
+    ).toEqual(LESSON_MAPS.map((m) => `Maker ${m.synthId} (faithful)`));
   });
 
   it('draws a synth neutral when the catalogue does not list it or cannot be read', async () => {
-    getSynthDef.mockReturnValue({ id: 'model-d', name: 'Model D', maker: 'Behringer' });
+    onlyModelD();
     getListedSynthDesign.mockResolvedValue(null);
     render(await LessonRoute());
     expect(screen.getByText('Behringer Model D (neutral)')).toBeInTheDocument();
@@ -121,7 +131,7 @@ describe('Sound Design Intro', () => {
   });
 
   it('is not found when no synth it can be shown on is left', async () => {
-    getSynthDef.mockReturnValue(null);
+    getSynthDef.mockImplementation(() => null);
     await expect(LessonRoute()).rejects.toThrow('NEXT_NOT_FOUND');
   });
 });

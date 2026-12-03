@@ -12,7 +12,13 @@ import {
   SoundEnvelopes,
   WaveGlyph,
 } from '@/components/app/learn/figures';
-import { LiveEnvelope, Slider, Toggle, vars } from '@/components/app/learn/lesson-controls';
+import {
+  LiveEnvelope,
+  Missing,
+  Slider,
+  Toggle,
+  vars,
+} from '@/components/app/learn/lesson-controls';
 import type { LessonKit } from '@/components/app/learn/lesson-page';
 import { partHref } from '@/components/app/learn/lesson-parts';
 import { formatHz, RANGES, WAVE_SHAPES } from '@/lib/app/learn/illustrate';
@@ -24,19 +30,29 @@ import {
   SOUNDS,
   WAVE_NAMES,
 } from '@/lib/app/learn/lesson';
-import { fromPanel, soundPanel } from '@/lib/app/learn/lesson-map';
+import {
+  absentWhy,
+  envelopeTitle,
+  fromPanel,
+  optionOn,
+  soundPanel,
+} from '@/lib/app/learn/lesson-map';
 
 /**
  * Part 1 of "How to approach sound design" (`f-learn` t-375): the maker's words for the basics, one chapter each for
  * the oscillator, filter, envelopes and amplifier, the first-look checklist and five sounds, then the way on to Part 2.
- * The page around it (the head, the signal path, the live panel) is `LessonPage`'s.
+ * The page around it (the head, the signal path, the live panel) is `LessonPage`'s. What is the picked synth's own, its
+ * notes, its names for the controls and what it lacks, is its lesson map's (`map.copy`, `map.absent`; t-378).
  */
 export function PartOne({ kit }: { kit: LessonKit }) {
-  const { map, synthName, words, s, values, ready, set, crop, show, load, loaded } = kit;
+  const { map, name, synthName, words, s, values, ready, set, crop, show, load, loaded } = kit;
   const [envTab, setEnvTab] = useState<'filter' | 'loud'>('filter');
   const fe = filterEnvelope(s);
   const ae = loudEnvelope(s);
   const envFilter = envTab === 'filter';
+  const { copy } = map;
+  const missing = (k: Parameters<typeof absentWhy>[1]) => absentWhy(map, k);
+  const loudRelease = missing('loudRelease');
 
   return (
     <>
@@ -78,8 +94,20 @@ export function PartOne({ kit }: { kit: LessonKit }) {
                 </tbody>
               </table>
               <p className="crumb" style={{ margin: '10px 0 0' }}>
-                More in Part 2. Elsewhere: Roland panels often say <b>Res</b> and <b>Portamento</b>;
-                Korg&apos;s MS-20 says <b>Peak</b>.
+                More in Part 2. Elsewhere:{' '}
+                {words.elsewhere.map(([who, said], i) => (
+                  <span key={who}>
+                    {i > 0 && '; '}
+                    {who}{' '}
+                    {said.map((w, j) => (
+                      <span key={w}>
+                        {j > 0 && (j === said.length - 1 ? ' and ' : ', ')}
+                        <b>{w}</b>
+                      </span>
+                    ))}
+                  </span>
+                ))}
+                .
               </p>
             </div>
           </div>
@@ -99,8 +127,7 @@ export function PartOne({ kit }: { kit: LessonKit }) {
             </p>
             <ul className="pts">
               <li>
-                <b>Octave.</b> The Model D counts in organ-pipe feet: 16&apos; is an octave below
-                8&apos;, 4&apos; an octave above.
+                <b>Octave.</b> {copy.octave}
               </li>
               <li>
                 <b>Waveform.</b> Each shape has its own set of harmonics, the quiet higher tones
@@ -108,8 +135,8 @@ export function PartOne({ kit }: { kit: LessonKit }) {
               </li>
             </ul>
             <div className="note">
-              <span className="kys-label">On the Model D</span>There are three oscillators. Learn on
-              one: Oscillator 1 on in the mixer, 2 and 3 switched off.
+              <span className="kys-label">On the {name}</span>
+              {copy.osc}
             </div>
           </div>
           <div className="card">
@@ -126,11 +153,11 @@ export function PartOne({ kit }: { kit: LessonKit }) {
               <div>
                 <span className="kys-label">Waveform</span>
                 <div className="seg">
-                  {WAVE_SHAPES.map((w) => (
+                  {WAVE_SHAPES.filter((w) => map.wave.options[w]).map((w) => (
                     <button
                       key={w}
                       type="button"
-                      aria-pressed={values[map.wave.control] === map.wave.options[w]}
+                      aria-pressed={optionOn(map.wave, values, w)}
                       onClick={() => set({ wave: w })}
                     >
                       <WaveGlyph shape={w} />
@@ -142,11 +169,11 @@ export function PartOne({ kit }: { kit: LessonKit }) {
               <div>
                 <span className="kys-label">Range</span>
                 <div className="seg">
-                  {RANGES.map((r) => (
+                  {RANGES.filter((r) => map.range.options[r]).map((r) => (
                     <button
                       key={r}
                       type="button"
-                      aria-pressed={values[map.range.control] === map.range.options[r]}
+                      aria-pressed={optionOn(map.range, values, r)}
                       onClick={() => set({ range: r })}
                     >
                       {r}&apos;
@@ -201,6 +228,7 @@ export function PartOne({ kit }: { kit: LessonKit }) {
                 id="lesson-cutoff"
                 label="Cutoff"
                 k="cutoff"
+                missing={missing('cutoff')}
                 min={-5}
                 max={5}
                 s={s}
@@ -208,8 +236,9 @@ export function PartOne({ kit }: { kit: LessonKit }) {
               />
               <Slider
                 id="lesson-emphasis"
-                label="Emphasis"
+                label={copy.labels.emphasis}
                 k="emphasis"
+                missing={missing('emphasis')}
                 min={0}
                 max={10}
                 s={s}
@@ -251,18 +280,17 @@ export function PartOne({ kit }: { kit: LessonKit }) {
               </li>
             </ul>
             <div className="note">
-              <span className="kys-label">On the Model D</span>Moog calls envelopes <b>contours</b>,
-              and there&apos;s no Release knob. A DECAY switch makes the release copy the decay
-              time; switch it off and the note stops dead when you let go.
+              <span className="kys-label">On the {name}</span>
+              {copy.env}
             </div>
           </div>
           <div className="card">
-            <div className="seg tabs" role="group" aria-label="Which contour">
+            <div className="seg tabs" role="group" aria-label="Which envelope">
               <button type="button" aria-pressed={envFilter} onClick={() => setEnvTab('filter')}>
-                Filter contour
+                {envelopeTitle(map, 'filter')}
               </button>
               <button type="button" aria-pressed={!envFilter} onClick={() => setEnvTab('loud')}>
-                Loudness contour
+                {envelopeTitle(map, 'loud')}
               </button>
             </div>
             <LiveEnvelope
@@ -283,8 +311,9 @@ export function PartOne({ kit }: { kit: LessonKit }) {
                   <div style={vars({ '--c': 'var(--filter)' })}>
                     <Slider
                       id="lesson-amount"
-                      label="Amount"
+                      label={copy.labels.amount}
                       k="amount"
+                      missing={missing('amount')}
                       min={0}
                       max={10}
                       s={s}
@@ -295,6 +324,7 @@ export function PartOne({ kit }: { kit: LessonKit }) {
                     id="lesson-fa"
                     label="Attack"
                     k="filterAttack"
+                    missing={missing('filterAttack')}
                     min={0}
                     max={10}
                     s={s}
@@ -304,6 +334,7 @@ export function PartOne({ kit }: { kit: LessonKit }) {
                     id="lesson-fd"
                     label="Decay"
                     k="filterDecay"
+                    missing={missing('filterDecay')}
                     min={0}
                     max={10}
                     s={s}
@@ -313,18 +344,23 @@ export function PartOne({ kit }: { kit: LessonKit }) {
                     id="lesson-fs"
                     label="Sustain"
                     k="filterSustain"
+                    missing={missing('filterSustain')}
                     min={0}
                     max={10}
                     s={s}
                     set={set}
                   />
                   <div>
-                    <Toggle
-                      on={s.filterRelease}
-                      onClick={() => set({ filterRelease: !s.filterRelease })}
-                    >
-                      DECAY switch (release = decay)
-                    </Toggle>
+                    {missing('filterRelease') ? (
+                      <Missing label="Release" why={missing('filterRelease') ?? ''} />
+                    ) : (
+                      <Toggle
+                        on={s.filterRelease}
+                        onClick={() => set({ filterRelease: !s.filterRelease })}
+                      >
+                        {copy.release}
+                      </Toggle>
+                    )}
                   </div>
                 </>
               ) : (
@@ -333,6 +369,7 @@ export function PartOne({ kit }: { kit: LessonKit }) {
                     id="lesson-la"
                     label="Attack"
                     k="loudAttack"
+                    missing={missing('loudAttack')}
                     min={0}
                     max={10}
                     s={s}
@@ -342,6 +379,7 @@ export function PartOne({ kit }: { kit: LessonKit }) {
                     id="lesson-ld"
                     label="Decay"
                     k="loudDecay"
+                    missing={missing('loudDecay')}
                     min={0}
                     max={10}
                     s={s}
@@ -351,15 +389,23 @@ export function PartOne({ kit }: { kit: LessonKit }) {
                     id="lesson-ls"
                     label="Sustain"
                     k="loudSustain"
+                    missing={missing('loudSustain')}
                     min={0}
                     max={10}
                     s={s}
                     set={set}
                   />
                   <div>
-                    <Toggle on={s.loudRelease} onClick={() => set({ loudRelease: !s.loudRelease })}>
-                      DECAY switch (release = decay)
-                    </Toggle>
+                    {loudRelease ? (
+                      <Missing label="Release" why={loudRelease} />
+                    ) : (
+                      <Toggle
+                        on={s.loudRelease}
+                        onClick={() => set({ loudRelease: !s.loudRelease })}
+                      >
+                        {copy.release}
+                      </Toggle>
+                    )}
                   </div>
                 </>
               )}
@@ -390,8 +436,8 @@ export function PartOne({ kit }: { kit: LessonKit }) {
             </ul>
             <div className="note">
               <span className="kys-label">Both envelopes at once</span>The picture is a whole note.
-              Its outline is the loudness contour; its colour is the filter contour, bright where
-              the filter is open.
+              Its outline is the {copy.envelopes.loud}; its colour is the {copy.envelopes.filter},
+              bright where the filter is open.
             </div>
           </div>
           <div className="card">
@@ -447,19 +493,21 @@ export function PartOne({ kit }: { kit: LessonKit }) {
                       </b>
                     </li>
                     <li>
-                      <span>Cutoff / emphasis</span>
+                      <span>Cutoff / {copy.labels.emphasis.toLowerCase()}</span>
                       <b>
                         {p.cutoff} / {p.emphasis}
                       </b>
                     </li>
                     <li>
-                      <span>Contour amount</span>
+                      <span>{copy.labels.envAmount}</span>
                       <b>{p.amount}</b>
                     </li>
-                    <li>
-                      <span>Release</span>
-                      <b>{p.loudRelease ? 'on' : 'off'}</b>
-                    </li>
+                    {!loudRelease && (
+                      <li>
+                        <span>Release</span>
+                        <b>{p.loudRelease ? 'on' : 'off'}</b>
+                      </li>
+                    )}
                   </ul>
                   <div className="acts">
                     <button

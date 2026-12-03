@@ -20,6 +20,7 @@ import type {
 } from '@/lib/app/learn/lesson';
 import {
   controlsFor,
+  envelopeTitle,
   fromPanel,
   PART_ONE_CROPS,
   soundPanel,
@@ -58,6 +59,8 @@ export interface LessonSynth {
 /** What a part's chapters draw from and act on: the lesson's settings off the panel, and the ways to change them. */
 export interface LessonKit {
   map: LessonMap;
+  /** The synth's name alone, as its notes say "On the Model D". */
+  name: string;
   synthName: string;
   words: MakerWords | null;
   /** The lesson's settings, read off the panel. */
@@ -191,6 +194,7 @@ export function LessonPage({ part, synth, synths, onPick, map }: LessonPageProps
 
   const kit: LessonKit = {
     map,
+    name: synth.name,
     synthName,
     words: wordsFor(synth.id, synth.maker),
     s,
@@ -254,10 +258,10 @@ export function LessonPage({ part, synth, synths, onPick, map }: LessonPageProps
           <div className="chain" aria-label="The signal path">
             <div className="mod none" style={{ gridArea: 'm0' }} />
             <div className="mod" style={vars({ gridArea: 'm1', '--c': 'var(--env)' })}>
-              <b>Filter contour</b>opens and closes it on each note
+              <b>{envelopeTitle(map, 'filter')}</b>opens and closes it on each note
             </div>
             <div className="mod" style={vars({ gridArea: 'm2', '--c': 'var(--env)' })}>
-              <b>Loudness contour</b>a slow on, a slow off
+              <b>{envelopeTitle(map, 'loud')}</b>a slow on, a slow off
             </div>
             <div className="mod none" style={{ gridArea: 'm3' }} />
             <a
@@ -279,7 +283,7 @@ export function LessonPage({ part, synth, synths, onPick, map }: LessonPageProps
               </svg>
               <p>Makes a big, bright, raw sound.</p>
               <span className="here">
-                On the Model D: <i>Oscillator bank</i>
+                On the {synth.name}: <i>{map.copy.stations.osc}</i>
               </span>
             </a>
             <a
@@ -301,7 +305,7 @@ export function LessonPage({ part, synth, synths, onPick, map }: LessonPageProps
               </svg>
               <p>Takes away brightness, shaping the tone.</p>
               <span className="here">
-                On the Model D: <i>Filter</i>
+                On the {synth.name}: <i>{map.copy.stations.filter}</i>
               </span>
             </a>
             <a
@@ -323,7 +327,7 @@ export function LessonPage({ part, synth, synths, onPick, map }: LessonPageProps
               </svg>
               <p>Decides how loud, and for how long.</p>
               <span className="here">
-                On the Model D: <i>Loudness contour</i>
+                On the {synth.name}: <i>{map.copy.stations.amp}</i>
               </span>
             </a>
             <div className="st last" style={vars({ gridArea: 's3', '--c': 'var(--kys-muted)' })}>
