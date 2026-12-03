@@ -1,0 +1,1905 @@
+{
+  "schema_version": "0.13.0",
+  "device": {
+    "id": "behringer-d-mini",
+    "manufacturer": "Behringer",
+    "model": "D MINI",
+    "category": "Portable analogue paraphonic synthesiser, 27 touch keys, step sequencer",
+    "based_on": "Minimoog Model D style voice (three VCOs, 24 dB/oct ladder-style low pass, contour with decay-as-release) in a pocket format, with paraphonic modes and a sequencer.",
+    "aliases": ["Mini D"],
+    "sources": [
+      {
+        "id": "manual",
+        "title": "Behringer D MINI Quick Start Guide V 4.0",
+        "kind": "quick_start_guide",
+        "file": "Behringer_mini_d.pdf",
+        "note": "61 pages in 11 languages. English: features p5, controls pp9-12, MIDI CC chart p47, getting started p48, specifications pp55-56."
+      }
+    ],
+    "history": [
+      {
+        "version": "Quick Start Guide V 4.0",
+        "date": "not stated",
+        "confidence": "speculative"
+      }
+    ]
+  },
+  "architecture": {
+    "synthesis": "subtractive",
+    "signal_path": "analogue",
+    "signal_path_note": "Analogue VCOs, VCF and VCA; digital control, sequencer and auto-calibration.",
+    "voices": 3,
+    "polyphony_mode": "paraphonic",
+    "polyphony_note": "Three VCOs share one filter, one envelope and one VCA. Modes: Poly (one VCO per note), Unison, Octave, Fifth, Ring, Ring Poly.",
+    "note_priority": "low, high, last or nearest (nearest only in Poly)",
+    "patch_memory": false,
+    "patch_memory_note": "Ten 16-step sequence memories; panel settings are not stored.",
+    "semi_modular": false,
+    "panel_counts": {
+      "knobs": 15,
+      "toggle_switches": 4,
+      "buttons": 5,
+      "keys": 27,
+      "dual_function_keys": 16,
+      "jacks": 5
+    },
+    "panel_counts_note": "Knobs: tempo, volume, mode, detune, waveform, noise level, cutoff, emphasis, contour amount, scale, mod depth, LFO rate, attack, decay/release, sustain (mode, waveform and scale are stepped selectors). Switches: filter modulation, osc mod, noise white/pink, contour decay. Buttons: power, FUNC, MEMORY/WRITE, RECORD/ERASE, PLAY/ACTIVE. Keys 30-45 carry sequencer, memory and LFO functions. Jacks: USB-C, phones, sync in, sync out, MIDI in.",
+    "summary": "Keys / MIDI / sequencer > voice allocator (mode, scale, detune) > 3 VCOs (shared waveform) + ring mod + noise > 24 dB/oct VCF > VCA > phones. One ADS envelope (decay doubles as release) drives VCF and VCA; LFO (saw, tri, square, random) to VCOs and/or VCF."
+  },
+  "modules": [
+    {
+      "id": "kbd",
+      "type": "manual_controller",
+      "name": "Keyboard",
+      "panel_section": "keyboard",
+      "description": "27 capacitive touch keys. Keys 30-45 also select sequencer, memory and LFO functions.",
+      "properties": {
+        "keys": 27,
+        "type": "capacitive touch",
+        "velocity": false
+      },
+      "inputs": [],
+      "outputs": ["kbd.notes", "kbd.gate"]
+    },
+    {
+      "id": "midi",
+      "type": "midi_to_cv",
+      "name": "MIDI interface",
+      "panel_section": "rear",
+      "description": "DIN MIDI in and USB-C MIDI. Receives notes and the listed CCs.",
+      "inputs": [],
+      "outputs": ["midi.notes", "midi.gate", "midi.clock"]
+    },
+    {
+      "id": "syncin",
+      "type": "external_input",
+      "name": "Sync in",
+      "panel_section": "rear",
+      "description": "Analogue clock input for the sequencer.",
+      "inputs": ["syncin.in"],
+      "outputs": ["syncin.clock"]
+    },
+    {
+      "id": "seq",
+      "type": "sequencer",
+      "name": "Sequencer",
+      "panel_section": "sequencer",
+      "description": "Ten 16-step sequences with freestyle (unquantised) recording, step trigger and motion sequencing of most controls. Also clocks the arpeggiator (named only in the scale keys).",
+      "properties": {
+        "steps": 16,
+        "memories": 10,
+        "tempo_bpm": {
+          "min": 10,
+          "max": 600
+        }
+      },
+      "inputs": ["seq.clock_in"],
+      "outputs": ["seq.notes", "seq.gate", "seq.clock_out"]
+    },
+    {
+      "id": "voice",
+      "type": "pitch_control",
+      "name": "Voice mode and pitch",
+      "panel_section": "oscillators",
+      "description": "Allocates notes to the three VCOs by MODE, applies SCALE (footage) and DETUNE, and adds LFO pitch modulation.",
+      "inputs": ["voice.notes", "voice.mod"],
+      "outputs": ["voice.cv1", "voice.cv2", "voice.cv3"]
+    },
+    {
+      "id": "vco1",
+      "type": "oscillator",
+      "name": "VCO 1",
+      "panel_section": "oscillators",
+      "description": "Analogue VCO; waveform shared by all three.",
+      "inputs": ["vco1.pitch"],
+      "outputs": ["vco1.out"]
+    },
+    {
+      "id": "vco2",
+      "type": "oscillator",
+      "name": "VCO 2",
+      "panel_section": "oscillators",
+      "description": "Analogue VCO; waveform shared by all three.",
+      "inputs": ["vco2.pitch"],
+      "outputs": ["vco2.out"]
+    },
+    {
+      "id": "vco3",
+      "type": "oscillator",
+      "name": "VCO 3",
+      "panel_section": "oscillators",
+      "description": "Analogue VCO; waveform shared by all three.",
+      "inputs": ["vco3.pitch"],
+      "outputs": ["vco3.out"]
+    },
+    {
+      "id": "ring",
+      "type": "ring_modulator",
+      "name": "Ring modulator",
+      "panel_section": "oscillators",
+      "description": "Used in the Ring and Ring Poly modes; which VCOs feed it is not stated.",
+      "inputs": ["ring.a", "ring.b"],
+      "outputs": ["ring.out"]
+    },
+    {
+      "id": "noise",
+      "type": "noise",
+      "name": "Noise generator",
+      "panel_section": "noise",
+      "description": "White or pink.",
+      "inputs": [],
+      "outputs": ["noise.white", "noise.pink"]
+    },
+    {
+      "id": "mixer",
+      "type": "mixer",
+      "name": "Mixer",
+      "panel_section": "oscillators",
+      "description": "Sums the VCOs (or ring mod) and noise. Only noise has a level control.",
+      "inputs": ["mixer.vco1", "mixer.vco2", "mixer.vco3", "mixer.ring", "mixer.noise"],
+      "outputs": ["mixer.out"]
+    },
+    {
+      "id": "lfo",
+      "type": "lfo",
+      "name": "LFO",
+      "panel_section": "controllers",
+      "description": "Saw, triangle, square or random (S&H), 0.065-200 Hz; optional reset on each new key.",
+      "properties": {
+        "rate_hz": {
+          "min": 0.065,
+          "max": 200
+        },
+        "shapes": ["saw", "triangle", "square", "random"]
+      },
+      "inputs": ["lfo.reset"],
+      "outputs": ["lfo.out"]
+    },
+    {
+      "id": "vcf",
+      "type": "filter",
+      "name": "VCF",
+      "panel_section": "filter",
+      "description": "24 dB/oct low pass with emphasis; self-oscillates at high emphasis.",
+      "properties": {
+        "mode": "lowpass",
+        "slope_db_per_octave": 24,
+        "self_oscillation": true
+      },
+      "inputs": ["vcf.in", "vcf.env", "vcf.mod"],
+      "outputs": ["vcf.out"]
+    },
+    {
+      "id": "env",
+      "type": "envelope",
+      "name": "Contour",
+      "panel_section": "envelope",
+      "description": "Single envelope for VCF (via contour amount) and VCA. Attack, decay, sustain; release equals decay when CONTOUR DECAY is on.",
+      "properties": {
+        "stages": "ADS (+ release = decay)",
+        "attack_s": {
+          "min": 0.001,
+          "max": 7.5
+        },
+        "decay_s": {
+          "min": 0.002,
+          "max": 23
+        },
+        "release_s": {
+          "min": 0.002,
+          "max": 20
+        }
+      },
+      "inputs": ["env.gate"],
+      "outputs": ["env.out"]
+    },
+    {
+      "id": "vca",
+      "type": "vca",
+      "name": "VCA",
+      "panel_section": "envelope",
+      "description": "Shaped by the contour.",
+      "inputs": ["vca.in", "vca.cv"],
+      "outputs": ["vca.out"]
+    },
+    {
+      "id": "out",
+      "type": "output",
+      "name": "Headphone output",
+      "panel_section": "rear",
+      "description": "Volume and 3.5 mm stereo headphone socket (the only audio output).",
+      "inputs": ["out.in"],
+      "outputs": ["out.phones"]
+    }
+  ],
+  "parameters": [
+    {
+      "id": "voice.mode",
+      "module": "voice",
+      "label": "MODE",
+      "kind": "enum",
+      "manual_ref": 9,
+      "values": [
+        {
+          "value": "poly",
+          "label": "Poly",
+          "meaning": "one VCO per note, up to 3"
+        },
+        {
+          "value": "uni",
+          "label": "Uni",
+          "meaning": "all VCOs on one note"
+        },
+        {
+          "value": "oct",
+          "label": "Oct",
+          "meaning": "VCOs in octaves"
+        },
+        {
+          "value": "fifth",
+          "label": "5th",
+          "meaning": "VCOs in fifths"
+        },
+        {
+          "value": "ring",
+          "label": "Ring",
+          "meaning": "unison with ring modulation"
+        },
+        {
+          "value": "ring_poly",
+          "label": "Ring Poly",
+          "meaning": "polyphonic ring modulation"
+        }
+      ],
+      "default": "poly",
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "rotary_switch"
+        },
+        {
+          "type": "midi",
+          "message": "CC 40; 0-12 Poly, 13-37 Unison, 38-62 Octave, 63-87 Fifth, 88-112 Unison Ring Mod, 112-127 Poly Ring Mod"
+        }
+      ],
+      "function": "Voice mode."
+    },
+    {
+      "id": "voice.detune",
+      "module": "voice",
+      "label": "DETUNE",
+      "kind": "continuous",
+      "manual_ref": 9,
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "centre = no detune; scale not stated"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "midi",
+          "message": "CC 42"
+        }
+      ],
+      "function": "Detunes the VCOs from master tuning; none at centre."
+    },
+    {
+      "id": "voice.scale",
+      "module": "voice",
+      "label": "SCALE",
+      "kind": "enum",
+      "manual_ref": 10,
+      "values": [
+        {
+          "value": "32'"
+        },
+        {
+          "value": "16'"
+        },
+        {
+          "value": "8'"
+        },
+        {
+          "value": "4'"
+        },
+        {
+          "value": "2'"
+        },
+        {
+          "value": "1'"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "rotary_switch"
+        },
+        {
+          "type": "midi",
+          "message": "CC 41; 0-21 32', 22-43 16', 44-65 8', 66-87 4', 88-109 2', 110-127 1'"
+        }
+      ],
+      "function": "Footage of the VCOs (six octaves)."
+    },
+    {
+      "id": "vco.wave",
+      "module": "vco1",
+      "label": "WAVEFORM",
+      "kind": "enum",
+      "manual_ref": 9,
+      "values": [
+        {
+          "value": "triangle",
+          "label": "Triangle"
+        },
+        {
+          "value": "ramp",
+          "label": "Ramp"
+        },
+        {
+          "value": "saw",
+          "label": "Sawtooth"
+        },
+        {
+          "value": "square",
+          "label": "Square"
+        },
+        {
+          "value": "pulse_medium",
+          "label": "Medium pulse",
+          "meaning": "75% (Chinese spec)"
+        },
+        {
+          "value": "pulse_narrow",
+          "label": "Narrow pulse",
+          "meaning": "90% (Chinese spec)"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "rotary_switch"
+        }
+      ],
+      "function": "Waveform for all three VCOs.",
+      "note": "Called a switch; shared by VCO 1-3 (one control). Ramp versus sawtooth difference not explained."
+    },
+    {
+      "id": "noise.level",
+      "module": "mixer",
+      "label": "NOISE LEVEL",
+      "kind": "continuous",
+      "manual_ref": 9,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed scale not legible; 0-10 assumed"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Noise level in the mix."
+    },
+    {
+      "id": "noise.colour",
+      "module": "noise",
+      "label": "NOISE (white/pink)",
+      "kind": "enum",
+      "manual_ref": 10,
+      "values": [
+        {
+          "value": "white"
+        },
+        {
+          "value": "pink"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "Noise type."
+    },
+    {
+      "id": "mod.vcf",
+      "module": "vcf",
+      "label": "FILTER MODULATION",
+      "kind": "boolean",
+      "manual_ref": 10,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        },
+        {
+          "type": "midi",
+          "message": "CC 48; chart: 'LFO VCF Modulation' 0-127"
+        }
+      ],
+      "function": "Sends the LFO to cutoff."
+    },
+    {
+      "id": "vcf.cutoff",
+      "module": "vcf",
+      "label": "CUTOFF",
+      "kind": "continuous",
+      "manual_ref": 10,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed scale not legible; 0-10 assumed"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "midi",
+          "message": "CC 44"
+        }
+      ],
+      "function": "Cutoff frequency."
+    },
+    {
+      "id": "vcf.emphasis",
+      "module": "vcf",
+      "label": "EMPHASIS",
+      "kind": "continuous",
+      "manual_ref": 10,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed scale not legible; 0-10 assumed"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Resonance; self-oscillates at high settings. Cannot be motion-recorded."
+    },
+    {
+      "id": "vcf.amount",
+      "module": "vcf",
+      "label": "CONTOUR AMOUNT",
+      "kind": "continuous",
+      "manual_ref": 10,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed scale not legible; 0-10 assumed"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "midi",
+          "message": "CC 45; chart: 'VCF EG Modulation'"
+        }
+      ],
+      "function": "Envelope depth to the VCF."
+    },
+    {
+      "id": "mod.depth",
+      "module": "lfo",
+      "label": "MOD DEPTH",
+      "kind": "continuous",
+      "manual_ref": 10,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed scale not legible; 0-10 assumed"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "midi",
+          "message": "CC 1; chart: 'Modulation'; target inferred"
+        }
+      ],
+      "function": "LFO depth to VCOs (OSC MOD on) and/or VCF (FILTER MODULATION on).",
+      "confidence": "inferred"
+    },
+    {
+      "id": "lfo.rate",
+      "module": "lfo",
+      "label": "LFO RATE",
+      "kind": "continuous",
+      "manual_ref": 10,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed scale not legible; 0-10 assumed"
+      },
+      "physical": {
+        "min": 0.065,
+        "max": 200,
+        "unit": "Hz"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "midi",
+          "message": "CC 46"
+        }
+      ],
+      "function": "LFO speed."
+    },
+    {
+      "id": "mod.osc",
+      "module": "voice",
+      "label": "OSC MOD",
+      "kind": "boolean",
+      "manual_ref": 10,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        },
+        {
+          "type": "midi",
+          "message": "CC 47; chart: 'LFO Pitch Modulation' 0-127"
+        }
+      ],
+      "function": "Sends the LFO to the VCOs."
+    },
+    {
+      "id": "env.release",
+      "module": "env",
+      "label": "CONTOUR DECAY",
+      "kind": "boolean",
+      "manual_ref": 10,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        },
+        {
+          "type": "midi",
+          "message": "CC 39; chart: 'Release'; value mapping not given"
+        }
+      ],
+      "function": "On: DECAY also sets release. Off: notes stop when keys are released.",
+      "confidence": "inferred"
+    },
+    {
+      "id": "env.attack",
+      "module": "env",
+      "label": "ATTACK",
+      "kind": "continuous",
+      "manual_ref": 10,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed scale not legible; 0-10 assumed"
+      },
+      "physical": {
+        "min": 0.001,
+        "max": 7.5,
+        "unit": "s"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "midi",
+          "message": "CC 49"
+        }
+      ],
+      "function": "Attack time."
+    },
+    {
+      "id": "env.decay",
+      "module": "env",
+      "label": "DECAY/RELEASE",
+      "kind": "continuous",
+      "manual_ref": 10,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed scale not legible; 0-10 assumed"
+      },
+      "physical": {
+        "min": 0.002,
+        "max": 23,
+        "unit": "s"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "midi",
+          "message": "CC 50; chart: 'EG Decay/Time'"
+        }
+      ],
+      "function": "Decay time (2 ms-23 s); release time (2 ms-20 s) when CONTOUR DECAY is on."
+    },
+    {
+      "id": "env.sustain",
+      "module": "env",
+      "label": "SUSTAIN",
+      "kind": "continuous",
+      "manual_ref": 10,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed scale not legible; 0-10 assumed"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "midi",
+          "message": "CC 51"
+        }
+      ],
+      "function": "Level held after decay."
+    },
+    {
+      "id": "out.volume",
+      "module": "out",
+      "label": "VOLUME",
+      "kind": "continuous",
+      "manual_ref": 9,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed scale not legible; 0-10 assumed"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Headphone level."
+    },
+    {
+      "id": "seq.tempo",
+      "module": "seq",
+      "label": "TEMPO",
+      "kind": "continuous",
+      "manual_ref": 9,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "printed scale not legible; 0-10 assumed"
+      },
+      "physical": {
+        "min": 10,
+        "max": 600,
+        "unit": "bpm",
+        "note": "56-240 in the narrow band"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Sequencer and arpeggiator tempo; LED flashes on the beat. Cannot be motion-recorded."
+    },
+    {
+      "id": "sys.power",
+      "module": "out",
+      "label": "POWER",
+      "kind": "boolean",
+      "manual_ref": 9,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Power on/off."
+    },
+    {
+      "id": "sys.func",
+      "module": "seq",
+      "label": "FUNC",
+      "kind": "boolean",
+      "manual_ref": 9,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Shift for alternative functions on buttons and keys.",
+      "note": "Momentary modifier, not a stored setting."
+    },
+    {
+      "id": "seq.memory",
+      "module": "seq",
+      "label": "MEMORY/WRITE",
+      "kind": "integer",
+      "manual_ref": 10,
+      "range": {
+        "min": 1,
+        "max": 10
+      },
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "hold, then keys 30-39"
+        }
+      ],
+      "function": "Hold and press keys 30-39 to select memory 1-10; with FUNC writes the sequence."
+    },
+    {
+      "id": "seq.record",
+      "module": "seq",
+      "label": "RECORD/ERASE",
+      "kind": "boolean",
+      "manual_ref": 10,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Arms recording; with FUNC erases the current sequence (sequencer must be running)."
+    },
+    {
+      "id": "seq.play",
+      "module": "seq",
+      "label": "PLAY/ACTIVE",
+      "kind": "boolean",
+      "manual_ref": 10,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Plays or stops; with FUNC clears active steps (shown by key LEDs). FUNC + PLAY + white keys sets the pattern length."
+    },
+    {
+      "id": "seq.length",
+      "module": "seq",
+      "label": "Pattern length",
+      "kind": "integer",
+      "manual_ref": 11,
+      "range": {
+        "min": 1,
+        "max": 16
+      },
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "hold FUNC + PLAY/ACTIVE, slide across white keys"
+        }
+      ],
+      "function": "Steps between the first and last white key held.",
+      "confidence": "inferred",
+      "note": "Range inferred from 16-step sequences."
+    },
+    {
+      "id": "seq.scale",
+      "module": "seq",
+      "label": "SCALE 1/1, 1/2, 1/4",
+      "kind": "enum",
+      "manual_ref": 10,
+      "values": [
+        {
+          "value": "1/1",
+          "label": "1/1"
+        },
+        {
+          "value": "1/2",
+          "label": "1/2"
+        },
+        {
+          "value": "1/4",
+          "label": "1/4"
+        }
+      ],
+      "default": "1/1",
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "keys 32-34"
+        }
+      ],
+      "function": "Sequencer and arpeggiator rate relative to tempo."
+    },
+    {
+      "id": "seq.metronome",
+      "module": "seq",
+      "label": "METRONOME",
+      "kind": "boolean",
+      "manual_ref": 10,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "keyboard key 35 (with FUNC per the procedures)"
+        }
+      ],
+      "function": "Metronome while recording."
+    },
+    {
+      "id": "seq.step_trigger",
+      "module": "seq",
+      "label": "STEP TRIGGER",
+      "kind": "boolean",
+      "manual_ref": 10,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "keyboard key 36 (with FUNC per the procedures)"
+        }
+      ],
+      "function": "Retriggers the envelope on every step; disabled by freestyle or multi-trigger."
+    },
+    {
+      "id": "seq.freestyle",
+      "module": "seq",
+      "label": "FREESTYLE",
+      "kind": "boolean",
+      "manual_ref": 10,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "keyboard key 37 (with FUNC per the procedures)"
+        }
+      ],
+      "function": "Real-time unquantised recording."
+    },
+    {
+      "id": "seq.motion",
+      "module": "seq",
+      "label": "MOTION SEQUENCE ON/OFF",
+      "kind": "boolean",
+      "manual_ref": 11,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "keyboard key 38 (with FUNC per the procedures)"
+        }
+      ],
+      "function": "Records control moves into the sequence."
+    },
+    {
+      "id": "seq.smooth",
+      "module": "seq",
+      "label": "MOTION SEQUENCE SMOOTH",
+      "kind": "boolean",
+      "manual_ref": 11,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "keyboard key 39 (with FUNC per the procedures)"
+        }
+      ],
+      "function": "Interpolates recorded control moves."
+    },
+    {
+      "id": "lfo.wave",
+      "module": "lfo",
+      "label": "LFO SAW / TRI / SQUARE / RAND",
+      "kind": "enum",
+      "manual_ref": 11,
+      "values": [
+        {
+          "value": "saw",
+          "label": "SAW"
+        },
+        {
+          "value": "triangle",
+          "label": "TRI"
+        },
+        {
+          "value": "square",
+          "label": "SQUARE"
+        },
+        {
+          "value": "random",
+          "label": "RAND",
+          "meaning": "sample and hold"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "keyboard keys 41-44"
+        }
+      ],
+      "function": "LFO waveform, chosen on keys 41-44."
+    },
+    {
+      "id": "lfo.key_sync",
+      "module": "lfo",
+      "label": "LFO TRIGGER SYNC",
+      "kind": "boolean",
+      "manual_ref": 11,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "keyboard key 45"
+        }
+      ],
+      "function": "Resets the LFO with each new key."
+    },
+    {
+      "id": "sys.auto_off",
+      "module": "out",
+      "label": "Auto power off",
+      "kind": "boolean",
+      "manual_ref": 11,
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "hold FUNC and press keyboard key 1"
+        }
+      ],
+      "function": "Powers down after two hours idle (LED on = enabled)."
+    },
+    {
+      "id": "seq.sync_out_pol",
+      "module": "seq",
+      "label": "Sync out polarity",
+      "kind": "enum",
+      "manual_ref": 12,
+      "values": [
+        {
+          "value": "rising"
+        },
+        {
+          "value": "falling"
+        }
+      ],
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "hold FUNC and press keyboard key 2"
+        }
+      ],
+      "function": "Clock edge."
+    },
+    {
+      "id": "seq.sync_in_pol",
+      "module": "seq",
+      "label": "Sync in polarity",
+      "kind": "enum",
+      "manual_ref": 12,
+      "values": [
+        {
+          "value": "rising"
+        },
+        {
+          "value": "falling"
+        }
+      ],
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "hold FUNC and press keyboard key 3"
+        }
+      ],
+      "function": "Clock edge."
+    },
+    {
+      "id": "seq.tempo_band",
+      "module": "seq",
+      "label": "Tempo band",
+      "kind": "enum",
+      "manual_ref": 12,
+      "values": [
+        {
+          "value": "wide",
+          "label": "10-600 bpm"
+        },
+        {
+          "value": "narrow",
+          "label": "56-240 bpm"
+        }
+      ],
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "hold FUNC and press keyboard key 4"
+        }
+      ],
+      "function": "TEMPO knob range."
+    },
+    {
+      "id": "seq.clock_source",
+      "module": "seq",
+      "label": "Clock source",
+      "kind": "enum",
+      "manual_ref": 12,
+      "values": [
+        {
+          "value": "internal",
+          "label": "Internal"
+        },
+        {
+          "value": "din",
+          "label": "DIN MIDI"
+        },
+        {
+          "value": "usb",
+          "label": "USB MIDI"
+        },
+        {
+          "value": "ext",
+          "label": "External sync"
+        }
+      ],
+      "default": "internal",
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "hold FUNC and press keyboard key 5-8"
+        }
+      ],
+      "function": "Sequencer clock."
+    },
+    {
+      "id": "seq.sync_rate",
+      "module": "seq",
+      "label": "Sync rate",
+      "kind": "enum",
+      "manual_ref": 12,
+      "values": [
+        {
+          "value": "1pps",
+          "label": "1 pulse per step"
+        },
+        {
+          "value": "2ppqn",
+          "label": "2 ppqn"
+        },
+        {
+          "value": "24ppqn",
+          "label": "24 ppqn"
+        },
+        {
+          "value": "48ppqn",
+          "label": "48 ppqn"
+        }
+      ],
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "hold FUNC and press keyboard key 9-12"
+        }
+      ],
+      "function": "Clock resolution of the sync jacks.",
+      "confidence": "inferred",
+      "note": "'1 pps' read as pulse per step."
+    },
+    {
+      "id": "midi.rx_notes",
+      "module": "midi",
+      "label": "MIDI Rx",
+      "kind": "boolean",
+      "manual_ref": 12,
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "hold FUNC and press keyboard key 13"
+        }
+      ],
+      "function": "Receive external note on/off, even while the sequencer runs."
+    },
+    {
+      "id": "env.trigger",
+      "module": "env",
+      "label": "Envelope trigger",
+      "kind": "enum",
+      "manual_ref": 12,
+      "values": [
+        {
+          "value": "multi",
+          "label": "Multi-trigger"
+        },
+        {
+          "value": "retrigger",
+          "label": "Retrigger"
+        }
+      ],
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "hold FUNC and press keyboard key 14"
+        }
+      ],
+      "function": "Multi-trigger (LED on) or retrigger (LED off).",
+      "note": "Difference between the two not explained."
+    },
+    {
+      "id": "voice.priority",
+      "module": "voice",
+      "label": "Note insert type",
+      "kind": "enum",
+      "manual_ref": 12,
+      "values": [
+        {
+          "value": "low",
+          "label": "Low",
+          "meaning": "key 15 LED on"
+        },
+        {
+          "value": "high",
+          "label": "High",
+          "meaning": "key 16 LED on"
+        },
+        {
+          "value": "nearest",
+          "label": "Nearest",
+          "meaning": "both off; Poly only, steals the closest pitch"
+        },
+        {
+          "value": "last",
+          "label": "Last",
+          "meaning": "both on"
+        }
+      ],
+      "memory": "global",
+      "access": [
+        {
+          "type": "menu",
+          "note": "hold FUNC and press keyboard key 15-16"
+        }
+      ],
+      "function": "Note priority / voice stealing."
+    },
+    {
+      "id": "midi.rx_channel",
+      "module": "midi",
+      "label": "MIDI receive channel",
+      "kind": "integer",
+      "manual_ref": 11,
+      "range": {
+        "min": 1,
+        "max": 16
+      },
+      "memory": "global",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "hold MEMORY/WRITE at power-up, press key 30-45",
+          "when": "power_on"
+        }
+      ],
+      "function": "MIDI in channel."
+    },
+    {
+      "id": "midi.tx_channel",
+      "module": "midi",
+      "label": "MIDI transmit channel",
+      "kind": "integer",
+      "manual_ref": 11,
+      "range": {
+        "min": 1,
+        "max": 16
+      },
+      "memory": "global",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "hold RECORD/ERASE at power-up, press key 30-45",
+          "when": "power_on"
+        }
+      ],
+      "function": "MIDI out channel (USB).",
+      "confidence": "inferred",
+      "note": "No DIN MIDI out; transmission over USB inferred."
+    },
+    {
+      "id": "sys.factory_reset",
+      "module": "out",
+      "label": "Restore factory parameters",
+      "kind": "boolean",
+      "manual_ref": 11,
+      "memory": "none",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "hold MEMORY/WRITE + FUNC at power-up",
+          "when": "power_on"
+        }
+      ],
+      "function": "Hold MEMORY/WRITE + FUNC at power-up; confirm or cancel."
+    },
+    {
+      "id": "sys.fw_update",
+      "module": "out",
+      "label": "Firmware update mode",
+      "kind": "boolean",
+      "manual_ref": 11,
+      "memory": "none",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "hold MEMORY/WRITE + RECORD + PLAY + FUNC at power-up",
+          "when": "power_on"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        }
+      ],
+      "function": "Hold MEMORY/WRITE + RECORD + PLAY + FUNC at power-up, then update from SynthTribe."
+    }
+  ],
+  "ports": [
+    {
+      "id": "jack.usb",
+      "label": "USB-C",
+      "location": "top",
+      "direction": "bidirectional",
+      "signal": "midi",
+      "connector": "USB-C",
+      "node": null,
+      "function": "Power, firmware updates and class-compliant USB MIDI."
+    },
+    {
+      "id": "jack.phones",
+      "label": "PHONES",
+      "location": "top",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "3.5 mm TRS",
+      "node": "out.phones",
+      "function": "Stereo headphones, 5 mW into 32 Ohm; only audio output."
+    },
+    {
+      "id": "jack.sync_in",
+      "label": "SYNC IN",
+      "location": "top",
+      "direction": "in",
+      "signal": "clock",
+      "connector": "3.5 mm (assumed)",
+      "node": "syncin.in",
+      "function": "External analogue clock for the sequencer.",
+      "confidence": "inferred"
+    },
+    {
+      "id": "jack.sync_out",
+      "label": "SYNC OUT",
+      "location": "top",
+      "direction": "out",
+      "signal": "clock",
+      "connector": "3.5 mm (assumed)",
+      "node": "seq.clock_out",
+      "function": "Clock out at the sequencer tempo.",
+      "confidence": "inferred"
+    },
+    {
+      "id": "jack.midi_in",
+      "label": "MIDI IN",
+      "location": "top",
+      "direction": "in",
+      "signal": "midi",
+      "connector": "5-pin DIN",
+      "node": null,
+      "function": "DIN MIDI, 16 channels."
+    }
+  ],
+  "connections": [
+    {
+      "id": "c01",
+      "from": "kbd.notes",
+      "to": "voice.notes",
+      "signal": "cv",
+      "kind": "fixed",
+      "note": "keys also feed the sequencer when recording"
+    },
+    {
+      "id": "c02",
+      "from": "midi.notes",
+      "to": "voice.notes",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "midi.rx_notes",
+        "equals": true
+      }
+    },
+    {
+      "id": "c03",
+      "from": "seq.notes",
+      "to": "voice.notes",
+      "signal": "cv",
+      "kind": "fixed"
+    },
+    {
+      "id": "c04",
+      "from": "kbd.gate",
+      "to": "env.gate",
+      "signal": "gate",
+      "kind": "fixed"
+    },
+    {
+      "id": "c05",
+      "from": "midi.gate",
+      "to": "env.gate",
+      "signal": "gate",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "midi.rx_notes",
+        "equals": true
+      }
+    },
+    {
+      "id": "c06",
+      "from": "seq.gate",
+      "to": "env.gate",
+      "signal": "gate",
+      "kind": "fixed"
+    },
+    {
+      "id": "c07",
+      "from": "syncin.clock",
+      "to": "seq.clock_in",
+      "signal": "clock",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "seq.clock_source",
+        "equals": "ext"
+      }
+    },
+    {
+      "id": "c08",
+      "from": "midi.clock",
+      "to": "seq.clock_in",
+      "signal": "clock",
+      "kind": "switched",
+      "enabled_when": {
+        "any": [
+          {
+            "param": "seq.clock_source",
+            "equals": "din"
+          },
+          {
+            "param": "seq.clock_source",
+            "equals": "usb"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c09",
+      "from": "kbd.gate",
+      "to": "lfo.reset",
+      "signal": "trigger",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "lfo.key_sync",
+        "equals": true
+      }
+    },
+    {
+      "id": "c10",
+      "from": "lfo.out",
+      "to": "voice.mod",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "mod.osc",
+        "equals": true
+      },
+      "amount": "mod.depth"
+    },
+    {
+      "id": "c11",
+      "from": "voice.cv1",
+      "to": "vco1.pitch",
+      "signal": "cv",
+      "kind": "fixed"
+    },
+    {
+      "id": "c12",
+      "from": "vco1.out",
+      "to": "mixer.vco1",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "any": [
+          {
+            "param": "voice.mode",
+            "equals": "poly"
+          },
+          {
+            "param": "voice.mode",
+            "equals": "uni"
+          },
+          {
+            "param": "voice.mode",
+            "equals": "oct"
+          },
+          {
+            "param": "voice.mode",
+            "equals": "fifth"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c13",
+      "from": "voice.cv2",
+      "to": "vco2.pitch",
+      "signal": "cv",
+      "kind": "fixed"
+    },
+    {
+      "id": "c14",
+      "from": "vco2.out",
+      "to": "mixer.vco2",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "any": [
+          {
+            "param": "voice.mode",
+            "equals": "poly"
+          },
+          {
+            "param": "voice.mode",
+            "equals": "uni"
+          },
+          {
+            "param": "voice.mode",
+            "equals": "oct"
+          },
+          {
+            "param": "voice.mode",
+            "equals": "fifth"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c15",
+      "from": "voice.cv3",
+      "to": "vco3.pitch",
+      "signal": "cv",
+      "kind": "fixed"
+    },
+    {
+      "id": "c16",
+      "from": "vco3.out",
+      "to": "mixer.vco3",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "any": [
+          {
+            "param": "voice.mode",
+            "equals": "poly"
+          },
+          {
+            "param": "voice.mode",
+            "equals": "uni"
+          },
+          {
+            "param": "voice.mode",
+            "equals": "oct"
+          },
+          {
+            "param": "voice.mode",
+            "equals": "fifth"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c17",
+      "from": "vco1.out",
+      "to": "ring.a",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "any": [
+          {
+            "param": "voice.mode",
+            "equals": "ring"
+          },
+          {
+            "param": "voice.mode",
+            "equals": "ring_poly"
+          }
+        ]
+      },
+      "confidence": "speculative"
+    },
+    {
+      "id": "c18",
+      "from": "vco2.out",
+      "to": "ring.b",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "any": [
+          {
+            "param": "voice.mode",
+            "equals": "ring"
+          },
+          {
+            "param": "voice.mode",
+            "equals": "ring_poly"
+          }
+        ]
+      },
+      "confidence": "speculative"
+    },
+    {
+      "id": "c19",
+      "from": "ring.out",
+      "to": "mixer.ring",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "any": [
+          {
+            "param": "voice.mode",
+            "equals": "ring"
+          },
+          {
+            "param": "voice.mode",
+            "equals": "ring_poly"
+          }
+        ]
+      },
+      "note": "which VCOs are ring modulated, and whether dry VCOs remain, is not stated",
+      "confidence": "speculative"
+    },
+    {
+      "id": "c20",
+      "from": "noise.white",
+      "to": "mixer.noise",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "noise.colour",
+        "equals": "white"
+      },
+      "amount": "noise.level"
+    },
+    {
+      "id": "c21",
+      "from": "noise.pink",
+      "to": "mixer.noise",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "noise.colour",
+        "equals": "pink"
+      },
+      "amount": "noise.level"
+    },
+    {
+      "id": "c22",
+      "from": "mixer.out",
+      "to": "vcf.in",
+      "signal": "audio",
+      "kind": "fixed"
+    },
+    {
+      "id": "c23",
+      "from": "env.out",
+      "to": "vcf.env",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "vcf.amount"
+    },
+    {
+      "id": "c24",
+      "from": "lfo.out",
+      "to": "vcf.mod",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "mod.vcf",
+        "equals": true
+      },
+      "amount": "mod.depth"
+    },
+    {
+      "id": "c25",
+      "from": "vcf.out",
+      "to": "vca.in",
+      "signal": "audio",
+      "kind": "fixed"
+    },
+    {
+      "id": "c26",
+      "from": "env.out",
+      "to": "vca.cv",
+      "signal": "cv",
+      "kind": "fixed"
+    },
+    {
+      "id": "c27",
+      "from": "vca.out",
+      "to": "out.in",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "out.volume"
+    }
+  ],
+  "indicators": [
+    {
+      "id": "seq.tempo_led",
+      "module": "seq",
+      "label": "TEMPO LED",
+      "manual_ref": 9,
+      "function": "Flashes at the tempo."
+    },
+    {
+      "id": "kbd.step_leds",
+      "module": "kbd",
+      "label": "Key LEDs",
+      "manual_ref": 10,
+      "function": "Show active steps and FUNC-menu states (on/off per key)."
+    }
+  ],
+  "behaviours": [
+    {
+      "id": "b01",
+      "name": "Paraphony",
+      "applies_to": ["voice", "env", "vcf", "vca"],
+      "rule": "Poly mode gives each of up to three notes its own VCO; all share one filter, envelope and VCA."
+    },
+    {
+      "id": "b02",
+      "name": "Contour release",
+      "applies_to": ["env"],
+      "rule": "CONTOUR DECAY on: release follows DECAY (2 ms-20 s). Off: sound stops when keys are released."
+    },
+    {
+      "id": "b03",
+      "name": "Nearest-note stealing",
+      "applies_to": ["voice"],
+      "rule": "In Poly with nearest mode, a fourth note steals the voice closest in pitch; other modes offer low, high and last."
+    },
+    {
+      "id": "b04",
+      "name": "Sequencer recording",
+      "applies_to": ["seq"],
+      "rule": "RECORD then play the first note to start, or PLAY + RECORD to start at once. Notes quantise to steps unless FREESTYLE is on. Write with FUNC + MEMORY/WRITE + key 30-39."
+    },
+    {
+      "id": "b05",
+      "name": "Motion sequencing",
+      "applies_to": ["seq"],
+      "rule": "While recording, FUNC + key 38 records control moves (not scale, mode, waveform or emphasis). FUNC + 39 smooths, FUNC + 40 clears."
+    },
+    {
+      "id": "b06",
+      "name": "Not stored",
+      "applies_to": ["seq"],
+      "rule": "Sequences store notes (and motion); panel settings are not stored with them."
+    },
+    {
+      "id": "b07",
+      "name": "Auto calibration",
+      "applies_to": ["vco1", "vco2", "vco3"],
+      "rule": "Calibrates for about 30 s after power-up, and again after 10 s with no key or control touched. Allow 15 minutes warm-up."
+    }
+  ],
+  "example_patches": [],
+  "midi": {
+    "receives": [
+      {
+        "message": "note_on"
+      },
+      {
+        "message": "note_off"
+      },
+      {
+        "message": "control_change",
+        "note": "CCs in the chart"
+      },
+      {
+        "message": "clock",
+        "note": "when clock source is DIN or USB"
+      }
+    ],
+    "transmits": [
+      {
+        "message": "unknown",
+        "note": "a transmit channel can be set, but what is sent is not stated"
+      }
+    ],
+    "thru": false,
+    "usb": "USB-C class compliant MIDI (and power)",
+    "cc_map": {
+      "40": "voice.mode",
+      "42": "voice.detune",
+      "41": "voice.scale",
+      "48": "mod.vcf",
+      "44": "vcf.cutoff",
+      "45": "vcf.amount",
+      "1": "mod.depth",
+      "46": "lfo.rate",
+      "47": "mod.osc",
+      "39": "env.release",
+      "49": "env.attack",
+      "50": "env.decay",
+      "51": "env.sustain"
+    },
+    "cc_map_note": "From the chart p47. CC 39 'Release', CC 47 'LFO Pitch Modulation' and CC 48 'LFO VCF Modulation' are continuous in the chart but map to panel switches; CC 1 'Modulation' mapped to MOD DEPTH by inference. No CCs for emphasis, noise, waveform, LFO wave or tempo.",
+    "channel_note": "Separate receive and transmit channels set at power-up."
+  },
+  "specifications": {
+    "voices": 3,
+    "oscillators": "3 VCOs, footage 32'-1'",
+    "waveforms": "triangle, ramp, sawtooth, square, medium pulse (75%), narrow pulse (90%)",
+    "filter": "low pass 24 dB/oct",
+    "envelope": "1 x ADS(R): attack 1 ms-7.5 s, decay 2 ms-23 s, release 2 ms-20 s",
+    "lfo": "0.065-200 Hz; saw, triangle, square, random; trigger sync",
+    "sequencer": "10 patterns x 16 steps, freestyle, motion sequence, tempo 10-600 bpm",
+    "keyboard": "27 capacitive touch keys",
+    "connectivity": "MIDI in (5-pin DIN), USB-C (MIDI and power), 3.5 mm TRS phones 5 mW/32 Ohm, sync in and out",
+    "power": "USB-C",
+    "dimensions_mm": {
+      "height": 43,
+      "width": 124,
+      "depth": 193,
+      "note": "as printed (H x W x D); the drawing suggests width and depth are swapped"
+    },
+    "weight_kg": 0.37,
+    "operating_temperature_c": {
+      "min": 5,
+      "max": 45
+    },
+    "usb_os": "Windows 7+, macOS 10.10+"
+  },
+  "omitted_from_source": [
+    "safety instructions and legal text",
+    "hook-up diagrams",
+    "patch sheet template (p54)",
+    "non-English translations"
+  ],
+  "not_in_source": [
+    "release date",
+    "cutoff range",
+    "filter topology (ladder or not)",
+    "detune range",
+    "glide (none mentioned)",
+    "pitch bend reception",
+    "which VCOs feed the ring modulator",
+    "VCO frequency range",
+    "what MIDI is transmitted",
+    "sync jack connector type and voltage",
+    "arpeggiator operation",
+    "SynthTribe-only settings",
+    "LFO square/random levels and rate taper"
+  ],
+  "source_inconsistencies": [
+    "Product name: the user calls it 'Mini D'; the guide's cover and text say 'D MINI'.",
+    "Spec lists 'Envelopes: 1 ADSR' but there is no release control; DECAY doubles as release (decay 2 ms-23 s, release 2 ms-20 s).",
+    "Specification groups footage select and voice modes under 'CONTOUR Section'.",
+    "Waveform list has both 'Ramp' and 'Sawtooth' with no explanation; pulse widths (75%, 90%) appear only in the Chinese specification.",
+    "MIDI CC 40 ranges overlap at 112 (88-112 and 112-127) and call the Ring mode 'Unison Ring Modulation'.",
+    "MIDI CC 39 'Release', CC 47 'LFO Pitch Modulation' and CC 48 'LFO VCF Modulation' are 0-127 controls, but the panel has a release switch, one MOD DEPTH knob and two on/off switches.",
+    "Item numbering: 'Hold FUNC and press WRITE (26)' (WRITE is 27); 'Press Record (27) to restore, Play (28) to cancel' (Record is 28, Play is 29).",
+    "Motion recording excludes 'VCF EMPHASIS, Tempo and VCO waveform' (key 38 text) but 'Scale, Mode, Waveform and EMPHASIS' (procedure text).",
+    "Not-stored list (Emphasis, Noise, Tempo, Osc mod, Filter mod, Contour decay, Noise type, Scale, Waveform, Mode) versus 'control settings are not saved' elsewhere, which implies none are.",
+    "STEP TRIGGER is disabled when 'multi-trigger is enabled in SynthTribe', yet the envelope trigger mode is also on FUNC + key 14.",
+    "Headphone socket is 'not suitable for feeding balanced line level inputs', but the hook-up drawings show it feeding an audio interface and keyboard amplifier as the only output.",
+    "Features say the LFO is for pitch and filter; the Spanish features add amplitude.",
+    "Scale keys mention an arpeggiator that is not otherwise described.",
+    "Dimensions 43 x 124 x 193 mm (H x W x D) look like width and depth swapped against the drawing."
+  ],
+  "modelling_gaps": [
+    {
+      "topic": "Voice allocation",
+      "detail": "One allocator module outputs three pitch CVs; unison, octave and fifth tunings and detune spread are inside it."
+    },
+    {
+      "topic": "Ring modes",
+      "detail": "VCO 1 x VCO 2 into the ring modulator is a guess (speculative); the guide gives no routing."
+    },
+    {
+      "topic": "Mixer",
+      "detail": "VCO levels are fixed (no controls); only noise has a level."
+    },
+    {
+      "topic": "Keyboard function keys",
+      "detail": "Keys 30-45 modelled as push-button parameters with notes; whether FUNC is needed for each is not always clear."
+    },
+    {
+      "topic": "Clock",
+      "detail": "MIDI clock from DIN and USB merged into one midi.clock output."
+    }
+  ]
+}
