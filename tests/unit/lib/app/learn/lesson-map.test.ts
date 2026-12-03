@@ -308,7 +308,20 @@ describe('an idea a synth lacks (t-378)', () => {
     expect(at(2.6)).toBe('tri');
     expect(at(2.5)).toBe('saw'); // halfway between, near neither: keeps the last wave it could show
     expect(at(1, 1.2)).toBe('narrow');
+    // WIDTH's pulses sit about 2 apart, so a width set by hand between them reads as the nearer.
+    expect(at(1, 4.2)).toBe('sq');
+    expect(at(1, 2)).toBe('wide');
     expect(at(4)).toBe('saw'); // the sine is not one of the lesson's waves
+  });
+
+  it('reads the LFO as on the filter by its depth alone where no switch routes it, whatever its wave (t-381)', () => {
+    const neutron = (shape: number) =>
+      fromPanel(neutronMap, { ...neutronMap.base, 'vcf.modDepth': 5, 'lfo.shape': shape })
+        .lfoToFilter;
+    expect([neutron(1), neutron(0), neutron(1.1)]).toEqual([true, true, true]);
+    const k2 = fromPanel(k2Map, { ...k2Map.base, 'lpmod.mg': 5, 'mg.wave': 3 });
+    expect(k2.lfoToFilter).toBe(true);
+    expect(fromPanel(k2Map, { ...k2Map.base, 'lpmod.mg': 0 }).lfoToFilter).toBe(false);
   });
 
   it('turns one envelope from both of the lesson’s on a synth with one', () => {

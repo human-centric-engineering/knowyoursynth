@@ -22,8 +22,12 @@ import { lessonStart, selector, type LessonMap, type MapLinks } from '@/lib/app/
  * nearest wave to the shark tooth. Listening is still to do.
  */
 
-/** The modulation generator's triangle, WAVE FORM at the middle: the smooth sweep the lesson draws. */
-const LFO_ROUTE = { 'mg.wave': 5 };
+/**
+ * The modulation generator's triangle, WAVE FORM at the middle: the smooth sweep the lesson draws. Set from the start,
+ * not as the LFO's route: the filter's MG knob carries the generator to the filter whatever its wave, so the lesson
+ * reads the LFO as on the filter by that knob alone.
+ */
+const LFO_SHAPE = { 'mg.wave': 5 };
 
 /**
  * Every sound starts from this: VCO 1 alone (VCO2 LEVEL down), nothing moving its pitch, the high-pass filter open with
@@ -39,7 +43,7 @@ const QUIET = {
   'hpmod.eg2': 0,
   'lpf.type': '2',
   'lpmod.mg': 0,
-  ...LFO_ROUTE,
+  ...LFO_SHAPE,
   'mg.freq': 4.5,
   'eg2.hold': 0,
   'porta.time': 0,
@@ -81,7 +85,7 @@ const LINKS: MapLinks = {
     oscLevel: { control: 'mix.vco1', at: [0, 10] },
     lfoRate: { control: 'mg.freq', at: [0, 10] },
     lfoDepth: { control: 'lpmod.mg', at: [0, 10] },
-    lfoRoute: LFO_ROUTE,
+    lfoRoute: {},
     glide: { control: 'porta.time', at: [0, 10] },
     keyTrack: [],
   },

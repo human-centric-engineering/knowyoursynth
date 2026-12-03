@@ -426,7 +426,7 @@ const KORG: MakerWords = {
     [
       'Envelope',
       'Envelope generator',
-      'Two: ENVELOPE GENERATOR 2 has all four stages and always works the amplifier; 1 only rises and falls.',
+      'Two: ENVELOPE GENERATOR 2 has all four stages and a HOLD before them, and always works the amplifier; 1 only rises and falls.',
     ],
     [
       'Envelope amount',
@@ -460,6 +460,10 @@ const KORG: MakerWords = {
   ],
 };
 
+/**
+ * Keyed by brand, except the Neutron's: Behringer's other synths copy other makers' panels, so a Behringer synth with
+ * no `PANEL_WORDS` row has no words yet rather than the Neutron's.
+ */
 const WORDS: Record<string, MakerWords> = {
   Moog: MOOG,
   Sequential: SEQUENTIAL,
@@ -468,7 +472,7 @@ const WORDS: Record<string, MakerWords> = {
   Octave: OCTAVE,
   EDP,
   Formanta: FORMANTA,
-  Behringer: BEHRINGER,
+  Neutron: BEHRINGER,
   Korg: KORG,
 };
 
@@ -481,6 +485,7 @@ const PANEL_WORDS: Record<string, string> = {
   cat: 'Octave',
   'wasp-deluxe': 'EDP',
   k2: 'Korg',
+  neutron: 'Neutron',
 };
 
 /** The words a synth's panel uses, or null when the lesson has none for its brand yet. */

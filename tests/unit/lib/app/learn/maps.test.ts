@@ -50,6 +50,9 @@ describe('every lesson map', () => {
       neutron: 'Behringer',
       k2: 'Korg',
     });
+    // The Neutron's words are its own, not every Behringer's: a Behringer copy with no row of its own has none yet,
+    // so the guard still asks for them (t-381).
+    expect(wordsFor('ub-xa-d', 'Behringer')).toBeNull();
   });
 
   it('opens on the first map, and finds a map by synth', () => {

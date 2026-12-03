@@ -88,7 +88,8 @@ no definition, so the drawings render on the server.
   builds it); on the Pro-1 a wave is three switches and a pulse width, on the ODYSSEY an octave
   is a place on the FREQUENCY COARSE slider. A button reads as pressed only while every one of
   its values is on the panel (`optionOn`); a turning control counts within the link's `near`,
-  so a slider moved by hand reads as the nearest octave or pulse. A value the synth lacks is left out, and so is its
+  so a slider moved by hand reads as the nearest octave or pulse (`near` may be given per control where they are
+  spaced differently: the Neutron's SHAPE and WIDTH). A value the synth lacks is left out, and so is its
   button: the SH-09 offers no triangle, the Pro-1 no 2'. A panel setting the lesson does not draw (the Model D's LO, a
   slider moved off an octave's place) keeps the drawings where they were.
 - **`knobs`**: each knob setting's control and the control's values at the lesson's two ends
@@ -110,7 +111,8 @@ no definition, so the drawings render on the server.
   for it (the AR's sustain is always 10, the SH-09's filter always tracks). Its link is left
   out. A synth with no filter modulation switch, whose filter MOD control is both route and depth
   (SH-09, SH-5, MS-5, ODYSSEY, CAT, WASP Deluxe, Polivoks, Neutron, K-2), marks `lfoToFilter` absent: the lesson reads it as on while the
-  depth is up and `lfoRoute` is set, and turning it off turns the depth to its lowest (on, with no depth given, sets
+  depth is up and `lfoRoute` is set (the Neutron's and K-2's is empty: their LFO reaches the filter whatever its
+  wave, so `base` sets the wave and the depth alone reads), and turning it off turns the depth to its lowest (on, with no depth given, sets
   "Make wind from noise"'s 4.5). A synth
   with no noise source offers no "Make wind from noise".
   A synth with no level for its oscillator (the CAT, a slider per wave) marks `oscLevel`

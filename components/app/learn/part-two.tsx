@@ -213,8 +213,8 @@ export function PartTwo({ kit }: { kit: LessonKit }) {
             </div>
             <p className="say">
               Turn {copy.labels.emphasis} right up and the filter rings at its cutoff, with a pitch
-              of its own. It&apos;s been riding on top of the oscillator all along. Take the
-              oscillator away and that ring is all that&apos;s left.
+              of its own. It&apos;s been riding on top of the oscillator all along.
+              {oscOut && ' Take the oscillator away and that ring is all that’s left.'}
             </p>
             <div className="warn">
               <b>Start quiet.</b> A ringing filter can be far louder than the sound you came from,

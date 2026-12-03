@@ -21,8 +21,12 @@ import { lessonStart, selector, type LessonMap, type MapLinks } from '@/lib/app/
 /** SHAPE's places: the lesson's waves are three of its five. */
 const SHAPE = { pulse: 1, saw: 2, tri: 3 } as const;
 
-/** The LFO's triangle, the smooth sweep the lesson draws (SHAPE morphs sine, triangle, saw, square, reverse saw). */
-const LFO_ROUTE = { 'lfo.shape': 1 };
+/**
+ * The LFO's triangle, the smooth sweep the lesson draws (SHAPE morphs sine, triangle, saw, square, reverse saw). Set
+ * from the start, not as the LFO's route: MOD DEPTH alone carries the LFO to the filter whatever its shape, so the
+ * lesson reads the LFO as on the filter by MOD DEPTH alone.
+ */
+const LFO_SHAPE = { 'lfo.shape': 1 };
 
 /**
  * Every sound starts from this: OSC 1 alone into the low-pass filter (OSC MIX fully left), no noise, nothing moving its
@@ -39,7 +43,7 @@ const QUIET = {
   'vcf.mode': 'lp',
   'vcf.keyTrk': false,
   'vcf.modDepth': 0,
-  ...LFO_ROUTE,
+  ...LFO_SHAPE,
   'lfo.keySync': false,
   'vca.bias': 0,
   'att.2': 0,
@@ -54,7 +58,8 @@ const pulse = (width: number) => ({ 'osc1.shape': SHAPE.pulse, 'osc1.width': wid
 const LINKS: MapLinks = {
   wave: {
     control: 'osc1.shape',
-    near: 0.45,
+    // SHAPE's waves sit 1 apart; WIDTH's pulses 2.2 and 1.8 apart.
+    near: { 'osc1.shape': 0.45, 'osc1.width': 0.85 },
     options: {
       tri: { 'osc1.shape': SHAPE.tri },
       saw: { 'osc1.shape': SHAPE.saw },
@@ -84,7 +89,7 @@ const LINKS: MapLinks = {
     // RATE runs from 0.02 Hz into the audio range; this is the part that sounds like movement, 0.2 to 20 Hz.
     lfoRate: { control: 'lfo.rate', at: [2, 6] },
     lfoDepth: { control: 'vcf.modDepth', at: [0, 10] },
-    lfoRoute: LFO_ROUTE,
+    lfoRoute: {},
     glide: { control: 'porta.time', at: [0, 10] },
     keyTrack: [{ control: 'vcf.keyTrk', on: true, off: false }],
   },
@@ -221,7 +226,7 @@ export const neutronMap: LessonMap = {
     voice: [
       'Hold a note and raise RESO slowly. Listen for a thin whistle on top.',
       'Set ENV DEPTH to zero, so only FREQ sets the whistle’s pitch.',
-      'The oscillators have no off switch: OSC MIX only moves between them. Lower FREQ until they are faint under the whistle.',
+      'The oscillators have no off switch: OSC MIX only moves between them, so they stay under the whistle. To hear the whistle alone, put a cable into the VCF’s IN jack, which takes their place.',
       'Press KEY TRK so its lamp lights. The cutoff then follows the keys, so the whistle plays in tune.',
       'Raise NOISE a touch for a breathy, flute-like edge.',
     ],
