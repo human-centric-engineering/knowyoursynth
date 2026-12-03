@@ -11,12 +11,15 @@
  * - words naming any of those, the Behringer, or its desktop case: what the lesson says must be true of this panel.
  *
  * What is kept is mapped: MOD DEPTH at 0, FILTER MODE on low-pass and FILTER DECAY are dropped (each is the Minimoog's
- * only state, or follows LOUD DECAY), and LOUD DECAY becomes DECAY. The Minimoog's GLIDE switch starts on, so GLIDE carries as it
- * is. The panel's names the prose uses are the Minimoog's.
+ * only state, or follows LOUD DECAY), and LOUD DECAY becomes DECAY, whose notes say it sets the filter contour's release
+ * too. The Minimoog's GLIDE switch starts on, and the GLIDE knob is turned to give the Model D's glide time, since the
+ * two knobs follow different curves. The panel's names the prose uses are the Minimoog's, and "the Model D" in it
+ * becomes "the Minimoog".
  *
  * Pure: `sounds.ts` hands the Model D's specs in, and `write.ts` writes what comes out. The Model D's lane and wheel
- * sounds are not ported: their patterns are written by the Model D's own writers. Every Model D sound still reaches the
- * Minimoog's library as a sibling sound (`synth-families.md`).
+ * sounds are not ported: their patterns are written by the Model D's own writers. Every Model D sound that does not port
+ * still reaches the Minimoog's library as a sibling sound; one that does is served once, as the Minimoog's own
+ * (`synth-families.md`).
  */
 import type { ControlValue, ControlValues, PresetTweak } from '@/lib/app/synths/contract';
 import type { SoundSpec, StepSpec } from '@/scripts/app/sounds/lesson-writer';
@@ -41,14 +44,32 @@ const REFUSED: RegExp[] = [
   /high-pass|highpass|decay switches|depth knob|Behringer|desktop|Eurorack|keyboardless|no keys|no wheels?\b|cable|patch(ed)? (it |the )?(in|into|to)\b|jack|\bMIX (jack|out)/i,
 ];
 
-/** The Model D's panel names, as the Minimoog prints them. */
+/**
+ * The Model D's panel names, as the Minimoog prints them. A bare DECAY in capitals is the contour's knob, DECAY TIME,
+ * except where it names the Minimoog's DECAY switch ("DECAY on", "DECAY off", "DECAY switch").
+ */
 const WORDS: [RegExp, string][] = [
   [/\bMOD MIX\b/g, 'MODULATION MIX'],
-  [/\bOSC 3 CONTROL\b/g, 'OSC. 3 CONTROL'],
+  [/\bOSC 3\b/g, 'OSC. 3'],
+  [/\bATTACK\b(?! TIME)/g, 'ATTACK TIME'],
+  [/\bDECAY\b(?! TIME| on\b| off\b| switch)/g, 'DECAY TIME'],
+  [/\bSUSTAIN\b(?! LEVEL)/g, 'SUSTAIN LEVEL'],
+  [/\bthe Model D\b/g, 'the Minimoog'],
+  [/\bThe Model D\b/g, 'The Minimoog'],
+  [/\bModel D oscillators\b/g, 'Minimoog oscillators'],
   [/\bEXT IN VOLUME\b/g, 'EXTERNAL INPUT VOLUME'],
   [/\bMAIN OUT\b(?!PUT)/g, 'MAIN OUTPUT'],
 ];
 const words = (s: string): string => WORDS.reduce((t, [re, to]) => t.replace(re, to), s);
+
+/** What the Minimoog's one DECAY switch does that the Model D's LOUD DECAY does not, said on its note. */
+const DECAY_NOTE = 'The same switch sets the filter contour’s release.';
+
+/** The Model D's GLIDE time at `v` (its readout), and the Minimoog GLIDE position that gives it, to a tenth. */
+const glideOnMinimoog = (v: number): number =>
+  Math.round(10 * Math.cbrt((Math.pow(v / 10, 2) * 2) / 10) * 10) / 10;
+const mapValue = (id: string, v: ControlValue): ControlValue =>
+  id === 'ctl.glide' && typeof v === 'number' ? glideOnMinimoog(v) : v;
 
 /** Why a sound cannot port, or `null` when it can. */
 export function portProblem(s: SoundSpec): string | null {
@@ -68,7 +89,10 @@ export function portProblem(s: SoundSpec): string | null {
     s.ref,
     s.blurb,
     s.how,
-    ...Object.values(s.context),
+    // context on a dropped control goes with it, as its notes do
+    ...Object.entries(s.context)
+      .filter(([id]) => !(id in DROPPED))
+      .map(([, c]) => c),
     ...s.tweaks.flatMap((t) => [t.try, t.hear]),
     ...s.steps.flatMap((st) => [
       st.title,
@@ -91,14 +115,17 @@ function mapStep(st: StepSpec): StepSpec {
     ? Object.fromEntries(
         Object.entries(st.set)
           .filter(([id]) => !(id in DROPPED))
-          .map(([id, v]) => [mapId(id), v])
+          .map(([id, v]) => [mapId(id), mapValue(id, v)])
       )
     : undefined;
   const notes = st.notes
     ? Object.fromEntries(
         Object.entries(st.notes)
           .filter(([id]) => !(id in DROPPED))
-          .map(([id, n]) => [mapId(id), words(n)])
+          .map(([id, n]) => [
+            mapId(id),
+            id === 'env.loudDecay' ? `${words(n)} ${DECAY_NOTE}` : words(n),
+          ])
       )
     : undefined;
   return {
@@ -123,6 +150,8 @@ export function portModelD(specs: readonly SoundSpec[]): SoundSpec[] {
     .filter((s) => portProblem(s) === null)
     .map((s) => ({
       ...s,
+      name: words(s.name),
+      ref: words(s.ref),
       blurb: words(s.blurb),
       how: words(s.how),
       steps: s.steps.map(mapStep).filter((st) => st.set || st.why || st.listen),

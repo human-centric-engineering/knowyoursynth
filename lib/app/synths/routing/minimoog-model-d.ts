@@ -64,7 +64,7 @@ export const routing: SynthRouting = {
       module: 'osc',
       controls: ['ctl.tune'],
       description:
-        'Adds up the glided keyboard pitch, the pitch wheel, TUNE, the OSCILLATOR input and the oscillator modulation, and sets the oscillators’ pitch. The PITCH output is taken from here.',
+        'Adds up the glided keyboard pitch, the pitch wheel, TUNE, the OSCILLATOR input and the oscillator modulation, and sets the oscillators’ pitch.',
     },
     {
       id: 'osc1',
@@ -414,7 +414,8 @@ export const routing: SynthRouting = {
     'j.modSrc': 'modbus',
     'j.oscCv': 'pitch',
     'j.extTrig': 'extv',
-    'j.pitchOut': 'pitch',
+    // the keyboard's pitch, not the bus: TUNE, the OSCILLATOR input and modulation do not reach it
+    'j.pitchOut': 'kbd',
     'j.gateOut': 'kbd',
     'j.ext': 'extin',
     'j.velOut': 'kbd',

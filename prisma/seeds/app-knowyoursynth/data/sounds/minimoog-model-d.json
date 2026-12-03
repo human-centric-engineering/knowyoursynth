@@ -55,7 +55,7 @@
         {
           "title": "Close the filter",
           "module": "filter",
-          "why": "The VCF (voltage-controlled filter) removes brightness. The Model D’s is a low-pass ladder: lows pass, highs are cut. Here it is pulled nearly shut, which sets the resting tone between notes.\n- CUTOFF FREQUENCY −2.6 · 105 Hz: very low, so the buzz is gone and only a dull, round thump remains. Turn it right and the bass gets buzzier and less round.\n- EMPHASIS 3.2: Moog’s name for resonance, a boost right at the cutoff point. It gives the coming sweep a nasal, vocal edge. Past about 6 the ladder filter starts to thin the low end.\n- Keyboard control 1 on: a third of key tracking, so higher notes open the filter slightly and do not go duller than the low ones.\n- Keyboard control 2 off\n- Listen for: the sound is muffled for now. That is expected; the next step opens the filter on every note.",
+          "why": "The VCF (voltage-controlled filter) removes brightness. The Minimoog’s is a low-pass ladder: lows pass, highs are cut. Here it is pulled nearly shut, which sets the resting tone between notes.\n- CUTOFF FREQUENCY −2.6 · 105 Hz: very low, so the buzz is gone and only a dull, round thump remains. Turn it right and the bass gets buzzier and less round.\n- EMPHASIS 3.2: Moog’s name for resonance, a boost right at the cutoff point. It gives the coming sweep a nasal, vocal edge. Past about 6 the ladder filter starts to thin the low end.\n- Keyboard control 1 on: a third of key tracking, so higher notes open the filter slightly and do not go duller than the low ones.\n- Keyboard control 2 off\n- Listen for: the sound is muffled for now. That is expected; the next step opens the filter on every note.",
           "set": {
             "filter.cutoff": -2.6,
             "filter.emphasis": 3.2,
@@ -66,7 +66,7 @@
         {
           "title": "Let the envelope flick it open",
           "module": "env",
-          "why": "The filter contour is an envelope (Moog calls envelopes contours): each note pushes the cutoff up and lets it fall back. That quick flick open and shut is the rubbery “bow” on the front of the note.\n- AMOUNT OF CONTOUR 5.6: how far above −2.6 the envelope lifts the cutoff. Lower it for a smoother, dub-style bass; raise it for a harder quack.\n- ATTACK TIME (filter env) 0 · 3 ms: the filter opens straight away, so the flick lands on the beat.\n- DECAY TIME (filter env) 2.4 · 250 ms: how fast it closes again. Around 200 ms is funky; longer turns it into a slow sweep.\n- SUSTAIN LEVEL (filter env) 1.5: where the filter settles while you hold the key. Low, so held notes go back to round.\n- Listen for: a “bow” at the start of each note. Play a syncopated riff and sweep DECAY to move from tight to rubbery.",
+          "why": "The filter contour is an envelope (Moog calls envelopes contours): each note pushes the cutoff up and lets it fall back. That quick flick open and shut is the rubbery “bow” on the front of the note.\n- AMOUNT OF CONTOUR 5.6: how far above −2.6 the envelope lifts the cutoff. Lower it for a smoother, dub-style bass; raise it for a harder quack.\n- ATTACK TIME (filter env) 0 · 3 ms: the filter opens straight away, so the flick lands on the beat.\n- DECAY TIME (filter env) 2.4 · 250 ms: how fast it closes again. Around 200 ms is funky; longer turns it into a slow sweep.\n- SUSTAIN LEVEL (filter env) 1.5: where the filter settles while you hold the key. Low, so held notes go back to round.\n- Listen for: a “bow” at the start of each note. Play a syncopated riff and sweep DECAY TIME to move from tight to rubbery.",
           "set": {
             "filter.contour": 5.6,
             "fenv.attack": 0,
@@ -77,7 +77,7 @@
         {
           "title": "Tight loudness shape",
           "module": "amp",
-          "why": "The loudness contour shapes volume over time, the job a VCA (voltage-controlled amplifier) envelope does on other synths. For funk bass, notes need to start on the beat and stop cleanly.\n- ATTACK TIME (loudness env) 0 · 3 ms: full level at once, so the punch lines up with the filter flick.\n- DECAY TIME (loudness env) 2.2 · 220 ms\n- SUSTAIN LEVEL (loudness env) 8: held notes keep most of their weight, so long notes still fill the low end.\n- DECAY on: there is no release knob, so this switch re-uses DECAY as the fade after you let go. Short, so notes end quickly.\n- Listen for: the gaps in the riff. Short, clean gaps keep the groove tight; lengthen loudness DECAY and the notes start to smear into each other.",
+          "why": "The loudness contour shapes volume over time, the job a VCA (voltage-controlled amplifier) envelope does on other synths. For funk bass, notes need to start on the beat and stop cleanly.\n- ATTACK TIME (loudness env) 0 · 3 ms: full level at once, so the punch lines up with the filter flick.\n- DECAY TIME (loudness env) 2.2 · 220 ms\n- SUSTAIN LEVEL (loudness env) 8: held notes keep most of their weight, so long notes still fill the low end.\n- DECAY on: there is no release knob, so this switch re-uses DECAY TIME as the fade after you let go. Short, so notes end quickly. The same switch sets the filter contour’s release.\n- Listen for: the gaps in the riff. Short, clean gaps keep the groove tight; lengthen loudness DECAY TIME and the notes start to smear into each other.",
           "set": {
             "aenv.attack": 0,
             "aenv.decay": 2.2,
@@ -179,7 +179,7 @@
         {
           "title": "Blip envelopes",
           "module": "env",
-          "why": "Both contours (Moog’s word for envelopes) turn every note into a short blip. The filter contour and the loudness contour (the VCA, or voltage-controlled amplifier, envelope on other synths) move together, which keeps a fast pattern even and hypnotic.\n- AMOUNT OF CONTOUR 5.2: how far each note opens the filter above −2.2. This is the bright tick.\n- ATTACK TIME (filter env) 0 · 3 ms\n- DECAY TIME (filter env) 2.1 · 210 ms\n- SUSTAIN LEVEL (filter env) 0\n- ATTACK TIME (loudness env) 0 · 3 ms: each note dies away within about 0.3 s, however long the key is held.\n- DECAY TIME (loudness env) 2.6 · 280 ms\n- SUSTAIN LEVEL (loudness env) 0: opens at once and closes fully in about a fifth of a second.\n- DECAY off: notes cut dead on release, so sixteenths stay separate.\n- Listen for: a tight, clicky pulse. Play fast repeated notes and ride filter DECAY by hand, as producers do during a track.",
+          "why": "Both contours (Moog’s word for envelopes) turn every note into a short blip. The filter contour and the loudness contour (the VCA, or voltage-controlled amplifier, envelope on other synths) move together, which keeps a fast pattern even and hypnotic.\n- AMOUNT OF CONTOUR 5.2: how far each note opens the filter above −2.2. This is the bright tick.\n- ATTACK TIME (filter env) 0 · 3 ms\n- DECAY TIME (filter env) 2.1 · 210 ms\n- SUSTAIN LEVEL (filter env) 0\n- ATTACK TIME (loudness env) 0 · 3 ms: each note dies away within about 0.3 s, however long the key is held.\n- DECAY TIME (loudness env) 2.6 · 280 ms\n- SUSTAIN LEVEL (loudness env) 0: opens at once and closes fully in about a fifth of a second.\n- DECAY off: notes cut dead on release, so sixteenths stay separate. The same switch sets the filter contour’s release.\n- Listen for: a tight, clicky pulse. Play fast repeated notes and ride filter DECAY TIME by hand, as producers do during a track.",
           "set": {
             "filter.contour": 5.2,
             "fenv.attack": 0,
@@ -297,7 +297,7 @@
         {
           "title": "Flat, organ-like loudness",
           "module": "amp",
-          "why": "The loudness contour is Moog’s name for the volume envelope, the job a VCA (voltage-controlled amplifier) envelope does elsewhere. Here notes switch on, hold at one level and switch off, like an organ.\n- ATTACK TIME (loudness env) 0.3 · 6 ms: near instant, just enough to avoid a click.\n- DECAY TIME (loudness env) 2.2 · 220 ms\n- SUSTAIN LEVEL (loudness env) 10: the note holds at full level for as long as the key is down.\n- DECAY on: with sustain at full, DECAY only works as the release, a short fade after you let go.\n- Listen for: a steady, mechanical line where every note has the same level from start to end. That flat shape is what makes it sound machine-like.",
+          "why": "The loudness contour is Moog’s name for the volume envelope, the job a VCA (voltage-controlled amplifier) envelope does elsewhere. Here notes switch on, hold at one level and switch off, like an organ.\n- ATTACK TIME (loudness env) 0.3 · 6 ms: near instant, just enough to avoid a click.\n- DECAY TIME (loudness env) 2.2 · 220 ms\n- SUSTAIN LEVEL (loudness env) 10: the note holds at full level for as long as the key is down.\n- DECAY on: with sustain at full, DECAY TIME only works as the release, a short fade after you let go. The same switch sets the filter contour’s release.\n- Listen for: a steady, mechanical line where every note has the same level from start to end. That flat shape is what makes it sound machine-like.",
           "set": {
             "aenv.attack": 0.3,
             "aenv.decay": 2.2,
@@ -358,7 +358,7 @@
         {
           "title": "Square on top, triangle below",
           "module": "osc",
-          "why": "Two VCOs (voltage-controlled oscillators, the parts that make the raw tone) give a round bass with none of the buzz of a sawtooth: hollow on top, nearly pure underneath.\n- Osc 1 range 16': an octave below the usual 8’ (footage comes from organ pipes). The square gives the hollow, rounded top; a saw here would be buzzier and more ordinary.\n- Osc 1 waveform Square\n- Osc 2 range 32': one octave lower, in tune. It adds weight without adding brightness.\n- Osc 2 waveform Triangle\n- Osc 2 frequency 0 · 0 st\n- Osc 1 on\n- Osc 2 on\n- Osc 3 off\n- VOLUME (mixer osc 1) 8\n- VOLUME (mixer osc 2) 8: equal levels, so the triangle’s weight balances the square’s edge. OSC 3 stays off.\n- Listen for: compare with the init sawtooth: this is much rounder. Turn Osc 2 down and the bass gets lighter, more like a low organ.",
+          "why": "Two VCOs (voltage-controlled oscillators, the parts that make the raw tone) give a round bass with none of the buzz of a sawtooth: hollow on top, nearly pure underneath.\n- Osc 1 range 16': an octave below the usual 8’ (footage comes from organ pipes). The square gives the hollow, rounded top; a saw here would be buzzier and more ordinary.\n- Osc 1 waveform Square\n- Osc 2 range 32': one octave lower, in tune. It adds weight without adding brightness.\n- Osc 2 waveform Triangle\n- Osc 2 frequency 0 · 0 st\n- Osc 1 on\n- Osc 2 on\n- Osc 3 off\n- VOLUME (mixer osc 1) 8\n- VOLUME (mixer osc 2) 8: equal levels, so the triangle’s weight balances the square’s edge. OSC. 3 stays off.\n- Listen for: compare with the init sawtooth: this is much rounder. Turn Osc 2 down and the bass gets lighter, more like a low organ.",
           "set": {
             "osc1.range": "16",
             "osc1.wave": "sq",
@@ -397,7 +397,7 @@
         {
           "title": "Loudness that also dies away",
           "module": "amp",
-          "why": "The loudness contour (Moog’s name for the volume envelope, the VCA or voltage-controlled amplifier envelope elsewhere) also dies away on its own, which gives the line its even, mechanical feel.\n- ATTACK TIME (loudness env) 0 · 3 ms: notes start at once.\n- DECAY TIME (loudness env) 3.2 · 390 ms\n- SUSTAIN LEVEL (loudness env) 0: every note fades to nothing in about 0.4 s, even if the key stays down. It needs to be shorter than the gap between notes if the line is to stay staccato. Raise SUSTAIN for an ordinary held bass.\n- DECAY on: the same fade after release.\n- Listen for: every note in a line the same length, whatever your fingers do.",
+          "why": "The loudness contour (Moog’s name for the volume envelope, the VCA or voltage-controlled amplifier envelope elsewhere) also dies away on its own, which gives the line its even, mechanical feel.\n- ATTACK TIME (loudness env) 0 · 3 ms: notes start at once.\n- DECAY TIME (loudness env) 3.2 · 390 ms\n- SUSTAIN LEVEL (loudness env) 0: every note fades to nothing in about 0.4 s, even if the key stays down. It needs to be shorter than the gap between notes if the line is to stay staccato. Raise SUSTAIN LEVEL for an ordinary held bass.\n- DECAY on: the same fade after release. The same switch sets the filter contour’s release.\n- Listen for: every note in a line the same length, whatever your fingers do.",
           "set": {
             "aenv.attack": 0,
             "aenv.decay": 3.2,
@@ -508,7 +508,7 @@
         {
           "title": "Full sustain, short fade",
           "module": "amp",
-          "why": "The loudness contour (Moog’s name for the volume envelope, the VCA or voltage-controlled amplifier envelope elsewhere) holds the lead steady so the sweep carries it.\n- ATTACK TIME (loudness env) 0 · 3 ms: notes start at once.\n- DECAY TIME (loudness env) 3 · 350 ms\n- SUSTAIN LEVEL (loudness env) 10: full level while held.\n- DECAY on: with sustain at full, DECAY is the release, so notes fade over about a third of a second.\n- Listen for: long notes that stay at full level while the “yeow” finishes, then a short tail.",
+          "why": "The loudness contour (Moog’s name for the volume envelope, the VCA or voltage-controlled amplifier envelope elsewhere) holds the lead steady so the sweep carries it.\n- ATTACK TIME (loudness env) 0 · 3 ms: notes start at once.\n- DECAY TIME (loudness env) 3 · 350 ms\n- SUSTAIN LEVEL (loudness env) 10: full level while held.\n- DECAY on: with sustain at full, DECAY TIME is the release, so notes fade over about a third of a second. The same switch sets the filter contour’s release.\n- Listen for: long notes that stay at full level while the “yeow” finishes, then a short tail.",
           "set": {
             "aenv.attack": 0,
             "aenv.decay": 3,
@@ -519,9 +519,9 @@
         {
           "title": "A touch of glide",
           "module": "glide",
-          "why": "GLIDE (portamento) slides the pitch between notes. Here there is only a touch.\n- GLIDE (ctl) 1.5 · 34 ms / oct: enough to slur neighbouring notes without sounding like a slide.\n- Listen for: play legato. The contours only restart when you lift off between notes, so a sweep carries on across several connected notes. Play detached and each note gets its own “yeow”.",
+          "why": "GLIDE (portamento) slides the pitch between notes. Here there is only a touch.\n- GLIDE (ctl) 1.7 · 49 ms / oct: enough to slur neighbouring notes without sounding like a slide.\n- Listen for: play legato. The contours only restart when you lift off between notes, so a sweep carries on across several connected notes. Play detached and each note gets its own “yeow”.",
           "set": {
-            "ctl.glide": 1.5
+            "ctl.glide": 1.7
           }
         }
       ],
@@ -621,7 +621,7 @@
         {
           "title": "A very fast filter contour",
           "module": "env",
-          "why": "The filter contour is an envelope (Moog calls envelopes contours) that throws the cutoff up and lets it fall on each note. Here it does so very fast, which is the pop itself.\n- AMOUNT OF CONTOUR 5: opens the filter just over four octaves above −1. More makes a brighter pop; less makes it duller.\n- ATTACK TIME (filter env) 0 · 3 ms: instant, so the brightness lands right on the note.\n- DECAY TIME (filter env) 1.4 · 57 ms: the length of the “p”. Around 1 on the knob it becomes a tick; past 2 it turns into a “pow”.\n- SUSTAIN LEVEL (filter env) 0\n- Listen for: a short vocal “p” at the front of every note. Sweep DECAY slowly between 1 and 3 while playing and hear it stretch.",
+          "why": "The filter contour is an envelope (Moog calls envelopes contours) that throws the cutoff up and lets it fall on each note. Here it does so very fast, which is the pop itself.\n- AMOUNT OF CONTOUR 5: opens the filter just over four octaves above −1. More makes a brighter pop; less makes it duller.\n- ATTACK TIME (filter env) 0 · 3 ms: instant, so the brightness lands right on the note.\n- DECAY TIME (filter env) 1.4 · 57 ms: the length of the “p”. Around 1 on the knob it becomes a tick; past 2 it turns into a “pow”.\n- SUSTAIN LEVEL (filter env) 0\n- Listen for: a short vocal “p” at the front of every note. Sweep DECAY TIME slowly between 1 and 3 while playing and hear it stretch.",
           "set": {
             "filter.contour": 5,
             "fenv.attack": 0,
@@ -632,7 +632,7 @@
         {
           "title": "Short loudness, no sustain",
           "module": "amp",
-          "why": "The loudness contour does the job of a VCA (voltage-controlled amplifier) envelope. With no sustain, every note dies away on its own, so all notes are the same short length.\n- ATTACK TIME (loudness env) 0 · 3 ms: the note starts at once, lining up with the filter pop.\n- DECAY TIME (loudness env) 1.9 · 160 ms: the length of the body after the pop. Longer turns it into a marimba-like ring.\n- SUSTAIN LEVEL (loudness env) 0: the level falls to nothing even if you keep holding the key.\n- DECAY on: the Model D has no release knob, so this switch reuses DECAY as the release. A short press and a long one sound the same.\n- Listen for: a quick melody. Every note is a tight, bouncing blip. Try holding one note: it still stops after about 160 ms.",
+          "why": "The loudness contour does the job of a VCA (voltage-controlled amplifier) envelope. With no sustain, every note dies away on its own, so all notes are the same short length.\n- ATTACK TIME (loudness env) 0 · 3 ms: the note starts at once, lining up with the filter pop.\n- DECAY TIME (loudness env) 1.9 · 160 ms: the length of the body after the pop. Longer turns it into a marimba-like ring.\n- SUSTAIN LEVEL (loudness env) 0: the level falls to nothing even if you keep holding the key.\n- DECAY on: the Minimoog has no release knob, so this switch reuses DECAY TIME as the release. A short press and a long one sound the same. The same switch sets the filter contour’s release.\n- Listen for: a quick melody. Every note is a tight, bouncing blip. Try holding one note: it still stops after about 160 ms.",
           "set": {
             "aenv.attack": 0,
             "aenv.decay": 1.9,
@@ -735,7 +735,7 @@
         {
           "title": "A fast \"bap\"",
           "module": "env",
-          "why": "The filter contour (Moog’s word for an envelope) gives each stab a fast “bap”. The short attack is what makes it brass rather than a pluck: you hear the filter open.\n- AMOUNT OF CONTOUR 5.5: opens the filter more than four and a half octaves. How bright the peak is.\n- ATTACK TIME (filter env) 1.1 · 30 ms: quick but not instant. At 0 it turns into a clav-like pluck; at 2 on the knob it becomes a slow “bwaah”.\n- DECAY TIME (filter env) 2.3 · 240 ms: how quickly the stab closes again.\n- SUSTAIN LEVEL (filter env) 2.5: a held stab stays a little bright after the “bap”.\n- Listen for: a squelchy “bap” on each short chord-like hit. Try ATTACK at 0 and back.",
+          "why": "The filter contour (Moog’s word for an envelope) gives each stab a fast “bap”. The short attack is what makes it brass rather than a pluck: you hear the filter open.\n- AMOUNT OF CONTOUR 5.5: opens the filter more than four and a half octaves. How bright the peak is.\n- ATTACK TIME (filter env) 1.1 · 30 ms: quick but not instant. At 0 it turns into a clav-like pluck; at 2 on the knob it becomes a slow “bwaah”.\n- DECAY TIME (filter env) 2.3 · 240 ms: how quickly the stab closes again.\n- SUSTAIN LEVEL (filter env) 2.5: a held stab stays a little bright after the “bap”.\n- Listen for: a squelchy “bap” on each short chord-like hit. Try ATTACK TIME at 0 and back.",
           "set": {
             "filter.contour": 5.5,
             "fenv.attack": 1.1,
@@ -746,7 +746,7 @@
         {
           "title": "Short, firm loudness",
           "module": "amp",
-          "why": "The loudness contour (Moog’s name for the VCA, or voltage-controlled amplifier, envelope) makes the stabs firm and lets you set their length with your fingers.\n- ATTACK TIME (loudness env) 0 · 3 ms: instant, so the level is there before the filter peak.\n- DECAY TIME (loudness env) 1.8 · 130 ms\n- SUSTAIN LEVEL (loudness env) 8: the front is a little louder than the held part.\n- DECAY on: the Model D has no release knob, so this switch reuses DECAY as the release. Stabs end cleanly about 130 ms after you lift off.\n- Listen for: short, punchy funk stabs. Vary how long you hold each one to shape the rhythm.",
+          "why": "The loudness contour (Moog’s name for the VCA, or voltage-controlled amplifier, envelope) makes the stabs firm and lets you set their length with your fingers.\n- ATTACK TIME (loudness env) 0 · 3 ms: instant, so the level is there before the filter peak.\n- DECAY TIME (loudness env) 1.8 · 130 ms\n- SUSTAIN LEVEL (loudness env) 8: the front is a little louder than the held part.\n- DECAY on: the Minimoog has no release knob, so this switch reuses DECAY TIME as the release. Stabs end cleanly about 130 ms after you lift off. The same switch sets the filter contour’s release.\n- Listen for: short, punchy funk stabs. Vary how long you hold each one to shape the rhythm.",
           "set": {
             "aenv.attack": 0,
             "aenv.decay": 1.8,
@@ -856,7 +856,7 @@
         {
           "title": "Even loudness with a soft front",
           "module": "amp",
-          "why": "The loudness contour (Moog’s name for the VCA, or voltage-controlled amplifier, envelope) keeps notes even and joined up.\n- ATTACK TIME (loudness env) 0.6 · 11 ms: takes off the click a triangle bass would otherwise have.\n- DECAY TIME (loudness env) 3 · 350 ms\n- SUSTAIN LEVEL (loudness env) 8.5: held notes stay nearly level.\n- DECAY on: the Model D has no release knob, so this switch reuses DECAY as the release. Notes fade over about 350 ms, so the line sounds connected.\n- Listen for: a smooth, even line with no clicks between notes.",
+          "why": "The loudness contour (Moog’s name for the VCA, or voltage-controlled amplifier, envelope) keeps notes even and joined up.\n- ATTACK TIME (loudness env) 0.6 · 11 ms: takes off the click a triangle bass would otherwise have.\n- DECAY TIME (loudness env) 3 · 350 ms\n- SUSTAIN LEVEL (loudness env) 8.5: held notes stay nearly level.\n- DECAY on: the Minimoog has no release knob, so this switch reuses DECAY TIME as the release. Notes fade over about 350 ms, so the line sounds connected. The same switch sets the filter contour’s release.\n- Listen for: a smooth, even line with no clicks between notes.",
           "set": {
             "aenv.attack": 0.6,
             "aenv.decay": 3,
@@ -867,9 +867,9 @@
         {
           "title": "A touch of glide",
           "module": "glide",
-          "why": "Glide makes the pitch slide between notes. Here it is kept too short to hear as a slide.\n- GLIDE (ctl) 1.8 · 58 ms / oct: rounds the corner between notes, the way a bass player’s finger does. Past 3 on the knob it becomes an obvious slide.\n- Listen for: the line feeling slightly smoother. Set GLIDE to 0 and back while playing to hear the difference.",
+          "why": "Glide makes the pitch slide between notes. Here it is kept too short to hear as a slide.\n- GLIDE (ctl) 1.9 · 69 ms / oct: rounds the corner between notes, the way a bass player’s finger does. Past 3 on the knob it becomes an obvious slide.\n- Listen for: the line feeling slightly smoother. Set GLIDE to 0 and back while playing to hear the difference.",
           "set": {
-            "ctl.glide": 1.8
+            "ctl.glide": 1.9
           }
         }
       ],
@@ -984,7 +984,7 @@
         {
           "title": "A 130 ms pluck",
           "module": "env",
-          "why": "The filter contour (Moog’s word for an envelope) throws the filter open on each note and closes it quickly. That is the pluck.\n- AMOUNT OF CONTOUR 5: opens the filter a little over four octaves. How bright the front of each note is.\n- ATTACK TIME (filter env) 0 · 3 ms: instant.\n- DECAY TIME (filter env) 1.8 · 130 ms: the length of the bright part. It is the knob to turn while a pattern runs.\n- SUSTAIN LEVEL (filter env) 0\n- Listen for: each note starting bright and ending dull. Sweep DECAY while playing a fast pattern.",
+          "why": "The filter contour (Moog’s word for an envelope) throws the filter open on each note and closes it quickly. That is the pluck.\n- AMOUNT OF CONTOUR 5: opens the filter a little over four octaves. How bright the front of each note is.\n- ATTACK TIME (filter env) 0 · 3 ms: instant.\n- DECAY TIME (filter env) 1.8 · 130 ms: the length of the bright part. It is the knob to turn while a pattern runs.\n- SUSTAIN LEVEL (filter env) 0\n- Listen for: each note starting bright and ending dull. Sweep DECAY TIME while playing a fast pattern.",
           "set": {
             "filter.contour": 5,
             "fenv.attack": 0,
@@ -995,7 +995,7 @@
         {
           "title": "Identical note lengths",
           "module": "amp",
-          "why": "The loudness contour (Moog’s name for the VCA, or voltage-controlled amplifier, envelope) gives every note the same length, whatever the sequencer or your fingers send.\n- ATTACK TIME (loudness env) 0 · 3 ms: instant.\n- DECAY TIME (loudness env) 2.2 · 220 ms\n- SUSTAIN LEVEL (loudness env) 0: every note lasts about 220 ms. Shorter makes the pattern dry and clipped; longer and notes run into each other.\n- DECAY on: the Model D has no release knob, so this switch reuses DECAY as the release. Held or not, the note rings the same time.\n- VOLUME (out) 8.5: makes up for the short notes.\n- Listen for: at 126 bpm a sixteenth is 119 ms, so each note overlaps the next a little and the pattern sounds joined up.",
+          "why": "The loudness contour (Moog’s name for the VCA, or voltage-controlled amplifier, envelope) gives every note the same length, whatever the sequencer or your fingers send.\n- ATTACK TIME (loudness env) 0 · 3 ms: instant.\n- DECAY TIME (loudness env) 2.2 · 220 ms\n- SUSTAIN LEVEL (loudness env) 0: every note lasts about 220 ms. Shorter makes the pattern dry and clipped; longer and notes run into each other.\n- DECAY on: the Minimoog has no release knob, so this switch reuses DECAY TIME as the release. Held or not, the note rings the same time. The same switch sets the filter contour’s release.\n- VOLUME (out) 8.5: makes up for the short notes.\n- Listen for: at 126 bpm a sixteenth is 119 ms, so each note overlaps the next a little and the pattern sounds joined up.",
           "set": {
             "aenv.attack": 0,
             "aenv.decay": 2.2,
@@ -1112,7 +1112,7 @@
         {
           "title": "Notes that speak at once and stop cleanly",
           "module": "amp",
-          "why": "The loudness contour (Moog’s name for the VCA, or voltage-controlled amplifier, envelope) makes notes speak at once and stop cleanly, so fast counterpoint stays clear.\n- ATTACK TIME (loudness env) 0 · 3 ms: instant.\n- DECAY TIME (loudness env) 2.8 · 310 ms\n- SUSTAIN LEVEL (loudness env) 6: held notes keep some body after the first attack. At 0 it becomes a harpsichord-like pluck.\n- DECAY on: the Model D has no release knob, so this switch reuses DECAY as the release. A short fade, so fast notes do not run into each other.\n- Listen for: each note of a quick line standing apart from the next.",
+          "why": "The loudness contour (Moog’s name for the VCA, or voltage-controlled amplifier, envelope) makes notes speak at once and stop cleanly, so fast counterpoint stays clear.\n- ATTACK TIME (loudness env) 0 · 3 ms: instant.\n- DECAY TIME (loudness env) 2.8 · 310 ms\n- SUSTAIN LEVEL (loudness env) 6: held notes keep some body after the first attack. At 0 it becomes a harpsichord-like pluck.\n- DECAY on: the Minimoog has no release knob, so this switch reuses DECAY TIME as the release. A short fade, so fast notes do not run into each other. The same switch sets the filter contour’s release.\n- Listen for: each note of a quick line standing apart from the next.",
           "set": {
             "aenv.attack": 0,
             "aenv.decay": 2.8,
@@ -1152,7 +1152,7 @@
         },
         {
           "id": "fenv.decay",
-          "try": "Raise to 5 and set the contour ATTACK to 3",
+          "try": "Raise to 5 and set the contour ATTACK TIME to 3",
           "hear": "The front softens and each note swells a little: a bowed-string voice for slow movements."
         },
         {
@@ -1207,7 +1207,7 @@
         {
           "title": "Detune one up and one down",
           "module": "osc",
-          "why": "Tiny detuning is what makes this pad move. Each pair of oscillators drifts in and out of step at its own speed, and those slow cycles make the level rise and fall without any LFO. Osc 2 FREQUENCY 4 cents sharp. Osc 3 FREQUENCY −0.1 (6 cents flat)\n- Osc 2 frequency 0.04 · 0 st: the panel shows 0 because the offset is so small. Around the A below middle C, Oscillators 1 and 2 drift in and out of step about once every two seconds. Double the detune and the swell comes twice as often.\n- Osc 3 frequency −0.06 · -0.1 st: the other side of Oscillator 1, so the three slow cycles never line up for long.\n- Listen for: hold a note and listen to the level swell and sink in a pattern that takes a long time to repeat. Switch OSC 3 off in the mixer and the movement gets simpler and more regular.",
+          "why": "Tiny detuning is what makes this pad move. Each pair of oscillators drifts in and out of step at its own speed, and those slow cycles make the level rise and fall without any LFO. Osc 2 FREQUENCY 4 cents sharp. Osc 3 FREQUENCY −0.1 (6 cents flat)\n- Osc 2 frequency 0.04 · 0 st: the panel shows 0 because the offset is so small. Around the A below middle C, Oscillators 1 and 2 drift in and out of step about once every two seconds. Double the detune and the swell comes twice as often.\n- Osc 3 frequency −0.06 · -0.1 st: the other side of Oscillator 1, so the three slow cycles never line up for long.\n- Listen for: hold a note and listen to the level swell and sink in a pattern that takes a long time to repeat. Switch OSC. 3 off in the mixer and the movement gets simpler and more regular.",
           "set": {
             "osc2.freq": 0.04,
             "osc3.freq": -0.06
@@ -1231,7 +1231,7 @@
         {
           "title": "Fade in, long fade out",
           "module": "amp",
-          "why": "The loudness contour shapes volume over time, the job the VCA (voltage-controlled amplifier) envelope does on other synths. For a pad you want no edge at the start and a long tail.\n- ATTACK TIME (loudness env) 5 · 770 ms: the fade-in. At 0 the pad starts like an organ key; higher is slower still.\n- DECAY TIME (loudness env) 7.5 · 3.3 s\n- SUSTAIN LEVEL (loudness env) 10: held notes stay at full level, so the detune swells are what you hear moving.\n- DECAY on: the Model D has no release knob, so this switch makes DECAY the fade-out after you let go. Over three seconds here.\n- Listen for: play a chord progression one note at a time. Each note fades under the next, so the line blurs into a wash.",
+          "why": "The loudness contour shapes volume over time, the job the VCA (voltage-controlled amplifier) envelope does on other synths. For a pad you want no edge at the start and a long tail.\n- ATTACK TIME (loudness env) 5 · 770 ms: the fade-in. At 0 the pad starts like an organ key; higher is slower still.\n- DECAY TIME (loudness env) 7.5 · 3.3 s\n- SUSTAIN LEVEL (loudness env) 10: held notes stay at full level, so the detune swells are what you hear moving.\n- DECAY on: the Minimoog has no release knob, so this switch makes DECAY TIME the fade-out after you let go. Over three seconds here. The same switch sets the filter contour’s release.\n- Listen for: play a chord progression one note at a time. Each note fades under the next, so the line blurs into a wash.",
           "set": {
             "aenv.attack": 5,
             "aenv.decay": 7.5,
@@ -1252,9 +1252,9 @@
         {
           "title": "A short glide",
           "module": "glide",
-          "why": "GLIDE (portamento) makes the pitch slide between notes instead of jumping.\n- GLIDE (ctl) 3 · 270 ms / oct: short. The tail of the last note is still sounding when the next key goes down, and the glide carries it to the new pitch. At 0 the pitch jumps; turn it up and the slide becomes a feature rather than a join.\n- Listen for: play two notes in turn. The fading tail bends up or down into the new note rather than stopping, which makes the pad sound joined up.",
+          "why": "GLIDE (portamento) makes the pitch slide between notes instead of jumping.\n- GLIDE (ctl) 2.6 · 180 ms / oct: short. The tail of the last note is still sounding when the next key goes down, and the glide carries it to the new pitch. At 0 the pitch jumps; turn it up and the slide becomes a feature rather than a join.\n- Listen for: play two notes in turn. The fading tail bends up or down into the new note rather than stopping, which makes the pad sound joined up.",
           "set": {
-            "ctl.glide": 3
+            "ctl.glide": 2.6
           }
         }
       ],
@@ -1344,7 +1344,7 @@
         {
           "title": "Slow fade in and out",
           "module": "amp",
-          "why": "The loudness contour shapes volume over time, the job the VCA (voltage-controlled amplifier) envelope does on other synths. Both layers pass through the same amplifier, so they fade together.\n- ATTACK TIME (loudness env) 6 · 1.0 s: a one-second fade-in for the bass and the ringing tone.\n- DECAY TIME (loudness env) 8 · 5.0 s\n- SUSTAIN LEVEL (loudness env) 10: full level while held.\n- DECAY on: the Model D has no release knob, so this switch makes DECAY the fade-out after release. Five seconds here.\n- Listen for: let go of a key and count. Both the bass and the high tone die away together over about five seconds.",
+          "why": "The loudness contour shapes volume over time, the job the VCA (voltage-controlled amplifier) envelope does on other synths. Both layers pass through the same amplifier, so they fade together.\n- ATTACK TIME (loudness env) 6 · 1.0 s: a one-second fade-in for the bass and the ringing tone.\n- DECAY TIME (loudness env) 8 · 5.0 s\n- SUSTAIN LEVEL (loudness env) 10: full level while held.\n- DECAY on: the Minimoog has no release knob, so this switch makes DECAY TIME the fade-out after release. Five seconds here. The same switch sets the filter contour’s release.\n- Listen for: let go of a key and count. Both the bass and the high tone die away together over about five seconds.",
           "set": {
             "aenv.attack": 6,
             "aenv.decay": 8,
@@ -1355,9 +1355,9 @@
         {
           "title": "Slide between the low notes",
           "module": "glide",
-          "why": "GLIDE (portamento) makes the pitch slide between notes. Only the oscillators take pitch from the keyboard, so only they slide.\n- GLIDE (ctl) 6 · 2.2 s / oct: the low notes take most of a second to reach a new key. At 0 they would jump; higher and they drift even more slowly.\n- Listen for: change key while holding. The bass bends slowly to the new note while the filter tone stays exactly where it is, so the interval between them changes as you listen.",
+          "why": "GLIDE (portamento) makes the pitch slide between notes. Only the oscillators take pitch from the keyboard, so only they slide.\n- GLIDE (ctl) 4.2 · 740 ms / oct: the low notes take most of a second to reach a new key. At 0 they would jump; higher and they drift even more slowly.\n- Listen for: change key while holding. The bass bends slowly to the new note while the filter tone stays exactly where it is, so the interval between them changes as you listen.",
           "set": {
-            "ctl.glide": 6
+            "ctl.glide": 4.2
           }
         }
       ],
@@ -1447,7 +1447,7 @@
         {
           "title": "A fixed, low filter",
           "module": "filter",
-          "why": "The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. It is fixed in place, so notes further up the keyboard lose more. That is what makes the arpeggio fade as it climbs.\n- CUTOFF FREQUENCY −1 · 317 Hz: where the fading starts, just above middle C. Raise it and more of the arpeggio stays clear.\n- EMPHASIS 2: Moog’s name for resonance. It gives the low notes a rounded, slightly vocal start.\n- AMOUNT OF CONTOUR 2.5\n- Keyboard control 1 off: the cutoff does not follow the keys. Both on and every note is equally bright; only switch 2 on and the high notes still recede, but much less.\n- Keyboard control 2 off\n- ATTACK TIME (filter env) 0 · 3 ms\n- DECAY TIME (filter env) 3.5 · 460 ms\n- SUSTAIN LEVEL (filter env) 2: the filter envelope (Moog calls it a contour) opens the filter two octaves at the start of each note and closes it over about 450 ms. It is the only thing that lets the top notes through at all; DECAY sets how long they last.",
+          "why": "The VCF (voltage-controlled filter) is a low-pass ladder: it keeps the lows and cuts the highs. It is fixed in place, so notes further up the keyboard lose more. That is what makes the arpeggio fade as it climbs.\n- CUTOFF FREQUENCY −1 · 317 Hz: where the fading starts, just above middle C. Raise it and more of the arpeggio stays clear.\n- EMPHASIS 2: Moog’s name for resonance. It gives the low notes a rounded, slightly vocal start.\n- AMOUNT OF CONTOUR 2.5\n- Keyboard control 1 off: the cutoff does not follow the keys. Both on and every note is equally bright; only switch 2 on and the high notes still recede, but much less.\n- Keyboard control 2 off\n- ATTACK TIME (filter env) 0 · 3 ms\n- DECAY TIME (filter env) 3.5 · 460 ms\n- SUSTAIN LEVEL (filter env) 2: the filter envelope (Moog calls it a contour) opens the filter two octaves at the start of each note and closes it over about 450 ms. It is the only thing that lets the top notes through at all; DECAY TIME sets how long they last.",
           "set": {
             "filter.cutoff": -1,
             "filter.emphasis": 2,
@@ -1462,7 +1462,7 @@
         {
           "title": "Soft, short notes that ring a little",
           "module": "amp",
-          "why": "The loudness contour shapes volume, the job the VCA (voltage-controlled amplifier) envelope does on other synths. Short, soft notes that ring on a little.\n- ATTACK TIME (loudness env) 0.8 · 16 ms: takes the click off without softening the start.\n- DECAY TIME (loudness env) 5 · 770 ms\n- SUSTAIN LEVEL (loudness env) 0: every note fades by itself, even if held.\n- DECAY on: each note rings for about 800 ms, and for the same after release, since the Model D uses DECAY as its release.\n- Listen for: play the arpeggio up and down. Low notes are round and full; high notes shrink to short, faint pips. The line seems to move away as it rises and come back as it falls, with no control moving.",
+          "why": "The loudness contour shapes volume, the job the VCA (voltage-controlled amplifier) envelope does on other synths. Short, soft notes that ring on a little.\n- ATTACK TIME (loudness env) 0.8 · 16 ms: takes the click off without softening the start.\n- DECAY TIME (loudness env) 5 · 770 ms\n- SUSTAIN LEVEL (loudness env) 0: every note fades by itself, even if held.\n- DECAY on: each note rings for about 800 ms, and for the same after release, since the Minimoog uses DECAY TIME as its release. The same switch sets the filter contour’s release.\n- Listen for: play the arpeggio up and down. Low notes are round and full; high notes shrink to short, faint pips. The line seems to move away as it rises and come back as it falls, with no control moving.",
           "set": {
             "aenv.attack": 0.8,
             "aenv.decay": 5,
@@ -1550,7 +1550,7 @@
         {
           "title": "Round the front of the hit",
           "module": "amp",
-          "why": "The loudness contour shapes volume, the job the VCA (voltage-controlled amplifier) envelope does on other synths. It turns the hum into one knock per key press.\n- ATTACK TIME (loudness env) 0.6 · 11 ms: just off zero. At 0 you hear the start of the wave as a tick; here the hit is round.\n- DECAY TIME (loudness env) 2.8 · 310 ms\n- SUSTAIN LEVEL (loudness env) 0: the knock dies away by itself. Past about 4 it stops being percussion and becomes a short bass note.\n- DECAY on: the Model D uses DECAY as the release, so a short press rings just as long.\n- VOLUME (out) 8: a little above the start, for weight.\n- Listen for: flick ATTACK between 0 and 0.6 to hear the click come and go.",
+          "why": "The loudness contour shapes volume, the job the VCA (voltage-controlled amplifier) envelope does on other synths. It turns the hum into one knock per key press.\n- ATTACK TIME (loudness env) 0.6 · 11 ms: just off zero. At 0 you hear the start of the wave as a tick; here the hit is round.\n- DECAY TIME (loudness env) 2.8 · 310 ms\n- SUSTAIN LEVEL (loudness env) 0: the knock dies away by itself. Past about 4 it stops being percussion and becomes a short bass note.\n- DECAY on: the Minimoog uses DECAY TIME as the release, so a short press rings just as long. The same switch sets the filter contour’s release.\n- VOLUME (out) 8: a little above the start, for weight.\n- Listen for: flick ATTACK TIME between 0 and 0.6 to hear the click come and go.",
           "set": {
             "aenv.attack": 0.6,
             "aenv.decay": 2.8,
@@ -1636,7 +1636,7 @@
         {
           "title": "Cut it to a ping",
           "module": "amp",
-          "why": "The loudness contour shapes volume, the job the VCA (voltage-controlled amplifier) envelope does on other synths. The filter rings continuously underneath; this decides you hear only a moment of it.\n- ATTACK TIME (loudness env) 0 · 3 ms: instant, so the ping has a hard edge.\n- DECAY TIME (loudness env) 2.2 · 220 ms\n- SUSTAIN LEVEL (loudness env) 0: a short fall to silence. Short is glass; long turns it into a sine-wave bell.\n- DECAY on: the Model D uses DECAY as its release, so short and long key presses sound the same.\n- Listen for: a clean, high ping on each key. Sweep DECAY while playing to go from glass to bell.",
+          "why": "The loudness contour shapes volume, the job the VCA (voltage-controlled amplifier) envelope does on other synths. The filter rings continuously underneath; this decides you hear only a moment of it.\n- ATTACK TIME (loudness env) 0 · 3 ms: instant, so the ping has a hard edge.\n- DECAY TIME (loudness env) 2.2 · 220 ms\n- SUSTAIN LEVEL (loudness env) 0: a short fall to silence. Short is glass; long turns it into a sine-wave bell.\n- DECAY on: the Minimoog uses DECAY TIME as its release, so short and long key presses sound the same. The same switch sets the filter contour’s release.\n- Listen for: a clean, high ping on each key. Sweep DECAY TIME while playing to go from glass to bell.",
           "set": {
             "aenv.attack": 0,
             "aenv.decay": 2.2,
@@ -1732,7 +1732,7 @@
         {
           "title": "Make it as short as it goes",
           "module": "amp",
-          "why": "The loudness contour shapes volume, the job the VCA (voltage-controlled amplifier) envelope does on other synths. It makes the hit as short as it goes.\n- ATTACK TIME (loudness env) 0 · 3 ms: instant.\n- DECAY TIME (loudness env) 1.5 · 70 ms\n- SUSTAIN LEVEL (loudness env) 0: the shortest useful length. Past about 2 it stops being a tick and becomes a short shaker.\n- DECAY on: the Model D uses DECAY as its release, so a held key gives the same tick.\n- VOLUME (out) 10: the tick is short, so it needs level.\n- Listen for: a dry wooden tick. Sweep DECAY from 1 to 3 to hear it turn into a shaker.",
+          "why": "The loudness contour shapes volume, the job the VCA (voltage-controlled amplifier) envelope does on other synths. It makes the hit as short as it goes.\n- ATTACK TIME (loudness env) 0 · 3 ms: instant.\n- DECAY TIME (loudness env) 1.5 · 70 ms\n- SUSTAIN LEVEL (loudness env) 0: the shortest useful length. Past about 2 it stops being a tick and becomes a short shaker.\n- DECAY on: the Minimoog uses DECAY TIME as its release, so a held key gives the same tick. The same switch sets the filter contour’s release.\n- VOLUME (out) 10: the tick is short, so it needs level.\n- Listen for: a dry wooden tick. Sweep DECAY TIME from 1 to 3 to hear it turn into a shaker.",
           "set": {
             "aenv.attack": 0,
             "aenv.decay": 1.5,
@@ -1834,7 +1834,7 @@
         {
           "title": "Short and hard",
           "module": "amp",
-          "why": "The loudness contour shapes volume, the job the VCA (voltage-controlled amplifier) envelope does on other synths. It turns the cluster into a hit.\n- ATTACK TIME (loudness env) 0 · 3 ms: instant.\n- DECAY TIME (loudness env) 2.6 · 280 ms\n- SUSTAIN LEVEL (loudness env) 0: the level falls to nothing even while held. Holding a key gives you nothing extra: this is a hit, not a note.\n- DECAY on: the Model D uses DECAY as its release too.\n- VOLUME (out) 7: the starting level.\n- Listen for: a short metallic strike on every key.",
+          "why": "The loudness contour shapes volume, the job the VCA (voltage-controlled amplifier) envelope does on other synths. It turns the cluster into a hit.\n- ATTACK TIME (loudness env) 0 · 3 ms: instant.\n- DECAY TIME (loudness env) 2.6 · 280 ms\n- SUSTAIN LEVEL (loudness env) 0: the level falls to nothing even while held. Holding a key gives you nothing extra: this is a hit, not a note.\n- DECAY on: the Minimoog uses DECAY TIME as its release too. The same switch sets the filter contour’s release.\n- VOLUME (out) 7: the starting level.\n- Listen for: a short metallic strike on every key.",
           "set": {
             "aenv.attack": 0,
             "aenv.decay": 2.6,
@@ -1926,7 +1926,7 @@
         {
           "title": "Strike and ring",
           "module": "amp",
-          "why": "The loudness contour shapes volume, the job the VCA (voltage-controlled amplifier) envelope does on other synths. It strikes the chime and lets it ring.\n- ATTACK TIME (loudness env) 0 · 3 ms: instant, like a mallet.\n- DECAY TIME (loudness env) 6.8 · 1.9 s\n- SUSTAIN LEVEL (loudness env) 0: each note rings for about two seconds and dies away, even if held.\n- DECAY on: the Model D has no release knob, so this switch makes DECAY the release. Letting go does not cut it short.\n- Listen for: sweep DECAY from 3 to 8 to go from a short tink to a long ring.",
+          "why": "The loudness contour shapes volume, the job the VCA (voltage-controlled amplifier) envelope does on other synths. It strikes the chime and lets it ring.\n- ATTACK TIME (loudness env) 0 · 3 ms: instant, like a mallet.\n- DECAY TIME (loudness env) 6.8 · 1.9 s\n- SUSTAIN LEVEL (loudness env) 0: each note rings for about two seconds and dies away, even if held.\n- DECAY on: the Minimoog has no release knob, so this switch makes DECAY TIME the release. Letting go does not cut it short. The same switch sets the filter contour’s release.\n- Listen for: sweep DECAY TIME from 3 to 8 to go from a short tink to a long ring.",
           "set": {
             "aenv.attack": 0,
             "aenv.decay": 6.8,
@@ -2258,9 +2258,9 @@
         {
           "title": "Meend and sustain",
           "module": "glide",
-          "why": "Sitar players pull the string sideways to slide between notes.\n- GLIDE (ctl) 3.5 · 430 ms / oct: a slow, expressive slide.\n- ATTACK TIME (loudness env) 0 · 3 ms\n- DECAY TIME (loudness env) 6 · 1.0 s\n- SUSTAIN LEVEL (loudness env) 6: the string rings and fades slowly.\n- Listen for: notes that bend into each other.",
+          "why": "Sitar players pull the string sideways to slide between notes.\n- GLIDE (ctl) 2.9 · 240 ms / oct: a slow, expressive slide.\n- ATTACK TIME (loudness env) 0 · 3 ms\n- DECAY TIME (loudness env) 6 · 1.0 s\n- SUSTAIN LEVEL (loudness env) 6: the string rings and fades slowly.\n- Listen for: notes that bend into each other.",
           "set": {
-            "ctl.glide": 3.5,
+            "ctl.glide": 2.9,
             "aenv.attack": 0,
             "aenv.decay": 6,
             "aenv.sustain": 6
@@ -2339,9 +2339,9 @@
         {
           "title": "A short glide",
           "module": "glide",
-          "why": "Just enough glide to slur fast runs.\n- GLIDE (ctl) 1.5 · 34 ms / oct: a quick slide.\n- ATTACK TIME (loudness env) 0 · 3 ms\n- DECAY TIME (loudness env) 3 · 350 ms\n- SUSTAIN LEVEL (loudness env) 10: instant on, short release.\n- Listen for: notes that slur into each other in fast runs.",
+          "why": "Just enough glide to slur fast runs.\n- GLIDE (ctl) 1.7 · 49 ms / oct: a quick slide.\n- ATTACK TIME (loudness env) 0 · 3 ms\n- DECAY TIME (loudness env) 3 · 350 ms\n- SUSTAIN LEVEL (loudness env) 10: instant on, short release.\n- Listen for: notes that slur into each other in fast runs.",
           "set": {
-            "ctl.glide": 1.5,
+            "ctl.glide": 1.7,
             "aenv.attack": 0,
             "aenv.decay": 3,
             "aenv.sustain": 10
@@ -2669,9 +2669,9 @@
         {
           "title": "The slide",
           "module": "glide",
-          "why": "A trombone slides between notes.\n- GLIDE (ctl) 3 · 270 ms / oct: a smooth slide.\n- ATTACK TIME (loudness env) 1.5 · 70 ms\n- DECAY TIME (loudness env) 4 · 600 ms\n- SUSTAIN LEVEL (loudness env) 10: a soft start.\n- Listen for: notes smearing into each other.",
+          "why": "A trombone slides between notes.\n- GLIDE (ctl) 2.6 · 180 ms / oct: a smooth slide.\n- ATTACK TIME (loudness env) 1.5 · 70 ms\n- DECAY TIME (loudness env) 4 · 600 ms\n- SUSTAIN LEVEL (loudness env) 10: a soft start.\n- Listen for: notes smearing into each other.",
           "set": {
-            "ctl.glide": 3,
+            "ctl.glide": 2.6,
             "aenv.attack": 1.5,
             "aenv.decay": 4,
             "aenv.sustain": 10
@@ -2784,7 +2784,7 @@
       "tags": ["keys", "french", "folk", "2000s"],
       "level": 2,
       "blurb": "A wobbly, shimmering accordion with three reeds tuned slightly apart.",
-      "how": "A musette accordion has three reeds per note: one in tune, one a little sharp and one a little flat. They beat against each other and make the warbling Paris café sound. All three Model D oscillators do exactly that, with OSC. 3 CONTROL on so the third plays the keys.",
+      "how": "A musette accordion has three reeds per note: one in tune, one a little sharp and one a little flat. They beat against each other and make the warbling Paris café sound. All three Minimoog oscillators do exactly that, with OSC. 3 CONTROL on so the third plays the keys.",
       "phrase": {
         "bpm": 150,
         "loop": true,
@@ -3640,7 +3640,7 @@
         {
           "title": "Backwards loudness",
           "module": "amp",
-          "why": "A slow attack, and no tail.\n- ATTACK TIME (loudness env) 5 · 770 ms\n- DECAY TIME (loudness env) 4 · 600 ms: stops dead on release.\n- SUSTAIN LEVEL (loudness env) 10\n- DECAY off: a swell of about three-quarters of a second.\n- Listen for: notes that suck in and cut off.",
+          "why": "A slow attack, and no tail.\n- ATTACK TIME (loudness env) 5 · 770 ms\n- DECAY TIME (loudness env) 4 · 600 ms: stops dead on release.\n- SUSTAIN LEVEL (loudness env) 10\n- DECAY off: a swell of about three-quarters of a second. The same switch sets the filter contour’s release.\n- Listen for: notes that suck in and cut off.",
           "set": {
             "aenv.attack": 5,
             "aenv.decay": 4,
@@ -4022,9 +4022,9 @@
         {
           "title": "Slides",
           "module": "glide",
-          "why": "Fretless slides.\n- GLIDE (ctl) 2.5 · 160 ms / oct: smooth slides.\n- ATTACK TIME (loudness env) 0 · 3 ms\n- DECAY TIME (loudness env) 6 · 1.0 s\n- SUSTAIN LEVEL (loudness env) 7: a long sustain.\n- Listen for: notes sliding and singing.",
+          "why": "Fretless slides.\n- GLIDE (ctl) 2.3 · 120 ms / oct: smooth slides.\n- ATTACK TIME (loudness env) 0 · 3 ms\n- DECAY TIME (loudness env) 6 · 1.0 s\n- SUSTAIN LEVEL (loudness env) 7: a long sustain.\n- Listen for: notes sliding and singing.",
           "set": {
-            "ctl.glide": 2.5,
+            "ctl.glide": 2.3,
             "aenv.attack": 0,
             "aenv.decay": 6,
             "aenv.sustain": 7

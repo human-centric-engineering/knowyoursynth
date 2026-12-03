@@ -89,6 +89,11 @@ describe('portProblem', () => {
     });
     expect(portProblem(s)).toBeNull();
   });
+
+  it('ignores context on a dropped control, which goes with it too', () => {
+    const s = sound({ context: { 'mod.depth': 'MOD DEPTH stays at 0.' } });
+    expect(portProblem(s)).toBeNull();
+  });
 });
 
 describe('portModelD', () => {
@@ -122,7 +127,10 @@ describe('portModelD', () => {
       }),
     ]);
     expect(out.steps[0].set).toEqual({ 'env.decay': true, 'aenv.decay': 3 });
-    expect(out.steps[0].notes).toEqual({ 'env.decay': 'rings on' });
+    // the Minimoog's one switch also sets the filter contour's release, which the Model D's LOUD DECAY did not
+    expect(out.steps[0].notes).toEqual({
+      'env.decay': 'rings on The same switch sets the filter contour’s release.',
+    });
     expect(out.context).toEqual({ 'env.decay': 'the release' });
     expect(out.tweaks).toEqual([{ id: 'env.decay', try: 'Switch it off', hear: 'Stops dead' }]);
   });
@@ -147,5 +155,39 @@ describe('portModelD', () => {
       'Set MODULATION MIX, OSC. 3 CONTROL and EXTERNAL INPUT VOLUME, then MAIN OUTPUT; MAIN OUTPUT stays.'
     );
     expect(out.steps[0].listen).toBe('MODULATION MIX moves it.');
+  });
+
+  it('names the contour knobs as the Minimoog prints them, keeping DECAY where it is the switch', () => {
+    const [out] = portModelD([
+      sound({
+        how: 'Sweep DECAY, raise SUSTAIN and flick ATTACK. DECAY on: it rings. DECAY off: it stops. The DECAY switch.',
+      }),
+    ]);
+    expect(out.how).toBe(
+      'Sweep DECAY TIME, raise SUSTAIN LEVEL and flick ATTACK TIME. DECAY on: it rings. DECAY off: it stops. The DECAY switch.'
+    );
+  });
+
+  it('says the Minimoog where the Model D was named, and OSC. 3 for OSC 3, in the name and ref too', () => {
+    const [out] = portModelD([
+      sound({
+        name: 'OSC 3 Drone',
+        ref: 'The Model D at full tilt',
+        how: 'All three Model D oscillators; the Model D’s filter. Switch OSC 3 off.',
+      }),
+    ]);
+    expect(out.name).toBe('OSC. 3 Drone');
+    expect(out.ref).toBe('The Minimoog at full tilt');
+    expect(out.how).toBe(
+      'All three Minimoog oscillators; the Minimoog’s filter. Switch OSC. 3 off.'
+    );
+  });
+
+  it('turns GLIDE to give the Model D’s glide time on the Minimoog’s curve', () => {
+    const [out] = portModelD([
+      sound({ steps: [step({ set: { 'ctl.glide': 6 } }), step({ set: { 'ctl.glide': 0 } })] }),
+    ]);
+    // the Model D's 6 is 0.72 s ((6/10)^2 * 2); the Minimoog's cubed curve ((v/10)^3 * 10) gives that near 4.2
+    expect(out.steps.map((st) => st.set?.['ctl.glide'])).toEqual([4.2, 0]);
   });
 });

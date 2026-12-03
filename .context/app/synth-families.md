@@ -292,6 +292,9 @@ sound moved from its own member's Default patch.
   and the result is checked against the member with `validatePreset`. A sound that fails that check is
   left out and logged (`a sibling sound fails validation once carried`). If the sibling sounds cannot
   be read at all, the synth is still served, with its own sounds only, and a warning is logged.
+- **A sound the member already serves under the same slug is left out.** That is the member's own port
+  of it (the Minimoog Model D's library is ported from the Model D's, t-386), so listing it again under
+  **From other versions** would show the same lesson twice.
 - **The panel comes across, the lesson does not.** A lesson's steps name the controls of the member it
   was written for, so the carried sound has **one step**. That step lands the panel just as the
   toggle's carry does: the translated values over the member's Default patch, and the carried cables

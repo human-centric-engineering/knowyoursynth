@@ -548,10 +548,13 @@ export async function getSynthDetail(id: string): Promise<SynthDetail | null> {
   }
 
   const instruments = bankInstruments.map(({ instrument: { id, name } }) => ({ id, name }));
+  // A sibling's sound this synth already serves under the same slug is its own port of that sound (t-386): listing it
+  // again under "From other versions" would show the same lesson twice.
+  const own = new Set(sounds.map((s) => s.id));
   return {
     synth,
     sounds,
-    siblingSounds,
+    siblingSounds: siblingSounds.filter((s) => !own.has(s.id)),
     lineage,
     notes,
     links,
