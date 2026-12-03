@@ -56,7 +56,7 @@ const pulse = (pw: number) => ({ 'mixer.vco1_src': 'pulse', 'vco1.pw': pw });
 const LINKS: MapLinks = {
   wave: {
     control: 'mixer.vco1_src',
-    near: 1.5,
+    near: 1.7,
     options: {
       saw: { 'mixer.vco1_src': 'saw' },
       sq: pulse(0),

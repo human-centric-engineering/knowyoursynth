@@ -153,7 +153,7 @@ export function PartTwo({ kit }: { kit: LessonKit }) {
             </p>
             <div className="ctl">
               {noSwitch ? (
-                <Missing label={copy.labels.toFilter} why={noSwitch} />
+                <Missing label="Filter modulation switch" why={noSwitch} />
               ) : (
                 <div>
                   <Toggle on={s.lfoToFilter} onClick={() => set({ lfoToFilter: !s.lfoToFilter })}>

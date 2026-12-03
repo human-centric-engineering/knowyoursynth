@@ -48,9 +48,10 @@ export interface OptionLink<T extends string> {
   control: string;
   options: Partial<Record<T, ControlValues>>;
   /**
-   * How far a turning control may sit from an option's value and still read as that option: less than half the gap
-   * to the next one, so a slider moved by hand reads as the nearest (the ODYSSEY's FREQUENCY COARSE, a pulse width).
-   * Left out, values must match exactly.
+   * How far a turning control may sit from an option's value and still read as that option: just under half the gap
+   * to the next one, so a slider moved by hand between two options reads as the nearer (the ODYSSEY's FREQUENCY
+   * COARSE, a pulse width). Past the outermost option it reads as none, and the drawings keep what they had. Left
+   * out, values must match exactly.
    */
   near?: number;
 }

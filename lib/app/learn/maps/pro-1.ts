@@ -55,7 +55,7 @@ const QUIET = {
 const LINKS: MapLinks = {
   wave: {
     control: 'oscB.saw',
-    near: 0.8,
+    near: 0.84,
     options: {
       tri: waveB(false, true),
       saw: waveB(true, false),
