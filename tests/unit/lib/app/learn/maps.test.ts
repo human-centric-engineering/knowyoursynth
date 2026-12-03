@@ -47,6 +47,8 @@ describe('every lesson map', () => {
       cat: 'Octave',
       'wasp-deluxe': 'EDP',
       polivoks: 'Formanta',
+      neutron: 'Behringer',
+      k2: 'Korg',
     });
   });
 

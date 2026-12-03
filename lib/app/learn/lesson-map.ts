@@ -357,6 +357,15 @@ export function absentWhy(map: LessonMap, key: SettingKey): string | null {
   return map.absent?.[key]?.why ?? null;
 }
 
+/**
+ * Whether the lesson can take the oscillator out on this synth, by its level or by a switch into the mixer. The
+ * Neutron can do neither from its panel (OSC MIX only crossfades its two oscillators; a cable into VCF IN is the way),
+ * so the lesson does not offer the buttons that need it: "Make wind from noise" and the filter's own voice.
+ */
+export function canSilenceOsc(map: LessonMap): boolean {
+  return !map.absent?.oscLevel || map.more.oscOn !== undefined;
+}
+
 const ids = (link: { control: string } | undefined): string[] => (link ? [link.control] : []);
 
 /** The controls one setting stands for, the one it is turned on first; none for one the synth lacks. */
