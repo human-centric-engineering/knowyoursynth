@@ -59,6 +59,8 @@ export interface LessonSynth {
 /** What a part's chapters draw from and act on: the lesson's settings off the panel, and the ways to change them. */
 export interface LessonKit {
   map: LessonMap;
+  /** The synth's name alone, as its notes say "On the Model D". */
+  name: string;
   synthName: string;
   words: MakerWords | null;
   /** The lesson's settings, read off the panel. */
@@ -192,6 +194,7 @@ export function LessonPage({ part, synth, synths, onPick, map }: LessonPageProps
 
   const kit: LessonKit = {
     map,
+    name: synth.name,
     synthName,
     words: wordsFor(synth.id, synth.maker),
     s,

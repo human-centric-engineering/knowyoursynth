@@ -45,7 +45,7 @@ import {
  * notes, its names for the controls and what it lacks, is its lesson map's (`map.copy`, `map.absent`; t-378).
  */
 export function PartOne({ kit }: { kit: LessonKit }) {
-  const { map, synthName, words, s, values, ready, set, crop, show, load, loaded } = kit;
+  const { map, name, synthName, words, s, values, ready, set, crop, show, load, loaded } = kit;
   const [envTab, setEnvTab] = useState<'filter' | 'loud'>('filter');
   const fe = filterEnvelope(s);
   const ae = loudEnvelope(s);
@@ -135,7 +135,7 @@ export function PartOne({ kit }: { kit: LessonKit }) {
               </li>
             </ul>
             <div className="note">
-              <span className="kys-label">On the {synthName}</span>
+              <span className="kys-label">On the {name}</span>
               {copy.osc}
             </div>
           </div>
@@ -153,7 +153,7 @@ export function PartOne({ kit }: { kit: LessonKit }) {
               <div>
                 <span className="kys-label">Waveform</span>
                 <div className="seg">
-                  {WAVE_SHAPES.map((w) => (
+                  {WAVE_SHAPES.filter((w) => map.wave.options[w]).map((w) => (
                     <button
                       key={w}
                       type="button"
@@ -169,7 +169,7 @@ export function PartOne({ kit }: { kit: LessonKit }) {
               <div>
                 <span className="kys-label">Range</span>
                 <div className="seg">
-                  {RANGES.map((r) => (
+                  {RANGES.filter((r) => map.range.options[r]).map((r) => (
                     <button
                       key={r}
                       type="button"
@@ -278,7 +278,7 @@ export function PartOne({ kit }: { kit: LessonKit }) {
               </li>
             </ul>
             <div className="note">
-              <span className="kys-label">On the {synthName}</span>
+              <span className="kys-label">On the {name}</span>
               {copy.env}
             </div>
           </div>
@@ -496,10 +496,12 @@ export function PartOne({ kit }: { kit: LessonKit }) {
                       <span>{copy.labels.envAmount}</span>
                       <b>{p.amount}</b>
                     </li>
-                    <li>
-                      <span>Release</span>
-                      <b>{p.loudRelease ? 'on' : 'off'}</b>
-                    </li>
+                    {!loudRelease && (
+                      <li>
+                        <span>Release</span>
+                        <b>{p.loudRelease ? 'on' : 'off'}</b>
+                      </li>
+                    )}
                   </ul>
                   <div className="acts">
                     <button

@@ -22,12 +22,11 @@ import { absentWhy } from '@/lib/app/learn/lesson-map';
  * to make, so that button is not offered.
  */
 export function PartTwo({ kit }: { kit: LessonKit }) {
-  const { map, synthName, words, s, ready, set, crop, apply } = kit;
+  const { map, name, synthName, words, s, ready, set, crop, apply } = kit;
   const { copy } = map;
   const rate = lfoHz(s.lfoRate);
   const noNoise = absentWhy(map, 'noise');
   const noSwitch = absentWhy(map, 'lfoToFilter');
-  const noTracking = absentWhy(map, 'keyTrack');
 
   return (
     <>
@@ -66,7 +65,7 @@ export function PartTwo({ kit }: { kit: LessonKit }) {
               </li>
             </ul>
             <div className="note">
-              <span className="kys-label">On the {synthName}</span>
+              <span className="kys-label">On the {name}</span>
               {copy.mixer}
             </div>
           </div>
@@ -140,7 +139,7 @@ export function PartTwo({ kit }: { kit: LessonKit }) {
               </li>
             </ul>
             <div className="note">
-              <span className="kys-label">On the {synthName}</span>
+              <span className="kys-label">On the {name}</span>
               {copy.lfo}
             </div>
           </div>
@@ -203,9 +202,9 @@ export function PartTwo({ kit }: { kit: LessonKit }) {
               <h2>The filter&apos;s own voice</h2>
             </div>
             <p className="say">
-              Turn Emphasis right up and the filter rings at its cutoff, with a pitch of its own.
-              It&apos;s been riding on top of the oscillator all along. Take the oscillator away and
-              that ring is all that&apos;s left.
+              Turn {copy.labels.emphasis} right up and the filter rings at its cutoff, with a pitch
+              of its own. It&apos;s been riding on top of the oscillator all along. Take the
+              oscillator away and that ring is all that&apos;s left.
             </p>
             <div className="warn">
               <b>Start quiet.</b> A ringing filter can be far louder than the sound you came from,
@@ -218,7 +217,6 @@ export function PartTwo({ kit }: { kit: LessonKit }) {
                 <li key={step}>{step}</li>
               ))}
             </ol>
-            {noTracking && <Missing label="Key tracking" why={noTracking} />}
             <div className="acts">
               <button type="button" className="play" disabled={!ready} onClick={() => apply(SING)}>
                 Try it

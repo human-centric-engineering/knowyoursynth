@@ -375,8 +375,9 @@ export function controlsFor(map: LessonMap, keys: readonly SettingKey[]): string
 }
 
 /**
- * A map's `base` from its links: `quiet` (one oscillator heard, nothing moving) with the lesson's start written over it,
- * so the panel reads back as the lesson's start.
+ * A map's `base` from its links: `quiet` (one oscillator heard, nothing moving) with the lesson's start written over it.
+ * It reads back as the lesson's start except where the synth cannot hold it: what `absent` fixes, and two settings on
+ * one control (the SH-09's one envelope takes the loudness's values, written last).
  */
 export function lessonStart(links: MapLinks, quiet: ControlValues): ControlValues {
   return { ...quiet, ...toPanel(links, DEFAULT_SETTINGS) };

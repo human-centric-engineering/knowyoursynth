@@ -87,8 +87,8 @@ no definition, so the drawings render on the server.
   the control "Show me" lights first. On the Model D that is one selector's option (`selector()`
   builds it); on the Pro-1 a wave is three switches and a pulse width, on the ODYSSEY an octave
   is a place on the FREQUENCY COARSE slider. A button reads as pressed only while every one of
-  its values is on the panel (`optionOn`). A value the synth lacks is left out: the lesson button
-  does nothing on the panel, and a panel setting the lesson does not draw (the Model D's LO, a
+  its values is on the panel (`optionOn`). A value the synth lacks is left out, and so is its
+  button: the SH-09 offers no triangle, the Pro-1 no 2'. A panel setting the lesson does not draw (the Model D's LO, a
   slider moved off an octave's place) keeps the drawings where they were.
 - **`knobs`**: each knob setting's control and the control's values at the lesson's two ends
   (`at`). A knob running the other way gives them reversed.
@@ -113,7 +113,8 @@ no definition, so the drawings render on the server.
   with no noise source offers no "Make wind from noise".
 - **`base`**: the panel the lesson starts from: one oscillator heard, nothing moving, the lesson's
   start. The new maps build it with `lessonStart(links, quiet)`, so it reads back as the
-  lesson's start but for what `absent` fixes. **`sounds`**: each of the five sounds as panel
+  lesson's start but for what `absent` fixes and settings that share a control (the SH-09's
+  one envelope reads as the loudness's start). **`sounds`**: each of the five sounds as panel
   values over `base`.
 - **`crops`**: each chapter's close-up (`PART_ONE_CROPS`, then `PART_TWO_CROPS`), as the panel areas it shows (`areas`) and, when it shows
   only part of them, the `rect`, with the settings it rings and its caption.

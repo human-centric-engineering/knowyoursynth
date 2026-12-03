@@ -98,6 +98,10 @@ describe('Part 1 on the ODYSSEY', () => {
     expect(screen.getByText('VCA and AR', { selector: 'i' })).toBeInTheDocument();
     expect(screen.queryByText(/Model D/)).not.toBeInTheDocument();
     expect(screen.getByText(odysseyMap.copy.octave)).toBeInTheDocument();
+    // Its notes name it as the Model D's do, by name alone.
+    expect(screen.getAllByText('On the ODYSSEY').length).toBeGreaterThan(0);
+    // An AR always fades, so the sound cards do not claim a release switch either way.
+    expect(screen.queryByText('Release', { selector: 'li span' })).not.toBeInTheDocument();
   });
 
   it('sets an octave on the FREQUENCY COARSE slider and a pulse as two controls, and reads both back pressed', async () => {
@@ -115,13 +119,10 @@ describe('Part 1 on the ODYSSEY', () => {
       'aria-pressed',
       'true'
     );
-    // The ODYSSEY has no triangle: its button sets nothing and never reads as pressed.
-    await user.click(screen.getByRole('button', { name: /Triangle/ }));
-    expect(panel('mixer.vco1_src')).toBe('pulse');
-    expect(screen.getByRole('button', { name: /Triangle/ })).toHaveAttribute(
-      'aria-pressed',
-      'false'
-    );
+    // The ODYSSEY has no triangle or shark tooth, so the lesson offers neither.
+    expect(screen.queryByRole('button', { name: /Triangle/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Shark tooth/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: "2'" })).toBeInTheDocument();
   });
 
   it('says what the AR does instead of a sustain and a release switch, and its Decay turns the AR’s RELEASE', async () => {
@@ -169,7 +170,7 @@ describe('Part 2 on the SH-09', () => {
     expect(screen.queryByText('Filter modulation is off: the line stays put')).toBeNull();
   });
 
-  it('walks the filter’s own voice in the SH-09’s steps, and says its cutoff always tracks the keys', async () => {
+  it('walks the filter’s own voice in the SH-09’s steps and words', async () => {
     await renderSh09();
     const steps = screen.getByText(sh09Map.copy.voice[0]).closest('ol');
     if (!steps) throw new Error('no steps');
@@ -178,7 +179,9 @@ describe('Part 2 on the SH-09', () => {
         .getAllByRole('listitem')
         .map((li) => li.textContent)
     ).toEqual(sh09Map.copy.voice);
-    expect(screen.getByText(sh09Map.absent?.keyTrack?.why ?? '-')).toBeInTheDocument();
+    // The steps say it already; the absent note is not repeated under them.
+    expect(screen.queryByText(sh09Map.absent?.keyTrack?.why ?? '-')).not.toBeInTheDocument();
+    expect(screen.getByText(/Turn Resonance right up/)).toBeInTheDocument();
     expect(screen.getByText(sh09Map.copy.lfo)).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'More Roland words' })).toBeInTheDocument();
   });

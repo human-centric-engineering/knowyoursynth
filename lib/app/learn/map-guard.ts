@@ -163,5 +163,6 @@ export function mapProblems(map: LessonMap, def: SynthDef, maker: string): strin
   }
 
   if (!wordsFor(def.id, maker)) problems.push(`the lesson has no maker's words for ${maker}`);
-  return problems;
+  // A control named by several links (an option set's control and its options) is reported once.
+  return [...new Set(problems)];
 }

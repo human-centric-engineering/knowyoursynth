@@ -174,6 +174,17 @@ describe('the guard', () => {
     );
   });
 
+  it('reports a control the synth lacks once, however many links name it', () => {
+    const problems = broken((m) => ({
+      ...m,
+      wave: {
+        control: 'osc1.wav',
+        options: { saw: { 'osc1.wav': 'saw' }, sq: { 'osc1.wav': 'sq' } },
+      },
+    }));
+    expect(problems.filter((p) => p === 'wave: model-d has no control osc1.wav')).toHaveLength(1);
+  });
+
   it('fails a wave or octave whose options never set its own control, or name a control the synth lacks', () => {
     expect(
       broken((m) => ({
