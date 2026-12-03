@@ -1,7 +1,9 @@
 import type { LessonMap } from '@/lib/app/learn/lesson-map';
 import { catMap } from '@/lib/app/learn/maps/cat';
+import { k2Map } from '@/lib/app/learn/maps/k2';
 import { modelDMap } from '@/lib/app/learn/maps/model-d';
 import { ms5Map } from '@/lib/app/learn/maps/ms-5';
+import { neutronMap } from '@/lib/app/learn/maps/neutron';
 import { odysseyMap } from '@/lib/app/learn/maps/odyssey';
 import { polivoksMap } from '@/lib/app/learn/maps/polivoks';
 import { pro1Map } from '@/lib/app/learn/maps/pro-1';
@@ -24,6 +26,8 @@ export const LESSON_MAPS: readonly LessonMap[] = [
   catMap,
   waspDeluxeMap,
   polivoksMap,
+  neutronMap,
+  k2Map,
 ];
 
 /** The synth the lesson opens on. */

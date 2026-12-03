@@ -11,6 +11,7 @@ import { DEFAULT_SETTINGS } from '@/lib/app/learn/lesson';
 import {
   absentWhy,
   areasRect,
+  canSilenceOsc,
   controlsFor,
   cropRect,
   envelopeTitle,
@@ -24,7 +25,9 @@ import {
   type LessonMap,
 } from '@/lib/app/learn/lesson-map';
 import { catMap } from '@/lib/app/learn/maps/cat';
+import { k2Map } from '@/lib/app/learn/maps/k2';
 import { modelDMap } from '@/lib/app/learn/maps/model-d';
+import { neutronMap } from '@/lib/app/learn/maps/neutron';
 import { odysseyMap } from '@/lib/app/learn/maps/odyssey';
 import { pro1Map } from '@/lib/app/learn/maps/pro-1';
 import { sh09Map } from '@/lib/app/learn/maps/sh-09';
@@ -286,10 +289,57 @@ describe('an idea a synth lacks (t-378)', () => {
     expect(controlsFor(catMap, ['oscLevel'])).toEqual(['vcf.vco1Audio']);
   });
 
+  it('leaves the oscillator alone on a synth with neither a level nor a switch for it (t-381)', () => {
+    // The Neutron's OSC MIX crossfades its two oscillators: there is nothing that takes OSC 1 out.
+    expect(toPanel(neutronMap, { oscLevel: 0 })).toEqual({});
+    expect(fromPanel(neutronMap, neutronMap.base).oscLevel).toBe(DEFAULT_SETTINGS.oscLevel);
+    expect(controlsFor(neutronMap, ['oscLevel'])).toEqual([]);
+    expect(canSilenceOsc(neutronMap)).toBe(false);
+    // A level (the Model D) or a switch with no level (the CAT) can.
+    expect(canSilenceOsc(modelDMap)).toBe(true);
+    expect(canSilenceOsc(catMap)).toBe(true);
+  });
+
+  it('reads a wave off a morphing SHAPE knob, a pulse as SHAPE and WIDTH together (t-381)', () => {
+    expect(toPanel(neutronMap, { wave: 'wide' })).toEqual({ 'osc1.shape': 1, 'osc1.width': 2.8 });
+    const at = (shape: number, width = 5) =>
+      fromPanel(neutronMap, { ...neutronMap.base, 'osc1.shape': shape, 'osc1.width': width }).wave;
+    expect(at(2.3)).toBe('saw');
+    expect(at(2.6)).toBe('tri');
+    expect(at(2.5)).toBe('saw'); // halfway between, near neither: keeps the last wave it could show
+    expect(at(1, 1.2)).toBe('narrow');
+    // WIDTH's pulses sit about 2 apart, so a width set by hand between them reads as the nearer.
+    expect(at(1, 4.2)).toBe('sq');
+    expect(at(1, 2)).toBe('wide');
+    expect(at(4)).toBe('saw'); // the sine is not one of the lesson's waves
+  });
+
+  it('reads the LFO as on the filter by its depth alone where no switch routes it, whatever its wave (t-381)', () => {
+    const neutron = (shape: number) =>
+      fromPanel(neutronMap, { ...neutronMap.base, 'vcf.modDepth': 5, 'lfo.shape': shape })
+        .lfoToFilter;
+    expect([neutron(1), neutron(0), neutron(1.1)]).toEqual([true, true, true]);
+    const k2 = fromPanel(k2Map, { ...k2Map.base, 'lpmod.mg': 5, 'mg.wave': 3 });
+    expect(k2.lfoToFilter).toBe(true);
+    expect(fromPanel(k2Map, { ...k2Map.base, 'lpmod.mg': 0 }).lfoToFilter).toBe(false);
+  });
+
   it('turns one envelope from both of the lesson’s on a synth with one', () => {
     expect(toPanel(sh09Map, { filterAttack: 3 })).toEqual({ 'env.attack': 3 });
     const s = fromPanel(sh09Map, { ...sh09Map.base, 'env.attack': 3 });
     expect([s.filterAttack, s.loudAttack]).toEqual([3, 3]);
+    // The K-2's EG2 is the same: one control for both, and both releases are its RELEASE (t-381).
+    expect(toPanel(k2Map, { loudDecay: 6, filterRelease: false })).toEqual({
+      'eg2.decay': 6,
+      'eg2.release': 0,
+    });
+    const k = fromPanel(k2Map, { ...k2Map.base, 'eg2.decay': 6, 'eg2.release': 0 });
+    expect([k.filterDecay, k.loudDecay, k.filterRelease, k.loudRelease]).toEqual([
+      6,
+      6,
+      false,
+      false,
+    ]);
   });
 });
 

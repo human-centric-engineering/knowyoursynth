@@ -4,7 +4,9 @@
  *
  * Keyed by the brand whose words a panel uses, as `makerGroup` (`lib/app/catalogue/makers.ts`) names brands. That is
  * usually the synth's maker, but not always: the Behringer Model D copies the Minimoog's panel, names and all, so it
- * speaks Moog. `PANEL_WORDS` lists those exceptions; every other synth speaks its maker's words.
+ * speaks Moog. `PANEL_WORDS` lists those exceptions; every other synth speaks its maker's words. A key can also be one
+panel's words rather than a brand's (`Neutron`, `MS-20`), where the brand's other synths speak differently; `brand` is
+still the brand the table names.
  *
  * Every name is one the brand's panels print, checked against the synths' panel legends and their spec in
  * `.context/app/synth-data/<id>/` (t-378). Where two of a brand's synths print different names for one idea, the row
@@ -361,6 +363,110 @@ const FORMANTA: MakerWords = {
   ],
 };
 
+/** Behringer's own panels: the Neutron. Its copies of other makers' panels speak those makers' words. */
+const BEHRINGER: MakerWords = {
+  brand: 'Behringer',
+  why: 'The Neutron is Behringer’s own design, not a copy, and its panel uses short modern labels: FREQ and RESO, ENV DEPTH and MOD DEPTH. Its surprises are knobs that morph rather than switch, and a patch bay that rewires it.',
+  basics: [
+    [
+      'Wave shape',
+      'Shape',
+      'A knob that morphs through five waves, not a switch: lamps show which wave, or which two it blends.',
+    ],
+    ['Octave', 'Range, in feet', 'One button that steps 32’, 16’ and 8’, lit on the OCTAVE lamps.'],
+    [
+      'Cutoff',
+      'Freq',
+      'The filter’s frequency: its cutoff in low-pass and high-pass, its centre in band-pass.',
+    ],
+    [
+      'Resonance',
+      'Reso',
+      'A boost right at the cutoff. Turned right up, the filter whistles on its own.',
+    ],
+    [
+      'Envelope',
+      'Envelope 1, envelope 2',
+      'Two, each A, D, S and R: envelope 1 is wired to the amplifier, envelope 2 to the filter.',
+    ],
+    [
+      'Envelope amount',
+      'Env depth',
+      'How far envelope 2 opens the filter. At zero it does nothing.',
+    ],
+  ],
+  more: [
+    [
+      'Oscillator level',
+      'Osc mix',
+      'A crossfade, not a level: fully left is OSC 1 alone, fully right OSC 2 alone.',
+    ],
+    ['Key tracking', 'Key trk', 'A button that makes the cutoff follow the keys.'],
+    [
+      'LFO routing',
+      'Mod depth',
+      'The VCF’s MOD DEPTH: the LFO reaches the filter with no cable, and this sets how far. No switch.',
+    ],
+    ['Portamento', 'Porta time', 'Notes slide into each other instead of jumping.'],
+  ],
+  elsewhere: [
+    ['Moog says', ['Emphasis', 'Contour', 'Glide']],
+    ['Roland says', ['Resonance', 'VCF', 'Portamento']],
+  ],
+};
+
+/** The K-2 copies Korg's MS-20. */
+const KORG: MakerWords = {
+  brand: 'Korg',
+  why: 'The K-2 copies the panel of Korg’s MS-20 of 1978, names and all. Korg spelt out what each knob does: PEAK for resonance, a MODULATION GENERATOR for the LFO, and a knob in each filter’s modulation named after the source it takes.',
+  basics: [
+    [
+      'Resonance',
+      'Peak',
+      'A boost right at the cutoff. Turned up, the MS-20’s filters scream rather than whistle.',
+    ],
+    [
+      'Envelope',
+      'Envelope generator',
+      'Two: ENVELOPE GENERATOR 2 has all four stages and a HOLD before them, and always works the amplifier; 1 only rises and falls.',
+    ],
+    [
+      'Envelope amount',
+      'EG2/EXT',
+      'The knob in each filter’s CUTOFF FREQUENCY MODULATION: how far envelope 2 moves that filter.',
+    ],
+    [
+      'Filter',
+      'Highpass and lowpass',
+      'Two filters in a row, each with its own CUTOFF FREQUENCY and PEAK. Leave the high-pass open to hear the low-pass alone.',
+    ],
+    ['Octave', 'Scale, in feet', 'Organ-pipe lengths: 16’ is an octave below 8’.'],
+  ],
+  more: [
+    [
+      'Oscillator level',
+      'VCO mixer',
+      'A level for each VCO. Noise is not in it: it is a position on VCO 1’s WAVE FORM.',
+    ],
+    ['LFO', 'Modulation generator', 'The slow oscillator that moves things for you.'],
+    [
+      'LFO routing',
+      'MG/T.EXT',
+      'The knob in each section’s modulation: how far the modulation generator moves it. No switch.',
+    ],
+    ['Portamento', 'Portamento', 'Notes slide into each other instead of jumping.'],
+  ],
+  elsewhere: [
+    ['Moog says', ['Emphasis', 'Contour', 'Glide']],
+    ['Roland says', ['Resonance', 'LFO']],
+  ],
+};
+
+/**
+ * Keyed by brand, except the Neutron's and the MS-20's: Behringer's other synths copy other makers' panels, and Korg's
+ * later ones do not speak the MS-20, so a Behringer or Korg synth with no `PANEL_WORDS` row has no words yet rather than
+ * the wrong ones.
+ */
 const WORDS: Record<string, MakerWords> = {
   Moog: MOOG,
   Sequential: SEQUENTIAL,
@@ -369,9 +475,11 @@ const WORDS: Record<string, MakerWords> = {
   Octave: OCTAVE,
   EDP,
   Formanta: FORMANTA,
+  Neutron: BEHRINGER,
+  'MS-20': KORG,
 };
 
-/** Synths whose panel speaks another brand's words than their maker's, by synth id. */
+/** Synths whose panel speaks words other than their maker's: another brand's, or one panel's own, by synth id. */
 const PANEL_WORDS: Record<string, string> = {
   'model-d': 'Moog',
   'pro-1': 'Sequential',
@@ -379,6 +487,8 @@ const PANEL_WORDS: Record<string, string> = {
   'behringer-odyssey': 'ARP',
   cat: 'Octave',
   'wasp-deluxe': 'EDP',
+  k2: 'MS-20',
+  neutron: 'Neutron',
 };
 
 /** The words a synth's panel uses, or null when the lesson has none for its brand yet. */

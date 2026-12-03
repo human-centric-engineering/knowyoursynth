@@ -7,7 +7,7 @@ import { Missing, Slider, Toggle, vars } from '@/components/app/learn/lesson-con
 import type { LessonKit } from '@/components/app/learn/lesson-page';
 import { lfoHz } from '@/lib/app/learn/illustrate';
 import { BACK_TO_START, SING, WIND } from '@/lib/app/learn/lesson';
-import { absentWhy } from '@/lib/app/learn/lesson-map';
+import { absentWhy, canSilenceOsc } from '@/lib/app/learn/lesson-map';
 
 /**
  * Part 2 of "How to approach sound design" (`f-learn` t-377): the mixer, movement (the LFO and glide), the filter's
@@ -19,7 +19,8 @@ import { absentWhy } from '@/lib/app/learn/lesson-map';
  *
  * What is the picked synth's own, its notes, its names for the controls, the filter's voice step by step and what it
  * lacks, is its lesson map's (`map.copy`, `map.absent`; t-378). A synth with no noise source of its own has no wind
- * to make, so that button is not offered.
+ * to make, so that button is not offered; nor are it and "Try it" on a synth whose oscillator the lesson cannot take
+ * out (`canSilenceOsc`: the Neutron, t-381), where its own steps say how.
  */
 export function PartTwo({ kit }: { kit: LessonKit }) {
   const { map, name, synthName, words, s, ready, set, crop, apply } = kit;
@@ -27,6 +28,7 @@ export function PartTwo({ kit }: { kit: LessonKit }) {
   const rate = lfoHz(s.lfoRate);
   const noNoise = absentWhy(map, 'noise');
   const noSwitch = absentWhy(map, 'lfoToFilter');
+  const oscOut = canSilenceOsc(map);
   const missing = (k: Parameters<typeof absentWhy>[1]) => absentWhy(map, k);
 
   return (
@@ -106,7 +108,7 @@ export function PartTwo({ kit }: { kit: LessonKit }) {
                 set={set}
                 missing={noNoise}
               />
-              {!noNoise && (
+              {!noNoise && oscOut && (
                 <div>
                   <button
                     type="button"
@@ -211,8 +213,8 @@ export function PartTwo({ kit }: { kit: LessonKit }) {
             </div>
             <p className="say">
               Turn {copy.labels.emphasis} right up and the filter rings at its cutoff, with a pitch
-              of its own. It&apos;s been riding on top of the oscillator all along. Take the
-              oscillator away and that ring is all that&apos;s left.
+              of its own. It&apos;s been riding on top of the oscillator all along.
+              {oscOut && ' Take the oscillator away and that ring is all that’s left.'}
             </p>
             <div className="warn">
               <b>Start quiet.</b> A ringing filter can be far louder than the sound you came from,
@@ -226,9 +228,16 @@ export function PartTwo({ kit }: { kit: LessonKit }) {
               ))}
             </ol>
             <div className="acts">
-              <button type="button" className="play" disabled={!ready} onClick={() => apply(SING)}>
-                Try it
-              </button>
+              {oscOut && (
+                <button
+                  type="button"
+                  className="play"
+                  disabled={!ready}
+                  onClick={() => apply(SING)}
+                >
+                  Try it
+                </button>
+              )}
               <button type="button" className="ghost" onClick={() => apply(BACK_TO_START)}>
                 Back to normal
               </button>

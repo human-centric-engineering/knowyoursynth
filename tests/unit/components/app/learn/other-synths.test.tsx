@@ -45,6 +45,7 @@ vi.mock('@/components/app/synth/keyboard', () => ({ Keyboard: () => <div /> }));
 import { LessonPage, type LessonSynth } from '@/components/app/learn/lesson-page';
 import { highlightStore } from '@/components/app/synth/stores';
 import { catMap } from '@/lib/app/learn/maps/cat';
+import { neutronMap } from '@/lib/app/learn/maps/neutron';
 import { odysseyMap } from '@/lib/app/learn/maps/odyssey';
 import { sh09Map } from '@/lib/app/learn/maps/sh-09';
 import { getSynthDef } from '@/lib/app/synths/defs';
@@ -154,6 +155,28 @@ describe('Part 2 on the CAT', () => {
     expect(screen.queryByText(/driving the filter/)).not.toBeInTheDocument();
     expect(screen.queryByText(/^VCO 1 \d/)).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Make wind from noise' })).toBeInTheDocument();
+  });
+});
+
+describe('Part 2 on the Neutron (t-381)', () => {
+  it('cannot take its oscillator out, so offers neither the wind nor “Try it”, and its steps say why', async () => {
+    const NEUTRON: LessonSynth = {
+      id: 'neutron',
+      name: 'Neutron',
+      maker: 'Behringer',
+      design: 'faithful',
+    };
+    render(
+      <LessonPage part={2} synth={NEUTRON} synths={[NEUTRON]} onPick={vi.fn()} map={neutronMap} />
+    );
+    await screen.findByText('Panel ready');
+    expect(screen.getByText(neutronMap.absent?.oscLevel?.why ?? '-')).toBeInTheDocument();
+    // It has noise, but the wind would play over the oscillator, and so would the ring.
+    expect(screen.getByLabelText('Noise')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Make wind from noise' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Try it' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Back to normal' })).toBeInTheDocument();
+    expect(screen.getByText(neutronMap.copy.voice[2])).toBeInTheDocument();
   });
 });
 

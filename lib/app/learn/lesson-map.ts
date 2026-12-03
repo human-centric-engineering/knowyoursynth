@@ -51,9 +51,10 @@ export interface OptionLink<T extends string> {
    * How far a turning control may sit from an option's value and still read as that option: just under half the gap
    * to the next one, so a slider moved by hand between two options reads as the nearer (the ODYSSEY's FREQUENCY
    * COARSE, a pulse width). Past the outermost option it reads as none, and the drawings keep what they had. Left
-   * out, values must match exactly.
+   * out, values must match exactly. Where the option's controls are spaced differently, give each its own, by control
+   * id (the Neutron's SHAPE has options 1 apart, its WIDTH ones about 2 apart); a control not named matches exactly.
    */
-  near?: number;
+  near?: number | Record<string, number>;
 }
 
 /** An option link on one selector: each lesson value as that control's option. */
@@ -74,11 +75,11 @@ export function optionOn<T extends string>(
   option: T
 ): boolean {
   const want = link.options[option];
-  const near = link.near ?? 0;
   return (
     want !== undefined &&
     Object.entries(want).every(([id, v]) => {
       const at = values[id];
+      const near = typeof link.near === 'number' ? link.near : (link.near?.[id] ?? 0);
       return typeof v === 'number' && typeof at === 'number' ? Math.abs(at - v) <= near : at === v;
     })
   );
@@ -355,6 +356,15 @@ export function envelopeTitle(map: LessonMap, which: 'filter' | 'loud'): string 
 export function absentWhy(map: LessonMap, key: SettingKey): string | null {
   if (key === 'wave' || key === 'range') return null;
   return map.absent?.[key]?.why ?? null;
+}
+
+/**
+ * Whether the lesson can take the oscillator out on this synth, by its level or by a switch into the mixer. The
+ * Neutron can do neither from its panel (OSC MIX only crossfades its two oscillators; a cable into VCF IN is the way),
+ * so the lesson does not offer the buttons that need it: "Make wind from noise" and the filter's own voice.
+ */
+export function canSilenceOsc(map: LessonMap): boolean {
+  return !map.absent?.oscLevel || map.more.oscOn !== undefined;
 }
 
 const ids = (link: { control: string } | undefined): string[] => (link ? [link.control] : []);
