@@ -200,6 +200,7 @@ knob('mod.mix', 298, 378, 30, 'd-silver', {
   def: 10,
   label: 'MODULATION MIX',
   labelPos: 'top',
+  labelSize: 13,
   module: 'mod',
   scale: S10,
   help: 'Crossfades the two modulation sources. Fully left is the left switch’s source (OSC. 3 or the filter EG), fully right the right switch’s (noise or the LFO), and the middle both equally. The mod wheel then sets how much of the blend is used.',
@@ -267,7 +268,7 @@ controls.push({
   id: 'lfo.shape',
   type: 'slide',
   orient: 'v',
-  x: 180,
+  x: 196,
   y: 600,
   w: 32,
   h: 64,
@@ -284,8 +285,8 @@ controls.push({
   help: 'The LFO’s shape. On the hardware it is the LFO RATE knob itself: pushed down for a triangle, a smooth wobble for vibrato, or pulled up with a click for a square, which jumps between two values for trills.',
 });
 decor.push(
-  { t: 'wave', x: 180, y: 556, size: 11, shape: 'sq' },
-  { t: 'wave', x: 180, y: 645, size: 11, shape: 'tri' }
+  { t: 'wave', x: 196, y: 556, size: 11, shape: 'sq' },
+  { t: 'wave', x: 196, y: 645, size: 11, shape: 'tri' }
 );
 const lhSwitch = (id: string, y: number, rest: RockerRest): void => {
   controls.push({
@@ -300,24 +301,24 @@ const lhSwitch = (id: string, y: number, rest: RockerRest): void => {
     ...rest,
   });
 };
-lhSwitch('ctl.glideOn', 568, {
+lhSwitch('ctl.glideOn', 560, {
   kind: 'bool',
   def: true,
   module: 'glide',
   label: 'GLIDE',
   help: 'Turns glide on. With it on, the pitch slides between notes over the GLIDE time; off, every note lands on its pitch at once, whatever the GLIDE knob says.',
 });
-lhSwitch('env.decay', 640, {
+lhSwitch('env.decay', 624, {
   kind: 'bool',
   def: true,
   module: 'env',
   label: 'DECAY',
   help: 'One switch for both contours. On: after you let go of a key the note fades and the filter closes over each contour’s DECAY TIME. Off: the note stops dead.',
 });
-text(290, 538, 'GLIDE', 12);
-text(290, 610, 'DECAY', 12);
-text(345, 595, 'ON', 10);
-text(345, 667, 'ON', 10);
+text(290, 533, 'GLIDE', 12);
+text(290, 597, 'DECAY', 12);
+text(345, 585, 'ON', 10);
+text(345, 649, 'ON', 10);
 controls.push(
   {
     id: 'mod.toOsc',
@@ -556,7 +557,7 @@ colSwitch('filter.kbd2', 378, {
 });
 text(1299, 176, 'FILTER\nMODULATION', 10.5);
 text(1333, 251, 'ON', 11);
-text(1299, 342, 'KEYBOARD\nCONTROL', 10.5);
+text(1299, 342, 'KEYBOARD CONTROL', 10.5);
 text(1262, 270, '1', 11);
 text(1262, 415, '2', 11);
 text(1333, 415, 'ON', 11);

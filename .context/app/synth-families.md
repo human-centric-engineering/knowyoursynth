@@ -76,7 +76,10 @@ in the Hub research document `synth-families-originals-and-clones` (t-324): Mini
 2600, Pro-One, Prophet-600, OB-Xa, Two Voice, Cat, Wasp, Kobol Expander, Polivoks, CS-80, Jupiter-8
 and Music Easel, with the TB-03 in the TB-303's and Moog's own systems in the Moog one. Most add one
 modelled synth and its unmodelled original or clone. The SH-5 family (t-359) has both members modelled: the
-Roland SH-5 and Behringer's MS-5, which opens it, sharing one voice kit (`defs/sh5-kit.ts`).
+Roland SH-5 and Behringer's MS-5, which opens it, sharing one voice kit (`defs/sh5-kit.ts`). The Minimoog family
+(t-386) has the Behringer Model D, which opens it as the more widely owned (owner ruling), and Moog's 2016 reissue,
+sharing the Model D's scales and maps (`defs/minimoog-kit.ts`); the reissue's library is the Model D's sounds that fit
+its panel (`sound-specs.md`).
 
 - **A revision is an original of its own.** The Odyssey's Mk I, Mk II and Mk III are each their own
   databank instrument (`arp-odyssey`, `arp-odyssey-mk-ii`, `arp-odyssey-mk-iii`), so the picker and the
