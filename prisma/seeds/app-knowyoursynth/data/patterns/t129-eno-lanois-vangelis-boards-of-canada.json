@@ -54,6 +54,10 @@
     {
       "sound": "subharmonicon/shc-never-twice",
       "reason": "It names a style, not one work. The patch plays itself: Rhythm 1 steps Sequencer 1, Rhythm 2 steps Sequencer 1, Rhythm 3 steps Sequencer 2 and Rhythm 4 steps Sequencer 2 on the app’s clock, from one held key. There is no part to write."
+    },
+    {
+      "sound": "minimoog-model-d/ascent-swell-pad",
+      "reason": "Its Model D original’s pattern sits more than six semitones from where this sound plays, so it keeps its own riff (pattern-library.md, Sounds added after the batches)."
     }
   ],
   "patterns": [
@@ -12885,7 +12889,7 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/fixed-filter-tone-drone"],
+      "sounds": ["model-d/fixed-filter-tone-drone", "minimoog-model-d/fixed-filter-tone-drone"],
       "research": {
         "work": "Brian Eno, “Lizard Point”, Ambient 4: On Land, 1982",
         "part": "Eight bars of a held drone: A for four bars, E for two and C for two.",

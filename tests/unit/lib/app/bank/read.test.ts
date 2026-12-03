@@ -210,7 +210,7 @@ describe('getBankDetail', () => {
     const detail = await getBankDetail('instruments', 'moog-minimoog');
     expect(detail).toMatchObject({
       people: [{ id: 'robert-moog' }, { id: 'bill-hemsath' }, { id: 'jim-scott' }],
-      synths: ['model-d'],
+      synths: ['minimoog-model-d', 'model-d'],
       recreationOf: null,
       recreations: expect.arrayContaining([expect.objectContaining({ id: 'behringer-model-d' })]),
     });

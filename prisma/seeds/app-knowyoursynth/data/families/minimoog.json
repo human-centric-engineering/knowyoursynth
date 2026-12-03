@@ -20,7 +20,8 @@
       "slug": "minimoog-2016",
       "label": "Model D (2016)",
       "instrument": "moog-minimoog-model-d-2016",
-      "differences": "Moog's 2016 rebuild of the Model D on its original sound engine, the version the Behringer copies. It adds a velocity-sensitive keyboard, MIDI, CV outputs, an analogue LFO and the mixer overload modification."
+      "synth": "minimoog-model-d",
+      "differences": "Moog's 2016 rebuild of the Model D on its original sound engine, the version the Behringer copies. It adds a velocity-sensitive keyboard with after pressure, MIDI, an analogue LFO on the left-hand panel, the filter contour as a modulation source (its rate knob pulls up for a square), the mixer overload modification, and pitch, gate and velocity outputs on a patch panel along its top. Unlike the Behringer it has no MOD DEPTH knob, so the mod wheel is the only modulation depth; its filter is low-pass only, and one DECAY switch serves both contours."
     }
   ]
 }

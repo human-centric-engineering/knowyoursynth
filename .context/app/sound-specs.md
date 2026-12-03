@@ -21,7 +21,7 @@ readout (a renamed control, a new `fmt`). Writing again is the fix in all three.
 MicroFreak, Nymphes, Odyssey, Protein, Sub 37 and TEO-5 (t-348); the SH-09 (t-356); the SH-5 and MS-5, first written as specs (t-358, t-359); the DFAM, EDGE and
 Subharmonicon, whose specs are built with kits of their own (t-349); the Model D, Grandmother, Model
 15, Poly D and Systems 15, 35 and 55 (t-350); the Jupiter-4, -6 and -8, JP-8080, TB-303 and TD-3 (t-351); the PRO-800, UB-Xa D, DeepMind 12D, Take 5, e7, Super Gemini and minilogue xd (t-352); the 2600, K-2, 2-XM, Neutron, VCS3, Music Easel, 0-COAST and Kobol (t-353); the CAT, PRO-1, WASP Deluxe, Polivoks and Donner B1 (t-354); the Malevolent, Mantis, SYNTRX II, SOLAR 42N and both
-Syncussions (t-355). That is every library: the guard also fails for a JSON library in
+Syncussions (t-355); and the Minimoog Model D, ported from the Model D's (t-386, below). That is every library: the guard also fails for a JSON library in
 `prisma/seeds/app-knowyoursynth/data/sounds/` that is not listed, so a new synth's sounds start as specs.
 
 A spec module may also export `PRESETS`: sounds a kit of its own writes, which follow the specs in the
@@ -33,6 +33,14 @@ A synth's specs are its `scripts/app/sounds/<id>/sounds.ts`, which exports `SOUN
 full, as a converted library's are, or put together from a kit, as the DFAM's
 (`dfam/manual.ts`, `dfam/designed.ts`) and the Subharmonicon's (`subharmonicon/families.ts`,
 `subharmonicon/manual.ts`) are.
+
+A library can also be another's ported: the Minimoog Model D's `SOUNDS` are the Behringer Model D's specs that fit its
+panel, mapped by `minimoog-model-d/port.ts` (t-386). The port leaves out a sound that needs MOD DEPTH up (the Minimoog's
+depth is its mod wheel), the high-pass mode, cables or the two decay switches set apart, or whose words name any of
+them; it maps the ids the two panels name differently and the panel names in the prose. A ported sound plays the
+researched pattern its Model D original does: the research batches name both, and `pattern-defaults.json` gives both
+the default. A song composed for one Model D sound (t-304) stays that sound's alone, so its Minimoog copy keeps its own
+riff, which is that song's first loop. Edit the Model D's specs, then write both libraries.
 
 ## What a spec says, and what the writer adds
 

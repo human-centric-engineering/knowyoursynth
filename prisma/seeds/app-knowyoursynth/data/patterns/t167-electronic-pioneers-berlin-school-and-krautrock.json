@@ -807,6 +807,7 @@
       },
       "sounds": [
         "model-d/baroque-line-voice",
+        "minimoog-model-d/baroque-line-voice",
         "solar-42n/solar-switched-on-bach",
         "malevolent/mal-switched-on-bach",
         "polivoks/pv-switched-on-bach"
@@ -5113,6 +5114,7 @@
       },
       "sounds": [
         "model-d/radiophonic-gallop-bass",
+        "minimoog-model-d/radiophonic-gallop-bass",
         "solar-42n/solar-galloping-bass",
         "mantis/mantis-gallop-bass",
         "grandmother/gm-gallop-bass"
@@ -8743,7 +8745,7 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/receding-arpeggio"],
+      "sounds": ["model-d/receding-arpeggio", "minimoog-model-d/receding-arpeggio"],
       "research": {
         "work": "Klaus Schulze, “Crystal Lake”, Mirage, 1977",
         "part": "C minor seventh up three octaves and back, then A♭ major seventh: the high notes are where the sound fades.",
@@ -9713,6 +9715,7 @@
       },
       "sounds": [
         "model-d/rainbow-organ-arp",
+        "minimoog-model-d/rainbow-organ-arp",
         "syntrx-ii/syntrx-riley",
         "donner-b1/b1-rainbow-curved"
       ],
@@ -11819,7 +11822,11 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/expanding-universe-pluck", "syntrx-ii/syntrx-spiegel"],
+      "sounds": [
+        "model-d/expanding-universe-pluck",
+        "minimoog-model-d/expanding-universe-pluck",
+        "syntrx-ii/syntrx-spiegel"
+      ],
       "research": {
         "work": "Laurie Spiegel, The Expanding Universe, 1980",
         "part": "Up and down a pentatonic shape on C, then the same with A for G.",
@@ -12795,6 +12802,7 @@
       },
       "sounds": [
         "model-d/baroque-hoedown-pluck",
+        "minimoog-model-d/baroque-hoedown-pluck",
         "take-5/t5-baroque-hoedown",
         "malevolent/mal-hoedown-blip",
         "grandmother/gm-baroque-hoedown"

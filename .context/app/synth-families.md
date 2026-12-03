@@ -76,7 +76,10 @@ in the Hub research document `synth-families-originals-and-clones` (t-324): Mini
 2600, Pro-One, Prophet-600, OB-Xa, Two Voice, Cat, Wasp, Kobol Expander, Polivoks, CS-80, Jupiter-8
 and Music Easel, with the TB-03 in the TB-303's and Moog's own systems in the Moog one. Most add one
 modelled synth and its unmodelled original or clone. The SH-5 family (t-359) has both members modelled: the
-Roland SH-5 and Behringer's MS-5, which opens it, sharing one voice kit (`defs/sh5-kit.ts`).
+Roland SH-5 and Behringer's MS-5, which opens it, sharing one voice kit (`defs/sh5-kit.ts`). The Minimoog family
+(t-386) has the Behringer Model D, which opens it as the more widely owned (owner ruling), and Moog's 2016 reissue,
+sharing the Model D's scales and maps (`defs/minimoog-kit.ts`); the reissue's library is the Model D's sounds that fit
+its panel (`sound-specs.md`).
 
 - **A revision is an original of its own.** The Odyssey's Mk I, Mk II and Mk III are each their own
   databank instrument (`arp-odyssey`, `arp-odyssey-mk-ii`, `arp-odyssey-mk-iii`), so the picker and the
@@ -289,6 +292,9 @@ sound moved from its own member's Default patch.
   and the result is checked against the member with `validatePreset`. A sound that fails that check is
   left out and logged (`a sibling sound fails validation once carried`). If the sibling sounds cannot
   be read at all, the synth is still served, with its own sounds only, and a warning is logged.
+- **A sound the member already serves under the same slug is left out.** That is the member's own port
+  of it (the Minimoog Model D's library is ported from the Model D's, t-386), so listing it again under
+  **From other versions** would show the same lesson twice.
 - **The panel comes across, the lesson does not.** A lesson's steps name the controls of the member it
   was written for, so the carried sound has **one step**. That step lands the panel just as the
   toggle's carry does: the translated values over the member's Default patch, and the carried cables

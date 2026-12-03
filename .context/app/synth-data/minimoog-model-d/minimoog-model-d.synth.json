@@ -1,0 +1,2966 @@
+{
+  "schema_version": "0.13.0",
+  "device": {
+    "id": "moog-minimoog-model-d",
+    "manufacturer": "Moog Music",
+    "model": "Minimoog Model D",
+    "category": "Analogue monophonic synthesiser, 44 keys (reissue)",
+    "based_on": "Reissue of the 1970 Minimoog Model D with the original sound engine plus a dedicated LFO, Filter EG as a mod source, velocity and aftertouch CV, extra patch points and MIDI.",
+    "sources": [
+      {
+        "id": "manual",
+        "title": "Minimoog Model D owner's manual",
+        "kind": "user_manual",
+        "file": "Minimoog_Model_D_Manual.pdf",
+        "note": "84 pages, (c)2022 Moog Music. Features and controls, patch panel, tuning procedure, power-on commands, signal flow (pp52-53), 44 patch sheets, specifications."
+      }
+    ],
+    "history": [
+      {
+        "version": "Minimoog Model D (original)",
+        "date": "1970",
+        "confidence": "stated"
+      },
+      {
+        "version": "Minimoog Model D reissue",
+        "date": "not stated in the manual",
+        "note": "Manual is (c)2022.",
+        "confidence": "speculative"
+      }
+    ]
+  },
+  "architecture": {
+    "synthesis": "subtractive",
+    "signal_path": "analogue",
+    "signal_path_note": "Original analogue sound engine; MIDI and power-on settings handled digitally.",
+    "voices": 1,
+    "polyphony_mode": "monophonic",
+    "note_priority": "low (default), high or last",
+    "patch_memory": false,
+    "semi_modular": false,
+    "semi_modular_note": "Top patch panel with CV/gate outputs and inputs, mod source and external audio input, but no patching needed.",
+    "panel_counts": {
+      "knobs": 22,
+      "rotary_switches": 6,
+      "rocker_switches": 18,
+      "wheels": 2,
+      "trimpots": 2,
+      "keys": 44,
+      "lamps": 1,
+      "jacks": 14
+    },
+    "panel_counts_note": "Knobs: tune, glide, mod mix, OSC 2/3 frequency, 5 mixer volumes, cutoff, emphasis, amount of contour, 3 filter contour, 3 loudness contour, main and phones volume, LFO rate (push/pull). Rotary: range and waveform for each oscillator. Rockers: OSC 3/FILTER EG, NOISE/LFO, OSC 3 CONTROL, OSCILLATOR MODULATION, 5 mixer on/off, WHITE/PINK, FILTER MODULATION, KEYBOARD CONTROL 1 and 2, MAIN OUTPUT, A-440, GLIDE, DECAY, POWER. Jacks: MIDI in/out/thru, after pressure, pitch, V-trig and velocity out, main low and high, ext signal in, loudness, filter, oscillator and mod source in, ext V-trig in, phones (15 with phones; power is a locking XLR-4).",
+    "summary": "Keyboard/MIDI > glide > 3 VCOs (pitch wheel, tune, osc mod) + noise + ext/feedback > mixer > 24 dB/oct ladder low pass > VCA 1 (loudness contour) > VCA 2 (loudness CV) > main and phones. Mod bus: OSC 3 or Filter EG crossfaded with noise or LFO by MOD MIX, amount by mod wheel, to oscillators and/or filter."
+  },
+  "modules": [
+    {
+      "id": "kbd",
+      "type": "manual_controller",
+      "name": "Keyboard & MIDI",
+      "panel_section": "keyboard",
+      "description": "44-key Fatar TP-9, F0-C4, with velocity and after pressure; merges MIDI notes. Produces pitch CV, gate, velocity and pressure CV.",
+      "properties": {
+        "keys": 44,
+        "range": "F0-C4",
+        "velocity": true,
+        "aftertouch": true
+      },
+      "inputs": [],
+      "outputs": ["kbd.cv", "kbd.gate", "kbd.velocity", "kbd.pressure"]
+    },
+    {
+      "id": "extv",
+      "type": "external_input",
+      "name": "Ext V-Trig input",
+      "panel_section": "patch_panel",
+      "description": "+5 V trigger from other gear; fires both contours and acts as a keyboard gate.",
+      "inputs": ["extv.in"],
+      "outputs": ["extv.gate"]
+    },
+    {
+      "id": "lhc",
+      "type": "manual_controller",
+      "name": "Pitch and mod wheels",
+      "panel_section": "left_hand",
+      "description": "Spring-loaded pitch wheel (+/- a fifth) and mod wheel (zero at the bottom).",
+      "inputs": [],
+      "outputs": ["lhc.bend", "lhc.mod"]
+    },
+    {
+      "id": "glide",
+      "type": "slew_limiter",
+      "name": "Glide",
+      "panel_section": "controllers",
+      "description": "Sample-and-hold glide on keyboard CV; GLIDE knob sets time, GLIDE switch turns it on.",
+      "properties": {
+        "time_range": "1 ms-10 s per octave"
+      },
+      "inputs": ["glide.in"],
+      "outputs": ["glide.out"]
+    },
+    {
+      "id": "pitch",
+      "type": "pitch_control",
+      "name": "Pitch bus",
+      "panel_section": "controllers",
+      "description": "Sums glided keyboard CV, pitch wheel, master TUNE, external oscillator CV and oscillator modulation. Pitch CV out is tapped here.",
+      "inputs": ["pitch.in", "pitch.bend", "pitch.ext", "pitch.mod"],
+      "outputs": ["pitch.out", "pitch.cv_out"]
+    },
+    {
+      "id": "osc1",
+      "type": "oscillator",
+      "name": "Oscillator-1",
+      "panel_section": "oscillator_bank",
+      "description": "Reference VCO; pitch from TUNE and RANGE only.",
+      "properties": {
+        "frequency_hz": {
+          "min": 0.1,
+          "max": 20000
+        },
+        "ranges": 6
+      },
+      "inputs": ["osc1.pitch"],
+      "outputs": ["osc1.out"]
+    },
+    {
+      "id": "osc2",
+      "type": "oscillator",
+      "name": "Oscillator-2",
+      "panel_section": "oscillator_bank",
+      "description": "VCO with FREQUENCY detune.",
+      "properties": {
+        "frequency_hz": {
+          "min": 0.1,
+          "max": 20000
+        },
+        "ranges": 6
+      },
+      "inputs": ["osc2.pitch"],
+      "outputs": ["osc2.out"]
+    },
+    {
+      "id": "osc3",
+      "type": "oscillator",
+      "name": "Oscillator-3",
+      "panel_section": "oscillator_bank",
+      "description": "VCO with FREQUENCY detune; can leave keyboard control to act as a modulator (reverse saw instead of triangle/saw).",
+      "properties": {
+        "frequency_hz": {
+          "min": 0.1,
+          "max": 20000
+        },
+        "ranges": 6
+      },
+      "inputs": ["osc3.pitch"],
+      "outputs": ["osc3.out"]
+    },
+    {
+      "id": "noise",
+      "type": "noise",
+      "name": "Noise generator",
+      "panel_section": "mixer",
+      "description": "White or pink audio noise. The mod-bus noise is one step darker: pink when WHITE is set, red when PINK is set.",
+      "inputs": [],
+      "outputs": ["noise.white", "noise.pink", "noise.mod"]
+    },
+    {
+      "id": "extin",
+      "type": "external_input",
+      "name": "External input preamp",
+      "panel_section": "mixer",
+      "description": "EXT. SIGNAL INPUT. With no cable, the main output (post volume and MAIN OUTPUT switch, slightly attenuated) is normalled here for feedback overdrive.",
+      "properties": {
+        "input_impedance_ohm": 1000000
+      },
+      "inputs": ["extin.in"],
+      "outputs": ["extin.out"]
+    },
+    {
+      "id": "mixer",
+      "type": "mixer",
+      "name": "Mixer",
+      "panel_section": "mixer",
+      "description": "Five sources each with volume and on/off rocker. OVERLOAD lamp shows mixer overload.",
+      "inputs": ["mixer.osc1", "mixer.osc2", "mixer.osc3", "mixer.ext", "mixer.noise"],
+      "outputs": ["mixer.out"]
+    },
+    {
+      "id": "lfo",
+      "type": "lfo",
+      "name": "LFO",
+      "panel_section": "left_hand",
+      "description": "Dedicated LFO added in the reissue; triangle (knob down) or square (knob pulled up).",
+      "properties": {
+        "rate_hz": {
+          "min": 0.05,
+          "max": 200
+        },
+        "shapes": ["triangle", "square"]
+      },
+      "inputs": [],
+      "outputs": ["lfo.out"]
+    },
+    {
+      "id": "modbus",
+      "type": "modulation_bus",
+      "name": "Modulation mix",
+      "panel_section": "controllers",
+      "description": "Source A (OSC 3 or Filter EG) crossfaded with source B (noise/MOD SRC or LFO) by MODULATION MIX, then a mod VCA set by the mod wheel.",
+      "inputs": ["modbus.a_osc3", "modbus.a_fenv", "modbus.b_noise", "modbus.b_lfo", "modbus.amt"],
+      "outputs": ["modbus.out"]
+    },
+    {
+      "id": "vcf",
+      "type": "filter",
+      "name": "Ladder filter",
+      "panel_section": "modifiers",
+      "description": "Moog transistor ladder low pass, 24 dB/oct, self-oscillates at high emphasis.",
+      "properties": {
+        "mode": "lowpass",
+        "slope_db_per_octave": 24,
+        "topology": "ladder",
+        "cutoff_hz": {
+          "min": 10,
+          "max": 20000
+        },
+        "self_oscillation": true
+      },
+      "inputs": ["vcf.in", "vcf.env", "vcf.kbd", "vcf.mod", "vcf.ext"],
+      "outputs": ["vcf.out"]
+    },
+    {
+      "id": "fenv",
+      "type": "envelope",
+      "name": "Filter contour",
+      "panel_section": "modifiers",
+      "description": "Attack, decay, sustain; release equals decay time when DECAY is on, otherwise immediate.",
+      "properties": {
+        "stages": "ADS (+ release = decay)",
+        "attack_s": {
+          "min": 0.001,
+          "max": 10
+        },
+        "decay_s": {
+          "min": 0.004,
+          "max": 35
+        },
+        "width_octaves": 4
+      },
+      "inputs": ["fenv.gate"],
+      "outputs": ["fenv.out"]
+    },
+    {
+      "id": "aenv",
+      "type": "envelope",
+      "name": "Loudness contour",
+      "panel_section": "modifiers",
+      "description": "Attack, decay, sustain; release equals decay time when DECAY is on.",
+      "properties": {
+        "stages": "ADS (+ release = decay)",
+        "attack_s": {
+          "min": 0.001,
+          "max": 10
+        },
+        "decay_s": {
+          "min": 0.004,
+          "max": 35
+        },
+        "dynamic_range_db": 80
+      },
+      "inputs": ["aenv.gate"],
+      "outputs": ["aenv.out"]
+    },
+    {
+      "id": "vca1",
+      "type": "vca",
+      "name": "VCA 1",
+      "panel_section": "modifiers",
+      "description": "Controlled by the loudness contour.",
+      "inputs": ["vca1.in", "vca1.cv"],
+      "outputs": ["vca1.out"]
+    },
+    {
+      "id": "a440",
+      "type": "oscillator",
+      "name": "A-440 reference",
+      "panel_section": "output",
+      "description": "440 Hz tuning tone added after VCA 1, so it sounds without a key held.",
+      "properties": {
+        "frequency_hz": 440
+      },
+      "inputs": [],
+      "outputs": ["a440.out"]
+    },
+    {
+      "id": "vca2",
+      "type": "vca",
+      "name": "VCA 2",
+      "panel_section": "output",
+      "description": "Controlled by the LOUDNESS input jack (+5 V = unity; full level with nothing plugged in).",
+      "inputs": ["vca2.in", "vca2.cv"],
+      "outputs": ["vca2.out"]
+    },
+    {
+      "id": "out",
+      "type": "output",
+      "name": "Output",
+      "panel_section": "output",
+      "description": "Main volume and MAIN OUTPUT switch to HIGH and LOW (fixed -30 dB) jacks; phones has its own volume, tapped before main volume.",
+      "inputs": ["out.in"],
+      "outputs": ["out.main", "out.phones"]
+    }
+  ],
+  "parameters": [
+    {
+      "id": "pitch.tune",
+      "module": "pitch",
+      "label": "TUNE",
+      "kind": "continuous",
+      "manual_ref": 17,
+      "panel_scale": {
+        "min": -2,
+        "max": 2,
+        "note": "printed scale not stated; centred"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Master tuning of all oscillators (OSC 3 only when OSC 3 CONTROL is on)."
+    },
+    {
+      "id": "glide.time",
+      "module": "glide",
+      "label": "GLIDE",
+      "kind": "continuous",
+      "manual_ref": 23,
+      "panel_scale": {
+        "min": 0,
+        "max": 10
+      },
+      "physical": {
+        "min": 0.001,
+        "max": 10,
+        "unit": "s per octave"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Glide time between notes."
+    },
+    {
+      "id": "glide.on",
+      "module": "glide",
+      "label": "GLIDE (switch)",
+      "kind": "boolean",
+      "manual_ref": 23,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "Turns glide on or off (left-hand panel)."
+    },
+    {
+      "id": "modbus.mix",
+      "module": "modbus",
+      "label": "MODULATION MIX",
+      "kind": "continuous",
+      "manual_ref": 21,
+      "panel_scale": {
+        "min": 0,
+        "max": 10
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Crossfade: fully anticlockwise = source A only, centre = both equally, fully clockwise = source B only."
+    },
+    {
+      "id": "modbus.src_a",
+      "module": "modbus",
+      "label": "OSC. 3 / FILTER EG",
+      "kind": "enum",
+      "manual_ref": 21,
+      "values": [
+        {
+          "value": "osc3",
+          "label": "OSC. 3"
+        },
+        {
+          "value": "fenv",
+          "label": "FILTER EG"
+        }
+      ],
+      "default": "osc3",
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "Source on the anticlockwise side of MODULATION MIX."
+    },
+    {
+      "id": "modbus.src_b",
+      "module": "modbus",
+      "label": "NOISE / LFO",
+      "kind": "enum",
+      "manual_ref": 21,
+      "values": [
+        {
+          "value": "noise",
+          "label": "NOISE"
+        },
+        {
+          "value": "lfo",
+          "label": "LFO"
+        }
+      ],
+      "default": "noise",
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "Source on the clockwise side. NOISE position carries the MOD. SRC. jack when patched."
+    },
+    {
+      "id": "lhc.mod",
+      "module": "lhc",
+      "label": "MOD WHEEL",
+      "kind": "continuous",
+      "manual_ref": 24,
+      "panel_scale": {
+        "min": 0,
+        "max": 1
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "wheel"
+        },
+        {
+          "type": "midi",
+          "message": "CC 1 (MSB) + CC 33 (LSB)"
+        }
+      ],
+      "function": "Amount of the mod mix sent to oscillators and/or filter. Zero at the bottom. Sends and receives MIDI CC 1/33."
+    },
+    {
+      "id": "lhc.bend",
+      "module": "lhc",
+      "label": "PITCH WHEEL",
+      "kind": "continuous",
+      "manual_ref": 24,
+      "physical": {
+        "min": -7,
+        "max": 7,
+        "unit": "semitones"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "wheel"
+        },
+        {
+          "type": "midi",
+          "message": "pitch bend"
+        }
+      ],
+      "function": "Bends all keyboard-controlled oscillators up to a fifth either way; spring-loaded to centre."
+    },
+    {
+      "id": "lfo.rate",
+      "module": "lfo",
+      "label": "LFO RATE",
+      "kind": "continuous",
+      "manual_ref": 23,
+      "panel_scale": {
+        "min": 0,
+        "max": 10
+      },
+      "physical": {
+        "min": 0.05,
+        "max": 200,
+        "unit": "Hz"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "LFO speed."
+    },
+    {
+      "id": "lfo.shape",
+      "module": "lfo",
+      "label": "LFO RATE (push/pull)",
+      "kind": "enum",
+      "manual_ref": 23,
+      "values": [
+        {
+          "value": "triangle",
+          "label": "down"
+        },
+        {
+          "value": "square",
+          "label": "up"
+        }
+      ],
+      "default": "triangle",
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob",
+          "note": "push/pull on the LFO RATE knob"
+        }
+      ],
+      "function": "Push down for triangle, pull up (click) for square."
+    },
+    {
+      "id": "lhc.decay",
+      "module": "aenv",
+      "label": "DECAY",
+      "kind": "boolean",
+      "manual_ref": 23,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "On: both contours fall over their DECAY TIME after key release. Off: release is immediate.",
+      "note": "One switch serves both contours."
+    },
+    {
+      "id": "osc1.range",
+      "module": "osc1",
+      "label": "OSCILLATOR-1 RANGE",
+      "kind": "enum",
+      "manual_ref": 17,
+      "values": [
+        {
+          "value": "LO"
+        },
+        {
+          "value": "32'"
+        },
+        {
+          "value": "16'"
+        },
+        {
+          "value": "8'"
+        },
+        {
+          "value": "4'"
+        },
+        {
+          "value": "2'"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "rotary_switch"
+        }
+      ],
+      "function": "Octave: five footage ranges plus LO for modulation use."
+    },
+    {
+      "id": "osc1.wave",
+      "module": "osc1",
+      "label": "OSCILLATOR-1 WAVEFORM",
+      "kind": "enum",
+      "manual_ref": 18,
+      "values": [
+        {
+          "value": "triangle",
+          "label": "TRIANGLE"
+        },
+        {
+          "value": "tri_saw",
+          "label": "TRIANGLE/SAWTOOTH"
+        },
+        {
+          "value": "saw",
+          "label": "SAWTOOTH"
+        },
+        {
+          "value": "square",
+          "label": "PULSE 1 / SQUARE"
+        },
+        {
+          "value": "wide",
+          "label": "PULSE 2 / WIDE RECTANGLE"
+        },
+        {
+          "value": "narrow",
+          "label": "PULSE 3 / NARROW RECTANGLE"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "rotary_switch"
+        }
+      ],
+      "function": "Six fixed waveforms; no pulse-width modulation."
+    },
+    {
+      "id": "osc2.range",
+      "module": "osc2",
+      "label": "OSCILLATOR-2 RANGE",
+      "kind": "enum",
+      "manual_ref": 17,
+      "values": [
+        {
+          "value": "LO"
+        },
+        {
+          "value": "32'"
+        },
+        {
+          "value": "16'"
+        },
+        {
+          "value": "8'"
+        },
+        {
+          "value": "4'"
+        },
+        {
+          "value": "2'"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "rotary_switch"
+        }
+      ],
+      "function": "Octave: five footage ranges plus LO for modulation use."
+    },
+    {
+      "id": "osc2.freq",
+      "module": "osc2",
+      "label": "OSCILLATOR-2 FREQUENCY",
+      "kind": "continuous",
+      "manual_ref": 17,
+      "panel_scale": {
+        "min": -7,
+        "max": 7,
+        "note": "semitone markings; range not stated in this manual"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Detunes OSC 2 from OSC 1; also the rate control when OSC 3 is a free-running modulator.",
+      "confidence": "inferred"
+    },
+    {
+      "id": "osc2.wave",
+      "module": "osc2",
+      "label": "OSCILLATOR-2 WAVEFORM",
+      "kind": "enum",
+      "manual_ref": 18,
+      "values": [
+        {
+          "value": "triangle",
+          "label": "TRIANGLE"
+        },
+        {
+          "value": "tri_saw",
+          "label": "TRIANGLE/SAWTOOTH"
+        },
+        {
+          "value": "saw",
+          "label": "SAWTOOTH"
+        },
+        {
+          "value": "square",
+          "label": "PULSE 1 / SQUARE"
+        },
+        {
+          "value": "wide",
+          "label": "PULSE 2 / WIDE RECTANGLE"
+        },
+        {
+          "value": "narrow",
+          "label": "PULSE 3 / NARROW RECTANGLE"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "rotary_switch"
+        }
+      ],
+      "function": "Six fixed waveforms; no pulse-width modulation."
+    },
+    {
+      "id": "osc3.range",
+      "module": "osc3",
+      "label": "OSCILLATOR-3 RANGE",
+      "kind": "enum",
+      "manual_ref": 17,
+      "values": [
+        {
+          "value": "LO"
+        },
+        {
+          "value": "32'"
+        },
+        {
+          "value": "16'"
+        },
+        {
+          "value": "8'"
+        },
+        {
+          "value": "4'"
+        },
+        {
+          "value": "2'"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "rotary_switch"
+        }
+      ],
+      "function": "Octave: five footage ranges plus LO for modulation use."
+    },
+    {
+      "id": "osc3.freq",
+      "module": "osc3",
+      "label": "OSCILLATOR-3 FREQUENCY",
+      "kind": "continuous",
+      "manual_ref": 17,
+      "panel_scale": {
+        "min": -7,
+        "max": 7,
+        "note": "semitone markings; range not stated in this manual"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Detunes OSC 3 from OSC 1; also the rate control when OSC 3 is a free-running modulator.",
+      "confidence": "inferred"
+    },
+    {
+      "id": "osc3.wave",
+      "module": "osc3",
+      "label": "OSCILLATOR-3 WAVEFORM",
+      "kind": "enum",
+      "manual_ref": 18,
+      "values": [
+        {
+          "value": "triangle",
+          "label": "TRIANGLE"
+        },
+        {
+          "value": "rev_saw",
+          "label": "REVERSE SAWTOOTH"
+        },
+        {
+          "value": "saw",
+          "label": "SAWTOOTH"
+        },
+        {
+          "value": "square",
+          "label": "PULSE 1 / SQUARE"
+        },
+        {
+          "value": "wide",
+          "label": "PULSE 2 / WIDE RECTANGLE"
+        },
+        {
+          "value": "narrow",
+          "label": "PULSE 3 / NARROW RECTANGLE"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "rotary_switch"
+        }
+      ],
+      "function": "Six fixed waveforms; no pulse-width modulation."
+    },
+    {
+      "id": "osc3.kbd",
+      "module": "osc3",
+      "label": "OSC. 3 CONTROL",
+      "kind": "boolean",
+      "manual_ref": 19,
+      "default": true,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "On: OSC 3 follows keyboard, pitch wheel, tune and osc mod. Off: free-running."
+    },
+    {
+      "id": "osc.mod",
+      "module": "pitch",
+      "label": "OSCILLATOR MODULATION",
+      "kind": "boolean",
+      "manual_ref": 19,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "Sends the mod bus to oscillator pitch."
+    },
+    {
+      "id": "mixer.osc1_level",
+      "module": "mixer",
+      "label": "OSCILLATOR-1 VOLUME",
+      "kind": "continuous",
+      "manual_ref": 26,
+      "panel_scale": {
+        "min": 0,
+        "max": 10
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Oscillator-1 level into the mixer."
+    },
+    {
+      "id": "mixer.osc1_on",
+      "module": "mixer",
+      "label": "OSCILLATOR-1 ON/OFF",
+      "kind": "boolean",
+      "manual_ref": 26,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "Switches the source in or out of the mix without moving its volume."
+    },
+    {
+      "id": "mixer.osc2_level",
+      "module": "mixer",
+      "label": "OSCILLATOR-2 VOLUME",
+      "kind": "continuous",
+      "manual_ref": 26,
+      "panel_scale": {
+        "min": 0,
+        "max": 10
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Oscillator-2 level into the mixer."
+    },
+    {
+      "id": "mixer.osc2_on",
+      "module": "mixer",
+      "label": "OSCILLATOR-2 ON/OFF",
+      "kind": "boolean",
+      "manual_ref": 26,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "Switches the source in or out of the mix without moving its volume."
+    },
+    {
+      "id": "mixer.osc3_level",
+      "module": "mixer",
+      "label": "OSCILLATOR-3 VOLUME",
+      "kind": "continuous",
+      "manual_ref": 26,
+      "panel_scale": {
+        "min": 0,
+        "max": 10
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Oscillator-3 level into the mixer."
+    },
+    {
+      "id": "mixer.osc3_on",
+      "module": "mixer",
+      "label": "OSCILLATOR-3 ON/OFF",
+      "kind": "boolean",
+      "manual_ref": 26,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "Switches the source in or out of the mix without moving its volume."
+    },
+    {
+      "id": "mixer.ext_level",
+      "module": "mixer",
+      "label": "EXTERNAL INPUT VOLUME",
+      "kind": "continuous",
+      "manual_ref": 26,
+      "panel_scale": {
+        "min": 0,
+        "max": 10
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "External Input level into the mixer."
+    },
+    {
+      "id": "mixer.ext_on",
+      "module": "mixer",
+      "label": "EXTERNAL INPUT ON/OFF",
+      "kind": "boolean",
+      "manual_ref": 26,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "Switches the source in or out of the mix without moving its volume."
+    },
+    {
+      "id": "mixer.noise_level",
+      "module": "mixer",
+      "label": "NOISE VOLUME",
+      "kind": "continuous",
+      "manual_ref": 26,
+      "panel_scale": {
+        "min": 0,
+        "max": 10
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Noise level into the mixer."
+    },
+    {
+      "id": "mixer.noise_on",
+      "module": "mixer",
+      "label": "NOISE ON/OFF",
+      "kind": "boolean",
+      "manual_ref": 26,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "Switches the source in or out of the mix without moving its volume."
+    },
+    {
+      "id": "noise.colour",
+      "module": "noise",
+      "label": "WHITE / PINK",
+      "kind": "enum",
+      "manual_ref": 27,
+      "values": [
+        {
+          "value": "white",
+          "label": "WHITE"
+        },
+        {
+          "value": "pink",
+          "label": "PINK"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "Audio noise colour; also sets the mod noise (pink or red)."
+    },
+    {
+      "id": "vcf.cutoff",
+      "module": "vcf",
+      "label": "CUTOFF FREQUENCY",
+      "kind": "continuous",
+      "manual_ref": 29,
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "printed scale not stated"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Base cutoff, before contour, key tracking, modulation and CV.",
+      "confidence": "inferred"
+    },
+    {
+      "id": "vcf.emphasis",
+      "module": "vcf",
+      "label": "EMPHASIS",
+      "kind": "continuous",
+      "manual_ref": 29,
+      "panel_scale": {
+        "min": 0,
+        "max": 10
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Resonance; high settings self-oscillate as a sine that can be played with keyboard tracking."
+    },
+    {
+      "id": "vcf.mod",
+      "module": "vcf",
+      "label": "FILTER MODULATION",
+      "kind": "boolean",
+      "manual_ref": 29,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "Sends the mod bus to cutoff."
+    },
+    {
+      "id": "vcf.kbd1",
+      "module": "vcf",
+      "label": "KEYBOARD CONTROL 1",
+      "kind": "boolean",
+      "manual_ref": 30,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "Adds 1/3 of full key tracking."
+    },
+    {
+      "id": "vcf.kbd2",
+      "module": "vcf",
+      "label": "KEYBOARD CONTROL 2",
+      "kind": "boolean",
+      "manual_ref": 30,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "Adds 2/3 of full key tracking; both on = 1 octave per octave."
+    },
+    {
+      "id": "vcf.amount",
+      "module": "vcf",
+      "label": "AMOUNT OF CONTOUR",
+      "kind": "continuous",
+      "manual_ref": 31,
+      "panel_scale": {
+        "min": 0,
+        "max": 10
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Depth of filter contour on cutoff (up to 4 octaves)."
+    },
+    {
+      "id": "fenv.attack",
+      "module": "fenv",
+      "label": "FILTER CONTOUR ATTACK TIME",
+      "kind": "continuous",
+      "manual_ref": 30,
+      "panel_scale": {
+        "min": 0,
+        "max": 10
+      },
+      "physical": {
+        "min": 0.001,
+        "max": 10,
+        "unit": "s"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Rise time after a gate."
+    },
+    {
+      "id": "fenv.decay",
+      "module": "fenv",
+      "label": "FILTER CONTOUR DECAY TIME",
+      "kind": "continuous",
+      "manual_ref": 30,
+      "panel_scale": {
+        "min": 0,
+        "max": 10
+      },
+      "physical": {
+        "min": 0.004,
+        "max": 35,
+        "unit": "s",
+        "note": "spec says > 35 s"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Fall time to sustain; also release time when DECAY is on."
+    },
+    {
+      "id": "fenv.sustain",
+      "module": "fenv",
+      "label": "FILTER CONTOUR SUSTAIN LEVEL",
+      "kind": "continuous",
+      "manual_ref": 31,
+      "panel_scale": {
+        "min": 0,
+        "max": 10
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Level held while the key is down (0-100% of peak)."
+    },
+    {
+      "id": "aenv.attack",
+      "module": "aenv",
+      "label": "LOUDNESS CONTOUR ATTACK TIME",
+      "kind": "continuous",
+      "manual_ref": 31,
+      "panel_scale": {
+        "min": 0,
+        "max": 10
+      },
+      "physical": {
+        "min": 0.001,
+        "max": 10,
+        "unit": "s"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Rise time after a gate."
+    },
+    {
+      "id": "aenv.decay",
+      "module": "aenv",
+      "label": "LOUDNESS CONTOUR DECAY TIME",
+      "kind": "continuous",
+      "manual_ref": 31,
+      "panel_scale": {
+        "min": 0,
+        "max": 10
+      },
+      "physical": {
+        "min": 0.004,
+        "max": 35,
+        "unit": "s",
+        "note": "spec says > 35 s"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Fall time to sustain; also release time when DECAY is on."
+    },
+    {
+      "id": "aenv.sustain",
+      "module": "aenv",
+      "label": "LOUDNESS CONTOUR SUSTAIN LEVEL",
+      "kind": "continuous",
+      "manual_ref": 31,
+      "panel_scale": {
+        "min": 0,
+        "max": 10
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Level held while the key is down (0-100% of peak)."
+    },
+    {
+      "id": "out.volume",
+      "module": "out",
+      "label": "MAIN OUTPUT VOLUME",
+      "kind": "continuous",
+      "manual_ref": 33,
+      "panel_scale": {
+        "min": 0,
+        "max": 10
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Level to the HIGH and LOW outputs; also scales feedback overdrive (keep at or below 6 for musical overdrive)."
+    },
+    {
+      "id": "out.main_on",
+      "module": "out",
+      "label": "MAIN OUTPUT",
+      "kind": "boolean",
+      "manual_ref": 33,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "Mutes the main outputs; phones stay live."
+    },
+    {
+      "id": "a440.on",
+      "module": "a440",
+      "label": "A-440",
+      "kind": "boolean",
+      "manual_ref": 33,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "Reference tone to main and phones outputs."
+    },
+    {
+      "id": "out.phones",
+      "module": "out",
+      "label": "PHONES VOLUME",
+      "kind": "continuous",
+      "manual_ref": 33,
+      "panel_scale": {
+        "min": 0,
+        "max": 10
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Headphone level, independent of main volume."
+    },
+    {
+      "id": "sys.power",
+      "module": "out",
+      "label": "POWER",
+      "kind": "boolean",
+      "manual_ref": 11,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "Mains on/off."
+    },
+    {
+      "id": "kbd.velocity_trim",
+      "module": "kbd",
+      "label": "VELOCITY trimpot",
+      "kind": "continuous",
+      "manual_ref": 36,
+      "panel_scale": {
+        "min": 0,
+        "max": 10
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob",
+          "note": "small trimpot beside the jack"
+        }
+      ],
+      "function": "Attenuates the velocity CV output."
+    },
+    {
+      "id": "kbd.pressure_trim",
+      "module": "kbd",
+      "label": "AFTER PRESSURE trimpot",
+      "kind": "continuous",
+      "manual_ref": 35,
+      "panel_scale": {
+        "min": 0,
+        "max": 10
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob",
+          "note": "small trimpot beside the jack"
+        }
+      ],
+      "function": "Attenuates the after-pressure CV output."
+    },
+    {
+      "id": "kbd.priority",
+      "module": "kbd",
+      "label": "Note priority",
+      "kind": "enum",
+      "manual_ref": 47,
+      "values": [
+        {
+          "value": "low",
+          "label": "Low",
+          "meaning": "classic Model D"
+        },
+        {
+          "value": "high",
+          "label": "High"
+        },
+        {
+          "value": "last",
+          "label": "Last"
+        }
+      ],
+      "default": "low",
+      "memory": "global",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "hold C3+E3+G3 (last), C3+Eb3+G3 (low), C3+E3+G#3 (high) at power-on",
+          "when": "power_on"
+        }
+      ],
+      "function": "Which note sounds when several are held."
+    },
+    {
+      "id": "kbd.multi_trigger",
+      "module": "kbd",
+      "label": "Multi-trigger",
+      "kind": "boolean",
+      "manual_ref": 47,
+      "memory": "global",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "hold D3+F#3+A3 (on) or D3+F3+A3 (off) at power-on",
+          "when": "power_on"
+        }
+      ],
+      "function": "On: every new note retriggers both contours. Off (legato): contours only trigger after all keys are released.",
+      "note": "Default not stated."
+    },
+    {
+      "id": "kbd.gate_source",
+      "module": "kbd",
+      "label": "Gate source",
+      "kind": "enum",
+      "manual_ref": 48,
+      "values": [
+        {
+          "value": "ext",
+          "label": "External only"
+        },
+        {
+          "value": "ext_local",
+          "label": "External and local keys (no MIDI)"
+        },
+        {
+          "value": "ext_midi",
+          "label": "External and MIDI (no local keys)"
+        },
+        {
+          "value": "all",
+          "label": "External, MIDI and local keys"
+        }
+      ],
+      "default": "all",
+      "memory": "global",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "hold F2+A2 / F2+Bb2 / F2+B2 / F2+C3 at power-on",
+          "when": "power_on"
+        }
+      ],
+      "function": "Which sources trigger the keyboard gate and contours."
+    },
+    {
+      "id": "kbd.velocity_range",
+      "module": "kbd",
+      "label": "Velocity CV range",
+      "kind": "enum",
+      "manual_ref": 48,
+      "values": [
+        {
+          "value": "5V",
+          "label": "0-5 V"
+        },
+        {
+          "value": "10V",
+          "label": "0-10 V"
+        }
+      ],
+      "default": "5V",
+      "memory": "global",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "hold G0+C#1 (5 V) or G0+D1 (10 V) at power-on",
+          "when": "power_on"
+        }
+      ],
+      "function": "Velocity output range."
+    },
+    {
+      "id": "kbd.tuning_error",
+      "module": "kbd",
+      "label": "Keyboard tuning error",
+      "kind": "boolean",
+      "manual_ref": 49,
+      "memory": "global",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "hold F1+C2 (on) or F1+B1 (off) at power-on",
+          "when": "power_on"
+        }
+      ],
+      "function": "Adds a fixed random error (within 10 cents) per key to mimic the original Pratt-Read resistor network."
+    },
+    {
+      "id": "kbd.midi_channel",
+      "module": "kbd",
+      "label": "MIDI in/out channel",
+      "kind": "integer",
+      "manual_ref": 49,
+      "range": {
+        "min": 1,
+        "max": 16
+      },
+      "default": 1,
+      "memory": "global",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "hold Bb3 and one of the lowest 16 keys at power-on; Bb3 alone resets to 1",
+          "when": "power_on"
+        }
+      ],
+      "function": "Sets both MIDI channels."
+    },
+    {
+      "id": "kbd.midi_in_channel",
+      "module": "kbd",
+      "label": "MIDI in channel",
+      "kind": "enum",
+      "manual_ref": 49,
+      "values": [
+        {
+          "value": "1"
+        },
+        {
+          "value": "2"
+        },
+        {
+          "value": "3"
+        },
+        {
+          "value": "4"
+        },
+        {
+          "value": "5"
+        },
+        {
+          "value": "6"
+        },
+        {
+          "value": "7"
+        },
+        {
+          "value": "8"
+        },
+        {
+          "value": "9"
+        },
+        {
+          "value": "10"
+        },
+        {
+          "value": "11"
+        },
+        {
+          "value": "12"
+        },
+        {
+          "value": "13"
+        },
+        {
+          "value": "14"
+        },
+        {
+          "value": "15"
+        },
+        {
+          "value": "16"
+        },
+        {
+          "value": "omni"
+        }
+      ],
+      "default": "1",
+      "memory": "global",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "hold Bb3+B3 and one of the lowest 16 keys (A1 = omni) at power-on",
+          "when": "power_on"
+        }
+      ],
+      "function": "MIDI receive channel or omni."
+    },
+    {
+      "id": "kbd.midi_out_channel",
+      "module": "kbd",
+      "label": "MIDI out channel",
+      "kind": "integer",
+      "manual_ref": 49,
+      "range": {
+        "min": 1,
+        "max": 16
+      },
+      "default": 1,
+      "memory": "global",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "hold Bb3+C4 and one of the lowest 16 keys at power-on",
+          "when": "power_on"
+        }
+      ],
+      "function": "MIDI transmit channel."
+    },
+    {
+      "id": "kbd.midi_in_transpose",
+      "module": "kbd",
+      "label": "MIDI in transpose",
+      "kind": "integer",
+      "manual_ref": 49,
+      "range": {
+        "min": -12,
+        "max": 12,
+        "unit": "semitones"
+      },
+      "default": 0,
+      "memory": "global",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "hold C4 and a key within an octave of C2 at power-on",
+          "when": "power_on"
+        }
+      ],
+      "function": "Transposes received notes."
+    },
+    {
+      "id": "kbd.midi_out_transpose",
+      "module": "kbd",
+      "label": "MIDI out transpose",
+      "kind": "integer",
+      "manual_ref": 49,
+      "range": {
+        "min": -12,
+        "max": 12,
+        "unit": "semitones"
+      },
+      "default": 0,
+      "memory": "global",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "hold B3 and a key within an octave of C2 at power-on",
+          "when": "power_on"
+        }
+      ],
+      "function": "Transposes transmitted notes."
+    },
+    {
+      "id": "kbd.tx_bend",
+      "module": "kbd",
+      "label": "MIDI pitch wheel output",
+      "kind": "boolean",
+      "manual_ref": 50,
+      "memory": "global",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "hold F0+C1 (on) or F0+B0 (off) at power-on",
+          "when": "power_on"
+        }
+      ],
+      "function": "Transmit pitch bend."
+    },
+    {
+      "id": "kbd.tx_mod",
+      "module": "kbd",
+      "label": "MIDI mod wheel output",
+      "kind": "boolean",
+      "manual_ref": 50,
+      "memory": "global",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "hold A1+C1 (on) or A1+B0 (off) at power-on",
+          "when": "power_on"
+        }
+      ],
+      "function": "Transmit mod wheel."
+    },
+    {
+      "id": "kbd.tx_at",
+      "module": "kbd",
+      "label": "MIDI aftertouch output",
+      "kind": "boolean",
+      "manual_ref": 50,
+      "memory": "global",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "hold G0+C1 (on) or G0+B0 (off) at power-on",
+          "when": "power_on"
+        }
+      ],
+      "function": "Transmit after pressure."
+    },
+    {
+      "id": "kbd.local",
+      "module": "kbd",
+      "label": "MIDI local",
+      "kind": "boolean",
+      "manual_ref": 50,
+      "default": true,
+      "memory": "global",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "hold A3+B3+C4 (on) or F#3+G#3+A#3 (off) at power-on",
+          "when": "power_on"
+        }
+      ],
+      "function": "Local off disconnects the keyboard from the sound engine (still transmits)."
+    },
+    {
+      "id": "kbd.velocity_curve",
+      "module": "kbd",
+      "label": "MIDI velocity curve",
+      "kind": "enum",
+      "manual_ref": 50,
+      "values": [
+        {
+          "value": "soft"
+        },
+        {
+          "value": "medium"
+        },
+        {
+          "value": "hard"
+        }
+      ],
+      "default": "medium",
+      "memory": "global",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "hold C2+Eb2+G2 / C2+E2+G2 / C2+E2+G#2 at power-on",
+          "when": "power_on"
+        }
+      ],
+      "function": "Velocity response."
+    },
+    {
+      "id": "kbd.tuning_table",
+      "module": "kbd",
+      "label": "Tuning table",
+      "kind": "enum",
+      "manual_ref": 51,
+      "values": [
+        {
+          "value": "standard",
+          "label": "Standard"
+        },
+        {
+          "value": "pythagorean",
+          "label": "Pythagorean C"
+        },
+        {
+          "value": "carlos",
+          "label": "Wendy Carlos harmonic 12-tone"
+        },
+        {
+          "value": "partch",
+          "label": "Harry Partch 43-tone"
+        }
+      ],
+      "default": "standard",
+      "memory": "global",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "hold G1+B1 / G1+C2 / G1+D2 / G1+E2 at power-on",
+          "when": "power_on"
+        }
+      ],
+      "function": "Alternate scale tables."
+    },
+    {
+      "id": "kbd.zero_volt_note",
+      "module": "kbd",
+      "label": "Pitch CV zero volt note",
+      "kind": "integer",
+      "manual_ref": 51,
+      "range": {
+        "min": 0,
+        "max": 127
+      },
+      "default": 36,
+      "memory": "global",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "hold A3 and a key within an octave of middle C at power-on",
+          "when": "power_on"
+        }
+      ],
+      "function": "Note that gives 0 V pitch CV; moves the internal tuning too. Default: MIDI note 36 = 0 V (C1 = 1 V)."
+    },
+    {
+      "id": "kbd.global_reset",
+      "module": "kbd",
+      "label": "Global reset",
+      "kind": "boolean",
+      "manual_ref": 47,
+      "memory": "global",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "hold F0+G0+A0+B0 at power-on",
+          "when": "power_on"
+        }
+      ],
+      "function": "Restores factory global settings; required before the tuning procedure."
+    }
+  ],
+  "ports": [
+    {
+      "id": "jack.midi_in",
+      "label": "MIDI IN",
+      "location": "top",
+      "direction": "in",
+      "signal": "midi",
+      "connector": "5-pin DIN",
+      "node": null,
+      "function": "Note, velocity, pitch bend, mod wheel CC 1/33."
+    },
+    {
+      "id": "jack.midi_out",
+      "label": "MIDI OUT",
+      "location": "top",
+      "direction": "out",
+      "signal": "midi",
+      "connector": "5-pin DIN",
+      "node": null,
+      "function": "Note, velocity, aftertouch, pitch bend, mod wheel."
+    },
+    {
+      "id": "jack.midi_thru",
+      "label": "MIDI THRU",
+      "location": "top",
+      "direction": "out",
+      "signal": "midi",
+      "connector": "5-pin DIN",
+      "node": null,
+      "function": "Copy of MIDI IN."
+    },
+    {
+      "id": "jack.pressure_out",
+      "label": "AFTER PRESSURE",
+      "location": "top",
+      "direction": "out",
+      "signal": "cv",
+      "connector": "1/4 in TS",
+      "node": "kbd.pressure",
+      "function": "0 to +5 V, trimmable."
+    },
+    {
+      "id": "jack.pitch_out",
+      "label": "PITCH",
+      "location": "top",
+      "direction": "out",
+      "signal": "cv",
+      "connector": "1/4 in TS",
+      "node": "pitch.cv_out",
+      "function": "1 V/oct keyboard pitch plus pitch wheel; -3 to +7 V, C1 = 1 V."
+    },
+    {
+      "id": "jack.vtrig_out",
+      "label": "V-TRIG",
+      "location": "top",
+      "direction": "out",
+      "signal": "gate",
+      "connector": "1/4 in TS",
+      "node": "kbd.gate",
+      "function": "+5 V trigger/gate per note (V-trig replaces the original S-trig Cinch-Jones)."
+    },
+    {
+      "id": "jack.velocity_out",
+      "label": "VELOCITY",
+      "location": "top",
+      "direction": "out",
+      "signal": "cv",
+      "connector": "1/4 in TS",
+      "node": "kbd.velocity",
+      "function": "0 to +5 V (or 10 V), trimmable."
+    },
+    {
+      "id": "jack.main_low",
+      "label": "MAIN OUTPUT LOW",
+      "location": "top",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "1/4 in TS",
+      "node": "out.main",
+      "function": "Instrument level, 30 dB below HIGH, 1 kOhm."
+    },
+    {
+      "id": "jack.main_high",
+      "label": "MAIN OUTPUT HIGH",
+      "location": "top",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "1/4 in TS",
+      "node": "out.main",
+      "function": "Line level, 0.5 V typical, 3 kOhm."
+    },
+    {
+      "id": "jack.ext",
+      "label": "EXT. SIGNAL INPUT",
+      "location": "top",
+      "direction": "in",
+      "signal": "audio",
+      "connector": "1/4 in",
+      "node": "extin.in",
+      "function": "External audio to the mixer; a cable breaks the feedback normal."
+    },
+    {
+      "id": "jack.loudness_in",
+      "label": "LOUDNESS",
+      "location": "top",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "1/4 in TRS",
+      "node": "vca2.cv",
+      "function": "0 to +5 V, +5 V = unity; EP-3 pedal via the ring's +5 V."
+    },
+    {
+      "id": "jack.filter_in",
+      "label": "FILTER",
+      "location": "top",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "1/4 in TRS",
+      "node": "vcf.ext",
+      "function": "Cutoff CV, 1 V/oct; EP-3 pedal capable."
+    },
+    {
+      "id": "jack.osc_in",
+      "label": "OSCILLATOR",
+      "location": "top",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "1/4 in TRS",
+      "node": "pitch.ext",
+      "function": "Additive 1 V/oct pitch CV; EP-3 pedal capable."
+    },
+    {
+      "id": "jack.modsrc",
+      "label": "MOD. SRC.",
+      "location": "top",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "1/4 in TRS",
+      "node": "modbus.b_noise",
+      "function": "Tip receives an external mod source (breaks the noise normal); ring sends the mod noise."
+    },
+    {
+      "id": "jack.extv_in",
+      "label": "EXT. V-TRIG",
+      "location": "top",
+      "direction": "in",
+      "signal": "gate",
+      "connector": "1/4 in TS",
+      "node": "extv.in",
+      "function": "+5 V V-trigger fires both contours."
+    },
+    {
+      "id": "jack.phones",
+      "label": "PHONES",
+      "location": "front",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "1/4 in TRS",
+      "node": "out.phones",
+      "function": "Stereo TRS, same signal both sides; 0.3 V max, 8 Ohm."
+    },
+    {
+      "id": "power",
+      "label": "DC power",
+      "location": "rear",
+      "direction": "in",
+      "signal": "power",
+      "connector": "locking XLR-4",
+      "node": null,
+      "function": "External universal supply 100-240 V AC, 50/60 Hz, under 12 W."
+    }
+  ],
+  "connections": [
+    {
+      "id": "c01",
+      "from": "kbd.cv",
+      "to": "glide.in",
+      "signal": "cv",
+      "kind": "fixed"
+    },
+    {
+      "id": "c02",
+      "from": "glide.out",
+      "to": "pitch.in",
+      "signal": "cv",
+      "kind": "fixed",
+      "note": "glide applied only when glide.on is on; time from glide.time"
+    },
+    {
+      "id": "c03",
+      "from": "lhc.bend",
+      "to": "pitch.bend",
+      "signal": "cv",
+      "kind": "fixed"
+    },
+    {
+      "id": "c04",
+      "from": "pitch.out",
+      "to": "osc1.pitch",
+      "signal": "cv",
+      "kind": "fixed"
+    },
+    {
+      "id": "c05",
+      "from": "pitch.out",
+      "to": "osc2.pitch",
+      "signal": "cv",
+      "kind": "fixed"
+    },
+    {
+      "id": "c06",
+      "from": "pitch.out",
+      "to": "osc3.pitch",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "osc3.kbd",
+        "equals": true
+      }
+    },
+    {
+      "id": "c07",
+      "from": "osc3.out",
+      "to": "modbus.a_osc3",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "modbus.src_a",
+        "equals": "osc3"
+      }
+    },
+    {
+      "id": "c08",
+      "from": "fenv.out",
+      "to": "modbus.a_fenv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "modbus.src_a",
+        "equals": "fenv"
+      }
+    },
+    {
+      "id": "c09",
+      "from": "noise.mod",
+      "to": "modbus.b_noise",
+      "signal": "cv",
+      "kind": "normalled",
+      "broken_by": "jack.modsrc",
+      "enabled_when": {
+        "param": "modbus.src_b",
+        "equals": "noise"
+      },
+      "note": "pink when WHITE is set, red when PINK is set"
+    },
+    {
+      "id": "c10",
+      "from": "lfo.out",
+      "to": "modbus.b_lfo",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "modbus.src_b",
+        "equals": "lfo"
+      }
+    },
+    {
+      "id": "c11",
+      "from": "lhc.mod",
+      "to": "modbus.amt",
+      "signal": "cv",
+      "kind": "fixed",
+      "note": "mod wheel sets the mod VCA level"
+    },
+    {
+      "id": "c12",
+      "from": "modbus.out",
+      "to": "pitch.mod",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "osc.mod",
+        "equals": true
+      },
+      "note": "reaches OSC 3 only when OSC 3 CONTROL is on"
+    },
+    {
+      "id": "c13",
+      "from": "modbus.out",
+      "to": "vcf.mod",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vcf.mod",
+        "equals": true
+      }
+    },
+    {
+      "id": "c14",
+      "from": "osc1.out",
+      "to": "mixer.osc1",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "mixer.osc1_on",
+        "equals": true
+      },
+      "amount": "mixer.osc1_level"
+    },
+    {
+      "id": "c15",
+      "from": "osc2.out",
+      "to": "mixer.osc2",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "mixer.osc2_on",
+        "equals": true
+      },
+      "amount": "mixer.osc2_level"
+    },
+    {
+      "id": "c16",
+      "from": "osc3.out",
+      "to": "mixer.osc3",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "mixer.osc3_on",
+        "equals": true
+      },
+      "amount": "mixer.osc3_level"
+    },
+    {
+      "id": "c17",
+      "from": "noise.white",
+      "to": "mixer.noise",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "all": [
+          {
+            "param": "mixer.noise_on",
+            "equals": true
+          },
+          {
+            "param": "noise.colour",
+            "equals": "white"
+          }
+        ]
+      },
+      "amount": "mixer.noise_level"
+    },
+    {
+      "id": "c18",
+      "from": "noise.pink",
+      "to": "mixer.noise",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "all": [
+          {
+            "param": "mixer.noise_on",
+            "equals": true
+          },
+          {
+            "param": "noise.colour",
+            "equals": "pink"
+          }
+        ]
+      },
+      "amount": "mixer.noise_level"
+    },
+    {
+      "id": "c19",
+      "from": "extin.out",
+      "to": "mixer.ext",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "mixer.ext_on",
+        "equals": true
+      },
+      "amount": "mixer.ext_level"
+    },
+    {
+      "id": "c20",
+      "from": "out.main",
+      "to": "extin.in",
+      "signal": "audio",
+      "kind": "normalled",
+      "broken_by": "jack.ext",
+      "note": "feedback: main output after volume and MAIN OUTPUT switch, slightly attenuated"
+    },
+    {
+      "id": "c21",
+      "from": "mixer.out",
+      "to": "vcf.in",
+      "signal": "audio",
+      "kind": "fixed"
+    },
+    {
+      "id": "c22",
+      "from": "fenv.out",
+      "to": "vcf.env",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "vcf.amount"
+    },
+    {
+      "id": "c23",
+      "from": "kbd.cv",
+      "to": "vcf.kbd",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "any": [
+          {
+            "param": "vcf.kbd1",
+            "equals": true
+          },
+          {
+            "param": "vcf.kbd2",
+            "equals": true
+          }
+        ]
+      },
+      "note": "1/3, 2/3 or full tracking; whether the tap is before or after glide is not clear",
+      "confidence": "inferred"
+    },
+    {
+      "id": "c24",
+      "from": "kbd.gate",
+      "to": "fenv.gate",
+      "signal": "gate",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "kbd.gate_source",
+        "not_equals": "ext"
+      }
+    },
+    {
+      "id": "c25",
+      "from": "kbd.gate",
+      "to": "aenv.gate",
+      "signal": "gate",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "kbd.gate_source",
+        "not_equals": "ext"
+      }
+    },
+    {
+      "id": "c26",
+      "from": "extv.gate",
+      "to": "fenv.gate",
+      "signal": "gate",
+      "kind": "fixed",
+      "note": "OR'd with the keyboard gate"
+    },
+    {
+      "id": "c27",
+      "from": "extv.gate",
+      "to": "aenv.gate",
+      "signal": "gate",
+      "kind": "fixed"
+    },
+    {
+      "id": "c28",
+      "from": "vcf.out",
+      "to": "vca1.in",
+      "signal": "audio",
+      "kind": "fixed"
+    },
+    {
+      "id": "c29",
+      "from": "aenv.out",
+      "to": "vca1.cv",
+      "signal": "cv",
+      "kind": "fixed"
+    },
+    {
+      "id": "c30",
+      "from": "vca1.out",
+      "to": "vca2.in",
+      "signal": "audio",
+      "kind": "fixed"
+    },
+    {
+      "id": "c31",
+      "from": "a440.out",
+      "to": "vca2.in",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "a440.on",
+        "equals": true
+      }
+    },
+    {
+      "id": "c32",
+      "from": "vca2.out",
+      "to": "out.in",
+      "signal": "audio",
+      "kind": "fixed"
+    }
+  ],
+  "indicators": [
+    {
+      "id": "mixer.overload",
+      "module": "mixer",
+      "label": "OVERLOAD",
+      "manual_ref": 27,
+      "function": "Lights when the mixer overloads, even if the EXTERNAL INPUT switch is off."
+    }
+  ],
+  "behaviours": [
+    {
+      "id": "b01",
+      "name": "Contour shape",
+      "applies_to": ["fenv", "aenv"],
+      "rule": "Gate on: attack to peak, decay to sustain, hold. Gate off: fall over DECAY TIME if DECAY is on, else drop at once."
+    },
+    {
+      "id": "b02",
+      "name": "Cutoff sum",
+      "applies_to": ["vcf"],
+      "rule": "Cutoff = knob + contour x AMOUNT + key tracking (0, 1/3, 2/3, 1) + mod bus (if FILTER MODULATION) + FILTER CV (1 V/oct)."
+    },
+    {
+      "id": "b03",
+      "name": "Mod bus",
+      "applies_to": ["modbus", "lhc"],
+      "rule": "out = crossfade(A, B, MODULATION MIX) x mod wheel. There is no depth knob: with the wheel down there is no modulation."
+    },
+    {
+      "id": "b04",
+      "name": "OSC 3 as modulator",
+      "applies_to": ["osc3"],
+      "rule": "OSC 3 CONTROL off frees OSC 3 from keyboard, wheel, tune and osc mod; RANGE LO and FREQUENCY set its rate. Usually switch it out of the mixer."
+    },
+    {
+      "id": "b05",
+      "name": "Feedback overdrive",
+      "applies_to": ["extin", "mixer", "out"],
+      "rule": "With no EXT cable, raising EXTERNAL INPUT VOLUME feeds the output back for thickening and overdrive; MAIN OUTPUT VOLUME scales it. At full on both, the mixer can lock to one sound."
+    },
+    {
+      "id": "b06",
+      "name": "Triggering",
+      "applies_to": ["kbd"],
+      "rule": "Low-note priority by default. Multi-trigger off = legato: contours retrigger only after all keys are released."
+    },
+    {
+      "id": "b07",
+      "name": "Power-on commands",
+      "applies_to": ["kbd"],
+      "rule": "Hold the listed keys while switching on; one at a time, effects accumulate and are retained."
+    },
+    {
+      "id": "b08",
+      "name": "Warm-up",
+      "applies_to": ["osc1", "osc2", "osc3"],
+      "rule": "Allow 10-20 minutes before use."
+    }
+  ],
+  "example_patches": [
+    {
+      "id": "p01",
+      "name": "Midnight Funk",
+      "source": "manual pp55-76",
+      "settings": {},
+      "description": "LFO triangle. Adjust cutoff to taste.",
+      "confidence": "stated",
+      "note": "Settings are panel drawings; not transcribed. Note text matched to names from the page text layer (order of note blocks may slip on some pages)."
+    },
+    {
+      "id": "p02",
+      "name": "Air Bass",
+      "source": "manual pp55-76",
+      "settings": {},
+      "description": "No notes printed.",
+      "confidence": "stated",
+      "note": "Settings are panel drawings; not transcribed. Note text matched to names from the page text layer (order of note blocks may slip on some pages)."
+    },
+    {
+      "id": "p03",
+      "name": "Sawyer = Bass",
+      "source": "manual pp55-76",
+      "settings": {},
+      "description": "Adjust external input volume to taste.",
+      "confidence": "stated",
+      "note": "Settings are panel drawings; not transcribed. Note text matched to names from the page text layer (order of note blocks may slip on some pages)."
+    },
+    {
+      "id": "p04",
+      "name": "Kraft Bass",
+      "source": "manual pp55-76",
+      "settings": {},
+      "description": "LFO triangle. Adjust external input volume. Mod wheel for vibrato.",
+      "confidence": "stated",
+      "note": "Settings are panel drawings; not transcribed. Note text matched to names from the page text layer (order of note blocks may slip on some pages)."
+    },
+    {
+      "id": "p05",
+      "name": "Dark Toms",
+      "source": "manual pp55-76",
+      "settings": {},
+      "description": "No notes printed.",
+      "confidence": "stated",
+      "note": "Settings are panel drawings; not transcribed. Note text matched to names from the page text layer (order of note blocks may slip on some pages)."
+    },
+    {
+      "id": "p06",
+      "name": "Vocal-Bot",
+      "source": "manual pp55-76",
+      "settings": {},
+      "description": "LFO triangle.",
+      "confidence": "stated",
+      "note": "Settings are panel drawings; not transcribed. Note text matched to names from the page text layer (order of note blocks may slip on some pages)."
+    },
+    {
+      "id": "p07",
+      "name": "Very Bad Place",
+      "source": "manual pp55-76",
+      "settings": {},
+      "description": "No notes printed.",
+      "confidence": "stated",
+      "note": "Settings are panel drawings; not transcribed. Note text matched to names from the page text layer (order of note blocks may slip on some pages)."
+    },
+    {
+      "id": "p08",
+      "name": "'70s Violin Lead",
+      "source": "manual pp55-76",
+      "settings": {},
+      "description": "LFO triangle. Mod wheel for vibrato.",
+      "confidence": "stated",
+      "note": "Settings are panel drawings; not transcribed. Note text matched to names from the page text layer (order of note blocks may slip on some pages)."
+    },
+    {
+      "id": "p09",
+      "name": "Room Snare",
+      "source": "manual pp55-76",
+      "settings": {},
+      "description": "Play up and down the keyboard. Adjust filter decay and cutoff.",
+      "confidence": "stated",
+      "note": "Settings are panel drawings; not transcribed. Note text matched to names from the page text layer (order of note blocks may slip on some pages)."
+    },
+    {
+      "id": "p10",
+      "name": "Hi-Hat",
+      "source": "manual pp55-76",
+      "settings": {},
+      "description": "Loudness decay changes hat tension.",
+      "confidence": "stated",
+      "note": "Settings are panel drawings; not transcribed. Note text matched to names from the page text layer (order of note blocks may slip on some pages)."
+    },
+    {
+      "id": "p11",
+      "name": "Droning Brass Intro",
+      "source": "manual pp55-76",
+      "settings": {},
+      "description": "LFO triangle. OSC 2 to 32' for depth.",
+      "confidence": "stated",
+      "note": "Settings are panel drawings; not transcribed. Note text matched to names from the page text layer (order of note blocks may slip on some pages)."
+    },
+    {
+      "id": "p12",
+      "name": "Bright & Rude",
+      "source": "manual pp55-76",
+      "settings": {},
+      "description": "LFO triangle. Less emphasis for less rudeness.",
+      "confidence": "stated",
+      "note": "Settings are panel drawings; not transcribed. Note text matched to names from the page text layer (order of note blocks may slip on some pages)."
+    },
+    {
+      "id": "p13",
+      "name": "Steel Wound",
+      "source": "manual pp55-76",
+      "settings": {},
+      "description": "No notes printed.",
+      "confidence": "stated",
+      "note": "Settings are panel drawings; not transcribed. Note text matched to names from the page text layer (order of note blocks may slip on some pages)."
+    },
+    {
+      "id": "p14",
+      "name": "Fuzz Lead",
+      "source": "manual pp55-76",
+      "settings": {},
+      "description": "LFO triangle. Mod wheel adds filter modulation.",
+      "confidence": "stated",
+      "note": "Settings are panel drawings; not transcribed. Note text matched to names from the page text layer (order of note blocks may slip on some pages)."
+    },
+    {
+      "id": "p15",
+      "name": "Tri Kick",
+      "source": "manual pp55-76",
+      "settings": {},
+      "description": "More amount of contour for punch.",
+      "confidence": "stated",
+      "note": "Settings are panel drawings; not transcribed. Note text matched to names from the page text layer (order of note blocks may slip on some pages)."
+    },
+    {
+      "id": "p16",
+      "name": "Abandoned Planet",
+      "source": "manual pp55-76",
+      "settings": {},
+      "description": "Mod wheel for modulation.",
+      "confidence": "stated",
+      "note": "Settings are panel drawings; not transcribed. Note text matched to names from the page text layer (order of note blocks may slip on some pages)."
+    },
+    {
+      "id": "p17",
+      "name": "Bubble Bass",
+      "source": "manual pp55-76",
+      "settings": {},
+      "description": "Hold notes. Pull down mod wheel for variation.",
+      "confidence": "stated",
+      "note": "Settings are panel drawings; not transcribed. Note text matched to names from the page text layer (order of note blocks may slip on some pages)."
+    },
+    {
+      "id": "p18",
+      "name": "3-Square Lead",
+      "source": "manual pp55-76",
+      "settings": {},
+      "description": "Slightly detune OSC 2 and 3. Mod wheel vibrato.",
+      "confidence": "stated",
+      "note": "Settings are panel drawings; not transcribed. Note text matched to names from the page text layer (order of note blocks may slip on some pages)."
+    },
+    {
+      "id": "p19",
+      "name": "Freqy",
+      "source": "manual pp55-76",
+      "settings": {},
+      "description": "No notes printed.",
+      "confidence": "stated",
+      "note": "Settings are panel drawings; not transcribed. Note text matched to names from the page text layer (order of note blocks may slip on some pages)."
+    },
+    {
+      "id": "p20",
+      "name": "Jurassic Love",
+      "source": "manual pp55-76",
+      "settings": {},
+      "description": "LFO square.",
+      "confidence": "stated",
+      "note": "Settings are panel drawings; not transcribed. Note text matched to names from the page text layer (order of note blocks may slip on some pages)."
+    },
+    {
+      "id": "p21",
+      "name": "Tornadus",
+      "source": "manual pp55-76",
+      "settings": {},
+      "description": "LFO triangle.",
+      "confidence": "stated",
+      "note": "Settings are panel drawings; not transcribed. Note text matched to names from the page text layer (order of note blocks may slip on some pages)."
+    },
+    {
+      "id": "p22",
+      "name": "Octave Ouroborus",
+      "source": "manual pp55-76",
+      "settings": {},
+      "description": "LFO square.",
+      "confidence": "stated",
+      "note": "Settings are panel drawings; not transcribed. Note text matched to names from the page text layer (order of note blocks may slip on some pages)."
+    },
+    {
+      "id": "p23",
+      "name": "Light Cycle",
+      "source": "manual pp55-76",
+      "settings": {},
+      "description": "LFO square. Try the CONTROLLERS source switches.",
+      "confidence": "stated",
+      "note": "Settings are panel drawings; not transcribed. Note text matched to names from the page text layer (order of note blocks may slip on some pages)."
+    },
+    {
+      "id": "p24",
+      "name": "More Bounce Bass",
+      "source": "manual pp55-76",
+      "settings": {},
+      "description": "Mod wheel controls vibrato.",
+      "confidence": "stated",
+      "note": "Settings are panel drawings; not transcribed. Note text matched to names from the page text layer (order of note blocks may slip on some pages)."
+    },
+    {
+      "id": "p25",
+      "name": "'70s French Sci-Fi Movie",
+      "source": "manual pp55-76",
+      "settings": {},
+      "description": "Mod wheel up; OSC 3 frequency sets the wobble rate on the filter.",
+      "confidence": "stated",
+      "note": "Settings are panel drawings; not transcribed. Note text matched to names from the page text layer (order of note blocks may slip on some pages)."
+    },
+    {
+      "id": "p26",
+      "name": "Classic Stanley",
+      "source": "manual pp55-76",
+      "settings": {},
+      "description": "LFO triangle. Mod wheel for seasick vibrato.",
+      "confidence": "stated",
+      "note": "Settings are panel drawings; not transcribed. Note text matched to names from the page text layer (order of note blocks may slip on some pages)."
+    },
+    {
+      "id": "p27",
+      "name": "Sub Bass",
+      "source": "manual pp55-76",
+      "settings": {},
+      "description": "LFO triangle.",
+      "confidence": "stated",
+      "note": "Settings are panel drawings; not transcribed. Note text matched to names from the page text layer (order of note blocks may slip on some pages)."
+    },
+    {
+      "id": "p28",
+      "name": "Sync-Strike",
+      "source": "manual pp55-76",
+      "settings": {},
+      "description": "OSC 3 tuning must be exact.",
+      "confidence": "stated",
+      "note": "Settings are panel drawings; not transcribed. Note text matched to names from the page text layer (order of note blocks may slip on some pages)."
+    },
+    {
+      "id": "p29",
+      "name": "Nothin' Lead",
+      "source": "manual pp55-76",
+      "settings": {},
+      "description": "Mod wheel adds vibrato.",
+      "confidence": "stated",
+      "note": "Settings are panel drawings; not transcribed. Note text matched to names from the page text layer (order of note blocks may slip on some pages)."
+    },
+    {
+      "id": "p30",
+      "name": "Smooth-E-P",
+      "source": "manual pp55-76",
+      "settings": {},
+      "description": "Mod wheel for modulation.",
+      "confidence": "stated",
+      "note": "Settings are panel drawings; not transcribed. Note text matched to names from the page text layer (order of note blocks may slip on some pages)."
+    },
+    {
+      "id": "p31",
+      "name": "'60s Space",
+      "source": "manual pp55-76",
+      "settings": {},
+      "description": "OSC 3 frequency sets the modulation rate.",
+      "confidence": "stated",
+      "note": "Settings are panel drawings; not transcribed. Note text matched to names from the page text layer (order of note blocks may slip on some pages)."
+    },
+    {
+      "id": "p32",
+      "name": "Soft Rez Bass",
+      "source": "manual pp55-76",
+      "settings": {},
+      "description": "No notes printed.",
+      "confidence": "stated",
+      "note": "Settings are panel drawings; not transcribed. Note text matched to names from the page text layer (order of note blocks may slip on some pages)."
+    },
+    {
+      "id": "p33",
+      "name": "Singing Wind",
+      "source": "manual pp55-76",
+      "settings": {},
+      "description": "No notes printed.",
+      "confidence": "stated",
+      "note": "Settings are panel drawings; not transcribed. Note text matched to names from the page text layer (order of note blocks may slip on some pages)."
+    },
+    {
+      "id": "p34",
+      "name": "Sonic 7",
+      "source": "manual pp55-76",
+      "settings": {},
+      "description": "LFO square. Mod wheel down = square bass, up = effects.",
+      "confidence": "stated",
+      "note": "Settings are panel drawings; not transcribed. Note text matched to names from the page text layer (order of note blocks may slip on some pages)."
+    },
+    {
+      "id": "p35",
+      "name": "Destitution",
+      "source": "manual pp55-76",
+      "settings": {},
+      "description": "Mod wheel for modulation.",
+      "confidence": "stated",
+      "note": "Settings are panel drawings; not transcribed. Note text matched to names from the page text layer (order of note blocks may slip on some pages)."
+    },
+    {
+      "id": "p36",
+      "name": "Looking Glass Rock",
+      "source": "manual pp55-76",
+      "settings": {},
+      "description": "LFO triangle. Try the modulation mix.",
+      "confidence": "stated",
+      "note": "Settings are panel drawings; not transcribed. Note text matched to names from the page text layer (order of note blocks may slip on some pages)."
+    },
+    {
+      "id": "p37",
+      "name": "Rez Hit",
+      "source": "manual pp55-76",
+      "settings": {},
+      "description": "Play with the mod wheel.",
+      "confidence": "stated",
+      "note": "Settings are panel drawings; not transcribed. Note text matched to names from the page text layer (order of note blocks may slip on some pages)."
+    },
+    {
+      "id": "p38",
+      "name": "Square Meow",
+      "source": "manual pp55-76",
+      "settings": {},
+      "description": "LFO square.",
+      "confidence": "stated",
+      "note": "Settings are panel drawings; not transcribed. Note text matched to names from the page text layer (order of note blocks may slip on some pages)."
+    },
+    {
+      "id": "p39",
+      "name": "Level 3",
+      "source": "manual pp55-76",
+      "settings": {},
+      "description": "No notes printed.",
+      "confidence": "stated",
+      "note": "Settings are panel drawings; not transcribed. Note text matched to names from the page text layer (order of note blocks may slip on some pages)."
+    },
+    {
+      "id": "p40",
+      "name": "The Haunting",
+      "source": "manual pp55-76",
+      "settings": {},
+      "description": "Mod wheel for modulation.",
+      "confidence": "stated",
+      "note": "Settings are panel drawings; not transcribed. Note text matched to names from the page text layer (order of note blocks may slip on some pages)."
+    },
+    {
+      "id": "p41",
+      "name": "The Jump",
+      "source": "manual pp55-76",
+      "settings": {},
+      "description": "Mod wheel for modulation.",
+      "confidence": "stated",
+      "note": "Settings are panel drawings; not transcribed. Note text matched to names from the page text layer (order of note blocks may slip on some pages)."
+    },
+    {
+      "id": "p42",
+      "name": "Broken Radio",
+      "source": "manual pp55-76",
+      "settings": {},
+      "description": "Vary OSC 3, cutoff and mod wheel; long release frees both hands.",
+      "confidence": "stated",
+      "note": "Settings are panel drawings; not transcribed. Note text matched to names from the page text layer (order of note blocks may slip on some pages)."
+    },
+    {
+      "id": "p43",
+      "name": "West Coast Ghost Lead",
+      "source": "manual pp55-76",
+      "settings": {},
+      "description": "Tune cutoff to A-440 with A2 held (about 9 o'clock). Mod wheel for modulation.",
+      "confidence": "stated",
+      "note": "Settings are panel drawings; not transcribed. Note text matched to names from the page text layer (order of note blocks may slip on some pages)."
+    },
+    {
+      "id": "p44",
+      "name": "Outlaw",
+      "source": "manual pp55-76",
+      "settings": {},
+      "description": "Switch OSC 2 on/off for bass. Mod wheel for modulation.",
+      "confidence": "stated",
+      "note": "Settings are panel drawings; not transcribed. Note text matched to names from the page text layer (order of note blocks may slip on some pages)."
+    }
+  ],
+  "midi": {
+    "receives": [
+      {
+        "message": "note_on"
+      },
+      {
+        "message": "note_off"
+      },
+      {
+        "message": "velocity",
+        "note": "to the VELOCITY CV out"
+      },
+      {
+        "message": "pitch_bend"
+      },
+      {
+        "message": "control_change",
+        "note": "CC 1 / CC 33 mod wheel"
+      }
+    ],
+    "transmits": [
+      {
+        "message": "note_on"
+      },
+      {
+        "message": "note_off"
+      },
+      {
+        "message": "velocity"
+      },
+      {
+        "message": "channel_pressure",
+        "note": "aftertouch, switchable"
+      },
+      {
+        "message": "pitch_bend",
+        "note": "switchable"
+      },
+      {
+        "message": "control_change",
+        "note": "mod wheel CC 1/33, switchable"
+      }
+    ],
+    "thru": true,
+    "usb": null,
+    "cc_map": {
+      "1": "lhc.mod",
+      "33": "lhc.mod (LSB)"
+    },
+    "cc_map_note": "No other CCs; panel controls are not on MIDI. SysEx documentation is on moogmusic.com (not in the manual).",
+    "channel_note": "Separate in and out channels; in can be omni."
+  },
+  "specifications": {
+    "keys": "44, F0-C4, Fatar TP-9 with velocity and after pressure",
+    "voices": 1,
+    "oscillators": "3 VCOs, 0.1 Hz-20 kHz in six overlapping ranges, stability > 0.25% (short term)",
+    "waveforms": "triangle, triangle-saw (OSC 1/2), reverse saw (OSC 3), saw, rectangle, wide pulse, narrow pulse",
+    "noise": "white and pink",
+    "lfo": "0.05-200 Hz, triangle or square",
+    "filter": "Moog ladder low pass, 24 dB/oct, 10 Hz-20 kHz",
+    "contours": "attack 1 ms-10 s, decay 4 ms->35 s, sustain 0-100%, filter contour width 0-4 octaves",
+    "vca": "80 dB dynamic range",
+    "glide": "1 ms-10 s per octave",
+    "pitch_bend": "+/-7 semitones",
+    "ext_input": "+10 mV to +2 V, 1 MOhm (spec 'External input'); +10 mV to +10 V, 100 kOhm (spec 'Audio input levels')",
+    "outputs": "HIGH 0.5 V typ / 4.2 V p-p max, 3 kOhm; LOW 30 dB lower, 15 mV typ, 1 kOhm; phones 0.3 V max, 8 Ohm",
+    "cv_out": "after pressure 0-5 V; pitch -3 to +7 V, C1 = 1 V; gate 0-5 V; velocity 0-5 or 0-10 V",
+    "cv_in": "loudness 0-5 V (+5 V unity); filter and oscillator 1 V/oct (TRS, EP-3 compatible); mod source TRS (ring send, tip receive); trigger +5 V",
+    "power": "external 100-240 V AC, 50/60 Hz, < 12 W, locking XLR-4",
+    "dimensions_mm": {
+      "width": 727,
+      "depth": 435,
+      "height": 146,
+      "note": "panel lowered"
+    },
+    "weight_kg": 14.5,
+    "operating_temperature_c": {
+      "min": 10,
+      "max": 50,
+      "nominal": "10-35"
+    }
+  },
+  "omitted_from_source": [
+    "safety instructions",
+    "history introduction",
+    "sound experiment walkthrough (p13)",
+    "oscillator tuning procedure (technician trimpots, pp43-45)",
+    "warranty and service text",
+    "blank patch sheets"
+  ],
+  "not_in_source": [
+    "reissue release date",
+    "printed scales of TUNE, CUTOFF and FREQUENCY knobs",
+    "OSC 2/3 FREQUENCY range in semitones",
+    "pulse widths of the three pulse positions",
+    "multi-trigger default",
+    "LFO rate taper",
+    "glide curve",
+    "mod bus maximum depth",
+    "SysEx format",
+    "MIDI velocity effect on sound (only to the CV out)"
+  ],
+  "source_inconsistencies": [
+    "Cutoff range: 10 Hz-32 kHz in the filter text (p29), 10 Hz-20 kHz in the specification (p80).",
+    "External input: spec gives +10 mV to +2 V at 1 MOhm under 'External input' and +10 mV to +10 V at 100 kOhm under 'Audio input levels'.",
+    "Keyboard spec block repeats output figures (0.5 V typical, 4.0 V p-p max, 3 kOhm) that differ from the HIGH output's 4.2 V p-p.",
+    "OSCILLATOR MODULATION (p19) lists external mod source among the pitch modulators; FILTER MODULATION (p29) omits it, though both take the same bus.",
+    "Pulse naming: 'PULSE 1/SQUARE, PULSE 2/WIDE RECTANGLE, PULSE 3/NARROW RECTANGLE' in the text; 'Rectangle, Wide Pulse, Narrow Pulse' in the spec.",
+    "Pitch CV zero point: p35 says C0 (not on the keyboard) gives 0 V; p51 says MIDI note 36 gives 0 V and the C above low F gives 1 V. These agree only if C0 is MIDI 36.",
+    "DECAY switch (p23) says the last note fades and cutoff lowers; the contour pages call it the release function of DECAY TIME. One switch serves both contours.",
+    "Patch sheet name 'Sync-Strike' suggests oscillator sync, but the Model D has no sync control (its note only says OSC 3 tuning must be exact).",
+    "Patch sheet 'Jurassic Love' note reads 'Set the LFO Rate knob is set to square wave'."
+  ],
+  "modelling_gaps": [
+    {
+      "topic": "Keyboard and MIDI",
+      "detail": "Keyboard and MIDI input merged into one module as in the signal flow; gate source setting gates kbd.gate. Velocity and pressure only reach the sound via patching."
+    },
+    {
+      "topic": "Glide",
+      "detail": "Glide on/off modelled as a parameter of the glide module, not as a switched path."
+    },
+    {
+      "topic": "Key tracking",
+      "detail": "One switched connection with 1/3 and 2/3 weights in the parameter text; the amount is not expressed as an expression."
+    },
+    {
+      "topic": "Feedback",
+      "detail": "Feedback level depends on MAIN OUTPUT VOLUME, MAIN OUTPUT switch and EXTERNAL INPUT VOLUME; gain figures not given."
+    },
+    {
+      "topic": "Patch sheets",
+      "detail": "44 patch sheets recorded by name and note only."
+    }
+  ]
+}

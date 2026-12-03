@@ -261,6 +261,21 @@ describe('getSynthDetail: sibling sounds', () => {
     expect(logger.error).not.toHaveBeenCalled();
   });
 
+  it("leaves out a sibling's sound the member serves under the same slug, its own port of it (t-386)", async () => {
+    const [ported, ...rest] = soundRowsOf(tb303, 'tb-303');
+    const ownSlug = td3.stored.sounds[0].slug;
+    vi.mocked(prisma.synthSound.findMany).mockResolvedValueOnce([
+      { ...ported, slug: ownSlug },
+      ...rest,
+    ] as never);
+
+    const detail = await getSynthDetail('td-3');
+
+    expect(detail?.sounds.map((s) => s.id)).toContain(ownSlug);
+    expect(detail?.siblingSounds.map((s) => s.id)).not.toContain(ownSlug);
+    expect(detail?.siblingSounds).toHaveLength(rest.length);
+  });
+
   it('serves none, and reads none, when the family has no other served member', async () => {
     vi.mocked(prisma.synthFamily.findFirst).mockResolvedValue({
       ...family(false),

@@ -807,6 +807,7 @@
       },
       "sounds": [
         "model-d/round-staccato-bass",
+        "minimoog-model-d/round-staccato-bass",
         "poly-d/pd-autobahn-bass",
         "malevolent/mal-autobahn-bass"
       ],
@@ -1368,6 +1369,7 @@
       },
       "sounds": [
         "model-d/computer-love-melody",
+        "minimoog-model-d/computer-love-melody",
         "poly-d/pd-clean-melody",
         "super-gemini/sg-computer-love",
         "e7/e7-computer-melody"
@@ -1592,6 +1594,7 @@
       },
       "sounds": [
         "model-d/computer-love-melody",
+        "minimoog-model-d/computer-love-melody",
         "poly-d/pd-clean-melody",
         "super-gemini/sg-computer-love",
         "e7/e7-computer-melody",

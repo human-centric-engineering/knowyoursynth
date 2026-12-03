@@ -634,7 +634,11 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/toccata-pedal-organ", "td-3/td-toccata-organ"],
+      "sounds": [
+        "model-d/toccata-pedal-organ",
+        "minimoog-model-d/toccata-pedal-organ",
+        "td-3/td-toccata-organ"
+      ],
       "research": {
         "work": "J. S. Bach, Toccata and Fugue in D minor, BWV 565",
         "part": "The first bar: the long A, the run down to C♯ and D, then the A again and its answer, E, F, C♯ and D.",
@@ -1532,6 +1536,7 @@
       },
       "sounds": [
         "model-d/sugar-plum-celesta",
+        "minimoog-model-d/sugar-plum-celesta",
         "super-gemini/sg-celesta",
         "mantis/mantis-celesta",
         "grandmother/gm-sugar-plum-celesta"
@@ -3871,7 +3876,11 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/fretless-continuum", "system-35/s35-jaco-fretless"],
+      "sounds": [
+        "model-d/fretless-continuum",
+        "minimoog-model-d/fretless-continuum",
+        "system-35/s35-jaco-fretless"
+      ],
       "research": {
         "work": "Jaco Pastorius, “Continuum”, Jaco Pastorius, 1976",
         "part": "The melody’s first four bars: B to a long C♯, the A♭ F♯ pickup, B to a long E♭, and the pickup again.",
@@ -4204,7 +4213,7 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/walking-upright-bass"],
+      "sounds": ["model-d/walking-upright-bass", "minimoog-model-d/walking-upright-bass"],
       "research": {
         "work": "Miles Davis, “So What”, Kind of Blue, 1959, with Paul Chambers on bass",
         "part": "The bass figure the horns answer, four bars: D A B C D E C up to D, twice; the first time it steps up to E and back to D, the second it falls to a held A.",
@@ -6382,7 +6391,11 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/bluegrass-banjo", "0-coast/zc-scruggs-banjo"],
+      "sounds": [
+        "model-d/bluegrass-banjo",
+        "minimoog-model-d/bluegrass-banjo",
+        "0-coast/zc-scruggs-banjo"
+      ],
       "research": {
         "work": "Flatt & Scruggs, “Foggy Mountain Breakdown”, 1949",
         "part": "The banjo’s first eight bars: the rolls on G with the C♯ to D slides, the drop to E minor, and the forward rolls back to G.",
@@ -7110,7 +7123,7 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/highland-pipes"],
+      "sounds": ["model-d/highland-pipes", "minimoog-model-d/highland-pipes"],
       "research": {
         "work": "Traditional, “Scotland the Brave”, as a pipe band plays it",
         "part": "The tune’s first strain, four bars: up from the low note to the high one, its doubling, the turn through D and down to the held C♯.",
@@ -10739,6 +10752,7 @@
       },
       "sounds": [
         "model-d/jester-fusion-lead",
+        "minimoog-model-d/jester-fusion-lead",
         "mantis/mantis-duo-thirds",
         "jupiter-8/jp8-fusion-lead"
       ],
@@ -11800,7 +11814,7 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/tsugaru-shamisen"],
+      "sounds": ["model-d/tsugaru-shamisen", "minimoog-model-d/tsugaru-shamisen"],
       "research": {
         "work": "Yoshida Brothers, “Rising”, 2003",
         "part": "The riff, two bars, twice: C B♭ C off the beat, then C B♭ C, E♭, B♭ and C.",
@@ -12867,6 +12881,7 @@
       },
       "sounds": [
         "model-d/satchidananda-harp",
+        "minimoog-model-d/satchidananda-harp",
         "cat/cat-satchidananda-harp",
         "polivoks/pv-harp",
         "system-35/s35-coltrane-harp"
@@ -19485,6 +19500,7 @@
       },
       "sounds": [
         "model-d/plink-plank-pizzicato",
+        "minimoog-model-d/plink-plank-pizzicato",
         "malevolent/mal-pizzicato",
         "0-coast/zc-pizzicato",
         "ems-vcs3/vcs3-plink-plank-pizzicato"
@@ -20105,6 +20121,7 @@
       },
       "sounds": [
         "model-d/looking-glass-marimba",
+        "minimoog-model-d/looking-glass-marimba",
         "jupiter-8/jp8-midori-takada",
         "system-35/s35-takada-marimba",
         "buchla-easel/easel-two-partial-marimba"
@@ -22722,7 +22739,11 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/glass-harmonica", "0-coast/zc-glass-armonica"],
+      "sounds": [
+        "model-d/glass-harmonica",
+        "minimoog-model-d/glass-harmonica",
+        "0-coast/zc-glass-armonica"
+      ],
       "research": {
         "work": "W. A. Mozart, Adagio in C for Glass Harmonica, K. 356 (617a), 1791",
         "part": "A slow C major line, up to E and back to a long C, four bars.",
@@ -23214,7 +23235,7 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/mbira-nhemamusasa"],
+      "sounds": ["model-d/mbira-nhemamusasa", "minimoog-model-d/mbira-nhemamusasa"],
       "research": {
         "work": "Traditional, “Nhemamusasa”, Shona mbira music",
         "part": "Twenty-four pulses of one hand’s part: high and low notes alternating over the cycle’s four chords.",
@@ -24247,6 +24268,7 @@
       },
       "sounds": [
         "model-d/triangle-swell-pad",
+        "minimoog-model-d/triangle-swell-pad",
         "malevolent/mal-roach-swell",
         "ems-vcs3/vcs3-blooming-spring-pad"
       ],

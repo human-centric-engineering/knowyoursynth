@@ -74,6 +74,10 @@
     {
       "sound": "polivoks/pv-post-punk-pulse",
       "reason": "Names no work, and the batch has New Order only as bass lines and a sequenced loop, not a lead; the line is the lesson’s own, written to the style rather than taken from the record."
+    },
+    {
+      "sound": "minimoog-model-d/open-buzz-bass",
+      "reason": "Its Model D original’s pattern sits more than six semitones from where this sound plays, so it keeps its own riff (pattern-library.md, Sounds added after the batches)."
     }
   ],
   "patterns": [
@@ -6889,7 +6893,12 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/enola-gay-lead", "jupiter-6/jp6-enola-hook", "grandmother/gm-enola-lead"],
+      "sounds": [
+        "model-d/enola-gay-lead",
+        "minimoog-model-d/enola-gay-lead",
+        "jupiter-6/jp6-enola-hook",
+        "grandmother/gm-enola-lead"
+      ],
       "research": {
         "work": "Orchestral Manoeuvres in the Dark, “Enola Gay”, Organisation, 1980",
         "part": "Four bars of the main synth theme: F, F, A, B♭, C, B♭, A, F; then the same shape from D.",
@@ -10296,7 +10305,7 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/bright-seq-arp"],
+      "sounds": ["model-d/bright-seq-arp", "minimoog-model-d/bright-seq-arp"],
       "research": {
         "work": "Yazoo, “Only You”, Upstairs at Eric’s, 1982",
         "part": "Four bars of the verse arpeggio in eighths, over A, A♭, F♯, E, D and E.",

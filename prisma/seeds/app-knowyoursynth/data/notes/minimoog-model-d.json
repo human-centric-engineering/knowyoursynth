@@ -1,0 +1,166 @@
+{
+  "synth": "minimoog-model-d",
+  "unusual": [
+    {
+      "target": "mod.mix",
+      "text": "Most synths give each modulation source its own amount knob. Here two sources share one crossfader, so more of one means less of the other, and the overall amount is the mod wheel's. The middle gives both at once: vibrato with some noise in it, for example."
+    },
+    {
+      "target": "mod.srcA",
+      "text": "The 1970s Minimoog had only the first choice on each of these switches: Oscillator 3 and noise. The filter envelope on this reissue, and the LFO on the other switch, were added later, so a pitch sweep or vibrato no longer costs you an oscillator."
+    },
+    {
+      "target": "mod.srcB",
+      "text": "The 1970s Minimoog had no LFO, so its second source was noise and nothing else. The LFO position is a later addition and is the one most players leave it on."
+    },
+    {
+      "target": "lfo.rate",
+      "text": "A dedicated LFO is an addition of the reissue. On the original Minimoog, vibrato meant giving up Oscillator 3: set it to LO and take it off the keyboard. That method still works and is worth knowing, because Oscillator 3 offers six wave shapes against the LFO’s two."
+    },
+    {
+      "target": "lfo.shape",
+      "text": "There is no shape switch on the hardware: the LFO RATE knob pushes and pulls. Pushed down it gives a triangle; pulled up, with a click, a square. The app draws it as a small switch beside the knob."
+    },
+    {
+      "target": "ctl.glideOn",
+      "text": "GLIDE has a switch as well as a knob, on the left-hand panel beside the wheels, so a glide can be set once and brought in or out mid-song without touching its time."
+    },
+    {
+      "target": "env.decay",
+      "text": "A Minimoog contour has three knobs, not four: attack, decay and sustain. There is no release knob. This one switch, on the left-hand panel, re-uses each contour’s DECAY TIME as its release, so release is either the same as decay or nothing at all, for both contours at once."
+    },
+    {
+      "target": "osc3.kbd",
+      "text": "Most synths only have \"keyboard tracking\" on the filter. Here it is on an oscillator: switched off, Oscillator 3 ignores the keys and becomes a fixed drone or a slow modulator. It is how a synth designed without an LFO got one."
+    },
+    {
+      "target": "osc1.range",
+      "text": "Feet come from pipe organs: a pipe half as long sounds an octave higher, so 8’ is an octave above 16’. Other synths show the same thing as an octave number or a transpose switch. LO is the unusual setting: it takes an audio oscillator down to LFO speeds."
+    },
+    {
+      "target": "osc2.range",
+      "text": "Feet come from pipe organs: a pipe half as long sounds an octave higher, so 8’ is an octave above 16’. Other synths show the same thing as an octave number or a transpose switch. LO is the unusual setting: it takes an audio oscillator down to LFO speeds."
+    },
+    {
+      "target": "osc3.range",
+      "text": "Feet come from pipe organs: a pipe half as long sounds an octave higher, so 8’ is an octave above 16’. Other synths show the same thing as an octave number or a transpose switch. LO is the unusual setting: it takes an audio oscillator down to LFO speeds."
+    },
+    {
+      "target": "osc1.wave",
+      "text": "The second position, a triangle blended with a sawtooth, is a Moog speciality found on few other synths: softer than a sawtooth, brighter than a triangle. There is also no pulse-width knob. You choose one of three fixed widths, so the sweeping pulse-width sound of other synths is not available."
+    },
+    {
+      "target": "osc2.wave",
+      "text": "The second position, a triangle blended with a sawtooth, is a Moog speciality found on few other synths. Pulse width is a choice of three fixed settings, not a knob, so it cannot be modulated."
+    },
+    {
+      "target": "osc3.wave",
+      "text": "Oscillator 3 swaps the triangle-sawtooth for a reverse sawtooth. It is there for modulation: with Oscillator 3 used as an LFO it gives a ramp that falls instead of one that rises."
+    },
+    {
+      "target": "osc2.freq",
+      "text": "Oscillator 1 has no tuning knob of its own. It is the reference, and the other two are tuned against it. The range is wide enough to set a musical interval, not only a slight detune, so one key can play a fifth."
+    },
+    {
+      "target": "osc3.freq",
+      "text": "Oscillator 1 has no tuning knob of its own. It is the reference, and the other two are tuned against it. The range is wide enough to set a musical interval, not only a slight detune."
+    },
+    {
+      "target": "mix.osc1On",
+      "text": "Separate on/off switches for each mixer source are rare now. They let you mute a source without losing its level, which is useful for checking one oscillator alone while you build a sound."
+    },
+    {
+      "target": "mix.osc2On",
+      "text": "Separate on/off switches for each mixer source are rare now. They let you mute a source without losing its level, which is useful for checking one oscillator alone while you build a sound."
+    },
+    {
+      "target": "mix.osc3On",
+      "text": "Separate on/off switches for each mixer source are rare now. They let you mute a source without losing its level, which is useful for checking one oscillator alone while you build a sound."
+    },
+    {
+      "target": "filter.kbd1",
+      "text": "Most synths have one key-tracking knob. The Minimoog has two switches worth one third and two thirds, which add up to four settings: none, a third, two thirds and full."
+    },
+    {
+      "target": "filter.kbd2",
+      "text": "Most synths have one key-tracking knob. The Minimoog has two switches worth one third and two thirds, which add up to four settings: none, a third, two thirds and full."
+    },
+    {
+      "target": "fenv.decay",
+      "text": "This knob does two jobs. It is the usual decay, and with the DECAY switch on it is also the release time, which most synths put on a fourth knob. The two cannot be set separately."
+    },
+    {
+      "target": "aenv.decay",
+      "text": "This knob does two jobs. It is the usual decay, and with the DECAY switch on it is also the release time, which most synths put on a fourth knob. The two cannot be set separately."
+    },
+    {
+      "target": "filter.cutoff",
+      "text": "The scale runs from −5 to +5, not 0 to 10. Each number is one octave, so 0 is the middle of the filter’s range and not \"closed\", and moving from 0 to 1 doubles the cutoff frequency."
+    },
+    {
+      "target": "filter.emphasis",
+      "text": "EMPHASIS is Moog’s word for what every other maker calls resonance, Q or peak. On the hardware, a Moog ladder filter also loses some bass as emphasis rises, which is why resonant Minimoog basses are often thinner than you expect."
+    },
+    {
+      "target": "filter.contour",
+      "text": "\"Contour\" is Moog’s word for an envelope, so AMOUNT OF CONTOUR is what other synths call envelope amount or EG depth."
+    },
+    {
+      "target": "out.a440",
+      "text": "A built-in tuning tone dates from before synths stayed in tune by themselves. Analogue oscillators drift as they warm up, and players tuned by ear against this tone between songs."
+    },
+    {
+      "target": "filter",
+      "text": "Moog’s names differ from everyone else’s here: EMPHASIS is resonance, and a \"contour\" is an envelope. The three knobs on the lower row are the filter envelope."
+    },
+    {
+      "target": "mix.ext",
+      "text": "Minimoog players found this trick by running a cable from the headphone socket back into the external input. The reissue wires the loop in, so it works with no cable; the manual advises keeping the main VOLUME at 6 or below for musical overdrive. On most other synths you would need a separate overdrive to get near it."
+    },
+    {
+      "target": "mix.extOn",
+      "text": "Minimoog players found this trick by running a cable from the headphone socket back into the external input. The reissue wires the loop in, so it works with no cable."
+    },
+    {
+      "target": "controllers",
+      "text": "Most synths have a depth knob for their modulation. The Minimoog has none: the mod wheel is the depth, so with the wheel down nothing moves, whatever the switches say. Push the wheel up to hear the modulation mix."
+    },
+    {
+      "target": "lefthand",
+      "text": "On the hardware these sit to the left of the keys with the pitch and mod wheels, so one hand can bend, add vibrato and switch glide while the other plays. The pitch wheel bends a fifth either way, further than most."
+    },
+    {
+      "target": "patch",
+      "text": "The reissue’s patch points are on a panel along its top edge, behind the controls, where the original had only a few. They let it play other gear (pitch, gate, velocity) and take a pedal or another synth’s voltages into the oscillators, filter and loudness."
+    },
+    {
+      "target": "loudness",
+      "text": "Loudness contour is Moog’s name for the amplifier (VCA) envelope. It has three knobs, not the usual four: there is no release knob, and the DECAY switch on the left-hand panel re-uses DECAY TIME for that job."
+    },
+    {
+      "target": "j.velOut",
+      "text": "Velocity reaches the sound only through a cable: the keys send it here, and nothing inside the Minimoog listens to it until it is patched to the filter or loudness."
+    }
+  ],
+  "limits": {
+    "intro": "Every control in the signal path is modelled: three oscillators, the mixer with its noise and external input, the ladder filter, both contours, the LFO and the modulation mix the mod wheel brings in.",
+    "items": [
+      {
+        "title": "What is not modelled",
+        "text": "The keyboard’s after pressure and its AFTER PRESSURE output, and the VELOCITY and AFTER PRESSURE trimpots beside them. The power-on settings held by keys at switch-on: note priority (the hardware plays the lowest key by default; here the voice plays the last key pressed), multi-trigger, the velocity curve, MIDI channels and transpose, local control and the tuning tables. MIDI IN, OUT and THRU: playing comes from the on-screen keyboard or a MIDI keyboard connected through the button in the header. The headphone VOLUME knob, since the app plays the main output. The power switch. The ten to twenty minutes of warm-up the manual asks for."
+      },
+      {
+        "title": "Where the app differs",
+        "text": "The LOUDNESS input adds to the loudness contour’s level here, where on the hardware it sets the second amplifier, full with nothing plugged in. The two main outputs, HIGH and LOW, are one jack. The mod-bus noise is the audio noise, where the manual says it is a shade darker (pink with WHITE set, red with PINK). The OVERLOAD lamp lights from the app’s own reading of the mixer."
+      },
+      {
+        "title": "Ranges that are the app’s own",
+        "text": "The manual gives the oscillators’, LFO’s, filter’s, contours’ and glide’s ranges, and the pitch wheel’s fifth, which the app follows. It does not give the printed scales of TUNE, CUTOFF or the FREQUENCY knobs, the pulse widths of the three pulse positions, the LFO’s or glide’s taper, or how deep the modulation goes at the top of the mod wheel, so those are the app’s, shared with the Model D. The contour knobs follow their printed scale to 10 seconds; the manual gives decay to over 35 seconds, which the printed scale does not show."
+      },
+      {
+        "title": "Where its manual disagrees with itself",
+        "text": "The filter text gives the cutoff up to 32 kHz and the specification 20 kHz; the app follows the specification. One patch sheet is called Sync-Strike, though the Model D has no sync."
+      }
+    ]
+  }
+}

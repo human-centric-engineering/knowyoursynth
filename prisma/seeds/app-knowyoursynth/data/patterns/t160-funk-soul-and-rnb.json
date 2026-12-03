@@ -142,6 +142,14 @@
     {
       "sound": "polivoks/pv-talk-box",
       "reason": "Names no work, and the batch has Zapp only as the bass of “More Bounce to the Ounce”, not a lead; the line is the lesson’s own, written to the style rather than taken from the record."
+    },
+    {
+      "sound": "minimoog-model-d/squelch-brass-stab",
+      "reason": "Its Model D original’s pattern sits more than six semitones from where this sound plays, so it keeps its own riff (pattern-library.md, Sounds added after the batches)."
+    },
+    {
+      "sound": "minimoog-model-d/reach-for-it-lead",
+      "reason": "Its Model D original’s pattern sits more than six semitones from where this sound plays, so it keeps its own riff (pattern-library.md, Sounds added after the batches)."
     }
   ],
   "patterns": [
@@ -370,6 +378,7 @@
       },
       "sounds": [
         "model-d/funk-bass",
+        "minimoog-model-d/funk-bass",
         "poly-d/pd-funk-bass",
         "take-5/t5-flash-light-bass",
         "neutron/env-res-bubble-bass",
@@ -9988,7 +9997,11 @@
         ],
         "chain": [0]
       },
-      "sounds": ["deepmind-12d/wurli-tremolo", "model-d/whatd-i-say-wurlitzer"],
+      "sounds": [
+        "deepmind-12d/wurli-tremolo",
+        "model-d/whatd-i-say-wurlitzer",
+        "minimoog-model-d/whatd-i-say-wurlitzer"
+      ],
       "research": {
         "work": "Ray Charles, “What’d I Say”, 1959",
         "part": "The two-bar riff: E, B, B, D, E, then the same without the low E.",

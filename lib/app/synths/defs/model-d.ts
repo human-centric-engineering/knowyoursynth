@@ -19,7 +19,6 @@
 import type {
   Area,
   Control,
-  ControlOption,
   ControlValues,
   Decor,
   EngineContext,
@@ -29,25 +28,25 @@ import type {
   InputJack,
   Jack,
   KnobControl,
-  KnobScale,
   KnobStyle,
-  OscParams,
   OutputJack,
   RockerControl,
   SynthDef,
   WaveShape,
 } from '@/lib/app/synths/contract';
 import { type OmitEach, num } from '@/lib/app/synths/lib/def-kit';
+import { clamp, fmtHz, fmtSemi, fmtTime, level10 } from '@/lib/app/synths/lib/maps';
 import {
-  clamp,
-  type CurvePoint,
-  expMap,
-  fmtHz,
-  fmtSemi,
-  fmtTime,
-  level10,
-  pwl,
-} from '@/lib/app/synths/lib/maps';
+  cutoffHz,
+  ENV_SCALE,
+  envTime,
+  lfoHz,
+  RANGE_SEMI,
+  RANGES,
+  S10,
+  WAVE_MIX,
+  wavePositions,
+} from '@/lib/app/synths/defs/minimoog-kit';
 
 type KnobRest = OmitEach<KnobControl, 'id' | 'type' | 'x' | 'y' | 'r' | 'style'>;
 type RockerRest = OmitEach<
@@ -56,52 +55,6 @@ type RockerRest = OmitEach<
 > &
   Partial<Pick<RockerControl, 'module'>>;
 type JackRest<J extends Jack> = Omit<J, 'id' | 'x' | 'y' | 'r' | 'label' | 'labelPos' | 'dir'>;
-
-// Contour time scale as printed on the panel: 10 M-SEC · 200 · 600 · 1 SEC · 5 · 10
-const ENV_PTS: CurvePoint[] = [
-  [0, 0.003],
-  [2, 0.2],
-  [4, 0.6],
-  [6, 1],
-  [8, 5],
-  [10, 10],
-];
-const envTime = (v: number): number => pwl(v, ENV_PTS, true);
-const ENV_SCALE: KnobScale = {
-  ticks: 11,
-  labels: [
-    { at: 0, text: '10' },
-    { at: 2, text: '200' },
-    { at: 4, text: '600' },
-    { at: 6, text: '1' },
-    { at: 8, text: '5' },
-    { at: 10, text: '10' },
-  ],
-};
-const S10: KnobScale = { nums: [0, 2, 4, 6, 8, 10], ticks: 11 };
-const cutoffHz = (v: number): number => expMap((v + 5) / 10, 20, 20000);
-const lfoHz = (v: number): number => expMap(v / 10, 0.05, 200);
-
-const RANGES: ControlOption[] = [
-  { v: 'lo', label: 'LO', a: -100 },
-  { v: '32', label: "32'", a: -60 },
-  { v: '16', label: "16'", a: -20 },
-  { v: '8', label: "8'", a: 20 },
-  { v: '4', label: "4'", a: 60 },
-  { v: '2', label: "2'", a: 100 },
-];
-const RANGE_SEMI: Record<string, number> = { lo: -72, 32: -24, 16: -12, 8: 0, 4: 12, 2: 24 };
-const wavePositions = (third: string): ControlOption[] =>
-  ['tri', third, 'saw', 'sq', 'wide', 'narrow'].map((v, i) => ({ v, label: '', a: -100 + i * 40 }));
-const WAVE_MIX: Record<string, Pick<OscParams, 'mix' | 'pw'>> = {
-  tri: { mix: { tri: 1 }, pw: 0.5 },
-  shark: { mix: { shark: 1 }, pw: 0.5 },
-  rsaw: { mix: { rsaw: 1 }, pw: 0.5 },
-  saw: { mix: { saw: 1 }, pw: 0.5 },
-  sq: { mix: { pulse: 1 }, pw: 0.5 },
-  wide: { mix: { pulse: 1 }, pw: 0.3 },
-  narrow: { mix: { pulse: 1 }, pw: 0.14 },
-};
 
 const OSC_Y = [215, 378, 541];
 const controls: Control[] = [];

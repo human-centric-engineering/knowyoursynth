@@ -258,7 +258,7 @@ describe('the committed family seed data', () => {
       grandmother: ['model-15', 'grandmother'],
       'jupiter-8': ['jupiter-8', null],
       kobol: ['kobol', null],
-      minimoog: ['model-d', null, null],
+      minimoog: ['model-d', null, 'minimoog-model-d'],
       'moog-modular-systems': ['system-15', 'system-35', 'system-55', null, null, null],
       'ms-20': ['k2', null],
       'music-easel': ['buchla-easel', null],

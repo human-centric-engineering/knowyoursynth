@@ -3519,7 +3519,11 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/resonant-sweep-lead", "jupiter-8/jp8-rush-lead"],
+      "sounds": [
+        "model-d/resonant-sweep-lead",
+        "minimoog-model-d/resonant-sweep-lead",
+        "jupiter-8/jp8-rush-lead"
+      ],
       "research": {
         "work": "Rush, “Tom Sawyer”, Moving Pictures, 1981",
         "part": "The 7/8 synth-break figure, A, F♯, G♯, E, F♯, D, A, F♯, G♯, E, F♯, B, twice; a third time with D for its last F♯; then a fourth bar ending on a held D.",
@@ -6096,6 +6100,7 @@
       "sounds": [
         "take-5/t5-backwards-swell",
         "model-d/backwards-guitar-swell",
+        "minimoog-model-d/backwards-guitar-swell",
         "0-coast/zc-reverse-swell"
       ],
       "research": {
@@ -13308,7 +13313,11 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/riders-piano-bass", "deepmind-12d/rhodes-bass"],
+      "sounds": [
+        "model-d/riders-piano-bass",
+        "minimoog-model-d/riders-piano-bass",
+        "deepmind-12d/rhodes-bass"
+      ],
       "research": {
         "work": "The Doors, “Riders on the Storm”, L.A. Woman, 1971",
         "part": "The bass line in eighths: E, B, G, B, E, A, C♯, A, over and over.",
@@ -19500,6 +19509,7 @@
       },
       "sounds": [
         "model-d/oldfield-tubular-bells",
+        "minimoog-model-d/oldfield-tubular-bells",
         "take-5/t5-tubular-bells",
         "grandmother/gm-tubular-bells-motif"
       ],
