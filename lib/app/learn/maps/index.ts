@@ -1,10 +1,13 @@
 import type { LessonMap } from '@/lib/app/learn/lesson-map';
+import { catMap } from '@/lib/app/learn/maps/cat';
 import { modelDMap } from '@/lib/app/learn/maps/model-d';
 import { ms5Map } from '@/lib/app/learn/maps/ms-5';
 import { odysseyMap } from '@/lib/app/learn/maps/odyssey';
+import { polivoksMap } from '@/lib/app/learn/maps/polivoks';
 import { pro1Map } from '@/lib/app/learn/maps/pro-1';
 import { sh09Map } from '@/lib/app/learn/maps/sh-09';
 import { sh5Map } from '@/lib/app/learn/maps/sh-5';
+import { waspDeluxeMap } from '@/lib/app/learn/maps/wasp-deluxe';
 
 /**
  * The synths the lesson can be shown on (`f-learn` t-376): one lesson map each, in the order the picker lists them.
@@ -18,6 +21,9 @@ export const LESSON_MAPS: readonly LessonMap[] = [
   sh5Map,
   ms5Map,
   odysseyMap,
+  catMap,
+  waspDeluxeMap,
+  polivoksMap,
 ];
 
 /** The synth the lesson opens on. */

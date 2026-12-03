@@ -44,6 +44,9 @@ describe('every lesson map', () => {
       'sh-5': 'Roland',
       'ms-5': 'Roland',
       'behringer-odyssey': 'ARP',
+      cat: 'Octave',
+      'wasp-deluxe': 'EDP',
+      polivoks: 'Formanta',
     });
   });
 
