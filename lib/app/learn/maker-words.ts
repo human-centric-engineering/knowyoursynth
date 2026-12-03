@@ -228,11 +228,147 @@ const ARP: MakerWords = {
   ],
 };
 
+/** The CAT copies the Octave Cat's panel. */
+const OCTAVE: MakerWords = {
+  brand: 'Octave',
+  why: 'The CAT copies the Octave Cat’s panel, which reads like an engineer’s drawing: Fc and Q for the filter’s cutoff and resonance, and transient generators for its envelopes.',
+  basics: [
+    [
+      'Envelope',
+      'Transient generators',
+      'The CAT’s two envelopes together: the ADSR, and the AR, which only rises and falls.',
+    ],
+    ['Cutoff', 'Fc', 'Where the filter starts cutting: the engineer’s symbol for it.'],
+    [
+      'Resonance',
+      'Q',
+      'A boost right at the cutoff. Turned right up, the filter whistles on its own.',
+    ],
+    [
+      'Envelope amount',
+      'Modulation depth',
+      'The filter’s right-hand MODULATION DEPTH, its switch on ADSR or AR: how far the envelope opens it.',
+    ],
+    [
+      'Oscillator level',
+      'Audio level',
+      'Each of a VCO’s waves has its own level slider, so the waves are mixed, not switched.',
+    ],
+    [
+      'Octave',
+      'Coarse, octave shift',
+      'No octave switch on the VCO: COARSE tunes it a little over an octave a step. OCTAVE SHIFT moves the whole keyboard two.',
+    ],
+  ],
+  more: [
+    [
+      'Key tracking',
+      'Keyboard control',
+      'The filter’s KEYBOARD CONTROL knob: at MAX the cutoff follows the keys exactly.',
+    ],
+    [
+      'LFO routing',
+      'Modulation depth',
+      'The left-hand MODULATION DEPTH in each section, its switch on the LFO’s sine, square or S+H.',
+    ],
+    ['Portamento', 'Glide', 'Notes slide into each other instead of jumping.'],
+  ],
+  elsewhere: [
+    ['Moog says', ['Cutoff frequency', 'Emphasis', 'Contour']],
+    ['Roland says', ['Resonance', 'Envelope']],
+  ],
+};
+
+/** The WASP Deluxe copies Electronic Dream Plant's Wasp. */
+const EDP: MakerWords = {
+  brand: 'EDP',
+  why: 'The WASP Deluxe copies the panel of Electronic Dream Plant’s Wasp, labels and all: short words such as FT and ENH, and a control oscillator and a control envelope for whatever moves the sound.',
+  basics: [
+    [
+      'Envelope',
+      'VCA env, control env',
+      'Two envelope generators: VCA ENV shapes the loudness, CONTROL ENV moves the filter and only rises and falls.',
+    ],
+    ['Cutoff', 'Freq', 'The filter’s frequency: its cutoff in low-pass, its centre in band-pass.'],
+    [
+      'Resonance',
+      '‘Q’',
+      'A boost round the filter frequency. Turned right up, the filter whistles on its own.',
+    ],
+    [
+      'Envelope amount',
+      'Filter control',
+      'The FILTER CONTROL knob beside CONTROL ENV: clockwise it opens the filter on each note, anticlockwise it dips it.',
+    ],
+    [
+      'Release',
+      'Decay',
+      'No release knob: the VCA envelope’s DECAY also sets the fade after you let go.',
+    ],
+    ['Octave', 'FT, in feet', 'FT is feet: 32 is the lowest, 2 the highest, 8 the middle.'],
+  ],
+  more: [
+    [
+      'LFO',
+      'Control osc',
+      'The CONTROL OSC is the LFO, fast enough at the top to be heard as a growl.',
+    ],
+    [
+      'LFO routing',
+      'Filter control',
+      'The FILTER CONTROL knob beside the control oscillator: how far it moves the filter, either way.',
+    ],
+    ['Portamento', 'Glide', 'Notes slide into each other instead of jumping.'],
+  ],
+  elsewhere: [
+    ['Moog says', ['Emphasis', 'Contour']],
+    ['Roland says', ['Resonance', 'LFO']],
+  ],
+};
+
+/** The Polivoks: its panel is printed in Russian, and the words follow it in English, the Russian beside them. */
+const FORMANTA: MakerWords = {
+  brand: 'Formanta',
+  why: 'Formanta built the Polivoks in the Soviet Union, and its panel is printed in Russian. Most of its words are the plain ones, translated; the surprises are the envelope’s sustain, its pedestal, and its release, its after-sound.',
+  basics: [
+    ['Oscillator', 'Generator (ГЕНЕРАТОР)', 'Two, Generator I and Generator II.'],
+    [
+      'Envelope',
+      'Envelope (ОГИБАЮЩАЯ)',
+      'Two, each with all four stages: one for the filter, one for the amplifier.',
+    ],
+    ['Sustain', 'Pedestal (ПЬЕДЕСТАЛ)', 'The level an envelope holds while the key is down.'],
+    ['Release', 'After-sound (ПОСЛЕЗВУЧ.)', 'How long the note takes to fade after you let go.'],
+    [
+      'Cutoff',
+      'Cutoff frequency (ЧАСТОТА СРЕЗА)',
+      'Where the filter starts cutting. Fully down, nothing gets through.',
+    ],
+    ['Octave', 'Range (ДИАПАЗОН), in feet', 'Organ-pipe lengths: 16’ is an octave below 8’.'],
+  ],
+  more: [
+    ['LFO', 'Modulator (МОДУЛЯТОР)', 'The slow oscillator that moves things for you.'],
+    [
+      'LFO routing',
+      'Modulation (МОДУЛЯЦИЯ)',
+      'A MODULATION knob in each section: in the filter, how far the modulator moves the cutoff. No switch.',
+    ],
+    ['Portamento', 'Glissando (ГЛИССАНДО)', 'Notes slide into each other instead of jumping.'],
+  ],
+  elsewhere: [
+    ['Moog says', ['Emphasis', 'Contour', 'Glide']],
+    ['Roland says', ['Sustain', 'Release', 'Portamento']],
+  ],
+};
+
 const WORDS: Record<string, MakerWords> = {
   Moog: MOOG,
   Sequential: SEQUENTIAL,
   Roland: ROLAND,
   ARP,
+  Octave: OCTAVE,
+  EDP,
+  Formanta: FORMANTA,
 };
 
 /** Synths whose panel speaks another brand's words than their maker's, by synth id. */
@@ -241,6 +377,8 @@ const PANEL_WORDS: Record<string, string> = {
   'pro-1': 'Sequential',
   'ms-5': 'Roland',
   'behringer-odyssey': 'ARP',
+  cat: 'Octave',
+  'wasp-deluxe': 'EDP',
 };
 
 /** The words a synth's panel uses, or null when the lesson has none for its brand yet. */

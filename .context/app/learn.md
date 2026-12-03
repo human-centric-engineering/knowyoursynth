@@ -40,8 +40,8 @@ chapters, which get the lesson's settings and the ways to change them as one `Le
 page starts from the lesson's start, and from the first synth: the pick is not carried from one
 part to the other.
 
-The picker lists six synths (`LESSON_MAPS`): the Model D, then the Pro-1, SH-09, SH-5, MS-5 and
-ODYSSEY (t-378). Everything on the page that is a synth's own comes from its map: the notes headed
+The picker lists nine synths (`LESSON_MAPS`): the Model D, then the Pro-1, SH-09, SH-5, MS-5 and
+ODYSSEY (t-378), then the CAT, WASP Deluxe and Polivoks (t-379). Everything on the page that is a synth's own comes from its map: the notes headed
 "On the …", the names on the sliders and tabs, the signal path's stations, the filter's own voice
 step by step, and what it lacks.
 
@@ -108,11 +108,14 @@ no definition, so the drawings render on the server.
 - **`absent`**: the ideas the synth does not have, each with `why`, what the lesson shows in
   place of the control (the slider or switch is not drawn), and `reads`, what the lesson reads
   for it (the AR's sustain is always 10, the SH-09's filter always tracks). Its link is left
-  out. A synth with no filter modulation switch, whose filter MOD slider is both route and depth
-  (SH-09, SH-5, MS-5, ODYSSEY), marks `lfoToFilter` absent: the lesson reads it as on while the
+  out. A synth with no filter modulation switch, whose filter MOD control is both route and depth
+  (SH-09, SH-5, MS-5, ODYSSEY, CAT, WASP Deluxe, Polivoks), marks `lfoToFilter` absent: the lesson reads it as on while the
   depth is up and `lfoRoute` is set, and turning it off turns the depth to its lowest (on, with no depth given, sets
   "Make wind from noise"'s 4.5). A synth
   with no noise source offers no "Make wind from noise".
+  A synth with no level for its oscillator (the CAT, a slider per wave) marks `oscLevel`
+  absent and keeps `oscOn`, its switch into the filter: the lesson writes the switch for the
+  level, reads the level as 0 while it is off, and Part 2 reads out no level.
 - **`base`**: the panel the lesson starts from: one oscillator heard, nothing moving, the lesson's
   start. The new maps build it with `lessonStart(links, quiet)`, so it reads back as the
   lesson's start but for what `absent` fixes and settings that share a control (the SH-09's
@@ -129,13 +132,16 @@ no definition, so the drawings render on the server.
 
 ### What each synth lacks
 
-| Synth      | Plays | Envelopes                                   | Absent                                                                     |
-| ---------- | ----- | ------------------------------------------- | -------------------------------------------------------------------------- |
-| Model D    | Osc 1 | filter and loudness contours, DECAY switch  | nothing                                                                    |
-| Pro-1      | Osc B | filter and amp ADSRs, RELEASE knobs         | nothing (it plays Osc B: only B has a triangle)                            |
-| SH-09      | VCO   | one ADSR, standing for both of the lesson's | noise (a VCO waveform), key tracking (always on), filter modulation switch |
-| SH-5, MS-5 | VCO-1 | ADSR on the VCF, AR on the VCA              | loudness sustain and release switch (the AR), filter modulation switch     |
-| ODYSSEY    | VCO-1 | ADSR on the VCF, AR on the VCA              | as the SH-5; its octaves are places on FREQUENCY COARSE                    |
+| Synth       | Plays | Envelopes                                   | Absent                                                                                                                               |
+| ----------- | ----- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Model D     | Osc 1 | filter and loudness contours, DECAY switch  | nothing                                                                                                                              |
+| Pro-1       | Osc B | filter and amp ADSRs, RELEASE knobs         | nothing (it plays Osc B: only B has a triangle)                                                                                      |
+| SH-09       | VCO   | one ADSR, standing for both of the lesson's | noise (a VCO waveform), key tracking (always on), filter modulation switch                                                           |
+| SH-5, MS-5  | VCO-1 | ADSR on the VCF, AR on the VCA              | loudness sustain and release switch (the AR), filter modulation switch                                                               |
+| ODYSSEY     | VCO-1 | ADSR on the VCF, AR on the VCA              | as the SH-5; its octaves are places on FREQUENCY COARSE                                                                              |
+| CAT         | VCO 1 | ADSR on the VCF, AR on the VCA              | as the SH-5; VCO 1's level (a slider per wave; VCO 1 AUDIO switches it in)                                                           |
+| WASP Deluxe | OSC 1 | control env on the filter, VCA env          | filter sustain and release (attack and decay only), loudness release (DECAY sets it), key tracking (fixed), filter modulation switch |
+| Polivoks    | Gen I | filter and amplifier ADSRs, knobs 0 to 6    | key tracking (none), filter modulation switch                                                                                        |
 
 On an AR the lesson's loudness Decay turns the AR's RELEASE: with no sustain to fall to, the
 fade the lesson draws is the release.

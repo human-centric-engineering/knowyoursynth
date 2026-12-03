@@ -44,6 +44,7 @@ vi.mock('@/components/app/synth/keyboard', () => ({ Keyboard: () => <div /> }));
 
 import { LessonPage, type LessonSynth } from '@/components/app/learn/lesson-page';
 import { highlightStore } from '@/components/app/synth/stores';
+import { catMap } from '@/lib/app/learn/maps/cat';
 import { odysseyMap } from '@/lib/app/learn/maps/odyssey';
 import { sh09Map } from '@/lib/app/learn/maps/sh-09';
 import { getSynthDef } from '@/lib/app/synths/defs';
@@ -140,6 +141,19 @@ describe('Part 1 on the ODYSSEY', () => {
     await user.click(screen.getByRole('button', { name: 'ADSR on the VCF' }));
     expect(screen.getByLabelText('Sustain')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'ADSR release on' })).toBeInTheDocument();
+  });
+});
+
+describe('Part 2 on the CAT', () => {
+  it('says how VCO 1 goes in and out instead of a level, and reads out no level it does not have', async () => {
+    const CAT: LessonSynth = { id: 'cat', name: 'CAT', maker: 'Behringer', design: 'faithful' };
+    render(<LessonPage part={2} synth={CAT} synths={[CAT]} onPick={vi.fn()} map={catMap} />);
+    await screen.findByText('Panel ready');
+    expect(screen.queryByLabelText('VCO 1')).not.toBeInTheDocument();
+    expect(screen.getByText(catMap.absent?.oscLevel?.why ?? '-')).toBeInTheDocument();
+    expect(screen.queryByText(/driving the filter/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/^VCO 1 \d/)).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Make wind from noise' })).toBeInTheDocument();
   });
 });
 

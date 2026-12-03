@@ -23,6 +23,7 @@ import {
   toPanel,
   type LessonMap,
 } from '@/lib/app/learn/lesson-map';
+import { catMap } from '@/lib/app/learn/maps/cat';
 import { modelDMap } from '@/lib/app/learn/maps/model-d';
 import { odysseyMap } from '@/lib/app/learn/maps/odyssey';
 import { pro1Map } from '@/lib/app/learn/maps/pro-1';
@@ -274,6 +275,15 @@ describe('an idea a synth lacks (t-378)', () => {
       'vcf.mod': 4.5,
     });
     expect(controlsFor(sh5Map, ['lfoToFilter'])).toEqual(['vcf.mod', 'vcf.mod_src']);
+  });
+
+  it('lets a synth with no oscillator level still take the oscillator in and out by its switch (t-379)', () => {
+    // The CAT's VCO 1 has a level per wave and none of its own; VCO 1 AUDIO stands for "in the mix".
+    expect(toPanel(catMap, { oscLevel: 0 })).toEqual({ 'vcf.vco1Audio': false });
+    expect(toPanel(catMap, { oscLevel: 8 })).toEqual({ 'vcf.vco1Audio': true });
+    expect(fromPanel(catMap, { ...catMap.base, 'vcf.vco1Audio': false }).oscLevel).toBe(0);
+    expect(fromPanel(catMap, catMap.base).oscLevel).toBe(DEFAULT_SETTINGS.oscLevel);
+    expect(controlsFor(catMap, ['oscLevel'])).toEqual(['vcf.vco1Audio']);
   });
 
   it('turns one envelope from both of the lesson’s on a synth with one', () => {
