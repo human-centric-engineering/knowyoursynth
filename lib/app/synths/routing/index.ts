@@ -61,6 +61,7 @@ import { routing as crema } from '@/lib/app/synths/routing/crema';
 import { routing as sh09 } from '@/lib/app/synths/routing/sh-09';
 import { routing as sh5 } from '@/lib/app/synths/routing/sh-5';
 import { routing as ms5 } from '@/lib/app/synths/routing/ms-5';
+import { routing as minimoogModelD } from '@/lib/app/synths/routing/minimoog-model-d';
 
 export const SYNTH_ROUTINGS: SynthRouting[] = [
   modelD,
@@ -114,6 +115,7 @@ export const SYNTH_ROUTINGS: SynthRouting[] = [
   sh09,
   sh5,
   ms5,
+  minimoogModelD,
 ];
 
 /** The routings built from their definition, by synth id. */

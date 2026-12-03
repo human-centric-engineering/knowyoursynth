@@ -39,6 +39,7 @@ export const NATIVE_SYNTHS: readonly string[] = [
   'sh-09',
   'sh-5',
   'ms-5',
+  'minimoog-model-d',
 ];
 
 export const isNativeSynth = (id: string): boolean => NATIVE_SYNTHS.includes(id);
