@@ -45,8 +45,9 @@ describe('sitemap', () => {
       `${base}/synths/model-d/s/abcdefghjk`,
       `${base}/sound-design-intro`,
       `${base}/sound-design-intro/approaching-sound-design`,
+      `${base}/sound-design-intro/approaching-sound-design/going-further`,
     ]);
-    expect(entries.at(-3)).toMatchObject({ priority: 0.4, changeFrequency: 'monthly' });
+    expect(entries.at(-4)).toMatchObject({ priority: 0.4, changeFrequency: 'monthly' });
   });
 
   it('falls back to localhost when the app URL is not set', async () => {

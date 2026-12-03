@@ -1,4 +1,4 @@
-import type { LessonSynth } from '@/components/app/learn/part-one';
+import type { LessonSynth } from '@/components/app/learn/lesson-page';
 import { getListedSynthDesign } from '@/lib/app/catalogue/read';
 import { LESSON_MAPS } from '@/lib/app/learn/maps';
 import { getSynthDef } from '@/lib/app/synths/defs';

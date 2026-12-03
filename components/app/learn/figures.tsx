@@ -8,8 +8,10 @@ import {
   envelopeDotTime,
   formatHz,
   formatSeconds,
+  lfoHz,
   lowPassGain,
   relativeHarmonics,
+  triangleAt,
   waveAt,
   waveCoefficients,
   type Adsr,
@@ -108,7 +110,10 @@ const F_MIN = 40;
 const F_MAX = 16000;
 const SPAN = Math.log(F_MAX / F_MIN);
 
-/** The harmonics as bars on a log frequency axis; with `filter`, faint bars for the raw sound and solid ones for what gets through. */
+/**
+ * The harmonics as bars on a log frequency axis; with `filter`, faint bars for the raw sound and solid ones for what
+ * gets through. `level` (0–1) is how loud the oscillator is in the mix: at 0 there are no bars.
+ */
 function Harmonics({
   c,
   x0,
@@ -117,6 +122,7 @@ function Harmonics({
   h,
   fundamental,
   filter,
+  level = 1,
 }: {
   c: WaveCoefficients;
   x0: number;
@@ -125,10 +131,11 @@ function Harmonics({
   h: number;
   fundamental: number;
   filter?: { cutoff: number; resonance: number };
+  level?: number;
 }) {
   const xOf = (f: number) => x0 + (Math.log(f / F_MIN) / SPAN) * w;
   const bw = Math.max(2, Math.min(9, w / 90));
-  const rel = relativeHarmonics(c);
+  const rel = relativeHarmonics(c).map((a) => a * level);
   const bars: ReactNode[] = [];
   rel.forEach((a, i) => {
     const f = fundamental * (i + 1);
@@ -495,5 +502,114 @@ export function SoundEnvelopes({ s }: { s: LessonSettings }) {
       {draw(filterEnvelope(s), 'var(--filter)', 2)}
       {draw(loudEnvelope(s), 'var(--amp)', 36)}
     </svg>
+  );
+}
+
+/**
+ * The mixer (Part 2, t-377): the oscillator's harmonics through the filter at its level in the mix, and noise, which is
+ * every frequency at once, shaded as it comes out of the filter.
+ */
+export function MixFigure({ s }: { s: LessonSettings }) {
+  const c = waveCoefficients(s.wave);
+  const cutoff = lessonCutoffHz(s);
+  return (
+    <Figure label="The oscillator's harmonics and the noise, after the filter">
+      {(W, H) => {
+        const x0 = 8;
+        const y0 = 28;
+        const w = W - 16;
+        const h = H - 58;
+        let noise = '';
+        if (s.noise > 0.05) {
+          noise = `M${x0},${y0 + h}`;
+          for (let i = 0; i <= 160; i++) {
+            const f = F_MIN * Math.exp((i / 160) * SPAN);
+            const v = Math.min(
+              h,
+              barHeight((s.noise / 10) * 0.35 * lowPassGain(f, cutoff, s.emphasis)) * h
+            );
+            noise += `L${(x0 + (i / 160) * w).toFixed(1)},${(y0 + h - v).toFixed(1)}`;
+          }
+          noise += `L${x0 + w},${y0 + h}Z`;
+        }
+        return (
+          <>
+            <Harmonics
+              c={c}
+              x0={x0}
+              y0={y0}
+              w={w}
+              h={h}
+              fundamental={noteHz(s)}
+              filter={{ cutoff, resonance: s.emphasis }}
+              level={s.oscLevel / 10}
+            />
+            {noise && <path d={noise} fill="var(--mix)" opacity={0.45} />}
+          </>
+        );
+      }}
+    </Figure>
+  );
+}
+
+/** How far the LFO moves the filter line at full depth, in the drawing's octaves. */
+const LFO_OCTAVES = 2;
+
+/**
+ * Movement (Part 2, t-377): where the filter line sits over two seconds, swept up and down by the LFO when it is sent
+ * to the filter, and flat when it is not.
+ */
+export function LfoFigure({ s }: { s: LessonSettings }) {
+  const rate = lfoHz(s.lfoRate);
+  const depth = s.lfoToFilter ? (s.lfoDepth / 10) * LFO_OCTAVES : 0;
+  return (
+    <Figure label="Where the filter line sits over two seconds" short>
+      {(W, H) => {
+        const seconds = 2;
+        const left = 8;
+        const w = W - 16;
+        const top = 14;
+        const bottom = H - 26;
+        const y = (o: number) =>
+          (top + bottom) / 2 - (o / (LFO_OCTAVES * 1.1)) * ((bottom - top) / 2);
+        let path = '';
+        for (let i = 0; i <= 300; i++) {
+          const t = (i / 300) * seconds;
+          path += `${i ? 'L' : 'M'}${(left + (i / 300) * w).toFixed(1)},${y(depth * triangleAt(t * rate + 0.25)).toFixed(1)}`;
+        }
+        return (
+          <>
+            <line
+              x1={left}
+              x2={W - 8}
+              y1={y(0)}
+              y2={y(0)}
+              stroke="var(--kys-line)"
+              strokeDasharray="4 4"
+            />
+            <text x={left} y={y(0) - 6} style={{ fontSize: 12 }}>
+              cutoff knob
+            </text>
+            <path d={path} fill="none" stroke="var(--lfo)" strokeWidth={2.5} />
+            {[0, 1, 2].map((t) => (
+              <text
+                key={t}
+                x={left + (t / seconds) * w}
+                y={H - 6}
+                textAnchor={t === 0 ? 'start' : t === seconds ? 'end' : 'middle'}
+                style={{ fontSize: 12 }}
+              >
+                {t} s
+              </text>
+            ))}
+            {!s.lfoToFilter && (
+              <text x={W / 2} y={top + 12} textAnchor="middle" style={{ fill: 'var(--kys-text)' }}>
+                Filter modulation is off: the line stays put
+              </text>
+            )}
+          </>
+        );
+      }}
+    </Figure>
   );
 }

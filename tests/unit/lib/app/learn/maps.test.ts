@@ -1,6 +1,7 @@
 /**
- * The lesson maps (`f-learn` t-376): every map fits its synth, a map that names a control the synth does not have
- * fails, and the Model D's sounds read back as the approved mock-up's settings.
+ * The lesson maps (`f-learn` t-376, t-377): every map fits its synth, a map that names a control the synth does not
+ * have fails, Part 2's ideas are required of every map, and the Model D's sounds read back as the approved mock-up's
+ * settings.
  *
  * @see lib/app/learn/map-guard.ts
  * @see lib/app/learn/maps/index.ts
@@ -90,6 +91,51 @@ describe('the guard', () => {
       ])
     );
     expect(CHECKLIST.map((s) => s.id).sort()).toEqual(Object.keys(modelDMap.where).sort());
+  });
+
+  it('requires Part 2’s ideas: the knobs, key tracking and a route the synth can hold', () => {
+    expect(
+      broken((m) => ({ ...m, more: { ...m.more, glide: { control: 'ctl.glyde', at: [0, 10] } } }))
+    ).toContain('glide: model-d has no control ctl.glyde');
+    expect(
+      broken((m) => ({ ...m, more: { ...m.more, noise: { control: 'mix.noiseOn', at: [0, 10] } } }))
+    ).toContain('noise: mix.noiseOn is not a turning control');
+    expect(broken((m) => ({ ...m, more: { ...m.more, keyTrack: [] } }))).toContain(
+      'keyTrack: no switch makes the cutoff follow the keys'
+    );
+    expect(
+      broken((m) => ({
+        ...m,
+        more: { ...m.more, lfoRoute: { ...m.more.lfoRoute, 'mod.srcB': 'lfo2' } },
+      }))
+    ).toContain('lfoRoute: lfo2 is not a value of mod.srcB');
+    expect(broken((m) => ({ ...m, more: { ...m.more, lfoRoute: { 'mod.route': 1 } } }))).toContain(
+      'lfoRoute: model-d has no control mod.route'
+    );
+  });
+
+  it('checks Part 2’s close-ups, but only Part 1’s count for "Show me"', () => {
+    expect(
+      broken((m) => ({
+        ...m,
+        crops: { ...m.crops, voice: { ...m.crops.voice, areas: ['filtre'] } },
+      }))
+    ).toEqual(expect.arrayContaining(['close-up voice: model-d has no area filtre']));
+    // The mixer close-up shows RANGE too, but it is on Part 2's page, where "Show me" cannot go.
+    expect(
+      broken((m) => ({
+        ...m,
+        crops: {
+          ...m.crops,
+          oscbank: { ...m.crops.oscbank, settings: [] },
+          mixer: { ...m.crops.mixer, settings: ['range'] },
+        },
+      }))
+    ).toEqual(
+      expect.arrayContaining([
+        'checklist octave: no close-up shows osc1.range, so "Show me" has nowhere to go',
+      ])
+    );
   });
 
   it('fails a synth whose maker the lesson has no words for', () => {

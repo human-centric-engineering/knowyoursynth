@@ -85,6 +85,73 @@ describe('settings and the panel', () => {
   });
 });
 
+describe('Part 2’s settings and the panel', () => {
+  it('starts with the oscillator in, no noise, the LFO ready but not sent, no glide or key tracking', () => {
+    expect(fromPanel(modelDMap, modelDMap.base)).toEqual(DEFAULT_SETTINGS);
+  });
+
+  it('switches the noise in with its level, and reads it as none while switched out', () => {
+    expect(toPanel(modelDMap, { noise: 8 })).toEqual({ 'mix.noise': 8, 'mix.noiseOn': true });
+    expect(toPanel(modelDMap, { noise: 0 })).toEqual({ 'mix.noise': 0, 'mix.noiseOn': false });
+    expect(fromPanel(modelDMap, { 'mix.noise': 6, 'mix.noiseOn': true }).noise).toBe(6);
+    expect(fromPanel(modelDMap, { 'mix.noise': 6, 'mix.noiseOn': false }).noise).toBe(0);
+    const noSwitch: LessonMap = { ...modelDMap, more: { ...modelDMap.more, noiseOn: undefined } };
+    expect(toPanel(noSwitch, { noise: 3 })).toEqual({ 'mix.noise': 3 });
+  });
+
+  it('switches the oscillator in and out with its level, and reads it silent while out', () => {
+    expect(toPanel(modelDMap, { oscLevel: 0 })).toEqual({ 'mix.osc1': 0, 'mix.osc1On': false });
+    expect(fromPanel(modelDMap, { 'mix.osc1': 8, 'mix.osc1On': false }).oscLevel).toBe(0);
+    expect(fromPanel(modelDMap, { 'mix.osc1': 8, 'mix.osc1On': true }).oscLevel).toBe(8);
+  });
+
+  it('sends the LFO to the filter by its switch and its route, and takes only the switch away', () => {
+    expect(toPanel(modelDMap, { lfoToFilter: true })).toEqual({
+      'mod.toFilter': true,
+      'mod.mix': 10,
+      'mod.srcB': 'lfo',
+    });
+    expect(toPanel(modelDMap, { lfoToFilter: false })).toEqual({ 'mod.toFilter': false });
+    expect(fromPanel(modelDMap, { ...modelDMap.base, 'mod.toFilter': true }).lfoToFilter).toBe(
+      true
+    );
+  });
+
+  it('tracks the keys only with every key tracking switch on', () => {
+    expect(toPanel(modelDMap, { keyTrack: true })).toEqual({
+      'filter.kbd1': true,
+      'filter.kbd2': true,
+    });
+    expect(fromPanel(modelDMap, { 'filter.kbd1': true, 'filter.kbd2': true }).keyTrack).toBe(true);
+    expect(fromPanel(modelDMap, { 'filter.kbd1': true, 'filter.kbd2': false }).keyTrack).toBe(
+      false
+    );
+  });
+
+  it('turns the level, LFO and glide knobs end to end', () => {
+    expect(toPanel(modelDMap, { oscLevel: 0, lfoRate: 1.4, lfoDepth: 4.5, glide: 10 })).toEqual({
+      'mix.osc1': 0,
+      'mix.osc1On': false,
+      'lfo.rate': 1.4,
+      'mod.depth': 4.5,
+      'ctl.glide': 10,
+    });
+  });
+
+  it('names the controls each Part 2 setting turns', () => {
+    expect(controlsFor(modelDMap, ['noise', 'keyTrack', 'lfoToFilter', 'glide'])).toEqual([
+      'mix.noise',
+      'mix.noiseOn',
+      'filter.kbd1',
+      'filter.kbd2',
+      'mod.toFilter',
+      'mod.mix',
+      'mod.srcB',
+      'ctl.glide',
+    ]);
+  });
+});
+
 describe('a close-up’s frame', () => {
   const areas = [
     { id: 'a', rects: [{ x: 10, y: 20, w: 30, h: 40 }] },

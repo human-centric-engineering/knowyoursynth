@@ -26,7 +26,7 @@ export default async function ApproachingSoundDesignPage() {
   if (!synths.length) notFound();
   return (
     <div className="kys-frame">
-      <SoundDesignLesson synths={synths} />
+      <SoundDesignLesson synths={synths} part={1} />
     </div>
   );
 }

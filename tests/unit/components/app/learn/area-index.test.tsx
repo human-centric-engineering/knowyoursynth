@@ -25,10 +25,12 @@ vi.mock('next/navigation', () => ({ notFound }));
 vi.mock('@/components/app/learn/sound-design-lesson', () => ({
   SoundDesignLesson: ({
     synths,
+    part,
   }: {
     synths: { maker: string; name: string; design: string }[];
+    part: 1 | 2;
   }) => (
-    <ul>
+    <ul aria-label={`Part ${part}`}>
       {synths.map((s) => (
         <li key={s.name}>
           {s.maker} {s.name} ({s.design})
@@ -42,6 +44,10 @@ import IndexRoute, { metadata as indexMetadata } from '@/app/(public)/sound-desi
 import LessonRoute, {
   metadata as lessonMetadata,
 } from '@/app/(public)/sound-design-intro/approaching-sound-design/page';
+import PartTwoRoute, {
+  metadata as partTwoMetadata,
+} from '@/app/(public)/sound-design-intro/approaching-sound-design/going-further/page';
+import { learnSitemapPaths } from '@/components/app/learn/sitemap';
 
 afterEach(cleanup);
 
@@ -56,6 +62,35 @@ describe('Sound Design Intro', () => {
       'href',
       '/sound-design-intro/approaching-sound-design'
     );
+    expect(screen.getByRole('link', { name: /Part 1\s*The basics/ })).toHaveAttribute(
+      'href',
+      '/sound-design-intro/approaching-sound-design'
+    );
+    expect(screen.getByRole('link', { name: /Part 2\s*Going further/ })).toHaveAttribute(
+      'href',
+      '/sound-design-intro/approaching-sound-design/going-further'
+    );
+  });
+
+  it('serves Part 2 on its own page, and lists both parts in the sitemap', async () => {
+    getSynthDef.mockReturnValue({ id: 'model-d', name: 'Model D', maker: 'Behringer' });
+    getListedSynthDesign.mockResolvedValue('faithful');
+    expect(partTwoMetadata.title).toBe('How to approach sound design: going further');
+    render(await PartTwoRoute());
+    expect(screen.getByRole('list', { name: 'Part 2' })).toHaveTextContent(
+      'Behringer Model D (faithful)'
+    );
+    cleanup();
+    render(await LessonRoute());
+    expect(screen.getByRole('list', { name: 'Part 1' })).toBeInTheDocument();
+    expect(learnSitemapPaths().map((p) => p.path)).toEqual([
+      '/sound-design-intro',
+      '/sound-design-intro/approaching-sound-design',
+      '/sound-design-intro/approaching-sound-design/going-further',
+    ]);
+
+    getSynthDef.mockReturnValue(null);
+    await expect(PartTwoRoute()).rejects.toThrow('NEXT_NOT_FOUND');
   });
 
   it('serves Part 1 with a picker of the synths that have a lesson map', async () => {

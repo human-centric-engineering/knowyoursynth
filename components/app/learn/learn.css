@@ -693,23 +693,25 @@
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 14px;
 }
-.kys-learn .lessons a {
+.kys-learn .lessons > li {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  height: 100%;
   background: var(--kys-surface);
   border: 1px solid var(--kys-line);
   border-top: 4px solid var(--kys-accent);
   border-radius: 12px;
+  overflow: hidden;
+}
+.kys-learn .lessons .lesson {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   padding: 18px;
   color: inherit;
   text-decoration: none;
-  transition: transform 0.15s;
 }
-.kys-learn .lessons a:hover {
-  transform: translateY(-2px);
-  border-color: var(--kys-accent);
+.kys-learn .lessons .lesson:hover h2 {
+  color: var(--kys-accent);
 }
 .kys-learn .lessons h2 {
   font-size: 20px;
@@ -718,6 +720,155 @@
   margin: 0;
   color: var(--kys-muted);
   font-size: 15px;
+}
+.kys-learn .lesson-parts {
+  list-style: none;
+  margin: auto 0 0;
+  padding: 0;
+  border-top: 1px solid var(--kys-line);
+}
+.kys-learn .lesson-parts li + li {
+  border-top: 1px solid var(--kys-line);
+}
+.kys-learn .lesson-parts a {
+  display: grid;
+  grid-template-columns: 4.5em minmax(0, 1fr);
+  column-gap: 10px;
+  padding: 10px 18px;
+  color: inherit;
+  text-decoration: none;
+}
+.kys-learn .lesson-parts a:hover {
+  background: var(--kys-raised);
+}
+.kys-learn .lesson-parts .kys-label {
+  color: var(--kys-muted);
+  grid-row: span 2;
+  align-self: center;
+}
+.kys-learn .lesson-parts span:last-child {
+  color: var(--kys-muted);
+  font-size: 14px;
+}
+
+/* the lesson's two parts */
+.kys-learn .parts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 24px;
+  max-width: 720px;
+}
+.kys-learn .parts a {
+  display: grid;
+  gap: 2px;
+  border: 1px solid var(--kys-line);
+  background: var(--kys-surface);
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: inherit;
+  text-decoration: none;
+}
+.kys-learn .parts a:hover {
+  border-color: var(--kys-accent);
+}
+.kys-learn .parts b {
+  font-family: Michroma, sans-serif;
+  font-weight: 400;
+  font-size: 15px;
+}
+.kys-learn .parts span:last-child {
+  color: var(--kys-muted);
+  font-size: 14px;
+}
+.kys-learn .parts .kys-label {
+  color: var(--kys-muted);
+  font-size: 12px;
+}
+.kys-learn .parts a[aria-current='page'] {
+  border-color: var(--kys-accent);
+  box-shadow: inset 0 -3px 0 var(--kys-accent);
+}
+.kys-learn .parts a[aria-current='page'] .kys-label {
+  color: var(--kys-accent);
+}
+.kys-learn .nextpart {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* Part 2 */
+.kys-learn .warn {
+  border: 1px solid color-mix(in oklab, var(--kys-warn) 50%, transparent);
+  background: color-mix(in oklab, var(--kys-warn) 10%, var(--kys-surface));
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 15px;
+}
+.kys-learn .warn b {
+  color: var(--kys-warn);
+}
+.kys-learn .ol {
+  counter-reset: s;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 14px;
+  display: grid;
+  gap: 8px;
+}
+.kys-learn .ol li {
+  counter-increment: s;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 8px;
+}
+.kys-learn .ol li::before {
+  content: counter(s);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid var(--c);
+  color: var(--c);
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+.kys-learn .acts {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.kys-learn .more {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+.kys-learn .more > * {
+  background: var(--kys-surface);
+  border: 1px solid var(--kys-line);
+  border-radius: 12px;
+  padding: 14px;
+  color: inherit;
+  text-decoration: none;
+}
+.kys-learn .more a:hover {
+  border-color: var(--kys-accent);
+}
+.kys-learn .more b {
+  display: block;
+  margin-bottom: 4px;
+}
+.kys-learn .more span {
+  color: var(--kys-muted);
+  font-size: 14px;
+}
+.kys-learn .more .cur {
+  border-color: var(--kys-accent);
 }
 
 @media (max-width: 1100px) {
@@ -803,7 +954,9 @@
   }
 }
 @media (max-width: 520px) {
-  .kys-learn .recipes {
+  .kys-learn .recipes,
+  .kys-learn .parts,
+  .kys-learn .more {
     grid-template-columns: minmax(0, 1fr);
   }
   .kys-learn .row {
@@ -815,8 +968,7 @@
     /* No pulse: the ring shows, still, then goes. */
     animation: kys-learn-flash-still 2.8s steps(1, end) forwards;
   }
-  .kys-learn .st,
-  .kys-learn .lessons a {
+  .kys-learn .st {
     transition: none;
   }
 }

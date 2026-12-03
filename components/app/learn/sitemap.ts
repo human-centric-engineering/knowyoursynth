@@ -4,14 +4,15 @@
  */
 
 import type { SitemapPath } from '@/components/app/bank/sitemap';
+import { LESSON_PARTS } from '@/components/app/learn/lesson-parts';
 
 export function learnSitemapPaths(): SitemapPath[] {
   return [
     { path: '/sound-design-intro', priority: 0.7, changeFrequency: 'monthly' },
-    {
-      path: '/sound-design-intro/approaching-sound-design',
+    ...LESSON_PARTS.map((p): SitemapPath => ({
+      path: p.href,
       priority: 0.6,
       changeFrequency: 'monthly',
-    },
+    })),
   ];
 }

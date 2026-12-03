@@ -3,7 +3,9 @@
 The learning area (`f-learn`): `/sound-design-intro` lists the lessons, and
 `/sound-design-intro/approaching-sound-design` is the first, "How to approach sound design". It
 teaches how any synth works by its three stages (oscillator, filter, amplifier) and their
-envelopes, on the live panel of a real synth the reader picks. Both pages are public. The copy is
+envelopes, on the live panel of a real synth the reader picks. Its Part 2, "Going further"
+(`…/approaching-sound-design/going-further`), adds the mixer, movement (the LFO and glide) and the
+filter's own voice. Every page is public. The copy is
 the approved mock-up's (Hub document `learn-approaching-sound-design-mock-up`).
 
 ## Where things are
@@ -14,7 +16,11 @@ the approved mock-up's (Hub document `learn-approaching-sound-design-mock-up`).
 | The area's index                         | `components/app/learn/area-index.tsx`                             |
 | The synths the picker lists (server)     | `components/app/learn/lesson-synths.ts`                           |
 | The picker, and a lesson per synth       | `components/app/learn/sound-design-lesson.tsx`                    |
-| Part 1                                   | `components/app/learn/part-one.tsx`                               |
+| The page around both parts, its state    | `components/app/learn/lesson-page.tsx`                            |
+| The two parts' pages, in order           | `components/app/learn/lesson-parts.ts`                            |
+| Part 1's chapters                        | `components/app/learn/part-one.tsx`                               |
+| Part 2's chapters                        | `components/app/learn/part-two.tsx`                               |
+| Their sliders and switches               | `components/app/learn/lesson-controls.tsx`                        |
 | The live panel, inspector and keyboard   | `components/app/learn/live-panel.tsx`                             |
 | The sound                                | `components/app/learn/use-lesson-engine.ts`                       |
 | The close-ups                            | `components/app/learn/panel-crop.tsx`                             |
@@ -25,10 +31,19 @@ the approved mock-up's (Hub document `learn-approaching-sound-design-mock-up`).
 | Each maker's words                       | `lib/app/learn/maker-words.ts`                                    |
 | Its styles, scoped to `.kys-learn`       | `components/app/learn/learn.css`                                  |
 
+## Two parts, one page around them
+
+Each part is its own page. `LessonPage` draws what both share: the head with the picker, the
+Part 1 / Part 2 switch (`LESSON_PARTS`), the signal path and the live panel. Under it go the part's
+chapters, which get the lesson's settings and the ways to change them as one `LessonKit`. A part's
+page starts from the lesson's start, and from the first synth: the pick is not carried from one
+part to the other (one synth has a map today; t-378 brings the second).
+
 ## The lesson's state is the panel
 
 The lesson has its own settings: knobs 0–10, the cutoff −5…5, a wave shape, an octave in feet,
-and a release on or off per envelope (`LessonSettings`). The drawings read only these, and they
+a release on or off per envelope, and Part 2's oscillator and noise levels, LFO rate and depth,
+the LFO sent to the filter or not, glide and key tracking (`LessonSettings`). The drawings read only these, and they
 are idealised maths, not the synth's engine. That is the feature's ruling: the concept pictures
 stay the same whichever synth is picked.
 
@@ -69,11 +84,16 @@ no definition, so the drawings render on the server.
   (`at`). A knob running the other way gives them reversed.
 - **`release`**: a `switch` whose `on` makes the release copy the decay (the Model D's DECAY
   switches), or a `knob` with its on and off positions.
-- **`more`**: the ideas Part 2 (t-377) uses: oscillator level, LFO rate and depth, the LFO to the
-  filter, glide, key tracking, noise. Nothing in Part 1 reads them.
+- **`more`**: Part 2's ideas: the oscillator's and the noise's levels (with the switches that let
+  them into the mixer, where there are any), LFO rate and depth, glide, the switch that sends the
+  modulation to the filter and `lfoRoute`, what else makes that modulation the LFO (the Model D's
+  MOD MIX right with the LFO as its source; `base` sets it too, so the panel's own switch does
+  what the lesson says), and the switches that together make the cutoff follow the keys.
+  Part 2's buttons (`WIND`, `SING`, `BACK_TO_START` in `lesson.ts`) are lesson settings too, set
+  over the lesson's start or over the panel as it is.
 - **`base`**: the panel the lesson starts from: one oscillator heard, nothing moving, the lesson's
   start. **`sounds`**: each of the five sounds as panel values over `base`.
-- **`crops`**: each chapter's close-up, as the panel areas it shows (`areas`) and, when it shows
+- **`crops`**: each chapter's close-up (`PART_ONE_CROPS`, then `PART_TWO_CROPS`), as the panel areas it shows (`areas`) and, when it shows
   only part of them, the `rect`, with the settings it rings and its caption.
 - **`where`**: where each checklist step's controls are, in the synth's own words.
 - **`meters`**: which engine envelope meter is the filter's and which the loudness's.
@@ -86,9 +106,12 @@ against its synth, and `tests/unit/lib/app/learn/maps.test.ts` runs it over ever
 
 - every control exists, with the right kind;
 - every option exists, and each knob's `at` is inside the control's range;
+- Part 2's ideas are all there: every knob, at least one key tracking switch, a route the synth
+  can hold;
 - `base` and every sound pass `validateSound`;
 - every area a close-up names exists, and its `rect` lies inside them;
-- every checklist step has a `where`, and a close-up shows its first control;
+- every checklist step has a `where`, and one of Part 1's close-ups shows its first control
+  ("Show me" is on Part 1's page);
 - the lesson has the maker's words;
 - the synth has a browser loader.
 
@@ -109,5 +132,9 @@ Model D's sounds read back as the mock-up's settings.
 5. Load the lesson on the synth and play the five sounds. The map gets the settings right, but
    only listening tells you a sound works on that synth.
 
-Part 1's chapter copy still names the Model D in places ("On the Model D: …"). Moving that
-copy into the maps comes with the first synth after it (t-378).
+Both parts' chapter copy still names the Model D in places ("On the Model D: …", the filter's
+own voice's steps). Moving that copy into the maps comes with the first synth after it (t-378).
+
+Filter drive is described, not drawn or modelled: the Model D's engine has no mixer overdrive, so
+the mixer chapter says "past about 6 the filter starts to overdrive" and its drawing shows only
+the levels.
