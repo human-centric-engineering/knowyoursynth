@@ -24,8 +24,8 @@
  *   SCALE's 1′ is above the others' 2′, and their LO below its 32′, so each carries as the nearest.
  * - **One contour** for the filter and the loudness carries to and from the loudness contour, the one you hear, and its
  *   CONTOUR DECAY to and from the switch that releases the loudness (LOUD DECAY, or the Minimoog's DECAY).
- * - **NOISE** carries as a level. The others' noise ON switch has no match, so a level carries whether that switch was on
- *   or not, as the level alone is what the D MINI hears.
+ * - **NOISE** carries as a level. The others' noise ON switch has no match: going to the D MINI, a level whose switch was
+ *   off goes to 0, as it was not heard; coming from it, any level turns the switch on.
  * - **MODE, DETUNE, TRIGGER SYNC** and the LFO's SAW and RAND are the D MINI's own; the others' glide, tune, mod mix,
  *   mixer levels, keyboard control, filter contour and patch points are theirs.
  */
@@ -35,13 +35,11 @@ const NO_DEPTH =
   'The Minimoog has no MOD DEPTH knob: its mod wheel is the only modulation depth, so push the wheel up to hear it';
 
 // ── The D MINI (t-387) ───────────────────────────────────────────────────
-const D_MINI_LACKS = {
-  'voice.mode':
-    'The D MINI’s MODE has no match: its three oscillators always play one note, tuned with their own RANGE and FREQUENCY',
-  'osc.detune':
-    'DETUNE has no match: Oscillators 2 and 3 have FREQUENCY knobs of their own to detune them',
-  'lfo.keySync': 'The LFO runs free: it cannot restart on each key',
-};
+const dMiniLacks = (name: string): Record<string, string> => ({
+  'voice.mode': `MODE has no match: the ${name}’s three oscillators always play one note, tuned with their own RANGE and FREQUENCY`,
+  'osc.detune': `DETUNE has no match: the ${name}’s Oscillators 2 and 3 have FREQUENCY knobs of their own to detune them`,
+  'lfo.keySync': `The ${name}’s LFO runs free: it cannot restart on each key`,
+});
 const TO_D_MINI_LACKS = {
   'osc2.*':
     'The D MINI’s three VCOs share one WAVEFORM and SCALE, and its MODE and DETUNE set their intervals',
@@ -75,6 +73,7 @@ const SCALE_TO = {
   'contour.attack': { to: 'aenv.attack' },
   'contour.decay': { to: 'aenv.decay' },
   'contour.sustain': { to: 'aenv.sustain' },
+  'mix.noise': { sets: { 'mix.noiseOn': true } },
 };
 const SCALE_FROM = {
   'osc1.wave': { to: 'osc.wave' },
@@ -85,6 +84,13 @@ const SCALE_FROM = {
   'aenv.attack': { to: 'contour.attack' },
   'aenv.decay': { to: 'contour.decay' },
   'aenv.sustain': { to: 'contour.sustain' },
+  'mix.noise': {
+    dropWhen: {
+      when: { id: 'mix.noiseOn', eq: false },
+      reason: 'The D MINI has no noise switch: with it off there was no noise, so NOISE goes to 0',
+      set: 0,
+    },
+  },
 };
 
 export const MINIMOOG_FAMILY: FamilyMap = {
@@ -135,7 +141,7 @@ export const MINIMOOG_FAMILY: FamilyMap = {
       from: 'd-mini',
       to: 'model-d',
       controls: { ...SCALE_TO, 'contour.decayOn': { to: 'env.loudDecay' } },
-      lacks: D_MINI_LACKS,
+      lacks: dMiniLacks('Model D'),
     },
     {
       from: 'model-d',
@@ -152,7 +158,7 @@ export const MINIMOOG_FAMILY: FamilyMap = {
       from: 'd-mini',
       to: 'minimoog-model-d',
       controls: { ...SCALE_TO, 'contour.decayOn': { to: 'env.decay' } },
-      lacks: { ...D_MINI_LACKS, 'mod.depth': NO_DEPTH },
+      lacks: { ...dMiniLacks('Minimoog'), 'mod.depth': NO_DEPTH },
     },
     {
       from: 'minimoog-model-d',

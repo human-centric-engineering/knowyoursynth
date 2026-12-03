@@ -89,6 +89,8 @@ describe('D MINI, mode by mode', () => {
     const p = run({ 'voice.mode': 'ringPoly' });
     expect(p.oscAssign).toEqual({ mode: 'poly' });
     expect(p.osc.map((o) => o.level)).toEqual([0, 0, 0]);
+    // only the two VCOs the ring modulator multiplies take keys, so no key goes to VCO 3 unheard
+    expect(p.osc.map((o) => o.kbd)).toEqual([true, true, false]);
     expect(p.routes).toEqual([{ src: 'ring', dst: 'vcfIn', amt: 0.9 }]);
   });
 

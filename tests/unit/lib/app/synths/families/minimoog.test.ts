@@ -16,6 +16,7 @@ const def = (id: string): SynthDef => {
 };
 const modelD = def('model-d');
 const minimoog = def('minimoog-model-d');
+const dMini = def('d-mini');
 
 describe('Model D → Minimoog', () => {
   it('carries the shared controls under the same ids', () => {
@@ -105,6 +106,39 @@ describe('Minimoog → Model D', () => {
     expect(t.cables).toEqual([]);
     expect(t.dropped).toEqual([
       expect.objectContaining({ kind: 'cable', reason: 'The Model D has no velocity output' }),
+    ]);
+  });
+});
+
+describe('D MINI ↔ Model D and Minimoog: NOISE', () => {
+  it('turns the noise switch on with any NOISE level, so the level is heard', () => {
+    for (const to of [modelD, minimoog]) {
+      const t = translate({ 'mix.noise': 6 }, [], dMini, to);
+      expect(t.values).toEqual({ 'mix.noise': 6, 'mix.noiseOn': true });
+    }
+  });
+
+  it('leaves the noise switch alone when NOISE is at 0', () => {
+    expect(translate({ 'mix.noise': 0 }, [], dMini, modelD).values).toEqual({ 'mix.noise': 0 });
+  });
+
+  it('sets NOISE to 0 on the D MINI when the noise switch was off, and carries it when on', () => {
+    for (const from of [modelD, minimoog]) {
+      const off = translate({ 'mix.noise': 5, 'mix.noiseOn': false }, [], from, dMini);
+      expect(off.values).toEqual({ 'mix.noise': 0 });
+      expect(off.changed).toEqual([
+        expect.objectContaining({ id: 'mix.noise', to: { id: 'mix.noise', value: 0 } }),
+      ]);
+      const on = translate({ 'mix.noise': 5, 'mix.noiseOn': true }, [], from, dMini);
+      expect(on.values).toEqual({ 'mix.noise': 5 });
+    }
+  });
+
+  it('names the synth it goes to when MODE and TRIGGER SYNC have no match', () => {
+    const t = translate({ 'voice.mode': 'poly', 'lfo.keySync': true }, [], dMini, minimoog);
+    expect(t.dropped.map((d) => (d.kind === 'control' ? d.reason : ''))).toEqual([
+      expect.stringMatching(/^MODE has no match: the Minimoog’s three oscillators/),
+      'The Minimoog’s LFO runs free: it cannot restart on each key',
     ]);
   });
 });

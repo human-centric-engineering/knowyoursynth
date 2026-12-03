@@ -6,12 +6,13 @@
  *
  * It starts from the Behringer Model D (`defs/model-d.ts`), whose voice it shrinks: three VCOs into a 24 dB low-pass
  * and a VCA. Every control the two share keeps the Model D's id, range and map (`defs/minimoog-kit.ts`), so the
- * family's map is mostly identity. What is its own:
+ * family's map is mostly identity (LFO RATE and the pulse widths keep their ids but follow the guide's own ranges).
+ * What is its own:
  *
  * - **MODE** deals the three VCOs out. POLY gives each held key a VCO of its own (`oscAssign` 'poly', the Poly D's
  *   precedent), through the one filter and contour. UNI, OCT and 5TH put all three on one key, in unison, in octaves
  *   or as a root, fifth and octave below. RING and RING POLY take the dry VCOs out and send VCO 1 × VCO 2 from the
- *   ring modulator instead (spec c17–c19, speculative), on one key or with POLY's dealing. The guide gives no
+ *   ring modulator instead (spec c17–c19, speculative), on one key or with POLY's dealing over VCOs 1 and 2. The guide gives no
  *   intervals for OCT and 5TH; the ones here are reasoned (the Minimoog's own fifth-and-octave tuning).
  * - **DETUNE** spreads VCO 2 up and VCO 3 down from VCO 1, up to half a semitone either way. The guide gives no range.
  * - **One WAVEFORM** for all three VCOs, and **one SCALE** (32′ to 1′) moving all three.
@@ -759,7 +760,8 @@ function toEngine(v: ControlValues, ctx: EngineContext): EngineParams {
     level: ring ? 0 : VCO_LEVEL,
     ...wave,
     semi: base + stack[i] + d,
-    kbd: true,
+    // RING POLY deals keys over the two VCOs the ring modulator hears; VCO 3 would take every third key unheard
+    kbd: !(ring && i === 2),
     fixedNote: 60,
     syncTo: -1,
   }));

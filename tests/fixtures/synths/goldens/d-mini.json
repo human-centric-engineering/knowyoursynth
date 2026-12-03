@@ -238,7 +238,7 @@
         },
         {
           "fixedNote": 60,
-          "kbd": true,
+          "kbd": false,
           "level": 0,
           "mix": { "saw": 1 },
           "pw": 0.5,
@@ -271,7 +271,7 @@
         },
         {
           "fixedNote": 60,
-          "kbd": true,
+          "kbd": false,
           "level": 0,
           "mix": { "saw": 1 },
           "pw": 0.5,
@@ -1047,7 +1047,7 @@
         },
         {
           "fixedNote": 60,
-          "kbd": true,
+          "kbd": false,
           "level": 0,
           "mix": { "saw": 1 },
           "pw": 0.5,
@@ -1080,7 +1080,7 @@
         },
         {
           "fixedNote": 60,
-          "kbd": true,
+          "kbd": false,
           "level": 0,
           "mix": { "saw": 1 },
           "pw": 0.5,
