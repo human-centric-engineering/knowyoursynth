@@ -59,6 +59,8 @@ describe('every lesson map', () => {
     // so the guard still asks for them (t-381).
     expect(wordsFor('ub-xa-d', 'Behringer')).toBeNull();
     expect(wordsFor('minilogue-xd', 'Korg')).toBeNull();
+    // The Minimoog's words are the Model D's, not every Moog's: a Moog with no row of its own has none yet (t-382).
+    expect(wordsFor('grandmother', 'Moog')).toBeNull();
   });
 
   it('opens on the first map, and finds a map by synth', () => {

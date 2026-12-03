@@ -383,8 +383,8 @@ describe('an idea a synth lacks (t-378)', () => {
       'narrow',
       'narrow',
     ]);
-    // The whole pulse end, square to narrow, reads as one of the lesson's pulses.
-    for (let tenth = 56; tenth <= 100; tenth++)
+    // The whole pulse end, from where the panel's readout says square (5.9) to narrow, reads as one of the lesson's pulses.
+    for (let tenth = 59; tenth <= 100; tenth++)
       expect(['sq', 'wide', 'narrow']).toContain(at(tenth / 10));
     // Between the triangle and the sawtooth, a blend the lesson does not draw: it keeps the wave it had.
     expect(at(1.5)).toBe('tri');

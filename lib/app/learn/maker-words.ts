@@ -5,7 +5,7 @@
  * Keyed by the brand whose words a panel uses, as `makerGroup` (`lib/app/catalogue/makers.ts`) names brands. That is
  * usually the synth's maker, but not always: the Behringer Model D copies the Minimoog's panel, names and all, so it
  * speaks Moog. `PANEL_WORDS` lists those exceptions; every other synth speaks its maker's words. A key can also be one
-panel's words rather than a brand's (`Neutron`, `MS-20`, `Sub 37`), where the brand's other synths speak differently; `brand` is
+panel's words rather than a brand's (`Neutron`, `MS-20`, `Minimoog`, `Sub 37`), where the brand's other synths speak differently; `brand` is
 still the brand the table names.
  *
  * Every name is one the brand's panels print, checked against the synths' panel legends and their spec in
@@ -31,6 +31,7 @@ export interface MakerWords {
   elsewhere: [who: string, words: string[]][];
 }
 
+/** The Minimoog's words, which the Model D keeps. Keyed by panel: Moog's later synths do not speak them (`SUB_37`). */
 const MOOG: MakerWords = {
   brand: 'Moog',
   why: 'Moog named the parts of its synths in the 1960s, before anyone agreed what to call them. The Model D copies the Minimoog’s panel, so it keeps those names.',
@@ -516,12 +517,12 @@ const KORG: MakerWords = {
 };
 
 /**
- * Keyed by brand, except the Neutron's, the MS-20's and the Sub 37's: Behringer's other synths copy other makers'
- * panels, Korg's later ones do not speak the MS-20, and the Sub 37 does not speak the Minimoog, so a Behringer or Korg
- * synth with no `PANEL_WORDS` row has no words yet rather than the wrong ones.
+ * Keyed by brand, except the Neutron's, the MS-20's, the Minimoog's and the Sub 37's: Behringer's other synths copy
+ * other makers' panels, Korg's later ones do not speak the MS-20, and Moog's later ones not the Minimoog, so a Behringer,
+ * Korg or Moog synth with no `PANEL_WORDS` row has no words yet rather than the wrong ones.
  */
 const WORDS: Record<string, MakerWords> = {
-  Moog: MOOG,
+  Minimoog: MOOG,
   'Sub 37': SUB_37,
   Sequential: SEQUENTIAL,
   Roland: ROLAND,
@@ -535,7 +536,7 @@ const WORDS: Record<string, MakerWords> = {
 
 /** Synths whose panel speaks words other than their maker's: another brand's, or one panel's own, by synth id. */
 const PANEL_WORDS: Record<string, string> = {
-  'model-d': 'Moog',
+  'model-d': 'Minimoog',
   'pro-1': 'Sequential',
   'pro-800': 'Sequential',
   'sub-37': 'Sub 37',

@@ -199,10 +199,11 @@ Model D's sounds read back as the mock-up's settings.
    order.
 3. If the maker has no words yet, add them to `lib/app/learn/maker-words.ts`, keyed by brand
    (`makerGroup`), with other makers' words for the line under the table (`elsewhere`). A synth
-   that copies another maker's panel maps to that maker in `PANEL_WORDS`, as the Model D maps to
-   Moog and the Pro-1 and PRO-800 to Sequential. Where two of a brand's synths print different
+   that copies another maker's panel maps to that maker in `PANEL_WORDS`, as the Pro-1 and PRO-800 map to Sequential. A key can be
+   one panel's words rather than a brand's, where the brand's later synths do not speak them: the Model D
+   maps to `Minimoog`. Where two of a brand's synths print different
    names for one idea, the row gives both; where a synth shares little with its brand's words, it
-   gets a row of its own (the Sub 37's, not the Minimoog's `Moog`). Every name must be one the brand's panels print: check it
+   gets a row of its own (the Sub 37's `Sub 37`, not the Model D's `Minimoog`). Every name must be one the brand's panels print: check it
    against the synths' legends and `.context/app/synth-data/<id>/`.
 4. Run `npx vitest run tests/unit/lib/app/learn/maps.test.ts` and fix what it lists.
 5. Load the lesson on the synth and play the five sounds. The map gets the settings right, but

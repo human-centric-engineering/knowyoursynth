@@ -7,14 +7,16 @@ import { lessonStart, type LessonMap, type MapLinks } from '@/lib/app/learn/less
  *
  * It is an eight-voice polysynth. The owner ruled on 2026-12-03 that it goes on the picker anyway, played as one voice:
  * `base` keeps UNISON TRACK and both arpeggiator buttons off, so a held key plays one voice of its own, as the Default
- * patch has it.
+ * patch has it. So GLIDE slides each voice from the note that voice last played, as the Prophet-600's does, not from the
+ * note before; the lesson's LFO note says so, and that UNISON TRACK makes it slide note to note (a call recorded on t-382).
  *
  * The lesson plays OSC A, the oscillator the Default patch mixes in. Its waves are three switches that can be on
  * together, so each lesson wave is all three set, with PULSE WIDTH for the square and the two pulses (5 is square; the
  * Model D's wide pulse is 30% duty, its narrow 14%). FREQUENCY steps in whole octaves, five places two either side of
  * its middle, so an octave is a place on the knob: 5 is 8'. ENVELOPE AMOUNT turns either way from its centre; the
  * lesson's amount is its right half. KEYBOARD is a three-way switch, OFF, 1/2 and FULL; the lesson's key tracking is
- * FULL, so 1/2 reads as off.
+ * FULL, so 1/2 reads as off. ENVELOPE AMOUNT left of its centre closes the filter, which the lesson does not teach; it
+ * reads as an amount of 0.
  *
  * The sounds are the Model D's (`maps/model-d.ts`) carried over through the two engines' curves: the same cutoff in Hz
  * (CUTOFF runs 16 Hz to 20 kHz), the same envelope times in seconds, resonance on the engine's common scale, and
@@ -214,7 +216,7 @@ export const pro800Map: LessonMap = {
     release: 'Release on',
     mixer:
       'No mixer section: OSC A’s and OSC B’s LEVEL knobs end their rows, with NOISE below them. A source is off at 0.',
-    lfo: 'Turn LFO-MOD’s INITIAL AMOUNT up, then switch its FILTER destination on. The mod wheel adds more on top.',
+    lfo: 'Turn LFO-MOD’s INITIAL AMOUNT up, then switch its FILTER destination on. The mod wheel adds more on top. With eight voices, GLIDE slides each voice from the note it last played, so a tune smears rather than sliding note to note; UNISON TRACK puts all eight on one key, and then it slides as a one-voice synth does.',
     voice: [
       'Hold a note and raise RESONANCE slowly. Listen for a thin whistle on top.',
       'Set ENVELOPE AMOUNT to its centre, so only CUTOFF sets the whistle’s pitch.',

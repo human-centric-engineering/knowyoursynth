@@ -18,7 +18,8 @@ import { lessonStart, selector, type LessonMap, type MapLinks } from '@/lib/app/
  *   it off, so the close-ups show ATTACK, DECAY, SUSTAIN and RELEASE, the only ones the map names.
  * - **GLIDE has an ON button** as well as TIME. `base` lights it, so the lesson's glide is TIME alone: at 0 none.
  *
- * EG AMT turns either way from its centre; the lesson's amount is its right half. The mixer has a level and a lit
+ * EG AMT and MOD 2's FILTER AMT turn either way from their centres; the lesson's amount and LFO depth are their right
+ * halves, and left of centre reads as 0. The mixer has a level and a lit
  * button for each source, as the Model D's has a level and a rocker. The sounds are the Model D's (`maps/model-d.ts`)
  * carried over through the two engines' curves: the same cutoff in Hz (both CUTOFF knobs run 20 Hz to 20 kHz, so the
  * Sub 37's is the Model D's plus 5), the same envelope times in seconds, resonance on the engine's common scale (the
@@ -81,8 +82,9 @@ const QUIET = {
 const LINKS: MapLinks = {
   wave: {
     control: 'osc1.wave',
-    // The square, wide and narrow sit closer together than the rest; where two are near enough, the nearest wins. The
-    // whole pulse end reads as a pulse; the blends of triangle and sawtooth, and of sawtooth and square, read as none.
+    // The square, wide and narrow sit closer together than the rest; where two are near enough, the nearest wins. From
+    // where the panel's readout says square (5.9) the whole pulse end reads as a pulse. The tolerance reaches a little
+    // into the blends either side of the sawtooth; their middles (about 1.2–2.2 and 4.5–5.5) read as none.
     near: 1.15,
     options: {
       tri: { 'osc1.wave': WAVE.tri },
