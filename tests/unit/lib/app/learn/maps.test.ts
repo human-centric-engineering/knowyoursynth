@@ -49,11 +49,18 @@ describe('every lesson map', () => {
       polivoks: 'Formanta',
       neutron: 'Behringer',
       k2: 'Korg',
+      'sub-37': 'Moog',
+      'pro-800': 'Sequential',
     });
+    // The Sub 37 is a Moog that does not speak the Minimoog's words, so it has a row of its own (t-382).
+    expect(wordsFor('sub-37', 'Moog')).not.toBe(wordsFor('model-d', 'Behringer'));
+    expect(wordsFor('sub-37', 'Moog')?.basics.map(([, says]) => says)).not.toContain('Contour');
     // The Neutron's words are its own, not every Behringer's: a Behringer copy with no row of its own has none yet,
     // so the guard still asks for them (t-381).
     expect(wordsFor('ub-xa-d', 'Behringer')).toBeNull();
     expect(wordsFor('minilogue-xd', 'Korg')).toBeNull();
+    // The Minimoog's words are the Model D's, not every Moog's: a Moog with no row of its own has none yet (t-382).
+    expect(wordsFor('grandmother', 'Moog')).toBeNull();
   });
 
   it('opens on the first map, and finds a map by synth', () => {
@@ -138,6 +145,31 @@ describe('the guard', () => {
     expect(broken((m) => ({ ...m, more: { ...m.more, lfoRoute: { 'mod.route': 1 } } }))).toContain(
       'lfoRoute: model-d has no control mod.route'
     );
+  });
+
+  it('fails a key tracking tolerance that reaches its off, or a tolerance on any other switch (t-382)', () => {
+    const kb = { control: 'filter.cutoff', on: 2, off: 0 };
+    expect(
+      broken((m) => ({ ...m, more: { ...m.more, keyTrack: [{ ...kb, near: 2 }] } }))
+    ).toContain("keyTrack: filter.cutoff's near reaches its off, or it is not a knob");
+    expect(
+      broken((m) => ({ ...m, more: { ...m.more, keyTrack: [{ ...kb, near: 0.5 }] } }))
+    ).not.toContain("keyTrack: filter.cutoff's near reaches its off, or it is not a knob");
+    expect(
+      broken((m) => ({
+        ...m,
+        more: { ...m.more, keyTrack: [{ control: 'filter.kbd1', on: true, off: false, near: 1 }] },
+      }))
+    ).toContain("keyTrack: filter.kbd1's near reaches its off, or it is not a knob");
+    expect(
+      broken((m) => ({
+        ...m,
+        more: {
+          ...m.more,
+          lfoToFilter: { control: 'mod.toFilter', on: true, off: false, near: 1 },
+        },
+      }))
+    ).toContain('Part 2 switch: mod.toFilter has a near, which only key tracking reads');
   });
 
   it('checks Part 2’s close-ups, but only Part 1’s count for "Show me"', () => {

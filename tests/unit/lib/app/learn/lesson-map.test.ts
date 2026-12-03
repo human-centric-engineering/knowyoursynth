@@ -30,8 +30,10 @@ import { modelDMap } from '@/lib/app/learn/maps/model-d';
 import { neutronMap } from '@/lib/app/learn/maps/neutron';
 import { odysseyMap } from '@/lib/app/learn/maps/odyssey';
 import { pro1Map } from '@/lib/app/learn/maps/pro-1';
+import { pro800Map } from '@/lib/app/learn/maps/pro-800';
 import { sh09Map } from '@/lib/app/learn/maps/sh-09';
 import { sh5Map } from '@/lib/app/learn/maps/sh-5';
+import { sub37Map } from '@/lib/app/learn/maps/sub-37';
 import type { Area } from '@/lib/app/synths/contract';
 
 describe('a knob setting', () => {
@@ -365,6 +367,100 @@ describe('an idea a synth lacks (t-378)', () => {
     expect(fromPanel(k2Map, { ...k2Map.base, 'lpmod.mg': 0 }).lfoToFilter).toBe(false);
   });
 
+  it('reads a wave off the Sub 37’s sweeping WAVE knob as the nearest place (t-382)', () => {
+    expect(toPanel(sub37Map, { wave: 'wide' })).toEqual({ 'osc1.wave': 80 / 9 });
+    const at = (wave: number) =>
+      fromPanel(
+        sub37Map,
+        { ...sub37Map.base, 'osc1.wave': wave },
+        { ...DEFAULT_SETTINGS, wave: 'tri' }
+      ).wave;
+    expect([at(3.5), at(6), at(7.8), at(8.5), at(9.6), at(10)]).toEqual([
+      'saw',
+      'sq',
+      'wide',
+      'wide',
+      'narrow',
+      'narrow',
+    ]);
+    // The whole pulse end, from where the panel's readout says square (5.9) to narrow, reads as one of the lesson's pulses.
+    for (let tenth = 59; tenth <= 100; tenth++)
+      expect(['sq', 'wide', 'narrow']).toContain(at(tenth / 10));
+    // Between the triangle and the sawtooth, a blend the lesson does not draw: it keeps the wave it had.
+    expect(at(1.5)).toBe('tri');
+  });
+
+  it('reads an octave off the PRO-800’s stepped FREQUENCY knob as the octave it plays (t-382)', () => {
+    expect(toPanel(pro800Map, { range: '16' })).toEqual({ 'osc1.freq': 2.5 });
+    const at = (freq: number) =>
+      fromPanel(pro800Map, { ...pro800Map.base, 'osc1.freq': freq }).range;
+    // The knob plays round((v − 5) × 0.4) octaves from 8'.
+    expect([at(0.4), at(3.6), at(6), at(7), at(8.9)]).toEqual(['32', '16', '8', '4', '2']);
+    // Every setting reads as the octave the knob plays, step edges included, where it rounds up.
+    const plays = (v: number) => ['32', '16', '8', '4', '2'][Math.round((v - 5) * 0.4) + 2];
+    for (let tenth = 0; tenth <= 100; tenth++) expect(at(tenth / 10)).toBe(plays(tenth / 10));
+    for (const edge of [1.25, 3.75, 6.25, 8.75]) expect(at(edge)).toBe(plays(edge));
+  });
+
+  it('reads a PRO-800 pulse width above 5 as its mirror below, as the PULSE WIDTH knob sounds (t-382)', () => {
+    const at = (pw: number) =>
+      fromPanel(pro800Map, {
+        ...pro800Map.base,
+        'osc1.saw': false,
+        'osc1.tri': false,
+        'osc1.pulse': true,
+        'osc1.pw': pw,
+      }).wave;
+    expect([at(5), at(2.9), at(7.1), at(1.2), at(8.8), at(4), at(0)]).toEqual([
+      'sq',
+      'wide',
+      'wide',
+      'narrow',
+      'narrow',
+      'sq',
+      'narrow',
+    ]);
+    // Every width on the pulse reads as one of the three pulses, with no gap between them.
+    for (let tenth = 0; tenth <= 100; tenth++)
+      expect(['sq', 'wide', 'narrow']).toContain(at(tenth / 10));
+  });
+
+  it('reads key tracking off the PRO-800’s three-way switch and the Sub 37’s knob at 1:1 (t-382)', () => {
+    const p800 = (kbd: string) =>
+      fromPanel(pro800Map, { ...pro800Map.base, 'vcf.kbd': kbd }).keyTrack;
+    expect([p800('full'), p800('half'), p800('off')]).toEqual([true, false, false]);
+    expect(toPanel(pro800Map, { keyTrack: true })).toEqual({ 'vcf.kbd': 'full' });
+    // KB TRACK follows the keys exactly at half way, so 5 is the lesson's key tracking.
+    expect(toPanel(sub37Map, { keyTrack: true })).toEqual({ 'vcf.kbTrack': 5 });
+    // 1:1 is mid-travel, so a knob turned by hand to about half way reads as on; fully up (2:1) does not.
+    const sub = (kb: number) =>
+      fromPanel(sub37Map, { ...sub37Map.base, 'vcf.kbTrack': kb }).keyTrack;
+    expect([sub(5), sub(4.6), sub(5.4), sub(4.4), sub(10), sub(0)]).toEqual([
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+    ]);
+    // A switch, or a knob with no tolerance, still needs its exact value.
+    expect(fromPanel(pro1Map, { ...pro1Map.base, 'filter.kbd': 9.9 }).keyTrack).toBe(false);
+  });
+
+  it('reads the Sub 37’s LFO as on the filter by MOD 2’s FILTER AMT on its triangle (t-382)', () => {
+    expect(toPanel(sub37Map, { lfoToFilter: true })).toEqual({
+      'mod2.source': 'triangle',
+      'mod2.filterAmt': 2.25,
+    });
+    expect(toPanel(sub37Map, { lfoToFilter: false })).toEqual({ 'mod2.filterAmt': 0 });
+    const on = (source: string) =>
+      fromPanel(sub37Map, { ...sub37Map.base, 'mod2.filterAmt': 2.5, 'mod2.source': source });
+    expect([on('triangle').lfoToFilter, on('triangle').lfoDepth]).toEqual([true, 5]);
+    // The filter envelope as MOD 2's source is not the LFO, and the lesson draws only the triangle.
+    expect(on('feg_pgm').lfoToFilter).toBe(false);
+    expect(on('square').lfoToFilter).toBe(false);
+  });
+
   it('turns one envelope from both of the lesson’s on a synth with one', () => {
     expect(toPanel(sh09Map, { filterAttack: 3 })).toEqual({ 'env.attack': 3 });
     const s = fromPanel(sh09Map, { ...sh09Map.base, 'env.attack': 3 });
@@ -391,6 +487,8 @@ describe('a map’s start (t-378)', () => {
       'filter.cutoff': 5.5,
     });
     expect(fromPanel(pro1Map, pro1Map.base)).toEqual(DEFAULT_SETTINGS);
+    expect(fromPanel(sub37Map, sub37Map.base)).toEqual(DEFAULT_SETTINGS);
+    expect(fromPanel(pro800Map, pro800Map.base)).toEqual(DEFAULT_SETTINGS);
     // An AR's loudness is always full, whatever the lesson starts with.
     expect(fromPanel(odysseyMap, odysseyMap.base)).toEqual({
       ...DEFAULT_SETTINGS,

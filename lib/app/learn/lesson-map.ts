@@ -151,6 +151,19 @@ export interface SwitchLink {
   control: string;
   on: ControlValue;
   off: ControlValue;
+  /**
+   * Key tracking on a knob whose "on" is mid-travel: how far a hand-set knob may sit from `on` and still read as on
+   * (the Sub 37's KB TRACK, 1:1 at 5). Left out, the value must match exactly, as a switch's does and as a knob's top
+   * (the Pro-1's KEYBOARD AMOUNT at 10) is easy to reach.
+   */
+  near?: number;
+}
+
+/** Whether the panel holds a key tracking switch's `on`, within its `near` for a knob. */
+function keyTrackOn(sw: SwitchLink, v: ControlValue | undefined): boolean {
+  if (sw.near !== undefined && typeof v === 'number' && typeof sw.on === 'number')
+    return Math.abs(v - sw.on) <= sw.near;
+  return v === sw.on;
 }
 
 /** The settings a synth may lack: every one but the wave and the octave, which every synth in the lesson has. */
@@ -374,7 +387,7 @@ export function fromPanel(
       s.lfoDepth > 0 && Object.entries(more.lfoRoute).every(([id, v]) => values[id] === v);
   }
   if (more.keyTrack.some((sw) => sw.control in values))
-    s.keyTrack = more.keyTrack.every((sw) => values[sw.control] === sw.on);
+    s.keyTrack = more.keyTrack.every((sw) => keyTrackOn(sw, values[sw.control]));
   // The guard holds each `reads` to its setting's type.
   for (const [key, a] of Object.entries(map.absent ?? {}) as [AbsentKey, Absent][])
     if (a.reads !== undefined) Object.assign(s, { [key]: a.reads });
