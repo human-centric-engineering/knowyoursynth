@@ -314,6 +314,36 @@ describe('an idea a synth lacks (t-378)', () => {
     expect(at(4)).toBe('saw'); // the sine is not one of the lesson's waves
   });
 
+  it('reads any Neutron WIDTH on the pulse as the nearest pulse, above 5 as its mirror (t-383)', () => {
+    const at = (width: number) =>
+      fromPanel(
+        neutronMap,
+        { ...neutronMap.base, 'osc1.shape': 1, 'osc1.width': width },
+        { ...DEFAULT_SETTINGS, wave: 'saw' }
+      ).wave;
+    // Between square (5) and wide (2.8), where a hand-set width once matched neither and saw stayed.
+    expect(at(4)).toBe('sq');
+    expect(at(3.8)).toBe('wide');
+    // Past square the pulse thins again: 7.2 sounds as 2.8 does.
+    expect(at(7.2)).toBe('wide');
+    expect(at(9.5)).toBe('narrow');
+    // Every width from 0 to 10 is a pulse, the nearest of the three counting from 10 − width above 5.
+    const pulses = { sq: 5, wide: 2.8, narrow: 1 } as const;
+    for (let tenth = 0; tenth <= 100; tenth++) {
+      const width = tenth / 10;
+      const folded = width > 5 ? 10 - width : width;
+      const nearest = (Object.keys(pulses) as (keyof typeof pulses)[]).reduce((a, b) =>
+        Math.abs(pulses[b] - folded) < Math.abs(pulses[a] - folded) ? b : a
+      );
+      expect([width, at(width)]).toEqual([width, nearest]);
+    }
+    // One pulse button is pressed at a time, and the mirrored width presses its own.
+    const panel = { ...neutronMap.base, 'osc1.shape': 1, 'osc1.width': 7.2 };
+    expect(
+      (['sq', 'wide', 'narrow'] as const).filter((w) => optionOn(neutronMap.wave, panel, w))
+    ).toEqual(['wide']);
+  });
+
   it('reads the LFO as on the filter by its depth alone where no switch routes it, whatever its wave (t-381)', () => {
     const neutron = (shape: number) =>
       fromPanel(neutronMap, { ...neutronMap.base, 'vcf.modDepth': 5, 'lfo.shape': shape })

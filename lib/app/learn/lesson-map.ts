@@ -52,9 +52,16 @@ export interface OptionLink<T extends string> {
    * to the next one, so a slider moved by hand between two options reads as the nearer (the ODYSSEY's FREQUENCY
    * COARSE, a pulse width). Past the outermost option it reads as none, and the drawings keep what they had. Left
    * out, values must match exactly. Where the option's controls are spaced differently, give each its own, by control
-   * id (the Neutron's SHAPE has options 1 apart, its WIDTH ones about 2 apart); a control not named matches exactly.
+   * id (the Neutron's SHAPE has options 1 apart); a control not named matches exactly. Where more than one option is
+   * near enough, the panel reads as the nearest: a control given a tolerance as wide as its travel (the Neutron's
+   * WIDTH) reads as whichever option it is nearest, with no gap between them.
    */
   near?: number | Record<string, number>;
+  /**
+   * Knobs that sound the same either side of a middle value, by control id, with that value: a setting above it is read
+   * as its mirror below (the Neutron's WIDTH, 5 is square and either side gets thinner, so 7.2 reads as 2.8).
+   */
+  mirror?: Record<string, number>;
 }
 
 /** An option link on one selector: each lesson value as that control's option. */
@@ -68,21 +75,52 @@ export function selector<T extends string>(
   return { control, options: out };
 }
 
+/** How far the panel sits from `option`'s values, summed over its turning controls; null when it is not near enough. */
+function optionDistance<T extends string>(
+  link: OptionLink<T>,
+  values: ControlValues,
+  option: T
+): number | null {
+  const want = link.options[option];
+  if (want === undefined) return null;
+  let distance = 0;
+  for (const [id, v] of Object.entries(want)) {
+    const raw = values[id];
+    if (typeof v !== 'number' || typeof raw !== 'number') {
+      if (raw !== v) return null;
+      continue;
+    }
+    const middle = link.mirror?.[id];
+    const at = middle !== undefined && raw > middle ? 2 * middle - raw : raw;
+    const near = typeof link.near === 'number' ? link.near : (link.near?.[id] ?? 0);
+    const gap = Math.abs(at - v);
+    if (gap > near) return null;
+    distance += gap;
+  }
+  return distance;
+}
+
+/** The option the panel holds: the nearest that is near enough, the first listed on a tie; null for none. */
+function optionFrom<T extends string>(link: OptionLink<T>, values: ControlValues): T | null {
+  let best: T | null = null;
+  let bestDistance = Infinity;
+  for (const option of Object.keys(link.options) as T[]) {
+    const d = optionDistance(link, values, option);
+    if (d !== null && d < bestDistance) {
+      best = option;
+      bestDistance = d;
+    }
+  }
+  return best;
+}
+
 /** Whether the panel holds `option`'s values, so its lesson button reads as pressed. */
 export function optionOn<T extends string>(
   link: OptionLink<T>,
   values: ControlValues,
   option: T
 ): boolean {
-  const want = link.options[option];
-  return (
-    want !== undefined &&
-    Object.entries(want).every(([id, v]) => {
-      const at = values[id];
-      const near = typeof link.near === 'number' ? link.near : (link.near?.[id] ?? 0);
-      return typeof v === 'number' && typeof at === 'number' ? Math.abs(at - v) <= near : at === v;
-    })
-  );
+  return optionFrom(link, values) === option;
 }
 
 /**
@@ -291,11 +329,6 @@ export function toPanel(map: MapLinks, patch: Partial<LessonSettings>): ControlV
   if (patch.keyTrack !== undefined)
     for (const sw of more.keyTrack) out[sw.control] = patch.keyTrack ? sw.on : sw.off;
   return out;
-}
-
-function optionFrom<T extends string>(link: OptionLink<T>, values: ControlValues): T | null {
-  const hit = (Object.keys(link.options) as T[]).find((option) => optionOn(link, values, option));
-  return hit ?? null;
 }
 
 /**
