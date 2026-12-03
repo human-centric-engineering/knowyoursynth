@@ -40,8 +40,10 @@ chapters, which get the lesson's settings and the ways to change them as one `Le
 page starts from the lesson's start, and from the first synth: the pick is not carried from one
 part to the other.
 
-The picker lists eleven synths (`LESSON_MAPS`): the Model D, then the Pro-1, SH-09, SH-5, MS-5 and
-ODYSSEY (t-378), then the CAT, WASP Deluxe and Polivoks (t-379), then the Neutron and K-2 (t-381). Everything on the page that is a synth's own comes from its map: the notes headed
+The picker lists thirteen synths (`LESSON_MAPS`): the Model D, then the Pro-1, SH-09, SH-5, MS-5 and
+ODYSSEY (t-378), then the CAT, WASP Deluxe and Polivoks (t-379), then the Neutron and K-2 (t-381), then the Sub 37
+and PRO-800 (t-382). The PRO-800 is an eight-voice polysynth, played as one voice: its `base` keeps UNISON TRACK and
+the arpeggiator off, so a held key plays one voice of its own. Everything on the page that is a synth's own comes from its map: the notes headed
 "On the …", the names on the sliders and tabs, the signal path's stations, the filter's own voice
 step by step, and what it lacks.
 
@@ -113,7 +115,7 @@ no definition, so the drawings render on the server.
   place of the control (the slider or switch is not drawn), and `reads`, what the lesson reads
   for it (the AR's sustain is always 10, the SH-09's filter always tracks). Its link is left
   out. A synth with no filter modulation switch, whose filter MOD control is both route and depth
-  (SH-09, SH-5, MS-5, ODYSSEY, CAT, WASP Deluxe, Polivoks, Neutron, K-2), marks `lfoToFilter` absent: the lesson reads it as on while the
+  (SH-09, SH-5, MS-5, ODYSSEY, CAT, WASP Deluxe, Polivoks, Neutron, K-2, Sub 37), marks `lfoToFilter` absent: the lesson reads it as on while the
   depth is up and `lfoRoute` is set (the Neutron's and K-2's is empty: their LFO reaches the filter whatever its
   wave, so `base` sets the wave and the depth alone reads), and turning it off turns the depth to its lowest (on, with no depth given, sets
   "Make wind from noise"'s 4.5). A synth
@@ -152,6 +154,8 @@ no definition, so the drawings render on the server.
 | Polivoks    | Gen I | filter and amplifier ADSRs, knobs 0 to 6     | key tracking (none), filter modulation switch                                                                                        |
 | Neutron     | OSC 1 | ENVELOPE 2 on the VCF, ENVELOPE 1 on the VCA | the oscillator's level (OSC MIX crossfades), filter modulation switch; its waves are places on SHAPE, its octaves stop at 8'         |
 | K-2         | VCO 1 | EG2, standing for both of the lesson's       | noise (a VCO 1 waveform), key tracking (none), filter modulation switch; the high-pass sits open                                     |
+| Sub 37      | OSC 1 | FILTER and AMP envelope generators           | filter modulation switch (MOD 2's FILTER AMT, on LFO 2); its waves are places on WAVE, no 32', KB TRACK at 5 is 1:1                  |
+| PRO-800     | OSC A | filter and amplifier ADSRs, RELEASE knobs    | nothing; its octaves are places on FREQUENCY, KEYBOARD's FULL is key tracking                                                        |
 
 On an AR the lesson's loudness Decay turns the AR's RELEASE: with no sustain to fall to, the
 fade the lesson draws is the release.
@@ -195,7 +199,9 @@ Model D's sounds read back as the mock-up's settings.
 3. If the maker has no words yet, add them to `lib/app/learn/maker-words.ts`, keyed by brand
    (`makerGroup`), with other makers' words for the line under the table (`elsewhere`). A synth
    that copies another maker's panel maps to that maker in `PANEL_WORDS`, as the Model D maps to
-   Moog and the Pro-1 to Sequential. Every name must be one the brand's panels print: check it
+   Moog and the Pro-1 and PRO-800 to Sequential. Where two of a brand's synths print different
+   names for one idea, the row gives both; where a synth shares little with its brand's words, it
+   gets a row of its own (the Sub 37's, not the Minimoog's `Moog`). Every name must be one the brand's panels print: check it
    against the synths' legends and `.context/app/synth-data/<id>/`.
 4. Run `npx vitest run tests/unit/lib/app/learn/maps.test.ts` and fix what it lists.
 5. Load the lesson on the synth and play the five sounds. The map gets the settings right, but

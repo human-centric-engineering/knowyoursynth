@@ -5,7 +5,7 @@
  * Keyed by the brand whose words a panel uses, as `makerGroup` (`lib/app/catalogue/makers.ts`) names brands. That is
  * usually the synth's maker, but not always: the Behringer Model D copies the Minimoog's panel, names and all, so it
  * speaks Moog. `PANEL_WORDS` lists those exceptions; every other synth speaks its maker's words. A key can also be one
-panel's words rather than a brand's (`Neutron`, `MS-20`), where the brand's other synths speak differently; `brand` is
+panel's words rather than a brand's (`Neutron`, `MS-20`, `Sub 37`), where the brand's other synths speak differently; `brand` is
 still the brand the table names.
  *
  * Every name is one the brand's panels print, checked against the synths' panel legends and their spec in
@@ -85,10 +85,59 @@ const MOOG: MakerWords = {
   ],
 };
 
-/** The Pro-1 copies the Pro-One's panel. */
+/**
+ * The Sub 37: a modern Moog whose panel speaks plainly, not the Minimoog's words the Model D keeps (`MOOG`), so it has
+ * a row of its own.
+ */
+const SUB_37: MakerWords = {
+  brand: 'Moog',
+  why: 'The Sub 37 is a Moog of 2014, and its panel mostly says what each knob does: ENVELOPE GENERATORS rather than contours, RESONANCE rather than emphasis. Its surprises are a WAVE knob that sweeps between waves, and two MOD buses that send their LFO where you set it.',
+  basics: [
+    [
+      'Wave shape',
+      'Wave',
+      'A knob, not a switch: it sweeps from triangle through sawtooth and square to a narrowing pulse.',
+    ],
+    [
+      'Envelope',
+      'Envelope generators',
+      'Two, FILTER and AMP, each with ATTACK, DECAY, SUSTAIN and RELEASE. KNOB SHIFT gives the same knobs other jobs.',
+    ],
+    [
+      'Envelope amount',
+      'EG amt',
+      'How far the filter envelope moves the cutoff: up right of its centre, down left of it.',
+    ],
+    [
+      'Resonance',
+      'Resonance',
+      'A boost right at the cutoff. Past 7 the filter whistles on its own.',
+    ],
+    ['Octave', 'Octave, in feet', 'Organ-pipe lengths, 16’ to 2’: 16’ is an octave below 8’.'],
+  ],
+  more: [
+    [
+      'Key tracking',
+      'KB track',
+      'A knob: at half way the cutoff follows the keys exactly, fully up twice as far.',
+    ],
+    [
+      'LFO routing',
+      'Mod source, filter amt',
+      'Each MOD bus picks a SOURCE, an LFO wave or the filter envelope, and FILTER AMT sends it to the cutoff, either way from its centre. No switch.',
+    ],
+    ['Portamento', 'Glide', 'TIME sets how long notes slide into each other; ON switches it in.'],
+  ],
+  elsewhere: [
+    ['The Minimoog says', ['Contour', 'Emphasis', 'Keyboard control']],
+    ['Roland says', ['VCF', 'Portamento']],
+  ],
+};
+
+/** The Pro-1 copies the Pro-One's panel, and the PRO-800 the Prophet-600's. */
 const SEQUENTIAL: MakerWords = {
   brand: 'Sequential',
-  why: 'The Pro-1 copies Sequential’s Pro-One of 1981, names and all. By then an envelope was an envelope, so the surprises are elsewhere: octaves counted from 0, and a modulation section where each source has an AMOUNT and a ROUTE.',
+  why: 'The Pro-1 copies Sequential’s Pro-One of 1981, and the PRO-800 its Prophet-600 of 1982, names and all. By then an envelope was an envelope, so the surprises are elsewhere: octaves counted in whole steps rather than feet, and modulation sections where each source has an amount and a switch for each destination.',
   basics: [
     [
       'Envelope',
@@ -98,7 +147,7 @@ const SEQUENTIAL: MakerWords = {
     [
       'Envelope amount',
       'Envelope amount',
-      'How far the filter envelope opens the filter. At zero it does nothing.',
+      'How far the filter envelope opens the filter. At zero it does nothing; the PRO-800’s zero is the knob’s centre.',
     ],
     [
       'Resonance',
@@ -108,22 +157,26 @@ const SEQUENTIAL: MakerWords = {
     ['Release', 'Release', 'A knob of its own on each envelope.'],
     [
       'Octave',
-      'Octave, 0 to 3',
-      'Whole octaves counted up from 0: 2 plays where the lesson’s 8’ does, 1 an octave lower.',
+      'Octave, 0 to 3 (Pro-1), frequency (PRO-800)',
+      'Whole octaves. The Pro-1 counts them from 0, 2 playing where the lesson’s 8’ does; the PRO-800’s FREQUENCY steps two either side of its middle, which is 8’.',
     ],
   ],
   more: [
     [
       'Key tracking',
-      'Keyboard amount',
-      'A knob, not a switch: at 10 the cutoff follows the keys exactly, so high notes stay as bright as low ones.',
+      'Keyboard amount (Pro-1), keyboard (PRO-800)',
+      'The Pro-1’s is a knob, at 10 following the keys exactly; the PRO-800’s a switch, OFF, 1/2 or FULL.',
     ],
     [
       'LFO routing',
-      'Amount, route, filter',
-      'Set the LFO’s AMOUNT, send it DIRECT or under the WHEEL, then set the FILTER switch to that route.',
+      'Amount, route, filter (Pro-1), initial amount (PRO-800)',
+      'On the Pro-1, set the LFO’s AMOUNT, send it DIRECT or under the WHEEL, then set the FILTER switch to that route. On the PRO-800, set LFO-MOD’s INITIAL AMOUNT and switch its FILTER destination on.',
     ],
-    ['Portamento', 'Glide rate', 'Notes slide into each other instead of jumping.'],
+    [
+      'Portamento',
+      'Glide rate (Pro-1), glide (PRO-800)',
+      'Notes slide into each other instead of jumping.',
+    ],
   ],
   elsewhere: [
     ['Moog says', ['Contour', 'Emphasis', 'Glide']],
@@ -463,12 +516,13 @@ const KORG: MakerWords = {
 };
 
 /**
- * Keyed by brand, except the Neutron's and the MS-20's: Behringer's other synths copy other makers' panels, and Korg's
- * later ones do not speak the MS-20, so a Behringer or Korg synth with no `PANEL_WORDS` row has no words yet rather than
- * the wrong ones.
+ * Keyed by brand, except the Neutron's, the MS-20's and the Sub 37's: Behringer's other synths copy other makers'
+ * panels, Korg's later ones do not speak the MS-20, and the Sub 37 does not speak the Minimoog, so a Behringer or Korg
+ * synth with no `PANEL_WORDS` row has no words yet rather than the wrong ones.
  */
 const WORDS: Record<string, MakerWords> = {
   Moog: MOOG,
+  'Sub 37': SUB_37,
   Sequential: SEQUENTIAL,
   Roland: ROLAND,
   ARP,
@@ -483,6 +537,8 @@ const WORDS: Record<string, MakerWords> = {
 const PANEL_WORDS: Record<string, string> = {
   'model-d': 'Moog',
   'pro-1': 'Sequential',
+  'pro-800': 'Sequential',
+  'sub-37': 'Sub 37',
   'ms-5': 'Roland',
   'behringer-odyssey': 'ARP',
   cat: 'Octave',

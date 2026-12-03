@@ -49,7 +49,12 @@ describe('every lesson map', () => {
       polivoks: 'Formanta',
       neutron: 'Behringer',
       k2: 'Korg',
+      'sub-37': 'Moog',
+      'pro-800': 'Sequential',
     });
+    // The Sub 37 is a Moog that does not speak the Minimoog's words, so it has a row of its own (t-382).
+    expect(wordsFor('sub-37', 'Moog')).not.toBe(wordsFor('model-d', 'Behringer'));
+    expect(wordsFor('sub-37', 'Moog')?.basics.map(([, says]) => says)).not.toContain('Contour');
     // The Neutron's words are its own, not every Behringer's: a Behringer copy with no row of its own has none yet,
     // so the guard still asks for them (t-381).
     expect(wordsFor('ub-xa-d', 'Behringer')).toBeNull();

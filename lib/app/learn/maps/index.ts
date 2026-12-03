@@ -7,8 +7,10 @@ import { neutronMap } from '@/lib/app/learn/maps/neutron';
 import { odysseyMap } from '@/lib/app/learn/maps/odyssey';
 import { polivoksMap } from '@/lib/app/learn/maps/polivoks';
 import { pro1Map } from '@/lib/app/learn/maps/pro-1';
+import { pro800Map } from '@/lib/app/learn/maps/pro-800';
 import { sh09Map } from '@/lib/app/learn/maps/sh-09';
 import { sh5Map } from '@/lib/app/learn/maps/sh-5';
+import { sub37Map } from '@/lib/app/learn/maps/sub-37';
 import { waspDeluxeMap } from '@/lib/app/learn/maps/wasp-deluxe';
 
 /**
@@ -28,6 +30,8 @@ export const LESSON_MAPS: readonly LessonMap[] = [
   polivoksMap,
   neutronMap,
   k2Map,
+  sub37Map,
+  pro800Map,
 ];
 
 /** The synth the lesson opens on. */
