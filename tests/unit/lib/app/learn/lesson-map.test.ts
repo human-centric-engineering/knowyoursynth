@@ -344,6 +344,17 @@ describe('an idea a synth lacks (t-378)', () => {
     ).toEqual(['wide']);
   });
 
+  it('matches a mirrored option listed above the middle at its own value (t-383)', () => {
+    const wave = {
+      ...neutronMap.wave,
+      options: { ...neutronMap.wave.options, wide: { 'osc1.shape': 1, 'osc1.width': 7.2 } },
+    };
+    const panel = { ...neutronMap.base, ...toPanel({ ...neutronMap, wave }, { wave: 'wide' }) };
+    expect(panel['osc1.width']).toBe(7.2);
+    expect(optionOn(wave, panel, 'wide')).toBe(true);
+    expect(optionOn(wave, { ...panel, 'osc1.width': 2.8 }, 'wide')).toBe(true);
+  });
+
   it('reads the LFO as on the filter by its depth alone where no switch routes it, whatever its wave (t-381)', () => {
     const neutron = (shape: number) =>
       fromPanel(neutronMap, { ...neutronMap.base, 'vcf.modDepth': 5, 'lfo.shape': shape })

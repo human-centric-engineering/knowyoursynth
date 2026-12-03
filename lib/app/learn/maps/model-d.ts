@@ -221,7 +221,7 @@ export const modelDMap: LessonMap = {
       rect: { x: 55, y: 150, w: 1297, h: 500 },
       settings: ['lfoRate', 'lfoDepth', 'glide', 'lfoToFilter'],
       caption:
-        'The controllers column on the left holds the LFO, MOD MIX, MOD DEPTH and GLIDE; the FILTER MODULATION switch is at the top of the column of switches left of the filter.',
+        'The controllers column on the left holds the LFO, MOD MIX, MOD DEPTH and GLIDE; the FILTER MODULATION switch is near the top of the column of switches left of the filter, below the filter mode rocker.',
     },
     voice: {
       areas: ['switches', 'filter'],

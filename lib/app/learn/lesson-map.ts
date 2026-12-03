@@ -50,7 +50,8 @@ export interface OptionLink<T extends string> {
   /**
    * How far a turning control may sit from an option's value and still read as that option: just under half the gap
    * to the next one, so a slider moved by hand between two options reads as the nearer (the ODYSSEY's FREQUENCY
-   * COARSE, a pulse width). Past the outermost option it reads as none, and the drawings keep what they had. Left
+   * COARSE, a pulse width). Past the outermost option it reads as none, and the drawings keep what they had, unless the
+   * tolerance covers the whole travel (below). Left
    * out, values must match exactly. Where the option's controls are spaced differently, give each its own, by control
    * id (the Neutron's SHAPE has options 1 apart); a control not named matches exactly. Where more than one option is
    * near enough, the panel reads as the nearest: a control given a tolerance as wide as its travel (the Neutron's
@@ -90,10 +91,11 @@ function optionDistance<T extends string>(
       if (raw !== v) return null;
       continue;
     }
+    // Both sides fold, so an option listed above the middle still matches its own value.
     const middle = link.mirror?.[id];
-    const at = middle !== undefined && raw > middle ? 2 * middle - raw : raw;
+    const fold = (x: number) => (middle !== undefined && x > middle ? 2 * middle - x : x);
     const near = typeof link.near === 'number' ? link.near : (link.near?.[id] ?? 0);
-    const gap = Math.abs(at - v);
+    const gap = Math.abs(fold(raw) - fold(v));
     if (gap > near) return null;
     distance += gap;
   }
