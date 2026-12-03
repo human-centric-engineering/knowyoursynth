@@ -57,6 +57,7 @@ export const GENERATED: Record<string, () => Promise<SpecModule>> = {
   mantis: () => import('@/scripts/app/sounds/mantis/sounds'),
   microfreak: () => import('@/scripts/app/sounds/microfreak/sounds'),
   'minilogue-xd': () => import('@/scripts/app/sounds/minilogue-xd/sounds'),
+  'minimoog-model-d': () => import('@/scripts/app/sounds/minimoog-model-d/sounds'),
   'model-15': () => import('@/scripts/app/sounds/model-15/sounds'),
   'model-d': () => import('@/scripts/app/sounds/model-d/sounds'),
   'ms-5': () => import('@/scripts/app/sounds/ms-5/sounds'),

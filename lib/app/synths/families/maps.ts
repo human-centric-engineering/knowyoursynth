@@ -11,6 +11,7 @@ import { MOOG_MODULAR_FAMILY } from '@/lib/app/synths/families/moog-modular';
 import { DFAM_FAMILY } from '@/lib/app/synths/families/dfam';
 import { CS_80_FAMILY } from '@/lib/app/synths/families/cs-80';
 import { SH_5_FAMILY } from '@/lib/app/synths/families/sh-5';
+import { MINIMOOG_FAMILY } from '@/lib/app/synths/families/minimoog';
 
 export const FAMILY_MAPS: readonly FamilyMap[] = [
   TB_303_FAMILY,
@@ -20,4 +21,5 @@ export const FAMILY_MAPS: readonly FamilyMap[] = [
   DFAM_FAMILY,
   CS_80_FAMILY,
   SH_5_FAMILY,
+  MINIMOOG_FAMILY,
 ];

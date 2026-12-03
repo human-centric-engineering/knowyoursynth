@@ -57,7 +57,7 @@ describe('Minimoog Model D at the init patch', () => {
     expect(p.env2.r).toBe(p.env2.d);
   });
 
-  it('has no glide while the GLIDE switch is off, and sets the output and the LFO', () => {
+  it('has no glide with the GLIDE knob down, and sets the output and the LFO', () => {
     expect(p.glide).toEqual({ time: 0, legato: false });
     expect(p.volume).toBeCloseTo(level(7, 1), 10);
     expect(p.lfo).toMatchObject({ mix: { tri: 1 }, keySync: false });
@@ -115,8 +115,8 @@ describe('Minimoog Model D, switch by switch', () => {
   });
 
   it('glides only with the GLIDE switch on, over 1 ms to 10 s per octave', () => {
-    expect(run({ 'ctl.glide': 5 }).glide.time).toBe(0);
-    expect(run({ 'ctl.glide': 5, 'ctl.glideOn': true }).glide.time).toBeCloseTo(1.25, 10);
+    expect(run({ 'ctl.glide': 5, 'ctl.glideOn': false }).glide.time).toBe(0);
+    expect(run({ 'ctl.glide': 5 }).glide.time).toBeCloseTo(1.25, 10);
     expect(run({ 'ctl.glide': 10, 'ctl.glideOn': true }).glide.time).toBe(10);
   });
 

@@ -38,7 +38,8 @@ export const routing: SynthRouting = {
       name: 'Ext V-Trig input',
       module: 'util',
       symbol: 'input',
-      description: 'A +5 V trigger from other gear on the rear panel, which fires both contours.',
+      description:
+        'A +5 V trigger from other gear on the top patch panel, which fires both contours.',
     },
     {
       id: 'lhc',
@@ -238,7 +239,7 @@ export const routing: SynthRouting = {
       name: 'VCA 2',
       module: 'amp',
       description:
-        'A second amplifier, set by the LOUDNESS input on the rear panel: full level with nothing plugged in.',
+        'A second amplifier, set by the LOUDNESS input on the top patch panel: full level with nothing plugged in.',
     },
     {
       id: 'out',

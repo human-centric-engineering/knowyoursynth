@@ -316,10 +316,10 @@
         }
       ]
     },
-    "ctl.glide=2.5": {},
-    "ctl.glide=5": {},
-    "ctl.glide=7.5": {},
-    "ctl.glide=10": {},
+    "ctl.glide=2.5": { "glide": { "legato": false, "time": 0.15625 } },
+    "ctl.glide=5": { "glide": { "legato": false, "time": 1.25 } },
+    "ctl.glide=7.5": { "glide": { "legato": false, "time": 4.21875 } },
+    "ctl.glide=10": { "glide": { "legato": false, "time": 10 } },
     "mod.mix=0": {},
     "mod.mix=2.5": {},
     "mod.mix=5": {},
@@ -338,7 +338,7 @@
     "lfo.shape=\"sq\"": {
       "lfo": { "keySync": false, "mix": { "sq": 1 }, "rate": 2.088800681135106 }
     },
-    "ctl.glideOn=true": {},
+    "ctl.glideOn=false": {},
     "env.decay=false": {
       "env1": { "a": 0.003, "d": 0.6, "r": 0.012, "s": 0.4 },
       "env2": { "a": 0.003, "d": 0.4559014113909555, "r": 0.012, "s": 1 }
@@ -2129,10 +2129,10 @@
         }
       ]
     },
-    "patched:* ctl.glide=2.5": {},
-    "patched:* ctl.glide=5": {},
-    "patched:* ctl.glide=7.5": {},
-    "patched:* ctl.glide=10": {},
+    "patched:* ctl.glide=2.5": { "glide": { "legato": false, "time": 0.15625 } },
+    "patched:* ctl.glide=5": { "glide": { "legato": false, "time": 1.25 } },
+    "patched:* ctl.glide=7.5": { "glide": { "legato": false, "time": 4.21875 } },
+    "patched:* ctl.glide=10": { "glide": { "legato": false, "time": 10 } },
     "patched:* mod.mix=0": {},
     "patched:* mod.mix=2.5": {},
     "patched:* mod.mix=5": {},
@@ -2153,7 +2153,7 @@
     "patched:* lfo.shape=\"sq\"": {
       "lfo": { "keySync": false, "mix": { "sq": 1 }, "rate": 2.088800681135106 }
     },
-    "patched:* ctl.glideOn=true": {},
+    "patched:* ctl.glideOn=false": {},
     "patched:* env.decay=false": {
       "env1": { "a": 0.003, "d": 0.6, "r": 0.012, "s": 0.4 },
       "env2": { "a": 0.003, "d": 0.4559014113909555, "r": 0.012, "s": 1 }

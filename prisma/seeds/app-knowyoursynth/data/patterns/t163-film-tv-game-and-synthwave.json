@@ -36,11 +36,19 @@
       "reason": "An effect: the foghorn in The Fog, one note swelling and fading. It is the film’s sound, not the score’s theme; there is no part to write."
     },
     {
+      "sound": "minimoog-model-d/harbour-foghorn",
+      "reason": "An effect: the foghorn in The Fog, one note swelling and fading. It is the film’s sound, not the score’s theme; there is no part to write."
+    },
+    {
       "sound": "neutron/reactor-hum",
       "reason": "A recorded sound: Hildur Guðnadóttir made the Chernobyl score from field recordings taken in a decommissioned nuclear power plant. The hum is that recording’s, not a written part."
     },
     {
       "sound": "model-d/inception-braam",
+      "reason": "An effect: a braam is one huge processed brass hit, and the sound plays it once, without looping, through a filter that takes seconds to open. Inception’s braams are hits rather than a line; there is no part to write."
+    },
+    {
+      "sound": "minimoog-model-d/inception-braam",
       "reason": "An effect: a braam is one huge processed brass hit, and the sound plays it once, without looping, through a filter that takes seconds to open. Inception’s braams are hits rather than a line; there is no part to write."
     },
     {
@@ -222,6 +230,10 @@
     {
       "sound": "subharmonicon/shc-night-drive",
       "reason": "The patch plays itself: Rhythm 1 steps Sequencer 1 on the app’s clock, while its riff’s four held keys move the whole figure, so the batch’s “Nightcall: bass” would be played over again."
+    },
+    {
+      "sound": "minimoog-model-d/nightcall-bass",
+      "reason": "Its Model D original’s pattern sits more than six semitones from where this sound plays, so it keeps its own riff (pattern-library.md, Sounds added after the batches)."
     }
   ],
   "patterns": [
@@ -13754,7 +13766,12 @@
         ],
         "chain": [0]
       },
-      "sounds": ["model-d/clay-ocarina", "cat/cat-zelda-ocarina", "0-coast/zc-square-chip"],
+      "sounds": [
+        "model-d/clay-ocarina",
+        "minimoog-model-d/clay-ocarina",
+        "cat/cat-zelda-ocarina",
+        "0-coast/zc-square-chip"
+      ],
       "research": {
         "work": "Koji Kondo, “Song of Storms”, The Legend of Zelda: Ocarina of Time, 1998",
         "part": "Eight bars of 3/4: D, F, D held, twice; E, F, E, F, E, C, A; A, D, F, G, A held; A, D, F, G, E held.",
@@ -15474,6 +15491,7 @@
       },
       "sounds": [
         "model-d/paris-musette",
+        "minimoog-model-d/paris-musette",
         "take-5/t5-amelie-toy-piano",
         "jupiter-6/jp6-amelie-waltz"
       ],

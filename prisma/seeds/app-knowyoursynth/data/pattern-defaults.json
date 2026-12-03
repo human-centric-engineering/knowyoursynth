@@ -2195,11 +2195,23 @@
       "pattern": "researched:the-beatles/im-only-sleeping-backwards-guitar"
     },
     {
+      "sound": "minimoog-model-d/backwards-guitar-swell",
+      "pattern": "researched:the-beatles/im-only-sleeping-backwards-guitar"
+    },
+    {
       "sound": "model-d/baroque-hoedown-pluck",
       "pattern": "researched:perrey-and-kingsley/baroque-hoedown"
     },
     {
+      "sound": "minimoog-model-d/baroque-hoedown-pluck",
+      "pattern": "researched:perrey-and-kingsley/baroque-hoedown"
+    },
+    {
       "sound": "model-d/baroque-line-voice",
+      "pattern": "researched:wendy-carlos/invention-in-f-subject"
+    },
+    {
+      "sound": "minimoog-model-d/baroque-line-voice",
       "pattern": "researched:wendy-carlos/invention-in-f-subject"
     },
     {
@@ -2208,6 +2220,10 @@
     },
     {
       "sound": "model-d/bluegrass-banjo",
+      "pattern": "researched:earl-scruggs/foggy-mountain-breakdown-roll"
+    },
+    {
+      "sound": "minimoog-model-d/bluegrass-banjo",
       "pattern": "researched:earl-scruggs/foggy-mountain-breakdown-roll"
     },
     {
@@ -2239,7 +2255,15 @@
       "pattern": "researched:koji-kondo/song-of-storms-melody"
     },
     {
+      "sound": "minimoog-model-d/clay-ocarina",
+      "pattern": "researched:koji-kondo/song-of-storms-melody"
+    },
+    {
       "sound": "model-d/computer-love-melody",
+      "pattern": "researched:kraftwerk/computer-love-melody"
+    },
+    {
+      "sound": "minimoog-model-d/computer-love-melody",
       "pattern": "researched:kraftwerk/computer-love-melody"
     },
     {
@@ -2279,11 +2303,19 @@
       "pattern": "researched:omd/enola-gay-theme"
     },
     {
+      "sound": "minimoog-model-d/enola-gay-lead",
+      "pattern": "researched:omd/enola-gay-theme"
+    },
+    {
       "sound": "model-d/erhu-moon",
       "pattern": "researched:abing/erquan-yingyue-line"
     },
     {
       "sound": "model-d/expanding-universe-pluck",
+      "pattern": "researched:laurie-spiegel/expanding-universe-pattern"
+    },
+    {
+      "sound": "minimoog-model-d/expanding-universe-pluck",
       "pattern": "researched:laurie-spiegel/expanding-universe-pattern"
     },
     {
@@ -2303,11 +2335,19 @@
       "pattern": "researched:brian-eno/lizard-point-drone"
     },
     {
+      "sound": "minimoog-model-d/fixed-filter-tone-drone",
+      "pattern": "researched:brian-eno/lizard-point-drone"
+    },
+    {
       "sound": "model-d/flight-strings",
       "pattern": "researched:johann-johannsson/flight-from-the-city-strings"
     },
     {
       "sound": "model-d/fretless-continuum",
+      "pattern": "researched:jaco-pastorius/continuum-melody"
+    },
+    {
+      "sound": "minimoog-model-d/fretless-continuum",
       "pattern": "researched:jaco-pastorius/continuum-melody"
     },
     {
@@ -2320,6 +2360,10 @@
     },
     {
       "sound": "model-d/glass-harmonica",
+      "pattern": "researched:mozart/glass-harmonica-adagio"
+    },
+    {
+      "sound": "minimoog-model-d/glass-harmonica",
       "pattern": "researched:mozart/glass-harmonica-adagio"
     },
     {
@@ -2339,11 +2383,19 @@
       "pattern": "researched:scottish-pipe-band-tradition/scotland-the-brave"
     },
     {
+      "sound": "minimoog-model-d/highland-pipes",
+      "pattern": "researched:scottish-pipe-band-tradition/scotland-the-brave"
+    },
+    {
       "sound": "model-d/industrial-pump-bass",
       "pattern": "researched:nine-inch-nails/closer-bass"
     },
     {
       "sound": "model-d/jester-fusion-lead",
+      "pattern": "researched:chick-corea/duel-of-the-jester-theme"
+    },
+    {
+      "sound": "minimoog-model-d/jester-fusion-lead",
       "pattern": "researched:chick-corea/duel-of-the-jester-theme"
     },
     {
@@ -2371,6 +2423,10 @@
       "pattern": "researched:midori-takada/looking-glass-pattern"
     },
     {
+      "sound": "minimoog-model-d/looking-glass-marimba",
+      "pattern": "researched:midori-takada/looking-glass-pattern"
+    },
+    {
       "sound": "model-d/lucky-lead",
       "pattern": "researched:emerson-lake-palmer/lucky-man-moog-solo"
     },
@@ -2380,6 +2436,10 @@
     },
     {
       "sound": "model-d/mbira-nhemamusasa",
+      "pattern": "researched:shona-mbira-tradition/nhemamusasa-pattern"
+    },
+    {
+      "sound": "minimoog-model-d/mbira-nhemamusasa",
       "pattern": "researched:shona-mbira-tradition/nhemamusasa-pattern"
     },
     {
@@ -2419,11 +2479,19 @@
       "pattern": "researched:mike-oldfield/tubular-bells-ostinato"
     },
     {
+      "sound": "minimoog-model-d/oldfield-tubular-bells",
+      "pattern": "researched:mike-oldfield/tubular-bells-ostinato"
+    },
+    {
       "sound": "model-d/oxygene-lead",
       "pattern": "researched:jean-michel-jarre/oxygene-iv-arpeggio"
     },
     {
       "sound": "model-d/paris-musette",
+      "pattern": "researched:yann-tiersen/la-valse-damelie-melody"
+    },
+    {
+      "sound": "minimoog-model-d/paris-musette",
       "pattern": "researched:yann-tiersen/la-valse-damelie-melody"
     },
     {
@@ -2447,11 +2515,23 @@
       "pattern": "researched:hot-butter/popcorn-theme"
     },
     {
+      "sound": "minimoog-model-d/popping-pluck",
+      "pattern": "researched:hot-butter/popcorn-theme"
+    },
+    {
       "sound": "model-d/radiophonic-gallop-bass",
       "pattern": "researched:bbc-radiophonic-workshop/doctor-who-gallop"
     },
     {
+      "sound": "minimoog-model-d/radiophonic-gallop-bass",
+      "pattern": "researched:bbc-radiophonic-workshop/doctor-who-gallop"
+    },
+    {
       "sound": "model-d/rainbow-organ-arp",
+      "pattern": "researched:terry-riley/rainbow-run"
+    },
+    {
+      "sound": "minimoog-model-d/rainbow-organ-arp",
       "pattern": "researched:terry-riley/rainbow-run"
     },
     {
@@ -2463,7 +2543,15 @@
       "pattern": "researched:klaus-schulze/crystal-lake-arpeggio"
     },
     {
+      "sound": "minimoog-model-d/receding-arpeggio",
+      "pattern": "researched:klaus-schulze/crystal-lake-arpeggio"
+    },
+    {
       "sound": "model-d/resonant-sweep-lead",
+      "pattern": "researched:rush/tom-sawyer-synth-break"
+    },
+    {
+      "sound": "minimoog-model-d/resonant-sweep-lead",
       "pattern": "researched:rush/tom-sawyer-synth-break"
     },
     {
@@ -2475,7 +2563,15 @@
       "pattern": "researched:the-doors/riders-on-the-storm-bass"
     },
     {
+      "sound": "minimoog-model-d/riders-piano-bass",
+      "pattern": "researched:the-doors/riders-on-the-storm-bass"
+    },
+    {
       "sound": "model-d/round-melodic-bass",
+      "pattern": "researched:air/la-femme-dargent-bass"
+    },
+    {
+      "sound": "minimoog-model-d/round-melodic-bass",
       "pattern": "researched:air/la-femme-dargent-bass"
     },
     {
@@ -2483,7 +2579,15 @@
       "pattern": "researched:alice-coltrane/satchidananda-cascade"
     },
     {
+      "sound": "minimoog-model-d/satchidananda-harp",
+      "pattern": "researched:alice-coltrane/satchidananda-cascade"
+    },
+    {
       "sound": "model-d/seq-pulse",
+      "pattern": "researched:giorgio-moroder/i-feel-love-bass"
+    },
+    {
+      "sound": "minimoog-model-d/seq-pulse",
       "pattern": "researched:giorgio-moroder/i-feel-love-bass"
     },
     {
@@ -2531,6 +2635,10 @@
       "pattern": "researched:tchaikovsky/sugar-plum-fairy-theme"
     },
     {
+      "sound": "minimoog-model-d/sugar-plum-celesta",
+      "pattern": "researched:tchaikovsky/sugar-plum-fairy-theme"
+    },
+    {
       "sound": "model-d/swelling-wail-lead",
       "pattern": "researched:radiohead/the-national-anthem-ondes"
     },
@@ -2567,7 +2675,15 @@
       "pattern": "researched:steve-roach/structures-from-silence-line"
     },
     {
+      "sound": "minimoog-model-d/triangle-swell-pad",
+      "pattern": "researched:steve-roach/structures-from-silence-line"
+    },
+    {
       "sound": "model-d/tsugaru-shamisen",
+      "pattern": "researched:yoshida-brothers/rising-riff"
+    },
+    {
+      "sound": "minimoog-model-d/tsugaru-shamisen",
       "pattern": "researched:yoshida-brothers/rising-riff"
     },
     {
@@ -2588,6 +2704,10 @@
     },
     {
       "sound": "model-d/whatd-i-say-wurlitzer",
+      "pattern": "researched:ray-charles/whatd-i-say-riff"
+    },
+    {
+      "sound": "minimoog-model-d/whatd-i-say-wurlitzer",
       "pattern": "researched:ray-charles/whatd-i-say-riff"
     },
     {
@@ -5472,6 +5592,11 @@
       "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
     },
     {
+      "sound": "minimoog-model-d/toccata-pedal-organ",
+      "pattern": "researched:johann-sebastian-bach/toccata-opening",
+      "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+    },
+    {
       "sound": "neutron/filter-theremin",
       "pattern": "researched:the-beach-boys/good-vibrations-theremin",
       "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
@@ -5685,6 +5810,31 @@
       "sound": "wasp-deluxe/wasp-warbling-lurch-bass",
       "pattern": "researched:brian-eno/fat-lady-of-limbourg-bass",
       "reason": "It ends in rests, and a sound’s riff loops where its last note ends, so as a default it would come round early."
+    },
+    {
+      "sound": "minimoog-model-d/round-staccato-bass",
+      "pattern": "researched:kraftwerk/autobahn-octave-pulse",
+      "reason": "Its Model D original plays a song composed for it (t-304), which names the Model D’s sound only; this copy keeps its own riff, the first loop of that song."
+    },
+    {
+      "sound": "minimoog-model-d/funk-bass",
+      "pattern": "researched:parliament/flash-light-bass",
+      "reason": "Its Model D original plays a song composed for it (t-304), which names the Model D’s sound only; this copy keeps its own riff, the first loop of that song."
+    },
+    {
+      "sound": "minimoog-model-d/bright-seq-arp",
+      "pattern": "researched:yazoo/only-you-arpeggio-high",
+      "reason": "Its Model D original plays a song composed for it (t-304), which names the Model D’s sound only; this copy keeps its own riff, the first loop of that song."
+    },
+    {
+      "sound": "minimoog-model-d/walking-upright-bass",
+      "pattern": "researched:paul-chambers/so-what-bass",
+      "reason": "Its Model D original plays a song composed for it (t-304), which names the Model D’s sound only; this copy keeps its own riff, the first loop of that song."
+    },
+    {
+      "sound": "minimoog-model-d/plink-plank-pizzicato",
+      "pattern": "researched:leroy-anderson/plink-plank-plunk-line",
+      "reason": "Its Model D original plays a song composed for it (t-304), which names the Model D’s sound only; this copy keeps its own riff, the first loop of that song."
     }
   ]
 }

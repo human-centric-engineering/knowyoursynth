@@ -106,6 +106,33 @@ describe('heardFor for a native synth', () => {
     'sh-09': [['ladytron-604']],
     'sh-5': [],
     'ms-5': [],
+    // The Minimoog Model D's are the databank's records of the Minimoog, whose instrument it shares with the Model D.
+    'minimoog-model-d': [
+      ['sun-ra-my-brother-the-wind'],
+      ['rick-wakeman-close-to-the-edge-the-six-wives-of-henry-viii'],
+      ['jan-hammer-birds-of-fire'],
+      ['kraftwerk-autobahn'],
+      ['pink-floyd-shine-on-you-crazy-diamond'],
+      ['larry-fast-electronic-realizations-for-rock-orchestra'],
+      ['parliament-mothership-connection'],
+      ['manfred-manns-earth-band-blinded-by-the-light'],
+      ['chick-corea-romantic-warrior'],
+      ['jan-hammer-wired'],
+      ['parliament-flash-light'],
+      ['giorgio-moroder-chase'],
+      ['gary-numan-are-friends-electric-cars'],
+      ['the-buggles-video-killed-the-radio-star'],
+      ['zapp-more-bounce-to-the-ounce'],
+      ['ultravox-vienna'],
+      ['kate-bush-never-for-ever'],
+      ['kitaro-silk-road'],
+      ['visage-visage'],
+      ['rush-countdown'],
+      ['michael-jackson-thriller'],
+      ['dr-dre-the-chronic-nuthin-but-a-g-thang'],
+      ['nine-inch-nails-the-downward-spiral'],
+      ['air-moon-safari'],
+    ],
   };
   const records = (list: HeardEntry[]): [string, string?][] =>
     list.map((e) => (e.sound === undefined ? [e.song ?? ''] : [e.song ?? '', e.sound]));

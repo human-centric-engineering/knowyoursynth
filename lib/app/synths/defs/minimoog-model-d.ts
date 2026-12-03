@@ -16,9 +16,10 @@
  *   drawn as a small switch beside the knob.
  * - **One DECAY switch** for both contours (`env.decay`), where the Model D has one each; **no FILTER MODE**: the
  *   filter is low-pass only.
- * - **A GLIDE switch** (`ctl.glideOn`): GLIDE's time is heard only with it on. The spec gives glide 1 ms to 10 s per
+ * - **A GLIDE switch** (`ctl.glideOn`): GLIDE's time is heard only with it on. It starts on, so a GLIDE carried
+ *   across from the Model D, which has no switch, is heard as it was. The spec gives glide 1 ms to 10 s per
  *   octave and no curve, so the knob is cubed onto that range.
- * - **The patch points are on the rear panel.** They are drawn along the top of the sections, where the Model D's
+ * - **The patch points are on the top patch panel**, behind the controls. They are drawn along the top of the sections, where the Model D's
  *   front-panel jacks sit. AFTER PRESSURE is not drawn: the app's keyboard has no pressure. The two main outputs are
  *   one signal at two levels.
  * - **The pitch wheel bends a fifth** either way (spec `lhc.bend`, ±7 semitones).
@@ -156,7 +157,7 @@ decor.push(
   { t: 'path', d: 'M66 512 H369', w: 1.5 }
 );
 
-// ── MIDI (rear panel) ─────────────────────────────────────────────────────
+// ── MIDI (top patch panel) ────────────────────────────────────────────────────
 decor.push(
   { t: 'din', x: 120, y: 105, r: 36 },
   { t: 'din', x: 217, y: 105, r: 36 },
@@ -242,7 +243,7 @@ controls.push(
     def: 'lfo',
     label: 'Mod source B',
     labelPos: 'none',
-    help: 'Second modulation source: noise (a random wobble, or whatever is patched into MOD. SRC. on the back) or the LFO.',
+    help: 'Second modulation source: noise (a random wobble, or whatever is patched into MOD. SRC. on the top panel) or the LFO.',
   }
 );
 text(96, 497, 'OSC. 3', 11);
@@ -301,7 +302,7 @@ const lhSwitch = (id: string, y: number, rest: RockerRest): void => {
 };
 lhSwitch('ctl.glideOn', 568, {
   kind: 'bool',
-  def: false,
+  def: true,
   module: 'glide',
   label: 'GLIDE',
   help: 'Turns glide on. With it on, the pitch slides between notes over the GLIDE time; off, every note lands on its pitch at once, whatever the GLIDE knob says.',
@@ -452,7 +453,7 @@ controls.push(
     module: 'mixer',
     label: 'External input on',
     labelPos: 'none',
-    help: 'Connects the external input. With nothing plugged into EXT. SIGNAL on the back, this channel carries the synth’s own output fed back into the mixer: a built-in overdrive.',
+    help: 'Connects the external input. With nothing plugged into EXT. SIGNAL on the top panel, this channel carries the synth’s own output fed back into the mixer: a built-in overdrive.',
   },
   {
     id: 'mix.noiseOn',
@@ -746,7 +747,7 @@ knob('out.phones', 1778, 541, 30, 'd-silver', {
   help: 'Headphone level on the hardware, apart from the main VOLUME. It has no effect in this app.',
 });
 
-// ── Jacks (rear panel, drawn along the top) ───────────────────────────────
+// ── Jacks (the top patch panel) ─────────────────────────────────────────
 const jackIn = (
   id: string,
   x: number,
@@ -778,28 +779,28 @@ jackIn('j.modSrc', 513, 92, 'MOD. SRC.', {
         : !v['mod.toOsc'] && !v['mod.toFilter']
           ? 'Switch on OSCILLATOR MODULATION or FILTER MODULATION so the modulation goes somewhere, then push the mod wheel up: on the Minimoog it is the only modulation depth.'
           : null,
-  help: 'On the rear panel. Replaces noise as the second modulation source: patch an envelope, the LFO of another synth, even audio.',
+  help: 'On the top patch panel. Replaces noise as the second modulation source: patch an envelope, the LFO of another synth, even audio.',
 });
 jackIn('j.oscCv', 647, 92, 'OSCILLATOR', {
   dest: 'pitchAll',
   amt: 24,
   add: true,
-  help: 'On the rear panel. Pitch control voltage for the oscillators, 1 V per octave, added to the keyboard pitch.',
+  help: 'On the top patch panel. Pitch control voltage for the oscillators, 1 V per octave, added to the keyboard pitch.',
 });
 jackIn('j.extTrig', 780, 92, 'EXT. V-TRIG', {
   dest: 'gateIn',
   amt: 1,
   add: true,
-  help: 'On the rear panel. A +5 V trigger here fires both contours, as a key does.',
+  help: 'On the top patch panel. A +5 V trigger here fires both contours, as a key does.',
 });
 jackOut('j.pitchOut', 893, 92, 'PITCH', {
   signal: 'kbd',
-  help: 'On the rear panel. The keyboard’s pitch, with the pitch wheel, as a 1 V per octave voltage.',
+  help: 'On the top patch panel. The keyboard’s pitch, with the pitch wheel, as a 1 V per octave voltage.',
 });
 jackOut('j.gateOut', 965, 92, 'V-TRIG', {
   name: 'V-TRIG OUT',
   signal: 'gate',
-  help: 'On the rear panel. A +5 V gate for as long as a key is held.',
+  help: 'On the top patch panel. A +5 V gate for as long as a key is held.',
 });
 jackIn('j.ext', 1137, 92, 'EXT. SIGNAL', {
   dest: 'extIn',
@@ -810,27 +811,27 @@ jackIn('j.ext', 1137, 92, 'EXT. SIGNAL', {
       : num(v, 'mix.ext') <= 0
         ? 'EXTERNAL INPUT VOLUME is at 0. Turn it up to let this cable into the mixer.'
         : null,
-  help: 'On the rear panel. External audio into the mixer. Plugging in here breaks the internal output-to-mixer feedback loop.',
+  help: 'On the top patch panel. External audio into the mixer. Plugging in here breaks the internal output-to-mixer feedback loop.',
 });
 jackOut('j.velOut', 1208, 92, 'VELOCITY', {
   signal: 'vel',
-  help: 'On the rear panel. How hard each key was struck, as a voltage. Velocity reaches the sound only through a cable from here.',
+  help: 'On the top patch panel. How hard each key was struck, as a voltage. Velocity reaches the sound only through a cable from here.',
 });
 jackIn('j.cutCv', 1410, 92, 'FILTER', {
   dest: 'cutoff',
   amt: 5,
   add: true,
-  help: 'On the rear panel. Voltage control of filter cutoff, 1 V per octave, added to the knob.',
+  help: 'On the top patch panel. Voltage control of filter cutoff, 1 V per octave, added to the knob.',
 });
 jackIn('j.loudCv', 1760, 92, 'LOUDNESS', {
   dest: 'amp',
   amt: 1,
   add: true,
-  help: 'On the rear panel. Voltage control of loudness, for an expression pedal or an LFO’s tremolo.',
+  help: 'On the top patch panel. Voltage control of loudness, for an expression pedal or an LFO’s tremolo.',
 });
 jackOut('j.main', 1887, 92, 'MAIN OUTPUT', {
   signal: 'out',
-  help: 'On the rear panel: the HIGH (line level) and LOW (instrument level) main outputs, one signal at two levels. Patch it back to EXT. SIGNAL for the feedback trick with a cable.',
+  help: 'On the top patch panel: the HIGH (line level) and LOW (instrument level) main outputs, one signal at two levels. Patch it back to EXT. SIGNAL for the feedback trick with a cable.',
 });
 jacks.push({
   id: 'j.phones',
@@ -852,7 +853,7 @@ const areas: Area[] = [
     module: 'out',
     keywords: 'connect keyboard computer',
     rects: [{ x: 55, y: 22, w: 325, h: 133 }],
-    help: 'The MIDI sockets, on the hardware’s rear panel. In this app the on-screen keyboard plays the synth instead.',
+    help: 'The MIDI sockets, on the hardware’s top patch panel. In this app the on-screen keyboard plays the synth instead.',
   },
   {
     id: 'controllers',
@@ -872,11 +873,11 @@ const areas: Area[] = [
   },
   {
     id: 'patch',
-    label: 'Rear-panel patch points',
+    label: 'Patch points',
     module: 'patch',
     keywords: 'jacks sockets cv gate trigger velocity',
     rects: [{ x: 390, y: 30, w: 1555, h: 82 }],
-    help: 'On the hardware these sockets are on the back. Inputs take a control voltage or audio, from other gear or from this synth’s own outputs; outputs send the keyboard’s pitch, gate and velocity, and the main audio. Hover over a jack with Explain sections off to see what it does.',
+    help: 'On the hardware these sockets are on a patch panel along the top edge, behind the controls. Inputs take a control voltage or audio, from other gear or from this synth’s own outputs; outputs send the keyboard’s pitch, gate and velocity, and the main audio. Hover over a jack with Explain sections off to see what it does.',
   },
   {
     id: 'oscbank',
@@ -1071,7 +1072,7 @@ const minimoogModelD: SynthDef & { version: number } = {
       {
         title: 'Set the controllers: no glide, in tune',
         module: 'glide',
-        why: 'GLIDE switched off, with its knob fully down, means each note lands on its pitch at once instead of sliding up to it. TUNE at the centre keeps the whole synth at concert pitch.',
+        why: 'GLIDE fully down means each note lands on its pitch at once instead of sliding up to it. Its switch stays on, so turning the knob up is all a later patch needs. TUNE at the centre keeps the whole synth at concert pitch.',
         controls: ['ctl.*'],
       },
       {
