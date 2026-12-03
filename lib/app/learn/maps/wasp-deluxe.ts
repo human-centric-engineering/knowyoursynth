@@ -120,7 +120,7 @@ export const waspDeluxeMap: LessonMap = {
       why: 'No switch: the control oscillator’s FILTER CONTROL knob is both. Turned clockwise from 0, the control oscillator moves the filter; at 0 it does not.',
     },
     keyTrack: {
-      why: 'No control: the WASP’s filter follows the keys a fixed amount, part of the way. A whistling filter drifts out of tune as you play up the keys.',
+      why: 'No control: the WASP’s filter follows the keys a fixed amount, part of the way, not the octave for an octave the lesson means here. A whistling filter drifts out of tune as you play up the keys.',
       reads: false,
     },
   },

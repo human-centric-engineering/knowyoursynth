@@ -109,7 +109,7 @@ no definition, so the drawings render on the server.
   place of the control (the slider or switch is not drawn), and `reads`, what the lesson reads
   for it (the AR's sustain is always 10, the SH-09's filter always tracks). Its link is left
   out. A synth with no filter modulation switch, whose filter MOD slider is both route and depth
-  (SH-09, SH-5, MS-5, ODYSSEY), marks `lfoToFilter` absent: the lesson reads it as on while the
+  (SH-09, SH-5, MS-5, ODYSSEY, CAT, WASP Deluxe, Polivoks), marks `lfoToFilter` absent: the lesson reads it as on while the
   depth is up and `lfoRoute` is set, and turning it off turns the depth to its lowest (on, with no depth given, sets
   "Make wind from noise"'s 4.5). A synth
   with no noise source offers no "Make wind from noise".

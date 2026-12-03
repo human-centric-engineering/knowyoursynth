@@ -77,10 +77,13 @@ export function PartTwo({ kit }: { kit: LessonKit }) {
                 <b>Bars:</b> the oscillator&apos;s harmonics. <b>Shaded:</b> noise, after the
                 filter.
               </span>
-              <span className="mono">
-                {copy.labels.osc} {s.oscLevel.toFixed(1)}
-                {s.oscLevel > 6 ? ': driving the filter' : ''}
-              </span>
+              {/* A synth with no level for the oscillator (the CAT) has no level to read out. */}
+              {!missing('oscLevel') && (
+                <span className="mono">
+                  {copy.labels.osc} {s.oscLevel.toFixed(1)}
+                  {s.oscLevel > 6 ? ': driving the filter' : ''}
+                </span>
+              )}
             </p>
             <div className="ctl">
               <Slider

@@ -213,7 +213,7 @@ export const catMap: LessonMap = {
     stations: { osc: 'VCO 1', filter: 'VCF', amp: 'VCA and AR' },
     envelopes: { filter: 'ADSR on the VCF', loud: 'AR on the VCA' },
     octave:
-      "The CAT has no octave switch. VCO 1's COARSE knob tunes it a little over an octave a step, in unison with VCO 2 at the middle: 16' is a notch and a bit below.",
+      "The CAT has no octave switch. VCO 1's COARSE knob tunes it a little over an octave a step, in unison with VCO 2 at the middle: 16' is just short of one step below, 32' just short of two.",
     osc: 'There are two VCOs. Learn on VCO 1, with VCO 2’s sliders down. Its four waves each have a level slider and play at once, so pick a wave by turning one up and the others down.',
     env: 'Two envelopes, which the CAT calls transient generators: the ADSR, and the AR, which only rises and falls. The lesson gives the ADSR to the filter and the AR to the loudness. The AR holds full while a key is down, so its R is the loudness’s only fade.',
     release: 'ADSR release on',
