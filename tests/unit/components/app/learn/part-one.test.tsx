@@ -77,6 +77,13 @@ vi.mock('@/components/app/panel/synth-panel', () => ({
       <button type="button" onClick={() => onChange('osc1.range', 'lo')}>
         Turn RANGE to LO
       </button>
+      <output aria-label="Panel volume">{String(values['out.volume'])}</output>
+      <button type="button" onClick={() => onChange('out.volume', 2)}>
+        Turn the volume to 2
+      </button>
+      <button type="button" onClick={() => onChange('out.volume', null)}>
+        Put the volume back
+      </button>
     </div>
   ),
 }));
@@ -286,6 +293,89 @@ describe('Part 1', () => {
     await waitFor(() => expect(crop.querySelectorAll('.flash')).toHaveLength(2));
     expect(highlightStore.get()).toEqual(['filter.cutoff', 'filter.emphasis']);
     expect(Element.prototype.scrollIntoView).toHaveBeenCalled();
+  });
+
+  it('puts back a control the lesson does not set where the synth’s own patch has it', async () => {
+    const user = userEvent.setup();
+    await renderLesson();
+    const own = screen.getByLabelText('Panel volume').textContent;
+    expect(own).not.toBe('2');
+    await user.click(screen.getByRole('button', { name: 'Turn the volume to 2' }));
+    expect(screen.getByLabelText('Panel volume')).toHaveTextContent('2');
+    await user.click(screen.getByRole('button', { name: 'Put the volume back' }));
+    expect(screen.getByLabelText('Panel volume').textContent).toBe(own);
+  });
+
+  it('lets the lit controls go after six seconds, unless something else was lit since', async () => {
+    await renderLesson();
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    try {
+      const showMe = (text: string) =>
+        fireEvent.click(
+          within(screen.getByText(text).closest('li') as HTMLElement).getByRole('button', {
+            name: 'Show me',
+          })
+        );
+      showMe('Make it darker, then add a little squelch');
+      act(() => {
+        vi.advanceTimersByTime(5999);
+      });
+      expect(highlightStore.get()).toEqual(['filter.cutoff', 'filter.emphasis']);
+      act(() => {
+        vi.advanceTimersByTime(1);
+      });
+      expect(highlightStore.get()).toEqual([]);
+
+      showMe('Make it darker, then add a little squelch');
+      act(() => {
+        highlightStore.set(['osc1.wave']);
+      });
+      act(() => {
+        vi.advanceTimersByTime(6000);
+      });
+      expect(highlightStore.get()).toEqual(['osc1.wave']);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('jumps rather than glides to a close-up under reduced motion, and lights a step no close-up holds', async () => {
+    const user = userEvent.setup();
+    vi.stubGlobal('matchMedia', (q: string) => ({ matches: q.includes('reduce') }));
+    try {
+      // The octave's close-up shows no RANGE: "Show me" still lights it on the panel, and goes nowhere.
+      const noRange = {
+        ...modelDMap,
+        crops: {
+          ...modelDMap.crops,
+          oscbank: { ...modelDMap.crops.oscbank, settings: ['wave' as const] },
+        },
+      };
+      render(
+        <LessonPage part={1} synth={MODEL_D} synths={[MODEL_D]} onPick={vi.fn()} map={noRange} />
+      );
+      await screen.findByText('Turn the panel’s cutoff to 3');
+      const scroll = vi.mocked(Element.prototype.scrollIntoView);
+      scroll.mockClear();
+      const step = (text: string) =>
+        within(screen.getByText(text).closest('li') as HTMLElement).getByRole('button', {
+          name: 'Show me',
+        });
+      await user.click(step('Make it lower, then higher'));
+      expect(highlightStore.get()).toEqual(['osc1.range']);
+      expect(scroll).not.toHaveBeenCalled();
+      await user.click(step('Make it darker, then add a little squelch'));
+      expect(scroll).toHaveBeenCalledWith({ behavior: 'auto', block: 'center' });
+    } finally {
+      vi.unstubAllGlobals();
+      vi.stubGlobal(
+        'ResizeObserver',
+        class {
+          observe() {}
+          disconnect() {}
+        }
+      );
+    }
   });
 
   it('plays the keyboard through the engine', async () => {
