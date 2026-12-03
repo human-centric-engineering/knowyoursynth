@@ -846,6 +846,7 @@ const dMini: SynthDef & { version: number } = {
     panel2: '#141415',
     ink: '#e4e2dc',
     font: 'din',
+    cheeks: 'none',
   },
   signalNames: {
     env1: 'the contour',
