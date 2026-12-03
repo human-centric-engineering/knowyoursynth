@@ -58,8 +58,10 @@ const pulse = (width: number) => ({ 'osc1.shape': SHAPE.pulse, 'osc1.width': wid
 const LINKS: MapLinks = {
   wave: {
     control: 'osc1.shape',
-    // SHAPE's waves sit 1 apart; WIDTH's pulses 2.2 and 1.8 apart.
-    near: { 'osc1.shape': 0.45, 'osc1.width': 0.85 },
+    // SHAPE's waves sit 1 apart. On the pulse, any WIDTH reads as the nearest of the three pulses, a width above 5 as
+    // its mirror below (t-383).
+    near: { 'osc1.shape': 0.45, 'osc1.width': 5 },
+    mirror: { 'osc1.width': 5 },
     options: {
       tri: { 'osc1.shape': SHAPE.tri },
       saw: { 'osc1.shape': SHAPE.saw },

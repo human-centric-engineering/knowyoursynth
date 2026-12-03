@@ -12,6 +12,7 @@ import {
   areasRect,
   controlsFor,
   CROP_IDS,
+  cropRect,
   PART_ONE_CROPS,
   type AbsentKey,
   type KnobLink,
@@ -154,6 +155,17 @@ export function mapProblems(map: LessonMap, def: SynthDef, maker: string): strin
       )
         problems.push(`close-up ${id}: its rect runs outside the areas it names`);
     }
+    // Every control it rings is in its frame, or the ring is drawn off-frame (t-380).
+    const frame = cropRect(spec, drawn.areas);
+    if (frame)
+      for (const cid of controlsFor(map, spec.settings)) {
+        const c = drawn.controls.find((k) => k.id === cid);
+        if (
+          c &&
+          (c.x < frame.x || c.x > frame.x + frame.w || c.y < frame.y || c.y > frame.y + frame.h)
+        )
+          problems.push(`close-up ${id}: rings ${cid}, which is outside its frame`);
+      }
   }
 
   // "Show me" is on Part 1's page, so only its close-ups count.

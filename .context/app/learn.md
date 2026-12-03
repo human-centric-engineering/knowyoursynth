@@ -89,7 +89,10 @@ no definition, so the drawings render on the server.
   is a place on the FREQUENCY COARSE slider. A button reads as pressed only while every one of
   its values is on the panel (`optionOn`); a turning control counts within the link's `near`,
   so a slider moved by hand reads as the nearest octave or pulse (`near` may be given per control where they are
-  spaced differently: the Neutron's SHAPE and WIDTH). A value the synth lacks is left out, and so is its
+  spaced differently: the Neutron's SHAPE and WIDTH). Where several options are near enough, the nearest wins, so one
+  button is pressed at a time: the Neutron's WIDTH has a `near` as wide as its travel, and any width on the pulse reads
+  as the nearest pulse. `mirror` names a knob that sounds the same either side of a middle value, read above it as its
+  mirror below (WIDTH: 7.2 is 2.8). A value the synth lacks is left out, and so is its
   button: the SH-09 offers no triangle, the Pro-1 no 2'. A panel setting the lesson does not draw (the Model D's LO, a
   slider moved off an octave's place) keeps the drawings where they were.
 - **`knobs`**: each knob setting's control and the control's values at the lesson's two ends
@@ -169,6 +172,7 @@ against its synth, and `tests/unit/lib/app/learn/maps.test.ts` runs it over ever
   the synth can hold;
 - `base` and every sound pass `validateSound`;
 - every area a close-up names exists, and its `rect` lies inside them;
+- every control a close-up rings sits inside its frame;
 - every checklist step has a `where`, a setting the synth has, and one of Part 1's close-ups
   shows its first control ("Show me" is on Part 1's page);
 - the lesson has the maker's words;
