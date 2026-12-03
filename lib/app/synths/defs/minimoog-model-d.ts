@@ -288,7 +288,11 @@ decor.push(
   { t: 'wave', x: 196, y: 556, size: 11, shape: 'sq' },
   { t: 'wave', x: 196, y: 645, size: 11, shape: 'tri' }
 );
-const lhSwitch = (id: string, y: number, rest: RockerRest): void => {
+const lhSwitch = (
+  id: string,
+  y: number,
+  rest: RockerRest & Pick<RockerControl, 'module'>
+): void => {
   controls.push({
     id,
     type: 'rocker',
