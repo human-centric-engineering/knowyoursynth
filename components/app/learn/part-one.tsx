@@ -228,6 +228,7 @@ export function PartOne({ kit }: { kit: LessonKit }) {
                 id="lesson-cutoff"
                 label="Cutoff"
                 k="cutoff"
+                missing={missing('cutoff')}
                 min={-5}
                 max={5}
                 s={s}
@@ -237,6 +238,7 @@ export function PartOne({ kit }: { kit: LessonKit }) {
                 id="lesson-emphasis"
                 label={copy.labels.emphasis}
                 k="emphasis"
+                missing={missing('emphasis')}
                 min={0}
                 max={10}
                 s={s}
@@ -311,6 +313,7 @@ export function PartOne({ kit }: { kit: LessonKit }) {
                       id="lesson-amount"
                       label={copy.labels.amount}
                       k="amount"
+                      missing={missing('amount')}
                       min={0}
                       max={10}
                       s={s}
@@ -321,6 +324,7 @@ export function PartOne({ kit }: { kit: LessonKit }) {
                     id="lesson-fa"
                     label="Attack"
                     k="filterAttack"
+                    missing={missing('filterAttack')}
                     min={0}
                     max={10}
                     s={s}
@@ -330,6 +334,7 @@ export function PartOne({ kit }: { kit: LessonKit }) {
                     id="lesson-fd"
                     label="Decay"
                     k="filterDecay"
+                    missing={missing('filterDecay')}
                     min={0}
                     max={10}
                     s={s}
@@ -339,6 +344,7 @@ export function PartOne({ kit }: { kit: LessonKit }) {
                     id="lesson-fs"
                     label="Sustain"
                     k="filterSustain"
+                    missing={missing('filterSustain')}
                     min={0}
                     max={10}
                     s={s}

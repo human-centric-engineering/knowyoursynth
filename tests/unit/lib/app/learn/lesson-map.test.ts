@@ -213,8 +213,17 @@ describe('a wave or an octave made of several controls (t-378)', () => {
       'vco1.coarse': 4.078,
     });
     expect(s).toMatchObject({ wave: 'narrow', range: '16' });
-    // A slider moved off the octave's place keeps the octave the drawings had.
+    // A slider moved by hand reads as the nearest octave, within half the gap to the next.
     expect(fromPanel(odysseyMap, { ...odysseyMap.base, 'vco1.coarse': 4.5 }, s).range).toBe('16');
+    expect(fromPanel(odysseyMap, { ...odysseyMap.base, 'vco1.coarse': 5.6 }, s).range).toBe('8');
+    expect(optionOn(odysseyMap.range, { 'vco1.coarse': 5.6 }, '8')).toBe(true);
+    // A pulse width turned by hand reads as the nearest pulse; a switch must still match exactly.
+    expect(
+      fromPanel(odysseyMap, { ...odysseyMap.base, 'mixer.vco1_src': 'pulse', 'vco1.pw': 7 }).wave
+    ).toBe('narrow');
+    expect(optionOn(odysseyMap.wave, { 'mixer.vco1_src': 'saw', 'vco1.pw': 8 }, 'narrow')).toBe(
+      false
+    );
   });
 
   it('names every control an option sets, the one "Show me" lights first', () => {
@@ -251,7 +260,14 @@ describe('an idea a synth lacks (t-378)', () => {
     expect(fromPanel(sh5Map, { ...route, 'vcf.mod_src': 'saw', 'vcf.mod': 4 }).lfoToFilter).toBe(
       false
     );
-    expect(toPanel(sh5Map, { lfoToFilter: true })).toEqual({ 'vcf.mod_src': 'sine' });
+    // On with no depth given: the depth "Make wind from noise" uses, so the LFO is heard.
+    expect(toPanel(sh5Map, { lfoToFilter: true })).toEqual({
+      'vcf.mod_src': 'sine',
+      'vcf.mod': 4.5,
+    });
+    expect(
+      fromPanel(sh5Map, { ...sh5Map.base, ...toPanel(sh5Map, { lfoToFilter: true }) }).lfoToFilter
+    ).toBe(true);
     expect(toPanel(sh5Map, { lfoToFilter: false })).toEqual({ 'vcf.mod': 0 });
     expect(toPanel(sh5Map, { lfoToFilter: true, lfoDepth: 4.5 })).toEqual({
       'vcf.mod_src': 'sine',

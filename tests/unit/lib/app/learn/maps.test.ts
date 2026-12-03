@@ -174,6 +174,32 @@ describe('the guard', () => {
     );
   });
 
+  it('fails a map that cannot hold the lesson’s start, or a checklist step with nothing to light', () => {
+    const { saw: _saw, ...waves } = modelDMap.wave.options;
+    expect(broken((m) => ({ ...m, wave: { ...m.wave, options: waves } }))).toContain(
+      "wave: no saw, the lesson's start"
+    );
+    const { '8': _eight, ...ranges } = modelDMap.range.options;
+    expect(broken((m) => ({ ...m, range: { ...m.range, options: ranges } }))).toContain(
+      "range: no 8', the lesson's start"
+    );
+    const { knobs, release } = modelDMap;
+    const { loudAttack: _a, loudDecay: _d, loudSustain: _s, ...rest } = knobs;
+    expect(
+      broken((m) => ({
+        ...m,
+        knobs: rest,
+        release: { filterRelease: release.filterRelease },
+        absent: {
+          loudAttack: { why: 'x' },
+          loudDecay: { why: 'x' },
+          loudSustain: { why: 'x' },
+          loudRelease: { why: 'x' },
+        },
+      }))
+    ).toContain('checklist fade: every setting is absent, so "Show me" lights nothing');
+  });
+
   it('reports a control the synth lacks once, however many links name it', () => {
     const problems = broken((m) => ({
       ...m,

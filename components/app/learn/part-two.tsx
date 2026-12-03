@@ -27,6 +27,7 @@ export function PartTwo({ kit }: { kit: LessonKit }) {
   const rate = lfoHz(s.lfoRate);
   const noNoise = absentWhy(map, 'noise');
   const noSwitch = absentWhy(map, 'lfoToFilter');
+  const missing = (k: Parameters<typeof absentWhy>[1]) => absentWhy(map, k);
 
   return (
     <>
@@ -86,6 +87,7 @@ export function PartTwo({ kit }: { kit: LessonKit }) {
                 id="lesson-osc-level"
                 label={copy.labels.osc}
                 k="oscLevel"
+                missing={missing('oscLevel')}
                 min={0}
                 max={10}
                 s={s}
@@ -163,6 +165,7 @@ export function PartTwo({ kit }: { kit: LessonKit }) {
                 id="lesson-lfo-rate"
                 label="LFO rate"
                 k="lfoRate"
+                missing={missing('lfoRate')}
                 min={0}
                 max={10}
                 s={s}
@@ -172,6 +175,7 @@ export function PartTwo({ kit }: { kit: LessonKit }) {
                 id="lesson-lfo-depth"
                 label={copy.labels.depth}
                 k="lfoDepth"
+                missing={missing('lfoDepth')}
                 min={0}
                 max={10}
                 s={s}
@@ -182,6 +186,7 @@ export function PartTwo({ kit }: { kit: LessonKit }) {
                   id="lesson-glide"
                   label="Glide"
                   k="glide"
+                  missing={missing('glide')}
                   min={0}
                   max={10}
                   s={s}

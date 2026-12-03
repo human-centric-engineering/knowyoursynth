@@ -87,7 +87,8 @@ no definition, so the drawings render on the server.
   the control "Show me" lights first. On the Model D that is one selector's option (`selector()`
   builds it); on the Pro-1 a wave is three switches and a pulse width, on the ODYSSEY an octave
   is a place on the FREQUENCY COARSE slider. A button reads as pressed only while every one of
-  its values is on the panel (`optionOn`). A value the synth lacks is left out, and so is its
+  its values is on the panel (`optionOn`); a turning control counts within the link's `near`,
+  so a slider moved by hand reads as the nearest octave or pulse. A value the synth lacks is left out, and so is its
   button: the SH-09 offers no triangle, the Pro-1 no 2'. A panel setting the lesson does not draw (the Model D's LO, a
   slider moved off an octave's place) keeps the drawings where they were.
 - **`knobs`**: each knob setting's control and the control's values at the lesson's two ends
@@ -109,7 +110,8 @@ no definition, so the drawings render on the server.
   for it (the AR's sustain is always 10, the SH-09's filter always tracks). Its link is left
   out. A synth with no filter modulation switch, whose filter MOD slider is both route and depth
   (SH-09, SH-5, MS-5, ODYSSEY), marks `lfoToFilter` absent: the lesson reads it as on while the
-  depth is up and `lfoRoute` is set, and turning it off turns the depth to its lowest. A synth
+  depth is up and `lfoRoute` is set, and turning it off turns the depth to its lowest (on, with no depth given, sets
+  "Make wind from noise"'s 4.5). A synth
   with no noise source offers no "Make wind from noise".
 - **`base`**: the panel the lesson starts from: one oscillator heard, nothing moving, the lesson's
   start. The new maps build it with `lessonStart(links, quiet)`, so it reads back as the
@@ -148,13 +150,14 @@ against its synth, and `tests/unit/lib/app/learn/maps.test.ts` runs it over ever
 - every option exists, and each knob's `at` is inside the control's range;
 - every idea is on the panel or marked absent with something to say, never both, and an absent
   idea's `reads` is its setting's type;
-- every wave and octave option sets its `control`, and names only controls the synth has;
+- every wave and octave option sets its `control`, and names only controls the synth has, and
+  the lesson's start (sawtooth, 8') is among them;
 - Part 2's ideas are all there, or absent: every knob, at least one key tracking switch, a route
   the synth can hold;
 - `base` and every sound pass `validateSound`;
 - every area a close-up names exists, and its `rect` lies inside them;
-- every checklist step has a `where`, and one of Part 1's close-ups shows its first control
-  ("Show me" is on Part 1's page);
+- every checklist step has a `where`, a setting the synth has, and one of Part 1's close-ups
+  shows its first control ("Show me" is on Part 1's page);
 - the lesson has the maker's words;
 - the synth has a browser loader.
 

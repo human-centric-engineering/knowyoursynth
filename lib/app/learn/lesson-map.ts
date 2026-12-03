@@ -47,6 +47,12 @@ export interface KnobLink {
 export interface OptionLink<T extends string> {
   control: string;
   options: Partial<Record<T, ControlValues>>;
+  /**
+   * How far a turning control may sit from an option's value and still read as that option: less than half the gap
+   * to the next one, so a slider moved by hand reads as the nearest (the ODYSSEY's FREQUENCY COARSE, a pulse width).
+   * Left out, values must match exactly.
+   */
+  near?: number;
 }
 
 /** An option link on one selector: each lesson value as that control's option. */
@@ -67,7 +73,14 @@ export function optionOn<T extends string>(
   option: T
 ): boolean {
   const want = link.options[option];
-  return want !== undefined && Object.entries(want).every(([id, v]) => values[id] === v);
+  const near = link.near ?? 0;
+  return (
+    want !== undefined &&
+    Object.entries(want).every(([id, v]) => {
+      const at = values[id];
+      return typeof v === 'number' && typeof at === 'number' ? Math.abs(at - v) <= near : at === v;
+    })
+  );
 }
 
 /**
@@ -206,6 +219,9 @@ export interface LessonMap {
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
+/** The depth turning the filter modulation on sets, on a synth whose depth is its route: "Make wind from noise"'s. */
+const LFO_ON_DEPTH = 4.5;
+
 /** A lesson knob value as the control's value. */
 export function knobToPanel(key: KnobKey | MoreKnobKey, link: KnobLink, v: number): number {
   const [lo, hi] = knobRange(key);
@@ -263,8 +279,12 @@ export function toPanel(map: MapLinks, patch: Partial<LessonSettings>): ControlV
       out[more.lfoToFilter.control] = patch.lfoToFilter
         ? more.lfoToFilter.on
         : more.lfoToFilter.off;
-    // No switch: the depth is the route, so off is the depth at nothing.
-    else if (!patch.lfoToFilter && more.lfoDepth) out[more.lfoDepth.control] = more.lfoDepth.at[0];
+    // No switch: the depth is the route, so off is the depth at nothing, and on with no depth given is the depth the
+    // lesson's own "Make wind from noise" uses, so the LFO is heard on the filter.
+    else if (more.lfoDepth && patch.lfoDepth === undefined)
+      out[more.lfoDepth.control] = patch.lfoToFilter
+        ? knobToPanel('lfoDepth', more.lfoDepth, LFO_ON_DEPTH)
+        : more.lfoDepth.at[0];
   }
   if (patch.keyTrack !== undefined)
     for (const sw of more.keyTrack) out[sw.control] = patch.keyTrack ? sw.on : sw.off;

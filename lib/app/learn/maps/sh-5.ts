@@ -51,6 +51,7 @@ const pulse = (pw: number) => ({ 'vco1.wave': 'pulse', 'vco1.pw_src': 'manual', 
 const LINKS: MapLinks = {
   wave: {
     control: 'vco1.wave',
+    near: 1.5,
     options: {
       tri: { 'vco1.wave': 'tri' },
       saw: { 'vco1.wave': 'saw' },

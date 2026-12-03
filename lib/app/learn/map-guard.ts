@@ -70,6 +70,11 @@ export function mapProblems(map: LessonMap, def: SynthDef, maker: string): strin
 
   options(map.wave, 'wave');
   options(map.range, 'range');
+  // The lesson's start, and so `base`, needs its wave and octave.
+  if (!map.wave.options[DEFAULT_SETTINGS.wave])
+    problems.push(`wave: no ${DEFAULT_SETTINGS.wave}, the lesson's start`);
+  if (!map.range.options[DEFAULT_SETTINGS.range])
+    problems.push(`range: no ${DEFAULT_SETTINGS.range}', the lesson's start`);
 
   // Every idea is on the panel or marked absent with what to do instead, never both (t-378).
   const absent = map.absent ?? {};
@@ -156,7 +161,9 @@ export function mapProblems(map: LessonMap, def: SynthDef, maker: string): strin
   for (const step of CHECKLIST) {
     if (!map.where[step.id]) problems.push(`checklist ${step.id}: no place on the panel`);
     const first = controlsFor(map, step.settings)[0];
-    if (first && !cropped.has(first))
+    if (!first)
+      problems.push(`checklist ${step.id}: every setting is absent, so "Show me" lights nothing`);
+    else if (!cropped.has(first))
       problems.push(
         `checklist ${step.id}: no close-up shows ${first}, so "Show me" has nowhere to go`
       );
