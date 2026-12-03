@@ -258,7 +258,7 @@ describe('the committed family seed data', () => {
       grandmother: ['model-15', 'grandmother'],
       'jupiter-8': ['jupiter-8', null],
       kobol: ['kobol', null],
-      minimoog: ['model-d', null, 'minimoog-model-d'],
+      minimoog: ['model-d', null, 'minimoog-model-d', 'd-mini'],
       'moog-modular-systems': ['system-15', 'system-35', 'system-55', null, null, null],
       'ms-20': ['k2', null],
       'music-easel': ['buchla-easel', null],
@@ -275,9 +275,10 @@ describe('the committed family seed data', () => {
     });
   });
 
-  it('lists its originals only where the members do not share one: the CS-80 and the Deckard’s Dream, the Moog systems and the Odyssey revisions (t-324, t-338)', () => {
+  it('lists its originals only where the members do not share one: the CS-80 and the Deckard’s Dream, the Minimoog and the D MINI, the Moog systems and the Odyssey revisions (t-324, t-338, t-387)', () => {
     expect(families.filter((f) => f.originals).map((f) => [f.id, f.originals])).toEqual([
       ['cs-80', ['yamaha-cs-80', 'black-corporation-deckards-dream']],
+      ['minimoog', ['moog-minimoog', 'behringer-d-mini']],
       [
         'moog-modular-systems',
         ['moog-modular', 'moog-model-15', 'moog-system-35', 'moog-system-55'],

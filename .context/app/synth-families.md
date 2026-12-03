@@ -79,7 +79,10 @@ modelled synth and its unmodelled original or clone. The SH-5 family (t-359) has
 Roland SH-5 and Behringer's MS-5, which opens it, sharing one voice kit (`defs/sh5-kit.ts`). The Minimoog family
 (t-386) has the Behringer Model D, which opens it as the more widely owned (owner ruling), and Moog's 2016 reissue,
 sharing the Model D's scales and maps (`defs/minimoog-kit.ts`); the reissue's library is the Model D's sounds that fit
-its panel (`sound-specs.md`).
+its panel (`sound-specs.md`). Behringer's D MINI (t-387) joins it as a third modelled member: built on the Model D's voice
+but not a copy of it (paraphonic, one waveform and one contour, a sequencer), so, as with the Deckard's Dream, it is not
+marked a recreation and the family lists `moog-minimoog` and `behringer-d-mini` as its originals. Its map carries its one
+WAVEFORM, SCALE and contour to and from Oscillator 1 and the loudness contour (`families/minimoog.ts`).
 
 - **A revision is an original of its own.** The Odyssey's Mk I, Mk II and Mk III are each their own
   databank instrument (`arp-odyssey`, `arp-odyssey-mk-ii`, `arp-odyssey-mk-iii`), so the picker and the
