@@ -1,7 +1,7 @@
 /**
- * The lesson maps (`f-learn` t-376, t-377): every map fits its synth, a map that names a control the synth does not
- * have fails, Part 2's ideas are required of every map, and the Model D's sounds read back as the approved mock-up's
- * settings.
+ * The lesson maps (`f-learn` t-376, t-377, t-378): every map fits its synth, a map that names a control the synth does
+ * not have fails, every idea is on the panel or marked absent with what to do instead, and the Model D's sounds read
+ * back as the approved mock-up's settings.
  *
  * @see lib/app/learn/map-guard.ts
  * @see lib/app/learn/maps/index.ts
@@ -12,7 +12,9 @@ import { CHECKLIST, SOUND_IDS, type LessonSettings, type SoundId } from '@/lib/a
 import { fromPanel, soundPanel, type LessonMap } from '@/lib/app/learn/lesson-map';
 import { mapProblems } from '@/lib/app/learn/map-guard';
 import { FIRST_LESSON_SYNTH, LESSON_MAPS, lessonMap } from '@/lib/app/learn/maps';
+import { wordsFor } from '@/lib/app/learn/maker-words';
 import { modelDMap } from '@/lib/app/learn/maps/model-d';
+import { sh09Map } from '@/lib/app/learn/maps/sh-09';
 import { getSynthDef } from '@/lib/app/synths/defs';
 import { LOADABLE_SYNTH_IDS } from '@/lib/app/synths/defs/load';
 
@@ -29,6 +31,21 @@ describe('every lesson map', () => {
       expect(LOADABLE_SYNTH_IDS).toContain(id);
     }
   );
+
+  it('speaks the words of the brand whose panel the synth copies', () => {
+    const brands = LESSON_MAPS.map((m) => {
+      const def = getSynthDef(m.synthId);
+      return [m.synthId, def ? wordsFor(def.id, def.maker)?.brand : null];
+    });
+    expect(Object.fromEntries(brands)).toEqual({
+      'model-d': 'Moog',
+      'pro-1': 'Sequential',
+      'sh-09': 'Roland',
+      'sh-5': 'Roland',
+      'ms-5': 'Roland',
+      'behringer-odyssey': 'ARP',
+    });
+  });
 
   it('opens on the first map, and finds a map by synth', () => {
     expect(FIRST_LESSON_SYNTH).toBe(LESSON_MAPS[0].synthId);
@@ -54,7 +71,7 @@ describe('the guard', () => {
     expect(
       broken((m) => ({
         ...m,
-        wave: { ...m.wave, options: { ...m.wave.options, saw: 'sawtooth' } },
+        wave: { ...m.wave, options: { ...m.wave.options, saw: { 'osc1.wave': 'sawtooth' } } },
       }))
     ).toContain('wave: osc1.wave has no option sawtooth (for saw)');
     expect(
@@ -136,6 +153,63 @@ describe('the guard', () => {
         'checklist octave: no close-up shows osc1.range, so "Show me" has nowhere to go',
       ])
     );
+  });
+
+  it('fails an idea that is neither on the panel nor marked absent, or is both', () => {
+    const { glide: _gone, ...more } = modelDMap.more;
+    expect(broken((m) => ({ ...m, more }))).toContain(
+      'glide: not on the panel, and not marked absent'
+    );
+    expect(broken((m) => ({ ...m, absent: { glide: { why: 'There is no glide.' } } }))).toContain(
+      'glide: on the panel and marked absent'
+    );
+    expect(broken((m) => ({ ...m, more, absent: { glide: { why: ' ' } } }))).toContain(
+      'glide: marked absent with nothing to say instead'
+    );
+    expect(
+      broken((m) => ({ ...m, more, absent: { glide: { why: 'None.', reads: true } } }))
+    ).toContain('glide: reads a boolean, not a number');
+    expect(broken((m) => ({ ...m, more, absent: { glide: { why: 'None.', reads: 0 } } }))).toEqual(
+      []
+    );
+  });
+
+  it('fails a wave or octave whose options never set its own control, or name a control the synth lacks', () => {
+    expect(
+      broken((m) => ({
+        ...m,
+        range: { control: 'osc1.range', options: { '8': { 'osc2.range': '8' } } },
+      }))
+    ).toContain('range: no option sets osc1.range');
+    expect(
+      broken((m) => ({
+        ...m,
+        wave: {
+          ...m.wave,
+          options: { ...m.wave.options, saw: { 'osc1.wave': 'saw', 'osc1.pw': 2 } },
+        },
+      }))
+    ).toContain('wave: model-d has no control osc1.pw');
+    expect(broken((m) => ({ ...m, wave: { control: 'osc1.wave', options: {} } }))).toEqual(
+      expect.arrayContaining(['wave: no lesson value is on the panel'])
+    );
+  });
+
+  it('holds a map with absent ideas to the same rules', () => {
+    const sh09 = getSynthDef('sh-09');
+    if (!sh09) throw new Error('no SH-09');
+    expect(mapProblems(sh09Map, sh09, sh09.maker)).toEqual([]);
+    const { lfoDepth: _gone, ...more } = sh09Map.more;
+    expect(mapProblems({ ...sh09Map, more }, sh09, sh09.maker)).toEqual(
+      expect.arrayContaining(['lfoToFilter: no switch and no depth to stand for it'])
+    );
+    expect(
+      mapProblems(
+        { ...sh09Map, absent: { ...sh09Map.absent, keyTrack: undefined } },
+        sh09,
+        sh09.maker
+      )
+    ).toContain('keyTrack: no switch makes the cutoff follow the keys');
   });
 
   it('fails a synth whose maker the lesson has no words for', () => {

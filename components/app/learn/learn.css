@@ -343,6 +343,19 @@
   text-align: right;
   white-space: nowrap;
 }
+/* A control the synth lacks: its name over what to do instead, in place of the slider (t-378). */
+.kys-learn .row.missing {
+  display: block;
+  border-left: 2px dashed var(--kys-muted);
+  padding: 2px 0 2px 10px;
+}
+.kys-learn .row.missing .kys-label {
+  color: var(--kys-muted);
+}
+.kys-learn .row.missing p {
+  margin: 2px 0 0;
+  font-size: 14px;
+}
 .kys-learn input[type='range'] {
   -webkit-appearance: none;
   appearance: none;

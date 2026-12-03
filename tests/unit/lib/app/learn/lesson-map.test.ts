@@ -1,6 +1,7 @@
 /**
  * Turning the lesson's settings into a synth's panel values and back (`f-learn` t-376), at both ends of a range, on a
- * control that runs the lesson's way and on one that does not.
+ * control that runs the lesson's way and on one that does not; and on synths that make a wave or an octave of several
+ * controls, or lack one of the lesson's ideas (t-378).
  *
  * @see lib/app/learn/lesson-map.ts
  */
@@ -8,16 +9,25 @@ import { describe, expect, it } from 'vitest';
 
 import { DEFAULT_SETTINGS } from '@/lib/app/learn/lesson';
 import {
+  absentWhy,
   areasRect,
   controlsFor,
   cropRect,
+  envelopeTitle,
   fromPanel,
   knobFromPanel,
   knobToPanel,
+  lessonStart,
+  optionOn,
+  selector,
   toPanel,
   type LessonMap,
 } from '@/lib/app/learn/lesson-map';
 import { modelDMap } from '@/lib/app/learn/maps/model-d';
+import { odysseyMap } from '@/lib/app/learn/maps/odyssey';
+import { pro1Map } from '@/lib/app/learn/maps/pro-1';
+import { sh09Map } from '@/lib/app/learn/maps/sh-09';
+import { sh5Map } from '@/lib/app/learn/maps/sh-5';
 import type { Area } from '@/lib/app/synths/contract';
 
 describe('a knob setting', () => {
@@ -60,7 +70,10 @@ describe('settings and the panel', () => {
   it('keeps the last octave for one the lesson does not draw, and skips options a synth lacks', () => {
     const was = { ...DEFAULT_SETTINGS, range: '16' as const };
     expect(fromPanel(modelDMap, { 'osc1.range': 'lo' }, was).range).toBe('16');
-    const noShark: LessonMap = { ...modelDMap, wave: { control: 'w', options: { saw: 'saw' } } };
+    const noShark: LessonMap = {
+      ...modelDMap,
+      wave: { control: 'w', options: { saw: { w: 'saw' } } },
+    };
     expect(toPanel(noShark, { wave: 'shark' })).toEqual({});
   });
 
@@ -169,5 +182,107 @@ describe('a close-up’s frame', () => {
     });
     const rect = { x: 1, y: 2, w: 3, h: 4 };
     expect(cropRect({ areas: ['a'], rect, settings: [], caption: '' }, areas)).toBe(rect);
+  });
+});
+
+describe('a wave or an octave made of several controls (t-378)', () => {
+  it('builds a one-selector link, and presses an option only while every one of its values is on the panel', () => {
+    expect(selector('w', { saw: 'saw', sq: undefined })).toEqual({
+      control: 'w',
+      options: { saw: { w: 'saw' } },
+    });
+    const sq = pro1Map.wave.options.sq ?? {};
+    expect(sq).toEqual({ 'oscB.saw': false, 'oscB.tri': false, 'oscB.pulse': true, 'oscB.pw': 5 });
+    expect(optionOn(pro1Map.wave, sq, 'sq')).toBe(true);
+    // The same switches at another width are another wave.
+    expect(optionOn(pro1Map.wave, { ...sq, 'oscB.pw': 2.9 }, 'sq')).toBe(false);
+    expect(optionOn(pro1Map.wave, { ...sq, 'oscB.pw': 2.9 }, 'wide')).toBe(true);
+    expect(optionOn(pro1Map.wave, sq, 'shark')).toBe(false);
+  });
+
+  it('writes all of an option’s values, and reads the option back only when all of them match', () => {
+    expect(toPanel(odysseyMap, { wave: 'narrow', range: '16' })).toEqual({
+      'mixer.vco1_src': 'pulse',
+      'vco1.pw': 8,
+      'vco1.coarse': 4.078,
+    });
+    const s = fromPanel(odysseyMap, {
+      ...odysseyMap.base,
+      'mixer.vco1_src': 'pulse',
+      'vco1.pw': 8,
+      'vco1.coarse': 4.078,
+    });
+    expect(s).toMatchObject({ wave: 'narrow', range: '16' });
+    // A slider moved off the octave's place keeps the octave the drawings had.
+    expect(fromPanel(odysseyMap, { ...odysseyMap.base, 'vco1.coarse': 4.5 }, s).range).toBe('16');
+  });
+
+  it('names every control an option sets, the one "Show me" lights first', () => {
+    expect(controlsFor(odysseyMap, ['wave'])).toEqual(['mixer.vco1_src', 'vco1.pw']);
+    expect(controlsFor(pro1Map, ['range'])).toEqual(['oscB.octave']);
+  });
+});
+
+describe('an idea a synth lacks (t-378)', () => {
+  it('reads as the map says, whatever the panel holds, and writes nothing', () => {
+    const s = fromPanel(sh09Map, { ...sh09Map.base, 'vco.wave': 'noise' });
+    expect(s.noise).toBe(0);
+    expect(s.keyTrack).toBe(true);
+    expect(toPanel(sh09Map, { noise: 5, keyTrack: false })).toEqual({});
+    expect(absentWhy(sh09Map, 'noise')).toMatch(/WAVEFORM to NOISE/);
+    expect(absentWhy(sh09Map, 'cutoff')).toBeNull();
+    expect(absentWhy(sh09Map, 'wave')).toBeNull();
+    expect(controlsFor(sh09Map, ['noise', 'keyTrack'])).toEqual([]);
+  });
+
+  it('reads an AR’s loudness as always full and always fading, and its Decay as the AR’s RELEASE', () => {
+    const s = fromPanel(sh5Map, { ...sh5Map.base, 'ar.release': 2, 'adsr.sustain': 3 });
+    expect(s).toMatchObject({ loudSustain: 10, loudRelease: true, loudDecay: 2, filterSustain: 3 });
+    expect(toPanel(sh5Map, { loudDecay: 7, loudSustain: 0, loudRelease: false })).toEqual({
+      'ar.release': 7,
+    });
+  });
+
+  it('with no filter modulation switch, reads the depth and the route as the switch, and turns the depth off for it', () => {
+    const route = { ...sh5Map.base, 'vcf.mod_src': 'sine' };
+    expect(fromPanel(sh5Map, { ...route, 'vcf.mod': 4 }).lfoToFilter).toBe(true);
+    expect(fromPanel(sh5Map, { ...route, 'vcf.mod': 0 }).lfoToFilter).toBe(false);
+    // Up, but moved by LFO-1's sawtooth: not the LFO the lesson draws.
+    expect(fromPanel(sh5Map, { ...route, 'vcf.mod_src': 'saw', 'vcf.mod': 4 }).lfoToFilter).toBe(
+      false
+    );
+    expect(toPanel(sh5Map, { lfoToFilter: true })).toEqual({ 'vcf.mod_src': 'sine' });
+    expect(toPanel(sh5Map, { lfoToFilter: false })).toEqual({ 'vcf.mod': 0 });
+    expect(toPanel(sh5Map, { lfoToFilter: true, lfoDepth: 4.5 })).toEqual({
+      'vcf.mod_src': 'sine',
+      'vcf.mod': 4.5,
+    });
+    expect(controlsFor(sh5Map, ['lfoToFilter'])).toEqual(['vcf.mod', 'vcf.mod_src']);
+  });
+
+  it('turns one envelope from both of the lesson’s on a synth with one', () => {
+    expect(toPanel(sh09Map, { filterAttack: 3 })).toEqual({ 'env.attack': 3 });
+    const s = fromPanel(sh09Map, { ...sh09Map.base, 'env.attack': 3 });
+    expect([s.filterAttack, s.loudAttack]).toEqual([3, 3]);
+  });
+});
+
+describe('a map’s start (t-378)', () => {
+  it('is its quiet panel with the lesson’s start written over it, and reads back as the lesson’s start', () => {
+    expect(lessonStart(pro1Map, { 'arp.mode': 'off', 'filter.cutoff': 0 })).toMatchObject({
+      'arp.mode': 'off',
+      'filter.cutoff': 5.5,
+    });
+    expect(fromPanel(pro1Map, pro1Map.base)).toEqual(DEFAULT_SETTINGS);
+    // An AR's loudness is always full, whatever the lesson starts with.
+    expect(fromPanel(odysseyMap, odysseyMap.base)).toEqual({
+      ...DEFAULT_SETTINGS,
+      loudSustain: 10,
+    });
+  });
+
+  it('names its envelopes as a tab heads them', () => {
+    expect(envelopeTitle(modelDMap, 'loud')).toBe('Loudness contour');
+    expect(envelopeTitle(sh5Map, 'filter')).toBe('ADSR on the VCF');
   });
 });

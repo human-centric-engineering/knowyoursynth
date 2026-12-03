@@ -29,6 +29,7 @@ the approved mock-up's (Hub document `learn-approaching-sound-design-mock-up`).
 | The lesson map, and the guard            | `lib/app/learn/lesson-map.ts`, `lib/app/learn/map-guard.ts`       |
 | One map per synth                        | `lib/app/learn/maps/`                                             |
 | Each maker's words                       | `lib/app/learn/maker-words.ts`                                    |
+| The lesson on the other synths, tested   | `tests/unit/components/app/learn/other-synths.test.tsx`           |
 | Its styles, scoped to `.kys-learn`       | `components/app/learn/learn.css`                                  |
 
 ## Two parts, one page around them
@@ -37,7 +38,12 @@ Each part is its own page. `LessonPage` draws what both share: the head with the
 Part 1 / Part 2 switch (`LESSON_PARTS`), the signal path and the live panel. Under it go the part's
 chapters, which get the lesson's settings and the ways to change them as one `LessonKit`. A part's
 page starts from the lesson's start, and from the first synth: the pick is not carried from one
-part to the other (one synth has a map today; t-378 brings the second).
+part to the other.
+
+The picker lists six synths (`LESSON_MAPS`): the Model D, then the Pro-1, SH-09, SH-5, MS-5 and
+ODYSSEY (t-378). Everything on the page that is a synth's own comes from its map: the notes headed
+"On the …", the names on the sliders and tabs, the signal path's stations, the filter's own voice
+step by step, and what it lacks.
 
 ## The lesson's state is the panel
 
@@ -77,26 +83,59 @@ loading. If it cannot be fetched, the panel says so and the drawings still work.
 `LessonMap` in `lib/app/learn/lesson-map.ts`. Everything in it is data, and the conversions need
 no definition, so the drawings render on the server.
 
-- **`wave`, `range`**: the selector and its option for each lesson value the synth has. A value
-  it lacks is left out: the lesson button does nothing on the panel, and a panel option the
-  lesson does not draw (the Model D's LO) keeps the drawings on the lesson's start.
+- **`wave`, `range`**: for each lesson value the synth has, the panel values that make it, and
+  the control "Show me" lights first. On the Model D that is one selector's option (`selector()`
+  builds it); on the Pro-1 a wave is three switches and a pulse width, on the ODYSSEY an octave
+  is a place on the FREQUENCY COARSE slider. A button reads as pressed only while every one of
+  its values is on the panel (`optionOn`). A value the synth lacks is left out: the lesson button
+  does nothing on the panel, and a panel setting the lesson does not draw (the Model D's LO, a
+  slider moved off an octave's place) keeps the drawings where they were.
 - **`knobs`**: each knob setting's control and the control's values at the lesson's two ends
   (`at`). A knob running the other way gives them reversed.
 - **`release`**: a `switch` whose `on` makes the release copy the decay (the Model D's DECAY
   switches), or a `knob` with its on and off positions.
+- Two of the lesson's envelope settings may stand for the same control: the SH-09 has one
+  envelope, so both of the lesson's turn its four sliders.
 - **`more`**: Part 2's ideas: the oscillator's and the noise's levels (with the switches that let
   them into the mixer, where there are any), LFO rate and depth, glide, the switch that sends the
   modulation to the filter and `lfoRoute`, what else makes that modulation the LFO (the Model D's
   MOD MIX right with the LFO as its source; `base` sets it too, so the panel's own switch does
-  what the lesson says), and the switches that together make the cutoff follow the keys.
+  what the lesson says), and the switches that together make the cutoff follow the keys (a knob
+  at its top counts as one: the Pro-1's KEYBOARD AMOUNT).
   Part 2's buttons (`WIND`, `SING`, `BACK_TO_START` in `lesson.ts`) are lesson settings too, set
   over the lesson's start or over the panel as it is.
+- **`absent`**: the ideas the synth does not have, each with `why`, what the lesson shows in
+  place of the control (the slider or switch is not drawn), and `reads`, what the lesson reads
+  for it (the AR's sustain is always 10, the SH-09's filter always tracks). Its link is left
+  out. A synth with no filter modulation switch, whose filter MOD slider is both route and depth
+  (SH-09, SH-5, MS-5, ODYSSEY), marks `lfoToFilter` absent: the lesson reads it as on while the
+  depth is up and `lfoRoute` is set, and turning it off turns the depth to its lowest. A synth
+  with no noise source offers no "Make wind from noise".
 - **`base`**: the panel the lesson starts from: one oscillator heard, nothing moving, the lesson's
-  start. **`sounds`**: each of the five sounds as panel values over `base`.
+  start. The new maps build it with `lessonStart(links, quiet)`, so it reads back as the
+  lesson's start but for what `absent` fixes. **`sounds`**: each of the five sounds as panel
+  values over `base`.
 - **`crops`**: each chapter's close-up (`PART_ONE_CROPS`, then `PART_TWO_CROPS`), as the panel areas it shows (`areas`) and, when it shows
   only part of them, the `rect`, with the settings it rings and its caption.
 - **`where`**: where each checklist step's controls are, in the synth's own words.
 - **`meters`**: which engine envelope meter is the filter's and which the loudness's.
+- **`copy`**: the lesson's copy that is the synth's own: the signal path's stations, the two
+  envelopes' names (written mid-sentence; `envelopeTitle` capitalises them for a tab), the
+  notes on octaves, oscillators, envelopes, the mixer and the LFO, the release switch's label,
+  the filter's own voice as steps, and the panel's names for the sliders.
+
+### What each synth lacks
+
+| Synth      | Plays | Envelopes                                   | Absent                                                                     |
+| ---------- | ----- | ------------------------------------------- | -------------------------------------------------------------------------- |
+| Model D    | Osc 1 | filter and loudness contours, DECAY switch  | nothing                                                                    |
+| Pro-1      | Osc B | filter and amp ADSRs, RELEASE knobs         | nothing (it plays Osc B: only B has a triangle)                            |
+| SH-09      | VCO   | one ADSR, standing for both of the lesson's | noise (a VCO waveform), key tracking (always on), filter modulation switch |
+| SH-5, MS-5 | VCO-1 | ADSR on the VCF, AR on the VCA              | loudness sustain and release switch (the AR), filter modulation switch     |
+| ODYSSEY    | VCO-1 | ADSR on the VCF, AR on the VCA              | as the SH-5; its octaves are places on FREQUENCY COARSE                    |
+
+On an AR the lesson's loudness Decay turns the AR's RELEASE: with no sustain to fall to, the
+fade the lesson draws is the release.
 
 ## The guard
 
@@ -106,8 +145,11 @@ against its synth, and `tests/unit/lib/app/learn/maps.test.ts` runs it over ever
 
 - every control exists, with the right kind;
 - every option exists, and each knob's `at` is inside the control's range;
-- Part 2's ideas are all there: every knob, at least one key tracking switch, a route the synth
-  can hold;
+- every idea is on the panel or marked absent with something to say, never both, and an absent
+  idea's `reads` is its setting's type;
+- every wave and octave option sets its `control`, and names only controls the synth has;
+- Part 2's ideas are all there, or absent: every knob, at least one key tracking switch, a route
+  the synth can hold;
 - `base` and every sound pass `validateSound`;
 - every area a close-up names exists, and its `rect` lies inside them;
 - every checklist step has a `where`, and one of Part 1's close-ups shows its first control
@@ -122,18 +164,21 @@ Model D's sounds read back as the mock-up's settings.
 
 1. Write `lib/app/learn/maps/<synth>.ts`, using the synth's definition
    (`lib/app/synths/defs/<synth>.ts`) for control ids, ranges, options and areas. Start from
-   `model-d.ts`.
+   `pro-1.ts`, or `sh-09.ts` for a synth that lacks some of the lesson's ideas. Write its `copy`
+   in the panel's own words, and check every name against its legends. For the sounds, carry
+   the Model D's over through the two engines' curves (the same cutoff in Hz, the same envelope
+   times in seconds, resonance and envelope amount scaled for each filter), then tune by ear;
+   each map's docblock says what it changed and why.
 2. Add it to `LESSON_MAPS` in `lib/app/learn/maps/index.ts`. The picker lists the maps in that
    order.
 3. If the maker has no words yet, add them to `lib/app/learn/maker-words.ts`, keyed by brand
-   (`makerGroup`). A synth that copies another maker's panel maps to that maker in `PANEL_WORDS`,
-   as the Model D maps to Moog.
+   (`makerGroup`), with other makers' words for the line under the table (`elsewhere`). A synth
+   that copies another maker's panel maps to that maker in `PANEL_WORDS`, as the Model D maps to
+   Moog and the Pro-1 to Sequential. Every name must be one the brand's panels print: check it
+   against the synths' legends and `.context/app/synth-data/<id>/`.
 4. Run `npx vitest run tests/unit/lib/app/learn/maps.test.ts` and fix what it lists.
 5. Load the lesson on the synth and play the five sounds. The map gets the settings right, but
    only listening tells you a sound works on that synth.
-
-Both parts' chapter copy still names the Model D in places ("On the Model D: …", the filter's
-own voice's steps). Moving that copy into the maps comes with the first synth after it (t-378).
 
 Filter drive is described, not drawn or modelled: the Model D's engine has no mixer overdrive, so
 the mixer chapter says "past about 6 the filter starts to overdrive" and its drawing shows only
