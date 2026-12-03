@@ -82,6 +82,9 @@ export interface Meters {
   pulser?: number;
   /** The SOLAR 42N's light on each voice's photosensor, 0..1. */
   eyes?: number[];
+  /** Each motor's speed (Hz) and level (`MeterEvent.motorHz`, `.motorLv`): the MOTOR Synth's discs turn with them. */
+  motorHz?: number[];
+  motorLv?: number[];
   /** A 900-series modular's reading per module: the routing view lights each 921, 911 and 902 with its own. */
   moog?: MoogMeters;
   /** The filter's cutoff (Hz) and the VCA's gain now (`MeterEvent.cutoff`, `.amp`): the panel's live pointers. */

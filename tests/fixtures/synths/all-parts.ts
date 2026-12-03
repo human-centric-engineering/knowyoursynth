@@ -614,6 +614,7 @@ const decor: Decor[] = [
     notes: { p2: 'Nothing\nhere' },
     titleH: 26,
   },
+  { t: 'motor', x: 820, y: 560, r: 40, motor: 1 },
 ];
 
 const jacks: Jack[] = [

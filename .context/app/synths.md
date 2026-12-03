@@ -210,10 +210,12 @@ draw, they just do nothing audible).
 
 Silkscreen and hardware that is not a control: `Decor` is a union on `t` (`frame`, `text`,
 `line`, `path`, `rect`, `circle`, `wave`, `screw`, `din`, `usb`, `led`, `logo`, `arrow`,
-`tab`, `arc`, `lcd`). Colours default to `theme.ink`; a coloured `stroke` / `fill` is print
+`tab`, `arc`, `lcd`, `motor`). Colours default to `theme.ink`; a coloured `stroke` / `fill` is print
 colour, and the outline view draws it in ink. `hw: true` prints an item in the hardware view
 only. `rect` and `path` fills may use the renderer's print patterns (`url(#kysPatMesh)` and
-friends, listed on `DecorFill`). `led` lights by `litWhen` (see `LitWhen`).
+friends, listed on `DecorFill`). `led` lights by `litWhen` (see `LitWhen`). `motor` is a MOTOR Synth disc seen
+through its window: it turns with motor `motor` of the meter's `motorHz` (on a log scale a screen can follow), its
+print blurring as it speeds up, glows with `motorLv`, and coasts to a stop (`components/app/panel/motor-disc.tsx`).
 
 **Tag every maker's mark `brand: true`**: logos, wordmarks, model badges. The neutral design
 (D11) leaves `brand` items out, so an untagged logo shows on a panel that must not carry it.
@@ -276,6 +278,7 @@ when absent**, added synth by synth:
 | Diode ladder filter                     | filter `type: 'diode'` (four coupled stages: rolls off earlier, peaks softer and loses more bass than the ladder; low-pass only; self-oscillates on the cutoff from `res` ≈ 0.98)                                                              | Roland TB-303               |
 | Envelope-amount input                   | dest `envAmt`: adds to the filter's `envAmt`, in octaves (a jack's `amt` 7 moves it as far as the knob's end)                                                                                                                                  | Moog Grandmother, Model 15  |
 | Split sides: voices, hold, arpeggio     | `layer.voices` (the keys below `layer.split` get that many of `poly.voices`), `poly.hold` / `layer.hold` (notes held after release, a side each when split), `arp.below` (only keys below the split are arpeggiated)                           | Roland Jupiter-6, Jupiter-8 |
+| Motor oscillators, a third layer        | osc `motor` (`audio/motor-osc.ts`: speed with inertia, ACCEL / BRAKE as TARGET or GLIDE, the M and optical readouts with each motor's unevenness, `noise`, `ring`); `layer2`; meters `motorHz` / `motorLv`                                     | Gamechanger MOTOR Synth     |
 
 A synth whose sound path is `easel`, `moog` or `solar` still returns the core stubs (`osc: []` etc.).
 `solar` runs eight voices of three kinds (`drone`, `srapa`, `vco`), each with its own gate and envelope, into
@@ -290,7 +293,9 @@ the engine a `{ type: 'press', name }` message. A press carried in the settings 
 loads, an undo lands or a lane moves the panel.
 `layer`, `ringMod` and `tremolo` are poly only: `layer` gives every note a second voice with
 its own settings, so `poly.voices` counts notes; with `layer.split` a key below the split plays
-only the layer and one at or above it only the top-level settings. A `common` LFO keeps one phase
+only the layer and one at or above it only the top-level settings. `layer2` adds a third voice per note (ignored with
+a split). A poly voice's motors are numbered by the voice (the first setting's notes, then the layer's), so each has
+its own disc and the meter reports it under that number. A `common` LFO keeps one phase
 for every voice of a poly synth (the wrapper hands it to a voice on each note), and its sample and hold
 gives every voice the same value; `keySync` and `lfoTrig` are ignored on it, and nothing should route to `lfoRate`. `pulse` makes signal `velp` (each note's
 velocity, dying away from its key) and `keyEnds` makes `kbdLo` / `kbdHi` (0 mid-keyboard,
