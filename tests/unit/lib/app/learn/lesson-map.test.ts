@@ -105,19 +105,11 @@ describe('Part 2’s settings and the panel', () => {
     expect(fromPanel(modelDMap, { 'mix.osc1': 8, 'mix.osc1On': true }).oscLevel).toBe(8);
   });
 
-  it('reads the LFO as sent to the filter only while it is what the modulation carries', () => {
-    const sent = { ...modelDMap.base, 'mod.toFilter': true };
-    expect(fromPanel(modelDMap, sent).lfoToFilter).toBe(true);
-    expect(fromPanel(modelDMap, { ...sent, 'mod.mix': 0 }).lfoToFilter).toBe(false);
-    expect(fromPanel(modelDMap, { ...sent, 'mod.srcB': 'noise' }).lfoToFilter).toBe(false);
-  });
-
   it('sends the LFO to the filter by its switch and its route, and takes only the switch away', () => {
     expect(toPanel(modelDMap, { lfoToFilter: true })).toEqual({
       'mod.toFilter': true,
       'mod.mix': 10,
       'mod.srcB': 'lfo',
-      'lfo.shape': 'tri',
     });
     expect(toPanel(modelDMap, { lfoToFilter: false })).toEqual({ 'mod.toFilter': false });
     expect(fromPanel(modelDMap, { ...modelDMap.base, 'mod.toFilter': true }).lfoToFilter).toBe(
@@ -155,7 +147,6 @@ describe('Part 2’s settings and the panel', () => {
       'mod.toFilter',
       'mod.mix',
       'mod.srcB',
-      'lfo.shape',
       'ctl.glide',
     ]);
   });

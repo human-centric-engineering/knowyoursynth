@@ -88,7 +88,7 @@ no definition, so the drawings render on the server.
   them into the mixer, where there are any), LFO rate and depth, glide, the switch that sends the
   modulation to the filter and `lfoRoute`, what else makes that modulation the LFO (the Model D's
   MOD MIX right with the LFO as its source; `base` sets it too, so the panel's own switch does
-  what the lesson says, and the lesson reads the LFO as sent only while the route holds), and the switches that together make the cutoff follow the keys.
+  what the lesson says), and the switches that together make the cutoff follow the keys.
   Part 2's buttons (`WIND`, `SING`, `BACK_TO_START` in `lesson.ts`) are lesson settings too, set
   over the lesson's start or over the panel as it is.
 - **`base`**: the panel the lesson starts from: one oscillator heard, nothing moving, the lesson's

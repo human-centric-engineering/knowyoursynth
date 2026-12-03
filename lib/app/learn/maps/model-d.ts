@@ -9,10 +9,10 @@ import type { LessonMap } from '@/lib/app/learn/lesson-map';
  */
 
 /**
- * The LFO as the modulation: MOD MIX fully right, where its right source is, with the LFO as that source, its wave a
- * triangle for a smooth sweep. With MOD DEPTH at 0 and both modulation switches off it moves nothing.
+ * The LFO as the modulation: MOD MIX fully right, where its right source is, with the LFO as that source. With MOD
+ * DEPTH at 0 and both modulation switches off it moves nothing.
  */
-const LFO_ROUTE = { 'mod.mix': 10, 'mod.srcB': 'lfo', 'lfo.shape': 'tri' };
+const LFO_ROUTE = { 'mod.mix': 10, 'mod.srcB': 'lfo' };
 
 /**
  * Every sound starts from this: Oscillator 1 alone at 8 into the filter, nothing moving, no glide, no key tracking.
@@ -28,6 +28,8 @@ const QUIET = {
   'mix.noiseOn': false,
   'mix.extOn': false,
   ...LFO_ROUTE,
+  // A triangle, for the smooth sweep the lesson draws.
+  'lfo.shape': 'tri',
   'lfo.rate': 4.5,
   'mod.toFilter': false,
   'mod.toOsc': false,

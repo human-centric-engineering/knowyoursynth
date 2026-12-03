@@ -220,11 +220,9 @@ export function fromPanel(
   // A source switched out of the mixer is silent, whatever its level.
   if (more.oscOn && values[more.oscOn.control] === more.oscOn.off) s.oscLevel = 0;
   if (more.noiseOn && values[more.noiseOn.control] === more.noiseOn.off) s.noise = 0;
-  // Sent to the filter, and the LFO is what is sent: on the Model D, MOD MIX left sends OSC 3 or the filter EG.
+  // The switch alone: the drawing is the idea of an LFO on the filter, not a model of how MOD MIX blends sources.
   if (more.lfoToFilter.control in values)
-    s.lfoToFilter =
-      values[more.lfoToFilter.control] === more.lfoToFilter.on &&
-      Object.entries(more.lfoRoute).every(([id, v]) => values[id] === v);
+    s.lfoToFilter = values[more.lfoToFilter.control] === more.lfoToFilter.on;
   if (more.keyTrack.some((sw) => sw.control in values))
     s.keyTrack = more.keyTrack.every((sw) => values[sw.control] === sw.on);
   return s;
