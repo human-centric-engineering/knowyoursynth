@@ -178,12 +178,15 @@ describe('Part 2’s maths (t-377)', () => {
     expect(triangleAt(-0.5)).toBe(1);
   });
 
-  it('moves the cutoff with the octave only when key tracking is on', () => {
+  it('leaves the drawn cutoff alone with key tracking: it follows keys, not the octave switch', () => {
     const low = { ...DEFAULT_SETTINGS, cutoff: 0, amount: 0, range: '16' as const };
     expect(lessonCutoffHz(low)).toBe(500);
-    expect(lessonCutoffHz({ ...low, keyTrack: true })).toBe(250);
-    expect(lessonCutoffHz({ ...low, range: '2', keyTrack: true })).toBe(2000);
-    expect(lessonCutoffHz({ ...low, cutoff: 5, range: '2', keyTrack: true })).toBe(18000);
+    expect(lessonCutoffHz({ ...low, keyTrack: true })).toBe(500);
+    expect(lessonCutoffHz({ ...low, range: '2', keyTrack: true })).toBe(500);
+  });
+
+  it('takes the LFO off the filter for the filter’s own voice, so nothing sweeps its pitch', () => {
+    expect(SING.settings).toMatchObject({ lfoToFilter: false, keyTrack: true, emphasis: 10 });
   });
 
   it('plays the buttons’ phrases one note after another, each held for 90% of its length', () => {

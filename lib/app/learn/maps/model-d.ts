@@ -75,6 +75,7 @@ export const modelDMap: LessonMap = {
       { control: 'filter.kbd2', on: true, off: false },
     ],
     noise: { control: 'mix.noise', at: [0, 10] },
+    oscOn: { control: 'mix.osc1On', on: true, off: false },
     noiseOn: { control: 'mix.noiseOn', on: true, off: false },
   },
   base: {

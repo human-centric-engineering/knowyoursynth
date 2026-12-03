@@ -49,7 +49,7 @@ export interface LessonSettings {
   lfoToFilter: boolean;
   /** How long a note takes to slide to the next (portamento), 0–10. */
   glide: number;
-  /** Full key tracking: the cutoff follows the notes played, an octave an octave. */
+  /** Full key tracking: the cutoff follows the keys played, an octave an octave. */
   keyTrack: boolean;
 }
 
@@ -134,12 +134,11 @@ export function noteHz(s: LessonSettings): number {
 }
 
 /**
- * The filter's cutoff with its envelope at `env` (0 closed … 1 fully open), for the lesson's note. With key tracking on
- * it follows the note's octave from where it sits at 8'.
+ * The filter's cutoff with its envelope at `env` (0 closed … 1 fully open). Key tracking does not move it: tracking
+ * follows the key played, not the octave switch, and the drawings always play the same key.
  */
 export function lessonCutoffHz(s: LessonSettings, env = 0): number {
-  const hz = cutoffHz(s.cutoff, s.amount, env);
-  return s.keyTrack ? Math.min(18000, hz * rangeMultiplier(s.range)) : hz;
+  return cutoffHz(s.cutoff, s.amount, env);
 }
 
 /** The filter envelope's times and level. */
@@ -336,12 +335,14 @@ export const WIND: LessonPreset = {
 
 /**
  * "Try it", the filter's own voice: the oscillator off, the contour off, Emphasis full so the filter rings, key
- * tracking on so the ring plays in tune, a touch of noise and glide.
+ * tracking on so the ring plays in tune, a touch of noise and glide. Nothing sweeps the cutoff, which is now the
+ * pitch: the LFO is taken off the filter, in case "Make wind from noise" left it there.
  */
 export const SING: LessonPreset = {
   over: 'now',
   settings: {
     oscLevel: 0,
+    lfoToFilter: false,
     noise: 1,
     amount: 0,
     cutoff: 0,

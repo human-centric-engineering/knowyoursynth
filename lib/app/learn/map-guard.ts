@@ -72,6 +72,7 @@ export function mapProblems(map: LessonMap, def: SynthDef, maker: string): strin
   if (!map.more.keyTrack.length)
     problems.push('keyTrack: no switch makes the cutoff follow the keys');
   const switches = [map.more.lfoToFilter, ...map.more.keyTrack];
+  if (map.more.oscOn) switches.push(map.more.oscOn);
   if (map.more.noiseOn) switches.push(map.more.noiseOn);
   switches.forEach((s) => values(s.control, [s.on, s.off], 'Part 2 switch'));
   for (const [id, v] of Object.entries(map.more.lfoRoute)) values(id, [v], 'lfoRoute');

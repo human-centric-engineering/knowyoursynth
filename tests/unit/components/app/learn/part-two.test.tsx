@@ -276,6 +276,16 @@ describe('Part 2', () => {
     expect(sent('phrase')).toHaveLength(1);
   });
 
+  it('“Try it” after the wind takes the LFO off the filter, so the ring plays in tune', async () => {
+    const user = userEvent.setup();
+    await renderPart(2);
+    await user.click(screen.getByRole('button', { name: 'Make wind from noise' }));
+    expect(panel('mod.toFilter')).toBe('true');
+    await user.click(screen.getByRole('button', { name: 'Try it' }));
+    expect(panel('mod.toFilter')).toBe('false');
+    expect(voice()?.routes).toEqual([]);
+  });
+
   it('“Try it” keeps what the panel had that it does not set', async () => {
     const user = userEvent.setup();
     await renderPart(2);

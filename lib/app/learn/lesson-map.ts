@@ -98,7 +98,8 @@ export interface LessonMap {
    * key tracking.
    */
   more: Record<MoreKnobKey, KnobLink> & {
-    /** A switch that lets the noise into the mixer, where the synth has one: on whenever its level is above 0. */
+    /** Switches that let the oscillator and the noise into the mixer, where the synth has them: on above level 0. */
+    oscOn?: SwitchLink;
     noiseOn?: SwitchLink;
     /** The switch that sends the modulation to the filter. */
     lfoToFilter: SwitchLink;
@@ -170,6 +171,8 @@ export function toPanel(map: LessonMap, patch: Partial<LessonSettings>): Control
     const v = patch[key];
     if (v !== undefined) out[more[key].control] = knobToPanel(key, more[key], v);
   }
+  if (patch.oscLevel !== undefined && more.oscOn)
+    out[more.oscOn.control] = patch.oscLevel > 0 ? more.oscOn.on : more.oscOn.off;
   if (patch.noise !== undefined && more.noiseOn)
     out[more.noiseOn.control] = patch.noise > 0 ? more.noiseOn.on : more.noiseOn.off;
   if (patch.lfoToFilter !== undefined) {
@@ -214,10 +217,14 @@ export function fromPanel(
     const v = values[more[key].control];
     if (typeof v === 'number') s[key] = knobFromPanel(key, more[key], v);
   }
-  // Noise switched out of the mixer is no noise, whatever its level.
+  // A source switched out of the mixer is silent, whatever its level.
+  if (more.oscOn && values[more.oscOn.control] === more.oscOn.off) s.oscLevel = 0;
   if (more.noiseOn && values[more.noiseOn.control] === more.noiseOn.off) s.noise = 0;
+  // Sent to the filter, and the LFO is what is sent: on the Model D, MOD MIX left sends OSC 3 or the filter EG.
   if (more.lfoToFilter.control in values)
-    s.lfoToFilter = values[more.lfoToFilter.control] === more.lfoToFilter.on;
+    s.lfoToFilter =
+      values[more.lfoToFilter.control] === more.lfoToFilter.on &&
+      Object.entries(more.lfoRoute).every(([id, v]) => values[id] === v);
   if (more.keyTrack.some((sw) => sw.control in values))
     s.keyTrack = more.keyTrack.every((sw) => values[sw.control] === sw.on);
   return s;
@@ -233,13 +240,15 @@ function settingControls(map: LessonMap, key: SettingKey): string[] {
     case 'filterRelease':
     case 'loudRelease':
       return [map.release[key].control];
-    case 'noise':
-      return more.noiseOn ? [more.noise.control, more.noiseOn.control] : [more.noise.control];
+    case 'oscLevel':
+    case 'noise': {
+      const on = key === 'oscLevel' ? more.oscOn : more.noiseOn;
+      return on ? [more[key].control, on.control] : [more[key].control];
+    }
     case 'lfoToFilter':
       return [more.lfoToFilter.control, ...Object.keys(more.lfoRoute)];
     case 'keyTrack':
       return more.keyTrack.map((sw) => sw.control);
-    case 'oscLevel':
     case 'lfoRate':
     case 'lfoDepth':
     case 'glide':

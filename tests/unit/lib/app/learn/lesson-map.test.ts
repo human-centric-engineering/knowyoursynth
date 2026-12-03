@@ -99,6 +99,19 @@ describe('Part 2’s settings and the panel', () => {
     expect(toPanel(noSwitch, { noise: 3 })).toEqual({ 'mix.noise': 3 });
   });
 
+  it('switches the oscillator in and out with its level, and reads it silent while out', () => {
+    expect(toPanel(modelDMap, { oscLevel: 0 })).toEqual({ 'mix.osc1': 0, 'mix.osc1On': false });
+    expect(fromPanel(modelDMap, { 'mix.osc1': 8, 'mix.osc1On': false }).oscLevel).toBe(0);
+    expect(fromPanel(modelDMap, { 'mix.osc1': 8, 'mix.osc1On': true }).oscLevel).toBe(8);
+  });
+
+  it('reads the LFO as sent to the filter only while it is what the modulation carries', () => {
+    const sent = { ...modelDMap.base, 'mod.toFilter': true };
+    expect(fromPanel(modelDMap, sent).lfoToFilter).toBe(true);
+    expect(fromPanel(modelDMap, { ...sent, 'mod.mix': 0 }).lfoToFilter).toBe(false);
+    expect(fromPanel(modelDMap, { ...sent, 'mod.srcB': 'noise' }).lfoToFilter).toBe(false);
+  });
+
   it('sends the LFO to the filter by its switch and its route, and takes only the switch away', () => {
     expect(toPanel(modelDMap, { lfoToFilter: true })).toEqual({
       'mod.toFilter': true,
@@ -107,7 +120,9 @@ describe('Part 2’s settings and the panel', () => {
       'lfo.shape': 'tri',
     });
     expect(toPanel(modelDMap, { lfoToFilter: false })).toEqual({ 'mod.toFilter': false });
-    expect(fromPanel(modelDMap, { 'mod.toFilter': true }).lfoToFilter).toBe(true);
+    expect(fromPanel(modelDMap, { ...modelDMap.base, 'mod.toFilter': true }).lfoToFilter).toBe(
+      true
+    );
   });
 
   it('tracks the keys only with every key tracking switch on', () => {
@@ -124,6 +139,7 @@ describe('Part 2’s settings and the panel', () => {
   it('turns the level, LFO and glide knobs end to end', () => {
     expect(toPanel(modelDMap, { oscLevel: 0, lfoRate: 1.4, lfoDepth: 4.5, glide: 10 })).toEqual({
       'mix.osc1': 0,
+      'mix.osc1On': false,
       'lfo.rate': 1.4,
       'mod.depth': 4.5,
       'ctl.glide': 10,
