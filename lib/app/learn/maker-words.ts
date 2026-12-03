@@ -180,7 +180,7 @@ const SEQUENTIAL: MakerWords = {
     ],
   ],
   elsewhere: [
-    ['Moog says', ['Contour', 'Emphasis', 'Glide']],
+    ['The Minimoog says', ['Contour', 'Emphasis', 'Glide']],
     ['Roland says', ['VCF', 'Portamento']],
   ],
 };
@@ -228,7 +228,7 @@ const ROLAND: MakerWords = {
     ['Portamento', 'Portamento', 'Notes slide into each other instead of jumping.'],
   ],
   elsewhere: [
-    ['Moog says', ['Emphasis', 'Contour', 'Glide']],
+    ['The Minimoog says', ['Emphasis', 'Contour', 'Glide']],
     ['Korg’s MS-20 says', ['Peak']],
   ],
 };
@@ -279,7 +279,7 @@ const ARP: MakerWords = {
     ['Portamento', 'Portamento', 'Notes slide into each other instead of jumping.'],
   ],
   elsewhere: [
-    ['Moog says', ['Contour', 'Emphasis', 'Glide']],
+    ['The Minimoog says', ['Contour', 'Emphasis', 'Glide']],
     ['Roland says', ['VCF', 'Sens.']],
   ],
 };
@@ -330,7 +330,7 @@ const OCTAVE: MakerWords = {
     ['Portamento', 'Glide', 'Notes slide into each other instead of jumping.'],
   ],
   elsewhere: [
-    ['Moog says', ['Cutoff frequency', 'Emphasis', 'Contour']],
+    ['The Minimoog says', ['Cutoff frequency', 'Emphasis', 'Contour']],
     ['Roland says', ['Resonance', 'Envelope']],
   ],
 };
@@ -377,7 +377,7 @@ const EDP: MakerWords = {
     ['Portamento', 'Glide', 'Notes slide into each other instead of jumping.'],
   ],
   elsewhere: [
-    ['Moog says', ['Emphasis', 'Contour']],
+    ['The Minimoog says', ['Emphasis', 'Contour']],
     ['Roland says', ['Resonance', 'LFO']],
   ],
 };
@@ -412,7 +412,7 @@ const FORMANTA: MakerWords = {
     ['Portamento', 'Glissando (ГЛИССАНДО)', 'Notes slide into each other instead of jumping.'],
   ],
   elsewhere: [
-    ['Moog says', ['Emphasis', 'Contour', 'Glide']],
+    ['The Minimoog says', ['Emphasis', 'Contour', 'Glide']],
     ['Roland says', ['Sustain', 'Release', 'Portamento']],
   ],
 };
@@ -464,7 +464,7 @@ const BEHRINGER: MakerWords = {
     ['Portamento', 'Porta time', 'Notes slide into each other instead of jumping.'],
   ],
   elsewhere: [
-    ['Moog says', ['Emphasis', 'Contour', 'Glide']],
+    ['The Minimoog says', ['Emphasis', 'Contour', 'Glide']],
     ['Roland says', ['Resonance', 'VCF', 'Portamento']],
   ],
 };
@@ -511,7 +511,7 @@ const KORG: MakerWords = {
     ['Portamento', 'Portamento', 'Notes slide into each other instead of jumping.'],
   ],
   elsewhere: [
-    ['Moog says', ['Emphasis', 'Contour', 'Glide']],
+    ['The Minimoog says', ['Emphasis', 'Contour', 'Glide']],
     ['Roland says', ['Resonance', 'LFO']],
   ],
 };

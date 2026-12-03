@@ -411,13 +411,18 @@ describe('an idea a synth lacks (t-378)', () => {
         'osc1.pulse': true,
         'osc1.pw': pw,
       }).wave;
-    expect([at(5), at(2.9), at(7.1), at(1.2), at(8.8)]).toEqual([
+    expect([at(5), at(2.9), at(7.1), at(1.2), at(8.8), at(4), at(0)]).toEqual([
       'sq',
       'wide',
       'wide',
       'narrow',
       'narrow',
+      'sq',
+      'narrow',
     ]);
+    // Every width on the pulse reads as one of the three pulses, with no gap between them.
+    for (let tenth = 0; tenth <= 100; tenth++)
+      expect(['sq', 'wide', 'narrow']).toContain(at(tenth / 10));
   });
 
   it('reads key tracking off the PRO-800’s three-way switch and the Sub 37’s knob at 1:1 (t-382)', () => {

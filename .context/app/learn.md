@@ -175,6 +175,7 @@ against its synth, and `tests/unit/lib/app/learn/maps.test.ts` runs it over ever
   the lesson's start (sawtooth, 8') is among them;
 - Part 2's ideas are all there, or absent: every knob, at least one key tracking switch, a route
   the synth can hold;
+- a tolerance (`near`) only on key tracking, on a knob, short of its off;
 - `base` and every sound pass `validateSound`;
 - every area a close-up names exists, and its `rect` lies inside them;
 - every control a close-up rings sits inside its frame;

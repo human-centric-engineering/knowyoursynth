@@ -128,6 +128,18 @@ export function mapProblems(map: LessonMap, def: SynthDef, maker: string): strin
   if (map.more.oscOn) switches.push(map.more.oscOn);
   if (map.more.noiseOn) switches.push(map.more.noiseOn);
   switches.forEach((s) => values(s.control, [s.on, s.off], 'Part 2 switch'));
+  // A tolerance is read on key tracking alone, and must not reach the knob's off (t-382).
+  for (const s of switches) {
+    if (s.near === undefined) continue;
+    if (!map.more.keyTrack.includes(s))
+      problems.push(`Part 2 switch: ${s.control} has a near, which only key tracking reads`);
+    else if (
+      typeof s.on !== 'number' ||
+      typeof s.off !== 'number' ||
+      s.near >= Math.abs(s.on - s.off)
+    )
+      problems.push(`keyTrack: ${s.control}'s near reaches its off, or it is not a knob`);
+  }
   for (const [id, v] of Object.entries(map.more.lfoRoute)) values(id, [v], 'lfoRoute');
 
   for (const [name, panel] of [['base', map.base], ...Object.entries(map.sounds)] as const) {

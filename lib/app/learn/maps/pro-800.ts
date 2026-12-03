@@ -58,8 +58,9 @@ const QUIET = {
 const LINKS: MapLinks = {
   wave: {
     control: 'osc1.saw',
-    near: 0.84,
-    // PULSE WIDTH thins either side of 5, so a width above it reads as its mirror below: 7.1 is the wide pulse.
+    // PULSE WIDTH thins either side of 5, so a width above it reads as its mirror below: 7.1 is the wide pulse. Its
+    // tolerance spans the gaps between the three pulses, so any width on the pulse reads as the nearest of them.
+    near: { 'osc1.pw': 1.25 },
     mirror: { 'osc1.pw': 5 },
     options: {
       tri: waveA(false, true),
@@ -73,7 +74,8 @@ const LINKS: MapLinks = {
     control: 'osc1.freq',
     // The knob steps at 1.25 either side of each place; a hand-set FREQUENCY reads as the octave it plays.
     near: 1.25,
-    // Highest first: on a tie, exactly between two places, the knob rounds up an octave, and the first listed wins.
+    // On a tie, exactly between two places, the knob rounds up an octave, and the first option wins. Number-like keys
+    // iterate in ascending order whatever order they are written in, so '2' comes first and the higher octave wins.
     options: {
       '2': { 'osc1.freq': OCTAVE['2'] },
       '4': { 'osc1.freq': OCTAVE['4'] },
