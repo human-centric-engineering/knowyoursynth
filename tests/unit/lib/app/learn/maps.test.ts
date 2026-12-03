@@ -9,7 +9,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { CHECKLIST, SOUND_IDS, type LessonSettings, type SoundId } from '@/lib/app/learn/lesson';
-import { fromPanel, soundPanel, type LessonMap } from '@/lib/app/learn/lesson-map';
+import { controlsFor, fromPanel, soundPanel, type LessonMap } from '@/lib/app/learn/lesson-map';
 import { mapProblems } from '@/lib/app/learn/map-guard';
 import { FIRST_LESSON_SYNTH, LESSON_MAPS, lessonMap } from '@/lib/app/learn/maps';
 import { wordsFor } from '@/lib/app/learn/maker-words';
@@ -162,6 +162,25 @@ describe('the guard', () => {
         'checklist octave: no close-up shows osc1.range, so "Show me" has nowhere to go',
       ])
     );
+  });
+
+  it('fails a close-up that rings a control outside its frame (t-380)', () => {
+    // The Model D's controllers column alone leaves FILTER MODULATION, in the switch column, off-frame.
+    const problems = broken((m) => ({
+      ...m,
+      crops: {
+        ...m.crops,
+        controllers: { ...m.crops.controllers, areas: ['controllers'], rect: undefined },
+      },
+    }));
+    expect(problems).toEqual([
+      'close-up controllers: rings mod.toFilter, which is outside its frame',
+    ]);
+    // The map as written frames it with the LFO's, MOD DEPTH's and GLIDE's controls.
+    expect(controlsFor(modelDMap, modelDMap.crops.controllers.settings)).toEqual(
+      expect.arrayContaining(['lfo.rate', 'mod.depth', 'ctl.glide', 'mod.toFilter'])
+    );
+    expect(broken((m) => m)).toEqual([]);
   });
 
   it('fails an idea that is neither on the panel nor marked absent, or is both', () => {

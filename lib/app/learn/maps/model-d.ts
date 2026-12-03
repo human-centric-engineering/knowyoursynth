@@ -216,9 +216,12 @@ export const modelDMap: LessonMap = {
         'The mixer: a volume and a rocker for each oscillator, the external input and noise.',
     },
     controllers: {
-      areas: ['controllers'],
+      // From the controllers column across to the switch column, where FILTER MODULATION sits left of the filter.
+      areas: ['controllers', 'switches'],
+      rect: { x: 55, y: 150, w: 1297, h: 500 },
       settings: ['lfoRate', 'lfoDepth', 'glide', 'lfoToFilter'],
-      caption: 'The controllers column holds the LFO, MOD MIX, MOD DEPTH and GLIDE.',
+      caption:
+        'The controllers column on the left holds the LFO, MOD MIX, MOD DEPTH and GLIDE; the FILTER MODULATION switch is at the top of the column of switches left of the filter.',
     },
     voice: {
       areas: ['switches', 'filter'],
