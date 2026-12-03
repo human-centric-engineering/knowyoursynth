@@ -7,7 +7,8 @@ import { lessonStart, selector, type LessonMap, type MapLinks } from '@/lib/app/
  *   filter's CUTOFF FREQUENCY MODULATION is the envelope amount. Both of the lesson's envelopes stand for its ATTACK,
  *   DECAY, SUSTAIN and RELEASE. ENVELOPE GENERATOR 1 (delay, attack, release) is left alone: it moves nothing here.
  * - **No noise source in the mixer.** Noise is the fourth position of VCO 1's WAVE FORM, so it replaces the oscillator,
- *   and VCO1 LEVEL is the noise's level.
+ *   and VCO1 LEVEL is the noise's level. The lesson reads noise as 0 whatever WAVE FORM says, and noise is none of its
+ *   waves, so turned to noise by hand the drawings keep the wave they had, as on the SH-09.
  * - **No key tracking.** The MS-20's filters do not follow the keys unless patched.
  * The low-pass filter's MG/T.EXT knob is the LFO's route and depth at once, so there is no filter modulation switch
  * either. The high-pass filter sits fully open, so the lesson's filter is the low-pass alone.

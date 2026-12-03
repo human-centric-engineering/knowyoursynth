@@ -4,7 +4,9 @@
  *
  * Keyed by the brand whose words a panel uses, as `makerGroup` (`lib/app/catalogue/makers.ts`) names brands. That is
  * usually the synth's maker, but not always: the Behringer Model D copies the Minimoog's panel, names and all, so it
- * speaks Moog. `PANEL_WORDS` lists those exceptions; every other synth speaks its maker's words.
+ * speaks Moog. `PANEL_WORDS` lists those exceptions; every other synth speaks its maker's words. A key can also be one
+panel's words rather than a brand's (`Neutron`, `MS-20`), where the brand's other synths speak differently; `brand` is
+still the brand the table names.
  *
  * Every name is one the brand's panels print, checked against the synths' panel legends and their spec in
  * `.context/app/synth-data/<id>/` (t-378). Where two of a brand's synths print different names for one idea, the row
@@ -461,8 +463,9 @@ const KORG: MakerWords = {
 };
 
 /**
- * Keyed by brand, except the Neutron's: Behringer's other synths copy other makers' panels, so a Behringer synth with
- * no `PANEL_WORDS` row has no words yet rather than the Neutron's.
+ * Keyed by brand, except the Neutron's and the MS-20's: Behringer's other synths copy other makers' panels, and Korg's
+ * later ones do not speak the MS-20, so a Behringer or Korg synth with no `PANEL_WORDS` row has no words yet rather than
+ * the wrong ones.
  */
 const WORDS: Record<string, MakerWords> = {
   Moog: MOOG,
@@ -473,10 +476,10 @@ const WORDS: Record<string, MakerWords> = {
   EDP,
   Formanta: FORMANTA,
   Neutron: BEHRINGER,
-  Korg: KORG,
+  'MS-20': KORG,
 };
 
-/** Synths whose panel speaks another brand's words than their maker's, by synth id. */
+/** Synths whose panel speaks words other than their maker's: another brand's, or one panel's own, by synth id. */
 const PANEL_WORDS: Record<string, string> = {
   'model-d': 'Moog',
   'pro-1': 'Sequential',
@@ -484,7 +487,7 @@ const PANEL_WORDS: Record<string, string> = {
   'behringer-odyssey': 'ARP',
   cat: 'Octave',
   'wasp-deluxe': 'EDP',
-  k2: 'Korg',
+  k2: 'MS-20',
   neutron: 'Neutron',
 };
 
