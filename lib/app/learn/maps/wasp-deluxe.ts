@@ -186,11 +186,11 @@ export const waspDeluxeMap: LessonMap = {
     octave:
       'The WASP counts in organ-pipe feet, marked FT: 16 is an octave below 8, 4 an octave above.',
     osc: 'There are two oscillators. Learn on the upper one, OSC 1: up in the MIX, OSC 2 switched OFF. Its square thins to a pulse as WIDTH % comes down from 50.',
-    env: 'Two envelope generators, each with a job. CONTROL ENV moves the filter through FILTER CONTROL, and has only ATTACK and DECAY: it falls whether you hold the key or not. VCA ENV shapes the loudness; its DECAY also sets the fade after you let go. SUSTAIN fully down is REPEAT.',
+    env: 'Two envelope generators, each with a job. CONTROL ENV moves the filter through FILTER CONTROL, and has only ATTACK and DECAY: it falls whether you hold the key or not. VCA ENV shapes the loudness; its DECAY also sets the fade after you let go. SUSTAIN fully down is REPEAT. FILTER CONTROL turns either way from 0; the lesson follows its clockwise half.',
     release: 'Release on',
     mixer:
       'A MIX knob each for OSC 1, OSC 2 and EXT, and NOISE SIGNAL below. With nothing plugged in, EXT feeds the WASP’s own output back in: keep it down unless you want it to howl.',
-    lfo: 'The LFO here is the CONTROL OSC. Pick its sine, then turn its FILTER CONTROL knob clockwise: there is no separate on switch.',
+    lfo: 'The LFO here is the CONTROL OSC. Pick its sine, then turn its FILTER CONTROL knob clockwise: there is no separate on switch. Anticlockwise moves the filter upside down, which the lesson does not draw.',
     voice: [
       'Hold a note and raise ‘Q’ slowly. Listen for a thin whistle on top.',
       'Set the control envelope’s FILTER CONTROL to 0, so only FREQ sets the whistle’s pitch.',

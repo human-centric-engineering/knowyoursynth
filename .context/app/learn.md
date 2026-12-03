@@ -108,11 +108,14 @@ no definition, so the drawings render on the server.
 - **`absent`**: the ideas the synth does not have, each with `why`, what the lesson shows in
   place of the control (the slider or switch is not drawn), and `reads`, what the lesson reads
   for it (the AR's sustain is always 10, the SH-09's filter always tracks). Its link is left
-  out. A synth with no filter modulation switch, whose filter MOD slider is both route and depth
+  out. A synth with no filter modulation switch, whose filter MOD control is both route and depth
   (SH-09, SH-5, MS-5, ODYSSEY, CAT, WASP Deluxe, Polivoks), marks `lfoToFilter` absent: the lesson reads it as on while the
   depth is up and `lfoRoute` is set, and turning it off turns the depth to its lowest (on, with no depth given, sets
   "Make wind from noise"'s 4.5). A synth
   with no noise source offers no "Make wind from noise".
+  A synth with no level for its oscillator (the CAT, a slider per wave) marks `oscLevel`
+  absent and keeps `oscOn`, its switch into the filter: the lesson writes the switch for the
+  level, reads the level as 0 while it is off, and Part 2 reads out no level.
 - **`base`**: the panel the lesson starts from: one oscillator heard, nothing moving, the lesson's
   start. The new maps build it with `lessonStart(links, quiet)`, so it reads back as the
   lesson's start but for what `absent` fixes and settings that share a control (the SH-09's
