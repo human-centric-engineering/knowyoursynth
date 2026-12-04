@@ -439,6 +439,27 @@ describe('the motors’ meter', () => {
     expect(last.motorLv![4]).toBe(0);
   });
 
+  it('plays a layer turned up from the next note, not a key held while it was down', () => {
+    const p = motorVoices();
+    const down = { ...p, layer: { ...p.layer!, vca: { ...p.layer!.vca, gain: 0 } } };
+    const r = render(down, {
+      len: ms(400),
+      events: [
+        [0, { type: 'noteOn', n: 57 }],
+        [ms(100), { type: 'params', p }],
+        [ms(250), { type: 'noteOn', n: 69 }],
+      ],
+    });
+    const m = meters(r.events);
+    // turned up at 100 ms with 57 still held: the layer stays at rest until the next note, 69, which it plays
+    const between = m[Math.floor(m.length / 2) - 1];
+    expect(between.motorHz![0]).toBeCloseTo(220, 0);
+    expect(between.motorHz![4]).toBe(0);
+    const last = m.at(-1)!;
+    expect(last.motorHz!.slice(4).some((hz) => Math.abs(hz - 440) < 2)).toBe(true);
+    expect(last.motorHz!.slice(4).every((hz) => Math.abs(hz - 220) > 2)).toBe(true);
+  });
+
   it('is not sent by a synth without motors', () => {
     const r = render(monoParams({ poly: { voices: 2, stack: 1, mono: false } }));
     expect(meters(r.events).every((m) => m.motorHz === undefined)).toBe(true);

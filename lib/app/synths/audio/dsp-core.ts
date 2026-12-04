@@ -1224,6 +1224,7 @@ function createVoice(
     if (utilOn && !wasUtil) {
       shPhase = shHeld = shOut = shClkPrev = slewOut = hp6Lp = 0;
       ringHp = ringHpB = efLevel = 0;
+      for (const n of UTILITY_SIGNALS) S[SI[n]] = 0;
     }
   }
 
@@ -4135,9 +4136,9 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
     ] as const) {
       const now = silent(q);
       silentLayer[j] = now;
-      // turned down: its voices are made afresh, so none is left frozen part-way through a note (its envelopes, VCA
-      // and held keys) to sound again when it is turned up
-      if (now && !wasSilent[j])
+      // turned down or up: its voices are made afresh, so none is left part-way through a note (its envelopes, VCA,
+      // and the keys it was sent while not run) to sound when it is turned up: it plays from the next note
+      if (now !== wasSilent[j])
         for (let i = 0; i < voices.length; i++)
           if (stackIndex(i) === j) {
             voices[i] = makeVoice(i);
