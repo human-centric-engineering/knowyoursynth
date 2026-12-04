@@ -374,6 +374,49 @@ describe('the motors’ meter', () => {
     expect(last.motorLv![2]).toBe(0);
   });
 
+  /** The layer's motors' speeds while two notes play, with the layer as `layer` says. */
+  function layerSpeeds(layer: (l: NonNullable<EngineParams['layer']>) => EngineParams['layer']) {
+    const p = motorVoices();
+    const r = render(
+      { ...p, layer: layer(p.layer!) },
+      {
+        len: ms(300),
+        events: [
+          [0, { type: 'noteOn', n: 57 }],
+          [0, { type: 'noteOn', n: 69 }],
+        ],
+      }
+    );
+    const last = meters(r.events).at(-1)!;
+    return { hz: [4, 5].map((k) => last.motorHz![k]), first: last.motorHz![0], out: r.out };
+  }
+
+  it('shows a layer turned right down at rest: its voices are not run (t-392)', () => {
+    const down = layerSpeeds((l) => ({ ...l, vca: { ...l.vca, gain: 0 } }));
+    expect(down.hz).toEqual([0, 0]);
+    // the first setting plays on
+    expect(down.first).toBeCloseTo(220, 0);
+    expect(rms(down.out, ms(100), ms(300))).toBeGreaterThan(0.01);
+    // a layer just above 0 runs in full
+    expect(layerSpeeds((l) => ({ ...l, vca: { ...l.vca, gain: 0.001 } })).hz[0]).toBeCloseTo(
+      220,
+      0
+    );
+  });
+
+  it.each([
+    ['a delay', { delay: { on: true, time: 0.2, fb: 0.3, mix: 0.5 } }],
+    ['a reverb', { rev: { on: true, mix: 0.3 } }],
+    ['a cable', { cables: [{ src: 'lfo', dst: 'cutoff', amt: 1, add: true }] }],
+    ['a normal', { normals: { vcfIn: 'osc1' } }],
+  ] as const)(
+    'runs a layer at 0 that has %s after it, which could still be heard',
+    (_what, extra) => {
+      const r = layerSpeeds((l) => ({ ...l, ...extra, vca: { ...l.vca, gain: 0 } }) as typeof l);
+      expect(r.hz[0]).toBeCloseTo(220, 0);
+    }
+  );
+
   it('is not sent by a synth without motors', () => {
     const r = render(monoParams({ poly: { voices: 2, stack: 1, mono: false } }));
     expect(meters(r.events).every((m) => m.motorHz === undefined)).toBe(true);

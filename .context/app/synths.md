@@ -319,6 +319,16 @@ functions are how a panel depth knob scales whatever is patched into (or normall
 jack. **Routes** are panel routings: they sum and never break a normal; `by` multiplies a
 route's depth by a second signal.
 
+**What a voice costs** (t-392). Every engine voice runs the whole subtractive chain each sample, so a synth's cost is
+mostly its number of running voices: about 4% of a core each, on the reference machine. Two things are not run, and a
+definition can rely on both. A `layer` or `layer2` whose `vca.gain` is 0, with no `delay`, `rev`, `cables` or
+`normals`, adds nothing, so its voices are skipped (the MOTOR Synth's Voice 2 and DCO, down in most of its sounds); its
+motors show at rest. And the utilities (sample and hold, slew, attenuators, sums, inverters, ring, preamp, envelope
+follower) run only when a normal, cable or route reads one of their outputs, or the voice has an engine of its own or
+is a dual module. Turning a layer down to 0 is the cheap way to leave it out; a level just above 0 runs it in full.
+Before changing the voice loop, render every synth's init patch and sounds with a seeded `Math.random` and compare
+the samples, before and after: a change that moves one sample anywhere shows up there and in no test.
+
 **A fault in the voice** never silences the app until a reload (t-391). The worklet and the ScriptProcessor fallback
 both run the synth inside `createGuardedSynth()` (`lib/app/synths/audio/guard.ts`). A block holding a sample that is
 not a finite number goes out silent: the rack after the voice is the browser's own nodes, with a delay feedback loop,
