@@ -2412,6 +2412,15 @@
       "source": "https://www.muzines.co.uk/articles/the-a-z-of-analogue/7710"
     },
     {
+      "id": "gamechanger-audio-motor-synth",
+      "name": "Gamechanger Audio MOTOR Synth",
+      "maker": "Gamechanger Audio",
+      "year": "2020",
+      "kind": "module",
+      "text": "The first MOTOR Synth, revealed in 2019 and built after a crowdfunding campaign: an electromechanical desktop polysynth whose oscillators are brushless motors, read by optical sensors and electromagnetic pickups. The MKII of 2022 added the digital DCO voice.",
+      "source": "https://www.perfectcircuit.com/signal/gamechanger-motor-synth-review"
+    },
+    {
       "id": "gleeman-pentaphonic",
       "name": "Gleeman Pentaphonic",
       "maker": "Gleeman",

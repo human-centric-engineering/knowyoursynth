@@ -55,6 +55,7 @@
     { "id": "sh-5", "order": 52, "listed": true },
     { "id": "ms-5", "order": 53, "listed": true },
     { "id": "minimoog-model-d", "order": 54, "listed": true },
-    { "id": "d-mini", "order": 55, "listed": true }
+    { "id": "d-mini", "order": 55, "listed": true },
+    { "id": "motor-synth-mkii", "order": 56, "listed": true }
   ]
 }

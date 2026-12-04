@@ -1,0 +1,50 @@
+{
+  "synth": "motor-synth-mkii",
+  "unusual": [
+    {
+      "target": "motors",
+      "text": "The oscillators are motors: eight brushless motors, four for each motor voice, one for each note. Pitch is how fast a motor spins, and its sound is read off the spinning rotor, so nothing about the tone is made by an electronic oscillator."
+    },
+    {
+      "target": "v1.wave",
+      "text": "The waves are readings of a spinning disc and a coil, not electronic waveforms. OPT SINE, OPT SAW and OPT SQ are an infrared sensor reading tracks printed on the disc, deliberately a little imperfect, so each motor sounds slightly different and a held note has a faint, slow pulse in it once a revolution. M is the coil beside the rotor’s magnets, like a tonewheel organ’s pickup: louder and brighter the faster the motor spins."
+    },
+    {
+      "target": "v1.accel",
+      "text": "A motor cannot change speed at once, so every change of pitch slides a little, even with ACCEL off. ACCEL and BRAKE stretch that into a pitch envelope: each note starts FROM an interval away and the motor speeds up (or slows down) to it, then heads TO another interval as the key is let go. In GLIDE mode they are portamento instead, quicker or slower up than down."
+    },
+    {
+      "target": "v1.from",
+      "text": "Short notes may be let go before the motor reaches their pitch. With BRAKE off they stay where they got to, a little out of tune: the manual calls it a usable detune."
+    },
+    {
+      "target": "xmod.depth",
+      "text": "CROSS MOD has one motor voice modulate the other: RING multiplies them for clangorous, inharmonic tones, FM swings Voice 1’s speed at Voice 2’s for metallic edges. Voice 2 can be turned down and still modulate: its motors keep turning."
+    },
+    {
+      "target": "filter.sel",
+      "text": "One set of filter knobs serves three filters, one for each voice: the lit V1 FILTER, V2 FILTER or DCO FILTER lamp says which one they set. The LINK buttons make the voices share their envelopes, ACCEL settings or filters."
+    },
+    {
+      "target": "pitch",
+      "text": "The four encoders change job with the display: on an envelope page they are its Attack, Decay, Sustain and Release, and elsewhere each voice’s detune."
+    }
+  ],
+  "limits": {
+    "intro": "Modelled: the two motor voices, each with four motors that play a note each, their speed following the note with inertia, ACCEL and BRAKE in TARGET and GLIDE modes with FROM, TO and CURVE, and the OPT SINE, OPT SAW, OPT SQ and M readings with each motor’s own unevenness, speed hunting and a little mechanical hiss; SCALE, VOLUME and detune per voice; DRIFT | DETUNE; CROSS MOD by RING or FM; the DCO voice with six waves, pulse width and folding, through its own filter or Voice 1’s or Voice 2’s; a filter for each voice, 24 dB low-pass, 12 dB band-pass and high-pass, with resonance to self-oscillation, drive, envelope and key tracking; amp and filter envelopes with curves and the ADSR, AD, AR, ADS and AD loop shapes; the three LINK buttons; three modulators with two destinations each; POLY and UNISON; the arpeggiator with LATCH at MASTER TEMPO.",
+    "items": [
+      {
+        "title": "What is not modelled",
+        "text": "The sequencer, motion recording, presets, the keypad, CLUTCH, the randomiser and ARP SET’s rhythm editor: the app’s keyboard and sequencer stand in. The audio input. ANALOG TONE’s tilt EQ, the DCO’s hard sync, the filters’ key-tracking glide and the 24 dB all-pass, which lets the sound through untouched here. The DADSR and ADSHR envelope shapes, whose delay and hold times the spec does not give. DUO, and a different polyphony for each voice. The modulators’ envelopes, their clocking from another modulator, the tempo or the note, their finer shaping, and destinations beyond the pitches, cutoffs, levels and the DCO’s pulse width. The DCO’s own pitch envelope. MIDI, CV and trigger inputs, the split output, SLEEP and the cooling fan."
+      },
+      {
+        "title": "Where the app’s MOTOR Synth differs",
+        "text": "On the hardware a voice’s four motors are mixed before one filter, which follows the last note played; here each note has a filter of its own. The spec places cross mod after the filters without saying how it is routed; here Voice 2’s motor modulates Voice 1’s before its filter, as the first MOTOR Synth’s manual describes Voice 2 modulating. The FM / RING choice is on the VOICES page: the spec lists a switch for it, which the photo of the panel does not show. LINK makes Voice 2 and the DCO follow Voice 1’s settings, where the hardware edits them together. The DCO routed through Voice 1’s or Voice 2’s filter takes that filter’s settings. The modulators are shared by every note."
+      },
+      {
+        "title": "The app’s readings of the spec",
+        "text": "The spec gives no motor range, inertia, disc layout, ACCEL or BRAKE times, envelope times, modulator depths or DCO wave names, so these are the app’s: an inertia of about 12 ms speeding up and 18 ms slowing down; twelve cycles of each optical track a revolution; ACCEL and BRAKE 10 ms to 10 s; envelope attack 1 ms to 10 s, decay and release 5 ms to 20 s; the filter envelope ±7 octaves; the modulators 0.02 Hz to 1 kHz, at most 12 semitones of pitch, 5 octaves of cutoff or the whole level; detune ±1,200 cents; DRIFT | DETUNE up to about a third of a semitone of wander; the DCO’s waves sine, triangle, saw, pulse, fold and noise. Resonance self-oscillates from 87 and the cutoff runs 20 Hz to 21.1 kHz, as the spec says."
+      }
+    ]
+  }
+}

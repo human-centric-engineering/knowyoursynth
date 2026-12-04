@@ -57,6 +57,7 @@ import { routing as edge } from '@/lib/app/synths/routing/edge';
 import { routing as microfreak } from '@/lib/app/synths/routing/microfreak';
 import { routing as deckardsDream } from '@/lib/app/synths/routing/deckards-dream';
 import { routing as protein } from '@/lib/app/synths/routing/protein';
+import { routing as motorSynthMkii } from '@/lib/app/synths/routing/motor-synth-mkii';
 import { routing as crema } from '@/lib/app/synths/routing/crema';
 import { routing as sh09 } from '@/lib/app/synths/routing/sh-09';
 import { routing as sh5 } from '@/lib/app/synths/routing/sh-5';
@@ -118,6 +119,7 @@ export const SYNTH_ROUTINGS: SynthRouting[] = [
   ms5,
   minimoogModelD,
   dMini,
+  motorSynthMkii,
 ];
 
 /** The routings built from their definition, by synth id. */

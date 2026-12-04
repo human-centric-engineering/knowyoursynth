@@ -69,6 +69,7 @@ import sh5 from '@/lib/app/synths/defs/sh-5';
 import ms5 from '@/lib/app/synths/defs/ms-5';
 import minimoogModelD from '@/lib/app/synths/defs/minimoog-model-d';
 import dMini from '@/lib/app/synths/defs/d-mini';
+import motorSynthMkii from '@/lib/app/synths/defs/motor-synth-mkii';
 
 /** A definition as the app holds it: always versioned. */
 export type AppSynthDef = SynthDef & { version: number };
@@ -131,6 +132,7 @@ export const SYNTH_DEFS: readonly AppSynthDef[] = [
   ms5,
   minimoogModelD,
   dMini,
+  motorSynthMkii,
 ];
 
 const byId = new Map(SYNTH_DEFS.map((d) => [d.id, d]));
