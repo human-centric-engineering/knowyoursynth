@@ -26,6 +26,9 @@
 // - `fm`: four sine operators in one of six types (`algo`: bells, keys, brass, bass, woodwind, organ), each its own
 //   algorithm, ratios and levels. TIMBRE is the FM amount (0 leaves the carriers as pure sines), SHAPE one operator's
 //   feedback; WAVE does nothing. The operators keep their own phases, so hard sync does not reach them.
+// - `additive`: one fixed wave built from `partials`, a level per harmonic (the Oxford OSCar's special and
+//   programmable waveforms; the definition works the levels out). WAVE, TIMBRE and SHAPE do nothing. It is built in
+//   `set()` when the levels change (one frame, well under a millisecond) and kept, so a return to it costs nothing.
 //
 // The MicroFreak manual says what each setting does in a line and gives no tables, curves or ranges, and its tables
 // are not published, so everything here is reasoned rather than measured: the tables, the eight partial sets, the
@@ -250,6 +253,64 @@ export function bankTable(i: number): Float32Array {
     bankBuilt[ti] = t;
   }
   return t;
+}
+
+/** Built `additive` waves by their partials, so the two oscillators and a return to a wave share one build. */
+const additiveBuilt = new Map<string, Float32Array>();
+/** At most this many kept; past it the cache starts again (a harmonic being edited makes a new wave at each step). */
+const ADDITIVE_KEEP = 48;
+
+/**
+ * One `additive` wave: harmonic h at level `partials[h − 1]` (as sine phase), each mip level by an inverse FFT of the
+ * harmonics it keeps, at the gain that puts the full-band wave at a peak of 1. A single frame: WT_LEVELS × (WT_LEN + 1).
+ */
+export function additiveTable(partials: readonly number[]): Float32Array {
+  const key = partials.join(',');
+  const had = additiveBuilt.get(key);
+  if (had) return had;
+  const stride = WT_LEN + 1;
+  const out = new Float32Array(WT_LEVELS * stride);
+  const re = new Float64Array(WT_LEN),
+    im = new Float64Array(WT_LEN);
+  const n = Math.min(WT_HARM, partials.length);
+  let gain = 0;
+  for (let l = 0; l < WT_LEVELS; l++) {
+    const hMax = Math.min(n, l === 0 ? WT_HARM : WT_LEN >> (l + 1));
+    re.fill(0);
+    im.fill(0);
+    for (let h = 1; h <= hMax; h++) {
+      const b = Number.isFinite(partials[h - 1]) ? partials[h - 1] : 0;
+      im[h] = -b / 2;
+      im[WT_LEN - h] = b / 2;
+    }
+    fft(re, im, WT_LEN, 1);
+    if (l === 0) {
+      let pk = 0;
+      for (let i = 0; i < WT_LEN; i++) pk = Math.max(pk, Math.abs(re[i]));
+      gain = pk > 1e-9 ? 1 / pk : 0;
+    }
+    const o = l * stride;
+    for (let i = 0; i < WT_LEN; i++) out[o + i] = re[i] * gain;
+    out[o + WT_LEN] = out[o];
+  }
+  if (additiveBuilt.size >= ADDITIVE_KEEP) additiveBuilt.clear();
+  additiveBuilt.set(key, out);
+  return out;
+}
+
+/** One sample of an `additive` wave at mip position `mp` and phase `ph`, crossfading its two levels. */
+function readAdditive(t: Float32Array, mp: number, ph: number): number {
+  const stride = WT_LEN + 1;
+  const x = (ph - Math.floor(ph)) * WT_LEN;
+  const i = x | 0;
+  const fr = x - i;
+  const l0 = Math.floor(mp);
+  let o = l0 * stride + i;
+  const a = t[o] + (t[o + 1] - t[o]) * fr;
+  const lf = mp - l0;
+  if (lf === 0 || l0 >= WT_LEVELS - 1) return a;
+  o += stride;
+  return a + (t[o] + (t[o + 1] - t[o]) * fr - a) * lf;
 }
 
 /**
@@ -680,6 +741,8 @@ export function createMacroOsc(sr: number): MacroOsc {
 
   /** The wave bank's table this oscillator plays (set by `set()`, never built in `step()`). */
   let bank: Float32Array | null = null;
+  /** The `additive` wave this oscillator plays (set by `set()`, never built in `step()`). */
+  let additive: Float32Array | null = null;
   /** `bank`: TIMBRE is the position in the table, SHAPE the same chorus as `wavetable`; WAVE does nothing. */
   function bankWave(inc: number, phase: number, t: number, s: number): number {
     if (!bank) return 0;
@@ -1161,6 +1224,7 @@ export function createMacroOsc(sr: number): MacroOsc {
       model = q.model;
       if (model === 'wavetable') buildWavetables();
       if (model === 'bank') bank = bankTable(q.table ?? 0);
+      if (model === 'additive') additive = q.partials ? additiveTable(q.partials) : null;
       if (model === 'fm') {
         const ty =
           FM_TYPES[Math.max(0, Math.min(FM_TYPES.length - 1, Math.round(q.algo ?? 0) || 0))];
@@ -1196,6 +1260,8 @@ export function createMacroOsc(sr: number): MacroOsc {
           return strings(inc, phase, w, t, s, wrapped);
         case 'fm':
           return fm(inc, t, s);
+        case 'additive':
+          return additive ? readAdditive(additive, mipPos(inc), phase) : 0;
       }
       return 0;
     },

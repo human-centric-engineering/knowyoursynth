@@ -536,8 +536,11 @@ function freeOscHz(ctx: Ctx, r: string): number | null {
 }
 /** Speed of whatever LFO-like thing a leaf is: the LFO itself, or a free-running slow oscillator. */
 const leafHz = (ctx: Ctx, leaf: Leaf) => freeOscHz(ctx, leaf.root) || ctx.ep.lfo.rate;
+/** The signal a leaf's `vib` carries when the LFO's `vibSrc` names one (the OSCar's INTRO), else the leaf's own root. */
+const carried = (ep: Voice, r: string): string =>
+  r === 'vib' && ep.lfo.vibSrc ? ep.lfo.vibSrc : r;
 function kindOf(ctx: Ctx, leaf: Leaf): string {
-  const r = leaf.root;
+  const r = carried(ctx.ep, leaf.root);
   if (r === 'none') return 'none';
   if (r === 'noise') return 'noise';
   const slow = freeOscHz(ctx, r);
@@ -550,7 +553,8 @@ function kindOf(ctx: Ctx, leaf: Leaf): string {
   return r === 'gate' || r === 'kbd' ? r : 'other';
 }
 const OSC_OUT_SHAPE: Record<string, string> = { saw: 'saw', pulse: 'sq', tri: 'tri', sine: 'sine' };
-const lfoShape = (ctx: Ctx, root: string): string => {
+const lfoShape = (ctx: Ctx, vroot: string): string => {
+  const root = carried(ctx.ep, vroot);
   if (root === 'lfoTri') return 'tri';
   if (root === 'lfoSq') return 'sq';
   if (root === 'lfoSine' || root === 'vib') return 'sine';
@@ -560,7 +564,7 @@ const lfoShape = (ctx: Ctx, root: string): string => {
   const mix: Record<string, number | undefined> = { ...ctx.ep.lfo.mix };
   return Object.keys(mix).sort((a, b) => (mix[b] ?? 0) - (mix[a] ?? 0))[0] || 'tri';
 };
-const unipolar = (leaf: Leaf) =>
+const unipolar = (leaf: Leaf, ep: Voice) =>
   [
     'env1',
     'env2',
@@ -577,7 +581,7 @@ const unipolar = (leaf: Leaf) =>
     'kbdHi',
     'eoc',
     'eon',
-  ].includes(leaf.root);
+  ].includes(carried(ep, leaf.root));
 
 /** "the LFO (triangle, 5.2 Hz)" – the real source with the facts that matter right now. */
 function liveSource(ctx: Ctx, leaf: Leaf): string {
@@ -598,6 +602,10 @@ function liveSource(ctx: Ctx, leaf: Leaf): string {
     return `${sigName(def, r)}, running as a slow modulation source at ${fmtHz(slow)}`;
   if (r === 'lfoTri' || r === 'lfoSq' || r === 'lfoSine' || r === 'lfoSaw')
     return `${sigName(def, r)} (${fmtHz(ep.lfo.rate)})`;
+  if (r === 'vib' && ep.lfo.vibSrc) {
+    const fade = ep.lfo.vibDelay ?? 0;
+    return `${sigName(def, r)}: ${liveSource(ctx, { ...leaf, root: ep.lfo.vibSrc })}${fade > 0.05 ? `, faded in over ${fmtTime(fade)} after each new note` : ''}`;
+  }
   if (r === 'vib')
     return `${sigName(def, r)} (a ${fmtHz(ep.lfo.rate)} sine${(ep.lfo.vibDelay ?? 0) > 0.05 ? ` that fades in over ${fmtTime(ep.lfo.vibDelay ?? 0)} after each new note` : ''})`;
   if (r.startsWith('lfo'))
@@ -672,11 +680,11 @@ function sizeText(group: string, amount: number): string {
     return a < 0.1 ? 'a small fraction of an octave' : `${r1(a)} octave${r1(a) === '1' ? '' : 's'}`;
   return `${Math.round(a * 100)}% of its range`;
 }
-function depthText(group: string, amount: number, leaf: Leaf): string {
+function depthText(group: string, amount: number, leaf: Leaf, ep: Voice): string {
   if (Math.abs(amount) < 0.0005) return 'by nothing at all until the depth is turned up';
   const size = sizeText(group, amount);
   if (leaf.root === 'kbd') return `${size} for each octave you play`;
-  if (!unipolar(leaf)) return `up to ${size} either way`;
+  if (!unipolar(leaf, ep)) return `up to ${size} either way`;
   return `${leaf.sign * Math.sign(amount || 1) < 0 ? 'down' : 'up'} by as much as ${size}`;
 }
 
@@ -1260,10 +1268,10 @@ export function explainCable(
       live: liveSource(sctx, leaf),
       target: targetName(ctx, bDest),
       plural: bDest === 'pitchAll',
-      uni: unipolar(leaf),
+      uni: unipolar(leaf, ep),
       slewed: !leaf.lagOnly && leaf.path.includes('slew'),
       size: sizeText(group, amount),
-      depth: depthText(group, amount, leaf),
+      depth: depthText(group, amount, leaf, ep),
       normal: normalSig ? sigName(def, normalSig) : '',
       // The normalled source can come back down the cable (through a summer, say): then nothing has really been replaced.
       replaced: replaced && !(normalKept && leaf.root !== normalSig),
@@ -1278,7 +1286,7 @@ export function explainCable(
           ? fmtTime(envOf(sctx.ep, leaf.root).a)
           : '',
       leaks:
-        !replaced && !leaf.gatedBy && !unipolar(leaf)
+        !replaced && !leaf.gatedBy && !unipolar(leaf, ep)
           ? ' This input adds to the loudness envelope, so the upper half of every swing also holds the amplifier part open with no key held. Unless the filter is shut at rest, the oscillators will drone between notes.'
           : '',
       gated: leaf.gatedBy ? sigName(def, leaf.gatedBy) : '',
@@ -1346,7 +1354,7 @@ export function explainCable(
         ? ' Attenuator 1 is opened by the key gate, so this only gets through while a key is held.'
         : ` Attenuator 1 is opened and closed by ${x.gated}, so this only gets through while ${x.gated} is up, and in proportion to it.`;
     const floor =
-      group === 'res' && ep.filter.res < 0.03 && (!unipolar(leaf) || leaf.sign < 0)
+      group === 'res' && ep.filter.res < 0.03 && (!unipolar(leaf, ep) || leaf.sign < 0)
         ? ' The resonance knob is at 0 and resonance cannot go below zero, so only the upward half of the swing does anything.'
         : '';
     return `${text}${floor}${gate}`;
@@ -1418,7 +1426,7 @@ export function explainCable(
     ep.filter.mode === 'lp' &&
     ep.filter.cutoff > 9000 &&
     live.length &&
-    live.every((l) => l.sign > 0 && unipolar(l))
+    live.every((l) => l.sign > 0 && unipolar(l, ep))
   )
     warnings.push(
       'The filter is already almost fully open, so pushing it further up changes very little. Lower the cutoff first.'

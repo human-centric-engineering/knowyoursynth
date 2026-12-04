@@ -981,6 +981,12 @@ function createVoice(
     s4 = 0,
     ic1 = 0,
     ic2 = 0,
+    // the second section of the dual filter (`sep`), and its two cut-offs' tans for the last cutoff worked out
+    jc1 = 0,
+    jc2 = 0,
+    sepMemoLog = NaN,
+    gLoMemo = 0,
+    gHiMemo = 0,
     fPrevIn = 0;
   // the last cutoff the filter worked out, in log hertz, and its exp and tan (t-392)
   let fcMemoLog = NaN,
@@ -2555,6 +2561,20 @@ function createVoice(
     const outs = !!p.oscOuts,
       pwSplit = !!p.pwSplit;
     const fDrive = f.drive == null ? 0.8 : f.drive;
+    // `sep` (the OSCar's dual filter): two 12 dB sections, a half of `sep` octaves either side of the cutoff
+    const fSep =
+      f.type === 'svf' && f.sep != null && f.mode !== 'morph'
+        ? f.sep < 0
+          ? 0
+          : f.sep > 4
+            ? 4
+            : f.sep
+        : -1;
+    const sepDn = fSep > 0 ? Math.pow(2, -fSep / 2) : 1,
+      sepUp = fSep > 0 ? Math.pow(2, fSep / 2) : 1;
+    const sepFirstHp = f.mode === 'hp' || f.mode === 'bp',
+      sepSecondHp = f.mode === 'hp';
+    sepMemoLog = NaN;
     const hpf = p.hpf;
     const hpEnvIdx = hpf && SI[hpf.envSrc] != null ? SI[hpf.envSrc] : SI.env1;
     const hpEnvAmt = hpf ? hpf.envAmt || 0 : 0;
@@ -2564,8 +2584,14 @@ function createVoice(
     const nzGain = nzp.gain == null ? 1 : nzp.gain;
     const vibDelay = p.lfo.vibDelay || 0,
       vibDepth = p.lfo.vibDepth == null ? 1 : p.lfo.vibDepth;
+    // `vibSrc` (the OSCar's INTRO): the vibrato carries that signal instead of the sine; an unknown name, nothing
+    const vibSrcIdx = p.lfo.vibSrc == null ? -1 : SI[p.lfo.vibSrc] == null ? -2 : SI[p.lfo.vibSrc];
     // a dual module's signals may be read by the other module's cables, which this one cannot see (see `utilOn`)
-    const lfoSineOn = dualPart || lSine !== 0 || sigRead[SI.lfoSine] === 1 || sigRead[SI.vib] === 1;
+    const lfoSineOn =
+      dualPart ||
+      lSine !== 0 ||
+      sigRead[SI.lfoSine] === 1 ||
+      (sigRead[SI.vib] === 1 && vibSrcIdx === -1);
     const trigSrc = p.trig.src || null;
     const ringAc = !!(p.ring && p.ring.ac);
     const ringAcB = !!(p.ring && p.ring.acB);
@@ -2879,7 +2905,9 @@ function createVoice(
       vibGatePrev = gate;
       if (vibT < 1e6) vibT += 1 / sr;
       S[SI.vib] =
-        sineV * vibDepth * (vibDelay <= 0.001 || vibT >= vibDelay ? 1 : vibT / vibDelay) +
+        (vibSrcIdx === -1 ? sineV : vibSrcIdx >= 0 ? S[vibSrcIdx] : 0) *
+          vibDepth *
+          (vibDelay <= 0.001 || vibT >= vibDelay ? 1 : vibT / vibDelay) +
         ev(DI.vibIn);
 
       // ── gates & envelopes ──
@@ -3471,6 +3499,54 @@ function createVoice(
               v1o = f.mode === 'hp' ? hp : f.mode === 'bp' ? bp : lp;
               v2o = f.mode2 === 'hp' ? hp : f.mode2 === 'bp' ? bp : lp;
             }
+          }
+        } else if (fSep >= 0 && !mmOn) {
+          // The OSCar's dual filter: two 12 dB sections in series, each with the resonance, the first at the lower
+          // cut-off and the second at the upper. LP and HP make both that type; BP is a high-pass into a low-pass.
+          if (fcLog !== sepMemoLog) {
+            sepMemoLog = fcLog;
+            const top = sr * 0.42;
+            let lo = fcMemo * sepDn,
+              hi = fcMemo * sepUp;
+            lo = lo < 12 ? 12 : lo > top ? top : lo;
+            hi = hi < 12 ? 12 : hi > top ? top : hi;
+            gLoMemo = Math.tan((Math.PI * lo) / (sr * 2));
+            gHiMemo = Math.tan((Math.PI * hi) / (sr * 2));
+          }
+          const kq = rr >= 1 ? -0.015 : 2 - 2 * Math.pow(rr, 0.75) * 0.995;
+          const gA = gLoMemo,
+            gB = gHiMemo;
+          const a1 = 1 / (1 + gA * (gA + kq)),
+            a2 = gA * a1,
+            a3 = gA * a2;
+          const b1 = 1 / (1 + gB * (gB + kq)),
+            b2 = gB * b1,
+            b3 = gB * b2;
+          for (let os = 0; os < 2; os++) {
+            const x = Math.tanh(
+              ((os ? fin : (fin + fPrevIn) * 0.5) + (Math.random() - 0.5) * 2e-5) * fDrive
+            );
+            let v3 = x - ic2;
+            let bp = a1 * ic1 + a2 * v3;
+            let lp = ic2 + a2 * ic1 + a3 * v3;
+            ic1 = 2 * bp - ic1;
+            ic2 = 2 * lp - ic2;
+            if (ic1 > 1.6) ic1 = 1.6;
+            else if (ic1 < -1.6) ic1 = -1.6;
+            if (ic2 > 1.6) ic2 = 1.6;
+            else if (ic2 < -1.6) ic2 = -1.6;
+            // between the sections, a soft limit that leaves the passband alone and holds a resonant peak in
+            const y = Math.tanh((sepFirstHp ? x - kq * bp - lp : lp) * 0.8) * 1.25;
+            v3 = y - jc2;
+            bp = b1 * jc1 + b2 * v3;
+            lp = jc2 + b2 * jc1 + b3 * v3;
+            jc1 = 2 * bp - jc1;
+            jc2 = 2 * lp - jc2;
+            if (jc1 > 1.6) jc1 = 1.6;
+            else if (jc1 < -1.6) jc1 = -1.6;
+            if (jc2 > 1.6) jc2 = 1.6;
+            else if (jc2 < -1.6) jc2 = -1.6;
+            if (os) v1o = v2o = (sepSecondHp ? y - kq * bp - lp : lp) * 1.25;
           }
         } else {
           const kq = rr >= 1 ? -0.015 : 2 - 2 * Math.pow(rr, 0.75) * 0.995;

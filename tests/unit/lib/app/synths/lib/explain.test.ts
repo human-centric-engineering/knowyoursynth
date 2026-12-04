@@ -1206,6 +1206,23 @@ describe('explainCable: liveSource / kindOf coverage for less common source sign
     expect(vib?.carries).toContain('the delayed vibrato');
   });
 
+  it('a vibrato carrying another signal (vibSrc, the OSCar INTRO) reads as that signal, faded in, and one-way', () => {
+    const carrying = {
+      ...def,
+      toEngine: (vv: typeof v, ctx: Parameters<typeof def.toEngine>[1]) => {
+        const ep = def.toEngine(vv, ctx);
+        return { ...ep, lfo: { ...ep.lfo, vibSrc: 'env2', vibDelay: 1.5 } };
+      },
+    };
+    const r = explainCable(carrying, 'vib.out', 'pitch.in', v, []);
+    expect(r?.carries).toContain('the delayed vibrato: ');
+    expect(r?.carries).toContain('falls to');
+    expect(r?.carries).toContain('faded in over 1.5 s after each new note');
+    expect(r?.carries).not.toContain('sine');
+    // the envelope only rises, so the depth is not "either way" as the sine's is
+    expect(r?.hear).not.toContain('either way');
+  });
+
   it('a one-way (unipolar) LFO is labelled "upwards only"', () => {
     const r = explainCable(def, 'lfouni.out', 'pitch.in', v, []);
     expect(r?.carries).toContain('upwards only');
