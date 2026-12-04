@@ -216,7 +216,7 @@ const MODES: [v: string, label: string, a: number, x: number, y: number][] = [
 knob('voice.mode', 190, 360, 62, 'd-silver', {
   kind: 'enum',
   options: MODES.map(([v, , a]) => ({ v, label: '', a })),
-  fmt: (v) => MODES.find(([m]) => m === v)?.[1].replace('\n', ' ') ?? String(v),
+  fmt: (v) => MODES.find(([m]) => m === v)?.[1].replaceAll('\n', ' ') ?? String(v),
   def: 'poly',
   label: 'MODE',
   name: 'Mode',
@@ -533,7 +533,7 @@ const fnKey = (i: number, id: string, caption: string, help: string): void =>
     face: 'ring',
     caption,
     captionSize: 17,
-    label: caption.replace('\n', ' '),
+    label: caption.replaceAll('\n', ' '),
     labelPos: 'none',
     help: `${help} ${NOT_HERE}`,
   });
