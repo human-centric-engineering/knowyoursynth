@@ -163,6 +163,9 @@ export type SynthEventHandler = (e: SynthEvent) => void;
 
 /** One oscillator's running state. */
 interface VoiceOsc {
+  /** The last pitch the oscillator's frequency was worked out for, and that frequency (t-392). */
+  hzNn: number;
+  hzMemo: number;
   phase: number;
   level: number;
   levelT: number;
@@ -751,6 +754,8 @@ function createVoice(
     fmFrom: -1,
     fmDepth: 0,
     on: false,
+    hzNn: NaN,
+    hzMemo: 0,
     tri: 0,
     shark: 0,
     saw: 0,
@@ -964,6 +969,10 @@ function createVoice(
     ic1 = 0,
     ic2 = 0,
     fPrevIn = 0;
+  // the last cutoff the filter worked out, in log hertz, and its exp and tan (t-392)
+  let fcMemoLog = NaN,
+    fcMemo = 0,
+    gMemo = 0;
   // The previous sample at the SVF's band-pass and high-pass inputs, for the oversampler's half step
   let fPrevBp = 0,
     fPrevHp = 0;
@@ -2535,6 +2544,7 @@ function createVoice(
     const nzGain = nzp.gain == null ? 1 : nzp.gain;
     const vibDelay = p.lfo.vibDelay || 0,
       vibDepth = p.lfo.vibDepth == null ? 1 : p.lfo.vibDepth;
+    const lfoSineOn = lSine !== 0 || sigRead[SI.lfoSine] === 1 || sigRead[SI.vib] === 1;
     const trigSrc = p.trig.src || null;
     const ringAc = !!(p.ring && p.ring.ac);
     const ringAcB = !!(p.ring && p.ring.acB);
@@ -2740,7 +2750,12 @@ function createVoice(
       }
 
       // ── LFO ──
-      const lfoHz = Math.min(p.lfo.rate * Math.exp(ev(DI.lfoRate) * Math.LN2), sr * 0.4);
+      // exp(0) is 1: with nothing at dest `lfoRate`, the rate as it is (t-392)
+      const lfoOct = ev(DI.lfoRate);
+      const lfoHz = Math.min(
+        lfoOct === 0 ? p.lfo.rate : p.lfo.rate * Math.exp(lfoOct * Math.LN2),
+        sr * 0.4
+      );
       lfoHzNow = lfoHz;
       const trig = ev(DI.lfoTrig);
       const oneShot = !!p.lfo.oneShot && !lCom;
@@ -2764,7 +2779,8 @@ function createVoice(
       const triV = lfoPhase < 0.5 ? 4 * lfoPhase - 1 : 3 - 4 * lfoPhase;
       const sqV = lfoPhase < 0.5 ? 1 : -1;
       const sawV = 2 * lfoPhase - 1;
-      const sineV = Math.sin(TWO_PI * lfoPhase);
+      // the sine only where something hears it: the LFO's own mix, signal `lfoSine`, or the vibrato (t-392)
+      const sineV = lfoSineOn ? Math.sin(TWO_PI * lfoPhase) : 0;
       let lfoV = triV * lTri + sawV * lSaw - sawV * lRsaw + sqV * lSq + sineV * lSine;
       if (lShOn) {
         if (lfoWrapped) lfoSh = lCom ? cycleRandom(lfoCyc[0], 0) : Math.random() * 2 - 1;
@@ -3030,7 +3046,12 @@ function createVoice(
           // the MULTI ENGINE's key tracking follows the pitch the oscillator sounds (octave, tune, bend, pitch mod), as
           // its peak noise does through `inc`, not the bare key
           oscNote[k] = nn;
-          let hz = 440 * Math.exp((nn - 69) * LN2_12);
+          // a pitch that has not moved since the last sample keeps its exp (t-392)
+          if (nn !== o.hzNn) {
+            o.hzNn = nn;
+            o.hzMemo = 440 * Math.exp((nn - 69) * LN2_12);
+          }
+          let hz = o.hzMemo;
           // linear FM (`fmLin`): the oscillator it comes from swings the frequency in hertz, at its last sample's output
           // (the outputs are written in the waveform loop below, after every frequency is set)
           if (o.fmFrom >= 0 && o.fmFrom < nOsc) {
@@ -3322,19 +3343,26 @@ function createVoice(
         S[SI.vcfHp] = fin;
 
         // ── filter (2× oversampled) ──
-        let fc = Math.exp(
+        const fcLog =
           cutLog +
-            ((envAmtOn ? f.envAmt + ev(DI.envAmt) : f.envAmt) * S[envSrcIdx] +
-              f.kbd * kbdOct +
-              ev(DI.cutoff) +
-              accCut) *
-              Math.LN2
-        );
+          ((envAmtOn ? f.envAmt + ev(DI.envAmt) : f.envAmt) * S[envSrcIdx] +
+            f.kbd * kbdOct +
+            ev(DI.cutoff) +
+            accCut) *
+            Math.LN2;
+        // a cutoff that has not moved since the last sample keeps its exp and tan (t-392)
+        if (fcLog !== fcMemoLog) {
+          fcMemoLog = fcLog;
+          fcMemo = Math.exp(fcLog);
+          const c = fcMemo < 12 ? 12 : fcMemo > sr * 0.42 ? sr * 0.42 : fcMemo;
+          gMemo = Math.tan((Math.PI * c) / (sr * 2));
+        }
+        let fc = fcMemo;
         fcNow = fc;
         fc = fc < 12 ? 12 : fc > sr * 0.42 ? sr * 0.42 : fc;
         let rr = res + ev(DI.res);
         rr = rr < 0 ? 0 : rr > 1.15 ? 1.15 : rr;
-        const g = Math.tan((Math.PI * fc) / (sr * 2));
+        const g = gMemo;
         let v1o = 0,
           v2o = 0;
         // the SVF's band-pass and high-pass inputs, read for either filter type so the previous samples stay current
