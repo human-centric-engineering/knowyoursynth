@@ -1171,9 +1171,9 @@ export interface LcdDecor extends DecorCommon {
 
 /**
  * A motor's disc seen from above through a window (the MOTOR Synth's): a metal disc with its optical tracks printed in
- * rings round the hub, lit from below. While the engine runs it turns with motor `motor` of the meter's `motors`
- * (0-based), faster the higher that motor plays, its print blurring into a grey as it speeds up the way a real one
- * does, and it glows with the motor's level. It slows to a stop once its motor does. Still in a share picture.
+ * rings round the hub, lit from below. While the engine runs it turns with motor `motor` (0-based) of the meter's
+ * `motorHz`, faster the higher that motor plays, its print blurring into a grey as it speeds up the way a real one
+ * does, and it glows with that motor's `motorLv`. It slows to a stop once its motor does. Still in a share picture.
  */
 export interface MotorDecor extends DecorCommon {
   t: 'motor';

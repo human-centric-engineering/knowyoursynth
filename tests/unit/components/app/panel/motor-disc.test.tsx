@@ -57,7 +57,7 @@ function draw(outline = false) {
     spin: () => groups[1].getAttribute('transform'),
     print: () => container.querySelector('path')!.getAttribute('opacity'),
     glow: () =>
-      container.querySelector('circle[fill^="url(#kysMotorGlow2)"]')!.getAttribute('opacity'),
+      container.querySelector('circle[fill^="url(#kysMotorGlow"]')!.getAttribute('opacity'),
   };
 }
 

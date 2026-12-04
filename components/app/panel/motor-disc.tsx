@@ -13,7 +13,7 @@
  *
  * It is drawn by rewriting two attributes on each animation frame, not by React, so a running disc costs no re-render.
  */
-import { useEffect, useRef } from 'react';
+import { useEffect, useId, useRef } from 'react';
 
 import { meterStore } from '@/components/app/synth/stores';
 import type { MotorDecor } from '@/lib/app/synths/contract';
@@ -62,6 +62,8 @@ export function MotorDisc({ d, outline }: { d: MotorDecor; outline: boolean }) {
   const glow = useRef<SVGCircleElement>(null);
   const haze = useRef<SVGCircleElement>(null);
   const r = d.r;
+  // one gradient per disc on the page, so two panels' discs never share a glow colour
+  const gid = `kysMotorGlow${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -71,7 +73,7 @@ export function MotorDisc({ d, outline }: { d: MotorDecor; outline: boolean }) {
       speed = 0,
       last = performance.now();
     const frame = (now: number): void => {
-      const dt = Math.min(0.1, (now - last) / 1000);
+      const dt = Math.max(0, Math.min(0.1, (now - last) / 1000));
       last = now;
       const m = meterStore.get();
       const hz = m.power && m.motorHz ? m.motorHz[d.motor] || 0 : 0;
@@ -92,7 +94,6 @@ export function MotorDisc({ d, outline }: { d: MotorDecor; outline: boolean }) {
   }, [d.motor]);
 
   const ink = outline ? '#111' : PRINT;
-  const gid = `kysMotorGlow${d.motor}`;
   return (
     <g transform={`translate(${d.x} ${d.y})`} pointerEvents="none">
       {!outline && (

@@ -1241,9 +1241,7 @@ function createVoice(
       }
       const rg = q.motor && q.motor.ring;
       o.ringFrom =
-        rg && rg.from !== i && rg.from >= 0 && rg.from < OSC_SI.length && rg.depth > 0
-          ? rg.from
-          : -1;
+        rg && rg.from !== i && rg.from >= 0 && rg.from < nOsc && rg.depth > 0 ? rg.from : -1;
       o.ringDepth = o.ringFrom >= 0 ? Math.min(1, rg!.depth) : 0;
       // `subLevel` (Model 15): the sub square goes straight into the mixer at this level, not into the oscillator's own output
       o.subL = q.subLevel || 0;
@@ -3901,7 +3899,7 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
         true
       );
       if (P) {
-        v.handle({ type: 'offset', unit: unitOf(k) });
+        v.handle({ type: 'offset', semi: offsetOf(k % stackOf()), unit: unitOf(k) });
         v.handle({ type: 'params', p: paramsFor(k) });
       }
       // each voice's LFOs run free of the others; a `common` one is set from the shared phase on each note
