@@ -386,6 +386,26 @@ export interface Synth {
   ) => void;
 }
 
+/** The utilities' outputs: worked out only when something reads one (`utilOn` in createVoice). */
+const UTILITY_SIGNALS = [
+  'shClk',
+  'sh',
+  'slew',
+  'att1',
+  'att2',
+  'sum1',
+  'sum2',
+  'invert',
+  'mult',
+  'hp6',
+  'inv1',
+  'inv2',
+  'esw',
+  'ring',
+  'preamp',
+  'envf',
+] as const;
+
 /** Separate waveform outputs of each oscillator (`o1saw` … `o3sine`), filled in when EngineParams `oscOuts` is on. */
 export const OSC_WAVES: string[] = ['saw', 'pulse', 'tri', 'sine'];
 const OSC_OUTS = [1, 2, 3].flatMap((n) => OSC_WAVES.map((w) => `o${n}${w}`));
@@ -664,6 +684,10 @@ function createVoice(
   let destBy: number[][] = DESTS.map(() => []);
   const normSig = new Int32Array(ND).fill(-1);
   const normAmt = new Float64Array(ND).fill(1);
+  /** Which signals a normal, cable or route reads (`compile`). */
+  const sigRead = new Uint8Array(NS);
+  /** How many cables and routes reach each dest: most have none, and `ev` then reads only the normal (t-392). */
+  const destN = new Uint8Array(ND);
   const cabled = new Uint8Array(ND);
   // The SVF's band-pass and high-pass inputs (`vcfBpIn`, `vcfHpIn`) have a source: the filter runs their states too
   let mmOn = false;
@@ -686,12 +710,22 @@ function createVoice(
   /** Whether anything reads signal `eoc` / `eon`, so they are worked out only then. */
   let eocOn = false,
     eonOn = false;
+  /**
+   * Whether anything reads the utilities' outputs (sample and hold, slew, attenuators, sums, inverters, ring, preamp,
+   * envelope follower): they take some 25 dest reads a sample, on every voice of every synth, so they run only then
+   * (t-392). Always on a dual synth's module, whose signals the other module's cables read (`link`), and with an
+   * engine of its own (Easel, Moog, Solar, Subharmonicon, DFAM), which may read them itself.
+   */
+  let utilOn = true;
+  const dualPart = part && !shared;
   // Each oscillator's own output signal and pitch destination (the fourth was added later, so they are not contiguous).
   const OSC_SI = [SI.osc1, SI.osc2, SI.osc3, SI.osc4];
   const PITCH_DI = [DI.pitch1, DI.pitch2, DI.pitch3, DI.pitch4];
 
   const ev = (d: number): number => {
-    let x = normSig[d] >= 0 ? S[normSig[d]] * normAmt[d] : 0;
+    const ns = normSig[d];
+    let x = ns >= 0 ? S[ns] * normAmt[d] : 0;
+    if (destN[d] === 0) return x;
     const src = destSrc[d];
     const amt = destAmt[d];
     const by = destBy[d];
@@ -1131,6 +1165,7 @@ function createVoice(
       destBy[DI[r.dst]].push(r.by && r.by in SI ? SI[r.by] : -1);
     }
     // a source at zero depth does not count: it would only take the filter's modes away
+    for (let d = 0; d < ND; d++) destN[d] = Math.min(255, destSrc[d].length);
     const fed = (d: number): boolean =>
       (normSig[d] >= 0 && normAmt[d] !== 0) || destAmt[d].some((a) => a !== 0);
     mmOn = fed(DI.vcfBpIn) || fed(DI.vcfHpIn);
@@ -1147,13 +1182,21 @@ function createVoice(
     if (!env2RateOn) env[1].rA = env[1].rD = 1;
     if (!env1RateOn) env[0].rA = 1;
     if (!env1DecOn && !env1RateOn) env[0].rD = 1;
-    // a signal is read when a normal, a route or a route's `by` names it
-    const reads = (si: number): boolean =>
-      normSig.includes(si) ||
-      destSrc.some((a) => a.includes(si)) ||
-      destBy.some((a) => a.includes(si));
+    // a signal is read when a normal, a route or a route's `by` names it: marked once, then looked up (t-392)
+    sigRead.fill(0);
+    for (let d = 0; d < ND; d++) {
+      if (normSig[d] >= 0) sigRead[normSig[d]] = 1;
+      for (const si of destSrc[d]) if (si >= 0 && si < NS) sigRead[si] = 1;
+      for (const si of destBy[d]) if (si >= 0) sigRead[si] = 1;
+    }
+    const reads = (si: number): boolean => sigRead[si] === 1;
     eocOn = reads(SI.eoc);
     eonOn = reads(SI.eon);
+    const p = P!;
+    utilOn =
+      dualPart ||
+      !!(p.easel || p.moog || p.solar || p.subharm || p.dfam) ||
+      UTILITY_SIGNALS.some((n) => reads(SI[n]));
   }
 
   function setParams(p: VoiceParams) {
@@ -2892,59 +2935,61 @@ function createVoice(
       }
 
       // ── utilities ──
-      let tick = false;
-      if (shLfo && !shExt) {
-        // `sh.clock: 'lfo'` (CAT): sampled on each rising edge of the LFO square, so the steps keep time with the LFO
-        tick = lfoWrapped;
-        S[SI.shClk] = sqV > 0 ? 1 : 0;
-      } else if (shExt) {
-        const c = ev(DI.shClock);
-        tick = c > 0.5 && shClkPrev <= 0.5;
-        shClkPrev = c;
-        S[SI.shClk] = c > 0.5 ? 1 : 0;
-      } else {
-        shPhase += (sh.rate || 5) / sr;
-        if (shPhase >= 1) {
-          shPhase -= 1;
-          tick = true;
+      if (utilOn) {
+        let tick = false;
+        if (shLfo && !shExt) {
+          // `sh.clock: 'lfo'` (CAT): sampled on each rising edge of the LFO square, so the steps keep time with the LFO
+          tick = lfoWrapped;
+          S[SI.shClk] = sqV > 0 ? 1 : 0;
+        } else if (shExt) {
+          const c = ev(DI.shClock);
+          tick = c > 0.5 && shClkPrev <= 0.5;
+          shClkPrev = c;
+          S[SI.shClk] = c > 0.5 ? 1 : 0;
+        } else {
+          shPhase += (sh.rate || 5) / sr;
+          if (shPhase >= 1) {
+            shPhase -= 1;
+            tick = true;
+          }
+          S[SI.shClk] = shPhase < 0.5 ? 1 : 0;
         }
-        S[SI.shClk] = shPhase < 0.5 ? 1 : 0;
+        if (tick) shHeld = ev(DI.shIn);
+        shOut += (shHeld - shOut) * shGlideC;
+        S[SI.sh] = shOut;
+        slewOut += (ev(DI.slewIn) - slewOut) * slewC;
+        S[SI.slew] = slewOut;
+        S[SI.att2] = ev(DI.att2In) * att[1];
+        S[SI.att1] =
+          ev(DI.att1In) * att[0] * (att1CvOn ? Math.max(0, Math.min(1.5, ev(DI.att1CV))) : 1);
+        S[SI.sum1] = ev(DI.sum1A) + ev(DI.sum1B);
+        S[SI.sum2] = ev(DI.sum2A) + ev(DI.sum2B);
+        S[SI.invert] = -ev(DI.invertIn);
+        S[SI.mult] = ev(DI.multIn);
+        if (hp6C) {
+          const hx = ev(DI.hp6In);
+          hp6Lp += (hx - hp6Lp) * hp6C;
+          S[SI.hp6] = hx - hp6Lp;
+        }
+        S[SI.inv1] = -(ev(DI.inv1In) + ev(DI.inv1A) + ev(DI.inv1B));
+        S[SI.inv2] = -(ev(DI.inv2In) + ev(DI.inv2A));
+        S[SI.esw] = S[SI.shClk] > 0.5 ? ev(DI.eswA) : ev(DI.eswB);
+        let ra = ev(DI.ringA);
+        if (ringAc) {
+          ringHp += (ra - ringHp) * ringHpC;
+          ra -= ringHp;
+        }
+        let rb = ev(DI.ringB);
+        if (ringAcB) {
+          ringHpB += (rb - ringHpB) * ringHpC;
+          rb -= ringHpB;
+        }
+        S[SI.ring] = ra * rb;
+        S[SI.preamp] = preGain > 0 ? Math.tanh(ev(DI.preampIn) * preGain) : 0;
+        const efIn = Math.abs(ev(DI.envfIn)) * efSens;
+        efLevel += (efIn - efLevel) * (efIn > efLevel ? efAtt : efRel);
+        S[SI.envf] = efLevel * 1.5 > 1.5 ? 1.5 : efLevel * 1.5;
       }
-      if (tick) shHeld = ev(DI.shIn);
-      shOut += (shHeld - shOut) * shGlideC;
-      S[SI.sh] = shOut;
-      slewOut += (ev(DI.slewIn) - slewOut) * slewC;
-      S[SI.slew] = slewOut;
-      S[SI.att2] = ev(DI.att2In) * att[1];
-      S[SI.att1] =
-        ev(DI.att1In) * att[0] * (att1CvOn ? Math.max(0, Math.min(1.5, ev(DI.att1CV))) : 1);
-      S[SI.sum1] = ev(DI.sum1A) + ev(DI.sum1B);
-      S[SI.sum2] = ev(DI.sum2A) + ev(DI.sum2B);
-      S[SI.invert] = -ev(DI.invertIn);
-      S[SI.mult] = ev(DI.multIn);
-      if (hp6C) {
-        const hx = ev(DI.hp6In);
-        hp6Lp += (hx - hp6Lp) * hp6C;
-        S[SI.hp6] = hx - hp6Lp;
-      }
-      S[SI.inv1] = -(ev(DI.inv1In) + ev(DI.inv1A) + ev(DI.inv1B));
-      S[SI.inv2] = -(ev(DI.inv2In) + ev(DI.inv2A));
-      S[SI.esw] = S[SI.shClk] > 0.5 ? ev(DI.eswA) : ev(DI.eswB);
-      let ra = ev(DI.ringA);
-      if (ringAc) {
-        ringHp += (ra - ringHp) * ringHpC;
-        ra -= ringHp;
-      }
-      let rb = ev(DI.ringB);
-      if (ringAcB) {
-        ringHpB += (rb - ringHpB) * ringHpC;
-        rb -= ringHpB;
-      }
-      S[SI.ring] = ra * rb;
-      S[SI.preamp] = preGain > 0 ? Math.tanh(ev(DI.preampIn) * preGain) : 0;
-      const efIn = Math.abs(ev(DI.envfIn)) * efSens;
-      efLevel += (efIn - efLevel) * (efIn > efLevel ? efAtt : efRel);
-      S[SI.envf] = efLevel * 1.5 > 1.5 ? 1.5 : efLevel * 1.5;
 
       // The Easel has its own sound path, in place of everything from here to the reverb.
       core: {
