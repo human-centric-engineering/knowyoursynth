@@ -214,13 +214,18 @@ export const SOUNDS: SoundSpec[] = [
         listen: 'chords that swell in and hang after you let go.',
       },
       {
+        title: 'Link the filters, darker',
+        module: 'filter',
+        why: 'FILTER LINK on, on the VOICES page, so Voice 2’s filter follows Voice 1’s, and CUTOFF down for both.',
+        set: { 'ui.page': 'voices', 'link.filter': 'on', 'v1.cutoff': 1600 },
+        listen: 'a darker pad.',
+      },
+      {
         title: 'A slow sweep',
         module: 'lfo',
-        why: 'Both filters linked and darker, and Modulator 2, whose destination A is ALL CUTOFF, sweeping them slowly on its MOD 2 page.',
+        why: 'Modulator 2, whose destination A is ALL CUTOFF, sweeping both filters slowly on its MOD 2 page.',
         set: {
           'ui.page': 'mod2',
-          'link.filter': 'on',
-          'v1.cutoff': 1600,
           'mod2.rate': 0.15,
           'mod2.depth_a': 30,
         },
@@ -262,9 +267,10 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Every motor on one note',
         module: 'mode',
-        why: 'KEYS on UNISON, on the VOICES page. Voice 2 joins at 16′, an octave down, with a little drift to spread the motors.',
+        why: 'KEYS on UNISON, on the VOICES page, and FILTER LINK on there too, so Voice 2’s filter follows Voice 1’s. Voice 2 joins at 16′, an octave down, with a little drift to spread the motors.',
         set: {
           'kbd.poly': 'unison',
+          'link.filter': 'on',
           'v1.scale': "16'",
           'v2.scale': "16'",
           'v2.vol': 70,
@@ -294,9 +300,8 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Pluck it',
         module: 'filter',
-        why: 'A low cutoff opened by the filter envelope on each note, with a short decay, on the V1 FILTER ENV page; FILTER LINK so Voice 2’s filter does the same.',
+        why: 'A low cutoff opened by the filter envelope on each note, with a short decay, on the V1 FILTER ENV page. FILTER LINK has Voice 2’s filter do the same.',
         set: {
-          'link.filter': 'on',
           'v1.cutoff': 300,
           'v1.resonance': 30,
           'v1.env_amt': 60,
@@ -318,9 +323,9 @@ export const SOUNDS: SoundSpec[] = [
         hear: 'Lazy slides downwards that blur the line.',
       },
       {
-        id: 'kbd.poly',
-        try: 'Turn KEYS to POLY',
-        hear: 'Each note on its own motor, sliding from wherever that motor last stopped.',
+        id: 'v1.resonance',
+        try: 'Turn RESONANCE to 70',
+        hear: 'A squelchier bass, the filter ringing as each note slides.',
       },
     ],
   },

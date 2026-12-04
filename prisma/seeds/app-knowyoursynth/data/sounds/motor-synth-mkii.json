@@ -274,13 +274,21 @@
           }
         },
         {
+          "title": "Link the filters, darker",
+          "module": "filter",
+          "why": "FILTER LINK on, on the VOICES page, so Voice 2’s filter follows Voice 1’s, and CUTOFF down for both.\n- MENU VOICES\n- FILTER LINK ON\n- V1 CUTOFF 1600 · 1.6 kHz\n- Listen for: a darker pad.",
+          "set": {
+            "ui.page": "voices",
+            "link.filter": "on",
+            "v1.cutoff": 1600
+          }
+        },
+        {
           "title": "A slow sweep",
           "module": "lfo",
-          "why": "Both filters linked and darker, and Modulator 2, whose destination A is ALL CUTOFF, sweeping them slowly on its MOD 2 page.\n- MENU MOD 2\n- FILTER LINK ON\n- V1 CUTOFF 1600 · 1.6 kHz\n- MOD 2 RATE 0.15 · 0.15 Hz\n- MOD 2 DEPTH A +30\n- Listen for: the pad slowly opening and closing.",
+          "why": "Modulator 2, whose destination A is ALL CUTOFF, sweeping both filters slowly on its MOD 2 page.\n- MENU MOD 2\n- MOD 2 RATE 0.15 · 0.15 Hz\n- MOD 2 DEPTH A +30\n- Listen for: the pad slowly opening and closing.",
           "set": {
             "ui.page": "mod2",
-            "link.filter": "on",
-            "v1.cutoff": 1600,
             "mod2.rate": 0.15,
             "mod2.depth_a": 30
           }
@@ -328,9 +336,10 @@
         {
           "title": "Every motor on one note",
           "module": "mode",
-          "why": "KEYS on UNISON, on the VOICES page. Voice 2 joins at 16′, an octave down, with a little drift to spread the motors.\n- Polyphony UNISON\n- V1 SCALE 16'\n- V2 SCALE 16'\n- V2 VOLUME 70\n- DRIFT | DETUNE 20\n- Listen for: a thick, low note from all eight motors.",
+          "why": "KEYS on UNISON, on the VOICES page, and FILTER LINK on there too, so Voice 2’s filter follows Voice 1’s. Voice 2 joins at 16′, an octave down, with a little drift to spread the motors.\n- Polyphony UNISON\n- FILTER LINK ON\n- V1 SCALE 16'\n- V2 SCALE 16'\n- V2 VOLUME 70\n- DRIFT | DETUNE 20\n- Listen for: a thick, low note from all eight motors.",
           "set": {
             "kbd.poly": "unison",
+            "link.filter": "on",
             "v1.scale": "16'",
             "v2.scale": "16'",
             "v2.vol": 70,
@@ -360,9 +369,8 @@
         {
           "title": "Pluck it",
           "module": "filter",
-          "why": "A low cutoff opened by the filter envelope on each note, with a short decay, on the V1 FILTER ENV page; FILTER LINK so Voice 2’s filter does the same.\n- MENU V1 FILTER ENV\n- FILTER LINK ON\n- V1 CUTOFF 300 · 300 Hz\n- V1 RESONANCE 30\n- V1 FILTER ENV AMOUNT +60\n- V1 FILTER ENV DECAY 30 · 60 ms\n- Listen for: a round, plucked bass that slides.",
+          "why": "A low cutoff opened by the filter envelope on each note, with a short decay, on the V1 FILTER ENV page. FILTER LINK has Voice 2’s filter do the same.\n- MENU V1 FILTER ENV\n- V1 CUTOFF 300 · 300 Hz\n- V1 RESONANCE 30\n- V1 FILTER ENV AMOUNT +60\n- V1 FILTER ENV DECAY 30 · 60 ms\n- Listen for: a round, plucked bass that slides.",
           "set": {
-            "link.filter": "on",
             "v1.cutoff": 300,
             "v1.resonance": 30,
             "v1.env_amt": 60,
@@ -383,9 +391,9 @@
           "hear": "Lazy slides downwards that blur the line."
         },
         {
-          "id": "kbd.poly",
-          "try": "Turn KEYS to POLY",
-          "hear": "Each note on its own motor, sliding from wherever that motor last stopped."
+          "id": "v1.resonance",
+          "try": "Turn RESONANCE to 70",
+          "hear": "A squelchier bass, the filter ringing as each note slides."
         }
       ]
     },

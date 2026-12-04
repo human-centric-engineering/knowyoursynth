@@ -325,6 +325,12 @@ describe('the modulators', () => {
       'mod1.depth_a': 50,
     });
     expect(routes(bypassed.layer2!.routes, 'lfo')).toEqual([]);
+    // FILTER LINK: Voice 2 and the DCO play Voice 1's filter, and hear its cutoff modulation, not their own
+    const linked = run({ 'link.filter': 'on', ...v1Cut });
+    expect(routes(linked.layer!.routes, 'lfo')).toEqual([{ src: 'lfo', dst: 'cutoff', amt: 2.5 }]);
+    expect(routes(linked.layer2!.routes, 'lfo')).toEqual([{ src: 'lfo', dst: 'cutoff', amt: 2.5 }]);
+    const own2 = run({ 'link.filter': 'on', 'mod1.dest_a': 'v2_cutoff', 'mod1.depth_a': 50 });
+    expect(routes(own2.layer!.routes, 'lfo')).toEqual([]);
   });
 
   it('send nothing at the centre or with no destination', () => {
