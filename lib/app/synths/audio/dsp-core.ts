@@ -163,6 +163,9 @@ export type SynthEventHandler = (e: SynthEvent) => void;
 
 /** One oscillator's running state. */
 interface VoiceOsc {
+  /** The last pitch the oscillator's frequency was worked out for, and that frequency (t-392). */
+  hzNn: number;
+  hzMemo: number;
   phase: number;
   level: number;
   levelT: number;
@@ -385,6 +388,39 @@ export interface Synth {
     backR?: Float32Array
   ) => void;
 }
+
+/** The dests a voice reads after its VCA: a route into one is heard however far down the VCA is (`silentLayer`). */
+const POST_VCA_DESTS = new Set<string>([
+  'delayIn',
+  'delayTime',
+  'dryIn',
+  'out1In',
+  'out1Lvl',
+  'out2In',
+  'out2Lvl',
+  'revIn',
+  'revMix',
+]);
+
+/** The utilities' outputs: worked out only when something reads one (`utilOn` in createVoice). */
+const UTILITY_SIGNALS = [
+  'shClk',
+  'sh',
+  'slew',
+  'att1',
+  'att2',
+  'sum1',
+  'sum2',
+  'invert',
+  'mult',
+  'hp6',
+  'inv1',
+  'inv2',
+  'esw',
+  'ring',
+  'preamp',
+  'envf',
+] as const;
 
 /** Separate waveform outputs of each oscillator (`o1saw` … `o3sine`), filled in when EngineParams `oscOuts` is on. */
 export const OSC_WAVES: string[] = ['saw', 'pulse', 'tri', 'sine'];
@@ -664,6 +700,10 @@ function createVoice(
   let destBy: number[][] = DESTS.map(() => []);
   const normSig = new Int32Array(ND).fill(-1);
   const normAmt = new Float64Array(ND).fill(1);
+  /** Which signals a normal, cable or route reads (`compile`). */
+  const sigRead = new Uint8Array(NS);
+  /** How many cables and routes reach each dest: most have none, and `ev` then reads only the normal (t-392). */
+  const destN = new Uint8Array(ND);
   const cabled = new Uint8Array(ND);
   // The SVF's band-pass and high-pass inputs (`vcfBpIn`, `vcfHpIn`) have a source: the filter runs their states too
   let mmOn = false;
@@ -686,12 +726,22 @@ function createVoice(
   /** Whether anything reads signal `eoc` / `eon`, so they are worked out only then. */
   let eocOn = false,
     eonOn = false;
+  /**
+   * Whether anything reads the utilities' outputs (sample and hold, slew, attenuators, sums, inverters, ring, preamp,
+   * envelope follower): they take some 25 dest reads a sample, on every voice of every synth, so they run only then
+   * (t-392). Always on a dual synth's module, whose signals the other module's cables read (`link`), and with an
+   * engine of its own (Easel, Moog, Solar, Subharmonicon, DFAM), which may read them itself.
+   */
+  let utilOn = true;
+  const dualPart = part && !shared;
   // Each oscillator's own output signal and pitch destination (the fourth was added later, so they are not contiguous).
   const OSC_SI = [SI.osc1, SI.osc2, SI.osc3, SI.osc4];
   const PITCH_DI = [DI.pitch1, DI.pitch2, DI.pitch3, DI.pitch4];
 
   const ev = (d: number): number => {
-    let x = normSig[d] >= 0 ? S[normSig[d]] * normAmt[d] : 0;
+    const ns = normSig[d];
+    let x = ns >= 0 ? S[ns] * normAmt[d] : 0;
+    if (destN[d] === 0) return x;
     const src = destSrc[d];
     const amt = destAmt[d];
     const by = destBy[d];
@@ -717,6 +767,8 @@ function createVoice(
     fmFrom: -1,
     fmDepth: 0,
     on: false,
+    hzNn: NaN,
+    hzMemo: 0,
     tri: 0,
     shark: 0,
     saw: 0,
@@ -930,6 +982,10 @@ function createVoice(
     ic1 = 0,
     ic2 = 0,
     fPrevIn = 0;
+  // the last cutoff the filter worked out, in log hertz, and its exp and tan (t-392)
+  let fcMemoLog = NaN,
+    fcMemo = 0,
+    gMemo = 0;
   // The previous sample at the SVF's band-pass and high-pass inputs, for the oversampler's half step
   let fPrevBp = 0,
     fPrevHp = 0;
@@ -1131,6 +1187,7 @@ function createVoice(
       destBy[DI[r.dst]].push(r.by && r.by in SI ? SI[r.by] : -1);
     }
     // a source at zero depth does not count: it would only take the filter's modes away
+    for (let d = 0; d < ND; d++) destN[d] = Math.min(255, destSrc[d].length);
     const fed = (d: number): boolean =>
       (normSig[d] >= 0 && normAmt[d] !== 0) || destAmt[d].some((a) => a !== 0);
     mmOn = fed(DI.vcfBpIn) || fed(DI.vcfHpIn);
@@ -1147,13 +1204,28 @@ function createVoice(
     if (!env2RateOn) env[1].rA = env[1].rD = 1;
     if (!env1RateOn) env[0].rA = 1;
     if (!env1DecOn && !env1RateOn) env[0].rD = 1;
-    // a signal is read when a normal, a route or a route's `by` names it
-    const reads = (si: number): boolean =>
-      normSig.includes(si) ||
-      destSrc.some((a) => a.includes(si)) ||
-      destBy.some((a) => a.includes(si));
+    // a signal is read when a normal, a route or a route's `by` names it: marked once, then looked up (t-392)
+    sigRead.fill(0);
+    for (let d = 0; d < ND; d++) {
+      if (normSig[d] >= 0) sigRead[normSig[d]] = 1;
+      for (const si of destSrc[d]) if (si >= 0 && si < NS) sigRead[si] = 1;
+      for (const si of destBy[d]) if (si >= 0) sigRead[si] = 1;
+    }
+    const reads = (si: number): boolean => sigRead[si] === 1;
     eocOn = reads(SI.eoc);
     eonOn = reads(SI.eon);
+    const p = P!;
+    const wasUtil = utilOn;
+    utilOn =
+      dualPart ||
+      !!(p.easel || p.moog || p.solar || p.subharm || p.dfam) ||
+      UTILITY_SIGNALS.some((n) => reads(SI[n]));
+    // read again after a time unread: they start from rest, as on a new voice, not from where they stopped
+    if (utilOn && !wasUtil) {
+      shPhase = shHeld = shOut = shClkPrev = slewOut = hp6Lp = 0;
+      ringHp = ringHpB = efLevel = 0;
+      for (const n of UTILITY_SIGNALS) S[SI[n]] = 0;
+    }
   }
 
   function setParams(p: VoiceParams) {
@@ -2492,6 +2564,8 @@ function createVoice(
     const nzGain = nzp.gain == null ? 1 : nzp.gain;
     const vibDelay = p.lfo.vibDelay || 0,
       vibDepth = p.lfo.vibDepth == null ? 1 : p.lfo.vibDepth;
+    // a dual module's signals may be read by the other module's cables, which this one cannot see (see `utilOn`)
+    const lfoSineOn = dualPart || lSine !== 0 || sigRead[SI.lfoSine] === 1 || sigRead[SI.vib] === 1;
     const trigSrc = p.trig.src || null;
     const ringAc = !!(p.ring && p.ring.ac);
     const ringAcB = !!(p.ring && p.ring.acB);
@@ -2697,7 +2771,12 @@ function createVoice(
       }
 
       // ── LFO ──
-      const lfoHz = Math.min(p.lfo.rate * Math.exp(ev(DI.lfoRate) * Math.LN2), sr * 0.4);
+      // exp(0) is 1: with nothing at dest `lfoRate`, the rate as it is (t-392)
+      const lfoOct = ev(DI.lfoRate);
+      const lfoHz = Math.min(
+        lfoOct === 0 ? p.lfo.rate : p.lfo.rate * Math.exp(lfoOct * Math.LN2),
+        sr * 0.4
+      );
       lfoHzNow = lfoHz;
       const trig = ev(DI.lfoTrig);
       const oneShot = !!p.lfo.oneShot && !lCom;
@@ -2721,7 +2800,8 @@ function createVoice(
       const triV = lfoPhase < 0.5 ? 4 * lfoPhase - 1 : 3 - 4 * lfoPhase;
       const sqV = lfoPhase < 0.5 ? 1 : -1;
       const sawV = 2 * lfoPhase - 1;
-      const sineV = Math.sin(TWO_PI * lfoPhase);
+      // the sine only where something hears it: the LFO's own mix, signal `lfoSine`, or the vibrato (t-392)
+      const sineV = lfoSineOn ? Math.sin(TWO_PI * lfoPhase) : 0;
       let lfoV = triV * lTri + sawV * lSaw - sawV * lRsaw + sqV * lSq + sineV * lSine;
       if (lShOn) {
         if (lfoWrapped) lfoSh = lCom ? cycleRandom(lfoCyc[0], 0) : Math.random() * 2 - 1;
@@ -2892,59 +2972,61 @@ function createVoice(
       }
 
       // ── utilities ──
-      let tick = false;
-      if (shLfo && !shExt) {
-        // `sh.clock: 'lfo'` (CAT): sampled on each rising edge of the LFO square, so the steps keep time with the LFO
-        tick = lfoWrapped;
-        S[SI.shClk] = sqV > 0 ? 1 : 0;
-      } else if (shExt) {
-        const c = ev(DI.shClock);
-        tick = c > 0.5 && shClkPrev <= 0.5;
-        shClkPrev = c;
-        S[SI.shClk] = c > 0.5 ? 1 : 0;
-      } else {
-        shPhase += (sh.rate || 5) / sr;
-        if (shPhase >= 1) {
-          shPhase -= 1;
-          tick = true;
+      if (utilOn) {
+        let tick = false;
+        if (shLfo && !shExt) {
+          // `sh.clock: 'lfo'` (CAT): sampled on each rising edge of the LFO square, so the steps keep time with the LFO
+          tick = lfoWrapped;
+          S[SI.shClk] = sqV > 0 ? 1 : 0;
+        } else if (shExt) {
+          const c = ev(DI.shClock);
+          tick = c > 0.5 && shClkPrev <= 0.5;
+          shClkPrev = c;
+          S[SI.shClk] = c > 0.5 ? 1 : 0;
+        } else {
+          shPhase += (sh.rate || 5) / sr;
+          if (shPhase >= 1) {
+            shPhase -= 1;
+            tick = true;
+          }
+          S[SI.shClk] = shPhase < 0.5 ? 1 : 0;
         }
-        S[SI.shClk] = shPhase < 0.5 ? 1 : 0;
+        if (tick) shHeld = ev(DI.shIn);
+        shOut += (shHeld - shOut) * shGlideC;
+        S[SI.sh] = shOut;
+        slewOut += (ev(DI.slewIn) - slewOut) * slewC;
+        S[SI.slew] = slewOut;
+        S[SI.att2] = ev(DI.att2In) * att[1];
+        S[SI.att1] =
+          ev(DI.att1In) * att[0] * (att1CvOn ? Math.max(0, Math.min(1.5, ev(DI.att1CV))) : 1);
+        S[SI.sum1] = ev(DI.sum1A) + ev(DI.sum1B);
+        S[SI.sum2] = ev(DI.sum2A) + ev(DI.sum2B);
+        S[SI.invert] = -ev(DI.invertIn);
+        S[SI.mult] = ev(DI.multIn);
+        if (hp6C) {
+          const hx = ev(DI.hp6In);
+          hp6Lp += (hx - hp6Lp) * hp6C;
+          S[SI.hp6] = hx - hp6Lp;
+        }
+        S[SI.inv1] = -(ev(DI.inv1In) + ev(DI.inv1A) + ev(DI.inv1B));
+        S[SI.inv2] = -(ev(DI.inv2In) + ev(DI.inv2A));
+        S[SI.esw] = S[SI.shClk] > 0.5 ? ev(DI.eswA) : ev(DI.eswB);
+        let ra = ev(DI.ringA);
+        if (ringAc) {
+          ringHp += (ra - ringHp) * ringHpC;
+          ra -= ringHp;
+        }
+        let rb = ev(DI.ringB);
+        if (ringAcB) {
+          ringHpB += (rb - ringHpB) * ringHpC;
+          rb -= ringHpB;
+        }
+        S[SI.ring] = ra * rb;
+        S[SI.preamp] = preGain > 0 ? Math.tanh(ev(DI.preampIn) * preGain) : 0;
+        const efIn = Math.abs(ev(DI.envfIn)) * efSens;
+        efLevel += (efIn - efLevel) * (efIn > efLevel ? efAtt : efRel);
+        S[SI.envf] = efLevel * 1.5 > 1.5 ? 1.5 : efLevel * 1.5;
       }
-      if (tick) shHeld = ev(DI.shIn);
-      shOut += (shHeld - shOut) * shGlideC;
-      S[SI.sh] = shOut;
-      slewOut += (ev(DI.slewIn) - slewOut) * slewC;
-      S[SI.slew] = slewOut;
-      S[SI.att2] = ev(DI.att2In) * att[1];
-      S[SI.att1] =
-        ev(DI.att1In) * att[0] * (att1CvOn ? Math.max(0, Math.min(1.5, ev(DI.att1CV))) : 1);
-      S[SI.sum1] = ev(DI.sum1A) + ev(DI.sum1B);
-      S[SI.sum2] = ev(DI.sum2A) + ev(DI.sum2B);
-      S[SI.invert] = -ev(DI.invertIn);
-      S[SI.mult] = ev(DI.multIn);
-      if (hp6C) {
-        const hx = ev(DI.hp6In);
-        hp6Lp += (hx - hp6Lp) * hp6C;
-        S[SI.hp6] = hx - hp6Lp;
-      }
-      S[SI.inv1] = -(ev(DI.inv1In) + ev(DI.inv1A) + ev(DI.inv1B));
-      S[SI.inv2] = -(ev(DI.inv2In) + ev(DI.inv2A));
-      S[SI.esw] = S[SI.shClk] > 0.5 ? ev(DI.eswA) : ev(DI.eswB);
-      let ra = ev(DI.ringA);
-      if (ringAc) {
-        ringHp += (ra - ringHp) * ringHpC;
-        ra -= ringHp;
-      }
-      let rb = ev(DI.ringB);
-      if (ringAcB) {
-        ringHpB += (rb - ringHpB) * ringHpC;
-        rb -= ringHpB;
-      }
-      S[SI.ring] = ra * rb;
-      S[SI.preamp] = preGain > 0 ? Math.tanh(ev(DI.preampIn) * preGain) : 0;
-      const efIn = Math.abs(ev(DI.envfIn)) * efSens;
-      efLevel += (efIn - efLevel) * (efIn > efLevel ? efAtt : efRel);
-      S[SI.envf] = efLevel * 1.5 > 1.5 ? 1.5 : efLevel * 1.5;
 
       // The Easel has its own sound path, in place of everything from here to the reverb.
       core: {
@@ -2985,7 +3067,12 @@ function createVoice(
           // the MULTI ENGINE's key tracking follows the pitch the oscillator sounds (octave, tune, bend, pitch mod), as
           // its peak noise does through `inc`, not the bare key
           oscNote[k] = nn;
-          let hz = 440 * Math.exp((nn - 69) * LN2_12);
+          // a pitch that has not moved since the last sample keeps its exp (t-392)
+          if (nn !== o.hzNn) {
+            o.hzNn = nn;
+            o.hzMemo = 440 * Math.exp((nn - 69) * LN2_12);
+          }
+          let hz = o.hzMemo;
           // linear FM (`fmLin`): the oscillator it comes from swings the frequency in hertz, at its last sample's output
           // (the outputs are written in the waveform loop below, after every frequency is set)
           if (o.fmFrom >= 0 && o.fmFrom < nOsc) {
@@ -3277,19 +3364,26 @@ function createVoice(
         S[SI.vcfHp] = fin;
 
         // ── filter (2× oversampled) ──
-        let fc = Math.exp(
+        const fcLog =
           cutLog +
-            ((envAmtOn ? f.envAmt + ev(DI.envAmt) : f.envAmt) * S[envSrcIdx] +
-              f.kbd * kbdOct +
-              ev(DI.cutoff) +
-              accCut) *
-              Math.LN2
-        );
+          ((envAmtOn ? f.envAmt + ev(DI.envAmt) : f.envAmt) * S[envSrcIdx] +
+            f.kbd * kbdOct +
+            ev(DI.cutoff) +
+            accCut) *
+            Math.LN2;
+        // a cutoff that has not moved since the last sample keeps its exp and tan (t-392)
+        if (fcLog !== fcMemoLog) {
+          fcMemoLog = fcLog;
+          fcMemo = Math.exp(fcLog);
+          const c = fcMemo < 12 ? 12 : fcMemo > sr * 0.42 ? sr * 0.42 : fcMemo;
+          gMemo = Math.tan((Math.PI * c) / (sr * 2));
+        }
+        let fc = fcMemo;
         fcNow = fc;
         fc = fc < 12 ? 12 : fc > sr * 0.42 ? sr * 0.42 : fc;
         let rr = res + ev(DI.res);
         rr = rr < 0 ? 0 : rr > 1.15 ? 1.15 : rr;
-        const g = Math.tan((Math.PI * fc) / (sr * 2));
+        const g = gMemo;
         let v1o = 0,
           v2o = 0;
         // the SVF's band-pass and high-pass inputs, read for either filter type so the previous samples stay current
@@ -3926,6 +4020,30 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
     return layer2P && i % blockOf() >= stackOf() * 2 ? layer2P : layerP;
   };
   /**
+   * The layers turned right down (t-392): their voices are not run. A layer's sound leaves its voice through the VCA,
+   * scaled by `vca.gain`; at 0 it adds nothing, and running it costs a whole voice per note (the MOTOR Synth's Voice 2
+   * and DCO, down in most of its sounds). Only where nothing can be heard round the VCA: no delay or reverb after it to
+   * ring on, no cables or normals, no route into a dest after it, no output amps (which take the filter itself) and
+   * no sound path of its own that bypasses it. Turned down, its voices are let go at once (a panic), so none is left
+   * holding a note it never finishes; turned up, they play from the next note. Index 0 is the top-level settings,
+   * which always run.
+   */
+  const silentLayer = [false, false, false];
+  const wasSilent = [false, false, false];
+  const silent = (q: VoiceParams | null): boolean =>
+    !!q &&
+    q.vca.gain === 0 &&
+    !q.delay &&
+    !q.rev &&
+    !(q.cables && q.cables.length) &&
+    !q.normals &&
+    !q.outAmps &&
+    !(q.easel || q.moog || q.solar || q.subharm || q.dfam) &&
+    !(q.routes || []).some((r) => POST_VCA_DESTS.has(r.dst));
+  /** Which settings voice `i` plays: 0 the top level, 1 the layer, 2 the third layer. */
+  const stackIndex = (i: number): number =>
+    !layerP || firstStack(i) ? 0 : layer2P && i % blockOf() >= stackOf() * 2 ? 2 : 1;
+  /**
    * Which motor voice `i` is (`OscParams.motor`): the voices of each stack in turn, numbered across the notes, the
    * layer's after the first setting's, so a four-note MOTOR Synth's voices are its eight motors and its DCO.
    */
@@ -3941,24 +4059,28 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
     const st = stackOf();
     return Math.floor(i / (st * stacksOf())) * st + (i % st);
   };
+  /** A new voice for slot `k`, set up as the voice there would be. */
+  function makeVoice(k: number): Voice {
+    const v = createVoice(
+      sr,
+      (e) => {
+        if (e.type === 'meter') meters[k] = e;
+      },
+      true,
+      true
+    );
+    if (P) {
+      v.handle({ type: 'offset', semi: offsetOf(k % stackOf()), unit: unitOf(k) });
+      v.handle({ type: 'params', p: paramsFor(k) });
+    }
+    // each voice's LFOs run free of the others; a `common` one is set from the shared phase on each note
+    v.handle({ type: 'phase', lfo: Math.random(), lfo2: Math.random() });
+    return v;
+  }
   function voice(i: number) {
     while (voices.length <= i) {
       const k = voices.length;
-      const v = createVoice(
-        sr,
-        (e) => {
-          if (e.type === 'meter') meters[k] = e;
-        },
-        true,
-        true
-      );
-      if (P) {
-        v.handle({ type: 'offset', semi: offsetOf(k % stackOf()), unit: unitOf(k) });
-        v.handle({ type: 'params', p: paramsFor(k) });
-      }
-      // each voice's LFOs run free of the others; a `common` one is set from the shared phase on each note
-      v.handle({ type: 'phase', lfo: Math.random(), lfo2: Math.random() });
-      voices.push(v);
+      voices.push(makeVoice(k));
       lfo3Phased.push(false);
       phaseLfo3(k);
     }
@@ -4008,6 +4130,23 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
       layerHold = lh;
     } else layerP = null;
     layer2P = layerP && p.layer2 && layerSplit == null ? { ...p.layer2, wheel: p.wheel } : null;
+    for (const [j, q] of [
+      [1, layerP],
+      [2, layer2P],
+    ] as const) {
+      const now = silent(q);
+      silentLayer[j] = now;
+      // turned down or up: its voices are made afresh, so none is left part-way through a note (its envelopes, VCA,
+      // and the keys it was sent while not run) to sound when it is turned up: it plays from the next note
+      if (now !== wasSilent[j])
+        for (let i = 0; i < voices.length; i++)
+          if (stackIndex(i) === j) {
+            voices[i] = makeVoice(i);
+            lfo3Phased[i] = false;
+            phaseLfo3(i);
+          }
+      wasSilent[j] = now;
+    }
     split = layerP && layerSplit != null ? layerSplit : null;
     const st = stackOf();
     const n = q.mono ? 1 : Math.max(1, Math.floor(q.voices / st));
@@ -4080,9 +4219,10 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
       groups.forEach((x, i) => {
         if (!groupSide(i, below)) return;
         let silent = !x.held;
+        // a layer turned right down is not run, so its voices do not keep a group busy (`silentLayer`)
         if (silent)
-          groupVoices(i, (v) => {
-            if (!v.idle()) silent = false;
+          groupVoices(i, (v, k) => {
+            if (!silentLayer[stackIndex(k)] && !v.idle()) silent = false;
           });
         const r = silent ? 0 : !x.held ? 1 : 2; // free, then still ringing, then steal the oldest held note
         if (r < rank || (r === rank && x.t < bt)) {
@@ -4657,7 +4797,7 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
       const k = Math.min(events(n - i), n - i);
       const buf = scratch.subarray(0, k);
       for (let v = 0; v < voices.length; v++) {
-        if (voices[v].idle()) continue;
+        if (silentLayer[stackIndex(v)] || voices[v].idle()) continue;
         voices[v].process(buf, k);
         for (let s = 0; s < k; s++) out[i + s] += buf[s];
       }
@@ -4710,14 +4850,14 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
       let mask = 0,
         over = 0;
       voices.forEach((v, k) => {
-        if (!v.idle()) {
+        if (!silentLayer[stackIndex(k)] && !v.idle()) {
           mask |= 1 << meterBit(k);
           if (meters[k]) over = Math.max(over, meters[k].overload);
         }
       });
       const m: Partial<MeterEvent> = meters[lead] || {};
       // An idle voice stops metering: its envelopes are at rest, whatever it last said.
-      const rest = !voices[lead] || voices[lead].idle();
+      const rest = !voices[lead] || silentLayer[stackIndex(lead)] || voices[lead].idle();
       const motors = motorMeters();
       emit({
         type: 'meter',
@@ -4759,7 +4899,8 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
         motorLvOut.push(0);
       }
       const mk = meters[k];
-      if (v.idle() || !mk) return;
+      // a layer turned right down is not run (`silentLayer`): its motors show at rest
+      if (silentLayer[stackIndex(k)] || v.idle() || !mk) return;
       motorHzOut[u] = mk.oscHz ? mk.oscHz[0] || 0 : 0;
       motorLvOut[u] = mk.amp || 0;
     });

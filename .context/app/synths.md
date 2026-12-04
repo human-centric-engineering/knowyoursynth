@@ -319,6 +319,22 @@ functions are how a panel depth knob scales whatever is patched into (or normall
 jack. **Routes** are panel routings: they sum and never break a normal; `by` multiplies a
 route's depth by a second signal.
 
+**What a voice costs** (t-392). Every engine voice runs the whole subtractive chain each sample, so a synth's cost is
+mostly its number of running voices: about 4% of a core each, on the reference machine. Two things are not run, and a
+definition can rely on both. A `layer` or `layer2` whose `vca.gain` is 0 adds nothing, so its voices are skipped (the
+MOTOR Synth's Voice 2 and DCO, down in most of its sounds), and its motors show at rest: unless something could still
+be heard round its VCA, which is a `delay`, `rev`, `cables`, `normals`, `outAmps`, a route into a dest after the VCA
+(`POST_VCA_DESTS`) or an engine of its own. Turned down or up, its voices are made afresh, so nothing of a note from before, or of
+one sent while it was down, sounds when it is turned up: it plays from the next note. While down it keeps no note
+group busy. And the utilities (sample and hold, slew, attenuators, sums, inverters, ring, preamp, envelope follower) run
+only when a normal, cable or route reads one of their outputs, or the voice has an engine of its own or is a dual
+module; read again after a time unread (a patch change), they start from rest rather than where they would have been,
+the one change in sound this skipping makes outside a silent layer. Turning a layer down to 0 is the cheap way to leave it out; a level just above 0 runs it in full.
+Before changing the voice loop, render every synth's init patch and sounds with a seeded `Math.random` and compare
+the samples, before and after: a change that moves one sample anywhere shows up there and in no test. The baseline
+must come from an engine that already skips silent layers: a skipped voice draws no random numbers, so every voice
+after it hears a different sequence.
+
 **A fault in the voice** never silences the app until a reload (t-391). The worklet and the ScriptProcessor fallback
 both run the synth inside `createGuardedSynth()` (`lib/app/synths/audio/guard.ts`). A block holding a sample that is
 not a finite number goes out silent: the rack after the voice is the browser's own nodes, with a delay feedback loop,
