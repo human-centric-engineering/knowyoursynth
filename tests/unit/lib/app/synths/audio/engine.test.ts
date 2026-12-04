@@ -12,6 +12,7 @@ import type { SynthEvent } from '@/lib/app/synths/audio/dsp-core';
 import {
   Engine,
   playbackSession,
+  RESET_LOG_MS,
   WORKLET_TIMEOUT_MS,
   WORKLET_URL,
 } from '@/lib/app/synths/audio/engine';
@@ -207,11 +208,44 @@ describe('Engine', () => {
     expect(warn).toHaveBeenCalledWith('Synth voice reset after a fault', {
       reason: 'nonFinite',
       stopped: false,
+      resets: 1,
     });
     node.onprocessorerror!();
     expect(error).toHaveBeenCalledWith('Synth worklet processor failed', { url: WORKLET_URL });
     warn.mockRestore();
     error.mockRestore();
+  });
+
+  it('logs a voice reset over and over once a while, with a count, but at once when it falls silent or plays again', async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(0);
+    const warn = vi.spyOn(logger, 'warn').mockImplementation(() => {});
+    const { engine } = setup('ok');
+    await engine.start();
+    const node = FakeWorkletNode.made[0];
+    const reset = (stopped: boolean) =>
+      node.port.onmessage!({ data: { type: 'reset', reason: 'nonFinite', stopped } });
+    reset(false);
+    reset(false);
+    reset(false);
+    expect(warn).toHaveBeenCalledTimes(1);
+    reset(true);
+    expect(warn).toHaveBeenCalledTimes(2);
+    expect(warn).toHaveBeenLastCalledWith('Synth voice reset after a fault', {
+      reason: 'nonFinite',
+      stopped: true,
+      resets: 3,
+    });
+    reset(true);
+    vi.setSystemTime(RESET_LOG_MS);
+    reset(true);
+    expect(warn).toHaveBeenCalledTimes(3);
+    expect(warn).toHaveBeenLastCalledWith('Synth voice reset after a fault', {
+      reason: 'nonFinite',
+      stopped: true,
+      resets: 2,
+    });
+    warn.mockRestore();
   });
 
   it('guards the fallback too: silence for a bad sample, then the pattern back on the clock (t-391)', async () => {
@@ -231,6 +265,7 @@ describe('Engine', () => {
     expect(warn).toHaveBeenCalledWith('Synth voice reset after a fault', {
       reason: 'nonFinite',
       stopped: false,
+      resets: 1,
     });
     // good params: the fresh synth, told the bad ones, fails once more, and is made again with the good ones rather
     // than stopping; it plays the pattern from its start, at the frame the next buffer plays (49,024)

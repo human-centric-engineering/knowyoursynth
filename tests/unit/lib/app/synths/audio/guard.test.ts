@@ -54,7 +54,7 @@ function guarded(
   let resets = 0;
   const g = createGuardedSynth(
     SR,
-    (e) => events.push(e),
+    (e) => void (e.type !== 'allOff' && events.push(e)),
     () => resets++,
     () => {
       const s = stand(made.length ? later : first, made.length ? {} : opts);
@@ -119,6 +119,62 @@ describe('the voice guard', () => {
     }
   );
 
+  it('tells the page the keys were let go when it resets, and does not tell a fresh synth the notes', () => {
+    const all: SynthEvent[] = [];
+    const made: ReturnType<typeof stand>[] = [];
+    const g = createGuardedSynth(
+      SR,
+      (e) => all.push(e),
+      undefined,
+      () => {
+        const s = stand(made.length ? ['ok'] : ['nan']);
+        made.push(s);
+        return s.synth;
+      }
+    );
+    g.handle(params);
+    g.handle({ type: 'noteOn', n: 60 });
+    g.process(new Float32Array(10), 10);
+    expect(all).toEqual([
+      { type: 'allOff' },
+      { type: 'reset', reason: 'nonFinite', stopped: false },
+    ]);
+    expect(made[1].heard).toEqual([params]);
+  });
+
+  it('does not keep a message the synth threw on, so a fresh synth is not broken by it again', () => {
+    const { g, made, events } = guarded(['ok'], ['ok'], { throwOn: 'pattern' });
+    g.handle(params);
+    g.handle({
+      type: 'pattern',
+      loop: { notes: [[0, 60, 0.5]], beats: 1 },
+      bpm: 100,
+    });
+    expect(events).toEqual([{ type: 'reset', reason: 'error', stopped: false }]);
+    expect(made[1].heard).toEqual([params]);
+  });
+
+  it('tries again when stopped and a pattern or phrase is started or stopped, not only on new params', () => {
+    const { g, made, events, block } = guarded(['nan'], ['nan', 'ok']);
+    g.handle(params);
+    g.handle({
+      type: 'pattern',
+      loop: { notes: [[0, 60, 0.5]], beats: 1 },
+      bpm: 100,
+    });
+    block();
+    block();
+    expect(events.at(-1)).toMatchObject({ stopped: true });
+    for (let i = 0; i < 5; i++) block();
+    expect(made).toHaveLength(2);
+    // Stop: worth a try (on the next block past a quarter second), without the pattern
+    g.handle({ type: 'stopPattern' });
+    block();
+    expect(made).toHaveLength(3);
+    expect(made[2].heard).toEqual([params]);
+    expect(events.at(-1)).toEqual({ type: 'reset', reason: 'retry', stopped: false });
+  });
+
   it('silences the backing outputs too when one of them is not a number', () => {
     const made: ReturnType<typeof stand>[] = [];
     const g = createGuardedSynth(
@@ -151,7 +207,8 @@ describe('the voice guard', () => {
     g.handle({ type: 'tempo', bpm: 120 });
     expect(events).toEqual([{ type: 'reset', reason: 'error', stopped: false }]);
     g.handle({ type: 'noteOn', n: 60 });
-    expect(made[1].heard.map((m) => m.type)).toEqual(['params', 'tempo', 'noteOn']);
+    // the tempo it threw on is not passed on again
+    expect(made[1].heard.map((m) => m.type)).toEqual(['params', 'noteOn']);
   });
 
   /** A guard over stand-in synths whose first one fails on its first block; the events go to `emit`. */
@@ -373,7 +430,7 @@ describe('the voice guard', () => {
     // the first two synths put out NaN; the third, made for the new params, plays
     const g = createGuardedSynth(
       SR,
-      (e) => events.push(e),
+      (e) => void (e.type !== 'allOff' && events.push(e)),
       undefined,
       () => {
         const s = stand(made.length < 2 ? ['nan'] : ['ok']);
@@ -399,7 +456,7 @@ describe('the voice guard', () => {
     expect(outs.map((o) => o[0])).toEqual([0, 0, 0.5]);
     expect(made).toHaveLength(3);
     expect(made[2].heard).toEqual([fixed]);
-    expect(events.at(-1)).toEqual({ type: 'reset', reason: 'params', stopped: false });
+    expect(events.at(-1)).toEqual({ type: 'reset', reason: 'retry', stopped: false });
     expect(g.resets).toBe(3);
   });
 
@@ -436,7 +493,7 @@ describe('the voice guard', () => {
       let made = 0;
       const g = createGuardedSynth(
         SR,
-        (e) => events.push(e),
+        (e) => void (e.type !== 'allOff' && events.push(e)),
         undefined,
         () => {
           made++;
@@ -455,7 +512,7 @@ describe('the voice guard', () => {
       g.handle({ type: 'params', p: monoParams({ volume: 0.4 }) });
       for (let i = 0; i < 30; i++) g.process(out, 10);
       expect(made).toBe(3);
-      expect(events.at(-1)).toEqual({ type: 'reset', reason: 'params', stopped: true });
+      expect(events.at(-1)).toEqual({ type: 'reset', reason: 'retry', stopped: true });
       expect(events).toHaveLength(2);
     }
   });
@@ -476,7 +533,7 @@ describe('the voice guard', () => {
     expect(made).toHaveLength(3);
     block();
     expect(events.slice(-2)).toEqual([
-      { type: 'reset', reason: 'params', stopped: false },
+      { type: 'reset', reason: 'retry', stopped: false },
       { type: 'reset', reason: 'nonFinite', stopped: true },
     ]);
     for (let i = 0; i < 10; i++) block();

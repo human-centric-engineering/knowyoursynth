@@ -8,13 +8,15 @@
  * - no sample that is not a finite number leaves the voice: such a block goes out silent instead;
  * - after one, or after an exception, the synth is made again and given back what the page has told it: the latest
  *   params, and the tempo, phrase and pattern still in effect, in the order the page sent them (each may override the
- *   one before). A pattern starts again from the start of the loop playing then, with the next loop still queued.
- *   Never notes: a key still held is let go;
+ *   one before). A pattern starts again from the start of the loop playing then, with the next loop still queued; a
+ *   phrase, from its start. Never notes: a key still held is let go, and the page is told so (`allOff`);
  * - a fresh synth that fails again within a second is not made again in a loop: the voice stays silent until the page
  *   sends new params, which may be what mends it. New params since the last reset earn another try, since a fresh
  *   synth told the params that broke the old one is broken by them too before the mended ones arrive; but never more
  *   than {@link BURST} resets in a row a second apart, so a knob dragged through a range that breaks the synth does not
- *   remake it on every block. Stopped, new params are tried on a fresh synth at most every {@link RETRY_SECONDS};
+ *   remake it on every block. Stopped, new params, or a pattern or phrase started or stopped (which may be what broke
+ *   it), are tried on a fresh synth at most every {@link RETRY_SECONDS}: spaced out, for as long as they keep coming;
+ * - a message the synth throws on is not kept, so a fresh synth is never told it again;
  * - each reset is reported as a `reset` event, which the page logs; `stopped` says whether the voice is now silent.
  *
  * What it keeps is bounded, and only what the pattern player itself accepted: one of each kind of message, and a
@@ -96,6 +98,8 @@ export function createGuardedSynth(
   let stopped = false;
   /** The page has sent params since the last reset. */
   let newParams = false;
+  /** Stopped, the page has started or stopped a pattern or phrase since: worth another try. */
+  let newState = false;
   /** Resets in a row, each within a second of the last. */
   let burst = 0;
 
@@ -120,6 +124,7 @@ export function createGuardedSynth(
   /** What the page has told the synth that a new one needs to hear. */
   function remember(m: SynthMessage) {
     const at = ++sent;
+    if (/^(pattern|stopPattern|phrase|stopPhrase|panic)$/.test(m.type)) newState = true;
     const p = pattern?.m;
     switch (m.type) {
       case 'params':
@@ -151,7 +156,11 @@ export function createGuardedSynth(
             start: m,
             loop: m.loop,
             next: undefined,
-            index: m.index ?? 0,
+            // as the player reads it
+            index:
+              typeof m.index === 'number' && Number.isInteger(m.index) && m.index >= 0
+                ? m.index
+                : 0,
             muted: m.muted === true,
             backing: playableBacking(m.backing) ? m.backing : undefined,
             counted: false,
@@ -229,30 +238,38 @@ export function createGuardedSynth(
     burst = soon ? burst + 1 : 1;
     stopped = soon && (!newParams || burst >= BURST);
     newParams = false;
+    newState = false;
     resets++;
     sinceReset = 0;
     if (!stopped && !fresh()) stopped = true;
+    onEvent({ type: 'allOff' });
     onEvent({ type: 'reset', reason, stopped });
   }
 
   /** Stopped, with new params waiting: a fresh synth for them, counted and reported like any reset. */
   function retry() {
     newParams = false;
+    newState = false;
     resets++;
     sinceReset = 0;
     stopped = !fresh();
-    onEvent({ type: 'reset', reason: 'params', stopped });
+    onEvent({ type: 'reset', reason: 'retry', stopped });
   }
 
   function handle(m: SynthMessage) {
-    remember(m);
     // stopped, the messages are kept for the next try (see `process`)
-    if (stopped) return;
+    if (stopped) {
+      remember(m);
+      return;
+    }
     try {
       synth!.handle(m);
     } catch {
+      // not kept: a fresh synth told it would throw again
       reset('error');
+      return;
     }
+    remember(m);
   }
 
   function process(
@@ -281,7 +298,7 @@ export function createGuardedSynth(
     if (sinceReset >= 0) sinceReset += n;
     // a new synth, after this block: it plays from the next, which is where the caller starts its count again
     if (failed) reset(failed);
-    else if (stopped && newParams && sinceReset >= sr * RETRY_SECONDS) retry();
+    else if (stopped && (newParams || newState) && sinceReset >= sr * RETRY_SECONDS) retry();
   }
 
   /** Every one of the first `n` samples is a finite number (or there is no buffer). */

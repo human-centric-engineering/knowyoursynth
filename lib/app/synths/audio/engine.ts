@@ -17,6 +17,9 @@ export const WORKLET_URL = '/worklets/kys-voice.js';
  */
 export const WORKLET_TIMEOUT_MS = 10_000;
 
+/** At most one log line a while for a voice that keeps being reset (t-391), unless it falls silent or plays again. */
+export const RESET_LOG_MS = 5_000;
+
 /** Some Safari versions only have the prefixed constructor. */
 interface WebkitWindow extends Window {
   webkitAudioContext?: typeof AudioContext;
@@ -63,10 +66,27 @@ export class Engine {
   muted: boolean;
 
   constructor(onEvent: (e: SynthEvent) => void) {
+    // The voice's guard made the synth again after a fault (t-391): worth knowing about, never a reason to stop. Logged
+    // when the voice falls silent or plays again, and otherwise once per RESET_LOG_MS with a count of what came since,
+    // so a voice failing over and over does not flood the log.
+    let unlogged = 0;
+    let loggedAt = -Infinity;
+    let loggedStopped = false;
     this.onEvent = (e) => {
-      // The voice's guard made the synth again after a fault (t-391): worth knowing about, never a reason to stop
-      if (e.type === 'reset')
-        logger.warn('Synth voice reset after a fault', { reason: e.reason, stopped: e.stopped });
+      if (e.type === 'reset') {
+        unlogged++;
+        const now = Date.now();
+        if (e.stopped !== loggedStopped || now - loggedAt >= RESET_LOG_MS) {
+          logger.warn('Synth voice reset after a fault', {
+            reason: e.reason,
+            stopped: e.stopped,
+            resets: unlogged,
+          });
+          unlogged = 0;
+          loggedAt = now;
+          loggedStopped = e.stopped;
+        }
+      }
       onEvent(e);
     };
     this.ctx = null;

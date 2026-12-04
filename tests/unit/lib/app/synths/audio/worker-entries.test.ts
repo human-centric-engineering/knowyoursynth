@@ -147,7 +147,7 @@ describe('worklet-entry', () => {
     const back = frame - 128;
     expect(back - 384).toBeGreaterThanOrEqual(12000 - 256);
     expect(back - 384).toBeLessThan(12000 + 128);
-    expect(posted).toContainEqual({ type: 'reset', reason: 'params', stopped: false });
+    expect(posted).toContainEqual({ type: 'reset', reason: 'retry', stopped: false });
     expect(posted).toContainEqual(expect.objectContaining({ type: 'loop', index: 0, frame: back }));
     vi.stubGlobal('currentFrame', frame);
     proc.process([], [out]);

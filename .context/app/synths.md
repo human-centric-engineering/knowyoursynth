@@ -328,7 +328,9 @@ sent them. A pattern plays again from the start of the loop playing, with its ed
 after it (and its count-in, if the first loop had not started). It keeps only what the player accepted, one of each
 kind of message, so nothing it holds grows. A fresh synth that fails again within a second stays silent until new
 params arrive: at once with no new params since, and after `BURST` resets in a row whatever arrives, so a knob dragged
-through a bad range cannot remake it every block. Stopped, it tries new params at most every `RETRY_SECONDS`. Each reset reaches the page as a `reset` event, which `Engine` logs, and a worklet processor that
+through a bad range cannot remake it every block. Stopped, it tries again at most every `RETRY_SECONDS` when new params
+arrive or a pattern or phrase starts or stops. A message the synth threw on is never kept. A reset lets go of held keys
+and tells the page (`allOff`); a phrase starts again from its start. Each reset reaches the page as a `reset` event, which `Engine` logs (at once when the voice falls silent or plays again, otherwise once per `RESET_LOG_MS` with a count), and a worklet processor that
 dies anyway (`processorerror`) is logged too. The guard hides a DSP bug from the user, so a reset in the log is a
 bug to find: render the patch offline and look for the first NaN.
 
