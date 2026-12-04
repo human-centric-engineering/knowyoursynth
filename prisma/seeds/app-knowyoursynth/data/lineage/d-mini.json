@@ -1,0 +1,61 @@
+{
+  "synth": "d-mini",
+  "title": "From the Minimoog to a pocket paraphonic",
+  "intro": "The D MINI is Behringer’s smallest take on the Minimoog Model D’s voice: three oscillators, a 24 dB low-pass filter and a contour whose decay is also its release. What it adds is the other half of its history, paraphony, where several oscillators each play a note of their own through one shared filter and envelope.",
+  "timeline": [
+    {
+      "year": "1970",
+      "name": "Minimoog Model D",
+      "tag": "The voice",
+      "text": "Moog’s portable synth wires three oscillators, a mixer, the ladder filter and two contours together with no patch cables. Its contours have one DECAY knob and a switch that makes it the release too, the arrangement the D MINI keeps as CONTOUR DECAY."
+    },
+    {
+      "year": "1981",
+      "name": "Korg Mono/Poly",
+      "text": "Four oscillators that can each be given a note of their own while sharing one filter and one pair of envelopes: paraphony on a monosynth. The D MINI’s POLY mode works the same way with three."
+    },
+    {
+      "year": "2016",
+      "name": "Moog reissues the Model D",
+      "text": "Moog builds the Minimoog again on its original circuits, with MIDI and a dedicated LFO."
+    },
+    {
+      "year": "2018",
+      "name": "Behringer Model D",
+      "text": "Behringer copies the reissue in a desktop box with patch points and a MOD DEPTH knob in place of the mod wheel."
+    },
+    {
+      "year": "2019",
+      "name": "Behringer Poly D",
+      "text": "Behringer adds a fourth oscillator, four-note paraphony, a sequencer and a chorus to the Model D, with a keyboard."
+    },
+    {
+      "year": "2026",
+      "name": "Behringer D MINI",
+      "tag": "This synth",
+      "text": "The Model D’s voice in a pocket case: three oscillators on one waveform, played as three notes, stacked on one, or through a ring modulator, with an LFO of four waves, 27 touch keys and a 16-step sequencer with ten memories."
+    }
+  ],
+  "relatives": [
+    {
+      "name": "Minimoog Model D",
+      "years": "1970, reissued 2016",
+      "text": "The voice it is built on. Three oscillators with a wave and range each, a five-channel mixer and two contours, where the D MINI has one of each."
+    },
+    {
+      "name": "Behringer Model D",
+      "years": "2018",
+      "text": "Behringer’s copy of the Minimoog, and the family’s default here. Monophonic, with patch points, a high-pass mode and a mod bus the D MINI does without."
+    },
+    {
+      "name": "Behringer Poly D",
+      "years": "2019",
+      "text": "The bigger paraphonic Model D: four oscillators each with its own controls, four-note chords, distortion and chorus."
+    },
+    {
+      "name": "Korg Mono/Poly",
+      "years": "1981",
+      "text": "The classic paraphonic monosynth: four oscillators dealt out to four notes through one filter, the idea behind POLY mode."
+    }
+  ]
+}

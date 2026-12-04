@@ -87,6 +87,7 @@ const EXPORTED: {
   { id: 'sh-5', sounds: 16, timeline: 7, relatives: 3, unusual: 10, limits: 5 },
   { id: 'ms-5', sounds: 10, timeline: 4, relatives: 2, unusual: 8, limits: 4 },
   { id: 'minimoog-model-d', sounds: 59, timeline: 9, relatives: 5, unusual: 35, limits: 4 },
+  { id: 'd-mini', sounds: 14, timeline: 6, relatives: 4, unusual: 13, limits: 4 },
   { id: 'jupiter-4', sounds: 150, timeline: 5, relatives: 3, unusual: 12, limits: 8 },
   { id: 'jupiter-6', sounds: 150, timeline: 5, relatives: 3, unusual: 25, limits: 10 },
   { id: 'jupiter-8', sounds: 150, timeline: 5, relatives: 3, unusual: 15, limits: 6 },
@@ -169,6 +170,7 @@ describe('the exported content', () => {
       { id: 'sh-5', order: 52, listed: true },
       { id: 'ms-5', order: 53, listed: true },
       { id: 'minimoog-model-d', order: 54, listed: true },
+      { id: 'd-mini', order: 55, listed: true },
     ]);
   });
 

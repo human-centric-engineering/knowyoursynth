@@ -46,6 +46,12 @@ export interface ControlRule {
    * there while it is set so (a Model 15 on SUB has no noise, so the Grandmother's NOISE goes to 0).
    */
   dropWhen?: { when: ShowCondition; reason: string; set?: ControlValue };
+  /**
+   * Other controls of the member it goes to, set as given while this one carries as anything but 0 or off, where that
+   * member needs them to hear it (a D MINI's NOISE turns on the Model D's noise switch). A value the panel gives for
+   * the same id wins.
+   */
+  sets?: Record<string, ControlValue>;
 }
 
 /** One way between two members: from `from`'s panel onto `to`'s. */
@@ -175,6 +181,7 @@ export function translate(
   const toControls = controlMap(to);
   // A `dropWhen` reads the panel given, over the member's Default patch for anything it leaves out.
   const panel: ControlValues = { ...from.init, ...from.defaultPatch?.values, ...values };
+  const needs: Record<string, ControlValue>[] = [];
 
   for (const [id, value] of Object.entries(values)) {
     const source = fromControls[id];
@@ -232,7 +239,12 @@ export function translate(
     }
     out.values[toId] = check.values[toId];
     if (lost) out.changed.push({ id, value, to: { id: toId, value: carried }, reason: lost });
+    if (rule?.sets && carried !== 0 && carried !== false) needs.push(rule.sets);
   }
+  for (const sets of needs)
+    for (const [id, value] of Object.entries(sets))
+      if (!(id in out.values) && !checkSettings(to, { [id]: value }).problems.length)
+        out.values[id] = value;
 
   const toJacks = jackMap(to);
   for (const [a, b] of cables) {

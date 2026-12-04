@@ -353,6 +353,17 @@
       "text": "A Minimoog-style synth with a fourth oscillator, four-note paraphony, a sequencer and a chorus."
     },
     {
+      "id": "behringer-d-mini",
+      "name": "Behringer D MINI",
+      "maker": "Behringer",
+      "year": "2026",
+      "kind": "paraphonic",
+      "people": ["uli-behringer"],
+      "app": ["d-mini"],
+      "text": "A pocket-size three-voice paraphonic analogue synth built on the Minimoog Model D's voice, with three oscillators sharing one waveform, a 24 dB low-pass filter, one contour, 27 touch keys and a 16-step sequencer.",
+      "source": "https://synthanatomy.com/2026/08/behringer-d-mini-minimoog-model-d-based-mini-synth.html"
+    },
+    {
       "id": "rca-theremin",
       "name": "RCA Theremin",
       "maker": "RCA",

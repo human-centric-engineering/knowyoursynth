@@ -142,6 +142,14 @@
     {
       "sound": "sh-09/sh09-squelch",
       "reason": "It names a style, not one work, and the batch’s acid patterns are written for other sounds. The bassline is the lesson’s own."
+    },
+    {
+      "sound": "d-mini/dmini-squelch-line",
+      "reason": "It names a style, not one work, and the batch’s acid patterns are written for other sounds. The bassline is the lesson’s own."
+    },
+    {
+      "sound": "d-mini/dmini-saw-zap",
+      "reason": "It names a style, not one work: the zap is an effect made by the saw LFO on the pitch, and the riff is the lesson’s own hits, not a part from a record."
     }
   ],
   "patterns": [
