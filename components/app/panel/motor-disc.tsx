@@ -18,11 +18,10 @@ import { useEffect, useRef } from 'react';
 import { meterStore } from '@/components/app/synth/stores';
 import type { MotorDecor } from '@/lib/app/synths/contract';
 
-/** Cycles of each optical track per revolution (`MOTOR_CYCLES` in the engine). */
-const SEGMENTS = 12;
-const METAL = '#c8ccd1';
-const PRINT = '#2a2b2f';
-const HUB = '#d8262b';
+const METAL = '#d6d7da';
+/** The print, dark with the red light under it. */
+const PRINT = '#2b0d10';
+const HUB = '#c8161d';
 /** Turns a second drawn for a motor at `hz`. */
 export const shownTurns = (hz: number): number => (hz > 0 ? 0.32 * Math.log2(1 + hz / 20) : 0);
 /** How far the print has blurred (0 sharp .. 0.8) at `hz`. */
@@ -43,13 +42,17 @@ function ring(r0: number, r1: number, n: number, skew: number, width = 0.5): str
   return parts.join('');
 }
 
-/** The printed tracks, inner to outer: square, sine, saw (narrowing wedges), and a timing ring. */
+/**
+ * The printed tracks as the photo shows them: eight broad wedges round the rim, stepping in through finer rings, to a
+ * ring of thin teeth round the hub. Drawn to look like the disc, not to its exact track counts, which the spec does not
+ * give.
+ */
 function printPath(r: number): string {
   return [
-    ring(r * 0.3, r * 0.45, SEGMENTS, 0),
-    ring(r * 0.45, r * 0.6, SEGMENTS, 0.5),
-    ring(r * 0.6, r * 0.78, SEGMENTS, 0, 0.62),
-    ring(r * 0.78, r * 0.95, SEGMENTS * 2, 0.25, 0.4),
+    ring(r * 0.76, r * 0.98, 8, 0),
+    ring(r * 0.6, r * 0.76, 16, 0.25),
+    ring(r * 0.47, r * 0.6, 24, 0.5),
+    ring(r * 0.36, r * 0.47, 36, 0, 0.4),
   ].join('');
 }
 
@@ -114,13 +117,17 @@ export function MotorDisc({ d, outline }: { d: MotorDecor; outline: boolean }) {
       </g>
       {/* the blur a fast disc turns into: an even grey over the fading print */}
       {!outline && <circle ref={haze} r={r * 0.95} fill="#6f7379" opacity={0} />}
-      <circle r={r * 0.3} fill={outline ? '#fff' : HUB} stroke={outline ? '#111' : 'none'} />
+      {/* the hub: clear plastic lit red from below, a lighter rim, and the shaft's nut */}
+      <circle r={r * 0.34} fill={outline ? '#fff' : HUB} stroke={outline ? '#111' : 'none'} />
+      {!outline && (
+        <circle r={r * 0.27} fill="none" stroke="#ff6f6f" strokeWidth={r * 0.03} opacity={0.7} />
+      )}
       <circle
-        r={r * 0.16}
-        fill={outline ? '#fff' : '#e9ebee'}
-        stroke={outline ? '#111' : '#9aa0a6'}
+        r={r * 0.15}
+        fill={outline ? '#fff' : '#eceef0'}
+        stroke={outline ? '#111' : '#8e939a'}
       />
-      <circle r={r * 0.06} fill={outline ? '#111' : '#55595f'} />
+      <circle r={r * 0.07} fill={outline ? '#111' : '#3c3f44'} />
     </g>
   );
 }
