@@ -420,21 +420,23 @@ describe('the motors’ meter', () => {
   );
 
   it('lets a layer’s voices go when it is turned down mid-note, so turning it up brings back no old note', () => {
-    const p = motorVoices();
-    const down = { ...p, layer: { ...p.layer!, vca: { ...p.layer!.vca, gain: 0 } } };
+    const base = motorVoices();
+    // a long release on the layer: a voice frozen when it went down would still be sounding it when turned up
+    const p = { ...base, layer: { ...base.layer!, env2: { ...base.layer!.env2, r: 2 } } };
+    const down = { ...p, layer: { ...p.layer, vca: { ...p.layer.vca, gain: 0 } } };
     const r = render(p, {
-      len: ms(600),
+      len: ms(400),
       events: [
         [0, { type: 'noteOn', n: 57 }],
         [ms(100), { type: 'params', p: down }],
+        [ms(150), { type: 'noteOff', n: 57 }],
         [ms(200), { type: 'params', p }],
       ],
     });
     const last = meters(r.events).at(-1)!;
-    // the first setting's note plays on; the layer's, let go when it went down, does not come back
-    expect(last.motorHz![0]).toBeCloseTo(220, 0);
+    // the first setting's note is let go and fades; the layer's, let go when it went down, does not come back
     expect(last.motorHz![4]).toBe(0);
-    expect(last.voices).toBe(0b1);
+    expect(last.motorLv![4]).toBe(0);
   });
 
   it('is not sent by a synth without motors', () => {

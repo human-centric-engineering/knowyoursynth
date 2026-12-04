@@ -4028,6 +4028,7 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
    * which always run.
    */
   const silentLayer = [false, false, false];
+  const wasSilent = [false, false, false];
   const silent = (q: VoiceParams | null): boolean =>
     !!q &&
     q.vca.gain === 0 &&
@@ -4057,24 +4058,28 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
     const st = stackOf();
     return Math.floor(i / (st * stacksOf())) * st + (i % st);
   };
+  /** A new voice for slot `k`, set up as the voice there would be. */
+  function makeVoice(k: number): Voice {
+    const v = createVoice(
+      sr,
+      (e) => {
+        if (e.type === 'meter') meters[k] = e;
+      },
+      true,
+      true
+    );
+    if (P) {
+      v.handle({ type: 'offset', semi: offsetOf(k % stackOf()), unit: unitOf(k) });
+      v.handle({ type: 'params', p: paramsFor(k) });
+    }
+    // each voice's LFOs run free of the others; a `common` one is set from the shared phase on each note
+    v.handle({ type: 'phase', lfo: Math.random(), lfo2: Math.random() });
+    return v;
+  }
   function voice(i: number) {
     while (voices.length <= i) {
       const k = voices.length;
-      const v = createVoice(
-        sr,
-        (e) => {
-          if (e.type === 'meter') meters[k] = e;
-        },
-        true,
-        true
-      );
-      if (P) {
-        v.handle({ type: 'offset', semi: offsetOf(k % stackOf()), unit: unitOf(k) });
-        v.handle({ type: 'params', p: paramsFor(k) });
-      }
-      // each voice's LFOs run free of the others; a `common` one is set from the shared phase on each note
-      v.handle({ type: 'phase', lfo: Math.random(), lfo2: Math.random() });
-      voices.push(v);
+      voices.push(makeVoice(k));
       lfo3Phased.push(false);
       phaseLfo3(k);
     }
@@ -4129,12 +4134,17 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
       [2, layer2P],
     ] as const) {
       const now = silent(q);
-      // turned down: its voices let go now, so none is left frozen part-way through a note
-      if (now && !silentLayer[j])
-        voices.forEach((v, i) => {
-          if (stackIndex(i) === j) v.handle({ type: 'panic' });
-        });
       silentLayer[j] = now;
+      // turned down: its voices are made afresh, so none is left frozen part-way through a note (its envelopes, VCA
+      // and held keys) to sound again when it is turned up
+      if (now && !wasSilent[j])
+        for (let i = 0; i < voices.length; i++)
+          if (stackIndex(i) === j) {
+            voices[i] = makeVoice(i);
+            lfo3Phased[i] = false;
+            phaseLfo3(i);
+          }
+      wasSilent[j] = now;
     }
     split = layerP && layerSplit != null ? layerSplit : null;
     const st = stackOf();
@@ -4208,9 +4218,10 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
       groups.forEach((x, i) => {
         if (!groupSide(i, below)) return;
         let silent = !x.held;
+        // a layer turned right down is not run, so its voices do not keep a group busy (`silentLayer`)
         if (silent)
-          groupVoices(i, (v) => {
-            if (!v.idle()) silent = false;
+          groupVoices(i, (v, k) => {
+            if (!silentLayer[stackIndex(k)] && !v.idle()) silent = false;
           });
         const r = silent ? 0 : !x.held ? 1 : 2; // free, then still ringing, then steal the oldest held note
         if (r < rank || (r === rank && x.t < bt)) {
@@ -4845,7 +4856,7 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
       });
       const m: Partial<MeterEvent> = meters[lead] || {};
       // An idle voice stops metering: its envelopes are at rest, whatever it last said.
-      const rest = !voices[lead] || voices[lead].idle();
+      const rest = !voices[lead] || silentLayer[stackIndex(lead)] || voices[lead].idle();
       const motors = motorMeters();
       emit({
         type: 'meter',
