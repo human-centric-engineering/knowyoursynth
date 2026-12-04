@@ -576,7 +576,8 @@ text(42, 655, '2', 20);
   switchKnob(`${v}.wave`, 290, y - 2, 36, 'WAVE', {
     options: WAVES,
     def: 'opt_saw',
-    angles: [-55, -25, 5, 40],
+    // the pointer at each printed glyph, down the knob's left side (sine, saw, square, M)
+    angles: [-40, -67, -101, -134],
     module: 'osc',
     name: `V${n} WAVE`,
     help: `Which reading of the motors ${name} hears. OPT SINE, OPT SAW and OPT SQ are an infrared sensor reading those tracks printed on the spinning disc, deliberately a little uneven, so a held note has a slow, faint pulse in it once a revolution. M is the electromagnetic pickup beside the motor’s coils: rich in harmonics, louder and brighter the faster the motor spins, and it takes DRIVE well.`,
@@ -1299,8 +1300,8 @@ text(1333, 1080, 'RATE/SUBDIV', 15);
 text(1488, 1080, 'SHAPE', 15);
 [
   [-70, 'noise'],
-  [-35, 'sq'],
-  [0, 'tri'],
+  [-35, 'tri'],
+  [0, 'sq'],
   [35, 'saw'],
   [70, 'rsaw'],
 ].forEach(([a, s]) => {
@@ -1459,8 +1460,12 @@ function motorOf(v: ControlValues, n: 1 | 2): MotorParams {
 const pitchOf = (v: ControlValues, who: string): number =>
   (clamp(num(v, `${who}.detune`), -1200, 1200) + clamp(num(v, 'pitch.all'), -1200, 1200)) / 100;
 
-/** The modulators' routes that reach voice `who` (`v1`, `v2` or `dco`). */
-function modRoutes(v: ControlValues, who: string): EngineRoute[] {
+/**
+ * The modulators' routes that reach voice `who` (`v1`, `v2` or `dco`). With `xcopy`, Voice 1's voice also holds the
+ * silent copy of Voice 2's motor that CROSS MOD reads (its second oscillator): V1 PITCH then moves Voice 1's own motor
+ * only (`pitch1`), and V2 PITCH reaches the copy (`pitch2`), so the copy keeps to the Voice 2 that is heard.
+ */
+function modRoutes(v: ControlValues, who: string, xcopy = false): EngineRoute[] {
   const routes: EngineRoute[] = [];
   ([1, 2, 3] as const).forEach((n, k) =>
     (['a', 'b'] as const).forEach((ab) => {
@@ -1468,9 +1473,15 @@ function modRoutes(v: ControlValues, who: string): EngineRoute[] {
       const depth = clamp(num(v, `mod${n}.depth_${ab}`), -100, 100) / 100;
       if (dest === 'none' || Math.abs(depth) < 1e-4) return;
       const [scope, what] = dest.includes('_') ? dest.split('_') : ['all', dest];
-      if (scope !== 'all' && scope !== who) return;
+      const toCopy = xcopy && scope === 'v2' && what === 'pitch';
+      if (scope !== 'all' && scope !== who && !toCopy) return;
       const src = LFO_SIGNAL[k];
-      if (what === 'pitch') routes.push({ src, dst: 'pitchAll', amt: depth * MOD_PITCH });
+      if (what === 'pitch')
+        routes.push({
+          src,
+          dst: toCopy ? 'pitch2' : xcopy && scope === who ? 'pitch1' : 'pitchAll',
+          amt: depth * MOD_PITCH,
+        });
       else if (what === 'cutoff') routes.push({ src, dst: 'cutoff', amt: depth * MOD_CUTOFF });
       // the level moves the loudness the amp envelope gives, so it never opens a note the envelope has shut
       else if (what === 'amp') routes.push({ src, dst: 'amp', amt: depth * MOD_AMP, by: 'env2' });
@@ -1498,7 +1509,8 @@ function voiceOf(
   osc: OscParams[],
   noise: number,
   level: number,
-  ctxLfos: Pick<EngineParams, 'lfo' | 'lfo2' | 'lfo3'>
+  ctxLfos: Pick<EngineParams, 'lfo' | 'lfo2' | 'lfo3'>,
+  xcopy = false
 ): Omit<EngineParams, 'volume'> {
   const envFrom = v['link.env'] === true ? 'v1' : who;
   const ampMode = String(v[`${envFrom}.amp_mode`]);
@@ -1524,7 +1536,7 @@ function voiceOf(
     glide: { time: 0, legato: false },
     trig: { retrig: true, drone: false, repeat: false },
     ...(drift > 0 && who !== 'dco' ? { drift: { depth: DRIFT_SEMI * drift, rate: 0.7 } } : {}),
-    routes: modRoutes(v, who),
+    routes: modRoutes(v, who, xcopy),
   };
 }
 
@@ -1567,9 +1579,8 @@ function toEngine(v: ControlValues, _ctx: EngineContext): EngineParams {
     else v1Osc[0].fmLin = { from: 1, depth: x * XMOD_FM };
   }
   const dco = dcoOsc(v);
-  const v1 = voiceOf(v, 'v1', v1Osc, 0, level('v1.vol'), lfos);
-  const { routes: _r, ...v2Rest } = voiceOf(v, 'v2', [motorOsc(2)], 0, level('v2.vol'), lfos);
-  const v2: LayerParams = { ...v2Rest, routes: modRoutes(v, 'v2') };
+  const v1 = voiceOf(v, 'v1', v1Osc, 0, level('v1.vol'), lfos, x > 0);
+  const v2: LayerParams = voiceOf(v, 'v2', [motorOsc(2)], 0, level('v2.vol'), lfos);
   const d = voiceOf(v, 'dco', [dco.osc], dco.noise, level('dco.vol'), lfos);
   const unison = v['kbd.poly'] === 'unison';
   const drift = clamp(num(v, 'osc.detune'), 0, 100) / 100;

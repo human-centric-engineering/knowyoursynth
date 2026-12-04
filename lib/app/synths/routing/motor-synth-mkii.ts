@@ -443,10 +443,10 @@ export const routing: SynthRouting = {
     ...v2.edges,
     {
       id: 'x01',
-      from: 'v2_drive_ctl',
+      from: 'v2_wave',
       to: 'xmod',
-      signal: 'cv',
-      label: 'Voice 2’s speed',
+      signal: 'audio',
+      label: 'Voice 2’s motor',
       levels: ['xmod.depth'],
     },
     {

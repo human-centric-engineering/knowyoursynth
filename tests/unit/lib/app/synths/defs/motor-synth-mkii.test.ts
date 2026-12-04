@@ -15,9 +15,11 @@ import type {
   ControlValues,
   EngineParams,
   EngineRoute,
+  KnobControl,
   MotorDecor,
   ShowCondition,
   TextDecor,
+  WaveDecor,
 } from '@/lib/app/synths/contract';
 import motor, { attackTime, fallTime, rampTime } from '@/lib/app/synths/defs/motor-synth-mkii';
 
@@ -152,6 +154,32 @@ describe('CROSS MOD', () => {
     const ring = run({ 'xmod.depth': 50, 'xmod.mode': 'ring' }).osc[0];
     expect(ring.fmLin).toBeUndefined();
     expect(ring.motor!.ring).toEqual({ from: 1, depth: 0.5 });
+  });
+
+  it('keeps the copy to the Voice 2 that is heard: V2 PITCH moves it, V1 PITCH does not', () => {
+    const p = run({
+      'xmod.depth': 50,
+      'mod1.dest_a': 'v1_pitch',
+      'mod1.depth_a': 50,
+      'mod2.dest_a': 'v2_pitch',
+      'mod2.depth_a': 50,
+      'mod3.dest_a': 'pitch',
+      'mod3.depth_a': 50,
+    });
+    // Voice 1's own motor is its first oscillator, the copy its second
+    expect(routes(p.routes, 'lfo')).toEqual([{ src: 'lfo', dst: 'pitch1', amt: 6 }]);
+    expect(routes(p.routes, 'lfo2')).toEqual([{ src: 'lfo2', dst: 'pitch2', amt: 6 }]);
+    expect(routes(p.routes, 'lfo3')).toEqual([{ src: 'lfo3', dst: 'pitchAll', amt: 6 }]);
+    expect(routes(p.layer!.routes, 'lfo2')).toEqual([{ src: 'lfo2', dst: 'pitchAll', amt: 6 }]);
+    // with no copy, V1 PITCH moves the whole of Voice 1, and V2 PITCH none of it
+    const q = run({
+      'mod1.dest_a': 'v1_pitch',
+      'mod1.depth_a': 50,
+      'mod2.dest_a': 'v2_pitch',
+      'mod2.depth_a': 50,
+    });
+    expect(routes(q.routes, 'lfo')).toEqual([{ src: 'lfo', dst: 'pitchAll', amt: 6 }]);
+    expect(routes(q.routes, 'lfo2')).toEqual([]);
   });
 });
 
@@ -329,6 +357,37 @@ describe('the panel', () => {
   it('shows the filter knobs of the filter chosen', () => {
     expect(shows('v2.cutoff')).toEqual([{ id: 'filter.sel', eq: 'v2' }]);
     expect(control('filter.sel').ui).toBe(true);
+  });
+
+  /** The printed glyphs round a knob, in the order the pointer meets them, and the option at each. */
+  const glyphsRound = (id: string) => {
+    const k = control(id) as KnobControl & { options: { v: string; a: number }[] };
+    const near = motor.decor
+      .filter((d): d is WaveDecor => d.t === 'wave')
+      .filter((d) => Math.hypot(d.x - k.x, d.y - k.y) < k.r * 2.2)
+      .map((d) => ({ shape: d.shape, a: (Math.atan2(d.x - k.x, k.y - d.y) * 180) / Math.PI }));
+    return { k, near };
+  };
+
+  it('points MOD SHAPE at its printed glyph for each wave, in the hardware’s order', () => {
+    const { k, near } = glyphsRound('mod1.shape');
+    const glyph = { step: 'noise', tri: 'tri', sq: 'sq', saw_up: 'saw', saw_down: 'rsaw' } as const;
+    for (const o of k.options) {
+      const at = near.find((g) => Math.abs(g.a - o.a) < 5);
+      expect(at?.shape, o.v).toBe(glyph[o.v as keyof typeof glyph]);
+    }
+  });
+
+  it('points WAVE at its printed glyph for each reading, down the knob’s left side', () => {
+    const { k, near } = glyphsRound('v1.wave');
+    const glyph: Record<string, string> = { opt_sine: 'sine', opt_saw: 'saw', opt_sq: 'sq' };
+    for (const o of k.options.filter((x) => x.v in glyph)) {
+      const at = near.find((g) => Math.abs(g.a - o.a) < 8);
+      expect(at?.shape, o.v).toBe(glyph[o.v]);
+    }
+    // M is the circled letter below the square, the last stop
+    expect(k.options.map((o) => o.v).at(-1)).toBe('m');
+    expect(k.options.at(-1)!.a).toBeLessThan(-120);
   });
 
   it('tags the maker’s marks, and nothing else', () => {
