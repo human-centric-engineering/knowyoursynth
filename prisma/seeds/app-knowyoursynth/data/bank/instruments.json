@@ -1032,6 +1032,16 @@
       "app": ["sh-5", "ms-5"],
       "text": "Roland's first two-VCO analogue synthesiser, and the first Roland synth to have pitch-bender levers.",
       "source": "https://www.rolandus.com/blog/2014/02/19/roland-synth-chronicle-1973-through-2013/"
+    },
+    {
+      "id": "gamechanger-audio-motor-synth-mkii",
+      "name": "Gamechanger Audio MOTOR Synth MKII",
+      "maker": "Gamechanger Audio",
+      "year": "2022",
+      "kind": "module",
+      "app": ["motor-synth-mkii"],
+      "text": "An electromechanical desktop synthesiser from Riga whose oscillators are eight brushless motors, four for each of two voices, read by optical sensors and electromagnetic pickups, beside a digital DCO voice, with analogue filters, four-note polyphony, ACCEL and BRAKE pitch envelopes, cross modulation, three modulators and a sequencer.",
+      "source": "https://www.synthtopia.com/content/2022/05/12/superbooth-2022-gamechanger-audio-unveils-motor-synth-mkii/"
     }
   ]
 }

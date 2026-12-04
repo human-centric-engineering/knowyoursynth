@@ -1,0 +1,45 @@
+{
+  "synth": "motor-synth-mkii",
+  "title": "The MOTOR Synth: motors for oscillators",
+  "intro": "Gamechanger Audio, a company from Riga in Latvia, revealed the MOTOR Synth in 2019 and built it after a crowdfunding campaign: a polysynth whose oscillators are brushless motors, their speed the pitch, their sound read off the spinning rotor by optical sensors and by a coil. It belongs to a long line of instruments that make tone mechanically and read it electrically: the Telharmonium’s and the Hammond organ’s tonewheels, and optical instruments such as the ANS synthesiser and the Optigan, which read sound printed on glass or film. The MKII, unveiled at Superbooth in May 2022 and on sale that November, added a digital DCO voice beside the two motor voices, wider portamento, detune and cross modulation.",
+  "timeline": [
+    {
+      "year": "1935",
+      "name": "Hammond organ",
+      "text": "Spinning tonewheels beside electromagnetic pickups, one wheel for each pitch: the same way the MOTOR Synth’s M wave is read, from magnets passing a coil."
+    },
+    {
+      "year": "1958",
+      "name": "ANS synthesiser",
+      "text": "Evgeny Murzin’s photoelectric synthesiser: sound printed on spinning glass discs and read by light, as the MOTOR Synth’s optical waves are."
+    },
+    {
+      "year": "1971",
+      "name": "Optigan",
+      "text": "Mattel’s home organ that played sounds recorded optically on spinning celluloid discs."
+    },
+    {
+      "year": "2019–20",
+      "name": "Gamechanger Audio MOTOR Synth",
+      "text": "Revealed in 2019 and built after a crowdfunding campaign: an electromechanical polysynth with motors for oscillators."
+    },
+    {
+      "year": "2022",
+      "name": "Gamechanger Audio MOTOR Synth MKII",
+      "tag": "This synth",
+      "text": "Eight motors in two voices of four, read optically or electromagnetically, beside a digital DCO voice; analogue filters, ACCEL and BRAKE, cross modulation, three modulators, an arpeggiator and a sequencer."
+    }
+  ],
+  "relatives": [
+    {
+      "name": "Hammond organ",
+      "years": "1935 on",
+      "text": "The best-known electromechanical instrument: tonewheels read by electromagnetic pickups."
+    },
+    {
+      "name": "ANS synthesiser",
+      "years": "1958",
+      "text": "An optical synthesiser that read sound drawn on glass discs with light."
+    }
+  ]
+}

@@ -1,0 +1,1010 @@
+{
+  "synth": "motor-synth-mkii",
+  "version": 1,
+  "sounds": [
+    {
+      "id": "ms-spin-up",
+      "name": "Spin-Up Lead",
+      "ref": "Every note swooping up an octave into pitch as the motors speed up: the MOTOR Synth’s ACCEL used as a pitch envelope",
+      "artist": "Electromechanical",
+      "tags": ["lead", "motor"],
+      "level": 1,
+      "blurb": "A lead whose every note revs up from an octave below, like a motor starting.",
+      "how": "ACCEL makes each note start FROM an interval away and reach its pitch as the motor speeds up. FROM at −12 starts it an octave down, and ACCEL sets how long the motor takes to climb. The climb is the motor itself changing speed, so it is smooth and a little slow to settle, unlike an envelope’s.",
+      "phrase": {
+        "bpm": 100,
+        "loop": true,
+        "steps": [
+          [0, 69, 0.75],
+          [1, 72, 0.75],
+          [2, 76, 1.5],
+          [4, 74, 0.75],
+          [5, 72, 0.75],
+          [6, 69, 1.75]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Start each note an octave down",
+          "module": "glide",
+          "why": "FROM at −12 is an octave below. On its own it does nothing: ACCEL has to be on for the motor to start there.\n- V1 FROM −12 · −12 st",
+          "set": {
+            "v1.from": -12
+          }
+        },
+        {
+          "title": "Let the motor climb into the note",
+          "module": "glide",
+          "why": "ACCEL sets how long the motor takes to reach the note. Around a fifth of a second is quick enough to play and slow enough to hear.\n- V1 ACCEL 45 · 220 ms\n- Listen for: each note sweeping up an octave into pitch, like a motor revving.",
+          "set": {
+            "v1.accel": 45
+          }
+        },
+        {
+          "title": "Make it sing",
+          "module": "filter",
+          "why": "A little resonance and a lower cutoff give the sweep a vocal edge, and a little drive thickens it.\n- V1 CUTOFF 2400 · 2.4 kHz\n- V1 RESONANCE 35\n- V1 DRIVE 25\n- Listen for: a singing lead that whoops into every note.",
+          "set": {
+            "v1.cutoff": 2400,
+            "v1.resonance": 35,
+            "v1.drive": 25
+          }
+        }
+      ],
+      "context": {
+        "v1.from": "In this sound: every note starts an octave below.",
+        "v1.accel": "In this sound: how long the motor takes to reach the note."
+      },
+      "tweaks": [
+        {
+          "id": "v1.from",
+          "try": "Turn FROM to +7",
+          "hear": "Notes that fall a fifth into pitch instead of rising."
+        },
+        {
+          "id": "v1.accel",
+          "try": "Turn ACCEL to 70",
+          "hear": "A slow climb that the short notes never finish."
+        }
+      ]
+    },
+    {
+      "id": "ms-brake-drop",
+      "name": "Brake Drop",
+      "ref": "Notes that sag downwards as they fade, the motors braking to a stop: BRAKE and TO under a long release",
+      "artist": "Electromechanical",
+      "tags": ["keys", "motor"],
+      "level": 1,
+      "blurb": "Chords that droop in pitch as they fade, like a record player switched off.",
+      "how": "BRAKE is ACCEL’s other half: when a key is let go, the motor heads TO an interval away while the note fades. TO at −12 slows it an octave, and a long release on the amp envelope lets you hear it sag. ALT shows TO and BRAKE in place of FROM and ACCEL.",
+      "phrase": {
+        "bpm": 70,
+        "loop": true,
+        "steps": [
+          [0, 57, 2.5],
+          [0, 60, 2.5],
+          [0, 64, 2.5],
+          [4, 53, 2.5],
+          [4, 57, 2.5],
+          [4, 60, 2.5],
+          [8, 55, 2.5],
+          [8, 59, 2.5],
+          [8, 62, 2.5],
+          [12, 52, 2.5],
+          [12, 55, 2.5],
+          [12, 59, 2.5]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A long fade after each chord",
+          "module": "env",
+          "why": "The amp envelope’s RELEASE, on the fourth encoder with the V1 AMP ENV page open, lets each chord ring on.\n- MENU V1 AMP ENV\n- V1 AMP RELEASE 62 · 860 ms\n- Listen for: chords that fade slowly after you let go.",
+          "set": {
+            "ui.page": "v1amp",
+            "v1.amp_release": 62
+          }
+        },
+        {
+          "title": "Brake the motors as they fade",
+          "module": "glide",
+          "why": "With ALT, the FROM and ACCEL knobs are TO and BRAKE. TO at −12 heads an octave down, and BRAKE takes a little over a second to get there.\n- ALT lit\n- V1 TO −12 · −12 st\n- V1 BRAKE 70 · 1.3 s\n- Listen for: each chord sagging down in pitch as it dies away.",
+          "set": {
+            "ui.alt": true,
+            "v1.to": -12,
+            "v1.brake": 70
+          }
+        },
+        {
+          "title": "Soften it",
+          "module": "filter",
+          "why": "The OPT SINE track and a lower cutoff make it gentle, so the droop is the thing you hear.\n- V1 WAVE OPT SINE\n- V1 CUTOFF 3000 · 3.0 kHz\n- Listen for: a soft keys sound that wilts as each chord ends.",
+          "set": {
+            "v1.wave": "opt_sine",
+            "v1.cutoff": 3000
+          }
+        }
+      ],
+      "context": {
+        "v1.brake": "In this sound: how long the motors take to slow down after each chord.",
+        "v1.to": "In this sound: where the pitch ends up, an octave down."
+      },
+      "tweaks": [
+        {
+          "id": "v1.to",
+          "try": "Turn TO to +5",
+          "hear": "Chords that rise a fourth as they fade instead."
+        },
+        {
+          "id": "v1.brake",
+          "try": "Turn BRAKE to 40",
+          "hear": "A quicker droop that is over before the note has faded."
+        }
+      ]
+    },
+    {
+      "id": "ms-tonewheel",
+      "name": "Tonewheel Keys",
+      "ref": "The M pickup reading the spinning rotor the way a tonewheel organ reads its wheels, with an optical sine an octave up",
+      "artist": "Electromechanical",
+      "tags": ["keys", "organ", "motor"],
+      "level": 1,
+      "blurb": "A buzzy electromechanical organ: one motor voice heard by its coil, the other by its optical sine.",
+      "how": "M is the coil beside each motor’s rotor, picking up its magnets as they pass: rich in harmonics, like a tonewheel organ’s pickup. Voice 2’s OPT SINE at 4′ adds the octave above, as an organ drawbar would. The amp envelope is an organ’s: on at once, held, off at once.",
+      "phrase": {
+        "bpm": 96,
+        "loop": true,
+        "steps": [
+          [0, 57, 3.5],
+          [0, 60, 3.5],
+          [0, 64, 3.5],
+          [4, 53, 3.5],
+          [4, 57, 3.5],
+          [4, 60, 3.5],
+          [8, 55, 3.5],
+          [8, 59, 3.5],
+          [8, 62, 3.5],
+          [12, 52, 3.5],
+          [12, 55, 3.5],
+          [12, 59, 3.5]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Hear the coil, not the disc",
+          "module": "osc",
+          "why": "WAVE on M takes Voice 1 from the coil beside its rotor. It is brighter and buzzier than the optical saw.\n- V1 WAVE M\n- Listen for: a reedy, harmonically rich tone.",
+          "set": {
+            "v1.wave": "m"
+          }
+        },
+        {
+          "title": "Add an octave of sine",
+          "module": "osc",
+          "why": "Voice 2 on OPT SINE at 4′, an octave up, at a little over half Voice 1’s level.\n- V2 WAVE OPT SINE\n- V2 SCALE 4'\n- V2 VOLUME 50\n- Listen for: a bright octave sitting over the buzz, like a drawbar.",
+          "set": {
+            "v2.wave": "opt_sine",
+            "v2.scale": "4'",
+            "v2.vol": 50
+          }
+        },
+        {
+          "title": "Organ keys",
+          "module": "env",
+          "why": "Both amp envelopes on and off at once: a short RELEASE on Voice 1, and ENV LINK so Voice 2 follows it.\n- MENU V1 AMP ENV\n- V1 AMP RELEASE 5 · 8 ms\n- ENV LINK lit\n- Listen for: chords that stop the instant you let go.",
+          "set": {
+            "ui.page": "v1amp",
+            "v1.amp_release": 5,
+            "link.env": true
+          }
+        }
+      ],
+      "context": {
+        "v1.wave": "In this sound: the M pickup, the coil beside the motor.",
+        "v2.scale": "In this sound: the octave above, like a drawbar."
+      },
+      "tweaks": [
+        {
+          "id": "v1.drive",
+          "try": "Turn DRIVE to 60 with V1 FILTER lit",
+          "hear": "The M wave growling, as an organ into an overdriven amp."
+        },
+        {
+          "id": "v2.scale",
+          "try": "Turn Voice 2's SCALE to 2′",
+          "hear": "A shrill top, two octaves up."
+        }
+      ]
+    },
+    {
+      "id": "ms-optical-pad",
+      "name": "Optical Pad",
+      "ref": "Two voices of optical tracks drifting against each other under a slow filter sweep",
+      "artist": "Ambient",
+      "tags": ["pad", "motor"],
+      "level": 2,
+      "blurb": "A slow, wavering pad: eight motors never quite agreeing on the pitch.",
+      "how": "Voice 1 reads the sine track and Voice 2 the saw track, a few cents apart. DRIFT | DETUNE lets every motor’s speed wander, so the chord shimmers and beats. A slow attack and release make it a pad, and Modulator 2, already sent to all the cutoffs, sweeps them gently.",
+      "phrase": {
+        "bpm": 60,
+        "loop": true,
+        "steps": [
+          [0, 57, 3.8],
+          [0, 60, 3.8],
+          [0, 64, 3.8],
+          [4, 53, 3.8],
+          [4, 57, 3.8],
+          [4, 60, 3.8],
+          [8, 55, 3.8],
+          [8, 59, 3.8],
+          [8, 62, 3.8],
+          [12, 52, 3.8],
+          [12, 55, 3.8],
+          [12, 59, 3.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Two voices, two tracks",
+          "module": "osc",
+          "why": "Voice 1 on OPT SINE, Voice 2 on OPT SAW at the same level and detuned 7 cents with its PITCH ENCODER.\n- V1 WAVE OPT SINE\n- V2 VOLUME 80\n- V2 DETUNE 7 · +7 ct\n- Listen for: a fuller chord with a slow beat in it.",
+          "set": {
+            "v1.wave": "opt_sine",
+            "v2.vol": 80,
+            "v2.detune": 7
+          }
+        },
+        {
+          "title": "Let the motors drift",
+          "module": "osc",
+          "why": "DRIFT | DETUNE lets each motor’s speed wander a little, so no two notes stay quite in tune.\n- DRIFT | DETUNE 55\n- Listen for: the chord gently wavering, like tape.",
+          "set": {
+            "osc.detune": 55
+          }
+        },
+        {
+          "title": "Fade in and out",
+          "module": "env",
+          "why": "A slow ATTACK and long RELEASE on Voice 1’s amp envelope, and ENV LINK so Voice 2 follows.\n- MENU V1 AMP ENV\n- V1 AMP ATTACK 70 · 630 ms\n- V1 AMP RELEASE 70 · 1.7 s\n- ENV LINK lit\n- Listen for: chords that swell in and hang after you let go.",
+          "set": {
+            "ui.page": "v1amp",
+            "v1.amp_attack": 70,
+            "v1.amp_release": 70,
+            "link.env": true
+          }
+        },
+        {
+          "title": "Link the filters, darker",
+          "module": "filter",
+          "why": "FILTER LINK on, on the VOICES page, so Voice 2’s filter follows Voice 1’s, and CUTOFF down for both.\n- MENU VOICES\n- FILTER LINK ON\n- V1 CUTOFF 1600 · 1.6 kHz\n- Listen for: a darker pad.",
+          "set": {
+            "ui.page": "voices",
+            "link.filter": "on",
+            "v1.cutoff": 1600
+          }
+        },
+        {
+          "title": "A slow sweep",
+          "module": "lfo",
+          "why": "Modulator 2, whose destination A is ALL CUTOFF, sweeping both filters slowly on its MOD 2 page.\n- MENU MOD 2\n- MOD 2 RATE 0.15 · 0.15 Hz\n- MOD 2 DEPTH A +30\n- Listen for: the pad slowly opening and closing.",
+          "set": {
+            "ui.page": "mod2",
+            "mod2.rate": 0.15,
+            "mod2.depth_a": 30
+          }
+        }
+      ],
+      "context": {
+        "osc.detune": "In this sound: the motors wandering apart.",
+        "mod2.depth_a": "In this sound: how far the filters sweep."
+      },
+      "tweaks": [
+        {
+          "id": "osc.detune",
+          "try": "Turn DRIFT | DETUNE to 100",
+          "hear": "A seasick, warped pad."
+        },
+        {
+          "id": "v2.wave",
+          "try": "Turn Voice 2's WAVE to M",
+          "hear": "A grainier, reedier layer under the sine."
+        }
+      ]
+    },
+    {
+      "id": "ms-glide-bass",
+      "name": "Motor Glide Bass",
+      "ref": "All eight motors on one note, sliding from note to note as they change speed: ACCEL and BRAKE as portamento",
+      "artist": "Electro",
+      "tags": ["bass", "motor"],
+      "level": 2,
+      "blurb": "A fat bass that slides between notes, faster up than down.",
+      "how": "In GLIDE mode ACCEL and BRAKE are portamento: the motors slide from the last note they played, ACCEL setting the time upwards and BRAKE downwards. UNISON puts every motor on the one note, so each note slides from the one before. A plucked filter envelope gives it bite.",
+      "phrase": {
+        "bpm": 112,
+        "loop": true,
+        "steps": [
+          [0, 36, 0.5],
+          [0.5, 36, 0.5],
+          [1, 43, 0.75],
+          [2, 41, 0.5],
+          [2.5, 48, 0.75],
+          [3.5, 46, 0.5]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Every motor on one note",
+          "module": "mode",
+          "why": "KEYS on UNISON, on the VOICES page, and FILTER LINK on there too, so Voice 2’s filter follows Voice 1’s. Voice 2 joins at 16′, an octave down, with a little drift to spread the motors.\n- Polyphony UNISON\n- FILTER LINK ON\n- V1 SCALE 16'\n- V2 SCALE 16'\n- V2 VOLUME 70\n- DRIFT | DETUNE 20\n- Listen for: a thick, low note from all eight motors.",
+          "set": {
+            "kbd.poly": "unison",
+            "link.filter": "on",
+            "v1.scale": "16'",
+            "v2.scale": "16'",
+            "v2.vol": 70,
+            "osc.detune": 20
+          }
+        },
+        {
+          "title": "Slide between notes",
+          "module": "glide",
+          "why": "ACCEL MODE on GLIDE, on the V1 ACCEL / TONE page, and ACCEL LINK so Voice 2 follows. ACCEL sets the time to slide up to a note.\n- MENU V1 ACCEL / TONE\n- V1 ACCEL / BRAKE mode GLIDE\n- ACCEL LINK lit\n- V1 ACCEL 25 · 56 ms\n- Listen for: each note sliding into the next.",
+          "set": {
+            "ui.page": "v1mot",
+            "v1.accel_mode": "glide",
+            "link.accel": true,
+            "v1.accel": 25
+          }
+        },
+        {
+          "title": "Quicker going down",
+          "module": "glide",
+          "why": "With ALT, the ACCEL knob is BRAKE: in GLIDE mode, the time to slide down to a note.\n- ALT lit\n- V1 BRAKE 12 · 23 ms\n- Listen for: slides that are quicker going down than up.",
+          "set": {
+            "ui.alt": true,
+            "v1.brake": 12
+          }
+        },
+        {
+          "title": "Pluck it",
+          "module": "filter",
+          "why": "A low cutoff opened by the filter envelope on each note, with a short decay, on the V1 FILTER ENV page. FILTER LINK has Voice 2’s filter do the same.\n- MENU V1 FILTER ENV\n- V1 CUTOFF 300 · 300 Hz\n- V1 RESONANCE 30\n- V1 FILTER ENV AMOUNT +60\n- V1 FILTER ENV DECAY 30 · 60 ms\n- Listen for: a round, plucked bass that slides.",
+          "set": {
+            "v1.cutoff": 300,
+            "v1.resonance": 30,
+            "v1.env_amt": 60,
+            "ui.page": "v1fenv",
+            "v1.fenv_decay": 30
+          }
+        }
+      ],
+      "context": {
+        "v1.accel_mode": "In this sound: GLIDE, so ACCEL and BRAKE are portamento.",
+        "v1.accel": "In this sound: the time to slide up to a note.",
+        "v1.brake": "In this sound: the time to slide down."
+      },
+      "tweaks": [
+        {
+          "id": "v1.brake",
+          "try": "Turn BRAKE to 40",
+          "hear": "Lazy slides downwards that blur the line."
+        },
+        {
+          "id": "v1.resonance",
+          "try": "Turn RESONANCE to 70",
+          "hear": "A squelchier bass, the filter ringing as each note slides."
+        }
+      ]
+    },
+    {
+      "id": "ms-broken-bells",
+      "name": "Broken Bells",
+      "ref": "Voice 2’s motor ring-modulating Voice 1’s for clangorous, inharmonic bells",
+      "artist": "Experimental",
+      "tags": ["pluck", "bells", "motor"],
+      "level": 2,
+      "blurb": "Metallic, out-of-tune bells from one motor multiplying another.",
+      "how": "CROSS MOD on RING multiplies Voice 1 by Voice 2’s motor. With Voice 2 two octaves and a few cents up, the product’s partials fall between the harmonics, so it clangs like a bell. Voice 2 itself is silent: only its motor is used. A decaying amp envelope strikes each note.",
+      "phrase": {
+        "bpm": 84,
+        "loop": true,
+        "steps": [
+          [0, 72, 1],
+          [1, 79, 1],
+          [2, 76, 1],
+          [3, 84, 1],
+          [4, 74, 1],
+          [5, 81, 1],
+          [6, 79, 2]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Ring-modulate Voice 1 by Voice 2",
+          "module": "mod",
+          "why": "CROSS MOD on RING, on the VOICES page, and Voice 1 at full VOLUME, as ring modulation is quieter than either voice alone. Voice 2 stays at VOLUME 0; its motor still turns, and it is that motor that modulates.\n- FM / RING RING\n- CROSS MOD (xmod depth) 85\n- V1 VOLUME 100\n- Listen for: a hollow, ring-modulated tone.",
+          "set": {
+            "xmod.mode": "ring",
+            "xmod.depth": 85,
+            "v1.vol": 100
+          }
+        },
+        {
+          "title": "Strike and ring",
+          "module": "env",
+          "why": "Voice 1’s amp envelope on AD, on the V1 AMP ENV page, with a medium DECAY: each note struck and dying away.\n- MENU V1 AMP ENV\n- V1 amp envelope mode AD\n- V1 AMP DECAY 58 · 610 ms\n- Listen for: hollow notes, struck and dying away.",
+          "set": {
+            "ui.page": "v1amp",
+            "v1.amp_mode": "AD",
+            "v1.amp_decay": 58
+          }
+        },
+        {
+          "title": "Detune the modulator",
+          "module": "osc",
+          "why": "Voice 2 two octaves up at 2′, and 30 cents sharp with its PITCH ENCODER, back on the VOICES page where the encoders are the detunes, so the partials fall between the harmonics.\n- MENU VOICES\n- V2 SCALE 2'\n- V2 DETUNE 30 · +30 ct\n- Listen for: clangorous bells that ring out.",
+          "set": {
+            "ui.page": "voices",
+            "v2.scale": "2'",
+            "v2.detune": 30
+          }
+        }
+      ],
+      "context": {
+        "xmod.depth": "In this sound: nearly all ring modulation.",
+        "v2.detune": "In this sound: what puts the bell out of tune."
+      },
+      "tweaks": [
+        {
+          "id": "v2.detune",
+          "try": "Turn Voice 2’s detune to 0",
+          "hear": "A pure, in-tune ring with no clang."
+        },
+        {
+          "id": "v1.wave",
+          "try": "Turn WAVE to OPT SINE",
+          "hear": "Softer, glassier bells."
+        }
+      ]
+    },
+    {
+      "id": "ms-fm-snarl",
+      "name": "FM Snarl",
+      "ref": "The M pickup frequency-modulated by Voice 2’s motor and driven into the filter",
+      "artist": "Industrial",
+      "tags": ["lead", "motor"],
+      "level": 2,
+      "blurb": "An aggressive, metallic lead that snarls as the filter opens.",
+      "how": "CROSS MOD on FM swings Voice 1’s speed at Voice 2’s, adding sidebands that make it metallic. The M pickup is already rich, and DRIVE pushes it into the filter, which an envelope opens on each note.",
+      "phrase": {
+        "bpm": 120,
+        "loop": true,
+        "steps": [
+          [0, 57, 0.5],
+          [0.5, 57, 0.25],
+          [1, 60, 0.5],
+          [2, 62, 0.75],
+          [3, 55, 0.75]
+        ]
+      },
+      "steps": [
+        {
+          "title": "The coil, driven",
+          "module": "osc",
+          "why": "Voice 1 on M, its filter driven hard. M grows harmonics as it is driven, as the manual says it takes drive well.\n- V1 WAVE M\n- V1 DRIVE 70\n- Listen for: a buzzing, distorted tone.",
+          "set": {
+            "v1.wave": "m",
+            "v1.drive": 70
+          }
+        },
+        {
+          "title": "Open it on each note",
+          "module": "filter",
+          "why": "A low cutoff with some resonance, opened by the filter envelope. Its DECAY is on the V1 FILTER ENV page.\n- MENU V1 FILTER ENV\n- V1 CUTOFF 500 · 500 Hz\n- V1 RESONANCE 40\n- V1 FILTER ENV AMOUNT +70\n- V1 FILTER ENV DECAY 45 · 210 ms\n- Listen for: each buzzing note opening, then closing.",
+          "set": {
+            "v1.cutoff": 500,
+            "v1.resonance": 40,
+            "v1.env_amt": 70,
+            "ui.page": "v1fenv",
+            "v1.fenv_decay": 45
+          }
+        },
+        {
+          "title": "Swing it with Voice 2",
+          "module": "mod",
+          "why": "CROSS MOD at 55, on FM: Voice 2’s motor, a fifth up at 4′ less five semitones of detune on the VOICES page, where the encoders are the detunes, swings Voice 1’s speed.\n- MENU VOICES\n- CROSS MOD (xmod depth) 55\n- V2 SCALE 4'\n- V2 DETUNE −500 · −500 ct\n- Listen for: each note snarling open, then closing.",
+          "set": {
+            "ui.page": "voices",
+            "xmod.depth": 55,
+            "v2.scale": "4'",
+            "v2.detune": -500
+          }
+        }
+      ],
+      "context": {
+        "xmod.depth": "In this sound: how much Voice 2 swings Voice 1’s speed.",
+        "v1.drive": "In this sound: the M wave pushed into distortion."
+      },
+      "tweaks": [
+        {
+          "id": "xmod.depth",
+          "try": "Turn CROSS MOD to 100",
+          "hear": "A harsher, noisier tone."
+        },
+        {
+          "id": "v2.detune",
+          "try": "Turn Voice 2’s detune to 0",
+          "hear": "A cleaner, more harmonic edge."
+        }
+      ]
+    },
+    {
+      "id": "ms-square-arp",
+      "name": "Optical Square Arp",
+      "ref": "The optical square track arpeggiated under a resonant filter",
+      "artist": "Techno",
+      "tags": ["seq", "arp", "motor"],
+      "level": 2,
+      "blurb": "A bubbling arpeggio on the square track, its filter breathing.",
+      "how": "OPT SQ reads the square track printed on the disc, its edges a little uneven from cycle to cycle. ARP plays the held chord a note at a time at MASTER TEMPO, and a short filter envelope plucks each note, while Modulator 1 slowly moves the cutoff.",
+      "phrase": {
+        "bpm": 125,
+        "loop": true,
+        "steps": [
+          [0, 48, 7.8],
+          [0, 55, 7.8],
+          [0, 60, 7.8],
+          [0, 63, 7.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "The square track, arpeggiated",
+          "module": "mode",
+          "why": "WAVE on OPT SQ, and ARP on. MASTER TEMPO at 125 sets its speed, a note each sixteenth.\n- V1 WAVE OPT SQ\n- ARP lit\n- MASTER TEMPO 125 · 125 BPM\n- Listen for: the chord played a note at a time.",
+          "set": {
+            "v1.wave": "opt_sq",
+            "arp.on": true,
+            "seq.tempo": 125
+          }
+        },
+        {
+          "title": "Pluck each note",
+          "module": "filter",
+          "why": "A low, resonant cutoff opened by the filter envelope with a short DECAY, on the V1 FILTER ENV page.\n- MENU V1 FILTER ENV\n- V1 CUTOFF 400 · 400 Hz\n- V1 RESONANCE 55\n- V1 FILTER ENV AMOUNT +55\n- V1 FILTER ENV DECAY 25 · 40 ms\n- Listen for: squelchy, plucked notes.",
+          "set": {
+            "v1.cutoff": 400,
+            "v1.resonance": 55,
+            "v1.env_amt": 55,
+            "ui.page": "v1fenv",
+            "v1.fenv_decay": 25
+          }
+        },
+        {
+          "title": "Let it breathe",
+          "module": "lfo",
+          "why": "Modulator 1 on V1 CUTOFF, on its MOD 1 page, slowly and on the triangle.\n- MENU MOD 1\n- MOD 1 destination A V1 CUTOFF\n- MOD 1 RATE 0.2 · 0.20 Hz\n- MOD 1 DEPTH A +35\n- Listen for: the arpeggio slowly brightening and darkening.",
+          "set": {
+            "ui.page": "mod1",
+            "mod1.dest_a": "v1_cutoff",
+            "mod1.rate": 0.2,
+            "mod1.depth_a": 35
+          }
+        }
+      ],
+      "context": {
+        "arp.on": "In this sound: playing the chord a note at a time.",
+        "mod1.depth_a": "In this sound: how far the cutoff breathes."
+      },
+      "tweaks": [
+        {
+          "id": "arp.latch",
+          "try": "Press LATCH",
+          "hear": "The arpeggio carrying on after the chord is let go."
+        },
+        {
+          "id": "v1.wave",
+          "try": "Turn WAVE to M",
+          "hear": "A buzzier, rounder arpeggio."
+        }
+      ]
+    },
+    {
+      "id": "ms-motor-and-dco",
+      "name": "Motor and DCO",
+      "ref": "The optical saw doubled by the DCO’s pulse, its width swept: motors and digital oscillators on every note",
+      "artist": "Synth-pop",
+      "tags": ["keys", "motor"],
+      "level": 2,
+      "blurb": "Bright chords where the motors and the digital oscillators play together.",
+      "how": "The DCO plays every note beside the motors, through its own digital filter. Its PULSE wave, swept by Modulator 3 on DCO PW, adds a moving, hollow layer, while the motors give the warmth and the slight unevenness. Each voice’s level is its own, so the blend is DCO VOLUME against Voice 1’s VOLUME.",
+      "phrase": {
+        "bpm": 108,
+        "loop": true,
+        "steps": [
+          [0, 57, 3.5],
+          [0, 60, 3.5],
+          [0, 64, 3.5],
+          [4, 53, 3.5],
+          [4, 57, 3.5],
+          [4, 60, 3.5],
+          [8, 55, 3.5],
+          [8, 59, 3.5],
+          [8, 62, 3.5],
+          [12, 52, 3.5],
+          [12, 55, 3.5],
+          [12, 59, 3.5]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Bring in the DCO",
+          "module": "osc",
+          "why": "DCO VOLUME up, its wave on PULSE on the DCO page.\n- MENU DCO\n- DCO VOLUME 60\n- DCO waveshape PULSE\n- Listen for: a hollow, buzzy layer over the motors.",
+          "set": {
+            "dco.vol": 60,
+            "ui.page": "dco",
+            "dco.waveshape": "pulse"
+          }
+        },
+        {
+          "title": "Shape the chords",
+          "module": "env",
+          "why": "A medium RELEASE on both, Voice 1’s on the V1 AMP ENV page, and ENV LINK for the DCO to follow.\n- MENU V1 AMP ENV\n- V1 AMP RELEASE 40 · 140 ms\n- ENV LINK lit\n- Listen for: chords that ring on a little after you let go.",
+          "set": {
+            "ui.page": "v1amp",
+            "v1.amp_release": 40,
+            "link.env": true
+          }
+        },
+        {
+          "title": "Sweep its width",
+          "module": "lfo",
+          "why": "Modulator 3, on its MOD 3 page, sent to DCO PW slowly: the pulse narrows and widens.\n- MENU MOD 3\n- MOD 3 destination A DCO PW\n- MOD 3 RATE 0.6 · 0.60 Hz\n- MOD 3 DEPTH A +60\n- Listen for: the DCO layer swirling as the chords ring on.",
+          "set": {
+            "ui.page": "mod3",
+            "mod3.dest_a": "dco_pw",
+            "mod3.rate": 0.6,
+            "mod3.depth_a": 60
+          }
+        }
+      ],
+      "context": {
+        "dco.vol": "In this sound: the DCO against the motors.",
+        "mod3.depth_a": "In this sound: how far the pulse width sweeps."
+      },
+      "tweaks": [
+        {
+          "id": "dco.vol",
+          "try": "Turn DCO VOLUME to 0",
+          "hear": "The motors alone: warmer and plainer."
+        },
+        {
+          "id": "dco.detune",
+          "try": "Turn the DCO’s detune to +1200",
+          "hear": "The DCO an octave above, sparkling."
+        }
+      ]
+    },
+    {
+      "id": "ms-whistle",
+      "name": "Whistling Filter",
+      "ref": "The filter resonating on its own and following the keys, played as a second voice over the motor",
+      "artist": "Sound design",
+      "tags": ["lead", "motor"],
+      "level": 3,
+      "blurb": "A pure whistle from the filter, riding over a dark motor tone.",
+      "how": "From RESONANCE 87 the filter rings on its own, a near sine at the cutoff. KEY TRACK at 100 makes it follow the keys exactly, so with the cutoff tuned to the note it plays a melody of its own, over the motor’s dark, filtered tone.",
+      "phrase": {
+        "bpm": 90,
+        "loop": true,
+        "steps": [
+          [0, 69, 0.75],
+          [1, 72, 0.75],
+          [2, 76, 1.5],
+          [4, 74, 0.75],
+          [5, 72, 0.75],
+          [6, 69, 1.75]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Make the filter ring",
+          "module": "filter",
+          "why": "RESONANCE at 95, past the point where the filter whistles.\n- V1 RESONANCE 95\n- V1 CUTOFF 520 · 520 Hz\n- Listen for: a whistle at the cutoff over the tone.",
+          "set": {
+            "v1.resonance": 95,
+            "v1.cutoff": 520
+          }
+        },
+        {
+          "title": "Let it follow the keys",
+          "module": "filter",
+          "why": "On the V1 FILTER page, KEY TRACK on at 100: the whistle moves an octave for an octave.\n- MENU V1 FILTER\n- V1 key tracking ON\n- V1 key tracking amount +100\n- Listen for: the whistle playing the melody.",
+          "set": {
+            "ui.page": "v1filt",
+            "v1.keytrack": "on",
+            "v1.keytrack_amt": 100
+          }
+        },
+        {
+          "title": "Darken the motor under it",
+          "module": "osc",
+          "why": "The OPT SINE track, so the whistle is the brightest thing.\n- V1 WAVE OPT SINE\n- Listen for: a pure whistle riding on a soft hum.",
+          "set": {
+            "v1.wave": "opt_sine"
+          }
+        }
+      ],
+      "context": {
+        "v1.resonance": "In this sound: past self-oscillation, so the filter whistles.",
+        "v1.keytrack_amt": "In this sound: the whistle follows the keys exactly."
+      },
+      "tweaks": [
+        {
+          "id": "v1.cutoff",
+          "try": "Turn CUTOFF FREQ to about 780 Hz",
+          "hear": "The whistle a fifth higher, a harmony."
+        },
+        {
+          "id": "v1.resonance",
+          "try": "Turn RESONANCE to 70",
+          "hear": "A ringing peak but no whistle of its own."
+        }
+      ]
+    },
+    {
+      "id": "ms-motor-pulse",
+      "name": "Motor Pulse",
+      "ref": "An amp envelope looping on a low optical square: a throbbing, machine-like drone",
+      "artist": "Industrial",
+      "tags": ["drone", "motor"],
+      "level": 2,
+      "blurb": "A throbbing low drone, pulsing like a running machine.",
+      "how": "AD LOOP makes the amp envelope rise and fall over and over while the key is held: a pulse whose speed is its ATTACK and DECAY. On a low square, with some drift, it sounds like a machine running.",
+      "phrase": {
+        "bpm": 90,
+        "loop": true,
+        "steps": [
+          [0, 36, 7.8],
+          [8, 34, 7.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A low square",
+          "module": "osc",
+          "why": "OPT SQ at 16′, an octave down, with a little drift.\n- V1 WAVE OPT SQ\n- V1 SCALE 16'\n- DRIFT | DETUNE 25\n- Listen for: a low, hollow drone.",
+          "set": {
+            "v1.wave": "opt_sq",
+            "v1.scale": "16'",
+            "osc.detune": 25
+          }
+        },
+        {
+          "title": "Loop the envelope",
+          "module": "env",
+          "why": "Voice 1’s amp envelope on AD LOOP on the V1 AMP ENV page, with short ATTACK and DECAY.\n- MENU V1 AMP ENV\n- V1 amp envelope mode AD LOOP\n- V1 AMP ATTACK 25 · 10 ms\n- V1 AMP DECAY 30 · 60 ms\n- Listen for: the drone pulsing steadily.",
+          "set": {
+            "ui.page": "v1amp",
+            "v1.amp_mode": "AD_LOOP",
+            "v1.amp_attack": 25,
+            "v1.amp_decay": 30
+          }
+        },
+        {
+          "title": "Grit",
+          "module": "filter",
+          "why": "DRIVE and a lower cutoff give the pulse a mechanical growl.\n- V1 DRIVE 55\n- V1 CUTOFF 900 · 900 Hz\n- Listen for: a throbbing, growling machine drone.",
+          "set": {
+            "v1.drive": 55,
+            "v1.cutoff": 900
+          }
+        }
+      ],
+      "context": {
+        "v1.amp_mode": "In this sound: AD LOOP, the envelope repeating while held.",
+        "v1.amp_decay": "In this sound: with ATTACK, how fast it pulses."
+      },
+      "tweaks": [
+        {
+          "id": "v1.amp_decay",
+          "try": "Turn DECAY to 50",
+          "hear": "A slower, heavier throb."
+        },
+        {
+          "id": "v1.wave",
+          "try": "Turn WAVE to M",
+          "hear": "A buzzing, electrical pulse."
+        }
+      ]
+    },
+    {
+      "id": "ms-short-gates",
+      "name": "Never Quite There",
+      "ref": "Short notes the motors never get to the pitch of: a slow ACCEL on staccato playing, the manual’s usable detune",
+      "artist": "Experimental",
+      "tags": ["lead", "motor"],
+      "level": 3,
+      "blurb": "A wonky, sour line whose notes are let go before the motors arrive.",
+      "how": "With a slow ACCEL, a short note is let go while its motor is still on the way up from FROM. With BRAKE off, it stays where it got to as the note fades, so each note sounds a little flat, by how short it was. The manual calls it a usable detune.",
+      "phrase": {
+        "bpm": 110,
+        "loop": true,
+        "steps": [
+          [0, 64, 0.25],
+          [0.5, 67, 0.25],
+          [1, 69, 0.5],
+          [2, 72, 0.25],
+          [2.5, 69, 0.25],
+          [3, 67, 0.75]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A slow climb from below",
+          "module": "glide",
+          "why": "FROM at −5, a fourth below, and ACCEL slow enough that short notes never finish it.\n- V1 FROM −5 · −5 st\n- V1 ACCEL 62 · 720 ms\n- Listen for: short notes that sound flat, longer ones that bend up.",
+          "set": {
+            "v1.from": -5,
+            "v1.accel": 62
+          }
+        },
+        {
+          "title": "Let them ring as they are",
+          "module": "env",
+          "why": "A RELEASE on Voice 1’s amp envelope, on the V1 AMP ENV page, so each note’s pitch is heard as it is let go.\n- MENU V1 AMP ENV\n- V1 AMP RELEASE 40 · 140 ms\n- Listen for: each note hanging slightly out of tune.",
+          "set": {
+            "ui.page": "v1amp",
+            "v1.amp_release": 40
+          }
+        },
+        {
+          "title": "Shape the curve",
+          "module": "glide",
+          "why": "On the V1 ACCEL / TONE page, CURVE at −1.5: the climb starts slowly, so short notes are flatter still.\n- MENU V1 ACCEL / TONE\n- V1 ACCEL / BRAKE curve −1.5 · -1.5\n- Listen for: a sourer, wonkier line.",
+          "set": {
+            "ui.page": "v1mot",
+            "v1.accel_curve": -1.5
+          }
+        }
+      ],
+      "context": {
+        "v1.accel": "In this sound: too slow for the short notes to reach their pitch.",
+        "v1.accel_curve": "In this sound: a slow start, so short notes stay flatter."
+      },
+      "tweaks": [
+        {
+          "id": "v1.accel_curve",
+          "try": "Turn CURVE to +2",
+          "hear": "Notes that nearly arrive, only slightly off."
+        },
+        {
+          "id": "v1.accel",
+          "try": "Turn ACCEL to 30",
+          "hear": "Notes that reach their pitch: in tune again."
+        }
+      ]
+    },
+    {
+      "id": "ms-eight-motors",
+      "name": "Eight Motor Unison",
+      "ref": "Every motor of both voices on one note, drifting apart: a huge, unstable lead",
+      "artist": "Electromechanical",
+      "tags": ["lead", "motor"],
+      "level": 2,
+      "blurb": "A massive lead from all eight motors on one note, beating and drifting.",
+      "how": "UNISON puts all four motors of each voice on the note you play. DRIFT | DETUNE spreads them apart and lets their speeds wander, so the eight beat against each other. Voice 2 on M under Voice 1’s optical saw thickens the middle.",
+      "phrase": {
+        "bpm": 98,
+        "loop": true,
+        "steps": [
+          [0, 69, 0.75],
+          [1, 72, 0.75],
+          [2, 76, 1.5],
+          [4, 74, 0.75],
+          [5, 72, 0.75],
+          [6, 69, 1.75]
+        ]
+      },
+      "steps": [
+        {
+          "title": "All motors on one note",
+          "module": "mode",
+          "why": "KEYS on UNISON, on the VOICES page, and Voice 2 up on M.\n- Polyphony UNISON\n- V2 VOLUME 75\n- V2 WAVE M\n- Listen for: a much bigger single note.",
+          "set": {
+            "kbd.poly": "unison",
+            "v2.vol": 75,
+            "v2.wave": "m"
+          }
+        },
+        {
+          "title": "Spread them",
+          "module": "osc",
+          "why": "DRIFT | DETUNE at 65: the eight motors spread apart in pitch and wander.\n- DRIFT | DETUNE 65\n- Listen for: a thick, beating, slightly unstable lead.",
+          "set": {
+            "osc.detune": 65
+          }
+        },
+        {
+          "title": "Tame the top",
+          "module": "filter",
+          "why": "Both filters linked, a little lower.\n- FILTER LINK ON\n- V1 CUTOFF 4200 · 4.2 kHz\n- Listen for: a huge but smooth lead.",
+          "set": {
+            "link.filter": "on",
+            "v1.cutoff": 4200
+          }
+        }
+      ],
+      "context": {
+        "kbd.poly": "In this sound: every motor on the one note.",
+        "osc.detune": "In this sound: how far the eight motors spread."
+      },
+      "tweaks": [
+        {
+          "id": "osc.detune",
+          "try": "Turn DRIFT | DETUNE to 20",
+          "hear": "A tighter, cleaner unison."
+        },
+        {
+          "id": "v1.accel",
+          "try": "Turn ACCEL to 40 with FROM at −12",
+          "hear": "The whole mass revving up into every note."
+        }
+      ]
+    },
+    {
+      "id": "ms-siren",
+      "name": "Motor Siren",
+      "ref": "Modulator 1 swinging the motors’ speed, smoothed by their inertia into a rising and falling siren",
+      "artist": "Sound design",
+      "tags": ["fx", "motor"],
+      "level": 1,
+      "blurb": "A wailing siren: the motors speeding up and slowing down over and over.",
+      "how": "Modulator 1 on ALL PITCH swings every voice’s pitch up and down. Because the pitch is a motor’s speed, the swing has the motor’s weight, and the M pickup gets louder and brighter at the top of each sweep, as it does when a motor runs faster.",
+      "phrase": {
+        "bpm": 80,
+        "loop": true,
+        "steps": [[0, 60, 7.8]]
+      },
+      "steps": [
+        {
+          "title": "The coil",
+          "module": "osc",
+          "why": "WAVE on M: its loudness and brightness follow the motor’s speed.\n- V1 WAVE M\n- Listen for: a buzzing tone.",
+          "set": {
+            "v1.wave": "m"
+          }
+        },
+        {
+          "title": "Swing the speed",
+          "module": "lfo",
+          "why": "Modulator 1 on ALL PITCH, on its MOD 1 page, at half a cycle a second, its depth taking it about seven semitones each way.\n- MENU MOD 1\n- MOD 1 destination A ALL PITCH\n- MOD 1 RATE 0.5 · 0.50 Hz\n- MOD 1 DEPTH A +60\n- Listen for: a siren, brightening as it rises.",
+          "set": {
+            "ui.page": "mod1",
+            "mod1.dest_a": "pitch",
+            "mod1.rate": 0.5,
+            "mod1.depth_a": 60
+          }
+        }
+      ],
+      "context": {
+        "mod1.depth_a": "In this sound: how far the siren swings.",
+        "mod1.rate": "In this sound: how fast it wails."
+      },
+      "tweaks": [
+        {
+          "id": "mod1.shape",
+          "try": "Turn SHAPE to SQ",
+          "hear": "A two-tone siren, the motors racing between two speeds."
+        },
+        {
+          "id": "mod1.rate",
+          "try": "Turn RATE/SUBDIV to about 6 Hz",
+          "hear": "A fast, warbling alarm."
+        }
+      ]
+    }
+  ]
+}
