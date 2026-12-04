@@ -850,6 +850,8 @@ function createVoice(
     br: 0.2,
     rA: 1,
     rD: 1,
+    t: 0,
+    from: 0,
   });
   const env = [mkEnv(), mkEnv(), mkEnv()];
   // `oscAssign.env` (the MicroFreak's paraphony): each oscillator's note runs its own copy of the VCA's envelope.
@@ -1294,6 +1296,7 @@ function createVoice(
       t.r = e.r;
       // `curve` { a, d, r } 0..1 (0.5 = straight line, lower = fast start, higher = slow start) switches the envelope to
       // timed stages that last exactly a / d / r seconds, as on the DeepMind. Without it, the RC-style curves below.
+      if (e.curve && !t.curved) toCurved(t);
       t.curved = !!e.curve;
       if (e.curve) {
         t.pa = curveP(e.curve.a);
@@ -2011,7 +2014,23 @@ function createVoice(
   }
 
   /** Give `d` the settings of `s` (its times, curves, levels and this sample's rates), keeping its own stage and level. */
+  /**
+   * An envelope switched to curved while it runs (a CURVE knob turned off centre mid-note). The curved stages time
+   * themselves from `t` and start from `from`, which the RC stages never set, so it carries on from the level it is at
+   * (t-390). The curved decay assumes a start at full level, so a decay or hold mid-way hands over to the sustain glide;
+   * the curved stages have no delay or hold, so a delay goes to the attack and a held-then-released one to the release.
+   */
+  function toCurved(e: VoiceEnv) {
+    if (e.stage === 0) return;
+    e.t = 0;
+    e.from = e.level;
+    if (e.stage === 2 || e.stage === 6) e.stage = 3;
+    else if (e.stage === 5) e.stage = 1;
+    else if (e.stage === 7) e.stage = 4;
+  }
+
   function followEnv(d: VoiceEnv, s: VoiceEnv) {
+    if (s.curved && !d.curved) toCurved(d);
     d.a = s.a;
     d.d = s.d;
     d.s = s.s;

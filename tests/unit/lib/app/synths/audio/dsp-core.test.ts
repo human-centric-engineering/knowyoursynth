@@ -1586,3 +1586,31 @@ describe('stereo output amplifiers (outAmps)', () => {
     expect(rms(r.out)).toBeGreaterThan(0.01);
   });
 });
+
+describe('an envelope switched to curved while it runs (t-390)', () => {
+  const straight = { a: 0.01, d: 0.05, s: 0.6, r: 0.2 };
+  const curved = { ...straight, curve: { a: 0.7, d: 0.7, r: 0.7 } };
+  // A CURVE knob turned off centre mid-note: the curved stages used to start on an unset clock and level, so the
+  // envelope went NaN, the NaN reached the filter, and the voice stayed silent until the page reloaded.
+  it.each([
+    ['decay', 1200, 24000],
+    ['sustain', 9600, 24000],
+    ['release', 26400, 24000],
+  ])('carries on from where it is when switched in its %s', (_stage, at, off) => {
+    const before = monoParams({ env1: straight, env2: straight });
+    const after = monoParams({ env1: curved, env2: curved });
+    const r = render(before, {
+      len: 48000,
+      events: [
+        [0, { type: 'noteOn', n: 60 }],
+        [at, { type: 'params', p: after }],
+        [off, { type: 'noteOff', n: 60 }],
+        // a later note must still sound: a NaN never recovers
+        [40000, { type: 'noteOn', n: 60 }],
+      ],
+    });
+    expect(allFinite(r.out)).toBe(true);
+    expect(rms(r.out, at, at + 2400)).toBeGreaterThan(0);
+    expect(rms(r.out, 42000, 48000)).toBeGreaterThan(0.01);
+  });
+});
