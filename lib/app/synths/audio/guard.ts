@@ -10,12 +10,15 @@
  *   params, and the tempo, phrase and pattern still in effect, in the order the page sent them (each may override the
  *   one before). A pattern starts again from the start of the loop playing then, with the next loop still queued.
  *   Never notes: a key still held is let go;
- * - a fresh synth that fails again within a second, with no new params since, is not made again in a loop: the voice
- *   stays silent until the page sends new params, which may be what mends it. New params get a fresh try, once: a
- *   fresh synth told the params that broke the old one is broken by them too, before the mended ones arrive;
+ * - a fresh synth that fails again within a second is not made again in a loop: the voice stays silent until the page
+ *   sends new params, which may be what mends it. New params since the last reset earn another try, since a fresh
+ *   synth told the params that broke the old one is broken by them too before the mended ones arrive; but never more
+ *   than {@link BURST} resets in a row a second apart, so a knob dragged through a range that breaks the synth does not
+ *   remake it on every block. Stopped, new params are tried on a fresh synth at most every {@link RETRY_SECONDS};
  * - each reset is reported as a `reset` event, which the page logs; `stopped` says whether the voice is now silent.
  *
- * What it keeps is bounded: one of each kind of message, and a pattern as the loop playing and the one queued.
+ * What it keeps is bounded, and only what the pattern player itself accepted: one of each kind of message, and a
+ * pattern as the loop playing and the one queued. It allocates nothing per block.
  */
 
 import {
@@ -24,11 +27,20 @@ import {
   type SynthEvent,
   type SynthMessage,
 } from '@/lib/app/synths/audio/dsp-core';
-import type { BackingSettings } from '@/lib/app/synths/audio/backing';
-import type { PatternLoop, PatternMessage } from '@/lib/app/synths/audio/pattern-player';
+import { playableBacking, type BackingSettings } from '@/lib/app/synths/audio/backing';
+import {
+  playable,
+  type PatternLoop,
+  type PatternMessage,
+} from '@/lib/app/synths/audio/pattern-player';
 
 /** Why the voice was reset: the DSP threw, or it put out a sample that is not a finite number. */
 export type ResetReason = Extract<SynthEvent, { type: 'reset' }>['reason'];
+
+/** Resets, each within a second of the last, after which the voice stops whatever params arrive. */
+export const BURST = 4;
+/** How often a stopped voice tries new params on a fresh synth. */
+export const RETRY_SECONDS = 0.25;
 
 /** What the guard makes a synth with: `createSynth` but in tests. */
 export type MakeSynth = (sr: number, onEvent: (e: SynthEvent) => void) => Synth;
@@ -51,6 +63,8 @@ interface PatternNow {
   index: number;
   muted: boolean;
   backing: BackingSettings | undefined;
+  /** Its first loop has started: a count-in is over. */
+  counted: boolean;
 }
 
 /** Something kept, with the order the page sent it in. */
@@ -82,17 +96,22 @@ export function createGuardedSynth(
   let stopped = false;
   /** The page has sent params since the last reset. */
   let newParams = false;
+  /** Resets in a row, each within a second of the last. */
+  let burst = 0;
 
   /** The player's events keep the guard's pattern where the player's is. */
   const events = (e: SynthEvent) => {
     if (e.type === 'phraseEnd') phrase = null;
     else if (e.type === 'patternEnd') pattern = null;
-    else if (e.type === 'loop' && e.start && pattern && e.index !== pattern.m.index) {
-      // the next loop has started: it is the one playing now
+    else if (e.type === 'loop' && e.start && pattern) {
       const p = pattern.m;
-      p.index = e.index;
-      if (p.next) p.loop = p.next;
-      p.next = undefined;
+      p.counted = true;
+      if (e.index !== p.index) {
+        // the next loop has started: it is the one playing now
+        p.index = e.index;
+        if (p.next) p.loop = p.next;
+        p.next = undefined;
+      }
     }
     onEvent(e);
   };
@@ -123,6 +142,9 @@ export function createGuardedSynth(
         pattern = null;
         break;
       case 'pattern':
+        // as the player: an unplayable loop is ignored, and a pattern starting stops a phrase (without a phraseEnd)
+        if (!playable(m.loop)) break;
+        phrase = null;
         pattern = {
           at,
           m: {
@@ -131,21 +153,26 @@ export function createGuardedSynth(
             next: undefined,
             index: m.index ?? 0,
             muted: m.muted === true,
-            backing: m.backing,
+            backing: playableBacking(m.backing) ? m.backing : undefined,
+            counted: false,
           },
         };
         break;
       case 'patternNext':
-        if (p) p.next = m.loop;
+        if (p && (m.loop === null || playable(m.loop))) p.next = m.loop;
         break;
       case 'patternEdit':
-        if (p) p.loop = m.loop;
+        if (p && playable(m.loop)) {
+          p.loop = m.loop;
+          // the player drops a loop queued before the edit, which would undo it; an end stays queued
+          if (p.next) p.next = undefined;
+        }
         break;
       case 'patternMute':
-        if (p) p.muted = m.muted;
+        if (p) p.muted = m.muted === true;
         break;
       case 'patternBacking':
-        if (p) p.backing = m.backing;
+        if (p && playableBacking(m.backing)) p.backing = m.backing;
         break;
       case 'stopPattern':
         pattern = null;
@@ -162,13 +189,14 @@ export function createGuardedSynth(
     if (tempo) rest.push({ at: tempo.at, m: [tempo.m] });
     if (phrase) rest.push({ at: phrase.at, m: [phrase.m] });
     if (p) {
-      // from the start of the loop playing now, with no count-in: it was counted in once
+      // from the start of the loop playing now; still counting in, from the start as the page sent it
+      const counted = p.m.counted;
       const start: StartPattern = {
         ...p.m.start,
         loop: p.m.loop,
         index: p.m.index,
-        beat: 0,
-        countIn: 0,
+        beat: counted ? 0 : p.m.start.beat,
+        countIn: counted ? 0 : p.m.start.countIn,
         muted: p.m.muted,
         backing: p.m.backing,
       };
@@ -195,8 +223,11 @@ export function createGuardedSynth(
   }
 
   function reset(reason: ResetReason) {
-    // a new synth that fails again within a second, on the same params, will most likely keep failing on them
-    stopped = sinceReset >= 0 && sinceReset < sr && !newParams;
+    // a new synth that fails again within a second will most likely keep failing: unless new params came since, and
+    // not over and over
+    const soon = sinceReset >= 0 && sinceReset < sr;
+    burst = soon ? burst + 1 : 1;
+    stopped = soon && (!newParams || burst >= BURST);
     newParams = false;
     resets++;
     sinceReset = 0;
@@ -204,17 +235,19 @@ export function createGuardedSynth(
     onEvent({ type: 'reset', reason, stopped });
   }
 
+  /** Stopped, with new params waiting: a fresh synth for them, counted and reported like any reset. */
+  function retry() {
+    newParams = false;
+    resets++;
+    sinceReset = 0;
+    stopped = !fresh();
+    onEvent({ type: 'reset', reason: 'params', stopped });
+  }
+
   function handle(m: SynthMessage) {
     remember(m);
-    if (stopped) {
-      if (m.type !== 'params') return;
-      // new params: one try on a new synth; failing within the second, it stops again
-      newParams = false;
-      sinceReset = 0;
-      stopped = !fresh();
-      if (stopped) onEvent({ type: 'reset', reason: 'error', stopped });
-      return;
-    }
+    // stopped, the messages are kept for the next try (see `process`)
+    if (stopped) return;
     try {
       synth!.handle(m);
     } catch {
@@ -229,7 +262,6 @@ export function createGuardedSynth(
     backL?: Float32Array,
     backR?: Float32Array
   ) {
-    const bufs = [out, right, backL, backR].filter((b): b is Float32Array => !!b);
     let failed: ResetReason | null = null;
     if (!stopped) {
       try {
@@ -237,17 +269,25 @@ export function createGuardedSynth(
       } catch {
         failed = 'error';
       }
-      if (!failed)
-        for (const b of bufs)
-          for (let i = 0; i < n; i++)
-            if (!Number.isFinite(b[i])) {
-              failed = 'nonFinite';
-              break;
-            }
+      if (!failed && !(finite(out, n) && finite(right, n) && finite(backL, n) && finite(backR, n)))
+        failed = 'nonFinite';
     }
-    if (stopped || failed) for (const b of bufs) b.fill(0, 0, n);
+    if (stopped || failed) {
+      out.fill(0, 0, n);
+      right?.fill(0, 0, n);
+      backL?.fill(0, 0, n);
+      backR?.fill(0, 0, n);
+    }
     if (sinceReset >= 0) sinceReset += n;
+    // a new synth, after this block: it plays from the next, which is where the caller starts its count again
     if (failed) reset(failed);
+    else if (stopped && newParams && sinceReset >= sr * RETRY_SECONDS) retry();
+  }
+
+  /** Every one of the first `n` samples is a finite number (or there is no buffer). */
+  function finite(b: Float32Array | undefined, n: number): boolean {
+    if (b) for (let i = 0; i < n; i++) if (!Number.isFinite(b[i])) return false;
+    return true;
   }
 
   // the first synth is made as createSynth would be: a throw here is the caller's to see

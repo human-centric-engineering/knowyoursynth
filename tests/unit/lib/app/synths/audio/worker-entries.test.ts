@@ -135,12 +135,21 @@ describe('worklet-entry', () => {
       { type: 'reset', reason: 'nonFinite', stopped: false },
       { type: 'reset', reason: 'nonFinite', stopped: true },
     ]);
-    // good params again: a fresh synth plays the pattern from its start, at the context's frame 1,000
+    // good params again: tried on a fresh synth a quarter second after the stop, which plays the pattern from its
+    // start at the context's frame for that block
     posted.length = 0;
-    vi.stubGlobal('currentFrame', 1000);
     send({ type: 'params', p: monoParams() });
-    proc.process([], [out]);
-    expect(posted).toContainEqual(expect.objectContaining({ type: 'loop', index: 0, frame: 1000 }));
+    let frame = 384;
+    for (; frame < 48000 && !posted.some((e) => e.type === 'loop'); frame += 128) {
+      vi.stubGlobal('currentFrame', frame);
+      proc.process([], [out]);
+    }
+    const back = frame - 128;
+    expect(back - 384).toBeGreaterThanOrEqual(12000 - 256);
+    expect(back - 384).toBeLessThan(12000 + 128);
+    expect(posted).toContainEqual({ type: 'reset', reason: 'params', stopped: false });
+    expect(posted).toContainEqual(expect.objectContaining({ type: 'loop', index: 0, frame: back }));
+    vi.stubGlobal('currentFrame', frame);
     proc.process([], [out]);
     expect(out[0].some((x) => x !== 0)).toBe(true);
     expect(out[0].every((x) => Number.isFinite(x))).toBe(true);

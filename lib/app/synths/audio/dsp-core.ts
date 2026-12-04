@@ -151,10 +151,11 @@ export type SynthEvent =
   | { type: 'allOff' }
   | { type: 'phraseEnd' }
   /**
-   * The voice's guard made the synth again (`guard.ts`): it threw (`error`) or put out a sample that is not a finite
-   * number (`nonFinite`). `stopped`: it failed again straight after a reset, so it is silent until new params.
+   * The voice's guard made the synth again (`guard.ts`): it threw (`error`), put out a sample that is not a finite
+   * number (`nonFinite`), or had stopped and new params came (`params`). `stopped`: the voice is now silent, until new
+   * params.
    */
-  | { type: 'reset'; reason: 'error' | 'nonFinite'; stopped: boolean }
+  | { type: 'reset'; reason: 'error' | 'nonFinite' | 'params'; stopped: boolean }
   | PatternEvent
   | MeterEvent;
 
