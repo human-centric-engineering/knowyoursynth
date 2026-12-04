@@ -3926,6 +3926,19 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
     return layer2P && i % blockOf() >= stackOf() * 2 ? layer2P : layerP;
   };
   /**
+   * The layers turned right down (t-392): their voices are not run. A layer's sound leaves its voice through the VCA,
+   * scaled by `vca.gain`; at 0, with no delay or reverb after it to ring on and no cables or normals to route round
+   * it, it adds nothing, and running it costs a whole voice per note (the MOTOR Synth's Voice 2 and DCO, down in most
+   * of its sounds). Its voice picks up from the next note's gate once it is turned up. Index 0 is the top-level
+   * settings, which always run.
+   */
+  const silentLayer = [false, false, false];
+  const silent = (q: VoiceParams | null): boolean =>
+    !!q && q.vca.gain === 0 && !q.delay && !q.rev && !(q.cables && q.cables.length) && !q.normals;
+  /** Which settings voice `i` plays: 0 the top level, 1 the layer, 2 the third layer. */
+  const stackIndex = (i: number): number =>
+    !layerP || firstStack(i) ? 0 : layer2P && i % blockOf() >= stackOf() * 2 ? 2 : 1;
+  /**
    * Which motor voice `i` is (`OscParams.motor`): the voices of each stack in turn, numbered across the notes, the
    * layer's after the first setting's, so a four-note MOTOR Synth's voices are its eight motors and its DCO.
    */
@@ -4008,6 +4021,8 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
       layerHold = lh;
     } else layerP = null;
     layer2P = layerP && p.layer2 && layerSplit == null ? { ...p.layer2, wheel: p.wheel } : null;
+    silentLayer[1] = silent(layerP);
+    silentLayer[2] = silent(layer2P);
     split = layerP && layerSplit != null ? layerSplit : null;
     const st = stackOf();
     const n = q.mono ? 1 : Math.max(1, Math.floor(q.voices / st));
@@ -4657,7 +4672,7 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
       const k = Math.min(events(n - i), n - i);
       const buf = scratch.subarray(0, k);
       for (let v = 0; v < voices.length; v++) {
-        if (voices[v].idle()) continue;
+        if (silentLayer[stackIndex(v)] || voices[v].idle()) continue;
         voices[v].process(buf, k);
         for (let s = 0; s < k; s++) out[i + s] += buf[s];
       }
@@ -4759,7 +4774,8 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
         motorLvOut.push(0);
       }
       const mk = meters[k];
-      if (v.idle() || !mk) return;
+      // a layer turned right down is not run (`silentLayer`): its motors show at rest
+      if (silentLayer[stackIndex(k)] || v.idle() || !mk) return;
       motorHzOut[u] = mk.oscHz ? mk.oscHz[0] || 0 : 0;
       motorLvOut[u] = mk.amp || 0;
     });
