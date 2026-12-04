@@ -1296,7 +1296,7 @@ function createVoice(
       t.r = e.r;
       // `curve` { a, d, r } 0..1 (0.5 = straight line, lower = fast start, higher = slow start) switches the envelope to
       // timed stages that last exactly a / d / r seconds, as on the DeepMind. Without it, the RC-style curves below.
-      if (e.curve && !t.curved) toCurved(t);
+      const wasCurved = !!t.curved;
       t.curved = !!e.curve;
       if (e.curve) {
         t.pa = curveP(e.curve.a);
@@ -1318,6 +1318,7 @@ function createVoice(
       t.loopAll = !!e.loop && !!e.loopAll;
       t.freeze = !!e.freeze;
       t.free = !!e.free;
+      if (t.curved !== wasCurved) curveSwitched(t);
     });
     if (first) {
       cutLog = cutLogT;
@@ -1948,6 +1949,8 @@ function createVoice(
       e.from = e.level;
     }
     e.prevGate = g;
+    // `freeze` (Wasp HOLD), as in the RC envelope: gate changes are noted, the level stays put
+    if (e.freeze) return e.level;
     switch (e.stage) {
       case 1:
         e.t! += e.rA / (Math.max(e.a, 0.0002) * sr);
@@ -2013,24 +2016,43 @@ function createVoice(
     }
   }
 
-  /** Give `d` the settings of `s` (its times, curves, levels and this sample's rates), keeping its own stage and level. */
   /**
-   * An envelope switched to curved while it runs (a CURVE knob turned off centre mid-note). The curved stages time
-   * themselves from `t` and start from `from`, which the RC stages never set, so it carries on from the level it is at
-   * (t-390). The curved decay assumes a start at full level, so a decay or hold mid-way hands over to the sustain glide;
-   * the curved stages have no delay or hold, so a delay goes to the attack and a held-then-released one to the release.
+   * An envelope switched between curved and RC while it runs (a CURVE knob turned off or back to centre mid-note), after
+   * its new settings are in. The two share stages 1 (attack), 2 (decay) and 4 (release), but the curved stages time
+   * themselves from `t` and `from`, which the RC stages never set: left unset the level went NaN, the NaN reached the
+   * filter and the voice stayed silent until a reload (t-390). So each carries on from the level it is at:
+   *
+   * - an attack or release starts its curved stage from that level;
+   * - a decay (or `loopAll`'s held release, stage 7, which falls to silence as a looping curved decay does) goes on
+   *   along the curved fall from the point that gives that level, still looping where it did;
+   * - the curved stages have no delay or hold, so a delay goes to the attack and a hold to the start of the decay;
+   * - back to RC, the curved sustain (stage 3, which RC does not have) goes to RC's decay, which settles on the sustain.
    */
-  function toCurved(e: VoiceEnv) {
+  function curveSwitched(e: VoiceEnv) {
     if (e.stage === 0) return;
+    if (!e.curved) {
+      if (e.stage === 3) e.stage = 2;
+      return;
+    }
     e.t = 0;
     e.from = e.level;
-    if (e.stage === 2 || e.stage === 6) e.stage = 3;
-    else if (e.stage === 5) e.stage = 1;
-    else if (e.stage === 7) e.stage = 4;
+    if (e.stage === 5) e.stage = 1;
+    else if (e.stage === 6) e.stage = 2;
+    else if (e.stage === 2 || e.stage === 7) {
+      const s = e.loop ? 0 : e.s;
+      if (!e.loop && e.level <= s) e.stage = 3;
+      else {
+        // the curved decay is level = s + (1 − s)(1 − t^pd): solve it for t
+        const k = 1 - (e.level - s) / Math.max(1 - s, 1e-6);
+        e.t = Math.min(Math.pow(Math.min(Math.max(k, 0), 1), 1 / (e.pd ?? 1)), 0.999999);
+        e.stage = 2;
+      }
+    }
   }
 
+  /** Give `d` the settings of `s` (its times, curves, levels and this sample's rates), keeping its own stage and level. */
   function followEnv(d: VoiceEnv, s: VoiceEnv) {
-    if (s.curved && !d.curved) toCurved(d);
+    const wasCurved = !!d.curved;
     d.a = s.a;
     d.d = s.d;
     d.s = s.s;
@@ -2049,6 +2071,7 @@ function createVoice(
     d.freeze = s.freeze;
     d.rA = s.rA;
     d.rD = s.rD;
+    if (!!d.curved !== wasCurved) curveSwitched(d);
   }
   function runEnv(e: VoiceEnv, g: boolean) {
     if (e.curved) return runEnvC(e, g);
