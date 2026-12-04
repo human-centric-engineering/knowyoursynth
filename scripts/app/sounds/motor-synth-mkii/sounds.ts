@@ -103,7 +103,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Brake the motors as they fade',
         module: 'glide',
-        why: 'With ALT, the FROM and ACCEL knobs are TO and BRAKE. TO at −12 heads an octave down, and BRAKE takes about a second and a half to get there.',
+        why: 'With ALT, the FROM and ACCEL knobs are TO and BRAKE. TO at −12 heads an octave down, and BRAKE takes a little over a second to get there.',
         set: { 'ui.alt': true, 'v1.to': -12, 'v1.brake': 70 },
         listen: 'each chord sagging down in pitch as it dies away.',
       },
@@ -275,16 +275,21 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'Slide between notes',
         module: 'glide',
-        why: 'ACCEL MODE on GLIDE, on the V1 ACCEL / TONE page, and ACCEL LINK so Voice 2 follows. ACCEL sets the slide up, BRAKE (with ALT) the slide down.',
+        why: 'ACCEL MODE on GLIDE, on the V1 ACCEL / TONE page, and ACCEL LINK so Voice 2 follows. ACCEL sets the time to slide up to a note.',
         set: {
           'ui.page': 'v1mot',
           'v1.accel_mode': 'glide',
           'link.accel': true,
           'v1.accel': 25,
-          'ui.alt': true,
-          'v1.brake': 12,
         },
-        listen: 'each note sliding into the next, quicker going down than up.',
+        listen: 'each note sliding into the next.',
+      },
+      {
+        title: 'Quicker going down',
+        module: 'glide',
+        why: 'With ALT, the ACCEL knob is BRAKE: in GLIDE mode, the time to slide down to a note.',
+        set: { 'ui.alt': true, 'v1.brake': 12 },
+        listen: 'slides that are quicker going down than up.',
       },
       {
         title: 'Pluck it',
@@ -307,7 +312,11 @@ export const SOUNDS: SoundSpec[] = [
       'v1.brake': 'In this sound: the time to slide down.',
     },
     tweaks: [
-      { id: 'v1.accel', try: 'Turn ACCEL to 50', hear: 'Lazy slides upwards that blur the line.' },
+      {
+        id: 'v1.brake',
+        try: 'Turn BRAKE to 40',
+        hear: 'Lazy slides downwards that blur the line.',
+      },
       {
         id: 'kbd.poly',
         try: 'Turn KEYS to POLY',
@@ -343,18 +352,18 @@ export const SOUNDS: SoundSpec[] = [
         listen: 'a hollow, ring-modulated tone.',
       },
       {
-        title: 'Detune the modulator',
-        module: 'osc',
-        why: 'Voice 2 two octaves up at 2′, and 30 cents sharp with its PITCH ENCODER, so the partials fall between the harmonics.',
-        set: { 'v2.scale': "2'", 'v2.detune': 30 },
-        listen: 'a clangorous, bell-like tone.',
-      },
-      {
         title: 'Strike and ring',
         module: 'env',
         why: 'Voice 1’s amp envelope on AD, on the V1 AMP ENV page, with a medium DECAY: each note struck and dying away.',
         set: { 'ui.page': 'v1amp', 'v1.amp_mode': 'AD', 'v1.amp_decay': 58 },
-        listen: 'struck bells that ring out.',
+        listen: 'hollow notes, struck and dying away.',
+      },
+      {
+        title: 'Detune the modulator',
+        module: 'osc',
+        why: 'Voice 2 two octaves up at 2′, and 30 cents sharp with its PITCH ENCODER, back on the VOICES page where the encoders are the detunes, so the partials fall between the harmonics.',
+        set: { 'ui.page': 'voices', 'v2.scale': "2'", 'v2.detune': 30 },
+        listen: 'clangorous bells that ring out.',
       },
     ],
     context: {
@@ -396,13 +405,6 @@ export const SOUNDS: SoundSpec[] = [
         listen: 'a buzzing, distorted tone.',
       },
       {
-        title: 'Swing it with Voice 2',
-        module: 'mod',
-        why: 'CROSS MOD at 55, on FM: Voice 2’s motor, a fifth up at 4′ less five semitones of detune, swings Voice 1’s speed.',
-        set: { 'xmod.depth': 55, 'v2.scale': "4'", 'v2.detune': -500 },
-        listen: 'a metallic snarl in the tone.',
-      },
-      {
         title: 'Open it on each note',
         module: 'filter',
         why: 'A low cutoff with some resonance, opened by the filter envelope. Its DECAY is on the V1 FILTER ENV page.',
@@ -413,6 +415,13 @@ export const SOUNDS: SoundSpec[] = [
           'ui.page': 'v1fenv',
           'v1.fenv_decay': 45,
         },
+        listen: 'each buzzing note opening, then closing.',
+      },
+      {
+        title: 'Swing it with Voice 2',
+        module: 'mod',
+        why: 'CROSS MOD at 55, on FM: Voice 2’s motor, a fifth up at 4′ less five semitones of detune on the VOICES page, where the encoders are the detunes, swings Voice 1’s speed.',
+        set: { 'ui.page': 'voices', 'xmod.depth': 55, 'v2.scale': "4'", 'v2.detune': -500 },
         listen: 'each note snarling open, then closing.',
       },
     ],
@@ -512,18 +521,18 @@ export const SOUNDS: SoundSpec[] = [
         listen: 'a hollow, buzzy layer over the motors.',
       },
       {
-        title: 'Sweep its width',
-        module: 'lfo',
-        why: 'Modulator 3, on its MOD 3 page, sent to DCO PW slowly: the pulse narrows and widens.',
-        set: { 'ui.page': 'mod3', 'mod3.dest_a': 'dco_pw', 'mod3.rate': 0.6, 'mod3.depth_a': 60 },
-        listen: 'the DCO layer swirling.',
-      },
-      {
         title: 'Shape the chords',
         module: 'env',
         why: 'A medium RELEASE on both, Voice 1’s on the V1 AMP ENV page, and ENV LINK for the DCO to follow.',
         set: { 'ui.page': 'v1amp', 'v1.amp_release': 40, 'link.env': true },
         listen: 'chords that ring on a little after you let go.',
+      },
+      {
+        title: 'Sweep its width',
+        module: 'lfo',
+        why: 'Modulator 3, on its MOD 3 page, sent to DCO PW slowly: the pulse narrows and widens.',
+        set: { 'ui.page': 'mod3', 'mod3.dest_a': 'dco_pw', 'mod3.rate': 0.6, 'mod3.depth_a': 60 },
+        listen: 'the DCO layer swirling as the chords ring on.',
       },
     ],
     context: {

@@ -108,7 +108,7 @@
         {
           "title": "Brake the motors as they fade",
           "module": "glide",
-          "why": "With ALT, the FROM and ACCEL knobs are TO and BRAKE. TO at −12 heads an octave down, and BRAKE takes about a second and a half to get there.\n- ALT lit\n- V1 TO −12 · −12 st\n- V1 BRAKE 70 · 1.3 s\n- Listen for: each chord sagging down in pitch as it dies away.",
+          "why": "With ALT, the FROM and ACCEL knobs are TO and BRAKE. TO at −12 heads an octave down, and BRAKE takes a little over a second to get there.\n- ALT lit\n- V1 TO −12 · −12 st\n- V1 BRAKE 70 · 1.3 s\n- Listen for: each chord sagging down in pitch as it dies away.",
           "set": {
             "ui.alt": true,
             "v1.to": -12,
@@ -340,12 +340,19 @@
         {
           "title": "Slide between notes",
           "module": "glide",
-          "why": "ACCEL MODE on GLIDE, on the V1 ACCEL / TONE page, and ACCEL LINK so Voice 2 follows. ACCEL sets the slide up, BRAKE (with ALT) the slide down.\n- MENU V1 ACCEL / TONE\n- ALT lit\n- V1 ACCEL / BRAKE mode GLIDE\n- ACCEL LINK lit\n- V1 ACCEL 25 · 56 ms\n- V1 BRAKE 12 · 23 ms\n- Listen for: each note sliding into the next, quicker going down than up.",
+          "why": "ACCEL MODE on GLIDE, on the V1 ACCEL / TONE page, and ACCEL LINK so Voice 2 follows. ACCEL sets the time to slide up to a note.\n- MENU V1 ACCEL / TONE\n- V1 ACCEL / BRAKE mode GLIDE\n- ACCEL LINK lit\n- V1 ACCEL 25 · 56 ms\n- Listen for: each note sliding into the next.",
           "set": {
             "ui.page": "v1mot",
             "v1.accel_mode": "glide",
             "link.accel": true,
-            "v1.accel": 25,
+            "v1.accel": 25
+          }
+        },
+        {
+          "title": "Quicker going down",
+          "module": "glide",
+          "why": "With ALT, the ACCEL knob is BRAKE: in GLIDE mode, the time to slide down to a note.\n- ALT lit\n- V1 BRAKE 12 · 23 ms\n- Listen for: slides that are quicker going down than up.",
+          "set": {
             "ui.alt": true,
             "v1.brake": 12
           }
@@ -371,9 +378,9 @@
       },
       "tweaks": [
         {
-          "id": "v1.accel",
-          "try": "Turn ACCEL to 50",
-          "hear": "Lazy slides upwards that blur the line."
+          "id": "v1.brake",
+          "try": "Turn BRAKE to 40",
+          "hear": "Lazy slides downwards that blur the line."
         },
         {
           "id": "kbd.poly",
@@ -416,22 +423,23 @@
           }
         },
         {
-          "title": "Detune the modulator",
-          "module": "osc",
-          "why": "Voice 2 two octaves up at 2′, and 30 cents sharp with its PITCH ENCODER, so the partials fall between the harmonics.\n- V2 SCALE 2'\n- V2 DETUNE 30 · +30 ct\n- Listen for: a clangorous, bell-like tone.",
-          "set": {
-            "v2.scale": "2'",
-            "v2.detune": 30
-          }
-        },
-        {
           "title": "Strike and ring",
           "module": "env",
-          "why": "Voice 1’s amp envelope on AD, on the V1 AMP ENV page, with a medium DECAY: each note struck and dying away.\n- MENU V1 AMP ENV\n- V1 amp envelope mode AD\n- V1 AMP DECAY 58 · 610 ms\n- Listen for: struck bells that ring out.",
+          "why": "Voice 1’s amp envelope on AD, on the V1 AMP ENV page, with a medium DECAY: each note struck and dying away.\n- MENU V1 AMP ENV\n- V1 amp envelope mode AD\n- V1 AMP DECAY 58 · 610 ms\n- Listen for: hollow notes, struck and dying away.",
           "set": {
             "ui.page": "v1amp",
             "v1.amp_mode": "AD",
             "v1.amp_decay": 58
+          }
+        },
+        {
+          "title": "Detune the modulator",
+          "module": "osc",
+          "why": "Voice 2 two octaves up at 2′, and 30 cents sharp with its PITCH ENCODER, back on the VOICES page where the encoders are the detunes, so the partials fall between the harmonics.\n- MENU VOICES\n- V2 SCALE 2'\n- V2 DETUNE 30 · +30 ct\n- Listen for: clangorous bells that ring out.",
+          "set": {
+            "ui.page": "voices",
+            "v2.scale": "2'",
+            "v2.detune": 30
           }
         }
       ],
@@ -483,25 +491,26 @@
           }
         },
         {
-          "title": "Swing it with Voice 2",
-          "module": "mod",
-          "why": "CROSS MOD at 55, on FM: Voice 2’s motor, a fifth up at 4′ less five semitones of detune, swings Voice 1’s speed.\n- CROSS MOD (xmod depth) 55\n- V2 SCALE 4'\n- V2 DETUNE −500 · −500 ct\n- Listen for: a metallic snarl in the tone.",
-          "set": {
-            "xmod.depth": 55,
-            "v2.scale": "4'",
-            "v2.detune": -500
-          }
-        },
-        {
           "title": "Open it on each note",
           "module": "filter",
-          "why": "A low cutoff with some resonance, opened by the filter envelope. Its DECAY is on the V1 FILTER ENV page.\n- MENU V1 FILTER ENV\n- V1 CUTOFF 500 · 500 Hz\n- V1 RESONANCE 40\n- V1 FILTER ENV AMOUNT +70\n- V1 FILTER ENV DECAY 45 · 210 ms\n- Listen for: each note snarling open, then closing.",
+          "why": "A low cutoff with some resonance, opened by the filter envelope. Its DECAY is on the V1 FILTER ENV page.\n- MENU V1 FILTER ENV\n- V1 CUTOFF 500 · 500 Hz\n- V1 RESONANCE 40\n- V1 FILTER ENV AMOUNT +70\n- V1 FILTER ENV DECAY 45 · 210 ms\n- Listen for: each buzzing note opening, then closing.",
           "set": {
             "v1.cutoff": 500,
             "v1.resonance": 40,
             "v1.env_amt": 70,
             "ui.page": "v1fenv",
             "v1.fenv_decay": 45
+          }
+        },
+        {
+          "title": "Swing it with Voice 2",
+          "module": "mod",
+          "why": "CROSS MOD at 55, on FM: Voice 2’s motor, a fifth up at 4′ less five semitones of detune on the VOICES page, where the encoders are the detunes, swings Voice 1’s speed.\n- MENU VOICES\n- CROSS MOD (xmod depth) 55\n- V2 SCALE 4'\n- V2 DETUNE −500 · −500 ct\n- Listen for: each note snarling open, then closing.",
+          "set": {
+            "ui.page": "voices",
+            "xmod.depth": 55,
+            "v2.scale": "4'",
+            "v2.detune": -500
           }
         }
       ],
@@ -632,17 +641,6 @@
           }
         },
         {
-          "title": "Sweep its width",
-          "module": "lfo",
-          "why": "Modulator 3, on its MOD 3 page, sent to DCO PW slowly: the pulse narrows and widens.\n- MENU MOD 3\n- MOD 3 destination A DCO PW\n- MOD 3 RATE 0.6 · 0.60 Hz\n- MOD 3 DEPTH A +60\n- Listen for: the DCO layer swirling.",
-          "set": {
-            "ui.page": "mod3",
-            "mod3.dest_a": "dco_pw",
-            "mod3.rate": 0.6,
-            "mod3.depth_a": 60
-          }
-        },
-        {
           "title": "Shape the chords",
           "module": "env",
           "why": "A medium RELEASE on both, Voice 1’s on the V1 AMP ENV page, and ENV LINK for the DCO to follow.\n- MENU V1 AMP ENV\n- V1 AMP RELEASE 40 · 140 ms\n- ENV LINK lit\n- Listen for: chords that ring on a little after you let go.",
@@ -650,6 +648,17 @@
             "ui.page": "v1amp",
             "v1.amp_release": 40,
             "link.env": true
+          }
+        },
+        {
+          "title": "Sweep its width",
+          "module": "lfo",
+          "why": "Modulator 3, on its MOD 3 page, sent to DCO PW slowly: the pulse narrows and widens.\n- MENU MOD 3\n- MOD 3 destination A DCO PW\n- MOD 3 RATE 0.6 · 0.60 Hz\n- MOD 3 DEPTH A +60\n- Listen for: the DCO layer swirling as the chords ring on.",
+          "set": {
+            "ui.page": "mod3",
+            "mod3.dest_a": "dco_pw",
+            "mod3.rate": 0.6,
+            "mod3.depth_a": 60
           }
         }
       ],

@@ -310,6 +310,23 @@ describe('the modulators', () => {
     expect(routes(q.layer!.routes, 'lfo')).toEqual([{ src: 'lfo', dst: 'pitchAll', amt: 3 }]);
   });
 
+  it('reach the DCO’s cutoff through the filter ROUTE sends it to', () => {
+    const own = run({ 'mod1.dest_a': 'dco_cutoff', 'mod1.depth_a': 50 });
+    expect(routes(own.layer2!.routes, 'lfo')).toEqual([{ src: 'lfo', dst: 'cutoff', amt: 2.5 }]);
+    const v1Cut = { 'mod1.dest_a': 'v1_cutoff', 'mod1.depth_a': 50 };
+    expect(routes(run(v1Cut).layer2!.routes, 'lfo')).toEqual([]);
+    const via = { 'dco.route': 'v1_filter', ...v1Cut };
+    expect(routes(run(via).layer2!.routes, 'lfo')).toEqual([
+      { src: 'lfo', dst: 'cutoff', amt: 2.5 },
+    ]);
+    const bypassed = run({
+      'dco.route': 'v2_filter',
+      'mod1.dest_a': 'dco_cutoff',
+      'mod1.depth_a': 50,
+    });
+    expect(routes(bypassed.layer2!.routes, 'lfo')).toEqual([]);
+  });
+
   it('send nothing at the centre or with no destination', () => {
     expect(run({ 'mod1.dest_a': 'none', 'mod1.depth_a': 80 }).routes).toEqual([]);
   });

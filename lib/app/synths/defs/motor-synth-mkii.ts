@@ -1461,11 +1461,13 @@ const pitchOf = (v: ControlValues, who: string): number =>
   (clamp(num(v, `${who}.detune`), -1200, 1200) + clamp(num(v, 'pitch.all'), -1200, 1200)) / 100;
 
 /**
- * The modulators' routes that reach voice `who` (`v1`, `v2` or `dco`). With `xcopy`, Voice 1's voice also holds the
- * silent copy of Voice 2's motor that CROSS MOD reads (its second oscillator): V1 PITCH then moves Voice 1's own motor
- * only (`pitch1`), and V2 PITCH reaches the copy (`pitch2`), so the copy keeps to the Voice 2 that is heard.
+ * The modulators' routes that reach voice `who` (`v1`, `v2` or `dco`). Cutoff routes follow `filterOf`, the voice whose
+ * filter it goes through: the DCO routed through Voice 1's filter hears V1 CUTOFF, not DCO CUTOFF. With `xcopy`, Voice
+ * 1's voice also holds the silent copy of Voice 2's motor that CROSS MOD reads (its second oscillator): V1 PITCH then
+ * moves Voice 1's own motor only (`pitch1`), and V2 PITCH reaches the copy (`pitch2`), so the copy follows Voice 2's
+ * pitch. Not its DRIFT: the engine's drift wanders a whole voice at once, so the copy wanders with Voice 1.
  */
-function modRoutes(v: ControlValues, who: string, xcopy = false): EngineRoute[] {
+function modRoutes(v: ControlValues, who: string, xcopy = false, filterOf = who): EngineRoute[] {
   const routes: EngineRoute[] = [];
   ([1, 2, 3] as const).forEach((n, k) =>
     (['a', 'b'] as const).forEach((ab) => {
@@ -1474,7 +1476,8 @@ function modRoutes(v: ControlValues, who: string, xcopy = false): EngineRoute[] 
       if (dest === 'none' || Math.abs(depth) < 1e-4) return;
       const [scope, what] = dest.includes('_') ? dest.split('_') : ['all', dest];
       const toCopy = xcopy && scope === 'v2' && what === 'pitch';
-      if (scope !== 'all' && scope !== who && !toCopy) return;
+      const mine = what === 'cutoff' ? filterOf : who;
+      if (scope !== 'all' && scope !== mine && !toCopy) return;
       const src = LFO_SIGNAL[k];
       if (what === 'pitch')
         routes.push({
@@ -1524,6 +1527,13 @@ function voiceOf(
           ? 'v2'
           : who;
   const drift = clamp(num(v, 'osc.detune'), 0, 100) / 100;
+  // the filter a DCO routed through ROUTE goes through is that voice's, and so is its cutoff modulation
+  const routedTo =
+    who === 'dco' && v['dco.route'] === 'v1_filter'
+      ? 'v1'
+      : who === 'dco' && v['dco.route'] === 'v2_filter'
+        ? 'v2'
+        : who;
   return {
     osc,
     noise: { level: noise },
@@ -1536,7 +1546,7 @@ function voiceOf(
     glide: { time: 0, legato: false },
     trig: { retrig: true, drone: false, repeat: false },
     ...(drift > 0 && who !== 'dco' ? { drift: { depth: DRIFT_SEMI * drift, rate: 0.7 } } : {}),
-    routes: modRoutes(v, who, xcopy),
+    routes: modRoutes(v, who, xcopy, routedTo),
   };
 }
 
