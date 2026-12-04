@@ -1637,6 +1637,14 @@ describe('an envelope switched between curved and straight while it runs (t-390)
     expect(m[8].level).toBeGreaterThan(0.5);
   });
 
+  it('carries an attack on along the curved rise, peaking when it would have', () => {
+    const slow = { a: 1, d: 0.5, s: 0.5, r: 0.2 };
+    const m = switched(slow, curved(slow), 24000, 96000, 96000);
+    expect(biggestStep(m)).toBeLessThan(0.1);
+    // about 1 s in (a meter every 2048 samples); restarting the attack from its level peaked half a second later
+    expect(m.findIndex((x) => x.level > 0.99)).toBeLessThan(28);
+  });
+
   it('starts the decay where a hold ends, rather than dropping to the sustain', () => {
     const held = { a: 0.005, d: 2, s: 0.1, r: 0.2, hold: 0.5 };
     const m = switched(held, curved(held), 9600, 48000);
@@ -1670,7 +1678,7 @@ describe('an envelope switched between curved and straight while it runs (t-390)
     expect(m.at(-2)!.level).toBeCloseTo(0.8, 2);
   });
 
-  it('stays put while frozen, curved as straight', () => {
+  it('a curved envelope stays put while frozen', () => {
     const c = curved({ a: 0.5, d: 0.05, s: 0.2, r: 0.2 });
     const m = switched(c, { ...c, freeze: true }, 9600, 46000).slice(6, -1);
     expect(m[0].level).toBeGreaterThan(0.05);

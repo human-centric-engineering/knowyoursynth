@@ -2022,9 +2022,11 @@ function createVoice(
    * themselves from `t` and `from`, which the RC stages never set: left unset the level went NaN, the NaN reached the
    * filter and the voice stayed silent until a reload (t-390). So each carries on from the level it is at:
    *
-   * - an attack or release starts its curved stage from that level;
+   * - an attack goes on along the curved rise from the point that gives that level, so it peaks when it would have;
+   * - a release falls from that level over its full time, as a curved release always does from where the key let go;
    * - a decay (or `loopAll`'s held release, stage 7, which falls to silence as a looping curved decay does) goes on
-   *   along the curved fall from the point that gives that level, still looping where it did;
+   *   along the curved fall from the point that gives that level, still looping where it did (a stage 7 whose loop
+   *   went off in the same change heads for the sustain, as the RC decay does);
    * - the curved stages have no delay or hold, so a delay goes to the attack and a hold to the start of the decay;
    * - back to RC, the curved sustain (stage 3, which RC does not have) goes to RC's decay, which settles on the sustain.
    */
@@ -2037,7 +2039,11 @@ function createVoice(
     e.t = 0;
     e.from = e.level;
     if (e.stage === 5) e.stage = 1;
-    else if (e.stage === 6) e.stage = 2;
+    else if (e.stage === 1) {
+      // the curved attack from silence is level = t^pa
+      e.from = 0;
+      e.t = Math.min(Math.pow(Math.min(Math.max(e.level, 0), 1), 1 / (e.pa ?? 1)), 0.999999);
+    } else if (e.stage === 6) e.stage = 2;
     else if (e.stage === 2 || e.stage === 7) {
       const s = e.loop ? 0 : e.s;
       if (!e.loop && e.level <= s) e.stage = 3;
