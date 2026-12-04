@@ -150,6 +150,10 @@
     {
       "sound": "d-mini/dmini-saw-zap",
       "reason": "It names a style, not one work: the zap is an effect made by the saw LFO on the pitch, and the riff is the lesson’s own hits, not a part from a record."
+    },
+    {
+      "sound": "motor-synth-mkii/ms-glide-bass",
+      "reason": "It names a style, not one work: the lesson is the motors’ ACCEL and BRAKE as portamento, and the bassline is its own, not a part from a record."
     }
   ],
   "patterns": [
