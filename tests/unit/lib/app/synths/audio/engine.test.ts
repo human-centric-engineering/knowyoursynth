@@ -195,6 +195,61 @@ describe('Engine', () => {
     expect(engine.frame).toBe(36000);
   });
 
+  it('logs a reset the voice reports, passes it on, and logs a processor that failed (t-391)', async () => {
+    const warn = vi.spyOn(logger, 'warn').mockImplementation(() => {});
+    const error = vi.spyOn(logger, 'error').mockImplementation(() => {});
+    const { engine, events } = setup('ok');
+    await engine.start();
+    const node = FakeWorkletNode.made[0] as FakeWorkletNode & { onprocessorerror?: () => void };
+    const reset: SynthEvent = { type: 'reset', reason: 'nonFinite', stopped: false };
+    node.port.onmessage!({ data: reset });
+    expect(events).toEqual([reset]);
+    expect(warn).toHaveBeenCalledWith('Synth voice reset after a fault', {
+      reason: 'nonFinite',
+      stopped: false,
+    });
+    node.onprocessorerror!();
+    expect(error).toHaveBeenCalledWith('Synth worklet processor failed', { url: WORKLET_URL });
+    warn.mockRestore();
+    error.mockRestore();
+  });
+
+  it('guards the fallback too: silence for a bad sample, then the pattern back on the clock (t-391)', async () => {
+    const warn = vi.spyOn(logger, 'warn').mockImplementation(() => {});
+    const { Ctx, engine, events } = setup('fail');
+    await expect(engine.start()).resolves.toBe('script');
+    const sp = Ctx.last!.script!;
+    const chans = [0, 1, 2, 3].map(() => new Float32Array(1024));
+    const buffer = { getChannelData: (c: number) => chans[c] };
+    engine.send({ type: 'pattern', loop: { notes: [[0, 60, 0.5]], beats: 1 }, bpm: 120 });
+    const bad = monoParams();
+    bad.filter = { ...bad.filter, cutoff: NaN };
+    engine.send({ type: 'params', p: bad });
+    sp.onaudioprocess!({ outputBuffer: buffer, playbackTime: 0.5 });
+    expect(chans.every((ch) => ch.every((x) => x === 0))).toBe(true);
+    expect(events).toContainEqual({ type: 'reset', reason: 'nonFinite', stopped: false });
+    expect(warn).toHaveBeenCalledWith('Synth voice reset after a fault', {
+      reason: 'nonFinite',
+      stopped: false,
+    });
+    // good params: the fresh synth, told the bad ones, fails once more, and is made again with the good ones rather
+    // than stopping; it plays the pattern from its start, at the frame the next buffer plays (49,024)
+    engine.send({ type: 'params', p: monoParams() });
+    sp.onaudioprocess!({ outputBuffer: buffer, playbackTime: 1 });
+    expect(events.filter((e) => e.type === 'reset')).toEqual([
+      { type: 'reset', reason: 'nonFinite', stopped: false },
+      { type: 'reset', reason: 'nonFinite', stopped: false },
+    ]);
+    events.length = 0;
+    sp.onaudioprocess!({ outputBuffer: buffer, playbackTime: 1 + 1024 / 48000 });
+    expect(events).toContainEqual(
+      expect.objectContaining({ type: 'loop', index: 0, frame: 49024 })
+    );
+    expect(chans[0].some((x) => x !== 0)).toBe(true);
+    expect(chans[0].every((x) => Number.isFinite(x))).toBe(true);
+    warn.mockRestore();
+  });
+
   it('asks the context to run while the click still counts, before the worklet has loaded', () => {
     vi.useFakeTimers(); // the hanging load's timeout must not outlive the test
     const { Ctx, engine } = setup('hang');

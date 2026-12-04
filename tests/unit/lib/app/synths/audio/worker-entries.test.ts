@@ -96,6 +96,56 @@ describe('worklet-entry', () => {
     expect(posted).toContainEqual({ type: 'note', n: 60, on: true });
   });
 
+  it('sends silence instead of a bad sample, reports the reset, and keeps pattern frames on the clock (t-391)', async () => {
+    const posted: SynthEvent[] = [];
+    class AudioWorkletProcessor {
+      port = {
+        onmessage: null as ((m: { data: unknown }) => void) | null,
+        postMessage: (e: SynthEvent) => posted.push(e),
+      };
+    }
+    const registered: (new () => Processor)[] = [];
+    vi.resetModules();
+    vi.stubGlobal('AudioWorkletProcessor', AudioWorkletProcessor);
+    vi.stubGlobal('sampleRate', 48000);
+    vi.stubGlobal('currentFrame', 0);
+    vi.stubGlobal('registerProcessor', (_: string, ctor: new () => Processor) =>
+      registered.push(ctor)
+    );
+
+    await import('@/lib/app/synths/audio/worklet-entry');
+
+    const proc = new registered[0]();
+    const send = (data: unknown) => proc.port.onmessage!({ data });
+    const out = [new Float32Array(128), new Float32Array(128)];
+    const pattern = { type: 'pattern', loop: { notes: [[0, 60, 0.5]], beats: 1 }, bpm: 120 };
+    send({ type: 'params', p: monoParams() });
+    send(pattern);
+    proc.process([], [out]);
+    // a cutoff that is not a number: the filter, and so every sample, goes NaN
+    const bad = monoParams();
+    bad.filter = { ...bad.filter, cutoff: NaN };
+    send({ type: 'params', p: bad });
+    for (const frame of [128, 256]) {
+      vi.stubGlobal('currentFrame', frame);
+      proc.process([], [out]);
+      expect(out.every((ch) => ch.every((x) => x === 0))).toBe(true);
+    }
+    expect(posted.filter((e) => e.type === 'reset')).toEqual([
+      { type: 'reset', reason: 'nonFinite', stopped: false },
+      { type: 'reset', reason: 'nonFinite', stopped: true },
+    ]);
+    // good params again: a fresh synth plays the pattern from its start, at the context's frame 1,000
+    posted.length = 0;
+    vi.stubGlobal('currentFrame', 1000);
+    send({ type: 'params', p: monoParams() });
+    proc.process([], [out]);
+    expect(posted).toContainEqual(expect.objectContaining({ type: 'loop', index: 0, frame: 1000 }));
+    proc.process([], [out]);
+    expect(out[0].some((x) => x !== 0)).toBe(true);
+    expect(out[0].every((x) => Number.isFinite(x))).toBe(true);
+  });
+
   it('renders the play-along backing on its second output, apart from the synth (t-305)', async () => {
     class AudioWorkletProcessor {
       port = {

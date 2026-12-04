@@ -1,9 +1,5 @@
-import {
-  createSynth,
-  type Synth,
-  type SynthEvent,
-  type SynthMessage,
-} from '@/lib/app/synths/audio/dsp-core';
+import type { SynthEvent, SynthMessage } from '@/lib/app/synths/audio/dsp-core';
+import { createGuardedSynth, type GuardedSynth } from '@/lib/app/synths/audio/guard';
 import type { EngineParams } from '@/lib/app/synths/contract';
 import { createRack, type Rack } from '@/lib/app/synths/audio/fx';
 import { logger } from '@/lib/logging';
@@ -52,7 +48,7 @@ export class Engine {
   onEvent: (e: SynthEvent) => void;
   ctx: AudioContext | null;
   node: AudioWorkletNode | ScriptProcessorNode | null;
-  local: Synth | null;
+  local: GuardedSynth | null;
   analyser: AnalyserNode | null;
   lastParams: EngineParams | null;
   /** The riff tempo last sent: like the params, it is the engine's state, so it is replayed when the voice starts. */
@@ -67,7 +63,12 @@ export class Engine {
   muted: boolean;
 
   constructor(onEvent: (e: SynthEvent) => void) {
-    this.onEvent = onEvent;
+    this.onEvent = (e) => {
+      // The voice's guard made the synth again after a fault (t-391): worth knowing about, never a reason to stop
+      if (e.type === 'reset')
+        logger.warn('Synth voice reset after a fault', { reason: e.reason, stopped: e.stopped });
+      onEvent(e);
+    };
     this.ctx = null;
     this.node = null;
     this.local = null;
@@ -136,6 +137,9 @@ export class Engine {
           outputChannelCount: [2, 2],
         });
         wn.port.onmessage = (m: MessageEvent<SynthEvent>) => this.onEvent(m.data);
+        // The processor died outside what its guard covers (t-391): there is no sound until the page is loaded again
+        wn.onprocessorerror = () =>
+          logger.error('Synth worklet processor failed', { url: WORKLET_URL });
         node = wn;
         this.mode = 'worklet';
       } catch (err) {
@@ -154,13 +158,23 @@ export class Engine {
       // browser skips (a long task on the main thread) moves the context's clock on but not the synth's count.
       let offset = 0;
       let played = 0;
-      const local = createSynth(ctx.sampleRate, (e) =>
-        this.onEvent(e.type === 'loop' ? { ...e, frame: e.frame + offset } : e)
+      // the guard made the synth again: its count starts from zero at the next buffer (t-391)
+      let restarted = false;
+      const local = createGuardedSynth(
+        ctx.sampleRate,
+        (e) => this.onEvent(e.type === 'loop' ? { ...e, frame: e.frame + offset } : e),
+        () => {
+          restarted = true;
+        }
       );
       this.local = local;
       // Four channels: the synth's two, then the backing's two, split apart below as the worklet's two outputs are.
       const sp = ctx.createScriptProcessor(1024, 0, 4);
       sp.onaudioprocess = (e) => {
+        if (restarted) {
+          played = 0;
+          restarted = false;
+        }
         if (e.playbackTime) offset = Math.round(e.playbackTime * ctx.sampleRate) - played;
         const b = e.outputBuffer;
         const l = b.getChannelData(0);
