@@ -1586,3 +1586,102 @@ describe('stereo output amplifiers (outAmps)', () => {
     expect(rms(r.out)).toBeGreaterThan(0.01);
   });
 });
+describe('an envelope switched between curved and straight while it runs (t-390)', () => {
+  type Env = NonNullable<EngineParams['env2']>;
+  const CURVE = { a: 0.7, d: 0.7, r: 0.7 };
+  const curved = (e: Env): Env => ({ ...e, curve: CURVE });
+  /** Middle C held from 0 to `off`, the params switched to `after` at `at`; Envelope 2's level and stage per meter. */
+  function switched(before: Env, after: Env, at: number, off: number, len = 48000) {
+    const r = render(monoParams({ env1: before, env2: before }), {
+      len,
+      events: [
+        [0, { type: 'noteOn', n: 60 }],
+        [at, { type: 'params', p: monoParams({ env1: after, env2: after }) }],
+        [off, { type: 'noteOff', n: 60 }],
+      ],
+    });
+    expect(allFinite(r.out)).toBe(true);
+    return meters(r.events).map((m) => ({ level: m.env2, stage: m.env2Stage }));
+  }
+  /** The biggest move between neighbouring meters (about 43 ms apart) once the attack is over. */
+  const biggestStep = (m: { level: number }[]) =>
+    Math.max(...m.slice(2).map((x, i) => Math.abs(x.level - m[i + 1].level)));
+
+  // A CURVE knob turned off centre mid-note: the curved stages used to start on an unset clock and level, so the
+  // envelope went NaN, the NaN reached the filter, and the voice stayed silent until the page reloaded.
+  it.each([
+    ['decay', 1200],
+    ['sustain', 9600],
+    ['release', 26400],
+  ])('keeps sounding, and sounds the next note, when switched in its %s', (_stage, at) => {
+    const straight = { a: 0.01, d: 0.05, s: 0.6, r: 0.2 };
+    const r = render(monoParams({ env1: straight, env2: straight }), {
+      len: 48000,
+      events: [
+        [0, { type: 'noteOn', n: 60 }],
+        [at, { type: 'params', p: monoParams({ env1: curved(straight), env2: curved(straight) }) }],
+        [24000, { type: 'noteOff', n: 60 }],
+        [40000, { type: 'noteOn', n: 60 }],
+      ],
+    });
+    expect(allFinite(r.out)).toBe(true);
+    expect(rms(r.out, at, at + 2400)).toBeGreaterThan(0.01);
+    expect(rms(r.out, 42000, 48000)).toBeGreaterThan(0.01);
+  });
+
+  it('carries a long decay on from its level, not jumping to the sustain', () => {
+    const slow = { a: 0.005, d: 2, s: 0.2, r: 0.2 };
+    const m = switched(slow, curved(slow), 9600, 48000);
+    // a 2 s fall moves little between meters; the jump to the sustain this replaced was 0.6 or more
+    expect(biggestStep(m)).toBeLessThan(0.1);
+    expect(m[8].level).toBeGreaterThan(0.5);
+  });
+
+  it('carries an attack on along the curved rise, peaking when it would have', () => {
+    const slow = { a: 1, d: 0.5, s: 0.5, r: 0.2 };
+    const m = switched(slow, curved(slow), 24000, 96000, 96000);
+    expect(biggestStep(m)).toBeLessThan(0.1);
+    // about 1 s in (a meter every 2048 samples); restarting the attack from its level peaked half a second later
+    expect(m.findIndex((x) => x.level > 0.99)).toBeLessThan(28);
+  });
+
+  it('starts the decay where a hold ends, rather than dropping to the sustain', () => {
+    const held = { a: 0.005, d: 2, s: 0.1, r: 0.2, hold: 0.5 };
+    const m = switched(held, curved(held), 9600, 48000);
+    expect(biggestStep(m)).toBeLessThan(0.1);
+    expect(m[12].level).toBeGreaterThan(0.6);
+  });
+
+  it.each([4800, 7200, 9600, 12000])(
+    'goes on looping when switched %i samples into a looping envelope',
+    (at) => {
+      const loop = { a: 0.04, d: 0.08, s: 0, r: 0.1, loop: true };
+      const m = switched(loop, curved(loop), at, 46000).slice(Math.ceil(at / 2048) + 2, -1);
+      expect(Math.max(...m.map((x) => x.level))).toBeGreaterThan(0.8);
+      expect(new Set(m.map((x) => x.stage))).toEqual(new Set(['attack', 'decay']));
+    }
+  );
+
+  it.each([4800, 7200, 9600, 12000])(
+    'goes on looping when switched %i samples into a loopAll cycle, its held release included',
+    (at) => {
+      const all = { a: 0.02, d: 0.05, s: 0.5, r: 0.08, loop: true, loopAll: true };
+      const m = switched(all, curved(all), at, 46000).slice(Math.ceil(at / 2048) + 2, -1);
+      expect(Math.max(...m.map((x) => x.level))).toBeGreaterThan(0.8);
+      expect(Math.min(...m.map((x) => x.level))).toBeLessThan(0.2);
+    }
+  );
+
+  it('follows the sustain again once the curve goes back to straight while sustaining', () => {
+    const c = curved({ a: 0.01, d: 0.05, s: 0.2, r: 0.2 });
+    const m = switched(c, { a: 0.01, d: 0.05, s: 0.8, r: 0.2 }, 19200, 46000);
+    expect(m.at(-2)!.level).toBeCloseTo(0.8, 2);
+  });
+
+  it('a curved envelope stays put while frozen', () => {
+    const c = curved({ a: 0.5, d: 0.05, s: 0.2, r: 0.2 });
+    const m = switched(c, { ...c, freeze: true }, 9600, 46000).slice(6, -1);
+    expect(m[0].level).toBeGreaterThan(0.05);
+    expect(new Set(m.map((x) => x.level)).size).toBe(1);
+  });
+});
