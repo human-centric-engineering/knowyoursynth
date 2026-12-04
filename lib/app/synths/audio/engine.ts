@@ -172,6 +172,8 @@ export class Engine {
       const sp = ctx.createScriptProcessor(1024, 0, 4);
       sp.onaudioprocess = (e) => {
         if (restarted) {
+          // the new synth's frame 0 is this buffer: where the old count had got to, if there is no playbackTime
+          offset += played;
           played = 0;
           restarted = false;
         }

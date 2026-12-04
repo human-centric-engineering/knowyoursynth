@@ -250,6 +250,31 @@ describe('Engine', () => {
     warn.mockRestore();
   });
 
+  it('keeps the fallback’s pattern frames on the clock after a reset where buffers carry no playbackTime (t-391)', async () => {
+    const warn = vi.spyOn(logger, 'warn').mockImplementation(() => {});
+    const { Ctx, engine, events } = setup('fail');
+    await engine.start();
+    const sp = Ctx.last!.script!;
+    const chans = [0, 1, 2, 3].map(() => new Float32Array(1024));
+    const buffer = { getChannelData: (c: number) => chans[c] };
+    engine.send({ type: 'params', p: monoParams() });
+    sp.onaudioprocess!({ outputBuffer: buffer });
+    sp.onaudioprocess!({ outputBuffer: buffer });
+    engine.send({ type: 'pattern', loop: { notes: [[0, 60, 0.5]], beats: 1 }, bpm: 120 });
+    const bad = monoParams();
+    bad.filter = { ...bad.filter, cutoff: NaN };
+    engine.send({ type: 'params', p: bad });
+    // buffer 3 goes bad; the good params then fail once more on the synth told the bad ones (buffer 4)
+    sp.onaudioprocess!({ outputBuffer: buffer });
+    engine.send({ type: 'params', p: monoParams() });
+    sp.onaudioprocess!({ outputBuffer: buffer });
+    events.length = 0;
+    // buffer 5 is the context's frame 4,096: the pattern starts again there
+    sp.onaudioprocess!({ outputBuffer: buffer });
+    expect(events).toContainEqual(expect.objectContaining({ type: 'loop', index: 0, frame: 4096 }));
+    warn.mockRestore();
+  });
+
   it('asks the context to run while the click still counts, before the worklet has loaded', () => {
     vi.useFakeTimers(); // the hanging load's timeout must not outlive the test
     const { Ctx, engine } = setup('hang');

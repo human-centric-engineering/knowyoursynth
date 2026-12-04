@@ -161,7 +161,8 @@ block so a skipped block doesn't shift the playhead.
 
 When the voice's guard resets the synth after a fault (`.context/app/synths.md`, t-391), the fresh synth counts its
 frames from zero from the next block, and the worklet and the fallback start their own count again with it. The
-pattern plays again from its start, with its `run`, so the page's playhead follows the new `loop` events.
+pattern plays again from the start of the loop playing then (its `index`), with its `run`, so the page's playhead
+follows the new `loop` events.
 
 An event is posted when its audio is rendered, which is before it is heard, so the newest event is not yet the one in
 effect. The page pushes each `loop` event into a `createPlayhead()` and reads `at(engine.frame, sampleRate)`, which

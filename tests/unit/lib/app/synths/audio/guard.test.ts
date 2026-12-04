@@ -73,7 +73,6 @@ function guarded(
 }
 
 const params: SynthMessage = { type: 'params', p: monoParams() };
-const loop = { notes: [], beats: 4 } as unknown as PatternLoop;
 
 describe('the voice guard', () => {
   it('passes a healthy synth through sample for sample', () => {
@@ -155,69 +154,158 @@ describe('the voice guard', () => {
     expect(made[1].heard.map((m) => m.type)).toEqual(['params', 'tempo', 'noteOn']);
   });
 
-  it('tells a fresh synth the latest params, tempo, phrase and pattern, but no notes', () => {
-    const { g, made, block } = guarded(['ok', 'nan']);
+  /** A guard over stand-in synths whose first one fails on its first block; the events go to `emit`. */
+  function replayed() {
+    const made: ReturnType<typeof stand>[] = [];
+    let emit: (e: SynthEvent) => void = () => {};
+    const g = createGuardedSynth(
+      SR,
+      () => {},
+      undefined,
+      (_sr, onEvent) => {
+        emit = onEvent;
+        const s = stand(made.length ? ['ok'] : ['nan']);
+        made.push(s);
+        return s.synth;
+      }
+    );
+    /** Fail the first synth, and say what the second was told. */
+    const after = () => {
+      g.process(new Float32Array(10), 10);
+      return made[1].heard;
+    };
+    return { g, after, emit: (e: SynthEvent) => emit(e) };
+  }
+  const loopA = { notes: [[0, 60, 0.5]], beats: 4 } as unknown as PatternLoop;
+  const loopB = { notes: [[0, 62, 0.5]], beats: 4 } as unknown as PatternLoop;
+  const loopC = { notes: [[0, 64, 0.5]], beats: 4 } as unknown as PatternLoop;
+  const phrase = {
+    type: 'phrase',
+    phrase: { evs: [], beats: 4, loop: true },
+  } as unknown as SynthMessage;
+  const loopEvent = (index: number, start = true): SynthEvent => ({
+    type: 'loop',
+    index,
+    start,
+    beat: 0,
+    beats: 4,
+    bpm: 100,
+    frame: 0,
+  });
+
+  it('tells a fresh synth the latest params, then the rest in the order the page sent it, but no notes', () => {
+    const { g, after } = replayed();
     const later: SynthMessage = { type: 'params', p: monoParams({ volume: 0.3 }) };
-    const phrase: SynthMessage = {
-      type: 'phrase',
-      phrase: { evs: [], beats: 4, loop: true, bpm: 120 },
-    } as unknown as SynthMessage;
-    const sent: SynthMessage[] = [
+    [
       params,
       { type: 'tempo', bpm: 90 },
-      { type: 'tempo', bpm: 100 },
-      later,
+      { type: 'pattern', loop: loopA, bpm: 100, run: 3 },
       { type: 'noteOn', n: 60 },
-      phrase,
-      { type: 'pattern', loop, bpm: 100 },
-      { type: 'patternMute', muted: true },
-      { type: 'patternNext', loop },
-      { type: 'noteOff', n: 60 },
-      { type: 'panic' },
-    ];
-    sent.forEach((m) => g.handle(m));
-    block();
-    block();
-    expect(made[1].heard).toEqual([
+      { type: 'tempo', bpm: 140 },
       later,
-      { type: 'tempo', bpm: 100 },
-      phrase,
-      { type: 'pattern', loop, bpm: 100 },
-      { type: 'patternMute', muted: true },
-      { type: 'patternNext', loop },
+      { type: 'noteOff', n: 60 },
+    ].forEach((m) => g.handle(m as SynthMessage));
+    // the tempo set after the pattern started comes after it, so the pattern plays at 140, as the page shows
+    expect(after()).toEqual([
+      later,
+      {
+        type: 'pattern',
+        loop: loopA,
+        bpm: 100,
+        run: 3,
+        index: 0,
+        beat: 0,
+        countIn: 0,
+        muted: false,
+        backing: undefined,
+      },
+      { type: 'tempo', bpm: 140 },
     ]);
   });
 
-  it('forgets a phrase or pattern that has stopped or ended', () => {
-    const run = (after: SynthMessage[], phraseEnds = false) => {
-      const made: ReturnType<typeof stand>[] = [];
-      let emit: (e: SynthEvent) => void = () => {};
-      const g = createGuardedSynth(
-        SR,
-        () => {},
-        undefined,
-        (_sr, onEvent) => {
-          emit = onEvent;
-          const s = stand(made.length ? ['ok'] : ['nan']);
-          made.push(s);
-          return s.synth;
-        }
-      );
-      g.handle({ type: 'phrase', phrase: { evs: [], beats: 4 } } as unknown as SynthMessage);
-      g.handle({ type: 'pattern', loop, bpm: 100 });
-      after.forEach((m) => g.handle(m));
-      if (phraseEnds) emit({ type: 'phraseEnd' });
-      g.process(new Float32Array(10), 10);
-      return made[1].heard.map((m) => m.type);
-    };
-    expect(run([])).toEqual(['phrase', 'pattern']);
-    expect(run([{ type: 'stopPhrase' }, { type: 'stopPattern' }])).toEqual([]);
-    expect(run([{ type: 'phrase', phrase: null }])).toEqual(['pattern']);
-    expect(run([], true)).toEqual(['pattern']);
-    // pattern edits with no pattern playing are not kept
-    expect(run([{ type: 'stopPattern' }, { type: 'patternMute', muted: false }])).toEqual([
-      'phrase',
+  it('puts a tempo sent before the pattern before it, so the pattern’s own tempo stands', () => {
+    const { g, after } = replayed();
+    g.handle({ type: 'tempo', bpm: 90 });
+    g.handle({ type: 'pattern', loop: loopA, bpm: 120 });
+    expect(after().map((m) => m.type)).toEqual(['tempo', 'pattern']);
+  });
+
+  it('plays the pattern from the loop playing now, with its edits, mute, backing and the loop queued after it', () => {
+    const { g, after, emit } = replayed();
+    const backing = { click: true, drums: null };
+    g.handle({ type: 'pattern', loop: loopA, bpm: 100, countIn: 4, beat: 2 });
+    emit(loopEvent(0));
+    // loop 1 is queued, then starts; loop 2 is queued; loop 1 is edited, muted and given a click
+    g.handle({ type: 'patternNext', loop: loopB });
+    emit(loopEvent(1));
+    emit(loopEvent(1, false));
+    g.handle({ type: 'patternNext', loop: loopC });
+    const edited = { ...loopB, beats: 8 };
+    g.handle({ type: 'patternEdit', loop: edited });
+    g.handle({ type: 'patternMute', muted: true });
+    g.handle({ type: 'patternBacking', backing });
+    expect(after()).toEqual([
+      {
+        type: 'pattern',
+        loop: edited,
+        bpm: 100,
+        index: 1,
+        beat: 0,
+        countIn: 0,
+        muted: true,
+        backing,
+      },
+      { type: 'patternNext', loop: loopC },
     ]);
+  });
+
+  it('keeps one pattern however long it plays: what it replays does not grow loop by loop', () => {
+    const { g, after, emit } = replayed();
+    g.handle({ type: 'pattern', loop: loopA, bpm: 100 });
+    for (let i = 1; i <= 500; i++) {
+      g.handle({ type: 'patternNext', loop: i % 2 ? loopB : loopA });
+      emit(loopEvent(i));
+    }
+    const told = after();
+    expect(told).toHaveLength(1);
+    expect(told[0]).toMatchObject({ type: 'pattern', index: 500, loop: loopA });
+  });
+
+  it.each([
+    ['stopPattern', [{ type: 'stopPattern' }], ['phrase']],
+    ['stopPhrase', [{ type: 'stopPhrase' }], ['pattern']],
+    ['a phrase of null', [{ type: 'phrase', phrase: null }], []],
+    ['a panic (the engine’s suspend)', [{ type: 'panic' }], []],
+  ] as const)('forgets what %s stops', (_what, msgs, left) => {
+    const { g, after } = replayed();
+    g.handle(phrase);
+    g.handle({ type: 'pattern', loop: loopA, bpm: 100 });
+    msgs.forEach((m) => g.handle(m));
+    expect(after().map((m) => m.type)).toEqual(left);
+  });
+
+  it('forgets a pattern a new phrase stopped, and one or a phrase that ended by itself', () => {
+    const a = replayed();
+    a.g.handle({ type: 'pattern', loop: loopA, bpm: 100 });
+    a.g.handle(phrase);
+    expect(a.after().map((m) => m.type)).toEqual(['phrase']);
+    const b = replayed();
+    b.g.handle(phrase);
+    b.g.handle({ type: 'pattern', loop: loopA, bpm: 100 });
+    b.emit({ type: 'phraseEnd' });
+    b.emit({ type: 'patternEnd' });
+    expect(b.after()).toEqual([]);
+  });
+
+  it('keeps no pattern edits when no pattern plays', () => {
+    const { g, after } = replayed();
+    [
+      { type: 'patternNext', loop: loopA },
+      { type: 'patternEdit', loop: loopA },
+      { type: 'patternMute', muted: true },
+      { type: 'patternBacking', backing: { click: true, drums: null } },
+    ].forEach((m) => g.handle(m as SynthMessage));
+    expect(after()).toEqual([]);
   });
 
   it('stays silent, without remaking in a loop, when a fresh synth fails again within a second', () => {
@@ -294,26 +382,44 @@ describe('the voice guard', () => {
     ]);
   });
 
-  it('stops when the fresh synth throws on the replayed state', () => {
-    const events: SynthEvent[] = [];
-    const made: ReturnType<typeof stand>[] = [];
-    // the first synth puts out NaN; the ones made after it throw on params
-    const g = createGuardedSynth(
-      SR,
-      (e) => events.push(e),
-      undefined,
-      () => {
-        const s = made.length ? stand(['ok'], { throwOn: 'params' }) : stand(['nan']);
-        made.push(s);
-        return s.synth;
-      }
-    );
+  it('reports the voice stopped when the new synth throws on what it is told, or cannot be made', () => {
+    for (const how of ['replay', 'make'] as const) {
+      const events: SynthEvent[] = [];
+      let made = 0;
+      const g = createGuardedSynth(
+        SR,
+        (e) => events.push(e),
+        undefined,
+        () => {
+          made++;
+          if (made === 1) return stand(['nan']).synth;
+          if (how === 'make') throw new Error('cannot make');
+          return stand(['ok'], { throwOn: 'params' }).synth;
+        }
+      );
+      g.handle(params);
+      const out = new Float32Array(10);
+      g.process(out, 10);
+      expect(events).toEqual([{ type: 'reset', reason: 'nonFinite', stopped: true }]);
+      g.process(out.fill(1), 10);
+      expect(out.every((x) => x === 0)).toBe(true);
+      // new params that cannot be played either: one try, reported
+      g.handle({ type: 'params', p: monoParams({ volume: 0.4 }) });
+      expect(made).toBe(3);
+      expect(events.at(-1)).toEqual({ type: 'reset', reason: 'error', stopped: true });
+    }
+  });
+
+  it('gives new params sent while stopped one try, not two', () => {
+    const { g, made, events, block } = guarded(['nan'], ['nan']);
     g.handle(params);
-    const out = new Float32Array(10);
-    g.process(out, 10);
-    g.process(out.fill(1), 10);
-    expect(out.every((x) => x === 0)).toBe(true);
-    expect(made).toHaveLength(2);
-    expect(events).toEqual([{ type: 'reset', reason: 'nonFinite', stopped: false }]);
+    block();
+    block();
+    expect(events.at(-1)).toMatchObject({ stopped: true });
+    g.handle({ type: 'params', p: monoParams({ volume: 0.4 }) });
+    expect(made).toHaveLength(3);
+    block();
+    expect(events.at(-1)).toEqual({ type: 'reset', reason: 'nonFinite', stopped: true });
+    expect(made).toHaveLength(3);
   });
 });

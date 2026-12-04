@@ -323,9 +323,10 @@ route's depth by a second signal.
 both run the synth inside `createGuardedSynth()` (`lib/app/synths/audio/guard.ts`). A block holding a sample that is
 not a finite number goes out silent: the rack after the voice is the browser's own nodes, with a delay feedback loop,
 and one NaN reaching them stays there for good. After such a block, or an exception in the DSP, the guard makes the
-synth again and gives it the latest params and tempo and a phrase or pattern still playing, from its start. It never
-gives it notes. A fresh synth that fails again within a second, with no new params since, stays silent until new
-params arrive. Each reset reaches the page as a `reset` event, which `Engine` logs, and a worklet processor that
+synth again and gives it the latest params, then the tempo, phrase and pattern still in effect in the order the page
+sent them. A pattern plays again from the start of the loop playing, with its edits, mute, backing and the loop queued
+after it. It never gives it notes, and keeps one of each kind of message, so nothing it holds grows. A fresh synth that
+fails again within a second, with no new params since, stays silent until new params arrive, which get one try. Each reset reaches the page as a `reset` event, which `Engine` logs, and a worklet processor that
 dies anyway (`processorerror`) is logged too. The guard hides a DSP bug from the user, so a reset in the log is a
 bug to find: render the patch offline and look for the first NaN.
 
