@@ -1625,7 +1625,7 @@ describe('an envelope switched between curved and straight while it runs (t-390)
       ],
     });
     expect(allFinite(r.out)).toBe(true);
-    expect(rms(r.out, at, at + 2400)).toBeGreaterThan(0);
+    expect(rms(r.out, at, at + 2400)).toBeGreaterThan(0.01);
     expect(rms(r.out, 42000, 48000)).toBeGreaterThan(0.01);
   });
 
