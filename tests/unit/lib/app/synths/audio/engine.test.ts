@@ -12,6 +12,7 @@ import type { SynthEvent } from '@/lib/app/synths/audio/dsp-core';
 import {
   Engine,
   playbackSession,
+  RESET_LOG_MS,
   WORKLET_TIMEOUT_MS,
   WORKLET_URL,
 } from '@/lib/app/synths/audio/engine';
@@ -193,6 +194,120 @@ describe('Engine', () => {
     ctx.baseLatency = 0.05;
     ctx.outputLatency = 0.2;
     expect(engine.frame).toBe(36000);
+  });
+
+  it('logs a reset the voice reports, passes it on, and logs a processor that failed (t-391)', async () => {
+    const warn = vi.spyOn(logger, 'warn').mockImplementation(() => {});
+    const error = vi.spyOn(logger, 'error').mockImplementation(() => {});
+    const { engine, events } = setup('ok');
+    await engine.start();
+    const node = FakeWorkletNode.made[0] as FakeWorkletNode & { onprocessorerror?: () => void };
+    const reset: SynthEvent = { type: 'reset', reason: 'nonFinite', stopped: false };
+    node.port.onmessage!({ data: reset });
+    expect(events).toEqual([reset]);
+    expect(warn).toHaveBeenCalledWith('Synth voice reset after a fault', {
+      reason: 'nonFinite',
+      stopped: false,
+      resets: 1,
+    });
+    node.onprocessorerror!();
+    expect(error).toHaveBeenCalledWith('Synth worklet processor failed', { url: WORKLET_URL });
+    warn.mockRestore();
+    error.mockRestore();
+  });
+
+  it('logs a voice reset over and over once a while, with a count, but at once when it falls silent or plays again', async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(0);
+    const warn = vi.spyOn(logger, 'warn').mockImplementation(() => {});
+    const { engine } = setup('ok');
+    await engine.start();
+    const node = FakeWorkletNode.made[0];
+    const reset = (stopped: boolean) =>
+      node.port.onmessage!({ data: { type: 'reset', reason: 'nonFinite', stopped } });
+    reset(false);
+    reset(false);
+    reset(false);
+    expect(warn).toHaveBeenCalledTimes(1);
+    reset(true);
+    expect(warn).toHaveBeenCalledTimes(2);
+    expect(warn).toHaveBeenLastCalledWith('Synth voice reset after a fault', {
+      reason: 'nonFinite',
+      stopped: true,
+      resets: 3,
+    });
+    reset(true);
+    vi.setSystemTime(RESET_LOG_MS);
+    reset(true);
+    expect(warn).toHaveBeenCalledTimes(3);
+    expect(warn).toHaveBeenLastCalledWith('Synth voice reset after a fault', {
+      reason: 'nonFinite',
+      stopped: true,
+      resets: 2,
+    });
+    warn.mockRestore();
+  });
+
+  it('guards the fallback too: silence for a bad sample, then the pattern back on the clock (t-391)', async () => {
+    const warn = vi.spyOn(logger, 'warn').mockImplementation(() => {});
+    const { Ctx, engine, events } = setup('fail');
+    await expect(engine.start()).resolves.toBe('script');
+    const sp = Ctx.last!.script!;
+    const chans = [0, 1, 2, 3].map(() => new Float32Array(1024));
+    const buffer = { getChannelData: (c: number) => chans[c] };
+    engine.send({ type: 'pattern', loop: { notes: [[0, 60, 0.5]], beats: 1 }, bpm: 120 });
+    const bad = monoParams();
+    bad.filter = { ...bad.filter, cutoff: NaN };
+    engine.send({ type: 'params', p: bad });
+    sp.onaudioprocess!({ outputBuffer: buffer, playbackTime: 0.5 });
+    expect(chans.every((ch) => ch.every((x) => x === 0))).toBe(true);
+    expect(events).toContainEqual({ type: 'reset', reason: 'nonFinite', stopped: false });
+    expect(warn).toHaveBeenCalledWith('Synth voice reset after a fault', {
+      reason: 'nonFinite',
+      stopped: false,
+      resets: 1,
+    });
+    // good params: the fresh synth, told the bad ones, fails once more, and is made again with the good ones rather
+    // than stopping; it plays the pattern from its start, at the frame the next buffer plays (49,024)
+    engine.send({ type: 'params', p: monoParams() });
+    sp.onaudioprocess!({ outputBuffer: buffer, playbackTime: 1 });
+    expect(events.filter((e) => e.type === 'reset')).toEqual([
+      { type: 'reset', reason: 'nonFinite', stopped: false },
+      { type: 'reset', reason: 'nonFinite', stopped: false },
+    ]);
+    events.length = 0;
+    sp.onaudioprocess!({ outputBuffer: buffer, playbackTime: 1 + 1024 / 48000 });
+    expect(events).toContainEqual(
+      expect.objectContaining({ type: 'loop', index: 0, frame: 49024 })
+    );
+    expect(chans[0].some((x) => x !== 0)).toBe(true);
+    expect(chans[0].every((x) => Number.isFinite(x))).toBe(true);
+    warn.mockRestore();
+  });
+
+  it('keeps the fallback’s pattern frames on the clock after a reset where buffers carry no playbackTime (t-391)', async () => {
+    const warn = vi.spyOn(logger, 'warn').mockImplementation(() => {});
+    const { Ctx, engine, events } = setup('fail');
+    await engine.start();
+    const sp = Ctx.last!.script!;
+    const chans = [0, 1, 2, 3].map(() => new Float32Array(1024));
+    const buffer = { getChannelData: (c: number) => chans[c] };
+    engine.send({ type: 'params', p: monoParams() });
+    sp.onaudioprocess!({ outputBuffer: buffer });
+    sp.onaudioprocess!({ outputBuffer: buffer });
+    engine.send({ type: 'pattern', loop: { notes: [[0, 60, 0.5]], beats: 1 }, bpm: 120 });
+    const bad = monoParams();
+    bad.filter = { ...bad.filter, cutoff: NaN };
+    engine.send({ type: 'params', p: bad });
+    // buffer 3 goes bad; the good params then fail once more on the synth told the bad ones (buffer 4)
+    sp.onaudioprocess!({ outputBuffer: buffer });
+    engine.send({ type: 'params', p: monoParams() });
+    sp.onaudioprocess!({ outputBuffer: buffer });
+    events.length = 0;
+    // buffer 5 is the context's frame 4,096: the pattern starts again there
+    sp.onaudioprocess!({ outputBuffer: buffer });
+    expect(events).toContainEqual(expect.objectContaining({ type: 'loop', index: 0, frame: 4096 }));
+    warn.mockRestore();
   });
 
   it('asks the context to run while the click still counts, before the worklet has loaded', () => {

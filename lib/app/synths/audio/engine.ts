@@ -1,9 +1,5 @@
-import {
-  createSynth,
-  type Synth,
-  type SynthEvent,
-  type SynthMessage,
-} from '@/lib/app/synths/audio/dsp-core';
+import type { SynthEvent, SynthMessage } from '@/lib/app/synths/audio/dsp-core';
+import { createGuardedSynth, type GuardedSynth } from '@/lib/app/synths/audio/guard';
 import type { EngineParams } from '@/lib/app/synths/contract';
 import { createRack, type Rack } from '@/lib/app/synths/audio/fx';
 import { logger } from '@/lib/logging';
@@ -20,6 +16,9 @@ export const WORKLET_URL = '/worklets/kys-voice.js';
  * 3 s for a Blob URL, which loads at once; a static file is a network fetch of ~80 KB, so a slow link needs longer.
  */
 export const WORKLET_TIMEOUT_MS = 10_000;
+
+/** At most one log line a while for a voice that keeps being reset (t-391), unless it falls silent or plays again. */
+export const RESET_LOG_MS = 5_000;
 
 /** Some Safari versions only have the prefixed constructor. */
 interface WebkitWindow extends Window {
@@ -52,7 +51,7 @@ export class Engine {
   onEvent: (e: SynthEvent) => void;
   ctx: AudioContext | null;
   node: AudioWorkletNode | ScriptProcessorNode | null;
-  local: Synth | null;
+  local: GuardedSynth | null;
   analyser: AnalyserNode | null;
   lastParams: EngineParams | null;
   /** The riff tempo last sent: like the params, it is the engine's state, so it is replayed when the voice starts. */
@@ -67,7 +66,29 @@ export class Engine {
   muted: boolean;
 
   constructor(onEvent: (e: SynthEvent) => void) {
-    this.onEvent = onEvent;
+    // The voice's guard made the synth again after a fault (t-391): worth knowing about, never a reason to stop. Logged
+    // when the voice falls silent or plays again, and otherwise once per RESET_LOG_MS with a count of what came since,
+    // so a voice failing over and over does not flood the log.
+    let unlogged = 0;
+    let loggedAt = -Infinity;
+    let loggedStopped = false;
+    this.onEvent = (e) => {
+      if (e.type === 'reset') {
+        unlogged++;
+        const now = Date.now();
+        if (e.stopped !== loggedStopped || now - loggedAt >= RESET_LOG_MS) {
+          logger.warn('Synth voice reset after a fault', {
+            reason: e.reason,
+            stopped: e.stopped,
+            resets: unlogged,
+          });
+          unlogged = 0;
+          loggedAt = now;
+          loggedStopped = e.stopped;
+        }
+      }
+      onEvent(e);
+    };
     this.ctx = null;
     this.node = null;
     this.local = null;
@@ -136,6 +157,9 @@ export class Engine {
           outputChannelCount: [2, 2],
         });
         wn.port.onmessage = (m: MessageEvent<SynthEvent>) => this.onEvent(m.data);
+        // The processor died outside what its guard covers (t-391): there is no sound until the page is loaded again
+        wn.onprocessorerror = () =>
+          logger.error('Synth worklet processor failed', { url: WORKLET_URL });
         node = wn;
         this.mode = 'worklet';
       } catch (err) {
@@ -154,13 +178,25 @@ export class Engine {
       // browser skips (a long task on the main thread) moves the context's clock on but not the synth's count.
       let offset = 0;
       let played = 0;
-      const local = createSynth(ctx.sampleRate, (e) =>
-        this.onEvent(e.type === 'loop' ? { ...e, frame: e.frame + offset } : e)
+      // the guard made the synth again: its count starts from zero at the next buffer (t-391)
+      let restarted = false;
+      const local = createGuardedSynth(
+        ctx.sampleRate,
+        (e) => this.onEvent(e.type === 'loop' ? { ...e, frame: e.frame + offset } : e),
+        () => {
+          restarted = true;
+        }
       );
       this.local = local;
       // Four channels: the synth's two, then the backing's two, split apart below as the worklet's two outputs are.
       const sp = ctx.createScriptProcessor(1024, 0, 4);
       sp.onaudioprocess = (e) => {
+        if (restarted) {
+          // the new synth's frame 0 is this buffer: where the old count had got to, if there is no playbackTime
+          offset += played;
+          played = 0;
+          restarted = false;
+        }
         if (e.playbackTime) offset = Math.round(e.playbackTime * ctx.sampleRate) - played;
         const b = e.outputBuffer;
         const l = b.getChannelData(0);
