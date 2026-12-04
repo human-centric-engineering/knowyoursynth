@@ -1169,6 +1169,22 @@ export interface LcdDecor extends DecorCommon {
   titleH?: number;
 }
 
+/**
+ * A motor's disc seen from above through a window (the MOTOR Synth's): a metal disc with its optical tracks printed in
+ * rings round the hub, lit from below. While the engine runs it turns with motor `motor` (0-based) of the meter's
+ * `motorHz`, faster the higher that motor plays, its print blurring into a grey as it speeds up the way a real one
+ * does, and it glows with that motor's `motorLv`. It slows to a stop once its motor does. Still in a share picture.
+ */
+export interface MotorDecor extends DecorCommon {
+  t: 'motor';
+  x: number;
+  y: number;
+  r: number;
+  motor: number;
+  /** The glow under it (default red). */
+  glow?: string;
+}
+
 export type Decor =
   | FrameDecor
   | TextDecor
@@ -1185,7 +1201,8 @@ export type Decor =
   | ArrowDecor
   | TabDecor
   | ArcDecor
-  | LcdDecor;
+  | LcdDecor
+  | MotorDecor;
 
 export type DecorKind = Decor['t'];
 
@@ -1717,6 +1734,55 @@ export interface OscParams {
   vpm?: VpmParams;
   /** `mix.macro`'s model and its three settings (required with it). */
   macro?: MacroOscParams;
+  /**
+   * The oscillator is a motor (the Gamechanger Audio MOTOR Synth's): its speed is the pitch, and its sound is read off
+   * the spinning rotor. `mix`, `pw`, `morph` and the other wave settings are not read. See {@link MotorParams}.
+   */
+  motor?: MotorParams;
+}
+
+/**
+ * A motor oscillator (`OscParams.motor`, `lib/app/synths/audio/motor-osc.ts`), the MOTOR Synth MKII's: a brushless
+ * motor whose rotation speed is the pitch.
+ *
+ * - **Inertia.** The motor cannot change speed at once, so every change of pitch (the key, an octave, a pitch route,
+ *   vibrato) is followed with a short lag, a little longer slowing down than speeding up. Linear FM from `fmLin` is
+ *   applied after it, on the reading.
+ * - **ACCEL / BRAKE.** In `'target'` mode each note starts `from` semitones away and reaches its pitch over `accel`
+ *   seconds; let go, it moves `to` semitones away over `brake` seconds (as the amplifier's release sounds). In `'glide'`
+ *   mode they are portamento: `accel` the time for rising pitch, `brake` for falling. A time of 0 is off: only the
+ *   inertia is left. `curve` shapes the `'target'` ramps, −2 slow then fast (exponential) through 0 straight to +2
+ *   fast then slow; a glide is always exponential. Let go mid-ramp with `brake` off, a note stays where it got to.
+ * - **Readouts.** `'m'` is the electromagnetic pickup beside the coils, harmonically rich and, since it is induced,
+ *   louder and brighter the faster the motor turns. `'sine'`, `'saw'` and `'sq'` are the optical sensor reading those
+ *   tracks printed on the disc. A disc carries twelve cycles of each track per revolution, and each motor's printing
+ *   and mounting are a little uneven (`wear`): the cycles differ slightly in level and width, the same way on every
+ *   revolution, and the speed hunts a little and wobbles once a revolution. So a held note has a slow beat under it at
+ *   a twelfth of its pitch. Each motor of a voice (the poly voices in turn) has its own unevenness.
+ * - `noise`: the mechanical sound of the motor, a hiss that rises with its speed.
+ * - `ring`: the reading is multiplied by oscillator `from`'s output, blended in by `depth` (the MOTOR Synth's RING
+ *   cross modulation).
+ *
+ * Every rate, level and imperfection is reasoned from the manual's description, not measured.
+ */
+export interface MotorParams {
+  wave: 'm' | 'sine' | 'saw' | 'sq';
+  mode: 'target' | 'glide';
+  /** Semitones, −12..12. */
+  from: number;
+  /** Semitones, −12..12. */
+  to: number;
+  /** Seconds; 0 is off. */
+  accel: number;
+  /** Seconds; 0 is off. */
+  brake: number;
+  /** −2..2 (default 0). */
+  curve?: number;
+  /** 0..1 (default 1). */
+  wear?: number;
+  /** 0..1 (default 0). */
+  noise?: number;
+  ring?: { from: number; depth: number };
 }
 
 /**
@@ -2796,6 +2862,12 @@ export interface EngineParams {
   chorus?: ChorusParams;
   /** Poly only: a second voice setting on every note. */
   layer?: LayerParams;
+  /**
+   * Poly only, with `layer`: a third voice setting on every note (the MOTOR Synth's DCO beside its two motor voices).
+   * Each note then takes three voices, summed as `layer`'s are, and the meter follows the first. Ignored with
+   * `layer.split`, which divides the keyboard between two settings only.
+   */
+  layer2?: Omit<LayerParams, 'split' | 'voices' | 'hold'>;
   /** Signal `velp`, the key timing pulse. */
   pulse?: PulseParams;
   /** Signals `kbdLo` / `kbdHi`, the two ends of the keyboard. */

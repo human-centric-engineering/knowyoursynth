@@ -38,6 +38,8 @@ export function toStores(e: SynthEvent): void {
       seq2: e.seq2 == null ? -1 : e.seq2,
       pulser: e.pulser || 0,
       eyes: e.eyes,
+      motorHz: e.motorHz,
+      motorLv: e.motorLv,
       moog: e.moog,
       cutoff: e.cutoff,
       amp: e.amp,

@@ -49,6 +49,7 @@ import {
 } from '@/lib/app/synths/audio/subharm-core';
 import { createDfam, DFAM_SIGNALS, DFAM_DESTS } from '@/lib/app/synths/audio/dfam-core';
 import { createMacroOsc, type MacroOsc } from '@/lib/app/synths/audio/macro-osc';
+import { createMotor, type Motor } from '@/lib/app/synths/audio/motor-osc';
 import { DEFAULT_VELOCITY, noteEvents } from '@/lib/app/synths/audio/note-events';
 import {
   withPatterns,
@@ -77,7 +78,8 @@ export type SynthMessage =
    */
   /** The app's clock; a start's `from` is its first pulse, counted from the run's first beat (`beat-lock.ts`). */
   | { type: 'clock'; at: ClockAt; from?: number }
-  | { type: 'offset'; semi?: number }
+  /** A poly voice's unison detune, and which motor it is (`OscParams.motor`: picks its disc's unevenness). */
+  | { type: 'offset'; semi?: number; unit?: number }
   /** LFO phases. A value past 1 also counts the cycles, which a `common` LFO's sample and hold is drawn from. */
   | { type: 'phase'; lfo?: number; lfo2?: number; lfo3?: number }
   | PatternMessage;
@@ -125,6 +127,13 @@ export interface MeterEvent {
   pulser?: number;
   /** The SOLAR 42N's light on each voice's photosensor, 0..1. */
   eyes?: number[];
+  /**
+   * Each motor's speed in Hz and its level (the VCA's gain, 0..1.6), by motor number (`OscParams.motor`: a poly voice's
+   * first oscillator, numbered as the voices are, the first setting's notes then the layer's), 0 for one at rest. Only
+   * from a synth with motors.
+   */
+  motorHz?: number[];
+  motorLv?: number[];
   /** A 900-series modular's reading per module (`MoogMeters`), for the routing view. */
   moog?: MoogMeters;
   /**
@@ -259,6 +268,11 @@ interface VoiceOsc {
   macTT: number;
   macS: number;
   macST: number;
+  /** `OscParams.motor`: the motor (made the first time it is used), and the oscillator ring-modulating it, or −1. */
+  mot: Motor | null;
+  motOn: boolean;
+  ringFrom: number;
+  ringDepth: number;
 }
 
 /** One envelope's running state. The optional fields are set by setParams and the stage changes. */
@@ -775,6 +789,10 @@ function createVoice(
     macTT: 0,
     macS: 0,
     macST: 0,
+    mot: null,
+    motOn: false,
+    ringFrom: -1,
+    ringDepth: 0,
   }));
   let nOsc = 0;
   const held: number[] = [];
@@ -865,6 +883,8 @@ function createVoice(
   // `lfo3` (the e7's LFO 3), and each LFO's cycle count: a `common` LFO's sample and hold is drawn from it
   const lfo3 = { phase: 0, sh: 0, shg: 0 };
   const lfoCyc = [0, 0, 0];
+  // which motor this voice is (`offset` message `unit`), so each of a poly synth's motors has its own disc
+  let motorUnit = 0;
   let vOff = 0,
     drift = 0,
     driftT = 0,
@@ -1145,6 +1165,7 @@ function createVoice(
       if (!q) {
         o.on = false;
         o.levelT = 0;
+        o.motOn = false;
         if (o.macro) {
           o.macro = 0;
           o.mac!.reset();
@@ -1209,6 +1230,19 @@ function createVoice(
         o.nCut = o.nCutT;
         o.nRes = o.nResT;
       }
+      // `motor` (MOTOR Synth): the oscillator's speed and reading come from the motor; it keeps its speed while switched off
+      o.motOn = !!q.motor;
+      if (q.motor) {
+        if (!o.mot) {
+          o.mot = createMotor(sr);
+          o.mot.unit(motorUnit * OSC_SI.length + i);
+        }
+        o.mot.set(q.motor);
+      }
+      const rg = q.motor && q.motor.ring;
+      o.ringFrom =
+        rg && rg.from !== i && rg.from >= 0 && rg.from < nOsc && rg.depth > 0 ? rg.from : -1;
+      o.ringDepth = o.ringFrom >= 0 ? Math.min(1, rg!.depth) : 0;
       // `subLevel` (Model 15): the sub square goes straight into the mixer at this level, not into the oscillator's own output
       o.subL = q.subLevel || 0;
       o.on = true;
@@ -1608,6 +1642,10 @@ function createVoice(
         break;
       case 'offset':
         vOff = m.semi || 0;
+        if (m.unit != null && m.unit !== motorUnit) {
+          motorUnit = m.unit;
+          osc.forEach((o, k) => o.mot && o.mot.unit(motorUnit * OSC_SI.length + k));
+        }
         break;
       case 'phase':
         // a `common` LFO also takes up the sample and hold the other voices hold on this cycle
@@ -2887,7 +2925,9 @@ function createVoice(
           o.semi += (o.semiT - o.semi) * sm;
           const kn = assign ? slotN[k] : (hiMask >> k) & 1 && p.paraphonic ? note2 : note;
           const base = o.kbd ? kn + pmAll + (p.tune || 0) + vOff + drift : o.fixed;
-          const nn = base + o.semi + ev(PITCH_DI[k]);
+          let nn = base + o.semi + ev(PITCH_DI[k]);
+          // a motor turns towards the pitch, with its inertia and ACCEL / BRAKE; linear FM then works on its reading
+          if (o.motOn) nn = o.mot!.step(nn, gate > 0, hitKey);
           // the MULTI ENGINE's key tracking follows the pitch the oscillator sounds (octave, tune, bend, pitch mod), as
           // its peak noise does through `inc`, not the bare key
           oscNote[k] = nn;
@@ -2947,6 +2987,15 @@ function createVoice(
             dt = o.inc;
           let y = 0;
           let saw = 0;
+          if (o.motOn) {
+            // a motor: its reading at this phase, ring-modulated by another oscillator's output (this sample's for one
+            // before it, the last sample's for one after)
+            y = o.mot!.read(ph, dt, o.wrapped);
+            if (o.ringFrom >= 0) y *= 1 - o.ringDepth + o.ringDepth * S[OSC_SI[o.ringFrom]];
+            S[OSC_SI[k]] = y;
+            mixSum += y * Math.max(0, o.level + (k < 2 ? ev(DI.lvl1 + k) : 0));
+            continue;
+          }
           if (o.mo) {
             // Morphing wave (dest wave1 / wave2 moves it): 0 triangle · 0.5 sawtooth · 2/3 square · 1 narrow pulse. Over the
             // last third the pulse narrows and the pulse-width destination fades in, so PWM is heard only at the pulse end.
@@ -3802,6 +3851,8 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
   // `layer` (CS-80): each note takes a stack of voices with the top-level settings, then a stack with `layer`'s.
   // `layerP` is the second stack's settings, built once per params message rather than once per voice.
   let layerP: VoiceParams | null = null;
+  // `layer2` (MOTOR Synth): a third stack on every note, after the layer's; null with no third layer or with a split
+  let layer2P: VoiceParams | null = null;
   // `layer.split` (Super Gemini SPLIT): a key plays only one of its block's two stacks, the layer's below the split
   let split: number | null = null;
   // `layer.voices` (Jupiter-6 SPLIT-1): the first `lo` groups take the keys below the split, the rest those from it up
@@ -3810,16 +3861,31 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
   const sustained = new Set<number>();
   let holdUp = false,
     holdLo = false;
-  const blockOf = (): number => stackOf() * (layerP ? 2 : 1);
+  /** How many stacks each note takes: one per voice setting. */
+  const stacksOf = (): number => (layerP ? (layer2P ? 3 : 2) : 1);
+  const blockOf = (): number => stackOf() * stacksOf();
   /** Voice `i` is in the first stack of its note (the top-level settings, which the meter follows). */
   const firstStack = (i: number): boolean => i % blockOf() < stackOf();
   /** The settings voice `i` plays: the second layer's for the back half of each note's block. */
-  const paramsFor = (i: number): VoiceParams => (layerP && !firstStack(i) ? layerP : P!);
+  const paramsFor = (i: number): VoiceParams => {
+    if (!layerP || firstStack(i)) return P!;
+    return layer2P && i % blockOf() >= stackOf() * 2 ? layer2P : layerP;
+  };
+  /**
+   * Which motor voice `i` is (`OscParams.motor`): the voices of each stack in turn, numbered across the notes, the
+   * layer's after the first setting's, so a four-note MOTOR Synth's voices are its eight motors and its DCO.
+   */
+  const unitOf = (i: number): number => {
+    const st = stackOf(),
+      b = blockOf();
+    const notes = Math.max(1, Math.floor(P!.poly!.voices / st) * st);
+    return Math.floor((i % b) / st) * notes + ((Math.floor(i / b) * st + (i % st)) % notes);
+  };
   /** The meter's bit for voice `i`: a layer's voice lights its note's bit, so a panel's voice lamps count notes. */
   const meterBit = (i: number): number => {
     if (!layerP) return i;
     const st = stackOf();
-    return Math.floor(i / (st * 2)) * st + (i % st);
+    return Math.floor(i / (st * stacksOf())) * st + (i % st);
   };
   function voice(i: number) {
     while (voices.length <= i) {
@@ -3832,7 +3898,10 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
         true,
         true
       );
-      if (P) v.handle({ type: 'params', p: paramsFor(k) });
+      if (P) {
+        v.handle({ type: 'offset', semi: offsetOf(k % stackOf()), unit: unitOf(k) });
+        v.handle({ type: 'params', p: paramsFor(k) });
+      }
       // each voice's LFOs run free of the others; a `common` one is set from the shared phase on each note
       v.handle({ type: 'phase', lfo: Math.random(), lfo2: Math.random() });
       voices.push(v);
@@ -3884,6 +3953,7 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
       layerVoices = lv;
       layerHold = lh;
     } else layerP = null;
+    layer2P = layerP && p.layer2 && layerSplit == null ? { ...p.layer2, wheel: p.wheel } : null;
     split = layerP && layerSplit != null ? layerSplit : null;
     const st = stackOf();
     const n = q.mono ? 1 : Math.max(1, Math.floor(q.voices / st));
@@ -3892,7 +3962,7 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
         ? Math.min(n - 1, Math.max(1, Math.floor(layerVoices / st)))
         : null;
     // a new split point starts afresh too: a held key's note-off would otherwise miss a stack it had been played on
-    const want = `${q.voices}/${st}/${q.mono ? 'm' : 'p'}/${layerP ? 2 : 1}/${split ?? ''}/${lo ?? ''}`;
+    const want = `${q.voices}/${st}/${q.mono ? 'm' : 'p'}/${stacksOf()}/${split ?? ''}/${lo ?? ''}`;
     if (want !== shape) {
       voices.forEach((v) => v.handle({ type: 'panic' }));
       shape = want;
@@ -3910,8 +3980,8 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
         if (!keys.includes(k)) voiceOff(k, sideOf(k));
       }
     for (let i = 0; i < voices.length; i++) {
+      voices[i].handle({ type: 'offset', semi: offsetOf(i % st), unit: unitOf(i) });
       voices[i].handle({ type: 'params', p: paramsFor(i) });
-      voices[i].handle({ type: 'offset', semi: offsetOf(i % st) });
       phaseLfo3(i);
     }
     if (!(p.arp && p.arp.on) && arpRun) arpStop();
@@ -4594,6 +4664,7 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
       const m: Partial<MeterEvent> = meters[lead] || {};
       // An idle voice stops metering: its envelopes are at rest, whatever it last said.
       const rest = !voices[lead] || voices[lead].idle();
+      const motors = motorMeters();
       emit({
         type: 'meter',
         overload: over,
@@ -4613,8 +4684,32 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
         oscLv: m.oscLv,
         voices: mask,
         oscs: m.oscs || 0,
+        ...(motors ? { motorHz: motors[0], motorLv: motors[1] } : null),
       });
     }
+  }
+
+  // the motors' meter, written into the same two arrays each time (see `oscMeters`)
+  const motorHzOut: number[] = [],
+    motorLvOut: number[] = [];
+  /** Each motor's speed and level, or null for a synth with none. */
+  function motorMeters(): [number[], number[]] | null {
+    const motorOf = (q: VoiceParams | null): boolean => !!(q && q.osc[0] && q.osc[0].motor);
+    if (!motorOf(P) && !motorOf(layerP) && !motorOf(layer2P)) return null;
+    motorHzOut.length = motorLvOut.length = 0;
+    voices.forEach((v, k) => {
+      if (!motorOf(paramsFor(k))) return;
+      const u = unitOf(k);
+      while (motorHzOut.length <= u) {
+        motorHzOut.push(0);
+        motorLvOut.push(0);
+      }
+      const mk = meters[k];
+      if (v.idle() || !mk) return;
+      motorHzOut[u] = mk.oscHz ? mk.oscHz[0] || 0 : 0;
+      motorLvOut[u] = mk.amp || 0;
+    });
+    return [motorHzOut, motorLvOut];
   }
 
   return { handle, process };

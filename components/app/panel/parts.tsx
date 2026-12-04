@@ -14,6 +14,7 @@ import {
   useStore,
 } from '@/components/app/synth/stores';
 import type { ItemFocus } from '@/components/app/synth/stores';
+import { MotorDisc } from '@/components/app/panel/motor-disc';
 import { moduleOf } from '@/lib/app/synths/lib/modules';
 import { matrixClick } from '@/lib/app/synths/lib/matrix-points';
 import { formatValue, luminance } from '@/lib/app/synths/lib/patch';
@@ -36,6 +37,7 @@ import type {
   LcdDecor,
   LedDecor,
   LogoDecor,
+  MotorDecor,
   ModulePlate,
   MenuControl,
   PanelLayout,
@@ -955,7 +957,7 @@ export const StaticDecor = memo(function StaticDecor({
   return (
     <g>
       {decor
-        .filter((d) => d.t !== 'led' && d.t !== 'lcd')
+        .filter((d) => d.t !== 'led' && d.t !== 'lcd' && d.t !== 'motor')
         .map((d, i) => (
           <DecorItem key={i} d={d} ctx={ctx} />
         ))}
@@ -963,7 +965,7 @@ export const StaticDecor = memo(function StaticDecor({
   );
 });
 
-/** Decor that follows the panel's values: lamps, and the display screen. */
+/** Decor that follows the panel's values or the meters: lamps, the display screen and motor discs. */
 export function Leds({
   decor,
   ctx,
@@ -976,10 +978,15 @@ export function Leds({
   return (
     <g>
       {decor
-        .filter((d): d is LedDecor | LcdDecor => d.t === 'led' || d.t === 'lcd')
+        .filter(
+          (d): d is LedDecor | LcdDecor | MotorDecor =>
+            d.t === 'led' || d.t === 'lcd' || d.t === 'motor'
+        )
         .map((d, i) =>
           d.t === 'lcd' ? (
             <Screen key={i} d={d} ctx={ctx} values={values} />
+          ) : d.t === 'motor' ? (
+            <MotorDisc key={i} d={d} outline={ctx.outline} />
           ) : (
             <Led key={i} d={d} ctx={ctx} values={values} />
           )
