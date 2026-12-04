@@ -389,6 +389,19 @@ export interface Synth {
   ) => void;
 }
 
+/** The dests a voice reads after its VCA: a route into one is heard however far down the VCA is (`silentLayer`). */
+const POST_VCA_DESTS = new Set<string>([
+  'delayIn',
+  'delayTime',
+  'dryIn',
+  'out1In',
+  'out1Lvl',
+  'out2In',
+  'out2Lvl',
+  'revIn',
+  'revMix',
+]);
+
 /** The utilities' outputs: worked out only when something reads one (`utilOn` in createVoice). */
 const UTILITY_SIGNALS = [
   'shClk',
@@ -1202,10 +1215,16 @@ function createVoice(
     eocOn = reads(SI.eoc);
     eonOn = reads(SI.eon);
     const p = P!;
+    const wasUtil = utilOn;
     utilOn =
       dualPart ||
       !!(p.easel || p.moog || p.solar || p.subharm || p.dfam) ||
       UTILITY_SIGNALS.some((n) => reads(SI[n]));
+    // read again after a time unread: they start from rest, as on a new voice, not from where they stopped
+    if (utilOn && !wasUtil) {
+      shPhase = shHeld = shOut = shClkPrev = slewOut = hp6Lp = 0;
+      ringHp = ringHpB = efLevel = 0;
+    }
   }
 
   function setParams(p: VoiceParams) {
@@ -2544,7 +2563,8 @@ function createVoice(
     const nzGain = nzp.gain == null ? 1 : nzp.gain;
     const vibDelay = p.lfo.vibDelay || 0,
       vibDepth = p.lfo.vibDepth == null ? 1 : p.lfo.vibDepth;
-    const lfoSineOn = lSine !== 0 || sigRead[SI.lfoSine] === 1 || sigRead[SI.vib] === 1;
+    // a dual module's signals may be read by the other module's cables, which this one cannot see (see `utilOn`)
+    const lfoSineOn = dualPart || lSine !== 0 || sigRead[SI.lfoSine] === 1 || sigRead[SI.vib] === 1;
     const trigSrc = p.trig.src || null;
     const ringAc = !!(p.ring && p.ring.ac);
     const ringAcB = !!(p.ring && p.ring.acB);
@@ -4000,14 +4020,24 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
   };
   /**
    * The layers turned right down (t-392): their voices are not run. A layer's sound leaves its voice through the VCA,
-   * scaled by `vca.gain`; at 0, with no delay or reverb after it to ring on and no cables or normals to route round
-   * it, it adds nothing, and running it costs a whole voice per note (the MOTOR Synth's Voice 2 and DCO, down in most
-   * of its sounds). Its voice picks up from the next note's gate once it is turned up. Index 0 is the top-level
-   * settings, which always run.
+   * scaled by `vca.gain`; at 0 it adds nothing, and running it costs a whole voice per note (the MOTOR Synth's Voice 2
+   * and DCO, down in most of its sounds). Only where nothing can be heard round the VCA: no delay or reverb after it to
+   * ring on, no cables or normals, no route into a dest after it, no output amps (which take the filter itself) and
+   * no sound path of its own that bypasses it. Turned down, its voices are let go at once (a panic), so none is left
+   * holding a note it never finishes; turned up, they play from the next note. Index 0 is the top-level settings,
+   * which always run.
    */
   const silentLayer = [false, false, false];
   const silent = (q: VoiceParams | null): boolean =>
-    !!q && q.vca.gain === 0 && !q.delay && !q.rev && !(q.cables && q.cables.length) && !q.normals;
+    !!q &&
+    q.vca.gain === 0 &&
+    !q.delay &&
+    !q.rev &&
+    !(q.cables && q.cables.length) &&
+    !q.normals &&
+    !q.outAmps &&
+    !(q.easel || q.moog || q.solar || q.subharm || q.dfam) &&
+    !(q.routes || []).some((r) => POST_VCA_DESTS.has(r.dst));
   /** Which settings voice `i` plays: 0 the top level, 1 the layer, 2 the third layer. */
   const stackIndex = (i: number): number =>
     !layerP || firstStack(i) ? 0 : layer2P && i % blockOf() >= stackOf() * 2 ? 2 : 1;
@@ -4094,8 +4124,18 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
       layerHold = lh;
     } else layerP = null;
     layer2P = layerP && p.layer2 && layerSplit == null ? { ...p.layer2, wheel: p.wheel } : null;
-    silentLayer[1] = silent(layerP);
-    silentLayer[2] = silent(layer2P);
+    for (const [j, q] of [
+      [1, layerP],
+      [2, layer2P],
+    ] as const) {
+      const now = silent(q);
+      // turned down: its voices let go now, so none is left frozen part-way through a note
+      if (now && !silentLayer[j])
+        voices.forEach((v, i) => {
+          if (stackIndex(i) === j) v.handle({ type: 'panic' });
+        });
+      silentLayer[j] = now;
+    }
     split = layerP && layerSplit != null ? layerSplit : null;
     const st = stackOf();
     const n = q.mono ? 1 : Math.max(1, Math.floor(q.voices / st));
@@ -4798,7 +4838,7 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
       let mask = 0,
         over = 0;
       voices.forEach((v, k) => {
-        if (!v.idle()) {
+        if (!silentLayer[stackIndex(k)] && !v.idle()) {
           mask |= 1 << meterBit(k);
           if (meters[k]) over = Math.max(over, meters[k].overload);
         }

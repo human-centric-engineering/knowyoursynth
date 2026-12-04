@@ -409,6 +409,8 @@ describe('the motors’ meter', () => {
     ['a reverb', { rev: { on: true, mix: 0.3 } }],
     ['a cable', { cables: [{ src: 'lfo', dst: 'cutoff', amt: 1, add: true }] }],
     ['a normal', { normals: { vcfIn: 'osc1' } }],
+    ['a route into a dest after the VCA', { routes: [{ src: 'osc1', dst: 'dryIn', amt: 1 }] }],
+    ['output amps', { outAmps: [{ level: 1 }, { level: 1 }] }],
   ] as const)(
     'runs a layer at 0 that has %s after it, which could still be heard',
     (_what, extra) => {
@@ -416,6 +418,24 @@ describe('the motors’ meter', () => {
       expect(r.hz[0]).toBeCloseTo(220, 0);
     }
   );
+
+  it('lets a layer’s voices go when it is turned down mid-note, so turning it up brings back no old note', () => {
+    const p = motorVoices();
+    const down = { ...p, layer: { ...p.layer!, vca: { ...p.layer!.vca, gain: 0 } } };
+    const r = render(p, {
+      len: ms(600),
+      events: [
+        [0, { type: 'noteOn', n: 57 }],
+        [ms(100), { type: 'params', p: down }],
+        [ms(200), { type: 'params', p }],
+      ],
+    });
+    const last = meters(r.events).at(-1)!;
+    // the first setting's note plays on; the layer's, let go when it went down, does not come back
+    expect(last.motorHz![0]).toBeCloseTo(220, 0);
+    expect(last.motorHz![4]).toBe(0);
+    expect(last.voices).toBe(0b1);
+  });
 
   it('is not sent by a synth without motors', () => {
     const r = render(monoParams({ poly: { voices: 2, stack: 1, mono: false } }));
