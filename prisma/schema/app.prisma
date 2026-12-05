@@ -52,6 +52,11 @@ model Synth {
   designApprovedAt   DateTime?
   designApprovalNote String?     @db.Text
 
+  /// Live or Coming Soon while the site is in try-me mode (`f-try-me`, `.context/app/try-me.md`): guests play a live
+  /// synth and see a Coming Soon one as a teaser. A family member is only ever set with its family. Operator-owned like
+  /// `design`: the seed never writes it and changing it does not set `editedAt`.
+  tryMe TryMeState @default(COMING_SOON)
+
   sounds           SynthSound[]
   lineage          SynthLineage?
   notes            SynthNote[]
@@ -79,6 +84,14 @@ enum PanelDesign {
   NEUTRAL
   /// The panel as the hardware looks, maker's marks included. Needs a recorded approval.
   FAITHFUL
+}
+
+/// A synth's place in the try-me preview (`f-try-me`). Hidden is `listed: false`, not a state.
+enum TryMeState {
+  /// Guests can play it, and the sounds ticked for try-me.
+  LIVE
+  /// Guests see it listed and open a teaser with the waitlist. The default: a synth is released on purpose.
+  COMING_SOON
 }
 
 /// A library sound, built step by step on top of the synth's init patch
@@ -113,6 +126,9 @@ model SynthSound {
   tweaks            Json
   /// Position in the synth's library, lowest first.
   order             Int
+  /// Whether guests see this sound while the site is in try-me mode and its synth is live (`f-try-me`). Operator-owned:
+  /// the seed never writes it and changing it does not set `editedAt`.
+  tryMe             Boolean   @default(false)
   editedAt          DateTime?
   createdAt         DateTime  @default(now())
   updatedAt         DateTime  @updatedAt
@@ -1360,6 +1376,21 @@ model SynthPickerSettings {
   updatedAt         DateTime @updatedAt
 
   @@map("synth_picker_settings")
+}
+
+// ─── Try-me switch (f-try-me t-400) ──────────────────────────────────────────
+//
+// Whether the site is in try-me mode, where guests get only the live synths and their ticked sounds: admin config, one
+// row, shared by every org (GLOBAL_CONFIG_MODELS). No row means off, so an install that never turns it on serves every
+// listed synth to everyone. No user is recorded on it (the audit log says who). See `.context/app/try-me.md`.
+
+model TryMeSettings {
+  /// Always "site": the one row.
+  id        String   @id @default("site")
+  enabled   Boolean
+  updatedAt DateTime @updatedAt
+
+  @@map("try_me_settings")
 }
 
 // ─── Asking for a synth to be modelled (f-synth-picker t-330) ────────────────

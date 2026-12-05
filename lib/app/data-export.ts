@@ -235,6 +235,11 @@ export function initAppSubjectSources(): void {
         reason:
           "How the synth picker lists synths for every visitor (`f-synth-picker` t-329): one row of admin config, the same for every user; no user foreign key, and who saved it is in the audit log, not here. A user's own picker choices are in UserPreference.",
       },
+      {
+        model: 'TryMeSettings',
+        reason:
+          'Whether the site is in try-me mode (`f-try-me` t-400): one row of admin config, the same for every user; no user foreign key, and who changed it is in the audit log, not here.',
+      },
     ],
   });
 }
