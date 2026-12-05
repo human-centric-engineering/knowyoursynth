@@ -250,8 +250,8 @@ const R = (x0: number, y0: number, x1: number, y1: number): ViewRect => ({
   h: y1 - y0,
 });
 /** A knob's cream tile, on the black of its section. */
-const tile = (x: number, y: number, w = 78): void =>
-  rect(x - w / 2, y - 40, x + w / 2, y + 45, CREAM, 6);
+const tile = (x: number, y: number, w = 72): void =>
+  rect(x - w / 2, y - 39, x + w / 2, y + 44, CREAM, 6);
 const BIP_SCALE: KnobScale = {
   size: 10,
   numR: 1.45,
@@ -291,7 +291,7 @@ const knob = (
     kind: 'cont',
     label,
     labelPos: 'bottom',
-    labelSize: 10,
+    labelSize: 9,
     // the renderer drops a name below printed scale marks; pull it back up so it stays on the cream tile
     labelGap: rest.scale?.labels ? -8 : 4,
     ...rest,
@@ -307,7 +307,8 @@ const rotary = (
   rest: Common & { options: ControlOption[]; def: string; angles: number[]; names?: string[] }
 ): void => {
   const { options, angles, names, ...common } = rest;
-  tile(x, y);
+  // a switch's tile is a little wider, for the position names round it
+  tile(x, y, 76);
   controls.push({
     id,
     type: 'knob',
@@ -321,7 +322,7 @@ const rotary = (
     fmt: (v) => options.find((o) => o.v === v)?.label ?? String(v),
     label,
     labelPos: 'bottom',
-    labelSize: 10,
+    labelSize: 9,
     labelGap: 4,
     scale: { size: 6, tickR: 1.12, numR: 1.5 },
     ...common,
@@ -357,9 +358,9 @@ const btnMark = (
 // the main panel's black sections, with the cream notches the case's bars stand in
 rect(362, 222, 1655, 640, BLACK, 10);
 rect(588, 222, 668, 424, CREAM, 8);
-rect(918, 222, 988, 434, CREAM, 8);
-rect(1242, 222, 1308, 436, CREAM, 8);
-rect(740, 436, 812, 640, CREAM, 8);
+rect(918, 222, 988, 428, CREAM, 8);
+rect(1242, 222, 1308, 428, CREAM, 8);
+rect(742, 438, 812, 640, CREAM, 8);
 rect(1070, 440, 1140, 640, CREAM, 8);
 // the case's raised black bars across the panel, stopped short of the key numbers
 const bar = (x0: number, y0: number, x1: number, y1: number): void => {
@@ -385,8 +386,8 @@ const bar = (x0: number, y0: number, x1: number, y1: number): void => {
   });
 };
 bar(603, 205, 655, 414);
-bar(928, 205, 978, 424);
-bar(1252, 205, 1298, 426);
+bar(928, 205, 978, 418);
+bar(1252, 205, 1298, 418);
 bar(1658, 205, 1694, 648);
 bar(752, 446, 800, 648);
 bar(1082, 450, 1128, 648);
@@ -431,7 +432,7 @@ rotary('osc2.octave_shift', COL.osc2, ROW[1], 'OCTAVE SHIFT', CAP.black, {
   angles: [-105, -63, -21, 21, 63, 105],
   names: ['-2', '-1', '0', '+1', '+2', ''],
   module: 'osc',
-  help: 'Puts oscillator 2 up to two octaves below oscillator 1 or three above (the last position is +3, unmarked). The OCTAVE buttons move both and keep the difference.',
+  help: 'Puts oscillator 2 up to two octaves below oscillator 1 or three above (the last position is +3, unmarked). It does not move the OCTAVE lamps: they show the register of both oscillators, and clicking one moves both and keeps the difference.',
 });
 // OCTAVE: five lamps, lit for the register the OCTAVE buttons beside the keys have chosen
 onBlack(455, 377, 'OCTAVE', 13);
