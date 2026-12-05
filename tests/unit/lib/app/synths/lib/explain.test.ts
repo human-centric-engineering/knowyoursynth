@@ -1206,6 +1206,75 @@ describe('explainCable: liveSource / kindOf coverage for less common source sign
     expect(vib?.carries).toContain('the delayed vibrato');
   });
 
+  it('a vibrato carrying another signal (vibSrc, the OSCar INTRO) reads as that signal, faded in, and one-way', () => {
+    const carrying = {
+      ...def,
+      toEngine: (vv: typeof v, ctx: Parameters<typeof def.toEngine>[1]) => {
+        const ep = def.toEngine(vv, ctx);
+        return { ...ep, lfo: { ...ep.lfo, vibSrc: 'env2', vibDelay: 1.5 } };
+      },
+    };
+    const r = explainCable(carrying, 'vib.out', 'pitch.in', v, []);
+    expect(r?.carries).toContain('the delayed vibrato: ');
+    expect(r?.carries).toContain('falls to');
+    expect(r?.carries).toContain('faded in over 1.5 s after each new note');
+    expect(r?.carries).not.toContain('sine');
+    // the envelope only rises, so the depth is not "either way" as the sine's is
+    expect(r?.hear).not.toContain('either way');
+  });
+
+  it("a vibSrc of 'vib' itself reads as the sine vibrato, without recursing", () => {
+    const self = {
+      ...def,
+      toEngine: (vv: typeof v, ctx: Parameters<typeof def.toEngine>[1]) => {
+        const ep = def.toEngine(vv, ctx);
+        return { ...ep, lfo: { ...ep.lfo, vibSrc: 'vib' } };
+      },
+    };
+    const r = explainCable(self, 'vib.out', 'pitch.in', v, []);
+    expect(r?.carries).toContain('sine');
+  });
+
+  it('a vibrato carrying a signal the voice does not have reads as carrying nothing, as the engine plays it', () => {
+    const unknown = {
+      ...def,
+      toEngine: (vv: typeof v, ctx: Parameters<typeof def.toEngine>[1]) => {
+        const ep = def.toEngine(vv, ctx);
+        return { ...ep, lfo: { ...ep.lfo, vibSrc: 'env9' } };
+      },
+    };
+    const r = explainCable(unknown, 'vib.out', 'pitch.in', v, []);
+    expect(r?.carries).toContain('the delayed vibrato: nothing');
+  });
+
+  it('a vibrato carrying a utility fed from the vibrato reads as a loop, without recursing', () => {
+    const looped = {
+      ...def,
+      toEngine: (vv: typeof v, ctx: Parameters<typeof def.toEngine>[1]) => {
+        const ep = def.toEngine(vv, ctx);
+        return {
+          ...ep,
+          lfo: { ...ep.lfo, vibSrc: 'slew' },
+          normals: { ...ep.normals, slewIn: 'vib' },
+        };
+      },
+    };
+    const r = explainCable(looped, 'vib.out', 'pitch.in', v, []);
+    expect(r?.carries).toContain('fed back on itself');
+  });
+
+  it('a vibrato carrying the keyboard reads as per-octave tracking, not a swing either way', () => {
+    const kbd = {
+      ...def,
+      toEngine: (vv: typeof v, ctx: Parameters<typeof def.toEngine>[1]) => {
+        const ep = def.toEngine(vv, ctx);
+        return { ...ep, lfo: { ...ep.lfo, vibSrc: 'kbd' as const } };
+      },
+    };
+    const r = explainCable(kbd, 'vib.out', 'cutoff.in', v, []);
+    expect(r?.hear).toContain('for each octave you play');
+  });
+
   it('a one-way (unipolar) LFO is labelled "upwards only"', () => {
     const r = explainCable(def, 'lfouni.out', 'pitch.in', v, []);
     expect(r?.carries).toContain('upwards only');

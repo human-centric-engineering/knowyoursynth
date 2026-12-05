@@ -1812,6 +1812,10 @@ export interface MotorParams {
  *   six), each its own algorithm, ratios and levels; `timbre` the FM amount (at 0 the carriers are pure sines), `shape`
  *   one operator's feedback, `wave` unused. An index is held down where its sidebands would pass Nyquist. The
  *   operators keep their own phases, so `syncTo` does not reach them.
+ * - `additive`: one fixed wave built from `partials`, the level of each harmonic from the first (the OSCar's special
+ *   and programmable waveforms). It is built when the levels change, band-limited up the keyboard as the wavetables
+ *   are, and set to a peak of 1 with every harmonic (the levels above, keeping fewer, can peak a little higher); `wave`,
+ *   `timbre` and `shape` are unused.
  *
  * Oscillators 1 and 2, in any model, also take dests `wave1` / `wave2` on their `timbre`, so each can be swept on its
  * own while `mTimbre` sweeps every macro oscillator (the Protein's Wave 1 and Wave 2 matrix targets). On an oscillator
@@ -1822,7 +1826,21 @@ export interface MotorParams {
  */
 export interface MacroOscParams {
   model:
-    'wavetable' | 'harmo' | 'pluck' | 'formant' | 'speech' | 'modal' | 'bank' | 'strings' | 'fm';
+    | 'wavetable'
+    | 'harmo'
+    | 'pluck'
+    | 'formant'
+    | 'speech'
+    | 'modal'
+    | 'bank'
+    | 'strings'
+    | 'fm'
+    | 'additive';
+  /**
+   * `additive` only: the level of harmonic 1, 2, 3 … (up to 127; negative is a phase flip). Building the wave takes a
+   * moment, so a definition changes them from the panel, never from a route.
+   */
+  partials?: number[];
   /** `bank` only: the table, 0..66 (whole numbers). */
   table?: number;
   /** `fm` only: the type, 0..5 (whole numbers): bells, keys, brass, bass, woodwind, organ. */
@@ -1947,6 +1965,16 @@ export interface FilterParams {
    * beside its 4-pole low-pass); absent, it is the four-stage high-pass. The resonance is still fed back from the fourth.
    */
   hpPoles?: 1;
+  /**
+   * Octaves, 0..4 (SVF only): the filter is two 12 dB/oct sections in series, their cut-offs this far apart, a half
+   * either side of `cutoff`, both with `res` (the OSCar's dual filter). `mode` 'lp' or 'hp' makes both sections that
+   * type, so at 0 it is a 24 dB/oct filter and opening it leaves 12 dB/oct between two peaks; 'bp' is a high-pass at
+   * the lower cut-off into a low-pass at the upper, so it sets the band's width. `drive` is the gain into the first
+   * section (default 0.8). Not with `mode: 'morph'` or the multimode inputs; `mode2` is ignored, both outputs carrying
+   * the dual filter's result. Reasoned: the OSCar's manual says which
+   * way the sections go, not where FREQUENCY sits between them.
+   */
+  sep?: number;
   /** 0..1 for `mode: 'morph'`. */
   morph?: number;
 }
@@ -2016,6 +2044,14 @@ export interface LfoParams {
   vibDelay?: number;
   /** 0..1 depth of the `vib` signal. */
   vibDepth?: number;
+  /**
+   * What the `vib` signal carries, faded in over `vibDelay` after each new note: absent, the LFO's sine; otherwise this
+   * signal (the OSCar's INTRO, which delays whatever its LFO switch picks: the LFO, the filter envelope or the
+   * keyboard, while its mod wheel takes the same source undelayed). A signal worked out later in the sample than the LFO (the
+   * envelopes, gates and filter outputs) is read as it was one sample before. Checked at run time: 'vib' itself would feed the vibrato back on itself, so it
+   * counts as absent; a name the voice does not have carries nothing.
+   */
+  vibSrc?: EngineSignal;
   /**
    * Poly only: every voice follows one phase (the e7's Monophonic LFO mode), and its sample and hold gives every voice
    * the same value. `keySync` and `lfoTrig` are then ignored, and the rate is not modulated per voice: route nothing to `lfoRate`.

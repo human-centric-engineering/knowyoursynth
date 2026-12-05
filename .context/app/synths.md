@@ -279,6 +279,7 @@ when absent**, added synth by synth:
 | Envelope-amount input                   | dest `envAmt`: adds to the filter's `envAmt`, in octaves (a jack's `amt` 7 moves it as far as the knob's end)                                                                                                                                  | Moog Grandmother, Model 15  |
 | Split sides: voices, hold, arpeggio     | `layer.voices` (the keys below `layer.split` get that many of `poly.voices`), `poly.hold` / `layer.hold` (notes held after release, a side each when split), `arp.below` (only keys below the split are arpeggiated)                           | Roland Jupiter-6, Jupiter-8 |
 | Motor oscillators, a third layer        | osc `motor` (`audio/motor-osc.ts`: speed with inertia, ACCEL / BRAKE as TARGET or GLIDE, the M and optical readouts with each motor's unevenness, `noise`, `ring`); `layer2`; meters `motorHz` / `motorLv`                                     | Gamechanger MOTOR Synth     |
+| Dual filter, additive waves, INTRO      | filter `sep` (SVF: two 12 dB sections in series, `sep` octaves apart around the cutoff; `bp` is high-pass into low-pass); osc `macro.model` `additive` with `partials`; `lfo.vibSrc` (the `vib` signal carries another signal, faded in)       | Oxford OSCar                |
 
 A synth whose sound path is `easel`, `moog` or `solar` still returns the core stubs (`osc: []` etc.).
 `solar` runs eight voices of three kinds (`drone`, `srapa`, `vco`), each with its own gate and envelope, into
