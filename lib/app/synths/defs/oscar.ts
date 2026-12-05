@@ -151,7 +151,8 @@ const cutDepth = (k: number, values?: ControlValues): string =>
   kbdSource(values)
     ? `${k < 0 ? '−' : '+'}${Math.abs(Math.round(k * KBD_FILTER * 100) / 100)} oct an octave`
     : pctOf(k);
-const signed = (v: number): string => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v)}`;
+const signed = (v: number): string =>
+  `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.round(Math.abs(v) * 100) / 100}`;
 const pctOf = (k: number): string => `${k < 0 ? '−' : ''}${Math.round(Math.abs(k) * 100)} %`;
 const bpm = (hz: number): string => `${Math.round(hz * 60)} bpm`;
 
@@ -811,7 +812,7 @@ rotary('alloc.function', 1597, 307, 'FUNCTION', CAP.blue, {
   angles: [-105, -63, -21, 21, 63, 105],
   names: ['NORM', 'ARP', 'DUO', 'N', 'A', 'D'],
   module: 'mode',
-  help: 'NORM: one note at a time, the newest key. ARP: the held keys played in turn at TEMPO. DUO: two keys at once, one per oscillator. The HOLD positions do the same and keep the note on after you let go.',
+  help: 'NORM: one note at a time, the newest key. ARP: the held keys played in turn at TEMPO. DUO: two keys at once, one per oscillator. The HOLD positions do the same and keep the note on after you let go; here D HOLD plays as DUO, without the hold. With the arpeggiator on, its notes restart the envelopes and the TRIGGERING repeats and EXT position are not used.',
 });
 onBlack(1625, 264, 'HOLD', 7);
 const ENV_X = [1353, 1435, 1517, 1601];
@@ -966,9 +967,11 @@ jacks.push(
     amt: 1,
     help: 'The TRIGGER/SAVE socket’s tip: a pulse here fires both envelopes with TRIGGERING at EXT. On the hardware it is also the cassette load input.',
     check: (v) =>
-      v['trigsel.mode'] === 'ext'
-        ? null
-        : 'TRIGGERING is not at EXT, so the envelopes ignore this socket. Turn TRIGGERING to EXT.',
+      v['trigsel.mode'] !== 'ext'
+        ? 'TRIGGERING is not at EXT, so the envelopes ignore this socket. Turn TRIGGERING to EXT.'
+        : v['alloc.function'] === 'arp' || v['alloc.function'] === 'a_hold'
+          ? 'The arpeggiator’s notes fire the envelopes here, not this socket. Turn FUNCTION away from ARP and A HOLD.'
+          : null,
   },
   {
     id: 'jack.trig_ring',
@@ -1134,7 +1137,7 @@ for (let h = 1; h <= 24; h++) {
     help:
       h === 1
         ? 'The fundamental in the edit waveform: in (at full level) or out. On the hardware INS with key 1 inserts it and DEL deletes it.'
-        : `Harmonic ${h} (${h} times the fundamental) in the edit waveform: each click inserts it once more, 1/${h} of full level a time, up to full, then takes it out. On the hardware INS with key ${h} inserts a step and DEL takes one out.`,
+        : `Harmonic ${h} (${h} times the fundamental) in the edit waveform: each click inserts it once more, 1/${h} of the fundamental’s full level a time, up to as loud as the fundamental, then takes it out. The finished wave is set to full volume, so what counts is each harmonic against the others. On the hardware INS with key ${h} inserts a step and DEL takes one out.`,
   };
   controls.push(c);
 }
@@ -1347,6 +1350,8 @@ function waveOf(v: ControlValues, n: 1 | 2): Wave | null {
   if (special === 'edit') {
     const partials = range(24).map((h) => clamp(num(v, `wave.h${h}`) || 0, 0, h) / h);
     while (partials.length && partials[partials.length - 1] === 0) partials.pop();
+    // every harmonic out: nothing to play
+    if (!partials.length) return null;
     return {
       mix: { macro: 1 },
       macro: { model: 'additive', partials, wave: 0, timbre: 0, shape: 0 },
@@ -1519,7 +1524,7 @@ function toEngine(v: ControlValues, ctx: EngineContext): EngineParams {
     },
     trig: {
       retrig: trigMode !== 'sg',
-      drone: fn === 'd_hold',
+      drone: false,
       repeat: false,
       ...(trigSrc ? { src: trigSrc } : {}),
     },

@@ -1147,11 +1147,7 @@
       },
       "poly": { "mono": true, "stack": 1, "voices": 1 }
     },
-    "alloc.function=\"d_hold\"": {
-      "note2Osc": 1,
-      "paraphonic": true,
-      "trig": { "drone": true, "repeat": false, "retrig": true }
-    },
+    "alloc.function=\"d_hold\"": { "note2Osc": 1, "paraphonic": true },
     "env1.attack=2.5": {
       "env1": { "a": 0.011066819197003216, "d": 0.001, "r": 0.009028804514474343, "s": 1 }
     },
@@ -2846,11 +2842,7 @@
       },
       "poly": { "mono": true, "stack": 1, "voices": 1 }
     },
-    "patched:* alloc.function=\"d_hold\"": {
-      "note2Osc": 1,
-      "paraphonic": true,
-      "trig": { "drone": true, "repeat": false, "retrig": true }
-    },
+    "patched:* alloc.function=\"d_hold\"": { "note2Osc": 1, "paraphonic": true },
     "patched:* env1.attack=2.5": {
       "env1": { "a": 0.011066819197003216, "d": 0.001, "r": 0.009028804514474343, "s": 1 }
     },

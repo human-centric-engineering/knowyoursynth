@@ -55,7 +55,7 @@
       },
       {
         "title": "Where the app’s OSCar differs",
-        "text": "Buttons are held by clicking them, and the keys they take appear as buttons over their numbers: the hardware’s key presses. The arpeggiator restarts both envelopes on every note, as the OSCar’s does only with TRIGGERING at RPT 1&2, and here the repeat positions do nothing more while it runs. In D HOLD the gate is held from the start, not from the last key, and the TEMPO repeats stop while it holds; A HOLD latches the arpeggio, in HANDS-ON mode too. The PWM LFOs run at a fixed rate, where the hardware’s follow the note. The glide takes the same time over any interval in every type. The MOD wheel moves one way here; the hardware’s is sprung both ways from the centre. The bend wheel’s readout always shows its full 14 semitones, whatever BEND AMOUNT is."
+        "text": "Buttons are held by clicking them, and the keys they take appear as buttons over their numbers: the hardware’s key presses. The arpeggiator restarts both envelopes on every note, as the OSCar’s does only with TRIGGERING at RPT 1&2, and here the repeat positions do nothing more while it runs. D HOLD plays as DUO, without the hold; A HOLD latches the arpeggio, in HANDS-ON mode too. The PWM LFOs run at a fixed rate, where the hardware’s follow the note. The glide takes the same time over any interval in every type. The MOD wheel moves one way here; the hardware’s is sprung both ways from the centre. The bend wheel’s readout always shows its full 14 semitones, whatever BEND AMOUNT is."
       },
       {
         "title": "The app’s readings of the manual",

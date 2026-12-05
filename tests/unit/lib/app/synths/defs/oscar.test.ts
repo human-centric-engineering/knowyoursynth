@@ -276,12 +276,17 @@ describe('TRIGGERING and FUNCTION', () => {
     ).toEqual(['trig', 'trig']);
   });
 
-  it('plays a key per oscillator in DUO, and holds the gate in D HOLD', () => {
+  it('plays a key per oscillator in DUO, and in D HOLD, which never drones with no key down', () => {
     expect(run({ 'alloc.function': 'duo' })).toMatchObject({ paraphonic: true, note2Osc: 1 });
     expect(run({ 'alloc.function': 'd_hold' })).toMatchObject({
       paraphonic: true,
-      trig: { drone: true },
+      note2Osc: 1,
+      trig: { drone: false },
     });
+  });
+
+  it('silences an edit wave with every harmonic taken out', () => {
+    expect(run({ 'osc1.special': 'edit', 'wave.h1': 0 }).osc[0].level).toBe(0);
   });
 
   it('holds the note in N HOLD through the one-voice wrapper', () => {

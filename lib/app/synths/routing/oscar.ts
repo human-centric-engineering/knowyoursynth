@@ -12,7 +12,8 @@
  *
  * ENV 2's stages light RELEASE for its release, though at zero SUSTAIN LEVEL the engine falls at the DECAY rate then
  * (RELEASE is the delay, lit as such): a stage names one control, and a condition cannot say "SUSTAIN LEVEL above
- * zero".
+ * zero". An edit wave with every harmonic taken out is silent, which the oscillator edges cannot see: they show it
+ * on the mix while the edit wave is chosen.
  */
 import type { RoutingEdge, RoutingLevel, SynthRouting } from '@/lib/app/synths/contract';
 import { WHEEL } from '@/lib/app/synths/lib/patch';
@@ -342,7 +343,13 @@ export const routing: SynthRouting = {
       to: 'trigsel',
       signal: 'gate',
       label: 'repeats',
-      when: { id: 'trigsel.mode', in: ['rpt1', 'rpt2', 'rpt12'] },
+      // the arpeggiator's notes fire the envelopes instead, as the definition has it
+      when: {
+        all: [
+          { id: 'trigsel.mode', in: ['rpt1', 'rpt2', 'rpt12'] },
+          { id: 'alloc.function', in: ['norm', 'duo', 'n_hold', 'd_hold'] },
+        ],
+      },
     },
     { id: 'c32', from: 'trigsel', to: 'env1', signal: 'gate' },
     { id: 'c33', from: 'trigsel', to: 'env2', signal: 'gate' },
