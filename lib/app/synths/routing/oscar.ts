@@ -9,6 +9,10 @@
  * buttons, on both). The balance knobs are crossfades: OSC BALANCE silences oscillator 1 at one end (2) and oscillator
  * 2 at the other (1), and NOISE BALANCE the oscillators at NOISE and the noise at OSC, so each feed into the mix is
  * scaled by how far its knob is from the end that silences it.
+ *
+ * ENV 2's stages light RELEASE for its release, though at zero SUSTAIN LEVEL the engine falls at the DECAY rate then
+ * (RELEASE is the delay, lit as such): a stage names one control, and a condition cannot say "SUSTAIN LEVEL above
+ * zero".
  */
 import type { RoutingEdge, RoutingLevel, SynthRouting } from '@/lib/app/synths/contract';
 import { WHEEL } from '@/lib/app/synths/lib/patch';
@@ -21,6 +25,7 @@ const OSC_CONTROLS = (n: 1 | 2): string[] => [
   'osc.pw',
   ...Array.from({ length: 24 }, (_, i) => `wave.h${i + 1}`),
 ];
+const STANDARD = ['triangle', 'sawtooth', 'square', 'pulse', 'pwm'];
 const SPECIALS = [
   'full_organ',
   'harpsichord',
@@ -268,7 +273,7 @@ export const routing: SynthRouting = {
   edges: [
     { id: 'c01', from: 'kbd', to: 'alloc', signal: 'cv', label: 'notes' },
     { id: 'c02', from: 'kbd', to: 'arp', signal: 'cv', label: 'held keys', when: ARP },
-    { id: 'c05', from: 'clock', to: 'arp', signal: 'gate', label: 'clock' },
+    { id: 'c05', from: 'clock', to: 'arp', signal: 'gate', label: 'clock', when: ARP },
     { id: 'c06', from: 'arp', to: 'alloc', signal: 'cv', label: 'notes', when: ARP },
     { id: 'c15', from: 'alloc', to: 'glide', signal: 'cv', label: 'pitch' },
     { id: 'c17', from: 'glide', to: 'pitch', signal: 'cv', label: 'pitch' },
@@ -289,7 +294,7 @@ export const routing: SynthRouting = {
       signal: 'audio',
       when: {
         any: [
-          { id: 'osc1.wave', in: ['triangle', 'sawtooth', 'square', 'pulse', 'pwm'] },
+          { id: 'osc1.wave', in: STANDARD },
           { id: 'osc1.special', in: SPECIALS },
         ],
       },
@@ -300,6 +305,15 @@ export const routing: SynthRouting = {
       from: 'osc2',
       to: 'mix',
       signal: 'audio',
+      // on OSC 1 it copies oscillator 1's wave, and is silent when that is OFF
+      when: {
+        any: [
+          { id: 'osc2.wave', in: STANDARD },
+          { id: 'osc2.special', in: SPECIALS },
+          { id: 'osc1.wave', in: STANDARD },
+          { id: 'osc1.special', in: SPECIALS },
+        ],
+      },
       levels: [{ id: 'mix.osc_balance', off: -5 }, OSCS_IN],
     },
     {

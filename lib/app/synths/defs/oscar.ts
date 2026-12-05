@@ -140,6 +140,17 @@ const NOISE_LEVEL = 0.6;
 /** The PWM LFOs: the hardware's rate follows the note, slightly different for each oscillator; here they are fixed. */
 const PWM_HZ = [0.9, 1.07];
 
+/**
+ * A depth knob's readout, at share `k` of its full depth: on pitch a swing in semitones, on the cut-off a share of the
+ * filter's range, except with the LFO switch on KBD, where it is how far each octave played moves them.
+ */
+const kbdSource = (values?: ControlValues): boolean => values?.['lfo.wave'] === 'kbd';
+const pitchDepth = (k: number, values?: ControlValues): string =>
+  kbdSource(values) ? `${fmtSemi(k * KBD_PITCH)} an octave` : fmtSemi(k * PITCH_SWING);
+const cutDepth = (k: number, values?: ControlValues): string =>
+  kbdSource(values)
+    ? `${k < 0 ? '−' : '+'}${Math.abs(Math.round(k * KBD_FILTER * 100) / 100)} oct an octave`
+    : pctOf(k);
 const signed = (v: number): string => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v)}`;
 const pctOf = (k: number): string => `${k < 0 ? '−' : ''}${Math.round(Math.abs(k) * 100)} %`;
 const bpm = (hz: number): string => `${Math.round(hz * 60)} bpm`;
@@ -240,7 +251,7 @@ type KnobRest = Common & {
   max: number;
   def: number;
   step?: number;
-  fmt?: (v: number) => string;
+  fmt?: (v: number, values?: ControlValues) => string;
   scale?: KnobScale;
 };
 const knob = (
@@ -468,7 +479,7 @@ knob('modw.pitch_amount', 703, 383, 'PITCH AMOUNT', CAP.black, {
   max: 10,
   def: 0,
   step: 0.1,
-  fmt: (v) => fmtSemi(uni(v) * PITCH_SWING),
+  fmt: (v, values) => pitchDepth(uni(v), values),
   name: 'MOD pitch amount',
   module: 'mod',
   help: 'How much the MOD wheel brings the LFO switch’s source in on pitch, up to a 7 semitone swing at the wheel’s end. INTRO does not delay this route.',
@@ -479,7 +490,7 @@ knob('modw.filter_amount', 692, 466, 'FILTER AMOUNT', CAP.black, {
   max: 10,
   def: 0,
   step: 0.1,
-  fmt: (v) => pctOf(uni(v)),
+  fmt: (v, values) => cutDepth(uni(v), values),
   name: 'MOD filter amount',
   module: 'mod',
   help: 'How much the MOD wheel brings the LFO switch’s source in on the cut-off, up to the filter’s whole range at the wheel’s end. INTRO does not delay this route.',
@@ -506,7 +517,8 @@ knob('glide.time', 784, 383, 'TIME', CAP.grey, {
   max: 10,
   def: 0,
   step: 0.1,
-  fmt: (v) => (v <= 0 ? 'off' : fmtTime(glideTime(v, false))),
+  fmt: (v, values) =>
+    v <= 0 ? 'off' : fmtTime(glideTime(v, String(values?.['glide.type']).startsWith('fix'))),
   name: 'Glide time',
   module: 'glide',
   help: 'How long the glide takes: from instant to about 6 seconds an octave, or up to 1 second over any span on the FIX types. Fully anticlockwise there is none.',
@@ -644,7 +656,7 @@ knob('intro.filter_amount', 1115, 303, 'AMOUNT', CAP.yellow, {
   def: 0,
   step: 0.05,
   scale: BIP_SCALE,
-  fmt: (v) => pctOf(bip(v)),
+  fmt: (v, values) => cutDepth(bip(v), values),
   name: 'LFO filter amount',
   module: 'lfo',
   help: 'How far the LFO switch’s source moves the cut-off, either way, up to the filter’s whole range, with a dead band at 0. INTRO delays it after each new note.',
@@ -666,7 +678,7 @@ knob('intro.pitch_mod', 941, 467, 'PITCH MOD', CAP.yellow, {
   def: 0,
   step: 0.05,
   scale: BIP_SCALE,
-  fmt: (v) => fmtSemi(bip(v) * PITCH_SWING),
+  fmt: (v, values) => pitchDepth(bip(v), values),
   module: 'lfo',
   help: 'How far the LFO switch’s source moves both oscillators’ pitch, up to a 7 semitone swing, upwards clockwise and the other way anticlockwise, with a dead band at 0. INTRO delays it after each new note.',
 });
@@ -757,7 +769,7 @@ rotary('trigsel.mode', 1353, 307, 'TRIGGERING', CAP.blue, {
   angles: [-105, -63, -21, 21, 63, 105],
   names: ['SG', 'MULT', 'RPT1', 'RPT2', 'RPT1&2', 'EXT'],
   module: 'env',
-  help: 'What starts the envelopes. SG: a key, only with no other key down (legato). MULT: every key. RPT 1, RPT 2 and RPT 1&2 restart ENV 1, ENV 2 or both on each TEMPO beat while a key is held. EXT: pulses at the TRIGGER socket.',
+  help: 'What starts the envelopes. SG: a key, only with no other key down (legato). MULT: every key. RPT 1 and RPT 1&2 restart ENV 1, or both, on each TEMPO beat while a key is held; RPT 2 restarts ENV 2 on every beat, key or no key. EXT: pulses at the TRIGGER socket.',
 });
 knob('clock.tempo', 1435, 307, 'TEMPO', CAP.blue, {
   min: 0,

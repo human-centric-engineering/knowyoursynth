@@ -342,6 +342,15 @@ describe('the panel', () => {
     expect(t.fmt(-3)).toBe('−3 semitones');
   });
 
+  it('reads the glide time by its type, and the depths per octave on KBD', () => {
+    expect(readout('glide.time', 10, { ...oscar.init, 'glide.type': 'n' })).toBe('6.0 s');
+    expect(readout('glide.time', 10, { ...oscar.init, 'glide.type': 'fix_g' })).toBe('1.0 s');
+    const kbd = { ...oscar.init, 'lfo.wave': 'kbd' };
+    expect(readout('intro.pitch_mod', 5, kbd)).toContain('an octave');
+    expect(readout('intro.filter_amount', -5, kbd)).toBe('−1.25 oct an octave');
+    expect(readout('modw.filter_amount', 10)).toBe('100 %');
+  });
+
   it('tags the OSCar wordmark and the nameplate as the maker’s marks', () => {
     const brand = oscar.decor.filter((d) => d.brand).map((d) => (d.t === 'text' ? d.text : d.t));
     expect(brand).toEqual(['OSC', 'ar', 'PROGRAMMABLE', 'MUSIC  SYNTHESISER']);
