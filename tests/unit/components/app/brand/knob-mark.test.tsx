@@ -27,7 +27,7 @@ describe('KnobMark', () => {
     expect(group?.querySelectorAll('line')).toHaveLength(10);
   });
 
-  it('turns the pointer and the last mark to the top of the dial, in the accent', () => {
+  it('sets the pointer on the eleventh mark at the end of the sweep (135°), in the accent', () => {
     const { container } = render(<KnobMark />);
     const accented = Array.from(container.querySelectorAll('svg > line'));
     expect(accented).toHaveLength(2);

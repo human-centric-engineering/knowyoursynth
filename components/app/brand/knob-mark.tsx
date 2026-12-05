@@ -1,6 +1,6 @@
 /**
  * The Know Your Synth mark: a knob with eleven marks round its dial, the
- * pointer turned all the way up to the last one.
+ * pointer turned all the way up: clockwise to the last one, at 4:30.
  *
  * Drawn in the surface's own colours, so it follows light and dark: the marks
  * and rings are the text colour, and the pointer and the mark it points at are
@@ -12,7 +12,10 @@
  * fixed colours and with slightly heavier strokes so it holds at 16 px.
  */
 
-/** Ten marks from 7:30 round to 3 o'clock, 27° apart; the eleventh is the pointer's. */
+/**
+ * Ten marks from -135° (7:30) clockwise over the top to 108°, 27° apart. The
+ * eleventh, at 135° (4:30, the end of the sweep), is the pointer's.
+ */
 const TICK_ANGLES = [-135, -108, -81, -54, -27, 0, 27, 54, 81, 108];
 
 const ACCENT = 'var(--kys-accent, var(--color-primary))';

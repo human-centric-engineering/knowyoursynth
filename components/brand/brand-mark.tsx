@@ -34,8 +34,10 @@ import { BRAND } from '@/lib/brand';
  *
  * Full guide: CUSTOMIZATION.md §2.
  *
- * FORK (Know Your Synth): the knob mark beside the name (t-395). The name stays
- * text, so the header link's accessible name is unchanged and the mark is
+ * FORK (Know Your Synth): the knob mark beside the name (t-395). This adds a
+ * wrapper element, so the "bare string" note above no longer holds: the name
+ * sits in its own truncating span, which keeps the header's ellipsis. The name
+ * stays text, so the link's accessible name is unchanged and the mark is
  * decorative.
  */
 export function BrandMark(): React.ReactNode {
