@@ -63,11 +63,17 @@ import { num } from '@/lib/app/synths/lib/def-kit';
 import { clamp, expMap, fmtHz, fmtSemi, fmtTime } from '@/lib/app/synths/lib/maps';
 
 // ── Coordinates ────────────────────────────────────────────────────────────
-/** The main panel: photo x 318 to 2182, y 205 to 722. */
+/**
+ * The main panel: photo x 318 to 2182, y 205 to 722, drawn only as far as the envelope section's right-hand bar. The
+ * nameplate beyond it is left out (the sockets, in the case's end on the hardware, get a narrow plate there instead),
+ * and the key numbers along the foot are respaced to end with it.
+ */
 const X = (x: number): number => x - 312;
 const Y = (y: number): number => y - 205;
 /** Key `k`'s number on the strip along the panel's foot (key −12 is the bottom C, 24 the top C). */
-const KX = (k: number): number => 1142 + 40.55 * k;
+const KX = (k: number): number => 969.2 + 32.6 * k;
+/** The right-hand edge of what is drawn: the sockets' plate. */
+const RIGHT = 1770;
 const STRIP_Y = 673;
 /**
  * The knob grid. The photo is taken at an angle, so its columns lean and its rows drift; the hardware's are straight
@@ -384,8 +390,9 @@ bar(1252, 205, 1298, 426);
 bar(1658, 205, 1694, 648);
 bar(752, 446, 800, 648);
 bar(1082, 450, 1128, 648);
-// the nameplate
-rect(1695, 228, 2130, 638, BLACK, 10);
+// the sockets' plate, where the nameplate stands on the hardware
+rect(1700, 222, RIGHT, 640, BLACK, 10);
+rect(1706, 300, RIGHT - 6, 560, CREAM, 6);
 
 // ── OSC 1 / OSC 2 and SEMITONE / WAVEFORMS ─────────────────────────────────
 onBlack(COL.osc1, 238, 'OSC 1');
@@ -977,28 +984,15 @@ arpSelect(
   }
 );
 
-// ── The nameplate and the sockets ─────────────────────────────────────────
-text(1855, 345, 'OSC', 170, { fill: CREAM, brand: true, spacing: '0.02em' });
-text(2045, 290, 'ar', 90, { fill: CREAM, brand: true });
-// the wordmark's underline and the badge's frame are the maker's marks too
-decor.push(
-  { t: 'line', x1: X(1990), y1: Y(330), x2: X(2100), y2: Y(330), w: 5, stroke: CREAM, brand: true },
-  { t: 'rect', x: X(1745), y: Y(528), w: 345, h: 100, r: 6, fill: CREAM, brand: true },
-  { t: 'rect', x: X(1752), y: Y(535), w: 331, h: 86, r: 4, fill: BLACK, brand: true }
-);
-text(1918, 563, 'PROGRAMMABLE', 30, { fill: CREAM, brand: true });
-text(1918, 600, 'MUSIC  SYNTHESISER', 17, { fill: CREAM, weight: 500, brand: true });
-rect(2025, 388, 2098, 488, CREAM, 5);
-text(2052, 398, 'TRIGGER\n/SAVE', 8, { anchor: 'start' });
-line(2030, 415, 2092, 415, 1.5, BLACK);
-text(2056, 470, 'AUDIO', 8, { anchor: 'start' });
-line(2030, 460, 2092, 460, 1.5, BLACK);
+// ── The sockets ───────────────────────────────────────────────────────────
+text(1735, 318, 'TRIGGER\n/SAVE', 7);
+line(1712, 470, RIGHT - 12, 470, 1.5, BLACK);
 jacks.push(
   {
     id: 'jack.trig_tip',
     dir: 'in',
-    x: X(2155),
-    y: Y(396),
+    x: X(1735),
+    y: Y(370),
     r: 10,
     label: 'TRIG IN',
     labelPos: 'top',
@@ -1016,8 +1010,8 @@ jacks.push(
   {
     id: 'jack.trig_ring',
     dir: 'out',
-    x: X(2155),
-    y: Y(436),
+    x: X(1735),
+    y: Y(422),
     r: 10,
     label: 'TRIG OUT',
     labelPos: 'bottom',
@@ -1028,8 +1022,8 @@ jacks.push(
   {
     id: 'jack.audio',
     dir: 'out',
-    x: X(2155),
-    y: Y(492),
+    x: X(1735),
+    y: Y(508),
     r: 10,
     label: 'AUDIO',
     labelPos: 'bottom',
@@ -1041,28 +1035,28 @@ jacks.push(
 
 // ── The key numbers along the foot ────────────────────────────────────────
 // White keys print in a cream box, black keys on the black band; the brackets name what each run of keys selects.
-rect(640, 658, 2138, 690, BLACK, 3);
+rect(560, 658, RIGHT, 690, BLACK, 3);
 const WHITE = new Set([0, 2, 4, 5, 7, 9, 11]);
 for (let k = -12; k <= 24; k++) {
   const white = WHITE.has((((k + 12) % 12) + 12) % 12);
-  if (white) rect(KX(k) - 15, 663, KX(k) + 15, 685, CREAM, 2);
+  if (white) rect(KX(k) - 14, 663, KX(k) + 14, 685, CREAM, 2);
   text(KX(k), 674, k < 0 ? `−${-k}` : String(k), 11, white ? {} : { fill: CREAM });
 }
-rect(362, 645, 632, 693, CREAM, 3);
+rect(362, 645, 552, 693, CREAM, 3);
 decor.push({
   t: 'rect',
   x: X(362),
   y: Y(645),
-  w: 270,
+  w: 190,
   h: 48,
   r: 3,
   fill: 'none',
   stroke: BLACK,
   sw: 1.5,
 });
-text(372, 655, 'PRESET VOICES AND HARMONICS 1 to 24', 8, { anchor: 'start' });
-text(372, 669, 'PROGRAMMABLE VOICES -1 to -12', 8, { anchor: 'start' });
-text(372, 683, 'PROGRAMMABLE WAVEFORMS -8 to -12', 8, { anchor: 'start' });
+text(368, 655, 'PRESET VOICES AND HARMONICS 1 to 24', 7, { anchor: 'start' });
+text(368, 669, 'PROGRAMMABLE VOICES -1 to -12', 7, { anchor: 'start' });
+text(368, 683, 'PROGRAMMABLE WAVEFORMS -8 to -12', 7, { anchor: 'start' });
 const bracket = (k0: number, k1: number, y: number, label: string): void => {
   line(KX(k0) - 12, y, KX(k1) + 12, y, 1.2);
   text((KX(k0) + KX(k1)) / 2, y - 7, label, 7);
@@ -1161,7 +1155,7 @@ for (let h = 1; h <= 24; h++) {
     type: 'button',
     x: X(KX(h)),
     y: Y(STRIP_Y),
-    w: 30,
+    w: 28,
     h: 22,
     face: 'ring',
     caption: String(h),
@@ -1311,7 +1305,7 @@ const areas: Area[] = [
     label: 'Key numbers',
     module: 'mode',
     keywords: 'keyboard functions voices sequences chains transpose range',
-    rects: [R(362, 640, 2140, 712)],
+    rects: [R(362, 640, RIGHT, 712)],
     help: 'The number of each key, −12 to 24, for the jobs keys do with a button held: voices, transposes, waveforms, harmonics and sequences. Hold a button and the keys it takes show here as buttons.',
   },
   {
@@ -1319,8 +1313,8 @@ const areas: Area[] = [
     label: 'Sockets',
     module: 'out',
     keywords: 'audio output trigger input cassette',
-    rects: [R(2135, 375, 2182, 515)],
-    help: 'The trigger socket, input on its tip and output on its ring, and the audio output, in the recess at the right-hand end of the case.',
+    rects: [R(1700, 300, RIGHT, 560)],
+    help: 'The trigger socket, input on its tip and output on its ring, and the audio output. On the hardware they are in a recess at the right-hand end of the case.',
   },
 ];
 
@@ -1562,7 +1556,7 @@ const oscar: SynthDef & { version: number } = {
     'Designed by Chris Huggett in Oxford: a programmable monophonic synth with duophonic playing',
   summary:
     'Two digital oscillators, with special and additive waveforms built from up to 24 harmonics, feed a dual 12 dB filter whose two cut-offs can be pulled up to four octaves apart, then a VCA. An LFO with a delayed INTRO route and a separate mod-wheel route, envelope repeats on a TEMPO clock, an arpeggiator and duophonic playing.',
-  view: { w: X(2182) + 6, h: 520 },
+  view: { w: X(RIGHT) + 6, h: 520 },
   theme: {
     panel: CREAM,
     panel2: '#d2c4a2',
