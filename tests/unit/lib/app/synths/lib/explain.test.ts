@@ -1228,11 +1228,23 @@ describe('explainCable: liveSource / kindOf coverage for less common source sign
       ...def,
       toEngine: (vv: typeof v, ctx: Parameters<typeof def.toEngine>[1]) => {
         const ep = def.toEngine(vv, ctx);
-        return { ...ep, lfo: { ...ep.lfo, vibSrc: 'vib' as unknown as 'env2' } };
+        return { ...ep, lfo: { ...ep.lfo, vibSrc: 'vib' } };
       },
     };
     const r = explainCable(self, 'vib.out', 'pitch.in', v, []);
     expect(r?.carries).toContain('sine');
+  });
+
+  it('a vibrato carrying a signal the voice does not have reads as carrying nothing, as the engine plays it', () => {
+    const unknown = {
+      ...def,
+      toEngine: (vv: typeof v, ctx: Parameters<typeof def.toEngine>[1]) => {
+        const ep = def.toEngine(vv, ctx);
+        return { ...ep, lfo: { ...ep.lfo, vibSrc: 'env9' } };
+      },
+    };
+    const r = explainCable(unknown, 'vib.out', 'pitch.in', v, []);
+    expect(r?.carries).toContain('the delayed vibrato: nothing');
   });
 
   it('a vibrato carrying the keyboard reads as per-octave tracking, not a swing either way', () => {

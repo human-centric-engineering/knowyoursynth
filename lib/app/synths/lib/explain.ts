@@ -6,7 +6,7 @@
 // Transliterated from the prototype file `src/lib/explain.js` (decision D3). Where the prototype read an optional engine
 // parameter that a well-formed EngineParams may leave out (`ep.sh`, `ep.trap`, `osc.syncTo` …), the reads below say
 // what the prototype got from `undefined` (a comparison that fails, a fallback of nothing).
-import { BUILTIN_NORMALS } from '@/lib/app/synths/audio/dsp-core';
+import { BUILTIN_NORMALS, SIGNALS } from '@/lib/app/synths/audio/dsp-core';
 import {
   jackAmt as jackDepth,
   jackGain,
@@ -542,11 +542,12 @@ const leafHz = (ctx: Ctx, leaf: Leaf) =>
   freeOscHz(ctx, carried(ctx.ep, leaf.root)) || ctx.ep.lfo.rate;
 /**
  * The signal a leaf's `vib` carries when the LFO's `vibSrc` names one (the OSCar's INTRO), else the leaf's own root.
- * A `vibSrc` of 'vib' itself counts as unset, as in the engine.
+ * As in the engine, a `vibSrc` of 'vib' itself counts as unset, and a name the voice does not have carries nothing.
  */
 function carried(ep: Voice, r: string): string {
   const v: string | undefined = ep.lfo.vibSrc;
-  return r === 'vib' && v && v !== 'vib' ? v : r;
+  if (r !== 'vib' || !v || v === 'vib') return r;
+  return SIGNALS.includes(v) ? v : 'none';
 }
 function kindOf(ctx: Ctx, leaf: Leaf): string {
   const r = carried(ctx.ep, leaf.root);
@@ -613,7 +614,10 @@ function liveSource(ctx: Ctx, leaf: Leaf): string {
     return `${sigName(def, r)} (${fmtHz(ep.lfo.rate)})`;
   if (r === 'vib' && carried(ep, r) !== r) {
     const fade = ep.lfo.vibDelay ?? 0;
-    return `${sigName(def, r)}: ${liveSource(ctx, { ...leaf, root: carried(ep, r) })}${fade > 0.05 ? `, faded in over ${fmtTime(fade)} after each new note` : ''}`;
+    // resolved again, so a derived signal (the sample and hold, the slew) reads as what feeds it
+    const inner = resolve(ctx, carried(ep, r)).find((l) => l.root !== 'none');
+    const what = inner ? liveSource(ctx, { ...inner, sign: inner.sign * leaf.sign }) : 'nothing';
+    return `${sigName(def, r)}: ${what}${fade > 0.05 ? `, faded in over ${fmtTime(fade)} after each new note` : ''}`;
   }
   if (r === 'vib')
     return `${sigName(def, r)} (a ${fmtHz(ep.lfo.rate)} sine${(ep.lfo.vibDelay ?? 0) > 0.05 ? ` that fades in over ${fmtTime(ep.lfo.vibDelay ?? 0)} after each new note` : ''})`;
@@ -1084,11 +1088,15 @@ function hearUtil(ctx: Ctx, b: InputJack, x: JackHearContext): string {
 /** Is the LFO reaching anything audible: a panel routing, the internal wiring, a cable, or REPEAT mode? */
 function lfoInUse(ctx: Ctx): boolean {
   const { ep } = ctx;
+  // the vibrato is the LFO's sine unless `vibSrc` has it carry something else
+  const isLfo = (r: string) => {
+    const c = carried(ep, r);
+    return c.startsWith('lfo') || c === 'vib';
+  };
   const viaLfo = (sig: string, g = 1) =>
-    resolve(ctx, sig).some((l) => l.root.startsWith('lfo') && Math.abs(l.gain * g) > 0.001);
+    resolve(ctx, sig).some((l) => isLfo(l.root) && Math.abs(l.gain * g) > 0.001);
   if (ep.trig && (ep.trig.repeat || (ep.trig.src ?? []).some((s) => s === 'lfo'))) return true;
-  if ((ep.routes || []).some((r) => r.src.startsWith('lfo') && Math.abs(r.amt) > 0.0005))
-    return true;
+  if ((ep.routes || []).some((r) => isLfo(r.src) && Math.abs(r.amt) > 0.0005)) return true;
   if (
     ctx.cables.some((c) => {
       const sig = signalOf(ctx.jm[c.from]);
@@ -1325,7 +1333,7 @@ export function explainCable(
           ? `${who} start${s1} each new note at the pitch of the note before and slide${s1} to the new one over about ${t}: a glide on ${x.plural ? 'these oscillators' : 'this oscillator'} alone. ${held}`
           : `${who} ${x.plural ? 'are' : 'is'} pulled back towards the previous note by ${x.size} for each octave of the leap, then slide${s1} to the proper pitch over about ${t}. ${held}`;
       }
-      return steps(ctx, leaf)
+      return steps(sctx, leaf)
         ? `The slewed copy of ${name} and the plain copy are opposite, so they cancel while ${name} holds still. Each time it jumps, the slewed copy lags behind and the difference gets through: ${where} is pushed ${lags ? 'against' : 'further in'} the direction of the jump, by up to ${x.size} for a full-size jump, then settles back over about ${t}.`
         : `The slewed copy of ${name} and the plain copy are opposite, so they cancel wherever ${name} moves slowly. Only its quick movements get through, and they move ${where} by up to ${x.size}. The slew limiter is working here as a filter that takes the slow part away.`;
     }
@@ -1459,7 +1467,7 @@ export function explainCable(
     !synced &&
     !viaAtt &&
     typeof b.amt !== 'function' &&
-    live.some((l) => ['env', 'random', 'lfo'].includes(kindOf(ctx, l))) &&
+    live.some((l) => ['env', 'random', 'lfo'].includes(kindOf(sctx, l))) &&
     def.jacks.some((j) => j.dir === 'out' && j.signal === 'att1')
   )
     warnings.push(

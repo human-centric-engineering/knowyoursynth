@@ -1226,9 +1226,10 @@ function createVoice(
       for (const si of destSrc[d]) if (si >= 0 && si < NS) sigRead[si] = 1;
       for (const si of destBy[d]) if (si >= 0) sigRead[si] = 1;
     }
-    // the vibrato carrying another signal (`vibSrc`) reads it too, so it is worked out
+    // the vibrato carrying another signal (`vibSrc`) reads it too, so it is worked out; a dual module's `vib` may be
+    // read by the other module's cables, which this one cannot see
     const vs = vibSrcIndex(P!);
-    if (sigRead[SI.vib] === 1 && vs >= 0) sigRead[vs] = 1;
+    if ((dualPart || sigRead[SI.vib] === 1) && vs >= 0) sigRead[vs] = 1;
     const reads = (si: number): boolean => sigRead[si] === 1;
     eocOn = reads(SI.eoc);
     eonOn = reads(SI.eon);
@@ -2587,6 +2588,8 @@ function createVoice(
     const sepFirstHp = f.mode === 'hp' || f.mode === 'bp',
       sepSecondHp = f.mode === 'hp';
     sepMemoLog = NaN;
+    // off, the second section rests, so turning it on again starts from rest, not from what it last held
+    if (fSep < 0) jc1 = jc2 = 0;
     const hpf = p.hpf;
     const hpEnvIdx = hpf && SI[hpf.envSrc] != null ? SI[hpf.envSrc] : SI.env1;
     const hpEnvAmt = hpf ? hpf.envAmt || 0 : 0;
