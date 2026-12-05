@@ -623,6 +623,7 @@ const SEAM_DEFAULTS: SeamDefault[] = [
         'LinkSeedRecord',
         'HeldUsername',
         'SynthPickerSettings',
+        'TryMeSettings',
       ]);
     },
   },
@@ -714,6 +715,7 @@ const SEAM_DEFAULTS: SeamDefault[] = [
             'ExternalLink',
             'LinkSeedRecord',
             'SynthPickerSettings',
+            'TryMeSettings',
           ]),
           ...as('system', [
             'SynthSuggestion',

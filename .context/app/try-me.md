@@ -1,0 +1,94 @@
+# Try-me preview
+
+Before sign-ups open, the site is public as a preview: guests play a few **live** synths, released a family at a
+time every few days, and every other synth shows as **Coming Soon** with the waitlist. Admins choose what is live
+and which of each live synth's sounds guests get. `f-try-me` (§56); the owner's rulings are journaled on it
+(2026-12-05).
+
+This page is the binding design. What is built so far: the data, the switch and the admin API (t-400). What guests
+see is t-401 onwards, and each task adds its section here as it lands.
+
+## Who sees what
+
+| Viewer               | Try-me on                                                  | Try-me off         |
+| -------------------- | ---------------------------------------------------------- | ------------------ |
+| Guest (no session)   | Live synths with their ticked sounds; the rest Coming Soon | Every listed synth |
+| Signed in (any role) | Every listed synth                                         | Every listed synth |
+
+Signed-in accounts are invited from the waitlist while sign-ups are invite-only, so seeing everything is their early
+access (owner ruling). Admins are signed in, so they see everything too.
+
+**Hidden is not a try-me state.** A synth with `listed: false` is served to nobody, as before. Try-me only splits the
+listed synths into Live and Coming Soon. Patterns are not restricted: they are not patches, and a live sound's
+default pattern has to play.
+
+## The data
+
+| Column                  | Values                | Default       | Written by         |
+| ----------------------- | --------------------- | ------------- | ------------------ |
+| `Synth.tryMe`           | `LIVE`, `COMING_SOON` | `COMING_SOON` | the admin API only |
+| `SynthSound.tryMe`      | ticked or not         | not ticked    | the admin API only |
+| `TryMeSettings.enabled` | one row, id `site`    | no row = off  | the admin API only |
+
+- **Off until turned on.** No row is off, so an install that never uses try-me serves every listed synth to everyone,
+  and the tasks that build try-me land on main without changing what anyone sees. The switch is in the database, not
+  an env var, so opening up never needs a redeploy.
+- **Released on purpose.** A new synth arrives Coming Soon and a sound arrives unticked.
+- **Operator-owned.** These are not the content the catalogue seed reconciles (`lib/app/catalogue/seed.ts`): the seed
+  never writes them, on create or update, and writing them never sets `editedAt`. Setting `editedAt` would stop the
+  seed updating that synth's or sound's content. The same rule as `design` (D11). Tested in
+  `tests/unit/lib/app/catalogue/seed.test.ts`.
+- `TryMeSettings` is global config (`lib/app/tenancy-classification.ts`), shared by every org, like
+  `SynthPickerSettings`. None of the three has a user foreign key, so none is in the export manifest.
+
+## The family rule
+
+**A family goes live whole** (owner ruling), so the version toggle never mixes a live member with a Coming Soon one.
+
+- Setting a family writes every member that names a synth, in one transaction. A member nobody has modelled has no
+  synth and nothing to write.
+- A synth in a family is never set on its own: the request is refused, naming the family.
+- A synth in no family is set alone.
+- **A family's state is read from its members**: Live when every modelled member is, Coming Soon when every one is,
+  and `mixed` otherwise. A synth added to a live family arrives Coming Soon, so the family reads `mixed` until an admin
+  sets it again. That is the only way a family gets there, apart from a family save landing at the same moment as a
+  lone synth's write (below), and the admin page shows it either way.
+- A family with no modelled member cannot be set: there is nothing to release.
+
+The family and lone-synth writes hold the stored families' rows (`lockFamilies`, `lib/app/families/edit.ts`), as a
+family save does, so a save cannot move a synth into or out of a family while its state is written. A family
+_created_ at the same moment has no row to lock yet; if it takes a synth whose state was just set alone, the family
+reads `mixed`.
+
+## The admin API
+
+All under `withAdminAuth`, Zod-checked, audited with before and after, and `writesSharedSettings` on the writes (at
+`multi`, only the install org's admins). Code: `lib/app/catalogue/try-me.ts`.
+
+| Route                                               | Body                                 | What                                                                                      |
+| --------------------------------------------------- | ------------------------------------ | ----------------------------------------------------------------------------------------- |
+| `GET /api/v1/admin/synths/try-me`                   |                                      | The switch, every family with its state and modelled members, every synth with its sounds |
+| `PUT /api/v1/admin/synths/try-me`                   | `{ enabled }`                        | Turn try-me mode on or off. Audited `try_me.switch`                                       |
+| `PUT /api/v1/admin/synths/try-me/families/:id`      | `{ state: 'live' \| 'coming-soon' }` | Set a family's modelled members. Audited `try_me.family`                                  |
+| `PUT /api/v1/admin/synths/try-me/synths/:id`        | `{ state }`                          | Set a synth in no family; a member is refused. Audited `try_me.synth`                     |
+| `PUT /api/v1/admin/synths/try-me/synths/:id/sounds` | `{ slugs }`                          | The whole set of ticked sounds; an unknown slug is refused. Audited `try_me.sounds`       |
+
+A write that changes nothing is not audited.
+
+## Releasing a synth
+
+The runbook, in order. Nothing goes live until the first two are done (owner ruling).
+
+1. **Check its text against its manual.** Every sound's blurb, how and steps, the synth's summary, notes and lineage,
+   and the family's differences. Quoted passages are rewritten as paraphrase in the seed data. Method and results in
+   `.context/app/rights.md` (t-406 writes it for the Model D family).
+2. **Get the legal review to cover it.** The owner records the outcome in `rights.md`.
+3. **Tick its sounds** on the admin page: the ones guests get.
+4. **Set its family Live** (or the synth, if it is in no family).
+5. **Announce it**: export the waitlist and send the news from the newsletter tool, and post it on the social channels.
+   Nothing in the app sends announcements (owner ruling).
+
+## Opening up
+
+Turn try-me off on the admin page, set `SIGNUP_MODE` to open, and update the Pricing page. Plans and subscriptions
+are `f-plans` (§59).

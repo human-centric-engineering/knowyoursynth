@@ -109,6 +109,8 @@ export function initAppTenancyClassification(): void {
       'LinkSeedRecord',
       // How the synth picker lists synths for every visitor (`f-synth-picker` t-329).
       'SynthPickerSettings',
+      // Whether the site is in try-me mode (`f-try-me`).
+      'TryMeSettings',
     ],
     // Inbound queues decided from one place, like core's `ContactSubmission`: synth and link suggestions, which feed
     // the shared databank and links, and reports about shared sounds and patterns. And the usernames held after a

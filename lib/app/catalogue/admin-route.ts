@@ -25,7 +25,8 @@ export type CatalogueEntity =
   | 'synth_note'
   | 'library_pattern'
   | 'synth_family'
-  | 'synth_picker';
+  | 'synth_picker'
+  | 'try_me';
 
 /**
  * Write one admin-audit entry for a catalogue change. Logs nothing when before and after are the same, and returns

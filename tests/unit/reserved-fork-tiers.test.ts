@@ -220,6 +220,7 @@ describe('reserved fork tiers', () => {
     ).toEqual([
       'model Synth {',
       'enum PanelDesign {',
+      'enum TryMeState {',
       'model SynthSound {',
       'model SynthLineage {',
       'enum SynthNoteKind {',
@@ -275,6 +276,7 @@ describe('reserved fork tiers', () => {
       'enum LinkSuggestionStatus {',
       'model LinkSuggestion {',
       'model SynthPickerSettings {',
+      'model TryMeSettings {',
       'model ModelRequest {',
     ]);
   });

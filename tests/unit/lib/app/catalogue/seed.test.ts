@@ -179,6 +179,49 @@ describe('seedCatalogue', () => {
     expect(db.synthSound.rows.get(`model-d/${String(sound.id)}`)?.blurb).toBe('A changed blurb.');
   });
 
+  it('never writes the try-me columns, on a row it updates or one an admin has edited (f-try-me t-400)', async () => {
+    await seedCatalogue(asClient(db), sample());
+    const [updated, edited] = realModelDSounds.sounds
+      .slice(0, 2)
+      .map((s) => `model-d/${String(s.id)}`);
+    // A stored summary the data no longer has, so the seed writes the synth back.
+    const summary = db.synth.rows.get('model-d')?.summary;
+    db.synth.rows.set('model-d', {
+      ...db.synth.rows.get('model-d'),
+      summary: 'Stale.',
+      tryMe: 'LIVE',
+    });
+    db.synthSound.rows.set(updated, { ...db.synthSound.rows.get(updated), tryMe: true });
+    db.synthSound.rows.set(edited, {
+      ...db.synthSound.rows.get(edited),
+      tryMe: true,
+      editedAt: new Date('2026-12-05'),
+    });
+    const data = sample();
+    data.sounds[0].sounds[0].blurb = 'A changed blurb.';
+    data.sounds[0].sounds[1].blurb = 'Another changed blurb.';
+
+    const report = await seedCatalogue(asClient(db), data);
+
+    // The unedited rows really were written, so the columns survived a write and not just a skip.
+    expect(report.synths.updated).toBe(1);
+    expect(report.sounds).toMatchObject({ updated: 1, edited: 1 });
+    expect(db.synth.rows.get('model-d')).toMatchObject({ summary, tryMe: 'LIVE' });
+    expect(db.synthSound.rows.get(updated)).toMatchObject({
+      blurb: 'A changed blurb.',
+      tryMe: true,
+    });
+    expect(db.synthSound.rows.get(edited)?.tryMe).toBe(true);
+    const payloads = [
+      ...db.synth.create.mock.calls,
+      ...db.synth.update.mock.calls,
+      ...db.synthSound.create.mock.calls,
+      ...db.synthSound.update.mock.calls,
+    ].map(([arg]) => arg.data);
+    expect(payloads.length).toBeGreaterThan(0);
+    expect(payloads.some((data) => 'tryMe' in data)).toBe(false);
+  });
+
   it('never writes a row an admin has edited, even when the data differs', async () => {
     await seedCatalogue(asClient(db), sample());
     const slug = String(realModelDSounds.sounds[0].id);
