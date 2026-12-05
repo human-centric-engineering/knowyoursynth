@@ -40,9 +40,9 @@ import { BRAND } from '@/lib/brand';
  */
 export function BrandMark(): React.ReactNode {
   return (
-    <span className="inline-flex items-center gap-2">
+    <span className="inline-flex max-w-full min-w-0 items-center gap-2 align-middle">
       <KnobMark className="h-[1.6em] w-[1.6em] shrink-0" />
-      {BRAND.name}
+      <span className="min-w-0 truncate">{BRAND.name}</span>
     </span>
   );
 }

@@ -8,7 +8,8 @@
  * surface those tokens are unset, so each falls back to Sunrise's.
  *
  * Decorative: whatever renders it carries the brand name as text beside it.
- * `app/icon.svg` and `app/favicon.ico` are the same drawing on a dark tile.
+ * `app/icon.svg` and `app/favicon.ico` are the same drawing on a dark tile, in
+ * fixed colours and with slightly heavier strokes so it holds at 16 px.
  */
 
 /** Ten marks from 7:30 round to 3 o'clock, 27° apart; the eleventh is the pointer's. */

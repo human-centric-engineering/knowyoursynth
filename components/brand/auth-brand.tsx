@@ -44,9 +44,11 @@ export function AuthBand(): React.ReactNode {
 }
 
 /**
- * Brand above the form, inside the centred column. Renders nothing by default.
+ * Brand above the form, inside the centred column. Sunrise ships it rendering
+ * nothing.
  *
- * FORK (Know Your Synth): the knob mark over the name (t-395).
+ * FORK (Know Your Synth): filled with the knob mark over the name (t-395).
+ * Keep this body when syncing.
  */
 export function AuthBrand(): React.ReactNode {
   return (
