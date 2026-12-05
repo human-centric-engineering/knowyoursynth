@@ -1,6 +1,6 @@
 /**
  * Oxford OSCar definition tests (t-273): the panel → engine mapping at init and for each switch, the special and edit
- * waveforms, the two LFO routes, the triggering and FUNCTION positions, the readouts and the brand marks.
+ * waveforms, the two LFO routes, the triggering and FUNCTION positions, the readouts and the panel's right-hand end.
  *
  * Values are worked by hand from the manual's ranges and the definition's reasoned curves, so a slip shows up here
  * with a name rather than as a changed golden.
@@ -358,8 +358,9 @@ describe('the panel', () => {
     expect(readout('modw.filter_amount', 10)).toBe('100 %');
   });
 
-  it('tags the OSCar wordmark and the nameplate as the maker’s marks', () => {
-    const brand = oscar.decor.filter((d) => d.brand).map((d) => (d.t === 'text' ? d.text : d.t));
-    expect(brand).toEqual(['OSC', 'ar', 'PROGRAMMABLE', 'MUSIC  SYNTHESISER']);
+  it('leaves the nameplate out: no maker’s marks, and the sockets and key numbers end inside the view', () => {
+    expect(oscar.decor.filter((d) => d.brand)).toEqual([]);
+    const xs = [...oscar.controls.map((c) => c.x), ...oscar.jacks.map((j) => j.x)];
+    expect(Math.max(...xs)).toBeLessThan(oscar.view.w);
   });
 });

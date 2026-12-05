@@ -2,8 +2,9 @@
  * Oxford Synthesiser Company OSCar (t-273): the definition. Written from the owner's spec
  * (`.context/app/synth-data/oscar/oscar.synth.json`, schema 0.13.0, from the Operating Instructions) and the
  * photo in that folder's `raw/` (`Oscar2.jpg`, 2500 × 1327, the instrument from above). Positions are pixels on that
- * photo: the main panel moved left by `X()` / `Y()`, and the left-hand controller (BEND and MOD wheels, the OCTAVE
- * buttons and SPACE, beside the keys on the hardware) stood to the left of it by `LX()` / `LY()`, so no keybed is drawn.
+ * photo: the main panel moved to the origin by `X()` / `Y()`. The left-hand controller beside the keys (BEND and MOD
+ * wheels, the OCTAVE buttons and SPACE) is not drawn: the app's keyboard has its own wheels, and the OCTAVE lamps set
+ * the octave.
  *
  * The voice is the engine's single subtractive voice with the pieces t-393 added for it:
  *
@@ -62,15 +63,37 @@ import { num } from '@/lib/app/synths/lib/def-kit';
 import { clamp, expMap, fmtHz, fmtSemi, fmtTime } from '@/lib/app/synths/lib/maps';
 
 // ── Coordinates ────────────────────────────────────────────────────────────
-/** The main panel: photo x 318 to 2182, y 205 to 722. */
-const X = (x: number): number => x + 40;
+/**
+ * The main panel: photo x 318 to 2182, y 205 to 722, drawn only as far as the envelope section's right-hand bar. The
+ * nameplate beyond it is left out (the sockets, in the case's end on the hardware, get a narrow plate there instead),
+ * and the key numbers along the foot are respaced to end with it.
+ */
+const X = (x: number): number => x - 312;
 const Y = (y: number): number => y - 205;
-/** The left-hand controller, photo x 285 to 590 and y 790 to 1090, stood to the left of the main panel. */
-const LX = (x: number): number => x - 272;
-const LY = (y: number): number => y - 690;
 /** Key `k`'s number on the strip along the panel's foot (key −12 is the bottom C, 24 the top C). */
-const KX = (k: number): number => 1142 + 40.55 * k;
+const KX = (k: number): number => 969.2 + 32.6 * k;
+/** The right-hand edge of what is drawn: the sockets' plate. */
+const RIGHT = 1770;
 const STRIP_Y = 673;
+/**
+ * The knob grid. The photo is taken at an angle, so its columns lean and its rows drift; the hardware's are straight
+ * (checked on a straight-on photo), so every knob sits on one of these: three rows, and the columns left to right.
+ */
+const ROW = [298, 386, 474] as const;
+const COL = {
+  osc1: 461,
+  osc2: 541,
+  pw: 621,
+  wheels: 705,
+  glide: 788,
+  mix: 870,
+  pitchMod: 949,
+  lfo: 1032,
+  lfoAmt: 1116,
+  filter: 1197,
+  envAmt: 1277,
+} as const;
+const ENV_X = [1355, 1437, 1519, 1601];
 
 const CREAM = '#e4d8bb';
 const BLACK = '#17171a';
@@ -188,7 +211,6 @@ const marks: PanelMark[] = [];
 
 type TextRest = Partial<Pick<TextDecor, 'fill' | 'weight' | 'anchor' | 'brand' | 'spacing'>>;
 type Common = Omit<ControlCommon, 'id' | 'x' | 'y'>;
-type At = (x: number) => number;
 /** What a select helper takes besides its options: a pressed-again value and a readout. */
 type SelectRest = Common & { offValue?: string; fmt?: (v: OptionValue) => string };
 
@@ -207,16 +229,8 @@ const text = (x: number, y: number, t: string, size = 11, rest: TextRest = {}): 
 /** Lettering on a black band. */
 const onBlack = (x: number, y: number, t: string, size = 13, rest: TextRest = {}): void =>
   text(x, y, t, size, { fill: CREAM, ...rest });
-const rect = (
-  x0: number,
-  y0: number,
-  x1: number,
-  y1: number,
-  fill: string,
-  r = 0,
-  at: [At, At] = [X, Y]
-): void => {
-  decor.push({ t: 'rect', x: at[0](x0), y: at[1](y0), w: x1 - x0, h: y1 - y0, r, fill });
+const rect = (x0: number, y0: number, x1: number, y1: number, fill: string, r = 0): void => {
+  decor.push({ t: 'rect', x: X(x0), y: Y(y0), w: x1 - x0, h: y1 - y0, r, fill });
 };
 const line = (x1: number, y1: number, x2: number, y2: number, w = 1.5, stroke?: string): void => {
   decor.push({
@@ -236,10 +250,14 @@ const R = (x0: number, y0: number, x1: number, y1: number): ViewRect => ({
   h: y1 - y0,
 });
 /** A knob's cream tile, on the black of its section. */
-const tile = (x: number, y: number, w = 78): void =>
-  rect(x - w / 2, y - 32, x + w / 2, y + 48, CREAM, 7);
+/** A knob's tile width, and a switch's, a little wider for the position names round it. */
+const KNOB_W = 72;
+const SWITCH_W = 78;
+const tile = (x: number, y: number, w = KNOB_W): void =>
+  rect(x - w / 2, y - 39, x + w / 2, y + 44, CREAM, 6);
 const BIP_SCALE: KnobScale = {
   size: 10,
+  numR: 1.45,
   labels: [
     { at: -5, text: '−' },
     { at: 0, text: '0' },
@@ -276,8 +294,9 @@ const knob = (
     kind: 'cont',
     label,
     labelPos: 'bottom',
-    labelSize: 10,
-    labelGap: 6,
+    labelSize: 9,
+    // the renderer drops a name below printed scale marks; pull it back up so it stays on the cream tile
+    labelGap: rest.scale?.labels ? -8 : 4,
     ...rest,
   });
 };
@@ -288,10 +307,18 @@ const rotary = (
   y: number,
   label: string,
   cap: string,
-  rest: Common & { options: ControlOption[]; def: string; angles: number[]; names?: string[] }
+  rest: Common & {
+    options: ControlOption[];
+    def: string;
+    angles: number[];
+    names?: string[];
+    /** The tile's width, wider than a switch's where a long position name at the side needs it and there is room. */
+    tileW?: number;
+  }
 ): void => {
-  const { options, angles, names, ...common } = rest;
-  tile(x, y);
+  const { options, angles, names, tileW = SWITCH_W, ...common } = rest;
+  // a switch's tile is a little wider, for the position names round it
+  tile(x, y, tileW);
   controls.push({
     id,
     type: 'knob',
@@ -305,16 +332,16 @@ const rotary = (
     fmt: (v) => options.find((o) => o.v === v)?.label ?? String(v),
     label,
     labelPos: 'bottom',
-    labelSize: 10,
-    labelGap: 6,
-    scale: { size: 7, numR: 1.5 },
+    labelSize: 9,
+    labelGap: 4,
+    scale: { size: 6, tickR: 1.12, numR: 1.5 },
     ...common,
   });
 };
 /** A round black push button, drawn for a mark or under a select's option. */
-const pushCap = (x: number, y: number, at: [At, At] = [X, Y]): void => {
-  decor.push({ t: 'circle', x: at[0](x), y: at[1](y), r: 14, fill: CREAM, stroke: BLACK, sw: 2 });
-  decor.push({ t: 'circle', x: at[0](x), y: at[1](y), r: 10, fill: BLACK, stroke: '#000', sw: 1 });
+const pushCap = (x: number, y: number): void => {
+  decor.push({ t: 'circle', x: X(x), y: Y(y), r: 14, fill: CREAM, stroke: BLACK, sw: 2 });
+  decor.push({ t: 'circle', x: X(x), y: Y(y), r: 10, fill: BLACK, stroke: '#000', sw: 1 });
 };
 const mark = (
   id: string,
@@ -338,22 +365,49 @@ const btnMark = (
 };
 
 // ── The case: black sections on the cream panel ───────────────────────────
-// the left-hand controller's plate, and the case edge between it and the main panel
-rect(285, 790, 615, 1090, BLACK, 8, [LX, LY]);
-decor.push({ t: 'rect', x: 347, y: 0, w: 9, h: 520, fill: '#0d0d0f' });
-// the main panel's black sections, with cream gutters between them
+// the main panel's black sections, with the cream notches the case's bars stand in
 rect(362, 222, 1655, 640, BLACK, 10);
-rect(652, 222, 664, 520, CREAM);
-rect(922, 222, 934, 432, CREAM);
-rect(1300, 222, 1310, 432, CREAM);
-rect(746, 432, 806, 640, CREAM);
-rect(1075, 528, 1085, 640, CREAM);
-// the nameplate
-rect(1695, 228, 2130, 638, BLACK, 10);
+rect(588, 222, 668, 424, CREAM, 8);
+rect(918, 222, 988, 428, CREAM, 8);
+rect(1242, 222, 1308, 428, CREAM, 8);
+rect(742, 438, 812, 640, CREAM, 8);
+rect(1070, 440, 1140, 640, CREAM, 8);
+// the case's raised black bars across the panel, stopped short of the key numbers
+const bar = (x0: number, y0: number, x1: number, y1: number): void => {
+  decor.push({
+    t: 'rect',
+    x: X(x0),
+    y: Y(y0),
+    w: x1 - x0,
+    h: y1 - y0,
+    r: 9,
+    fill: '#141416',
+    hw: true,
+  });
+  decor.push({
+    t: 'rect',
+    x: X(x0) + 4,
+    y: Y(y0) + 6,
+    w: 5,
+    h: y1 - y0 - 12,
+    r: 2.5,
+    fill: '#34343a',
+    hw: true,
+  });
+};
+bar(603, 205, 655, 414);
+bar(928, 205, 978, 418);
+bar(1252, 205, 1298, 418);
+bar(1658, 205, 1694, 648);
+bar(752, 446, 800, 648);
+bar(1082, 450, 1128, 648);
+// the sockets' plate, where the nameplate stands on the hardware
+rect(1700, 222, RIGHT, 640, BLACK, 10);
+rect(1706, 300, RIGHT - 6, 560, CREAM, 6);
 
 // ── OSC 1 / OSC 2 and SEMITONE / WAVEFORMS ─────────────────────────────────
-onBlack(465, 238, 'OSC 1');
-onBlack(547, 238, 'OSC 2');
+onBlack(COL.osc1, 238, 'OSC 1');
+onBlack(COL.osc2, 238, 'OSC 2');
 const OSC1_WAVES: ControlOption[] = [
   { v: 'triangle', label: 'Triangle' },
   { v: 'sawtooth', label: 'Sawtooth' },
@@ -364,7 +418,7 @@ const OSC1_WAVES: ControlOption[] = [
 ];
 const WAVE_ANGLES = [-105, -63, -21, 21, 63, 105];
 const WAVE_NAMES = ['TRI', 'SAW', 'SQ', 'PLS', 'PWM'];
-rotary('osc1.wave', 465, 295, 'WAVEFORM', CAP.black, {
+rotary('osc1.wave', COL.osc1, ROW[0], 'WAVEFORM', CAP.black, {
   options: OSC1_WAVES,
   def: 'sawtooth',
   angles: WAVE_ANGLES,
@@ -373,22 +427,22 @@ rotary('osc1.wave', 465, 295, 'WAVEFORM', CAP.black, {
   module: 'osc',
   help: 'Oscillator 1’s wave: triangle (soft), sawtooth (bright, every harmonic), square (hollow), a pulse whose width PW sets, PWM (a pulse whose width sways by itself), or OFF. A special waveform chosen with the OSC 1 button takes its place until you set it back.',
 });
-rotary('osc2.wave', 547, 295, 'WAVEFORM', CAP.black, {
+rotary('osc2.wave', COL.osc2, ROW[0], 'WAVEFORM', CAP.black, {
   options: [...OSC1_WAVES.slice(0, 5), { v: 'osc1', label: 'Same as OSC 1' }],
   def: 'sawtooth',
   angles: WAVE_ANGLES,
-  names: [...WAVE_NAMES, 'OSC 1'],
+  names: [...WAVE_NAMES, 'OSC1'],
   name: 'OSC 2 waveform',
   module: 'osc',
   help: 'Oscillator 2’s wave, as OSC 1’s, or OSC 1 to copy whatever oscillator 1 plays, its special waveform included. With oscillator 1 switched OFF there is nothing to copy, and here oscillator 2 is silent too.',
 });
-rotary('osc2.octave_shift', 532, 378, 'OCTAVE SHIFT', CAP.black, {
+rotary('osc2.octave_shift', COL.osc2, ROW[1], 'OCTAVE SHIFT', CAP.black, {
   options: [-2, -1, 0, 1, 2, 3].map((n) => ({ v: String(n), label: signed(n) })),
   def: '0',
   angles: [-105, -63, -21, 21, 63, 105],
   names: ['-2', '-1', '0', '+1', '+2', ''],
   module: 'osc',
-  help: 'Puts oscillator 2 up to two octaves below oscillator 1 or three above (the last position is +3, unmarked). The OCTAVE buttons move both and keep the difference.',
+  help: 'Puts oscillator 2 up to two octaves below oscillator 1 or three above (the last position is +3, unmarked). It does not move the OCTAVE lamps: they show the register of both oscillators, and clicking one moves both and keeps the difference.',
 });
 // OCTAVE: five lamps, lit for the register the OCTAVE buttons beside the keys have chosen
 onBlack(455, 377, 'OCTAVE', 13);
@@ -416,7 +470,7 @@ controls.push({
   options: OCTAVES.map(([v, label], i) => ({ v, label, x: X(420 + 17.5 * i), y: Y(404) })),
   help: 'The register of both oscillators, from 32′ (two octaves down) to 2′ (two up), shown by the five lamps; 8′ in the middle is the normal pitch. On the hardware the OCTAVE arrow buttons beside the keys step it; here click a lamp.',
 });
-knob('pitch.fine_tune', 433, 460, 'FINE TUNE', CAP.black, {
+knob('pitch.fine_tune', COL.osc1, ROW[2], 'FINE TUNE', CAP.black, {
   min: -5,
   max: 5,
   def: 0,
@@ -426,7 +480,7 @@ knob('pitch.fine_tune', 433, 460, 'FINE TUNE', CAP.black, {
   module: 'osc',
   help: 'Tunes both oscillators up to a semitone either way, with a small dead band at the centre. A voice does not store it.',
 });
-knob('osc2.detune', 518, 460, 'DETUNE', CAP.black, {
+knob('osc2.detune', COL.osc2, ROW[2], 'DETUNE', CAP.black, {
   min: -5,
   max: 5,
   def: 0,
@@ -436,7 +490,7 @@ knob('osc2.detune', 518, 460, 'DETUNE', CAP.black, {
   module: 'osc',
   help: 'Tunes oscillator 2 up to a semitone either way against oscillator 1, with a dead band at the centre. A small offset makes the two beat and sound thicker.',
 });
-knob('osc.pw', 603, 460, 'PW', CAP.black, {
+knob('osc.pw', COL.pw, ROW[2], 'PW', CAP.black, {
   min: 0,
   max: 10,
   def: 0,
@@ -460,11 +514,11 @@ text(432, 622, 'SEMITONE', 12);
 text(618, 622, 'WAVEFORMS', 12);
 
 // ── WHEELS / GLIDE / MIX ───────────────────────────────────────────────────
-onBlack(706, 242, 'WHEELS');
-rect(765, 232, 840, 252, CREAM, 3);
-text(803, 242, 'GLIDE', 13);
-onBlack(880, 242, 'MIX');
-knob('perf.bend_amount', 711, 300, 'AMOUNT', CAP.black, {
+onBlack(COL.wheels, 242, 'WHEELS');
+rect(COL.glide - 38, 232, COL.glide + 38, 252, CREAM, 3);
+text(COL.glide, 242, 'GLIDE', 13);
+onBlack(COL.mix, 242, 'MIX');
+knob('perf.bend_amount', COL.wheels, ROW[0], 'AMOUNT', CAP.black, {
   min: 0,
   max: 10,
   def: 2,
@@ -474,8 +528,8 @@ knob('perf.bend_amount', 711, 300, 'AMOUNT', CAP.black, {
   module: 'mod',
   help: 'How far the BEND wheel takes both oscillators at its ends, from nothing up to about 14 semitones up or down.',
 });
-text(711, 266, '-BEND-', 8);
-knob('modw.pitch_amount', 703, 383, 'PITCH AMOUNT', CAP.black, {
+text(COL.wheels, ROW[0] - 32, '-BEND-', 7);
+knob('modw.pitch_amount', COL.wheels, ROW[1], 'PITCH AMOUNT', CAP.black, {
   min: 0,
   max: 10,
   def: 0,
@@ -485,8 +539,8 @@ knob('modw.pitch_amount', 703, 383, 'PITCH AMOUNT', CAP.black, {
   module: 'mod',
   help: 'How much the MOD wheel brings the LFO switch’s source in on pitch, up to a 7 semitone swing at the wheel’s end. INTRO does not delay this route.',
 });
-text(703, 349, '-MOD-', 8);
-knob('modw.filter_amount', 692, 466, 'FILTER AMOUNT', CAP.black, {
+text(COL.wheels, ROW[1] - 32, '-MOD-', 7);
+knob('modw.filter_amount', COL.wheels, ROW[2], 'FILTER AMOUNT', CAP.black, {
   min: 0,
   max: 10,
   def: 0,
@@ -496,7 +550,7 @@ knob('modw.filter_amount', 692, 466, 'FILTER AMOUNT', CAP.black, {
   module: 'mod',
   help: 'How much the MOD wheel brings the LFO switch’s source in on the cut-off, up to the filter’s whole range at the wheel’s end. INTRO does not delay this route.',
 });
-rotary('glide.type', 794, 300, 'TYPE', CAP.grey, {
+rotary('glide.type', COL.glide, ROW[0], 'TYPE', CAP.grey, {
   options: [
     { v: 'n', label: 'Normal' },
     { v: 'auto', label: 'Auto' },
@@ -512,8 +566,8 @@ rotary('glide.type', 794, 300, 'TYPE', CAP.grey, {
   module: 'glide',
   help: 'N glides every note; A (auto) only from a key still held; G (glissando) moves in semitone steps. On the hardware the FIX positions take the same time over any distance and the first three longer over a wider jump; here every type takes the TIME over any distance, longer on the first three.',
 });
-onBlack(830, 264, 'FIX', 7);
-knob('glide.time', 784, 383, 'TIME', CAP.grey, {
+text(COL.glide + 30, ROW[0] - 33, 'FIX', 6);
+knob('glide.time', COL.glide, ROW[1], 'TIME', CAP.grey, {
   min: 0,
   max: 10,
   def: 0,
@@ -524,13 +578,14 @@ knob('glide.time', 784, 383, 'TIME', CAP.grey, {
   module: 'glide',
   help: 'How long the glide takes, from instant up to about 6 seconds on N, AUTO and GLISS (an octave’s time on the hardware) or 1 second on the FIX types. Fully anticlockwise there is none.',
 });
-knob('mix.osc_balance', 876, 300, 'OSC BALANCE', CAP.white, {
+knob('mix.osc_balance', COL.mix, ROW[0], 'OSC BALANCE', CAP.white, {
   min: -5,
   max: 5,
   def: -5,
   step: 0.1,
   scale: {
     size: 10,
+    numR: 1.45,
     labels: [
       { at: -5, text: '1' },
       { at: 0, text: '=' },
@@ -542,13 +597,14 @@ knob('mix.osc_balance', 876, 300, 'OSC BALANCE', CAP.white, {
   module: 'mixer',
   help: 'The balance of the two oscillators: both at full level at the centre (=), oscillator 1 alone at 1 and oscillator 2 alone at 2.',
 });
-knob('mix.noise_balance', 868, 383, 'NOISE BALANCE', CAP.white, {
+knob('mix.noise_balance', COL.mix, ROW[1], 'NOISE BALANCE', CAP.white, {
   min: -5,
   max: 5,
   def: -5,
   step: 0.1,
   scale: {
     size: 9,
+    numR: 1.45,
     labels: [
       { at: -5, text: 'OSC' },
       { at: 0, text: '=' },
@@ -569,8 +625,8 @@ const STORE_OFF: ShowCondition = {
 const STORE_ON: ShowCondition = { id: 'ui.hold', eq: 'store' };
 knob(
   'out.volume',
-  860,
-  467,
+  COL.mix,
+  ROW[2],
   'VOLUME',
   CAP.white,
   {
@@ -586,8 +642,8 @@ knob(
 );
 knob(
   'mix.filter_drive',
-  860,
-  467,
+  COL.mix,
+  ROW[2],
   'FILTER DRIVE',
   CAP.white,
   {
@@ -602,10 +658,10 @@ knob(
   },
   false
 );
-rect(812, 432, 1075, 640, BLACK, 8);
-tile(860, 467);
-line(900, 497, 925, 527, 1.5, CREAM);
-line(925, 527, 925, 545, 1.5, CREAM);
+rect(812, 432, 1070, 640, BLACK, 8);
+tile(COL.mix, ROW[2]);
+line(905, 520, 925, 534, 1.5, CREAM);
+line(925, 534, 925, 545, 1.5, CREAM);
 onBlack(852, 538, 'VOICE', 10);
 onBlack(852, 584, '(PANEL)', 9);
 onBlack(936, 584, 'STORE', 11);
@@ -632,8 +688,8 @@ btnMark(
 );
 
 // ── LFO ────────────────────────────────────────────────────────────────────
-onBlack(1035, 246, 'LFO');
-onBlack(1195, 246, 'FILTER');
+onBlack(COL.lfo, 246, 'LFO');
+onBlack(COL.filter, 246, 'FILTER');
 const LFO_WAVES: ControlOption[] = [
   { v: 'triangle', label: 'Triangle' },
   { v: 'sawtooth', label: 'Sawtooth' },
@@ -642,7 +698,7 @@ const LFO_WAVES: ControlOption[] = [
   { v: 'kbd', label: 'Keyboard' },
   { v: 'random', label: 'Random' },
 ];
-rotary('lfo.wave', 1035, 303, 'WAVEFORM', CAP.yellow, {
+rotary('lfo.wave', COL.lfo, ROW[0], 'WAVEFORM', CAP.yellow, {
   options: LFO_WAVES,
   def: 'triangle',
   angles: [-105, -63, -21, 21, 63, 105],
@@ -651,7 +707,7 @@ rotary('lfo.wave', 1035, 303, 'WAVEFORM', CAP.yellow, {
   module: 'lfo',
   help: 'What the LFO sends: a triangle, a rising sawtooth, a square that moves one way only (for trills that keep the note played), or random steps, one per cycle. ENV sends the filter envelope (ENV 2) instead, and KBD the keyboard, so the depths change the pitch or filter tracking.',
 });
-knob('intro.filter_amount', 1115, 303, 'AMOUNT', CAP.yellow, {
+knob('intro.filter_amount', COL.lfoAmt, ROW[0], 'AMOUNT', CAP.yellow, {
   min: -5,
   max: 5,
   def: 0,
@@ -662,8 +718,9 @@ knob('intro.filter_amount', 1115, 303, 'AMOUNT', CAP.yellow, {
   module: 'lfo',
   help: 'How far the LFO switch’s source moves the cut-off, either way, up to the filter’s whole range, with a dead band at 0. INTRO delays it after each new note.',
 });
-line(1076, 303, 1090, 303, 2, CREAM);
-knob('lfo.rate', 1030, 386, 'RATE', CAP.yellow, {
+// the route lines between tiles, edge to edge
+line(COL.lfo + SWITCH_W / 2, ROW[0], COL.lfoAmt - KNOB_W / 2, ROW[0], 2, CREAM);
+knob('lfo.rate', COL.lfo, ROW[1], 'RATE', CAP.yellow, {
   min: 0,
   max: 10,
   def: 5,
@@ -673,7 +730,7 @@ knob('lfo.rate', 1030, 386, 'RATE', CAP.yellow, {
   module: 'lfo',
   help: 'The LFO’s speed, from one cycle every 30 seconds to 30 a second. On R it is how often a new random level comes.',
 });
-knob('intro.pitch_mod', 941, 467, 'PITCH MOD', CAP.yellow, {
+knob('intro.pitch_mod', COL.pitchMod, ROW[2], 'PITCH MOD', CAP.yellow, {
   min: -5,
   max: 5,
   def: 0,
@@ -683,7 +740,7 @@ knob('intro.pitch_mod', 941, 467, 'PITCH MOD', CAP.yellow, {
   module: 'lfo',
   help: 'How far the LFO switch’s source moves both oscillators’ pitch, up to a 7 semitone swing, upwards clockwise and the other way anticlockwise, with a dead band at 0. INTRO delays it after each new note.',
 });
-knob('intro.delay', 1022, 467, 'INTRO', CAP.yellow, {
+knob('intro.delay', COL.lfo, ROW[2], 'INTRO', CAP.yellow, {
   min: 0,
   max: 10,
   def: 0,
@@ -692,10 +749,10 @@ knob('intro.delay', 1022, 467, 'INTRO', CAP.yellow, {
   module: 'lfo',
   help: 'Every new note takes PITCH MOD and the LFO AMOUNT back to nothing, and INTRO sets how long they take to come back in, from at once to about 8 seconds: delayed vibrato. The MOD wheel’s route is not delayed.',
 });
-line(982, 467, 992, 467, 2, CREAM);
+line(COL.pitchMod + KNOB_W / 2, ROW[2], COL.lfo - KNOB_W / 2, ROW[2], 2, CREAM);
 
 // ── FILTER ─────────────────────────────────────────────────────────────────
-rotary('vcf.type', 1195, 307, 'TYPE', CAP.red, {
+rotary('vcf.type', COL.filter, ROW[0], 'TYPE', CAP.red, {
   options: [
     { v: 'lp', label: 'LP' },
     { v: 'bp', label: 'BP' },
@@ -711,8 +768,8 @@ rotary('vcf.type', 1195, 307, 'TYPE', CAP.red, {
   module: 'filter',
   help: 'LP: both filters low-pass, 24 dB an octave with no separation. HP: both high-pass. BP: one high-pass into one low-pass, a band between their two cut-offs. The NO TRACK positions are the same without the cut-off following the keys.',
 });
-onBlack(1222, 264, 'NO TRACK', 7);
-knob('vcf.separation', 1110, 386, 'SEPARATION', CAP.red, {
+text(COL.filter + 30, ROW[0] - 33, 'NO\nTRACK', 5);
+knob('vcf.separation', COL.lfoAmt, ROW[1], 'SEPARATION', CAP.red, {
   min: 0,
   max: 10,
   def: 0,
@@ -722,7 +779,7 @@ knob('vcf.separation', 1110, 386, 'SEPARATION', CAP.red, {
   module: 'filter',
   help: 'How far apart the two filters’ cut-offs are, up to about four octaves. On LP and HP, none is one steep 24 dB filter and more leaves a gentler slope with two resonant peaks; on BP it is the band’s width.',
 });
-knob('vcf.q', 1192, 389, 'Q', CAP.red, {
+knob('vcf.q', COL.filter, ROW[1], 'Q', CAP.red, {
   min: 0,
   max: 10,
   def: 0,
@@ -731,7 +788,7 @@ knob('vcf.q', 1192, 389, 'Q', CAP.red, {
   module: 'filter',
   help: 'Resonance on both filters: a peak at each cut-off that sharpens the sweep and, near fully clockwise, whistles on its own. With the cut-offs separated there are two peaks, vocal on BP.',
 });
-knob('vcf.frequency', 1190, 473, 'FREQUENCY', CAP.red, {
+knob('vcf.frequency', COL.filter, ROW[2], 'FREQUENCY', CAP.red, {
   min: 0,
   max: 10,
   def: 10,
@@ -741,7 +798,7 @@ knob('vcf.frequency', 1190, 473, 'FREQUENCY', CAP.red, {
   module: 'filter',
   help: 'The cut-off of both filters together, from under 16 Hz to over 16 kHz, keeping their separation. Tracking, the LFO and ENV 2 move it from here.',
 });
-knob('vcf.env_amount', 1272, 473, 'AMOUNT', CAP.red, {
+knob('vcf.env_amount', COL.envAmt, ROW[2], 'AMOUNT', CAP.red, {
   min: -5,
   max: 5,
   def: 0,
@@ -752,12 +809,12 @@ knob('vcf.env_amount', 1272, 473, 'AMOUNT', CAP.red, {
   module: 'filter',
   help: 'How far ENV 2 sweeps the cut-off, up to the filter’s whole range: above FREQUENCY clockwise, below it anticlockwise, with a dead band at 0.',
 });
-line(1231, 473, 1240, 473, 2, CREAM);
-line(1313, 473, 1324, 473, 2, CREAM);
+line(COL.filter + KNOB_W / 2, ROW[2], COL.envAmt - KNOB_W / 2, ROW[2], 2, CREAM);
+line(COL.envAmt + KNOB_W / 2, ROW[2], ENV_X[0] - KNOB_W / 2, ROW[2], 2, CREAM);
 
 // ── ENVELOPES AND TRIGGERING ───────────────────────────────────────────────
-onBlack(1480, 247, 'ENVELOPES AND TRIGGERING');
-rotary('trigsel.mode', 1353, 307, 'TRIGGERING', CAP.blue, {
+onBlack(1480, 241, 'ENVELOPES AND TRIGGERING');
+rotary('trigsel.mode', ENV_X[0], ROW[0], 'TRIGGERING', CAP.blue, {
   options: [
     { v: 'sg', label: 'Single' },
     { v: 'mult', label: 'Multiple' },
@@ -768,11 +825,11 @@ rotary('trigsel.mode', 1353, 307, 'TRIGGERING', CAP.blue, {
   ],
   def: 'mult',
   angles: [-105, -63, -21, 21, 63, 105],
-  names: ['SG', 'MULT', 'RPT1', 'RPT2', 'RPT1&2', 'EXT'],
+  names: ['SG', 'MULT', 'RPT1', 'RPT2', '1&2', 'EXT'],
   module: 'env',
   help: 'What starts the envelopes. SG: a key, only with no other key down (legato). MULT: every key. RPT 1 and RPT 1&2 restart ENV 1, or both, on each TEMPO beat while a key is held; RPT 2 restarts ENV 2 on every beat, key or no key. EXT: pulses at the TRIGGER socket.',
 });
-knob('clock.tempo', 1435, 307, 'TEMPO', CAP.blue, {
+knob('clock.tempo', ENV_X[1], ROW[0], 'TEMPO', CAP.blue, {
   min: 0,
   max: 10,
   def: 5,
@@ -781,16 +838,16 @@ knob('clock.tempo', 1435, 307, 'TEMPO', CAP.blue, {
   module: 'mode',
   help: 'The speed of the envelope repeats and the arpeggiator, from a beat every 4 seconds to 32 a second. Fully anticlockwise (EXT) the hardware follows its trigger socket instead, and with TRIGGERING at EXT this knob divides those pulses; neither is modelled here.',
 });
-onBlack(1435, 264, 'EXT. TRIGGER DIVIDE', 6);
+onBlack(ENV_X[1], 253, 'EXT. TRIGGER DIVIDE', 6);
 [1, 2, 3, 4, 6, 8, 12, 16].forEach((n, i) =>
   text(
-    1435 + Math.sin(((-120 + (240 / 7) * i) * Math.PI) / 180) * 33,
-    307 - Math.cos(((-120 + (240 / 7) * i) * Math.PI) / 180) * 33,
+    ENV_X[1] + Math.sin(((-120 + (240 / 7) * i) * Math.PI) / 180) * 33,
+    ROW[0] - Math.cos(((-120 + (240 / 7) * i) * Math.PI) / 180) * 33,
     String(n),
     7
   )
 );
-knob('trigsel.gate_time', 1514, 307, 'GATE TIME', CAP.blue, {
+knob('trigsel.gate_time', ENV_X[2], ROW[0], 'GATE TIME', CAP.blue, {
   min: 0,
   max: 10,
   def: 3,
@@ -799,7 +856,7 @@ knob('trigsel.gate_time', 1514, 307, 'GATE TIME', CAP.blue, {
   module: 'env',
   help: 'How long the hardware holds each repeat’s note on, 30 ms to 8 s, as if a key were held. Not modelled: here a repeat holds for half the beat.',
 });
-rotary('alloc.function', 1597, 307, 'FUNCTION', CAP.blue, {
+rotary('alloc.function', ENV_X[3], ROW[0], 'FUNCTION', CAP.blue, {
   options: [
     { v: 'norm', label: 'Normal' },
     { v: 'arp', label: 'Arpeggiator' },
@@ -811,15 +868,16 @@ rotary('alloc.function', 1597, 307, 'FUNCTION', CAP.blue, {
   def: 'norm',
   angles: [-105, -63, -21, 21, 63, 105],
   names: ['NORM', 'ARP', 'DUO', 'N', 'A', 'D'],
+  // NORM, at the left, needs the room; GATE TIME's tile ends 4 short of this one's
+  tileW: 84,
   module: 'mode',
   help: 'NORM: one note at a time, the newest key. ARP: the held keys played in turn at TEMPO. DUO: two keys at once, one per oscillator. The HOLD positions do the same and keep the note on after you let go; here D HOLD plays as DUO, without the hold. With the arpeggiator on, its notes restart the envelopes and the TRIGGERING repeats and EXT position are not used.',
 });
-onBlack(1625, 264, 'HOLD', 7);
-const ENV_X = [1353, 1435, 1517, 1601];
+onBlack(ENV_X[3] + 26, 253, 'HOLD', 6);
 const ENV_STAGES = ['attack', 'decay', 'sustain', 'release'] as const;
 const STAGE_LABEL = ['ATTACK', 'DECAY', 'SUSTAIN LEVEL', 'RELEASE'];
 ([1, 2] as const).forEach((n) => {
-  const y = n === 1 ? 390 : 475;
+  const y = ROW[n];
   const what = n === 1 ? 'the volume' : 'the filter sweep';
   ENV_STAGES.forEach((stage, i) => {
     const time = stage === 'attack' ? (n === 1 ? attack1 : longTime) : longTime;
@@ -835,7 +893,7 @@ const STAGE_LABEL = ['ATTACK', 'DECAY', 'SUSTAIN LEVEL', 'RELEASE'];
             : n === 1
               ? 'How long the volume takes to fade after you let go, up to a minute.'
               : 'How long the sweep takes to fall after you let go, up to a minute. With SUSTAIN LEVEL at zero it is instead a delay of up to a second between the trigger and the attack: a sweep that comes in late, like an echo.';
-    knob(`env${n}.${stage}`, ENV_X[i] + (n === 1 ? 0 : 2), y, STAGE_LABEL[i], CAP.blue, {
+    knob(`env${n}.${stage}`, ENV_X[i], y, STAGE_LABEL[i], CAP.blue, {
       min: 0,
       max: 10,
       def: stage === 'sustain' ? 10 : stage === 'release' ? 2 : 0,
@@ -856,18 +914,19 @@ const STAGE_LABEL = ['ATTACK', 'DECAY', 'SUSTAIN LEVEL', 'RELEASE'];
     });
   });
 });
-text(1605, 444, '(DELAY)', 7);
-line(1352, 520, 1352, 528, 2, CREAM);
+text(ENV_X[3], ROW[2] - 35, '(DELAY)', 6);
+// down to DELETE (x 1352)
+line(1352, ROW[2] + 44, 1352, 528, 2, CREAM);
 
 // ── SEQUENCE EDITING (the arpeggiator's modes) ────────────────────────────
-onBlack(1188, 540, 'REPEAT\nEVENT', 10);
+onBlack(1188, 531, 'REPEAT\nEVENT', 10);
 onBlack(1188, 590, '(JUMP TO END)', 8);
 onBlack(1270, 540, 'INSERT', 10);
 onBlack(1352, 540, 'DELETE', 10);
 onBlack(1311, 563, 'CLEAR\nSEQ', 7);
 onBlack(1478, 543, '<  STEP  >', 10);
-onBlack(1436, 555, 'SINGLE/\nSTOP', 7);
-onBlack(1519, 555, 'START/\nREPEAT', 7);
+onBlack(1401, 549, 'SINGLE/\nSTOP', 7);
+onBlack(1556, 549, 'START/\nREPEAT', 7);
 onBlack(1478, 567, 'END\nEDIT', 7);
 rect(1580, 530, 1640, 548, CREAM, 3);
 text(1610, 539, 'BEAT', 11);
@@ -940,25 +999,15 @@ arpSelect(
   }
 );
 
-// ── The nameplate and the sockets ─────────────────────────────────────────
-text(1855, 345, 'OSC', 170, { fill: CREAM, brand: true, spacing: '0.02em' });
-text(2045, 290, 'ar', 90, { fill: CREAM, brand: true });
-line(1990, 330, 2100, 330, 5, CREAM);
-rect(1745, 528, 2090, 628, CREAM, 6);
-rect(1752, 535, 2083, 621, BLACK, 4);
-text(1918, 563, 'PROGRAMMABLE', 30, { fill: CREAM, brand: true });
-text(1918, 600, 'MUSIC  SYNTHESISER', 17, { fill: CREAM, weight: 500, brand: true });
-rect(2025, 388, 2098, 488, CREAM, 5);
-text(2052, 398, 'TRIGGER\n/SAVE', 8, { anchor: 'start' });
-line(2030, 415, 2092, 415, 1.5, BLACK);
-text(2056, 470, 'AUDIO', 8, { anchor: 'start' });
-line(2030, 460, 2092, 460, 1.5, BLACK);
+// ── The sockets ───────────────────────────────────────────────────────────
+text(1735, 318, 'TRIGGER\n/SAVE', 7);
+line(1712, 470, RIGHT - 12, 470, 1.5, BLACK);
 jacks.push(
   {
     id: 'jack.trig_tip',
     dir: 'in',
-    x: X(2155),
-    y: Y(396),
+    x: X(1735),
+    y: Y(370),
     r: 10,
     label: 'TRIG IN',
     labelPos: 'top',
@@ -976,8 +1025,8 @@ jacks.push(
   {
     id: 'jack.trig_ring',
     dir: 'out',
-    x: X(2155),
-    y: Y(436),
+    x: X(1735),
+    y: Y(422),
     r: 10,
     label: 'TRIG OUT',
     labelPos: 'bottom',
@@ -988,8 +1037,8 @@ jacks.push(
   {
     id: 'jack.audio',
     dir: 'out',
-    x: X(2155),
-    y: Y(492),
+    x: X(1735),
+    y: Y(508),
     r: 10,
     label: 'AUDIO',
     labelPos: 'bottom',
@@ -1001,28 +1050,28 @@ jacks.push(
 
 // ── The key numbers along the foot ────────────────────────────────────────
 // White keys print in a cream box, black keys on the black band; the brackets name what each run of keys selects.
-rect(640, 658, 2138, 690, BLACK, 3);
+rect(560, 658, RIGHT, 690, BLACK, 3);
 const WHITE = new Set([0, 2, 4, 5, 7, 9, 11]);
 for (let k = -12; k <= 24; k++) {
   const white = WHITE.has((((k + 12) % 12) + 12) % 12);
-  if (white) rect(KX(k) - 15, 663, KX(k) + 15, 685, CREAM, 2);
+  if (white) rect(KX(k) - 14, 663, KX(k) + 14, 685, CREAM, 2);
   text(KX(k), 674, k < 0 ? `−${-k}` : String(k), 11, white ? {} : { fill: CREAM });
 }
-rect(362, 645, 632, 693, CREAM, 3);
+rect(362, 645, 552, 693, CREAM, 3);
 decor.push({
   t: 'rect',
   x: X(362),
   y: Y(645),
-  w: 270,
+  w: 190,
   h: 48,
   r: 3,
   fill: 'none',
   stroke: BLACK,
   sw: 1.5,
 });
-text(372, 655, 'PRESET VOICES AND HARMONICS 1 to 24', 8, { anchor: 'start' });
-text(372, 669, 'PROGRAMMABLE VOICES -1 to -12', 8, { anchor: 'start' });
-text(372, 683, 'PROGRAMMABLE WAVEFORMS -8 to -12', 8, { anchor: 'start' });
+text(368, 655, 'PRESET VOICES AND HARMONICS 1 to 24', 7, { anchor: 'start' });
+text(368, 669, 'PROGRAMMABLE VOICES -1 to -12', 7, { anchor: 'start' });
+text(368, 683, 'PROGRAMMABLE WAVEFORMS -8 to -12', 7, { anchor: 'start' });
 const bracket = (k0: number, k1: number, y: number, label: string): void => {
   line(KX(k0) - 12, y, KX(k1) + 12, y, 1.2);
   text((KX(k0) + KX(k1)) / 2, y - 7, label, 7);
@@ -1121,7 +1170,7 @@ for (let h = 1; h <= 24; h++) {
     type: 'button',
     x: X(KX(h)),
     y: Y(STRIP_Y),
-    w: 30,
+    w: 28,
     h: 22,
     face: 'ring',
     caption: String(h),
@@ -1176,59 +1225,6 @@ controls.push({
   help: 'Holds one of these buttons down, as the hardware is played: the keys it takes then show as buttons over their numbers along the foot of the panel (the transposes, the special waveforms and the harmonics), and with STORE the VOLUME knob sets FILTER DRIVE. Click it again to let go.',
 });
 
-// ── The left-hand controller ──────────────────────────────────────────────
-const ltext = (x: number, y: number, t: string, size = 12): void => {
-  decor.push({
-    t: 'text',
-    x: LX(x),
-    y: LY(y) + size * 0.36,
-    text: t,
-    size,
-    anchor: 'middle',
-    weight: 700,
-    fill: CREAM,
-  });
-};
-ltext(368, 803, 'BEND');
-ltext(440, 803, 'MOD');
-ltext(563, 805, 'OCTAVE');
-ltext(564, 822, '<          >', 12);
-ltext(514, 916, 'SPACE', 11);
-[368, 440].forEach((x) => {
-  rect(x - 26, 828, x + 26, 1010, '#050506', 5, [LX, LY]);
-  rect(x - 18, 870, x + 18, 960, '#2a2a2e', 7, [LX, LY]);
-});
-pushCap(537, 852, [LX, LY]);
-pushCap(592, 852, [LX, LY]);
-pushCap(573, 918, [LX, LY]);
-const LR = (x0: number, y0: number, x1: number, y1: number): ViewRect => ({
-  x: LX(x0),
-  y: LY(y0),
-  w: x1 - x0,
-  h: y1 - y0,
-});
-mark(
-  'perf.wheels',
-  'BEND and MOD wheels',
-  'mod',
-  'Self-centring wheels. BEND moves both oscillators as far as BEND AMOUNT sets; MOD brings in the LFO switch’s source on pitch and cut-off by the MOD amounts. Here the pitch and mod wheels beside the app’s keyboard do their work; the mod wheel moves one way only.',
-  LR(340, 825, 468, 1012)
-);
-mark(
-  'perf.octave',
-  'OCTAVE buttons',
-  'osc',
-  'Step both oscillators down or up an octave, shown on the OCTAVE lamps. Here click the lamp for the octave you want.',
-  LR(518, 795, 612, 872)
-);
-mark(
-  'perf.space',
-  'SPACE',
-  'mode',
-  'Fires the envelopes without a key; in sequence editing it enters a rest, and with the arpeggiator in MEMORY it adds notes. Not modelled here: play a key.',
-  LR(490, 898, 595, 940)
-);
-
 // ── Areas ──────────────────────────────────────────────────────────────────
 const areas: Area[] = [
   {
@@ -1253,7 +1249,7 @@ const areas: Area[] = [
     module: 'mod',
     keywords: 'bend range mod wheel depth vibrato',
     rects: [R(650, 222, 750, 528)],
-    help: 'How far the wheels reach. BEND AMOUNT sets the pitch wheel’s range, up to about 14 semitones; the MOD PITCH and FILTER AMOUNTs set how much the MOD wheel brings in the LFO switch’s source on pitch and cut-off. They are stored with a voice, so each sound can have its own wheel ranges.',
+    help: 'How far the wheels reach. BEND AMOUNT sets the pitch wheel’s range, up to about 14 semitones; the MOD PITCH and FILTER AMOUNTs set how much the MOD wheel brings in the LFO switch’s source on pitch and cut-off. They are stored with a voice, so each sound can have its own wheel ranges. The wheels themselves are the app keyboard’s, where the mod wheel moves one way only; the hardware’s self-centres.',
   },
   {
     id: 'glide',
@@ -1324,7 +1320,7 @@ const areas: Area[] = [
     label: 'Key numbers',
     module: 'mode',
     keywords: 'keyboard functions voices sequences chains transpose range',
-    rects: [R(362, 640, 2140, 712)],
+    rects: [R(362, 640, RIGHT, 712)],
     help: 'The number of each key, −12 to 24, for the jobs keys do with a button held: voices, transposes, waveforms, harmonics and sequences. Hold a button and the keys it takes show here as buttons.',
   },
   {
@@ -1332,8 +1328,8 @@ const areas: Area[] = [
     label: 'Sockets',
     module: 'out',
     keywords: 'audio output trigger input cassette',
-    rects: [R(2135, 375, 2182, 515)],
-    help: 'The trigger socket, input on its tip and output on its ring, and the audio output, in the recess at the right-hand end of the case.',
+    rects: [R(1700, 300, RIGHT, 560)],
+    help: 'The trigger socket, input on its tip and output on its ring, and the audio output. On the hardware they are in a recess at the right-hand end of the case.',
   },
 ];
 
@@ -1575,7 +1571,7 @@ const oscar: SynthDef & { version: number } = {
     'Designed by Chris Huggett in Oxford: a programmable monophonic synth with duophonic playing',
   summary:
     'Two digital oscillators, with special and additive waveforms built from up to 24 harmonics, feed a dual 12 dB filter whose two cut-offs can be pulled up to four octaves apart, then a VCA. An LFO with a delayed INTRO route and a separate mod-wheel route, envelope repeats on a TEMPO clock, an arpeggiator and duophonic playing.',
-  view: { w: X(2182) + 6, h: 520 },
+  view: { w: X(RIGHT) + 6, h: 520 },
   theme: {
     panel: CREAM,
     panel2: '#d2c4a2',
