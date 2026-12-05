@@ -27,7 +27,7 @@ interface KnobMarkProps {
 export function KnobMark({ className }: KnobMarkProps) {
   return (
     <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false" className={className}>
-      <g stroke="currentColor" strokeWidth={3} strokeLinecap="round">
+      <g stroke="currentColor" strokeWidth={4} strokeLinecap="round">
         {TICK_ANGLES.map((angle) => (
           <line key={angle} x1={50} y1={5} x2={50} y2={11} transform={`rotate(${angle} 50 50)`} />
         ))}
@@ -38,7 +38,7 @@ export function KnobMark({ className }: KnobMarkProps) {
         x2={50}
         y2={12}
         transform="rotate(135 50 50)"
-        strokeWidth={4.5}
+        strokeWidth={5}
         strokeLinecap="round"
         style={{ stroke: ACCENT }}
       />
@@ -47,8 +47,8 @@ export function KnobMark({ className }: KnobMarkProps) {
         cy={50}
         r={31}
         stroke="currentColor"
-        strokeOpacity={0.18}
-        strokeWidth={1.5}
+        strokeOpacity={0.55}
+        strokeWidth={2.5}
         style={{ fill: 'var(--kys-raised, var(--color-muted))' }}
       />
       <circle
@@ -56,8 +56,8 @@ export function KnobMark({ className }: KnobMarkProps) {
         cy={50}
         r={23}
         stroke="currentColor"
-        strokeOpacity={0.25}
-        strokeWidth={1.5}
+        strokeOpacity={0.35}
+        strokeWidth={2}
         style={{ fill: 'var(--kys-surface, var(--color-background))' }}
       />
       <line
