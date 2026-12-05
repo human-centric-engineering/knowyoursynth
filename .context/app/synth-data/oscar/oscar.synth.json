@@ -1,0 +1,3255 @@
+{
+  "schema_version": "0.13.0",
+  "device": {
+    "id": "oxford-oscar",
+    "manufacturer": "Oxford Synthesiser Company",
+    "model": "OSCar",
+    "category": "programmable monophonic/duophonic synthesiser with arpeggiator and sequencer, 37-note keyboard, microprocessor controlled",
+    "based_on": "Original design by the Oxford Synthesiser Company, Oxford, England. MIDI was available built in at the factory or as a retrofit kit; MIDI units have 36 programmable voices and 1,500 sequence events.",
+    "sources": [
+      {
+        "id": "manual",
+        "title": "OSCar Operating Instructions (Oxford Synthesiser Company)",
+        "kind": "user_manual",
+        "file": "Oxford_Oscar_Service_Manual.pdf",
+        "pages": 70,
+        "note": "Scanned owner's manual with an OCR layer (Internet Archive), not a service manual despite the file name. Sections: introduction and specification, setting up, starting to play, control panel, trigger/gate/envelopes, voices, arpeggiator/duo/hold, sequencer, special waveforms, cassette, MIDI with implementation chart and SysEx data formats. No panel drawing. OCR misreads several figures; values here were checked against the page images."
+      }
+    ]
+  },
+  "architecture": {
+    "synthesis": "subtractive",
+    "synthesis_note": "Subtractive with digitally generated oscillators; adds five additive waveforms built from up to 24 harmonics and five fixed special waveforms.",
+    "signal_path": "digital",
+    "signal_path_note": "The manual calls the design 'virtually all digital', microprocessor based, with crystal-derived tuning and DCOs; it does not say whether the filters and VCA are analogue.",
+    "voices": 1,
+    "polyphony_mode": "monophonic with new-note priority; DUO assigns two keys to the two oscillators; sequence accompaniment plays the sequence on oscillator 2",
+    "poly_chain_max_units": null,
+    "patch_memory": true,
+    "patch_memory_note": "24 pre-set and 12 programmable voices (36 programmable on MIDI units); 5 programmable waveforms; 22 sequences sharing 580 events (1,500 on MIDI units). Battery-backed; cassette save/load.",
+    "semi_modular": false,
+    "panel_counts": {
+      "knobs": 29,
+      "rotary_switches": 8,
+      "buttons": 15,
+      "wheels": 2,
+      "keys": 37,
+      "led_display": "5-LED OCTAVE display plus BEAT lamp"
+    },
+    "panel_counts_note": "Counted from the control descriptions in section 4 (no panel drawing in the manual).",
+    "summary": "Two oscillators (triangle, saw, square, pulse, PWM or special waveforms) with OSC 2 octave shift, detune and semitone interval feed OSC BALANCE and NOISE BALANCE, then a programmable FILTER DRIVE into two 12 dB/oct filters whose cut-offs move together, set LP or HP (24 dB/oct at zero SEPARATION) or BP (one LP, one HP) with SEPARATION up to 4 octaves, tracking oscillator 1 or not. ENV 2 (with optional pre-attack delay) sweeps the filter; ENV 1 drives the VCA. The LFO (triangle, saw, square, random, or ENV 2 or keyboard routing) reaches pitch and filter by an INTRO-delayed path and, separately, by the MOD wheel. A TEMPO clock (or external trigger, divided) runs envelope repeats, the arpeggiator and the sequencer, with GATE TIME setting note length."
+  },
+  "modules": [
+    {
+      "id": "kbd",
+      "type": "manual_controller",
+      "name": "Keyboard",
+      "panel_section": "keyboard",
+      "description": "37 keys numbered -12 (bottom C) to 24 (top C) for special functions; new-note priority with pull-off response. With a function button held, keys select voices, transposes, sequences, waveforms and harmonics.",
+      "properties": {
+        "keys": 37,
+        "priority": "new note",
+        "key_numbers": [-12, 24]
+      },
+      "inputs": [],
+      "outputs": ["kbd.notes"]
+    },
+    {
+      "id": "perf",
+      "type": "manual_controller",
+      "name": "Performance wheels",
+      "panel_section": "WHEELS / left of keyboard",
+      "description": "Self-centring BEND and MOD wheels with dead spots; positions are not stored in voices.",
+      "inputs": ["perf.midi"],
+      "outputs": ["perf.bend", "perf.mod"]
+    },
+    {
+      "id": "clock",
+      "type": "gate_logic",
+      "name": "Tempo clock",
+      "panel_section": "ENVELOPES AND TRIGGERING [TEMPO, BEAT]",
+      "description": "Independent clock for envelope repeats, arpeggiator and sequence playback, about 1 beat per 4 s to 32 beats per s. TEMPO fully anticlockwise (EXT) replaces it with external trigger pulses; with TRIGGERING at EXT the TEMPO knob divides external pulses by 1, 2, 3, 4, 6, 8, 12 or 16. MIDI timing clock acts as external pulses.",
+      "properties": {
+        "rate_hz": [0.25, 32],
+        "bpm_equivalent": [15, 1920],
+        "ext_divide": [1, 2, 3, 4, 6, 8, 12, 16]
+      },
+      "inputs": ["clock.ext_in"],
+      "outputs": ["clock.out"]
+    },
+    {
+      "id": "arp",
+      "type": "arpeggiator",
+      "name": "Arpeggiator",
+      "panel_section": "FUNCTION [ARP] / SEQUENCE EDITING buttons",
+      "description": "Plays held (HANDS-ON) or memorised (MEMORY) notes up, down or up/down at TEMPO; does not itself retrigger the envelopes (use an RPT triggering mode). Disabled while a sequence runs.",
+      "properties": {
+        "directions": ["up", "down", "up/down"],
+        "modes": ["hands-on", "memory"]
+      },
+      "inputs": ["arp.in", "arp.clock"],
+      "outputs": ["arp.out"]
+    },
+    {
+      "id": "seq",
+      "type": "sequencer",
+      "name": "Sequencer",
+      "panel_section": "STORE AND RECALL [SEQ] / SEQUENCE EDITING",
+      "description": "22 sequences: 1-12 hold notes (normal, legato, tied), rests and repeats; 15-24 (chains) also hold voice changes and simple sequences. Up to 255 events each, 580 in total (1,500 on MIDI units). Single or looped playback at TEMPO with GATE TIME; immediate play of simple sequences.",
+      "properties": {
+        "sequences": 22,
+        "chains": 10,
+        "max_events_per_sequence": 255,
+        "total_events": 580,
+        "total_events_midi_units": 1500
+      },
+      "inputs": ["seq.clock", "seq.transport"],
+      "outputs": ["seq.notes"]
+    },
+    {
+      "id": "alloc",
+      "type": "voice_allocator",
+      "name": "Note assignment and voice memory",
+      "panel_section": "FUNCTION / STORE AND RECALL",
+      "description": "Routes keyboard, MIDI, arpeggiator or sequencer notes to the two oscillators (both together, or one key per oscillator in DUO), generates gate and trigger, applies HOLD, and holds the voice store/recall controls. In DUO with a running sequence, oscillator 2 plays the sequence through its own basic envelope.",
+      "inputs": ["alloc.kbd", "alloc.midi", "alloc.arp", "alloc.seq"],
+      "outputs": ["alloc.pitch1", "alloc.pitch2", "alloc.gate", "alloc.kbd_cv", "alloc.acc_gate"]
+    },
+    {
+      "id": "glide",
+      "type": "slew_limiter",
+      "name": "Glide",
+      "panel_section": "GLIDE",
+      "description": "Portamento on both oscillators: normal, auto (only while the last key is held) or glissando (semitone steps), each in rate or fixed-time form.",
+      "properties": {
+        "types": ["normal", "auto", "glissando", "fixed normal", "fixed auto", "fixed glissando"],
+        "time": "instant to 6 s per octave (types 1-3); instant to 1 s over any span (4-6)"
+      },
+      "inputs": ["glide.in1", "glide.in2"],
+      "outputs": ["glide.out1", "glide.out2"]
+    },
+    {
+      "id": "pitch",
+      "type": "pitch_control",
+      "name": "Pitch control",
+      "panel_section": "OCTAVE buttons / SEMITONE / FINE TUNE",
+      "description": "Octave (5 settings, 32' to 2'), TUNE/TRANSPOSE (both oscillators) and INTERVAL (oscillator 2) in semitones, FINE TUNE and pitch bend.",
+      "inputs": ["pitch.in1", "pitch.in2", "pitch.bend"],
+      "outputs": ["pitch.out1", "pitch.out2"]
+    },
+    {
+      "id": "osc1",
+      "type": "oscillator",
+      "name": "OSC 1",
+      "panel_section": "OSC1",
+      "description": "Digitally generated oscillator: triangle, sawtooth, square, variable pulse, PWM (own triangle LFO, rate following the note) or OFF; or a special pre-set or programmable waveform.",
+      "properties": {
+        "waveforms": ["triangle", "sawtooth", "square", "variable pulse", "PWM", "off"],
+        "special_waveforms": 10,
+        "pwm_lfo": "independent triangle LFO, rate depends on the note"
+      },
+      "inputs": ["osc1.pitch", "osc1.mod"],
+      "outputs": ["osc1.out"]
+    },
+    {
+      "id": "osc2",
+      "type": "oscillator",
+      "name": "OSC 2",
+      "panel_section": "OSC2",
+      "description": "As OSC 1, plus OCTAVE SHIFT (-2 to +3), DETUNE (±1 semitone) and INTERVAL; its switch can follow OSC 1's waveform. Plays the sequence during accompaniment.",
+      "properties": {
+        "waveforms": ["triangle", "sawtooth", "square", "variable pulse", "PWM", "same as OSC 1"],
+        "pwm_lfo": "independent triangle LFO, slightly different rate from OSC 1's"
+      },
+      "inputs": ["osc2.pitch", "osc2.mod"],
+      "outputs": ["osc2.out"]
+    },
+    {
+      "id": "noise",
+      "type": "noise",
+      "name": "Noise generator",
+      "panel_section": "MIX [NOISE BALANCE]",
+      "description": "Noise source balanced against the oscillator mix.",
+      "inputs": [],
+      "outputs": ["noise.out"]
+    },
+    {
+      "id": "mix",
+      "type": "mixer",
+      "name": "Mix",
+      "panel_section": "MIX",
+      "description": "OSC BALANCE (both full at centre, OSC 1 only at '1', OSC 2 only at '2') then NOISE BALANCE (both full at centre).",
+      "inputs": ["mix.osc1", "mix.osc2", "mix.noise"],
+      "outputs": ["mix.out"]
+    },
+    {
+      "id": "drive",
+      "type": "attenuator",
+      "name": "Filter drive",
+      "panel_section": "MIX [VOLUME + STORE]",
+      "description": "Programmable level into the filter, set with the VOLUME knob while STORE is held; power-up/panel voice sets about 2/3.",
+      "inputs": ["drive.in"],
+      "outputs": ["drive.out"]
+    },
+    {
+      "id": "vcf",
+      "type": "filter",
+      "name": "Dual filter",
+      "panel_section": "FILTER",
+      "description": "Two 12 dB/oct filters with linked cut-offs. LP or HP: both the same type, 24 dB/oct at zero SEPARATION, towards 12 dB/oct as separation rises. BP: one LP, one HP, SEPARATION sets bandwidth. Q gives two peaks when separated and self-oscillates near maximum. Tracks oscillator 1 except in the NO TRACK positions.",
+      "properties": {
+        "structure": "two 12 dB/oct filters",
+        "modes": ["lp", "bp", "hp"],
+        "slope_db_per_octave": "24 (LP/HP, no separation) to 12",
+        "cutoff_hz": [16, 16000],
+        "separation_octaves": [0, 4],
+        "self_oscillates": true
+      },
+      "inputs": ["vcf.in", "vcf.cutoff", "vcf.track"],
+      "outputs": ["vcf.out"]
+    },
+    {
+      "id": "vca",
+      "type": "vca",
+      "name": "VCA",
+      "panel_section": "ENVELOPES (volume)",
+      "description": "Output amplifier driven by ENV 1.",
+      "inputs": ["vca.in", "vca.cv"],
+      "outputs": ["vca.out"]
+    },
+    {
+      "id": "env1",
+      "type": "envelope",
+      "name": "ENV 1 (volume)",
+      "panel_section": "ENVELOPES AND TRIGGERING (upper)",
+      "description": "ADSR for the VCA. Linear attack <1 ms to >15 s; exponential decay and release <1 ms to >60 s.",
+      "properties": {
+        "stages": ["attack", "decay", "sustain", "release"],
+        "attack_s": [0.001, 15],
+        "decay_s": [0.001, 60],
+        "release_s": [0.001, 60]
+      },
+      "inputs": ["env1.trig"],
+      "outputs": ["env1.out"]
+    },
+    {
+      "id": "env2",
+      "type": "envelope",
+      "name": "ENV 2 (filter)",
+      "panel_section": "ENVELOPES AND TRIGGERING (lower)",
+      "description": "ADSR for the filter (and pitch via the LFO ENV routing). Exponential attack <1 ms to >60 s. With SUSTAIN at zero, RELEASE becomes a pre-attack DELAY of 0-1 s and the output always falls at the DECAY rate.",
+      "properties": {
+        "stages": ["attack", "decay", "sustain", "release (or delay)"],
+        "attack_s": [0.001, 60],
+        "delay_s": [0, 1]
+      },
+      "inputs": ["env2.trig"],
+      "outputs": ["env2.out"]
+    },
+    {
+      "id": "trigsel",
+      "type": "gate_logic",
+      "name": "Trigger selection",
+      "panel_section": "ENVELOPES AND TRIGGERING [TRIGGERING, GATE TIME]",
+      "description": "Chooses what triggers each envelope: keyboard (single or multiple), TEMPO clock repeats for ENV 1, ENV 2 or both, or external triggers. GATE TIME (30 ms-8 s) sets the gate length for clock-driven notes. Sends a 4 ms, +5 V pulse to TRIGGER OUT whenever ENV 1 is triggered.",
+      "properties": {
+        "gate_time_s": [0.03, 8]
+      },
+      "inputs": ["trigsel.key", "trigsel.clock"],
+      "outputs": ["trigsel.env1", "trigsel.env2", "trigsel.out"]
+    },
+    {
+      "id": "lfo",
+      "type": "lfo",
+      "name": "LFO",
+      "panel_section": "LFO",
+      "description": "Triangle, sawtooth, square (one direction only, for trills) or random (sample and hold of noise per cycle), 1 cycle per 30 s to 30 Hz; or routes ENV 2 or the keyboard CV instead.",
+      "properties": {
+        "rate_hz": [0.033, 30],
+        "waveforms": ["triangle", "sawtooth", "square", "envelope 2", "keyboard", "random"]
+      },
+      "inputs": ["lfo.env_in", "lfo.kbd_in"],
+      "outputs": ["lfo.out"]
+    },
+    {
+      "id": "intro",
+      "type": "modulation_bus",
+      "name": "INTRO-delayed modulation",
+      "panel_section": "LFO [INTRO, PITCH MOD, AMOUNT]",
+      "description": "Resets modulation to zero on each new note, then fades it in after the INTRO delay (0 to about 8 s); separate pitch (±7 semitone swing) and filter (full range) depths.",
+      "inputs": ["intro.in", "intro.reset"],
+      "outputs": ["intro.pitch", "intro.filter"]
+    },
+    {
+      "id": "modw",
+      "type": "modulation_bus",
+      "name": "MOD wheel routing",
+      "panel_section": "WHEELS [MOD PITCH AMOUNT, MOD FILTER AMOUNT]",
+      "description": "Independent LFO routing scaled by the MOD wheel, with programmable pitch (up to 7 semitone swing) and filter (full range) amounts; unaffected by INTRO.",
+      "inputs": ["modw.in", "modw.depth"],
+      "outputs": ["modw.pitch", "modw.filter"]
+    },
+    {
+      "id": "acc",
+      "type": "vca",
+      "name": "Accompaniment envelope",
+      "panel_section": "FUNCTION [DUO] with a running sequence",
+      "description": "Basic volume envelope that plays the sequence on oscillator 2 outside the main filter and envelopes; GATE TIME extends its sustain, OSC BALANCE sets sequence/accompaniment balance.",
+      "inputs": ["acc.in", "acc.cv"],
+      "outputs": ["acc.out"]
+    },
+    {
+      "id": "out",
+      "type": "output",
+      "name": "Output",
+      "panel_section": "MIX [VOLUME]",
+      "description": "VOLUME to the AUDIO socket (stereo socket carrying mono, for high-impedance headphones or an amplifier).",
+      "inputs": ["out.in"],
+      "outputs": ["out.main"]
+    },
+    {
+      "id": "midi",
+      "type": "midi_to_cv",
+      "name": "MIDI interface (option)",
+      "panel_section": "rear panel",
+      "description": "Factory or retrofit option: notes, MOD and BEND wheels, program changes, timing clock and start/stop, all notes off and mode messages, and SysEx transfer of waveforms, voices and sequences.",
+      "inputs": ["midi.in", "midi.tx"],
+      "outputs": [
+        "midi.out",
+        "midi.thru",
+        "midi.notes",
+        "midi.wheels",
+        "midi.clock",
+        "midi.transport"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "id": "pitch.octave_down",
+      "module": "pitch",
+      "label": "OCTAVE DOWN",
+      "kind": "boolean",
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Lowers the octave setting one step."
+    },
+    {
+      "id": "pitch.octave_up",
+      "module": "pitch",
+      "label": "OCTAVE UP",
+      "kind": "boolean",
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Raises the octave setting one step."
+    },
+    {
+      "id": "pitch.octave",
+      "module": "pitch",
+      "label": "Octave setting",
+      "kind": "enum",
+      "values": [
+        {
+          "value": "32ft",
+          "label": "LED 1"
+        },
+        {
+          "value": "16ft",
+          "label": "LED 2"
+        },
+        {
+          "value": "8ft",
+          "label": "LED 3 (centre)"
+        },
+        {
+          "value": "4ft",
+          "label": "LED 4"
+        },
+        {
+          "value": "2ft",
+          "label": "LED 5"
+        }
+      ],
+      "default": "8ft",
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "OCTAVE DOWN / UP"
+        },
+        {
+          "type": "sysex",
+          "note": "voice program data (type 2), MIDI units"
+        }
+      ],
+      "function": "Oscillator register, shown on the OCTAVE display; set by the OCTAVE buttons."
+    },
+    {
+      "id": "pitch.fine_tune",
+      "module": "pitch",
+      "label": "FINE TUNE",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "centre '0' with a small dead band; stored as 0-255"
+      },
+      "physical": {
+        "min": -1,
+        "max": 1,
+        "unit": "semitone"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Tunes both oscillators up to 1 semitone either way; not stored."
+    },
+    {
+      "id": "pitch.tune_transpose",
+      "module": "pitch",
+      "label": "TUNE/TRANSPOSE",
+      "kind": "integer",
+      "range": {
+        "min": -7,
+        "max": 7
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "hold TUNE/TRANSPOSE and press a key -7 to 7",
+          "when": "any_time"
+        },
+        {
+          "type": "sysex",
+          "note": "voice program data (type 2), MIDI units"
+        }
+      ],
+      "function": "Transposes both oscillators -7 to +7 semitones (key 0 = A440 with FINE TUNE centred); press and release alone to reset."
+    },
+    {
+      "id": "pitch.interval",
+      "module": "pitch",
+      "label": "INTERVAL",
+      "kind": "integer",
+      "range": {
+        "min": -7,
+        "max": 7
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "hold INTERVAL and press a key -7 to 7",
+          "when": "any_time"
+        },
+        {
+          "type": "sysex",
+          "note": "voice program data (type 2), MIDI units"
+        }
+      ],
+      "function": "Transposes oscillator 2 -7 to +7 semitones; acts as SEQUENCE TRANSPOSE during accompaniment; press and release alone to reset."
+    },
+    {
+      "id": "perf.bend",
+      "module": "perf",
+      "label": "BEND wheel",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "centre '0' with a small dead band; stored as 0-255"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "wheel"
+        }
+      ],
+      "function": "Bends both oscillators by up to BEND AMOUNT; self-centring; not stored."
+    },
+    {
+      "id": "perf.mod",
+      "module": "perf",
+      "label": "MOD wheel",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "centre '0' with a small dead band; stored as 0-255"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "wheel"
+        }
+      ],
+      "function": "Scales the wheel-routed LFO modulation either way; self-centring; not stored."
+    },
+    {
+      "id": "perf.bend_amount",
+      "module": "perf",
+      "label": "BEND AMOUNT",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0 = fully anticlockwise, 10 = fully clockwise (manual p.4.1); stored as 0-255"
+      },
+      "physical": {
+        "min": 0,
+        "max": 14,
+        "unit": "semitone"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "sysex",
+          "note": "voice program data (type 2), MIDI units"
+        }
+      ],
+      "function": "Bend range from zero to about 14 semitones up or down."
+    },
+    {
+      "id": "perf.space",
+      "module": "perf",
+      "label": "SPACE",
+      "kind": "boolean",
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Enters rests in sequence editing; adds notes in arpeggiator MEMORY mode; otherwise triggers the envelopes. With MIDI: held, shows and sets MIDI options; pressed alone, all notes off."
+    },
+    {
+      "id": "osc1.wave",
+      "module": "osc1",
+      "label": "OSC1 WAVEFORM",
+      "kind": "enum",
+      "values": [
+        {
+          "value": "triangle"
+        },
+        {
+          "value": "sawtooth"
+        },
+        {
+          "value": "square"
+        },
+        {
+          "value": "pulse"
+        },
+        {
+          "value": "pwm"
+        },
+        {
+          "value": "off",
+          "meaning": "oscillator 1 off"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "rotary_switch"
+        },
+        {
+          "type": "sysex",
+          "note": "voice program data (type 2), MIDI units"
+        }
+      ],
+      "function": "Standard waveform for oscillator 1."
+    },
+    {
+      "id": "osc2.wave",
+      "module": "osc2",
+      "label": "OSC2 WAVEFORM",
+      "kind": "enum",
+      "values": [
+        {
+          "value": "triangle"
+        },
+        {
+          "value": "sawtooth"
+        },
+        {
+          "value": "square"
+        },
+        {
+          "value": "pulse"
+        },
+        {
+          "value": "pwm"
+        },
+        {
+          "value": "osc1",
+          "label": "OSC1",
+          "meaning": "same waveform as oscillator 1"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "rotary_switch"
+        },
+        {
+          "type": "sysex",
+          "note": "voice program data (type 2), MIDI units"
+        }
+      ],
+      "function": "Standard waveform for oscillator 2."
+    },
+    {
+      "id": "osc.pw",
+      "module": "osc1",
+      "label": "PW",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0 = fully anticlockwise, 10 = fully clockwise (manual p.4.1); stored as 0-255"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "sysex",
+          "note": "voice program data (type 2), MIDI units"
+        }
+      ],
+      "function": "Shared by both oscillators. PULSE: width from 50 % (CCW) to very narrow (CW). PWM: depth of modulation about 50 %.",
+      "note": "One control serves whichever oscillator is set to pulse or PWM."
+    },
+    {
+      "id": "osc2.octave_shift",
+      "module": "osc2",
+      "label": "OCTAVE SHIFT",
+      "kind": "integer",
+      "range": {
+        "min": -2,
+        "max": 3
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "rotary_switch"
+        },
+        {
+          "type": "sysex",
+          "note": "voice program data (type 2), MIDI units"
+        }
+      ],
+      "function": "Oscillator 2 octave relative to oscillator 1 (+3 unmarked); during accompaniment an independent octave control (0 = 8')."
+    },
+    {
+      "id": "osc2.detune",
+      "module": "osc2",
+      "label": "DETUNE",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "centre '0' with a small dead band; stored as 0-255"
+      },
+      "physical": {
+        "min": -1,
+        "max": 1,
+        "unit": "semitone"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "sysex",
+          "note": "voice program data (type 2), MIDI units"
+        }
+      ],
+      "function": "Oscillator 2 fine offset up to 1 semitone either way, with a centre dead band."
+    },
+    {
+      "id": "osc1.special",
+      "module": "osc1",
+      "label": "WAVEFORMS OSC 1",
+      "kind": "enum",
+      "values": [
+        {
+          "value": "switch",
+          "meaning": "WAVEFORM switch setting"
+        },
+        {
+          "value": "full_organ",
+          "label": "-3",
+          "meaning": "square waves in 6 octaves"
+        },
+        {
+          "value": "harpsichord",
+          "label": "-4",
+          "meaning": "sawtooth plus high-frequency components"
+        },
+        {
+          "value": "strong_lead",
+          "label": "-5",
+          "meaning": "complex percussive pulse"
+        },
+        {
+          "value": "double_pulse",
+          "label": "-6",
+          "meaning": "slightly ringing"
+        },
+        {
+          "value": "triple_pulse",
+          "label": "-7",
+          "meaning": "exaggerated double pulse"
+        },
+        {
+          "value": "prog_-8",
+          "label": "-8",
+          "meaning": "programmable additive waveform"
+        },
+        {
+          "value": "prog_-9",
+          "label": "-9",
+          "meaning": "programmable additive waveform"
+        },
+        {
+          "value": "prog_-10",
+          "label": "-10",
+          "meaning": "programmable additive waveform"
+        },
+        {
+          "value": "prog_-11",
+          "label": "-11",
+          "meaning": "programmable additive waveform"
+        },
+        {
+          "value": "prog_-12",
+          "label": "-12",
+          "meaning": "programmable additive waveform"
+        },
+        {
+          "value": "edit",
+          "label": "0",
+          "meaning": "waveform edit mode"
+        }
+      ],
+      "default": "switch",
+      "memory": "patch",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "hold WAVEFORMS OSC 1 (or both buttons) and press a key -3 to -12, or 0 for edit",
+          "when": "any_time"
+        },
+        {
+          "type": "sysex",
+          "note": "voice program data (type 2), MIDI units"
+        }
+      ],
+      "function": "Special waveform for oscillator 1: pre-set (-3 to -7), programmable (-8 to -12) or edit mode (0); turning the WAVEFORM switch returns to it."
+    },
+    {
+      "id": "osc2.special",
+      "module": "osc2",
+      "label": "WAVEFORMS OSC 2",
+      "kind": "enum",
+      "values": [
+        {
+          "value": "switch",
+          "meaning": "WAVEFORM switch setting"
+        },
+        {
+          "value": "full_organ",
+          "label": "-3",
+          "meaning": "square waves in 6 octaves"
+        },
+        {
+          "value": "harpsichord",
+          "label": "-4",
+          "meaning": "sawtooth plus high-frequency components"
+        },
+        {
+          "value": "strong_lead",
+          "label": "-5",
+          "meaning": "complex percussive pulse"
+        },
+        {
+          "value": "double_pulse",
+          "label": "-6",
+          "meaning": "slightly ringing"
+        },
+        {
+          "value": "triple_pulse",
+          "label": "-7",
+          "meaning": "exaggerated double pulse"
+        },
+        {
+          "value": "prog_-8",
+          "label": "-8",
+          "meaning": "programmable additive waveform"
+        },
+        {
+          "value": "prog_-9",
+          "label": "-9",
+          "meaning": "programmable additive waveform"
+        },
+        {
+          "value": "prog_-10",
+          "label": "-10",
+          "meaning": "programmable additive waveform"
+        },
+        {
+          "value": "prog_-11",
+          "label": "-11",
+          "meaning": "programmable additive waveform"
+        },
+        {
+          "value": "prog_-12",
+          "label": "-12",
+          "meaning": "programmable additive waveform"
+        },
+        {
+          "value": "edit",
+          "label": "0",
+          "meaning": "waveform edit mode"
+        }
+      ],
+      "default": "switch",
+      "memory": "patch",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "hold WAVEFORMS OSC 2 (or both buttons) and press a key -3 to -12, or 0 for edit",
+          "when": "any_time"
+        },
+        {
+          "type": "sysex",
+          "note": "voice program data (type 2), MIDI units"
+        }
+      ],
+      "function": "Special waveform for oscillator 2: pre-set (-3 to -7), programmable (-8 to -12) or edit mode (0); turning the WAVEFORM switch returns to it."
+    },
+    {
+      "id": "wave.harmonics",
+      "module": "osc1",
+      "label": "Harmonic levels (waveform edit)",
+      "kind": "integer",
+      "range": {
+        "min": 0,
+        "max": 24,
+        "note": "per harmonic n: 0 to n insertions; stored as 0-255 per harmonic"
+      },
+      "memory": "global",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "in waveform edit mode, hold INS (OSC 1) or DEL (OSC 2) and press a key 1-24",
+          "when": "any_time"
+        },
+        {
+          "type": "sysex",
+          "note": "harmonic tables (type 1), MIDI units"
+        }
+      ],
+      "function": "Builds the edit waveform from harmonics 1-24: each INS adds one step (1/n of the fundamental), up to n steps; DEL removes; both buttons alone clear. Store with STORE + OSC button + key -8 to -12."
+    },
+    {
+      "id": "glide.type",
+      "module": "glide",
+      "label": "GLIDE TYPE",
+      "kind": "enum",
+      "values": [
+        {
+          "value": "n",
+          "label": "N",
+          "meaning": "normal portamento"
+        },
+        {
+          "value": "auto",
+          "label": "AUTO",
+          "meaning": "only while the last key is held"
+        },
+        {
+          "value": "gliss",
+          "label": "GLISS",
+          "meaning": "semitone steps"
+        },
+        {
+          "value": "fix_n",
+          "label": "FIX N"
+        },
+        {
+          "value": "fix_a",
+          "label": "FIX A"
+        },
+        {
+          "value": "fix_g",
+          "label": "FIX G"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "rotary_switch"
+        },
+        {
+          "type": "sysex",
+          "note": "voice program data (type 2), MIDI units"
+        }
+      ],
+      "function": "Glide behaviour."
+    },
+    {
+      "id": "glide.time",
+      "module": "glide",
+      "label": "TIME",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0 = fully anticlockwise, 10 = fully clockwise (manual p.4.1); stored as 0-255"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "sysex",
+          "note": "voice program data (type 2), MIDI units"
+        }
+      ],
+      "function": "Glide time: instant to 6 s per octave (N, AUTO, GLISS) or instant to 1 s over any span (FIX)."
+    },
+    {
+      "id": "mix.osc_balance",
+      "module": "mix",
+      "label": "OSC BALANCE",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "balance; centre '=' = both at full level; stored as 0-255"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "sysex",
+          "note": "voice program data (type 2), MIDI units"
+        }
+      ],
+      "function": "OSC 1 only ('1') to OSC 2 only ('2'), both full at centre; sequence/accompaniment balance in DUO accompaniment."
+    },
+    {
+      "id": "mix.noise_balance",
+      "module": "mix",
+      "label": "NOISE BALANCE",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "balance; centre '=' = both at full level; stored as 0-255"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "sysex",
+          "note": "voice program data (type 2), MIDI units"
+        }
+      ],
+      "function": "Oscillators only ('OSC') to noise only ('NOISE'), both full at centre."
+    },
+    {
+      "id": "mix.filter_drive",
+      "module": "drive",
+      "label": "FILTER DRIVE",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0 = fully anticlockwise, 10 = fully clockwise (manual p.4.1); stored as 0-255"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "hold STORE and turn VOLUME",
+          "when": "any_time"
+        },
+        {
+          "type": "sysex",
+          "note": "voice program data (type 2), MIDI units"
+        }
+      ],
+      "function": "Level into the filter; set by holding STORE and turning VOLUME (edit-find applies). Stored per voice.",
+      "note": "Panel voice default about 2/3 (start of the thickened line)."
+    },
+    {
+      "id": "out.volume",
+      "module": "out",
+      "label": "VOLUME",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0 = fully anticlockwise, 10 = fully clockwise (manual p.4.1); stored as 0-255"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Output level; not stored. Also sets FILTER DRIVE while STORE is held."
+    },
+    {
+      "id": "lfo.wave",
+      "module": "lfo",
+      "label": "LFO WAVEFORM",
+      "kind": "enum",
+      "values": [
+        {
+          "value": "triangle"
+        },
+        {
+          "value": "sawtooth"
+        },
+        {
+          "value": "square",
+          "meaning": "one direction only"
+        },
+        {
+          "value": "env",
+          "label": "ENV",
+          "meaning": "filter envelope"
+        },
+        {
+          "value": "kbd",
+          "label": "KBD",
+          "meaning": "keyboard control voltage"
+        },
+        {
+          "value": "random",
+          "label": "R",
+          "meaning": "sample and hold of noise per cycle"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "rotary_switch"
+        },
+        {
+          "type": "sysex",
+          "note": "voice program data (type 2), MIDI units"
+        }
+      ],
+      "function": "LFO shape or routing."
+    },
+    {
+      "id": "lfo.rate",
+      "module": "lfo",
+      "label": "RATE",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0 = fully anticlockwise, 10 = fully clockwise (manual p.4.1); stored as 0-255"
+      },
+      "physical": {
+        "min": 0.033,
+        "max": 30,
+        "unit": "Hz"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "sysex",
+          "note": "voice program data (type 2), MIDI units"
+        }
+      ],
+      "function": "1 cycle per 30 s to 30 Hz."
+    },
+    {
+      "id": "intro.delay",
+      "module": "intro",
+      "label": "INTRO",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0 = fully anticlockwise, 10 = fully clockwise (manual p.4.1); stored as 0-255"
+      },
+      "physical": {
+        "min": 0,
+        "max": 8,
+        "unit": "s"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "sysex",
+          "note": "voice program data (type 2), MIDI units"
+        }
+      ],
+      "function": "Delay (and fade-in) before INTRO-routed modulation returns after each new note, 0 to about 8 s."
+    },
+    {
+      "id": "intro.pitch_mod",
+      "module": "intro",
+      "label": "PITCH MOD",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "centre '0' with a small dead band; stored as 0-255"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "sysex",
+          "note": "voice program data (type 2), MIDI units"
+        }
+      ],
+      "function": "LFO pitch depth, up to a 7 semitone swing, positive or negative."
+    },
+    {
+      "id": "intro.filter_amount",
+      "module": "intro",
+      "label": "AMOUNT (filter)",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "centre '0' with a small dead band; stored as 0-255"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "sysex",
+          "note": "voice program data (type 2), MIDI units"
+        }
+      ],
+      "function": "LFO cut-off depth up to the full filter range, positive or negative."
+    },
+    {
+      "id": "modw.pitch_amount",
+      "module": "modw",
+      "label": "MOD PITCH AMOUNT",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0 = fully anticlockwise, 10 = fully clockwise (manual p.4.1); stored as 0-255"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "sysex",
+          "note": "voice program data (type 2), MIDI units"
+        }
+      ],
+      "function": "MOD wheel pitch depth, zero to a 7 semitone swing."
+    },
+    {
+      "id": "modw.filter_amount",
+      "module": "modw",
+      "label": "MOD FILTER AMOUNT",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0 = fully anticlockwise, 10 = fully clockwise (manual p.4.1); stored as 0-255"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "sysex",
+          "note": "voice program data (type 2), MIDI units"
+        }
+      ],
+      "function": "MOD wheel cut-off depth, zero to the full filter range."
+    },
+    {
+      "id": "vcf.type",
+      "module": "vcf",
+      "label": "FILTER TYPE",
+      "kind": "enum",
+      "values": [
+        {
+          "value": "lp",
+          "label": "LP"
+        },
+        {
+          "value": "bp",
+          "label": "BP"
+        },
+        {
+          "value": "hp",
+          "label": "HP"
+        },
+        {
+          "value": "lp_nt",
+          "label": "LP NO TRACK"
+        },
+        {
+          "value": "bp_nt",
+          "label": "BP NO TRACK"
+        },
+        {
+          "value": "hp_nt",
+          "label": "HP NO TRACK"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "rotary_switch"
+        },
+        {
+          "type": "sysex",
+          "note": "voice program data (type 2), MIDI units"
+        }
+      ],
+      "function": "Filter configuration and tracking.",
+      "note": "BP is the second position (p.3.3); HP third and the NO TRACK group's order follow by inference."
+    },
+    {
+      "id": "vcf.separation",
+      "module": "vcf",
+      "label": "SEPARATION",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0 = fully anticlockwise, 10 = fully clockwise (manual p.4.1); stored as 0-255"
+      },
+      "physical": {
+        "min": 0,
+        "max": 4,
+        "unit": "octave"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "sysex",
+          "note": "voice program data (type 2), MIDI units"
+        }
+      ],
+      "function": "Distance between the two cut-offs, 0 to about 4 octaves."
+    },
+    {
+      "id": "vcf.frequency",
+      "module": "vcf",
+      "label": "FREQUENCY",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0 = fully anticlockwise, 10 = fully clockwise (manual p.4.1); stored as 0-255"
+      },
+      "physical": {
+        "min": 16,
+        "max": 16000,
+        "unit": "Hz"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "sysex",
+          "note": "voice program data (type 2), MIDI units"
+        }
+      ],
+      "function": "Cut-off, less than 16 Hz to over 16 kHz."
+    },
+    {
+      "id": "vcf.q",
+      "module": "vcf",
+      "label": "Q",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0 = fully anticlockwise, 10 = fully clockwise (manual p.4.1); stored as 0-255"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "sysex",
+          "note": "voice program data (type 2), MIDI units"
+        }
+      ],
+      "function": "Resonance on both filters; self-oscillates near maximum."
+    },
+    {
+      "id": "vcf.env_amount",
+      "module": "vcf",
+      "label": "AMOUNT (envelope)",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "centre '0' with a small dead band; stored as 0-255"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "sysex",
+          "note": "voice program data (type 2), MIDI units"
+        }
+      ],
+      "function": "ENV 2 depth on cut-off, either direction, full range; centre dead band."
+    },
+    {
+      "id": "env1.attack",
+      "module": "env1",
+      "label": "ATTACK",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0 = fully anticlockwise, 10 = fully clockwise (manual p.4.1); stored as 0-255"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "sysex",
+          "note": "voice program data (type 2), MIDI units"
+        }
+      ],
+      "function": "Attack, linear, <1 ms to >15 s."
+    },
+    {
+      "id": "env1.decay",
+      "module": "env1",
+      "label": "DECAY",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0 = fully anticlockwise, 10 = fully clockwise (manual p.4.1); stored as 0-255"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "sysex",
+          "note": "voice program data (type 2), MIDI units"
+        }
+      ],
+      "function": "Decay to sustain, <1 ms to >60 s for the full change."
+    },
+    {
+      "id": "env1.sustain",
+      "module": "env1",
+      "label": "SUSTAIN LEVEL",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0 = fully anticlockwise, 10 = fully clockwise (manual p.4.1); stored as 0-255"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "sysex",
+          "note": "voice program data (type 2), MIDI units"
+        }
+      ],
+      "function": "Level held while the gate is on."
+    },
+    {
+      "id": "env1.release",
+      "module": "env1",
+      "label": "RELEASE",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0 = fully anticlockwise, 10 = fully clockwise (manual p.4.1); stored as 0-255"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "sysex",
+          "note": "voice program data (type 2), MIDI units"
+        }
+      ],
+      "function": "Release after the gate, <1 ms to >60 s."
+    },
+    {
+      "id": "env2.attack",
+      "module": "env2",
+      "label": "ATTACK",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0 = fully anticlockwise, 10 = fully clockwise (manual p.4.1); stored as 0-255"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "sysex",
+          "note": "voice program data (type 2), MIDI units"
+        }
+      ],
+      "function": "Attack, exponential, <1 ms to >60 s."
+    },
+    {
+      "id": "env2.decay",
+      "module": "env2",
+      "label": "DECAY",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0 = fully anticlockwise, 10 = fully clockwise (manual p.4.1); stored as 0-255"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "sysex",
+          "note": "voice program data (type 2), MIDI units"
+        }
+      ],
+      "function": "Decay to sustain, <1 ms to >60 s for the full change."
+    },
+    {
+      "id": "env2.sustain",
+      "module": "env2",
+      "label": "SUSTAIN LEVEL",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0 = fully anticlockwise, 10 = fully clockwise (manual p.4.1); stored as 0-255"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "sysex",
+          "note": "voice program data (type 2), MIDI units"
+        }
+      ],
+      "function": "Level held while the gate is on. At zero, RELEASE becomes a pre-attack DELAY."
+    },
+    {
+      "id": "env2.release",
+      "module": "env2",
+      "label": "RELEASE",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0 = fully anticlockwise, 10 = fully clockwise (manual p.4.1); stored as 0-255"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "sysex",
+          "note": "voice program data (type 2), MIDI units"
+        }
+      ],
+      "function": "Release after the gate, <1 ms to >60 s. With SUSTAIN at zero: delay 0-1 s."
+    },
+    {
+      "id": "trigsel.mode",
+      "module": "trigsel",
+      "label": "TRIGGERING",
+      "kind": "enum",
+      "values": [
+        {
+          "value": "sg",
+          "label": "SG",
+          "meaning": "single: only when no other key is down"
+        },
+        {
+          "value": "mult",
+          "label": "MULT",
+          "meaning": "every new key"
+        },
+        {
+          "value": "rpt1",
+          "label": "RPT 1",
+          "meaning": "ENV 1 on each TEMPO beat while a key is held"
+        },
+        {
+          "value": "rpt2",
+          "label": "RPT 2",
+          "meaning": "ENV 2 on each beat, unconditionally"
+        },
+        {
+          "value": "rpt12",
+          "label": "RPT 1&2",
+          "meaning": "both on each beat"
+        },
+        {
+          "value": "ext",
+          "label": "EXT",
+          "meaning": "both from divided external triggers"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "rotary_switch"
+        },
+        {
+          "type": "sysex",
+          "note": "voice program data (type 2), MIDI units"
+        }
+      ],
+      "function": "Envelope triggering. Recalled from a voice only when the switch is at SG or MULT; other positions override the voice."
+    },
+    {
+      "id": "clock.tempo",
+      "module": "clock",
+      "label": "TEMPO",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0 = fully anticlockwise, 10 = fully clockwise (manual p.4.1); stored as 0-255"
+      },
+      "physical": {
+        "min": 0.25,
+        "max": 32,
+        "unit": "Hz"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Clock rate, about 1 beat per 4 s to 32 beats per s; fully anticlockwise (EXT) uses external triggers. Not stored."
+    },
+    {
+      "id": "clock.ext_divide",
+      "module": "clock",
+      "label": "EXTERNAL TRIGGER DIVIDE",
+      "kind": "enum",
+      "values": [
+        {
+          "value": "1"
+        },
+        {
+          "value": "2"
+        },
+        {
+          "value": "3"
+        },
+        {
+          "value": "4"
+        },
+        {
+          "value": "6"
+        },
+        {
+          "value": "8"
+        },
+        {
+          "value": "12"
+        },
+        {
+          "value": "16"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "With TRIGGERING at EXT, the TEMPO knob selects a divider in eight equal zones; SEQ press-and-release resets it.",
+      "note": "Same physical knob as TEMPO."
+    },
+    {
+      "id": "trigsel.gate_time",
+      "module": "trigsel",
+      "label": "GATE TIME",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unmarked; 0 = fully anticlockwise, 10 = fully clockwise (manual p.4.1); stored as 0-255"
+      },
+      "physical": {
+        "min": 0.03,
+        "max": 8,
+        "unit": "s"
+      },
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "sysex",
+          "note": "voice program data (type 2), MIDI units"
+        }
+      ],
+      "function": "Simulated key-down time for envelope repeats and sequence playback, 30 ms to 8 s."
+    },
+    {
+      "id": "alloc.function",
+      "module": "alloc",
+      "label": "FUNCTION",
+      "kind": "enum",
+      "values": [
+        {
+          "value": "norm",
+          "label": "NORM"
+        },
+        {
+          "value": "arp",
+          "label": "ARP"
+        },
+        {
+          "value": "duo",
+          "label": "DUO"
+        },
+        {
+          "value": "n_hold",
+          "label": "N HOLD"
+        },
+        {
+          "value": "a_hold",
+          "label": "A HOLD"
+        },
+        {
+          "value": "d_hold",
+          "label": "D HOLD"
+        }
+      ],
+      "memory": "patch",
+      "access": [
+        {
+          "type": "panel",
+          "control": "rotary_switch"
+        },
+        {
+          "type": "sysex",
+          "note": "voice program data (type 2), MIDI units"
+        }
+      ],
+      "function": "Playing mode. Recalled from a voice only at NORM; other positions override the voice."
+    },
+    {
+      "id": "arp.direction",
+      "module": "arp",
+      "label": "Arpeggiator direction",
+      "kind": "enum",
+      "values": [
+        {
+          "value": "down"
+        },
+        {
+          "value": "up"
+        },
+        {
+          "value": "updown"
+        }
+      ],
+      "default": "updown",
+      "memory": "patch",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "arpeggiator running: <-STEP (down), STEP-> (up), both (up/down)",
+          "when": "any_time"
+        },
+        {
+          "type": "sysex",
+          "note": "voice program data (type 2), MIDI units"
+        }
+      ],
+      "function": "Set with the STEP buttons while the arpeggiator runs (hold a key so the sequencer does not start)."
+    },
+    {
+      "id": "arp.mode",
+      "module": "arp",
+      "label": "Arpeggiator mode",
+      "kind": "enum",
+      "values": [
+        {
+          "value": "hands_on"
+        },
+        {
+          "value": "memory"
+        }
+      ],
+      "default": "hands_on",
+      "memory": "patch",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "arpeggiator running: DELETE (hands-on) or INSERT (memory)",
+          "when": "any_time"
+        },
+        {
+          "type": "sysex",
+          "note": "voice program data (type 2), MIDI units"
+        }
+      ],
+      "function": "HANDS-ON plays held keys; MEMORY keeps added notes until the next new set is keyed in."
+    },
+    {
+      "id": "alloc.voice",
+      "module": "alloc",
+      "label": "Voice select",
+      "kind": "enum",
+      "values": [
+        {
+          "value": "0",
+          "meaning": "PANEL voice with set-up"
+        },
+        {
+          "value": "panel",
+          "meaning": "(PANEL): press and release VOICE"
+        },
+        {
+          "value": "1",
+          "meaning": "pre-set voice"
+        },
+        {
+          "value": "2",
+          "meaning": "pre-set voice"
+        },
+        {
+          "value": "3",
+          "meaning": "pre-set voice"
+        },
+        {
+          "value": "4",
+          "meaning": "pre-set voice"
+        },
+        {
+          "value": "5",
+          "meaning": "pre-set voice"
+        },
+        {
+          "value": "6",
+          "meaning": "pre-set voice"
+        },
+        {
+          "value": "7",
+          "meaning": "pre-set voice"
+        },
+        {
+          "value": "8",
+          "meaning": "pre-set voice"
+        },
+        {
+          "value": "9",
+          "meaning": "pre-set voice"
+        },
+        {
+          "value": "10",
+          "meaning": "pre-set voice"
+        },
+        {
+          "value": "11",
+          "meaning": "pre-set voice"
+        },
+        {
+          "value": "12",
+          "meaning": "pre-set voice"
+        },
+        {
+          "value": "13",
+          "meaning": "pre-set voice"
+        },
+        {
+          "value": "14",
+          "meaning": "pre-set voice"
+        },
+        {
+          "value": "15",
+          "meaning": "pre-set voice"
+        },
+        {
+          "value": "16",
+          "meaning": "pre-set voice"
+        },
+        {
+          "value": "17",
+          "meaning": "pre-set voice"
+        },
+        {
+          "value": "18",
+          "meaning": "pre-set voice"
+        },
+        {
+          "value": "19",
+          "meaning": "pre-set voice"
+        },
+        {
+          "value": "20",
+          "meaning": "pre-set voice"
+        },
+        {
+          "value": "21",
+          "meaning": "pre-set voice"
+        },
+        {
+          "value": "22",
+          "meaning": "pre-set voice"
+        },
+        {
+          "value": "23",
+          "meaning": "pre-set voice"
+        },
+        {
+          "value": "24",
+          "meaning": "pre-set voice"
+        },
+        {
+          "value": "-1",
+          "meaning": "programmable voice"
+        },
+        {
+          "value": "-2",
+          "meaning": "programmable voice"
+        },
+        {
+          "value": "-3",
+          "meaning": "programmable voice"
+        },
+        {
+          "value": "-4",
+          "meaning": "programmable voice"
+        },
+        {
+          "value": "-5",
+          "meaning": "programmable voice"
+        },
+        {
+          "value": "-6",
+          "meaning": "programmable voice"
+        },
+        {
+          "value": "-7",
+          "meaning": "programmable voice"
+        },
+        {
+          "value": "-8",
+          "meaning": "programmable voice"
+        },
+        {
+          "value": "-9",
+          "meaning": "programmable voice"
+        },
+        {
+          "value": "-10",
+          "meaning": "programmable voice"
+        },
+        {
+          "value": "-11",
+          "meaning": "programmable voice"
+        },
+        {
+          "value": "-12",
+          "meaning": "programmable voice"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "hold VOICE and press a key",
+          "when": "any_time"
+        }
+      ],
+      "function": "Selects the panel voice (0, with reset of octave, transposes, filter drive, arpeggiator mode and waveforms), (PANEL) without reset, pre-sets 1-24 or programmable -1 to -12.",
+      "note": "On MIDI units all 36 voices are user-programmable."
+    },
+    {
+      "id": "alloc.voice_button",
+      "module": "alloc",
+      "label": "VOICE",
+      "kind": "boolean",
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Selects voices with the keyboard; used with STORE to store; enters voice changes in chains."
+    },
+    {
+      "id": "alloc.store",
+      "module": "alloc",
+      "label": "STORE",
+      "kind": "boolean",
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "With VOICE (+ key -1 to -12) stores a voice; with SEQ starts a sequence edit; with an OSC button stores a waveform; held while turning VOLUME sets FILTER DRIVE."
+    },
+    {
+      "id": "seq.button",
+      "module": "seq",
+      "label": "SEQ",
+      "kind": "boolean",
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Selects (+ key 1-12 or 15-24) or plays immediately (+ key -1 to -12) sequences; alone, RESET to the start (also resets the external divider)."
+    },
+    {
+      "id": "seq.repeat_event",
+      "module": "seq",
+      "label": "REPEAT EVENT",
+      "kind": "boolean",
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "In editing, with key 1-24 repeats the previous event up to that total; alone, jumps to the end."
+    },
+    {
+      "id": "seq.insert",
+      "module": "seq",
+      "label": "INSERT",
+      "kind": "boolean",
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Inserts the next entry before the current event; with DELETE clears the sequence; arpeggiator MEMORY mode; cassette 'ready'."
+    },
+    {
+      "id": "seq.delete",
+      "module": "seq",
+      "label": "DELETE",
+      "kind": "boolean",
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Deletes the current event; arpeggiator HANDS-ON mode; cassette 'cancel'."
+    },
+    {
+      "id": "seq.step_back",
+      "module": "seq",
+      "label": "<-STEP",
+      "kind": "boolean",
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Steps back in editing; SINGLE/STOP in playback; arpeggiator down; cassette LOAD."
+    },
+    {
+      "id": "seq.step_fwd",
+      "module": "seq",
+      "label": "STEP->",
+      "kind": "boolean",
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Steps forward in editing; START/REPEAT in playback; arpeggiator up; cassette SAVE. Both STEP buttons end an edit."
+    },
+    {
+      "id": "midi.wheels",
+      "module": "midi",
+      "label": "Performance wheels",
+      "kind": "boolean",
+      "default": true,
+      "memory": "none",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "hold SPACE and press key -11",
+          "when": "any_time"
+        }
+      ],
+      "function": "Transmit and receive BEND and MOD wheel positions.",
+      "note": "MIDI units only; resets to the default at power-up."
+    },
+    {
+      "id": "midi.program_change",
+      "module": "midi",
+      "label": "Program changes",
+      "kind": "boolean",
+      "default": false,
+      "memory": "none",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "hold SPACE and press key -9",
+          "when": "any_time"
+        }
+      ],
+      "function": "Transmit and receive voice changes as programs 0-35 (-1 to -12, then 1 to 24).",
+      "note": "MIDI units only; resets to the default at power-up."
+    },
+    {
+      "id": "midi.key_onoff",
+      "module": "midi",
+      "label": "Key on/off",
+      "kind": "boolean",
+      "default": true,
+      "memory": "none",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "hold SPACE and press key -6",
+          "when": "any_time"
+        }
+      ],
+      "function": "Transmit and receive notes.",
+      "note": "MIDI units only; resets to the default at power-up."
+    },
+    {
+      "id": "midi.seq_arp_tx",
+      "module": "midi",
+      "label": "Sequencer/arpeggiator transmit",
+      "kind": "boolean",
+      "default": false,
+      "memory": "none",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "hold SPACE and press key -4",
+          "when": "any_time"
+        }
+      ],
+      "function": "Transmit sequencer or arpeggiator notes as well as keyboard notes.",
+      "note": "MIDI units only; resets to the default at power-up."
+    },
+    {
+      "id": "midi.omni",
+      "module": "midi",
+      "label": "Omni mode",
+      "kind": "boolean",
+      "default": true,
+      "memory": "none",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "hold SPACE and press key -2",
+          "when": "any_time"
+        }
+      ],
+      "function": "Receive on all channels; off, receive on the selected channel only.",
+      "note": "MIDI units only; resets to the default at power-up."
+    },
+    {
+      "id": "midi.clock",
+      "module": "midi",
+      "label": "Timing clock",
+      "kind": "boolean",
+      "default": false,
+      "memory": "none",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "hold SPACE and press key 20",
+          "when": "any_time"
+        }
+      ],
+      "function": "Accept MIDI timing clock as external trigger pulses (also enabled by Start, disabled by Stop).",
+      "note": "MIDI units only; resets to the default at power-up."
+    },
+    {
+      "id": "midi.pull_off",
+      "module": "midi",
+      "label": "Pull-off response",
+      "kind": "boolean",
+      "default": true,
+      "memory": "none",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "hold SPACE and press key 22",
+          "when": "any_time"
+        }
+      ],
+      "function": "Respond to the remaining held note when the sounding key is released.",
+      "note": "MIDI units only; resets to the default at power-up."
+    },
+    {
+      "id": "midi.channel",
+      "module": "midi",
+      "label": "MIDI channel",
+      "kind": "integer",
+      "range": {
+        "min": 1,
+        "max": 16
+      },
+      "default": 1,
+      "memory": "none",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "hold SPACE and press a key 1-16",
+          "when": "any_time"
+        }
+      ],
+      "function": "Transmit channel, and receive channel with omni off.",
+      "note": "MIDI units only; channel 1 at power-up."
+    }
+  ],
+  "ports": [
+    {
+      "id": "jack.audio",
+      "label": "AUDIO",
+      "location": "rear",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "1/4 inch stereo jack",
+      "node": "out.main",
+      "function": "Mono audio on a stereo socket, so high-impedance (600 ohm+) headphones work directly; use a mono plug for an amplifier.",
+      "location_note": "Front socket of the recess in the right-hand end of the case."
+    },
+    {
+      "id": "jack.trig_tip",
+      "label": "TRIGGER/SAVE (tip)",
+      "location": "rear",
+      "direction": "in",
+      "signal": "gate",
+      "connector": "1/4 inch stereo jack",
+      "node": "clock.ext_in",
+      "function": "Trigger in: positive edge, at least 4 ms wide with 30 ms between pulses, over 20 per second; audio triggering at 2 V RMS or more. Also the cassette LOAD input (2-10 Vpp).",
+      "location_note": "TRIGGER/SAVE socket; its position is not stated (presumably the second socket in the right-hand recess)."
+    },
+    {
+      "id": "jack.trig_ring",
+      "label": "TRIGGER/SAVE (ring)",
+      "location": "rear",
+      "direction": "out",
+      "signal": "gate",
+      "connector": "1/4 inch stereo jack",
+      "node": "trigsel.out",
+      "function": "Trigger out: 4 ms, +5 V pulse whenever ENV 1 is triggered. Also the cassette SAVE output (0-5 V pulses, about 4 kohm).",
+      "location_note": "Same TRS socket as the trigger input."
+    },
+    {
+      "id": "midi.in",
+      "label": "MIDI IN",
+      "location": "rear",
+      "direction": "in",
+      "signal": "midi",
+      "connector": "5-pin DIN",
+      "node": "midi.in",
+      "function": "MIDI input (MIDI units).",
+      "location_note": "Right of the back panel."
+    },
+    {
+      "id": "midi.out",
+      "label": "MIDI OUT",
+      "location": "rear",
+      "direction": "out",
+      "signal": "midi",
+      "connector": "5-pin DIN",
+      "node": "midi.out",
+      "function": "MIDI output; does not echo MIDI IN."
+    },
+    {
+      "id": "midi.thru",
+      "label": "MIDI THRU",
+      "location": "rear",
+      "direction": "out",
+      "signal": "midi",
+      "connector": "5-pin DIN",
+      "node": "midi.thru",
+      "function": "Copy of MIDI IN; chains of 3-4 instruments recommended at most."
+    },
+    {
+      "id": "power.mains",
+      "label": "Mains",
+      "location": "rear",
+      "direction": "in",
+      "signal": "power",
+      "connector": "mains lead",
+      "node": null,
+      "function": "240 V AC (110-120 V by internal rewiring), 2 A (4 A at 110 V) semi-delay fuse; push on/off switch and fuse holder in the left-hand end recess."
+    }
+  ],
+  "connections": [
+    {
+      "id": "c01",
+      "from": "kbd.notes",
+      "to": "alloc.kbd",
+      "signal": "cv",
+      "kind": "fixed"
+    },
+    {
+      "id": "c02",
+      "from": "kbd.notes",
+      "to": "arp.in",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "any": [
+          {
+            "param": "alloc.function",
+            "equals": "arp"
+          },
+          {
+            "param": "alloc.function",
+            "equals": "a_hold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c03",
+      "from": "midi.notes",
+      "to": "alloc.midi",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "midi.key_onoff",
+        "equals": true
+      },
+      "note": "Notes outside MIDI 31-89 are folded into range by octaves."
+    },
+    {
+      "id": "c04",
+      "from": "midi.notes",
+      "to": "arp.in",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "all": [
+          {
+            "param": "midi.key_onoff",
+            "equals": true
+          },
+          {
+            "any": [
+              {
+                "param": "alloc.function",
+                "equals": "arp"
+              },
+              {
+                "param": "alloc.function",
+                "equals": "a_hold"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "c05",
+      "from": "clock.out",
+      "to": "arp.clock",
+      "signal": "clock",
+      "kind": "fixed"
+    },
+    {
+      "id": "c06",
+      "from": "arp.out",
+      "to": "alloc.arp",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "any": [
+          {
+            "param": "alloc.function",
+            "equals": "arp"
+          },
+          {
+            "param": "alloc.function",
+            "equals": "a_hold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c07",
+      "from": "clock.out",
+      "to": "seq.clock",
+      "signal": "clock",
+      "kind": "fixed"
+    },
+    {
+      "id": "c08",
+      "from": "seq.notes",
+      "to": "alloc.seq",
+      "signal": "cv",
+      "kind": "fixed"
+    },
+    {
+      "id": "c09",
+      "from": "midi.transport",
+      "to": "seq.transport",
+      "signal": "midi",
+      "kind": "fixed",
+      "note": "Stop also resets the current sequence to the start."
+    },
+    {
+      "id": "c10",
+      "from": "midi.clock",
+      "to": "clock.ext_in",
+      "signal": "clock",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "midi.clock",
+        "equals": true
+      },
+      "note": "Same effect as external trigger pulses; divide by 12 for 24 PPQN."
+    },
+    {
+      "id": "c11",
+      "from": "midi.wheels",
+      "to": "perf.midi",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "midi.wheels",
+        "equals": true
+      }
+    },
+    {
+      "id": "c12",
+      "from": "kbd.notes",
+      "to": "midi.tx",
+      "signal": "midi",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "midi.key_onoff",
+        "equals": true
+      }
+    },
+    {
+      "id": "c13",
+      "from": "seq.notes",
+      "to": "midi.tx",
+      "signal": "midi",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "midi.seq_arp_tx",
+        "equals": true
+      }
+    },
+    {
+      "id": "c14",
+      "from": "arp.out",
+      "to": "midi.tx",
+      "signal": "midi",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "midi.seq_arp_tx",
+        "equals": true
+      }
+    },
+    {
+      "id": "c15",
+      "from": "alloc.pitch1",
+      "to": "glide.in1",
+      "signal": "cv",
+      "kind": "fixed"
+    },
+    {
+      "id": "c16",
+      "from": "alloc.pitch2",
+      "to": "glide.in2",
+      "signal": "cv",
+      "kind": "fixed"
+    },
+    {
+      "id": "c17",
+      "from": "glide.out1",
+      "to": "pitch.in1",
+      "signal": "cv",
+      "kind": "fixed"
+    },
+    {
+      "id": "c18",
+      "from": "glide.out2",
+      "to": "pitch.in2",
+      "signal": "cv",
+      "kind": "fixed"
+    },
+    {
+      "id": "c19",
+      "from": "perf.bend",
+      "to": "pitch.bend",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "perf.bend_amount"
+    },
+    {
+      "id": "c20",
+      "from": "pitch.out1",
+      "to": "osc1.pitch",
+      "signal": "cv",
+      "kind": "fixed"
+    },
+    {
+      "id": "c21",
+      "from": "pitch.out2",
+      "to": "osc2.pitch",
+      "signal": "cv",
+      "kind": "fixed"
+    },
+    {
+      "id": "c22",
+      "from": "osc1.out",
+      "to": "mix.osc1",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "mix.osc_balance"
+    },
+    {
+      "id": "c23",
+      "from": "osc2.out",
+      "to": "mix.osc2",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "mix.osc_balance"
+    },
+    {
+      "id": "c24",
+      "from": "noise.out",
+      "to": "mix.noise",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "mix.noise_balance"
+    },
+    {
+      "id": "c25",
+      "from": "mix.out",
+      "to": "drive.in",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "mix.filter_drive"
+    },
+    {
+      "id": "c26",
+      "from": "drive.out",
+      "to": "vcf.in",
+      "signal": "audio",
+      "kind": "fixed"
+    },
+    {
+      "id": "c27",
+      "from": "alloc.kbd_cv",
+      "to": "vcf.track",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "any": [
+          {
+            "param": "vcf.type",
+            "equals": "lp"
+          },
+          {
+            "param": "vcf.type",
+            "equals": "bp"
+          },
+          {
+            "param": "vcf.type",
+            "equals": "hp"
+          }
+        ]
+      },
+      "note": "Tracks oscillator 1's note."
+    },
+    {
+      "id": "c28",
+      "from": "vcf.out",
+      "to": "vca.in",
+      "signal": "audio",
+      "kind": "fixed"
+    },
+    {
+      "id": "c29",
+      "from": "vca.out",
+      "to": "out.in",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "out.volume"
+    },
+    {
+      "id": "c30",
+      "from": "alloc.gate",
+      "to": "trigsel.key",
+      "signal": "gate",
+      "kind": "fixed"
+    },
+    {
+      "id": "c31",
+      "from": "clock.out",
+      "to": "trigsel.clock",
+      "signal": "clock",
+      "kind": "fixed"
+    },
+    {
+      "id": "c32",
+      "from": "trigsel.env1",
+      "to": "env1.trig",
+      "signal": "gate",
+      "kind": "fixed"
+    },
+    {
+      "id": "c33",
+      "from": "trigsel.env2",
+      "to": "env2.trig",
+      "signal": "gate",
+      "kind": "fixed"
+    },
+    {
+      "id": "c34",
+      "from": "env1.out",
+      "to": "vca.cv",
+      "signal": "cv",
+      "kind": "fixed"
+    },
+    {
+      "id": "c35",
+      "from": "env2.out",
+      "to": "vcf.cutoff",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "vcf.env_amount"
+    },
+    {
+      "id": "c36",
+      "from": "env2.out",
+      "to": "lfo.env_in",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "lfo.wave",
+        "equals": "env"
+      }
+    },
+    {
+      "id": "c37",
+      "from": "alloc.kbd_cv",
+      "to": "lfo.kbd_in",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "lfo.wave",
+        "equals": "kbd"
+      },
+      "note": "Lets the filter AMOUNT set filter tracking; use NO TRACK filter types and INTRO at zero."
+    },
+    {
+      "id": "c38",
+      "from": "lfo.out",
+      "to": "intro.in",
+      "signal": "cv",
+      "kind": "fixed"
+    },
+    {
+      "id": "c39",
+      "from": "alloc.gate",
+      "to": "intro.reset",
+      "signal": "gate",
+      "kind": "fixed",
+      "note": "Each new note resets INTRO modulation; single or multiple triggering affects the reset."
+    },
+    {
+      "id": "c40",
+      "from": "intro.pitch",
+      "to": "osc1.mod",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "intro.pitch_mod"
+    },
+    {
+      "id": "c41",
+      "from": "intro.pitch",
+      "to": "osc2.mod",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "intro.pitch_mod"
+    },
+    {
+      "id": "c42",
+      "from": "intro.filter",
+      "to": "vcf.cutoff",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "intro.filter_amount"
+    },
+    {
+      "id": "c43",
+      "from": "lfo.out",
+      "to": "modw.in",
+      "signal": "cv",
+      "kind": "fixed"
+    },
+    {
+      "id": "c44",
+      "from": "perf.mod",
+      "to": "modw.depth",
+      "signal": "cv",
+      "kind": "fixed"
+    },
+    {
+      "id": "c45",
+      "from": "modw.pitch",
+      "to": "osc1.mod",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "modw.pitch_amount"
+    },
+    {
+      "id": "c46",
+      "from": "modw.pitch",
+      "to": "osc2.mod",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "modw.pitch_amount"
+    },
+    {
+      "id": "c47",
+      "from": "modw.filter",
+      "to": "vcf.cutoff",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "modw.filter_amount"
+    },
+    {
+      "id": "c48",
+      "from": "osc2.out",
+      "to": "acc.in",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "any": [
+          {
+            "param": "alloc.function",
+            "equals": "duo"
+          },
+          {
+            "param": "alloc.function",
+            "equals": "d_hold"
+          }
+        ]
+      },
+      "confidence": "inferred",
+      "note": "Only while a sequence is running; the manual says the sequence plays on oscillator 2 via a basic envelope and is unaffected by the filter and envelopes, so it is drawn outside them."
+    },
+    {
+      "id": "c49",
+      "from": "alloc.acc_gate",
+      "to": "acc.cv",
+      "signal": "gate",
+      "kind": "switched",
+      "enabled_when": {
+        "any": [
+          {
+            "param": "alloc.function",
+            "equals": "duo"
+          },
+          {
+            "param": "alloc.function",
+            "equals": "d_hold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c50",
+      "from": "acc.out",
+      "to": "out.in",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "out.volume",
+      "confidence": "inferred"
+    }
+  ],
+  "indicators": [
+    {
+      "id": "octave_display",
+      "module": "pitch",
+      "label": "OCTAVE display (5 LEDs)",
+      "kind": "led",
+      "function": "Octave (32' to 2'); reversed during sequence editing; blinks off every second while panel controls differ from the selected voice; edit-find guide while a knob turns; cassette status (waveforms, voices, sequences, search, error); confirmation blinks; MIDI option states while SPACE is held."
+    },
+    {
+      "id": "beat_lamp",
+      "module": "clock",
+      "label": "BEAT lamp",
+      "kind": "led",
+      "function": "Lit on each TEMPO or external pulse and for the automatic GATE TIME; flashes for tied notes and voice changes in editing."
+    }
+  ],
+  "behaviours": [
+    {
+      "id": "b01",
+      "name": "Signal path",
+      "applies_to": ["osc1", "osc2", "noise", "mix", "drive", "vcf", "vca", "out"],
+      "rule": "Oscillators through OSC BALANCE, then NOISE BALANCE, then FILTER DRIVE into the dual filter, the VCA (ENV 1) and VOLUME."
+    },
+    {
+      "id": "b02",
+      "name": "Programmable voices",
+      "applies_to": ["alloc"],
+      "rule": "A voice stores every effective control setting except FINE TUNE, TEMPO, VOLUME and wheel positions, including octave, both transposes, filter drive, special waveforms, gate time and arpeggiator mode (32 bytes in the SysEx format). Pre-sets 1-24 are fixed (user-programmable on MIDI units)."
+    },
+    {
+      "id": "b03",
+      "name": "Edit find",
+      "applies_to": ["alloc", "pitch"],
+      "rule": "After a voice is selected, panel controls are inhibited and the OCTAVE display blinks. Push-buttons act at once; rotary switches act when disturbed; knobs show an edit-find display (LEDs from the side to turn towards, all lit when close) and take over after small moves at the stored position."
+    },
+    {
+      "id": "b04",
+      "name": "Panel voice",
+      "applies_to": ["alloc"],
+      "rule": "Voice 0 (or power-on) makes the panel the voice and resets octave to 8', transposes to 0, filter drive to about 2/3, arpeggiator to up/down hands-on and waveforms to the switches. Pressing VOICE alone selects (PANEL) without that reset."
+    },
+    {
+      "id": "b05",
+      "name": "Programmable switch positions",
+      "applies_to": ["trigsel", "alloc"],
+      "rule": "TRIGGERING is recalled from a voice only at SG or MULT, FUNCTION only at NORM; other positions override voice settings so special set-ups survive voice changes. Both are always stored."
+    },
+    {
+      "id": "b06",
+      "name": "Filter",
+      "applies_to": ["vcf"],
+      "rule": "Two 12 dB/oct filters move together. LP/HP: 24 dB/oct at zero separation, nearer 12 dB/oct as SEPARATION opens; with Q, separation gives two resonant peaks. BP: one LP and one HP, SEPARATION sets the band, distinctly vocal with high Q. Tracking follows oscillator 1 except in NO TRACK positions."
+    },
+    {
+      "id": "b07",
+      "name": "Envelopes",
+      "applies_to": ["env1", "env2"],
+      "rule": "ENV 1 attack is linear, everything else exponential. If the gate ends early, release takes over unless decay is faster. ENV 2 with SUSTAIN at zero turns RELEASE into a 0-1 s pre-attack delay (an 'echo' sweep); if the gate ends during the delay, the attack never starts."
+    },
+    {
+      "id": "b08",
+      "name": "Triggering",
+      "applies_to": ["trigsel", "clock"],
+      "rule": "SG: only when no other key is down. MULT: every new key. RPT 1: ENV 1 on each beat while a key is held (or HOLD). RPT 2: ENV 2 on every beat. RPT 1&2: both. EXT: both from external pulses divided by the TEMPO knob setting. Envelope repeats restore attacks to arpeggios."
+    },
+    {
+      "id": "b09",
+      "name": "Modulation routes",
+      "applies_to": ["lfo", "intro", "modw"],
+      "rule": "The LFO reaches pitch and filter by two independent routes: INTRO-delayed (PITCH MOD, AMOUNT) and the MOD wheel (PITCH AMOUNT, FILTER AMOUNT), which can add or cancel. ENV routing gives transient pitch effects; KBD routing adjusts filter tracking."
+    },
+    {
+      "id": "b10",
+      "name": "Arpeggiator",
+      "applies_to": ["arp"],
+      "rule": "Runs at TEMPO in UP, DOWN or UP/DOWN (STEP buttons) and HANDS-ON or MEMORY (DELETE/INSERT) modes; settings are stored with the voice. Hold a key while setting UP, or STEP-> starts the sequencer."
+    },
+    {
+      "id": "b11",
+      "name": "DUO and HOLD",
+      "applies_to": ["alloc", "acc"],
+      "rule": "DUO plays one key per oscillator; one key alone sets both. The first key holds oscillator 1; filter tracking follows oscillator 1, so NO TRACK types are steadier. With a sequence running, DUO plays the sequence on oscillator 2 (OSC2 WAVEFORM, OCTAVE SHIFT, INTERVAL as transpose, DETUNE, OSC BALANCE and GATE TIME apply) and frees oscillator 1 for the keyboard. HOLD positions keep the gate on."
+    },
+    {
+      "id": "b12",
+      "name": "Sequencer editing",
+      "applies_to": ["seq"],
+      "rule": "SEQ + STORE + key enters editing (voice 6, reversed display). Keys add notes (legato if overlapping), STEP-> while holding adds ties, SPACE adds rests (heard as noise), REPEAT EVENT + key repeats; chains also take VOICE + key and SEQ + key. STEP buttons move and replay; INSERT and DELETE edit; INSERT + DELETE clears; both STEPs end the edit."
+    },
+    {
+      "id": "b13",
+      "name": "Sequencer playback",
+      "applies_to": ["seq"],
+      "rule": "SEQ + key selects; STEP-> starts once, again sets repeat; <-STEP cancels repeat or stops; SEQ alone resets to the start; SEQ + key -1 to -12 plays a simple sequence immediately. TUNE transposes playback; voices can be changed while sequences 1-12 run."
+    },
+    {
+      "id": "b14",
+      "name": "Special waveforms",
+      "applies_to": ["osc1", "osc2"],
+      "rule": "OSC button + key -3 to -7 gives fixed waveforms (full organ, harpsichord, strong lead, double and triple pulse); -8 to -12 programmable additive waveforms that take a moment to build. Key 0 enters edit; harmonics 1-24 are added in steps of 1/n up to full level. Low harmonics sound bell-like, adjacent harmonics without the fundamental ring-mod-like."
+    },
+    {
+      "id": "b15",
+      "name": "Memory and cassette",
+      "applies_to": ["alloc", "seq"],
+      "rule": "Battery-backed memory: about 30 hours' retention per hour powered, several months when fully charged (about 100 hours). Cassette saves waveforms (5 s), voices (12 s) and sequences (17 s) as groups via the TRIGGER/SAVE socket."
+    },
+    {
+      "id": "b16",
+      "name": "MIDI",
+      "applies_to": ["midi"],
+      "rule": "Hold SPACE to view and toggle options with keys -11, -9, -6, -4, -2 (shown on the OCTAVE LEDs), 20, 22 and 1-16 for channel; SPACE alone sends all notes off. Notes transmit at velocity 64; received velocity is ignored. SysEx (ID 2B hex) transfers harmonic tables, voices or sequences."
+    }
+  ],
+  "example_patches": [
+    {
+      "id": "interval_fifth",
+      "name": "Pre-set voice with an interval",
+      "source": "manual pp.3.1-3.2",
+      "settings": {
+        "alloc.voice": "1",
+        "pitch.interval": 7,
+        "trigsel.mode": "mult",
+        "alloc.function": "norm"
+      },
+      "description": "Voice 1 (bright lead), then INTERVAL + key 7 for oscillator 2 a fifth up.",
+      "confidence": "stated"
+    },
+    {
+      "id": "arp_repeats",
+      "name": "Arpeggio with envelope repeats",
+      "source": "manual pp.3.5-3.6",
+      "settings": {
+        "alloc.voice": "6",
+        "alloc.function": "arp",
+        "trigsel.mode": "rpt12"
+      },
+      "description": "Voice 6 (plucked); RPT 1&2 restores each arpeggio note's attack. Store it for instant recall with the switches back at NORM and MULT.",
+      "confidence": "stated"
+    },
+    {
+      "id": "memory_arp",
+      "name": "Hands-free arpeggio",
+      "source": "manual p.3.5",
+      "settings": {
+        "alloc.function": "a_hold",
+        "arp.mode": "memory"
+      },
+      "description": "INSERT sets memory mode; notes keyed in keep playing after release; new keys replace the set.",
+      "confidence": "stated"
+    },
+    {
+      "id": "duo",
+      "name": "Duophonic playing",
+      "source": "manual p.3.7",
+      "settings": {
+        "alloc.voice": "1",
+        "alloc.function": "duo"
+      },
+      "description": "Voice 1 with FUNCTION at DUO: two keys, one per oscillator.",
+      "confidence": "stated"
+    },
+    {
+      "id": "accompaniment",
+      "name": "Sequence accompaniment",
+      "source": "manual p.3.8",
+      "settings": {
+        "alloc.function": "duo"
+      },
+      "description": "Loop a sequence (STEP-> twice) then switch to DUO: the sequence moves to oscillator 2 and the keyboard plays oscillator 1.",
+      "confidence": "stated"
+    },
+    {
+      "id": "organ_waves",
+      "name": "Organ waveforms",
+      "source": "manual p.3.8",
+      "settings": {
+        "alloc.voice": "12",
+        "osc1.special": "full_organ",
+        "osc2.special": "full_organ"
+      },
+      "description": "Voice 12 (bright bass), then both WAVEFORMS buttons + key -3.",
+      "confidence": "stated"
+    },
+    {
+      "id": "wave_edit",
+      "name": "Waveform building set-up",
+      "source": "manual p.9.2",
+      "settings": {
+        "osc1.special": "edit",
+        "osc2.special": "edit",
+        "osc2.detune": 0.5,
+        "pitch.octave": "32ft",
+        "vcf.type": "lp",
+        "alloc.function": "n_hold"
+      },
+      "description": "Both oscillators in edit mode, slightly detuned, long volume release, bottom octave, low-pass nearly open with low Q; clear, then add harmonics.",
+      "confidence": "stated"
+    },
+    {
+      "id": "filter_tracking",
+      "name": "Adjustable filter tracking",
+      "source": "manual p.4.7",
+      "settings": {
+        "lfo.wave": "kbd",
+        "intro.delay": 0,
+        "vcf.type": "lp_nt"
+      },
+      "description": "Route the keyboard through the LFO switch and set tracking with the LFO filter AMOUNT (INTRO at zero). The NO TRACK type is added here to remove the fixed tracking (inferred from p.4.8).",
+      "confidence": "inferred"
+    },
+    {
+      "id": "echo_sweep",
+      "name": "Delayed filter sweep",
+      "source": "manual pp.4.10, 5.1",
+      "settings": {
+        "env2.sustain": 0,
+        "vcf.env_amount": 3
+      },
+      "description": "ENV 2 sustain at zero turns RELEASE into a delay before the filter attack, for an echo-like effect.",
+      "confidence": "stated"
+    },
+    {
+      "id": "midi_sync",
+      "name": "Sync to MIDI clock",
+      "source": "manual p.11.3",
+      "settings": {
+        "midi.clock": true,
+        "trigsel.mode": "ext",
+        "clock.ext_divide": "12"
+      },
+      "description": "Timing clock enabled (SPACE + key 20) and divide by 12 for 24 PPQN; Start and Stop control it.",
+      "confidence": "stated"
+    },
+    {
+      "id": "from_scratch",
+      "name": "Original voice from the panel",
+      "source": "manual p.6.4",
+      "settings": {
+        "alloc.voice": "0"
+      },
+      "description": "Select voice 0 so every control is live, as on a non-programmable synthesiser.",
+      "confidence": "stated"
+    }
+  ],
+  "midi": {
+    "option": "factory-fitted or retrofit kit; identical either way",
+    "receives": [
+      {
+        "message": "note_on",
+        "note": "velocity ignored except 0 = note off; MIDI 31-89 played, others folded by octaves"
+      },
+      {
+        "message": "note_off"
+      },
+      {
+        "message": "control_change",
+        "cc": 1,
+        "parameter": "perf.mod",
+        "note": "0 = centre, 127 = either extreme"
+      },
+      {
+        "message": "control_change",
+        "cc": 123,
+        "note": "all notes off"
+      },
+      {
+        "message": "control_change",
+        "cc": 124,
+        "note": "omni off"
+      },
+      {
+        "message": "control_change",
+        "cc": 125,
+        "note": "omni on"
+      },
+      {
+        "message": "control_change",
+        "cc": "126-127",
+        "note": "all notes off only"
+      },
+      {
+        "message": "program_change",
+        "note": "0-35 = voices -1..-12 then 1..24; 36+ ignored"
+      },
+      {
+        "message": "pitch_bend",
+        "parameter": "perf.bend",
+        "note": "8-bit resolution"
+      },
+      {
+        "message": "sysex",
+        "note": "ID 2B hex; type 1 harmonic tables, 2 voices, 3 sequences; nibble pairs"
+      },
+      {
+        "message": "clock"
+      },
+      {
+        "message": "start",
+        "note": "enables clock"
+      },
+      {
+        "message": "stop",
+        "note": "disables clock, resets sequence"
+      },
+      {
+        "message": "system_reset",
+        "note": "as power off/on"
+      }
+    ],
+    "transmits": [
+      {
+        "message": "note_on",
+        "note": "velocity 64"
+      },
+      {
+        "message": "note_off",
+        "note": "as note on velocity 0"
+      },
+      {
+        "message": "control_change",
+        "cc": 1,
+        "note": "mod wheel, positive either way"
+      },
+      {
+        "message": "control_change",
+        "cc": 123,
+        "note": "all notes off when the last key is released or SPACE pressed"
+      },
+      {
+        "message": "program_change"
+      },
+      {
+        "message": "pitch_bend"
+      },
+      {
+        "message": "sysex"
+      }
+    ],
+    "cc_map": {
+      "1": "perf.mod (receive and transmit)",
+      "123": "all notes off"
+    },
+    "channel_note": "Channel 1 at power-up; transmits on the selected channel; receives on all with omni on.",
+    "note": "Running status used on transmit. MIDI IN is not echoed to MIDI OUT. All MIDI options reset at power-up."
+  },
+  "specifications": {
+    "voices": {
+      "preset": 24,
+      "programmable": 12,
+      "programmable_midi_units": 36
+    },
+    "oscillators": "2 DCOs, mono or duo assignment",
+    "waveforms": [
+      "triangle",
+      "ramp",
+      "square",
+      "variable pulse",
+      "PWM",
+      "5 pre-set special",
+      "5 additive (24 harmonics)"
+    ],
+    "octaves": 5,
+    "transpose_semitones": [-7, 7],
+    "fine_tune_semitones": [-1, 1],
+    "detune_semitones": [-1, 1],
+    "filter": "two 12 dB/oct filters: 24 dB/oct LP or HP, or BP with variable bandwidth; under 16 Hz to over 16 kHz; separation to 4 octaves",
+    "lfo_rate_hz": "1 per 30 s to 30 (panel description); 0.1 to 30 (specification page)",
+    "intro_delay_s": [0, 8],
+    "bend_semitones": 14,
+    "lfo_pitch_swing_semitones": 7,
+    "envelopes": {
+      "env1": "ADSR, attack <1 ms to >15 s, decay/release <1 ms to >60 s",
+      "env2": "ADSR, attack <1 ms to >60 s, optional 0-1 s delay"
+    },
+    "tempo": "1 beat per 4 s to 32 per s (panel description); 6 to 1,800 BPM (specification page)",
+    "gate_time_s": [0.03, 8],
+    "external_trigger": {
+      "in": "positive edge, >=4 ms, >=30 ms gap, >20 per s; audio >=2 V RMS",
+      "out": "+5 V, 4 ms on each ENV 1 trigger",
+      "divide": [1, 2, 3, 4, 6, 8, 12, 16]
+    },
+    "sequencer": {
+      "sequences": 22,
+      "chains": 10,
+      "events_total": 580,
+      "events_total_midi_units": 1500,
+      "events_per_sequence_max": 255,
+      "repeat_max": 24
+    },
+    "cassette": {
+      "save": "0-5 V pulses, about 4 kohm",
+      "load": "2-10 Vpp",
+      "times_s": {
+        "waveforms": 5,
+        "voices": 12,
+        "sequences": 17
+      }
+    },
+    "memory_backup": "rechargeable battery; ~30 h retention per hour on, several months when fully charged",
+    "power": "240 V AC (110-120 V by internal change), 50-60 Hz; 2 A semi-delay fuse (4 A at 110 V)",
+    "keyboard": "37 keys, new-note priority"
+  },
+  "omitted_from_source": [
+    "cassette loading error codes and procedures in detail",
+    "MIDI sequence data byte format beyond event types",
+    "rapid waveform creation without edit mode (p.9.4)",
+    "safety and earthing advice"
+  ],
+  "not_in_source": [
+    "the names of the 24 pre-set voices (only 1 bright lead, 2 cello, 6 plucked, 12 bright bass and 20 with an interval of 5 are described)",
+    "a panel drawing or the physical layout",
+    "whether the filters and VCA are analogue",
+    "the order of the HP and NO TRACK filter positions beyond BP being second",
+    "dimensions and weight",
+    "the PWM LFO rates",
+    "the level and impedance of the AUDIO output"
+  ],
+  "source_inconsistencies": [
+    "Tempo is 'about 1 beat every 4 seconds to 32 beats per second' (15-1,920 BPM) on p.4.10 but '6 to 1800 BPM' in the specification (p.1.2).",
+    "LFO RATE is '1 cycle every 30 seconds to 30 cycles per second' on p.4.6 but '0.1 to 30 Hz' in the specification (p.1.2).",
+    "Filter range is '16Hz to 16KHz' in the specification but 'from less than 16Hz to over 16 KHz' on p.4.8.",
+    "The specification gives bend as 'over 1 octave'; the panel description says about 14 semitones (consistent, but the specification is vaguer).",
+    "Pre-set voices 'cannot be changed' (pp.1.3, 6.2) but all 36 voices are user-programmable on MIDI units (p.11.1); likewise 580 events become 1,500.",
+    "The supplied file is titled 'OXFORD OSCAR service manual' but contains the Operating Instructions."
+  ],
+  "modelling_gaps": [
+    {
+      "topic": "Port location",
+      "detail": "The audio and TRIGGER/SAVE sockets sit in a recess in the right-hand end; there is no 'side' location value, so they are 'rear' with a location_note."
+    },
+    {
+      "topic": "Shared TRS socket",
+      "detail": "One stereo socket carries trigger in and cassette load (tip) and trigger out and cassette save (ring); modelled as two port entries."
+    },
+    {
+      "topic": "Additive waveforms",
+      "detail": "The five programmable harmonic tables are global memory, recorded as one parameter (wave.harmonics) rather than 120 values."
+    },
+    {
+      "topic": "Store and recall",
+      "detail": "Voice, sequence and waveform memory controls are attached to the note-assignment and sequencer modules; there is no dedicated memory module type."
+    },
+    {
+      "topic": "OCR",
+      "detail": "Several OCR figures were wrong (40 s for 60 s envelope times, 9 for 8 divider zones, 34 for 36 programs); all values here were read from the page images."
+    }
+  ]
+}
