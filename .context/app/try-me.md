@@ -53,12 +53,14 @@ default pattern has to play.
   and `mixed` otherwise. A synth added to a live family arrives Coming Soon, so the family reads `mixed` until an admin
   sets it again. That is the only way a family gets there, apart from a family save landing at the same moment as a
   lone synth's write (below), and the admin page shows it either way.
-- A family with no modelled member cannot be set: there is nothing to release.
+- A family with no modelled member cannot be set: there is nothing to release. The admin GET still lists it, with
+  `synthIds: []` and the state `coming-soon`; the page shows it without a toggle.
 
 The family and lone-synth writes hold the stored families' rows (`lockFamilies`, `lib/app/families/edit.ts`), as a
 family save does, so a save cannot move a synth into or out of a family while its state is written. A family
-_created_ at the same moment has no row to lock yet; if it takes a synth whose state was just set alone, the family
-reads `mixed`.
+_created_ at the same moment has no row to lock yet, and the family seed adds members without the lock; either can
+take a synth whose state was just set alone, and the family then reads `mixed`. Both transactions share the family
+save's 15-second timeout (`FAMILY_TX`), since they can wait on a save's lock.
 
 ## The admin API
 

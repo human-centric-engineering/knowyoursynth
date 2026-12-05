@@ -116,7 +116,7 @@ function refuse(message: string, problems: string[]): never {
 }
 
 /** Room for a save that waits on another's row lock, then writes up to 24 members one by one. */
-const FAMILY_TX = { timeout: 15_000 };
+export const FAMILY_TX = { timeout: 15_000 };
 
 /**
  * Hold every stored family's row until the transaction ends. Also taken by the try-me writes

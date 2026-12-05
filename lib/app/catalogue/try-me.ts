@@ -26,7 +26,7 @@ import { prisma } from '@/lib/db/client';
 import { ValidationError } from '@/lib/api/errors';
 import { getSynthDef } from '@/lib/app/synths/defs';
 import { lockSynth, SoundSlugSchema } from '@/lib/app/catalogue/edit';
-import { lockFamilies } from '@/lib/app/families/edit';
+import { FAMILY_TX, lockFamilies } from '@/lib/app/families/edit';
 
 type Tx = Prisma.TransactionClient;
 
@@ -229,7 +229,7 @@ export async function setFamilyTryMe(
       data: { tryMe: TO_DB[state] },
     });
     return { before, after: { ...before, state } };
-  });
+  }, FAMILY_TX);
 }
 
 /**
@@ -259,7 +259,7 @@ export async function setSynthTryMe(
     const family = row.familyMember?.family;
     if (family) {
       refuse(
-        `${row.name} is in the ${family.name} family, which goes live as a whole. Set the family instead.`,
+        `${row.maker} ${row.name} is in the ${family.name} family, which goes live as a whole. Set the family instead.`,
         'synth'
       );
     }
@@ -269,7 +269,7 @@ export async function setSynthTryMe(
       after: { state },
       name: `${row.maker} ${row.name}`,
     };
-  });
+  }, FAMILY_TX);
 }
 
 /**
@@ -295,7 +295,7 @@ export async function setSoundsTryMe(
     const known = new Set(sounds.map((s) => s.slug));
     const unknown = slugs.filter((slug) => !known.has(slug));
     if (unknown.length > 0) {
-      throw new ValidationError(`${synth.name} has no sound ${unknown.join(', ')}`, {
+      throw new ValidationError(`${synth.maker} ${synth.name} has no sound ${unknown.join(', ')}`, {
         errors: unknown.map((slug) => ({
           path: 'slugs',
           message: `No sound "${slug}" on this synth`,
