@@ -22,12 +22,18 @@ const mockLog = vi.hoisted(() => ({ info: vi.fn(), warn: vi.fn(), error: vi.fn()
 vi.mock('@/lib/api/context', () => ({ getRouteLogger: vi.fn(async () => mockLog) }));
 vi.mock('@/lib/logging', () => ({ logger: mockLog }));
 
-// Two synths served; `jupiter-8` has sounds but is not (unlisted, or its definition is missing).
+// Two synths served; `jupiter-8` has sounds but is not (unlisted, or its definition is missing). For a guest in try-me
+// (`f-try-me` t-401) the Pro-One is Coming Soon, so only the Model D is one they may play: the read layer's answer,
+// tested in `tests/unit/lib/app/catalogue/read.test.ts`.
 vi.mock('@/lib/app/catalogue/read', () => ({
-  listSynths: vi.fn(async () => [
-    { id: 'model-d', name: 'Model D' },
-    { id: 'pro-1', name: 'Pro-One' },
-  ]),
+  listSynths: vi.fn(async (scope: { preview: boolean }) =>
+    scope.preview
+      ? [{ id: 'model-d', name: 'Model D' }]
+      : [
+          { id: 'model-d', name: 'Model D' },
+          { id: 'pro-1', name: 'Pro-One' },
+        ]
+  ),
 }));
 
 import { GET as list } from '@/app/api/v1/public/sounds/route';
@@ -37,6 +43,10 @@ import {
   publishedSoundAddresses,
   publishedSoundsOf,
 } from '@/lib/app/sounds/public';
+import { FULL_CATALOGUE, getCatalogueScope, GUEST_PREVIEW } from '@/lib/app/catalogue/scope';
+
+// who is asking: the whole catalogue unless a case says a guest in try-me (`f-try-me` t-401)
+vi.mock('@/lib/app/catalogue/scope', () => import('@/tests/helpers/catalogue-scope'));
 
 type Row = {
   id: string;
@@ -188,6 +198,20 @@ describe('GET /api/v1/public/sounds', () => {
     expect(meta.total).toBe(2);
   });
 
+  it('hides from a guest in try-me the published sounds on a Coming Soon synth', async () => {
+    add({ name: 'On the Model D' });
+    add({ name: 'On the Pro-One', synthId: 'pro-1' });
+    // the population: signed in, both are listed
+    expect(names((await explore()).data)).toEqual(['On the Pro-One', 'On the Model D']);
+
+    vi.mocked(getCatalogueScope).mockResolvedValueOnce(GUEST_PREVIEW);
+    const { data, meta } = await explore('?synth=pro-1');
+
+    expect(names(data)).toEqual(['On the Model D']);
+    // a filter naming a synth the guest may not play is dropped, as one nothing serves is
+    expect(meta.applied.synth).toBeUndefined();
+  });
+
   it("gives each card its byline, synth name and save count, never the row's or the owner's id", async () => {
     const s = add({ name: 'Night bass', userId: 'user-2', tags: ['bass'] });
     copiesOf(s, 2);
@@ -268,7 +292,7 @@ describe('publishedSoundsOf', () => {
     add({ name: 'Mine, unlisted by an admin', unlistedAt: at(30) });
     add({ name: 'Theirs, published', userId: 'user-2' });
 
-    const sounds = await publishedSoundsOf('user-1');
+    const sounds = await publishedSoundsOf('user-1', FULL_CATALOGUE);
     expect(sounds.map((s) => s.name)).toEqual(['Mine, published']);
   });
 });
@@ -281,13 +305,24 @@ describe('publishedSoundAddresses', () => {
     add({ visibility: 'private' });
     add({ synthId: 'jupiter-8' });
 
-    expect(await publishedSoundAddresses()).toEqual([{ synthId: 'model-d', slug: pub.slug }]);
+    expect(await publishedSoundAddresses(FULL_CATALOGUE)).toEqual([{ synthId: 'model-d', slug: pub.slug }]);
+  });
+
+  it('gives a guest in try-me only the sounds on a synth they may play: what the sitemap lists', async () => {
+    const live = add({});
+    const soon = add({ synthId: 'pro-1' });
+
+    expect(await publishedSoundAddresses(FULL_CATALOGUE)).toHaveLength(2);
+    expect(await publishedSoundAddresses(GUEST_PREVIEW)).toEqual([
+      { synthId: 'model-d', slug: live.slug },
+    ]);
+    expect(soon.slug).not.toBe(live.slug);
   });
 });
 
 describe('exploreTags', () => {
   it("is every tag the served synths' library sounds use, or one synth's", async () => {
-    expect(await exploreTags()).toEqual(['bass', 'lead', 'pad']);
-    expect(await exploreTags('pro-1')).toEqual(['pad']);
+    expect(await exploreTags(FULL_CATALOGUE)).toEqual(['bass', 'lead', 'pad']);
+    expect(await exploreTags(FULL_CATALOGUE, 'pro-1')).toEqual(['pad']);
   });
 });

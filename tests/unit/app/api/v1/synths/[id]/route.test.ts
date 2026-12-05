@@ -3,7 +3,8 @@
  *
  * Runs the real read layer (`lib/app/catalogue/read.ts`) over a mocked database holding the rows the seed would write
  * for Model D, so the response is Model D's real content in the shape a client gets.
- * getRouteLogger is mocked globally in tests/setup.ts.
+ * getRouteLogger is mocked globally in tests/setup.ts. Who is asking is the scope's answer (`getCatalogueScope`), mocked
+ * here: the whole catalogue unless a case says a guest in try-me (`f-try-me` t-401).
  */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -11,6 +12,7 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { z } from 'zod';
 import { GET } from '@/app/api/v1/synths/[id]/route';
 import { getSynthDetail } from '@/lib/app/catalogue/read';
+import { FULL_CATALOGUE, getCatalogueScope, GUEST_PREVIEW } from '@/lib/app/catalogue/scope';
 import { getSynthDef } from '@/lib/app/synths/defs';
 import { loadCatalogueData } from '@/prisma/seeds/app-knowyoursynth/catalogue-data';
 import { modelDRows } from '@/tests/helpers/model-d-detail';
@@ -28,6 +30,10 @@ vi.mock('@/lib/app/links/read', () => ({
   summarisePublicLinks: vi.fn(async () => ({ count: 0, kinds: [] })),
   summariseSoundLinks: vi.fn(async () => ({})),
   summariseSongLinks: vi.fn(async () => new Map()),
+}));
+vi.mock('@/lib/app/catalogue/scope', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/lib/app/catalogue/scope')>()),
+  getCatalogueScope: vi.fn(),
 }));
 vi.mock('@/lib/db/client', () => ({
   prisma: {
@@ -77,6 +83,7 @@ beforeEach(() => {
   vi.mocked(prisma.synth.findFirst).mockImplementation((async (args: { where: { id: string } }) =>
     args.where.id === 'model-d' ? stored : null) as never);
   vi.mocked(prisma.synthNote.findMany).mockResolvedValue(noteRows as never);
+  vi.mocked(getCatalogueScope).mockResolvedValue(FULL_CATALOGUE);
 });
 
 describe('GET /api/v1/synths/:id', () => {
@@ -116,7 +123,7 @@ describe('GET /api/v1/synths/:id', () => {
   it('serves exactly what the read layer returns, which is what the synth page renders', async () => {
     // The web page reads `getSynthDetail` in-process and API clients (a native app) read this route: the two must
     // never differ, beyond the JSON round trip.
-    const direct = await getSynthDetail('model-d');
+    const direct = await getSynthDetail('model-d', FULL_CATALOGUE);
     const body = await parseJsonResponse(await call('model-d'));
     expect(direct).not.toBeNull();
     expect(body).toEqual({ success: true, data: JSON.parse(JSON.stringify(direct)) });
@@ -134,7 +141,7 @@ describe('GET /api/v1/synths/:id', () => {
       synthId: slug,
       differences: '',
       instrument: { id: `i-${slug}`, name: slug, maker: 'Roland', year: '1981' },
-      synth: { listed: true },
+      synth: { listed: true, tryMe: 'COMING_SOON' },
     });
     vi.mocked(prisma.synthFamily.findFirst).mockResolvedValue({
       id: 'tb-303',
@@ -144,7 +151,11 @@ describe('GET /api/v1/synths/:id', () => {
     } as never);
     vi.mocked(prisma.synthSound.findMany).mockResolvedValue(
       // with their pattern lists, as the sibling read selects them (t-326)
-      tb303.stored.sounds.map((s) => ({ ...s, synthId: 'tb-303' })) as never
+      tb303.stored.sounds.map((s) => ({
+        ...s,
+        synthId: 'tb-303',
+        synth: { listed: true, tryMe: 'COMING_SOON' },
+      })) as never
     );
 
     const body = await parseJsonResponse(await call('td-3'));
@@ -177,6 +188,32 @@ describe('GET /api/v1/synths/:id', () => {
     const set = Object.keys(data.siblingSounds[0].steps[0].set ?? {});
     expect(set.length).toBeGreaterThan(0);
     expect(set.filter((id) => !td3Ids.has(id))).toEqual([]);
+  });
+
+  it('refuses a Coming Soon synth to a guest in try-me, and serves a live one with only its ticked sounds', async () => {
+    vi.mocked(getCatalogueScope).mockResolvedValue(GUEST_PREVIEW);
+    // Model D as stored: Coming Soon, nothing ticked
+    expect(stored.tryMe).toBe('COMING_SOON');
+    const refused = await call('model-d');
+    expect(refused.status).toBe(404);
+    assertErrorResponse(await parseJsonResponse(refused), 'NOT_FOUND', 'Synth not found');
+
+    const live = {
+      ...stored,
+      tryMe: 'LIVE',
+      sounds: stored.sounds.map((s, i) => ({ ...s, tryMe: i < 2 })),
+    };
+    vi.mocked(prisma.synth.findFirst).mockResolvedValue(live as never);
+    const response = await call('model-d');
+    const { data } = DetailBody.parse(await parseJsonResponse(response));
+    expect(stored.sounds.length).toBeGreaterThan(2);
+    expect(data.sounds.map((s) => s.id)).toEqual(stored.sounds.slice(0, 2).map((s) => s.slug));
+    expect(response.headers.get('Cache-Control')).toBe('private, no-cache');
+
+    // signed in, the same synth with every sound
+    vi.mocked(getCatalogueScope).mockResolvedValue(FULL_CATALOGUE);
+    const all = DetailBody.parse(await parseJsonResponse(await call('model-d')));
+    expect(all.data.sounds).toHaveLength(stored.sounds.length);
   });
 
   it('is a 404 in the standard envelope for an id no listed synth has', async () => {

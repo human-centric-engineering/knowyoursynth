@@ -56,8 +56,12 @@ import { SynthPage } from '@/components/app/synth/synth-page';
 import { getSynthDetail, listSynths } from '@/lib/app/catalogue/read';
 import type { CatalogueSynth, SynthDetail } from '@/lib/app/catalogue/read';
 import { getSharedSound } from '@/lib/app/sounds/public';
+import { FULL_CATALOGUE, getCatalogueScope, GUEST_PREVIEW } from '@/lib/app/catalogue/scope';
 import type { PublicSound } from '@/lib/app/sounds/data';
 import { getSynthDef } from '@/lib/app/synths/defs';
+
+// who is asking: the whole catalogue unless a case says a guest in try-me (`f-try-me` t-401)
+vi.mock('@/lib/app/catalogue/scope', () => import('@/tests/helpers/catalogue-scope'));
 
 const SLUG = 'abcdefghjk';
 
@@ -169,6 +173,20 @@ describe('the metadata', () => {
   it('gives a synth the catalogue does not serve nothing about the sound', async () => {
     vi.mocked(listSynths).mockResolvedValue([]);
     expect(await generateMetadata(props('model-d'))).toEqual({ title: 'Not found' });
+  });
+
+  it('hides a published sound from a guest in try-me with its Coming Soon synth (f-try-me t-401)', async () => {
+    // the synths a guest may play are the read layer's answer: here the Pro-One only, so the Model D is Coming Soon
+    vi.mocked(getCatalogueScope).mockResolvedValue(GUEST_PREVIEW);
+    vi.mocked(listSynths).mockImplementation(async (scope) =>
+      scope.preview ? ([{ id: 'pro-1' }] as unknown as CatalogueSynth[]) : SYNTHS
+    );
+    expect(SOUND.visibility).toBe('published');
+
+    expect(await generateMetadata(props('model-d'))).toEqual({ title: 'Not found' });
+    await expect(SharedSoundRoute(props('model-d'))).rejects.toThrow(/404/);
+    expect(listSynths).toHaveBeenCalledWith(GUEST_PREVIEW);
+    vi.mocked(getCatalogueScope).mockResolvedValue(FULL_CATALOGUE);
   });
 });
 

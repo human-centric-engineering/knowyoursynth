@@ -14,6 +14,7 @@ import { getSynthDetail } from '@/lib/app/catalogue/read';
 import type { Lineage as LineageData } from '@/lib/app/synths/contract';
 import { modelDRows } from '@/tests/helpers/model-d-detail';
 import { bankDb } from '@/tests/helpers/bank-db';
+import { FULL_CATALOGUE } from '@/lib/app/catalogue/scope';
 
 // The videos section's count is the links read layer's, tested there (`tests/unit/lib/app/links/read.test.ts`).
 vi.mock('@/lib/app/links/read', () => ({
@@ -53,7 +54,7 @@ beforeAll(async () => {
     bank.bankInstrument.findMany as never
   );
   vi.mocked(prisma.bankSong.findMany).mockImplementation(bank.bankSong.findMany as never);
-  const detail = await getSynthDetail('model-d');
+  const detail = await getSynthDetail('model-d', FULL_CATALOGUE);
   if (!detail?.lineage) throw new Error('no Model D lineage');
   lineage = detail.lineage;
   sounds = detail.sounds;

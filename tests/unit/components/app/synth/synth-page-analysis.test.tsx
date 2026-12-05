@@ -26,6 +26,7 @@ import { modelDRows } from '@/tests/helpers/model-d-detail';
 import { logger } from '@/lib/logging';
 import { openSide, tallScreen } from '@/tests/helpers/synth-side';
 import { signalOn, turnSignal } from '@/tests/helpers/signal-switches';
+import { FULL_CATALOGUE } from '@/lib/app/catalogue/scope';
 
 const { router, engine } = vi.hoisted(() => ({
   router: { push: vi.fn(), replace: vi.fn() },
@@ -115,7 +116,7 @@ beforeAll(async () => {
   const { stored, noteRows } = modelDRows();
   vi.mocked(prisma.synth.findFirst).mockResolvedValue(stored as never);
   vi.mocked(prisma.synthNote.findMany).mockResolvedValue(noteRows as never);
-  const d = await getSynthDetail('model-d');
+  const d = await getSynthDetail('model-d', FULL_CATALOGUE);
   if (!d) throw new Error('no Model D detail');
   detail = d;
 });

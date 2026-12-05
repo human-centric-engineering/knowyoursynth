@@ -15,6 +15,10 @@ import ExplorePatternsRoute from '@/app/(public)/explore/patterns/page';
 import { EXPLORE_PAGE_SIZE } from '@/lib/app/sounds/data';
 import type { PublishedPatternCard } from '@/lib/app/patterns/data';
 import { listPublishedPatterns } from '@/lib/app/patterns/public';
+import { FULL_CATALOGUE } from '@/lib/app/catalogue/scope';
+
+// who is asking: the whole catalogue unless a case says a guest in try-me (`f-try-me` t-401)
+vi.mock('@/lib/app/catalogue/scope', () => import('@/tests/helpers/catalogue-scope'));
 
 const card = (over: Partial<PublishedPatternCard> = {}): PublishedPatternCard => ({
   slug: 'abcdefghjk',
@@ -74,9 +78,9 @@ describe('/explore/patterns', () => {
 
   it('asks the read for the sort and page in the address, and drops what does not parse', async () => {
     await renderPage({ sort: 'saves', page: '2' });
-    expect(listPublishedPatterns).toHaveBeenLastCalledWith({ sort: 'saves', page: 2 });
+    expect(listPublishedPatterns).toHaveBeenLastCalledWith({ sort: 'saves', page: 2 }, FULL_CATALOGUE);
     await renderPage({ sort: 'loudest', page: 'x' });
-    expect(listPublishedPatterns).toHaveBeenLastCalledWith({ sort: 'newest', page: 1 });
+    expect(listPublishedPatterns).toHaveBeenLastCalledWith({ sort: 'newest', page: 1 }, FULL_CATALOGUE);
   });
 
   it('pages, keeping the sort', async () => {

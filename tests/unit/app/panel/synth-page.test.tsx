@@ -13,10 +13,15 @@ import type { ReactElement } from 'react';
 import { notFound } from 'next/navigation';
 
 import SynthRoute, { generateMetadata } from '@/app/(panel)/synths/[id]/page';
-import { getSynthDetail, listSynths } from '@/lib/app/catalogue/read';
+import { getComingSoonSynth, getSynthDetail, listSynths } from '@/lib/app/catalogue/read';
 import { listFamilies } from '@/lib/app/families/read';
 import type { SynthFamily } from '@/lib/app/families/read';
-import type { CatalogueSynth, SynthDetail } from '@/lib/app/catalogue/read';
+import type { CatalogueSynth, ComingSoonSynth, SynthDetail } from '@/lib/app/catalogue/read';
+import { FULL_CATALOGUE, getCatalogueScope, GUEST_PREVIEW } from '@/lib/app/catalogue/scope';
+import { ComingSoon } from '@/components/app/synth/coming-soon';
+
+// who is asking: the whole catalogue unless a case says a guest in try-me (`f-try-me` t-401)
+vi.mock('@/lib/app/catalogue/scope', () => import('@/tests/helpers/catalogue-scope'));
 
 // The videos section's count is the links read layer's, tested there (`tests/unit/lib/app/links/read.test.ts`).
 vi.mock('@/lib/app/links/read', () => ({
@@ -37,6 +42,7 @@ vi.mock('@/components/app/synth/synth-page', () => ({
 }));
 
 vi.mock('@/lib/app/catalogue/read', () => ({
+  getComingSoonSynth: vi.fn(),
   getSynthDetail: vi.fn(),
   listSynths: vi.fn(),
 }));
@@ -83,6 +89,7 @@ beforeEach(() => {
   vi.mocked(getSynthDetail).mockResolvedValue(DETAIL);
   vi.mocked(listSynths).mockResolvedValue(LIST);
   vi.mocked(listFamilies).mockResolvedValue(FAMILIES);
+  vi.mocked(getComingSoonSynth).mockResolvedValue(null);
 });
 
 describe('/synths/[id]', () => {
@@ -99,16 +106,36 @@ describe('/synths/[id]', () => {
     expect((await render('model-d')).props).toMatchObject({ synths: LIST, families: [] });
   });
 
-  it('reads the synth and the list through the catalogue read layer', async () => {
+  it("reads the synth and the list through the catalogue read layer, for the viewer's scope", async () => {
     await render('model-d');
-    expect(getSynthDetail).toHaveBeenCalledWith('model-d');
-    expect(listSynths).toHaveBeenCalledTimes(1);
-    expect(listFamilies).toHaveBeenCalledTimes(1);
+    expect(getSynthDetail).toHaveBeenCalledWith('model-d', FULL_CATALOGUE);
+    expect(listSynths).toHaveBeenCalledWith(FULL_CATALOGUE);
+    expect(listFamilies).toHaveBeenCalledWith(FULL_CATALOGUE);
+
+    vi.mocked(getCatalogueScope).mockResolvedValueOnce(GUEST_PREVIEW);
+    await render('model-d');
+    expect(getSynthDetail).toHaveBeenLastCalledWith('model-d', GUEST_PREVIEW);
+    expect(listSynths).toHaveBeenLastCalledWith(GUEST_PREVIEW);
+    expect(listFamilies).toHaveBeenLastCalledWith(GUEST_PREVIEW);
   });
 
   it('404s when the catalogue does not serve it (not listed)', async () => {
     vi.mocked(getSynthDetail).mockResolvedValue(null);
     await expect(SynthRoute(props('model-d'))).rejects.toThrow('NEXT_NOT_FOUND');
+  });
+
+  it('shows a guest in try-me a Coming Soon synth’s teaser, not the panel and not a 404 (f-try-me t-401)', async () => {
+    const teaser = { id: 'model-d', name: 'Model D', comingSoon: true } as ComingSoonSynth;
+    vi.mocked(getCatalogueScope).mockResolvedValueOnce(GUEST_PREVIEW);
+    vi.mocked(getSynthDetail).mockResolvedValue(null);
+    vi.mocked(getComingSoonSynth).mockResolvedValue(teaser);
+
+    const el = await render('model-d');
+
+    expect(el.type).toBe(ComingSoon);
+    expect(el.props).toEqual({ synth: teaser });
+    expect(getComingSoonSynth).toHaveBeenCalledWith('model-d', GUEST_PREVIEW);
+    expect(notFound).not.toHaveBeenCalled();
   });
 
   it("passes the detail, the listed synths, the picker's site settings and the view to the page, keyed by synth", async () => {

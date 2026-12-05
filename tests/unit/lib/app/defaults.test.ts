@@ -1229,6 +1229,7 @@ const SEAM_DEFAULTS: SeamDefault[] = [
       expect(appAlwaysRunTests.map((t) => t.path)).toEqual([
         'tests/unit/prototype-boundary.test.ts',
         'tests/unit/lib/app/catalogue/seed-data-boundary.test.ts',
+        'tests/unit/lib/app/catalogue/scope-guard.test.ts',
         'tests/unit/lib/app/synths/defs/load-chunks.test.ts',
         'tests/unit/lib/app/synths/defs/goldens.test.ts',
         'tests/unit/scripts/app/sounds/generated.test.ts',

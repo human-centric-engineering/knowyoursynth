@@ -19,6 +19,7 @@ import {
   summariseSongLinks,
   summariseSoundLinks,
 } from '@/lib/app/links/read';
+import { FULL_CATALOGUE, GUEST_PREVIEW } from '@/lib/app/catalogue/scope';
 import { linksStore, type LinksStore } from '@/tests/helpers/links-store';
 
 let store: LinksStore;
@@ -36,8 +37,15 @@ beforeEach(() => {
       { id: 'arp-odyssey', name: 'Odyssey' },
     ],
     synths: [
-      { id: 'model-d', listed: true, instrumentIds: ['moog-minimoog', 'moog-minimoog-reissue'] },
+      // live for try-me, with one sound ticked (`f-try-me` t-401); a guest's reads are the only ones that care
+      {
+        id: 'model-d',
+        listed: true,
+        tryMe: 'LIVE',
+        instrumentIds: ['moog-minimoog', 'moog-minimoog-reissue'],
+      },
       { id: 'hidden-synth', listed: false, instrumentIds: ['arp-odyssey'] },
+      { id: 'soon-synth', listed: true, tryMe: 'COMING_SOON', instrumentIds: ['arp-odyssey'] },
     ],
     songs: [
       { id: 'kraftwerk-autobahn', title: 'Autobahn' },
@@ -50,6 +58,7 @@ beforeEach(() => {
         synthId: 'model-d',
         slug: 'autobahn-lead',
         name: 'Autobahn lead',
+        tryMe: true,
         patterns: [{ song: AUTOBAHN, artist: KRAFTWERK }],
       },
       {
@@ -102,11 +111,11 @@ describe('summarisePublicLinks', () => {
     // Another synth's.
     store.insert({ instrumentId: 'arp-odyssey', url: 'https://example.com/d', kind: 'original' });
 
-    const summary = await summarisePublicLinks({ target: 'synth', id: 'model-d' });
+    const summary = await summarisePublicLinks({ target: 'synth', id: 'model-d' }, FULL_CATALOGUE);
 
     expect(summary).toEqual({ count: 3, kinds: ['demo', 'review', 'lesson'] });
     expect(summary.count).toBe(
-      (await listPublicLinks({ target: 'synth', id: 'model-d' }, () => 0.5)).length
+      (await listPublicLinks({ target: 'synth', id: 'model-d' }, FULL_CATALOGUE, () => 0.5)).length
     );
   });
 
@@ -114,7 +123,9 @@ describe('summarisePublicLinks', () => {
     store.insert({ instrumentId: 'arp-odyssey', url: 'https://example.com/d', kind: 'original' });
     store.insert({ instrumentId: 'moog-minimoog', url: 'https://example.com/a', kind: 'demo' });
 
-    expect(await summarisePublicLinks({ target: 'instrument', id: 'arp-odyssey' })).toEqual({
+    expect(
+      await summarisePublicLinks({ target: 'instrument', id: 'arp-odyssey' }, FULL_CATALOGUE)
+    ).toEqual({
       count: 1,
       kinds: ['original'],
     });
@@ -123,14 +134,16 @@ describe('summarisePublicLinks', () => {
   it('has none for a hidden synth, though its instrument has links', async () => {
     store.insert({ instrumentId: 'arp-odyssey', url: 'https://example.com/d', kind: 'demo' });
 
-    expect(await summarisePublicLinks({ target: 'synth', id: 'hidden-synth' })).toEqual({
+    expect(
+      await summarisePublicLinks({ target: 'synth', id: 'hidden-synth' }, FULL_CATALOGUE)
+    ).toEqual({
       count: 0,
       kinds: [],
     });
   });
 
   it('has none, of no kind, for a synth without links', async () => {
-    expect(await summarisePublicLinks({ target: 'synth', id: 'model-d' })).toEqual({
+    expect(await summarisePublicLinks({ target: 'synth', id: 'model-d' }, FULL_CATALOGUE)).toEqual({
       count: 0,
       kinds: [],
     });
@@ -163,7 +176,11 @@ describe("a library patch: its own links, then its inspiration's", () => {
       title: 'Walk-through',
     });
 
-    const list = await listPublicLinks({ target: 'sound', id: 'model-d/autobahn-lead' }, SEEDED);
+    const list = await listPublicLinks(
+      { target: 'sound', id: 'model-d/autobahn-lead' },
+      FULL_CATALOGUE,
+      SEEDED
+    );
 
     expect(list.map((l) => [l.title, l.via])).toEqual([
       ['Walk-through', null],
@@ -174,7 +191,11 @@ describe("a library patch: its own links, then its inspiration's", () => {
 
   it('inherits even with no links of its own', async () => {
     inspiration();
-    const list = await listPublicLinks({ target: 'sound', id: 'model-d/autobahn-lead' }, SEEDED);
+    const list = await listPublicLinks(
+      { target: 'sound', id: 'model-d/autobahn-lead' },
+      FULL_CATALOGUE,
+      SEEDED
+    );
     expect(list.map((l) => l.via?.kind)).toEqual(['song', 'artist']);
   });
 
@@ -201,7 +222,11 @@ describe("a library patch: its own links, then its inspiration's", () => {
       order: 0,
     });
 
-    const list = await listPublicLinks({ target: 'sound', id: 'model-d/autobahn-lead' }, SEEDED);
+    const list = await listPublicLinks(
+      { target: 'sound', id: 'model-d/autobahn-lead' },
+      FULL_CATALOGUE,
+      SEEDED
+    );
 
     expect(list.map((l) => l.title)).toEqual(['song ours 0', 'song ours 1', 'artist ours']);
   });
@@ -215,7 +240,11 @@ describe("a library patch: its own links, then its inspiration's", () => {
       title: 'Ours too',
     });
 
-    const list = await listPublicLinks({ target: 'sound', id: 'model-d/autobahn-lead' }, SEEDED);
+    const list = await listPublicLinks(
+      { target: 'sound', id: 'model-d/autobahn-lead' },
+      FULL_CATALOGUE,
+      SEEDED
+    );
 
     expect(list.map((l) => [l.title, l.via?.kind ?? null])).toEqual([
       ['Ours too', null],
@@ -227,7 +256,11 @@ describe("a library patch: its own links, then its inspiration's", () => {
     inspiration();
     store.insert({ soundId: 'snd-genre', url: 'https://example.com/disco', title: 'Disco demo' });
 
-    const list = await listPublicLinks({ target: 'sound', id: 'model-d/disco-bass' }, SEEDED);
+    const list = await listPublicLinks(
+      { target: 'sound', id: 'model-d/disco-bass' },
+      FULL_CATALOGUE,
+      SEEDED
+    );
 
     expect(store.links).toHaveLength(3);
     expect(list.map((l) => [l.title, l.via])).toEqual([['Disco demo', null]]);
@@ -242,15 +275,23 @@ describe("a library patch: its own links, then its inspiration's", () => {
       title: 'Snowflakes',
     });
 
-    const list = await listPublicLinks({ target: 'sound', id: 'model-d/snow-pad' }, SEEDED);
+    const list = await listPublicLinks(
+      { target: 'sound', id: 'model-d/snow-pad' },
+      FULL_CATALOGUE,
+      SEEDED
+    );
 
     expect(list.map((l) => [l.title, l.via?.id])).toEqual([['Snowflakes', 'tomita-snowflakes']]);
   });
 
   it('serves none for a patch on a hidden synth, though its song has links', async () => {
     inspiration();
-    expect(await listPublicLinks({ target: 'sound', id: 'hidden-synth/lead' }, SEEDED)).toEqual([]);
-    expect(await summarisePublicLinks({ target: 'sound', id: 'hidden-synth/lead' })).toEqual({
+    expect(
+      await listPublicLinks({ target: 'sound', id: 'hidden-synth/lead' }, FULL_CATALOGUE, SEEDED)
+    ).toEqual([]);
+    expect(
+      await summarisePublicLinks({ target: 'sound', id: 'hidden-synth/lead' }, FULL_CATALOGUE)
+    ).toEqual({
       count: 0,
       kinds: [],
     });
@@ -271,11 +312,20 @@ describe("a library patch: its own links, then its inspiration's", () => {
       title: 'Dup',
     });
 
-    const summary = await summarisePublicLinks({ target: 'sound', id: 'model-d/autobahn-lead' });
+    const summary = await summarisePublicLinks(
+      { target: 'sound', id: 'model-d/autobahn-lead' },
+      FULL_CATALOGUE
+    );
 
     expect(summary).toEqual({ count: 3, kinds: ['performance', 'lesson', 'original'] });
     expect(summary.count).toBe(
-      (await listPublicLinks({ target: 'sound', id: 'model-d/autobahn-lead' }, SEEDED)).length
+      (
+        await listPublicLinks(
+          { target: 'sound', id: 'model-d/autobahn-lead' },
+          FULL_CATALOGUE,
+          SEEDED
+        )
+      ).length
     );
   });
 });
@@ -296,7 +346,7 @@ describe('summariseSoundLinks', () => {
       kind: 'original',
     });
 
-    const counts = await summariseSoundLinks('model-d');
+    const counts = await summariseSoundLinks('model-d', FULL_CATALOGUE);
 
     expect(counts).toEqual({
       'autobahn-lead': { count: 2, kinds: ['performance', 'original'] },
@@ -305,7 +355,7 @@ describe('summariseSoundLinks', () => {
     });
     for (const [slug, summary] of Object.entries(counts))
       expect(summary).toEqual(
-        await summarisePublicLinks({ target: 'sound', id: `model-d/${slug}` })
+        await summarisePublicLinks({ target: 'sound', id: `model-d/${slug}` }, FULL_CATALOGUE)
       );
   });
 
@@ -315,9 +365,9 @@ describe('summariseSoundLinks', () => {
       url: 'https://example.com/original',
       kind: 'original',
     });
-    expect(await summariseSoundLinks('hidden-synth')).toEqual({});
+    expect(await summariseSoundLinks('hidden-synth', FULL_CATALOGUE)).toEqual({});
     store.links.length = 0;
-    expect(await summariseSoundLinks('model-d')).toEqual({});
+    expect(await summariseSoundLinks('model-d', FULL_CATALOGUE)).toEqual({});
   });
 });
 
@@ -340,5 +390,36 @@ describe('summariseSongLinks', () => {
     const findMany = vi.spyOn(store.client.externalLink, 'findMany');
     expect((await summariseSongLinks([])).size).toBe(0);
     expect(findMany).not.toHaveBeenCalled();
+  });
+});
+
+describe('for a guest while try-me is on (f-try-me t-401)', () => {
+  it('serves the links of a live synth and its ticked patches only', async () => {
+    store.insert({ instrumentId: 'arp-odyssey', url: 'https://example.com/d', kind: 'demo' });
+    store.insert({ instrumentId: 'moog-minimoog', url: 'https://example.com/a', kind: 'demo' });
+    store.insert({ soundId: 'snd-song', url: 'https://example.com/original', kind: 'original' });
+    store.insert({ soundId: 'snd-genre', url: 'https://example.com/disco', kind: 'demo' });
+
+    // the population: everyone else is served every one of these
+    expect(Object.keys(await summariseSoundLinks('model-d', FULL_CATALOGUE))).toEqual([
+      'autobahn-lead',
+      'disco-bass',
+    ]);
+    expect(
+      (await summarisePublicLinks({ target: 'synth', id: 'soon-synth' }, FULL_CATALOGUE)).count
+    ).toBe(1);
+
+    expect(Object.keys(await summariseSoundLinks('model-d', GUEST_PREVIEW))).toEqual([
+      'autobahn-lead',
+    ]);
+    expect(
+      await listPublicLinks({ target: 'sound', id: 'model-d/disco-bass' }, GUEST_PREVIEW, SEEDED)
+    ).toEqual([]);
+    expect(
+      (await summarisePublicLinks({ target: 'synth', id: 'model-d' }, GUEST_PREVIEW)).count
+    ).toBe(1);
+    expect(
+      await summarisePublicLinks({ target: 'synth', id: 'soon-synth' }, GUEST_PREVIEW)
+    ).toEqual({ count: 0, kinds: [] });
   });
 });

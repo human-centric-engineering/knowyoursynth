@@ -19,6 +19,9 @@ import { LessonsCard } from '@/components/app/dashboard/lessons-card';
 import { listSynths } from '@/lib/app/catalogue/read';
 import { listProgress } from '@/lib/app/sounds/progress';
 
+// who is asking: the whole catalogue unless a case says a guest in try-me (`f-try-me` t-401)
+vi.mock('@/lib/app/catalogue/scope', () => import('@/tests/helpers/catalogue-scope'));
+
 const MODEL_D = { id: 'model-d', name: 'Model D', maker: 'Behringer' } as CatalogueSynth;
 
 const entry = (over: Partial<LessonProgressEntry>): LessonProgressEntry => ({

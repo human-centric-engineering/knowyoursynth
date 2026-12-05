@@ -6,12 +6,16 @@
  */
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import {
+  getComingSoonSynth,
   getListedSynthDesign,
   getSynthDetail,
+  listCatalogue,
   listSoundNames,
   listSynths,
 } from '@/lib/app/catalogue/read';
 import { logger } from '@/lib/logging';
+import { FULL_CATALOGUE, GUEST_PREVIEW } from '@/lib/app/catalogue/scope';
+import { getSynthDef } from '@/lib/app/synths/defs';
 import { loadCatalogueData } from '@/prisma/seeds/app-knowyoursynth/catalogue-data';
 import { synthRows } from '@/tests/helpers/synth-detail';
 import { importPhrase } from '@/lib/app/sequencer/import';
@@ -83,7 +87,7 @@ describe('listSynths', () => {
       { ...synthRow, design: 'FAITHFUL', bankInstruments: [{ instrument: { kind: 'mono' } }] },
     ] as never);
 
-    const list = await listSynths();
+    const list = await listSynths(FULL_CATALOGUE);
 
     expect(list).toEqual([
       {
@@ -112,7 +116,7 @@ describe('listSynths', () => {
       { ...synthRow, bankInstruments: [] },
     ] as never);
 
-    const [synth] = await listSynths();
+    const [synth] = await listSynths(FULL_CATALOGUE);
 
     expect(synth.kind).toBeNull();
     expect(prisma.synth.findMany).toHaveBeenCalledWith(
@@ -134,7 +138,7 @@ describe('listSynths', () => {
       { ...synthRow, id: 'no-such-synth', name: 'No Such Synth' },
     ] as never);
 
-    const list = await listSynths();
+    const list = await listSynths(FULL_CATALOGUE);
 
     expect(list.map((s) => s.id)).toEqual(['model-d']);
     expect(logger.warn).toHaveBeenCalledWith(expect.stringContaining('no definition'), {
@@ -146,7 +150,7 @@ describe('listSynths', () => {
 describe('getSynthDetail', () => {
   it('serves the family the synth is a member of, and null when it is in none', async () => {
     vi.mocked(prisma.synth.findFirst).mockResolvedValue(stored() as never);
-    expect((await getSynthDetail('model-d'))?.family).toBeNull();
+    expect((await getSynthDetail('model-d', FULL_CATALOGUE))?.family).toBeNull();
 
     const member = (slug: string, synthId: string | null) => ({
       slug,
@@ -163,7 +167,7 @@ describe('getSynthDetail', () => {
       members: [member('model-d', 'model-d'), member('minimoog', null)],
     } as never);
 
-    const detail = await getSynthDetail('model-d');
+    const detail = await getSynthDetail('model-d', FULL_CATALOGUE);
 
     expect(prisma.synthFamily.findFirst).toHaveBeenLastCalledWith(
       expect.objectContaining({ where: { members: { some: { synthId: 'model-d' } } } })
@@ -182,7 +186,7 @@ describe('getSynthDetail', () => {
     vi.mocked(prisma.synth.findFirst).mockResolvedValue(stored() as never);
     vi.mocked(prisma.synthFamily.findFirst).mockRejectedValueOnce(new Error('no such table'));
 
-    const detail = await getSynthDetail('model-d');
+    const detail = await getSynthDetail('model-d', FULL_CATALOGUE);
 
     expect(detail?.synth.id).toBe('model-d');
     expect(detail?.family).toBeNull();
@@ -191,7 +195,7 @@ describe('getSynthDetail', () => {
   it('serves every sound, the lineage and the notes for a listed synth', async () => {
     vi.mocked(prisma.synth.findFirst).mockResolvedValue(stored() as never);
 
-    const detail = await getSynthDetail('model-d');
+    const detail = await getSynthDetail('model-d', FULL_CATALOGUE);
 
     expect(prisma.synth.findFirst).toHaveBeenCalledWith(
       expect.objectContaining({ where: { id: 'model-d', listed: true } })
@@ -223,9 +227,12 @@ describe('getSynthDetail', () => {
     const links = { count: 12, kinds: ['demo' as const, 'review' as const, 'lesson' as const] };
     vi.mocked(summarisePublicLinks).mockResolvedValue(links);
 
-    const detail = await getSynthDetail('model-d');
+    const detail = await getSynthDetail('model-d', FULL_CATALOGUE);
 
-    expect(summarisePublicLinks).toHaveBeenCalledWith({ target: 'synth', id: 'model-d' });
+    expect(summarisePublicLinks).toHaveBeenCalledWith(
+      { target: 'synth', id: 'model-d' },
+      FULL_CATALOGUE
+    );
     expect(detail?.links).toEqual(links);
   });
 
@@ -234,9 +241,9 @@ describe('getSynthDetail', () => {
     const soundLinks = { 'fat-bass': { count: 2, kinds: ['original' as const] } };
     vi.mocked(summariseSoundLinks).mockResolvedValue(soundLinks);
 
-    const detail = await getSynthDetail('model-d');
+    const detail = await getSynthDetail('model-d', FULL_CATALOGUE);
 
-    expect(summariseSoundLinks).toHaveBeenCalledWith('model-d');
+    expect(summariseSoundLinks).toHaveBeenCalledWith('model-d', FULL_CATALOGUE);
     expect(detail?.soundLinks).toEqual(soundLinks);
   });
 
@@ -250,7 +257,7 @@ describe('getSynthDetail', () => {
       }) as never
     );
 
-    const detail = await getSynthDetail('model-d');
+    const detail = await getSynthDetail('model-d', FULL_CATALOGUE);
 
     expect(prisma.synth.findFirst).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -271,12 +278,12 @@ describe('getSynthDetail', () => {
 
   it('is null for an id no listed synth has', async () => {
     vi.mocked(prisma.synth.findFirst).mockResolvedValue(null);
-    expect(await getSynthDetail('nope')).toBeNull();
+    expect(await getSynthDetail('nope', FULL_CATALOGUE)).toBeNull();
     expect(prisma.synthNote.findMany).not.toHaveBeenCalled();
   });
 
   it('is null for a synth the registry cannot play, without reading the database', async () => {
-    expect(await getSynthDetail('no-such-synth')).toBeNull();
+    expect(await getSynthDetail('no-such-synth', FULL_CATALOGUE)).toBeNull();
     expect(prisma.synth.findFirst).not.toHaveBeenCalled();
   });
 
@@ -301,7 +308,7 @@ describe('getSynthDetail', () => {
     };
     vi.mocked(prisma.synth.findFirst).mockResolvedValue(s as never);
 
-    const detail = await getSynthDetail('model-d');
+    const detail = await getSynthDetail('model-d', FULL_CATALOGUE);
 
     expect(detail?.sounds[0].defaultPattern).toEqual({ id: 'laned', name: 'laned', played: true });
     expect(detail?.sounds[1].defaultPattern).toEqual({
@@ -328,7 +335,7 @@ describe('getSynthDetail', () => {
     };
     vi.mocked(prisma.synth.findFirst).mockResolvedValue(s as never);
 
-    const detail = await getSynthDetail('model-d');
+    const detail = await getSynthDetail('model-d', FULL_CATALOGUE);
 
     expect(detail?.sounds[0].defaultPattern).toEqual({ id: 'echoed', name: 'echoed', fx });
     expect(detail?.sounds[1].defaultPattern).toEqual({ id: 'dry', name: 'dry' });
@@ -375,7 +382,7 @@ describe('getSynthDetail', () => {
     };
     vi.mocked(prisma.synth.findFirst).mockResolvedValue(s as never);
 
-    const detail = await getSynthDetail('model-d');
+    const detail = await getSynthDetail('model-d', FULL_CATALOGUE);
 
     // with the style its Inspired by says, for the drums' Match (t-267): a genre's words, but not a song's title
     expect(detail?.sounds[0].defaultPattern).toEqual({
@@ -409,7 +416,7 @@ describe('getSynthDetail', () => {
     s.sounds[1] = { ...oldVersion, definitionVersion: 2 };
     vi.mocked(prisma.synth.findFirst).mockResolvedValue(s as never);
 
-    const detail = await getSynthDetail('model-d');
+    const detail = await getSynthDetail('model-d', FULL_CATALOGUE);
 
     expect(detail?.sounds).toHaveLength(238);
     expect(detail?.sounds.map((x) => x.id)).not.toContain(broken.slug);
@@ -431,7 +438,7 @@ describe('getSynthDetail', () => {
       { kind: 'UNUSUAL', synthId: 'model-d', target: 'osc9.wave', title: null, text: 'Gone.' },
     ] as never);
 
-    const detail = await getSynthDetail('model-d');
+    const detail = await getSynthDetail('model-d', FULL_CATALOGUE);
 
     expect(Object.keys(detail?.notes.unusual ?? {})).toHaveLength(38);
     expect(detail?.notes.unusual).not.toHaveProperty('osc9.wave');
@@ -445,14 +452,14 @@ describe('getSynthDetail', () => {
     vi.mocked(prisma.synth.findFirst).mockResolvedValueOnce(
       stored({ lineage: { ...storedLineage, timeline: [{ year: 1970 }] } }) as never
     );
-    expect((await getSynthDetail('model-d'))?.lineage).toBeNull();
+    expect((await getSynthDetail('model-d', FULL_CATALOGUE))?.lineage).toBeNull();
     expect(logger.error).toHaveBeenCalledWith(
       expect.stringContaining('lineage is malformed'),
       expect.any(Object)
     );
 
     vi.mocked(prisma.synth.findFirst).mockResolvedValueOnce(stored({ lineage: null }) as never);
-    expect((await getSynthDetail('model-d'))?.lineage).toBeNull();
+    expect((await getSynthDetail('model-d', FULL_CATALOGUE))?.lineage).toBeNull();
   });
 
   it('keeps a lineage’s players and caveat when it has them', async () => {
@@ -461,7 +468,7 @@ describe('getSynthDetail', () => {
         lineage: { ...storedLineage, users: ['Jan Hammer'], note: 'Not a full list.' },
       }) as never
     );
-    const detail = await getSynthDetail('model-d');
+    const detail = await getSynthDetail('model-d', FULL_CATALOGUE);
     expect(detail?.lineage).toMatchObject({ users: ['Jan Hammer'], note: 'Not a full list.' });
   });
 });
@@ -469,7 +476,7 @@ describe('getSynthDetail', () => {
 describe('getSynthDetail heardArtists', () => {
   it("names the databank artists Model D's records credit, for their About links", async () => {
     vi.mocked(prisma.synth.findFirst).mockResolvedValue(stored() as never);
-    const lineage = (await getSynthDetail('model-d'))?.lineage;
+    const lineage = (await getSynthDetail('model-d', FULL_CATALOGUE))?.lineage;
     const credited = new Set((lineage?.heard ?? []).flatMap((h) => h.artists));
     expect(credited.size).toBeGreaterThan(0);
     expect(new Set(lineage?.heardArtists?.map((a) => a.id))).toEqual(credited);
@@ -479,13 +486,13 @@ describe('getSynthDetail heardArtists', () => {
 describe('getSynthDetail Heard on links', () => {
   it('counts the links of every record on the list, and puts them on the rows that have any', async () => {
     vi.mocked(prisma.synth.findFirst).mockResolvedValue(stored() as never);
-    const baseline = (await getSynthDetail('model-d'))?.lineage?.heard ?? [];
+    const baseline = (await getSynthDetail('model-d', FULL_CATALOGUE))?.lineage?.heard ?? [];
     expect(baseline.length).toBeGreaterThan(1);
     const [first, second] = baseline;
     const counted = { count: 2, kinds: ['original' as const, 'lesson' as const] };
     vi.mocked(summariseSongLinks).mockResolvedValue(new Map([[first.song, counted]]));
 
-    const heard = (await getSynthDetail('model-d'))?.lineage?.heard ?? [];
+    const heard = (await getSynthDetail('model-d', FULL_CATALOGUE))?.lineage?.heard ?? [];
 
     expect(summariseSongLinks).toHaveBeenLastCalledWith(baseline.map((h) => h.song));
     expect(heard.find((h) => h.song === first.song)?.links).toEqual(counted);
@@ -494,15 +501,30 @@ describe('getSynthDetail Heard on links', () => {
   });
 });
 
+/** A sound as stored before try-me touches it, on a listed synth left Coming Soon: the columns' defaults. */
+const unticked = { tryMe: false, synth: { listed: true, tryMe: 'COMING_SOON' } };
+
 describe('listSoundNames', () => {
   it("asks for the listed synths' sounds only, and files their names by synth and sound", async () => {
     const version = (await import('@/lib/app/synths/defs')).getSynthDef('model-d')?.version;
     vi.mocked(prisma.synthSound.findMany).mockResolvedValue([
-      { synthId: 'model-d', slug: 'fat-bass', name: 'Fat bass', definitionVersion: version },
-      { synthId: 'model-d', slug: 'wobble', name: 'Wobble lead', definitionVersion: version },
+      {
+        synthId: 'model-d',
+        slug: 'fat-bass',
+        name: 'Fat bass',
+        definitionVersion: version,
+        ...unticked,
+      },
+      {
+        synthId: 'model-d',
+        slug: 'wobble',
+        name: 'Wobble lead',
+        definitionVersion: version,
+        ...unticked,
+      },
     ] as never);
 
-    expect(await listSoundNames()).toEqual({
+    expect(await listSoundNames(FULL_CATALOGUE)).toEqual({
       'model-d': { 'fat-bass': 'Fat bass', wobble: 'Wobble lead' },
     });
     const [args] = vi.mocked(prisma.synthSound.findMany).mock.calls[0] as [{ where: unknown }];
@@ -511,10 +533,10 @@ describe('listSoundNames', () => {
 
   it('leaves out a sound made on a definition version the registry does not have, or a synth it lacks', async () => {
     vi.mocked(prisma.synthSound.findMany).mockResolvedValue([
-      { synthId: 'model-d', slug: 'old', name: 'Old', definitionVersion: -1 },
-      { synthId: 'no-such-synth', slug: 'x', name: 'X', definitionVersion: 1 },
+      { synthId: 'model-d', slug: 'old', name: 'Old', definitionVersion: -1, ...unticked },
+      { synthId: 'no-such-synth', slug: 'x', name: 'X', definitionVersion: 1, ...unticked },
     ] as never);
-    expect(await listSoundNames()).toEqual({});
+    expect(await listSoundNames(FULL_CATALOGUE)).toEqual({});
   });
 });
 
@@ -537,5 +559,128 @@ describe('getListedSynthDesign (t-328)', () => {
   it('is null, without a read, for a synth with no definition', async () => {
     expect(await getListedSynthDesign('not-a-synth')).toBeNull();
     expect(prisma.synth.findFirst).not.toHaveBeenCalled();
+  });
+});
+
+describe('for a guest while try-me is on (f-try-me t-401)', () => {
+  /** Model D live and a Sub 37 Coming Soon, both listed and both in the registry. */
+  const catalogueRows = () => [
+    { ...synthRow, design: 'NEUTRAL', tryMe: 'LIVE', _count: { sounds: 3 }, bankInstruments: [] },
+    {
+      ...synthRow,
+      id: 'sub-37',
+      name: 'Sub 37',
+      design: 'NEUTRAL',
+      tryMe: 'COMING_SOON',
+      _count: { sounds: 0 },
+      bankInstruments: [],
+    },
+  ];
+  /** Model D live with its first three sounds ticked. */
+  const liveModelD = () => {
+    const s = stored({ tryMe: 'LIVE' });
+    s.sounds = s.sounds.map((sound, i) => ({ ...sound, tryMe: i < 5 }));
+    return s;
+  };
+
+  it('lists the live synths to play, and the other listed ones flagged Coming Soon without their sounds', async () => {
+    vi.mocked(prisma.synth.findMany).mockResolvedValue(catalogueRows() as never);
+
+    const entries = await listCatalogue(GUEST_PREVIEW);
+
+    expect(entries.map((e) => e.id)).toEqual(['model-d', 'sub-37']);
+    expect(entries[0]).toMatchObject({ id: 'model-d', soundCount: 3, definitionVersion: 1 });
+    expect(entries[0]).not.toHaveProperty('comingSoon');
+    expect(entries[1]).toEqual({
+      id: 'sub-37',
+      name: 'Sub 37',
+      maker: synthRow.maker,
+      year: synthRow.year,
+      heritage: synthRow.heritage,
+      summary: synthRow.summary,
+      kind: null,
+      design: 'neutral',
+      comingSoon: true,
+    });
+    expect((await listSynths(GUEST_PREVIEW)).map((s) => s.id)).toEqual(['model-d']);
+    // its count is of the sounds a guest gets: the ticked ones
+    expect(prisma.synth.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { listed: true },
+        select: expect.objectContaining({
+          _count: { select: { sounds: { where: { tryMe: true } } } },
+        }),
+      })
+    );
+  });
+
+  it('gives everyone else every listed synth to play, as before', async () => {
+    vi.mocked(prisma.synth.findMany).mockResolvedValue(catalogueRows() as never);
+
+    const entries = await listCatalogue(FULL_CATALOGUE);
+
+    expect(entries.map((e) => e.id)).toEqual(['model-d', 'sub-37']);
+    expect(entries.some((e) => 'comingSoon' in e)).toBe(false);
+    expect(prisma.synth.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        select: expect.objectContaining({ _count: { select: { sounds: { where: {} } } } }),
+      })
+    );
+  });
+
+  it('serves a live synth with only its ticked sounds, and everyone else all of them', async () => {
+    const row = liveModelD();
+    vi.mocked(prisma.synth.findFirst).mockResolvedValue(row as never);
+    const ticked = new Set(row.sounds.filter((s) => s.tryMe).map((s) => s.slug));
+
+    const all = (await getSynthDetail('model-d', FULL_CATALOGUE))?.sounds.map((s) => s.id) ?? [];
+    const guest = (await getSynthDetail('model-d', GUEST_PREVIEW))?.sounds.map((s) => s.id) ?? [];
+
+    // the population: a library with ticked and unticked sounds served
+    expect(all.filter((id) => ticked.has(id)).length).toBeGreaterThan(0);
+    expect(all.filter((id) => !ticked.has(id)).length).toBeGreaterThan(0);
+    expect(guest).toEqual(all.filter((id) => ticked.has(id)));
+    expect(prisma.synth.findFirst).toHaveBeenLastCalledWith(
+      expect.objectContaining({ where: { id: 'model-d', listed: true, tryMe: 'LIVE' } })
+    );
+    expect(summariseSoundLinks).toHaveBeenLastCalledWith('model-d', GUEST_PREVIEW);
+  });
+
+  it('does not serve a Coming Soon synth to play, even if the database answers with it, and gives its teaser', async () => {
+    vi.mocked(prisma.synth.findFirst).mockResolvedValue(stored() as never);
+
+    expect(await getSynthDetail('model-d', GUEST_PREVIEW)).toBeNull();
+    expect(await getComingSoonSynth('model-d', GUEST_PREVIEW)).toMatchObject({
+      id: 'model-d',
+      name: 'Model D',
+      comingSoon: true,
+    });
+  });
+
+  it('has no teaser for a synth the viewer may play, and none for anyone try-me does not limit', async () => {
+    vi.mocked(prisma.synth.findFirst).mockResolvedValue(liveModelD() as never);
+    expect(await getComingSoonSynth('model-d', GUEST_PREVIEW)).toBeNull();
+
+    vi.mocked(prisma.synth.findFirst).mockResolvedValue(stored() as never);
+    expect(await getComingSoonSynth('model-d', FULL_CATALOGUE)).toBeNull();
+    expect(await getSynthDetail('model-d', FULL_CATALOGUE)).not.toBeNull();
+  });
+
+  it("names only the live synths' ticked sounds for the databank's links", async () => {
+    const version = (id: string) => getSynthDef(id)?.version;
+    const live = { listed: true, tryMe: 'LIVE' };
+    const soon = { listed: true, tryMe: 'COMING_SOON' };
+    const rows = [
+      { synthId: 'model-d', slug: 'fat-bass', name: 'Fat bass', tryMe: true, synth: live },
+      { synthId: 'model-d', slug: 'wobble', name: 'Wobble lead', tryMe: false, synth: live },
+      { synthId: 'sub-37', slug: 'growl', name: 'Growl', tryMe: true, synth: soon },
+    ].map((r) => ({ ...r, definitionVersion: version(r.synthId) }));
+    vi.mocked(prisma.synthSound.findMany).mockResolvedValue(rows as never);
+
+    expect(await listSoundNames(GUEST_PREVIEW)).toEqual({ 'model-d': { 'fat-bass': 'Fat bass' } });
+    expect(await listSoundNames(FULL_CATALOGUE)).toEqual({
+      'model-d': { 'fat-bass': 'Fat bass', wobble: 'Wobble lead' },
+      'sub-37': { growl: 'Growl' },
+    });
   });
 });

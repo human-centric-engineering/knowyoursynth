@@ -26,12 +26,20 @@ export interface LinksStoreSeed {
   instruments?: { id: string; name: string }[];
   songs?: { id: string; title: string }[];
   artists?: { id: string; name: string }[];
-  synths?: { id: string; listed: boolean; instrumentIds: string[] }[];
+  /** `tryMe` is the column's default, Coming Soon, when not given (`f-try-me`). */
+  synths?: {
+    id: string;
+    listed: boolean;
+    tryMe?: 'LIVE' | 'COMING_SOON';
+    instrumentIds: string[];
+  }[];
   sounds?: {
     id: string;
     synthId: string;
     slug: string;
     name: string;
+    /** Ticked for try-me; not, by default. */
+    tryMe?: boolean;
     /** Its library patterns, default first. */
     patterns?: SeedPattern[];
   }[];
@@ -205,7 +213,12 @@ export function linksStore(seed: LinksStoreSeed = {}) {
       /** A synth's sounds, or one, with each one's patterns as `headOf` reads them (`soundSources`). */
       findMany: async (args: {
         where:
-          | { synthId: string; slug?: string; synth?: { listed: boolean } }
+          | {
+              synthId: string;
+              slug?: string;
+              tryMe?: boolean;
+              synth?: { listed: boolean; tryMe?: 'LIVE' | 'COMING_SOON' };
+            }
           | { OR: { synthId: string; slug: string }[] };
       }) => {
         // Several sounds by key, as the suggestion queue names its targets (t-185).
@@ -215,11 +228,13 @@ export function linksStore(seed: LinksStoreSeed = {}) {
             .filter((s) => keys.some((k) => k.synthId === s.synthId && k.slug === s.slug))
             .map((s) => ({ synthId: s.synthId, slug: s.slug, name: s.name }));
         }
-        const { synthId, slug, synth: on } = args.where;
+        const { synthId, slug, tryMe, synth: on } = args.where;
         const synth = synths.find((s) => s.id === synthId);
         if (on?.listed && !synth?.listed) return [];
+        if (on?.tryMe && (synth?.tryMe ?? 'COMING_SOON') !== on.tryMe) return [];
         return sounds
           .filter((s) => s.synthId === synthId && (slug === undefined || s.slug === slug))
+          .filter((s) => tryMe === undefined || (s.tryMe ?? false) === tryMe)
           .map((s) => ({
             id: s.id,
             slug: s.slug,
@@ -235,11 +250,14 @@ export function linksStore(seed: LinksStoreSeed = {}) {
       },
     },
     synth: {
-      findFirst: async (args: { where: { id: string; listed?: boolean } }) => {
+      findFirst: async (args: {
+        where: { id: string; listed?: boolean; tryMe?: 'LIVE' | 'COMING_SOON' };
+      }) => {
         const synth = synths.find(
           (s) =>
             s.id === args.where.id &&
-            (args.where.listed === undefined || s.listed === args.where.listed)
+            (args.where.listed === undefined || s.listed === args.where.listed) &&
+            (args.where.tryMe === undefined || (s.tryMe ?? 'COMING_SOON') === args.where.tryMe)
         );
         return synth
           ? { bankInstruments: synth.instrumentIds.map((instrumentId) => ({ instrumentId })) }

@@ -28,6 +28,9 @@ import {
   type PublicProfileDb,
 } from '@/tests/helpers/public-profile-db';
 
+// who is asking: the whole catalogue unless a case says a guest in try-me (`f-try-me` t-401)
+vi.mock('@/lib/app/catalogue/scope', () => import('@/tests/helpers/catalogue-scope'));
+
 let db: PublicProfileDb;
 
 beforeEach(() => {

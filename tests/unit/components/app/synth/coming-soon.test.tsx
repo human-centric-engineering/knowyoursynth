@@ -1,0 +1,55 @@
+// @vitest-environment happy-dom
+
+/**
+ * A Coming Soon synth's teaser (`f-try-me` t-401): what a guest in try-me sees at its address.
+ *
+ * @see components/app/synth/coming-soon.tsx
+ */
+import { describe, expect, it } from 'vitest';
+import { render, screen } from '@testing-library/react';
+
+import { ComingSoon } from '@/components/app/synth/coming-soon';
+import type { ComingSoonSynth } from '@/lib/app/catalogue/read';
+
+const SYNTH: ComingSoonSynth = {
+  id: 'sub-37',
+  name: 'Sub 37',
+  maker: 'Moog',
+  year: 2014,
+  heritage: 'A paraphonic analogue synth',
+  summary: 'Two oscillators, a ladder filter and a lot of knobs.',
+  kind: 'mono',
+  design: 'neutral',
+  comingSoon: true,
+};
+
+describe('ComingSoon', () => {
+  it('says what the synth is: its maker and name, year, summary and picture', () => {
+    render(<ComingSoon synth={SYNTH} />);
+
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Moog Sub 37');
+    expect(screen.getByText('2014')).toBeInTheDocument();
+    expect(screen.getByText(SYNTH.summary)).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'The Sub 37 panel' })).toHaveAttribute(
+      'src',
+      '/synths/sub-37/thumbnail.png'
+    );
+    expect(screen.getByText('Coming soon')).toBeInTheDocument();
+  });
+
+  it('holds the waitlist form in its slot', () => {
+    render(<ComingSoon synth={SYNTH} waitlist={<form aria-label="Join the waitlist" />} />);
+
+    const section = screen.getByRole('region', { name: 'Want to play it first?' });
+    expect(section).toContainElement(screen.getByRole('form', { name: 'Join the waitlist' }));
+  });
+
+  it('offers a synth that is live now', () => {
+    render(<ComingSoon synth={SYNTH} />);
+
+    expect(screen.getByRole('link', { name: 'Play a synth that is live now' })).toHaveAttribute(
+      'href',
+      '/synths'
+    );
+  });
+});

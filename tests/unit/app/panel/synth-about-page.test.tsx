@@ -30,7 +30,10 @@ const read = vi.hoisted(() => ({
   listFrom: vi.fn(),
 }));
 vi.mock('@/lib/app/bank/read', () => read);
-vi.mock('@/lib/app/catalogue/read', () => ({ listSynths: vi.fn() }));
+vi.mock('@/lib/app/catalogue/read', () => ({
+  listCatalogue: vi.fn(),
+  isPlayable: (entry: object) => !('comingSoon' in entry),
+}));
 vi.mock('@/lib/app/families/read', () => ({ listFamilies: vi.fn() }));
 vi.mock('@/lib/app/picker/site-settings', () => ({ sitePickerForPage: vi.fn() }));
 vi.mock('@/lib/logging', () => ({ logger: { warn: vi.fn() } }));
@@ -38,10 +41,13 @@ vi.mock('@/lib/logging', () => ({ logger: { warn: vi.fn() } }));
 import InstrumentAboutRoute, {
   generateMetadata,
 } from '@/app/(panel)/synths/about/[instrument]/page';
-import { listSynths } from '@/lib/app/catalogue/read';
+import { listCatalogue } from '@/lib/app/catalogue/read';
 import { listFamilies } from '@/lib/app/families/read';
 import { sitePickerForPage } from '@/lib/app/picker/site-settings';
 import { FACTORY_PICKER } from '@/lib/app/picker/settings';
+
+// who is asking: the whole catalogue unless a case says a guest in try-me (`f-try-me` t-401)
+vi.mock('@/lib/app/catalogue/scope', () => import('@/tests/helpers/catalogue-scope'));
 
 const BANK = { instruments: [] };
 const DETAIL = {
@@ -63,7 +69,7 @@ beforeEach(() => {
   read.loadBank.mockResolvedValue(BANK);
   read.detailFrom.mockReturnValue(DETAIL);
   read.listFrom.mockReturnValue(INSTRUMENTS);
-  vi.mocked(listSynths).mockResolvedValue(SYNTHS as never);
+  vi.mocked(listCatalogue).mockResolvedValue(SYNTHS as never);
   vi.mocked(listFamilies).mockResolvedValue(FAMILIES as never);
   vi.mocked(sitePickerForPage).mockResolvedValue(FACTORY_PICKER);
 });
@@ -120,6 +126,22 @@ describe('/synths/about/[instrument]', () => {
     ] as never);
     await expect(InstrumentAboutRoute(props('moog-minimoog'))).rejects.toThrow(
       'NEXT_REDIRECT /synths/model-d?member=minimoog'
+    );
+  });
+
+  it('sends an instrument a Coming Soon synth models to its page, the teaser, and keeps it out of the picker (f-try-me t-401)', async () => {
+    vi.mocked(listCatalogue).mockResolvedValue([
+      ...SYNTHS,
+      { id: 'sub-37', comingSoon: true },
+    ] as never);
+    const el = (await InstrumentAboutRoute(props('moog-minimoog'))) as ReactElement<
+      Record<string, unknown>
+    >;
+    expect(el.props.synths).toEqual(SYNTHS);
+
+    read.detailFrom.mockReturnValue({ ...DETAIL, synths: ['sub-37'] });
+    await expect(InstrumentAboutRoute(props('moog-sub-37'))).rejects.toThrow(
+      'NEXT_REDIRECT /synths/sub-37'
     );
   });
 

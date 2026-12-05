@@ -24,6 +24,11 @@ vi.mock('@/lib/app/sounds/public', () => ({
 import ExploreRoute from '@/app/(public)/explore/page';
 import { EXPLORE_PAGE_SIZE, type PublishedSoundCard } from '@/lib/app/sounds/data';
 import { exploreTags, listPublishedSounds } from '@/lib/app/sounds/public';
+import { FULL_CATALOGUE, getCatalogueScope, GUEST_PREVIEW } from '@/lib/app/catalogue/scope';
+import { listSynths } from '@/lib/app/catalogue/read';
+
+// who is asking: the whole catalogue unless a case says a guest in try-me (`f-try-me` t-401)
+vi.mock('@/lib/app/catalogue/scope', () => import('@/tests/helpers/catalogue-scope'));
 
 const card = (over: Partial<PublishedSoundCard>): PublishedSoundCard => ({
   slug: 'abcdefghjk',
@@ -65,18 +70,22 @@ describe('/explore', () => {
     expect(list.getByText('2 saves')).toBeInTheDocument();
   });
 
-  it('asks the read for the filters in the address, and drops one that does not parse', async () => {
+  it("asks the read for the filters in the address, for the viewer's scope, and drops one that does not parse", async () => {
     await renderPage({ synth: 'model-d', tag: 'bass', sort: 'saves', page: '2' });
-    expect(listPublishedSounds).toHaveBeenLastCalledWith({
-      synth: 'model-d',
-      tag: 'bass',
-      sort: 'saves',
-      page: 2,
-    });
-    expect(exploreTags).toHaveBeenCalledWith('model-d');
+    expect(listPublishedSounds).toHaveBeenLastCalledWith(
+      { synth: 'model-d', tag: 'bass', sort: 'saves', page: 2 },
+      FULL_CATALOGUE
+    );
+    expect(exploreTags).toHaveBeenCalledWith(FULL_CATALOGUE, 'model-d');
 
     await renderPage({ synth: 'NOT A SYNTH', tag: '!!', sort: 'loudest', page: 'x' });
-    expect(listPublishedSounds).toHaveBeenLastCalledWith({ sort: 'newest', page: 1 });
+    expect(listPublishedSounds).toHaveBeenLastCalledWith({ sort: 'newest', page: 1 }, FULL_CATALOGUE);
+
+    // a guest in try-me (`f-try-me` t-401): what is listed is what the read gives that scope
+    vi.mocked(getCatalogueScope).mockResolvedValueOnce(GUEST_PREVIEW);
+    await renderPage({});
+    expect(listPublishedSounds).toHaveBeenLastCalledWith({ sort: 'newest', page: 1 }, GUEST_PREVIEW);
+    expect(listSynths).toHaveBeenLastCalledWith(GUEST_PREVIEW);
   });
 
   it('shows the filters the read applied, and a way to clear them', async () => {

@@ -6,6 +6,12 @@
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import sitemap, { dynamic } from '@/app/sitemap';
+import { sharingSitemapPaths } from '@/components/app/sharing/sitemap';
+import { synthSitemapPaths } from '@/components/app/synth/sitemap';
+import { getCatalogueScope, getGuestScope, GUEST_PREVIEW } from '@/lib/app/catalogue/scope';
+
+// who is asking: the whole catalogue unless a case says a guest in try-me (`f-try-me` t-401)
+vi.mock('@/lib/app/catalogue/scope', () => import('@/tests/helpers/catalogue-scope'));
 
 vi.mock('@/components/app/bank/sitemap', () => ({
   bankSitemapPaths: vi.fn(async () => [
@@ -20,6 +26,13 @@ vi.mock('@/components/app/sharing/sitemap', () => ({
   ]),
 }));
 
+vi.mock('@/components/app/synth/sitemap', () => ({
+  synthSitemapPaths: vi.fn(async () => [
+    { path: '/synths/model-d', priority: 0.8, changeFrequency: 'weekly' },
+    { path: '/synths/sub-37', priority: 0.5, changeFrequency: 'weekly' },
+  ]),
+}));
+
 afterEach(() => {
   vi.unstubAllEnvs();
 });
@@ -29,7 +42,7 @@ describe('sitemap', () => {
     expect(dynamic).toBe('force-dynamic');
   });
 
-  it("lists the site's pages, then the databank's, the sharing ones and the lessons, as absolute URLs", async () => {
+  it("lists the site's pages, then the databank's, the sharing ones, the lessons and the synths, as absolute URLs", async () => {
     vi.stubEnv('NEXT_PUBLIC_APP_URL', 'https://example.test');
     const entries = await sitemap();
     const base = 'https://example.test';
@@ -46,8 +59,18 @@ describe('sitemap', () => {
       `${base}/sound-design-intro`,
       `${base}/sound-design-intro/approaching-sound-design`,
       `${base}/sound-design-intro/approaching-sound-design/going-further`,
+      `${base}/synths/model-d`,
+      `${base}/synths/sub-37`,
     ]);
-    expect(entries.at(-4)).toMatchObject({ priority: 0.4, changeFrequency: 'monthly' });
+    expect(entries.at(-6)).toMatchObject({ priority: 0.4, changeFrequency: 'monthly' });
+  });
+
+  it('reads the sharing and synth lists as a guest is served them, whoever asks (f-try-me t-401)', async () => {
+    vi.mocked(getGuestScope).mockResolvedValueOnce(GUEST_PREVIEW);
+    await sitemap();
+    expect(sharingSitemapPaths).toHaveBeenCalledWith(GUEST_PREVIEW);
+    expect(synthSitemapPaths).toHaveBeenCalledWith(GUEST_PREVIEW);
+    expect(getCatalogueScope).not.toHaveBeenCalled();
   });
 
   it('falls back to localhost when the app URL is not set', async () => {

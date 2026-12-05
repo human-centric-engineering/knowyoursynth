@@ -6,6 +6,7 @@
  */
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { getFamilyOf, listFamilies } from '@/lib/app/families/read';
+import { FULL_CATALOGUE, GUEST_PREVIEW } from '@/lib/app/catalogue/scope';
 import { logger } from '@/lib/logging';
 
 vi.mock('@/lib/db/client', () => ({
@@ -18,13 +19,18 @@ vi.mock('@/lib/logging', () => ({
 const { prisma } = await import('@/lib/db/client');
 
 const instrument = (id: string, maker: string, year: string) => ({ id, name: id, maker, year });
-const member = (slug: string, synthId: string | null, listed = true) => ({
+const member = (
+  slug: string,
+  synthId: string | null,
+  listed = true,
+  tryMe: 'LIVE' | 'COMING_SOON' = 'COMING_SOON'
+) => ({
   slug,
   label: slug.toUpperCase(),
   synthId,
   differences: `What ${slug} changed.`,
   instrument: instrument(`i-${slug}`, 'Maker', '1981'),
-  synth: synthId ? { listed } : null,
+  synth: synthId ? { listed, tryMe } : null,
 });
 const tb303 = (
   members = [member('td-3', 'td-3'), member('tb-303', 'tb-303')],
@@ -44,7 +50,7 @@ describe('listFamilies', () => {
   it('serves each family with its members in the order the table gives them', async () => {
     vi.mocked(prisma.synthFamily.findMany).mockResolvedValue([tb303()] as never);
 
-    expect(await listFamilies()).toEqual([
+    expect(await listFamilies(FULL_CATALOGUE)).toEqual([
       {
         id: 'tb-303',
         name: 'TB-303',
@@ -77,7 +83,7 @@ describe('listFamilies', () => {
       tb303([member('td-3', 'td-3'), member('tb-03', null)]),
     ] as never);
 
-    const [family] = await listFamilies();
+    const [family] = await listFamilies(FULL_CATALOGUE);
 
     expect(family.members.map((m) => [m.slug, m.synthId])).toEqual([
       ['td-3', 'td-3'],
@@ -95,7 +101,7 @@ describe('listFamilies', () => {
       ]),
     ] as never);
 
-    const [family] = await listFamilies();
+    const [family] = await listFamilies(FULL_CATALOGUE);
 
     expect(family.members.map((m) => m.slug)).toEqual(['td-3', 'tb-03']);
   });
@@ -105,7 +111,7 @@ describe('listFamilies', () => {
       tb303([member('td-3', 'td-3', false), member('tb-03', null), member('tb-303', 'tb-303')]),
     ] as never);
 
-    const [family] = await listFamilies();
+    const [family] = await listFamilies(FULL_CATALOGUE);
 
     expect(family.defaultMember).toBe('tb-303');
     expect(logger.debug).toHaveBeenCalledWith(
@@ -121,7 +127,34 @@ describe('listFamilies', () => {
       { ...tb303(), id: 'whole' },
     ] as never);
 
-    expect((await listFamilies()).map((f) => f.id)).toEqual(['whole']);
+    expect((await listFamilies(FULL_CATALOGUE)).map((f) => f.id)).toEqual(['whole']);
+  });
+});
+
+describe('for a guest while try-me is on (f-try-me t-401)', () => {
+  it('serves a live family whole, and leaves out a Coming Soon one, which a guest cannot play', async () => {
+    const live = (slug: string) => member(slug, slug, true, 'LIVE');
+    vi.mocked(prisma.synthFamily.findMany).mockResolvedValue([
+      { ...tb303([live('td-3'), live('tb-303')]), id: 'live' },
+      { ...tb303(), id: 'soon' },
+    ] as never);
+
+    expect((await listFamilies(FULL_CATALOGUE)).map((f) => f.id)).toEqual(['live', 'soon']);
+    expect((await listFamilies(GUEST_PREVIEW)).map((f) => f.id)).toEqual(['live']);
+  });
+
+  it('leaves a Coming Soon member out of a family read for a guest', async () => {
+    vi.mocked(prisma.synthFamily.findFirst).mockResolvedValue(
+      tb303([
+        member('td-3', 'td-3', true, 'LIVE'),
+        member('tb-03', null),
+        member('tb-303', 'tb-303', true, 'COMING_SOON'),
+      ]) as never
+    );
+
+    const family = await getFamilyOf('td-3', GUEST_PREVIEW);
+
+    expect(family?.members.map((m) => m.slug)).toEqual(['td-3', 'tb-03']);
   });
 });
 
@@ -129,7 +162,7 @@ describe('getFamilyOf', () => {
   it("serves the family a synth is a member of, looked up by the member's synth", async () => {
     vi.mocked(prisma.synthFamily.findFirst).mockResolvedValue(tb303() as never);
 
-    const family = await getFamilyOf('tb-303');
+    const family = await getFamilyOf('tb-303', FULL_CATALOGUE);
 
     expect(family?.id).toBe('tb-303');
     expect(vi.mocked(prisma.synthFamily.findFirst).mock.calls[0][0]).toMatchObject({
@@ -139,6 +172,6 @@ describe('getFamilyOf', () => {
 
   it('is null for a synth in no family', async () => {
     vi.mocked(prisma.synthFamily.findFirst).mockResolvedValue(null);
-    expect(await getFamilyOf('model-d')).toBeNull();
+    expect(await getFamilyOf('model-d', FULL_CATALOGUE)).toBeNull();
   });
 });

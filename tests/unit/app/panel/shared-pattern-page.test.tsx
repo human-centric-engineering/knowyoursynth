@@ -48,6 +48,9 @@ import { getSharedPattern } from '@/lib/app/patterns/public';
 import type { PublicPattern } from '@/lib/app/patterns/data';
 import { importPhrase } from '@/lib/app/sequencer/import';
 
+// who is asking: the whole catalogue unless a case says a guest in try-me (`f-try-me` t-401)
+vi.mock('@/lib/app/catalogue/scope', () => import('@/tests/helpers/catalogue-scope'));
+
 const SLUG = 'abcdefghjk';
 
 const PATTERN: PublicPattern = {

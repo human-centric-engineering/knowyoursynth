@@ -36,10 +36,19 @@ export function synthRows(id: string) {
     /** What `prisma.synth.findFirst` returns for the synth. */
     stored: {
       ...synth,
+      // The try-me columns' database defaults (`f-try-me` t-400): the seed never writes them, so a synth is Coming
+      // Soon and no sound ticked until an admin says otherwise. Only a guest in try-me reads them.
+      tryMe: 'COMING_SOON' as const,
       _count: { sounds: sounds.length },
       // Each with its pattern list as the read asks for it (t-224): none here, so each riff is named for its sound, as
       // the seed names a sound's riff pattern.
-      sounds: sounds.map((s, i) => ({ id: `row-${i}`, editedAt: null, ...s, patterns: none() })),
+      sounds: sounds.map((s, i) => ({
+        id: `row-${i}`,
+        editedAt: null,
+        tryMe: false,
+        ...s,
+        patterns: none(),
+      })),
       lineage: { ...lineage, editedAt: null },
       // The databank instrument it models (`f-link-suggestions` t-186): one, as most synths have.
       bankInstruments: [{ instrument: { id: `${id}-instrument`, name: synth.name } }],

@@ -24,6 +24,10 @@ import {
 import { readBank, readNames } from '@/components/app/bank/load';
 import { summarisePublicLinks } from '@/lib/app/links/read';
 import { loadBankData } from '@/prisma/seeds/app-knowyoursynth/bank-data';
+import { FULL_CATALOGUE } from '@/lib/app/catalogue/scope';
+
+// who is asking: the whole catalogue unless a case says a guest in try-me (`f-try-me` t-401)
+vi.mock('@/lib/app/catalogue/scope', () => import('@/tests/helpers/catalogue-scope'));
 
 vi.mock('next/navigation', () => ({
   notFound: vi.fn(() => {
@@ -104,7 +108,10 @@ describe('/bank/[tab]/[id]', () => {
 
     const el = await element(BankRowRoute(row('instruments', 'moog-minimoog')));
 
-    expect(summarisePublicLinks).toHaveBeenCalledWith({ target: 'instrument', id: 'moog-minimoog' });
+    expect(summarisePublicLinks).toHaveBeenCalledWith(
+      { target: 'instrument', id: 'moog-minimoog' },
+      FULL_CATALOGUE
+    );
     expect(el.props.links).toEqual(links);
   });
 
@@ -117,7 +124,7 @@ describe('/bank/[tab]/[id]', () => {
 
     const el = await element(BankRowRoute(row(t, id)));
 
-    expect(summarisePublicLinks).toHaveBeenCalledWith({ target, id });
+    expect(summarisePublicLinks).toHaveBeenCalledWith({ target, id }, FULL_CATALOGUE);
     expect(el.props.links).toEqual(links);
   });
 
