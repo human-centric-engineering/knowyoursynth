@@ -250,7 +250,10 @@ const R = (x0: number, y0: number, x1: number, y1: number): ViewRect => ({
   h: y1 - y0,
 });
 /** A knob's cream tile, on the black of its section. */
-const tile = (x: number, y: number, w = 72): void =>
+/** A knob's tile width, and a switch's, a little wider for the position names round it. */
+const KNOB_W = 72;
+const SWITCH_W = 78;
+const tile = (x: number, y: number, w = KNOB_W): void =>
   rect(x - w / 2, y - 39, x + w / 2, y + 44, CREAM, 6);
 const BIP_SCALE: KnobScale = {
   size: 10,
@@ -304,11 +307,18 @@ const rotary = (
   y: number,
   label: string,
   cap: string,
-  rest: Common & { options: ControlOption[]; def: string; angles: number[]; names?: string[] }
+  rest: Common & {
+    options: ControlOption[];
+    def: string;
+    angles: number[];
+    names?: string[];
+    /** The tile's width, wider than a switch's where a long position name at the side needs it and there is room. */
+    tileW?: number;
+  }
 ): void => {
-  const { options, angles, names, ...common } = rest;
+  const { options, angles, names, tileW = SWITCH_W, ...common } = rest;
   // a switch's tile is a little wider, for the position names round it
-  tile(x, y, 76);
+  tile(x, y, tileW);
   controls.push({
     id,
     type: 'knob',
@@ -648,7 +658,7 @@ knob(
   },
   false
 );
-rect(812, 432, 1075, 640, BLACK, 8);
+rect(812, 432, 1070, 640, BLACK, 8);
 tile(COL.mix, ROW[2]);
 line(905, 520, 925, 534, 1.5, CREAM);
 line(925, 534, 925, 545, 1.5, CREAM);
@@ -708,7 +718,8 @@ knob('intro.filter_amount', COL.lfoAmt, ROW[0], 'AMOUNT', CAP.yellow, {
   module: 'lfo',
   help: 'How far the LFO switch’s source moves the cut-off, either way, up to the filter’s whole range, with a dead band at 0. INTRO delays it after each new note.',
 });
-line(COL.lfo + 39, ROW[0], COL.lfoAmt - 39, ROW[0], 2, CREAM);
+// the route lines between tiles, edge to edge
+line(COL.lfo + SWITCH_W / 2, ROW[0], COL.lfoAmt - KNOB_W / 2, ROW[0], 2, CREAM);
 knob('lfo.rate', COL.lfo, ROW[1], 'RATE', CAP.yellow, {
   min: 0,
   max: 10,
@@ -738,7 +749,7 @@ knob('intro.delay', COL.lfo, ROW[2], 'INTRO', CAP.yellow, {
   module: 'lfo',
   help: 'Every new note takes PITCH MOD and the LFO AMOUNT back to nothing, and INTRO sets how long they take to come back in, from at once to about 8 seconds: delayed vibrato. The MOD wheel’s route is not delayed.',
 });
-line(COL.pitchMod + 39, ROW[2], COL.lfo - 39, ROW[2], 2, CREAM);
+line(COL.pitchMod + KNOB_W / 2, ROW[2], COL.lfo - KNOB_W / 2, ROW[2], 2, CREAM);
 
 // ── FILTER ─────────────────────────────────────────────────────────────────
 rotary('vcf.type', COL.filter, ROW[0], 'TYPE', CAP.red, {
@@ -798,8 +809,8 @@ knob('vcf.env_amount', COL.envAmt, ROW[2], 'AMOUNT', CAP.red, {
   module: 'filter',
   help: 'How far ENV 2 sweeps the cut-off, up to the filter’s whole range: above FREQUENCY clockwise, below it anticlockwise, with a dead band at 0.',
 });
-line(COL.filter + 39, ROW[2], COL.envAmt - 39, ROW[2], 2, CREAM);
-line(COL.envAmt + 39, ROW[2], ENV_X[0] - 39, ROW[2], 2, CREAM);
+line(COL.filter + KNOB_W / 2, ROW[2], COL.envAmt - KNOB_W / 2, ROW[2], 2, CREAM);
+line(COL.envAmt + KNOB_W / 2, ROW[2], ENV_X[0] - KNOB_W / 2, ROW[2], 2, CREAM);
 
 // ── ENVELOPES AND TRIGGERING ───────────────────────────────────────────────
 onBlack(1480, 241, 'ENVELOPES AND TRIGGERING');
@@ -857,6 +868,8 @@ rotary('alloc.function', ENV_X[3], ROW[0], 'FUNCTION', CAP.blue, {
   def: 'norm',
   angles: [-105, -63, -21, 21, 63, 105],
   names: ['NORM', 'ARP', 'DUO', 'N', 'A', 'D'],
+  // NORM, at the left, needs the room; GATE TIME's tile ends 4 short of this one's
+  tileW: 84,
   module: 'mode',
   help: 'NORM: one note at a time, the newest key. ARP: the held keys played in turn at TEMPO. DUO: two keys at once, one per oscillator. The HOLD positions do the same and keep the note on after you let go; here D HOLD plays as DUO, without the hold. With the arpeggiator on, its notes restart the envelopes and the TRIGGERING repeats and EXT position are not used.',
 });
@@ -902,7 +915,8 @@ const STAGE_LABEL = ['ATTACK', 'DECAY', 'SUSTAIN LEVEL', 'RELEASE'];
   });
 });
 text(ENV_X[3], ROW[2] - 35, '(DELAY)', 6);
-line(ENV_X[0], ROW[2] + 45, ENV_X[0], 528, 2, CREAM);
+// down to DELETE (x 1352)
+line(1352, ROW[2] + 44, 1352, 528, 2, CREAM);
 
 // ── SEQUENCE EDITING (the arpeggiator's modes) ────────────────────────────
 onBlack(1188, 531, 'REPEAT\nEVENT', 10);
@@ -1235,7 +1249,7 @@ const areas: Area[] = [
     module: 'mod',
     keywords: 'bend range mod wheel depth vibrato',
     rects: [R(650, 222, 750, 528)],
-    help: 'How far the wheels reach. BEND AMOUNT sets the pitch wheel’s range, up to about 14 semitones; the MOD PITCH and FILTER AMOUNTs set how much the MOD wheel brings in the LFO switch’s source on pitch and cut-off. They are stored with a voice, so each sound can have its own wheel ranges.',
+    help: 'How far the wheels reach. BEND AMOUNT sets the pitch wheel’s range, up to about 14 semitones; the MOD PITCH and FILTER AMOUNTs set how much the MOD wheel brings in the LFO switch’s source on pitch and cut-off. They are stored with a voice, so each sound can have its own wheel ranges. The wheels themselves are the app keyboard’s, where the mod wheel moves one way only; the hardware’s self-centres.',
   },
   {
     id: 'glide',
