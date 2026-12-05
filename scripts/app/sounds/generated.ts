@@ -65,6 +65,7 @@ export const GENERATED: Record<string, () => Promise<SpecModule>> = {
   'ms-5': () => import('@/scripts/app/sounds/ms-5/sounds'),
   neutron: () => import('@/scripts/app/sounds/neutron/sounds'),
   nymphes: () => import('@/scripts/app/sounds/nymphes/sounds'),
+  oscar: () => import('@/scripts/app/sounds/oscar/sounds'),
   'pearl-syncussion': () => import('@/scripts/app/sounds/pearl-syncussion/sounds'),
   polivoks: () => import('@/scripts/app/sounds/polivoks/sounds'),
   'poly-d': () => import('@/scripts/app/sounds/poly-d/sounds'),

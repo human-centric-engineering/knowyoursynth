@@ -42,6 +42,7 @@ export const NATIVE_SYNTHS: readonly string[] = [
   'minimoog-model-d',
   'd-mini',
   'motor-synth-mkii',
+  'oscar',
 ];
 
 export const isNativeSynth = (id: string): boolean => NATIVE_SYNTHS.includes(id);

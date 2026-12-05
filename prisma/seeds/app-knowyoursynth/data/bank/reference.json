@@ -4697,15 +4697,6 @@
       "source": "https://en.wikipedia.org/wiki/Voyetra-8"
     },
     {
-      "id": "osc-oscar",
-      "name": "OSC OSCar",
-      "maker": "Oxford Synthesiser Company",
-      "year": "1983",
-      "kind": "mono",
-      "text": "A monophonic synthesiser with limited duophony, two digital oscillators with additive harmonic editing, two combinable analogue filters, a 37-key keyboard, MIDI and a rubberised case.",
-      "source": "https://en.wikipedia.org/wiki/OSC_OSCar"
-    },
-    {
       "id": "paia-2720",
       "name": "PAiA 2720",
       "maker": "PAiA Electronics",

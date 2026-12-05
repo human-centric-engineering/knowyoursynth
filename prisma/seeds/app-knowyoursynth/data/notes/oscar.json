@@ -1,0 +1,66 @@
+{
+  "synth": "oscar",
+  "unusual": [
+    {
+      "target": "semitone",
+      "text": "Most of the OSCar’s settings are made by holding a button and pressing a key, and the keys are numbered along the foot of the panel, −12 to 24, for it: transposes, special waveforms, harmonics, voices and sequences. It let a programmable synth fit on a small panel."
+    },
+    {
+      "target": "osc1.special",
+      "text": "Besides the WAVEFORM switch, each oscillator can play a special waveform: five pre-sets (full organ, harpsichord, strong lead, double and triple pulse) or a wave built from harmonics. The special waveform overrides the switch until you turn the switch or choose it again."
+    },
+    {
+      "target": "wave.h2",
+      "text": "Waveforms are built by addition: harmonics 1 to 24, each pressed in with INS one step at a time, 1/n of full level a step, until it is as loud as the fundamental. Five built waveforms can be stored beside the five pre-sets."
+    },
+    {
+      "target": "vcf.separation",
+      "text": "The filter is two 12 dB filters whose cut-offs move together. At no separation they make one 24 dB slope; pulled apart, up to four octaves, they leave a gentler slope with two resonant peaks, or on BP a band whose width you set."
+    },
+    {
+      "target": "intro.delay",
+      "text": "The LFO reaches pitch and filter by two routes at once: PITCH MOD and AMOUNT here, which INTRO takes away at every new note and brings back over up to 8 seconds, and the MOD wheel’s own amounts, which it does not. The two can add or cancel."
+    },
+    {
+      "target": "lfo.wave",
+      "text": "The LFO switch has two positions that are not waves: ENV sends the filter envelope through the LFO’s routes, for pitch sweeps, and KBD the keyboard, so the same knobs set how far pitch or the filter follow the keys. Its square moves one way only, for trills that keep the note played."
+    },
+    {
+      "target": "env2.release",
+      "text": "ENV 2 has a hidden delay: with its SUSTAIN LEVEL at zero, its RELEASE knob sets a wait of up to a second before the attack, and the sweep falls at the DECAY rate."
+    },
+    {
+      "target": "trigsel.mode",
+      "text": "TRIGGERING can restart the envelopes on a clock of their own, TEMPO, while a key is held: ENV 1, ENV 2 or both, which also gives arpeggios their attacks back."
+    },
+    {
+      "target": "alloc.function",
+      "text": "FUNCTION has DUO, which plays two keys at once, one on each oscillator, through the one filter. TRIGGERING and FUNCTION are stored with a voice but obey it only in their programmable positions (SG or MULT, and NORM), so a set-up such as an arpeggio with repeats survives a change of voice."
+    },
+    {
+      "target": "mix.filter_drive",
+      "text": "FILTER DRIVE has no knob of its own: hold STORE and turn VOLUME. It is stored with each voice, where VOLUME is not."
+    },
+    {
+      "target": "perf.bend_amount",
+      "text": "The wheels’ ranges are stored with each voice: BEND AMOUNT up to about 14 semitones, and the MOD wheel’s own pitch and filter amounts."
+    }
+  ],
+  "limits": {
+    "intro": "Modelled: both oscillators’ waveforms, PWM, OCTAVE SHIFT, DETUNE, the octave and both transposes; the five pre-set special waveforms and the edit waveform built from 24 harmonics; OSC and NOISE BALANCE and FILTER DRIVE; the dual filter with LP, BP and HP, with and without tracking, SEPARATION and Q; both envelopes, ENV 2’s pre-attack delay included; the LFO’s six positions with INTRO, PITCH MOD and AMOUNT, and the MOD wheel route; BEND AMOUNT; the six glide types; single and multiple triggering, envelope repeats on TEMPO and the trigger input; DUO, the arpeggiator with its directions and modes, and HOLD.",
+    "items": [
+      {
+        "title": "What is not modelled",
+        "text": "Voice memory (the 24 pre-set and 12 programmable voices, VOICE and the edit-find display): every sound here is a panel voice, kept in the library. The five programmable waveform memories (keys −8 to −12), which are global memory rather than part of a voice. The sequencer, its chains and the accompaniment of a sequence in DUO, REPEAT EVENT and SEQ: the riff player under the keyboard plays the notes. SPACE. GATE TIME: a repeat here holds for half the beat. The external trigger divider, TEMPO’s EXT position and the trigger output. Cassette save and load, and MIDI."
+      },
+      {
+        "title": "Where the app’s OSCar differs",
+        "text": "Buttons are held by clicking them, and the keys they take appear as buttons over their numbers: the hardware’s key presses. The arpeggiator restarts both envelopes on every note, as the OSCar’s does only with TRIGGERING at RPT 1&2, and here the repeat positions do nothing more while it runs. D HOLD plays as DUO, without the hold; A HOLD latches the arpeggio, in HANDS-ON mode too. The PWM LFOs run at a fixed rate, where the hardware’s follow the note. The glide takes the same time over any interval in every type. The MOD wheel moves one way here; the hardware’s is sprung both ways from the centre. The bend wheel’s readout always shows its full 14 semitones, whatever BEND AMOUNT is."
+      },
+      {
+        "title": "The app’s readings of the manual",
+        "text": "The manual describes the pre-set special waveforms in a line each, so their harmonics are the app’s: full organ is squares in six octaves, as it says; harpsichord a sawtooth with the 8th to 24th harmonics lifted; strong lead a pulse a fifth of the cycle wide; double and triple pulse two and three narrow pulses in a cycle. It does not say whether the filters and VCA are analogue, where FREQUENCY sits between the two cut-offs (here in the middle) or the curve of each knob between its ends, which are the manual’s: FREQUENCY 16 Hz to 16 kHz, LFO RATE a cycle in 30 seconds to 30 Hz, TEMPO a beat in 4 seconds to 32 a second, INTRO up to 8 seconds, ENV 1’s attack to 15 seconds and every other stage to 60."
+      }
+    ]
+  }
+}

@@ -231,6 +231,10 @@ describe.each(LISTED)('the %s page', (id) => {
     const shared = new Set([
       ...unbranded,
       ...def.controls.flatMap((c) => lines(c.label)),
+      // a knob's printed scale (the OSCar's NOISE BALANCE prints "OSC", as its wordmark does)
+      ...def.controls.flatMap((c) =>
+        c.type === 'knob' ? (c.scale?.labels ?? []).flatMap((l) => lines(l.text)) : []
+      ),
       ...def.jacks.flatMap((j) => lines(j.label)),
     ]);
     for (const mark of marks)

@@ -21,7 +21,7 @@ python3 validate_synth.py --schema synth-blueprint.schema.json */*.synth.json
 
 Without `jsonschema` installed it runs the referential checks only.
 
-## In the app (57)
+## In the app (58)
 
 | Folder                                                     | Synth                                                                                                                                                            | Spec schema |
 | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
@@ -60,6 +60,7 @@ Without `jsonschema` installed it runs the referential checks only.
 | [`ms-5`](./ms-5/README.md)                                 | Behringer MS-5                                                                                                                                                   | 0.13.0      |
 | [`neutron`](./neutron/README.md)                           | Behringer NEUTRON                                                                                                                                                | 0.2.0       |
 | [`nymphes`](./nymphes/README.md)                           | Dreadbox Nymphes                                                                                                                                                 | 0.12.0      |
+| [`oscar`](./oscar/README.md)                               | Oxford Synthesiser Company OSCar                                                                                                                                 | 0.13.0      |
 | [`pearl-syncussion`](./pearl-syncussion/README.md)         | Pearl Syncussion SY-1 (Syncussion-1) control board                                                                                                               | 0.10.0      |
 | [`polivoks`](./polivoks/README.md)                         | Formanta Polivoks (Поливокс) electronic music synthesizer                                                                                                        | 0.13.0      |
 | [`poly-d`](./poly-d/README.md)                             | Behringer Poly D                                                                                                                                                 | 0.7.0       |

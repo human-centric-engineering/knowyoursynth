@@ -1,0 +1,40 @@
+{
+  "synth": "oscar",
+  "title": "From the Wasp to the OSCar",
+  "intro": "Chris Huggett designed the EDP Wasp in 1978, a cheap synth that paired digitally made oscillators with a filter. After Electronic Dream Plant closed he founded the Oxford Synthesiser Company and took the idea much further in the OSCar of 1983: a monophonic synth with a microprocessor at its heart, programmable voices, waveforms built from harmonics, a dual filter, an arpeggiator and a sequencer. MIDI was fitted at the factory or added as a kit.",
+  "timeline": [
+    {
+      "year": "1978",
+      "name": "EDP Wasp",
+      "text": "Huggett’s first synth, made with Adrian Wagner at Electronic Dream Plant: digital oscillators and a filter at a low price."
+    },
+    {
+      "year": "1983",
+      "name": "OSCar",
+      "tag": "This synth",
+      "text": "Two digital oscillators with special and additive waveforms, a dual 12 dB filter, two envelopes, an LFO with a delayed route, an arpeggiator, a sequencer, DUO playing and voice memory."
+    },
+    {
+      "year": "1993",
+      "name": "Novation Bass Station",
+      "text": "A monophonic synth Huggett worked on for Novation, one of many instruments he went on to work on there."
+    },
+    {
+      "year": "2023",
+      "name": "PWM Mantis",
+      "text": "Completing Huggett’s last design concept, with OSCar wavetables among its waves and a dual filter in the OSCar’s manner."
+    }
+  ],
+  "relatives": [
+    {
+      "name": "EDP Wasp",
+      "years": "1978",
+      "text": "By the same designer: digital oscillators and a filter, the idea the OSCar grew from."
+    },
+    {
+      "name": "PWM Mantis",
+      "years": "2023",
+      "text": "A duophonic and four-voice synth completing Huggett’s last design, with OSCar wavetables and a dual filter."
+    }
+  ]
+}

@@ -80,6 +80,7 @@ const LOADERS: Record<string, () => Promise<{ default: AppSynthDef }>> = {
   'minimoog-model-d': () => import('@/lib/app/synths/defs/minimoog-model-d'),
   'd-mini': () => import('@/lib/app/synths/defs/d-mini'),
   'motor-synth-mkii': () => import('@/lib/app/synths/defs/motor-synth-mkii'),
+  oscar: () => import('@/lib/app/synths/defs/oscar'),
 };
 
 /** Every id a loader exists for. */

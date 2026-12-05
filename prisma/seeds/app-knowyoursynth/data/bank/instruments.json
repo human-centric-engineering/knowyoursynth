@@ -1042,6 +1042,17 @@
       "app": ["motor-synth-mkii"],
       "text": "An electromechanical desktop synthesiser from Riga whose oscillators are eight brushless motors, four for each of two voices, read by optical sensors and electromagnetic pickups, beside a digital DCO voice, with analogue filters, four-note polyphony, ACCEL and BRAKE pitch envelopes, cross modulation, three modulators and a sequencer.",
       "source": "https://www.synthtopia.com/content/2022/05/12/superbooth-2022-gamechanger-audio-unveils-motor-synth-mkii/"
+    },
+    {
+      "id": "osc-oscar",
+      "name": "OSC OSCar",
+      "maker": "Oxford Synthesiser Company",
+      "year": "1983",
+      "kind": "mono",
+      "people": ["chris-huggett"],
+      "app": ["oscar"],
+      "text": "A programmable monophonic synthesiser from Oxford that also plays two notes at once: two digital oscillators with five pre-set special waveforms and five more built from up to 24 harmonics, a dual 12 dB filter whose cut-offs can be pulled up to four octaves apart, an arpeggiator, a sequencer and 37 keys. MIDI was fitted at the factory or added as a kit.",
+      "source": "https://en.wikipedia.org/wiki/OSC_OSCar"
     }
   ]
 }
