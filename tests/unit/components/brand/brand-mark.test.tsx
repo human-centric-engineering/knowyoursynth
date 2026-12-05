@@ -36,10 +36,13 @@ describe('BrandMark default', () => {
   // mocks the seam HOISTED. Driving a brand from here needs doMock +
   // resetModules + re-import, which races the module graph and failed on CI.
 
-  it('renders as a bare string with no wrapper element (byte-for-byte header)', async () => {
+  // FORK (Know Your Synth, t-395): the slot is filled with the knob mark beside
+  // the name, so the "bare string, no wrapper" case is pinned to the fork's shape.
+  it('renders the knob mark as decoration beside the name', async () => {
     const container = await renderBrandMark();
-    // No element node is added — just the text node, so the surrounding <Link>
-    // styling is preserved exactly.
-    expect(container.children).toHaveLength(0);
+    const svg = container.querySelector('svg');
+    expect(svg).not.toBeNull();
+    expect(svg?.getAttribute('aria-hidden')).toBe('true');
+    expect(container.textContent).toBe('Sunrise');
   });
 });

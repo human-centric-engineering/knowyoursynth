@@ -24,8 +24,11 @@ describe('auth brand slots, as shipped', () => {
     expect(container).toBeEmptyDOMElement();
   });
 
-  it('AuthBrand renders nothing', () => {
+  // FORK (Know Your Synth, t-395): AuthBrand is filled with the knob mark over
+  // the name, so its case is pinned to that; AuthBand keeps its empty guard.
+  it('AuthBrand renders the knob mark over the brand name', () => {
     const { container } = render(<AuthBrand />);
-    expect(container).toBeEmptyDOMElement();
+    expect(container.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
+    expect(container.textContent).toBe('Sunrise');
   });
 });
