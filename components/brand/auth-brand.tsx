@@ -1,3 +1,6 @@
+import { KnobMark } from '@/components/app/brand/knob-mark';
+import { BRAND } from '@/lib/brand';
+
 /**
  * The sign-in brand slots: two places a fork can put its brand on the auth
  * pages (sign-in, sign-up, password reset, email verification, invitations).
@@ -40,7 +43,16 @@ export function AuthBand(): React.ReactNode {
   return null;
 }
 
-/** Brand above the form, inside the centred column. Renders nothing by default. */
+/**
+ * Brand above the form, inside the centred column. Renders nothing by default.
+ *
+ * FORK (Know Your Synth): the knob mark over the name (t-395).
+ */
 export function AuthBrand(): React.ReactNode {
-  return null;
+  return (
+    <div className="text-foreground mb-6 flex flex-col items-center gap-2">
+      <KnobMark className="h-14 w-14" />
+      <span className="text-xl font-semibold tracking-tight">{BRAND.name}</span>
+    </div>
+  );
 }
