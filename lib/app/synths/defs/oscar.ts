@@ -2,8 +2,9 @@
  * Oxford Synthesiser Company OSCar (t-273): the definition. Written from the owner's spec
  * (`.context/app/synth-data/oscar/oscar.synth.json`, schema 0.13.0, from the Operating Instructions) and the
  * photo in that folder's `raw/` (`Oscar2.jpg`, 2500 × 1327, the instrument from above). Positions are pixels on that
- * photo: the main panel moved left by `X()` / `Y()`, and the left-hand controller (BEND and MOD wheels, the OCTAVE
- * buttons and SPACE, beside the keys on the hardware) stood to the left of it by `LX()` / `LY()`, so no keybed is drawn.
+ * photo: the main panel moved to the origin by `X()` / `Y()`. The left-hand controller beside the keys (BEND and MOD
+ * wheels, the OCTAVE buttons and SPACE) is not drawn: the app's keyboard has its own wheels, and the OCTAVE lamps set
+ * the octave.
  *
  * The voice is the engine's single subtractive voice with the pieces t-393 added for it:
  *
@@ -63,11 +64,8 @@ import { clamp, expMap, fmtHz, fmtSemi, fmtTime } from '@/lib/app/synths/lib/map
 
 // ── Coordinates ────────────────────────────────────────────────────────────
 /** The main panel: photo x 318 to 2182, y 205 to 722. */
-const X = (x: number): number => x + 40;
+const X = (x: number): number => x - 312;
 const Y = (y: number): number => y - 205;
-/** The left-hand controller, photo x 285 to 590 and y 790 to 1090, stood to the left of the main panel. */
-const LX = (x: number): number => x - 272;
-const LY = (y: number): number => y - 690;
 /** Key `k`'s number on the strip along the panel's foot (key −12 is the bottom C, 24 the top C). */
 const KX = (k: number): number => 1142 + 40.55 * k;
 const STRIP_Y = 673;
@@ -188,7 +186,6 @@ const marks: PanelMark[] = [];
 
 type TextRest = Partial<Pick<TextDecor, 'fill' | 'weight' | 'anchor' | 'brand' | 'spacing'>>;
 type Common = Omit<ControlCommon, 'id' | 'x' | 'y'>;
-type At = (x: number) => number;
 /** What a select helper takes besides its options: a pressed-again value and a readout. */
 type SelectRest = Common & { offValue?: string; fmt?: (v: OptionValue) => string };
 
@@ -207,16 +204,8 @@ const text = (x: number, y: number, t: string, size = 11, rest: TextRest = {}): 
 /** Lettering on a black band. */
 const onBlack = (x: number, y: number, t: string, size = 13, rest: TextRest = {}): void =>
   text(x, y, t, size, { fill: CREAM, ...rest });
-const rect = (
-  x0: number,
-  y0: number,
-  x1: number,
-  y1: number,
-  fill: string,
-  r = 0,
-  at: [At, At] = [X, Y]
-): void => {
-  decor.push({ t: 'rect', x: at[0](x0), y: at[1](y0), w: x1 - x0, h: y1 - y0, r, fill });
+const rect = (x0: number, y0: number, x1: number, y1: number, fill: string, r = 0): void => {
+  decor.push({ t: 'rect', x: X(x0), y: Y(y0), w: x1 - x0, h: y1 - y0, r, fill });
 };
 const line = (x1: number, y1: number, x2: number, y2: number, w = 1.5, stroke?: string): void => {
   decor.push({
@@ -237,9 +226,10 @@ const R = (x0: number, y0: number, x1: number, y1: number): ViewRect => ({
 });
 /** A knob's cream tile, on the black of its section. */
 const tile = (x: number, y: number, w = 78): void =>
-  rect(x - w / 2, y - 32, x + w / 2, y + 48, CREAM, 7);
+  rect(x - w / 2, y - 36, x + w / 2, y + 47, CREAM, 6);
 const BIP_SCALE: KnobScale = {
   size: 10,
+  numR: 1.45,
   labels: [
     { at: -5, text: '−' },
     { at: 0, text: '0' },
@@ -277,7 +267,8 @@ const knob = (
     label,
     labelPos: 'bottom',
     labelSize: 10,
-    labelGap: 6,
+    // the renderer drops a name below printed scale marks; pull it back up so it stays on the cream tile
+    labelGap: rest.scale?.labels ? -8 : 4,
     ...rest,
   });
 };
@@ -306,15 +297,15 @@ const rotary = (
     label,
     labelPos: 'bottom',
     labelSize: 10,
-    labelGap: 6,
+    labelGap: 4,
     scale: { size: 7, numR: 1.5 },
     ...common,
   });
 };
 /** A round black push button, drawn for a mark or under a select's option. */
-const pushCap = (x: number, y: number, at: [At, At] = [X, Y]): void => {
-  decor.push({ t: 'circle', x: at[0](x), y: at[1](y), r: 14, fill: CREAM, stroke: BLACK, sw: 2 });
-  decor.push({ t: 'circle', x: at[0](x), y: at[1](y), r: 10, fill: BLACK, stroke: '#000', sw: 1 });
+const pushCap = (x: number, y: number): void => {
+  decor.push({ t: 'circle', x: X(x), y: Y(y), r: 14, fill: CREAM, stroke: BLACK, sw: 2 });
+  decor.push({ t: 'circle', x: X(x), y: Y(y), r: 10, fill: BLACK, stroke: '#000', sw: 1 });
 };
 const mark = (
   id: string,
@@ -338,16 +329,42 @@ const btnMark = (
 };
 
 // ── The case: black sections on the cream panel ───────────────────────────
-// the left-hand controller's plate, and the case edge between it and the main panel
-rect(285, 790, 615, 1090, BLACK, 8, [LX, LY]);
-decor.push({ t: 'rect', x: 347, y: 0, w: 9, h: 520, fill: '#0d0d0f' });
-// the main panel's black sections, with cream gutters between them
+// the main panel's black sections, with the cream notches the case's bars stand in
 rect(362, 222, 1655, 640, BLACK, 10);
-rect(652, 222, 664, 520, CREAM);
-rect(922, 222, 934, 432, CREAM);
-rect(1300, 222, 1310, 432, CREAM);
-rect(746, 432, 806, 640, CREAM);
-rect(1075, 528, 1085, 640, CREAM);
+rect(588, 222, 668, 424, CREAM, 8);
+rect(918, 222, 988, 434, CREAM, 8);
+rect(1242, 222, 1308, 436, CREAM, 8);
+rect(740, 436, 812, 640, CREAM, 8);
+rect(1070, 440, 1140, 640, CREAM, 8);
+// the case's raised black bars across the panel, stopped short of the key numbers
+const bar = (x0: number, y0: number, x1: number, y1: number): void => {
+  decor.push({
+    t: 'rect',
+    x: X(x0),
+    y: Y(y0),
+    w: x1 - x0,
+    h: y1 - y0,
+    r: 9,
+    fill: '#141416',
+    hw: true,
+  });
+  decor.push({
+    t: 'rect',
+    x: X(x0) + 4,
+    y: Y(y0) + 6,
+    w: 5,
+    h: y1 - y0 - 12,
+    r: 2.5,
+    fill: '#34343a',
+    hw: true,
+  });
+};
+bar(603, 205, 655, 414);
+bar(928, 205, 978, 424);
+bar(1252, 205, 1298, 426);
+bar(1658, 205, 1694, 648);
+bar(752, 446, 800, 648);
+bar(1082, 450, 1128, 648);
 // the nameplate
 rect(1695, 228, 2130, 638, BLACK, 10);
 
@@ -474,7 +491,7 @@ knob('perf.bend_amount', 711, 300, 'AMOUNT', CAP.black, {
   module: 'mod',
   help: 'How far the BEND wheel takes both oscillators at its ends, from nothing up to about 14 semitones up or down.',
 });
-text(711, 266, '-BEND-', 8);
+text(711, 274, '-BEND-', 7);
 knob('modw.pitch_amount', 703, 383, 'PITCH AMOUNT', CAP.black, {
   min: 0,
   max: 10,
@@ -485,7 +502,7 @@ knob('modw.pitch_amount', 703, 383, 'PITCH AMOUNT', CAP.black, {
   module: 'mod',
   help: 'How much the MOD wheel brings the LFO switch’s source in on pitch, up to a 7 semitone swing at the wheel’s end. INTRO does not delay this route.',
 });
-text(703, 349, '-MOD-', 8);
+text(703, 357, '-MOD-', 7);
 knob('modw.filter_amount', 692, 466, 'FILTER AMOUNT', CAP.black, {
   min: 0,
   max: 10,
@@ -512,7 +529,7 @@ rotary('glide.type', 794, 300, 'TYPE', CAP.grey, {
   module: 'glide',
   help: 'N glides every note; A (auto) only from a key still held; G (glissando) moves in semitone steps. On the hardware the FIX positions take the same time over any distance and the first three longer over a wider jump; here every type takes the TIME over any distance, longer on the first three.',
 });
-onBlack(830, 264, 'FIX', 7);
+onBlack(830, 258, 'FIX', 7);
 knob('glide.time', 784, 383, 'TIME', CAP.grey, {
   min: 0,
   max: 10,
@@ -531,6 +548,7 @@ knob('mix.osc_balance', 876, 300, 'OSC BALANCE', CAP.white, {
   step: 0.1,
   scale: {
     size: 10,
+    numR: 1.45,
     labels: [
       { at: -5, text: '1' },
       { at: 0, text: '=' },
@@ -549,6 +567,7 @@ knob('mix.noise_balance', 868, 383, 'NOISE BALANCE', CAP.white, {
   step: 0.1,
   scale: {
     size: 9,
+    numR: 1.45,
     labels: [
       { at: -5, text: 'OSC' },
       { at: 0, text: '=' },
@@ -856,18 +875,18 @@ const STAGE_LABEL = ['ATTACK', 'DECAY', 'SUSTAIN LEVEL', 'RELEASE'];
     });
   });
 });
-text(1605, 444, '(DELAY)', 7);
+text(1605, 447, '(DELAY)', 6);
 line(1352, 520, 1352, 528, 2, CREAM);
 
 // ── SEQUENCE EDITING (the arpeggiator's modes) ────────────────────────────
-onBlack(1188, 540, 'REPEAT\nEVENT', 10);
+onBlack(1188, 531, 'REPEAT\nEVENT', 10);
 onBlack(1188, 590, '(JUMP TO END)', 8);
 onBlack(1270, 540, 'INSERT', 10);
 onBlack(1352, 540, 'DELETE', 10);
 onBlack(1311, 563, 'CLEAR\nSEQ', 7);
 onBlack(1478, 543, '<  STEP  >', 10);
-onBlack(1436, 555, 'SINGLE/\nSTOP', 7);
-onBlack(1519, 555, 'START/\nREPEAT', 7);
+onBlack(1401, 549, 'SINGLE/\nSTOP', 7);
+onBlack(1556, 549, 'START/\nREPEAT', 7);
 onBlack(1478, 567, 'END\nEDIT', 7);
 rect(1580, 530, 1640, 548, CREAM, 3);
 text(1610, 539, 'BEAT', 11);
@@ -943,9 +962,12 @@ arpSelect(
 // ── The nameplate and the sockets ─────────────────────────────────────────
 text(1855, 345, 'OSC', 170, { fill: CREAM, brand: true, spacing: '0.02em' });
 text(2045, 290, 'ar', 90, { fill: CREAM, brand: true });
-line(1990, 330, 2100, 330, 5, CREAM);
-rect(1745, 528, 2090, 628, CREAM, 6);
-rect(1752, 535, 2083, 621, BLACK, 4);
+// the wordmark's underline and the badge's frame are the maker's marks too
+decor.push(
+  { t: 'line', x1: X(1990), y1: Y(330), x2: X(2100), y2: Y(330), w: 5, stroke: CREAM, brand: true },
+  { t: 'rect', x: X(1745), y: Y(528), w: 345, h: 100, r: 6, fill: CREAM, brand: true },
+  { t: 'rect', x: X(1752), y: Y(535), w: 331, h: 86, r: 4, fill: BLACK, brand: true }
+);
 text(1918, 563, 'PROGRAMMABLE', 30, { fill: CREAM, brand: true });
 text(1918, 600, 'MUSIC  SYNTHESISER', 17, { fill: CREAM, weight: 500, brand: true });
 rect(2025, 388, 2098, 488, CREAM, 5);
@@ -1175,59 +1197,6 @@ controls.push({
   ],
   help: 'Holds one of these buttons down, as the hardware is played: the keys it takes then show as buttons over their numbers along the foot of the panel (the transposes, the special waveforms and the harmonics), and with STORE the VOLUME knob sets FILTER DRIVE. Click it again to let go.',
 });
-
-// ── The left-hand controller ──────────────────────────────────────────────
-const ltext = (x: number, y: number, t: string, size = 12): void => {
-  decor.push({
-    t: 'text',
-    x: LX(x),
-    y: LY(y) + size * 0.36,
-    text: t,
-    size,
-    anchor: 'middle',
-    weight: 700,
-    fill: CREAM,
-  });
-};
-ltext(368, 803, 'BEND');
-ltext(440, 803, 'MOD');
-ltext(563, 805, 'OCTAVE');
-ltext(564, 822, '<          >', 12);
-ltext(514, 916, 'SPACE', 11);
-[368, 440].forEach((x) => {
-  rect(x - 26, 828, x + 26, 1010, '#050506', 5, [LX, LY]);
-  rect(x - 18, 870, x + 18, 960, '#2a2a2e', 7, [LX, LY]);
-});
-pushCap(537, 852, [LX, LY]);
-pushCap(592, 852, [LX, LY]);
-pushCap(573, 918, [LX, LY]);
-const LR = (x0: number, y0: number, x1: number, y1: number): ViewRect => ({
-  x: LX(x0),
-  y: LY(y0),
-  w: x1 - x0,
-  h: y1 - y0,
-});
-mark(
-  'perf.wheels',
-  'BEND and MOD wheels',
-  'mod',
-  'Self-centring wheels. BEND moves both oscillators as far as BEND AMOUNT sets; MOD brings in the LFO switch’s source on pitch and cut-off by the MOD amounts. Here the pitch and mod wheels beside the app’s keyboard do their work; the mod wheel moves one way only.',
-  LR(340, 825, 468, 1012)
-);
-mark(
-  'perf.octave',
-  'OCTAVE buttons',
-  'osc',
-  'Step both oscillators down or up an octave, shown on the OCTAVE lamps. Here click the lamp for the octave you want.',
-  LR(518, 795, 612, 872)
-);
-mark(
-  'perf.space',
-  'SPACE',
-  'mode',
-  'Fires the envelopes without a key; in sequence editing it enters a rest, and with the arpeggiator in MEMORY it adds notes. Not modelled here: play a key.',
-  LR(490, 898, 595, 940)
-);
 
 // ── Areas ──────────────────────────────────────────────────────────────────
 const areas: Area[] = [

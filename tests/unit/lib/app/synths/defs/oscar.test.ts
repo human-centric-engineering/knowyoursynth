@@ -358,8 +358,17 @@ describe('the panel', () => {
     expect(readout('modw.filter_amount', 10)).toBe('100 %');
   });
 
-  it('tags the OSCar wordmark and the nameplate as the maker’s marks', () => {
+  it('tags the OSCar wordmark, its underline and the nameplate badge as the maker’s marks', () => {
     const brand = oscar.decor.filter((d) => d.brand).map((d) => (d.t === 'text' ? d.text : d.t));
-    expect(brand).toEqual(['OSC', 'ar', 'PROGRAMMABLE', 'MUSIC  SYNTHESISER']);
+    // the underline, then the badge's cream frame and its black face
+    expect(brand).toEqual([
+      'OSC',
+      'ar',
+      'line',
+      'rect',
+      'rect',
+      'PROGRAMMABLE',
+      'MUSIC  SYNTHESISER',
+    ]);
   });
 });
