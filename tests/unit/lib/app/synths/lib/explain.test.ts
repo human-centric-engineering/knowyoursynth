@@ -1247,6 +1247,22 @@ describe('explainCable: liveSource / kindOf coverage for less common source sign
     expect(r?.carries).toContain('the delayed vibrato: nothing');
   });
 
+  it('a vibrato carrying a utility fed from the vibrato reads as a loop, without recursing', () => {
+    const looped = {
+      ...def,
+      toEngine: (vv: typeof v, ctx: Parameters<typeof def.toEngine>[1]) => {
+        const ep = def.toEngine(vv, ctx);
+        return {
+          ...ep,
+          lfo: { ...ep.lfo, vibSrc: 'slew' },
+          normals: { ...ep.normals, slewIn: 'vib' },
+        };
+      },
+    };
+    const r = explainCable(looped, 'vib.out', 'pitch.in', v, []);
+    expect(r?.carries).toContain('fed back on itself');
+  });
+
   it('a vibrato carrying the keyboard reads as per-octave tracking, not a swing either way', () => {
     const kbd = {
       ...def,

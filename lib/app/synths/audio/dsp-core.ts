@@ -1207,6 +1207,8 @@ function createVoice(
       (normSig[d] >= 0 && normAmt[d] !== 0) || destAmt[d].some((a) => a !== 0);
     mmOn = fed(DI.vcfBpIn) || fed(DI.vcfHpIn);
     if (!mmOn) fPrevBp = fPrevHp = 0;
+    // the multimode inputs take the plain SVF, so the dual filter's second section rests until they go (see `sep`)
+    else jc1 = jc2 = 0;
     ovtInOn = fed(DI.ovtIn);
     macOn = fed(DI.mWave) || fed(DI.mTimbre) || fed(DI.mShape);
     waveOn[0] = fed(DI.wave1);

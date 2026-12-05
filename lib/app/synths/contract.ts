@@ -2047,8 +2047,8 @@ export interface LfoParams {
   /**
    * What the `vib` signal carries, faded in over `vibDelay` after each new note: absent, the LFO's sine; otherwise this
    * signal (the OSCar's INTRO, which delays whatever its LFO switch picks: the LFO, the filter envelope or the
-   * keyboard, while its mod wheel takes the same source undelayed). A signal worked out later in the sample (`env2`) is
-   * read as it was one sample before. Checked at run time: 'vib' itself would feed the vibrato back on itself, so it
+   * keyboard, while its mod wheel takes the same source undelayed). A signal worked out later in the sample than the LFO (the
+   * envelopes, gates and filter outputs) is read as it was one sample before. Checked at run time: 'vib' itself would feed the vibrato back on itself, so it
    * counts as absent; a name the voice does not have carries nothing.
    */
   vibSrc?: EngineSignal;

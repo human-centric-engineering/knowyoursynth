@@ -593,6 +593,8 @@ const unipolar = (leaf: Leaf, ep: Voice) =>
     'eon',
   ].includes(carried(ep, leaf.root));
 
+/** Set while `liveSource` describes what the vibrato carries, to stop at a loop back into the vibrato. */
+let inVibSrc = false;
 /** "the LFO (triangle, 5.2 Hz)" – the real source with the facts that matter right now. */
 function liveSource(ctx: Ctx, leaf: Leaf): string {
   const { def, ep } = ctx;
@@ -613,10 +615,18 @@ function liveSource(ctx: Ctx, leaf: Leaf): string {
   if (r === 'lfoTri' || r === 'lfoSq' || r === 'lfoSine' || r === 'lfoSaw')
     return `${sigName(def, r)} (${fmtHz(ep.lfo.rate)})`;
   if (r === 'vib' && carried(ep, r) !== r) {
+    // a carried utility fed from the vibrato itself comes back here: the engine plays it as a loop, one sample late
+    if (inVibSrc) return `${sigName(def, r)} (fed back on itself)`;
     const fade = ep.lfo.vibDelay ?? 0;
     // resolved again, so a derived signal (the sample and hold, the slew) reads as what feeds it
-    const inner = resolve(ctx, carried(ep, r)).find((l) => l.root !== 'none');
-    const what = inner ? liveSource(ctx, { ...inner, sign: inner.sign * leaf.sign }) : 'nothing';
+    let what = 'nothing';
+    inVibSrc = true;
+    try {
+      const inner = resolve(ctx, carried(ep, r)).find((l) => l.root !== 'none');
+      if (inner) what = liveSource(ctx, { ...inner, sign: inner.sign * leaf.sign });
+    } finally {
+      inVibSrc = false;
+    }
     return `${sigName(def, r)}: ${what}${fade > 0.05 ? `, faded in over ${fmtTime(fade)} after each new note` : ''}`;
   }
   if (r === 'vib')
