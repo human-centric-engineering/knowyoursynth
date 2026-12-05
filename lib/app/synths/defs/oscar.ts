@@ -510,7 +510,7 @@ rotary('glide.type', 794, 300, 'TYPE', CAP.grey, {
   names: ['N', 'A', 'G', 'N', 'A', 'G'],
   name: 'Glide type',
   module: 'glide',
-  help: 'N glides every note; A (auto) only from a key still held; G (glissando) moves in semitone steps. The FIX positions do the same but take the same time over any distance, where the first three take longer over a wider jump.',
+  help: 'N glides every note; A (auto) only from a key still held; G (glissando) moves in semitone steps. On the hardware the FIX positions take the same time over any distance and the first three longer over a wider jump; here every type takes the TIME over any distance, longer on the first three.',
 });
 onBlack(830, 264, 'FIX', 7);
 knob('glide.time', 784, 383, 'TIME', CAP.grey, {
@@ -522,7 +522,7 @@ knob('glide.time', 784, 383, 'TIME', CAP.grey, {
     v <= 0 ? 'off' : fmtTime(glideTime(v, String(values?.['glide.type']).startsWith('fix'))),
   name: 'Glide time',
   module: 'glide',
-  help: 'How long the glide takes: from instant to about 6 seconds an octave, or up to 1 second over any span on the FIX types. Fully anticlockwise there is none.',
+  help: 'How long the glide takes, from instant up to about 6 seconds on N, AUTO and GLISS (an octave’s time on the hardware) or 1 second on the FIX types. Fully anticlockwise there is none.',
 });
 knob('mix.osc_balance', 876, 300, 'OSC BALANCE', CAP.white, {
   min: -5,
@@ -1523,7 +1523,8 @@ function toEngine(v: ControlValues, ctx: EngineContext): EngineParams {
       ...(/gliss|fix_g/.test(String(v['glide.type'])) ? { steps: true } : {}),
     },
     trig: {
-      retrig: trigMode !== 'sg',
+      // the arpeggiator's notes restart the envelopes, whatever TRIGGERING says
+      retrig: arp || trigMode !== 'sg',
       drone: false,
       repeat: false,
       ...(trigSrc ? { src: trigSrc } : {}),

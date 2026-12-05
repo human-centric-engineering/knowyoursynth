@@ -308,6 +308,8 @@ describe('TRIGGERING and FUNCTION', () => {
     expect(p.poly).toEqual({ voices: 1, stack: 1, mono: true });
     expect(p.arp).toEqual({ on: true, bpm: 480, gate: 1, mode: 'down', octaves: 1, hold: false });
     expect(p.trig.src).toBeUndefined();
+    // its notes restart the envelopes even at SG
+    expect(run({ 'alloc.function': 'arp', 'trigsel.mode': 'sg' }).trig.retrig).toBe(true);
     expect(run({ 'alloc.function': 'arp', 'arp.mode': 'memory' }).arp?.hold).toBe(true);
     expect(run({ 'alloc.function': 'a_hold' }).arp).toMatchObject({ hold: true, mode: 'updown' });
   });
