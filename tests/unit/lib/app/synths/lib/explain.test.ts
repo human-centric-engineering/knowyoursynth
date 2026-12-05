@@ -1223,6 +1223,30 @@ describe('explainCable: liveSource / kindOf coverage for less common source sign
     expect(r?.hear).not.toContain('either way');
   });
 
+  it("a vibSrc of 'vib' itself reads as the sine vibrato, without recursing", () => {
+    const self = {
+      ...def,
+      toEngine: (vv: typeof v, ctx: Parameters<typeof def.toEngine>[1]) => {
+        const ep = def.toEngine(vv, ctx);
+        return { ...ep, lfo: { ...ep.lfo, vibSrc: 'vib' as unknown as 'env2' } };
+      },
+    };
+    const r = explainCable(self, 'vib.out', 'pitch.in', v, []);
+    expect(r?.carries).toContain('sine');
+  });
+
+  it('a vibrato carrying the keyboard reads as per-octave tracking, not a swing either way', () => {
+    const kbd = {
+      ...def,
+      toEngine: (vv: typeof v, ctx: Parameters<typeof def.toEngine>[1]) => {
+        const ep = def.toEngine(vv, ctx);
+        return { ...ep, lfo: { ...ep.lfo, vibSrc: 'kbd' as const } };
+      },
+    };
+    const r = explainCable(kbd, 'vib.out', 'cutoff.in', v, []);
+    expect(r?.hear).toContain('for each octave you play');
+  });
+
   it('a one-way (unipolar) LFO is labelled "upwards only"', () => {
     const r = explainCable(def, 'lfouni.out', 'pitch.in', v, []);
     expect(r?.carries).toContain('upwards only');

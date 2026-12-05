@@ -233,6 +233,18 @@ describe('the vibrato carrying another signal (vibSrc)', () => {
     expect(rms(b, ms(520), ms(560))).toBeLessThan(rms(b, ms(420), ms(490)) * 0.3);
   });
 
+  it('carries a signal that only something reading it brings to life (the sine LFO), not silence', () => {
+    // nothing else reads lfoSine: the vibrato reading it must be enough for it to be worked out
+    const b = vibLoudness({ vibSrc: 'lfoSine', vibDelay: 0 });
+    expect(rms(b, ms(100))).toBeGreaterThan(0.01);
+  });
+
+  it("treats 'vib' itself as unset: the sine, not the vibrato fed back on itself", () => {
+    const self = vibLoudness({ vibSrc: 'vib', vibDelay: 0 });
+    const sine = vibLoudness({ vibDelay: 0 });
+    expect(rms(self, ms(100))).toBeCloseTo(rms(sine, ms(100)), 6);
+  });
+
   it('is silent for a signal the voice does not have', () => {
     expect(rms(vibLoudness({ vibSrc: 'nothing-by-this-name' }), ms(100))).toBeLessThan(1e-4);
   });

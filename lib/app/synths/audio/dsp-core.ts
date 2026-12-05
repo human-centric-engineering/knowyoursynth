@@ -687,6 +687,15 @@ function createVoice(
   DESTS.forEach((n, i) => {
     DI[n] = i;
   });
+  /**
+   * The signal the vibrato carries (`vibSrc`, the OSCar's INTRO): -1 for the LFO's sine (unset, or 'vib' itself, which
+   * would only feed back on itself), -2 for a name the voice does not have (then nothing), else its index.
+   */
+  const vibSrcIndex = (p: VoiceParams): number => {
+    const v: string | undefined = p.lfo.vibSrc;
+    if (v == null || v === 'vib') return -1;
+    return SI[v] == null ? -2 : SI[v];
+  };
   // The upper half holds copies of the other voice's signals, for cables between the two modules of a `dual` synth.
   const NS = SIGNALS.length;
   const S = new Float64Array(NS * 2);
@@ -1217,6 +1226,9 @@ function createVoice(
       for (const si of destSrc[d]) if (si >= 0 && si < NS) sigRead[si] = 1;
       for (const si of destBy[d]) if (si >= 0) sigRead[si] = 1;
     }
+    // the vibrato carrying another signal (`vibSrc`) reads it too, so it is worked out
+    const vs = vibSrcIndex(P!);
+    if (sigRead[SI.vib] === 1 && vs >= 0) sigRead[vs] = 1;
     const reads = (si: number): boolean => sigRead[si] === 1;
     eocOn = reads(SI.eoc);
     eonOn = reads(SI.eon);
@@ -2585,7 +2597,7 @@ function createVoice(
     const vibDelay = p.lfo.vibDelay || 0,
       vibDepth = p.lfo.vibDepth == null ? 1 : p.lfo.vibDepth;
     // `vibSrc` (the OSCar's INTRO): the vibrato carries that signal instead of the sine; an unknown name, nothing
-    const vibSrcIdx = p.lfo.vibSrc == null ? -1 : SI[p.lfo.vibSrc] == null ? -2 : SI[p.lfo.vibSrc];
+    const vibSrcIdx = vibSrcIndex(p);
     // a dual module's signals may be read by the other module's cables, which this one cannot see (see `utilOn`)
     const lfoSineOn =
       dualPart ||

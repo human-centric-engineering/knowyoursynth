@@ -262,7 +262,9 @@ const ADDITIVE_KEEP = 48;
 
 /**
  * One `additive` wave: harmonic h at level `partials[h − 1]` (as sine phase), each mip level by an inverse FFT of the
- * harmonics it keeps, at the gain that puts the full-band wave at a peak of 1. A single frame: WT_LEVELS × (WT_LEN + 1).
+ * harmonics it keeps, at the gain that puts the full-band wave at a peak of 1.
+ * Every level takes that one gain, so each harmonic is as loud at every level; a level that keeps fewer of them can
+ * peak above 1 (a square's fundamental alone peaks at about 4/π), as a band-limited wave does. A single frame: WT_LEVELS × (WT_LEN + 1).
  */
 export function additiveTable(partials: readonly number[]): Float32Array {
   const key = partials.join(',');
