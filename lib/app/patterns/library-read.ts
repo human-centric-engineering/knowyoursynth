@@ -22,10 +22,15 @@ import {
   toView,
   type LibraryPatternView,
 } from '@/lib/app/patterns/library';
+import { LISTED_SYNTH } from '@/lib/app/catalogue/scope';
 
-/** A sound of a listed synth the app can play: what makes a pattern on it public. */
+/**
+ * A sound of a listed synth the app can play: what makes a pattern on it public. Any listed synth, live or Coming Soon:
+ * try-me does not limit patterns, which are not patches, and a live sound's default pattern has to play (`f-try-me`,
+ * `lib/app/catalogue/scope.ts`).
+ */
 const SERVED_SOUND = {
-  synth: { listed: true, id: { in: SYNTH_DEFS.map((d) => d.id) } },
+  synth: { ...LISTED_SYNTH, id: { in: SYNTH_DEFS.map((d) => d.id) } },
 } satisfies Prisma.SynthSoundWhereInput;
 
 /** Where a pattern may be read from: enabled, and on a sound of a listed synth the app can play. */
@@ -61,7 +66,8 @@ export async function getSoundPatterns(
 ): Promise<LibraryPatternView[] | null> {
   if (!getSynthDef(synthId)) return null;
   const sound = await prisma.synthSound.findFirst({
-    where: { synthId, slug, synth: { listed: true } },
+    // any listed synth's sound, as `SERVED_SOUND`: try-me does not limit patterns
+    where: { synthId, slug, synth: LISTED_SYNTH },
     select: {
       patterns: {
         orderBy: DEFAULT_FIRST,

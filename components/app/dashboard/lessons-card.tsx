@@ -3,6 +3,7 @@ import { GraduationCap } from 'lucide-react';
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { listSynths } from '@/lib/app/catalogue/read';
+import { getCatalogueScope } from '@/lib/app/catalogue/scope';
 import { listProgress } from '@/lib/app/sounds/progress';
 import type { LessonProgressEntry } from '@/lib/app/sounds/progress-data';
 
@@ -13,7 +14,10 @@ import type { LessonProgressEntry } from '@/lib/app/sounds/progress-data';
  * lists is shown without a link.
  */
 export async function LessonsCard({ userId }: { userId: string }) {
-  const [entries, synths] = await Promise.all([listProgress(userId), listSynths()]);
+  const [entries, synths] = await Promise.all([
+    listProgress(userId),
+    getCatalogueScope().then(listSynths),
+  ]);
   const synthById = new Map(synths.map((s) => [s.id, s]));
   const going = entries.filter((e) => e.completedAt === null);
   const done = entries.filter((e) => e.completedAt !== null);

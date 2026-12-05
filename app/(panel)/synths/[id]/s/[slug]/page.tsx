@@ -9,6 +9,7 @@ import { SynthPage } from '@/components/app/synth/synth-page';
 import { sitePickerForPage } from '@/lib/app/picker/site-settings';
 import { sharedSoundHref } from '@/components/app/synth/routes';
 import { getSynthDetail, listSynths } from '@/lib/app/catalogue/read';
+import { getCatalogueScope } from '@/lib/app/catalogue/scope';
 import { getSynthDef } from '@/lib/app/synths/defs';
 import { getSharedSound } from '@/lib/app/sounds/public';
 
@@ -18,7 +19,8 @@ import { getSharedSound } from '@/lib/app/sounds/public';
  *
  * In-process, from the read `GET /api/v1/public/sounds/:slug` serves, as the synth page reads its catalogue
  * (`../../page.tsx`). Private, unknown, malformed and on another synth are the same 404, which says "This sound isn't
- * shared any more" (`not-found.tsx`); a synth the catalogue does not serve is one too.
+ * shared any more" (`not-found.tsx`); a synth the catalogue does not serve is one too, and so, for a guest while
+ * try-me is on, is a Coming Soon one: its published sounds are hidden with it (`f-try-me` t-401).
  *
  * A link share is `noindex`: sharing a link is not listing it. A published sound is indexed, under this address.
  */
@@ -33,13 +35,16 @@ const viewParam = z.string().max(32).optional().catch(undefined);
 // the metadata and the page share one read; a synth the catalogue does not serve has no metadata either
 const readShared = cache(async (id: string, slug: string) => {
   if (!getSynthDef(id)) return null;
-  const [sound, synths] = await Promise.all([getSharedSound(slug), listSynths()]);
-  return sound && sound.synthId === id && synths.some((s) => s.id === id) ? sound : null;
+  const scope = await getCatalogueScope();
+  const [sound, synths] = await Promise.all([getSharedSound(slug), listSynths(scope)]);
+  return sound && sound.synthId === id && synths.some((s) => s.id === id)
+    ? { sound, synths, scope }
+    : null;
 });
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id, slug } = await params;
-  const sound = await readShared(id, slug);
+  const sound = (await readShared(id, slug))?.sound;
   const def = getSynthDef(id);
   if (!sound || !def) return { title: 'Not found' };
   const by = sound.author ? ` by @${sound.author}` : '';
@@ -56,14 +61,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function SharedSoundRoute({ params, searchParams }: Props) {
   const { id, slug } = await params;
-  const sound = await readShared(id, slug);
-  if (!sound) notFound();
+  const shared = await readShared(id, slug);
+  if (!shared) notFound();
+  const { sound, synths, scope } = shared;
 
-  const [detail, synths, pickerSite] = await Promise.all([
-    getSynthDetail(id),
-    listSynths(),
-    sitePickerForPage(),
-  ]);
+  const [detail, pickerSite] = await Promise.all([getSynthDetail(id, scope), sitePickerForPage()]);
   if (!detail) notFound();
 
   const query = await searchParams;

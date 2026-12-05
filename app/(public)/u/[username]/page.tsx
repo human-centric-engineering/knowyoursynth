@@ -8,6 +8,7 @@ import { cache } from 'react';
 
 import { PublicProfileView } from '@/components/app/profile/public-profile';
 import { getPublicProfile } from '@/lib/app/profile/public';
+import { getCatalogueScope } from '@/lib/app/catalogue/scope';
 import { BRAND } from '@/lib/brand';
 
 /**
@@ -21,7 +22,9 @@ import { BRAND } from '@/lib/brand';
 type Props = { params: Promise<{ username: string }> };
 
 // the metadata and the page share one read
-const readProfile = cache(getPublicProfile);
+const readProfile = cache(async (username: string) =>
+  getPublicProfile(username, await getCatalogueScope())
+);
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const profile = await readProfile((await params).username);

@@ -8,13 +8,17 @@
 import { cache } from 'react';
 import { loadBank } from '@/lib/app/bank/read';
 import { listSoundNames, listSynths } from '@/lib/app/catalogue/read';
+import { getCatalogueScope } from '@/lib/app/catalogue/scope';
 import { namesFrom, type BankNames } from '@/components/app/bank/bank-detail';
 import { browseLists, type BrowseLists } from '@/components/app/bank/lists';
 import type { Bank } from '@/lib/app/bank/data';
 
 export const readBank: () => Promise<Bank> = cache(loadBank);
 
-const readSynths = cache(listSynths);
+// What the viewer may play, and its sounds they are served: a guest in try-me is offered only the live synths and
+// their ticked sounds to load (`f-try-me` t-401). The databank itself is not limited.
+const readSynths = cache(async () => listSynths(await getCatalogueScope()));
+const readSoundNames = cache(async () => listSoundNames(await getCatalogueScope()));
 
 /** Each tab's rows, for the list beside every page. */
 export const readBrowseLists = cache(async (): Promise<BrowseLists> => {
@@ -24,6 +28,6 @@ export const readBrowseLists = cache(async (): Promise<BrowseLists> => {
 
 /** The names a page prints for what it links to. */
 export const readNames = cache(async (): Promise<BankNames> => {
-  const [bank, synths, sounds] = await Promise.all([readBank(), readSynths(), listSoundNames()]);
+  const [bank, synths, sounds] = await Promise.all([readBank(), readSynths(), readSoundNames()]);
   return namesFrom(bank, synths, sounds);
 });

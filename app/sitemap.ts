@@ -2,6 +2,8 @@ import type { MetadataRoute } from 'next';
 import { bankSitemapPaths } from '@/components/app/bank/sitemap';
 import { learnSitemapPaths } from '@/components/app/learn/sitemap';
 import { sharingSitemapPaths } from '@/components/app/sharing/sitemap';
+import { synthSitemapPaths } from '@/components/app/synth/sitemap';
+import { getGuestScope } from '@/lib/app/catalogue/scope';
 
 /**
  * Sitemap Configuration
@@ -14,12 +16,15 @@ import { sharingSitemapPaths } from '@/components/app/sharing/sitemap';
  * Phase 3.5: Landing Page & Marketing
  *
  * Know Your Synth: adds the databank's pages, Explore with every published
- * sound, read from its tables per request, and Sound Design Intro's pages (`.context/app/platform-divergences.md`).
+ * sound, read from its tables per request, Sound Design Intro's pages, and every synth's page, as a guest is served
+ * them: a crawler is a guest, so while try-me is on that is the live and Coming Soon synths and only the published
+ * sounds on live ones (`.context/app/platform-divergences.md`).
  */
 export const dynamic = 'force-dynamic';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
+  const guest = await getGuestScope();
 
   // Public pages - add new public pages here
   const publicPages = [
@@ -29,8 +34,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/privacy', priority: 0.3, changeFrequency: 'yearly' as const },
     { path: '/terms', priority: 0.3, changeFrequency: 'yearly' as const },
     ...(await bankSitemapPaths()),
-    ...(await sharingSitemapPaths()),
+    ...(await sharingSitemapPaths(guest)),
     ...learnSitemapPaths(),
+    ...(await synthSitemapPaths(guest)),
   ];
 
   return publicPages.map((page) => ({

@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { drawHeroPanel, HeroPanel } from '@/components/app/marketing/hero-panel';
 import { synthHref } from '@/components/app/synth/routes';
 import { listSynths } from '@/lib/app/catalogue/read';
+import { getCatalogueScope } from '@/lib/app/catalogue/scope';
 import { getSynthDef } from '@/lib/app/synths/defs';
 import { BRAND } from '@/lib/brand';
 
@@ -119,7 +120,8 @@ function SectionHeading({ id, children }: { id?: string; children: React.ReactNo
 }
 
 export default async function HomePage() {
-  const synths = await listSynths();
+  // what the viewer may play: a guest in try-me is offered a live synth (`f-try-me` t-401)
+  const synths = await listSynths(await getCatalogueScope());
   const first = synths[0];
   const firstDef = first ? getSynthDef(first.id) : null;
   const panel = first && firstDef ? await drawHeroPanel(firstDef, first.design) : null;

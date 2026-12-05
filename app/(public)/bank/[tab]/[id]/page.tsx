@@ -6,6 +6,7 @@ import { isBankTab } from '@/components/app/bank/routes';
 import { readBank, readNames } from '@/components/app/bank/load';
 import { detailFrom } from '@/lib/app/bank/read';
 import { summarisePublicLinks, type LinkSummary } from '@/lib/app/links/read';
+import { getCatalogueScope } from '@/lib/app/catalogue/scope';
 import type { Bank } from '@/lib/app/bank/data';
 
 /**
@@ -42,14 +43,14 @@ function about(
 }
 
 /** The videos and links a tab's page shows, counted; null for a maker's, which has none. */
-function linksOf(tab: string, id: string): Promise<LinkSummary> | null {
+async function linksOf(tab: string, id: string): Promise<LinkSummary | null> {
   switch (tab) {
     case 'instruments':
-      return summarisePublicLinks({ target: 'instrument', id });
+      return summarisePublicLinks({ target: 'instrument', id }, await getCatalogueScope());
     case 'songs':
-      return summarisePublicLinks({ target: 'song', id });
+      return summarisePublicLinks({ target: 'song', id }, await getCatalogueScope());
     case 'artists':
-      return summarisePublicLinks({ target: 'artist', id });
+      return summarisePublicLinks({ target: 'artist', id }, await getCatalogueScope());
     default:
       return null;
   }

@@ -14,6 +14,7 @@ import { sharedPatternHref, sharedSoundHref } from '@/components/app/synth/route
 import { publishedPatternAddresses } from '@/lib/app/patterns/public';
 import { publishedSoundAddresses } from '@/lib/app/sounds/public';
 import { logger } from '@/lib/logging';
+import type { CatalogueScope } from '@/lib/app/catalogue/scope';
 
 const entry = (path: string): SitemapPath => ({
   path,
@@ -21,17 +22,18 @@ const entry = (path: string): SitemapPath => ({
   changeFrequency: 'monthly',
 });
 
-export async function sharingSitemapPaths(): Promise<SitemapPath[]> {
+/** For a guest's scope (`getGuestScope`): a sound or pattern on a synth Coming Soon in try-me has no page to list. */
+export async function sharingSitemapPaths(scope: CatalogueScope): Promise<SitemapPath[]> {
   const explore: SitemapPath[] = [
     { path: '/explore', priority: 0.7, changeFrequency: 'weekly' },
     { path: '/explore/patterns', priority: 0.6, changeFrequency: 'weekly' },
   ];
   const [sounds, patterns] = await Promise.all([
-    publishedSoundAddresses().catch((error: unknown) => {
+    publishedSoundAddresses(scope).catch((error: unknown) => {
       logger.error('sharing: sitemap could not read published sounds, left out', error);
       return [];
     }),
-    publishedPatternAddresses().catch((error: unknown) => {
+    publishedPatternAddresses(scope).catch((error: unknown) => {
       logger.error('sharing: sitemap could not read published patterns, left out', error);
       return [];
     }),

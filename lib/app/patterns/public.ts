@@ -15,6 +15,7 @@
 import type { Prisma } from '@prisma/client';
 import { prisma } from '@/lib/db/client';
 import { listSynths } from '@/lib/app/catalogue/read';
+import type { CatalogueScope } from '@/lib/app/catalogue/scope';
 import { EXPLORE_PAGE_SIZE, SharedSlugSchema } from '@/lib/app/sounds/data';
 import { usernamesOf } from '@/lib/app/sounds/sharing';
 import { readablePattern, sharedPatternSourcesOf } from '@/lib/app/patterns/sharing';
@@ -89,9 +90,13 @@ const CARD_SELECT = {
 
 /** Published rows as cards. One whose owner has no username is left out: it has no byline to give. */
 async function toCards(
-  rows: Prisma.UserPatternGetPayload<{ select: typeof CARD_SELECT }>[]
+  rows: Prisma.UserPatternGetPayload<{ select: typeof CARD_SELECT }>[],
+  scope: CatalogueScope
 ): Promise<PublishedPatternCard[]> {
-  const [names, synths] = await Promise.all([usernamesOf(rows.map((r) => r.userId)), listSynths()]);
+  const [names, synths] = await Promise.all([
+    usernamesOf(rows.map((r) => r.userId)),
+    listSynths(scope),
+  ]);
   const synthNames = new Map(synths.map((s) => [s.id, s.name]));
   return rows.flatMap((r) => {
     const owner = names.get(r.userId);
@@ -117,7 +122,8 @@ async function toCards(
 
 /** One page of Explore's patterns: newest first, or most saved first. */
 export async function listPublishedPatterns(
-  query: PatternExploreQuery
+  query: PatternExploreQuery,
+  scope: CatalogueScope
 ): Promise<{ patterns: PublishedPatternCard[]; total: number }> {
   // the id last, so a page boundary between equal patterns is the same on every request
   const orderBy: Prisma.UserPatternOrderByWithRelationInput[] =
@@ -134,28 +140,33 @@ export async function listPublishedPatterns(
     }),
     prisma.userPattern.count({ where: PUBLISHED }),
   ]);
-  return { patterns: await toCards(rows), total };
+  return { patterns: await toCards(rows, scope), total };
 }
 
 /** One user's published patterns, newest first, for their profile. Never their link shares. */
-export async function publishedPatternsOf(userId: string): Promise<PublishedPatternCard[]> {
+export async function publishedPatternsOf(
+  userId: string,
+  scope: CatalogueScope
+): Promise<PublishedPatternCard[]> {
   const rows = await prisma.userPattern.findMany({
     where: { userId, ...PUBLISHED },
     orderBy: [{ publishedAt: 'desc' }, { id: 'desc' }],
     select: CARD_SELECT,
   });
-  return toCards(rows);
+  return toCards(rows, scope);
 }
 
 /** Every published pattern's address and the synth its page opens on, for the sitemap. Never a link share. */
-export async function publishedPatternAddresses(): Promise<{ synthId: string; slug: string }[]> {
+export async function publishedPatternAddresses(
+  scope: CatalogueScope
+): Promise<{ synthId: string; slug: string }[]> {
   const [rows, served] = await Promise.all([
     prisma.userPattern.findMany({
       where: PUBLISHED,
       orderBy: [{ publishedAt: 'desc' }, { id: 'desc' }],
       select: { synthId: true, slug: true },
     }),
-    listSynths(),
+    listSynths(scope),
   ]);
   return rows.flatMap((r) => {
     const synthId = patternHomeSynth(r.synthId, served);

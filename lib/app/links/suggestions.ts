@@ -22,6 +22,7 @@ import { ConflictError, NotFoundError, ValidationError } from '@/lib/api/errors'
 import { createRateLimiter } from '@/lib/security/rate-limit';
 import { createLink, type AdminLink } from '@/lib/app/links/admin';
 import { parseLinkUrl } from '@/lib/app/links/providers';
+import { FULL_CATALOGUE, playableSynthWhere } from '@/lib/app/catalogue/scope';
 import {
   resolveOwner,
   splitSoundKey,
@@ -60,7 +61,8 @@ async function suggestableOwner(ref: OwnerRef): Promise<OwnerColumns | null> {
   const key = splitSoundKey(ref.id);
   const synth = key
     ? await prisma.synth.findFirst({
-        where: { id: key.synthId, listed: true },
+        // only a signed-in account suggests a link, and it always gets the whole catalogue
+        where: { id: key.synthId, ...playableSynthWhere(FULL_CATALOGUE) },
         select: { id: true },
       })
     : null;

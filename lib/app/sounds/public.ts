@@ -10,7 +10,8 @@
  * row's id, its owner's id and the library sound's row id stay here.
  *
  * **Lists are published only** (`listPublishedSounds` for Explore, `publishedSoundsOf` for a profile): a link share is
- * never listed anywhere, and only sounds on a synth the catalogue serves, since any other has no page to open.
+ * never listed anywhere, and only sounds on a synth the viewer may play (`lib/app/catalogue/scope.ts`), since any other
+ * has no page to open: for a guest while try-me is on, one on a Coming Soon synth is hidden with it (`f-try-me` t-401).
  *
  * **Never an unlisted sound** (`f-sharing` h4). One an admin unlisted after a report reads as private everywhere here,
  * whatever its visibility, until an admin restores it. Each read filters on `unlistedAt`.
@@ -18,6 +19,7 @@
 import type { Prisma } from '@prisma/client';
 import { prisma } from '@/lib/db/client';
 import { listSynths } from '@/lib/app/catalogue/read';
+import type { CatalogueScope } from '@/lib/app/catalogue/scope';
 import { quietDetail } from '@/lib/app/sounds/store';
 import { usernamesOf } from '@/lib/app/sounds/sharing';
 import {
@@ -102,9 +104,13 @@ async function toCards(
   });
 }
 
-/** Every tag a published sound could carry: the tags the library sounds use, on one synth or every served one. */
-export async function exploreTags(synthId?: string): Promise<string[]> {
-  const ids = synthId ? [synthId] : (await listSynths()).map((s) => s.id);
+/**
+ * Every tag a published sound could carry: the tags the library sounds use, on one synth or every one the viewer may
+ * play. A synth they may not play has none.
+ */
+export async function exploreTags(scope: CatalogueScope, synthId?: string): Promise<string[]> {
+  const served = (await listSynths(scope)).map((s) => s.id);
+  const ids = synthId ? served.filter((id) => id === synthId) : served;
   const rows = await prisma.synthSound.findMany({
     where: { synthId: { in: ids } },
     select: { tags: true },
@@ -117,15 +123,19 @@ export async function exploreTags(synthId?: string): Promise<string[]> {
  * A synth the catalogue does not serve is dropped from the query, as one that does not parse is, and so is a tag no
  * library sound uses; `applied` says what was used.
  */
-export async function listPublishedSounds(query: ExploreQuery): Promise<{
+export async function listPublishedSounds(
+  query: ExploreQuery,
+  scope: CatalogueScope
+): Promise<{
   sounds: PublishedSoundCard[];
   total: number;
   applied: ExploreQuery;
 }> {
-  const synths = await listSynths();
+  const synths = await listSynths(scope);
   const synthNames = new Map(synths.map((s) => [s.id, s.name]));
   const synth = query.synth && synthNames.has(query.synth) ? query.synth : undefined;
-  const tag = query.tag && (await exploreTags(synth)).includes(query.tag) ? query.tag : undefined;
+  const tag =
+    query.tag && (await exploreTags(scope, synth)).includes(query.tag) ? query.tag : undefined;
   const applied: ExploreQuery = { synth, tag, sort: query.sort, page: query.page };
 
   const where: Prisma.UserSoundWhereInput = {
@@ -155,8 +165,11 @@ export async function listPublishedSounds(query: ExploreQuery): Promise<{
 }
 
 /** One user's published sounds, newest first, for their profile. Never their link shares. */
-export async function publishedSoundsOf(userId: string): Promise<PublishedSoundCard[]> {
-  const synths = await listSynths();
+export async function publishedSoundsOf(
+  userId: string,
+  scope: CatalogueScope
+): Promise<PublishedSoundCard[]> {
+  const synths = await listSynths(scope);
   const synthNames = new Map(synths.map((s) => [s.id, s.name]));
   const rows = await prisma.userSound.findMany({
     where: {
@@ -172,9 +185,11 @@ export async function publishedSoundsOf(userId: string): Promise<PublishedSoundC
   return toCards(rows, synthNames);
 }
 
-/** Every published sound's address, for the sitemap. Never a link share. */
-export async function publishedSoundAddresses(): Promise<{ synthId: string; slug: string }[]> {
-  const served = (await listSynths()).map((s) => s.id);
+/** Every published sound's address a viewer may open, for the sitemap. Never a link share. */
+export async function publishedSoundAddresses(
+  scope: CatalogueScope
+): Promise<{ synthId: string; slug: string }[]> {
+  const served = (await listSynths(scope)).map((s) => s.id);
   const rows = await prisma.userSound.findMany({
     where: {
       visibility: 'published',

@@ -9,6 +9,7 @@ import { SynthPage } from '@/components/app/synth/synth-page';
 import { sitePickerForPage } from '@/lib/app/picker/site-settings';
 import { sharedPatternHref } from '@/components/app/synth/routes';
 import { getSynthDetail, listSynths } from '@/lib/app/catalogue/read';
+import { getCatalogueScope } from '@/lib/app/catalogue/scope';
 import { getSynthDef } from '@/lib/app/synths/defs';
 import { getSharedPattern, patternHomeSynth } from '@/lib/app/patterns/public';
 
@@ -18,7 +19,8 @@ import { getSharedPattern, patternHomeSynth } from '@/lib/app/patterns/public';
  * this page for it; `/patterns/[slug]`, the address its owner copies, sends a visitor to the synth it was made on.
  *
  * In-process, from the read `GET /api/v1/public/patterns/:slug` serves. Private, unlisted, unknown and malformed are
- * the same 404 (`not-found.tsx`), and so is a synth the catalogue does not serve.
+ * the same 404 (`not-found.tsx`), and so is a synth the catalogue does not serve, or one the viewer may not play (for a
+ * guest while try-me is on, a Coming Soon synth: `f-try-me` t-401). The pattern itself is not limited.
  *
  * A link share is `noindex`. A published pattern is indexed once, at the synth it opens on (`patternHomeSynth`): every
  * other synth's page for it names that one as canonical.
@@ -34,8 +36,9 @@ const viewParam = z.string().max(32).optional().catch(undefined);
 // the metadata and the page share one read
 const readShared = cache(async (id: string, slug: string) => {
   if (!getSynthDef(id)) return null;
-  const [pattern, synths] = await Promise.all([getSharedPattern(slug), listSynths()]);
-  return pattern && synths.some((s) => s.id === id) ? { pattern, synths } : null;
+  const scope = await getCatalogueScope();
+  const [pattern, synths] = await Promise.all([getSharedPattern(slug), listSynths(scope)]);
+  return pattern && synths.some((s) => s.id === id) ? { pattern, synths, scope } : null;
 });
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -62,7 +65,10 @@ export default async function SharedPatternRoute({ params, searchParams }: Props
   const shared = await readShared(id, slug);
   if (!shared) notFound();
 
-  const [detail, pickerSite] = await Promise.all([getSynthDetail(id), sitePickerForPage()]);
+  const [detail, pickerSite] = await Promise.all([
+    getSynthDetail(id, shared.scope),
+    sitePickerForPage(),
+  ]);
   if (!detail) notFound();
 
   const query = await searchParams;

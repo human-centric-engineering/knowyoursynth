@@ -4,9 +4,11 @@ import { z } from 'zod';
 
 import '@/components/app/synth/synth.css';
 
+import { ComingSoon } from '@/components/app/synth/coming-soon';
 import { SynthPage } from '@/components/app/synth/synth-page';
 import { sitePickerForPage } from '@/lib/app/picker/site-settings';
-import { getSynthDetail, listSynths } from '@/lib/app/catalogue/read';
+import { getComingSoonSynth, getSynthDetail, listSynths } from '@/lib/app/catalogue/read';
+import { getCatalogueScope } from '@/lib/app/catalogue/scope';
 import { FamilySlugSchema } from '@/lib/app/families/data';
 import { listFamilies } from '@/lib/app/families/read';
 import { logger } from '@/lib/logging';
@@ -24,7 +26,9 @@ import { UserSoundIdSchema } from '@/lib/app/sounds/data';
  * signed-out visitor would share one rate-limit bucket, and the round trip buys nothing (journal, `f-model-d`).
  *
  * A synth the registry does not have is a 404 before any read; one the catalogue does not serve (not listed) is a
- * 404 too. The page component is keyed by synth, so moving to another synth starts its panel afresh rather than
+ * 404 too. Everything is read for the viewer's scope (`lib/app/catalogue/scope.ts`, `f-try-me` t-401): for a guest
+ * while try-me is on, a Coming Soon synth's address is its teaser (`ComingSoon`), not the panel and not a 404, and a
+ * live synth's library holds only its ticked sounds, so `?sound=` naming another opens the synth on its first. The page component is keyed by synth, so moving to another synth starts its panel afresh rather than
  * carrying the last one's state across. The version toggle is the one exception: it carries the panel between members
  * of a synth family itself (`components/app/synth/family-carry.ts`), with nothing in the URL. A member nobody has
  * modelled has no synth of its own: `?member=<slug>` shows it as a blank panel over this synth's page.
@@ -53,17 +57,22 @@ export default async function SynthRoute({ params, searchParams }: Props) {
   const { id } = await params;
   if (!getSynthDef(id)) notFound();
 
+  const scope = await getCatalogueScope();
   const [detail, synths, families, pickerSite] = await Promise.all([
-    getSynthDetail(id),
-    listSynths(),
+    getSynthDetail(id, scope),
+    listSynths(scope),
     // Families only group the picker: a failed read lists every synth alone rather than failing the page.
-    listFamilies().catch((err: unknown) => {
+    listFamilies(scope).catch((err: unknown) => {
       logger.warn('synth page: could not read synth families', { err: String(err) });
       return [];
     }),
     sitePickerForPage(),
   ]);
-  if (!detail) notFound();
+  if (!detail) {
+    const teaser = await getComingSoonSynth(id, scope);
+    if (teaser) return <ComingSoon synth={teaser} />;
+    notFound();
+  }
 
   const query = await searchParams;
   return (
