@@ -1,3 +1,4 @@
+import { KnobMark } from '@/components/app/brand/knob-mark';
 import { BRAND } from '@/lib/brand';
 
 /**
@@ -32,7 +33,16 @@ import { BRAND } from '@/lib/brand';
  * string (`alt` / `aria-label`) even when a fork renders an image.
  *
  * Full guide: CUSTOMIZATION.md §2.
+ *
+ * FORK (Know Your Synth): the knob mark beside the name (t-395). The name stays
+ * text, so the header link's accessible name is unchanged and the mark is
+ * decorative.
  */
 export function BrandMark(): React.ReactNode {
-  return BRAND.name;
+  return (
+    <span className="inline-flex items-center gap-2">
+      <KnobMark className="h-[1.6em] w-[1.6em] shrink-0" />
+      {BRAND.name}
+    </span>
+  );
 }
