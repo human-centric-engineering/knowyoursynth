@@ -183,6 +183,27 @@ describe('/synths/[id]', () => {
     });
   });
 
+  it('opens a guest in try-me on the first ticked sound when `?sound=` names one they are not served (f-try-me t-401)', async () => {
+    const ticked = {
+      ...DETAIL,
+      sounds: [{ id: 'fat-bass' }, { id: 'wobble' }],
+    } as unknown as SynthDetail;
+    vi.mocked(getSynthDetail).mockResolvedValue(ticked);
+
+    vi.mocked(getCatalogueScope).mockResolvedValueOnce(GUEST_PREVIEW);
+    expect((await render('model-d', undefined, 'unticked')).props).toMatchObject({
+      soundParam: 'fat-bass',
+    });
+    vi.mocked(getCatalogueScope).mockResolvedValueOnce(GUEST_PREVIEW);
+    expect((await render('model-d', undefined, 'wobble')).props).toMatchObject({
+      soundParam: 'wobble',
+    });
+    // signed in, or try-me off: the page's own rule for a sound it does not have
+    expect((await render('model-d', undefined, 'unticked')).props).toMatchObject({
+      soundParam: 'unticked',
+    });
+  });
+
   it('passes a sound id of the user (`?mine=`), and anything that cannot be one as null', async () => {
     const mine = async (q: unknown) =>
       (

@@ -7,8 +7,13 @@ import '@/components/app/synth/synth.css';
 import { ComingSoon } from '@/components/app/synth/coming-soon';
 import { SynthPage } from '@/components/app/synth/synth-page';
 import { sitePickerForPage } from '@/lib/app/picker/site-settings';
-import { getComingSoonSynth, getSynthDetail, listSynths } from '@/lib/app/catalogue/read';
-import { getCatalogueScope } from '@/lib/app/catalogue/scope';
+import {
+  getComingSoonSynth,
+  getSynthDetail,
+  listSynths,
+  type SynthDetail,
+} from '@/lib/app/catalogue/read';
+import { getCatalogueScope, type CatalogueScope } from '@/lib/app/catalogue/scope';
 import { FamilySlugSchema } from '@/lib/app/families/data';
 import { listFamilies } from '@/lib/app/families/read';
 import { logger } from '@/lib/logging';
@@ -53,6 +58,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: def ? def.name : 'Synth' };
 }
 
+/**
+ * The sound `?sound=` opens. A guest in try-me is served only the ticked sounds, so one naming another (a link shared
+ * before try-me, or one a signed-in friend sent) opens the synth on its first ticked sound rather than on the Default
+ * patch (`f-try-me` t-401). Anyone else keeps the page's own rule: a sound the library does not have opens the synth as
+ * it would have opened anyway.
+ */
+function guestSound(
+  sound: string | null,
+  detail: SynthDetail,
+  scope: CatalogueScope
+): string | null {
+  if (!sound || !scope.preview || detail.sounds.some((s) => s.id === sound)) return sound;
+  return detail.sounds[0]?.id ?? null;
+}
+
 export default async function SynthRoute({ params, searchParams }: Props) {
   const { id } = await params;
   if (!getSynthDef(id)) notFound();
@@ -75,6 +95,7 @@ export default async function SynthRoute({ params, searchParams }: Props) {
   }
 
   const query = await searchParams;
+  const sound = soundParam.parse(query.sound) ?? null;
   return (
     <SynthPage
       key={id}
@@ -83,7 +104,7 @@ export default async function SynthRoute({ params, searchParams }: Props) {
       families={families}
       pickerSite={pickerSite}
       viewParam={viewParam.parse(query.view) ?? null}
-      soundParam={soundParam.parse(query.sound) ?? null}
+      soundParam={guestSound(sound, detail, scope)}
       mineParam={mineParam.parse(query.mine) ?? null}
       memberParam={memberParam.parse(query.member) ?? null}
     />

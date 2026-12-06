@@ -5,8 +5,9 @@ time every few days, and every other synth shows as **Coming Soon** with the wai
 and which of each live synth's sounds guests get. `f-try-me` (§56); the owner's rulings are journaled on it
 (2026-12-05).
 
-This page is the binding design. What is built so far: the data, the switch and the admin API (t-400). What guests
-see is t-401 onwards, and each task adds its section here as it lands.
+This page is the binding design. What is built so far: the data, the switch and the admin API (t-400), and the one
+scope every catalogue read goes through (t-401). The rest of what guests see is t-402 onwards, and each task adds its
+section here as it lands.
 
 ## Who sees what
 
@@ -61,6 +62,39 @@ family save does, so a save cannot move a synth into or out of a family while it
 _created_ at the same moment has no row to lock yet, and the family seed adds members without the lock; either can
 take a synth whose state was just set alone, and the family then reads `mixed`. Both transactions share the family
 save's 15-second timeout (`FAMILY_TX`), since they can wait on a save's lock.
+
+## The catalogue scope
+
+Every read of the catalogue is for a viewer's scope (`lib/app/catalogue/scope.ts`, t-401), so a new reader cannot
+forget the guest's limit.
+
+- **A page or route** reads `getCatalogueScope()` (once per request: a session means the whole catalogue; no session
+  means the switch decides) and passes it to the read layer. A session that cannot be read counts as a guest, so a
+  failure falls towards the limit.
+- **The sitemap** reads `getGuestScope()` whoever asks: a crawler is a guest.
+- **A signed-in-only read** (favourites, progress, saving a sound, suggesting a link) uses `FULL_CATALOGUE`.
+- **Patterns, a Coming Soon synth's picture, and Sound Design Intro's panels** use `LISTED_SYNTH`: try-me does not limit
+  them.
+- **The guard.** `tests/unit/lib/app/catalogue/scope-guard.test.ts` fails on code outside the scope that filters on
+  `listed` or reads the try-me columns. Its allowlist names the admin's reads, the seed, and other columns that share the
+  name, with exact counts. Do not raise a count to make it pass: read through the scope instead.
+
+What a guest in try-me gets, reader by reader:
+
+| Reader                                             | Live synth                       | Coming Soon synth                                |
+| -------------------------------------------------- | -------------------------------- | ------------------------------------------------ |
+| `GET /api/v1/synths`                               | Its entry, ticked sounds counted | Flagged `comingSoon: true`, nothing about sounds |
+| `GET /api/v1/synths/:id`, the synth page           | Only its ticked sounds           | API: 404. Page: the teaser (`ComingSoon`)        |
+| `?sound=` naming an unticked sound                 | Opens on its first ticked sound  | The teaser                                       |
+| Families (`GET /api/v1/synths/families`, toggle)   | Served                           | Its members left out                             |
+| Shared sounds (`/s/`), Explore, profiles           | Served                           | Hidden with the synth                            |
+| Shared patterns on a synth (`/p/`)                 | Served                           | 404; `/patterns/<slug>` opens on a live synth    |
+| Databank "Load a sound in this style", video links | Ticked sounds only               | None                                             |
+| Sitemap                                            | Its page                         | Its page (the teaser)                            |
+
+**Caching.** An answer that depends on who asks keeps the API's `private, no-cache`, and its ETag is the body's, so no
+shared cache hands one viewer's answer to another. The panel thumbnail (`public, no-cache`) is the same for everyone:
+every listed synth has one.
 
 ## The admin API
 
