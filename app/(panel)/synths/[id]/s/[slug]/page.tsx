@@ -39,7 +39,7 @@ const readShared = cache(async (id: string, slug: string) => {
   const scope = await getCatalogueScope();
   const [sound, synths] = await Promise.all([getSharedSound(slug, scope), listSynths(scope)]);
   if (sound && sound.synthId === id && synths.some((s) => s.id === id))
-    return { sound, synths, scope };
+    return { kind: 'shown' as const, sound, synths, scope };
   return readTeaser(id, slug);
 });
 
@@ -52,19 +52,19 @@ async function readTeaser(id: string, slug: string) {
   const teaser = await getComingSoonSynth(id, await getCatalogueScope());
   if (!teaser) return null;
   const sound = await getSharedSound(slug, FULL_CATALOGUE);
-  return sound?.synthId === id ? { teaser } : null;
+  return sound?.synthId === id ? { kind: 'teaser' as const, teaser } : null;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id, slug } = await params;
   const shared = await readShared(id, slug);
   const def = getSynthDef(id);
-  if (shared && 'teaser' in shared)
+  if (shared?.kind === 'teaser')
     return {
       title: `${shared.teaser.maker} ${shared.teaser.name}`,
       robots: { index: false, follow: false },
     };
-  const sound = shared?.sound;
+  const sound = shared?.kind === 'shown' ? shared.sound : null;
   if (!sound || !def) return { title: 'Not found' };
   const by = sound.author ? ` by @${sound.author}` : '';
   const description = `${sound.name}, a patch on the ${def.name}${by}. Play it in your browser.`;
@@ -82,7 +82,7 @@ export default async function SharedSoundRoute({ params, searchParams }: Props) 
   const { id, slug } = await params;
   const shared = await readShared(id, slug);
   if (!shared) notFound();
-  if ('teaser' in shared) return <ComingSoon synth={shared.teaser} />;
+  if (shared.kind === 'teaser') return <ComingSoon synth={shared.teaser} />;
   const { sound, synths, scope } = shared;
 
   const [detail, pickerSite] = await Promise.all([getSynthDetail(id, scope), sitePickerForPage()]);

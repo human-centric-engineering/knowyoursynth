@@ -39,21 +39,21 @@ const readShared = cache(async (id: string, slug: string) => {
   const scope = await getCatalogueScope();
   const [pattern, synths] = await Promise.all([getSharedPattern(slug), listSynths(scope)]);
   if (!pattern) return null;
-  if (synths.some((s) => s.id === id)) return { pattern, synths, scope };
+  if (synths.some((s) => s.id === id)) return { kind: 'shown' as const, pattern, synths, scope };
   // A guest in try-me on a Coming Soon synth's page for it: the pattern is not limited, so it opens on a synth they may
   // play, as `/patterns/<slug>` sends them (`f-try-me` t-401). Anyone else on a synth not served gets the 404.
   const home =
     scope.preview && (await getComingSoonSynth(id, scope))
       ? patternHomeSynth(pattern.synthId, synths)
       : null;
-  return home ? { moveTo: home } : null;
+  return home ? { kind: 'moved' as const, to: home } : null;
 });
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id, slug } = await params;
   const shared = await readShared(id, slug);
   const def = getSynthDef(id);
-  if (!shared || 'moveTo' in shared || !def) return { title: 'Not found' };
+  if (!shared || shared.kind === 'moved' || !def) return { title: 'Not found' };
   const { pattern, synths } = shared;
   const by = pattern.author ? ` by @${pattern.author}` : '';
   const description = `${pattern.name}, a pattern${by}, playing on the ${def.name}. Play it in your browser, on any synth.`;
@@ -72,9 +72,9 @@ export default async function SharedPatternRoute({ params, searchParams }: Props
   const { id, slug } = await params;
   const shared = await readShared(id, slug);
   if (!shared) notFound();
-  if ('moveTo' in shared && shared.moveTo) {
+  if (shared.kind === 'moved') {
     const view = parseView(viewParam.parse((await searchParams).view)) ?? undefined;
-    redirect(sharedPatternHref(shared.moveTo, slug, view));
+    redirect(sharedPatternHref(shared.to, slug, view));
   }
 
   const [detail, pickerSite] = await Promise.all([
