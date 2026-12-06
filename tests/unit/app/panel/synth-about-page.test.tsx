@@ -143,6 +143,11 @@ describe('/synths/about/[instrument]', () => {
     await expect(InstrumentAboutRoute(props('moog-sub-37'))).rejects.toThrow(
       'NEXT_REDIRECT /synths/sub-37'
     );
+    // a synth the viewer may play first, when a Coming Soon one models it too
+    read.detailFrom.mockReturnValue({ ...DETAIL, synths: ['sub-37', 'td-3'] });
+    await expect(InstrumentAboutRoute(props('moog-sub-37'))).rejects.toThrow(
+      'NEXT_REDIRECT /synths/td-3'
+    );
   });
 
   it('is titled by the instrument, and plainly when there is none', async () => {

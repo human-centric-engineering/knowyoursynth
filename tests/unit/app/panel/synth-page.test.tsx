@@ -136,6 +136,9 @@ describe('/synths/[id]', () => {
     expect(el.props).toEqual({ synth: teaser });
     expect(getComingSoonSynth).toHaveBeenCalledWith('model-d', GUEST_PREVIEW);
     expect(notFound).not.toHaveBeenCalled();
+    // read alone: none of the panel's reads would be shown
+    expect(getSynthDetail).not.toHaveBeenCalled();
+    expect(listSynths).not.toHaveBeenCalled();
   });
 
   it("passes the detail, the listed synths, the picker's site settings and the view to the page, keyed by synth", async () => {

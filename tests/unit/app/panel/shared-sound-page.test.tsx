@@ -42,7 +42,11 @@ vi.mock('next/navigation', () => ({
   }),
 }));
 vi.mock('@/components/app/synth/synth-page', () => ({ SynthPage: () => null }));
-vi.mock('@/lib/app/catalogue/read', () => ({ getSynthDetail: vi.fn(), listSynths: vi.fn() }));
+vi.mock('@/lib/app/catalogue/read', () => ({
+  getComingSoonSynth: vi.fn(async () => null),
+  getSynthDetail: vi.fn(),
+  listSynths: vi.fn(),
+}));
 vi.mock('@/lib/app/sounds/public', () => ({ getSharedSound: vi.fn() }));
 vi.mock('@/components/app/sharing/panel-image', () => ({
   panelPng: vi.fn(async () => ({ png: Buffer.from('png'), width: 1104, height: 395 })),
@@ -53,8 +57,9 @@ import Image from '@/app/(panel)/synths/[id]/s/[slug]/opengraph-image';
 import { panelPng } from '@/components/app/sharing/panel-image';
 import { SocialCard } from '@/components/app/sharing/social-card';
 import { SynthPage } from '@/components/app/synth/synth-page';
-import { getSynthDetail, listSynths } from '@/lib/app/catalogue/read';
-import type { CatalogueSynth, SynthDetail } from '@/lib/app/catalogue/read';
+import { getComingSoonSynth, getSynthDetail, listSynths } from '@/lib/app/catalogue/read';
+import { ComingSoon } from '@/components/app/synth/coming-soon';
+import type { CatalogueSynth, ComingSoonSynth, SynthDetail } from '@/lib/app/catalogue/read';
 import { getSharedSound } from '@/lib/app/sounds/public';
 import { FULL_CATALOGUE, getCatalogueScope, GUEST_PREVIEW } from '@/lib/app/catalogue/scope';
 import type { PublicSound } from '@/lib/app/sounds/data';
@@ -175,7 +180,7 @@ describe('the metadata', () => {
     expect(await generateMetadata(props('model-d'))).toEqual({ title: 'Not found' });
   });
 
-  it('hides a published sound from a guest in try-me with its Coming Soon synth (f-try-me t-401)', async () => {
+  it('hides a published sound from a guest in try-me with its Coming Soon synth, showing the synth’s teaser (f-try-me t-401)', async () => {
     // the synths a guest may play are the read layer's answer: here the Pro-One only, so the Model D is Coming Soon
     vi.mocked(getCatalogueScope).mockResolvedValue(GUEST_PREVIEW);
     vi.mocked(listSynths).mockImplementation(async (scope) =>
@@ -184,8 +189,13 @@ describe('the metadata', () => {
     expect(SOUND.visibility).toBe('published');
 
     expect(await generateMetadata(props('model-d'))).toEqual({ title: 'Not found' });
-    await expect(SharedSoundRoute(props('model-d'))).rejects.toThrow(/404/);
+    const teaser = { id: 'model-d', name: 'Model D', comingSoon: true } as ComingSoonSynth;
+    vi.mocked(getComingSoonSynth).mockResolvedValueOnce(teaser);
+    const el = (await SharedSoundRoute(props('model-d'))) as ReactElement;
+    expect(el.type).toBe(ComingSoon);
+    expect(el.props).toEqual({ synth: teaser });
     expect(listSynths).toHaveBeenCalledWith(GUEST_PREVIEW);
+    expect(getComingSoonSynth).toHaveBeenCalledWith('model-d', GUEST_PREVIEW);
     vi.mocked(getCatalogueScope).mockResolvedValue(FULL_CATALOGUE);
   });
 });

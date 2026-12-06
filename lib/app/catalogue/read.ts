@@ -52,6 +52,7 @@ import {
   SCOPE_SYNTH_COLUMNS,
   servedSoundWhere,
   soundServed,
+  TICKED_SOUND,
   type CatalogueScope,
 } from '@/lib/app/catalogue/scope';
 
@@ -165,7 +166,7 @@ const synthColumns = (scope: CatalogueScope) =>
     summary: true,
     design: true,
     ...SCOPE_SYNTH_COLUMNS,
-    _count: { select: { sounds: { where: scope.preview ? SCOPE_SOUND_COLUMNS : {} } } },
+    _count: { select: { sounds: { where: scope.preview ? TICKED_SOUND : {} } } },
     // The first by id, so a synth that models two databank instruments always reads the same kind.
     bankInstruments: {
       orderBy: { instrumentId: 'asc' },

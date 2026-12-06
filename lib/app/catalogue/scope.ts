@@ -86,6 +86,9 @@ export const SCOPE_SYNTH_COLUMNS = {
   tryMe: true,
 } as const satisfies Prisma.SynthSelect;
 
+/** The sounds a guest in try-me is served, as a filter on a synth's sounds: what a guest's sound count counts. */
+export const TICKED_SOUND = { tryMe: true } as const satisfies Prisma.SynthSoundWhereInput;
+
 /** The sound column `soundServed` reads. */
 export const SCOPE_SOUND_COLUMNS = { tryMe: true } as const satisfies Prisma.SynthSoundSelect;
 

@@ -81,16 +81,16 @@ forget the guest's limit.
 
 What a guest in try-me gets, reader by reader:
 
-| Reader                                             | Live synth                       | Coming Soon synth                                |
-| -------------------------------------------------- | -------------------------------- | ------------------------------------------------ |
-| `GET /api/v1/synths`                               | Its entry, ticked sounds counted | Flagged `comingSoon: true`, nothing about sounds |
-| `GET /api/v1/synths/:id`, the synth page           | Only its ticked sounds           | API: 404. Page: the teaser (`ComingSoon`)        |
-| `?sound=` naming an unticked sound                 | Opens on its first ticked sound  | The teaser                                       |
-| Families (`GET /api/v1/synths/families`, toggle)   | Served                           | Its members left out                             |
-| Shared sounds (`/s/`, its API), Explore, profiles  | Served                           | Hidden with the synth                            |
-| Shared patterns on a synth (`/p/`)                 | Served                           | 404; `/patterns/<slug>` opens on a live synth    |
-| Databank "Load a sound in this style", video links | Ticked sounds only               | None                                             |
-| Sitemap                                            | Its page                         | Its page (the teaser)                            |
+| Reader                                             | Live synth                       | Coming Soon synth                                     |
+| -------------------------------------------------- | -------------------------------- | ----------------------------------------------------- |
+| `GET /api/v1/synths`                               | Its entry, ticked sounds counted | Flagged `comingSoon: true`, nothing about sounds      |
+| `GET /api/v1/synths/:id`, the synth page           | Only its ticked sounds           | API: 404. Page: the teaser (`ComingSoon`)             |
+| `?sound=` naming an unticked sound                 | Opens on its first ticked sound  | The teaser                                            |
+| Families (`GET /api/v1/synths/families`, toggle)   | Served                           | Its members left out                                  |
+| Shared sounds (`/s/`, its API), Explore, profiles  | Served                           | Hidden with the synth; `/s/` shows the synth's teaser |
+| Shared patterns on a synth (`/p/`)                 | Served                           | Sent to the pattern on a live synth                   |
+| Databank "Load a sound in this style", video links | Ticked sounds only               | None                                                  |
+| Sitemap                                            | Its page                         | Its page (the teaser)                                 |
 
 **Caching.** An answer that depends on who asks keeps the API's `private, no-cache`, and its ETag is the body's, so no
 shared cache hands one viewer's answer to another. The panel thumbnail (`public, no-cache`) is the same for everyone:

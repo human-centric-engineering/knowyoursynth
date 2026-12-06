@@ -78,6 +78,9 @@ export default async function SynthRoute({ params, searchParams }: Props) {
   if (!getSynthDef(id)) notFound();
 
   const scope = await getCatalogueScope();
+  // A guest in try-me on a Coming Soon synth gets its teaser, read alone: none of the panel's reads would be shown.
+  const teaser = scope.preview ? await getComingSoonSynth(id, scope) : null;
+  if (teaser) return <ComingSoon synth={teaser} />;
   const [detail, synths, families, pickerSite] = await Promise.all([
     getSynthDetail(id, scope),
     listSynths(scope),
@@ -88,11 +91,7 @@ export default async function SynthRoute({ params, searchParams }: Props) {
     }),
     sitePickerForPage(),
   ]);
-  if (!detail) {
-    const teaser = await getComingSoonSynth(id, scope);
-    if (teaser) return <ComingSoon synth={teaser} />;
-    notFound();
-  }
+  if (!detail) notFound();
 
   const query = await searchParams;
   const sound = soundParam.parse(query.sound) ?? null;

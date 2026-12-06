@@ -21,6 +21,7 @@ export const {
   LISTED_SYNTH,
   SCOPE_SOUND_COLUMNS,
   SCOPE_SYNTH_COLUMNS,
+  TICKED_SOUND,
   comingSoon,
   playable,
   playableSynthWhere,

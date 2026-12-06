@@ -5,10 +5,11 @@ import { z } from 'zod';
 
 import '@/components/app/synth/synth.css';
 
+import { ComingSoon } from '@/components/app/synth/coming-soon';
 import { SynthPage } from '@/components/app/synth/synth-page';
 import { sitePickerForPage } from '@/lib/app/picker/site-settings';
 import { sharedSoundHref } from '@/components/app/synth/routes';
-import { getSynthDetail, listSynths } from '@/lib/app/catalogue/read';
+import { getComingSoonSynth, getSynthDetail, listSynths } from '@/lib/app/catalogue/read';
 import { getCatalogueScope } from '@/lib/app/catalogue/scope';
 import { getSynthDef } from '@/lib/app/synths/defs';
 import { getSharedSound } from '@/lib/app/sounds/public';
@@ -62,7 +63,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function SharedSoundRoute({ params, searchParams }: Props) {
   const { id, slug } = await params;
   const shared = await readShared(id, slug);
-  if (!shared) notFound();
+  if (!shared) {
+    // A guest in try-me on a Coming Soon synth's sound: the synth's teaser, not "isn't shared any more", which would not
+    // be true (`f-try-me` t-401). Anyone else, and any other miss, gets the 404.
+    const teaser = getSynthDef(id) ? await getComingSoonSynth(id, await getCatalogueScope()) : null;
+    if (teaser) return <ComingSoon synth={teaser} />;
+    notFound();
+  }
   const { sound, synths, scope } = shared;
 
   const [detail, pickerSite] = await Promise.all([getSynthDetail(id, scope), sitePickerForPage()]);

@@ -3,7 +3,8 @@ import { bankSitemapPaths } from '@/components/app/bank/sitemap';
 import { learnSitemapPaths } from '@/components/app/learn/sitemap';
 import { sharingSitemapPaths } from '@/components/app/sharing/sitemap';
 import { synthSitemapPaths } from '@/components/app/synth/sitemap';
-import { getGuestScope } from '@/lib/app/catalogue/scope';
+import { getGuestScope, GUEST_PREVIEW } from '@/lib/app/catalogue/scope';
+import { logger } from '@/lib/logging';
 
 /**
  * Sitemap Configuration
@@ -24,7 +25,12 @@ export const dynamic = 'force-dynamic';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
-  const guest = await getGuestScope();
+  // If the try-me switch cannot be read, list as a guest in try-me: never more than a guest may see, and the rest of
+  // the sitemap still serves, as each section does when its own read fails.
+  const guest = await getGuestScope().catch((error: unknown) => {
+    logger.error('sitemap: could not read the try-me switch, listed as a guest in try-me', error);
+    return GUEST_PREVIEW;
+  });
 
   // Public pages - add new public pages here
   const publicPages = [

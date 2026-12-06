@@ -44,6 +44,14 @@ describe('ComingSoon', () => {
     expect(section).toContainElement(screen.getByRole('form', { name: 'Join the waitlist' }));
   });
 
+  it('asks nobody to join a waitlist it has no form for', () => {
+    render(<ComingSoon synth={SYNTH} />);
+
+    expect(screen.queryByRole('region', { name: 'Want to play it first?' })).toBeNull();
+    expect(screen.queryByText(/Join the waitlist/)).toBeNull();
+    expect(screen.getByText('A new synth goes live every few days.')).toBeInTheDocument();
+  });
+
   it('offers a synth that is live now', () => {
     render(<ComingSoon synth={SYNTH} />);
 

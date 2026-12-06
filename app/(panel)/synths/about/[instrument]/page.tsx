@@ -64,7 +64,11 @@ export default async function InstrumentAboutRoute({ params }: Props) {
   // the picker lists what the viewer may play; an address goes to any listed synth, Coming Soon or not
   const synths = catalogue.filter(isPlayable);
   const listed = new Set(catalogue.map((s) => s.id));
-  const plays = found.detail.synths.find((id) => listed.has(id));
+  const playable = new Set(synths.map((s) => s.id));
+  // a synth the viewer may play before a Coming Soon one, when both model it
+  const pick = (ids: readonly string[]) =>
+    ids.find((id) => playable.has(id)) ?? ids.find((id) => listed.has(id));
+  const plays = pick(found.detail.synths);
   if (plays) redirect(synthHref(plays));
   // A member of a synth family nobody has modelled has its blank panel, over the family's default member.
   for (const family of families) {
@@ -78,7 +82,7 @@ export default async function InstrumentAboutRoute({ params }: Props) {
   // Which databank instruments play, and as which synth: what its relatives link to.
   const playsAs: Record<string, string> = {};
   for (const i of found.instruments) {
-    const synth = i.synths.find((id) => listed.has(id));
+    const synth = pick(i.synths);
     if (synth) playsAs[i.id] = synth;
   }
 

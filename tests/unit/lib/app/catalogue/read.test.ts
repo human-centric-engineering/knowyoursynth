@@ -14,7 +14,7 @@ import {
   listSynths,
 } from '@/lib/app/catalogue/read';
 import { logger } from '@/lib/logging';
-import { FULL_CATALOGUE, GUEST_PREVIEW } from '@/lib/app/catalogue/scope';
+import { FULL_CATALOGUE, GUEST_PREVIEW, TICKED_SOUND } from '@/lib/app/catalogue/scope';
 import { getSynthDef } from '@/lib/app/synths/defs';
 import { loadCatalogueData } from '@/prisma/seeds/app-knowyoursynth/catalogue-data';
 import { synthRows } from '@/tests/helpers/synth-detail';
@@ -608,7 +608,7 @@ describe('for a guest while try-me is on (f-try-me t-401)', () => {
       expect.objectContaining({
         where: { listed: true },
         select: expect.objectContaining({
-          _count: { select: { sounds: { where: { tryMe: true } } } },
+          _count: { select: { sounds: { where: TICKED_SOUND } } },
         }),
       })
     );

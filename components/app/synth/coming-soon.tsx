@@ -10,7 +10,8 @@ import type { ComingSoonSynth } from '@/lib/app/catalogue/read';
  * page the moment its family goes live.
  *
  * Nothing here is about its sounds: a guest is not served them until it is live (`lib/app/catalogue/scope.ts`).
- * `waitlist` is the join form's slot; the waitlist task (t-404) fills it.
+ * `waitlist` is the join form's slot; the waitlist task (t-404) fills it. Until then the page asks nobody to join a list
+ * it has no form for.
  */
 export function ComingSoon({ synth, waitlist }: { synth: ComingSoonSynth; waitlist?: ReactNode }) {
   return (
@@ -29,15 +30,19 @@ export function ComingSoon({ synth, waitlist }: { synth: ComingSoonSynth; waitli
         className="mt-6 h-[100px] w-[240px] rounded bg-(--kys-desk) object-contain"
       />
       <p className="mt-6 max-w-[40rem] text-[16px] leading-relaxed">{synth.summary}</p>
-      <section aria-labelledby="coming-soon-waitlist" className="mt-8">
-        <h2 id="coming-soon-waitlist" className="kys-display text-[20px] leading-tight">
-          Want to play it first?
-        </h2>
-        <p className="mt-2 text-[15px] text-(--kys-muted)">
-          A new synth goes live every few days. Join the waitlist to hear when this one does.
-        </p>
-        {waitlist}
-      </section>
+      {waitlist ? (
+        <section aria-labelledby="coming-soon-waitlist" className="mt-8">
+          <h2 id="coming-soon-waitlist" className="kys-display text-[20px] leading-tight">
+            Want to play it first?
+          </h2>
+          <p className="mt-2 text-[15px] text-(--kys-muted)">
+            A new synth goes live every few days. Join the waitlist to hear when this one does.
+          </p>
+          {waitlist}
+        </section>
+      ) : (
+        <p className="mt-8 text-[15px] text-(--kys-muted)">A new synth goes live every few days.</p>
+      )}
       <p className="mt-8 text-[15px]">
         <Link href="/synths" className="font-semibold underline hover:opacity-80">
           Play a synth that is live now
