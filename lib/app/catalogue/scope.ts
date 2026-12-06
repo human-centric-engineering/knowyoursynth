@@ -8,8 +8,9 @@
  * | Signed in (any role) | Every listed synth                                         | Every listed synth |
  *
  * Every reader of the catalogue goes through here rather than filtering on `Synth.listed` or the try-me columns
- * itself, so a new reader cannot forget the guest's limit. `tests/unit/lib/app/catalogue/scope-guard.test.ts` fails on
- * code outside this module that does.
+ * itself. `tests/unit/lib/app/catalogue/scope-guard.test.ts` fails on code outside this module that does. It cannot see
+ * a new read of `Synth` or `SynthSound` that filters on neither: a public reader still has to take a scope, and its
+ * review is where that is caught.
  *
  * - A **page or route** reads its viewer's scope with `getCatalogueScope()` and passes it to the read layer. A read
  *   that only a signed-in account reaches (favourites, progress, saving a sound) needs no scope: a signed-in viewer

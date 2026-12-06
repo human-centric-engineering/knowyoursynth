@@ -306,6 +306,25 @@ describe('getSynthDetail: sibling sounds', () => {
     expect(detail?.siblingSounds.map((s) => s.id)).not.toContain(ownSlug);
   });
 
+  it("keeps a sibling's port of an own sound that fails validation, for everyone (t-386, f-try-me t-401)", async () => {
+    const ownSlug = td3.stored.sounds[0].slug;
+    // the TD-3's own copy made on a definition version the registry no longer has: not served
+    vi.mocked(prisma.synth.findFirst).mockResolvedValueOnce({
+      ...td3.stored,
+      sounds: td3.stored.sounds.map((s, i) => (i === 0 ? { ...s, definitionVersion: -1 } : s)),
+    } as never);
+    const [ported, ...rest] = soundRowsOf(tb303, 'tb-303');
+    vi.mocked(prisma.synthSound.findMany).mockResolvedValueOnce([
+      { ...ported, slug: ownSlug },
+      ...rest,
+    ] as never);
+
+    const detail = await getSynthDetail('td-3', FULL_CATALOGUE);
+
+    expect(detail?.sounds.map((s) => s.id)).not.toContain(ownSlug);
+    expect(detail?.siblingSounds.map((s) => s.id)).toContain(ownSlug);
+  });
+
   it('serves none, and reads none, when the family has no other served member', async () => {
     vi.mocked(prisma.synthFamily.findFirst).mockResolvedValue({
       ...family(false),

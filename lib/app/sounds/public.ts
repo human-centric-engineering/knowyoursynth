@@ -19,7 +19,7 @@
 import type { Prisma } from '@prisma/client';
 import { prisma } from '@/lib/db/client';
 import { listSynths } from '@/lib/app/catalogue/read';
-import { playableSynthWhere, type CatalogueScope } from '@/lib/app/catalogue/scope';
+import { playableSynthWhere, TICKED_SOUND, type CatalogueScope } from '@/lib/app/catalogue/scope';
 import { quietDetail } from '@/lib/app/sounds/store';
 import { usernamesOf } from '@/lib/app/sounds/sharing';
 import {
@@ -119,14 +119,15 @@ async function toCards(
 }
 
 /**
- * Every tag a published sound could carry: the tags the library sounds use, on one synth or every one the viewer may
- * play. A synth they may not play has none.
+ * Every tag a published sound could carry: the tags the library sounds the viewer is served use, on one synth or every
+ * one they may play. A synth they may not play has none.
  */
 export async function exploreTags(scope: CatalogueScope, synthId?: string): Promise<string[]> {
   const served = (await listSynths(scope)).map((s) => s.id);
   const ids = synthId ? served.filter((id) => id === synthId) : served;
   const rows = await prisma.synthSound.findMany({
-    where: { synthId: { in: ids } },
+    // a guest in try-me: the tags of the sounds they are served, the ticked ones
+    where: { synthId: { in: ids }, ...(scope.preview ? TICKED_SOUND : {}) },
     select: { tags: true },
   });
   return [...new Set(rows.flatMap((r) => r.tags))].sort();

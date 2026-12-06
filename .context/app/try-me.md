@@ -77,7 +77,8 @@ forget the guest's limit.
   them.
 - **The guard.** `tests/unit/lib/app/catalogue/scope-guard.test.ts` fails on code outside the scope that filters on
   `listed` or reads the try-me columns. Its allowlist names the admin's reads, the seed, and other columns that share the
-  name, with exact counts. Do not raise a count to make it pass: read through the scope instead.
+  name, with exact counts. Do not raise a count to make it pass: read through the scope instead. It cannot see a new
+  read of `Synth` or `SynthSound` that filters on neither, so a new public reader must take a scope by review.
 
 What a guest in try-me gets, reader by reader:
 

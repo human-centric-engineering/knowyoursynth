@@ -180,10 +180,13 @@ developer work. The rules, tested in `tests/unit/lib/app/catalogue/upload.test.t
 ## How it is read
 
 - `GET /api/v1/synths`: the listed synths, in order, each with its definition's version and a
-  sound count.
+  sound count. For a guest while try-me is on ([`try-me.md`](./try-me.md)), a synth they may not
+  play yet is in the list as `{ …, comingSoon: true }`, with no `definitionVersion` or
+  `soundCount` (`CatalogueEntry`), and a live one's count is of its ticked sounds.
 - `GET /api/v1/synths/:id`: one synth with its sounds, lineage and notes. The lineage carries the
   synth's "Heard on" list, joined from the databank (`getHeardOn`). A 404 for an id that is not a
-  listed synth the registry can play. Its `family` is the family it is a member of, or null, and
+  listed synth the registry can play, and, for a guest in try-me, for a Coming Soon one; a live
+  one's `sounds` are then its ticked sounds. Its `family` is the family it is a member of, or null, and
   `siblingSounds` are that family's other members' sounds, carried onto it
   ([`synth-families.md`](./synth-families.md)).
 - `GET /api/v1/synths/families`: every family with its members, modelled and unmodelled.

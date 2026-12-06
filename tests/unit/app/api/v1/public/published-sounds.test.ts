@@ -158,13 +158,15 @@ beforeEach(() => {
     ),
   };
   mockPrisma.synthSound = {
-    findMany: vi.fn(async ({ where }: { where: { synthId: { in: string[] } } }) =>
+    // the Model D's `lead` sound is not ticked for try-me (`f-try-me` t-401)
+    findMany: vi.fn(async ({ where }: { where: { synthId: { in: string[] }; tryMe?: boolean } }) =>
       [
-        { synthId: 'model-d', tags: ['bass', 'lead'] },
-        { synthId: 'model-d', tags: ['bass'] },
-        { synthId: 'pro-1', tags: ['pad'] },
+        { synthId: 'model-d', tags: ['bass', 'lead'], tryMe: false },
+        { synthId: 'model-d', tags: ['bass'], tryMe: true },
+        { synthId: 'pro-1', tags: ['pad'], tryMe: true },
       ]
         .filter((s) => where.synthId.in.includes(s.synthId))
+        .filter((s) => where.tryMe === undefined || s.tryMe === where.tryMe)
         .map((s) => ({ tags: s.tags }))
     ),
   };
@@ -321,6 +323,11 @@ describe('publishedSoundAddresses', () => {
 });
 
 describe('exploreTags', () => {
+  it('gives a guest in try-me only the tags of the sounds they are served', async () => {
+    expect(await exploreTags(FULL_CATALOGUE, 'model-d')).toEqual(['bass', 'lead']);
+    expect(await exploreTags(GUEST_PREVIEW)).toEqual(['bass']);
+  });
+
   it("is every tag the served synths' library sounds use, or one synth's", async () => {
     expect(await exploreTags(FULL_CATALOGUE)).toEqual(['bass', 'lead', 'pad']);
     expect(await exploreTags(FULL_CATALOGUE, 'pro-1')).toEqual(['pad']);
