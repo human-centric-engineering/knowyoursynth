@@ -23,7 +23,9 @@ export default async function Image({ params }: { params: Promise<{ id: string; 
   const { id, slug } = await params;
   const def = getSynthDef(id);
   const [sound, synths] = def
-    ? await Promise.all([getSharedSound(slug), getCatalogueScope().then(listSynths)])
+    ? await getCatalogueScope().then((scope) =>
+        Promise.all([getSharedSound(slug, scope), listSynths(scope)])
+      )
     : [null, []];
   const synth = synths.find((s) => s.id === id);
   if (!def || !sound || sound.synthId !== id || !synth) notFound();

@@ -87,7 +87,7 @@ What a guest in try-me gets, reader by reader:
 | `GET /api/v1/synths/:id`, the synth page           | Only its ticked sounds           | API: 404. Page: the teaser (`ComingSoon`)        |
 | `?sound=` naming an unticked sound                 | Opens on its first ticked sound  | The teaser                                       |
 | Families (`GET /api/v1/synths/families`, toggle)   | Served                           | Its members left out                             |
-| Shared sounds (`/s/`), Explore, profiles           | Served                           | Hidden with the synth                            |
+| Shared sounds (`/s/`, its API), Explore, profiles  | Served                           | Hidden with the synth                            |
 | Shared patterns on a synth (`/p/`)                 | Served                           | 404; `/patterns/<slug>` opens on a live synth    |
 | Databank "Load a sound in this style", video links | Ticked sounds only               | None                                             |
 | Sitemap                                            | Its page                         | Its page (the teaser)                            |

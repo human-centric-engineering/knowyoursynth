@@ -122,7 +122,7 @@ describe('the page', () => {
       expect(el.props.shared).toBe(sound);
       // the design is the catalogue's, not one the page picks
       expect(el.props.detail.synth.design).toBe('faithful');
-      expect(getSharedSound).toHaveBeenCalledWith(SLUG);
+      expect(getSharedSound).toHaveBeenCalledWith(SLUG, FULL_CATALOGUE);
     }
   );
 

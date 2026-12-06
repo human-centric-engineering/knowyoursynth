@@ -36,7 +36,7 @@ const viewParam = z.string().max(32).optional().catch(undefined);
 const readShared = cache(async (id: string, slug: string) => {
   if (!getSynthDef(id)) return null;
   const scope = await getCatalogueScope();
-  const [sound, synths] = await Promise.all([getSharedSound(slug), listSynths(scope)]);
+  const [sound, synths] = await Promise.all([getSharedSound(slug, scope), listSynths(scope)]);
   return sound && sound.synthId === id && synths.some((s) => s.id === id)
     ? { sound, synths, scope }
     : null;

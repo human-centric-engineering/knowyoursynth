@@ -19,7 +19,7 @@
 import type { Prisma } from '@prisma/client';
 import { prisma } from '@/lib/db/client';
 import { listSynths } from '@/lib/app/catalogue/read';
-import type { CatalogueScope } from '@/lib/app/catalogue/scope';
+import { playableSynthWhere, type CatalogueScope } from '@/lib/app/catalogue/scope';
 import { quietDetail } from '@/lib/app/sounds/store';
 import { usernamesOf } from '@/lib/app/sounds/sharing';
 import {
@@ -30,11 +30,25 @@ import {
   type PublishedSoundCard,
 } from '@/lib/app/sounds/data';
 
-/** The shared sound at `slug`, or null if there is none to show. */
-export async function getSharedSound(slug: string): Promise<PublicSound | null> {
+/**
+ * The shared sound at `slug`, or null if there is none to show. For a guest in try-me, one on a synth they may not play
+ * (Coming Soon) is none to show, as its page is a 404 (`f-try-me` t-401); for anyone else the synth is not read here.
+ */
+export async function getSharedSound(
+  slug: string,
+  scope: CatalogueScope
+): Promise<PublicSound | null> {
   if (!SharedSlugSchema.safeParse(slug).success) return null;
   const row = await prisma.userSound.findUnique({ where: { slug } });
   if (!row || row.visibility === 'private' || row.unlistedAt) return null;
+  if (
+    scope.preview &&
+    !(await prisma.synth.findFirst({
+      where: { id: row.synthId, ...playableSynthWhere(scope) },
+      select: { id: true },
+    }))
+  )
+    return null;
 
   // read as the owner's own is, so the panel is checked and fitted exactly as theirs is; only public fields leave it
   const [sound, names] = await Promise.all([quietDetail(row), usernamesOf([row.userId])]);
