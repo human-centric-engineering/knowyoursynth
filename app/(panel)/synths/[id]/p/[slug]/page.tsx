@@ -72,7 +72,7 @@ export default async function SharedPatternRoute({ params, searchParams }: Props
   const { id, slug } = await params;
   const shared = await readShared(id, slug);
   if (!shared) notFound();
-  if ('moveTo' in shared) {
+  if ('moveTo' in shared && shared.moveTo) {
     const view = parseView(viewParam.parse((await searchParams).view)) ?? undefined;
     redirect(sharedPatternHref(shared.moveTo, slug, view));
   }

@@ -48,8 +48,9 @@ describe('load', () => {
   it('reads the synths and sounds a guest in try-me may load, for the "Load a sound in this style" links (f-try-me t-401)', async () => {
     // which sounds a guest is served is the read layer's answer, tested in `tests/unit/lib/app/catalogue/read.test.ts`
     vi.mocked(getCatalogueScope).mockResolvedValue(GUEST_PREVIEW);
-    vi.mocked(listSoundNames).mockImplementation(async (scope) =>
-      scope.preview ? { 'model-d': { a: 'A sound' } } : { 'model-d': { a: 'A sound', b: 'B' } }
+    vi.mocked(listSoundNames).mockImplementation(
+      async (scope): Promise<Record<string, Record<string, string>>> =>
+        scope.preview ? { 'model-d': { a: 'A sound' } } : { 'model-d': { a: 'A sound', b: 'B' } }
     );
 
     const names = await readNames();
