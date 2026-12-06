@@ -56,6 +56,10 @@ import { publishedPatternAddresses } from '@/lib/app/patterns/public';
 import { importPhrase } from '@/lib/app/sequencer/import';
 import { PATTERN_PUBLISH_DAILY_CAP } from '@/lib/app/patterns/sharing';
 import { createMockAuthSession } from '@/tests/helpers/auth';
+import { FULL_CATALOGUE } from '@/lib/app/catalogue/scope';
+
+// who is asking: the whole catalogue unless a case says a guest in try-me (`f-try-me` t-401)
+vi.mock('@/lib/app/catalogue/scope', () => import('@/tests/helpers/catalogue-scope'));
 
 type Row = Record<string, unknown>;
 
@@ -277,6 +281,8 @@ beforeEach(() => {
         heritage: '',
         summary: '',
         design: 'NEUTRAL',
+        listed: true,
+        tryMe: 'COMING_SOON',
         _count: { sounds: 0 },
         bankInstruments: [],
       },
@@ -693,9 +699,11 @@ describe('the sitemap read and an unreadable pattern', () => {
     table.rows.find((r) => r.id === theirs.id)!.synthId = 'gone-synth';
     const link = await save();
     await patch(String(link.id), { visibility: 'link' });
-    expect(await publishedPatternAddresses()).toEqual([{ synthId: 'model-d', slug: theirs.slug }]);
+    expect(await publishedPatternAddresses(FULL_CATALOGUE)).toEqual([
+      { synthId: 'model-d', slug: theirs.slug },
+    ]);
     table.rows.find((r) => r.id === theirs.id)!.unlistedAt = new Date();
-    expect(await publishedPatternAddresses()).toEqual([]);
+    expect(await publishedPatternAddresses(FULL_CATALOGUE)).toEqual([]);
   });
 
   it('serves a pattern stored in a shape it cannot read with no steps and the reason, and refuses to publish it', async () => {

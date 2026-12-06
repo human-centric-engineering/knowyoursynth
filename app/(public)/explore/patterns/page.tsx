@@ -10,6 +10,7 @@ import { PatternCards } from '@/components/app/sharing/pattern-cards';
 import { EXPLORE_PAGE_SIZE, type ExploreSort } from '@/lib/app/sounds/data';
 import { PatternExploreQuerySchema, type PatternExploreQuery } from '@/lib/app/patterns/data';
 import { listPublishedPatterns } from '@/lib/app/patterns/public';
+import { getCatalogueScope } from '@/lib/app/catalogue/scope';
 import { BRAND } from '@/lib/brand';
 
 /**
@@ -43,7 +44,7 @@ function patternsHref(query: PatternExploreQuery): string {
 export default async function ExplorePatternsRoute({ searchParams }: Props) {
   const raw = await searchParams;
   const query = PatternExploreQuerySchema.parse({ sort: one(raw.sort), page: one(raw.page) });
-  const { patterns, total } = await listPublishedPatterns(query);
+  const { patterns, total } = await listPublishedPatterns(query, await getCatalogueScope());
   const pages = Math.max(1, Math.ceil(total / EXPLORE_PAGE_SIZE));
 
   const select =

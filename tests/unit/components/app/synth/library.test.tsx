@@ -14,6 +14,7 @@ import type { CatalogueSound } from '@/lib/app/catalogue/read';
 import { defaultPatchSound } from '@/lib/app/synths/default-patch';
 import { getSynthDef } from '@/lib/app/synths/defs';
 import { modelDRows } from '@/tests/helpers/model-d-detail';
+import { FULL_CATALOGUE } from '@/lib/app/catalogue/scope';
 
 // The videos section's count is the links read layer's, tested there (`tests/unit/lib/app/links/read.test.ts`).
 vi.mock('@/lib/app/links/read', () => ({
@@ -40,7 +41,7 @@ beforeAll(async () => {
   const { stored, noteRows } = modelDRows();
   vi.mocked(prisma.synth.findFirst).mockResolvedValue(stored as never);
   vi.mocked(prisma.synthNote.findMany).mockResolvedValue(noteRows as never);
-  const detail = await getSynthDetail('model-d');
+  const detail = await getSynthDetail('model-d', FULL_CATALOGUE);
   if (!detail) throw new Error('no Model D detail');
   sounds = detail.sounds;
 });

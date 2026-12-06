@@ -28,6 +28,7 @@ import { patternLength } from '@/lib/app/sequencer/pattern';
 import { expectedParams, lastParams } from '@/tests/helpers/synth-engine';
 import { catalogueData, synthRows } from '@/tests/helpers/synth-detail';
 import { openSide, tallScreen } from '@/tests/helpers/synth-side';
+import { FULL_CATALOGUE } from '@/lib/app/catalogue/scope';
 
 const { router, engine } = vi.hoisted(() => ({
   router: { push: vi.fn(), replace: vi.fn() },
@@ -127,7 +128,7 @@ const loadPage = async (id: string): Promise<{ def: AppSynthDef; detail: SynthDe
   const { stored, noteRows } = synthRows(id);
   vi.mocked(prisma.synth.findFirst).mockResolvedValue(stored as never);
   vi.mocked(prisma.synthNote.findMany).mockResolvedValue(noteRows as never);
-  const detail = await getSynthDetail(id);
+  const detail = await getSynthDetail(id, FULL_CATALOGUE);
   if (!detail) throw new Error(`no ${id} detail`);
   return { def, detail };
 };

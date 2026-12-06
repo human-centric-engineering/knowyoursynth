@@ -8,6 +8,7 @@
  */
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { getSynthDetail } from '@/lib/app/catalogue/read';
+import { FULL_CATALOGUE, GUEST_PREVIEW } from '@/lib/app/catalogue/scope';
 import { logger } from '@/lib/logging';
 import { getSynthDef } from '@/lib/app/synths/defs';
 import { presetState } from '@/lib/app/synths/lib/patch';
@@ -56,7 +57,7 @@ if (!td3Def || !tb303Def) throw new Error('fixture: the registry has the TD-3 an
 
 /** A stored sound as `synthSound.findMany` returns it, with its synth's id and its pattern list (none, as seeded). */
 const soundRowsOf = (rows: ReturnType<typeof synthRows>, synthId: string) =>
-  rows.stored.sounds.map((s) => ({ ...s, synthId }));
+  rows.stored.sounds.map((s) => ({ ...s, synthId, synth: { listed: true, tryMe: 'COMING_SOON' } }));
 
 const member = (slug: string, listed = true) => ({
   slug,
@@ -64,7 +65,7 @@ const member = (slug: string, listed = true) => ({
   synthId: slug,
   differences: `What the ${slug} changed.`,
   instrument: { id: `i-${slug}`, name: slug, maker: 'Roland', year: '1981' },
-  synth: { listed },
+  synth: { listed, tryMe: 'COMING_SOON' },
 });
 const family = (tbListed = true) => ({
   id: 'tb-303',
@@ -97,7 +98,7 @@ beforeEach(() => {
 
 describe('getSynthDetail: sibling sounds', () => {
   it("serves the TB-303's sounds on the TD-3, carried through the family's map, with the member they were made on", async () => {
-    const detail = await getSynthDetail('td-3');
+    const detail = await getSynthDetail('td-3', FULL_CATALOGUE);
 
     expect(prisma.synthSound.findMany).toHaveBeenCalledWith(
       expect.objectContaining({ where: { synthId: { in: ['tb-303'] }, synth: { listed: true } } })
@@ -149,7 +150,7 @@ describe('getSynthDetail: sibling sounds', () => {
   });
 
   it('says what of a TD-3 sound does not come across to the TB-303', async () => {
-    const detail = await getSynthDetail('tb-303');
+    const detail = await getSynthDetail('tb-303', FULL_CATALOGUE);
 
     const siblings = detail?.siblingSounds ?? [];
     expect(siblings).toHaveLength(td3.stored.sounds.length);
@@ -161,7 +162,7 @@ describe('getSynthDetail: sibling sounds', () => {
   });
 
   it("names only what the sound moved from its own member's Default patch, not a control it left there (t-326)", async () => {
-    const detail = await getSynthDetail('tb-303');
+    const detail = await getSynthDetail('tb-303', FULL_CATALOGUE);
 
     const base = presetState(td3Def).values;
     for (const sib of detail?.siblingSounds ?? []) {
@@ -212,7 +213,7 @@ describe('getSynthDetail: sibling sounds', () => {
       ...rest,
     ] as never);
 
-    const detail = await getSynthDetail('td-3');
+    const detail = await getSynthDetail('td-3', FULL_CATALOGUE);
 
     const sib = detail?.siblingSounds.find((x) => x.id === first.slug);
     expect(sib?.defaultPattern).toEqual({ id: 'acid', name: 'Acid line', style: 'Acid house', fx });
@@ -231,7 +232,7 @@ describe('getSynthDetail: sibling sounds', () => {
       values: { [control.id]: 'not a number' },
     }));
 
-    const detail = await getSynthDetail('td-3');
+    const detail = await getSynthDetail('td-3', FULL_CATALOGUE);
 
     const siblings = detail?.siblingSounds ?? [];
     expect(siblings.map((s) => s.id)).not.toContain(firstSlug);
@@ -249,7 +250,7 @@ describe('getSynthDetail: sibling sounds', () => {
       ...rest,
     ] as never);
 
-    const detail = await getSynthDetail('td-3');
+    const detail = await getSynthDetail('td-3', FULL_CATALOGUE);
 
     expect(detail?.siblingSounds.map((s) => s.id)).not.toContain(bad.slug);
     expect(detail?.siblingSounds).toHaveLength(rest.length);
@@ -269,11 +270,59 @@ describe('getSynthDetail: sibling sounds', () => {
       ...rest,
     ] as never);
 
-    const detail = await getSynthDetail('td-3');
+    const detail = await getSynthDetail('td-3', FULL_CATALOGUE);
 
     expect(detail?.sounds.map((s) => s.id)).toContain(ownSlug);
     expect(detail?.siblingSounds.map((s) => s.id)).not.toContain(ownSlug);
     expect(detail?.siblingSounds).toHaveLength(rest.length);
+  });
+
+  it("leaves out a sibling's port for a guest in try-me even when this synth's own is not ticked (f-try-me t-401)", async () => {
+    const live = { listed: true, tryMe: 'LIVE' };
+    const ownSlug = td3.stored.sounds[0].slug;
+    // the TD-3 live with its first sound unticked and its second ticked; the TB-303 live, its port of that sound ticked
+    vi.mocked(prisma.synth.findFirst).mockResolvedValueOnce({
+      ...td3.stored,
+      tryMe: 'LIVE',
+      sounds: td3.stored.sounds.map((s, i) => ({ ...s, tryMe: i === 1 })),
+    } as never);
+    vi.mocked(prisma.synthFamily.findFirst).mockResolvedValueOnce({
+      ...family(),
+      members: family().members.map((m) => ({ ...m, synth: live })),
+    } as never);
+    const [ported, ...rest] = soundRowsOf(tb303, 'tb-303');
+    vi.mocked(prisma.synthSound.findMany).mockResolvedValueOnce(
+      [{ ...ported, slug: ownSlug }, ...rest].map((r) => ({
+        ...r,
+        tryMe: true,
+        synth: live,
+      })) as never
+    );
+
+    const detail = await getSynthDetail('td-3', GUEST_PREVIEW);
+
+    expect(detail?.sounds.map((s) => s.id)).not.toContain(ownSlug);
+    expect(detail?.siblingSounds.length).toBeGreaterThan(0);
+    expect(detail?.siblingSounds.map((s) => s.id)).not.toContain(ownSlug);
+  });
+
+  it("keeps a sibling's port of an own sound that fails validation, for everyone (t-386, f-try-me t-401)", async () => {
+    const ownSlug = td3.stored.sounds[0].slug;
+    // the TD-3's own copy made on a definition version the registry no longer has: not served
+    vi.mocked(prisma.synth.findFirst).mockResolvedValueOnce({
+      ...td3.stored,
+      sounds: td3.stored.sounds.map((s, i) => (i === 0 ? { ...s, definitionVersion: -1 } : s)),
+    } as never);
+    const [ported, ...rest] = soundRowsOf(tb303, 'tb-303');
+    vi.mocked(prisma.synthSound.findMany).mockResolvedValueOnce([
+      { ...ported, slug: ownSlug },
+      ...rest,
+    ] as never);
+
+    const detail = await getSynthDetail('td-3', FULL_CATALOGUE);
+
+    expect(detail?.sounds.map((s) => s.id)).not.toContain(ownSlug);
+    expect(detail?.siblingSounds.map((s) => s.id)).toContain(ownSlug);
   });
 
   it('serves none, and reads none, when the family has no other served member', async () => {
@@ -283,7 +332,7 @@ describe('getSynthDetail: sibling sounds', () => {
       members: [...family(false).members, { ...member('rebirth'), synthId: null, synth: null }],
     } as never);
 
-    const detail = await getSynthDetail('td-3');
+    const detail = await getSynthDetail('td-3', FULL_CATALOGUE);
 
     expect(detail?.family?.members.map((m) => m.slug)).toEqual(['td-3', 'rebirth']);
     expect(detail?.siblingSounds).toEqual([]);
@@ -293,7 +342,7 @@ describe('getSynthDetail: sibling sounds', () => {
   it('serves the synth with its own sounds alone when the sibling sounds cannot be read', async () => {
     vi.mocked(prisma.synthSound.findMany).mockRejectedValueOnce(new Error('connection lost'));
 
-    const detail = await getSynthDetail('td-3');
+    const detail = await getSynthDetail('td-3', FULL_CATALOGUE);
 
     expect(detail?.sounds).toHaveLength(td3.stored.sounds.length);
     expect(detail?.siblingSounds).toEqual([]);

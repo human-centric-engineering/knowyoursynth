@@ -78,7 +78,7 @@ Exactly one of these, named in every API by its natural key:
 - **One per URL**: a URL the patch has too is the patch's, not repeated. Within the inspiration's, ours or the oldest.
 - **Marked**: an inherited link carries `via: { kind: 'song' | 'artist', id, name }`; the card says "From <name>". Own
   links have `via: null`.
-- **Counted the same**: `summariseSoundLinks(synthId)` counts every patch on the synth in two reads (sounds with their
+- **Counted the same**: `summariseSoundLinks(synthId, scope)` counts every patch on the synth the viewer is served in two reads (sounds with their
   patterns, then every link they could show), by slug, only those with any. `getSynthDetail` serves it as
   `soundLinks`; `summarisePublicLinks({ target: 'sound' })` counts one patch the same way.
 

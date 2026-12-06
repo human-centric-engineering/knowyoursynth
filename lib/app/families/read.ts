@@ -3,14 +3,21 @@
  * `GET /api/v1/synths/:id`). See `.context/app/synth-families.md`.
  *
  * The tables are the only source (D13). A modelled member is served only while its synth is, by the catalogue's rule
- * (listed, and its definition in the registry): a member whose synth is hidden is left out, as the synth is from the
- * catalogue. An unmodelled member is always served. A family is served only while it still has a modelled member and
+ * (listed, and its definition in the registry) and the viewer's scope (`lib/app/catalogue/scope.ts`: for a guest in
+ * try-me, only a live synth): a member whose synth is hidden, or Coming Soon to that guest, is left out, as the synth
+ * is from what they may play. An unmodelled member is always served. A family is served only while it still has a modelled member and
  * a second member beside it, and opens on its default member while that one is served, else on its first modelled
  * member that is.
  */
 import { prisma } from '@/lib/db/client';
 import { logger } from '@/lib/logging';
 import { getSynthDef } from '@/lib/app/synths/defs';
+import {
+  playable,
+  SCOPE_SYNTH_COLUMNS,
+  type CatalogueScope,
+  type ScopedSynthRow,
+} from '@/lib/app/catalogue/scope';
 
 /** The databank instrument a member is. */
 export interface FamilyInstrumentRef {
@@ -55,7 +62,7 @@ const familySelect = {
       synthId: true,
       differences: true,
       instrument: { select: { id: true, name: true, maker: true, year: true, kind: true } },
-      synth: { select: { listed: true } },
+      synth: { select: SCOPE_SYNTH_COLUMNS },
     },
   },
 };
@@ -70,15 +77,15 @@ type FamilyRow = {
     synthId: string | null;
     differences: string;
     instrument: FamilyInstrumentRef;
-    synth: { listed: boolean } | null;
+    synth: ScopedSynthRow | null;
   }[];
 };
 
 /** A family as served, or null when too little of it is served to be one. */
-function toFamily(row: FamilyRow): SynthFamily | null {
+function toFamily(row: FamilyRow, scope: CatalogueScope): SynthFamily | null {
   const members: FamilyMember[] = [];
   for (const m of row.members) {
-    if (m.synthId && !(m.synth?.listed && getSynthDef(m.synthId))) continue;
+    if (m.synthId && !(m.synth && playable(scope, m.synth) && getSynthDef(m.synthId))) continue;
     members.push({
       slug: m.slug,
       label: m.label,
@@ -99,20 +106,23 @@ function toFamily(row: FamilyRow): SynthFamily | null {
   return { id: row.id, name: row.name, defaultMember: opens.slug, members };
 }
 
-/** Every family that is served, by name. */
-export async function listFamilies(): Promise<SynthFamily[]> {
+/** Every family that is served to the viewer, by name. */
+export async function listFamilies(scope: CatalogueScope): Promise<SynthFamily[]> {
   const rows = await prisma.synthFamily.findMany({
     orderBy: [{ name: 'asc' }, { id: 'asc' }],
     select: familySelect,
   });
-  return rows.flatMap((row) => toFamily(row) ?? []);
+  return rows.flatMap((row) => toFamily(row, scope) ?? []);
 }
 
-/** The served family a synth is a modelled member of, or null when it is in none. */
-export async function getFamilyOf(synthId: string): Promise<SynthFamily | null> {
+/** The family a synth is a modelled member of, as served to the viewer, or null when it is in none. */
+export async function getFamilyOf(
+  synthId: string,
+  scope: CatalogueScope
+): Promise<SynthFamily | null> {
   const row = await prisma.synthFamily.findFirst({
     where: { members: { some: { synthId } } },
     select: familySelect,
   });
-  return row ? toFamily(row) : null;
+  return row ? toFamily(row, scope) : null;
 }

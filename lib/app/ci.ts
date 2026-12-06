@@ -248,6 +248,13 @@ export const appAlwaysRunTests: AppAlwaysRunTest[] = [
       'other file, so no import chain from that file reaches this test.',
   },
   {
+    path: 'tests/unit/lib/app/catalogue/scope-guard.test.ts',
+    reason:
+      'reads every source file off disk and fails on a direct `listed` or try-me read outside ' +
+      'the catalogue scope (`f-try-me` t-401). The reader it exists to catch is in some other ' +
+      'file, so no import chain from that file reaches this test.',
+  },
+  {
     path: 'tests/unit/lib/app/synths/defs/load-chunks.test.ts',
     reason:
       'bundles `components/app/synth/synth-page.tsx` with esbuild to prove no synth definition ' +

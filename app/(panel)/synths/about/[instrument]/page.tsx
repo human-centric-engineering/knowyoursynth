@@ -7,7 +7,8 @@ import '@/components/app/synth/synth.css';
 import { InstrumentAbout } from '@/components/app/synth/instrument-about';
 import { memberHref, synthHref } from '@/components/app/synth/routes';
 import { detailFrom, listFrom, loadBank } from '@/lib/app/bank/read';
-import { listSynths } from '@/lib/app/catalogue/read';
+import { isPlayable, listCatalogue } from '@/lib/app/catalogue/read';
+import { getCatalogueScope } from '@/lib/app/catalogue/scope';
 import { listFamilies } from '@/lib/app/families/read';
 import { sitePickerForPage } from '@/lib/app/picker/site-settings';
 import { InstrumentIdSchema } from '@/lib/app/profile/instruments-data';
@@ -20,7 +21,8 @@ import { logger } from '@/lib/logging';
  *
  * Read in process, as the synth page is, from the same functions the databank API serves (`lib/app/bank/read.ts`): the
  * whole databank is read once, for the instrument and for which of its relatives play. An instrument a listed synth
- * models is that synth: its address goes there. A family member nobody has modelled goes to its blank panel, over the
+ * models is that synth: its address goes there, a Coming Soon one's included, whose address is its teaser for a guest
+ * in try-me (`f-try-me` t-401). A family member nobody has modelled goes to its blank panel, over the
  * family's default member. One the databank does not have is a 404.
  */
 
@@ -46,11 +48,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function InstrumentAboutRoute({ params }: Props) {
-  const [found, synths, families, pickerSite] = await Promise.all([
+  const scope = await getCatalogueScope();
+  const [found, catalogue, families, pickerSite] = await Promise.all([
     params.then(({ instrument }) => read(instrument)),
-    listSynths(),
+    listCatalogue(scope),
     // Families only add rows to the picker: a failed read lists the synths alone rather than failing the page.
-    listFamilies().catch((err: unknown) => {
+    listFamilies(scope).catch((err: unknown) => {
       logger.warn('instrument page: could not read synth families', { err: String(err) });
       return [];
     }),
@@ -58,8 +61,14 @@ export default async function InstrumentAboutRoute({ params }: Props) {
   ]);
   if (!found) notFound();
 
-  const listed = new Set(synths.map((s) => s.id));
-  const plays = found.detail.synths.find((id) => listed.has(id));
+  // the picker lists what the viewer may play; an address goes to any listed synth, Coming Soon or not
+  const synths = catalogue.filter(isPlayable);
+  const listed = new Set(catalogue.map((s) => s.id));
+  const playable = new Set(synths.map((s) => s.id));
+  // a synth the viewer may play before a Coming Soon one, when both model it
+  const pick = (ids: readonly string[]) =>
+    ids.find((id) => playable.has(id)) ?? ids.find((id) => listed.has(id));
+  const plays = pick(found.detail.synths);
   if (plays) redirect(synthHref(plays));
   // A member of a synth family nobody has modelled has its blank panel, over the family's default member.
   for (const family of families) {
@@ -73,7 +82,7 @@ export default async function InstrumentAboutRoute({ params }: Props) {
   // Which databank instruments play, and as which synth: what its relatives link to.
   const playsAs: Record<string, string> = {};
   for (const i of found.instruments) {
-    const synth = i.synths.find((id) => listed.has(id));
+    const synth = pick(i.synths);
     if (synth) playsAs[i.id] = synth;
   }
 

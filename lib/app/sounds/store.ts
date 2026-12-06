@@ -38,6 +38,7 @@ import { prisma } from '@/lib/db/client';
 import { logger } from '@/lib/logging';
 import { NotFoundError, ValidationError } from '@/lib/api/errors';
 import { getSynthDef, type AppSynthDef } from '@/lib/app/synths/defs';
+import { FULL_CATALOGUE, playable, SCOPE_SYNTH_COLUMNS } from '@/lib/app/catalogue/scope';
 import { sanitizeCables, sanitizeSet } from '@/lib/app/synths/lib/patch';
 import { validateSound, type SoundProblem, type SoundState } from '@/lib/app/synths/validate';
 import {
@@ -89,9 +90,10 @@ const notFound = (): never => {
 export async function playableSynth(synthId: string): Promise<AppSynthDef> {
   const def = getSynthDef(synthId);
   const row = def
-    ? await prisma.synth.findUnique({ where: { id: synthId }, select: { listed: true } })
+    ? await prisma.synth.findUnique({ where: { id: synthId }, select: SCOPE_SYNTH_COLUMNS })
     : null;
-  if (!def || !row?.listed)
+  // Only a signed-in account saves a sound, and it always gets the whole catalogue.
+  if (!def || !row || !playable(FULL_CATALOGUE, row))
     refuse(`${synthId} is not a synth in the catalogue`, [
       { path: 'synthId', message: `No listed synth has the id ${synthId}` },
     ]);

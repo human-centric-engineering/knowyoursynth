@@ -5,6 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { soundStateLabel } from '@/components/app/sharing/visibility';
 import { mySoundHref, sharedSoundHref } from '@/components/app/synth/routes';
 import { listSynths } from '@/lib/app/catalogue/read';
+import { getCatalogueScope } from '@/lib/app/catalogue/scope';
 import { listUserSounds } from '@/lib/app/sounds/store';
 
 /**
@@ -17,7 +18,10 @@ import { listUserSounds } from '@/lib/app/sounds/store';
  * Each says who can open it (`f-sharing` h3), and a shared one links to its page.
  */
 export async function MySoundsCard({ userId }: { userId: string }) {
-  const [sounds, synths] = await Promise.all([listUserSounds(userId), listSynths()]);
+  const [sounds, synths] = await Promise.all([
+    listUserSounds(userId),
+    getCatalogueScope().then(listSynths),
+  ]);
   const synthById = new Map(synths.map((s) => [s.id, s]));
 
   return (

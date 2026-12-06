@@ -14,13 +14,14 @@ import { checkConditional, computeETag } from '@/lib/api/etag';
 import { handleAPIError } from '@/lib/api/errors';
 import { errorResponse, successResponse } from '@/lib/api/responses';
 import { getPublicProfile } from '@/lib/app/profile/public';
+import { getCatalogueScope } from '@/lib/app/catalogue/scope';
 
 export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ username: string }> }
 ): Promise<Response> {
   try {
-    const profile = await getPublicProfile((await params).username);
+    const profile = await getPublicProfile((await params).username, await getCatalogueScope());
     if (!profile) return errorResponse('Not found', { code: 'NOT_FOUND', status: 404 });
 
     const etag = computeETag(profile);

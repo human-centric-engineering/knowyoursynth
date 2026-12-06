@@ -9,6 +9,7 @@ import { sharingSitemapPaths } from '@/components/app/sharing/sitemap';
 import { publishedSoundAddresses } from '@/lib/app/sounds/public';
 import { publishedPatternAddresses } from '@/lib/app/patterns/public';
 import { logger } from '@/lib/logging';
+import { GUEST_PREVIEW } from '@/lib/app/catalogue/scope';
 
 vi.mock('@/lib/app/sounds/public', () => ({ publishedSoundAddresses: vi.fn() }));
 vi.mock('@/lib/app/patterns/public', () => ({ publishedPatternAddresses: vi.fn() }));
@@ -28,7 +29,8 @@ describe('sharingSitemapPaths', () => {
     vi.mocked(publishedPatternAddresses).mockResolvedValue([
       { synthId: 'tb-303', slug: '0123456789' },
     ]);
-    expect((await sharingSitemapPaths()).map((p) => p.path)).toEqual([
+    // read as a guest is served them: a crawler is a guest (`f-try-me` t-401)
+    expect((await sharingSitemapPaths(GUEST_PREVIEW)).map((p) => p.path)).toEqual([
       '/explore',
       '/explore/patterns',
       '/synths/model-d/s/abcdefghjk',
@@ -42,7 +44,7 @@ describe('sharingSitemapPaths', () => {
     vi.mocked(publishedPatternAddresses).mockResolvedValue([
       { synthId: 'tb-303', slug: '0123456789' },
     ]);
-    expect((await sharingSitemapPaths()).map((p) => p.path)).toEqual([
+    expect((await sharingSitemapPaths(GUEST_PREVIEW)).map((p) => p.path)).toEqual([
       '/explore',
       '/explore/patterns',
       '/synths/tb-303/p/0123456789',
@@ -55,7 +57,7 @@ describe('sharingSitemapPaths', () => {
       { synthId: 'model-d', slug: 'abcdefghjk' },
     ]);
     vi.mocked(publishedPatternAddresses).mockRejectedValue(new Error('db down'));
-    expect((await sharingSitemapPaths()).map((p) => p.path)).toEqual([
+    expect((await sharingSitemapPaths(GUEST_PREVIEW)).map((p) => p.path)).toEqual([
       '/explore',
       '/explore/patterns',
       '/synths/model-d/s/abcdefghjk',

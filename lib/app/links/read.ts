@@ -23,6 +23,11 @@ import {
 import { splitSoundKey, validOwnerId } from '@/lib/app/links/owner';
 import { DEFAULT_FIRST, headOf } from '@/lib/app/patterns/library';
 import { SynthIdSchema } from '@/lib/app/sounds/data';
+import {
+  playableSynthWhere,
+  servedSoundWhere,
+  type CatalogueScope,
+} from '@/lib/app/catalogue/scope';
 
 /** Where a link on a library sound's list came from when it is not the sound's own: its inspiration (t-183). */
 export interface LinkVia {
@@ -203,8 +208,11 @@ interface Served {
   sound?: SoundSource;
 }
 
-/** The target's list, or null when it is not served (a hidden synth, a sound that is not there). */
-async function whereFor(query: PublicLinkQuery): Promise<Served | null> {
+/**
+ * The target's list, or null when it is not served to this viewer (a hidden synth, a sound that is not there, or for a
+ * guest in try-me, a Coming Soon synth or a sound not ticked: `lib/app/catalogue/scope.ts`).
+ */
+async function whereFor(query: PublicLinkQuery, scope: CatalogueScope): Promise<Served | null> {
   switch (query.target) {
     case 'instrument':
       return { where: { instrumentId: query.id } };
@@ -214,7 +222,7 @@ async function whereFor(query: PublicLinkQuery): Promise<Served | null> {
       return { where: { artistId: query.id } };
     case 'synth': {
       const synth = await prisma.synth.findFirst({
-        where: { id: query.id, listed: true },
+        where: { id: query.id, ...playableSynthWhere(scope) },
         select: {
           bankInstruments: { select: { instrumentId: true }, orderBy: { instrumentId: 'asc' } },
         },
@@ -233,7 +241,7 @@ async function whereFor(query: PublicLinkQuery): Promise<Served | null> {
       const [sound] = await soundSources({
         synthId: key.synthId,
         slug: key.slug,
-        synth: { listed: true },
+        ...servedSoundWhere(scope),
       });
       if (!sound) return null;
       // The song's own videos before the artist's; the sound's own are a list of their own.
@@ -306,9 +314,10 @@ function summaryOf(rows: { kind: LinkKind }[]): LinkSummary {
 /** A target's links in the order to show them. An unknown or unserved target has none. */
 export async function listPublicLinks(
   query: PublicLinkQuery,
+  scope: CatalogueScope,
   random: () => number = Math.random
 ): Promise<PublicLink[]> {
-  const target = await whereFor(query);
+  const target = await whereFor(query, scope);
   if (!target) return [];
   const rows = await prisma.externalLink.findMany({
     where: target.where,
@@ -329,8 +338,11 @@ export async function listPublicLinks(
  * How many links a target has, and of which kinds: the same links `listPublicLinks` would list (one per URL, none for
  * a target it does not serve), without ordering them.
  */
-export async function summarisePublicLinks(query: PublicLinkQuery): Promise<LinkSummary> {
-  const target = await whereFor(query);
+export async function summarisePublicLinks(
+  query: PublicLinkQuery,
+  scope: CatalogueScope
+): Promise<LinkSummary> {
+  const target = await whereFor(query, scope);
   if (!target) return { count: 0, kinds: [] };
   // Only what `shown` and the count read: this runs on every synth and instrument page render.
   const { own, inherited } = shown(
@@ -341,12 +353,15 @@ export async function summarisePublicLinks(query: PublicLinkQuery): Promise<Link
 }
 
 /**
- * Each library sound's links on a listed synth, counted as `summarisePublicLinks` counts one (its own and its
- * inspiration's), by slug. Only sounds with at least one are in it. Two reads, however many sounds: the synth page asks
- * for every sound at once.
+ * Each library sound's links that the viewer is served, on a synth they may play, counted as `summarisePublicLinks`
+ * counts one (its own and its inspiration's), by slug. Only sounds with at least one are in it. Two reads, however many
+ * sounds: the synth page asks for every sound at once.
  */
-export async function summariseSoundLinks(synthId: string): Promise<Record<string, LinkSummary>> {
-  const sources = await soundSources({ synthId, synth: { listed: true } });
+export async function summariseSoundLinks(
+  synthId: string,
+  scope: CatalogueScope
+): Promise<Record<string, LinkSummary>> {
+  const sources = await soundSources({ synthId, ...servedSoundWhere(scope) });
   if (!sources.length) return {};
   const songs = [...new Set(sources.flatMap((s) => (s.song ? [s.song.id] : [])))];
   const artists = [...new Set(sources.flatMap((s) => (s.artist ? [s.artist.id] : [])))];

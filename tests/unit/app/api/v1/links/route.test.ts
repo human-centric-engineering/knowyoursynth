@@ -23,6 +23,9 @@ vi.mock('@/lib/logging', () => ({ logger: mockLog }));
 import { GET } from '@/app/api/v1/links/route';
 import { linksStore, type LinksStore } from '@/tests/helpers/links-store';
 
+// who is asking: the whole catalogue unless a case says a guest in try-me (`f-try-me` t-401)
+vi.mock('@/lib/app/catalogue/scope', () => import('@/tests/helpers/catalogue-scope'));
+
 const VIDEO = 'dQw4w9WgXcQ';
 let store: LinksStore;
 

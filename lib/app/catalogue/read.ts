@@ -4,6 +4,9 @@
  * The tables are the only source (D13). A synth is served only when it is listed **and** its definition is in the
  * registry, because a listed synth the app cannot play is a broken page, not a catalogue entry.
  *
+ * Every read is for a viewer's scope (`lib/app/catalogue/scope.ts`, `f-try-me` t-401): a guest while try-me is on
+ * plays only the live synths, with only their ticked sounds, and sees the other listed synths as Coming Soon.
+ *
  * Every sound is validated on read as well as on write (plan §5): a row edited into a shape its definition rejects,
  * or made on a definition version the registry no longer has, is left out and logged rather than sent to a panel that
  * cannot play it.
@@ -40,6 +43,18 @@ import {
   LineageRelativeSchema,
   noteTargets,
 } from '@/lib/app/catalogue/data';
+import {
+  comingSoon,
+  LISTED_SYNTH,
+  playable,
+  playableSynthWhere,
+  SCOPE_SOUND_COLUMNS,
+  SCOPE_SYNTH_COLUMNS,
+  servedSoundWhere,
+  soundServed,
+  TICKED_SOUND,
+  type CatalogueScope,
+} from '@/lib/app/catalogue/scope';
 
 /** A synth as the catalogue lists it. */
 export interface CatalogueSynth {
@@ -59,11 +74,22 @@ export interface CatalogueSynth {
   /** The definition's current version; a sound saved now records it. */
   definitionVersion: number;
   /**
-   * Sounds stored for the synth. The detail can serve fewer: it leaves out any that fail validation on read, and
-   * each of those is logged as an error.
+   * Sounds stored for the synth that the viewer is served (a guest in try-me, its ticked ones). The detail can serve
+   * fewer: it leaves out any that fail validation on read, and each of those is logged as an error.
    */
   soundCount: number;
 }
+
+/**
+ * A listed synth a guest cannot play yet while the site is in try-me mode (`f-try-me` t-401): what its teaser and the
+ * picker's Coming Soon list show. Flagged, and without anything about its sounds.
+ */
+export type ComingSoonSynth = Omit<CatalogueSynth, 'definitionVersion' | 'soundCount'> & {
+  comingSoon: true;
+};
+
+/** One entry of `GET /api/v1/synths`: a synth the viewer may play, or one Coming Soon. */
+export type CatalogueEntry = CatalogueSynth | ComingSoonSynth;
 
 /**
  * A library sound, as the panel plays it. `defaultPattern` is the library pattern its riff plays (t-224), by the rule
@@ -129,26 +155,30 @@ export interface SynthDetail {
   family: SynthFamily | null;
 }
 
-const synthColumns = {
-  id: true,
-  name: true,
-  maker: true,
-  year: true,
-  heritage: true,
-  summary: true,
-  design: true,
-  _count: { select: { sounds: true } },
-  // The first by id, so a synth that models two databank instruments always reads the same kind.
-  bankInstruments: {
-    orderBy: { instrumentId: 'asc' },
-    take: 1,
-    select: { instrument: { select: { kind: true } } },
-  },
-} satisfies Prisma.SynthSelect;
+/** The synth's columns for a viewer: its sounds are counted as the viewer is served them. */
+const synthColumns = (scope: CatalogueScope) =>
+  ({
+    id: true,
+    name: true,
+    maker: true,
+    year: true,
+    heritage: true,
+    summary: true,
+    design: true,
+    ...SCOPE_SYNTH_COLUMNS,
+    _count: { select: { sounds: { where: scope.preview ? TICKED_SOUND : {} } } },
+    // The first by id, so a synth that models two databank instruments always reads the same kind.
+    bankInstruments: {
+      orderBy: { instrumentId: 'asc' },
+      take: 1,
+      select: { instrument: { select: { kind: true } } },
+    },
+  }) satisfies Prisma.SynthSelect;
 
-type SynthRow = Prisma.SynthGetPayload<{ select: typeof synthColumns }>;
+type SynthRow = Prisma.SynthGetPayload<{ select: ReturnType<typeof synthColumns> }>;
+type TeaserRow = Omit<SynthRow, '_count'>;
 
-function toCatalogueSynth(row: SynthRow, def: AppSynthDef): CatalogueSynth {
+function toComingSoon(row: TeaserRow): ComingSoonSynth {
   const { id, name, maker, year, heritage, summary } = row;
   return {
     id,
@@ -159,34 +189,68 @@ function toCatalogueSynth(row: SynthRow, def: AppSynthDef): CatalogueSynth {
     summary,
     kind: row.bankInstruments[0]?.instrument.kind ?? null,
     design: designFromDb(row.design),
-    definitionVersion: def.version,
-    soundCount: row._count.sounds,
+    comingSoon: true,
   };
 }
 
-/** Every listed synth the app can play, in catalogue order. */
-export async function listSynths(): Promise<CatalogueSynth[]> {
+function toCatalogueSynth(row: SynthRow, def: AppSynthDef): CatalogueSynth {
+  const { comingSoon: _flag, ...entry } = toComingSoon(row);
+  return { ...entry, definitionVersion: def.version, soundCount: row._count.sounds };
+}
+
+/**
+ * Every listed synth the app has a definition for, in catalogue order: the ones the viewer may play, and, for a guest
+ * in try-me, the rest flagged Coming Soon (`GET /api/v1/synths`).
+ */
+export async function listCatalogue(scope: CatalogueScope): Promise<CatalogueEntry[]> {
   const rows = await prisma.synth.findMany({
-    where: { listed: true },
+    where: LISTED_SYNTH,
     orderBy: [{ order: 'asc' }, { id: 'asc' }],
-    select: synthColumns,
+    select: synthColumns(scope),
   });
-  return rows.flatMap((row) => {
+  return rows.flatMap((row): CatalogueEntry[] => {
     const def = getSynthDef(row.id);
-    if (def) return [toCatalogueSynth(row, def)];
-    logger.warn('catalogue: listed synth has no definition, not served', { synthId: row.id });
-    return [];
+    if (!def) {
+      logger.warn('catalogue: listed synth has no definition, not served', { synthId: row.id });
+      return [];
+    }
+    if (playable(scope, row)) return [toCatalogueSynth(row, def)];
+    return comingSoon(scope, row) ? [toComingSoon(row)] : [];
   });
+}
+
+/** Whether an entry of the catalogue is one the viewer may play. */
+export const isPlayable = (entry: CatalogueEntry): entry is CatalogueSynth =>
+  !('comingSoon' in entry);
+
+/** Every synth the viewer may play, in catalogue order. */
+export async function listSynths(scope: CatalogueScope): Promise<CatalogueSynth[]> {
+  return (await listCatalogue(scope)).filter(isPlayable);
+}
+
+/**
+ * A synth the viewer sees as Coming Soon, for its teaser, or null when it is not one (one they may play, a hidden one,
+ * one the registry does not have, or any synth at all for a viewer try-me does not limit).
+ */
+export async function getComingSoonSynth(
+  id: string,
+  scope: CatalogueScope
+): Promise<ComingSoonSynth | null> {
+  if (!scope.preview || !getSynthDef(id)) return null;
+  const { _count, ...columns } = synthColumns(scope);
+  const row = await prisma.synth.findFirst({ where: { id, ...LISTED_SYNTH }, select: columns });
+  return row && comingSoon(scope, row) ? toComingSoon(row) : null;
 }
 
 /**
  * The design a listed synth's panel draws in, or null when the catalogue does not serve it (not listed, or no
- * definition): what a picker thumbnail is drawn in, read without the rest of the catalogue.
+ * definition): what a picker thumbnail and a Coming Soon teaser's picture are drawn in, read without the rest of the
+ * catalogue. Every listed synth has one, live or Coming Soon: try-me does not hide a synth's picture.
  */
 export async function getListedSynthDesign(id: string): Promise<SynthDesign | null> {
   if (!getSynthDef(id)) return null;
   const row = await prisma.synth.findFirst({
-    where: { id, listed: true },
+    where: { id, ...LISTED_SYNTH },
     select: { design: true },
   });
   return row ? designFromDb(row.design) : null;
@@ -198,18 +262,28 @@ const LineageColumnsSchema = z.object({
 });
 
 /**
- * The names of every listed synth's library sounds, by synth then sound id: what the databank's "Load a sound in this
- * style" links print. Only sounds made on the definition the registry has, as the detail serves; the detail can still
- * leave out one that fails validation, and a link to that sound then opens the synth on its first sound.
+ * The names of the library sounds the viewer is served, by synth then sound id: what the databank's "Load a sound in
+ * this style" links print. Only sounds made on the definition the registry has, as the detail serves; the detail can
+ * still leave out one that fails validation, and a link to that sound then opens the synth on its first sound.
  */
-export async function listSoundNames(): Promise<Record<string, Record<string, string>>> {
+export async function listSoundNames(
+  scope: CatalogueScope
+): Promise<Record<string, Record<string, string>>> {
   const rows = await prisma.synthSound.findMany({
-    where: { synth: { listed: true } },
+    where: servedSoundWhere(scope),
     orderBy: [{ synthId: 'asc' }, { order: 'asc' }, { slug: 'asc' }],
-    select: { synthId: true, slug: true, name: true, definitionVersion: true },
+    select: {
+      synthId: true,
+      slug: true,
+      name: true,
+      definitionVersion: true,
+      ...SCOPE_SOUND_COLUMNS,
+      synth: { select: SCOPE_SYNTH_COLUMNS },
+    },
   });
   const names: Record<string, Record<string, string>> = {};
   for (const r of rows) {
+    if (!playable(scope, r.synth) || !soundServed(scope, r)) continue;
     if (getSynthDef(r.synthId)?.version !== r.definitionVersion) continue;
     (names[r.synthId] ??= {})[r.slug] = r.name;
   }
@@ -333,21 +407,31 @@ function validSound(def: AppSynthDef, s: SoundRow, quiet = false): Preset | null
  * and stay behind with the lesson. Its riff comes with it, and so do its default pattern's effects and drum style
  * (t-326), which the rack and the drums' Match are turned to as it is chosen, as for one of this synth's own.
  */
-async function readSiblingSounds(def: AppSynthDef, family: SynthFamily): Promise<SiblingSound[]> {
+async function readSiblingSounds(
+  def: AppSynthDef,
+  family: SynthFamily,
+  scope: CatalogueScope
+): Promise<SiblingSound[]> {
   const siblings = family.members.flatMap((m) => {
     const sib = m.synthId && m.synthId !== def.id ? getSynthDef(m.synthId) : undefined;
     return sib ? [sib] : [];
   });
   if (!siblings.length) return [];
   const rows = await prisma.synthSound.findMany({
-    where: { synthId: { in: siblings.map((d) => d.id) }, synth: { listed: true } },
+    where: { synthId: { in: siblings.map((d) => d.id) }, ...servedSoundWhere(scope) },
     orderBy: [{ order: 'asc' }, { slug: 'asc' }],
-    select: { ...SOUND_COLUMNS, patterns: HEAD_PATTERNS },
+    select: {
+      ...SOUND_COLUMNS,
+      ...SCOPE_SOUND_COLUMNS,
+      synth: { select: SCOPE_SYNTH_COLUMNS },
+      patterns: HEAD_PATTERNS,
+    },
   });
   const out: SiblingSound[] = [];
   for (const from of siblings) {
     for (const row of rows) {
       if (row.synthId !== from.id) continue;
+      if (!playable(scope, row.synth) || !soundServed(scope, row)) continue;
       const source = validSound(from, row, true);
       if (!source) continue;
       const sibling = carriedSound(from, def, source, defaultPatternOf(row.patterns, false));
@@ -424,15 +508,21 @@ function carriedSound(
   };
 }
 
-/** One listed synth with its sounds, lineage and notes, or `null` when no listed, playable synth has that id. */
-export async function getSynthDetail(id: string): Promise<SynthDetail | null> {
+/**
+ * One synth the viewer may play, with the sounds they are served, its lineage and notes, or `null` when the viewer may
+ * play no synth with that id (not listed, not in the registry, or Coming Soon to a guest in try-me).
+ */
+export async function getSynthDetail(
+  id: string,
+  scope: CatalogueScope
+): Promise<SynthDetail | null> {
   const def = getSynthDef(id);
   if (!def) return null;
   const [row, noteRows, heardOn, links, soundLinks, { family, siblingSounds }] = await Promise.all([
     prisma.synth.findFirst({
-      where: { id, listed: true },
+      where: { id, ...playableSynthWhere(scope) },
       select: {
-        ...synthColumns,
+        ...synthColumns(scope),
         sounds: {
           orderBy: [{ order: 'asc' }, { slug: 'asc' }],
           include: {
@@ -465,10 +555,10 @@ export async function getSynthDetail(id: string): Promise<SynthDetail | null> {
         }),
       };
     }),
-    summarisePublicLinks({ target: 'synth', id }),
-    summariseSoundLinks(id),
+    summarisePublicLinks({ target: 'synth', id }, scope),
+    summariseSoundLinks(id, scope),
     // A family only adds the version toggle: a failed read opens the synth without one rather than failing it.
-    getFamilyOf(id)
+    getFamilyOf(id, scope)
       .catch((err: unknown) => {
         logger.warn('catalogue: could not read the synth family, served without one', {
           synthId: id,
@@ -480,7 +570,7 @@ export async function getSynthDetail(id: string): Promise<SynthDetail | null> {
       .then(async (family) => ({
         family,
         siblingSounds: family
-          ? await readSiblingSounds(def, family).catch((err: unknown) => {
+          ? await readSiblingSounds(def, family, scope).catch((err: unknown) => {
               logger.warn('catalogue: could not read the sibling sounds, served without them', {
                 synthId: id,
                 err: String(err),
@@ -490,12 +580,13 @@ export async function getSynthDetail(id: string): Promise<SynthDetail | null> {
           : [],
       })),
   ]);
-  if (!row) return null;
+  if (!row || !playable(scope, row)) return null;
   const { sounds: soundRows, lineage: lineageRow, bankInstruments, ...synthRow } = row;
   const synth = toCatalogueSynth({ ...synthRow, bankInstruments }, def);
 
   const sounds: CatalogueSound[] = [];
   for (const s of soundRows) {
+    if (!soundServed(scope, s)) continue;
     const preset = validSound(def, s);
     if (!preset) continue;
     const defaultPattern = defaultPatternOf(s.patterns);
@@ -550,7 +641,12 @@ export async function getSynthDetail(id: string): Promise<SynthDetail | null> {
   const instruments = bankInstruments.map(({ instrument: { id, name } }) => ({ id, name }));
   // A sibling's sound this synth already serves under the same slug is its own port of that sound (t-386): listing it
   // again under "From other versions" would show the same lesson twice.
-  const own = new Set(sounds.map((s) => s.id));
+  // A sound not ticked for a guest in try-me is still this synth's own, so its port must not come in from a sibling
+  // either (`f-try-me` t-401). One left out for failing validation is not: its sibling's port still stands in for it.
+  const own = new Set([
+    ...sounds.map((s) => s.id),
+    ...soundRows.filter((s) => !soundServed(scope, s)).map((s) => s.slug),
+  ]);
   return {
     synth,
     sounds,

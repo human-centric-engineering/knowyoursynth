@@ -3,6 +3,7 @@ import { notFound, redirect } from 'next/navigation';
 
 import { sharedPatternHref } from '@/components/app/synth/routes';
 import { listSynths } from '@/lib/app/catalogue/read';
+import { getCatalogueScope } from '@/lib/app/catalogue/scope';
 import { getSharedPattern, patternHomeSynth } from '@/lib/app/patterns/public';
 
 /**
@@ -19,7 +20,10 @@ export const metadata: Metadata = { robots: { index: false, follow: true } };
 
 export default async function PatternAddressRoute({ params }: Props) {
   const { slug } = await params;
-  const [pattern, synths] = await Promise.all([getSharedPattern(slug), listSynths()]);
+  const [pattern, synths] = await Promise.all([
+    getSharedPattern(slug),
+    getCatalogueScope().then(listSynths),
+  ]);
   const home = pattern ? patternHomeSynth(pattern.synthId, synths) : null;
   if (!pattern || !home) notFound();
   redirect(sharedPatternHref(home, pattern.slug));

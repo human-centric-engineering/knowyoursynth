@@ -13,6 +13,7 @@ import { successResponse } from '@/lib/api/responses';
 import { EXPLORE_PAGE_SIZE } from '@/lib/app/sounds/data';
 import { PatternExploreQuerySchema } from '@/lib/app/patterns/data';
 import { listPublishedPatterns } from '@/lib/app/patterns/public';
+import { getCatalogueScope } from '@/lib/app/catalogue/scope';
 
 export async function GET(request: NextRequest): Promise<Response> {
   try {
@@ -21,7 +22,7 @@ export async function GET(request: NextRequest): Promise<Response> {
       sort: params.get('sort') ?? undefined,
       page: params.get('page') ?? undefined,
     });
-    const { patterns, total } = await listPublishedPatterns(query);
+    const { patterns, total } = await listPublishedPatterns(query, await getCatalogueScope());
 
     const log = await getRouteLogger(request);
     log.info('Published patterns listed', { sort: query.sort, total });

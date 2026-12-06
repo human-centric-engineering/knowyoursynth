@@ -13,6 +13,10 @@ import {
   createMockRequest,
   parseJsonResponse,
 } from '@/tests/helpers/api';
+import { FULL_CATALOGUE } from '@/lib/app/catalogue/scope';
+
+// who is asking: the whole catalogue unless a case says a guest in try-me (`f-try-me` t-401)
+vi.mock('@/lib/app/catalogue/scope', () => import('@/tests/helpers/catalogue-scope'));
 
 vi.mock('@/lib/db/client', () => ({
   prisma: { synthFamily: { findMany: vi.fn() } },
@@ -62,7 +66,7 @@ describe('GET /api/v1/synths/families', () => {
   });
 
   it('serves exactly what the read layer returns', async () => {
-    const direct = await listFamilies();
+    const direct = await listFamilies(FULL_CATALOGUE);
     const body = await parseJsonResponse(await GET(createMockRequest({ url })));
     expect(direct).toHaveLength(1);
     expect(body).toEqual({ success: true, data: JSON.parse(JSON.stringify(direct)) });

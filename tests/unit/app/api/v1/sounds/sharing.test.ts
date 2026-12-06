@@ -56,6 +56,10 @@ import { PUBLISH_DAILY_CAP } from '@/lib/app/sounds/publish';
 import type { Control } from '@/lib/app/synths/contract';
 import { createMockAuthSession } from '@/tests/helpers/auth';
 import { synthRows } from '@/tests/helpers/synth-detail';
+import { FULL_CATALOGUE, getCatalogueScope, GUEST_PREVIEW } from '@/lib/app/catalogue/scope';
+
+// who is asking: the whole catalogue unless a case says a guest in try-me (`f-try-me` t-401)
+vi.mock('@/lib/app/catalogue/scope', () => import('@/tests/helpers/catalogue-scope'));
 
 type Row = Record<string, unknown>;
 
@@ -539,6 +543,29 @@ describe('the public read', () => {
     const pub = await json(await shared(slug));
     expect(pub.data).toMatchObject({ visibility: 'published', panel });
     expect(pub.data!.publishedAt).toEqual(expect.any(String));
+  });
+
+  it('is the 404 to a guest in try-me for a sound on a Coming Soon synth, and served on a live one (f-try-me t-401)', async () => {
+    const sound = await save({ synthId: 'model-d', name: 'Night bass', panel });
+    await publishIt(String(sound.id));
+    const slug = String(rowOf(sound.id).slug);
+    expect((await shared(slug)).status).toBe(200);
+
+    let live = false;
+    const findFirst = vi.fn(async ({ where }: { where: { id: string; tryMe?: string } }) =>
+      where.id === 'model-d' && (where.tryMe === undefined || live) ? { id: 'model-d' } : null
+    );
+    mockPrisma.synth = { ...(mockPrisma.synth as object), findFirst };
+    vi.mocked(getCatalogueScope).mockResolvedValue(GUEST_PREVIEW);
+
+    const refused = await shared(slug);
+    expect(refused.status).toBe(404);
+    expect(findFirst).toHaveBeenCalledWith(
+      expect.objectContaining({ where: { id: 'model-d', listed: true, tryMe: 'LIVE' } })
+    );
+    live = true;
+    expect((await shared(slug)).status).toBe(200);
+    vi.mocked(getCatalogueScope).mockResolvedValue(FULL_CATALOGUE);
   });
 
   it('shows tags only while the sound is published', async () => {

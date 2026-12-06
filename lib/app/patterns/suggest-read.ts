@@ -37,6 +37,7 @@ import {
   type SuggestContext,
   type Suggestion,
 } from '@/lib/app/patterns/suggest';
+import { LISTED_SYNTH } from '@/lib/app/catalogue/scope';
 
 export const SuggestBodySchema = z.object({
   /** The synth on the panel. */
@@ -233,7 +234,8 @@ export async function soundContext(
   const exclude = new Set<string>();
   if (sound) {
     const found = await prisma.synthSound.findFirst({
-      where: { synthId, slug: sound, synth: { listed: true } },
+      // any listed synth's sound: try-me does not limit patterns (`lib/app/catalogue/scope.ts`)
+      where: { synthId, slug: sound, synth: LISTED_SYNTH },
       select: {
         tags: true,
         patterns: {

@@ -20,6 +20,8 @@ import { removeBankRow, saveBankRow } from '@/lib/app/bank/admin';
 import { loadBank } from '@/lib/app/bank/read';
 import { createLink } from '@/lib/app/links/admin';
 import { listPublicLinks } from '@/lib/app/links/read';
+// a smoke run reads as a signed-in viewer: the whole catalogue (`f-try-me` t-401)
+import { FULL_CATALOGUE } from '@/lib/app/catalogue/scope';
 
 const failures: string[] = [];
 const check = (ok: boolean, what: string) => {
@@ -118,7 +120,7 @@ async function main(): Promise<void> {
   check(elsewhere === null, 'the same video on another song is allowed');
 
   // 3. The public read.
-  const listed = await listPublicLinks({ target: 'song', id: SONG });
+  const listed = await listPublicLinks({ target: 'song', id: SONG }, FULL_CATALOGUE);
   check(
     listed.length === 1 &&
       listed[0].id === link.id &&

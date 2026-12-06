@@ -8,6 +8,7 @@ import Link from 'next/link';
 import { ExploreTabs } from '@/components/app/sharing/explore-tabs';
 import { SoundCards } from '@/components/app/sharing/sound-cards';
 import { listSynths } from '@/lib/app/catalogue/read';
+import { getCatalogueScope } from '@/lib/app/catalogue/scope';
 import {
   EXPLORE_PAGE_SIZE,
   ExploreQuerySchema,
@@ -56,11 +57,12 @@ export default async function ExploreRoute({ searchParams }: Props) {
     sort: one(raw.sort),
     page: one(raw.page),
   });
+  const scope = await getCatalogueScope();
   const [{ sounds, total, applied }, synths] = await Promise.all([
-    listPublishedSounds(query),
-    listSynths(),
+    listPublishedSounds(query, scope),
+    listSynths(scope),
   ]);
-  const tags = await exploreTags(applied.synth);
+  const tags = await exploreTags(scope, applied.synth);
   const pages = Math.max(1, Math.ceil(total / EXPLORE_PAGE_SIZE));
   const filtered = applied.synth !== undefined || applied.tag !== undefined;
 

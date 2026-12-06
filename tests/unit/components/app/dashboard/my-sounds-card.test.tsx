@@ -19,6 +19,9 @@ import { MySoundsCard } from '@/components/app/dashboard/my-sounds-card';
 import { listSynths } from '@/lib/app/catalogue/read';
 import { listUserSounds } from '@/lib/app/sounds/store';
 
+// who is asking: the whole catalogue unless a case says a guest in try-me (`f-try-me` t-401)
+vi.mock('@/lib/app/catalogue/scope', () => import('@/tests/helpers/catalogue-scope'));
+
 const synth = (id: string, maker: string, name: string): CatalogueSynth => ({
   id,
   name,

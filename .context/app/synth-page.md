@@ -51,6 +51,9 @@ break shared links for no visible gain. "Sound" on screen means what you hear ("
 - **Content comes from the catalogue tables, the instrument from the registry.** The route calls
   `getSynthDetail()` and `listSynths()` from `lib/app/catalogue/read.ts`, the functions the
   API routes serve, so the page and every API client see the same data (a parity test pins it).
+  Both take the viewer's scope (`getCatalogueScope()`, `f-try-me`): a guest in try-me plays only
+  the live synths and their ticked sounds, and a Coming Soon synth's address is its teaser
+  (`.context/app/try-me.md`, The catalogue scope).
   Not `serverFetch`: a server render calling its own API forwards no visitor IP, so every
   signed-out visitor would share one rate-limit bucket. The definition holds functions, so it
   cannot cross from the server page: the page component loads it by id with `loadSynthDef()`

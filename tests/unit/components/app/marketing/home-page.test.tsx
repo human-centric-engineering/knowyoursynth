@@ -19,6 +19,9 @@ import HomeRoute, { metadata as routeMetadata } from '@/app/(public)/page';
 import HomePage, { metadata } from '@/components/app/marketing/home-page';
 import type { CatalogueSynth } from '@/lib/app/catalogue/read';
 
+// who is asking: the whole catalogue unless a case says a guest in try-me (`f-try-me` t-401)
+vi.mock('@/lib/app/catalogue/scope', () => import('@/tests/helpers/catalogue-scope'));
+
 const synth = (over: Partial<CatalogueSynth>): CatalogueSynth => ({
   id: 'model-d',
   name: 'Model D',

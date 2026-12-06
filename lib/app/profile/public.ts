@@ -6,6 +6,7 @@ import type { OwnedEntry } from '@/lib/app/profile/instruments-data';
 import { usernameProblem } from '@/lib/app/profile/username';
 import type { PublishedSoundCard } from '@/lib/app/sounds/data';
 import { publishedSoundsOf } from '@/lib/app/sounds/public';
+import type { CatalogueScope } from '@/lib/app/catalogue/scope';
 import type { PublishedPatternCard } from '@/lib/app/patterns/data';
 import { publishedPatternsOf } from '@/lib/app/patterns/public';
 import { prisma } from '@/lib/db/client';
@@ -61,8 +62,14 @@ const PROFILE_SELECT = {
   showWishlist: true,
 } as const satisfies Prisma.SynthProfileSelect;
 
-/** The public profile under `username`, or null if there is none to show. */
-export async function getPublicProfile(username: string): Promise<PublicProfile | null> {
+/**
+ * The public profile under `username`, or null if there is none to show. Its published sounds and patterns are the
+ * ones the viewer may open (`lib/app/catalogue/scope.ts`).
+ */
+export async function getPublicProfile(
+  username: string,
+  scope: CatalogueScope
+): Promise<PublicProfile | null> {
   const name = username.trim().toLowerCase();
   // a name no one could hold is not looked up
   if (usernameProblem(name) === 'shape') return null;
@@ -78,8 +85,8 @@ export async function getPublicProfile(username: string): Promise<PublicProfile 
     return link ? [{ platform, ...link }] : [];
   });
   const [sounds, patterns] = await Promise.all([
-    publishedSoundsOf(row.userId),
-    publishedPatternsOf(row.userId),
+    publishedSoundsOf(row.userId, scope),
+    publishedPatternsOf(row.userId, scope),
   ]);
   const profile: PublicProfile = { username: row.username, links, sounds, patterns };
 

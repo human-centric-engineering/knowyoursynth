@@ -15,6 +15,12 @@ import { prisma } from '@/lib/db/client';
 import { ValidationError } from '@/lib/api/errors';
 import { playableSynth } from '@/lib/app/sounds/store';
 import { getSynthDef } from '@/lib/app/synths/defs';
+import {
+  FULL_CATALOGUE,
+  playable,
+  SCOPE_SYNTH_COLUMNS,
+  type ScopedSynthRow,
+} from '@/lib/app/catalogue/scope';
 import type { LessonProgressEntry, ProgressInput } from '@/lib/app/sounds/progress-data';
 
 /** How many steps a library sound's lesson has. `steps` is the catalogue's checked `PresetStep[]`. */
@@ -25,7 +31,7 @@ const SOUND_SELECT = {
   slug: true,
   name: true,
   steps: true,
-  synth: { select: { listed: true } },
+  synth: { select: SCOPE_SYNTH_COLUMNS },
 } as const;
 
 function toEntry(row: {
@@ -37,7 +43,7 @@ function toEntry(row: {
     slug: string;
     name: string;
     steps: unknown;
-    synth: { listed: boolean };
+    synth: ScopedSynthRow;
   };
 }): LessonProgressEntry {
   return {
@@ -48,8 +54,8 @@ function toEntry(row: {
     furthestStep: row.furthestStep,
     completedAt: row.completedAt?.toISOString() ?? null,
     updatedAt: row.updatedAt.toISOString(),
-    // As the catalogue serves a synth: listed, with a definition to play it.
-    available: row.sound.synth.listed && getSynthDef(row.sound.synthId) !== null,
+    // As the catalogue serves a synth to its signed-in owner: listed, with a definition to play it.
+    available: playable(FULL_CATALOGUE, row.sound.synth) && getSynthDef(row.sound.synthId) !== null,
   };
 }
 

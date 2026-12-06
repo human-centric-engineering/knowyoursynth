@@ -63,6 +63,8 @@ import {
 } from '@/lib/app/sounds/preferences';
 import { listProgress, recordProgress } from '@/lib/app/sounds/progress';
 import { addFavourite, listFavourites } from '@/lib/app/sounds/favourites';
+// a smoke run reads as a signed-in viewer: the whole catalogue (`f-try-me` t-401)
+import { FULL_CATALOGUE } from '@/lib/app/catalogue/scope';
 
 const PREFIX = 'smoke-test-sounds';
 /** A YouTube video id, as the parser takes them: eleven characters. */
@@ -147,7 +149,9 @@ async function main(): Promise<void> {
     });
     await publishUserSound(subject.id, scratch.id, { confirm: true, tags: [] });
     const published = await getUserSound(subject.id, scratch.id);
-    const servedShared = published.slug ? await getSharedSound(published.slug) : null;
+    const servedShared = published.slug
+      ? await getSharedSound(published.slug, FULL_CATALOGUE)
+      : null;
     check(
       published.visibility === 'published' && servedShared?.name === 'Scratch',
       'a published sound is served by its slug'
@@ -181,7 +185,7 @@ async function main(): Promise<void> {
     await updateUserSound(subject.id, scratch.id, {
       links: [{ url: `https://youtu.be/${SMOKE_VIDEO}`, title: 'Smoke demo' }],
     });
-    const linked = published.slug ? await getSharedSound(published.slug) : null;
+    const linked = published.slug ? await getSharedSound(published.slug, FULL_CATALOGUE) : null;
     check(
       linked?.links.length === 1 &&
         linked.links[0].embedUrl === `https://www.youtube-nocookie.com/embed/${SMOKE_VIDEO}`,
@@ -246,10 +250,13 @@ async function main(): Promise<void> {
       'two reports sent together from one person are one open report (the sound row lock)'
     );
     await moderateSound(other.id, scratch.id, 'unlist');
-    check((await getSharedSound(scratchSlug)) === null, 'an unlisted sound is not served');
+    check(
+      (await getSharedSound(scratchSlug, FULL_CATALOGUE)) === null,
+      'an unlisted sound is not served'
+    );
     await moderateSound(other.id, scratch.id, 'restore');
     check(
-      (await getSharedSound(scratchSlug))?.name === 'Scratch',
+      (await getSharedSound(scratchSlug, FULL_CATALOGUE))?.name === 'Scratch',
       'a restored one is served again'
     );
     await updateUserSound(other.id, theirs.id, { visibility: 'link' });

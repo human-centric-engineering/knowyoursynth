@@ -12,6 +12,9 @@ import { ReopenSynth } from '@/components/app/synth/reopen-synth';
 import { listSynths } from '@/lib/app/catalogue/read';
 import type { CatalogueSynth } from '@/lib/app/catalogue/read';
 
+// who is asking: the whole catalogue unless a case says a guest in try-me (`f-try-me` t-401)
+vi.mock('@/lib/app/catalogue/scope', () => import('@/tests/helpers/catalogue-scope'));
+
 vi.mock('@/components/app/synth/reopen-synth', () => ({ ReopenSynth: () => null }));
 vi.mock('@/lib/app/catalogue/read', () => ({ listSynths: vi.fn() }));
 

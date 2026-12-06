@@ -33,7 +33,11 @@ vi.mock('next/navigation', () => ({
   }),
 }));
 vi.mock('@/components/app/synth/synth-page', () => ({ SynthPage: () => null }));
-vi.mock('@/lib/app/catalogue/read', () => ({ getSynthDetail: vi.fn(), listSynths: vi.fn() }));
+vi.mock('@/lib/app/catalogue/read', () => ({
+  getComingSoonSynth: vi.fn(async () => null),
+  getSynthDetail: vi.fn(),
+  listSynths: vi.fn(),
+}));
 vi.mock('@/lib/app/patterns/public', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/lib/app/patterns/public')>()),
   getSharedPattern: vi.fn(),
@@ -42,11 +46,15 @@ vi.mock('@/lib/app/patterns/public', async (importOriginal) => ({
 import SharedPatternRoute, { generateMetadata } from '@/app/(panel)/synths/[id]/p/[slug]/page';
 import PatternAddressRoute from '@/app/(public)/patterns/[slug]/page';
 import { SynthPage } from '@/components/app/synth/synth-page';
-import { getSynthDetail, listSynths } from '@/lib/app/catalogue/read';
+import { getComingSoonSynth, getSynthDetail, listSynths } from '@/lib/app/catalogue/read';
 import type { CatalogueSynth, SynthDetail } from '@/lib/app/catalogue/read';
 import { getSharedPattern } from '@/lib/app/patterns/public';
 import type { PublicPattern } from '@/lib/app/patterns/data';
 import { importPhrase } from '@/lib/app/sequencer/import';
+import { FULL_CATALOGUE, getCatalogueScope, GUEST_PREVIEW } from '@/lib/app/catalogue/scope';
+
+// who is asking: the whole catalogue unless a case says a guest in try-me (`f-try-me` t-401)
+vi.mock('@/lib/app/catalogue/scope', () => import('@/tests/helpers/catalogue-scope'));
 
 const SLUG = 'abcdefghjk';
 
@@ -129,6 +137,30 @@ describe('/synths/[id]/p/[slug]', () => {
     expect(getSharedPattern).not.toHaveBeenCalled();
     vi.mocked(listSynths).mockResolvedValue([SYNTHS[1]]);
     await expect(SharedPatternRoute(props('model-d'))).rejects.toThrow(/404/);
+  });
+
+  it('sends a guest in try-me on a Coming Soon synth to the pattern on a synth they may play (f-try-me t-401)', async () => {
+    // the guest may play the Pro-One only: the Model D is Coming Soon to them
+    vi.mocked(getCatalogueScope).mockResolvedValue(GUEST_PREVIEW);
+    vi.mocked(listSynths).mockResolvedValue([SYNTHS[1]]);
+
+    // a hidden synth is not a try-me state: the same 404 as for anyone
+    await expect(SharedPatternRoute(props('model-d'))).rejects.toThrow(/404/);
+
+    vi.mocked(getComingSoonSynth).mockResolvedValue({ id: 'model-d', comingSoon: true } as never);
+    await expect(SharedPatternRoute(props('model-d'))).rejects.toThrow(
+      `NEXT_REDIRECT;/synths/pro-1/p/${SLUG}`
+    );
+    // the view the link asked for comes along
+    await expect(
+      SharedPatternRoute({
+        params: Promise.resolve({ id: 'model-d', slug: SLUG }),
+        searchParams: Promise.resolve({ view: 'long' }),
+      })
+    ).rejects.toThrow(`NEXT_REDIRECT;/synths/pro-1/p/${SLUG}?view=long`);
+    expect(await generateMetadata(props('model-d'))).toEqual({ title: 'Not found' });
+    vi.mocked(getComingSoonSynth).mockResolvedValue(null);
+    vi.mocked(getCatalogueScope).mockResolvedValue(FULL_CATALOGUE);
   });
 
   it('makes a published pattern canonical at the synth it opens on, from any synth', async () => {

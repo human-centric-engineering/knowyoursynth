@@ -17,24 +17,34 @@ import { hasPrismaCode } from '@/lib/app/synths/lib/prisma-errors';
 import { NotFoundError, ValidationError } from '@/lib/api/errors';
 import { playableSynth } from '@/lib/app/sounds/store';
 import { getSynthDef } from '@/lib/app/synths/defs';
+import {
+  FULL_CATALOGUE,
+  playable,
+  SCOPE_SYNTH_COLUMNS,
+  type ScopedSynthRow,
+} from '@/lib/app/catalogue/scope';
 import type { Favourite, FavouriteInput } from '@/lib/app/sounds/favourite-data';
 
 const FAVOURITE_SELECT = {
   id: true,
   createdAt: true,
-  synth: { select: { id: true, name: true, listed: true } },
+  synth: { select: { id: true, name: true, ...SCOPE_SYNTH_COLUMNS } },
   synthSound: {
-    select: { synthId: true, slug: true, name: true, synth: { select: { listed: true } } },
+    select: { synthId: true, slug: true, name: true, synth: { select: SCOPE_SYNTH_COLUMNS } },
   },
   userSound: {
-    select: { id: true, synthId: true, name: true, synth: { select: { listed: true } } },
+    select: { id: true, synthId: true, name: true, synth: { select: SCOPE_SYNTH_COLUMNS } },
   },
 } as const satisfies Prisma.FavouriteSelect;
 
 type FavouriteRow = Prisma.FavouriteGetPayload<{ select: typeof FAVOURITE_SELECT }>;
 
-/** As the catalogue serves a synth: listed, with a definition to play it. */
-const servable = (synthId: string, listed: boolean) => listed && getSynthDef(synthId) !== null;
+/**
+ * As the catalogue serves a synth to its signed-in owner, who always gets the whole catalogue: listed, with a
+ * definition to play it.
+ */
+const servable = (synthId: string, synth: ScopedSynthRow) =>
+  playable(FULL_CATALOGUE, synth) && getSynthDef(synthId) !== null;
 
 function toFavourite(row: FavouriteRow): Favourite {
   const base = { id: row.id, createdAt: row.createdAt.toISOString() };
@@ -46,7 +56,7 @@ function toFavourite(row: FavouriteRow): Favourite {
       slug: row.synthSound.slug,
       soundId: null,
       name: row.synthSound.name,
-      available: servable(row.synthSound.synthId, row.synthSound.synth.listed),
+      available: servable(row.synthSound.synthId, row.synthSound.synth),
     };
   if (row.userSound)
     return {
@@ -56,7 +66,7 @@ function toFavourite(row: FavouriteRow): Favourite {
       slug: null,
       soundId: row.userSound.id,
       name: row.userSound.name,
-      available: servable(row.userSound.synthId, row.userSound.synth.listed),
+      available: servable(row.userSound.synthId, row.userSound.synth),
     };
   // The store writes exactly one target, and each is a Cascade relation, so a row with none cannot be read.
   if (!row.synth) throw new Error(`Favourite ${row.id} stars nothing`);
@@ -67,7 +77,7 @@ function toFavourite(row: FavouriteRow): Favourite {
     slug: null,
     soundId: null,
     name: row.synth.name,
-    available: servable(row.synth.id, row.synth.listed),
+    available: servable(row.synth.id, row.synth),
   };
 }
 
