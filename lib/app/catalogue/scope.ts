@@ -25,6 +25,7 @@ import { cache } from 'react';
 import type { Prisma, TryMeState } from '@prisma/client';
 import { getServerSession } from '@/lib/auth/utils';
 import { getTryMeEnabled } from '@/lib/app/catalogue/try-me';
+import { logger } from '@/lib/logging';
 
 /** What one viewer may be served. */
 export interface CatalogueScope {
@@ -47,18 +48,26 @@ export function scopeFor(signedIn: boolean, tryMeOn: boolean): CatalogueScope {
 }
 
 /**
- * The scope of whoever is asking, once per request. A session read that fails counts as no session, so it fails
- * towards the guest's limit, never past it.
+ * The scope of whoever is asking, once per request. A session read that fails counts as no session, and a switch read
+ * that fails counts as try-me on (logged), so each fails towards the guest's limit, never past it, and the page still
+ * serves.
  */
 export const getCatalogueScope = cache(async (): Promise<CatalogueScope> => {
   const session = await getServerSession();
   if (session) return FULL_CATALOGUE;
-  return scopeFor(false, await getTryMeEnabled());
+  return getGuestScope();
 });
 
 /** What a guest is served, whoever asks: the sitemap's, since a crawler is a guest. */
 export async function getGuestScope(): Promise<CatalogueScope> {
-  return scopeFor(false, await getTryMeEnabled());
+  const on = await getTryMeEnabled().catch((error: unknown) => {
+    logger.error(
+      'catalogue scope: could not read the try-me switch, a guest gets the try-me limit',
+      error
+    );
+    return true;
+  });
+  return scopeFor(false, on);
 }
 
 // ─── Where clauses ───────────────────────────────────────────────────────────

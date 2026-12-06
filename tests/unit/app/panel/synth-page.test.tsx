@@ -201,6 +201,11 @@ describe('/synths/[id]', () => {
     expect((await render('model-d', undefined, 'wobble')).props).toMatchObject({
       soundParam: 'wobble',
     });
+    // the Default patch is no library sound, and a guest may open it
+    vi.mocked(getCatalogueScope).mockResolvedValueOnce(GUEST_PREVIEW);
+    expect((await render('model-d', undefined, 'default-patch')).props).toMatchObject({
+      soundParam: 'default-patch',
+    });
     // signed in, or try-me off: the page's own rule for a sound it does not have
     expect((await render('model-d', undefined, 'unticked')).props).toMatchObject({
       soundParam: 'unticked',

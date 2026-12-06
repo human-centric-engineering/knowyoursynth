@@ -641,7 +641,9 @@ export async function getSynthDetail(
   const instruments = bankInstruments.map(({ instrument: { id, name } }) => ({ id, name }));
   // A sibling's sound this synth already serves under the same slug is its own port of that sound (t-386): listing it
   // again under "From other versions" would show the same lesson twice.
-  const own = new Set(sounds.map((s) => s.id));
+  // Every sound of this synth's counts, served or not: one not ticked for a guest in try-me is still this synth's own,
+  // so its port must not come in from a sibling either (`f-try-me` t-401).
+  const own = new Set(soundRows.map((s) => s.slug));
   return {
     synth,
     sounds,

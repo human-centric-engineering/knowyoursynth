@@ -189,13 +189,29 @@ describe('the metadata', () => {
     expect(SOUND.visibility).toBe('published');
 
     expect(await generateMetadata(props('model-d'))).toEqual({ title: 'Not found' });
-    const teaser = { id: 'model-d', name: 'Model D', comingSoon: true } as ComingSoonSynth;
-    vi.mocked(getComingSoonSynth).mockResolvedValueOnce(teaser);
+    const teaser = {
+      id: 'model-d',
+      name: 'Model D',
+      maker: 'Behringer',
+      comingSoon: true,
+    } as ComingSoonSynth;
+    vi.mocked(getComingSoonSynth).mockResolvedValue(teaser);
     const el = (await SharedSoundRoute(props('model-d'))) as ReactElement;
     expect(el.type).toBe(ComingSoon);
     expect(el.props).toEqual({ synth: teaser });
     expect(listSynths).toHaveBeenCalledWith(GUEST_PREVIEW);
     expect(getComingSoonSynth).toHaveBeenCalledWith('model-d', GUEST_PREVIEW);
+    expect(await generateMetadata(props('model-d'))).toEqual({
+      title: `${teaser.maker} ${teaser.name}`,
+      robots: { index: false, follow: false },
+    });
+
+    // a slug that is no shared sound of this synth is the 404, Coming Soon or not
+    vi.mocked(getSharedSound).mockResolvedValue(null);
+    await expect(SharedSoundRoute(props('model-d'))).rejects.toThrow(/404/);
+    vi.mocked(getSharedSound).mockResolvedValue({ ...SOUND, synthId: 'pro-1' });
+    await expect(SharedSoundRoute(props('model-d'))).rejects.toThrow(/404/);
+    vi.mocked(getComingSoonSynth).mockResolvedValue(null);
     vi.mocked(getCatalogueScope).mockResolvedValue(FULL_CATALOGUE);
   });
 });

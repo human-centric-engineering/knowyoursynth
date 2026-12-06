@@ -69,8 +69,8 @@ Every read of the catalogue is for a viewer's scope (`lib/app/catalogue/scope.ts
 forget the guest's limit.
 
 - **A page or route** reads `getCatalogueScope()` (once per request: a session means the whole catalogue; no session
-  means the switch decides) and passes it to the read layer. A session that cannot be read counts as a guest, so a
-  failure falls towards the limit.
+  means the switch decides) and passes it to the read layer. A session that cannot be read counts as a guest, and
+  a switch that cannot be read counts as on (logged), so a failure falls towards the limit and the page still serves.
 - **The sitemap** reads `getGuestScope()` whoever asks: a crawler is a guest.
 - **A signed-in-only read** (favourites, progress, saving a sound, suggesting a link) uses `FULL_CATALOGUE`.
 - **Patterns, a Coming Soon synth's picture, and Sound Design Intro's panels** use `LISTED_SYNTH`: try-me does not limit

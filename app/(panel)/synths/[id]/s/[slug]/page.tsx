@@ -10,7 +10,7 @@ import { SynthPage } from '@/components/app/synth/synth-page';
 import { sitePickerForPage } from '@/lib/app/picker/site-settings';
 import { sharedSoundHref } from '@/components/app/synth/routes';
 import { getComingSoonSynth, getSynthDetail, listSynths } from '@/lib/app/catalogue/read';
-import { getCatalogueScope } from '@/lib/app/catalogue/scope';
+import { FULL_CATALOGUE, getCatalogueScope } from '@/lib/app/catalogue/scope';
 import { getSynthDef } from '@/lib/app/synths/defs';
 import { getSharedSound } from '@/lib/app/sounds/public';
 
@@ -38,15 +38,33 @@ const readShared = cache(async (id: string, slug: string) => {
   if (!getSynthDef(id)) return null;
   const scope = await getCatalogueScope();
   const [sound, synths] = await Promise.all([getSharedSound(slug, scope), listSynths(scope)]);
-  return sound && sound.synthId === id && synths.some((s) => s.id === id)
-    ? { sound, synths, scope }
-    : null;
+  if (sound && sound.synthId === id && synths.some((s) => s.id === id))
+    return { sound, synths, scope };
+  return readTeaser(id, slug);
 });
+
+/**
+ * A guest in try-me on a real shared sound of a Coming Soon synth: the synth's teaser, not "isn't shared any more",
+ * which would not be true (`f-try-me` t-401). Every other miss (unknown, private, unlisted, another synth's, a synth
+ * not served) is the same 404 as before.
+ */
+async function readTeaser(id: string, slug: string) {
+  const teaser = await getComingSoonSynth(id, await getCatalogueScope());
+  if (!teaser) return null;
+  const sound = await getSharedSound(slug, FULL_CATALOGUE);
+  return sound?.synthId === id ? { teaser } : null;
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id, slug } = await params;
-  const sound = (await readShared(id, slug))?.sound;
+  const shared = await readShared(id, slug);
   const def = getSynthDef(id);
+  if (shared && 'teaser' in shared)
+    return {
+      title: `${shared.teaser.maker} ${shared.teaser.name}`,
+      robots: { index: false, follow: false },
+    };
+  const sound = shared?.sound;
   if (!sound || !def) return { title: 'Not found' };
   const by = sound.author ? ` by @${sound.author}` : '';
   const description = `${sound.name}, a patch on the ${def.name}${by}. Play it in your browser.`;
@@ -63,13 +81,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function SharedSoundRoute({ params, searchParams }: Props) {
   const { id, slug } = await params;
   const shared = await readShared(id, slug);
-  if (!shared) {
-    // A guest in try-me on a Coming Soon synth's sound: the synth's teaser, not "isn't shared any more", which would not
-    // be true (`f-try-me` t-401). Anyone else, and any other miss, gets the 404.
-    const teaser = getSynthDef(id) ? await getComingSoonSynth(id, await getCatalogueScope()) : null;
-    if (teaser) return <ComingSoon synth={teaser} />;
-    notFound();
-  }
+  if (!shared) notFound();
+  if ('teaser' in shared) return <ComingSoon synth={shared.teaser} />;
   const { sound, synths, scope } = shared;
 
   const [detail, pickerSite] = await Promise.all([getSynthDetail(id, scope), sitePickerForPage()]);

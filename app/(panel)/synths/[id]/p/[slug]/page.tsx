@@ -7,8 +7,8 @@ import '@/components/app/synth/synth.css';
 
 import { SynthPage } from '@/components/app/synth/synth-page';
 import { sitePickerForPage } from '@/lib/app/picker/site-settings';
-import { sharedPatternHref } from '@/components/app/synth/routes';
-import { getSynthDetail, listSynths } from '@/lib/app/catalogue/read';
+import { parseView, sharedPatternHref } from '@/components/app/synth/routes';
+import { getComingSoonSynth, getSynthDetail, listSynths } from '@/lib/app/catalogue/read';
 import { getCatalogueScope } from '@/lib/app/catalogue/scope';
 import { getSynthDef } from '@/lib/app/synths/defs';
 import { getSharedPattern, patternHomeSynth } from '@/lib/app/patterns/public';
@@ -42,8 +42,11 @@ const readShared = cache(async (id: string, slug: string) => {
   if (synths.some((s) => s.id === id)) return { pattern, synths, scope };
   // A guest in try-me on a Coming Soon synth's page for it: the pattern is not limited, so it opens on a synth they may
   // play, as `/patterns/<slug>` sends them (`f-try-me` t-401). Anyone else on a synth not served gets the 404.
-  const home = scope.preview ? patternHomeSynth(pattern.synthId, synths) : null;
-  return home ? { moveTo: sharedPatternHref(home, slug) } : null;
+  const home =
+    scope.preview && (await getComingSoonSynth(id, scope))
+      ? patternHomeSynth(pattern.synthId, synths)
+      : null;
+  return home ? { moveTo: home } : null;
 });
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -69,7 +72,10 @@ export default async function SharedPatternRoute({ params, searchParams }: Props
   const { id, slug } = await params;
   const shared = await readShared(id, slug);
   if (!shared) notFound();
-  if ('moveTo' in shared) redirect(shared.moveTo);
+  if ('moveTo' in shared) {
+    const view = parseView(viewParam.parse((await searchParams).view)) ?? undefined;
+    redirect(sharedPatternHref(shared.moveTo, slug, view));
+  }
 
   const [detail, pickerSite] = await Promise.all([
     getSynthDetail(id, shared.scope),

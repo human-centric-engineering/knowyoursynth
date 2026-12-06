@@ -22,6 +22,7 @@ import {
 
 vi.mock('@/lib/auth/utils', () => ({ getServerSession: vi.fn() }));
 vi.mock('@/lib/app/catalogue/try-me', () => ({ getTryMeEnabled: vi.fn() }));
+vi.mock('@/lib/logging', () => ({ logger: { error: vi.fn() } }));
 // `cache` is per request in a render; here each call reads afresh.
 vi.mock('react', async (importOriginal) => ({
   ...(await importOriginal<typeof import('react')>()),
@@ -30,6 +31,7 @@ vi.mock('react', async (importOriginal) => ({
 
 const { getServerSession } = await import('@/lib/auth/utils');
 const { getTryMeEnabled } = await import('@/lib/app/catalogue/try-me');
+const { logger } = await import('@/lib/logging');
 
 const session = { user: { id: 'u1' }, session: { id: 's1' } };
 
@@ -61,6 +63,17 @@ describe('getCatalogueScope', () => {
 
     vi.mocked(getTryMeEnabled).mockResolvedValueOnce(false);
     expect(await getCatalogueScope()).toBe(FULL_CATALOGUE);
+  });
+});
+
+describe('a switch that cannot be read', () => {
+  it('gives a guest the try-me limit, logged, rather than failing the page or serving past it', async () => {
+    vi.mocked(getServerSession).mockResolvedValue(null);
+    vi.mocked(getTryMeEnabled).mockRejectedValue(new Error('db down'));
+
+    expect(await getCatalogueScope()).toBe(GUEST_PREVIEW);
+    expect(await getGuestScope()).toBe(GUEST_PREVIEW);
+    expect(logger.error).toHaveBeenCalled();
   });
 });
 

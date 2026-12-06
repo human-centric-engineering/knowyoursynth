@@ -18,6 +18,7 @@ import { FamilySlugSchema } from '@/lib/app/families/data';
 import { listFamilies } from '@/lib/app/families/read';
 import { logger } from '@/lib/logging';
 import { getSynthDef } from '@/lib/app/synths/defs';
+import { DEFAULT_PATCH_ID } from '@/lib/app/synths/default-patch';
 import { UserSoundIdSchema } from '@/lib/app/sounds/data';
 
 /**
@@ -69,7 +70,8 @@ function guestSound(
   detail: SynthDetail,
   scope: CatalogueScope
 ): string | null {
-  if (!sound || !scope.preview || detail.sounds.some((s) => s.id === sound)) return sound;
+  if (!sound || !scope.preview || sound === DEFAULT_PATCH_ID) return sound;
+  if (detail.sounds.some((s) => s.id === sound)) return sound;
   return detail.sounds[0]?.id ?? null;
 }
 

@@ -73,14 +73,6 @@ describe('sitemap', () => {
     expect(getCatalogueScope).not.toHaveBeenCalled();
   });
 
-  it('lists as a guest in try-me, and still serves, when the try-me switch cannot be read', async () => {
-    vi.mocked(getGuestScope).mockRejectedValueOnce(new Error('db down'));
-    const entries = await sitemap();
-    expect(entries.length).toBeGreaterThan(5);
-    expect(synthSitemapPaths).toHaveBeenLastCalledWith(GUEST_PREVIEW);
-    expect(sharingSitemapPaths).toHaveBeenLastCalledWith(GUEST_PREVIEW);
-  });
-
   it('falls back to localhost when the app URL is not set', async () => {
     vi.stubEnv('NEXT_PUBLIC_APP_URL', '');
     expect((await sitemap())[0].url).toBe('http://localhost:3000');

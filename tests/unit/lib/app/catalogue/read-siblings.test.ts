@@ -8,7 +8,7 @@
  */
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { getSynthDetail } from '@/lib/app/catalogue/read';
-import { FULL_CATALOGUE } from '@/lib/app/catalogue/scope';
+import { FULL_CATALOGUE, GUEST_PREVIEW } from '@/lib/app/catalogue/scope';
 import { logger } from '@/lib/logging';
 import { getSynthDef } from '@/lib/app/synths/defs';
 import { presetState } from '@/lib/app/synths/lib/patch';
@@ -275,6 +275,35 @@ describe('getSynthDetail: sibling sounds', () => {
     expect(detail?.sounds.map((s) => s.id)).toContain(ownSlug);
     expect(detail?.siblingSounds.map((s) => s.id)).not.toContain(ownSlug);
     expect(detail?.siblingSounds).toHaveLength(rest.length);
+  });
+
+  it("leaves out a sibling's port for a guest in try-me even when this synth's own is not ticked (f-try-me t-401)", async () => {
+    const live = { listed: true, tryMe: 'LIVE' };
+    const ownSlug = td3.stored.sounds[0].slug;
+    // the TD-3 live with its first sound unticked and its second ticked; the TB-303 live, its port of that sound ticked
+    vi.mocked(prisma.synth.findFirst).mockResolvedValueOnce({
+      ...td3.stored,
+      tryMe: 'LIVE',
+      sounds: td3.stored.sounds.map((s, i) => ({ ...s, tryMe: i === 1 })),
+    } as never);
+    vi.mocked(prisma.synthFamily.findFirst).mockResolvedValueOnce({
+      ...family(),
+      members: family().members.map((m) => ({ ...m, synth: live })),
+    } as never);
+    const [ported, ...rest] = soundRowsOf(tb303, 'tb-303');
+    vi.mocked(prisma.synthSound.findMany).mockResolvedValueOnce(
+      [{ ...ported, slug: ownSlug }, ...rest].map((r) => ({
+        ...r,
+        tryMe: true,
+        synth: live,
+      })) as never
+    );
+
+    const detail = await getSynthDetail('td-3', GUEST_PREVIEW);
+
+    expect(detail?.sounds.map((s) => s.id)).not.toContain(ownSlug);
+    expect(detail?.siblingSounds.length).toBeGreaterThan(0);
+    expect(detail?.siblingSounds.map((s) => s.id)).not.toContain(ownSlug);
   });
 
   it('serves none, and reads none, when the family has no other served member', async () => {
