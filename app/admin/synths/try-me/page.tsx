@@ -16,11 +16,23 @@ export const metadata: Metadata = {
 async function load(): Promise<AdminTryMe | null> {
   try {
     const res = await serverFetch('/api/v1/admin/synths/try-me');
-    if (!res.ok) return null;
+    if (!res.ok) {
+      logger.error('try-me admin: the API refused', undefined, { status: res.status });
+      return null;
+    }
     const body = await parseApiResponse<unknown>(res);
-    if (!body.success) return null;
+    if (!body.success) {
+      logger.error('try-me admin: the API answered with an error', undefined, {
+        error: body.error,
+      });
+      return null;
+    }
     const parsed = AdminTryMeSchema.safeParse(body.data);
-    return parsed.success ? parsed.data : null;
+    if (!parsed.success) {
+      logger.error('try-me admin: the answer has the wrong shape', parsed.error);
+      return null;
+    }
+    return parsed.data;
   } catch (err) {
     logger.error('try-me admin: fetch failed', err);
     return null;

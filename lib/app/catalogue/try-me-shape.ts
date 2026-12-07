@@ -10,6 +10,15 @@ export type TryMeState = (typeof TRY_ME_STATES)[number];
 
 const TryMeStateSchema = z.enum(TRY_ME_STATES);
 
+/**
+ * A family's state from its members' states: one state when they agree, `mixed` when they do not. The API and the
+ * admin page both read a family with this.
+ */
+export function familyState(states: readonly TryMeState[]): TryMeState | 'mixed' {
+  if (states.length === 0) return 'coming-soon';
+  return states.every((s) => s === states[0]) ? states[0] : 'mixed';
+}
+
 export const AdminTryMeSoundSchema = z.object({
   slug: z.string(),
   name: z.string(),

@@ -41,6 +41,7 @@ import { Switch } from '@/components/ui/switch';
 import { apiClient } from '@/lib/api/client';
 import {
   AdminTryMeFamilySchema,
+  familyState,
   TRY_ME_STATES,
   TryMeSoundsAnswerSchema,
   TryMeSwitchAnswerSchema,
@@ -57,12 +58,6 @@ const API = '/api/v1/admin/synths/try-me';
 const STATE_LABELS: Record<TryMeState, string> = { live: 'Live', 'coming-soon': 'Coming Soon' };
 
 const synthName = (s: AdminTryMeSynth) => `${s.maker} ${s.name}`;
-
-/** One state when every member agrees, `mixed` when they do not; as the API reads a family. */
-function readFamilyState(members: readonly AdminTryMeSynth[]): TryMeState | 'mixed' {
-  if (members.length === 0) return 'coming-soon';
-  return members.every((m) => m.state === members[0].state) ? members[0].state : 'mixed';
-}
 
 type Row =
   | { kind: 'family'; family: AdminTryMeFamily; members: AdminTryMeSynth[] }
@@ -256,7 +251,7 @@ function FamilyRow({
   onSaved: (synthIds: string[], state: TryMeState) => void;
   onSoundsSaved: (synthId: string, slugs: string[]) => void;
 }) {
-  const state = readFamilyState(members);
+  const state = familyState(members.map((m) => m.state));
   const { saving, note, failure, run } = useStateSave(
     `Could not set the ${family.name} family. Try again.`
   );
@@ -314,6 +309,7 @@ function FamilyRow({
                   <span>{synthName(m)}</span>
                   {state === 'mixed' && <StateBadge state={m.state} />}
                   {!m.listed && <NotListed />}
+                  {!m.playable && <NoPanel />}
                 </p>
                 <SoundsPicker synth={m} readOnly={readOnly} onSaved={onSoundsSaved} />
               </li>
@@ -356,6 +352,7 @@ function SynthRow({
         <h3 className="font-medium">{synthName(synth)}</h3>
         <StateBadge state={synth.state} />
         {!synth.listed && <NotListed />}
+        {!synth.playable && <NoPanel />}
         <StateChoice
           label={synthName(synth)}
           value={synth.state}
@@ -379,6 +376,17 @@ function SynthRow({
 function StateBadge({ state }: { state: TryMeState | 'mixed' }) {
   if (state === 'mixed') return <Badge variant="outline">Mixed</Badge>;
   return <Badge variant={state === 'live' ? 'default' : 'secondary'}>{STATE_LABELS[state]}</Badge>;
+}
+
+function NoPanel() {
+  return (
+    <Badge
+      variant="destructive"
+      title="This build cannot draw it, so guests could not play it even when Live"
+    >
+      No panel
+    </Badge>
+  );
 }
 
 function NotListed() {

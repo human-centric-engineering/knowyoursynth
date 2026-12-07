@@ -122,7 +122,7 @@ writes only through the admin API, and checks the GET's answer with `AdminTryMeS
 - **The switch** saves when flipped. Turning it **off** asks first, since that opens every listed synth to guests.
 - **Catalogue order.** A family is shown where its first member sits in the catalogue, with its modelled members, and
   has one Live / Coming Soon toggle. A synth in no family has its own. A family with no modelled member comes last,
-  without a toggle. A family whose members differ shows Mixed. An unlisted synth is marked Not listed.
+  without a toggle. A family whose members differ shows Mixed. An unlisted synth is marked Not listed, and one this build cannot draw No panel.
 - **Sounds.** Under each synth, its library with a checkbox per sound and the count ticked. Save sends the whole set.
 - Every save shows what the API answered beside its control, and a refused save through `<SaveError>`. An admin who
   may not write shared settings (at `multi`, outside the install org) sees every control disabled.

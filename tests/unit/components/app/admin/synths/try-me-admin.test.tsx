@@ -63,7 +63,7 @@ const DATA: AdminTryMe = {
       ],
     }),
     synth({ id: 'model-d', name: 'Model D', familyId: 'model-d' }),
-    synth({ id: 'juno', name: 'Juno', listed: false }),
+    synth({ id: 'juno', name: 'Juno', listed: false, playable: false }),
     synth({ id: 'd-mini', name: 'D Mini', familyId: 'model-d' }),
   ],
 };
@@ -106,6 +106,8 @@ describe('TryMeAdmin', () => {
         .getAttribute('aria-pressed')
     ).toBe('true');
     expect(row('Maker Juno').getByText('Not listed')).toBeTruthy();
+    expect(row('Maker Juno').getByText('No panel')).toBeTruthy();
+    expect(row('Maker TEO-5').queryByText('No panel')).toBeNull();
     expect(row('Empty family').queryByRole('button', { name: 'Live' })).toBeNull();
     expect(row('Empty family').getByText(/nothing to release/)).toBeTruthy();
   });

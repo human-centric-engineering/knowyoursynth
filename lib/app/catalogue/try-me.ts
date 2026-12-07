@@ -28,6 +28,7 @@ import { getSynthDef } from '@/lib/app/synths/defs';
 import { lockSynth, SoundSlugSchema } from '@/lib/app/catalogue/edit';
 import { FAMILY_TX, lockFamilies } from '@/lib/app/families/edit';
 import {
+  familyState,
   TRY_ME_STATES,
   type AdminTryMe,
   type AdminTryMeFamily,
@@ -130,11 +131,7 @@ const familyColumns = {
 
 type FamilyRow = Prisma.SynthFamilyGetPayload<{ select: typeof familyColumns }>;
 
-/** A family's state from its members' states: one state when they agree, `mixed` when they do not. */
-export function familyState(states: readonly TryMeState[]): TryMeState | 'mixed' {
-  if (states.length === 0) return 'coming-soon';
-  return states.every((s) => s === states[0]) ? states[0] : 'mixed';
-}
+export { familyState };
 
 function toAdminFamily(row: FamilyRow): AdminTryMeFamily {
   const members = row.members.flatMap((m) =>

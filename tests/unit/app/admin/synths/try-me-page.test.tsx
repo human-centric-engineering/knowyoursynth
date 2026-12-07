@@ -70,12 +70,34 @@ describe('TryMeAdminPage', () => {
     render(await TryMeAdminPage());
     expect(screen.getByRole('alert')).toHaveTextContent('could not be loaded');
     expect(screen.queryByRole('switch')).toBeNull();
+    expect(mockLogger.error).toHaveBeenCalledWith('try-me admin: the API refused', undefined, {
+      status: 500,
+    });
+  });
+
+  it('logs and says so when the API answers with an error', async () => {
+    mockServerFetch.mockResolvedValue(
+      new Response(JSON.stringify({ success: false, error: { code: 'X', message: 'no' } }), {
+        status: 200,
+      })
+    );
+    render(await TryMeAdminPage());
+    expect(screen.getByRole('alert')).toHaveTextContent('could not be loaded');
+    expect(mockLogger.error).toHaveBeenCalledWith(
+      'try-me admin: the API answered with an error',
+      undefined,
+      { error: { code: 'X', message: 'no' } }
+    );
   });
 
   it('says so when the answer does not have the expected shape', async () => {
     mockServerFetch.mockResolvedValue(ok({ enabled: 'yes' }));
     render(await TryMeAdminPage());
     expect(screen.getByRole('alert')).toHaveTextContent('could not be loaded');
+    expect(mockLogger.error).toHaveBeenCalledWith(
+      'try-me admin: the answer has the wrong shape',
+      expect.anything()
+    );
   });
 
   it('logs and says so when the fetch throws', async () => {
