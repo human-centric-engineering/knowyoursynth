@@ -1,20 +1,17 @@
 // @vitest-environment happy-dom
 
 /**
- * `/privacy` (`f-front-door` t-64). Three kinds of check. Nothing of Sunrise's placeholder is left outside the
- * `[OWNER: …]` fields the f-launch review fills in. Every part of the account export is named, read from the same
- * manifests the export is built from, so a source the page filtered out fails here. And the facts a reader relies on
- * are stated: what the tutor sends and to whom, what is public, and how to download and delete.
+ * `/privacy` (`f-front-door` t-64). Two kinds of check. Nothing of Sunrise's placeholder is left outside the
+ * `[OWNER: …]` fields the f-launch review fills in. And the facts a reader relies on are stated: what the tutor sends
+ * and to whom, what is public, and how to download and delete.
  *
  * @see components/app/legal/privacy-page.tsx
  */
 import { describe, expect, it } from 'vitest';
-import { render, screen, within } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 
 import PrivacyRoute, { metadata as routeMetadata } from '@/app/(public)/privacy/page';
 import PrivacyPolicyPage, { metadata } from '@/components/app/legal/privacy-page';
-import { attributionSources, exportedSources } from '@/lib/privacy/export-sources';
-import { getAppSubjectSources } from '@/lib/privacy/subject-source-registry';
 
 const OWNER = /\[OWNER: [^\]]+\]/g;
 
@@ -26,12 +23,6 @@ function pageText(): string {
 
 function ownerFields(): string[] {
   return Array.from(document.querySelectorAll('mark'), (m) => m.textContent ?? '');
-}
-
-function list(testId: string) {
-  const el = document.querySelector<HTMLElement>(`[data-testid="${testId}"]`);
-  if (!el) throw new Error(`no ${testId}`);
-  return within(el);
 }
 
 describe('privacy page', () => {
@@ -55,11 +46,14 @@ describe('privacy page', () => {
       'Who else handles it',
       'How long we keep it',
       'Your rights',
-      'Everything in your download',
       'Changes to this policy',
     ]) {
       expect(screen.getByRole('heading', { level: 2, name })).toBeInTheDocument();
     }
+    // Removed at the owner's request (t-409): the download lists its own parts.
+    expect(
+      screen.queryByRole('heading', { name: 'Everything in your download' })
+    ).not.toBeInTheDocument();
   });
 
   it('has nothing of the placeholder left outside the owner’s fields', () => {
@@ -83,36 +77,6 @@ describe('privacy page', () => {
       "the tutor's AI provider",
     ]) {
       expect(all).toContain(fact);
-    }
-  });
-});
-
-describe('every part of the export is named', () => {
-  it('lists each of the app’s sections with its description', () => {
-    render(<PrivacyPolicyPage />);
-    const sources = getAppSubjectSources().filter((source) => source.disposition === 'export');
-    expect(sources.length).toBeGreaterThan(5);
-    const app = list('sources-app');
-    for (const source of sources) {
-      expect(app.getByText(source.section).parentElement?.textContent).toContain(
-        source.description
-      );
-    }
-  });
-
-  it('lists each exported platform section with its description, and each attribution by name', () => {
-    render(<PrivacyPolicyPage />);
-    const exported = exportedSources();
-    expect(exported.length).toBeGreaterThan(5);
-    const platform = list('sources-platform');
-    for (const source of exported) {
-      expect(platform.getByText(source.section).parentElement?.textContent).toContain(
-        source.description
-      );
-    }
-    const attribution = list('sources-attribution');
-    for (const source of attributionSources()) {
-      expect(attribution.getByText(source.section)).toBeInTheDocument();
     }
   });
 });
