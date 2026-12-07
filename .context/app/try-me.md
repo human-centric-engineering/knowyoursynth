@@ -5,9 +5,9 @@ time every few days, and every other synth shows as **Coming Soon** with the wai
 and which of each live synth's sounds guests get. `f-try-me` (§56); the owner's rulings are journaled on it
 (2026-12-05).
 
-This page is the binding design. What is built so far: the data, the switch and the admin API (t-400), and the one
-scope every catalogue read goes through (t-401). The rest of what guests see is t-402 onwards, and each task adds its
-section here as it lands.
+This page is the binding design. What is built so far: the data, the switch and the admin API (t-400), the one scope
+every catalogue read goes through (t-401), and the admin page (t-402). The rest of what guests see is t-403 onwards,
+and each task adds its section here as it lands.
 
 ## Who sees what
 
@@ -111,6 +111,22 @@ All under `withAdminAuth`, Zod-checked, audited with before and after, and `writ
 | `PUT /api/v1/admin/synths/try-me/synths/:id/sounds` | `{ slugs }`                          | The whole set of ticked sounds; an unknown slug is refused. Audited `try_me.sounds`       |
 
 A write that changes nothing is not audited.
+
+## The admin page
+
+`/admin/synths/try-me` (Synths → Try-me in the admin sidebar), a server shell over the GET above
+(`app/admin/synths/try-me/page.tsx`) and the controls (`components/app/admin/synths/try-me-admin.tsx`). It reads and
+writes only through the admin API, and checks the GET's answer with `AdminTryMeSchema`
+(`lib/app/catalogue/try-me-shape.ts`), which the server's types are inferred from, so the two cannot drift.
+
+- **The switch** saves when flipped. Turning it **off** asks first, since that opens every listed synth to guests.
+- **Catalogue order.** A family is shown where its first member sits in the catalogue, with its modelled members, and
+  has one Live / Coming Soon toggle. A synth in no family has its own. A family with no modelled member comes last,
+  without a toggle. A family whose members differ shows Mixed. An unlisted synth is marked Not listed.
+- **Sounds.** Under each synth, its library with a checkbox per sound and the count ticked. Save sends the whole set.
+- Every save shows what the API answered beside its control, and a refused save through `<SaveError>`. An admin who
+  may not write shared settings (at `multi`, outside the install org) sees every control disabled.
+- **The runbook** below is shown beside the controls. The page has its own copy: change both together.
 
 ## Releasing a synth
 

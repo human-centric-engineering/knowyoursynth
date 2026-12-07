@@ -390,6 +390,7 @@ const SEAM_DEFAULTS: SeamDefault[] = [
             { href: '/admin/synths/suggestions', label: 'Suggestions' },
             { href: '/admin/synths/reports', label: 'Reported patches' },
             { href: '/admin/synths/data', label: 'Data' },
+            { href: '/admin/synths/try-me', label: 'Try-me' },
           ],
         },
       ]);
