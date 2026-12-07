@@ -74,7 +74,7 @@ export default function AboutPage() {
         </p>
         <p>
           Accounts are by invitation from the{' '}
-          {/* The home page's form is there only once the app has a waitlist (t-404). */}
+          {/* Linked only once the app has a waitlist (t-404); the home page's `#waitlist` section has to land with it. */}
           {isWaitlistEnabled() ? (
             <Link href="/#waitlist" className={textLink}>
               waitlist

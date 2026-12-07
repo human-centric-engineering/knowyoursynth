@@ -56,11 +56,13 @@ describe('contact page', () => {
     expect(screen.getByText('Send a message')).toBeInTheDocument();
   });
 
-  it('names the waitlist without linking it while the app has none', () => {
+  it('leaves out the waitlist sentences while the app has none', () => {
     waitlist.on = false;
     render(<ContactPage />);
-    expect(screen.getByText(/join the waitlist and choose it there/)).toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: 'join the waitlist' })).toBeNull();
+    expect(screen.queryByText(/waitlist/)).toBeNull();
+    expect(
+      screen.getByText(/If the synth you want isn.t listed at all, tell us here\./)
+    ).toBeInTheDocument();
   });
 
   it('sends a Coming Soon synth to the waitlist and an unlisted one to the form', () => {

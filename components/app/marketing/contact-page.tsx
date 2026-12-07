@@ -46,17 +46,18 @@ export default function ContactPage() {
             we can&apos;t always reply.
           </p>
           <p>
-            If you want a synth that&apos;s marked Coming soon,{' '}
-            {/* The home page's form is there only once the app has a waitlist (t-404). */}
-            {isWaitlistEnabled() ? (
-              <Link href="/#waitlist" className={textLink}>
-                join the waitlist
-              </Link>
-            ) : (
-              'join the waitlist'
-            )}{' '}
-            and choose it there. We use those answers to decide what goes live next. If the synth
-            you want isn&apos;t listed at all, tell us here.
+            {/* Without a waitlist (t-404 fills it) there is nowhere to choose a synth, so only the
+                last sentence stays. */}
+            {isWaitlistEnabled() && (
+              <>
+                If you want a synth that&apos;s marked Coming soon,{' '}
+                <Link href="/#waitlist" className={textLink}>
+                  join the waitlist
+                </Link>{' '}
+                and choose it there. We use those answers to decide what goes live next.{' '}
+              </>
+            )}
+            If the synth you want isn&apos;t listed at all, tell us here.
           </p>
           <p>
             To report a published patch, use <strong className="text-(--kys-text)">Report</strong>{' '}
