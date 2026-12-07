@@ -27,13 +27,19 @@ import { ValidationError } from '@/lib/api/errors';
 import { getSynthDef } from '@/lib/app/synths/defs';
 import { lockSynth, SoundSlugSchema } from '@/lib/app/catalogue/edit';
 import { FAMILY_TX, lockFamilies } from '@/lib/app/families/edit';
+import {
+  familyState,
+  TRY_ME_STATES,
+  type AdminTryMe,
+  type AdminTryMeFamily,
+  type TryMeState,
+} from '@/lib/app/catalogue/try-me-shape';
 
 type Tx = Prisma.TransactionClient;
 
 // ─── States ──────────────────────────────────────────────────────────────────
 
-export const TRY_ME_STATES = ['live', 'coming-soon'] as const;
-export type TryMeState = (typeof TRY_ME_STATES)[number];
+export { TRY_ME_STATES, type TryMeState };
 
 const TO_DB: Record<TryMeState, DbTryMeState> = { live: 'LIVE', 'coming-soon': 'COMING_SOON' };
 export const tryMeStateFromDb = (state: DbTryMeState): TryMeState =>
@@ -92,42 +98,13 @@ export async function setTryMeEnabled(
 
 // ─── The admin's view ────────────────────────────────────────────────────────
 
-export interface AdminTryMeSound {
-  slug: string;
-  name: string;
-  tryMe: boolean;
-}
-
-export interface AdminTryMeSynth {
-  id: string;
-  name: string;
-  maker: string;
-  listed: boolean;
-  /** Whether the registry has its definition, so a page can draw it. */
-  playable: boolean;
-  state: TryMeState;
-  /** The family it is set with, or null when it is set alone. */
-  familyId: string | null;
-  /** Its library, in library order. */
-  sounds: AdminTryMeSound[];
-}
-
-export interface AdminTryMeFamily {
-  id: string;
-  name: string;
-  /** Read from its modelled members; `mixed` when they differ. */
-  state: TryMeState | 'mixed';
-  /** Its members that name a synth, in toggle order. */
-  synthIds: string[];
-}
-
-export interface AdminTryMe {
-  enabled: boolean;
-  /** By name. */
-  families: AdminTryMeFamily[];
-  /** Every synth, listed or not, in catalogue order. */
-  synths: AdminTryMeSynth[];
-}
+/** The admin's view's shapes live with the page's schema (`try-me-shape.ts`), so the two cannot drift. */
+export type {
+  AdminTryMe,
+  AdminTryMeFamily,
+  AdminTryMeSound,
+  AdminTryMeSynth,
+} from '@/lib/app/catalogue/try-me-shape';
 
 const synthColumns = {
   id: true,
@@ -154,11 +131,7 @@ const familyColumns = {
 
 type FamilyRow = Prisma.SynthFamilyGetPayload<{ select: typeof familyColumns }>;
 
-/** A family's state from its members' states: one state when they agree, `mixed` when they do not. */
-export function familyState(states: readonly TryMeState[]): TryMeState | 'mixed' {
-  if (states.length === 0) return 'coming-soon';
-  return states.every((s) => s === states[0]) ? states[0] : 'mixed';
-}
+export { familyState };
 
 function toAdminFamily(row: FamilyRow): AdminTryMeFamily {
   const members = row.members.flatMap((m) =>

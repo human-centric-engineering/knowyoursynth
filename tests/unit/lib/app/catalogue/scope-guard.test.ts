@@ -87,6 +87,12 @@ const ALLOWLIST: ReadonlyArray<{ file: string; listed: number; tryMe: number; wh
     why: 'the admin designs table shows every synth, listed or not',
   },
   {
+    file: 'components/app/admin/synths/try-me-admin.tsx',
+    listed: 2,
+    tryMe: 2,
+    why: 'the admin try-me page (t-402) shows every synth, listed or not, and which of its sounds are ticked',
+  },
+  {
     file: 'lib/app/bank/read.ts',
     listed: 2,
     tryMe: 0,
@@ -123,9 +129,15 @@ const ALLOWLIST: ReadonlyArray<{ file: string; listed: number; tryMe: number; wh
     why: 'the catalogue seed writes placement (listed, order) from the seed files',
   },
   {
+    file: 'lib/app/catalogue/try-me-shape.ts',
+    listed: 1,
+    tryMe: 1,
+    why: 'the shape of the admin’s try-me answer (t-402), which the admin page checks; no read',
+  },
+  {
     file: 'lib/app/catalogue/try-me.ts',
-    listed: 4,
-    tryMe: 17,
+    listed: 3,
+    tryMe: 16,
     why: 'the admin’s try-me state and its writes (t-400): the columns the scope reads are written here',
   },
 ];
