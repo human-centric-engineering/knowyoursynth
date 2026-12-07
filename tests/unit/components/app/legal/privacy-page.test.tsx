@@ -124,5 +124,7 @@ describe('what a reader relies on', () => {
     const text = (document.body.textContent ?? '').replace(/\s+/g, ' ');
     expect(text).toMatch(/deletes your account and what is in it, published patches included/);
     expect(text).toMatch(/kept but no longer say who they came from/);
+    // The page doesn't list the download's parts (t-409), so it says the download lists its own gaps.
+    expect(text).toMatch(/The download lists what it leaves out, and why/);
   });
 });

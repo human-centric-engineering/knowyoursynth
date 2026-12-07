@@ -4,13 +4,18 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 
-import '@/components/app/marketing/faces';
+// Only the faces the footer uses, so a page that is not a marketing page doesn't load the synth stylesheet.
+import '@fontsource/barlow-semi-condensed/latin-600.css';
+import '@fontsource/instrument-sans/latin-400.css';
+import '@fontsource/instrument-sans/latin-600.css';
+import '@fontsource/michroma/latin-400.css';
+import '@/components/app/shell/panel-frame.css';
 import { defaultNavLabelKey } from '@/components/layouts/default-nav-label';
-import { footerLegalItems } from '@/lib/app/public-nav';
+import { footerLegalItems, footerNavItems } from '@/lib/app/public-nav';
 import { BRAND } from '@/lib/brand';
 import { useConsent } from '@/lib/consent';
 import { resolveFooterCopyright } from '@/lib/footer/copyright';
-import { DEFAULT_FOOTER_LEGAL } from '@/lib/public-nav/types';
+import { DEFAULT_FOOTER_LEGAL, DEFAULT_FOOTER_NAV } from '@/lib/public-nav/types';
 
 /**
  * The marketing pages' footer (`f-ui-tweaks` t-410), in place of Sunrise's `PublicFooter` in the `(public)` layout
@@ -23,30 +28,20 @@ import { DEFAULT_FOOTER_LEGAL } from '@/lib/public-nav/types';
 
 const STUDIO = { name: 'HCE Studio', href: 'https://hce.studio' };
 
+// The seams' lists, as `PublicFooter` reads them: an override replaces the default, and only the platform's own
+// labels are translated.
+const siteLinks = footerNavItems ?? DEFAULT_FOOTER_NAV;
+const isDefaultSite = footerNavItems == null;
 const legalLinks = footerLegalItems ?? DEFAULT_FOOTER_LEGAL;
 const isDefaultLegal = footerLegalItems == null;
 
-const columns: { id: string; title: string; links: { href: string; label: string }[] }[] = [
-  {
-    id: 'footer-app',
-    title: 'Play and learn',
-    links: [
-      { href: '/synths', label: 'Synths' },
-      { href: '/sound-design-intro', label: 'Sound Design Intro' },
-      { href: '/patterns', label: 'Patterns' },
-      { href: '/explore', label: 'Explore' },
-      { href: '/bank', label: 'Databank' },
-    ],
-  },
-  {
-    id: 'footer-site',
-    title: BRAND.name,
-    links: [
-      { href: '/', label: 'Home' },
-      { href: '/about', label: 'About' },
-      { href: '/contact', label: 'Contact' },
-    ],
-  },
+/** The app's own pages. The app's pages are in English, so these are too. */
+const appLinks = [
+  { href: '/synths', label: 'Synths' },
+  { href: '/sound-design-intro', label: 'Sound Design Intro' },
+  { href: '/patterns', label: 'Patterns' },
+  { href: '/explore', label: 'Explore' },
+  { href: '/bank', label: 'Databank' },
 ];
 
 const linkClass = 'text-(--kys-muted) transition-colors hover:text-(--kys-text)';
@@ -54,7 +49,11 @@ const linkClass = 'text-(--kys-muted) transition-colors hover:text-(--kys-text)'
 function Column({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <nav aria-labelledby={id}>
-      <h2 id={id} className="kys-label text-(--kys-faint)">
+      {/* The faceplate-legend style of `.kys-label` (synth.css), set here so the footer doesn't load that sheet. */}
+      <h2
+        id={id}
+        className="font-['Barlow_Semi_Condensed',Arial,sans-serif] text-[12px] font-semibold tracking-[0.09em] text-(--kys-faint) uppercase"
+      >
         {title}
       </h2>
       <ul className="mt-3 space-y-2 text-[14px]">{children}</ul>
@@ -71,8 +70,8 @@ export function SiteFooter({ languageSwitch }: SiteFooterProps = {}) {
   const t = useTranslations('layout');
   const { openPreferences } = useConsent();
   const notice = resolveFooterCopyright(new Date().getFullYear(), BRAND.legalName);
-  const legalLabel = (href: string, label: string): string => {
-    const key = isDefaultLegal ? defaultNavLabelKey(href) : null;
+  const labelFor = (href: string, label: string, isDefault: boolean): string => {
+    const key = isDefault ? defaultNavLabelKey(href) : null;
     return key ? t(`nav.${key}`) : label;
   };
 
@@ -92,22 +91,29 @@ export function SiteFooter({ languageSwitch }: SiteFooterProps = {}) {
           </div>
 
           <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 md:col-span-3">
-            {columns.map((column) => (
-              <Column key={column.id} id={column.id} title={column.title}>
-                {column.links.map((link) => (
-                  <li key={link.href}>
-                    <Link href={link.href} className={linkClass}>
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </Column>
-            ))}
+            <Column id="footer-app" title="Play and learn">
+              {appLinks.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className={linkClass}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </Column>
+            <Column id="footer-site" title={BRAND.name}>
+              {siteLinks.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className={linkClass}>
+                    {labelFor(link.href, link.label, isDefaultSite)}
+                  </Link>
+                </li>
+              ))}
+            </Column>
             <Column id="footer-legal" title="Legal">
               {legalLinks.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className={linkClass}>
-                    {legalLabel(link.href, link.label)}
+                    {labelFor(link.href, link.label, isDefaultLegal)}
                   </Link>
                 </li>
               ))}

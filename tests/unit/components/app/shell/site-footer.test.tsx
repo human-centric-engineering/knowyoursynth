@@ -59,6 +59,20 @@ describe('SiteFooter', () => {
     expect(legal.getByRole('link', { name: 'Terms of Service' })).toHaveAttribute('href', '/terms');
   });
 
+  it('takes the site column from the footerNavItems seam when it is set', async () => {
+    vi.resetModules();
+    vi.doMock('@/lib/app/public-nav', () => ({
+      footerNavItems: [{ href: '/pricing', label: 'Pricing' }],
+      footerLegalItems: null,
+    }));
+    const { SiteFooter: Overridden } = await import('@/components/app/shell/site-footer');
+    render(<Overridden />);
+    const site = within(screen.getByRole('navigation', { name: BRAND.name }));
+    expect(site.getByRole('link', { name: 'Pricing' })).toHaveAttribute('href', '/pricing');
+    expect(site.queryByRole('link', { name: 'Home' })).not.toBeInTheDocument();
+    vi.doUnmock('@/lib/app/public-nav');
+  });
+
   it('shows the not-affiliated notice from the footer seam', () => {
     render(<SiteFooter />);
     expect(screen.getByText(NOTICE)).toBeInTheDocument();

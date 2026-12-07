@@ -7,7 +7,9 @@
  *
  * Auto-wired: read by **both** `components/layouts/public-footer.tsx` and
  * `components/layouts/protected-footer.tsx`, so the two cannot drift apart on
- * what the attribution line says.
+ * what the attribution line says. (Know Your Synth: the `(public)` layout
+ * renders `components/app/shell/site-footer.tsx` instead, which reads this
+ * line and the `public-nav.ts` footer lists the same way.)
  *
  * Sibling seams: footer *links* live in `lib/app/public-nav.ts`
  * (`footerNavItems`, `footerLegalItems`). This file governs the attribution

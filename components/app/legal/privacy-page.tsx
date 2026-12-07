@@ -24,7 +24,7 @@ import { BRAND } from '@/lib/brand';
  * Facts only the owner has are `<OwnerField>`s; the f-launch legal review fills them in.
  */
 
-export const PRIVACY_UPDATED = '5 November 2026';
+export const PRIVACY_UPDATED = '7 December 2026';
 
 const description = `What ${BRAND.name} keeps about you, what is public, who else handles it, and how to download or delete it.`;
 
@@ -298,7 +298,7 @@ export default function PrivacyPolicyPage() {
           <a href="/api/v1/users/me/export" className={legalLink}>
             download your data
           </a>{' '}
-          to get a copy of everything we keep about you, as one file.
+          to get a copy of your data as one file. The download lists what it leaves out, and why.
         </p>
         <p>
           <strong>Delete it.</strong> <em>Delete Account</em>, on the Account tab of{' '}
