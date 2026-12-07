@@ -191,8 +191,9 @@ Five short sections. Each heading links somewhere real.
 
 ## 2. About — `/about`
 
-**Replaced in part during the preview.** §10 replaces the meta description and adds two
-sections after the introduction, and a line to "Who makes it". The rest holds.
+**Replaced in part during the preview.** §10 replaces the meta description, adds two sections
+after the introduction and a line to "Who makes it", and removes "Two ways a panel can look". The
+rest holds.
 
 **Meta title:** About
 **Meta description:** Who makes Know Your Synth, how the panels are modelled, and what they don't
@@ -225,6 +226,8 @@ model. Independent, and not affiliated with any synth maker.
 > manuals.
 >
 > ## Two ways a panel can look
+>
+> **Replaced:** removed (owner, 2026-12-07). See §10.
 >
 > Each panel has the same layout, controls, colours and lettering as the hardware. By default it
 > leaves out the maker's logos, wordmarks and model badges: the **neutral** design. A synth whose
@@ -270,7 +273,7 @@ model. Independent, and not affiliated with any synth maker.
   heritage line (the `Synth` table today). It is a list of fact, so it is fine to keep it fixed in
   the copy; add a name when a ported synth brings a new one, and the notice still holds without it
   ("including").
-- The two-designs paragraph is D11 as revised 2026-10-11. If the legal review changes the
+- The two-designs paragraph (removed in §10) is D11 as revised 2026-10-11. If the legal review changes the
   faithful design's rule, this paragraph changes with it.
 - "Some things are true of all of them" summarises the shared `LIMIT` notes
   (`data/notes/shared.json`). Read it from there if the page grows a fuller list.
@@ -536,6 +539,10 @@ sign-in, for people already invited.
 ## 10. About, for the preview — `/about`
 
 §2 holds, with these changes.
+
+**Removed:** the "Two ways a panel can look" section (owner, 2026-12-07). The neutral and faithful
+designs are unchanged in the app. The notice's line "Where a panel shows a maker's marks, it is
+because that maker has agreed to it" stays, because it is the legal statement.
 
 **Meta description:** What Know Your Synth is, who it's for, and what's coming. Independent, and not
 affiliated with any synth maker.
