@@ -80,8 +80,9 @@ map) are added by the features that build them. A link to a 404 is worse than no
 
 ## The marketing pages
 
-`/`, `/about` and `/contact` are thin shims (CUSTOMIZATION.md §6): each route file re-exports a
-module in `components/app/marketing/`, and each has a divergence row. The words are
+`/`, `/about`, `/contact`, `/pricing` and `/apps` are thin shims (CUSTOMIZATION.md §6): each route
+file re-exports a module in `components/app/marketing/`. The first three replace Sunrise's pages and
+have a divergence row; Pricing and Apps (`f-prelaunch-site` t-398) are new files. The words are
 [`planning/site-copy.md`](./planning/site-copy.md)'s.
 
 - **Type.** The pages sit in Sunrise's `(public)` layout, so each imports `faces.ts` itself, as
@@ -94,6 +95,13 @@ module in `components/app/marketing/`, and each has a divergence row. The words 
   written into the page as SVG (`hero-panel.tsx`). It is kept per synth, definition version and
   design. A drawing that fails is logged and left out, and tried again on the next visit. The SVG
   is about 180 KB, carried twice (HTML and the RSC payload); the page is about 46 KB gzipped.
+- **The waitlist form** on Pricing and Apps is `site-waitlist.tsx`: Sunrise's `<Waitlist>` with the
+  site's words (§15) on a `--kys-surface` panel. It renders nothing until `lib/app/waitlist-config.ts`
+  is filled. Its thank-you and closed lines end before "Follow along on {channels}": the copy prop
+  takes a string there, so it can't carry the links.
+- **Social channels** are one list, `social.ts` (`{ channel, url }`), read by the footer's **Follow
+  along** column, Contact's **Follow along** card and About's "Who makes it". A channel with no URL
+  is shown nowhere, so give a channel its URL when its account exists. Named in text, no logos.
 - **Owner facts** (the origin story on About, the contact address) show as `[OWNER: …]` through
   `components/app/legal/owner-field.tsx` until they are filled. `grep -rn "OwnerField"
 components/app` lists what is left.
