@@ -4,19 +4,14 @@ import Link from 'next/link';
 import { LegalPage, LegalSection, legalLink } from '@/components/app/legal/legal-page';
 import { OwnerField } from '@/components/app/legal/owner-field';
 import { BRAND } from '@/lib/brand';
-import { attributionSources, exportedSources } from '@/lib/privacy/export-sources';
-import { getAppSubjectSources } from '@/lib/privacy/subject-source-registry';
 
 /**
  * `/privacy` (`f-front-door` t-64), written from what the app stores and sends rather than from a template. The
  * structure is BeatBreaker's (`~/code/beatbreaker/components/app/legal/`); the facts are this codebase's. The route file
  * is a one-line shim re-exporting this module (CUSTOMIZATION.md §6).
  *
- * **What is kept is not written out by hand** under "Everything in your download": it is rendered from the manifests
- * the account export is built from, Sunrise's `SUBJECT_DATA_SOURCES` and the app's declared sources
- * (`lib/app/data-export.ts`), each with its own description. A table added to the export appears here with nothing else
- * to remember, and the page test fails if one is filtered out. The prose sections above it are by hand, and say what
- * each kind of data is for.
+ * The prose sections say what each kind of data is for. The page does not list the download's parts: the download
+ * lists them itself (owner, 2026-12-07).
  *
  * **Who else handles it** is read from the code: the tutor's provider is whichever the admin configures (the agent has
  * none of its own, `lib/app/tutor/agent.ts`); Brave receives `web_search`'s query (`lib/app/tutor/web-search.ts`); the
@@ -29,7 +24,7 @@ import { getAppSubjectSources } from '@/lib/privacy/subject-source-registry';
  * Facts only the owner has are `<OwnerField>`s; the f-launch legal review fills them in.
  */
 
-export const PRIVACY_UPDATED = '5 November 2026';
+export const PRIVACY_UPDATED = '7 December 2026';
 
 const description = `What ${BRAND.name} keeps about you, what is public, who else handles it, and how to download or delete it.`;
 
@@ -41,14 +36,6 @@ export const metadata: Metadata = {
 };
 
 export default function PrivacyPolicyPage() {
-  const appSources = getAppSubjectSources();
-  const app = appSources.filter((source) => source.disposition === 'export');
-  const platform = exportedSources();
-  const attribution = [
-    ...attributionSources(),
-    ...appSources.filter((source) => source.disposition === 'attribution'),
-  ];
-
   return (
     <LegalPage title="Privacy policy" updated={PRIVACY_UPDATED}>
       <LegalSection title="Who we are">
@@ -311,7 +298,7 @@ export default function PrivacyPolicyPage() {
           <a href="/api/v1/users/me/export" className={legalLink}>
             download your data
           </a>{' '}
-          to get a copy of everything listed below, as one file.
+          to get a copy of your data as one file. The download lists what it leaves out, and why.
         </p>
         <p>
           <strong>Delete it.</strong> <em>Delete Account</em>, on the Account tab of{' '}
@@ -323,7 +310,8 @@ export default function PrivacyPolicyPage() {
           report you filed, a synth you suggested, and the record of what each tutor turn cost are
           kept but no longer say who they came from. Contact messages go too, unless you never
           confirmed your email address (see <em>How long we keep it</em>). Nobody you report is ever
-          told who reported them.
+          told who reported them. If you run the site, the settings you created as an administrator
+          belong to the site, so they stay. Your download lists each one.
         </p>
         <p>
           <strong>Correct it.</strong> You can change your name, email address, username, links and
@@ -333,46 +321,6 @@ export default function PrivacyPolicyPage() {
           You can also ask us to restrict or stop using your data, or object to how we use it, by
           writing to <OwnerField>privacy contact email</OwnerField>, and you can complain to{' '}
           <OwnerField>data protection authority</OwnerField>.
-        </p>
-      </LegalSection>
-
-      <LegalSection title="Everything in your download">
-        <p>
-          These are the parts of your download, as it names them. Most of the platform parts stay
-          empty unless you run the site. The download also lists, with a reason, what it leaves out:
-          short-lived sign-in and reset codes, search vectors made from messages it already
-          includes, held usernames (which record nobody), and the synth databank, which is about
-          synths rather than people.
-        </p>
-        <h3 className="pt-2 font-semibold text-(--kys-text)">{BRAND.name}</h3>
-        <ul data-testid="sources-app">
-          {app.map((source) => (
-            <li key={source.section}>
-              <code className="font-mono text-[13px]">{source.section}</code>: {source.description}
-            </li>
-          ))}
-        </ul>
-        <h3 className="pt-2 font-semibold text-(--kys-text)">Your account and the platform</h3>
-        <ul data-testid="sources-platform">
-          {platform.map((source) => (
-            <li key={source.section}>
-              <code className="font-mono text-[13px]">{source.section}</code>: {source.description}
-            </li>
-          ))}
-        </ul>
-        <h3 className="pt-2 font-semibold text-(--kys-text)">If you run the site</h3>
-        <p>
-          Settings an administrator creates belong to the site, not to them, so they stay when their
-          account is deleted. The download lists each one they created by name and date:
-        </p>
-        <p data-testid="sources-attribution">
-          {attribution.map((source, i) => (
-            <span key={source.section}>
-              {i > 0 ? ', ' : ''}
-              <code className="font-mono text-[13px]">{source.section}</code>
-            </span>
-          ))}
-          .
         </p>
       </LegalSection>
 

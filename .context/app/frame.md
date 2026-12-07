@@ -103,11 +103,11 @@ components/app` lists what is left.
 `/privacy` and `/terms` are thin shims too, onto `components/app/legal/{privacy,terms}-page.tsx`, in
 the About page's frame (`legal-page.tsx`). Each has a divergence row.
 
-- **The policy is written from the code, not a template.** Its "Everything in your download" list
-  is rendered from the export manifests (`exportedSources()`, `attributionSources()` and
-  `getAppSubjectSources()`), so a source added to the export appears with nothing else to edit. The
-  prose above it is by hand: a new kind of data, or a new service that receives any, needs a
-  sentence there, and "Who else handles it" names every outside service the code sends to.
+- **The policy is written from the code, not a template.** It is prose by hand: a new kind of
+  data, or a new service that receives any, needs a sentence, and "Who else handles it" names every
+  outside service the code sends to. It does not list the download's parts (owner, 2026-12-07): the
+  download names them itself. So no test ties the export manifests to the page any more: a model
+  added to the export needs its sentence added by hand, checked in review.
 - **The owner's facts** (the entity, the age, the providers chosen at launch, the retention and
   liability wording) are `OwnerField`s for the f-launch legal review.
 - **Bump `PRIVACY_UPDATED` or `TERMS_UPDATED`** with any change to what a page says.

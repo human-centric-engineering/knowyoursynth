@@ -8,6 +8,13 @@ The structure is BeatBreaker's `site-copy.md` (`~/code/beatbreaker/.context/app/
 reasons are re-derived below rather than copied: BeatBreaker sells a generator, and Know Your Synth
 teaches instruments people already own or want to.
 
+**The preview (`f-prelaunch-site` t-397).** §7–§16 are the copy for the try-me preview: the site is
+public, a few synths are live, and accounts are by invitation from the waitlist. Where a preview
+section replaces earlier text, the earlier text is marked **Replaced** and stays until the build task
+that changes the page lands. §1–§6 otherwise still hold.
+
+**Signed off:** _[OWNER: the date you signed off §7–§16]_
+
 ---
 
 ## House style
@@ -54,11 +61,16 @@ A fact about one instrument is not a count: "Roland's Jupiter-8, 1981" is fine.
 
 ## 1. Home — `/`
 
+**Replaced in part during the preview.** §7 replaces the meta description, the hero, the
+links under "Ask the tutor" and "Keep your sounds", and the questions. The rest holds.
+
 **Meta title:** Know Your Synth — learn the synths you own
 **Meta description:** Play a synth's panel in your browser, find out what every control does, and work
 through its sounds one step at a time. Free to use.
 
 ### Hero
+
+**Replaced** by §7's hero during the preview.
 
 > # Get to know your synth.
 >
@@ -147,6 +159,8 @@ Five short sections. Each heading links somewhere real.
 
 ### Questions
 
+**Replaced** by §14 during the preview.
+
 > **Do I need an account?**
 > No, to play a synth and work through its lessons. Your panel is kept in your browser. An account
 > saves your sounds and your progress, lets you ask the tutor, and lets you share. It's free.
@@ -176,6 +190,10 @@ Five short sections. Each heading links somewhere real.
 ---
 
 ## 2. About — `/about`
+
+**Replaced in part during the preview.** §10 replaces the meta description, adds two sections
+after the introduction and a line to "Who makes it", and removes "Two ways a panel can look". The
+rest holds.
 
 **Meta title:** About
 **Meta description:** Who makes Know Your Synth, how the panels are modelled, and what they don't
@@ -208,6 +226,8 @@ model. Independent, and not affiliated with any synth maker.
 > manuals.
 >
 > ## Two ways a panel can look
+>
+> **Replaced:** removed (owner, 2026-12-07). See §10.
 >
 > Each panel has the same layout, controls, colours and lettering as the hardware. By default it
 > leaves out the maker's logos, wordmarks and model badges: the **neutral** design. A synth whose
@@ -253,7 +273,7 @@ model. Independent, and not affiliated with any synth maker.
   heritage line (the `Synth` table today). It is a list of fact, so it is fine to keep it fixed in
   the copy; add a name when a ported synth brings a new one, and the notice still holds without it
   ("including").
-- The two-designs paragraph is D11 as revised 2026-10-11. If the legal review changes the
+- The two-designs paragraph (removed in §10) is D11 as revised 2026-10-11. If the legal review changes the
   faithful design's rule, this paragraph changes with it.
 - "Some things are true of all of them" summarises the shared `LIMIT` notes
   (`data/notes/shared.json`). Read it from there if the page grows a fuller list.
@@ -261,6 +281,8 @@ model. Independent, and not affiliated with any synth maker.
 ---
 
 ## 3. Contact — `/contact`
+
+**Replaced** by §11 during the preview, apart from the form's card and the makers' card.
 
 Keep Sunrise's contact form. Replace the intro, and the side column's three cards.
 
@@ -365,9 +387,395 @@ inventing a second look for the marketing pages.
 
 ---
 
+## 7. Home, try-me version — `/`
+
+What a guest sees on the home page while try-me is on. `f-try-me` t-405 builds it. The sections
+from §1 that are not replaced keep their place and their words.
+
+**Meta title:** Know Your Synth — learn the synths you own
+**Meta description:** Play a synth's panel in your browser, find out what each control does, and
+build its patches one step at a time. Free to try while the site is in preview.
+
+### Hero
+
+> # Get to know your synth.
+>
+> Pick a synth, load one of its patches and play it in your browser. Point at any control to find
+> out what it does.
+>
+> **Synth** [dropdown]
+> **Patches on the {name}** [list]
+>
+> **[Play this patch]** · [Open the {name}]
+
+- The dropdown lists the live synths first, under **Live now**, then the rest under **Coming
+  soon**. It opens on the first live synth.
+- The list shows the patches an admin ticked for that synth, one line each. Choosing one shows it on
+  the panel beside the hero. **Play this patch** opens the synth's page on that patch
+  (`/synths/{id}?sound={slug}`). **Open the {name}** opens it on its first patch.
+- A Coming Soon synth chosen in the dropdown shows its picture and this line in place of the list:
+
+  > The {name} isn't live yet. [Join the waitlist](#waitlist) to hear when it is.
+
+### What's live
+
+> ## Live now, and what's coming
+>
+> The site is open as a preview. A few synths are live, each with a selection of its patches, and a
+> new synth family goes live every few days. The rest are marked **Coming soon**.
+>
+> Everything else works as it will at launch: patterns and the sequencer, Sound Design Intro, the
+> databank, and a MIDI keyboard if you have one.
+>
+> Saving patches, sharing them and asking the tutor need an account. Accounts are by invitation from
+> the waitlist for now.
+
+### The waitlist
+
+Its anchor is `#waitlist`, so the guest prompts and other pages can link to it.
+
+> ## Join the waitlist
+>
+> Tell us which synth you want to play next, and we'll email you when it goes live. Invitations to
+> create an account go out from the list in small groups.
+>
+> [the waitlist form, §15]
+
+### What you can do
+
+§1's sections stay, with two links changed:
+
+- **Ask the tutor:** the last paragraph becomes "It can be wrong. Treat what it says as a starting
+  point and trust your ears. It needs an account." The link becomes **Join the waitlist →**
+  (`#waitlist`).
+- **Keep your patches, and share the good ones:** add "Saving and sharing need an account." at
+  the end of the paragraph. The link stays **See what people have made →**.
+
+### Questions
+
+§14, in place of §1's.
+
+### Closing
+
+> ## Pick a synth and press a key.
+>
+> **[Play the {first live synth}]**
+
+`{first live synth}` is the dropdown's first entry.
+
+---
+
+## 8. A Coming Soon synth's page — `/synths/{id}`
+
+What a guest sees at a Coming Soon synth's address (`components/app/synth/coming-soon.tsx`). The
+page exists without the form today. t-404 adds the form.
+
+**Meta title:** {name} — coming soon
+**Meta description:** The {maker} {name} isn't live on Know Your Synth yet. Join the waitlist to hear
+when it is.
+
+> _Coming soon_
+>
+> # {maker} {name}
+>
+> {year}
+>
+> [its panel picture]
+>
+> {summary}
+>
+> ## Want to play it before it goes live?
+>
+> A new synth family goes live every few days. Join the waitlist and we'll email you when this one
+> does. People invited from the list get an account, and an account plays every synth, this one
+> included.
+>
+> [the waitlist form, §15, with this synth chosen as the next synth]
+>
+> [Play a synth that's live now](/synths)
+
+Without a form (no waitlist config), the section is replaced by "A new synth family goes live every
+few days." as today.
+
+---
+
+## 9. Guest prompts
+
+A guest on a live synth sees the Save and Share buttons and the tutor panel where they always are.
+Using one shows a prompt in place of what it would do. Each prompt links to the waitlist and to
+sign-in, for people already invited.
+
+**Save**
+
+> Saving a patch needs an account. Accounts are by invitation while the site is in preview.
+>
+> **[Join the waitlist]** · Already invited? [Sign in]
+>
+> The panel is kept in this browser in the meantime.
+
+**Share**
+
+> Sharing a patch needs an account. Accounts are by invitation while the site is in preview.
+>
+> **[Join the waitlist]** · Already invited? [Sign in]
+
+**The tutor** (the panel's body, under its "AI tutor" heading, in place of the signed-out line in §5)
+
+> The tutor explains the patch on the panel, suggests changes you can apply and undo, and designs new
+> patches with a lesson. It needs an account, and accounts are by invitation while the site is in
+> preview.
+>
+> **[Join the waitlist]** · Already invited? [Sign in]
+
+**Notes for the build.**
+
+- "The panel is kept in this browser" is true only while the panel store keeps a guest's panel
+  across reloads, as it does today. Drop the line if that changes.
+- **Join the waitlist** opens the form where the guest is (§16), with the synth on the panel chosen
+  as the next synth. Failing that, it goes to the home page's `#waitlist`.
+
+---
+
+## 10. About, for the preview — `/about`
+
+§2 holds, with these changes.
+
+**Removed:** the "Two ways a panel can look" section (owner, 2026-12-07). The neutral and faithful
+designs are unchanged in the app. The notice's line "Where a panel shows a maker's marks, it is
+because that maker has agreed to it" stays, because it is the legal statement.
+
+**Meta description:** What Know Your Synth is, who it's for, and what's coming. Independent, and not
+affiliated with any synth maker.
+
+After the introduction and the owner's origin story, before "How the panels are made":
+
+> ## The preview
+>
+> Know Your Synth is open as a preview while we get it ready for launch. A few synths are live, and a
+> new synth family goes live every few days, once its lessons and notes have been checked against
+> its manual. Everything else is open to everyone: patterns and the sequencer, Sound Design Intro
+> and the databank.
+>
+> Accounts are by invitation from the [waitlist](/#waitlist) for now. An account saves your patches
+> and your progress, lets you share them, and lets you ask the tutor. It also plays every synth,
+> including the ones not live yet.
+>
+> ## What's coming
+>
+> - **More synths.** The rest of the catalogue goes live a family at a time. [Contact](/contact) us
+>   about a synth that isn't listed at all.
+> - **Accounts for everyone**, with [plans and prices](/pricing) announced when they open.
+> - **Apps for iOS and Android.** [Apps](/apps) has the details.
+
+"Who makes it" gains a line, from the social channels list:
+
+> Follow along on {channels}. New synths are announced there as they go live.
+
+`{channels}` is every channel with a URL, by name, each a link ("Instagram, YouTube and Bluesky").
+With none, the line is left out.
+
+---
+
+## 11. Contact, for the preview — `/contact`
+
+Replaces §3's intro and adds a card to the side column. The form's card and the makers' card stay.
+
+**Meta description:** Report a mistake, ask about a synth, or tell us something. We read everything.
+
+> # Get in touch
+>
+> Found a control that doesn't do what it does on the hardware, a wrong fact in the databank, or a
+> lesson that loses you halfway? Tell us here. We read everything, though we can't always reply.
+>
+> If you want a synth that's marked Coming soon, [join the waitlist](/#waitlist) and choose it there.
+> We use those answers to decide what goes live next. If the synth you want isn't listed at all,
+> tell us here.
+>
+> To report a published patch, use **Report** on its page. It reaches us faster.
+
+Side column:
+
+> **Email**
+> _[OWNER: the contact address]_
+>
+> **Follow along**
+> New synths are announced here as they go live.
+> {one line per channel with a URL: its name, linking to it}
+>
+> **Makers and rights holders**
+> (§3, unchanged)
+
+With no channel URLs, the **Follow along** card is left out.
+
+---
+
+## 12. Pricing — `/pricing`
+
+Owner ruling (2026-12-05): free to try during the preview, plans and prices announced when accounts
+open, the waitlist hears first. No numbers. t-398 builds it.
+
+**Meta title:** Pricing
+**Meta description:** Know Your Synth is free to try during the preview. Plans and prices will be
+announced when accounts open.
+
+> # Pricing
+>
+> Know Your Synth is free to try while the site is in preview. Play the live synths, work through
+> their patches, and use the patterns, the sequencer, Sound Design Intro and the databank. You don't
+> need an account and there's nothing to pay.
+>
+> ## When accounts open
+>
+> Plans and prices will be announced when accounts open to everyone. People on the waitlist hear
+> first.
+>
+> [the waitlist form, §15]
+>
+> Questions about pricing? [Get in touch](/contact).
+
+---
+
+## 13. Apps — `/apps`
+
+Owner ruling (2026-12-05): iOS and Android apps are coming, with the waitlist form. Nothing to
+download yet. t-398 builds it.
+
+**Meta title:** Apps
+**Meta description:** Know Your Synth apps for iOS and Android are on the way. Join the waitlist to
+hear when they're out.
+
+> # Apps
+>
+> Know Your Synth apps for iOS and Android are on the way. There's nothing to download yet.
+>
+> Until then, the site works in your browser. Playing a full panel needs a computer, or a tablet held
+> sideways. On a phone you can read about the synths and look things up in the databank.
+>
+> ## Hear when they're out
+>
+> Join the waitlist and we'll email you when the apps are ready.
+>
+> [the waitlist form, §15]
+
+---
+
+## 14. Questions, for the preview
+
+The home page's questions while try-me is on, in place of §1's. Two are new, two are changed and
+three are §1's as they stand.
+
+> **Do I need an account?**
+> No. You can play the live synths, work through their patches and use the rest of the site without
+> one. Your panel is kept in your browser. An account saves your patches and your progress, lets you
+> share them and lets you ask the tutor. Accounts are by invitation from the [waitlist](#waitlist)
+> for now.
+>
+> **What is the waitlist for?**
+> It's how accounts open. Invitations go out from the list in small groups. People on the list also
+> hear first when a new synth goes live, and when plans and prices are announced. You can leave the
+> list at any time from the link in our emails.
+>
+> **Why are some synths marked Coming soon?**
+> Each synth goes live once its lessons and notes have been checked against its manual, and a new
+> synth family goes live every few days. Tell us which one you want next when you join the
+> waitlist.
+>
+> **Is it free?**
+> It's free to try while the site is in preview. [Pricing](/pricing) says what happens when accounts
+> open.
+>
+> **Do I need the hardware?** (§1, unchanged)
+>
+> **Does it work on a phone?**
+> You can read and look things up on a phone. Playing a full panel needs a computer, or a tablet
+> held sideways. [Apps](/apps) for iOS and Android are on the way.
+>
+> **Does it sound exactly like the hardware?** (§1, unchanged)
+>
+> **Is it made by the synth makers?** (§1, unchanged)
+
+"From the link in our emails" holds only if every waitlist email carries the leave link. Check that
+when t-404 sets the waitlist up, and change the answer if it doesn't.
+
+---
+
+## 15. The waitlist form
+
+One form, used on the home page, a Coming Soon synth's page, Pricing, Apps and the guest prompts.
+The fields go in `lib/app/waitlist-config.ts` and the words in the form's `copy` prop
+(`.context/waitlist/overview.md`). t-404 builds it.
+
+| Part                     | Text                                                                                                                                     |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Email                    | Email (Sunrise's default)                                                                                                                |
+| Name                     | Name (optional) (Sunrise's default)                                                                                                      |
+| Next synth (select)      | **Which synth do you want to play next?** Choices: every Coming Soon synth, "{maker} {name}", in catalogue order                         |
+| Its placeholder          | Choose a synth                                                                                                                           |
+| Its no-answer item       | No preference                                                                                                                            |
+| Owned synths (text)      | **Which synths do you own?**                                                                                                             |
+| Its placeholder          | Any make and model, or none yet                                                                                                          |
+| Consent line (over Join) | We'll email you to confirm your address, then about invitations, new synths and the apps. You can leave at any time. [Privacy](/privacy) |
+| Button                   | Join the waitlist                                                                                                                        |
+| While sending            | Joining…                                                                                                                                 |
+| Thank-you heading        | Check your email                                                                                                                         |
+| Thank-you line           | If you're new to the list, we've sent a link to confirm your address. Follow along on {channels} to see new synths as they go live.      |
+| List closed              | The waitlist isn't taking new names right now. Follow along on {channels} to hear when it opens again.                                   |
+| Failed join              | Something went wrong. Please try again in a moment. (Sunrise's default)                                                                  |
+
+**Notes for t-404.**
+
+- Both questions are optional. A join with neither answer is still a join.
+- **The thank-you line is the same for everyone.** The join answers a repeat, a confirmed address
+  and a new one alike (the waitlist's join rules), so it can't say "we've sent you a link". It says
+  "if you're new to the list".
+- `{channels}` is as in §10. With none, the thank-you line ends at "…confirm your address." and the
+  closed line at "…right now."
+- The consent line covers news about new synths and the apps, as the owner ruled. The privacy
+  policy has to say the same before the form goes live. `consentVersion` names that policy's
+  version.
+- The Coming Soon choices come from the catalogue scope, so a synth that goes live drops out of the
+  list. A synth's own page and the guest prompts choose it ahead of time.
+
+---
+
+## 16. Page design notes for the preview pages
+
+These follow §6 and `frame.md`. The preview adds pages, in the same look.
+
+- **The panel is still the image.** On the home page the hero shows the chosen synth's panel, drawn
+  by the app, and changes when the dropdown does. A Coming Soon synth shows its panel picture the
+  same way, without dimming or a "locked" overlay: it is a real instrument that isn't live yet.
+- **The dropdown reads like a selector on a front panel.** Its label in `kys-label`, the synth's
+  name in Instrument Sans, the year in JetBrains Mono. "Coming soon" is a `kys-label` tag on the
+  right of a Coming Soon entry, in `--kys-muted`. No colour badge.
+- **The patch list is a rack, like the synth list.** One line per patch: name, then its category
+  in `kys-label`. The chosen line is marked with the accent on its left edge. No cards and no
+  thumbnails.
+- **The waitlist form sits on a `--kys-surface` panel**, the width of the text column, with the
+  labels in `kys-label` like legends on a faceplate. Its button is the page's one primary action on
+  Pricing, Apps and a Coming Soon page. On the home page the primary action stays **Play this
+  patch**, and the form's button uses the secondary style.
+- **Pricing has no price table.** No tier cards, no greyed-out prices, no "$—". It is a short text
+  column at About's width, with the form.
+- **Apps has no device mockups and no store badges.** The page shows nothing that suggests the apps
+  are out.
+  The App Store and Google Play badges come with their owners' rules, and wait until the apps are
+  listed. A panel drawn by the app can be the page's one image.
+- **Guest prompts open where the guest is.** Save and Share show a popover anchored to the button,
+  and the tutor shows its prompt in the panel's body. The form opens in a dialog over the page, so
+  the guest doesn't lose the panel. Escape closes it and returns focus to the button.
+- **Social channels are named in text.** No platform logos, in the same spirit as the
+  rule against makers' marks. The footer, Contact, About and the thank-you line all read the one
+  list.
+
+---
+
 ## Found while writing
 
 - **A stale shared limit.** `data/notes/shared.json`'s last limit, "MIDI needs its own page", says
   "Claude's artifact viewer does not pass MIDI permission through", which was true of the prototype
   and isn't of the app. Every synth's "What is not modelled" list shows it. Not this task's to fix:
   it is catalogue content, and a seed change.
+- **"Sound" is now "patch" in the app.** §1–§5 say "sound" for a library entry. The pages t-63
+  built say "patch", and so do §7–§16. The house style's list of words still says **sound**, and
+  needs the owner's word to change.
