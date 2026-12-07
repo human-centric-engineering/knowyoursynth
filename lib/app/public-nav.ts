@@ -14,6 +14,9 @@
  * Auto-wired: `components/layouts/public-nav.tsx` reads `publicNavItems`;
  * `public-footer.tsx` reads `footerNavItems` and `footerLegalItems`. The
  * `next/link` / active-state glue stays in those platform components.
+ * (Know Your Synth: the `(public)` layout renders
+ * `components/app/shell/site-footer.tsx` instead, which reads the two footer
+ * lists the same way; `PanelFooter` reads `footerLegalItems`.)
  *
  * Not overridable: the footer's **Cookie Preferences** control is always
  * rendered by the platform regardless of `footerLegalItems` — this seam governs

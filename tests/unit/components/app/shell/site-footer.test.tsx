@@ -27,6 +27,8 @@ vi.mock('@/lib/app/footer', () => ({ footerCopyright: NOTICE }));
 
 afterEach(() => {
   openPreferences.mockClear();
+  vi.doUnmock('@/lib/app/public-nav');
+  vi.resetModules();
 });
 
 describe('SiteFooter', () => {
@@ -70,7 +72,6 @@ describe('SiteFooter', () => {
     const site = within(screen.getByRole('navigation', { name: BRAND.name }));
     expect(site.getByRole('link', { name: 'Pricing' })).toHaveAttribute('href', '/pricing');
     expect(site.queryByRole('link', { name: 'Home' })).not.toBeInTheDocument();
-    vi.doUnmock('@/lib/app/public-nav');
   });
 
   it('shows the not-affiliated notice from the footer seam', () => {

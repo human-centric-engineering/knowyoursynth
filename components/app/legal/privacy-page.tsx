@@ -310,7 +310,8 @@ export default function PrivacyPolicyPage() {
           report you filed, a synth you suggested, and the record of what each tutor turn cost are
           kept but no longer say who they came from. Contact messages go too, unless you never
           confirmed your email address (see <em>How long we keep it</em>). Nobody you report is ever
-          told who reported them.
+          told who reported them. If you run the site, the settings you created as an administrator
+          belong to the site, so they stay.
         </p>
         <p>
           <strong>Correct it.</strong> You can change your name, email address, username, links and
