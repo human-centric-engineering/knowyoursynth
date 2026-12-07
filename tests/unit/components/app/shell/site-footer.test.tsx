@@ -11,7 +11,6 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 
 import { SiteFooter } from '@/components/app/shell/site-footer';
-import { footerCopyright } from '@/lib/app/footer';
 import { BRAND } from '@/lib/brand';
 
 const openPreferences = vi.fn();
@@ -19,6 +18,12 @@ const openPreferences = vi.fn();
 vi.mock('@/lib/consent', () => ({
   useConsent: () => ({ openPreferences }),
 }));
+
+// The notice is the footer seam's; pinned here so the test measures the footer, not the seam's current words.
+const { NOTICE } = vi.hoisted(() => ({
+  NOTICE: 'Independent. Not affiliated with any synth maker.',
+}));
+vi.mock('@/lib/app/footer', () => ({ footerCopyright: NOTICE }));
 
 afterEach(() => {
   openPreferences.mockClear();
@@ -56,8 +61,7 @@ describe('SiteFooter', () => {
 
   it('shows the not-affiliated notice from the footer seam', () => {
     render(<SiteFooter />);
-    expect(typeof footerCopyright).toBe('string');
-    expect(screen.getByText(String(footerCopyright))).toBeInTheDocument();
+    expect(screen.getByText(NOTICE)).toBeInTheDocument();
   });
 
   it('renders the language switch it is given, and nothing in its place without one', () => {
