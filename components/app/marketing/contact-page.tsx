@@ -1,21 +1,26 @@
 import '@/components/app/marketing/faces';
 
 import type { Metadata } from 'next';
+import Link from 'next/link';
 
 import { OwnerField } from '@/components/app/legal/owner-field';
+import { channelsWithUrl, socialChannels } from '@/components/app/marketing/social';
 import { ContactForm } from '@/components/forms/contact-form';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { BRAND } from '@/lib/brand';
 
 /**
- * `/contact` (`f-front-door` t-63, `.context/app/planning/site-copy.md` §3). Only the copy is the app's: the form is
+ * `/contact` (`f-front-door` t-63, `.context/app/planning/site-copy.md` §3; the preview's words are §11,
+ * `f-prelaunch-site` t-398). Only the copy is the app's: the form is
  * Sunrise's `<ContactForm>`, unchanged, posting to `/api/v1/contact` with its validation, honeypot, rate limit and
  * admin notification. The route file is a one-line shim re-exporting this module (CUSTOMIZATION.md §6).
  *
- * No response-time promise and no GitHub card: neither is a commitment the app has made.
+ * No response-time promise and no GitHub card: neither is a commitment the app has made. The **Follow along** card lists
+ * the social channels that have a URL, and is left out when none has.
  */
 
-const description = 'Report a mistake, ask for a synth, or tell us something. We read everything.';
+const description =
+  'Report a mistake, ask about a synth, or tell us something. We read everything.';
 
 export const metadata: Metadata = {
   title: 'Contact',
@@ -24,7 +29,10 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: `Contact - ${BRAND.name}`, description },
 };
 
+const textLink = 'text-(--kys-accent) underline-offset-4 hover:underline';
+
 export default function ContactPage() {
+  const channels = channelsWithUrl(socialChannels);
   return (
     <div className="kys-frame mx-auto w-full max-w-[1040px] px-4 py-12 text-(--kys-text) sm:px-6 md:py-16">
       <header className="max-w-[42rem]">
@@ -33,8 +41,16 @@ export default function ContactPage() {
         <div className="mt-4 space-y-3 text-[16px] leading-relaxed text-(--kys-muted)">
           <p>
             Found a control that doesn&apos;t do what it does on the hardware, a wrong fact in the
-            databank, or a lesson that loses you halfway? Want a synth added? Tell us here. We read
-            everything, though we can&apos;t always reply.
+            databank, or a lesson that loses you halfway? Tell us here. We read everything, though
+            we can&apos;t always reply.
+          </p>
+          <p>
+            If you want a synth that&apos;s marked Coming soon,{' '}
+            <Link href="/#waitlist" className={textLink}>
+              join the waitlist
+            </Link>{' '}
+            and choose it there. We use those answers to decide what goes live next. If the synth
+            you want isn&apos;t listed at all, tell us here.
           </p>
           <p>
             To report a published patch, use <strong className="text-(--kys-text)">Report</strong>{' '}
@@ -63,6 +79,23 @@ export default function ContactPage() {
               <OwnerField>the contact address</OwnerField>
             </p>
           </section>
+          {channels.length > 0 && (
+            <section>
+              <h2 className="kys-label text-(--kys-muted)">Follow along</h2>
+              <p className="mt-2 text-[15px] leading-relaxed text-(--kys-muted)">
+                New synths are announced here as they go live.
+              </p>
+              <ul className="mt-2 space-y-1 text-[15px]">
+                {channels.map(({ channel, url }) => (
+                  <li key={channel}>
+                    <a href={url} className={textLink} rel="me noopener">
+                      {channel}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
           <section>
             <h2 className="kys-label text-(--kys-muted)">Makers and rights holders</h2>
             <p className="mt-2 text-[15px] leading-relaxed text-(--kys-muted)">

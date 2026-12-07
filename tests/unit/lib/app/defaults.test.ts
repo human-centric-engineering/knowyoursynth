@@ -399,17 +399,25 @@ const SEAM_DEFAULTS: SeamDefault[] = [
   {
     seam: 'lib/app/public-nav.ts',
     risk: 'a stray non-null list would silently REPLACE the marketing nav',
-    // Know Your Synth fills the header list: pinned to its five links, so a stray change still fails. The footers
-    // stay null.
+    // Know Your Synth fills the header list and the footer's link list: pinned to their links, so a stray change
+    // still fails. The legal list stays null.
     assert: () => {
       expect(publicNavItems?.map(({ href, label }) => ({ href, label }))).toEqual([
         { href: '/', label: 'Home' },
         { href: '/explore', label: 'Explore' },
         { href: '/sound-design-intro', label: 'Sound Design Intro' },
+        { href: '/pricing', label: 'Pricing' },
+        { href: '/apps', label: 'Apps' },
         { href: '/about', label: 'About' },
         { href: '/contact', label: 'Contact' },
       ]);
-      expect(footerNavItems).toBeNull();
+      expect(footerNavItems).toEqual([
+        { href: '/', label: 'Home' },
+        { href: '/pricing', label: 'Pricing' },
+        { href: '/apps', label: 'Apps' },
+        { href: '/about', label: 'About' },
+        { href: '/contact', label: 'Contact' },
+      ]);
       expect(footerLegalItems).toBeNull();
     },
   },

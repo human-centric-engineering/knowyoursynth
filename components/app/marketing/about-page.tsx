@@ -4,11 +4,14 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { OwnerField } from '@/components/app/legal/owner-field';
+import { ChannelLinks } from '@/components/app/marketing/channel-links';
+import { channelsWithUrl, socialChannels } from '@/components/app/marketing/social';
 import { BRAND } from '@/lib/brand';
 
 /**
  * `/about`: who makes the app, how the panels are modelled, and the not-affiliated notice in full (`f-front-door` t-63,
- * `.context/app/planning/site-copy.md` §2). The footer carries the one-line version (`lib/app/footer.ts`). The route
+ * `.context/app/planning/site-copy.md` §2). The preview's changes are §10 (`f-prelaunch-site` t-398): the preview and
+ * what's coming after the introduction, no "Two ways a panel can look", and the social channels under "Who makes it". The footer carries the one-line version (`lib/app/footer.ts`). The route
  * file is a one-line shim re-exporting this module (CUSTOMIZATION.md §6).
  *
  * The maker list in the notice is every company a listed synth names as its maker or in its heritage line. It is a
@@ -16,7 +19,7 @@ import { BRAND } from '@/lib/brand';
  * ("including").
  */
 
-const description = `Who makes ${BRAND.name}, how the panels are modelled, and what they don't model. Independent, and not affiliated with any synth maker.`;
+const description = `What ${BRAND.name} is, who it's for, and what's coming. Independent, and not affiliated with any synth maker.`;
 
 export const metadata: Metadata = {
   title: 'About',
@@ -39,6 +42,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 }
 
 export default function AboutPage() {
+  const channels = channelsWithUrl(socialChannels);
   return (
     <article className="kys-frame mx-auto w-full max-w-[720px] px-4 py-12 text-(--kys-text) sm:px-6 md:py-16">
       <header className="border-b border-(--kys-line) pb-6">
@@ -59,6 +63,50 @@ export default function AboutPage() {
           </p>
         </div>
       </header>
+
+      <Section title="The preview">
+        <p>
+          {BRAND.name} is open as a preview while we get it ready for launch. A few synths are live,
+          and a new synth family goes live every few days, once its lessons and notes have been
+          checked against its manual. Everything else is open to everyone: patterns and the
+          sequencer, Sound Design Intro and the databank.
+        </p>
+        <p>
+          Accounts are by invitation from the{' '}
+          <Link href="/#waitlist" className={textLink}>
+            waitlist
+          </Link>{' '}
+          for now. An account saves your patches and your progress, lets you share them, and lets
+          you ask the tutor. It also plays every synth, including the ones not live yet.
+        </p>
+      </Section>
+
+      <Section title="What's coming">
+        <ul className="list-disc space-y-2 pl-5">
+          <li>
+            <strong className="text-(--kys-text)">More synths.</strong> The rest of the catalogue
+            goes live a family at a time.{' '}
+            <Link href="/contact" className={textLink}>
+              Contact
+            </Link>{' '}
+            us about a synth that isn&apos;t listed at all.
+          </li>
+          <li>
+            <strong className="text-(--kys-text)">Accounts for everyone</strong>, with{' '}
+            <Link href="/pricing" className={textLink}>
+              plans and prices
+            </Link>{' '}
+            announced when they open.
+          </li>
+          <li>
+            <strong className="text-(--kys-text)">Apps for iOS and Android.</strong>{' '}
+            <Link href="/apps" className={textLink}>
+              Apps
+            </Link>{' '}
+            has the details.
+          </li>
+        </ul>
+      </Section>
 
       <Section title="How the panels are made">
         <p>
@@ -81,17 +129,6 @@ export default function AboutPage() {
         <p>
           The descriptions, lessons and notes are written for this app, in our own words. We
           don&apos;t copy manuals.
-        </p>
-      </Section>
-
-      <Section title="Two ways a panel can look">
-        <p>
-          Each panel has the same layout, controls, colours and lettering as the hardware. By
-          default it leaves out the maker&apos;s logos, wordmarks and model badges: the{' '}
-          <strong className="text-(--kys-text)">neutral</strong> design. A synth whose maker has
-          agreed to it can show its <strong className="text-(--kys-text)">faithful</strong> design,
-          with those marks in place. The patches and lessons are the same on both. The app&apos;s
-          text names every synth either way, so you know which instrument you are learning.
         </p>
       </Section>
 
@@ -151,6 +188,12 @@ export default function AboutPage() {
           </Link>
           .
         </p>
+        {channels.length > 0 && (
+          <p>
+            Follow along on <ChannelLinks channels={channels} className={textLink} />. New synths
+            are announced there as they go live.
+          </p>
+        )}
       </Section>
     </article>
   );

@@ -3,15 +3,24 @@
 /**
  * `SiteFooter` (`f-ui-tweaks` t-410): the marketing pages' footer in place of Sunrise's `PublicFooter`. A fork that
  * supplies its own footer has to keep a working Cookie Preferences control, so that is checked first. Then the
- * columns, the notice from `lib/app/footer.ts`, the language switch slot, and the studio credit at the bottom.
+ * columns, the notice from `lib/app/footer.ts`, the social channels that have a URL (`f-prelaunch-site` t-398), the
+ * language switch slot, and the studio credit at the bottom.
  *
  * @see components/app/shell/site-footer.tsx
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 
+import type { SocialChannel } from '@/components/app/marketing/social';
 import { SiteFooter } from '@/components/app/shell/site-footer';
 import { BRAND } from '@/lib/brand';
+
+// The social list, set per case: the footer shows only the channels with a URL.
+const { channels } = vi.hoisted(() => ({ channels: [] as SocialChannel[] }));
+vi.mock('@/components/app/marketing/social', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/components/app/marketing/social')>()),
+  socialChannels: channels,
+}));
 
 const openPreferences = vi.fn();
 
@@ -26,6 +35,7 @@ const { NOTICE } = vi.hoisted(() => ({
 vi.mock('@/lib/app/footer', () => ({ footerCopyright: NOTICE }));
 
 afterEach(() => {
+  channels.length = 0;
   openPreferences.mockClear();
   vi.doUnmock('@/lib/app/public-nav');
   vi.resetModules();
@@ -53,6 +63,8 @@ describe('SiteFooter', () => {
 
     const site = within(screen.getByRole('navigation', { name: BRAND.name }));
     expect(site.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
+    expect(site.getByRole('link', { name: 'Pricing' })).toHaveAttribute('href', '/pricing');
+    expect(site.getByRole('link', { name: 'Apps' })).toHaveAttribute('href', '/apps');
     expect(site.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/about');
     expect(site.getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '/contact');
 
@@ -64,14 +76,34 @@ describe('SiteFooter', () => {
   it('takes the site column from the footerNavItems seam when it is set', async () => {
     vi.resetModules();
     vi.doMock('@/lib/app/public-nav', () => ({
-      footerNavItems: [{ href: '/pricing', label: 'Pricing' }],
+      footerNavItems: [{ href: '/docs', label: 'Docs' }],
       footerLegalItems: null,
     }));
     const { SiteFooter: Overridden } = await import('@/components/app/shell/site-footer');
     render(<Overridden />);
     const site = within(screen.getByRole('navigation', { name: BRAND.name }));
-    expect(site.getByRole('link', { name: 'Pricing' })).toHaveAttribute('href', '/pricing');
+    expect(site.getByRole('link', { name: 'Docs' })).toHaveAttribute('href', '/docs');
     expect(site.queryByRole('link', { name: 'Home' })).not.toBeInTheDocument();
+  });
+
+  it('lists the channels with a URL under "Follow along", and leaves out one without', () => {
+    channels.push(
+      { channel: 'Instagram', url: null },
+      { channel: 'YouTube', url: 'https://youtube.example/kys' }
+    );
+    render(<SiteFooter />);
+    const follow = within(screen.getByRole('navigation', { name: 'Follow along' }));
+    expect(follow.getByRole('link', { name: 'YouTube' })).toHaveAttribute(
+      'href',
+      'https://youtube.example/kys'
+    );
+    expect(follow.queryByText('Instagram')).toBeNull();
+  });
+
+  it('leaves the "Follow along" column out when no channel has a URL', () => {
+    channels.push({ channel: 'Instagram', url: null });
+    render(<SiteFooter />);
+    expect(screen.queryByRole('navigation', { name: 'Follow along' })).toBeNull();
   });
 
   it('shows the not-affiliated notice from the footer seam', () => {

@@ -10,6 +10,7 @@ import '@fontsource/instrument-sans/latin-400.css';
 import '@fontsource/instrument-sans/latin-600.css';
 import '@fontsource/michroma/latin-400.css';
 import '@/components/app/shell/panel-frame.css';
+import { channelsWithUrl, socialChannels } from '@/components/app/marketing/social';
 import { defaultNavLabelKey } from '@/components/layouts/default-nav-label';
 import { footerLegalItems, footerNavItems } from '@/lib/app/public-nav';
 import { BRAND } from '@/lib/brand';
@@ -23,7 +24,8 @@ import { DEFAULT_FOOTER_LEGAL, DEFAULT_FOOTER_NAV } from '@/lib/public-nav/types
  *
  * The name and the not-affiliated notice (`lib/app/footer.ts`) on the left, the language switch under them, then the
  * links in labelled columns. **Cookie Preferences** stays in the legal column: a fork that supplies its own footer has
- * to render a real one. Under it all, centred, the studio credit.
+ * to render a real one. Then **Follow along**, the social channels that have a URL (`f-prelaunch-site` t-398), left out
+ * when none has. Under it all, centred, the studio credit.
  */
 
 const STUDIO = { name: 'HCE Studio', href: 'https://hce.studio' };
@@ -71,6 +73,7 @@ export function SiteFooter({ languageSwitch }: SiteFooterProps = {}) {
   const t = useTranslations('layout');
   const { openPreferences } = useConsent();
   const notice = resolveFooterCopyright(new Date().getFullYear(), BRAND.legalName);
+  const channels = channelsWithUrl(socialChannels);
   const labelFor = (href: string, label: string, isDefault: boolean): string => {
     const key = isDefault ? defaultNavLabelKey(href) : null;
     return key ? t(`nav.${key}`) : label;
@@ -91,7 +94,9 @@ export function SiteFooter({ languageSwitch }: SiteFooterProps = {}) {
             {languageSwitch && <div className="mt-5 w-fit">{languageSwitch}</div>}
           </div>
 
-          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 md:col-span-3">
+          <div
+            className={`grid grid-cols-2 gap-10 md:col-span-3 ${channels.length > 0 ? 'sm:grid-cols-4' : 'sm:grid-cols-3'}`}
+          >
             <Column id="footer-app" title="Play and learn">
               {appLinks.map((link) => (
                 <li key={link.href}>
@@ -124,6 +129,17 @@ export function SiteFooter({ languageSwitch }: SiteFooterProps = {}) {
                 </button>
               </li>
             </Column>
+            {channels.length > 0 && (
+              <Column id="footer-follow" title="Follow along">
+                {channels.map(({ channel, url }) => (
+                  <li key={channel}>
+                    <a href={url} className={linkClass} rel="me noopener">
+                      {channel}
+                    </a>
+                  </li>
+                ))}
+              </Column>
+            )}
           </div>
         </div>
 
