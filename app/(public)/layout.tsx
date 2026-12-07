@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import { getLocale } from 'next-intl/server';
 import { AppHeader } from '@/components/layouts/app-header';
 import { PublicNav } from '@/components/layouts/public-nav';
-import { PublicFooter } from '@/components/layouts/public-footer';
+// FORK: Know Your Synth's own footer in place of `PublicFooter` (f-ui-tweaks t-410, divergence row 20).
+import { SiteFooter } from '@/components/app/shell/site-footer';
 import { MaintenanceWrapper } from '@/components/maintenance-wrapper';
 import { LanguageSwitch } from '@/components/layouts/language-switch';
 import { BRAND } from '@/lib/brand';
@@ -71,7 +72,7 @@ export default async function PublicLayout({
       <div className="bg-background flex min-h-screen flex-col">
         <AppHeader logoHref="/" navigation={<PublicNav />} />
         <main className="flex-1">{children}</main>
-        <PublicFooter languageSwitch={languageSwitch} />
+        <SiteFooter languageSwitch={languageSwitch} />
       </div>
     </MaintenanceWrapper>
   );

@@ -32,8 +32,9 @@ vi.mock('@/components/maintenance-wrapper', () => ({
 }));
 vi.mock('@/components/layouts/app-header', () => ({ AppHeader: () => null }));
 vi.mock('@/components/layouts/public-nav', () => ({ PublicNav: () => null }));
-vi.mock('@/components/layouts/public-footer', () => ({
-  PublicFooter: ({ languageSwitch }: { languageSwitch?: ReactNode }) => (
+// FORK: the layout renders Know Your Synth's `SiteFooter` in place of `PublicFooter` (t-410, divergence row 20).
+vi.mock('@/components/app/shell/site-footer', () => ({
+  SiteFooter: ({ languageSwitch }: { languageSwitch?: ReactNode }) => (
     <footer>{languageSwitch}</footer>
   ),
 }));
