@@ -311,7 +311,7 @@ export default function PrivacyPolicyPage() {
           kept but no longer say who they came from. Contact messages go too, unless you never
           confirmed your email address (see <em>How long we keep it</em>). Nobody you report is ever
           told who reported them. If you run the site, the settings you created as an administrator
-          belong to the site, so they stay.
+          belong to the site, so they stay. Your download lists each one.
         </p>
         <p>
           <strong>Correct it.</strong> You can change your name, email address, username, links and

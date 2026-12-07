@@ -49,13 +49,14 @@ const linkClass = 'text-(--kys-muted) transition-colors hover:text-(--kys-text)'
 function Column({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <nav aria-labelledby={id}>
-      {/* The faceplate-legend style of `.kys-label` (synth.css), set here so the footer doesn't load that sheet. */}
-      <h2
+      {/* A label, not a heading, so the page's outline ends with its own sections. The faceplate-legend style of
+          `.kys-label` (synth.css), set here so the footer doesn't load that sheet. */}
+      <p
         id={id}
         className="font-['Barlow_Semi_Condensed',Arial,sans-serif] text-[12px] font-semibold tracking-[0.09em] text-(--kys-faint) uppercase"
       >
         {title}
-      </h2>
+      </p>
       <ul className="mt-3 space-y-2 text-[14px]">{children}</ul>
     </nav>
   );
