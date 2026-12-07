@@ -7,8 +7,12 @@
  *
  * @see components/app/marketing/apps-page.tsx
  */
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
+
+// Whether the app has a waitlist, set per case: with none, the form renders nothing, so its prompts are left out.
+const { waitlist } = vi.hoisted(() => ({ waitlist: { on: true } }));
+vi.mock('@/lib/waitlist/config', () => ({ isWaitlistEnabled: () => waitlist.on }));
 
 vi.mock('@/components/app/marketing/site-waitlist', () => ({
   SiteWaitlist: () => <form aria-label="Waitlist" />,
@@ -16,6 +20,10 @@ vi.mock('@/components/app/marketing/site-waitlist', () => ({
 
 import AppsRoute, { metadata as routeMetadata } from '@/app/(public)/apps/page';
 import AppsPage, { metadata } from '@/components/app/marketing/apps-page';
+
+afterEach(() => {
+  waitlist.on = true;
+});
 
 describe('apps page', () => {
   it('is what the route file serves, metadata and all', () => {
@@ -41,6 +49,23 @@ describe('apps page', () => {
     const section = screen.getByRole('heading', { level: 2, name: "Hear when they're out" })
       .parentElement as HTMLElement;
     expect(section.querySelector('form[aria-label="Waitlist"]')).not.toBeNull();
+  });
+
+  it('leaves out the waitlist section while the app has none', () => {
+    waitlist.on = false;
+    const { container } = render(<AppsPage />);
+    expect(screen.getByText(/the site works in your browser/)).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: "Hear when they're out" })).toBeNull();
+    expect(container.textContent).not.toMatch(/waitlist/i);
+    expect(container.querySelector('form')).toBeNull();
+  });
+
+  it("drops the description's waitlist line while the app has none", async () => {
+    // The description is built when the module loads, so load it again with the waitlist off.
+    waitlist.on = false;
+    vi.resetModules();
+    const fresh = await import('@/components/app/marketing/apps-page');
+    expect(fresh.metadata.description).toBe('Sunrise apps for iOS and Android are on the way.');
   });
 
   it('links to no app store', () => {

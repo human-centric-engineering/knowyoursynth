@@ -7,6 +7,7 @@ import { OwnerField } from '@/components/app/legal/owner-field';
 import { ChannelLinks } from '@/components/app/marketing/channel-links';
 import { channelsWithUrl, socialChannels } from '@/components/app/marketing/social';
 import { BRAND } from '@/lib/brand';
+import { isWaitlistEnabled } from '@/lib/waitlist/config';
 
 /**
  * `/about`: who makes the app, how the panels are modelled, and the not-affiliated notice in full (`f-front-door` t-63,
@@ -73,9 +74,14 @@ export default function AboutPage() {
         </p>
         <p>
           Accounts are by invitation from the{' '}
-          <Link href="/#waitlist" className={textLink}>
-            waitlist
-          </Link>{' '}
+          {/* The home page's form is there only once the app has a waitlist (t-404). */}
+          {isWaitlistEnabled() ? (
+            <Link href="/#waitlist" className={textLink}>
+              waitlist
+            </Link>
+          ) : (
+            'waitlist'
+          )}{' '}
           for now. An account saves your patches and your progress, lets you share them, and lets
           you ask the tutor. It also plays every synth, including the ones not live yet.
         </p>

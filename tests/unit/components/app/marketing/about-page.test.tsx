@@ -14,6 +14,10 @@ import type { SocialChannel } from '@/components/app/marketing/social';
 
 // The social list, set per case: the page shows only the channels with a URL.
 const { channels } = vi.hoisted(() => ({ channels: [] as SocialChannel[] }));
+// Whether the app has a waitlist, set per case: with none, the form renders nothing, so its prompts are left out.
+const { waitlist } = vi.hoisted(() => ({ waitlist: { on: true } }));
+vi.mock('@/lib/waitlist/config', () => ({ isWaitlistEnabled: () => waitlist.on }));
+
 vi.mock('@/components/app/marketing/social', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/components/app/marketing/social')>()),
   socialChannels: channels,
@@ -24,6 +28,7 @@ import AboutPage, { metadata } from '@/components/app/marketing/about-page';
 
 afterEach(() => {
   channels.length = 0;
+  waitlist.on = true;
 });
 
 describe('about page', () => {
@@ -57,6 +62,15 @@ describe('about page', () => {
     // Removed for the preview (owner, 2026-12-07); the notice's line about makers' marks stays.
     expect(screen.queryByRole('heading', { name: 'Two ways a panel can look' })).toBeNull();
     expect(screen.getByText(/that maker has agreed to it/)).toBeInTheDocument();
+  });
+
+  it('names the waitlist without linking it while the app has none', () => {
+    waitlist.on = false;
+    render(<AboutPage />);
+    expect(
+      screen.getByText(/Accounts are by invitation from the waitlist for now\./)
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'waitlist' })).toBeNull();
   });
 
   it('explains the preview and links the waitlist, pricing and apps', () => {

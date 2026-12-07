@@ -8,6 +8,7 @@ import { channelsWithUrl, socialChannels } from '@/components/app/marketing/soci
 import { ContactForm } from '@/components/forms/contact-form';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { BRAND } from '@/lib/brand';
+import { isWaitlistEnabled } from '@/lib/waitlist/config';
 
 /**
  * `/contact` (`f-front-door` t-63, `.context/app/planning/site-copy.md` §3; the preview's words are §11,
@@ -46,9 +47,14 @@ export default function ContactPage() {
           </p>
           <p>
             If you want a synth that&apos;s marked Coming soon,{' '}
-            <Link href="/#waitlist" className={textLink}>
-              join the waitlist
-            </Link>{' '}
+            {/* The home page's form is there only once the app has a waitlist (t-404). */}
+            {isWaitlistEnabled() ? (
+              <Link href="/#waitlist" className={textLink}>
+                join the waitlist
+              </Link>
+            ) : (
+              'join the waitlist'
+            )}{' '}
             and choose it there. We use those answers to decide what goes live next. If the synth
             you want isn&apos;t listed at all, tell us here.
           </p>

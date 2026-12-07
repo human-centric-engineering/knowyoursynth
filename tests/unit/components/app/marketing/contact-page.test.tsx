@@ -14,6 +14,10 @@ import type { SocialChannel } from '@/components/app/marketing/social';
 
 // The social list, set per case: the page shows only the channels with a URL.
 const { channels } = vi.hoisted(() => ({ channels: [] as SocialChannel[] }));
+// Whether the app has a waitlist, set per case: with none, the form renders nothing, so its prompts are left out.
+const { waitlist } = vi.hoisted(() => ({ waitlist: { on: true } }));
+vi.mock('@/lib/waitlist/config', () => ({ isWaitlistEnabled: () => waitlist.on }));
+
 vi.mock('@/components/app/marketing/social', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/components/app/marketing/social')>()),
   socialChannels: channels,
@@ -28,6 +32,7 @@ import ContactPage, { metadata } from '@/components/app/marketing/contact-page';
 
 afterEach(() => {
   channels.length = 0;
+  waitlist.on = true;
 });
 
 describe('contact page', () => {
@@ -49,6 +54,13 @@ describe('contact page', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Get in touch' })).toBeInTheDocument();
     expect(screen.getByRole('form', { name: 'Contact form' })).toBeInTheDocument();
     expect(screen.getByText('Send a message')).toBeInTheDocument();
+  });
+
+  it('names the waitlist without linking it while the app has none', () => {
+    waitlist.on = false;
+    render(<ContactPage />);
+    expect(screen.getByText(/join the waitlist and choose it there/)).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'join the waitlist' })).toBeNull();
   });
 
   it('sends a Coming Soon synth to the waitlist and an unlisted one to the form', () => {

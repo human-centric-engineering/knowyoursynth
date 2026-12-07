@@ -7,8 +7,12 @@
  *
  * @see components/app/marketing/pricing-page.tsx
  */
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
+
+// Whether the app has a waitlist, set per case: with none, the form renders nothing, so its prompts are left out.
+const { waitlist } = vi.hoisted(() => ({ waitlist: { on: true } }));
+vi.mock('@/lib/waitlist/config', () => ({ isWaitlistEnabled: () => waitlist.on }));
 
 vi.mock('@/components/app/marketing/site-waitlist', () => ({
   SiteWaitlist: () => <form aria-label="Waitlist" />,
@@ -16,6 +20,10 @@ vi.mock('@/components/app/marketing/site-waitlist', () => ({
 
 import PricingRoute, { metadata as routeMetadata } from '@/app/(public)/pricing/page';
 import PricingPage, { metadata } from '@/components/app/marketing/pricing-page';
+
+afterEach(() => {
+  waitlist.on = true;
+});
 
 describe('pricing page', () => {
   it('is what the route file serves, metadata and all', () => {
@@ -42,6 +50,19 @@ describe('pricing page', () => {
     expect(section).toHaveTextContent('People on the waitlist hear first.');
     expect(section.querySelector('form[aria-label="Waitlist"]')).not.toBeNull();
     expect(screen.getByRole('link', { name: 'Get in touch' })).toHaveAttribute('href', '/contact');
+  });
+
+  it('leaves out the waitlist and the line about it while the app has none', () => {
+    waitlist.on = false;
+    render(<PricingPage />);
+    const section = screen.getByRole('heading', { level: 2, name: 'When accounts open' })
+      .parentElement as HTMLElement;
+    expect(section).toHaveTextContent(
+      'Plans and prices will be announced when accounts open to everyone.'
+    );
+    expect(section).not.toHaveTextContent('waitlist');
+    expect(section.querySelector('form[aria-label="Waitlist"]')).toBeNull();
+    expect(screen.getByRole('link', { name: 'Get in touch' })).toBeInTheDocument();
   });
 
   it('quotes no price', () => {

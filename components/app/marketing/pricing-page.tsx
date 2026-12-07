@@ -5,11 +5,15 @@ import Link from 'next/link';
 
 import { SiteWaitlist } from '@/components/app/marketing/site-waitlist';
 import { BRAND } from '@/lib/brand';
+import { isWaitlistEnabled } from '@/lib/waitlist/config';
 
 /**
  * `/pricing` (`f-prelaunch-site` t-398, `.context/app/planning/site-copy.md` §12). Owner ruling (2026-12-05): free to
  * try during the preview, plans and prices announced when accounts open, and the waitlist hears first. No numbers,
  * and no price table (§16). The route file is a one-line shim re-exporting this module (CUSTOMIZATION.md §6).
+ *
+ * Until the app has a waitlist (`lib/app/waitlist-config.ts`, `f-try-me` t-404) the form renders nothing, so the
+ * sentence that points at it is left out with it.
  */
 
 const description = `${BRAND.name} is free to try during the preview. Plans and prices will be announced when accounts open.`;
@@ -24,6 +28,7 @@ export const metadata: Metadata = {
 const textLink = 'text-(--kys-accent) underline-offset-4 hover:underline';
 
 export default function PricingPage() {
+  const waitlist = isWaitlistEnabled();
   return (
     <article className="kys-frame mx-auto w-full max-w-[720px] px-4 py-12 text-(--kys-text) sm:px-6 md:py-16">
       <header className="border-b border-(--kys-line) pb-6">
@@ -39,10 +44,10 @@ export default function PricingPage() {
       <section className="mt-10">
         <h2 className="kys-display text-[20px] leading-tight sm:text-[22px]">When accounts open</h2>
         <p className="mt-3 text-[15px] leading-relaxed text-(--kys-muted)">
-          Plans and prices will be announced when accounts open to everyone. People on the waitlist
-          hear first.
+          Plans and prices will be announced when accounts open to everyone.
+          {waitlist && ' People on the waitlist hear first.'}
         </p>
-        <SiteWaitlist />
+        {waitlist && <SiteWaitlist />}
         <p className="mt-6 text-[15px] leading-relaxed text-(--kys-muted)">
           Questions about pricing?{' '}
           <Link href="/contact" className={textLink}>
