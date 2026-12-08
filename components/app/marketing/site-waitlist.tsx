@@ -1,13 +1,14 @@
 import Link from 'next/link';
 
-import { Waitlist } from '@/components/waitlist/waitlist';
+import { TryMeWaitlist } from '@/components/app/try-me/waitlist';
 import type { WaitlistFormCopy } from '@/components/waitlist/waitlist-form';
 
 /**
- * Sunrise's `<Waitlist>` with the site's words (`.context/app/planning/site-copy.md` §15), for the pages that carry the
- * form (`f-prelaunch-site` t-398: Pricing and Apps). It renders nothing until `lib/app/waitlist-config.ts` is filled
- * (`f-try-me` t-404), so a page can mount it now. The field labels and the owned-synths placeholder belong to that
- * config, not to this copy.
+ * The waitlist form with the site's words (`.context/app/planning/site-copy.md` §15), for the pages that carry it
+ * (`f-prelaunch-site` t-398: Pricing and Apps). It is `<TryMeWaitlist>`, Sunrise's form with the next-synth choices cut
+ * to the Coming Soon synths (`f-try-me` t-404). The field labels and the owned-synths hint belong to the config
+ * (`lib/app/waitlist-config.ts`), not to this copy: Sunrise's fields take no placeholder of their own, so §15's
+ * "Any make and model, or none yet" is the question's help.
  *
  * **No social channels in the thank-you and closed lines.** §15 ends both with "Follow along on {channels}", with each
  * channel a link. The copy prop's `successMessage` and `closedMessage` are plain strings, so they can't carry links,
@@ -35,7 +36,7 @@ export const siteWaitlistCopy: Partial<WaitlistFormCopy> = {
 /** The form on a `--kys-surface` panel, the width of the text column (§16). */
 export function SiteWaitlist() {
   return (
-    <Waitlist
+    <TryMeWaitlist
       copy={siteWaitlistCopy}
       className="mt-5 rounded-lg border border-(--kys-line) bg-(--kys-surface) p-5"
     />

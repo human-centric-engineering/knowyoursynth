@@ -7,7 +7,7 @@ import { OwnerField } from '@/components/app/legal/owner-field';
 import { ChannelLinks } from '@/components/app/marketing/channel-links';
 import { channelsWithUrl, socialChannels } from '@/components/app/marketing/social';
 import { BRAND } from '@/lib/brand';
-import { isWaitlistEnabled } from '@/lib/waitlist/config';
+import { getWaitlistConfig } from '@/lib/waitlist/config';
 
 /**
  * `/about`: who makes the app, how the panels are modelled, and the not-affiliated notice in full (`f-front-door` t-63,
@@ -44,6 +44,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 export default function AboutPage() {
   const channels = channelsWithUrl(socialChannels);
+  const joinPath = getWaitlistConfig()?.joinPath;
   return (
     <article className="kys-frame mx-auto w-full max-w-[720px] px-4 py-12 text-(--kys-text) sm:px-6 md:py-16">
       <header className="border-b border-(--kys-line) pb-6">
@@ -74,9 +75,9 @@ export default function AboutPage() {
         </p>
         <p>
           Accounts are by invitation from the{' '}
-          {/* Linked only once the app has a waitlist (t-404); the home page's `#waitlist` section has to land with it. */}
-          {isWaitlistEnabled() ? (
-            <Link href="/#waitlist" className={textLink}>
+          {/* Linked only once the app has a waitlist (t-404), to where its form is (`joinPath`: Pricing until t-405). */}
+          {joinPath ? (
+            <Link href={joinPath} className={textLink}>
               waitlist
             </Link>
           ) : (

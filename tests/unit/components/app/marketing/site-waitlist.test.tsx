@@ -1,20 +1,20 @@
 // @vitest-environment happy-dom
 
 /**
- * `SiteWaitlist` (`f-prelaunch-site` t-398): Sunrise's `<Waitlist>` (stubbed here; it has its own tests) with the
- * site's words from `site-copy.md` §15.
+ * `SiteWaitlist` (`f-prelaunch-site` t-398): `<TryMeWaitlist>` (`f-try-me` t-404; stubbed here, it has its own tests)
+ * with the site's words from `site-copy.md` §15.
  *
  * @see components/app/marketing/site-waitlist.tsx
  */
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 
-import type { WaitlistProps } from '@/components/waitlist/waitlist';
+import type { TryMeWaitlistProps } from '@/components/app/try-me/waitlist';
 
-const { received } = vi.hoisted(() => ({ received: [] as WaitlistProps[] }));
+const { received } = vi.hoisted(() => ({ received: [] as TryMeWaitlistProps[] }));
 
-vi.mock('@/components/waitlist/waitlist', () => ({
-  Waitlist: (props: WaitlistProps) => {
+vi.mock('@/components/app/try-me/waitlist', () => ({
+  TryMeWaitlist: (props: TryMeWaitlistProps) => {
     received.push(props);
     return <div data-testid="waitlist">{props.copy?.consentNotice}</div>;
   },
@@ -23,7 +23,7 @@ vi.mock('@/components/waitlist/waitlist', () => ({
 import { SiteWaitlist, siteWaitlistCopy } from '@/components/app/marketing/site-waitlist';
 
 describe('SiteWaitlist', () => {
-  it("mounts Sunrise's waitlist with the site's copy", () => {
+  it("mounts the try-me waitlist with the site's copy", () => {
     received.length = 0;
     render(<SiteWaitlist />);
     expect(received).toHaveLength(1);
