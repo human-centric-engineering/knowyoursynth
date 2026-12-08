@@ -1937,7 +1937,8 @@ describe('AdminSidebar — the way back at its foot (#1455)', () => {
 
   it('reads as the platform’s own with no label set', () => {
     render(<AdminSidebar reach="platform" orgTierPages={ORG_TIER_ADMIN_PAGES} />);
-    // FORK (Know Your Synth): the landing's label, which lib/app/auth-landing.ts sets (ledger row 21).
+    // FORK (Know Your Synth): this fork sets a landing label in lib/app/auth-landing.ts, so the case
+    // checks the resolved label, not the platform default its title names (ledger row 21).
     expect(backLink()).toHaveTextContent(`Back to ${AUTH_LANDING_LABEL}`);
   });
 
