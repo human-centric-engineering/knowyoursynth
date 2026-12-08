@@ -11,6 +11,7 @@ import '@fontsource/instrument-sans/latin-600.css';
 import '@fontsource/michroma/latin-400.css';
 import '@/components/app/shell/panel-frame.css';
 import { channelsWithUrl, socialChannels } from '@/components/app/marketing/social';
+import { FooterAttribution } from '@/components/layouts/footer-attribution';
 import { defaultNavLabelKey } from '@/components/layouts/default-nav-label';
 import { footerLegalItems, footerNavItems } from '@/lib/app/public-nav';
 import { BRAND } from '@/lib/brand';
@@ -86,9 +87,10 @@ export function SiteFooter({ languageSwitch }: SiteFooterProps = {}) {
           <div>
             <p className="kys-wordmark text-[15px]">{BRAND.name}</p>
             {notice && (
-              <p className="mt-3 max-w-[22rem] text-[13px] leading-relaxed text-(--kys-muted)">
-                {notice}
-              </p>
+              <FooterAttribution
+                line={notice}
+                className="mt-3 max-w-[22rem] text-[13px] leading-relaxed text-(--kys-muted)"
+              />
             )}
             {/* The switch centres itself in its box, so the box hugs it to keep it on the left. */}
             {languageSwitch && <div className="mt-5 w-fit">{languageSwitch}</div>}

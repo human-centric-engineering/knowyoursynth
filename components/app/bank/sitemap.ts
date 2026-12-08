@@ -1,5 +1,5 @@
 /**
- * The databank's pages, for `app/sitemap.ts`: `/bank`, each other tab, and every row.
+ * The databank's pages, for `lib/app/sitemap.ts`: `/bank`, each other tab, and every row.
  *
  * Read from the tables when the sitemap is asked for. If the read fails, the sitemap still serves the site's other
  * pages: a crawler that gets an error gets nothing.

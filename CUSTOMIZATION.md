@@ -306,7 +306,9 @@ sync-safe.
   root layout puts them on `<html>`, so you never edit `app/layout.tsx`; map
   the variables onto the font tokens per surface in `app/brand-theme.css`.
   `brandRootMetadata` adds root metadata such as `manifest`, merged over
-  Sunrise's; leave `title` and `description` to `lib/app/brand.ts`, and change
+  Sunrise's (`title`, `description`, and `metadataBase` from
+  `NEXT_PUBLIC_APP_URL`, which a fork may replace there); leave `title` and
+  `description` to `lib/app/brand.ts`, and change
   the tab icon by replacing `app/favicon.ico` and `app/icon.svg`, which take
   priority over `icons` in metadata. Both
   ship empty, and `tests/unit/app/brand-root.test.tsx` pins that: pin your
@@ -365,12 +367,41 @@ sync-safe.
   `lucide-react`; set `exact` so a parent link like `/docs` doesn't highlight on
   `/docs/intro`); the `next/link` / active-state glue stays in the platform
   components (`components/layouts/public-nav.tsx`, `public-footer.tsx`).
+- **The attribution line — `lib/app/footer.ts`.** `footerCopyright` is `null`
+  (the platform's `© {year} {legalName}`), a string used verbatim, or `false`
+  for no line. To link it, give a list of text and `{ label, href }` parts, and
+  change the scaffold's annotation to `FooterCopyright` from
+  `@/lib/footer/copyright` (the scaffold ships typed for the first three, so a
+  fork that never links it keeps the file as shipped):
+
+  ```ts
+  import type { FooterCopyright } from '@/lib/footer/copyright';
+
+  export const footerCopyright: FooterCopyright = [
+    '© 2026 ',
+    { label: 'Acme Ltd', href: 'https://acme.example' },
+  ];
+  ```
+
+  Both footers draw the line with one component (`footer-attribution.tsx`), so
+  they cannot disagree. An empty list draws nothing.
+
 - **Replaceable content vs. non-negotiable platform control:** the footer's
   **Cookie Preferences** button is **always rendered** by the platform in the
   legal cluster, regardless of your `footerLegalItems` override. The override
   governs _links_; the consent control is not overridable (it's a legal
   requirement in many jurisdictions). This principle recurs for any surface that
   mixes fork copy with required platform behavior.
+- **Search engines — `lib/app/robots.ts` and `lib/app/sitemap.ts`.** List
+  paths crawlers must not visit, such as a private share link, in
+  `appDisallowedPaths` (`['/s/']`): `app/robots.ts` adds them after Sunrise's
+  own. A trailing slash matters as robots.txt reads it, and `/` alone or a
+  non-path is dropped. `Disallow` keeps a polite crawler out; it does not
+  protect a page. Your own public pages go in the sitemap from
+  `appSitemapEntries()`, which `app/sitemap.ts` awaits, so it may read the
+  database. Return `{ path, lastModified?, changeFrequency?, priority? }`;
+  the site's URL is added. It fails soft: a throw is logged and the sitemap
+  still lists Sunrise's pages. Both ship empty.
 
 **Authenticated nav & where users land — the pair that makes an app reachable:**
 
@@ -448,14 +479,20 @@ sync-safe.
 **Other project metadata:**
 
 - `package.json` → `name`, `description`
-- `app/layout.tsx` → `metadata.description` (the title brand comes from the seam above)
+- `lib/app/brand.ts` → `appBrandDescription` for the meta description (see
+  above); other root metadata such as `manifest` goes in `brandRootMetadata`
+  in `app/brand-root.ts`, so you never edit `app/layout.tsx`
 - `README.md` → main heading, description
 
 **Colors & styling:**
 
-- `tailwind.config.ts` → `theme.extend.colors`, `theme.extend.fontFamily`
-- `app/globals.css` → CSS variables for light/dark themes (`:root`, `.dark`)
-- Update primary, secondary, accent colors as needed
+- `app/brand-theme.css` → your primary, secondary and accent colours and your
+  typography, per surface, so `/admin` keeps the platform's look (see
+  [`.context/ui/surface-theming.md`](./.context/ui/surface-theming.md))
+- Don't edit `app/globals.css`: it holds the platform's own light/dark
+  variables (`:root`, `.dark`), and `app/brand-theme.css` overrides them
+- Tailwind 4 reads its theme from CSS. The root `tailwind.config.ts` is not
+  loaded, so editing it changes nothing
 
 **Logo & favicon:**
 
@@ -469,8 +506,10 @@ sync-safe.
 
 **Fonts:**
 
-- Import fonts in `app/layout.tsx` (currently uses Inter)
-- Update font family in `tailwind.config.ts`
+- Load them with `next/font` in `app/brand-root.ts` and export their
+  `variable` classes as `brandFontClassName` (see "Web fonts and root
+  metadata" above)
+- Map the variables onto the font tokens per surface in `app/brand-theme.css`
 
 ---
 
@@ -522,10 +561,13 @@ small and conflict-free.)
 | `lib/app/env.ts`                           | server env vars (`appEnvSchema`)                                                                       | `lib/env.ts` startup parse (server)                                                                                           |
 | `lib/app/rate-limit.ts`                    | rate-limit tiers / rules                                                                               | rate-limit middleware (middleware runtime)                                                                                    |
 | `lib/app/protected-routes.ts`              | extra authed route prefixes (append)                                                                   | `proxy.ts` edge redirect-to-login (proxy runtime)                                                                             |
+| `lib/app/robots.ts`                        | paths search engines must not crawl (`appDisallowedPaths`)                                             | `app/robots.ts` (server)                                                                                                      |
+| `lib/app/sitemap.ts`                       | your own public pages in the sitemap (`appSitemapEntries`, async)                                      | `app/sitemap.ts` (server), fails soft                                                                                         |
 | `lib/app/credential-paths.ts`              | route patterns whose segments are credentials (`[param]` in logs)                                      | `collapseDynamicSegments()` → proxy, guards, error reports, Sentry, analytics (every runtime)                                 |
 | `lib/app/capabilities.ts`                  | agent capabilities (tools)                                                                             | the capability registry (server route-handler)                                                                                |
 | `lib/app/context-contributors.ts`          | prompt-context loaders (`buildContext` types)                                                          | the chat context builder (server route-handler)                                                                               |
 | `lib/app/admin-nav.ts`                     | admin sidebar sections                                                                                 | `admin-sidebar.tsx` (client)                                                                                                  |
+| `lib/app/admin-banners.ts`                 | strips across the top of every admin page (`appAdminBanners`)                                          | `loadAdminBanners()` → the admin layout, under the header (server)                                                            |
 | `lib/app/admin-breadcrumbs.ts`             | names for your admin URL segments in the breadcrumb and page title                                     | `admin-header.tsx` (client)                                                                                                   |
 | `lib/app/config-health.ts`                 | settings your app needs that the env schema leaves optional                                            | `runConfigHealthChecks()` → the admin overview card and critical banner (server)                                              |
 | `lib/app/admin-tier.ts`                    | the fork's admin pages an org admin may open                                                           | `orgTierAdminPages()` → the admin layout (server), which hands the list to `<AdminTierGate>`                                  |
@@ -536,7 +578,7 @@ small and conflict-free.)
 | `lib/app/llm-providers.ts`                 | which LLM providers may be used                                                                        | `resolveEligibleProviders` on first use (server)                                                                              |
 | `lib/app/public-nav.ts`                    | public nav / footer link lists                                                                         | `public-nav.tsx`, `public-footer.tsx` (client)                                                                                |
 | `lib/app/protected-nav.ts`                 | authenticated nav link list                                                                            | `protected-nav.tsx` (client)                                                                                                  |
-| `lib/app/footer.ts`                        | the footer's attribution / copyright line (`footerCopyright`)                                          | `public-footer.tsx`, `protected-footer.tsx` (client)                                                                          |
+| `lib/app/footer.ts`                        | the footer's attribution / copyright line, text or with links (`footerCopyright`)                      | `public-footer.tsx`, `protected-footer.tsx` (client)                                                                          |
 | `lib/app/auth-landing.ts`                  | where a signed-in user lands, and its label                                                            | `lib/auth-landing/route.ts` → a dozen sites (proxy + server + client)                                                         |
 | `lib/app/welcome.ts`                       | where an OWNER or ADMIN of an org with unfinished onboarding lands                                     | `lib/auth-landing/route.ts` → `welcomeRedirectFor()` in `proxy.ts` (proxy)                                                    |
 | `lib/app/emails.ts`                        | auth email template overrides                                                                          | `lib/email/registry.ts` (server)                                                                                              |
@@ -565,6 +607,7 @@ small and conflict-free.)
 | `lib/app/model-pins.ts`                    | models your app names, its check on a move and its mover (`initAppModelPins`)                          | a model's uses, its delete check, config health, and the model move (server)                                                  |
 | `lib/app/account-sections.ts`              | extra sections on `/profile` + `/settings`                                                             | `<AccountSections/>` on both account pages (server)                                                                           |
 | `lib/app/access-explainer.ts`              | words and grouping for the access explainer (`initAppAccessExplainer`)                                 | `GET /api/v1/admin/access` → the access explainer (server)                                                                    |
+| `lib/app/access-explainer-view.ts`         | the app's own view of the access explainer (`appAccessExplainerView`)                                  | `/admin/access` draws the loaded response with it in place of `AccessExplainerView` (server)                                  |
 | `lib/app/entitlements.ts`                  | the switches and meters an org can have (`initAppEntitlements`)                                        | the entitlements registry → `/admin/orgs/[id]`, `orgHasSwitch()` and `checkMeterQuota()` (server)                             |
 | `lib/app/billing.ts`                       | plans as bundles of switches, limits and budget, and a payment provider of your own (`initAppBilling`) | the plan registry → `/admin/orgs/[id]`, `assignPlan()` and `applyPlan()`; the provider registry → `BILLING_PROVIDER` (server) |
 | `lib/app/subdomains.ts`                    | names no org may claim, and a check on each name an org claims (`initAppSubdomains`)                   | the name rules → `POST /api/v1/orgs/[id]/subdomains`, `registerSubdomainNameCheck()` (server)                                 |
@@ -1008,6 +1051,116 @@ at `multi`, or one of your named tiers, which also shows it to that tier's
 holders (see named tiers below). Mark it only when the page and the routes behind it are org-tier
 too (see [Authorization → Admin tiers](./.context/auth/authorization.md#admin-tiers)).
 
+**Regrouping the sidebar — `registerNavArrangement()`.** Sections only add
+after core's four. To group the sidebar by job instead, core's pages included,
+set one arrangement from the same `initAppNav()`:
+
+```ts
+// lib/app/admin-nav.ts
+import { registerNavArrangement } from '@/lib/admin-nav/registry';
+
+export function initAppNav(): void {
+  registerNavArrangement({
+    groups: [
+      {
+        title: 'Your organisation',
+        hrefs: ['/admin/members', '/admin/team', '/admin/support-access'],
+      },
+      {
+        title: 'AI settings',
+        subgroups: [{ label: 'Agents', hrefs: ['/admin/orchestration/agents'] }],
+      },
+      { title: 'Platform', audience: 'staff', hrefs: ['/admin/users', '/admin/orgs'] },
+    ],
+  });
+}
+```
+
+Each group names its pages by `href`, core's or your own, in the order drawn;
+`subgroups` fold as core's do, and `titleNode` works as on a section. The
+groups are drawn first, in order, after any `pinned` pages (below). The
+arrangement **moves pages; it never decides who sees them**: the sidebar's
+viewer, mode, capability and lock rules run first, and the arrangement places
+only what they left. So:
+
+- a page the viewer may not open is skipped, and a group left empty is not drawn;
+- `audience: 'staff'` draws a group for a platform viewer only. For anyone else
+  the pages in it that they may open still show, in their own sections;
+- **nothing is dropped unless you name it**: every page you neither place nor
+  omit stays in its own section, after your groups. A page a later Sunrise
+  release adds still shows after the sync that brings it, and you place it
+  when you choose;
+- a page named twice is drawn where it is first named.
+
+**Leaving a core page out — `omit`.** When your app replaces a core page with
+its own (an Organisation page that does the job of Options, AI keys and
+Support access, say), name the core page's `href` in `omit` beside `groups`:
+
+```ts
+registerNavArrangement({
+  groups: [{ title: 'Your organisation', hrefs: ['/admin/organisation', '/admin/people'] }],
+  omit: ['/admin/members', '/admin/support-access'],
+});
+```
+
+An omitted page is drawn nowhere in the sidebar, even where a group names it,
+and Go to does not offer it. Only the nav item goes: the page and its routes
+still open from a bookmark or a link, for whoever could open them before. To
+close a page, use the access seams, not this. Omitting is by name only, so a
+page a later release adds still shows until you place or omit it.
+
+`omit` takes any item's `href`, yours or a framework's as well as core's.
+Hrefs match exactly: an entry with a typo or a trailing slash, or naming a page
+a later release renamed, hides nothing, and the page reappears beside your
+replacement. Check after each sync. An omitted page with a count badge
+(Approvals, Executions, Subdomains) loses that badge too, so give your
+replacement page its own.
+
+**A page above every group — `pinned`.** To put a page on its own at the very
+top of the sidebar, with no heading over it (your app's Home, say), name it in
+`pinned`:
+
+```ts
+registerNavArrangement({
+  pinned: ['/admin/home'],
+  groups: [{ title: 'Your team', hrefs: ['/admin/members', '/admin/people'] }],
+});
+```
+
+Pinned pages are drawn before your first group, in the order you list them,
+in the collapsed rail, the phone menu and Go to as well. They follow the same
+rules as a page a group places: one the viewer may not open is skipped, one
+also in `omit` is drawn nowhere, and a pinned page is not drawn again by a
+group or left in its own section.
+
+Setting it again replaces it. With nothing set the sidebar is as it was. A
+group titled like a section that still has pages (one of core's four, or one
+you registered) takes those pages after its own, so each title is drawn once.
+Subgroups remember being opened by label, so give each a label of its own.
+
+**The way back — `registerNavBackLabel()`.** The foot of the admin sidebar
+links back to the auth landing, as "Back to Dashboard" or your landing's own
+label. To say something else for some viewers, or to leave the link out where
+your app's home is inside the admin, set one label from `initAppNav()`:
+
+```ts
+import { registerNavBackLabel } from '@/lib/admin-nav/registry';
+
+registerNavBackLabel(({ platform, multiTenant }) => (multiTenant && !platform ? false : null));
+```
+
+The function gets the viewer (`platform`: a platform admin; `multiTenant`: the
+install runs `TENANCY_MODE=multi`) and returns a string to name the
+destination ("Back to {destination}"), `null` for the platform's own name, or
+`false` for no link at all, expanded, collapsed and on a phone. It never
+changes where the link goes. Setting it again replaces it; with none set the
+link is as it was.
+
+A string is drawn as you return it, inside the translated "Back to …", so
+return it in the viewer's language. The label covers the sidebar's foot only:
+the Home crumb at the start of the admin header and the button on the admin
+error page still lead to the auth landing under its own name.
+
 **Admin breadcrumb labels — `lib/app/admin-breadcrumbs.ts`.** The admin
 breadcrumb is built from the URL. Name your own segments in `appSegmentLabels`;
 an entry also renames a core segment. A segment nobody names is title-cased
@@ -1136,6 +1289,34 @@ page whose tier is not registered, and on a page already listed for another
 tier. A tier nobody registered admits nobody. See
 [Authorization → Admin tiers](./.context/auth/authorization.md#admin-tiers).
 
+**A page every admin viewer opens.** Some pages belong to everyone who can
+open the admin at all: a Home inside the admin, say, that a platform admin, an
+org's OWNER/ADMIN and every named-tier holder all start from. An `'org'` page
+is closed to a named-tier holder and a named-tier page belongs to one tier, so
+list such a page in the same init instead:
+
+```ts
+// lib/app/admin-tier.ts
+import { registerEveryViewerAdminPage } from '@/lib/auth/admin-tier';
+
+export function initAppOrgTierAdminPages(): void {
+  registerEveryViewerAdminPage('/admin/home');
+}
+```
+
+It joins core's `/admin/access` in that class. **Only a page whose read answers
+each viewer for themselves belongs here**: every tier holder opens it, so it
+may show nothing one tier may see and another may not, unless the routes behind
+it narrow that to the caller. It opens the page only; each route it calls still
+declares its own tier. The registrar refuses what `registerOrgTierAdminPage()`
+refuses, and a pattern already listed for a tier (a page is in one class). An
+org MEMBER with no tier is still turned away. The roster test fails on a listed
+page with no file behind it. An org admin may land on it
+(`appOrgAdminLandingRoute`, below), and so may a named tier's holders (its
+`landing`). Its nav item needs no `tier`: the sidebar shows it to everyone
+admitted to some tier, as it does Roles and access. With nothing listed the
+console is unchanged.
+
 **Org-tier admin routes — `lib/app/admin-tier-routes.ts`.** A route opens to
 an org admin at its call site, `withAdminAuth(handler, { tier: 'org',
 ownership })`, and the roster test fails until it is listed. List yours here,
@@ -1160,7 +1341,8 @@ nowhere, or if it has no `ownership`.
 org OWNER/ADMIN to the orchestration dashboard. Point it elsewhere with
 `appOrgAdminLandingRoute = '/admin/reports'`. The page must be one they may
 open: a literal path under `/admin/` that core or `lib/app/admin-tier.ts`
-lists as org-tier, word for word (not one row of an `[x]` page). Otherwise `/admin` logs an error and uses the default, and
+lists as org-tier or open to every admin viewer, word for word (not one row of
+an `[x]` page). Otherwise `/admin` logs an error and uses the default, and
 the roster test fails. A platform admin still lands on the overview.
 
 **API-key scopes — `lib/app/api-key-scopes.ts`.** `AiApiKey.scopes` is a
@@ -1274,6 +1456,45 @@ matter**: a section that throws while rendering fails the page, which falls to
 a password on. There is no per-section boundary, because a React error boundary
 is a client component and cannot catch a throw inside an async server section,
 so it would guard some and not others. Handle failure inside your section.
+
+**Admin banners — `lib/app/admin-banners.ts`.** A strip across the top of
+every admin page, for something everyone in the console needs to see: a trial
+ending, a payment overdue, an org that is read-only during a migration. List
+yours in `appAdminBanners`, which ships empty:
+
+```ts
+// lib/app/admin-banners.ts — yours to edit (ships empty)
+import type { AdminBanner } from '@/lib/admin-banners/types';
+import { renderTrialBanner } from '@/components/app/admin/trial-banner';
+
+export const appAdminBanners: readonly AdminBanner[] = [
+  { id: 'trial', render: renderTrialBanner }, // id: React key, and named in the log
+];
+```
+
+```tsx
+// components/app/admin/trial-banner.tsx
+export async function renderTrialBanner() {
+  const trial = await loadTrialForActingOrg(); // your read; may throw
+  if (!trial) return null; // nothing to say: no strip
+  return <TrialStrip endsAt={trial.endsAt} />; // only draws what it is given
+}
+```
+
+The banners draw under the admin header, above Sunrise's config-health and
+in-flight strips, in list order. The admin layout calls every `render()` at
+once on each full page load, after it has decided the viewer may see the page,
+so a slow banner costs the page its own time rather than the sum. `render()`
+takes no arguments: read the session or the acting org yourself, and return
+`null` when this viewer should see nothing.
+
+**A `render()` that throws or rejects is caught**, logged with its `id`, and
+left out; the page and the other banners still render. Only that call is
+caught. An async component you return from it that throws while rendering is
+outside the catch and fails the page, the same limit account sections have
+above, so do the reads in `render()` and return elements that only draw. Like
+Sunrise's own strips, a banner is as fresh as the last full load: Next.js does
+not re-render a layout on in-app navigation.
 
 **Evaluation graders — `lib/app/evaluations.ts`.** Fill in the auto-wired
 `initAppGraders()` with `registerGrader(yourGrader)` calls; the grader registry
@@ -1460,7 +1681,7 @@ them alongside Sunrise's own. Prisma can't see these objects, so without a probe
 future `migrate dev` can silently `DROP` one and nothing notices. Fill in the
 auto-wired `registerAppDriftProbes()` with `registerAppDriftProbe({ … })` calls
 using the probe factories from `@/lib/db/drift-probes` (`indexExists`,
-`constraintExists`, `columnExists`). A model related to `User` or `Org` with a
+`tableConstraintExists`, `columnExists`). A model related to `User` or `Org` with a
 Prisma `@relation` needs none, since Prisma models its FK. The usual case is a
 model built before the zones with the plain-FK pattern in §5. Full reference:
 [`.context/database/prisma-unmodelled-objects.md`](./.context/database/prisma-unmodelled-objects.md#forks-registering-your-own-unmodelled-objects).
@@ -1638,14 +1859,16 @@ asserted on every run:
 
 ```typescript
 // lib/app/db-drift.ts — the auto-wired §4 seam
-import { registerAppDriftProbe, constraintExists } from '@/lib/db/drift-probes';
+import { registerAppDriftProbe, tableConstraintExists } from '@/lib/db/drift-probes';
 
 export function registerAppDriftProbes(): void {
   registerAppDriftProbe({
     name: 'AppUserProfile_userId_fkey (hand-written FK → User)',
     kind: 'FK constraint',
     table: 'AppUserProfile',
-    probe: constraintExists('AppUserProfile_userId_fkey', 'ON DELETE CASCADE'),
+    probe: tableConstraintExists('AppUserProfile', 'AppUserProfile_userId_fkey', {
+      contains: 'ON DELETE CASCADE',
+    }),
   });
 }
 ```

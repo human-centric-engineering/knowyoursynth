@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 
+import { FooterAttribution } from '@/components/layouts/footer-attribution';
 import { footerLegalItems } from '@/lib/app/public-nav';
 import { BRAND } from '@/lib/brand';
 import { useConsent } from '@/lib/consent';
@@ -44,7 +45,7 @@ export function PanelFooter() {
             Cookie Preferences
           </button>
         </nav>
-        {copyright && <p>{copyright}</p>}
+        {copyright && <FooterAttribution line={copyright} />}
       </div>
     </footer>
   );

@@ -13,6 +13,10 @@ import type { ComponentType } from 'react';
 import {
   registerNavSection,
   getRegisteredNavSections,
+  registerNavArrangement,
+  getNavArrangement,
+  registerNavBackLabel,
+  getNavBackLabel,
   __resetNavRegistryForTests,
   type NavItem,
   type NavSection,
@@ -114,5 +118,51 @@ describe('registerNavSection', () => {
     const freshRead = getRegisteredNavSections();
     expect(freshRead).toHaveLength(1);
     expect(freshRead[0]?.title).toBe('Immutable');
+  });
+});
+
+describe('registerNavArrangement (#1391)', () => {
+  it('is null until an app sets one', () => {
+    expect(getNavArrangement()).toBeNull();
+  });
+
+  it('holds the one arrangement set, and a second replaces it', () => {
+    const first = { groups: [{ title: 'Make', hrefs: ['/admin/a'] }] };
+    const second = { groups: [{ title: 'Results', hrefs: ['/admin/b'] }] };
+
+    registerNavArrangement(first);
+    expect(getNavArrangement()).toBe(first);
+
+    registerNavArrangement(second);
+    expect(getNavArrangement()).toBe(second);
+  });
+
+  it('is cleared by the test reset, with the sections', () => {
+    registerNavArrangement({ groups: [] });
+    registerNavSection(makeSection('App', 'Item'));
+
+    __resetNavRegistryForTests();
+
+    expect(getNavArrangement()).toBeNull();
+    expect(getRegisteredNavSections()).toHaveLength(0);
+  });
+});
+
+describe('registerNavBackLabel (#1455)', () => {
+  it('is null until an app sets one', () => {
+    expect(getNavBackLabel()).toBeNull();
+  });
+
+  it('holds the one label set, a second replaces it, and the test reset clears it', () => {
+    const first = () => 'workspace';
+    const second = () => false as const;
+
+    registerNavBackLabel(first);
+    expect(getNavBackLabel()).toBe(first);
+    registerNavBackLabel(second);
+    expect(getNavBackLabel()).toBe(second);
+
+    __resetNavRegistryForTests();
+    expect(getNavBackLabel()).toBeNull();
   });
 });

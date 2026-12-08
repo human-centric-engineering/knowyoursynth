@@ -493,9 +493,9 @@ export const PROCESS_STATE: readonly ProcessStateDeclaration[] = [
   },
   {
     file: 'lib/admin-nav/registry.ts',
-    holders: ['appSections'],
+    holders: ['appSections', 'appArrangement', 'appBackLabel'],
     posture: 'no-tenant-data',
-    why: 'Admin nav sections a fork registers from code.',
+    why: 'Admin nav sections, the one nav arrangement and the way-back label a fork registers from code.',
   },
   {
     file: 'lib/analytics/client.ts',
@@ -537,15 +537,18 @@ export const PROCESS_STATE: readonly ProcessStateDeclaration[] = [
       'namedTiersView',
       'closedSections',
       'closedSectionsView',
+      'appEveryViewerPages',
+      'appEveryViewerPagesView',
+      'everyViewerPagesView',
     ],
     posture: 'no-tenant-data',
-    why: 'Admin page patterns a fork lists as org-tier from code (t-817), the named tiers it registers and the pages it declares for each (t-999), the switch key a page requires (t-1034), the core sections it closes to org admins for the whole install (t-929), and a frozen copy of each rebuilt when it changes. A named tier holds the fork’s holds() function when it gave one (with none, the policy reads the membership grant, t-1123), which looks up who holds it per request; it stores nobody’s answer.',
+    why: 'Admin page patterns a fork lists as org-tier from code (t-817), the named tiers it registers and the pages it declares for each (t-999), the switch key a page requires (t-1034), the core sections it closes to org admins for the whole install (t-929), the pages it opens to every admin viewer (#1456), and a frozen copy of each rebuilt when it changes. A named tier holds the fork’s holds() function when it gave one (with none, the policy reads the membership grant, t-1123), which looks up who holds it per request; it stores nobody’s answer.',
   },
   {
     file: 'lib/auth/org-tier-admin-pages.ts',
-    holders: ['appInit', 'combined'],
+    holders: ['appInit', 'combined', 'everyViewer'],
     posture: 'no-tenant-data',
-    why: 'The one-shot latch on the fork’s org-tier page init (t-817), and core’s and the fork’s page patterns combined once.',
+    why: 'The one-shot latch on the fork’s org-tier page init (t-817), and core’s and the fork’s page patterns combined once, the org-tier list and the every-viewer list (#1456) each.',
   },
   {
     file: 'lib/auth/admin-landing.ts',
@@ -576,6 +579,12 @@ export const PROCESS_STATE: readonly ProcessStateDeclaration[] = [
     holders: ['globalForPrisma', 'adapter', 'pool', 'baseClient', 'prisma'],
     posture: 'no-tenant-data',
     why: 'The Prisma client, its pg pool and adapter, held on globalThis so every module graph and every hot reload share one — the per-org part is the GUC the extension sets inside each transaction, which is call-stack state, not this.',
+  },
+  {
+    file: 'lib/db/serial-connection.ts',
+    holders: ['serialized'],
+    posture: 'no-tenant-data',
+    why: 'A WeakSet of the pg clients whose `query` has already been wrapped to run one query at a time (#1438), so a client the pool hands out again is not wrapped twice. It holds the connection objects only, never a query or a row, and an entry goes when the pool drops the client.',
   },
   {
     file: 'lib/email/client.ts',
@@ -892,6 +901,12 @@ export const PROCESS_STATE: readonly ProcessStateDeclaration[] = [
     posture: 'shared-by-decision',
     keyedBy: 'directive plus the rejected origin string',
     why: "Invalid origins already logged, so a bad value in a fork's stored frame-ancestors data warns once per process instead of on every request. One org's value can be in it, but it is never returned to any caller: sharing it only means two orgs storing the same invalid origin get one warning between them. Revisit if anything starts reading it for more than that.",
+  },
+  {
+    file: 'lib/security/ip.ts',
+    holders: ['cachedSelfCallIpKey'],
+    posture: 'no-tenant-data',
+    why: 'The HMAC key for signing a server self-call’s visitor IP (#967), derived once from the install-wide BETTER_AUTH_SECRET and kept beside the secret it came from.',
   },
   {
     file: 'lib/security/safe-dispatcher.ts',

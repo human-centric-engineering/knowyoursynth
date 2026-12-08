@@ -16,6 +16,7 @@ import { useTranslations } from 'next-intl';
 import { ChevronRight, Home } from 'lucide-react';
 import { HeaderActions } from '@/components/layouts/header-actions';
 import { ActingOrgLabel } from '@/components/admin/acting-org-label';
+import { AdminMobileNavButton } from '@/components/admin/admin-mobile-nav';
 import { useBreadcrumbLabels } from '@/components/admin/breadcrumb-context';
 import { appSegmentLabels } from '@/lib/app/admin-breadcrumbs';
 import { authLandingLabel, AUTH_LANDING_ROUTE } from '@/lib/auth-landing/route';
@@ -70,7 +71,7 @@ const segmentLabels: Record<string, string> = {
   features: 'Feature Flags',
   members: 'Members',
   // Named as the sidebar names them, where title-casing would get them wrong.
-  orgs: 'Organisations',
+  // `orgs` is named from the catalogue's English-only strings (#1450), below.
   'provider-keys': 'AI keys',
   orchestration: 'AI Orchestration',
   mcp: 'MCP Server',
@@ -109,14 +110,20 @@ export function AdminHeader({
 }: AdminHeaderProps) {
   const t = useTranslations('admin.shell');
   const tNav = useTranslations('admin.nav');
+  const tEnglish = useTranslations('englishOnly.shell.breadcrumbs');
   const tLayout = useTranslations('layout.nav');
   const pathname = usePathname();
   // Pages register readable names for their dynamic id segments here.
   const labelOverrides = useBreadcrumbLabels();
 
-  /** Core's name for a segment the catalogue names, in the viewer's language. */
+  /**
+   * Core's name for a segment the catalogue names, in the viewer's language;
+   * `orgs` in English-only words, which an app can reword but which are never
+   * translated (#1450).
+   */
   const catalogueLabel = (segment: string): string | undefined => {
     if (segment === 'admin') return t('admin');
+    if (segment === 'orgs') return tEnglish('orgs');
     return Object.hasOwn(catalogueSegments, segment) ? tNav(catalogueSegments[segment]) : undefined;
   };
 
@@ -144,10 +151,12 @@ export function AdminHeader({
 
   return (
     <header className="bg-background border-b">
-      <div className="flex items-center justify-between px-6 py-4">
-        <div className="space-y-1">
+      <div className="flex items-center justify-between gap-3 px-4 py-4 md:px-6">
+        {/* Below `md`, the button that opens the sidebar as a menu (#1390). */}
+        <AdminMobileNavButton />
+        <div className="min-w-0 flex-1 space-y-1">
           {/* Breadcrumbs */}
-          <nav className="text-muted-foreground flex items-center gap-1 text-sm">
+          <nav className="text-muted-foreground flex flex-wrap items-center gap-1 text-sm">
             <Link
               href={AUTH_LANDING_ROUTE}
               className="hover:text-foreground transition-colors"
