@@ -141,7 +141,8 @@ confirm and leave pages, the admin page (Admin → Waitlist), the CSV export and
   after a release. `<TryMeWaitlist>` (`components/app/try-me/waitlist.tsx`) cuts them to what a guest sees as Coming
   Soon now, in catalogue order, and leaves the question out when nothing is. Releasing a synth needs no config
   change. The choices are synths, not families: families live in the database, which the config cannot read, and a
-  synth's own page chooses that synth. The admin page counts answers per synth.
+  synth's own page chooses that synth. Sunrise's admin page filters by an exact answer (a synth id) and can invite a
+  wave by it; it does not count the answers per synth.
 - **Where it shows.** `SiteWaitlist` (Pricing and Apps) mounts `<TryMeWaitlist>`. The home page's `#waitlist` section
   is t-405, and the Coming Soon teaser and guest prompts are t-403; `joinPath` is `/#waitlist`, where the login page
   sends people while sign-ups are invite-only.
