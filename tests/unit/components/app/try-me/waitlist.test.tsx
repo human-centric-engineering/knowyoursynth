@@ -117,6 +117,24 @@ describe('<TryMeWaitlist />', () => {
     expect(mockLists).not.toHaveBeenCalled();
   });
 
+  it('renders nothing when no list comes back', async () => {
+    mockLists.mockResolvedValue([]);
+    const { TryMeWaitlist } = await load(CONFIG);
+
+    expect(await TryMeWaitlist({})).toBeNull();
+  });
+
+  it('logs a thrown non-Error as text', async () => {
+    mockLists.mockRejectedValue('lists down');
+    const { TryMeWaitlist } = await load(CONFIG);
+
+    expect(await TryMeWaitlist({})).toBeNull();
+    expect(mockLogger.error).toHaveBeenCalledWith(
+      '<TryMeWaitlist> could not read the waitlist or the catalogue',
+      { error: 'lists down' }
+    );
+  });
+
   it('renders nothing and logs when the catalogue cannot be read', async () => {
     mockCatalogue.mockRejectedValue(new Error('db down'));
     const { TryMeWaitlist } = await load(CONFIG);

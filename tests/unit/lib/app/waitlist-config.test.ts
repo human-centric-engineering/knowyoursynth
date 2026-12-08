@@ -5,6 +5,9 @@
  * Reads the real seam past the suite-wide pin (tests/setup.ts), which this file may do as the seam's own test
  * (`tests/unit/lib/app/defaults.test.ts`, the pin guard).
  *
+ * FORK NOTE — this file reads `lib/app/waitlist-config.ts` for real, on purpose: it tests our filled config. A change
+ * to the questions, the consent version or the retention there is meant to fail here; update the case with it.
+ *
  * @see lib/app/waitlist-config.ts
  */
 import { describe, expect, it, vi } from 'vitest';
