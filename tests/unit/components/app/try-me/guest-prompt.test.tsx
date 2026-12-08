@@ -6,7 +6,7 @@
  *
  * @see components/app/try-me/guest-prompt.tsx
  */
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
@@ -124,5 +124,23 @@ describe('the waitlist dialog', () => {
     expect(screen.getByRole('dialog', { name: 'Join the waitlist' })).toContainElement(
       await screen.findByText('Any make and model, or none yet')
     );
+  });
+
+  it('keeps its Escape to itself, so the drawer that holds it stays open', async () => {
+    const outer = vi.fn();
+    render(
+      <div ref={(el) => el?.addEventListener('keydown', outer)}>
+        <GuestPrompt copy={GUEST_PROMPTS.tutor} signInHref={SIGN_IN} waitlist={FORM} />
+      </div>
+    );
+    const user = userEvent.setup();
+    await user.click(screen.getByRole('button', { name: 'Join the waitlist' }));
+    const dialog = screen.getByRole('dialog', { name: 'Join the waitlist' });
+
+    dialog.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    expect(outer).not.toHaveBeenCalled();
+
+    dialog.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    expect(outer).toHaveBeenCalledTimes(1);
   });
 });

@@ -10,7 +10,7 @@
  *   controls send a guest to sign in as before.
  *
  * Each is the form already rendered, so null means there is no form: `<TryMeWaitlist>` renders nothing when the list
- * cannot be read or there is none to join, and a page handed an element that renders nothing would show a teaser asking
+ * cannot be read, there is none, or it is closed (`openOnly`: these pages ask people to join), and a page handed an element that renders nothing would show a teaser asking
  * people to join, or a Join button opening an empty dialog.
  */
 import type { ReactNode } from 'react';
@@ -24,7 +24,7 @@ import { getWaitlistConfig } from '@/lib/waitlist/config';
 /** The form for a Coming Soon synth's teaser, with that synth chosen; null when there is no form to show. */
 export async function teaserWaitlist(synthId: string): Promise<ReactNode | null> {
   if (!getWaitlistConfig()) return null;
-  return TryMeWaitlist(siteWaitlistProps(synthId));
+  return TryMeWaitlist({ ...siteWaitlistProps(synthId), openOnly: true });
 }
 
 /**
@@ -34,5 +34,5 @@ export async function teaserWaitlist(synthId: string): Promise<ReactNode | null>
 export async function guestWaitlist(): Promise<ReactNode | null> {
   if (!isInviteOnly() || !getWaitlistConfig()) return null;
   if (await getServerSession()) return null;
-  return TryMeWaitlist(siteWaitlistProps());
+  return TryMeWaitlist({ ...siteWaitlistProps(), openOnly: true });
 }

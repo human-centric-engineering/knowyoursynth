@@ -173,7 +173,7 @@ once and pass both lists down. The waitlist forms come from `components/app/try-
   chosen as the one they want next. Sunrise's form takes `defaultDetails` for that (divergence row 22). Its line
   that people invited from the list get an account shows only while sign-ups are by invitation.
 - **The form is settled on the server.** `teaserWaitlist` and `guestWaitlist` render the form before handing it down,
-  so a list that cannot be read, or no list, is no form: the teaser drops its waitlist section and Save and the tutor
+  so a list that cannot be read, no list, or a closed one is no form (`openOnly`: they ask people to join): the teaser drops its waitlist section and Save and the tutor
   keep their sign-in links, rather than showing a heading over nothing or a Join button that opens an empty dialog.
 - **Guest prompts.** While sign-ups are invite-only and the app has a waitlist, a guest's **Save** (Save a copy…)
   opens a popover with §9's prompt, and the **tutor** panel shows its prompt in place of the sign-in line. **Join the

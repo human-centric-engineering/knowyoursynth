@@ -31,6 +31,8 @@ export interface TryMeWaitlistProps {
   className?: string;
   /** The synth chosen ahead of time as the one they want next, by id, when it is one of the choices. */
   nextSynth?: string;
+  /** Render nothing while the list is closed, for a page that asks people to join (`guest-waitlist.tsx`). */
+  openOnly?: boolean;
 }
 
 /**
@@ -58,7 +60,12 @@ function errorText(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
 
-export async function TryMeWaitlist({ copy, className, nextSynth }: TryMeWaitlistProps) {
+export async function TryMeWaitlist({
+  copy,
+  className,
+  nextSynth,
+  openOnly = false,
+}: TryMeWaitlistProps) {
   const config = getWaitlistConfig();
   if (!config) return null;
 
@@ -76,6 +83,7 @@ export async function TryMeWaitlist({ copy, className, nextSynth }: TryMeWaitlis
     logger.warn('<TryMeWaitlist> found no waitlist list to join');
     return null;
   }
+  if (openOnly && !list.open) return null;
 
   // A catalogue that cannot be read costs only the next-synth question: the form still takes joins.
   let comingSoonIds: string[] = [];

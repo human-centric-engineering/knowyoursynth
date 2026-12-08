@@ -14,7 +14,15 @@
  * full-screen element.
  */
 
-import { useCallback, useId, useRef, useState, type ReactNode, type RefObject } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type ReactNode,
+  type RefObject,
+} from 'react';
 import Link from 'next/link';
 import * as Popover from '@radix-ui/react-popover';
 
@@ -65,6 +73,16 @@ function WaitlistDialog({
     },
     [ref]
   );
+  // Escape closes the dialog and nothing more: the tutor's drawer, which holds it, closes on an Escape that reaches it.
+  // Not prevented, since that would stop the dialog closing.
+  useEffect(() => {
+    if (!host) return undefined;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') e.stopPropagation();
+    };
+    host.addEventListener('keydown', onKey);
+    return () => host.removeEventListener('keydown', onKey);
+  }, [host]);
   return (
     <dialog
       ref={hostRef}

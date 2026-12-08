@@ -36,7 +36,8 @@ beforeEach(() => {
 describe('teaserWaitlist', () => {
   it('is the form, rendered with the site words and the synth chosen as the one they want next', async () => {
     expect(await teaserWaitlist('sub-37')).toBe(FORM);
-    expect(mockForm).toHaveBeenCalledWith(siteWaitlistProps('sub-37'));
+    // open lists only: the teaser asks people to join
+    expect(mockForm).toHaveBeenCalledWith({ ...siteWaitlistProps('sub-37'), openOnly: true });
     expect(mockForm.mock.calls[0][0]).toMatchObject({ nextSynth: 'sub-37' });
   });
 
@@ -46,7 +47,7 @@ describe('teaserWaitlist', () => {
     expect(await teaserWaitlist('sub-37')).toBe(FORM);
   });
 
-  it('is nothing when the form renders nothing (the list unreadable, or none to join)', async () => {
+  it('is nothing when the form renders nothing (the list unreadable, none, or closed)', async () => {
     mockForm.mockResolvedValue(null);
 
     expect(await teaserWaitlist('sub-37')).toBeNull();
@@ -63,7 +64,7 @@ describe('teaserWaitlist', () => {
 describe('guestWaitlist', () => {
   it('is the form, with no synth chosen, for a guest while sign-ups are by invitation', async () => {
     expect(await guestWaitlist()).toBe(FORM);
-    expect(mockForm).toHaveBeenCalledWith(siteWaitlistProps());
+    expect(mockForm).toHaveBeenCalledWith({ ...siteWaitlistProps(), openOnly: true });
     expect(mockForm.mock.calls[0][0]).toMatchObject({ nextSynth: undefined });
   });
 

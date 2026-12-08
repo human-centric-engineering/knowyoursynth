@@ -119,6 +119,13 @@ describe('<TryMeWaitlist />', () => {
     expect(props(await TryMeWaitlist({})).closed).toBe(true);
   });
 
+  it('renders nothing for a closed list when asked for an open one only (the pages that ask people to join, t-403)', async () => {
+    mockLists.mockResolvedValue([{ key: 'default', open: false }]);
+    const { TryMeWaitlist } = await load(CONFIG);
+
+    expect(await TryMeWaitlist({ openOnly: true })).toBeNull();
+  });
+
   it('renders nothing without a waitlist, and reads nothing', async () => {
     const { TryMeWaitlist } = await load(null);
 
