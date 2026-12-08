@@ -1,5 +1,5 @@
 /**
- * The sitemap: the platform's public pages, then the databank's, Explore and the published sounds, then the lessons.
+ * The sitemap: the platform's public pages, Pricing and Apps (t-398), then the databank's, Explore and the published sounds, then the lessons.
  *
  * @see app/sitemap.ts
  */
@@ -42,7 +42,7 @@ describe('sitemap', () => {
     expect(dynamic).toBe('force-dynamic');
   });
 
-  it("lists the site's pages, then the databank's, the sharing ones, the lessons and the synths, as absolute URLs", async () => {
+  it("lists the site's pages, Pricing and Apps, then the databank's, the sharing ones, the lessons and the synths, as absolute URLs", async () => {
     vi.stubEnv('NEXT_PUBLIC_APP_URL', 'https://example.test');
     const entries = await sitemap();
     const base = 'https://example.test';
@@ -52,6 +52,8 @@ describe('sitemap', () => {
       `${base}/contact`,
       `${base}/privacy`,
       `${base}/terms`,
+      `${base}/pricing`,
+      `${base}/apps`,
       `${base}/bank`,
       `${base}/bank/artists/kraftwerk`,
       `${base}/explore`,

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { bankSitemapPaths } from '@/components/app/bank/sitemap';
 import { learnSitemapPaths } from '@/components/app/learn/sitemap';
+import { marketingSitemapPaths } from '@/components/app/marketing/sitemap';
 import { sharingSitemapPaths } from '@/components/app/sharing/sitemap';
 import { synthSitemapPaths } from '@/components/app/synth/sitemap';
 import { getGuestScope } from '@/lib/app/catalogue/scope';
@@ -15,7 +16,7 @@ import { getGuestScope } from '@/lib/app/catalogue/scope';
  *
  * Phase 3.5: Landing Page & Marketing
  *
- * Know Your Synth: adds the databank's pages, Explore with every published
+ * Know Your Synth: adds Pricing and Apps, the databank's pages, Explore with every published
  * sound, read from its tables per request, Sound Design Intro's pages, and every synth's page, as a guest is served
  * them: a crawler is a guest, so while try-me is on that is the live and Coming Soon synths and only the published
  * sounds on live ones (`.context/app/platform-divergences.md`).
@@ -34,6 +35,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/contact', priority: 0.8, changeFrequency: 'monthly' as const },
     { path: '/privacy', priority: 0.3, changeFrequency: 'yearly' as const },
     { path: '/terms', priority: 0.3, changeFrequency: 'yearly' as const },
+    ...marketingSitemapPaths(),
     ...(await bankSitemapPaths()),
     ...(await sharingSitemapPaths(guest)),
     ...learnSitemapPaths(),
