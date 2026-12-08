@@ -21,10 +21,18 @@ import { BRAND } from '@/lib/brand';
  * come from the providers' image hosts (`safeThumbnailUrl`, `lib/app/links/providers.ts`). Google sign-in, Sentry and
  * analytics are the platform's and switch on only when configured, so each says so and leaves the fact to the owner.
  *
+ * **The waitlist** (`f-try-me` t-404) is read from `lib/app/waitlist-config.ts` and Sunrise's waitlist
+ * (`.context/waitlist/overview.md`): the two questions, the attribution kept with an entry, the retention defaults, the
+ * leave link in the two waitlist emails (`emails/waitlist-*.tsx`; an invitation is the platform's and has none), and the CSV export the newsletter tool is fed from (owner ruling, 2026-12-05).
+ *
  * Facts only the owner has are `<OwnerField>`s; the f-launch legal review fills them in.
  */
 
-export const PRIVACY_UPDATED = '7 December 2026';
+/**
+ * The policy's version. `lib/app/waitlist-config.ts` names it as the waitlist's `consentVersion`, so each entry
+ * records the policy it joined under: change the two together (`tests/unit/lib/app/waitlist-config.test.ts`).
+ */
+export const PRIVACY_UPDATED = '8 December 2026';
 
 const description = `What ${BRAND.name} keeps about you, what is public, who else handles it, and how to download or delete it.`;
 
@@ -69,6 +77,10 @@ export default function PrivacyPolicyPage() {
           <li>
             A video or recording on a synth&apos;s page plays from YouTube, Vimeo, Spotify, Bandcamp
             or SoundCloud, and nothing of its player loads until you press play.
+          </li>
+          <li>
+            If you join the waitlist, we keep your email address and your answers to email you about
+            invitations, new synths and the apps, until you leave.
           </li>
           <li>Analytics run only if you accept optional cookies.</li>
           <li>
@@ -115,6 +127,35 @@ export default function PrivacyPolicyPage() {
           We use this data to run {BRAND.name} for you, which is the contract between us. We keep
           your account secure and shared patches free of abuse because we have a legitimate interest
           in doing so. Analytics run only with your consent.
+        </p>
+      </LegalSection>
+
+      <LegalSection title="The waitlist" id="waitlist">
+        <p>
+          While accounts are by invitation, you can join the waitlist without an account. We keep
+          the email address you give, your name if you give it, and your answers to the form&apos;s
+          two questions: which synth you want to play next and which synths you own. We also keep
+          when you joined and the version of this policy you joined under, the language your browser
+          asked for, the site that linked you to us (its address only, without the rest of the
+          link), and any campaign tags in the link you followed.
+        </p>
+        <p>
+          We first email you a link to confirm the address is yours. Once you confirm it, we use the
+          list to send invitations in small groups, and to tell you about new synths as they go
+          live, the apps, and plans and prices when accounts open. We count the answers to decide
+          which synth to release next. We send that news from{' '}
+          <OwnerField>the newsletter service</OwnerField>, to which we copy the confirmed addresses
+          on the list. We use the list because you asked to join it, and you can leave at any time.
+        </p>
+        <p>
+          <strong>Leaving.</strong> The emails that confirm your address have a link to leave the
+          list, which deletes your entry at once. You can also write to{' '}
+          <OwnerField>privacy contact email</OwnerField>. Emails from the newsletter service carry
+          that service&apos;s own unsubscribe link.
+        </p>
+        <p>
+          If you accept an invitation, your entry is linked to your new account and goes when the
+          account does.
         </p>
       </LegalSection>
 
@@ -235,7 +276,12 @@ export default function PrivacyPolicyPage() {
           </li>
           <li>
             <strong>Resend</strong> sends account emails (confirming your address and resetting your
-            password) and passes on what you send through the contact form.
+            password), the waitlist&apos;s confirmation emails and invitations, and passes on what
+            you send through the contact form.
+          </li>
+          <li>
+            <OwnerField>the newsletter service</OwnerField> sends news to the waitlist, as{' '}
+            <a href="#waitlist">above</a>.
           </li>
           <li>
             <strong>YouTube, Vimeo, Spotify, Bandcamp and SoundCloud</strong> play a video or
@@ -279,6 +325,16 @@ export default function PrivacyPolicyPage() {
             so they are deleted on request to <OwnerField>privacy contact email</OwnerField>.
           </li>
           <li>A username you give up: held for 30 days.</li>
+          <li>
+            A waitlist entry you never confirm: 30 days from when you joined, or from the last
+            confirmation email we sent you.
+          </li>
+          <li>
+            A confirmed waitlist entry: until you leave, or until 12 months after the waitlist
+            closes. An entry we take off the list is kept for 90 days, so that joining again does
+            not put it back, and then deleted. An entry that became an account goes with the
+            account.
+          </li>
           <li>
             Reports and synth suggestions: kept after you delete your account, without your name, so
             moderators and admins can still act on them.

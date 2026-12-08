@@ -510,7 +510,18 @@ const SEAM_DEFAULTS: SeamDefault[] = [
       const seam = await vi.importActual<typeof import('@/lib/app/waitlist-config')>(
         '@/lib/app/waitlist-config'
       );
-      expect(seam.waitlistConfig).toBeNull();
+      // Know Your Synth fills this seam: the preview's waitlist, with the next-synth and owned-synths questions
+      // (`f-try-me` t-404). Its own tests are tests/unit/lib/app/waitlist-config*.test.ts.
+      expect(seam.waitlistConfig).toMatchObject({
+        consentVersion: '8 December 2026',
+        fields: [
+          { key: 'nextSynth', kind: 'select' },
+          { key: 'ownedSynths', kind: 'text' },
+        ],
+        joinPath: '/#waitlist',
+      });
+      expect(seam.waitlistConfig?.lists).toBeUndefined();
+      expect(seam.waitlistConfig?.screen).toBeUndefined();
     },
   },
   {

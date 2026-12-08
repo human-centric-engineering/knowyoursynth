@@ -6,7 +6,7 @@ and which of each live synth's sounds guests get. `f-try-me` (§56); the owner's
 (2026-12-05).
 
 This page is the binding design. What is built so far: the data, the switch and the admin API (t-400), the one scope
-every catalogue read goes through (t-401), and the admin page (t-402). The rest of what guests see is t-403 onwards,
+every catalogue read goes through (t-401), the admin page (t-402) and the waitlist (t-404). The rest of what guests see is t-403 onwards,
 and each task adds its section here as it lands.
 
 ## Who sees what
@@ -127,6 +127,30 @@ writes only through the admin API, and checks the GET's answer with `AdminTryMeS
 - Every save shows what the API answered beside its control, and a refused save through `<SaveError>`. An admin who
   may not write shared settings (at `multi`, outside the install org) sees every control disabled.
 - **The runbook** below is shown beside the controls. The page has its own copy: change both together.
+
+## The waitlist
+
+Sunrise's waitlist (`.context/waitlist/overview.md`), switched on by filling `lib/app/waitlist-config.ts` (t-404). The
+confirm and leave pages, the admin page (Admin → Waitlist), the CSV export and the invite waves are Sunrise's.
+
+- **Two questions, both optional.** "Which synth do you want to play next?" (`nextSynth`, a select) and "Which synths
+  do you own?" (`ownedSynths`, free text up to 500 characters, with "Any make and model, or none yet." as its help:
+  Sunrise's fields take no placeholder). A join with neither is still a join.
+- **The config offers every synth, the form only the Coming Soon ones.** The config's choices are every synth the app
+  defines (`SYNTH_DEFS`), by synth id, labelled "{maker} {name}", so the join route accepts any of them, before and
+  after a release. `<TryMeWaitlist>` (`components/app/try-me/waitlist.tsx`) cuts them to what a guest sees as Coming
+  Soon now, in catalogue order, and leaves the question out when nothing is. Releasing a synth needs no config
+  change. The choices are synths, not families: families live in the database, which the config cannot read, and a
+  synth's own page chooses that synth. The admin page counts answers per synth.
+- **Where it shows.** `SiteWaitlist` (Pricing and Apps) mounts `<TryMeWaitlist>`. The home page's `#waitlist` section
+  is t-405, and the Coming Soon teaser and guest prompts are t-403; `joinPath` is `/#waitlist`, where the login page
+  sends people while sign-ups are invite-only.
+- **Consent.** The consent line (`siteWaitlistCopy`) covers invitations, new synths and the apps: the list is exported
+  to the newsletter tool (owner ruling). `consentVersion` is the privacy page's date (`PRIVACY_UPDATED`), and its
+  section "The waitlist" says what an entry keeps and for how long. Change the two together;
+  `tests/unit/lib/app/waitlist-config.test.ts` fails when they differ.
+- **Retention** is Sunrise's defaults: unconfirmed 30 days, removed 90 days, a closed list 12 months after it closed.
+- **Sign-ups** are `SIGNUP_MODE=invite_only` for the preview (`.env.example`); opening up sets it back (below).
 
 ## Releasing a synth
 
