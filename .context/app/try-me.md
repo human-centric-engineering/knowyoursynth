@@ -178,7 +178,9 @@ once and pass both lists down. The waitlist forms come from `components/app/try-
 - **Guest prompts.** While sign-ups are invite-only and the app has a waitlist, a guest's **Save** (Save a copy…)
   opens a popover with §9's prompt, and the **tutor** panel shows its prompt in place of the sign-in line. **Join the
   waitlist** opens the form in a dialog over the page, and **Sign in** is for someone already invited. Both are
-  `components/app/try-me/guest-prompt.tsx`, neither portalled, so they work with the player full screen. The page
+  `components/app/try-me/guest-prompt.tsx`, neither portalled, so they work with the player full screen. The dialog is a
+  native modal, which makes the rest of the page inert, so it provides itself as the portal container
+  (`components/ui/portal-container.tsx`, divergence row 23) and the form's select and help open inside it. The page
   renders the form (`guestWaitlist`) only for a request with no session. Someone signed in, or anyone while sign-ups
   are open, sees Save and the tutor as before.
 - **No synth chosen in a guest prompt.** The question offers only Coming Soon synths, and a guest prompt is on a live

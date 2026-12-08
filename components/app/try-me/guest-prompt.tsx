@@ -14,11 +14,12 @@
  * full-screen element.
  */
 
-import { useId, useRef, useState, type ReactNode, type RefObject } from 'react';
+import { useCallback, useId, useRef, useState, type ReactNode, type RefObject } from 'react';
 import Link from 'next/link';
 import * as Popover from '@radix-ui/react-popover';
 
 import { useDialog } from '@/components/app/synth/use-dialog';
+import { PortalContainerContext } from '@/components/ui/portal-container';
 
 /** The prompt's words: what needs an account, then a line under the two ways on, if any. */
 export interface GuestPromptCopy {
@@ -55,9 +56,18 @@ function WaitlistDialog({
   const { ref, close } = useDialog(open);
   // Its own id: a guest's page has two of these, Save's and the tutor's.
   const headingId = useId();
+  // The form's menus (its select, its help) open inside the dialog: a modal one makes the rest of the page inert.
+  const [host, setHost] = useState<HTMLDialogElement | null>(null);
+  const hostRef = useCallback(
+    (node: HTMLDialogElement | null) => {
+      ref.current = node;
+      setHost(node);
+    },
+    [ref]
+  );
   return (
     <dialog
-      ref={ref}
+      ref={hostRef}
       aria-labelledby={headingId}
       onClose={() => {
         onClose();
@@ -80,7 +90,9 @@ function WaitlistDialog({
           </button>
         </div>
         {/* Only while open, so the form's fields are on the page once. */}
-        {open && waitlist}
+        <PortalContainerContext.Provider value={host}>
+          {open && waitlist}
+        </PortalContainerContext.Provider>
       </div>
     </dialog>
   );

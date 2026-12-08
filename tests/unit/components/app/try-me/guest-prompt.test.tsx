@@ -10,6 +10,7 @@ import { describe, expect, it } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import {
   GUEST_PROMPTS,
   GuestPrompt,
@@ -106,5 +107,22 @@ describe('GuestPrompt (the tutor)', () => {
 
     await user.click(screen.getByRole('button', { name: 'Close' }));
     await waitFor(() => expect(document.activeElement).toBe(join));
+  });
+});
+
+describe('the waitlist dialog', () => {
+  it("opens the form's portalled menus inside it, since a modal dialog makes the rest of the page inert", async () => {
+    const form = (
+      <Popover open>
+        <PopoverTrigger>Owned synths help</PopoverTrigger>
+        <PopoverContent>Any make and model, or none yet</PopoverContent>
+      </Popover>
+    );
+    render(<GuestPrompt copy={GUEST_PROMPTS.tutor} signInHref={SIGN_IN} waitlist={form} />);
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Join the waitlist' }));
+
+    expect(screen.getByRole('dialog', { name: 'Join the waitlist' })).toContainElement(
+      await screen.findByText('Any make and model, or none yet')
+    );
   });
 });
