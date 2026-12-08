@@ -30,7 +30,9 @@ export interface TryMeWaitlistProps {
 
 /**
  * The form's fields: the config's, with the next-synth choices cut to `comingSoonIds` in that order. A choice the
- * config does not offer is never added, and the question goes when no choice is left.
+ * config does not offer is never added, and the question goes when no choice is left. That holds only while the
+ * question is optional: the join route checks the whole config, so a required next synth the form left out would
+ * refuse every join.
  */
 export function tryMeWaitlistFields(
   fields: readonly WaitlistFieldShape[],

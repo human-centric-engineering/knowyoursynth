@@ -143,8 +143,8 @@ export default function PrivacyPolicyPage() {
         <p>
           We first email you a link to confirm the address is yours. Once you confirm it, we use the
           list to send invitations in small groups, and to tell you about new synths as they go
-          live, the apps, and plans and prices when accounts open. We count the answers to decide
-          which synth to release next. We send that news from{' '}
+          live, the apps, and plans and prices when accounts open. Your answers help us decide which
+          synth to release next. We send that news from{' '}
           <OwnerField>the newsletter service</OwnerField>, to which we copy the confirmed addresses
           on the list. We use the list because you asked to join it, and you can leave at any time.
         </p>
