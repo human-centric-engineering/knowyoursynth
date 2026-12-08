@@ -10,6 +10,7 @@ import { SynthPage } from '@/components/app/synth/synth-page';
 import { sitePickerForPage } from '@/lib/app/picker/site-settings';
 import { sharedSoundHref } from '@/components/app/synth/routes';
 import { guestWaitlist, teaserWaitlist } from '@/components/app/try-me/guest-waitlist';
+import { isInviteOnly } from '@/lib/auth/signup-mode';
 import {
   getComingSoonSynth,
   getSynthDetail,
@@ -95,7 +96,13 @@ export default async function SharedSoundRoute({ params, searchParams }: Props) 
   const shared = await readShared(id, slug);
   if (!shared) notFound();
   if (shared.kind === 'teaser')
-    return <ComingSoon synth={shared.teaser} waitlist={teaserWaitlist(shared.teaser.id)} />;
+    return (
+      <ComingSoon
+        synth={shared.teaser}
+        waitlist={await teaserWaitlist(shared.teaser.id)}
+        inviteOnly={isInviteOnly()}
+      />
+    );
   const { sound, synths, comingSoon, scope } = shared;
 
   const [detail, pickerSite, waitlist] = await Promise.all([

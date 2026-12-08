@@ -362,18 +362,18 @@ export function pickerGroups(
   const found = (row: PickerRow) =>
     (!q || matches(row, q)) &&
     (kinds.length === 0 || (row.kind !== null && (kinds as readonly string[]).includes(row.kind)));
-  // Coming Soon rows are listed apart, after the rest: they take no part in a lineage or a brand's group.
-  const all = rows.filter((row) => !row.comingSoon);
-  const kept = all.filter(found);
+  // Coming Soon rows are listed apart, after the rest, and never in a brand's group. A lineage still sees them, so a
+  // live recreation of an instrument only a Coming Soon synth models keeps its original over it, as context.
+  const kept = rows.filter((row) => !row.comingSoon && found(row));
   const sort = sorter(order);
   const soon = rows.filter((row) => row.comingSoon && found(row));
-  const groups = liveGroups(all, kept, group, sort);
+  const groups = liveGroups(rows, kept, group, sort);
   return soon.length
     ? [...groups, { label: COMING_SOON_LABEL, comingSoon: true, rows: soon.sort(sort).map(listed) }]
     : groups;
 }
 
-/** The rows the viewer may play, grouped as chosen. */
+/** The rows the viewer may play, grouped as chosen. `all` is every row, for a lineage to find originals in. */
 function liveGroups(
   all: readonly PickerRow[],
   kept: readonly PickerRow[],

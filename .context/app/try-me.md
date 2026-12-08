@@ -163,13 +163,18 @@ once and pass both lists down. The waitlist forms come from `components/app/try-
 
 - **The picker** (`picker-entries.ts`, `synth-picker.tsx`) lists the live synths as chosen (by brand, by name or by
   lineage), then a **Coming soon** group of every Coming Soon synth, in the order chosen, under no brand and in no
-  lineage. The box and the kinds find them like any other row. A row has its picture and a plain "Coming soon" tag,
+  lineage of its own. A live synth that recreates one still sits under it by lineage, with the original shown dimmed
+  as context, as a filtered-out original is. The box and the kinds find them like any other row. A row has its picture and a plain "Coming soon" tag,
   and choosing it goes to the synth's address, which is its teaser. A signed-in viewer, or anyone while try-me is off,
   has no Coming Soon synths, so the group is never there for them.
 - **The version switch** shows only served members. `listFamilies(scope)` already leaves out a Coming Soon member
   (t-401), and the family rule keeps a family from being half live.
 - **The teaser** gets the waitlist form whenever the app has a waitlist (`teaserWaitlist`), with the synth already
-  chosen as the one they want next. Sunrise's form takes `defaultDetails` for that (divergence row 22).
+  chosen as the one they want next. Sunrise's form takes `defaultDetails` for that (divergence row 22). Its line
+  that people invited from the list get an account shows only while sign-ups are by invitation.
+- **The form is settled on the server.** `teaserWaitlist` and `guestWaitlist` render the form before handing it down,
+  so a list that cannot be read, or no list, is no form: the teaser drops its waitlist section and Save and the tutor
+  keep their sign-in links, rather than showing a heading over nothing or a Join button that opens an empty dialog.
 - **Guest prompts.** While sign-ups are invite-only and the app has a waitlist, a guest's **Save** (Save a copy…)
   opens a popover with §9's prompt, and the **tutor** panel shows its prompt in place of the sign-in line. **Join the
   waitlist** opens the form in a dialog over the page, and **Sign in** is for someone already invited. Both are

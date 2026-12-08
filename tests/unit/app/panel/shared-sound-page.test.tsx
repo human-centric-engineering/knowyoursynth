@@ -45,9 +45,10 @@ vi.mock('@/components/app/synth/synth-page', () => ({ SynthPage: () => null }));
 const mockCatalogue = vi.hoisted(() => vi.fn());
 
 // The waitlist forms a guest is handed (t-403): which ones, and when, are their own test (guest-waitlist.test.tsx).
+vi.mock('@/lib/auth/signup-mode', () => ({ isInviteOnly: () => true }));
 vi.mock('@/components/app/try-me/guest-waitlist', () => ({
   guestWaitlist: vi.fn(async () => null),
-  teaserWaitlist: vi.fn((id: string) => ({ form: 'teaser', id })),
+  teaserWaitlist: vi.fn(async (id: string) => ({ form: 'teaser', id })),
 }));
 vi.mock('@/lib/app/catalogue/read', () => ({
   getComingSoonSynth: vi.fn(async () => null),
@@ -210,7 +211,12 @@ describe('the metadata', () => {
     vi.mocked(getComingSoonSynth).mockResolvedValue(teaser);
     const el = (await SharedSoundRoute(props('model-d'))) as ReactElement;
     expect(el.type).toBe(ComingSoon);
-    expect(el.props).toEqual({ synth: teaser, waitlist: { form: 'teaser', id: 'model-d' } });
+    // the invitation line only while sign-ups are by invitation
+    expect(el.props).toEqual({
+      synth: teaser,
+      waitlist: { form: 'teaser', id: 'model-d' },
+      inviteOnly: true,
+    });
     expect(listCatalogue).toHaveBeenCalledWith(GUEST_PREVIEW);
     expect(getComingSoonSynth).toHaveBeenCalledWith('model-d', GUEST_PREVIEW);
     expect(await generateMetadata(props('model-d'))).toEqual({

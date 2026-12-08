@@ -38,7 +38,7 @@ const mockCatalogue = vi.hoisted(() => vi.fn());
 // The waitlist forms a guest is handed (t-403): which ones, and when, are their own test (guest-waitlist.test.tsx).
 vi.mock('@/components/app/try-me/guest-waitlist', () => ({
   guestWaitlist: vi.fn(async () => null),
-  teaserWaitlist: vi.fn((id: string) => ({ form: 'teaser', id })),
+  teaserWaitlist: vi.fn(async (id: string) => ({ form: 'teaser', id })),
 }));
 vi.mock('@/lib/app/catalogue/read', () => ({
   getComingSoonSynth: vi.fn(async () => null),

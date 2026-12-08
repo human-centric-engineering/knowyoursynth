@@ -1,68 +1,83 @@
 /**
  * Which waitlist forms the synth pages hand down (`f-try-me` t-403): the teaser's whenever there is a waitlist, with
- * its synth chosen; the guest prompts' only for a guest while sign-ups are by invitation.
+ * its synth chosen; the guest prompts' only for a guest while sign-ups are by invitation. Either is the form already
+ * rendered, so a form that renders nothing (the list unreadable, or none) is no form at all.
  *
  * @see components/app/try-me/guest-waitlist.tsx
  */
-import type { ReactElement } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-const { mockConfig, mockInviteOnly, mockSession } = vi.hoisted(() => ({
+const { mockConfig, mockInviteOnly, mockSession, mockForm } = vi.hoisted(() => ({
   mockConfig: vi.fn(),
   mockInviteOnly: vi.fn(),
   mockSession: vi.fn(),
+  mockForm: vi.fn(),
 }));
 
 vi.mock('@/lib/waitlist/config', () => ({ getWaitlistConfig: mockConfig }));
 vi.mock('@/lib/auth/signup-mode', () => ({ isInviteOnly: mockInviteOnly }));
 vi.mock('@/lib/auth/utils', () => ({ getServerSession: mockSession }));
-vi.mock('@/components/app/marketing/site-waitlist', () => ({ SiteWaitlist: () => null }));
+vi.mock('@/components/app/try-me/waitlist', () => ({ TryMeWaitlist: mockForm }));
 
 import { guestWaitlist, teaserWaitlist } from '@/components/app/try-me/guest-waitlist';
-import { SiteWaitlist } from '@/components/app/marketing/site-waitlist';
+import { siteWaitlistProps } from '@/components/app/marketing/site-waitlist';
 
 const CONFIG = { consentVersion: 'v1', fields: [] };
+const FORM = <form aria-label="The waitlist" />;
 
 beforeEach(() => {
   vi.clearAllMocks();
   mockConfig.mockReturnValue(CONFIG);
   mockInviteOnly.mockReturnValue(true);
   mockSession.mockResolvedValue(null);
+  mockForm.mockResolvedValue(FORM);
 });
 
 describe('teaserWaitlist', () => {
-  it('is the form with the synth chosen as the one they want next', () => {
-    const el = teaserWaitlist('sub-37') as ReactElement<{ nextSynth?: string }>;
-
-    expect(el.type).toBe(SiteWaitlist);
-    expect(el.props.nextSynth).toBe('sub-37');
+  it('is the form, rendered with the site words and the synth chosen as the one they want next', async () => {
+    expect(await teaserWaitlist('sub-37')).toBe(FORM);
+    expect(mockForm).toHaveBeenCalledWith(siteWaitlistProps('sub-37'));
+    expect(mockForm.mock.calls[0][0]).toMatchObject({ nextSynth: 'sub-37' });
   });
 
-  it('is the form with sign-ups open too: the teaser is about the synth, not the account', () => {
+  it('is the form with sign-ups open too: the teaser is about the synth, not the account', async () => {
     mockInviteOnly.mockReturnValue(false);
 
-    expect(teaserWaitlist('sub-37')).toBeTruthy();
+    expect(await teaserWaitlist('sub-37')).toBe(FORM);
   });
 
-  it('is nothing without a waitlist', () => {
+  it('is nothing when the form renders nothing (the list unreadable, or none to join)', async () => {
+    mockForm.mockResolvedValue(null);
+
+    expect(await teaserWaitlist('sub-37')).toBeNull();
+  });
+
+  it('is nothing without a waitlist, and renders no form', async () => {
     mockConfig.mockReturnValue(null);
 
-    expect(teaserWaitlist('sub-37')).toBeUndefined();
+    expect(await teaserWaitlist('sub-37')).toBeNull();
+    expect(mockForm).not.toHaveBeenCalled();
   });
 });
 
 describe('guestWaitlist', () => {
   it('is the form, with no synth chosen, for a guest while sign-ups are by invitation', async () => {
-    const el = (await guestWaitlist()) as ReactElement<{ nextSynth?: string }>;
+    expect(await guestWaitlist()).toBe(FORM);
+    expect(mockForm).toHaveBeenCalledWith(siteWaitlistProps());
+    expect(mockForm.mock.calls[0][0]).toMatchObject({ nextSynth: undefined });
+  });
 
-    expect(el.type).toBe(SiteWaitlist);
-    expect(el.props.nextSynth).toBeUndefined();
+  it('is nothing when the form renders nothing, so Save and the tutor keep sign-in', async () => {
+    mockForm.mockResolvedValue(null);
+
+    expect(await guestWaitlist()).toBeNull();
   });
 
   it('is nothing for someone signed in, whose Save and tutor are unchanged', async () => {
     mockSession.mockResolvedValue({ user: { id: 'u1' }, session: { id: 's1' } });
 
     expect(await guestWaitlist()).toBeNull();
+    expect(mockForm).not.toHaveBeenCalled();
   });
 
   it('is nothing with sign-ups open, and reads no session', async () => {

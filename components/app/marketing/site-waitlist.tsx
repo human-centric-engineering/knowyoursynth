@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import { TryMeWaitlist } from '@/components/app/try-me/waitlist';
+import { TryMeWaitlist, type TryMeWaitlistProps } from '@/components/app/try-me/waitlist';
 import type { WaitlistFormCopy } from '@/components/waitlist/waitlist-form';
 
 /**
@@ -38,11 +38,14 @@ export const siteWaitlistCopy: Partial<WaitlistFormCopy> = {
  * ahead of time, as its own page does (t-403).
  */
 export function SiteWaitlist({ nextSynth }: { nextSynth?: string } = {}) {
-  return (
-    <TryMeWaitlist
-      copy={siteWaitlistCopy}
-      nextSynth={nextSynth}
-      className="mt-5 rounded-lg border border-(--kys-line) bg-(--kys-surface) p-5"
-    />
-  );
+  return <TryMeWaitlist {...siteWaitlistProps(nextSynth)} />;
+}
+
+/** `<SiteWaitlist>`'s props for `<TryMeWaitlist>`, for a caller that renders the form itself (`guestWaitlist`). */
+export function siteWaitlistProps(nextSynth?: string): TryMeWaitlistProps {
+  return {
+    copy: siteWaitlistCopy,
+    nextSynth,
+    className: 'mt-5 rounded-lg border border-(--kys-line) bg-(--kys-surface) p-5',
+  };
 }

@@ -11,9 +11,19 @@ import type { ComingSoonSynth } from '@/lib/app/catalogue/read';
  *
  * Nothing here is about its sounds: a guest is not served them until it is live (`lib/app/catalogue/scope.ts`).
  * `waitlist` is the join form, with this synth chosen as the one they want next (`teaserWaitlist`, t-403); without a
- * waitlist the page asks nobody to join a list it has no form for. The words are `.context/app/planning/site-copy.md` §8.
+ * waitlist the page asks nobody to join a list it has no form for. The words are `.context/app/planning/site-copy.md` §8;
+ * the line about invitations only while sign-ups are by invitation (`inviteOnly`), since with them open anyone can sign up.
  */
-export function ComingSoon({ synth, waitlist }: { synth: ComingSoonSynth; waitlist?: ReactNode }) {
+export function ComingSoon({
+  synth,
+  waitlist,
+  inviteOnly = false,
+}: {
+  synth: ComingSoonSynth;
+  waitlist?: ReactNode;
+  /** Sign-ups by invitation: the list is the way to an account, and the words say so. */
+  inviteOnly?: boolean;
+}) {
   return (
     <article className="mx-auto w-full max-w-[720px] flex-1 px-4 py-12 text-(--kys-text) sm:px-6">
       <p className="kys-label text-(--kys-accent)">Coming soon</p>
@@ -37,8 +47,10 @@ export function ComingSoon({ synth, waitlist }: { synth: ComingSoonSynth; waitli
           </h2>
           <p className="mt-2 text-[15px] text-(--kys-muted)">
             A new synth family goes live every few days. Join the waitlist and we&apos;ll email you
-            when this one does. People invited from the list get an account, and an account plays
-            every synth, this one included.
+            when this one does.{' '}
+            {inviteOnly
+              ? 'People invited from the list get an account, and an account plays every synth, this one included.'
+              : 'An account plays every synth, this one included.'}
           </p>
           {waitlist}
         </section>

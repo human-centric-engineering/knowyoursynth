@@ -570,4 +570,44 @@ describe('Coming Soon synths, for a guest in try-me (t-403)', () => {
     expect(rows.map((r) => r.key)).toEqual(['td-3', 'tb-303', 'model-d', 'jp-8080']);
     expect(rows.find((r) => r.key === 'model-d')?.instrumentId).toBe('behringer-model-d');
   });
+
+  it('by lineage, keeps a Coming Soon original over the live synth that recreates it, as context', () => {
+    // The TB-303 is Coming Soon and the only synth modelling its instrument; the TD-3, live, recreates it.
+    const live = [FAMILY_SYNTHS.find((s) => s.id === 'td-3')!];
+    const soon = [FAMILY_SYNTHS.find((s) => s.id === 'tb-303')!];
+    const bank = [
+      {
+        id: 'roland-tb-303',
+        name: 'Roland TB-303',
+        maker: 'Roland',
+        year: '1981',
+        kind: 'mono',
+        summary: 'Bass line',
+        synths: ['tb-303'],
+      },
+      {
+        id: 'behringer-td-3',
+        name: 'Behringer TD-3',
+        maker: 'Behringer',
+        year: '2019',
+        kind: 'mono',
+        summary: 'A copy',
+        synths: ['td-3'],
+        recreationOf: 'roland-tb-303',
+      },
+    ];
+    const groups = pickerGroups(live, [], '', {
+      unmodelled: true,
+      bank,
+      scope: 'all',
+      group: 'lineage',
+      comingSoon: soon,
+    });
+    expect(groups[0].rows.map((r) => [r.key, r.depth ?? 0, r.context ?? false])).toEqual([
+      ['tb-303', 0, true],
+      ['td-3', 1, false],
+    ]);
+    expect(groups[0].rows[1].relation).toBe('Recreation');
+    expect(keys(groups).at(-1)).toBe('Coming soon: tb-303');
+  });
 });

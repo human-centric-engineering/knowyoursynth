@@ -14,7 +14,7 @@
  * full-screen element.
  */
 
-import { useRef, useState, type ReactNode, type RefObject } from 'react';
+import { useId, useRef, useState, type ReactNode, type RefObject } from 'react';
 import Link from 'next/link';
 import * as Popover from '@radix-ui/react-popover';
 
@@ -53,10 +53,12 @@ function WaitlistDialog({
   returnTo: RefObject<HTMLElement | null>;
 }) {
   const { ref, close } = useDialog(open);
+  // Its own id: a guest's page has two of these, Save's and the tutor's.
+  const headingId = useId();
   return (
     <dialog
       ref={ref}
-      aria-labelledby="guest-waitlist-h"
+      aria-labelledby={headingId}
       onClose={() => {
         onClose();
         returnTo.current?.focus();
@@ -65,7 +67,7 @@ function WaitlistDialog({
     >
       <div className="flex flex-col gap-2 p-5 sm:p-6">
         <div className="flex items-start justify-between gap-4">
-          <h2 id="guest-waitlist-h" className="kys-display text-[19px] leading-tight">
+          <h2 id={headingId} className="kys-display text-[19px] leading-tight">
             Join the waitlist
           </h2>
           <button

@@ -44,6 +44,18 @@ describe('ComingSoon', () => {
     expect(section).toContainElement(screen.getByRole('form', { name: 'Join the waitlist' }));
   });
 
+  it('says the list leads to an account only while sign-ups are by invitation', () => {
+    const form = <form aria-label="Join the waitlist" />;
+    const { rerender } = render(<ComingSoon synth={SYNTH} waitlist={form} inviteOnly />);
+    expect(screen.getByText(/People invited from the list get an account/)).toBeInTheDocument();
+
+    rerender(<ComingSoon synth={SYNTH} waitlist={form} />);
+    expect(screen.queryByText(/People invited from the list/)).toBeNull();
+    expect(
+      screen.getByText(/An account plays every synth, this one included\./)
+    ).toBeInTheDocument();
+  });
+
   it('asks nobody to join a waitlist it has no form for', () => {
     render(<ComingSoon synth={SYNTH} />);
 

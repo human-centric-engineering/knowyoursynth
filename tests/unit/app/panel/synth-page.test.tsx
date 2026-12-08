@@ -50,9 +50,10 @@ vi.mock('@/lib/app/catalogue/read', () => ({
 
 // The waitlist forms a guest is handed (t-403): which ones, and when, are their own test (guest-waitlist.test.tsx).
 const GUEST_FORM = vi.hoisted(() => ({ form: 'guest' }));
+vi.mock('@/lib/auth/signup-mode', () => ({ isInviteOnly: () => true }));
 vi.mock('@/components/app/try-me/guest-waitlist', () => ({
   guestWaitlist: vi.fn(async () => GUEST_FORM),
-  teaserWaitlist: vi.fn((id: string) => ({ form: 'teaser', id })),
+  teaserWaitlist: vi.fn(async (id: string) => ({ form: 'teaser', id })),
 }));
 
 vi.mock('@/lib/app/families/read', () => ({
@@ -143,7 +144,12 @@ describe('/synths/[id]', () => {
 
     expect(el.type).toBe(ComingSoon);
     // with the waitlist form, this synth chosen (t-403)
-    expect(el.props).toEqual({ synth: teaser, waitlist: { form: 'teaser', id: 'model-d' } });
+    // the invitation line only while sign-ups are by invitation
+    expect(el.props).toEqual({
+      synth: teaser,
+      waitlist: { form: 'teaser', id: 'model-d' },
+      inviteOnly: true,
+    });
     expect(getComingSoonSynth).toHaveBeenCalledWith('model-d', GUEST_PREVIEW);
     expect(notFound).not.toHaveBeenCalled();
     // read alone: none of the panel's reads would be shown

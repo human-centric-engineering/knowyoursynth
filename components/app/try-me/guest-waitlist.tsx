@@ -8,25 +8,31 @@
  * - **The guest prompts** (Save and the tutor) get it only for a guest while sign-ups are by invitation, which is when
  *   the waitlist is the way to an account. With sign-ups open, or for anyone signed in, there is none, and those
  *   controls send a guest to sign in as before.
+ *
+ * Each is the form already rendered, so null means there is no form: `<TryMeWaitlist>` renders nothing when the list
+ * cannot be read or there is none to join, and a page handed an element that renders nothing would show a teaser asking
+ * people to join, or a Join button opening an empty dialog.
  */
 import type { ReactNode } from 'react';
 
-import { SiteWaitlist } from '@/components/app/marketing/site-waitlist';
+import { siteWaitlistProps } from '@/components/app/marketing/site-waitlist';
+import { TryMeWaitlist } from '@/components/app/try-me/waitlist';
 import { isInviteOnly } from '@/lib/auth/signup-mode';
 import { getServerSession } from '@/lib/auth/utils';
 import { getWaitlistConfig } from '@/lib/waitlist/config';
 
-/** The form for a Coming Soon synth's teaser, with that synth chosen; undefined when the app has no waitlist. */
-export function teaserWaitlist(synthId: string): ReactNode | undefined {
-  return getWaitlistConfig() ? <SiteWaitlist nextSynth={synthId} /> : undefined;
+/** The form for a Coming Soon synth's teaser, with that synth chosen; null when there is no form to show. */
+export async function teaserWaitlist(synthId: string): Promise<ReactNode | null> {
+  if (!getWaitlistConfig()) return null;
+  return TryMeWaitlist(siteWaitlistProps(synthId));
 }
 
 /**
- * The form a guest prompt opens, or null when nobody is prompted: sign-ups open, no waitlist, or a viewer signed in.
- * The session is read last, and only while the other two hold, so an open site reads nothing more than before.
+ * The form a guest prompt opens, or null when nobody is prompted: sign-ups open, no waitlist, a viewer signed in, or
+ * no form to show. The session is read only while the first two hold, so an open site reads nothing more than before.
  */
 export async function guestWaitlist(): Promise<ReactNode | null> {
   if (!isInviteOnly() || !getWaitlistConfig()) return null;
   if (await getServerSession()) return null;
-  return <SiteWaitlist />;
+  return TryMeWaitlist(siteWaitlistProps());
 }

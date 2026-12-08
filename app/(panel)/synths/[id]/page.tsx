@@ -8,6 +8,7 @@ import { ComingSoon } from '@/components/app/synth/coming-soon';
 import { SynthPage } from '@/components/app/synth/synth-page';
 import { sitePickerForPage } from '@/lib/app/picker/site-settings';
 import { guestWaitlist, teaserWaitlist } from '@/components/app/try-me/guest-waitlist';
+import { isInviteOnly } from '@/lib/auth/signup-mode';
 import {
   getComingSoonSynth,
   getSynthDetail,
@@ -89,7 +90,14 @@ export default async function SynthRoute({ params, searchParams }: Props) {
   const scope = await getCatalogueScope();
   // A guest in try-me on a Coming Soon synth gets its teaser, read alone: none of the panel's reads would be shown.
   const teaser = scope.preview ? await getComingSoonSynth(id, scope) : null;
-  if (teaser) return <ComingSoon synth={teaser} waitlist={teaserWaitlist(teaser.id)} />;
+  if (teaser)
+    return (
+      <ComingSoon
+        synth={teaser}
+        waitlist={await teaserWaitlist(teaser.id)}
+        inviteOnly={isInviteOnly()}
+      />
+    );
   const [detail, catalogue, families, pickerSite, waitlist] = await Promise.all([
     getSynthDetail(id, scope),
     listCatalogue(scope),
