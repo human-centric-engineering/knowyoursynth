@@ -6,8 +6,8 @@ and which of each live synth's sounds guests get. `f-try-me` (§56); the owner's
 (2026-12-05).
 
 This page is the binding design. What is built so far: the data, the switch and the admin API (t-400), the one scope
-every catalogue read goes through (t-401), the admin page (t-402) and the waitlist (t-404). The rest of what guests see is t-403 onwards,
-and each task adds its section here as it lands.
+every catalogue read goes through (t-401), the admin page (t-402), the waitlist (t-404) and what a guest sees on a
+synth (t-403). The home page is t-405, and it adds its section here when it lands.
 
 ## Who sees what
 
@@ -144,8 +144,8 @@ confirm and leave pages, the admin page (Admin → Waitlist), the CSV export and
   synth's own page chooses that synth. `GET /api/v1/waitlist` therefore lists every synth, live and unlisted ones too:
   their ids and names are already public in the repository. Sunrise's admin page filters by an exact answer (a synth id) and can invite a
   wave by it; it does not count the answers per synth.
-- **Where it shows.** `SiteWaitlist` (Pricing and Apps) mounts `<TryMeWaitlist>`. The home page's `#waitlist` section
-  is t-405, and the Coming Soon teaser and guest prompts are t-403. `joinPath`, where the login page sends people
+- **Where it shows.** `SiteWaitlist` mounts `<TryMeWaitlist>` on Pricing and Apps, a Coming Soon synth's teaser and
+  the guest prompts (below). The home page's `#waitlist` section is t-405. `joinPath`, where the login page sends people
   while sign-ups are invite-only, is `/pricing` until t-405 gives the home page its form, and then `/#waitlist`.
 - **Consent.** The consent line (`siteWaitlistCopy`) covers invitations, new synths and the apps: the list is exported
   to the newsletter tool (owner ruling). `consentVersion` is the privacy page's date (`PRIVACY_UPDATED`), and its
@@ -154,6 +154,34 @@ confirm and leave pages, the admin page (Admin → Waitlist), the CSV export and
 - **Retention** is Sunrise's defaults: unconfirmed 30 days, removed 90 days, a closed list 12 months after it closed.
 - **Sign-ups:** production sets `SIGNUP_MODE=invite_only` for the preview (documented in `.env.example`, where it stays
   commented out for local copies); opening up sets it back (below).
+
+## What a guest sees on a synth
+
+t-403. The words are `.context/app/planning/site-copy.md` §8 and §9. The server pages
+(`app/(panel)/synths/[id]/page.tsx`, its `s/` and `p/` pages, and `synths/about/[instrument]`) read the catalogue
+once and pass both lists down. The waitlist forms come from `components/app/try-me/guest-waitlist.tsx`.
+
+- **The picker** (`picker-entries.ts`, `synth-picker.tsx`) lists the live synths as chosen (by brand, by name or by
+  lineage), then a **Coming soon** group of every Coming Soon synth, in the order chosen, under no brand and in no
+  lineage. The box and the kinds find them like any other row. A row has its picture and a plain "Coming soon" tag,
+  and choosing it goes to the synth's address, which is its teaser. A signed-in viewer, or anyone while try-me is off,
+  has no Coming Soon synths, so the group is never there for them.
+- **The version switch** shows only served members. `listFamilies(scope)` already leaves out a Coming Soon member
+  (t-401), and the family rule keeps a family from being half live.
+- **The teaser** gets the waitlist form whenever the app has a waitlist (`teaserWaitlist`), with the synth already
+  chosen as the one they want next. Sunrise's form takes `defaultDetails` for that (divergence row 22).
+- **Guest prompts.** While sign-ups are invite-only and the app has a waitlist, a guest's **Save** (Save a copy…)
+  opens a popover with §9's prompt, and the **tutor** panel shows its prompt in place of the sign-in line. **Join the
+  waitlist** opens the form in a dialog over the page, and **Sign in** is for someone already invited. Both are
+  `components/app/try-me/guest-prompt.tsx`, neither portalled, so they work with the player full screen. The page
+  renders the form (`guestWaitlist`) only for a request with no session. Someone signed in, or anyone while sign-ups
+  are open, sees Save and the tutor as before.
+- **No synth chosen in a guest prompt.** The question offers only Coming Soon synths, and a guest prompt is on a live
+  synth, so the form starts at no preference there. §9's "with the synth on the panel chosen" cannot apply.
+- **Share and publish** are on a guest's page nowhere: they act on a patch of one's own, which a guest has none of.
+  Their sign-in links that remain (My patches, the pattern library, a shared patch's Save a copy) go to the login
+  page, which says "Accounts are by invitation for now" with a link to the waitlist (Sunrise's
+  `WaitlistLoginNotice`, `joinPath`).
 
 ## Releasing a synth
 
