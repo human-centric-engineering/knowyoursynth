@@ -16,7 +16,9 @@ import type { SocialChannel } from '@/components/app/marketing/social';
 const { channels } = vi.hoisted(() => ({ channels: [] as SocialChannel[] }));
 // Whether the app has a waitlist, set per case: with none, the form renders nothing, so its prompts are left out.
 const { waitlist } = vi.hoisted(() => ({ waitlist: { on: true } }));
-vi.mock('@/lib/waitlist/config', () => ({ isWaitlistEnabled: () => waitlist.on }));
+vi.mock('@/lib/waitlist/config', () => ({
+  getWaitlistConfig: () => (waitlist.on ? { joinPath: '/pricing' } : null),
+}));
 
 vi.mock('@/components/app/marketing/social', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/components/app/marketing/social')>()),
@@ -69,7 +71,7 @@ describe('contact page', () => {
     render(<ContactPage />);
     expect(screen.getByRole('link', { name: 'join the waitlist' })).toHaveAttribute(
       'href',
-      '/#waitlist'
+      '/pricing'
     );
     expect(
       screen.getByText(/If the synth you want isn.t listed at all, tell us here\./)

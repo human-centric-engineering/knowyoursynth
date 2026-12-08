@@ -80,7 +80,8 @@ export default function PrivacyPolicyPage() {
           </li>
           <li>
             If you join the waitlist, we keep your email address and your answers to email you about
-            invitations, new synths and the apps, until you leave.
+            invitations, new synths and the apps, until you leave or for as long as{' '}
+            <a href="#how-long">set out below</a>.
           </li>
           <li>Analytics run only if you accept optional cookies.</li>
           <li>
@@ -307,7 +308,7 @@ export default function PrivacyPolicyPage() {
         </p>
       </LegalSection>
 
-      <LegalSection title="How long we keep it">
+      <LegalSection title="How long we keep it" id="how-long">
         <ul>
           <li>Your account and what you made: until you delete them, or your account.</li>
           <li>

@@ -8,7 +8,7 @@ import { channelsWithUrl, socialChannels } from '@/components/app/marketing/soci
 import { ContactForm } from '@/components/forms/contact-form';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { BRAND } from '@/lib/brand';
-import { isWaitlistEnabled } from '@/lib/waitlist/config';
+import { getWaitlistConfig } from '@/lib/waitlist/config';
 
 /**
  * `/contact` (`f-front-door` t-63, `.context/app/planning/site-copy.md` §3; the preview's words are §11,
@@ -34,6 +34,7 @@ const textLink = 'text-(--kys-accent) underline-offset-4 hover:underline';
 
 export default function ContactPage() {
   const channels = channelsWithUrl(socialChannels);
+  const joinPath = getWaitlistConfig()?.joinPath;
   return (
     <div className="kys-frame mx-auto w-full max-w-[1040px] px-4 py-12 text-(--kys-text) sm:px-6 md:py-16">
       <header className="max-w-[42rem]">
@@ -48,10 +49,10 @@ export default function ContactPage() {
           <p>
             {/* Without a waitlist (t-404 fills it) there is nowhere to choose a synth, so only the
                 last sentence stays. */}
-            {isWaitlistEnabled() && (
+            {joinPath && (
               <>
                 If you want a synth that&apos;s marked Coming soon,{' '}
-                <Link href="/#waitlist" className={textLink}>
+                <Link href={joinPath} className={textLink}>
                   join the waitlist
                 </Link>{' '}
                 and choose it there. We use those answers to decide what goes live next.{' '}

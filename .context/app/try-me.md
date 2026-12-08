@@ -152,7 +152,8 @@ confirm and leave pages, the admin page (Admin → Waitlist), the CSV export and
   section "The waitlist" says what an entry keeps and for how long. Change the two together;
   `tests/unit/lib/app/waitlist-config.test.ts` fails when they differ.
 - **Retention** is Sunrise's defaults: unconfirmed 30 days, removed 90 days, a closed list 12 months after it closed.
-- **Sign-ups** are `SIGNUP_MODE=invite_only` for the preview (`.env.example`); opening up sets it back (below).
+- **Sign-ups:** production sets `SIGNUP_MODE=invite_only` for the preview (documented in `.env.example`, where it stays
+  commented out for local copies); opening up sets it back (below).
 
 ## Releasing a synth
 

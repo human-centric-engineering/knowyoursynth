@@ -34,7 +34,7 @@ export const waitlistConfig: WaitlistConfig | null = {
     {
       key: NEXT_SYNTH_FIELD,
       label: 'Which synth do you want to play next?',
-      help: "Only the synths that aren't live yet are listed. Your answer helps us choose what goes live next.",
+      help: 'Your answer helps us choose which synth goes live next.',
       kind: 'select',
       options: SYNTH_DEFS.map((def) => ({ value: def.id, label: `${def.maker} ${def.name}` })).sort(
         (a, b) => a.label.localeCompare(b.label)
