@@ -1,5 +1,5 @@
 /**
- * Every synth's page, for `app/sitemap.ts` (`f-try-me` t-401): each listed synth the registry has, as a guest is served
+ * Every synth's page, for `lib/app/sitemap.ts` (`f-try-me` t-401): each listed synth the registry has, as a guest is served
  * it. While try-me is on, that is the live synths and the Coming Soon ones, whose address is their teaser; a sound's
  * address (`?sound=`) is never listed, so a sound not ticked is not either.
  *

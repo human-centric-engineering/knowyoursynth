@@ -1,6 +1,6 @@
 /**
  * Explore, every published sound (`f-sharing` h2) and every published pattern (`f-step-sequencer` t-83), for
- * `app/sitemap.ts`. Never a link share: sharing a link is not listing it, and its page is `noindex`.
+ * `lib/app/sitemap.ts`. Never a link share: sharing a link is not listing it, and its page is `noindex`.
  *
  * A pattern is listed at its page on the synth it opens on, the address its page names as canonical, not at its
  * `/patterns/<slug>` address, which only sends a visitor there.

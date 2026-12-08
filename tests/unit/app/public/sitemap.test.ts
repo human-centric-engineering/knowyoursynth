@@ -1,7 +1,7 @@
 /**
  * The sitemap: the platform's public pages, Pricing and Apps (t-398), then the databank's, Explore and the published sounds, then the lessons.
  *
- * @see app/sitemap.ts
+ * @see app/sitemap.ts · lib/app/sitemap.ts (our entries)
  */
 
 import { afterEach, describe, expect, it, vi } from 'vitest';

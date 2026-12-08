@@ -77,9 +77,12 @@ import { initAppGuardFloorContributors } from '@/lib/app/guard-floor-contributor
 import { initAppGuardEventContributors } from '@/lib/app/guard-event-contributors';
 import { appAgentFields } from '@/lib/app/agent-fields';
 import { appProtectedRoutes } from '@/lib/app/protected-routes';
+import { appDisallowedPaths } from '@/lib/app/robots';
+import { appSitemapEntries } from '@/lib/app/sitemap';
 import { appCredentialPaths } from '@/lib/app/credential-paths';
 import { appEnvSchema } from '@/lib/app/env';
 import { footerCopyright } from '@/lib/app/footer';
+import { appAdminBanners } from '@/lib/app/admin-banners';
 import { appSegmentLabels } from '@/lib/app/admin-breadcrumbs';
 import { appConfigHealthChecks } from '@/lib/app/config-health';
 import { APP_API_KEY_SCOPES } from '@/lib/app/api-key-scopes';
@@ -118,6 +121,7 @@ import { __resetSealedStoresForTests, getSealedStoreNames } from '@/lib/security
 import { CORE_SEALED_STORES } from '@/lib/security/core-sealed-stores';
 import {
   getAppStaleWriters,
+  getAppScrubbedColumns,
   getErasureCleanupHooks,
   __resetErasureCleanupHooksForTests,
 } from '@/lib/privacy/erasure-hooks';
@@ -126,7 +130,11 @@ import {
   hasProviderEligibilityResolver,
   resolveEligibleProviders,
 } from '@/lib/orchestration/llm/provider-eligibility';
-import { getRegisteredNavSections, __resetNavRegistryForTests } from '@/lib/admin-nav/registry';
+import {
+  getNavArrangement,
+  getRegisteredNavSections,
+  __resetNavRegistryForTests,
+} from '@/lib/admin-nav/registry';
 import {
   listAppMcpResourceTypes,
   listAllowedMcpResourceUriSchemes,
@@ -188,6 +196,7 @@ import { initAppAuthorizationPolicy } from '@/lib/app/authorization';
 import { ORG_TIER_ADMIN_PAGES, adminPageTier } from '@/lib/auth/admin-tier';
 import { APP_ORG_TIER_ADMIN_ROUTES } from '@/lib/app/admin-tier-routes';
 import { appOrgAdminLandingRoute } from '@/lib/app/admin-landing';
+import { appAccessExplainerView } from '@/lib/app/access-explainer-view';
 import { orgAdminLanding } from '@/lib/auth/admin-landing';
 import {
   accessExplainerRegistrations,
@@ -368,7 +377,7 @@ const SEAM_DEFAULTS: SeamDefault[] = [
   },
   {
     seam: 'lib/app/admin-nav.ts',
-    risk: 'a stray section would appear in every install’s admin sidebar',
+    risk: 'a stray section would appear in every install’s admin sidebar, and a stray arrangement would regroup it',
     // Know Your Synth fills this seam: pinned to its one "Synths" section and its two pages, so a stray addition still fails.
     assert: () => {
       __resetNavRegistryForTests();
@@ -394,6 +403,7 @@ const SEAM_DEFAULTS: SeamDefault[] = [
           ],
         },
       ]);
+      expect(getNavArrangement()).toBeNull();
     },
   },
   {
@@ -475,6 +485,11 @@ const SEAM_DEFAULTS: SeamDefault[] = [
       expect(footerCopyright).toBe(
         'Independent. Not affiliated with any synth maker. Product names are trademarks of their owners.'
       ),
+  },
+  {
+    seam: 'lib/app/admin-banners.ts',
+    risk: 'a stray banner would draw a strip across every admin page on every install, and run its reads on every full load',
+    assert: () => expect(appAdminBanners).toEqual([]),
   },
   {
     seam: 'lib/app/emails.ts',
@@ -772,6 +787,17 @@ const SEAM_DEFAULTS: SeamDefault[] = [
     assert: () => expect(appAgentFields).toEqual([]),
   },
   {
+    seam: 'lib/app/robots.ts',
+    risk: 'a stray path would hide pages from search engines on every install',
+    assert: () => expect(appDisallowedPaths).toEqual([]),
+  },
+  {
+    seam: 'lib/app/sitemap.ts',
+    risk: 'a stray entry would list pages that do not exist in every install’s sitemap',
+    // Know Your Synth fills this seam: pinned to its export, which tests/unit/app/public/sitemap.test.ts tests.
+    assert: () => expect(appSitemapEntries).toBeTypeOf('function'),
+  },
+  {
     seam: 'lib/app/protected-routes.ts',
     risk: 'a stray path would put a public route behind auth on every install',
     assert: () => expect(appProtectedRoutes).toEqual([]),
@@ -836,8 +862,9 @@ const SEAM_DEFAULTS: SeamDefault[] = [
       __resetErasureCleanupHooksForTests();
       // getErasureCleanupHooks() triggers the lazy init, so this exercises the REAL seam.
       expect(getErasureCleanupHooks()).toEqual([]);
-      // The same init declares stale writers too.
+      // The same init declares stale writers and scrubbed columns too.
       expect(getAppStaleWriters()).toEqual([]);
+      expect(getAppScrubbedColumns()).toEqual([]);
     },
   },
   {
@@ -1091,6 +1118,11 @@ const SEAM_DEFAULTS: SeamDefault[] = [
       expect([...registered.permissions.keys()]).toEqual([]);
       expect([...registered.permissionOverrides.keys()]).toEqual([]);
     },
+  },
+  {
+    seam: 'lib/app/access-explainer-view.ts',
+    risk: "a stray view would draw every install's /admin/access with a view that is not Sunrise's, for every viewer the console admits; it opens and closes nothing",
+    assert: () => expect(appAccessExplainerView).toBeNull(),
   },
   {
     seam: 'lib/app/admin-tier-routes.ts',

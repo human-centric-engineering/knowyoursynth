@@ -1,5 +1,5 @@
 /**
- * Sound Design Intro's pages (`f-learn`), for `app/sitemap.ts`: the area's index and its lessons. Fixed pages, so
+ * Sound Design Intro's pages (`f-learn`), for `lib/app/sitemap.ts`: the area's index and its lessons. Fixed pages, so
  * nothing is read from the tables.
  */
 
