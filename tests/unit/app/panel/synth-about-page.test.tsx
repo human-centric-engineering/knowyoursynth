@@ -82,6 +82,8 @@ describe('/synths/about/[instrument]', () => {
     expect(el.props).toEqual({
       detail: DETAIL,
       synths: SYNTHS,
+      // none Coming Soon in this catalogue (t-403)
+      comingSoon: [],
       families: FAMILIES,
       pickerSite: FACTORY_PICKER,
       // Only listed synths play: the 2016 reissue's synth is not listed.

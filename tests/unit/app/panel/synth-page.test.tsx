@@ -13,7 +13,7 @@ import type { ReactElement } from 'react';
 import { notFound } from 'next/navigation';
 
 import SynthRoute, { generateMetadata } from '@/app/(panel)/synths/[id]/page';
-import { getComingSoonSynth, getSynthDetail, listSynths } from '@/lib/app/catalogue/read';
+import { getComingSoonSynth, getSynthDetail, listCatalogue } from '@/lib/app/catalogue/read';
 import { listFamilies } from '@/lib/app/families/read';
 import type { SynthFamily } from '@/lib/app/families/read';
 import type { CatalogueSynth, ComingSoonSynth, SynthDetail } from '@/lib/app/catalogue/read';
@@ -44,7 +44,15 @@ vi.mock('@/components/app/synth/synth-page', () => ({
 vi.mock('@/lib/app/catalogue/read', () => ({
   getComingSoonSynth: vi.fn(),
   getSynthDetail: vi.fn(),
-  listSynths: vi.fn(),
+  listCatalogue: vi.fn(),
+  isPlayable: (entry: object) => !('comingSoon' in entry),
+}));
+
+// The waitlist forms a guest is handed (t-403): which ones, and when, are their own test (guest-waitlist.test.tsx).
+const GUEST_FORM = vi.hoisted(() => ({ form: 'guest' }));
+vi.mock('@/components/app/try-me/guest-waitlist', () => ({
+  guestWaitlist: vi.fn(async () => GUEST_FORM),
+  teaserWaitlist: vi.fn((id: string) => ({ form: 'teaser', id })),
 }));
 
 vi.mock('@/lib/app/families/read', () => ({
@@ -72,6 +80,7 @@ const DETAIL = {
   notes: {},
 } as unknown as SynthDetail;
 const LIST = [{ id: 'model-d' }, { id: 'minimoog' }] as unknown as CatalogueSynth[];
+const SOON = [{ id: 'sub-37', comingSoon: true }] as unknown as ComingSoonSynth[];
 const FAMILIES = [{ id: 'model-d', members: [] }] as unknown as SynthFamily[];
 
 const render = async (
@@ -87,7 +96,7 @@ const render = async (
 beforeEach(() => {
   vi.clearAllMocks();
   vi.mocked(getSynthDetail).mockResolvedValue(DETAIL);
-  vi.mocked(listSynths).mockResolvedValue(LIST);
+  vi.mocked(listCatalogue).mockResolvedValue([LIST[0], ...SOON, LIST[1]]);
   vi.mocked(listFamilies).mockResolvedValue(FAMILIES);
   vi.mocked(getComingSoonSynth).mockResolvedValue(null);
 });
@@ -97,7 +106,7 @@ describe('/synths/[id]', () => {
     await expect(SynthRoute(props('no-such-synth'))).rejects.toThrow('NEXT_NOT_FOUND');
     expect(notFound).toHaveBeenCalled();
     expect(getSynthDetail).not.toHaveBeenCalled();
-    expect(listSynths).not.toHaveBeenCalled();
+    expect(listCatalogue).not.toHaveBeenCalled();
     expect(listFamilies).not.toHaveBeenCalled();
   });
 
@@ -109,13 +118,13 @@ describe('/synths/[id]', () => {
   it("reads the synth and the list through the catalogue read layer, for the viewer's scope", async () => {
     await render('model-d');
     expect(getSynthDetail).toHaveBeenCalledWith('model-d', FULL_CATALOGUE);
-    expect(listSynths).toHaveBeenCalledWith(FULL_CATALOGUE);
+    expect(listCatalogue).toHaveBeenCalledWith(FULL_CATALOGUE);
     expect(listFamilies).toHaveBeenCalledWith(FULL_CATALOGUE);
 
     vi.mocked(getCatalogueScope).mockResolvedValueOnce(GUEST_PREVIEW);
     await render('model-d');
     expect(getSynthDetail).toHaveBeenLastCalledWith('model-d', GUEST_PREVIEW);
-    expect(listSynths).toHaveBeenLastCalledWith(GUEST_PREVIEW);
+    expect(listCatalogue).toHaveBeenLastCalledWith(GUEST_PREVIEW);
     expect(listFamilies).toHaveBeenLastCalledWith(GUEST_PREVIEW);
   });
 
@@ -133,19 +142,23 @@ describe('/synths/[id]', () => {
     const el = await render('model-d');
 
     expect(el.type).toBe(ComingSoon);
-    expect(el.props).toEqual({ synth: teaser });
+    // with the waitlist form, this synth chosen (t-403)
+    expect(el.props).toEqual({ synth: teaser, waitlist: { form: 'teaser', id: 'model-d' } });
     expect(getComingSoonSynth).toHaveBeenCalledWith('model-d', GUEST_PREVIEW);
     expect(notFound).not.toHaveBeenCalled();
     // read alone: none of the panel's reads would be shown
     expect(getSynthDetail).not.toHaveBeenCalled();
-    expect(listSynths).not.toHaveBeenCalled();
+    expect(listCatalogue).not.toHaveBeenCalled();
   });
 
   it("passes the detail, the listed synths, the picker's site settings and the view to the page, keyed by synth", async () => {
     const el = await render('model-d', 'long,outline');
     expect(el.props).toEqual({
       detail: DETAIL,
+      // the catalogue split: what plays, in order, and the Coming Soon ones for the picker's last group (t-403)
       synths: LIST,
+      comingSoon: SOON,
+      guestWaitlist: GUEST_FORM,
       families: FAMILIES,
       pickerSite: PICKER_SITE,
       viewParam: 'long,outline',

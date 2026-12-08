@@ -42,10 +42,22 @@ vi.mock('next/navigation', () => ({
   }),
 }));
 vi.mock('@/components/app/synth/synth-page', () => ({ SynthPage: () => null }));
+const mockCatalogue = vi.hoisted(() => vi.fn());
+
+// The waitlist forms a guest is handed (t-403): which ones, and when, are their own test (guest-waitlist.test.tsx).
+vi.mock('@/components/app/try-me/guest-waitlist', () => ({
+  guestWaitlist: vi.fn(async () => null),
+  teaserWaitlist: vi.fn((id: string) => ({ form: 'teaser', id })),
+}));
 vi.mock('@/lib/app/catalogue/read', () => ({
   getComingSoonSynth: vi.fn(async () => null),
   getSynthDetail: vi.fn(),
-  listSynths: vi.fn(),
+  listCatalogue: mockCatalogue,
+  isPlayable: (entry: object) => !('comingSoon' in entry),
+  // what plays, read from the same mock: the other routes here (and the social card) still read it alone
+  listSynths: vi.fn(async (scope: unknown) =>
+    ((await mockCatalogue(scope)) as object[]).filter((e) => !('comingSoon' in e))
+  ),
 }));
 vi.mock('@/lib/app/sounds/public', () => ({ getSharedSound: vi.fn() }));
 vi.mock('@/components/app/sharing/panel-image', () => ({
@@ -57,7 +69,7 @@ import Image from '@/app/(panel)/synths/[id]/s/[slug]/opengraph-image';
 import { panelPng } from '@/components/app/sharing/panel-image';
 import { SocialCard } from '@/components/app/sharing/social-card';
 import { SynthPage } from '@/components/app/synth/synth-page';
-import { getComingSoonSynth, getSynthDetail, listSynths } from '@/lib/app/catalogue/read';
+import { getComingSoonSynth, getSynthDetail, listCatalogue } from '@/lib/app/catalogue/read';
 import { ComingSoon } from '@/components/app/synth/coming-soon';
 import type { CatalogueSynth, ComingSoonSynth, SynthDetail } from '@/lib/app/catalogue/read';
 import { getSharedSound } from '@/lib/app/sounds/public';
@@ -110,7 +122,7 @@ beforeEach(() => {
   vi.clearAllMocks();
   vi.mocked(getSharedSound).mockResolvedValue(SOUND);
   vi.mocked(getSynthDetail).mockResolvedValue(DETAIL);
-  vi.mocked(listSynths).mockResolvedValue(SYNTHS);
+  vi.mocked(listCatalogue).mockResolvedValue(SYNTHS);
 });
 
 describe('the page', () => {
@@ -176,14 +188,14 @@ describe('the metadata', () => {
   });
 
   it('gives a synth the catalogue does not serve nothing about the sound', async () => {
-    vi.mocked(listSynths).mockResolvedValue([]);
+    vi.mocked(listCatalogue).mockResolvedValue([]);
     expect(await generateMetadata(props('model-d'))).toEqual({ title: 'Not found' });
   });
 
   it('hides a published sound from a guest in try-me with its Coming Soon synth, showing the synth’s teaser (f-try-me t-401)', async () => {
     // the synths a guest may play are the read layer's answer: here the Pro-One only, so the Model D is Coming Soon
     vi.mocked(getCatalogueScope).mockResolvedValue(GUEST_PREVIEW);
-    vi.mocked(listSynths).mockImplementation(async (scope) =>
+    vi.mocked(listCatalogue).mockImplementation(async (scope) =>
       scope.preview ? ([{ id: 'pro-1' }] as unknown as CatalogueSynth[]) : SYNTHS
     );
     expect(SOUND.visibility).toBe('published');
@@ -198,8 +210,8 @@ describe('the metadata', () => {
     vi.mocked(getComingSoonSynth).mockResolvedValue(teaser);
     const el = (await SharedSoundRoute(props('model-d'))) as ReactElement;
     expect(el.type).toBe(ComingSoon);
-    expect(el.props).toEqual({ synth: teaser });
-    expect(listSynths).toHaveBeenCalledWith(GUEST_PREVIEW);
+    expect(el.props).toEqual({ synth: teaser, waitlist: { form: 'teaser', id: 'model-d' } });
+    expect(listCatalogue).toHaveBeenCalledWith(GUEST_PREVIEW);
     expect(getComingSoonSynth).toHaveBeenCalledWith('model-d', GUEST_PREVIEW);
     expect(await generateMetadata(props('model-d'))).toEqual({
       title: `${teaser.maker} ${teaser.name}`,
@@ -285,7 +297,7 @@ describe('the social card', () => {
   });
 
   it('has no card for a sound on a synth the catalogue does not serve', async () => {
-    vi.mocked(listSynths).mockResolvedValue([{ id: 'pro-1' }] as unknown as CatalogueSynth[]);
+    vi.mocked(listCatalogue).mockResolvedValue([{ id: 'pro-1' }] as unknown as CatalogueSynth[]);
     await expect(Image({ params: Promise.resolve({ id: 'model-d', slug: SLUG }) })).rejects.toThrow(
       /404/
     );
