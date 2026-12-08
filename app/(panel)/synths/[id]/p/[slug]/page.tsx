@@ -8,7 +8,14 @@ import '@/components/app/synth/synth.css';
 import { SynthPage } from '@/components/app/synth/synth-page';
 import { sitePickerForPage } from '@/lib/app/picker/site-settings';
 import { parseView, sharedPatternHref } from '@/components/app/synth/routes';
-import { getComingSoonSynth, getSynthDetail, listSynths } from '@/lib/app/catalogue/read';
+import { guestWaitlist } from '@/components/app/try-me/guest-waitlist';
+import {
+  getComingSoonSynth,
+  getSynthDetail,
+  isPlayable,
+  listCatalogue,
+  type ComingSoonSynth,
+} from '@/lib/app/catalogue/read';
 import { getCatalogueScope } from '@/lib/app/catalogue/scope';
 import { getSynthDef } from '@/lib/app/synths/defs';
 import { getSharedPattern, patternHomeSynth } from '@/lib/app/patterns/public';
@@ -24,6 +31,9 @@ import { getSharedPattern, patternHomeSynth } from '@/lib/app/patterns/public';
  *
  * A link share is `noindex`. A published pattern is indexed once, at the synth it opens on (`patternHomeSynth`): every
  * other synth's page for it names that one as canonical.
+ *
+ * What a guest sees around it is the synth page's (`../../page.tsx`, t-403): Coming Soon in the picker, and the
+ * waitlist prompts while sign-ups are by invitation.
  */
 
 type Props = {
@@ -37,9 +47,12 @@ const viewParam = z.string().max(32).optional().catch(undefined);
 const readShared = cache(async (id: string, slug: string) => {
   if (!getSynthDef(id)) return null;
   const scope = await getCatalogueScope();
-  const [pattern, synths] = await Promise.all([getSharedPattern(slug), listSynths(scope)]);
+  const [pattern, catalogue] = await Promise.all([getSharedPattern(slug), listCatalogue(scope)]);
   if (!pattern) return null;
-  if (synths.some((s) => s.id === id)) return { kind: 'shown' as const, pattern, synths, scope };
+  const synths = catalogue.filter(isPlayable);
+  const comingSoon = catalogue.filter((s): s is ComingSoonSynth => !isPlayable(s));
+  if (synths.some((s) => s.id === id))
+    return { kind: 'shown' as const, pattern, synths, comingSoon, scope };
   // A guest in try-me on a Coming Soon synth's page for it: the pattern is not limited, so it opens on a synth they may
   // play, as `/patterns/<slug>` sends them (`f-try-me` t-401). Anyone else on a synth not served gets the 404.
   const home =
@@ -77,9 +90,10 @@ export default async function SharedPatternRoute({ params, searchParams }: Props
     redirect(sharedPatternHref(shared.to, slug, view));
   }
 
-  const [detail, pickerSite] = await Promise.all([
+  const [detail, pickerSite, waitlist] = await Promise.all([
     getSynthDetail(id, shared.scope),
     sitePickerForPage(),
+    guestWaitlist(),
   ]);
   if (!detail) notFound();
 
@@ -89,6 +103,8 @@ export default async function SharedPatternRoute({ params, searchParams }: Props
       key={`${id}/p/${slug}`}
       detail={detail}
       synths={shared.synths}
+      comingSoon={shared.comingSoon}
+      guestWaitlist={waitlist}
       pickerSite={pickerSite}
       viewParam={viewParam.parse(query.view) ?? null}
       sharedPattern={shared.pattern}

@@ -33,11 +33,15 @@ export const siteWaitlistCopy: Partial<WaitlistFormCopy> = {
   ),
 };
 
-/** The form on a `--kys-surface` panel, the width of the text column (§16). */
-export function SiteWaitlist() {
+/**
+ * The form on a `--kys-surface` panel, the width of the text column (§16). `nextSynth` chooses a Coming Soon synth
+ * ahead of time, as its own page does (t-403).
+ */
+export function SiteWaitlist({ nextSynth }: { nextSynth?: string } = {}) {
   return (
     <TryMeWaitlist
       copy={siteWaitlistCopy}
+      nextSynth={nextSynth}
       className="mt-5 rounded-lg border border-(--kys-line) bg-(--kys-surface) p-5"
     />
   );

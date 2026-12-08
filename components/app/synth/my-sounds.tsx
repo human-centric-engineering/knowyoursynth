@@ -12,13 +12,14 @@
  * dialog, which a modal dialog would leave behind it, unclickable.
  */
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 
 import { FieldHelp } from '@/components/ui/field-help';
 import { APIClientError, apiClient } from '@/lib/api/client';
 import { StarButton } from '@/components/app/synth/favourites';
 import { PlayerTip } from '@/components/app/synth/player-tip';
+import { GUEST_PROMPTS, GuestPromptButton } from '@/components/app/try-me/guest-prompt';
 import { sharedSoundHref, synthHref } from '@/components/app/synth/routes';
 import { SoundSharing } from '@/components/app/sharing/sound-sharing';
 import { SoundLinksForm } from '@/components/app/synth/sound-links-form';
@@ -227,6 +228,11 @@ export interface SoundActionsProps {
   signedIn: boolean;
   /** Sign-in, coming back to this synth. */
   signInHref: string;
+  /**
+   * The waitlist form, for a guest while sign-ups are by invitation (`f-try-me` t-403): Save opens a prompt with it
+   * rather than going to sign-in. None otherwise.
+   */
+  waitlist?: ReactNode;
   /** The user's sound on the panel, which Save writes back to. */
   open: UserSoundSummary | null;
   /**
@@ -270,6 +276,7 @@ export function SoundActions({
   synthId,
   signedIn,
   signInHref,
+  waitlist,
   open,
   midLesson = false,
   credit,
@@ -304,6 +311,16 @@ export function SoundActions({
     ? `Keep this patch, as the panel has it now, in My patches as your own: rename it, change it and come back to it. ${copied.name} in the library stays as it is.`
     : 'Keep the panel as it is now as a new patch in My patches, to rename, change and come back to.';
 
+  if (!signedIn && waitlist)
+    return (
+      <GuestPromptButton
+        label={`${newLabel}…`}
+        className={buttonClass}
+        copy={GUEST_PROMPTS.save}
+        signInHref={signInHref}
+        waitlist={waitlist}
+      />
+    );
   if (!signedIn)
     return (
       <PlayerTip name={newLabel} help={`Sign in first. ${newHelp}`}>

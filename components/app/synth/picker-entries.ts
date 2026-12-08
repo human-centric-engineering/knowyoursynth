@@ -9,6 +9,9 @@
  *   lineage, each family's original with its revisions and recreations under it. Rows A to Z, newest or oldest first.
  *   Only the kinds chosen, when any are.
  * - **A family member nobody has modelled** is listed too, and opens as its family's blank panel (`familyOpens`).
+ * - **Coming Soon last** (`f-try-me` t-403): for a guest in try-me, the synths they cannot play yet follow every live
+ *   row in a group of their own, in the order chosen and under no brand, and one chosen opens its teaser. The box and
+ *   the kinds find them as they find the rest.
  *
  * See `.context/app/synth-picker.md`.
  */
@@ -70,6 +73,8 @@ export interface PickerRow {
   recreationOf: string | null;
   /** Any other databank instruments a synth models: a recreation of one of them sits under it too, by lineage. */
   alsoInstruments?: readonly string[];
+  /** A synth the viewer sees as Coming Soon (try-me): it opens its teaser, not a panel. */
+  comingSoon?: true;
 }
 
 /** A row as listed: in a lineage, how far in it sits under its original, and what it is to it. */
@@ -88,6 +93,8 @@ export interface PickerListRow extends PickerRow {
 export interface PickerGroup {
   /** The brand, as `makerGroup` names it; empty for a list with no headings (by name, or by lineage). */
   label: string;
+  /** The Coming Soon synths' group, always the last. */
+  comingSoon?: true;
   rows: PickerListRow[];
 }
 
@@ -113,16 +120,21 @@ export interface PickerOptions {
   order?: PickerOrder;
   /** Only these kinds; every kind when empty or not said. A row with no kind is listed only then. */
   kinds?: readonly PickerKind[];
+  /** The synths the viewer sees as Coming Soon (a guest in try-me): listed after the rest. */
+  comingSoon?: readonly PickerSynth[];
 }
 
+/** The label of the Coming Soon group. */
+export const COMING_SOON_LABEL = 'Coming soon';
+
 /**
- * Every row the picker can list: each synth offered, then (with `unmodelled`) each unmodelled member of a served
- * family. Families are read either way, so a synth is found by its family's name.
+ * Every row the picker can list: each synth offered, then each Coming Soon synth, then (with `unmodelled`) each
+ * unmodelled member of a served family. Families are read either way, so a synth is found by its family's name.
  */
 export function pickerRows(
   synths: readonly PickerSynth[],
   families: readonly SynthFamily[],
-  { unmodelled, bank = [], scope = 'play' }: PickerOptions = { unmodelled: true }
+  { unmodelled, bank = [], scope = 'play', comingSoon = [] }: PickerOptions = { unmodelled: true }
 ): PickerRow[] {
   const familyOf = new Map<string, RowFamily>();
   for (const family of families)
@@ -139,7 +151,7 @@ export function pickerRows(
       else moreOfSynth.set(id, [...(moreOfSynth.get(id) ?? []), i.id]);
     }
 
-  const rows: PickerRow[] = synths.map((s) => {
+  const synthRow = (s: PickerSynth): PickerRow => {
     const instrument = instrumentOfSynth.get(s.id);
     return {
       key: s.id,
@@ -154,7 +166,12 @@ export function pickerRows(
       recreationOf: instrument?.recreationOf ?? null,
       ...(moreOfSynth.has(s.id) && { alsoInstruments: moreOfSynth.get(s.id) }),
     };
-  });
+  };
+  // A Coming Soon synth is in no family the viewer is served (`listFamilies` leaves its members out), so it has none.
+  const rows: PickerRow[] = [
+    ...synths.map(synthRow),
+    ...comingSoon.map((s): PickerRow => ({ ...synthRow(s), family: null, comingSoon: true })),
+  ];
   const offered = new Set(synths.map((s) => s.id));
   // A family's unmodelled members only where the page can show their blank panel; the databank's other instruments
   // below are listed either way.
@@ -185,8 +202,10 @@ export function pickerRows(
   const listed = new Set(
     rows.flatMap((r) => [...(r.instrumentId ? [r.instrumentId] : []), ...(r.alsoInstruments ?? [])])
   );
+  // An instrument a Coming Soon synth models is listed as that synth, as a live one's is.
+  const soon = new Set(comingSoon.map((s) => s.id));
   for (const i of bank) {
-    if (listed.has(i.id) || i.synths.some((id) => offered.has(id))) continue;
+    if (listed.has(i.id) || i.synths.some((id) => offered.has(id) || soon.has(id))) continue;
     rows.push({
       key: `bank:${i.id}`,
       name: nameWithoutMaker(i.name, i.maker),
@@ -339,13 +358,28 @@ export function pickerGroups(
 ): PickerGroup[] {
   const { group = 'maker', order = 'name', kinds = [] } = options;
   const q = query.trim().toLowerCase();
-  const all = pickerRows(synths, families, options);
-  const kept = all.filter(
-    (row) =>
-      (!q || matches(row, q)) &&
-      (kinds.length === 0 || (row.kind !== null && (kinds as readonly string[]).includes(row.kind)))
-  );
+  const rows = pickerRows(synths, families, options);
+  const found = (row: PickerRow) =>
+    (!q || matches(row, q)) &&
+    (kinds.length === 0 || (row.kind !== null && (kinds as readonly string[]).includes(row.kind)));
+  // Coming Soon rows are listed apart, after the rest: they take no part in a lineage or a brand's group.
+  const all = rows.filter((row) => !row.comingSoon);
+  const kept = all.filter(found);
   const sort = sorter(order);
+  const soon = rows.filter((row) => row.comingSoon && found(row));
+  const groups = liveGroups(all, kept, group, sort);
+  return soon.length
+    ? [...groups, { label: COMING_SOON_LABEL, comingSoon: true, rows: soon.sort(sort).map(listed) }]
+    : groups;
+}
+
+/** The rows the viewer may play, grouped as chosen. */
+function liveGroups(
+  all: readonly PickerRow[],
+  kept: readonly PickerRow[],
+  group: PickerGroupBy,
+  sort: (a: PickerRow, b: PickerRow) => number
+): PickerGroup[] {
   if (group === 'lineage') {
     const rows = lineage(all, kept, sort);
     return rows.length ? [{ label: '', rows }] : [];

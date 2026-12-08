@@ -332,6 +332,29 @@ describe('signed out', () => {
     expect(api.get).not.toHaveBeenCalled();
     expect(fetchMock).not.toHaveBeenCalled();
   });
+
+  it('says accounts are by invitation and offers the waitlist while sign-ups are (f-try-me t-403)', () => {
+    auth.signedIn = false;
+    page({ guestWaitlist: <form aria-label="The waitlist form" /> });
+
+    expect(
+      within(tutor()).getByText(/accounts are by invitation while the site is in preview/)
+    ).toBeTruthy();
+    fireEvent.click(within(tutor()).getByRole('button', { name: 'Join the waitlist' }));
+    expect(screen.getByRole('dialog', { name: 'Join the waitlist' })).toContainElement(
+      screen.getByRole('form', { name: 'The waitlist form' })
+    );
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+});
+
+describe('signed in, with a waitlist form given (f-try-me t-403)', () => {
+  it('is the tutor as before: no prompt, the composer', () => {
+    page({ guestWaitlist: <form aria-label="The waitlist form" /> });
+
+    expect(within(tutor()).queryByText(/by invitation/)).toBeNull();
+    expect(within(tutor()).getByRole('textbox')).toBeTruthy();
+  });
 });
 
 // ── a turn ──────────────────────────────────────────────────────────────────

@@ -44,7 +44,7 @@ import {
   useState,
   ViewTransition,
 } from 'react';
-import type { CSSProperties, PointerEvent as ReactPointerEvent } from 'react';
+import type { CSSProperties, PointerEvent as ReactPointerEvent, ReactNode } from 'react';
 import { INK, PAPER } from '@/components/app/panel/parts';
 import { faceRoles } from '@/components/app/synth/face-roles';
 import { createPortal } from 'react-dom';
@@ -99,6 +99,7 @@ import type { SynthEvent } from '@/lib/app/synths/audio/dsp-core';
 import type {
   CatalogueSound,
   CatalogueSynth,
+  ComingSoonSynth,
   SiblingSound,
   SynthDetail,
 } from '@/lib/app/catalogue/read';
@@ -422,6 +423,7 @@ function carriedSession(def: SynthDef, preset: CatalogueSound, carry: FamilyCarr
 }
 
 const NO_FAMILIES: SynthFamily[] = [];
+const NO_COMING_SOON: readonly ComingSoonSynth[] = [];
 
 /** A sibling's sound's key on the page: the member it was made on and its slug there. */
 const siblingKey = (x: SiblingSound): string => `${x.from.synthId}/${x.id}`;
@@ -456,6 +458,16 @@ export interface SynthPageProps {
   detail: SynthDetail;
   /** From `GET /api/v1/synths`: what the picker offers. */
   synths: CatalogueSynth[];
+  /**
+   * The synths a guest in try-me sees as Coming Soon (`f-try-me` t-403), from the same list: the picker lists them after
+   * the live ones, and one chosen opens its teaser. None for anyone else.
+   */
+  comingSoon?: readonly ComingSoonSynth[];
+  /**
+   * The waitlist form (`guestWaitlist`, t-403), for a guest while sign-ups are by invitation: Save and the tutor open
+   * a prompt with it in place of sending them to sign in. None otherwise.
+   */
+  guestWaitlist?: ReactNode;
   /**
    * From `GET /api/v1/synths/families`: the picker lists each unmodelled member, and finds a synth by its family's name.
    * None, and it lists the synths alone.
@@ -521,6 +533,8 @@ function Synth({
   baseDef,
   detail,
   synths,
+  comingSoon = NO_COMING_SOON,
+  guestWaitlist = null,
   families = NO_FAMILIES,
   pickerSite = FACTORY_PICKER,
   viewParam,
@@ -3273,6 +3287,7 @@ function Synth({
       designedId={designed && !openSound ? designed.id : null}
       signedIn={authPending ? null : signedIn}
       signInHref={signInHref}
+      waitlist={guestWaitlist}
       setPanel={setTutorPanel}
       openDesign={openDesign}
       pattern={seq.pattern}
@@ -3374,6 +3389,7 @@ function Synth({
                     <SynthPicker
                       variant="caption"
                       synths={synths}
+                      comingSoon={comingSoon}
                       families={families}
                       owned={owned}
                       synthId={synthId}
@@ -3823,6 +3839,7 @@ function Synth({
                             synthId={synthId}
                             signedIn={signedIn}
                             signInHref={signInHref}
+                            waitlist={guestWaitlist}
                             open={openSound}
                             midLesson={ownLesson !== null && step != null}
                             credit={credit}

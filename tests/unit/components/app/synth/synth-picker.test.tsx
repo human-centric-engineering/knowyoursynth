@@ -708,3 +708,53 @@ describe('SynthPicker with every synth ever made (f-synth-picker t-330)', () => 
     ).toHaveLength(1);
   });
 });
+
+describe('SynthPicker with Coming Soon synths (f-try-me t-403)', () => {
+  const SOON = [
+    { id: 'sub-37', name: 'Sub 37', maker: 'Moog', year: 2014, heritage: 'Paraphonic' },
+    { id: 'jupiter-8', name: 'Jupiter-8', maker: 'Roland', year: 1981, heritage: 'Eight voices' },
+  ];
+
+  it('lists the live synths first, then a Coming soon group, each of its rows marked and not "Plays"', () => {
+    render(<SynthPicker synths={SYNTHS} comingSoon={SOON} synthId="ob-x" onSelect={vi.fn()} />);
+    fireEvent.click(screen.getByRole('button', { expanded: false }));
+
+    const listbox = screen.getByRole('listbox', { name: 'Choose a synth' });
+    expect(
+      within(listbox)
+        .getAllByRole('group')
+        .map((g) => g.getAttribute('aria-label'))
+    ).toEqual(['Moog', 'Oberheim', 'Yamaha', 'Coming soon']);
+    const soon = within(within(listbox).getByRole('group', { name: 'Coming soon' })).getAllByRole(
+      'option'
+    );
+    expect(soon.map((o) => o.textContent)).toEqual([
+      expect.stringContaining('Jupiter-8'),
+      expect.stringContaining('Sub 37'),
+    ]);
+    for (const o of soon) {
+      expect(o.textContent).toContain('Coming soon');
+      expect(o.textContent).not.toContain('Plays');
+      expect(o.getAttribute('aria-selected')).toBe('false');
+    }
+  });
+
+  it('sends a Coming Soon synth chosen to onSelect, which opens its address (the teaser), and closes', () => {
+    const onSelect = vi.fn();
+    render(<SynthPicker synths={SYNTHS} comingSoon={SOON} synthId="ob-x" onSelect={onSelect} />);
+    fireEvent.click(screen.getByRole('button', { expanded: false }));
+
+    fireEvent.click(screen.getByRole('option', { name: /Sub 37/ }));
+
+    expect(onSelect).toHaveBeenCalledWith('sub-37');
+    expect(screen.queryByRole('listbox')).toBeNull();
+  });
+
+  it('lists no Coming soon group for a viewer with none (signed in, or try-me off)', () => {
+    render(<SynthPicker synths={SYNTHS} synthId="ob-x" onSelect={vi.fn()} />);
+    fireEvent.click(screen.getByRole('button', { expanded: false }));
+
+    expect(screen.queryByRole('group', { name: 'Coming soon' })).toBeNull();
+    expect(screen.queryByText('Coming soon')).toBeNull();
+  });
+});

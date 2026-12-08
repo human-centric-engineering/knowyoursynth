@@ -28,7 +28,7 @@ import { apiClient } from '@/lib/api/client';
 import { useSession } from '@/lib/auth/client';
 import type { InstrumentDetail, InstrumentRef } from '@/lib/app/bank/read';
 import { OwnedListsSchema } from '@/lib/app/profile/instruments-data';
-import type { CatalogueSynth } from '@/lib/app/catalogue/read';
+import type { CatalogueSynth, ComingSoonSynth } from '@/lib/app/catalogue/read';
 import type { SynthFamily } from '@/lib/app/families/read';
 import type { SitePickerSettings } from '@/lib/app/picker/settings';
 import { logger } from '@/lib/logging';
@@ -36,6 +36,8 @@ import { logger } from '@/lib/logging';
 export interface InstrumentAboutProps {
   detail: InstrumentDetail;
   synths: CatalogueSynth[];
+  /** The synths a guest in try-me sees as Coming Soon (t-403): the picker lists them after the live ones. */
+  comingSoon?: readonly ComingSoonSynth[];
   families: SynthFamily[];
   pickerSite: SitePickerSettings;
   /** Databank instrument id → the listed synth it plays as. */
@@ -85,6 +87,7 @@ function Relatives({
 export function InstrumentAbout({
   detail,
   synths,
+  comingSoon,
   families,
   pickerSite,
   playsAs,
@@ -200,6 +203,7 @@ export function InstrumentAbout({
         <SynthPicker
           variant="caption"
           synths={synths}
+          comingSoon={comingSoon}
           families={families}
           owned={owned}
           // No synth is open here: a family member chosen opens over the one the user owns, or its default.

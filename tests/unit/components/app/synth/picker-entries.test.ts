@@ -498,3 +498,76 @@ describe('every synth ever made (t-330)', () => {
     ]);
   });
 });
+
+describe('Coming Soon synths, for a guest in try-me (t-403)', () => {
+  // Live: the TD-3 and the TB-303. Coming Soon: the Model D (Behringer) and a JP-8080 (Roland, a module).
+  const LIVE = [FAMILY_SYNTHS[1], FAMILY_SYNTHS[2]];
+  const SOON = [
+    { ...FAMILY_SYNTHS[0], kind: 'mono' },
+    { id: 'jp-8080', name: 'JP-8080', maker: 'Roland', year: 1998, heritage: '', kind: 'module' },
+  ];
+  const keys = (groups: ReturnType<typeof pickerGroups>) =>
+    groups.map((g) => `${g.label}: ${g.rows.map((r) => r.key).join(', ')}`);
+
+  it('lists the live synths under their brands first, then every Coming Soon one in a group of its own', () => {
+    const groups = pickerGroups(LIVE, [], '', { unmodelled: true, comingSoon: SOON });
+    // The Model D is Behringer's, as the TD-3 is, but it does not join the brand's group.
+    expect(keys(groups)).toEqual([
+      'Behringer: td-3',
+      'Roland: tb-303',
+      'Coming soon: jp-8080, model-d',
+    ]);
+    expect(groups.at(-1)?.comingSoon).toBe(true);
+    expect(groups.at(-1)?.rows.every((r) => r.comingSoon && r.synthId === r.key)).toBe(true);
+    expect(groups.slice(0, -1).flatMap((g) => g.rows.filter((r) => r.comingSoon))).toEqual([]);
+  });
+
+  it('orders the Coming Soon group as the rest are ordered, and keeps it last by name and by lineage', () => {
+    expect(
+      keys(pickerGroups(LIVE, [], '', { unmodelled: true, comingSoon: SOON, order: 'new' })).at(-1)
+    ).toBe('Coming soon: model-d, jp-8080');
+    expect(
+      keys(pickerGroups(LIVE, [], '', { unmodelled: true, comingSoon: SOON, group: 'name' }))
+    ).toEqual([': tb-303, td-3', 'Coming soon: jp-8080, model-d']);
+    const lineage = pickerGroups(LIVE, [TB_303_FAMILY], '', {
+      unmodelled: false,
+      comingSoon: SOON,
+      group: 'lineage',
+    });
+    expect(keys(lineage)).toEqual([': tb-303, td-3', 'Coming soon: jp-8080, model-d']);
+    expect(lineage[1].rows.map((r) => r.depth)).toEqual([0, 0]);
+  });
+
+  it('finds a Coming Soon synth by the box and the kinds, as it finds the rest', () => {
+    expect(keys(pickerGroups(LIVE, [], 'model', { unmodelled: true, comingSoon: SOON }))).toEqual([
+      'Coming soon: model-d',
+    ]);
+    expect(
+      keys(pickerGroups(LIVE, [], '', { unmodelled: true, comingSoon: SOON, kinds: ['module'] }))
+    ).toEqual(['Coming soon: jp-8080']);
+  });
+
+  it('has no Coming Soon group when none is Coming Soon', () => {
+    expect(keys(pickerGroups(LIVE, [], '', { unmodelled: true }))).toEqual([
+      'Behringer: td-3',
+      'Roland: tb-303',
+    ]);
+  });
+
+  it('lists an instrument a Coming Soon synth models as that synth, not again from the databank', () => {
+    const bank = [
+      {
+        id: 'behringer-model-d',
+        name: 'Behringer Model D',
+        maker: 'Behringer',
+        year: '2018',
+        kind: 'mono',
+        summary: 'The copy',
+        synths: ['model-d'],
+      },
+    ];
+    const rows = pickerRows(LIVE, [], { unmodelled: true, bank, scope: 'all', comingSoon: SOON });
+    expect(rows.map((r) => r.key)).toEqual(['td-3', 'tb-303', 'model-d', 'jp-8080']);
+    expect(rows.find((r) => r.key === 'model-d')?.instrumentId).toBe('behringer-model-d');
+  });
+});

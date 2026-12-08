@@ -10,8 +10,8 @@ import type { ComingSoonSynth } from '@/lib/app/catalogue/read';
  * page the moment its family goes live.
  *
  * Nothing here is about its sounds: a guest is not served them until it is live (`lib/app/catalogue/scope.ts`).
- * `waitlist` is the join form's slot; the waitlist task (t-404) fills it. Until then the page asks nobody to join a list
- * it has no form for.
+ * `waitlist` is the join form, with this synth chosen as the one they want next (`teaserWaitlist`, t-403); without a
+ * waitlist the page asks nobody to join a list it has no form for. The words are `.context/app/planning/site-copy.md` §8.
  */
 export function ComingSoon({ synth, waitlist }: { synth: ComingSoonSynth; waitlist?: ReactNode }) {
   return (
@@ -33,19 +33,23 @@ export function ComingSoon({ synth, waitlist }: { synth: ComingSoonSynth; waitli
       {waitlist ? (
         <section aria-labelledby="coming-soon-waitlist" className="mt-8">
           <h2 id="coming-soon-waitlist" className="kys-display text-[20px] leading-tight">
-            Want to play it first?
+            Want to play it before it goes live?
           </h2>
           <p className="mt-2 text-[15px] text-(--kys-muted)">
-            A new synth goes live every few days. Join the waitlist to hear when this one does.
+            A new synth family goes live every few days. Join the waitlist and we&apos;ll email you
+            when this one does. People invited from the list get an account, and an account plays
+            every synth, this one included.
           </p>
           {waitlist}
         </section>
       ) : (
-        <p className="mt-8 text-[15px] text-(--kys-muted)">A new synth goes live every few days.</p>
+        <p className="mt-8 text-[15px] text-(--kys-muted)">
+          A new synth family goes live every few days.
+        </p>
       )}
       <p className="mt-8 text-[15px]">
         <Link href="/synths" className="font-semibold underline hover:opacity-80">
-          Play a synth that is live now
+          Play a synth that&apos;s live now
         </Link>
       </p>
     </article>
