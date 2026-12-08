@@ -139,13 +139,14 @@ confirm and leave pages, the admin page (Admin → Waitlist), the CSV export and
 - **The config offers every synth, the form only the Coming Soon ones.** The config's choices are every synth the app
   defines (`SYNTH_DEFS`), by synth id, labelled "{maker} {name}", so the join route accepts any of them, before and
   after a release. `<TryMeWaitlist>` (`components/app/try-me/waitlist.tsx`) cuts them to what a guest sees as Coming
-  Soon now, in catalogue order, and leaves the question out when nothing is. Releasing a synth needs no config
+  Soon now, in catalogue order, and leaves the question out when nothing is, or when the catalogue cannot be read. Releasing a synth needs no config
   change. The choices are synths, not families: families live in the database, which the config cannot read, and a
-  synth's own page chooses that synth. Sunrise's admin page filters by an exact answer (a synth id) and can invite a
+  synth's own page chooses that synth. `GET /api/v1/waitlist` therefore lists every synth, live and unlisted ones too:
+  their ids and names are already public in the repository. Sunrise's admin page filters by an exact answer (a synth id) and can invite a
   wave by it; it does not count the answers per synth.
 - **Where it shows.** `SiteWaitlist` (Pricing and Apps) mounts `<TryMeWaitlist>`. The home page's `#waitlist` section
-  is t-405, and the Coming Soon teaser and guest prompts are t-403; `joinPath` is `/#waitlist`, where the login page
-  sends people while sign-ups are invite-only.
+  is t-405, and the Coming Soon teaser and guest prompts are t-403. `joinPath`, where the login page sends people
+  while sign-ups are invite-only, is `/pricing` until t-405 gives the home page its form, and then `/#waitlist`.
 - **Consent.** The consent line (`siteWaitlistCopy`) covers invitations, new synths and the apps: the list is exported
   to the newsletter tool (owner ruling). `consentVersion` is the privacy page's date (`PRIVACY_UPDATED`), and its
   section "The waitlist" says what an entry keeps and for how long. Change the two together;

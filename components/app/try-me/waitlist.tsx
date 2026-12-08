@@ -9,8 +9,8 @@
  * and the form asks only which synths the person owns.
  *
  * It does what Sunrise's `<Waitlist>` does (`components/waitlist/waitlist.tsx`) with its own fields: renders nothing
- * without a waitlist config, or when the list's state or the catalogue cannot be read (logged), so a page that mounts
- * it still serves. Like `<Waitlist>`, it reads the database on every render.
+ * without a waitlist config, or when the list's state cannot be read (logged), so a page that mounts it still serves.
+ * A catalogue that cannot be read (logged) leaves out only the next-synth question. Like `<Waitlist>`, it reads the database on every render.
  */
 import { isPlayable, listCatalogue } from '@/lib/app/catalogue/read';
 import { getGuestScope } from '@/lib/app/catalogue/scope';
@@ -47,27 +47,43 @@ export function tryMeWaitlistFields(
   });
 }
 
+function errorText(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
 export async function TryMeWaitlist({ copy, className }: TryMeWaitlistProps) {
   const config = getWaitlistConfig();
   if (!config) return null;
 
   let list: WaitlistListStatus | undefined;
-  let comingSoonIds: string[];
   try {
     // The org the join route writes into, as `<Waitlist>` reads it.
     [list] = await runAsOrg(INSTALL_ORG_ID, () => getWaitlistListStatuses(config), {
       source: 'public-form',
     });
+  } catch (error) {
+    logger.error('<TryMeWaitlist> could not read the waitlist', { error: errorText(error) });
+    return null;
+  }
+  if (!list) {
+    logger.warn('<TryMeWaitlist> found no waitlist list to join');
+    return null;
+  }
+
+  // A catalogue that cannot be read costs only the next-synth question: the form still takes joins.
+  let comingSoonIds: string[] = [];
+  try {
     comingSoonIds = (await listCatalogue(await getGuestScope()))
       .filter((entry) => !isPlayable(entry))
       .map((entry) => entry.id);
   } catch (error) {
-    logger.error('<TryMeWaitlist> could not read the waitlist or the catalogue', {
-      error: error instanceof Error ? error.message : String(error),
-    });
-    return null;
+    logger.error(
+      '<TryMeWaitlist> could not read the catalogue, the form leaves out the next synth',
+      {
+        error: errorText(error),
+      }
+    );
   }
-  if (!list) return null;
 
   return (
     <WaitlistForm

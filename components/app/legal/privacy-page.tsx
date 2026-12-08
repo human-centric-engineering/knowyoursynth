@@ -134,10 +134,10 @@ export default function PrivacyPolicyPage() {
         <p>
           While accounts are by invitation, you can join the waitlist without an account. We keep
           the email address you give, your name if you give it, and your answers to the form&apos;s
-          two questions: which synth you want to play next and which synths you own. We also keep
-          when you joined and the version of this policy you joined under, the language your browser
-          asked for, the site that linked you to us (its address only, without the rest of the
-          link), and any campaign tags in the link you followed.
+          questions: which synth you want to play next, when it asks, and which synths you own. We
+          also keep when you joined and the version of this policy you joined under, the language
+          your browser asked for, the site that linked you to us (its address only, without the rest
+          of the link), and any campaign tags in the link you followed.
         </p>
         <p>
           We first email you a link to confirm the address is yours. Once you confirm it, we use the

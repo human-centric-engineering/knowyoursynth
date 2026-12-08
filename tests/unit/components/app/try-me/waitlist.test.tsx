@@ -1,7 +1,7 @@
 /**
  * `<TryMeWaitlist />` (`f-try-me` t-404): the waitlist form with the next-synth choices cut to what a guest sees as
- * Coming Soon, in catalogue order; without the question when nothing is Coming Soon; and nothing at all without a
- * config or when a read fails.
+ * Coming Soon, in catalogue order; without the question when nothing is Coming Soon or the catalogue cannot be read;
+ * and nothing at all without a config, a list, or a readable list state.
  *
  * @see components/app/try-me/waitlist.tsx
  */
@@ -117,11 +117,12 @@ describe('<TryMeWaitlist />', () => {
     expect(mockLists).not.toHaveBeenCalled();
   });
 
-  it('renders nothing when no list comes back', async () => {
+  it('renders nothing, and warns, when no list comes back', async () => {
     mockLists.mockResolvedValue([]);
     const { TryMeWaitlist } = await load(CONFIG);
 
     expect(await TryMeWaitlist({})).toBeNull();
+    expect(mockLogger.warn).toHaveBeenCalledWith('<TryMeWaitlist> found no waitlist list to join');
   });
 
   it('logs a thrown non-Error as text', async () => {
@@ -129,19 +130,22 @@ describe('<TryMeWaitlist />', () => {
     const { TryMeWaitlist } = await load(CONFIG);
 
     expect(await TryMeWaitlist({})).toBeNull();
-    expect(mockLogger.error).toHaveBeenCalledWith(
-      '<TryMeWaitlist> could not read the waitlist or the catalogue',
-      { error: 'lists down' }
-    );
+    expect(mockLogger.error).toHaveBeenCalledWith('<TryMeWaitlist> could not read the waitlist', {
+      error: 'lists down',
+    });
+    expect(mockCatalogue).not.toHaveBeenCalled();
   });
 
-  it('renders nothing and logs when the catalogue cannot be read', async () => {
+  it('still takes joins, without the next-synth question, when the catalogue cannot be read', async () => {
     mockCatalogue.mockRejectedValue(new Error('db down'));
     const { TryMeWaitlist } = await load(CONFIG);
 
-    expect(await TryMeWaitlist({})).toBeNull();
+    const form = props(await TryMeWaitlist({}));
+
+    expect(form.fields.map((f) => f.key)).toEqual(['ownedSynths']);
+    expect(form.closed).toBe(false);
     expect(mockLogger.error).toHaveBeenCalledWith(
-      '<TryMeWaitlist> could not read the waitlist or the catalogue',
+      '<TryMeWaitlist> could not read the catalogue, the form leaves out the next synth',
       { error: 'db down' }
     );
   });

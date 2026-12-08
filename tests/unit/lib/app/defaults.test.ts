@@ -518,7 +518,7 @@ const SEAM_DEFAULTS: SeamDefault[] = [
           { key: 'nextSynth', kind: 'select' },
           { key: 'ownedSynths', kind: 'text' },
         ],
-        joinPath: '/#waitlist',
+        joinPath: '/pricing',
       });
       expect(seam.waitlistConfig?.lists).toBeUndefined();
       expect(seam.waitlistConfig?.screen).toBeUndefined();
