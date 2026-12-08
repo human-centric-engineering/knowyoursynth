@@ -13,7 +13,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { ComponentType } from 'react';
 
-import { AUTH_LANDING_ROUTE } from '@/lib/auth-landing/route';
+import { AUTH_LANDING_LABEL, AUTH_LANDING_ROUTE } from '@/lib/auth-landing/route';
 
 import {
   AdminSidebar,
@@ -1937,7 +1937,8 @@ describe('AdminSidebar — the way back at its foot (#1455)', () => {
 
   it('reads as the platform’s own with no label set', () => {
     render(<AdminSidebar reach="platform" orgTierPages={ORG_TIER_ADMIN_PAGES} />);
-    expect(backLink()).toHaveTextContent('Back to Dashboard');
+    // FORK (Know Your Synth): the landing's label, which lib/app/auth-landing.ts sets (ledger row 21).
+    expect(backLink()).toHaveTextContent(`Back to ${AUTH_LANDING_LABEL}`);
   });
 
   it('names the app’s destination, and keeps the platform’s for null, from the viewer it is given', () => {
@@ -1956,7 +1957,8 @@ describe('AdminSidebar — the way back at its foot (#1455)', () => {
 
     render(<AdminSidebar reach="platform" orgTierPages={ORG_TIER_ADMIN_PAGES} multiTenant />);
     expect(label).toHaveBeenLastCalledWith({ platform: true, multiTenant: true });
-    expect(backLink()).toHaveTextContent('Back to Dashboard');
+    // FORK (Know Your Synth): the landing's label, which lib/app/auth-landing.ts sets (ledger row 21).
+    expect(backLink()).toHaveTextContent(`Back to ${AUTH_LANDING_LABEL}`);
   });
 
   it('draws no way back when the label says false, expanded or collapsed', async () => {
