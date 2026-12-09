@@ -145,9 +145,10 @@ describe('TryMeHomeHero', () => {
     expect(screen.queryByRole('list')).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Play this patch' })).not.toBeInTheDocument();
     expect(screen.getByText(/The Jupiter-4 isn't live yet\./)).toBeInTheDocument();
+    // the synth goes with the link, so the form below chooses it (t-413)
     expect(screen.getByRole('link', { name: 'Join the waitlist' })).toHaveAttribute(
       'href',
-      '#waitlist'
+      '/?synth=jupiter-4#waitlist'
     );
     expect(screen.getByRole('img', { name: 'The Jupiter-4 panel' })).toHaveAttribute(
       'src',
@@ -159,6 +160,17 @@ describe('TryMeHomeHero', () => {
     renderHero([synths[2]], false);
     expect(screen.getByText(/isn't live yet\./)).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Join the waitlist' })).not.toBeInTheDocument();
+  });
+
+  it('opens on the synth the page chose, when it is one listed (t-413)', () => {
+    render(<TryMeHomeHero synths={synths} waitlist initialSynth="jupiter-4" intro={<h1>Hi</h1>} />);
+    expect(screen.getByRole('combobox')).toHaveTextContent('Jupiter-4');
+    expect(screen.getByText(/The Jupiter-4 isn't live yet\./)).toBeInTheDocument();
+  });
+
+  it('opens on the first live synth when the page chose one not listed', () => {
+    render(<TryMeHomeHero synths={synths} waitlist initialSynth="prophet-5" intro={<h1>Hi</h1>} />);
+    expect(screen.getByRole('combobox')).toHaveTextContent('Model D');
   });
 
   it('opens on the first Coming Soon synth when none is live', () => {

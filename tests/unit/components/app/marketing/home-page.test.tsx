@@ -14,13 +14,15 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 
 // Hoisted, so the same fakes survive the module reset before each case.
-const { listSynths, listCatalogue, listServedPatches, panelSvg, waitlistOn } = vi.hoisted(() => ({
-  listSynths: vi.fn(),
-  listCatalogue: vi.fn(),
-  listServedPatches: vi.fn(),
-  panelSvg: vi.fn(),
-  waitlistOn: vi.fn(),
-}));
+const { listSynths, listCatalogue, listServedPatches, panelSvg, waitlistOn, siteWaitlistForm } =
+  vi.hoisted(() => ({
+    listSynths: vi.fn(),
+    listCatalogue: vi.fn(),
+    listServedPatches: vi.fn(),
+    panelSvg: vi.fn(),
+    waitlistOn: vi.fn(),
+    siteWaitlistForm: vi.fn(),
+  }));
 vi.mock('@/lib/app/catalogue/read', () => ({
   listSynths,
   listCatalogue,
@@ -28,11 +30,9 @@ vi.mock('@/lib/app/catalogue/read', () => ({
   isPlayable: (entry: object) => !('comingSoon' in entry),
 }));
 vi.mock('@/components/app/sharing/panel-svg', () => ({ panelSvg }));
-vi.mock('@/lib/waitlist/config', () => ({ isWaitlistEnabled: waitlistOn }));
-// The form reads the database: a stand-in marks where it is mounted.
-vi.mock('@/components/app/marketing/site-waitlist', () => ({
-  SiteWaitlist: () => <form aria-label="Waitlist form" />,
-}));
+// The form reads the database: a stand-in marks where it is mounted, and null is no form to show (none, the list
+// unreadable or closed: `siteWaitlistForm`'s own tests). It names the synth it was asked to choose.
+vi.mock('@/components/app/marketing/site-waitlist', () => ({ siteWaitlistForm }));
 
 import HomeRoute, { generateMetadata as routeMetadata } from '@/app/(public)/page';
 import HomePage, { generateMetadata } from '@/components/app/marketing/home-page';
@@ -61,6 +61,9 @@ beforeEach(() => {
   vi.clearAllMocks();
   vi.mocked(getCatalogueScope).mockReset().mockResolvedValue({ preview: false });
   waitlistOn.mockReturnValue(true);
+  siteWaitlistForm.mockImplementation(async (next?: string) =>
+    waitlistOn() ? <form aria-label="Waitlist form" data-next={next ?? ''} /> : null
+  );
   // `drawHeroPanel` keeps what it drew for the life of the module: a fresh module per case, so no case sees another's.
   vi.resetModules();
   listSynths.mockResolvedValue([
@@ -80,9 +83,9 @@ beforeEach(() => {
   });
 });
 
-async function renderPage() {
+async function renderPage(searchParams: Record<string, string | string[] | undefined> = {}) {
   const { default: Page } = await import('@/components/app/marketing/home-page');
-  return render(await Page());
+  return render(await Page({ searchParams: Promise.resolve(searchParams) }));
 }
 
 describe('home page', () => {
@@ -280,6 +283,44 @@ describe('home page, try-me (a guest while try-me is on)', () => {
     expect(screen.queryByText(/waitlist/)).not.toBeInTheDocument();
   });
 
+  it('shows no waitlist heading, and links to none, when there is no form to show: the list unreadable or closed (t-414)', async () => {
+    siteWaitlistForm.mockResolvedValue(null);
+    await renderPage();
+    expect(screen.queryByRole('heading', { name: 'Join the waitlist' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('form')).not.toBeInTheDocument();
+    for (const link of screen.queryAllByRole('link'))
+      expect(link.getAttribute('href') ?? '').not.toMatch(/#waitlist$/);
+    expect(screen.queryByText('What is the waitlist for?')).not.toBeInTheDocument();
+  });
+
+  it('opens the hero on the synth the address chose and chooses it in the form (t-413)', async () => {
+    await renderPage({ synth: 'jupiter-4' });
+    expect(siteWaitlistForm).toHaveBeenCalledWith('jupiter-4');
+    expect(screen.getByRole('form', { name: 'Waitlist form' })).toHaveAttribute(
+      'data-next',
+      'jupiter-4'
+    );
+    expect(screen.getByRole('combobox', { name: 'Synth' })).toHaveTextContent('Jupiter-4');
+  });
+
+  it('ignores a malformed synth in the address (t-413)', async () => {
+    await renderPage({ synth: ['jupiter-4', 'model-d'] });
+    expect(siteWaitlistForm).toHaveBeenCalledWith(undefined);
+    await renderPage({ synth: '<script>' });
+    expect(siteWaitlistForm).toHaveBeenLastCalledWith(undefined);
+  });
+
+  it('asks which synth they want next only while some synth is Coming Soon (t-415)', async () => {
+    const ask = /Tell us which one you want next when you join the waitlist\./;
+    const { unmount } = await renderPage();
+    expect(screen.getByText(ask)).toBeInTheDocument();
+    unmount();
+    listCatalogue.mockResolvedValue([synth({}), synth({ id: 'poly-d', name: 'Poly D' })]);
+    await renderPage();
+    expect(screen.getByText('Why are some synths marked Coming soon?')).toBeInTheDocument();
+    expect(screen.queryByText(ask)).not.toBeInTheDocument();
+  });
+
   it('serves today’s page when try-me is off or the viewer is signed in', async () => {
     vi.mocked(getCatalogueScope).mockResolvedValue({ preview: false });
     await renderPage();
@@ -297,6 +338,13 @@ describe('home page, try-me (a guest while try-me is on)', () => {
   it('leaves it off today’s page when the app has no waitlist', async () => {
     vi.mocked(getCatalogueScope).mockResolvedValue({ preview: false });
     waitlistOn.mockReturnValue(false);
+    await renderPage();
+    expect(screen.queryByRole('heading', { name: 'Join the waitlist' })).not.toBeInTheDocument();
+  });
+
+  it('leaves it off today’s page when there is no form to show (t-414)', async () => {
+    vi.mocked(getCatalogueScope).mockResolvedValue({ preview: false });
+    siteWaitlistForm.mockResolvedValue(null);
     await renderPage();
     expect(screen.queryByRole('heading', { name: 'Join the waitlist' })).not.toBeInTheDocument();
   });
