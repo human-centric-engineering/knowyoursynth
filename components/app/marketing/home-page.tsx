@@ -41,6 +41,8 @@ const metadataFor = (text: string): Metadata => ({
   // Absolute: the `(public)` template would append the brand a second time.
   title: { absolute: `${BRAND.name} — learn the synths you own` },
   description: text,
+  // `?synth=` only preselects the waitlist's next synth; every variant is the home page.
+  alternates: { canonical: '/' },
   openGraph: { description: text, type: 'website' },
   twitter: { card: 'summary_large_image', description: text },
 });
@@ -338,7 +340,8 @@ function WaitlistSection({ form }: { form: React.ReactNode }) {
 /**
  * §7: the home page for a guest while try-me is on. The dropdown lists the live synths, then the Coming Soon ones, in
  * catalogue order, and each live one carries the patches the guest is served (its ticked ones); a synth the registry
- * cannot lay out is left out of the dropdown. The waitlist section shows whenever the app has a waitlist.
+ * cannot lay out is left out of the dropdown. The waitlist section shows while there is a form to show
+ * (`siteWaitlistForm`): a closed or unreadable list hides it.
  */
 async function TryMeHomePage({ chosen }: { chosen?: string }) {
   const scope = await getCatalogueScope();

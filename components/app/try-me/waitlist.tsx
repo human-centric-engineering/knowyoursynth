@@ -102,6 +102,9 @@ export async function TryMeWaitlist({
 
   return (
     <WaitlistForm
+      // The form reads its defaults once, on mount: the hero's link to `/?synth=` is a client navigation to the same
+      // page, so a new choice remounts the form to take it up.
+      key={nextSynth ?? ''}
       fields={tryMeWaitlistFields(config.fields.map(toWaitlistFieldShape), comingSoonIds)}
       list={list.key}
       closed={!list.open}
