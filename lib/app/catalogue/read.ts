@@ -659,3 +659,69 @@ export async function getSynthDetail(
     family,
   };
 }
+
+/** A library sound as the try-me home page lists it (`f-try-me` t-405): one line of the patch rack. */
+export interface ServedPatch {
+  slug: string;
+  name: string;
+  /** Its first tag, the category (`PRESET_CATEGORIES`); null for a sound with none. */
+  category: string | null;
+}
+
+/**
+ * The library sounds the viewer is served, by synth id in library order: the try-me home page's patch rack, so a guest
+ * sees only the ticked sounds of the live synths (`f-try-me` t-405). Each is checked as the synth page checks it
+ * (`validSound`), so the rack lists no sound the page would not open; a failure is logged at debug level here, since
+ * the synth page reports it. A synth with none served is absent.
+ *
+ * Every sound is read in full to be checked, so this is for the guest's few: a viewer try-me does not limit is never
+ * listed them (the home page shows the rack only in try-me).
+ */
+export async function listServedPatches(
+  scope: CatalogueScope
+): Promise<Record<string, ServedPatch[]>> {
+  const rows = await prisma.synthSound.findMany({
+    where: servedSoundWhere(scope),
+    orderBy: [{ synthId: 'asc' }, { order: 'asc' }, { slug: 'asc' }],
+    select: { ...SOUND_COLUMNS, ...SCOPE_SOUND_COLUMNS, synth: { select: SCOPE_SYNTH_COLUMNS } },
+  });
+  const patches: Record<string, ServedPatch[]> = {};
+  for (const { synth, ...row } of rows) {
+    if (!playable(scope, synth) || !soundServed(scope, row)) continue;
+    const def = getSynthDef(row.synthId);
+    const preset = def ? validSound(def, row, true) : null;
+    if (!preset) continue;
+    (patches[row.synthId] ??= []).push({
+      slug: preset.id,
+      name: preset.name,
+      category: preset.tags[0] ?? null,
+    });
+  }
+  return patches;
+}
+
+/**
+ * One library sound the viewer is served, as the synth page would open it, with its synth's design: what the panel at
+ * that sound is drawn from (`/synths/[id]/panel.png?sound=`, t-405). Null when the viewer may not play the synth, is
+ * not served the sound (a guest in try-me, an unticked one), or it fails validation (logged at debug level: the synth
+ * page reports it).
+ */
+export async function getServedSound(
+  id: string,
+  slug: string,
+  scope: CatalogueScope
+): Promise<{ preset: Preset; design: SynthDesign } | null> {
+  const def = getSynthDef(id);
+  if (!def) return null;
+  const row = await prisma.synthSound.findFirst({
+    where: { synthId: id, slug, ...servedSoundWhere(scope) },
+    select: {
+      ...SOUND_COLUMNS,
+      ...SCOPE_SOUND_COLUMNS,
+      synth: { select: { ...SCOPE_SYNTH_COLUMNS, design: true } },
+    },
+  });
+  if (!row || !playable(scope, row.synth) || !soundServed(scope, row)) return null;
+  const preset = validSound(def, row, true);
+  return preset ? { preset, design: designFromDb(row.synth.design) } : null;
+}

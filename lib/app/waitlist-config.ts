@@ -48,7 +48,7 @@ export const waitlistConfig: WaitlistConfig | null = {
       maxLength: 500,
     },
   ],
-  // Where the login page sends people while sign-ups are invite-only: Pricing carries the form today. The home page's
-  // `#waitlist` section is t-405, which moves this to `/#waitlist`.
-  joinPath: '/pricing',
+  // Where the login page sends people while sign-ups are invite-only: the home page's `#waitlist` section (t-405),
+  // which shows to everyone while the app has a waitlist.
+  joinPath: '/#waitlist',
 };

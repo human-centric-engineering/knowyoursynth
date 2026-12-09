@@ -10,6 +10,8 @@ import {
   getListedSynthDesign,
   getSynthDetail,
   listCatalogue,
+  getServedSound,
+  listServedPatches,
   listSoundNames,
   listSynths,
 } from '@/lib/app/catalogue/read';
@@ -30,7 +32,7 @@ import {
 vi.mock('@/lib/db/client', () => ({
   prisma: {
     synth: { findMany: vi.fn(), findFirst: vi.fn() },
-    synthSound: { findMany: vi.fn() },
+    synthSound: { findMany: vi.fn(), findFirst: vi.fn() },
     synthNote: { findMany: vi.fn() },
     bankInstrument: { findMany: vi.fn() },
     bankSong: { findMany: vi.fn() },
@@ -45,7 +47,7 @@ vi.mock('@/lib/app/links/read', () => ({
   summariseSongLinks: vi.fn(),
 }));
 vi.mock('@/lib/logging', () => ({
-  logger: { warn: vi.fn(), error: vi.fn(), info: vi.fn() },
+  logger: { warn: vi.fn(), error: vi.fn(), info: vi.fn(), debug: vi.fn() },
 }));
 
 const { prisma } = await import('@/lib/db/client');
@@ -682,5 +684,90 @@ describe('for a guest while try-me is on (f-try-me t-401)', () => {
       'model-d': { 'fat-bass': 'Fat bass', wobble: 'Wobble lead' },
       'sub-37': { growl: 'Growl' },
     });
+  });
+});
+
+/**
+ * Model D's stored sounds as the try-me reads ask for them: with the synth's scope columns, live and listed. Copied as
+ * the module loads, before the cases above change some of the shared rows in place.
+ */
+const pristineSounds = structuredClone(storedSounds);
+const liveSound = (i: number, over: Record<string, unknown> = {}) => ({
+  ...pristineSounds[i],
+  synth: { listed: true, tryMe: 'LIVE', design: 'NEUTRAL' },
+  tryMe: true,
+  ...over,
+});
+
+describe('listServedPatches (f-try-me t-405)', () => {
+  it("asks for the guest's served sounds only, and lists each with its category, by synth in library order", async () => {
+    vi.mocked(prisma.synthSound.findMany).mockResolvedValue([liveSound(0), liveSound(1)] as never);
+
+    const patches = await listServedPatches(GUEST_PREVIEW);
+
+    expect(patches).toEqual({
+      'model-d': [0, 1].map((i) => ({
+        slug: pristineSounds[i].slug,
+        name: pristineSounds[i].name,
+        category: pristineSounds[i].tags[0],
+      })),
+    });
+    const [args] = vi.mocked(prisma.synthSound.findMany).mock.calls[0] as [
+      { where: unknown; orderBy: unknown },
+    ];
+    expect(args.where).toEqual({ tryMe: true, synth: { listed: true, tryMe: 'LIVE' } });
+    expect(args.orderBy).toEqual([{ synthId: 'asc' }, { order: 'asc' }, { slug: 'asc' }]);
+  });
+
+  it('leaves out an unticked sound, a Coming Soon synth’s, and one that fails validation', async () => {
+    vi.mocked(prisma.synthSound.findMany).mockResolvedValue([
+      liveSound(0, { tryMe: false }),
+      liveSound(1, { synth: { listed: true, tryMe: 'COMING_SOON' } }),
+      liveSound(2, { definitionVersion: -1 }),
+      liveSound(3, { steps: 'not steps' }),
+    ] as never);
+
+    expect(await listServedPatches(GUEST_PREVIEW)).toEqual({});
+    // the synth page reports a sound that fails; the rack does not report it again
+    expect(logger.error).not.toHaveBeenCalled();
+  });
+});
+
+describe('getServedSound (f-try-me t-405)', () => {
+  it("reads one sound through the viewer's scope, with its synth's design", async () => {
+    vi.mocked(prisma.synthSound.findFirst).mockResolvedValue(liveSound(0) as never);
+
+    const served = await getServedSound('model-d', pristineSounds[0].slug, GUEST_PREVIEW);
+
+    expect(served?.design).toBe('neutral');
+    expect(served?.preset).toMatchObject({
+      id: pristineSounds[0].slug,
+      name: pristineSounds[0].name,
+    });
+    const [args] = vi.mocked(prisma.synthSound.findFirst).mock.calls[0] as [{ where: unknown }];
+    expect(args.where).toEqual({
+      synthId: 'model-d',
+      slug: pristineSounds[0].slug,
+      tryMe: true,
+      synth: { listed: true, tryMe: 'LIVE' },
+    });
+  });
+
+  it('is null for a sound the viewer is not served, or that fails validation', async () => {
+    vi.mocked(prisma.synthSound.findFirst).mockResolvedValueOnce(null);
+    expect(await getServedSound('model-d', 'x', GUEST_PREVIEW)).toBeNull();
+    vi.mocked(prisma.synthSound.findFirst).mockResolvedValueOnce(
+      liveSound(0, { tryMe: false }) as never
+    );
+    expect(await getServedSound('model-d', 'x', GUEST_PREVIEW)).toBeNull();
+    vi.mocked(prisma.synthSound.findFirst).mockResolvedValueOnce(
+      liveSound(0, { definitionVersion: -1 }) as never
+    );
+    expect(await getServedSound('model-d', 'x', GUEST_PREVIEW)).toBeNull();
+  });
+
+  it('is null for a synth the registry does not have, without a read', async () => {
+    expect(await getServedSound('no-such-synth', 'x', FULL_CATALOGUE)).toBeNull();
+    expect(prisma.synthSound.findFirst).not.toHaveBeenCalled();
   });
 });

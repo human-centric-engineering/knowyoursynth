@@ -6,8 +6,8 @@ and which of each live synth's sounds guests get. `f-try-me` (§56); the owner's
 (2026-12-05).
 
 This page is the binding design. What is built so far: the data, the switch and the admin API (t-400), the one scope
-every catalogue read goes through (t-401), the admin page (t-402), the waitlist (t-404) and what a guest sees on a
-synth (t-403). The home page is t-405, and it adds its section here when it lands.
+every catalogue read goes through (t-401), the admin page (t-402), the waitlist (t-404), what a guest sees on a
+synth (t-403) and the home page (t-405).
 
 ## Who sees what
 
@@ -144,9 +144,10 @@ confirm and leave pages, the admin page (Admin → Waitlist), the CSV export and
   synth's own page chooses that synth. `GET /api/v1/waitlist` therefore lists every synth, live and unlisted ones too:
   their ids and names are already public in the repository. Sunrise's admin page filters by an exact answer (a synth id) and can invite a
   wave by it; it does not count the answers per synth.
-- **Where it shows.** `SiteWaitlist` mounts `<TryMeWaitlist>` on Pricing and Apps, a Coming Soon synth's teaser and
-  the guest prompts (below). The home page's `#waitlist` section is t-405. `joinPath`, where the login page sends people
-  while sign-ups are invite-only, is `/pricing` until t-405 gives the home page its form, and then `/#waitlist`.
+- **Where it shows.** `SiteWaitlist` mounts `<TryMeWaitlist>` on Pricing and Apps, the home page's `#waitlist`
+  section (below), a Coming Soon synth's teaser and the guest prompts (below). `joinPath`, where the login page sends
+  people while sign-ups are invite-only (and About and Contact link), is `/#waitlist`: the home page shows that section
+  to every reader, try-me on or off, whenever the app has a waitlist.
 - **Consent.** The consent line (`siteWaitlistCopy`) covers invitations, new synths and the apps: the list is exported
   to the newsletter tool (owner ruling). `consentVersion` is the privacy page's date (`PRIVACY_UPDATED`), and its
   section "The waitlist" says what an entry keeps and for how long. Change the two together;
@@ -189,6 +190,28 @@ once and pass both lists down. The waitlist forms come from `components/app/try-
   Their sign-in links that remain (My patches, the pattern library, a shared patch's Save a copy) go to the login
   page, which says "Accounts are by invitation for now" with a link to the waitlist (Sunrise's
   `WaitlistLoginNotice`, `joinPath`).
+
+## The home page
+
+t-405. The words are `.context/app/planning/site-copy.md` §7 and §14. `components/app/marketing/home-page.tsx` reads
+the viewer's scope once: a guest in try-me gets the preview's page, and anyone else, or everyone while try-me is off,
+gets §1's page unchanged. The metadata follows the same scope (`generateMetadata`), so a crawler, a guest, reads the
+preview's description.
+
+- **The hero** (`components/app/try-me/home-hero.tsx`) has a synth dropdown, the live synths under **Live now** then
+  the Coming Soon ones under **Coming soon**, each group in catalogue order. It opens on the first live synth, with
+  its first patch chosen.
+- **The patch rack** lists that synth's patches as the guest is served them (`listServedPatches`: ticked, on a live
+  synth, and valid as the synth page checks them), one line each with its category. **Play this patch** opens the
+  synth on it (`?sound=`), and **Open the {name}** opens the synth. A Coming Soon synth shows its picture and a line
+  linking to `#waitlist` instead.
+- **The panel** beside them is a picture the server draws (`/synths/[id]/panel.png`, `panel-picture.ts`): the synth
+  at its start, or with `?sound=` at that patch, read through the viewer's scope (`getServedSound`), so an unticked
+  sound is a 404 to a guest. Drawn per patch rather than written into the page, since one panel's SVG is 100–280 KB.
+  Kept in memory under a hash of what it shows, and revalidated by that ETag.
+- **What's live, the waitlist and the questions.** "Live now, and what's coming" replaces §1's synth list. The
+  `#waitlist` section (`SiteWaitlist`) shows whenever the app has a waitlist. "What you can do" keeps §1's sections
+  with §7's two changes, and the questions are §14's.
 
 ## Releasing a synth
 
