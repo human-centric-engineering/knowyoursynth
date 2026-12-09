@@ -1,0 +1,223 @@
+# The phone player
+
+`f-phone-player` (§58). On a phone a synth opens in a view built for the phone: the patch picker and Play, a few of
+the synth's main controls drawn large, the keys, and the lesson. The full panel is one tap away. Owner's ruling,
+2026-12-05: most visitors arrive from social media on a phone, and today a phone gets the full panel drawn at least
+1600 px wide and scrolled sideways, under a note that it is made for a bigger screen (D10).
+
+This page is the design (t-407). Nothing in it is built yet; t-408 builds it once the owner signs it off (below).
+
+**Sign-off:** _pending the owner._ The owner records approval here with the date, and any change asked for.
+
+## What it is, and what it is not
+
+- **A view of the synth page, not a page of its own.** `SynthPage` holds the same state either way: the patch, its
+  values and cables, the lesson step, Undo, the engine. The phone player draws a part of it. Switching to the full
+  panel and back changes nothing on the synth, and the URL stays `/synths/<id>`.
+- **Every synth, no account.** It works from the definition and the patch on screen, so the try-me synths and every
+  other listed synth get it, signed in or not.
+- **Not in it:** the layers over the panel (Dim unused, Sensitive, Live signal, Diagram), the tour, Find a control,
+  the sequencer and its Pattern picker, the effects rack, the scope and harmonics, MIDI, and patching cables. Each is
+  on the full panel. Play still plays: the patch's riff, or on a synth with its own sequencer (the Subharmonicon) that
+  sequencer, as today (`sequencer-synths.md`).
+
+## When the phone player is chosen
+
+**By the window's size, never by pointer or touch** (the repo's ruling: small-screen work goes by width, so a narrow
+desktop window behaves as a phone does):
+
+```ts
+// components/app/synth/rotate-prompt.tsx, beside PHONE_QUERY
+export const PHONE_PLAYER_QUERY = '(max-width: 639px), (max-width: 1023px) and (max-height: 479px)';
+```
+
+- **Portrait phone:** under 640 px wide, the width `PHONE_QUERY` already uses for the rails' menus (t-286).
+- **Landscape phone:** 640–1023 px wide but under 480 px tall. A phone on its side is 844–932 px wide and about
+  340–410 px tall, where the full panel fits only as a strip. A landscape tablet (1024 × 768 and up) and a desktop
+  window are never caught. This adds a height test to the width rule, not a pointer test, so a short narrow desktop
+  window gets the phone player too.
+- **Full panel:** the header's **Full panel** button, and a tap on the panel picture, show the page as it is today.
+  The choice is kept in this browser (`kys.phoneView` = `panel`, in `storage.ts`), so someone who prefers the panel
+  keeps it. While the phone player's query matches, the full panel's D10 note (`RotatePrompt`) becomes a bar with a
+  **Phone player** button that goes back and clears `kys.phoneView`. Above the query the note is unchanged.
+- Crossing the query (turning the phone, widening the window) swaps the view without a reload. The engine and a held
+  note carry on, as they do when the bottom sheets remount at `lg`.
+
+## The layout
+
+Portrait, 390 × 844 (an iPhone 15). The keys and the bar of four buttons are pinned to the bottom. The middle
+scrolls when what is in it is taller than the room left.
+
+![The phone player in portrait: the Model D on the Default Saw](./phone-player/portrait-main.png)
+
+From the top:
+
+1. **Header (48 px).** The synth's name as the synth picker (`SynthPicker variant="caption"`), About, and **Full
+   panel**.
+2. **The panel picture.** The faceplate drawn whole at the page's width, at most 118 px tall (a tall panel such as
+   the Jupiter-8's three rows is drawn narrower and centred). It is not live: a tap anywhere on it opens the full
+   panel. The main controls are ringed in amber on it, so the visitor sees where they are on the real instrument. It
+   is the same `SynthPanel` drawing the picker's thumbnails come from (`panel-thumbnail.ts`).
+3. **Patch and Play (44 px).** `SoundPicker compact` and `PlayButton`, as the Play deck's bar has them below `lg`.
+   The picker opens the Library sheet.
+4. **The controls tray.** The main controls, three to a row, in the faceplate's own colours (`faceRoles()`, as the
+   Sound Design strip is drawn: the face, its darker shade and the silkscreen ink). Each is the control drawn large
+   (about 84 px), its name, and its value as the inspector reads it (`formatValue`). Undo sits in its head.
+5. **The lesson and Make it yours** (see Lessons below).
+6. **The keys.** `Keyboard` as below `lg` today: 44 px keys, the drag strip above them, octave buttons, Hold and the
+   wheel. About eight white keys show, a little over an octave.
+7. **The bar.** Library, Lesson, Inspector, Ask AI: the four bottom-sheet buttons the page already has below `lg`.
+   Tapping a control's name opens the Inspector sheet on it (`focusStore`), as a tap on the panel does today.
+
+![The Jupiter-8: faders drawn on their own, and a patch's Make it yours](./phone-player/portrait-faders.png)
+
+**Landscape, 844 × 390.** One header row carries the name, the patch picker, Play and Full panel (with the panel
+picture shrunk into the button). Under it the tray lays the six controls in one row, with Make it yours (or the
+lesson's step card) beside it. The keys take the rest of the height and show about two and a half octaves. The bar's
+four buttons are icons at the header's left (not drawn in the mock).
+
+![The phone player in landscape: the TB-303](./phone-player/landscape.png)
+
+## Which controls are the main ones
+
+### The proposal: a short list on the definition
+
+```ts
+// lib/app/synths/contract.ts, on SynthDef
+/** Four to six control ids, in order: what the phone player shows for this synth (f-phone-player). */
+mainControls?: string[];
+```
+
+Optional in the type, required in practice: a test over `SYNTH_DEFS` (beside `validate.ts`'s) fails a definition that
+lacks one. Each id must name a control, the list must have no repeats, at least four ids and at most six, and none
+may be a `ui` control (a panel mode that is part of no sound). Where `pointerControl(def, 'cutoff', …)` finds the
+control that sets the filter's cutoff, the list must include it: no synth's phone player leaves the filter out.
+
+Every playable definition gets one in t-408 (58 in `SYNTH_DEFS` today). A family's members that share ids (the Model
+D and the Minimoog Model D) share the list. A script drafts each list from the synth's library (below), and t-408
+fixes the drafts by the rules above and by hand where the draft is wrong.
+
+**Why a list and not a derived pick at run time:** both derivations were measured (next section). The sound map
+picks what moves the sound most, which is tuning and volume, and it is too slow for a phone. The library's
+Make it yours count picks well on a synth with a big library, but leaves the filter out of the D MINI's and picks
+utilities on a modular. Either is a good first draft and neither is safe unread. Sixty short lists are a few hours'
+work once, and the owner can change any of them by editing one line.
+
+### Proposed lists for the measured synths
+
+| Synth                     | Main controls (in order)                                                                                        |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Model D, Minimoog Model D | CUTOFF FREQUENCY, EMPHASIS, AMOUNT OF CONTOUR, DECAY (filter contour), DECAY (loudness contour), GLIDE          |
+| D MINI                    | CUTOFF, EMPHASIS, Contour amount, DECAY, DETUNE, MOD DEPTH                                                      |
+| Jupiter-8 (poly)          | Filter cutoff, Resonance, Filter envelope depth, ENV-1 decay, ENV-2 release, Cross mod                          |
+| 2600 (semi-modular)       | INITIAL FILTER FREQUENCY, RESONANCE, ADSR (VCF CONTROL), ATTACK TIME, DECAY TIME, INITIAL OSC FREQUENCY (VCO 2) |
+| System 55 (modular)       | 904A FIXED CONTROL VOLTAGE (cutoff), REGENERATION, 911 (1) T2, 911 (1) E SUS, 921B (2) FREQUENCY, 921 FREQUENCY |
+| Subharmonicon (sequencer) | CUTOFF, RESONANCE, VCF EG AMT, VCA DECAY, RHYTHM 1, TEMPO                                                       |
+| TB-303 (sequencer synth)  | CUT OFF FREQ, RESONANCE, ENV MOD, DECAY, ACCENT, WAVEFORM                                                       |
+
+The System 55 list is checked in t-408 against what its Default patch's cables route: on a modular a knob is main
+only when the patch on screen uses it. A modular whose Default patch routes no envelope through its filter takes the
+controls that patch does route.
+
+### What the two derivations pick (measured 2026-12-09)
+
+Measured on the Default patch with the sound map's own code run offline (`buildJobs`, `createProbe`, `summarise`
+from `lib/app/synths/lib/soundmap.ts`, single-threaded on an M-series Mac), and from the library sounds in
+`prisma/seeds/app-knowyoursynth/data/sounds/<id>.json`, counting each sound's Make it yours moves (`tweaks`) once.
+
+| Synth            | Sound map, most sensitive first (time)                                                         | Make it yours, most named first (sounds)                                                            |
+| ---------------- | ---------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Model D          | TUNE, VOLUME (output), VOLUME (osc 1), DECAY (loudness), EMPHASIS, SUSTAIN (1.5 s)             | EMPHASIS 85, MOD DEPTH 70, CUTOFF 67, DECAY (loudness) 47, LFO RATE 40, DECAY (filter) 39 (240)     |
+| Minimoog Model D | VOLUME (output), TUNE, VOLUME (osc 1), DECAY TIME, EMPHASIS, SUSTAIN LEVEL (1.1 s)             | DECAY TIME 21, EMPHASIS 19, CUTOFF 13, DECAY TIME (filter) 11, VOLUME (osc 2) 11, Osc 2 freq 9 (59) |
+| D MINI           | VOLUME, EMPHASIS, DETUNE, DECAY, SUSTAIN (0.7 s)                                               | DETUNE 4, Waveform 3, LFO wave 2, LFO RATE 2, OSC MOD 2, Contour amount 1 (14): **no CUTOFF**       |
+| Jupiter-8        | VOLUME, VCA level, Resonance, ENV-2 release, VCO mod ENV-1 depth, VCO mod LFO depth (2.8 s)    | Filter cutoff 22, Resonance 18, Cross mod 12, VCO-2 range 11, Tremolo depth 10, LFO rate 9 (150)    |
+| 2600             | VCO 3 INITIAL FREQUENCY, VCO 3 FINE TUNE, PHONES, ADSR (VCA), VCA (MIXER), SUS LEVEL (5.3 s)   | RESONANCE 51, DECAY TIME 29, INITIAL FILTER FREQUENCY 26, VCO 2 FREQUENCY 19, ADSR (VCF) 18 (150)   |
+| System 55        | 921 FREQUENCY, 902 (1) FIXED CONTROL VOLTAGE, 911 (1) E SUS: three in all (10.3 s)             | 995 ATTENUATOR 1 20, 921 FREQUENCY 17, 911A DELAY TIME 16, 960 VERNIER 14, 921B (2) FREQ 14 (150)   |
+| Subharmonicon    | VCO 1 FREQ, VCO 1 SUB 2 LEVEL, VCO 2 SUB 2 LEVEL, VCO 1 SUB 1 LEVEL, VCO 2 SUB 1 LEVEL (3.5 s) | RHYTHM 1 32, VCA DECAY 22, RHYTHM 2 20, CUTOFF 17, VCO 2 FREQ 15, QUANTIZE 12 (128)                 |
+| TB-303           | TUNING, RESONANCE, VOLUME, CUT OFF FREQ: four in all (0.5 s)                                   | CUT OFF FREQ 40, RESONANCE 39, DECAY 34, WAVEFORM 33, ENV MOD 15, TUNING 8 (150)                    |
+
+What this shows:
+
+- **The sound map answers a different question.** It ranks what a small nudge changes most. That is tuning, volume
+  and mixer levels, because those change any sound, so it leads with TUNE and VOLUME on every synth here. On a patch
+  with the filter open (the Default Saw) the cutoff barely registers. It also costs 0.5 to 10 seconds of rendering on
+  a desktop, several times that on a phone, before anything could be drawn.
+- **Make it yours is the better signal where the library is big.** The Jupiter-8's and the TB-303's top six are
+  close to what a player would pick. It breaks down on a thin library (the D MINI's 14 sounds leave CUTOFF out) and
+  on a modular (the System 55's top move is an attenuator).
+- **No fixed six covers a patch's own moves.** Across all 58 libraries, a synth's six most-named Make it yours
+  controls hold between 25% (SOLAR 42N) and 95% (TB-303) of its sounds' moves, about half on most. So the patch's
+  own moves are shown as well (below), not folded into the list.
+
+### The patch's own moves: Make it yours
+
+Under the tray, a library patch shows its Make it yours moves as chips: the first with its words ("Filter cutoff:
+raise to 7. Brighter, like sunlight on the sand."), the rest by name. A tap on a chip lights its control in the tray
+when it is one of the main controls. When it is not, the tray gains a seventh cell at its end for that control while
+the chip is chosen, marked as this patch's. Every library sound has at least one move, so every library patch has
+the card. The Default patch, and a sound of the user's own with no lesson, have no card.
+
+## Drawing a control outside its panel
+
+**Knobs and faders are the panel's own components** (`Knob` and `Fader` from `components/app/panel/parts.tsx`), each
+drawn alone in an SVG of its own, its view box the control's reach (`controlReach()`), scaled to about 84 px. So a
+Model D knob looks like the Model D's and a Jupiter fader like the Jupiter's, and the drag, the value steps and the
+ghost pointer are the code the panel already runs. A knob turns by a drag up or right, as on the panel. Its controls
+are already `touch-action: none`, so the drag never scrolls the page. Faders are drawn longer than on the panel (the
+cell's height, not the panel's 58 units), since a short fader scaled up stays a short throw.
+
+- **Drawn alone, not cut out of the panel.** The first mock cut each control out of the rendered panel: the
+  Jupiter-8's faders are so close together that every cut showed its neighbours. Rendering the one control into its
+  own SVG draws nothing else.
+- **Switches, rockers, buttons and selects become a row of labelled segments** in the tray's ink: one per position,
+  named by `option.label` (Sawtooth | Square for the TB-303's WAVEFORM; the mock shortens them). A slide switch scaled up is still a small target whose
+  positions are named only by panel print outside the control. A bool control is a two-segment Off | On. A select
+  of more than four positions is a dropdown.
+- **No jacks.** Cables are not patched in the phone player.
+
+## Lessons in the phone player
+
+A lesson step is a panel state (`synth-page.md`), and the phone player keeps that. Stepping sets every control and
+cable the step names, whether or not the phone player shows them, so the sound is always right.
+
+![A lesson step: the tray shows the step's own controls](./phone-player/portrait-lesson.png)
+
+- **The tray follows the step.** With a step chosen, the tray shows the controls that step sets, in the step's own
+  order, numbered ①②③ in their module's colour, as the lesson card and `LessonBadges` number them on the panel. Its
+  head reads "Step 4 · what it sets", with **Main controls** to go back. Finish, choosing another patch, or Main
+  controls puts the main controls back. A step's controls are rarely the main ones: only 3% of the 18,636 library
+  steps set controls that all sit in their synth's six most-named. So a tray that kept the main controls would show
+  almost nothing of the step.
+- **More than six:** 69% of steps set six controls or fewer. The tray takes as many rows as the step needs, and the
+  middle of the page scrolls. The keys stay put.
+- **The step card and the chapters take the panel picture's place.** While a step is chosen, the chapters (numbers
+  in module colours, as under `sm` today) and the step card (title, why, Previous, Replay changes, Next step) stand
+  where the panel picture was. Full panel stays in the header.
+- **Next step makes its moves in the tray.** The moves run as on the panel (`stepMoves`, `moveStore`): each control
+  lit, then turned into place, the move being made ringed. A control in no tray cell is moved without being shown.
+- **Steps that patch cables** (19% of steps; nearly every System 55 step) say so on the card ("This step patches 2
+  cables") with **See it on the full panel**, which opens the full panel at the same step. The cables are in either
+  way.
+- Step 0 and the Default patch's checklist behave as a step does: the tray shows the controls the checklist step
+  names.
+
+## What t-408 builds, in brief
+
+1. `mainControls` on the contract, a list on every definition (drafted by script from the library, then corrected),
+   and the test that holds every definition to the rules above.
+2. `PHONE_PLAYER_QUERY`, `kys.phoneView`, and `SynthPage` drawing `PhonePlayer` in place of the player while the
+   query matches and the visitor has not chosen the full panel; the D10 note's Phone player bar.
+3. `components/app/synth/phone-player.tsx`: header, panel picture, patch and Play, the tray (the panel's own `Knob`
+   and `Fader` alone in an SVG each, segments for switches), Make it yours, the lesson's place, keys and bar, in
+   portrait and landscape.
+4. Tests: the query and the stored choice, the tray following the step, a chip's seventh cell, segments for each
+   switch kind.
+
+## Asked of the owner
+
+- **Six controls, or fewer?** Six fill two rows at 390 px. Four would leave room for the panel picture during a
+  lesson, at the cost of the filter envelope on most synths.
+- **Remember the full panel per browser** (proposed), or ask again on every visit?
+- **Landscape by height:** a short window under 1024 px wide gets the phone player even on a desktop. Proposed, since
+  the full panel in under 480 px of height is a strip.
+- **The proposed lists above.**
