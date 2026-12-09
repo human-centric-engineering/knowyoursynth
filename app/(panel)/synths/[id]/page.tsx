@@ -7,10 +7,14 @@ import '@/components/app/synth/synth.css';
 import { ComingSoon } from '@/components/app/synth/coming-soon';
 import { SynthPage } from '@/components/app/synth/synth-page';
 import { sitePickerForPage } from '@/lib/app/picker/site-settings';
+import { guestWaitlist, teaserWaitlist } from '@/components/app/try-me/guest-waitlist';
+import { isInviteOnly } from '@/lib/auth/signup-mode';
 import {
   getComingSoonSynth,
   getSynthDetail,
-  listSynths,
+  isPlayable,
+  listCatalogue,
+  type ComingSoonSynth,
   type SynthDetail,
 } from '@/lib/app/catalogue/read';
 import { getCatalogueScope, type CatalogueScope } from '@/lib/app/catalogue/scope';
@@ -38,6 +42,10 @@ import { UserSoundIdSchema } from '@/lib/app/sounds/data';
  * carrying the last one's state across. The version toggle is the one exception: it carries the panel between members
  * of a synth family itself (`components/app/synth/family-carry.ts`), with nothing in the URL. A member nobody has
  * modelled has no synth of its own: `?member=<slug>` shows it as a blank panel over this synth's page.
+ *
+ * For a guest (`f-try-me` t-403): the picker lists the Coming Soon synths after the live ones, the teaser carries the
+ * waitlist form with its synth chosen, and while sign-ups are by invitation Save and the tutor open the waitlist
+ * (`components/app/try-me/guest-waitlist.tsx`).
  */
 
 type Props = {
@@ -82,18 +90,28 @@ export default async function SynthRoute({ params, searchParams }: Props) {
   const scope = await getCatalogueScope();
   // A guest in try-me on a Coming Soon synth gets its teaser, read alone: none of the panel's reads would be shown.
   const teaser = scope.preview ? await getComingSoonSynth(id, scope) : null;
-  if (teaser) return <ComingSoon synth={teaser} />;
-  const [detail, synths, families, pickerSite] = await Promise.all([
+  if (teaser)
+    return (
+      <ComingSoon
+        synth={teaser}
+        waitlist={await teaserWaitlist(teaser.id)}
+        inviteOnly={isInviteOnly()}
+      />
+    );
+  const [detail, catalogue, families, pickerSite, waitlist] = await Promise.all([
     getSynthDetail(id, scope),
-    listSynths(scope),
+    listCatalogue(scope),
     // Families only group the picker: a failed read lists every synth alone rather than failing the page.
     listFamilies(scope).catch((err: unknown) => {
       logger.warn('synth page: could not read synth families', { err: String(err) });
       return [];
     }),
     sitePickerForPage(),
+    guestWaitlist(),
   ]);
   if (!detail) notFound();
+  const synths = catalogue.filter(isPlayable);
+  const comingSoon = catalogue.filter((s): s is ComingSoonSynth => !isPlayable(s));
 
   const query = await searchParams;
   const sound = soundParam.parse(query.sound) ?? null;
@@ -102,6 +120,8 @@ export default async function SynthRoute({ params, searchParams }: Props) {
       key={id}
       detail={detail}
       synths={synths}
+      comingSoon={comingSoon}
+      guestWaitlist={waitlist}
       families={families}
       pickerSite={pickerSite}
       viewParam={viewParam.parse(query.view) ?? null}

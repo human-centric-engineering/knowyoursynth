@@ -4,6 +4,8 @@ import * as React from 'react';
 import * as PopoverPrimitive from '@radix-ui/react-popover';
 
 import { cn } from '@/lib/utils';
+// FORK (f-try-me t-403)
+import { usePortalContainer } from '@/components/ui/portal-container';
 
 const Popover = PopoverPrimitive.Root;
 
@@ -15,7 +17,8 @@ const PopoverContent = React.forwardRef<
   React.ElementRef<typeof PopoverPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof PopoverPrimitive.Content>
 >(({ className, align = 'center', sideOffset = 4, ...props }, ref) => (
-  <PopoverPrimitive.Portal>
+  // FORK (f-try-me t-403): portal into a modal dialog that provides itself (`portal-container.tsx`).
+  <PopoverPrimitive.Portal container={usePortalContainer()}>
     <PopoverPrimitive.Content
       ref={ref}
       align={align}

@@ -7,7 +7,7 @@ import '@/components/app/synth/synth.css';
 import { InstrumentAbout } from '@/components/app/synth/instrument-about';
 import { memberHref, synthHref } from '@/components/app/synth/routes';
 import { detailFrom, listFrom, loadBank } from '@/lib/app/bank/read';
-import { isPlayable, listCatalogue } from '@/lib/app/catalogue/read';
+import { isPlayable, listCatalogue, type ComingSoonSynth } from '@/lib/app/catalogue/read';
 import { getCatalogueScope } from '@/lib/app/catalogue/scope';
 import { listFamilies } from '@/lib/app/families/read';
 import { sitePickerForPage } from '@/lib/app/picker/site-settings';
@@ -63,6 +63,7 @@ export default async function InstrumentAboutRoute({ params }: Props) {
 
   // the picker lists what the viewer may play; an address goes to any listed synth, Coming Soon or not
   const synths = catalogue.filter(isPlayable);
+  const comingSoon = catalogue.filter((s): s is ComingSoonSynth => !isPlayable(s));
   const listed = new Set(catalogue.map((s) => s.id));
   const playable = new Set(synths.map((s) => s.id));
   // a synth the viewer may play before a Coming Soon one, when both model it
@@ -90,6 +91,7 @@ export default async function InstrumentAboutRoute({ params }: Props) {
     <InstrumentAbout
       detail={found.detail}
       synths={synths}
+      comingSoon={comingSoon}
       families={families}
       pickerSite={pickerSite}
       playsAs={playsAs}

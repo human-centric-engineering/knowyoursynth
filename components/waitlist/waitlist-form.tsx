@@ -84,6 +84,23 @@ export interface WaitlistFormProps {
   closed?: boolean;
   copy?: Partial<WaitlistFormCopy>;
   className?: string;
+  /**
+   * Answers the declared fields start with, by key: a page about one choice can
+   * offer it ahead of time. A key with no field, or a select answer that is not
+   * one of its options, is ignored. Without it every field starts empty.
+   */
+  defaultDetails?: Readonly<Record<string, string>>;
+}
+
+/** A field's starting answer: the page's, when the field can hold it. */
+function startingAnswer(
+  field: WaitlistFieldShape,
+  defaults: Readonly<Record<string, string>> | undefined
+): string {
+  const answer = defaults?.[field.key];
+  if (answer === undefined) return '';
+  if (field.kind === 'select' && !(field.options ?? []).some((o) => o.value === answer)) return '';
+  return answer;
 }
 
 /** The attribution a page arrived with: UTM tags from its URL, and the page before it. */
@@ -98,7 +115,14 @@ function attribution(): Record<string, string> {
   return out;
 }
 
-export function WaitlistForm({ fields, list, closed = false, copy, className }: WaitlistFormProps) {
+export function WaitlistForm({
+  fields,
+  list,
+  closed = false,
+  copy,
+  className,
+  defaultDetails,
+}: WaitlistFormProps) {
   const t = useTranslations('waitlist.form');
   const tv = useTranslations('validation');
   const defaults: WaitlistFormCopy = {
@@ -149,7 +173,7 @@ export function WaitlistForm({ fields, list, closed = false, copy, className }: 
     defaultValues: {
       email: '',
       name: '',
-      details: Object.fromEntries(fields.map((f) => [f.key, ''])),
+      details: Object.fromEntries(fields.map((f) => [f.key, startingAnswer(f, defaultDetails)])),
       website: '',
     },
   });

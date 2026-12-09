@@ -5,6 +5,8 @@ import * as SelectPrimitive from '@radix-ui/react-select';
 import { Check, ChevronDown, ChevronUp } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
+// FORK (f-try-me t-403)
+import { usePortalContainer } from '@/components/ui/portal-container';
 
 const Select = SelectPrimitive.Root;
 
@@ -64,7 +66,8 @@ const SelectContent = React.forwardRef<
   React.ElementRef<typeof SelectPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof SelectPrimitive.Content>
 >(({ className, children, position = 'popper', ...props }, ref) => (
-  <SelectPrimitive.Portal>
+  // FORK (f-try-me t-403): portal into a modal dialog that provides itself (`portal-container.tsx`).
+  <SelectPrimitive.Portal container={usePortalContainer()}>
     <SelectPrimitive.Content
       ref={ref}
       className={cn(

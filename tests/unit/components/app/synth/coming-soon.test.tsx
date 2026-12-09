@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 
 /**
- * A Coming Soon synth's teaser (`f-try-me` t-401): what a guest in try-me sees at its address.
+ * A Coming Soon synth's teaser (`f-try-me` t-401, its words t-403): what a guest in try-me sees at its address.
  *
  * @see components/app/synth/coming-soon.tsx
  */
@@ -40,22 +40,36 @@ describe('ComingSoon', () => {
   it('holds the waitlist form in its slot', () => {
     render(<ComingSoon synth={SYNTH} waitlist={<form aria-label="Join the waitlist" />} />);
 
-    const section = screen.getByRole('region', { name: 'Want to play it first?' });
+    const section = screen.getByRole('region', { name: 'Want to play it before it goes live?' });
     expect(section).toContainElement(screen.getByRole('form', { name: 'Join the waitlist' }));
+  });
+
+  it('says the list leads to an account only while sign-ups are by invitation', () => {
+    const form = <form aria-label="Join the waitlist" />;
+    const { rerender } = render(<ComingSoon synth={SYNTH} waitlist={form} inviteOnly />);
+    expect(screen.getByText(/People invited from the list get an account/)).toBeInTheDocument();
+
+    rerender(<ComingSoon synth={SYNTH} waitlist={form} />);
+    expect(screen.queryByText(/People invited from the list/)).toBeNull();
+    expect(
+      screen.getByText(/An account plays every synth, this one included\./)
+    ).toBeInTheDocument();
   });
 
   it('asks nobody to join a waitlist it has no form for', () => {
     render(<ComingSoon synth={SYNTH} />);
 
-    expect(screen.queryByRole('region', { name: 'Want to play it first?' })).toBeNull();
+    expect(
+      screen.queryByRole('region', { name: 'Want to play it before it goes live?' })
+    ).toBeNull();
     expect(screen.queryByText(/Join the waitlist/)).toBeNull();
-    expect(screen.getByText('A new synth goes live every few days.')).toBeInTheDocument();
+    expect(screen.getByText('A new synth family goes live every few days.')).toBeInTheDocument();
   });
 
   it('offers a synth that is live now', () => {
     render(<ComingSoon synth={SYNTH} />);
 
-    expect(screen.getByRole('link', { name: 'Play a synth that is live now' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: "Play a synth that's live now" })).toHaveAttribute(
       'href',
       '/synths'
     );

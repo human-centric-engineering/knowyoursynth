@@ -166,6 +166,66 @@ describe('WaitlistForm', () => {
     expect(JSON.stringify(body)).not.toContain('__no_answer__');
   });
 
+  it('starts with the answers a page gives ahead of time, and sends them (defaultDetails)', async () => {
+    // Arrange — a select answer that is a choice, a text answer, and a key with no field
+    const user = userEvent.setup();
+    render(
+      <WaitlistForm
+        fields={[
+          {
+            key: 'role',
+            label: 'Role',
+            kind: 'select',
+            options: [
+              { value: 'dj', label: 'DJ' },
+              { value: 'producer', label: 'Producer' },
+            ],
+          },
+          { key: 'studio', label: 'Studio name', kind: 'text' },
+        ]}
+        list="default"
+        defaultDetails={{ role: 'producer', studio: 'Analytical Sounds', stray: 'x' }}
+      />
+    );
+
+    // Assert — shown before anything is touched
+    expect(screen.getByRole('combobox')).toHaveTextContent('Producer');
+    expect(screen.getByLabelText(/Studio name/)).toHaveValue('Analytical Sounds');
+
+    // Act
+    await user.type(screen.getByLabelText('Email'), 'ada@example.com');
+    await user.click(screen.getByRole('button', { name: 'Join the waitlist' }));
+
+    // Assert — sent as if chosen; the stray key goes nowhere
+    await waitFor(() => expect(mockPost).toHaveBeenCalledTimes(1));
+    const [, { body }] = mockPost.mock.calls[0] as [string, { body: Record<string, unknown> }];
+    expect(JSON.parse(JSON.stringify(body.details))).toEqual({
+      role: 'producer',
+      studio: 'Analytical Sounds',
+    });
+  });
+
+  it('ignores a select answer given ahead of time that is not one of its choices', async () => {
+    const user = userEvent.setup();
+    render(
+      <WaitlistForm
+        fields={[
+          { key: 'role', label: 'Role', kind: 'select', options: [{ value: 'dj', label: 'DJ' }] },
+        ]}
+        list="default"
+        defaultDetails={{ role: 'producer' }}
+      />
+    );
+
+    expect(screen.getByRole('combobox')).not.toHaveTextContent('producer');
+    await user.type(screen.getByLabelText('Email'), 'ada@example.com');
+    await user.click(screen.getByRole('button', { name: 'Join the waitlist' }));
+
+    await waitFor(() => expect(mockPost).toHaveBeenCalledTimes(1));
+    const [, { body }] = mockPost.mock.calls[0] as [string, { body: Record<string, unknown> }];
+    expect(JSON.parse(JSON.stringify(body.details))).toEqual({});
+  });
+
   it('a required select left unchosen blocks the submit', async () => {
     const user = userEvent.setup();
     render(

@@ -15,6 +15,9 @@
  * leading with the synth's name and maker, then its year, kind, whether it plays and its description, with a thumbnail
  * of the panel for a synth that plays. Each member of a synth family is a row of its own; one nobody has modelled opens
  * as its family's blank panel (`onSelectMember`). The box finds a synth by name, maker, brand or family.
+ *
+ * For a guest in try-me (`f-try-me` t-403), the synths they cannot play yet follow the live ones under Coming soon;
+ * one chosen goes to its address through `onSelect`, where the page shows its teaser.
  */
 
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
@@ -43,11 +46,14 @@ import {
 } from '@/lib/app/picker/settings';
 
 const NO_FAMILIES: readonly SynthFamily[] = [];
+const NO_SYNTHS: readonly PickerSynth[] = [];
 const NONE_OWNED: ReadonlySet<string> = new Set();
 const NO_PREFS: PickerPrefs = {};
 
 export interface SynthPickerProps {
   synths: readonly PickerSynth[];
+  /** The synths a guest in try-me sees as Coming Soon: listed last, and chosen through `onSelect`, to their teaser. */
+  comingSoon?: readonly PickerSynth[];
   /** From `GET /api/v1/synths/families`: each is listed as one entry. */
   families?: readonly SynthFamily[];
   /** The databank instruments the signed-in user owns, by id: a family opens on the member they own. */
@@ -86,6 +92,7 @@ export interface SynthPickerProps {
 
 export function SynthPicker({
   synths,
+  comingSoon = NO_SYNTHS,
   families = NO_FAMILIES,
   owned = NONE_OWNED,
   synthId,
@@ -130,11 +137,13 @@ export function SynthPicker({
         group: choices.group,
         order: choices.order,
         kinds: choices.kinds,
+        comingSoon,
       }),
     // Whether there is a handler, not which: the page passes a new one each render. `kinds` is the site's or the
     // visitor's own array, the same until one of them changes.
     [
       synths,
+      comingSoon,
       families,
       listsMembers,
       everything,
@@ -360,7 +369,11 @@ export function SynthPicker({
       >
         {groups.map((g) => (
           // A list by name or lineage is one group with no heading; by maker, one per brand.
-          <div key={g.label} role="group" aria-label={g.label || 'Synths'}>
+          <div
+            key={g.comingSoon ? 'coming-soon' : `brand:${g.label}`}
+            role="group"
+            aria-label={g.label || 'Synths'}
+          >
             {g.label && (
               <div
                 aria-hidden="true"
@@ -542,11 +555,16 @@ function PickerOption({
         </span>
         <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
           {made && <span className="kys-label text-(--kys-faint)">{made}</span>}
-          <span
-            className={`kys-label rounded px-1.5 text-[11px] ${plays ? 'border border-(--kys-good)/55 text-(--kys-good)' : 'border border-dashed border-(--kys-line) text-(--kys-faint)'}`}
-          >
-            {plays ? 'Plays' : 'Not modelled'}
-          </span>
+          {row.comingSoon ? (
+            // No colour: it is a real instrument that is not live yet (site copy §16).
+            <span className="kys-label text-[11px] text-(--kys-muted)">Coming soon</span>
+          ) : (
+            <span
+              className={`kys-label rounded px-1.5 text-[11px] ${plays ? 'border border-(--kys-good)/55 text-(--kys-good)' : 'border border-dashed border-(--kys-line) text-(--kys-faint)'}`}
+            >
+              {plays ? 'Plays' : 'Not modelled'}
+            </span>
+          )}
         </span>
         <span className="line-clamp-2 text-[13px] leading-snug text-(--kys-muted)">{row.text}</span>
       </span>

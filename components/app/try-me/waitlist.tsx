@@ -11,6 +11,9 @@
  * It does what Sunrise's `<Waitlist>` does (`components/waitlist/waitlist.tsx`) with its own fields: renders nothing
  * without a waitlist config, or when the list's state cannot be read (logged), so a page that mounts it still serves.
  * A catalogue that cannot be read (logged) leaves out only the next-synth question. Like `<Waitlist>`, it reads the database on every render.
+ *
+ * `nextSynth` chooses a synth ahead of time (a Coming Soon synth's own page, t-403). It is chosen only when it is one of
+ * the choices: a live synth is not, so on a live synth's page the question starts at no preference.
  */
 import { isPlayable, listCatalogue } from '@/lib/app/catalogue/read';
 import { getGuestScope } from '@/lib/app/catalogue/scope';
@@ -26,6 +29,10 @@ import { WaitlistForm, type WaitlistFormCopy } from '@/components/waitlist/waitl
 export interface TryMeWaitlistProps {
   copy?: Partial<WaitlistFormCopy>;
   className?: string;
+  /** The synth chosen ahead of time as the one they want next, by id, when it is one of the choices. */
+  nextSynth?: string;
+  /** Render nothing while the list is closed, for a page that asks people to join (`guest-waitlist.tsx`). */
+  openOnly?: boolean;
 }
 
 /**
@@ -53,7 +60,12 @@ function errorText(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
 
-export async function TryMeWaitlist({ copy, className }: TryMeWaitlistProps) {
+export async function TryMeWaitlist({
+  copy,
+  className,
+  nextSynth,
+  openOnly = false,
+}: TryMeWaitlistProps) {
   const config = getWaitlistConfig();
   if (!config) return null;
 
@@ -71,6 +83,7 @@ export async function TryMeWaitlist({ copy, className }: TryMeWaitlistProps) {
     logger.warn('<TryMeWaitlist> found no waitlist list to join');
     return null;
   }
+  if (openOnly && !list.open) return null;
 
   // A catalogue that cannot be read costs only the next-synth question: the form still takes joins.
   let comingSoonIds: string[] = [];
@@ -94,6 +107,8 @@ export async function TryMeWaitlist({ copy, className }: TryMeWaitlistProps) {
       closed={!list.open}
       copy={copy}
       className={className}
+      // The form ignores an answer that is not one of the question's choices.
+      defaultDetails={nextSynth ? { [NEXT_SYNTH_FIELD]: nextSynth } : undefined}
     />
   );
 }

@@ -12,7 +12,7 @@
  * `useTutorChat`; this is only what is shown.
  */
 
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import Link from 'next/link';
 
 import {
@@ -23,6 +23,7 @@ import {
   type TutorDesign,
 } from '@/components/app/tutor/apply';
 import { TutorSources } from '@/components/app/tutor/sources';
+import { GUEST_PROMPTS, GuestPrompt } from '@/components/app/try-me/guest-prompt';
 import {
   useTutorChat,
   type TutorChat,
@@ -56,6 +57,11 @@ export interface TutorPanelProps {
   signedIn: boolean | null;
   /** Sign-in, coming back to this synth. */
   signInHref: string;
+  /**
+   * The waitlist form, for a guest while sign-ups are by invitation (`f-try-me` t-403): the signed-out panel says how
+   * to get an account rather than only sending them to sign in. None otherwise.
+   */
+  waitlist?: ReactNode;
   setPanel: (panel: PanelState) => void;
   openDesign: (design: TutorDesign) => () => void;
   /** The pattern open in the sequencer, which the tutor reads and may propose a new one for. */
@@ -75,7 +81,7 @@ const smallBtn =
   'rounded-md border border-(--kys-line) px-2.5 py-1 text-[13px] text-(--kys-muted) enabled:hover:text-(--kys-text) disabled:opacity-40';
 
 export function TutorPanel(props: TutorPanelProps) {
-  const { signedIn, signInHref } = props;
+  const { signedIn, signInHref, waitlist } = props;
   if (signedIn !== true)
     return (
       <section id="tutor" aria-labelledby="tutor-h" className={panelClass}>
@@ -84,6 +90,8 @@ export function TutorPanel(props: TutorPanelProps) {
         </h2>
         {signedIn === null ? (
           <p className="text-sm text-(--kys-faint)">Loading the tutor…</p>
+        ) : waitlist ? (
+          <GuestPrompt copy={GUEST_PROMPTS.tutor} signInHref={signInHref} waitlist={waitlist} />
         ) : (
           <p className="text-sm text-(--kys-muted)">
             The tutor explains the patch on the panel, suggests changes you can apply and undo, and

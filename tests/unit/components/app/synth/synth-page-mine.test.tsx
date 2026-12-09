@@ -287,6 +287,19 @@ describe('signed out', () => {
     );
   });
 
+  it('opens the waitlist prompt from Save while sign-ups are by invitation (f-try-me t-403)', () => {
+    page({ guestWaitlist: <form aria-label="The waitlist form" /> });
+
+    // A button that opens the prompt, not a link to sign-in.
+    expect(screen.queryByRole('link', { name: 'Save a copy…' })).toBeNull();
+    fireEvent.click(button('Save a copy…'));
+    expect(screen.getByText(/^Saving a patch needs an account\./)).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Sign in' }).getAttribute('href')).toBe(
+      `/login?callbackUrl=${encodeURIComponent('/synths/model-d')}`
+    );
+    expect(api.get).not.toHaveBeenCalled();
+  });
+
   it('shows neither the buttons nor sign-in while the session is still being read', () => {
     auth.pending = true;
     page();
@@ -301,6 +314,19 @@ describe('signed out', () => {
 describe('My patches', () => {
   beforeEach(() => {
     auth.signedIn = true;
+  });
+
+  it('keeps Save as it is for someone signed in, a waitlist form or not (f-try-me t-403)', async () => {
+    page({ guestWaitlist: <form aria-label="The waitlist form" /> });
+
+    await waitFor(() =>
+      expect(
+        within(mySounds()).getByText(/^You haven't saved a patch on the Model D yet\./)
+      ).toBeTruthy()
+    );
+    fireEvent.click(button('Save a copy…'));
+    expect(screen.queryByText(/needs an account/)).toBeNull();
+    expect(screen.getByRole('textbox', { name: /Name/ })).toBeTruthy();
   });
 
   it("lists this synth's sounds from one request", async () => {

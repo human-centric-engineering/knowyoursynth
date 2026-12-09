@@ -1,7 +1,8 @@
 /**
  * `<TryMeWaitlist />` (`f-try-me` t-404): the waitlist form with the next-synth choices cut to what a guest sees as
  * Coming Soon, in catalogue order; without the question when nothing is Coming Soon or the catalogue cannot be read;
- * and nothing at all without a config, a list, or a readable list state.
+ * and nothing at all without a config, a list, or a readable list state. A page names a synth to choose ahead of time
+ * (t-403); the form itself drops one that is not a choice (`tests/unit/components/waitlist/waitlist-form.test.tsx`).
  *
  * @see components/app/try-me/waitlist.tsx
  */
@@ -102,11 +103,27 @@ describe('<TryMeWaitlist />', () => {
     expect(form.fields.map((f) => f.key)).toEqual(['ownedSynths']);
   });
 
+  it('chooses the synth a page names ahead of time (t-403), and starts empty without one', async () => {
+    const { TryMeWaitlist } = await load(CONFIG);
+
+    expect(props(await TryMeWaitlist({ nextSynth: 'cs-80' })).defaultDetails).toEqual({
+      nextSynth: 'cs-80',
+    });
+    expect(props(await TryMeWaitlist({})).defaultDetails).toBeUndefined();
+  });
+
   it('shows the closed message for a closed list', async () => {
     mockLists.mockResolvedValue([{ key: 'default', open: false }]);
     const { TryMeWaitlist } = await load(CONFIG);
 
     expect(props(await TryMeWaitlist({})).closed).toBe(true);
+  });
+
+  it('renders nothing for a closed list when asked for an open one only (the pages that ask people to join, t-403)', async () => {
+    mockLists.mockResolvedValue([{ key: 'default', open: false }]);
+    const { TryMeWaitlist } = await load(CONFIG);
+
+    expect(await TryMeWaitlist({ openOnly: true })).toBeNull();
   });
 
   it('renders nothing without a waitlist, and reads nothing', async () => {

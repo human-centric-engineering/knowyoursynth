@@ -33,10 +33,22 @@ vi.mock('next/navigation', () => ({
   }),
 }));
 vi.mock('@/components/app/synth/synth-page', () => ({ SynthPage: () => null }));
+const mockCatalogue = vi.hoisted(() => vi.fn());
+
+// The waitlist forms a guest is handed (t-403): which ones, and when, are their own test (guest-waitlist.test.tsx).
+vi.mock('@/components/app/try-me/guest-waitlist', () => ({
+  guestWaitlist: vi.fn(async () => null),
+  teaserWaitlist: vi.fn(async (id: string) => ({ form: 'teaser', id })),
+}));
 vi.mock('@/lib/app/catalogue/read', () => ({
   getComingSoonSynth: vi.fn(async () => null),
   getSynthDetail: vi.fn(),
-  listSynths: vi.fn(),
+  listCatalogue: mockCatalogue,
+  isPlayable: (entry: object) => !('comingSoon' in entry),
+  // what plays, read from the same mock: the other routes here (and the social card) still read it alone
+  listSynths: vi.fn(async (scope: unknown) =>
+    ((await mockCatalogue(scope)) as object[]).filter((e) => !('comingSoon' in e))
+  ),
 }));
 vi.mock('@/lib/app/patterns/public', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/lib/app/patterns/public')>()),
@@ -46,7 +58,7 @@ vi.mock('@/lib/app/patterns/public', async (importOriginal) => ({
 import SharedPatternRoute, { generateMetadata } from '@/app/(panel)/synths/[id]/p/[slug]/page';
 import PatternAddressRoute from '@/app/(public)/patterns/[slug]/page';
 import { SynthPage } from '@/components/app/synth/synth-page';
-import { getComingSoonSynth, getSynthDetail, listSynths } from '@/lib/app/catalogue/read';
+import { getComingSoonSynth, getSynthDetail, listCatalogue } from '@/lib/app/catalogue/read';
 import type { CatalogueSynth, SynthDetail } from '@/lib/app/catalogue/read';
 import { getSharedPattern } from '@/lib/app/patterns/public';
 import type { PublicPattern } from '@/lib/app/patterns/data';
@@ -88,7 +100,7 @@ beforeEach(() => {
   vi.clearAllMocks();
   vi.mocked(getSharedPattern).mockResolvedValue(PATTERN);
   vi.mocked(getSynthDetail).mockResolvedValue(DETAIL);
-  vi.mocked(listSynths).mockResolvedValue(SYNTHS);
+  vi.mocked(listCatalogue).mockResolvedValue(SYNTHS);
 });
 
 describe('/patterns/[slug]', () => {
@@ -109,7 +121,7 @@ describe('/patterns/[slug]', () => {
     vi.mocked(getSharedPattern).mockResolvedValue(null);
     await expect(visit()).rejects.toThrow(/404/);
     vi.mocked(getSharedPattern).mockResolvedValue(PATTERN);
-    vi.mocked(listSynths).mockResolvedValue([]);
+    vi.mocked(listCatalogue).mockResolvedValue([]);
     await expect(visit()).rejects.toThrow(/404/);
   });
 });
@@ -119,11 +131,13 @@ describe('/synths/[id]/p/[slug]', () => {
     const el = (await SharedPatternRoute(props(id))) as ReactElement<{
       sharedPattern: PublicPattern;
       synths: CatalogueSynth[];
+      comingSoon: unknown[];
     }>;
     expect(el.type).toBe(SynthPage);
     expect(el.props.sharedPattern).toBe(PATTERN);
-    // every served synth, for Play it on
-    expect(el.props.synths).toBe(SYNTHS);
+    // every served synth, for Play it on, and none Coming Soon here (t-403)
+    expect(el.props.synths).toEqual(SYNTHS);
+    expect(el.props.comingSoon).toEqual([]);
     expect(getSharedPattern).toHaveBeenCalledWith(SLUG);
   });
 
@@ -135,14 +149,14 @@ describe('/synths/[id]/p/[slug]', () => {
   it('is the 404 on a synth the registry or the catalogue lacks', async () => {
     await expect(SharedPatternRoute(props('no-such-synth'))).rejects.toThrow(/404/);
     expect(getSharedPattern).not.toHaveBeenCalled();
-    vi.mocked(listSynths).mockResolvedValue([SYNTHS[1]]);
+    vi.mocked(listCatalogue).mockResolvedValue([SYNTHS[1]]);
     await expect(SharedPatternRoute(props('model-d'))).rejects.toThrow(/404/);
   });
 
   it('sends a guest in try-me on a Coming Soon synth to the pattern on a synth they may play (f-try-me t-401)', async () => {
     // the guest may play the Pro-One only: the Model D is Coming Soon to them
     vi.mocked(getCatalogueScope).mockResolvedValue(GUEST_PREVIEW);
-    vi.mocked(listSynths).mockResolvedValue([SYNTHS[1]]);
+    vi.mocked(listCatalogue).mockResolvedValue([SYNTHS[1]]);
 
     // a hidden synth is not a try-me state: the same 404 as for anyone
     await expect(SharedPatternRoute(props('model-d'))).rejects.toThrow(/404/);

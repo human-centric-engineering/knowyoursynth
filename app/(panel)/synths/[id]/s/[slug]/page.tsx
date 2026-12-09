@@ -9,7 +9,15 @@ import { ComingSoon } from '@/components/app/synth/coming-soon';
 import { SynthPage } from '@/components/app/synth/synth-page';
 import { sitePickerForPage } from '@/lib/app/picker/site-settings';
 import { sharedSoundHref } from '@/components/app/synth/routes';
-import { getComingSoonSynth, getSynthDetail, listSynths } from '@/lib/app/catalogue/read';
+import { guestWaitlist, teaserWaitlist } from '@/components/app/try-me/guest-waitlist';
+import { isInviteOnly } from '@/lib/auth/signup-mode';
+import {
+  getComingSoonSynth,
+  getSynthDetail,
+  isPlayable,
+  listCatalogue,
+  type ComingSoonSynth,
+} from '@/lib/app/catalogue/read';
 import { FULL_CATALOGUE, getCatalogueScope } from '@/lib/app/catalogue/scope';
 import { getSynthDef } from '@/lib/app/synths/defs';
 import { getSharedSound } from '@/lib/app/sounds/public';
@@ -24,6 +32,9 @@ import { getSharedSound } from '@/lib/app/sounds/public';
  * try-me is on, is a Coming Soon one: its published sounds are hidden with it (`f-try-me` t-401).
  *
  * A link share is `noindex`: sharing a link is not listing it. A published sound is indexed, under this address.
+ *
+ * What a guest sees around it is the synth page's (`../../page.tsx`, t-403): Coming Soon in the picker, the teaser's
+ * waitlist form, and the waitlist prompts while sign-ups are by invitation.
  */
 
 type Props = {
@@ -37,9 +48,11 @@ const viewParam = z.string().max(32).optional().catch(undefined);
 const readShared = cache(async (id: string, slug: string) => {
   if (!getSynthDef(id)) return null;
   const scope = await getCatalogueScope();
-  const [sound, synths] = await Promise.all([getSharedSound(slug, scope), listSynths(scope)]);
+  const [sound, catalogue] = await Promise.all([getSharedSound(slug, scope), listCatalogue(scope)]);
+  const synths = catalogue.filter(isPlayable);
+  const comingSoon = catalogue.filter((s): s is ComingSoonSynth => !isPlayable(s));
   if (sound && sound.synthId === id && synths.some((s) => s.id === id))
-    return { kind: 'shown' as const, sound, synths, scope };
+    return { kind: 'shown' as const, sound, synths, comingSoon, scope };
   return readTeaser(id, slug);
 });
 
@@ -82,10 +95,21 @@ export default async function SharedSoundRoute({ params, searchParams }: Props) 
   const { id, slug } = await params;
   const shared = await readShared(id, slug);
   if (!shared) notFound();
-  if (shared.kind === 'teaser') return <ComingSoon synth={shared.teaser} />;
-  const { sound, synths, scope } = shared;
+  if (shared.kind === 'teaser')
+    return (
+      <ComingSoon
+        synth={shared.teaser}
+        waitlist={await teaserWaitlist(shared.teaser.id)}
+        inviteOnly={isInviteOnly()}
+      />
+    );
+  const { sound, synths, comingSoon, scope } = shared;
 
-  const [detail, pickerSite] = await Promise.all([getSynthDetail(id, scope), sitePickerForPage()]);
+  const [detail, pickerSite, waitlist] = await Promise.all([
+    getSynthDetail(id, scope),
+    sitePickerForPage(),
+    guestWaitlist(),
+  ]);
   if (!detail) notFound();
 
   const query = await searchParams;
@@ -94,6 +118,8 @@ export default async function SharedSoundRoute({ params, searchParams }: Props) 
       key={`${id}/${slug}`}
       detail={detail}
       synths={synths}
+      comingSoon={comingSoon}
+      guestWaitlist={waitlist}
       pickerSite={pickerSite}
       viewParam={viewParam.parse(query.view) ?? null}
       shared={sound}
