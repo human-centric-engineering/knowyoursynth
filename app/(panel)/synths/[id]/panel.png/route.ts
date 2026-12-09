@@ -14,7 +14,7 @@ import { presetState } from '@/lib/app/synths/lib/patch';
 
 /**
  * A synth's panel as a large picture (`panelPicture`), for the try-me home page's hero (`f-try-me` t-405): at its
- * starting values, or with `?sound=<slug>` at one of its library sounds, as the synth page opens it.
+ * Default patch, or with `?sound=<slug>` at one of its library sounds, as the synth page opens it.
  *
  * - **No sound:** any listed synth the registry has, live or Coming Soon, since try-me does not hide a synth's picture
  *   (as the thumbnail beside it). The same for everyone, so `public, no-cache`.
@@ -46,7 +46,9 @@ export async function GET(
   if (soundParam === null) {
     cacheControl = 'public, no-cache';
     design = await getListedSynthDesign(id);
-    state = { values: {}, cables: [] };
+    // the Default patch, as the synth page opens with no sound
+    const panel = presetState(def);
+    state = { values: panel.values, cables: panel.cables.map(({ from, to }) => [from, to]) };
   } else {
     cacheControl = 'private, no-cache';
     const slug = SoundSchema.safeParse(soundParam);

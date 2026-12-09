@@ -53,7 +53,16 @@ function SynthOption({ synth }: { synth: HeroSynth }) {
   );
 }
 
-export function TryMeHomeHero({ synths, intro }: { synths: HeroSynth[]; intro: ReactNode }) {
+export function TryMeHomeHero({
+  synths,
+  intro,
+  waitlist,
+}: {
+  synths: HeroSynth[];
+  intro: ReactNode;
+  /** Whether the page has a `#waitlist` section to link to. */
+  waitlist: boolean;
+}) {
   const live = synths.filter((s) => !s.comingSoon);
   const coming = synths.filter((s) => s.comingSoon);
   const [synthId, setSynthId] = useState(live[0]?.id ?? coming[0]?.id ?? '');
@@ -69,6 +78,8 @@ export function TryMeHomeHero({ synths, intro }: { synths: HeroSynth[]; intro: R
 
   const choose = (id: string) => {
     setSynthId(id);
+    // a picture that failed once is asked for again when its synth is chosen again: a blip is not a panel that won't draw
+    setFailed(new Set());
     setPatchSlug(synths.find((s) => s.id === id)?.patches[0]?.slug ?? null);
   };
 
@@ -105,11 +116,16 @@ export function TryMeHomeHero({ synths, intro }: { synths: HeroSynth[]; intro: R
 
         {synth.comingSoon ? (
           <p className="mt-6 max-w-[34rem] text-[15px] leading-relaxed text-(--kys-muted)">
-            The {synth.name} isn&apos;t live yet.{' '}
-            <a href="#waitlist" className={textLink}>
-              Join the waitlist
-            </a>{' '}
-            to hear when it is.
+            The {synth.name} isn&apos;t live yet.
+            {waitlist && (
+              <>
+                {' '}
+                <a href="#waitlist" className={textLink}>
+                  Join the waitlist
+                </a>{' '}
+                to hear when it is.
+              </>
+            )}
           </p>
         ) : (
           <>

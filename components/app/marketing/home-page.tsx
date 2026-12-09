@@ -9,6 +9,7 @@ import { synthHref } from '@/components/app/synth/routes';
 import { TryMeHomeHero, type HeroSynth } from '@/components/app/try-me/home-hero';
 import { isPlayable, listCatalogue, listServedPatches, listSynths } from '@/lib/app/catalogue/read';
 import { getCatalogueScope } from '@/lib/app/catalogue/scope';
+import { getServerSession } from '@/lib/auth/utils';
 import { getSynthDef } from '@/lib/app/synths/defs';
 import { layoutDef } from '@/lib/app/synths/lib/layout';
 import { faceView } from '@/lib/app/synths/lib/patch';
@@ -104,23 +105,24 @@ const features: Feature[] = [
 ];
 
 /**
- * §1's sections with §7's two changes: the tutor needs an account and links to the waitlist, and saving and sharing say
- * they need one.
+ * §1's sections with §7's two changes: the tutor needs an account and links to the waitlist (when the page has one), and
+ * saving and sharing say they need one.
  */
-const previewFeatures: Feature[] = features.map((f) => {
-  if (f.title === 'Ask the tutor')
-    return {
-      ...f,
-      body: [
-        f.body[0],
-        'It can be wrong. Treat what it says as a starting point and trust your ears. It needs an account.',
-      ],
-      link: { href: '#waitlist', label: 'Join the waitlist' },
-    };
-  if (f.title === 'Keep your patches, and share the good ones')
-    return { ...f, body: [`${f.body[0]} Saving and sharing need an account.`] };
-  return f;
-});
+const previewFeatures = (waitlist: boolean): Feature[] =>
+  features.map((f) => {
+    if (f.title === 'Ask the tutor')
+      return {
+        ...f,
+        body: [
+          f.body[0],
+          'It can be wrong. Treat what it says as a starting point and trust your ears. It needs an account.',
+        ],
+        link: waitlist ? { href: '#waitlist', label: 'Join the waitlist' } : f.link,
+      };
+    if (f.title === 'Keep your patches, and share the good ones')
+      return { ...f, body: [`${f.body[0]} Saving and sharing need an account.`] };
+    return f;
+  });
 
 const questions: { q: string; a: React.ReactNode }[] = [
   {
@@ -160,8 +162,8 @@ const asked = (q: string) => {
   return found;
 };
 
-/** §14: the questions while try-me is on, in place of §1's. */
-const previewQuestions: { q: string; a: React.ReactNode }[] = [
+/** §14: the questions while try-me is on, in place of §1's; the waitlist linked only when the page has one. */
+const previewQuestions = (waitlist: boolean): { q: string; a: React.ReactNode }[] => [
   {
     q: 'Do I need an account?',
     a: (
@@ -170,9 +172,13 @@ const previewQuestions: { q: string; a: React.ReactNode }[] = [
         without one. Your panel is kept in your browser. An account saves your patches and your
         progress, lets you share them and lets you ask the tutor. Accounts are by invitation from
         the{' '}
-        <a href="#waitlist" className={textLink}>
-          waitlist
-        </a>{' '}
+        {waitlist ? (
+          <a href="#waitlist" className={textLink}>
+            waitlist
+          </a>
+        ) : (
+          'waitlist'
+        )}{' '}
         for now.
       </>
     ),
@@ -299,6 +305,25 @@ function Closing({ play }: { play: { href: string; label: string } }) {
 }
 
 /**
+ * The waitlist form under `#waitlist`, where the config's `joinPath` sends people: on the try-me page, and on the §1
+ * page for a guest while try-me is off, so the login page's link still reaches it.
+ */
+function WaitlistSection() {
+  return (
+    <section className="mx-auto w-full max-w-[960px] px-4 py-14 sm:px-6">
+      <SectionHeading id="waitlist">Join the waitlist</SectionHeading>
+      <p className="mt-3 max-w-[44rem] text-[15px] leading-relaxed text-(--kys-muted)">
+        Tell us which synth you want to play next, and we&apos;ll email you when it goes live.
+        Invitations to create an account go out from the list in small groups.
+      </p>
+      <div className="max-w-[44rem]">
+        <SiteWaitlist />
+      </div>
+    </section>
+  );
+}
+
+/**
  * §7: the home page for a guest while try-me is on. The dropdown lists the live synths, then the Coming Soon ones, in
  * catalogue order, and each live one carries the patches the guest is served (its ticked ones); a synth the registry
  * cannot lay out is left out of the dropdown. The waitlist section shows whenever the app has a waitlist.
@@ -329,12 +354,14 @@ async function TryMeHomePage() {
   const play = firstLive
     ? { href: synthHref(firstLive.id), label: `Play the ${firstLive.name}` }
     : { href: '/synths', label: 'Open a synth' };
+  const waitlist = isWaitlistEnabled();
 
   return (
     <div className="kys-frame text-(--kys-text)">
       <section className="mx-auto w-full max-w-[1120px] px-4 pt-12 pb-14 sm:px-6 md:pt-16">
         <TryMeHomeHero
           synths={synths}
+          waitlist={waitlist}
           intro={
             <>
               <h1 className="kys-display text-[30px] leading-tight sm:text-[38px]">
@@ -368,22 +395,11 @@ async function TryMeHomePage() {
         </div>
       </section>
 
-      {isWaitlistEnabled() && (
-        <section className="mx-auto w-full max-w-[960px] px-4 py-14 sm:px-6">
-          <SectionHeading id="waitlist">Join the waitlist</SectionHeading>
-          <p className="mt-3 max-w-[44rem] text-[15px] leading-relaxed text-(--kys-muted)">
-            Tell us which synth you want to play next, and we&apos;ll email you when it goes live.
-            Invitations to create an account go out from the list in small groups.
-          </p>
-          <div className="max-w-[44rem]">
-            <SiteWaitlist />
-          </div>
-        </section>
-      )}
+      {waitlist && <WaitlistSection />}
 
-      <FeaturesSection items={previewFeatures} />
+      <FeaturesSection items={previewFeatures(waitlist)} />
       <NotAReplacement />
-      <QuestionsSection items={previewQuestions} />
+      <QuestionsSection items={previewQuestions(waitlist)} />
       <Closing play={play} />
     </div>
   );
@@ -393,7 +409,7 @@ export default async function HomePage() {
   const scope = await getCatalogueScope();
   if (scope.preview) return TryMeHomePage();
   // what the viewer may play: the whole catalogue, try-me being off or the viewer signed in
-  const synths = await listSynths(scope);
+  const [synths, session] = await Promise.all([listSynths(scope), getServerSession()]);
   const first = synths[0];
   const firstDef = first ? getSynthDef(first.id) : null;
   const panel = first && firstDef ? await drawHeroPanel(firstDef, first.design) : null;
@@ -468,6 +484,8 @@ export default async function HomePage() {
           </p>
         </div>
       </section>
+
+      {!session && isWaitlistEnabled() && <WaitlistSection />}
 
       <FeaturesSection items={features} />
       <NotAReplacement />

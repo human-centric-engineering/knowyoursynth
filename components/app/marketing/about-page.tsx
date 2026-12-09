@@ -75,7 +75,7 @@ export default function AboutPage() {
         </p>
         <p>
           Accounts are by invitation from the{' '}
-          {/* Linked only once the app has a waitlist (t-404), to where its form is (`joinPath`: Pricing until t-405). */}
+          {/* Linked only once the app has a waitlist (t-404), to where its form is (`joinPath`: the home page's `#waitlist`). */}
           {joinPath ? (
             <Link href={joinPath} className={textLink}>
               waitlist

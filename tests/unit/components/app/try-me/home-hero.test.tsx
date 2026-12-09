@@ -43,8 +43,10 @@ const synths: HeroSynth[] = [
   },
 ];
 
-const renderHero = (list = synths) =>
-  render(<TryMeHomeHero synths={list} intro={<h1>Get to know your synth.</h1>} />);
+const renderHero = (list = synths, waitlist = true) =>
+  render(
+    <TryMeHomeHero synths={list} waitlist={waitlist} intro={<h1>Get to know your synth.</h1>} />
+  );
 
 describe('TryMeHomeHero', () => {
   it('opens on the first live synth, its first patch chosen and on the panel', () => {
@@ -144,6 +146,12 @@ describe('TryMeHomeHero', () => {
       'src',
       '/synths/jupiter-4/panel.png'
     );
+  });
+
+  it('links a Coming Soon synth to no waitlist when the page has none', () => {
+    renderHero([synths[2]], false);
+    expect(screen.getByText(/isn't live yet\./)).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Join the waitlist' })).not.toBeInTheDocument();
   });
 
   it('opens on the first Coming Soon synth when none is live', () => {

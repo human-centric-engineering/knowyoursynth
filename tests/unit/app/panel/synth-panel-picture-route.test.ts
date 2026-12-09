@@ -25,9 +25,14 @@ vi.mock('@/components/app/sharing/panel-picture', async (importOriginal) => ({
 vi.mock('@/lib/app/catalogue/scope', () => import('@/tests/helpers/catalogue-scope'));
 
 import { GET } from '@/app/(panel)/synths/[id]/panel.png/route';
-import { NOT_DRAWN_SECONDS, pictureKey } from '@/components/app/sharing/panel-picture';
+import {
+  NOT_DRAWN_SECONDS,
+  pictureKey,
+  type PictureState,
+} from '@/components/app/sharing/panel-picture';
 import { getCatalogueScope, GUEST_PREVIEW } from '@/lib/app/catalogue/scope';
 import { getSynthDef } from '@/lib/app/synths/defs';
+import { presetState } from '@/lib/app/synths/lib/patch';
 
 const modelD = getSynthDef('model-d')!;
 const PNG = Buffer.from('a png');
@@ -54,14 +59,20 @@ beforeEach(() => {
 });
 
 describe('GET /synths/[id]/panel.png', () => {
-  it("serves a listed synth's panel at its start, in its design, to anyone", async () => {
+  it("serves a listed synth's panel at its Default patch, in its design, to anyone", async () => {
     const res = await get('model-d');
     expect(res.status).toBe(200);
     expect(res.headers.get('Content-Type')).toBe('image/png');
     expect(res.headers.get('Cache-Control')).toBe('public, no-cache');
-    const empty = { values: {}, cables: [] };
-    expect(res.headers.get('ETag')).toBe(pictureKey(modelD, 'faithful', empty));
-    expect(panelPicture).toHaveBeenCalledWith(modelD, 'faithful', empty);
+    // as the synth page opens with no sound: the Default patch over init, its cables included
+    const start = presetState(modelD);
+    const state: PictureState = {
+      values: start.values,
+      cables: start.cables.map(({ from, to }) => [from, to]),
+    };
+    expect(state.values).not.toEqual({});
+    expect(res.headers.get('ETag')).toBe(pictureKey(modelD, 'faithful', state));
+    expect(panelPicture).toHaveBeenCalledWith(modelD, 'faithful', state);
     expect(getServedSound).not.toHaveBeenCalled();
     expect(Buffer.from(await res.arrayBuffer())).toEqual(PNG);
   });
