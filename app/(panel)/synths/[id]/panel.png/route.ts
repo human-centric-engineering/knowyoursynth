@@ -1,6 +1,10 @@
 import { z } from 'zod';
 
 import {
+  panelPictureLimiter,
+  panelPictureLimitKey,
+} from '@/components/app/sharing/panel-picture-limit';
+import {
   NOT_DRAWN_SECONDS,
   panelPicture,
   pictureKey,
@@ -11,6 +15,8 @@ import type { SynthDesign } from '@/lib/app/catalogue/designs';
 import { getCatalogueScope } from '@/lib/app/catalogue/scope';
 import { getSynthDef } from '@/lib/app/synths/defs';
 import { presetState } from '@/lib/app/synths/lib/patch';
+import { getClientIP } from '@/lib/security/ip';
+import { createRateLimitResponse } from '@/lib/security/rate-limit';
 
 /**
  * A synth's panel as a large picture (`panelPicture`), for the try-me home page's hero (`f-try-me` t-405): at its
@@ -24,6 +30,9 @@ import { presetState } from '@/lib/app/synths/lib/patch';
  * A page route beside the thumbnail, not under `/api/v1`, for the thumbnail's reasons: it is a picture of a page, and
  * a guest moving through a synth's patches asks for several in a row. Revalidated by its ETag, which is a hash of what
  * the picture is drawn from, so the answer is usually an empty 304.
+ *
+ * Capped per IP in the handler (`panelPictureLimiter`, t-417): the proxy's matcher skips `.png` paths, so the policy
+ * table's limiters never see this route.
  */
 
 const SoundSchema = z.string().min(1).max(120);
@@ -35,6 +44,9 @@ export async function GET(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ): Promise<Response> {
+  const limit = panelPictureLimiter.check(panelPictureLimitKey(getClientIP(request)));
+  if (!limit.success) return createRateLimitResponse(limit);
+
   const { id } = await params;
   const def = getSynthDef(id);
   if (!def) return notFound('public, no-cache');
