@@ -798,6 +798,21 @@ describe('listServedPatches (f-try-me t-405)', () => {
     expect(fullReads()).toEqual([['sound-0', 'sound-1'], ['sound-1']]);
   });
 
+  it('leaves out, and keeps nothing for, a sound deleted between the two reads (t-416)', async () => {
+    const rows = [tableRow(0), tableRow(1)];
+    vi.mocked(prisma.synthSound.findMany).mockImplementation((async (args: {
+      where: { id?: { in: string[] } };
+    }) => (args.where.id ? rows.slice(0, 1) : rows)) as never);
+
+    const first = await listServedPatches(GUEST_PREVIEW);
+    expect(first['model-d'].map((p) => p.slug)).toEqual([pristineSounds[0].slug]);
+
+    // it is back on the next read: nothing was kept for it, so it is read again
+    servedTable(rows);
+    await listServedPatches(GUEST_PREVIEW);
+    expect(fullReads().at(-1)).toEqual(['sound-1']);
+  });
+
   it('lists a sound unticked since it was checked no longer, without reading it (t-416)', async () => {
     servedTable([tableRow(0), tableRow(1)]);
     await listServedPatches(GUEST_PREVIEW);
