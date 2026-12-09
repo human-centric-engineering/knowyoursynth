@@ -1,0 +1,167 @@
+// @vitest-environment happy-dom
+
+/**
+ * The try-me home page's hero (`f-try-me` t-405, `site-copy.md` §7): the synth dropdown, live synths then Coming Soon,
+ * the chosen synth's patch rack, and the panel picture at the chosen patch. The page decides what is in the lists
+ * (tested with the page); this is what the guest does with them.
+ *
+ * @see components/app/try-me/home-hero.tsx
+ */
+import { describe, expect, it } from 'vitest';
+import { fireEvent, render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+
+import { TryMeHomeHero, type HeroSynth } from '@/components/app/try-me/home-hero';
+
+const synths: HeroSynth[] = [
+  {
+    id: 'model-d',
+    name: 'Model D',
+    year: 2018,
+    comingSoon: false,
+    patches: [
+      { slug: 'fat-bass', name: 'Fat bass', category: 'bass' },
+      { slug: 'lead-1', name: 'Singing lead', category: 'lead' },
+    ],
+    panel: { width: 1200, height: 400 },
+  },
+  {
+    id: 'poly-d',
+    name: 'Poly D',
+    year: 2019,
+    comingSoon: false,
+    patches: [{ slug: 'strings', name: 'Strings', category: 'pad' }],
+    panel: { width: 1300, height: 420 },
+  },
+  {
+    id: 'jupiter-4',
+    name: 'Jupiter-4',
+    year: 1978,
+    comingSoon: true,
+    patches: [],
+    panel: { width: 1100, height: 500 },
+  },
+];
+
+const renderHero = (list = synths) =>
+  render(<TryMeHomeHero synths={list} intro={<h1>Get to know your synth.</h1>} />);
+
+describe('TryMeHomeHero', () => {
+  it('opens on the first live synth, its first patch chosen and on the panel', () => {
+    renderHero();
+    expect(screen.getByRole('combobox')).toHaveTextContent('Model D');
+    expect(screen.getByRole('button', { name: /Fat bass/ })).toHaveAttribute(
+      'aria-pressed',
+      'true'
+    );
+    expect(screen.getByRole('link', { name: 'Play this patch' })).toHaveAttribute(
+      'href',
+      '/synths/model-d?sound=fat-bass'
+    );
+    expect(screen.getByRole('link', { name: 'Open the Model D' })).toHaveAttribute(
+      'href',
+      '/synths/model-d'
+    );
+    expect(screen.getByRole('img', { name: 'The Model D panel, set to Fat bass' })).toHaveAttribute(
+      'src',
+      '/synths/model-d/panel.png?sound=fat-bass'
+    );
+  });
+
+  it('lists the live synths under Live now, then the Coming Soon ones under Coming soon', async () => {
+    const user = userEvent.setup();
+    renderHero();
+    await user.click(screen.getByRole('combobox'));
+    const options = await screen.findAllByRole('option');
+    expect(options.map((o) => o.textContent)).toEqual([
+      'Model D2018',
+      'Poly D2019',
+      'Jupiter-41978Coming soon',
+    ]);
+    const groups = screen.getAllByRole('group');
+    // each group's first line is its label
+    expect(groups.map((g) => g.firstElementChild?.textContent)).toEqual([
+      'Live now',
+      'Coming soon',
+    ]);
+    expect(within(groups[1]).getAllByRole('option')).toHaveLength(1);
+  });
+
+  it('shows only the chosen synth’s patches, each named with its category', () => {
+    renderHero();
+    const rack = screen.getByRole('list', { name: 'Patches on the Model D' });
+    const rows = within(rack).getAllByRole('button');
+    expect(rows.map((r) => r.textContent)).toEqual(['Fat bassbass', 'Singing leadlead']);
+    expect(screen.queryByRole('button', { name: /Strings/ })).not.toBeInTheDocument();
+  });
+
+  it('puts a chosen patch on the panel and on the play link', () => {
+    renderHero();
+    fireEvent.click(screen.getByRole('button', { name: /Singing lead/ }));
+    expect(screen.getByRole('button', { name: /Singing lead/ })).toHaveAttribute(
+      'aria-pressed',
+      'true'
+    );
+    expect(screen.getByRole('link', { name: 'Play this patch' })).toHaveAttribute(
+      'href',
+      '/synths/model-d?sound=lead-1'
+    );
+    expect(screen.getByRole('img')).toHaveAttribute(
+      'src',
+      '/synths/model-d/panel.png?sound=lead-1'
+    );
+  });
+
+  it('switches the rack and the panel to another live synth, on its first patch', async () => {
+    const user = userEvent.setup();
+    renderHero();
+    await user.click(screen.getByRole('combobox'));
+    await user.click(await screen.findByRole('option', { name: /Poly D/ }));
+    expect(screen.getByRole('list', { name: 'Patches on the Poly D' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Play this patch' })).toHaveAttribute(
+      'href',
+      '/synths/poly-d?sound=strings'
+    );
+    expect(screen.getByRole('img')).toHaveAttribute(
+      'src',
+      '/synths/poly-d/panel.png?sound=strings'
+    );
+  });
+
+  it('shows a Coming Soon synth’s picture and the waitlist line in place of the rack', async () => {
+    const user = userEvent.setup();
+    renderHero();
+    await user.click(screen.getByRole('combobox'));
+    await user.click(await screen.findByRole('option', { name: /Jupiter-4/ }));
+    expect(screen.queryByRole('list')).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Play this patch' })).not.toBeInTheDocument();
+    expect(screen.getByText(/The Jupiter-4 isn't live yet\./)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Join the waitlist' })).toHaveAttribute(
+      'href',
+      '#waitlist'
+    );
+    expect(screen.getByRole('img', { name: 'The Jupiter-4 panel' })).toHaveAttribute(
+      'src',
+      '/synths/jupiter-4/panel.png'
+    );
+  });
+
+  it('opens on the first Coming Soon synth when none is live', () => {
+    renderHero([synths[2]]);
+    expect(screen.getByRole('combobox')).toHaveTextContent('Jupiter-4');
+    expect(screen.getByText(/isn't live yet/)).toBeInTheDocument();
+  });
+
+  it('leaves out a panel picture that will not load, keeping the rack', () => {
+    renderHero();
+    fireEvent.error(screen.getByRole('img'));
+    expect(screen.queryByRole('img')).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Play this patch' })).toBeInTheDocument();
+  });
+
+  it('shows the heading alone when nothing is listed', () => {
+    renderHero([]);
+    expect(screen.getByRole('heading', { name: 'Get to know your synth.' })).toBeInTheDocument();
+    expect(screen.queryByRole('combobox')).not.toBeInTheDocument();
+  });
+});

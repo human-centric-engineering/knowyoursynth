@@ -4,11 +4,16 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { drawHeroPanel, HeroPanel } from '@/components/app/marketing/hero-panel';
+import { SiteWaitlist } from '@/components/app/marketing/site-waitlist';
 import { synthHref } from '@/components/app/synth/routes';
-import { listSynths } from '@/lib/app/catalogue/read';
+import { TryMeHomeHero, type HeroSynth } from '@/components/app/try-me/home-hero';
+import { isPlayable, listCatalogue, listServedPatches, listSynths } from '@/lib/app/catalogue/read';
 import { getCatalogueScope } from '@/lib/app/catalogue/scope';
 import { getSynthDef } from '@/lib/app/synths/defs';
+import { layoutDef } from '@/lib/app/synths/lib/layout';
+import { faceView } from '@/lib/app/synths/lib/patch';
 import { BRAND } from '@/lib/brand';
+import { isWaitlistEnabled } from '@/lib/waitlist/config';
 
 /**
  * `/`: the home page (`f-front-door` t-63), in the words of `.context/app/planning/site-copy.md` §1. The route file is
@@ -17,24 +22,42 @@ import { BRAND } from '@/lib/brand';
  * The synth list and the first synth are the catalogue's (`listSynths`, the read `GET /api/v1/synths` serves), so the
  * page names what is there and counts nothing (the copy's "No counts" rule): a synth added to the catalogue appears
  * here with no change to this file.
+ *
+ * **Try-me** (`f-try-me` t-405): a guest while try-me is on gets §7's version instead (`TryMeHomePage`), read through
+ * the same scope: the synth dropdown with its patch rack and panel, what's live, the waitlist (`#waitlist`), and
+ * §14's questions. Anyone else, or everyone while try-me is off, gets the page above unchanged.
  */
 
 const description =
   "Play a synth's panel in your browser, find out what every control does, and work through its patches one step at a time. Free to use.";
+const previewDescription =
+  "Play a synth's panel in your browser, find out what each control does, and build its patches one step at a time. Free to try while the site is in preview.";
 
-export const metadata: Metadata = {
+const metadataFor = (text: string): Metadata => ({
   // Absolute: the `(public)` template would append the brand a second time.
   title: { absolute: `${BRAND.name} — learn the synths you own` },
-  description,
-  openGraph: { description, type: 'website' },
-  twitter: { card: 'summary_large_image', description },
-};
+  description: text,
+  openGraph: { description: text, type: 'website' },
+  twitter: { card: 'summary_large_image', description: text },
+});
+
+/** The page's metadata: §7's description for a guest in try-me (a crawler is a guest), §1's otherwise. */
+export async function generateMetadata(): Promise<Metadata> {
+  const scope = await getCatalogueScope();
+  return metadataFor(scope.preview ? previewDescription : description);
+}
 
 const primary =
   'inline-flex h-11 items-center rounded-md bg-(--kys-accent) px-5 text-[15px] font-semibold text-(--kys-accent-ink) hover:opacity-90';
 const textLink = 'text-(--kys-accent) underline-offset-4 hover:underline';
 
-const features: { title: string; body: string[]; link: { href: string; label: string } }[] = [
+interface Feature {
+  title: string;
+  body: string[];
+  link: { href: string; label: string };
+}
+
+const features: Feature[] = [
   {
     title: 'Hear what each control does',
     body: [
@@ -80,6 +103,25 @@ const features: { title: string; body: string[]; link: { href: string; label: st
   },
 ];
 
+/**
+ * §1's sections with §7's two changes: the tutor needs an account and links to the waitlist, and saving and sharing say
+ * they need one.
+ */
+const previewFeatures: Feature[] = features.map((f) => {
+  if (f.title === 'Ask the tutor')
+    return {
+      ...f,
+      body: [
+        f.body[0],
+        'It can be wrong. Treat what it says as a starting point and trust your ears. It needs an account.',
+      ],
+      link: { href: '#waitlist', label: 'Join the waitlist' },
+    };
+  if (f.title === 'Keep your patches, and share the good ones')
+    return { ...f, body: [`${f.body[0]} Saving and sharing need an account.`] };
+  return f;
+});
+
 const questions: { q: string; a: React.ReactNode }[] = [
   {
     q: 'Do I need an account?',
@@ -111,6 +153,68 @@ const questions: { q: string; a: React.ReactNode }[] = [
   },
 ];
 
+/** §1's answer to `q`, for §14's questions that keep it. */
+const asked = (q: string) => {
+  const found = questions.find((x) => x.q === q);
+  if (!found) throw new Error(`home page: no question "${q}"`);
+  return found;
+};
+
+/** §14: the questions while try-me is on, in place of §1's. */
+const previewQuestions: { q: string; a: React.ReactNode }[] = [
+  {
+    q: 'Do I need an account?',
+    a: (
+      <>
+        No. You can play the live synths, work through their patches and use the rest of the site
+        without one. Your panel is kept in your browser. An account saves your patches and your
+        progress, lets you share them and lets you ask the tutor. Accounts are by invitation from
+        the{' '}
+        <a href="#waitlist" className={textLink}>
+          waitlist
+        </a>{' '}
+        for now.
+      </>
+    ),
+  },
+  {
+    q: 'What is the waitlist for?',
+    a: "It's how accounts open. Invitations go out from the list in small groups. People on the list also hear first when a new synth goes live, and when plans and prices are announced. You can leave the list at any time from the link in our emails.",
+  },
+  {
+    q: 'Why are some synths marked Coming soon?',
+    a: 'Each synth goes live once its lessons and notes have been checked against its manual, and a new synth family goes live every few days. Tell us which one you want next when you join the waitlist.',
+  },
+  {
+    q: 'Is it free?',
+    a: (
+      <>
+        It&apos;s free to try while the site is in preview.{' '}
+        <Link href="/pricing" className={textLink}>
+          Pricing
+        </Link>{' '}
+        says what happens when accounts open.
+      </>
+    ),
+  },
+  asked('Do I need the hardware?'),
+  {
+    q: 'Does it work on a phone?',
+    a: (
+      <>
+        You can read and look things up on a phone. Playing a full panel needs a computer, or a
+        tablet held sideways.{' '}
+        <Link href="/apps" className={textLink}>
+          Apps
+        </Link>{' '}
+        for iOS and Android are on the way.
+      </>
+    ),
+  },
+  asked('Does it sound exactly like the hardware?'),
+  asked('Is it made by the synth makers?'),
+];
+
 function SectionHeading({ id, children }: { id?: string; children: React.ReactNode }) {
   return (
     <h2 id={id} className="kys-display scroll-mt-20 text-[22px] leading-tight sm:text-[26px]">
@@ -119,9 +223,177 @@ function SectionHeading({ id, children }: { id?: string; children: React.ReactNo
   );
 }
 
+function FeaturesSection({ items }: { items: Feature[] }) {
+  return (
+    <section className="mx-auto w-full max-w-[960px] px-4 py-14 sm:px-6">
+      <p className="kys-label text-(--kys-accent)">What you can do</p>
+      <div className="mt-6 grid gap-x-10 gap-y-10 md:grid-cols-2">
+        {items.map((f) => (
+          <div key={f.title}>
+            <h3 className="text-[18px] font-semibold">{f.title}</h3>
+            {f.body.map((para) => (
+              <p key={para} className="mt-2 text-[15px] leading-relaxed text-(--kys-muted)">
+                {para}
+              </p>
+            ))}
+            <Link
+              href={f.link.href}
+              className={`${textLink} mt-3 inline-block text-[15px] font-medium`}
+            >
+              {f.link.label} →
+            </Link>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function NotAReplacement() {
+  return (
+    <section className="border-t border-(--kys-line) bg-(--kys-surface)">
+      <div className="mx-auto w-full max-w-[960px] px-4 py-12 sm:px-6">
+        <SectionHeading>Not a replacement for the instrument</SectionHeading>
+        <p className="mt-3 max-w-[44rem] text-[15px] leading-relaxed text-(--kys-muted)">
+          Each panel is a model of the synth: the same controls and the same signal path, so what
+          you learn carries across. It doesn&apos;t reproduce the hardware&apos;s circuits, and each
+          synth says what it doesn&apos;t model. If you own the synth, use the app to get to know
+          it, then go and play the real one. If you don&apos;t own it yet, you will have a good idea
+          of what it does before you buy.
+        </p>
+        <Link href="/about" className={`${textLink} mt-3 inline-block text-[15px] font-medium`}>
+          How the panels are made →
+        </Link>
+      </div>
+    </section>
+  );
+}
+
+function QuestionsSection({ items }: { items: { q: string; a: React.ReactNode }[] }) {
+  return (
+    <section className="mx-auto w-full max-w-[960px] px-4 py-14 sm:px-6">
+      <SectionHeading>Questions</SectionHeading>
+      <dl className="mt-6 divide-y divide-(--kys-line) border-y border-(--kys-line)">
+        {items.map(({ q, a }) => (
+          <div key={q} className="py-4">
+            <dt className="font-semibold">{q}</dt>
+            <dd className="mt-1 text-[15px] leading-relaxed text-(--kys-muted)">{a}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
+function Closing({ play }: { play: { href: string; label: string } }) {
+  return (
+    <section className="border-t border-(--kys-line) bg-(--kys-surface)">
+      <div className="mx-auto flex w-full max-w-[960px] flex-col items-start gap-5 px-4 py-14 sm:px-6">
+        <SectionHeading>Pick a synth and press a key.</SectionHeading>
+        <Link href={play.href} className={primary}>
+          {play.label}
+        </Link>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * §7: the home page for a guest while try-me is on. The dropdown lists the live synths, then the Coming Soon ones, in
+ * catalogue order, and each live one carries the patches the guest is served (its ticked ones); a synth the registry
+ * cannot lay out is left out of the dropdown. The waitlist section shows whenever the app has a waitlist.
+ */
+async function TryMeHomePage() {
+  const scope = await getCatalogueScope();
+  const [entries, patches] = await Promise.all([listCatalogue(scope), listServedPatches(scope)]);
+  const synths: HeroSynth[] = [
+    ...entries.filter(isPlayable),
+    ...entries.filter((e) => !isPlayable(e)),
+  ].flatMap((entry) => {
+    const def = getSynthDef(entry.id);
+    if (!def) return [];
+    const { w, h } = faceView(layoutDef(def));
+    const live = isPlayable(entry);
+    return [
+      {
+        id: entry.id,
+        name: entry.name,
+        year: entry.year,
+        comingSoon: !live,
+        patches: live ? (patches[entry.id] ?? []) : [],
+        panel: { width: w, height: h },
+      },
+    ];
+  });
+  const firstLive = synths.find((s) => !s.comingSoon);
+  const play = firstLive
+    ? { href: synthHref(firstLive.id), label: `Play the ${firstLive.name}` }
+    : { href: '/synths', label: 'Open a synth' };
+
+  return (
+    <div className="kys-frame text-(--kys-text)">
+      <section className="mx-auto w-full max-w-[1120px] px-4 pt-12 pb-14 sm:px-6 md:pt-16">
+        <TryMeHomeHero
+          synths={synths}
+          intro={
+            <>
+              <h1 className="kys-display text-[30px] leading-tight sm:text-[38px]">
+                Get to know your synth.
+              </h1>
+              <p className="mt-5 max-w-[34rem] text-[17px] leading-relaxed text-(--kys-muted)">
+                Pick a synth, load one of its patches and play it in your browser. Point at any
+                control to find out what it does.
+              </p>
+            </>
+          }
+        />
+      </section>
+
+      <section className="border-y border-(--kys-line) bg-(--kys-surface)">
+        <div className="mx-auto w-full max-w-[960px] px-4 py-12 sm:px-6">
+          <SectionHeading id="live">Live now, and what&apos;s coming</SectionHeading>
+          <p className="mt-3 max-w-[44rem] text-[15px] leading-relaxed text-(--kys-muted)">
+            The site is open as a preview. A few synths are live, each with a selection of its
+            patches, and a new synth family goes live every few days. The rest are marked{' '}
+            <strong className="font-semibold text-(--kys-text)">Coming soon</strong>.
+          </p>
+          <p className="mt-3 max-w-[44rem] text-[15px] leading-relaxed text-(--kys-muted)">
+            Everything else works as it will at launch: patterns and the sequencer, Sound Design
+            Intro, the databank, and a MIDI keyboard if you have one.
+          </p>
+          <p className="mt-3 max-w-[44rem] text-[15px] leading-relaxed text-(--kys-muted)">
+            Saving patches, sharing them and asking the tutor need an account. Accounts are by
+            invitation from the waitlist for now.
+          </p>
+        </div>
+      </section>
+
+      {isWaitlistEnabled() && (
+        <section className="mx-auto w-full max-w-[960px] px-4 py-14 sm:px-6">
+          <SectionHeading id="waitlist">Join the waitlist</SectionHeading>
+          <p className="mt-3 max-w-[44rem] text-[15px] leading-relaxed text-(--kys-muted)">
+            Tell us which synth you want to play next, and we&apos;ll email you when it goes live.
+            Invitations to create an account go out from the list in small groups.
+          </p>
+          <div className="max-w-[44rem]">
+            <SiteWaitlist />
+          </div>
+        </section>
+      )}
+
+      <FeaturesSection items={previewFeatures} />
+      <NotAReplacement />
+      <QuestionsSection items={previewQuestions} />
+      <Closing play={play} />
+    </div>
+  );
+}
+
 export default async function HomePage() {
-  // what the viewer may play: a guest in try-me is offered a live synth (`f-try-me` t-401)
-  const synths = await listSynths(await getCatalogueScope());
+  const scope = await getCatalogueScope();
+  if (scope.preview) return TryMeHomePage();
+  // what the viewer may play: the whole catalogue, try-me being off or the viewer signed in
+  const synths = await listSynths(scope);
   const first = synths[0];
   const firstDef = first ? getSynthDef(first.id) : null;
   const panel = first && firstDef ? await drawHeroPanel(firstDef, first.design) : null;
@@ -197,64 +469,10 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-[960px] px-4 py-14 sm:px-6">
-        <p className="kys-label text-(--kys-accent)">What you can do</p>
-        <div className="mt-6 grid gap-x-10 gap-y-10 md:grid-cols-2">
-          {features.map((f) => (
-            <div key={f.title}>
-              <h3 className="text-[18px] font-semibold">{f.title}</h3>
-              {f.body.map((para) => (
-                <p key={para} className="mt-2 text-[15px] leading-relaxed text-(--kys-muted)">
-                  {para}
-                </p>
-              ))}
-              <Link
-                href={f.link.href}
-                className={`${textLink} mt-3 inline-block text-[15px] font-medium`}
-              >
-                {f.link.label} →
-              </Link>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="border-t border-(--kys-line) bg-(--kys-surface)">
-        <div className="mx-auto w-full max-w-[960px] px-4 py-12 sm:px-6">
-          <SectionHeading>Not a replacement for the instrument</SectionHeading>
-          <p className="mt-3 max-w-[44rem] text-[15px] leading-relaxed text-(--kys-muted)">
-            Each panel is a model of the synth: the same controls and the same signal path, so what
-            you learn carries across. It doesn&apos;t reproduce the hardware&apos;s circuits, and
-            each synth says what it doesn&apos;t model. If you own the synth, use the app to get to
-            know it, then go and play the real one. If you don&apos;t own it yet, you will have a
-            good idea of what it does before you buy.
-          </p>
-          <Link href="/about" className={`${textLink} mt-3 inline-block text-[15px] font-medium`}>
-            How the panels are made →
-          </Link>
-        </div>
-      </section>
-
-      <section className="mx-auto w-full max-w-[960px] px-4 py-14 sm:px-6">
-        <SectionHeading>Questions</SectionHeading>
-        <dl className="mt-6 divide-y divide-(--kys-line) border-y border-(--kys-line)">
-          {questions.map(({ q, a }) => (
-            <div key={q} className="py-4">
-              <dt className="font-semibold">{q}</dt>
-              <dd className="mt-1 text-[15px] leading-relaxed text-(--kys-muted)">{a}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-
-      <section className="border-t border-(--kys-line) bg-(--kys-surface)">
-        <div className="mx-auto flex w-full max-w-[960px] flex-col items-start gap-5 px-4 py-14 sm:px-6">
-          <SectionHeading>Pick a synth and press a key.</SectionHeading>
-          <Link href={play.href} className={primary}>
-            {play.label}
-          </Link>
-        </div>
-      </section>
+      <FeaturesSection items={features} />
+      <NotAReplacement />
+      <QuestionsSection items={questions} />
+      <Closing play={play} />
     </div>
   );
 }

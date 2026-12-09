@@ -64,6 +64,15 @@ export function synthThumbnailHref(id: string): string {
   return `/synths/${encodeURIComponent(id)}/thumbnail.png`;
 }
 
+/**
+ * A synth's panel as a large picture (`f-try-me` t-405): at its starting values, or at one of its library sounds the
+ * viewer is served. The try-me home page's hero.
+ */
+export function synthPanelPictureHref(id: string, sound?: string): string {
+  const q = sound ? `?sound=${encodeURIComponent(sound)}` : '';
+  return `/synths/${encodeURIComponent(id)}/panel.png${q}`;
+}
+
 /** A sound someone shared, by its public address (`f-sharing`): the synth's page with it loaded, and the view as above. */
 export function sharedSoundHref(id: string, slug: string, view: PanelView = DEFAULT_VIEW): string {
   const q = viewQuery(view);
