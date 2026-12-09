@@ -190,6 +190,11 @@ export function TryMeHomeHero({
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={picture}
+              // a picture that failed before hydration fired its error with no handler to hear it
+              ref={(img) => {
+                if (img?.complete && img.naturalWidth === 0)
+                  setFailed((was) => new Set(was).add(picture));
+              }}
               alt={
                 patch ? `The ${synth.name} panel, set to ${patch.name}` : `The ${synth.name} panel`
               }

@@ -146,8 +146,8 @@ confirm and leave pages, the admin page (Admin → Waitlist), the CSV export and
   wave by it; it does not count the answers per synth.
 - **Where it shows.** `SiteWaitlist` mounts `<TryMeWaitlist>` on Pricing and Apps, the home page's `#waitlist`
   section (below), a Coming Soon synth's teaser and the guest prompts (below). `joinPath`, where the login page sends
-  people while sign-ups are invite-only, is `/#waitlist`: the login page's visitor is a guest, who sees the home page's
-  form while try-me is on.
+  people while sign-ups are invite-only (and About and Contact link), is `/#waitlist`: the home page shows that section
+  to every reader, try-me on or off, whenever the app has a waitlist.
 - **Consent.** The consent line (`siteWaitlistCopy`) covers invitations, new synths and the apps: the list is exported
   to the newsletter tool (owner ruling). `consentVersion` is the privacy page's date (`PRIVACY_UPDATED`), and its
   section "The waitlist" says what an entry keeps and for how long. Change the two together;

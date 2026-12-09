@@ -317,8 +317,8 @@ function WaitlistSection() {
     <section className="mx-auto w-full max-w-[960px] px-4 py-14 sm:px-6">
       <SectionHeading id="waitlist">Join the waitlist</SectionHeading>
       <p className="mt-3 max-w-[44rem] text-[15px] leading-relaxed text-(--kys-muted)">
-        Tell us which synth you want to play next, and we&apos;ll email you when it goes live.
-        Invitations to create an account go out from the list in small groups.
+        Invitations to create an account go out from the list in small groups, and people on it hear
+        first when a new synth goes live.
       </p>
       <div className="max-w-[44rem]">
         <SiteWaitlist />

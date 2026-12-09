@@ -7,7 +7,7 @@
  *
  * @see components/app/try-me/home-hero.tsx
  */
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
@@ -47,6 +47,13 @@ const renderHero = (list = synths, waitlist = true) =>
   render(
     <TryMeHomeHero synths={list} waitlist={waitlist} intro={<h1>Get to know your synth.</h1>} />
   );
+
+// happy-dom loads no image and calls every one complete: still loading, as a browser has it on first paint
+let imagesComplete = false;
+beforeEach(() => {
+  imagesComplete = false;
+  vi.spyOn(HTMLImageElement.prototype, 'complete', 'get').mockImplementation(() => imagesComplete);
+});
 
 describe('TryMeHomeHero', () => {
   it('opens on the first live synth, its first patch chosen and on the panel', () => {
@@ -163,6 +170,14 @@ describe('TryMeHomeHero', () => {
   it('leaves out a panel picture that will not load, keeping the rack', () => {
     renderHero();
     fireEvent.error(screen.getByRole('img'));
+    expect(screen.queryByRole('img')).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Play this patch' })).toBeInTheDocument();
+  });
+
+  it('leaves out a picture that failed before the page hydrated, its error heard by nobody', () => {
+    // complete with no pixels: a broken image
+    imagesComplete = true;
+    renderHero();
     expect(screen.queryByRole('img')).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Play this patch' })).toBeInTheDocument();
   });
