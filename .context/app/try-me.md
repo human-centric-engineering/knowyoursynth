@@ -147,7 +147,8 @@ confirm and leave pages, the admin page (Admin → Waitlist), the CSV export and
 - **Where it shows.** `SiteWaitlist` mounts `<TryMeWaitlist>` on Pricing and Apps, the home page's `#waitlist`
   section (below), a Coming Soon synth's teaser and the guest prompts (below). `joinPath`, where the login page sends
   people while sign-ups are invite-only (and About and Contact link), is `/#waitlist`: the home page shows that section
-  to every reader, try-me on or off, whenever the app has a waitlist.
+  to every reader, try-me on or off, whenever there is a form to show (`siteWaitlistForm`, t-414). With no waitlist,
+  a list that cannot be read or a closed one, there is no section, and nothing on the page links to it.
 - **Consent.** The consent line (`siteWaitlistCopy`) covers invitations, new synths and the apps: the list is exported
   to the newsletter tool (owner ruling). `consentVersion` is the privacy page's date (`PRIVACY_UPDATED`), and its
   section "The waitlist" says what an entry keeps and for how long. Change the two together;
@@ -200,18 +201,21 @@ preview's description.
 
 - **The hero** (`components/app/try-me/home-hero.tsx`) has a synth dropdown, the live synths under **Live now** then
   the Coming Soon ones under **Coming soon**, each group in catalogue order. It opens on the first live synth, with
-  its first patch chosen.
+  its first patch chosen, or on the synth `?synth=` names when it is one listed.
 - **The patch rack** lists that synth's patches as the guest is served them (`listServedPatches`: ticked, on a live
   synth, and valid as the synth page checks them), one line each with its category. **Play this patch** opens the
   synth on it (`?sound=`), and **Open the {name}** opens the synth. A Coming Soon synth shows its picture and a line
-  linking to `#waitlist` instead.
+  linking to `/?synth=<id>#waitlist` instead (`homeWaitlistHref`, t-413), so the form below has that synth chosen as
+  the one they want next. The rack's checks are kept per sound until its row changes (t-416): a visit reads which
+  sounds are served and when each changed, and reads in full only those changed since.
 - **The panel** beside them is a picture the server draws (`/synths/[id]/panel.png`, `panel-picture.ts`): the synth
   at its start, or with `?sound=` at that patch, read through the viewer's scope (`getServedSound`), so an unticked
   sound is a 404 to a guest. Drawn per patch rather than written into the page, since one panel's SVG is 100–280 KB.
-  Kept in memory under a hash of what it shows, and revalidated by that ETag.
+  Kept in memory under a hash of what it shows, and revalidated by that ETag. Capped at 120 requests a minute per IP
+  in the handler (`panel-picture-limit.ts`, t-417), since the proxy's matcher skips `.png` paths.
 - **What's live, the waitlist and the questions.** "Live now, and what's coming" replaces §1's synth list. The
-  `#waitlist` section (`SiteWaitlist`) shows whenever the app has a waitlist. "What you can do" keeps §1's sections
-  with §7's two changes, and the questions are §14's.
+  `#waitlist` section shows whenever there is a form to show. "What you can do" keeps §1's sections with §7's two
+  changes, and the questions are §14's; "Tell us which one you want next" only while some synth is Coming Soon (t-415).
 
 ## Releasing a synth
 
