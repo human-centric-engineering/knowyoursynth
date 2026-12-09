@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useState, type ReactNode } from 'react';
 
 import { soundHref, synthHref, synthPanelPictureHref } from '@/components/app/synth/routes';
+import { homeWaitlistHref } from '@/components/app/try-me/home-waitlist';
 import {
   Select,
   SelectContent,
@@ -22,6 +23,9 @@ import type { ServedPatch } from '@/lib/app/catalogue/read';
  *
  * The page reads the catalogue through the viewer's scope and hands the lists down, so this lists only what the guest
  * is served: no Coming Soon synth has patches here, and a live one has only its ticked ones.
+ *
+ * A Coming Soon synth's waitlist link carries the synth in the address (`?synth=`, t-413). The page reads it back,
+ * opens the dropdown on that synth and chooses it in the form under `#waitlist`, so the guest doesn't pick it again.
  */
 
 export interface HeroSynth {
@@ -57,15 +61,20 @@ export function TryMeHomeHero({
   synths,
   intro,
   waitlist,
+  initialSynth,
 }: {
   synths: HeroSynth[];
   intro: ReactNode;
   /** Whether the page has a `#waitlist` section to link to. */
   waitlist: boolean;
+  /** The synth to open on, when it is one listed (a waitlist link followed, t-413); else the first live synth. */
+  initialSynth?: string;
 }) {
   const live = synths.filter((s) => !s.comingSoon);
   const coming = synths.filter((s) => s.comingSoon);
-  const [synthId, setSynthId] = useState(live[0]?.id ?? coming[0]?.id ?? '');
+  const [synthId, setSynthId] = useState(
+    synths.find((s) => s.id === initialSynth)?.id ?? live[0]?.id ?? coming[0]?.id ?? ''
+  );
   const synth = synths.find((s) => s.id === synthId);
   const [patchSlug, setPatchSlug] = useState(synth?.patches[0]?.slug ?? null);
   // Which pictures would not load, so a panel that will not draw leaves the rack without a broken image.
@@ -120,9 +129,9 @@ export function TryMeHomeHero({
             {waitlist && (
               <>
                 {' '}
-                <a href="#waitlist" className={textLink}>
+                <Link href={homeWaitlistHref(synth.id)} className={textLink}>
                   Join the waitlist
-                </a>{' '}
+                </Link>{' '}
                 to hear when it is.
               </>
             )}

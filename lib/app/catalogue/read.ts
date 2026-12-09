@@ -669,13 +669,27 @@ export interface ServedPatch {
 }
 
 /**
+ * Each served sound's check (`validSound`), by row id, kept while the row is unchanged and its synth's definition is
+ * the same version (`stamp`): a rack read pays for full rows and validation only for the sounds that changed since
+ * (`f-try-me` t-416). `patch` is null for a sound that failed. At most one entry per library sound, so it stays small;
+ * a deploy, which is how a definition changes, starts it empty.
+ */
+const servedPatchChecks = new Map<string, { stamp: string; patch: ServedPatch | null }>();
+
+/** Test-only: forget every kept check. */
+export function __resetServedPatchChecksForTests(): void {
+  servedPatchChecks.clear();
+}
+
+/**
  * The library sounds the viewer is served, by synth id in library order: the try-me home page's patch rack, so a guest
  * sees only the ticked sounds of the live synths (`f-try-me` t-405). Each is checked as the synth page checks it
  * (`validSound`), so the rack lists no sound the page would not open; a failure is logged at debug level here, since
  * the synth page reports it. A synth with none served is absent.
  *
- * Every sound is read in full to be checked, so this is for the guest's few: a viewer try-me does not limit is never
- * listed them (the home page shows the rack only in try-me).
+ * The home page is dynamic, so this runs on every guest's visit (crawlers included, t-416). The first read takes only
+ * which sounds are served and when each last changed; the full rows are read, and checked, only for those not checked
+ * since (`servedPatchChecks`), so an unchanged library costs one narrow read.
  */
 export async function listServedPatches(
   scope: CatalogueScope
@@ -683,19 +697,48 @@ export async function listServedPatches(
   const rows = await prisma.synthSound.findMany({
     where: servedSoundWhere(scope),
     orderBy: [{ synthId: 'asc' }, { order: 'asc' }, { slug: 'asc' }],
-    select: { ...SOUND_COLUMNS, ...SCOPE_SOUND_COLUMNS, synth: { select: SCOPE_SYNTH_COLUMNS } },
+    select: {
+      id: true,
+      synthId: true,
+      updatedAt: true,
+      ...SCOPE_SOUND_COLUMNS,
+      synth: { select: SCOPE_SYNTH_COLUMNS },
+    },
   });
-  const patches: Record<string, ServedPatch[]> = {};
-  for (const { synth, ...row } of rows) {
-    if (!playable(scope, synth) || !soundServed(scope, row)) continue;
-    const def = getSynthDef(row.synthId);
-    const preset = def ? validSound(def, row, true) : null;
-    if (!preset) continue;
-    (patches[row.synthId] ??= []).push({
-      slug: preset.id,
-      name: preset.name,
-      category: preset.tags[0] ?? null,
+  const served = rows
+    .filter(({ synth, ...row }) => playable(scope, synth) && soundServed(scope, row))
+    .map((row) => ({
+      id: row.id,
+      synthId: row.synthId,
+      stamp: `${row.updatedAt.toISOString()}|${getSynthDef(row.synthId)?.version ?? 'none'}`,
+    }));
+
+  const unchecked = served.filter((row) => servedPatchChecks.get(row.id)?.stamp !== row.stamp);
+  if (unchecked.length > 0) {
+    const full = await prisma.synthSound.findMany({
+      where: { id: { in: unchecked.map((row) => row.id) } },
+      select: { id: true, ...SOUND_COLUMNS },
     });
+    const byId = new Map(full.map((row) => [row.id, row]));
+    for (const { id, synthId, stamp } of unchecked) {
+      const row = byId.get(id);
+      // gone between the two reads: left out now, and nothing kept
+      if (!row) continue;
+      const def = getSynthDef(synthId);
+      const preset = def ? validSound(def, row, true) : null;
+      servedPatchChecks.set(id, {
+        stamp,
+        patch: preset
+          ? { slug: preset.id, name: preset.name, category: preset.tags[0] ?? null }
+          : null,
+      });
+    }
+  }
+
+  const patches: Record<string, ServedPatch[]> = {};
+  for (const { id, synthId } of served) {
+    const patch = servedPatchChecks.get(id)?.patch;
+    if (patch) (patches[synthId] ??= []).push(patch);
   }
   return patches;
 }

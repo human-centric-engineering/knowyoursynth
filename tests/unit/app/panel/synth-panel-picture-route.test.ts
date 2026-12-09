@@ -5,7 +5,8 @@
  * - with `?sound=`, the panel at that library sound as the synth page opens it, only when the viewer's scope serves
  *   it, and `private, no-cache` since the answer depends on who asks;
  * - a sound the viewer is not served (a guest in try-me, an unticked one) is a 404 with nothing drawn;
- * - a request carrying the ETag gets a 304 and nothing is drawn; a panel that cannot be drawn is a 404.
+ * - a request carrying the ETag gets a 304 and nothing is drawn; a panel that cannot be drawn is a 404;
+ * - past 120 a minute from one IP, a 429 with nothing read or drawn (t-417), another IP still served.
  *
  * @see app/(panel)/synths/[id]/panel.png/route.ts
  */
@@ -31,6 +32,10 @@ import {
   type PictureState,
 } from '@/components/app/sharing/panel-picture';
 import { getCatalogueScope, GUEST_PREVIEW } from '@/lib/app/catalogue/scope';
+import {
+  panelPictureLimiter,
+  panelPictureLimitKey,
+} from '@/components/app/sharing/panel-picture-limit';
 import { getSynthDef } from '@/lib/app/synths/defs';
 import { presetState } from '@/lib/app/synths/lib/patch';
 
@@ -52,6 +57,8 @@ const get = (id: string, query = '', headers: Record<string, string> = {}) =>
 
 beforeEach(() => {
   vi.clearAllMocks();
+  // the IP a request with no forwarding headers is counted under
+  panelPictureLimiter.reset(panelPictureLimitKey('127.0.0.1'));
   vi.mocked(getCatalogueScope).mockResolvedValue(GUEST_PREVIEW);
   getListedSynthDesign.mockResolvedValue('faithful');
   getServedSound.mockResolvedValue({ preset, design: 'neutral' });
@@ -136,5 +143,22 @@ describe('GET /synths/[id]/panel.png', () => {
     const res = await get('model-d');
     expect(res.status).toBe(404);
     expect(res.headers.get('Cache-Control')).toBe(`public, max-age=${NOT_DRAWN_SECONDS}`);
+  });
+
+  it('answers past 120 requests a minute from one IP with a 429, reading and drawing nothing (t-417)', async () => {
+    const from = (ip: string) => ({ 'x-forwarded-for': ip });
+    for (let i = 0; i < 120; i++) {
+      expect((await get('model-d', '', from('203.0.113.7'))).status).toBe(200);
+    }
+    vi.clearAllMocks();
+    const refused = await get('model-d', '', from('203.0.113.7'));
+    expect(refused.status).toBe(429);
+    expect(refused.headers.get('Retry-After')).toBeTruthy();
+    expect(getListedSynthDesign).not.toHaveBeenCalled();
+    expect(panelPicture).not.toHaveBeenCalled();
+    // the cap is per IP: someone else is still served
+    expect((await get('model-d', '', from('203.0.113.8'))).status).toBe(200);
+    panelPictureLimiter.reset(panelPictureLimitKey('203.0.113.7'));
+    panelPictureLimiter.reset(panelPictureLimitKey('203.0.113.8'));
   });
 });

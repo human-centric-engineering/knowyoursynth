@@ -12,6 +12,7 @@ import {
   listCatalogue,
   getServedSound,
   listServedPatches,
+  __resetServedPatchChecksForTests,
   listSoundNames,
   listSynths,
 } from '@/lib/app/catalogue/read';
@@ -699,9 +700,38 @@ const liveSound = (i: number, over: Record<string, unknown> = {}) => ({
   ...over,
 });
 
+/**
+ * A fake `synth_sound` for `listServedPatches`' two reads: the narrow one (scope filter, no `id` filter) gets every row,
+ * whose filtering is the reader's; the full one (`id: { in }`) gets the rows it names. Each row has an id and a stamp.
+ */
+type TableRow = ReturnType<typeof liveSound> & { id: string; updatedAt: Date };
+const servedTable = (rows: TableRow[]) =>
+  vi.mocked(prisma.synthSound.findMany).mockImplementation((async (args: {
+    where: { id?: { in: string[] } };
+  }) => {
+    const ids = args.where.id?.in;
+    return ids ? rows.filter((r) => ids.includes(r.id)) : rows;
+  }) as never);
+const tableRow = (i: number, over: Record<string, unknown> = {}): TableRow => ({
+  ...liveSound(i),
+  id: `sound-${i}`,
+  updatedAt: new Date('2026-12-01T00:00:00Z'),
+  ...over,
+});
+/** The full reads made: each one's ids. */
+const fullReads = () =>
+  vi
+    .mocked(prisma.synthSound.findMany)
+    .mock.calls.map(([args]) => (args as { where: { id?: { in: string[] } } }).where.id?.in)
+    .filter((ids): ids is string[] => ids !== undefined);
+
 describe('listServedPatches (f-try-me t-405)', () => {
+  beforeEach(() => {
+    __resetServedPatchChecksForTests();
+  });
+
   it("asks for the guest's served sounds only, and lists each with its category, by synth in library order", async () => {
-    vi.mocked(prisma.synthSound.findMany).mockResolvedValue([liveSound(0), liveSound(1)] as never);
+    servedTable([tableRow(0), tableRow(1)]);
 
     const patches = await listServedPatches(GUEST_PREVIEW);
 
@@ -720,16 +750,78 @@ describe('listServedPatches (f-try-me t-405)', () => {
   });
 
   it('leaves out an unticked sound, a Coming Soon synth’s, and one that fails validation', async () => {
-    vi.mocked(prisma.synthSound.findMany).mockResolvedValue([
-      liveSound(0, { tryMe: false }),
-      liveSound(1, { synth: { listed: true, tryMe: 'COMING_SOON' } }),
-      liveSound(2, { definitionVersion: -1 }),
-      liveSound(3, { steps: 'not steps' }),
-    ] as never);
+    servedTable([
+      tableRow(0, { tryMe: false }),
+      tableRow(1, { synth: { listed: true, tryMe: 'COMING_SOON' } }),
+      tableRow(2, { definitionVersion: -1 }),
+      tableRow(3, { steps: 'not steps' }),
+    ]);
 
     expect(await listServedPatches(GUEST_PREVIEW)).toEqual({});
     // the synth page reports a sound that fails; the rack does not report it again
     expect(logger.error).not.toHaveBeenCalled();
+    // and only the served ones were read in full
+    expect(fullReads()).toEqual([['sound-2', 'sound-3']]);
+  });
+
+  it('reads no sound in full, and checks none again, while none has changed (t-416)', async () => {
+    servedTable([tableRow(0), tableRow(1), tableRow(3, { steps: 'not steps' })]);
+    const first = await listServedPatches(GUEST_PREVIEW);
+    const second = await listServedPatches(GUEST_PREVIEW);
+
+    expect(second).toEqual(first);
+    expect(second['model-d'].map((p) => p.slug)).toEqual([
+      pristineSounds[0].slug,
+      pristineSounds[1].slug,
+    ]);
+    // the narrow read takes no preset column
+    const [narrow] = vi.mocked(prisma.synthSound.findMany).mock.calls[0] as [
+      { select: Record<string, unknown> },
+    ];
+    for (const column of ['steps', 'phrase', 'context', 'tweaks'])
+      expect(narrow.select).not.toHaveProperty(column);
+    expect(fullReads()).toEqual([['sound-0', 'sound-1', 'sound-3']]);
+  });
+
+  it('reads and checks again only a sound changed since, and follows what it became (t-416)', async () => {
+    servedTable([tableRow(0), tableRow(1)]);
+    await listServedPatches(GUEST_PREVIEW);
+
+    // sound 1 is edited so it no longer validates; sound 0 is untouched
+    servedTable([
+      tableRow(0),
+      tableRow(1, { steps: 'not steps', updatedAt: new Date('2026-12-02T00:00:00Z') }),
+    ]);
+    const after = await listServedPatches(GUEST_PREVIEW);
+
+    expect(after['model-d'].map((p) => p.slug)).toEqual([pristineSounds[0].slug]);
+    expect(fullReads()).toEqual([['sound-0', 'sound-1'], ['sound-1']]);
+  });
+
+  it('leaves out, and keeps nothing for, a sound deleted between the two reads (t-416)', async () => {
+    const rows = [tableRow(0), tableRow(1)];
+    vi.mocked(prisma.synthSound.findMany).mockImplementation((async (args: {
+      where: { id?: { in: string[] } };
+    }) => (args.where.id ? rows.slice(0, 1) : rows)) as never);
+
+    const first = await listServedPatches(GUEST_PREVIEW);
+    expect(first['model-d'].map((p) => p.slug)).toEqual([pristineSounds[0].slug]);
+
+    // it is back on the next read: nothing was kept for it, so it is read again
+    servedTable(rows);
+    await listServedPatches(GUEST_PREVIEW);
+    expect(fullReads().at(-1)).toEqual(['sound-1']);
+  });
+
+  it('lists a sound unticked since it was checked no longer, without reading it (t-416)', async () => {
+    servedTable([tableRow(0), tableRow(1)]);
+    await listServedPatches(GUEST_PREVIEW);
+    servedTable([tableRow(0), tableRow(1, { tryMe: false })]);
+
+    const after = await listServedPatches(GUEST_PREVIEW);
+
+    expect(after['model-d'].map((p) => p.slug)).toEqual([pristineSounds[0].slug]);
+    expect(fullReads()).toEqual([['sound-0', 'sound-1']]);
   });
 });
 

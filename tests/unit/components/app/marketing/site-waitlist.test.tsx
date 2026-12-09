@@ -6,21 +6,31 @@
  *
  * @see components/app/marketing/site-waitlist.tsx
  */
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 
 import type { TryMeWaitlistProps } from '@/components/app/try-me/waitlist';
 
-const { received } = vi.hoisted(() => ({ received: [] as TryMeWaitlistProps[] }));
+const { received, renders, waitlistOn } = vi.hoisted(() => ({
+  received: [] as TryMeWaitlistProps[],
+  // whether the stand-in renders a form: null is `<TryMeWaitlist>` with nothing to show (the list unreadable or closed)
+  renders: { form: true },
+  waitlistOn: vi.fn(() => true),
+}));
 
 vi.mock('@/components/app/try-me/waitlist', () => ({
   TryMeWaitlist: (props: TryMeWaitlistProps) => {
     received.push(props);
-    return <div data-testid="waitlist">{props.copy?.consentNotice}</div>;
+    return renders.form ? <div data-testid="waitlist">{props.copy?.consentNotice}</div> : null;
   },
 }));
+vi.mock('@/lib/waitlist/config', () => ({ isWaitlistEnabled: waitlistOn }));
 
-import { SiteWaitlist, siteWaitlistCopy } from '@/components/app/marketing/site-waitlist';
+import {
+  SiteWaitlist,
+  siteWaitlistCopy,
+  siteWaitlistForm,
+} from '@/components/app/marketing/site-waitlist';
 
 describe('SiteWaitlist', () => {
   it("mounts the try-me waitlist with the site's copy", () => {
@@ -50,5 +60,34 @@ describe('SiteWaitlist', () => {
       'about invitations, new synths and the apps. You can leave at any time.'
     );
     expect(screen.getByRole('link', { name: 'Privacy' })).toHaveAttribute('href', '/privacy');
+  });
+});
+
+describe('siteWaitlistForm (t-414)', () => {
+  beforeEach(() => {
+    received.length = 0;
+    renders.form = true;
+    waitlistOn.mockReturnValue(true);
+  });
+
+  it('renders the form for a page that asks people to join, with the synth chosen', async () => {
+    const form = await siteWaitlistForm('jupiter-4');
+    expect(form).not.toBeNull();
+    expect(received[0]).toMatchObject({
+      copy: siteWaitlistCopy,
+      nextSynth: 'jupiter-4',
+      openOnly: true,
+    });
+  });
+
+  it('is null when the form renders nothing, as when the list cannot be read', async () => {
+    renders.form = false;
+    expect(await siteWaitlistForm()).toBeNull();
+  });
+
+  it('is null, reading nothing, when the app has no waitlist', async () => {
+    waitlistOn.mockReturnValue(false);
+    expect(await siteWaitlistForm()).toBeNull();
+    expect(received).toHaveLength(0);
   });
 });

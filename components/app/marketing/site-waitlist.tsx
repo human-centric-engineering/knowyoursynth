@@ -1,7 +1,9 @@
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 
 import { TryMeWaitlist, type TryMeWaitlistProps } from '@/components/app/try-me/waitlist';
 import type { WaitlistFormCopy } from '@/components/waitlist/waitlist-form';
+import { isWaitlistEnabled } from '@/lib/waitlist/config';
 
 /**
  * The waitlist form with the site's words (`.context/app/planning/site-copy.md` §15), for the pages that carry it
@@ -48,4 +50,14 @@ export function siteWaitlistProps(nextSynth?: string): TryMeWaitlistProps {
     nextSynth,
     className: 'mt-5 rounded-lg border border-(--kys-line) bg-(--kys-surface) p-5',
   };
+}
+
+/**
+ * The form already rendered, or null when there is none to show: no waitlist, a list that cannot be read, none to
+ * join, or one that is closed. For a page that heads the form with its own words (the home page's `#waitlist`, t-414),
+ * so a null leaves out the heading too and nobody lands on "Join the waitlist" with no form under it.
+ */
+export async function siteWaitlistForm(nextSynth?: string): Promise<ReactNode | null> {
+  if (!isWaitlistEnabled()) return null;
+  return TryMeWaitlist({ ...siteWaitlistProps(nextSynth), openOnly: true });
 }

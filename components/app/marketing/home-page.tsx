@@ -4,16 +4,16 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { drawHeroPanel, HeroPanel } from '@/components/app/marketing/hero-panel';
-import { SiteWaitlist } from '@/components/app/marketing/site-waitlist';
+import { siteWaitlistForm } from '@/components/app/marketing/site-waitlist';
 import { synthHref } from '@/components/app/synth/routes';
 import { TryMeHomeHero, type HeroSynth } from '@/components/app/try-me/home-hero';
+import { homeWaitlistSynth } from '@/components/app/try-me/home-waitlist';
 import { isPlayable, listCatalogue, listServedPatches, listSynths } from '@/lib/app/catalogue/read';
 import { getCatalogueScope } from '@/lib/app/catalogue/scope';
 import { getSynthDef } from '@/lib/app/synths/defs';
 import { layoutDef } from '@/lib/app/synths/lib/layout';
 import { faceView } from '@/lib/app/synths/lib/patch';
 import { BRAND } from '@/lib/brand';
-import { isWaitlistEnabled } from '@/lib/waitlist/config';
 
 /**
  * `/`: the home page (`f-front-door` t-63), in the words of `.context/app/planning/site-copy.md` §1. The route file is
@@ -26,6 +26,10 @@ import { isWaitlistEnabled } from '@/lib/waitlist/config';
  * **Try-me** (`f-try-me` t-405): a guest while try-me is on gets §7's version instead (`TryMeHomePage`), read through
  * the same scope: the synth dropdown with its patch rack and panel, what's live, the waitlist (`#waitlist`), and
  * §14's questions. Anyone else, or everyone while try-me is off, gets the page above unchanged.
+ *
+ * **The waitlist** (`#waitlist`) is rendered on the server first: with no form to show (no waitlist, the list unreadable
+ * or closed) there is no section, and nothing on the page links to it (t-414). `?synth=` chooses a Coming Soon synth
+ * in the form and in the try-me hero, where the hero's waitlist link sets it (t-413).
  */
 
 const description =
@@ -37,6 +41,8 @@ const metadataFor = (text: string): Metadata => ({
   // Absolute: the `(public)` template would append the brand a second time.
   title: { absolute: `${BRAND.name} — learn the synths you own` },
   description: text,
+  // `?synth=` only preselects the waitlist's next synth; every variant is the home page.
+  alternates: { canonical: '/' },
   openGraph: { description: text, type: 'website' },
   twitter: { card: 'summary_large_image', description: text },
 });
@@ -161,8 +167,14 @@ const asked = (q: string) => {
   return found;
 };
 
-/** §14: the questions while try-me is on, in place of §1's; the waitlist named only when the app has one. */
-const previewQuestions = (waitlist: boolean): { q: string; a: React.ReactNode }[] => [
+/**
+ * §14: the questions while try-me is on, in place of §1's; the waitlist named only when the page has its form, and a
+ * synth asked for only when the form asks which Coming Soon synth they want next (`comingSoon`, t-415).
+ */
+const previewQuestions = (
+  waitlist: boolean,
+  comingSoon: boolean
+): { q: string; a: React.ReactNode }[] => [
   {
     q: 'Do I need an account?',
     a: (
@@ -193,7 +205,7 @@ const previewQuestions = (waitlist: boolean): { q: string; a: React.ReactNode }[
     : []),
   {
     q: 'Why are some synths marked Coming soon?',
-    a: `Each synth goes live once its lessons and notes have been checked against its manual, and a new synth family goes live every few days.${waitlist ? ' Tell us which one you want next when you join the waitlist.' : ''}`,
+    a: `Each synth goes live once its lessons and notes have been checked against its manual, and a new synth family goes live every few days.${waitlist && comingSoon ? ' Tell us which one you want next when you join the waitlist.' : ''}`,
   },
   {
     q: 'Is it free?',
@@ -310,9 +322,9 @@ function Closing({ play }: { play: { href: string; label: string } }) {
 
 /**
  * The waitlist form under `#waitlist`, where the config's `joinPath` sends people (the login page, About, Contact): on
- * every home page while the app has a waitlist, for a guest or a signed-in reader alike, as Pricing shows it.
+ * every home page while there is a form to show (`siteWaitlistForm`), for a guest or a signed-in reader alike.
  */
-function WaitlistSection() {
+function WaitlistSection({ form }: { form: React.ReactNode }) {
   return (
     <section className="mx-auto w-full max-w-[960px] px-4 py-14 sm:px-6">
       <SectionHeading id="waitlist">Join the waitlist</SectionHeading>
@@ -320,9 +332,7 @@ function WaitlistSection() {
         Invitations to create an account go out from the list in small groups, and people on it hear
         first when a new synth goes live.
       </p>
-      <div className="max-w-[44rem]">
-        <SiteWaitlist />
-      </div>
+      <div className="max-w-[44rem]">{form}</div>
     </section>
   );
 }
@@ -330,11 +340,16 @@ function WaitlistSection() {
 /**
  * §7: the home page for a guest while try-me is on. The dropdown lists the live synths, then the Coming Soon ones, in
  * catalogue order, and each live one carries the patches the guest is served (its ticked ones); a synth the registry
- * cannot lay out is left out of the dropdown. The waitlist section shows whenever the app has a waitlist.
+ * cannot lay out is left out of the dropdown. The waitlist section shows while there is a form to show
+ * (`siteWaitlistForm`): a closed or unreadable list hides it.
  */
-async function TryMeHomePage() {
+async function TryMeHomePage({ chosen }: { chosen?: string }) {
   const scope = await getCatalogueScope();
-  const [entries, patches] = await Promise.all([listCatalogue(scope), listServedPatches(scope)]);
+  const [entries, patches, form] = await Promise.all([
+    listCatalogue(scope),
+    listServedPatches(scope),
+    siteWaitlistForm(chosen),
+  ]);
   const synths: HeroSynth[] = [
     ...entries.filter(isPlayable),
     ...entries.filter((e) => !isPlayable(e)),
@@ -358,7 +373,7 @@ async function TryMeHomePage() {
   const play = firstLive
     ? { href: synthHref(firstLive.id), label: `Play the ${firstLive.name}` }
     : { href: '/synths', label: 'Open a synth' };
-  const waitlist = isWaitlistEnabled();
+  const waitlist = form !== null;
 
   return (
     <div className="kys-frame text-(--kys-text)">
@@ -366,6 +381,7 @@ async function TryMeHomePage() {
         <TryMeHomeHero
           synths={synths}
           waitlist={waitlist}
+          initialSynth={chosen}
           intro={
             <>
               <h1 className="kys-display text-[30px] leading-tight sm:text-[38px]">
@@ -399,21 +415,31 @@ async function TryMeHomePage() {
         </div>
       </section>
 
-      {waitlist && <WaitlistSection />}
+      {waitlist && <WaitlistSection form={form} />}
 
       <FeaturesSection items={previewFeatures(waitlist)} />
       <NotAReplacement />
-      <QuestionsSection items={previewQuestions(waitlist)} />
+      <QuestionsSection
+        items={previewQuestions(
+          waitlist,
+          synths.some((s) => s.comingSoon)
+        )}
+      />
       <Closing play={play} />
     </div>
   );
 }
 
-export default async function HomePage() {
+export default async function HomePage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const chosen = homeWaitlistSynth(await searchParams);
   const scope = await getCatalogueScope();
-  if (scope.preview) return TryMeHomePage();
+  if (scope.preview) return TryMeHomePage({ chosen });
   // what the viewer may play: the whole catalogue, try-me being off or the viewer signed in
-  const synths = await listSynths(scope);
+  const [synths, form] = await Promise.all([listSynths(scope), siteWaitlistForm(chosen)]);
   const first = synths[0];
   const firstDef = first ? getSynthDef(first.id) : null;
   const panel = first && firstDef ? await drawHeroPanel(firstDef, first.design) : null;
@@ -489,7 +515,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {isWaitlistEnabled() && <WaitlistSection />}
+      {form !== null && <WaitlistSection form={form} />}
 
       <FeaturesSection items={features} />
       <NotAReplacement />

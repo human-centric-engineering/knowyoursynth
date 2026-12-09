@@ -6,6 +6,7 @@
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import sitemap, { dynamic } from '@/app/sitemap';
+import { bankSitemapPaths } from '@/components/app/bank/sitemap';
 import { sharingSitemapPaths } from '@/components/app/sharing/sitemap';
 import { synthSitemapPaths } from '@/components/app/synth/sitemap';
 import { getCatalogueScope, getGuestScope, GUEST_PREVIEW } from '@/lib/app/catalogue/scope';
@@ -73,6 +74,40 @@ describe('sitemap', () => {
     expect(sharingSitemapPaths).toHaveBeenCalledWith(GUEST_PREVIEW);
     expect(synthSitemapPaths).toHaveBeenCalledWith(GUEST_PREVIEW);
     expect(getCatalogueScope).not.toHaveBeenCalled();
+  });
+
+  it('starts the bank, sharing and synth reads together, so a slow list holds back none of the others (t-411)', async () => {
+    vi.stubEnv('NEXT_PUBLIC_APP_URL', 'https://example.test');
+    vi.mocked(sharingSitemapPaths).mockClear();
+    vi.mocked(synthSitemapPaths).mockClear();
+    let finishBank: (paths: Awaited<ReturnType<typeof bankSitemapPaths>>) => void = () => {};
+    vi.mocked(bankSitemapPaths).mockReturnValueOnce(
+      new Promise((resolve) => {
+        finishBank = resolve;
+      })
+    );
+    const pending = sitemap();
+    // the bank has not answered, and the other two have already been asked
+    await vi.waitFor(() => {
+      expect(sharingSitemapPaths).toHaveBeenCalled();
+      expect(synthSitemapPaths).toHaveBeenCalled();
+    });
+    finishBank([{ path: '/bank', priority: 0.8, changeFrequency: 'weekly' }]);
+    const urls = (await pending).map((e) => e.url.replace('https://example.test', ''));
+    // same order as ever: bank, sharing, lessons, synths
+    expect(urls.indexOf('/bank')).toBeLessThan(urls.indexOf('/explore'));
+    expect(urls.indexOf('/explore')).toBeLessThan(urls.indexOf('/sound-design-intro'));
+    expect(urls.indexOf('/sound-design-intro')).toBeLessThan(urls.indexOf('/synths/model-d'));
+  });
+
+  it('keeps the other lists when one list’s read failed and it fell back to nothing (t-411)', async () => {
+    vi.stubEnv('NEXT_PUBLIC_APP_URL', 'https://example.test');
+    vi.mocked(sharingSitemapPaths).mockResolvedValueOnce([]);
+    const urls = (await sitemap()).map((e) => e.url.replace('https://example.test', ''));
+    expect(urls).not.toContain('/explore');
+    expect(urls).toEqual(
+      expect.arrayContaining(['/bank', '/bank/artists/kraftwerk', '/synths/model-d', '/synths/sub-37'])
+    );
   });
 
   it('falls back to localhost when the app URL is not set', async () => {
