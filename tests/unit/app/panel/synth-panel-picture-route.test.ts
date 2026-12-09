@@ -122,6 +122,15 @@ describe('GET /synths/[id]/panel.png', () => {
     expect(panelPicture).not.toHaveBeenCalled();
   });
 
+  it('compares tags weakly, among several: a held tag without its W/ still matches', async () => {
+    const etag = (await get('model-d')).headers.get('ETag')!;
+    panelPicture.mockClear();
+    const strong = etag.replace(/^W\//, '');
+    const res = await get('model-d', '', { 'If-None-Match': `"other", ${strong}` });
+    expect(res.status).toBe(304);
+    expect(panelPicture).not.toHaveBeenCalled();
+  });
+
   it('is a 404, cached for as long as the failure is remembered, when the panel will not draw', async () => {
     panelPicture.mockResolvedValue(null);
     const res = await get('model-d');

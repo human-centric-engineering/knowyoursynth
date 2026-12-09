@@ -65,9 +65,10 @@ export async function GET(
 
   const etag = pictureKey(def, design, state);
   const headers = { ETag: etag, 'Cache-Control': cacheControl };
-  // A cache may send several tags, or `*`.
-  const held = (request.headers.get('If-None-Match') ?? '').split(',').map((t) => t.trim());
-  if (held.includes(etag) || held.includes('*'))
+  // A cache may send several tags, or `*`. If-None-Match compares weakly: `W/` on either side does not count.
+  const opaque = (tag: string) => tag.trim().replace(/^W\//, '');
+  const held = (request.headers.get('If-None-Match') ?? '').split(',').map(opaque);
+  if (held.includes(opaque(etag)) || held.includes('*'))
     return new Response(null, { status: 304, headers });
 
   const png = await panelPicture(def, design, state);

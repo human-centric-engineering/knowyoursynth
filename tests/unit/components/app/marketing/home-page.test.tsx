@@ -14,18 +14,13 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 
 // Hoisted, so the same fakes survive the module reset before each case.
-const { listSynths, listCatalogue, listServedPatches, panelSvg, waitlistOn, session } = vi.hoisted(
-  () => ({
-    session: vi.fn(),
-    listSynths: vi.fn(),
-    listCatalogue: vi.fn(),
-    listServedPatches: vi.fn(),
-    panelSvg: vi.fn(),
-    waitlistOn: vi.fn(),
-  })
-);
-// whether the viewer is signed in, for the §1 page's waitlist section
-vi.mock('@/lib/auth/utils', () => ({ getServerSession: session }));
+const { listSynths, listCatalogue, listServedPatches, panelSvg, waitlistOn } = vi.hoisted(() => ({
+  listSynths: vi.fn(),
+  listCatalogue: vi.fn(),
+  listServedPatches: vi.fn(),
+  panelSvg: vi.fn(),
+  waitlistOn: vi.fn(),
+}));
 vi.mock('@/lib/app/catalogue/read', () => ({
   listSynths,
   listCatalogue,
@@ -66,7 +61,6 @@ beforeEach(() => {
   vi.clearAllMocks();
   vi.mocked(getCatalogueScope).mockReset().mockResolvedValue({ preview: false });
   waitlistOn.mockReturnValue(true);
-  session.mockResolvedValue(null);
   // `drawHeroPanel` keeps what it drew for the life of the module: a fresh module per case, so no case sees another's.
   vi.resetModules();
   listSynths.mockResolvedValue([
@@ -281,22 +275,18 @@ describe('home page, try-me (a guest while try-me is on)', () => {
     // and links to no #waitlist the page does not have: not the tutor's, the questions', nor the hero's
     for (const link of screen.queryAllByRole('link'))
       expect(link).not.toHaveAttribute('href', '#waitlist');
+    // nor asks anyone to join one
+    expect(screen.queryByText('What is the waitlist for?')).not.toBeInTheDocument();
+    expect(screen.queryByText(/waitlist/)).not.toBeInTheDocument();
   });
 
   it('serves today’s page when try-me is off or the viewer is signed in', async () => {
     vi.mocked(getCatalogueScope).mockResolvedValue({ preview: false });
-    session.mockResolvedValue({ user: { id: 'u1' } });
     await renderPage();
     expect(screen.getByRole('heading', { name: 'The synths, panel by panel' })).toBeInTheDocument();
     expect(screen.queryByRole('combobox')).not.toBeInTheDocument();
-    expect(screen.queryByRole('heading', { name: 'Join the waitlist' })).not.toBeInTheDocument();
     expect(listCatalogue).not.toHaveBeenCalled();
-  });
-
-  it('carries the waitlist form on today’s page for a guest while try-me is off, where the login page’s link goes', async () => {
-    vi.mocked(getCatalogueScope).mockResolvedValue({ preview: false });
-    await renderPage();
-    expect(screen.getByRole('heading', { name: 'The synths, panel by panel' })).toBeInTheDocument();
+    // the waitlist form, where `joinPath` sends the login page, About and Contact, for every reader
     expect(screen.getByRole('heading', { name: 'Join the waitlist' })).toHaveAttribute(
       'id',
       'waitlist'

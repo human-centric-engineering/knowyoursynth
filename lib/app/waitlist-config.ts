@@ -49,6 +49,6 @@ export const waitlistConfig: WaitlistConfig | null = {
     },
   ],
   // Where the login page sends people while sign-ups are invite-only: the home page's `#waitlist` section (t-405),
-  // which a guest sees whether try-me is on or off.
+  // which shows to everyone while the app has a waitlist.
   joinPath: '/#waitlist',
 };
