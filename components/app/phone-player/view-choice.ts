@@ -18,12 +18,23 @@ export type PhoneViewShown = 'phone' | 'panel' | null;
 
 const listeners = new Set<() => void>();
 
+/**
+ * The choice made on this page where storage would not keep it (blocked or full): the visitor must still reach the
+ * view they chose. `undefined` while storage holds the choice, and once another tab changes storage (that is then the
+ * latest choice).
+ */
+let held: PhoneViewChoice | undefined;
+
 const subscribe = (change: () => void) => {
+  const fromOtherTab = () => {
+    held = undefined;
+    change();
+  };
   listeners.add(change);
-  window.addEventListener('storage', change);
+  window.addEventListener('storage', fromOtherTab);
   return () => {
     listeners.delete(change);
-    window.removeEventListener('storage', change);
+    window.removeEventListener('storage', fromOtherTab);
   };
 };
 
@@ -34,8 +45,13 @@ export const readPhoneViewChoice = (): PhoneViewChoice =>
 /** Keep the choice, and tell every reader on this page (a `storage` event only reaches other tabs). */
 export function writePhoneViewChoice(choice: PhoneViewChoice): void {
   writeStored(STORAGE_KEYS.phoneView, choice);
+  // Held only where the write did not take, so storage stays the record wherever it works.
+  held = readPhoneViewChoice() === choice ? undefined : choice;
   listeners.forEach((l) => l());
 }
+
+/** The choice made on this page if there is one, else the stored one. */
+const currentChoice = (): PhoneViewChoice => (held !== undefined ? held : readPhoneViewChoice());
 
 /** Read nothing on the server: `undefined` until the page has hydrated. */
 const serverSnapshot = (): PhoneViewChoice | undefined => undefined;
@@ -53,7 +69,7 @@ export function usePhoneView(): {
   toPhone: () => void;
 } {
   const phoneSized = useMediaQuery(PHONE_PLAYER_QUERY);
-  const choice = useSyncExternalStore(subscribe, readPhoneViewChoice, serverSnapshot);
+  const choice = useSyncExternalStore(subscribe, currentChoice, serverSnapshot);
   const toPanel = useCallback(() => writePhoneViewChoice('panel'), []);
   const toPhone = useCallback(() => writePhoneViewChoice(null), []);
   const shown: PhoneViewShown =

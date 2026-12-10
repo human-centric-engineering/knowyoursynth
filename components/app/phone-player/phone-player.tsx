@@ -31,7 +31,8 @@ export const PICTURE_MAX_H = 118;
 const noop = () => undefined;
 
 /**
- * The controls the tray shows: a step's own (the controls it sets, in its order, numbered), else the main controls,
+ * The controls the tray shows: a step's own (the controls it sets, in its order, numbered, less a panel mode, which
+ * changes what the panel shows and not the sound), else the main controls,
  * with a Make it yours chip's control at the end while it is chosen, when it is not one of them.
  */
 export function trayCells({
@@ -49,7 +50,7 @@ export function trayCells({
   const byId = controlMap(def);
   if (step)
     return stepIds(step)
-      .filter((id, i, all) => byId[id] && all.indexOf(id) === i)
+      .filter((id, i, all) => byId[id] && !byId[id].ui && all.indexOf(id) === i)
       .map((id, i) => ({ id, n: i + 1 }));
   const cells: TrayCell[] = main.filter((id) => byId[id]).map((id) => ({ id }));
   if (chosen && byId[chosen] && !main.includes(chosen)) cells.push({ id: chosen, own: true });
@@ -215,9 +216,10 @@ export function PhonePlayer({
   const k = lesson?.step ?? null;
   const step =
     lesson && k != null ? (k === START_STEP ? lesson.start : (lesson.steps[k] ?? null)) : null;
-  // Main controls, while a step is chosen: the tray goes back to them, the step stays. Kept for that step only.
-  const [mainAt, setMainAt] = useState<number | null>(null);
-  const following = step != null && mainAt !== k;
+  // Main controls, while a step is chosen: the tray goes back to them, the step stays. Kept for that step only (the
+  // step itself, so a step chosen from the Lesson sheet or the tutor, or another sound's at the same number, is followed).
+  const [mainAt, setMainAt] = useState<PresetStep | null>(null);
+  const following = step != null && mainAt !== step;
   // A Make it yours chip chosen, kept for the moves it was chosen from: another patch clears it.
   const [chosen, setChosen] = useState<{ id: string; of: readonly PresetTweak[] } | null>(null);
   const chosenId = chosen && chosen.of === tweaks ? chosen.id : null;
@@ -239,11 +241,16 @@ export function PhonePlayer({
           : 'Main controls'}
       </p>
       <span className="flex shrink-0 items-center gap-1.5">
-        {following && (
-          <button type="button" className="kys-phone-btn" onClick={() => setMainAt(k)}>
-            Main controls
-          </button>
-        )}
+        {step &&
+          (following ? (
+            <button type="button" className="kys-phone-btn" onClick={() => setMainAt(step)}>
+              Main controls
+            </button>
+          ) : (
+            <button type="button" className="kys-phone-btn" onClick={() => setMainAt(null)}>
+              Step controls
+            </button>
+          ))}
         <button
           type="button"
           className="kys-phone-btn"

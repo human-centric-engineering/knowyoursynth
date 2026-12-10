@@ -277,7 +277,7 @@ describe('the lesson and Make it yours', () => {
     expect(cells().some((c) => c.hasAttribute('data-lit'))).toBe(true);
   });
 
-  it('follows the step: the tray shows what the step sets, numbered, until Main controls', () => {
+  it('follows the step: the tray shows what the step sets, numbered, until Main controls, and back', () => {
     phone();
     page();
     // A lesson starts from the bar's Lesson sheet, as it does below `lg` on the full panel.
@@ -305,5 +305,9 @@ describe('the lesson and Make it yours', () => {
     fireEvent.click(within(tray()).getByRole('button', { name: 'Main controls' }));
     expect(tray().textContent).not.toContain('what it sets');
     expect(within(tray()).getAllByRole('listitem')).toHaveLength(def.mainControls?.length ?? 0);
+    // and back to the step's own
+    fireEvent.click(within(tray()).getByRole('button', { name: 'Step controls' }));
+    expect(tray().textContent).toContain('Step 1 · what it sets');
+    expect(within(tray()).getAllByRole('listitem')).toHaveLength(2);
   });
 });

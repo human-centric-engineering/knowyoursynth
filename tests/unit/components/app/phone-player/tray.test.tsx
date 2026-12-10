@@ -70,7 +70,11 @@ describe('a knob in the tray', () => {
     expect(onChange).not.toHaveBeenCalled();
 
     fireEvent.pointerDown(knob, at(100, 100));
+    // The move that reads it as a turn starts the turn there: the knob does not jump by it.
     fireEvent.pointerMove(knob, at(140, 102));
+    const first = onChange.mock.calls.at(-1);
+    if (first) expect(Number(first[1])).toBeCloseTo(Number(modelD.init['filter.cutoff']), 5);
+    fireEvent.pointerMove(knob, at(180, 102));
     expect(onChange).toHaveBeenCalled();
     const [id, v] = onChange.mock.calls.at(-1)!;
     expect(id).toBe('filter.cutoff');
@@ -136,6 +140,14 @@ describe('switches in the tray', () => {
     }
   });
 
+  it('lists a hidden option only while it is the value', () => {
+    const c = first((x) => x.kind === 'enum' && x.options.some((o) => o.hide));
+    if (!c || c.kind !== 'enum') throw new Error('no switch with a hidden option');
+    const hidden = c.options.find((o) => o.hide)!;
+    expect(segmentOptions(c).some((o) => o.v === hidden.v)).toBe(false);
+    expect(segmentOptions(c, hidden.v).some((o) => o.v === hidden.v)).toBe(true);
+  });
+
   it('draws a select of more than four positions as a dropdown', () => {
     const c = first(
       (x) =>
@@ -185,6 +197,21 @@ describe('trayCells', () => {
       { id: 'filter.emphasis', n: 1 },
       { id: 'filter.cutoff', n: 2 },
     ]);
+  });
+
+  it('leaves out a panel mode a step sets', () => {
+    const mode = modelD.controls.find((c) => c.id !== 'filter.cutoff')!;
+    const def = {
+      ...modelD,
+      controls: modelD.controls.map((c): Control => (c === mode ? { ...c, ui: true } : c)),
+    };
+    const cells = trayCells({
+      def,
+      main,
+      chosen: null,
+      step: { title: 'Mode', module: 'filter', why: '', set: { [mode.id]: 1, 'filter.cutoff': 2 } },
+    });
+    expect(cells).toEqual([{ id: 'filter.cutoff', n: 1 }]);
   });
 });
 

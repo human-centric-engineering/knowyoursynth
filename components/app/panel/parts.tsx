@@ -1950,7 +1950,9 @@ function useKnobDrag(
         moved: false,
         turning: !tray,
       };
-      focusStore.set({ kind: 'control', id: c.id, x: e.clientX, y: e.clientY, tip: false });
+      // In the tray the press may yet be a scroll: the control is focused once it is a turn, or on a tap.
+      if (!tray)
+        focusStore.set({ kind: 'control', id: c.id, x: e.clientX, y: e.clientY, tip: false });
     },
     onPointerMove: (e) => {
       const d = drag.current;
@@ -1966,7 +1968,10 @@ function useKnobDrag(
         }
         d.turning = true;
         d.moved = true;
+        // The turn starts where it was read as one, so the knob does not jump by the slop.
+        d.x = e.clientX;
         e.currentTarget.setPointerCapture(e.pointerId);
+        focusStore.set({ kind: 'control', id: c.id, x: e.clientX, y: e.clientY, tip: false });
       }
       const delta = tray ? e.clientX - d.x : d.y - e.clientY + (e.clientX - d.x);
       if (Math.abs(delta) > 3) d.moved = true;
@@ -1981,6 +1986,8 @@ function useKnobDrag(
     onPointerUp: (e) => {
       const d = drag.current;
       drag.current = null;
+      if (d && tray && !d.turning)
+        focusStore.set({ kind: 'control', id: c.id, x: e.clientX, y: e.clientY, tip: false });
       if (d && !d.moved && c.kind === 'enum') {
         const i = (optionIndex(c, value) + 1) % c.options.length;
         onChange(c.id, c.options[i].v);

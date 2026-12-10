@@ -57,6 +57,19 @@ describe('usePhoneView', () => {
     expect(result.current.shown).toBe('phone');
   });
 
+  it('still reaches the full panel where storage cannot be written', () => {
+    windowIs(true);
+    writePhoneViewChoice(null);
+    vi.spyOn(window.localStorage, 'setItem').mockImplementation(() => {
+      throw new Error('QuotaExceededError');
+    });
+    const { result } = renderHook(() => usePhoneView());
+    expect(result.current.shown).toBe('phone');
+    act(() => result.current.toPanel());
+    expect(result.current.shown).toBe('panel');
+    expect(window.localStorage.getItem(STORAGE_KEYS.phoneView)).not.toContain('panel');
+  });
+
   it('shows the panel on a bigger window whatever was chosen', () => {
     windowIs(false);
     writePhoneViewChoice(null);

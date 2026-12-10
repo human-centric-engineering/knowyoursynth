@@ -42,8 +42,14 @@ export function trayKind(c: Control): TrayKind {
   return 'range';
 }
 
-/** A switch's positions as segments: Off | On for a bool, each shown option by its label for the rest. */
-export function segmentOptions(c: Control): { v: OptionValue | boolean; label: string }[] {
+/**
+ * A switch's positions as segments: Off | On for a bool, each shown option by its label for the rest, and a hidden
+ * option too while it is the value (`current`), so the tray never shows another option as chosen.
+ */
+export function segmentOptions(
+  c: Control,
+  current?: ControlValue
+): { v: OptionValue | boolean; label: string }[] {
   if (c.kind === 'bool')
     return [
       { v: false, label: 'Off' },
@@ -51,7 +57,7 @@ export function segmentOptions(c: Control): { v: OptionValue | boolean; label: s
     ];
   if (c.kind === 'enum')
     return c.options
-      .filter((o) => !o.hide)
+      .filter((o) => !o.hide || o.v === current)
       .map((o) => ({ v: o.v, label: (o.label || formatValue(c, o.v)).replace(/\n/g, ' ') }));
   return [];
 }
@@ -104,7 +110,7 @@ function ControlDrawing({
   }
   const name = displayName(def, c);
   if (kind === 'segments') {
-    const opts = segmentOptions(c);
+    const opts = segmentOptions(c, value);
     return (
       <div role="radiogroup" aria-label={name} className="kys-tray-segments">
         {opts.map((o) => (
@@ -122,7 +128,7 @@ function ControlDrawing({
     );
   }
   if (kind === 'dropdown') {
-    const opts = segmentOptions(c);
+    const opts = segmentOptions(c, value);
     const at = opts.findIndex((o) => o.v === value);
     return (
       <select

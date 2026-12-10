@@ -1099,6 +1099,8 @@ function Synth({
   const seqDocked = !small && seqOpen;
   // The sequencer's rack under the panel, from `lg` up while it is open.
   const rackRef = useRef<HTMLDivElement>(null);
+  // The dock's effects re-run on `phoneView.shown` too: the panel (and its dock) mounts when the phone player gives
+  // way to it, which can be a render after `small` changed.
   useEffect(() => {
     const root = rootRef.current;
     const dock = dockRef.current;
@@ -1144,7 +1146,7 @@ function Synth({
       ro.disconnect();
       document.removeEventListener('fullscreenchange', measure);
     };
-  }, [small, scrollerRef, seqDocked]);
+  }, [small, scrollerRef, seqDocked, phoneView.shown]);
 
   // The Sound Design tab lifts as the pointer comes near the dock (`stripNear`), inviting a press: not while the panel
   // is being worked (a drag, or a press or wheel on it within `PANEL_QUIET_MS`), so a turn of a knob at the panel's
@@ -1190,7 +1192,7 @@ function Synth({
       document.documentElement.removeEventListener('pointerleave', onLeave);
       dock.removeAttribute('data-near');
     };
-  }, [small, scrollerRef]);
+  }, [small, scrollerRef, phoneView.shown]);
 
   // The video feel: with the pointer at rest, the player's secondary controls fade until it moves again. Not while
   // the sounds are open. Set on the element, not in state, so resting and waking do not render the page.
@@ -1846,7 +1848,7 @@ function Synth({
       ro.disconnect();
       root.style.removeProperty('--kys-strip-h');
     };
-  }, [small, seqDocked, hovers]);
+  }, [small, seqDocked, hovers, phoneView.shown]);
 
   const seqShown = small ? sheet === 'sequencer' : seqOpen;
   // The riff plays through the sequencer (t-234), so the sequencer playing is the page playing; so is a start waiting
@@ -4262,7 +4264,11 @@ function Synth({
         </div>
       )}
       {phoneView.shown === null && <PhonePlayerSkeleton name={def.name} />}
-      {phoneView.shown === 'phone' && (
+      {/* A family member with no model, chosen in the picker: its notice in place of the player, as on the panel. */}
+      {phoneView.shown === 'phone' && blankMember && (
+        <UnmodelledMember member={blankMember} backName={synthDef.name} onBack={hideBlank} />
+      )}
+      {phoneView.shown === 'phone' && !blankMember && (
         <PhonePlayer
           def={def}
           values={drawnValues}
