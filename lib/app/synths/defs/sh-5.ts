@@ -672,6 +672,7 @@ const sh5: SynthDef & { version: number } = {
   year: 1976,
   heritage:
     'Roland’s 1976 flagship monosynth: two VCOs, a ring modulator and a band-pass filter beside the main filter',
+  mainControls: ['vcf.cutoff', 'vcf.res', 'vcf.mod', 'ar.release', 'lfo2.rate', 'vco.sync'],
   summary:
     'Two VCOs, a ring modulator, noise and an outside input, each sent by its own switch through a multimode VCF, a separate band-pass filter, both, or straight to the VCA. Two LFOs, sample and hold with lag, an AR, an ADSR and a fixed envelope, HOLD, tremolo and stereo panning.',
   view: { w: FX(1778), h: FY(748) },

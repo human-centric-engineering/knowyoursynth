@@ -1299,6 +1299,7 @@ const deckardsDream: SynthDef & { version: number } = {
   maker: 'Black Corporation',
   year: 2020,
   heritage: 'Black Corporation’s CS-80-inspired module, MK2 2020',
+  mainControls: ['ch1.lpf', 'ch1.resL', 'ch1.al', 'ch1.fd', 'ch1.d', 'mix.mix'],
   summary:
     'Eight analogue voices without a keyboard, each playing two layers at once: a VCO giving square, sawtooth and sine, noise, a high-pass then a low-pass filter moved by the IL-AL-A-D-R envelope, and a VCA, the sine skipping the filters. MIX crossfades the layers. Velocity, a sub oscillator, keyboard control, portamento or glissando and a master sustain act on both.',
   view: { w: VIEW_W, h: VIEW_H },

@@ -690,6 +690,14 @@ const ms5: SynthDef & { version: number } = {
   year: 2024,
   heritage:
     'Behringer’s reproduction of the Roland SH-5 circuit, with MIDI, USB and a smaller keyboard',
+  mainControls: [
+    'vcf.cutoff',
+    'vcf.res',
+    'adsr.decay',
+    'vco2.pitch',
+    'vco.sync',
+    'mixer.vco2_dest',
+  ],
   summary:
     'Two VCOs, a ring modulator, noise and an outside input, each sent by its own switch through a multimode VCF, a separate band-pass filter, both, or straight to the VCA. Two LFOs, sample and hold with lag, an AR, an ADSR and a fixed envelope, HOLD, tremolo and stereo panning.',
   view: { w: FX(1446), h: FY(440) },

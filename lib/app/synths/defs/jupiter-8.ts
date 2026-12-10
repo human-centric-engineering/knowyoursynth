@@ -1889,6 +1889,7 @@ const jupiter8: SynthDef & { version: number } = {
   maker: 'Roland',
   year: 1981,
   heritage: 'Roland’s flagship polysynth, 1981–85',
+  mainControls: ['vcf.cutoff', 'vcf.res', 'vcf.env', 'env1.decay', 'env2.release', 'vco1.xmod'],
   summary:
     'Eight analogue voices, each with two VCOs (cross mod, sync) → a gentle high-pass filter → a resonant 12 or 24 dB low-pass filter → VCA, with two ADSR envelopes that follow the keyboard. One LFO with delay, a performance LFO for vibrato, polyphonic portamento, solo and unison modes and an arpeggiator.',
   view: { w: VIEW_W, h: VIEW_H },

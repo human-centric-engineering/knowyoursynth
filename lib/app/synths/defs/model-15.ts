@@ -1768,6 +1768,7 @@ const model15: SynthDef & { version: number } = {
   year: 2022,
   heritage:
     'Built on Moog modular circuits, with the layout and features of the 2018 Moog Grandmother',
+  mainControls: ['vcf.cutoff', 'vcf.res', 'env.decay', 'lfo.rate', 'osc2.freq', 'glide'],
   summary:
     'A semi-modular mono synth: two oscillators with sync and a sub-oscillator, white or pink noise, a 24 dB ladder filter, one ADSR envelope, an LFO that reaches audio rates, a spring reverb, an arpeggiator, and 48 patch points that change the internal wiring without needing any cables to play.',
   view: { w: (1173 - OX) * K, h: (745 - OY) * K },

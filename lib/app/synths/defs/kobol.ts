@@ -1037,6 +1037,7 @@ const kobol: SynthDef & { version: number } = {
   maker: 'Behringer',
   year: 2023,
   heritage: 'Modelled on the 1979 RSF Kobol Expander, from France',
+  mainControls: ['vcf.freq', 'vcf.res', 'vcf.env', 'ads2.decay', 'vco1.wave', 'lfo.rate'],
   summary:
     'Two VCOs whose WAVEFORM knobs morph from triangle to pulse, each with its own VCA, into a 24 dB low-pass filter and an output VCA. Two ADS envelopes, an LFO, noise, a voltage processor and a CV input for almost every knob.',
   view: { w: 2000, h: 625 },

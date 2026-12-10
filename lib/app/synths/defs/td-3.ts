@@ -847,6 +847,14 @@ const td3: SynthDef & { version: number } = {
   maker: 'Behringer',
   year: 2019,
   heritage: 'Modelled on the 1981 Roland TB-303 Bass Line',
+  mainControls: [
+    'filter.cutoff',
+    'filter.res',
+    'filter.envMod',
+    'env.decay',
+    'osc.wave',
+    'dist.drive',
+  ],
   summary:
     'One sawtooth or square oscillator → a resonant low-pass filter → a VCA → distortion, with a single decay envelope, accent and slide, played by a 16-step sequencer.',
   view: { w: 2176, h: 1150 },

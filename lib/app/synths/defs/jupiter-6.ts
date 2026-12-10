@@ -1775,6 +1775,7 @@ const jupiter6: SynthDef & { version: number } = {
   year: 1983,
   heritage:
     'Roland’s 1983 six-voice successor to the Jupiter-8, and one of the first synths with MIDI',
+  mainControls: ['vcf.freq', 'vcf.res', 'vcf.env', 'vcomod.env', 'lfo.rate', 'vco2.range'],
   summary:
     'Six analogue voices, each with two VCOs (combinable waveforms, cross mod, sync either way) → a low-pass, high-pass or band-pass VCF → VCA, with two ADSRs that follow the keys. LFO-1 with delay, a performance LFO-2, unison with detune, glide and an arpeggiator.',
   view: { w: 4265, h: VIEW_H },

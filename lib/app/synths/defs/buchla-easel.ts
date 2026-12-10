@@ -1890,6 +1890,7 @@ const buchlaEasel: SynthDef & { version: number } = {
   maker: 'Buchla',
   year: 1973,
   heritage: 'Don Buchla’s portable West Coast instrument, here as the 208C and 218e reissue',
+  mainControls: ['mosc.freq', 'mosc.index', 'cosc.timbre', 'env.attack', 'env.decay', 'lpg1.level'],
   summary:
     'A West Coast synthesizer: no conventional filter, but a complex oscillator that adds harmonics by wavefolding, a modulation oscillator for FM and AM, and two vactrol lowpass gates that shape loudness and tone together. A pulser, a five-stage sequencer, an envelope and a random source are patched in with colour-coded banana cords. The 218e touch keyboard adds portamento, an arpeggiator and four preset voltages.',
   view: { w: 2250, h: 1225 },

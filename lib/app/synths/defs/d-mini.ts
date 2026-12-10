@@ -838,6 +838,14 @@ const dMini: SynthDef & { version: number } = {
   maker: 'Behringer',
   year: 2026,
   heritage: 'A pocket Minimoog Model D voice, with three-note paraphony and a sequencer',
+  mainControls: [
+    'filter.cutoff',
+    'filter.emphasis',
+    'filter.contour',
+    'contour.decay',
+    'osc.detune',
+    'mod.depth',
+  ],
   summary:
     'Three VCOs on one waveform, with noise, into a 24 dB low-pass filter and an amplifier, all shaped by one contour. MODE plays the VCOs as three notes, stacked on one, or through a ring modulator; an LFO with four waves moves pitch and cutoff.',
   view: { w: 2000, h: 1050 },

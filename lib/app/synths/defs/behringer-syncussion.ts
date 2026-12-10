@@ -233,6 +233,14 @@ const behringerSyncussion: SynthDef & { version: number } = {
   maker: 'Behringer',
   year: 2024,
   heritage: 'Based on the 1979 Pearl Syncussion SY-1',
+  mainControls: [
+    'ch1.tune',
+    'ch1.decay',
+    'ch1.sweepSpeed',
+    'ch1.sweepRange',
+    'ch2.tune',
+    'ch2.decay',
+  ],
   summary:
     'Two identical channels, each two oscillators (alone, mixed, frequency-modulated or with noise) → a pitch sweep, an LFO and a sample and hold on pitch → a low-pass filter swept by the decay → a VCA, each with its own output, struck from pads, triggers or MIDI.',
   view: { w: 1950, h: 620 },

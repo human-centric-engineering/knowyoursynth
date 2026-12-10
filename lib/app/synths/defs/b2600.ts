@@ -2759,6 +2759,7 @@ const b2600: SynthDef & { version: number } = {
   maker: 'Behringer',
   year: 2020,
   heritage: 'A copy of the 1971 ARP 2600 semi-modular',
+  mainControls: ['vcf.freq', 'vcf.res', 'vcf.adsr', 'adsr.a', 'adsr.d', 'vco2.freq'],
   summary:
     'Three VCOs, noise and a ring modulator feed a 24 dB filter through their own sliders; the filter and VCA run side by side into a mixer and spring reverb. Everything is pre-wired, and 60-odd jacks let you break any connection.',
   view: { w: 2000, h: 1480 },

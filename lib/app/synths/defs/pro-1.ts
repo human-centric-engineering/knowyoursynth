@@ -1004,6 +1004,14 @@ const pro1: SynthDef & { version: number } = {
   maker: 'Behringer',
   year: 2019,
   heritage: 'Modelled on the 1981 Sequential Circuits Pro-One',
+  mainControls: [
+    'filter.cutoff',
+    'filter.res',
+    'fenv.decay',
+    'mod.lfoAmt',
+    'oscB.freq',
+    'lfo.rate',
+  ],
   summary:
     'Two oscillators and noise feed a mixer, a 24 dB low-pass filter and the amplifier, each with its own ADSR. A switch-based modulation matrix sends the filter envelope, Oscillator B and the LFO to pitch, pulse width and cutoff, directly or under the mod wheel.',
   view: { w: 2156, h: 650 },

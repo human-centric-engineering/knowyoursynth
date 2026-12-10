@@ -1272,6 +1272,7 @@ const jupiter4: SynthDef & { version: number } = {
   maker: 'Roland',
   year: 1978,
   heritage: 'Roland’s first self-contained polyphonic synthesizer, with microprocessor memory',
+  mainControls: ['vcf.cutoff', 'vcf.res', 'vco.waveform', 'vco.lfoMod', 'kbd.portamento', 'ens.on'],
   summary:
     'Four voices, each one VCO with a sub-octave square and noise → a high-pass filter → a resonant low-pass VCF → VCA, with an ADSR each for the filter and the VCA. One LFO with delay, a trigger generator that clocks the arpeggio and a random filter sample-and-hold, four key-assignment modes, portamento and a stereo ensemble.',
   view: { w: 1680, h: 620 },

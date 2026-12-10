@@ -1594,6 +1594,7 @@ const microfreak: SynthDef & { version: number } = {
   year: 2019,
   heritage:
     'An original Arturia design, with seven oscillator models from Mutable Instruments’ Plaits',
+  mainControls: ['vcf.cutoff', 'vcf.resonance', 'osc.wave', 'osc.timbre', 'osc.shape', 'lfo.rate'],
   summary:
     'A hybrid synth: one digital oscillator running one of twelve models, through an analog 12 dB filter and amplifier, monophonic or four-voice paraphonic. An envelope, a cycling envelope and an LFO reach the sound through a 5 × 7 modulation matrix, with Press and the key as sources too; an arpeggiator plays the touch keyboard.',
   view: { w: (RIGHT - OX) * K, h: (BOTTOM - OY) * K },

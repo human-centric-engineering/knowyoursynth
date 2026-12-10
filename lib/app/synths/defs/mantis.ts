@@ -1783,6 +1783,7 @@ const mantis: SynthDef & { version: number } = {
   year: 2023,
   heritage:
     'Chris Huggett’s last design, finished by Paul Whittington: a Wasp-style engine with an OSCar-style dual filter',
+  mainControls: ['vcf.cutoff', 'vcf.res', 'env2.decay', 'lfo1.rate', 'osc1.shape', 'osc2.semitone'],
   summary:
     'A four-voice hybrid synth with 37 keys: two mathematically generated oscillators per voice (sine, triangle, saw, pulse, organ or wavetable) with a sub and a detuned density copy, noise and ring modulation through three balance knobs, a dual filter with eight types including Wide Band and Wide Notch, two envelopes, two LFOs, six mod routes, an arpeggiator, a joystick, and chorus and reverb.',
   view: { w: (2880 - OX) * K, h: (2150 - OY) * K },

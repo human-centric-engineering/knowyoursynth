@@ -2328,6 +2328,7 @@ const solar42n: SynthDef & { version: number } = {
   year: 2025,
   heritage:
     'The third SOLAR 42, after the 2023 original and the 42F; successor to the Elta SOLAR 50',
+  mainControls: ['vcf.lfreq', 'vcf.lres', 'vcf.lmod', 'ea.d', 'kb.glide', 'fx.x'],
   summary:
     'An analogue microtonal drone machine with eight voices: four classic drones of five tuned saws, two Papa Srapa noise-and-square voices and two AS3340 VCOs on a touch keyboard, through a ten-channel stereo mixer, a dual 12 dB Polivoks filter with distortion after it and two cartridge effects, with LFOs, a 5-step sequencer, a joystick and a contact-mic preamp to patch.',
   view: { w: 1196 * K, h: 768 * K },

@@ -1008,6 +1008,7 @@ const pro800: SynthDef & { version: number } = {
   maker: 'Behringer',
   year: 2023,
   heritage: 'Based on the 1982 Sequential Circuits Prophet-600',
+  mainControls: ['vcf.cutoff', 'vcf.res', 'fenv.decay', 'aenv.release', 'lfo.rate', 'osc2.fine'],
   summary:
     'Eight analogue voices, each with two oscillators (sawtooth, triangle and pulse, mixable; A syncs to B) and noise → 24 dB low-pass filter → VCA, with a filter and an amplifier envelope. Poly-Mod sends the filter envelope and OSC B to OSC A’s pitch and the filter; one LFO, glide, unison and an arpeggiator.',
   view: { w: 2084, h: 652 },

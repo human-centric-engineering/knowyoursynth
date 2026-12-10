@@ -1400,6 +1400,7 @@ const deepmind12d: SynthDef & { version: number } = {
   year: 2017,
   heritage:
     'A twelve-voice analogue poly in the Roland Juno tradition, with a modulation matrix and effects',
+  mainControls: ['vcf.freq', 'vcf.res', 'vcf.env', 'vcfEnv.decay', 'vcaEnv.decay', 'voice.detune'],
   summary:
     'Twelve analogue voices, each with two oscillators and noise → 2- or 4-pole low-pass filter → VCA, then a common high-pass filter on the mix and a four-slot digital effects engine. Three envelopes, two LFOs per voice, unison and an arpeggiator.',
   view: { w: X(1107), h: Y(847) },

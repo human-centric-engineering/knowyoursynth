@@ -881,6 +881,7 @@ const waspDeluxe: SynthDef & { version: number } = {
   maker: 'Behringer',
   year: 2020,
   heritage: 'Based on the EDP Wasp Deluxe, from Oxford in the late 1970s',
+  mainControls: ['vcf.freq', 'vcf.q', 'vcf.envAmt', 'vca.decay', 'vcf.mode', 'ctrl.freq'],
   summary:
     'A mono synth with two digital oscillators, each sawtooth, square or ENH in five octave ranges, into one multimode filter (low-pass, band-pass, notch, high-pass) and a VCA. A control oscillator with six shapes, a VCA envelope and a control envelope for the filter that can both repeat, and an EXT input that feeds the output back in when nothing is patched.',
   view: { w: 1512, h: 537 },

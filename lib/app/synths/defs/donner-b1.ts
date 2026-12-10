@@ -770,6 +770,7 @@ const donnerB1: SynthDef & { version: number } = {
   maker: 'Donner',
   year: 2022,
   heritage: 'A TB-303-style bass synth with its own sequencer, keyboard and effects',
+  mainControls: ['vcf.cutoff', 'vcf.resonance', 'env.decay', 'vco.wave', 'vco.pitch', 'dly.time'],
   summary:
     'One sawtooth or square oscillator → a resonant low-pass filter → a VCA → saturation → delay, with a single decay envelope and accent, played from 26 touch keys or a 16-step sequencer.',
   view: { w: X(1495), h: Y(665) },

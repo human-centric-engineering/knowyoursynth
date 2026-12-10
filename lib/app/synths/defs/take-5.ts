@@ -1585,6 +1585,14 @@ const take5: SynthDef & { version: number } = {
   maker: 'Sequential',
   year: 2021,
   heritage: 'A compact sibling of the 2020 Prophet-5 Rev4',
+  mainControls: [
+    'vcf.cutoff',
+    'vcf.resonance',
+    'env1.amount',
+    'env1.decay',
+    'osc1.shape',
+    'drive.amount',
+  ],
   summary:
     'Five analogue voices, each two oscillators morphing sine → saw → pulse (with sync and FM), a sub-oscillator and pink or white noise → a resonant low-pass filter with drive → the VCA, with two envelopes and two LFOs. The voices go through overdrive, one of eleven effects and a reverb; an arpeggiator and a sequencer play them.',
   view: { w: X(2490), h: Y(1062) },

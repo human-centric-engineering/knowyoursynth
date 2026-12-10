@@ -362,6 +362,14 @@ const dfam: SynthDef & { version: number } = {
   maker: 'Moog Music',
   year: 2017,
   heritage: 'An original Moog design, of the Mother-32 family',
+  mainControls: [
+    'vcf.cutoff',
+    'vcfmod.amt',
+    'vca_eg.decay',
+    'vco_eg.decay',
+    'vco2.fm_amt',
+    'vco2.freq',
+  ],
   summary:
     'A semi-modular analogue percussion synth: two VCOs (triangle or square, with hard sync and linear FM) and white noise into a Moog ladder filter, low- or high-pass, and a VCA, each moved by its own decay envelope. An 8-step sequencer sets each step’s pitch and velocity, clocked from 10 to 10,000 BPM, with a 24-jack patchbay.',
   view: { w: (RIGHT - OX) * K + 2 * CHEEK, h: (BOTTOM - OY) * K },

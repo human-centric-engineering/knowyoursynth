@@ -86,6 +86,14 @@ const system35: SynthDef & { version: number } = {
   maker: 'Behringer',
   year: 2022,
   heritage: 'Based on the 1973 Moog System 35 modular',
+  mainControls: [
+    'm921.frequency',
+    'm902_1.fixed_cv',
+    'm911_1.t1',
+    'm911_1.t2',
+    'm911_1.esus',
+    'm911_1.t3',
+  ],
   summary:
     'Twenty-five 900-series modules with nothing wired between them: two 921A drivers with four 921B oscillators, a 921, the 904A, 904B, 914 and 923 filters, the 992 and two CP3A-O control switchers, two CP3A-M mixers, three 911 envelopes and three 902 amplifiers. Every sound starts with a cable.',
   view: { w: 2000, h: 800 },

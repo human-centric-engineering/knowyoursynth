@@ -1580,6 +1580,14 @@ const behringerOdyssey: SynthDef & { version: number } = {
   maker: 'Behringer',
   year: 2019,
   heritage: 'A copy of the 1972 ARP Odyssey, with all three of its filters',
+  mainControls: [
+    'vcf.freq',
+    'vcf.resonance',
+    'adsr.decay',
+    'vco2.coarse',
+    'vco2.sync',
+    'mixer.vco1',
+  ],
   summary:
     'Two VCOs (sawtooth and pulse, with sync), noise or a ring modulator into a resonant low-pass switchable between the ARP Odyssey’s three filters, a high-pass, drive and the VCA. An ADSR and an AR, a sample and hold fed by its own mixer, and duophonic playing: VCO-1 takes the lowest key, VCO-2 the highest.',
   view: { w: X(1489), h: Y(626) },

@@ -1062,6 +1062,14 @@ const modelD: SynthDef & { version: number } = {
   maker: 'Behringer',
   year: 2018,
   heritage: 'Modelled on the 1970 Minimoog Model D',
+  mainControls: [
+    'filter.cutoff',
+    'filter.emphasis',
+    'filter.contour',
+    'fenv.decay',
+    'aenv.decay',
+    'ctl.glide',
+  ],
   summary:
     'Three oscillators and noise feed a mixer, then the 24 dB ladder filter and the amplifier. Two envelopes shape filter and loudness; one mod bus adds vibrato, sweeps and FM.',
   view: { w: 2000, h: 716 },

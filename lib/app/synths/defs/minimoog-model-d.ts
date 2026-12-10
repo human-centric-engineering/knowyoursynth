@@ -1037,6 +1037,14 @@ const minimoogModelD: SynthDef & { version: number } = {
   maker: 'Moog',
   year: 2016,
   heritage: 'Moog’s reissue of its 1970 Minimoog Model D, on the original sound engine',
+  mainControls: [
+    'filter.cutoff',
+    'filter.emphasis',
+    'filter.contour',
+    'fenv.decay',
+    'aenv.decay',
+    'ctl.glide',
+  ],
   summary:
     'Three oscillators and noise feed a mixer, then the 24 dB ladder filter and the amplifier. Two contours shape filter and loudness; the mod wheel brings in one modulation mix for vibrato, sweeps and FM.',
   view: { w: 2000, h: 716 },

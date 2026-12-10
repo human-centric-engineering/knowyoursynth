@@ -2006,6 +2006,14 @@ const crema: SynthDef & { version: number } = {
   maker: 'Waldorf',
   year: 2026,
   heritage: 'Built on the Waldorf Streichfett string synthesiser, the Protein’s sister',
+  mainControls: [
+    'lines.shape',
+    'tex.type',
+    'tex.variation',
+    'tex.depth',
+    'ens.amount',
+    'fx2.decay',
+  ],
   summary:
     'A compact digital pad synth with two engines on every note. Texture plays one of 24 types (the Streichfett string machine, 17 wavetables or six four-operator FM types) through the Streichfett ensemble; Lines is a polyphonic virtual analogue from the Streichfett’s solo section. Both share an effect, a shimmer and a reverb, layered or split.',
   view: { w: RIGHT - OX, h: BOTTOM - OY },

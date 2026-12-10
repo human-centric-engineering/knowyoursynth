@@ -132,6 +132,13 @@ export interface SynthDef {
    */
   defaultPatch?: DefaultPatch;
   /**
+   * Four to six control ids, in order: the main controls the phone player shows for this synth (`f-phone-player`,
+   * `.context/app/phone-player.md`). Optional in the type, required in practice: `main-controls.test.ts` fails a
+   * definition without one, and holds every list to the rules (real controls, no repeats, no `ui` control, and the
+   * control that sets the filter's cutoff with the Default patch on the panel, where one does).
+   */
+  mainControls?: string[];
+  /**
    * Panel values → engine parameters. Must be pure, and must keep "nothing" a
    * real `0` / `false` / absent (a level knob at 0 gives `level: 0`, not
    * `0.0001`), or the sound map cannot tell a control that is off from one that

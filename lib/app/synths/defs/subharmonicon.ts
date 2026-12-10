@@ -1016,6 +1016,14 @@ const subharmonicon: SynthDef & { version: number } = {
   year: 2020,
   heritage:
     'An original Moog design, after Oskar Sala’s Mixtur-Trautonium (its subharmonic oscillators) and Henry Cowell’s Rhythmicon (its whole-number polyrhythms)',
+  mainControls: [
+    'vcf.cutoff',
+    'vcf.resonance',
+    'vcf_eg.amount',
+    'vca_eg.decay',
+    'rhythm1.div',
+    'clock.tempo',
+  ],
   summary:
     'A semi-modular analogue polyrhythmic synth: two VCOs, each with two subharmonic oscillators dividing it by 1 to 16, six levels into a Moog ladder filter and a VCA, each with an attack–decay envelope. Four rhythm generators divide the tempo and step two 4-step sequencers into polyrhythms; QUANTIZE snaps it all to equal or just tunings.',
   view: { w: (1795 - OX) * K + 2 * CHEEK, h: (840 - OY) * K },

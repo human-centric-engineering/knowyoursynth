@@ -1388,6 +1388,14 @@ const emsVcs3: SynthDef & { version: number } = {
   maker: 'EMS',
   year: 1969,
   heritage: 'The original “Putney”, designed by David Cockerell for EMS in London',
+  mainControls: [
+    'vcf.freq',
+    'vcf.response',
+    'env.decay',
+    'env.trapLevel',
+    'osc2.freq',
+    'osc3.freq',
+  ],
   summary:
     'A small studio rather than a keyboard synth: three free-running oscillators, noise, a ring modulator, a filter that doubles as a sine oscillator, a repeating trapezoid envelope with its own amplifier and a spring reverb, all connected by pins in a 16 × 16 matrix and heard through two output amplifiers. A joystick gives two voltages; here the keyboard plays through input channel 1, as an EMS DK1 would.',
   view: { w: 2100, h: 1000 },

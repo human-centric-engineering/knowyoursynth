@@ -1487,6 +1487,7 @@ const neutron: SynthDef & { version: number } = {
   maker: 'Behringer',
   year: 2018,
   heritage: 'An original Behringer design built around two 3340 oscillator chips',
+  mainControls: ['vcf.freq', 'vcf.reso', 'vcf.envDepth', 'env2.d', 'lfo.rate', 'od.drive'],
   summary:
     'Two shape-morphing oscillators and noise feed a 12 dB multimode filter, then overdrive, amplifier and an analogue delay. A 56-point patch bay lets you rewire almost all of it.',
   view: { w: 2100, h: 620 },
