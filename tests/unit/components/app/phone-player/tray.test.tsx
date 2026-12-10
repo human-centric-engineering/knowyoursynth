@@ -187,3 +187,53 @@ describe('trayCells', () => {
     ]);
   });
 });
+
+describe('the tray’s cells', () => {
+  const findIn = (pred: (c: Control) => boolean) => {
+    for (const d of SYNTH_DEFS) {
+      const c = d.controls.find((x) => !x.ui && pred(x));
+      if (c) return { def: d, c };
+    }
+    throw new Error('no such control in the registry');
+  };
+
+  it('sets a select of many positions from its dropdown', () => {
+    const { def, c } = findIn((x) => trayKind(x) === 'dropdown');
+    const onChange = tray(def, [c.id]);
+    const select = screen.getByRole('combobox');
+    const opts = segmentOptions(c);
+    fireEvent.change(select, { target: { value: String(opts.length - 1) } });
+    expect(onChange).toHaveBeenCalledWith(c.id, opts[opts.length - 1].v);
+  });
+
+  it('draws a continuous control the panel draws some other way as a plain slider', () => {
+    const { def, c } = findIn((x) => trayKind(x) === 'range' && x.kind === 'cont');
+    const onChange = tray(def, [c.id]);
+    const range = screen.getByRole('slider');
+    if (c.kind !== 'cont') throw new Error('not continuous');
+    fireEvent.change(range, { target: { value: String(c.max) } });
+    expect(onChange).toHaveBeenCalledWith(c.id, c.max);
+  });
+
+  it('numbers a step’s cells, marks this patch’s own, skips an unknown id, and opens the Inspector from a name', () => {
+    const onInspect = vi.fn();
+    render(
+      <Tray
+        def={modelD}
+        values={modelD.init}
+        target={null}
+        cells={[{ id: 'filter.cutoff', n: 1 }, { id: 'lfo.rate', own: true }, { id: 'no.such' }]}
+        onChange={vi.fn()}
+        onInspect={onInspect}
+        head="Head"
+      />
+    );
+    const cells = screen.getAllByRole('listitem');
+    expect(cells).toHaveLength(2);
+    expect(cells[0].querySelector('.kys-tray-num')?.textContent).toBe('1');
+    expect(cells[1].hasAttribute('data-own')).toBe(true);
+    expect(cells[1].textContent).toContain('This patch’s');
+    fireEvent.click(screen.getByRole('button', { name: 'LFO RATE' }));
+    expect(onInspect).toHaveBeenCalledWith('lfo.rate');
+  });
+});
