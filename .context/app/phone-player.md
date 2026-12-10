@@ -51,7 +51,10 @@ export const PHONE_PLAYER_QUERY = '(max-width: 639px), (max-width: 1023px) and (
   first paint is the full panel, unchanged: no skeleton, no layout shift. A phone's first paint is the skeleton.
   Once the client has read both the query and the stored choice (`kys.phoneView` is also read with an _unknown_
   server snapshot, so neither is guessed), it mounts the chosen view alone and drops the other. The cost is on the
-  phone: the hidden full panel is hydrated once before it is dropped. A phone whose visitor chose the full panel
+  phone: the hidden full panel is hydrated once before it is dropped, and its mount effects run and tear down
+  (resize and fit observers, stored-setting reads). t-408 lists those effects, and any with an effect the visitor
+  would notice (an audio, worklet or MIDI start, a permission prompt, a storage write) is kept out of the hidden
+  shell and mounts only once the view is chosen. A phone whose visitor chose the full panel
   sees the skeleton until the stored choice is read, then the panel: the one swap left, and only for them.
 - Crossing the query (turning the phone, widening the window) swaps the view without a reload. The engine and the
   patch carry on, as they do when the bottom sheets remount at `lg`. A finger held on a key is let go: the swap
@@ -72,7 +75,9 @@ From the top:
 2. **The panel picture.** The faceplate drawn whole at the page's width, at most 118 px tall (a tall panel such as
    the Jupiter-8's three rows is drawn narrower and centred). It is not live: a tap anywhere on it opens the full
    panel. The main controls are ringed in amber on it, so the visitor sees where they are on the real instrument. It
-   is the same `SynthPanel` drawing the picker's thumbnails come from (`panel-thumbnail.ts`).
+   is `SynthPanel` rendered on the client as a static SVG at the patch's values (no handlers), with an amber ring
+   drawn over each main control's reach (`controlReach()`). It is not the picker's thumbnail (`panel-thumbnail.ts`):
+   that is a cached 240 × 100 PNG at `init`, blurry at a phone's full width and with no rings.
 3. **Patch and Play (44 px).** `SoundPicker compact` and `PlayButton`, as the Play deck's bar has them.
    The picker opens the Library sheet.
 4. **The controls tray.** The main controls, three to a row, in the faceplate's own colours (`faceRoles()`, as the
@@ -185,8 +190,8 @@ the card. The Default patch, and a sound of the user's own with no lesson, have 
 **Knobs and faders are the panel's own components** (`Knob` and `Fader` from `components/app/panel/parts.tsx`), each
 drawn alone in an SVG of its own, its view box the control's reach (`controlReach()`), scaled to about 84 px. So a
 Model D knob looks like the Model D's and a Jupiter fader like the Jupiter's, and the drag, the value steps and the
-ghost pointer are the code the panel already runs. Faders are drawn longer than on the panel (the cell's height,
-not the panel's 58 units), since a short fader scaled up stays a short throw: the tray passes the `Fader` a copy of
+ghost pointer are the code the panel already runs, with the one change below for scrolling. Faders are drawn longer
+than on the panel (the cell's height, not the control's `len`: 200 units by default, 58 on the Jupiter-8 and CS-80), since a short fader scaled up stays a short throw: the tray passes the `Fader` a copy of
 the control with `len` set to the cell's length, and takes the view box from `controlReach()` of that copy, so the
 drag's `moved / len` matches the track drawn.
 
@@ -195,6 +200,13 @@ scrolls. The tray fills most of the middle, which scrolls when a step sets more 
 over a cell must scroll, not turn. In the tray a knob is `touch-action: pan-y` and turns by a horizontal drag only
 (right raises); a drag that starts mostly vertical scrolls the page and leaves the knob alone. A fader turns only
 from its cap (the cap `touch-action: none`, the rest of the cell `pan-y`). Segments are taps.
+
+Neither is what the panel's code does today, so t-408 adds a tray mode to it. `useKnobDrag` (in `parts.tsx`) takes
+pointer capture and calls `preventDefault()` on pointerdown, adds the vertical and horizontal moves together, and
+its hit circle is `touch-action: none`. In the tray mode it waits for the first few pixels of movement: mostly
+horizontal, it captures the pointer and turns by the horizontal move alone; mostly vertical, it lets the pointer go
+to the page. The panel's `Fader` has one transparent hit rect over the whole slot and cap; the tray mode gives it a
+hit target over the cap alone and leaves the slot to the page. The panel keeps its own behaviour.
 
 - **Drawn alone, not cut out of the panel.** The first mock cut each control out of the rendered panel: the
   Jupiter-8's faders are so close together that every cut showed its neighbours. Rendering the one control into its
