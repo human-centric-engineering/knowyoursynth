@@ -44,11 +44,15 @@ export const PHONE_PLAYER_QUERY = '(max-width: 639px), (max-width: 1023px) and (
   leave a visitor on the full panel with no way back. It replaces both of the note's wordings, so a small portrait
   tablet (600–639 px) that also matches `PORTRAIT_TABLET_QUERY` sees the bar, not "turn your tablet". Above the
   query the note is unchanged.
-- **The first paint.** `useMediaQuery` is false on the server and while the page hydrates, so read as it is the
-  page would draw the full panel first on every phone and swap a frame later. Instead `SynthPage` reads the query
-  with an _unknown_ server snapshot, and until the client has read it draws a skeleton (the header, an empty tray and
-  the keys' strip) in the player's place, neither view mounted. A phone never builds the full panel it will not
-  show; a desktop sees the skeleton for the hydration frame only.
+- **The first paint is chosen by CSS.** `useMediaQuery` is false on the server and while the page hydrates, so a
+  view chosen in script alone would paint the full panel first on every phone and swap a frame later. So the server
+  HTML holds the full panel as today, inside a wrapper that `PHONE_PLAYER_QUERY` hides in CSS, and beside it a
+  skeleton of the phone player (the header, an empty tray, the keys' strip) that the same query shows. A desktop's
+  first paint is the full panel, unchanged: no skeleton, no layout shift. A phone's first paint is the skeleton.
+  Once the client has read both the query and the stored choice (`kys.phoneView` is also read with an _unknown_
+  server snapshot, so neither is guessed), it mounts the chosen view alone and drops the other. The cost is on the
+  phone: the hidden full panel is hydrated once before it is dropped. A phone whose visitor chose the full panel
+  sees the skeleton until the stored choice is read, then the panel: the one swap left, and only for them.
 - Crossing the query (turning the phone, widening the window) swaps the view without a reload. The engine and the
   patch carry on, as they do when the bottom sheets remount at `lg`. A finger held on a key is let go: the swap
   unmounts one `Keyboard` and mounts the other, and `Keyboard` lets every finger go when it unmounts (its window
@@ -69,7 +73,7 @@ From the top:
    the Jupiter-8's three rows is drawn narrower and centred). It is not live: a tap anywhere on it opens the full
    panel. The main controls are ringed in amber on it, so the visitor sees where they are on the real instrument. It
    is the same `SynthPanel` drawing the picker's thumbnails come from (`panel-thumbnail.ts`).
-3. **Patch and Play (44 px).** `SoundPicker compact` and `PlayButton`, as the Play deck's bar has them below `lg`.
+3. **Patch and Play (44 px).** `SoundPicker compact` and `PlayButton`, as the Play deck's bar has them.
    The picker opens the Library sheet.
 4. **The controls tray.** The main controls, three to a row, in the faceplate's own colours (`faceRoles()`, as the
    Sound Design strip is drawn: the face, its darker shade and the silkscreen ink). Each is the control drawn large
@@ -118,22 +122,23 @@ fixes the drafts by the rules above and by hand where the draft is wrong.
 **Why a list and not a derived pick at run time:** both derivations were measured (next section). The sound map
 picks what moves the sound most, which is tuning and volume, and it is too slow for a phone. The library's
 Make it yours count picks well on a synth with a big library, but leaves the filter out of the D MINI's and picks
-utilities on a modular. Either is a good first draft and neither is safe unread. Sixty short lists are a few hours'
+utilities on a modular. Either is a good first draft and neither is safe unread. 58 short lists are a few hours'
 work once, and the owner can change any of them by editing one line.
 
 ### Proposed lists for the measured synths
 
-| Synth                     | Main controls (in order)                                                                                        |
-| ------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| Model D, Minimoog Model D | CUTOFF FREQUENCY, EMPHASIS, AMOUNT OF CONTOUR, DECAY (filter contour), DECAY (loudness contour), GLIDE          |
-| D MINI                    | CUTOFF, EMPHASIS, Contour amount, DECAY, DETUNE, MOD DEPTH                                                      |
-| Jupiter-8 (poly)          | Filter cutoff, Resonance, Filter envelope depth, ENV-1 decay, ENV-2 release, Cross mod                          |
-| 2600 (semi-modular)       | INITIAL FILTER FREQUENCY, RESONANCE, ADSR (VCF CONTROL), ATTACK TIME, DECAY TIME, INITIAL OSC FREQUENCY (VCO 2) |
-| System 55 (modular)       | 904A FIXED CONTROL VOLTAGE (cutoff), REGENERATION, 911 (1) T2, 911 (1) E SUS, 921B (2) FREQUENCY, 921 FREQUENCY |
-| Subharmonicon (sequencer) | CUTOFF, RESONANCE, VCF EG AMT, VCA DECAY, RHYTHM 1, TEMPO                                                       |
-| TB-303 (sequencer synth)  | CUT OFF FREQ, RESONANCE, ENV MOD, DECAY, ACCENT, WAVEFORM                                                       |
+| Synth                     | Main controls (in order)                                                                                         |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Model D, Minimoog Model D | CUTOFF FREQUENCY, EMPHASIS, AMOUNT OF CONTOUR, DECAY (filter contour), DECAY (loudness contour), GLIDE           |
+| D MINI                    | CUTOFF, EMPHASIS, Contour amount, DECAY, DETUNE, MOD DEPTH                                                       |
+| Jupiter-8 (poly)          | Filter cutoff, Resonance, Filter envelope depth, ENV-1 decay, ENV-2 release, Cross mod                           |
+| 2600 (semi-modular)       | INITIAL FILTER FREQUENCY, RESONANCE, ADSR (VCF CONTROL), ATTACK TIME, DECAY TIME, INITIAL OSC FREQUENCY (VCO 2)  |
+| System 55 (modular)       | 904A FIXED CONTROL VOLTAGE (cutoff)†, REGENERATION, 911 (1) T2, 911 (1) E SUS, 921B (2) FREQUENCY, 921 FREQUENCY |
+| Subharmonicon (sequencer) | CUTOFF, RESONANCE, VCF EG AMT, VCA DECAY, RHYTHM 1, TEMPO                                                        |
+| TB-303 (sequencer synth)  | CUT OFF FREQ, RESONANCE, ENV MOD, DECAY, ACCENT, WAVEFORM                                                        |
 
-The System 55 list is checked in t-408 against what its Default patch's cables route: on a modular a knob is main
+† Unverified: the cutoff knob is whichever `pointerControl` finds with the Default patch's cables (the sound map
+ranked 902 (1) FIXED CONTROL VOLTAGE), and t-408 puts that knob here. The System 55 list is checked in t-408 against what its Default patch's cables route: on a modular a knob is main
 only when the patch on screen uses it. A modular whose Default patch routes no envelope through its filter takes the
 controls that patch does route.
 
@@ -180,9 +185,16 @@ the card. The Default patch, and a sound of the user's own with no lesson, have 
 **Knobs and faders are the panel's own components** (`Knob` and `Fader` from `components/app/panel/parts.tsx`), each
 drawn alone in an SVG of its own, its view box the control's reach (`controlReach()`), scaled to about 84 px. So a
 Model D knob looks like the Model D's and a Jupiter fader like the Jupiter's, and the drag, the value steps and the
-ghost pointer are the code the panel already runs. A knob turns by a drag up or right, as on the panel. Its controls
-are already `touch-action: none`, so the drag never scrolls the page. Faders are drawn longer than on the panel (the
-cell's height, not the panel's 58 units), since a short fader scaled up stays a short throw.
+ghost pointer are the code the panel already runs. Faders are drawn longer than on the panel (the cell's height,
+not the panel's 58 units), since a short fader scaled up stays a short throw: the tray passes the `Fader` a copy of
+the control with `len` set to the cell's length, and takes the view box from `controlReach()` of that copy, so the
+drag's `moved / len` matches the track drawn.
+
+**The tray scrolls with the page.** The panel's controls are `touch-action: none`, so on the panel a drag never
+scrolls. The tray fills most of the middle, which scrolls when a step sets more than six controls, so there a swipe
+over a cell must scroll, not turn. In the tray a knob is `touch-action: pan-y` and turns by a horizontal drag only
+(right raises); a drag that starts mostly vertical scrolls the page and leaves the knob alone. A fader turns only
+from its cap (the cap `touch-action: none`, the rest of the cell `pan-y`). Segments are taps.
 
 - **Drawn alone, not cut out of the panel.** The first mock cut each control out of the rendered panel: the
   Jupiter-8's faders are so close together that every cut showed its neighbours. Rendering the one control into its
@@ -224,13 +236,14 @@ cable the step names, whether or not the phone player shows them, so the sound i
 1. `mainControls` on the contract, a list on every definition (drafted by script from the library, then corrected),
    and the test that holds every definition to the rules above.
 2. `PHONE_PLAYER_QUERY`, `kys.phoneView`, and `SynthPage` drawing `PhonePlayer` in place of the player while the
-   query matches and the visitor has not chosen the full panel; the skeleton until the query is read; the Phone
+   query matches and the visitor has not chosen the full panel; the CSS-chosen first paint (panel hidden, skeleton shown under the query) until the query and the choice are read; the Phone
    player bar in the D10 note's place, shown whatever `kys.rotateSeen` says.
 3. `components/app/synth/phone-player.tsx`: header, panel picture, patch and Play, the tray (the panel's own `Knob`
    and `Fader` alone in an SVG each, segments for switches), Make it yours, the lesson's place, keys and bar, in
    portrait and landscape.
-4. Tests: the query and the stored choice, the bar showing after the note was put away, no full panel mounted
-   before the query is read, a held key let go on the swap, the tray following the step, a chip's seventh cell,
+4. Tests: the query and the stored choice, the bar showing after the note was put away, the server HTML holding
+   both shells under the CSS query and one view mounted once both are read, a vertical swipe over a tray knob
+   scrolling the page, a held key let go on the swap, the tray following the step, a chip's seventh cell,
    segments for each switch kind.
 
 ## Asked of the owner
