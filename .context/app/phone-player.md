@@ -38,10 +38,21 @@ export const PHONE_PLAYER_QUERY = '(max-width: 639px), (max-width: 1023px) and (
   window gets the phone player too.
 - **Full panel:** the header's **Full panel** button, and a tap on the panel picture, show the page as it is today.
   The choice is kept in this browser (`kys.phoneView` = `panel`, in `storage.ts`), so someone who prefers the panel
-  keeps it. While the phone player's query matches, the full panel's D10 note (`RotatePrompt`) becomes a bar with a
-  **Phone player** button that goes back and clears `kys.phoneView`. Above the query the note is unchanged.
-- Crossing the query (turning the phone, widening the window) swaps the view without a reload. The engine and a held
-  note carry on, as they do when the bottom sheets remount at `lg`.
+  keeps it. While the phone player's query matches, the full panel's D10 note (`RotatePrompt`) is replaced by a bar
+  with a **Phone player** button that goes back and clears `kys.phoneView`. The bar is not the note: it shows whether
+  or not the note was put away (`kys.rotateSeen`), and it has no OK, so a stray tap on the panel picture can never
+  leave a visitor on the full panel with no way back. It replaces both of the note's wordings, so a small portrait
+  tablet (600–639 px) that also matches `PORTRAIT_TABLET_QUERY` sees the bar, not "turn your tablet". Above the
+  query the note is unchanged.
+- **The first paint.** `useMediaQuery` is false on the server and while the page hydrates, so read as it is the
+  page would draw the full panel first on every phone and swap a frame later. Instead `SynthPage` reads the query
+  with an _unknown_ server snapshot, and until the client has read it draws a skeleton (the header, an empty tray and
+  the keys' strip) in the player's place, neither view mounted. A phone never builds the full panel it will not
+  show; a desktop sees the skeleton for the hydration frame only.
+- Crossing the query (turning the phone, widening the window) swaps the view without a reload. The engine and the
+  patch carry on, as they do when the bottom sheets remount at `lg`. A finger held on a key is let go: the swap
+  unmounts one `Keyboard` and mounts the other, and `Keyboard` lets every finger go when it unmounts (its window
+  listeners' cleanup), so no note is left sounding. t-408 tests that a held key sends its note-off on the swap.
 
 ## The layout
 
@@ -74,7 +85,10 @@ From the top:
 **Landscape, 844 × 390.** One header row carries the name, the patch picker, Play and Full panel (with the panel
 picture shrunk into the button). Under it the tray lays the six controls in one row, with Make it yours (or the
 lesson's step card) beside it. The keys take the rest of the height and show about two and a half octaves. The bar's
-four buttons are icons at the header's left (not drawn in the mock).
+four buttons are icons at the header's left (not drawn in the mock). The tray is one row in landscape whatever the
+step sets: past six cells it scrolls sideways (the last cell cut at the edge, so it reads as more), never wraps,
+and the keys keep at least 150 px of height. In Safari with its bars showing (about 330 px of 390) that leaves the
+header 44 px and the tray about 130 px.
 
 ![The phone player in landscape: the TB-303](./phone-player/landscape.png)
 
@@ -90,8 +104,12 @@ mainControls?: string[];
 
 Optional in the type, required in practice: a test over `SYNTH_DEFS` (beside `validate.ts`'s) fails a definition that
 lacks one. Each id must name a control, the list must have no repeats, at least four ids and at most six, and none
-may be a `ui` control (a panel mode that is part of no sound). Where `pointerControl(def, 'cutoff', …)` finds the
-control that sets the filter's cutoff, the list must include it: no synth's phone player leaves the filter out.
+may be a `ui` control (a panel mode that is part of no sound). Where `pointerControl` finds the control that sets
+the filter's cutoff, the list must include it: no synth's phone player leaves the filter out. Its inputs are the
+synth's Default patch: `values` are `init` with the Default patch's `set` over it, and `ctx` is the engine context
+of the Default patch's cables (the wheel at 0), so on a modular the knob found is the one the patch on screen routes
+to the filter. Where it returns null (no knob on show moves the cutoff with that patch), the rule does not apply and
+the test passes that synth by name, in a list the test holds, so a null is never a silent pass.
 
 Every playable definition gets one in t-408 (58 in `SYNTH_DEFS` today). A family's members that share ids (the Model
 D and the Minimoog Model D) share the list. A script drafts each list from the synth's library (below), and t-408
@@ -121,8 +139,8 @@ controls that patch does route.
 
 ### What the two derivations pick (measured 2026-12-09)
 
-Measured on the Default patch with the sound map's own code run offline (`buildJobs`, `createProbe`, `summarise`
-from `lib/app/synths/lib/soundmap.ts`, single-threaded on an M-series Mac), and from the library sounds in
+Measured on the Default patch with the sound map's own code run offline (`buildJobs` and `summarise` from
+`lib/app/synths/lib/soundmap.ts`, `createProbe` from `lib/app/synths/audio/probe.ts`, single-threaded on an M-series Mac), and from the library sounds in
 `prisma/seeds/app-knowyoursynth/data/sounds/<id>.json`, counting each sound's Make it yours moves (`tweaks`) once.
 
 | Synth            | Sound map, most sensitive first (time)                                                         | Make it yours, most named first (sounds)                                                            |
@@ -206,12 +224,14 @@ cable the step names, whether or not the phone player shows them, so the sound i
 1. `mainControls` on the contract, a list on every definition (drafted by script from the library, then corrected),
    and the test that holds every definition to the rules above.
 2. `PHONE_PLAYER_QUERY`, `kys.phoneView`, and `SynthPage` drawing `PhonePlayer` in place of the player while the
-   query matches and the visitor has not chosen the full panel; the D10 note's Phone player bar.
+   query matches and the visitor has not chosen the full panel; the skeleton until the query is read; the Phone
+   player bar in the D10 note's place, shown whatever `kys.rotateSeen` says.
 3. `components/app/synth/phone-player.tsx`: header, panel picture, patch and Play, the tray (the panel's own `Knob`
    and `Fader` alone in an SVG each, segments for switches), Make it yours, the lesson's place, keys and bar, in
    portrait and landscape.
-4. Tests: the query and the stored choice, the tray following the step, a chip's seventh cell, segments for each
-   switch kind.
+4. Tests: the query and the stored choice, the bar showing after the note was put away, no full panel mounted
+   before the query is read, a held key let go on the swap, the tray following the step, a chip's seventh cell,
+   segments for each switch kind.
 
 ## Asked of the owner
 
