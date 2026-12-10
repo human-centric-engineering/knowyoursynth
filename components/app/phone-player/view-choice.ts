@@ -26,7 +26,9 @@ const listeners = new Set<() => void>();
 let held: PhoneViewChoice | undefined;
 
 const subscribe = (change: () => void) => {
-  const fromOtherTab = () => {
+  const fromOtherTab = (e: StorageEvent) => {
+    // Another key changed, or storage was cleared (`key` null): only a change to the choice replaces this page's.
+    if (e.key !== null && e.key !== STORAGE_KEYS.phoneView) return;
     held = undefined;
     change();
   };

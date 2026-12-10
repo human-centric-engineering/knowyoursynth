@@ -1942,6 +1942,9 @@ function useKnobDrag(
       if (!tray) {
         e.preventDefault();
         e.currentTarget.setPointerCapture(e.pointerId);
+      } else if (e.pointerType === 'mouse') {
+        // A mouse does not scroll by dragging: no text selection as it turns.
+        e.preventDefault();
       }
       drag.current = {
         x: e.clientX,

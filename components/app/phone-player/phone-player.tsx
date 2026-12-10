@@ -216,14 +216,18 @@ export function PhonePlayer({
   const k = lesson?.step ?? null;
   const step =
     lesson && k != null ? (k === START_STEP ? lesson.start : (lesson.steps[k] ?? null)) : null;
-  // Main controls, while a step is chosen: the tray goes back to them, the step stays. Kept for that step only (the
-  // step itself, so a step chosen from the Lesson sheet or the tutor, or another sound's at the same number, is followed).
-  const [mainAt, setMainAt] = useState<PresetStep | null>(null);
-  const following = step != null && mainAt !== step;
+  // Main controls, while a step is chosen: the tray goes back to them, the step stays. Kept for that step of that
+  // lesson only, so a step chosen from the Lesson sheet or the tutor, or another sound's at the same number, is
+  // followed. By number and the lesson's steps, not the step: step 0 is built afresh on each render.
+  const [mainAt, setMainAt] = useState<{ k: number; of: readonly PresetStep[] } | null>(null);
+  const following = step != null && !(mainAt?.k === k && mainAt.of === lesson?.steps);
   // A Make it yours chip chosen, kept for the moves it was chosen from: another patch clears it.
   const [chosen, setChosen] = useState<{ id: string; of: readonly PresetTweak[] } | null>(null);
   const chosenId = chosen && chosen.of === tweaks ? chosen.id : null;
   const cells = trayCells({ def, main, step: following ? step : null, chosen: chosenId });
+
+  // The step's card in place of the panel picture.
+  const stepCard = step != null && lesson != null && k != null;
 
   const go = (to: number | null, how?: StepHow) => {
     setMainAt(null);
@@ -243,7 +247,11 @@ export function PhonePlayer({
       <span className="flex shrink-0 items-center gap-1.5">
         {step &&
           (following ? (
-            <button type="button" className="kys-phone-btn" onClick={() => setMainAt(step)}>
+            <button
+              type="button"
+              className="kys-phone-btn"
+              onClick={() => k != null && lesson && setMainAt({ k, of: lesson.steps })}
+            >
               Main controls
             </button>
           ) : (
@@ -279,7 +287,7 @@ export function PhonePlayer({
         </button>
       </span>
 
-      {step && lesson && k != null ? (
+      {stepCard ? (
         <section aria-label="Lesson step" className="kys-phone-step">
           <Chapters steps={lesson.steps} start={lesson.start} step={k} onStep={(to) => go(to)} />
           <h2 className="mt-2 text-[15px] font-semibold">{step.title}</h2>
@@ -341,6 +349,7 @@ export function PhonePlayer({
         onInspect={onInspect}
         head={head}
         face={face}
+        defs={stepCard}
       />
 
       {!step && (

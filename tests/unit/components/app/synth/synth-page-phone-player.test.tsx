@@ -290,6 +290,11 @@ describe('the lesson and Make it yours', () => {
     fireEvent.keyDown(document, { key: 'Escape' });
     // It opens at step 0, the Default patch, whose controls the tray shows; Next step goes on to step 1.
     expect(tray().textContent).toContain('Step 0 · what it sets');
+    // Main controls holds at step 0 too, whose step is built afresh on each render.
+    fireEvent.click(within(tray()).getByRole('button', { name: 'Main controls' }));
+    expect(tray().textContent).not.toContain('what it sets');
+    fireEvent.click(within(tray()).getByRole('button', { name: 'Step controls' }));
+    expect(tray().textContent).toContain('Step 0 · what it sets');
     fireEvent.click(
       within(screen.getByRole('region', { name: 'Lesson step' })).getByRole('button', {
         name: 'Next step',

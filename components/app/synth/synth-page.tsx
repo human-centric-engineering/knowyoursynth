@@ -4356,7 +4356,7 @@ function Synth({
             snap={dockSnap}
             onSnap={setDockSnap}
             open={sheet === 'sequencer'}
-            fallbackFocus={() => playerRef.current}
+            fallbackFocus={() => playerRef.current ?? barRefs.current.library ?? null}
             onOpenChange={(o) => openSheet(o ? 'sequencer' : null)}
           >
             <Sequencer {...seqProps} transport />
