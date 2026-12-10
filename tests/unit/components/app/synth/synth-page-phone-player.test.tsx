@@ -44,7 +44,7 @@ vi.mock('@/components/app/synth/engine', () => ({
   listen: () => () => undefined,
 }));
 
-const def = getSynthDef('model-d');
+const def = getSynthDef('model-d')!;
 if (!def) throw new Error('model-d is not registered');
 
 const IDENTITY = { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 };

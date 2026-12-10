@@ -131,7 +131,7 @@ describe('switches in the tray', () => {
   const first = (pred: (c: Control) => boolean) => all.find(pred);
 
   it('draws a bool as Off | On', () => {
-    const c = first((x) => x.kind === 'bool' && x.type !== 'knob' && x.type !== 'fader')!;
+    const c = first((x) => x.kind === 'bool')!;
     expect(trayKind(c)).toBe('segments');
     expect(segmentOptions(c).map((o) => o.label)).toEqual(['Off', 'On']);
   });
