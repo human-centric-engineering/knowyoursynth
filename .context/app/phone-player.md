@@ -5,9 +5,10 @@ the synth's main controls drawn large, the keys, and the lesson. The full panel 
 2026-12-05: most visitors arrive from social media on a phone, and today a phone gets the full panel drawn at least
 1600 px wide and scrolled sideways, under a note that it is made for a bigger screen (D10).
 
-This page is the design (t-407). Nothing in it is built yet; t-408 builds it once the owner signs it off (below).
+This page is the design (t-407), built in t-408. Where the build differs from it, **As built** below says so.
 
-**Sign-off:** _pending the owner._ The owner records approval here with the date, and any change asked for.
+**Sign-off:** the owner signed it off as written on 2026-12-10: four to six main controls, the full panel remembered per
+browser, landscape chosen by height, and the proposed lists.
 
 ## What it is, and what it is not
 
@@ -242,6 +243,24 @@ cable the step names, whether or not the phone player shows them, so the sound i
   way.
 - Step 0 and the Default patch's checklist behave as a step does: the tray shows the controls the checklist step
   names.
+
+## As built (t-408)
+
+The code: `components/app/phone-player/` (`phone-player.tsx`, `tray.tsx`, `view-choice.ts`), `SynthPage` choosing the
+view, the tray mode in `components/app/panel/parts.tsx` (`PanelCtx.tray`), and `mainControls` on every definition.
+
+- **The System 15, 35 and 55 lists are not the proposed one.** Their Default patch is a 921 sawtooth into a 902 VCA
+  opened by 911 (1): no filter is patched, so `pointerControl` finds no cutoff knob. As the rule above says, they take
+  the controls that patch routes: 921 FREQUENCY, 902 (1) FIXED CONTROL VOLTAGE, and 911 (1) T1, T2, E SUS and T3.
+- **No cutoff knob with the Default patch** on eight synths, named in `main-controls.test.ts`: the three modulars, the
+  Easel, the SOLAR 42N, the 0-Coast and the two Syncussions.
+- **A lesson starts from the bar's Lesson sheet**, as it does on the full panel below `lg`. Once a step is chosen the
+  step card and its chapters stand in the panel picture's place.
+- **The hidden full panel on a phone's first paint** mounts and is dropped once. Its mount effects: the fit and scroll
+  observers (`useKeepCentre`, `useFootFit`, `useTopFit`, which now take the view as a key so they watch the panel
+  again when it comes back), the keyboard's window listeners, and the videos and links section's read of its links,
+  one request the visitor does not see. None starts audio, a worklet or MIDI, asks a permission or writes storage.
+- **In landscape the panel picture is left out**; the full panel is the header's button.
 
 ## What t-408 builds, in brief
 
