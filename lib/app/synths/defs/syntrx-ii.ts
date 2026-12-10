@@ -1785,6 +1785,7 @@ const syntrxII: SynthDef & { version: number } = {
   year: 2022,
   heritage:
     'Successor to the Erica Synths SYNTRX, a re-imagining of the EMS Synthi AKS approved by Peter Zinovieff',
+  mainControls: ['vcf.lpf', 'vcf.res', 'trap.attack', 'trap.decay', 'osc1.shape', 'osc2.tune'],
   summary:
     'A matrix-patched analogue monosynth: three oscillators (the third an LFO), noise, two external inputs with an envelope follower, a high-pass and low-pass filter in series, a ring modulator, a sample and hold, a looping trapezoid envelope with its own VCA, a delay or reverb and a joystick, all connected through a 16 × 16 matrix and heard through two output channels.',
   view: { w: 1783, h: 1234 },

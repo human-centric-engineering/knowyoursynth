@@ -92,6 +92,11 @@ export const STORAGE_KEYS = {
   backing: 'kys.backing',
   /** A panel printed in another language is shown in English (the Polivoks). Kept in this browser only. */
   english: 'kys.english',
+  /**
+   * The full panel was chosen over the phone player (`f-phone-player`): `'panel'`, or missing for the phone player.
+   * Kept in this browser only: it is about this screen, not the visitor.
+   */
+  phoneView: 'kys.phoneView',
 } as const;
 
 /** One synth's panel, as it was left. */

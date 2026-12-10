@@ -2078,6 +2078,7 @@ const minilogueXd: SynthDef & { version: number } = {
   maker: 'Korg',
   year: 2019,
   heritage: 'The 2016 minilogue’s successor, with the prologue’s digital MULTI ENGINE',
+  mainControls: ['vcf.cutoff', 'eg.int', 'amp.decay', 'vco1.shape', 'multi.shape', 'lfo.rate'],
   summary:
     'Four analogue voices, each two VCOs (sawtooth, triangle or square, each with SHAPE, and sync, ring and cross mod) and a digital MULTI ENGINE of filtered noise or a VPM oscillator → a resonant low-pass filter with drive → the VCA, with an ADSR, an attack-decay EG and an LFO. Voice modes for duo, unison and chords, an arpeggiator, a joystick, and modulation, delay and reverb effects.',
   view: { w: X(1690), h: Y(540) },

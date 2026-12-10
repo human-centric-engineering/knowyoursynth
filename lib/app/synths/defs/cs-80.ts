@@ -1639,6 +1639,7 @@ const cs80: SynthDef & { version: number } = {
   maker: 'Yamaha',
   year: 1977,
   heritage: 'Yamaha’s flagship polysynth, 1977–80',
+  mainControls: ['ch1.lpf', 'ch1.resL', 'ch1.al', 'ch1.fd', 'ch1.d', 'mix.mix'],
   summary:
     'Eight analogue voices, each playing two complete channels at once: a VCO giving square, sawtooth and sine, noise, a high-pass then a low-pass filter moved by the IL-AL-A-D-R envelope, and a VCA, the sine skipping the filters. Each channel takes a preset or the programmable panel, and MIX blends them. Velocity touch, a sub oscillator, a ring modulator and a stereo tremolo/chorus act on the whole.',
   view: { w: VIEW_W, h: VIEW_H },

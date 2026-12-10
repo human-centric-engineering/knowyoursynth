@@ -1072,6 +1072,7 @@ const nymphes: SynthDef & { version: number } = {
   year: 2021,
   heritage:
     'An original six-voice analogue desktop poly from Greece, after the simplicity of the Sequential Six-Trak',
+  mainControls: ['vcf.cutoff', 'vcf.env', 'env1.decay', 'osc.wave', 'hpf.cutoff', 'lfo1.pitch'],
   summary:
     'Six analogue voices, each one oscillator morphing sawtooth → square → triangle, a sub an octave down and white noise → a 24 dB resonant low-pass → the VCA; then a 6 dB high-pass on all six and a digital reverb. A filter and an amp envelope and an LFO per voice, a shared LFO 2, and six play modes from six-voice poly to six-voice unison.',
   view: { w: X(1245), h: Y(665) },

@@ -1032,6 +1032,7 @@ const cat: SynthDef & { version: number } = {
   maker: 'Behringer',
   year: 2021,
   heritage: 'Based on the Octave CAT SRM II, from New York in the early 1980s',
+  mainControls: ['vcf.fc', 'vcf.q', 'adsr.attack', 'adsr.decay', 'lfo.rate', 'pitch.glide'],
   summary:
     'A duophonic synth: two VCOs, each with several waveforms on their own level sliders, into one 24 dB low-pass filter and a VCA. Hold two keys and VCO 1 plays the higher, VCO 2 the lower. An ADSR and an AR envelope, a delayed LFO, sample and hold, and switch-selected modulation for each VCO and the filter.',
   view: { w: 2000, h: 700 },

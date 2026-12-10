@@ -1461,6 +1461,7 @@ const grandmother: SynthDef & { version: number } = {
   maker: 'Moog',
   year: 2018,
   heritage: 'Built on circuits from the Moog modular systems and the Minimoog',
+  mainControls: ['vcf.cutoff', 'vcf.res', 'env.decay', 'lfo.rate', 'osc2.freq', 'rev.mix'],
   summary:
     'A semi-modular mono synth with a 32-key keyboard: two oscillators with sync, white noise, a 24 dB ladder filter, one ADSR envelope, an LFO that reaches audio rates, a real spring reverb, an arpeggiator and sequencer, and 41 patch points that change the internal wiring without needing any cables to play.',
   view: { w: (3900 - OX) * K, h: (1745 - OY) * K },

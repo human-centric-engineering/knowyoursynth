@@ -2046,6 +2046,7 @@ const jp8080: SynthDef & { version: number } = {
   year: 1998,
   heritage:
     'The rack version of Roland’s 1996 JP-8000, the virtual analogue whose super saw defined trance',
+  mainControls: ['up.cutoff', 'up.res', 'up.aD', 'up.lfo1Rate', 'up.osc1Ctl1', 'up.osc2Range'],
   summary:
     'Two patches, Upper and Lower, played singly, layered or split, each a virtual-analogue voice: OSC 1 with the super saw, feedback osc, triangle mod and noise beside the classic waves, OSC 2 with sync, ring and cross mod, a 12 or 24 dB multimode filter, three envelopes, two LFOs, and its own tone control, multi-effect and delay. An arpeggiator serves both.',
   view: { w: VIEW_W, h: VIEW_H },

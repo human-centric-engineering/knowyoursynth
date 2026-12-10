@@ -1493,6 +1493,7 @@ const e7: SynthDef & { version: number } = {
   maker: 'GS Music',
   year: 2022,
   heritage: 'The first polyphonic, multitimbral analogue synthesizer made in Argentina',
+  mainControls: ['vcf.cutoff', 'vcf.res', 'vcf.eg1', 'env2.decay', 'kbd.porta', 'delay.mix'],
   summary:
     'Seven analogue voices, each two VCOs (triangle, tri-saw or sawtooth with a mixable pulse, and a sub an octave down) and noise → a resonant 24 dB low-pass filter → the VCA, with two ADSRs and three LFOs, the third brought in by the mod wheel. The voices pass a chorus and a stereo or ping-pong delay.',
   view: { w: X(2310), h: Y(1635) },

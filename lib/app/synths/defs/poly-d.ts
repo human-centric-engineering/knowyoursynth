@@ -1361,6 +1361,14 @@ const polyD: SynthDef & { version: number } = {
   maker: 'Behringer',
   year: 2019,
   heritage: 'A four-oscillator Minimoog Model D, with chords',
+  mainControls: [
+    'filter.cutoff',
+    'filter.emphasis',
+    'filter.contour',
+    'fenv.decay',
+    'aenv.decay',
+    'ctl.glide',
+  ],
   summary:
     'Four oscillators and noise feed a mixer, then one 24 dB ladder filter and one amplifier, then distortion and a stereo chorus. In POLY each key takes an oscillator of its own, so it plays four-note chords through the shared filter and contours.',
   view: { w: 2238, h: 540 },

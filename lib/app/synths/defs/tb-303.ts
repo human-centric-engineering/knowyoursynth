@@ -780,6 +780,14 @@ const tb303: SynthDef & { version: number } = {
   maker: 'Roland',
   year: 1981,
   heritage: 'The original Computer Controlled Bass Line, 1981–84',
+  mainControls: [
+    'filter.cutoff',
+    'filter.res',
+    'filter.envMod',
+    'env.decay',
+    'amp.accent',
+    'osc.wave',
+  ],
   summary:
     'One sawtooth or square oscillator → a resonant low-pass filter → a VCA, with a single decay envelope, accent and slide, played by a 16-step sequencer.',
   view: { w: 2103, h: 1000 },

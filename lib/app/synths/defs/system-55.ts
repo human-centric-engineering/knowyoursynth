@@ -110,6 +110,14 @@ const system55: SynthDef & { version: number } = {
   maker: 'Behringer',
   year: 2022,
   heritage: 'Based on the 1973 Moog System 55 modular',
+  mainControls: [
+    'm921.frequency',
+    'm902_1.fixed_cv',
+    'm911_1.t1',
+    'm911_1.t2',
+    'm911_1.esus',
+    'm911_1.t3',
+  ],
   summary:
     'Thirty-eight 900-series modules in three rows, nothing wired between them: two 921A drivers with six 921B oscillators, a 921, the 960 sequencer and 962 sequential switch, the 904A, 904B, 914 and 923 filters, five 902 amplifiers, four 911 envelopes and the 911A trigger delay, three mixers, three CP3A-O and the 992 control switchers, and five sets of attenuators.',
   view: { w: W, h: H },

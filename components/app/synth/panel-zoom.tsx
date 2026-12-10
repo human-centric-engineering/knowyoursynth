@@ -70,8 +70,14 @@ export function panelRailStyle(
   return { width: `min(100%, ${String(panelFrameStyle(view, scale).width)})` };
 }
 
-/** The scroller's ref, keeping the middle of what is in view in the middle when the scale changes. */
-export function useKeepCentre(scale: PanelScale): RefObject<HTMLDivElement | null> {
+/**
+ * The scroller's ref, keeping the middle of what is in view in the middle when the scale changes. `mount` changes when
+ * the scroller is put on the page again (the full panel coming back from the phone player), so it is watched afresh.
+ */
+export function useKeepCentre(
+  scale: PanelScale,
+  mount?: unknown
+): RefObject<HTMLDivElement | null> {
   const scroller = useRef<HTMLDivElement>(null);
   const last = useRef(scale);
   // Where the view was scrolled to at the old scale. Read from scroll events, not at the change: by then the panel has
@@ -86,7 +92,7 @@ export function useKeepCentre(scale: PanelScale): RefObject<HTMLDivElement | nul
     };
     el.addEventListener('scroll', onScroll, { passive: true });
     return () => el.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [mount]);
   useLayoutEffect(() => {
     const el = scroller.current;
     const from = last.current;

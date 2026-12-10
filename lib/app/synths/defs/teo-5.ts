@@ -1856,6 +1856,14 @@ const teo5: SynthDef & { version: number } = {
   year: 2024,
   heritage:
     'A compact Oberheim polysynth on the Take 5’s platform, after the OB-X, Four Voice and TVS',
+  mainControls: [
+    'vcf.cutoff',
+    'vcf.resonance',
+    'env1.amount',
+    'vcf.state',
+    'drive.amount',
+    'lfo2.freq',
+  ],
   summary:
     'Five analogue voices, each two oscillators with any mix of triangle, sawtooth and pulse (with sync and X-Mod), a sub-oscillator and white or pink noise → a 12 dB SEM-style state-variable filter sweeping low-pass, notch and high-pass → the VCA, with two envelopes, a global and a per-voice LFO. The voices go through overdrive, one of twelve effects and a plate reverb; an arpeggiator and a sequencer play them.',
   view: { w: X(1172), h: Y(342) },

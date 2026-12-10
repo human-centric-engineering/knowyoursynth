@@ -554,7 +554,10 @@ icons` (the toggles' icons and LEDs without their words, which stay in their too
 ## On phones and tablets
 
 D10: playing the full panel needs a landscape tablet or a computer. Everything else works on a
-phone. `f-phone-and-tablet` t-65 made the panel and keyboard work on touch:
+phone. On a phone a synth opens in the **phone player** (`f-phone-player`, `phone-player.md`): the keys and a few main
+controls, a view of this same page's state, with the full panel one tap away. Where the phone player's query matches,
+the note below gives way to a bar leading back to it. `f-phone-and-tablet` t-65 made the panel and keyboard work on
+touch:
 
 - **The panel fits the page by default, at every width.** There is no minimum width any more. The
   zoom on the panel's foot rail (−, a readout reading Fit or the size, +; t-209) draws the panel at 90% of the fitted width, or up from it in tenths to

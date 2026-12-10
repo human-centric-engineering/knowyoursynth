@@ -940,6 +940,14 @@ const zeroCoast: SynthDef & { version: number } = {
   maker: 'Make Noise',
   year: 2016,
   heritage: 'An original Make Noise design mixing East Coast and West Coast synthesis: “no coast”',
+  mainControls: [
+    'contour.decay',
+    'multiply.amount',
+    'balance.amount',
+    'slope.rise',
+    'slope.fall',
+    'dynamics.amount',
+  ],
   summary:
     'A single-voice semi-modular analogue synth with no filter: one triangle-core oscillator, OVERTONE and MULTIPLY to add harmonics, BALANCE to crossfade them against the plain triangle, and DYNAMICS, a low-pass gate opened by CONTOUR. SLOPE rises and falls, once or cycling up to audio rate, and Voltage MATH, a clock, stepped random and MIDI B are free to patch.',
   view: { w: (1101 - OX) * K, h: (640 - OY) * K },

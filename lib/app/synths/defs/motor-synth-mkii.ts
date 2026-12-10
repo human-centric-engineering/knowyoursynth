@@ -1620,6 +1620,7 @@ const motorSynth: SynthDef & { version: number } = {
   maker: 'Gamechanger Audio',
   year: 2022,
   heritage: 'Successor to the MOTOR Synth, the first electromechanical polysynth (Riga, Latvia)',
+  mainControls: ['v1.cutoff', 'v1.resonance', 'v1.wave', 'v1.accel', 'v1.brake', 'osc.detune'],
   summary:
     'Eight brushless motors are its oscillators: their speed is the pitch, read off printed discs by infrared sensors or by a coil beside the rotor. Two motor voices, four motors each, and a digital DCO voice play every note through a filter each; ACCEL and BRAKE swoop each note in and out as the motors speed up and slow down.',
   view: { w: RIGHT - OX, h: BOTTOM - OY },

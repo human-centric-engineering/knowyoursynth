@@ -1050,6 +1050,7 @@ const ubXaD: SynthDef & { version: number } = {
   maker: 'Behringer',
   year: 2024,
   heritage: 'Based on the 1980 Oberheim OB-Xa',
+  mainControls: ['vcf.freq', 'vcf.res', 'vcf.mod', 'lenv.decay', 'fenv.decay', 'mlfo.rate'],
   summary:
     'Sixteen analogue voices, each with two oscillators and noise → 2- or 4-pole low-pass filter → VCA, with a filter and a loudness envelope. A modulation LFO with two depth rows, a performance LFO for vibrato, polyphonic portamento, unison and an arpeggiator.',
   view: { w: 2000, h: 945 },

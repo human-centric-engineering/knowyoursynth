@@ -94,6 +94,14 @@ const system15: SynthDef & { version: number } = {
   maker: 'Behringer',
   year: 2022,
   heritage: 'Based on the 1973 Moog System 15 modular',
+  mainControls: [
+    'm921.frequency',
+    'm902_1.fixed_cv',
+    'm911_1.t1',
+    'm911_1.t2',
+    'm911_1.esus',
+    'm911_1.t3',
+  ],
   summary:
     'Sixteen 900-series modules with nothing wired between them: two 921B oscillators under a 921A driver, a 921 LFO, the 904A ladder and 904B high-pass, the 914 fixed filter bank, two 902 amplifiers and two 911 envelopes. Every sound starts with a cable.',
   view: { w: 2000, h: 800 },

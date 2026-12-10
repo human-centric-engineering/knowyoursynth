@@ -2263,6 +2263,7 @@ const superGemini: SynthDef & { version: number } = {
   maker: 'UDO Audio',
   year: 2023,
   heritage: 'UDO Audio’s 20-voice, two-layer flagship, built on the Super 6',
+  mainControls: ['up.lpf', 'up.res', 'up.e1d', 'up.e2d', 'up.lfoRate', 'up.drive'],
   summary:
     'Two complete layers, upper and lower, played singly, stacked or split: each a digital super-wave oscillator and a second that can ring-modulate, sync or become an LFO, a 6 dB high-pass into a 24 dB low-pass with drive, a VCA, two envelopes with hold stages and an LFO, with chorus and delay. A performance LFO, portamento and an arpeggiator serve both.',
   view: { w: VIEW_W, h: VIEW_H },

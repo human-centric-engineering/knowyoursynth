@@ -1019,6 +1019,14 @@ const xm2: SynthDef & { version: number } = {
   maker: 'Behringer',
   year: 2025,
   heritage: 'Based on the 1975 Oberheim Two Voice',
+  mainControls: [
+    'xm1_vcf.frequency',
+    'xm1_vcf.resonance',
+    'xm1_vcf.modulation',
+    'xm1_env1.attack',
+    'xm1_env1.decay',
+    'xm1_lfo.rate',
+  ],
   summary:
     'Two complete SEM voices side by side. Each has two VCOs crossfaded into a 12 dB filter that sweeps from low-pass through notch to high-pass (or band-pass), two ADS envelopes, an LFO and a VCA, with its own 16-jack patchbay. The master section sets each module’s level and pan and plays them in unison, split or duo.',
   view: { w: 2000, h: 626 },

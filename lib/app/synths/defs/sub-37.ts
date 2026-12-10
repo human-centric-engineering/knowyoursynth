@@ -1935,6 +1935,14 @@ const sub37: SynthDef & { version: number } = {
   year: 2014,
   heritage:
     'A development of the 2013 Sub Phatty, with duo mode, a second mod bus, looping envelopes and a sequencer',
+  mainControls: [
+    'vcf.cutoff',
+    'vcf.resonance',
+    'vcf.egAmt',
+    'envF.decay',
+    'envA.decay',
+    'osc2.frequency',
+  ],
   summary:
     'Two oscillators of continuously variable shape, a square sub oscillator, pink noise and a feedback channel → the Moog ladder filter at 6 to 24 dB an octave → MultiDrive → the VCA. Two looping DAHDSR envelopes, two mod buses each with its own LFO, duo mode, glide and an arpeggiator.',
   view: { w: (1898 - 105) * 2 + 2 * CHEEK, h: Q(550) },

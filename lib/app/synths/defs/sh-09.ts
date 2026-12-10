@@ -921,6 +921,7 @@ const sh09: SynthDef & { version: number } = {
   year: 1978,
   heritage:
     'Roland’s low-cost single-oscillator monosynth, with a sub-oscillator and a 24 dB filter',
+  mainControls: ['vcf.cutoff', 'vcf.res', 'env.mode', 'vco.mod', 'lfo.rate', 'mix.sub'],
   summary:
     'One VCO (noise, sawtooth, square or a pulse swept by hand, LFO or envelope) and a sub-oscillator one or two octaves down, with an external input, into a 24 dB low-pass filter and a VCA held open, gated or shaped by one ADSR. An LFO with delayed vibrato, square trills and random sample-and-hold, portamento and a bender.',
   view: { w: FX(1484), h: 324 },

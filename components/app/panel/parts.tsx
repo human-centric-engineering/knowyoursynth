@@ -69,6 +69,11 @@ export interface PanelCtx {
   panelFill: string;
   /** The panel switched to English: every printed string goes through it (`SynthDef.translation`). */
   tr?: (printed: string) => string;
+  /**
+   * Drawn alone in the phone player's tray (`f-phone-player`), which scrolls with the page: a swipe over a control
+   * must scroll, not turn it. A knob then turns by a sideways drag only, and a fader from its cap only.
+   */
+  tray?: boolean;
 }
 
 /** A printed string as this panel prints it: in English when the panel is switched to it and has the string. */
@@ -97,6 +102,7 @@ interface DragHandlers {
   onPointerDown: SvgPointerHandler;
   onPointerMove: SvgPointerHandler;
   onPointerUp: SvgPointerHandler;
+  onPointerCancel?: SvgPointerHandler;
   onDoubleClick: () => void;
   onKeyDown: (e: KeyboardEvent<SVGElement>) => void;
 }
@@ -1894,9 +1900,13 @@ const tipFrom = (e: PointerEvent<SVGElement>, kind: ItemFocus['kind'], id: strin
   tip: e.pointerType === 'mouse',
 });
 
-function useHover(kind: ItemFocus['kind'], id: string): HoverHandlers {
+function useHover(kind: ItemFocus['kind'], id: string, tray = false): HoverHandlers {
   return {
-    onPointerEnter: (e) => focusStore.set(tipFrom(e, kind, id)),
+    // In the phone player's tray a finger enters a control as it starts a scroll: only a mouse's entry focuses it there.
+    onPointerEnter: (e) => {
+      if (tray && e.pointerType !== 'mouse') return;
+      focusStore.set(tipFrom(e, kind, id));
+    },
     // A cable that has just been plugged in here keeps its card up until the pointer leaves the jack.
     onPointerMove: (e) => {
       if (e.pointerType === 'mouse' && !e.buttons)
@@ -1909,24 +1919,70 @@ function useHover(kind: ItemFocus['kind'], id: string): HoverHandlers {
   };
 }
 
-function useKnobDrag(c: RangeControl, value: ControlValue, onChange: ControlChange): DragHandlers {
-  const drag = useRef<{ x: number; y: number; v: number; moved: boolean } | null>(null);
+/** How far a finger moves in the tray before its drag is read as a turn (sideways) or a scroll (up or down). */
+const TRAY_SLOP = 6;
+
+/**
+ * A knob's drag. On the panel it takes the pointer at once and adds the vertical and sideways moves together. In the
+ * phone player's tray (`tray`) the page around it scrolls, so it waits for the first few pixels: mostly sideways, it
+ * takes the pointer and turns by the sideways move alone (right raises); mostly up or down, it lets the page have it.
+ */
+function useKnobDrag(
+  c: RangeControl,
+  value: ControlValue,
+  onChange: ControlChange,
+  tray = false
+): DragHandlers {
+  const drag = useRef<{
+    x: number;
+    y: number;
+    v: number;
+    moved: boolean;
+    /** In the tray: whether the drag has been read as a turn yet. */
+    turning: boolean;
+  } | null>(null);
   return {
     onPointerDown: (e) => {
-      e.preventDefault();
-      e.currentTarget.setPointerCapture(e.pointerId);
+      if (!tray) {
+        e.preventDefault();
+        e.currentTarget.setPointerCapture(e.pointerId);
+      } else if (e.pointerType === 'mouse') {
+        // A mouse does not scroll by dragging: it takes the knob at once, with no text selection as it turns.
+        e.preventDefault();
+        e.currentTarget.setPointerCapture(e.pointerId);
+      }
+      const turning = !tray || e.pointerType === 'mouse';
       drag.current = {
         x: e.clientX,
         y: e.clientY,
         v: c.kind === 'enum' ? optionIndex(c, value) : toPos(c, num(value)),
         moved: false,
+        turning,
       };
-      focusStore.set({ kind: 'control', id: c.id, x: e.clientX, y: e.clientY, tip: false });
+      // In the tray a finger's press may yet be a scroll: the control is focused once it is a turn, or on a tap.
+      if (turning)
+        focusStore.set({ kind: 'control', id: c.id, x: e.clientX, y: e.clientY, tip: false });
     },
     onPointerMove: (e) => {
       const d = drag.current;
       if (!d) return;
-      const delta = d.y - e.clientY + (e.clientX - d.x);
+      if (!d.turning) {
+        const dx = Math.abs(e.clientX - d.x);
+        const dy = Math.abs(e.clientY - d.y);
+        if (dx < TRAY_SLOP && dy < TRAY_SLOP) return;
+        if (dy >= dx) {
+          // a scroll: the page has it
+          drag.current = null;
+          return;
+        }
+        d.turning = true;
+        d.moved = true;
+        // The turn starts where it was read as one, so the knob does not jump by the slop.
+        d.x = e.clientX;
+        e.currentTarget.setPointerCapture(e.pointerId);
+        focusStore.set({ kind: 'control', id: c.id, x: e.clientX, y: e.clientY, tip: false });
+      }
+      const delta = tray ? e.clientX - d.x : d.y - e.clientY + (e.clientX - d.x);
       if (Math.abs(delta) > 3) d.moved = true;
       if (c.kind === 'enum') {
         const n = c.options.length;
@@ -1939,6 +1995,8 @@ function useKnobDrag(c: RangeControl, value: ControlValue, onChange: ControlChan
     onPointerUp: (e) => {
       const d = drag.current;
       drag.current = null;
+      if (d && tray && !d.turning)
+        focusStore.set({ kind: 'control', id: c.id, x: e.clientX, y: e.clientY, tip: false });
       if (d && !d.moved && c.kind === 'enum') {
         const i = (optionIndex(c, value) + 1) % c.options.length;
         onChange(c.id, c.options[i].v);
@@ -1948,6 +2006,10 @@ function useKnobDrag(c: RangeControl, value: ControlValue, onChange: ControlChan
       } catch {
         /* already released */
       }
+    },
+    // The browser took the touch for a scroll.
+    onPointerCancel: () => {
+      drag.current = null;
     },
     onDoubleClick: () => onChange(c.id, null),
     onKeyDown: (e) => {
@@ -2758,8 +2820,8 @@ export const Knob = memo(function Knob({
 }: ControlPartProps<KnobControl>) {
   const g = KNOB_GEOM[c.style] || KNOB_GEOM['d-silver'];
   const angle = valueAngle(c, value);
-  const hover = useHover('control', c.id);
-  const drag = useKnobDrag(c, value, onChange);
+  const hover = useHover('control', c.id, ctx.tray);
+  const drag = useKnobDrag(c, value, onChange, ctx.tray);
   const showGhost =
     target != null &&
     (c.kind === 'enum'
@@ -2821,7 +2883,10 @@ export const Knob = memo(function Knob({
         aria-valuenow={c.kind === 'cont' ? num(value) : undefined}
         aria-valuetext={c.kind === 'enum' ? String(value) : undefined}
         className="kys-hit"
-        style={{ cursor: 'ns-resize', touchAction: 'none' }}
+        style={{
+          cursor: ctx.tray ? 'ew-resize' : 'ns-resize',
+          touchAction: ctx.tray ? 'pan-y' : 'none',
+        }}
         {...hover}
         {...drag}
         onPointerMove={(e) => {
@@ -3404,7 +3469,7 @@ export const Fader = memo(function Fader({
   onChange,
 }: ControlPartProps<FaderControl>) {
   const value = num(raw);
-  const hover = useHover('control', c.id);
+  const hover = useHover('control', c.id, ctx.tray);
   const drag = useFaderDrag(c, value, onChange);
   const vert = c.orient !== 'h';
   const len = c.len || 200;
@@ -3598,11 +3663,17 @@ export const Fader = memo(function Fader({
         </g>
       )}
       {ghost}
+      {/* In the phone player's tray the cell scrolls with the page, so the fader is taken by its cap alone and a swipe
+      over the slot scrolls. On the panel, the whole slot. */}
       <rect
-        x={Math.min(slot.x, cx - capW / 2) - 6}
-        y={Math.min(slot.y, cy - capH / 2) - 6}
-        width={Math.max(slot.width, capW) + 12}
-        height={Math.max(slot.height, capH) + 12}
+        {...(ctx.tray
+          ? { x: cx - capW / 2 - 10, y: cy - capH / 2 - 10, width: capW + 20, height: capH + 20 }
+          : {
+              x: Math.min(slot.x, cx - capW / 2) - 6,
+              y: Math.min(slot.y, cy - capH / 2) - 6,
+              width: Math.max(slot.width, capW) + 12,
+              height: Math.max(slot.height, capH) + 12,
+            })}
         fill="transparent"
         tabIndex={0}
         role="slider"

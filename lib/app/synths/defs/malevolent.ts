@@ -1013,6 +1013,7 @@ const malevolent: SynthDef & { version: number } = {
   maker: 'PWM',
   year: 2022,
   heritage: 'An original British design, its analogue circuits by Future Sound Systems',
+  mainControls: ['vcf.cutoff', 'vcf.res', 'env1.decay', 'lfo.rate', 'vco2.coarse', 'vco1.fm2'],
   summary:
     'A semi-modular analogue mono synth with 32 mini keys: two VCOs whose saw, triangle and pulse can be mixed by three buttons each, noise and an aux input, a 2-pole multimode filter with separate low-pass, band-pass and high-pass inputs, two ADSRs, a VCA with drive and a drone switch, an LFO, an arpeggiator and a joystick, and 38 patch points, most of the inputs normalled so it plays with no cables.',
   view: { w: 1800 - OX, h: 1410 - OY },

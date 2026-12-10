@@ -143,6 +143,14 @@ const pearlSyncussion: SynthDef & { version: number } = {
   maker: 'Pearl',
   year: 1979,
   heritage: 'A two-channel drum synthesizer played from drum pads',
+  mainControls: [
+    'ch1.tune',
+    'ch1.decay',
+    'ch1.sweepSpeed',
+    'ch1.sweepRange',
+    'ch2.tune',
+    'ch2.decay',
+  ],
   summary:
     'Two identical channels, each two oscillators (alone, mixed, frequency-modulated or with noise) → a pitch sweep, an LFO and a sample and hold on pitch → a low-pass filter swept by the decay → a VCA, struck by a pad and louder and brighter the harder it is hit.',
   view: { w: 975, h: 1036 },

@@ -899,6 +899,14 @@ const polivoks: SynthDef & { version: number } = {
   year: 1982,
   heritage:
     'Designed by Vladimir Kuzmin and built by the Formanta radio factory, sold only in the USSR',
+  mainControls: [
+    'vcf.cutoff',
+    'vcf.resonance',
+    'fenv.decay',
+    'aenv.decay',
+    'gen2.detune',
+    'lfo.rate',
+  ],
   summary:
     'A Soviet duophonic synth: two generators with five waveforms and five octave ranges, Generator II able to frequency-modulate Generator I, and noise, into a low-pass or band-pass filter famous for its harsh, screaming resonance. Hold two keys and Generator I plays the higher, Generator II the lower. The filter and the amplifier each have an envelope that can repeat, and one modulator reaches both generators, the filter and the amplifier.',
   view: { w: 1750, h: 625 },

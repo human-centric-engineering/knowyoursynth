@@ -479,6 +479,14 @@ const edge: SynthDef & { version: number } = {
   maker: 'Behringer',
   year: 2021,
   heritage: 'Based on the 2017 Moog DFAM',
+  mainControls: [
+    'vcf.cutoff',
+    'vcf_eg.amt',
+    'vca_eg.decay',
+    'vco1.freq',
+    'vco1.eg_amt',
+    'clock.scale',
+  ],
   summary:
     'A semi-modular analogue percussion synth on the DFAM’s design: two oscillators (triangle or square, with hard sync and linear FM) and white or pink noise into a ladder filter, low- or high-pass, and a VCA, each moved by its own decay envelope. An 8-step sequencer sets each step’s pitch and velocity, on its own clock or MIDI and USB clock, with a 24-jack patchbay and MIDI.',
   view: { w: RIGHT - OX, h: BOTTOM - OY },

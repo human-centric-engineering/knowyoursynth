@@ -1569,6 +1569,14 @@ const oscar: SynthDef & { version: number } = {
   year: 1983,
   heritage:
     'Designed by Chris Huggett in Oxford: a programmable monophonic synth with duophonic playing',
+  mainControls: [
+    'vcf.frequency',
+    'vcf.separation',
+    'osc1.special',
+    'intro.delay',
+    'intro.pitch_mod',
+    'clock.tempo',
+  ],
   summary:
     'Two digital oscillators, with special and additive waveforms built from up to 24 harmonics, feed a dual 12 dB filter whose two cut-offs can be pulled up to four octaves apart, then a VCA. An LFO with a delayed INTRO route and a separate mod-wheel route, envelope repeats on a TEMPO clock, an arpeggiator and duophonic playing.',
   view: { w: X(RIGHT) + 6, h: 520 },

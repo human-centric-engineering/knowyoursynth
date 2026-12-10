@@ -1770,6 +1770,14 @@ const protein: SynthDef & { version: number } = {
   maker: 'Waldorf',
   year: 2025,
   heritage: 'Built on the original Waldorf Microwave 1’s 64 wavetables',
+  mainControls: [
+    'vcf.cutoff',
+    'osc1.table',
+    'osc1.wave',
+    'osc2.semitone',
+    'mm.s1.amount',
+    'dirt.level',
+  ],
   summary:
     'A compact digital wavetable synth: two oscillators on the Microwave 1’s 64 tables and a Dirt noise source, through one filter slot (low-pass, high-pass, drive or bypass) and an amplifier. Three envelopes (wave, filter and amp), two LFOs and an eight-slot matrix move it; two effect slots finish it. Eight voices are shared by four layers.',
   view: { w: RIGHT - OX, h: BOTTOM - OY },

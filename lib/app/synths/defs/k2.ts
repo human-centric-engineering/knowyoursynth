@@ -1462,6 +1462,7 @@ const k2: SynthDef & { version: number } = {
   maker: 'Behringer',
   year: 2019,
   heritage: 'Modelled on the 1978 Korg MS-20',
+  mainControls: ['lpf.cutoff', 'lpf.peak', 'eg2.decay', 'hpf.cutoff', 'mg.freq', 'vco2.pitch'],
   summary:
     'Two oscillators into a mixer, then a resonant high-pass and a resonant low-pass in series, then the amplifier. Two envelopes and one modulation generator are wired in already, and a 27-socket patch panel lets you take any of it apart.',
   view: { w: 2400, h: 762 },
