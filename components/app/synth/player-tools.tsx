@@ -488,7 +488,7 @@ function Setting({
  * has four settings, not three, so each step comes at a wider rail. Measured rather than a container query: a query
  * container contains its layout, which makes it the containing block of the rail's tooltips, positioned fixed.
  */
-export function useFootFit(fourSettings: boolean) {
+export function useFootFit(fourSettings: boolean, mount?: unknown) {
   const ref = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
     const rail = ref.current;
@@ -517,7 +517,7 @@ export function useFootFit(fourSettings: boolean) {
       cancelAnimationFrame(frame);
       ro.disconnect();
     };
-  }, [fourSettings]);
+  }, [fourSettings, mount]);
   return ref;
 }
 
@@ -528,7 +528,7 @@ export function useFootFit(fourSettings: boolean) {
  * words; each keeps its name in its tooltip). If it still does not fit, it wraps. Written as `data-fit`, as the foot's.
  * The rail and its parts are observed, so a part coming or going (the inspector, Signal) measures it again.
  */
-export function useTopFit() {
+export function useTopFit(mount?: unknown) {
   const ref = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
     const rail = ref.current;
@@ -575,7 +575,7 @@ export function useTopFit() {
       ro.disconnect();
       mo.disconnect();
     };
-  }, []);
+  }, [mount]);
   return ref;
 }
 

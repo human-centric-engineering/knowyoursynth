@@ -14,6 +14,13 @@ export const SMALL_QUERY = '(max-width: 1023px)';
 /** A phone's width: the panel's rails put their toggles and settings in a dropdown each (t-286). */
 export const PHONE_QUERY = '(max-width: 639px)';
 /**
+ * Where a synth opens in the phone player rather than the full panel (`f-phone-player`): a phone held upright (under
+ * 640 px wide), or one on its side (under 1024 px wide and under 480 px tall, where the full panel fits only as a
+ * strip). By the window's size, never by pointer or touch, so a narrow or short desktop window behaves as a phone does.
+ * `synth.css` repeats it for the first paint (`.kys-view-full`, `.kys-view-skeleton`): keep the two the same.
+ */
+export const PHONE_PLAYER_QUERY = '(max-width: 639px), (max-width: 1023px) and (max-height: 479px)';
+/**
  * A tablet held upright: portrait, too wide to be a phone, and with a touch screen (a tall, narrow desktop window is not
  * one). Any pointer, not just the main one: a tablet with a trackpad attached is still a tablet.
  */
@@ -45,15 +52,40 @@ const subscribeStorage = (change: () => void) => {
 /** Whether the note was put away. Read as the page renders, not after, so it never shows for a frame first. */
 const readSeen = () => readStored(STORAGE_KEYS.rotateSeen) === true;
 
-export function RotatePrompt() {
+/**
+ * The note, or where the phone player would open (`PHONE_PLAYER_QUERY`), a bar with the way back to it in the note's
+ * place: shown whether or not the note was put away, and with no OK, so someone who reached the full panel by a stray
+ * tap is never left on it with no way back. It replaces both of the note's wordings.
+ */
+export function RotatePrompt({ onPhonePlayer }: { onPhonePlayer?: () => void }) {
   const small = useMediaQuery(SMALL_QUERY);
   const tablet = useMediaQuery(PORTRAIT_TABLET_QUERY);
+  const phonePlayer = useMediaQuery(PHONE_PLAYER_QUERY) && !!onPhonePlayer;
   const stored = useSyncExternalStore(subscribeStorage, readSeen, () => false);
   const [dismissed, setDismissed] = useState(false);
   const setSeen = () => {
     writeStored(STORAGE_KEYS.rotateSeen, true);
     setDismissed(true);
   };
+  if (phonePlayer)
+    return (
+      <div
+        role="note"
+        className="flex items-center justify-between gap-3 rounded-lg border border-(--kys-line) bg-(--kys-surface) px-3 py-2 text-sm"
+      >
+        <p className="leading-snug text-(--kys-muted)">
+          This is the full panel. The phone player has the keys and the main controls, sized for
+          this screen.
+        </p>
+        <button
+          type="button"
+          onClick={onPhonePlayer}
+          className="kys-label h-11 shrink-0 rounded-md bg-(--kys-text) px-3 text-(--kys-ground)"
+        >
+          Phone player
+        </button>
+      </div>
+    );
   if (!small || stored || dismissed) return null;
   return (
     <div

@@ -5157,3 +5157,296 @@ a.kys-link-shot:hover .kys-link-title {
   border-color: var(--kys-line);
   color: var(--kys-text);
 }
+
+/* ── The phone player (`f-phone-player`) ──────────────────────────────────────────────────────────────────────── */
+/* The first paint, before the page has read the window and the stored choice: the full panel and the phone player's
+skeleton are both in the HTML, and this query (`PHONE_PLAYER_QUERY` in `rotate-prompt.tsx`: keep the two the same)
+shows one. Once the client has read both, the page mounts the chosen view alone and these classes are gone. */
+.kys-view-skeleton {
+  display: none;
+}
+@media (max-width: 639px), (max-width: 1023px) and (max-height: 479px) {
+  .kys-view-full {
+    display: none;
+  }
+  .kys-view-skeleton {
+    display: block;
+  }
+}
+
+.kys-phone {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'head tools'
+    'pic pic'
+    'trans trans'
+    'tray tray'
+    'yours yours'
+    'keys keys';
+  gap: 10px;
+  margin-inline: -8px;
+}
+.kys-phone-header {
+  grid-area: head;
+  display: flex;
+  min-width: 0;
+  min-height: 48px;
+  align-items: center;
+}
+.kys-phone-tools {
+  grid-area: tools;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.kys-phone-picture,
+.kys-phone-step {
+  grid-area: pic;
+}
+.kys-phone-picture {
+  display: block;
+  width: 100%;
+  border-radius: 10px;
+  padding: 4px 0;
+}
+.kys-phone-ring {
+  fill: none;
+  stroke: #f6a63a;
+  stroke-width: 7;
+  opacity: 0.9;
+}
+.kys-phone-step {
+  border: 1px solid var(--kys-line);
+  border-radius: 10px;
+  background: var(--kys-surface);
+  padding: 10px 12px;
+}
+.kys-phone-transport {
+  grid-area: trans;
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+}
+.kys-phone-yours {
+  grid-area: yours;
+  border: 1px solid var(--kys-line);
+  border-radius: 10px;
+  background: var(--kys-surface);
+  padding: 10px 12px;
+}
+.kys-phone-keys {
+  grid-area: keys;
+  position: sticky;
+  /* above the bar of four sheet buttons, which is pinned under it */
+  bottom: calc(3.5rem + env(safe-area-inset-bottom));
+  z-index: 30;
+  background: var(--kys-ground);
+  padding-top: 4px;
+}
+.kys-phone-btn {
+  display: inline-flex;
+  height: 2.75rem;
+  min-width: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--kys-line);
+  border-radius: 8px;
+  background: var(--kys-surface);
+  padding-inline: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--kys-text);
+}
+.kys-phone-btn:disabled {
+  opacity: 0.45;
+}
+.kys-phone-btn.is-main {
+  border-color: var(--kys-accent);
+  background: var(--kys-accent);
+  color: var(--kys-accent-ink, var(--kys-ground));
+}
+.kys-phone-link {
+  min-height: 2.75rem;
+  padding-inline: 6px;
+  font-size: 13px;
+  color: var(--kys-accent);
+}
+.kys-phone-chip {
+  min-height: 2.25rem;
+  border: 1px solid var(--kys-line);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 13px;
+}
+.kys-phone-chip[aria-pressed='true'] {
+  border-color: var(--kys-accent);
+  background: var(--kys-raised);
+  color: var(--kys-text);
+}
+.kys-phone-skel-block {
+  grid-column: 1 / -1;
+  border-radius: 10px;
+  background: var(--kys-surface);
+}
+
+/* The tray: in the faceplate's own colours (`faceRoles()`). The cells scroll with the page, so they pan vertically;
+a knob turns by a sideways drag and a fader from its cap (`PanelCtx.tray`). */
+.kys-tray {
+  grid-area: tray;
+  border-radius: 12px;
+  background: linear-gradient(
+    180deg,
+    var(--kys-stage-hi, var(--kys-surface)),
+    var(--kys-stage, var(--kys-surface))
+  );
+  color: var(--kys-text);
+  padding: 8px 10px 10px;
+  touch-action: pan-y;
+}
+.kys-tray-head {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.kys-tray-cells {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 6px;
+}
+.kys-tray-cell {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 10px;
+  padding: 4px 2px 6px;
+}
+.kys-tray-cell[data-lit] {
+  box-shadow: 0 0 0 2px var(--kys-accent);
+}
+.kys-tray-cell[data-own] {
+  box-shadow: inset 0 0 0 1px var(--kys-line);
+}
+.kys-tray-svg {
+  display: block;
+  width: 84px;
+  height: 84px;
+  overflow: visible;
+}
+.kys-tray-num {
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  display: grid;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+}
+.kys-tray-name {
+  max-width: 100%;
+  min-height: 1.75rem;
+  overflow: hidden;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+.kys-tray-value {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--kys-muted);
+}
+.kys-tray-segments {
+  display: flex;
+  min-height: 84px;
+  width: 100%;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+}
+.kys-tray-segments > button {
+  min-height: 1.75rem;
+  overflow: hidden;
+  border: 1px solid var(--kys-line);
+  border-radius: 6px;
+  padding-inline: 4px;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.kys-tray-segments > button[aria-checked='true'] {
+  border-color: var(--kys-accent);
+  background: var(--kys-accent);
+  color: var(--kys-accent-ink, #000);
+}
+.kys-tray-select,
+.kys-tray-range {
+  width: 100%;
+  min-height: 2.75rem;
+  margin-block: 20px;
+}
+.kys-tray-select {
+  border: 1px solid var(--kys-line);
+  border-radius: 6px;
+  background: var(--kys-surface);
+  padding-inline: 6px;
+  font-size: 12px;
+}
+
+/* A phone on its side: one header row with the patch and Play in it, the tray in one row that scrolls sideways beside
+Make it yours (or the step card), and the keys under them. The picture is left to the full panel. */
+@media (min-width: 640px) {
+  .kys-phone {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      'head trans tools'
+      'tray tray side'
+      'keys keys keys';
+    gap: 6px 10px;
+  }
+  .kys-phone-picture {
+    display: none;
+  }
+  .kys-phone-step,
+  .kys-phone-yours {
+    grid-area: side;
+    max-width: 260px;
+    max-height: 150px;
+    overflow-y: auto;
+  }
+  .kys-tray {
+    padding: 4px 8px 6px;
+  }
+  .kys-tray-cells {
+    display: flex;
+    overflow-x: auto;
+    padding-right: 24px;
+  }
+  .kys-tray-cell {
+    width: 96px;
+    flex: none;
+  }
+  .kys-tray-svg {
+    width: 64px;
+    height: 64px;
+  }
+  .kys-phone-keys {
+    position: static;
+  }
+}
