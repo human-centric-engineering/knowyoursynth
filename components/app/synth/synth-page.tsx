@@ -3416,8 +3416,8 @@ function Synth({
     openSheet('inspector');
   };
   // The patch's own moves, for Make it yours: a library sound's, or a lesson of the user's own. None under a sound of
-  // the user's own with no lesson, whose library sound underneath is not what is on the panel.
-  const phoneTweaks = openSound && !ownLesson ? [] : (shown?.tweaks ?? []);
+  // the user's own or a shared sound with no lesson, whose library sound underneath is not what is on the panel.
+  const phoneTweaks = (openSound || sharedPanel) && !ownLesson ? [] : (shown?.tweaks ?? []);
 
   return (
     <div

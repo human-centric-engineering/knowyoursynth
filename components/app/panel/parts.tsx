@@ -1900,9 +1900,13 @@ const tipFrom = (e: PointerEvent<SVGElement>, kind: ItemFocus['kind'], id: strin
   tip: e.pointerType === 'mouse',
 });
 
-function useHover(kind: ItemFocus['kind'], id: string): HoverHandlers {
+function useHover(kind: ItemFocus['kind'], id: string, tray = false): HoverHandlers {
   return {
-    onPointerEnter: (e) => focusStore.set(tipFrom(e, kind, id)),
+    // In the phone player's tray a finger enters a control as it starts a scroll: only a mouse's entry focuses it there.
+    onPointerEnter: (e) => {
+      if (tray && e.pointerType !== 'mouse') return;
+      focusStore.set(tipFrom(e, kind, id));
+    },
     // A cable that has just been plugged in here keeps its card up until the pointer leaves the jack.
     onPointerMove: (e) => {
       if (e.pointerType === 'mouse' && !e.buttons)
@@ -1943,18 +1947,20 @@ function useKnobDrag(
         e.preventDefault();
         e.currentTarget.setPointerCapture(e.pointerId);
       } else if (e.pointerType === 'mouse') {
-        // A mouse does not scroll by dragging: no text selection as it turns.
+        // A mouse does not scroll by dragging: it takes the knob at once, with no text selection as it turns.
         e.preventDefault();
+        e.currentTarget.setPointerCapture(e.pointerId);
       }
+      const turning = !tray || e.pointerType === 'mouse';
       drag.current = {
         x: e.clientX,
         y: e.clientY,
         v: c.kind === 'enum' ? optionIndex(c, value) : toPos(c, num(value)),
         moved: false,
-        turning: !tray,
+        turning,
       };
-      // In the tray the press may yet be a scroll: the control is focused once it is a turn, or on a tap.
-      if (!tray)
+      // In the tray a finger's press may yet be a scroll: the control is focused once it is a turn, or on a tap.
+      if (turning)
         focusStore.set({ kind: 'control', id: c.id, x: e.clientX, y: e.clientY, tip: false });
     },
     onPointerMove: (e) => {
@@ -2814,7 +2820,7 @@ export const Knob = memo(function Knob({
 }: ControlPartProps<KnobControl>) {
   const g = KNOB_GEOM[c.style] || KNOB_GEOM['d-silver'];
   const angle = valueAngle(c, value);
-  const hover = useHover('control', c.id);
+  const hover = useHover('control', c.id, ctx.tray);
   const drag = useKnobDrag(c, value, onChange, ctx.tray);
   const showGhost =
     target != null &&
@@ -3463,7 +3469,7 @@ export const Fader = memo(function Fader({
   onChange,
 }: ControlPartProps<FaderControl>) {
   const value = num(raw);
-  const hover = useHover('control', c.id);
+  const hover = useHover('control', c.id, ctx.tray);
   const drag = useFaderDrag(c, value, onChange);
   const vert = c.orient !== 'h';
   const len = c.len || 200;

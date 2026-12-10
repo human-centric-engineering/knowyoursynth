@@ -186,8 +186,6 @@ export interface TrayProps {
   /** The tray's head: what it shows, and Undo. */
   head: ReactNode;
   face?: CSSProperties;
-  /** Draw the panel's gradients and filters: not while the panel picture, which draws them, is on the page. */
-  defs?: boolean;
 }
 
 export function Tray({
@@ -200,19 +198,16 @@ export function Tray({
   onInspect,
   head,
   face,
-  defs = true,
 }: TrayProps) {
   const byId = controlMap(def);
   const moving = useStore(moveStore);
   return (
     <section aria-label="Controls" className="kys-tray" style={face}>
-      {/* The gradients and filters the panel's parts draw with, where the panel picture (which has them) is not on the
-      page: drawn by both, every id would be on the page twice. */}
-      {defs && (
-        <svg width="0" height="0" aria-hidden="true" className="absolute">
-          <PanelDefs />
-        </svg>
-      )}
+      {/* The gradients and filters the panel's parts draw with, drawn here as well as by the panel picture: the picture is
+      not displayed in landscape, and a reference into an SVG that is not displayed does not resolve. */}
+      <svg width="0" height="0" aria-hidden="true" className="absolute">
+        <PanelDefs />
+      </svg>
       <div className="kys-tray-head">{head}</div>
       <ul className="kys-tray-cells">
         {cells.map((cell) => {

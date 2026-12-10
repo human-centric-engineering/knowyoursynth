@@ -349,7 +349,6 @@ export function PhonePlayer({
         onInspect={onInspect}
         head={head}
         face={face}
-        defs={stepCard}
       />
 
       {!step && (

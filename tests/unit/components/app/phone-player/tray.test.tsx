@@ -81,6 +81,16 @@ describe('a knob in the tray', () => {
     expect(Number(v)).toBeGreaterThan(Number(modelD.init['filter.cutoff']));
   });
 
+  it('turns at once with a mouse, which does not scroll by dragging', () => {
+    const onChange = tray(modelD, ['filter.cutoff']);
+    const knob = screen.getByRole('slider', { name: /CUTOFF/ });
+    fireEvent.pointerDown(knob, { ...at(100, 100), pointerType: 'mouse' });
+    fireEvent.pointerMove(knob, { ...at(140, 100), pointerType: 'mouse' });
+    expect(Number(onChange.mock.calls.at(-1)?.[1])).toBeGreaterThan(
+      Number(modelD.init['filter.cutoff'])
+    );
+  });
+
   it('calls the same change as the panel’s own knob, for the same key', () => {
     const c = modelD.controls.find(
       (x): x is KnobControl => x.id === 'filter.cutoff' && x.type === 'knob'
