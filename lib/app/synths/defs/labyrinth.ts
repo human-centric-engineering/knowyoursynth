@@ -695,7 +695,7 @@ controls.push({
   style: 'obxa',
   kind: 'enum',
   def: 2,
-  options: QTZ_NAMES.map((label, i) => ({ v: i, label: '', a: -150 + 20 * i })),
+  options: QTZ_NAMES.map((_, i) => ({ v: i, label: '', a: -150 + 20 * i })),
   fmt: (v) => `${Number(v) + 1}: ${QTZ_NAMES[Number(v)] || QTZ_NAMES[0]}`,
   label: 'QTZ SCALE',
   labelPos: 'none',
