@@ -27,6 +27,8 @@ const NO_CUTOFF_KNOB = new Set([
   '0-coast',
   'pearl-syncussion',
   'behringer-syncussion',
+  // The Labyrinth's filter is on its own path (`EngineParams.labyrinth`), so no knob moves the fixed voice's cutoff.
+  'labyrinth',
 ]);
 
 describe('SynthDef.mainControls', () => {

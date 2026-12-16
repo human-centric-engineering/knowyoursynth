@@ -171,7 +171,7 @@ export const DESIGNED: SoundSpec[] = [
     id: 'lab-sixteen-bit-line',
     name: 'Sixteen-Bit Line',
     ref: 'Both sequencers chained into one sixteen-bit bassline that repeats once a bar',
-    artist: 'Electro',
+    artist: 'Sequencer music',
     tags: ['bass', 'seq', 'chain'],
     level: 2,
     blurb: 'A folded, punchy bassline sixteen steps long: SEQ1’s eight bits, then SEQ2’s.',
