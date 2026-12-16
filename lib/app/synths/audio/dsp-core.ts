@@ -3797,10 +3797,11 @@ function createVoice(
           lfo2: S[SI.lfo2],
           env1: S[SI.env1],
           env2: S[SI.env2],
-          env1Stage: P.easel || P.moog || P.trap ? undefined : envStage(env[0]),
-          env2Stage: P.easel || P.moog ? undefined : envStage(env[1]),
-          cutoff: P.easel || P.moog || P.solar ? undefined : fcNow,
-          amp: P.easel || P.moog || P.solar ? undefined : vcaGain,
+          // the Labyrinth runs its own filter, VCAs and envelopes, not the fixed voice's
+          env1Stage: P.easel || P.moog || P.trap || P.labyrinth ? undefined : envStage(env[0]),
+          env2Stage: P.easel || P.moog || P.labyrinth ? undefined : envStage(env[1]),
+          cutoff: P.easel || P.moog || P.solar || P.labyrinth ? undefined : fcNow,
+          amp: P.easel || P.moog || P.solar || P.labyrinth ? undefined : vcaGain,
           oscs: oscMask(),
           lfoHz: lfoHzNow,
           lfo2Hz: L2 ? lfo2HzNow : undefined,
@@ -3883,18 +3884,19 @@ function createVoice(
   /** Nothing held, the loudness envelope finished and the VCA shut: the voice is silent until its next note. */
   const idle = () =>
     !P ||
-    (held.length === 0 &&
-      !P.trig.drone &&
-      !P.vca.bias &&
-      // a running Subharmonicon clock opens its own gates, so its voice must keep stepping
-      !(P.subharm && subharm.running()) &&
-      // nor does the DFAM's, and its own envelopes ring on after the keys
-      !(P.dfam && dfam.busy()) &&
-      // nor does the Labyrinth's: its sequencers fire its envelopes
-      !(P.labyrinth && lab.busy()) &&
-      env[vcaEnvIdx()].stage === 0 &&
-      !(perNote() && slotEnv.some((e) => e.stage !== 0)) &&
-      vcaGain < 1e-6);
+    // the Labyrinth's own envelopes and VCAs make its sound: the fixed voice's envelope and vcaGain never move on it
+    (P.labyrinth
+      ? held.length === 0 && !lab.busy()
+      : held.length === 0 &&
+        !P.trig.drone &&
+        !P.vca.bias &&
+        // a running Subharmonicon clock opens its own gates, so its voice must keep stepping
+        !(P.subharm && subharm.running()) &&
+        // nor does the DFAM's, and its own envelopes ring on after the keys
+        !(P.dfam && dfam.busy()) &&
+        env[vcaEnvIdx()].stage === 0 &&
+        !(perNote() && slotEnv.some((e) => e.stage !== 0)) &&
+        vcaGain < 1e-6);
   /** Copy the signals this voice's cross-module cables read from the other voice (`peer` = its signal array). */
   function link(peer: Float64Array) {
     for (let j = 0; j < xNeed.length; j++) S[NS + xNeed[j]] = peer[xNeed[j]];

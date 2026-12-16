@@ -369,12 +369,13 @@ export function createLabyrinth(
 
   function doReset() {
     for (let s = 0; s < 2; s++) armed[s] = true;
-    pos[0] = 0;
-    pos[1] = chained ? chainOff % ringLen(1) : 0;
+    // the recall first: it clears BIT SHIFT 2's chained offset, which places SEQ2's head
     if (P && P.resetRecall) {
       load(P, 0);
       load(P, 1);
     }
+    pos[0] = 0;
+    pos[1] = chained ? chainOff % ringLen(1) : 0;
   }
 
   // which sequencers fired an on bit this sample
@@ -498,6 +499,8 @@ export function createLabyrinth(
   function step(note: number, keyGate: boolean, keyHit: boolean): number {
     if (!P) return 0;
     const p = P;
+    // cleared before the buttons, so ADVANCE's tick fires the envelopes as a clock's does
+    fired[0] = fired[1] = false;
 
     // ── the app's clock ──
     if (extStop) {
@@ -605,7 +608,6 @@ export function createLabyrinth(
       edge[s] = hi && !clkPrev[s];
       clkPrev[s] = hi;
     }
-    fired[0] = fired[1] = false;
     for (let s = 0; s < 2; s++) {
       // CLOCK 2 is normalled to CLOCK 1
       const t = cabled[D_CLK[s]] ? edge[s] : c1 ? edge[0] : intTick;

@@ -331,14 +331,25 @@ describe('labyrinth core: the sequencers', () => {
     b.press('flip1');
     b.press('reset');
     expect(b.core.meters().bits[0]).toBe(maskOf(ON(0)));
+    // chained, the recall clears BIT SHIFT 2's offset, and SEQ2's head goes with it
+    const c = rig(lab({ chain: true, resetRecall: true }));
+    c.press('shift2', 'shift2', 'shift2');
+    expect(c.core.stages()[1]).toBe(3);
+    c.press('reset');
+    expect(c.core.stages()[1]).toBe(0);
+    c.press('unshift2');
+    expect(c.core.stages()[1]).toBe(0);
   });
 
   it('ADVANCE moves both heads a bit and plays it, only while stopped', () => {
     const r = rig(lab({ seq: [seq({ bits: ON(1) }), seq()] }));
     r.core.press('next');
-    const rec = r.run(10, ['lbTrig1']);
+    const rec = r.run(10, ['lbTrig1', 'lbEg1', 'lbEg2']);
     expect(r.core.stages()).toEqual([1, 1]);
     expect(edges(rec.lbTrig1)).toEqual([0]);
+    // and fires the envelopes as a clock would, so the bit sounds
+    expect(peak(rec.lbEg1)).toBeGreaterThan(0.1);
+    expect(peak(rec.lbEg2)).toBeGreaterThan(0.1);
     const run = rig(lab({ run: true, tempo: 1 }));
     run.run(10);
     run.press('next');
