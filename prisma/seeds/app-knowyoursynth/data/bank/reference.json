@@ -5872,15 +5872,6 @@
       "source": "https://en.wikipedia.org/wiki/Roland_D-50"
     },
     {
-      "id": "roland-se-02",
-      "name": "Roland Boutique SE-02",
-      "maker": "Roland",
-      "year": "2017",
-      "kind": "module",
-      "text": "An analogue synth module made with Studio Electronics, with discrete circuitry, three VCOs, a 24dB low-pass filter, cross-modulation, 384 presets and a 16-step sequencer.",
-      "source": "https://www.roland.com/us/company/press_releases/2017/ROLAND-INTRODUCES-SE-02-ANALOG-SYNTHESIZER/"
-    },
-    {
       "id": "roland-sh-01a",
       "name": "Roland Boutique SH-01A",
       "maker": "Roland",

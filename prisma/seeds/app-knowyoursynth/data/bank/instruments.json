@@ -994,6 +994,16 @@
       "source": "https://news.hummingbirdmedia.com/moog-unveils-labyrinth-a-generative-sequencing-synthesizer-for-endless-sonic-exploration"
     },
     {
+      "id": "roland-se-02",
+      "name": "Roland Boutique SE-02",
+      "maker": "Roland",
+      "year": "2017",
+      "kind": "module",
+      "app": ["se-02"],
+      "text": "An analogue synth module made with Studio Electronics on the Minimoog Model D's lines, with three VCOs, output feedback, three cross-modulation routes, a 24dB ladder low-pass, a delay, 384 presets at launch and a 16-step sequencer.",
+      "source": "https://www.roland.com/us/company/press_releases/2017/ROLAND-INTRODUCES-SE-02-ANALOG-SYNTHESIZER/"
+    },
+    {
       "id": "arturia-microfreak",
       "name": "Arturia MicroFreak",
       "maker": "Arturia",

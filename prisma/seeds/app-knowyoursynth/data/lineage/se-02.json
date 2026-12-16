@@ -1,0 +1,61 @@
+{
+  "synth": "se-02",
+  "title": "From the Minimoog to a Boutique box, by way of Studio Electronics",
+  "intro": "The SE-02 is Studio Electronics’ Minimoog idea, made small for Roland. Studio Electronics began by building Minimoogs into racks, and its own designs kept the Model D’s three oscillators and ladder filter while borrowing from Oberheim and ARP. The SE-02 takes the Model D as its feature reference and adds what Studio Electronics had learned since: cross-modulation, an output fed back into the filter, a delay and a sequencer.",
+  "timeline": [
+    {
+      "year": "1970",
+      "name": "Minimoog Model D",
+      "tag": "The reference",
+      "text": "Three oscillators, a mixer, the 24 dB ladder filter and two contours wired together with no patch cables. The SE-02 keeps that voice, its footages and waves, and its decay-as-release switch."
+    },
+    {
+      "year": "1989",
+      "name": "Studio Electronics Midimini",
+      "text": "Studio Electronics’ first instrument: a Minimoog rebuilt as a rack module with MIDI."
+    },
+    {
+      "year": "1993",
+      "name": "Studio Electronics SE-1",
+      "text": "Its own three-oscillator analogue monosynth under digital control, with patch memory, in a rack."
+    },
+    {
+      "year": "2014",
+      "name": "Studio Electronics Boomstar",
+      "text": "A family of small desktop analogue monosynths, each with a filter modelled on a classic one. The SE-02’s FEEDBACK is its Boomstar feedback circuit."
+    },
+    {
+      "year": "2017",
+      "name": "Roland SE-02",
+      "tag": "This synth",
+      "text": "The first of Roland’s Boutique Designer Series: Studio Electronics’ design in Roland’s small case, with three VCOs, three cross-modulation routes, FEEDBACK, two envelopes, an LFO, a delay and a 16-step sequencer, its board converted to surface-mount parts."
+    },
+    {
+      "year": "2018",
+      "name": "Firmware 1.10 and 1.11",
+      "text": "A fourth bank of presets, ties and real-time recording in the sequencer, and a PWM LFO; then OSC 2 at LO taken off the keyboard so it can run as a free modulator."
+    }
+  ],
+  "relatives": [
+    {
+      "name": "Minimoog Model D",
+      "years": "1970, reissued 2016",
+      "text": "The reference: three oscillators, a mixer with an external input, the ladder filter and two contours. It has no cross-modulation knobs, no feedback knob and no delay."
+    },
+    {
+      "name": "Behringer Model D",
+      "years": "2018",
+      "text": "Another small box built on the Minimoog, a close copy with patch points where the SE-02 adds its own features."
+    },
+    {
+      "name": "Studio Electronics Midimini V30",
+      "years": "2019",
+      "text": "Studio Electronics’ return to its first instrument: a three-oscillator Minimoog-style core in a rack, with an LFO, ring modulation and overdrive."
+    },
+    {
+      "name": "Studio Electronics SE-3X",
+      "years": "2021",
+      "text": "The SE-1’s descendant: three oscillators, mono or three-note paraphonic, with four switchable filters."
+    }
+  ]
+}

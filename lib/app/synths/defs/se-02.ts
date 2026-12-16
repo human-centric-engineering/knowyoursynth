@@ -120,7 +120,17 @@ const text = (x: number, y: number, t: string, size = 11, rest: TextRest = {}): 
   });
 };
 const knob = (id: string, x: number, y: number, label: string, rest: KnobRest, r = 22): void => {
-  controls.push({ id, type: 'knob', x, y: Y(y), r, style: 'd-silver', labelPos: 'none', ...rest });
+  controls.push({
+    id,
+    type: 'knob',
+    x,
+    y: Y(y),
+    r,
+    style: 'd-silver',
+    labelPos: 'none',
+    ...(label ? { label } : {}),
+    ...rest,
+  });
   if (label) text(x, y - 52, label, 11.5);
 };
 const slide = (id: string, x: number, y: number, rest: SlideRest, h = 38): void => {
@@ -218,6 +228,8 @@ knob('control.whlMix', 68, 413, '', {
   max: 10,
   def: 0,
   module: 'mod',
+  label: 'WHL MIX',
+  name: 'Wheel mix',
   scale: { ticks: 11 },
   fmt: (v) => (v <= 0.05 ? 'LFO' : v >= 9.95 ? 'XMOD' : `${Math.round(v * 10)} % XMOD`),
   help: 'What the mod wheel adds: the LFO, fully left, through the MWHL switches; the cross-modulation XMOD TO MW picks, fully right; half of each at 50/50.',
@@ -326,6 +338,7 @@ knob('osc.tune', 288, 206, 'TUNE', {
     max: 7,
     def: 0,
     module: 'osc',
+    name: `OSC ${n} fine`,
     scale: { nums: [-7, -5, -3, -1, 1, 3, 5, 7], ticks: 15, numR: 1.75, size: 9 },
     fmt: (v, values) => fmtSemi(n === 2 && values?.['osc2.range'] === 'lo' ? v * COARSE : v),
     help:
@@ -362,6 +375,8 @@ knob(
     max: 5,
     def: 0,
     module: 'osc',
+    label: 'ENV1',
+    name: 'ENV1 to OSC 2',
     scale: { ticks: 11 },
     fmt: (v) => fmtSemi(env1Semi(v)),
     help: 'The filter envelope (ENV 1) bends OSC 2’s pitch: right of centre up, left down, at the start of each note. With SYNC on it is the classic sweeping sync sound.',
@@ -571,6 +586,7 @@ const envKnob = (
     max: 10,
     def,
     module: 'env',
+    name: `ENV ${id[3]} ${label.toLowerCase()}`,
     scale: id.endsWith('sustain') ? S10 : ENV_SCALE,
     fmt: id.endsWith('sustain') ? undefined : (v) => fmtTime(envTime(v)),
     help,
