@@ -966,13 +966,14 @@ text(239, 475, 'EXIT', 9.5);
 const STEP_X = [
   535, 591, 647, 703, 759, 815, 871, 928, 1142, 1198, 1254, 1310, 1366, 1422, 1478, 1534,
 ];
-const BANKS = ['A', 'B', 'C', 'USER'];
+// the bank buttons by their control ids' spelling; the panel prints them in capitals
+const BANKS = ['A', 'B', 'C', 'User'];
 const seqButtons: Record<string, SeqButton> = { 'seq.manual': 'run' };
 const STEP_HERE = (i: number): string =>
   `Here it is the sequencer’s step ${i + 1}: a press chooses the step, a press on the chosen step turns it on or off.`;
 STEP_X.forEach((x, i) => {
-  const bank = BANKS[i] as string | undefined;
-  const id = bank ? `seq.bank${bank === 'USER' ? 'User' : bank}` : `seq.step${i + 1}`;
+  const bank = (BANKS[i] as string | undefined)?.toUpperCase();
+  const id = bank ? `seq.bank${BANKS[i]}` : `seq.step${i + 1}`;
   text(x, 570, String(i + 1), 10);
   if (bank) text(x, 491, bank, 10);
   else if (i < 14) text(x, 491, `[${i - 4}]`, 10);
@@ -986,7 +987,7 @@ STEP_X.forEach((x, i) => {
     label: bank ?? String(i + 1),
     name: bank ? `Bank ${bank} / step ${i + 1}` : `Step ${i + 1}`,
     help: bank
-      ? `Bank ${bank} in PATCH: ${bank === 'USER' ? 'the 128 patches you write' : 'preset patches, read-only (A pressed twice is bank D)'}. Step ${i + 1} of the 16-step sequencer in SEQ. ${STEP_HERE(i)}`
+      ? `Bank ${bank} in PATCH: ${BANKS[i] === 'User' ? 'the 128 patches you write' : 'preset patches, read-only (A pressed twice is bank D)'}. Step ${i + 1} of the 16-step sequencer in SEQ. ${STEP_HERE(i)}`
       : `Step ${i + 1} of the 16-step sequencer in SEQ, a patch number in PATCH, and a key of the one-octave keyboard with PLAY. ${STEP_HERE(i)}`,
   });
   seqButtons[id] = { step: i };

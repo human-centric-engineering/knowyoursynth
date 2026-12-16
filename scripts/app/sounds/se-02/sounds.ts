@@ -357,7 +357,7 @@ export const SOUNDS: SoundSpec[] = [
     id: 'se02-feedback-growl',
     name: 'Feedback Growl',
     ref: 'A sawtooth bass driven by FEEDBACK, the voice’s own output fed back into the filter',
-    artist: 'Electro',
+    artist: 'Synth bass',
     tags: ['bass', 'drive', 'feedback'],
     level: 2,
     blurb: 'A dirty, snarling bass that gets angrier the harder the feedback is pushed.',
