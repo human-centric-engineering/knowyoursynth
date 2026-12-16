@@ -1,0 +1,1635 @@
+{
+  "synth": "labyrinth",
+  "version": 1,
+  "sounds": [
+    {
+      "id": "lab-first-steps",
+      "name": "First Steps",
+      "ref": "The manual’s guided start, “Exploring the Labyrinth”: four bits of SEQ1 playing a major arpeggio on the sine",
+      "artist": "Moog Music",
+      "tags": ["seq", "arpeggio", "starter"],
+      "level": 1,
+      "blurb": "Four lit bits of SEQ1 play a major arpeggio on the sine VCO, with rests between.",
+      "how": "The manual starts from the panel as it comes: clear the sequencers, flip bits 1, 3, 5 and 6 of SEQ1 on as the write head passes, start the clock, then turn SEQ1 AMT to QTZ and CV RANGE to 12 o’clock so the bits’ voltages snap to a major scale. On the hardware those voltages are whatever the flips stored; this lesson sets them under EDIT to the root, a third, a fifth and the octave, so it plays the same each time.",
+      "phrase": {
+        "bpm": 100,
+        "loop": true,
+        "steps": [[0, 60, 4]]
+      },
+      "steps": [
+        {
+          "title": "The sine",
+          "module": "osc",
+          "why": "The VCO at middle C into the mixer at unity; the folder path is clean with FOLD down. The Default patch already has both.\n- VCO FREQUENCY 4.66 · C4 · 262 Hz\n- VCO LVL 5\n- Listen for: with a key, a soft sine blip with a short tail.",
+          "set": {
+            "vco.freq": 4.66,
+            "mix.vco": 5
+          }
+        },
+        {
+          "title": "Four bits",
+          "module": "mod",
+          "why": "EDIT shows the BUFFER, the pattern the sound starts from. Light bits 1, 3, 5 and 6 of SEQ1 and give them the root, a third, a fifth and the octave; the quantiser snaps them to C major and SEQ1 AMT at QTZ plays them in tune.\n- EDIT lit\n- QTZ SCALE 3: Major\n- VCO SEQ1 AMT 10 · QTZ: 1 V an octave\n- SEQ1 BIT 1 lit\n- SEQ1 BIT 3 lit\n- SEQ1 BIT 3 VOLTAGE 0.67 · 0.67 V · +4 semitones at QTZ\n- SEQ1 BIT 5 lit\n- SEQ1 BIT 5 VOLTAGE 1.17 · 1.17 V · +7 semitones at QTZ\n- SEQ1 BIT 6 lit\n- SEQ1 BIT 6 VOLTAGE 2 · 2.00 V · +12 semitones at QTZ\n- SEQ1 CV RANGE 5: half of each voltage reaches the quantiser, as the manual sets it\n- Listen for: nothing yet: the bits wait for the clock.",
+          "set": {
+            "seq.edit": true,
+            "seq.quantize": 2,
+            "vco.seq1_amt": 10,
+            "seq1.bit1": true,
+            "seq1.bit3": true,
+            "seq1.cv3": 0.67,
+            "seq1.bit5": true,
+            "seq1.cv5": 1.17,
+            "seq1.bit6": true,
+            "seq1.cv6": 2,
+            "seq1.cv_range": 5
+          }
+        },
+        {
+          "title": "Run",
+          "module": "mod",
+          "why": "RUN / STOP lit, on the app’s clock: both sequencers step a sixteenth at a time while Play runs. EDIT off shows the lamps live, green under each play head and red on each on bit.\n- EDIT off\n- RUN / STOP lit\n- Listen for: C, E, G and the octave on the sine, each lit bit a note and each dark one a rest.",
+          "set": {
+            "seq.edit": false,
+            "transport.run": true
+          }
+        }
+      ],
+      "context": {
+        "seq1.cv_range": "In this sound: how wide the four voltages reach. Fully down every bit plays the root.",
+        "seq.quantize": "In this sound: the major scale every voltage snaps to."
+      },
+      "tweaks": [
+        {
+          "id": "seq1.cv_range",
+          "try": "Turn SEQ1 CV RANGE fully clockwise",
+          "hear": "The same bits spread twice as wide: the notes leap further, still in C major."
+        },
+        {
+          "id": "seq1.corrupt",
+          "try": "Turn SEQ1 CORRUPT to 3",
+          "hear": "Now and then a bit takes a new voltage as the write head passes: the rhythm holds and the melody wanders."
+        },
+        {
+          "id": "eg2.decay",
+          "try": "Turn EG2 DECAY to 8",
+          "hear": "Each note rings on into the next, a music box rather than a blip."
+        }
+      ]
+    },
+    {
+      "id": "lab-five-against-eight",
+      "name": "Five Against Eight",
+      "ref": "An eight-bit melody against a five-bit filter pattern: the two lengths take 40 steps to line up again",
+      "artist": "Minimalism",
+      "tags": ["seq", "minimal", "polyrhythm"],
+      "level": 2,
+      "blurb": "A plucked eight-bit melody whose brightness follows a five-bit pattern, so each time round it is lit differently.",
+      "how": "The Labyrinth’s two sequencers can be different lengths. Here SEQ1, eight bits long, plays the notes and fires the envelopes, and SEQ2, five bits long, only moves the cutoff (VCF SEQ2 AMT; EG TRIG MIX fully anticlockwise keeps its triggers out). Eight against five comes round every 40 steps, two and a half bars, so the same melody is heard with its accents in new places. ORDER VCW→VCF gives the filter the folded sine, which has harmonics for it to work on.",
+      "phrase": {
+        "bpm": 112,
+        "loop": true,
+        "steps": [[0, 60, 4]]
+      },
+      "steps": [
+        {
+          "title": "A folded tone",
+          "module": "filter",
+          "why": "The VCO an octave down, folded; ORDER VCW→VCF sends the folded sound into the filter, and BLEND fully clockwise is the filter path alone.\n- VCO FREQUENCY 3.4 · C3 · 131 Hz\n- VCW FOLD 4\n- ORDER VCW→VCF\n- BLEND 10\n- Listen for: with a key, a reedy, folded tone.",
+          "set": {
+            "vco.freq": 3.4,
+            "vcw.fold": 4,
+            "vcw.order": "vcwVcf",
+            "blend.amount": 10
+          }
+        },
+        {
+          "title": "Pluck",
+          "module": "filter",
+          "why": "The filter low with resonance and EG1 opening it; both envelopes short.\n- VCF CUTOFF 4.66 · 500 Hz\n- RESONANCE 5\n- VCF EG1/CV AMT +1.5\n- EG1 DECAY 4.36 · 150 ms\n- EG2 (VCA) DECAY 5.47 · 300 ms\n- Listen for: with a key, a resonant pluck.",
+          "set": {
+            "vcf.cutoff": 4.66,
+            "vcf.resonance": 5,
+            "vcf.eg1_amt": 1.5,
+            "eg1.decay": 4.36,
+            "eg2.decay": 5.47
+          }
+        },
+        {
+          "title": "Eight and five",
+          "module": "mod",
+          "why": "Under EDIT, SEQ1 an eight-bit melody in C major and SEQ2 five bits, two of them on: the root, and an octave that opens the cutoff an octave further. EG TRIG MIX fully anticlockwise: only SEQ1 fires the envelopes.\n- EDIT lit\n- SEQ1 BIT 1 lit\n- SEQ1 BIT 3 lit\n- SEQ1 BIT 3 VOLTAGE 0.33 · 0.33 V · +4 semitones at QTZ\n- SEQ1 BIT 4 lit\n- SEQ1 BIT 4 VOLTAGE 0.58 · 0.58 V · +7 semitones at QTZ\n- SEQ1 BIT 6 lit\n- SEQ1 BIT 6 VOLTAGE 0.75 · 0.75 V · +9 semitones at QTZ\n- SEQ1 BIT 8 lit\n- SEQ1 BIT 8 VOLTAGE 1 · 1.00 V · +12 semitones at QTZ\n- SEQ1 CV RANGE 10\n- SEQ2 BIT 1 lit\n- SEQ2 BIT 4 lit\n- SEQ2 BIT 4 VOLTAGE 1 · 1.00 V · +12 semitones at QTZ\n- SEQ2 LENGTH (BUFFER) 5 · 5 bits\n- SEQ2 CV RANGE 10\n- VCF SEQ2 AMT 10\n- EG TRIG MIX 0: SEQ2’s bits move the filter but play no notes",
+          "set": {
+            "seq.edit": true,
+            "seq1.bit1": true,
+            "seq1.bit3": true,
+            "seq1.cv3": 0.33,
+            "seq1.bit4": true,
+            "seq1.cv4": 0.58,
+            "seq1.bit6": true,
+            "seq1.cv6": 0.75,
+            "seq1.bit8": true,
+            "seq1.cv8": 1,
+            "seq1.cv_range": 10,
+            "seq2.bit1": true,
+            "seq2.bit4": true,
+            "seq2.cv4": 1,
+            "seq2.len": 5,
+            "seq2.cv_range": 10,
+            "vcf.seq2_amt": 10,
+            "trigmix.amount": 0
+          }
+        },
+        {
+          "title": "Run",
+          "module": "mod",
+          "why": "RUN / STOP lit, on the app’s clock: both sequencers step a sixteenth at a time while Play runs. EDIT off shows the lamps live, green under each play head and red on each on bit.\n- EDIT off\n- RUN / STOP lit\n- Listen for: the same melody each bar, its bright notes falling in different places until it comes round after 40 steps.",
+          "set": {
+            "seq.edit": false,
+            "transport.run": true
+          }
+        }
+      ],
+      "context": {
+        "seq2.len": "In this sound: five bits against SEQ1’s eight, the whole idea.",
+        "vcf.seq2_amt": "In this sound: how far SEQ2’s octave bit opens the filter."
+      },
+      "tweaks": [
+        {
+          "id": "seq2.len",
+          "try": "Set SEQ2 LENGTH to 3 (under EDIT)",
+          "hear": "Three against eight: the bright notes cycle faster, round every 24 steps."
+        },
+        {
+          "id": "trigmix.amount",
+          "try": "Turn EG TRIG MIX to 12 o’clock",
+          "hear": "SEQ2’s bits play notes too, repeating SEQ1’s: a busier, syncopated line."
+        }
+      ]
+    },
+    {
+      "id": "lab-slow-corruption",
+      "name": "Slow Corruption",
+      "ref": "A pentatonic melody that wanders note by note while its rhythm stays fixed: CORRUPT below 12 o’clock",
+      "artist": "Generative music",
+      "tags": ["seq", "generative", "ambient"],
+      "level": 2,
+      "blurb": "A soft pentatonic melody that rewrites itself a note at a time, its rhythm never changing.",
+      "how": "CORRUPT changes the bit under the write head as it passes. Up to 12 o’clock it changes only the voltages, about one pass in four at 12 o’clock, so the rhythm holds while the notes drift; past 12 o’clock it flips bits too. At 3 the melody drifts slowly, always in the pentatonic scale. BUFFER brings back the pattern the sound started with. A slow vibrato and a long EG2 make it a music box left running.",
+      "phrase": {
+        "bpm": 90,
+        "loop": true,
+        "steps": [[0, 60, 4]]
+      },
+      "steps": [
+        {
+          "title": "A soft voice",
+          "module": "osc",
+          "why": "The sine a little folded with some BIAS, a slow vibrato from the MOD VCO, and a long EG2.\n- VCW FOLD 2\n- VCW BIAS +1\n- MOD VCO FREQUENCY 3.55 · 4.51 Hz\n- MOD VCO FM AMT 0.15\n- EG2 (VCA) DECAY 7.24 · 900 ms\n- Listen for: with a key, a soft, ringing note with a slight waver.",
+          "set": {
+            "vcw.fold": 2,
+            "vcw.bias": 1,
+            "mvco.freq": 3.55,
+            "vco.fm_amt": 0.15,
+            "eg2.decay": 7.24
+          }
+        },
+        {
+          "title": "A melody",
+          "module": "mod",
+          "why": "Under EDIT, Pentatonic on the quantiser and five notes on SEQ1.\n- EDIT lit\n- QTZ SCALE 4: Pentatonic\n- SEQ1 BIT 1 lit\n- SEQ1 BIT 3 lit\n- SEQ1 BIT 3 VOLTAGE 0.97 · 0.97 V · +7 semitones at QTZ\n- SEQ1 BIT 5 lit\n- SEQ1 BIT 5 VOLTAGE 0.56 · 0.56 V · +4 semitones at QTZ\n- SEQ1 BIT 6 lit\n- SEQ1 BIT 6 VOLTAGE 1.25 · 1.25 V · +9 semitones at QTZ\n- SEQ1 BIT 8 lit\n- SEQ1 BIT 8 VOLTAGE 1.67 · 1.67 V · +12 semitones at QTZ\n- SEQ1 CV RANGE 6",
+          "set": {
+            "seq.edit": true,
+            "seq.quantize": 3,
+            "seq1.bit1": true,
+            "seq1.bit3": true,
+            "seq1.cv3": 0.97,
+            "seq1.bit5": true,
+            "seq1.cv5": 0.56,
+            "seq1.bit6": true,
+            "seq1.cv6": 1.25,
+            "seq1.bit8": true,
+            "seq1.cv8": 1.67,
+            "seq1.cv_range": 6
+          }
+        },
+        {
+          "title": "Corrupt it",
+          "module": "mod",
+          "why": "SEQ1 CORRUPT at 3: now and then a note takes a new voltage as the write head passes.\n- CORRUPT 1 3",
+          "set": {
+            "seq1.corrupt": 3
+          }
+        },
+        {
+          "title": "Run",
+          "module": "mod",
+          "why": "RUN / STOP lit, on the app’s clock: both sequencers step a sixteenth at a time while Play runs. EDIT off shows the lamps live, green under each play head and red on each on bit.\n- EDIT off\n- RUN / STOP lit\n- Listen for: the melody slowly changing its notes, the rhythm the same every bar.",
+          "set": {
+            "seq.edit": false,
+            "transport.run": true
+          }
+        }
+      ],
+      "context": {
+        "seq1.corrupt": "In this sound: how quickly the melody wanders. Below 12 o’clock the rhythm never changes.",
+        "seq1.cv_range": "In this sound: how far a corrupted note can stray from the root."
+      },
+      "tweaks": [
+        {
+          "id": "seq1.corrupt",
+          "try": "Turn SEQ1 CORRUPT to 8",
+          "hear": "Bits flip as well: notes drop out and new ones appear, and the rhythm starts to change."
+        },
+        {
+          "id": "seq.buffer",
+          "try": "Click BUFFER",
+          "hear": "The melody snaps back to the one the sound started with, then begins to wander again."
+        }
+      ]
+    },
+    {
+      "id": "lab-sixteen-bit-line",
+      "name": "Sixteen-Bit Line",
+      "ref": "Both sequencers chained into one sixteen-bit bassline that repeats once a bar",
+      "artist": "Sequencer music",
+      "tags": ["bass", "seq", "chain"],
+      "level": 2,
+      "blurb": "A folded, punchy bassline sixteen steps long: SEQ1’s eight bits, then SEQ2’s.",
+      "how": "Each sequencer has eight bits; CHAIN SEQ joins them into one sixteen-bit pattern, SEQ1’s bits then SEQ2’s, a whole bar of sixteenths. The VCO is low and folded, with EG1 opening the folder on each note for a punchy attack. ORDER VCF→VCW filters before folding, so the filter’s resonance is folded too.",
+      "phrase": {
+        "bpm": 116,
+        "loop": true,
+        "steps": [[0, 60, 4]]
+      },
+      "steps": [
+        {
+          "title": "A low, folded voice",
+          "module": "osc",
+          "why": "The VCO two octaves down and the mixer a little past unity; ORDER VCF→VCW with the folder heard alone; EG1 opens FOLD on each note.\n- VCO FREQUENCY 2.15 · C2 · 66 Hz\n- VCO LVL 6\n- ORDER VCF→VCW\n- VCW FOLD 3\n- VCW EG1/CV AMT +2\n- VCF CUTOFF 5.51 · 900 Hz\n- RESONANCE 5\n- EG1 DECAY 4 · 120 ms\n- EG2 (VCA) DECAY 4.97 · 220 ms\n- Listen for: with a key, a punchy, buzzing bass note.",
+          "set": {
+            "vco.freq": 2.15,
+            "mix.vco": 6,
+            "vcw.order": "vcfVcw",
+            "vcw.fold": 3,
+            "vcw.eg1_amt": 2,
+            "vcf.cutoff": 5.51,
+            "vcf.resonance": 5,
+            "eg1.decay": 4,
+            "eg2.decay": 4.97
+          }
+        },
+        {
+          "title": "Two halves",
+          "module": "mod",
+          "why": "Under EDIT, Minor 7th on the quantiser; SEQ1 the first half of the line, SEQ2 the second.\n- EDIT lit\n- QTZ SCALE 13: Minor 7th\n- SEQ1 BIT 1 lit\n- SEQ1 BIT 3 lit\n- SEQ1 BIT 4 lit\n- SEQ1 BIT 4 VOLTAGE 1 · 1.00 V · +12 semitones at QTZ\n- SEQ1 BIT 7 lit\n- SEQ1 BIT 7 VOLTAGE 0.83 · 0.83 V · +10 semitones at QTZ\n- SEQ1 CV RANGE 10\n- SEQ2 BIT 1 lit\n- SEQ2 BIT 4 lit\n- SEQ2 BIT 4 VOLTAGE 0.58 · 0.58 V · +7 semitones at QTZ\n- SEQ2 BIT 6 lit\n- SEQ2 BIT 6 VOLTAGE 0.25 · 0.25 V · +3 semitones at QTZ\n- SEQ2 BIT 7 lit\n- SEQ2 BIT 7 VOLTAGE 1 · 1.00 V · +12 semitones at QTZ\n- SEQ2 CV RANGE 10",
+          "set": {
+            "seq.edit": true,
+            "seq.quantize": 12,
+            "seq1.bit1": true,
+            "seq1.bit3": true,
+            "seq1.bit4": true,
+            "seq1.cv4": 1,
+            "seq1.bit7": true,
+            "seq1.cv7": 0.83,
+            "seq1.cv_range": 10,
+            "seq2.bit1": true,
+            "seq2.bit4": true,
+            "seq2.cv4": 0.58,
+            "seq2.bit6": true,
+            "seq2.cv6": 0.25,
+            "seq2.bit7": true,
+            "seq2.cv7": 1,
+            "seq2.cv_range": 10
+          }
+        },
+        {
+          "title": "Chain",
+          "module": "mod",
+          "why": "CHAIN SEQ lit: one sixteen-bit pattern.\n- CHAIN SEQ lit",
+          "set": {
+            "seq.chain": true
+          }
+        },
+        {
+          "title": "Run",
+          "module": "mod",
+          "why": "RUN / STOP lit, on the app’s clock: both sequencers step a sixteenth at a time while Play runs. EDIT off shows the lamps live, green under each play head and red on each on bit.\n- EDIT off\n- RUN / STOP lit\n- Listen for: a sixteen-step bassline that repeats once a bar, the play head crossing all sixteen lamps.",
+          "set": {
+            "seq.edit": false,
+            "transport.run": true
+          }
+        }
+      ],
+      "context": {
+        "seq.chain": "In this sound: joins the two eight-bit halves into one bar.",
+        "vcw.eg1_amt": "In this sound: the bite at the start of each note."
+      },
+      "tweaks": [
+        {
+          "id": "seq.chain",
+          "try": "Put CHAIN SEQ out",
+          "hear": "Each sequencer loops its own half: two eight-step lines playing at once."
+        },
+        {
+          "id": "vcw.fold",
+          "try": "Turn FOLD to 7",
+          "hear": "A brighter, glassier bass that cuts through."
+        }
+      ]
+    },
+    {
+      "id": "lab-folded-bass",
+      "name": "Folded Bass",
+      "ref": "A plucked bass from the sine and the wavefolder, played from the keys with the sequencers stopped",
+      "artist": "West Coast synthesis",
+      "tags": ["bass", "keys", "pluck"],
+      "level": 1,
+      "blurb": "A round, plucked bass that starts bright and softens as the folds fall away.",
+      "how": "With the sequencers stopped, a key transposes the quantised root and fires both envelopes, so the Labyrinth plays like a keyboard synth. A sine through the wavefolder is a West Coast bass: EG1 on FOLD makes each note start bright and fold back to the plain sine as it falls, with no filter at all. QTZ SCALE on Chromatic lets every key sound.",
+      "phrase": {
+        "bpm": 104,
+        "loop": true,
+        "steps": [
+          [0, 36, 0.5],
+          [0.75, 36, 0.25],
+          [1.5, 39, 0.5],
+          [2, 41, 0.5],
+          [3, 43, 0.25],
+          [3.5, 34, 0.5],
+          [4, 36, 0.5],
+          [4.75, 36, 0.25],
+          [5.5, 39, 0.5],
+          [6, 43, 0.5],
+          [7, 41, 0.5]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Every key",
+          "module": "mod",
+          "why": "Under EDIT, Chromatic on the quantiser: a key transposes the root by its own semitones. RUN / STOP stays dark, so keys play notes.\n- EDIT lit\n- QTZ SCALE 2: Chromatic",
+          "set": {
+            "seq.edit": true,
+            "seq.quantize": 1
+          }
+        },
+        {
+          "title": "Folds that fall",
+          "module": "filter",
+          "why": "The mixer a little hot; some FOLD with BIAS, and EG1 adding more on each note; EG1 a little shorter than EG2.\n- EDIT off\n- VCO LVL 6\n- VCW FOLD 2\n- VCW BIAS +1.5\n- VCW EG1/CV AMT +2.5\n- EG1 DECAY 4.82 · 200 ms\n- EG2 (VCA) DECAY 6.13 · 450 ms\n- Listen for: a bass note that starts bright and buzzing and rounds off to a sine.",
+          "set": {
+            "seq.edit": false,
+            "mix.vco": 6,
+            "vcw.fold": 2,
+            "vcw.bias": 1.5,
+            "vcw.eg1_amt": 2.5,
+            "eg1.decay": 4.82,
+            "eg2.decay": 6.13
+          }
+        }
+      ],
+      "context": {
+        "vcw.eg1_amt": "In this sound: how bright each note starts.",
+        "eg1.decay": "In this sound: how fast the brightness falls away."
+      },
+      "tweaks": [
+        {
+          "id": "vcw.bias",
+          "try": "Turn VCW BIAS to 0",
+          "hear": "Symmetrical folds: hollower, more like a square."
+        },
+        {
+          "id": "eg1.decay",
+          "try": "Turn EG1 DECAY to 6",
+          "hear": "The brightness lingers: a buzzier, more aggressive bass."
+        }
+      ]
+    },
+    {
+      "id": "lab-thru-zero-bells",
+      "name": "Through-Zero Bells",
+      "ref": "Clear FM bells from the MOD VCO modulating the sine through zero, played from the keys",
+      "artist": "FM synthesis",
+      "tags": ["keys", "bell", "fm"],
+      "level": 2,
+      "blurb": "Clear, inharmonic bells whose tone stays the same up and down the keyboard.",
+      "how": "The MOD VCO at audio rate modulates the VCO through zero, so the VCO keeps its pitch while sidebands gather round it; at a ratio of three and a half, they are a bell’s inharmonic partials. With MOD VCO SEQ2 AMT at QTZ, a key transposes the MOD VCO with the VCO, so the ratio and the bell hold on every key. The filter, at QTZ too, follows the keys as well; EG1 opens it for each bright strike.",
+      "phrase": {
+        "bpm": 80,
+        "loop": true,
+        "steps": [
+          [0, 72, 1.5],
+          [1.5, 67, 0.5],
+          [2, 76, 2],
+          [4, 74, 1],
+          [5, 72, 1],
+          [6, 69, 2]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Every key",
+          "module": "mod",
+          "why": "Under EDIT, Chromatic on the quantiser, so keys transpose by semitones; RUN / STOP stays dark.\n- EDIT lit\n- QTZ SCALE 2: Chromatic",
+          "set": {
+            "seq.edit": true,
+            "seq.quantize": 1
+          }
+        },
+        {
+          "title": "The modulator",
+          "module": "osc",
+          "why": "The MOD VCO three and a half times the VCO’s middle C, following the keys at QTZ; MOD>VCO FM AMT a third of the way.\n- EDIT off\n- MOD VCO FREQUENCY 9.6 · 915 Hz\n- MOD VCO SEQ2 AMT 10 · QTZ: 1 V an octave\n- MOD VCO FM AMT 3\n- RING MOD LVL 1\n- Listen for: with a key, a held, clangorous tone.",
+          "set": {
+            "seq.edit": false,
+            "mvco.freq": 9.6,
+            "mvco.seq2_amt": 10,
+            "vco.fm_amt": 3,
+            "mix.ring": 1
+          }
+        },
+        {
+          "title": "Strike and ring",
+          "module": "filter",
+          "why": "BLEND to the filter path; the cutoff following the keys, with EG1 opening it for the strike; EG2 long.\n- BLEND 10\n- VCF CUTOFF 6.25 · 1.5 kHz\n- VCF SEQ2 AMT 10\n- VCF EG1/CV AMT +1\n- EG1 DECAY 6.59 · 600 ms\n- EG2 (VCA) DECAY 8.68 · 2.2 s\n- Listen for: a struck bell that rings for a couple of seconds, bright at first and mellowing.",
+          "set": {
+            "blend.amount": 10,
+            "vcf.cutoff": 6.25,
+            "vcf.seq2_amt": 10,
+            "vcf.eg1_amt": 1,
+            "eg1.decay": 6.59,
+            "eg2.decay": 8.68
+          }
+        }
+      ],
+      "context": {
+        "vco.fm_amt": "In this sound: how many partials the bell has.",
+        "mvco.freq": "In this sound: the ratio that makes it a bell; move it and it becomes a gong or a chime."
+      },
+      "tweaks": [
+        {
+          "id": "mvco.freq",
+          "try": "Turn MOD VCO FREQUENCY to 9.75",
+          "hear": "A ratio of four: harmonic, an organ-like chime in place of the bell."
+        },
+        {
+          "id": "vco.fm_amt",
+          "try": "Turn MOD>VCO FM AMT to 6",
+          "hear": "A harsher, clanging gong."
+        }
+      ]
+    },
+    {
+      "id": "lab-simple-start",
+      "name": "A Simple Start",
+      "ref": "The manual’s first patch sheet, “A Simple Start”: both sequencers on a minor-seventh chord, with a slow vibrato",
+      "artist": "Moog Music",
+      "tags": ["seq", "arpeggio", "starter"],
+      "level": 1,
+      "blurb": "A minor-seventh figure on the sine, SEQ2’s bits repeating SEQ1’s notes between its own, with a gentle vibrato.",
+      "how": "No cables. SEQ1’s bits play the notes; SEQ2’s only fire the envelopes, so each of its bits repeats whatever note SEQ1 last played, and the two patterns together make the rhythm. A little MOD>VCO FM AMT with the MOD VCO slow is a vibrato, and MOD VCO FREQUENCY sets its speed. The manual’s patch sheet transcribes the cables and the quantiser mode; its knobs are drawn, not written, so the settings here are this lesson’s.",
+      "phrase": {
+        "bpm": 96,
+        "loop": true,
+        "steps": [[0, 60, 4]]
+      },
+      "steps": [
+        {
+          "title": "Vibrato",
+          "module": "osc",
+          "why": "The MOD VCO slowed to an LFO, and a little of it frequency-modulating the VCO.\n- MOD VCO FREQUENCY 3.77 · 5.48 Hz\n- MOD VCO FM AMT 0.2\n- Listen for: with a key, the sine with a gentle waver.",
+          "set": {
+            "mvco.freq": 3.77,
+            "vco.fm_amt": 0.2
+          }
+        },
+        {
+          "title": "Two patterns",
+          "module": "mod",
+          "why": "Under EDIT, Minor 7th on the quantiser; SEQ1’s bits 3, 4, 5 and 7 on the chord’s tones, and SEQ2’s bits 2, 3, 4, 5 and 7, as the sheet flips them.\n- EDIT lit\n- QTZ SCALE 13: Minor 7th\n- SEQ1 BIT 3 lit\n- SEQ1 BIT 3 VOLTAGE 0.58 · 0.58 V · +7 semitones at QTZ\n- SEQ1 BIT 4 lit\n- SEQ1 BIT 4 VOLTAGE 0.83 · 0.83 V · +10 semitones at QTZ\n- SEQ1 BIT 5 lit\n- SEQ1 BIT 5 VOLTAGE 0.25 · 0.25 V · +3 semitones at QTZ\n- SEQ1 BIT 7 lit\n- SEQ1 BIT 7 VOLTAGE 1 · 1.00 V · +12 semitones at QTZ\n- SEQ1 CV RANGE 10\n- SEQ2 BIT 2 lit\n- SEQ2 BIT 3 lit\n- SEQ2 BIT 4 lit\n- SEQ2 BIT 5 lit\n- SEQ2 BIT 7 lit\n- SEQ2 CV RANGE 10\n- Listen for: nothing yet.",
+          "set": {
+            "seq.edit": true,
+            "seq.quantize": 12,
+            "seq1.bit3": true,
+            "seq1.cv3": 0.58,
+            "seq1.bit4": true,
+            "seq1.cv4": 0.83,
+            "seq1.bit5": true,
+            "seq1.cv5": 0.25,
+            "seq1.bit7": true,
+            "seq1.cv7": 1,
+            "seq1.cv_range": 10,
+            "seq2.bit2": true,
+            "seq2.bit3": true,
+            "seq2.bit4": true,
+            "seq2.bit5": true,
+            "seq2.bit7": true,
+            "seq2.cv_range": 10
+          }
+        },
+        {
+          "title": "Longer notes",
+          "module": "env",
+          "why": "EG2 DECAY up, so each note rings a little.\n- EG2 (VCA) DECAY 6.59 · 600 ms",
+          "set": {
+            "eg2.decay": 6.59
+          }
+        },
+        {
+          "title": "Run",
+          "module": "mod",
+          "why": "RUN / STOP lit, on the app’s clock: both sequencers step a sixteenth at a time while Play runs. EDIT off shows the lamps live, green under each play head and red on each on bit.\n- EDIT off\n- RUN / STOP lit\n- Listen for: a gentle minor-seventh figure, SEQ2’s bits repeating SEQ1’s notes in between its own.",
+          "set": {
+            "seq.edit": false,
+            "transport.run": true
+          }
+        }
+      ],
+      "context": {
+        "vco.fm_amt": "In this sound: the depth of the vibrato.",
+        "trigmix.amount": "In this sound: at 12 o’clock both sequencers fire the envelopes, so both patterns are heard."
+      },
+      "tweaks": [
+        {
+          "id": "trigmix.amount",
+          "try": "Turn EG TRIG MIX fully anticlockwise",
+          "hear": "Only SEQ1’s bits sound: the figure thins to its four notes."
+        },
+        {
+          "id": "vco.fm_amt",
+          "try": "Turn MOD>VCO FM AMT to 1",
+          "hear": "A wide, wobbling siren in place of the vibrato."
+        }
+      ]
+    },
+    {
+      "id": "lab-lost",
+      "name": "Lost in the Labyrinth",
+      "ref": "The manual’s “Lost in the Labyrinth” sheet: one sequencer’s triggers rewriting the other’s bits, in metallic tones",
+      "artist": "Moog Music",
+      "tags": ["seq", "generative", "metallic"],
+      "level": 2,
+      "blurb": "A bright, metallic line that never repeats: every note of SEQ1 flips a bit of SEQ2, so its pattern keeps changing.",
+      "how": "One cable, SEQ1 TRIG into BIT FLIP 2: each of SEQ1’s notes flips the bit under SEQ2’s write head, an off bit coming on with a new random voltage. SEQ2 plays the MOD VCO, at audio rate in the mixer and through the ring modulator, so its changing line is heard as metallic tones against the sine. The manual’s patch sheet transcribes the cables and the quantiser mode; its knobs are drawn, not written, so the settings here are this lesson’s.",
+      "phrase": {
+        "bpm": 104,
+        "loop": true,
+        "steps": [[0, 60, 4]]
+      },
+      "steps": [
+        {
+          "title": "Two voices",
+          "module": "osc",
+          "why": "The MOD VCO up at audio rate, an octave over the VCO, following SEQ2 at QTZ.\n- MOD VCO FREQUENCY 8.96 · 522 Hz\n- MOD VCO SEQ2 AMT 10 · QTZ: 1 V an octave\n- Listen for: nothing new until it is in the mix.",
+          "set": {
+            "mvco.freq": 8.96,
+            "mvco.seq2_amt": 10
+          }
+        },
+        {
+          "title": "Metal",
+          "module": "mixer",
+          "why": "The ring modulator and the MOD VCO into the mixer under the VCO, and a touch of FOLD for shimmer.\n- VCO LVL 4\n- RING MOD LVL 3\n- MOD VCO LVL 2\n- VCW FOLD 2\n- EG2 (VCA) DECAY 5.47 · 300 ms\n- Listen for: with a key, a bell-like, metallic chime.",
+          "set": {
+            "mix.vco": 4,
+            "mix.ring": 3,
+            "mix.mvco": 2,
+            "vcw.fold": 2,
+            "eg2.decay": 5.47
+          }
+        },
+        {
+          "title": "Patterns",
+          "module": "mod",
+          "why": "Under EDIT, Major 13th on the quantiser. SEQ1 plays three notes; SEQ2 starts with two bits, and its CV RANGE is low, so the voltages BIT FLIP gives it stay within an octave and a half.\n- EDIT lit\n- QTZ SCALE 12: Major 13th\n- SEQ1 BIT 1 lit\n- SEQ1 BIT 4 lit\n- SEQ1 BIT 4 VOLTAGE 0.58 · 0.58 V · +7 semitones at QTZ\n- SEQ1 BIT 6 lit\n- SEQ1 BIT 6 VOLTAGE 1.17 · 1.17 V · +14 semitones at QTZ\n- SEQ1 CV RANGE 10\n- SEQ2 BIT 1 lit\n- SEQ2 BIT 5 lit\n- SEQ2 BIT 5 VOLTAGE 3.33 · 3.33 V · +12 semitones at QTZ\n- SEQ2 CV RANGE 3\n- Listen for: nothing yet.",
+          "set": {
+            "seq.edit": true,
+            "seq.quantize": 11,
+            "seq1.bit1": true,
+            "seq1.bit4": true,
+            "seq1.cv4": 0.58,
+            "seq1.bit6": true,
+            "seq1.cv6": 1.17,
+            "seq1.cv_range": 10,
+            "seq2.bit1": true,
+            "seq2.bit5": true,
+            "seq2.cv5": 3.33,
+            "seq2.cv_range": 3
+          }
+        },
+        {
+          "title": "One sequencer rewrites the other",
+          "module": "patch",
+          "why": "SEQ1 TRIG into BIT FLIP 2.\n- Patch SEQ1 TRIG OUT to BIT FLIP 2 input",
+          "cables": [["j.seq1_trig", "j.bitflip2"]]
+        },
+        {
+          "title": "Run",
+          "module": "mod",
+          "why": "RUN / STOP lit, on the app’s clock: both sequencers step a sixteenth at a time while Play runs. EDIT off shows the lamps live, green under each play head and red on each on bit.\n- EDIT off\n- RUN / STOP lit\n- Listen for: a chiming pattern that keeps changing: watch SEQ2’s lamps fill and empty as SEQ1 plays.",
+          "set": {
+            "seq.edit": false,
+            "transport.run": true
+          }
+        }
+      ],
+      "context": {
+        "seq2.cv_range": "In this sound: keeps the new random voltages near the root.",
+        "mix.ring": "In this sound: the metallic part of the tone."
+      },
+      "tweaks": [
+        {
+          "id": "mvco.freq",
+          "try": "Turn MOD VCO FREQUENCY slowly either way",
+          "hear": "The metal changes colour, from bell to gong to clang, as the two oscillators’ ratio moves."
+        },
+        {
+          "id": "mix.mvco",
+          "try": "Turn MOD VCO LVL to 5",
+          "hear": "SEQ2’s line comes forward as a second voice."
+        }
+      ]
+    },
+    {
+      "id": "lab-dry-brushes",
+      "name": "Dry Brushes",
+      "ref": "The manual’s “Dry Brushes” sheet: an envelope fading between noise through the filter and the folded MOD VCO",
+      "artist": "Moog Music",
+      "tags": ["perc", "drums", "noise"],
+      "level": 2,
+      "blurb": "Swishing brushes: each hit fades from filtered noise back to a soft, folded tick.",
+      "how": "Two cables. EG1 OUT into BLEND moves the crossfade on every hit, from the filter path towards the folder and back as EG1 falls; MOD VCO OUT into VCW IN gives the folder the slow MOD VCO in place of the mixer. The mixer is noise alone, band-passed. The sheet says to vary the lengths and to light CHAIN SEQ for a fill. The manual’s patch sheet transcribes the cables and the quantiser mode; its knobs are drawn, not written, so the settings here are this lesson’s.",
+      "phrase": {
+        "bpm": 92,
+        "loop": true,
+        "steps": [[0, 60, 4]]
+      },
+      "steps": [
+        {
+          "title": "Noise",
+          "module": "mixer",
+          "why": "The VCO out of the mixer and noise in, driven past unity and a little bright.\n- VCO LVL 0\n- NOISE LVL 8\n- NOISE TONE 7\n- VOLUME 9",
+          "set": {
+            "mix.vco": 0,
+            "mix.noise": 8,
+            "noise.tone": 7,
+            "out.volume": 9
+          }
+        },
+        {
+          "title": "Brush",
+          "module": "filter",
+          "why": "The filter part way to band-pass, high up, and both envelopes short; BLEND fully clockwise, so at rest the filter path is heard.\n- VCF CUTOFF 7.25 · 3.0 kHz\n- FILTER MODE 4\n- RESONANCE 2\n- BLEND 10\n- EG1 DECAY 4 · 120 ms\n- EG2 (VCA) DECAY 4.46 · 160 ms\n- Listen for: with a key, a short, dry swish.",
+          "set": {
+            "vcf.cutoff": 7.25,
+            "vcf.mode": 4,
+            "vcf.resonance": 2,
+            "blend.amount": 10,
+            "eg1.decay": 4,
+            "eg2.decay": 4.46
+          }
+        },
+        {
+          "title": "Folded ticks",
+          "module": "filter",
+          "why": "The MOD VCO slow, below 10 o’clock as the sheet asks, and the folder hard.\n- MOD VCO FREQUENCY 2.5 · 1.80 Hz\n- VCW FOLD 7",
+          "set": {
+            "mvco.freq": 2.5,
+            "vcw.fold": 7
+          }
+        },
+        {
+          "title": "Cables",
+          "module": "patch",
+          "why": "EG1 OUT into BLEND, which pulls the crossfade on each hit; MOD VCO OUT into VCW IN.\n- Patch EG1 OUT to BLEND input\n- Patch M VCO OUT to VCW IN",
+          "cables": [
+            ["j.eg1_out", "j.blend"],
+            ["j.mvco_out", "j.vcw_in"]
+          ]
+        },
+        {
+          "title": "Two brush patterns",
+          "module": "mod",
+          "why": "Under EDIT, SEQ1 eight bits and SEQ2 five, so the two patterns drift against each other; SEQ2 nudges the cutoff, so its strokes are a different colour.\n- EDIT lit\n- QTZ SCALE 13: Minor 7th\n- VCF SEQ2 AMT 3\n- SEQ1 BIT 1 lit\n- SEQ1 BIT 3 lit\n- SEQ1 BIT 4 lit\n- SEQ1 BIT 6 lit\n- SEQ1 BIT 8 lit\n- SEQ1 CV RANGE 10\n- SEQ2 BIT 1 lit\n- SEQ2 BIT 4 lit\n- SEQ2 BIT 4 VOLTAGE 0.58 · 0.58 V · +7 semitones at QTZ\n- SEQ2 LENGTH (BUFFER) 5 · 5 bits\n- SEQ2 CV RANGE 10",
+          "set": {
+            "seq.edit": true,
+            "seq.quantize": 12,
+            "vcf.seq2_amt": 3,
+            "seq1.bit1": true,
+            "seq1.bit3": true,
+            "seq1.bit4": true,
+            "seq1.bit6": true,
+            "seq1.bit8": true,
+            "seq1.cv_range": 10,
+            "seq2.bit1": true,
+            "seq2.bit4": true,
+            "seq2.cv4": 0.58,
+            "seq2.len": 5,
+            "seq2.cv_range": 10
+          }
+        },
+        {
+          "title": "Run",
+          "module": "mod",
+          "why": "RUN / STOP lit, on the app’s clock: both sequencers step a sixteenth at a time while Play runs. EDIT off shows the lamps live, green under each play head and red on each on bit.\n- EDIT off\n- RUN / STOP lit\n- Listen for: soft brush strokes in an uneven, shuffling pattern that turns over every 40 steps.",
+          "set": {
+            "seq.edit": false,
+            "transport.run": true
+          }
+        }
+      ],
+      "context": {
+        "seq2.len": "In this sound: five against SEQ1’s eight, so the pattern takes 40 steps to come round.",
+        "blend.amount": "In this sound: where EG1 starts the crossfade from on each hit."
+      },
+      "tweaks": [
+        {
+          "id": "seq.chain",
+          "try": "Light CHAIN SEQ for a bar, then put it out",
+          "hear": "A fill: the two patterns run as one thirteen-bit line, then fall back apart."
+        },
+        {
+          "id": "eg1.decay",
+          "try": "Turn EG1 DECAY to 6",
+          "hear": "Each stroke lingers in the noise longer before it fades to the tick."
+        }
+      ]
+    },
+    {
+      "id": "lab-celestial",
+      "name": "Celestial Conversations",
+      "ref": "The manual’s “Celestial Conversations” sheet: bells on a handpan scale, with a second, slow-swelling timbre",
+      "artist": "Moog Music",
+      "tags": ["seq", "bell", "ambient"],
+      "level": 3,
+      "blurb": "Soft bells on a handpan scale, answered by a swelling filtered tone that rises and falls with the MOD VCO.",
+      "how": "Four cables. The MOD VCO, slow, goes through U MIX into VCF VCA, so the filter path swells and fades on its own; EG2 OUT into BLEND leans each note towards it. EG1 OUT into BIT FLIP 1 flips SEQ1’s bit at each note that finds EG1 low, so EG1 DECAY decides how often the pattern changes. The manual’s patch sheet transcribes the cables and the quantiser mode; its knobs are drawn, not written, so the settings here are this lesson’s.",
+      "phrase": {
+        "bpm": 84,
+        "loop": true,
+        "steps": [[0, 60, 4]]
+      },
+      "steps": [
+        {
+          "title": "Bells",
+          "module": "filter",
+          "why": "A little FOLD on the sine for a bell’s overtones, and a long EG2.\n- VCW FOLD 3\n- EG2 (VCA) DECAY 8.06 · 1.5 s\n- EG1 DECAY 5.94 · 400 ms\n- Listen for: with a key, a soft bell.",
+          "set": {
+            "vcw.fold": 3,
+            "eg2.decay": 8.06,
+            "eg1.decay": 5.94
+          }
+        },
+        {
+          "title": "The second timbre",
+          "module": "filter",
+          "why": "The filter low-pass and resonant; the MOD VCO slow; U MIX 1 LVL up for its depth; BLEND a third of the way.\n- VCF CUTOFF 6.25 · 1.5 kHz\n- RESONANCE 4\n- MOD VCO FREQUENCY 1.04 · 0.50 Hz\n- U MIX 1 LVL 6\n- BLEND 3",
+          "set": {
+            "vcf.cutoff": 6.25,
+            "vcf.resonance": 4,
+            "mvco.freq": 1.04,
+            "umix.lvl1": 6,
+            "blend.amount": 3
+          }
+        },
+        {
+          "title": "Cables",
+          "module": "patch",
+          "why": "EG2 OUT into BLEND; MOD VCO OUT into U MIX 1 and U MIX OUT into VCF VCA; EG1 OUT into BIT FLIP 1.\n- Patch EG2 OUT to BLEND input\n- Patch M VCO OUT to U MIX 1 input\n- Patch U MIX 1+2 OUT to VCF VCA CV input\n- Patch EG1 OUT to BIT FLIP 1 input",
+          "cables": [
+            ["j.eg2_out", "j.blend"],
+            ["j.mvco_out", "j.umix1"],
+            ["j.umix_out", "j.vcf_vca"],
+            ["j.eg1_out", "j.bitflip1"]
+          ]
+        },
+        {
+          "title": "Handpan",
+          "module": "mod",
+          "why": "Under EDIT, Hang Drum Tuning on the quantiser; SEQ1 four notes of it, SEQ2 two bits that repeat them.\n- EDIT lit\n- QTZ SCALE 15: Hang drum tuning\n- SEQ1 BIT 1 lit\n- SEQ1 BIT 3 lit\n- SEQ1 BIT 3 VOLTAGE 0.97 · 0.97 V · +7 semitones at QTZ\n- SEQ1 BIT 6 lit\n- SEQ1 BIT 6 VOLTAGE 0.42 · 0.42 V · +3 semitones at QTZ\n- SEQ1 BIT 8 lit\n- SEQ1 BIT 8 VOLTAGE 1.39 · 1.39 V · +10 semitones at QTZ\n- SEQ1 CV RANGE 6\n- SEQ2 BIT 1 lit\n- SEQ2 BIT 5 lit\n- SEQ2 CV RANGE 10",
+          "set": {
+            "seq.edit": true,
+            "seq.quantize": 14,
+            "seq1.bit1": true,
+            "seq1.bit3": true,
+            "seq1.cv3": 0.97,
+            "seq1.bit6": true,
+            "seq1.cv6": 0.42,
+            "seq1.bit8": true,
+            "seq1.cv8": 1.39,
+            "seq1.cv_range": 6,
+            "seq2.bit1": true,
+            "seq2.bit5": true,
+            "seq2.cv_range": 10
+          }
+        },
+        {
+          "title": "Run",
+          "module": "mod",
+          "why": "RUN / STOP lit, on the app’s clock: both sequencers step a sixteenth at a time while Play runs. EDIT off shows the lamps live, green under each play head and red on each on bit.\n- EDIT off\n- RUN / STOP lit\n- Listen for: bells on a handpan’s scale, a slow filtered swell behind them, the pattern slowly changing.",
+          "set": {
+            "seq.edit": false,
+            "transport.run": true
+          }
+        }
+      ],
+      "context": {
+        "umix.lvl1": "In this sound: how far the MOD VCO opens the filter path’s VCA.",
+        "eg1.decay": "In this sound: how often EG1 is low enough to flip a bit of SEQ1."
+      },
+      "tweaks": [
+        {
+          "id": "mvco.freq",
+          "try": "Turn MOD VCO FREQUENCY to 4",
+          "hear": "The swell quickens into a pulsing tremolo."
+        },
+        {
+          "id": "eg1.decay",
+          "try": "Turn EG1 DECAY to 2",
+          "hear": "EG1 falls between notes, so nearly every note flips a bit: the pattern changes faster."
+        }
+      ]
+    },
+    {
+      "id": "lab-spiral-enigma",
+      "name": "Spiral Enigma",
+      "ref": "The manual’s “Spiral Enigma” sheet: unquantised zaps, with the MOD VCO modulating its own pitch",
+      "artist": "Moog Music",
+      "tags": ["fx", "generative", "zap"],
+      "level": 3,
+      "blurb": "Laser zaps spiralling down from high above, over a self-modulating, growling MOD VCO.",
+      "how": "Three cables. EG1 OUT into VCO 1V/OCT throws the VCO octaves up on each hit and lets it fall; MOD VCO OUT into its own 1V/OCT bends it by itself, a rough, unstable growl through the ring modulator; MIXER OUT into VCW IN feeds the folder the mixer whatever ORDER says. Unquantised, nothing snaps to a scale. The sheet says to run it slowly and vary the decays and lengths. The manual’s patch sheet transcribes the cables and the quantiser mode; its knobs are drawn, not written, so the settings here are this lesson’s.",
+      "phrase": {
+        "bpm": 72,
+        "loop": true,
+        "steps": [[0, 60, 4]]
+      },
+      "steps": [
+        {
+          "title": "Low sine and a growl",
+          "module": "osc",
+          "why": "The VCO two octaves down; the MOD VCO at audio rate, heard through the ring modulator.\n- VCO FREQUENCY 2.15 · C2 · 66 Hz\n- MOD VCO FREQUENCY 7.87 · 200 Hz\n- VCO LVL 5\n- RING MOD LVL 3\n- VCW FOLD 4",
+          "set": {
+            "vco.freq": 2.15,
+            "mvco.freq": 7.87,
+            "mix.vco": 5,
+            "mix.ring": 3,
+            "vcw.fold": 4
+          }
+        },
+        {
+          "title": "Envelopes",
+          "module": "env",
+          "why": "EG1 short for the zap’s fall; EG2 longer for its tail.\n- EG1 DECAY 5.18 · 250 ms\n- EG2 (VCA) DECAY 6.59 · 600 ms",
+          "set": {
+            "eg1.decay": 5.18,
+            "eg2.decay": 6.59
+          }
+        },
+        {
+          "title": "Cables",
+          "module": "patch",
+          "why": "EG1 OUT into VCO 1V/OCT; MOD VCO OUT into MOD VCO 1V/OCT; MIXER OUT into VCW IN.\n- Patch EG1 OUT to VCO 1V/OCT input\n- Patch M VCO OUT to M VCO 1V/OCT input\n- Patch MIXER OUT to VCW IN\n- Listen for: with a key, a zap falling from high above.",
+          "cables": [
+            ["j.eg1_out", "j.vco_voct"],
+            ["j.mvco_out", "j.mvco_voct"],
+            ["j.mixer_out", "j.vcw_in"]
+          ]
+        },
+        {
+          "title": "Unquantised",
+          "module": "mod",
+          "why": "Under EDIT, the quantiser off; SEQ1 eight bits, SEQ2 five, so the zaps fall in an uneven pattern.\n- EDIT lit\n- QTZ SCALE 1: Unquantised\n- SEQ1 BIT 1 lit\n- SEQ1 BIT 4 lit\n- SEQ1 BIT 4 VOLTAGE 1.04 · 1.04 V · +5 semitones at QTZ\n- SEQ1 BIT 7 lit\n- SEQ1 BIT 7 VOLTAGE −1.46 · -1.46 V · −7 semitones at QTZ\n- SEQ1 CV RANGE 4\n- SEQ2 BIT 1 lit\n- SEQ2 LENGTH (BUFFER) 5 · 5 bits\n- SEQ2 CV RANGE 10",
+          "set": {
+            "seq.edit": true,
+            "seq.quantize": 0,
+            "seq1.bit1": true,
+            "seq1.bit4": true,
+            "seq1.cv4": 1.04,
+            "seq1.bit7": true,
+            "seq1.cv7": -1.46,
+            "seq1.cv_range": 4,
+            "seq2.bit1": true,
+            "seq2.len": 5,
+            "seq2.cv_range": 10
+          }
+        },
+        {
+          "title": "Run",
+          "module": "mod",
+          "why": "RUN / STOP lit, on the app’s clock: both sequencers step a sixteenth at a time while Play runs. EDIT off shows the lamps live, green under each play head and red on each on bit.\n- EDIT off\n- RUN / STOP lit\n- Listen for: zaps spiralling down in a lopsided pattern, a growl underneath.",
+          "set": {
+            "seq.edit": false,
+            "transport.run": true
+          }
+        }
+      ],
+      "context": {
+        "eg1.decay": "In this sound: how long each zap takes to fall.",
+        "seq.quantize": "In this sound: off, so the voltages are heard as they are."
+      },
+      "tweaks": [
+        {
+          "id": "eg1.decay",
+          "try": "Turn EG1 DECAY to 6",
+          "hear": "Long, slow spirals that overlap, the pitch still falling as the next one starts."
+        },
+        {
+          "id": "mvco.freq",
+          "try": "Turn MOD VCO FREQUENCY down to 6",
+          "hear": "The growl slows into a lurching wobble."
+        }
+      ]
+    },
+    {
+      "id": "lab-swirling-magenta",
+      "name": "Swirling Magenta",
+      "ref": "The manual’s “Swirling Magenta” sheet: the folder fed the mixer and the MOD VCO together, on a Hirajoshi scale",
+      "artist": "Moog Music",
+      "tags": ["seq", "generative", "metallic"],
+      "level": 3,
+      "blurb": "A glassy Hirajoshi line, its notes rewritten by SEQ2 as it plays, swirling through the folder.",
+      "how": "Five cables. The mixer and the MOD VCO meet in U MIX (MIXER OUT into U MIX 1, MOD VCO OUT into U MIX 2) and U MIX OUT feeds the folder, so the MOD VCO is folded into every note. SEQ2 TRIG into BIT FLIP 1 rewrites SEQ1 as it plays; EG2 OUT into TRIGGER sends each note back into the envelopes. U MIX 1 LVL and VCW BIAS set the colour. The manual’s patch sheet transcribes the cables and the quantiser mode; its knobs are drawn, not written, so the settings here are this lesson’s.",
+      "phrase": {
+        "bpm": 98,
+        "loop": true,
+        "steps": [[0, 60, 4]]
+      },
+      "steps": [
+        {
+          "title": "Two sources for the folder",
+          "module": "osc",
+          "why": "The MOD VCO at audio rate, a fifth over the VCO; U MIX 1 LVL most of the way up.\n- MOD VCO FREQUENCY 9.42 · 781 Hz\n- U MIX 1 LVL 7",
+          "set": {
+            "mvco.freq": 9.42,
+            "umix.lvl1": 7
+          }
+        },
+        {
+          "title": "Fold",
+          "module": "filter",
+          "why": "FOLD at half with some BIAS for even harmonics; EG2 short.\n- VCW FOLD 5\n- VCW BIAS +2\n- EG2 (VCA) DECAY 5.72 · 350 ms",
+          "set": {
+            "vcw.fold": 5,
+            "vcw.bias": 2,
+            "eg2.decay": 5.72
+          }
+        },
+        {
+          "title": "Cables",
+          "module": "patch",
+          "why": "MOD VCO OUT into U MIX 2, MIXER OUT into U MIX 1, U MIX OUT into VCW IN; SEQ2 TRIG into BIT FLIP 1; EG2 OUT into TRIGGER.\n- Patch M VCO OUT to U MIX 2 input\n- Patch MIXER OUT to U MIX 1 input\n- Patch U MIX 1+2 OUT to VCW IN\n- Patch SEQ2 TRIG OUT to BIT FLIP 1 input\n- Patch EG2 OUT to TRIGGER input\n- Listen for: with a key, a glassy, buzzing chime.",
+          "cables": [
+            ["j.mvco_out", "j.umix2"],
+            ["j.mixer_out", "j.umix1"],
+            ["j.umix_out", "j.vcw_in"],
+            ["j.seq2_trig", "j.bitflip1"],
+            ["j.eg2_out", "j.trigger"]
+          ]
+        },
+        {
+          "title": "Hirajoshi",
+          "module": "mod",
+          "why": "Under EDIT, Hirajoshi on the quantiser; SEQ1 five notes of it, with CV RANGE low so the voltages BIT FLIP gives it stay within two octaves; SEQ2 two bits.\n- EDIT lit\n- QTZ SCALE 9: Hirajoshi pentatonic\n- SEQ1 BIT 1 lit\n- SEQ1 BIT 3 lit\n- SEQ1 BIT 3 VOLTAGE 0.63 · 0.63 V · +3 semitones at QTZ\n- SEQ1 BIT 4 lit\n- SEQ1 BIT 4 VOLTAGE 1.46 · 1.46 V · +7 semitones at QTZ\n- SEQ1 BIT 6 lit\n- SEQ1 BIT 6 VOLTAGE 1.67 · 1.67 V · +8 semitones at QTZ\n- SEQ1 BIT 8 lit\n- SEQ1 BIT 8 VOLTAGE 2.5 · 2.50 V · +12 semitones at QTZ\n- SEQ1 CV RANGE 4\n- SEQ2 BIT 3 lit\n- SEQ2 BIT 7 lit\n- SEQ2 CV RANGE 10",
+          "set": {
+            "seq.edit": true,
+            "seq.quantize": 8,
+            "seq1.bit1": true,
+            "seq1.bit3": true,
+            "seq1.cv3": 0.63,
+            "seq1.bit4": true,
+            "seq1.cv4": 1.46,
+            "seq1.bit6": true,
+            "seq1.cv6": 1.67,
+            "seq1.bit8": true,
+            "seq1.cv8": 2.5,
+            "seq1.cv_range": 4,
+            "seq2.bit3": true,
+            "seq2.bit7": true,
+            "seq2.cv_range": 10
+          }
+        },
+        {
+          "title": "Run",
+          "module": "mod",
+          "why": "RUN / STOP lit, on the app’s clock: both sequencers step a sixteenth at a time while Play runs. EDIT off shows the lamps live, green under each play head and red on each on bit.\n- EDIT off\n- RUN / STOP lit\n- Listen for: a glassy line on the Hirajoshi scale that keeps rewriting itself.",
+          "set": {
+            "seq.edit": false,
+            "transport.run": true
+          }
+        }
+      ],
+      "context": {
+        "vcw.bias": "In this sound: the colour of the folds.",
+        "umix.lvl1": "In this sound: how much of the mixer reaches the folder beside the MOD VCO."
+      },
+      "tweaks": [
+        {
+          "id": "vcw.bias",
+          "try": "Turn VCW BIAS to −3",
+          "hear": "The folds turn the other way: a different, more nasal glass."
+        },
+        {
+          "id": "umix.lvl1",
+          "try": "Turn U MIX 1 LVL down to 2",
+          "hear": "The MOD VCO takes over the folder: the notes fade under a steady metallic drone."
+        }
+      ]
+    },
+    {
+      "id": "lab-new-frontiers",
+      "name": "New Frontiers",
+      "ref": "The manual’s “New Frontiers” sheet: the MOD VCO sweeping the folder under a pentatonic line",
+      "artist": "Moog Music",
+      "tags": ["seq", "generative", "sweep"],
+      "level": 2,
+      "blurb": "A pentatonic line whose brightness rises and falls as the slow MOD VCO sweeps the folder.",
+      "how": "Three cables. MOD VCO OUT into FOLD takes EG1’s place on the folder, so the slow MOD VCO sweeps its brightness up and down across many notes; MIXER OUT into VCW IN feeds the folder; SEQ2 TRIG into BIT FLIP 1 rewrites SEQ1 bit by bit. BLEND balances the folded path with the filtered one. The manual’s patch sheet transcribes the cables and the quantiser mode; its knobs are drawn, not written, so the settings here are this lesson’s.",
+      "phrase": {
+        "bpm": 108,
+        "loop": true,
+        "steps": [[0, 60, 4]]
+      },
+      "steps": [
+        {
+          "title": "A slow sweep",
+          "module": "filter",
+          "why": "The MOD VCO slow; FOLD a little, VCW EG1/CV AMT setting how far the MOD VCO moves it.\n- MOD VCO FREQUENCY 0.46 · 0.30 Hz\n- VCW FOLD 2\n- VCW EG1/CV AMT +3",
+          "set": {
+            "mvco.freq": 0.46,
+            "vcw.fold": 2,
+            "vcw.eg1_amt": 3
+          }
+        },
+        {
+          "title": "Both paths",
+          "module": "filter",
+          "why": "The filter low-pass with some resonance, and BLEND near the middle; EG2 short.\n- VCF CUTOFF 5.93 · 1.2 kHz\n- RESONANCE 4\n- BLEND 4\n- EG2 (VCA) DECAY 5.47 · 300 ms",
+          "set": {
+            "vcf.cutoff": 5.93,
+            "vcf.resonance": 4,
+            "blend.amount": 4,
+            "eg2.decay": 5.47
+          }
+        },
+        {
+          "title": "Cables",
+          "module": "patch",
+          "why": "MOD VCO OUT into FOLD; MIXER OUT into VCW IN; SEQ2 TRIG into BIT FLIP 1.\n- Patch M VCO OUT to FOLD input\n- Patch MIXER OUT to VCW IN\n- Patch SEQ2 TRIG OUT to BIT FLIP 1 input",
+          "cables": [
+            ["j.mvco_out", "j.fold"],
+            ["j.mixer_out", "j.vcw_in"],
+            ["j.seq2_trig", "j.bitflip1"]
+          ]
+        },
+        {
+          "title": "Pentatonic",
+          "module": "mod",
+          "why": "Under EDIT, Pentatonic on the quantiser; SEQ1 five notes, CV RANGE at half; SEQ2 one bit in seven.\n- EDIT lit\n- QTZ SCALE 4: Pentatonic\n- SEQ1 BIT 1 lit\n- SEQ1 BIT 3 lit\n- SEQ1 BIT 3 VOLTAGE 0.33 · 0.33 V · +2 semitones at QTZ\n- SEQ1 BIT 5 lit\n- SEQ1 BIT 5 VOLTAGE 0.67 · 0.67 V · +4 semitones at QTZ\n- SEQ1 BIT 7 lit\n- SEQ1 BIT 7 VOLTAGE 1.17 · 1.17 V · +7 semitones at QTZ\n- SEQ1 BIT 8 lit\n- SEQ1 BIT 8 VOLTAGE 1.5 · 1.50 V · +9 semitones at QTZ\n- SEQ1 CV RANGE 5\n- SEQ2 BIT 1 lit\n- SEQ2 LENGTH (BUFFER) 7 · 7 bits\n- SEQ2 CV RANGE 10",
+          "set": {
+            "seq.edit": true,
+            "seq.quantize": 3,
+            "seq1.bit1": true,
+            "seq1.bit3": true,
+            "seq1.cv3": 0.33,
+            "seq1.bit5": true,
+            "seq1.cv5": 0.67,
+            "seq1.bit7": true,
+            "seq1.cv7": 1.17,
+            "seq1.bit8": true,
+            "seq1.cv8": 1.5,
+            "seq1.cv_range": 5,
+            "seq2.bit1": true,
+            "seq2.len": 7,
+            "seq2.cv_range": 10
+          }
+        },
+        {
+          "title": "Run",
+          "module": "mod",
+          "why": "RUN / STOP lit, on the app’s clock: both sequencers step a sixteenth at a time while Play runs. EDIT off shows the lamps live, green under each play head and red on each on bit.\n- EDIT off\n- RUN / STOP lit\n- Listen for: a pentatonic line, slowly brightening and darkening, its notes now and then rewritten.",
+          "set": {
+            "seq.edit": false,
+            "transport.run": true
+          }
+        }
+      ],
+      "context": {
+        "vcw.eg1_amt": "In this sound: how far the MOD VCO sweeps the folder.",
+        "blend.amount": "In this sound: the balance of folded and filtered."
+      },
+      "tweaks": [
+        {
+          "id": "blend.amount",
+          "try": "Turn BLEND fully anticlockwise",
+          "hear": "Only the folded path: the sweep is at its plainest."
+        },
+        {
+          "id": "mvco.freq",
+          "try": "Turn MOD VCO FREQUENCY to 4",
+          "hear": "The sweep speeds up until each note has its own brightness."
+        }
+      ]
+    },
+    {
+      "id": "lab-syndrums",
+      "name": "Syndrums",
+      "ref": "The manual’s “Syndrums” sheet: tuned electronic toms from the folded MOD VCO, with the clock clicking the folder",
+      "artist": "Moog Music",
+      "tags": ["perc", "drums", "toms"],
+      "level": 2,
+      "blurb": "Tuned electronic toms with falling pitch, a noisy snap beside them and the clock ticking the folder.",
+      "how": "Two cables. MOD VCO OUT into VCW IN makes the folder a drum: EG1 drops the MOD VCO’s pitch on each hit, and SEQ2 tunes each tom. CLOCK OUT into FOLD adds a click on every step. The filter path is noise for the snap, and BLEND mixes the two. CORRUPT 1 adds variations. The manual’s patch sheet transcribes the cables and the quantiser mode; its knobs are drawn, not written, so the settings here are this lesson’s.",
+      "phrase": {
+        "bpm": 112,
+        "loop": true,
+        "steps": [[0, 60, 4]]
+      },
+      "steps": [
+        {
+          "title": "Tom",
+          "module": "osc",
+          "why": "The MOD VCO low, following SEQ2 at QTZ, with EG1 throwing its pitch up on each hit and falling.\n- MOD VCO FREQUENCY 7.19 · 110 Hz\n- MOD VCO SEQ2 AMT 10 · QTZ: 1 V an octave\n- MOD VCO EG1 AMT 1.5 · 2.4 oct at full\n- EG1 DECAY 4 · 120 ms\n- EG2 (VCA) DECAY 5.36 · 280 ms",
+          "set": {
+            "mvco.freq": 7.19,
+            "mvco.seq2_amt": 10,
+            "mvco.eg_amt": 1.5,
+            "eg1.decay": 4,
+            "eg2.decay": 5.36
+          }
+        },
+        {
+          "title": "Snap",
+          "module": "mixer",
+          "why": "Noise alone in the mixer, through the filter towards band-pass; BLEND a third of the way to it.\n- VCO LVL 0\n- NOISE LVL 5\n- VCF CUTOFF 6.99 · 2.5 kHz\n- FILTER MODE 6\n- BLEND 3",
+          "set": {
+            "mix.vco": 0,
+            "mix.noise": 5,
+            "vcf.cutoff": 6.99,
+            "vcf.mode": 6,
+            "blend.amount": 3
+          }
+        },
+        {
+          "title": "Cables",
+          "module": "patch",
+          "why": "MOD VCO OUT into VCW IN; CLOCK OUT into FOLD, at the depth VCW EG1/CV AMT sets.\n- VCW EG1/CV AMT +2\n- Patch M VCO OUT to VCW IN\n- Patch CLOCK OUT to FOLD input\n- Listen for: with a key, a short tom with a noisy snap.",
+          "set": {
+            "vcw.eg1_amt": 2
+          },
+          "cables": [
+            ["j.mvco_out", "j.vcw_in"],
+            ["j.clock_out", "j.fold"]
+          ]
+        },
+        {
+          "title": "The pattern",
+          "module": "mod",
+          "why": "Under EDIT, SEQ2 tunes three toms; SEQ1 adds two more hits on the same pitches.\n- EDIT lit\n- SEQ2 BIT 1 lit\n- SEQ2 BIT 4 lit\n- SEQ2 BIT 4 VOLTAGE 0.42 · 0.42 V · +5 semitones at QTZ\n- SEQ2 BIT 7 lit\n- SEQ2 BIT 7 VOLTAGE 0.58 · 0.58 V · +7 semitones at QTZ\n- SEQ2 CV RANGE 10\n- SEQ1 BIT 3 lit\n- SEQ1 BIT 7 lit\n- SEQ1 CV RANGE 10",
+          "set": {
+            "seq.edit": true,
+            "seq2.bit1": true,
+            "seq2.bit4": true,
+            "seq2.cv4": 0.42,
+            "seq2.bit7": true,
+            "seq2.cv7": 0.58,
+            "seq2.cv_range": 10,
+            "seq1.bit3": true,
+            "seq1.bit7": true,
+            "seq1.cv_range": 10
+          }
+        },
+        {
+          "title": "Run",
+          "module": "mod",
+          "why": "RUN / STOP lit, on the app’s clock: both sequencers step a sixteenth at a time while Play runs. EDIT off shows the lamps live, green under each play head and red on each on bit.\n- EDIT off\n- RUN / STOP lit\n- Listen for: a tom pattern rolling over three pitches, with a snap on every hit.",
+          "set": {
+            "seq.edit": false,
+            "transport.run": true
+          }
+        }
+      ],
+      "context": {
+        "mvco.eg_amt": "In this sound: how far each tom’s pitch drops.",
+        "blend.amount": "In this sound: the toms against the snap."
+      },
+      "tweaks": [
+        {
+          "id": "seq1.corrupt",
+          "try": "Turn SEQ1 CORRUPT to 7",
+          "hear": "Hits come and go as the write head flips SEQ1’s bits: a pattern that varies itself."
+        },
+        {
+          "id": "blend.amount",
+          "try": "Turn BLEND to 8",
+          "hear": "The snap takes over: brushed noise with a faint tom under it."
+        }
+      ]
+    },
+    {
+      "id": "lab-birds",
+      "name": "Telemechanical Birds",
+      "ref": "The manual’s “Telemechanical Birds” sheet: chirps clocked by the MOD VCO, their pitch bent by the ring modulator",
+      "artist": "Moog Music",
+      "tags": ["fx", "birds", "generative"],
+      "level": 3,
+      "blurb": "Chattering mechanical birds: fast, bent chirps on a clock of their own.",
+      "how": "Three cables. MOD VCO OUT into CLOCK 1 clocks both sequencers at the MOD VCO’s rate in place of the tempo, so the birds keep their own time. U MIX OUT (the ring modulator, normalled to U MIX 1) into VCO 1V/OCT bends the VCO’s pitch by itself, a warbling chirp. MIXER OUT into VCW VCA opens the folder path with the sound’s own level. EG1 DECAY makes the birds more or less artificial. The manual’s patch sheet transcribes the cables and the quantiser mode; its knobs are drawn, not written, so the settings here are this lesson’s.",
+      "phrase": {
+        "bpm": 100,
+        "loop": true,
+        "steps": [[0, 60, 4]]
+      },
+      "steps": [
+        {
+          "title": "Chirp",
+          "module": "osc",
+          "why": "The VCO high, with EG1 throwing it up on each note and falling fast; EG2 short.\n- VCO FREQUENCY 7.17 · C6 · 1.0 kHz\n- VCO EG1 AMT 1 · 1.6 oct at full\n- EG1 DECAY 3.35 · 80 ms\n- EG2 (VCA) DECAY 4 · 120 ms\n- Listen for: with a key, a quick downward chirp.",
+          "set": {
+            "vco.freq": 7.17,
+            "vco.eg_amt": 1,
+            "eg1.decay": 3.35,
+            "eg2.decay": 4
+          }
+        },
+        {
+          "title": "Their own clock",
+          "module": "osc",
+          "why": "The MOD VCO at about seven cycles a second, its clock; U MIX 1 LVL a little, for the warble; BLEND to the filter path, which EG2 shapes.\n- MOD VCO FREQUENCY 4.05 · 7.00 Hz\n- U MIX 1 LVL 2\n- BLEND 7",
+          "set": {
+            "mvco.freq": 4.05,
+            "umix.lvl1": 2,
+            "blend.amount": 7
+          }
+        },
+        {
+          "title": "Cables",
+          "module": "patch",
+          "why": "U MIX OUT into VCO 1V/OCT; MOD VCO OUT into CLOCK 1; MIXER OUT into VCW VCA.\n- Patch U MIX 1+2 OUT to VCO 1V/OCT input\n- Patch M VCO OUT to CLOCK 1 input\n- Patch MIXER OUT to VCW VCA CV input",
+          "cables": [
+            ["j.umix_out", "j.vco_voct"],
+            ["j.mvco_out", "j.clock1"],
+            ["j.mixer_out", "j.vcw_vca"]
+          ]
+        },
+        {
+          "title": "Calls",
+          "module": "mod",
+          "why": "Under EDIT, SEQ1 five notes of a major scale; SEQ2 a shorter pattern, so the calls overlap.\n- EDIT lit\n- SEQ1 BIT 1 lit\n- SEQ1 BIT 2 lit\n- SEQ1 BIT 2 VOLTAGE 0.58 · 0.58 V · +7 semitones at QTZ\n- SEQ1 BIT 4 lit\n- SEQ1 BIT 4 VOLTAGE 1 · 1.00 V · +12 semitones at QTZ\n- SEQ1 BIT 6 lit\n- SEQ1 BIT 6 VOLTAGE 0.33 · 0.33 V · +4 semitones at QTZ\n- SEQ1 BIT 7 lit\n- SEQ1 BIT 7 VOLTAGE 0.75 · 0.75 V · +9 semitones at QTZ\n- SEQ1 CV RANGE 10\n- SEQ2 BIT 1 lit\n- SEQ2 BIT 3 lit\n- SEQ2 BIT 6 lit\n- SEQ2 LENGTH (BUFFER) 6 · 6 bits",
+          "set": {
+            "seq.edit": true,
+            "seq1.bit1": true,
+            "seq1.bit2": true,
+            "seq1.cv2": 0.58,
+            "seq1.bit4": true,
+            "seq1.cv4": 1,
+            "seq1.bit6": true,
+            "seq1.cv6": 0.33,
+            "seq1.bit7": true,
+            "seq1.cv7": 0.75,
+            "seq1.cv_range": 10,
+            "seq2.bit1": true,
+            "seq2.bit3": true,
+            "seq2.bit6": true,
+            "seq2.len": 6
+          }
+        },
+        {
+          "title": "Run",
+          "module": "mod",
+          "why": "RUN / STOP lit. With CLOCK 1 patched the MOD VCO steps the sequencers, not the app’s tempo, while Play runs. EDIT off shows the lamps live.\n- EDIT off\n- RUN / STOP lit\n- Listen for: a flock of fast, warbling mechanical chirps.",
+          "set": {
+            "seq.edit": false,
+            "transport.run": true
+          }
+        }
+      ],
+      "context": {
+        "mvco.freq": "In this sound: the birds’ clock, how fast they chatter.",
+        "eg1.decay": "In this sound: each chirp’s fall. Short is artificial; longer, more like a bird."
+      },
+      "tweaks": [
+        {
+          "id": "eg1.decay",
+          "try": "Turn EG1 DECAY to 4",
+          "hear": "Longer, swooping calls: less machine, more bird."
+        },
+        {
+          "id": "mvco.freq",
+          "try": "Turn MOD VCO FREQUENCY to 3",
+          "hear": "The birds slow to a few lazy calls."
+        }
+      ]
+    },
+    {
+      "id": "lab-kicks-follow",
+      "name": "Where You Lead Kicks Follow",
+      "ref": "The manual’s “Where You Lead Kicks Follow” sheet: a lead on one envelope and a kick on the other",
+      "artist": "Moog Music",
+      "tags": ["seq", "drums", "lead"],
+      "level": 2,
+      "blurb": "A plucked lead from SEQ1 over a kick from SEQ2, each with an envelope of its own.",
+      "how": "Three cables split the Labyrinth into two voices. MOD VCO OUT into VCF IN and EG1 OUT into VCF VCA make the filter path a kick: the low MOD VCO, its pitch dropped by EG1. SEQ1 TRIG into EG2 TRIG gives EG2 to SEQ1 alone, so the folder path, the VCO, is a lead on SEQ1’s rhythm; EG TRIG MIX fully clockwise leaves EG1 to SEQ2. EG1 DECAY sets the kick and EG2 DECAY the lead. The manual’s patch sheet transcribes the cables and the quantiser mode; its knobs are drawn, not written, so the settings here are this lesson’s.",
+      "phrase": {
+        "bpm": 118,
+        "loop": true,
+        "steps": [[0, 60, 4]]
+      },
+      "steps": [
+        {
+          "title": "Kick",
+          "module": "osc",
+          "why": "The MOD VCO low, with EG1 dropping its pitch; the filter low-pass and low.\n- MOD VCO FREQUENCY 6.24 · 48 Hz\n- MOD VCO EG1 AMT 1.5 · 2.4 oct at full\n- VCF CUTOFF 3.92 · 300 Hz\n- EG1 DECAY 5.18 · 250 ms",
+          "set": {
+            "mvco.freq": 6.24,
+            "mvco.eg_amt": 1.5,
+            "vcf.cutoff": 3.92,
+            "eg1.decay": 5.18
+          }
+        },
+        {
+          "title": "Lead",
+          "module": "filter",
+          "why": "Some FOLD on the VCO for the lead, a short EG2, and BLEND at the middle for both voices.\n- VCW FOLD 3\n- EG2 (VCA) DECAY 4.82 · 200 ms\n- BLEND 5",
+          "set": {
+            "vcw.fold": 3,
+            "eg2.decay": 4.82,
+            "blend.amount": 5
+          }
+        },
+        {
+          "title": "Who fires what",
+          "module": "env",
+          "why": "EG TRIG MIX fully clockwise: SEQ2 fires EG1.\n- EG TRIG MIX 10",
+          "set": {
+            "trigmix.amount": 10
+          }
+        },
+        {
+          "title": "Cables",
+          "module": "patch",
+          "why": "MOD VCO OUT into VCF IN; EG1 OUT into VCF VCA; SEQ1 TRIG into EG2 TRIG.\n- Patch M VCO OUT to VCF IN\n- Patch EG1 OUT to VCF VCA CV input\n- Patch SEQ1 TRIG OUT to EG2 TRIG input",
+          "cables": [
+            ["j.mvco_out", "j.vcf_in"],
+            ["j.eg1_out", "j.vcf_vca"],
+            ["j.seq1_trig", "j.eg2_trig"]
+          ]
+        },
+        {
+          "title": "Lead and kick",
+          "module": "mod",
+          "why": "Under EDIT, Minor 7th on the quantiser; SEQ1 a five-note lead, SEQ2 four on the floor.\n- EDIT lit\n- QTZ SCALE 13: Minor 7th\n- SEQ1 BIT 1 lit\n- SEQ1 BIT 1 VOLTAGE 1 · 1.00 V · +12 semitones at QTZ\n- SEQ1 BIT 3 lit\n- SEQ1 BIT 3 VOLTAGE 0.83 · 0.83 V · +10 semitones at QTZ\n- SEQ1 BIT 4 lit\n- SEQ1 BIT 4 VOLTAGE 0.58 · 0.58 V · +7 semitones at QTZ\n- SEQ1 BIT 6 lit\n- SEQ1 BIT 6 VOLTAGE 0.25 · 0.25 V · +3 semitones at QTZ\n- SEQ1 BIT 8 lit\n- SEQ1 BIT 8 VOLTAGE 0.58 · 0.58 V · +7 semitones at QTZ\n- SEQ1 CV RANGE 10\n- SEQ2 BIT 1 lit\n- SEQ2 BIT 5 lit\n- SEQ2 CV RANGE 10",
+          "set": {
+            "seq.edit": true,
+            "seq.quantize": 12,
+            "seq1.bit1": true,
+            "seq1.cv1": 1,
+            "seq1.bit3": true,
+            "seq1.cv3": 0.83,
+            "seq1.bit4": true,
+            "seq1.cv4": 0.58,
+            "seq1.bit6": true,
+            "seq1.cv6": 0.25,
+            "seq1.bit8": true,
+            "seq1.cv8": 0.58,
+            "seq1.cv_range": 10,
+            "seq2.bit1": true,
+            "seq2.bit5": true,
+            "seq2.cv_range": 10
+          }
+        },
+        {
+          "title": "Run",
+          "module": "mod",
+          "why": "RUN / STOP lit, on the app’s clock: both sequencers step a sixteenth at a time while Play runs. EDIT off shows the lamps live, green under each play head and red on each on bit.\n- EDIT off\n- RUN / STOP lit\n- Listen for: a kick on every beat under a plucked minor-seventh lead.",
+          "set": {
+            "seq.edit": false,
+            "transport.run": true
+          }
+        }
+      ],
+      "context": {
+        "eg1.decay": "In this sound: the kick’s length and the fall of its pitch.",
+        "eg2.decay": "In this sound: the lead’s length.",
+        "trigmix.amount": "In this sound: gives EG1, the kick, to SEQ2."
+      },
+      "tweaks": [
+        {
+          "id": "eg1.decay",
+          "try": "Turn EG1 DECAY to 5",
+          "hear": "A long, booming kick that sweeps down further."
+        },
+        {
+          "id": "eg2.decay",
+          "try": "Turn EG2 DECAY to 6",
+          "hear": "The lead rings on between its notes."
+        }
+      ]
+    },
+    {
+      "id": "lab-twinkle-toes",
+      "name": "Twinkle Toes",
+      "ref": "The manual’s “Twinkle Toes” sheet: two high voices, the second clocked by the first",
+      "artist": "Moog Music",
+      "tags": ["seq", "pluck", "arpeggio"],
+      "level": 3,
+      "blurb": "Two twinkling voices an octave apart: the second steps only when the first plays, and answers it.",
+      "how": "Five cables make two voices. The folder path is the VCO, opened by EG1 (EG1 OUT into VCW VCA), which SEQ1 fires. The filter path is the MOD VCO (MOD VCO OUT into VCF IN), an octave up and playing SEQ2, plucked by EG2 on the cutoff and the VCA, which SEQ2 fires alone (SEQ2 TRIG into EG2 TRIG). SEQ1 TRIG into CLOCK 2 steps SEQ2 only on SEQ1’s notes. The CV RANGE knobs scale each voice; BLEND balances them. The manual’s patch sheet transcribes the cables and the quantiser mode; its knobs are drawn, not written, so the settings here are this lesson’s.",
+      "phrase": {
+        "bpm": 96,
+        "loop": true,
+        "steps": [[0, 60, 4]]
+      },
+      "steps": [
+        {
+          "title": "Two voices",
+          "module": "osc",
+          "why": "The VCO at C5 and the MOD VCO an octave above it, following SEQ2 at QTZ.\n- VCO FREQUENCY 5.91 · C5 · 523 Hz\n- MOD VCO FREQUENCY 9.75 · 1.0 kHz\n- MOD VCO SEQ2 AMT 10 · QTZ: 1 V an octave",
+          "set": {
+            "vco.freq": 5.91,
+            "mvco.freq": 9.75,
+            "mvco.seq2_amt": 10
+          }
+        },
+        {
+          "title": "Plucks",
+          "module": "filter",
+          "why": "The filter closed, with EG2 opening it; both envelopes short; EG TRIG MIX fully anticlockwise, so SEQ1 fires EG1.\n- VCF CUTOFF 4.34 · 401 Hz\n- VCF EG1/CV AMT +2\n- RESONANCE 3\n- EG1 DECAY 4.36 · 150 ms\n- EG2 (VCA) DECAY 4.97 · 220 ms\n- EG TRIG MIX 0\n- BLEND 5",
+          "set": {
+            "vcf.cutoff": 4.34,
+            "vcf.eg1_amt": 2,
+            "vcf.resonance": 3,
+            "eg1.decay": 4.36,
+            "eg2.decay": 4.97,
+            "trigmix.amount": 0,
+            "blend.amount": 5
+          }
+        },
+        {
+          "title": "Cables",
+          "module": "patch",
+          "why": "MOD VCO OUT into VCF IN; EG1 OUT into VCW VCA; EG2 OUT into CUTOFF; SEQ2 TRIG into EG2 TRIG; SEQ1 TRIG into CLOCK 2.\n- Patch M VCO OUT to VCF IN\n- Patch EG1 OUT to VCW VCA CV input\n- Patch EG2 OUT to CUTOFF input\n- Patch SEQ2 TRIG OUT to EG2 TRIG input\n- Patch SEQ1 TRIG OUT to CLOCK 2 input",
+          "cables": [
+            ["j.mvco_out", "j.vcf_in"],
+            ["j.eg1_out", "j.vcw_vca"],
+            ["j.eg2_out", "j.cutoff"],
+            ["j.seq2_trig", "j.eg2_trig"],
+            ["j.seq1_trig", "j.clock2"]
+          ]
+        },
+        {
+          "title": "Call and answer",
+          "module": "mod",
+          "why": "Under EDIT, Pentatonic on the quantiser; SEQ1 five notes; SEQ2 four bits of three, stepped by SEQ1’s notes.\n- EDIT lit\n- QTZ SCALE 4: Pentatonic\n- SEQ1 BIT 1 lit\n- SEQ1 BIT 3 lit\n- SEQ1 BIT 3 VOLTAGE 0.33 · 0.33 V · +4 semitones at QTZ\n- SEQ1 BIT 4 lit\n- SEQ1 BIT 4 VOLTAGE 0.58 · 0.58 V · +7 semitones at QTZ\n- SEQ1 BIT 5 lit\n- SEQ1 BIT 5 VOLTAGE 0.75 · 0.75 V · +9 semitones at QTZ\n- SEQ1 BIT 7 lit\n- SEQ1 BIT 7 VOLTAGE 1 · 1.00 V · +12 semitones at QTZ\n- SEQ1 CV RANGE 10\n- SEQ2 BIT 1 lit\n- SEQ2 BIT 3 lit\n- SEQ2 BIT 3 VOLTAGE 0.58 · 0.58 V · +7 semitones at QTZ\n- SEQ2 BIT 4 lit\n- SEQ2 BIT 4 VOLTAGE 0.17 · 0.17 V · +2 semitones at QTZ\n- SEQ2 LENGTH (BUFFER) 4 · 4 bits\n- SEQ2 CV RANGE 10",
+          "set": {
+            "seq.edit": true,
+            "seq.quantize": 3,
+            "seq1.bit1": true,
+            "seq1.bit3": true,
+            "seq1.cv3": 0.33,
+            "seq1.bit4": true,
+            "seq1.cv4": 0.58,
+            "seq1.bit5": true,
+            "seq1.cv5": 0.75,
+            "seq1.bit7": true,
+            "seq1.cv7": 1,
+            "seq1.cv_range": 10,
+            "seq2.bit1": true,
+            "seq2.bit3": true,
+            "seq2.cv3": 0.58,
+            "seq2.bit4": true,
+            "seq2.cv4": 0.17,
+            "seq2.len": 4,
+            "seq2.cv_range": 10
+          }
+        },
+        {
+          "title": "Run",
+          "module": "mod",
+          "why": "RUN / STOP lit, on the app’s clock: both sequencers step a sixteenth at a time while Play runs. EDIT off shows the lamps live, green under each play head and red on each on bit.\n- EDIT off\n- RUN / STOP lit\n- Listen for: two twinkling pentatonic voices, the higher one answering the lower.",
+          "set": {
+            "seq.edit": false,
+            "transport.run": true
+          }
+        }
+      ],
+      "context": {
+        "seq1.cv_range": "In this sound: how wide the lower voice reaches.",
+        "seq2.cv_range": "In this sound: how wide the upper voice reaches.",
+        "blend.amount": "In this sound: the balance of the two voices."
+      },
+      "tweaks": [
+        {
+          "id": "seq2.cv_range",
+          "try": "Turn SEQ2 CV RANGE to 5",
+          "hear": "The upper voice narrows to small steps around its root."
+        },
+        {
+          "id": "blend.amount",
+          "try": "Turn BLEND to 8",
+          "hear": "The upper voice comes forward and the lower one fades."
+        }
+      ]
+    },
+    {
+      "id": "lab-ooze",
+      "name": "The Ooze",
+      "ref": "The manual’s “The Ooze” sheet: a wobbling, unstable VCO with SEQ2 moving BLEND",
+      "artist": "Moog Music",
+      "tags": ["bass", "generative", "wobble"],
+      "level": 3,
+      "blurb": "A low, oozing tone that wobbles and drifts, each SEQ2 step shifting it between folded and filtered.",
+      "how": "Five cables. The MOD VCO, slow, goes through U MIX into VCO 1V/OCT, a wobble whose depth is U MIX 1 LVL; NOISE OUT into MOD VCO 1V/OCT makes that wobble unsteady. SEQ2 CV into BLEND moves the crossfade step by step, and SEQ1 TRIG into BIT FLIP 2 keeps rewriting SEQ2. BIT SHIFT 2 changes how the two sequencers line up. The manual’s patch sheet transcribes the cables and the quantiser mode; its knobs are drawn, not written, so the settings here are this lesson’s.",
+      "phrase": {
+        "bpm": 88,
+        "loop": true,
+        "steps": [[0, 60, 4]]
+      },
+      "steps": [
+        {
+          "title": "Low and thick",
+          "module": "osc",
+          "why": "The VCO an octave down, folded a little, with a little dark noise; the filter low-pass and resonant; EG2 long.\n- VCO FREQUENCY 3.4 · C3 · 131 Hz\n- NOISE LVL 1\n- NOISE TONE 0\n- VCW FOLD 2\n- VCF CUTOFF 4.92 · 598 Hz\n- RESONANCE 6\n- EG2 (VCA) DECAY 7.05 · 800 ms",
+          "set": {
+            "vco.freq": 3.4,
+            "mix.noise": 1,
+            "noise.tone": 0,
+            "vcw.fold": 2,
+            "vcf.cutoff": 4.92,
+            "vcf.resonance": 6,
+            "eg2.decay": 7.05
+          }
+        },
+        {
+          "title": "The wobble",
+          "module": "osc",
+          "why": "The MOD VCO at a few cycles a second, and U MIX 1 LVL low: it sets how far the MOD VCO bends the VCO.\n- MOD VCO FREQUENCY 3.08 · 2.99 Hz\n- U MIX 1 LVL 1.5",
+          "set": {
+            "mvco.freq": 3.08,
+            "umix.lvl1": 1.5
+          }
+        },
+        {
+          "title": "Cables",
+          "module": "patch",
+          "why": "MOD VCO OUT into U MIX 1 and U MIX OUT into VCO 1V/OCT; NOISE OUT into MOD VCO 1V/OCT; SEQ2 CV into BLEND; SEQ1 TRIG into BIT FLIP 2.\n- Patch M VCO OUT to U MIX 1 input\n- Patch U MIX 1+2 OUT to VCO 1V/OCT input\n- Patch NOISE OUT to M VCO 1V/OCT input\n- Patch SEQ2 CV OUT to BLEND input\n- Patch SEQ1 TRIG OUT to BIT FLIP 2 input\n- Listen for: with a key, a low tone that wobbles unsteadily.",
+          "cables": [
+            ["j.mvco_out", "j.umix1"],
+            ["j.umix_out", "j.vco_voct"],
+            ["j.noise_out", "j.mvco_voct"],
+            ["j.seq2_cv", "j.blend"],
+            ["j.seq1_trig", "j.bitflip2"]
+          ]
+        },
+        {
+          "title": "Notes and blends",
+          "module": "mod",
+          "why": "Under EDIT, Minor 7th on the quantiser; SEQ1 three notes; SEQ2’s four voltages are four places on BLEND.\n- EDIT lit\n- QTZ SCALE 13: Minor 7th\n- SEQ1 BIT 1 lit\n- SEQ1 BIT 4 lit\n- SEQ1 BIT 4 VOLTAGE 0.58 · 0.58 V · +7 semitones at QTZ\n- SEQ1 BIT 6 lit\n- SEQ1 BIT 6 VOLTAGE 0.83 · 0.83 V · +10 semitones at QTZ\n- SEQ1 CV RANGE 10\n- SEQ2 BIT 1 lit\n- SEQ2 BIT 3 lit\n- SEQ2 BIT 3 VOLTAGE 2 · 2.00 V · +24 semitones at QTZ\n- SEQ2 BIT 5 lit\n- SEQ2 BIT 5 VOLTAGE 4 · 4.00 V · +48 semitones at QTZ\n- SEQ2 BIT 7 lit\n- SEQ2 BIT 7 VOLTAGE 1 · 1.00 V · +12 semitones at QTZ\n- SEQ2 CV RANGE 10",
+          "set": {
+            "seq.edit": true,
+            "seq.quantize": 12,
+            "seq1.bit1": true,
+            "seq1.bit4": true,
+            "seq1.cv4": 0.58,
+            "seq1.bit6": true,
+            "seq1.cv6": 0.83,
+            "seq1.cv_range": 10,
+            "seq2.bit1": true,
+            "seq2.bit3": true,
+            "seq2.cv3": 2,
+            "seq2.bit5": true,
+            "seq2.cv5": 4,
+            "seq2.bit7": true,
+            "seq2.cv7": 1,
+            "seq2.cv_range": 10
+          }
+        },
+        {
+          "title": "Run",
+          "module": "mod",
+          "why": "RUN / STOP lit, on the app’s clock: both sequencers step a sixteenth at a time while Play runs. EDIT off shows the lamps live, green under each play head and red on each on bit.\n- EDIT off\n- RUN / STOP lit\n- Listen for: a slow, oozing bass figure, its tone shifting from folded to filtered and back.",
+          "set": {
+            "seq.edit": false,
+            "transport.run": true
+          }
+        }
+      ],
+      "context": {
+        "umix.lvl1": "In this sound: how far the VCO wobbles. This is the ooze.",
+        "seq2.cv_range": "In this sound: how far SEQ2 moves BLEND."
+      },
+      "tweaks": [
+        {
+          "id": "umix.lvl1",
+          "try": "Turn U MIX 1 LVL to 5",
+          "hear": "The wobble deepens into a sickly, seasick pitch bend."
+        },
+        {
+          "id": "mix.noise",
+          "try": "Turn NOISE LVL to 4",
+          "hear": "A hiss under the ooze, and the tone more unstable."
+        }
+      ]
+    }
+  ]
+}

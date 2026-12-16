@@ -23,7 +23,10 @@ import { KIND_MODEL } from '@/lib/app/synths/lib/soundkind-model';
 import { sweepLibrary, sweepShard } from '@/scripts/soundkind-sweep';
 
 /**
- * Measured 2026-12-02 over the library's 6,203 sounds: 2,819 agree (45.45%) on macOS arm64, after t-373 counted a
+ * Measured 2026-12-16 over the library's 6,321 sounds: 2,868 agree (45.37%), after t-271's 18 Labyrinth sounds, which
+ * agree on 3: most are its sequencers on the app's clock, which the probe's held notes do not run. Not refit (see the
+ * System 55's below). The floor is one sound below, 2,867 (45.35%), cut to four places. Before that, 2026-12-02 over
+ * the library's 6,203 sounds: 2,819 agree (45.45%) on macOS arm64, after t-373 counted a
  * layered patch's notes as the engine does (`poly.voices` over its stack, not halved): the 64 layered sounds agree on 27
  * before and after, one gained and one lost. The library already read 2,819 before t-373, one fewer than below, from
  * t-364 to t-372 (not traced). Not refit: a refit read 2,804 right, fewer than the committed model. So the floor is one
@@ -46,7 +49,7 @@ import { sweepLibrary, sweepShard } from '@/scripts/soundkind-sweep';
  * (2,998 sounds), CI's Linux x64 read one fx sound as lead: renders are seeded, but the platforms' maths can differ in
  * the last bit, hence the sound below.
  */
-const MEASURED = 0.4542;
+const MEASURED = 0.4535;
 
 /** Threads for the sweep (see above). */
 const SWEEP_THREADS = 2;

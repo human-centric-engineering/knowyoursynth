@@ -261,6 +261,7 @@ const LED_COLORS: Record<string, string> = {
 function Led({ d, ctx, values }: { d: LedDecor; ctx: PanelCtx; values: ControlValues }) {
   const meters = useStore(meterStore);
   let level = 0; // 0 = off, 1 = fully lit; a morph lamp sits anywhere between
+  let color: string = d.color;
   const w = d.litWhen;
   if (w === 'power') level = 1;
   else if (w === 'gate') level = meters.gate ? 1 : 0;
@@ -275,7 +276,23 @@ function Led({ d, ctx, values }: { d: LedDecor; ctx: PanelCtx; values: ControlVa
   else if (w && typeof w === 'object' && 'seq' in w) level = meters.seq === w.seq ? 1 : 0;
   // { seq2: n } (Subharmonicon): Sequencer 2 is on stage n
   else if (w && typeof w === 'object' && 'seq2' in w) level = meters.seq2 === w.seq2 ? 1 : 0;
-  else if (w && typeof w === 'object' && 'voice' in w)
+  // { lab, bit } (Labyrinth): green under either play head, red on an on bit
+  else if (w && typeof w === 'object' && 'lab' in w) {
+    const lab = meters.lab;
+    if (lab) {
+      const at = w.lab * 8 + w.bit;
+      // chained, a head counts along SEQ1's length then SEQ2's, as the core's at() stores them
+      const head = (h: number) => {
+        const k = lab.pos[h];
+        return lab.chained ? (k < lab.length[0] ? k : 8 + k - lab.length[0]) : h * 8 + k;
+      };
+      // green under a head; red on an on bit, but not one past LENGTH, which never plays (the app's reading)
+      if (head(0) === at || head(1) === at) {
+        level = 1;
+        color = 'green';
+      } else if (w.bit < lab.length[w.lab] && lab.bits[w.lab] & (1 << w.bit)) level = 1;
+    }
+  } else if (w && typeof w === 'object' && 'voice' in w)
     level = (meters.voices || 0) & (1 << w.voice) ? 1 : 0;
   else if (w && typeof w === 'object' && 'osc' in w)
     level = (meters.oscs || 0) & (1 << w.osc) ? 1 : 0;
@@ -298,7 +315,7 @@ function Led({ d, ctx, values }: { d: LedDecor; ctx: PanelCtx; values: ControlVa
       if (w.not) level = 1 - level;
     }
   }
-  const col = LED_COLORS[d.color] || LED_COLORS.red;
+  const col = LED_COLORS[color] || LED_COLORS.red;
   const r = d.r || 6;
   if (ctx.outline) {
     return (

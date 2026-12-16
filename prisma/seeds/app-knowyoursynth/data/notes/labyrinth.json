@@ -1,0 +1,66 @@
+{
+  "synth": "labyrinth",
+  "unusual": [
+    {
+      "target": "sequencers",
+      "text": "The sequencers have no step knobs. Each of their eight bits is on or off, and an on bit holds a random voltage stored when it was flipped on, so a pattern is grown rather than set: BIT FLIP writes bits as the write head passes, BIT SHIFT rotates them, CORRUPT changes them, and BUFFER returns to the saved pattern. In this app a sound’s pattern is its saved one, set by hand under EDIT, a switch the hardware does not have."
+    },
+    {
+      "target": "seq1.corrupt",
+      "text": "CORRUPT works in two stages. Up to 12 o’clock it changes only the voltages of bits the write head passes, so the rhythm holds while the melody wanders; past 12 o’clock it flips the bits as well, and the rhythm starts to change too."
+    },
+    {
+      "target": "seq1.bit_flip",
+      "text": "Each sequencer has a play head, which plays a bit, and a write head, where BIT FLIP and CORRUPT change one. On the hardware a button combination sets the write head ahead of the play head, so a change is heard only when the play head comes round to it; here the two heads start together and move together."
+    },
+    {
+      "target": "seq.chain",
+      "text": "CHAIN SEQ joins the two eight-bit sequencers into one of up to sixteen bits, SEQ1’s then SEQ2’s, while each keeps its own CV RANGE, CORRUPT and outputs: two lines reading one pattern."
+    },
+    {
+      "target": "seq.quantize",
+      "text": "The quantiser has sixteen modes, scales and chords from Major to Hirajoshi, Hang Drum and Quads, and snaps both sequencers at once. Keys transpose the snapped root only while it is quantised: on Unquantised a key does not change the pitch."
+    },
+    {
+      "target": "vcw.order",
+      "text": "The wavefolder and the filter can run in parallel from the mixer or one into the other. Each path has its own VCA, and BLEND crossfades the two, so with the paths patched apart the Labyrinth is two voices with two envelopes."
+    },
+    {
+      "target": "vco.fm_amt",
+      "text": "The MOD VCO frequency-modulates the VCO through zero: the VCO keeps its pitch however deep the FM, so bells and clangs stay in tune up the keyboard. The depth has a knob and no patch point."
+    },
+    {
+      "target": "vcf.mode",
+      "text": "The filter is a 12 dB state-variable filter, and MODE fades it continuously from low-pass to band-pass rather than switching. In low-pass, resonance keeps the bass rather than thinning it."
+    },
+    {
+      "target": "trigmix.amount",
+      "text": "There are no gates. EG TRIG MIX chooses which sequencer’s triggers fire the two decay-only envelopes, and how hard: SEQ1’s anticlockwise, SEQ2’s clockwise, both at 12 o’clock, the far side’s softer in between, an accent pattern from two rhythms."
+    },
+    {
+      "target": "mix.vco",
+      "text": "12 o’clock on each mixer level is unity. Above it every channel but the ring modulator overdrives the mixer, a deliberate way to thicken the folder’s input."
+    },
+    {
+      "target": "j.clock1",
+      "text": "A cable in CLOCK 1 clocks SEQ1, and SEQ2 through its normal, in place of TEMPO; it also stalls the internal clock and the CLOCK output, so SEQ2 cannot be made to clock SEQ1 through them."
+    }
+  ],
+  "limits": {
+    "intro": "The sound path and the sequencing are modelled: the sine VCO and triangle MOD VCO with through-zero FM, SYNC and the ring modulator, the four-channel mixer with its overdrive, the wavefolder with BIAS, the state-variable filter from low-pass to band-pass, both paths’ VCAs in the three ORDER settings with BLEND, the two decay envelopes and EG TRIG MIX; TEMPO, RUN / STOP, RESET, ADVANCE and TRIGGER, both sequencers with LENGTH, BIT SHIFT, BIT FLIP, CORRUPT, CV RANGE, CHAIN SEQ and BUFFER, the sixteen quantiser modes, U MIX, and every patch point but MIDI, with the hardware’s normals.",
+    "items": [
+      {
+        "title": "What is not modelled",
+        "text": "The button combinations: holding a button to reach a second function (clearing a sequencer, BUFFER’s hold-to-save, choosing the quantiser mode with BIT SHIFT 1, resetting the lengths and the offsets between the heads), since here EDIT sets the saved pattern, its lengths and QTZ SCALE directly. The power-on settings (MIDI channel, clock division, CV output polarity, trigger behaviour). MIDI itself: the MIDI jack does nothing, the app’s keys transpose and trigger as MIDI notes would, and its Play clocks the sequencers as a MIDI clock divided to sixteenths would. The pattern the hardware comes loaded with, which is not published."
+      },
+      {
+        "title": "The app’s readings of the manual",
+        "text": "The manual prints no knob numbering, so knobs here run 0 to 10 and the bipolar amounts −5 to +5. Its ranges are used where it gives them (VCO about 20 Hz to 5 kHz, MOD VCO up to 1.3 kHz, CUTOFF 20 Hz to 20 kHz, DECAY 10 ms to over 5 s); the MOD VCO’s low end (0.2 Hz, from the reviews), TEMPO’s range (0.5 to 50 steps a second), the tapers, CORRUPT’s odds and the envelopes’ depths are this app’s. Hang Drum Tuning is read as a D Kurd handpan’s notes over its ding, and Diminished 6th as Barry Harris’s sixth-diminished scale."
+      },
+      {
+        "title": "What the sources leave open",
+        "text": "Where the series ORDER settings tap each path (here before its VCA, from the signal-flow diagram), how EG TRIG MIX’s velocity scales an envelope (here the peak it rises to), whether a key fires the envelopes while the sequencers run (here only while they are stopped), and what CHAIN SEQ does to the two play heads’ positions are not stated. ADVANCE is said to move the play head in one place and both heads in another; here it moves both."
+      }
+    ]
+  }
+}

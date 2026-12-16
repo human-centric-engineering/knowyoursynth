@@ -1739,11 +1739,15 @@ and `super-gemini/sg-crockett-pad` pad rather than lead. The library already rea
 t-362, from the Jupiter, Neutron, Pro-1, Kobol and K-2 work since (t-364 to t-372; the sound has not been traced). Not
 refit: a refit read 2,804 right, fewer than the committed model's 2,819. The floor moves to one sound below that.
 
+The 18 since 6,303 are the Labyrinth's (t-271), which agree on 3: most of them are its two sequencers on the app's
+clock, which the probe's held notes do not run, as for the Subharmonicon. The library reads 2,868 of 6,321 (45.37%).
+Not refit, for the reason given for the System 55's sequences above; the floor moves to one sound below, 2,867.
+
 When it was last measured there (t-191), CI's Linux x64 read one fx sound as lead instead: the renders are seeded, but
 the platforms' maths can differ in the last bit, and a sound near a feature's threshold can tip. The figures here are
 the macOS ones.
 
-`soundkind-library.test.ts` pins the 45.4% (its floor is one sound below the macOS count, for that tip), so a change to the probe, the engine, the features or the library can't
+`soundkind-library.test.ts` pins the 45.4% (45.35% since t-271; its floor is one sound below the macOS count, for that tip), so a change to the probe, the engine, the features or the library can't
 make the detector worse without someone deciding it should. It renders the whole library, about three minutes of CPU,
 so it is the slowest test in the app. It sweeps on two worker threads rather than one per core: a sweep across every
 core starved the tests vitest runs alongside it into timeouts. It runs when something it imports changes (the probe

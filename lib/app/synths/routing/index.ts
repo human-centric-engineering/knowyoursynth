@@ -59,6 +59,7 @@ import { routing as deckardsDream } from '@/lib/app/synths/routing/deckards-drea
 import { routing as protein } from '@/lib/app/synths/routing/protein';
 import { routing as motorSynthMkii } from '@/lib/app/synths/routing/motor-synth-mkii';
 import { routing as oscar } from '@/lib/app/synths/routing/oscar';
+import { routing as labyrinth } from '@/lib/app/synths/routing/labyrinth';
 import { routing as crema } from '@/lib/app/synths/routing/crema';
 import { routing as sh09 } from '@/lib/app/synths/routing/sh-09';
 import { routing as sh5 } from '@/lib/app/synths/routing/sh-5';
@@ -122,6 +123,7 @@ export const SYNTH_ROUTINGS: SynthRouting[] = [
   dMini,
   motorSynthMkii,
   oscar,
+  labyrinth,
 ];
 
 /** The routings built from their definition, by synth id. */

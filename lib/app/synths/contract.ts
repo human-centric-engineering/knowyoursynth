@@ -1077,6 +1077,8 @@ export type LedColor = 'red' | 'amber' | 'blue' | 'green' | 'white' | 'yellow';
  * - `{ voice }` / `{ osc }` while that voice / oscillator sounds; `{ seq }` while
  *   the sequencer is on that stage (0-based), `{ seq2 }` while the second one is
  *   (the Subharmonicon's Sequencer 2).
+ * - `{ lab, bit }` one of the Labyrinth's bit lamps: sequencer `lab` (0 SEQ1, 1 SEQ2), bit `bit` (0-based). It lights
+ *   green under a play head and red on an on bit, whatever the led's `color` (`LabyrinthMeters`).
  */
 export type LitWhen =
   | 'power'
@@ -1091,7 +1093,8 @@ export type LitWhen =
   | { voice: number }
   | { osc: number }
   | { seq: number }
-  | { seq2: number };
+  | { seq2: number }
+  | { lab: number; bit: number };
 
 export interface LedDecor extends DecorCommon {
   t: 'led';

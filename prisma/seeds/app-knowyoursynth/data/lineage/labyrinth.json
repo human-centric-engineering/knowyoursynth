@@ -1,0 +1,55 @@
+{
+  "synth": "labyrinth",
+  "title": "The Labyrinth: a wavefolder, a state-variable filter and two generative sequencers in Moog’s 60HP family",
+  "intro": "Moog Music released the Labyrinth in 2024, the fourth semi-modular in the 60HP family of the Mother-32, DFAM and Subharmonicon, desktop or Eurorack. It leaves the ladder filter behind: a sine VCO and a triangle MOD VCO, joined by through-zero FM and a ring modulator, feed a wavefolder and a state-variable filter that run in parallel or in series and are crossfaded by BLEND. Its two eight-bit sequencers are generative: each bit is on or off with a voltage of its own, BIT FLIP and CORRUPT change them as they loop, and a quantiser with sixteen modes keeps the result in a scale.",
+  "timeline": [
+    {
+      "year": "1970",
+      "name": "Buchla 259",
+      "text": "Don Buchla’s complex waveform generator, whose timbre section folds a wave back on itself under voltage control: the wavefolder that West Coast synthesis is built on."
+    },
+    {
+      "year": "2012",
+      "name": "Music Thing Modular Turing Machine",
+      "text": "Tom Whitwell’s Eurorack random looping sequencer: a shift register whose bits change with a chance its big knob sets, locked into a loop at either end and slowly mutating in between."
+    },
+    {
+      "year": "2015",
+      "name": "Moog Mother-32",
+      "text": "Moog’s first desktop and Eurorack semi-modular: one VCO, a ladder filter and a 32-step sequencer."
+    },
+    {
+      "year": "2018",
+      "name": "Moog DFAM",
+      "text": "The Drummer From Another Mother: a semi-modular analogue percussion synth with an 8-step sequencer, built to sit beside the Mother-32."
+    },
+    {
+      "year": "2020",
+      "name": "Moog Subharmonicon",
+      "text": "Two VCOs with subharmonic dividers, four rhythm generators and two 4-step sequencers: the third of the family."
+    },
+    {
+      "year": "2024",
+      "name": "Moog Labyrinth",
+      "tag": "This synth",
+      "text": "A sine VCO and a triangle MOD VCO with through-zero FM and a ring modulator, a wavefolder and a 12 dB state-variable filter in parallel or series, two decay envelopes, two eight-bit generative sequencers with sixteen quantiser modes, and a 32-point patchbay."
+    }
+  ],
+  "relatives": [
+    {
+      "name": "Moog Mother-32",
+      "years": "2015",
+      "text": "The family’s first: the Labyrinth’s SEQ CV and TRIG outputs can play its VCO and envelope, a third voice on the generative patterns."
+    },
+    {
+      "name": "Moog DFAM",
+      "years": "2018",
+      "text": "The percussion companion: the Labyrinth’s CLOCK output or a sequencer’s TRIG can step its sequencer."
+    },
+    {
+      "name": "Moog Subharmonicon",
+      "years": "2020",
+      "text": "The other sequencing semi-modular of the family: whole-number rhythms where the Labyrinth has bits that change as they loop."
+    }
+  ]
+}
