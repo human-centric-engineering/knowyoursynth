@@ -166,13 +166,12 @@ describe('lamps', () => {
     // the fixture's lamp is SEQ1's bit 4 (0-based 3)
     const lamp = () => container.querySelector('circle[cx="350"][cy="750"][opacity]');
     const base = { gate: false, lfo: 0, overload: 0, power: false };
-    const lab = (pos: [number, number], bits: [number, number], chained = false) => ({
-      pos,
-      write: pos,
-      bits,
-      length: [8, 8] as [number, number],
-      chained,
-    });
+    const lab = (
+      pos: [number, number],
+      bits: [number, number],
+      chained = false,
+      length: [number, number] = [8, 8]
+    ) => ({ pos, write: pos, bits, length, chained });
     act(() => meterStore.set({ ...base, lab: lab([0, 3], [0, 0]) }));
     // SEQ2's play head on its own bit 4 is not SEQ1's
     expect(lamp()).toBeNull();
@@ -183,6 +182,9 @@ describe('lamps', () => {
     // chained, the heads count along all sixteen: SEQ2's head at 3 is on SEQ1's bit 4
     act(() => meterStore.set({ ...base, lab: lab([0, 3], [0, 0], true) }));
     expect(lamp()?.getAttribute('fill')).toBe('#57e06a');
+    // chained with SEQ1 two bits long, the head at 3 is SEQ2's second bit, not SEQ1's fourth
+    act(() => meterStore.set({ ...base, lab: lab([3, 3], [0, 0], true, [2, 8]) }));
+    expect(lamp()).toBeNull();
   });
 
   it('draw ink dots on paper', () => {

@@ -300,8 +300,7 @@ moved or a lane playing never undoes a mutation. Its buttons are `LabyrinthPress
 moves (BIT SHIFT + RESET and the rest) each a press of its own.
 The definition (t-271) draws the BUFFER only while its app-only EDIT switch (`seq.edit`, `ui`) is lit, as `show`
 conditions: a bit button over each lamp, a voltage knob beside it, LENGTH and QTZ SCALE knobs. Unlit, each bit lamp is an
-`led` with `litWhen: { lab, bit }`, read from the meter's `lab`: green under a play head, red on an on bit; `chained`
-tells it a head is counting along all sixteen.
+`led` with `litWhen: { lab, bit }`, read from the meter's `lab`: green under a play head, red on an on bit; `chained` tells it a head counts along SEQ1's length then SEQ2's, as the core stores them.
 RESET, NEXT and TRIGGER are not settings: a `button` with `press` (and `ui: true`) holds no value, and each click sends
 the engine a `{ type: 'press', name }` message. A press carried in the settings would fire again whenever a sound
 loads, an undo lands or a lane moves the panel.

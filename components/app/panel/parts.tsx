@@ -281,7 +281,11 @@ function Led({ d, ctx, values }: { d: LedDecor; ctx: PanelCtx; values: ControlVa
     const lab = meters.lab;
     if (lab) {
       const at = w.lab * 8 + w.bit;
-      const head = (h: number) => (lab.chained ? lab.pos[h] : h * 8 + lab.pos[h]);
+      // chained, a head counts along SEQ1's length then SEQ2's, as the core's at() stores them
+      const head = (h: number) => {
+        const k = lab.pos[h];
+        return lab.chained ? (k < lab.length[0] ? k : 8 + k - lab.length[0]) : h * 8 + k;
+      };
       if (head(0) === at || head(1) === at) {
         level = 1;
         color = 'green';
