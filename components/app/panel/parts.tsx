@@ -286,10 +286,11 @@ function Led({ d, ctx, values }: { d: LedDecor; ctx: PanelCtx; values: ControlVa
         const k = lab.pos[h];
         return lab.chained ? (k < lab.length[0] ? k : 8 + k - lab.length[0]) : h * 8 + k;
       };
+      // green under a head; red on an on bit, but not one past LENGTH, which never plays (the app's reading)
       if (head(0) === at || head(1) === at) {
         level = 1;
         color = 'green';
-      } else if (lab.bits[w.lab] & (1 << w.bit)) level = 1;
+      } else if (w.bit < lab.length[w.lab] && lab.bits[w.lab] & (1 << w.bit)) level = 1;
     }
   } else if (w && typeof w === 'object' && 'voice' in w)
     level = (meters.voices || 0) & (1 << w.voice) ? 1 : 0;

@@ -182,6 +182,9 @@ describe('lamps', () => {
     // chained, the heads count along all sixteen: SEQ2's head at 3 is on SEQ1's bit 4
     act(() => meterStore.set({ ...base, lab: lab([0, 3], [0, 0], true) }));
     expect(lamp()?.getAttribute('fill')).toBe('#57e06a');
+    // an on bit past SEQ1's LENGTH never plays, so it stays dark
+    act(() => meterStore.set({ ...base, lab: lab([0, 0], [1 << 3, 0], false, [3, 8]) }));
+    expect(lamp()).toBeNull();
     // chained with SEQ1 two bits long, the head at 3 is SEQ2's second bit, not SEQ1's fourth
     act(() => meterStore.set({ ...base, lab: lab([3, 3], [0, 0], true, [2, 8]) }));
     expect(lamp()).toBeNull();
