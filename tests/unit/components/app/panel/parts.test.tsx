@@ -161,6 +161,30 @@ describe('lamps', () => {
     expect(lamp()).not.toBeNull();
   });
 
+  it('light a { lab, bit } lamp green under a play head, red on an on bit, and not at all otherwise', () => {
+    const { container } = render(<SynthPanel {...props()} />);
+    // the fixture's lamp is SEQ1's bit 4 (0-based 3)
+    const lamp = () => container.querySelector('circle[cx="350"][cy="750"][opacity]');
+    const base = { gate: false, lfo: 0, overload: 0, power: false };
+    const lab = (pos: [number, number], bits: [number, number], chained = false) => ({
+      pos,
+      write: pos,
+      bits,
+      length: [8, 8] as [number, number],
+      chained,
+    });
+    act(() => meterStore.set({ ...base, lab: lab([0, 3], [0, 0]) }));
+    // SEQ2's play head on its own bit 4 is not SEQ1's
+    expect(lamp()).toBeNull();
+    act(() => meterStore.set({ ...base, lab: lab([0, 0], [1 << 3, 0]) }));
+    expect(lamp()?.getAttribute('fill')).toBe('#ff3b30');
+    act(() => meterStore.set({ ...base, lab: lab([3, 0], [1 << 3, 0]) }));
+    expect(lamp()?.getAttribute('fill')).toBe('#57e06a');
+    // chained, the heads count along all sixteen: SEQ2's head at 3 is on SEQ1's bit 4
+    act(() => meterStore.set({ ...base, lab: lab([0, 3], [0, 0], true) }));
+    expect(lamp()?.getAttribute('fill')).toBe('#57e06a');
+  });
+
   it('draw ink dots on paper', () => {
     const { container } = render(<SynthPanel {...props({ outline: true })} />);
     expect(container.querySelectorAll('circle[fill="#1c2530"][opacity]').length).toBeGreaterThan(0);

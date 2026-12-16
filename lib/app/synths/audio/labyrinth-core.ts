@@ -167,6 +167,8 @@ export interface LabyrinthMeters {
   bits: [number, number];
   /** Each LENGTH. */
   length: [number, number];
+  /** CHAIN SEQ is on: the heads count along the chained sixteen. */
+  chained: boolean;
 }
 
 /** What `createLabyrinth` hands back to the voice. */
@@ -298,7 +300,13 @@ export function createLabyrinth(
   // smoothed knobs: VCO, RING, MOD, NOISE levels, FOLD, BIAS, log2 CUTOFF, RESONANCE, MODE, BLEND, VOLUME, U MIX 1
   const cur = new Float64Array(12);
   const tgt = new Float64Array(12);
-  const meter: LabyrinthMeters = { pos: [0, 0], write: [0, 0], bits: [0, 0], length: [8, 8] };
+  const meter: LabyrinthMeters = {
+    pos: [0, 0],
+    write: [0, 0],
+    bits: [0, 0],
+    length: [8, 8],
+    chained: false,
+  };
 
   function targets(p: LabyrinthParams) {
     tgt[0] = p.mix.vco;
@@ -829,6 +837,7 @@ export function createLabyrinth(
       meter.bits[s] = mask;
       meter.length[s] = len[s];
     }
+    meter.chained = chained;
     return meter;
   }
 

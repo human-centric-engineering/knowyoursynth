@@ -603,6 +603,7 @@ const decor: Decor[] = [
   { t: 'led', x: 290, y: 750, color: 'red', litWhen: { id: 'slide.h', eq: true, not: true }, r: 4 },
   { t: 'led', x: 310, y: 750, color: 'red' },
   { t: 'led', x: 330, y: 750, color: 'red', litWhen: { seq2: 2 } },
+  { t: 'led', x: 350, y: 750, color: 'red', litWhen: { lab: 0, bit: 3 } },
   {
     t: 'lcd',
     x: 540,
