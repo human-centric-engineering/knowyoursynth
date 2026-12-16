@@ -21,7 +21,7 @@ python3 validate_synth.py --schema synth-blueprint.schema.json */*.synth.json
 
 Without `jsonschema` installed it runs the referential checks only.
 
-## In the app (59)
+## In the app (60)
 
 | Folder                                                     | Synth                                                                                                                                                            | Spec schema |
 | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
@@ -68,6 +68,7 @@ Without `jsonschema` installed it runs the referential checks only.
 | [`pro-1`](./pro-1/README.md)                               | Behringer PRO-1                                                                                                                                                  | 0.5.0       |
 | [`pro-800`](./pro-800/README.md)                           | Behringer PRO-800                                                                                                                                                | 0.7.0       |
 | [`protein`](./protein/README.md)                           | Waldorf Protein                                                                                                                                                  | 0.13.0      |
+| [`se-02`](./se-02/README.md)                               | Roland SE-02 (designed with Studio Electronics)                                                                                                                  | 0.13.0      |
 | [`sh-09`](./sh-09/README.md)                               | Roland SH-09                                                                                                                                                     | 0.13.0      |
 | [`sh-5`](./sh-5/README.md)                                 | Roland SH-5                                                                                                                                                      | 0.13.0      |
 | [`solar-42n`](./solar-42n/README.md)                       | Elta Music SOLAR 42N (spec: the original SOLAR 42 Ambient Machine)                                                                                               | 0.12.0      |
