@@ -653,11 +653,11 @@ export type ButtonControl = ControlCommon & {
    */
   note?: number;
   /**
-   * A momentary button (the Subharmonicon's RESET, NEXT and TRIGGER, the DFAM's ADVANCE as `next` and its TRIGGER):
-   * each click tells the engine `press` once. It
+   * A momentary button (the Subharmonicon's RESET, NEXT and TRIGGER, the DFAM's ADVANCE as `next` and its TRIGGER,
+   * the Labyrinth's, `LabyrinthPress`): each click tells the engine `press` once. It
    * holds no value (give it `ui: true`), so loading a patch, undoing or a lane never presses it.
    */
-  press?: SubharmPress;
+  press?: SynthPress;
 } & (BoolValue | EnumValue);
 
 /** Fader colours. `led` colours the lamp in the cap; `cap` replaces the lamp cap with a round coloured one. */
@@ -2658,6 +2658,31 @@ export interface SubharmRhythm {
 export type SubharmPress = 'reset' | 'next' | 'trigger';
 
 /**
+ * The Moog Labyrinth's buttons, each pressed once (see `audio/labyrinth-core.ts`): BIT FLIP, BIT SHIFT and LENGTH per
+ * sequencer, and the hardware's two-button moves as presses of their own: `unshift` is BIT SHIFT + RESET (rotate back
+ * to where it started), `fullLength` LENGTH + RESET (all eight bits), `offset` BIT SHIFT + ADVANCE (the write head one
+ * bit on from the play head). `buffer` is a short press of BUFFER (reload the saved pattern). RESET, ADVANCE and
+ * TRIGGER are the shared `reset`, `next` and `trigger`.
+ */
+export type LabyrinthPress =
+  | 'flip1'
+  | 'flip2'
+  | 'shift1'
+  | 'shift2'
+  | 'unshift1'
+  | 'unshift2'
+  | 'length1'
+  | 'length2'
+  | 'fullLength1'
+  | 'fullLength2'
+  | 'offset1'
+  | 'offset2'
+  | 'buffer';
+
+/** A click on a momentary button, for whichever synth's own core takes it. */
+export type SynthPress = SubharmPress | LabyrinthPress;
+
+/**
  * The Moog Subharmonicon's sources and sequencers (see `audio/subharm-core.ts`): two VCOs, each with two subs at its
  * frequency divided by 1..16, mixed in place of the fixed voice's oscillators into its own filter, envelopes and VCA;
  * a clock divided by four rhythm generators, which advance two 4-step sequencers through OR or XOR. The core writes
@@ -2730,6 +2755,71 @@ export interface DfamParams {
    * sets `EngineParams.follow` too. Absent, the clock is TEMPO (INT/EXT, and the DFAM).
    */
   perBeat?: number;
+}
+
+/** One of the Labyrinth's two 8-bit sequencers, as saved (see {@link LabyrinthParams.seq}). */
+export interface LabyrinthSeq {
+  /** The eight bits: an on bit fires the sequencer's trigger and plays its voltage. */
+  bits: boolean[];
+  /** The voltage stored at each bit, −1..1 (±5 V). */
+  cv: number[];
+  /** LENGTH, 1..8 bits. */
+  length: number;
+  /** CORRUPT, 0..1: to 0.5 the voltages mutate as the write head passes, above it the bits too. */
+  corrupt: number;
+  /** CV RANGE, 0..1: how much of the stored voltage reaches the quantiser (0 plays the root only). */
+  range: number;
+}
+
+/**
+ * The Moog Labyrinth's whole sound path, run in place of the fixed voice (see `audio/labyrinth-core.ts`): a sine VCO
+ * and a triangle MOD VCO with thru-zero FM and a ring modulator, a mixer with noise, a wavefolder (VCW) and a 2-pole
+ * state-variable filter (VCF) in parallel or in series, each with its own VCA on EG2, crossfaded by BLEND; two
+ * decay-only envelopes and two generative 8-bit sequencers. A unit is 5 V throughout: audio ±1, the sequencers' CV
+ * ±1, the envelopes 0..1.6 (8 V), gates 0 or 1. Knob amounts are 0..1, bipolar ones −1..1 (12:00 is 0).
+ */
+export interface LabyrinthParams {
+  /** The sine VCO: FREQUENCY in Hz (20..5000), EG1 AMT (−1..1), SEQ1 AMT (0..1; 1 follows SEQ1 at 1 V an octave). */
+  vco: { freq: number; eg: number; seq: number };
+  /** The triangle MOD VCO: FREQUENCY in Hz (about 0.2..1300), EG1 AMT, SEQ2 AMT; `fm` is MOD VCO FM AMT (0..1). */
+  mod: { freq: number; eg: number; seq: number; fm: number };
+  /** The mixer's levels, 0..1 (0.5 is 12:00: above it every channel but the ring overdrives), and NOISE TONE. */
+  mix: { vco: number; ring: number; mod: number; noise: number; tone: number };
+  /** The VCW: FOLD (0..1), EG1/CV AMT (−1..1), SEQ1 AMT (0..1), BIAS (−1..1). */
+  fold: { amount: number; eg: number; seq: number; bias: number };
+  /** The VCF: CUTOFF in Hz (20..20000), EG1/CV AMT, SEQ2 AMT, RESONANCE (0..1), MODE (0 LP .. 1 BP). */
+  filter: { cutoff: number; eg: number; seq: number; res: number; mode: number };
+  /** ORDER: both paths from the mixer, the folder into the filter, or the filter into the folder. */
+  order: 'parallel' | 'vcwVcf' | 'vcfVcw';
+  /** BLEND, 0 (the VCW path) .. 1 (the VCF path). */
+  blend: number;
+  /** VOLUME, 0..1. */
+  volume: number;
+  /** U MIX 1 LVL, 0..1. */
+  umix: number;
+  /** EG1 and EG2 DECAY, seconds. */
+  decay: [number, number];
+  /** EG TRIG MIX, 0 (SEQ1's triggers only) .. 0.5 (both, equally) .. 1 (SEQ2's only). */
+  trigMix: number;
+  /** TEMPO, the internal clock in Hz. */
+  tempo: number;
+  /** RUN/STOP: the sequencers run (lit). */
+  run: boolean;
+  /**
+   * SEQ1 and SEQ2 as saved: the BUFFER. The core plays and mutates its own copy, taken again when these change (a
+   * patch loads) or BUFFER is pressed.
+   */
+  seq: [LabyrinthSeq, LabyrinthSeq];
+  /** CHAIN SEQ: the two sequencers are one of up to 16 bits. */
+  chain: boolean;
+  /** The quantiser's mode, 0..15 in the manual's order (0 unquantised, 2 major). */
+  quant: number;
+  /** The MIDI clock division (pulses at 24 a beat to a step; 6 is sixteenths): the app's transport, when it follows. */
+  clockDiv?: number;
+  /** The global RESET input setting: a RESET also recalls the BUFFER. */
+  resetRecall?: boolean;
+  /** The global CV polarity: the SEQ CV outputs are 0..5 V rather than ±5 V. */
+  unipolar?: boolean;
 }
 
 /**
@@ -2936,6 +3026,8 @@ export interface EngineParams {
    * oscillators, filter and VCA (see `audio/dfam-core.ts`).
    */
   dfam?: DfamParams;
+  /** The Labyrinth's sound path and generative sequencers, in place of the fixed voice (see `audio/labyrinth-core.ts`). */
+  labyrinth?: LabyrinthParams;
   /**
    * The synth's own sequencer runs only on the clock of whatever plays its riff or a pattern (the `clock` messages the
    * riff and pattern players send), and stands still otherwise: the app's transport is its master clock

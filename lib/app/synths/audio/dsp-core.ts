@@ -9,7 +9,7 @@
 import type {
   EngineParams,
   EaselParams,
-  SubharmPress,
+  SynthPress,
   NormalSource,
   OscMix,
   ScanShape,
@@ -48,6 +48,12 @@ import {
   type ClockAt,
 } from '@/lib/app/synths/audio/subharm-core';
 import { createDfam, DFAM_SIGNALS, DFAM_DESTS } from '@/lib/app/synths/audio/dfam-core';
+import {
+  createLabyrinth,
+  LABYRINTH_SIGNALS,
+  LABYRINTH_DESTS,
+  type LabyrinthMeters,
+} from '@/lib/app/synths/audio/labyrinth-core';
 import { createMacroOsc, type MacroOsc } from '@/lib/app/synths/audio/macro-osc';
 import { createMotor, type Motor } from '@/lib/app/synths/audio/motor-osc';
 import { DEFAULT_VELOCITY, noteEvents } from '@/lib/app/synths/audio/note-events';
@@ -70,7 +76,7 @@ export type SynthMessage =
   | { type: 'stopPhrase' }
   | { type: 'panic' }
   /** A click on a momentary button (`ButtonControl.press`). */
-  | { type: 'press'; name: SubharmPress }
+  | { type: 'press'; name: SynthPress }
   /**
    * The app's master clock, to a synth with a sequencer of its own (`f-own-sequencer`): a run starts, a pulse at
    * {@link CLOCK_PPQ} a beat, the run stops. The pattern player sends it while the synth's settings `follow`; the voice's
@@ -85,7 +91,7 @@ export type SynthMessage =
   | PatternMessage;
 
 /** The engines with a sequencer of their own, which the app's clock goes to (`ownClock`). */
-type ClockTo = 'moog' | 'subharm' | 'dfam';
+type ClockTo = 'moog' | 'subharm' | 'dfam' | 'labyrinth';
 
 /** A message to one voice: as {@link SynthMessage}, but its params may be a `dual` module's. */
 type VoiceMessage = Exclude<SynthMessage, { type: 'params' }> | { type: 'params'; p: VoiceParams };
@@ -121,8 +127,10 @@ export interface MeterEvent {
   voices?: number;
   /** The Easel's sequencer stage, or the 960's, the DFAM's, or the Subharmonicon's Sequencer 1 (0-based). */
   seq?: number;
-  /** The Subharmonicon's Sequencer 2 stage (0-based). */
+  /** The Subharmonicon's Sequencer 2 stage (0-based), or the Labyrinth's SEQ2 play head. */
   seq2?: number;
+  /** The Labyrinth's heads, bits and lengths. */
+  lab?: LabyrinthMeters;
   /** The Easel's pulser ramp. */
   pulser?: number;
   /** The SOLAR 42N's light on each voice's photosensor, 0..1. */
@@ -510,6 +518,7 @@ export const SIGNALS: string[] = [
   ...SUBHARM_SIGNALS,
   ...DFAM_SIGNALS,
   'bpf',
+  ...LABYRINTH_SIGNALS,
 ];
 export const DESTS: string[] = [
   'pitchAll',
@@ -610,6 +619,7 @@ export const DESTS: string[] = [
   'bpfIn',
   // added to the filter's `envAmt`, in octaves (the Grandmother's and Model 15's ENV AMT IN)
   'envAmt',
+  ...LABYRINTH_DESTS,
 ];
 
 /** Audio path and gates the voice always has unless a SynthDef's `normals` or a cable overrides them. */
@@ -1149,6 +1159,9 @@ function createVoice(
   // Moog DFAM (EngineParams `dfam`): its clock, sequencer, trigger and velocity buses and three decay envelopes, beside
   // the fixed voice's oscillators, filter and VCA, see dfam-core.ts.
   const dfam = createDfam(sr, S, SI, DI, (d) => ev(d), cabled);
+  // Moog Labyrinth (EngineParams `labyrinth`): its whole sound path and two generative sequencers, in place of the
+  // fixed voice, see labyrinth-core.ts.
+  const lab = createLabyrinth(sr, S, SI, DI, (d) => ev(d), cabled);
   // phrase player
   let phrase: VoicePhrase | null = null,
     phrasePos = 0,
@@ -1239,7 +1252,7 @@ function createVoice(
     const wasUtil = utilOn;
     utilOn =
       dualPart ||
-      !!(p.easel || p.moog || p.solar || p.subharm || p.dfam) ||
+      !!(p.easel || p.moog || p.solar || p.subharm || p.dfam || p.labyrinth) ||
       UTILITY_SIGNALS.some((n) => reads(SI[n]));
     // read again after a time unread: they start from rest, as on a new voice, not from where they stopped
     if (utilOn && !wasUtil) {
@@ -1259,6 +1272,8 @@ function createVoice(
     else subharm.off();
     if (p.dfam) dfam.set(p.dfam, !!p.follow);
     else dfam.off();
+    if (p.labyrinth) lab.set(p.labyrinth, !!p.follow);
+    else lab.off();
     nOsc = Math.min(4, p.osc.length);
     for (let i = 0; i < 4; i++) {
       const o = osc[i];
@@ -1611,6 +1626,7 @@ function createVoice(
     gate = 0;
     solar.panic();
     dfam.panic();
+    lab.panic();
     keyStrike = false;
     phraseHeld.clear();
     slotKey.fill(-1);
@@ -1672,10 +1688,12 @@ function createVoice(
   function sendClock(to: ClockTo, at: ClockAt, from?: number) {
     if (to === 'moog') moog.clock(at, from);
     else if (to === 'dfam') dfam.clock(at, from);
+    else if (to === 'labyrinth') lab.clock(at, from);
     else subharm.clock(at);
   }
   function ownClock(at: ClockAt, from?: number) {
-    const to: ClockTo = P && P.moog ? 'moog' : P && P.dfam ? 'dfam' : 'subharm';
+    const to: ClockTo =
+      P && P.moog ? 'moog' : P && P.dfam ? 'dfam' : P && P.labyrinth ? 'labyrinth' : 'subharm';
     if (at === 'start') {
       // a start to the other engine stops the one the last run went to
       if (clockTo && clockTo !== to) sendClock(clockTo, 'stop');
@@ -1737,8 +1755,11 @@ function createVoice(
         panic();
         break;
       case 'press':
-        if (P && P.dfam) dfam.press(m.name);
-        else subharm.press(m.name);
+        if (P && P.labyrinth) lab.press(m.name);
+        else if (m.name === 'reset' || m.name === 'next' || m.name === 'trigger') {
+          if (P && P.dfam) dfam.press(m.name);
+          else subharm.press(m.name);
+        }
         break;
       case 'clock':
         ownClock(m.at, m.from);
@@ -2720,7 +2741,7 @@ function createVoice(
         // The riff is the master clock of a synth's own sequencer, as the pattern player is (`f-own-sequencer`): the
         // Subharmonicon's, or a 960 or a DFAM that follows the clock. A start, then pulses at CLOCK_PPQ a beat, each sent before
         // the riff's notes on its sample so a key there finds the sequencers running.
-        if (p.subharm || ((mg || p.dfam) && p.follow)) {
+        if (p.subharm || ((mg || p.dfam || p.labyrinth) && p.follow)) {
           if (!phrase.clocked) {
             phrase.clocked = true;
             // back on the synth part-way through the riff, its clock starts again on the riff's next sixteenth
@@ -3085,6 +3106,10 @@ function createVoice(
         }
         if (sol) {
           solar.step();
+          break core;
+        }
+        if (p.labyrinth) {
+          S[SI.out] = lab.step(note, gate > 0, struck);
           break core;
         }
         // the DFAM's clock, sequencer and envelopes come first, so the oscillators hear this sample's step
@@ -3772,10 +3797,11 @@ function createVoice(
           lfo2: S[SI.lfo2],
           env1: S[SI.env1],
           env2: S[SI.env2],
-          env1Stage: P.easel || P.moog || P.trap ? undefined : envStage(env[0]),
-          env2Stage: P.easel || P.moog ? undefined : envStage(env[1]),
-          cutoff: P.easel || P.moog || P.solar ? undefined : fcNow,
-          amp: P.easel || P.moog || P.solar ? undefined : vcaGain,
+          // the Labyrinth runs its own filter, VCAs and envelopes, not the fixed voice's
+          env1Stage: P.easel || P.moog || P.trap || P.labyrinth ? undefined : envStage(env[0]),
+          env2Stage: P.easel || P.moog || P.labyrinth ? undefined : envStage(env[1]),
+          cutoff: P.easel || P.moog || P.solar || P.labyrinth ? undefined : fcNow,
+          amp: P.easel || P.moog || P.solar || P.labyrinth ? undefined : vcaGain,
           oscs: oscMask(),
           lfoHz: lfoHzNow,
           lfo2Hz: L2 ? lfo2HzNow : undefined,
@@ -3790,6 +3816,9 @@ function createVoice(
           ...(P.solar ? { seq: solar.seqStage(), eyes: solar.eyes() } : null),
           ...(P.subharm ? (([seq, seq2]) => ({ seq, seq2 }))(subharm.stages()) : null),
           ...(P.dfam ? { seq: dfam.stage() } : null),
+          ...(P.labyrinth
+            ? (([seq, seq2]) => ({ seq, seq2, lab: lab.meters() }))(lab.stages())
+            : null),
         });
       overloadPeak = 0;
     }
@@ -3855,16 +3884,19 @@ function createVoice(
   /** Nothing held, the loudness envelope finished and the VCA shut: the voice is silent until its next note. */
   const idle = () =>
     !P ||
-    (held.length === 0 &&
-      !P.trig.drone &&
-      !P.vca.bias &&
-      // a running Subharmonicon clock opens its own gates, so its voice must keep stepping
-      !(P.subharm && subharm.running()) &&
-      // nor does the DFAM's, and its own envelopes ring on after the keys
-      !(P.dfam && dfam.busy()) &&
-      env[vcaEnvIdx()].stage === 0 &&
-      !(perNote() && slotEnv.some((e) => e.stage !== 0)) &&
-      vcaGain < 1e-6);
+    // the Labyrinth's own envelopes and VCAs make its sound: the fixed voice's envelope and vcaGain never move on it
+    (P.labyrinth
+      ? held.length === 0 && !lab.busy()
+      : held.length === 0 &&
+        !P.trig.drone &&
+        !P.vca.bias &&
+        // a running Subharmonicon clock opens its own gates, so its voice must keep stepping
+        !(P.subharm && subharm.running()) &&
+        // nor does the DFAM's, and its own envelopes ring on after the keys
+        !(P.dfam && dfam.busy()) &&
+        env[vcaEnvIdx()].stage === 0 &&
+        !(perNote() && slotEnv.some((e) => e.stage !== 0)) &&
+        vcaGain < 1e-6);
   /** Copy the signals this voice's cross-module cables read from the other voice (`peer` = its signal array). */
   function link(peer: Float64Array) {
     for (let j = 0; j < xNeed.length; j++) S[NS + xNeed[j]] = peer[xNeed[j]];
@@ -4131,7 +4163,7 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
     !(q.cables && q.cables.length) &&
     !q.normals &&
     !q.outAmps &&
-    !(q.easel || q.moog || q.solar || q.subharm || q.dfam) &&
+    !(q.easel || q.moog || q.solar || q.subharm || q.dfam || q.labyrinth) &&
     !(q.routes || []).some((r) => POST_VCA_DESTS.has(r.dst));
   /** Which settings voice `i` plays: 0 the top level, 1 the layer, 2 the third layer. */
   const stackIndex = (i: number): number =>

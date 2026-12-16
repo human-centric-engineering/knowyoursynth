@@ -280,6 +280,7 @@ when absent**, added synth by synth:
 | Split sides: voices, hold, arpeggio     | `layer.voices` (the keys below `layer.split` get that many of `poly.voices`), `poly.hold` / `layer.hold` (notes held after release, a side each when split), `arp.below` (only keys below the split are arpeggiated)                           | Roland Jupiter-6, Jupiter-8 |
 | Motor oscillators, a third layer        | osc `motor` (`audio/motor-osc.ts`: speed with inertia, ACCEL / BRAKE as TARGET or GLIDE, the M and optical readouts with each motor's unevenness, `noise`, `ring`); `layer2`; meters `motorHz` / `motorLv`                                     | Gamechanger MOTOR Synth     |
 | Dual filter, additive waves, INTRO      | filter `sep` (SVF: two 12 dB sections in series, `sep` octaves apart around the cutoff; `bp` is high-pass into low-pass); osc `macro.model` `additive` with `partials`; `lfo.vibSrc` (the `vib` signal carries another signal, faded in)       | Oxford OSCar                |
+| Folder and filter, bit sequencers       | `labyrinth` (replaces the fixed voice; presses `LabyrinthPress`; meter `lab`)                                                                                                                                                                  | Moog Labyrinth              |
 
 A synth whose sound path is `easel`, `moog` or `solar` still returns the core stubs (`osc: []` etc.).
 `solar` runs eight voices of three kinds (`drone`, `srapa`, `vco`), each with its own gate and envelope, into
@@ -289,6 +290,14 @@ voice's place in `solar.voices` (`sol3`, `solG3`), and `audio/solar-core.ts` doc
 filter, envelopes and VCA, and a clock divided by four rhythm generators into two 4-step sequencers. It writes the
 envelopes' gates as signals `sbhEg1` / `sbhEg2`, so a definition normals `gate1` / `gate2` to them, gives both
 envelopes `free` and leaves `osc` empty; its `sbh*` signals and destinations are documented in `audio/subharm-core.ts`.
+`labyrinth` replaces the whole fixed voice, as `solar` does, and writes its output to `out`: a sine VCO and a triangle
+MOD VCO (thru-zero FM, ring modulator), a mixer, a wavefolder and a 2-pole state-variable filter in parallel or in series
+(`order`), each with its own VCA on EG2, crossfaded by `blend`; two decay-only envelopes; two generative 8-bit
+sequencers with CORRUPT, a 16-mode quantiser, CHAIN SEQ and its own clock (or the app's, divided by `clockDiv`, when it
+follows). A unit is 5 V on its `lb*` signals and destinations. The patch's `seq` bits and voltages are its BUFFER: the
+core plays and mutates its own copy, taken again when the patch's pattern changes or `buffer` is pressed, so a knob
+moved or a lane playing never undoes a mutation. Its buttons are `LabyrinthPress` presses, the hardware's two-button
+moves (BIT SHIFT + RESET and the rest) each a press of its own.
 RESET, NEXT and TRIGGER are not settings: a `button` with `press` (and `ui: true`) holds no value, and each click sends
 the engine a `{ type: 'press', name }` message. A press carried in the settings would fire again whenever a sound
 loads, an undo lands or a lane moves the panel.

@@ -84,13 +84,14 @@ Without `jsonschema` installed it runs the referential checks only.
 | [`ub-xa-d`](./ub-xa-d/README.md)                           | Behringer UB-Xa D                                                                                                                                                | 0.7.0       |
 | [`wasp-deluxe`](./wasp-deluxe/README.md)                   | Behringer WASP Deluxe                                                                                                                                            | 0.7.0       |
 
-## Not in the app yet (11)
+## Not in the app yet (12)
 
 | Folder                                                                                 | Synth                                                                                                      | Spec schema |
 | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ----------- |
 | [`behringer-bds-3`](./behringer-bds-3/README.md)                                       | Behringer BDS-3 Classic 4-Channel Analog Drum Synthesizer with Special Effects Channel and Eurorack Format | 0.10.0      |
 | [`behringer-jn-80`](./behringer-jn-80/README.md)                                       | Behringer JN-80 Classic Analog 8-Voice Programmable Polyphonic Synth                                       | 0.12.0      |
 | [`behringer-wave`](./behringer-wave/README.md)                                         | Behringer WAVE Legendary 8-Voice Multi-Timbral Hybrid Synthesizer                                          | 0.13.0      |
+| [`labyrinth`](./labyrinth/README.md)                                                   | Moog Labyrinth                                                                                             | 0.13.0      |
 | [`moog-matriarch`](./moog-matriarch/README.md)                                         | Moog Music Matriarch                                                                                       | 0.12.0      |
 | [`morphor-echon-6`](./morphor-echon-6/README.md)                                       | Morphor ECHON 6                                                                                            | 0.12.0      |
 | [`novation-bass-station-ii`](./novation-bass-station-ii/README.md)                     | Novation Bass Station II                                                                                   | 0.11.0      |

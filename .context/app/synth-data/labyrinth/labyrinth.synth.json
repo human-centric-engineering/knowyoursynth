@@ -1,0 +1,2497 @@
+{
+  "schema_version": "0.13.0",
+  "device": {
+    "id": "moog-labyrinth",
+    "manufacturer": "Moog Music",
+    "model": "Labyrinth",
+    "category": "semi-modular parallel generative analogue synthesizer, desktop or 60HP Eurorack, with wavefolder, state-variable filter and dual generative sequencer",
+    "based_on": "Original Moog design; manual dated 2024 (copyright 2023). Part of the 60HP family with the Mother-32, DFAM and Subharmonicon; the first Moog with a voltage-controlled wavefolder.",
+    "sources": [
+      {
+        "id": "manual",
+        "title": "Moog Labyrinth Owner's Manual (2024)",
+        "kind": "user_manual",
+        "file": "Labyrinth_Manual_1.pdf",
+        "pages": 62,
+        "note": "Overview, guided exploration, every control with ranges, sequencer button combos, 16 quantisation modes, patchbay levels and normals, global settings, MIDI behaviour, twelve preset patch sheets (cables legible, knobs drawn), signal flow diagram and specifications."
+      },
+      {
+        "id": "sos",
+        "title": "Sound On Sound, Moog Labyrinth review",
+        "kind": "other",
+        "url": "https://www.soundonsound.com/reviews/moog-labyrinth",
+        "note": "MOD VCO reaches down to a few seconds per cycle; slow MOD VCO in the mix shifts VCW BIAS; CV RANGE spans 1 to 10 octaves."
+      },
+      {
+        "id": "musicradar",
+        "title": "MusicRadar, Moog Labyrinth review",
+        "kind": "other",
+        "url": "https://www.musicradar.com/reviews/moog-labyrinth-review",
+        "note": "MOD VCO from 1.3 kHz down to slow LFO speeds; sequencer ±5 V equals 10 octaves."
+      },
+      {
+        "id": "moog_forum",
+        "title": "Moog forum, 'Labyrinth clock architecture limitation: SEQ2 cannot clock SEQ1'",
+        "kind": "other",
+        "url": "https://forum.moogmusic.com/t/moog-labyrinth-clock-architecture-limitation-seq2-cannot-clock-seq1/35634",
+        "note": "User test: patching CLOCK 1 stalls the internal clock and the CLOCK output, so SEQ2 TRIG into CLOCK 1 with CLOCK into CLOCK 2 freezes both sequencers."
+      },
+      {
+        "id": "gearspace",
+        "title": "Gearspace, 'Moog Labyrinth' thread",
+        "kind": "other",
+        "url": "https://gearspace.com/board/electronic-music-instruments-and-electronic-music-production/1428740-moog-labyrinth-3.html",
+        "note": "12 dB resonant LP-BP filter; no patch point for the thru-zero FM amount; one poster gives the VCO as 20 Hz-20 kHz."
+      },
+      {
+        "id": "equipboard",
+        "title": "Equipboard, Moog Labyrinth summary of reviews",
+        "kind": "other",
+        "url": "https://equipboard.com/items/moog-labyrinth",
+        "note": "No dedicated LFO; no CV over CORRUPT or MOD VCO FM AMT."
+      }
+    ]
+  },
+  "architecture": {
+    "synthesis": "subtractive",
+    "synthesis_note": "Parallel additive (wavefolder) and subtractive (filter) paths from one mixer, crossfaded by BLEND; generative random-voltage sequencing.",
+    "signal_path": "analogue",
+    "signal_path_note": "Analogue voice; the sequencers are digital (random number generators).",
+    "voices": 1,
+    "polyphony_mode": "monophonic; duophonic by patching the oscillators to separate paths",
+    "poly_chain_max_units": null,
+    "patch_memory": false,
+    "patch_memory_note": "No presets. One BUFFER stores the sequencer state (bits and voltages, quantise mode, write-head offsets, lengths, chain mode).",
+    "semi_modular": true,
+    "panel_counts": {
+      "knobs": 32,
+      "switches": 1,
+      "buttons": 12,
+      "bit_leds": 16,
+      "patch_points": 32,
+      "patch_inputs": 20,
+      "patch_outputs": 12
+    },
+    "summary": "Sine VCO (about 20 Hz to 5 kHz) and triangle MOD VCO (sub-audio to about 1.3 kHz) with thru-zero FM, ring modulation and EG1/sequencer pitch modulation. VCO, ring, MOD VCO and noise (with tone) are mixed with saturation above 12:00. The mix splits to the wavefolder (FOLD, BIAS) and the LP-to-BP state-variable filter, each with a VCA on EG2; ORDER makes them parallel or series and BLEND crossfades. SEQ1 and SEQ2 store random ±5 V values in their on bits; CORRUPT mutates voltages and then bits; CV RANGE and the quantiser shape the result; SEQ1 drives the VCO and FOLD, SEQ2 the MOD VCO and CUTOFF; EG TRIG MIX accents their triggers."
+  },
+  "modules": [
+    {
+      "id": "clock",
+      "type": "gate_logic",
+      "name": "Internal clock",
+      "panel_section": "TEMPO",
+      "description": "Clock set by TEMPO; switches automatically to MIDI clock (divided by MIDI Clock Div) and back after 5 s without MIDI.",
+      "inputs": ["clock.midi_in"],
+      "outputs": ["clock.out"]
+    },
+    {
+      "id": "clkbus",
+      "type": "mult",
+      "name": "Clock normals",
+      "panel_section": "patchbay CLOCK 1 / CLOCK 2",
+      "description": "The clock (or a CLOCK 1 patch) drives SEQ1 and, unless CLOCK 2 is patched, SEQ2.",
+      "inputs": ["clkbus.in"],
+      "outputs": ["clkbus.to_seq1", "clkbus.to_seq2"]
+    },
+    {
+      "id": "transport",
+      "type": "gate_logic",
+      "name": "Transport",
+      "panel_section": "SEQUENCER TRANSPORT",
+      "description": "RUN/STOP, RESET, ADVANCE and the RESET input for both sequencers; MIDI Start/Stop/Continue override.",
+      "inputs": ["transport.reset_in", "transport.midi"],
+      "outputs": ["transport.reset"]
+    },
+    {
+      "id": "seq1",
+      "type": "sequencer",
+      "name": "SEQ1",
+      "panel_section": "SEQ1",
+      "description": "Eight bits, on or off; each bit flipped on stores a random voltage from -5 V to +5 V. Play head (green) outputs a trigger on on-bits and the stored voltage, scaled by CV RANGE and quantised; the write head (normally at the play head) is where BIT FLIP and CORRUPT act. LENGTH 1-8, BIT SHIFT rotates; chainable to 16 steps. Hard-wired to VCO pitch and VCW FOLD.",
+      "properties": {
+        "bits": 8,
+        "random_range_v": [-5, 5],
+        "corrupt": "CCW to 12:00: voltage change probability 0 to about 25 %; 12:00 to CW: about 25 to 50 %, plus bit-flip probability 0 to about 50 %"
+      },
+      "inputs": ["seq1.clock", "seq1.bit_flip", "seq1.reset", "seq1.transpose"],
+      "outputs": ["seq1.cv", "seq1.trig"]
+    },
+    {
+      "id": "seq2",
+      "type": "sequencer",
+      "name": "SEQ2",
+      "panel_section": "SEQ2",
+      "description": "Eight bits, on or off; each bit flipped on stores a random voltage from -5 V to +5 V. Play head (green) outputs a trigger on on-bits and the stored voltage, scaled by CV RANGE and quantised; the write head (normally at the play head) is where BIT FLIP and CORRUPT act. LENGTH 1-8, BIT SHIFT rotates; chainable to 16 steps. Hard-wired to MOD VCO pitch and VCF CUTOFF.",
+      "properties": {
+        "bits": 8,
+        "random_range_v": [-5, 5],
+        "corrupt": "CCW to 12:00: voltage change probability 0 to about 25 %; 12:00 to CW: about 25 to 50 %, plus bit-flip probability 0 to about 50 %"
+      },
+      "inputs": ["seq2.clock", "seq2.bit_flip", "seq2.reset", "seq2.transpose"],
+      "outputs": ["seq2.cv", "seq2.trig"]
+    },
+    {
+      "id": "trigmix",
+      "type": "gate_logic",
+      "name": "EG TRIG MIX",
+      "panel_section": "ENVELOPES [EG TRIG MIX]",
+      "description": "Blends SEQ1 and SEQ2 triggers into the envelopes with velocity: CCW only SEQ1 at 100 %, CW only SEQ2, 12:00 equal; in between, the far side at reduced velocity. TRIGGER input and button add.",
+      "inputs": ["trigmix.seq1", "trigmix.seq2", "trigmix.ext"],
+      "outputs": ["trigmix.out"]
+    },
+    {
+      "id": "eg1",
+      "type": "envelope",
+      "name": "EG1",
+      "panel_section": "ENVELOPES",
+      "description": "Decay-only, no attack, about 10 ms to over 5 s; for pitch, FOLD and CUTOFF modulation. Output 0 to +8 V.",
+      "properties": {
+        "stages": ["decay"],
+        "decay_s": [0.01, 5],
+        "output_v": [0, 8]
+      },
+      "inputs": ["eg1.trig"],
+      "outputs": ["eg1.out"]
+    },
+    {
+      "id": "eg2",
+      "type": "envelope",
+      "name": "EG2",
+      "panel_section": "ENVELOPES",
+      "description": "Decay-only, no attack, about 10 ms to over 5 s; for both VCAs. Output 0 to +8 V.",
+      "properties": {
+        "stages": ["decay"],
+        "decay_s": [0.01, 5],
+        "output_v": [0, 8]
+      },
+      "inputs": ["eg2.trig"],
+      "outputs": ["eg2.out"]
+    },
+    {
+      "id": "vco",
+      "type": "oscillator",
+      "name": "VCO (sine)",
+      "panel_section": "OSCILLATORS",
+      "description": "Sine VCO, about 20 Hz to 5 kHz; thru-zero FM from the MOD VCO keeps its tonal centre.",
+      "properties": {
+        "waveform": "sine",
+        "range_hz": [20, 5000],
+        "fm": "thru-zero"
+      },
+      "inputs": ["vco.pitch_cv", "vco.fm_in"],
+      "outputs": ["vco.out"]
+    },
+    {
+      "id": "mvco",
+      "type": "oscillator",
+      "name": "MOD VCO (triangle)",
+      "panel_section": "OSCILLATORS",
+      "description": "Triangle VCO from sub-audio (LFO) to about 1.3 kHz; sync input resets it while high.",
+      "properties": {
+        "waveform": "triangle",
+        "range_hz": "sub-audio to about 1,300"
+      },
+      "inputs": ["mvco.pitch_cv", "mvco.sync"],
+      "outputs": ["mvco.out"]
+    },
+    {
+      "id": "ring",
+      "type": "ring_modulator",
+      "name": "Ring modulator",
+      "panel_section": "MIXER [RING MOD LVL]",
+      "description": "VCO x MOD VCO; to the mixer (does not overdrive) and normalled to U MIX 1.",
+      "inputs": ["ring.a", "ring.b"],
+      "outputs": ["ring.out"]
+    },
+    {
+      "id": "noise",
+      "type": "noise",
+      "name": "Noise generator",
+      "panel_section": "MIXER [NOISE]",
+      "description": "Noise with TONE from low (CCW) to high (CW) emphasis.",
+      "inputs": [],
+      "outputs": ["noise.out"]
+    },
+    {
+      "id": "mixer",
+      "type": "mixer",
+      "name": "Mixer",
+      "panel_section": "MIXER",
+      "description": "VCO, ring, MOD VCO and noise; every channel except ring saturates above 12:00.",
+      "inputs": ["mixer.vco", "mixer.ring", "mixer.mvco", "mixer.noise"],
+      "outputs": ["mixer.out"]
+    },
+    {
+      "id": "vcw",
+      "type": "effects",
+      "name": "VCW (wavefolder)",
+      "panel_section": "WAVEFOLDER",
+      "description": "Diode-transistor hybrid voltage-controlled wavefolder with smoothed breakpoints; FOLD from clean to maximum, BIAS shifts symmetry for even/odd harmonics.",
+      "properties": {
+        "kind": "wavefolder",
+        "circuit": "diode-transistor hybrid"
+      },
+      "inputs": ["vcw.in", "vcw.fold_cv"],
+      "outputs": ["vcw.out"]
+    },
+    {
+      "id": "foldatt",
+      "type": "attenuator",
+      "name": "FOLD CV attenuverter",
+      "panel_section": "WAVEFOLDER [EG1/CV AMT]",
+      "description": "Scales EG1, or the FOLD input that replaces it, into VCW FOLD.",
+      "inputs": ["foldatt.in"],
+      "outputs": ["foldatt.out"]
+    },
+    {
+      "id": "vcf",
+      "type": "filter",
+      "name": "VCF (state-variable)",
+      "panel_section": "FILTER",
+      "description": "2-pole state-variable filter, about 20 Hz to 20 kHz, morphing LP to BP; resonance to near self-oscillation without bass loss.",
+      "properties": {
+        "modes": "LP to BP crossfade",
+        "slope_db_per_octave": 12,
+        "cutoff_hz": [20, 20000],
+        "self_oscillates": "near"
+      },
+      "inputs": ["vcf.in", "vcf.cutoff_cv"],
+      "outputs": ["vcf.out"]
+    },
+    {
+      "id": "cutatt",
+      "type": "attenuator",
+      "name": "CUTOFF CV attenuverter",
+      "panel_section": "FILTER [EG1/CV AMT]",
+      "description": "Scales EG1, or the CUTOFF input that replaces it, into VCF CUTOFF.",
+      "inputs": ["cutatt.in"],
+      "outputs": ["cutatt.out"]
+    },
+    {
+      "id": "vcw_vca",
+      "type": "vca",
+      "name": "VCW VCA",
+      "panel_section": "BLEND/AMPLIFIERS",
+      "description": "Amplifier for the wavefolder path, normalled to EG2.",
+      "inputs": ["vcw_vca.in", "vcw_vca.cv"],
+      "outputs": ["vcw_vca.out"]
+    },
+    {
+      "id": "vcf_vca",
+      "type": "vca",
+      "name": "VCF VCA",
+      "panel_section": "BLEND/AMPLIFIERS",
+      "description": "Amplifier for the filter path, normalled to EG2.",
+      "inputs": ["vcf_vca.in", "vcf_vca.cv"],
+      "outputs": ["vcf_vca.out"]
+    },
+    {
+      "id": "blend",
+      "type": "mixer",
+      "name": "BLEND",
+      "panel_section": "BLEND/AMPLIFIERS",
+      "description": "Voltage-controlled crossfader: VCW path (CCW) to VCF path (CW).",
+      "inputs": ["blend.vcw", "blend.vcf", "blend.cv"],
+      "outputs": ["blend.out"]
+    },
+    {
+      "id": "umix",
+      "type": "mixer",
+      "name": "U MIX",
+      "panel_section": "BLEND/AMPLIFIERS [U MIX 1 LVL]",
+      "description": "Utility mixer, DC coupled: U MIX 1 (normalled to ring) at U MIX 1 LVL plus U MIX 2 at unity.",
+      "inputs": ["umix.in1", "umix.in2"],
+      "outputs": ["umix.out"]
+    },
+    {
+      "id": "midi",
+      "type": "midi_to_cv",
+      "name": "MIDI input",
+      "panel_section": "patchbay MIDI",
+      "description": "3.5 mm TRS (Type A) MIDI: clock, Note On (transposes quantised sequences; triggers when stopped) and Start/Stop/Continue/Song Position 0.",
+      "inputs": ["midi.in"],
+      "outputs": ["midi.clock", "midi.note", "midi.gate", "midi.transport"]
+    },
+    {
+      "id": "out",
+      "type": "output",
+      "name": "Output",
+      "panel_section": "VOLUME / rear",
+      "description": "VOLUME to the 1/4 inch rear output (TS line or TRS headphones, mono) and the VCA patch output (10 Vpp).",
+      "inputs": ["out.in"],
+      "outputs": ["out.main", "out.modular"]
+    }
+  ],
+  "parameters": [
+    {
+      "id": "vco.freq",
+      "module": "vco",
+      "label": "VCO FREQUENCY",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "7:00 = 0, 12:00 = 5, 5:00 = 10"
+      },
+      "physical": {
+        "min": 20,
+        "max": 5000,
+        "unit": "Hz"
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Sine VCO pitch, about 20 Hz to 5 kHz."
+    },
+    {
+      "id": "vco.eg1_amt",
+      "module": "vco",
+      "label": "VCO EG1 AMT",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "bipolar; centre = no effect"
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Bipolar EG1 depth on VCO pitch."
+    },
+    {
+      "id": "vco.seq1_amt",
+      "module": "vco",
+      "label": "VCO SEQ1 AMT",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "7:00 = 0, 12:00 = 5, 5:00 = 10"
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "SEQ1 depth on VCO pitch; fully up (QTZ) follows the quantised sequence."
+    },
+    {
+      "id": "mvco.freq",
+      "module": "mvco",
+      "label": "MOD VCO FREQUENCY",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "7:00 = 0, 12:00 = 5, 5:00 = 10"
+      },
+      "physical": {
+        "min": 0.2,
+        "max": 1300,
+        "unit": "Hz",
+        "note": "lower limit approximate: 'a few seconds of LFO' (Sound On Sound); the manual says only 'low frequencies'"
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "MOD VCO pitch, from a few seconds per cycle to about 1.3 kHz."
+    },
+    {
+      "id": "mvco.eg1_amt",
+      "module": "mvco",
+      "label": "MOD VCO EG1 AMT",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "bipolar; centre = no effect"
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Bipolar EG1 depth on MOD VCO pitch (around 1:00 for kicks)."
+    },
+    {
+      "id": "mvco.seq2_amt",
+      "module": "mvco",
+      "label": "MOD VCO SEQ2 AMT",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "7:00 = 0, 12:00 = 5, 5:00 = 10"
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "SEQ2 depth on MOD VCO pitch; QTZ at full."
+    },
+    {
+      "id": "vco.fm_amt",
+      "module": "vco",
+      "label": "MOD VCO FM AMT",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "7:00 = 0, 12:00 = 5, 5:00 = 10"
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Thru-zero FM depth of the VCO by the MOD VCO, from vibrato to audio-rate FM."
+    },
+    {
+      "id": "mix.vco",
+      "module": "mixer",
+      "label": "VCO LVL",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "7:00 = 0, 12:00 = 5, 5:00 = 10"
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "VCO level; overdrives above 12:00."
+    },
+    {
+      "id": "mix.ring",
+      "module": "mixer",
+      "label": "RING MOD LVL",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "7:00 = 0, 12:00 = 5, 5:00 = 10"
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Ring modulator level; does not overdrive."
+    },
+    {
+      "id": "mix.mvco",
+      "module": "mixer",
+      "label": "MOD VCO LVL",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "7:00 = 0, 12:00 = 5, 5:00 = 10"
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "MOD VCO level; overdrives above 12:00 (slow MOD VCO also shifts the folder's bias)."
+    },
+    {
+      "id": "mix.noise",
+      "module": "mixer",
+      "label": "NOISE LVL",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "7:00 = 0, 12:00 = 5, 5:00 = 10"
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Noise level; overdrives above 12:00."
+    },
+    {
+      "id": "noise.tone",
+      "module": "noise",
+      "label": "NOISE TONE",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "7:00 = 0, 12:00 = 5, 5:00 = 10"
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Noise colour, low (CCW) to high (CW)."
+    },
+    {
+      "id": "vcw.fold",
+      "module": "vcw",
+      "label": "VCW FOLD",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "7:00 = 0, 12:00 = 5, 5:00 = 10"
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Fold depth, clean (CCW) to maximum (CW)."
+    },
+    {
+      "id": "vcw.eg1_amt",
+      "module": "foldatt",
+      "label": "VCW EG1/CV AMT",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "bipolar; centre = no effect"
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Bipolar EG1 depth on FOLD, or attenuverter for the FOLD input."
+    },
+    {
+      "id": "vcw.seq1_amt",
+      "module": "vcw",
+      "label": "VCW SEQ1 AMT",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "7:00 = 0, 12:00 = 5, 5:00 = 10"
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "SEQ1 (after CV RANGE and quantiser) depth on FOLD."
+    },
+    {
+      "id": "vcw.bias",
+      "module": "vcw",
+      "label": "VCW BIAS",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "bipolar; centre = no effect"
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "DC offset in the folder, negative to positive; asymmetric folding."
+    },
+    {
+      "id": "vcf.cutoff",
+      "module": "vcf",
+      "label": "VCF CUTOFF",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "7:00 = 0, 12:00 = 5, 5:00 = 10"
+      },
+      "physical": {
+        "min": 20,
+        "max": 20000,
+        "unit": "Hz"
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Cutoff, about 20 Hz to 20 kHz."
+    },
+    {
+      "id": "vcf.eg1_amt",
+      "module": "cutatt",
+      "label": "VCF EG1/CV AMT",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "bipolar; centre = no effect"
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Bipolar EG1 depth on CUTOFF, or attenuverter for the CUTOFF input."
+    },
+    {
+      "id": "vcf.seq2_amt",
+      "module": "vcf",
+      "label": "VCF SEQ2 AMT",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "7:00 = 0, 12:00 = 5, 5:00 = 10"
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "SEQ2 (after CV RANGE and quantiser) depth on CUTOFF."
+    },
+    {
+      "id": "vcf.resonance",
+      "module": "vcf",
+      "label": "RESONANCE",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "7:00 = 0, 12:00 = 5, 5:00 = 10"
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "No resonance to near self-oscillation; low end kept in LP."
+    },
+    {
+      "id": "vcf.mode",
+      "module": "vcf",
+      "label": "FILTER MODE",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "7:00 = 0, 12:00 = 5, 5:00 = 10"
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "LP (CCW) to BP (CW), mixed in between."
+    },
+    {
+      "id": "blend.amount",
+      "module": "blend",
+      "label": "BLEND",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "7:00 = 0, 12:00 = 5, 5:00 = 10"
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Crossfade VCW path (CCW) to VCF path (CW); sums with the BLEND input."
+    },
+    {
+      "id": "out.volume",
+      "module": "out",
+      "label": "VOLUME",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "7:00 = 0, 12:00 = 5, 5:00 = 10"
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Level of the 1/4 inch and VCA outputs."
+    },
+    {
+      "id": "umix.lvl1",
+      "module": "umix",
+      "label": "U MIX 1 LVL",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "7:00 = 0, 12:00 = 5, 5:00 = 10"
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Level of U MIX 1 (ring by default) into U MIX 1+2."
+    },
+    {
+      "id": "trigmix.amount",
+      "module": "trigmix",
+      "label": "EG TRIG MIX",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "7:00 = 0, 12:00 = 5, 5:00 = 10"
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "SEQ1 triggers only (CCW) to SEQ2 only (CW), equal at 12:00; sets each stream's velocity."
+    },
+    {
+      "id": "eg1.decay",
+      "module": "eg1",
+      "label": "EG1 DECAY",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "7:00 = 0, 12:00 = 5, 5:00 = 10"
+      },
+      "physical": {
+        "min": 0.01,
+        "max": 5,
+        "unit": "s",
+        "note": "maximum 'greater than five seconds'"
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "EG1 decay, about 10 ms to over 5 s."
+    },
+    {
+      "id": "eg2.decay",
+      "module": "eg2",
+      "label": "EG2 (VCA) DECAY",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "7:00 = 0, 12:00 = 5, 5:00 = 10"
+      },
+      "physical": {
+        "min": 0.01,
+        "max": 5,
+        "unit": "s",
+        "note": "maximum 'greater than five seconds'"
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "EG2 decay, about 10 ms to over 5 s."
+    },
+    {
+      "id": "clock.tempo",
+      "module": "clock",
+      "label": "TEMPO",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "7:00 = 0, 12:00 = 5, 5:00 = 10"
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Internal clock rate for both sequencers.",
+      "note": "Range not stated."
+    },
+    {
+      "id": "seq1.corrupt",
+      "module": "seq1",
+      "label": "CORRUPT 1",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "7:00 = 0, 12:00 = 5, 5:00 = 10"
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Mutation: CCW none; to 12:00 voltages change (to about 25 %); above, voltages (to about 50 %) and bits (to about 50 %) flip."
+    },
+    {
+      "id": "seq1.cv_range",
+      "module": "seq1",
+      "label": "SEQ1 CV RANGE",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "7:00 = 0, 12:00 = 5, 5:00 = 10"
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Attenuates the stored ±5 V values before the quantiser; CCW = root only, CW = full 10 octaves."
+    },
+    {
+      "id": "seq2.corrupt",
+      "module": "seq2",
+      "label": "CORRUPT 2",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "7:00 = 0, 12:00 = 5, 5:00 = 10"
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Mutation: CCW none; to 12:00 voltages change (to about 25 %); above, voltages (to about 50 %) and bits (to about 50 %) flip."
+    },
+    {
+      "id": "seq2.cv_range",
+      "module": "seq2",
+      "label": "SEQ2 CV RANGE",
+      "kind": "continuous",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "7:00 = 0, 12:00 = 5, 5:00 = 10"
+      },
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Attenuates the stored ±5 V values before the quantiser; CCW = root only, CW = full 10 octaves."
+    },
+    {
+      "id": "vcw.order",
+      "module": "blend",
+      "label": "ORDER",
+      "kind": "enum",
+      "values": [
+        {
+          "value": "parallel",
+          "meaning": "both from the mixer"
+        },
+        {
+          "value": "vcw_vcf",
+          "label": "VCW>VCF",
+          "meaning": "VCF input from the VCW"
+        },
+        {
+          "value": "vcf_vcw",
+          "label": "VCF>VCW",
+          "meaning": "VCW input from the VCF"
+        }
+      ],
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "Routing of the two paths into BLEND."
+    },
+    {
+      "id": "trigmix.trigger",
+      "module": "trigmix",
+      "label": "TRIGGER",
+      "kind": "boolean",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Triggers EG1 and EG2."
+    },
+    {
+      "id": "transport.run",
+      "module": "transport",
+      "label": "RUN/STOP",
+      "kind": "boolean",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Starts/stops both sequencers without resetting."
+    },
+    {
+      "id": "transport.reset",
+      "module": "transport",
+      "label": "RESET",
+      "kind": "boolean",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Play heads to bit 1, keeping write-head offset."
+    },
+    {
+      "id": "transport.advance",
+      "module": "transport",
+      "label": "ADVANCE",
+      "kind": "boolean",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Moves play and write heads one bit (stopped only)."
+    },
+    {
+      "id": "seq.buffer",
+      "module": "seq1",
+      "label": "BUFFER",
+      "kind": "boolean",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Short press: reload the saved state. Hold 1 s: save (LEDs flash green). Hold with RESET 1 s: clear the sequences."
+    },
+    {
+      "id": "seq.chain",
+      "module": "seq1",
+      "label": "CHAIN SEQ",
+      "kind": "boolean",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Chains SEQ1 and SEQ2 into one 16-step sequence; BIT SHIFT 1 rotates all bits, BIT SHIFT 2 offsets SEQ2's play head."
+    },
+    {
+      "id": "seq1.bit_flip",
+      "module": "seq1",
+      "label": "BIT FLIP 1",
+      "kind": "boolean",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Flips the bit at the write head; turning on stores a new random voltage. Held while running, flips every bit passed."
+    },
+    {
+      "id": "seq1.bit_shift",
+      "module": "seq1",
+      "label": "BIT SHIFT 1",
+      "kind": "boolean",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Rotates the sequence right by one bit within LENGTH."
+    },
+    {
+      "id": "seq1.length",
+      "module": "seq1",
+      "label": "LENGTH 1",
+      "kind": "integer",
+      "range": {
+        "min": 1,
+        "max": 8
+      },
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Sequence length; each press subtracts one, wrapping from 1 to 8; LENGTH + RESET restores 8.",
+      "note": "Saved by BUFFER."
+    },
+    {
+      "id": "seq2.bit_flip",
+      "module": "seq2",
+      "label": "BIT FLIP 2",
+      "kind": "boolean",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Flips the bit at the write head; turning on stores a new random voltage. Held while running, flips every bit passed."
+    },
+    {
+      "id": "seq2.bit_shift",
+      "module": "seq2",
+      "label": "BIT SHIFT 2",
+      "kind": "boolean",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Rotates the sequence right by one bit within LENGTH."
+    },
+    {
+      "id": "seq2.length",
+      "module": "seq2",
+      "label": "LENGTH 2",
+      "kind": "integer",
+      "range": {
+        "min": 1,
+        "max": 8
+      },
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Sequence length; each press subtracts one, wrapping from 1 to 8; LENGTH + RESET restores 8.",
+      "note": "Saved by BUFFER."
+    },
+    {
+      "id": "seq.quantize",
+      "module": "seq1",
+      "label": "Quantize mode",
+      "kind": "enum",
+      "values": [
+        {
+          "value": "1_unquantized",
+          "label": "1 (SEQ1 bit 1): Unquantized"
+        },
+        {
+          "value": "2_chromatic",
+          "label": "2: Chromatic"
+        },
+        {
+          "value": "3_major",
+          "label": "3: Major"
+        },
+        {
+          "value": "4_pentatonic",
+          "label": "4: Pentatonic"
+        },
+        {
+          "value": "5_melodic_minor",
+          "label": "5: Melodic Minor"
+        },
+        {
+          "value": "6_harmonic_minor",
+          "label": "6: Harmonic Minor"
+        },
+        {
+          "value": "7_diminished_6th",
+          "label": "7: Diminished 6th"
+        },
+        {
+          "value": "8_whole_tone",
+          "label": "8: Whole Tone"
+        },
+        {
+          "value": "9_hirajoshi",
+          "label": "9 (SEQ2 bit 1): Hirajoshi Pentatonic"
+        },
+        {
+          "value": "10_7sus4",
+          "label": "10: 7 Sus 4 (1 4 5 b7)"
+        },
+        {
+          "value": "11_maj7",
+          "label": "11: Major 7th (1 3 5 7)"
+        },
+        {
+          "value": "12_maj13",
+          "label": "12: Major 13th (1 3 5 6 7 9)"
+        },
+        {
+          "value": "13_min7",
+          "label": "13: Minor 7th (1 b3 5 b7)"
+        },
+        {
+          "value": "14_min11",
+          "label": "14: Minor 11th (1 b3 4 5 b7 9)"
+        },
+        {
+          "value": "15_hang_drum",
+          "label": "15: Hang Drum tuning"
+        },
+        {
+          "value": "16_quads",
+          "label": "16: Quads tuning (minor 3rds)"
+        }
+      ],
+      "default": "3_major",
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "BIT SHIFT 1 + BIT FLIP 1 (next) / BIT SHIFT 1 + LENGTH 1 (previous); red LED shows the mode"
+        }
+      ],
+      "function": "Quantiser for both sequencers' CV (16 modes).",
+      "note": "Saved by BUFFER; factory setting Major."
+    },
+    {
+      "id": "midi.clock_div",
+      "module": "midi",
+      "label": "MIDI Clock Division",
+      "kind": "integer",
+      "range": {
+        "min": 1,
+        "max": 16
+      },
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "BIT SHIFT 2 + BIT FLIP 2 (+) / BIT SHIFT 2 + LENGTH 2 (-); yellow LEDs"
+        }
+      ],
+      "function": "Division of incoming MIDI clock (24 PPQN), 1-16."
+    },
+    {
+      "id": "midi.channel",
+      "module": "midi",
+      "label": "MIDI Channel",
+      "kind": "enum",
+      "values": [
+        {
+          "value": "1..16"
+        },
+        {
+          "value": "omni"
+        }
+      ],
+      "default": "omni",
+      "memory": "global",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "hold CHAIN SEQ at power-on; BIT SHIFT 1/2 to change, CHAIN SEQ to confirm",
+          "when": "power_on"
+        }
+      ],
+      "function": "Receive channel or OMNI (default)."
+    },
+    {
+      "id": "sys.reset_mode",
+      "module": "transport",
+      "label": "RESET IN jack behaviour",
+      "kind": "enum",
+      "values": [
+        {
+          "value": "reset"
+        },
+        {
+          "value": "reset_recall"
+        }
+      ],
+      "default": "reset",
+      "memory": "global",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "hold BUFFER + RESET at power-on; setting SEQ1 bit 1",
+          "when": "power_on"
+        }
+      ],
+      "function": "Red: +5 V resets to bit 1. Green: also recalls the BUFFER."
+    },
+    {
+      "id": "sys.cv_polarity",
+      "module": "seq1",
+      "label": "CV Out Polarity",
+      "kind": "enum",
+      "values": [
+        {
+          "value": "bipolar"
+        },
+        {
+          "value": "unipolar"
+        }
+      ],
+      "default": "bipolar",
+      "memory": "global",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "hold BUFFER + RESET at power-on; setting SEQ1 bit 2",
+          "when": "power_on"
+        }
+      ],
+      "function": "SEQ CV outputs bipolar ±5 V (default) or unipolar 0 to +5 V."
+    }
+  ],
+  "ports": [
+    {
+      "id": "jack.vco_voct",
+      "label": "VCO 1V/OCT",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm jack",
+      "node": "vco.pitch_cv",
+      "function": "1 V/oct for the VCO, ±5 V, summed with FREQUENCY.",
+      "manual_ref": "patchbay row 1"
+    },
+    {
+      "id": "jack.mvco_sync",
+      "label": "M VCO SYNC",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "gate",
+      "connector": "3.5 mm jack",
+      "node": "mvco.sync",
+      "function": "Resets the MOD VCO while high, 0-5 V.",
+      "manual_ref": "patchbay row 1"
+    },
+    {
+      "id": "jack.mvco_voct",
+      "label": "M VCO 1V/OCT",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm jack",
+      "node": "mvco.pitch_cv",
+      "function": "1 V/oct for the MOD VCO, ±5 V.",
+      "manual_ref": "patchbay row 1"
+    },
+    {
+      "id": "jack.vca_out",
+      "label": "VCA",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "3.5 mm jack",
+      "node": "out.modular",
+      "function": "Synth output at Eurorack level, 10 Vpp.",
+      "manual_ref": "patchbay row 1"
+    },
+    {
+      "id": "jack.blend",
+      "label": "BLEND",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm jack",
+      "node": "blend.cv",
+      "function": "Crossfader CV, ±5 V, summed with BLEND.",
+      "manual_ref": "patchbay row 2"
+    },
+    {
+      "id": "jack.mvco_out",
+      "label": "M VCO",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "cv_or_audio",
+      "connector": "3.5 mm jack",
+      "node": "mvco.out",
+      "function": "MOD VCO, ±5 V.",
+      "manual_ref": "patchbay row 2"
+    },
+    {
+      "id": "jack.noise_out",
+      "label": "NOISE",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "3.5 mm jack",
+      "node": "noise.out",
+      "function": "Noise, ±5 V.",
+      "manual_ref": "patchbay row 2"
+    },
+    {
+      "id": "jack.mixer_out",
+      "label": "MIXER",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "3.5 mm jack",
+      "node": "mixer.out",
+      "function": "Mixer output, ±5 V.",
+      "manual_ref": "patchbay row 2"
+    },
+    {
+      "id": "jack.vcw_in",
+      "label": "VCW IN",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "audio",
+      "connector": "3.5 mm jack",
+      "node": "vcw.in",
+      "function": "Audio into the wavefolder, ±5 V; replaces the ORDER routing.",
+      "manual_ref": "patchbay row 3"
+    },
+    {
+      "id": "jack.fold",
+      "label": "FOLD",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm jack",
+      "node": "foldatt.in",
+      "function": "FOLD CV, ±5 V, through EG1/CV AMT; replaces EG1.",
+      "manual_ref": "patchbay row 3"
+    },
+    {
+      "id": "jack.vcw_vca",
+      "label": "VCW VCA CV",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm jack",
+      "node": "vcw_vca.cv",
+      "function": "VCW VCA level, 0-8 V; replaces EG2.",
+      "manual_ref": "patchbay row 3"
+    },
+    {
+      "id": "jack.eg1_out",
+      "label": "EG1",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "cv",
+      "connector": "3.5 mm jack",
+      "node": "eg1.out",
+      "function": "EG1, 0-8 V.",
+      "manual_ref": "patchbay row 3"
+    },
+    {
+      "id": "jack.vcf_in",
+      "label": "VCF IN",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "audio",
+      "connector": "3.5 mm jack",
+      "node": "vcf.in",
+      "function": "Audio into the filter, ±5 V; replaces the ORDER routing.",
+      "manual_ref": "patchbay row 4"
+    },
+    {
+      "id": "jack.cutoff",
+      "label": "CUTOFF",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm jack",
+      "node": "cutatt.in",
+      "function": "Cutoff CV, ±5 V, through EG1/CV AMT; replaces EG1.",
+      "manual_ref": "patchbay row 4"
+    },
+    {
+      "id": "jack.vcf_vca",
+      "label": "VCF VCA CV",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm jack",
+      "node": "vcf_vca.cv",
+      "function": "VCF VCA level, 0-8 V; replaces EG2.",
+      "manual_ref": "patchbay row 4"
+    },
+    {
+      "id": "jack.eg2_out",
+      "label": "EG2",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "cv",
+      "connector": "3.5 mm jack",
+      "node": "eg2.out",
+      "function": "EG2, 0-8 V.",
+      "manual_ref": "patchbay row 4"
+    },
+    {
+      "id": "jack.umix1",
+      "label": "U MIX 1 (RING)",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv_or_audio",
+      "connector": "3.5 mm jack",
+      "node": "umix.in1",
+      "function": "Utility mixer channel 1, DC coupled, ±5 V; replaces the ring normal.",
+      "manual_ref": "patchbay row 5"
+    },
+    {
+      "id": "jack.umix2",
+      "label": "U MIX 2",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv_or_audio",
+      "connector": "3.5 mm jack",
+      "node": "umix.in2",
+      "function": "Utility mixer channel 2 at unity, DC coupled, ±5 V.",
+      "manual_ref": "patchbay row 5"
+    },
+    {
+      "id": "jack.umix_out",
+      "label": "U MIX 1+2",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "cv_or_audio",
+      "connector": "3.5 mm jack",
+      "node": "umix.out",
+      "function": "Utility mixer output, ±5 V.",
+      "manual_ref": "patchbay row 5"
+    },
+    {
+      "id": "jack.eg2_trig",
+      "label": "EG2 TRIG",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "gate",
+      "connector": "3.5 mm jack",
+      "node": "eg2.trig",
+      "function": "Rising edge triggers EG2 (0-10 V); separates EG2 from the trigger mix.",
+      "manual_ref": "patchbay row 5"
+    },
+    {
+      "id": "jack.clock1",
+      "label": "CLOCK 1",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "clock",
+      "connector": "3.5 mm jack",
+      "node": "clkbus.in",
+      "function": "SEQ1 clock (0-10 V); replaces the internal/MIDI clock; also normals to CLOCK 2.",
+      "manual_ref": "patchbay row 6"
+    },
+    {
+      "id": "jack.bitflip1",
+      "label": "BIT FLIP 1",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "gate",
+      "connector": "3.5 mm jack",
+      "node": "seq1.bit_flip",
+      "function": "Flips SEQ1's write-head bit when high (0-10 V).",
+      "manual_ref": "patchbay row 6"
+    },
+    {
+      "id": "jack.seq1_cv",
+      "label": "SEQ1 CV",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "cv",
+      "connector": "3.5 mm jack",
+      "node": "seq1.cv",
+      "function": "SEQ1 play-head voltage after CV RANGE and quantiser, ±5 V (or 0-5 V).",
+      "manual_ref": "patchbay row 6"
+    },
+    {
+      "id": "jack.seq1_trig",
+      "label": "SEQ1 TRIG",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "gate",
+      "connector": "3.5 mm jack",
+      "node": "seq1.trig",
+      "function": "Trigger on SEQ1 on-bits, 0-5 V.",
+      "manual_ref": "patchbay row 6"
+    },
+    {
+      "id": "jack.clock2",
+      "label": "CLOCK 2",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "clock",
+      "connector": "3.5 mm jack",
+      "node": "seq2.clock",
+      "function": "SEQ2 clock (0-10 V); normalled to CLOCK 1's signal.",
+      "manual_ref": "patchbay row 7"
+    },
+    {
+      "id": "jack.bitflip2",
+      "label": "BIT FLIP 2",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "gate",
+      "connector": "3.5 mm jack",
+      "node": "seq2.bit_flip",
+      "function": "Flips SEQ2's write-head bit when high.",
+      "manual_ref": "patchbay row 7"
+    },
+    {
+      "id": "jack.seq2_cv",
+      "label": "SEQ2 CV",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "cv",
+      "connector": "3.5 mm jack",
+      "node": "seq2.cv",
+      "function": "SEQ2 play-head voltage, ±5 V (or 0-5 V).",
+      "manual_ref": "patchbay row 7"
+    },
+    {
+      "id": "jack.seq2_trig",
+      "label": "SEQ2 TRIG",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "gate",
+      "connector": "3.5 mm jack",
+      "node": "seq2.trig",
+      "function": "Trigger on SEQ2 on-bits, 0-5 V.",
+      "manual_ref": "patchbay row 7"
+    },
+    {
+      "id": "midi.in",
+      "label": "MIDI",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "midi",
+      "connector": "3.5 mm jack",
+      "node": "midi.in",
+      "function": "3.5 mm MIDI Type A (tip pin 5, ring pin 4, sleeve pin 2).",
+      "manual_ref": "patchbay row 8"
+    },
+    {
+      "id": "jack.trigger",
+      "label": "TRIGGER",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "gate",
+      "connector": "3.5 mm jack",
+      "node": "trigmix.ext",
+      "function": "Triggers EG1 and EG2 (EG1 only if EG2 TRIG is patched), 0-10 V.",
+      "manual_ref": "patchbay row 8"
+    },
+    {
+      "id": "jack.reset",
+      "label": "RESET",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "gate",
+      "connector": "3.5 mm jack",
+      "node": "transport.reset_in",
+      "function": "Rising edge resets play heads (and optionally recalls the BUFFER), 0-10 V.",
+      "manual_ref": "patchbay row 8"
+    },
+    {
+      "id": "jack.clock_out",
+      "label": "CLOCK",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "clock",
+      "connector": "3.5 mm jack",
+      "node": "clock.out",
+      "function": "Internal clock, or MIDI clock when present, 0-5 V.",
+      "manual_ref": "patchbay row 8"
+    },
+    {
+      "id": "jack.audio_out",
+      "label": "AUDIO OUT",
+      "location": "rear",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "1/4 inch jack",
+      "node": "out.main",
+      "function": "TS instrument cable or TRS headphones (mono both ears); not for balanced line."
+    },
+    {
+      "id": "power.dc",
+      "label": "12VDC",
+      "location": "rear",
+      "direction": "in",
+      "signal": "power",
+      "connector": "DC barrel",
+      "node": null,
+      "function": "12 V DC 1,200 mA centre-positive; no power switch. Eurorack: 290 mA max from +12 V."
+    }
+  ],
+  "connections": [
+    {
+      "id": "c01",
+      "from": "midi.clock",
+      "to": "clock.midi_in",
+      "signal": "clock",
+      "kind": "fixed",
+      "note": "Any MIDI clock takes over until 5 s of silence; CLOCK 1/2 patches override it."
+    },
+    {
+      "id": "c02",
+      "from": "midi.transport",
+      "to": "transport.midi",
+      "signal": "midi",
+      "kind": "fixed"
+    },
+    {
+      "id": "c03",
+      "from": "clock.out",
+      "to": "clkbus.in",
+      "signal": "clock",
+      "kind": "normalled",
+      "broken_by": "jack.clock1"
+    },
+    {
+      "id": "c04",
+      "from": "clkbus.to_seq1",
+      "to": "seq1.clock",
+      "signal": "clock",
+      "kind": "fixed"
+    },
+    {
+      "id": "c05",
+      "from": "clkbus.to_seq2",
+      "to": "seq2.clock",
+      "signal": "clock",
+      "kind": "normalled",
+      "broken_by": "jack.clock2"
+    },
+    {
+      "id": "c06",
+      "from": "transport.reset",
+      "to": "seq1.reset",
+      "signal": "gate",
+      "kind": "fixed"
+    },
+    {
+      "id": "c07",
+      "from": "transport.reset",
+      "to": "seq2.reset",
+      "signal": "gate",
+      "kind": "fixed"
+    },
+    {
+      "id": "c08",
+      "from": "midi.note",
+      "to": "seq1.transpose",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "seq.quantize",
+        "not_equals": "1_unquantized"
+      },
+      "note": "Note On transposes the quantised root."
+    },
+    {
+      "id": "c09",
+      "from": "midi.note",
+      "to": "seq2.transpose",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "seq.quantize",
+        "not_equals": "1_unquantized"
+      }
+    },
+    {
+      "id": "c10",
+      "from": "midi.gate",
+      "to": "trigmix.ext",
+      "signal": "gate",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "transport.run",
+        "equals": false
+      },
+      "note": "Note On triggers the envelopes while the sequencers are stopped."
+    },
+    {
+      "id": "c11",
+      "from": "seq1.trig",
+      "to": "trigmix.seq1",
+      "signal": "gate",
+      "kind": "fixed",
+      "amount": "trigmix.amount"
+    },
+    {
+      "id": "c12",
+      "from": "seq2.trig",
+      "to": "trigmix.seq2",
+      "signal": "gate",
+      "kind": "fixed",
+      "amount": "trigmix.amount"
+    },
+    {
+      "id": "c13",
+      "from": "trigmix.out",
+      "to": "eg1.trig",
+      "signal": "gate",
+      "kind": "fixed"
+    },
+    {
+      "id": "c14",
+      "from": "trigmix.out",
+      "to": "eg2.trig",
+      "signal": "gate",
+      "kind": "normalled",
+      "broken_by": "jack.eg2_trig"
+    },
+    {
+      "id": "c15",
+      "from": "seq1.cv",
+      "to": "vco.pitch_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "vco.seq1_amt"
+    },
+    {
+      "id": "c16",
+      "from": "seq2.cv",
+      "to": "mvco.pitch_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "mvco.seq2_amt"
+    },
+    {
+      "id": "c17",
+      "from": "seq1.cv",
+      "to": "vcw.fold_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "vcw.seq1_amt"
+    },
+    {
+      "id": "c18",
+      "from": "seq2.cv",
+      "to": "vcf.cutoff_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "vcf.seq2_amt"
+    },
+    {
+      "id": "c19",
+      "from": "eg1.out",
+      "to": "vco.pitch_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "vco.eg1_amt"
+    },
+    {
+      "id": "c20",
+      "from": "eg1.out",
+      "to": "mvco.pitch_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "mvco.eg1_amt"
+    },
+    {
+      "id": "c21",
+      "from": "eg1.out",
+      "to": "foldatt.in",
+      "signal": "cv",
+      "kind": "normalled",
+      "broken_by": "jack.fold"
+    },
+    {
+      "id": "c22",
+      "from": "foldatt.out",
+      "to": "vcw.fold_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "vcw.eg1_amt"
+    },
+    {
+      "id": "c23",
+      "from": "eg1.out",
+      "to": "cutatt.in",
+      "signal": "cv",
+      "kind": "normalled",
+      "broken_by": "jack.cutoff"
+    },
+    {
+      "id": "c24",
+      "from": "cutatt.out",
+      "to": "vcf.cutoff_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "vcf.eg1_amt"
+    },
+    {
+      "id": "c25",
+      "from": "mvco.out",
+      "to": "vco.fm_in",
+      "signal": "cv_or_audio",
+      "kind": "fixed",
+      "amount": "vco.fm_amt",
+      "note": "Thru-zero FM."
+    },
+    {
+      "id": "c26",
+      "from": "vco.out",
+      "to": "ring.a",
+      "signal": "audio",
+      "kind": "fixed"
+    },
+    {
+      "id": "c27",
+      "from": "mvco.out",
+      "to": "ring.b",
+      "signal": "audio",
+      "kind": "fixed"
+    },
+    {
+      "id": "c28",
+      "from": "vco.out",
+      "to": "mixer.vco",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "mix.vco"
+    },
+    {
+      "id": "c29",
+      "from": "ring.out",
+      "to": "mixer.ring",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "mix.ring"
+    },
+    {
+      "id": "c30",
+      "from": "mvco.out",
+      "to": "mixer.mvco",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "mix.mvco"
+    },
+    {
+      "id": "c31",
+      "from": "noise.out",
+      "to": "mixer.noise",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "mix.noise"
+    },
+    {
+      "id": "c32",
+      "from": "ring.out",
+      "to": "umix.in1",
+      "signal": "cv_or_audio",
+      "kind": "normalled",
+      "broken_by": "jack.umix1",
+      "amount": "umix.lvl1"
+    },
+    {
+      "id": "c33",
+      "from": "mixer.out",
+      "to": "vcw.in",
+      "signal": "audio",
+      "kind": "normalled",
+      "enabled_when": {
+        "any": [
+          {
+            "param": "vcw.order",
+            "equals": "parallel"
+          },
+          {
+            "param": "vcw.order",
+            "equals": "vcw_vcf"
+          }
+        ]
+      },
+      "broken_by": "jack.vcw_in"
+    },
+    {
+      "id": "c34",
+      "from": "vcf.out",
+      "to": "vcw.in",
+      "signal": "audio",
+      "kind": "normalled",
+      "enabled_when": {
+        "param": "vcw.order",
+        "equals": "vcf_vcw"
+      },
+      "broken_by": "jack.vcw_in",
+      "confidence": "inferred",
+      "note": "Taken before the VCF VCA, as the signal-flow diagram suggests."
+    },
+    {
+      "id": "c35",
+      "from": "mixer.out",
+      "to": "vcf.in",
+      "signal": "audio",
+      "kind": "normalled",
+      "enabled_when": {
+        "any": [
+          {
+            "param": "vcw.order",
+            "equals": "parallel"
+          },
+          {
+            "param": "vcw.order",
+            "equals": "vcf_vcw"
+          }
+        ]
+      },
+      "broken_by": "jack.vcf_in"
+    },
+    {
+      "id": "c36",
+      "from": "vcw.out",
+      "to": "vcf.in",
+      "signal": "audio",
+      "kind": "normalled",
+      "enabled_when": {
+        "param": "vcw.order",
+        "equals": "vcw_vcf"
+      },
+      "broken_by": "jack.vcf_in",
+      "confidence": "inferred",
+      "note": "Taken before the VCW VCA."
+    },
+    {
+      "id": "c37",
+      "from": "vcw.out",
+      "to": "vcw_vca.in",
+      "signal": "audio",
+      "kind": "fixed"
+    },
+    {
+      "id": "c38",
+      "from": "vcf.out",
+      "to": "vcf_vca.in",
+      "signal": "audio",
+      "kind": "fixed"
+    },
+    {
+      "id": "c39",
+      "from": "eg2.out",
+      "to": "vcw_vca.cv",
+      "signal": "cv",
+      "kind": "normalled",
+      "broken_by": "jack.vcw_vca"
+    },
+    {
+      "id": "c40",
+      "from": "eg2.out",
+      "to": "vcf_vca.cv",
+      "signal": "cv",
+      "kind": "normalled",
+      "broken_by": "jack.vcf_vca"
+    },
+    {
+      "id": "c41",
+      "from": "vcw_vca.out",
+      "to": "blend.vcw",
+      "signal": "audio",
+      "kind": "fixed"
+    },
+    {
+      "id": "c42",
+      "from": "vcf_vca.out",
+      "to": "blend.vcf",
+      "signal": "audio",
+      "kind": "fixed"
+    },
+    {
+      "id": "c43",
+      "from": "blend.out",
+      "to": "out.in",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "out.volume"
+    }
+  ],
+  "indicators": [
+    {
+      "id": "bit_leds",
+      "module": "seq1",
+      "label": "BIT LEDs (2 x 8)",
+      "kind": "led",
+      "led_colour": "multi",
+      "function": "Green: play head (orange when on an on-bit being flipped). Red: bit on; flashing red: write head. Green bars: LENGTH; red among green: quantise mode; yellow: MIDI clock division; red/green at power-on: channel and globals."
+    },
+    {
+      "id": "chain_led",
+      "module": "seq1",
+      "label": "CHAIN SEQ LED",
+      "kind": "led",
+      "function": "Lit when chained; flashes in setup modes."
+    },
+    {
+      "id": "button_leds",
+      "module": "transport",
+      "label": "button LEDs",
+      "kind": "led",
+      "function": "RUN/STOP and other transport states."
+    }
+  ],
+  "led_legend": {
+    "rule": "The 16 bit LEDs carry all sequencer and settings feedback by colour.",
+    "colours": [
+      {
+        "colour": "green",
+        "meaning": "play head; length display; quantise/clock pages background; save confirmation (flashes)",
+        "modules": ["seq1", "seq2"]
+      },
+      {
+        "colour": "red",
+        "meaning": "bit on; write head (flashing); selected quantise mode or division; default global value",
+        "modules": ["seq1", "seq2"]
+      },
+      {
+        "colour": "amber",
+        "meaning": "play head on a bit just flipped (printed as orange); MIDI clock division page (printed as yellow)",
+        "modules": ["seq1", "seq2", "midi"]
+      }
+    ],
+    "confidence": "stated"
+  },
+  "behaviours": [
+    {
+      "id": "b01",
+      "name": "Parallel voices",
+      "applies_to": ["mixer", "vcw", "vcf", "vcw_vca", "vcf_vca", "blend", "out"],
+      "rule": "The mixer feeds both the wavefolder and the filter; each has its own VCA on EG2; BLEND crossfades them into VOLUME and the outputs."
+    },
+    {
+      "id": "b02",
+      "name": "ORDER",
+      "applies_to": ["vcw", "vcf", "blend"],
+      "rule": "PARALLEL: both paths from the mixer. VCW>VCF: the filter processes the folded signal, so BLEND goes from folded to folded-and-filtered. VCF>VCW: the folder processes the filtered signal (bandpass then fold is a highlight)."
+    },
+    {
+      "id": "b03",
+      "name": "Mixer saturation",
+      "applies_to": ["mixer"],
+      "rule": "VCO, MOD VCO and noise channels overdrive above 12:00; ring does not. A slow MOD VCO in the mix acts like voltage control of VCW BIAS."
+    },
+    {
+      "id": "b04",
+      "name": "Oscillators",
+      "applies_to": ["vco", "mvco"],
+      "rule": "Sine VCO (about 20 Hz-5 kHz) and triangle MOD VCO (sub-audio to about 1.3 kHz; tune by ear, its knob sits elsewhere). Thru-zero FM keeps the VCO in tune; EG1 AMT around 1:00 on the MOD VCO gives a kick."
+    },
+    {
+      "id": "b05",
+      "name": "Wavefolder",
+      "applies_to": ["vcw"],
+      "rule": "Folds the signal back instead of clipping; best fed simple waves. FOLD sets depth (EG1/CV and SEQ1 add); BIAS makes folding asymmetric for even/odd emphasis."
+    },
+    {
+      "id": "b06",
+      "name": "Filter",
+      "applies_to": ["vcf"],
+      "rule": "2-pole state-variable, LP to BP, about 20 Hz-20 kHz; resonance near self-oscillation without thinning the bass."
+    },
+    {
+      "id": "b07",
+      "name": "Envelopes and accents",
+      "applies_to": ["eg1", "eg2", "trigmix"],
+      "rule": "Both are decay-only (about 10 ms to over 5 s). EG TRIG MIX blends SEQ1 and SEQ2 triggers with velocity for accents; patching EG2 TRIG separates EG2, after which TRIGGER fires EG1 only."
+    },
+    {
+      "id": "b08",
+      "name": "Generative sequencer",
+      "applies_to": ["seq1", "seq2"],
+      "rule": "Flipping a bit on stores a random -5 to +5 V value; on-bits output triggers and their voltage at the play head. CV RANGE scales towards the root (tune VCO with RANGE at zero); the quantiser maps to one of 16 modes."
+    },
+    {
+      "id": "b09",
+      "name": "CORRUPT",
+      "applies_to": ["seq1", "seq2"],
+      "rule": "CCW: the pattern loops. To 12:00: voltages change with up to about 25 % probability as the write head passes, keeping the rhythm. Above: up to about 50 % for voltages and for bit flips. Turn back to lock a pattern; BUFFER saves it."
+    },
+    {
+      "id": "b10",
+      "name": "Heads and chaining",
+      "applies_to": ["seq1", "seq2"],
+      "rule": "Play and write heads move together unless offset with BIT SHIFT + ADVANCE. CHAIN SEQ makes one 16-step sequence; the two play heads can be offset and clocked separately, giving two 16-step lines sharing bits."
+    },
+    {
+      "id": "b11",
+      "name": "BUFFER",
+      "applies_to": ["seq1", "seq2"],
+      "rule": "Hold 1 s to save both sequencers' bits and voltages, quantise mode, write-head offsets, lengths and chain mode; short press reloads; BUFFER + RESET 1 s clears."
+    },
+    {
+      "id": "b12",
+      "name": "Clocking",
+      "applies_to": ["clock", "clkbus", "midi"],
+      "rule": "TEMPO clocks both; MIDI clock takes over automatically (divided, 24 PPQN) until 5 s of silence; CLOCK 1 overrides and normals to CLOCK 2; RUN/STOP does not reset."
+    },
+    {
+      "id": "b13",
+      "name": "MIDI",
+      "applies_to": ["midi", "seq1", "seq2"],
+      "rule": "Note On transposes the quantised root of both sequences and, with the sequencers stopped, triggers the envelopes. Start resets and plays; Continue plays; Stop stops; only Song Position 0 is honoured. Use an unused channel to follow clock only."
+    },
+    {
+      "id": "b14",
+      "name": "Global settings",
+      "applies_to": ["transport", "seq1"],
+      "rule": "Hold BUFFER + RESET at power-on: RESET input can also recall the BUFFER; SEQ CV outputs can be unipolar. Hold CHAIN SEQ at power-on for the MIDI channel."
+    },
+    {
+      "id": "b15",
+      "name": "Not reproducible",
+      "applies_to": ["seq1"],
+      "rule": "Random generation means patterns and some sounds cannot be recreated exactly from unit to unit."
+    },
+    {
+      "id": "b16",
+      "name": "Eurorack",
+      "applies_to": ["out"],
+      "rule": "60HP, 18 mm deep, 290 mA from +12 V."
+    },
+    {
+      "id": "b17",
+      "name": "Clock 1 patching",
+      "applies_to": ["clock", "clkbus"],
+      "rule": "A user test on Moog's forum found that patching CLOCK 1 stalls the internal clock and the CLOCK output too, so SEQ1 cannot be clocked from SEQ2 while SEQ2 runs from the internal clock (SEQ1 TRIG into CLOCK 2 works)."
+    },
+    {
+      "id": "b18",
+      "name": "Not voltage-controllable",
+      "applies_to": ["vco", "seq1", "seq2"],
+      "rule": "MOD VCO FM AMT and CORRUPT have no CV inputs, and there is no dedicated LFO; the MOD VCO, envelopes and sequencers serve as modulators (Gearspace, Equipboard)."
+    }
+  ],
+  "example_patches": [
+    {
+      "id": "simple_start",
+      "name": "A Simple Start",
+      "source": "manual p.48",
+      "settings": {
+        "seq.quantize": "13_min7"
+      },
+      "description": "No cables. Flip SEQ1 bits 3, 4, 5, 7 and SEQ2 bits 2, 3, 4, 5, 7; a little FM AMT for vibrato, MOD VCO FREQUENCY for its speed.",
+      "confidence": "stated"
+    },
+    {
+      "id": "lost",
+      "name": "Lost in the Labyrinth",
+      "source": "manual p.48",
+      "cords": [["jack.seq1_trig", "jack.bitflip2"]],
+      "settings": {
+        "seq.quantize": "12_maj13"
+      },
+      "description": "Adjust MOD VCO FREQUENCY and LVL for metallic tones. Knob settings drawn, not transcribed.",
+      "confidence": "stated"
+    },
+    {
+      "id": "dry_brushes",
+      "name": "Dry Brushes",
+      "source": "manual p.49",
+      "cords": [
+        ["jack.eg1_out", "jack.blend"],
+        ["jack.mvco_out", "jack.vcw_in"]
+      ],
+      "settings": {
+        "seq.quantize": "13_min7"
+      },
+      "description": "Vary step counts; momentarily chain for fills; MOD VCO below 10:00. Knob settings drawn, not transcribed.",
+      "confidence": "stated"
+    },
+    {
+      "id": "celestial",
+      "name": "Celestial Conversations",
+      "source": "manual p.49",
+      "cords": [
+        ["jack.eg2_out", "jack.blend"],
+        ["jack.mvco_out", "jack.umix1"],
+        ["jack.umix_out", "jack.vcf_vca"],
+        ["jack.eg1_out", "jack.bitflip1"]
+      ],
+      "settings": {
+        "seq.quantize": "15_hang_drum"
+      },
+      "description": "Raise U MIX 1 LVL for a second timbre; MOD VCO sets its rate; EG1 DECAY for chorus-like textures. Knob settings drawn, not transcribed.",
+      "confidence": "stated"
+    },
+    {
+      "id": "spiral_enigma",
+      "name": "Spiral Enigma",
+      "source": "manual p.50",
+      "cords": [
+        ["jack.eg1_out", "jack.vco_voct"],
+        ["jack.mvco_out", "jack.mvco_voct"],
+        ["jack.mixer_out", "jack.vcw_in"]
+      ],
+      "settings": {
+        "seq.quantize": "1_unquantized"
+      },
+      "description": "Slowest tempo for maximum animation; vary EG DECAY and lengths. Knob settings drawn, not transcribed.",
+      "confidence": "stated"
+    },
+    {
+      "id": "swirling_magenta",
+      "name": "Swirling Magenta",
+      "source": "manual p.50",
+      "cords": [
+        ["jack.mvco_out", "jack.umix2"],
+        ["jack.umix_out", "jack.vcw_in"],
+        ["jack.mixer_out", "jack.umix1"],
+        ["jack.seq2_trig", "jack.bitflip1"],
+        ["jack.eg2_out", "jack.trigger"]
+      ],
+      "settings": {
+        "seq.quantize": "9_hirajoshi"
+      },
+      "description": "U MIX LVL and VCW BIAS for colour; CLOCK into VCO 1V/OCT for a hi-hat. Knob settings drawn, not transcribed.",
+      "confidence": "stated"
+    },
+    {
+      "id": "new_frontiers",
+      "name": "New Frontiers",
+      "source": "manual p.51",
+      "cords": [
+        ["jack.mvco_out", "jack.fold"],
+        ["jack.mixer_out", "jack.vcw_in"],
+        ["jack.seq2_trig", "jack.bitflip1"]
+      ],
+      "settings": {
+        "seq.quantize": "4_pentatonic"
+      },
+      "description": "BLEND for balance; external keyboard CV into VCO 1V/OCT transposes. Knob settings drawn, not transcribed.",
+      "confidence": "stated"
+    },
+    {
+      "id": "syndrums",
+      "name": "Syndrums",
+      "source": "manual p.51",
+      "cords": [
+        ["jack.mvco_out", "jack.vcw_in"],
+        ["jack.clock_out", "jack.fold"]
+      ],
+      "description": "BLEND mixes the drums; CORRUPT 1 for variations; EG2 into BIT FLIP 1 for more. Knob settings drawn, not transcribed.",
+      "confidence": "stated"
+    },
+    {
+      "id": "birds",
+      "name": "Telemechanical Birds",
+      "source": "manual p.52",
+      "cords": [
+        ["jack.umix_out", "jack.vco_voct"],
+        ["jack.mvco_out", "jack.clock1"],
+        ["jack.mixer_out", "jack.vcw_vca"]
+      ],
+      "description": "EG1 DECAY for more or less artificial birds. Knob settings drawn, not transcribed.",
+      "confidence": "stated"
+    },
+    {
+      "id": "kicks_follow",
+      "name": "Where You Lead Kicks Follow",
+      "source": "manual p.52",
+      "cords": [
+        ["jack.mvco_out", "jack.vcf_in"],
+        ["jack.eg1_out", "jack.vcf_vca"],
+        ["jack.seq1_trig", "jack.eg2_trig"]
+      ],
+      "description": "EG1 DECAY sets the kick, EG2 DECAY the lead. Knob settings drawn, not transcribed.",
+      "confidence": "stated"
+    },
+    {
+      "id": "twinkle_toes",
+      "name": "Twinkle Toes",
+      "source": "manual p.53",
+      "cords": [
+        ["jack.mvco_out", "jack.vcf_in"],
+        ["jack.eg1_out", "jack.vcw_vca"],
+        ["jack.eg2_out", "jack.cutoff"],
+        ["jack.seq2_trig", "jack.eg2_trig"],
+        ["jack.seq1_trig", "jack.clock2"]
+      ],
+      "description": "MOD VCO an octave above the VCO; CV RANGE knobs scale each voice; BLEND balances. Knob settings drawn, not transcribed.",
+      "confidence": "stated"
+    },
+    {
+      "id": "the_ooze",
+      "name": "The Ooze",
+      "source": "manual p.53",
+      "cords": [
+        ["jack.umix_out", "jack.vco_voct"],
+        ["jack.noise_out", "jack.mvco_voct"],
+        ["jack.seq2_cv", "jack.blend"],
+        ["jack.mvco_out", "jack.umix1"],
+        ["jack.seq1_trig", "jack.bitflip2"]
+      ],
+      "description": "U MIX LVL sets the ooze; SEQ2 BIT SHIFT changes the relationship; NOISE LVL for instability. Knob settings drawn, not transcribed.",
+      "confidence": "stated"
+    },
+    {
+      "id": "home_base",
+      "name": "Exploring: first rhythm and melody",
+      "source": "manual pp.12-15",
+      "settings": {
+        "vco.seq1_amt": 10,
+        "seq1.cv_range": 5,
+        "seq.quantize": "3_major"
+      },
+      "description": "From the initial panel: clear (BUFFER + RESET), flip SEQ1 bits 1, 3, 5, 6, RUN, SEQ1 AMT to QTZ and CV RANGE to 12:00.",
+      "confidence": "stated"
+    }
+  ],
+  "midi": {
+    "receives": [
+      {
+        "message": "note_on",
+        "note": "transposes quantised root of both sequences; triggers envelopes when stopped"
+      },
+      {
+        "message": "clock",
+        "note": "24 PPQN, divided 1-16"
+      },
+      {
+        "message": "start",
+        "note": "resets and plays"
+      },
+      {
+        "message": "stop"
+      },
+      {
+        "message": "continue",
+        "note": "plays without reset"
+      },
+      {
+        "message": "song_position",
+        "note": "only 0, as reset"
+      }
+    ],
+    "transmits": [],
+    "channel_note": "OMNI by default, or 1-16 (CHAIN SEQ held at power-on).",
+    "note": "3.5 mm Type A input on the patchbay; no CCs."
+  },
+  "specifications": {
+    "sources": "VCO (sine), MOD VCO (triangle), ring mod, noise",
+    "processors": "1 voltage-controlled wavefolder, 1 voltage-controlled state-variable filter, 2 VCAs",
+    "modulators": "2 decay-only envelopes",
+    "sequencer": "2 x 8-step generative digital sequencers, chainable to 16; 16 quantise modes",
+    "ranges": {
+      "vco_hz": [20, 5000],
+      "mod_vco_max_hz": 1300,
+      "cutoff_hz": [20, 20000],
+      "eg_decay_s": "0.01 to >5"
+    },
+    "patchbay": {
+      "jacks": 32,
+      "inputs": 20,
+      "outputs": 12,
+      "connector": "3.5 mm"
+    },
+    "levels": {
+      "audio_v": [-5, 5],
+      "eg_v": [0, 8],
+      "seq_cv_v": [-5, 5],
+      "triggers_v": [0, 5]
+    },
+    "rear": "1/4 inch TRS headphone or TS instrument; Kensington slot",
+    "dimensions_in": {
+      "width": 12.57,
+      "depth": 4.21,
+      "height": 5.24
+    },
+    "weight_lb": 3.2,
+    "power": {
+      "adapter": "100-240 V AC, +12 V DC 1,200 mA, centre positive",
+      "typical_w": 4.0
+    },
+    "eurorack": {
+      "width_hp": 60,
+      "depth_mm": 18,
+      "current_ma_plus12": 290
+    }
+  },
+  "omitted_from_source": [
+    "knob settings drawn on the preset patch sheets (cables transcribed; SWIRLING MAGENTA and others also list optional tips)",
+    "safety, warranty, accessories"
+  ],
+  "not_in_source": [
+    "the TEMPO range (not found in research either)",
+    "the MOD VCO's exact lowest frequency (reviews say a few seconds per cycle)",
+    "where in each path the series ORDER modes tap (before or after the VCA)",
+    "the sequencers' pre-loaded factory pattern",
+    "how EG TRIG MIX velocity scales the envelopes",
+    "Research filled: MOD VCO low range, 12 dB filter slope, CLOCK 1 stalling the internal clock, missing CV for FM AMT and CORRUPT; see sources."
+  ],
+  "source_inconsistencies": [
+    "CV Out Polarity 'Unipolar' is described as 0 V to +5 V 'centered at 0V' (p.46).",
+    "The text says the quantiser has 15 scales; the table and LED display give 16 modes including Unquantized (pp.16, 37-38).",
+    "BUFFER saves 'sequence lengths' on p.35 but the button-combo table omits lengths (p.37).",
+    "ADVANCE moves 'the play head' (p.13) or 'PLAY and write heads' (p.36).",
+    "The signal-flow diagram labels the utility mixer 'UTILITY ATTENUATOR' (p.59).",
+    "A preset tip says 'Patch into FOLD VCA CV' (Spiral Enigma); the jacks are FOLD and VCW VCA CV (p.50).",
+    "Between sources: a Gearspace poster gives the VCO range as 20 Hz-20 kHz; the manual and retailers say about 20 Hz-5 kHz (kept).",
+    "Between sources: the manual says CLOCK 2 receives 'the input to the CLOCK 1 jack'; a user test found that a CLOCK 1 patch also stalls the internal clock and CLOCK output."
+  ],
+  "modelling_gaps": [
+    {
+      "topic": "Wavefolder type",
+      "detail": "Typed 'effects' with kind wavefolder, as for the 0-COAST; a dedicated module type would help."
+    },
+    {
+      "topic": "Sequencer state",
+      "detail": "Bit patterns and stored voltages are random state, not parameters; BIT FLIP, CORRUPT and BUFFER describe how they change."
+    },
+    {
+      "topic": "Series taps",
+      "detail": "Series ORDER connections are modelled from the filter/folder outputs before their VCAs (inferred from the signal-flow diagram)."
+    }
+  ]
+}

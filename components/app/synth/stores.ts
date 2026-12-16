@@ -13,6 +13,7 @@
 import { useSyncExternalStore } from 'react';
 import type { ControlValue, EnvStage } from '@/lib/app/synths/contract';
 import type { MoogMeters } from '@/lib/app/synths/audio/moog-core';
+import type { LabyrinthMeters } from '@/lib/app/synths/audio/labyrinth-core';
 
 /** A store: read it, replace it (or map it), and hear about changes. */
 export interface Store<T> {
@@ -87,6 +88,8 @@ export interface Meters {
   motorLv?: number[];
   /** A 900-series modular's reading per module: the routing view lights each 921, 911 and 902 with its own. */
   moog?: MoogMeters;
+  /** The Labyrinth's sequencers (`MeterEvent.lab`): each one's heads, bits and length, for its lamps. */
+  lab?: LabyrinthMeters;
   /** The filter's cutoff (Hz) and the VCA's gain now (`MeterEvent.cutoff`, `.amp`): the panel's live pointers. */
   cutoff?: number;
   amp?: number;

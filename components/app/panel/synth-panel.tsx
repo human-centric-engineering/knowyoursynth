@@ -66,7 +66,7 @@ import {
   useStore,
 } from '@/components/app/synth/stores';
 import type { CableFocus } from '@/components/app/synth/stores';
-import type { ControlValues, PatchCable, SubharmPress, SynthDef } from '@/lib/app/synths/contract';
+import type { ControlValues, PatchCable, SynthDef, SynthPress } from '@/lib/app/synths/contract';
 import type { SynthDesign } from '@/lib/app/catalogue/designs';
 
 /**
@@ -134,7 +134,7 @@ export interface SynthPanelProps {
   /** Plays a touch plate's note (a `button` with `note`). Without it the plates only explain themselves. */
   onNote?: NotePress;
   /** Tells the engine a momentary button was clicked (a `button` with `press`). It holds no value to change. */
-  onPress?: (press: SubharmPress) => void;
+  onPress?: (press: SynthPress) => void;
   /** D11. Default `neutral`: faithful needs a recorded approval. */
   design?: PanelDesign;
 }
