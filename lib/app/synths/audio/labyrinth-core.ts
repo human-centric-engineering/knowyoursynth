@@ -226,6 +226,12 @@ export function createLabyrinth(
     SEQ_OUT = [SI.lbSeq1, SI.lbSeq2],
     TRIG_OUT = [SI.lbTrig1, SI.lbTrig2],
     EG_OUT = [SI.lbEg1, SI.lbEg2];
+  // every input jack's destination: a cable in any of them may trigger or move the Labyrinth while nothing else does
+  const D_ALL = LABYRINTH_DESTS.map((n) => DI[n]);
+  const anyCabled = (): boolean => {
+    for (let j = 0; j < D_ALL.length; j++) if (cabled[D_ALL[j]]) return true;
+    return false;
+  };
 
   let P: LabyrinthParams | null = null;
   let follow = false;
@@ -316,6 +322,8 @@ export function createLabyrinth(
 
   /** The BUFFER: take sequencer `s`'s bits, voltages and length from the patch. */
   function load(p: LabyrinthParams, s: number) {
+    // chained, a shift moves bits across both halves and SEQ2's head: put them back before either half reloads
+    if (chained) unshiftChain();
     const q = p.seq[s];
     for (let i = 0; i < 8; i++) {
       bits[s * 8 + i] = q.bits[i] ? 1 : 0;
@@ -343,6 +351,27 @@ export function createLabyrinth(
       pos[s] %= n;
       woff[s] %= n;
     }
+  }
+
+  /** Undo BIT SHIFT on sequencer `s`'s ring (chained, the shared ring's), before its length changes under it. */
+  function unrotate(s: number) {
+    if (chained) {
+      if (chainRot) rotate(0, -chainRot);
+      chainRot = 0;
+    } else {
+      if (rot[s]) rotate(s, -rot[s]);
+      rot[s] = 0;
+    }
+  }
+
+  /** Undo the chained BIT SHIFT 1 rotation and BIT SHIFT 2's head offset, as BIT SHIFT + RESET does. */
+  function unshiftChain() {
+    if (chainRot) rotate(0, -chainRot);
+    if (chainOff) {
+      const n = ringLen(1);
+      pos[1] = (((pos[1] - chainOff) % n) + n) % n;
+    }
+    chainRot = chainOff = 0;
   }
 
   /** Rotate sequencer `s`'s ring by `by` bits to the right (negative: to the left). */
@@ -412,6 +441,16 @@ export function createLabyrinth(
     const runChanged = first || p.run !== P!.run;
     follow = follows;
     if (first || p.chain !== chained) {
+      // the shifts are undone in the ring they were made in; then SEQ2's head stays on the bit it is on
+      if (!first) {
+        if (chained) unshiftChain();
+        else {
+          rotate(0, -rot[0]);
+          rotate(1, -rot[1]);
+        }
+        if (chained && !p.chain) pos[1] = pos[1] >= len[0] ? pos[1] - len[0] : pos[1];
+        else if (!chained && p.chain) pos[1] += len[0];
+      }
       chained = p.chain;
       chainRot = chainOff = 0;
       rot[0] = rot[1] = 0;
@@ -499,6 +538,7 @@ export function createLabyrinth(
   function step(note: number, keyGate: boolean, keyHit: boolean): number {
     if (!P) return 0;
     const p = P;
+    const div = clamp(Math.round(p.clockDiv || 6), 1, 16);
     // cleared before the buttons, so ADVANCE's tick fires the envelopes as a clock's does
     fired[0] = fired[1] = false;
 
@@ -514,9 +554,13 @@ export function createLabyrinth(
       pulseN = extFrom;
       // a MIDI Start resets the sequencers and plays them (b13)
       doReset();
+      // one part-way through (a riff picked up mid-run) starts where a run from the top would be by now
+      if (extFrom > 0) {
+        const done = Math.ceil(extFrom / div);
+        for (let s = 0; s < 2; s++) pos[s] = (pos[s] + done) % ringLen(s);
+      }
       running = p.run;
     }
-    const div = clamp(Math.round(p.clockDiv || 6), 1, 16);
     let extTick = false;
     for (; extPulses > 0; extPulses--) {
       if (ext && pulseN % div === 0) extTick = true;
@@ -566,12 +610,12 @@ export function createLabyrinth(
           rot[s] = 0;
         }
       } else if (name.startsWith('length')) {
+        unrotate(s);
         len[s] = len[s] > 1 ? len[s] - 1 : 8;
-        rot[s] = chainRot = 0;
         fitHeads();
       } else if (name.startsWith('fullLength')) {
+        unrotate(s);
         len[s] = 8;
-        rot[s] = chainRot = 0;
         fitHeads();
       } else if (name.startsWith('offset')) woff[s] = (woff[s] + 1) % ringLen(s);
     }
@@ -795,7 +839,8 @@ export function createLabyrinth(
     off,
     panic,
     // a waiting start, stop or press counts too: only step() takes them, and an idle voice is not stepped
-    busy: () => running || extStart || extStop || pend.length > 0 || lvl[0] > 0 || lvl[1] > 0,
+    busy: () =>
+      running || extStart || extStop || pend.length > 0 || lvl[0] > 0 || lvl[1] > 0 || anyCabled(),
     step,
     stages: () => [pos[0], pos[1]],
     meters,

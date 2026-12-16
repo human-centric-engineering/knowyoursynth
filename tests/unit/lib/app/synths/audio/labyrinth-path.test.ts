@@ -178,6 +178,19 @@ describe('labyrinth core: the sequencers', () => {
     expect(rec.lbSeq1[STEP + 10]).toBeCloseTo(0.3);
   });
 
+  it('LENGTH undoes BIT SHIFT before it changes the ring, so no shift is left that BIT SHIFT + RESET cannot undo', () => {
+    const r = rig(lab({ seq: [seq({ bits: ON(0), length: 4 }), seq({ bits: ON(0) })] }));
+    r.press('shift1', 'shift1', 'shift2');
+    expect(bitsOf(r.core.meters().bits[0])).toEqual(ON(2));
+    r.press('length1');
+    expect(bitsOf(r.core.meters().bits[0])).toEqual(ON(0));
+    expect(r.core.meters().length[0]).toBe(3);
+    // SEQ2's own shift is its own: LENGTH 1 leaves it, and BIT SHIFT 2 + RESET still undoes it
+    expect(bitsOf(r.core.meters().bits[1])).toEqual(ON(1));
+    r.press('unshift2');
+    expect(bitsOf(r.core.meters().bits[1])).toEqual(ON(0));
+  });
+
   it('BIT FLIP flips the bit at the write head, and one turned on stores a new voltage within ±5 V', () => {
     const r = rig(lab({ seq: [seq({ bits: ON(), cv: Array(8).fill(0) }), seq()] }));
     r.press('flip1');
@@ -294,6 +307,33 @@ describe('labyrinth core: the sequencers', () => {
     expect(edges(rec2.lbTrig2)).toEqual([7 * STEP - 1]);
     shifted.press('unshift2');
     expect(shifted.core.stages()[1]).toBe(shifted.core.stages()[0]);
+  });
+
+  it('chained shifts are undone before a half reloads or CHAIN SEQ turns off; SEQ2’s head stays on its bit', () => {
+    const p = (chain: boolean, first = ON(0)) =>
+      lab({ chain, seq: [seq({ bits: first }), seq({ bits: ON() })] });
+    // nine shifts carry SEQ1's bit 1 into SEQ2's half
+    const r = rig(p(true));
+    for (let k = 0; k < 9; k++) r.press('shift1');
+    expect(bitsOf(r.core.meters().bits[1])).toEqual(ON(1));
+    r.core.set(p(true, ON(3)));
+    expect(bitsOf(r.core.meters().bits[0])).toEqual(ON(3));
+    expect(r.core.meters().bits[1]).toBe(0);
+    const t = rig(p(true));
+    for (let k = 0; k < 9; k++) t.press('shift1');
+    t.core.set(p(false));
+    expect(bitsOf(t.core.meters().bits[0])).toEqual(ON(0));
+    expect(t.core.meters().bits[1]).toBe(0);
+    // chained with SEQ2's head on SEQ2's bit 3 (ring index 11): unchained it is still on bit 3
+    const h = rig(p(true));
+    for (let k = 0; k < 11; k++) h.press('shift2');
+    h.core.set(p(false));
+    expect(h.core.stages()[1]).toBe(0);
+    const u = rig(lab({ run: true, tempo: 100, chain: true }));
+    u.run(STEP * 11 + 10);
+    expect(u.core.stages()[1]).toBe(11);
+    u.core.set(lab({ run: true, tempo: 100, chain: false }));
+    expect(u.core.stages()[1]).toBe(3);
   });
 
   it('BUFFER reloads the patch’s pattern; a patch with a new pattern loads it, a knob moved keeps the mutations', () => {
@@ -421,6 +461,25 @@ describe('labyrinth core: the clock', () => {
     r.core.clock('pulse');
     r.run(10);
     expect(r.core.stages()[0]).toBe(7);
+  });
+
+  it('a start part-way through picks up where a run from the top would be', () => {
+    const r = rig(lab({ run: true, clockDiv: 6 }), true);
+    // 12 pulses in at a step every 6: two steps done, so the next pulse plays bit 3
+    r.core.clock('start', 12);
+    r.run(1);
+    r.core.clock('pulse');
+    const rec = r.run(STEP, ['lbTrig1']);
+    expect(edges(rec.lbTrig1)).toEqual([0]);
+    expect(r.core.stages()).toEqual([2, 2]);
+  });
+
+  it('a cable in any input keeps the voice busy, so a patched trigger is heard while the sequencers stop', () => {
+    const r = rig(lab());
+    r.run(STEP);
+    expect(r.core.busy()).toBe(false);
+    r.input('lbReset', 0);
+    expect(r.core.busy()).toBe(true);
   });
 
   it('a waiting start, stop or press keeps the voice busy, so an idle voice still takes it', () => {
