@@ -1,7 +1,7 @@
 # Moog Labyrinth
 
-Not in the app yet. The engine path is `labyrinth` (`lib/app/synths/audio/labyrinth-core.ts`, t-434); the synth will
-be `labyrinth` (`/synths/labyrinth`, t-271).
+In the app as `labyrinth` (`/synths/labyrinth`, t-271), on the engine's `labyrinth` path
+(`lib/app/synths/audio/labyrinth-core.ts`, t-434). The spec's device id is `moog-labyrinth`.
 
 ## Committed
 

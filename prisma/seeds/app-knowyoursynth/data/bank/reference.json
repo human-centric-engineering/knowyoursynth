@@ -4355,15 +4355,6 @@
       "source": "https://mixdownmag.com.au/news/moog-mavis-a-budget-friendly-diy-semi-modular-analog-synthesiser/"
     },
     {
-      "id": "moog-labyrinth",
-      "name": "Moog Labyrinth",
-      "maker": "Moog Music",
-      "year": "2024",
-      "kind": "semi-modular",
-      "text": "A 60HP semi-modular with newly designed oscillators, a wavefolder, a state-variable filter, dual generative sequencers and 32 patch points.",
-      "source": "https://news.hummingbirdmedia.com/moog-unveils-labyrinth-a-generative-sequencing-synthesizer-for-endless-sonic-exploration"
-    },
-    {
       "id": "moog-muse",
       "name": "Moog Muse",
       "maker": "Moog Music",

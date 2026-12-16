@@ -53,6 +53,7 @@ export const GENERATED: Record<string, () => Promise<SpecModule>> = {
   'jupiter-8': () => import('@/scripts/app/sounds/jupiter-8/sounds'),
   k2: () => import('@/scripts/app/sounds/k2/sounds'),
   kobol: () => import('@/scripts/app/sounds/kobol/sounds'),
+  labyrinth: () => import('@/scripts/app/sounds/labyrinth/sounds'),
   malevolent: () => import('@/scripts/app/sounds/malevolent/sounds'),
   mantis: () => import('@/scripts/app/sounds/mantis/sounds'),
   microfreak: () => import('@/scripts/app/sounds/microfreak/sounds'),

@@ -984,6 +984,16 @@
       "source": "https://www.musicincmag.com/news/detail/moog-commercially-releases-subharmonicon"
     },
     {
+      "id": "moog-labyrinth",
+      "name": "Moog Labyrinth",
+      "maker": "Moog Music",
+      "year": "2024",
+      "kind": "semi-modular",
+      "app": ["labyrinth"],
+      "text": "A 60HP semi-modular with a sine VCO and a modulation VCO, a wavefolder and a state-variable filter in parallel or series, two decay envelopes, two eight-bit generative sequencers and 32 patch points.",
+      "source": "https://news.hummingbirdmedia.com/moog-unveils-labyrinth-a-generative-sequencing-synthesizer-for-endless-sonic-exploration"
+    },
+    {
       "id": "arturia-microfreak",
       "name": "Arturia MicroFreak",
       "maker": "Arturia",
