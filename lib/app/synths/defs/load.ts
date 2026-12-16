@@ -82,6 +82,7 @@ const LOADERS: Record<string, () => Promise<{ default: AppSynthDef }>> = {
   'motor-synth-mkii': () => import('@/lib/app/synths/defs/motor-synth-mkii'),
   oscar: () => import('@/lib/app/synths/defs/oscar'),
   labyrinth: () => import('@/lib/app/synths/defs/labyrinth'),
+  'se-02': () => import('@/lib/app/synths/defs/se-02'),
 };
 
 /** Every id a loader exists for. */

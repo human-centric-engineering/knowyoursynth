@@ -72,6 +72,7 @@ import dMini from '@/lib/app/synths/defs/d-mini';
 import motorSynthMkii from '@/lib/app/synths/defs/motor-synth-mkii';
 import oscar from '@/lib/app/synths/defs/oscar';
 import labyrinth from '@/lib/app/synths/defs/labyrinth';
+import se02 from '@/lib/app/synths/defs/se-02';
 
 /** A definition as the app holds it: always versioned. */
 export type AppSynthDef = SynthDef & { version: number };
@@ -137,6 +138,7 @@ export const SYNTH_DEFS: readonly AppSynthDef[] = [
   motorSynthMkii,
   oscar,
   labyrinth,
+  se02,
 ];
 
 const byId = new Map(SYNTH_DEFS.map((d) => [d.id, d]));

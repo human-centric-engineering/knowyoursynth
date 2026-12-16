@@ -1,0 +1,70 @@
+{
+  "synth": "se-02",
+  "unusual": [
+    {
+      "target": "mix.feedback",
+      "text": "FEEDBACK sends the amplifier’s output back into the filter, beside the oscillators: the Boomstar feedback circuit. Model D players get the same growl by patching the headphone socket into the external input; here it is a knob. It is taken before the delay, so the echoes are never fed back."
+    },
+    {
+      "target": "xmod",
+      "text": "Three cross-modulation knobs the Model D does not have: OSC 2 into the cutoff (O2-FILTER), OSC 3 into OSC 2’s pitch (O3-O2) and OSC 3 into the pulse width of OSC 1 and 2 (O3-PW1,2). At audio rate they give filter FM, FM bells and fast pulse-width shimmer; with the modulating oscillator at LO, slow sweeps."
+    },
+    {
+      "target": "xmod.toMw",
+      "text": "The mod wheel is shared out by WHL MIX: fully left it adds LFO through the MWHL switches, fully right it adds the cross-modulation XMOD TO MW picks (A, B or C), and in between some of each. The SE-02 has no wheel of its own; it hears MIDI CC 1."
+    },
+    {
+      "target": "osc.tune",
+      "text": "OSC 1 has no FINE knob: TUNE moves all three oscillators, and OSC 1 is the pitch the other two are tuned against. TUNE is not saved in a patch on the hardware."
+    },
+    {
+      "target": "osc2.range",
+      "text": "From firmware 1.11, OSC 2 at LO leaves the keyboard and its FINE becomes a wide coarse tune, so it can run as a free modulator for O2-FILTER. OSC 3 leaves the keyboard with its KYBD switch instead."
+    },
+    {
+      "target": "osc.env1",
+      "text": "ENV1 sends the filter envelope to OSC 2’s pitch, up right of centre and down left of it. With SYNC on it sweeps OSC 2’s harmonics, the classic sync lead, from one knob."
+    },
+    {
+      "target": "filter.polarity",
+      "text": "INVERT turns the filter envelope upside down, so CONTOUR pulls the cutoff down at the start of each note instead of up. The Model D cannot do this."
+    },
+    {
+      "target": "env.rel",
+      "text": "There is no release knob. REL lends DECAY’s time to the release: of both envelopes at 1,2, of the amp envelope only at 2, of neither at OFF, where notes stop as soon as the key is let go. The manual describes only 1,2 and 2; OFF is read as no release."
+    },
+    {
+      "target": "env2.trigger",
+      "text": "LFO/GATE can hand the amp envelope to the LFO, which fires it on every cycle: a held note is chopped into a rhythm at the LFO’s RATE."
+    },
+    {
+      "target": "lfo.mode",
+      "text": "MODE 1X runs the LFO for a single cycle on each note and stops, so it can shape a note like a third envelope. KEY restarts it on each note; FREE leaves it running."
+    },
+    {
+      "target": "lfo.wave",
+      "text": "Nine LFO waves on one rotary switch, among them sample and hold and a smoother random, which the Model D can only get from noise."
+    },
+    {
+      "target": "delay",
+      "text": "A digital delay after the analogue voice, the only digital part of the sound path. At DRY the sound stays wholly analogue."
+    }
+  ],
+  "limits": {
+    "intro": "Every control on the voice is modelled: the three oscillators, SYNC, ENV1 and KYBD, the three XMOD routes and XMOD TO MW, the mixer with FEEDBACK, the ladder filter with KEY TRACK, CONTOUR and INVERT, both envelopes with REL, MTRIG and LFO/GATE, the LFO with its nine waves, MWHL switches and modes, the delay and the rear VOLUME. VCF CV and EXT INPUT take cables.",
+    "items": [
+      {
+        "title": "What is not modelled",
+        "text": "The patch memories, the sequencer’s patterns and songs, and their editing: the sixteen step buttons and MANUAL drive the app’s sequencer under the panel, and the mode switch, VALUE, COMP, PLAY, TRANSPOSE and the octave buttons do nothing here. The patch setup values behind the display: the PWM LFO, aftertouch to the LFO and the cutoff, bend range, mod wheel depth, CONTOUR depth and patch volume. LFO and delay SYNC to MIDI clock: here both run free. The rear CV, GATE, TRIGGER IN and TRIGGER OUT, MIDI and USB; chain mode; the tuning calibration and the system settings. Velocity: the MIDI chart says the SE-02 does not receive it, though the guide says it moves the contour."
+      },
+      {
+        "title": "Where the app differs",
+        "text": "LIN and EXP glide both play the app’s one glide curve. The three LFO squares are all an even square: the spec gives no widths. In 1X the LFO starts at the beginning of its cycle and stops half way, where SOS says the hardware starts at the middle of its range. MTRIG restarts both envelopes, where the spec names the filter envelope. With LFO/GATE on LFO the amp envelope fires whether or not a key is held; the spec does not say which. The LFO reaches OSC 3’s pitch as well, which the spec infers but does not state."
+      },
+      {
+        "title": "Ranges that are the app’s own",
+        "text": "The spec gives the envelopes’ printed 10 ms to 10 s (SOS measured about 14 s), the delay’s 20 ms to 1 s and the cutoff’s floor of about 50 Hz (SOS), which the app follows. It gives no figure for the LFO’s range (here 0.05 to 100 Hz), glide’s (up to 5 s), TUNE and FINE (here semitones, as printed), OSC 2’s coarse tune at LO (here three octaves either way), the delay’s level, or the depth of any modulation: ENV1, the XMOD knobs, the LFO and the mod wheel’s amounts are reasoned."
+      }
+    ]
+  }
+}

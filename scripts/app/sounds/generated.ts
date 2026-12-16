@@ -73,6 +73,7 @@ export const GENERATED: Record<string, () => Promise<SpecModule>> = {
   'pro-1': () => import('@/scripts/app/sounds/pro-1/sounds'),
   'pro-800': () => import('@/scripts/app/sounds/pro-800/sounds'),
   protein: () => import('@/scripts/app/sounds/protein/sounds'),
+  'se-02': () => import('@/scripts/app/sounds/se-02/sounds'),
   'sh-09': () => import('@/scripts/app/sounds/sh-09/sounds'),
   'sh-5': () => import('@/scripts/app/sounds/sh-5/sounds'),
   'solar-42n': () => import('@/scripts/app/sounds/solar-42n/sounds'),

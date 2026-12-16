@@ -68,6 +68,7 @@ describe('nativeSynthProblems', () => {
       'native synth motor-synth-mkii is not registered',
       'native synth oscar is not registered',
       'native synth labyrinth is not registered',
+      'native synth se-02 is not registered',
     ]);
   });
 
