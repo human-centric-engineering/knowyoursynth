@@ -673,12 +673,12 @@ export const SOUNDS: SoundSpec[] = [
   {
     id: 'se02-one-shot-zap',
     name: 'One-Shot Zap',
-    ref: 'The LFO in 1X mode, one sawtooth cycle on the oscillators per note, a laser zap',
+    ref: 'The LFO in 1X mode, one reverse-sawtooth run on the oscillators per note, a laser zap',
     artist: 'Sound design',
     tags: ['fx', 'perc', 'lfo'],
     level: 2,
     blurb: 'A laser zap: a fast pitch dive on every note.',
-    how: 'MODE on 1X makes the LFO run once on each new note and stop, so it can shape a note like an envelope. On the sawtooth, sent hard to the oscillators, it throws the pitch through a dive at the start of every note. A short, sustainless loudness makes it a zap.',
+    how: 'MODE on 1X makes the LFO run once on each new note and stop, so it can shape a note like an envelope. On the reverse sawtooth, sent hard to the oscillators, it throws the pitch through a dive at the start of every note. A short, sustainless loudness makes it a zap.',
     bpm: 110,
     riff: [
       [0, 60, 0.3],
@@ -691,8 +691,8 @@ export const SOUNDS: SoundSpec[] = [
       {
         title: 'One LFO cycle per note',
         module: 'lfo',
-        why: 'MODE on 1X, the LFO on the sawtooth, fairly fast.',
-        set: { 'lfo.mode': '1x', 'lfo.wave': 'saw', 'lfo.rate': 5 },
+        why: 'MODE on 1X, the LFO on the reverse sawtooth, fairly fast.',
+        set: { 'lfo.mode': '1x', 'lfo.wave': 'rsaw', 'lfo.rate': 5 },
       },
       {
         title: 'Throw the pitch',
@@ -721,8 +721,8 @@ export const SOUNDS: SoundSpec[] = [
       },
       {
         id: 'lfo.wave',
-        try: 'Set WAVE to the reverse sawtooth',
-        hear: 'The pitch rises instead of diving.',
+        try: 'Set WAVE to the sawtooth',
+        hear: 'The pitch swoops up into each note instead of diving.',
       },
     ],
   },
