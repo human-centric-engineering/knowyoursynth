@@ -420,8 +420,15 @@ export function createLabyrinth(
     fitHeads();
     targets(p);
     if (first) cur.set(tgt);
+    // no longer following, the app's clock lets go: TEMPO takes over, and a lit RUN/STOP starts as from the panel
+    let freed = false;
+    if (followChanged && !follow && ext) {
+      ext = extStart = extStop = false;
+      extPulses = 0;
+      freed = true;
+    }
     if (runChanged || followChanged) {
-      const was = running;
+      const was = running && !freed;
       // following the app's clock, a lit RUN/STOP waits for its run
       running = p.run && (!follow || ext);
       // a start from the panel ticks at once, so the bit it is on plays first
@@ -785,7 +792,8 @@ export function createLabyrinth(
     clock,
     off,
     panic,
-    busy: () => running || lvl[0] > 0 || lvl[1] > 0,
+    // a waiting start, stop or press counts too: only step() takes them, and an idle voice is not stepped
+    busy: () => running || extStart || extStop || pend.length > 0 || lvl[0] > 0 || lvl[1] > 0,
     step,
     stages: () => [pos[0], pos[1]],
     meters,

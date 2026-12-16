@@ -411,6 +411,36 @@ describe('labyrinth core: the clock', () => {
     r.run(10);
     expect(r.core.stages()[0]).toBe(7);
   });
+
+  it('a waiting start, stop or press keeps the voice busy, so an idle voice still takes it', () => {
+    const r = rig(lab({ run: true }), true);
+    r.run(STEP * 3);
+    expect(r.core.busy()).toBe(false);
+    r.core.clock('start');
+    expect(r.core.busy()).toBe(true);
+    r.run(1);
+    r.core.clock('stop');
+    r.run(1);
+    expect(r.core.busy()).toBe(false);
+    r.core.clock('stop');
+    expect(r.core.busy()).toBe(true);
+    r.run(1);
+    expect(r.core.busy()).toBe(false);
+    r.core.press('trigger');
+    expect(r.core.busy()).toBe(true);
+  });
+
+  it('turning follow off while the app’s clock runs hands the clock back to TEMPO, playing on', () => {
+    const p = lab({ run: true, clockDiv: 6 });
+    const r = rig(p, true);
+    r.core.clock('start');
+    r.run(1);
+    r.core.set(p, false);
+    // TEMPO at 100 Hz: a start from the panel ticks at once, then a step every STEP samples
+    const t = edges(r.run(STEP * 4, ['lbTrig1']).lbTrig1);
+    expect(t.length).toBe(4);
+    expect(r.core.stages()[0]).toBe(3);
+  });
 });
 
 describe('labyrinth core: the envelopes', () => {
