@@ -232,6 +232,9 @@ interface VoiceOsc {
   /** `OscParams.waveScan`: the shapes its `mix` crossfades over and the knob's position, or null. */
   scan: ScanShape[] | null;
   scanPos: number;
+  /** One shape at a time, not a blend (`waveScan.step`), and how loud (`waveScan.gain`). */
+  scanStep: boolean;
+  scanGain: number;
   sub: number;
   subSt: number;
   syncGate: boolean;
@@ -877,6 +880,8 @@ function createVoice(
     morphT: 0,
     scan: null,
     scanPos: 0,
+    scanStep: false,
+    scanGain: 1,
     scanStep: false,
     scanGain: 1,
     sub: 0,
