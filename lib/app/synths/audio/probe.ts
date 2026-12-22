@@ -67,7 +67,8 @@ function seeded(seed: number): () => number {
 
 /**
  * Play the gesture: a note, a second note played legato over it (so glide, retrigger and two-note keyboard modes
- * show up), then let go and listen to the release.
+ * show up), then let go and listen to the release. A synth of several `channels` may give each new key to the next of
+ * them, so its gesture strikes the two notes twice over in the same time, and all four channels are heard.
  */
 export function renderGesture(p: EngineParams, notes: number[], short = false): Float32Array {
   // `short` is the same gesture in about half the time, for questions that only need a yes or no.
@@ -79,19 +80,30 @@ export function renderGesture(p: EngineParams, notes: number[], short = false): 
     const len = Math.round(seconds * PROBE_SR);
     // A synth with an effects engine is stereo, and some of its controls (pan, width, ping-pong) change only the
     // difference between the sides. Its gesture is the left channel followed by the right, so those count too.
-    // A two-module synth (`dual`) and one of `channels` are stereo too: each voice has its own pan, and so is one with a stereo chorus or
-    // the CS-80's tremolo.
+    // A two-module synth (`dual`) and one of `channels` are stereo too, as each voice has its own pan, and so is one with
+    // a stereo chorus or the CS-80's tremolo.
     const stereo = !!(p.fx || p.dual || p.channels || p.chorus || p.outAmps || p.tremolo);
     const buf = new Float32Array(stereo ? len * 2 : len);
     const syn = createSynth(PROBE_SR, () => {});
     syn.handle({ type: 'params', p });
     const at = (s: number): number => Math.round((s * PROBE_SR) / 128) * 128;
-    const events: [number, 'noteOn' | 'noteOff', number][] = [
-      [0, 'noteOn', notes[0]],
-      [at(0.27 * k), 'noteOn', notes[1]],
-      [at(0.33 * k), 'noteOff', notes[0]],
-      [at(0.57 * k), 'noteOff', notes[1]],
-    ];
+    const events: [number, 'noteOn' | 'noteOff', number][] = p.channels
+      ? [
+          [0, 'noteOn', notes[0]],
+          [at(0.14 * k), 'noteOn', notes[1]],
+          [at(0.18 * k), 'noteOff', notes[0]],
+          [at(0.28 * k), 'noteOn', notes[0]],
+          [at(0.32 * k), 'noteOff', notes[1]],
+          [at(0.42 * k), 'noteOn', notes[1]],
+          [at(0.46 * k), 'noteOff', notes[0]],
+          [at(0.57 * k), 'noteOff', notes[1]],
+        ]
+      : [
+          [0, 'noteOn', notes[0]],
+          [at(0.27 * k), 'noteOn', notes[1]],
+          [at(0.33 * k), 'noteOff', notes[0]],
+          [at(0.57 * k), 'noteOff', notes[1]],
+        ];
     let e = 0;
     for (let o = 0; o < len; o += 128) {
       while (e < events.length && events[e][0] <= o) {

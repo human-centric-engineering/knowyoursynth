@@ -752,3 +752,33 @@ describe('waveStory — error path (non-Error throw)', () => {
     expect(story.cutoff).toBeNull();
   });
 });
+
+describe('waveStory — a synth of several channels', () => {
+  // the panel's CUTOFF works the second channel, which is the only one turned up; the third repeats it
+  const def = withExtra((p) => {
+    const second = { ...p, filter: { ...p.filter, cutoff: p.filter.cutoff } };
+    const still = { ...p.filter, cutoff: 5000 };
+    return {
+      ...p,
+      filter: still,
+      vca: { ...p.vca, gain: 0 },
+      channels: { rest: [second, second], assign: 'poly', pan: [0, 0, 0] },
+    };
+  });
+  const story = waveStory(def, def.init, [], 0);
+  const filter = story.stages.find((s) => s.id === 'filter');
+
+  it('describes the channels that are turned up, and tells two alike together', () => {
+    expect(filter?.text).toMatch(/^Channels 2 and 3: /);
+    expect(filter?.text).toContain('632 Hz');
+    expect(filter?.text).not.toContain('5.00 kHz');
+  });
+
+  it("files a later channel's control under the part of the picture it shapes", () => {
+    const plain = waveStory(makeMiniD(), makeMiniD().init, [], 0);
+    const keys = (s: typeof story, id: string) =>
+      s.stages.find((x) => x.id === id)?.on.map((e) => e.key);
+    expect(keys(story, 'filter')).toEqual(keys(plain, 'filter'));
+    expect(keys(story, 'amp')).toEqual(keys(plain, 'amp'));
+  });
+});

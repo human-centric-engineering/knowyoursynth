@@ -17,6 +17,8 @@ import {
 } from '@/lib/app/synths/lib/patch';
 import { NUDGE, WHEEL, onlyFromZero } from '@/lib/app/synths/lib/soundmap';
 import type {
+  ChainParams,
+  ChannelsParams,
   Control,
   ControlValue,
   ControlValues,
@@ -30,9 +32,14 @@ import type {
 const round = (x: number) => Math.round(x * 1000) / 1000;
 
 /** EngineParams with the routings and cables keyed by what they connect (see `engineOf`). */
-type StoryParams = Omit<EngineParams, 'routes' | 'cables'> & {
+type StoryParams = Omit<EngineParams, 'routes' | 'cables' | 'volume' | 'channels'> & {
+  volume?: number;
   routes: Record<string, number>;
   cables: Record<string, number>;
+  /** How a synth of several channels deals out its keys and places each channel. */
+  channels?: Omit<ChannelsParams, 'rest'>;
+  /** Its channels after the first, each a voice of its own. */
+  chans?: (StoryParams & { chain?: ChainParams })[];
 };
 
 /** Panel state → EngineParams, exactly as the app does it for the live voice. */
@@ -48,7 +55,7 @@ function engineOf(
       [c.from, true],
     ])
   );
-  const p = def.toEngine(values, { wheel, patched });
+  const { channels, ...p } = def.toEngine(values, { wheel, patched });
   // Routings go in keyed by what they connect, not by their place in the list: a depth knob brought up from zero adds
   // a routing, and as a list that shifted every later entry along, which read as a change to all of them.
   return {
@@ -56,6 +63,15 @@ function engineOf(
     wheel,
     routes: keyed(p.routes),
     cables: keyed(cablesToEngine(def, cables, values)),
+    ...(channels && {
+      channels: {
+        assign: channels.assign,
+        pairs: channels.pairs,
+        memory: channels.memory,
+        pan: channels.pan,
+      },
+      chans: channels.rest.map((c) => ({ ...c, routes: keyed(c.routes), cables: {} })),
+    }),
   };
 }
 
@@ -81,7 +97,16 @@ const STAGES: [StageId, string, string[]][] = [
   [
     'shape',
     'The shape itself',
-    ['osc.mix', 'osc.morph', 'osc.syncTo', 'noise.color', 'noise.tone', 'ring'],
+    [
+      'osc.mix',
+      'osc.morph',
+      'osc.syncTo',
+      'noise.color',
+      'noise.tone',
+      'ring',
+      'chain.sync',
+      'chain.fm',
+    ],
   ],
   [
     'pitch',
@@ -97,6 +122,9 @@ const STAGES: [StageId, string, string[]][] = [
       'oscAssign',
       'duo',
       'poly',
+      'channels.assign',
+      'channels.pairs',
+      'channels.memory',
       'arp',
       'drift',
     ],
@@ -107,21 +135,38 @@ const STAGES: [StageId, string, string[]][] = [
     'How much of each source',
     ['osc.level', 'noise.level', 'noise.gain', 'ext.level', 'preamp'],
   ],
-  ['filter', 'What the filter takes off', ['filter', 'hpf', 'bpf', 'post']],
+  ['filter', 'What the filter takes off', ['filter', 'hpf', 'bpf', 'post', 'chain.cut']],
   ['amp', 'Swell and fall of each note', ['env1', 'env2', 'env3', 'vca', 'trig']],
   [
     'move',
     'Movement while you watch',
-    ['lfo', 'lfo2', 'lfo3', 'routes', 'cables', 'normals', 'wheel', 'sh', 'slew', 'att', 'envf'],
+    [
+      'lfo',
+      'lfo2',
+      'lfo3',
+      'routes',
+      'cables',
+      'normals',
+      'wheel',
+      'sh',
+      'slew',
+      'att',
+      'envf',
+      'chain.phase',
+    ],
   ],
   ['dirt', 'Overdrive, chorus, echo and reverb', ['od', 'delay', 'rev', 'chorus']],
-  ['level', 'Overall height', ['volume', 'a440']],
+  ['level', 'Overall height', ['volume', 'a440', 'channels.pan']],
   ['other', 'Elsewhere in the voice', []],
 ];
 
-/** `osc.0.mix.saw` → `osc.mix.saw`: the index of an oscillator does not change which part of the picture it is. */
+/**
+ * `osc.0.mix.saw` → `osc.mix.saw`: the index of an oscillator does not change which part of the picture it is, nor does
+ * the channel it is in (`chans.1.osc.0.mix.saw`).
+ */
 const strip = (path: string) =>
   path
+    .replace(/^chans\.\d+\./, '')
     .split('.')
     .filter((s) => !/^\d+$/.test(s))
     .join('.');
@@ -159,6 +204,11 @@ const GATES: [string[], (p: StoryParams) => boolean][] = [
 
 /** True if this parameter belongs to a source or a unit that is off, so changing it cannot show on the trace. */
 function gated(path: string, p: StoryParams): boolean {
+  const c = /^chans\.(\d+)\.(.*)/.exec(path);
+  if (c) {
+    const own = p.chans?.[Number(c[1])];
+    return !!own && gated(c[2], own);
+  }
   const m = /^osc\.(\d+)\.(mix|pw|semi|kbd|fixedNote|syncTo|syncWeak)/.exec(path);
   if (m) {
     const o = (p.osc || [])[Number(m[1])];
@@ -566,6 +616,25 @@ const TEXT: Record<StageId, (def: SynthDef, p: StoryParams) => string> = {
   other: () => '',
 };
 
+/** The stages that each channel of a `channels` synth has to itself; the rest are the whole synth's. */
+const OWN_STAGES: StageId[] = ['shape', 'pitch', 'width', 'mix', 'filter', 'amp', 'move'];
+
+/** A stage in words: on a synth of several channels, each one heard in turn, those that read alike told together. */
+function stageText(id: StageId, def: SynthDef, p: StoryParams): string {
+  if (!p.chans?.length || !OWN_STAGES.includes(id)) return TEXT[id](def, p);
+  const told: { nos: number[]; text: string }[] = [];
+  [p, ...p.chans].forEach((c, i) => {
+    const text = c.vca.gain === 0 ? '' : TEXT[id](def, c);
+    if (!text) return;
+    const same = told.find((t) => t.text === text);
+    if (same) same.nos.push(i + 1);
+    else told.push({ nos: [i + 1], text });
+  });
+  return told
+    .map(({ nos, text }) => `Channel${nos.length > 1 ? 's' : ''} ${list(nos.map(String))}: ${text}`)
+    .join(' ');
+}
+
 // ── who is responsible ──────────────────────────────────────────────────────
 
 /** The moves that ask "does this control matter?": a slight adjustment each way, or the other positions of a switch. */
@@ -730,7 +799,7 @@ export function waveStory(
   }
   const { on, zero } = attribute(def, values, cables, wheel, base);
   const stages = STAGES.map(([id, title]) => {
-    const text = TEXT[id](def, base);
+    const text = stageText(id, def, base);
     const onList = (on[id] || []).sort(byName);
     const zeroList = (zero[id] || []).sort(byName);
     return { id, title, text, on: onList, zero: zeroList };

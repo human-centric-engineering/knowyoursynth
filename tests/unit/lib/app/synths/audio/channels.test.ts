@@ -10,6 +10,7 @@
 import { describe, it, expect } from 'vitest';
 
 import type { MeterEvent } from '@/lib/app/synths/audio/dsp-core';
+import { createProbe } from '@/lib/app/synths/audio/probe';
 import { voiceMode } from '@/lib/app/synths/audio/pattern-player';
 import { voicesOf } from '@/lib/app/synths/lib/soundkind';
 import type { ChannelVoice, ChannelsParams, EngineParams } from '@/lib/app/synths/contract';
@@ -376,7 +377,26 @@ describe('how keys are dealt out', () => {
     expect(m.voices).toBe(0b11);
     expect(m.oscHz![0]).toBeCloseTo(hz(50), 0);
     expect(m.oscHz![1]).toBeCloseTo(hz(53 + 12), 0);
+    // the panel's live pointers follow the first sounding channel
+    expect(m.env2Stage).toBe('sustain');
+    expect(m.cutoff).toBeGreaterThan(1000);
+    expect(m.amp).toBeGreaterThan(0.5);
   });
+
+  it.each(['rotate', 'poly'] as const)(
+    '%s: the sound map hears a change on any channel',
+    (assign) => {
+      const base = four({ assign });
+      const probe = createProbe(base, [50, 57]);
+      for (const k of [0, 1, 2]) {
+        const rest = base.channels!.rest.map((c, i) =>
+          i === k ? { ...c, vca: { ...c.vca, gain: 0.3 } } : c
+        );
+        const nudge = { ...base, channels: { ...base.channels!, rest } };
+        expect(probe.measure({ key: `ch${k + 2}`, nudges: [nudge] }).live).toBe(true);
+      }
+    }
+  );
 });
 
 describe('leaving and coming back', () => {
