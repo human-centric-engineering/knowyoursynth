@@ -10,7 +10,7 @@
 import { describe, it, expect } from 'vitest';
 
 import type { MeterEvent } from '@/lib/app/synths/audio/dsp-core';
-import { createProbe } from '@/lib/app/synths/audio/probe';
+import { createProbe, PROBE_SR, renderNote } from '@/lib/app/synths/audio/probe';
 import { voiceMode } from '@/lib/app/synths/audio/pattern-player';
 import { voicesOf } from '@/lib/app/synths/lib/soundkind';
 import type { ChannelVoice, ChannelsParams, EngineParams } from '@/lib/app/synths/contract';
@@ -377,10 +377,45 @@ describe('how keys are dealt out', () => {
     expect(m.voices).toBe(0b11);
     expect(m.oscHz![0]).toBeCloseTo(hz(50), 0);
     expect(m.oscHz![1]).toBeCloseTo(hz(53 + 12), 0);
-    // the panel's live pointers follow the first sounding channel
+    // the panel's live pointers are on the first channel's knobs
     expect(m.env2Stage).toBe('sustain');
     expect(m.cutoff).toBeGreaterThan(1000);
     expect(m.amp).toBeGreaterThan(0.5);
+  });
+
+  it('leaves the live pointers at rest while only another channel sounds', () => {
+    const { events } = render(four({ assign: 'rotate' }), {
+      len: ms(400),
+      stereo: true,
+      events: [on(0, 50), on(60, 53)],
+    });
+    const m = events.filter((e): e is MeterEvent => e.type === 'meter').pop()!;
+    expect(m.voices).toBe(0b10);
+    expect(m.cutoff).toBeUndefined();
+    expect(m.amp).toBeUndefined();
+    expect(m.env2Stage).toBe('idle');
+  });
+
+  it.each([
+    [false, [2]],
+    [true, [3, 4]],
+  ])('one key drawn for the scope plays the first turned up (pairs %s)', (pairs, chansHeard) => {
+    // channel 1 is down, and in pairs channel 2 as well
+    const p = four({ assign: 'poly', pairs });
+    p.vca = { ...p.vca, gain: 0 };
+    if (pairs) p.channels!.rest[0].vca = { ...p.channels!.rest[0].vca, gain: 0 };
+    const b = renderNote(p, 50, 0.4);
+    const at = (c: number) => {
+      const w = (2 * Math.PI * hz(50 + OCT[c - 1])) / PROBE_SR;
+      let re = 0,
+        im = 0;
+      for (let i = 2400; i < b.length; i++) {
+        re += b[i] * Math.cos(w * i);
+        im += b[i] * Math.sin(w * i);
+      }
+      return Math.hypot(re, im) / b.length;
+    };
+    expect([1, 2, 3, 4].filter((c) => at(c) > 0.01)).toEqual(chansHeard);
   });
 
   it.each(['rotate', 'poly'] as const)(

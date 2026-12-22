@@ -141,7 +141,8 @@ export interface MeterEvent {
   voices?: number;
   /**
    * Each channel's own lamps, on a `channels` synth. Its `oscV`, `oscHz` and `oscLv` are then the channels' first
-   * oscillators in turn, and `gate`, `lfo` and the envelopes' levels the first sounding channel's.
+   * oscillators in turn, `gate`, `lfo` and the envelopes' levels the first sounding channel's, and the envelopes' stages,
+   * `cutoff` and `amp` the first channel's own.
    */
   chans?: ChannelMeter[];
   /** The Easel's sequencer stage, or the 960's, the DFAM's, or the Subharmonicon's Sequencer 1 (0-based). */
@@ -4922,6 +4923,7 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
         oscLv[k] = m.oscLv?.[0] || 0;
       }
       const m: Partial<MeterEvent> = chanMeters[first] || {};
+      const one: Partial<MeterEvent> = chanMeters[0] || {};
       emit({
         type: 'meter',
         overload: over,
@@ -4930,10 +4932,11 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
         env1: lamps[first].env1,
         env2: mask ? m.env2 || 0 : 0,
         lfo2: m.lfo2 || 0,
-        env1Stage: !mask && m.env1Stage ? 'idle' : m.env1Stage,
-        env2Stage: !mask && m.env2Stage ? 'idle' : m.env2Stage,
-        cutoff: mask ? m.cutoff : undefined,
-        amp: mask ? m.amp : undefined,
+        // the panel puts these on the first channel's own controls, so they are its own, and at rest while it is
+        env1Stage: !(mask & 1) && one.env1Stage ? 'idle' : one.env1Stage,
+        env2Stage: !(mask & 1) && one.env2Stage ? 'idle' : one.env2Stage,
+        cutoff: mask & 1 ? one.cutoff : undefined,
+        amp: mask & 1 ? one.amp : undefined,
         lfoHz: m.lfoHz,
         lfo2Hz: m.lfo2Hz,
         oscV,

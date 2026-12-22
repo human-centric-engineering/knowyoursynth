@@ -10,6 +10,7 @@ import { describe, expect, it } from 'vitest';
 import { noteAt, waveStory } from '@/lib/app/synths/lib/wavestory';
 import { expMap } from '@/lib/app/synths/lib/maps';
 import type {
+  ChainParams,
   Control,
   ControlValues,
   EngineContext,
@@ -780,5 +781,70 @@ describe('waveStory — a synth of several channels', () => {
       s.stages.find((x) => x.id === id)?.on.map((e) => e.key);
     expect(keys(story, 'filter')).toEqual(keys(plain, 'filter'));
     expect(keys(story, 'amp')).toEqual(keys(plain, 'amp'));
+  });
+
+  /** Two channels, the first turned down unless `up`: the words of one stage. */
+  const words = (
+    id: string,
+    chain: ChainParams,
+    o: { up?: boolean; wheel?: number; jack?: number } = {}
+  ): string | undefined => {
+    const two = withExtra((p) => ({
+      ...p,
+      lfo: { ...p.lfo, rate: 5 },
+      vca: { ...p.vca, gain: o.up ? 1 : 0 },
+      channels: {
+        rest: [
+          {
+            ...p,
+            lfo: { ...p.lfo, rate: 0.1 },
+            routes: o.jack == null ? [{ src: 'lfo', dst: 'cutoff', amt: 1 }] : [],
+            chain,
+          },
+        ],
+        assign: 'unison',
+        pan: [0, 0],
+      },
+    }));
+    const jack = { x: 0, y: 0, r: 12, help: 'x', part: 1 } as const;
+    two.jacks = [
+      ...two.jacks,
+      { ...jack, id: 'lfo.2', label: 'LFO 2', dir: 'out', signal: 'lfo' },
+      { ...jack, id: 'cut.2', label: 'CUTOFF 2', dir: 'in', dest: 'cutoff', amt: 1, add: true },
+    ];
+    const cables = o.jack == null ? [] : [{ from: o.jack ? 'lfo.2' : 'lfo.tri', to: 'cut.2' }];
+    return waveStory(two, two.init, cables, o.wheel ?? 0).stages.find((s) => s.id === id)?.text;
+  };
+
+  it("gives a synced LFO the rate it follows, not its own knob's", () => {
+    expect(words('move', {})).toContain('0.10 Hz');
+    expect(words('move', { sync: 'lfo' })).toMatch(/Channel 2: The LFO is running at 5\.00 Hz/);
+  });
+
+  it('puts a cable on the channel it goes into, and names an LFO only as that channel’s own', () => {
+    expect(words('move', {}, { jack: 1 })).toMatch(
+      /Channel 2: The LFO is running at 0\.10 Hz.*cutoff/
+    );
+    const across = words('move', {}, { jack: 0 });
+    expect(across).toMatch(/Channel 2: The filter cutoff is being moved/);
+    expect(across).not.toContain('LFO is running');
+  });
+
+  it('says the mod wheel reaches every channel', () => {
+    expect(
+      words('move', {}, { up: true, wheel: 0.6 })?.match(/mod wheel is up at 60%/g)
+    ).toHaveLength(2);
+  });
+
+  it('tells what a channel takes from the one before, and describes that one even turned down', () => {
+    expect(words('pitch', { sync: 'osc' })).toContain('hard-synced to the channel before it');
+    expect(words('pitch', { fm: 1 })).toContain('(FM)');
+    expect(words('filter', { cut: 1 })).toContain(
+      'the channel before it moves the cutoff'.slice(4)
+    );
+    expect(words('move', { fm: 1 }, { jack: 1 })).toContain('The channel before it is part of');
+    expect(words('filter', { fm: 1 })).toMatch(/^Channel/);
+    expect(words('filter', { fm: 1 })).toContain('1');
+    expect(words('filter', {})).toMatch(/^Channel 2: /);
   });
 });

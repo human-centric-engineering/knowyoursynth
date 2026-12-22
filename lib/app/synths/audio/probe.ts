@@ -124,6 +124,29 @@ export function renderGesture(p: EngineParams, notes: number[], short = false): 
 }
 
 /**
+ * A synth that deals its keys out to its `channels`, set so that one key plays the first of them (or the first pair) that
+ * is turned up: a single key would otherwise go to channel 1, and be silent if that is turned down.
+ */
+function oneKey(p: EngineParams): EngineParams {
+  const c = p.channels;
+  if (!c || c.assign === 'unison') return p;
+  const gains = [p, ...c.rest].map((v) => v.vca.gain ?? 1);
+  const unit = (k: number): number => (c.pairs ? k >> 1 : k);
+  const on = unit(
+    Math.max(
+      0,
+      gains.findIndex((g) => g > 0)
+    )
+  );
+  const solo = <T extends Pick<EngineParams, 'vca'>>(v: T, k: number): T =>
+    unit(k) === on ? v : { ...v, vca: { ...v.vca, gain: 0 } };
+  return {
+    ...solo(p, 0),
+    channels: { ...c, assign: 'unison', rest: c.rest.map((v, i) => solo(v, i + 1)) },
+  };
+}
+
+/**
  * One held note, nothing else — for drawing what a patch looks like rather than measuring how different two
  * patches are. A third of the gesture's length and so about a third of its cost, which is what lets the predicted
  * scope keep up with a knob being dragged. Seeded the same way, so the same panel always gives the same samples.
@@ -135,7 +158,7 @@ export function renderNote(p: EngineParams, note: number, seconds: number): Floa
     const len = Math.round(seconds * PROBE_SR);
     const buf = new Float32Array(len);
     const syn = createSynth(PROBE_SR, () => {});
-    syn.handle({ type: 'params', p });
+    syn.handle({ type: 'params', p: oneKey(p) });
     syn.handle({ type: 'noteOn', n: note, v: 0.85 });
     for (let o = 0; o < len; o += 128)
       syn.process(buf.subarray(o, o + Math.min(128, len - o)), Math.min(128, len - o));
@@ -170,7 +193,7 @@ export function renderHeld(
       ...(p.poly ? { poly: { ...p.poly, hold: false } } : {}),
       ...(p.layer ? { layer: { ...p.layer, hold: false } } : {}),
     };
-    syn.handle({ type: 'params', p: unheld });
+    syn.handle({ type: 'params', p: oneKey(unheld) });
     syn.handle({ type: 'noteOn', n: note, v: 0.85 });
     for (let o = 0; o < len; o += 128) {
       if (tail > 0 && o === off) syn.handle({ type: 'noteOff', n: note });

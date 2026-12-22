@@ -15,6 +15,7 @@ import {
   jackMap,
   type CableLike,
 } from '@/lib/app/synths/lib/patch';
+import { channelsOf, turnedUp } from '@/lib/app/synths/lib/channels';
 import { NUDGE, WHEEL, onlyFromZero } from '@/lib/app/synths/lib/soundmap';
 import type {
   ChainParams,
@@ -39,7 +40,9 @@ type StoryParams = Omit<EngineParams, 'routes' | 'cables' | 'volume' | 'channels
   /** How a synth of several channels deals out its keys and places each channel. */
   channels?: Omit<ChannelsParams, 'rest'>;
   /** Its channels after the first, each a voice of its own. */
-  chans?: (StoryParams & { chain?: ChainParams })[];
+  chans?: StoryParams[];
+  /** What such a channel takes from the one before it. */
+  chain?: ChainParams;
 };
 
 /** Panel state → EngineParams, exactly as the app does it for the live voice. */
@@ -55,14 +58,23 @@ function engineOf(
       [c.from, true],
     ])
   );
-  const { channels, ...p } = def.toEngine(values, { wheel, patched });
+  const full = def.toEngine(values, { wheel, patched });
+  const { channels, ...p } = full;
+  const wires = cablesToEngine(def, cables, values);
+  /** The cables into channel `k`; one from another channel is named for it, as it is not this channel's own LFO. */
+  const into = (k: number) =>
+    keyed(
+      wires
+        .filter((c) => (c.dp || 0) === k)
+        .map((c) => ((c.sp || 0) === k ? c : { ...c, src: `ch${(c.sp || 0) + 1}:${c.src}` }))
+    );
   // Routings go in keyed by what they connect, not by their place in the list: a depth knob brought up from zero adds
   // a routing, and as a list that shifted every later entry along, which read as a change to all of them.
   return {
     ...p,
     wheel,
     routes: keyed(p.routes),
-    cables: keyed(cablesToEngine(def, cables, values)),
+    cables: channels ? into(0) : keyed(wires),
     ...(channels && {
       channels: {
         assign: channels.assign,
@@ -70,7 +82,9 @@ function engineOf(
         memory: channels.memory,
         pan: channels.pan,
       },
-      chans: channels.rest.map((c) => ({ ...c, routes: keyed(c.routes), cables: {} })),
+      chans: channelsOf({ ...full, wheel })
+        .slice(1)
+        .map((c, i) => ({ ...c, routes: keyed(c.routes), cables: into(i + 1) })),
     }),
   };
 }
@@ -382,6 +396,14 @@ function pitchText(def: SynthDef, p: StoryParams): string {
     bits.push(
       `${sync.name} is hard-synced: it is restarted by its master every cycle, so its shape is cut off part-way through and the trace keeps a fixed number of cycles across the screen however far you tune it.`
     );
+  if (p.chain?.sync === 'osc')
+    bits.push(
+      'it is hard-synced to the channel before it, which restarts it every cycle: its shape is cut off part-way through and repeats at that channel’s pitch.'
+    );
+  if (p.chain?.fm)
+    bits.push(
+      'the channel before it bends its frequency many times a cycle (FM), so the wave is squeezed and stretched into a new shape.'
+    );
   if (p.glide && p.glide.time > 0.01)
     bits.push(
       `glide is set to ${secs(p.glide.time)}, so after a new note the cycles take that long to settle at their new width.`
@@ -478,6 +500,10 @@ function filterText(def: SynthDef, p: StoryParams): string {
     bits.push(
       `${envName(def, f.envSrc || 'env1')} moves the cutoff by ${Math.abs(f.envAmt).toFixed(1)} octaves ${f.envAmt > 0 ? 'up' : 'down'} on each note, so hold a note and watch the corners ${f.envAmt > 0 ? 'sharpen and then soften' : 'soften'} as the envelope moves.`
     );
+  if (p.chain?.cut)
+    bits.push(
+      'the channel before it moves the cutoff at the speed of its own note, which adds a rasp to the edges.'
+    );
   if (p.hpf) bits.push(`there is also a high-pass stage before it, at ${hz(p.hpf.cutoff)}.`);
   // the SH-5's band-pass beside it, when something is heard through it
   if (p.bpf && routings(p).some((r) => r.src === 'bpf'))
@@ -567,6 +593,12 @@ function moveText(_def: SynthDef, p: StoryParams): string {
       `The LFO is running at ${p.lfo.rate.toFixed(2)} Hz${shapes.length ? ` on ${list(shapes)}` : ''}. At that rate the trace takes about ${secs(1 / p.lfo.rate)} to go through one sweep, so let the note run and watch it move rather than trying to read it from a still picture.`
     );
   }
+  if (lfoUsed && p.chain?.sync === 'lfo')
+    bits.push('that is the LFO of the channel before it, which this one runs in step with.');
+  if (p.chain?.fm || p.chain?.cut)
+    bits.push(
+      'the channel before it is part of the movement: a change to that one shows here too.'
+    );
   const named = [...new Set(routes.map((r) => MOVED[r.dst]).filter((x): x is string => !!x))];
   if (named.length)
     bits.push(
@@ -623,8 +655,14 @@ const OWN_STAGES: StageId[] = ['shape', 'pitch', 'width', 'mix', 'filter', 'amp'
 function stageText(id: StageId, def: SynthDef, p: StoryParams): string {
   if (!p.chans?.length || !OWN_STAGES.includes(id)) return TEXT[id](def, p);
   const told: { nos: number[]; text: string }[] = [];
-  [p, ...p.chans].forEach((c, i) => {
-    const text = c.vca.gain === 0 ? '' : TEXT[id](def, c);
+  const all = [p, ...p.chans];
+  // one turned down still shapes the trace through a next one that it syncs or modulates
+  const heard = (i: number): boolean => {
+    const link = all[i + 1]?.chain;
+    return turnedUp(all[i]) || (!!(link?.sync || link?.fm || link?.cut) && heard(i + 1));
+  };
+  all.forEach((c, i) => {
+    const text = heard(i) ? TEXT[id](def, c) : '';
     if (!text) return;
     const same = told.find((t) => t.text === text);
     if (same) same.nos.push(i + 1);

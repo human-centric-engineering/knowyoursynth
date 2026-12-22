@@ -13,6 +13,7 @@ import {
   jackMap,
   type CableLike,
 } from '@/lib/app/synths/lib/patch';
+import { channelsOf } from '@/lib/app/synths/lib/channels';
 import { fmtHz, fmtTime } from '@/lib/app/synths/lib/maps';
 import { explainMoog } from '@/lib/app/synths/lib/explain-moog';
 import type {
@@ -391,12 +392,14 @@ function makeCtx(def: SynthDef, values: ControlValues, cables: CableLike[], part
   if (full.dual || full.channels) {
     if (part === 1 && full.dual) ep = full.dual.b;
     else if (part && full.channels) {
-      const { rest } = full.channels;
-      ep = rest[part - 1] ?? full;
-      // an LFO synced to the channel before runs at that one's rate, and so on back up the chain
-      let k = part;
-      while (k > 0 && rest[k - 1]?.chain?.sync === 'lfo') k--;
-      if (k < part) ep = { ...ep, lfo: { ...ep.lfo, rate: (k ? rest[k - 1] : full).lfo.rate } };
+      const own = channelsOf(full)[part] ?? full;
+      ep = own;
+      // hard sync from the channel before holds Oscillator 1's pitch, as sync inside the voice does
+      if (own.chain?.sync === 'osc')
+        ep = {
+          ...own,
+          osc: own.osc.map((o, i) => (i === 0 ? { ...o, syncTo: 0, syncWeak: 0 } : o)),
+        };
     }
     cables = cables.filter((c) => (jm[c.to]?.part || 0) === part);
   }
