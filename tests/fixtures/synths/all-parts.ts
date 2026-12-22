@@ -24,6 +24,7 @@ const KNOB_STYLES: KnobStyle[] = [
   'vcs3-dial',
   'e7',
   'solar',
+  'vermona',
 ];
 
 const knobs: Control[] = KNOB_STYLES.map((style, i) => ({
