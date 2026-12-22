@@ -760,15 +760,6 @@
       "source": "https://synthtopia.com/content/2024/12/23/behringer-phara-o-mini-a-bizarre-egyptian-themed-knockoff-of-the-korg-volca-keys"
     },
     {
-      "id": "behringer-proton",
-      "name": "Behringer Proton",
-      "maker": "Behringer",
-      "year": "2024",
-      "kind": "semi-modular",
-      "text": "A paraphonic analogue semi-modular synth of Behringer's own design with two VCOs, two VCFs in series or parallel, four envelopes, a wave folder and 64 patch points.",
-      "source": "https://www.synthtopia.com/content/2024/07/17/behringer-proton-official-specs-intro-video-is-it-their-best-analog-monosynth-yet/"
-    },
-    {
       "id": "behringer-spice",
       "name": "Behringer Spice",
       "maker": "Behringer",

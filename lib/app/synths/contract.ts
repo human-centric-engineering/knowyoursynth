@@ -580,6 +580,7 @@ export type KnobStyle =
  */
 export interface KnobScale {
   nums?: number[];
+  /** On a knob that steps through options, an empty list leaves their names off the panel. */
   labels?: { at: number; text: string }[];
   ticks?: number;
   numR?: number;
@@ -598,7 +599,7 @@ export type KnobControl = ControlCommon & {
   scale?: KnobScale;
   /** `false` leaves this knob out of `theme.knobRing` (e.g. one with its own printed arc). */
   ring?: boolean;
-  /** Cap colour for `vcs3` and `solar` knobs, and the whole knob's for `vermona`. */
+  /** Cap colour for `vcs3` and `solar` knobs, and the whole knob's for `vermona`. `'black'` for a black-capped `neutron`. */
   cap?: string;
   /** `solar-eye`: the voice (0-based) whose light the meters report as `eyes[eye]`, so the dome glows with it. */
   eye?: number;
@@ -871,6 +872,11 @@ export interface InputJack extends JackCommon {
    * unit (default 1). A function of the panel when a depth knob scales the jack.
    */
   amt?: number | ((v: ControlValues) => number);
+  /**
+   * The depth knob the engine itself applies to whatever arrives, in the destination's unit, where `amt` cannot carry
+   * it (the PROTON's MOD DEPTH, applied after LINK). Only the explanation reads it, to say how far a cable reaches.
+   */
+  depth?: (v: ControlValues) => number;
   /** A cable here sums with the normalled source instead of breaking it (most CV inputs). */
   add?: boolean;
   /**
@@ -1633,6 +1639,16 @@ export interface RoutingEdge {
    * whatever they are (the PERfourMER's VOLUME, before its INSERT).
    */
   ownLevels?: boolean;
+  /**
+   * With `breaks`: the switch positions in which the jack is heard at all. In any other, a cable there neither breaks
+   * this edge nor carries anything (the PROTON's WF IN with its folder bypassed).
+   */
+  breaksWhen?: RoutingWhen;
+  /**
+   * An edge that stands for whatever is in a jack another edge `breaks`: a cable there replaces this edge too, and is
+   * drawn to its target as well while its `when` holds (the PROTON's LINK sends VCF1 FREQ on to VCF 2).
+   */
+  follows?: string;
 }
 
 // ─── EngineParams ────────────────────────────────────────────────────────────

@@ -1,7 +1,7 @@
 # Behringer PROTON
 
-Not in the app yet: planned as t-429, on the engine's `proton` path (`lib/app/synths/audio/proton-core.ts`, t-436). The
-spec's device id is `behringer-proton`.
+In the app as `proton` (`/synths/proton`, t-429), on the engine's `proton` path (`lib/app/synths/audio/proton-core.ts`,
+t-436). The spec's device id is `behringer-proton`.
 
 ## Committed
 

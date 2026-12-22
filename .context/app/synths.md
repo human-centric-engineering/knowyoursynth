@@ -436,7 +436,10 @@ release }`, and `delay`, `hold` where a synth has them); a stage takes `{ id, wh
   target is live. So Model D's mod bus goes dark, lines out and all, when MOD MIX leaves each source under the
   floor, and the mixer does with every channel off. A cable into a jack that breaks a normal takes the
   normal's place, and needs the normal's `when` and `levels` to be heard (MOD SOURCE is ignored with the switch
-  on LFO), unless the edge has `ownLevels`: they then come before the jack (the PERfourMER's VOLUME, before INSERT). A
+  on LFO), unless the edge has `ownLevels`: they then come before the jack (the PERfourMER's VOLUME, before INSERT). `breaksWhen` names the
+  switch positions in which a jack is heard at all (the PROTON's WF IN, ignored with the folder bypassed). An edge
+  that `follows` a jack is replaced by a cable there too, and the cable is drawn to its target as well (the PROTON's
+  LINK, which sends VCF1 FREQ on to VCF 2). A
   cable from an output jack whose `gain` is at zero (a VCS3 row with its LEVEL down), or that is `silent`, carries
   nothing.
   `@wheel` (`WHEEL`, from `lib/patch.ts`) in a level is the mod wheel.

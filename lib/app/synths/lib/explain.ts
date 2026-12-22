@@ -90,6 +90,16 @@ const SIGNAL_NAMES: Record<string, string | undefined> = {
   kbdHi: 'the high end of the keyboard',
   eoc: 'the end-of-cycle gate',
   eon: 'the end-of-onset gate',
+  lfo2: 'LFO 2',
+  lfo2Uni: 'the one-way LFO 2',
+  ptnWf: 'the wavefolder',
+  ptnMix: 'the filter mix',
+  ptnVca2: 'the second amplifier',
+  ptnAsr1: 'ASR envelope 1',
+  ptnAsr2: 'ASR envelope 2',
+  ptnCv: 'the CV mixer',
+  ptnSub1: 'the sub of Oscillator 1',
+  ptnSub2: 'the sub of Oscillator 2',
 };
 const WAVE_WORD: Record<string, string> = {
   saw: 'sawtooth',
@@ -127,6 +137,8 @@ interface UtilSpec {
   sign?: number;
   sample?: boolean;
   follow?: boolean;
+  /** Each input's own level, where the panel sets one. */
+  levels?: (ep: Voice) => number[];
 }
 const UTIL: Record<string, UtilSpec | undefined> = {
   att1: { ins: ['att1In'], att: 0 },
@@ -142,6 +154,11 @@ const UTIL: Record<string, UtilSpec | undefined> = {
   esw: { ins: ['eswA', 'eswB'] },
   preamp: { ins: ['preampIn'] },
   hp6: { ins: ['hp6In'] },
+  // the PROTON's CV MIX: a crossfade
+  ptnCv: {
+    ins: ['ptnCvA', 'ptnCvB'],
+    levels: (ep) => [1 - (ep.proton?.cvMix ?? 0.5), ep.proton?.cvMix ?? 0.5],
+  },
   // Easel: the inverter turns 0..10 upside down (10 − x), and the patch field's violet jacks repeat the pressure input
   inv10: { ins: ['inv10In'], sign: -1 },
   pressV: { ins: ['ezPress'] },
@@ -174,6 +191,8 @@ const UTIL_OF_DEST: Record<string, string | undefined> = {
   inv10In: 'inv10',
   ezPress: 'pressV',
   hp6In: 'hp6',
+  ptnCvA: 'ptnCv',
+  ptnCvB: 'ptnCv',
 };
 const AUDIO_STAGE: Record<string, number | undefined> = {
   osc1: 0,
@@ -193,6 +212,11 @@ const AUDIO_STAGE: Record<string, number | undefined> = {
   out: 5,
   rev: 5,
   master: 6,
+  ptnSub1: 0,
+  ptnSub2: 0,
+  ptnWf: 1.4,
+  ptnMix: 2,
+  ptnVca2: 4,
 };
 for (const n of [1, 2, 3]) for (const w of Object.keys(WAVE_WORD)) AUDIO_STAGE[`o${n}${w}`] = 0;
 const IN_STAGE: Record<string, number | undefined> = {
@@ -206,6 +230,11 @@ const IN_STAGE: Record<string, number | undefined> = {
   vcaIn: 4,
   delayIn: 5,
   dryIn: 6,
+  // the PROTON's folder follows its oscillator mix (1) and comes before its own output (1.4)
+  ptnWfIn: 1.2,
+  ptnVcf1In: 2,
+  ptnVcf2In: 2,
+  ptnVca2In: 4,
 };
 const STAGE_NAME: Record<number, string | undefined> = {
   1: 'the mixer',
@@ -216,9 +245,54 @@ const STAGE_NAME: Record<number, string | undefined> = {
   6: 'the output',
   0.5: 'the wavefolder',
 };
-/** The stage of an audio input (NaN, which no comparison passes, where the prototype read `undefined`). */
-const inStage = (dest: string) => IN_STAGE[dest] ?? NaN;
-const stageName = (dest: string) => STAGE_NAME[inStage(dest)];
+/**
+ * The stage of an audio input (NaN, which no comparison passes, where the prototype read `undefined`). The PROTON's
+ * EXT IN goes straight into its filters, past the oscillator mix and the folder.
+ */
+const inStage = (dest: string, ep: Pick<EngineParams, 'proton'>) =>
+  dest === 'extIn' && ep.proton ? 2 : (IN_STAGE[dest] ?? NaN);
+/** Inputs whose stage is one of a pair, or not the usual one at its place. */
+const DEST_STAGE: Record<string, string | undefined> = {
+  ptnWfIn: 'the wavefolder',
+  ptnVcf1In: 'VCF 1',
+  ptnVcf2In: 'VCF 2',
+  ptnVca2In: 'VCA 2',
+};
+/**
+ * The PROTON's pairs side by side: one filter or VCA into the other is the two in a row, not a loop, though the stages
+ * alone say it comes back round.
+ */
+const IN_A_ROW: Record<string, string | undefined> = {
+  ptnVcf1In: 'vcf2',
+  ptnVcf2In: 'vcf1',
+  vcaIn: 'ptnVca2',
+  ptnVca2In: 'vca',
+};
+/**
+ * The filters a control input moves upwards: the synth's one, or whichever of the PROTON's two the input reaches. Its
+ * LINK sends VCF 1's input on to VCF 2, on Inverse the other way up.
+ */
+function movedFilters(
+  ep: Pick<EngineParams, 'filter' | 'proton'>,
+  dest: string
+): Pick<EngineParams['filter'], 'mode' | 'cutoff' | 'res'>[] {
+  const p = ep.proton;
+  if (!p) return [ep.filter];
+  if (dest === 'ptnMod2' || dest === 'ptnRes2') return [p.vcf[1]];
+  if (dest !== 'ptnMod1' || !p.link) return [p.vcf[0]];
+  // of the filters it moves, those FLT MIX lets through, if it moves one of them
+  const both = p.vcf.filter((f) => f.mod > 0);
+  const heard = both.filter((f) => (f === p.vcf[0] ? p.mix < 1 : p.mix > 0));
+  const told = heard.length ? heard : both;
+  return p.link < 0 && told.includes(p.vcf[1]) ? [] : told;
+}
+/** Whether an audio signal patched into `dest` was made after it, so that it goes round. */
+const comesBack = (root: string, dest: string, ep: Pick<EngineParams, 'proton'>): boolean =>
+  IN_A_ROW[dest] !== root && (AUDIO_STAGE[root] ?? -1) >= inStage(dest, ep);
+const stageName = (dest: string, ep: Pick<EngineParams, 'proton'>) =>
+  dest === 'extIn' && ep.proton
+    ? 'the filters'
+    : (DEST_STAGE[dest] ?? STAGE_NAME[inStage(dest, ep)]);
 const GROUP: Record<string, string | undefined> = {
   pitchAll: 'pitch',
   pitch1: 'pitch',
@@ -259,6 +333,16 @@ const GROUP: Record<string, string | undefined> = {
   vcaIn: 'audioIn',
   delayIn: 'audioIn',
   dryIn: 'audioIn',
+  ptnWfIn: 'audioIn',
+  ptnVcf1In: 'audioIn',
+  ptnVcf2In: 'audioIn',
+  ptnVca2In: 'audioIn',
+  ptnMod1: 'cutoff',
+  ptnMod2: 'cutoff',
+  ptnRes2: 'res',
+  ptnGate1: 'trig',
+  ptnGate2: 'trig',
+  lfo2Trig: 'trig',
 };
 /** Inside-the-synth destinations, in running text, for routes that no single jack names. A SynthDef may override with `destNames`. */
 const DEST_NAMES: Record<string, string | undefined> = {
@@ -292,6 +376,21 @@ const DEST_NAMES: Record<string, string | undefined> = {
   envAmt: 'how far the envelope moves the filter',
   res: 'the resonance',
   dryIn: 'the output',
+  ptnWfIn: 'the wavefolder input',
+  ptnFolds: 'the number of folds',
+  ptnSym: 'the fold’s symmetry',
+  ptnVcf1In: 'the VCF 1 input',
+  ptnVcf2In: 'the VCF 2 input',
+  ptnMod1: 'the VCF 1 cutoff',
+  ptnMod2: 'the VCF 2 cutoff',
+  ptnRes2: 'the VCF 2 resonance',
+  ptnVca2In: 'the VCA 2 input',
+  ptnVca2Cv: 'VCA 2',
+  ptnGate1: 'ASR envelope 1',
+  ptnGate2: 'ASR envelope 2',
+  lfo2Trig: 'the restart of LFO 2',
+  lfoShape: 'the LFO’s wave',
+  lfo2Shape: 'the wave of LFO 2',
 };
 const destName = (def: SynthDef, d: string) =>
   (def.destNames && def.destNames[d]) || DEST_NAMES[d] || d;
@@ -447,6 +546,11 @@ const normalGain = (ctx: Ctx, dest: string, sig: string) => {
 function resolve(ctx: Ctx, signal: string, seen: string[] = []): Leaf[] {
   // The trapezoid (VCS3) swings negative while its envelope is up, so it reads as an envelope turned upside down.
   if (signal === 'trap') return [{ root: 'trap', sign: -1, gain: 1, path: [signal] }];
+  // an ASR envelope with INV on (the PROTON's) runs below zero
+  if (signal === 'ptnAsr1' || signal === 'ptnAsr2') {
+    const q = ctx.ep.proton?.asr[signal === 'ptnAsr1' ? 0 : 1];
+    return [{ root: signal, sign: q?.invert ? -1 : 1, gain: 1, path: [signal] }];
+  }
   const u = UTIL[signal];
   if (signal === 'osc1' && ctx.ep.noise?.asOsc1)
     return [{ root: 'noise', sign: 1, gain: 1, path: [signal] }];
@@ -457,9 +561,12 @@ function resolve(ctx: Ctx, signal: string, seen: string[] = []): Leaf[] {
   if (!ins.length) return [{ root: 'none', sign: 1, gain: 1, path: [signal], empty: signal }];
   const gain = u.att == null ? 1 : (ctx.ep.att || [1, 1])[u.att];
   // a normal's own gain (the 2600's −10 V input is ['one', −level]) scales and may flip what it passes on
-  const leaves = ins.flatMap(([d, s]) =>
+  const levels = u.levels?.(ctx.ep);
+  // an input its own level shuts out carries nothing worth naming
+  const open = levels ? ins.filter(([d]) => levels[u.ins.indexOf(d)] > 0) : ins;
+  const leaves = open.flatMap(([d, s]) =>
     resolve(ctx, s, [...seen, signal]).map((l) => {
-      const ng = normalGain(ctx, d, s);
+      const ng = normalGain(ctx, d, s) * (levels ? levels[u.ins.indexOf(d)] : 1);
       return ng === 1 ? l : { ...l, sign: ng < 0 ? -l.sign : l.sign, gain: l.gain * Math.abs(ng) };
     })
   );
@@ -491,8 +598,9 @@ function resolve(ctx: Ctx, signal: string, seen: string[] = []): Leaf[] {
   }
   return leaves.map((l) => ({
     ...l,
-    sign: l.sign * (u.sign || 1),
-    gain: l.gain * gain,
+    // an attenuverter (the PROTON's) turned below its centre has a gain below zero
+    sign: l.sign * (u.sign || 1) * (gain < 0 ? -1 : 1),
+    gain: l.gain * Math.abs(gain),
     gatedBy: l.gatedBy || gatedBy,
     path: [signal, ...l.path],
   }));
@@ -562,7 +670,10 @@ function freeOscHz(ctx: Ctx, r: string): number | null {
 }
 /** Speed of whatever LFO-like thing a leaf is: the LFO itself, or a free-running slow oscillator. */
 const leafHz = (ctx: Ctx, leaf: Leaf) =>
-  freeOscHz(ctx, carried(ctx.ep, leaf.root)) || ctx.ep.lfo.rate;
+  freeOscHz(ctx, carried(ctx.ep, leaf.root)) || lfoOf(ctx.ep, carried(ctx.ep, leaf.root)).rate;
+/** The LFO a signal comes from: LFO 2 for `lfo2` and `lfo2Uni`, else the first. */
+const lfoOf = (ep: Voice, r: string): Pick<EngineParams['lfo'], 'rate' | 'mix'> =>
+  (r === 'lfo2' || r === 'lfo2Uni') && ep.lfo2 ? ep.lfo2 : ep.lfo;
 /**
  * The signal a leaf's `vib` carries when the LFO's `vibSrc` names one (the OSCar's INTRO), else the leaf's own root.
  * As in the engine, a `vibSrc` of 'vib' itself counts as unset, and a name the voice does not have carries nothing.
@@ -579,8 +690,9 @@ function kindOf(ctx: Ctx, leaf: Leaf): string {
   const slow = freeOscHz(ctx, r);
   if (slow != null && slow < 20) return 'lfo';
   if (r in AUDIO_STAGE) return 'audio';
-  if (r.startsWith('lfo') || r === 'vib') return ctx.ep.lfo.rate >= 20 ? 'fast' : 'lfo';
+  if (r.startsWith('lfo') || r === 'vib') return lfoOf(ctx.ep, r).rate >= 20 ? 'fast' : 'lfo';
   if (r === 'env1' || r === 'env2' || r === 'env1v' || r === 'env2v' || r === 'trap') return 'env';
+  if (r === 'ptnAsr1' || r === 'ptnAsr2') return 'env';
   if (r === 'random') return 'random';
   if (r === 'kbd2') return 'kbd';
   return r === 'gate' || r === 'kbd' ? r : 'other';
@@ -594,7 +706,7 @@ const lfoShape = (ctx: Ctx, vroot: string): string => {
   if (root === 'lfoSaw') return 'saw';
   const ow = OSC_OUT.exec(root);
   if (ow) return OSC_OUT_SHAPE[ow[2]];
-  const mix: Record<string, number | undefined> = { ...ctx.ep.lfo.mix };
+  const mix: Record<string, number | undefined> = { ...lfoOf(ctx.ep, root).mix };
   return Object.keys(mix).sort((a, b) => (mix[b] ?? 0) - (mix[a] ?? 0))[0] || 'tri';
 };
 const unipolar = (leaf: Leaf, ep: Voice) =>
@@ -614,6 +726,9 @@ const unipolar = (leaf: Leaf, ep: Voice) =>
     'kbdHi',
     'eoc',
     'eon',
+    'lfo2Uni',
+    'ptnAsr1',
+    'ptnAsr2',
   ].includes(carried(ep, leaf.root));
 
 /** Set while `liveSource` describes what the vibrato carries, to stop at a loop back into the vibrato. */
@@ -655,7 +770,7 @@ function liveSource(ctx: Ctx, leaf: Leaf): string {
   if (r === 'vib')
     return `${sigName(def, r)} (a ${fmtHz(ep.lfo.rate)} sine${(ep.lfo.vibDelay ?? 0) > 0.05 ? ` that fades in over ${fmtTime(ep.lfo.vibDelay ?? 0)} after each new note` : ''})`;
   if (r.startsWith('lfo'))
-    return `${sigName(def, r)} (${LFO_SHAPES[lfoShape(ctx, r)]}, ${fmtHz(ep.lfo.rate)}${r === 'lfoUni' ? ', upwards only' : ''})`;
+    return `${sigName(def, r)} (${LFO_SHAPES[lfoShape(ctx, r)]}, ${fmtHz(lfoOf(ep, r).rate)}${r === 'lfoUni' || r === 'lfo2Uni' ? ', upwards only' : ''})`;
   if (r === 'trap') {
     const t = ep.trap;
     return `${sigName(def, r)} (it swings negative over ${fmtTime(t?.a || 0)}, holds for ${fmtTime(t?.on || 0)}, comes back over ${fmtTime(t?.d || 0)}${t?.auto ? `, rests for ${fmtTime(t.off || 0)} and starts again on its own` : ' and waits for the next key or the ATTACK button'})`;
@@ -665,6 +780,19 @@ function liveSource(ctx: Ctx, leaf: Leaf): string {
   if (r === 'env1' || r === 'env2' || r === 'env1v' || r === 'env2v') {
     const e = envOf(ep, r);
     return `${sigName(def, r)} (${e.a < 0.003 ? 'rises at once' : `rises in ${fmtTime(e.a)}`}, falls to ${Math.round(e.s * 100)}% over ${fmtTime(e.d)}, dies away over ${fmtTime(e.r)} after release)`;
+  }
+  if (r === 'ptnAsr1' || r === 'ptnAsr2') {
+    const q = ep.proton?.asr[r === 'ptnAsr1' ? 0 : 1];
+    if (!q) return sigName(def, r);
+    const [up, down] = q.reverse ? [q.r, q.a] : [q.a, q.r];
+    const after = q.sustain
+      ? 'holds while the key is down'
+      : q.bounce
+        ? 'plays backwards and forwards while the key is held'
+        : q.loop
+          ? 'repeats while the key is held'
+          : 'runs once';
+    return `${sigName(def, r)} (rises in ${fmtTime(up)}, falls in ${fmtTime(down)}, ${after})`;
   }
   if (r === 'gate')
     return leaf.path.includes('slew')
@@ -954,26 +1082,29 @@ function hearTrig(ctx: Ctx, b: InputJack, x: JackHearContext): string {
   const { def } = ctx;
   const d = b.dest || '';
   const both = d === 'gateIn' || d === 'trigIn' || d === 'envClk';
-  const gateIn = d === 'gate1' || d === 'gate2' || both;
+  const asr = d === 'ptnGate1' ? 'ptnAsr1' : d === 'ptnGate2' ? 'ptnAsr2' : null;
+  const lfoIn = d === 'lfoTrig' || d === 'lfo2Trig';
+  const gateIn = d === 'gate1' || d === 'gate2' || !!asr || both;
+  const theLfo = d === 'lfo2Trig' ? sigName(def, 'lfo2') : sigName(def, 'lfo');
   const what = both
     ? 'the envelopes set to this input'
     : gateIn
-      ? sigName(def, d === 'gate1' ? 'env1' : 'env2')
-      : d === 'lfoTrig'
-        ? 'the LFO'
+      ? sigName(def, asr ?? (d === 'gate1' ? 'env1' : 'env2'))
+      : lfoIn
+        ? theLfo
         : 'the sample-and-hold';
   const fires = both
     ? 'The envelopes set to this input fire'
     : gateIn
       ? `${cap(what)} fires`
-      : d === 'lfoTrig'
-        ? 'The LFO restarts its cycle'
+      : lfoIn
+        ? `${cap(theLfo)} restarts its cycle`
         : 'The sample-and-hold takes a new reading';
   const tail = d === 'shClock' ? ' Its RATE knob no longer has any effect.' : '';
   if (x.kind === 'gate') {
     if (gateIn && d !== 'envClk')
       return `${cap(what)} already gets the key gate inside the synth, so this cable changes nothing${x.replaced ? ' unless another cable had replaced it' : ''}.`;
-    return `${fires} each time you press a key.${d === 'lfoTrig' ? ' Every note starts at the same point in the wobble.' : ' You get one new value per note.'}${tail}`;
+    return `${fires} each time you press a key.${lfoIn ? ' Every note starts at the same point in the wobble.' : ' You get one new value per note.'}${tail}`;
   }
   if (x.kind === 'lfo' || x.kind === 'fast') {
     const keys =
@@ -997,7 +1128,7 @@ function hearTrig(ctx: Ctx, b: InputJack, x: JackHearContext): string {
 function hearAudioIn(ctx: Ctx, _a: OutputJack, b: InputJack, x: JackHearContext): string {
   const { ep } = ctx;
   const dest = b.dest || '';
-  const into = stageName(dest) || '';
+  const into = stageName(dest, ep) || '';
   const lost =
     x.replaced && x.normal
       ? ` ${cap(x.normal)} is disconnected from ${into} while the cable is in.`
@@ -1007,7 +1138,7 @@ function hearAudioIn(ctx: Ctx, _a: OutputJack, b: InputJack, x: JackHearContext)
   if (mmIn && ep.filter.type !== 'svf')
     return `Nothing: this filter has no separate ${mmIn} input, so the cable changes nothing.`;
   if (x.kind !== 'audio' && x.kind !== 'noise' && x.kind !== 'fast' && dest === 'extIn') {
-    return `${cap(x.src)} is a slow control signal, not a sound, and this input only adds to the mixer, so the oscillators carry on as normal. What you get is a click or thump each time the signal jumps: an envelope with an instant attack puts a thump on the front of every note. The level knob for this input sets how hard.${lost}`;
+    return `${cap(x.src)} is a slow control signal, not a sound, and this input only adds to ${into}, so the oscillators carry on as normal. What you get is a click or thump each time the signal jumps: an envelope with an instant attack puts a thump on the front of every note. The level knob for this input sets how hard.${lost}`;
   }
   if (x.kind !== 'audio' && x.kind !== 'noise' && x.kind !== 'fast') {
     const res = dest === 'vcfIn' || mmIn ? ep.filter.res : 0;
@@ -1020,16 +1151,16 @@ function hearAudioIn(ctx: Ctx, _a: OutputJack, b: InputJack, x: JackHearContext)
     return `${cap(x.src)} is a slow control signal, not a sound. Fed into ${into} it gives clicks and thumps at most.${x.replaced ? `${lost}${rings || ' That usually means silence.'}` : rings}`;
   }
   const s = x.kind === 'fast' ? 1 : (AUDIO_STAGE[x.root] ?? 0);
-  const dStage = inStage(dest);
+  const dStage = inStage(dest, ep);
   if (x.same && x.shared)
     return `${cap(x.src)} still reaches ${into}, just as it does with no cable in.`;
   if (x.same)
     return `This is the connection the synth already makes inside${s >= dStage ? ' (its built-in feedback loop)' : ''}, so the sound does not change. On the hardware a cable here does the same job as the internal wiring.`;
-  if (x.kind !== 'fast' && !x.crossed && s >= dStage) {
+  if (x.kind !== 'fast' && !x.crossed && s >= dStage && IN_A_ROW[dest] !== x.root) {
     return `A feedback loop: ${x.src} is taken from after ${into} and fed back into it. A little thickens and compresses the tone; more overdrives it, and with resonance up it can howl.${dest === 'extIn' ? ' The level knob for this input sets how much goes round the loop.' : ''}${lost}`;
   }
   const skipped: string[] = [];
-  for (let k = s + 1; k < dStage; k++)
+  for (let k = Math.floor(s) + 1; k < dStage; k++)
     if ((k !== 3 || (ep.od && ep.od.on)) && (k !== 5 || (ep.delay && ep.delay.on)))
       skipped.push(STAGE_NAME[k] || '');
   const mixIn = dest === 'extIn';
@@ -1250,7 +1381,9 @@ export function explainCable(
   const group = GROUP[bDest] || 'util';
   const controlGroup = !['trig', 'audioIn', 'util'].includes(group);
   // An output jack's `gain` (a VCS3 row's level knob) scales the signal before it reaches the input.
-  const jackAmt = jackDepth(b, values) * jackGain(a, values);
+  // A depth knob the engine applies itself (`depth`) scales the wiring inside and a cable alike.
+  const own = b.depth?.(values) ?? 1;
+  const jackAmt = jackDepth(b, values) * jackGain(a, values) * own;
   const normal = ctx.normals[bDest];
   const normalSig = normalSignal(normal);
   const replaced = !b.add;
@@ -1273,7 +1406,7 @@ export function explainCable(
     );
   else if (controlGroup)
     does.push(
-      `A full-strength signal here moves ${unit} by as much as ${sizeText(group, jackAmt)}${typeof b.amt === 'function' ? ', with its depth knob where it is now' : ''}: up when the signal is positive, down when it is negative.`
+      `A full-strength signal here moves ${unit} by as much as ${sizeText(group, jackAmt)}${typeof b.amt === 'function' || b.depth ? ', with its depth knob where it is now' : ''}: up when the signal is positive, down when it is negative.`
     );
   if (group === 'audioIn' && bDest === 'extIn' && !ownDoes)
     does.push(
@@ -1336,7 +1469,7 @@ export function explainCable(
         replaced &&
         normalSig === leaf.root &&
         leaf.sign > 0 &&
-        Math.abs(amount - (Array.isArray(normal) ? normal[1] : 1)) < 0.05,
+        Math.abs(amount - (Array.isArray(normal) ? normal[1] : 1) * own) < 0.05,
       slowAttack: slowAttack(sctx.ep, carried(sctx.ep, leaf.root)),
       leaks:
         !replaced && !leaf.gatedBy && !unipolar(leaf, sctx.ep)
@@ -1407,7 +1540,9 @@ export function explainCable(
         ? ' Attenuator 1 is opened by the key gate, so this only gets through while a key is held.'
         : ` Attenuator 1 is opened and closed by ${x.gated}, so this only gets through while ${x.gated} is up, and in proportion to it.`;
     const floor =
-      group === 'res' && ep.filter.res < 0.03 && (!unipolar(leaf, sctx.ep) || leaf.sign < 0)
+      group === 'res' &&
+      (movedFilters(ep, bDest)[0]?.res ?? 1) < 0.03 &&
+      (!unipolar(leaf, sctx.ep) || leaf.sign < 0)
         ? ' The resonance knob is at 0 and resonance cannot go below zero, so only the upward half of the swing does anything.'
         : '';
     return `${text}${floor}${gate}`;
@@ -1421,7 +1556,7 @@ export function explainCable(
     pair === 'hp+lp'
       ? 'Low-pass plus high-pass pass everything except a narrow band at the cutoff, where the two cancel: a notch. Sweep the cutoff and the dip moves through the tone, which is the sound of a phaser. Keep the resonance low, because resonance fills the dip back in.'
       : 'Adding two filter types gives a broader shape than either alone: more of the sound gets through, with the emphasis still at the cutoff.'
-  } ${cap(stageName(bDest) || 'this input')} now hears that sum instead of ${normalSig ? sigName(def, normalSig) : 'its usual feed'} alone.`;
+  } ${cap(stageName(bDest, ep) || 'this input')} now hears that sum instead of ${normalSig ? sigName(def, normalSig) : 'its usual feed'} alone.`;
   const hear = bothFilters
     ? notch
     : live.length > 1
@@ -1476,10 +1611,11 @@ export function explainCable(
         `${cap(targetName(ctx, bDest))} ${idx.length > 1 ? 'are' : 'is'} turned down in the mixer, so there is nothing to hear this on yet.`
       );
   }
+  const moved = movedFilters(ep, bDest);
+  const openAlready = moved.length > 0 && moved.every((f) => f.mode === 'lp' && f.cutoff > 9000);
   if (
     group === 'cutoff' &&
-    ep.filter.mode === 'lp' &&
-    ep.filter.cutoff > 9000 &&
+    openAlready &&
     live.length &&
     live.every((l) => l.sign > 0 && unipolar(l, sctx.ep))
   )
@@ -1516,9 +1652,7 @@ export function explainCable(
     );
 
   const feedback =
-    group === 'audioIn' &&
-    !crossed &&
-    live.some((l) => (AUDIO_STAGE[l.root] ?? -1) >= inStage(bDest));
+    group === 'audioIn' && !crossed && live.some((l) => comesBack(l.root, bDest, ep));
   return {
     ...base,
     kind: feedback ? 'Feedback loop' : KIND_LABEL[group],

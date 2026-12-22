@@ -85,6 +85,7 @@ const LOADERS: Record<string, () => Promise<{ default: AppSynthDef }>> = {
   'se-02': () => import('@/lib/app/synths/defs/se-02'),
   'mono-lancet-15': () => import('@/lib/app/synths/defs/mono-lancet-15'),
   'perfourmer-mk2': () => import('@/lib/app/synths/defs/perfourmer-mk2'),
+  proton: () => import('@/lib/app/synths/defs/proton'),
 };
 
 /** Every id a loader exists for. */

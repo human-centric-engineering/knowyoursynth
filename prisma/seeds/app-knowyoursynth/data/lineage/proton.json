@@ -1,0 +1,56 @@
+{
+  "synth": "proton",
+  "title": "The Neutron, doubled",
+  "intro": "Like the Neutron before it, the Proton is a design of Behringer’s own rather than a copy of an older synth. It keeps the Neutron’s plan, two oscillators and a pre-wired voice beside a patch bay, and doubles much of it: two filters, two amplifiers, two LFOs and four envelopes. The Neutron’s overdrive and delay are gone, and a wavefolder sits before the filters instead.",
+  "timeline": [
+    {
+      "year": "1960s",
+      "name": "Buchla’s timbre circuits",
+      "text": "Don Buchla’s instruments shape a simple wave into a complex one, where Robert Moog’s take a complex wave and filter it. Folding a wave back on itself becomes the best-known way to do it, and the Music Easel of 1973 has it on a slider. The Proton’s WAVE section belongs to this line."
+    },
+    {
+      "year": "1971",
+      "name": "ARP 2600",
+      "text": "The first well-known semi-modular: it plays with no cables, and a cable in a jack takes the place of the wire inside. The Proton’s 40 inputs work the same way."
+    },
+    {
+      "year": "1974",
+      "name": "Oberheim SEM",
+      "text": "A 12 dB-per-octave filter that can be a low-pass, a band-pass or a high-pass. The Proton has two filters with those three modes and that slope."
+    },
+    {
+      "year": "1978",
+      "name": "Korg MS-20",
+      "text": "A semi-modular with two filters in a row, a high-pass and then a low-pass. The Proton’s two are wired side by side, and a cable from VCF1 to VCF2 IN puts them in a row."
+    },
+    {
+      "year": "2018",
+      "name": "Behringer Neutron",
+      "tag": "Closest ancestor",
+      "text": "Two oscillators with five waves, one filter, two envelopes, one LFO, an overdrive, a delay and 56 patch points."
+    },
+    {
+      "year": "2024",
+      "name": "Behringer Proton",
+      "tag": "This synth",
+      "text": "Two of nearly everything, a wavefolder, two envelopes that can loop, bounce, reverse and turn upside down, and 64 patch points."
+    }
+  ],
+  "relatives": [
+    {
+      "name": "Behringer Neutron",
+      "years": "2018",
+      "text": "The smaller sister, also in this app. It has the overdrive, the delay and the sample and hold that the Proton leaves out."
+    },
+    {
+      "name": "Buchla Music Easel",
+      "years": "1973",
+      "text": "A very different instrument that also makes its brightness by folding a wave rather than by opening a filter. It is in this app too."
+    },
+    {
+      "name": "Korg MS-20",
+      "years": "1978–83",
+      "text": "The classic semi-modular with two filters."
+    }
+  ]
+}

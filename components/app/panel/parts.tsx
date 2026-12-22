@@ -2173,7 +2173,8 @@ function KnobScale({ c, ctx, g }: { c: KnobControl; ctx: PanelCtx; g: KnobGeom }
       out.push(
         <line key={`t${i}`} x1={x1} y1={y1} x2={x2} y2={y2} stroke={ctx.ink} strokeWidth="2" />
       );
-      if (o.label) {
+      // an empty `labels` leaves the names off, where lamps say which is picked (the PROTON's SHAPE and LFO wave)
+      if (o.label && sc?.labels?.length !== 0) {
         const [tx, ty] = polar(c.x, c.y, numR, a);
         out.push(
           <PanelText
@@ -2651,6 +2652,8 @@ function KnobBody({ c, angle, ctx }: { c: KnobControl; angle: number; ctx: Panel
     // Black knurled skirt with a brushed-metal cap. The white pointer is on the skirt; the cap carries a fine groove.
     const body = st === 'neutron-big' ? 1.15 : 1.14;
     const cap = st === 'neutron-big' ? 0.8 : 0.72;
+    // the PROTON's are the same knobs with a black cap, its groove white
+    const black = c.cap === 'black';
     return (
       <g transform={`translate(${c.x} ${c.y})`}>
         <circle r={r * body} fill="#000" opacity="0.4" transform="translate(3 5)" />
@@ -2673,15 +2676,20 @@ function KnobBody({ c, angle, ctx }: { c: KnobControl; angle: number; ctx: Panel
             strokeLinecap="round"
           />
         </g>
-        <circle r={r * cap} fill="url(#kysSilver)" stroke="#4d5055" strokeWidth="1.3" />
-        <circle r={r * cap} fill="url(#kysSheen)" />
+        <circle
+          r={r * cap}
+          fill={black ? '#1d1e21' : 'url(#kysSilver)'}
+          stroke={black ? '#3a3c40' : '#4d5055'}
+          strokeWidth="1.3"
+        />
+        <circle r={r * cap} fill="url(#kysSheen)" opacity={black ? 0.45 : 1} />
         <g transform={`rotate(${angle})`}>
           <line
             x1="0"
             y1={-r * 0.18}
             x2="0"
             y2={-r * (cap - 0.06)}
-            stroke="#26272a"
+            stroke={black ? '#e9eaec' : '#26272a'}
             strokeWidth={r * 0.08}
             strokeLinecap="round"
           />
@@ -2901,7 +2909,9 @@ export const Knob = memo(function Knob({
   const extent =
     c.r *
     (hasScale &&
-    (c.kind === 'enum' ? c.options.some((o) => o.label) : c.scale?.nums || c.scale?.labels)
+    (c.kind === 'enum'
+      ? c.scale?.labels?.length !== 0 && c.options.some((o) => o.label)
+      : c.scale?.nums || c.scale?.labels)
       ? g.num + 0.32
       : g.body + 0.2);
   let ghost = null;
