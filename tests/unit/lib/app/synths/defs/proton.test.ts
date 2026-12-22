@@ -580,6 +580,39 @@ describe('what the scope says of a PROTON', () => {
     expect(text).toContain('ASR 1 falls below zero over');
   });
 
+  it('keeps the pitch and width of an oscillator heard by its own jack', () => {
+    const own: CablePair[] = [['j.osc1', 'j.vcf1In']];
+    const keys = listed({ 'osc1.shape': 'pulse', 'porta.time': 4 }, own);
+    expect(keys).toEqual(expect.arrayContaining(['osc1.tune', 'osc1.width']));
+    expect(told('shape', {}, own)?.text).not.toContain('oscillator mix');
+  });
+
+  it('counts nothing from an ATTEN at its centre, nor FOLDS raised by an inverted ASR', () => {
+    const shut = { 'wf.mode': 'full', 'wf.folds': 0 };
+    const att: CablePair[] = [['j.att1', 'j.wfFolds']];
+    expect(told('shape', { ...shut, 'att.1': 0 }, att)?.text).toContain('Turn FOLDS up');
+    expect(told('move', { ...shut, 'att.1': 0 }, att)?.text).toContain('Nothing is modulating');
+    expect(told('shape', { ...shut, 'att.1': 3 }, att)?.text).toContain('a cable moving it');
+    const asr: CablePair[] = [['j.asr1', 'j.wfFolds']];
+    expect(told('shape', { ...shut, 'asr1.invert': true }, asr)?.text).toContain('Turn FOLDS up');
+    expect(told('shape', shut, asr)?.text).toContain('a cable moving it');
+  });
+
+  it('calls only the last VCA a drone, and says when one is shut', () => {
+    const loop: CablePair[] = [['j.vca2', 'j.extIn']];
+    const amp = told('amp', { 'ext.level': 5, 'vca2.bias': 3 }, loop)?.text;
+    expect(amp).toContain('VCA 2 is held 30% open by its BIAS');
+    expect(amp).toContain('VCA 2, which sets how much goes on from there');
+    expect(amp).not.toContain('drone');
+    const chain: CablePair[] = [['j.vca2', 'j.vca1In']];
+    expect(told('amp', { 'vca1.bias': 5 }, chain)?.text).not.toContain('drone');
+    expect(told('amp', { 'vca1.bias': 5, 'vca2.bias': 5 }, chain)?.text).toContain('drone');
+    const dead: CablePair[] = [['j.lfoBi', 'j.vca1Cv']];
+    expect(told('amp', { 'lfo1.depth': 0 }, dead)?.text).toContain('Nothing is opening VCA 1');
+    expect(told('shape', { 'lfo1.depth': 0 }, dead)?.text).toContain('reaching the output');
+    expect(listed({ 'lfo1.depth': 0 }, dead)).toContain('vca1.bias');
+  });
+
   it('with LINK on, tells a cable by the filter FLT MIX lets through', () => {
     const at = (mix: number) =>
       explain([['j.adsr1', 'j.vcf1Freq']], {
