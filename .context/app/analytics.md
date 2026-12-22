@@ -29,6 +29,11 @@ than reading them as totals.
 - **`waitlist_joined` counts what the form accepts.** A repeat join and a bot the form quietly turns away look the same to
   the page, so the waitlist's own admin page is the true count.
 
+Sunrise's own events are sent too, from its account and contact forms: signing up, logging in (`method`, `provider`) and
+out, a changed password, picture, profile (`fields_changed`, the names of the fields) or email choices (`marketing`,
+`product_updates`), and the contact, invitation and password-reset forms. They carry nothing typed. The privacy page
+lists them, so an upstream sync that adds one changes it.
+
 ## Rules
 
 - **No personal data.** A property is a synth's id, a library patch's slug, or a fixed word. The types are closed, so a new

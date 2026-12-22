@@ -22,7 +22,7 @@ import { BRAND } from '@/lib/brand';
  * are the platform's and switch on only when configured, so each says so and leaves the fact to the owner.
  *
  * **Analytics** (`f-prelaunch-site` t-399) is Google Analytics, by the owner's ruling (2026-12-05). What it is sent is
- * `components/app/analytics/events.ts` and Sunrise's page views (`lib/analytics/page-location.ts`,
+ * `components/app/analytics/events.ts`, Sunrise's account and form events (`lib/analytics/events/`) and its page views (`lib/analytics/page-location.ts`,
  * `lib/app/credential-paths.ts`): a new event or property is a change to this page too.
  *
  * **The waitlist** (`f-try-me` t-404) is read from `lib/app/waitlist-config.ts` and Sunrise's waitlist
@@ -258,10 +258,12 @@ export default function PrivacyPolicyPage() {
           Analytics to count how {BRAND.name} is used. Until you accept, nothing of it loads and
           nothing is sent. It is told which pages you open, the site and any campaign tags that
           brought you here, which synths you open and which of our library patches you load, that
-          you played a note, and that you joined the waitlist and from which page. It also collects
-          what Google Analytics collects by itself, such as your browser, your kind of device and
-          roughly where you are. If you are signed in, it is given your account&apos;s ID, which is
-          a random code.
+          you played a note, and that you joined the waitlist and from which page. It is also told
+          when you sign up, log in (and whether by email or with another service) or log out, send
+          the contact form, accept an invitation, or change your password, picture, profile (which
+          parts, never what they say) or email choices (which are on). It also collects what Google
+          Analytics collects by itself, such as your browser, your kind of device and roughly where
+          you are. If you are signed in, it is given your account&apos;s ID, which is a random code.
         </p>
         <p>
           We do not send it your name, your email address, your username, anything you type, your
@@ -269,7 +271,8 @@ export default function PrivacyPolicyPage() {
           starting <code>_ga_</code>, which tell one browser from another and last up to two years.
         </p>
         <p>
-          You can change your choice at any time from <em>Cookie Preferences</em> in the footer.
+          You can change your choice at any time from <em>Cookie Preferences</em> in the footer. If
+          you turn optional cookies off, Google Analytics stops and its cookies are deleted.
         </p>
       </LegalSection>
 
