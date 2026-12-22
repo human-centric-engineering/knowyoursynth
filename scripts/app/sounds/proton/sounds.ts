@@ -919,7 +919,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         id: 'asr2.reverse',
         try: 'Press SHIFT for the white lamp, then REV',
-        hear: 'The foam rushes in and hisses slowly away.',
+        hear: 'The foam creeps in slowly, then draws back faster than it came.',
       },
       {
         id: 'vcf1.freq',

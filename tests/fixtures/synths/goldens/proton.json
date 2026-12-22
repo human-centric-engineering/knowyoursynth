@@ -16076,6 +16076,10 @@
       "vcf.link=\"mod\"": "LINK is on, so VCF 2 follows whatever moves VCF 1 and ignores this jack.",
       "vcf.link=\"inverse\"": "LINK is on, so VCF 2 follows whatever moves VCF 1 and ignores this jack."
     },
+    "j.vca1Cv": {
+      "init": null,
+      "vca1.bias=10": "VCA 1 BIAS is fully up, which holds the VCA open and shuts this jack out."
+    },
     "j.extIn": {
       "init": "EXT LEVEL is at 0, so nothing patched here gets in.",
       "ext.level=2.5": null,
@@ -16113,13 +16117,6 @@
     "j.lfo2Bi": { "init": null, "lfo2.depth=0": "DEPTH 2 is at 0, so LFO 2 sends nothing." }
   },
   "depths": {
-    "j.vca1Cv": {
-      "init": 1,
-      "vca1.bias=2.5": 0.75,
-      "vca1.bias=5": 0.5,
-      "vca1.bias=7.5": 0.25,
-      "vca1.bias=10": 0
-    },
     "j.lfo1Trig": { "init": 0, "lfo1.oneshot=true": 1, "lfo1.retrig=true": 1 },
     "j.lfo2Trig": { "init": 0, "lfo2.oneshot=true": 1, "lfo2.retrig=true": 1 },
     "j.lfoUni": {

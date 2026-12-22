@@ -996,6 +996,24 @@ jin(
 );
 /** MOD DEPTH in octaves. The engine applies it after LINK, so the jack passes its source on whole. */
 const modOct = (v: ControlValues, n: 1 | 2): number => (num(v, `vcf${n}.modDepth`) / 10) * MOD_OCT;
+/** What a cable into VCF1 FREQ moves with LINK on: both filters, each by its own MOD DEPTH. */
+const linkedMod = (v: ControlValues): { one: number; two: number } | null =>
+  v['vcf.link'] === 'off'
+    ? null
+    : { one: modOct(v, 1), two: modOct(v, 2) * (v['vcf.link'] === 'inverse' ? -1 : 1) };
+/** The depth of VCF1 FREQ: with LINK on, that of whichever filter it moves further. */
+const freqDepth = (v: ControlValues, n: 1 | 2): number => {
+  const both = n === 1 ? linkedMod(v) : null;
+  if (!both) return modOct(v, n);
+  return both.one >= Math.abs(both.two) ? both.one : both.two;
+};
+/** With LINK on, how far VCF1 FREQ moves each filter; otherwise nothing, which leaves the usual sentence. */
+const linkedDoes = (v: ControlValues): string => {
+  const both = linkedMod(v);
+  if (!both || (!both.one && !both.two)) return '';
+  const oct = (x: number) => `${Number(Math.abs(x).toFixed(1))} octaves`;
+  return `LINK is on, so this moves both filters: a full-strength signal moves VCF 1 by as much as ${oct(both.one)} and VCF 2 by as much as ${oct(both.two)}${both.two < 0 ? ', the opposite way' : ''}.`;
+};
 const vcfJacks: [n: 1 | 2, at: [number, number][]][] = [
   [
     1,
@@ -1029,7 +1047,8 @@ for (const [n, at] of vcfJacks) {
     `ptnMod${n}`,
     `Moves the cutoff of VCF ${n}, as far as MOD DEPTH ${n} says. A cable here takes the place of LFO ${n}.${n === 1 ? ' With LINK on it moves VCF 2 as well.' : ''}`,
     {
-      depth: (v) => modOct(v, n),
+      depth: (v) => freqDepth(v, n),
+      ...(n === 1 && { does: linkedDoes }),
       check: (v) => {
         if (n === 2 && v['vcf.link'] !== 'off')
           return 'LINK is on, so VCF 2 follows whatever moves VCF 1 and ignores this jack.';
@@ -1062,7 +1081,14 @@ jin(
   'VCA1 CV',
   'amp',
   'What opens VCA 1. A cable here takes the place of ADSR 2: an LFO gives tremolo, an ASR another shape of note.',
-  { amt: (v) => 1 - num(v, 'vca1.bias') / 10 }
+  {
+    // the engine shuts the control out itself as BIAS opens the VCA, so the jack passes its source on whole
+    depth: (v) => 1 - num(v, 'vca1.bias') / 10,
+    check: (v) =>
+      num(v, 'vca1.bias') >= 10
+        ? 'VCA 1 BIAS is fully up, which holds the VCA open and shuts this jack out.'
+        : null,
+  }
 );
 jin(
   3,

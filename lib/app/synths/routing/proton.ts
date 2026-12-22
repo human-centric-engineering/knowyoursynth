@@ -348,7 +348,14 @@ export const routing: SynthRouting = {
       levels: [{ id: 'osc.mix', off: 5 }],
     },
     { id: 'c009', from: 'osc2', to: 'oscmix', signal: 'audio', levels: ['osc.mix'] },
-    { id: 'c010', from: 'oscmix', to: 'wf', signal: 'audio', breaks: 'j.wfIn' },
+    {
+      id: 'c010',
+      from: 'oscmix',
+      to: 'wf',
+      signal: 'audio',
+      breaks: 'j.wfIn',
+      breaksWhen: { id: 'wf.mode', in: ['am', 'half', 'full'] },
+    },
     { id: 'c011', from: 'wf', to: 'vcf1', signal: 'audio', breaks: 'j.vcf1In' },
     { id: 'c012', from: 'noise', to: 'vcf1', signal: 'audio', levels: ['noise.level'] },
     { id: 'c013', from: 'extin', to: 'vcf1', signal: 'audio', levels: ['ext.level'] },
@@ -414,6 +421,7 @@ export const routing: SynthRouting = {
       label: 'cutoff',
       when: { id: 'vcf.link', eq: 'mod' },
       levels: ['vcf2.modDepth'],
+      follows: 'j.vcf1Freq',
     },
     {
       id: 'c030',
@@ -423,6 +431,7 @@ export const routing: SynthRouting = {
       label: 'cutoff, inverted',
       when: { id: 'vcf.link', eq: 'inverse' },
       levels: ['vcf2.modDepth'],
+      follows: 'j.vcf1Freq',
     },
     {
       id: 'c031',

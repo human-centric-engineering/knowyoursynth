@@ -13,6 +13,9 @@ import proton from '@/lib/app/synths/defs/proton';
 import { createSynth } from '@/lib/app/synths/audio/dsp-core';
 import { explainCable } from '@/lib/app/synths/lib/explain';
 import { cablesToEngine } from '@/lib/app/synths/lib/patch';
+import { routingState } from '@/lib/app/synths/lib/routing';
+import { waveStory } from '@/lib/app/synths/lib/wavestory';
+import { routing as routing } from '@/lib/app/synths/routing/proton';
 
 const run = (set: ControlValues = {}): EngineParams =>
   proton.toEngine({ ...proton.init, ...set }, { wheel: 0, patched: {} });
@@ -349,5 +352,157 @@ describe('what a PROTON cable is said to do', () => {
     expect(explain([['j.asr1', 'j.lfo2Trig']], { 'lfo2.oneshot': true }).hear).toContain(
       'LFO 2 restarts its cycle'
     );
+  });
+});
+
+describe('PROTON inputs its switches and knobs reach', () => {
+  // flt.mix runs from -5 (VCF 1 alone) to 5 (VCF 2 alone)
+  const linked = {
+    'vcf.link': 'mod',
+    'vcf1.modDepth': 0,
+    'vcf2.modDepth': 8,
+    'vcf2.freq': 4,
+    'flt.mix': 5,
+  };
+
+  it('passes a cable into VCA1 CV on whole, as the engine shuts it out itself with BIAS', () => {
+    const cable = [{ from: 'j.adsr2', to: 'j.vca1Cv' }];
+    const [c] = cablesToEngine(proton, cable, { ...proton.init, 'vca1.bias': 5 });
+    expect(c.amt).toBe(1);
+    const said = (bias: number) => explain([['j.lfoBi', 'j.vca1Cv']], { 'vca1.bias': bias });
+    expect(said(5).warnings).toEqual([]);
+    expect(said(10).warnings.join(' ')).toContain('BIAS is fully up');
+  });
+
+  it('calls the oscillator mix into the folder or EXT IN a way forward, and the folder into itself a loop', () => {
+    expect(explain([['j.oscMix', 'j.wfIn']]).kind).toBe('Audio re-route');
+    expect(explain([['j.oscMix', 'j.wfIn']]).hear).not.toContain('feedback');
+    for (const from of ['j.oscMix', 'j.wf'])
+      expect(explain([[from, 'j.extIn']], { 'ext.level': 5 }).hear).not.toContain('feedback');
+    expect(explain([['j.wf', 'j.wfIn']]).kind).toBe('Feedback loop');
+    expect(explain([['j.vcf1', 'j.extIn']], { 'ext.level': 5 }).kind).toBe('Feedback loop');
+  });
+
+  it('judges a cable into VCF 2 by VCF 2’s knobs', () => {
+    const open = (one: number, two: number) =>
+      explain([['j.asr1', 'j.vcf2Freq']], {
+        'vcf1.freq': one,
+        'vcf2.freq': two,
+        'vcf2.modDepth': 8,
+      }).warnings.join(' ');
+    expect(open(10, 3)).not.toContain('almost fully open');
+    expect(open(3, 10)).toContain('almost fully open');
+    const res = (one: number, two: number) =>
+      explain([['j.lfoBi', 'j.vcf2Res']], { 'vcf1.reso': one, 'vcf2.reso': two }).hear;
+    expect(res(0, 8)).not.toContain('resonance knob is at 0');
+    expect(res(8, 0)).toContain('resonance knob is at 0');
+  });
+
+  it('with LINK on, says how far a cable into VCF1 FREQ moves each filter', () => {
+    const x = explain([['j.asr1', 'j.vcf1Freq']], linked);
+    expect(x.does).toContain('VCF 1 by as much as 0 octaves and VCF 2 by as much as 4 octaves');
+    expect(x.does).not.toContain('at zero');
+    expect(x.warnings).toEqual([]);
+    const inverse = explain([['j.asr1', 'j.vcf1Freq']], { ...linked, 'vcf.link': 'inverse' });
+    expect(inverse.does).toContain('the opposite way');
+  });
+
+  it('with LINK on, draws a cable in VCF1 FREQ to VCF 2 in place of LFO 1', () => {
+    const at = (set: ControlValues) =>
+      routingState(proton, routing, {
+        values: { ...proton.init, ...set },
+        cables: [{ from: 'j.asr1', to: 'j.vcf1Freq' }],
+        wheel: 0,
+      });
+    const on = at(linked);
+    expect(on.edges.c029).toBe(false);
+    expect(on.cables.map((c) => [c.toBlock, c.live])).toEqual([
+      ['vcf1', false],
+      ['vcf2', true],
+    ]);
+    expect(at({ ...linked, 'vcf.link': 'off' }).cables.map((c) => c.toBlock)).toEqual(['vcf1']);
+  });
+
+  it('draws WF IN dead, and the oscillators live, while the folder is bypassed', () => {
+    const at = (mode: string) =>
+      routingState(proton, routing, {
+        values: { ...proton.init, 'wf.mode': mode, 'wf.folds': 5 },
+        cables: [{ from: 'j.lfoBi', to: 'j.wfIn' }],
+        wheel: 0,
+      });
+    expect([at('bypass').edges.c010, at('bypass').cables[0].live]).toEqual([true, false]);
+    expect([at('full').edges.c010, at('full').cables[0].live]).toEqual([false, true]);
+  });
+});
+
+describe('what the scope says of a PROTON', () => {
+  const told = (id: string, set: ControlValues = {}, cables: CablePair[] = []) =>
+    waveStory(
+      proton,
+      { ...proton.init, ...set },
+      cables.map(([from, to]) => ({ from, to })),
+      0
+    ).stages.find((s) => s.id === id);
+
+  it('names the oscillators, their subs, the folder and the noise', () => {
+    expect(told('shape')?.text).toContain('One source is in the oscillator mix');
+    expect(told('shape')?.text).toContain('a sawtooth');
+    expect(told('shape', { 'osc1.submix': 0 })?.text).toContain('an octave below');
+    expect(told('shape', { 'wf.mode': 'full', 'wf.folds': 5 })?.text).toContain('FOLDS at 50%');
+    expect(told('shape', { 'wf.mode': 'half', 'wf.folds': 5 })?.text).toContain('half intensity');
+    expect(told('shape', { 'wf.mode': 'am', 'wf.folds': 5 })?.text).toContain('on AM');
+    expect(told('shape', { 'osc.mix': 0 })?.text).toContain('Two sources');
+  });
+
+  it('with the folder shut, tells noise alone, a ringing filter and silence apart', () => {
+    const shut = { 'wf.mode': 'full', 'wf.folds': 0 };
+    expect(told('shape', { ...shut, 'noise.level': 8 })?.text).toBe(
+      'White noise is what you hear: it has no repeating shape, so it shows as fuzz on the line.'
+    );
+    expect(told('shape', { ...shut, 'vcf1.reso': 10 })?.text).toContain('VCF 1 ringing');
+    expect(told('shape', { ...shut, 'noise.level': 3, 'vcf1.reso': 10 })?.text).toMatch(
+      /^White noise sets off what you see: VCF 1 ringing/
+    );
+    expect(told('shape', shut)?.text).toContain('Turn FOLDS up');
+    expect(told('shape', shut, [['j.osc2', 'j.vcf1In']])?.text).toContain('into VCF 1');
+  });
+
+  it('reads the filters FLT MIX lets through, and marks the cutoff of the louder', () => {
+    const two = { 'flt.mix': 5, 'vcf2.mode': 'hp', 'vcf2.freq': 4, 'vcf2.envDepth': 5 };
+    expect(told('filter', two)?.text).toMatch(/^VCF 2 is high-pass/);
+    expect(told('filter', two)?.text).not.toContain('VCF 1');
+    expect(told('filter', two)?.text).toContain('ADSR 1 moves its cutoff by 4.0 octaves up');
+    expect(told('filter', { 'flt.mix': 0 })?.text).toContain('50% of VCF 1 and 50% of VCF 2');
+    expect(told('filter', { 'vcf1.reso': 5 })?.text).toContain('Its resonance is at 50%');
+    expect(told('filter', { 'vcf1.reso': 10 })?.text).toContain('ring by itself');
+    const story = waveStory(proton, { ...proton.init, ...two }, [], 0);
+    expect(story.cutoff).toBe(path(two).vcf[1].cutoff);
+  });
+
+  it('says what opens VCA 1, and what leaves by OUT(IN)', () => {
+    expect(told('amp')?.text).toContain('ADSR 2 sets the height');
+    expect(told('amp', { 'vca1.bias': 10 })?.text).toMatch(/^VCA 1 is held 100% open/);
+    expect(told('amp', {}, [['j.asr1', 'j.vca1Cv']])?.text).toContain('ASR 1 opens and closes');
+    expect(told('amp', {}, [['j.vca2', 'j.outIn']])?.text).toContain('VCA 2 to the output');
+  });
+
+  it('says what moves the voice, through the wiring inside as well as the cables', () => {
+    expect(told('move', { 'vcf1.modDepth': 0 })?.text).toContain('Nothing is modulating');
+    const both = {
+      'flt.mix': 0,
+      'vcf1.modDepth': 5,
+      'vcf2.modDepth': 5,
+      'lfo1.depth': 10,
+      'lfo2.depth': 10,
+    };
+    expect(told('move', both)?.text).toContain('LFO 2 moves the cutoff of VCF 2');
+    expect(told('move', { ...both, 'vcf.link': 'mod' })?.text).toContain(
+      'LFO 1 moves the cutoff of VCF 1 and the cutoff of VCF 2'
+    );
+    const asr = told('move', { 'asr1.reverse': true }, [['j.asr1', 'j.wfFolds']]);
+    expect(asr?.text).toContain('ASR 1 moves FOLDS');
+    expect(asr?.text).toContain('ASR 1 is reversed');
+    expect(asr?.on.map((e) => e.key)).toContain('asr1.a');
+    expect(asr?.on.map((e) => e.key)).not.toContain('asr2.a');
   });
 });

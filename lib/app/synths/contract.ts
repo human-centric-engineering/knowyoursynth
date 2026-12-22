@@ -1639,6 +1639,16 @@ export interface RoutingEdge {
    * whatever they are (the PERfourMER's VOLUME, before its INSERT).
    */
   ownLevels?: boolean;
+  /**
+   * With `breaks`: the switch positions in which the jack is heard at all. In any other, a cable there neither breaks
+   * this edge nor carries anything (the PROTON's WF IN with its folder bypassed).
+   */
+  breaksWhen?: RoutingWhen;
+  /**
+   * An edge that stands for whatever is in a jack another edge `breaks`: a cable there replaces this edge too, and is
+   * drawn to its target as well while its `when` holds (the PROTON's LINK sends VCF1 FREQ on to VCF 2).
+   */
+  follows?: string;
 }
 
 // ─── EngineParams ────────────────────────────────────────────────────────────

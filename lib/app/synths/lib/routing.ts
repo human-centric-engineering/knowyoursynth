@@ -157,7 +157,8 @@ function sends(def: SynthDef, id: string, values: ControlValues): boolean {
 /**
  * Which blocks, edges and cables of `routing` the patch uses. A cable into a jack that breaks a normal takes the
  * normal's place, and is heard only under the normal's switches and levels, unless they are its `ownLevels`. A cable from a jack whose gain is at
- * zero carries nothing.
+ * zero carries nothing, nor does one into a jack its switches shut out (`breaksWhen`). A cable is listed once for each
+ * block it reaches: its jack's, and any that `follows` that jack.
  */
 export function routingState(
   def: SynthDef,
@@ -166,9 +167,18 @@ export function routingState(
 ): RoutingState {
   const patched = new Set(input.cables.flatMap((c) => [c.from, c.to]));
   const normalAt = new Map(routing.edges.filter((e) => e.breaks).map((e) => [e.breaks, e]));
+  // Whether jack `id` is heard at all as the switches stand (`breaksWhen`)
+  const heard = (id: string) => {
+    const w = normalAt.get(id)?.breaksWhen;
+    return !w || holds(w, input.values);
+  };
+  const taken = (id: string | undefined) => !!id && patched.has(id) && heard(id);
 
   const edgeOn = new Map(
-    routing.edges.map((e) => [e.id, enabled(def, e, input) && !(e.breaks && patched.has(e.breaks))])
+    routing.edges.map((e) => [
+      e.id,
+      enabled(def, e, input) && !taken(e.breaks) && !taken(e.follows),
+    ])
   );
   const jackBlock = jackBlocks(routing);
   const audio = new Set(routing.audioJacks);
@@ -179,10 +189,14 @@ export function routingState(
     const normal = normalAt.get(c.to);
     const signal: RoutingCableState['signal'] =
       audio.has(c.from) && audio.has(c.to) ? 'audio' : 'cv';
-    const on =
-      sends(def, c.from, input.values) &&
-      (!normal || !!normal.ownLevels || enabled(def, normal, input));
-    return [{ from: c.from, to: c.to, fromBlock, toBlock, signal, on }];
+    const carries = sends(def, c.from, input.values) && heard(c.to);
+    const on = carries && (!normal || !!normal.ownLevels || enabled(def, normal, input));
+    const cable = { from: c.from, to: c.to, fromBlock, signal };
+    // the same cable again, to each block that `follows` its jack
+    const also = routing.edges
+      .filter((e) => e.follows === c.to && (!e.when || holds(e.when, input.values)))
+      .map((e) => ({ ...cable, toBlock: e.to, on: carries && enabled(def, e, input) }));
+    return [{ ...cable, toBlock, on }, ...also];
   });
 
   // Walk forward from the blocks that make signal, then back from the output over what carries it.
@@ -441,7 +455,14 @@ export function routingProblems(def: SynthDef, routing: SynthRouting): string[] 
       else if (routing.jacks[e.breaks] !== e.to)
         problems.push(`${where}: ${e.breaks} does not feed ${e.to}`);
     }
+    if (e.breaksWhen) {
+      if (!e.breaks) problems.push(`${where}: has breaksWhen but breaks nothing`);
+      checkWhen(where, e.breaksWhen);
+    }
   }
+  for (const e of routing.edges)
+    if (e.follows && !breaker.has(e.follows))
+      problems.push(`edge ${e.id}: follows ${e.follows}, which breaks no edge`);
   for (const [id, b] of Object.entries(routing.jacks)) {
     if (!jacks[id]) problems.push(`jacks: no jack ${id}`);
     block(`jack ${id}`, b);
