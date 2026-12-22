@@ -225,7 +225,9 @@ describe('the chain from one channel to the next', () => {
         chain: { cut },
       });
     // a slow modulator opens and shuts the filter: overtones come up, the fundamental stays put
-    const slow = hidden({ osc: [{ level: 1, mix: { sine: 1 }, kbd: false, fixedNote: 0 }] });
+    const slow = hidden({
+      osc: [{ level: 1, mix: { sine: 1 }, semi: 0, kbd: false, fixedNote: 0 }],
+    });
     const at = (cut: number) => steady(render(synth([slow, dark(cut)]), held).out);
     expect(power(at(4), hz(57) * 8)).toBeGreaterThan(5 * power(at(0), hz(57) * 8));
   });
@@ -268,7 +270,7 @@ describe('each channel its own level and place', () => {
   it.each(['lfoSq', 'eoc'])('%s in one channel plays another, with no key held', (src) => {
     // `eoc` needs its own channel's envelope to run: channel 1 is struck once and let go
     const p = synth([voice(level(0)), voice()]);
-    const cables = [{ src, dst: 'gate2', amt: 1, sp: 0, dp: 1 }];
+    const cables = [{ src, dst: 'gate2', amt: 1, add: false, sp: 0, dp: 1 }];
     const events = src === 'eoc' ? [on(0, 57), off(20, 57)] : [];
     const loud = (q: EngineParams) =>
       rms(render(q, { len: ms(1500), stereo: true, events }).out.subarray(ms(60)));
