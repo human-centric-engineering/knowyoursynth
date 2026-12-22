@@ -58,7 +58,12 @@
 /** Extra `script-src` origins. Empty = platform default (`'self'` plus the per-request nonce). */
 export const appScriptSrc: string[] = [];
 /** Extra `connect-src` origins. Empty = platform default (`'self'` only in production). */
-export const appConnectSrc: string[] = [];
+//
+// Know Your Synth: Google Analytics' second collection host, which it uses when Google signals is on for the property
+// (`f-prelaunch-site` t-399). Sunrise allows the script and `*.google-analytics.com` itself. Only with a measurement ID.
+export const appConnectSrc: string[] = process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID
+  ? ['https://analytics.google.com', 'https://*.analytics.google.com']
+  : [];
 /** Extra `media-src` origins. Empty = platform default (`'self'` and `blob:`). */
 export const appMediaSrc: string[] = [];
 

@@ -29,7 +29,7 @@ export const NEXT_SYNTH_FIELD = 'nextSynth';
 export const OWNED_SYNTHS_FIELD = 'ownedSynths';
 
 export const waitlistConfig: WaitlistConfig | null = {
-  consentVersion: '8 December 2026',
+  consentVersion: '22 December 2026',
   fields: [
     {
       key: NEXT_SYNTH_FIELD,

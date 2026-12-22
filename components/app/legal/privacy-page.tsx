@@ -18,8 +18,12 @@ import { BRAND } from '@/lib/brand';
  * embedding provider receives `search_databank`'s query when the meaning layer is set up (`lib/app/bank/knowledge.ts`,
  * OpenAI in `.context/app/tutor.md`'s setup); Resend sends email (`lib/email/client.ts`); the five embed players load
  * only when a video is pressed (`lib/app/csp.ts`, `components/app/links/link-card.tsx`), and the pictures before them
- * come from the providers' image hosts (`safeThumbnailUrl`, `lib/app/links/providers.ts`). Google sign-in, Sentry and
- * analytics are the platform's and switch on only when configured, so each says so and leaves the fact to the owner.
+ * come from the providers' image hosts (`safeThumbnailUrl`, `lib/app/links/providers.ts`). Google sign-in and Sentry
+ * are the platform's and switch on only when configured, so each says so and leaves the fact to the owner.
+ *
+ * **Analytics** (`f-prelaunch-site` t-399) is Google Analytics, by the owner's ruling (2026-12-05). What it is sent is
+ * `components/app/analytics/events.ts` and Sunrise's page views (`lib/analytics/page-location.ts`,
+ * `lib/app/credential-paths.ts`): a new event or property is a change to this page too.
  *
  * **The waitlist** (`f-try-me` t-404) is read from `lib/app/waitlist-config.ts` and Sunrise's waitlist
  * (`.context/waitlist/overview.md`): the two questions, the attribution kept with an entry, the retention defaults, the
@@ -32,7 +36,7 @@ import { BRAND } from '@/lib/brand';
  * The policy's version. `lib/app/waitlist-config.ts` names it as the waitlist's `consentVersion`, so each entry
  * records the policy it joined under: change the two together (`tests/unit/lib/app/waitlist-config.test.ts`).
  */
-export const PRIVACY_UPDATED = '8 December 2026';
+export const PRIVACY_UPDATED = '22 December 2026';
 
 const description = `What ${BRAND.name} keeps about you, what is public, who else handles it, and how to download or delete it.`;
 
@@ -250,8 +254,19 @@ export default function PrivacyPolicyPage() {
           Your MIDI devices are used only by the page in your browser.
         </p>
         <p>
-          <strong>Optional.</strong> If you accept optional cookies, we count how {BRAND.name} is
-          used with <OwnerField>analytics provider, or that none is used</OwnerField>.
+          <strong>Optional: Google Analytics.</strong> If you accept optional cookies, we use Google
+          Analytics to count how {BRAND.name} is used. Until you accept, nothing of it loads and
+          nothing is sent. It is told which pages you open, the site and any campaign tags that
+          brought you here, which synths you open and which of our library patches you load, that
+          you played a note, and that you joined the waitlist and from which page. It also collects
+          what Google Analytics collects by itself, such as your browser, your kind of device and
+          roughly where you are. If you are signed in, it is given your account&apos;s ID, which is
+          a random code.
+        </p>
+        <p>
+          We do not send it your name, your email address, your username, anything you type, your
+          own patches or the code in a share link. It sets two cookies, <code>_ga</code> and one
+          starting <code>_ga_</code>, which tell one browser from another and last up to two years.
         </p>
         <p>
           You can change your choice at any time from <em>Cookie Preferences</em> in the footer.
@@ -289,13 +304,15 @@ export default function PrivacyPolicyPage() {
             recording when you press play, as <a href="#videos">above</a>.
           </li>
           <li>
+            <strong>Google Analytics</strong> counts how the site is used, if you accept optional
+            cookies, as above.
+          </li>
+          <li>
             <strong>Google</strong>, if you choose to sign in with it.{' '}
             <OwnerField>whether Google sign-in is offered</OwnerField>
           </li>
           <li>
-            <OwnerField>
-              error reporting (Sentry) and analytics providers, if either is switched on
-            </OwnerField>
+            <OwnerField>error reporting (Sentry), if it is switched on</OwnerField>
           </li>
         </ul>
         <p>

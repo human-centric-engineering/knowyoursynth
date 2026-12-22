@@ -49,6 +49,7 @@ import { INK, PAPER } from '@/components/app/panel/parts';
 import { faceRoles } from '@/components/app/synth/face-roles';
 import { createPortal } from 'react-dom';
 import { useRouter } from 'next/navigation';
+import { useSynthEvents } from '@/components/app/analytics/use-synth-events';
 import { apiClient } from '@/lib/api/client';
 import { useSession } from '@/lib/auth/client';
 import type { PublicSound, UserSoundDetail } from '@/lib/app/sounds/data';
@@ -548,6 +549,8 @@ function Synth({
 }: SynthPageProps & { baseDef: AppSynthDef }) {
   const router = useRouter();
   const synthId = baseDef.id;
+  // What the preview counts, with consent (`f-prelaunch-site` t-399).
+  const { patchLoaded, notePlayed } = useSynthEvents(synthId);
   // The Default patch (`f-default-patch`) is listed first, ahead of the catalogue's sounds, so a synth with nothing on
   // its panel yet starts from it. It is no catalogue row: what reads or writes a library sound through the API leaves it out.
   const defaultSound = useMemo(() => defaultPatchSound(baseDef), [baseDef]);
@@ -786,6 +789,7 @@ function Synth({
     if (p) {
       glide(() => freshSession(synthDef, p));
       arrivedOnPatch.current = chosenSound(synthDef, p);
+      patchLoaded(p.id);
     }
     const url = new URL(window.location.href);
     url.searchParams.delete('sound');
@@ -1427,6 +1431,7 @@ function Synth({
         return;
       }
       void ensureAudio();
+      notePlayed();
       if (noteToSeq.current(n, v)) {
         seqTook.current.set(n, (seqTook.current.get(n) ?? 0) + 1);
         setSounding(true);
@@ -1448,7 +1453,7 @@ function Synth({
       engine.send({ type: 'noteOn', n, v });
       setSounding(true);
     },
-    [engine, ensureAudio, hold, isLoading, setSounding, takeSplit]
+    [engine, ensureAudio, hold, isLoading, notePlayed, setSounding, takeSplit]
   );
   // Hold keeps only the notes started under it: one already sounding when Hold went on still stops when released.
   const noteOff = useCallback(
@@ -2498,8 +2503,10 @@ function Synth({
     setSibling(null);
     glide(() => ({ presetId: id, step: null, soundId: null, ...presetState(synthDef, p) }));
     // Restore, or the same sound picked again, is not another patch: the drums, Count-in and effects stay as set.
-    if (id !== sess.presetId || sess.soundId || designed || sibling || sharedPanel)
+    if (id !== sess.presetId || sess.soundId || designed || sibling || sharedPanel) {
       choosePatch(chosenSound(synthDef, p));
+      patchLoaded(p.id);
+    }
     // Counted in as it starts again on the new patch (t-278).
     if (playing) void playRiff();
   };
