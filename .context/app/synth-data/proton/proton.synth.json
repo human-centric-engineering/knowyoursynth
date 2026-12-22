@@ -1,0 +1,5624 @@
+{
+  "schema_version": "0.13.0",
+  "device": {
+    "id": "behringer-proton",
+    "manufacturer": "Behringer (Music Tribe)",
+    "model": "PROTON",
+    "category": "Analogue paraphonic semi-modular desktop/Eurorack synthesiser with 64-point patchbay",
+    "related_devices_note": "Sister of the Behringer Neutron (model behringer-neutron). Differences: two filters, two VCAs, two LFOs, wavefolder in place of the Neutron's overdrive and delay, two extra looping ASRs; ADSR roles swapped (Proton ADSR 1 = filters, ADSR 2 = VCAs; Neutron ENV 1 = VCA, ENV 2 = filter); oscillator range SysEx order reversed (Proton 0 = 8', Neutron 0 = 32'); default MIDI note floor C0 (Proton) vs 24 (Neutron); blend default switched (Proton) vs blended (Neutron).",
+    "based_on": "Behringer original; extends the Neutron concept (two VCOs, wavefolder-style shaping, dual filters, paraphony) with a wavefolder, two ADSRs plus two looping ASRs, two LFOs and utilities. Has a 'Neutron' ASR retrigger mode.",
+    "sources": [
+      {
+        "id": "manual",
+        "title": "behringer PROTON Analog Paraphonic Semi Modular Synthesizer User Manual (Manuals+ transcription)",
+        "kind": "user_manual",
+        "file": "Behringer_Proton_Synthesizer_Manual.pdf",
+        "pages": 29,
+        "note": "Web transcription published 9 May 2025 of Behringer's manual. Panel graphic, waveform figures, extra panel function tables, SysEx parameter list and DIP switch chart read from images."
+      },
+      {
+        "id": "behringer",
+        "title": "Behringer PROTON product page (0718-AAO)",
+        "kind": "other",
+        "url": "https://www.behringer.com/products/0718-AAO",
+        "note": "80 HP, 800 mA +12 V Eurorack draw, I/O connectors, SynthTribe v3.2.4, 5-45 C."
+      },
+      {
+        "id": "release_notes",
+        "title": "Release Notes BE 0718-AAO PROTON v1.0.3 (2025-06-02)",
+        "kind": "other",
+        "url": "https://cdn.mediavalet.com/aunsw/musictribe/QXO_7Qo1jUmNXXhGOM9tWw/k4tZHW72Rk-yqIXMEL91BQ/Original/Release-Notes_BE_0718-AAO_PROTON_v1.0.3_2025-06-02_Rev.0.pdf",
+        "note": "Firmware 1.0.3 changes."
+      },
+      {
+        "id": "thomann",
+        "title": "Thomann: Behringer Proton",
+        "kind": "other",
+        "url": "https://www.thomann.co.uk/behringer_proton.htm",
+        "note": "Dimensions, weight, availability date."
+      },
+      {
+        "id": "synthanatomy",
+        "title": "Synth Anatomy: Behringer Proton firmware 1.0.3",
+        "kind": "other",
+        "url": "https://synthanatomy.com/?p=63530",
+        "note": "Announcement and release timeline, launch price."
+      }
+    ],
+    "firmware_history": [
+      {
+        "version": "1.0.3",
+        "date": "2025-06-02",
+        "note": "Improved noise generation (more consistent spectrum, fewer artefacts); minor stability optimisations. Earlier versions not published.",
+        "confidence": "stated"
+      }
+    ],
+    "launch": {
+      "announced": "2022-03-01 (as Neutron successor)",
+      "preorder": "2024-07-18",
+      "available": "2024-08",
+      "price_usd": 399.99,
+      "price_eur": 399,
+      "confidence": "stated"
+    }
+  },
+  "architecture": {
+    "synthesis": "subtractive",
+    "synthesis_note": "Two VCOs with continuously blendable shapes and sub-oscillators, wavefolder, two multimode VCFs in a blendable parallel arrangement, two VCAs.",
+    "signal_path": "analogue",
+    "signal_path_note": "Analogue audio path; digital MIDI, LFO control logic, second-panel settings and auto-calibration.",
+    "voices": 1,
+    "polyphony_mode": "monophonic or paraphonic (2 notes, one per VCO, shared filters and VCAs)",
+    "poly_chain_max_units": null,
+    "poly_chain_note": "Poly chain via MIDI THRU: each unit passes unhandled notes on; units in para mode take two notes each. No maximum stated.",
+    "patch_memory": false,
+    "patch_memory_note": "No patch memory: panel controls are the sound. Second-panel and SynthTribe settings are retained (factory restore resets them).",
+    "semi_modular": true,
+    "panel_counts": {
+      "knobs": 45,
+      "buttons": 21,
+      "encoder": 1,
+      "patch_points": 64,
+      "patch_in": 40,
+      "patch_out": 24
+    },
+    "panel_counts_note": "Counted from the panel graphic: 45 knobs + 21 buttons + 1 encoder = 67 front controls; the manual claims 68 (the rear phones level would make 68). Rear also has a power switch and 4 MIDI DIP switches.",
+    "summary": "Default flow: VCO 1 and 2 (each with sub-osc) -> OSC MIX -> wavefolder -> both VCFs (with noise and external input) -> FLT MIX -> VCA 1 -> main and phones; VCF 2 also -> VCA 2 (patch out only). ADSR 1 sweeps both filters, ADSR 2 opens both VCAs, LFO 1 and 2 modulate VCF 1 and 2. Every link listed as overridden by an In jack breaks when patched."
+  },
+  "modules": [
+    {
+      "id": "midi",
+      "type": "midi_to_cv",
+      "name": "MIDI / note handling",
+      "panel_section": "levels / rear",
+      "description": "5-pin DIN (front) and USB MIDI in; assigns notes to one or both VCOs (mono or paraphonic) with selectable note priorities, key split and poly chaining; MIDI THRU on the rear.",
+      "inputs": ["midi.din", "midi.usb"],
+      "outputs": [
+        "midi.pitch1",
+        "midi.pitch2",
+        "midi.gate",
+        "midi.velocity",
+        "midi.modwheel",
+        "midi.aftertouch",
+        "midi.clock",
+        "midi.thru"
+      ]
+    },
+    {
+      "id": "porta",
+      "type": "slew_limiter",
+      "name": "Portamento",
+      "panel_section": "utils",
+      "description": "Glide between legato MIDI notes (hold the first note while playing the second); MIDI only.",
+      "inputs": ["porta.in1", "porta.in2"],
+      "outputs": ["porta.out1", "porta.out2"]
+    },
+    {
+      "id": "osccv",
+      "type": "mult",
+      "name": "OSC 1+2 CV input",
+      "panel_section": "in patchbay",
+      "description": "Shared pitch CV feeding both VCOs.",
+      "inputs": ["osccv.in"],
+      "outputs": ["osccv.out"]
+    },
+    {
+      "id": "osc1",
+      "type": "oscillator",
+      "name": "VCO 1",
+      "panel_section": "osc 1/2",
+      "description": "Analogue VCO, 0.7 Hz-50 kHz, 8'/16'/32' or free (10-octave) range, tune +/-13 semitones; SHAPE sweeps tone mod, square/pulse, saw, triangle, sine (switched or blended); WIDTH 10-90% on square and tone mod; sub-oscillator one octave down (square, saw, triangle or sine) mixed by SUB MIX.",
+      "properties": {
+        "waveforms": ["tone mod", "square/pulse", "sawtooth", "triangle", "sine"],
+        "sub_waveforms": ["square", "sawtooth", "triangle", "sine"],
+        "range_hz": [0.7, 50000]
+      },
+      "inputs": ["osc1.pitch_cv", "osc1.cv_in", "osc1.pw_cv", "osc1.shape_cv"],
+      "outputs": ["osc1.out", "osc1.sub"]
+    },
+    {
+      "id": "osc2",
+      "type": "oscillator",
+      "name": "VCO 2",
+      "panel_section": "osc 1/2",
+      "description": "Analogue VCO, 0.7 Hz-50 kHz, 8'/16'/32' or free (10-octave) range, tune +/-13 semitones; SHAPE sweeps tone mod, square/pulse, saw, triangle, sine (switched or blended); WIDTH 10-90% on square and tone mod; sub-oscillator one octave down (square, saw, triangle or sine) mixed by SUB MIX. Hard sync to VCO 1.",
+      "properties": {
+        "waveforms": ["tone mod", "square/pulse", "sawtooth", "triangle", "sine"],
+        "sub_waveforms": ["square", "sawtooth", "triangle", "sine"],
+        "range_hz": [0.7, 50000]
+      },
+      "inputs": ["osc2.pitch_cv", "osc2.cv_in", "osc2.pw_cv", "osc2.shape_cv", "osc2.sync_in"],
+      "outputs": ["osc2.out", "osc2.sub"]
+    },
+    {
+      "id": "oscmix",
+      "type": "mixer",
+      "name": "OSC MIX",
+      "panel_section": "osc 1/2",
+      "description": "Crossfade between VCO 1 and VCO 2.",
+      "inputs": ["oscmix.in1", "oscmix.in2"],
+      "outputs": ["oscmix.out"]
+    },
+    {
+      "id": "wf",
+      "type": "effects",
+      "name": "Wavefolder",
+      "panel_section": "wave",
+      "description": "Wavefolder with FOLDS and SYM and four modes: AM (FOLDS = level, SYM inactive), 1/2 (both at half intensity), 1 (full intensity), BP (bypass). FOLDS fully anticlockwise silences the input in every mode except BP.",
+      "properties": {
+        "subtype": "wavefolder",
+        "modes": ["AM", "1/2", "1", "BP"]
+      },
+      "inputs": ["wf.in", "wf.folds_cv", "wf.sym_cv"],
+      "outputs": ["wf.out"]
+    },
+    {
+      "id": "noise",
+      "type": "noise",
+      "name": "Noise",
+      "panel_section": "filter 1/2",
+      "description": "White noise into both filters, up to the level of the oscillator mix.",
+      "properties": {
+        "colour": "white"
+      },
+      "inputs": [],
+      "outputs": ["noise.out"]
+    },
+    {
+      "id": "extin",
+      "type": "external_input",
+      "name": "External input",
+      "panel_section": "levels / rear",
+      "description": "External audio (rear 6.35 mm or patchbay EXT IN) with EXT LEVEL and soft clipping, into both VCFs.",
+      "inputs": ["extin.in"],
+      "outputs": ["extin.out"]
+    },
+    {
+      "id": "vcf1",
+      "type": "filter",
+      "name": "VCF 1",
+      "panel_section": "filter 1/2",
+      "description": "12 dB/oct state-variable filter: low, band or high pass; 10 Hz-15 kHz; self-oscillating; optional resonance softening; key tracking; LFO (or patched CV) and ADSR 1 modulation plus a MIDI second modulation source.",
+      "properties": {
+        "modes": ["lowpass", "bandpass", "highpass"],
+        "slope_db_oct": 12,
+        "range_hz": [10, 15000],
+        "self_oscillation": true
+      },
+      "inputs": ["vcf1.in", "vcf1.mod_in", "vcf1.res_cv", "vcf1.cutoff_cv"],
+      "outputs": ["vcf1.out"]
+    },
+    {
+      "id": "vcf2",
+      "type": "filter",
+      "name": "VCF 2",
+      "panel_section": "filter 1/2",
+      "description": "12 dB/oct state-variable filter: low, band or high pass; 10 Hz-15 kHz; self-oscillating; optional resonance softening; key tracking; LFO (or patched CV) and ADSR 1 modulation plus a MIDI second modulation source.",
+      "properties": {
+        "modes": ["lowpass", "bandpass", "highpass"],
+        "slope_db_oct": 12,
+        "range_hz": [10, 15000],
+        "self_oscillation": true
+      },
+      "inputs": ["vcf2.in", "vcf2.mod_in", "vcf2.res_cv", "vcf2.cutoff_cv"],
+      "outputs": ["vcf2.out"]
+    },
+    {
+      "id": "fltmix",
+      "type": "mixer",
+      "name": "FLT MIX",
+      "panel_section": "filter 1/2",
+      "description": "Crossfade between VCF 1 and VCF 2 into VCA 1.",
+      "inputs": ["fltmix.in1", "fltmix.in2"],
+      "outputs": ["fltmix.out"]
+    },
+    {
+      "id": "vca1",
+      "type": "vca",
+      "name": "VCA 1",
+      "panel_section": "vca 1/2",
+      "description": "VCA with BIAS (opens the VCA regardless of the CV). Normally fed by FLT MIX and controlled by ADSR 2. Feeds the main and phones outputs.",
+      "inputs": ["vca1.in", "vca1.cv"],
+      "outputs": ["vca1.out"]
+    },
+    {
+      "id": "vca2",
+      "type": "vca",
+      "name": "VCA 2",
+      "panel_section": "vca 1/2",
+      "description": "VCA with BIAS (opens the VCA regardless of the CV). Normally fed by VCF 2 and controlled by ADSR 2. Patchbay output only.",
+      "inputs": ["vca2.in", "vca2.cv"],
+      "outputs": ["vca2.out"]
+    },
+    {
+      "id": "out",
+      "type": "output",
+      "name": "Main and headphone outputs",
+      "panel_section": "levels / rear",
+      "description": "VCA 1 (or the OUT (IN) jack) to the rear line output via MAIN VOL and to the headphones via the rear phones level.",
+      "inputs": ["out.in"],
+      "outputs": ["out.main", "out.phones"]
+    },
+    {
+      "id": "adsr1",
+      "type": "envelope",
+      "name": "ADSR 1",
+      "panel_section": "env 1/2",
+      "description": "ADSR; attack 0.3 ms-7 s (42 s slow), decay 2.4 ms-20 s (1 min 56 s slow), release 1.5 ms-24 s (2 min slow). Normally modulates both VCFs.",
+      "properties": {
+        "stages": "ADSR"
+      },
+      "inputs": ["adsr1.gate"],
+      "outputs": ["adsr1.out"]
+    },
+    {
+      "id": "adsr2",
+      "type": "envelope",
+      "name": "ADSR 2",
+      "panel_section": "env 1/2",
+      "description": "ADSR; attack 0.3 ms-7 s (42 s slow), decay 2.4 ms-20 s (1 min 56 s slow), release 1.5 ms-24 s (2 min slow). Normally controls both VCAs.",
+      "properties": {
+        "stages": "ADSR"
+      },
+      "inputs": ["adsr2.gate"],
+      "outputs": ["adsr2.out"]
+    },
+    {
+      "id": "asr1",
+      "type": "envelope",
+      "name": "ASR 1",
+      "panel_section": "asr env 1/2",
+      "description": "Attack 0-8 s, release 0-31 s; options loop, bounce, sustain, invert (0 to -10 V), reverse and retrigger in any combination; output 0-10 V.",
+      "properties": {
+        "stages": "AR / ASR",
+        "output_v": [0, 10]
+      },
+      "inputs": ["asr1.gate"],
+      "outputs": ["asr1.out"]
+    },
+    {
+      "id": "asr2",
+      "type": "envelope",
+      "name": "ASR 2",
+      "panel_section": "asr env 1/2",
+      "description": "Attack 0-8 s, release 0-31 s; options loop, bounce, sustain, invert (0 to -10 V), reverse and retrigger in any combination; output 0-10 V.",
+      "properties": {
+        "stages": "AR / ASR",
+        "output_v": [0, 10]
+      },
+      "inputs": ["asr2.gate"],
+      "outputs": ["asr2.out"]
+    },
+    {
+      "id": "lfo1",
+      "type": "lfo",
+      "name": "LFO 1",
+      "panel_section": "lfo 1/2",
+      "description": "0.01-200 Hz; sine, triangle, sawtooth, square, ramp (switched or blended); depth; 1-shot, key retrigger, MIDI clock sync, key tracking; unipolar (0-5 V) and bipolar (+/-5 V) outputs.",
+      "properties": {
+        "range_hz": [0.01, 200],
+        "waveforms": ["sine", "triangle", "sawtooth", "square", "ramp"]
+      },
+      "inputs": ["lfo1.trig", "lfo1.rate_cv", "lfo1.shape_cv", "lfo1.clock"],
+      "outputs": ["lfo1.uni", "lfo1.bi"]
+    },
+    {
+      "id": "lfo2",
+      "type": "lfo",
+      "name": "LFO 2",
+      "panel_section": "lfo 1/2",
+      "description": "0.01-200 Hz; sine, triangle, sawtooth, square, ramp (switched or blended); depth; 1-shot, key retrigger, MIDI clock sync, key tracking; unipolar (0-5 V) and bipolar (+/-5 V) outputs.",
+      "properties": {
+        "range_hz": [0.01, 200],
+        "waveforms": ["sine", "triangle", "sawtooth", "square", "ramp"]
+      },
+      "inputs": ["lfo2.trig", "lfo2.rate_cv", "lfo2.shape_cv", "lfo2.clock"],
+      "outputs": ["lfo2.uni", "lfo2.bi"]
+    },
+    {
+      "id": "att1",
+      "type": "attenuator",
+      "name": "Attenuverter 1",
+      "panel_section": "utils",
+      "description": "Centre = no output, clockwise = unaltered, anticlockwise = inverted. Normalled input: ADSR 1.",
+      "inputs": ["att1.in"],
+      "outputs": ["att1.out"]
+    },
+    {
+      "id": "att2",
+      "type": "attenuator",
+      "name": "Attenuverter 2",
+      "panel_section": "utils",
+      "description": "Centre = no output, clockwise = unaltered, anticlockwise = inverted. Normalled input: LFO 1 bipolar.",
+      "inputs": ["att2.in"],
+      "outputs": ["att2.out"]
+    },
+    {
+      "id": "cvmix",
+      "type": "mixer",
+      "name": "CV MIX",
+      "panel_section": "utils",
+      "description": "Crossfade between two CVs; normalled to LFO 1 and LFO 2 (bipolar).",
+      "inputs": ["cvmix.in1", "cvmix.in2"],
+      "outputs": ["cvmix.out"]
+    },
+    {
+      "id": "sum",
+      "type": "mixer",
+      "name": "Sum",
+      "panel_section": "utils (patch only)",
+      "description": "Sums SUM A and SUM B; with nothing patched outputs a mix of the two sub-oscillators.",
+      "inputs": ["sum.a", "sum.b"],
+      "outputs": ["sum.out"]
+    },
+    {
+      "id": "mult",
+      "type": "mult",
+      "name": "Multiple",
+      "panel_section": "patchbay",
+      "description": "MULT IN split to MULT 1 and MULT 2; with nothing patched the multiples can be assigned in SynthTribe.",
+      "inputs": ["mult.in"],
+      "outputs": ["mult.out1", "mult.out2"]
+    },
+    {
+      "id": "asgin",
+      "type": "modulation_bus",
+      "name": "Assign In",
+      "panel_section": "patchbay",
+      "description": "Assignable CV input to none (default), VCO 1, VCO 2, both, VCF 1, VCF 2 or both, with depth 0-100%.",
+      "inputs": ["asgin.in"],
+      "outputs": ["asgin.out"]
+    },
+    {
+      "id": "asgout",
+      "type": "modulation_bus",
+      "name": "Assign Out",
+      "panel_section": "patchbay",
+      "description": "Assignable CV output: VCO 1 CV, VCO 2 CV, velocity, mod wheel or aftertouch.",
+      "inputs": ["asgout.in1", "asgout.in2", "asgout.vel", "asgout.mw", "asgout.at"],
+      "outputs": ["asgout.out"]
+    }
+  ],
+  "parameters": [
+    {
+      "id": "osc1.tune",
+      "module": "osc1",
+      "label": "TUNE 1",
+      "kind": "continuous",
+      "manual_ref": "Oscillators: Tuning",
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "unnumbered; centre detent position"
+      },
+      "physical": {
+        "min": -13,
+        "max": 13,
+        "unit": "semitones"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Pitch offset."
+    },
+    {
+      "id": "osc1.range",
+      "module": "osc1",
+      "label": "RANGE",
+      "kind": "enum",
+      "manual_ref": "Oscillators: Range",
+      "values": [
+        {
+          "value": "8",
+          "label": "8'"
+        },
+        {
+          "value": "16",
+          "label": "16'"
+        },
+        {
+          "value": "32",
+          "label": "32'"
+        },
+        {
+          "value": "free",
+          "label": "Free",
+          "meaning": "10-octave mode, all LEDs off"
+        }
+      ],
+      "default": "32",
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "steps through ranges"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x4A"
+        }
+      ],
+      "function": "Footage; steps 8' -> 16' -> 32'; all LEDs off = free (10-octave, full note range)."
+    },
+    {
+      "id": "osc1.shape",
+      "module": "osc1",
+      "label": "SHAPE 1",
+      "kind": "continuous",
+      "manual_ref": "Oscillators: Shape",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Selects (switched) or morphs between (blended) tone mod, square/pulse, sawtooth, triangle and sine.",
+      "note": "Order from the panel LEDs (top to bottom): tone mod, pulse, saw, triangle, sine."
+    },
+    {
+      "id": "osc1.width",
+      "module": "osc1",
+      "label": "WIDTH 1",
+      "kind": "continuous",
+      "manual_ref": "Oscillators: Width",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered; 0-10 used as a relative scale"
+      },
+      "physical": {
+        "min": 10,
+        "max": 90,
+        "unit": "% duty"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Pulse width of square and tone mod."
+    },
+    {
+      "id": "osc1.submix",
+      "module": "osc1",
+      "label": "SUB MIX 1",
+      "kind": "continuous",
+      "manual_ref": "Sub-Oscillators",
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "unnumbered; centre detent position"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Balance main oscillator (clockwise) and sub (anticlockwise); equal at centre."
+    },
+    {
+      "id": "osc1.sub_wave",
+      "module": "osc1",
+      "label": "sub-oscillator waveform",
+      "kind": "enum",
+      "manual_ref": "Sub-Oscillators",
+      "values": [
+        {
+          "value": "square",
+          "label": "Square/pulse"
+        },
+        {
+          "value": "saw",
+          "label": "Sawtooth"
+        },
+        {
+          "value": "triangle",
+          "label": "Triangle"
+        },
+        {
+          "value": "sine",
+          "label": "Sine"
+        }
+      ],
+      "default": "square",
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "second panel: hold RANGE 1 2 s, turn LFO encoder"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x49"
+        }
+      ],
+      "function": "Sub-oscillator shape, one octave below.",
+      "note": "The SysEx list has a single 'Sub Osc shape' entry (0x49) although the panel sets each oscillator separately."
+    },
+    {
+      "id": "osc1.blend",
+      "module": "osc1",
+      "label": "waveform blend",
+      "kind": "enum",
+      "manual_ref": "Oscillators: Shape",
+      "values": [
+        {
+          "value": "switched",
+          "label": "Switched"
+        },
+        {
+          "value": "blended",
+          "label": "Blended"
+        }
+      ],
+      "default": "switched",
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "second panel: hold RANGE 1 2 s, press PARA"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x51"
+        }
+      ],
+      "function": "SHAPE switches between waves or blends adjacent waves.",
+      "note": "Default switched (SysEx default 1 = switched). The Neutron defaults to blended."
+    },
+    {
+      "id": "osc1.tune_enable",
+      "module": "osc1",
+      "label": "tuning control enable",
+      "kind": "boolean",
+      "manual_ref": "Extra Panel Functions",
+      "default": true,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "second panel: hold RANGE 1 2 s, press OSC SYNC"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x52"
+        }
+      ],
+      "function": "Disables the TUNE knob."
+    },
+    {
+      "id": "osc1.fm_linear",
+      "module": "osc1",
+      "label": "linear FM input",
+      "kind": "boolean",
+      "manual_ref": "Extra Panel Functions",
+      "default": false,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "second panel: hold RANGE 1 2 s, press WAVE MODE (linear) or F/S (exponential)"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x50"
+        }
+      ],
+      "function": "Pitch CV input becomes linear (WAVE MODE) or exponential (F/S)."
+    },
+    {
+      "id": "osc1.midi_enable",
+      "module": "osc1",
+      "label": "MIDI control",
+      "kind": "boolean",
+      "manual_ref": "Extra Panel Functions",
+      "default": true,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "second panel: hold RANGE 1 2 s, press ENV RETRIG"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x54"
+        }
+      ],
+      "function": "Disables MIDI pitch control of this oscillator."
+    },
+    {
+      "id": "osc1.cv_mod_enable",
+      "module": "osc1",
+      "label": "CV modulation",
+      "kind": "boolean",
+      "manual_ref": "SysEx",
+      "default": true,
+      "memory": "global",
+      "access": [
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x53"
+        }
+      ],
+      "function": "Enables or disables CV modulation of the oscillator.",
+      "confidence": "inferred",
+      "note": "SysEx table only; effect not described."
+    },
+    {
+      "id": "osc1.mute",
+      "module": "osc1",
+      "label": "oscillator mute",
+      "kind": "boolean",
+      "manual_ref": "SysEx",
+      "default": false,
+      "memory": "global",
+      "access": [
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x4B"
+        }
+      ],
+      "function": "Mutes the main oscillator."
+    },
+    {
+      "id": "osc1.sub_mute",
+      "module": "osc1",
+      "label": "sub-oscillator mute",
+      "kind": "boolean",
+      "manual_ref": "SysEx",
+      "default": false,
+      "memory": "global",
+      "access": [
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x4C"
+        }
+      ],
+      "function": "Mutes the sub-oscillator."
+    },
+    {
+      "id": "osc1.glide_range",
+      "module": "porta",
+      "label": "Osc 1 portamento range",
+      "kind": "integer",
+      "manual_ref": "SysEx",
+      "range": {
+        "min": 0,
+        "max": 18
+      },
+      "memory": "global",
+      "access": [
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x55"
+        }
+      ],
+      "function": "Glide range setting (0-18).",
+      "confidence": "speculative",
+      "note": "Description garbled: '0 = 12 semitone glide; 18 = greater than 12 semitone glide; 0C = no glide', default 0C."
+    },
+    {
+      "id": "osc2.tune",
+      "module": "osc2",
+      "label": "TUNE 2",
+      "kind": "continuous",
+      "manual_ref": "Oscillators: Tuning",
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "unnumbered; centre detent position"
+      },
+      "physical": {
+        "min": -13,
+        "max": 13,
+        "unit": "semitones"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Pitch offset."
+    },
+    {
+      "id": "osc2.range",
+      "module": "osc2",
+      "label": "RANGE",
+      "kind": "enum",
+      "manual_ref": "Oscillators: Range",
+      "values": [
+        {
+          "value": "8",
+          "label": "8'"
+        },
+        {
+          "value": "16",
+          "label": "16'"
+        },
+        {
+          "value": "32",
+          "label": "32'"
+        },
+        {
+          "value": "free",
+          "label": "Free",
+          "meaning": "10-octave mode, all LEDs off"
+        }
+      ],
+      "default": "32",
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "steps through ranges"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x56"
+        }
+      ],
+      "function": "Footage; steps 8' -> 16' -> 32'; all LEDs off = free (10-octave, full note range)."
+    },
+    {
+      "id": "osc2.shape",
+      "module": "osc2",
+      "label": "SHAPE 2",
+      "kind": "continuous",
+      "manual_ref": "Oscillators: Shape",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Selects (switched) or morphs between (blended) tone mod, square/pulse, sawtooth, triangle and sine.",
+      "note": "Order from the panel LEDs (top to bottom): tone mod, pulse, saw, triangle, sine."
+    },
+    {
+      "id": "osc2.width",
+      "module": "osc2",
+      "label": "WIDTH 2",
+      "kind": "continuous",
+      "manual_ref": "Oscillators: Width",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered; 0-10 used as a relative scale"
+      },
+      "physical": {
+        "min": 10,
+        "max": 90,
+        "unit": "% duty"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Pulse width of square and tone mod."
+    },
+    {
+      "id": "osc2.submix",
+      "module": "osc2",
+      "label": "SUB MIX 2",
+      "kind": "continuous",
+      "manual_ref": "Sub-Oscillators",
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "unnumbered; centre detent position"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Balance main oscillator (clockwise) and sub (anticlockwise); equal at centre."
+    },
+    {
+      "id": "osc2.sub_wave",
+      "module": "osc2",
+      "label": "sub-oscillator waveform",
+      "kind": "enum",
+      "manual_ref": "Sub-Oscillators",
+      "values": [
+        {
+          "value": "square",
+          "label": "Square/pulse"
+        },
+        {
+          "value": "saw",
+          "label": "Sawtooth"
+        },
+        {
+          "value": "triangle",
+          "label": "Triangle"
+        },
+        {
+          "value": "sine",
+          "label": "Sine"
+        }
+      ],
+      "default": "square",
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "second panel: hold RANGE 2 2 s, turn LFO encoder"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x49"
+        }
+      ],
+      "function": "Sub-oscillator shape, one octave below.",
+      "note": "The SysEx list has a single 'Sub Osc shape' entry (0x49) although the panel sets each oscillator separately."
+    },
+    {
+      "id": "osc2.blend",
+      "module": "osc2",
+      "label": "waveform blend",
+      "kind": "enum",
+      "manual_ref": "Oscillators: Shape",
+      "values": [
+        {
+          "value": "switched",
+          "label": "Switched"
+        },
+        {
+          "value": "blended",
+          "label": "Blended"
+        }
+      ],
+      "default": "switched",
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "second panel: hold RANGE 2 2 s, press PARA"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x5D"
+        }
+      ],
+      "function": "SHAPE switches between waves or blends adjacent waves.",
+      "note": "Default switched (SysEx default 1 = switched). The Neutron defaults to blended."
+    },
+    {
+      "id": "osc2.tune_enable",
+      "module": "osc2",
+      "label": "tuning control enable",
+      "kind": "boolean",
+      "manual_ref": "Extra Panel Functions",
+      "default": true,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "second panel: hold RANGE 2 2 s, press OSC SYNC"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x5E"
+        }
+      ],
+      "function": "Disables the TUNE knob."
+    },
+    {
+      "id": "osc2.fm_linear",
+      "module": "osc2",
+      "label": "linear FM input",
+      "kind": "boolean",
+      "manual_ref": "Extra Panel Functions",
+      "default": false,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "second panel: hold RANGE 2 2 s, press WAVE MODE (linear) or F/S (exponential)"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x5C"
+        }
+      ],
+      "function": "Pitch CV input becomes linear (WAVE MODE) or exponential (F/S)."
+    },
+    {
+      "id": "osc2.midi_enable",
+      "module": "osc2",
+      "label": "MIDI control",
+      "kind": "boolean",
+      "manual_ref": "Extra Panel Functions",
+      "default": true,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "second panel: hold RANGE 2 2 s, press ENV RETRIG"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x60"
+        }
+      ],
+      "function": "Disables MIDI pitch control of this oscillator."
+    },
+    {
+      "id": "osc2.cv_mod_enable",
+      "module": "osc2",
+      "label": "CV modulation",
+      "kind": "boolean",
+      "manual_ref": "SysEx",
+      "default": true,
+      "memory": "global",
+      "access": [
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x5F"
+        }
+      ],
+      "function": "Enables or disables CV modulation of the oscillator.",
+      "confidence": "inferred",
+      "note": "SysEx table only; effect not described."
+    },
+    {
+      "id": "osc2.mute",
+      "module": "osc2",
+      "label": "oscillator mute",
+      "kind": "boolean",
+      "manual_ref": "SysEx",
+      "default": false,
+      "memory": "global",
+      "access": [
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x57"
+        }
+      ],
+      "function": "Mutes the main oscillator."
+    },
+    {
+      "id": "osc2.sub_mute",
+      "module": "osc2",
+      "label": "sub-oscillator mute",
+      "kind": "boolean",
+      "manual_ref": "SysEx",
+      "default": false,
+      "memory": "global",
+      "access": [
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x58"
+        }
+      ],
+      "function": "Mutes the sub-oscillator."
+    },
+    {
+      "id": "osc2.glide_range",
+      "module": "porta",
+      "label": "Osc 2 portamento range",
+      "kind": "integer",
+      "manual_ref": "SysEx",
+      "range": {
+        "min": 0,
+        "max": 18
+      },
+      "memory": "global",
+      "access": [
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x61"
+        }
+      ],
+      "function": "Glide range setting (0-18).",
+      "confidence": "speculative",
+      "note": "Description garbled: '0 = 12 semitone glide; 18 = greater than 12 semitone glide; 0C = no glide', default 0C."
+    },
+    {
+      "id": "oscmix.mix",
+      "module": "oscmix",
+      "label": "OSC MIX",
+      "kind": "continuous",
+      "manual_ref": "Oscillators",
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "unnumbered; centre detent position"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "VCO 1 (anticlockwise) to VCO 2 (clockwise).",
+      "confidence": "inferred",
+      "note": "Direction not stated; taken from the Neutron's OSC MIX (linear crossfade, OSC 1 left)."
+    },
+    {
+      "id": "osc.sync",
+      "module": "osc2",
+      "label": "SYNC",
+      "kind": "boolean",
+      "manual_ref": "Oscillators: Sync",
+      "default": false,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x46"
+        }
+      ],
+      "function": "VCO 2 hard-synced to VCO 1."
+    },
+    {
+      "id": "osc.para",
+      "module": "midi",
+      "label": "PARA",
+      "kind": "boolean",
+      "manual_ref": "Paraphonic Mode",
+      "default": false,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x47"
+        }
+      ],
+      "function": "Paraphonic: two notes, one per VCO."
+    },
+    {
+      "id": "midi.mono_priority",
+      "module": "midi",
+      "label": "mono note priority",
+      "kind": "enum",
+      "manual_ref": "Paraphonic Mode",
+      "values": [
+        {
+          "value": "low",
+          "label": "Lowest",
+          "meaning": "LPF LED"
+        },
+        {
+          "value": "high",
+          "label": "Highest",
+          "meaning": "HPF LED"
+        },
+        {
+          "value": "last",
+          "label": "Last",
+          "meaning": "BPF LED"
+        }
+      ],
+      "default": "last",
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "second panel: hold OSC SYNC 2 s, press VCF 1 MODE (LED: LP/HP/BP)"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x13"
+        }
+      ],
+      "function": "Note priority with both VCOs on one note."
+    },
+    {
+      "id": "midi.para_priority",
+      "module": "midi",
+      "label": "paraphonic note priority",
+      "kind": "enum",
+      "manual_ref": "Paraphonic Mode",
+      "values": [
+        {
+          "value": "low",
+          "label": "Low",
+          "meaning": "LPF: Osc 1 lowest, Osc 2 highest"
+        },
+        {
+          "value": "high",
+          "label": "High",
+          "meaning": "HPF: Osc 1 highest, Osc 2 lowest"
+        },
+        {
+          "value": "last",
+          "label": "Last/first",
+          "meaning": "BPF: Osc 1 first note, Osc 2 second"
+        }
+      ],
+      "default": "last",
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "second panel: hold OSC SYNC 2 s, press VCF 2 MODE"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x14"
+        }
+      ],
+      "function": "How two notes map to the VCOs."
+    },
+    {
+      "id": "midi.key_split",
+      "module": "midi",
+      "label": "key split",
+      "kind": "integer",
+      "manual_ref": "Extra Panel Functions",
+      "range": {
+        "min": 0,
+        "max": 96,
+        "note": "0 or MIDI note 12-96"
+      },
+      "default": 0,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "second panel: hold RANGE 2 s, play MIDI note, press VCF MODE"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x48"
+        }
+      ],
+      "function": "Para split point in last-note priority: Osc 1 below, Osc 2 above; 0 = no split."
+    },
+    {
+      "id": "midi.polychain",
+      "module": "midi",
+      "label": "poly chain",
+      "kind": "boolean",
+      "manual_ref": "Polychaining",
+      "default": false,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "second panel: hold OSC SYNC 2 s, press PARA (text: hold OSC SYNC 2 s)"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x0F"
+        }
+      ],
+      "function": "Unplayed notes go to MIDI THRU for the next unit."
+    },
+    {
+      "id": "midi.clock_forward",
+      "module": "midi",
+      "label": "MIDI clock forwarding",
+      "kind": "boolean",
+      "manual_ref": "Extra Panel Functions",
+      "default": true,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "second panel: hold OSC SYNC 2 s, press LFO SYNC"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x1D"
+        }
+      ],
+      "function": "Forward MIDI clock to THRU."
+    },
+    {
+      "id": "midi.channel_dip",
+      "module": "midi",
+      "label": "MIDI channel DIP switches",
+      "kind": "integer",
+      "manual_ref": "MIDI Channel Select",
+      "range": {
+        "min": 1,
+        "max": 16
+      },
+      "memory": "global",
+      "access": [
+        {
+          "type": "rear_panel",
+          "control": "toggle_switch",
+          "note": "4 DIP switches, binary chart"
+        }
+      ],
+      "function": "MIDI receive channel set by four rear DIP switches."
+    },
+    {
+      "id": "midi.dip_enable",
+      "module": "midi",
+      "label": "DIP switch / software channel",
+      "kind": "enum",
+      "manual_ref": "SysEx",
+      "values": [
+        {
+          "value": "dip",
+          "label": "DIP switches"
+        },
+        {
+          "value": "software",
+          "label": "Software"
+        }
+      ],
+      "default": "dip",
+      "memory": "global",
+      "access": [
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x10"
+        }
+      ],
+      "function": "Whether the DIP switches or the software channel apply (Eurorack use)."
+    },
+    {
+      "id": "midi.channel_sw",
+      "module": "midi",
+      "label": "software MIDI channel",
+      "kind": "integer",
+      "manual_ref": "SysEx",
+      "range": {
+        "min": 1,
+        "max": 16
+      },
+      "default": 1,
+      "memory": "global",
+      "access": [
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x11"
+        }
+      ],
+      "function": "MIDI channel when DIP switches are disabled."
+    },
+    {
+      "id": "midi.note_min",
+      "module": "midi",
+      "label": "minimum MIDI note",
+      "kind": "integer",
+      "manual_ref": "SysEx",
+      "range": {
+        "min": 12,
+        "max": 96,
+        "note": "C0-C7"
+      },
+      "default": 12,
+      "memory": "global",
+      "access": [
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x19"
+        }
+      ],
+      "function": "Lowest note played."
+    },
+    {
+      "id": "midi.note_max",
+      "module": "midi",
+      "label": "maximum MIDI note",
+      "kind": "integer",
+      "manual_ref": "SysEx",
+      "range": {
+        "min": 12,
+        "max": 96
+      },
+      "default": 96,
+      "memory": "global",
+      "access": [
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x1A"
+        }
+      ],
+      "function": "Highest note played."
+    },
+    {
+      "id": "midi.mute_out_of_range",
+      "module": "midi",
+      "label": "mute out-of-range notes",
+      "kind": "boolean",
+      "manual_ref": "SysEx",
+      "default": false,
+      "memory": "global",
+      "access": [
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x1B"
+        }
+      ],
+      "function": "Mute notes outside the min/max range (otherwise presumably folded)."
+    },
+    {
+      "id": "midi.local",
+      "module": "midi",
+      "label": "local control (second panel)",
+      "kind": "boolean",
+      "manual_ref": "Extra Panel Functions",
+      "default": true,
+      "memory": "global",
+      "access": [
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x21"
+        }
+      ],
+      "function": "Enables the second-panel functions; disabled = SynthTribe only."
+    },
+    {
+      "id": "porta.time",
+      "module": "porta",
+      "label": "PORTA",
+      "kind": "continuous",
+      "manual_ref": "Utilities: Portamento",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Glide time (legato MIDI notes only)."
+    },
+    {
+      "id": "wf.folds",
+      "module": "wf",
+      "label": "FOLDS",
+      "kind": "continuous",
+      "manual_ref": "Wavefolder: Folds",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Fold amount (AM mode: level). Fully anticlockwise silences the input."
+    },
+    {
+      "id": "wf.sym",
+      "module": "wf",
+      "label": "SYM",
+      "kind": "continuous",
+      "manual_ref": "Wavefolder: Symmetry",
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "unnumbered; centre detent position"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Fold symmetry (no effect in AM or BP)."
+    },
+    {
+      "id": "wf.mode",
+      "module": "wf",
+      "label": "MODE",
+      "kind": "enum",
+      "manual_ref": "Wavefolder",
+      "values": [
+        {
+          "value": "am",
+          "label": "AM",
+          "meaning": "FOLDS sets amplitude"
+        },
+        {
+          "value": "half",
+          "label": "1/2",
+          "meaning": "fold and symmetry at half intensity"
+        },
+        {
+          "value": "full",
+          "label": "1",
+          "meaning": "full intensity"
+        },
+        {
+          "value": "bypass",
+          "label": "BP",
+          "meaning": "unaltered"
+        }
+      ],
+      "default": "bypass",
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "cycles; LEDs AM, 1/2, 1, BP"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x44"
+        }
+      ],
+      "function": "Wavefolder mode."
+    },
+    {
+      "id": "vcf1.freq",
+      "module": "vcf1",
+      "label": "FREQ 1",
+      "kind": "continuous",
+      "manual_ref": "Filters: Frequency",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered; 0-10 used as a relative scale"
+      },
+      "physical": {
+        "min": 10,
+        "max": 15000,
+        "unit": "Hz"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Cutoff."
+    },
+    {
+      "id": "vcf1.mode",
+      "module": "vcf1",
+      "label": "MODE 1",
+      "kind": "enum",
+      "manual_ref": "Filters: Mode",
+      "values": [
+        {
+          "value": "lowpass",
+          "label": "LP"
+        },
+        {
+          "value": "bandpass",
+          "label": "BP"
+        },
+        {
+          "value": "highpass",
+          "label": "HP"
+        }
+      ],
+      "default": "lowpass",
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x26"
+        }
+      ],
+      "function": "Filter response."
+    },
+    {
+      "id": "vcf1.reso",
+      "module": "vcf1",
+      "label": "RESO 1",
+      "kind": "continuous",
+      "manual_ref": "Filters: Resonance",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Resonance; self-oscillates at maximum."
+    },
+    {
+      "id": "vcf1.mod_depth",
+      "module": "vcf1",
+      "label": "MOD DEPTH 1",
+      "kind": "continuous",
+      "manual_ref": "Filters: Modulation Depth",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Depth of LFO 1 (or the CV patched to VCF 1 FREQ) on cutoff."
+    },
+    {
+      "id": "vcf1.env_depth",
+      "module": "vcf1",
+      "label": "ENV DEPTH 1",
+      "kind": "continuous",
+      "manual_ref": "Filters: Envelope Depth",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "ADSR 1 amount on cutoff.",
+      "confidence": "inferred",
+      "note": "Polarity not stated; the Neutron's ENV DEPTH is unipolar (0-100%)."
+    },
+    {
+      "id": "vcf1.mod2_src",
+      "module": "vcf1",
+      "label": "second modulation source",
+      "kind": "enum",
+      "manual_ref": "Filters: Modulation Depth",
+      "values": [
+        {
+          "value": "none",
+          "label": "None",
+          "meaning": "sine LED"
+        },
+        {
+          "value": "velocity",
+          "label": "Velocity",
+          "meaning": "triangle LED"
+        },
+        {
+          "value": "modwheel",
+          "label": "Mod wheel CC1",
+          "meaning": "sawtooth LED"
+        },
+        {
+          "value": "aftertouch",
+          "label": "Aftertouch",
+          "meaning": "square LED"
+        }
+      ],
+      "default": "none",
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "second panel: hold MODE 1 2 s, LFO encoder (LFO wave LED shows choice)"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x27"
+        }
+      ],
+      "function": "Extra MIDI modulation of cutoff."
+    },
+    {
+      "id": "vcf1.mod2_depth",
+      "module": "vcf1",
+      "label": "second modulation depth",
+      "kind": "integer",
+      "manual_ref": "Filters: Modulation Depth",
+      "range": {
+        "min": 0,
+        "max": 252
+      },
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "second panel: hold MODE 1 2 s, SHIFT, LFO encoder"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x28"
+        }
+      ],
+      "function": "Depth of the second source."
+    },
+    {
+      "id": "vcf2.freq",
+      "module": "vcf2",
+      "label": "FREQ 2",
+      "kind": "continuous",
+      "manual_ref": "Filters: Frequency",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered; 0-10 used as a relative scale"
+      },
+      "physical": {
+        "min": 10,
+        "max": 15000,
+        "unit": "Hz"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Cutoff."
+    },
+    {
+      "id": "vcf2.mode",
+      "module": "vcf2",
+      "label": "MODE 2",
+      "kind": "enum",
+      "manual_ref": "Filters: Mode",
+      "values": [
+        {
+          "value": "lowpass",
+          "label": "LP"
+        },
+        {
+          "value": "bandpass",
+          "label": "BP"
+        },
+        {
+          "value": "highpass",
+          "label": "HP"
+        }
+      ],
+      "default": "lowpass",
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x2A"
+        }
+      ],
+      "function": "Filter response."
+    },
+    {
+      "id": "vcf2.reso",
+      "module": "vcf2",
+      "label": "RESO 2",
+      "kind": "continuous",
+      "manual_ref": "Filters: Resonance",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Resonance; self-oscillates at maximum."
+    },
+    {
+      "id": "vcf2.mod_depth",
+      "module": "vcf2",
+      "label": "MOD DEPTH 2",
+      "kind": "continuous",
+      "manual_ref": "Filters: Modulation Depth",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Depth of LFO 2 (or the CV patched to VCF 2 FREQ) on cutoff."
+    },
+    {
+      "id": "vcf2.env_depth",
+      "module": "vcf2",
+      "label": "ENV DEPTH 2",
+      "kind": "continuous",
+      "manual_ref": "Filters: Envelope Depth",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "ADSR 1 amount on cutoff.",
+      "confidence": "inferred",
+      "note": "Polarity not stated; the Neutron's ENV DEPTH is unipolar (0-100%)."
+    },
+    {
+      "id": "vcf2.mod2_src",
+      "module": "vcf2",
+      "label": "second modulation source",
+      "kind": "enum",
+      "manual_ref": "Filters: Modulation Depth",
+      "values": [
+        {
+          "value": "none",
+          "label": "None",
+          "meaning": "sine LED"
+        },
+        {
+          "value": "velocity",
+          "label": "Velocity",
+          "meaning": "triangle LED"
+        },
+        {
+          "value": "modwheel",
+          "label": "Mod wheel CC1",
+          "meaning": "sawtooth LED"
+        },
+        {
+          "value": "aftertouch",
+          "label": "Aftertouch",
+          "meaning": "square LED"
+        }
+      ],
+      "default": "none",
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "second panel: hold MODE 2 2 s, LFO encoder (LFO wave LED shows choice)"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x2B"
+        }
+      ],
+      "function": "Extra MIDI modulation of cutoff."
+    },
+    {
+      "id": "vcf2.mod2_depth",
+      "module": "vcf2",
+      "label": "second modulation depth",
+      "kind": "integer",
+      "manual_ref": "Filters: Modulation Depth",
+      "range": {
+        "min": 0,
+        "max": 252
+      },
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "second panel: hold MODE 2 2 s, SHIFT, LFO encoder"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x2C"
+        }
+      ],
+      "function": "Depth of the second source."
+    },
+    {
+      "id": "vcf.link",
+      "module": "vcf2",
+      "label": "LINK",
+      "kind": "enum",
+      "manual_ref": "Filters: Link",
+      "values": [
+        {
+          "value": "off",
+          "label": "Off"
+        },
+        {
+          "value": "mod",
+          "label": "Mod link (red)"
+        },
+        {
+          "value": "inverse",
+          "label": "Inverse (white)"
+        }
+      ],
+      "default": "off",
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "LED red = mod, white = inverse"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x23"
+        }
+      ],
+      "function": "VCF 2 takes VCF 1's modulation source, normal or inverted."
+    },
+    {
+      "id": "vcf.soft",
+      "module": "vcf1",
+      "label": "SOFT",
+      "kind": "enum",
+      "manual_ref": "Filters: Soft",
+      "values": [
+        {
+          "value": "off",
+          "label": "Off"
+        },
+        {
+          "value": "vcf1",
+          "label": "VCF 1"
+        },
+        {
+          "value": "vcf2",
+          "label": "VCF 2"
+        },
+        {
+          "value": "both",
+          "label": "Both"
+        }
+      ],
+      "default": "off",
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "LED red VCF 1, white VCF 2, both"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x24"
+        }
+      ],
+      "function": "Softens resonance."
+    },
+    {
+      "id": "vcf.key",
+      "module": "vcf1",
+      "label": "KEY",
+      "kind": "enum",
+      "manual_ref": "Filters: Key",
+      "values": [
+        {
+          "value": "off",
+          "label": "Off"
+        },
+        {
+          "value": "vcf1",
+          "label": "VCF 1"
+        },
+        {
+          "value": "vcf2",
+          "label": "VCF 2"
+        },
+        {
+          "value": "both",
+          "label": "Both"
+        }
+      ],
+      "default": "off",
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "LED red VCF 1, white VCF 2, both"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x25"
+        }
+      ],
+      "function": "Keyboard tracking."
+    },
+    {
+      "id": "fltmix.mix",
+      "module": "fltmix",
+      "label": "FLT MIX",
+      "kind": "continuous",
+      "manual_ref": "Filters: Filter Mix",
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "unnumbered; centre detent position"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "VCF 1 (anticlockwise) to VCF 2 (clockwise) into VCA 1."
+    },
+    {
+      "id": "noise.level",
+      "module": "noise",
+      "label": "NOISE",
+      "kind": "continuous",
+      "manual_ref": "Noise",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Noise level into the filters (max = oscillator mix level)."
+    },
+    {
+      "id": "extin.level",
+      "module": "extin",
+      "label": "EXT LEVEL",
+      "kind": "continuous",
+      "manual_ref": "Levels: External Level",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "External input level into the VCFs (soft clipped)."
+    },
+    {
+      "id": "vca1.bias",
+      "module": "vca1",
+      "label": "VCA 1 BIAS",
+      "kind": "continuous",
+      "manual_ref": "Voltage Controlled Amplifiers",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Fully anticlockwise: CV only; clockwise opens the VCA regardless of CV."
+    },
+    {
+      "id": "vca2.bias",
+      "module": "vca2",
+      "label": "VCA 2 BIAS",
+      "kind": "continuous",
+      "manual_ref": "Voltage Controlled Amplifiers",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Fully anticlockwise: CV only; clockwise opens the VCA regardless of CV."
+    },
+    {
+      "id": "out.main_vol",
+      "module": "out",
+      "label": "MAIN VOL",
+      "kind": "continuous",
+      "manual_ref": "Levels: Main Volume",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Rear line output level."
+    },
+    {
+      "id": "out.phones_level",
+      "module": "out",
+      "label": "phones level",
+      "kind": "continuous",
+      "manual_ref": "Rear Panel: Phones",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "rear_panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Headphone level (independent of MAIN VOL)."
+    },
+    {
+      "id": "adsr1.attack",
+      "module": "adsr1",
+      "label": "ATTACK 1",
+      "kind": "continuous",
+      "manual_ref": "ADSR: Attack",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered; 0-10 used as a relative scale"
+      },
+      "physical": {
+        "min": 0.0003,
+        "max": 7,
+        "unit": "s",
+        "note": "slow mode to 42 s"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Attack."
+    },
+    {
+      "id": "adsr1.decay",
+      "module": "adsr1",
+      "label": "DECAY 1",
+      "kind": "continuous",
+      "manual_ref": "ADSR: Decay",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered; 0-10 used as a relative scale"
+      },
+      "physical": {
+        "min": 0.0024,
+        "max": 20,
+        "unit": "s",
+        "note": "slow mode to 116 s"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Decay."
+    },
+    {
+      "id": "adsr1.sustain",
+      "module": "adsr1",
+      "label": "SUSTAIN 1",
+      "kind": "continuous",
+      "manual_ref": "ADSR: Sustain",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Sustain level; at zero release has no effect."
+    },
+    {
+      "id": "adsr1.release",
+      "module": "adsr1",
+      "label": "RELEASE 1",
+      "kind": "continuous",
+      "manual_ref": "ADSR: Release",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered; 0-10 used as a relative scale"
+      },
+      "physical": {
+        "min": 0.0015,
+        "max": 24,
+        "unit": "s",
+        "note": "slow mode to 120 s"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Release."
+    },
+    {
+      "id": "adsr2.attack",
+      "module": "adsr2",
+      "label": "ATTACK 2",
+      "kind": "continuous",
+      "manual_ref": "ADSR: Attack",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered; 0-10 used as a relative scale"
+      },
+      "physical": {
+        "min": 0.0003,
+        "max": 7,
+        "unit": "s",
+        "note": "slow mode to 42 s"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Attack."
+    },
+    {
+      "id": "adsr2.decay",
+      "module": "adsr2",
+      "label": "DECAY 2",
+      "kind": "continuous",
+      "manual_ref": "ADSR: Decay",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered; 0-10 used as a relative scale"
+      },
+      "physical": {
+        "min": 0.0024,
+        "max": 20,
+        "unit": "s",
+        "note": "slow mode to 116 s"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Decay."
+    },
+    {
+      "id": "adsr2.sustain",
+      "module": "adsr2",
+      "label": "SUSTAIN 2",
+      "kind": "continuous",
+      "manual_ref": "ADSR: Sustain",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Sustain level; at zero release has no effect."
+    },
+    {
+      "id": "adsr2.release",
+      "module": "adsr2",
+      "label": "RELEASE 2",
+      "kind": "continuous",
+      "manual_ref": "ADSR: Release",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered; 0-10 used as a relative scale"
+      },
+      "physical": {
+        "min": 0.0015,
+        "max": 24,
+        "unit": "s",
+        "note": "slow mode to 120 s"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Release."
+    },
+    {
+      "id": "adsr.fs",
+      "module": "adsr1",
+      "label": "F/S",
+      "kind": "enum",
+      "manual_ref": "ADSR: Fast/Slow",
+      "values": [
+        {
+          "value": "fast",
+          "label": "Fast"
+        },
+        {
+          "value": "slow1",
+          "label": "ADSR 1 slow"
+        },
+        {
+          "value": "slow2",
+          "label": "ADSR 2 slow"
+        },
+        {
+          "value": "both",
+          "label": "Both slow"
+        }
+      ],
+      "default": "fast",
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "LEDs show ADSR 1, ADSR 2, both or neither slow"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x63"
+        }
+      ],
+      "function": "Fast or slow envelope times.",
+      "confidence": "inferred",
+      "note": "SysEx 0x63 is a single 0-1 fast/slow value, while the panel LEDs allow either envelope separately."
+    },
+    {
+      "id": "adsr.retrig",
+      "module": "adsr1",
+      "label": "RETRIG",
+      "kind": "boolean",
+      "manual_ref": "ADSR: Retrigger",
+      "default": false,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x64"
+        }
+      ],
+      "function": "New MIDI notes restart the ADSRs while others are held (MIDI only)."
+    },
+    {
+      "id": "lfo1.rate",
+      "module": "lfo1",
+      "label": "RATE 1",
+      "kind": "continuous",
+      "manual_ref": "LFOs: Rate",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered; 0-10 used as a relative scale"
+      },
+      "physical": {
+        "min": 0.01,
+        "max": 200,
+        "unit": "Hz"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "LFO rate."
+    },
+    {
+      "id": "lfo1.depth",
+      "module": "lfo1",
+      "label": "DEPTH 1",
+      "kind": "continuous",
+      "manual_ref": "LFOs: Depth",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "LFO output level."
+    },
+    {
+      "id": "lfo1.shape",
+      "module": "lfo1",
+      "label": "waveform (LFO encoder)",
+      "kind": "enum",
+      "manual_ref": "LFOs: Waveform",
+      "values": [
+        {
+          "value": "sine",
+          "label": "Sine"
+        },
+        {
+          "value": "triangle",
+          "label": "Triangle"
+        },
+        {
+          "value": "sawtooth",
+          "label": "Sawtooth"
+        },
+        {
+          "value": "square",
+          "label": "Square"
+        },
+        {
+          "value": "ramp",
+          "label": "Ramp"
+        }
+      ],
+      "default": "sine",
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "encoder",
+          "note": "SHIFT selects LFO"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x30"
+        }
+      ],
+      "function": "LFO waveform, set with the encoder (SHIFT selects LFO 1 red / LFO 2 white)."
+    },
+    {
+      "id": "lfo1.shape_mix",
+      "module": "lfo1",
+      "label": "shape mix (blend position)",
+      "kind": "integer",
+      "manual_ref": "SysEx",
+      "range": {
+        "min": 0,
+        "max": 255
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "encoder"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x2F"
+        }
+      ],
+      "function": "Blend position when blended."
+    },
+    {
+      "id": "lfo1.blend",
+      "module": "lfo1",
+      "label": "waveform blend",
+      "kind": "enum",
+      "manual_ref": "LFOs: Waveform",
+      "values": [
+        {
+          "value": "switched",
+          "label": "Switched"
+        },
+        {
+          "value": "blended",
+          "label": "Blended"
+        }
+      ],
+      "default": "switched",
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "second panel: hold 1 SHOT 2 s, press PARA"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x31"
+        }
+      ],
+      "function": "Switched or blended waveforms."
+    },
+    {
+      "id": "lfo1.oneshot",
+      "module": "lfo1",
+      "label": "1 SHOT",
+      "kind": "boolean",
+      "manual_ref": "LFOs: 1-Shot",
+      "default": false,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "SHIFT selects LFO"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x32"
+        }
+      ],
+      "function": "A trigger at LFO TRIG restarts the cycle (one cycle)."
+    },
+    {
+      "id": "lfo1.sync",
+      "module": "lfo1",
+      "label": "SYNC",
+      "kind": "boolean",
+      "manual_ref": "LFOs: Sync",
+      "default": false,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "SHIFT selects LFO"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x36"
+        }
+      ],
+      "function": "Sync to MIDI clock (must also be enabled on the second panel)."
+    },
+    {
+      "id": "lfo1.retrig",
+      "module": "lfo1",
+      "label": "RETRIG",
+      "kind": "boolean",
+      "manual_ref": "LFOs: Retrigger",
+      "default": false,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "SHIFT selects LFO"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x33"
+        }
+      ],
+      "function": "Restart the cycle on each key (needs sync and MIDI; CV gate acts like 1-shot)."
+    },
+    {
+      "id": "lfo1.key_sync",
+      "module": "lfo1",
+      "label": "key sync",
+      "kind": "boolean",
+      "manual_ref": "SysEx",
+      "default": false,
+      "memory": "global",
+      "access": [
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x34"
+        }
+      ],
+      "function": "Key sync (SysEx; relation to RETRIG not explained).",
+      "confidence": "inferred"
+    },
+    {
+      "id": "lfo1.keytrack_depth",
+      "module": "lfo1",
+      "label": "key tracking depth",
+      "kind": "integer",
+      "manual_ref": "LFOs: Key Tracking",
+      "range": {
+        "min": 0,
+        "max": 101,
+        "note": "0x00-0x65"
+      },
+      "default": 0,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "second panel: hold 1 SHOT 2 s, LFO encoder"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x35"
+        }
+      ],
+      "function": "Rate follows the note."
+    },
+    {
+      "id": "lfo1.keytrack_base",
+      "module": "lfo1",
+      "label": "key tracking base note",
+      "kind": "integer",
+      "manual_ref": "Extra Panel Functions",
+      "range": {
+        "min": 12,
+        "max": 96
+      },
+      "default": 12,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "second panel: hold RANGE 2 s, play MIDI note, press 1 SHOT"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x2E"
+        }
+      ],
+      "function": "Note at which tracking is neutral."
+    },
+    {
+      "id": "lfo2.rate",
+      "module": "lfo2",
+      "label": "RATE 2",
+      "kind": "continuous",
+      "manual_ref": "LFOs: Rate",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered; 0-10 used as a relative scale"
+      },
+      "physical": {
+        "min": 0.01,
+        "max": 200,
+        "unit": "Hz"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "LFO rate."
+    },
+    {
+      "id": "lfo2.depth",
+      "module": "lfo2",
+      "label": "DEPTH 2",
+      "kind": "continuous",
+      "manual_ref": "LFOs: Depth",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "LFO output level."
+    },
+    {
+      "id": "lfo2.shape",
+      "module": "lfo2",
+      "label": "waveform (LFO encoder)",
+      "kind": "enum",
+      "manual_ref": "LFOs: Waveform",
+      "values": [
+        {
+          "value": "sine",
+          "label": "Sine"
+        },
+        {
+          "value": "triangle",
+          "label": "Triangle"
+        },
+        {
+          "value": "sawtooth",
+          "label": "Sawtooth"
+        },
+        {
+          "value": "square",
+          "label": "Square"
+        },
+        {
+          "value": "ramp",
+          "label": "Ramp"
+        }
+      ],
+      "default": "sine",
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "encoder",
+          "note": "SHIFT selects LFO"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x3A"
+        }
+      ],
+      "function": "LFO waveform, set with the encoder (SHIFT selects LFO 1 red / LFO 2 white)."
+    },
+    {
+      "id": "lfo2.shape_mix",
+      "module": "lfo2",
+      "label": "shape mix (blend position)",
+      "kind": "integer",
+      "manual_ref": "SysEx",
+      "range": {
+        "min": 0,
+        "max": 255
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "encoder"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x39"
+        }
+      ],
+      "function": "Blend position when blended."
+    },
+    {
+      "id": "lfo2.blend",
+      "module": "lfo2",
+      "label": "waveform blend",
+      "kind": "enum",
+      "manual_ref": "LFOs: Waveform",
+      "values": [
+        {
+          "value": "switched",
+          "label": "Switched"
+        },
+        {
+          "value": "blended",
+          "label": "Blended"
+        }
+      ],
+      "default": "switched",
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "second panel: hold RETRIG 2 s, press PARA"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x3B"
+        }
+      ],
+      "function": "Switched or blended waveforms."
+    },
+    {
+      "id": "lfo2.oneshot",
+      "module": "lfo2",
+      "label": "1 SHOT",
+      "kind": "boolean",
+      "manual_ref": "LFOs: 1-Shot",
+      "default": false,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "SHIFT selects LFO"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x3C"
+        }
+      ],
+      "function": "A trigger at LFO TRIG restarts the cycle (one cycle)."
+    },
+    {
+      "id": "lfo2.sync",
+      "module": "lfo2",
+      "label": "SYNC",
+      "kind": "boolean",
+      "manual_ref": "LFOs: Sync",
+      "default": false,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "SHIFT selects LFO"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x40"
+        }
+      ],
+      "function": "Sync to MIDI clock (must also be enabled on the second panel)."
+    },
+    {
+      "id": "lfo2.retrig",
+      "module": "lfo2",
+      "label": "RETRIG",
+      "kind": "boolean",
+      "manual_ref": "LFOs: Retrigger",
+      "default": false,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "SHIFT selects LFO"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x3D"
+        }
+      ],
+      "function": "Restart the cycle on each key (needs sync and MIDI; CV gate acts like 1-shot)."
+    },
+    {
+      "id": "lfo2.key_sync",
+      "module": "lfo2",
+      "label": "key sync",
+      "kind": "boolean",
+      "manual_ref": "SysEx",
+      "default": false,
+      "memory": "global",
+      "access": [
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x3E"
+        }
+      ],
+      "function": "Key sync (SysEx; relation to RETRIG not explained).",
+      "confidence": "inferred"
+    },
+    {
+      "id": "lfo2.keytrack_depth",
+      "module": "lfo2",
+      "label": "key tracking depth",
+      "kind": "integer",
+      "manual_ref": "LFOs: Key Tracking",
+      "range": {
+        "min": 0,
+        "max": 101,
+        "note": "0x00-0x65"
+      },
+      "default": 0,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "second panel: hold RETRIG 2 s, LFO encoder"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x3F"
+        }
+      ],
+      "function": "Rate follows the note."
+    },
+    {
+      "id": "lfo2.keytrack_base",
+      "module": "lfo2",
+      "label": "key tracking base note",
+      "kind": "integer",
+      "manual_ref": "Extra Panel Functions",
+      "range": {
+        "min": 12,
+        "max": 96
+      },
+      "default": 12,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "second panel: hold RANGE 2 s, play MIDI note, press 1 SHOT"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x43"
+        }
+      ],
+      "function": "Note at which tracking is neutral."
+    },
+    {
+      "id": "lfo.shift",
+      "module": "lfo1",
+      "label": "SHIFT",
+      "kind": "enum",
+      "manual_ref": "LFOs: Shift",
+      "values": [
+        {
+          "value": "1",
+          "label": "LFO/ASR 1 (red)"
+        },
+        {
+          "value": "2",
+          "label": "LFO/ASR 2 (white)"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "red = 1, white = 2"
+        }
+      ],
+      "function": "Selects which LFO (and ASR) the shared controls edit."
+    },
+    {
+      "id": "asr1.attack",
+      "module": "asr1",
+      "label": "ATK 1",
+      "kind": "continuous",
+      "manual_ref": "ASR: Attack",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered; 0-10 used as a relative scale"
+      },
+      "physical": {
+        "min": 0,
+        "max": 8,
+        "unit": "s"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Attack."
+    },
+    {
+      "id": "asr1.release",
+      "module": "asr1",
+      "label": "REL 1",
+      "kind": "continuous",
+      "manual_ref": "ASR: Release",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered; 0-10 used as a relative scale"
+      },
+      "physical": {
+        "min": 0,
+        "max": 31,
+        "unit": "s"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Release."
+    },
+    {
+      "id": "asr1.loop",
+      "module": "asr1",
+      "label": "LOOP",
+      "kind": "boolean",
+      "manual_ref": "ASR: Loop",
+      "default": false,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "SHIFT selects ASR (red 1, white 2)"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x67"
+        }
+      ],
+      "function": "Repeat attack/release while the gate is high (not with sustain)."
+    },
+    {
+      "id": "asr1.bounce",
+      "module": "asr1",
+      "label": "BOUNCE",
+      "kind": "boolean",
+      "manual_ref": "ASR: Bounce",
+      "default": false,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "SHIFT selects ASR (red 1, white 2)"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x68"
+        }
+      ],
+      "function": "Alternate normal and reversed cycles while the gate is high."
+    },
+    {
+      "id": "asr1.sustain",
+      "module": "asr1",
+      "label": "SUST",
+      "kind": "boolean",
+      "manual_ref": "ASR: Sust",
+      "default": false,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "SHIFT selects ASR (red 1, white 2)"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x69"
+        }
+      ],
+      "function": "Hold at full level while the gate is high."
+    },
+    {
+      "id": "asr1.invert",
+      "module": "asr1",
+      "label": "INV",
+      "kind": "boolean",
+      "manual_ref": "ASR: Inv",
+      "default": false,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "SHIFT selects ASR (red 1, white 2)"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x6A"
+        }
+      ],
+      "function": "Output 0 to -10 V."
+    },
+    {
+      "id": "asr1.reverse",
+      "module": "asr1",
+      "label": "REV",
+      "kind": "boolean",
+      "manual_ref": "ASR: Rev",
+      "default": false,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "SHIFT selects ASR (red 1, white 2)"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x6B"
+        }
+      ],
+      "function": "Swap attack and release."
+    },
+    {
+      "id": "asr1.retrig",
+      "module": "asr1",
+      "label": "RETRIG",
+      "kind": "boolean",
+      "manual_ref": "ASR: Retrig",
+      "default": false,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "SHIFT selects ASR (red 1, white 2)"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x6C"
+        }
+      ],
+      "function": "Restart on each new gate."
+    },
+    {
+      "id": "asr1.decay",
+      "module": "asr1",
+      "label": "ASR decay",
+      "kind": "boolean",
+      "manual_ref": "SysEx",
+      "default": false,
+      "memory": "global",
+      "access": [
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x6D"
+        }
+      ],
+      "function": "Undocumented 'ASR Envelope Decay' flag in the SysEx list.",
+      "confidence": "speculative"
+    },
+    {
+      "id": "asr2.attack",
+      "module": "asr2",
+      "label": "ATK 2",
+      "kind": "continuous",
+      "manual_ref": "ASR: Attack",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered; 0-10 used as a relative scale"
+      },
+      "physical": {
+        "min": 0,
+        "max": 8,
+        "unit": "s"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Attack."
+    },
+    {
+      "id": "asr2.release",
+      "module": "asr2",
+      "label": "REL 2",
+      "kind": "continuous",
+      "manual_ref": "ASR: Release",
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered; 0-10 used as a relative scale"
+      },
+      "physical": {
+        "min": 0,
+        "max": 31,
+        "unit": "s"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Release."
+    },
+    {
+      "id": "asr2.loop",
+      "module": "asr2",
+      "label": "LOOP",
+      "kind": "boolean",
+      "manual_ref": "ASR: Loop",
+      "default": false,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "SHIFT selects ASR (red 1, white 2)"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x6E"
+        }
+      ],
+      "function": "Repeat attack/release while the gate is high (not with sustain)."
+    },
+    {
+      "id": "asr2.bounce",
+      "module": "asr2",
+      "label": "BOUNCE",
+      "kind": "boolean",
+      "manual_ref": "ASR: Bounce",
+      "default": false,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "SHIFT selects ASR (red 1, white 2)"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x6F"
+        }
+      ],
+      "function": "Alternate normal and reversed cycles while the gate is high."
+    },
+    {
+      "id": "asr2.sustain",
+      "module": "asr2",
+      "label": "SUST",
+      "kind": "boolean",
+      "manual_ref": "ASR: Sust",
+      "default": false,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "SHIFT selects ASR (red 1, white 2)"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x70"
+        }
+      ],
+      "function": "Hold at full level while the gate is high."
+    },
+    {
+      "id": "asr2.invert",
+      "module": "asr2",
+      "label": "INV",
+      "kind": "boolean",
+      "manual_ref": "ASR: Inv",
+      "default": false,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "SHIFT selects ASR (red 1, white 2)"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x71"
+        }
+      ],
+      "function": "Output 0 to -10 V."
+    },
+    {
+      "id": "asr2.reverse",
+      "module": "asr2",
+      "label": "REV",
+      "kind": "boolean",
+      "manual_ref": "ASR: Rev",
+      "default": false,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "SHIFT selects ASR (red 1, white 2)"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x72"
+        }
+      ],
+      "function": "Swap attack and release."
+    },
+    {
+      "id": "asr2.retrig",
+      "module": "asr2",
+      "label": "RETRIG",
+      "kind": "boolean",
+      "manual_ref": "ASR: Retrig",
+      "default": false,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "SHIFT selects ASR (red 1, white 2)"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x73"
+        }
+      ],
+      "function": "Restart on each new gate."
+    },
+    {
+      "id": "asr2.decay",
+      "module": "asr2",
+      "label": "ASR decay",
+      "kind": "boolean",
+      "manual_ref": "SysEx",
+      "default": false,
+      "memory": "global",
+      "access": [
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x74"
+        }
+      ],
+      "function": "Undocumented 'ASR Envelope Decay' flag in the SysEx list.",
+      "confidence": "speculative"
+    },
+    {
+      "id": "asr.retrig_mode",
+      "module": "asr1",
+      "label": "ASR retrigger mode",
+      "kind": "enum",
+      "manual_ref": "Extra Panel Functions",
+      "values": [
+        {
+          "value": "neutron",
+          "label": "Neutron",
+          "meaning": "new notes retrigger the ASRs"
+        },
+        {
+          "value": "proton",
+          "label": "PROTON",
+          "meaning": "no retrigger while a note is held"
+        }
+      ],
+      "default": "neutron",
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "second panel: hold OSC SYNC 2 s, press ENV RETRIG"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x65"
+        }
+      ],
+      "function": "MIDI note behaviour for the ASRs."
+    },
+    {
+      "id": "cvmix.mix",
+      "module": "cvmix",
+      "label": "CV MIX",
+      "kind": "continuous",
+      "manual_ref": "Utilities: CV Mix",
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "unnumbered; centre detent position"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Input 1 (anticlockwise) to input 2 (clockwise)."
+    },
+    {
+      "id": "att1.amount",
+      "module": "att1",
+      "label": "ATTEN 1",
+      "kind": "continuous",
+      "manual_ref": "Utilities: Attenuverters",
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "unnumbered; centre detent position"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Centre off, clockwise unaltered, anticlockwise inverted."
+    },
+    {
+      "id": "att2.amount",
+      "module": "att2",
+      "label": "ATTEN 2",
+      "kind": "continuous",
+      "manual_ref": "Utilities: Attenuverters",
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "unnumbered; centre detent position"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Centre off, clockwise unaltered, anticlockwise inverted."
+    },
+    {
+      "id": "asgin.dest",
+      "module": "asgin",
+      "label": "assign in destination",
+      "kind": "enum",
+      "manual_ref": "In Patchbay: Assign In",
+      "values": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "osc1",
+          "label": "Osc 1"
+        },
+        {
+          "value": "osc2",
+          "label": "Osc 2"
+        },
+        {
+          "value": "osc12",
+          "label": "Osc 1 & 2"
+        },
+        {
+          "value": "vcf1",
+          "label": "VCF 1"
+        },
+        {
+          "value": "vcf2",
+          "label": "VCF 2"
+        },
+        {
+          "value": "vcf12",
+          "label": "VCF 1 & 2"
+        }
+      ],
+      "default": "none",
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "second panel: hold WAVE MODE 2 s, LFO encoder"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x1E"
+        }
+      ],
+      "function": "Target of the ASSIGN input."
+    },
+    {
+      "id": "asgin.depth",
+      "module": "asgin",
+      "label": "assign in depth",
+      "kind": "integer",
+      "manual_ref": "In Patchbay: Assign In",
+      "range": {
+        "min": 0,
+        "max": 101,
+        "note": "0x00-0x65"
+      },
+      "default": 101,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "second panel: hold WAVE MODE 2 s, SHIFT, LFO encoder"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x1F"
+        }
+      ],
+      "function": "Depth 0-100%."
+    },
+    {
+      "id": "asgout.src",
+      "module": "asgout",
+      "label": "assign out source",
+      "kind": "enum",
+      "manual_ref": "Out Patchbay: Assign",
+      "values": [
+        {
+          "value": "osc1_cv",
+          "label": "Osc 1 CV"
+        },
+        {
+          "value": "osc2_cv",
+          "label": "Osc 2 CV"
+        },
+        {
+          "value": "velocity",
+          "label": "Velocity"
+        },
+        {
+          "value": "modwheel",
+          "label": "Mod wheel"
+        },
+        {
+          "value": "aftertouch",
+          "label": "Aftertouch"
+        }
+      ],
+      "default": "osc1_cv",
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "second panel: hold OSC SYNC 2 s, LFO encoder"
+        },
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x17"
+        }
+      ],
+      "function": "Source of the ASSIGN output.",
+      "note": "SysEx also has 'Assign out 2' (0x18) with the same options; possibly the multiples' source when MULT IN is empty."
+    },
+    {
+      "id": "asgout.src2",
+      "module": "mult",
+      "label": "assign out 2 (multiples)",
+      "kind": "enum",
+      "manual_ref": "SysEx",
+      "values": [
+        {
+          "value": "osc1_cv",
+          "label": "Osc 1 CV"
+        },
+        {
+          "value": "osc2_cv",
+          "label": "Osc 2 CV"
+        },
+        {
+          "value": "velocity",
+          "label": "Velocity"
+        },
+        {
+          "value": "modwheel",
+          "label": "Mod wheel"
+        },
+        {
+          "value": "aftertouch",
+          "label": "Aftertouch"
+        }
+      ],
+      "default": "osc1_cv",
+      "memory": "global",
+      "access": [
+        {
+          "type": "app",
+          "note": "SynthTribe"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx SSPKT 0x18"
+        }
+      ],
+      "function": "Second assignable source (probably MULT 1/2 when nothing is patched).",
+      "confidence": "speculative"
+    },
+    {
+      "id": "global.power",
+      "module": "out",
+      "label": "power",
+      "kind": "boolean",
+      "manual_ref": "Rear Panel: Power",
+      "memory": "none",
+      "access": [
+        {
+          "type": "rear_panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "Power switch (rear)."
+    },
+    {
+      "id": "global.factory_restore",
+      "module": "midi",
+      "label": "factory restore",
+      "kind": "boolean",
+      "manual_ref": "Factory Restore",
+      "memory": "none",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "hold OSC PARA + OSC SYNC while powering up",
+          "when": "power_on"
+        },
+        {
+          "type": "midi",
+          "message": "SysEx F0 00 20 32 00 01 25 00 7D F7"
+        }
+      ],
+      "function": "Restores factory settings."
+    },
+    {
+      "id": "global.calibrate",
+      "module": "midi",
+      "label": "recalibrate",
+      "kind": "boolean",
+      "manual_ref": "Extra Panel Functions",
+      "memory": "none",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "hold OSC PARA + ASR RETRIG for more than 2 s",
+          "when": "any_time"
+        }
+      ],
+      "function": "Recalibrates the VCOs (also automatic at power-up, octave LEDs chase)."
+    }
+  ],
+  "ports": [
+    {
+      "id": "jack.in_osc1",
+      "label": "OSC1",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "osc1.cv_in",
+      "function": "VCO 1 pitch CV (-5 to +5 V); probably adds to MIDI pitch, as on the Neutron."
+    },
+    {
+      "id": "jack.in_osc2",
+      "label": "OSC2",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "osc2.cv_in",
+      "function": "VCO 2 pitch CV; probably adds to MIDI pitch."
+    },
+    {
+      "id": "jack.in_osc12",
+      "label": "OSC 1+2",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "osccv.in",
+      "function": "Pitch CV to both VCOs."
+    },
+    {
+      "id": "jack.in_pw1",
+      "label": "PW1",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "osc1.pw_cv",
+      "function": "VCO 1 pulse width CV."
+    },
+    {
+      "id": "jack.in_pw2",
+      "label": "PW2",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "osc2.pw_cv",
+      "function": "VCO 2 pulse width CV."
+    },
+    {
+      "id": "jack.in_shape1",
+      "label": "SHAPE1",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "osc1.shape_cv",
+      "function": "VCO 1 shape CV."
+    },
+    {
+      "id": "jack.in_shape2",
+      "label": "SHAPE2",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "osc2.shape_cv",
+      "function": "VCO 2 shape CV."
+    },
+    {
+      "id": "jack.in_wf",
+      "label": "WF IN",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "audio",
+      "connector": "3.5 mm",
+      "node": "wf.in",
+      "function": "Wavefolder input; replaces OSC MIX."
+    },
+    {
+      "id": "jack.in_wf_sym",
+      "label": "WF SYM",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "wf.sym_cv",
+      "function": "Symmetry CV, summed with SYM."
+    },
+    {
+      "id": "jack.in_wf_folds",
+      "label": "WF FOLDS",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "wf.folds_cv",
+      "function": "Folds CV, summed with FOLDS."
+    },
+    {
+      "id": "jack.in_vcf1",
+      "label": "VCF1 IN",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "audio",
+      "connector": "3.5 mm",
+      "node": "vcf1.in",
+      "function": "VCF 1 audio in; replaces the wavefolder feed."
+    },
+    {
+      "id": "jack.in_vcf1_freq",
+      "label": "VCF1 FREQ",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "vcf1.mod_in",
+      "function": "VCF 1 cutoff CV via MOD DEPTH 1; replaces LFO 1."
+    },
+    {
+      "id": "jack.in_vcf1_res",
+      "label": "VCF1 RES",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "vcf1.res_cv",
+      "function": "VCF 1 resonance CV."
+    },
+    {
+      "id": "jack.in_vcf2",
+      "label": "VCF2 IN",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "audio",
+      "connector": "3.5 mm",
+      "node": "vcf2.in",
+      "function": "VCF 2 audio in; replaces the wavefolder feed."
+    },
+    {
+      "id": "jack.in_vcf2_freq",
+      "label": "VCF2 FREQ",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "vcf2.mod_in",
+      "function": "VCF 2 cutoff CV via MOD DEPTH 2; replaces LFO 2."
+    },
+    {
+      "id": "jack.in_vcf2_res",
+      "label": "VCF2 RES",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "vcf2.res_cv",
+      "function": "VCF 2 resonance CV."
+    },
+    {
+      "id": "jack.in_vca1",
+      "label": "VCA1 IN",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "audio",
+      "connector": "3.5 mm",
+      "node": "vca1.in",
+      "function": "VCA 1 audio in; replaces FLT MIX."
+    },
+    {
+      "id": "jack.in_vca1_cv",
+      "label": "VCA1 CV",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "vca1.cv",
+      "function": "VCA 1 CV; replaces ADSR 2."
+    },
+    {
+      "id": "jack.in_ext",
+      "label": "EXT IN",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "audio",
+      "connector": "3.5 mm",
+      "node": "extin.in",
+      "function": "External audio to the VCFs via EXT LEVEL (duplicates the rear input)."
+    },
+    {
+      "id": "jack.in_out",
+      "label": "OUT (IN)",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "audio",
+      "connector": "3.5 mm",
+      "node": "out.in",
+      "function": "Audio straight to the main output, replacing VCA 1; not affected by EXT LEVEL."
+    },
+    {
+      "id": "jack.in_lfo1_trig",
+      "label": "LFO1 TRIG",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "gate",
+      "connector": "3.5 mm",
+      "node": "lfo1.trig",
+      "function": "LFO 1 1-shot/retrigger (any voltage above 0 V)."
+    },
+    {
+      "id": "jack.in_lfo2_trig",
+      "label": "LFO2 TRIG",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "gate",
+      "connector": "3.5 mm",
+      "node": "lfo2.trig",
+      "function": "LFO 2 1-shot/retrigger."
+    },
+    {
+      "id": "jack.in_lfo1_rate",
+      "label": "LFO1 RATE",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "lfo1.rate_cv",
+      "function": "LFO 1 rate CV."
+    },
+    {
+      "id": "jack.in_lfo2_rate",
+      "label": "LFO2 RATE",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "lfo2.rate_cv",
+      "function": "LFO 2 rate CV."
+    },
+    {
+      "id": "jack.in_lfo1_shape",
+      "label": "LFO1 SHAPE",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "lfo1.shape_cv",
+      "function": "LFO 1 shape CV."
+    },
+    {
+      "id": "jack.in_lfo2_shape",
+      "label": "LFO2 SHAPE",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "lfo2.shape_cv",
+      "function": "LFO 2 shape CV."
+    },
+    {
+      "id": "jack.in_adsr1",
+      "label": "ADSR1",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "gate",
+      "connector": "3.5 mm",
+      "node": "adsr1.gate",
+      "function": "ADSR 1 gate/trigger."
+    },
+    {
+      "id": "jack.in_adsr2",
+      "label": "ADSR2",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "gate",
+      "connector": "3.5 mm",
+      "node": "adsr2.gate",
+      "function": "ADSR 2 gate/trigger."
+    },
+    {
+      "id": "jack.in_asr1",
+      "label": "ASR1",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "gate",
+      "connector": "3.5 mm",
+      "node": "asr1.gate",
+      "function": "ASR 1 gate/trigger."
+    },
+    {
+      "id": "jack.in_asr2",
+      "label": "ASR2",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "gate",
+      "connector": "3.5 mm",
+      "node": "asr2.gate",
+      "function": "ASR 2 gate/trigger."
+    },
+    {
+      "id": "jack.in_vca2",
+      "label": "VCA2 IN",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "audio",
+      "connector": "3.5 mm",
+      "node": "vca2.in",
+      "function": "VCA 2 audio in; replaces VCF 2."
+    },
+    {
+      "id": "jack.in_vca2_cv",
+      "label": "VCA2 CV",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "vca2.cv",
+      "function": "VCA 2 CV; replaces ADSR 2."
+    },
+    {
+      "id": "jack.in_att1",
+      "label": "ATT1 IN",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv_or_audio",
+      "connector": "3.5 mm",
+      "node": "att1.in",
+      "function": "Attenuverter 1 input (normalled ADSR 1)."
+    },
+    {
+      "id": "jack.in_att2",
+      "label": "ATT2 IN",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv_or_audio",
+      "connector": "3.5 mm",
+      "node": "att2.in",
+      "function": "Attenuverter 2 input (normalled LFO 1 bipolar)."
+    },
+    {
+      "id": "jack.in_mult",
+      "label": "MULT IN",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv_or_audio",
+      "connector": "3.5 mm",
+      "node": "mult.in",
+      "function": "Multiple input."
+    },
+    {
+      "id": "jack.in_cvmix1",
+      "label": "CV MIX1",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "cvmix.in1",
+      "function": "CV mix input 1 (normalled LFO 1)."
+    },
+    {
+      "id": "jack.in_cvmix2",
+      "label": "CV MIX2",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "cvmix.in2",
+      "function": "CV mix input 2 (normalled LFO 2)."
+    },
+    {
+      "id": "jack.in_assign",
+      "label": "ASSIGN",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "asgin.in",
+      "function": "Assignable CV input."
+    },
+    {
+      "id": "jack.in_sum_a",
+      "label": "SUM A",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "sum.a",
+      "function": "Summer input A."
+    },
+    {
+      "id": "jack.in_sum_b",
+      "label": "SUM B",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "sum.b",
+      "function": "Summer input B."
+    },
+    {
+      "id": "jack.out_osc1",
+      "label": "OSC1",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "3.5 mm",
+      "node": "osc1.out",
+      "function": "VCO 1 (with sub per SUB MIX)."
+    },
+    {
+      "id": "jack.out_osc2",
+      "label": "OSC2",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "3.5 mm",
+      "node": "osc2.out",
+      "function": "VCO 2."
+    },
+    {
+      "id": "jack.out_oscmix",
+      "label": "OSC MIX",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "3.5 mm",
+      "node": "oscmix.out",
+      "function": "Oscillator mix."
+    },
+    {
+      "id": "jack.out_wf",
+      "label": "WF",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "3.5 mm",
+      "node": "wf.out",
+      "function": "Wavefolder output."
+    },
+    {
+      "id": "jack.out_vcf1",
+      "label": "VCF1",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "3.5 mm",
+      "node": "vcf1.out",
+      "function": "VCF 1."
+    },
+    {
+      "id": "jack.out_vcf2",
+      "label": "VCF2",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "3.5 mm",
+      "node": "vcf2.out",
+      "function": "VCF 2."
+    },
+    {
+      "id": "jack.out_vcfmix",
+      "label": "VCF MIX",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "3.5 mm",
+      "node": "fltmix.out",
+      "function": "Filter mix."
+    },
+    {
+      "id": "jack.out_vca1",
+      "label": "VCA1",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "3.5 mm",
+      "node": "vca1.out",
+      "function": "VCA 1 (does not break the main output)."
+    },
+    {
+      "id": "jack.out_vca2",
+      "label": "VCA2",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "3.5 mm",
+      "node": "vca2.out",
+      "function": "VCA 2."
+    },
+    {
+      "id": "jack.out_mult1",
+      "label": "MULT1",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "cv_or_audio",
+      "connector": "3.5 mm",
+      "node": "mult.out1",
+      "function": "Multiple 1."
+    },
+    {
+      "id": "jack.out_mult2",
+      "label": "MULT2",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "cv_or_audio",
+      "connector": "3.5 mm",
+      "node": "mult.out2",
+      "function": "Multiple 2."
+    },
+    {
+      "id": "jack.out_att1",
+      "label": "ATT1",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "att1.out",
+      "function": "Attenuverter 1."
+    },
+    {
+      "id": "jack.out_cvmix",
+      "label": "CV MIX",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "cvmix.out",
+      "function": "CV mix."
+    },
+    {
+      "id": "jack.out_sum",
+      "label": "SUM",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "cv_or_audio",
+      "connector": "3.5 mm",
+      "node": "sum.out",
+      "function": "Sum A + B (sub-oscillator mix if unpatched)."
+    },
+    {
+      "id": "jack.out_att2",
+      "label": "ATT2",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "att2.out",
+      "function": "Attenuverter 2."
+    },
+    {
+      "id": "jack.out_adsr1",
+      "label": "ADSR1",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "adsr1.out",
+      "function": "ADSR 1."
+    },
+    {
+      "id": "jack.out_adsr2",
+      "label": "ADSR2",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "adsr2.out",
+      "function": "ADSR 2."
+    },
+    {
+      "id": "jack.out_asr1",
+      "label": "ASR1",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "asr1.out",
+      "function": "ASR 1, 0-10 V (0 to -10 V inverted)."
+    },
+    {
+      "id": "jack.out_asr2",
+      "label": "ASR2",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "asr2.out",
+      "function": "ASR 2."
+    },
+    {
+      "id": "jack.out_lfo1_uni",
+      "label": "LFO1 UNI",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "lfo1.uni",
+      "function": "LFO 1, 0 to +5 V."
+    },
+    {
+      "id": "jack.out_lfo1_bi",
+      "label": "LFO1 BI",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "lfo1.bi",
+      "function": "LFO 1, -5 to +5 V."
+    },
+    {
+      "id": "jack.out_lfo2_uni",
+      "label": "LFO2 UNI",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "lfo2.uni",
+      "function": "LFO 2, 0 to +5 V."
+    },
+    {
+      "id": "jack.out_lfo2_bi",
+      "label": "LFO2 BI",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "lfo2.bi",
+      "function": "LFO 2, -5 to +5 V."
+    },
+    {
+      "id": "jack.out_assign",
+      "label": "ASSIGN",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "asgout.out",
+      "function": "Assignable output."
+    },
+    {
+      "id": "jack.rear_input",
+      "label": "INPUT",
+      "location": "rear",
+      "direction": "in",
+      "signal": "audio",
+      "connector": "6.35 mm TS",
+      "node": "extin.in",
+      "function": "External audio to the VCFs (duplicates EXT IN)."
+    },
+    {
+      "id": "jack.rear_output",
+      "label": "OUTPUT",
+      "location": "rear",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "6.35 mm TS",
+      "node": "out.main",
+      "function": "Main line output via MAIN VOL."
+    },
+    {
+      "id": "jack.phones",
+      "label": "PHONES",
+      "location": "rear",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "6.35 mm TRS",
+      "node": "out.phones",
+      "function": "Headphones with own level control."
+    },
+    {
+      "id": "jack.midi_in",
+      "label": "MIDI IN",
+      "location": "front",
+      "direction": "in",
+      "signal": "midi",
+      "connector": "5-pin DIN",
+      "node": "midi.din",
+      "function": "MIDI input (front panel, LEVELS section)."
+    },
+    {
+      "id": "jack.midi_thru",
+      "label": "MIDI THRU",
+      "location": "rear",
+      "direction": "out",
+      "signal": "midi",
+      "connector": "5-pin DIN",
+      "node": "midi.thru",
+      "function": "Mirror of MIDI IN; carries unplayed notes when poly chained."
+    },
+    {
+      "id": "jack.usb",
+      "label": "USB",
+      "location": "rear",
+      "direction": "in",
+      "signal": "midi",
+      "connector": "USB 2.0 Type B",
+      "node": "midi.usb",
+      "function": "Class-compliant USB MIDI; SynthTribe settings and firmware."
+    },
+    {
+      "id": "power",
+      "label": "DC IN",
+      "location": "rear",
+      "direction": "in",
+      "signal": "power",
+      "connector": "DC barrel",
+      "node": null,
+      "function": "12 V 1000 mA adaptor (supplied); Eurorack power when mounted (800 mA on +12 V, per Behringer)."
+    }
+  ],
+  "connections": [
+    {
+      "id": "c001",
+      "from": "midi.pitch1",
+      "to": "porta.in1",
+      "signal": "cv",
+      "kind": "fixed"
+    },
+    {
+      "id": "c002",
+      "from": "midi.pitch2",
+      "to": "porta.in2",
+      "signal": "cv",
+      "kind": "fixed",
+      "note": "equals pitch 1 unless PARA is on"
+    },
+    {
+      "id": "c003",
+      "from": "porta.out1",
+      "to": "osc1.pitch_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "osc1.midi_enable",
+        "equals": true
+      }
+    },
+    {
+      "id": "c004",
+      "from": "porta.out2",
+      "to": "osc2.pitch_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "osc2.midi_enable",
+        "equals": true
+      }
+    },
+    {
+      "id": "c005",
+      "from": "osccv.out",
+      "to": "osc1.pitch_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "note": "summed"
+    },
+    {
+      "id": "c006",
+      "from": "osccv.out",
+      "to": "osc2.pitch_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "note": "summed"
+    },
+    {
+      "id": "c007",
+      "from": "osc1.out",
+      "to": "osc2.sync_in",
+      "signal": "sync",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "osc.sync",
+        "equals": true
+      }
+    },
+    {
+      "id": "c008",
+      "from": "osc1.out",
+      "to": "oscmix.in1",
+      "signal": "audio",
+      "kind": "fixed"
+    },
+    {
+      "id": "c009",
+      "from": "osc2.out",
+      "to": "oscmix.in2",
+      "signal": "audio",
+      "kind": "fixed"
+    },
+    {
+      "id": "c010",
+      "from": "oscmix.out",
+      "to": "wf.in",
+      "signal": "audio",
+      "kind": "normalled",
+      "broken_by": "jack.in_wf"
+    },
+    {
+      "id": "c011",
+      "from": "wf.out",
+      "to": "vcf1.in",
+      "signal": "audio",
+      "kind": "normalled",
+      "broken_by": "jack.in_vcf1"
+    },
+    {
+      "id": "c012",
+      "from": "noise.out",
+      "to": "vcf1.in",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "noise.level"
+    },
+    {
+      "id": "c013",
+      "from": "extin.out",
+      "to": "vcf1.in",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "extin.level"
+    },
+    {
+      "id": "c014",
+      "from": "lfo1.bi",
+      "to": "vcf1.mod_in",
+      "signal": "cv",
+      "kind": "normalled",
+      "broken_by": "jack.in_vcf1_freq",
+      "amount": "vcf1.mod_depth",
+      "note": "LFO 1 is the default cutoff modulator"
+    },
+    {
+      "id": "c015",
+      "from": "adsr1.out",
+      "to": "vcf1.cutoff_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "vcf1.env_depth"
+    },
+    {
+      "id": "c016",
+      "from": "porta.out1",
+      "to": "vcf1.cutoff_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "any": [
+          {
+            "param": "vcf.key",
+            "equals": "vcf1"
+          },
+          {
+            "param": "vcf.key",
+            "equals": "both"
+          }
+        ]
+      },
+      "note": "key tracking"
+    },
+    {
+      "id": "c017",
+      "from": "midi.velocity",
+      "to": "vcf1.cutoff_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vcf1.mod2_src",
+        "equals": "velocity"
+      },
+      "amount": "vcf1.mod2_depth"
+    },
+    {
+      "id": "c018",
+      "from": "midi.modwheel",
+      "to": "vcf1.cutoff_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vcf1.mod2_src",
+        "equals": "modwheel"
+      },
+      "amount": "vcf1.mod2_depth"
+    },
+    {
+      "id": "c019",
+      "from": "midi.aftertouch",
+      "to": "vcf1.cutoff_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vcf1.mod2_src",
+        "equals": "aftertouch"
+      },
+      "amount": "vcf1.mod2_depth"
+    },
+    {
+      "id": "c020",
+      "from": "wf.out",
+      "to": "vcf2.in",
+      "signal": "audio",
+      "kind": "normalled",
+      "broken_by": "jack.in_vcf2"
+    },
+    {
+      "id": "c021",
+      "from": "noise.out",
+      "to": "vcf2.in",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "noise.level"
+    },
+    {
+      "id": "c022",
+      "from": "extin.out",
+      "to": "vcf2.in",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "extin.level"
+    },
+    {
+      "id": "c023",
+      "from": "lfo2.bi",
+      "to": "vcf2.mod_in",
+      "signal": "cv",
+      "kind": "normalled",
+      "broken_by": "jack.in_vcf2_freq",
+      "amount": "vcf2.mod_depth",
+      "note": "LFO 2 is the default cutoff modulator"
+    },
+    {
+      "id": "c024",
+      "from": "adsr1.out",
+      "to": "vcf2.cutoff_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "vcf2.env_depth"
+    },
+    {
+      "id": "c025",
+      "from": "porta.out1",
+      "to": "vcf2.cutoff_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "any": [
+          {
+            "param": "vcf.key",
+            "equals": "vcf2"
+          },
+          {
+            "param": "vcf.key",
+            "equals": "both"
+          }
+        ]
+      },
+      "note": "key tracking"
+    },
+    {
+      "id": "c026",
+      "from": "midi.velocity",
+      "to": "vcf2.cutoff_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vcf2.mod2_src",
+        "equals": "velocity"
+      },
+      "amount": "vcf2.mod2_depth"
+    },
+    {
+      "id": "c027",
+      "from": "midi.modwheel",
+      "to": "vcf2.cutoff_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vcf2.mod2_src",
+        "equals": "modwheel"
+      },
+      "amount": "vcf2.mod2_depth"
+    },
+    {
+      "id": "c028",
+      "from": "midi.aftertouch",
+      "to": "vcf2.cutoff_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vcf2.mod2_src",
+        "equals": "aftertouch"
+      },
+      "amount": "vcf2.mod2_depth"
+    },
+    {
+      "id": "c029",
+      "from": "lfo1.bi",
+      "to": "vcf2.mod_in",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vcf.link",
+        "equals": "mod"
+      },
+      "amount": "vcf2.mod_depth",
+      "note": "VCF 2 uses VCF 1's modulation source (LFO 1 or whatever is patched to VCF1 FREQ)"
+    },
+    {
+      "id": "c030",
+      "from": "lfo1.bi",
+      "to": "vcf2.mod_in",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vcf.link",
+        "equals": "inverse"
+      },
+      "amount": "vcf2.mod_depth",
+      "note": "inverted VCF 1 modulation source"
+    },
+    {
+      "id": "c031",
+      "from": "vcf1.out",
+      "to": "fltmix.in1",
+      "signal": "audio",
+      "kind": "fixed"
+    },
+    {
+      "id": "c032",
+      "from": "vcf2.out",
+      "to": "fltmix.in2",
+      "signal": "audio",
+      "kind": "fixed"
+    },
+    {
+      "id": "c033",
+      "from": "fltmix.out",
+      "to": "vca1.in",
+      "signal": "audio",
+      "kind": "normalled",
+      "broken_by": "jack.in_vca1"
+    },
+    {
+      "id": "c034",
+      "from": "vcf2.out",
+      "to": "vca2.in",
+      "signal": "audio",
+      "kind": "normalled",
+      "broken_by": "jack.in_vca2"
+    },
+    {
+      "id": "c035",
+      "from": "adsr2.out",
+      "to": "vca1.cv",
+      "signal": "cv",
+      "kind": "normalled",
+      "broken_by": "jack.in_vca1_cv"
+    },
+    {
+      "id": "c036",
+      "from": "adsr2.out",
+      "to": "vca2.cv",
+      "signal": "cv",
+      "kind": "normalled",
+      "broken_by": "jack.in_vca2_cv"
+    },
+    {
+      "id": "c037",
+      "from": "vca1.out",
+      "to": "out.in",
+      "signal": "audio",
+      "kind": "normalled",
+      "broken_by": "jack.in_out",
+      "amount": "out.main_vol"
+    },
+    {
+      "id": "c038",
+      "from": "midi.gate",
+      "to": "adsr1.gate",
+      "signal": "gate",
+      "kind": "normalled",
+      "broken_by": "jack.in_adsr1",
+      "confidence": "inferred",
+      "note": "MIDI gate normalled; manual says each envelope is triggered via its In jack"
+    },
+    {
+      "id": "c039",
+      "from": "midi.gate",
+      "to": "adsr2.gate",
+      "signal": "gate",
+      "kind": "normalled",
+      "broken_by": "jack.in_adsr2",
+      "confidence": "inferred",
+      "note": "MIDI gate normalled; manual says each envelope is triggered via its In jack"
+    },
+    {
+      "id": "c040",
+      "from": "midi.gate",
+      "to": "asr1.gate",
+      "signal": "gate",
+      "kind": "normalled",
+      "broken_by": "jack.in_asr1",
+      "confidence": "inferred",
+      "note": "MIDI gate normalled; manual says each envelope is triggered via its In jack"
+    },
+    {
+      "id": "c041",
+      "from": "midi.gate",
+      "to": "asr2.gate",
+      "signal": "gate",
+      "kind": "normalled",
+      "broken_by": "jack.in_asr2",
+      "confidence": "inferred",
+      "note": "MIDI gate normalled; manual says each envelope is triggered via its In jack"
+    },
+    {
+      "id": "c042",
+      "from": "midi.clock",
+      "to": "lfo1.clock",
+      "signal": "clock",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "lfo1.sync",
+        "equals": true
+      }
+    },
+    {
+      "id": "c043",
+      "from": "midi.gate",
+      "to": "lfo1.trig",
+      "signal": "gate",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "lfo1.retrig",
+        "equals": true
+      },
+      "note": "key retrigger (MIDI)"
+    },
+    {
+      "id": "c044",
+      "from": "midi.clock",
+      "to": "lfo2.clock",
+      "signal": "clock",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "lfo2.sync",
+        "equals": true
+      }
+    },
+    {
+      "id": "c045",
+      "from": "midi.gate",
+      "to": "lfo2.trig",
+      "signal": "gate",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "lfo2.retrig",
+        "equals": true
+      },
+      "note": "key retrigger (MIDI)"
+    },
+    {
+      "id": "c046",
+      "from": "adsr1.out",
+      "to": "att1.in",
+      "signal": "cv",
+      "kind": "normalled",
+      "broken_by": "jack.in_att1"
+    },
+    {
+      "id": "c047",
+      "from": "lfo1.bi",
+      "to": "att2.in",
+      "signal": "cv",
+      "kind": "normalled",
+      "broken_by": "jack.in_att2"
+    },
+    {
+      "id": "c048",
+      "from": "lfo1.bi",
+      "to": "cvmix.in1",
+      "signal": "cv",
+      "kind": "normalled",
+      "broken_by": "jack.in_cvmix1"
+    },
+    {
+      "id": "c049",
+      "from": "lfo2.bi",
+      "to": "cvmix.in2",
+      "signal": "cv",
+      "kind": "normalled",
+      "broken_by": "jack.in_cvmix2"
+    },
+    {
+      "id": "c050",
+      "from": "osc1.sub",
+      "to": "sum.a",
+      "signal": "audio",
+      "kind": "normalled",
+      "broken_by": "jack.in_sum_a",
+      "note": "unpatched SUM outputs a mix of the two sub-oscillators"
+    },
+    {
+      "id": "c051",
+      "from": "osc2.sub",
+      "to": "sum.b",
+      "signal": "audio",
+      "kind": "normalled",
+      "broken_by": "jack.in_sum_b"
+    },
+    {
+      "id": "c052",
+      "from": "asgin.out",
+      "to": "osc1.pitch_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "asgin.dest",
+        "equals": "osc1"
+      },
+      "amount": "asgin.depth"
+    },
+    {
+      "id": "c053",
+      "from": "asgin.out",
+      "to": "osc2.pitch_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "asgin.dest",
+        "equals": "osc2"
+      },
+      "amount": "asgin.depth"
+    },
+    {
+      "id": "c054",
+      "from": "asgin.out",
+      "to": "osc1.pitch_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "asgin.dest",
+        "equals": "osc12"
+      },
+      "amount": "asgin.depth"
+    },
+    {
+      "id": "c055",
+      "from": "asgin.out",
+      "to": "osc2.pitch_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "asgin.dest",
+        "equals": "osc12"
+      },
+      "amount": "asgin.depth"
+    },
+    {
+      "id": "c056",
+      "from": "asgin.out",
+      "to": "vcf1.cutoff_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "asgin.dest",
+        "equals": "vcf1"
+      },
+      "amount": "asgin.depth"
+    },
+    {
+      "id": "c057",
+      "from": "asgin.out",
+      "to": "vcf2.cutoff_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "asgin.dest",
+        "equals": "vcf2"
+      },
+      "amount": "asgin.depth"
+    },
+    {
+      "id": "c058",
+      "from": "asgin.out",
+      "to": "vcf1.cutoff_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "asgin.dest",
+        "equals": "vcf12"
+      },
+      "amount": "asgin.depth"
+    },
+    {
+      "id": "c059",
+      "from": "asgin.out",
+      "to": "vcf2.cutoff_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "asgin.dest",
+        "equals": "vcf12"
+      },
+      "amount": "asgin.depth"
+    },
+    {
+      "id": "c060",
+      "from": "porta.out1",
+      "to": "asgout.in1",
+      "signal": "cv",
+      "kind": "fixed"
+    },
+    {
+      "id": "c061",
+      "from": "porta.out2",
+      "to": "asgout.in2",
+      "signal": "cv",
+      "kind": "fixed"
+    },
+    {
+      "id": "c062",
+      "from": "midi.velocity",
+      "to": "asgout.vel",
+      "signal": "cv",
+      "kind": "fixed"
+    },
+    {
+      "id": "c063",
+      "from": "midi.modwheel",
+      "to": "asgout.mw",
+      "signal": "cv",
+      "kind": "fixed"
+    },
+    {
+      "id": "c064",
+      "from": "midi.aftertouch",
+      "to": "asgout.at",
+      "signal": "cv",
+      "kind": "fixed"
+    }
+  ],
+  "indicators": [
+    {
+      "id": "octave_leds",
+      "module": "osc1",
+      "label": "OCTAVE 8/16/32 LEDs (x2)",
+      "kind": "led",
+      "function": "Range per VCO; all off = free; chase during power-up calibration."
+    },
+    {
+      "id": "wave_leds",
+      "module": "osc1",
+      "label": "wave LEDs (tone mod, pulse, saw, triangle, sine)",
+      "kind": "led",
+      "function": "Selected shape per VCO (red VCO 1, white VCO 2); brighter LED = dominant wave when blended."
+    },
+    {
+      "id": "button_leds",
+      "module": "lfo1",
+      "label": "button LEDs",
+      "kind": "led",
+      "function": "Red = first of a pair (VCO 1, VCF 1, LFO/ASR 1), white = second; both = both. Flash in second-panel mode."
+    },
+    {
+      "id": "wf_mode_leds",
+      "module": "wf",
+      "label": "wavefolder mode LEDs AM, 1/2, 1, BP",
+      "kind": "led",
+      "function": "Wavefolder mode."
+    },
+    {
+      "id": "vcf_mode_leds",
+      "module": "vcf1",
+      "label": "filter mode LEDs LP/BP/HP (x2)",
+      "kind": "led",
+      "function": "Filter modes; also show note priority in second panel."
+    },
+    {
+      "id": "lfo_wave_leds",
+      "module": "lfo1",
+      "label": "LFO wave LEDs (x2 columns)",
+      "kind": "led",
+      "function": "LFO shapes; also show second-panel selections (e.g. VCF second modulation source)."
+    },
+    {
+      "id": "midi_leds",
+      "module": "midi",
+      "label": "MIDI IN LEDs (2)",
+      "kind": "led",
+      "function": "Light when notes arrive on the selected channel (presumably one per VCO)."
+    }
+  ],
+  "behaviours": [
+    {
+      "id": "b01",
+      "name": "Second panel",
+      "applies_to": ["osc1", "osc2", "vcf1", "vcf2", "lfo1", "lfo2", "midi", "asgin", "asgout"],
+      "rule": "Hold a button 2 s until it flashes, then use other buttons or the LFO encoder to set hidden options; press again to exit. Can be disabled so only SynthTribe changes them."
+    },
+    {
+      "id": "b02",
+      "name": "Shared controls",
+      "applies_to": ["lfo1", "lfo2", "asr1", "asr2"],
+      "rule": "SHIFT (red/white) chooses which LFO the encoder, 1 SHOT, SYNC and RETRIG edit, and which ASR the six ASR buttons edit."
+    },
+    {
+      "id": "b03",
+      "name": "Paraphony",
+      "applies_to": ["midi", "osc1", "osc2"],
+      "rule": "With PARA on, two notes go one to each VCO through shared filters, VCAs and envelopes; the note priority and an optional key split decide which VCO gets which note."
+    },
+    {
+      "id": "b04",
+      "name": "Normalled patchbay",
+      "applies_to": ["wf", "vcf1", "vcf2", "vca1", "vca2", "att1", "att2", "cvmix", "sum"],
+      "rule": "In jacks marked as overriding an internal feed break it when patched; taking an Out jack never breaks internal routing."
+    },
+    {
+      "id": "b05",
+      "name": "VCA 2",
+      "applies_to": ["vca2"],
+      "rule": "VCA 2 (fed by VCF 2) only appears on its Out jack; only VCA 1 reaches the main and phones outputs unless patched via OUT (IN)."
+    },
+    {
+      "id": "b06",
+      "name": "Wavefolder bypass with external input",
+      "applies_to": ["wf"],
+      "rule": "If an external signal is patched to WF IN, BP mode lets the internal oscillator mix through to the VCFs instead."
+    },
+    {
+      "id": "b07",
+      "name": "ASR combinations",
+      "applies_to": ["asr1", "asr2"],
+      "rule": "LOOP, BOUNCE, SUST, INV, REV and RETRIG combine freely; LOOP does nothing with SUST on."
+    },
+    {
+      "id": "b08",
+      "name": "MIDI-only functions",
+      "applies_to": ["porta", "adsr1", "lfo1"],
+      "rule": "Portamento (legato only), ADSR retrigger and LFO key retrigger work only under MIDI control."
+    },
+    {
+      "id": "b09",
+      "name": "Calibration",
+      "applies_to": ["osc1", "osc2"],
+      "rule": "Auto-calibrates at every power-up (octave LEDs chase); manual recalibration with OSC PARA + ASR RETRIG held."
+    }
+  ],
+  "example_patches": [
+    {
+      "id": "init_mono",
+      "name": "Default mono voice",
+      "source": "manual",
+      "settings": {
+        "osc.para": false,
+        "wf.mode": "bypass",
+        "vcf1.mode": "lowpass",
+        "vcf2.mode": "lowpass",
+        "fltmix.mix": 0,
+        "vca1.bias": 0
+      },
+      "description": "Factory-normalled path with no cables: two VCOs to both filters, ADSR 2 on the VCAs. Values illustrative.",
+      "confidence": "inferred"
+    },
+    {
+      "id": "sync_sweep",
+      "name": "Envelope-swept sync",
+      "source": "manual",
+      "settings": {
+        "osc.sync": true,
+        "osc2.tune": 7,
+        "asr1.attack": 2,
+        "asr1.release": 5
+      },
+      "description": "Manual suggestion: mix an external keyboard CV (e.g. Behringer Swing) with an ASR in CV MIX and feed VCO 2 with sync on. Patch: keyboard CV -> CV MIX1, ASR1 out -> CV MIX2, CV MIX out -> OSC2 in.",
+      "confidence": "inferred"
+    },
+    {
+      "id": "fold",
+      "name": "Wavefolded lead",
+      "source": "manual",
+      "settings": {
+        "wf.mode": "full",
+        "wf.folds": 6,
+        "wf.sym": 2
+      },
+      "description": "Full-intensity folding with offset symmetry for added harmonics.",
+      "confidence": "inferred"
+    }
+  ],
+  "midi": {
+    "receives": [
+      {
+        "message": "note_on"
+      },
+      {
+        "message": "note_off"
+      },
+      {
+        "message": "velocity"
+      },
+      {
+        "message": "control_change",
+        "note": "CC1/CC33 mod wheel (14-bit), CC64 sustain"
+      },
+      {
+        "message": "channel_pressure"
+      },
+      {
+        "message": "clock"
+      },
+      {
+        "message": "sysex",
+        "note": "full settings set; header F0 00 20 32 00 01 25 00 74 10 <SSPKT> <value> F7"
+      }
+    ],
+    "transmits": [
+      {
+        "message": "thru",
+        "note": "MIDI THRU mirrors input; poly chain passes unplayed notes"
+      }
+    ],
+    "cc_map": {
+      "1": "mod wheel MSB (VCF second modulation, Assign Out)",
+      "33": "mod wheel LSB",
+      "64": "sustain pedal"
+    },
+    "channel_note": "Channel 1-16 from rear DIP switches or a software setting (SynthTribe/SysEx 0x10, 0x11).",
+    "note": "Pitch bend is not mentioned in the Proton manual, Behringer's spec list or the SysEx table (which has no bend range entry). The Neutron receives pitch bend with a 0-24 semitone range (default 2) set by SysEx; Proton support is unconfirmed.",
+    "sysex_family_note": "Proton uses the newer Behringer header F0 00 20 32 00 01 25 ...; the Neutron uses F0 00 20 32 28 <device id> ... with different sub-command numbers."
+  },
+  "specifications": {
+    "vco_range_hz": [0.7, 50000],
+    "vco_tune": "+/-13 semitones",
+    "pulse_width": "10-90%",
+    "vcf": "2 x 12 dB/oct LP/BP/HP, 10 Hz-15 kHz",
+    "lfo_hz": [0.01, 200],
+    "adsr": "A 0.3 ms-7 s (42 s), D 2.4 ms-20 s (116 s), R 1.5 ms-24 s (120 s); slow-mode maxima in brackets",
+    "asr": "A 0-8 s, R 0-31 s",
+    "cv_range_v": [-5, 5],
+    "patch_points": "64 (40 in, 24 out), 3.5 mm",
+    "controls": 68,
+    "outputs": "6.35 mm TS line, 6.35 mm TRS phones",
+    "midi": "5-pin DIN in (front), thru (rear), USB-B",
+    "power": "12 V DC 1000 mA adaptor; Eurorack draw 800 mA +12 V",
+    "eurorack_hp": 80,
+    "dimensions_mm": {
+      "width": 424,
+      "height": 94,
+      "depth": 136
+    },
+    "weight_kg": 2.0,
+    "dimensions_source": "Thomann (cased unit)",
+    "firmware_described": "unknown; current firmware 1.0.3 (June 2025)",
+    "app": "SynthTribe v3.2.4 (per Behringer product page)",
+    "operating_temp_c": "5-45 (Behringer product page and safety section; Getting Started says 5-40)",
+    "eurorack": "removable from case; rack mount with Model D rack ears"
+  },
+  "omitted_from_source": [
+    "safety, legal, FCC and disposal text",
+    "glossary",
+    "Quick Start Guide (Eurorack removal procedure; not included)"
+  ],
+  "not_in_source": [
+    "Eurorack module depth (not found online)",
+    "pitch bend handling (not found online; not in Behringer's spec list)",
+    "OSC MIX and ENV DEPTH polarity (not found online)",
+    "whether patched OSC CV sums with or replaces MIDI pitch (not found online)",
+    "whether VCF IN also replaces noise and external input (not found online)",
+    "which firmware the manual describes (not stated; latest is 1.0.3)",
+    "how the filters are set 'in series' (feature list and press claim series or parallel; no series control or routing is described)"
+  ],
+  "source_inconsistencies": [
+    "VCF FREQ input: 'can be externally controlled by a voltage... via the In patchbay' and also 'modulated by a voltage... which will replace LFO 1 as the modulation source'; there is one FREQ jack per filter, and for VCF 2 the default source is LFO 2.",
+    "Calibration: 'no manual calibration function', but the extra panel table lists OSC PARA + ASR RETRIG held 2 s to recalibrate.",
+    "Poly chain: text says hold OSC SYNC 2 s to toggle; the extra panel table says OSC SYNC (second panel) then PARA.",
+    "LFO 2 key tracking base note is entered with 'MIDI Note' then 'LFO 1 Shot' (same as LFO 1).",
+    "F/S: panel LEDs show either, neither or both ADSRs slow; the SysEx entry 0x63 is a single 0-1 value.",
+    "Sub-oscillator waveform is set per oscillator on the panel, but SysEx has one 'Sub Osc shape' entry (0x49); SysEx lists 'pulse' where the text says 'square'.",
+    "Oscillator portamento SysEx: '0 = 12 semitone glide; 18 = greater than 12 semitone glide; 0C = no glide', default 0C; values and labels conflict.",
+    "Paraphonic priority: text says BPF = 'Osc 1 first note, Osc 2 second'; the table says priority decides the first note and 'reaction to a third note'.",
+    "Range LEDs: text says the range buttons step 'from 8' down to 32''; SysEx default range is 2 (32') while free mode is 3.",
+    "Operating temperature: 5-45 C in the safety section, 5-40 C in Getting Started.",
+    "LFO 2 second panel: 'press the LFO retrig button for two seconds, then para. Press return again to exit'; there is no RETURN button.",
+    "Filter Mix 'is fed to 1VCAs' (typo for VCA 1); 'Attentuverters', 'Proiton', 'sthe econd panel' typos.",
+    "Feature list mentions 'tone mod, pulse, sawtooth, triangle, and sine' but the sub-oscillator and LFO lists differ (no ramp on sub, LFO adds ramp, no tone mod).",
+    "ASR 'Decay' flags (SysEx 0x6D, 0x74) appear only in the SysEx table.",
+    "Feature list and press say the VCFs 'can be configured in parallel or series'; the manual describes no series switch (series needs a patch cable, e.g. VCF 1 out to VCF 2 IN).",
+    "Feature list claims 'MIDI clock sync, key sync, phase and depth controls' for the LFOs; no phase control is described."
+  ],
+  "modelling_gaps": [
+    {
+      "topic": "Patched oscillator CV",
+      "detail": "OSC1/OSC2 jacks are modelled as separate oscillator inputs with no internal normal; whether they add to or replace MIDI pitch is not stated."
+    },
+    {
+      "topic": "Link",
+      "detail": "LINK is modelled from LFO 1; in reality VCF 2 follows whatever is driving VCF 1's modulation input."
+    },
+    {
+      "topic": "Shared buttons",
+      "detail": "Shared LFO and ASR buttons are modelled as separate per-unit parameters with a SHIFT note."
+    },
+    {
+      "topic": "SysEx-only settings",
+      "detail": "Settings with no panel access have access 'app' and 'midi' (SysEx) only."
+    },
+    {
+      "topic": "Neutron alignment",
+      "detail": "Ids follow the Proton's doubled sections (osc1/osc2, vcf1/vcf2, vca1/vca2, adsr1/adsr2, lfo1/lfo2). Neutron equivalents: mixer.osc_mix -> oscmix.mix, filter.* -> vcf1/vcf2, env1 -> adsr2 (VCA role), env2 -> adsr1 (filter role), lfo -> lfo1, vca -> vca1. Gaps where the Proton manual is silent are filled from the Neutron by analogy and marked inferred."
+    },
+    {
+      "topic": "Noise routing",
+      "detail": "Noise is modelled entering both VCFs directly, as the Proton manual says. On the Neutron noise goes through the oscillator mixer before the VCF input, so it is cut by patching VCF IN; whether the Proton's VCF IN also cuts noise is unknown."
+    },
+    {
+      "topic": "Envelope gates",
+      "detail": "MIDI gate normalled to all four envelope gate jacks (inferred)."
+    }
+  ]
+}

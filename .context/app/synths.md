@@ -283,6 +283,7 @@ when absent**, added synth by synth:
 | Dual filter, additive waves, INTRO      | filter `sep` (SVF: two 12 dB sections in series, `sep` octaves apart around the cutoff; `bp` is high-pass into low-pass); osc `macro.model` `additive` with `partials`; `lfo.vibSrc` (the `vib` signal carries another signal, faded in)       | Oxford OSCar                |
 | Folder and filter, bit sequencers       | `labyrinth` (replaces the fixed voice; presses `LabyrinthPress`; meter `lab`)                                                                                                                                                                  | Moog Labyrinth              |
 | Four different channels, chained        | `channels` (`rest`, `assign`, `pairs`, `memory`, `pan`), and `chain` on each channel after the first (`sync`, `phase`, `fm`, `cut`); meter `chans` (stereo)                                                                                    | Vermona PERfourMER MKII     |
+| Folder, two filters, looping ASRs       | `proton` (after the fixed oscillators, in place of the mixer, filter and VCA); osc `waveScan.step` / `gain`; `scan` on `lfo` / `lfo2` with dests `lfoShape` / `lfo2Shape`; dest `lfo2Trig`                                                     | Behringer PROTON            |
 
 `channels` runs up to four whole voices, each with its own settings: the top-level params are the first and
 `channels.rest` the others. Each one's level is its `vca.gain`, `pan` places it, and `volume` is the master. A channel's
@@ -315,6 +316,15 @@ moves (BIT SHIFT + RESET and the rest) each a press of its own.
 The definition (t-271) draws the BUFFER only while its app-only EDIT switch (`seq.edit`, `ui`) is lit, as `show`
 conditions: a bit button over each lamp, a voltage knob beside it, LENGTH and QTZ SCALE knobs. Unlit, each bit lamp is an
 `led` with `litWhen: { lab, bit }`, read from the meter's `lab`: green under a play head, red on an on bit; `chained` tells it a head counts along SEQ1's length then SEQ2's, as the core stores them.
+`proton` keeps the fixed voice's oscillators, noise, LFOs, `env1` / `env2` and utilities, and puts its own path after
+them: a wavefolder, two parallel 12 dB filters crossfaded by `mix` into VCA 1, a VCA 2 only its jack hears, two ASR
+envelopes that loop, bounce, reverse and invert, and a CV crossfader. It writes the voice's `vcf1`, `vcf2`, `vca` and
+`out`, and reads its `res` (VCF 1), `amp` and `vcaIn` (VCA 1), `extIn` and `delayIn` (the output), so those jacks need
+no new names. Its own `ptn*` destinations have no built-in normals: a definition names every one, including
+`ptnWfIn` ← `oscMix`, `ptnVcf1In` / `ptnVcf2In` ← `ptnWf`, `vcaIn` ← `ptnMix` and `ptnGate1` / `ptnGate2` ← `gate`.
+`filter`, `noise.level`, `ext.level` and `vca` do nothing to its sound; `proton.noise` and `proton.ext` go straight into
+both filters. `ptnMod1` / `ptnMod2` take a source at full scale, since `vcf[n].mod` is the depth and `link` is worked
+out in the core. `audio/proton-core.ts` lists what the spec leaves open and the app chose.
 RESET, NEXT and TRIGGER are not settings: a `button` with `press` (and `ui: true`) holds no value, and each click sends
 the engine a `{ type: 'press', name }` message. A press carried in the settings would fire again whenever a sound
 loads, an undo lands or a lane moves the panel.
