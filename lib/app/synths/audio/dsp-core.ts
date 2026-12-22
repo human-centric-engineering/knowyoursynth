@@ -4206,6 +4206,8 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
     chanShape = '',
     chanLinked = false,
     chanMix = 0,
+    chanMixIn = 0,
+    chanMixHp = 0,
     chanBuf: Float32Array[] = [];
   const chanMeters: MeterEvent[] = [];
   // each channel's gain on each side, and where it is heading: channel 1 left, right, channel 2 left, …
@@ -4885,7 +4887,10 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
             // channel's own; heard down a cable one sample late, and without the tuning tone
             chans[c].setOut(chanMix);
           }
-          chanMix = Math.tanh(mix * vol * 1.35);
+          // DC blocked as the outputs are, or a loop through an insert settles on a constant
+          chanMixHp += mix - chanMixIn - 0.0025 * chanMixHp;
+          chanMixIn = mix;
+          chanMix = Math.tanh(chanMixHp * vol * 1.35);
         }
       } else for (let c = 0; c < chanCount; c++) chans[c].process(chanBuf[c].subarray(i, i + k), k);
       if (phrase) phrasePos += k;
@@ -4940,7 +4945,11 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
           first = k;
           over = Math.max(over, m.overload || 0);
         }
-        lamps[k] = { gate: live && !!m.gate, env1: live ? m.env1 || 0 : 0, lfo: m.lfo || 0 };
+        lamps[k] = {
+          gate: live && !!m.gate,
+          env1: live ? m.env1 || 0 : 0,
+          lfo: live ? m.lfo || 0 : 0,
+        };
         oscV[k] = m.oscV?.[0] || 0;
         oscHz[k] = m.oscHz?.[0] || 0;
         oscLv[k] = m.oscLv?.[0] || 0;

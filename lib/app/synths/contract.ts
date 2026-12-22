@@ -1606,6 +1606,11 @@ export interface RoutingEdge {
    * and needs its `when` and `levels` to be heard. The jack must not be `add` (an `add` jack sums).
    */
   breaks?: string;
+  /**
+   * With `breaks`: the `when` and `levels` come before the jack, on what the cable replaces, so a cable there is heard
+   * whatever they are (the PERfourMER's VOLUME, before its INSERT).
+   */
+  ownLevels?: boolean;
 }
 
 // ─── EngineParams ────────────────────────────────────────────────────────────
@@ -2313,7 +2318,7 @@ export interface ChainParams {
    * `'lfo'`: this channel's LFO 1 runs at its LFO 1's phase, moved on by `phase`, and its own rate does nothing.
    */
   sync?: 'osc' | 'lfo';
-  /** Cycles (0.5 is 180 degrees), with `sync: 'lfo'`. */
+  /** Cycles ahead of it (0.5 is 180 degrees; 0.75 is a quarter behind), with `sync: 'lfo'`. */
   phase?: number;
   /**
    * Linear FM of Oscillator 1 by the whole of the channel before (its VCA's output before `vca.gain`): the frequency is

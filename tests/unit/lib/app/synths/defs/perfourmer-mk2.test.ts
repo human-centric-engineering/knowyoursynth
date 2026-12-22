@@ -149,6 +149,9 @@ describe('PERfourMER MKII between channels', () => {
     expect(channels({ 'ch2.sync': 'vco' })[1].chain).toMatchObject({ sync: 'osc' });
     const lfo = channels({ 'ch2.sync': 'lfo', 'ch2.lfo_speed': 10 })[1].chain;
     expect(lfo).toMatchObject({ sync: 'lfo', phase: 0.5 });
+    // the engine's phase runs ahead: a quarter behind is three quarters ahead
+    expect(channels({ 'ch2.sync': 'lfo', 'ch2.lfo_speed': 5 })[1].chain?.phase).toBe(0.75);
+    expect(channels({ 'ch2.sync': 'lfo', 'ch2.lfo_speed': 0 })[1].chain?.phase).toBe(0);
     expect(readout('ch2.lfo_speed', 5, { 'ch2.sync': 'lfo' })).toBe('90° behind');
     expect(readout('ch2.lfo_speed', 10)).toBe('250 Hz');
   });
@@ -258,6 +261,19 @@ describe('PERfourMER MKII signal map', () => {
   });
 });
 
+describe('PERfourMER MKII INSERT on the signal map', () => {
+  it('lights a cable into a channel whose own VOLUME is at 0', () => {
+    const s = routingState(perfourmer, routing, {
+      values: perfourmer.init,
+      cables: [{ from: 'j.ch1.out', to: 'j.ch2.insert' }],
+    });
+    expect(perfourmer.init['ch2.volume']).toBe(0);
+    expect(s.cables[0].live).toBe(true);
+    expect(s.blocks['ch2_out']).toBe(true);
+    expect(s.blocks['ch2_vca']).toBe(false);
+  });
+});
+
 describe('PERfourMER MKII cables explained', () => {
   const explain = (from: string, to: string, set: ControlValues = {}) => {
     const e = explainCable(perfourmer, from, to, { ...perfourmer.init, ...set }, [{ from, to }]);
@@ -268,6 +284,8 @@ describe('PERfourMER MKII cables explained', () => {
   it('calls one channel into the next a re-route, and a channel into itself or the mix into any a loop', () => {
     expect(explain('j.ch1.out', 'j.ch2.ext_in').kind).toBe('Audio re-route');
     expect(explain('j.ch1.out', 'j.ch2.ext_in').hear).toMatch(/^Channel 1’s output goes into/);
+    expect(explain('j.ch1.out', 'j.ch2.ext_in').does).toContain('There is no level knob');
+    expect(explain('j.ch1.out', 'j.ch2.ext_in').does).not.toContain('own level knob');
     expect(explain('j.ch1.out', 'j.ch1.ext_in').kind).toBe('Feedback loop');
     expect(explain('j.ch1.out', 'j.ch1.ext_in').hear).toMatch(/^A feedback loop/);
     expect(explain('j.out_l', 'j.ch3.ext_in').kind).toBe('Feedback loop');

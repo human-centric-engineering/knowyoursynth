@@ -236,6 +236,7 @@ function channel(ch: Channel): {
         signal: 'audio',
         levels: [p('volume')],
         breaks: `j.ch${ch}.insert`,
+        ownLevels: true,
       },
       { id: cid(ch, 20), from: b('out'), to: 'master', signal: 'audio' },
       ...(lead

@@ -1275,7 +1275,7 @@ export function explainCable(
     does.push(
       `A full-strength signal here moves ${unit} by as much as ${sizeText(group, jackAmt)}${typeof b.amt === 'function' ? ', with its depth knob where it is now' : ''}: up when the signal is positive, down when it is negative.`
     );
-  if (group === 'audioIn' && bDest === 'extIn')
+  if (group === 'audioIn' && bDest === 'extIn' && !ownDoes)
     does.push(
       'This is an extra audio input to the mixer. Whatever arrives is mixed in alongside the oscillators, at the level set by this input’s own level knob.'
     );

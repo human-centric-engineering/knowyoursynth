@@ -81,8 +81,8 @@ const envTime = (v: number): number => expMap(v / 10, 0.002, 10);
 const cutoffHz = (v: number): number => expMap(v / 10, 20, 20000);
 /** Spec `lfo_speed`: 0.05 to 250 Hz. */
 const lfoHz = (v: number): number => expMap(v / 10, 0.05, 250);
-/** SPEED with SYNC on LFO: the phase, 0 to 180 degrees, in cycles. */
-const lfoPhase = (v: number): number => clamp(v, 0, 10) / 20;
+/** SPEED with SYNC on LFO: how far behind the LFO above it runs, 0 to 180 degrees, in cycles. */
+const lfoLag = (v: number): number => clamp(v, 0, 10) / 20;
 /** Reasoned: the spec gives no glide range, only that its longest is modest. */
 const glideS = (v: number): number => Math.pow(v / 10, 3) * 2;
 /** Spec `tune`: seven semitones either way. */
@@ -646,7 +646,7 @@ for (const ch of CHANNELS) {
     module: 'lfo',
     name: name('LFO speed'),
     fmt: (v: number, values?: ControlValues) =>
-      values?.[id('sync')] === 'lfo' ? `${Math.round(lfoPhase(v) * 360)}° behind` : fmtHz(lfoHz(v)),
+      values?.[id('sync')] === 'lfo' ? `${Math.round(lfoLag(v) * 360)}° behind` : fmtHz(lfoHz(v)),
     help:
       ch === 1
         ? 'How fast channel 1’s LFO runs, from one cycle in 20 seconds to 250 a second, fast enough to be a tone of its own.'
@@ -1042,9 +1042,10 @@ function channel(v: ControlValues, ctx: EngineContext, ch: Channel): ChannelVoic
   if (wave === 'square') add('lfo', 'pw1', lfoWidth(at('vco_lfo_int')));
   add('lfo', 'cutoff', Math.pow(at('vcf_lfo_int') / 10, 2) * 4);
   const sync = pick('sync');
+  // the engine's `phase` runs ahead, so a lag is the rest of the cycle
   const chain: ChainParams = {
     ...(sync === 'vco' ? { sync: 'osc' as const } : {}),
-    ...(sync === 'lfo' ? { sync: 'lfo' as const, phase: lfoPhase(at('lfo_speed')) } : {}),
+    ...(sync === 'lfo' ? { sync: 'lfo' as const, phase: (1 - lfoLag(at('lfo_speed'))) % 1 } : {}),
     fm: ch > 1 ? fmPitch(at('fm')) : 0,
     cut: ch > 1 ? fmCutoff(at('fm')) : 0,
   };

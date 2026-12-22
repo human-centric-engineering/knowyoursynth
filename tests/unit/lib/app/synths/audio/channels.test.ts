@@ -195,6 +195,17 @@ describe('the chain from one channel to the next', () => {
     expect(c).toBeLessThanOrEqual(hi);
   });
 
+  it('a phase of three quarters is a quarter of a cycle behind, not ahead', () => {
+    // 5 Hz: a quarter is 50 ms, so channel 2 moved 50 ms earlier matches channel 1
+    const r = render(
+      synth([tremolo(5), tremolo(5, { sync: 'lfo', phase: 0.75 })], { pan: [-1, 1] }),
+      { len: ms(1000), stereo: true, events: [on(0, 69)] }
+    );
+    const [l, q] = [r.out, r.right!];
+    expect(together(l.subarray(0, ms(900)), q.subarray(ms(50), ms(950)))).toBeGreaterThan(0.9);
+    expect(together(l.subarray(ms(50), ms(950)), q.subarray(0, ms(900)))).toBeLessThan(-0.9);
+  });
+
   it('FM puts sidebands round the pitch, and a modulator at volume 0 still feeds it', () => {
     // the modulator runs a fifth up, so the first sidebands sit at half and two and a half times the carrier
     const fifth = oscSine(12 * Math.log2(1.5));
@@ -508,6 +519,19 @@ describe('the `out` signal, down a cable', () => {
     const loud = heard({ volume: 0.4 }, [-1, 1])(0).l / heard({ volume: 0.2 }, [-1, 1])(0).l;
     // once for the level of the outputs, and again for what the cable carries
     expect(loud).toBeGreaterThan(3);
+  });
+});
+
+describe('the mix patched back into an insert', () => {
+  it('lets go when the keys do, though the loop is louder than what goes in', () => {
+    const p = synth([voice(), voice()], { pan: [0, 0] });
+    const cables = [{ src: 'out', dst: 'delayIn', amt: 1, sp: 0, dp: 0 }];
+    // a note, a rest, then the same note: a loop stuck on a constant would squash the second one
+    const events = [on(0, 57), off(300, 57), on(1500, 57)];
+    const { out } = render({ ...p, volume: 1, cables }, { len: ms(1800), stereo: true, events });
+    const first = rms(out.subarray(ms(150), ms(290)));
+    expect(first).toBeGreaterThan(0.01);
+    expect(rms(out.subarray(ms(1650), ms(1790))) / first).toBeGreaterThan(0.8);
   });
 });
 

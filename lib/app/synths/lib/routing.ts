@@ -155,7 +155,7 @@ function sends(def: SynthDef, id: string, values: ControlValues): boolean {
 
 /**
  * Which blocks, edges and cables of `routing` the patch uses. A cable into a jack that breaks a normal takes the
- * normal's place, and is heard only under the normal's switches and levels. A cable from a jack whose gain is at
+ * normal's place, and is heard only under the normal's switches and levels, unless they are its `ownLevels`. A cable from a jack whose gain is at
  * zero carries nothing.
  */
 export function routingState(
@@ -178,7 +178,9 @@ export function routingState(
     const normal = normalAt.get(c.to);
     const signal: RoutingCableState['signal'] =
       audio.has(c.from) && audio.has(c.to) ? 'audio' : 'cv';
-    const on = sends(def, c.from, input.values) && (!normal || enabled(def, normal, input));
+    const on =
+      sends(def, c.from, input.values) &&
+      (!normal || !!normal.ownLevels || enabled(def, normal, input));
     return [{ from: c.from, to: c.to, fromBlock, toBlock, signal, on }];
   });
 
