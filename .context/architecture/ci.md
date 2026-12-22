@@ -627,6 +627,11 @@ round-robin to balance chunk sizes and measured **worse than not chunking at
 all** (3.98GB against 3.28GB), because striping puts a slice of every directory
 in every chunk and each one then loads nearly the whole type graph.
 
+**FORK: a folder with its own `tsconfig.json` gets its own chunk**, on top of the
+`CI_LINT_CHUNKS` count. ESLint keeps one TypeScript program per `tsconfig.json`,
+so a chunk that mixes two projects pays for both. `scripts/app/sounds` peaks near
+4.7GB alone, and ran out of a 6144 cap beside other files at 4 chunks and at 6.
+
 **Re-measure rather than reason.** `.github/workflows/lint-memory-probe.yml` is
 dispatch-only, gates nothing, and reproduces the table above on your own runner
 and tree. Two traps make armchair tuning unreliable: peak RSS is partly a

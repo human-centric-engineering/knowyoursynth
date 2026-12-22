@@ -300,6 +300,54 @@ export function chunk(items, count) {
 }
 
 /**
+ * FORK: directories below the root that carry their own `tsconfig.json`.
+ *
+ * @param {() => string} [listFiles] NUL-delimited `git ls-files` output.
+ * @returns {string[]}
+ */
+export function nestedProjectRoots(
+  listFiles = () =>
+    execFileSync('git', ['-C', ROOT, 'ls-files', '-z', '--', '*/tsconfig.json'], {
+      encoding: 'utf8',
+    })
+) {
+  return listFiles()
+    .split('\0')
+    .filter((file) => file.endsWith('/tsconfig.json'))
+    .map((file) => dirname(file))
+    .sort();
+}
+
+/**
+ * FORK: the plan `main` runs. Each nested TypeScript project gets a chunk of its
+ * own, on top of the `count` chunks the rest of the tree is split into.
+ *
+ * `projectService` builds one Program per `tsconfig.json` and keeps it for the
+ * life of the process, so a chunk holding files from two projects pays for both.
+ * `scripts/app/sounds` is 19MB of source and peaks near 4.7GB alone; beside
+ * files of the root project it went past a 6144 cap at 4 chunks and at 6. A
+ * higher count cannot fix that: 97 files are too few for `chunk` to split off.
+ *
+ * @param {readonly string[]} files
+ * @param {number} count
+ * @param {readonly string[]} projectRoots
+ * @returns {string[][]}
+ */
+export function planChunks(files, count, projectRoots) {
+  // Longest first, so a file belongs to its nearest project.
+  const roots = [...projectRoots].sort((a, b) => b.length - a.length);
+  /** @type {Map<string, string[]>} */
+  const own = new Map(projectRoots.map((root) => [root, []]));
+  /** @type {string[]} */
+  const rest = [];
+  for (const file of files) {
+    const root = roots.find((r) => file.startsWith(`${r}/`));
+    (own.get(root ?? '') ?? rest).push(file);
+  }
+  return [...chunk(rest, count), ...own.values()].filter((c) => c.length > 0);
+}
+
+/**
  * Every file ESLint would lint, repo-relative and sorted.
  *
  * Sourced from `git ls-files` (tracked files only — an untracked scratch file is
@@ -512,6 +560,7 @@ export async function main(argv = process.argv.slice(2), deps = {}) {
     targets = await lintTargets(),
     chunks = chunksFromEnv(env, warn),
     run = runChunk,
+    projectRoots = nestedProjectRoots(),
   } = deps;
 
   if (targets.length === 0) {
@@ -525,7 +574,7 @@ export async function main(argv = process.argv.slice(2), deps = {}) {
     return 1;
   }
 
-  const plan = chunk(targets, chunks);
+  const plan = planChunks(targets, chunks, projectRoots);
   log(`chunked-lint: ${targets.length} files in ${plan.length} sequential chunk(s).`);
 
   let worst = 0;
