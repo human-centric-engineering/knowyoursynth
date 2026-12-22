@@ -791,7 +791,7 @@ for (const n of UNITS) {
     943,
     398,
     'RETRIG',
-    `Every new gate starts ${asr} again. Off, a cycle under way runs to its end first.`
+    `Every new note starts ${asr} again. Off, a note played while a cycle is under way does not start another.`
   );
 }
 
