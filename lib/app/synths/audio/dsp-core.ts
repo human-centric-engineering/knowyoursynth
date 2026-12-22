@@ -882,8 +882,6 @@ function createVoice(
     scanPos: 0,
     scanStep: false,
     scanGain: 1,
-    scanStep: false,
-    scanGain: 1,
     sub: 0,
     subSt: 0,
     syncGate: false,
