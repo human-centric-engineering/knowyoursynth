@@ -59,6 +59,7 @@
     { "id": "motor-synth-mkii", "order": 56, "listed": true },
     { "id": "oscar", "order": 57, "listed": true },
     { "id": "labyrinth", "order": 58, "listed": true },
-    { "id": "se-02", "order": 59, "listed": true }
+    { "id": "se-02", "order": 59, "listed": true },
+    { "id": "mono-lancet-15", "order": 60, "listed": true }
   ]
 }

@@ -1,0 +1,41 @@
+{
+  "synth": "mono-lancet-15",
+  "title": "A Perfourmer’s voice, on the desk",
+  "intro": "Vermona’s synths are made in Markneukirchen, in the German region of Saxony. The Mono Lancet put a single voice much like one channel of the Perfourmer in a small desktop box with nearly every control on its own knob or switch, and no menus or memories. The ’15 is that instrument again, with more LFO waves and a new power supply; Vermona left the sound and the rest of the panel as they were.",
+  "timeline": [
+    {
+      "year": "2002",
+      "name": "Vermona MARS",
+      "text": "A one-voice analogue synth, the start of Vermona’s modern range."
+    },
+    {
+      "year": "2003",
+      "name": "Vermona Perfourmer",
+      "tag": "The voice",
+      "text": "Four analogue voices in one box, each with its own row of controls. One channel of the later Perfourmer MkII has the same filter, TRACK switch, amplifier modes and TRIG and SEQ test buttons as the Mono Lancet."
+    },
+    {
+      "year": "2010",
+      "name": "Vermona Mono Lancet",
+      "text": "The first one: the same two oscillators, filter and envelope on the same panel, with three LFO waves on a switch, an AC adapter, and a port for the Modular Dock."
+    },
+    {
+      "year": "2016",
+      "name": "Vermona Mono Lancet ’15",
+      "tag": "This synth",
+      "text": "Shown in March 2016 and on sale that April. Six LFO waves on a rotary knob, a DC adapter and a USB port for firmware updates."
+    }
+  ],
+  "relatives": [
+    {
+      "name": "Vermona Mono Lancet",
+      "years": "2010",
+      "text": "The original. It sounds the same, but its LFO has only triangle, square and random."
+    },
+    {
+      "name": "Vermona Perfourmer MkII",
+      "years": "The revised Perfourmer",
+      "text": "The big relation: four voices side by side, each with a filter, envelope and amplifier modes like the Lancet’s."
+    }
+  ]
+}

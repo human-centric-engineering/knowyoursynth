@@ -138,6 +138,7 @@ describe('heardFor for a native synth', () => {
     oscar: [],
     labyrinth: [],
     'se-02': [],
+    'mono-lancet-15': [],
   };
   const records = (list: HeardEntry[]): [string, string?][] =>
     list.map((e) => (e.sound === undefined ? [e.song ?? ''] : [e.song ?? '', e.sound]));
