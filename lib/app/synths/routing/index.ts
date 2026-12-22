@@ -62,6 +62,7 @@ import { routing as oscar } from '@/lib/app/synths/routing/oscar';
 import { routing as labyrinth } from '@/lib/app/synths/routing/labyrinth';
 import { routing as se02 } from '@/lib/app/synths/routing/se-02';
 import { routing as monoLancet15 } from '@/lib/app/synths/routing/mono-lancet-15';
+import { routing as perfourmerMk2 } from '@/lib/app/synths/routing/perfourmer-mk2';
 import { routing as crema } from '@/lib/app/synths/routing/crema';
 import { routing as sh09 } from '@/lib/app/synths/routing/sh-09';
 import { routing as sh5 } from '@/lib/app/synths/routing/sh-5';
@@ -128,6 +129,7 @@ export const SYNTH_ROUTINGS: SynthRouting[] = [
   labyrinth,
   se02,
   monoLancet15,
+  perfourmerMk2,
 ];
 
 /** The routings built from their definition, by synth id. */

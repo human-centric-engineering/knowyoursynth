@@ -230,6 +230,8 @@ interface VoiceOsc {
   sub: number;
   subSt: number;
   syncGate: boolean;
+  /** `OscParams.pwMute`. */
+  pwMute: boolean;
   skew: number;
   skewT: number;
   sineShape: number;
@@ -862,6 +864,7 @@ function createVoice(
     sub: 0,
     subSt: 0,
     syncGate: false,
+    pwMute: false,
     skew: -1,
     skewT: -1,
     sineShape: 0,
@@ -1446,6 +1449,7 @@ function createVoice(
       o.fmDepth = q.fmLin ? q.fmLin.depth : 0;
       // `syncGate` (CAT SYNC MODE A): as well as the hard sync, the oscillator is silent for the second half of each master cycle
       o.syncGate = !!q.syncGate;
+      o.pwMute = !!q.pwMute;
       // `skew` 0..1 (VCS3 SHAPE): the triangle output rises for that share of the cycle, so it leans into a ramp either
       // side of 0.5. `sineShape` −1..1 (VCS3 Oscillator 1 SHAPE): the sine output folds towards a rectified sine.
       o.skewT = q.skew == null ? -1 : Math.min(Math.max(q.skew, 0.005), 0.995);
@@ -3387,10 +3391,11 @@ function createVoice(
           let pulse = 0;
           if (outs || o.pulse || o.tmod) {
             let pw = o.pw + ev(k === 2 && pwSplit ? DI.pw3 : DI.pw1 + (k > 1 ? 1 : k));
+            const shut = o.pwMute && (pw <= 0 || pw >= 1);
             pw = pw < 0.03 ? 0.03 : pw > 0.97 ? 0.97 : pw;
             let ph2 = ph - pw;
             if (ph2 < 0) ph2 += 1;
-            pulse = (ph < pw ? 1 : -1) + blep(ph, dt) - blep(ph2, dt) - (2 * pw - 1);
+            pulse = shut ? 0 : (ph < pw ? 1 : -1) + blep(ph, dt) - blep(ph2, dt) - (2 * pw - 1);
             if (o.pulse) y += pulse * o.pulse;
             if (o.tmod) y += 0.6 * (saw + (2 * ph2 - 1 - blep(ph2, dt))) * o.tmod;
           }

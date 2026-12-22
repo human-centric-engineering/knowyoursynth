@@ -1080,6 +1080,8 @@ export type LedColor = 'red' | 'amber' | 'blue' | 'green' | 'white' | 'yellow';
  *   (the Subharmonicon's Sequencer 2).
  * - `{ lab, bit }` one of the Labyrinth's bit lamps: sequencer `lab` (0 SEQ1, 1 SEQ2), bit `bit` (0-based). It lights
  *   green under a play head and red on an on bit, whatever the led's `color` (`LabyrinthMeters`).
+ * - `{ chan, on }` a lamp of one channel (0-based) of a `channels` synth: `'gate'` while its note is held, `'env1'` as
+ *   bright as its Envelope 1, `'lfo'` on its LFO's high half.
  */
 export type LitWhen =
   | 'power'
@@ -1095,7 +1097,8 @@ export type LitWhen =
   | { osc: number }
   | { seq: number }
   | { seq2: number }
-  | { lab: number; bit: number };
+  | { lab: number; bit: number }
+  | { chan: number; on: 'gate' | 'env1' | 'lfo' };
 
 export interface LedDecor extends DecorCommon {
   t: 'led';
@@ -1570,11 +1573,15 @@ export type RoutingWhen =
  * - `{ id, off }`, 0 at the value `off` and rising away from it (MOD MIX fully right silences source A); a switch
  *   is 0 at `off` and 1 anywhere else;
  * - `{ id, pow }`, a continuous control's amount raised to `pow`, for a knob the engine curves (MOD DEPTH squared);
+ * - `{ id, off, side }`, a continuous control on one side of `off` only, for a knob that sends to one place each way (the
+ *   PERfourMER's LFO INT: `'down'` to the pitch, `'up'` to the pulse width);
  * - `{ sum }`, the parts added (MOD DEPTH plus the mod wheel).
  * The id `@wheel` is the mod wheel. A value that is missing is 0, as `toEngine()` hears it.
  */
 export type RoutingLevel =
-  string | { id: string; off?: ControlValue; pow?: number } | { sum: RoutingLevel[] };
+  | string
+  | { id: string; off?: ControlValue; pow?: number; side?: 'up' | 'down' }
+  | { sum: RoutingLevel[] };
 
 /**
  * One connection between two blocks, inside the synth. Cables are not edges: they come from the patch, and a matrix
@@ -1709,6 +1716,11 @@ export interface OscParams {
    * plays as given, so it should be the crossfade at `pos`. Other waves in `mix` are left as they are.
    */
   waveScan?: { shapes: ScanShape[]; pos: number };
+  /**
+   * The pulse goes silent when its width reaches either end, as modulation deeper than the cycle takes it (the
+   * PERfourMER's LFO INT); without it the width stops at 3 and 97 %.
+   */
+  pwMute?: boolean;
   /** Silent for the second half of each master cycle as well as synced (CAT SYNC MODE A). */
   syncGate?: boolean;
   /** 0..1: the triangle output leans into a ramp (VCS3). */

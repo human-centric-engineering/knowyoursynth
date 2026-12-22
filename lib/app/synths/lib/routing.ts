@@ -81,7 +81,7 @@ export function holds(when: RoutingWhen, values: ControlValues): boolean {
 function amount(def: SynthDef, level: RoutingLevel, input: RoutingInput): number {
   if (typeof level !== 'string' && 'sum' in level)
     return level.sum.reduce((t, l) => t + amount(def, l, input), 0);
-  const { id, off, pow = 1 } = typeof level === 'string' ? { id: level } : level;
+  const { id, off, pow = 1, side } = typeof level === 'string' ? { id: level } : level;
   if (id === WHEEL) return Math.max(input.wheel ?? 0, 0);
   const c = controlMap(def)[id];
   const v = input.values[id];
@@ -89,6 +89,7 @@ function amount(def: SynthDef, level: RoutingLevel, input: RoutingInput): number
   if (c?.kind !== 'cont') return v === off ? 0 : 1;
   if (typeof v !== 'number') return 0;
   const zero = typeof off === 'number' ? off : c.min;
+  if ((side === 'up' && v < zero) || (side === 'down' && v > zero)) return 0;
   return Math.pow(Math.abs(v - zero) / (c.max - c.min), pow);
 }
 
@@ -400,7 +401,7 @@ export function routingProblems(def: SynthDef, routing: SynthRouting): string[] 
   };
   const checkLevel = (where: string, l: RoutingLevel): void => {
     if (typeof l !== 'string' && 'sum' in l) return l.sum.forEach((x) => checkLevel(where, x));
-    const { id, off, pow } = typeof l === 'string' ? { id: l } : l;
+    const { id, off, pow, side } = typeof l === 'string' ? { id: l } : l;
     if (id === WHEEL) return;
     const c = controls[id];
     if (!c) return void problems.push(`${where}: no control ${id}`);
@@ -409,6 +410,8 @@ export function routingProblems(def: SynthDef, routing: SynthRouting): string[] 
       problems.push(`${where}: ${id} is not continuous; give it an off value`);
     if (pow !== undefined && (c.kind !== 'cont' || !(pow > 0)))
       problems.push(`${where}: ${id} cannot take pow ${pow}`);
+    if (side !== undefined && (c.kind !== 'cont' || typeof off !== 'number'))
+      problems.push(`${where}: ${id} has a side but no centre to have it on`);
   };
 
   const breaker = new Map<string, string>();
