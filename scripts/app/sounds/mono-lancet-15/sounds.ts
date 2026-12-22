@@ -143,7 +143,7 @@ export const SOUNDS: SoundSpec[] = [
     id: 'ml15-noise-hat',
     name: 'Noise Hats',
     ref: 'White noise alone, cut into short ticks by the envelope: the use the guide suggests for MIX fully right',
-    artist: 'Electro',
+    artist: 'Drum machines',
     tags: ['perc', 'noise', 'drums'],
     level: 1,
     blurb: 'Crisp, ticking hi-hats from nothing but hiss.',
