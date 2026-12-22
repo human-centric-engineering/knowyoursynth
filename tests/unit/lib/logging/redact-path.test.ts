@@ -76,6 +76,15 @@ describe('collapseDynamicSegments', () => {
     expect(collapseDynamicSegments(path)).toBe(path);
   });
 
+  // FORK (Know Your Synth, t-399): on routes we declare in `lib/app/credential-paths.ts`.
+  it('leaves a declared route’s own placeholder alone, and still collapses a code there', () => {
+    expect(collapseDynamicSegments('/synths/[id]/s/[slug]')).toBe('/synths/[id]/s/[slug]');
+    expect(scrubUrlsInText('GET /synths/[id]/s/[slug]')).toBe('GET /synths/[id]/s/[slug]');
+    expect(scrubUrlsInText('GET /synths/model-d/s/ab12cd34ef')).toBe(
+      'GET /synths/model-d/s/[param]'
+    );
+  });
+
   it('leaves a 19-character token alone (documented limit)', () => {
     expect(collapseDynamicSegments('/x/Ab3dEf6hIj9kLm2nO')).toBe('/x/Ab3dEf6hIj9kLm2nO');
   });
