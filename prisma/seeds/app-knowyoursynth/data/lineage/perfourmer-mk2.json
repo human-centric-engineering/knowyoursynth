@@ -1,0 +1,36 @@
+{
+  "synth": "perfourmer-mk2",
+  "title": "Four monosynths that listen to each other",
+  "intro": "Vermona builds the PERfourMER in Erlbach, in the German region of Saxony. It is four complete analogue synths in one box, each with its own row of knobs, and nothing is shared or stored: to make a four-note chord sound even, you set four filters alike by hand. The MKII added links from each channel to the next, so the four can also be one very large patch.",
+  "timeline": [
+    {
+      "year": "2003",
+      "name": "Vermona PERfourMER",
+      "tag": "The original",
+      "text": "Four analogue channels on a panel five rack units high. It had no sine or triangle, no sync between oscillators and no envelope to pitch, but its filters’ key tracking was a knob and its LFOs could reach the amplifiers."
+    },
+    {
+      "year": "2010",
+      "name": "Vermona Mono Lancet",
+      "text": "A small desktop monosynth with the same filter, TRACK switch and amplifier modes as one PERfourMER channel, and a second oscillator in place of the other three voices."
+    },
+    {
+      "year": "2012",
+      "name": "Vermona PERfourMER MKII",
+      "tag": "This synth",
+      "text": "Announced in November 2011 and on sale from February 2012, on a taller panel. New here: sine and triangle, pulse-width modulation, envelope to pitch, sync of the oscillators or LFOs from channel to channel, sample and hold, and all six play modes on one switch."
+    }
+  ],
+  "relatives": [
+    {
+      "name": "Vermona Mono Lancet ’15",
+      "years": "2016",
+      "text": "The closest thing to one channel on its own: a like filter, envelope and MODE switch, with two oscillators to mix."
+    },
+    {
+      "name": "Oberheim Four Voice",
+      "years": "1975",
+      "text": "An earlier synth on the same idea, from another maker: four separate SEM synth modules played as a polyphonic keyboard, each with its own knobs to match by hand."
+    }
+  ]
+}

@@ -460,3 +460,27 @@ describe('leaving and coming back', () => {
     expect(r.events.some((e) => e.type === 'phraseEnd')).toBe(true);
   });
 });
+
+describe('a pulse that can go silent (`pwMute`)', () => {
+  const pulse = (pw: number, pwMute: boolean) =>
+    rms(
+      steady(
+        render(
+          synth([
+            voice({ osc: [{ level: 0.5, mix: { pulse: 1 }, semi: 0, pw, pwMute }] }),
+            hidden(),
+          ]),
+          held
+        ).out
+      )
+    );
+
+  it('is silent with its width at or past either end', () => {
+    for (const pw of [-0.2, 0, 1, 1.2]) expect(pulse(pw, true), String(pw)).toBeLessThan(1e-4);
+  });
+
+  it('sounds the same as ever between them, and at the ends without the flag', () => {
+    expect(pulse(0.3, true)).toBeCloseTo(pulse(0.3, false), 10);
+    expect(pulse(0, false)).toBeGreaterThan(1e-3);
+  });
+});

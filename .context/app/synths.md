@@ -213,7 +213,7 @@ Silkscreen and hardware that is not a control: `Decor` is a union on `t` (`frame
 `tab`, `arc`, `lcd`, `motor`). Colours default to `theme.ink`; a coloured `stroke` / `fill` is print
 colour, and the outline view draws it in ink. `hw: true` prints an item in the hardware view
 only. `rect` and `path` fills may use the renderer's print patterns (`url(#kysPatMesh)` and
-friends, listed on `DecorFill`). `led` lights by `litWhen` (see `LitWhen`). `motor` is a MOTOR Synth disc seen
+friends, listed on `DecorFill`). `led` lights by `litWhen` (see `LitWhen`; `{ chan, on }` is a lamp of one channel of a `channels` synth). `motor` is a MOTOR Synth disc seen
 through its window: it turns with motor `motor` of the meter's `motorHz` (on a log scale a screen can follow), its
 print blurring as it speeds up, glows with `motorLv`, and coasts to a stop (`components/app/panel/motor-disc.tsx`).
 
@@ -289,7 +289,8 @@ when absent**, added synth by synth:
 (moved on by `phase` cycles), and `fm` and `cut` send its whole voice, before its level, to Oscillator 1's frequency
 (linear) and to the cutoff. `assign` deals out the keys: `unison`, `rotate` (one note, the next channel each time) or
 `poly`, over the channels or, with `pairs`, over 1+2 and 3+4. A key let go in `rotate`, or in `poly` with `memory`,
-hands its channel to the newest key still held and not sounding, which starts afresh. A jack names its channel in
+hands its channel to the newest key still held and not sounding, which starts afresh. An oscillator's `pwMute` lets its
+pulse go silent at the ends of its width, as the PERfourMER's LFO INT takes it. A jack names its channel in
 `part` (0 to 3), and a cable may run between any two.
 
 A synth whose sound path is `easel`, `moog` or `solar` still returns the core stubs (`osc: []` etc.).
@@ -426,7 +427,8 @@ release }`, and `delay`, `hold` where a synth has them); a stage takes `{ id, wh
   `@wheel` (`WHEEL`, from `lib/patch.ts`) in a level is the mod wheel.
 - **Levels are amounts, 0 to 1.** A continuous control's id runs from its `min` to its `max`; `{ id, off }` is 0
   at `off` and rises away from it (a switch is 0 at `off`, 1 elsewhere); `{ id, pow }` curves it as the engine
-  does (MOD DEPTH squared); `{ sum }` adds. A missing value is 0, as `toEngine()` hears it. Give a level the
+  does (MOD DEPTH squared); `{ id, off, side }` counts on one side of `off` only, for a knob that sends to one
+  place each way (the PERfourMER's LFO INT); `{ sum }` adds. A missing value is 0, as `toEngine()` hears it. Give a level the
   engine's whole product where it drops a route below a floor: Model D's source edges carry their MOD MIX share
   times the depth, as the engine's `(1 - m) * depth > 0.0005` does.
 - **Structural, not heard.** A level at zero is judged from the panel, not from the voice. The sound map answers a different question by probing the voice, asynchronously and

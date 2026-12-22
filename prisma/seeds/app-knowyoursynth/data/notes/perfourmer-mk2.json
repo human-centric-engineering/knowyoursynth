@@ -1,0 +1,74 @@
+{
+  "synth": "perfourmer-mk2",
+  "unusual": [
+    {
+      "target": "global.playmode",
+      "text": "One switch turns the same four channels into a monosynth, four voices taking turns, two pairs or a four-note poly. The D modes tie channels 1 and 2 together, and 3 and 4, so FM or sync between them still works in each pair."
+    },
+    {
+      "target": "ch2.fm",
+      "text": "FM is taken from the whole channel above, after its filter and envelope but before its VOLUME. So the modulator can be shaped like any sound, and need not be heard. One knob covers two jobs: left of centre the pitch, right of centre the filter."
+    },
+    {
+      "target": "ch2.sync",
+      "text": "One switch syncs either the oscillator or the LFO to the channel above, not both. On LFO, the SPEED knob stops setting the speed and sets how far behind the LFO runs, up to half a cycle."
+    },
+    {
+      "target": "ch1.vco_lfo_int",
+      "text": "Two knobs in one: left for vibrato (FRQ), right for pulse width (PWM). It has no click at the centre, so small amounts are easy to set. Far right, the width passes nothing and the square cuts out. The guide’s text has the two sides the other way round; the panel is right."
+    },
+    {
+      "target": "ch1.octave",
+      "text": "Beside the four octaves there are HI and LO, where the oscillator ignores the keys. LO runs slowly enough to be an extra LFO: set MODE to ON and send it to the next channel with FM."
+    },
+    {
+      "target": "ch1.wave",
+      "text": "Noise and off (EXT) are on the wave switch, so a channel plays an oscillator or noise, never both. There is no mixer in a channel; to layer, use another channel."
+    },
+    {
+      "target": "ch1.vca_mode",
+      "text": "The gate symbol gives the loudness a plain on and off, which frees the one envelope for the pitch or the filter. ON leaves the channel sounding all the time: a drone, or a steady source of FM."
+    },
+    {
+      "target": "ch1.resonance",
+      "text": "Past about 3 o’clock the filter whistles a sine wave. With WAVE at EXT and TRACK at 100 it becomes the channel’s oscillator, in tune over about three octaves."
+    },
+    {
+      "target": "ch1.track",
+      "text": "Three fixed amounts on a switch, 0, 50 and 100 percent, where the first PERfourMER had a knob."
+    },
+    {
+      "target": "ch1.volume",
+      "text": "VOLUME sets the channel’s own OUT as well as its share of the mix, but not what it sends to the next channel’s FM."
+    },
+    {
+      "target": "ch1.trig",
+      "text": "Each channel has a button that plays it with nothing plugged in, a note or a test sequence, for setting up a sound with both hands on the knobs. Here all four start and stop the sequencer under the panel."
+    },
+    {
+      "target": "global.trig_lock",
+      "text": "The switch has a tuning tone built in: a steady 440 Hz at the outputs to set the four TUNE knobs against."
+    },
+    {
+      "target": "j.ch1.ext_in",
+      "text": "Each socket is two in one: the tip of the plug and its ring do different jobs, so EXT IN shares a socket with VCO OUT, and OUT with INSERT. The app draws the two contacts side by side."
+    }
+  ],
+  "limits": {
+    "intro": "Every knob and switch that shapes the sound is modelled on all four channels: the oscillator, filter, envelope, amplifier and LFO, SYNC and FM between channels, the six play modes, the 440 Hz tone and the four sockets on each channel. The pitch wheel bends five semitones either way and the mod wheel narrows the squares.",
+    "items": [
+      {
+        "title": "What is not modelled",
+        "text": "The functions behind the EDIT button stay fixed: the two wheels work on every channel, while velocity, aftertouch, auto glide, legato, the LFO’s square wave and its sync to MIDI clock are off. All four channels follow the same keys, so you cannot give each a MIDI channel and a part of its own. The test notes and sequences are left out, as the guide does not say what they play, and so are the CV and gate inputs of the other version."
+      },
+      {
+        "title": "Where the app differs",
+        "text": "Analogue oscillators wander a little with temperature, so the hardware needs tuning now and then; the app’s stay where you tune them, so four alike sound tidier here. A real insert cable splits each stereo socket; here you patch its two contacts separately."
+      },
+      {
+        "title": "Ranges that are the app’s own",
+        "text": "The panel’s scales have no numbers, so the app counts 0 to 10, or −5 to 5 on the knobs with a centre. The LFO’s 0.05 to 250 Hz, TUNE’s seven semitones, MASTER TUNE’s one and the five-semitone bend are the guide’s. It gives no figures for the envelope times (here 2 ms to 10 s), glide (up to 2 s), the cutoff (20 Hz to 20 kHz), where HI and LO run (here about 8 Hz to 8 kHz and one cycle in 8 seconds to 32 Hz), or how far the envelope, LFO, FM and mod wheel reach, so those are reasoned."
+      }
+    ]
+  }
+}

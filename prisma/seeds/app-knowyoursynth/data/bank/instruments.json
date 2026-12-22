@@ -1014,6 +1014,16 @@
       "source": "https://www.vermona.com/en/news/detail/succession-mono-lancet-15/"
     },
     {
+      "id": "vermona-perfourmer-mk2",
+      "name": "Vermona PERfourMER MKII",
+      "maker": "Vermona",
+      "year": "2012",
+      "kind": "module",
+      "app": ["perfourmer-mk2"],
+      "text": "Four complete analogue monosynths in one desktop or rack box, each with a VCO, a 24dB low-pass filter, an ADSR, an LFO and its own row of knobs. The channels can sync and modulate one another, and play as one, in turn, in pairs or as a four-note poly.",
+      "source": "https://www.soundonsound.com/node/4904671"
+    },
+    {
       "id": "arturia-microfreak",
       "name": "Arturia MicroFreak",
       "maker": "Arturia",

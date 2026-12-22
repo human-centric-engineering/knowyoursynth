@@ -271,6 +271,13 @@ describe('routingProblems', () => {
     return e;
   };
 
+  it('refuses a side on a level with no centre', () => {
+    const problems = edit((r) => {
+      edge(r, 'c50').levels = [{ id: 'filter.cutoff', side: 'up' }];
+    });
+    expect(problems).toContain('edge c50: filter.cutoff has a side but no centre to have it on');
+  });
+
   it('refuses a switch the definition does not have', () => {
     expect(
       edit((r) => {
