@@ -846,8 +846,8 @@ export interface JackCommon {
   /** Unambiguous name when two jacks share a panel label (`'LFO (triangle)'`). Defaults to `label`. */
   name?: string;
   unusual?: string;
-  /** Which voice of a two-voice synth (`dual`) the jack belongs to. */
-  part?: 0 | 1;
+  /** Which voice of a two-voice synth (`dual`), or channel of a `channels` one, the jack belongs to. */
+  part?: 0 | 1 | 2 | 3;
   /**
    * A plain-English reason this jack's cable cannot be heard with the panel as
    * it is, naming the control to move; `null` when it can.
@@ -2145,10 +2145,10 @@ export interface EngineCable {
   amt: number;
   /** Sums with the normal instead of breaking it. */
   add: boolean;
-  /** Source and destination voice of a `dual` synth. */
+  /** Source and destination voice of a `dual` synth, or channel of a `channels` one (0-based). */
   sp?: number;
   dp?: number;
-  /** Set by the engine: the cable reads the other voice's signal. */
+  /** Set by the engine: the cable reads another voice's signal (voice `sp`'s, on a `channels` synth). */
   x?: boolean;
 }
 
@@ -2275,13 +2275,62 @@ export interface FxParams {
 /** Two different voices (2-XM). The top-level params are the first voice. */
 export interface DualParams {
   /** The second voice: a full voice with its own settings. The volume is the top-level one. */
-  b: Omit<EngineParams, 'volume' | 'dual'>;
+  b: Omit<EngineParams, 'volume' | 'dual' | 'channels'>;
   assign: 'unison' | 'split' | 'duo';
   /** MIDI note: keys below go to the first voice. */
   split: number;
   level: [number, number];
   /** −1..1 each. */
   pan: [number, number];
+}
+
+/**
+ * What a channel of a `channels` synth takes from the channel before it (the PERfourMER's SYNC switch and FM knob). The
+ * channel before is heard as it is on the same sample, so a chain of four adds no delay.
+ */
+export interface ChainParams {
+  /**
+   * `'osc'`: its Oscillator 1 hard-syncs this channel's; a cycle it restarts restarts the next channel's in turn.
+   * `'lfo'`: this channel's LFO 1 runs at its LFO 1's phase, moved on by `phase`, and its own rate does nothing.
+   */
+  sync?: 'osc' | 'lfo';
+  /** Cycles (0.5 is 180 degrees), with `sync: 'lfo'`. */
+  phase?: number;
+  /**
+   * Linear FM of Oscillator 1 by the whole of the channel before (its VCA's output before `vca.gain`): the frequency is
+   * scaled by 1 + `fm` × that signal, and stops at zero.
+   */
+  fm?: number;
+  /** The same signal to the filter's cutoff, in octaves. */
+  cut?: number;
+}
+
+/** One of the channels after the first: a whole voice with its own settings, and its link to the channel before it. */
+export type ChannelVoice = Omit<
+  EngineParams,
+  'volume' | 'dual' | 'channels' | 'layer' | 'layer2' | 'poly' | 'arp' | 'a440'
+> & { chain?: ChainParams };
+
+/**
+ * Up to four complete monosynths side by side (the Vermona PERfourMER), each with its own settings, in stereo. The
+ * top-level params are the first channel; each one's level is its `vca.gain`, which is smoothed here, and `volume` is the
+ * master. All of them run while any one sounds, so a channel at rest still syncs the next.
+ */
+export interface ChannelsParams {
+  /** Channels 2 to 4. */
+  rest: ChannelVoice[];
+  /**
+   * How keys are shared out. `'unison'`: every channel plays every key, as one mono synth. `'rotate'`: one note at a
+   * time, each new key on the next channel round. `'poly'`: a note a channel, a free one first (the one free longest),
+   * else the oldest note is taken over.
+   */
+  assign: 'unison' | 'rotate' | 'poly';
+  /** The channels work in pairs, 1 with 2 and 3 with 4: `'rotate'` and `'poly'` then deal keys to two pairs. */
+  pairs?: boolean;
+  /** `'poly'` only: a channel let go takes up the newest key that is held but no longer sounding. */
+  memory?: boolean;
+  /** −1..1 each, the first channel's first. */
+  pan: number[];
 }
 
 /** A note per oscillator (Poly D, paraphonic). */
@@ -2317,7 +2366,17 @@ export interface ChorusParams {
  */
 export type LayerParams = Omit<
   EngineParams,
-  'volume' | 'dual' | 'layer' | 'poly' | 'arp' | 'post' | 'fx' | 'chorus' | 'ringMod' | 'tremolo'
+  | 'volume'
+  | 'dual'
+  | 'channels'
+  | 'layer'
+  | 'poly'
+  | 'arp'
+  | 'post'
+  | 'fx'
+  | 'chorus'
+  | 'ringMod'
+  | 'tremolo'
 > & {
   /**
    * A split point (MIDI note) instead of playing both on every note (the Super Gemini's SPLIT): keys below it play only
@@ -2995,6 +3054,8 @@ export interface EngineParams {
   drift?: { depth: number; rate: number };
   fx?: FxParams;
   dual?: DualParams;
+  /** Up to four separately set channels that can sync and modulate each other. Not with `poly` or `dual`. */
+  channels?: ChannelsParams;
   oscAssign?: OscAssignParams;
   chorus?: ChorusParams;
   /** Poly only: a second voice setting on every note. */

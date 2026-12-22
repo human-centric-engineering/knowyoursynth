@@ -29,6 +29,7 @@ import type {
   RingModParams,
   TremoloParams,
   EnvStage,
+  ChainParams,
 } from '@/lib/app/synths/contract';
 import { polyStack } from '@/lib/app/synths/contract';
 import { createFx } from '@/lib/app/synths/audio/dm-fx';
@@ -64,7 +65,13 @@ import {
 } from '@/lib/app/synths/audio/pattern-player';
 
 /** The settings one voice takes. A voice of a `dual` synth gets its module's settings, which carry no `volume`. */
-export type VoiceParams = Omit<EngineParams, 'volume'> & { volume?: number };
+export type VoiceParams = Omit<EngineParams, 'volume'> & {
+  volume?: number;
+  /** A channel of a `channels` synth: its link to the channel before it. */
+  chain?: ChainParams;
+  /** A cable into another channel reads this one, so it works out every signal, read here or not. */
+  open?: boolean;
+};
 
 /** A message to the synth (from the page, the worklet port or the phrase player). */
 export type SynthMessage =
@@ -96,6 +103,13 @@ type ClockTo = 'moog' | 'subharm' | 'dfam' | 'labyrinth';
 /** A message to one voice: as {@link SynthMessage}, but its params may be a `dual` module's. */
 type VoiceMessage = Exclude<SynthMessage, { type: 'params' }> | { type: 'params'; p: VoiceParams };
 
+/** One channel's lamps, on a `channels` synth. */
+export interface ChannelMeter {
+  gate: boolean;
+  env1: number;
+  lfo: number;
+}
+
 /** The meter the synth sends about 25 times a second. */
 export interface MeterEvent {
   type: 'meter';
@@ -123,8 +137,14 @@ export interface MeterEvent {
   oscV?: number[];
   oscHz?: number[];
   oscLv?: number[];
-  /** Bit k: voice k is sounding (poly and dual). */
+  /** Bit k: voice k is sounding (poly, dual and channels). */
   voices?: number;
+  /**
+   * Each channel's own lamps, on a `channels` synth. Its `oscV`, `oscHz` and `oscLv` are then the channels' first
+   * oscillators in turn, `gate`, `lfo` and the envelopes' levels the first sounding channel's, and the envelopes' stages,
+   * `cutoff` and `amp` the first channel's own.
+   */
+  chans?: ChannelMeter[];
   /** The Easel's sequencer stage, or the 960's, the DFAM's, or the Subharmonicon's Sequencer 1 (0-based). */
   seq?: number;
   /** The Subharmonicon's Sequencer 2 stage (0-based), or the Labyrinth's SEQ2 play head. */
@@ -367,14 +387,32 @@ interface SynthPhrase {
   transpose: number;
 }
 
+/** What a channel shows the next (`ChainParams`), one entry per sample of the block it last ran. */
+interface ChannelTap {
+  /** Oscillator 1's cycle restarted on this sample: how far into the sample, 0..1, else −1. */
+  sync: Float64Array;
+  /** LFO 1's phase, 0..1. */
+  lfo: Float64Array;
+  /** 1 where a one-shot LFO 1 started again: it never wraps, so its phase alone does not show it. */
+  fire: Uint8Array;
+  /** LFO 1's rate now, Hz: a channel synced to it runs at this, not at its own. */
+  lfoHz: number;
+  /** The VCA's output before `vca.gain`. */
+  amp: Float64Array;
+}
+
 /** One voice, as the poly and dual wrappers drive it. */
 interface Voice {
   handle: (m: VoiceMessage) => void;
   process: (out: Float32Array, n: number, outR?: Float32Array) => void;
   /** Silent until its next note. */
   idle: () => boolean;
-  /** Copy the signals this voice's cross-module cables read from the other voice. */
-  link: (peer: Float64Array) => void;
+  /** Copy the signals this voice's cross-module cables read from the other voice (`bank`: which channel it is). */
+  link: (peer: Float64Array, bank?: number) => void;
+  /** A channel's running state sample by sample, for the channel after it; null for any other voice. */
+  tap: ChannelTap | null;
+  /** The channel whose tap this one's `chain` reads. */
+  follow: (up: ChannelTap | null) => void;
   /** The voice's signals. */
   S: Float64Array;
   /** Some cable reads the other voice. */
@@ -633,6 +671,8 @@ export const BUILTIN_NORMALS: Record<string, string> = {
   shIn: 'noise',
   dryIn: 'out',
 };
+/** The most channels a `channels` synth has. */
+const MAX_CHANNELS = 4;
 const TWO_PI = Math.PI * 2;
 /** How near its sustain level a decaying RC envelope is said to be sustaining (`envStage()`). */
 const SUSTAIN_NEAR = 0.01;
@@ -682,12 +722,14 @@ function cycleRandom(cycle: number, k: number): number {
  * One voice. `part` = it is one of the voices of a polyphonic synth (EngineParams `poly`): the wrapper below owns the
  * phrase player, the note events and the output stage, and this voice hands back its signal before volume and clipping.
  * `shared` = that wrapper keeps the phase of the `common` LFOs; without it `common` is ignored.
+ * `channel` = it is a channel of a `channels` synth: it records a tap for the next one, and smooths `vca.gain`.
  */
 function createVoice(
   sr: number,
   onEvent: SynthEventHandler | null,
   part = false,
-  shared = false
+  shared = false,
+  channel = false
 ): Voice {
   const SI: Record<string, number> = {};
   SIGNALS.forEach((n, i) => {
@@ -706,12 +748,25 @@ function createVoice(
     if (v == null || v === 'vib') return -1;
     return SI[v] == null ? -2 : SI[v];
   };
-  // The upper half holds copies of the other voice's signals, for cables between the two modules of a `dual` synth.
+  // The upper half holds copies of the other voice's signals, for cables between the two modules of a `dual` synth; a
+  // channel has a bank for each channel.
   const NS = SIGNALS.length;
-  const S = new Float64Array(NS * 2);
+  const S = new Float64Array(NS * (channel ? 1 + MAX_CHANNELS : 2));
   S[SI.one] = 1;
   const ND = DESTS.length;
-  let xNeed: number[] = [];
+  const xNeed: number[][] = Array.from({ length: channel ? MAX_CHANNELS : 1 }, () => []);
+  const tap: ChannelTap | null = channel
+    ? {
+        sync: new Float64Array(128).fill(-1),
+        lfo: new Float64Array(128),
+        fire: new Uint8Array(128),
+        lfoHz: 0,
+        amp: new Float64Array(128),
+      }
+    : null;
+  let up: ChannelTap | null = null;
+  // a channel's `vca.gain`, smoothed: its VOLUME is a knob on a sounding voice, not a fixed trim
+  let vgNow = 1;
 
   // compiled routing: per-dest flat lists
   let destSrc: number[][] = DESTS.map(() => []);
@@ -752,7 +807,7 @@ function createVoice(
    * engine of its own (Easel, Moog, Solar, Subharmonicon, DFAM), which may read them itself.
    */
   let utilOn = true;
-  const dualPart = part && !shared;
+  let dualPart = part && !shared;
   // Each oscillator's own output signal and pitch destination (the fourth was added later, so they are not contiguous).
   const OSC_SI = [SI.osc1, SI.osc2, SI.osc3, SI.osc4];
   const PITCH_DI = [DI.pitch1, DI.pitch2, DI.pitch3, DI.pitch4];
@@ -951,7 +1006,9 @@ function createVoice(
   let lfoHzNow = 0,
     lfo2HzNow = 0;
   let lfoPhase = 0,
-    lfoTrigPrev = 0;
+    lfoTrigPrev = 0,
+    // the phase a channel's LFO last took from the channel before it
+    lfoFollow = 0;
   // Opt-in extras (added for the DeepMind): LFO delay + fade-in, sample-and-hold shapes, a second LFO, a per-voice pitch
   // offset (unison detune) and slow random drift.
   let lfoT = 0,
@@ -1194,19 +1251,22 @@ function createVoice(
       normSig[DI[d]] = SI[sig];
       normAmt[DI[d]] = Array.isArray(val) ? val[1] : 1;
     }
-    const need = new Set<number>();
+    const need = xNeed.map(() => new Set<number>());
     for (const c of P!.cables || []) {
       if (!(c.src in SI) || !(c.dst in DI)) continue;
       const d = DI[c.dst];
       if (!c.add) normSig[d] = -1;
       cabled[d] = 1;
-      // `x`: the cable comes from the other voice of a dual synth, so it reads that voice's copy (see link())
-      if (c.x) need.add(SI[c.src]);
-      destSrc[d].push(c.x ? NS + SI[c.src] : SI[c.src]);
+      // `x`: the cable comes from another voice of a dual or channels synth, so it reads that voice's copy (see link())
+      const bank = channel ? c.sp || 0 : 0;
+      if (c.x) need[bank].add(SI[c.src]);
+      destSrc[d].push(c.x ? NS * (1 + bank) + SI[c.src] : SI[c.src]);
       destAmt[d].push(c.amt);
       destBy[d].push(-1);
     }
-    xNeed = Array.from(need);
+    need.forEach((q, b) => {
+      xNeed[b] = Array.from(q);
+    });
     for (const r of P!.routes || []) {
       if (!(r.src in SI) || !(r.dst in DI)) continue;
       destSrc[DI[r.dst]].push(SI[r.src]);
@@ -1246,8 +1306,8 @@ function createVoice(
     const vs = vibSrcIndex(P!);
     if ((dualPart || sigRead[SI.vib] === 1) && vs >= 0) sigRead[vs] = 1;
     const reads = (si: number): boolean => sigRead[si] === 1;
-    eocOn = reads(SI.eoc);
-    eonOn = reads(SI.eon);
+    eocOn = dualPart || reads(SI.eoc);
+    eonOn = dualPart || reads(SI.eon);
     const p = P!;
     const wasUtil = utilOn;
     utilOn =
@@ -1265,6 +1325,10 @@ function createVoice(
   function setParams(p: VoiceParams) {
     const first = !P;
     P = p;
+    if (channel) {
+      dualPart = !!p.open;
+      if (first) vgNow = p.vca.gain == null ? 1 : p.vca.gain;
+    }
     compile();
     if (p.moog) moog.set(p.moog, new Set((p.cables || []).map((c) => c.src)), !!p.follow);
     if (p.solar) solar.set(p.solar);
@@ -2562,6 +2626,20 @@ function createVoice(
       return;
     }
     const p = P;
+    if (tap && tap.lfo.length < n) {
+      tap.sync = new Float64Array(n);
+      tap.lfo = new Float64Array(n);
+      tap.fire = new Uint8Array(n);
+      tap.amp = new Float64Array(n);
+    }
+    // the channel before this one (`chain`), and what it does to it
+    const ch = up ? p.chain : undefined;
+    const upSync = ch && ch.sync === 'osc' ? up!.sync : null;
+    const upLfo = ch && ch.sync === 'lfo' ? up!.lfo : null;
+    const upPhase = (ch && ch.phase) || 0;
+    const upFm = (ch && ch.fm) || 0,
+      upCut = (ch && ch.cut) || 0;
+    const upAmp = up && (upFm || upCut) ? up.amp : null;
     const f = p.filter;
     const diode = f.type === 'diode';
     const ladder = !diode && f.type !== 'svf';
@@ -2689,7 +2767,7 @@ function createVoice(
     const lShM = lm.sh || 0,
       lShgM = lm.shg || 0,
       lShOn = lShM !== 0 || lShgM !== 0;
-    const shgC1 = lShOn ? expCoef(0.3 / Math.max(p.lfo.rate, 0.01)) : 0;
+    const shgC1 = lShOn ? expCoef(0.3 / Math.max(upLfo ? up!.lfoHz : p.lfo.rate, 0.01)) : 0;
     const lDly = p.lfo.delay || 0;
     const L2 = p.lfo2 || null;
     const m2: LfoMix | null = L2 ? L2.mix || {} : null;
@@ -2841,7 +2919,8 @@ function createVoice(
         lfoOct === 0 ? p.lfo.rate : p.lfo.rate * Math.exp(lfoOct * Math.LN2),
         sr * 0.4
       );
-      lfoHzNow = lfoHz;
+      lfoHzNow = upLfo ? up!.lfoHz : lfoHz;
+      let lfoFired = false;
       const trig = ev(DI.lfoTrig);
       const oneShot = !!p.lfo.oneShot && !lCom;
       if (
@@ -2849,6 +2928,7 @@ function createVoice(
         ((trig > 0.5 && lfoTrigPrev <= 0.5) || (retrigFlag && (p.lfo.keySync || oneShot)))
       ) {
         lfoPhase = 0;
+        lfoFired = oneShot;
         // a one-shot never wraps, so its sample and hold takes its new value as it restarts
         if (oneShot && lShOn) lfoSh = Math.random() * 2 - 1;
       }
@@ -2856,10 +2936,27 @@ function createVoice(
       lfoPhase += lfoHz / sr;
       // 1-SHOT: half a cycle from the note, then held just short of the half (top of the triangle and square)
       if (oneShot && lfoPhase > LFO_HALF) lfoPhase = LFO_HALF;
-      const lfoWrapped = lfoPhase >= 1;
+      let lfoWrapped = lfoPhase >= 1;
       if (lfoWrapped) {
         lfoCyc[0] += Math.floor(lfoPhase);
         lfoPhase -= Math.floor(lfoPhase);
+      }
+      if (upLfo) {
+        // LFO sync: the phase of the channel before, moved on. A fall of over half a cycle is a new cycle, not PHASE turned
+        const was = lfoFollow;
+        lfoPhase = upLfo[i] + upPhase;
+        lfoPhase -= Math.floor(lfoPhase);
+        lfoFired = up!.fire[i] === 1;
+        lfoWrapped = lfoFired || was - lfoPhase > 0.5;
+        lfoFollow = lfoPhase;
+      }
+      if (tap) {
+        tap.lfo[i] = lfoPhase;
+        tap.fire[i] = lfoFired ? 1 : 0;
+        tap.lfoHz = lfoHzNow;
+        // a channel with no oscillator, or a sound path of its own, restarts nothing and modulates nothing
+        tap.sync[i] = -1;
+        tap.amp[i] = 0;
       }
       const triV = lfoPhase < 0.5 ? 4 * lfoPhase - 1 : 3 - 4 * lfoPhase;
       const sqV = lfoPhase < 0.5 ? 1 : -1;
@@ -3151,6 +3248,10 @@ function createVoice(
             if (fd > 0) hz *= 1 + fd * S[OSC_SI[o.fmFrom]];
             if (hz < 0) hz = 0;
           }
+          if (upFm && k === 0) {
+            hz *= 1 + upFm * upAmp![i];
+            if (hz < 0) hz = 0;
+          }
           if (hz > sr * 0.45) hz = sr * 0.45;
           o.inc = hz / sr;
           o.phase += o.inc;
@@ -3161,6 +3262,14 @@ function createVoice(
             o.wrapFrac = o.phase / o.inc;
             o.subSt ^= 1;
           }
+        }
+        if (upSync && nOsc && upSync[i] >= 0) {
+          // hard sync from the channel before: the cycle starts where its did, and restarts the next channel's too
+          const o = osc[0];
+          o.phase = upSync[i] * o.inc;
+          if (!o.wrapped) o.subSt ^= 1;
+          o.wrapped = true;
+          o.wrapFrac = upSync[i];
         }
         let mixSum = 0;
         for (let k = 0; k < nOsc; k++) {
@@ -3193,6 +3302,11 @@ function createVoice(
                 }
               }
             }
+          }
+          if (tap && k === 0) {
+            // after the sync within the channel, so the next one hears every restart of this oscillator
+            const by = o.syncTo >= 0 && o.syncTo < nOsc && !o.syncW ? osc[o.syncTo] : null;
+            tap.sync[i] = by && by.wrapped ? by.wrapFrac : o.wrapped ? o.wrapFrac : -1;
           }
           const ph = o.phase,
             dt = o.inc;
@@ -3439,7 +3553,8 @@ function createVoice(
           ((envAmtOn ? f.envAmt + ev(DI.envAmt) : f.envAmt) * S[envSrcIdx] +
             f.kbd * kbdOct +
             ev(DI.cutoff) +
-            accCut) *
+            accCut +
+            (upCut ? upCut * upAmp![i] : 0)) *
             Math.LN2;
         // a cutoff that has not moved since the last sample keeps its exp and tan (t-392)
         if (fcLog !== fcMemoLog) {
@@ -3688,7 +3803,12 @@ function createVoice(
         if (pn) vcaRest = ga - envTerm;
         ga = ga < 0 ? 0 : ga > 1.6 ? 1.6 : ga;
         vcaGain += (ga - vcaGain) * vcaC;
-        let y = ev(DI.vcaIn) * vcaGain * vg;
+        let y = ev(DI.vcaIn) * vcaGain;
+        if (tap) {
+          tap.amp[i] = y;
+          vgNow += (vg - vgNow) * sm;
+          y *= vgNow;
+        } else y *= vg;
         S[SI.vca] = y;
 
         // ── delay ──
@@ -3898,10 +4018,22 @@ function createVoice(
         !(perNote() && slotEnv.some((e) => e.stage !== 0)) &&
         vcaGain < 1e-6);
   /** Copy the signals this voice's cross-module cables read from the other voice (`peer` = its signal array). */
-  function link(peer: Float64Array) {
-    for (let j = 0; j < xNeed.length; j++) S[NS + xNeed[j]] = peer[xNeed[j]];
+  function link(peer: Float64Array, bank = 0) {
+    const need = xNeed[bank];
+    for (let j = 0; j < need.length; j++) S[NS * (1 + bank) + need[j]] = peer[need[j]];
   }
-  return { handle, process, idle, link, S, linked: () => xNeed.length > 0 };
+  return {
+    handle,
+    process,
+    idle,
+    link,
+    tap,
+    follow: (t) => {
+      up = t;
+    },
+    S,
+    linked: () => xNeed.some((q) => q.length > 0),
+  };
 }
 
 /**
@@ -4057,6 +4189,23 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
   const dcL = [0, 0],
     dcR = [0, 0];
   const pg = [0, 0, 0, 0]; // smoothed gains: voice A left, A right, B left, B right
+  let chansOn = false;
+  const chans: Voice[] = [];
+  let chanCount = 0,
+    chanShape = '',
+    chanLinked = false,
+    chanBuf: Float32Array[] = [];
+  const chanMeters: MeterEvent[] = [];
+  // each channel's gain on each side, and where it is heading: channel 1 left, right, channel 2 left, …
+  const chanPan = new Float64Array(MAX_CHANNELS * 2),
+    chanPanT = new Float64Array(MAX_CHANNELS * 2);
+  // keys shared out (`rotate`, `poly`): the note each unit (a channel, or a pair) plays, −1 for none, and when it changed
+  const unitNote = [-1, -1, -1, -1],
+    unitT = [0, 0, 0, 0];
+  let unitLast = -1;
+  /** The velocity each held key was struck at, for a channel that takes it up later. */
+  const keyVel = new Map<number, number>();
+  let refPhase = 0; // the 440 Hz reference
   const voices: Voice[] = [];
   /** Whether voice `i` has had its own `lfo3` phase: drawn when it first plays settings with an `lfo3`. */
   const lfo3Phased: boolean[] = [];
@@ -4575,6 +4724,231 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
     }
   }
 
+  // ── channels: up to four different voices, each fed by the one before it ──
+  function chansSet(p: EngineParams) {
+    P = p;
+    const c = p.channels!;
+    chanCount = Math.min(MAX_CHANNELS, 1 + c.rest.length);
+    while (chans.length < chanCount) {
+      const k = chans.length;
+      const v = createVoice(
+        sr,
+        (e) => {
+          if (e.type === 'meter') chanMeters[k] = e;
+        },
+        true,
+        false,
+        true
+      );
+      v.handle({ type: 'phase', lfo: Math.random(), lfo2: Math.random() }); // the channels' LFOs run free of each other
+      v.follow(k ? chans[k - 1].tap : null);
+      chans.push(v);
+      aimPan(k);
+      chanPan[k * 2] = chanPanT[k * 2];
+      chanPan[k * 2 + 1] = chanPanT[k * 2 + 1];
+    }
+    const cables = p.cables || [];
+    const want = `${chanCount}/${c.assign}/${c.pairs ? 2 : 1}`;
+    const changed = want !== chanShape;
+    if (changed) chansOff();
+    for (let k = 0; k < chanCount; k++) {
+      const q: VoiceParams = k === 0 ? p : c.rest[k - 1];
+      chans[k].handle({
+        type: 'params',
+        p: {
+          ...q,
+          wheel: p.wheel,
+          open: cables.some((x) => (x.sp || 0) === k && (x.dp || 0) !== k),
+          cables: cables
+            .filter((x) => (x.dp || 0) === k)
+            .map((x) => ((x.sp || 0) === k ? x : { ...x, x: true })),
+        },
+      });
+    }
+    chanLinked = chans.some((v, k) => k < chanCount && v.linked());
+    if (changed) {
+      chanShape = want;
+      // the keys down are dealt out again under the new playmode, in the order they were pressed
+      for (const n of keys) chanKey(n);
+    }
+  }
+  /** Where channel `k`'s two gains are heading: equal-power pan, as loud as a mono synth in the centre. */
+  function aimPan(k: number) {
+    const a = ((Math.max(-1, Math.min(1, P!.channels!.pan[k] || 0)) + 1) * Math.PI) / 4;
+    chanPanT[k * 2] = Math.cos(a) * Math.SQRT2;
+    chanPanT[k * 2 + 1] = Math.sin(a) * Math.SQRT2;
+  }
+  const chanUnits = (): number =>
+    P!.channels!.pairs ? Math.max(1, Math.ceil(chanCount / 2)) : chanCount;
+  /** Sends a message to the channels of unit `u`: one, or with `pairs` two. */
+  function toUnit(u: number, m: VoiceMessage) {
+    const w = P!.channels!.pairs ? 2 : 1;
+    for (let k = u * w; k < Math.min((u + 1) * w, chanCount); k++) chans[k].handle(m);
+  }
+  function unitPlay(u: number, n: number) {
+    if (unitNote[u] >= 0) toUnit(u, { type: 'noteOff', n: unitNote[u] });
+    toUnit(u, { type: 'noteOn', n, v: keyVel.get(n) });
+    unitNote[u] = n;
+    unitT[u] = ++clock;
+    unitLast = u;
+  }
+  function unitStop(u: number) {
+    if (unitNote[u] < 0) return;
+    toUnit(u, { type: 'noteOff', n: unitNote[u] });
+    unitNote[u] = -1;
+    unitT[u] = ++clock;
+  }
+  /** Every channel lets go, however its note was dealt. */
+  function chansOff() {
+    for (const v of chans) for (const n of keys) v.handle({ type: 'noteOff', n });
+    unitNote.fill(-1);
+    unitT.fill(0);
+    unitLast = -1;
+  }
+  /** Key `n` goes down. */
+  function chanKey(n: number) {
+    const c = P!.channels!;
+    const units = chanUnits();
+    if (c.assign === 'unison') {
+      for (let k = 0; k < chanCount; k++) chans[k].handle({ type: 'noteOn', n, v: keyVel.get(n) });
+      return;
+    }
+    if (c.assign === 'rotate') {
+      const next = (unitLast + 1) % units;
+      if (unitLast >= 0) unitStop(unitLast);
+      unitPlay(next, n);
+      return;
+    }
+    let u = unitNote.indexOf(n);
+    if (u < 0)
+      for (let k = 0; k < units; k++) {
+        // a free unit before a busy one, and of two alike the one that changed longest ago
+        const free = unitNote[k] < 0,
+          best = u < 0 ? false : unitNote[u] < 0;
+        if (u < 0 || (free && !best) || (free === best && unitT[k] < unitT[u])) u = k;
+      }
+    unitPlay(u, n);
+  }
+  /** Key `n` comes up, and is no longer in `keys`. */
+  function chanUp(n: number) {
+    const c = P!.channels!;
+    if (c.assign === 'unison') {
+      for (let k = 0; k < chanCount; k++) chans[k].handle({ type: 'noteOff', n });
+      return;
+    }
+    const u = unitNote.indexOf(n);
+    if (u < 0) return;
+    unitStop(u);
+    // a key still held but not sounding takes the channel: the last one pressed, as a mono synth falls back to it
+    if (c.assign === 'poly' && !c.memory) return;
+    for (let i = keys.length - 1; i >= 0; i--)
+      if (!unitNote.includes(keys[i])) {
+        unitPlay(u, keys[i]);
+        return;
+      }
+  }
+  function processChans(out: Float32Array, n: number, outR?: Float32Array) {
+    if (chanBuf.length < chanCount || chanBuf[0].length < n)
+      chanBuf = Array.from({ length: MAX_CHANNELS }, () => new Float32Array(n));
+    let i = 0;
+    while (i < n) {
+      const k = Math.min(events(n - i), n - i);
+      // joined by a cable they always run: one's LFO may be what opens another's gate
+      let still = !chanLinked;
+      for (let c = 0; c < chanCount; c++) if (!chans[c].idle()) still = false;
+      if (still) for (let c = 0; c < chanCount; c++) chanBuf[c].fill(0, i, i + k);
+      else if (chanLinked) {
+        // cables between channels may run either way round, so they go a sample at a time
+        for (let s = i; s < i + k; s++)
+          for (let c = 0; c < chanCount; c++) {
+            for (let q = 0; q < chanCount; q++) if (q !== c) chans[c].link(chans[q].S, q);
+            chans[c].process(chanBuf[c].subarray(s, s + 1), 1);
+          }
+      } else for (let c = 0; c < chanCount; c++) chans[c].process(chanBuf[c].subarray(i, i + k), k);
+      if (phrase) phrasePos += k;
+      i += k;
+    }
+    const volT = P!.volume == null ? 0.7 : P!.volume;
+    for (let c = 0; c < chanCount; c++) aimPan(c);
+    for (let s = 0; s < n; s++) {
+      let l = 0,
+        r = 0;
+      for (let g = 0; g < chanCount * 2; g++) chanPan[g] += (chanPanT[g] - chanPan[g]) * volC;
+      for (let c = 0; c < chanCount; c++) {
+        l += chanBuf[c][s] * chanPan[c * 2];
+        r += chanBuf[c][s] * chanPan[c * 2 + 1];
+      }
+      vol += (volT - vol) * volC;
+      const yl = l - dcL[0] + 0.9975 * dcL[1];
+      dcL[0] = l;
+      dcL[1] = yl;
+      const yr = r - dcR[0] + 0.9975 * dcR[1];
+      dcR[0] = r;
+      dcR[1] = yr;
+      let ref = 0;
+      if (P!.a440) {
+        refPhase += 440 / sr;
+        if (refPhase >= 1) refPhase -= 1;
+        ref = Math.sin(TWO_PI * refPhase) * 0.12;
+      }
+      const ol = Math.tanh(yl * vol * 1.35 + ref),
+        or = Math.tanh(yr * vol * 1.35 + ref);
+      if (outR) {
+        out[s] = ol;
+        outR[s] = or;
+      } else out[s] = (ol + or) * 0.5;
+    }
+    meterCount += n;
+    if (meterCount > sr / 25) {
+      meterCount = 0;
+      let mask = 0,
+        over = 0,
+        first = 0;
+      const lamps: ChannelMeter[] = [],
+        oscV: number[] = [],
+        oscHz: number[] = [],
+        oscLv: number[] = [];
+      for (let k = chanCount - 1; k >= 0; k--) {
+        // a channel at rest stops metering, so its last word is not where it is now
+        const live = !chans[k].idle();
+        const m: Partial<MeterEvent> = chanMeters[k] || {};
+        if (live) {
+          mask |= 1 << k;
+          first = k;
+          over = Math.max(over, m.overload || 0);
+        }
+        lamps[k] = { gate: live && !!m.gate, env1: live ? m.env1 || 0 : 0, lfo: m.lfo || 0 };
+        oscV[k] = m.oscV?.[0] || 0;
+        oscHz[k] = m.oscHz?.[0] || 0;
+        oscLv[k] = m.oscLv?.[0] || 0;
+      }
+      const m: Partial<MeterEvent> = chanMeters[first] || {};
+      const one: Partial<MeterEvent> = chanMeters[0] || {};
+      emit({
+        type: 'meter',
+        overload: over,
+        gate: keys.length > 0,
+        lfo: lamps[first].lfo,
+        env1: lamps[first].env1,
+        env2: mask ? m.env2 || 0 : 0,
+        lfo2: m.lfo2 || 0,
+        // the panel puts these on the first channel's own controls, so they are its own, and at rest while it is
+        env1Stage: !(mask & 1) && one.env1Stage ? 'idle' : one.env1Stage,
+        env2Stage: !(mask & 1) && one.env2Stage ? 'idle' : one.env2Stage,
+        cutoff: mask & 1 ? one.cutoff : undefined,
+        amp: mask & 1 ? one.amp : undefined,
+        lfoHz: m.lfoHz,
+        lfo2Hz: m.lfo2Hz,
+        oscV,
+        oscHz,
+        oscLv,
+        oscs: mask,
+        voices: mask,
+        chans: lamps,
+      });
+    }
+  }
+
   // ── ring modulator on the voice sum ──
   /** The sound times a sine, blended in by `depth`; the speed envelope rises over `a`, then falls back over `d`. */
   function ringModulate(buf: Float32Array, n: number, r: RingModParams) {
@@ -4697,6 +5071,11 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
     keys.push(n);
     vel = v == null ? DEFAULT_VELOCITY : v;
     emit({ type: 'note', n, on: true });
+    if (chansOn) {
+      keyVel.set(n, vel);
+      chanKey(n);
+      return;
+    }
     if (dualOn) {
       dualAssign(n);
       return;
@@ -4721,6 +5100,11 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
     if (i < 0) return;
     keys.splice(i, 1);
     emit({ type: 'note', n, on: false });
+    if (chansOn) {
+      chanUp(n);
+      keyVel.delete(n);
+      return;
+    }
     if (dualOn) {
       dualAssign(-1);
       return;
@@ -4738,6 +5122,11 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
     voiceOff(n, sideOf(n));
   }
   function panic() {
+    chans.forEach((v) => v.handle({ type: 'panic' }));
+    unitNote.fill(-1);
+    unitT.fill(0);
+    unitLast = -1;
+    keyVel.clear();
     keys.length = 0;
     phraseHeld.clear();
     sustained.clear();
@@ -4787,6 +5176,24 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
 
   function handle(m: SynthMessage) {
     if (m.type === 'params') {
+      if (m.p.channels) {
+        if (polyOn || dualOn) {
+          panic();
+          stopPhrase(true);
+          polyOn = dualOn = false;
+        }
+        if (!chansOn) {
+          mono.handle({ type: 'panic' });
+          chansOn = true;
+        }
+        chansSet(m.p);
+        return;
+      }
+      if (chansOn) {
+        panic();
+        stopPhrase(true);
+        chansOn = false;
+      }
       if (m.p.dual) {
         if (polyOn) {
           panic();
@@ -4822,7 +5229,7 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
       setParams(m.p);
       return;
     }
-    if (!polyOn && !dualOn) {
+    if (!polyOn && !dualOn && !chansOn) {
       mono.handle(m);
       return;
     }
@@ -4845,7 +5252,7 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
         break;
       case 'press':
       case 'clock':
-        (polyOn ? voices : parts).forEach((v) => v.handle(m));
+        (chansOn ? chans : polyOn ? voices : parts).forEach((v) => v.handle(m));
         break;
       default:
         break;
@@ -4897,6 +5304,10 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
   }
 
   function process(out: Float32Array, n: number, outR?: Float32Array) {
+    if (chansOn && P) {
+      processChans(out, n, outR);
+      return;
+    }
     if (dualOn && P) {
       processDual(out, n, outR);
       return;

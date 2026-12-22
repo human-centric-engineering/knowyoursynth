@@ -42,6 +42,7 @@ export function toStores(e: SynthEvent): void {
       motorLv: e.motorLv,
       moog: e.moog,
       lab: e.lab,
+      chans: e.chans,
       cutoff: e.cutoff,
       amp: e.amp,
     }));

@@ -181,9 +181,9 @@ export function createPlayhead(): {
   };
 }
 
-/** Which voice settings play: mono, poly or dual. A change between them lets go of every held note. */
-export const voiceMode = (p: EngineParams): 'mono' | 'poly' | 'dual' =>
-  p.dual ? 'dual' : p.poly ? 'poly' : 'mono';
+/** Which voice settings play: mono, poly, dual or channels. A change between them lets go of every held note. */
+export const voiceMode = (p: EngineParams): 'mono' | 'poly' | 'dual' | 'channels' =>
+  p.channels ? 'channels' : p.dual ? 'dual' : p.poly ? 'poly' : 'mono';
 
 /** A note from the page: a start at or after beat 0, a key, a length above 0, and a velocity if it has one. */
 function playableNote(x: unknown): boolean {

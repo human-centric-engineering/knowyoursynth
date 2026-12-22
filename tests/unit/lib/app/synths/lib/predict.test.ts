@@ -11,7 +11,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { predict, PREDICT_NOTE } from '@/lib/app/synths/lib/predict';
 import { renderNote, spectrumAt } from '@/lib/app/synths/audio/probe';
 import type { EngineParams, SynthDef } from '@/lib/app/synths/contract';
-import { makeMiniD } from '@/tests/fixtures/synths/mini-d';
+import { makeMiniD, miniToEngine } from '@/tests/fixtures/synths/mini-d';
 
 vi.mock('@/lib/app/synths/audio/probe', () => ({
   PROBE_SR: 24000,
@@ -142,5 +142,28 @@ describe('predict', () => {
     expect(p.wheel).toBe(0.6);
     expect(p.cables).toEqual([{ src: 'lfoTri', dst: 'cutoff', amt: 3, add: true }]);
     expect(vi.mocked(renderNote).mock.calls.at(-1)?.[1]).toBe(48); // the fixed probe note
+  });
+});
+
+describe('predict: a synth of several channels', () => {
+  it('renders for as long as the slowest channel that is turned up needs', () => {
+    vi.mocked(renderNote).mockReturnValue(sineWave(220, 30000));
+    vi.mocked(spectrumAt).mockReturnValue(new Float32Array(1024));
+    const seconds = (gain: number) => {
+      const def = makeMiniD({
+        toEngine: (v) => {
+          const p = miniToEngine(v);
+          const quick = { ...p.env1, a: 0.002 };
+          const slow = { ...p.env1, a: 0.8 };
+          const base = { ...p, env1: quick, env2: quick };
+          const second = { ...p, env1: slow, env2: slow, vca: { ...p.vca, gain } };
+          return { ...base, channels: { rest: [second], assign: 'unison', pan: [0, 0] } };
+        },
+      });
+      predict(def, def.init, [], 0);
+      return vi.mocked(renderNote).mock.lastCall?.[2];
+    };
+    expect(seconds(1)).toBeCloseTo(1, 5);
+    expect(seconds(0)).toBeCloseTo(0.34, 5);
   });
 });

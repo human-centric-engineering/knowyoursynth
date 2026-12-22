@@ -7,7 +7,13 @@ import { explainCable, jackName, shortHear } from '@/lib/app/synths/lib/explain'
 import { makeMiniD, miniToEngine } from '@/tests/fixtures/synths/mini-d';
 import { makeMoogD } from '@/tests/fixtures/synths/moog-d';
 import type { CableLike } from '@/lib/app/synths/lib/patch';
-import type { ControlValues, EngineParams, Jack, SynthDef } from '@/lib/app/synths/contract';
+import type {
+  ChainParams,
+  ControlValues,
+  EngineParams,
+  Jack,
+  SynthDef,
+} from '@/lib/app/synths/contract';
 
 /** `miniToEngine`, with its return patched by `patch` (a function so each call reads the live panel values). */
 function withEngine(
@@ -1488,6 +1494,78 @@ describe('explainCable: two-module ("dual") synths read the module they belong t
     const r = explainCable(def, 'lfo.b.out', 'pitch.b.in', def.init, []);
     // the module's own LFO runs at 1Hz, not the top-level module's default (~3.16Hz)
     expect(r?.carries).toContain('1.00 Hz');
+  });
+});
+
+describe('explainCable: a synth of several channels reads the channel a jack belongs to', () => {
+  const jack = { x: 0, y: 0, r: 12, help: 'x' } as const;
+  const def = makeMiniD({
+    jacks: [
+      ...makeMiniD().jacks,
+      { ...jack, id: 'lfo.3', part: 2, label: 'LFO 3', dir: 'out', signal: 'lfoTri' },
+      {
+        ...jack,
+        id: 'pitch.3',
+        part: 2,
+        label: 'PITCH 3',
+        dir: 'in',
+        dest: 'pitchAll',
+        amt: 12,
+        add: true,
+      },
+    ],
+    toEngine: (v) => {
+      const base = miniToEngine(v);
+      const at = (rate: number) => ({ ...base, lfo: { ...base.lfo, rate } });
+      return {
+        ...base,
+        channels: { rest: [at(1), at(2)], assign: 'unison', pan: [0, 0, 0] },
+      };
+    },
+  });
+
+  it("the third channel's jack reads the third channel's LFO, not the first two's", () => {
+    const r = explainCable(def, 'lfo.3', 'pitch.3', def.init, []);
+    expect(r?.carries).toContain('2.00 Hz');
+  });
+
+  it('a synced LFO is described at the rate it follows, back up the chain', () => {
+    const synced = {
+      ...def,
+      toEngine: (v: ControlValues) => {
+        const p = def.toEngine(v, { wheel: 0, patched: {} });
+        const [two, three] = p.channels!.rest;
+        const chain = { sync: 'lfo' as const };
+        return { ...p, channels: { ...p.channels!, rest: [two, { ...three, chain }] } };
+      },
+    };
+    const r = explainCable(synced, 'lfo.3', 'pitch.3', def.init, []);
+    expect(r?.carries).toContain('1.00 Hz');
+  });
+
+  it('a channel hard-synced by the one before cannot have its pitch moved', () => {
+    const at = (chain: ChainParams | undefined) => {
+      const swept: SynthDef = {
+        ...def,
+        jacks: def.jacks.map((j): Jack =>
+          j.id === 'pitch.3' && j.dir === 'in' ? { ...j, dest: 'pitch1' } : j
+        ),
+        toEngine: (v, ctx) => {
+          const p = def.toEngine(v, ctx);
+          const [two, three] = p.channels!.rest;
+          return { ...p, channels: { ...p.channels!, rest: [two, { ...three, chain }] } };
+        },
+      };
+      return explainCable(swept, 'env1.out', 'pitch.3', def.init, [])?.hear;
+    };
+    expect(at({ sync: 'osc' })).toContain('hard-synced');
+    expect(at(undefined)).not.toContain('hard-synced');
+  });
+
+  it("a cable from the first channel into the third carries the first channel's LFO", () => {
+    const r = explainCable(def, 'lfo.tri', 'pitch.3', def.init, []);
+    expect(r?.carries).not.toContain('2.00 Hz');
+    expect(r?.carries).toContain('Hz');
   });
 });
 

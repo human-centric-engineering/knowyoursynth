@@ -15,8 +15,11 @@ import {
   jackMap,
   type CableLike,
 } from '@/lib/app/synths/lib/patch';
+import { channelsOf, turnedUp } from '@/lib/app/synths/lib/channels';
 import { NUDGE, WHEEL, onlyFromZero } from '@/lib/app/synths/lib/soundmap';
 import type {
+  ChainParams,
+  ChannelsParams,
   Control,
   ControlValue,
   ControlValues,
@@ -30,9 +33,16 @@ import type {
 const round = (x: number) => Math.round(x * 1000) / 1000;
 
 /** EngineParams with the routings and cables keyed by what they connect (see `engineOf`). */
-type StoryParams = Omit<EngineParams, 'routes' | 'cables'> & {
+type StoryParams = Omit<EngineParams, 'routes' | 'cables' | 'volume' | 'channels'> & {
+  volume?: number;
   routes: Record<string, number>;
   cables: Record<string, number>;
+  /** How a synth of several channels deals out its keys and places each channel. */
+  channels?: Omit<ChannelsParams, 'rest'>;
+  /** Its channels after the first, each a voice of its own. */
+  chans?: StoryParams[];
+  /** What such a channel takes from the one before it. */
+  chain?: ChainParams;
 };
 
 /** Panel state → EngineParams, exactly as the app does it for the live voice. */
@@ -48,14 +58,34 @@ function engineOf(
       [c.from, true],
     ])
   );
-  const p = def.toEngine(values, { wheel, patched });
+  const full = def.toEngine(values, { wheel, patched });
+  const { channels, ...p } = full;
+  const wires = cablesToEngine(def, cables, values);
+  /** The cables into channel `k`; one from another channel is named for it, as it is not this channel's own LFO. */
+  const into = (k: number) =>
+    keyed(
+      wires
+        .filter((c) => (c.dp || 0) === k)
+        .map((c) => ((c.sp || 0) === k ? c : { ...c, src: `ch${(c.sp || 0) + 1}:${c.src}` }))
+    );
   // Routings go in keyed by what they connect, not by their place in the list: a depth knob brought up from zero adds
   // a routing, and as a list that shifted every later entry along, which read as a change to all of them.
   return {
     ...p,
     wheel,
     routes: keyed(p.routes),
-    cables: keyed(cablesToEngine(def, cables, values)),
+    cables: channels ? into(0) : keyed(wires),
+    ...(channels && {
+      channels: {
+        assign: channels.assign,
+        pairs: channels.pairs,
+        memory: channels.memory,
+        pan: channels.pan,
+      },
+      chans: channelsOf({ ...full, wheel })
+        .slice(1)
+        .map((c, i) => ({ ...c, routes: keyed(c.routes), cables: into(i + 1) })),
+    }),
   };
 }
 
@@ -81,7 +111,16 @@ const STAGES: [StageId, string, string[]][] = [
   [
     'shape',
     'The shape itself',
-    ['osc.mix', 'osc.morph', 'osc.syncTo', 'noise.color', 'noise.tone', 'ring'],
+    [
+      'osc.mix',
+      'osc.morph',
+      'osc.syncTo',
+      'noise.color',
+      'noise.tone',
+      'ring',
+      'chain.sync',
+      'chain.fm',
+    ],
   ],
   [
     'pitch',
@@ -97,6 +136,9 @@ const STAGES: [StageId, string, string[]][] = [
       'oscAssign',
       'duo',
       'poly',
+      'channels.assign',
+      'channels.pairs',
+      'channels.memory',
       'arp',
       'drift',
     ],
@@ -107,21 +149,38 @@ const STAGES: [StageId, string, string[]][] = [
     'How much of each source',
     ['osc.level', 'noise.level', 'noise.gain', 'ext.level', 'preamp'],
   ],
-  ['filter', 'What the filter takes off', ['filter', 'hpf', 'bpf', 'post']],
+  ['filter', 'What the filter takes off', ['filter', 'hpf', 'bpf', 'post', 'chain.cut']],
   ['amp', 'Swell and fall of each note', ['env1', 'env2', 'env3', 'vca', 'trig']],
   [
     'move',
     'Movement while you watch',
-    ['lfo', 'lfo2', 'lfo3', 'routes', 'cables', 'normals', 'wheel', 'sh', 'slew', 'att', 'envf'],
+    [
+      'lfo',
+      'lfo2',
+      'lfo3',
+      'routes',
+      'cables',
+      'normals',
+      'wheel',
+      'sh',
+      'slew',
+      'att',
+      'envf',
+      'chain.phase',
+    ],
   ],
   ['dirt', 'Overdrive, chorus, echo and reverb', ['od', 'delay', 'rev', 'chorus']],
-  ['level', 'Overall height', ['volume', 'a440']],
+  ['level', 'Overall height', ['volume', 'a440', 'channels.pan']],
   ['other', 'Elsewhere in the voice', []],
 ];
 
-/** `osc.0.mix.saw` → `osc.mix.saw`: the index of an oscillator does not change which part of the picture it is. */
+/**
+ * `osc.0.mix.saw` → `osc.mix.saw`: the index of an oscillator does not change which part of the picture it is, nor does
+ * the channel it is in (`chans.1.osc.0.mix.saw`).
+ */
 const strip = (path: string) =>
   path
+    .replace(/^chans\.\d+\./, '')
     .split('.')
     .filter((s) => !/^\d+$/.test(s))
     .join('.');
@@ -159,6 +218,11 @@ const GATES: [string[], (p: StoryParams) => boolean][] = [
 
 /** True if this parameter belongs to a source or a unit that is off, so changing it cannot show on the trace. */
 function gated(path: string, p: StoryParams): boolean {
+  const c = /^chans\.(\d+)\.(.*)/.exec(path);
+  if (c) {
+    const own = p.chans?.[Number(c[1])];
+    return !!own && gated(c[2], own);
+  }
   const m = /^osc\.(\d+)\.(mix|pw|semi|kbd|fixedNote|syncTo|syncWeak)/.exec(path);
   if (m) {
     const o = (p.osc || [])[Number(m[1])];
@@ -332,6 +396,14 @@ function pitchText(def: SynthDef, p: StoryParams): string {
     bits.push(
       `${sync.name} is hard-synced: it is restarted by its master every cycle, so its shape is cut off part-way through and the trace keeps a fixed number of cycles across the screen however far you tune it.`
     );
+  if (p.chain?.sync === 'osc')
+    bits.push(
+      'it is hard-synced to the channel before it, which restarts it every cycle: its shape is cut off part-way through and repeats at that channel’s pitch.'
+    );
+  if (p.chain?.fm)
+    bits.push(
+      'the channel before it bends its frequency many times a cycle (FM), so the wave is squeezed and stretched into a new shape.'
+    );
   if (p.glide && p.glide.time > 0.01)
     bits.push(
       `glide is set to ${secs(p.glide.time)}, so after a new note the cycles take that long to settle at their new width.`
@@ -428,6 +500,10 @@ function filterText(def: SynthDef, p: StoryParams): string {
     bits.push(
       `${envName(def, f.envSrc || 'env1')} moves the cutoff by ${Math.abs(f.envAmt).toFixed(1)} octaves ${f.envAmt > 0 ? 'up' : 'down'} on each note, so hold a note and watch the corners ${f.envAmt > 0 ? 'sharpen and then soften' : 'soften'} as the envelope moves.`
     );
+  if (p.chain?.cut)
+    bits.push(
+      'the channel before it moves the cutoff at the speed of its own note, which adds a rasp to the edges.'
+    );
   if (p.hpf) bits.push(`there is also a high-pass stage before it, at ${hz(p.hpf.cutoff)}.`);
   // the SH-5's band-pass beside it, when something is heard through it
   if (p.bpf && routings(p).some((r) => r.src === 'bpf'))
@@ -517,6 +593,12 @@ function moveText(_def: SynthDef, p: StoryParams): string {
       `The LFO is running at ${p.lfo.rate.toFixed(2)} Hz${shapes.length ? ` on ${list(shapes)}` : ''}. At that rate the trace takes about ${secs(1 / p.lfo.rate)} to go through one sweep, so let the note run and watch it move rather than trying to read it from a still picture.`
     );
   }
+  if (lfoUsed && p.chain?.sync === 'lfo')
+    bits.push('that is the LFO of the channel before it, which this one runs in step with.');
+  if (p.chain?.fm || p.chain?.cut)
+    bits.push(
+      'the channel before it is part of the movement: a change to that one shows here too.'
+    );
   const named = [...new Set(routes.map((r) => MOVED[r.dst]).filter((x): x is string => !!x))];
   if (named.length)
     bits.push(
@@ -565,6 +647,31 @@ const TEXT: Record<StageId, (def: SynthDef, p: StoryParams) => string> = {
   level: levelText,
   other: () => '',
 };
+
+/** The stages that each channel of a `channels` synth has to itself; the rest are the whole synth's. */
+const OWN_STAGES: StageId[] = ['shape', 'pitch', 'width', 'mix', 'filter', 'amp', 'move'];
+
+/** A stage in words: on a synth of several channels, each one heard in turn, those that read alike told together. */
+function stageText(id: StageId, def: SynthDef, p: StoryParams): string {
+  if (!p.chans?.length || !OWN_STAGES.includes(id)) return TEXT[id](def, p);
+  const told: { nos: number[]; text: string }[] = [];
+  const all = [p, ...p.chans];
+  // one turned down still shapes the trace through a next one that it syncs or modulates
+  const heard = (i: number): boolean => {
+    const link = all[i + 1]?.chain;
+    return turnedUp(all[i]) || (!!(link?.sync || link?.fm || link?.cut) && heard(i + 1));
+  };
+  all.forEach((c, i) => {
+    const text = heard(i) ? TEXT[id](def, c) : '';
+    if (!text) return;
+    const same = told.find((t) => t.text === text);
+    if (same) same.nos.push(i + 1);
+    else told.push({ nos: [i + 1], text });
+  });
+  return told
+    .map(({ nos, text }) => `Channel${nos.length > 1 ? 's' : ''} ${list(nos.map(String))}: ${text}`)
+    .join(' ');
+}
 
 // ── who is responsible ──────────────────────────────────────────────────────
 
@@ -730,7 +837,7 @@ export function waveStory(
   }
   const { on, zero } = attribute(def, values, cables, wheel, base);
   const stages = STAGES.map(([id, title]) => {
-    const text = TEXT[id](def, base);
+    const text = stageText(id, def, base);
     const onList = (on[id] || []).sort(byName);
     const zeroList = (zero[id] || []).sort(byName);
     return { id, title, text, on: onList, zero: zeroList };

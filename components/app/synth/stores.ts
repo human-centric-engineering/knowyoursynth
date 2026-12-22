@@ -13,6 +13,7 @@
 import { useSyncExternalStore } from 'react';
 import type { ControlValue, EnvStage } from '@/lib/app/synths/contract';
 import type { MoogMeters } from '@/lib/app/synths/audio/moog-core';
+import type { ChannelMeter } from '@/lib/app/synths/audio/dsp-core';
 import type { LabyrinthMeters } from '@/lib/app/synths/audio/labyrinth-core';
 
 /** A store: read it, replace it (or map it), and hear about changes. */
@@ -90,6 +91,8 @@ export interface Meters {
   moog?: MoogMeters;
   /** The Labyrinth's sequencers (`MeterEvent.lab`): each one's heads, bits and length, for its lamps. */
   lab?: LabyrinthMeters;
+  /** Each channel's own lamps (`MeterEvent.chans`), on a synth of several channels. */
+  chans?: ChannelMeter[];
   /** The filter's cutoff (Hz) and the VCA's gain now (`MeterEvent.cutoff`, `.amp`): the panel's live pointers. */
   cutoff?: number;
   amp?: number;

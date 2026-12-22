@@ -11,8 +11,15 @@
 // Transliterated from the prototype file `src/lib/predict.js` (decision D3).
 import { PROBE_SR, renderNote, spectrumAt } from '@/lib/app/synths/audio/probe';
 import { cablesToEngine, type CableLike } from '@/lib/app/synths/lib/patch';
+import { channelsOf, turnedUp } from '@/lib/app/synths/lib/channels';
 import { detectPeriod, grab } from '@/lib/app/synths/lib/scope-read';
-import type { ControlValues, EngineParams, EnvParams, SynthDef } from '@/lib/app/synths/contract';
+import type {
+  ChannelVoice,
+  ControlValues,
+  EngineParams,
+  EnvParams,
+  SynthDef,
+} from '@/lib/app/synths/contract';
 
 const TRACE_N = 512;
 const FFT_N = 2048; // the window spectrumAt expects
@@ -42,7 +49,7 @@ export function engineOf(
 }
 
 /** The envelope the VCA follows. The prototype read `p[p.vca.envSrc]`, which only finds `env1` and `env2`. */
-function vcaEnv(p: EngineParams): EnvParams | null {
+function vcaEnv(p: ChannelVoice): EnvParams | null {
   const src = p.vca && p.vca.envSrc;
   return src === 'env1' ? p.env1 : src === 'env2' ? p.env2 : null;
 }
@@ -91,8 +98,14 @@ export function predict(
     return null; // the panel reports the error itself
   }
   // A slow attack needs longer before there is anything to look at; a plain organ tone does not, and pays nothing.
-  const env = vcaEnv(p);
-  const seconds = Math.min(MAX_S, Math.max(MIN_S, (env ? env.a || 0 : 0) + 0.2));
+  // Of several channels, the slowest one that is turned up decides.
+  const attack = Math.max(
+    0,
+    ...channelsOf(p)
+      .filter((c) => !p.channels || turnedUp(c))
+      .map((c) => vcaEnv(c)?.a || 0)
+  );
+  const seconds = Math.min(MAX_S, Math.max(MIN_S, attack + 0.2));
   let buf: Float32Array;
   try {
     buf = renderNote(p, NOTE, seconds);

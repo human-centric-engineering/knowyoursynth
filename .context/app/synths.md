@@ -281,6 +281,16 @@ when absent**, added synth by synth:
 | Motor oscillators, a third layer        | osc `motor` (`audio/motor-osc.ts`: speed with inertia, ACCEL / BRAKE as TARGET or GLIDE, the M and optical readouts with each motor's unevenness, `noise`, `ring`); `layer2`; meters `motorHz` / `motorLv`                                     | Gamechanger MOTOR Synth     |
 | Dual filter, additive waves, INTRO      | filter `sep` (SVF: two 12 dB sections in series, `sep` octaves apart around the cutoff; `bp` is high-pass into low-pass); osc `macro.model` `additive` with `partials`; `lfo.vibSrc` (the `vib` signal carries another signal, faded in)       | Oxford OSCar                |
 | Folder and filter, bit sequencers       | `labyrinth` (replaces the fixed voice; presses `LabyrinthPress`; meter `lab`)                                                                                                                                                                  | Moog Labyrinth              |
+| Four different channels, chained        | `channels` (`rest`, `assign`, `pairs`, `memory`, `pan`), and `chain` on each channel after the first (`sync`, `phase`, `fm`, `cut`); meter `chans` (stereo)                                                                                    | Vermona PERfourMER MKII     |
+
+`channels` runs up to four whole voices, each with its own settings: the top-level params are the first and
+`channels.rest` the others. Each one's level is its `vca.gain`, `pan` places it, and `volume` is the master. A channel's
+`chain` takes from the channel before it, on the same sample: `sync` hard-syncs Oscillator 1 or locks LFO 1 to its phase
+(moved on by `phase` cycles), and `fm` and `cut` send its whole voice, before its level, to Oscillator 1's frequency
+(linear) and to the cutoff. `assign` deals out the keys: `unison`, `rotate` (one note, the next channel each time) or
+`poly`, over the channels or, with `pairs`, over 1+2 and 3+4. A key let go in `rotate`, or in `poly` with `memory`,
+hands its channel to the newest key still held and not sounding, which starts afresh. A jack names its channel in
+`part` (0 to 3), and a cable may run between any two.
 
 A synth whose sound path is `easel`, `moog` or `solar` still returns the core stubs (`osc: []` etc.).
 `solar` runs eight voices of three kinds (`drone`, `srapa`, `vco`), each with its own gate and envelope, into

@@ -13,6 +13,7 @@ import {
   jackMap,
   type CableLike,
 } from '@/lib/app/synths/lib/patch';
+import { channelsOf } from '@/lib/app/synths/lib/channels';
 import { fmtHz, fmtTime } from '@/lib/app/synths/lib/maps';
 import { explainMoog } from '@/lib/app/synths/lib/explain-moog';
 import type {
@@ -334,8 +335,11 @@ export const times = (hz: number): string =>
 const list = (xs: string[]) =>
   xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`;
 
-/** One voice's engine parameters: the whole EngineParams, or the second module of a two-module synth (`dual.b`). */
-type Voice = Omit<EngineParams, 'volume' | 'dual'>;
+/**
+ * One voice's engine parameters: the whole EngineParams, the second module of a two-module synth (`dual.b`), or a later
+ * channel of a `channels` one (`channels.rest`).
+ */
+type Voice = Omit<EngineParams, 'volume' | 'dual' | 'channels'>;
 
 /** Everything the explainer reads about the panel as it is now. */
 interface Ctx {
@@ -372,7 +376,8 @@ const shOf = (ep: Voice): SampleHoldParams => ep.sh ?? { rate: 0, glide: 0 };
 
 /**
  * `part`: on a two-module synth (EngineParams `dual`) each module is its own voice, so a jack is read against the
- * settings of its own module (`dual.b` for the second), and only the cables that end in that module count.
+ * settings of its own module (`dual.b` for the second), and only the cables that end in that module count. A channel of
+ * a `channels` synth is read the same way.
  */
 function makeCtx(def: SynthDef, values: ControlValues, cables: CableLike[], part = 0): Ctx {
   const jm = jackMap(def);
@@ -384,8 +389,18 @@ function makeCtx(def: SynthDef, values: ControlValues, cables: CableLike[], part
   );
   const full = def.toEngine(values, { wheel: 0, patched });
   let ep: Voice = full;
-  if (full.dual) {
-    if (part === 1) ep = full.dual.b;
+  if (full.dual || full.channels) {
+    if (part === 1 && full.dual) ep = full.dual.b;
+    else if (part && full.channels) {
+      const own = channelsOf(full)[part] ?? full;
+      ep = own;
+      // hard sync from the channel before holds Oscillator 1's pitch, as sync inside the voice does
+      if (own.chain?.sync === 'osc')
+        ep = {
+          ...own,
+          osc: own.osc.map((o, i) => (i === 0 ? { ...o, syncTo: 0, syncWeak: 0 } : o)),
+        };
+    }
     cables = cables.filter((c) => (jm[c.to]?.part || 0) === part);
   }
   return {
