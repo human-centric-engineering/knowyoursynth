@@ -31,7 +31,7 @@ than reading them as totals.
 
 Sunrise's own events are sent too, from its account and contact forms: signing up, logging in (`method`, `provider`) and
 out, a changed password, picture, profile (`fields_changed`, the names of the fields) or email choices (`marketing`,
-`product_updates`), and the contact, invitation and password-reset forms. They carry nothing typed. The privacy page
+`product_updates`), a Settings tab opened (`tab`, `previous_tab`), and the contact, invitation and password-reset forms. They carry nothing typed. The privacy page
 lists them, so an upstream sync that adds one changes it.
 
 ## Rules
@@ -54,9 +54,10 @@ lists them, so an upstream sync that adds one changes it.
 ## Setting it up (owner)
 
 1. Create a GA4 property and a web data stream for the production address.
-2. In the stream's **Enhanced measurement** settings, turn off **Page changes based on browser history events**. The synth
-   page writes its view to the address, so each change would count as a page view, with the address as it is rather than
-   reduced.
+2. Turn the stream's **Enhanced measurement** off, all of it. Its events are Google's own and skip our rules: _Page changes
+   based on browser history events_ counts a view each time the synth page writes its view to the address, _Outbound
+   clicks_ sends the whole address of a link, which on a profile is that person's own music page, and _Form interactions_
+   reports our forms. Leave **Google signals** off too.
 3. In **Custom definitions**, add an event-scoped custom dimension for each of `synth`, `patch`, `state` and
    `joined_from`. Reports show them only from then on.
 4. Once events arrive, mark `waitlist_joined` as a key event.

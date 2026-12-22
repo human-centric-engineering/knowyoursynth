@@ -260,10 +260,11 @@ export default function PrivacyPolicyPage() {
           brought you here, which synths you open and which of our library patches you load, that
           you played a note, and that you joined the waitlist and from which page. It is also told
           when you sign up, log in (and whether by email or with another service) or log out, send
-          the contact form, accept an invitation, or change your password, picture, profile (which
-          parts, never what they say) or email choices (which are on). It also collects what Google
-          Analytics collects by itself, such as your browser, your kind of device and roughly where
-          you are. If you are signed in, it is given your account&apos;s ID, which is a random code.
+          the contact form, accept an invitation, open a tab in Settings, or change your password,
+          picture, profile (which parts, never what they say) or email choices (which are on). It
+          also collects what Google Analytics collects by itself, such as your browser, your kind of
+          device and roughly where you are. If you are signed in, it is given your account&apos;s
+          ID, which is a random code.
         </p>
         <p>
           We do not send it your name, your email address, your username, anything you type, your
