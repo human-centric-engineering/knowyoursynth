@@ -4092,7 +4092,10 @@ function createVoice(
         !(P.subharm && subharm.running()) &&
         // nor does the DFAM's, and its own envelopes ring on after the keys
         !(P.dfam && dfam.busy()) &&
-        !(P.proton && (P.proton.bias[0] > 0 || ptn.busy())) &&
+        !(
+          P.proton &&
+          (P.proton.bias[0] > 0 || P.proton.bias[1] > 0 || ptn.gain2() >= 1e-6 || ptn.busy())
+        ) &&
         env[vcaEnvIdx()].stage === 0 &&
         !(perNote() && slotEnv.some((e) => e.stage !== 0)) &&
         vcaGain < 1e-6);

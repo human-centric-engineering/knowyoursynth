@@ -2932,7 +2932,7 @@ export interface ProtonAsr {
   invert: boolean;
   /** The cycle runs backwards: up over the release's time and curve, down over the attack's. */
   reverse: boolean;
-  /** A new gate starts the cycle again; without it, the cycle under way runs to its end first. */
+  /** A new gate starts the cycle again; without it, a gate that comes during a cycle is ignored. */
   retrig: boolean;
 }
 

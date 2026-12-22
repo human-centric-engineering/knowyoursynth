@@ -13,7 +13,7 @@
 // - Each ASR runs its attack and release as timed stages. SUST holds the top while the gate is high; without it a cycle
 //   runs to its end however short the gate. LOOP starts another cycle while the gate is still high (never with SUST);
 //   BOUNCE does too, every other one backwards. REV runs the first backwards. INV turns the output negative.
-//   RETRIG starts a cycle again on a new gate; without it a new gate waits for the cycle to end, except that a
+//   RETRIG starts a cycle again on a new gate; without it a gate that comes during a cycle is ignored, except that a
 //   sustaining ASR already on its way down rises again. A key struck while another is held is a new gate, as the
 //   factory's "Neutron" retrigger mode has it, unless a cable is in the ASR's jack.
 //
@@ -106,6 +106,8 @@ export interface Proton {
   /** VCF 1's cutoff now, Hz, and VCA 1's gain, for the meters. */
   cutoff: () => number;
   gain: () => number;
+  /** VCA 2's gain: `delayIn` may hear it with VCA 1 shut, so a voice rests only once both are. */
+  gain2: () => number;
 }
 
 /** One ASR: `st` 0 at rest, 1 rising, 2 held at the top, 3 falling. `back`: this cycle runs backwards. */
@@ -177,7 +179,7 @@ export function createProton(
     for (let k = 0; k < 2; k++) {
       const f = p.vcf[k];
       tgt[8 + k * 4] = Math.log(clamp(f.cutoff, 10, 20000));
-      tgt[9 + k * 4] = f.res * (f.soft ? SOFT_RES : 1);
+      tgt[9 + k * 4] = f.res;
       tgt[10 + k * 4] = f.mod;
       tgt[11 + k * 4] = f.env;
     }
@@ -283,7 +285,8 @@ export function createProton(
       f.hz = Math.exp(lf);
       f.g = Math.tan((Math.PI * clamp(f.hz, 12, sr * 0.42)) / (sr * 2));
     }
-    const rr = clamp(cur[at + 1] + ev(VCF_RES[k]) * (q.soft ? SOFT_RES : 1), 0, 1.15);
+    // SOFT comes after the knob and the cable are added and held to their top, so no sum of the two rings under it
+    const rr = clamp(cur[at + 1] + ev(VCF_RES[k]), 0, 1.15) * (q.soft ? SOFT_RES : 1);
     const kq = rr >= 1 ? -0.015 : 2 - 2 * Math.pow(rr, 0.75) * 0.995;
     const g = f.g;
     const a1 = 1 / (1 + g * (g + kq)),
@@ -337,5 +340,6 @@ export function createProton(
     voice,
     cutoff: () => vcf[0].hz,
     gain: () => gain1,
+    gain2: () => gain2,
   };
 }

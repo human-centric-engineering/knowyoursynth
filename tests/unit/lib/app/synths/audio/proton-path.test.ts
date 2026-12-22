@@ -258,6 +258,16 @@ describe('proton core: the filters', () => {
     expect(ring(true)).toBeLessThan(0.001);
   });
 
+  it('SOFT holds back the knob and VCF RES together, each at full', () => {
+    const ring = (soft: boolean) => {
+      const r = rig(proton({ vcf: [vcf({ cutoff: 800, res: 1, soft }), vcf()] }));
+      r.input('res', 1);
+      return rms(r.run(96000, ['vcf1']).vcf1, 72000);
+    };
+    expect(ring(false)).toBeGreaterThan(0.1);
+    expect(ring(true)).toBeLessThan(0.001);
+  });
+
   it('noise and the external input go into both, beside the folder', () => {
     const r = rig(proton({ noise: 0.5, ext: 0.5, vcf: [vcf(), vcf()] }));
     // a cable in VCF 1 IN takes the folder's place only
@@ -541,6 +551,11 @@ describe('proton in the voice', () => {
     const at = (p: EngineParams, from: number, to: number) =>
       rms(render(p, { events, len: 24000 }).out, from, to);
     expect(at(voice({ bias: [1, 0] }, { poly }), 14000, 24000)).toBeGreaterThan(0.1);
+    // VCA 2 heard in VCA 1's place: held open by its own BIAS, or by what is cabled into its control
+    const second = { delayIn: 'ptnVca2' };
+    expect(at(voice({ bias: [0, 1] }, { poly }, second), 14000, 24000)).toBeGreaterThan(0.1);
+    const held = voice({}, { poly }, { ...second, ptnVca2Cv: 'one' });
+    expect(at(held, 14000, 24000)).toBeGreaterThan(0.1);
     // VCA 1 on ASR 1, still running after ADSR 2 has closed
     const slow = voice(
       { asr: [asr({ a: 0.2, r: 0.2, reverse: true }), asr()] },
