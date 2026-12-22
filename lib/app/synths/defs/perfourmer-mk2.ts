@@ -231,6 +231,9 @@ text(1650, 148, 'VERMONA', 40, { brand: true, weight: 700, spacing: 2, style: 'i
 [212, 780, 1370].forEach((y) => {
   decor.push({ t: 'screw', x: 28, y, r: 11 }, { t: 'screw', x: 2020, y, r: 11 });
 });
+/** Why the stereo outputs carry nothing, when they do. */
+const mixSilent = (v: ControlValues): string | null =>
+  num(v, 'global.master_volume') <= 0 ? 'MASTER VOLUME is at 0, so nothing comes out.' : null;
 const out = (id: string, x: number, name: string, label: string): void => {
   jacks.push({
     id,
@@ -241,6 +244,7 @@ const out = (id: string, x: number, name: string, label: string): void => {
     labelPos: 'none',
     dir: 'out',
     signal: 'out',
+    silent: mixSilent,
     name,
     help: 'One side of the stereo mix of all four channels, after each one’s PAN and MASTER VOLUME. A cable from here carries both sides together, in mono.',
   });
@@ -717,6 +721,10 @@ for (const ch of CHANNELS) {
       labelPos: 'none',
       dir: 'out',
       signal: 'osc1',
+      silent: (v) =>
+        v[`ch${ch}.wave`] === 'off'
+          ? `WAVE ${ch} is on EXT, which switches the oscillator off, so nothing comes out of VCO OUT ${ch}.`
+          : null,
       name: `VCO out ${ch}`,
       help: `Channel ${ch}’s oscillator by itself, before the filter and the amplifier, so it sounds all the time. It is the ring of the EXT IN / VCO OUT socket, reached with an insert cable.`,
     },
@@ -728,6 +736,10 @@ for (const ch of CHANNELS) {
       labelPos: 'none',
       dir: 'out',
       signal: 'vca',
+      silent: (v) =>
+        num(v, `ch${ch}.volume`) <= 0
+          ? `VOLUME ${ch} is at 0, and OUT ${ch} comes after it, so nothing comes out.`
+          : null,
       name: `Out ${ch}`,
       help: `Channel ${ch} alone, after its VOLUME and before PAN. It is the tip of the OUT / INSERT socket.`,
     },
@@ -973,6 +985,7 @@ jacks.push({
   labelPos: 'none',
   dir: 'out',
   signal: 'out',
+  silent: mixSilent,
   name: 'Headphones',
   help: 'The stereo mix again, at the level MASTER VOLUME sets.',
 });

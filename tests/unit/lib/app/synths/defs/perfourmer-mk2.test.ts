@@ -12,6 +12,7 @@ import type { ChannelVoice, ControlValues, EngineContext } from '@/lib/app/synth
 import perfourmer from '@/lib/app/synths/defs/perfourmer-mk2';
 import { PROBE_SR, renderNote } from '@/lib/app/synths/audio/probe';
 import { explainCable } from '@/lib/app/synths/lib/explain';
+import { routingActivity, SILENT, steadyMeters } from '@/lib/app/synths/lib/routing-activity';
 import { routingState } from '@/lib/app/synths/lib/routing';
 import { routing } from '@/lib/app/synths/routing/perfourmer-mk2';
 
@@ -271,6 +272,69 @@ describe('PERfourMER MKII INSERT on the signal map', () => {
     expect(s.cables[0].live).toBe(true);
     expect(s.blocks['ch2_out']).toBe(true);
     expect(s.blocks['ch2_vca']).toBe(false);
+  });
+});
+
+describe('PERfourMER MKII sockets with nothing in them', () => {
+  const live = (from: string, to: string, set: ControlValues = {}) =>
+    routingState(perfourmer, routing, {
+      values: { ...perfourmer.init, ...set },
+      cables: [{ from, to }],
+    }).cables[0].live;
+  const warned = (from: string, to: string, set: ControlValues = {}) =>
+    explainCable(perfourmer, from, to, { ...perfourmer.init, ...set }, [
+      { from, to },
+    ])?.warnings.join(' ');
+
+  it.each([
+    ['j.ch2.out', 'j.ch1.ext_in', 'ch2.volume', 0, 7, 'VOLUME 2 is at 0'],
+    ['j.ch2.out', 'j.ch2.insert', 'ch2.volume', 0, 7, 'VOLUME 2 is at 0'],
+    ['j.ch1.vco_out', 'j.ch1.insert', 'ch1.wave', 'off', 'saw', 'WAVE 1 is on EXT'],
+    ['j.out_l', 'j.ch1.ext_in', 'global.master_volume', 0, 7, 'MASTER VOLUME is at 0'],
+  ] as const)(
+    '%s to %s: says so, and its cable is dark, until %s is up',
+    (from, to, id, off, on, why) => {
+      expect(live(from, to, { [id]: off })).toBe(false);
+      expect(warned(from, to, { [id]: off })).toContain(why);
+      expect(live(from, to, { [id]: on })).toBe(true);
+      expect(warned(from, to, { [id]: on })).not.toContain('nothing comes out');
+    }
+  );
+});
+
+describe('PERfourMER MKII lamps on the signal map', () => {
+  it('lights each channel’s envelopes and LFO from its own channel, not whichever sounds', () => {
+    const values = {
+      ...perfourmer.init,
+      ...Object.fromEntries(
+        [1, 2].flatMap((ch) => [
+          [`ch${ch}.volume`, 7],
+          [`ch${ch}.vcf_eg_int`, 9],
+          [`ch${ch}.vcf_lfo_int`, 9],
+          [`ch${ch}.vca_mode`, 'eg'],
+        ])
+      ),
+    };
+    const state = routingState(perfourmer, routing, { values, cables: [] });
+    const rest = { gate: false, env1: 0, env2: 0, lfo: 0, lfoHz: 0 };
+    const meters = {
+      ...SILENT,
+      // the synth's own readings are channel 2's, the only one sounding
+      env1: 0.8,
+      lfo: 1,
+      lfoHz: 1,
+      out: 0.5,
+      chans: [rest, { gate: true, env1: 0.8, env2: 1, lfo: 1, lfoHz: 1 }, rest, rest],
+    };
+    const { blocks, pulsing } = routingActivity(routing, state, meters);
+    expect(state.blocks['ch1_eg'] && state.blocks['ch1_lfo'] && state.blocks['ch2_lfo']).toBe(true);
+    expect(blocks['ch1_eg']).toBe(0);
+    expect(blocks['ch2_eg']).toBe(0.8);
+    expect(blocks['ch1_lfo']).toBeLessThan(blocks['ch2_lfo']);
+    expect(blocks['ch2_lfo']).toBe(1);
+    // and asked for less motion, no channel's LFO pulses
+    expect(pulsing['ch2_lfo']).toBe(true);
+    expect(routingActivity(routing, state, steadyMeters(meters)).pulsing['ch2_lfo']).toBe(false);
   });
 });
 

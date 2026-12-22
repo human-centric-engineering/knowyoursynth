@@ -202,12 +202,22 @@ describe('lamps', () => {
         )
       );
     const base = { gate: true, lfo: 1, overload: 0, power: false, env1: 1 };
-    const quiet = { gate: false, env1: 0, lfo: -1 };
+    const quiet = { gate: false, env1: 0, env2: 0, lfo: -1, lfoHz: 0 };
     act(() => meterStore.set(base));
     expect(lamps()).toEqual([0, 0, 0]);
-    act(() => meterStore.set({ ...base, chans: [{ gate: true, env1: 1, lfo: 1 }, quiet] }));
+    act(() =>
+      meterStore.set({
+        ...base,
+        chans: [{ gate: true, env1: 1, env2: 1, lfo: 1, lfoHz: 1 }, quiet],
+      })
+    );
     expect(lamps()).toEqual([0, 0, 0]);
-    act(() => meterStore.set({ ...base, chans: [quiet, { gate: true, env1: 0.5, lfo: 1 }] }));
+    act(() =>
+      meterStore.set({
+        ...base,
+        chans: [quiet, { gate: true, env1: 0.5, env2: 1, lfo: 1, lfoHz: 1 }],
+      })
+    );
     const [gate, env, lfo] = lamps();
     expect(gate).toBeGreaterThan(0);
     expect(env).toBeCloseTo(gate / 2, 10);

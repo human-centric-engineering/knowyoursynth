@@ -891,6 +891,12 @@ export interface OutputJack extends JackCommon {
   signal: EngineSignal | null;
   /** Scales what the jack sends wherever it is patched (the VCS3's numbered LEVEL knobs are row gains). */
   gain?: number | ((v: ControlValues) => number);
+  /**
+   * A plain-English reason the jack carries nothing with the panel as it is, naming the control to move; `null` when it
+   * does. The engine is already silent there (its level is down before the jack): this tells the explanation and the
+   * signal map so.
+   */
+  silent?: (v: ControlValues) => string | null;
 }
 
 export type Jack = InputJack | OutputJack;
@@ -1548,7 +1554,23 @@ export type RoutingSymbol =
  * oscillator by its place in the engine's (`osc1` is the first), and a 900-series module by its slot.
  */
 export type RoutingMeter =
-  'gate' | 'env1' | 'env2' | 'lfo' | 'lfo2' | 'osc1' | 'osc2' | 'osc3' | 'osc4' | ModuleMeter;
+  | 'gate'
+  | 'env1'
+  | 'env2'
+  | 'lfo'
+  | 'lfo2'
+  | 'osc1'
+  | 'osc2'
+  | 'osc3'
+  | 'osc4'
+  | ChannelReading
+  | ModuleMeter;
+
+/**
+ * A later channel's own envelopes and LFO, on a `channels` synth (`ch2:env1`); there, plain `env1`, `env2` and `lfo` are
+ * the first channel's.
+ */
+export type ChannelReading = `ch${2 | 3 | 4}:${'env1' | 'env2' | 'lfo'}`;
 
 /**
  * One 900-series module's own reading, by its engine slot (1-based, as in the signal names: `vco:3` is the oscillator

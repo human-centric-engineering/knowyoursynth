@@ -107,7 +107,10 @@ type VoiceMessage = Exclude<SynthMessage, { type: 'params' }> | { type: 'params'
 export interface ChannelMeter {
   gate: boolean;
   env1: number;
+  env2: number;
   lfo: number;
+  /** The LFO's rate as it runs: with `chain.sync` 'lfo', the one it follows. */
+  lfoHz: number;
 }
 
 /** The meter the synth sends about 25 times a second. */
@@ -4948,7 +4951,9 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
         lamps[k] = {
           gate: live && !!m.gate,
           env1: live ? m.env1 || 0 : 0,
+          env2: live ? m.env2 || 0 : 0,
           lfo: live ? m.lfo || 0 : 0,
+          lfoHz: m.lfoHz || 0,
         };
         oscV[k] = m.oscV?.[0] || 0;
         oscHz[k] = m.oscHz?.[0] || 0;

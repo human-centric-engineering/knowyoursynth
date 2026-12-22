@@ -44,8 +44,10 @@ function channel(ch: Channel): {
     side,
     ...(pow === 1 ? {} : { pow }),
   });
-  // the engine meters the first channel's envelopes and LFO, and every channel's oscillator
+  // the first channel has the synth's plain meters, and the envelope stages with them; the others have their own
   const lead = ch === 1;
+  const meter = <M extends 'env1' | 'env2' | 'lfo'>(m: M) =>
+    ch === 1 ? m : (`ch${ch}:${m}` as const);
   return {
     blocks: [
       {
@@ -93,9 +95,9 @@ function channel(ch: Channel): {
         id: b('eg'),
         name: `Envelope ${ch}`,
         module: 'env',
+        meter: meter('env1'),
         ...(lead
           ? {
-              meter: 'env1' as const,
               stages: {
                 attack: p('attack'),
                 decay: p('decay'),
@@ -111,7 +113,7 @@ function channel(ch: Channel): {
         id: b('genv'),
         name: `Gate envelope ${ch}`,
         module: 'env',
-        ...(lead ? { meter: 'env2' as const } : {}),
+        meter: meter('env2'),
         description: `A fixed on-and-off shape: channel ${ch}’s loudness with MODE on the gate symbol.`,
       },
       {
@@ -133,7 +135,7 @@ function channel(ch: Channel): {
         id: b('lfo'),
         name: `LFO ${ch}`,
         module: 'lfo',
-        ...(lead ? { meter: 'lfo' as const } : {}),
+        meter: meter('lfo'),
         controls: [p('lfo_wave'), p('lfo_speed')],
         description: `Channel ${ch}’s low-frequency oscillator, for its pitch, its pulse width and its cutoff.${lead ? '' : ` It can run in step with channel ${ch - 1}’s.`}`,
         specs: [

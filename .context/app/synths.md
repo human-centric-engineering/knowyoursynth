@@ -195,7 +195,8 @@ draw, they just do nothing audible).
 
 - `amt` (inputs): how far a full-scale source moves the destination, in the destination's unit.
   A function of the panel when a depth knob scales the jack. `gain` (outputs) scales whatever
-  the jack sends.
+  the jack sends. `silent` (outputs) gives the reason the jack carries nothing with the panel as it is (its level is
+  down before it): the explainer warns with it, and the signal map draws the cable dark.
 - `add: true` (inputs): the cable sums with the normalled source instead of breaking it (most
   CV inputs). Audio inputs and gates break the normal.
 - The **cable explainer** writes its text from `signal` / `dest` / `amt` / `add`, the live
@@ -286,12 +287,14 @@ when absent**, added synth by synth:
 `channels` runs up to four whole voices, each with its own settings: the top-level params are the first and
 `channels.rest` the others. Each one's level is its `vca.gain`, `pan` places it, and `volume` is the master. A channel's
 `chain` takes from the channel before it, on the same sample: `sync` hard-syncs Oscillator 1 or locks LFO 1 to its phase
-(moved on by `phase` cycles), and `fm` and `cut` send its whole voice, before its level, to Oscillator 1's frequency
+(`phase` cycles ahead, so a lag is the rest of the cycle), and `fm` and `cut` send its whole voice, before its level, to Oscillator 1's frequency
 (linear) and to the cutoff. `assign` deals out the keys: `unison`, `rotate` (one note, the next channel each time) or
 `poly`, over the channels or, with `pairs`, over 1+2 and 3+4. A key let go in `rotate`, or in `poly` with `memory`,
 hands its channel to the newest key still held and not sounding, which starts afresh. An oscillator's `pwMute` lets its
 pulse go silent at the ends of its width, as the PERfourMER's LFO INT takes it. A jack names its channel in
-`part` (0 to 3), and a cable may run between any two.
+`part` (0 to 3), and a cable may run between any two; the `out` signal is the mix of them all, in mono. Noise with
+`asOsc1` stands in Oscillator 1's place on the `osc1` signal. On the signal map, `ch2:env1` and the like are a later
+channel's own `meter`.
 
 A synth whose sound path is `easel`, `moog` or `solar` still returns the core stubs (`osc: []` etc.).
 `solar` runs eight voices of three kinds (`drone`, `srapa`, `vco`), each with its own gate and envelope, into
@@ -423,7 +426,9 @@ release }`, and `delay`, `hold` where a synth has them); a stage takes `{ id, wh
   target is live. So Model D's mod bus goes dark, lines out and all, when MOD MIX leaves each source under the
   floor, and the mixer does with every channel off. A cable into a jack that breaks a normal takes the
   normal's place, and needs the normal's `when` and `levels` to be heard (MOD SOURCE is ignored with the switch
-  on LFO). A cable from an output jack whose `gain` is at zero carries nothing (a VCS3 row with its LEVEL down).
+  on LFO), unless the edge has `ownLevels`: they then come before the jack (the PERfourMER's VOLUME, before INSERT). A
+  cable from an output jack whose `gain` is at zero (a VCS3 row with its LEVEL down), or that is `silent`, carries
+  nothing.
   `@wheel` (`WHEEL`, from `lib/patch.ts`) in a level is the mod wheel.
 - **Levels are amounts, 0 to 1.** A continuous control's id runs from its `min` to its `max`; `{ id, off }` is 0
   at `off` and rises away from it (a switch is 0 at `off`, 1 elsewhere); `{ id, pow }` curves it as the engine

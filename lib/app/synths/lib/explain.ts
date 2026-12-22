@@ -1430,6 +1430,8 @@ export function explainCable(
 
   // things that would stop you hearing it
   const warnings: string[] = [];
+  const unheard = a.silent?.(values);
+  if (unheard) warnings.push(unheard);
   [a, b].forEach((j) => {
     if (typeof j.check === 'function') {
       const w = j.check(values);

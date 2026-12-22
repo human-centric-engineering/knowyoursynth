@@ -144,11 +144,12 @@ function jackBlocks(routing: SynthRouting): Record<string, string | undefined> {
 
 /**
  * Whether output jack `id` sends anything: false while its `gain` is at zero (a VCS3 row whose LEVEL knob is down
- * carries nothing, wherever it is pinned). A jack without a gain always sends.
+ * carries nothing, wherever it is pinned), or while the jack says itself that it carries nothing (`silent`).
  */
 function sends(def: SynthDef, id: string, values: ControlValues): boolean {
   const j = jackMap(def)[id];
   if (!j) return true;
+  if (j.dir === 'out' && j.silent?.(values)) return false;
   // A gain that cannot be read (NaN, from a level the values lack) is not known to be zero, so the cable is drawn.
   return !(Math.abs(jackGain(j, values)) <= ROUTING_FLOOR);
 }
