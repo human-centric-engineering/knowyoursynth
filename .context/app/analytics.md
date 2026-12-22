@@ -37,8 +37,11 @@ than reading them as totals.
   and analytics"), and its date with the waitlist's `consentVersion`.
 - **Page addresses are reduced.** Sunrise drops the query and collapses long codes. Our share codes are ten characters,
   too short for that, so `lib/app/credential-paths.ts` declares them, and usernames: `/synths/model-d/s/[param]`. A new
-  route with a code or a name in its path is added there. Such a page's title is withheld too, since it names the patch or
-  the person: Google Analytics records the reduced path as its title (`lib/analytics/providers/ga4.ts`, divergence row 25).
+  route with a code or a name in its path is added there. Pages are recorded by their
+  reduced path and never their title, which on a shared page or a profile is a name (`lib/analytics/providers/ga4.ts`,
+  divergence row 25), so reports list paths in place of titles.
+- **Withdrawing consent turns Google off**, not only our events: `consent-switch.tsx` sets Google's own switch and expires
+  its cookies.
 - **Send through `useAppEvents`** (`use-app-events.ts`). It keeps the latest event of each name until the visitor accepts
   or the script loads, in memory and only while the page is open, so the page they accept on is counted. `sendNow` keeps
   nothing.

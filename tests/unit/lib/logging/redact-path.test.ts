@@ -68,7 +68,8 @@ describe('collapseDynamicSegments', () => {
     '/api/v1/admin/orchestration',
     '/api/v1/users/123/posts',
     '/api/v1/admin/orchestration/provider-models',
-    '/api/v1/knowledge/patterns/12',
+    // FORK (Know Your Synth, t-399): was `/api/v1/knowledge/patterns/12`, which our `/patterns/[slug]` share codes collapse
+    '/api/v1/knowledge/pages/12',
     '/',
     '',
   ])('leaves %j unchanged', (path) => {

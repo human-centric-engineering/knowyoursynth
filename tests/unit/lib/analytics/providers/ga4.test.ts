@@ -382,39 +382,22 @@ describe('lib/analytics/providers/ga4', () => {
         );
       });
 
-      it('records a page whose path was reduced under that path, not its title, until one that was not', async () => {
+      it('titles every page, and what follows it, by its reduced path and never by document.title', async () => {
+        document.title = 'A private name';
         const provider = new GA4Provider({ measurementId: 'G-TEST123' });
         await provider.init();
-        mockGtag.mockClear();
-        const token = 'Xk9fQ2mZp4LrT7vB1nWc8sYd';
-
-        document.title = 'A private name';
-        await provider.page(undefined, { path: `/share/${token}` });
+        await provider.page(undefined, { path: '/share/Xk9fQ2mZp4LrT7vB1nWc8sYd' });
         expect(mockGtag).toHaveBeenCalledWith('set', { page_title: '/share/[param]' });
-        expect(mockGtag).toHaveBeenCalledWith(
+        expect(mockGtag).toHaveBeenLastCalledWith(
           'event',
           'page_view',
           expect.objectContaining({ page_title: '/share/[param]' })
         );
+
+        // The address changed under a page that keeps its title: nothing here says the title is private.
+        await provider.page(undefined, { path: '/pricing' });
+        expect(mockGtag).toHaveBeenCalledWith('set', { page_title: '/pricing' });
         expect(JSON.stringify(mockGtag.mock.calls)).not.toContain('A private name');
-
-        document.title = 'Pricing';
-        await provider.page(undefined, { path: '/pricing' });
-        expect(mockGtag).toHaveBeenCalledWith('set', { page_title: 'Pricing' });
-        expect(mockGtag).toHaveBeenLastCalledWith(
-          'event',
-          'page_view',
-          expect.objectContaining({ page_title: 'Pricing' })
-        );
-      });
-
-      it('leaves the title to gtag while no path is reduced', async () => {
-        const provider = new GA4Provider({ measurementId: 'G-TEST123' });
-        await provider.init();
-        await provider.page(undefined, { path: '/pricing' });
-
-        const sets = mockGtag.mock.calls.filter(([command]) => command === 'set');
-        expect(sets.every(([, value]) => !('page_title' in (value as object)))).toBe(true);
       });
 
       it('should use page_view event name', async () => {

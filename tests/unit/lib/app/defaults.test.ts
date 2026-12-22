@@ -827,6 +827,7 @@ const SEAM_DEFAULTS: SeamDefault[] = [
       expect(appCredentialPaths).toEqual([
         '/s/[slug]',
         '/p/[slug]',
+        '/patterns/[slug]',
         '/public/sounds/[slug]',
         '/public/patterns/[slug]',
         '/u/[username]',

@@ -141,6 +141,8 @@ describe('the page address every event carries', () => {
   it.each([
     ['/synths/model-d/s/ab12cd34ef', '/synths/model-d/s/[param]'],
     ['/synths/model-d/p/ab12cd34ef', '/synths/model-d/p/[param]'],
+    ['/patterns/ab12cd34ef', '/patterns/[param]'],
+    ['/explore/patterns', '/explore/patterns'],
     ['/u/someone', '/u/[param]'],
     ['/synths/model-d', '/synths/model-d'],
   ])('%s is recorded as %s', (path, recorded) => {

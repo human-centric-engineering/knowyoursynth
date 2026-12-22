@@ -55,8 +55,6 @@ export class GA4Provider implements AnalyticsProvider {
   private measurementId: string;
   private debug: boolean;
   private userId: string | null = null;
-  /** FORK (Know Your Synth, t-399): whether the page's title is being withheld. */
-  private titleWithheld = false;
 
   constructor(config: GA4ProviderConfig) {
     this.measurementId = config.measurementId;
@@ -76,7 +74,8 @@ export class GA4Provider implements AnalyticsProvider {
     // not on the config: a config-level value would outrank the `set` each
     // page() makes, pinning every later event to the landing page.
     this.gtag('set', { page_location: currentPageUrl(), page_referrer: currentReferrer() });
-    this.pageTitle(currentPagePath());
+    // FORK (Know Your Synth, t-399): see page().
+    this.gtag('set', { page_title: currentPagePath() });
     this.gtag('config', this.measurementId, {
       send_page_view: false, // We'll track page views manually
       debug_mode: this.debug,
@@ -152,15 +151,19 @@ export class GA4Provider implements AnalyticsProvider {
 
     // Address, path and referrer reduced (t-780): see `page-location.ts`.
     const page = analyticsPageProperties(properties);
-    const title = this.pageTitle(page?.path ?? currentPagePath());
-    const pageName = name ?? title;
+    // FORK (Know Your Synth, t-399): a page is titled by its reduced path, never
+    // `document.title`, which gtag would otherwise put on every event. A shared
+    // page's title is a private name, and it can outlive the address it came
+    // with (`history.replaceState`), so the path cannot say when it is safe.
+    const path = page?.path ?? currentPagePath();
+    const pageName = name ?? path;
     const location = page?.url ?? currentPageUrl();
     const referrer = page?.referrer ?? currentReferrer();
 
     const params: Record<string, unknown> = {
       page_title: pageName,
       page_location: location,
-      page_path: page?.path ?? currentPagePath(),
+      page_path: path,
       page_referrer: referrer,
       ...page,
     };
@@ -168,6 +171,7 @@ export class GA4Provider implements AnalyticsProvider {
     // Later events (track(), enhanced measurement) inherit these instead of
     // reading `document.location` themselves.
     this.gtag('set', { page_location: location, page_referrer: referrer });
+    this.gtag('set', { page_title: path });
     this.gtag('event', 'page_view', params);
 
     this.log('page', pageName, params);
@@ -218,23 +222,6 @@ export class GA4Provider implements AnalyticsProvider {
    */
   getMeasurementId(): string {
     return this.measurementId;
-  }
-
-  /**
-   * FORK (Know Your Synth, t-399): the title the page may be recorded under.
-   *
-   * A page whose path had an id or a code taken out often names what that
-   * stood for in its title (a private share's name, a username), and gtag puts
-   * `document.title` on every event. Such a page is recorded under its reduced
-   * path instead, set globally so later events carry it too; the next page with
-   * nothing taken out puts its own title back.
-   */
-  private pageTitle(path: string | undefined): string | undefined {
-    const withhold = path?.includes('[param]') ?? false;
-    const title = withhold ? path : typeof document !== 'undefined' ? document.title : undefined;
-    if (withhold || this.titleWithheld) this.gtag('set', { page_title: title });
-    this.titleWithheld = withhold;
-    return title;
   }
 
   /**

@@ -8,6 +8,7 @@ import '@/app/brand-theme.css'; // fork-owned per-surface palette; must cascade 
 import { brandFontClassName, brandRootMetadata } from '@/app/brand-root';
 import { ThemeProvider } from '@/hooks/use-theme';
 import { ThemeScript } from '@/components/app/theme-script';
+import { AnalyticsConsentSwitch } from '@/components/app/analytics/consent-switch';
 import { ErrorHandlingProvider } from '@/app/error-handling-provider';
 import { ConsentProvider } from '@/lib/consent';
 import { CookieBanner } from '@/components/cookie-consent';
@@ -82,6 +83,7 @@ export default async function RootLayout({
                   {children}
                   <CookieBanner />
                 </ThemeProvider>
+                <AnalyticsConsentSwitch />
                 <Suspense fallback={null}>
                   <UserIdentifier />
                   <PageTracker skipInitial />

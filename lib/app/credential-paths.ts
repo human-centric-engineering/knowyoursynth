@@ -44,6 +44,8 @@ export const appCredentialPaths: readonly string[] = [
   // a shared patch and a shared pattern: ten characters, too short for the shape rules, and the link is the access
   '/s/[slug]',
   '/p/[slug]',
+  // a shared pattern's copied address, which redirects to its page
+  '/patterns/[slug]',
   // the same codes in the public API
   '/public/sounds/[slug]',
   '/public/patterns/[slug]',
