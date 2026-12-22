@@ -1,0 +1,5359 @@
+{
+  "schema_version": "0.13.0",
+  "device": {
+    "id": "vermona-perfourmer-mk2",
+    "manufacturer": "Vermona (HDB electronic GmbH, Erlbach, Germany)",
+    "model": "PERfourMER MKII",
+    "category": "Four-channel analogue synthesiser: four independent mono synths with individual panels, combinable as mono, duo or four-voice poly",
+    "based_on": "Successor to the original PERfourMER. Each 'synthesizer channel' is a classic VCO-VCF-VCA voice with its own controls; channels 2-4 can be synced, frequency modulated and LFO-synced by the channel to their left.",
+    "sources": [
+      {
+        "id": "manual",
+        "title": "PERfourMER MKII User Guide (German/English)",
+        "kind": "user_manual",
+        "file": "Vermona_Perfourmer.pdf",
+        "pages": "27-50 (English)",
+        "note": "Author Thomas Haller, July 2020. Figures of one channel strip, VCO, VCF, VCA, LFO, EG, jacks and programmer section read from page images; a full panel image is not included."
+      },
+      {
+        "id": "sos",
+        "title": "Sound On Sound review: Vermona Perfourmer 2",
+        "kind": "other",
+        "url": "https://www.soundonsound.com/node/4904671",
+        "note": "7U case, recessed rear panel, quarter-inch CV/gate jacks, LED behaviour, MKI to MKII changes, prices."
+      },
+      {
+        "id": "greatsynth",
+        "title": "Great Synthesizers test: Vermona PERfourMER MKII (2012)",
+        "kind": "other",
+        "url": "https://greatsynthesizers.com/en/test/vermona-perfourmer-mkii-the-new-four-voice/",
+        "note": "HI/LO reach sub-audio; CV replaces only note pitch/gate; mod wheel PWM range; noise and resonance comments."
+      },
+      {
+        "id": "bonedo",
+        "title": "Bonedo test: Vermona PERfourMER MKII (April 2012)",
+        "kind": "other",
+        "url": "https://www.bonedo.de/artikel/vermona-perfourmer-mkii/",
+        "note": "Steel case, 5U to 7U panel, jack use with mono and Y cables, launch price."
+      },
+      {
+        "id": "martinpas",
+        "title": "Martin Pas: Vermona PERfourMER MKII",
+        "kind": "other",
+        "url": "https://martinpas.com/products/vermona/perfourmer-mkii",
+        "note": "Dimensions and weight."
+      },
+      {
+        "id": "thomann",
+        "title": "Thomann: Vermona PERfourMER MKII CV/Gate",
+        "kind": "other",
+        "url": "https://www.thomann.co.uk/vermona_perfourmer_mkii_cvgate.htm",
+        "note": "Stereo outputs 2 x 6.3 mm; available since February 2012."
+      }
+    ],
+    "history": [
+      {
+        "version": "PERfourMER (MKI)",
+        "note": "Original four-channel design, 5U panel. Had variable filter tracking, reverse saw LFO, LFO to VCA and an FM LED; no sine or triangle, no oscillator sync, no MIDI clock sync, no envelope to pitch.",
+        "confidence": "stated"
+      },
+      {
+        "version": "PERfourMER MKII",
+        "date": "announced 2011-11, on sale 2012-02",
+        "note": "Added sine and triangle waves, PWM via bipolar LFO INT, EG to pitch, VCO/LFO sync between channels, LFO MIDI clock sync with tap tempo, S/H LFO, per-channel velocity to VCA, six playmodes on one switch, 440 Hz tone, larger 7U panel. Tune range reduced to +/-7 semitones; tracking fixed to 0/50/100%.",
+        "confidence": "stated"
+      }
+    ],
+    "launch": {
+      "price_eur": 1390,
+      "price_eur_cv_gate": 1550,
+      "price_usd": 1850,
+      "price_usd_cv_gate": 2075,
+      "note": "Launch prices from Bonedo (2012) and Sound On Sound.",
+      "confidence": "stated"
+    }
+  },
+  "architecture": {
+    "synthesis": "subtractive",
+    "synthesis_note": "Per channel: VCO (sine, triangle, square, saw or noise) plus external input into a 24 dB/oct resonant low-pass VCF and VCA, with ADSR, gate envelope and LFO. Cross-channel sync, linear FM and LFO phase sync.",
+    "signal_path": "analogue",
+    "signal_path_note": "Analogue voices; digital MIDI voice management, MIDI clock and test sequences; digitally generated 440 Hz reference.",
+    "voices": 4,
+    "polyphony_mode": "configurable: 4 x mono, mono unison (M1), mono round-robin (M2), poly (P1, P2), duophonic pairs (D1, D2); channels combined by sharing a MIDI channel",
+    "poly_chain_max_units": null,
+    "patch_memory": false,
+    "patch_memory_note": "No patch memory: every sound parameter is a panel control. Edit parameters (8 per channel, 2 global) and MIDI channel assignments are kept and restored by factory reset.",
+    "semi_modular": false,
+    "panel_counts": {
+      "knobs_per_channel": "15 (14 on channel 1)",
+      "switches_per_channel": "6 (5 on channel 1)",
+      "buttons_per_channel": 1,
+      "programmer": "SELECT/SEQ encoder, PLAYMODE rotary, EDIT and MIDI CH buttons, TRIG LOCK/440 Hz switch, MASTER TUNE, MASTER VOLUME"
+    },
+    "panel_counts_note": "Per channel from Figure 1 (channel 2): WAVE, OCTAVE (rotary), GLIDE, EG INT, TUNE, LFO INT, CUTOFF, EG INT, RESONANCE, LFO INT, ATTACK, DECAY, SUSTAIN, RELEASE, LFO SPEED/PHASE, PAN, VOLUME, FM; switches TRACK, LFO WAVE, VCA MODE, SYNC. Channel 1 has no SYNC switch or FM control. Figure counts treated as approximate.",
+    "summary": "Four identical analogue channels side by side. MIDI notes are shared among channels set to the same MIDI channel according to the PLAYMODE switch. Channel n-1 feeds channel n for oscillator sync, LFO sync (one three-way SYNC switch) and FM of pitch or cutoff (one bipolar FM knob). Each channel has its own TRS jacks (ext in/VCO out, out/insert) and pan into the stereo master."
+  },
+  "modules": [
+    {
+      "id": "midi",
+      "type": "midi_to_cv",
+      "name": "MIDI input",
+      "panel_section": "rear",
+      "description": "Receives notes, pitch bend, mod wheel (CC1), channel aftertouch, velocity and MIDI clock; passes MIDI to MIDI THRU.",
+      "inputs": ["midi.in"],
+      "outputs": [
+        "midi.notes",
+        "midi.bend",
+        "midi.modwheel",
+        "midi.aftertouch",
+        "midi.velocity",
+        "midi.clock",
+        "midi.thru"
+      ]
+    },
+    {
+      "id": "voices",
+      "type": "voice_allocator",
+      "name": "Voice management",
+      "panel_section": "programmer",
+      "description": "Assigns incoming notes to the four channels by MIDI channel and PLAYMODE; optional CV/gate inputs override MIDI per channel.",
+      "properties": {
+        "playmodes": ["M1", "M2", "P1", "P2", "D1", "D2"]
+      },
+      "inputs": [
+        "voices.notes",
+        "voices.test",
+        "voices.cv1",
+        "voices.cv2",
+        "voices.cv3",
+        "voices.cv4",
+        "voices.gate_in1",
+        "voices.gate_in2",
+        "voices.gate_in3",
+        "voices.gate_in4"
+      ],
+      "outputs": [
+        "voices.pitch1",
+        "voices.pitch2",
+        "voices.pitch3",
+        "voices.pitch4",
+        "voices.gate1",
+        "voices.gate2",
+        "voices.gate3",
+        "voices.gate4"
+      ]
+    },
+    {
+      "id": "test",
+      "type": "sequencer",
+      "name": "TRIG test notes and sequences",
+      "panel_section": "programmer / TRIG buttons",
+      "description": "Fixed single notes (SELECT/SEQ 1-4, four octaves) and 12 fixed sequences (5-16) started by the TRIG buttons, for playing without MIDI. Not syncable or editable.",
+      "properties": {
+        "single_notes": 4,
+        "sequences": 12
+      },
+      "inputs": [],
+      "outputs": ["test.notes"]
+    },
+    {
+      "id": "clock",
+      "type": "gate_logic",
+      "name": "MIDI clock",
+      "panel_section": "programmer",
+      "description": "External MIDI clock or internal tap-tempo clock (edit parameters 9 and 10) for LFO sync.",
+      "inputs": ["clock.midi_in"],
+      "outputs": ["clock.out"]
+    },
+    {
+      "id": "ref",
+      "type": "oscillator",
+      "name": "440 Hz reference",
+      "panel_section": "programmer",
+      "description": "Digitally generated 440 Hz tuning tone, on when TRIG LOCK/440 Hz is set to 440 Hz.",
+      "properties": {
+        "frequency_hz": 440
+      },
+      "inputs": [],
+      "outputs": ["ref.out"]
+    },
+    {
+      "id": "ch1_vco",
+      "type": "oscillator",
+      "name": "Channel 1 VCO",
+      "panel_section": "channel 1 vco",
+      "description": "Analogue VCO: sine, triangle, square, saw-tooth or white noise (or off); 4', 8', 16', 32' or fixed HI/LO frequency; glide; tune +/-7 semitones.",
+      "properties": {
+        "waveforms": ["sine", "triangle", "square", "saw", "noise"],
+        "footages": ["4'", "8'", "16'", "32'"]
+      },
+      "inputs": ["ch1_vco.pitch_cv", "ch1_vco.pw_cv"],
+      "outputs": ["ch1_vco.out"]
+    },
+    {
+      "id": "ch1_mix",
+      "type": "mixer",
+      "name": "Channel 1 source sum",
+      "panel_section": "channel 1 vco / ext in",
+      "description": "VCO (or noise) and external input summed into the filter; external signal runs in parallel with the internal source.",
+      "inputs": ["ch1_mix.vco", "ch1_mix.ext"],
+      "outputs": ["ch1_mix.out"]
+    },
+    {
+      "id": "ch1_vcf",
+      "type": "filter",
+      "name": "Channel 1 VCF",
+      "panel_section": "channel 1 vcf",
+      "description": "24 dB/oct resonant low-pass filter; self-oscillates above about 3 o'clock resonance (sine at cutoff, playable over about three octaves); level drops as resonance rises.",
+      "properties": {
+        "mode": "lowpass",
+        "slope_db_oct": 24,
+        "self_oscillation": true
+      },
+      "inputs": ["ch1_vcf.in", "ch1_vcf.cutoff_cv"],
+      "outputs": ["ch1_vcf.out"]
+    },
+    {
+      "id": "ch1_eg",
+      "type": "envelope",
+      "name": "Channel 1 EG",
+      "panel_section": "channel 1 eg",
+      "description": "ADSR; retriggered by every note unless legato is on; modulates VCO, VCF and (in EG mode) the VCA.",
+      "properties": {
+        "stages": "ADSR"
+      },
+      "inputs": ["ch1_eg.gate"],
+      "outputs": ["ch1_eg.out"]
+    },
+    {
+      "id": "ch1_genv",
+      "type": "envelope",
+      "name": "Channel 1 gate envelope",
+      "panel_section": "channel 1 vca",
+      "description": "Fixed organ-style gate envelope with minimal attack and release to avoid clicks.",
+      "properties": {
+        "stages": "gate"
+      },
+      "inputs": ["ch1_genv.gate"],
+      "outputs": ["ch1_genv.out"]
+    },
+    {
+      "id": "ch1_vca",
+      "type": "vca",
+      "name": "Channel 1 VCA",
+      "panel_section": "channel 1 vca",
+      "description": "VCA driven by the EG, the gate envelope or held open; VOLUME sets the level to the individual and main outputs. The pre-volume signal is the FM source for the next channel.",
+      "inputs": ["ch1_vca.in", "ch1_vca.cv"],
+      "outputs": ["ch1_vca.out", "ch1_vca.fm_send"]
+    },
+    {
+      "id": "ch1_out",
+      "type": "output",
+      "name": "Channel 1 output and insert",
+      "panel_section": "channel 1 out / insert",
+      "description": "Individual output (tip) and insert return (ring) on the OUT/INSERT jack, then PAN into the stereo master. PAN does not affect the individual output.",
+      "inputs": ["ch1_out.in", "ch1_out.ret"],
+      "outputs": ["ch1_out.send", "ch1_out.main"]
+    },
+    {
+      "id": "ch1_lfo",
+      "type": "lfo",
+      "name": "Channel 1 LFO",
+      "panel_section": "channel 1 lfo",
+      "description": "LFO: saw-tooth (or square), sine or sample and hold; 0.05-250 Hz free, MIDI clock divisions when clock-synced, or phase 0-180 degrees when synced to the previous channel's LFO.",
+      "properties": {
+        "rate_hz": [0.05, 250]
+      },
+      "inputs": ["ch1_lfo.clock_in"],
+      "outputs": ["ch1_lfo.out"]
+    },
+    {
+      "id": "ch2_vco",
+      "type": "oscillator",
+      "name": "Channel 2 VCO",
+      "panel_section": "channel 2 vco",
+      "description": "Analogue VCO: sine, triangle, square, saw-tooth or white noise (or off); 4', 8', 16', 32' or fixed HI/LO frequency; glide; tune +/-7 semitones. Hard sync and linear FM from the previous channel.",
+      "properties": {
+        "waveforms": ["sine", "triangle", "square", "saw", "noise"],
+        "footages": ["4'", "8'", "16'", "32'"]
+      },
+      "inputs": ["ch2_vco.pitch_cv", "ch2_vco.pw_cv", "ch2_vco.sync_in", "ch2_vco.fm_in"],
+      "outputs": ["ch2_vco.out"]
+    },
+    {
+      "id": "ch2_mix",
+      "type": "mixer",
+      "name": "Channel 2 source sum",
+      "panel_section": "channel 2 vco / ext in",
+      "description": "VCO (or noise) and external input summed into the filter; external signal runs in parallel with the internal source.",
+      "inputs": ["ch2_mix.vco", "ch2_mix.ext"],
+      "outputs": ["ch2_mix.out"]
+    },
+    {
+      "id": "ch2_vcf",
+      "type": "filter",
+      "name": "Channel 2 VCF",
+      "panel_section": "channel 2 vcf",
+      "description": "24 dB/oct resonant low-pass filter; self-oscillates above about 3 o'clock resonance (sine at cutoff, playable over about three octaves); level drops as resonance rises.",
+      "properties": {
+        "mode": "lowpass",
+        "slope_db_oct": 24,
+        "self_oscillation": true
+      },
+      "inputs": ["ch2_vcf.in", "ch2_vcf.cutoff_cv", "ch2_vcf.fm_in"],
+      "outputs": ["ch2_vcf.out"]
+    },
+    {
+      "id": "ch2_eg",
+      "type": "envelope",
+      "name": "Channel 2 EG",
+      "panel_section": "channel 2 eg",
+      "description": "ADSR; retriggered by every note unless legato is on; modulates VCO, VCF and (in EG mode) the VCA.",
+      "properties": {
+        "stages": "ADSR"
+      },
+      "inputs": ["ch2_eg.gate"],
+      "outputs": ["ch2_eg.out"]
+    },
+    {
+      "id": "ch2_genv",
+      "type": "envelope",
+      "name": "Channel 2 gate envelope",
+      "panel_section": "channel 2 vca",
+      "description": "Fixed organ-style gate envelope with minimal attack and release to avoid clicks.",
+      "properties": {
+        "stages": "gate"
+      },
+      "inputs": ["ch2_genv.gate"],
+      "outputs": ["ch2_genv.out"]
+    },
+    {
+      "id": "ch2_vca",
+      "type": "vca",
+      "name": "Channel 2 VCA",
+      "panel_section": "channel 2 vca",
+      "description": "VCA driven by the EG, the gate envelope or held open; VOLUME sets the level to the individual and main outputs. The pre-volume signal is the FM source for the next channel.",
+      "inputs": ["ch2_vca.in", "ch2_vca.cv"],
+      "outputs": ["ch2_vca.out", "ch2_vca.fm_send"]
+    },
+    {
+      "id": "ch2_out",
+      "type": "output",
+      "name": "Channel 2 output and insert",
+      "panel_section": "channel 2 out / insert",
+      "description": "Individual output (tip) and insert return (ring) on the OUT/INSERT jack, then PAN into the stereo master. PAN does not affect the individual output.",
+      "inputs": ["ch2_out.in", "ch2_out.ret"],
+      "outputs": ["ch2_out.send", "ch2_out.main"]
+    },
+    {
+      "id": "ch2_lfo",
+      "type": "lfo",
+      "name": "Channel 2 LFO",
+      "panel_section": "channel 2 lfo",
+      "description": "LFO: saw-tooth (or square), sine or sample and hold; 0.05-250 Hz free, MIDI clock divisions when clock-synced, or phase 0-180 degrees when synced to the previous channel's LFO.",
+      "properties": {
+        "rate_hz": [0.05, 250]
+      },
+      "inputs": ["ch2_lfo.clock_in", "ch2_lfo.sync_in"],
+      "outputs": ["ch2_lfo.out"]
+    },
+    {
+      "id": "ch3_vco",
+      "type": "oscillator",
+      "name": "Channel 3 VCO",
+      "panel_section": "channel 3 vco",
+      "description": "Analogue VCO: sine, triangle, square, saw-tooth or white noise (or off); 4', 8', 16', 32' or fixed HI/LO frequency; glide; tune +/-7 semitones. Hard sync and linear FM from the previous channel.",
+      "properties": {
+        "waveforms": ["sine", "triangle", "square", "saw", "noise"],
+        "footages": ["4'", "8'", "16'", "32'"]
+      },
+      "inputs": ["ch3_vco.pitch_cv", "ch3_vco.pw_cv", "ch3_vco.sync_in", "ch3_vco.fm_in"],
+      "outputs": ["ch3_vco.out"]
+    },
+    {
+      "id": "ch3_mix",
+      "type": "mixer",
+      "name": "Channel 3 source sum",
+      "panel_section": "channel 3 vco / ext in",
+      "description": "VCO (or noise) and external input summed into the filter; external signal runs in parallel with the internal source.",
+      "inputs": ["ch3_mix.vco", "ch3_mix.ext"],
+      "outputs": ["ch3_mix.out"]
+    },
+    {
+      "id": "ch3_vcf",
+      "type": "filter",
+      "name": "Channel 3 VCF",
+      "panel_section": "channel 3 vcf",
+      "description": "24 dB/oct resonant low-pass filter; self-oscillates above about 3 o'clock resonance (sine at cutoff, playable over about three octaves); level drops as resonance rises.",
+      "properties": {
+        "mode": "lowpass",
+        "slope_db_oct": 24,
+        "self_oscillation": true
+      },
+      "inputs": ["ch3_vcf.in", "ch3_vcf.cutoff_cv", "ch3_vcf.fm_in"],
+      "outputs": ["ch3_vcf.out"]
+    },
+    {
+      "id": "ch3_eg",
+      "type": "envelope",
+      "name": "Channel 3 EG",
+      "panel_section": "channel 3 eg",
+      "description": "ADSR; retriggered by every note unless legato is on; modulates VCO, VCF and (in EG mode) the VCA.",
+      "properties": {
+        "stages": "ADSR"
+      },
+      "inputs": ["ch3_eg.gate"],
+      "outputs": ["ch3_eg.out"]
+    },
+    {
+      "id": "ch3_genv",
+      "type": "envelope",
+      "name": "Channel 3 gate envelope",
+      "panel_section": "channel 3 vca",
+      "description": "Fixed organ-style gate envelope with minimal attack and release to avoid clicks.",
+      "properties": {
+        "stages": "gate"
+      },
+      "inputs": ["ch3_genv.gate"],
+      "outputs": ["ch3_genv.out"]
+    },
+    {
+      "id": "ch3_vca",
+      "type": "vca",
+      "name": "Channel 3 VCA",
+      "panel_section": "channel 3 vca",
+      "description": "VCA driven by the EG, the gate envelope or held open; VOLUME sets the level to the individual and main outputs. The pre-volume signal is the FM source for the next channel.",
+      "inputs": ["ch3_vca.in", "ch3_vca.cv"],
+      "outputs": ["ch3_vca.out", "ch3_vca.fm_send"]
+    },
+    {
+      "id": "ch3_out",
+      "type": "output",
+      "name": "Channel 3 output and insert",
+      "panel_section": "channel 3 out / insert",
+      "description": "Individual output (tip) and insert return (ring) on the OUT/INSERT jack, then PAN into the stereo master. PAN does not affect the individual output.",
+      "inputs": ["ch3_out.in", "ch3_out.ret"],
+      "outputs": ["ch3_out.send", "ch3_out.main"]
+    },
+    {
+      "id": "ch3_lfo",
+      "type": "lfo",
+      "name": "Channel 3 LFO",
+      "panel_section": "channel 3 lfo",
+      "description": "LFO: saw-tooth (or square), sine or sample and hold; 0.05-250 Hz free, MIDI clock divisions when clock-synced, or phase 0-180 degrees when synced to the previous channel's LFO.",
+      "properties": {
+        "rate_hz": [0.05, 250]
+      },
+      "inputs": ["ch3_lfo.clock_in", "ch3_lfo.sync_in"],
+      "outputs": ["ch3_lfo.out"]
+    },
+    {
+      "id": "ch4_vco",
+      "type": "oscillator",
+      "name": "Channel 4 VCO",
+      "panel_section": "channel 4 vco",
+      "description": "Analogue VCO: sine, triangle, square, saw-tooth or white noise (or off); 4', 8', 16', 32' or fixed HI/LO frequency; glide; tune +/-7 semitones. Hard sync and linear FM from the previous channel.",
+      "properties": {
+        "waveforms": ["sine", "triangle", "square", "saw", "noise"],
+        "footages": ["4'", "8'", "16'", "32'"]
+      },
+      "inputs": ["ch4_vco.pitch_cv", "ch4_vco.pw_cv", "ch4_vco.sync_in", "ch4_vco.fm_in"],
+      "outputs": ["ch4_vco.out"]
+    },
+    {
+      "id": "ch4_mix",
+      "type": "mixer",
+      "name": "Channel 4 source sum",
+      "panel_section": "channel 4 vco / ext in",
+      "description": "VCO (or noise) and external input summed into the filter; external signal runs in parallel with the internal source.",
+      "inputs": ["ch4_mix.vco", "ch4_mix.ext"],
+      "outputs": ["ch4_mix.out"]
+    },
+    {
+      "id": "ch4_vcf",
+      "type": "filter",
+      "name": "Channel 4 VCF",
+      "panel_section": "channel 4 vcf",
+      "description": "24 dB/oct resonant low-pass filter; self-oscillates above about 3 o'clock resonance (sine at cutoff, playable over about three octaves); level drops as resonance rises.",
+      "properties": {
+        "mode": "lowpass",
+        "slope_db_oct": 24,
+        "self_oscillation": true
+      },
+      "inputs": ["ch4_vcf.in", "ch4_vcf.cutoff_cv", "ch4_vcf.fm_in"],
+      "outputs": ["ch4_vcf.out"]
+    },
+    {
+      "id": "ch4_eg",
+      "type": "envelope",
+      "name": "Channel 4 EG",
+      "panel_section": "channel 4 eg",
+      "description": "ADSR; retriggered by every note unless legato is on; modulates VCO, VCF and (in EG mode) the VCA.",
+      "properties": {
+        "stages": "ADSR"
+      },
+      "inputs": ["ch4_eg.gate"],
+      "outputs": ["ch4_eg.out"]
+    },
+    {
+      "id": "ch4_genv",
+      "type": "envelope",
+      "name": "Channel 4 gate envelope",
+      "panel_section": "channel 4 vca",
+      "description": "Fixed organ-style gate envelope with minimal attack and release to avoid clicks.",
+      "properties": {
+        "stages": "gate"
+      },
+      "inputs": ["ch4_genv.gate"],
+      "outputs": ["ch4_genv.out"]
+    },
+    {
+      "id": "ch4_vca",
+      "type": "vca",
+      "name": "Channel 4 VCA",
+      "panel_section": "channel 4 vca",
+      "description": "VCA driven by the EG, the gate envelope or held open; VOLUME sets the level to the individual and main outputs. The pre-volume signal is the FM source for the next channel.",
+      "inputs": ["ch4_vca.in", "ch4_vca.cv"],
+      "outputs": ["ch4_vca.out"]
+    },
+    {
+      "id": "ch4_out",
+      "type": "output",
+      "name": "Channel 4 output and insert",
+      "panel_section": "channel 4 out / insert",
+      "description": "Individual output (tip) and insert return (ring) on the OUT/INSERT jack, then PAN into the stereo master. PAN does not affect the individual output.",
+      "inputs": ["ch4_out.in", "ch4_out.ret"],
+      "outputs": ["ch4_out.send", "ch4_out.main"]
+    },
+    {
+      "id": "ch4_lfo",
+      "type": "lfo",
+      "name": "Channel 4 LFO",
+      "panel_section": "channel 4 lfo",
+      "description": "LFO: saw-tooth (or square), sine or sample and hold; 0.05-250 Hz free, MIDI clock divisions when clock-synced, or phase 0-180 degrees when synced to the previous channel's LFO.",
+      "properties": {
+        "rate_hz": [0.05, 250]
+      },
+      "inputs": ["ch4_lfo.clock_in", "ch4_lfo.sync_in"],
+      "outputs": ["ch4_lfo.out"]
+    },
+    {
+      "id": "master",
+      "type": "mixer",
+      "name": "Master mix",
+      "panel_section": "programmer",
+      "description": "Sums the panned channels (and the 440 Hz reference) to the stereo outputs and headphones; MASTER VOLUME does not affect the individual channel outputs.",
+      "inputs": ["master.ch1", "master.ch2", "master.ch3", "master.ch4", "master.ref"],
+      "outputs": ["master.left", "master.right", "master.phones"]
+    }
+  ],
+  "parameters": [
+    {
+      "id": "ch1.wave",
+      "module": "ch1_vco",
+      "label": "WAVE",
+      "kind": "enum",
+      "manual_ref": 32,
+      "values": [
+        {
+          "value": "sine",
+          "label": "Sine"
+        },
+        {
+          "value": "triangle",
+          "label": "Triangle"
+        },
+        {
+          "value": "square",
+          "label": "Square",
+          "meaning": "pulse width set by mod wheel (edit 2) and LFO INT ccw"
+        },
+        {
+          "value": "saw",
+          "label": "Saw-tooth"
+        },
+        {
+          "value": "noise",
+          "label": "Noise",
+          "meaning": "white noise"
+        },
+        {
+          "value": "off",
+          "label": "OFF"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "rotary_switch"
+        }
+      ],
+      "function": "VCO waveform or off (off silences the internal source; external input still passes)."
+    },
+    {
+      "id": "ch1.octave",
+      "module": "ch1_vco",
+      "label": "OCTAVE",
+      "kind": "enum",
+      "manual_ref": 32,
+      "values": [
+        {
+          "value": "4",
+          "label": "4'"
+        },
+        {
+          "value": "8",
+          "label": "8'"
+        },
+        {
+          "value": "16",
+          "label": "16'"
+        },
+        {
+          "value": "32",
+          "label": "32'"
+        },
+        {
+          "value": "hi",
+          "label": "HI",
+          "meaning": "free-running, tuned by TUNE; reaches sub-audio"
+        },
+        {
+          "value": "lo",
+          "label": "LO",
+          "meaning": "free-running, sub-audio; usable as an extra LFO via sync or FM"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "rotary_switch"
+        }
+      ],
+      "function": "Base octave, or a fixed frequency that ignores MIDI and CV pitch.",
+      "note": "Position order from the panel figure. The text lists only the four footages and mentions HI and LO separately."
+    },
+    {
+      "id": "ch1.glide",
+      "module": "ch1_vco",
+      "label": "GLIDE",
+      "kind": "continuous",
+      "manual_ref": 32,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Portamento time; zero = off. Legato-only when auto glide (edit 5) is on.",
+      "note": "Bonedo describes the maximum glide time as modest; no figure published."
+    },
+    {
+      "id": "ch1.vco_eg_int",
+      "module": "ch1_vco",
+      "label": "EG INT (VCO)",
+      "kind": "continuous",
+      "manual_ref": 32,
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "unnumbered tick scale; centre = off"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Bipolar EG to pitch; centre off, centre catch."
+    },
+    {
+      "id": "ch1.tune",
+      "module": "ch1_vco",
+      "label": "TUNE",
+      "kind": "continuous",
+      "manual_ref": 33,
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "unnumbered tick scale; centre = off"
+      },
+      "physical": {
+        "min": -700,
+        "max": 700,
+        "unit": "cents",
+        "note": "approx. +/-7 semitones"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Oscillator tuning."
+    },
+    {
+      "id": "ch1.vco_lfo_int",
+      "module": "ch1_vco",
+      "label": "LFO INT (VCO)",
+      "kind": "continuous",
+      "manual_ref": 33,
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "left PWM, right FRQ, centre off"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Clockwise from centre: LFO to pitch (FRQ). Anticlockwise: LFO to pulse width (PWM, square only); past 3 o'clock equivalent depth the oscillator mutes periodically. No centre catch."
+    },
+    {
+      "id": "ch1.cutoff",
+      "module": "ch1_vcf",
+      "label": "CUTOFF",
+      "kind": "continuous",
+      "manual_ref": 35,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Filter cutoff."
+    },
+    {
+      "id": "ch1.resonance",
+      "module": "ch1_vcf",
+      "label": "RESONANCE",
+      "kind": "continuous",
+      "manual_ref": 35,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Resonance; self-oscillation above about 3 o'clock."
+    },
+    {
+      "id": "ch1.vcf_eg_int",
+      "module": "ch1_vcf",
+      "label": "EG INT (VCF)",
+      "kind": "continuous",
+      "manual_ref": 35,
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "unnumbered tick scale; centre = off"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Bipolar EG to cutoff; centre off, centre catch."
+    },
+    {
+      "id": "ch1.vcf_lfo_int",
+      "module": "ch1_vcf",
+      "label": "LFO INT (VCF)",
+      "kind": "continuous",
+      "manual_ref": 36,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "LFO to cutoff amount.",
+      "confidence": "inferred",
+      "note": "The manual does not say whether this is bipolar; the panel figure shows unipolar markings."
+    },
+    {
+      "id": "ch1.track",
+      "module": "ch1_vcf",
+      "label": "TRACK",
+      "kind": "enum",
+      "manual_ref": 36,
+      "values": [
+        {
+          "value": "0",
+          "label": "0",
+          "meaning": "off"
+        },
+        {
+          "value": "50",
+          "label": "50",
+          "meaning": "half"
+        },
+        {
+          "value": "100",
+          "label": "100",
+          "meaning": "full"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "Keyboard tracking of cutoff."
+    },
+    {
+      "id": "ch1.vca_mode",
+      "module": "ch1_vca",
+      "label": "MODE",
+      "kind": "enum",
+      "manual_ref": 36,
+      "values": [
+        {
+          "value": "on",
+          "label": "ON",
+          "meaning": "VCA fully open"
+        },
+        {
+          "value": "gate",
+          "label": "Gate",
+          "meaning": "fixed gate envelope"
+        },
+        {
+          "value": "eg",
+          "label": "EG",
+          "meaning": "ADSR"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "VCA control source."
+    },
+    {
+      "id": "ch1.volume",
+      "module": "ch1_vca",
+      "label": "VOLUME",
+      "kind": "continuous",
+      "manual_ref": 37,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Channel level to the individual output and the main mix."
+    },
+    {
+      "id": "ch1.pan",
+      "module": "ch1_out",
+      "label": "PAN",
+      "kind": "continuous",
+      "manual_ref": 37,
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "L to R"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Stereo position in the main mix; centre catch. No effect on the individual output."
+    },
+    {
+      "id": "ch1.attack",
+      "module": "ch1_eg",
+      "label": "ATTACK",
+      "kind": "continuous",
+      "manual_ref": 40,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Rise time; starts on note on, TRIG or gate."
+    },
+    {
+      "id": "ch1.decay",
+      "module": "ch1_eg",
+      "label": "DECAY",
+      "kind": "continuous",
+      "manual_ref": 41,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Fall to sustain while the note is held."
+    },
+    {
+      "id": "ch1.sustain",
+      "module": "ch1_eg",
+      "label": "SUSTAIN",
+      "kind": "continuous",
+      "manual_ref": 41,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Level while the note is held."
+    },
+    {
+      "id": "ch1.release",
+      "module": "ch1_eg",
+      "label": "RELEASE",
+      "kind": "continuous",
+      "manual_ref": 41,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Fall to zero after note off."
+    },
+    {
+      "id": "ch1.lfo_wave",
+      "module": "ch1_lfo",
+      "label": "WAVE (LFO)",
+      "kind": "enum",
+      "manual_ref": 37,
+      "values": [
+        {
+          "value": "saw_square",
+          "label": "Saw-tooth / square",
+          "meaning": "descending saw, or square when edit 7 is on"
+        },
+        {
+          "value": "sine",
+          "label": "Sine"
+        },
+        {
+          "value": "sh",
+          "label": "S/H",
+          "meaning": "sample and hold"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "LFO waveform."
+    },
+    {
+      "id": "ch1.lfo_speed",
+      "module": "ch1_lfo",
+      "label": "SPEED / PHASE",
+      "kind": "continuous",
+      "manual_ref": 37,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "physical": {
+        "min": 0.05,
+        "max": 250,
+        "unit": "Hz",
+        "note": "free running"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Free: rate 0.05-250 Hz. MIDI clock sync: division (outer legend). LFO sync (channels 2-4): phase 0-180 degrees.",
+      "note": "Clock divisions left to right: 1/1, 1/2, 1/4, 1/4T, 1/8, 1/8T, 1/16, 1/32. Division changes take effect after the current cycle."
+    },
+    {
+      "id": "ch1.trig",
+      "module": "test",
+      "label": "TRIG",
+      "kind": "boolean",
+      "manual_ref": 42,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Plays channel 1 (and channels combined with it): holds a test note or starts/stops a test sequence. In MIDI CH and EDIT modes it assigns settings."
+    },
+    {
+      "id": "ch1.midi_channel",
+      "module": "voices",
+      "label": "MIDI channel (channel 1)",
+      "kind": "integer",
+      "manual_ref": 46,
+      "range": {
+        "min": 1,
+        "max": 16
+      },
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "MIDI CH, SELECT/SEQ to 1-16, then this channel's TRIG button; MIDI CH again to confirm"
+        }
+      ],
+      "function": "Receive channel; channels sharing a MIDI channel are combined per PLAYMODE."
+    },
+    {
+      "id": "ch1.bend",
+      "module": "ch1_vco",
+      "label": "PITCH BENDER (VCO)",
+      "kind": "boolean",
+      "manual_ref": 49,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "EDIT, SELECT/SEQ to 1, then the channel's TRIG button toggles it (red TRIG LED = on)"
+        }
+      ],
+      "function": "Pitch bend to this VCO, fixed about +/-5 semitones."
+    },
+    {
+      "id": "ch1.mw_pwm",
+      "module": "ch1_vco",
+      "label": "MODULATION WHEEL (PWM)",
+      "kind": "boolean",
+      "manual_ref": 49,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "EDIT, SELECT/SEQ to 2, then the channel's TRIG button toggles it (red TRIG LED = on)"
+        }
+      ],
+      "function": "Mod wheel (CC1) sets the square-wave pulse width.",
+      "note": "Great Synthesizers: mod wheel PWM does not reach 0% width, unlike LFO PWM."
+    },
+    {
+      "id": "ch1.at_vcf",
+      "module": "ch1_vcf",
+      "label": "AFTER TOUCH (VCF)",
+      "kind": "boolean",
+      "manual_ref": 49,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "EDIT, SELECT/SEQ to 3, then the channel's TRIG button toggles it (red TRIG LED = on)"
+        }
+      ],
+      "function": "Channel aftertouch to cutoff, fixed depth."
+    },
+    {
+      "id": "ch1.vel_vca",
+      "module": "ch1_vca",
+      "label": "VELOCITY (VCA EG)",
+      "kind": "boolean",
+      "manual_ref": 49,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "EDIT, SELECT/SEQ to 4, then the channel's TRIG button toggles it (red TRIG LED = on)"
+        }
+      ],
+      "function": "Velocity scales the EG's effect on the VCA."
+    },
+    {
+      "id": "ch1.auto_glide",
+      "module": "ch1_vco",
+      "label": "AUTO GLIDE",
+      "kind": "boolean",
+      "manual_ref": 49,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "EDIT, SELECT/SEQ to 5, then the channel's TRIG button toggles it (red TRIG LED = on)"
+        }
+      ],
+      "function": "Glide only on overlapping (legato) notes."
+    },
+    {
+      "id": "ch1.legato",
+      "module": "ch1_eg",
+      "label": "LEGATO",
+      "kind": "boolean",
+      "manual_ref": 49,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "EDIT, SELECT/SEQ to 6, then the channel's TRIG button toggles it (red TRIG LED = on)"
+        }
+      ],
+      "function": "Overlapping notes do not retrigger the EG."
+    },
+    {
+      "id": "ch1.lfo_square",
+      "module": "ch1_lfo",
+      "label": "LFO WAVE 1: SQUARE",
+      "kind": "boolean",
+      "manual_ref": 49,
+      "default": false,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "EDIT, SELECT/SEQ to 7, then the channel's TRIG button toggles it (red TRIG LED = on)"
+        }
+      ],
+      "function": "First LFO waveform becomes square instead of saw-tooth."
+    },
+    {
+      "id": "ch1.lfo_midi_sync",
+      "module": "ch1_lfo",
+      "label": "LFO MIDI CLOCK SYNC",
+      "kind": "boolean",
+      "manual_ref": 49,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "EDIT, SELECT/SEQ to 8, then the channel's TRIG button toggles it (red TRIG LED = on)"
+        }
+      ],
+      "function": "LFO follows MIDI (or internal) clock; with no clock the LFO stops at a fixed value."
+    },
+    {
+      "id": "ch2.wave",
+      "module": "ch2_vco",
+      "label": "WAVE",
+      "kind": "enum",
+      "manual_ref": 32,
+      "values": [
+        {
+          "value": "sine",
+          "label": "Sine"
+        },
+        {
+          "value": "triangle",
+          "label": "Triangle"
+        },
+        {
+          "value": "square",
+          "label": "Square",
+          "meaning": "pulse width set by mod wheel (edit 2) and LFO INT ccw"
+        },
+        {
+          "value": "saw",
+          "label": "Saw-tooth"
+        },
+        {
+          "value": "noise",
+          "label": "Noise",
+          "meaning": "white noise"
+        },
+        {
+          "value": "off",
+          "label": "OFF"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "rotary_switch"
+        }
+      ],
+      "function": "VCO waveform or off (off silences the internal source; external input still passes)."
+    },
+    {
+      "id": "ch2.octave",
+      "module": "ch2_vco",
+      "label": "OCTAVE",
+      "kind": "enum",
+      "manual_ref": 32,
+      "values": [
+        {
+          "value": "4",
+          "label": "4'"
+        },
+        {
+          "value": "8",
+          "label": "8'"
+        },
+        {
+          "value": "16",
+          "label": "16'"
+        },
+        {
+          "value": "32",
+          "label": "32'"
+        },
+        {
+          "value": "hi",
+          "label": "HI",
+          "meaning": "free-running, tuned by TUNE; reaches sub-audio"
+        },
+        {
+          "value": "lo",
+          "label": "LO",
+          "meaning": "free-running, sub-audio; usable as an extra LFO via sync or FM"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "rotary_switch"
+        }
+      ],
+      "function": "Base octave, or a fixed frequency that ignores MIDI and CV pitch.",
+      "note": "Position order from the panel figure. The text lists only the four footages and mentions HI and LO separately."
+    },
+    {
+      "id": "ch2.glide",
+      "module": "ch2_vco",
+      "label": "GLIDE",
+      "kind": "continuous",
+      "manual_ref": 32,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Portamento time; zero = off. Legato-only when auto glide (edit 5) is on.",
+      "note": "Bonedo describes the maximum glide time as modest; no figure published."
+    },
+    {
+      "id": "ch2.vco_eg_int",
+      "module": "ch2_vco",
+      "label": "EG INT (VCO)",
+      "kind": "continuous",
+      "manual_ref": 32,
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "unnumbered tick scale; centre = off"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Bipolar EG to pitch; centre off, centre catch."
+    },
+    {
+      "id": "ch2.tune",
+      "module": "ch2_vco",
+      "label": "TUNE",
+      "kind": "continuous",
+      "manual_ref": 33,
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "unnumbered tick scale; centre = off"
+      },
+      "physical": {
+        "min": -700,
+        "max": 700,
+        "unit": "cents",
+        "note": "approx. +/-7 semitones"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Oscillator tuning."
+    },
+    {
+      "id": "ch2.vco_lfo_int",
+      "module": "ch2_vco",
+      "label": "LFO INT (VCO)",
+      "kind": "continuous",
+      "manual_ref": 33,
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "left PWM, right FRQ, centre off"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Clockwise from centre: LFO to pitch (FRQ). Anticlockwise: LFO to pulse width (PWM, square only); past 3 o'clock equivalent depth the oscillator mutes periodically. No centre catch."
+    },
+    {
+      "id": "ch2.cutoff",
+      "module": "ch2_vcf",
+      "label": "CUTOFF",
+      "kind": "continuous",
+      "manual_ref": 35,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Filter cutoff."
+    },
+    {
+      "id": "ch2.resonance",
+      "module": "ch2_vcf",
+      "label": "RESONANCE",
+      "kind": "continuous",
+      "manual_ref": 35,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Resonance; self-oscillation above about 3 o'clock."
+    },
+    {
+      "id": "ch2.vcf_eg_int",
+      "module": "ch2_vcf",
+      "label": "EG INT (VCF)",
+      "kind": "continuous",
+      "manual_ref": 35,
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "unnumbered tick scale; centre = off"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Bipolar EG to cutoff; centre off, centre catch."
+    },
+    {
+      "id": "ch2.vcf_lfo_int",
+      "module": "ch2_vcf",
+      "label": "LFO INT (VCF)",
+      "kind": "continuous",
+      "manual_ref": 36,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "LFO to cutoff amount.",
+      "confidence": "inferred",
+      "note": "The manual does not say whether this is bipolar; the panel figure shows unipolar markings."
+    },
+    {
+      "id": "ch2.track",
+      "module": "ch2_vcf",
+      "label": "TRACK",
+      "kind": "enum",
+      "manual_ref": 36,
+      "values": [
+        {
+          "value": "0",
+          "label": "0",
+          "meaning": "off"
+        },
+        {
+          "value": "50",
+          "label": "50",
+          "meaning": "half"
+        },
+        {
+          "value": "100",
+          "label": "100",
+          "meaning": "full"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "Keyboard tracking of cutoff."
+    },
+    {
+      "id": "ch2.vca_mode",
+      "module": "ch2_vca",
+      "label": "MODE",
+      "kind": "enum",
+      "manual_ref": 36,
+      "values": [
+        {
+          "value": "on",
+          "label": "ON",
+          "meaning": "VCA fully open"
+        },
+        {
+          "value": "gate",
+          "label": "Gate",
+          "meaning": "fixed gate envelope"
+        },
+        {
+          "value": "eg",
+          "label": "EG",
+          "meaning": "ADSR"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "VCA control source."
+    },
+    {
+      "id": "ch2.volume",
+      "module": "ch2_vca",
+      "label": "VOLUME",
+      "kind": "continuous",
+      "manual_ref": 37,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Channel level to the individual output and the main mix."
+    },
+    {
+      "id": "ch2.pan",
+      "module": "ch2_out",
+      "label": "PAN",
+      "kind": "continuous",
+      "manual_ref": 37,
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "L to R"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Stereo position in the main mix; centre catch. No effect on the individual output."
+    },
+    {
+      "id": "ch2.attack",
+      "module": "ch2_eg",
+      "label": "ATTACK",
+      "kind": "continuous",
+      "manual_ref": 40,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Rise time; starts on note on, TRIG or gate."
+    },
+    {
+      "id": "ch2.decay",
+      "module": "ch2_eg",
+      "label": "DECAY",
+      "kind": "continuous",
+      "manual_ref": 41,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Fall to sustain while the note is held."
+    },
+    {
+      "id": "ch2.sustain",
+      "module": "ch2_eg",
+      "label": "SUSTAIN",
+      "kind": "continuous",
+      "manual_ref": 41,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Level while the note is held."
+    },
+    {
+      "id": "ch2.release",
+      "module": "ch2_eg",
+      "label": "RELEASE",
+      "kind": "continuous",
+      "manual_ref": 41,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Fall to zero after note off."
+    },
+    {
+      "id": "ch2.lfo_wave",
+      "module": "ch2_lfo",
+      "label": "WAVE (LFO)",
+      "kind": "enum",
+      "manual_ref": 37,
+      "values": [
+        {
+          "value": "saw_square",
+          "label": "Saw-tooth / square",
+          "meaning": "descending saw, or square when edit 7 is on"
+        },
+        {
+          "value": "sine",
+          "label": "Sine"
+        },
+        {
+          "value": "sh",
+          "label": "S/H",
+          "meaning": "sample and hold"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "LFO waveform."
+    },
+    {
+      "id": "ch2.lfo_speed",
+      "module": "ch2_lfo",
+      "label": "SPEED / PHASE",
+      "kind": "continuous",
+      "manual_ref": 37,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "physical": {
+        "min": 0.05,
+        "max": 250,
+        "unit": "Hz",
+        "note": "free running"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Free: rate 0.05-250 Hz. MIDI clock sync: division (outer legend). LFO sync (channels 2-4): phase 0-180 degrees.",
+      "note": "Clock divisions left to right: 1/1, 1/2, 1/4, 1/4T, 1/8, 1/8T, 1/16, 1/32. Division changes take effect after the current cycle."
+    },
+    {
+      "id": "ch2.sync",
+      "module": "ch2_vco",
+      "label": "1 SYNC > 2",
+      "kind": "enum",
+      "manual_ref": 33,
+      "values": [
+        {
+          "value": "vco",
+          "label": "VCO"
+        },
+        {
+          "value": "off",
+          "label": "OFF"
+        },
+        {
+          "value": "lfo",
+          "label": "LFO"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "Sync from channel 1: VCO = hard oscillator sync, LFO = LFO frequency sync with SPEED as phase.",
+      "confidence": "inferred",
+      "note": "Panel shows one VCO/OFF/LFO switch; the text describes VCO (left) and LFO (right) positions separately, so the two syncs are mutually exclusive."
+    },
+    {
+      "id": "ch2.fm",
+      "module": "ch2_vco",
+      "label": "1 FM > 2",
+      "kind": "continuous",
+      "manual_ref": 34,
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "left VCO, right VCF, centre off"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Bipolar FM from the whole of channel 1 (pre-volume): left = VCO pitch (linear FM), right = VCF cutoff; centre off."
+    },
+    {
+      "id": "ch2.trig",
+      "module": "test",
+      "label": "TRIG",
+      "kind": "boolean",
+      "manual_ref": 42,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Plays channel 2 (and channels combined with it): holds a test note or starts/stops a test sequence. In MIDI CH and EDIT modes it assigns settings."
+    },
+    {
+      "id": "ch2.midi_channel",
+      "module": "voices",
+      "label": "MIDI channel (channel 2)",
+      "kind": "integer",
+      "manual_ref": 46,
+      "range": {
+        "min": 1,
+        "max": 16
+      },
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "MIDI CH, SELECT/SEQ to 1-16, then this channel's TRIG button; MIDI CH again to confirm"
+        }
+      ],
+      "function": "Receive channel; channels sharing a MIDI channel are combined per PLAYMODE."
+    },
+    {
+      "id": "ch2.bend",
+      "module": "ch2_vco",
+      "label": "PITCH BENDER (VCO)",
+      "kind": "boolean",
+      "manual_ref": 49,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "EDIT, SELECT/SEQ to 1, then the channel's TRIG button toggles it (red TRIG LED = on)"
+        }
+      ],
+      "function": "Pitch bend to this VCO, fixed about +/-5 semitones."
+    },
+    {
+      "id": "ch2.mw_pwm",
+      "module": "ch2_vco",
+      "label": "MODULATION WHEEL (PWM)",
+      "kind": "boolean",
+      "manual_ref": 49,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "EDIT, SELECT/SEQ to 2, then the channel's TRIG button toggles it (red TRIG LED = on)"
+        }
+      ],
+      "function": "Mod wheel (CC1) sets the square-wave pulse width.",
+      "note": "Great Synthesizers: mod wheel PWM does not reach 0% width, unlike LFO PWM."
+    },
+    {
+      "id": "ch2.at_vcf",
+      "module": "ch2_vcf",
+      "label": "AFTER TOUCH (VCF)",
+      "kind": "boolean",
+      "manual_ref": 49,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "EDIT, SELECT/SEQ to 3, then the channel's TRIG button toggles it (red TRIG LED = on)"
+        }
+      ],
+      "function": "Channel aftertouch to cutoff, fixed depth."
+    },
+    {
+      "id": "ch2.vel_vca",
+      "module": "ch2_vca",
+      "label": "VELOCITY (VCA EG)",
+      "kind": "boolean",
+      "manual_ref": 49,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "EDIT, SELECT/SEQ to 4, then the channel's TRIG button toggles it (red TRIG LED = on)"
+        }
+      ],
+      "function": "Velocity scales the EG's effect on the VCA."
+    },
+    {
+      "id": "ch2.auto_glide",
+      "module": "ch2_vco",
+      "label": "AUTO GLIDE",
+      "kind": "boolean",
+      "manual_ref": 49,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "EDIT, SELECT/SEQ to 5, then the channel's TRIG button toggles it (red TRIG LED = on)"
+        }
+      ],
+      "function": "Glide only on overlapping (legato) notes."
+    },
+    {
+      "id": "ch2.legato",
+      "module": "ch2_eg",
+      "label": "LEGATO",
+      "kind": "boolean",
+      "manual_ref": 49,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "EDIT, SELECT/SEQ to 6, then the channel's TRIG button toggles it (red TRIG LED = on)"
+        }
+      ],
+      "function": "Overlapping notes do not retrigger the EG."
+    },
+    {
+      "id": "ch2.lfo_square",
+      "module": "ch2_lfo",
+      "label": "LFO WAVE 1: SQUARE",
+      "kind": "boolean",
+      "manual_ref": 49,
+      "default": false,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "EDIT, SELECT/SEQ to 7, then the channel's TRIG button toggles it (red TRIG LED = on)"
+        }
+      ],
+      "function": "First LFO waveform becomes square instead of saw-tooth."
+    },
+    {
+      "id": "ch2.lfo_midi_sync",
+      "module": "ch2_lfo",
+      "label": "LFO MIDI CLOCK SYNC",
+      "kind": "boolean",
+      "manual_ref": 49,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "EDIT, SELECT/SEQ to 8, then the channel's TRIG button toggles it (red TRIG LED = on)"
+        }
+      ],
+      "function": "LFO follows MIDI (or internal) clock; with no clock the LFO stops at a fixed value."
+    },
+    {
+      "id": "ch3.wave",
+      "module": "ch3_vco",
+      "label": "WAVE",
+      "kind": "enum",
+      "manual_ref": 32,
+      "values": [
+        {
+          "value": "sine",
+          "label": "Sine"
+        },
+        {
+          "value": "triangle",
+          "label": "Triangle"
+        },
+        {
+          "value": "square",
+          "label": "Square",
+          "meaning": "pulse width set by mod wheel (edit 2) and LFO INT ccw"
+        },
+        {
+          "value": "saw",
+          "label": "Saw-tooth"
+        },
+        {
+          "value": "noise",
+          "label": "Noise",
+          "meaning": "white noise"
+        },
+        {
+          "value": "off",
+          "label": "OFF"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "rotary_switch"
+        }
+      ],
+      "function": "VCO waveform or off (off silences the internal source; external input still passes)."
+    },
+    {
+      "id": "ch3.octave",
+      "module": "ch3_vco",
+      "label": "OCTAVE",
+      "kind": "enum",
+      "manual_ref": 32,
+      "values": [
+        {
+          "value": "4",
+          "label": "4'"
+        },
+        {
+          "value": "8",
+          "label": "8'"
+        },
+        {
+          "value": "16",
+          "label": "16'"
+        },
+        {
+          "value": "32",
+          "label": "32'"
+        },
+        {
+          "value": "hi",
+          "label": "HI",
+          "meaning": "free-running, tuned by TUNE; reaches sub-audio"
+        },
+        {
+          "value": "lo",
+          "label": "LO",
+          "meaning": "free-running, sub-audio; usable as an extra LFO via sync or FM"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "rotary_switch"
+        }
+      ],
+      "function": "Base octave, or a fixed frequency that ignores MIDI and CV pitch.",
+      "note": "Position order from the panel figure. The text lists only the four footages and mentions HI and LO separately."
+    },
+    {
+      "id": "ch3.glide",
+      "module": "ch3_vco",
+      "label": "GLIDE",
+      "kind": "continuous",
+      "manual_ref": 32,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Portamento time; zero = off. Legato-only when auto glide (edit 5) is on.",
+      "note": "Bonedo describes the maximum glide time as modest; no figure published."
+    },
+    {
+      "id": "ch3.vco_eg_int",
+      "module": "ch3_vco",
+      "label": "EG INT (VCO)",
+      "kind": "continuous",
+      "manual_ref": 32,
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "unnumbered tick scale; centre = off"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Bipolar EG to pitch; centre off, centre catch."
+    },
+    {
+      "id": "ch3.tune",
+      "module": "ch3_vco",
+      "label": "TUNE",
+      "kind": "continuous",
+      "manual_ref": 33,
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "unnumbered tick scale; centre = off"
+      },
+      "physical": {
+        "min": -700,
+        "max": 700,
+        "unit": "cents",
+        "note": "approx. +/-7 semitones"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Oscillator tuning."
+    },
+    {
+      "id": "ch3.vco_lfo_int",
+      "module": "ch3_vco",
+      "label": "LFO INT (VCO)",
+      "kind": "continuous",
+      "manual_ref": 33,
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "left PWM, right FRQ, centre off"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Clockwise from centre: LFO to pitch (FRQ). Anticlockwise: LFO to pulse width (PWM, square only); past 3 o'clock equivalent depth the oscillator mutes periodically. No centre catch."
+    },
+    {
+      "id": "ch3.cutoff",
+      "module": "ch3_vcf",
+      "label": "CUTOFF",
+      "kind": "continuous",
+      "manual_ref": 35,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Filter cutoff."
+    },
+    {
+      "id": "ch3.resonance",
+      "module": "ch3_vcf",
+      "label": "RESONANCE",
+      "kind": "continuous",
+      "manual_ref": 35,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Resonance; self-oscillation above about 3 o'clock."
+    },
+    {
+      "id": "ch3.vcf_eg_int",
+      "module": "ch3_vcf",
+      "label": "EG INT (VCF)",
+      "kind": "continuous",
+      "manual_ref": 35,
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "unnumbered tick scale; centre = off"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Bipolar EG to cutoff; centre off, centre catch."
+    },
+    {
+      "id": "ch3.vcf_lfo_int",
+      "module": "ch3_vcf",
+      "label": "LFO INT (VCF)",
+      "kind": "continuous",
+      "manual_ref": 36,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "LFO to cutoff amount.",
+      "confidence": "inferred",
+      "note": "The manual does not say whether this is bipolar; the panel figure shows unipolar markings."
+    },
+    {
+      "id": "ch3.track",
+      "module": "ch3_vcf",
+      "label": "TRACK",
+      "kind": "enum",
+      "manual_ref": 36,
+      "values": [
+        {
+          "value": "0",
+          "label": "0",
+          "meaning": "off"
+        },
+        {
+          "value": "50",
+          "label": "50",
+          "meaning": "half"
+        },
+        {
+          "value": "100",
+          "label": "100",
+          "meaning": "full"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "Keyboard tracking of cutoff."
+    },
+    {
+      "id": "ch3.vca_mode",
+      "module": "ch3_vca",
+      "label": "MODE",
+      "kind": "enum",
+      "manual_ref": 36,
+      "values": [
+        {
+          "value": "on",
+          "label": "ON",
+          "meaning": "VCA fully open"
+        },
+        {
+          "value": "gate",
+          "label": "Gate",
+          "meaning": "fixed gate envelope"
+        },
+        {
+          "value": "eg",
+          "label": "EG",
+          "meaning": "ADSR"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "VCA control source."
+    },
+    {
+      "id": "ch3.volume",
+      "module": "ch3_vca",
+      "label": "VOLUME",
+      "kind": "continuous",
+      "manual_ref": 37,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Channel level to the individual output and the main mix."
+    },
+    {
+      "id": "ch3.pan",
+      "module": "ch3_out",
+      "label": "PAN",
+      "kind": "continuous",
+      "manual_ref": 37,
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "L to R"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Stereo position in the main mix; centre catch. No effect on the individual output."
+    },
+    {
+      "id": "ch3.attack",
+      "module": "ch3_eg",
+      "label": "ATTACK",
+      "kind": "continuous",
+      "manual_ref": 40,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Rise time; starts on note on, TRIG or gate."
+    },
+    {
+      "id": "ch3.decay",
+      "module": "ch3_eg",
+      "label": "DECAY",
+      "kind": "continuous",
+      "manual_ref": 41,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Fall to sustain while the note is held."
+    },
+    {
+      "id": "ch3.sustain",
+      "module": "ch3_eg",
+      "label": "SUSTAIN",
+      "kind": "continuous",
+      "manual_ref": 41,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Level while the note is held."
+    },
+    {
+      "id": "ch3.release",
+      "module": "ch3_eg",
+      "label": "RELEASE",
+      "kind": "continuous",
+      "manual_ref": 41,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Fall to zero after note off."
+    },
+    {
+      "id": "ch3.lfo_wave",
+      "module": "ch3_lfo",
+      "label": "WAVE (LFO)",
+      "kind": "enum",
+      "manual_ref": 37,
+      "values": [
+        {
+          "value": "saw_square",
+          "label": "Saw-tooth / square",
+          "meaning": "descending saw, or square when edit 7 is on"
+        },
+        {
+          "value": "sine",
+          "label": "Sine"
+        },
+        {
+          "value": "sh",
+          "label": "S/H",
+          "meaning": "sample and hold"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "LFO waveform."
+    },
+    {
+      "id": "ch3.lfo_speed",
+      "module": "ch3_lfo",
+      "label": "SPEED / PHASE",
+      "kind": "continuous",
+      "manual_ref": 37,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "physical": {
+        "min": 0.05,
+        "max": 250,
+        "unit": "Hz",
+        "note": "free running"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Free: rate 0.05-250 Hz. MIDI clock sync: division (outer legend). LFO sync (channels 2-4): phase 0-180 degrees.",
+      "note": "Clock divisions left to right: 1/1, 1/2, 1/4, 1/4T, 1/8, 1/8T, 1/16, 1/32. Division changes take effect after the current cycle."
+    },
+    {
+      "id": "ch3.sync",
+      "module": "ch3_vco",
+      "label": "2 SYNC > 3",
+      "kind": "enum",
+      "manual_ref": 33,
+      "values": [
+        {
+          "value": "vco",
+          "label": "VCO"
+        },
+        {
+          "value": "off",
+          "label": "OFF"
+        },
+        {
+          "value": "lfo",
+          "label": "LFO"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "Sync from channel 2: VCO = hard oscillator sync, LFO = LFO frequency sync with SPEED as phase.",
+      "confidence": "inferred",
+      "note": "Panel shows one VCO/OFF/LFO switch; the text describes VCO (left) and LFO (right) positions separately, so the two syncs are mutually exclusive."
+    },
+    {
+      "id": "ch3.fm",
+      "module": "ch3_vco",
+      "label": "2 FM > 3",
+      "kind": "continuous",
+      "manual_ref": 34,
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "left VCO, right VCF, centre off"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Bipolar FM from the whole of channel 2 (pre-volume): left = VCO pitch (linear FM), right = VCF cutoff; centre off."
+    },
+    {
+      "id": "ch3.trig",
+      "module": "test",
+      "label": "TRIG",
+      "kind": "boolean",
+      "manual_ref": 42,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Plays channel 3 (and channels combined with it): holds a test note or starts/stops a test sequence. In MIDI CH and EDIT modes it assigns settings."
+    },
+    {
+      "id": "ch3.midi_channel",
+      "module": "voices",
+      "label": "MIDI channel (channel 3)",
+      "kind": "integer",
+      "manual_ref": 46,
+      "range": {
+        "min": 1,
+        "max": 16
+      },
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "MIDI CH, SELECT/SEQ to 1-16, then this channel's TRIG button; MIDI CH again to confirm"
+        }
+      ],
+      "function": "Receive channel; channels sharing a MIDI channel are combined per PLAYMODE."
+    },
+    {
+      "id": "ch3.bend",
+      "module": "ch3_vco",
+      "label": "PITCH BENDER (VCO)",
+      "kind": "boolean",
+      "manual_ref": 49,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "EDIT, SELECT/SEQ to 1, then the channel's TRIG button toggles it (red TRIG LED = on)"
+        }
+      ],
+      "function": "Pitch bend to this VCO, fixed about +/-5 semitones."
+    },
+    {
+      "id": "ch3.mw_pwm",
+      "module": "ch3_vco",
+      "label": "MODULATION WHEEL (PWM)",
+      "kind": "boolean",
+      "manual_ref": 49,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "EDIT, SELECT/SEQ to 2, then the channel's TRIG button toggles it (red TRIG LED = on)"
+        }
+      ],
+      "function": "Mod wheel (CC1) sets the square-wave pulse width.",
+      "note": "Great Synthesizers: mod wheel PWM does not reach 0% width, unlike LFO PWM."
+    },
+    {
+      "id": "ch3.at_vcf",
+      "module": "ch3_vcf",
+      "label": "AFTER TOUCH (VCF)",
+      "kind": "boolean",
+      "manual_ref": 49,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "EDIT, SELECT/SEQ to 3, then the channel's TRIG button toggles it (red TRIG LED = on)"
+        }
+      ],
+      "function": "Channel aftertouch to cutoff, fixed depth."
+    },
+    {
+      "id": "ch3.vel_vca",
+      "module": "ch3_vca",
+      "label": "VELOCITY (VCA EG)",
+      "kind": "boolean",
+      "manual_ref": 49,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "EDIT, SELECT/SEQ to 4, then the channel's TRIG button toggles it (red TRIG LED = on)"
+        }
+      ],
+      "function": "Velocity scales the EG's effect on the VCA."
+    },
+    {
+      "id": "ch3.auto_glide",
+      "module": "ch3_vco",
+      "label": "AUTO GLIDE",
+      "kind": "boolean",
+      "manual_ref": 49,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "EDIT, SELECT/SEQ to 5, then the channel's TRIG button toggles it (red TRIG LED = on)"
+        }
+      ],
+      "function": "Glide only on overlapping (legato) notes."
+    },
+    {
+      "id": "ch3.legato",
+      "module": "ch3_eg",
+      "label": "LEGATO",
+      "kind": "boolean",
+      "manual_ref": 49,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "EDIT, SELECT/SEQ to 6, then the channel's TRIG button toggles it (red TRIG LED = on)"
+        }
+      ],
+      "function": "Overlapping notes do not retrigger the EG."
+    },
+    {
+      "id": "ch3.lfo_square",
+      "module": "ch3_lfo",
+      "label": "LFO WAVE 1: SQUARE",
+      "kind": "boolean",
+      "manual_ref": 49,
+      "default": false,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "EDIT, SELECT/SEQ to 7, then the channel's TRIG button toggles it (red TRIG LED = on)"
+        }
+      ],
+      "function": "First LFO waveform becomes square instead of saw-tooth."
+    },
+    {
+      "id": "ch3.lfo_midi_sync",
+      "module": "ch3_lfo",
+      "label": "LFO MIDI CLOCK SYNC",
+      "kind": "boolean",
+      "manual_ref": 49,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "EDIT, SELECT/SEQ to 8, then the channel's TRIG button toggles it (red TRIG LED = on)"
+        }
+      ],
+      "function": "LFO follows MIDI (or internal) clock; with no clock the LFO stops at a fixed value."
+    },
+    {
+      "id": "ch4.wave",
+      "module": "ch4_vco",
+      "label": "WAVE",
+      "kind": "enum",
+      "manual_ref": 32,
+      "values": [
+        {
+          "value": "sine",
+          "label": "Sine"
+        },
+        {
+          "value": "triangle",
+          "label": "Triangle"
+        },
+        {
+          "value": "square",
+          "label": "Square",
+          "meaning": "pulse width set by mod wheel (edit 2) and LFO INT ccw"
+        },
+        {
+          "value": "saw",
+          "label": "Saw-tooth"
+        },
+        {
+          "value": "noise",
+          "label": "Noise",
+          "meaning": "white noise"
+        },
+        {
+          "value": "off",
+          "label": "OFF"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "rotary_switch"
+        }
+      ],
+      "function": "VCO waveform or off (off silences the internal source; external input still passes)."
+    },
+    {
+      "id": "ch4.octave",
+      "module": "ch4_vco",
+      "label": "OCTAVE",
+      "kind": "enum",
+      "manual_ref": 32,
+      "values": [
+        {
+          "value": "4",
+          "label": "4'"
+        },
+        {
+          "value": "8",
+          "label": "8'"
+        },
+        {
+          "value": "16",
+          "label": "16'"
+        },
+        {
+          "value": "32",
+          "label": "32'"
+        },
+        {
+          "value": "hi",
+          "label": "HI",
+          "meaning": "free-running, tuned by TUNE; reaches sub-audio"
+        },
+        {
+          "value": "lo",
+          "label": "LO",
+          "meaning": "free-running, sub-audio; usable as an extra LFO via sync or FM"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "rotary_switch"
+        }
+      ],
+      "function": "Base octave, or a fixed frequency that ignores MIDI and CV pitch.",
+      "note": "Position order from the panel figure. The text lists only the four footages and mentions HI and LO separately."
+    },
+    {
+      "id": "ch4.glide",
+      "module": "ch4_vco",
+      "label": "GLIDE",
+      "kind": "continuous",
+      "manual_ref": 32,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Portamento time; zero = off. Legato-only when auto glide (edit 5) is on.",
+      "note": "Bonedo describes the maximum glide time as modest; no figure published."
+    },
+    {
+      "id": "ch4.vco_eg_int",
+      "module": "ch4_vco",
+      "label": "EG INT (VCO)",
+      "kind": "continuous",
+      "manual_ref": 32,
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "unnumbered tick scale; centre = off"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Bipolar EG to pitch; centre off, centre catch."
+    },
+    {
+      "id": "ch4.tune",
+      "module": "ch4_vco",
+      "label": "TUNE",
+      "kind": "continuous",
+      "manual_ref": 33,
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "unnumbered tick scale; centre = off"
+      },
+      "physical": {
+        "min": -700,
+        "max": 700,
+        "unit": "cents",
+        "note": "approx. +/-7 semitones"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Oscillator tuning."
+    },
+    {
+      "id": "ch4.vco_lfo_int",
+      "module": "ch4_vco",
+      "label": "LFO INT (VCO)",
+      "kind": "continuous",
+      "manual_ref": 33,
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "left PWM, right FRQ, centre off"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Clockwise from centre: LFO to pitch (FRQ). Anticlockwise: LFO to pulse width (PWM, square only); past 3 o'clock equivalent depth the oscillator mutes periodically. No centre catch."
+    },
+    {
+      "id": "ch4.cutoff",
+      "module": "ch4_vcf",
+      "label": "CUTOFF",
+      "kind": "continuous",
+      "manual_ref": 35,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Filter cutoff."
+    },
+    {
+      "id": "ch4.resonance",
+      "module": "ch4_vcf",
+      "label": "RESONANCE",
+      "kind": "continuous",
+      "manual_ref": 35,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Resonance; self-oscillation above about 3 o'clock."
+    },
+    {
+      "id": "ch4.vcf_eg_int",
+      "module": "ch4_vcf",
+      "label": "EG INT (VCF)",
+      "kind": "continuous",
+      "manual_ref": 35,
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "unnumbered tick scale; centre = off"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Bipolar EG to cutoff; centre off, centre catch."
+    },
+    {
+      "id": "ch4.vcf_lfo_int",
+      "module": "ch4_vcf",
+      "label": "LFO INT (VCF)",
+      "kind": "continuous",
+      "manual_ref": 36,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "LFO to cutoff amount.",
+      "confidence": "inferred",
+      "note": "The manual does not say whether this is bipolar; the panel figure shows unipolar markings."
+    },
+    {
+      "id": "ch4.track",
+      "module": "ch4_vcf",
+      "label": "TRACK",
+      "kind": "enum",
+      "manual_ref": 36,
+      "values": [
+        {
+          "value": "0",
+          "label": "0",
+          "meaning": "off"
+        },
+        {
+          "value": "50",
+          "label": "50",
+          "meaning": "half"
+        },
+        {
+          "value": "100",
+          "label": "100",
+          "meaning": "full"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "Keyboard tracking of cutoff."
+    },
+    {
+      "id": "ch4.vca_mode",
+      "module": "ch4_vca",
+      "label": "MODE",
+      "kind": "enum",
+      "manual_ref": 36,
+      "values": [
+        {
+          "value": "on",
+          "label": "ON",
+          "meaning": "VCA fully open"
+        },
+        {
+          "value": "gate",
+          "label": "Gate",
+          "meaning": "fixed gate envelope"
+        },
+        {
+          "value": "eg",
+          "label": "EG",
+          "meaning": "ADSR"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "VCA control source."
+    },
+    {
+      "id": "ch4.volume",
+      "module": "ch4_vca",
+      "label": "VOLUME",
+      "kind": "continuous",
+      "manual_ref": 37,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Channel level to the individual output and the main mix."
+    },
+    {
+      "id": "ch4.pan",
+      "module": "ch4_out",
+      "label": "PAN",
+      "kind": "continuous",
+      "manual_ref": 37,
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "L to R"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Stereo position in the main mix; centre catch. No effect on the individual output."
+    },
+    {
+      "id": "ch4.attack",
+      "module": "ch4_eg",
+      "label": "ATTACK",
+      "kind": "continuous",
+      "manual_ref": 40,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Rise time; starts on note on, TRIG or gate."
+    },
+    {
+      "id": "ch4.decay",
+      "module": "ch4_eg",
+      "label": "DECAY",
+      "kind": "continuous",
+      "manual_ref": 41,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Fall to sustain while the note is held."
+    },
+    {
+      "id": "ch4.sustain",
+      "module": "ch4_eg",
+      "label": "SUSTAIN",
+      "kind": "continuous",
+      "manual_ref": 41,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Level while the note is held."
+    },
+    {
+      "id": "ch4.release",
+      "module": "ch4_eg",
+      "label": "RELEASE",
+      "kind": "continuous",
+      "manual_ref": 41,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Fall to zero after note off."
+    },
+    {
+      "id": "ch4.lfo_wave",
+      "module": "ch4_lfo",
+      "label": "WAVE (LFO)",
+      "kind": "enum",
+      "manual_ref": 37,
+      "values": [
+        {
+          "value": "saw_square",
+          "label": "Saw-tooth / square",
+          "meaning": "descending saw, or square when edit 7 is on"
+        },
+        {
+          "value": "sine",
+          "label": "Sine"
+        },
+        {
+          "value": "sh",
+          "label": "S/H",
+          "meaning": "sample and hold"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "LFO waveform."
+    },
+    {
+      "id": "ch4.lfo_speed",
+      "module": "ch4_lfo",
+      "label": "SPEED / PHASE",
+      "kind": "continuous",
+      "manual_ref": 37,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "physical": {
+        "min": 0.05,
+        "max": 250,
+        "unit": "Hz",
+        "note": "free running"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Free: rate 0.05-250 Hz. MIDI clock sync: division (outer legend). LFO sync (channels 2-4): phase 0-180 degrees.",
+      "note": "Clock divisions left to right: 1/1, 1/2, 1/4, 1/4T, 1/8, 1/8T, 1/16, 1/32. Division changes take effect after the current cycle."
+    },
+    {
+      "id": "ch4.sync",
+      "module": "ch4_vco",
+      "label": "3 SYNC > 4",
+      "kind": "enum",
+      "manual_ref": 33,
+      "values": [
+        {
+          "value": "vco",
+          "label": "VCO"
+        },
+        {
+          "value": "off",
+          "label": "OFF"
+        },
+        {
+          "value": "lfo",
+          "label": "LFO"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "Sync from channel 3: VCO = hard oscillator sync, LFO = LFO frequency sync with SPEED as phase.",
+      "confidence": "inferred",
+      "note": "Panel shows one VCO/OFF/LFO switch; the text describes VCO (left) and LFO (right) positions separately, so the two syncs are mutually exclusive."
+    },
+    {
+      "id": "ch4.fm",
+      "module": "ch4_vco",
+      "label": "3 FM > 4",
+      "kind": "continuous",
+      "manual_ref": 34,
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "left VCO, right VCF, centre off"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Bipolar FM from the whole of channel 3 (pre-volume): left = VCO pitch (linear FM), right = VCF cutoff; centre off."
+    },
+    {
+      "id": "ch4.trig",
+      "module": "test",
+      "label": "TRIG",
+      "kind": "boolean",
+      "manual_ref": 42,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Plays channel 4 (and channels combined with it): holds a test note or starts/stops a test sequence. In MIDI CH and EDIT modes it assigns settings."
+    },
+    {
+      "id": "ch4.midi_channel",
+      "module": "voices",
+      "label": "MIDI channel (channel 4)",
+      "kind": "integer",
+      "manual_ref": 46,
+      "range": {
+        "min": 1,
+        "max": 16
+      },
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "MIDI CH, SELECT/SEQ to 1-16, then this channel's TRIG button; MIDI CH again to confirm"
+        }
+      ],
+      "function": "Receive channel; channels sharing a MIDI channel are combined per PLAYMODE."
+    },
+    {
+      "id": "ch4.bend",
+      "module": "ch4_vco",
+      "label": "PITCH BENDER (VCO)",
+      "kind": "boolean",
+      "manual_ref": 49,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "EDIT, SELECT/SEQ to 1, then the channel's TRIG button toggles it (red TRIG LED = on)"
+        }
+      ],
+      "function": "Pitch bend to this VCO, fixed about +/-5 semitones."
+    },
+    {
+      "id": "ch4.mw_pwm",
+      "module": "ch4_vco",
+      "label": "MODULATION WHEEL (PWM)",
+      "kind": "boolean",
+      "manual_ref": 49,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "EDIT, SELECT/SEQ to 2, then the channel's TRIG button toggles it (red TRIG LED = on)"
+        }
+      ],
+      "function": "Mod wheel (CC1) sets the square-wave pulse width.",
+      "note": "Great Synthesizers: mod wheel PWM does not reach 0% width, unlike LFO PWM."
+    },
+    {
+      "id": "ch4.at_vcf",
+      "module": "ch4_vcf",
+      "label": "AFTER TOUCH (VCF)",
+      "kind": "boolean",
+      "manual_ref": 49,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "EDIT, SELECT/SEQ to 3, then the channel's TRIG button toggles it (red TRIG LED = on)"
+        }
+      ],
+      "function": "Channel aftertouch to cutoff, fixed depth."
+    },
+    {
+      "id": "ch4.vel_vca",
+      "module": "ch4_vca",
+      "label": "VELOCITY (VCA EG)",
+      "kind": "boolean",
+      "manual_ref": 49,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "EDIT, SELECT/SEQ to 4, then the channel's TRIG button toggles it (red TRIG LED = on)"
+        }
+      ],
+      "function": "Velocity scales the EG's effect on the VCA."
+    },
+    {
+      "id": "ch4.auto_glide",
+      "module": "ch4_vco",
+      "label": "AUTO GLIDE",
+      "kind": "boolean",
+      "manual_ref": 49,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "EDIT, SELECT/SEQ to 5, then the channel's TRIG button toggles it (red TRIG LED = on)"
+        }
+      ],
+      "function": "Glide only on overlapping (legato) notes."
+    },
+    {
+      "id": "ch4.legato",
+      "module": "ch4_eg",
+      "label": "LEGATO",
+      "kind": "boolean",
+      "manual_ref": 49,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "EDIT, SELECT/SEQ to 6, then the channel's TRIG button toggles it (red TRIG LED = on)"
+        }
+      ],
+      "function": "Overlapping notes do not retrigger the EG."
+    },
+    {
+      "id": "ch4.lfo_square",
+      "module": "ch4_lfo",
+      "label": "LFO WAVE 1: SQUARE",
+      "kind": "boolean",
+      "manual_ref": 49,
+      "default": false,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "EDIT, SELECT/SEQ to 7, then the channel's TRIG button toggles it (red TRIG LED = on)"
+        }
+      ],
+      "function": "First LFO waveform becomes square instead of saw-tooth."
+    },
+    {
+      "id": "ch4.lfo_midi_sync",
+      "module": "ch4_lfo",
+      "label": "LFO MIDI CLOCK SYNC",
+      "kind": "boolean",
+      "manual_ref": 49,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "EDIT, SELECT/SEQ to 8, then the channel's TRIG button toggles it (red TRIG LED = on)"
+        }
+      ],
+      "function": "LFO follows MIDI (or internal) clock; with no clock the LFO stops at a fixed value."
+    },
+    {
+      "id": "clock.internal",
+      "module": "clock",
+      "label": "INTERNAL MIDI CLOCK",
+      "kind": "boolean",
+      "manual_ref": 49,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "EDIT, SELECT/SEQ to 9, then any TRIG button toggles it"
+        }
+      ],
+      "function": "Replaces external MIDI clock with the internal clock (global)."
+    },
+    {
+      "id": "clock.tap",
+      "module": "clock",
+      "label": "MIDI CLOCK TEMPO (TAP)",
+      "kind": "continuous",
+      "manual_ref": 50,
+      "physical": {
+        "unit": "BPM",
+        "note": "range not stated"
+      },
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "EDIT, SELECT/SEQ to 10, tap a TRIG button four times"
+        }
+      ],
+      "function": "Internal clock tempo, tapped on any TRIG button (set after four taps; TRIG LEDs blink at the tempo)."
+    },
+    {
+      "id": "global.playmode",
+      "module": "voices",
+      "label": "PLAYMODE",
+      "kind": "enum",
+      "manual_ref": 46,
+      "values": [
+        {
+          "value": "M1",
+          "label": "M1",
+          "meaning": "mono unison; also used by any uncombined channel"
+        },
+        {
+          "value": "M2",
+          "label": "M2",
+          "meaning": "mono, notes rotate through the channels"
+        },
+        {
+          "value": "P1",
+          "label": "P1",
+          "meaning": "poly, oldest voice stolen; remembers held notes and reassigns freed voices"
+        },
+        {
+          "value": "P2",
+          "label": "P2",
+          "meaning": "poly without held-note memory"
+        },
+        {
+          "value": "D1",
+          "label": "D1",
+          "meaning": "duo: channels 1+2 and 3+4 as two-oscillator voices, mono alternating; on channel 1's MIDI channel"
+        },
+        {
+          "value": "D2",
+          "label": "D2",
+          "meaning": "duo: the two pairs played duophonically"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "rotary_switch"
+        }
+      ],
+      "function": "How combined channels respond to notes."
+    },
+    {
+      "id": "global.select",
+      "module": "test",
+      "label": "SELECT / SEQ",
+      "kind": "integer",
+      "manual_ref": 43,
+      "range": {
+        "min": 1,
+        "max": 16
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "encoder",
+          "note": "16-position selector"
+        }
+      ],
+      "function": "Normal mode: 1-4 single notes in different octaves, 5-16 sequences. MIDI CH mode: MIDI channel. EDIT mode: edit parameter."
+    },
+    {
+      "id": "global.trig_lock",
+      "module": "test",
+      "label": "TRIG LOCK / 440 Hz",
+      "kind": "enum",
+      "manual_ref": 43,
+      "values": [
+        {
+          "value": "lock",
+          "label": "TRIG LOCK"
+        },
+        {
+          "value": "normal",
+          "label": "Centre",
+          "meaning": "TRIG active"
+        },
+        {
+          "value": "440",
+          "label": "440 Hz"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "slide_switch"
+        }
+      ],
+      "function": "Left locks all TRIG buttons (live use); right outputs a 440 Hz reference.",
+      "confidence": "inferred",
+      "note": "Centre position implied, not described."
+    },
+    {
+      "id": "global.master_tune",
+      "module": "voices",
+      "label": "MASTER TUNE",
+      "kind": "continuous",
+      "manual_ref": 43,
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "unnumbered tick scale; centre = off"
+      },
+      "physical": {
+        "min": -100,
+        "max": 100,
+        "unit": "cents"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Tunes all four channels."
+    },
+    {
+      "id": "global.master_volume",
+      "module": "master",
+      "label": "MASTER VOLUME",
+      "kind": "continuous",
+      "manual_ref": 43,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Stereo outputs and headphones; not the individual outputs."
+    },
+    {
+      "id": "global.edit",
+      "module": "voices",
+      "label": "EDIT",
+      "kind": "boolean",
+      "manual_ref": 48,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Enters/leaves edit mode."
+    },
+    {
+      "id": "global.midi_ch",
+      "module": "voices",
+      "label": "MIDI CH",
+      "kind": "boolean",
+      "manual_ref": 46,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Enters/leaves MIDI channel assignment."
+    },
+    {
+      "id": "global.power",
+      "module": "master",
+      "label": "POWER",
+      "kind": "boolean",
+      "manual_ref": 43,
+      "memory": "none",
+      "access": [
+        {
+          "type": "rear_panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Mains on/off."
+    },
+    {
+      "id": "global.factory_reset",
+      "module": "voices",
+      "label": "factory reset",
+      "kind": "boolean",
+      "manual_ref": 50,
+      "memory": "none",
+      "access": [
+        {
+          "type": "gesture",
+          "gesture": "switch on while holding EDIT and MIDI CH until the LEDs light",
+          "when": "power_on"
+        }
+      ],
+      "function": "Resets edit parameters and MIDI channel settings."
+    }
+  ],
+  "ports": [
+    {
+      "id": "jack.ch1_ext_in",
+      "label": "EXT IN / VCO OUT 1 (tip)",
+      "location": "front",
+      "direction": "in",
+      "signal": "audio",
+      "connector": "6.35 mm TRS",
+      "node": "ch1_mix.ext",
+      "function": "External audio into the channel, in parallel with the VCO.",
+      "confidence": "inferred",
+      "note": "Jack size and location (on each channel strip) taken from the figure; size not stated."
+    },
+    {
+      "id": "jack.ch1_vco_out",
+      "label": "EXT IN / VCO OUT 1 (ring)",
+      "location": "front",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "6.35 mm TRS",
+      "node": "ch1_vco.out",
+      "function": "Raw VCO signal before VCF and VCA (insert cable ring).",
+      "confidence": "inferred"
+    },
+    {
+      "id": "jack.ch1_out",
+      "label": "OUT / INSERT 1 (tip)",
+      "location": "front",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "6.35 mm TRS",
+      "node": "ch1_out.send",
+      "function": "Individual channel output (post VOLUME, pre PAN); insert send with an insert cable.",
+      "confidence": "inferred"
+    },
+    {
+      "id": "jack.ch1_insert_ret",
+      "label": "OUT / INSERT 1 (ring)",
+      "location": "front",
+      "direction": "in",
+      "signal": "audio",
+      "connector": "6.35 mm TRS",
+      "node": "ch1_out.ret",
+      "function": "Insert return to the main mix.",
+      "confidence": "inferred",
+      "note": "Tip/ring roles inferred from the manual (tip = individual output); insert point in the chain not stated."
+    },
+    {
+      "id": "jack.cv1",
+      "label": "1V/OCTAVE CV INPUT 1",
+      "location": "rear",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "6.35 mm",
+      "node": "voices.cv1",
+      "function": "Optional: 1 V/oct pitch for channel n, up to 5 V; replaces MIDI note pitch and gate for that channel only (other MIDI functions still work).",
+      "confidence": "inferred",
+      "note": "Optional retrofit; jack location and size not stated."
+    },
+    {
+      "id": "jack.gate1",
+      "label": "GATE INPUT 1",
+      "location": "rear",
+      "direction": "in",
+      "signal": "gate",
+      "connector": "6.35 mm",
+      "node": "voices.gate_in1",
+      "function": "Optional: gate 2.5-10 V, rising edge, triggers the EG and gate envelope.",
+      "confidence": "inferred",
+      "note": "Optional factory fit; quarter-inch jacks per Sound On Sound; panel position not stated."
+    },
+    {
+      "id": "jack.ch2_ext_in",
+      "label": "EXT IN / VCO OUT 2 (tip)",
+      "location": "front",
+      "direction": "in",
+      "signal": "audio",
+      "connector": "6.35 mm TRS",
+      "node": "ch2_mix.ext",
+      "function": "External audio into the channel, in parallel with the VCO.",
+      "confidence": "inferred",
+      "note": "Jack size and location (on each channel strip) taken from the figure; size not stated."
+    },
+    {
+      "id": "jack.ch2_vco_out",
+      "label": "EXT IN / VCO OUT 2 (ring)",
+      "location": "front",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "6.35 mm TRS",
+      "node": "ch2_vco.out",
+      "function": "Raw VCO signal before VCF and VCA (insert cable ring).",
+      "confidence": "inferred"
+    },
+    {
+      "id": "jack.ch2_out",
+      "label": "OUT / INSERT 2 (tip)",
+      "location": "front",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "6.35 mm TRS",
+      "node": "ch2_out.send",
+      "function": "Individual channel output (post VOLUME, pre PAN); insert send with an insert cable.",
+      "confidence": "inferred"
+    },
+    {
+      "id": "jack.ch2_insert_ret",
+      "label": "OUT / INSERT 2 (ring)",
+      "location": "front",
+      "direction": "in",
+      "signal": "audio",
+      "connector": "6.35 mm TRS",
+      "node": "ch2_out.ret",
+      "function": "Insert return to the main mix.",
+      "confidence": "inferred",
+      "note": "Tip/ring roles inferred from the manual (tip = individual output); insert point in the chain not stated."
+    },
+    {
+      "id": "jack.cv2",
+      "label": "1V/OCTAVE CV INPUT 2",
+      "location": "rear",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "6.35 mm",
+      "node": "voices.cv2",
+      "function": "Optional: 1 V/oct pitch for channel n, up to 5 V; replaces MIDI note pitch and gate for that channel only (other MIDI functions still work).",
+      "confidence": "inferred",
+      "note": "Optional retrofit; jack location and size not stated."
+    },
+    {
+      "id": "jack.gate2",
+      "label": "GATE INPUT 2",
+      "location": "rear",
+      "direction": "in",
+      "signal": "gate",
+      "connector": "6.35 mm",
+      "node": "voices.gate_in2",
+      "function": "Optional: gate 2.5-10 V, rising edge, triggers the EG and gate envelope.",
+      "confidence": "inferred",
+      "note": "Optional factory fit; quarter-inch jacks per Sound On Sound; panel position not stated."
+    },
+    {
+      "id": "jack.ch3_ext_in",
+      "label": "EXT IN / VCO OUT 3 (tip)",
+      "location": "front",
+      "direction": "in",
+      "signal": "audio",
+      "connector": "6.35 mm TRS",
+      "node": "ch3_mix.ext",
+      "function": "External audio into the channel, in parallel with the VCO.",
+      "confidence": "inferred",
+      "note": "Jack size and location (on each channel strip) taken from the figure; size not stated."
+    },
+    {
+      "id": "jack.ch3_vco_out",
+      "label": "EXT IN / VCO OUT 3 (ring)",
+      "location": "front",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "6.35 mm TRS",
+      "node": "ch3_vco.out",
+      "function": "Raw VCO signal before VCF and VCA (insert cable ring).",
+      "confidence": "inferred"
+    },
+    {
+      "id": "jack.ch3_out",
+      "label": "OUT / INSERT 3 (tip)",
+      "location": "front",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "6.35 mm TRS",
+      "node": "ch3_out.send",
+      "function": "Individual channel output (post VOLUME, pre PAN); insert send with an insert cable.",
+      "confidence": "inferred"
+    },
+    {
+      "id": "jack.ch3_insert_ret",
+      "label": "OUT / INSERT 3 (ring)",
+      "location": "front",
+      "direction": "in",
+      "signal": "audio",
+      "connector": "6.35 mm TRS",
+      "node": "ch3_out.ret",
+      "function": "Insert return to the main mix.",
+      "confidence": "inferred",
+      "note": "Tip/ring roles inferred from the manual (tip = individual output); insert point in the chain not stated."
+    },
+    {
+      "id": "jack.cv3",
+      "label": "1V/OCTAVE CV INPUT 3",
+      "location": "rear",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "6.35 mm",
+      "node": "voices.cv3",
+      "function": "Optional: 1 V/oct pitch for channel n, up to 5 V; replaces MIDI note pitch and gate for that channel only (other MIDI functions still work).",
+      "confidence": "inferred",
+      "note": "Optional retrofit; jack location and size not stated."
+    },
+    {
+      "id": "jack.gate3",
+      "label": "GATE INPUT 3",
+      "location": "rear",
+      "direction": "in",
+      "signal": "gate",
+      "connector": "6.35 mm",
+      "node": "voices.gate_in3",
+      "function": "Optional: gate 2.5-10 V, rising edge, triggers the EG and gate envelope.",
+      "confidence": "inferred",
+      "note": "Optional factory fit; quarter-inch jacks per Sound On Sound; panel position not stated."
+    },
+    {
+      "id": "jack.ch4_ext_in",
+      "label": "EXT IN / VCO OUT 4 (tip)",
+      "location": "front",
+      "direction": "in",
+      "signal": "audio",
+      "connector": "6.35 mm TRS",
+      "node": "ch4_mix.ext",
+      "function": "External audio into the channel, in parallel with the VCO.",
+      "confidence": "inferred",
+      "note": "Jack size and location (on each channel strip) taken from the figure; size not stated."
+    },
+    {
+      "id": "jack.ch4_vco_out",
+      "label": "EXT IN / VCO OUT 4 (ring)",
+      "location": "front",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "6.35 mm TRS",
+      "node": "ch4_vco.out",
+      "function": "Raw VCO signal before VCF and VCA (insert cable ring).",
+      "confidence": "inferred"
+    },
+    {
+      "id": "jack.ch4_out",
+      "label": "OUT / INSERT 4 (tip)",
+      "location": "front",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "6.35 mm TRS",
+      "node": "ch4_out.send",
+      "function": "Individual channel output (post VOLUME, pre PAN); insert send with an insert cable.",
+      "confidence": "inferred"
+    },
+    {
+      "id": "jack.ch4_insert_ret",
+      "label": "OUT / INSERT 4 (ring)",
+      "location": "front",
+      "direction": "in",
+      "signal": "audio",
+      "connector": "6.35 mm TRS",
+      "node": "ch4_out.ret",
+      "function": "Insert return to the main mix.",
+      "confidence": "inferred",
+      "note": "Tip/ring roles inferred from the manual (tip = individual output); insert point in the chain not stated."
+    },
+    {
+      "id": "jack.cv4",
+      "label": "1V/OCTAVE CV INPUT 4",
+      "location": "rear",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "6.35 mm",
+      "node": "voices.cv4",
+      "function": "Optional: 1 V/oct pitch for channel n, up to 5 V; replaces MIDI note pitch and gate for that channel only (other MIDI functions still work).",
+      "confidence": "inferred",
+      "note": "Optional retrofit; jack location and size not stated."
+    },
+    {
+      "id": "jack.gate4",
+      "label": "GATE INPUT 4",
+      "location": "rear",
+      "direction": "in",
+      "signal": "gate",
+      "connector": "6.35 mm",
+      "node": "voices.gate_in4",
+      "function": "Optional: gate 2.5-10 V, rising edge, triggers the EG and gate envelope.",
+      "confidence": "inferred",
+      "note": "Optional factory fit; quarter-inch jacks per Sound On Sound; panel position not stated."
+    },
+    {
+      "id": "jack.out_l",
+      "label": "OUTPUT L",
+      "location": "rear",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "6.35 mm",
+      "node": "master.left",
+      "function": "Stereo mix left, unbalanced; rear panel is recessed (right-angled plugs may be needed in a rack)."
+    },
+    {
+      "id": "jack.out_r",
+      "label": "OUTPUT R",
+      "location": "rear",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "6.35 mm",
+      "node": "master.right",
+      "function": "Stereo mix right, unbalanced."
+    },
+    {
+      "id": "jack.phones",
+      "label": "HEADPHONES",
+      "location": "front",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "6.35 mm TRS",
+      "node": "master.phones",
+      "function": "Headphones, level by MASTER VOLUME.",
+      "confidence": "inferred",
+      "note": "Location and size not stated in any source found."
+    },
+    {
+      "id": "jack.midi_in",
+      "label": "MIDI IN",
+      "location": "rear",
+      "direction": "in",
+      "signal": "midi",
+      "connector": "5-pin DIN",
+      "node": "midi.in",
+      "function": "MIDI input."
+    },
+    {
+      "id": "jack.midi_thru",
+      "label": "MIDI THRU",
+      "location": "rear",
+      "direction": "out",
+      "signal": "midi",
+      "connector": "5-pin DIN",
+      "node": "midi.thru",
+      "function": "Copy of MIDI IN."
+    },
+    {
+      "id": "mains",
+      "label": "MAINS IN",
+      "location": "rear",
+      "direction": "in",
+      "signal": "power",
+      "connector": "IEC mains inlet",
+      "node": null,
+      "function": "Internal switching supply, 90-240 V AC, 50/60 Hz.",
+      "confidence": "inferred",
+      "note": "IEC inlet type inferred from the supplied power cord."
+    }
+  ],
+  "connections": [
+    {
+      "id": "c001",
+      "from": "midi.notes",
+      "to": "voices.notes",
+      "signal": "notes",
+      "kind": "fixed"
+    },
+    {
+      "id": "c002",
+      "from": "test.notes",
+      "to": "voices.test",
+      "signal": "notes",
+      "kind": "switched",
+      "enabled_when": {
+        "not_equals": "lock",
+        "param": "global.trig_lock"
+      },
+      "note": "TRIG buttons inactive in edit and MIDI CH modes."
+    },
+    {
+      "id": "c003",
+      "from": "midi.clock",
+      "to": "clock.midi_in",
+      "signal": "clock",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "clock.internal",
+        "equals": false
+      }
+    },
+    {
+      "id": "c004",
+      "from": "ref.out",
+      "to": "master.ref",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "global.trig_lock",
+        "equals": "440"
+      }
+    },
+    {
+      "id": "c005",
+      "from": "voices.pitch1",
+      "to": "ch1_vco.pitch_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "note": "Includes glide, MASTER TUNE and TUNE; ignored when OCTAVE is HI or LO."
+    },
+    {
+      "id": "c006",
+      "from": "midi.bend",
+      "to": "ch1_vco.pitch_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "ch1.bend",
+        "equals": true
+      },
+      "note": "about +/-5 semitones"
+    },
+    {
+      "id": "c007",
+      "from": "ch1_eg.out",
+      "to": "ch1_vco.pitch_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "ch1.vco_eg_int"
+    },
+    {
+      "id": "c008",
+      "from": "ch1_lfo.out",
+      "to": "ch1_vco.pitch_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "ch1.vco_lfo_int",
+      "note": "clockwise half of LFO INT"
+    },
+    {
+      "id": "c009",
+      "from": "ch1_lfo.out",
+      "to": "ch1_vco.pw_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "ch1.vco_lfo_int",
+      "note": "anticlockwise half of LFO INT; square wave only"
+    },
+    {
+      "id": "c010",
+      "from": "midi.modwheel",
+      "to": "ch1_vco.pw_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "ch1.mw_pwm",
+        "equals": true
+      },
+      "note": "manual pulse width; no panel control"
+    },
+    {
+      "id": "c011",
+      "from": "ch1_vco.out",
+      "to": "ch1_mix.vco",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "ch1.wave",
+        "not_equals": "off"
+      }
+    },
+    {
+      "id": "c012",
+      "from": "ch1_mix.out",
+      "to": "ch1_vcf.in",
+      "signal": "audio",
+      "kind": "fixed"
+    },
+    {
+      "id": "c013",
+      "from": "ch1_eg.out",
+      "to": "ch1_vcf.cutoff_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "ch1.vcf_eg_int"
+    },
+    {
+      "id": "c014",
+      "from": "ch1_lfo.out",
+      "to": "ch1_vcf.cutoff_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "ch1.vcf_lfo_int"
+    },
+    {
+      "id": "c015",
+      "from": "voices.pitch1",
+      "to": "ch1_vcf.cutoff_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "ch1.track",
+        "not_equals": "0"
+      },
+      "amount": "ch1.track"
+    },
+    {
+      "id": "c016",
+      "from": "midi.aftertouch",
+      "to": "ch1_vcf.cutoff_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "ch1.at_vcf",
+        "equals": true
+      },
+      "note": "fixed depth"
+    },
+    {
+      "id": "c017",
+      "from": "ch1_vcf.out",
+      "to": "ch1_vca.in",
+      "signal": "audio",
+      "kind": "fixed"
+    },
+    {
+      "id": "c018",
+      "from": "voices.gate1",
+      "to": "ch1_eg.gate",
+      "signal": "gate",
+      "kind": "fixed",
+      "note": "retriggers per note unless LEGATO is on"
+    },
+    {
+      "id": "c019",
+      "from": "voices.gate1",
+      "to": "ch1_genv.gate",
+      "signal": "gate",
+      "kind": "fixed"
+    },
+    {
+      "id": "c020",
+      "from": "ch1_eg.out",
+      "to": "ch1_vca.cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "ch1.vca_mode",
+        "equals": "eg"
+      }
+    },
+    {
+      "id": "c021",
+      "from": "midi.velocity",
+      "to": "ch1_vca.cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "all": [
+          {
+            "param": "ch1.vca_mode",
+            "equals": "eg"
+          },
+          {
+            "param": "ch1.vel_vca",
+            "equals": true
+          }
+        ]
+      },
+      "note": "scales the EG amount"
+    },
+    {
+      "id": "c022",
+      "from": "ch1_genv.out",
+      "to": "ch1_vca.cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "ch1.vca_mode",
+        "equals": "gate"
+      },
+      "note": "ON mode holds the VCA open (no connection)"
+    },
+    {
+      "id": "c023",
+      "from": "ch1_vca.out",
+      "to": "ch1_out.in",
+      "signal": "audio",
+      "kind": "fixed"
+    },
+    {
+      "id": "c024",
+      "from": "ch1_vca.out",
+      "to": "ch1_out.ret",
+      "signal": "audio",
+      "kind": "normalled",
+      "broken_by": "jack.ch1_insert_ret",
+      "confidence": "inferred"
+    },
+    {
+      "id": "c025",
+      "from": "ch1_out.main",
+      "to": "master.ch1",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "ch1.pan"
+    },
+    {
+      "id": "c026",
+      "from": "clock.out",
+      "to": "ch1_lfo.clock_in",
+      "signal": "clock",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "ch1.lfo_midi_sync",
+        "equals": true
+      },
+      "note": "channel-to-channel LFO sync takes priority"
+    },
+    {
+      "id": "c027",
+      "from": "voices.pitch2",
+      "to": "ch2_vco.pitch_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "note": "Includes glide, MASTER TUNE and TUNE; ignored when OCTAVE is HI or LO."
+    },
+    {
+      "id": "c028",
+      "from": "midi.bend",
+      "to": "ch2_vco.pitch_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "ch2.bend",
+        "equals": true
+      },
+      "note": "about +/-5 semitones"
+    },
+    {
+      "id": "c029",
+      "from": "ch2_eg.out",
+      "to": "ch2_vco.pitch_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "ch2.vco_eg_int"
+    },
+    {
+      "id": "c030",
+      "from": "ch2_lfo.out",
+      "to": "ch2_vco.pitch_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "ch2.vco_lfo_int",
+      "note": "clockwise half of LFO INT"
+    },
+    {
+      "id": "c031",
+      "from": "ch2_lfo.out",
+      "to": "ch2_vco.pw_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "ch2.vco_lfo_int",
+      "note": "anticlockwise half of LFO INT; square wave only"
+    },
+    {
+      "id": "c032",
+      "from": "midi.modwheel",
+      "to": "ch2_vco.pw_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "ch2.mw_pwm",
+        "equals": true
+      },
+      "note": "manual pulse width; no panel control"
+    },
+    {
+      "id": "c033",
+      "from": "ch2_vco.out",
+      "to": "ch2_mix.vco",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "ch2.wave",
+        "not_equals": "off"
+      }
+    },
+    {
+      "id": "c034",
+      "from": "ch2_mix.out",
+      "to": "ch2_vcf.in",
+      "signal": "audio",
+      "kind": "fixed"
+    },
+    {
+      "id": "c035",
+      "from": "ch2_eg.out",
+      "to": "ch2_vcf.cutoff_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "ch2.vcf_eg_int"
+    },
+    {
+      "id": "c036",
+      "from": "ch2_lfo.out",
+      "to": "ch2_vcf.cutoff_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "ch2.vcf_lfo_int"
+    },
+    {
+      "id": "c037",
+      "from": "voices.pitch2",
+      "to": "ch2_vcf.cutoff_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "ch2.track",
+        "not_equals": "0"
+      },
+      "amount": "ch2.track"
+    },
+    {
+      "id": "c038",
+      "from": "midi.aftertouch",
+      "to": "ch2_vcf.cutoff_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "ch2.at_vcf",
+        "equals": true
+      },
+      "note": "fixed depth"
+    },
+    {
+      "id": "c039",
+      "from": "ch2_vcf.out",
+      "to": "ch2_vca.in",
+      "signal": "audio",
+      "kind": "fixed"
+    },
+    {
+      "id": "c040",
+      "from": "voices.gate2",
+      "to": "ch2_eg.gate",
+      "signal": "gate",
+      "kind": "fixed",
+      "note": "retriggers per note unless LEGATO is on"
+    },
+    {
+      "id": "c041",
+      "from": "voices.gate2",
+      "to": "ch2_genv.gate",
+      "signal": "gate",
+      "kind": "fixed"
+    },
+    {
+      "id": "c042",
+      "from": "ch2_eg.out",
+      "to": "ch2_vca.cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "ch2.vca_mode",
+        "equals": "eg"
+      }
+    },
+    {
+      "id": "c043",
+      "from": "midi.velocity",
+      "to": "ch2_vca.cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "all": [
+          {
+            "param": "ch2.vca_mode",
+            "equals": "eg"
+          },
+          {
+            "param": "ch2.vel_vca",
+            "equals": true
+          }
+        ]
+      },
+      "note": "scales the EG amount"
+    },
+    {
+      "id": "c044",
+      "from": "ch2_genv.out",
+      "to": "ch2_vca.cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "ch2.vca_mode",
+        "equals": "gate"
+      },
+      "note": "ON mode holds the VCA open (no connection)"
+    },
+    {
+      "id": "c045",
+      "from": "ch2_vca.out",
+      "to": "ch2_out.in",
+      "signal": "audio",
+      "kind": "fixed"
+    },
+    {
+      "id": "c046",
+      "from": "ch2_vca.out",
+      "to": "ch2_out.ret",
+      "signal": "audio",
+      "kind": "normalled",
+      "broken_by": "jack.ch2_insert_ret",
+      "confidence": "inferred"
+    },
+    {
+      "id": "c047",
+      "from": "ch2_out.main",
+      "to": "master.ch2",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "ch2.pan"
+    },
+    {
+      "id": "c048",
+      "from": "clock.out",
+      "to": "ch2_lfo.clock_in",
+      "signal": "clock",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "ch2.lfo_midi_sync",
+        "equals": true
+      },
+      "note": "channel-to-channel LFO sync takes priority"
+    },
+    {
+      "id": "c049",
+      "from": "ch1_vco.out",
+      "to": "ch2_vco.sync_in",
+      "signal": "sync",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "ch2.sync",
+        "equals": "vco"
+      },
+      "note": "hard sync"
+    },
+    {
+      "id": "c050",
+      "from": "ch1_lfo.out",
+      "to": "ch2_lfo.sync_in",
+      "signal": "sync",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "ch2.sync",
+        "equals": "lfo"
+      },
+      "note": "SPEED becomes phase 0-180 degrees"
+    },
+    {
+      "id": "c051",
+      "from": "ch1_vca.fm_send",
+      "to": "ch2_vco.fm_in",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "ch2.fm",
+      "note": "left half of FM knob; linear FM; whole previous channel (VCO, VCF, VCA, EG, LFO) pre-volume"
+    },
+    {
+      "id": "c052",
+      "from": "ch1_vca.fm_send",
+      "to": "ch2_vcf.fm_in",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "ch2.fm",
+      "note": "right half of FM knob"
+    },
+    {
+      "id": "c053",
+      "from": "voices.pitch3",
+      "to": "ch3_vco.pitch_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "note": "Includes glide, MASTER TUNE and TUNE; ignored when OCTAVE is HI or LO."
+    },
+    {
+      "id": "c054",
+      "from": "midi.bend",
+      "to": "ch3_vco.pitch_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "ch3.bend",
+        "equals": true
+      },
+      "note": "about +/-5 semitones"
+    },
+    {
+      "id": "c055",
+      "from": "ch3_eg.out",
+      "to": "ch3_vco.pitch_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "ch3.vco_eg_int"
+    },
+    {
+      "id": "c056",
+      "from": "ch3_lfo.out",
+      "to": "ch3_vco.pitch_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "ch3.vco_lfo_int",
+      "note": "clockwise half of LFO INT"
+    },
+    {
+      "id": "c057",
+      "from": "ch3_lfo.out",
+      "to": "ch3_vco.pw_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "ch3.vco_lfo_int",
+      "note": "anticlockwise half of LFO INT; square wave only"
+    },
+    {
+      "id": "c058",
+      "from": "midi.modwheel",
+      "to": "ch3_vco.pw_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "ch3.mw_pwm",
+        "equals": true
+      },
+      "note": "manual pulse width; no panel control"
+    },
+    {
+      "id": "c059",
+      "from": "ch3_vco.out",
+      "to": "ch3_mix.vco",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "ch3.wave",
+        "not_equals": "off"
+      }
+    },
+    {
+      "id": "c060",
+      "from": "ch3_mix.out",
+      "to": "ch3_vcf.in",
+      "signal": "audio",
+      "kind": "fixed"
+    },
+    {
+      "id": "c061",
+      "from": "ch3_eg.out",
+      "to": "ch3_vcf.cutoff_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "ch3.vcf_eg_int"
+    },
+    {
+      "id": "c062",
+      "from": "ch3_lfo.out",
+      "to": "ch3_vcf.cutoff_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "ch3.vcf_lfo_int"
+    },
+    {
+      "id": "c063",
+      "from": "voices.pitch3",
+      "to": "ch3_vcf.cutoff_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "ch3.track",
+        "not_equals": "0"
+      },
+      "amount": "ch3.track"
+    },
+    {
+      "id": "c064",
+      "from": "midi.aftertouch",
+      "to": "ch3_vcf.cutoff_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "ch3.at_vcf",
+        "equals": true
+      },
+      "note": "fixed depth"
+    },
+    {
+      "id": "c065",
+      "from": "ch3_vcf.out",
+      "to": "ch3_vca.in",
+      "signal": "audio",
+      "kind": "fixed"
+    },
+    {
+      "id": "c066",
+      "from": "voices.gate3",
+      "to": "ch3_eg.gate",
+      "signal": "gate",
+      "kind": "fixed",
+      "note": "retriggers per note unless LEGATO is on"
+    },
+    {
+      "id": "c067",
+      "from": "voices.gate3",
+      "to": "ch3_genv.gate",
+      "signal": "gate",
+      "kind": "fixed"
+    },
+    {
+      "id": "c068",
+      "from": "ch3_eg.out",
+      "to": "ch3_vca.cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "ch3.vca_mode",
+        "equals": "eg"
+      }
+    },
+    {
+      "id": "c069",
+      "from": "midi.velocity",
+      "to": "ch3_vca.cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "all": [
+          {
+            "param": "ch3.vca_mode",
+            "equals": "eg"
+          },
+          {
+            "param": "ch3.vel_vca",
+            "equals": true
+          }
+        ]
+      },
+      "note": "scales the EG amount"
+    },
+    {
+      "id": "c070",
+      "from": "ch3_genv.out",
+      "to": "ch3_vca.cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "ch3.vca_mode",
+        "equals": "gate"
+      },
+      "note": "ON mode holds the VCA open (no connection)"
+    },
+    {
+      "id": "c071",
+      "from": "ch3_vca.out",
+      "to": "ch3_out.in",
+      "signal": "audio",
+      "kind": "fixed"
+    },
+    {
+      "id": "c072",
+      "from": "ch3_vca.out",
+      "to": "ch3_out.ret",
+      "signal": "audio",
+      "kind": "normalled",
+      "broken_by": "jack.ch3_insert_ret",
+      "confidence": "inferred"
+    },
+    {
+      "id": "c073",
+      "from": "ch3_out.main",
+      "to": "master.ch3",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "ch3.pan"
+    },
+    {
+      "id": "c074",
+      "from": "clock.out",
+      "to": "ch3_lfo.clock_in",
+      "signal": "clock",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "ch3.lfo_midi_sync",
+        "equals": true
+      },
+      "note": "channel-to-channel LFO sync takes priority"
+    },
+    {
+      "id": "c075",
+      "from": "ch2_vco.out",
+      "to": "ch3_vco.sync_in",
+      "signal": "sync",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "ch3.sync",
+        "equals": "vco"
+      },
+      "note": "hard sync"
+    },
+    {
+      "id": "c076",
+      "from": "ch2_lfo.out",
+      "to": "ch3_lfo.sync_in",
+      "signal": "sync",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "ch3.sync",
+        "equals": "lfo"
+      },
+      "note": "SPEED becomes phase 0-180 degrees"
+    },
+    {
+      "id": "c077",
+      "from": "ch2_vca.fm_send",
+      "to": "ch3_vco.fm_in",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "ch3.fm",
+      "note": "left half of FM knob; linear FM; whole previous channel (VCO, VCF, VCA, EG, LFO) pre-volume"
+    },
+    {
+      "id": "c078",
+      "from": "ch2_vca.fm_send",
+      "to": "ch3_vcf.fm_in",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "ch3.fm",
+      "note": "right half of FM knob"
+    },
+    {
+      "id": "c079",
+      "from": "voices.pitch4",
+      "to": "ch4_vco.pitch_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "note": "Includes glide, MASTER TUNE and TUNE; ignored when OCTAVE is HI or LO."
+    },
+    {
+      "id": "c080",
+      "from": "midi.bend",
+      "to": "ch4_vco.pitch_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "ch4.bend",
+        "equals": true
+      },
+      "note": "about +/-5 semitones"
+    },
+    {
+      "id": "c081",
+      "from": "ch4_eg.out",
+      "to": "ch4_vco.pitch_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "ch4.vco_eg_int"
+    },
+    {
+      "id": "c082",
+      "from": "ch4_lfo.out",
+      "to": "ch4_vco.pitch_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "ch4.vco_lfo_int",
+      "note": "clockwise half of LFO INT"
+    },
+    {
+      "id": "c083",
+      "from": "ch4_lfo.out",
+      "to": "ch4_vco.pw_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "ch4.vco_lfo_int",
+      "note": "anticlockwise half of LFO INT; square wave only"
+    },
+    {
+      "id": "c084",
+      "from": "midi.modwheel",
+      "to": "ch4_vco.pw_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "ch4.mw_pwm",
+        "equals": true
+      },
+      "note": "manual pulse width; no panel control"
+    },
+    {
+      "id": "c085",
+      "from": "ch4_vco.out",
+      "to": "ch4_mix.vco",
+      "signal": "audio",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "ch4.wave",
+        "not_equals": "off"
+      }
+    },
+    {
+      "id": "c086",
+      "from": "ch4_mix.out",
+      "to": "ch4_vcf.in",
+      "signal": "audio",
+      "kind": "fixed"
+    },
+    {
+      "id": "c087",
+      "from": "ch4_eg.out",
+      "to": "ch4_vcf.cutoff_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "ch4.vcf_eg_int"
+    },
+    {
+      "id": "c088",
+      "from": "ch4_lfo.out",
+      "to": "ch4_vcf.cutoff_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "ch4.vcf_lfo_int"
+    },
+    {
+      "id": "c089",
+      "from": "voices.pitch4",
+      "to": "ch4_vcf.cutoff_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "ch4.track",
+        "not_equals": "0"
+      },
+      "amount": "ch4.track"
+    },
+    {
+      "id": "c090",
+      "from": "midi.aftertouch",
+      "to": "ch4_vcf.cutoff_cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "ch4.at_vcf",
+        "equals": true
+      },
+      "note": "fixed depth"
+    },
+    {
+      "id": "c091",
+      "from": "ch4_vcf.out",
+      "to": "ch4_vca.in",
+      "signal": "audio",
+      "kind": "fixed"
+    },
+    {
+      "id": "c092",
+      "from": "voices.gate4",
+      "to": "ch4_eg.gate",
+      "signal": "gate",
+      "kind": "fixed",
+      "note": "retriggers per note unless LEGATO is on"
+    },
+    {
+      "id": "c093",
+      "from": "voices.gate4",
+      "to": "ch4_genv.gate",
+      "signal": "gate",
+      "kind": "fixed"
+    },
+    {
+      "id": "c094",
+      "from": "ch4_eg.out",
+      "to": "ch4_vca.cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "ch4.vca_mode",
+        "equals": "eg"
+      }
+    },
+    {
+      "id": "c095",
+      "from": "midi.velocity",
+      "to": "ch4_vca.cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "all": [
+          {
+            "param": "ch4.vca_mode",
+            "equals": "eg"
+          },
+          {
+            "param": "ch4.vel_vca",
+            "equals": true
+          }
+        ]
+      },
+      "note": "scales the EG amount"
+    },
+    {
+      "id": "c096",
+      "from": "ch4_genv.out",
+      "to": "ch4_vca.cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "ch4.vca_mode",
+        "equals": "gate"
+      },
+      "note": "ON mode holds the VCA open (no connection)"
+    },
+    {
+      "id": "c097",
+      "from": "ch4_vca.out",
+      "to": "ch4_out.in",
+      "signal": "audio",
+      "kind": "fixed"
+    },
+    {
+      "id": "c098",
+      "from": "ch4_vca.out",
+      "to": "ch4_out.ret",
+      "signal": "audio",
+      "kind": "normalled",
+      "broken_by": "jack.ch4_insert_ret",
+      "confidence": "inferred"
+    },
+    {
+      "id": "c099",
+      "from": "ch4_out.main",
+      "to": "master.ch4",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "ch4.pan"
+    },
+    {
+      "id": "c100",
+      "from": "clock.out",
+      "to": "ch4_lfo.clock_in",
+      "signal": "clock",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "ch4.lfo_midi_sync",
+        "equals": true
+      },
+      "note": "channel-to-channel LFO sync takes priority"
+    },
+    {
+      "id": "c101",
+      "from": "ch3_vco.out",
+      "to": "ch4_vco.sync_in",
+      "signal": "sync",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "ch4.sync",
+        "equals": "vco"
+      },
+      "note": "hard sync"
+    },
+    {
+      "id": "c102",
+      "from": "ch3_lfo.out",
+      "to": "ch4_lfo.sync_in",
+      "signal": "sync",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "ch4.sync",
+        "equals": "lfo"
+      },
+      "note": "SPEED becomes phase 0-180 degrees"
+    },
+    {
+      "id": "c103",
+      "from": "ch3_vca.fm_send",
+      "to": "ch4_vco.fm_in",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "ch4.fm",
+      "note": "left half of FM knob; linear FM; whole previous channel (VCO, VCF, VCA, EG, LFO) pre-volume"
+    },
+    {
+      "id": "c104",
+      "from": "ch3_vca.fm_send",
+      "to": "ch4_vcf.fm_in",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "ch4.fm",
+      "note": "right half of FM knob"
+    }
+  ],
+  "indicators": [
+    {
+      "id": "ch1_trig_led",
+      "module": "test",
+      "label": "TRIG 1 LED (red)",
+      "kind": "led",
+      "function": "Lights when the channel is triggered; in EDIT/MIDI CH modes shows the channel's setting; blinks with tap tempo."
+    },
+    {
+      "id": "ch2_trig_led",
+      "module": "test",
+      "label": "TRIG 2 LED (red)",
+      "kind": "led",
+      "function": "Lights when the channel is triggered; in EDIT/MIDI CH modes shows the channel's setting; blinks with tap tempo."
+    },
+    {
+      "id": "ch3_trig_led",
+      "module": "test",
+      "label": "TRIG 3 LED (red)",
+      "kind": "led",
+      "function": "Lights when the channel is triggered; in EDIT/MIDI CH modes shows the channel's setting; blinks with tap tempo."
+    },
+    {
+      "id": "ch4_trig_led",
+      "module": "test",
+      "label": "TRIG 4 LED (red)",
+      "kind": "led",
+      "function": "Lights when the channel is triggered; in EDIT/MIDI CH modes shows the channel's setting; blinks with tap tempo."
+    },
+    {
+      "id": "ch1_eg_led",
+      "module": "ch1_eg",
+      "label": "EG 1 LED (green)",
+      "kind": "led",
+      "function": "Brightness follows the envelope output (Sound On Sound)."
+    },
+    {
+      "id": "ch2_eg_led",
+      "module": "ch2_eg",
+      "label": "EG 2 LED (green)",
+      "kind": "led",
+      "function": "Brightness follows the envelope output (Sound On Sound)."
+    },
+    {
+      "id": "ch3_eg_led",
+      "module": "ch3_eg",
+      "label": "EG 3 LED (green)",
+      "kind": "led",
+      "function": "Brightness follows the envelope output (Sound On Sound)."
+    },
+    {
+      "id": "ch4_eg_led",
+      "module": "ch4_eg",
+      "label": "EG 4 LED (green)",
+      "kind": "led",
+      "function": "Brightness follows the envelope output (Sound On Sound)."
+    },
+    {
+      "id": "ch1_lfo_led",
+      "module": "ch1_lfo",
+      "label": "LFO 1 LED (green)",
+      "kind": "led",
+      "function": "Brightness follows the LFO output (Sound On Sound)."
+    },
+    {
+      "id": "ch2_lfo_led",
+      "module": "ch2_lfo",
+      "label": "LFO 2 LED (green)",
+      "kind": "led",
+      "function": "Brightness follows the LFO output (Sound On Sound)."
+    },
+    {
+      "id": "ch3_lfo_led",
+      "module": "ch3_lfo",
+      "label": "LFO 3 LED (green)",
+      "kind": "led",
+      "function": "Brightness follows the LFO output (Sound On Sound)."
+    },
+    {
+      "id": "ch4_lfo_led",
+      "module": "ch4_lfo",
+      "label": "LFO 4 LED (green)",
+      "kind": "led",
+      "function": "Brightness follows the LFO output (Sound On Sound)."
+    },
+    {
+      "id": "edit_led",
+      "module": "voices",
+      "label": "EDIT LED (green)",
+      "kind": "led",
+      "function": "Edit mode active; lights at factory reset."
+    },
+    {
+      "id": "midi_ch_led",
+      "module": "voices",
+      "label": "MIDI CH LED (green)",
+      "kind": "led",
+      "function": "MIDI channel mode; blinks with received clock when any LFO is clock-synced."
+    },
+    {
+      "id": "power_led",
+      "module": "master",
+      "label": "status LED (red)",
+      "kind": "led",
+      "function": "Power on; above MASTER TUNE."
+    }
+  ],
+  "behaviours": [
+    {
+      "id": "b01",
+      "name": "Combining channels",
+      "applies_to": ["voices"],
+      "rule": "Channels set to the same MIDI channel are combined and played per PLAYMODE; an uncombined channel always behaves as M1. D1/D2 always pair 1+2 and 3+4 on channel 1's MIDI channel."
+    },
+    {
+      "id": "b02",
+      "name": "Voice stealing",
+      "applies_to": ["voices"],
+      "rule": "In P1/P2 a fifth note replaces the oldest voice; P1 remembers held notes and gives a freed voice back to a held note, P2 does not."
+    },
+    {
+      "id": "b03",
+      "name": "Chained channels",
+      "applies_to": ["ch2_vco", "ch3_vco", "ch4_vco"],
+      "rule": "Channel n-1 is the source for channel n's sync and FM. Its whole voice (VCO, VCF, VCA, EG, LFO) is the FM modulator, independent of its VOLUME; set its VCA to ON for static FM or EG for dynamic FM."
+    },
+    {
+      "id": "b04",
+      "name": "LFO sync priority",
+      "applies_to": ["ch1_lfo", "ch2_lfo", "ch3_lfo", "ch4_lfo"],
+      "rule": "Channel-to-channel LFO sync overrides MIDI clock sync. A clock-synced LFO with no clock stops at a fixed value; division changes take effect after the current cycle."
+    },
+    {
+      "id": "b05",
+      "name": "PWM via LFO INT",
+      "applies_to": ["ch1_vco", "ch2_vco", "ch3_vco", "ch4_vco"],
+      "rule": "Anticlockwise LFO INT modulates pulse width (square only); deep settings mute the oscillator in time with the LFO, useful with square or S/H LFO for rhythmic breakups. Sine LFO gives a detune-like thickening."
+    },
+    {
+      "id": "b06",
+      "name": "Fixed-frequency octave",
+      "applies_to": ["ch1_vco", "ch2_vco", "ch3_vco", "ch4_vco"],
+      "rule": "OCTAVE HI or LO ignores MIDI and CV pitch; the VCO runs at a fixed frequency."
+    },
+    {
+      "id": "b07",
+      "name": "CV/gate option",
+      "applies_to": ["voices"],
+      "rule": "With the option fitted, each channel is addressed directly and playmodes do not apply; a plug in a CV input removes MIDI pitch control for that channel."
+    },
+    {
+      "id": "b08",
+      "name": "Test sequences",
+      "applies_to": ["test"],
+      "rule": "TRIG holds a test note (SELECT 1-4) or starts/stops a sequence (5-16); moving SELECT stops it. Combined channels trigger together per playmode. Sequences cannot sync to MIDI clock."
+    },
+    {
+      "id": "b09",
+      "name": "Resonance level",
+      "applies_to": ["ch1_vcf", "ch2_vcf", "ch3_vcf", "ch4_vcf"],
+      "rule": "The manual says output level falls as resonance rises; Great Synthesizers reports it rises, as a deliberate Vermona choice (see inconsistencies). Reviewers note audible noise at high resonance with low cutoff."
+    },
+    {
+      "id": "b10",
+      "name": "Mono plug in OUT/INSERT",
+      "applies_to": ["ch1_out", "ch2_out", "ch3_out", "ch4_out"],
+      "rule": "A mono plug grounds the insert return, so the channel leaves the main mix; use a stereo (TRS) cable or insert cable to take the individual output and keep it in the mix (inferred from the insert wiring and a Great Synthesizers note)."
+    }
+  ],
+  "example_patches": [
+    {
+      "id": "stack",
+      "name": "Four-layer stack (M1)",
+      "source": "manual",
+      "settings": {
+        "global.playmode": "M1",
+        "ch1.wave": "saw",
+        "ch2.wave": "square",
+        "ch2.resonance": 8,
+        "ch3.wave": "square",
+        "ch4.sync": "vco",
+        "ch4.wave": "square",
+        "ch4.decay": 2,
+        "ch1.pan": -4,
+        "ch2.pan": 4
+      },
+      "description": "All four channels on one MIDI channel: 1 a heavily filtered saw foundation, 2 a PWM square with high resonance, 3 and 4 a short sync sound for attack; spread in stereo. Values illustrative.",
+      "confidence": "inferred"
+    },
+    {
+      "id": "round_robin",
+      "name": "Rotating sequence (M2)",
+      "source": "manual",
+      "settings": {
+        "global.playmode": "M2",
+        "ch1.pan": -5,
+        "ch2.pan": -2,
+        "ch3.pan": 2,
+        "ch4.pan": 5
+      },
+      "description": "Same notes cycle through four differently set and panned channels, so a sequence sounds like several interleaved lines. Switch between M1 and M2 while it plays.",
+      "confidence": "stated"
+    },
+    {
+      "id": "sync_lead",
+      "name": "Classic sync",
+      "source": "manual",
+      "settings": {
+        "ch2.sync": "vco",
+        "ch2.wave": "square",
+        "ch2.octave": "4",
+        "ch1.octave": "16",
+        "ch2.vco_eg_int": 4
+      },
+      "description": "Channel 2 synced to channel 1 at least two octaves higher, or swept by the EG; square wave recommended.",
+      "confidence": "stated"
+    },
+    {
+      "id": "static_fm",
+      "name": "Static FM",
+      "source": "manual",
+      "settings": {
+        "ch1.wave": "sine",
+        "ch1.vca_mode": "on",
+        "ch2.wave": "sine",
+        "ch2.fm": -3
+      },
+      "description": "Sine carrier and modulator; modulator VCA set to ON for constant FM (use EG for dynamic FM).",
+      "confidence": "stated"
+    },
+    {
+      "id": "pwm_breakup",
+      "name": "Rhythmic PWM breakup",
+      "source": "manual",
+      "settings": {
+        "ch1.wave": "square",
+        "ch1.lfo_wave": "sh",
+        "ch1.vco_lfo_int": -4
+      },
+      "description": "Deep anticlockwise LFO INT with S/H or square LFO mutes the oscillator rhythmically.",
+      "confidence": "stated"
+    },
+    {
+      "id": "filter_osc",
+      "name": "Playable self-oscillating filter",
+      "source": "manual",
+      "settings": {
+        "ch1.wave": "off",
+        "ch1.resonance": 9,
+        "ch1.track": "100",
+        "ch1.vcf_eg_int": 0
+      },
+      "description": "Resonance past 3 o'clock, full tracking, EG to cutoff off: sine at cutoff playable over about three octaves.",
+      "confidence": "stated"
+    }
+  ],
+  "midi": {
+    "receives": [
+      {
+        "message": "note_on"
+      },
+      {
+        "message": "note_off"
+      },
+      {
+        "message": "velocity",
+        "note": "to VCA EG amount if edit 4 is on"
+      },
+      {
+        "message": "pitch_bend",
+        "note": "+/-5 semitones if edit 1 is on"
+      },
+      {
+        "message": "control_change",
+        "note": "CC1 mod wheel to pulse width if edit 2 is on"
+      },
+      {
+        "message": "channel_pressure",
+        "note": "to cutoff if edit 3 is on"
+      },
+      {
+        "message": "clock"
+      }
+    ],
+    "transmits": [],
+    "thru": true,
+    "cc_map": {
+      "1": "modulation wheel: pulse width of channels with edit 2 on"
+    },
+    "channel_note": "Each synth channel has its own MIDI channel (1-16); D1/D2 use channel 1's.",
+    "note": "No other CCs, program change or MIDI out mentioned in the manual."
+  },
+  "specifications": {
+    "voices": 4,
+    "vco": {
+      "waveforms": "sine, triangle, square, saw-tooth, white noise",
+      "footages": "4', 8', 16', 32', HI, LO",
+      "tune": "+/-7 semitones (approx.)",
+      "fm": "linear, from previous channel"
+    },
+    "vcf": "24 dB/oct resonant low-pass, self-oscillating, tracking 0/50/100%",
+    "lfo": "0.05-250 Hz; 8 MIDI clock divisions; phase 0-180 degrees when synced",
+    "master_tune": "+/-1 semitone",
+    "pitch_bend": "+/-5 semitones (fixed)",
+    "outputs": "stereo main (unbalanced), headphones, 4 individual out/insert, 4 ext in/VCO out",
+    "midi": "IN, THRU (5-pin DIN)",
+    "cv_gate_option": "4 x 1 V/oct (up to 5 V), 4 x gate (2.5-10 V)",
+    "power": "internal switching supply 90-240 V AC 50/60 Hz",
+    "manual_date": "2020-07",
+    "dimensions_mm": {
+      "width": 435,
+      "depth": 315,
+      "height": 105
+    },
+    "weight_kg": 3.7,
+    "dimensions_source": "Martin Pas (approx.)",
+    "rack": "19-inch, 7U panel; rack ears sold separately",
+    "case": "steel",
+    "note_range": "VCO 4'-32' footages plus free-running HI/LO; CV input up to 5 V (5 octaves)"
+  },
+  "omitted_from_source": [
+    "German section (pages 1-26)",
+    "safety and installation instructions",
+    "general explanations of sync, FM and filtering"
+  ],
+  "not_in_source": [
+    "envelope and glide time ranges (not found online)",
+    "HI/LO frequency ranges (reviews say both reach sub-audio)",
+    "internal clock tempo range (not found online)",
+    "contents of the 12 test sequences (not found online)",
+    "CV/gate jack positions (not found online)",
+    "headphone jack position (not found online)"
+  ],
+  "source_inconsistencies": [
+    "Oscillator sync: 'The same is true for synthesizer channels 2 to 3, and synthesizer channels 3 to 2'; the second should be 3 to 4.",
+    "OCTAVE: the text lists 4', 8', 16' and 32' as the positions, then refers to HI and LO settings without introducing them; the panel figure shows six positions.",
+    "The FM control is called 'FM switches' in the VCF section and 'FM controls' in the VCO section; the figure shows a knob.",
+    "Oscillator sync and LFO sync are described as 'the SYNC switch' set left (VCO) or right (LFO), implying one three-way switch; never stated outright.",
+    "D1 is described as 'monophonic alternating voice-fetching, similar to M1 playmode', but M1 is unison and M2 is the alternating mode.",
+    "MASTER VOLUME 'doesn't affect the individual synthesizer channel outputs (see EXT IN/VCO OUT on page 42)'; the individual output is OUT/INSERT.",
+    "Edit parameter 10 says tempo is set 'using the TAP-button'; there is no TAP button, the TRIG buttons are tapped.",
+    "Getting Started says 'Press the POWER button'; later the POWER switch is described as on the rear.",
+    "Edit parameters 1-4 are headed 'Edit Mode n' and 5-10 'Edit Parameter n'.",
+    "Edit 9 is global, but enabling it is described as lighting 'the corresponding red LEDs above the TRIG buttons'.",
+    "Typos: 'User Gude' in every footer; 'audio-glide' for auto glide; LFO section heading 'SPEED Respectively SPEED/PHASE' while the panel reads 'PHASE / SPEED'.",
+    "Resonance: the manual says 'With increasing resonance, the volume decreases'; Great Synthesizers says volume rises with resonance as a deliberate Vermona design choice.",
+    "D1/D2: the manual has D1 alternating and D2 duophonic, as do Sound On Sound and Great Synthesizers; Martin Pas lists D1 as unison and D2 as rotating.",
+    "Edit timing: the manual says edit 7 changes are 'audible immediately'; Sound On Sound says edits go live only when edit mode is exited.",
+    "LFO waveforms: Bonedo lists saw, triangle and S/H; the manual and panel give saw (or square), sine and S/H.",
+    "Rack height: Sound On Sound and Bonedo give 7U; a Perfect Circuit listing gives 5U (the MKI size).",
+    "LFO WAVE is described as offering 'Sample & Hold, sine, descending saw-tooth and square', but the switch has three positions; square replaces saw only via edit 7."
+  ],
+  "modelling_gaps": [
+    {
+      "topic": "Bipolar controls",
+      "detail": "LFO INT (VCO) and FM split into two targets by knob direction; modelled as two connections sharing one amount parameter, with notes saying which half drives which."
+    },
+    {
+      "topic": "Insert",
+      "detail": "Insert return modelled as a normalled input after the VCA, before PAN; position inferred."
+    },
+    {
+      "topic": "Velocity",
+      "detail": "Velocity scales the EG amount on the VCA; modelled as a switched CV connection into the VCA."
+    },
+    {
+      "topic": "Edit parameters",
+      "detail": "Set with EDIT + SELECT/SEQ + TRIG; modelled as boolean parameters with access notes and memory 'global'."
+    },
+    {
+      "topic": "Optional CV/gate",
+      "detail": "Factory/retrofit option; ports included with confidence speculative; panel location unknown."
+    },
+    {
+      "topic": "Tracking amount",
+      "detail": "TRACK is an enum used as a connection amount (0 disables the connection)."
+    }
+  ]
+}

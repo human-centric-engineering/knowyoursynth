@@ -194,6 +194,12 @@ const semis = (a: number, b: number): number => (a > 0 && b > 0 ? 12 * Math.log2
  * paraphonic keyboard, or two voices (`dual`, whose unison still plays a second key on the second voice).
  */
 export function voicesOf(p: EngineParams): number {
+  if (p.channels) {
+    // one note at a time in unison and in rotation; in poly a note for each channel, or each pair of them
+    if (p.channels.assign !== 'poly') return 1;
+    const n = Math.min(4, 1 + p.channels.rest.length);
+    return p.channels.pairs ? Math.ceil(n / 2) : n;
+  }
   if (p.poly) {
     if (p.poly.mono) return 1;
     // Under a `layer` `poly.voices` already counts notes, whether a note sounds on both stacks or, with a split, on one.
