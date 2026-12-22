@@ -154,8 +154,8 @@ export function createProton(
 
   let P: ProtonParams | null = null;
   // the knobs, smoothed: FOLDS, SYM, FLT MIX, NOISE, EXT LEVEL, BIAS 1, BIAS 2, CV MIX, then per filter log cutoff,
-  // resonance, MOD DEPTH and ENV DEPTH
-  const N = 16;
+  // resonance, MOD DEPTH and ENV DEPTH, then what SOFT leaves of each filter's resonance
+  const N = 18;
   const cur = new Float64Array(N),
     tgt = new Float64Array(N);
   const asr: Asr[] = [0, 1].map(() => ({ st: 0, t: 0, level: 0, back: false, gate: false }));
@@ -182,6 +182,7 @@ export function createProton(
       tgt[9 + k * 4] = f.res;
       tgt[10 + k * 4] = f.mod;
       tgt[11 + k * 4] = f.env;
+      tgt[16 + k] = f.soft ? SOFT_RES : 1;
     }
     if (first) cur.set(tgt);
   }
@@ -286,7 +287,7 @@ export function createProton(
       f.g = Math.tan((Math.PI * clamp(f.hz, 12, sr * 0.42)) / (sr * 2));
     }
     // SOFT comes after the knob and the cable are added and held to their top, so no sum of the two rings under it
-    const rr = clamp(cur[at + 1] + ev(VCF_RES[k]), 0, 1.15) * (q.soft ? SOFT_RES : 1);
+    const rr = clamp(cur[at + 1] + ev(VCF_RES[k]), 0, 1.15) * cur[16 + k];
     const kq = rr >= 1 ? -0.015 : 2 - 2 * Math.pow(rr, 0.75) * 0.995;
     const g = f.g;
     const a1 = 1 / (1 + g * (g + kq)),

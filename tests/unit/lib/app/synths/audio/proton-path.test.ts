@@ -268,6 +268,26 @@ describe('proton core: the filters', () => {
     expect(ring(true)).toBeLessThan(0.001);
   });
 
+  it('SOFT comes in smoothly while a resonant high-pass sounds, with no click', () => {
+    const at = (soft: boolean) =>
+      proton({ vcf: [vcf({ mode: 'hp', cutoff: 200, res: 1, soft }), vcf()] });
+    const r = rig(at(false));
+    const before = r.run(48000, ['vcf1']).vcf1;
+    r.core.set(at(true));
+    const after = r.run(480, ['vcf1']).vcf1;
+    /** The largest step from one sample to the next. */
+    const step = (x: Float32Array, from: number) => {
+      let m = 0;
+      for (let i = from + 1; i < x.length; i++) m = Math.max(m, Math.abs(x[i] - x[i - 1]));
+      return m;
+    };
+    const steady = step(before, 40000);
+    expect(steady).toBeGreaterThan(0);
+    // in one sample the switch would jump by many times the wave's own steepest step
+    const jump = Math.max(Math.abs(after[0] - before[before.length - 1]), step(after, 0));
+    expect(jump).toBeLessThan(steady * 3);
+  });
+
   it('noise and the external input go into both, beside the folder', () => {
     const r = rig(proton({ noise: 0.5, ext: 0.5, vcf: [vcf(), vcf()] }));
     // a cable in VCF 1 IN takes the folder's place only
