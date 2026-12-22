@@ -74,6 +74,8 @@ export class GA4Provider implements AnalyticsProvider {
     // not on the config: a config-level value would outrank the `set` each
     // page() makes, pinning every later event to the landing page.
     this.gtag('set', { page_location: currentPageUrl(), page_referrer: currentReferrer() });
+    // FORK (Know Your Synth, t-399): see page().
+    this.gtag('set', { page_title: currentPagePath() });
     this.gtag('config', this.measurementId, {
       send_page_view: false, // We'll track page views manually
       debug_mode: this.debug,
@@ -147,16 +149,21 @@ export class GA4Provider implements AnalyticsProvider {
       return Promise.resolve({ success: false, error: 'GA4 not initialized' });
     }
 
-    const pageName = name ?? (typeof document !== 'undefined' ? document.title : undefined);
     // Address, path and referrer reduced (t-780): see `page-location.ts`.
     const page = analyticsPageProperties(properties);
+    // FORK (Know Your Synth, t-399): a page is titled by its reduced path, never
+    // `document.title`, which gtag would otherwise put on every event. A shared
+    // page's title is a private name, and it can outlive the address it came
+    // with (`history.replaceState`), so the path cannot say when it is safe.
+    const path = page?.path ?? currentPagePath();
+    const pageName = name ?? path;
     const location = page?.url ?? currentPageUrl();
     const referrer = page?.referrer ?? currentReferrer();
 
     const params: Record<string, unknown> = {
       page_title: pageName,
       page_location: location,
-      page_path: page?.path ?? currentPagePath(),
+      page_path: path,
       page_referrer: referrer,
       ...page,
     };
@@ -164,6 +171,7 @@ export class GA4Provider implements AnalyticsProvider {
     // Later events (track(), enhanced measurement) inherit these instead of
     // reading `document.location` themselves.
     this.gtag('set', { page_location: location, page_referrer: referrer });
+    this.gtag('set', { page_title: path });
     this.gtag('event', 'page_view', params);
 
     this.log('page', pageName, params);

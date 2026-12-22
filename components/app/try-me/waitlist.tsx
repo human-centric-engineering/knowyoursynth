@@ -24,7 +24,8 @@ import { runAsOrg } from '@/lib/tenancy/context';
 import { toWaitlistFieldShape, type WaitlistFieldShape } from '@/lib/validations/waitlist';
 import { getWaitlistConfig } from '@/lib/waitlist/config';
 import { getWaitlistListStatuses, type WaitlistListStatus } from '@/lib/waitlist/lists';
-import { WaitlistForm, type WaitlistFormCopy } from '@/components/waitlist/waitlist-form';
+import { CountedWaitlistForm } from '@/components/app/try-me/counted-waitlist-form';
+import type { WaitlistFormCopy } from '@/components/waitlist/waitlist-form';
 
 export interface TryMeWaitlistProps {
   copy?: Partial<WaitlistFormCopy>;
@@ -101,7 +102,7 @@ export async function TryMeWaitlist({
   }
 
   return (
-    <WaitlistForm
+    <CountedWaitlistForm
       // The form reads its defaults once, on mount: the hero's link to `/?synth=` is a client navigation to the same
       // page, so a new choice remounts the form to take it up.
       key={nextSynth ?? ''}

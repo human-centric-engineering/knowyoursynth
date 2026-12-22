@@ -94,6 +94,19 @@ describe('what a reader relies on', () => {
     );
   });
 
+  it('names Google Analytics, that it waits for consent, its cookies, and what it is not sent', () => {
+    const text = pageText();
+    expect(text).toMatch(/If you accept optional cookies, we use Google Analytics/);
+    expect(text).toMatch(/Until you accept, nothing of it loads and nothing is sent/);
+    expect(text).toMatch(
+      /also told when you sign up, log in .* open a tab in Settings, .* or email choices/
+    );
+    expect(text).toMatch(/_ga and one starting _ga_/);
+    expect(text).toMatch(/We do not send it your name, your email address, your username/);
+    render(<PrivacyPolicyPage />);
+    expect(ownerFields().join(' ')).not.toMatch(/analytics/i);
+  });
+
   it('names Resend for email', () => {
     expect(pageText()).toMatch(/Resend sends account emails/);
   });

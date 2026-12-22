@@ -513,7 +513,7 @@ const SEAM_DEFAULTS: SeamDefault[] = [
       // Know Your Synth fills this seam: the preview's waitlist, with the next-synth and owned-synths questions
       // (`f-try-me` t-404). Its own tests are tests/unit/lib/app/waitlist-config*.test.ts.
       expect(seam.waitlistConfig).toMatchObject({
-        consentVersion: '8 December 2026',
+        consentVersion: '22 December 2026',
         fields: [
           { key: 'nextSynth', kind: 'select' },
           { key: 'ownedSynths', kind: 'text' },
@@ -821,7 +821,17 @@ const SEAM_DEFAULTS: SeamDefault[] = [
   {
     seam: 'lib/app/credential-paths.ts',
     risk: 'a stray pattern would blank a route word out of every install’s logs and analytics',
-    assert: () => expect(appCredentialPaths).toEqual([]),
+    // Know Your Synth fills this seam: pinned to the share codes and the username (`f-prelaunch-site` t-399), so a stray
+    // pattern still fails.
+    assert: () =>
+      expect(appCredentialPaths).toEqual([
+        '/s/[slug]',
+        '/p/[slug]',
+        '/patterns/[slug]',
+        '/public/sounds/[slug]',
+        '/public/patterns/[slug]',
+        '/u/[username]',
+      ]),
   },
   {
     seam: 'lib/app/env.ts',
@@ -1244,6 +1254,7 @@ const SEAM_DEFAULTS: SeamDefault[] = [
         'https://w.soundcloud.com',
       ]);
       expect(appScriptSrc).toEqual([]);
+      // Google Analytics' second host, only with a measurement ID (`tests/unit/lib/app/csp.test.ts`)
       expect(appConnectSrc).toEqual([]);
       expect(appMediaSrc).toEqual([]);
     },

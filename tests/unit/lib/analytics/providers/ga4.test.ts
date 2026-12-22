@@ -382,6 +382,24 @@ describe('lib/analytics/providers/ga4', () => {
         );
       });
 
+      it('titles every page, and what follows it, by its reduced path and never by document.title', async () => {
+        document.title = 'A private name';
+        const provider = new GA4Provider({ measurementId: 'G-TEST123' });
+        await provider.init();
+        await provider.page(undefined, { path: '/share/Xk9fQ2mZp4LrT7vB1nWc8sYd' });
+        expect(mockGtag).toHaveBeenCalledWith('set', { page_title: '/share/[param]' });
+        expect(mockGtag).toHaveBeenLastCalledWith(
+          'event',
+          'page_view',
+          expect.objectContaining({ page_title: '/share/[param]' })
+        );
+
+        // The address changed under a page that keeps its title: nothing here says the title is private.
+        await provider.page(undefined, { path: '/pricing' });
+        expect(mockGtag).toHaveBeenCalledWith('set', { page_title: '/pricing' });
+        expect(JSON.stringify(mockGtag.mock.calls)).not.toContain('A private name');
+      });
+
       it('should use page_view event name', async () => {
         const provider = new GA4Provider({ measurementId: 'G-TEST123' });
         await provider.init();

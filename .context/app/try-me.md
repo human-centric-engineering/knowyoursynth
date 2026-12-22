@@ -230,6 +230,11 @@ The runbook, in order. Nothing goes live until the first two are done (owner rul
 5. **Announce it**: export the waitlist and send the news from the newsletter tool, and post it on the social channels.
    Nothing in the app sends announcements (owner ruling).
 
+## Counting it
+
+Which synths people open, which patches they load and where they join the waitlist from go to Google Analytics, for
+visitors who accept optional cookies: [`analytics.md`](./analytics.md).
+
 ## Opening up
 
 Turn try-me off on the admin page, set `SIGNUP_MODE` to open, and update the Pricing page. Plans and subscriptions

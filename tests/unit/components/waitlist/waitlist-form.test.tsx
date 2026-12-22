@@ -226,6 +226,32 @@ describe('WaitlistForm', () => {
     expect(JSON.parse(JSON.stringify(body.details))).toEqual({});
   });
 
+  it('says once that a join was accepted, telling the page nothing about it (onJoined)', async () => {
+    const onJoined = vi.fn();
+    const user = userEvent.setup();
+    render(<WaitlistForm fields={[]} list="default" onJoined={onJoined} />);
+
+    await user.type(screen.getByLabelText('Email'), 'ada@example.com');
+    expect(onJoined).not.toHaveBeenCalled();
+    await user.click(screen.getByRole('button', { name: 'Join the waitlist' }));
+
+    await waitFor(() => expect(onJoined).toHaveBeenCalledTimes(1));
+    expect(onJoined).toHaveBeenCalledWith();
+  });
+
+  it('does not say so when the server refuses the join (onJoined)', async () => {
+    mockPost.mockRejectedValue(new MockAPIClientError('closed', 'WAITLIST_CLOSED'));
+    const onJoined = vi.fn();
+    const user = userEvent.setup();
+    render(<WaitlistForm fields={[]} list="default" onJoined={onJoined} />);
+
+    await user.type(screen.getByLabelText('Email'), 'ada@example.com');
+    await user.click(screen.getByRole('button', { name: 'Join the waitlist' }));
+
+    expect(await screen.findByRole('status')).toBeInTheDocument();
+    expect(onJoined).not.toHaveBeenCalled();
+  });
+
   it('a required select left unchosen blocks the submit', async () => {
     const user = userEvent.setup();
     render(

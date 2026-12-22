@@ -215,7 +215,12 @@ function collapseSegments(pathname: string, applyDeclarations: boolean): string 
   }
   return segments
     .map((segment, index) =>
-      declared[index] || isSensitiveSegment(segment) ? PLACEHOLDER : segment
+      // FORK (Know Your Synth, t-399): a declared segment that is the route's own
+      // placeholder (`/s/[slug]`, a Sentry transaction name) is no credential. Its
+      // `]` may already be off, taken as punctuation by `scrubUrlsInText`.
+      (declared[index] && !segment.startsWith('[')) || isSensitiveSegment(segment)
+        ? PLACEHOLDER
+        : segment
     )
     .join('/');
 }

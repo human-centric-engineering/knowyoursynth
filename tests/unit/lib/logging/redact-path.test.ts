@@ -68,11 +68,21 @@ describe('collapseDynamicSegments', () => {
     '/api/v1/admin/orchestration',
     '/api/v1/users/123/posts',
     '/api/v1/admin/orchestration/provider-models',
-    '/api/v1/knowledge/patterns/12',
+    // FORK (Know Your Synth, t-399): was `/api/v1/knowledge/patterns/12`, which our `/patterns/[slug]` share codes collapse
+    '/api/v1/knowledge/pages/12',
     '/',
     '',
   ])('leaves %j unchanged', (path) => {
     expect(collapseDynamicSegments(path)).toBe(path);
+  });
+
+  // FORK (Know Your Synth, t-399): on routes we declare in `lib/app/credential-paths.ts`.
+  it('leaves a declared route’s own placeholder alone, and still collapses a code there', () => {
+    expect(collapseDynamicSegments('/synths/[id]/s/[slug]')).toBe('/synths/[id]/s/[slug]');
+    expect(scrubUrlsInText('GET /synths/[id]/s/[slug]')).toBe('GET /synths/[id]/s/[slug]');
+    expect(scrubUrlsInText('GET /synths/model-d/s/ab12cd34ef')).toBe(
+      'GET /synths/model-d/s/[param]'
+    );
   });
 
   it('leaves a 19-character token alone (documented limit)', () => {

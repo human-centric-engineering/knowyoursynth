@@ -90,6 +90,11 @@ export interface WaitlistFormProps {
    * one of its options, is ignored. Without it every field starts empty.
    */
   defaultDetails?: Readonly<Record<string, string>>;
+  /**
+   * Called once the server has accepted a join, for a page that counts them. It
+   * is told nothing about the entry, and a repeat join looks the same as a first.
+   */
+  onJoined?: () => void;
 }
 
 /** A field's starting answer: the page's, when the field can hold it. */
@@ -122,6 +127,7 @@ export function WaitlistForm({
   copy,
   className,
   defaultDetails,
+  onJoined,
 }: WaitlistFormProps) {
   const t = useTranslations('waitlist.form');
   const tv = useTranslations('validation');
@@ -208,6 +214,7 @@ export function WaitlistForm({
         },
       });
       setIsSuccess(true);
+      onJoined?.();
     } catch (err) {
       if (err instanceof APIClientError && err.code === 'WAITLIST_CLOSED') setIsClosed(true);
       else save.report(err);

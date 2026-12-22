@@ -3,6 +3,8 @@
  *
  * The real seam, not a mock: the production header has to let the five players load, and nothing else. The filter
  * itself is the platform's (`tests/unit/lib/security/headers-app-frame-src.test.ts`).
+ *
+ * And `connect-src` carries Google Analytics' hosts, only with a measurement ID (`f-prelaunch-site` t-399).
  */
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -33,5 +35,36 @@ describe('frame-src for the embed players', () => {
     const { getCSPConfig } = await loadHeaders();
 
     expect(getCSPConfig()['frame-src']).toEqual(["'self'", ...EMBED_ORIGINS]);
+  });
+});
+
+describe('Google Analytics', () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it('may load its script and send to its hosts in production once a measurement ID is set', async () => {
+    vi.stubEnv('NODE_ENV', 'production');
+    vi.stubEnv('NEXT_PUBLIC_GA4_MEASUREMENT_ID', 'G-TEST');
+    const { getCSPConfig } = await loadHeaders();
+    const config = getCSPConfig();
+
+    expect(config['script-src']).toContain('https://www.googletagmanager.com');
+    expect(config['connect-src']).toEqual(
+      expect.arrayContaining([
+        'https://*.google-analytics.com',
+        'https://www.googletagmanager.com',
+        'https://analytics.google.com',
+        'https://*.analytics.google.com',
+      ])
+    );
+  });
+
+  it('is not allowed anywhere without one', async () => {
+    vi.stubEnv('NODE_ENV', 'production');
+    vi.stubEnv('NEXT_PUBLIC_GA4_MEASUREMENT_ID', '');
+    const { getCSP } = await loadHeaders();
+
+    expect(getCSP()).not.toMatch(/google/);
   });
 });

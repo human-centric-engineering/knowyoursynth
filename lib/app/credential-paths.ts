@@ -37,4 +37,18 @@
  * ];
  * ```
  */
-export const appCredentialPaths: readonly string[] = [];
+// Know Your Synth (`f-prelaunch-site` t-399). A pattern is tried at every offset, so these start at the word before the
+// code: `/synths/<id>/s/<code>` keeps the synth's id. Usernames are no credential, but this list is also what keeps them
+// out of analytics, which is promised no names (`.context/app/analytics.md`).
+export const appCredentialPaths: readonly string[] = [
+  // a shared patch and a shared pattern: ten characters, too short for the shape rules, and the link is the access
+  '/s/[slug]',
+  '/p/[slug]',
+  // a shared pattern's copied address, which redirects to its page
+  '/patterns/[slug]',
+  // the same codes in the public API
+  '/public/sounds/[slug]',
+  '/public/patterns/[slug]',
+  // a public profile
+  '/u/[username]',
+];
