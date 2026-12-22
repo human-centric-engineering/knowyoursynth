@@ -34,7 +34,7 @@ export const routing: SynthRouting = {
       id: 'test',
       name: 'TRIG and SEQ',
       module: 'mode',
-      symbol: 'seq',
+      symbol: 'midi',
       description:
         'Two test notes and four short sequences that play the voice with nothing plugged into MIDI IN. Here TRIG runs the sequencer under the panel.',
       specs: [{ label: 'Plays', value: 'Low note, high note, sequences 1 to 4' }],
