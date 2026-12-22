@@ -1523,6 +1523,20 @@ describe('explainCable: a synth of several channels reads the channel a jack bel
     expect(r?.carries).toContain('2.00 Hz');
   });
 
+  it('a synced LFO is described at the rate it follows, back up the chain', () => {
+    const synced = {
+      ...def,
+      toEngine: (v: ControlValues) => {
+        const p = def.toEngine(v, { wheel: 0, patched: {} });
+        const [two, three] = p.channels!.rest;
+        const chain = { sync: 'lfo' as const };
+        return { ...p, channels: { ...p.channels!, rest: [two, { ...three, chain }] } };
+      },
+    };
+    const r = explainCable(synced, 'lfo.3', 'pitch.3', def.init, []);
+    expect(r?.carries).toContain('1.00 Hz');
+  });
+
   it("a cable from the first channel into the third carries the first channel's LFO", () => {
     const r = explainCable(def, 'lfo.tri', 'pitch.3', def.init, []);
     expect(r?.carries).not.toContain('2.00 Hz');

@@ -105,6 +105,60 @@ describe('the chain from one channel to the next', () => {
     expect(power(at({ sync: 'osc' }), root)).toBeGreaterThan(20 * power(at(), root));
   });
 
+  it('a channel before with no oscillator restarts nothing: the synced one plays its own pitch', () => {
+    const p = synth([hidden({ osc: [] }), voice({ chain: { sync: 'osc' } })]);
+    expect(power(steady(render(p, held).out), hz(57))).toBeGreaterThan(1e-3);
+  });
+
+  it('passes on a restart made by sync inside the channel before', () => {
+    // channel 1's Oscillator 1 is synced to its own Oscillator 2, which holds the root: channel 2 locks to it as well
+    const one = hidden({
+      osc: [
+        { level: 0.5, mix: { sine: 1 }, semi: 7.3, syncTo: 1 },
+        { level: 0, mix: { sine: 1 }, semi: 0 },
+      ],
+    });
+    const p = synth([one, voice({ ...oscSine(16.6), chain: { sync: 'osc' } })]);
+    expect(power(steady(render(p, held).out), hz(57))).toBeGreaterThan(1e-4);
+  });
+
+  /** Loudness in 10 ms steps of channel 2 alone, its level moved by its own LFO. */
+  function stepped(first: Partial<ChannelVoice>, lfo: ChannelVoice['lfo'], events: Timed[]) {
+    const p = synth([
+      hidden(first),
+      voice({
+        vca: { envSrc: 'none', bias: 0.5 },
+        lfo,
+        routes: [{ src: 'lfo', dst: 'amp', amt: 0.5 }],
+        chain: { sync: 'lfo' },
+      }),
+    ]);
+    const b = render(p, { len: ms(1200), stereo: true, events }).out;
+    return Array.from({ length: 120 }, (_, i) => rms(b.subarray(ms(i * 10), ms(i * 10 + 10))));
+  }
+  const spread = (x: number[]) => Math.max(...x) - Math.min(...x);
+
+  it('smoothed random modulation glides at the speed it follows, whatever its own rate', () => {
+    const at = (rate: number) =>
+      stepped(
+        { lfo: { rate: 10, mix: { tri: 1 }, keySync: false } },
+        { rate, mix: { shg: 1 }, keySync: false },
+        [on(0, 81)]
+      ).slice(20);
+    expect(at(0.1)).toEqual(at(30));
+    expect(spread(at(0.1))).toBeGreaterThan(0.03);
+  });
+
+  it('sample and hold takes a new value each time a one-shot before it starts again', () => {
+    const x = stepped(
+      { lfo: { rate: 20, mix: { tri: 1 }, keySync: true, oneShot: true } },
+      { rate: 1, mix: { sh: 1 }, keySync: false },
+      [on(0, 81), on(400, 81), on(800, 81)]
+    );
+    const [a, b, c] = [x[30], x[70], x[110]];
+    expect(new Set([a, b, c].map((v) => v.toFixed(3))).size).toBe(3);
+  });
+
   /** The LFO heard as loudness: each channel's square LFO opens its own VCA, channel 1 on the left, 2 on the right. */
   const tremolo = (rate: number, chain?: ChannelVoice['chain']): ChannelVoice =>
     voice({
@@ -208,6 +262,17 @@ describe('each channel its own level and place', () => {
     expect(rms(steady(render(down, held).out))).toBeLessThan(1e-3);
     expect(rms(steady(render({ ...down, ...cable(0, 1) }, held).out))).toBeGreaterThan(0.05);
     expect(rms(steady(render({ ...upward, ...cable(1, 0) }, held).out))).toBeGreaterThan(0.05);
+  });
+
+  it.each(['lfoSq', 'eoc'])('%s in one channel plays another, with no key held', (src) => {
+    // `eoc` needs its own channel's envelope to run: channel 1 is struck once and let go
+    const p = synth([voice(level(0)), voice()]);
+    const cables = [{ src, dst: 'gate2', amt: 1, sp: 0, dp: 1 }];
+    const events = src === 'eoc' ? [on(0, 57), off(20, 57)] : [];
+    const loud = (q: EngineParams) =>
+      rms(render(q, { len: ms(1500), stereo: true, events }).out.subarray(ms(60)));
+    expect(loud(p)).toBeLessThan(1e-3);
+    expect(loud({ ...p, cables })).toBeGreaterThan(1e-3);
   });
 
   it('is silent with no key down, and after a panic', () => {

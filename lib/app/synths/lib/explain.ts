@@ -390,7 +390,14 @@ function makeCtx(def: SynthDef, values: ControlValues, cables: CableLike[], part
   let ep: Voice = full;
   if (full.dual || full.channels) {
     if (part === 1 && full.dual) ep = full.dual.b;
-    else if (part && full.channels) ep = full.channels.rest[part - 1] ?? full;
+    else if (part && full.channels) {
+      const { rest } = full.channels;
+      ep = rest[part - 1] ?? full;
+      // an LFO synced to the channel before runs at that one's rate, and so on back up the chain
+      let k = part;
+      while (k > 0 && rest[k - 1]?.chain?.sync === 'lfo') k--;
+      if (k < part) ep = { ...ep, lfo: { ...ep.lfo, rate: (k ? rest[k - 1] : full).lfo.rate } };
+    }
     cables = cables.filter((c) => (jm[c.to]?.part || 0) === part);
   }
   return {

@@ -392,6 +392,10 @@ interface ChannelTap {
   sync: Float64Array;
   /** LFO 1's phase, 0..1. */
   lfo: Float64Array;
+  /** 1 where a one-shot LFO 1 started again: it never wraps, so its phase alone does not show it. */
+  fire: Uint8Array;
+  /** LFO 1's rate now, Hz: a channel synced to it runs at this, not at its own. */
+  lfoHz: number;
   /** The VCA's output before `vca.gain`. */
   amp: Float64Array;
 }
@@ -751,7 +755,13 @@ function createVoice(
   const ND = DESTS.length;
   const xNeed: number[][] = Array.from({ length: channel ? MAX_CHANNELS : 1 }, () => []);
   const tap: ChannelTap | null = channel
-    ? { sync: new Float64Array(128), lfo: new Float64Array(128), amp: new Float64Array(128) }
+    ? {
+        sync: new Float64Array(128).fill(-1),
+        lfo: new Float64Array(128),
+        fire: new Uint8Array(128),
+        lfoHz: 0,
+        amp: new Float64Array(128),
+      }
     : null;
   let up: ChannelTap | null = null;
   // a channel's `vca.gain`, smoothed: its VOLUME is a knob on a sounding voice, not a fixed trim
@@ -1295,8 +1305,8 @@ function createVoice(
     const vs = vibSrcIndex(P!);
     if ((dualPart || sigRead[SI.vib] === 1) && vs >= 0) sigRead[vs] = 1;
     const reads = (si: number): boolean => sigRead[si] === 1;
-    eocOn = reads(SI.eoc);
-    eonOn = reads(SI.eon);
+    eocOn = dualPart || reads(SI.eoc);
+    eonOn = dualPart || reads(SI.eon);
     const p = P!;
     const wasUtil = utilOn;
     utilOn =
@@ -2618,6 +2628,7 @@ function createVoice(
     if (tap && tap.lfo.length < n) {
       tap.sync = new Float64Array(n);
       tap.lfo = new Float64Array(n);
+      tap.fire = new Uint8Array(n);
       tap.amp = new Float64Array(n);
     }
     // the channel before this one (`chain`), and what it does to it
@@ -2755,7 +2766,7 @@ function createVoice(
     const lShM = lm.sh || 0,
       lShgM = lm.shg || 0,
       lShOn = lShM !== 0 || lShgM !== 0;
-    const shgC1 = lShOn ? expCoef(0.3 / Math.max(p.lfo.rate, 0.01)) : 0;
+    const shgC1 = lShOn ? expCoef(0.3 / Math.max(upLfo ? up!.lfoHz : p.lfo.rate, 0.01)) : 0;
     const lDly = p.lfo.delay || 0;
     const L2 = p.lfo2 || null;
     const m2: LfoMix | null = L2 ? L2.mix || {} : null;
@@ -2907,7 +2918,8 @@ function createVoice(
         lfoOct === 0 ? p.lfo.rate : p.lfo.rate * Math.exp(lfoOct * Math.LN2),
         sr * 0.4
       );
-      lfoHzNow = lfoHz;
+      lfoHzNow = upLfo ? up!.lfoHz : lfoHz;
+      let lfoFired = false;
       const trig = ev(DI.lfoTrig);
       const oneShot = !!p.lfo.oneShot && !lCom;
       if (
@@ -2915,6 +2927,7 @@ function createVoice(
         ((trig > 0.5 && lfoTrigPrev <= 0.5) || (retrigFlag && (p.lfo.keySync || oneShot)))
       ) {
         lfoPhase = 0;
+        lfoFired = oneShot;
         // a one-shot never wraps, so its sample and hold takes its new value as it restarts
         if (oneShot && lShOn) lfoSh = Math.random() * 2 - 1;
       }
@@ -2932,10 +2945,18 @@ function createVoice(
         const was = lfoFollow;
         lfoPhase = upLfo[i] + upPhase;
         lfoPhase -= Math.floor(lfoPhase);
-        lfoWrapped = was - lfoPhase > 0.5;
+        lfoFired = up!.fire[i] === 1;
+        lfoWrapped = lfoFired || was - lfoPhase > 0.5;
         lfoFollow = lfoPhase;
       }
-      if (tap) tap.lfo[i] = lfoPhase;
+      if (tap) {
+        tap.lfo[i] = lfoPhase;
+        tap.fire[i] = lfoFired ? 1 : 0;
+        tap.lfoHz = lfoHzNow;
+        // a channel with no oscillator, or a sound path of its own, restarts nothing and modulates nothing
+        tap.sync[i] = -1;
+        tap.amp[i] = 0;
+      }
       const triV = lfoPhase < 0.5 ? 4 * lfoPhase - 1 : 3 - 4 * lfoPhase;
       const sqV = lfoPhase < 0.5 ? 1 : -1;
       const sawV = 2 * lfoPhase - 1;
@@ -3241,16 +3262,13 @@ function createVoice(
             o.subSt ^= 1;
           }
         }
-        if (tap && nOsc) {
+        if (upSync && nOsc && upSync[i] >= 0) {
+          // hard sync from the channel before: the cycle starts where its did, and restarts the next channel's too
           const o = osc[0];
-          if (upSync && upSync[i] >= 0) {
-            // hard sync from the channel before: the cycle starts where its did, and restarts the next channel's too
-            o.phase = upSync[i] * o.inc;
-            if (!o.wrapped) o.subSt ^= 1;
-            o.wrapped = true;
-            o.wrapFrac = upSync[i];
-          }
-          tap.sync[i] = o.wrapped ? o.wrapFrac : -1;
+          o.phase = upSync[i] * o.inc;
+          if (!o.wrapped) o.subSt ^= 1;
+          o.wrapped = true;
+          o.wrapFrac = upSync[i];
         }
         let mixSum = 0;
         for (let k = 0; k < nOsc; k++) {
@@ -3283,6 +3301,11 @@ function createVoice(
                 }
               }
             }
+          }
+          if (tap && k === 0) {
+            // after the sync within the channel, so the next one hears every restart of this oscillator
+            const by = o.syncTo >= 0 && o.syncTo < nOsc && !o.syncW ? osc[o.syncTo] : null;
+            tap.sync[i] = by && by.wrapped ? by.wrapFrac : o.wrapped ? o.wrapFrac : -1;
           }
           const ph = o.phase,
             dt = o.inc;
@@ -4829,7 +4852,8 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
     let i = 0;
     while (i < n) {
       const k = Math.min(events(n - i), n - i);
-      let still = true;
+      // joined by a cable they always run: one's LFO may be what opens another's gate
+      let still = !chanLinked;
       for (let c = 0; c < chanCount; c++) if (!chans[c].idle()) still = false;
       if (still) for (let c = 0; c < chanCount; c++) chanBuf[c].fill(0, i, i + k);
       else if (chanLinked) {
