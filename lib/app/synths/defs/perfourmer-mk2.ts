@@ -35,6 +35,7 @@ import type {
   EngineParams,
   EngineRoute,
   Jack,
+  JackHearContext,
   KnobControl,
   LfoMix,
   OscParams,
@@ -241,7 +242,7 @@ const out = (id: string, x: number, name: string, label: string): void => {
     dir: 'out',
     signal: 'out',
     name,
-    help: 'One side of the stereo mix of all four channels, after each one’s PAN and MASTER VOLUME.',
+    help: 'One side of the stereo mix of all four channels, after each one’s PAN and MASTER VOLUME. A cable from here carries both sides together, in mono.',
   });
 };
 out('j.out_l', 1400, 'Output L', 'OUTPUT L');
@@ -293,6 +294,33 @@ const rotary = (
     mark(Math.round(x + Math.sin(a) * 74), Math.round(y - Math.cos(a) * 70), m, 14);
     return deg;
   });
+
+/** Whether what a cable carries comes from after the input it goes to: the channel's own output, or the whole mix. */
+const loops = (x: JackHearContext): boolean => x.root === 'out' || (!x.crossed && x.root === 'vca');
+const upper = (t: string): string => t.charAt(0).toUpperCase() + t.slice(1);
+/** What a cable into EXT IN does: the generic text speaks of a level knob, which these inputs do not have. */
+const hearExt =
+  (ch: Channel) =>
+  (_v: ControlValues, x: JackHearContext): string | null => {
+    if (x.kind === 'none') return null;
+    if (x.kind !== 'audio' && x.kind !== 'noise')
+      return `${upper(x.src)} is too slow to hear as a note: at most it clicks or thumps on its way through the filter.`;
+    if (loops(x))
+      return `A feedback loop: ${x.src} goes round again through channel ${ch}’s filter. It thickens the tone at first, and with VOLUME or RESONANCE up it can growl or howl.`;
+    return `${upper(x.src)} goes into channel ${ch}’s filter along with its own source, and is shaped by its envelope and VOLUME. Set WAVE ${ch} to EXT to hear it alone.`;
+  };
+/** What a cable into INSERT does: the generic text calls this place the delay. */
+const hearInsert =
+  (ch: Channel) =>
+  (_v: ControlValues, x: JackHearContext): string | null => {
+    if (x.kind === 'none' || x.same) return null;
+    const own = `Channel ${ch}’s own sound is no longer in the mix`;
+    if (x.kind !== 'audio' && x.kind !== 'noise')
+      return `${own}. ${upper(x.src)} is too slow to hear as a note, so there is little in its place.`;
+    if (loops(x))
+      return `${own}. ${upper(x.src)} comes back into itself here, a feedback loop with no filter in it.`;
+    return `${upper(x.src)} takes channel ${ch}’s place in the mix, at PAN ${ch}. ${own}, though its OUT still has it.`;
+  };
 
 for (const ch of CHANNELS) {
   const Y = top(ch);
@@ -675,6 +703,8 @@ for (const ch of CHANNELS) {
       labelPos: 'none',
       dir: 'in',
       dest: 'extIn',
+      does: `Adds to channel ${ch}’s own source on its way into the filter. There is no level knob: the cable’s signal comes in as loud as it is.`,
+      hear: hearExt(ch),
       add: true,
       name: `Ext in ${ch}`,
       help: `Sound from outside, or from another channel, into channel ${ch}’s filter beside its own source. It is the tip of the EXT IN / VCO OUT socket. Set WAVE to EXT to hear it alone.`,
@@ -709,6 +739,8 @@ for (const ch of CHANNELS) {
       labelPos: 'none',
       dir: 'in',
       dest: 'delayIn',
+      does: `Inside the synth channel ${ch}’s output goes straight to the main mix. A cable here breaks that link and takes its place.`,
+      hear: hearInsert(ch),
       name: `Insert return ${ch}`,
       help: `What comes in here takes channel ${ch}’s place in the main mix, on its way to PAN: the return from an effect fed by OUT. It is the ring of the OUT / INSERT socket.`,
     }
@@ -1034,7 +1066,7 @@ function channel(v: ControlValues, ctx: EngineContext, ch: Channel): ChannelVoic
             }),
       },
     ],
-    noise: { level: wave === 'noise' ? 0.7 : 0, color: 'white' },
+    noise: { level: wave === 'noise' ? 0.7 : 0, color: 'white', asOsc1: wave === 'noise' },
     ext: { level: ctx.patched[`j.ch${ch}.ext_in`] ? 0.7 : 0 },
     filter: {
       type: 'ladder',

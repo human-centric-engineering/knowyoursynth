@@ -816,6 +816,8 @@ export interface JackHearContext {
   replaced: boolean;
   shared: boolean;
   same: boolean;
+  /** The cable runs from one voice or channel to another (`Jack.part`). */
+  crossed?: boolean;
   plural: boolean;
   uni: boolean;
   /** The source reaches this input through the slew limiter (its slewed copy, not the difference from it). */
@@ -1941,6 +1943,11 @@ export interface NoiseParams {
   gain?: number;
   /** −1..1, dark … white … light (VCS3). */
   tilt?: number;
+  /**
+   * The noise stands in Oscillator 1's place, so the `osc1` signal carries it too (the PERfourMER's WAVE on noise, heard
+   * at VCO OUT). `level` still sets how much reaches the filter.
+   */
+  asOsc1?: boolean;
 }
 
 /** An envelope signal a filter or VCA can follow; `env1v` / `env2v` are scaled by key velocity. */
@@ -2326,7 +2333,8 @@ export type ChannelVoice = Omit<
 /**
  * Up to four complete monosynths side by side (the Vermona PERfourMER), each with its own settings, in stereo. The
  * top-level params are the first channel; each one's level is its `vca.gain`, which is smoothed here, and `volume` is the
- * master. All of them run while any one sounds, so a channel at rest still syncs the next.
+ * master. All of them run while any one sounds, so a channel at rest still syncs the next. The `out` signal is the mix of
+ * all of them in mono, after their pans and the master level, on whichever channel a jack reads it.
  */
 export interface ChannelsParams {
   /** Channels 2 to 4. */

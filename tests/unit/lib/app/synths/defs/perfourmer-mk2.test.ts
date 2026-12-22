@@ -11,6 +11,7 @@ import { describe, expect, it } from 'vitest';
 import type { ChannelVoice, ControlValues, EngineContext } from '@/lib/app/synths/contract';
 import perfourmer from '@/lib/app/synths/defs/perfourmer-mk2';
 import { PROBE_SR, renderNote } from '@/lib/app/synths/audio/probe';
+import { explainCable } from '@/lib/app/synths/lib/explain';
 import { routingState } from '@/lib/app/synths/lib/routing';
 import { routing } from '@/lib/app/synths/routing/perfourmer-mk2';
 
@@ -254,5 +255,37 @@ describe('PERfourMER MKII signal map', () => {
       }).blocks;
     expect(blocks(0)['ch1_vco']).toBe(false);
     expect(blocks(-3)['ch1_vco']).toBe(true);
+  });
+});
+
+describe('PERfourMER MKII cables explained', () => {
+  const explain = (from: string, to: string, set: ControlValues = {}) => {
+    const e = explainCable(perfourmer, from, to, { ...perfourmer.init, ...set }, [{ from, to }]);
+    if (!e) throw new Error(`${from} to ${to} is not explained`);
+    return e;
+  };
+
+  it('calls one channel into the next a re-route, and a channel into itself or the mix into any a loop', () => {
+    expect(explain('j.ch1.out', 'j.ch2.ext_in').kind).toBe('Audio re-route');
+    expect(explain('j.ch1.out', 'j.ch2.ext_in').hear).toMatch(/^Channel 1’s output goes into/);
+    expect(explain('j.ch1.out', 'j.ch1.ext_in').kind).toBe('Feedback loop');
+    expect(explain('j.ch1.out', 'j.ch1.ext_in').hear).toMatch(/^A feedback loop/);
+    expect(explain('j.out_l', 'j.ch3.ext_in').kind).toBe('Feedback loop');
+  });
+
+  it('says a channel’s own OUT changes nothing at its INSERT, and another’s takes its place', () => {
+    expect(explain('j.ch2.out', 'j.ch2.insert').hear).toContain('the sound does not change');
+    expect(explain('j.ch1.out', 'j.ch2.insert').hear).toMatch(
+      /^Channel 1’s output takes channel 2’s place in the mix/
+    );
+    expect(explain('j.phones', 'j.ch2.insert').hear).toContain('feedback loop');
+  });
+
+  it('hears noise at VCO OUT, and a slow oscillator as no note at all', () => {
+    const noise = explain('j.ch1.vco_out', 'j.ch2.ext_in', { 'ch1.wave': 'noise' });
+    expect(noise.hear).toMatch(/^Noise goes into/);
+    const slow = { 'ch1.octave': 'lo' };
+    expect(explain('j.ch1.vco_out', 'j.ch2.ext_in', slow).hear).toContain('too slow to hear');
+    expect(explain('j.ch1.vco_out', 'j.ch2.insert', slow).hear).toContain('too slow to hear');
   });
 });

@@ -484,3 +484,44 @@ describe('a pulse that can go silent (`pwMute`)', () => {
     expect(pulse(0, false)).toBeGreaterThan(1e-3);
   });
 });
+
+describe('the `out` signal, down a cable', () => {
+  // channel 1's input is fed by an output jack and is all it plays; channel 2 is the only one that makes a sound
+  const heard = (over: Partial<EngineParams> = {}, pan = [0, 0]) => {
+    const p = synth(
+      [voice({ osc: [], ext: { level: 0.5 }, vca: { envSrc: 'none', bias: 1, gain: 1 } }), voice()],
+      { pan }
+    );
+    return (dst: number) => {
+      const cables = [{ src: 'out', dst: 'extIn', amt: 1, add: true, sp: 0, dp: dst }];
+      const { out, outR } = render({ ...p, ...over, cables }, held);
+      return { l: rms(steady(out)), r: rms(steady(outR ?? out)) };
+    };
+  };
+
+  it('is the whole mix, not the channel the jack is read on', () => {
+    // channel 2 is hard right, so what is on the left came through channel 1, hard left
+    expect(heard({}, [-1, 1])(0).l).toBeGreaterThan(0.003);
+  });
+
+  it('follows the master level', () => {
+    const loud = heard({ volume: 0.4 }, [-1, 1])(0).l / heard({ volume: 0.2 }, [-1, 1])(0).l;
+    // once for the level of the outputs, and again for what the cable carries
+    expect(loud).toBeGreaterThan(3);
+  });
+});
+
+describe('noise in the oscillator’s place (`asOsc1`)', () => {
+  it('is on the `osc1` signal too, for a cable to another channel', () => {
+    const at = (asOsc1: boolean) => {
+      const p = synth([
+        hidden({ osc: [], noise: { level: 0.5, color: 'white', asOsc1 } }),
+        voice({ osc: [], ext: { level: 0.5 } }),
+      ]);
+      const cables = [{ src: 'osc1', dst: 'extIn', amt: 1, add: true, sp: 0, dp: 1 }];
+      return rms(steady(render({ ...p, cables }, held).out));
+    };
+    expect(at(false)).toBeLessThan(1e-4);
+    expect(at(true)).toBeGreaterThan(0.01);
+  });
+});

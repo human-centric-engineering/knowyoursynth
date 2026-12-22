@@ -419,6 +419,8 @@ interface Voice {
   S: Float64Array;
   /** Some cable reads the other voice. */
   linked: () => boolean;
+  /** Puts `y` on this voice's `out` signal, where another voice's cable reads it. */
+  setOut: (y: number) => void;
 }
 
 /** The synth: send it messages, and ask it for samples. With `outR` the output is stereo; without it `out` gets the mono sum. */
@@ -3495,6 +3497,7 @@ function createVoice(
         }
         nz *= nzGain;
         S[SI.noise] = nz;
+        if (nzp.asOsc1) S[SI.osc1] = nz;
         S[SI.pink] = pink * nzGain;
         const nzL = noiseL + ev(DI.noiseLvl);
         const mixer = mixSum + nz * (nzL > 0 ? nzL : 0) + ev(DI.extIn) * (p.ext ? p.ext.level : 0);
@@ -4038,6 +4041,9 @@ function createVoice(
     },
     S,
     linked: () => xNeed.some((q) => q.length > 0),
+    setOut: (y) => {
+      S[SI.out] = y;
+    },
   };
 }
 
@@ -4199,6 +4205,7 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
   let chanCount = 0,
     chanShape = '',
     chanLinked = false,
+    chanMix = 0,
     chanBuf: Float32Array[] = [];
   const chanMeters: MeterEvent[] = [];
   // each channel's gain on each side, and where it is heading: channel 1 left, right, channel 2 left, …
@@ -4752,7 +4759,11 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
       chanPan[k * 2] = chanPanT[k * 2];
       chanPan[k * 2 + 1] = chanPanT[k * 2 + 1];
     }
-    const cables = p.cables || [];
+    // `out` is the whole mix (see processChans), which every channel holds: read from any but the cable's own
+    const cables = (p.cables || []).map((x) =>
+      x.src === 'out' && chanCount > 1 ? { ...x, sp: x.dp ? 0 : 1 } : x
+    );
+    const mixOut = cables.some((x) => x.src === 'out');
     const want = `${chanCount}/${c.assign}/${c.pairs ? 2 : 1}`;
     const changed = want !== chanShape;
     if (changed) chansOff();
@@ -4763,7 +4774,7 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
         p: {
           ...q,
           wheel: p.wheel,
-          open: cables.some((x) => (x.sp || 0) === k && (x.dp || 0) !== k),
+          open: mixOut || cables.some((x) => (x.sp || 0) === k && (x.dp || 0) !== k),
           cables: cables
             .filter((x) => (x.dp || 0) === k)
             .map((x) => ((x.sp || 0) === k ? x : { ...x, x: true })),
@@ -4864,11 +4875,18 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
       if (still) for (let c = 0; c < chanCount; c++) chanBuf[c].fill(0, i, i + k);
       else if (chanLinked) {
         // cables between channels may run either way round, so they go a sample at a time
-        for (let s = i; s < i + k; s++)
+        for (let s = i; s < i + k; s++) {
+          let mix = 0;
           for (let c = 0; c < chanCount; c++) {
             for (let q = 0; q < chanCount; q++) if (q !== c) chans[c].link(chans[q].S, q);
             chans[c].process(chanBuf[c].subarray(s, s + 1), 1);
+            mix += chanBuf[c][s] * (chanPan[c * 2] + chanPan[c * 2 + 1]) * 0.5;
+            // the `out` signal is what leaves the synth, all channels at their pan and the master level, not this
+            // channel's own; heard down a cable one sample late, and without the tuning tone
+            chans[c].setOut(chanMix);
           }
+          chanMix = Math.tanh(mix * vol * 1.35);
+        }
       } else for (let c = 0; c < chanCount; c++) chans[c].process(chanBuf[c].subarray(i, i + k), k);
       if (phrase) phrasePos += k;
       i += k;
