@@ -739,7 +739,7 @@ function ptnHeard(p: StoryParams, q: ProtonParams): Set<string> {
 }
 
 /** Whether input `dst` does anything, with the signals in `on` in use: its part is one of them and no knob shuts it. */
-function ptnTakes(dst: string, on: Set<string>, q: ProtonParams): boolean {
+function ptnTakes(p: StoryParams, q: ProtonParams, dst: string, on: Set<string>): boolean {
   const mod = (n: 1 | 2) => on.has(`vcf${n}`) && q.vcf[n - 1].mod > 0;
   const osc = /^(pitch|pw|wave)([12])$/.exec(dst);
   if (osc) return on.has(`osc${osc[2]}`);
@@ -747,6 +747,7 @@ function ptnTakes(dst: string, on: Set<string>, q: ProtonParams): boolean {
     case 'pitchAll':
       return on.has('osc1') || on.has('osc2');
     case 'ptnWfIn':
+      return on.has('ptnWf') && q.fold.mode !== 'bypass' && !ptnShut(p, q);
     case 'ptnFolds':
       return on.has('ptnWf') && q.fold.mode !== 'bypass';
     case 'ptnSym':
@@ -809,7 +810,7 @@ function ptnUsed(p: StoryParams, q: ProtonParams): Set<string> {
   for (let before = -1; before !== on.size;) {
     before = on.size;
     for (const d of dsts)
-      if (ptnTakes(d, on, q)) ptnInto(p, d).forEach((s) => ptnWalk(p, q, s, on));
+      if (ptnTakes(p, q, d, on)) ptnInto(p, d).forEach((s) => ptnWalk(p, q, s, on));
   }
   return on;
 }
@@ -820,16 +821,16 @@ function ptnGated(path: string, p: StoryParams, q: ProtonParams): boolean {
   if (/^(filter|vca)\./.test(path)) return true;
   const on = ptnUsed(p, q);
   const [head, a, b, c] = path.split('.');
-  if (head === 'cables') return !ptnTakes(path.split('>')[1], on, q);
+  if (head === 'cables') return !ptnTakes(p, q, path.split('>')[1], on);
   if (head === 'osc') return !on.has(b === 'level' ? 'oscMix' : `osc${Number(a) + 1}`);
   if (head === 'lfo' || head === 'lfo2') return !on.has(head);
   if (head !== 'proton') return false;
   switch (a) {
     case 'fold':
       return b === 'sym'
-        ? !ptnTakes('ptnSym', on, q)
+        ? !ptnTakes(p, q, 'ptnSym', on)
         : b === 'folds'
-          ? !ptnTakes('ptnFolds', on, q)
+          ? !ptnTakes(p, q, 'ptnFolds', on)
           : !on.has('ptnWf');
     case 'vcf':
       // LINK leaves VCF 2 with VCF 1's source, so its MOD DEPTH still counts
@@ -878,7 +879,7 @@ function ptnShape(def: SynthDef, p: StoryParams, q: ProtonParams): string {
   const src = sources(def, p);
   const parts = src.map((s) => `${s.name} is ${list(s.words)}`);
   const cabled = PTN_AUDIO.flatMap(([dst, where]): [string[], string][] => {
-    const from = ptnCables(p, dst).length && ptnTakes(dst, on, q) ? ptnInto(p, dst) : [];
+    const from = ptnCables(p, dst).length && ptnTakes(p, q, dst, on) ? ptnInto(p, dst) : [];
     return from.length ? [[from, where]] : [];
   });
   const ringing = ptnFilters(on).filter((n) => q.vcf[n - 1].res >= 0.98 && !q.vcf[n - 1].soft);
@@ -1022,7 +1023,7 @@ function ptnMove(def: SynthDef, p: StoryParams, q: ProtonParams): string {
   for (const [k, amt] of Object.entries(p.cables)) {
     const [src, dst] = k.split('>');
     const what = PTN_MOVED[dst];
-    if (what && amt && ptnTakes(dst, on, q)) add(src, what);
+    if (what && amt && ptnTakes(p, q, dst, on)) add(src, what);
   }
   for (const n of ptnFilters(on))
     if (q.vcf[n - 1].mod > 0)
