@@ -48,10 +48,8 @@ import { type OmitEach, num } from '@/lib/app/synths/lib/def-kit';
 import { clamp, expMap, fmtHz, fmtSemi, fmtTime, level10 } from '@/lib/app/synths/lib/maps';
 
 type KnobRest = OmitEach<KnobControl, 'id' | 'type' | 'x' | 'y' | 'r' | 'style'>;
-type SlideRest = OmitEach<SlideControl, 'id' | 'type' | 'x' | 'y' | 'w' | 'h'>;
-type TextRest = Partial<
-  Pick<TextDecor, 'anchor' | 'weight' | 'fill' | 'spacing' | 'brand' | 'style'>
->;
+type SlideRest = OmitEach<SlideControl, 'id' | 'type' | 'x' | 'y' | 'w' | 'h' | 'orient'>;
+type TextRest = Partial<Pick<TextDecor, 'anchor' | 'weight' | 'fill' | 'spacing' | 'brand'>>;
 
 const W = 2052;
 const H = 1600;
@@ -136,7 +134,7 @@ const plate = (x: number, y: number, name: string): void => {
     w: 0,
     fill: PLATE,
   });
-  text(x, y + 13, name, 18, { fill: PANEL, weight: 700, style: 'italic' });
+  text(x, y + 13, name, 18, { fill: PANEL, weight: 700 });
 };
 /** What a switch or knob prints: a wave's glyph or lettering. */
 const mark = (x: number, y: number, m: WaveShape | { text: string }, size = 16): void => {
@@ -227,7 +225,7 @@ decor.push({
   fill: PANEL,
   brand: true,
 });
-text(1650, 148, 'VERMONA', 40, { brand: true, weight: 700, spacing: 2, style: 'italic' });
+text(1650, 148, 'VERMONA', 40, { brand: true, weight: 700, spacing: 2 });
 [212, 780, 1370].forEach((y) => {
   decor.push({ t: 'screw', x: 28, y, r: 11 }, { t: 'screw', x: 2020, y, r: 11 });
 });

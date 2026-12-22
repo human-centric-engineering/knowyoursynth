@@ -497,35 +497,33 @@ describe('a pulse that can go silent (`pwMute`)', () => {
 });
 
 describe('the `out` signal, down a cable', () => {
-  // channel 1's input is fed by an output jack and is all it plays; channel 2 is the only one that makes a sound
-  const heard = (over: Partial<EngineParams> = {}, pan = [0, 0]) => {
+  // Channel 1, hard left, plays only what the cable brings it, and the cable starts at a jack read on channel 1 itself.
+  // Channel 2, hard right, is the only one that makes a sound: so what is on the left is the mix.
+  const left = (volume: number, patched = true) => {
     const p = synth(
       [voice({ osc: [], ext: { level: 0.5 }, vca: { envSrc: 'none', bias: 1, gain: 1 } }), voice()],
-      { pan }
+      { pan: [-1, 1] }
     );
-    return (dst: number) => {
-      const cables = [{ src: 'out', dst: 'extIn', amt: 1, add: true, sp: 0, dp: dst }];
-      const { out, outR } = render({ ...p, ...over, cables }, held);
-      return { l: rms(steady(out)), r: rms(steady(outR ?? out)) };
-    };
+    const cables = [{ src: 'out', dst: 'extIn', amt: 1, add: true, sp: 0, dp: 0 }];
+    const r = render({ ...p, volume, cables: patched ? cables : [] }, { ...held, stereo: true });
+    return rms(steady(r.out));
   };
 
   it('is the whole mix, not the channel the jack is read on', () => {
-    // channel 2 is hard right, so what is on the left came through channel 1, hard left
-    expect(heard({}, [-1, 1])(0).l).toBeGreaterThan(0.003);
+    expect(left(0.4, false)).toBeLessThan(1e-5);
+    expect(left(0.4)).toBeGreaterThan(0.003);
   });
 
   it('follows the master level', () => {
-    const loud = heard({ volume: 0.4 }, [-1, 1])(0).l / heard({ volume: 0.2 }, [-1, 1])(0).l;
     // once for the level of the outputs, and again for what the cable carries
-    expect(loud).toBeGreaterThan(3);
+    expect(left(0.4) / left(0.2)).toBeGreaterThan(3);
   });
 });
 
 describe('the mix patched back into an insert', () => {
   it('lets go when the keys do, though the loop is louder than what goes in', () => {
     const p = synth([voice(), voice()], { pan: [0, 0] });
-    const cables = [{ src: 'out', dst: 'delayIn', amt: 1, sp: 0, dp: 0 }];
+    const cables = [{ src: 'out', dst: 'delayIn', amt: 1, add: false, sp: 0, dp: 0 }];
     // a note, a rest, then the same note: a loop stuck on a constant would squash the second one
     const events = [on(0, 57), off(300, 57), on(1500, 57)];
     const { out } = render({ ...p, volume: 1, cables }, { len: ms(1800), stereo: true, events });
