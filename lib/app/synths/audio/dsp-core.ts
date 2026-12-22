@@ -21,6 +21,7 @@ import type {
   NoiseParams,
   ReverbParams,
   LfoMix,
+  LfoScan,
   Phrase,
   TrapParams,
   TrigParams,
@@ -55,6 +56,7 @@ import {
   LABYRINTH_DESTS,
   type LabyrinthMeters,
 } from '@/lib/app/synths/audio/labyrinth-core';
+import { createProton, PROTON_SIGNALS, PROTON_DESTS } from '@/lib/app/synths/audio/proton-core';
 import { createMacroOsc, type MacroOsc } from '@/lib/app/synths/audio/macro-osc';
 import { createMotor, type Motor } from '@/lib/app/synths/audio/motor-osc';
 import { DEFAULT_VELOCITY, noteEvents } from '@/lib/app/synths/audio/note-events';
@@ -564,6 +566,7 @@ export const SIGNALS: string[] = [
   ...DFAM_SIGNALS,
   'bpf',
   ...LABYRINTH_SIGNALS,
+  ...PROTON_SIGNALS,
 ];
 export const DESTS: string[] = [
   'pitchAll',
@@ -665,6 +668,11 @@ export const DESTS: string[] = [
   // added to the filter's `envAmt`, in octaves (the Grandmother's and Model 15's ENV AMT IN)
   'envAmt',
   ...LABYRINTH_DESTS,
+  ...PROTON_DESTS,
+  'lfo2Trig',
+  // in shapes along `scan` (the PROTON's LFO SHAPE inputs)
+  'lfoShape',
+  'lfo2Shape',
 ];
 
 /** Audio path and gates the voice always has unless a SynthDef's `normals` or a cable overrides them. */
@@ -798,6 +806,9 @@ function createVoice(
   let macWaveOn = false;
   /** Whether anything reaches dest `wave1` / `wave2` alone: a `waveScan` oscillator redraws its crossfade only then. */
   const waveOn = [false, false];
+  /** Whether anything reaches dest `lfoShape` / `lfo2Shape`, as for `waveOn`. */
+  let lfoShapeOn = false,
+    lfo2ShapeOn = false;
   /** Whether anything reaches dest `env2Rate` / `env1DecRate`, so the envelopes skip them otherwise. */
   let env2RateOn = false,
     env1DecOn = false,
@@ -866,6 +877,8 @@ function createVoice(
     morphT: 0,
     scan: null,
     scanPos: 0,
+    scanStep: false,
+    scanGain: 1,
     sub: 0,
     subSt: 0,
     syncGate: false,
@@ -1015,6 +1028,7 @@ function createVoice(
     lfo2HzNow = 0;
   let lfoPhase = 0,
     lfoTrigPrev = 0,
+    lfo2TrigPrev = 0,
     // the phase a channel's LFO last took from the channel before it
     lfoFollow = 0;
   // Opt-in extras (added for the DeepMind): LFO delay + fade-in, sample-and-hold shapes, a second LFO, a per-voice pitch
@@ -1027,6 +1041,21 @@ function createVoice(
   // `lfo3` (the e7's LFO 3), and each LFO's cycle count: a `common` LFO's sample and hold is drawn from it
   const lfo3 = { phase: 0, sh: 0, shg: 0 };
   const lfoCyc = [0, 0, 0];
+  // each LFO's mix as its shape input redraws it (`scan`)
+  const lfoW = { sine: 0, tri: 0, saw: 0, sq: 0, rsaw: 0 },
+    lfo2W = { sine: 0, tri: 0, saw: 0, sq: 0, rsaw: 0 };
+  /** Write into `w` the crossfade over `scan.shapes` at its position moved by `cv`, in shapes. */
+  const scanLfo = (w: typeof lfoW, scan: LfoScan, cv: number): void => {
+    const sh = scan.shapes,
+      last = sh.length - 1;
+    let at = scan.pos + cv;
+    at = at < 0 ? 0 : at > last ? last : at;
+    if (scan.step) at = Math.round(at);
+    w.sine = w.tri = w.saw = w.sq = w.rsaw = 0;
+    const i = Math.min(Math.floor(at), Math.max(0, last - 1));
+    w[sh[i]] = i + 1 - at;
+    if (i < last) w[sh[i + 1]] = at - i;
+  };
   // which motor this voice is (`offset` message `unit`), so each of a poly synth's motors has its own disc
   let motorUnit = 0;
   let vOff = 0,
@@ -1227,6 +1256,9 @@ function createVoice(
   // Moog Labyrinth (EngineParams `labyrinth`): its whole sound path and two generative sequencers, in place of the
   // fixed voice, see labyrinth-core.ts.
   const lab = createLabyrinth(sr, S, SI, DI, (d) => ev(d), cabled);
+  // Behringer PROTON (EngineParams `proton`): its wavefolder, two filters, two VCAs and two ASRs, after the fixed
+  // voice's oscillators, see proton-core.ts.
+  const ptn = createProton(sr, S, SI, DI, (d) => ev(d), cabled);
   // phrase player
   let phrase: VoicePhrase | null = null,
     phrasePos = 0,
@@ -1294,6 +1326,8 @@ function createVoice(
     macOn = fed(DI.mWave) || fed(DI.mTimbre) || fed(DI.mShape);
     waveOn[0] = fed(DI.wave1);
     waveOn[1] = fed(DI.wave2);
+    lfoShapeOn = fed(DI.lfoShape);
+    lfo2ShapeOn = fed(DI.lfo2Shape);
     macWaveOn = waveOn[0] || waveOn[1];
     env2RateOn = fed(DI.env2Rate);
     env1DecOn = fed(DI.env1DecRate);
@@ -1320,7 +1354,7 @@ function createVoice(
     const wasUtil = utilOn;
     utilOn =
       dualPart ||
-      !!(p.easel || p.moog || p.solar || p.subharm || p.dfam || p.labyrinth) ||
+      !!(p.easel || p.moog || p.solar || p.subharm || p.dfam || p.labyrinth || p.proton) ||
       UTILITY_SIGNALS.some((n) => reads(SI[n]));
     // read again after a time unread: they start from rest, as on a new voice, not from where they stopped
     if (utilOn && !wasUtil) {
@@ -1346,6 +1380,8 @@ function createVoice(
     else dfam.off();
     if (p.labyrinth) lab.set(p.labyrinth, !!p.follow);
     else lab.off();
+    if (p.proton) ptn.set(p.proton);
+    else ptn.off();
     nOsc = Math.min(4, p.osc.length);
     for (let i = 0; i < 4; i++) {
       const o = osc[i];
@@ -1442,6 +1478,8 @@ function createVoice(
       // `waveScan` (Neutron SHAPE): a crossfade needs two shapes; the wave dest redraws it per sample (see the render)
       o.scan = q.waveScan && q.waveScan.shapes.length > 1 ? q.waveScan.shapes : null;
       o.scanPos = q.waveScan ? q.waveScan.pos : 0;
+      o.scanStep = !!(q.waveScan && q.waveScan.step);
+      o.scanGain = q.waveScan && q.waveScan.gain != null ? q.waveScan.gain : 1;
       o.semiT = q.semi || 0;
       o.kbd = q.kbd !== false;
       o.fixed = q.fixedNote == null ? 60 : q.fixedNote;
@@ -1700,6 +1738,7 @@ function createVoice(
     solar.panic();
     dfam.panic();
     lab.panic();
+    ptn.panic();
     keyStrike = false;
     phraseHeld.clear();
     slotKey.fill(-1);
@@ -2660,7 +2699,7 @@ function createVoice(
     const velpC = p.pulse ? expCoef(Math.max(p.pulse.time, 0.001)) : 0;
     const ke = p.keyEnds || null;
     const lm: LfoMix = p.lfo.mix || {};
-    const lTri = lm.tri || 0,
+    let lTri = lm.tri || 0,
       lSaw = lm.saw || 0,
       lRsaw = lm.rsaw || 0,
       lSq = lm.sq || 0,
@@ -2711,10 +2750,14 @@ function createVoice(
       vibDepth = p.lfo.vibDepth == null ? 1 : p.lfo.vibDepth;
     // `vibSrc` (the OSCar's INTRO): the vibrato carries that signal instead of the sine; an unknown name, nothing
     const vibSrcIdx = vibSrcIndex(p);
+    // `scan` with something at `lfoShape` / `lfo2Shape`: that LFO's mix is redrawn every sample
+    const lfoScanOn = lfoShapeOn && !!p.lfo.scan,
+      lfo2ScanOn = lfo2ShapeOn && !!(p.lfo2 && p.lfo2.scan);
     // a dual module's signals may be read by the other module's cables, which this one cannot see (see `utilOn`)
     const lfoSineOn =
       dualPart ||
       lSine !== 0 ||
+      lfoScanOn ||
       sigRead[SI.lfoSine] === 1 ||
       (sigRead[SI.vib] === 1 && vibSrcIdx === -1);
     const trigSrc = p.trig.src || null;
@@ -2779,7 +2822,7 @@ function createVoice(
     const shgC1 = lShOn ? expCoef(0.3 / Math.max(upLfo ? up!.lfoHz : p.lfo.rate, 0.01)) : 0;
     const lDly = p.lfo.delay || 0;
     const L2 = p.lfo2 || null;
-    const m2: LfoMix | null = L2 ? L2.mix || {} : null;
+    const m2: LfoMix | null = L2 ? (lfo2ScanOn ? lfo2W : L2.mix || {}) : null;
     const l2Sh = L2 ? (m2!.sh || 0) !== 0 || (m2!.shg || 0) !== 0 : false;
     const shgC2 = l2Sh ? expCoef(0.3 / Math.max(L2!.rate, 0.01)) : 0;
     const l2Dly = L2 ? L2.delay || 0 : 0;
@@ -2932,10 +2975,9 @@ function createVoice(
       let lfoFired = false;
       const trig = ev(DI.lfoTrig);
       const oneShot = !!p.lfo.oneShot && !lCom;
-      if (
-        !lCom &&
-        ((trig > 0.5 && lfoTrigPrev <= 0.5) || (retrigFlag && (p.lfo.keySync || oneShot)))
-      ) {
+      // the PROTON's LFO RETRIG restarts on every key, legato or not, where the envelopes may not
+      const lfoKey = retrigFlag || (keyStrike && !!p.proton);
+      if (!lCom && ((trig > 0.5 && lfoTrigPrev <= 0.5) || (lfoKey && (p.lfo.keySync || oneShot)))) {
         lfoPhase = 0;
         lfoFired = oneShot;
         // a one-shot never wraps, so its sample and hold takes its new value as it restarts
@@ -2970,6 +3012,14 @@ function createVoice(
       const triV = lfoPhase < 0.5 ? 4 * lfoPhase - 1 : 3 - 4 * lfoPhase;
       const sqV = lfoPhase < 0.5 ? 1 : -1;
       const sawV = 2 * lfoPhase - 1;
+      if (lfoScanOn) {
+        scanLfo(lfoW, p.lfo.scan!, ev(DI.lfoShape));
+        lSine = lfoW.sine;
+        lTri = lfoW.tri;
+        lSaw = lfoW.saw;
+        lSq = lfoW.sq;
+        lRsaw = lfoW.rsaw;
+      }
       // the sine only where something hears it: the LFO's own mix, signal `lfoSine`, or the vibrato (t-392)
       const sineV = lfoSineOn ? Math.sin(TWO_PI * lfoPhase) : 0;
       let lfoV = triV * lTri + sawV * lSaw - sawV * lRsaw + sqV * lSq + sineV * lSine;
@@ -2992,7 +3042,11 @@ function createVoice(
       S[SI.lfo] = lfoV;
       S[SI.lfoUni] = (lfoV + 1) * 0.5;
       if (L2) {
-        if (retrigFlag && L2.keySync && !l2Com) lfo2.phase = 0;
+        const trig2 = ev(DI.lfo2Trig);
+        if (!l2Com && ((lfoKey && L2.keySync) || (trig2 > 0.5 && lfo2TrigPrev <= 0.5)))
+          lfo2.phase = 0;
+        lfo2TrigPrev = trig2;
+        if (lfo2ScanOn) scanLfo(lfo2W, L2.scan!, ev(DI.lfo2Shape));
         // dest `lfo2Rate`, in octaves (Sub 37 MOD 1 DEST LFO RATE)
         const l2Oct = ev(DI.lfo2Rate);
         lfo2HzNow = Math.min(l2Oct ? L2.rate * Math.exp(l2Oct * Math.LN2) : L2.rate, sr * 0.4);
@@ -3220,6 +3274,8 @@ function createVoice(
         }
         // the DFAM's clock, sequencer and envelopes come first, so the oscillators hear this sample's step
         if (p.dfam) dfam.step(struck, vel);
+        // the PROTON's ASRs and CV MIX likewise
+        if (p.proton) ptn.control(struck);
         // ── oscillators ──
         const pmAll = ev(DI.pitchAll);
         if (dAmt > 0) {
@@ -3362,10 +3418,12 @@ function createVoice(
               last = sh.length - 1;
             let at = o.scanPos + ev(DI.wave1 + k);
             at = at < 0 ? 0 : at > last ? last : at;
+            // `step` (the PROTON's SHAPE as it leaves the factory): one shape at a time, the nearest
+            if (o.scanStep) at = Math.round(at);
             const i = at >= last ? last - 1 : Math.floor(at);
             for (let s = 0; s <= last; s++) o[sh[s]] = 0;
-            o[sh[i]] = i + 1 - at;
-            o[sh[i + 1]] = at - i;
+            o[sh[i]] = (i + 1 - at) * o.scanGain;
+            o[sh[i + 1]] = (at - i) * o.scanGain;
           }
           if (outs || o.saw || o.rsaw || o.shark || o.tmod || o.ssaw || o.fbk || o.sfold)
             saw = 2 * ph - 1 - blep(ph, dt);
@@ -3420,7 +3478,7 @@ function createVoice(
                     blep(fr(ph - 0.5 - a), dt))) *
               o.notch;
           }
-          if (o.sub || o.subL || (subOut && k === 1)) {
+          if (o.sub || o.subL || p.proton || (subOut && k === 1)) {
             // `mix.sub`: a square an octave down, from a flip-flop that changes state each time this oscillator's cycle restarts
             const sp = (o.subSt ? 0.5 : 0) + ph * 0.5,
               sd = dt * 0.5;
@@ -3430,6 +3488,7 @@ function createVoice(
             if (o.sub) y += sq * o.sub;
             if (o.subL) mixSum += sq * o.subL;
             if (k === 1) S[SI.sub] = sq;
+            if (p.proton && k < 2) S[k ? SI.ptnSub2 : SI.ptnSub1] = sq;
           }
           if (o.ssaw || o.fbk || o.tfold || o.fnoise || o.ovt || o.sfold)
             y += jpWaves(
@@ -3509,6 +3568,14 @@ function createVoice(
         if (am > overloadPeak) overloadPeak = am;
 
         const kbdOct = (note - 60) / 12;
+
+        // the PROTON's folder, filters and VCAs take the place of everything from here to the reverb
+        if (p.proton) {
+          ptn.voice(kbdOct);
+          fcNow = ptn.cutoff();
+          vcaGain = ptn.gain();
+          break core;
+        }
 
         // ── optional high-pass stage, in series before the main filter ──
         let fin = ev(DI.vcfIn);
@@ -4025,6 +4092,7 @@ function createVoice(
         !(P.subharm && subharm.running()) &&
         // nor does the DFAM's, and its own envelopes ring on after the keys
         !(P.dfam && dfam.busy()) &&
+        !(P.proton && (P.proton.bias[0] > 0 || ptn.busy())) &&
         env[vcaEnvIdx()].stage === 0 &&
         !(perNote() && slotEnv.some((e) => e.stage !== 0)) &&
         vcaGain < 1e-6);
@@ -4329,7 +4397,7 @@ function createSynthCore(sr: number, onEvent: SynthEventHandler | null): Synth {
     !(q.cables && q.cables.length) &&
     !q.normals &&
     !q.outAmps &&
-    !(q.easel || q.moog || q.solar || q.subharm || q.dfam || q.labyrinth) &&
+    !(q.easel || q.moog || q.solar || q.subharm || q.dfam || q.labyrinth || q.proton) &&
     !(q.routes || []).some((r) => POST_VCA_DESTS.has(r.dst));
   /** Which settings voice `i` plays: 0 the top level, 1 the layer, 2 the third layer. */
   const stackIndex = (i: number): number =>

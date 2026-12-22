@@ -1744,7 +1744,14 @@ export interface OscParams {
    * crossfade is redrawn there every sample. With nothing routed to either wave destination it is not read: `mix`
    * plays as given, so it should be the crossfade at `pos`. Other waves in `mix` are left as they are.
    */
-  waveScan?: { shapes: ScanShape[]; pos: number };
+  waveScan?: {
+    shapes: ScanShape[];
+    pos: number;
+    /** One shape at a time, the nearest, with no blend (the PROTON's SHAPE as it leaves the factory). */
+    step?: boolean;
+    /** The level the crossfade is redrawn at (default 1): the share of `mix` that is not the sub-oscillator's. */
+    gain?: number;
+  };
   /**
    * The pulse goes silent when its width reaches either end, as modulation deeper than the cycle takes it (the
    * PERfourMER's LFO INT); without it the width stops at 3 and 97 %.
@@ -2090,6 +2097,15 @@ export interface LfoMix {
   shg?: number;
 }
 
+/** An LFO's `mix` as a position along its shapes, so dest `lfoShape` / `lfo2Shape` can move it (the PROTON). */
+export interface LfoScan {
+  shapes: ('tri' | 'saw' | 'rsaw' | 'sq' | 'sine')[];
+  /** 0 is the first shape, 1 the second, and so on; halfway between two is an equal blend. */
+  pos: number;
+  /** One shape at a time, the nearest, with no blend. */
+  step?: boolean;
+}
+
 export interface LfoParams {
   /** Hz. */
   rate: number;
@@ -2120,6 +2136,8 @@ export interface LfoParams {
    * triangle or square at its top, a saw at its middle, a sine back at zero. Not with `common`.
    */
   oneShot?: boolean;
+  /** Read only while something reaches dest `lfoShape`; `mix` holds the same shape for when nothing does. */
+  scan?: LfoScan;
 }
 
 /** A second LFO: signals `lfo2` and `lfo2Uni`. The same shape is the third LFO, `lfo3`. */
@@ -2130,6 +2148,8 @@ export interface Lfo2Params {
   delay?: number;
   /** Poly only: every voice follows one phase and one sample and hold, as {@link LfoParams.common}. */
   common?: boolean;
+  /** As {@link LfoParams.scan}, for dest `lfo2Shape`. LFO 2 only: `lfo3` ignores it. */
+  scan?: LfoScan;
 }
 
 export interface GlideParams {
@@ -2881,6 +2901,70 @@ export interface LabyrinthSeq {
   range: number;
 }
 
+/** One of the PROTON's 12 dB filters. */
+export interface ProtonVcf {
+  mode: 'lp' | 'bp' | 'hp';
+  /** Hz. */
+  cutoff: number;
+  /** 0..1; self-oscillates from about 1. */
+  res: number;
+  /** MOD DEPTH, in octaves, of whatever reaches its FREQ input. */
+  mod: number;
+  /** ENV DEPTH, in octaves, of Envelope 1. */
+  env: number;
+  /** SOFT: a softer resonance. */
+  soft: boolean;
+  /** KEY: the cutoff follows the keyboard. */
+  key: boolean;
+}
+
+/** One of the PROTON's ASR envelopes. Every switch combines with every other. */
+export interface ProtonAsr {
+  /** Seconds. */
+  a: number;
+  r: number;
+  loop: boolean;
+  /** Repeats while the gate is high, every other cycle backwards. */
+  bounce: boolean;
+  /** Holds at the top while the gate is high; LOOP and BOUNCE then do nothing. */
+  sustain: boolean;
+  /** The output falls below zero in place of rising above it. */
+  invert: boolean;
+  /** The cycle runs backwards: up over the release's time and curve, down over the attack's. */
+  reverse: boolean;
+  /** A new gate starts the cycle again; without it, the cycle under way runs to its end first. */
+  retrig: boolean;
+}
+
+/**
+ * The Behringer PROTON's wavefolder, two filters, two VCAs and two ASRs, after the fixed voice's oscillators (see
+ * `audio/proton-core.ts`). Every depth is a share of its knob.
+ */
+export interface ProtonParams {
+  fold: {
+    /** `am` scales by FOLDS alone; `half` and `full` fold; `bypass` passes the oscillator mix. */
+    mode: 'am' | 'half' | 'full' | 'bypass';
+    /** 0..1; silent at 0 but in `bypass`. */
+    folds: number;
+    /** −1..1. */
+    sym: number;
+  };
+  vcf: [ProtonVcf, ProtonVcf];
+  /** VCF 2 takes VCF 1's modulation source: 1 as it is, −1 inverted, 0 its own. */
+  link: 0 | 1 | -1;
+  /** 0 is VCF 1 alone, 1 VCF 2 alone. */
+  mix: number;
+  /** 0..1, straight into both filters. */
+  noise: number;
+  /** 0..1: the external input, straight into both filters. */
+  ext: number;
+  /** 0..1 each: opens a VCA and shuts its control out. */
+  bias: [number, number];
+  asr: [ProtonAsr, ProtonAsr];
+  /** 0 is CV MIX 1 alone, 1 CV MIX 2 alone. */
+  cvMix: number;
+}
+
 /**
  * The Moog Labyrinth's whole sound path, run in place of the fixed voice (see `audio/labyrinth-core.ts`): a sine VCO
  * and a triangle MOD VCO with thru-zero FM and a ring modulator, a mixer with noise, a wavefolder (VCW) and a 2-pole
@@ -3140,6 +3224,11 @@ export interface EngineParams {
   dfam?: DfamParams;
   /** The Labyrinth's sound path and generative sequencers, in place of the fixed voice (see `audio/labyrinth-core.ts`). */
   labyrinth?: LabyrinthParams;
+  /**
+   * The PROTON's wavefolder, filters, VCAs and ASRs, after the fixed voice's oscillators and in place of its mixer,
+   * filter, overdrive and VCA (see `audio/proton-core.ts`).
+   */
+  proton?: ProtonParams;
   /**
    * The synth's own sequencer runs only on the clock of whatever plays its riff or a pattern (the `clock` messages the
    * riff and pattern players send), and stands still otherwise: the app's transport is its master clock
