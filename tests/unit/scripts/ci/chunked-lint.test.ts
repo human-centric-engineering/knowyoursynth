@@ -31,6 +31,8 @@ import { describe, it, expect, vi } from 'vitest';
 // `npm run lint:ci` in a fresh checkout, before anything is compiled. TS
 // resolves it via allowJs, so the named imports below are inferred, not `any`.
 import {
+  nestedProjectRoots,
+  planChunks,
   chunk,
   parseChunks,
   lintTargets,
@@ -165,6 +167,40 @@ describe('chunk', () => {
     // nothing, silently.
     expect(chunk(['a/1.ts'], 0).flat()).toEqual(['a/1.ts']);
     expect(chunk(['a/1.ts'], -3).flat()).toEqual(['a/1.ts']);
+  });
+});
+
+describe('planChunks', () => {
+  it('gives each nested TypeScript project a chunk of its own, beside the asked-for count', () => {
+    const plan = planChunks(['a/1.ts', 'b/1.ts', 'b/sub/2.ts', 'b/sub/deep/3.ts'], 2, [
+      'b/sub',
+      'b/sub/deep',
+    ]);
+
+    expect(plan).toEqual([['a/1.ts'], ['b/1.ts'], ['b/sub/2.ts'], ['b/sub/deep/3.ts']]);
+  });
+
+  it('matches a whole directory name, not a prefix of one', () => {
+    expect(planChunks(['b/sub.ts', 'b/subway/1.ts'], 1, ['b/sub'])).toEqual([
+      ['b/sub.ts', 'b/subway/1.ts'],
+    ]);
+  });
+
+  it('is plain chunking when there is no nested project', () => {
+    const tree = ['a/1.ts', 'a/2.ts', 'b/1.ts'];
+    expect(planChunks(tree, 2, [])).toEqual(chunk(tree, 2));
+  });
+});
+
+describe('nestedProjectRoots', () => {
+  it('lists the directories with a tsconfig.json, leaving out the root one', () => {
+    expect(nestedProjectRoots(() => 'x/y/tsconfig.json\0tsconfig.json\0a/tsconfig.json\0')).toEqual(
+      ['a', 'x/y']
+    );
+  });
+
+  it('finds the sound scripts, the project that ran lint out of memory', () => {
+    expect(nestedProjectRoots()).toContain('scripts/app/sounds');
   });
 });
 
@@ -392,7 +428,7 @@ describe('lintTargets against the real tree', () => {
     // same property on the actual shape of this repo, which is where an adaptive
     // deepening bug would show up and a synthetic tree might not.
     const targets = await lintTargets();
-    const flat = chunk(targets, 4).flat();
+    const flat = planChunks(targets, 4, nestedProjectRoots()).flat();
 
     expect(flat).toHaveLength(targets.length);
     expect([...flat].sort()).toEqual([...targets].sort());

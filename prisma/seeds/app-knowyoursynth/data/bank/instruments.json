@@ -1004,6 +1004,16 @@
       "source": "https://www.roland.com/us/company/press_releases/2017/ROLAND-INTRODUCES-SE-02-ANALOG-SYNTHESIZER/"
     },
     {
+      "id": "vermona-mono-lancet-15",
+      "name": "Vermona Mono Lancet '15",
+      "maker": "Vermona",
+      "year": "2016",
+      "kind": "module",
+      "app": ["mono-lancet-15"],
+      "text": "The 2015 version of the Mono Lancet desktop analogue monosynth: two VCOs, a 24dB low-pass filter, one ADSR and an LFO that now has six waves, with a DC adapter and USB for firmware updates.",
+      "source": "https://www.vermona.com/en/news/detail/succession-mono-lancet-15/"
+    },
+    {
       "id": "arturia-microfreak",
       "name": "Arturia MicroFreak",
       "maker": "Arturia",

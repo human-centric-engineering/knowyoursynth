@@ -2146,6 +2146,7 @@ const KNOB_GEOM: Record<KnobStyle, KnobGeom> = {
   solar: { body: 1.08, tick: 1.36, num: 1.7 },
   'solar-eye': { body: 1.0, tick: 1.1, num: 1.3 },
   polivoks: { body: 1.0, tick: 1.2, num: 1.6 },
+  vermona: { body: 1.04, tick: 1.16, num: 1.55 },
 };
 
 /** How far from a knob's centre a pointer on its rim sits: the lesson's ghost, and the live pointer (t-154). */
@@ -2230,6 +2231,19 @@ function KnobScale({ c, ctx, g }: { c: KnobControl; ctx: PanelCtx; g: KnobGeom }
   });
   return <g>{out}</g>;
 }
+
+/** The Vermona knob's scalloped top at radius 100: eight points with a hollow between each, one on the pointer. */
+const VERMONA_TOP = (() => {
+  const at = (r: number, a: number) =>
+    polar(0, 0, r, a)
+      .map((n) => Math.round(n * 10) / 10)
+      .join(' ');
+  const arcs = Array.from(
+    { length: 8 },
+    (_, i) => `Q${at(76, i * 45 + 22.5)} ${at(96, (i + 1) * 45)}`
+  );
+  return `M${at(96, 0)} ${arcs.join(' ')} Z`;
+})();
 
 function KnobBody({ c, angle, ctx }: { c: KnobControl; angle: number; ctx: PanelCtx }) {
   const r = c.r;
@@ -2419,6 +2433,39 @@ function KnobBody({ c, angle, ctx }: { c: KnobControl; angle: number; ctx: Panel
           />
           <rect x={-r * 0.12} y={-r * 1.02} width={r * 0.24} height={r * 0.24} fill="#f2efe4" />
         </g>
+      </g>
+    );
+  }
+  if (st === 'vermona') {
+    // Vermona: a smooth round skirt under a scalloped top, all in one colour (`cap`), with a line for the pointer in
+    // whichever of black and white shows on it.
+    const cap = c.cap || '#efe6d8';
+    const dark = (luminance(cap) ?? 1) < 0.3;
+    return (
+      <g transform={`translate(${c.x} ${c.y})`}>
+        <circle r={r * 1.04} fill="#000" opacity="0.4" transform="translate(3 6)" />
+        <circle r={r * 1.02} fill={cap} stroke={dark ? '#000' : '#a89f90'} strokeWidth="1.2" />
+        <circle r={r * 1.02} fill="url(#kysSheen)" opacity={dark ? 0.12 : 0.4} />
+        <g transform={`rotate(${angle})`}>
+          <path
+            d={VERMONA_TOP}
+            transform={`scale(${r / 100})`}
+            fill={cap}
+            stroke={dark ? '#4a4b4f' : '#b9b0a0'}
+            strokeWidth="2.6"
+            strokeLinejoin="round"
+          />
+          <line
+            x1="0"
+            y1={-r * 0.46}
+            x2="0"
+            y2={-r * 0.86}
+            stroke={dark ? '#f6f6f2' : '#1b1b1b'}
+            strokeWidth={r * 0.09}
+            strokeLinecap="round"
+          />
+        </g>
+        <circle r={r * 0.6} fill="url(#kysSheen)" opacity={dark ? 0.1 : 0.3} />
       </g>
     );
   }

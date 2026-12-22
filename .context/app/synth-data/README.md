@@ -21,7 +21,7 @@ python3 validate_synth.py --schema synth-blueprint.schema.json */*.synth.json
 
 Without `jsonschema` installed it runs the referential checks only.
 
-## In the app (60)
+## In the app (61)
 
 | Folder                                                     | Synth                                                                                                                                                            | Spec schema |
 | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
@@ -57,6 +57,7 @@ Without `jsonschema` installed it runs the referential checks only.
 | [`minimoog-model-d`](./minimoog-model-d/README.md)         | Moog Minimoog Model D (reissue)                                                                                                                                  | 0.13.0      |
 | [`model-15`](./model-15/README.md)                         | Behringer MODEL 15 Analog Semi-Modular Synthesizer                                                                                                               | 0.10.0      |
 | [`model-d`](./model-d/README.md)                           | Behringer MODEL D                                                                                                                                                | 0.1.0       |
+| [`mono-lancet-15`](./mono-lancet-15/README.md)             | Vermona Mono Lancet '15                                                                                                                                          | 0.13.0      |
 | [`motor-synth-mkii`](./motor-synth-mkii/README.md)         | Gamechanger Audio MOTOR Synth MKII                                                                                                                               | 0.13.0      |
 | [`ms-5`](./ms-5/README.md)                                 | Behringer MS-5                                                                                                                                                   | 0.13.0      |
 | [`neutron`](./neutron/README.md)                           | Behringer NEUTRON                                                                                                                                                | 0.2.0       |

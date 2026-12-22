@@ -1,0 +1,66 @@
+{
+  "synth": "mono-lancet-15",
+  "unusual": [
+    {
+      "target": "vca.mode",
+      "text": "The gate symbol in the middle of MODE is a second, fixed envelope: on with the key, off without it, like an organ. It takes the loudness over, so the one ADSR is free to shape only the filter or the pitch. ON leaves the amplifier open, and the synth drones with no key held."
+    },
+    {
+      "target": "vco.eg_int",
+      "text": "EG INT is bipolar, with a click at the centre for off: right bends both oscillators up at the start of a note, left bends them down. Many small monosynths have no envelope to pitch at all."
+    },
+    {
+      "target": "vcf.eg_int",
+      "text": "The filter’s EG INT goes both ways too. Left of centre the envelope closes the filter instead of opening it, so notes start dark and brighten."
+    },
+    {
+      "target": "mix.mix",
+      "text": "One MIX knob in place of two level knobs. At the centre both oscillators are full; towards either end one fades out. There is no way to turn both down, so VOLUME is the only level control."
+    },
+    {
+      "target": "vco2.wave",
+      "text": "There is no noise knob: white noise is one of VCO 2’s waves and takes the oscillator’s place. With MIX fully right it is noise alone."
+    },
+    {
+      "target": "vco1.oct",
+      "text": "The two OCT switches cover different octaves: VCO 1 goes down to 32′ and VCO 2 up to 4′. Set the same, they meet at 16′ or 8′."
+    },
+    {
+      "target": "vcf.resonance",
+      "text": "Past about 3 o’clock the filter whistles a sine wave of its own. With TRACK at 100 it plays in tune over about two and a half octaves, a third oscillator of sorts."
+    },
+    {
+      "target": "vco1.wave",
+      "text": "No knob sets the square’s pulse width. The mod wheel (MIDI CC 1) does it, for both oscillators at once, or the optional Modular Dock."
+    },
+    {
+      "target": "glide.time",
+      "text": "GLIDE works on every note, however you play. Auto-Glide, only between notes held together, is switched on by a MIDI message (CC 89) and stays on until it is changed back."
+    },
+    {
+      "target": "lfo.speed",
+      "text": "The LFO reaches 90 cycles a second in the guide, high enough to be heard as a tone when it moves the pitch or the cutoff. It cannot sync to MIDI clock."
+    },
+    {
+      "target": "test.trig",
+      "text": "TRIG and SEQ play test notes and four short sequences from the synth itself, so you can work on a sound with nothing plugged into MIDI IN. Here TRIG starts and stops the sequencer under the panel."
+    }
+  ],
+  "limits": {
+    "intro": "Every knob and switch that shapes the sound is modelled: both oscillators, MIX, DETUNE, GLIDE and TUNE, the filter with its two modulation knobs and TRACK, the three amplifier modes, the envelope and the six-wave LFO. The mod wheel narrows the squares, and the pitch wheel bends five semitones either way.",
+    "items": [
+      {
+        "title": "What is not modelled",
+        "text": "The Modular Dock, the optional Eurorack module that plugs into the back: its pitch, gate and audio sockets, its pulse-width knobs and its VCOS OFF switch are not drawn. The seven functions switched over MIDI (CC 84 to 90) stay at their factory settings, so velocity does nothing, glide is always on and every note restarts the envelope; aftertouch, which opens the filter on the hardware, is not heard. SEQ and the built-in test notes and sequences: the guide does not say what they play. MIDI channel set-up, MIDI THRU, USB and the power switch."
+      },
+      {
+        "title": "Where the app differs",
+        "text": "The hardware’s oscillators need 5 to 10 minutes to warm up and settle; the app’s are in tune at once. DETUNE stops at exactly seven semitones, where the guide says at least seven. The mod wheel sweeps the pulse width smoothly, where the hardware’s steps can be heard on a slow sweep."
+      },
+      {
+        "title": "Ranges that are the app’s own",
+        "text": "The panel’s scales have no numbers, so the app counts 0 to 10, or −5 to 5 on the knobs with a centre. The LFO’s 0.04 to 90 Hz, TUNE’s semitone and the five-semitone bend are the guide’s; Vermona’s product page gives about 0.05 to 250 Hz, a whole note and about four notes. The guide gives no figures for the envelope times (here 2 ms to 10 s), glide (up to 5 s), the cutoff (20 Hz to 20 kHz), or how far the LFO, the envelope and the mod wheel reach, so those are reasoned."
+      }
+    ]
+  }
+}

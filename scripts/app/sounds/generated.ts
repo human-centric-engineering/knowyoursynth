@@ -62,6 +62,7 @@ export const GENERATED: Record<string, () => Promise<SpecModule>> = {
   'd-mini': () => import('@/scripts/app/sounds/d-mini/sounds'),
   'model-15': () => import('@/scripts/app/sounds/model-15/sounds'),
   'model-d': () => import('@/scripts/app/sounds/model-d/sounds'),
+  'mono-lancet-15': () => import('@/scripts/app/sounds/mono-lancet-15/sounds'),
   'motor-synth-mkii': () => import('@/scripts/app/sounds/motor-synth-mkii/sounds'),
   'ms-5': () => import('@/scripts/app/sounds/ms-5/sounds'),
   neutron: () => import('@/scripts/app/sounds/neutron/sounds'),

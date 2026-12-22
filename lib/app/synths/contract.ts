@@ -554,7 +554,7 @@ export interface BoolValue {
 
 export type ControlKind = 'cont' | 'enum' | 'bool';
 
-/** Knob skirts and caps, one or more per maker. `vcs3` takes its cap colour from `cap`; `vcs3-dial` is a slow-motion dial; `e7` is white all over; `solar` is a black skirt under a big cap coloured by `cap`; `polivoks` is a black knurled knob with a grip bar and a white rim marker. */
+/** Knob skirts and caps, one or more per maker. `vcs3` takes its cap colour from `cap`; `vcs3-dial` is a slow-motion dial; `e7` is white all over; `solar` is a black skirt under a big cap coloured by `cap`; `polivoks` is a black knurled knob with a grip bar and a white rim marker; `vermona` is a scalloped knob all in one colour, `cap` (cream when absent), with a line on it in black or white, whichever shows. */
 export type KnobStyle =
   | 'd-silver'
   | 'd-chicken'
@@ -570,7 +570,8 @@ export type KnobStyle =
   | 'e7'
   | 'solar'
   | 'solar-eye'
-  | 'polivoks';
+  | 'polivoks'
+  | 'vermona';
 
 /**
  * Printing round a knob. `nums` are panel values printed at their true angle;
@@ -597,7 +598,7 @@ export type KnobControl = ControlCommon & {
   scale?: KnobScale;
   /** `false` leaves this knob out of `theme.knobRing` (e.g. one with its own printed arc). */
   ring?: boolean;
-  /** Cap colour for `vcs3` and `solar` knobs. */
+  /** Cap colour for `vcs3` and `solar` knobs, and the whole knob's for `vermona`. */
   cap?: string;
   /** `solar-eye`: the voice (0-based) whose light the meters report as `eyes[eye]`, so the dome glows with it. */
   eye?: number;
