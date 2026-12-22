@@ -816,6 +816,8 @@ export interface JackHearContext {
   replaced: boolean;
   shared: boolean;
   same: boolean;
+  /** The cable runs from one voice or channel to another (`Jack.part`). */
+  crossed?: boolean;
   plural: boolean;
   uni: boolean;
   /** The source reaches this input through the slew limiter (its slewed copy, not the difference from it). */
@@ -889,6 +891,12 @@ export interface OutputJack extends JackCommon {
   signal: EngineSignal | null;
   /** Scales what the jack sends wherever it is patched (the VCS3's numbered LEVEL knobs are row gains). */
   gain?: number | ((v: ControlValues) => number);
+  /**
+   * A plain-English reason the jack carries nothing with the panel as it is, naming the control to move; `null` when it
+   * does. The engine is already silent there (its level is down before the jack): this tells the explanation and the
+   * signal map so.
+   */
+  silent?: (v: ControlValues) => string | null;
 }
 
 export type Jack = InputJack | OutputJack;
@@ -1080,6 +1088,8 @@ export type LedColor = 'red' | 'amber' | 'blue' | 'green' | 'white' | 'yellow';
  *   (the Subharmonicon's Sequencer 2).
  * - `{ lab, bit }` one of the Labyrinth's bit lamps: sequencer `lab` (0 SEQ1, 1 SEQ2), bit `bit` (0-based). It lights
  *   green under a play head and red on an on bit, whatever the led's `color` (`LabyrinthMeters`).
+ * - `{ chan, on }` a lamp of one channel (0-based) of a `channels` synth: `'gate'` while its note is held, `'env1'` as
+ *   bright as its Envelope 1, `'lfo'` on its LFO's high half.
  */
 export type LitWhen =
   | 'power'
@@ -1095,7 +1105,8 @@ export type LitWhen =
   | { osc: number }
   | { seq: number }
   | { seq2: number }
-  | { lab: number; bit: number };
+  | { lab: number; bit: number }
+  | { chan: number; on: 'gate' | 'env1' | 'lfo' };
 
 export interface LedDecor extends DecorCommon {
   t: 'led';
@@ -1543,7 +1554,23 @@ export type RoutingSymbol =
  * oscillator by its place in the engine's (`osc1` is the first), and a 900-series module by its slot.
  */
 export type RoutingMeter =
-  'gate' | 'env1' | 'env2' | 'lfo' | 'lfo2' | 'osc1' | 'osc2' | 'osc3' | 'osc4' | ModuleMeter;
+  | 'gate'
+  | 'env1'
+  | 'env2'
+  | 'lfo'
+  | 'lfo2'
+  | 'osc1'
+  | 'osc2'
+  | 'osc3'
+  | 'osc4'
+  | ChannelReading
+  | ModuleMeter;
+
+/**
+ * A later channel's own envelopes and LFO, on a `channels` synth (`ch2:env1`); there, plain `env1`, `env2` and `lfo` are
+ * the first channel's.
+ */
+export type ChannelReading = `ch${2 | 3 | 4}:${'env1' | 'env2' | 'lfo'}`;
 
 /**
  * One 900-series module's own reading, by its engine slot (1-based, as in the signal names: `vco:3` is the oscillator
@@ -1570,11 +1597,15 @@ export type RoutingWhen =
  * - `{ id, off }`, 0 at the value `off` and rising away from it (MOD MIX fully right silences source A); a switch
  *   is 0 at `off` and 1 anywhere else;
  * - `{ id, pow }`, a continuous control's amount raised to `pow`, for a knob the engine curves (MOD DEPTH squared);
+ * - `{ id, off, side }`, a continuous control on one side of `off` only, for a knob that sends to one place each way (the
+ *   PERfourMER's LFO INT: `'down'` to the pitch, `'up'` to the pulse width);
  * - `{ sum }`, the parts added (MOD DEPTH plus the mod wheel).
  * The id `@wheel` is the mod wheel. A value that is missing is 0, as `toEngine()` hears it.
  */
 export type RoutingLevel =
-  string | { id: string; off?: ControlValue; pow?: number } | { sum: RoutingLevel[] };
+  | string
+  | { id: string; off?: ControlValue; pow?: number; side?: 'up' | 'down' }
+  | { sum: RoutingLevel[] };
 
 /**
  * One connection between two blocks, inside the synth. Cables are not edges: they come from the patch, and a matrix
@@ -1597,6 +1628,11 @@ export interface RoutingEdge {
    * and needs its `when` and `levels` to be heard. The jack must not be `add` (an `add` jack sums).
    */
   breaks?: string;
+  /**
+   * With `breaks`: the `when` and `levels` come before the jack, on what the cable replaces, so a cable there is heard
+   * whatever they are (the PERfourMER's VOLUME, before its INSERT).
+   */
+  ownLevels?: boolean;
 }
 
 // ─── EngineParams ────────────────────────────────────────────────────────────
@@ -1709,6 +1745,11 @@ export interface OscParams {
    * plays as given, so it should be the crossfade at `pos`. Other waves in `mix` are left as they are.
    */
   waveScan?: { shapes: ScanShape[]; pos: number };
+  /**
+   * The pulse goes silent when its width reaches either end, as modulation deeper than the cycle takes it (the
+   * PERfourMER's LFO INT); without it the width stops at 3 and 97 %.
+   */
+  pwMute?: boolean;
   /** Silent for the second half of each master cycle as well as synced (CAT SYNC MODE A). */
   syncGate?: boolean;
   /** 0..1: the triangle output leans into a ramp (VCS3). */
@@ -1929,6 +1970,11 @@ export interface NoiseParams {
   gain?: number;
   /** −1..1, dark … white … light (VCS3). */
   tilt?: number;
+  /**
+   * The noise stands in Oscillator 1's place, so the `osc1` signal carries it too (the PERfourMER's WAVE on noise, heard
+   * at VCO OUT). `level` still sets how much reaches the filter.
+   */
+  asOsc1?: boolean;
 }
 
 /** An envelope signal a filter or VCA can follow; `env1v` / `env2v` are scaled by key velocity. */
@@ -2294,7 +2340,7 @@ export interface ChainParams {
    * `'lfo'`: this channel's LFO 1 runs at its LFO 1's phase, moved on by `phase`, and its own rate does nothing.
    */
   sync?: 'osc' | 'lfo';
-  /** Cycles (0.5 is 180 degrees), with `sync: 'lfo'`. */
+  /** Cycles ahead of it (0.5 is 180 degrees; 0.75 is a quarter behind), with `sync: 'lfo'`. */
   phase?: number;
   /**
    * Linear FM of Oscillator 1 by the whole of the channel before (its VCA's output before `vca.gain`): the frequency is
@@ -2314,7 +2360,8 @@ export type ChannelVoice = Omit<
 /**
  * Up to four complete monosynths side by side (the Vermona PERfourMER), each with its own settings, in stereo. The
  * top-level params are the first channel; each one's level is its `vca.gain`, which is smoothed here, and `volume` is the
- * master. All of them run while any one sounds, so a channel at rest still syncs the next.
+ * master. All of them run while any one sounds, so a channel at rest still syncs the next. The `out` signal is the mix of
+ * all of them in mono, after their pans and the master level, on whichever channel a jack reads it.
  */
 export interface ChannelsParams {
   /** Channels 2 to 4. */

@@ -24,6 +24,7 @@
 //
 // Pure: the view reads the meters and the output's level once a frame and eases what it draws towards these targets
 // with `settle()`.
+import type { ChannelMeter } from '@/lib/app/synths/audio/dsp-core';
 import type { MoogMeters } from '@/lib/app/synths/audio/moog-core';
 import type { RoutingMeter, SynthRouting } from '@/lib/app/synths/contract';
 import type { RoutingState } from '@/lib/app/synths/lib/routing';
@@ -43,6 +44,8 @@ export interface ActivityMeters {
   osc: { v: number; hz: number; lv: number }[];
   /** The output's level, 0..1 (`levelOfRms()`). */
   out: number;
+  /** Each channel's own readings, on a synth of several channels. */
+  chans?: ChannelMeter[];
   /** A 900-series modular's reading per module, while the engine reports one. */
   moog?: MoogMeters;
 }
@@ -78,6 +81,7 @@ export interface RoutingActivity {
 const clamp = (v: number) => (Number.isFinite(v) ? Math.min(Math.max(v, 0), 1) : 0);
 
 const OSC_METERS: Partial<Record<RoutingMeter, number>> = { osc1: 0, osc2: 1, osc3: 2, osc4: 3 };
+const CHANNEL_METER = /^ch([2-4]):(env1|env2|lfo)$/;
 const MODULE_METER = /^(vco|env|amp):(\d+)$/;
 
 /** How far a wave at `hz` is drawn steady rather than as it moves: 0 at `SLOW_HZ` and below, 1 at `FAST_HZ`. */
@@ -127,9 +131,13 @@ function reading(
   const slot = MODULE_METER.exec(meter);
   if (slot) return moduleReading(slot[1], Number(slot[2]) - 1, m, audio);
   if (meter === 'gate') return [m.gate ? 1 : 0, false];
-  if (meter === 'env1' || meter === 'env2') return [clamp(m[meter]), false];
+  // With several channels the synth's own readings are whichever channel sounds; a block's are its channel's.
+  const other = CHANNEL_METER.exec(meter);
+  const own = m.chans ? m.chans[other ? Number(other[1]) - 1 : 0] : other ? undefined : m;
+  const what = other ? other[2] : meter;
+  if (what === 'env1' || what === 'env2') return own ? [clamp(own[what]), false] : null;
   // A free-running LFO is always working: steady, it glows at three quarters.
-  if (meter === 'lfo') return [wave(m.lfo, m.lfoHz, 0.75), blur(m.lfoHz) < 1];
+  if (what === 'lfo') return own ? [wave(own.lfo, own.lfoHz, 0.75), blur(own.lfoHz) < 1] : null;
   if (meter === 'lfo2') {
     const hz = m.lfo2Hz ?? 0;
     return [wave(m.lfo2 ?? 0, hz, 0.75), blur(hz) < 1];
@@ -220,6 +228,9 @@ export function steadyMeters(meters: ActivityMeters): ActivityMeters {
   return {
     ...meters,
     lfoHz: Math.max(meters.lfoHz, FAST_HZ),
+    ...(meters.chans && {
+      chans: meters.chans.map((c) => ({ ...c, lfoHz: Math.max(c.lfoHz, FAST_HZ) })),
+    }),
     ...(meters.lfo2Hz !== undefined && { lfo2Hz: Math.max(meters.lfo2Hz, FAST_HZ) }),
     osc: meters.osc.map((o) => ({ ...o, hz: fast(o.hz) })),
     ...(meters.moog && { moog: { ...meters.moog, vcoHz: meters.moog.vcoHz.map(fast) } }),

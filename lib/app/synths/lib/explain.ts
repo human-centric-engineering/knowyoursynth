@@ -103,6 +103,12 @@ for (const n of [1, 2, 3])
     SIGNAL_NAMES[`o${n}${w}`] = `the Oscillator ${n} ${WAVE_WORD[w]}`;
 const sigName = (def: SynthDef, s: string): string =>
   (def.signalNames && def.signalNames[s]) || SIGNAL_NAMES[s] || s;
+/**
+ * {@link sigName} between two voices or channels, where "the channel's output" would leave open whose: "channel 2's
+ * output" for a definition that words it so.
+ */
+const partSigName = (def: SynthDef, s: string, part: number): string =>
+  sigName(def, s).replace(/^the channel’s/, `channel ${part + 1}’s`);
 const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 export const jackName = (j: Pick<Jack, 'name' | 'label'>): string => j.name || j.label;
 
@@ -442,6 +448,8 @@ function resolve(ctx: Ctx, signal: string, seen: string[] = []): Leaf[] {
   // The trapezoid (VCS3) swings negative while its envelope is up, so it reads as an envelope turned upside down.
   if (signal === 'trap') return [{ root: 'trap', sign: -1, gain: 1, path: [signal] }];
   const u = UTIL[signal];
+  if (signal === 'osc1' && ctx.ep.noise?.asOsc1)
+    return [{ root: 'noise', sign: 1, gain: 1, path: [signal] }];
   if (!u) return [{ root: signal, sign: 1, gain: 1, path: [signal] }];
   if (seen.includes(signal))
     return [{ root: 'none', sign: 1, gain: 1, path: [signal], loop: true }];
@@ -1017,7 +1025,7 @@ function hearAudioIn(ctx: Ctx, _a: OutputJack, b: InputJack, x: JackHearContext)
     return `${cap(x.src)} still reaches ${into}, just as it does with no cable in.`;
   if (x.same)
     return `This is the connection the synth already makes inside${s >= dStage ? ' (its built-in feedback loop)' : ''}, so the sound does not change. On the hardware a cable here does the same job as the internal wiring.`;
-  if (x.kind !== 'fast' && s >= dStage) {
+  if (x.kind !== 'fast' && !x.crossed && s >= dStage) {
     return `A feedback loop: ${x.src} is taken from after ${into} and fed back into it. A little thickens and compresses the tone; more overdrives it, and with resonance up it can howl.${dest === 'extIn' ? ' The level knob for this input sets how much goes round the loop.' : ''}${lost}`;
   }
   const skipped: string[] = [];
@@ -1234,6 +1242,10 @@ export function explainCable(
   // A cable from one module of a two-module synth to the other: the source is read against its own module.
   const sctx = (a.part || 0) === (b.part || 0) ? ctx : makeCtx(def, values, all, a.part || 0);
   const leaves = combine(resolve(sctx, aSignal));
+  // From one voice or channel to another nothing goes round, whatever stage it leaves at; `out` is the mix of them all.
+  const crossed = (a.part || 0) !== (b.part || 0) && aSignal !== 'out';
+  const nameOf = (s: string, part: number | undefined): string =>
+    crossed ? partSigName(def, s, part || 0) : sigName(def, s);
   const live = leaves.filter((l) => l.root !== 'none');
   const group = GROUP[bDest] || 'util';
   const controlGroup = !['trig', 'audioIn', 'util'].includes(group);
@@ -1263,7 +1275,7 @@ export function explainCable(
     does.push(
       `A full-strength signal here moves ${unit} by as much as ${sizeText(group, jackAmt)}${typeof b.amt === 'function' ? ', with its depth knob where it is now' : ''}: up when the signal is positive, down when it is negative.`
     );
-  if (group === 'audioIn' && bDest === 'extIn')
+  if (group === 'audioIn' && bDest === 'extIn' && !ownDoes)
     does.push(
       'This is an extra audio input to the mixer. Whatever arrives is mixed in alongside the oscillators, at the level set by this input’s own level knob.'
     );
@@ -1305,8 +1317,8 @@ export function explainCable(
       src: leaf.lagOnly
         ? `the difference between ${sigName(def, leaf.root)} and its slewed copy`
         : leaf.path.includes('slew')
-          ? `the slewed copy of ${sigName(def, leaf.root)}`
-          : sigName(def, leaf.root),
+          ? `the slewed copy of ${nameOf(leaf.root, a.part)}`
+          : nameOf(leaf.root, a.part),
       live: liveSource(sctx, leaf),
       target: targetName(ctx, bDest),
       plural: bDest === 'pitchAll',
@@ -1314,11 +1326,13 @@ export function explainCable(
       slewed: !leaf.lagOnly && leaf.path.includes('slew'),
       size: sizeText(group, amount),
       depth: depthText(group, amount, leaf, sctx.ep),
-      normal: normalSig ? sigName(def, normalSig) : '',
+      normal: normalSig ? nameOf(normalSig, b.part) : '',
       // The normalled source can come back down the cable (through a summer, say): then nothing has really been replaced.
       replaced: replaced && !(normalKept && leaf.root !== normalSig),
       shared: live.length > 1,
+      crossed,
       same:
+        !crossed &&
         replaced &&
         normalSig === leaf.root &&
         leaf.sign > 0 &&
@@ -1416,6 +1430,8 @@ export function explainCable(
 
   // things that would stop you hearing it
   const warnings: string[] = [];
+  const unheard = a.silent?.(values);
+  if (unheard) warnings.push(unheard);
   [a, b].forEach((j) => {
     if (typeof j.check === 'function') {
       const w = j.check(values);
@@ -1500,7 +1516,9 @@ export function explainCable(
     );
 
   const feedback =
-    group === 'audioIn' && live.some((l) => (AUDIO_STAGE[l.root] ?? -1) >= inStage(bDest));
+    group === 'audioIn' &&
+    !crossed &&
+    live.some((l) => (AUDIO_STAGE[l.root] ?? -1) >= inStage(bDest));
   return {
     ...base,
     kind: feedback ? 'Feedback loop' : KIND_LABEL[group],

@@ -605,6 +605,9 @@ const decor: Decor[] = [
   { t: 'led', x: 310, y: 750, color: 'red' },
   { t: 'led', x: 330, y: 750, color: 'red', litWhen: { seq2: 2 } },
   { t: 'led', x: 350, y: 750, color: 'red', litWhen: { lab: 0, bit: 3 } },
+  { t: 'led', x: 370, y: 750, color: 'red', litWhen: { chan: 1, on: 'gate' } },
+  { t: 'led', x: 390, y: 750, color: 'red', litWhen: { chan: 1, on: 'env1' } },
+  { t: 'led', x: 410, y: 750, color: 'red', litWhen: { chan: 1, on: 'lfo' } },
   {
     t: 'lcd',
     x: 540,

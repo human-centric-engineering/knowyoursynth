@@ -55,6 +55,7 @@ export function createMeterReader(): (
       lfo2Hz: m.lfo2Hz ?? 0,
       osc: (m.oscV ?? []).map((v, k) => ({ v, hz: m.oscHz?.[k] ?? 0, lv: m.oscLv?.[k] ?? 0 })),
       out,
+      chans: m.chans,
       moog: m.moog,
     };
     return steady ? steadyMeters(meters) : meters;

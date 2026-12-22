@@ -292,6 +292,12 @@ function Led({ d, ctx, values }: { d: LedDecor; ctx: PanelCtx; values: ControlVa
         color = 'green';
       } else if (w.bit < lab.length[w.lab] && lab.bits[w.lab] & (1 << w.bit)) level = 1;
     }
+  } else if (w && typeof w === 'object' && 'chan' in w) {
+    // { chan, on }: one channel's own lamp (`channels` synths)
+    const c = meters.chans?.[w.chan];
+    if (c)
+      level =
+        w.on === 'gate' ? Number(c.gate) : w.on === 'lfo' ? Number(c.lfo > 0) : Math.min(1, c.env1);
   } else if (w && typeof w === 'object' && 'voice' in w)
     level = (meters.voices || 0) & (1 << w.voice) ? 1 : 0;
   else if (w && typeof w === 'object' && 'osc' in w)

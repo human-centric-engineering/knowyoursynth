@@ -70,6 +70,7 @@ describe('nativeSynthProblems', () => {
       'native synth labyrinth is not registered',
       'native synth se-02 is not registered',
       'native synth mono-lancet-15 is not registered',
+      'native synth perfourmer-mk2 is not registered',
     ]);
   });
 

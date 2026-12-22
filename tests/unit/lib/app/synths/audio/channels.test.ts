@@ -195,6 +195,17 @@ describe('the chain from one channel to the next', () => {
     expect(c).toBeLessThanOrEqual(hi);
   });
 
+  it('a phase of three quarters is a quarter of a cycle behind, not ahead', () => {
+    // 5 Hz: a quarter is 50 ms, so channel 2 moved 50 ms earlier matches channel 1
+    const r = render(
+      synth([tremolo(5), tremolo(5, { sync: 'lfo', phase: 0.75 })], { pan: [-1, 1] }),
+      { len: ms(1000), stereo: true, events: [on(0, 69)] }
+    );
+    const [l, q] = [r.out, r.right!];
+    expect(together(l.subarray(0, ms(900)), q.subarray(ms(50), ms(950)))).toBeGreaterThan(0.9);
+    expect(together(l.subarray(ms(50), ms(950)), q.subarray(0, ms(900)))).toBeLessThan(-0.9);
+  });
+
   it('FM puts sidebands round the pitch, and a modulator at volume 0 still feeds it', () => {
     // the modulator runs a fifth up, so the first sidebands sit at half and two and a half times the carrier
     const fifth = oscSine(12 * Math.log2(1.5));
@@ -458,5 +469,81 @@ describe('leaving and coming back', () => {
     expect(rms(r.out.subarray(ms(50), ms(200)))).toBeGreaterThan(0.02);
     expect(rms(r.out.subarray(ms(600), ms(800)))).toBeLessThan(1e-3);
     expect(r.events.some((e) => e.type === 'phraseEnd')).toBe(true);
+  });
+});
+
+describe('a pulse that can go silent (`pwMute`)', () => {
+  const pulse = (pw: number, pwMute: boolean) =>
+    rms(
+      steady(
+        render(
+          synth([
+            voice({ osc: [{ level: 0.5, mix: { pulse: 1 }, semi: 0, pw, pwMute }] }),
+            hidden(),
+          ]),
+          held
+        ).out
+      )
+    );
+
+  it('is silent with its width at or past either end', () => {
+    for (const pw of [-0.2, 0, 1, 1.2]) expect(pulse(pw, true), String(pw)).toBeLessThan(1e-4);
+  });
+
+  it('sounds the same as ever between them, and at the ends without the flag', () => {
+    expect(pulse(0.3, true)).toBeCloseTo(pulse(0.3, false), 10);
+    expect(pulse(0, false)).toBeGreaterThan(1e-3);
+  });
+});
+
+describe('the `out` signal, down a cable', () => {
+  // Channel 1, hard left, plays only what the cable brings it, and the cable starts at a jack read on channel 1 itself.
+  // Channel 2, hard right, is the only one that makes a sound: so what is on the left is the mix.
+  const left = (volume: number, patched = true) => {
+    const p = synth(
+      [voice({ osc: [], ext: { level: 0.5 }, vca: { envSrc: 'none', bias: 1, gain: 1 } }), voice()],
+      { pan: [-1, 1] }
+    );
+    const cables = [{ src: 'out', dst: 'extIn', amt: 1, add: true, sp: 0, dp: 0 }];
+    const r = render({ ...p, volume, cables: patched ? cables : [] }, { ...held, stereo: true });
+    return rms(steady(r.out));
+  };
+
+  it('is the whole mix, not the channel the jack is read on', () => {
+    expect(left(0.4, false)).toBeLessThan(1e-5);
+    expect(left(0.4)).toBeGreaterThan(0.003);
+  });
+
+  it('follows the master level', () => {
+    // once for the level of the outputs, and again for what the cable carries
+    expect(left(0.4) / left(0.2)).toBeGreaterThan(3);
+  });
+});
+
+describe('the mix patched back into an insert', () => {
+  it('lets go when the keys do, though the loop is louder than what goes in', () => {
+    const p = synth([voice(), voice()], { pan: [0, 0] });
+    const cables = [{ src: 'out', dst: 'delayIn', amt: 1, add: false, sp: 0, dp: 0 }];
+    // a note, a rest, then the same note: a loop stuck on a constant would squash the second one
+    const events = [on(0, 57), off(300, 57), on(1500, 57)];
+    const { out } = render({ ...p, volume: 1, cables }, { len: ms(1800), stereo: true, events });
+    const first = rms(out.subarray(ms(150), ms(290)));
+    expect(first).toBeGreaterThan(0.01);
+    expect(rms(out.subarray(ms(1650), ms(1790))) / first).toBeGreaterThan(0.8);
+  });
+});
+
+describe('noise in the oscillator’s place (`asOsc1`)', () => {
+  it('is on the `osc1` signal too, for a cable to another channel', () => {
+    const at = (asOsc1: boolean) => {
+      const p = synth([
+        hidden({ osc: [], noise: { level: 0.5, color: 'white', asOsc1 } }),
+        voice({ osc: [], ext: { level: 0.5 } }),
+      ]);
+      const cables = [{ src: 'osc1', dst: 'extIn', amt: 1, add: true, sp: 0, dp: 1 }];
+      return rms(steady(render({ ...p, cables }, held).out));
+    };
+    expect(at(false)).toBeLessThan(1e-4);
+    expect(at(true)).toBeGreaterThan(0.01);
   });
 });
