@@ -1,0 +1,353 @@
+/**
+ * Behringer PROTON definition tests (t-429): the panel → engine mapping at init and for each switch and shared button,
+ * the wiring inside, the readouts, and what the cable explanation says of the PROTON's own signals.
+ *
+ * Values are worked by hand from the spec's ranges and the definition's reasoned choices (how far the depths reach), so
+ * a slip shows up here with a name rather than as a changed golden.
+ *
+ * @see lib/app/synths/defs/proton.ts
+ */
+import { describe, expect, it } from 'vitest';
+import type { CablePair, Control, ControlValues, EngineParams } from '@/lib/app/synths/contract';
+import proton from '@/lib/app/synths/defs/proton';
+import { createSynth } from '@/lib/app/synths/audio/dsp-core';
+import { explainCable } from '@/lib/app/synths/lib/explain';
+import { cablesToEngine } from '@/lib/app/synths/lib/patch';
+
+const run = (set: ControlValues = {}): EngineParams =>
+  proton.toEngine({ ...proton.init, ...set }, { wheel: 0, patched: {} });
+const path = (set: ControlValues = {}) => {
+  const p = run(set).proton;
+  if (!p) throw new Error('no proton path');
+  return p;
+};
+const control = (id: string): Control => {
+  const c = proton.controls.find((x) => x.id === id);
+  if (!c) throw new Error(`no control ${id}`);
+  return c;
+};
+const readout = (id: string, v: number, set: ControlValues = {}): string => {
+  const c = control(id);
+  if (c.kind !== 'cont' || !c.fmt) throw new Error(`${id} has no continuous readout`);
+  return c.fmt(v, { ...proton.init, ...set });
+};
+const explain = (cables: CablePair[], set: ControlValues = {}) => {
+  const [from, to] = cables[cables.length - 1];
+  const x = explainCable(
+    proton,
+    from,
+    to,
+    { ...proton.init, ...set },
+    cables.map(([a, b]) => ({ from: a, to: b }))
+  );
+  if (!x) throw new Error('no explanation');
+  return x;
+};
+
+describe('PROTON at the init patch', () => {
+  it('plays Oscillator 1’s sawtooth alone, in tune, with no sub and no noise', () => {
+    const p = run();
+    expect(p.osc).toHaveLength(2);
+    expect(p.osc[0]).toMatchObject({ level: 1, mix: { saw: 1, sub: 0 }, semi: 0, syncTo: -1 });
+    expect(p.osc[1]).toMatchObject({ level: 0, mix: { saw: 1, sub: 0 }, semi: 0, syncTo: -1 });
+    expect(p.proton?.noise).toBe(0);
+    expect(p.proton?.ext).toBe(0);
+  });
+
+  it('passes the folder by, opens VCF 1 fully and hears it alone', () => {
+    const p = path();
+    expect(p.fold.mode).toBe('bypass');
+    expect(p.vcf[0]).toMatchObject({ mode: 'lp', res: 0, mod: 0, env: 0, soft: false, key: false });
+    expect(p.vcf[0].cutoff).toBeCloseTo(15000, 6);
+    expect(p.mix).toBe(0);
+  });
+
+  it('wires every input inside as the manual does', () => {
+    expect(run().normals).toEqual({
+      ptnWfIn: 'oscMix',
+      ptnVcf1In: 'ptnWf',
+      ptnVcf2In: 'ptnWf',
+      ptnMod1: ['lfo', 1],
+      ptnMod2: ['lfo2', 1],
+      vcaIn: 'ptnMix',
+      amp: 'env2',
+      ptnVca2In: 'vcf2',
+      ptnVca2Cv: 'env2',
+      ptnGate1: 'gate',
+      ptnGate2: 'gate',
+      att1In: 'env1',
+      att2In: ['lfo', 1],
+      ptnCvA: ['lfo', 1],
+      ptnCvB: ['lfo2', 1],
+      sum1A: 'ptnSub1',
+      sum1B: 'ptnSub2',
+      multIn: ['kbd', 0.2],
+    });
+  });
+
+  it('has the 64 jacks, 40 in and 24 out, each with an id of its own', () => {
+    expect(proton.jacks.filter((j) => j.dir === 'in')).toHaveLength(40);
+    expect(proton.jacks.filter((j) => j.dir === 'out')).toHaveLength(24);
+    expect(new Set(proton.jacks.map((j) => j.id)).size).toBe(64);
+  });
+});
+
+describe('PROTON oscillators', () => {
+  it('moves each by RANGE, and gives TUNE thirteen semitones, or five octaves on Free', () => {
+    const semi = (set: ControlValues) => run(set).osc[1].semi;
+    expect(['8', '16', '32'].map((r) => semi({ 'osc2.range': r }))).toEqual([0, -12, -24]);
+    expect(semi({ 'osc2.tune': 5 })).toBeCloseTo(13, 10);
+    expect(semi({ 'osc2.range': '16', 'osc2.tune': -5 })).toBeCloseTo(-25, 10);
+    expect(semi({ 'osc2.range': 'free', 'osc2.tune': -5 })).toBeCloseTo(-60, 10);
+    expect(readout('osc1.tune', 5, { 'osc1.range': 'free' })).toBe('+60 st');
+  });
+
+  it('fades each into its own sub, and the two into each other', () => {
+    expect(run({ 'osc1.submix': -5 }).osc[0].mix).toEqual({ saw: 0, sub: 1 });
+    expect(run({ 'osc1.shape': 'sine', 'osc1.submix': 0 }).osc[0].mix).toEqual({
+      sine: 0.5,
+      sub: 0.5,
+    });
+    expect(run({ 'osc.mix': 2.5 }).osc.map((o) => o.level)).toEqual([0.25, 0.75]);
+  });
+
+  it('switches from wave to wave, scaled by SUB MIX, when a cable moves SHAPE', () => {
+    expect(run({ 'osc2.shape': 'pulse', 'osc2.submix': 0 }).osc[1].waveScan).toEqual({
+      shapes: ['tmod', 'pulse', 'saw', 'tri', 'sine'],
+      pos: 1,
+      step: true,
+      gain: 0.5,
+    });
+  });
+
+  it('sets the pulse width from 10 to 90 %, and syncs Oscillator 2 to 1', () => {
+    expect(run({ 'osc1.width': 0 }).osc[0].pw).toBeCloseTo(0.1, 10);
+    expect(run({ 'osc1.width': 10 }).osc[0].pw).toBeCloseTo(0.9, 10);
+    expect(run({ 'osc.sync': true }).osc.map((o) => o.syncTo)).toEqual([-1, 0]);
+  });
+
+  it('with PARA lit, Oscillator 1 keeps the first key and Oscillator 2 takes the second', () => {
+    /** How loud a pitch is in the last second of a held C3 with a G4 over it. */
+    const heard = (mix: number, hz: number): number => {
+      const sr = 24000;
+      const syn = createSynth(sr, () => {});
+      const p = run({
+        'osc.para': true,
+        'osc1.shape': 'sine',
+        'osc2.shape': 'sine',
+        'osc.mix': mix,
+      });
+      const b = new Float32Array(sr * 2);
+      syn.handle({ type: 'params', p });
+      syn.handle({ type: 'noteOn', n: 48, v: 0.85 });
+      syn.process(b.subarray(0, 128), 128);
+      syn.handle({ type: 'noteOn', n: 67, v: 0.85 });
+      for (let o = 128; o + 128 <= b.length; o += 128) syn.process(b.subarray(o, o + 128), 128);
+      let c = 0;
+      let s = 0;
+      for (let i = sr; i < b.length; i++) {
+        c += b[i] * Math.cos((2 * Math.PI * hz * i) / sr);
+        s += b[i] * Math.sin((2 * Math.PI * hz * i) / sr);
+      }
+      return (2 * Math.hypot(c, s)) / sr;
+    };
+    const [C3, G4] = [130.81, 392];
+    expect(heard(-5, C3)).toBeGreaterThan(10 * heard(-5, G4));
+    expect(heard(5, G4)).toBeGreaterThan(10 * heard(5, C3));
+  });
+});
+
+describe('PROTON wavefolder and filters', () => {
+  it('sets the folder’s mode, folds and symmetry', () => {
+    const modes = ['am', 'half', 'full', 'bypass'];
+    expect(modes.map((m) => path({ 'wf.mode': m }).fold.mode)).toEqual(modes);
+    expect(path({ 'wf.folds': 2.5, 'wf.sym': -5 }).fold).toMatchObject({ folds: 0.25, sym: -1 });
+  });
+
+  it('gives each filter its own mode, cutoff and depths', () => {
+    const p = path({
+      'vcf2.mode': 'hp',
+      'vcf2.freq': 0,
+      'vcf2.reso': 10,
+      'vcf2.modDepth': 10,
+      'vcf2.envDepth': 5,
+    });
+    expect(p.vcf[1]).toMatchObject({ mode: 'hp', mod: 5, env: 4 });
+    expect(p.vcf[1].cutoff).toBeCloseTo(10, 10);
+    expect(p.vcf[1].res).toBeGreaterThan(1);
+    expect(p.vcf[0]).toMatchObject({ mode: 'lp', mod: 0, env: 0, res: 0 });
+  });
+
+  it('puts SOFT and KEY on neither filter, one or both', () => {
+    for (const [id, key] of [
+      ['vcf.soft', 'soft'],
+      ['vcf.key', 'key'],
+    ] as const)
+      expect(
+        ['off', '1', '2', 'both'].map((v) => path({ [id]: v }).vcf.map((f) => f[key]))
+      ).toEqual([
+        [false, false],
+        [true, false],
+        [false, true],
+        [true, true],
+      ]);
+  });
+
+  it('links VCF 2 to VCF 1’s modulation as it is, or upside down', () => {
+    expect(['off', 'mod', 'inverse'].map((v) => path({ 'vcf.link': v }).link)).toEqual([0, 1, -1]);
+  });
+});
+
+describe('PROTON envelopes and LFOs', () => {
+  it('runs the ADSRs over the manual’s times, and longer on slow, each by itself', () => {
+    const top = { 'env1.a': 10, 'env1.d': 10, 'env1.r': 10 };
+    expect(run(top).env1).toMatchObject({ a: 7, d: 20, r: 24 });
+    const slow = run({ ...top, 'env.fs': '1', 'env2.a': 10 });
+    expect(slow.env1.a).toBeCloseTo(42, 8);
+    expect(slow.env1.d).toBeCloseTo(116, 8);
+    expect(slow.env1.r).toBeCloseTo(120, 8);
+    expect(slow.env2.a).toBeCloseTo(7, 8);
+    expect(readout('env2.a', 10, { 'env.fs': 'both' })).toBe(
+      readout('env1.a', 10, { 'env.fs': '1' })
+    );
+  });
+
+  it('gives each ASR its own times and buttons, whatever SHIFT is on', () => {
+    const p = path({ 'asr2.a': 10, 'asr2.r': 10, 'asr2.loop': true, 'asr1.invert': true });
+    expect(p.asr[1]).toEqual({
+      a: 8,
+      r: 31,
+      loop: true,
+      bounce: false,
+      sustain: false,
+      invert: false,
+      reverse: false,
+      retrig: false,
+    });
+    expect(p.asr[0]).toMatchObject({ loop: false, invert: true });
+    expect(run({ 'lfo.shift': '2' })).toEqual(run());
+  });
+
+  it('shows one unit’s shared controls at a time', () => {
+    const shared = proton.controls.filter((c) => c.show);
+    // the big knob, 1 SHOT, SYNC and RETRIG, and the ASRs' six, for each of the two
+    expect(shared).toHaveLength(20);
+    for (const c of shared)
+      expect(c.show).toEqual({ id: 'lfo.shift', eq: /^(lfo|asr)1/.test(c.id) ? '1' : '2' });
+  });
+
+  it('scales an LFO by its DEPTH everywhere it goes, its jacks included', () => {
+    const p = run({ 'lfo1.depth': 5, 'lfo2.depth': 0 });
+    expect(p.normals).toMatchObject({
+      ptnMod1: ['lfo', 0.5],
+      att2In: ['lfo', 0.5],
+      ptnCvA: ['lfo', 0.5],
+      ptnMod2: ['lfo2', 0],
+      ptnCvB: ['lfo2', 0],
+    });
+    const v = { ...proton.init, 'lfo1.depth': 5 };
+    expect(cablesToEngine(proton, [{ from: 'j.lfoUni', to: 'j.vcf2Freq' }], v)[0].amt).toBe(0.5);
+  });
+
+  it('runs the LFOs from 0.01 to 200 Hz, restarted by the keys only with RETRIG', () => {
+    expect(run({ 'lfo2.rate': 0 }).lfo2?.rate).toBeCloseTo(0.01, 10);
+    expect(run({ 'lfo2.rate': 10 }).lfo2?.rate).toBeCloseTo(200, 8);
+    expect(run({ 'lfo1.shape': 'sq' }).lfo.mix).toEqual({ sq: 1 });
+    expect(run({ 'lfo1.retrig': true }).lfo.keySync).toBe(true);
+    expect(run({ 'lfo1.retrig': true }).lfo2?.keySync).toBe(false);
+  });
+
+  it('lets an LFO’s TRIG jack in only with 1 SHOT or RETRIG on', () => {
+    const amt = (set: ControlValues) =>
+      cablesToEngine(proton, [{ from: 'j.asr1', to: 'j.lfo2Trig' }], { ...proton.init, ...set })[0]
+        .amt;
+    expect(amt({})).toBe(0);
+    expect(amt({ 'lfo1.oneshot': true })).toBe(0);
+    expect(amt({ 'lfo2.oneshot': true })).toBe(1);
+    expect(amt({ 'lfo2.retrig': true })).toBe(1);
+  });
+
+  it('ignores the LFOs’ SYNC, which has no clock to follow', () => {
+    expect(run({ 'lfo1.sync': true, 'lfo2.sync': true })).toEqual(run());
+  });
+});
+
+describe('PROTON utilities', () => {
+  it('turns an attenuverter either way from its centre', () => {
+    expect(run({ 'att.1': -5, 'att.2': 2.5 }).att).toEqual([-1, 0.5]);
+    expect([-5, 0, 2.5].map((v) => readout('att.1', v))).toEqual(['−100%', 'centre', '+50%']);
+  });
+
+  it('sends the keyboard at a volt an octave, so ASSIGN into OSC 2 doubles its tracking', () => {
+    const [cable] = cablesToEngine(proton, [{ from: 'j.assign', to: 'j.osc2In' }], proton.init);
+    // the keyboard's own signal is 1 an octave
+    expect(cable.amt).toBeCloseTo(12, 10);
+  });
+
+  it('holds each VCA open with its own BIAS', () => {
+    expect(path({ 'vca1.bias': 5, 'vca2.bias': 10 }).bias).toEqual([0.5, 1]);
+  });
+
+  it('glides only between held notes', () => {
+    expect(run({ 'porta.time': 10 }).glide).toEqual({ time: 10, legato: true });
+    expect(run().glide.time).toBe(0);
+  });
+
+  it('tags the maker’s and the synth’s names as brand, and nothing else', () => {
+    const marks = proton.decor.filter((d) => d.brand).map((d) => (d.t === 'logo' ? d.text : d.t));
+    expect(marks).toEqual(['behringer', 'PROTON']);
+  });
+});
+
+describe('what a PROTON cable is said to do', () => {
+  it('describes an ASR by its times and what its buttons make it do', () => {
+    const carries = (set: ControlValues) => explain([['j.asr1', 'j.vca1Cv']], set).carries;
+    expect(carries({})).toContain('ASR 1 (rises in 510 ms, falls in 2.0 s, runs once)');
+    expect(carries({ 'asr1.reverse': true })).toContain('rises in 2.0 s, falls in 510 ms');
+    expect(carries({ 'asr1.loop': true })).toContain('repeats while the key is held');
+    expect(carries({ 'asr1.bounce': true })).toContain('plays backwards and forwards');
+    expect(carries({ 'asr1.loop': true, 'asr1.sustain': true })).toContain('holds while the key');
+    expect(carries({ 'asr1.invert': true })).toContain('turned upside down');
+  });
+
+  it('says an attenuverter left of centre turns its signal upside down', () => {
+    const x = explain([['j.att1', 'j.wfFolds']], { 'att.1': -2.5, 'wf.mode': 'full' });
+    expect(x.carries).toContain('turned upside down, at 50% strength');
+    expect(x.hear).toContain('goes down by as much as 50% of the knob');
+  });
+
+  it('reads LFO 2’s own rate, not LFO 1’s', () => {
+    const x = explain([['j.lfo2Bi', 'j.vcf1Freq']], { 'vcf1.modDepth': 10, 'lfo2.rate': 0 });
+    expect(x.carries).toContain('LFO 2 (sine, 0.01');
+  });
+
+  it('counts MOD DEPTH in how far a cable moves the cutoff', () => {
+    const at = (depth: number) =>
+      explain([['j.lfo2Bi', 'j.vcf1Freq']], { 'vcf1.modDepth': depth, 'vcf1.freq': 5 });
+    expect(at(5).does).toContain('as much as 2.5 octaves');
+    expect(at(10).does).toContain('as much as 5 octaves');
+    expect(at(0).warnings.join(' ')).toContain('MOD DEPTH 1 is at 0');
+  });
+
+  it('calls one filter into the other a re-route, and VCA 2 into EXT IN a loop', () => {
+    expect(explain([['j.vcf1', 'j.vcf2In']]).kind).toBe('Audio re-route');
+    expect(explain([['j.vcf2', 'j.vcf1In']]).hear).not.toContain('feedback loop');
+    expect(explain([['j.vca2', 'j.extIn']], { 'ext.level': 5 }).kind).toBe('Feedback loop');
+  });
+
+  it('names only the CV MIX inputs its knob lets through', () => {
+    const pair: CablePair[] = [
+      ['j.asr1', 'j.cvMix2'],
+      ['j.cvMix', 'j.osc2In'],
+    ];
+    expect(explain(pair, { 'cv.mix': 5 }).carries).not.toContain('LFO 1');
+    expect(explain(pair, { 'cv.mix': 0 }).carries).toContain('LFO 1');
+  });
+
+  it('fires an ASR and restarts LFO 2 by name', () => {
+    expect(explain([['j.lfo2Bi', 'j.asr1In']]).hear).toContain('ASR 1 fires on every LFO cycle');
+    expect(explain([['j.asr1', 'j.lfo2Trig']], { 'lfo2.oneshot': true }).hear).toContain(
+      'LFO 2 restarts its cycle'
+    );
+  });
+});

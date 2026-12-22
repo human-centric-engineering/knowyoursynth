@@ -94,6 +94,7 @@ const EXPORTED: {
   { id: 'se-02', sounds: 12, timeline: 6, relatives: 4, unusual: 12, limits: 3 },
   { id: 'mono-lancet-15', sounds: 13, timeline: 4, relatives: 2, unusual: 11, limits: 3 },
   { id: 'perfourmer-mk2', sounds: 14, timeline: 3, relatives: 2, unusual: 13, limits: 3 },
+  { id: 'proton', sounds: 13, timeline: 6, relatives: 3, unusual: 12, limits: 3 },
   { id: 'jupiter-4', sounds: 150, timeline: 5, relatives: 3, unusual: 12, limits: 8 },
   { id: 'jupiter-6', sounds: 150, timeline: 5, relatives: 3, unusual: 25, limits: 10 },
   { id: 'jupiter-8', sounds: 150, timeline: 5, relatives: 3, unusual: 15, limits: 6 },
@@ -183,6 +184,7 @@ describe('the exported content', () => {
       { id: 'se-02', order: 59, listed: true },
       { id: 'mono-lancet-15', order: 60, listed: true },
       { id: 'perfourmer-mk2', order: 61, listed: true },
+      { id: 'proton', order: 62, listed: true },
     ]);
   });
 

@@ -325,6 +325,52 @@ describe('knobs', () => {
   });
 });
 
+describe('the PROTON’s knobs', () => {
+  const draw = (over: Partial<Control>): string => {
+    const knob = {
+      id: 'k',
+      type: 'knob',
+      style: 'neutron',
+      kind: 'enum',
+      def: 'saw',
+      options: [
+        { v: 'saw', label: 'Sawtooth' },
+        { v: 'sine', label: 'Sine' },
+      ],
+      x: 100,
+      y: 100,
+      r: 24,
+      label: 'SHAPE',
+      labelPos: 'bottom',
+      help: 'x',
+      ...over,
+    } as Control;
+    const { container } = render(
+      <SynthPanel
+        {...props({
+          def: { ...allPartsDef, controls: [knob], jacks: [], decor: [], init: { k: 'saw' } },
+          values: { k: 'saw' },
+        })}
+      />
+    );
+    return container.innerHTML;
+  };
+
+  it('prints a stepped knob’s option names, and leaves them off with an empty `labels`', () => {
+    expect(draw({})).toContain('>Sawtooth<');
+    const bare = draw({ scale: { labels: [] } });
+    expect(bare).not.toContain('>Sawtooth<');
+    expect(bare).toContain('>SHAPE<');
+  });
+
+  it('draws a black cap in place of the Neutron’s silver one', () => {
+    expect(draw({})).toContain('#kysSilver');
+    const black = draw({ cap: 'black' });
+    expect(black).toContain('#1d1e21');
+    expect(black).not.toContain('fill="url(#kysSilver)"');
+  });
+});
+
 describe('switches and buttons', () => {
   it.each([
     ['slide.v', 'SRC', 'y'],

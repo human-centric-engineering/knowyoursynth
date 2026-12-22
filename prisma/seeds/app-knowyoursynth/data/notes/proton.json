@@ -1,0 +1,70 @@
+{
+  "synth": "proton",
+  "unusual": [
+    {
+      "target": "flt.mix",
+      "text": "There are two complete filters, side by side, and both hear the same sound. FLT MIX blends them, so you can keep the low end of one and the bite of the other, or leave a gap between a low-pass and a high-pass."
+    },
+    {
+      "target": "wf.folds",
+      "text": "The wavefolder adds harmonics where a filter takes them away. Try it on a sine or a triangle: a sawtooth has so many already that folding mostly makes it rougher."
+    },
+    {
+      "target": "wf.mode",
+      "text": "The synth starts with the wavefolder on BP, passed by. In the other three modes FOLDS fully down shuts the oscillators out altogether, so if the synth goes silent, look here first."
+    },
+    {
+      "target": "env1.a",
+      "text": "ADSR 1 is for the filters and ADSR 2 for the loudness. On the Neutron it is the other way round."
+    },
+    {
+      "target": "asr1.loop",
+      "text": "The two ASR envelopes can loop, bounce, hold, turn upside down and run backwards. They reach nothing until you patch them."
+    },
+    {
+      "target": "lfo.shift",
+      "text": "The big knob and nine of the buttons are shared. SHIFT picks whose they are: red for LFO 1 and ASR 1, white for LFO 2 and ASR 2. If a button seems to do nothing, check which lamp is lit."
+    },
+    {
+      "target": "vcf.link",
+      "text": "LINK gives VCF 2 whatever moves VCF 1, as it is or turned upside down. On inverted one filter opens as the other closes, close to the sound of a phaser."
+    },
+    {
+      "target": "noise.level",
+      "text": "NOISE goes straight into the filters, past the oscillator mix and the wavefolder. That is why you can fold the oscillators, or silence them, and leave the noise as it was."
+    },
+    {
+      "target": "vca2.bias",
+      "text": "VCA 2 is a second amplifier with VCF 2 already wired into it, but its only way out is its own jack. Patch it into EXT IN for feedback, or into OUT(IN) to hear it alone."
+    },
+    {
+      "target": "osc.para",
+      "text": "PARA gives each oscillator its own note: the first key held plays Oscillator 1, the second Oscillator 2. They share both filters and all the envelopes."
+    },
+    {
+      "target": "osc1.shape",
+      "text": "SHAPE clicks from one wave to the next. The Neutron’s blends them, and a hidden setting on the Proton makes it do the same; the app keeps to the factory setting."
+    },
+    {
+      "target": "osc1.submix",
+      "text": "Each oscillator has a sub-oscillator an octave down, and SUB MIX fades from one to the other, so fully left leaves the sub alone."
+    }
+  ],
+  "limits": {
+    "intro": "Every knob, button and jack on the panel is drawn, and all of them work but SYNC in the LFO section and the ASSIGN input. The settings with no control on the panel are at their factory positions.",
+    "items": [
+      {
+        "title": "What is not modelled",
+        "text": "MIDI clock, so an LFO’s SYNC lights and does nothing. The hidden settings, reached from a second function of the buttons or from Behringer’s SynthTribe app: blended waves, the sub-oscillator’s other shapes, note priority, the MIDI source for the filters, where ASSIGN IN goes and what ASSIGN OUT sends. The mod wheel does nothing, as it leaves the factory, and nor does the pitch wheel, which the manual does not mention. The headphone socket, MIDI thru and chaining several units are not drawn."
+      },
+      {
+        "title": "Where the app differs",
+        "text": "An LFO’s RETRIG works by itself, where the manual says it needs SYNC on. The ASRs’ voltage goes up to 10 V on the hardware; here every envelope counts as full strength at its top. SOFT stops a filter ringing by itself here, and the manual only says that it softens the resonance. The hardware’s oscillators need to warm up; the app’s are in tune at once."
+      },
+      {
+        "title": "What the manual leaves open",
+        "text": "The manual gives the ranges of the filters, the envelopes and the LFOs, and the app uses them, but not how each knob travels between its ends. It does not say how far ENV DEPTH and MOD DEPTH reach (here up to eight and five octaves), how long PORTA takes (here up to 10 s), or whether a cable in OSC 1 or OSC 2 adds to the keyboard’s pitch or replaces it (here it adds). Nor does it say whether a cable in VCF IN also cuts out the noise and the external input (here it does not). The app counts the panel’s unnumbered scales 0 to 10, or −5 to 5 on the knobs with a centre."
+      }
+    ]
+  }
+}

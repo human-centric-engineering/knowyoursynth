@@ -47,6 +47,7 @@ export const NATIVE_SYNTHS: readonly string[] = [
   'se-02',
   'mono-lancet-15',
   'perfourmer-mk2',
+  'proton',
 ];
 
 export const isNativeSynth = (id: string): boolean => NATIVE_SYNTHS.includes(id);
