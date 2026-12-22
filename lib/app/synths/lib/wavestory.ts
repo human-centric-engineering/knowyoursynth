@@ -237,13 +237,7 @@ const GATES: [string[], (p: StoryParams) => boolean][] = [
   [['od.drive', 'od.tone', 'od.level'], (p) => !(p.od && p.od.on)],
   [['delay.time', 'delay.fb', 'delay.mix'], (p) => !(p.delay && p.delay.on)],
   [['rev.mix', 'rev.decay', 'rev.damp'], (p) => !(p.rev && p.rev.on)],
-  [['proton.fold.folds', 'proton.fold.sym'], (p) => p.proton?.fold.mode === 'bypass'],
-  [['proton.cvMix'], (p) => !cabledFrom(p, 'ptnCv')],
 ];
-
-/** Whether a cable carries signal `src` away. */
-const cabledFrom = (p: StoryParams, src: string): boolean =>
-  Object.keys(p.cables).some((k) => k.startsWith(`${src}>`));
 
 /** True if this parameter belongs to a source or a unit that is off, so changing it cannot show on the trace. */
 function gated(path: string, p: StoryParams): boolean {
@@ -252,14 +246,7 @@ function gated(path: string, p: StoryParams): boolean {
     const own = p.chans?.[Number(c[1])];
     return !!own && gated(c[2], own);
   }
-  // the PROTON has two of each: a filter FLT MIX turns down, and an ASR no cable takes anywhere
-  const own = /^proton\.(vcf|asr)\.(\d)/.exec(path);
-  if (own && p.proton) {
-    const n = Number(own[2]) as 0 | 1;
-    return own[1] === 'asr'
-      ? !cabledFrom(p, `ptnAsr${n + 1}`)
-      : !(n ? p.proton.mix : 1 - p.proton.mix) && !cabledFrom(p, `vcf${n + 1}`);
-  }
+  if (p.proton) return ptnGated(path, p, p.proton);
   const m = /^osc\.(\d+)\.(mix|pw|semi|kbd|fixedNote|syncTo|syncWeak)/.exec(path);
   if (m) {
     const o = (p.osc || [])[Number(m[1])];
@@ -339,6 +326,7 @@ interface Source {
 
 /** The oscillators that reach the mixer, with the waveforms each of them is putting out. */
 function sources(def: SynthDef, p: StoryParams): Source[] {
+  if (p.proton && !ptnHeard(p, p.proton).has('oscMix')) return [];
   const out: Source[] = [];
   (p.osc || []).forEach((o, i) => {
     if (!o || !(o.level > 0)) return;
@@ -684,44 +672,220 @@ function levelText(_def: SynthDef, p: StoryParams): string {
 
 const named = (def: SynthDef, sig: string) => def.signalNames?.[sig] ?? sig;
 
-/** What reaches one of its inputs: the cables there, or the wiring inside with none. */
+/** The cables into one of its inputs: what is on each, and how much of it. */
+const ptnCables = (p: StoryParams, dst: string): [src: string, amt: number][] =>
+  Object.entries(p.cables)
+    .filter(([k]) => k.endsWith(`>${dst}`))
+    .map(([k, amt]) => [k.slice(0, -dst.length - 1), amt]);
+
+/** What reaches one of its inputs: the cables there that carry anything, or the wiring inside with no cable in. */
 function ptnInto(p: StoryParams, dst: string): string[] {
-  const cabled = Object.keys(p.cables)
-    .filter((k) => k.endsWith(`>${dst}`))
-    .map((k) => k.slice(0, -dst.length - 1));
-  if (cabled.length) return cabled;
-  const n = p.normals?.[dst];
+  const cabled = ptnCables(p, dst);
+  if (cabled.length) return cabled.filter(([, amt]) => amt).map(([src]) => src);
+  // the one wire inside that the definition leaves to the engine is VCA 1 to the output
+  const n = p.normals?.[dst] ?? (dst === 'delayIn' ? 'vca' : undefined);
   const [sig, amt] = Array.isArray(n) ? n : [n, 1];
   return typeof sig === 'string' && amt ? [sig] : [];
 }
 
-/** The filters FLT MIX lets through, by number. */
-const ptnHeard = (q: ProtonParams): (1 | 2)[] =>
-  ([1, 2] as const).filter((n) => (n === 1 ? 1 - q.mix : q.mix) > 0.005);
+/** The folder passes nothing: FOLDS at zero with no cable to raise it, in any mode but bypass. */
+const ptnShut = (p: StoryParams, q: ProtonParams): boolean =>
+  q.fold.mode !== 'bypass' &&
+  !(q.fold.folds > 0) &&
+  !ptnCables(p, 'ptnFolds').some(([, amt]) => amt);
 
-/** Its audio inputs with a cable in, each said with what it now hears. */
+/** Every signal that `sig` is made from, `sig` included, gathered into `seen`: back through the panel's sound path. */
+function ptnWalk(p: StoryParams, q: ProtonParams, sig: string, seen: Set<string>): Set<string> {
+  if (seen.has(sig)) return seen;
+  seen.add(sig);
+  const inputs = (...dsts: string[]) => dsts.flatMap((d) => ptnInto(p, d));
+  const filter = (n: 1 | 2) => [
+    ...inputs(`ptnVcf${n}In`),
+    ...(q.noise > 0 ? ['noise'] : []),
+    ...(q.ext > 0 ? inputs('extIn') : []),
+  ];
+  const from: Record<string, (() => string[]) | undefined> = {
+    vca: () => inputs('vcaIn'),
+    ptnVca2: () => inputs('ptnVca2In'),
+    ptnMix: () => [...(q.mix < 0.995 ? ['vcf1'] : []), ...(q.mix > 0.005 ? ['vcf2'] : [])],
+    vcf1: () => filter(1),
+    vcf2: () => filter(2),
+    ptnWf: () => (q.fold.mode === 'bypass' ? ['oscMix'] : ptnShut(p, q) ? [] : inputs('ptnWfIn')),
+    oscMix: () => p.osc.flatMap((o, i) => (o.level > 0 ? [`osc${i + 1}`] : [])),
+    // synced, Oscillator 2 takes its restarts from Oscillator 1
+    osc2: () => ((p.osc[1]?.syncTo ?? -1) >= 0 ? ['osc1'] : []),
+    ptnSub1: () => ['osc1'],
+    ptnSub2: () => ['osc2'],
+    att1: () => inputs('att1In'),
+    att2: () => inputs('att2In'),
+    sum1: () => inputs('sum1A', 'sum1B'),
+    mult: () => inputs('multIn'),
+    ptnCv: () => [
+      ...(q.cvMix < 1 ? inputs('ptnCvA') : []),
+      ...(q.cvMix > 0 ? inputs('ptnCvB') : []),
+    ],
+    lfoUni: () => ['lfo'],
+    lfo2Uni: () => ['lfo2'],
+  };
+  (from[sig]?.() ?? []).forEach((x) => ptnWalk(p, q, x, seen));
+  return seen;
+}
+
+/** Everything heard at the main output. */
+function ptnHeard(p: StoryParams, q: ProtonParams): Set<string> {
+  const seen = new Set<string>();
+  ptnInto(p, 'delayIn').forEach((s) => ptnWalk(p, q, s, seen));
+  return seen;
+}
+
+/** Whether input `dst` does anything, with the signals in `on` in use: its part is one of them and no knob shuts it. */
+function ptnTakes(dst: string, on: Set<string>, q: ProtonParams): boolean {
+  const mod = (n: 1 | 2) => on.has(`vcf${n}`) && q.vcf[n - 1].mod > 0;
+  const osc = /^(pitch|pw|wave)([12])$/.exec(dst);
+  if (osc) return on.has(`osc${osc[2]}`);
+  switch (dst) {
+    case 'pitchAll':
+      return on.has('osc1') || on.has('osc2');
+    case 'ptnWfIn':
+    case 'ptnFolds':
+      return on.has('ptnWf') && q.fold.mode !== 'bypass';
+    case 'ptnSym':
+      return on.has('ptnWf') && (q.fold.mode === 'half' || q.fold.mode === 'full');
+    case 'ptnMod1':
+      return mod(1) || (q.link !== 0 && mod(2));
+    case 'ptnMod2':
+      return !q.link && mod(2);
+    case 'ptnVcf1In':
+    case 'res':
+      return on.has('vcf1');
+    case 'ptnVcf2In':
+    case 'ptnRes2':
+      return on.has('vcf2');
+    case 'extIn':
+      return q.ext > 0 && (on.has('vcf1') || on.has('vcf2'));
+    case 'vcaIn':
+      return on.has('vca');
+    case 'amp':
+      return on.has('vca') && q.bias[0] < 1;
+    case 'ptnVca2In':
+      return on.has('ptnVca2');
+    case 'ptnVca2Cv':
+      return on.has('ptnVca2') && q.bias[1] < 1;
+    case 'att1In':
+    case 'att2In':
+      return on.has(dst.slice(0, 4));
+    case 'sum1A':
+    case 'sum1B':
+      return on.has('sum1');
+    case 'multIn':
+      return on.has('mult');
+    case 'ptnCvA':
+      return on.has('ptnCv') && q.cvMix < 1;
+    case 'ptnCvB':
+      return on.has('ptnCv') && q.cvMix > 0;
+    case 'lfoRate':
+    case 'lfoTrig':
+    case 'lfoShape':
+      return on.has('lfo');
+    case 'lfo2Rate':
+    case 'lfo2Trig':
+    case 'lfo2Shape':
+      return on.has('lfo2');
+    case 'ptnGate1':
+    case 'ptnGate2':
+      return on.has(`ptnAsr${dst.slice(-1)}`);
+    default:
+      return true;
+  }
+}
+
+/** Everything in use: what is heard, what moves it, what moves that, and so on. */
+function ptnUsed(p: StoryParams, q: ProtonParams): Set<string> {
+  const on = ptnHeard(p, q);
+  const dsts = new Set([
+    ...Object.keys(p.normals ?? {}),
+    ...Object.keys(p.cables).map((k) => k.split('>')[1]),
+  ]);
+  for (let before = -1; before !== on.size;) {
+    before = on.size;
+    for (const d of dsts)
+      if (ptnTakes(d, on, q)) ptnInto(p, d).forEach((s) => ptnWalk(p, q, s, on));
+  }
+  return on;
+}
+
+/** `gated` for the PROTON: whether the part this parameter belongs to is out of use as it is patched. */
+function ptnGated(path: string, p: StoryParams, q: ProtonParams): boolean {
+  // copies of VCF 1 and VCA 1, for whatever reads a filter; the PROTON's own are under `proton`
+  if (/^(filter|vca)\./.test(path)) return true;
+  const on = ptnUsed(p, q);
+  const [head, a, b, c] = path.split('.');
+  if (head === 'cables') return !ptnTakes(path.split('>')[1], on, q);
+  if (head === 'osc') return !on.has(b === 'level' ? 'oscMix' : `osc${Number(a) + 1}`);
+  if (head === 'lfo' || head === 'lfo2') return !on.has(head);
+  if (head !== 'proton') return false;
+  switch (a) {
+    case 'fold':
+      return b === 'sym'
+        ? !ptnTakes('ptnSym', on, q)
+        : b === 'folds'
+          ? !ptnTakes('ptnFolds', on, q)
+          : !on.has('ptnWf');
+    case 'vcf':
+      // LINK leaves VCF 2 with VCF 1's source, so its MOD DEPTH still counts
+      return (
+        !on.has(`vcf${Number(b) + 1}`) ||
+        (c === 'mod' && !ptnSource(p, q, b === '0' ? 1 : 2).length)
+      );
+    case 'link':
+      return !on.has('vcf2');
+    case 'mix':
+      return !on.has('ptnMix');
+    case 'noise':
+    case 'ext':
+      return !on.has('vcf1') && !on.has('vcf2');
+    case 'bias':
+      return !on.has(b === '0' ? 'vca' : 'ptnVca2');
+    case 'asr':
+      return !on.has(`ptnAsr${Number(b) + 1}`);
+    case 'cvMix':
+      return !on.has('ptnCv');
+    default:
+      return false;
+  }
+}
+
+/** What moves the cutoff of filter `n`, through its MOD DEPTH. */
+const ptnSource = (p: StoryParams, q: ProtonParams, n: 1 | 2): string[] =>
+  ptnInto(p, n === 2 && !q.link ? 'ptnMod2' : 'ptnMod1');
+
+/** The filters heard, by number. */
+const ptnFilters = (on: Set<string>): (1 | 2)[] =>
+  ([1, 2] as const).filter((n) => on.has(`vcf${n}`));
+
+/** Its audio inputs, each with what it feeds. */
 const PTN_AUDIO: [string, string][] = [
   ['ptnWfIn', 'the wavefolder'],
   ['ptnVcf1In', 'VCF 1'],
   ['ptnVcf2In', 'VCF 2'],
   ['extIn', 'both filters'],
   ['vcaIn', 'VCA 1'],
+  ['ptnVca2In', 'VCA 2'],
 ];
 
 function ptnShape(def: SynthDef, p: StoryParams, q: ProtonParams): string {
-  const folded = q.fold.mode !== 'bypass';
-  const src = folded && !(q.fold.folds > 0) ? [] : sources(def, p);
+  const on = ptnHeard(p, q);
+  const src = sources(def, p);
   const parts = src.map((s) => `${s.name} is ${list(s.words)}`);
-  const rewired = PTN_AUDIO.filter(
-    ([dst]) =>
-      Object.keys(p.cables).some((k) => k.endsWith(`>${dst}`)) &&
-      !(dst === 'ptnWfIn' && !folded) &&
-      !(dst === 'extIn' && !(q.ext > 0))
-  );
-  const ringing = ptnHeard(q).filter((n) => q.vcf[n - 1].res >= 0.98 && !q.vcf[n - 1].soft);
+  const cabled = PTN_AUDIO.flatMap(([dst, where]): [string[], string][] => {
+    const from = ptnCables(p, dst).length && ptnTakes(dst, on, q) ? ptnInto(p, dst) : [];
+    return from.length ? [[from, where]] : [];
+  });
+  const ringing = ptnFilters(on).filter((n) => q.vcf[n - 1].res >= 0.98 && !q.vcf[n - 1].soft);
   const rings = ringing.length
     ? `${list(ringing.map((n) => `VCF ${n}`))} ringing, close to a plain sine at the cutoff`
     : '';
+  const alone = !src.length && !cabled.length;
   const bits: string[] = [];
   if (src.length)
     bits.push(
@@ -729,32 +893,33 @@ function ptnShape(def: SynthDef, p: StoryParams, q: ProtonParams): string {
         ? `one source is in the oscillator mix: ${parts[0]}.`
         : `${count(src.length)} sources are added together in the oscillator mix: ${list(parts)}.`
     );
-  if (src.length && folded)
+  if (on.has('ptnWf') && q.fold.mode !== 'bypass' && !ptnShut(p, q))
     bits.push(
       q.fold.mode === 'am'
-        ? 'the wavefolder is on AM, which only sets how loud they go on.'
-        : `the wavefolder bends the peaks back on themselves${q.fold.mode === 'half' ? ' at half intensity' : ''}, with FOLDS at ${pct(q.fold.folds)}: the more folds, the more ripples in each cycle.`
+        ? 'the wavefolder is on AM, which only sets how loud it lets them on.'
+        : `the wavefolder bends the peaks back on themselves${q.fold.mode === 'half' ? ' at half intensity' : ''}, with FOLDS at ${pct(q.fold.folds)}${ptnCables(p, 'ptnFolds').some(([, amt]) => amt) ? ' and a cable moving it from there' : ''}: the more folds, the more ripples in each cycle.`
     );
-  if (q.noise > 0)
+  if (on.has('noise'))
     bits.push(
-      !src.length && rings
+      alone && rings
         ? `white noise sets off what you see: ${rings}, with the noise as fuzz on the line.`
-        : `white noise ${src.length ? 'is mixed in as well' : 'is what you hear'}: it has no repeating shape, so it shows as fuzz on the line.`
+        : `white noise ${alone ? 'is what you hear' : 'is mixed in as well'}: it has no repeating shape, so it shows as fuzz on the line.`
     );
-  rewired.forEach(([dst, where]) =>
-    bits.push(`a cable feeds ${list(ptnInto(p, dst).map((s) => named(def, s)))} into ${where}.`)
+  cabled.forEach(([from, where]) =>
+    bits.push(`a cable feeds ${list(from.map((s) => named(def, s)))} into ${where}.`)
   );
   if (bits.length) return sentences(bits);
   if (rings) return `No oscillator or noise reaches the filters. What you see is ${rings}.`;
-  return folded && sources(def, p).length
+  return on.has('ptnWf') && ptnShut(p, q)
     ? 'FOLDS is at zero, and the wavefolder passes nothing there, so the trace is a flat line. Turn FOLDS up or set the wavefolder to BP.'
-    : 'Nothing is reaching the filters, so the trace is a flat line. Turn an oscillator or the noise up.';
+    : 'No oscillator or noise is reaching the output, so there is no wave to see. Turn one up, or check the cables on its way out.';
 }
 
 function ptnMix(def: SynthDef, p: StoryParams, q: ProtonParams): string {
+  const on = ptnHeard(p, q);
   const levels = sources(def, p).map((s) => `${s.name} at ${pct(s.o.level)}`);
-  if (q.noise > 0) levels.push(`noise at ${pct(q.noise)}`);
-  if (q.ext > 0) levels.push(`the external input at ${pct(q.ext)}`);
+  if (on.has('noise')) levels.push(`noise at ${pct(q.noise)}`);
+  if (q.ext > 0 && ptnFilters(on).length) levels.push(`the external input at ${pct(q.ext)}`);
   if (!levels.length) return '';
   return sentences([
     `${list(levels)}.`,
@@ -764,8 +929,9 @@ function ptnMix(def: SynthDef, p: StoryParams, q: ProtonParams): string {
   ]);
 }
 
-function ptnFilter(def: SynthDef, _p: StoryParams, q: ProtonParams): string {
-  const heard = ptnHeard(q);
+function ptnFilter(def: SynthDef, p: StoryParams, q: ProtonParams): string {
+  const on = ptnHeard(p, q);
+  const heard = ptnFilters(on);
   const bits = heard.map((n) => {
     const f = q.vcf[n - 1];
     const own = [`VCF ${n} is ${MODE_WORD[f.mode]} at ${hz(f.cutoff)}.`];
@@ -781,7 +947,7 @@ function ptnFilter(def: SynthDef, _p: StoryParams, q: ProtonParams): string {
       );
     return own.join(' ');
   });
-  if (heard.length === 2)
+  if (heard.length === 2 && on.has('ptnMix') && q.mix > 0.005 && q.mix < 0.995)
     bits.push(
       `FLT MIX adds the two side by side, ${pct(1 - q.mix)} of VCF 1 and ${pct(q.mix)} of VCF 2.`
     );
@@ -793,34 +959,37 @@ function ptnFilter(def: SynthDef, _p: StoryParams, q: ProtonParams): string {
 }
 
 function ptnAmp(def: SynthDef, p: StoryParams, q: ProtonParams): string {
-  const bias = q.bias[0];
+  const on = ptnHeard(p, q);
   const bits: string[] = [];
   const out = ptnInto(p, 'delayIn').filter((s) => s !== 'vca');
   if (out.length)
     bits.push(
       `a cable in OUT(IN) sends ${list(out.map((s) => named(def, s)))} to the output instead of VCA 1.`
     );
-  if (bias < 1)
-    for (const src of ptnInto(p, 'amp')) {
+  const vcas = [
+    { sig: 'vca', name: 'VCA 1', cv: 'amp', bias: q.bias[0] },
+    { sig: 'ptnVca2', name: 'VCA 2', cv: 'ptnVca2Cv', bias: q.bias[1] },
+  ].filter((a) => on.has(a.sig));
+  for (const { name, cv, bias } of vcas) {
+    for (const src of bias < 1 ? ptnInto(p, cv) : []) {
       if (src !== 'env1' && src !== 'env2') {
-        bits.push(
-          `${named(def, src)} opens and closes VCA 1, and so sets the height of the trace.`
-        );
+        bits.push(`${named(def, src)} opens and closes ${name}, and so the height of the trace.`);
         continue;
       }
       const e = envFor(p, src);
       bits.push(
-        `${envName(def, src)} sets the height of the trace over time: attack ${secs(e.a)}, decay ${secs(e.d)}, sustain ${pct(e.s)}, release ${secs(e.r)}.`
+        `${envName(def, src)} opens ${name}, which sets the height of the trace over time: attack ${secs(e.a)}, decay ${secs(e.d)}, sustain ${pct(e.s)}, release ${secs(e.r)}.`
       );
     }
-  if (bias > 0)
-    bits.push(
-      `VCA 1 is held ${pct(bias)} open with no key down (a drone), so there is a trace on screen even when you are not playing.`
-    );
+    if (bias > 0)
+      bits.push(
+        `${name} is held ${pct(bias)} open with no key down (a drone), so there is a trace on screen even when you are not playing.`
+      );
+  }
   return sentences(bits);
 }
 
-/** What each of its inputs moves; the two cutoffs are told apart by LINK and the MOD DEPTH knobs. */
+/** What each of its inputs moves. The two cutoffs are worked out apart, as LINK and the MOD DEPTH knobs steer them. */
 const PTN_MOVED: Record<string, string | undefined> = {
   pitchAll: 'the pitch of both oscillators',
   pitch1: 'the pitch of Oscillator 1',
@@ -834,22 +1003,30 @@ const PTN_MOVED: Record<string, string | undefined> = {
   res: 'the resonance of VCF 1',
   ptnRes2: 'the resonance of VCF 2',
   amp: 'the loudness',
+  ptnVca2Cv: 'the loudness of VCA 2',
 };
 
+/** One of its ASRs in words. INV sends it below zero; REV swaps its two times. */
+function ptnAsrText(name: string, e: ProtonParams['asr'][number]): string {
+  const [first, second] = (e.reverse ? [e.r, e.a] : [e.a, e.r]).map(secs);
+  const how = e.reverse ? ' is reversed: it' : '';
+  return e.invert
+    ? `${name}${how} falls below zero over ${first} and comes back up over ${second}.`
+    : `${name}${how} rises over ${first} and falls over ${second}.`;
+}
+
 function ptnMove(def: SynthDef, p: StoryParams, q: ProtonParams): string {
+  const on = ptnUsed(p, q);
   const moves = new Map<string, string[]>();
   const add = (src: string, what: string) => moves.set(src, [...(moves.get(src) ?? []), what]);
-  for (const k of Object.keys(p.cables)) {
+  for (const [k, amt] of Object.entries(p.cables)) {
     const [src, dst] = k.split('>');
     const what = PTN_MOVED[dst];
-    if (what && p.cables[k]) add(src, what);
+    if (what && amt && ptnTakes(dst, on, q)) add(src, what);
   }
-  for (const n of [1, 2] as const) {
-    const audible = ptnHeard(q).includes(n) || cabledFrom(p, `vcf${n}`);
-    if (!audible || !(q.vcf[n - 1].mod > 0)) continue;
-    const from = n === 2 && !q.link ? 'ptnMod2' : 'ptnMod1';
-    ptnInto(p, from).forEach((src) => add(src, `the cutoff of VCF ${n}`));
-  }
+  for (const n of ptnFilters(on))
+    if (q.vcf[n - 1].mod > 0)
+      ptnSource(p, q, n).forEach((src) => add(src, `the cutoff of VCF ${n}`));
   if (!moves.size)
     return 'Nothing is modulating the voice, so the trace stands still for as long as the note is held.';
   const bits = [...moves].map(
@@ -865,19 +1042,18 @@ function ptnMove(def: SynthDef, p: StoryParams, q: ProtonParams): string {
         `${named(def, sig)} runs at ${rate.toFixed(2)} Hz, so one sweep takes about ${secs(1 / rate)}.`
       );
   q.asr.forEach((e, i) => {
-    if (moves.has(`ptnAsr${i + 1}`))
-      bits.push(
-        e.reverse
-          ? `ASR ${i + 1} is reversed: it rises over ${secs(e.r)} and falls over ${secs(e.a)}.`
-          : `ASR ${i + 1} rises over ${secs(e.a)} and falls over ${secs(e.r)}.`
-      );
+    if (moves.has(`ptnAsr${i + 1}`)) bits.push(ptnAsrText(`ASR ${i + 1}`, e));
   });
   return sentences(bits);
 }
 
-/** The cutoff the scope marks: of the PROTON's two filters, the one FLT MIX favours. */
+/** The cutoff the scope marks: of the PROTON's two filters, the one heard, or of both the one FLT MIX favours. */
 function cutoffOf(p: StoryParams): number | null {
-  if (p.proton) return p.proton.vcf[p.proton.mix > 0.5 ? 1 : 0].cutoff;
+  if (p.proton) {
+    const heard = ptnFilters(ptnHeard(p, p.proton));
+    const n = heard.length === 2 ? (p.proton.mix > 0.5 ? 2 : 1) : heard[0];
+    return n ? p.proton.vcf[n - 1].cutoff : null;
+  }
   return p.filter ? p.filter.cutoff : null;
 }
 

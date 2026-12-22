@@ -1001,10 +1001,16 @@ const linkedMod = (v: ControlValues): { one: number; two: number } | null =>
   v['vcf.link'] === 'off'
     ? null
     : { one: modOct(v, 1), two: modOct(v, 2) * (v['vcf.link'] === 'inverse' ? -1 : 1) };
-/** The depth of VCF1 FREQ: with LINK on, that of whichever filter it moves further. */
+/**
+ * The depth of VCF1 FREQ: with LINK on, that of whichever filter it moves further, of those FLT MIX lets through if
+ * it moves one of them.
+ */
 const freqDepth = (v: ControlValues, n: 1 | 2): number => {
   const both = n === 1 ? linkedMod(v) : null;
   if (!both) return modOct(v, n);
+  const mix = share(v, 'flt.mix');
+  if (mix <= 0 && both.one) return both.one;
+  if (mix >= 1 && both.two) return both.two;
   return both.one >= Math.abs(both.two) ? both.one : both.two;
 };
 /** With LINK on, how far VCF1 FREQ moves each filter; otherwise nothing, which leaves the usual sentence. */
@@ -1596,6 +1602,9 @@ const proton: SynthDef & { version: number } = {
     sum1: 'SUM',
     mult: 'MULT',
     kbd: 'the keyboard pitch',
+    osc1: 'Oscillator 1',
+    osc2: 'Oscillator 2',
+    oscMix: 'the oscillator mix',
   },
   decor,
   areas,

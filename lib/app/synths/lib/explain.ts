@@ -280,8 +280,11 @@ function movedFilters(
   if (!p) return [ep.filter];
   if (dest === 'ptnMod2' || dest === 'ptnRes2') return [p.vcf[1]];
   if (dest !== 'ptnMod1' || !p.link) return [p.vcf[0]];
-  if (p.link < 0 && p.vcf[1].mod > 0) return [];
-  return p.vcf.filter((f) => f.mod > 0);
+  // of the filters it moves, those FLT MIX lets through, if it moves one of them
+  const both = p.vcf.filter((f) => f.mod > 0);
+  const heard = both.filter((f) => (f === p.vcf[0] ? p.mix < 1 : p.mix > 0));
+  const told = heard.length ? heard : both;
+  return p.link < 0 && told.includes(p.vcf[1]) ? [] : told;
 }
 /** Whether an audio signal patched into `dest` was made after it, so that it goes round. */
 const comesBack = (root: string, dest: string, ep: Pick<EngineParams, 'proton'>): boolean =>
