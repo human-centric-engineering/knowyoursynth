@@ -1491,6 +1491,45 @@ describe('explainCable: two-module ("dual") synths read the module they belong t
   });
 });
 
+describe('explainCable: a synth of several channels reads the channel a jack belongs to', () => {
+  const jack = { x: 0, y: 0, r: 12, help: 'x' } as const;
+  const def = makeMiniD({
+    jacks: [
+      ...makeMiniD().jacks,
+      { ...jack, id: 'lfo.3', part: 2, label: 'LFO 3', dir: 'out', signal: 'lfoTri' },
+      {
+        ...jack,
+        id: 'pitch.3',
+        part: 2,
+        label: 'PITCH 3',
+        dir: 'in',
+        dest: 'pitchAll',
+        amt: 12,
+        add: true,
+      },
+    ],
+    toEngine: (v) => {
+      const base = miniToEngine(v);
+      const at = (rate: number) => ({ ...base, lfo: { ...base.lfo, rate } });
+      return {
+        ...base,
+        channels: { rest: [at(1), at(2)], assign: 'unison', pan: [0, 0, 0] },
+      };
+    },
+  });
+
+  it("the third channel's jack reads the third channel's LFO, not the first two's", () => {
+    const r = explainCable(def, 'lfo.3', 'pitch.3', def.init, []);
+    expect(r?.carries).toContain('2.00 Hz');
+  });
+
+  it("a cable from the first channel into the third carries the first channel's LFO", () => {
+    const r = explainCable(def, 'lfo.tri', 'pitch.3', def.init, []);
+    expect(r?.carries).not.toContain('2.00 Hz');
+    expect(r?.carries).toContain('Hz');
+  });
+});
+
 describe('explainCable: hearTrig branches not reached via gate1.in alone', () => {
   const jacks: Jack[] = [
     {
