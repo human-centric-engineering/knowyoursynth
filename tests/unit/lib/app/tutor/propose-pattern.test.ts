@@ -585,6 +585,16 @@ describe('get_pattern', () => {
     expect(JSON.stringify(s).length).toBeLessThan(18_000);
   });
 
+  it('still reads the pattern when the panel cannot be read, and leaves out the voices', async () => {
+    const stale = {
+      ...ctx,
+      entityContext: { ...ctx.entityContext, version: modelD.version + 1 },
+    };
+    const result = await read.execute(read.validate({}), stale);
+    expect(result.data).toMatchObject({ length: 16, chain: 'A' });
+    expect(result.data).not.toHaveProperty('voices');
+  });
+
   it('says when no pattern is open, and how to write one', async () => {
     const result = await read.execute(read.validate({}), withPattern(undefined));
     expect(result.success).toBe(false);
