@@ -84,6 +84,12 @@ export const TUTOR_TOOL_ROWS: Record<
       "Searches the app's own library patches by words, category and level, for the synth that is open first, and returns up to six. No user's own or published patches. Read-only.",
     executionHandler: 'FindSoundsCapability',
   },
+  read_sound: {
+    name: 'Tutor: read a library patch',
+    description:
+      "Reads how one of the app's own library patches is made: the settings and cables that differ from the Default patch, and what each is for. No user's own or published patches. Read-only.",
+    executionHandler: 'ReadSoundCapability',
+  },
   find_patterns: {
     name: 'Tutor: find a library pattern',
     description:

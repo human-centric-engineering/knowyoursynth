@@ -1205,6 +1205,7 @@ const SEAM_DEFAULTS: SeamDefault[] = [
         'show_on_panel',
         'use_page',
         'find_sounds',
+        'read_sound',
         'find_patterns',
         'propose_panel_change',
         'design_sound',

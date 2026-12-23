@@ -1,8 +1,8 @@
 /**
  * Rules every tutor tool keeps, checked across the registered set so a new tool is held to them without anyone
  * remembering to add a test: no tool takes a user from its arguments or reads one from the context, and the set the
- * dispatcher registers is the set the agent is bound to. One exception, named below: `web_search` reads the caller's
- * daily allowance, because each search counts against it; `web-search.test.ts` holds it to that and no more.
+ * dispatcher registers is the set the agent is bound to. The exceptions are named below, each with
+ * its reason and the test that holds it to that and no more.
  *
  * FORK NOTE — this reads the real `lib/app/capabilities.ts` on purpose: a mock would hold the rules to a list of its own
  * and let a new tool slip past them. Adding or removing a tutor tool in that seam fails "are the ones in the plan"
@@ -49,6 +49,7 @@ const GOOD_ARGS: Record<string, unknown> = {
   show_on_panel: { stops: [{ title: 'Cutoff', text: 'Turn it.', controls: ['filter.cutoff'] }] },
   use_page: { actions: [{ action: 'play' }] },
   find_sounds: { category: 'pad' },
+  read_sound: { id: 'tide' },
   find_patterns: { role: 'bass_line' },
   propose_panel_change: { set: { 'filter.cutoff': -1 } },
   design_sound: {
@@ -73,6 +74,8 @@ const READS_THE_CALLER = new Set([
   'web_search',
   // Only whether there is one: nobody is held to what a guest may play (t-440): find-library.test.ts.
   'find_sounds',
+  // The same, so it reads nothing that search would not find (t-442): read-sound.test.ts.
+  'read_sound',
 ]);
 
 // Widened to the base class: each tool's own argument type is checked by its own test.
@@ -94,6 +97,7 @@ describe('the tutor tools', () => {
         'get_unusual_notes',
         'propose_panel_change',
         'propose_pattern',
+        'read_sound',
         'search_databank',
         'show_on_panel',
         'use_page',

@@ -35,6 +35,11 @@ export interface PatchRow {
   blurb: string;
   tryMe: boolean;
   definitionVersion: number;
+  how: string;
+  phrase: unknown;
+  steps: unknown;
+  context: unknown;
+  tweaks: unknown;
 }
 
 const synth = (id: string, name: string, maker: string): SynthRow => ({
@@ -60,6 +65,11 @@ export const patchRow = (
   blurb: '',
   tryMe: true,
   definitionVersion: getSynthDef(synthId)?.version ?? 0,
+  how: 'Because.',
+  phrase: { bpm: 100, loop: true, steps: [[0, 48, 1]] },
+  steps: [],
+  context: {},
+  tweaks: [],
   ...over,
 });
 
@@ -165,12 +175,13 @@ export const librarySearchDb = {
     findMany: vi.fn(async ({ where }: { where: Filter }) =>
       store.patches.map(withSynth).filter((p) => store.ignoresWhere || passes({ ...p }, where))
     ),
-    // The sound a pattern search is for: its tags, and its own patterns, which is none here.
+    // One patch, with its own patterns, which is none here.
     findFirst: vi.fn(async ({ where }: { where: Filter }) => {
-      const found = store.patches.find(
-        (p) => p.synthId === where.synthId && p.slug === where.slug && synthOf(p.synthId)?.listed
-      );
-      return found ? { tags: found.tags, patterns: [] } : null;
+      const { synthId, slug } = where;
+      const found = store.patches
+        .map(withSynth)
+        .find((p) => passes({ ...p }, store.ignoresWhere ? { synthId, slug } : where));
+      return found ? { ...found, patterns: [] } : null;
     }),
   },
   synthFamily: {

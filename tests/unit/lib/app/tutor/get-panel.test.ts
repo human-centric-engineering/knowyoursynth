@@ -6,7 +6,7 @@
  * @see lib/app/tutor/get-panel.ts
  */
 import { describe, expect, it } from 'vitest';
-import { GetPanelCapability } from '@/lib/app/tutor/get-panel';
+import { GetPanelCapability, readingSaid } from '@/lib/app/tutor/get-panel';
 import { presetState } from '@/lib/app/synths/lib/patch';
 import { manyCables, panelContext, synth, testPage, testReading } from '@/tests/helpers/tutor';
 
@@ -111,11 +111,24 @@ describe('get_panel', () => {
     const page = testPage({ playing: true });
     const told = await tool.execute({}, panelContext(modelD, { page }));
     expect(told.data?.page).toEqual(page);
-    // The detector's numbers are for `find_patterns` (t-440), not for the model to read.
+    // The detector's numbers are for `find_patterns` (t-440); the model is told them in words (t-442).
     const reading = testReading();
     const read = await tool.execute({}, panelContext(modelD, { page: { ...page, reading } }));
-    expect(read.data?.page).toEqual(page);
+    expect(read.data?.page).toEqual({
+      ...page,
+      sounds:
+        'starts in 10 ms, holds at 70% of its peak, gone 200 ms after the key is let go, brightness 1.0 octaves over the note',
+    });
     const not = await tool.execute({}, panelContext(modelD));
     expect(not.data?.page).toBeNull();
+  });
+
+  it('says when the patch is silent, and what moves or hisses in one that is not (t-442)', () => {
+    const { features, asCame } = testReading();
+    expect(readingSaid({ features: { ...features, silent: true }, asCame })).toMatch(/^Silent: /);
+    const swept = { ...features, attack: 1.25, brightMove: -1.5, noise: 0.6 };
+    expect(readingSaid({ features: swept, asCame })).toMatch(
+      /^starts in 1\.3 s.*, which moves down 1\.5, noisy$/
+    );
   });
 });

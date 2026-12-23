@@ -66,7 +66,7 @@ export const PageStateSchema = z
       .strict(),
     /**
      * How the patch sounds, where the page has already worked it out for its pattern pickers (t-440), and whether it is
-     * still the library patch it started as. For `find_patterns` to rank by; `get_panel` leaves it out.
+     * still the library patch it started as. For `find_patterns` to rank by, and `get_panel` to say in words.
      */
     reading: z
       .object({

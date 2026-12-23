@@ -53,17 +53,35 @@ export interface PanelData {
   truncated: boolean;
   /**
    * What else the page is doing: the open patch, the lesson, what is showing and playing. Null when it did not say. Its
-   * reading of the sound is left out: a row of the detector's own numbers, which `find_patterns` ranks by.
+   * reading of the sound is told in words (`sounds`), where it has one: `find_patterns` ranks by the numbers.
    */
-  page: Omit<PageState, 'reading'> | null;
+  page: (Omit<PageState, 'reading'> & { sounds?: string }) | null;
+}
+
+const ms = (s: number) => (s < 1 ? `${Math.round(s * 1000)} ms` : `${s.toFixed(1)} s`);
+
+/** What the page's detector heard of the patch, on one held note (t-442). */
+export function readingSaid({ features: f }: NonNullable<PageState['reading']>): string {
+  if (f.silent)
+    return 'Silent: a short test note made no sound. A very slow patch, or one that plays itself, can read this way.';
+  return [
+    `starts in ${ms(f.attack)}`,
+    `holds at ${Math.round(f.sustain * 100)}% of its peak`,
+    `gone ${ms(f.release)} after the key is let go`,
+    `brightness ${f.brightness.toFixed(1)} octaves over the note`,
+    ...(Math.abs(f.brightMove) >= 0.3
+      ? [`which moves ${f.brightMove > 0 ? 'up' : 'down'} ${Math.abs(f.brightMove).toFixed(1)}`]
+      : []),
+    ...(f.noise >= 0.3 ? ['noisy'] : []),
+  ].join(', ');
 }
 
 /** The page as the model is told of it. */
 function pageSaid(context: CapabilityContext): PanelData['page'] {
   const page = readPage(context);
   if (!page) return null;
-  const { reading: _reading, ...rest } = page;
-  return rest;
+  const { reading, ...rest } = page;
+  return reading ? { ...rest, sounds: readingSaid(reading) } : rest;
 }
 
 /**
@@ -77,7 +95,7 @@ export class GetPanelCapability extends BaseCapability<Args, PanelData> {
   readonly functionDefinition: CapabilityFunctionDefinition = {
     name: 'get_panel',
     description:
-      "Read the synth panel as the learner has it now, and what they changed from the synth's Default patch (the panel step 0 of every lesson sets): the controls that differ from it (id, panel label and value), every cable in, the Default patch's own cables, and those of its cables the learner has taken out. Also page: the open patch and where it is from (default, library, sibling, own, shared or designed), its lesson and step, the views showing, and what is playing, with its tempo, backing and effects. Call it before explaining or changing the patch. Read-only.",
+      "Read the synth panel as the learner has it now, and what they changed from the synth's Default patch (the panel step 0 of every lesson sets): the controls that differ from it (id, panel label and value), every cable in, the Default patch's own cables, and those of its cables the learner has taken out. Also page: the open patch and where it is from (default, library, sibling, own, shared or designed), its lesson and step, the views showing, what is playing, with its tempo, backing and effects, and sounds, what a test note on the patch sounded like, when the page has tried one. Call it before explaining or changing the patch. Read-only.",
     parameters: { type: 'object', additionalProperties: false, properties: {} },
   };
 
