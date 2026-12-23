@@ -10,7 +10,8 @@
  *   scope, History and limits are modal dialogs, over either. One of those at a time.
  * - **A note the tutor plays goes straight to the synth**, not through the page's keys: with the sequencer open a key can
  *   write itself onto a step, and the tutor's must change nothing. It is let go by itself, unless the visitor holds the
- *   same one. While a patch loads it waits for the load to end.
+ *   same one. Notes asked for together follow each other. While a patch loads, or a lesson step's moves are made, they
+ *   wait for the panel to be set.
  */
 
 import { useCallback, useEffect, useRef } from 'react';
@@ -71,13 +72,16 @@ export interface PageParts {
   /** The panel each would leave, or null where there is nothing to put on. */
   target: (a: ReplaceAction) => PanelState | null;
   /** Puts it on, as the page's own button does. Returns what puts back everything that was there. */
-  replace: (a: ReplaceAction) => () => void;
+  replace: (a: ReplaceAction) => { undo: () => void; settle: () => void };
 
   sound: {
     on: () => boolean;
     start: () => Promise<boolean>;
+    /** A patch is loading, which silences what is sounding. */
     loading: boolean;
-    isLoading: () => boolean;
+    /** The panel is being set: a load, or a lesson step's moves. */
+    settling: boolean;
+    isSettling: () => boolean;
     note: (n: number, on: boolean) => void;
     /** Whether the visitor has this note down, or under Hold. */
     isHeld: (n: number) => boolean;
@@ -94,13 +98,21 @@ export interface TutorPage {
   covers: (view: PageView) => boolean;
   /** Why the action is not possible now, in the visitor's words, or null when it is. */
   blocked: (a: PageAction) => string | null;
-  /** Does it. `lit`: this answer has lit the panel, so the tutor stays beside it. Returns the line that says so. */
+  /** Whether opening a view puts the tutor's sheet away, below `lg`. */
+  hides: (view: PageView, lit: boolean) => boolean;
+  /** Resolves once the page has rendered and the panel is set: no load, no step's moves under way. */
+  settled: () => Promise<void>;
+  /**
+   * Does it. `lit`: this answer has lit the panel, so the tutor stays beside it. `answer`: whose it is, as the notes of
+   * one follow each other. Returns the line that says so.
+   */
   run: (
     a: Exclude<PageAction, ReplaceAction>,
-    o?: { lit?: boolean }
+    o?: { lit?: boolean; answer?: string }
   ) => { said: string; pattern?: Pattern };
   /** Replaces the patch: only ever from the visitor's press. */
-  replace: (a: ReplaceAction) => { after: PanelState; undo: () => void } | null;
+  /** `settle`: what else the same press did is done, and is the Undo's to take back too. */
+  replace: (a: ReplaceAction) => { after: PanelState; undo: () => void; settle: () => void } | null;
 }
 
 /** The views on the panel itself, which the phone player does not have. */
@@ -130,56 +142,81 @@ export function useTutorPage(parts: PageParts): TutorPage {
     soundRef.current = sound;
   });
 
-  // ── the notes the tutor plays ──
-  const ringing = useRef(new Map<number, ReturnType<typeof setTimeout>>());
-  /** Asked for while a patch loads: played once it has. */
-  const waiting = useRef<{ notes: number[]; seconds: number } | null>(null);
+  // ── what waits for the panel to be set ──
+  // A patch loading, or a lesson step's moves being made: what is heard meanwhile is not the patch it is meant for.
+  const { loading, settling } = sound;
   const live = useRef(true);
-  const letGo = useCallback((n: number) => {
-    clearTimeout(ringing.current.get(n));
-    if (ringing.current.delete(n) && !soundRef.current.isHeld(n)) soundRef.current.note(n, false);
+  const waiters = useRef<(() => void)[]>([]);
+  const settled = useCallback(
+    () =>
+      new Promise<void>((done) => {
+        // Once the page has rendered what was just asked of it: the patch's riff takes the sequencer as it does.
+        setTimeout(() => {
+          if (soundRef.current.isSettling()) waiters.current.push(done);
+          else done();
+        }, 0);
+      }),
+    []
+  );
+
+  // ── the notes the tutor plays ──
+  // One line of them, each let go before the next sounds, held while the panel is being set. An answer's own follow on
+  // from each other; another answer's take their place.
+  const line = useRef<{ notes: number[]; seconds: number }[]>([]);
+  const lineOf = useRef<string | undefined>(undefined);
+  const ringing = useRef<{ notes: Set<number>; timer: ReturnType<typeof setTimeout> } | null>(null);
+  const starting = useRef(false);
+  /** `playNext`, for the timer that ends a note. */
+  const goOn = useRef<() => void>(() => undefined);
+  const letGo = useCallback(() => {
+    const now = ringing.current;
+    if (!now) return;
+    ringing.current = null;
+    clearTimeout(now.timer);
+    now.notes.forEach((n) => {
+      if (!soundRef.current.isHeld(n)) soundRef.current.note(n, false);
+    });
   }, []);
   const silence = useCallback(() => {
-    waiting.current = null;
-    [...ringing.current.keys()].forEach(letGo);
+    line.current = [];
+    letGo();
   }, [letGo]);
-  const playNotes = useCallback(
-    async (notes: number[], seconds: number) => {
-      const ask = { notes, seconds };
-      waiting.current = ask;
-      const started = await soundRef.current.start();
-      // Stopped, or asked for other notes, while the sound was starting; or a load holds it for the effect below.
-      if (!live.current || waiting.current !== ask) return;
-      if (started && soundRef.current.isLoading()) return;
-      waiting.current = null;
-      if (!started) return;
-      new Set(notes).forEach((n) => {
-        letGo(n);
-        soundRef.current.note(n, true);
-        ringing.current.set(
-          n,
-          setTimeout(() => letGo(n), seconds * 1000)
-        );
-      });
-    },
-    [letGo]
-  );
-  const { loading } = sound;
+  const playNext = useCallback(async () => {
+    if (starting.current || ringing.current || !line.current.length) return;
+    starting.current = true;
+    const started = await soundRef.current.start();
+    starting.current = false;
+    if (!live.current) return;
+    if (!started) line.current = [];
+    // Held by what the panel is doing: the effect below takes the line up again.
+    if (soundRef.current.isSettling()) return;
+    const next = line.current.shift();
+    if (!next) return;
+    const notes = new Set(next.notes);
+    notes.forEach((n) => soundRef.current.note(n, true));
+    const timer = setTimeout(() => {
+      letGo();
+      goOn.current();
+    }, next.seconds * 1000);
+    ringing.current = { notes, timer };
+  }, [letGo]);
   useEffect(() => {
-    if (loading) {
-      [...ringing.current.keys()].forEach(letGo);
-      return;
-    }
-    const held = waiting.current;
-    if (held) void playNotes(held.notes, held.seconds);
-  }, [loading, letGo, playNotes]);
+    goOn.current = () => void playNext();
+  }, [playNext]);
+  useEffect(() => {
+    if (loading) letGo();
+    if (settling) return;
+    waiters.current.splice(0).forEach((done) => done());
+    void playNext();
+  }, [loading, settling, letGo, playNext]);
   useEffect(() => {
     live.current = true;
-    const all = ringing.current;
     return () => {
       live.current = false;
-      all.forEach(clearTimeout);
-      all.clear();
+      line.current = [];
+      waiters.current = [];
+      clearTimeout(ringing.current?.timer);
+      ringing.current = null;
     };
   }, []);
 
@@ -189,6 +226,12 @@ export function useTutorPage(parts: PageParts): TutorPage {
   useEffect(() => {
     playing.current = p.playing;
   });
+
+  const hides = (view: PageView, lit: boolean) =>
+    p.small &&
+    (TAKES_PANEL.includes(view) ||
+      view === 'sequencer' ||
+      (ON_PANEL.includes(view) && !lit && !p.guided));
 
   const show = (view: PageView, on: boolean, lit: boolean) => {
     if (on) {
@@ -200,7 +243,7 @@ export function useTutorPage(parts: PageParts): TutorPage {
         p.uncover();
       } else if (ON_PANEL.includes(view)) {
         p.show.routing(false);
-        if (!lit && !p.guided) p.uncover();
+        if (hides(view, lit)) p.uncover();
       }
     }
     p.show[view](on);
@@ -247,7 +290,9 @@ export function useTutorPage(parts: PageParts): TutorPage {
     covers: (view) =>
       TAKES_PANEL.includes(view) || DIALOGS.includes(view) || (view === 'sequencer' && p.small),
     blocked,
-    run: (a, { lit = false } = {}) => {
+    hides,
+    settled,
+    run: (a, { lit = false, answer } = {}) => {
       let pattern: Pattern | null = null;
       switch (a.action) {
         case 'open':
@@ -267,7 +312,10 @@ export function useTutorPage(parts: PageParts): TutorPage {
           playing.current = false;
           break;
         case 'play_notes':
-          void playNotes(a.notes, a.seconds);
+          if (lineOf.current !== answer) silence();
+          lineOf.current = answer;
+          line.current.push({ notes: a.notes, seconds: a.seconds });
+          void playNext();
           break;
         case 'set_hold':
           p.setHold(a.on);
@@ -286,7 +334,7 @@ export function useTutorPage(parts: PageParts): TutorPage {
     },
     replace: (a) => {
       const after = blocked(a) ? null : p.target(a);
-      return after && { after, undo: p.replace(a) };
+      return after && { after, ...p.replace(a) };
     },
   };
 }

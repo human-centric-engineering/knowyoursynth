@@ -14,7 +14,7 @@
 import { describe, it, expect, vi, beforeAll, beforeEach, afterEach } from 'vitest';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { SynthPage } from '@/components/app/synth/synth-page';
-import { findStore, focusStore, highlightStore } from '@/components/app/synth/stores';
+import { findStore, focusStore, highlightStore, moveStore } from '@/components/app/synth/stores';
 import { PHONE_PLAYER_QUERY, SMALL_QUERY } from '@/components/app/synth/rotate-prompt';
 import { getSynthDef } from '@/lib/app/synths/defs';
 import { loadSynthDef } from '@/lib/app/synths/defs/load';
@@ -573,5 +573,232 @@ describe('on a small screen', () => {
     answer(use({ action: 'open', view: 'tour' }));
     await ask();
     expect(within(tutor()).getByText(/Press Full panel first/)).toBeTruthy();
+  });
+});
+
+/** Every note on and off sent to the synth, in order: `+60`, `-60`. */
+const played = () =>
+  engine.send.mock.calls
+    .map(([m]) => m as { type: string; n: number })
+    .filter((m) => m.type === 'noteOn' || m.type === 'noteOff')
+    .map((m) => `${m.type === 'noteOn' ? '+' : '-'}${m.n}`);
+
+describe('what waits, and what cancels it', () => {
+  it('sounds the notes of one answer in turn, each let go before the next', async () => {
+    page();
+    answer(
+      use(
+        { action: 'play_notes', notes: [60], seconds: 0.1 },
+        { action: 'play_notes', notes: [64], seconds: 0.1 }
+      )
+    );
+    await ask();
+    await settle(260);
+    expect(played()).toEqual(['+60', '-60', '+64', '-64']);
+  });
+
+  it('drops the notes still to come on Stop, and for another answer’s', async () => {
+    page();
+    const two = [
+      { action: 'play_notes', notes: [60], seconds: 0.3 },
+      { action: 'play_notes', notes: [64], seconds: 0.3 },
+    ];
+    answer(use(...two, { action: 'stop' }));
+    await ask();
+    await settle(350);
+    expect(played()).not.toContain('+64');
+
+    engine.send.mockClear();
+    answer(use(...two));
+    await ask('Again');
+    answer(use({ action: 'play_notes', notes: [72], seconds: 0.1 }));
+    await ask('Another');
+    await settle(350);
+    expect(played()).toEqual(['+60', '-60', '+72', '-72']);
+  });
+
+  /** With motion on: the synth has arrived, and a step's moves take their time. */
+  const inMotion = async () => {
+    matching();
+    page();
+    await waitFor(() => expect(toggle('Hold')).toBeTruthy());
+    await settle(500);
+  };
+
+  it('holds the notes and Play after a step until its moves are made', async () => {
+    await inMotion();
+    answer(
+      use(
+        { action: 'go_to_step', step: 1 },
+        { action: 'play_notes', notes: [48], seconds: 0.1 },
+        { action: 'play' }
+      )
+    );
+    await ask();
+    press(/^Go to step 1, then/);
+    await settle(400);
+    expect(moveStore.get()).not.toBeNull();
+    expect(notes('noteOn')).toEqual([]);
+    expect(done()).toEqual([]);
+    await waitFor(() => expect(notes('noteOn').map((m) => m.n)).toEqual([48]), { timeout: 4000 });
+    expect(moveStore.get()).toBeNull();
+    expect(Number(cutoff())).toBe(1);
+    expect(done()).toEqual(['Played C3', 'Playing']);
+  });
+
+  it('holds another answer’s notes while a step’s moves are made', async () => {
+    await inMotion();
+    answer(use({ action: 'go_to_step', step: 1 }));
+    await ask();
+    answer(use({ action: 'play_notes', notes: [50], seconds: 0.1 }));
+    press('Go to step 1');
+    await ask('Play it');
+    expect(moveStore.get()).not.toBeNull();
+    expect(notes('noteOn')).toEqual([]);
+    await waitFor(() => expect(notes('noteOn').map((m) => m.n)).toEqual([50]), { timeout: 4000 });
+  });
+
+  it.each(['Undo', 'a change to the panel'])(
+    'does nothing more once %s comes first',
+    async (how) => {
+      engine.running = false;
+      let start: (ok: boolean) => void = () => undefined;
+      engine.resume.mockImplementation(
+        () =>
+          new Promise<boolean>((r) => {
+            start = (ok) => {
+              engine.running = ok;
+              r(ok);
+            };
+          })
+      );
+      page();
+      answer(
+        use(
+          { action: 'go_to_step', step: 1 },
+          { action: 'set_tempo', bpm: 150 },
+          { action: 'play_notes', notes: [48] }
+        )
+      );
+      await ask();
+      press(/^Go to step 1, then/);
+      await settle();
+      if (how === 'Undo') press('Undo');
+      else fireEvent.click(toggle('A-440'));
+      await settle();
+      await act(async () => start(true));
+      await settle(30);
+      expect(notes('noteOn')).toEqual([]);
+      answer();
+      await ask('So?');
+      expect(sent()[1].page?.tempo).toBe(100);
+    }
+  );
+});
+
+describe('the Undo of what replaced the patch', () => {
+  const EFFECTS = use({ action: 'set_effects', on: true, delay: { on: true, mix: 0.75 } });
+  const openSequencer = async () => {
+    fireEvent.click(toggle('Sequencer'));
+    await settle();
+  };
+
+  it('puts back the effects rack, the drums and the Count-in the patch reset', async () => {
+    page();
+    await openSequencer();
+    answer(EFFECTS);
+    await ask();
+    fireEvent.click(screen.getByRole('combobox', { name: 'Drums', hidden: true }));
+    fireEvent.click(screen.getByRole('option', { name: 'Funk', hidden: true }));
+    fireEvent.click(screen.getByRole('button', { name: 'Count-in', hidden: true }));
+    await settle();
+    answer(use({ action: 'default_patch' }));
+    await ask('Default');
+    const before = sent()[1].page;
+    expect(before).toMatchObject({
+      effects: { on: true },
+      backing: { drums: 'funk', countIn: false },
+    });
+
+    press('Put the Default patch on');
+    await settle();
+    answer();
+    await ask('Now?');
+    expect(sent()[2].page).toMatchObject({ effects: { on: false }, backing: { countIn: true } });
+
+    press('Undo');
+    await settle();
+    await ask('Back?');
+    expect(sent()[3].page?.effects).toEqual(before?.effects);
+    expect(sent()[3].page?.backing).toEqual(before?.backing);
+  });
+
+  it('takes back the effects set by the same press, and leaves those set since', async () => {
+    page();
+    answer(use({ action: 'default_patch' }, { action: 'set_effects', on: true }));
+    await ask();
+    const before = sent()[0].page?.effects;
+    press(/^Put the Default patch on, then/);
+    await settle(20);
+    answer();
+    await ask('Now?');
+    expect(sent()[1].page?.effects.on).toBe(true);
+    press('Undo');
+    await settle();
+    await ask('Back?');
+    expect(sent()[2].page?.effects).toEqual(before);
+
+    press(/^Put the Default patch on, then/);
+    await settle(20);
+    answer(EFFECTS);
+    await ask('Delay');
+    const since = { on: true, delay: { mix: 0.75 } };
+    press('Undo');
+    await settle();
+    answer();
+    await ask('Still?');
+    expect(sent().at(-1)?.page?.effects).toMatchObject(since);
+  });
+
+  it('keeps the panel’s own history after a Restore', async () => {
+    page();
+    fireEvent.click(toggle('A-440'));
+    answer(use({ action: 'restore_patch' }));
+    await ask();
+    press('Restore the patch');
+    await settle();
+    press('Undo');
+    await settle();
+    const undo = screen
+      .getAllByRole('button', { name: 'Undo', hidden: true })
+      .filter((b) => !tutor().contains(b))[0];
+    expect(undo).toBeEnabled();
+  });
+});
+
+describe('a view beside something left to press, on a small screen', () => {
+  const sheet = () =>
+    within(screen.getByRole('navigation', { name: 'Beside the panel', hidden: true })).getByRole(
+      'button',
+      { name: 'Tutor', hidden: true }
+    );
+
+  it.each([
+    ['a button', { action: 'play' }, 'Play'],
+    ['a refusal', { action: 'go_to_step', step: 9 }, null],
+  ])('keeps the tutor up over %s, and offers the view', async (_what, other, label) => {
+    matching(SMALL_QUERY, '(prefers-reduced-motion: reduce)');
+    engine.running = false;
+    page();
+    answer(use({ action: 'open', view: 'routing' }, other));
+    await ask();
+    expect(sheet()).toHaveAttribute('aria-expanded', 'true');
+    expect(toggle('Signal diagram')).toHaveAttribute('aria-pressed', 'false');
+    if (label) expect(inTutor(label)).toBeTruthy();
+    else expect(within(tutor()).getByText(/There is no step 9/)).toBeTruthy();
+
+    press('Show the signal diagram');
+    await waitFor(() => expect(sheet()).toHaveAttribute('aria-expanded', 'false'));
+    expect(toggle('Signal diagram')).toHaveAttribute('aria-pressed', 'true');
   });
 });

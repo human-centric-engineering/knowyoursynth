@@ -103,7 +103,10 @@ export interface TutorHost {
 /** Page actions waiting under an answer for the learner's press, done together in order. */
 export interface PageAsk {
   id: string;
-  /** The first of a `replace` replaces the patch; a `sound` turns the sound on first; a `view` covers the walkthrough. */
+  /**
+   * The first of a `replace` replaces the patch; a `sound` turns the sound on first; a `view` covers the walkthrough, or
+   * would put the tutor's sheet away over what the answer left in it.
+   */
   kind: 'replace' | 'sound' | 'view';
   actions: PageAction[];
   /** The lesson a step is of: another patch's lesson has other steps. */
@@ -343,6 +346,8 @@ interface Turn {
   lesson: string | null;
   /** The turn has lit a walkthrough, so what would cover it waits. */
   lit: boolean;
+  /** The answer has left the learner something to press, or to read of what was not possible. */
+  leaves: boolean;
   /** The views the turn has opened that would cover one. */
   opened: Set<PageView>;
 }
@@ -518,7 +523,7 @@ export function useTutorChat(host: TutorHost): TutorChat {
           said.push({ text: no, ok: false });
           continue;
         }
-        const { said: text, pattern } = page.run(a, { lit: turn?.lit });
+        const { said: text, pattern } = page.run(a, { lit: turn?.lit, answer: messageId });
         const over = a.action === 'open' && page.covers(a.view) ? a.view : null;
         if (over) turn?.opened.add(over);
         if (a.action === 'close') turn?.opened.delete(a.view);
@@ -565,7 +570,11 @@ export function useTutorChat(host: TutorHost): TutorChat {
       const asks: PageAsk[] = [];
       for (const a of now) {
         if (makesSound(a) && !page.soundOn() && !page.blocked(a)) sounds.push(a);
-        else if (a.action === 'open' && turn.lit && page.covers(a.view) && !page.blocked(a))
+        else if (
+          a.action === 'open' &&
+          !page.blocked(a) &&
+          ((turn.lit && page.covers(a.view)) || (turn.leaves && page.hides(a.view, turn.lit)))
+        )
           asks.push(ask('view', [a]));
         else runNow(turn.assistantId, [a], turn);
       }
@@ -662,10 +671,16 @@ export function useTutorChat(host: TutorHost): TutorChat {
           design: { design, count: (m.design?.count ?? 0) + 1, after, undone: false },
         }));
       }
-      for (const r of results) {
+      const calls = results.flatMap((r) => {
         const actions = readPageActions(def, r.capabilitySlug, r.result);
-        if (actions && live.current) takePageActions(turn, actions);
-      }
+        return actions ? [actions] : [];
+      });
+      // Known before any view opens, so none puts the tutor away over it.
+      const { page } = hostRef.current;
+      const leaves = (a: PageAction) =>
+        isReplace(a) || !!page.blocked(a) || (makesSound(a) && !page.soundOn());
+      if (proposals.length || lastPattern || calls.some((c) => c.some(leaves))) turn.leaves = true;
+      if (live.current) calls.forEach((c) => takePageActions(turn, c));
     },
     [patch, patchPage, openAt, takePageActions]
   );
@@ -783,6 +798,7 @@ export function useTutorChat(host: TutorHost): TutorChat {
         page: pageState(host.page),
         lesson: host.page.lessonId,
         lit: false,
+        leaves: false,
         opened: new Set(),
       };
       setBusy(true);
@@ -961,12 +977,17 @@ export function useTutorChat(host: TutorHost): TutorChat {
           asks: p.asks.map((x) => (x.id === ask.id ? { ...x, applied: { after: done.after } } : x)),
         }));
         if (!rest.length) return;
-        // The sound is started here, inside the press. The rest waits for the page to have rendered the patch: its riff
-        // takes the sequencer as it does, and would take back a tempo.
+        // The sound is started here, inside the press. The rest waits for the panel to be set, moves and all, and is
+        // dropped if by then the learner has undone this, or put something else on the panel.
         const started = rest.some(makesSound) ? now.startSound() : Promise.resolve(true);
-        void started.then((ok) =>
-          setTimeout(() => runNow(m.id, ok ? rest : rest.filter((a) => !makesSound(a))), 0)
-        );
+        void started.then(async (ok) => {
+          await now.settled();
+          const still =
+            undos.current.get(ask.id) === done.undo && samePanel(hostRef.current.panel, done.after);
+          if (!still) return;
+          runNow(m.id, ok ? rest : rest.filter((a) => !makesSound(a)));
+          done.settle();
+        });
         return;
       }
       if (ask.kind === 'view') {

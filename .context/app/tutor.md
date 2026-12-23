@@ -634,7 +634,8 @@ above the number of synths.
   sound, the Lesson panel shows its lesson (_Designed by the AI tutor_, _AI designed · check by ear_),
   "Loaded:" names it _from the tutor_, and no library sound is current. Stepping through its lesson
   keeps it open, and Restore builds it again. The chip's Undo puts back everything that was on the
-  panel before: the sound, the step, one of the user's sounds or a shared one. It is enabled once
+  panel before: the sound, the step, one of the user's sounds or a shared one, and the effects rack, drums and
+  Count-in, but for any set since. It is enabled once
   the turn has ended, while that design is open and the panel still shows it. A turn that designs
   two opens each in turn, and one Undo goes back to before the first. Undoing a later turn's design
   opens the earlier one again, so its Undo comes back: designs undo in the order they opened.
@@ -728,17 +729,23 @@ screen, the piano, the harmonics, the magnifier, help).
 - **Done once, as the frame arrives.** Under the answer, a line says each thing done, or why it was not possible. A
   conversation read back carries only text and sources, so it has nothing to run.
 - **What replaces the patch waits.** At most one in a call, and what follows it in the call waits for the same press ("Go
-  to step 3, then play"). The turn's last offer is the one that stands, and the button waits for the turn to end. Its Undo
-  is a designed sound's: the panel, the lesson and where the patch came from go back, while the panel still shows what the
-  button put there. The effects rack, which choosing a patch may set, is left as it is.
+  to step 3, then play"), then for the panel to be set: a load, or the step's moves. It is dropped if by then the learner
+  has pressed Undo or changed the panel. The turn's last offer is the one that stands, and the button waits for the turn
+  to end.
+- **Its Undo is a designed sound's** (`undoable` in `synth-page.tsx`): the panel, the lesson, where the patch came from,
+  and the effects rack, drums and Count-in where choosing the patch reset them. The effects the same press set go back too;
+  ones set since stay. It is offered while the panel still shows what the button put there. The panel's own history starts
+  again only when the Undo brings back a different patch, not after a Restore.
 - **A step is of the lesson it was offered for.** Open another patch and the offer says so instead.
-- **Playing while a patch loads** waits for the load to end. The tutor's notes go straight to the synth, not through the
-  page's keys, which can write a note onto a sequencer step.
+- **Notes are one line.** An answer's notes follow each other, each let go before the next. Another answer's notes, Stop
+  and leaving the page drop those still to come. While a patch loads or a step's moves are made, they wait for the panel to
+  be set. They go straight to the synth, not through the page's keys, which can write a note onto a sequencer step.
 - **With a walkthrough in the same answer**, the walkthrough has the panel, whichever came first. A view that would cover
   it (the signal diagram, Explain sections, the tour, the dialogs, and the sequencer below `lg`) becomes a button. In a
   later answer the view opens, and those that take the panel close the walkthrough.
 - **Nothing opens behind the tutor.** Below `lg` a view on the panel puts the tutor's sheet away, and the sequencer's sheet
-  takes its place. From `lg` up the signal diagram is drawn clear of the drawer. The phone player has no panel to show a
+  takes its place. When the same answer left
+  something to press or read, the view is a button instead. From `lg` up the signal diagram is drawn clear of the drawer. The phone player has no panel to show a
   view on, so the learner is told to press Full panel. Rejected: switching the view for them, which is a choice the page
   remembers.
 

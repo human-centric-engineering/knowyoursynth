@@ -134,6 +134,9 @@ export function usePanelHistory<S extends Panelled>(
   loading: boolean;
   /** `loading` as it is this moment, for a note that comes between renders. */
   isLoading: () => boolean;
+  /** The panel is not yet what the session holds: a patch loading, or a lesson step's moves being made. */
+  settling: boolean;
+  isSettling: () => boolean;
 } {
   const [history, setHistory] = useState<PanelHistory>(emptyHistory);
   const historyRef = useRef(history);
@@ -172,6 +175,8 @@ export function usePanelHistory<S extends Panelled>(
   const finishShowing = useCallback(() => showing.current?.finish(), []);
   // A lesson step's moves being shown (`walk`): a session landing from elsewhere meanwhile finishes them.
   const walking = useRef(false);
+  const [walkShown, setWalkShown] = useState(false);
+  const isSettling = useCallback(() => loadingRef.current || walking.current, []);
   // On the way out, finished without telling the page a load has ended: it is going, and must not start its Play.
   const leave = useCallback(() => {
     onLoadRef.current = undefined;
@@ -422,6 +427,7 @@ export function usePanelHistory<S extends Panelled>(
         cancelAnimationFrame(pending.frame);
         if (showing.current?.finish === done) showing.current = null;
         walking.current = false;
+        setWalkShown(false);
         moveStore.set(null);
         if (lit && highlightStore.get() === mine) highlightStore.set(lit);
         show(null);
@@ -452,6 +458,7 @@ export function usePanelHistory<S extends Panelled>(
       };
       showing.current = { finish: done };
       walking.current = true;
+      setWalkShown(true);
       // The panel shows the step before in the same render as the session takes the step.
       show(from);
       setSess(marked(fn, 'walk'));
@@ -506,5 +513,7 @@ export function usePanelHistory<S extends Panelled>(
     shown,
     loading,
     isLoading,
+    settling: loading || walkShown,
+    isSettling,
   };
 }

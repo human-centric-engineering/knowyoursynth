@@ -727,6 +727,8 @@ function Synth({
     shown: historyShown,
     loading,
     isLoading,
+    settling,
+    isSettling,
   } = usePanelHistory(stored, setSess, synthDef, takeOver, onLoad);
   // The panel as it is now, for the version toggle, which reads it after loading the other member's definition.
   const storedRef = useRef(stored);
@@ -2103,8 +2105,11 @@ function Synth({
     settledNow.current = settingsSettled;
   });
   const pendingFx = useRef<ChosenPatch['fx'] | undefined>(undefined);
+  /** The last patch chosen, for the tutor's Undo to know what choosing one set (`undoable`). */
+  const lastChosen = useRef<ChosenPatch | null>(null);
   const choosePatch = useCallback(
     (chosen: ChosenPatch = { drums: 'auto', fx: null }) => {
+      lastChosen.current = chosen;
       newPatch(chosen.drums);
       if (settledNow.current) {
         pendingFx.current = undefined;
@@ -2539,11 +2544,24 @@ function Synth({
     if (playing) void playRiff();
   };
 
-  // What is on the panel now, and its Undo: puts back the sound, its lesson and step, and one shared or carried here.
-  const rememberPanel = () => {
+  // What the session does not name but tells one patch from another, as last rendered.
+  const unnamed = useRef({ designed, sibling, sharedPanel });
+  useEffect(() => {
+    unnamed.current = { designed, sibling, sharedPanel };
+  });
+  // Makes a change to the patch on the panel, and its Undo: puts back the sound, its lesson and step, one shared or
+  // carried here, and the rack, drums and Count-in where choosing the patch reset them, unless the visitor has set them
+  // since. `settle` counts what is on the rack now as the change's own.
+  const undoable = (change: () => void) => {
     const before = { sess: stored, designed, sibling, sharedPanel, carryNote };
-    return () => {
+    const set = { fx: fxNow.current, drums: backing.drums, countIn: backing.countIn };
+    lastChosen.current = null;
+    change();
+    const chosen = lastChosen.current as ChosenPatch | null;
+    let left = fxNow.current;
+    const undo = () => {
       openSeq.current++;
+      const now = unnamed.current;
       setDesigned(before.designed);
       setSibling(before.sibling);
       setCarryNote(before.carryNote);
@@ -2551,31 +2569,38 @@ function Synth({
         setSharedPanel(before.sharedPanel);
         writeStored(sharedFromKey(synthId), shared.slug);
       }
-      // Afresh, whatever the panel goes back to: a sibling's sound names no sound, as the design did, so the history
-      // would otherwise run on and panel Undo put the design back under the sibling's name (t-326).
-      glide(() => before.sess, { fresh: true });
+      // Afresh when it is another patch the session does not name: the history would otherwise run on and panel Undo
+      // put a design back under a sibling's name (t-326). After a Restore it is the same patch, and keeps its history.
+      const another =
+        now.designed !== before.designed ||
+        now.sibling?.key !== before.sibling?.key ||
+        !now.sharedPanel !== !before.sharedPanel;
+      glide(() => before.sess, { fresh: another });
+      const rack = JSON.stringify(fxNow.current);
+      if (rack === JSON.stringify(left) && rack !== JSON.stringify(set.fx)) changeRack(set.fx);
+      if (chosen) backing.undoNewPatch(set, chosen.drums);
     };
+    return { undo, settle: () => void (left = fxNow.current) };
   };
   // A sound the tutor designed opens as choosing a library sound does, with its own lesson in the Lesson panel. The
   // tutor's Undo is handed what puts back everything that was on the panel before, its lesson and step included.
-  const openDesign = (d: TutorDesign) => {
-    const putBack = rememberPanel();
-    openSeq.current++;
-    focusStore.set(null);
-    leaveShared();
-    setDesigned(d);
-    setSibling(null);
-    // The session names no sound for a design, as for a sibling's sound or another design before it: the history is
-    // started afresh by hand.
-    glide(
-      () => ({ presetId: null, step: null, soundId: null, ...presetState(synthDef, d.preset) }),
-      { fresh: true }
-    );
-    choosePatch();
-    // Counted in as it starts again on the new patch (t-278).
-    if (playing) void playRiff();
-    return putBack;
-  };
+  const openDesign = (d: TutorDesign) =>
+    undoable(() => {
+      openSeq.current++;
+      focusStore.set(null);
+      leaveShared();
+      setDesigned(d);
+      setSibling(null);
+      // The session names no sound for a design, as for a sibling's sound or another design before it: the history is
+      // started afresh by hand.
+      glide(
+        () => ({ presetId: null, step: null, soundId: null, ...presetState(synthDef, d.preset) }),
+        { fresh: true }
+      );
+      choosePatch();
+      // Counted in as it starts again on the new patch (t-278).
+      if (playing) void playRiff();
+    }).undo;
   // A family sibling's sound (t-322) opens as choosing a library sound does, its one step as its lesson, and says what of
   // it did not come across as it was, as the version toggle's carry does. It is no library sound of this synth's, so
   // nothing on the panel names one: Save keeps it as a new sound of the user's here.
@@ -3534,23 +3559,23 @@ function Synth({
     setTempo: (bpm) => seq.edit((p) => ({ ...p, bpm }), { group: 'bpm' }),
     setFx: changeRack,
     target: tutorTarget,
-    replace: (a) => {
-      const putBack = rememberPanel();
-      if (a.action === 'default_patch') selectPreset(defaultSound.id);
-      else if (a.action === 'restore_patch') restoreSound();
-      else {
-        // Shown being made from the step before, as Next step shows it, with the lesson open at it.
-        setStep(a.action === 'finish_lesson' ? null : lessonStep(a.step), 'next');
-        if (chosenView.shown === 'phone') setSheet(null);
-        else openSection('build');
-      }
-      return putBack;
-    },
+    replace: (a) =>
+      undoable(() => {
+        if (a.action === 'default_patch') selectPreset(defaultSound.id);
+        else if (a.action === 'restore_patch') restoreSound();
+        else {
+          // Shown being made from the step before, as Next step shows it, with the lesson open at it.
+          setStep(a.action === 'finish_lesson' ? null : lessonStep(a.step), 'next');
+          if (chosenView.shown === 'phone') setSheet(null);
+          else openSection('build');
+        }
+      }),
     sound: {
       on: () => !!engine?.running,
       start: ensureAudio,
       loading,
-      isLoading,
+      settling,
+      isSettling,
       note: (n, on) => engine?.send(on ? { type: 'noteOn', n, v: 0.85 } : { type: 'noteOff', n }),
       isHeld: (n) => downRef.current.has(n) || heldRef.current.has(n),
     },

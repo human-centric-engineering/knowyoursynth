@@ -60,6 +60,8 @@ export interface Backing {
   beat: DrumBeatId | null;
   /** A patch was chosen: the drums go to Match (or `drums`, Off for a Default Saw playing its scale) and the Count-in comes on. */
   newPatch: (drums?: 'auto' | 'off') => void;
+  /** Takes back what `newPatch(drums)` set, to how they were before it, leaving either the visitor has set since. */
+  undoNewPatch: (before: Pick<BackingPref, 'drums' | 'countIn'>, drums: 'auto' | 'off') => void;
 }
 
 const parsePref = (raw: unknown): BackingPref => {
@@ -111,5 +113,11 @@ export function useBacking(
     matched,
     beat,
     newPatch: (drums = 'auto') => setPref((p) => ({ ...p, drums, countIn: true })),
+    undoNewPatch: (before, drums) =>
+      setPref((p) => ({
+        ...p,
+        drums: p.drums === drums ? before.drums : p.drums,
+        countIn: p.countIn ? before.countIn : p.countIn,
+      })),
   };
 }
