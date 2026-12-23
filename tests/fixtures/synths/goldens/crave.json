@@ -1,0 +1,974 @@
+{
+  "id": "crave",
+  "readouts": {
+    "vco.freq": [
+      "-12 st",
+      "-9.6 st",
+      "-7.2 st",
+      "-4.8 st",
+      "-2.4 st",
+      "0 st",
+      "+2.4 st",
+      "+4.8 st",
+      "+7.2 st",
+      "+9.6 st",
+      "+12 st"
+    ],
+    "vco.pw": [
+      "5 %",
+      "14 %",
+      "23 %",
+      "32 %",
+      "41 %",
+      "50 %",
+      "59 %",
+      "68 %",
+      "77 %",
+      "86 %",
+      "95 %"
+    ],
+    "vcomod.amount": [
+      "±0.0 st at ±5 V",
+      "±0.6 st at ±5 V",
+      "±2.4 st at ±5 V",
+      "±5.4 st at ±5 V",
+      "±9.6 st at ±5 V",
+      "±15.0 st at ±5 V",
+      "±21.6 st at ±5 V",
+      "±29.4 st at ±5 V",
+      "±38.4 st at ±5 V",
+      "±48.6 st at ±5 V",
+      "±60.0 st at ±5 V"
+    ],
+    "mix.mix": [
+      "OSC only",
+      "OSC 90 % · noise / EXT 10 %",
+      "OSC 80 % · noise / EXT 20 %",
+      "OSC 70 % · noise / EXT 30 %",
+      "OSC 60 % · noise / EXT 40 %",
+      "OSC 50 % · noise / EXT 50 %",
+      "OSC 40 % · noise / EXT 60 %",
+      "OSC 30 % · noise / EXT 70 %",
+      "OSC 20 % · noise / EXT 80 %",
+      "OSC 10 % · noise / EXT 90 %",
+      "noise / EXT only"
+    ],
+    "vcf.cutoff": [
+      "20 Hz",
+      "40 Hz",
+      "80 Hz",
+      "159 Hz",
+      "317 Hz",
+      "632 Hz",
+      "1.3 kHz",
+      "2.5 kHz",
+      "5.0 kHz",
+      "10 kHz",
+      "20 kHz"
+    ],
+    "vcf.mod_amount": [
+      "+0.0 oct",
+      "+0.8 oct",
+      "+1.6 oct",
+      "+2.4 oct",
+      "+3.2 oct",
+      "+4.0 oct",
+      "+4.8 oct",
+      "+5.6 oct",
+      "+6.4 oct",
+      "+7.2 oct",
+      "+8.0 oct"
+    ],
+    "eg.attack": [
+      "2 ms",
+      "4 ms",
+      "9 ms",
+      "18 ms",
+      "37 ms",
+      "77 ms",
+      "160 ms",
+      "330 ms",
+      "690 ms",
+      "1.4 s",
+      "3.0 s"
+    ],
+    "eg.decay": [
+      "2 ms",
+      "4 ms",
+      "10 ms",
+      "21 ms",
+      "46 ms",
+      "100 ms",
+      "220 ms",
+      "480 ms",
+      "1.0 s",
+      "2.3 s",
+      "5.0 s"
+    ],
+    "eg.sustain_level": [
+      "0.0 V",
+      "0.8 V",
+      "1.6 V",
+      "2.4 V",
+      "3.2 V",
+      "4.0 V",
+      "4.8 V",
+      "5.6 V",
+      "6.4 V",
+      "7.2 V",
+      "8.0 V"
+    ],
+    "lfo.rate": [
+      "0.10 Hz",
+      "0.23 Hz",
+      "0.51 Hz",
+      "1.16 Hz",
+      "2.62 Hz",
+      "5.92 Hz",
+      "13 Hz",
+      "30 Hz",
+      "68 Hz",
+      "155 Hz",
+      "350 Hz"
+    ],
+    "glide.time": [
+      "0 ms",
+      "2 ms",
+      "16 ms",
+      "54 ms",
+      "130 ms",
+      "250 ms",
+      "430 ms",
+      "690 ms",
+      "1.0 s",
+      "1.5 s",
+      "2.0 s"
+    ],
+    "vcmix.mix": [
+      "MIX 1 100 % · MIX 2 0 %",
+      "MIX 1 90 % · MIX 2 10 %",
+      "MIX 1 80 % · MIX 2 20 %",
+      "MIX 1 70 % · MIX 2 30 %",
+      "MIX 1 60 % · MIX 2 40 %",
+      "MIX 1 50 % · MIX 2 50 %",
+      "MIX 1 40 % · MIX 2 60 %",
+      "MIX 1 30 % · MIX 2 70 %",
+      "MIX 1 20 % · MIX 2 80 %",
+      "MIX 1 10 % · MIX 2 90 %",
+      "MIX 1 0 % · MIX 2 100 %"
+    ],
+    "seq.tempo": [
+      "20 BPM",
+      "26 BPM",
+      "34 BPM",
+      "45 BPM",
+      "59 BPM",
+      "77 BPM",
+      "102 BPM",
+      "133 BPM",
+      "175 BPM",
+      "229 BPM",
+      "300 BPM"
+    ]
+  },
+  "engine": {
+    "init": {
+      "acid": { "amp": 0.35, "cut": 1.2, "decay": 0.1 },
+      "att": [0, 1],
+      "att1Add": true,
+      "env1": { "a": 0.002, "d": 0.1, "r": 0.1, "s": 1 },
+      "env2": { "a": 0.001, "d": 0.1, "r": 0.1, "s": 0 },
+      "ext": { "level": 1 },
+      "filter": {
+        "cutoff": 20000,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      },
+      "glide": { "legato": false, "time": 0 },
+      "lfo": { "keySync": false, "maxHz": 600, "mix": { "tri": 1 }, "rate": 5.916079783099616 },
+      "noise": { "color": "white", "level": 0 },
+      "normals": {
+        "att1In": ["inv1", -1],
+        "att2In": "env1",
+        "inv1A": "invert",
+        "inv1In": "one",
+        "sum1A": ["invert", -1],
+        "sum1B": "att1"
+      },
+      "osc": [{ "level": 1, "mix": { "rsaw": 0.8 }, "pw": 0.5, "pwMute": true, "semi": 0 }],
+      "oscOuts": true,
+      "routes": [],
+      "sh": { "glide": 0, "rate": 8 },
+      "slew": { "time": 0 },
+      "trig": { "drone": false, "repeat": false, "retrig": false },
+      "tune": 0,
+      "vca": { "bias": 0, "envSrc": "env1" },
+      "volume": 0.5453391388693143
+    },
+    "vco.freq=-5": {
+      "osc": [{ "level": 1, "mix": { "rsaw": 0.8 }, "pw": 0.5, "pwMute": true, "semi": -12 }]
+    },
+    "vco.freq=-2.5": {
+      "osc": [{ "level": 1, "mix": { "rsaw": 0.8 }, "pw": 0.5, "pwMute": true, "semi": -6 }]
+    },
+    "vco.freq=2.5": {
+      "osc": [{ "level": 1, "mix": { "rsaw": 0.8 }, "pw": 0.5, "pwMute": true, "semi": 6 }]
+    },
+    "vco.freq=5": {
+      "osc": [{ "level": 1, "mix": { "rsaw": 0.8 }, "pw": 0.5, "pwMute": true, "semi": 12 }]
+    },
+    "vco.pw=0": {
+      "osc": [{ "level": 1, "mix": { "rsaw": 0.8 }, "pw": 0.05, "pwMute": true, "semi": 0 }]
+    },
+    "vco.pw=2.5": {
+      "osc": [{ "level": 1, "mix": { "rsaw": 0.8 }, "pw": 0.275, "pwMute": true, "semi": 0 }]
+    },
+    "vco.pw=7.5": {
+      "osc": [
+        { "level": 1, "mix": { "rsaw": 0.8 }, "pw": 0.7250000000000001, "pwMute": true, "semi": 0 }
+      ]
+    },
+    "vco.pw=10": {
+      "osc": [
+        { "level": 1, "mix": { "rsaw": 0.8 }, "pw": 0.9500000000000001, "pwMute": true, "semi": 0 }
+      ]
+    },
+    "vco.wave=\"pulse\"": {
+      "osc": [{ "level": 1, "mix": { "pulse": 0.75 }, "pw": 0.5, "pwMute": true, "semi": 0 }]
+    },
+    "vcomod.amount=2.5": { "routes": [{ "amt": 3.75, "dst": "pitch1", "src": "lfo" }] },
+    "vcomod.amount=5": { "routes": [{ "amt": 15, "dst": "pitch1", "src": "lfo" }] },
+    "vcomod.amount=7.5": { "routes": [{ "amt": 33.75, "dst": "pitch1", "src": "lfo" }] },
+    "vcomod.amount=10": { "routes": [{ "amt": 60, "dst": "pitch1", "src": "lfo" }] },
+    "vcomod.source=\"eg\"": {},
+    "mix.mix=-2.5": {
+      "noise": { "color": "white", "level": 0.175 },
+      "osc": [{ "level": 0.75, "mix": { "rsaw": 0.8 }, "pw": 0.5, "pwMute": true, "semi": 0 }]
+    },
+    "mix.mix=0": {
+      "noise": { "color": "white", "level": 0.35 },
+      "osc": [{ "level": 0.5, "mix": { "rsaw": 0.8 }, "pw": 0.5, "pwMute": true, "semi": 0 }]
+    },
+    "mix.mix=2.5": {
+      "noise": { "color": "white", "level": 0.5249999999999999 },
+      "osc": [{ "level": 0.25, "mix": { "rsaw": 0.8 }, "pw": 0.5, "pwMute": true, "semi": 0 }]
+    },
+    "mix.mix=5": {
+      "noise": { "color": "white", "level": 0.7 },
+      "osc": [{ "level": 0, "mix": { "rsaw": 0.8 }, "pw": 0.5, "pwMute": true, "semi": 0 }]
+    },
+    "vcomod.dest=\"pw\"": {},
+    "vcf.cutoff=0": {
+      "filter": {
+        "cutoff": 20,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      }
+    },
+    "vcf.cutoff=2.5": {
+      "filter": {
+        "cutoff": 112.46826503806983,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      }
+    },
+    "vcf.cutoff=5": {
+      "filter": {
+        "cutoff": 632.4555320336758,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      }
+    },
+    "vcf.cutoff=7.5": {
+      "filter": {
+        "cutoff": 3556.5588200778457,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      }
+    },
+    "vcf.mode=\"hp\"": {
+      "filter": {
+        "cutoff": 20000,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "hp",
+        "res": 0,
+        "type": "ladder"
+      }
+    },
+    "vcf.resonance=2.5": {
+      "filter": {
+        "cutoff": 20000,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0.3125,
+        "type": "ladder"
+      }
+    },
+    "vcf.resonance=5": {
+      "filter": {
+        "cutoff": 20000,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0.625,
+        "type": "ladder"
+      }
+    },
+    "vcf.resonance=7.5": {
+      "filter": {
+        "cutoff": 20000,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0.9375,
+        "type": "ladder"
+      }
+    },
+    "vcf.resonance=10": {
+      "filter": {
+        "cutoff": 20000,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 1.1,
+        "type": "ladder"
+      }
+    },
+    "vcf.mod_source=\"lfo\"": {},
+    "vcf.mod_amount=2.5": { "routes": [{ "amt": 2, "dst": "cutoff", "src": "env1" }] },
+    "vcf.mod_amount=5": { "routes": [{ "amt": 4, "dst": "cutoff", "src": "env1" }] },
+    "vcf.mod_amount=7.5": { "routes": [{ "amt": 6, "dst": "cutoff", "src": "env1" }] },
+    "vcf.mod_amount=10": { "routes": [{ "amt": 8, "dst": "cutoff", "src": "env1" }] },
+    "vcf.mod_polarity=\"neg\"": {},
+    "vca.volume=0": { "volume": 0 },
+    "vca.volume=2.5": { "volume": 0.09473228540689989 },
+    "vca.volume=5": { "volume": 0.3077861033362291 },
+    "vca.volume=7.5": { "volume": 0.61320282613276 },
+    "vca.volume=10": { "volume": 1 },
+    "vca.mode=\"on\"": { "vca": { "bias": 1, "envSrc": "none" } },
+    "eg.attack=2.5": { "env1": { "a": 0.012446659545769567, "d": 0.1, "r": 0.1, "s": 1 } },
+    "eg.attack=5": { "env1": { "a": 0.07745966692414834, "d": 0.1, "r": 0.1, "s": 1 } },
+    "eg.attack=7.5": { "env1": { "a": 0.48205705136679106, "d": 0.1, "r": 0.1, "s": 1 } },
+    "eg.attack=10": { "env1": { "a": 3, "d": 0.1, "r": 0.1, "s": 1 } },
+    "eg.decay=0": {
+      "acid": { "amp": 0.35, "cut": 1.2, "decay": 0.002 },
+      "env1": { "a": 0.002, "d": 0.002, "r": 0.002, "s": 1 }
+    },
+    "eg.decay=2.5": {
+      "acid": { "amp": 0.35, "cut": 1.2, "decay": 0.01414213562373095 },
+      "env1": { "a": 0.002, "d": 0.01414213562373095, "r": 0.01414213562373095, "s": 1 }
+    },
+    "eg.decay=7.5": {
+      "acid": { "amp": 0.35, "cut": 1.2, "decay": 0.7071067811865476 },
+      "env1": { "a": 0.002, "d": 0.7071067811865476, "r": 0.7071067811865476, "s": 1 }
+    },
+    "eg.decay=10": {
+      "acid": { "amp": 0.35, "cut": 1.2, "decay": 5 },
+      "env1": { "a": 0.002, "d": 5, "r": 5, "s": 1 }
+    },
+    "eg.sustain_level=0": { "env1": { "a": 0.002, "d": 0.1, "r": 0.1, "s": 0 } },
+    "eg.sustain_level=2.5": { "env1": { "a": 0.002, "d": 0.1, "r": 0.1, "s": 0.25 } },
+    "eg.sustain_level=5": { "env1": { "a": 0.002, "d": 0.1, "r": 0.1, "s": 0.5 } },
+    "eg.sustain_level=7.5": { "env1": { "a": 0.002, "d": 0.1, "r": 0.1, "s": 0.75 } },
+    "eg.sustain=\"off\"": {
+      "env1": { "a": 0.002, "d": 0.1, "r": 0.1, "s": 0 },
+      "trig": { "drone": false, "repeat": false, "retrig": true }
+    },
+    "lfo.rate=0": { "lfo": { "keySync": false, "maxHz": 600, "mix": { "tri": 1 }, "rate": 0.1 } },
+    "lfo.rate=2.5": {
+      "lfo": { "keySync": false, "maxHz": 600, "mix": { "tri": 1 }, "rate": 0.7691605673134587 }
+    },
+    "lfo.rate=7.5": {
+      "lfo": { "keySync": false, "maxHz": 600, "mix": { "tri": 1 }, "rate": 45.50415282240584 }
+    },
+    "lfo.rate=10": { "lfo": { "keySync": false, "maxHz": 600, "mix": { "tri": 1 }, "rate": 350 } },
+    "lfo.wave=\"sq\"": {
+      "lfo": { "keySync": false, "maxHz": 600, "mix": { "sq": 1 }, "rate": 5.916079783099616 }
+    },
+    "glide.time=2.5": { "glide": { "legato": false, "time": 0.03125 } },
+    "glide.time=5": { "glide": { "legato": false, "time": 0.25 } },
+    "glide.time=7.5": { "glide": { "legato": false, "time": 0.84375 } },
+    "glide.time=10": { "glide": { "legato": false, "time": 2 } },
+    "vcmix.mix=2.5": { "att": [0.25, 1] },
+    "vcmix.mix=5": { "att": [0.5, 1] },
+    "vcmix.mix=7.5": { "att": [0.75, 1] },
+    "vcmix.mix=10": { "att": [1, 1] },
+    "seq.tempo=0": { "sh": { "glide": 0, "rate": 1.3333333333333333 } },
+    "seq.tempo=2.5": { "sh": { "glide": 0, "rate": 2.6239862283539073 } },
+    "seq.tempo=5": { "sh": { "glide": 0, "rate": 5.163977794943222 } },
+    "seq.tempo=7.5": { "sh": { "glide": 0, "rate": 10.162654963092296 } },
+    "seq.tempo=10": { "sh": { "glide": 0, "rate": 20 } },
+    "seq.hold_rest=true": {},
+    "seq.reset_accent=true": {},
+    "arp.on=\"on\"": {
+      "arp": { "bpm": 120, "gate": 0.5, "hold": false, "mode": "up", "octaves": 1, "on": true },
+      "lfo": {
+        "common": true,
+        "keySync": false,
+        "maxHz": 600,
+        "mix": { "tri": 1 },
+        "rate": 5.916079783099616
+      },
+      "poly": { "mono": true, "stack": 1, "voices": 1 }
+    },
+    "arp.on=\"latch\"": {
+      "arp": { "bpm": 120, "gate": 0.5, "hold": true, "mode": "up", "octaves": 1, "on": true },
+      "lfo": {
+        "common": true,
+        "keySync": false,
+        "maxHz": 600,
+        "mix": { "tri": 1 },
+        "rate": 5.916079783099616
+      },
+      "poly": { "mono": true, "stack": 1, "voices": 1 }
+    },
+    "seq.pattern=true": {},
+    "seq.shift=true": {},
+    "seq.page=true": {},
+    "seq.run=true": {},
+    "seq.rec=true": {},
+    "seq.down=true": {},
+    "seq.up=true": {},
+    "seq.key1=true": {},
+    "seq.key2=true": {},
+    "seq.key3=true": {},
+    "seq.key4=true": {},
+    "seq.key5=true": {},
+    "seq.key6=true": {},
+    "seq.key7=true": {},
+    "seq.key8=true": {},
+    "seq.key9=true": {},
+    "seq.key10=true": {},
+    "seq.key11=true": {},
+    "seq.key12=true": {},
+    "seq.key13=true": {},
+    "wheel=1": {},
+    "patched:j.vco_1voct": {},
+    "patched:j.vco_linfm": {},
+    "patched:j.vco_mod": {},
+    "patched:j.vcf_cutoff": {},
+    "patched:j.vcf_res": {},
+    "patched:j.mix1": {},
+    "patched:j.mix2": {},
+    "patched:j.vcmix_ctrl": {},
+    "patched:j.mult_in": {},
+    "patched:j.mult1": {},
+    "patched:j.mult2": {},
+    "patched:j.pulse_out": {},
+    "patched:j.saw_out": {},
+    "patched:j.eg_out": {},
+    "patched:j.noise_out": {},
+    "patched:j.vca_out": {},
+    "patched:j.mix_cv": {
+      "routes": [
+        { "amt": -0.1, "dst": "lvl1", "src": "slew" },
+        { "amt": 0.06999999999999999, "dst": "noiseLvl", "src": "slew" }
+      ],
+      "slew": { "range": [0, 10], "time": 0 }
+    },
+    "patched:j.ext_audio": {},
+    "patched:j.tempo": {},
+    "patched:j.run_stop": {},
+    "patched:j.reset": {},
+    "patched:j.hold": {},
+    "patched:j.gate_in": {},
+    "patched:j.vca_cv": {},
+    "patched:j.lfo_rate": {},
+    "patched:j.lfo_tri": {},
+    "patched:j.lfo_sq": {},
+    "patched:j.vcmix_out": {},
+    "patched:j.assign": {},
+    "patched:j.kb_out": {},
+    "patched:j.gate_out": {},
+    "patched:j.vcf_out": {},
+    "patched:j.phones": {},
+    "patched:j.midi_in": {},
+    "patched:j.midi_out": {},
+    "patched:*": {
+      "routes": [
+        { "amt": -0.1, "dst": "lvl1", "src": "slew" },
+        { "amt": -0.1, "by": "slew", "dst": "extIn", "src": "inv2" }
+      ],
+      "slew": { "range": [0, 10], "time": 0 }
+    },
+    "patched:* vco.freq=-5": {
+      "osc": [{ "level": 1, "mix": { "rsaw": 0.8 }, "pw": 0.5, "pwMute": true, "semi": -12 }]
+    },
+    "patched:* vco.freq=-2.5": {
+      "osc": [{ "level": 1, "mix": { "rsaw": 0.8 }, "pw": 0.5, "pwMute": true, "semi": -6 }]
+    },
+    "patched:* vco.freq=2.5": {
+      "osc": [{ "level": 1, "mix": { "rsaw": 0.8 }, "pw": 0.5, "pwMute": true, "semi": 6 }]
+    },
+    "patched:* vco.freq=5": {
+      "osc": [{ "level": 1, "mix": { "rsaw": 0.8 }, "pw": 0.5, "pwMute": true, "semi": 12 }]
+    },
+    "patched:* vco.pw=0": {
+      "osc": [{ "level": 1, "mix": { "rsaw": 0.8 }, "pw": 0.05, "pwMute": true, "semi": 0 }]
+    },
+    "patched:* vco.pw=2.5": {
+      "osc": [{ "level": 1, "mix": { "rsaw": 0.8 }, "pw": 0.275, "pwMute": true, "semi": 0 }]
+    },
+    "patched:* vco.pw=7.5": {
+      "osc": [
+        { "level": 1, "mix": { "rsaw": 0.8 }, "pw": 0.7250000000000001, "pwMute": true, "semi": 0 }
+      ]
+    },
+    "patched:* vco.pw=10": {
+      "osc": [
+        { "level": 1, "mix": { "rsaw": 0.8 }, "pw": 0.9500000000000001, "pwMute": true, "semi": 0 }
+      ]
+    },
+    "patched:* vco.wave=\"pulse\"": {
+      "osc": [{ "level": 1, "mix": { "pulse": 0.75 }, "pw": 0.5, "pwMute": true, "semi": 0 }]
+    },
+    "patched:* vcomod.amount=2.5": {
+      "routes": [
+        { "amt": 3.75, "dst": "pitch1", "src": "lfo" },
+        { "amt": -0.1, "dst": "lvl1", "src": "slew" },
+        { "amt": -0.1, "by": "slew", "dst": "extIn", "src": "inv2" }
+      ]
+    },
+    "patched:* vcomod.amount=5": {
+      "routes": [
+        { "amt": 15, "dst": "pitch1", "src": "lfo" },
+        { "amt": -0.1, "dst": "lvl1", "src": "slew" },
+        { "amt": -0.1, "by": "slew", "dst": "extIn", "src": "inv2" }
+      ]
+    },
+    "patched:* vcomod.amount=7.5": {
+      "routes": [
+        { "amt": 33.75, "dst": "pitch1", "src": "lfo" },
+        { "amt": -0.1, "dst": "lvl1", "src": "slew" },
+        { "amt": -0.1, "by": "slew", "dst": "extIn", "src": "inv2" }
+      ]
+    },
+    "patched:* vcomod.amount=10": {
+      "routes": [
+        { "amt": 60, "dst": "pitch1", "src": "lfo" },
+        { "amt": -0.1, "dst": "lvl1", "src": "slew" },
+        { "amt": -0.1, "by": "slew", "dst": "extIn", "src": "inv2" }
+      ]
+    },
+    "patched:* vcomod.source=\"eg\"": {},
+    "patched:* mix.mix=-2.5": {
+      "osc": [{ "level": 0.75, "mix": { "rsaw": 0.8 }, "pw": 0.5, "pwMute": true, "semi": 0 }],
+      "routes": [
+        { "amt": -0.25, "dst": "extIn", "src": "inv2" },
+        { "amt": -0.1, "dst": "lvl1", "src": "slew" },
+        { "amt": -0.1, "by": "slew", "dst": "extIn", "src": "inv2" }
+      ],
+      "slew": { "range": [-2.5, 7.5], "time": 0 }
+    },
+    "patched:* mix.mix=0": {
+      "osc": [{ "level": 0.5, "mix": { "rsaw": 0.8 }, "pw": 0.5, "pwMute": true, "semi": 0 }],
+      "routes": [
+        { "amt": -0.5, "dst": "extIn", "src": "inv2" },
+        { "amt": -0.1, "dst": "lvl1", "src": "slew" },
+        { "amt": -0.1, "by": "slew", "dst": "extIn", "src": "inv2" }
+      ],
+      "slew": { "range": [-5, 5], "time": 0 }
+    },
+    "patched:* mix.mix=2.5": {
+      "osc": [{ "level": 0.25, "mix": { "rsaw": 0.8 }, "pw": 0.5, "pwMute": true, "semi": 0 }],
+      "routes": [
+        { "amt": -0.75, "dst": "extIn", "src": "inv2" },
+        { "amt": -0.1, "dst": "lvl1", "src": "slew" },
+        { "amt": -0.1, "by": "slew", "dst": "extIn", "src": "inv2" }
+      ],
+      "slew": { "range": [-7.5, 2.5], "time": 0 }
+    },
+    "patched:* mix.mix=5": {
+      "osc": [{ "level": 0, "mix": { "rsaw": 0.8 }, "pw": 0.5, "pwMute": true, "semi": 0 }],
+      "routes": [
+        { "amt": -1, "dst": "extIn", "src": "inv2" },
+        { "amt": -0.1, "dst": "lvl1", "src": "slew" },
+        { "amt": -0.1, "by": "slew", "dst": "extIn", "src": "inv2" }
+      ],
+      "slew": { "range": [-10, 0], "time": 0 }
+    },
+    "patched:* vcomod.dest=\"pw\"": {},
+    "patched:* vcf.cutoff=0": {
+      "filter": {
+        "cutoff": 20,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      }
+    },
+    "patched:* vcf.cutoff=2.5": {
+      "filter": {
+        "cutoff": 112.46826503806983,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      }
+    },
+    "patched:* vcf.cutoff=5": {
+      "filter": {
+        "cutoff": 632.4555320336758,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      }
+    },
+    "patched:* vcf.cutoff=7.5": {
+      "filter": {
+        "cutoff": 3556.5588200778457,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0,
+        "type": "ladder"
+      }
+    },
+    "patched:* vcf.mode=\"hp\"": {
+      "filter": {
+        "cutoff": 20000,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "hp",
+        "res": 0,
+        "type": "ladder"
+      }
+    },
+    "patched:* vcf.resonance=2.5": {
+      "filter": {
+        "cutoff": 20000,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0.3125,
+        "type": "ladder"
+      }
+    },
+    "patched:* vcf.resonance=5": {
+      "filter": {
+        "cutoff": 20000,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0.625,
+        "type": "ladder"
+      }
+    },
+    "patched:* vcf.resonance=7.5": {
+      "filter": {
+        "cutoff": 20000,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 0.9375,
+        "type": "ladder"
+      }
+    },
+    "patched:* vcf.resonance=10": {
+      "filter": {
+        "cutoff": 20000,
+        "envAmt": 0,
+        "envSrc": "env1",
+        "kbd": 0,
+        "mode": "lp",
+        "res": 1.1,
+        "type": "ladder"
+      }
+    },
+    "patched:* vcf.mod_source=\"lfo\"": {},
+    "patched:* vcf.mod_amount=2.5": {
+      "routes": [
+        { "amt": 2, "dst": "cutoff", "src": "env1" },
+        { "amt": -0.1, "dst": "lvl1", "src": "slew" },
+        { "amt": -0.1, "by": "slew", "dst": "extIn", "src": "inv2" }
+      ]
+    },
+    "patched:* vcf.mod_amount=5": {
+      "routes": [
+        { "amt": 4, "dst": "cutoff", "src": "env1" },
+        { "amt": -0.1, "dst": "lvl1", "src": "slew" },
+        { "amt": -0.1, "by": "slew", "dst": "extIn", "src": "inv2" }
+      ]
+    },
+    "patched:* vcf.mod_amount=7.5": {
+      "routes": [
+        { "amt": 6, "dst": "cutoff", "src": "env1" },
+        { "amt": -0.1, "dst": "lvl1", "src": "slew" },
+        { "amt": -0.1, "by": "slew", "dst": "extIn", "src": "inv2" }
+      ]
+    },
+    "patched:* vcf.mod_amount=10": {
+      "routes": [
+        { "amt": 8, "dst": "cutoff", "src": "env1" },
+        { "amt": -0.1, "dst": "lvl1", "src": "slew" },
+        { "amt": -0.1, "by": "slew", "dst": "extIn", "src": "inv2" }
+      ]
+    },
+    "patched:* vcf.mod_polarity=\"neg\"": {},
+    "patched:* vca.volume=0": { "volume": 0 },
+    "patched:* vca.volume=2.5": { "volume": 0.09473228540689989 },
+    "patched:* vca.volume=5": { "volume": 0.3077861033362291 },
+    "patched:* vca.volume=7.5": { "volume": 0.61320282613276 },
+    "patched:* vca.volume=10": { "volume": 1 },
+    "patched:* vca.mode=\"on\"": { "vca": { "bias": 1, "envSrc": "none" } },
+    "patched:* eg.attack=2.5": {
+      "env1": { "a": 0.012446659545769567, "d": 0.1, "r": 0.1, "s": 1 }
+    },
+    "patched:* eg.attack=5": { "env1": { "a": 0.07745966692414834, "d": 0.1, "r": 0.1, "s": 1 } },
+    "patched:* eg.attack=7.5": { "env1": { "a": 0.48205705136679106, "d": 0.1, "r": 0.1, "s": 1 } },
+    "patched:* eg.attack=10": { "env1": { "a": 3, "d": 0.1, "r": 0.1, "s": 1 } },
+    "patched:* eg.decay=0": {
+      "acid": { "amp": 0.35, "cut": 1.2, "decay": 0.002 },
+      "env1": { "a": 0.002, "d": 0.002, "r": 0.002, "s": 1 }
+    },
+    "patched:* eg.decay=2.5": {
+      "acid": { "amp": 0.35, "cut": 1.2, "decay": 0.01414213562373095 },
+      "env1": { "a": 0.002, "d": 0.01414213562373095, "r": 0.01414213562373095, "s": 1 }
+    },
+    "patched:* eg.decay=7.5": {
+      "acid": { "amp": 0.35, "cut": 1.2, "decay": 0.7071067811865476 },
+      "env1": { "a": 0.002, "d": 0.7071067811865476, "r": 0.7071067811865476, "s": 1 }
+    },
+    "patched:* eg.decay=10": {
+      "acid": { "amp": 0.35, "cut": 1.2, "decay": 5 },
+      "env1": { "a": 0.002, "d": 5, "r": 5, "s": 1 }
+    },
+    "patched:* eg.sustain_level=0": { "env1": { "a": 0.002, "d": 0.1, "r": 0.1, "s": 0 } },
+    "patched:* eg.sustain_level=2.5": { "env1": { "a": 0.002, "d": 0.1, "r": 0.1, "s": 0.25 } },
+    "patched:* eg.sustain_level=5": { "env1": { "a": 0.002, "d": 0.1, "r": 0.1, "s": 0.5 } },
+    "patched:* eg.sustain_level=7.5": { "env1": { "a": 0.002, "d": 0.1, "r": 0.1, "s": 0.75 } },
+    "patched:* eg.sustain=\"off\"": {
+      "env1": { "a": 0.002, "d": 0.1, "r": 0.1, "s": 0 },
+      "trig": { "drone": false, "repeat": false, "retrig": true }
+    },
+    "patched:* lfo.rate=0": {
+      "lfo": { "keySync": false, "maxHz": 600, "mix": { "tri": 1 }, "rate": 0.1 }
+    },
+    "patched:* lfo.rate=2.5": {
+      "lfo": { "keySync": false, "maxHz": 600, "mix": { "tri": 1 }, "rate": 0.7691605673134587 }
+    },
+    "patched:* lfo.rate=7.5": {
+      "lfo": { "keySync": false, "maxHz": 600, "mix": { "tri": 1 }, "rate": 45.50415282240584 }
+    },
+    "patched:* lfo.rate=10": {
+      "lfo": { "keySync": false, "maxHz": 600, "mix": { "tri": 1 }, "rate": 350 }
+    },
+    "patched:* lfo.wave=\"sq\"": {
+      "lfo": { "keySync": false, "maxHz": 600, "mix": { "sq": 1 }, "rate": 5.916079783099616 }
+    },
+    "patched:* glide.time=2.5": { "glide": { "legato": false, "time": 0.03125 } },
+    "patched:* glide.time=5": { "glide": { "legato": false, "time": 0.25 } },
+    "patched:* glide.time=7.5": { "glide": { "legato": false, "time": 0.84375 } },
+    "patched:* glide.time=10": { "glide": { "legato": false, "time": 2 } },
+    "patched:* vcmix.mix=2.5": { "att": [0.25, 1] },
+    "patched:* vcmix.mix=5": { "att": [0.5, 1] },
+    "patched:* vcmix.mix=7.5": { "att": [0.75, 1] },
+    "patched:* vcmix.mix=10": { "att": [1, 1] },
+    "patched:* seq.tempo=0": { "sh": { "glide": 0, "rate": 1.3333333333333333 } },
+    "patched:* seq.tempo=2.5": { "sh": { "glide": 0, "rate": 2.6239862283539073 } },
+    "patched:* seq.tempo=5": { "sh": { "glide": 0, "rate": 5.163977794943222 } },
+    "patched:* seq.tempo=7.5": { "sh": { "glide": 0, "rate": 10.162654963092296 } },
+    "patched:* seq.tempo=10": { "sh": { "glide": 0, "rate": 20 } },
+    "patched:* seq.hold_rest=true": {},
+    "patched:* seq.reset_accent=true": {},
+    "patched:* arp.on=\"on\"": {},
+    "patched:* arp.on=\"latch\"": {},
+    "patched:* seq.pattern=true": {},
+    "patched:* seq.shift=true": {},
+    "patched:* seq.page=true": {},
+    "patched:* seq.run=true": {},
+    "patched:* seq.rec=true": {},
+    "patched:* seq.down=true": {},
+    "patched:* seq.up=true": {},
+    "patched:* seq.key1=true": {},
+    "patched:* seq.key2=true": {},
+    "patched:* seq.key3=true": {},
+    "patched:* seq.key4=true": {},
+    "patched:* seq.key5=true": {},
+    "patched:* seq.key6=true": {},
+    "patched:* seq.key7=true": {},
+    "patched:* seq.key8=true": {},
+    "patched:* seq.key9=true": {},
+    "patched:* seq.key10=true": {},
+    "patched:* seq.key11=true": {},
+    "patched:* seq.key12=true": {},
+    "patched:* seq.key13=true": {}
+  },
+  "checks": {
+    "j.vco_mod": {
+      "init": "OSC MOD SOURCE is on LFO, so nothing here is heard. Set it to ENV.",
+      "vcomod.source=\"eg\"": null
+    }
+  },
+  "depths": { "j.vcf_res": { "init": 0.125, "vcf.mode=\"hp\"": 0.04375 } },
+  "hears": {
+    "j.mix1": {
+      "lfo@init": "The LFO goes into the VC mixer, which passes 100 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "lfo@vcmix.mix=2.5": "The LFO goes into the VC mixer, which passes 75 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "lfo@vcmix.mix=5": "The LFO goes into the VC mixer, which passes 50 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "lfo@vcmix.mix=7.5": "The LFO goes into the VC mixer, which passes 25 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "lfo@vcmix.mix=10": "The LFO goes into the VC mixer, which passes 0 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "audio@init": "Oscillator 1 goes into the VC mixer, which passes 100 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "audio@vcmix.mix=2.5": "Oscillator 1 goes into the VC mixer, which passes 75 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "audio@vcmix.mix=5": "Oscillator 1 goes into the VC mixer, which passes 50 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "audio@vcmix.mix=7.5": "Oscillator 1 goes into the VC mixer, which passes 25 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "audio@vcmix.mix=10": "Oscillator 1 goes into the VC mixer, which passes 0 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "noise@init": "The noise generator goes into the VC mixer, which passes 100 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "noise@vcmix.mix=2.5": "The noise generator goes into the VC mixer, which passes 75 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "noise@vcmix.mix=5": "The noise generator goes into the VC mixer, which passes 50 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "noise@vcmix.mix=7.5": "The noise generator goes into the VC mixer, which passes 25 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "noise@vcmix.mix=10": "The noise generator goes into the VC mixer, which passes 0 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "fast@init": "The fast LFO goes into the VC mixer, which passes 100 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "fast@vcmix.mix=2.5": "The fast LFO goes into the VC mixer, which passes 75 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "fast@vcmix.mix=5": "The fast LFO goes into the VC mixer, which passes 50 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "fast@vcmix.mix=7.5": "The fast LFO goes into the VC mixer, which passes 25 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "fast@vcmix.mix=10": "The fast LFO goes into the VC mixer, which passes 0 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "env@init": "The envelope goes into the VC mixer, which passes 100 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "env@vcmix.mix=2.5": "The envelope goes into the VC mixer, which passes 75 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "env@vcmix.mix=5": "The envelope goes into the VC mixer, which passes 50 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "env@vcmix.mix=7.5": "The envelope goes into the VC mixer, which passes 25 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "env@vcmix.mix=10": "The envelope goes into the VC mixer, which passes 0 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "kbd@init": "The keyboard pitch goes into the VC mixer, which passes 100 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "kbd@vcmix.mix=2.5": "The keyboard pitch goes into the VC mixer, which passes 75 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "kbd@vcmix.mix=5": "The keyboard pitch goes into the VC mixer, which passes 50 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "kbd@vcmix.mix=7.5": "The keyboard pitch goes into the VC mixer, which passes 25 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "kbd@vcmix.mix=10": "The keyboard pitch goes into the VC mixer, which passes 0 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "kbd2@init": "The upper voice goes into the VC mixer, which passes 100 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "kbd2@vcmix.mix=2.5": "The upper voice goes into the VC mixer, which passes 75 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "kbd2@vcmix.mix=5": "The upper voice goes into the VC mixer, which passes 50 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "kbd2@vcmix.mix=7.5": "The upper voice goes into the VC mixer, which passes 25 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "kbd2@vcmix.mix=10": "The upper voice goes into the VC mixer, which passes 0 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched."
+    },
+    "j.mix2": {
+      "lfo@init": "The LFO goes into the VC mixer, which passes 0 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "lfo@vcmix.mix=2.5": "The LFO goes into the VC mixer, which passes 25 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "lfo@vcmix.mix=5": "The LFO goes into the VC mixer, which passes 50 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "lfo@vcmix.mix=7.5": "The LFO goes into the VC mixer, which passes 75 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "lfo@vcmix.mix=10": "The LFO goes into the VC mixer, which passes 100 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "audio@init": "Oscillator 1 goes into the VC mixer, which passes 0 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "audio@vcmix.mix=2.5": "Oscillator 1 goes into the VC mixer, which passes 25 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "audio@vcmix.mix=5": "Oscillator 1 goes into the VC mixer, which passes 50 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "audio@vcmix.mix=7.5": "Oscillator 1 goes into the VC mixer, which passes 75 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "audio@vcmix.mix=10": "Oscillator 1 goes into the VC mixer, which passes 100 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "noise@init": "The noise generator goes into the VC mixer, which passes 0 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "noise@vcmix.mix=2.5": "The noise generator goes into the VC mixer, which passes 25 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "noise@vcmix.mix=5": "The noise generator goes into the VC mixer, which passes 50 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "noise@vcmix.mix=7.5": "The noise generator goes into the VC mixer, which passes 75 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "noise@vcmix.mix=10": "The noise generator goes into the VC mixer, which passes 100 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "fast@init": "The fast LFO goes into the VC mixer, which passes 0 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "fast@vcmix.mix=2.5": "The fast LFO goes into the VC mixer, which passes 25 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "fast@vcmix.mix=5": "The fast LFO goes into the VC mixer, which passes 50 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "fast@vcmix.mix=7.5": "The fast LFO goes into the VC mixer, which passes 75 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "fast@vcmix.mix=10": "The fast LFO goes into the VC mixer, which passes 100 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "env@init": "The envelope goes into the VC mixer, which passes 0 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "env@vcmix.mix=2.5": "The envelope goes into the VC mixer, which passes 25 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "env@vcmix.mix=5": "The envelope goes into the VC mixer, which passes 50 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "env@vcmix.mix=7.5": "The envelope goes into the VC mixer, which passes 75 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "env@vcmix.mix=10": "The envelope goes into the VC mixer, which passes 100 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "kbd@init": "The keyboard pitch goes into the VC mixer, which passes 0 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "kbd@vcmix.mix=2.5": "The keyboard pitch goes into the VC mixer, which passes 25 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "kbd@vcmix.mix=5": "The keyboard pitch goes into the VC mixer, which passes 50 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "kbd@vcmix.mix=7.5": "The keyboard pitch goes into the VC mixer, which passes 75 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "kbd@vcmix.mix=10": "The keyboard pitch goes into the VC mixer, which passes 100 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "kbd2@init": "The upper voice goes into the VC mixer, which passes 0 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "kbd2@vcmix.mix=2.5": "The upper voice goes into the VC mixer, which passes 25 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "kbd2@vcmix.mix=5": "The upper voice goes into the VC mixer, which passes 50 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "kbd2@vcmix.mix=7.5": "The upper voice goes into the VC mixer, which passes 75 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "kbd2@vcmix.mix=10": "The upper voice goes into the VC mixer, which passes 100 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched."
+    },
+    "j.vcmix_ctrl": {
+      "lfo@init": "The VC mixer moves with the LFO from where VC MIX is: up is towards MIX 2, down is towards MIX 1, stopping at either end. You hear it wherever the VC MIX output is patched.",
+      "audio@init": "The VC mixer moves with oscillator 1 from where VC MIX is: up is towards MIX 2, down is towards MIX 1, stopping at either end. You hear it wherever the VC MIX output is patched.",
+      "noise@init": "The VC mixer moves with the noise generator from where VC MIX is: up is towards MIX 2, down is towards MIX 1, stopping at either end. You hear it wherever the VC MIX output is patched.",
+      "fast@init": "The VC mixer moves with the fast LFO from where VC MIX is: up is towards MIX 2, down is towards MIX 1, stopping at either end. You hear it wherever the VC MIX output is patched.",
+      "env@init": "The VC mixer moves with the envelope from where VC MIX is: up is towards MIX 2, down is towards MIX 1, stopping at either end. You hear it wherever the VC MIX output is patched.",
+      "kbd@init": "The VC mixer moves with the keyboard pitch from where VC MIX is: up is towards MIX 2, down is towards MIX 1, stopping at either end. You hear it wherever the VC MIX output is patched.",
+      "kbd2@init": "The VC mixer moves with the upper voice from where VC MIX is: up is towards MIX 2, down is towards MIX 1, stopping at either end. You hear it wherever the VC MIX output is patched."
+    },
+    "j.mix_cv": {
+      "lfo@init": "MIX moves with the LFO from where the knob is: up is towards the noise or EXT AUDIO, down is towards the OSC. It stops at either end.",
+      "audio@init": "MIX moves with oscillator 1 from where the knob is: up is towards the noise or EXT AUDIO, down is towards the OSC. It stops at either end.",
+      "noise@init": "MIX moves with the noise generator from where the knob is: up is towards the noise or EXT AUDIO, down is towards the OSC. It stops at either end.",
+      "fast@init": "MIX moves with the fast LFO from where the knob is: up is towards the noise or EXT AUDIO, down is towards the OSC. It stops at either end.",
+      "env@init": "MIX moves with the envelope from where the knob is: up is towards the noise or EXT AUDIO, down is towards the OSC. It stops at either end.",
+      "kbd@init": "MIX moves with the keyboard pitch from where the knob is: up is towards the noise or EXT AUDIO, down is towards the OSC. It stops at either end.",
+      "kbd2@init": "MIX moves with the upper voice from where the knob is: up is towards the noise or EXT AUDIO, down is towards the OSC. It stops at either end."
+    },
+    "j.ext_audio": {
+      "lfo@init": "The LFO takes the noise’s place at MIX, where the knob now lets 0 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "lfo@mix.mix=-2.5": "The LFO takes the noise’s place at MIX, where the knob now lets 25 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "lfo@mix.mix=0": "The LFO takes the noise’s place at MIX, where the knob now lets 50 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "lfo@mix.mix=2.5": "The LFO takes the noise’s place at MIX, where the knob now lets 75 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "lfo@mix.mix=5": "The LFO takes the noise’s place at MIX, where the knob now lets 100 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "audio@init": "Oscillator 1 takes the noise’s place at MIX, where the knob now lets 0 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "audio@mix.mix=-2.5": "Oscillator 1 takes the noise’s place at MIX, where the knob now lets 25 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "audio@mix.mix=0": "Oscillator 1 takes the noise’s place at MIX, where the knob now lets 50 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "audio@mix.mix=2.5": "Oscillator 1 takes the noise’s place at MIX, where the knob now lets 75 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "audio@mix.mix=5": "Oscillator 1 takes the noise’s place at MIX, where the knob now lets 100 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "noise@init": "The noise generator takes the noise’s place at MIX, where the knob now lets 0 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "noise@mix.mix=-2.5": "The noise generator takes the noise’s place at MIX, where the knob now lets 25 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "noise@mix.mix=0": "The noise generator takes the noise’s place at MIX, where the knob now lets 50 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "noise@mix.mix=2.5": "The noise generator takes the noise’s place at MIX, where the knob now lets 75 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "noise@mix.mix=5": "The noise generator takes the noise’s place at MIX, where the knob now lets 100 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "fast@init": "The fast LFO takes the noise’s place at MIX, where the knob now lets 0 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "fast@mix.mix=-2.5": "The fast LFO takes the noise’s place at MIX, where the knob now lets 25 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "fast@mix.mix=0": "The fast LFO takes the noise’s place at MIX, where the knob now lets 50 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "fast@mix.mix=2.5": "The fast LFO takes the noise’s place at MIX, where the knob now lets 75 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "fast@mix.mix=5": "The fast LFO takes the noise’s place at MIX, where the knob now lets 100 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "env@init": "The envelope takes the noise’s place at MIX, where the knob now lets 0 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "env@mix.mix=-2.5": "The envelope takes the noise’s place at MIX, where the knob now lets 25 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "env@mix.mix=0": "The envelope takes the noise’s place at MIX, where the knob now lets 50 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "env@mix.mix=2.5": "The envelope takes the noise’s place at MIX, where the knob now lets 75 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "env@mix.mix=5": "The envelope takes the noise’s place at MIX, where the knob now lets 100 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "kbd@init": "The keyboard pitch takes the noise’s place at MIX, where the knob now lets 0 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "kbd@mix.mix=-2.5": "The keyboard pitch takes the noise’s place at MIX, where the knob now lets 25 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "kbd@mix.mix=0": "The keyboard pitch takes the noise’s place at MIX, where the knob now lets 50 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "kbd@mix.mix=2.5": "The keyboard pitch takes the noise’s place at MIX, where the knob now lets 75 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "kbd@mix.mix=5": "The keyboard pitch takes the noise’s place at MIX, where the knob now lets 100 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "kbd2@init": "The upper voice takes the noise’s place at MIX, where the knob now lets 0 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "kbd2@mix.mix=-2.5": "The upper voice takes the noise’s place at MIX, where the knob now lets 25 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "kbd2@mix.mix=0": "The upper voice takes the noise’s place at MIX, where the knob now lets 50 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "kbd2@mix.mix=2.5": "The upper voice takes the noise’s place at MIX, where the knob now lets 75 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "kbd2@mix.mix=5": "The upper voice takes the noise’s place at MIX, where the knob now lets 100 % of it through. Turn MIX right for more of it, left for more of the OSC."
+    }
+  }
+}

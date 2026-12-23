@@ -468,6 +468,8 @@ interface Leaf {
   empty?: string;
   of?: string;
   gatedBy?: string | null;
+  /** What moves the mixer this comes through (`att1Add`); `gain` is then the most that gets through. */
+  mixedBy?: string;
   lagOnly?: boolean;
   cancel?: string | null;
 }
@@ -523,28 +525,29 @@ function makeCtx(def: SynthDef, values: ControlValues, cables: CableLike[], part
   };
 }
 
-/** Signals reaching a destination: every cable into it, plus its normalled source unless a cable has broken that. */
-function feeds(ctx: Ctx, dest: string): string[] {
-  const out: string[] = [];
+/**
+ * What reaches a destination, and the gain each arrives at: every cable into it, scaled by its two jacks (the
+ * Mother-32's KB into MIX 2 is 1 V × 0.2), plus its normalled source, scaled by the normal's own gain (`['one', -0.5]`),
+ * unless a cable has broken that.
+ */
+function feedsAt(ctx: Ctx, dest: string): { sig: string; gain: number }[] {
+  const out: { sig: string; gain: number }[] = [];
   let broken = false;
   for (const c of ctx.cables) {
     const a = ctx.jm[c.from];
     const b = ctx.jm[c.to];
     const sig = signalOf(a);
     if (!a || !b || b.dir !== 'in' || b.dest !== dest || !sig) continue;
-    out.push(sig);
+    out.push({ sig, gain: jackGain(a, ctx.values) * jackDepth(b, ctx.values) });
     if (!b.add) broken = true;
   }
   const n = ctx.normals[dest];
   if (n && !broken && !(Array.isArray(n) && Math.abs(n[1]) < 0.0001))
-    out.push(Array.isArray(n) ? n[0] : n);
+    out.push(Array.isArray(n) ? { sig: n[0], gain: n[1] } : { sig: n, gain: 1 });
   return out;
 }
-/** The gain a normal applies (a normal may carry one: `['one', -0.5]`). */
-const normalGain = (ctx: Ctx, dest: string, sig: string) => {
-  const n = ctx.normals[dest];
-  return Array.isArray(n) && n[0] === sig ? n[1] : 1;
-};
+/** The signals `feedsAt` finds. */
+const feeds = (ctx: Ctx, dest: string): string[] => feedsAt(ctx, dest).map((f) => f.sig);
 
 /** Follow a signal back through the utilities to the real sources: [{ root, sign, gain, path }]. */
 function resolve(ctx: Ctx, signal: string, seen: string[] = []): Leaf[] {
@@ -561,16 +564,16 @@ function resolve(ctx: Ctx, signal: string, seen: string[] = []): Leaf[] {
   if (!u) return [{ root: signal, sign: 1, gain: 1, path: [signal] }];
   if (seen.includes(signal))
     return [{ root: 'none', sign: 1, gain: 1, path: [signal], loop: true }];
-  const ins = u.ins.flatMap((d) => feeds(ctx, d).map((s): [string, string] => [d, s]));
+  const ins = u.ins.flatMap((d) => feedsAt(ctx, d).map((f) => ({ d, ...f })));
   if (!ins.length) return [{ root: 'none', sign: 1, gain: 1, path: [signal], empty: signal }];
   const gain = u.att == null ? 1 : (ctx.ep.att || [1, 1])[u.att];
   // a normal's own gain (the 2600's −10 V input is ['one', −level]) scales and may flip what it passes on
   const levels = u.levels?.(ctx.ep);
   // an input its own level shuts out carries nothing worth naming
-  const open = levels ? ins.filter(([d]) => levels[u.ins.indexOf(d)] > 0) : ins;
-  const leaves = open.flatMap(([d, s]) =>
-    resolve(ctx, s, [...seen, signal]).map((l) => {
-      const ng = normalGain(ctx, d, s) * (levels ? levels[u.ins.indexOf(d)] : 1);
+  const open = levels ? ins.filter(({ d }) => levels[u.ins.indexOf(d)] > 0) : ins;
+  const leaves = open.flatMap(({ d, sig, gain: fed }) =>
+    resolve(ctx, sig, [...seen, signal]).map((l) => {
+      const ng = fed * (levels ? levels[u.ins.indexOf(d)] : 1);
       return ng === 1 ? l : { ...l, sign: ng < 0 ? -l.sign : l.sign, gain: l.gain * Math.abs(ng) };
     })
   );
@@ -593,7 +596,8 @@ function resolve(ctx: Ctx, signal: string, seen: string[] = []): Leaf[] {
     ];
   }
   let gatedBy: string | null = null;
-  if (signal === 'att1') {
+  // a voltage that adds to the knob (`att1Add`) is `reach`'s to follow
+  if (signal === 'att1' && !ctx.ep.att1Add) {
     const cv = ctx.cables
       .map((c) => [ctx.jm[c.from], ctx.jm[c.to]])
       .find(([a, b]) => a && b && destOf(b) === 'att1CV' && signalOf(a));
@@ -652,6 +656,42 @@ function combine(leaves: Leaf[]): Leaf[] {
   return cancelled || !dead.length
     ? [{ root: 'none', sign: 1, gain: 1, path: [], cancel: cancelled }]
     : dead;
+}
+/**
+ * The sources a signal comes from, at the strength they arrive. Where a voltage adds to attenuator 1's knob (`att1Add`,
+ * the Mother-32's VC mixer), each is read with the mixer as far down and as far up as the voltage takes it, and keeps
+ * the stronger reading: MIX 1 is strongest at one end, MIX 2 at the other.
+ */
+function reach(ctx: Ctx, signal: string): Leaf[] {
+  const plain = combine(resolve(ctx, signal));
+  if (!ctx.ep.att1Add || !plain.some((l) => l.path.includes('att1') || l.path.includes('invert')))
+    return plain;
+  const knob = ctx.ep.att?.[0] ?? 1;
+  let lo = knob;
+  let hi = knob;
+  let mover: string | undefined;
+  for (const f of feedsAt(ctx, 'att1CV'))
+    for (const l of resolve(ctx, f.sig)) {
+      const swing = l.sign * l.gain * f.gain;
+      if (l.root === 'none' || Math.abs(swing) < 0.0005) continue;
+      mover ??= l.root;
+      const both = !unipolar(l, ctx.ep);
+      const steady = l.root === 'one';
+      lo += steady || both || swing < 0 ? (both ? -Math.abs(swing) : swing) : 0;
+      hi += steady || both || swing > 0 ? (both ? Math.abs(swing) : swing) : 0;
+    }
+  if (!mover) return plain;
+  const best = new Map<string, Leaf>();
+  for (const at of [lo, hi]) {
+    const att: [number, number] = [Math.max(0, Math.min(1, at)), ctx.ep.att?.[1] ?? 1];
+    for (const l of combine(resolve({ ...ctx, ep: { ...ctx.ep, att } }, signal))) {
+      const key = `${l.root}|${l.of ?? ''}|${l.lagOnly ? 'lag' : ''}`;
+      const was = best.get(key);
+      if (!was || l.gain > was.gain) best.set(key, { ...l, mixedBy: mover });
+    }
+  }
+  const real = [...best.values()].filter((l) => l.root !== 'none');
+  return real.length ? real : plain;
 }
 const slewTime = (ctx: Ctx) => fmtTime((ctx.ep.slew && ctx.ep.slew.time) || 0.1);
 /** Sources that move in jumps, so that the difference from their slewed copy is a push after each jump rather than a constant stir. */
@@ -837,6 +877,8 @@ function carriesNow(ctx: Ctx, a: OutputJack, leaves: Leaf[]): string {
         bits.push(`smoothed over ${fmtTime((ep.slew && ep.slew.time) || 0.1)}`);
       if (l.gatedBy)
         bits.push(`let through only as far as ${sigName(def, l.gatedBy)} opens Attenuator 1`);
+      if (l.mixedBy)
+        bits.push(`its level moved by ${sigName(def, l.mixedBy)}, and this is the most of it`);
       if (l.path.includes('esw'))
         bits.push(`switched in and out by the electronic switch ${times(shOf(ep).rate * 2)}`);
       if (Math.abs(l.gain - 1) > 0.02)
@@ -1263,7 +1305,7 @@ function lfoInUse(ctx: Ctx): boolean {
     return c.startsWith('lfo') || c === 'vib';
   };
   const viaLfo = (sig: string, g = 1) =>
-    resolve(ctx, sig).some((l) => isLfo(l.root) && Math.abs(l.gain * g) > 0.001);
+    reach(ctx, sig).some((l) => isLfo(l.root) && Math.abs(l.gain * g) > 0.001);
   if (ep.trig && (ep.trig.repeat || (ep.trig.src ?? []).some((s) => s === 'lfo'))) return true;
   if ((ep.routes || []).some((r) => isLfo(r.src) && Math.abs(r.amt) > 0.0005)) return true;
   if (
@@ -1377,7 +1419,7 @@ export function explainCable(
   const { ep } = ctx;
   // A cable from one module of a two-module synth to the other: the source is read against its own module.
   const sctx = (a.part || 0) === (b.part || 0) ? ctx : makeCtx(def, values, all, a.part || 0);
-  const leaves = combine(resolve(sctx, aSignal));
+  const leaves = reach(sctx, aSignal);
   // From one voice or channel to another nothing goes round, whatever stage it leaves at; `out` is the mix of them all.
   const crossed = (a.part || 0) !== (b.part || 0) && aSignal !== 'out';
   const nameOf = (s: string, part: number | undefined): string =>
@@ -1550,7 +1592,10 @@ export function explainCable(
       (!unipolar(leaf, sctx.ep) || leaf.sign < 0)
         ? ' The resonance knob is at 0 and resonance cannot go below zero, so only the upward half of the swing does anything.'
         : '';
-    return `${text}${floor}${gate}`;
+    const mixed = leaf.mixedBy
+      ? ` That is the most of it: ${sigName(def, leaf.mixedBy)} moves the mixer, so how much gets through changes with it.`
+      : '';
+    return `${text}${floor}${gate}${mixed}`;
   };
   const normalKept = replaced && live.some((l) => l.root === normalSig);
   // Both filter outputs added together: the classic way to get a filter shape the MODE button does not offer.

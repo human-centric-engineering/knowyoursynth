@@ -1,0 +1,889 @@
+{
+  "synth": "mother-32",
+  "version": 1,
+  "sounds": [
+    {
+      "id": "m32-ladder-bass",
+      "name": "Ladder Bass",
+      "ref": "One sawtooth through the ladder filter, the envelope opening it on each note: the plainest Moog bass",
+      "artist": "Synth bass",
+      "tags": ["bass", "analog", "filter"],
+      "level": 1,
+      "blurb": "A round, solid bass with a soft bite at the front of each note.",
+      "how": "The sawtooth goes through the low-pass filter with CUTOFF low, and the envelope pushes the cutoff up at the start of every note. SUSTAIN is OFF, so the envelope falls straight back: the note starts bright and closes to a hum. The same envelope is the loudness, so one DECAY knob sets both.",
+      "phrase": {
+        "bpm": 104,
+        "loop": true,
+        "steps": [
+          [0, 33, 0.7, 1],
+          [1, 33, 0.4],
+          [1.5, 45, 0.4],
+          [2, 36, 0.7],
+          [2.75, 38, 0.2],
+          [3, 40, 0.4],
+          [3.5, 43, 0.4, 1]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Close the filter",
+          "module": "filter",
+          "why": "The sawtooth is already there; turn CUTOFF down until only the body is left.\n- CUTOFF 3 · 159 Hz\n- RESONANCE 2.5\n- Listen for: a dull, heavy hum.",
+          "set": {
+            "vcf.cutoff": 3,
+            "vcf.resonance": 2.5
+          }
+        },
+        {
+          "title": "Let the envelope open it",
+          "module": "filter",
+          "why": "The envelope lifts the cutoff on every note.\n- VCF MOD AMOUNT 5 · +3.8 oct\n- Listen for: a bright note that stays bright while it is held.",
+          "set": {
+            "vcf.mod_amount": 5
+          }
+        },
+        {
+          "title": "Make it fall away",
+          "module": "env",
+          "why": "SUSTAIN OFF, so the envelope falls as soon as it has risen, and DECAY sets how long that takes.\n- SUSTAIN OFF\n- DECAY 7.1 · 570 ms\n- Listen for: each note biting, then closing to a round tail.",
+          "set": {
+            "eg.sustain": "off",
+            "eg.decay": 7.1
+          }
+        }
+      ],
+      "context": {
+        "eg.decay": "In this sound: the length of the note and the speed of the filter’s fall, both at once."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.mod_amount",
+          "try": "Turn VCF MOD AMOUNT up to 8",
+          "hear": "A harder, brighter bite on every note."
+        },
+        {
+          "id": "eg.decay",
+          "try": "Turn DECAY down to 5",
+          "hear": "Short, dry plucks."
+        }
+      ]
+    },
+    {
+      "id": "m32-two-waves",
+      "name": "Saw and Pulse",
+      "ref": "The manual’s way to hear both waves: VCO PULSE patched into EXT AUDIO, and MIX between them",
+      "artist": "Moog Music",
+      "tags": ["bass", "patch", "fat"],
+      "level": 2,
+      "blurb": "A thicker bass from one oscillator, its two waves blended with one cable.",
+      "how": "VCO WAVE picks only one wave for MIX, but both are always at their jacks. EXT AUDIO takes the noise’s place at MIX, so with the pulse patched there, MIX blends the saw with the pulse. The LFO sways the pulse’s width, which makes the two waves shift against each other.",
+      "phrase": {
+        "bpm": 96,
+        "loop": true,
+        "steps": [
+          [0, 38, 0.9],
+          [1, 38, 0.4],
+          [1.5, 41, 0.4],
+          [2, 36, 0.9],
+          [3, 36, 0.4],
+          [3.5, 45, 0.4]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Patch the pulse in",
+          "module": "patch",
+          "why": "VCO WAVE stays on the saw; the pulse comes round by cable, and MIX at its centre takes half of each.\n- MIX 0 · VCO 50 % · noise / EXT 50 %\n- Patch VCO PULSE output to EXT AUDIO input\n- Listen for: a fuller, hollower buzz than the saw alone.",
+          "set": {
+            "mix.mix": 0
+          },
+          "cables": [["j.pulse_out", "j.ext_audio"]]
+        },
+        {
+          "title": "Sway the pulse",
+          "module": "osc",
+          "why": "The LFO moves the pulse’s width, slowly.\n- VCO MOD DEST Pulse width\n- VCO MOD AMOUNT 6 · ±30 % width at ±5 V\n- LFO RATE 2.2 · 0.60 Hz\n- Listen for: a slow, chorus-like movement.",
+          "set": {
+            "vcomod.dest": "pw",
+            "vcomod.amount": 6,
+            "lfo.rate": 2.2
+          }
+        },
+        {
+          "title": "Round it off",
+          "module": "filter",
+          "why": "CUTOFF down, with the envelope giving each note a small push.\n- CUTOFF 4.4 · 418 Hz\n- RESONANCE 2\n- VCF MOD AMOUNT 2 · +1.5 oct",
+          "set": {
+            "vcf.cutoff": 4.4,
+            "vcf.resonance": 2,
+            "vcf.mod_amount": 2
+          }
+        }
+      ],
+      "context": {
+        "mix.mix": "In this sound: the blend of saw and pulse, not oscillator and noise."
+      },
+      "tweaks": [
+        {
+          "id": "mix.mix",
+          "try": "Turn MIX fully right",
+          "hear": "The swaying pulse alone, thinner and hollower."
+        },
+        {
+          "id": "vcomod.amount",
+          "try": "Turn VCO MOD AMOUNT to 0",
+          "hear": "The movement stops: a steady, solid bass."
+        }
+      ]
+    },
+    {
+      "id": "m32-hp-resonance",
+      "name": "Singing High Pass",
+      "ref": "The manual’s trick for a high pass that resonates: the VCF output patched back into EXT AUDIO",
+      "artist": "Moog Music",
+      "tags": ["lead", "patch", "filter"],
+      "level": 3,
+      "blurb": "A thin, nasal lead with a ring the high pass cannot make by itself.",
+      "how": "In HIGH PASS the filter has no resonance of its own. Patch its output back into EXT AUDIO and it feeds itself, with MIX setting how much comes round again. The sound rings around the cutoff, and MIX has become the resonance knob.",
+      "phrase": {
+        "bpm": 92,
+        "loop": true,
+        "steps": [
+          [0, 57, 0.9],
+          [1, 60, 0.45],
+          [1.5, 62, 0.9],
+          [2.5, 64, 0.45],
+          [3, 60, 0.9]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Turn to the high pass",
+          "module": "filter",
+          "why": "VCF MODE on HIGH PASS and CUTOFF in the middle, with RESONANCE at its minimum, as the manual asks.\n- VCF MODE High pass\n- CUTOFF 4.7 · 514 Hz\n- RESONANCE 0\n- Listen for: a thin, airy buzz with no body.",
+          "set": {
+            "vcf.mode": "hp",
+            "vcf.cutoff": 4.7,
+            "vcf.resonance": 0
+          }
+        },
+        {
+          "title": "Feed the filter back",
+          "module": "patch",
+          "why": "The filter’s output goes round to EXT AUDIO, and MIX lets it in. Turn MIX up slowly: far enough and it runs away.\n- MIX 1 · VCO 40 % · noise / EXT 60 %\n- Patch VCF output to EXT AUDIO input\n- Listen for: a ring growing round the cutoff.",
+          "set": {
+            "mix.mix": 1
+          },
+          "cables": [["j.vcf_out", "j.ext_audio"]]
+        },
+        {
+          "title": "Sweep it",
+          "module": "filter",
+          "why": "The LFO moves the cutoff slowly, so the ring travels.\n- VCF MOD SOURCE LFO\n- VCF MOD AMOUNT 1.5 · ±0.8 oct\n- LFO RATE 1.5 · 0.34 Hz",
+          "set": {
+            "vcf.mod_source": "lfo",
+            "vcf.mod_amount": 1.5,
+            "lfo.rate": 1.5
+          }
+        }
+      ],
+      "context": {
+        "mix.mix": "In this sound: MIX is the high pass’s resonance, since what it brings in is the filter itself."
+      },
+      "tweaks": [
+        {
+          "id": "mix.mix",
+          "try": "Turn MIX to −5",
+          "hear": "The ring goes: the plain high pass again."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Turn CUTOFF up and down",
+          "hear": "The ring sliding along the notes."
+        }
+      ]
+    },
+    {
+      "id": "m32-filter-sine",
+      "name": "Filter Whistle",
+      "ref": "The manual’s filter as an oscillator: KB into VCF CUTOFF, and a cable that carries nothing in EXT AUDIO",
+      "artist": "Moog Music",
+      "tags": ["lead", "selfosc", "patch"],
+      "level": 3,
+      "blurb": "A clean, flute-like whistle made with no oscillator at all.",
+      "how": "With RESONANCE at the top the filter sings a sine at its cutoff. MIX fully right takes the oscillator out, and a dead cable in EXT AUDIO takes the noise out too, so the sine is all there is. KB moves the cutoff with the keys. A direct patch would not play in tune, so it goes through the VC mixer, with VC MIX as the trimmer: at 8 each octave on the keys is an octave from the filter.",
+      "phrase": {
+        "bpm": 84,
+        "loop": true,
+        "steps": [
+          [0, 67, 1.4],
+          [1.5, 69, 0.45],
+          [2, 71, 1.9],
+          [4, 74, 1.4],
+          [5.5, 71, 0.45],
+          [6, 69, 1.9]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Silence what goes in",
+          "module": "patch",
+          "why": "MULT 1 carries nothing, so into EXT AUDIO it takes the noise’s place with silence.\n- MIX 5 · noise / EXT only\n- Patch MULT 1 output to EXT AUDIO input\n- Listen for: nothing at all.",
+          "set": {
+            "mix.mix": 5
+          },
+          "cables": [["j.mult1", "j.ext_audio"]]
+        },
+        {
+          "title": "Make the filter sing",
+          "module": "filter",
+          "why": "RESONANCE to the top, and CUTOFF down to middle C.\n- RESONANCE 10\n- CUTOFF 3.72 · 261 Hz\n- Listen for: one steady tone, the same on every key.",
+          "set": {
+            "vcf.resonance": 10,
+            "vcf.cutoff": 3.72
+          }
+        },
+        {
+          "title": "Play it from the keys",
+          "module": "patch",
+          "why": "KB through the VC mixer to VCF CUTOFF, trimmed to an octave an octave.\n- VC MIX 8 · MIX 1 20 % · MIX 2 80 %\n- Patch KB output to MIX 2 input\n- Patch VC MIX output to VCF CUTOFF input\n- Listen for: the whistle following the tune.",
+          "set": {
+            "vcmix.mix": 8
+          },
+          "cables": [
+            ["j.kb_out", "j.mix2"],
+            ["j.vcmix_out", "j.vcf_cutoff"]
+          ]
+        },
+        {
+          "title": "Soften it",
+          "module": "env",
+          "why": "A slower start, a short fade and a little GLIDE, like a person whistling.\n- ATTACK 5.2 · 72 ms\n- DECAY 6.5 · 340 ms\n- GLIDE 3 · 54 ms",
+          "set": {
+            "eg.attack": 5.2,
+            "eg.decay": 6.5,
+            "glide.time": 3
+          }
+        }
+      ],
+      "context": {
+        "vcf.cutoff": "In this sound: CUTOFF is the tuning. Move it and the whole tune moves.",
+        "vcmix.mix": "In this sound: how far the filter follows the keys. Off 8, the octaves go out of tune."
+      },
+      "tweaks": [
+        {
+          "id": "glide.time",
+          "try": "Turn GLIDE up to 5",
+          "hear": "Long slides from note to note, like a theremin."
+        },
+        {
+          "id": "mix.mix",
+          "try": "Turn MIX down to 3",
+          "hear": "The oscillator comes in under the whistle."
+        }
+      ]
+    },
+    {
+      "id": "m32-tracking-vibrato",
+      "name": "Tracking Vibrato",
+      "ref": "The manual’s KB into LFO RATE, so vibrato quickens as the notes rise, as a singer’s does",
+      "artist": "Moog Music",
+      "tags": ["lead", "patch", "vibrato"],
+      "level": 2,
+      "blurb": "A warm solo lead whose vibrato speeds up on the high notes.",
+      "how": "The LFO moves the pitch a little: vibrato. KB, the voltage of the note, goes into LFO RATE, so a higher note wobbles faster and a lower one slower. GLIDE joins the notes.",
+      "phrase": {
+        "bpm": 88,
+        "loop": true,
+        "steps": [
+          [0, 60, 1.4],
+          [1.5, 64, 0.45],
+          [2, 67, 1.9],
+          [4, 72, 1.9],
+          [6, 67, 0.9],
+          [7, 62, 0.9]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A mellow lead",
+          "module": "filter",
+          "why": "The sawtooth with its edge taken off.\n- CUTOFF 6.3 · 1.6 kHz\n- RESONANCE 3\n- GLIDE 2.8 · 44 ms",
+          "set": {
+            "vcf.cutoff": 6.3,
+            "vcf.resonance": 3,
+            "glide.time": 2.8
+          }
+        },
+        {
+          "title": "Add vibrato",
+          "module": "osc",
+          "why": "The LFO on the pitch, only just.\n- VCO MOD SOURCE LFO\n- VCO MOD DEST Frequency\n- VCO MOD AMOUNT 0.8 · ±0.4 st at ±5 V\n- LFO RATE 4.7 · 4.63 Hz\n- Listen for: the same wobble on every note.",
+          "set": {
+            "vcomod.source": "lfo",
+            "vcomod.dest": "freq",
+            "vcomod.amount": 0.8,
+            "lfo.rate": 4.7
+          }
+        },
+        {
+          "title": "Tie its speed to the keys",
+          "module": "patch",
+          "why": "KB into LFO RATE.\n- Patch KB output to LFO RATE input\n- Listen for: a quicker, more nervous wobble on the high notes.",
+          "cables": [["j.kb_out", "j.lfo_rate"]]
+        }
+      ],
+      "context": {
+        "lfo.rate": "In this sound: the vibrato’s speed at middle C. KB moves it from there."
+      },
+      "tweaks": [
+        {
+          "id": "vcomod.amount",
+          "try": "Turn VCO MOD AMOUNT up to 2",
+          "hear": "A wide, theatrical wobble."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Turn CUTOFF up to 8",
+          "hear": "A brighter lead, more like a violin."
+        }
+      ]
+    },
+    {
+      "id": "m32-octave-bounce",
+      "name": "Octave Bounce",
+      "ref": "The LFO’s square wave flipping the pitch between two octaves, an idea the manual has a patch sheet for",
+      "artist": "Moog Music",
+      "tags": ["bass", "seq", "lfo"],
+      "level": 2,
+      "blurb": "One held note that jumps up and down an octave by itself.",
+      "how": "The LFO’s square only ever has two values. Sent to the pitch at just the right depth, they are an octave apart. FREQUENCY goes up half an octave to put the lower one back on the note you play.",
+      "phrase": {
+        "bpm": 120,
+        "loop": true,
+        "steps": [
+          [0, 33, 3.9],
+          [4, 36, 1.9],
+          [6, 31, 1.9]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Two octaves from one key",
+          "module": "osc",
+          "why": "The LFO’s square to the pitch, at 4 Hz: an eighth note either way at 120 BPM.\n- LFO WAVE Square\n- LFO RATE 4.52 · 4.00 Hz\n- VCO MOD SOURCE LFO\n- VCO MOD DEST Frequency\n- VCO MOD AMOUNT 3.16 · ±6.0 st at ±5 V\n- VCO FREQUENCY 2.5 · +6 st\n- Listen for: a held key bouncing between two octaves.",
+          "set": {
+            "lfo.wave": "sq",
+            "lfo.rate": 4.52,
+            "vcomod.source": "lfo",
+            "vcomod.dest": "freq",
+            "vcomod.amount": 3.16,
+            "vco.freq": 2.5
+          }
+        },
+        {
+          "title": "Give it some rubber",
+          "module": "filter",
+          "why": "CUTOFF down and RESONANCE up. The low octave stays round while the high one pokes out.\n- CUTOFF 4.7 · 514 Hz\n- RESONANCE 5.5",
+          "set": {
+            "vcf.cutoff": 4.7,
+            "vcf.resonance": 5.5
+          }
+        }
+      ],
+      "context": {
+        "vcomod.amount": "In this sound: the size of the jump. At 3.16 it is an octave."
+      },
+      "tweaks": [
+        {
+          "id": "lfo.rate",
+          "try": "Turn LFO RATE up to 7",
+          "hear": "The two octaves blur into one rough tone."
+        },
+        {
+          "id": "vcomod.amount",
+          "try": "Turn VCO MOD AMOUNT down to 2.4",
+          "hear": "A smaller jump, about a fifth: a siren."
+        }
+      ]
+    },
+    {
+      "id": "m32-filter-kick",
+      "name": "Filter Kick",
+      "ref": "A bass drum from the filter alone, singing low and thrown down by the envelope",
+      "artist": "Drum machines",
+      "tags": ["perc", "drums", "selfosc"],
+      "level": 2,
+      "blurb": "A deep, round kick with a click at the front, and no oscillator in it.",
+      "how": "The filter sings a sine at its cutoff. Set that low and let the envelope push it up at the start of each hit, and the tone falls from a click to a thud. A dead cable in EXT AUDIO and MIX fully right keep everything else out.",
+      "phrase": {
+        "bpm": 122,
+        "loop": true,
+        "steps": [
+          [0, 60, 0.3, 1],
+          [1, 60, 0.3],
+          [2, 60, 0.3, 1],
+          [3, 60, 0.3],
+          [3.75, 60, 0.2]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Only the filter",
+          "module": "patch",
+          "why": "MULT 1 carries nothing: in EXT AUDIO it replaces the noise with silence.\n- MIX 5 · noise / EXT only\n- Patch MULT 1 output to EXT AUDIO input",
+          "set": {
+            "mix.mix": 5
+          },
+          "cables": [["j.mult1", "j.ext_audio"]]
+        },
+        {
+          "title": "A low sine",
+          "module": "filter",
+          "why": "RESONANCE at the top and CUTOFF at the drum’s own note.\n- RESONANCE 10\n- CUTOFF 1.35 · 51 Hz\n- Listen for: a deep, steady hum.",
+          "set": {
+            "vcf.resonance": 10,
+            "vcf.cutoff": 1.35
+          }
+        },
+        {
+          "title": "Throw it down",
+          "module": "env",
+          "why": "The envelope lifts the pitch for a moment, then falls with the sound. VOLUME up, as one sine is quiet.\n- SUSTAIN OFF\n- DECAY 6.4 · 310 ms\n- VCF MOD AMOUNT 5.5 · +4.1 oct\n- VOLUME 9\n- Listen for: a kick drum.",
+          "set": {
+            "eg.sustain": "off",
+            "eg.decay": 6.4,
+            "vcf.mod_amount": 5.5,
+            "vca.volume": 9
+          }
+        }
+      ],
+      "context": {
+        "vcf.cutoff": "In this sound: the note the drum falls to."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.mod_amount",
+          "try": "Turn VCF MOD AMOUNT up to 9",
+          "hear": "A laser zap in place of the thud."
+        },
+        {
+          "id": "eg.decay",
+          "try": "Turn DECAY up to 7.5",
+          "hear": "A long, booming kick."
+        }
+      ]
+    },
+    {
+      "id": "m32-snare",
+      "name": "Rattling Snare",
+      "ref": "Noise and a low pulse together, cut short: a drum machine’s snare",
+      "artist": "Drum machines",
+      "tags": ["perc", "drums", "noise"],
+      "level": 1,
+      "blurb": "A crisp snare: a short knock under a burst of hiss.",
+      "how": "A snare is a drum’s knock and its wires’ rattle. MIX puts the oscillator and the noise together, and the envelope drops the oscillator’s pitch quickly for the knock. One short DECAY ends both.",
+      "phrase": {
+        "bpm": 100,
+        "loop": true,
+        "steps": [
+          [1, 60, 0.25, 1],
+          [2.75, 60, 0.15],
+          [3, 60, 0.25, 1],
+          [3.75, 60, 0.15]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Hiss and tone",
+          "module": "mixer",
+          "why": "MIX well to the right, with a pulse underneath tuned down.\n- VCO WAVE Pulse\n- VCO FREQUENCY −3 · -7.2 st\n- MIX 2.8 · VCO 22 % · noise / EXT 78 %\n- Listen for: hiss with a low buzz in it.",
+          "set": {
+            "vco.wave": "pulse",
+            "vco.freq": -3,
+            "mix.mix": 2.8
+          }
+        },
+        {
+          "title": "Cut it short",
+          "module": "env",
+          "why": "SUSTAIN OFF and a quick DECAY.\n- SUSTAIN OFF\n- DECAY 5.9 · 200 ms\n- Listen for: a short, papery hit.",
+          "set": {
+            "eg.sustain": "off",
+            "eg.decay": 5.9
+          }
+        },
+        {
+          "title": "Add the knock",
+          "module": "osc",
+          "why": "The envelope on the pitch: it starts high and falls at once.\n- VCO MOD SOURCE EG / VCO MOD\n- VCO MOD DEST Frequency\n- VCO MOD AMOUNT 4 · ±9.6 st at ±5 V",
+          "set": {
+            "vcomod.source": "eg",
+            "vcomod.dest": "freq",
+            "vcomod.amount": 4
+          }
+        },
+        {
+          "title": "Take off the fizz",
+          "module": "filter",
+          "why": "CUTOFF a little down.\n- CUTOFF 8.4 · 6.6 kHz\n- RESONANCE 1.5",
+          "set": {
+            "vcf.cutoff": 8.4,
+            "vcf.resonance": 1.5
+          }
+        }
+      ],
+      "context": {
+        "mix.mix": "In this sound: drum on the left, wires on the right."
+      },
+      "tweaks": [
+        {
+          "id": "mix.mix",
+          "try": "Turn MIX to −2",
+          "hear": "A tom, with only a little rattle."
+        },
+        {
+          "id": "vcf.mode",
+          "try": "Turn VCF MODE to HIGH PASS and CUTOFF down to 6",
+          "hear": "A thin, tight snare, near a hat."
+        }
+      ]
+    },
+    {
+      "id": "m32-short-brass",
+      "name": "Short Brass",
+      "ref": "Stabs that swell open like a horn section, the envelope on the filter with a slow front",
+      "artist": "Synth brass",
+      "tags": ["brass", "stab", "analog"],
+      "level": 1,
+      "blurb": "Punchy, brassy stabs that open as they start.",
+      "how": "A horn gets brighter as it gets louder. The envelope does both here: it opens the VCA and the filter together, with enough ATTACK to hear the swell. SUSTAIN is ON, so the note stays open as long as you hold it.",
+      "phrase": {
+        "bpm": 112,
+        "loop": true,
+        "steps": [
+          [0, 53, 0.35, 1],
+          [0.75, 53, 0.2],
+          [1.5, 56, 0.45],
+          [2.5, 58, 0.2],
+          [3, 60, 0.7, 1]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Close the filter",
+          "module": "filter",
+          "why": "CUTOFF down to a mutter, with a touch of RESONANCE for the brass’s edge.\n- CUTOFF 3.9 · 296 Hz\n- RESONANCE 2.5",
+          "set": {
+            "vcf.cutoff": 3.9,
+            "vcf.resonance": 2.5
+          }
+        },
+        {
+          "title": "Swell it open",
+          "module": "env",
+          "why": "The envelope lifts the cutoff, and a slower ATTACK makes the swell.\n- VCF MOD AMOUNT 4.5 · +3.4 oct\n- ATTACK 4.7 · 48 ms\n- DECAY 6 · 220 ms\n- Listen for: a “bwah” at the front of each note.",
+          "set": {
+            "vcf.mod_amount": 4.5,
+            "eg.attack": 4.7,
+            "eg.decay": 6
+          }
+        },
+        {
+          "title": "A hint of wobble",
+          "module": "osc",
+          "why": "The least vibrato, as players in a section are never quite still.\n- VCO MOD AMOUNT 0.5 · ±0.2 st at ±5 V\n- LFO RATE 4.8 · 5.03 Hz",
+          "set": {
+            "vcomod.amount": 0.5,
+            "lfo.rate": 4.8
+          }
+        }
+      ],
+      "context": {
+        "eg.attack": "In this sound: how long the lips take to buzz."
+      },
+      "tweaks": [
+        {
+          "id": "eg.attack",
+          "try": "Turn ATTACK up to 6",
+          "hear": "A slow, swelling horn."
+        },
+        {
+          "id": "vcf.mod_amount",
+          "try": "Turn VCF MOD AMOUNT down to 3",
+          "hear": "Muted, like a hand in the bell."
+        }
+      ]
+    },
+    {
+      "id": "m32-pwm-lead",
+      "name": "Shimmering Pulse",
+      "ref": "Pulse-width modulation from the LFO’s triangle: one oscillator that sounds like two",
+      "artist": "Synth lead",
+      "tags": ["lead", "pwm", "analog"],
+      "level": 1,
+      "blurb": "A hollow lead with a gentle shimmer, like two oscillators slightly apart.",
+      "how": "The pulse wave gets thinner as its width leaves the centre. Swaying the width slowly makes the harmonics come and go, which the ear takes for two oscillators beating. The depth stops short of either end, where the pulse would go silent.",
+      "phrase": {
+        "bpm": 94,
+        "loop": true,
+        "steps": [
+          [0, 57, 0.95],
+          [1, 64, 0.95],
+          [2, 62, 0.45],
+          [2.5, 60, 0.45],
+          [3, 59, 0.95]
+        ]
+      },
+      "steps": [
+        {
+          "title": "The pulse",
+          "module": "osc",
+          "why": "VCO WAVE to the pulse, a square at its centre width.\n- VCO WAVE Pulse\n- PULSE WIDTH 5 · 50 %\n- Listen for: a hollow, clarinet-like tone.",
+          "set": {
+            "vco.wave": "pulse",
+            "vco.pw": 5
+          }
+        },
+        {
+          "title": "Sway its width",
+          "module": "osc",
+          "why": "The LFO’s triangle on PULSE WIDTH.\n- VCO MOD DEST Pulse width\n- VCO MOD AMOUNT 7.5 · ±38 % width at ±5 V\n- LFO RATE 2.7 · 0.91 Hz\n- Listen for: the tone thickening and thinning.",
+          "set": {
+            "vcomod.dest": "pw",
+            "vcomod.amount": 7.5,
+            "lfo.rate": 2.7
+          }
+        },
+        {
+          "title": "Warm it",
+          "module": "filter",
+          "why": "CUTOFF down a little, and the notes joined by a short GLIDE.\n- CUTOFF 7 · 2.5 kHz\n- RESONANCE 2\n- GLIDE 2.4 · 28 ms",
+          "set": {
+            "vcf.cutoff": 7,
+            "vcf.resonance": 2,
+            "glide.time": 2.4
+          }
+        }
+      ],
+      "context": {
+        "vcomod.amount": "In this sound: how deep the shimmer goes."
+      },
+      "tweaks": [
+        {
+          "id": "vcomod.amount",
+          "try": "Turn VCO MOD AMOUNT up to 10",
+          "hear": "The pulse thins to a sliver at each end of the sway, hollow in the middle."
+        },
+        {
+          "id": "lfo.rate",
+          "try": "Turn LFO RATE up to 5",
+          "hear": "A fast, watery warble."
+        }
+      ]
+    },
+    {
+      "id": "m32-noise-chiff",
+      "name": "Breathy Pluck",
+      "ref": "The envelope patched into MIX CV, for a burst of noise at the front of each note",
+      "artist": "Synth pluck",
+      "tags": ["pluck", "patch", "noise"],
+      "level": 2,
+      "blurb": "A pluck that starts as breath and settles into a note.",
+      "how": "MIX sits fully left, on the oscillator. The envelope, patched into MIX CV, swings it towards the noise at the start of each note and back as it falls. So the first instant is mostly hiss, and what is left is tone.",
+      "phrase": {
+        "bpm": 108,
+        "loop": true,
+        "steps": [
+          [0, 69, 0.4, 1],
+          [0.5, 72, 0.4],
+          [1, 76, 0.4],
+          [1.75, 74, 0.2],
+          [2, 72, 0.4, 1],
+          [2.75, 69, 0.2],
+          [3, 67, 0.9]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A soft pluck",
+          "module": "env",
+          "why": "The pulse, SUSTAIN OFF and a medium DECAY.\n- VCO WAVE Pulse\n- SUSTAIN OFF\n- DECAY 6.9 · 480 ms\n- Listen for: a plain, hollow pluck.",
+          "set": {
+            "vco.wave": "pulse",
+            "eg.sustain": "off",
+            "eg.decay": 6.9
+          }
+        },
+        {
+          "title": "Swing MIX with the envelope",
+          "module": "patch",
+          "why": "EG into MIX CV.\n- Patch EG output to MIX CV input\n- Listen for: a puff of air on every note.",
+          "cables": [["j.eg_out", "j.mix_cv"]]
+        },
+        {
+          "title": "Blend them",
+          "module": "filter",
+          "why": "CUTOFF down so the hiss is breath and not static.\n- CUTOFF 7.2 · 2.9 kHz\n- RESONANCE 3",
+          "set": {
+            "vcf.cutoff": 7.2,
+            "vcf.resonance": 3
+          }
+        }
+      ],
+      "context": {
+        "mix.mix": "In this sound: where MIX comes to rest once the envelope has fallen."
+      },
+      "tweaks": [
+        {
+          "id": "eg.decay",
+          "try": "Turn DECAY down to 5.5",
+          "hear": "Short, dry ticks, more breath than note."
+        },
+        {
+          "id": "vcf.resonance",
+          "try": "Turn RESONANCE up to 6",
+          "hear": "A whistle in the breath, like a pan pipe."
+        }
+      ]
+    },
+    {
+      "id": "m32-clang",
+      "name": "Tracking Clang",
+      "ref": "The LFO at audio rate into VCO LIN FM, following the keys through the VC mixer",
+      "artist": "FM percussion",
+      "tags": ["fx", "fm", "patch"],
+      "level": 3,
+      "blurb": "A metallic, bell-like strike that keeps its character across the keys.",
+      "how": "The LFO reaches 350 Hz, fast enough to be a second oscillator. Its triangle into VCO LIN FM bends the pitch hundreds of times a second, which is heard as clang and not as vibrato. KB, trimmed through the VC mixer, moves the LFO with the notes, so every key has the same metal in it.",
+      "phrase": {
+        "bpm": 90,
+        "loop": true,
+        "steps": [
+          [0, 60, 0.9, 1],
+          [1, 67, 0.4],
+          [1.5, 63, 0.9],
+          [2.5, 58, 0.4],
+          [3, 55, 0.9, 1]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A struck note",
+          "module": "env",
+          "why": "The pulse with SUSTAIN OFF and a long DECAY.\n- VCO WAVE Pulse\n- SUSTAIN OFF\n- DECAY 8 · 1.2 s",
+          "set": {
+            "vco.wave": "pulse",
+            "eg.sustain": "off",
+            "eg.decay": 8
+          }
+        },
+        {
+          "title": "Bend it at audio rate",
+          "module": "patch",
+          "why": "LFO TRI into VCO LIN FM, with LFO RATE near the top.\n- LFO RATE 9.1 · 168 Hz\n- Patch LFO TRI output to VCO LIN FM input\n- Listen for: a clang, more alike on some keys than others.",
+          "set": {
+            "lfo.rate": 9.1
+          },
+          "cables": [["j.lfo_tri", "j.vco_linfm"]]
+        },
+        {
+          "title": "Follow the keys",
+          "module": "patch",
+          "why": "KB through MIX 2, with VC MIX trimming it to an octave an octave, into LFO RATE.\n- VC MIX 8 · MIX 1 20 % · MIX 2 80 %\n- Patch KB output to MIX 2 input\n- Patch VC MIX output to LFO RATE input\n- Listen for: the same clang on every key.",
+          "set": {
+            "vcmix.mix": 8
+          },
+          "cables": [
+            ["j.kb_out", "j.mix2"],
+            ["j.vcmix_out", "j.lfo_rate"]
+          ]
+        },
+        {
+          "title": "Darken the tail",
+          "module": "filter",
+          "why": "The envelope opens the filter and lets it close with the note.\n- CUTOFF 4.7 · 514 Hz\n- VCF MOD AMOUNT 5 · +3.8 oct",
+          "set": {
+            "vcf.cutoff": 4.7,
+            "vcf.mod_amount": 5
+          }
+        }
+      ],
+      "context": {
+        "lfo.rate": "In this sound: LFO RATE sets which metal it is, not a speed."
+      },
+      "tweaks": [
+        {
+          "id": "lfo.rate",
+          "try": "Turn LFO RATE down to 8.4",
+          "hear": "A duller, lower clang, like a pipe."
+        },
+        {
+          "id": "eg.decay",
+          "try": "Turn DECAY down to 6",
+          "hear": "A short, dry block."
+        }
+      ]
+    },
+    {
+      "id": "m32-slow-drone",
+      "name": "Breathing Drone",
+      "ref": "VCA MODE ON, so nothing closes the sound, with the LFO sweeping a resonant filter",
+      "artist": "Ambient",
+      "tags": ["drone", "fx", "filter"],
+      "level": 1,
+      "blurb": "A low note that never stops, slowly opening and closing.",
+      "how": "VCA MODE ON holds the amplifier open, so the oscillator sounds with no key down. The LFO, at one sweep in several seconds, takes the filter up and down, and the resonance picks out the saw’s harmonics one by one as it passes.",
+      "phrase": {
+        "bpm": 60,
+        "loop": true,
+        "steps": [[0, 33, 8]]
+      },
+      "steps": [
+        {
+          "title": "Hold it open",
+          "module": "amp",
+          "why": "VCA MODE to ON.\n- VCA MODE ON\n- Listen for: a buzz that never stops.",
+          "set": {
+            "vca.mode": "on"
+          }
+        },
+        {
+          "title": "Sweep the filter",
+          "module": "filter",
+          "why": "The LFO on the cutoff, very slowly, with enough RESONANCE to hear each harmonic.\n- CUTOFF 3.9 · 296 Hz\n- RESONANCE 6.5\n- VCF MOD SOURCE LFO\n- VCF MOD AMOUNT 3.5 · ±1.8 oct\n- LFO RATE 0.5 · 0.15 Hz\n- Listen for: whistling harmonics climbing and falling.",
+          "set": {
+            "vcf.cutoff": 3.9,
+            "vcf.resonance": 6.5,
+            "vcf.mod_source": "lfo",
+            "vcf.mod_amount": 3.5,
+            "lfo.rate": 0.5
+          }
+        },
+        {
+          "title": "Add some air",
+          "module": "mixer",
+          "why": "A little noise behind the saw.\n- MIX −3.5 · VCO 85 % · noise / EXT 15 %",
+          "set": {
+            "mix.mix": -3.5
+          }
+        }
+      ],
+      "context": {
+        "vca.mode": "In this sound: ON, so a key only changes the note."
+      },
+      "tweaks": [
+        {
+          "id": "lfo.wave",
+          "try": "Turn LFO WAVE to the square",
+          "hear": "Two colours, one after the other, in place of the sweep."
+        },
+        {
+          "id": "mix.mix",
+          "try": "Turn MIX to 3",
+          "hear": "Wind, with the note only just inside it."
+        }
+      ]
+    }
+  ]
+}

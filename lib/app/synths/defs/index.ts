@@ -76,6 +76,8 @@ import se02 from '@/lib/app/synths/defs/se-02';
 import monoLancet15 from '@/lib/app/synths/defs/mono-lancet-15';
 import perfourmerMk2 from '@/lib/app/synths/defs/perfourmer-mk2';
 import proton from '@/lib/app/synths/defs/proton';
+import mother32 from '@/lib/app/synths/defs/mother-32';
+import crave from '@/lib/app/synths/defs/crave';
 
 /** A definition as the app holds it: always versioned. */
 export type AppSynthDef = SynthDef & { version: number };
@@ -145,6 +147,8 @@ export const SYNTH_DEFS: readonly AppSynthDef[] = [
   monoLancet15,
   perfourmerMk2,
   proton,
+  mother32,
+  crave,
 ];
 
 const byId = new Map(SYNTH_DEFS.map((d) => [d.id, d]));

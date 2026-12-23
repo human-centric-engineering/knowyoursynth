@@ -974,6 +974,16 @@
       "source": "https://en.wikipedia.org/wiki/Moog_Sub_37"
     },
     {
+      "id": "moog-mother-32",
+      "name": "Moog Mother-32",
+      "maker": "Moog Music",
+      "year": "2015",
+      "kind": "semi-modular",
+      "app": ["mother-32", "crave"],
+      "text": "A tabletop semi-modular with one oscillator, a ladder filter switchable between lowpass and highpass, a 32-step sequencer, a 13-note keypad and a 32-point patch bay, removable as a Eurorack module.",
+      "source": "https://en.wikipedia.org/wiki/Moog_Mother-32"
+    },
+    {
       "id": "moog-dfam",
       "name": "Moog DFAM",
       "maker": "Moog Music",

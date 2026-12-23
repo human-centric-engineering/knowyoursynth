@@ -47,6 +47,23 @@ const explain = (cables: CablePair[], set: ControlValues = {}) => {
   return x;
 };
 
+describe('PROTON cables through a utility', () => {
+  it('counts a level once, whether the signal arrives by the wiring inside or by a cable', () => {
+    // LFO 1 at half DEPTH through ATTEN 2 fully open, wired inside and then patched by hand
+    const set = { 'lfo1.depth': 5, 'att.2': 5 };
+    const wired = explain([['j.att2', 'j.shape1']], set).carries;
+    const patched = explain(
+      [
+        ['j.lfoBi', 'j.att2In'],
+        ['j.att2', 'j.shape1'],
+      ],
+      set
+    ).carries;
+    expect(wired).toContain('50% strength');
+    expect(patched).toBe(wired);
+  });
+});
+
 describe('PROTON at the init patch', () => {
   it('plays Oscillator 1’s sawtooth alone, in tune, with no sub and no noise', () => {
     const p = run();

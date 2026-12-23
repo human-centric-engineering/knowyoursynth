@@ -2723,6 +2723,10 @@ function createVoice(
       odOn = !!od.on;
     const shExt = cabled[DI.shClock];
     const att1CvOn = cabled[DI.att1CV];
+    const att1Add = !!p.att1Add;
+    const slewRange = p.slew?.range;
+    const kbdBend = p.kbdBend || 0;
+    const lfoMaxHz = Math.min(p.lfo.maxHz ?? Infinity, sr * 0.4);
     const outs = !!p.oscOuts,
       pwSplit = !!p.pwSplit;
     const fDrive = f.drive == null ? 0.8 : f.drive;
@@ -2938,7 +2942,7 @@ function createVoice(
       hpRes += (hpResT - hpRes) * sm;
       vol += (volT - vol) * sm;
       noiseL += (noiseLT - noiseL) * sm;
-      S[SI.kbd] = (note - 60) / 12;
+      S[SI.kbd] = (note + kbdBend - 60) / 12;
       S[SI.kbd2] = (note2 - 60) / 12;
       S[SI.gate] = gate;
       S[SI.wheel] = wheel;
@@ -2972,7 +2976,7 @@ function createVoice(
       const lfoOct = ev(DI.lfoRate);
       const lfoHz = Math.min(
         lfoOct === 0 ? p.lfo.rate : p.lfo.rate * Math.exp(lfoOct * Math.LN2),
-        sr * 0.4
+        lfoMaxHz
       );
       lfoHzNow = upLfo ? up!.lfoHz : lfoHz;
       let lfoFired = false;
@@ -3223,11 +3227,18 @@ function createVoice(
         if (tick) shHeld = ev(DI.shIn);
         shOut += (shHeld - shOut) * shGlideC;
         S[SI.sh] = shOut;
-        slewOut += (ev(DI.slewIn) - slewOut) * slewC;
+        let slewX = ev(DI.slewIn);
+        if (slewRange) slewX = Math.max(slewRange[0], Math.min(slewRange[1], slewX));
+        slewOut += (slewX - slewOut) * slewC;
         S[SI.slew] = slewOut;
         S[SI.att2] = ev(DI.att2In) * att[1];
         S[SI.att1] =
-          ev(DI.att1In) * att[0] * (att1CvOn ? Math.max(0, Math.min(1.5, ev(DI.att1CV))) : 1);
+          ev(DI.att1In) *
+          (!att1CvOn
+            ? att[0]
+            : att1Add
+              ? Math.max(0, Math.min(1, att[0] + ev(DI.att1CV)))
+              : att[0] * Math.max(0, Math.min(1.5, ev(DI.att1CV))));
         S[SI.sum1] = ev(DI.sum1A) + ev(DI.sum1B);
         S[SI.sum2] = ev(DI.sum2A) + ev(DI.sum2B);
         S[SI.invert] = -ev(DI.invertIn);

@@ -1,0 +1,60 @@
+{
+  "synth": "mother-32",
+  "title": "The Mother-32: a Moog voice for the patch-cable revival",
+  "intro": "Moog Music released the Mother-32 in 2015, shown first at the AES convention in New York. It put one oscillator, the ladder filter, a 32-step sequencer and a 32-point patchbay in a box that works on a desk or in a Eurorack case, and it was the first of the company’s semi-modulars in that format. The DFAM, Subharmonicon and Labyrinth followed at the same size, made to be stacked and patched together.",
+  "timeline": [
+    {
+      "year": "1964",
+      "name": "Moog modular",
+      "text": "Robert Moog’s voltage-controlled modules, the ladder filter among them: the Mother-32’s filter is that design."
+    },
+    {
+      "year": "1970",
+      "name": "Moog Minimoog",
+      "text": "The same kind of voice, wired inside for good, with no cables. The Mother-32 is wired inside too, but every connection can be changed at the patchbay."
+    },
+    {
+      "year": "2015",
+      "name": "Moog Mother-32",
+      "tag": "This synth",
+      "text": "One VCO with a sawtooth and a pulse, noise, a ladder filter in low or high pass, one envelope, an LFO that reaches audio rate, a voltage-controlled mixer and a 32-step sequencer with 64 patterns."
+    },
+    {
+      "year": "2017",
+      "name": "Moog DFAM",
+      "text": "The Drummer From Another Mother: a percussion voice with an 8-step sequencer, built to sit beside it."
+    },
+    {
+      "year": "2019",
+      "name": "Behringer CRAVE",
+      "text": "Behringer’s version, at 199 dollars, with a 3340 oscillator, a SUSTAIN level and an arpeggiator."
+    },
+    {
+      "year": "2020",
+      "name": "Moog Subharmonicon",
+      "text": "The third of the family: subharmonic oscillators and polyrhythmic sequencers."
+    },
+    {
+      "year": "2024",
+      "name": "Moog Labyrinth",
+      "text": "The fourth: a wavefolder and two sequencers that rewrite themselves, in the same 60HP case."
+    }
+  ],
+  "relatives": [
+    {
+      "name": "Behringer CRAVE",
+      "years": "2019",
+      "text": "The recreation, also in the app. It adds a SUSTAIN level, an arpeggiator and MIDI out."
+    },
+    {
+      "name": "Moog DFAM",
+      "years": "2017",
+      "text": "The drum voice of the family, also in the app. The Mother-32’s ASSIGN output, set to a clock, drives its sequencer."
+    },
+    {
+      "name": "Moog Grandmother",
+      "years": "2018",
+      "text": "The larger semi-modular with a keyboard, also in the app: two oscillators, a spring reverb and the same way of working, wired inside until you patch it."
+    }
+  ]
+}

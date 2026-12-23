@@ -1,0 +1,42 @@
+{
+  "synth": "crave",
+  "title": "From the Moog Mother-32 to the Behringer CRAVE",
+  "intro": "Behringer showed the CRAVE at NAMM in January 2019 at a target price of 199 dollars, a third of the Mother-32’s. Its controls, patchbay labels and the wording of its guide follow Moog’s synth closely. Behind them it has a 3340 oscillator, the chip type of many late-1970s and 1980s polysynths, and several things the Mother-32 lacks.",
+  "timeline": [
+    {
+      "year": "1964",
+      "name": "Moog modular",
+      "text": "Robert Moog’s modules, the source of the ladder filter in both synths."
+    },
+    {
+      "year": "2015",
+      "name": "Moog Mother-32",
+      "tag": "The original",
+      "text": "One oscillator, a ladder filter, a 32-step sequencer and a 32-point patchbay, for the desk or a Eurorack case."
+    },
+    {
+      "year": "2019",
+      "name": "Behringer CRAVE",
+      "tag": "This synth",
+      "text": "The same voice and patch points, adding a SUSTAIN level, an arpeggiator, MIDI out and USB, a headphone jack and a poly chain of up to 16 units."
+    },
+    {
+      "year": "2021",
+      "name": "Behringer EDGE",
+      "text": "Behringer’s version of the DFAM, the Mother-32’s drum companion."
+    }
+  ],
+  "relatives": [
+    {
+      "name": "Moog Mother-32",
+      "years": "2015",
+      "text": "The synth the CRAVE follows, also in the app. The differences: its envelope has only a SUSTAIN switch, it has no arpeggiator, and its MIDI is an input alone."
+    },
+    {
+      "name": "Behringer EDGE",
+      "years": "2021",
+      "text": "The drum voice to put beside it, also in the app, as the DFAM sits beside the Mother-32."
+    }
+  ],
+  "note": "The CRAVE’s guide does not describe what each patch point replaces, so the wiring behind them here is the Mother-32’s, whose labels and text match."
+}

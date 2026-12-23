@@ -247,7 +247,7 @@ describe('checkFamilies: a family that lists its originals (t-324)', () => {
 describe('the committed family seed data', () => {
   const families = loadFamilyData();
 
-  it('holds the three in-app pairs, the System 15 / 35 / 55 sizes and every researched family (t-324)', () => {
+  it('holds the in-app pairs, the System 15 / 35 / 55 sizes and every researched family (t-324)', () => {
     expect(
       Object.fromEntries(families.map((f) => [f.id, f.members.map((m) => m.synth ?? null)]))
     ).toEqual({
@@ -259,6 +259,7 @@ describe('the committed family seed data', () => {
       'jupiter-8': ['jupiter-8', null],
       kobol: ['kobol', null],
       minimoog: ['model-d', null, 'minimoog-model-d', 'd-mini'],
+      'mother-32': ['crave', 'mother-32'],
       'moog-modular-systems': ['system-15', 'system-35', 'system-55', null, null, null],
       'ms-20': ['k2', null],
       'music-easel': ['buchla-easel', null],
@@ -327,6 +328,7 @@ describe('the committed family seed data', () => {
       'jupiter-8': 'jupiter-8',
       kobol: 'kobol',
       minimoog: 'model-d',
+      'mother-32': 'crave',
       'moog-modular-systems': 'system-15',
       'ms-20': 'k2',
       'music-easel': 'buchla-easel',
