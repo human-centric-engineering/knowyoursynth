@@ -948,3 +948,5 @@ stream.
   would mean reading them back from the conversation's tool messages.
 - **The provider's own web search**, in place of Brave or beside it, waits on
   [sunrise#1037](https://github.com/human-centric-engineering/sunrise/issues/1037).
+- **A library search reads only "not" and "without" as turning a word down**, and only for the first word after: "no
+  drums" still looks for drums, and "not dark or gloomy" for gloomy.

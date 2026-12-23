@@ -60,6 +60,9 @@ const NOT_LEVEL =
 /** What turns one round: "not too hard". */
 const NOT = new Set(['not', 'nothing', 'no', 'less', "isn't", "don't"]);
 
+/** What says how much, besides the filler: "not super hard", "not terribly hard". */
+const MILD = /^(?:super|\p{L}+ly)$/u;
+
 /** The difficulty a request asks for: the levels that are it, and how it was put. */
 export interface LevelAsked {
   levels: ReadonlySet<number>;
@@ -78,7 +81,11 @@ export function takeLevel(q: string): { asked: LevelAsked | null; rest: string }
   words.forEach((word, i) => {
     const level = LEVEL_WORDS.get(word);
     if (!level || NOT_LEVEL.test(`${word} ${words[i + 1] ?? ''}`)) return;
-    const not = [i - 2, i - 1].find((at) => NOT.has(words[at]));
+    // Two words back only over one that says how much: in "nothing fancy, simple bass" it turns "fancy" round.
+    const mid = words[i - 1] ?? '';
+    const keys = tokens(mid);
+    const loose = MILD.test(mid) || !keys.length || isFiller(mid, keys);
+    const not = [i - 2, i - 1].find((at) => NOT.has(words[at]) && (at === i - 1 || loose));
     const also = /^n?or$/.test(words[i - 1] ?? '') && unwanted.has(words[i - 2]);
     (not !== undefined || also ? unwanted : wanted).set(word, level);
     // The "not too" goes with its word, or it would turn the next one round.
