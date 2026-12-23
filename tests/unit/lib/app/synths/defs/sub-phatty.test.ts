@@ -11,6 +11,7 @@
 import { describe, expect, it } from 'vitest';
 import type { ControlValues, EngineContext, EngineRoute } from '@/lib/app/synths/contract';
 import subPhatty from '@/lib/app/synths/defs/sub-phatty';
+import { render, rms } from '@/tests/unit/lib/app/synths/audio/render';
 
 const run = (set: ControlValues = {}, ctx: Partial<EngineContext> = {}) =>
   subPhatty.toEngine({ ...subPhatty.init, ...set }, { wheel: 0, patched: {}, ...ctx });
@@ -230,8 +231,8 @@ describe('Sub Phatty envelope gates', () => {
   it('turns the filter envelope into a steady lift with its GATE at OPEN', () => {
     const p = run({ 'feg.gate_src': 'open', 'vcf.cutoff': 2, 'vcf.eg_amt': 2.5, 'feg.vel_amt': 5 });
     expect(p.filter.envAmt).toBe(0);
-    expect(p.filter.cutoff).toBeCloseTo(exp(0.2, 20, 20000) * 16, 6);
-    expect(p.routes).toEqual([]);
+    expect(p.filter.cutoff).toBeCloseTo(exp(0.2, 20, 20000), 6);
+    expect(p.routes).toEqual([{ src: 'one', dst: 'cutoff', amt: 4 }]);
   });
 
   it('never starts an envelope that waits for the KB GATE socket', () => {
@@ -311,8 +312,23 @@ describe('Sub Phatty pitch', () => {
     const at = { 'vcf.cutoff': 4, 'vcf.kb_amt': 5, 'lfo.kb_track': 100 };
     const p = run(at);
     const up = run({ ...at, 'pitch.octave': '+1' });
-    expect(up.filter.cutoff / p.filter.cutoff).toBeCloseTo(2, 9);
+    expect(up.filter.cutoff).toBe(p.filter.cutoff);
+    expect(up.routes).toContainEqual({ src: 'one', dst: 'cutoff', amt: 1 });
+    expect(p.routes).not.toContainEqual(expect.objectContaining({ src: 'one' }));
     expect(up.lfo.rate / p.lfo.rate).toBeCloseTo(2, 9);
+  });
+
+  it('keeps a bright patch bright when OCTAVE goes up, as heard', () => {
+    // the same pitch from a key two octaves lower: the tracking must come out the same, though the cutoff is at its top
+    const at = { 'vcf.cutoff': 10, 'vcf.kb_amt': 5 };
+    /** The level of the treble: the change from one sample to the next. */
+    const treble = (set: ControlValues, n: number) => {
+      const { out } = render(run(set), { len: 9600, events: [[0, { type: 'noteOn', n, v: 0.8 }]] });
+      return rms(out.map((x, i) => (i ? x - out[i - 1] : 0)));
+    };
+    const plain = treble(at, 60);
+    expect(plain).toBeGreaterThan(0.01);
+    expect(treble({ ...at, 'pitch.octave': '+2' }, 36) / plain).toBeCloseTo(1, 1);
   });
 
   it('moves the envelopes’ KB AMOUNT with OCTAVE and TRANSPOSE too', () => {

@@ -1308,6 +1308,10 @@ function toEngine(v: ControlValues, ctx: EngineContext): EngineParams {
   const egOct = EG_OCT * (num(v, 'vcf.eg_amt') / 5);
   const fVel = num(v, 'feg.vel_amt') / 10;
   const aVel = num(v, 'aeg.vel_amt') / 10;
+  // the keys OCTAVE and TRANSPOSE add, and an envelope with its gate open, which stands at its peak. A route and not part
+  // of the cutoff: the engine holds the cutoff to its range before it adds the key tracking, which would lose the lift.
+  const lift = (kb * keyShift) / 12 + (fOpen ? egOct : 0);
+  if (lift !== 0) routes.push({ src: 'one', dst: 'cutoff', amt: lift });
   if (!fOpen && fVel > 0 && egOct !== 0)
     routes.push({ src: 'env1', dst: 'cutoff', amt: egOct * fVel, by: 'vel' });
   if (!aOpen && aVel > 0) {
@@ -1350,9 +1354,7 @@ function toEngine(v: ControlValues, ctx: EngineContext): EngineParams {
     filter: {
       type: 'ladder',
       mode: 'lp',
-      // an envelope with its gate open stands at its peak: a steady lift of the cutoff
-      cutoff:
-        cutoffHz(num(v, 'vcf.cutoff')) * Math.pow(2, (fOpen ? egOct : 0) + (kb * keyShift) / 12),
+      cutoff: cutoffHz(num(v, 'vcf.cutoff')),
       // the resonance self-oscillates past 7
       res: res <= 7 ? res / 7 : 1 + ((res - 7) / 3) * 0.1,
       envAmt: fOpen ? 0 : egOct * (1 - fVel),
