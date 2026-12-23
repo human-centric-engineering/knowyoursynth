@@ -12,7 +12,8 @@ sound's lesson_); t-56 the tutor panel on the synth page ([below](#the-panel)). 
 grounds it: t-57 the databank search ([`bank.md`](./bank.md#searching)) and its tool, t-58 its
 meaning-based layer, t-59 web search through Brave ([below](#web-search)), t-60 the sources under each answer, t-61
 the eval set ([below](#the-eval-set)). `f-step-sequencer` t-84 lets it read and write sequencer patterns
-([Patterns](#patterns)).
+([Patterns](#patterns)). `f-tutor-guide` t-437 lets it light the panel and walk the learner through it
+([Walkthroughs](#walkthroughs)).
 
 ## Anti-patterns first
 
@@ -26,7 +27,7 @@ the eval set ([below](#the-eval-set)). `f-step-sequencer` t-84 lets it read and 
   `web_search`, which reads the caller's daily allowance and nothing else about them, because each
   search counts against it. A panel is the same whoever sent it. `tools.test.ts` holds every
   registered tutor tool to both, and names the one exception.
-- **Don't let a tool write.** The panel tools read and propose, `search_databank` reads the
+- **Don't let a tool write.** The panel tools read, point and propose, `get_unusual_notes` reads the catalogue, `search_databank` reads the
   databank and `web_search` asks Brave. A tool that changed stored state
   would need BeatBuddy's workspace row and its retry-on-conflict; these need neither, and two
   proposals in one model step are both worked out against the panel that was sent.
@@ -63,27 +64,28 @@ the eval set ([below](#the-eval-set)). `f-step-sequencer` t-84 lets it read and 
 
 ## Where things are
 
-| Piece                      | Location                                                                                                                                                     |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| The stream route           | `app/api/v1/tutor/stream/route.ts`, its body `lib/app/tutor/request.ts`                                                                                      |
-| The conversation to resume | `app/api/v1/tutor/conversation/route.ts`, read by `lib/app/tutor/conversation.ts`                                                                            |
-| The tutor panel            | `components/app/tutor/tutor-panel.tsx`, its turn `use-tutor-chat.ts`, its rules for tool results `apply.ts`                                                  |
-| The allowance              | `lib/app/tutor/allowance.ts`, read by `app/api/v1/tutor/allowance/route.ts`; `TUTOR_DAILY_TURNS` in `lib/app/env.ts`                                         |
-| The agent's definition     | `lib/app/tutor/agent.ts` (`TUTOR_AGENT`, slug `synth-tutor`)                                                                                                 |
-| The tools                  | `lib/app/tutor/{get-panel,describe-synth,propose-panel-change,design-sound,get-pattern,propose-pattern,search-databank,web-search}.ts`, listed in `tools.ts` |
-| A pattern edit             | `lib/app/tutor/pattern-edit.ts` (`PatternEditSchema`, `applyPatternEdit()`, `summarisePattern()`), on the server and the page                                |
-| Web search                 | `lib/app/tutor/web-search.ts`; `BRAVE_SEARCH_API_KEY` in `lib/app/env.ts`                                                                                    |
-| An answer's sources        | `lib/app/tutor/sources.ts` (read from the searches' results), shown by `components/app/tutor/sources.tsx`                                                    |
-| The databank search        | `lib/app/bank/search.ts`, also served by `app/api/v1/bank/search/route.ts`                                                                                   |
-| Its meaning-based layer    | `lib/app/bank/knowledge.ts`; the job in `lib/app/jobs.ts`; `npm run bank:reindex` (`scripts/app/bank-reindex.ts`)                                            |
-| The panel they read        | `lib/app/tutor/panel.ts` (`TutorEntityContextSchema`, `readPanel()`)                                                                                         |
-| The synth context          | `lib/app/tutor/context.ts` (`synthContext()`, `contextType: 'synth'`)                                                                                        |
-| Sections and the size cap  | `lib/app/tutor/sections.ts`                                                                                                                                  |
-| Registration               | `lib/app/platform-agents.ts`, `lib/app/capabilities.ts`, `lib/app/context-contributors.ts`                                                                   |
-| The capability rows        | `prisma/seeds/app-knowyoursynth/003-tutor-tools.ts`                                                                                                          |
-| Tests                      | `tests/unit/lib/app/tutor/`, `tests/unit/app/api/v1/tutor/`, `tests/unit/components/app/tutor/`                                                              |
-| Smoke run                  | `npm run smoke:tutor` (`scripts/smoke/tutor.ts`)                                                                                                             |
-| The eval set               | `prisma/seeds/app-knowyoursynth/data/tutor-evals.json`, seeded by `004-tutor-evals.ts`; its graders `lib/app/tutor/evals/graders.ts`                         |
+| Piece                      | Location                                                                                                                                                                                     |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The stream route           | `app/api/v1/tutor/stream/route.ts`, its body `lib/app/tutor/request.ts`                                                                                                                      |
+| The conversation to resume | `app/api/v1/tutor/conversation/route.ts`, read by `lib/app/tutor/conversation.ts`                                                                                                            |
+| The tutor panel            | `components/app/tutor/tutor-panel.tsx`, its turn `use-tutor-chat.ts`, its rules for tool results `apply.ts`                                                                                  |
+| The allowance              | `lib/app/tutor/allowance.ts`, read by `app/api/v1/tutor/allowance/route.ts`; `TUTOR_DAILY_TURNS` in `lib/app/env.ts`                                                                         |
+| The agent's definition     | `lib/app/tutor/agent.ts` (`TUTOR_AGENT`, slug `synth-tutor`)                                                                                                                                 |
+| The tools                  | `lib/app/tutor/{get-panel,describe-synth,get-unusual-notes,show-on-panel,propose-panel-change,design-sound,get-pattern,propose-pattern,search-databank,web-search}.ts`, listed in `tools.ts` |
+| A walkthrough              | its stops `lib/app/tutor/walkthrough.ts`; on the page `components/app/tutor/walkthrough.ts` and `walkthrough-card.tsx`; its light `guideStore` in `components/app/synth/stores.ts`           |
+| A pattern edit             | `lib/app/tutor/pattern-edit.ts` (`PatternEditSchema`, `applyPatternEdit()`, `summarisePattern()`), on the server and the page                                                                |
+| Web search                 | `lib/app/tutor/web-search.ts`; `BRAVE_SEARCH_API_KEY` in `lib/app/env.ts`                                                                                                                    |
+| An answer's sources        | `lib/app/tutor/sources.ts` (read from the searches' results), shown by `components/app/tutor/sources.tsx`                                                                                    |
+| The databank search        | `lib/app/bank/search.ts`, also served by `app/api/v1/bank/search/route.ts`                                                                                                                   |
+| Its meaning-based layer    | `lib/app/bank/knowledge.ts`; the job in `lib/app/jobs.ts`; `npm run bank:reindex` (`scripts/app/bank-reindex.ts`)                                                                            |
+| The panel they read        | `lib/app/tutor/panel.ts` (`TutorEntityContextSchema`, `readPanel()`)                                                                                                                         |
+| The synth context          | `lib/app/tutor/context.ts` (`synthContext()`, `contextType: 'synth'`)                                                                                                                        |
+| Sections and the size cap  | `lib/app/tutor/sections.ts`                                                                                                                                                                  |
+| Registration               | `lib/app/platform-agents.ts`, `lib/app/capabilities.ts`, `lib/app/context-contributors.ts`                                                                                                   |
+| The capability rows        | `prisma/seeds/app-knowyoursynth/003-tutor-tools.ts`                                                                                                                                          |
+| Tests                      | `tests/unit/lib/app/tutor/`, `tests/unit/app/api/v1/tutor/`, `tests/unit/components/app/tutor/`                                                                                              |
+| Smoke run                  | `npm run smoke:tutor` (`scripts/smoke/tutor.ts`)                                                                                                                                             |
+| The eval set               | `prisma/seeds/app-knowyoursynth/data/tutor-evals.json`, seeded by `004-tutor-evals.ts`; its graders `lib/app/tutor/evals/graders.ts`                                                         |
 
 ## One turn
 
@@ -211,7 +213,7 @@ A platform agent (owner ruling, 2026-10-18, journaled on `f-tutor`): registered 
 | Visibility         | `internal` (the baseline)                                            | the code's                      |
 | Temperature        | 0.4                                                                  | the code's                      |
 | Max tokens         | 8,192 (room for a designed sound, the longest reply; see `agent.ts`) | the code's                      |
-| Tools              | the eight below                                                      | the code's                      |
+| Tools              | the ten below                                                        | the code's                      |
 | Provider and model | none: inherits the org's default at run time                         | the admin's                     |
 | Per-turn cap       | **$0.20** to start (BeatBuddy's)                                     | the admin's, set once on create |
 | Monthly budget     | **$50** to start                                                     | the admin's, set once on create |
@@ -244,17 +246,27 @@ takes a deploy: the cost the owner accepted for keeping them in step with the to
 
 ## The tools
 
-| Tool                   | Arguments                                                         | Returns                                                                                                                                                                                                     | Refuses with                                                                                         |
-| ---------------------- | ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `get_panel`            | none                                                              | the controls that differ from the Default patch (id, label, value, as shown), at most 100; every cable in, the Default patch's own cables, and those of its cables taken out, at most 100 each; the version | `no_panel`, `unknown_synth`, `stale_panel`, `invalid_panel`                                          |
-| `describe_synth`       | `section?`, `prefix?`                                             | `describeSynth` text for the whole synth, a section or a prefix, or an index to narrow by                                                                                                                   | the above, `unknown_section`, `unknown_prefix`                                                       |
-| `propose_panel_change` | `set`, `addCables`, `removeCables`                                | the controls that change, the cables, and a row per change (label, from, to, as shown)                                                                                                                      | the above, `empty_proposal`, `invalid_proposal`, `no_change`                                         |
-| `design_sound`         | name, blurb, level, category, how, steps, context, tweaks, phrase | the whole sound as a `Preset`, credited to the tutor, `ai: true`                                                                                                                                            | the above, `invalid_design`                                                                          |
-| `get_pattern`          | none                                                              | the open pattern's settings, and one line per step that holds notes (`9: 48 g1 v0.7 acc`)                                                                                                                   | `no_pattern`, `invalid_pattern`                                                                      |
-| `propose_pattern`      | `start` (`open` or `blank`), settings, `length`, `steps`          | the edit as checked, the pattern's length, how many steps it writes                                                                                                                                         | `invalid_pattern`, `no_pattern`, `empty_proposal`, `invalid_proposal`, `no_change`, `empty_pattern`  |
-| `search_databank`      | `query`, `kind?`                                                  | at most six databank rows, each with its page, a line that places it, an excerpt, its links and `matchedBy`; `search`; a `note` when none match                                                             | a bad argument only (it reads no panel)                                                              |
-| `web_search`           | `query`                                                           | at most five web results, each its `title`, `url` and `snippet`; a `note` when none match                                                                                                                   | `web_search_not_configured`, `web_search_no_user`, `web_search_allowance_spent`, `web_search_failed` |
+| Tool                   | Arguments                                                                  | Returns                                                                                                                                                                                                     | Refuses with                                                                                         |
+| ---------------------- | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `get_panel`            | none                                                                       | the controls that differ from the Default patch (id, label, value, as shown), at most 100; every cable in, the Default patch's own cables, and those of its cables taken out, at most 100 each; the version | `no_panel`, `unknown_synth`, `stale_panel`, `invalid_panel`                                          |
+| `describe_synth`       | `section?`, `prefix?`                                                      | `describeSynth` text for the whole synth, a section or a prefix, or an index to narrow by                                                                                                                   | the above, `unknown_section`, `unknown_prefix`                                                       |
+| `get_unusual_notes`    | none                                                                       | the synth's parts and their section ids in signal order; each "Unusual on…" note once, with the ids and names it is about, up to 9,000 characters                                                           | the above                                                                                            |
+| `show_on_panel`        | `stops`: 1–8 of `title`, `text`, `controls`, `jacks`, `sections`, `cables` | the stops as checked, with the synth and version                                                                                                                                                            | the above, `empty_walkthrough`, `invalid_walkthrough`                                                |
+| `propose_panel_change` | `set`, `addCables`, `removeCables`                                         | the controls that change, the cables, and a row per change (label, from, to, as shown)                                                                                                                      | the above, `empty_proposal`, `invalid_proposal`, `no_change`                                         |
+| `design_sound`         | name, blurb, level, category, how, steps, context, tweaks, phrase          | the whole sound as a `Preset`, credited to the tutor, `ai: true`                                                                                                                                            | the above, `invalid_design`                                                                          |
+| `get_pattern`          | none                                                                       | the open pattern's settings, and one line per step that holds notes (`9: 48 g1 v0.7 acc`)                                                                                                                   | `no_pattern`, `invalid_pattern`                                                                      |
+| `propose_pattern`      | `start` (`open` or `blank`), settings, `length`, `steps`                   | the edit as checked, the pattern's length, how many steps it writes                                                                                                                                         | `invalid_pattern`, `no_pattern`, `empty_proposal`, `invalid_proposal`, `no_change`, `empty_pattern`  |
+| `search_databank`      | `query`, `kind?`                                                           | at most six databank rows, each with its page, a line that places it, an excerpt, its links and `matchedBy`; `search`; a `note` when none match                                                             | a bad argument only (it reads no panel)                                                              |
+| `web_search`           | `query`                                                                    | at most five web results, each its `title`, `url` and `snippet`; a `note` when none match                                                                                                                   | `web_search_not_configured`, `web_search_no_user`, `web_search_allowance_spent`, `web_search_failed` |
 
+- **`get_unusual_notes`** reads the catalogue's notes (D13), which `describe_synth` cannot give because the definition
+  does not hold them, and orders the synth's parts as the orientation tour does (`buildTour`). It is what "show me
+  round" is made from. A lookup, not prompt context: Model D's notes are about 1,800 tokens, and the prompt is sent
+  again on every step. Every synth's notes fit as seeded; past the limit it says how many it left out.
+- **`show_on_panel`** takes every stop in one call, because a turn has five model steps. Each control, jack and section
+  must be the synth's, and each cable must be in the panel sent. Anything wrong refuses the whole call, naming every bad
+  id and its stop, and says so when an id is only in the wrong list. What the page does with it is in
+  [Walkthroughs](#walkthroughs).
 - **`propose_panel_change`** runs `checkSettings` on `set` and `checkCables` on `addCables`, then
   checks against the panel: a cable to remove must be in, a cable to add must not be (nor listed
   twice, nor also removed), and something must change. A control already at the proposed value is
@@ -626,6 +638,49 @@ above the number of synths.
 - **Save keeps the lesson and the mark.** With a designed sound open, Save… makes a new sound named
   after it and sends its lesson with `fromTutor: true`; once saved, it is one of the user's, with its
   lesson ([`sounds.md`](./sounds.md#a-sounds-lesson-t-55)).
+
+### Walkthroughs
+
+t-437. `show_on_panel` lights what the tutor is talking about: one stop to point at something, up to eight as a
+walkthrough. It opens at its first stop as it arrives, in a card between the conversation and the composer, with Back,
+Next and Close. A row under the answer opens it again for as long as the visit lasts; a conversation carried on from
+an earlier visit does not bring its walkthroughs back.
+
+- **It changes nothing.** A stop holds a title, text and ids. Nothing in the path from the result to the panel can set
+  a control, a cable or the sound.
+- **Checked again on the page** (`readWalkthrough`), and read against the synth on the page each time it is drawn. One
+  for another synth or definition version, or that names something the synth does not have, is dropped.
+- **What lights** (`guideLight`). Controls and jacks are ringed; a cable is ringed at both ends and lit along its
+  length; sections are lit with the rest dimmed, as the tour's are, along with the sections the stop's other controls
+  sit in. A control on a menu page that is not showing (most of the DeepMind's) lights its section instead. A cable
+  taken out since still has its two jacks ringed.
+- **Names can be pressed**, and open in the Inspector. Below `lg` the Inspector's sheet takes the tutor's place, and
+  the walkthrough is at the same stop when the tutor is opened again.
+
+**Who owns the light.** The lesson, tour, search and panel Undo write `highlightStore` and `findStore`. The walkthrough
+writes neither: it has `guideStore`, and only it writes that. The panel draws from `litStore` and `spotStore`, which
+are the walkthrough's light while there is one and those two stores otherwise. So:
+
+- The walkthrough wins while it is open, over a hovered lesson chip and Undo's animation too.
+- Closing it shows whatever the others have lit by then. There is nothing to save or put back. Rejected: saving
+  `highlightStore` and restoring it, as `use-panel-history.ts` does. An Undo running as the walkthrough closed would
+  have saved the walkthrough's light and put it back for good.
+- **The latest thing the learner asks for has the panel.** A lesson step, a lesson step's moves, a find, a section of
+  the tour, or Explain sections closes the walkthrough. The page counts these in `pointed`.
+- Putting the tutor away puts the light out, and opening it again lights the same stop.
+
+Code that lights the panel writes to `highlightStore` or `findStore`; code that draws it reads `litStore` or
+`spotStore`. Don't read the first two to draw, or it will not follow the walkthrough.
+
+**Keeping it in view.** The page scrolls each stop into the part of the panel the tutor leaves clear. From `lg` up that
+is left of the drawer and above the dock; a fitted panel has nothing to scroll, so it is lent room on its right as wide
+as the drawer covers, taken back on closing. Below `lg` the tutor's sheet is docked at half height while a walkthrough
+is open, showing the stop alone; pulled taller it shows the conversation and composer too. On a phone the full panel
+stands in for the phone player until it closes, without touching the learner's own choice of view.
+
+**Adding a tool the page acts on:** read its result in its own function, as `readWalkthrough` and `readProposal` do
+(null for anything it should not take), and call it from `takeResults` in `use-tutor-chat.ts`. A tool that points at
+the panel should set `guideStore`'s light through the walkthrough, not write a store of its own.
 
 ### Sources
 

@@ -125,6 +125,8 @@ break shared links for no visible gain. "Sound" on screen means what you hear ("
 - **The lesson, the tour and the search only point.** They light controls through
   `highlightStore` and `findStore` and open them in the inspector through `focusStore`. Nothing
   but the page changes the panel.
+- **The tutor's walkthrough has a light of its own** (`guideStore`), over the others' while it is open. What draws the
+  panel reads `litStore` and `spotStore`, never `highlightStore` and `findStore` ([the tutor](./tutor.md#walkthroughs)).
 - **The tutor changes it through the page too.** It hands the page a change the learner applies,
   or a sound it designed, and the page puts it on the panel and hands back what undoes it. A
   designed sound is `designed` in the page: its lesson shows as an open sound's does, until

@@ -180,7 +180,7 @@ import type { RoutingShowTarget } from '@/components/app/synth/routing-card';
 import { getSynthRouting } from '@/lib/app/synths/routing';
 import { ROUTING_FLOOR, routingState, wheelReach } from '@/lib/app/synths/lib/routing';
 import type { LiveGlow } from '@/components/app/panel/live-layer';
-import { TutorDrawer } from '@/components/app/synth/drawers';
+import { TUTOR_DRAWER_EDGE, TUTOR_DRAWER_ID, TutorDrawer } from '@/components/app/synth/drawers';
 import { LessonCard, type CardId } from '@/components/app/synth/lesson-card';
 import {
   FullscreenButton,
@@ -245,7 +245,9 @@ import {
   MAP_OFF,
   findStore,
   focusStore,
+  guideStore,
   highlightStore,
+  litStore,
   mapStore,
   meterStore,
   moveStore,
@@ -253,7 +255,7 @@ import {
   pendingStore,
   useStore,
 } from '@/components/app/synth/stores';
-import type { FindTarget } from '@/components/app/synth/stores';
+import type { FindTarget, Focus } from '@/components/app/synth/stores';
 import { SynthPicker } from '@/components/app/synth/synth-picker';
 import {
   FamilyToggle,
@@ -733,7 +735,7 @@ function Synth({
   // save are left alone. It is worked out when what is pointed at changes, not each time the same ids are lit again, and
   // it gives way as soon as the visitor picks a point themselves.
   const findPointKey = useStore(findStore, (f) => (f && f.kind === 'control' ? f.id : ''));
-  const pointLitKey = useStore(highlightStore, (ids) => ids.join('|'));
+  const pointLitKey = useStore(litStore, (ids) => ids.join('|'));
   const [pointing, setPointing] = useState<{
     key: string;
     pick: ReturnType<typeof pointToShow>;
@@ -900,7 +902,12 @@ function Synth({
   // The phone player or the full panel (`f-phone-player`): `null` until the window and the stored choice are read,
   // while both are in the page and CSS shows one. Hooks that watch the full panel's elements are told when it is put
   // back, so they watch the new ones.
-  const phoneView = usePhoneView();
+  // The tutor's walkthrough (t-437) needs the panel to light, so while one is lit the full panel stands in for the phone
+  // player. The visitor's own choice is not touched, so their view comes back when it closes.
+  const guide = useStore(guideStore);
+  const chosenView = usePhoneView();
+  const lentPanel = !!guide && chosenView.shown === 'phone';
+  const phoneView = lentPanel ? { ...chosenView, shown: 'panel' as const } : chosenView;
   const scrollerRef = useKeepCentre(scale, phoneView.shown);
   const [areasOn, setAreasOn] = useState(false);
   const [tourOn, setTourOn] = useState(false);
@@ -976,12 +983,20 @@ function Synth({
   // and they come from stored settings that can land after the view is open.
   const finding = useStore(findStore, findKey);
   const inspecting = card === 'inspector' || sheet === 'inspector';
-  const panelWork = [finding, step, tourOn, areasOn, inspecting];
+  const pointingElsewhere = [finding, step, tourOn, areasOn];
+  const guideKey = guide?.key ?? null;
+  const panelWork = [...pointingElsewhere, inspecting, guideKey];
+  // Each of the first four begun also closes the tutor's walkthrough: the latest thing asked for has the panel.
+  const [pointed, setPointed] = useState(0);
   const [seenWork, setSeenWork] = useState(panelWork);
   if (panelWork.some((v, i) => v !== seenWork[i])) {
     setSeenWork(panelWork);
-    if (routingOn && panelWork.some((v, i) => v !== seenWork[i] && v !== false && v !== null))
-      setRoutingOn(false);
+    const began = (v: (typeof panelWork)[number], i: number) =>
+      v !== seenWork[i] && v !== false && v !== null;
+    if (routingOn && panelWork.some(began)) setRoutingOn(false);
+    if (pointingElsewhere.some(began)) setPointed((n) => n + 1);
+    // A sheet pulled up to its full height covers the panel: each stop brings it back to half.
+    if (guideKey !== null && guideKey !== seenWork[seenWork.length - 1]) setDockSnap('half');
   }
   // A find from a block's card turns the panel over through the flip: the store's update renders at once, so it is
   // marked seen here, or the check above would turn the view off first, with no transition.
@@ -2967,6 +2982,40 @@ function Synth({
     });
   }, [small, sheet, dockSnap, def, scrollerRef]);
 
+  // Each stop of the tutor's walkthrough is brought into the part of the panel the tutor leaves clear: above its docked
+  // sheet below `lg`; from `lg` up, left of its drawer and above the dock. A panel that fits the page has nothing to
+  // scroll, so it is lent as much room on its right (`guideRoomRef`) as the drawer covers.
+  const guideRoomRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!guide || (small && dockSnap !== 'half')) return undefined;
+    const t = requestAnimationFrame(() => {
+      const svg = frameRef.current?.querySelector('svg');
+      if (!svg) return;
+      const scroller = scrollerRef.current;
+      const drawerEl = small ? null : document.getElementById(TUTOR_DRAWER_ID);
+      // From its width, not its place: it is still sliding in when it has just been opened.
+      const right = drawerEl
+        ? document.documentElement.clientWidth - drawerEl.offsetWidth - TUTOR_DRAWER_EDGE
+        : undefined;
+      if (right !== undefined && scroller && guideRoomRef.current) {
+        const covered = Math.max(0, scroller.getBoundingClientRect().right - right);
+        guideRoomRef.current.style.width = `${covered}px`;
+      }
+      revealOnPanel({
+        svg,
+        scroller,
+        def,
+        ids: guide.ids,
+        areas: guide.spot?.kind === 'areas' ? guide.spot.ids : [],
+        sheetTop: small
+          ? window.innerHeight * (1 - HALF_HEIGHT)
+          : (dockRef.current?.getBoundingClientRect().top ?? window.innerHeight),
+        right,
+      });
+    });
+    return () => cancelAnimationFrame(t);
+  }, [guide, small, dockSnap, def, scrollerRef]);
+
   // On a small touch screen a tap on the panel opens the Inspector on what was tapped, in place of the floating card.
   // Not while another sheet is up, and not on the first tap of a cable being plugged in, which the second tap needs.
   // Only a tap that pointed at something: the focus stays on the last thing touched, so a tap on bare panel would
@@ -3295,6 +3344,13 @@ function Synth({
       />
     </div>
   );
+  // A name in the tutor's walkthrough: the Inspector on it. From `lg` up it opens beside the tutor; below, its sheet takes
+  // the tutor's place, and the walkthrough is at the same stop when the tutor is opened again.
+  const inspectFromTutor = (f: Focus) => {
+    focusStore.set(f);
+    if (small) openSheet('inspector');
+    else setCard('inspector');
+  };
   const tutor = (
     <TutorPanel
       def={synthDef}
@@ -3310,6 +3366,10 @@ function Synth({
       setPattern={setTutorPattern}
       ask={tutorAsk}
       fill
+      shown={(small ? sheet === 'tutor' : tutorOpen) && !blankMember}
+      pointed={pointed}
+      compact={small && !!guide && dockSnap === 'half'}
+      onInspect={inspectFromTutor}
     />
   );
   const linkBtn = 'kys-label text-(--kys-accent) underline-offset-2 hover:underline';
@@ -3468,7 +3528,7 @@ function Synth({
             phoneView.shown === null ? 'kys-view-full flex flex-col gap-5' : 'flex flex-col gap-5'
           }
         >
-          <RotatePrompt onPhonePlayer={phoneView.toPhone} />
+          {!lentPanel && <RotatePrompt onPhonePlayer={phoneView.toPhone} />}
           <div>
             <div className="flex min-w-0 flex-col gap-5">
               {/* The player: the panel on its stage, the lesson as its chapters, the transport, and the keyboard as its deck. */}
@@ -3779,7 +3839,7 @@ function Synth({
                             <div
                               ref={frameRef}
                               data-testid="panel-frame"
-                              className={`kys-synth-shadow mx-auto ${view.outline ? 'is-outline' : ''} ${lightFace ? 'is-light' : ''}`}
+                              className={`kys-synth-shadow relative mx-auto ${view.outline ? 'is-outline' : ''} ${lightFace ? 'is-light' : ''}`}
                               style={panelFrameStyle(faceView(def), scale)}
                             >
                               <SynthPanel
@@ -3809,6 +3869,13 @@ function Synth({
                                 }}
                                 design={detail.synth.design}
                               />
+                              {guide && !small && (
+                                <div
+                                  ref={guideRoomRef}
+                                  aria-hidden="true"
+                                  className="absolute top-0 left-full h-px"
+                                />
+                              )}
                             </div>
                           </div>
                           {routingOn && routing && (
@@ -4370,7 +4437,20 @@ function Synth({
           </BottomSheet>
           <BottomSheet
             title="Tutor"
-            open={sheet === 'tutor'}
+            open={sheet === 'tutor' && !guide}
+            fallbackFocus={() => barRefs.current.tutor ?? null}
+            onOpenChange={(o) => openSheet(o ? 'tutor' : null)}
+          >
+            <KeptSlot node={tutorNode} className="h-full" />
+          </BottomSheet>
+          {/* Docked while a walkthrough lights the panel, so what it lights shows above it, and can be turned. A sheet of
+              its own: whether one is modal is fixed when it opens. */}
+          <BottomSheet
+            title="Tutor"
+            docked
+            snap={dockSnap}
+            onSnap={setDockSnap}
+            open={sheet === 'tutor' && !!guide}
             fallbackFocus={() => barRefs.current.tutor ?? null}
             onOpenChange={(o) => openSheet(o ? 'tutor' : null)}
           >

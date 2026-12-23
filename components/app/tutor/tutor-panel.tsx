@@ -3,7 +3,7 @@
 /**
  * The tutor panel on the synth page (`f-tutor` t-56), under the Inspector where the prototype's sat
  * (`prototype/src/ui/Tutor.jsx`): the conversation, suggested questions to start from, a chip under each answer that
- * proposed a change, a pattern (t-84) or designed a sound, the sources under each answer (`f-tutor-knowledge` t-60), and the day's
+ * proposed a change, a pattern (t-84) or designed a sound, the walkthrough open on the panel (t-437), the sources under each answer (`f-tutor-knowledge` t-60), and the day's
  * allowance.
  *
  * The prototype had two modes, Ask and Design a sound, because each sent its own prompt. Here the tutor picks its tool
@@ -23,6 +23,8 @@ import {
   type TutorDesign,
 } from '@/components/app/tutor/apply';
 import { TutorSources } from '@/components/app/tutor/sources';
+import { WalkthroughCard } from '@/components/app/tutor/walkthrough-card';
+import type { Focus } from '@/components/app/synth/stores';
 import { GUEST_PROMPTS, GuestPrompt } from '@/components/app/try-me/guest-prompt';
 import {
   useTutorChat,
@@ -40,6 +42,7 @@ import { MAX_TUTOR_MESSAGE_CHARS } from '@/lib/app/tutor/request';
 const MAX_ROWS = 6;
 
 const SUGGESTIONS = [
+  'Show me round this synth',
   'Why does this sound the way it does?',
   'How do I make it darker and rounder?',
   'What should I change to make it more aggressive?',
@@ -73,6 +76,17 @@ export interface TutorPanelProps {
   ask?: { text: string; n: number } | null;
   /** In a bottom sheet (`f-phone-and-tablet` t-66): fill it, the conversation taking the room the composer leaves. */
   fill?: boolean;
+  /** The tutor is on screen, with the panel to light: a walkthrough lights nothing while it is not. */
+  shown?: boolean;
+  /** Counts up each time the learner points the panel at something else, which closes the walkthrough. */
+  pointed?: number;
+  /**
+   * A half-height sheet with a walkthrough open: the walkthrough has the room, and the conversation and the composer
+   * come back when it closes or the sheet is made taller.
+   */
+  compact?: boolean;
+  /** Open something the walkthrough names in the Inspector. */
+  onInspect?: (focus: Focus) => void;
 }
 
 const panelClass =
@@ -118,6 +132,10 @@ function SignedInTutor({
   setPattern,
   ask,
   fill = false,
+  shown = true,
+  pointed = 0,
+  compact = false,
+  onInspect,
 }: TutorPanelProps) {
   const chat = useTutorChat({
     def,
@@ -128,7 +146,17 @@ function SignedInTutor({
     pattern,
     tempo,
     setPattern,
+    pointed,
   });
+  const open = chat.walkthrough;
+  const only = compact && !!open;
+  // Closed, the walkthrough's own buttons are gone: the focus goes to the one that opens it again.
+  const closeWalkthrough = () => {
+    const id = open && walkthroughButtonId(open.messageId);
+    chat.closeWalkthrough();
+    if (id)
+      requestAnimationFrame(() => document.getElementById(id)?.focus({ preventScroll: true }));
+  };
   const [draft, setDraft] = useState('');
   const input = useRef<HTMLTextAreaElement>(null);
   const log = useRef<HTMLDivElement>(null);
@@ -156,6 +184,7 @@ function SignedInTutor({
     last?.proposal,
     last?.pattern,
     last?.design,
+    last?.walkthrough,
     last?.sources,
     last?.error,
   ]);
@@ -195,7 +224,7 @@ function SignedInTutor({
           role="log"
           aria-live="polite"
           aria-label="Conversation with the tutor"
-          className={`kys-scroll flex flex-col gap-2.5 overflow-y-auto pr-1 ${fill ? 'min-h-0 flex-1' : 'max-h-[380px]'}`}
+          className={`kys-scroll flex-col gap-2.5 overflow-y-auto pr-1 ${only ? 'hidden' : 'flex'} ${fill ? 'min-h-0 flex-1' : 'max-h-[380px]'}`}
         >
           {chat.messages.map((m, i) => (
             <Message
@@ -210,6 +239,19 @@ function SignedInTutor({
             <p className="text-[13px] text-(--kys-faint)">{chat.status ?? 'Thinking…'}</p>
           )}
         </div>
+      )}
+
+      {open && (
+        <WalkthroughCard
+          def={def}
+          values={panel.values}
+          open={open}
+          lit={shown}
+          fill={only}
+          onGo={chat.goToStop}
+          onClose={closeWalkthrough}
+          onInspect={(focus) => onInspect?.(focus)}
+        />
       )}
 
       {chat.messages.length === 0 && !chat.busy && !chat.resuming && (
@@ -251,7 +293,7 @@ function SignedInTutor({
           e.preventDefault();
           submit();
         }}
-        className={`flex flex-col gap-2 ${fill ? 'mt-auto' : ''}`}
+        className={`flex-col gap-2 ${only ? 'hidden' : 'flex'} ${fill ? 'mt-auto' : ''}`}
       >
         <div className="flex items-center gap-1">
           <label htmlFor="tutor-input" className="text-sm text-(--kys-text)">
@@ -259,12 +301,13 @@ function SignedInTutor({
           </label>
           <FieldHelp title="Asking the tutor">
             <p>
-              Ask why the patch sounds the way it does, how to change it, or for a new patch
-              (&ldquo;Design a warm pad&rdquo;). A change it suggests waits for you to apply it, and
-              a patch it designs opens on the panel with its lesson. Either can be undone while the
-              panel still shows it. It can also write a pattern for the sequencer, or change the one
-              you have (&ldquo;Make the second half busier&rdquo;), which waits for you to apply it
-              in the same way.
+              Ask to be shown round the synth, or what a control does, and the tutor lights it on
+              the panel, which changes nothing. Ask why the patch sounds the way it does, how to
+              change it, or for a new patch (&ldquo;Design a warm pad&rdquo;). A change it suggests
+              waits for you to apply it, and a patch it designs opens on the panel with its lesson.
+              Either can be undone while the panel still shows it. It can also write a pattern for
+              the sequencer, or change the one you have (&ldquo;Make the second half busier&rdquo;),
+              which waits for you to apply it in the same way.
             </p>
             <p className="mt-2">
               Each question counts towards today&apos;s allowance, including one the tutor could not
@@ -335,6 +378,7 @@ function Message({
   return (
     <div className="rounded-lg bg-(--kys-ground) px-3 py-2.5 text-[14px] leading-relaxed">
       {m.text && <p className="whitespace-pre-wrap">{m.text}</p>}
+      {m.walkthrough && <WalkthroughChip message={m} chat={chat} />}
       {m.proposal && <ProposalChip message={m} chat={chat} def={def} />}
       {m.pattern && <PatternChip message={m} chat={chat} />}
       {m.design && <DesignChip message={m} chat={chat} />}
@@ -344,6 +388,29 @@ function Message({
           {m.error}
         </p>
       )}
+    </div>
+  );
+}
+
+const walkthroughButtonId = (messageId: string) => `kys-walkthrough-${messageId}`;
+
+/** An answer's walkthrough: what it goes through, and the way to open it again. */
+function WalkthroughChip({ message: m, chat }: { message: TutorMessage; chat: TutorChat }) {
+  const stops = m.walkthrough?.stops;
+  if (!stops) return null;
+  const isOpen = chat.walkthrough?.messageId === m.id;
+  return (
+    <div className="mt-2 flex flex-wrap items-center gap-2 rounded-md border border-(--kys-line) p-2 text-[13px]">
+      <span className="text-(--kys-muted)">{stops.map((s) => s.title).join(' → ')}</span>
+      {/* Still pressable while open, when it goes back to the first stop. */}
+      <button
+        type="button"
+        id={walkthroughButtonId(m.id)}
+        onClick={() => chat.openWalkthrough(m)}
+        className={smallBtn}
+      >
+        {isOpen ? 'Start again' : 'Show on the panel'}
+      </button>
     </div>
   );
 }

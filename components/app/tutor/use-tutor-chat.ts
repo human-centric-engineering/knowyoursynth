@@ -21,6 +21,9 @@
  * - **A pattern waits for Apply too** (t-84), and is for the pattern the turn sent: it applies while the sequencer
  *   still holds that one (a new pattern applies whatever is open). It goes in as the sequencer's own edit or open would,
  *   so the tutor's Undo is the sequencer's Undo, offered while the sequencer still holds what it applied.
+ * - **A walkthrough shows as it arrives** (t-437): it only lights the panel. One is open at a time, held here as the
+ *   message it came with and the stop it is at, so an earlier answer's can be opened again. Something else the learner
+ *   points the panel at (a lesson step, a find, the tour) closes it.
  * - **A failure stays in the panel.** Every error ends the turn with a line in the transcript, and nothing else on the
  *   page waits on a turn.
  */
@@ -42,6 +45,8 @@ import {
   type Proposal,
   type TutorDesign,
 } from '@/components/app/tutor/apply';
+import { moveStore } from '@/components/app/synth/stores';
+import { isFor, readWalkthrough, type Walkthrough } from '@/components/app/tutor/walkthrough';
 import { apiClient } from '@/lib/api/client';
 import { MAX_BPM, MIN_BPM, type Pattern } from '@/lib/app/sequencer/pattern';
 import type { SynthDef } from '@/lib/app/synths/contract';
@@ -76,6 +81,15 @@ export interface TutorHost {
     pattern: Pattern,
     o: { blank: boolean }
   ) => { held: Pattern; undo: () => void } | null;
+  /** Counts up each time the learner points the panel at something else, which closes the walkthrough. */
+  pointed: number;
+}
+
+/** The walkthrough on the panel: whose answer it came with, and the stop it is at. */
+export interface OpenWalkthrough {
+  messageId: string;
+  at: number;
+  walkthrough: Walkthrough;
 }
 
 /** A proposal the turn ended with, and whether it is on the panel. */
@@ -119,6 +133,8 @@ export interface TutorMessage {
   proposal?: ProposalChip;
   pattern?: PatternChip;
   design?: DesignChip;
+  /** What the tutor showed on the panel with this answer. */
+  walkthrough?: Walkthrough;
   /** What the turn's searches found, in the order found. None means the answer is the tutor's own knowledge. */
   sources?: TutorSource[];
   error?: string;
@@ -309,6 +325,13 @@ export interface TutorChat {
    */
   canUndoDesign: (m: TutorMessage) => boolean;
   undoDesign: (m: TutorMessage) => void;
+  /** The walkthrough open now, if it is about the synth on the page. */
+  walkthrough: OpenWalkthrough | null;
+  /** Open an answer's walkthrough at its first stop. */
+  openWalkthrough: (m: TutorMessage) => void;
+  /** Go to a stop of the open one; past either end does nothing. */
+  goToStop: (at: number) => void;
+  closeWalkthrough: () => void;
 }
 
 /** For a signed-in learner only: the tutor is per person, so the panel does not run this without a session. */
@@ -325,6 +348,7 @@ export function useTutorChat(host: TutorHost): TutorChat {
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState<string | null>(null);
   const [allowance, setAllowance] = useState<TutorAllowanceView | null>(null);
+  const [walk, setWalk] = useState<{ messageId: string; at: number } | null>(null);
   const conversationId = useRef<string | undefined>(undefined);
   const abort = useRef<AbortController | null>(null);
   /** Each design chip's Undo, by message: a function, so kept out of state. */
@@ -359,6 +383,7 @@ export function useTutorChat(host: TutorHost): TutorChat {
     conversationId.current = undefined;
     undos.current.clear();
     setMessages([]);
+    setWalk(null);
     setResuming(true);
     void refreshAllowance();
     apiClient
@@ -389,9 +414,24 @@ export function useTutorChat(host: TutorHost): TutorChat {
     };
   }, [synthId, refreshAllowance]);
 
+  // The panel pointed at something else: the walkthrough gives it up. A lesson step's moves being made light it too.
+  const { pointed } = host;
+  const [seenPointed, setSeenPointed] = useState(pointed);
+  if (pointed !== seenPointed) {
+    setSeenPointed(pointed);
+    setWalk(null);
+  }
+  useEffect(
+    () =>
+      moveStore.subscribe(() => {
+        if (moveStore.get()) setWalk(null);
+      }),
+    []
+  );
+
   /**
    * A frame's tool results: the step's proposals combine and replace the turn's; each design opens; the searches'
-   * sources add to the turn's.
+   * sources add to the turn's; the last walkthrough opens at its first stop.
    */
   const takeResults = useCallback(
     (turn: Turn, results: { capabilitySlug: string; result: unknown }[]) => {
@@ -425,6 +465,12 @@ export function useTutorChat(host: TutorHost): TutorChat {
             applied: null,
           },
         }));
+      const shown = results.flatMap((r) => readWalkthrough(def, r.capabilitySlug, r.result) ?? []);
+      const walkthrough = shown[shown.length - 1];
+      if (walkthrough) {
+        patch(turn.assistantId, (m) => ({ ...m, walkthrough }));
+        if (live.current) setWalk({ messageId: turn.assistantId, at: 0 });
+      }
       for (const r of results) {
         const design = readDesign(def, r.capabilitySlug, r.result);
         if (!design) continue;
@@ -699,6 +745,22 @@ export function useTutorChat(host: TutorHost): TutorChat {
     [canUndoDesign, patch]
   );
 
+  // Read against the synth on the page each time, so one from another synth or definition version is never open.
+  const walked = walk && messages.find((m) => m.id === walk.messageId)?.walkthrough;
+  const open: OpenWalkthrough | null =
+    walk && walked && isFor(host.def, walked) ? { ...walk, walkthrough: walked } : null;
+  const stops = open?.walkthrough.stops.length ?? 0;
+  const openWalkthrough = useCallback((m: TutorMessage) => {
+    if (m.walkthrough) setWalk({ messageId: m.id, at: 0 });
+  }, []);
+  const goToStop = useCallback(
+    (at: number) => {
+      if (at >= 0 && at < stops) setWalk((w) => w && { ...w, at });
+    },
+    [stops]
+  );
+  const closeWalkthrough = useCallback(() => setWalk(null), []);
+
   return {
     messages,
     resuming,
@@ -717,5 +779,9 @@ export function useTutorChat(host: TutorHost): TutorChat {
     undoPattern,
     canUndoDesign,
     undoDesign,
+    walkthrough: open,
+    openWalkthrough,
+    goToStop,
+    closeWalkthrough,
   };
 }

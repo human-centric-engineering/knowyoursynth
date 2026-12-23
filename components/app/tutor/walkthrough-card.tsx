@@ -1,0 +1,124 @@
+'use client';
+
+/**
+ * The walkthrough open in the tutor (t-437): one stop at a time, with Back, Next and Close, while the panel lights what
+ * the stop is about.
+ *
+ * It lights through `guideStore`, which the panel shows in place of whatever a lesson, the tour, a find or an Undo has
+ * lit, and clears it when it closes or the tutor is put away, so theirs shows again without anything being put back.
+ * It is drawn beside the conversation, not in it, so an answer still arriving does not scroll it away.
+ */
+
+import { useEffect, useMemo } from 'react';
+
+import { guideStore, type Focus } from '@/components/app/synth/stores';
+import type { OpenWalkthrough } from '@/components/app/tutor/use-tutor-chat';
+import { guideLight, hiddenControls, stopItems } from '@/components/app/tutor/walkthrough';
+import type { ControlValues, SynthDef } from '@/lib/app/synths/contract';
+
+const quietBtn =
+  'rounded-md border border-(--kys-line) px-3 py-1.5 text-[13px] text-(--kys-muted) enabled:hover:text-(--kys-text) disabled:opacity-40';
+
+export function WalkthroughCard({
+  def,
+  values,
+  open,
+  lit,
+  fill,
+  onGo,
+  onClose,
+  onInspect,
+}: {
+  def: SynthDef;
+  /** The panel's values, which say what a menu page or a slot is showing. */
+  values: ControlValues;
+  open: OpenWalkthrough;
+  /** The tutor is on screen: put away, it lights nothing, and lights the same stop when it comes back. */
+  lit: boolean;
+  /** The conversation is hidden, so the card takes the room. */
+  fill: boolean;
+  onGo: (at: number) => void;
+  onClose: () => void;
+  /** Open this in the Inspector. */
+  onInspect: (focus: Focus) => void;
+}) {
+  const { at, messageId } = open;
+  const { stops } = open.walkthrough;
+  const stop = stops[at];
+  const last = at === stops.length - 1;
+
+  // Joined, so turning a knob does not light the stop again.
+  const hidden = hiddenControls(def, stop, values).join('|');
+  const light = useMemo(
+    () => guideLight(def, stop, hidden ? hidden.split('|') : [], `${messageId}:${at}`),
+    [def, stop, hidden, messageId, at]
+  );
+  useEffect(() => {
+    if (lit) guideStore.set(light);
+  }, [lit, light]);
+  useEffect(() => {
+    if (!lit) return undefined;
+    return () => guideStore.set(null);
+  }, [lit]);
+
+  return (
+    <section
+      aria-label="Walkthrough"
+      className={`flex min-h-0 flex-col gap-2 rounded-lg border border-(--kys-accent) bg-(--kys-ground) p-3 ${fill ? 'flex-1' : 'max-h-[45%] shrink-0'}`}
+    >
+      <div className="flex items-center gap-2">
+        <h3 className="min-w-0 flex-1 truncate text-[14px] font-semibold">{stop.title}</h3>
+        {stops.length > 1 && (
+          <span className="font-mono text-xs text-(--kys-faint)">
+            {at + 1} / {stops.length}
+          </span>
+        )}
+      </div>
+      <div className="kys-scroll min-h-0 flex-1 overflow-y-auto">
+        <p aria-live="polite" className="text-[14px] leading-relaxed">
+          {stop.text}
+        </p>
+        <ul aria-label="Lit on the panel" className="mt-2 flex flex-wrap gap-1.5">
+          {stopItems(def, stop).map((x) => (
+            <li key={x.key}>
+              <button
+                type="button"
+                onClick={() => onInspect(x.focus)}
+                title={`Explain ${x.name} in the Inspector`}
+                className="rounded-md border border-(--kys-line) px-2 py-1 text-left text-[12.5px] text-(--kys-muted) hover:border-(--kys-muted) hover:text-(--kys-text)"
+              >
+                {x.name}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="flex items-center gap-2">
+        {stops.length > 1 && (
+          <>
+            <button
+              type="button"
+              onClick={() => onGo(at - 1)}
+              disabled={at === 0}
+              className={quietBtn}
+            >
+              Back
+            </button>
+            {/* Kept enabled at the last stop, where it says so: a button disabled under a keyboard drops the focus. */}
+            <button
+              type="button"
+              onClick={() => onGo(at + 1)}
+              aria-disabled={last}
+              className={`rounded-md bg-(--kys-accent) px-3 py-1.5 text-[13px] font-semibold text-(--kys-accent-ink) ${last ? 'opacity-40' : ''}`}
+            >
+              Next
+            </button>
+          </>
+        )}
+        <button type="button" onClick={onClose} className={`${quietBtn} ml-auto`}>
+          Close
+        </button>
+      </div>
+    </section>
+  );
+}

@@ -9,7 +9,17 @@
 import { describe, it, expect, vi } from 'vitest';
 import { act, render, screen } from '@testing-library/react';
 import { renderToString } from 'react-dom/server';
-import { MAP_OFF, createStore, mapStore, useStore } from '@/components/app/synth/stores';
+import {
+  MAP_OFF,
+  createStore,
+  findStore,
+  guideStore,
+  highlightStore,
+  litStore,
+  mapStore,
+  spotStore,
+  useStore,
+} from '@/components/app/synth/stores';
 import type { Store } from '@/components/app/synth/stores';
 
 describe('createStore', () => {
@@ -92,5 +102,46 @@ describe('mapStore', () => {
       ranked: [],
       why: {},
     });
+  });
+});
+
+describe('what the panel draws lit (t-437)', () => {
+  const guide = {
+    key: 'm:0',
+    ids: ['filter.cutoff'],
+    cables: [],
+    spot: { kind: 'areas' as const, ids: ['filter'] },
+  };
+
+  it("is the walkthrough's while one is open, and whatever the others have lit by the time it closes", () => {
+    highlightStore.set(['osc1.wave']);
+    findStore.set({ kind: 'area', id: 'osc' });
+    expect(litStore.get()).toEqual(['osc1.wave']);
+
+    guideStore.set(guide);
+    expect(litStore.get()).toEqual(['filter.cutoff']);
+    expect(spotStore.get()).toEqual({ kind: 'areas', ids: ['filter'] });
+
+    // A lesson step taken meanwhile lights its own underneath, unseen until then.
+    highlightStore.set(['osc2.wave']);
+    expect(litStore.get()).toEqual(['filter.cutoff']);
+
+    guideStore.set(null);
+    expect(litStore.get()).toEqual(['osc2.wave']);
+    expect(spotStore.get()).toEqual({ kind: 'area', id: 'osc' });
+    highlightStore.set([]);
+    findStore.set(null);
+  });
+
+  it('tells a reader when either changes, and stops when it leaves', () => {
+    const heard = vi.fn();
+    const off = litStore.subscribe(heard);
+    highlightStore.set(['osc1.wave']);
+    guideStore.set(guide);
+    expect(heard).toHaveBeenCalledTimes(2);
+    off();
+    guideStore.set(null);
+    highlightStore.set([]);
+    expect(heard).toHaveBeenCalledTimes(2);
   });
 });
