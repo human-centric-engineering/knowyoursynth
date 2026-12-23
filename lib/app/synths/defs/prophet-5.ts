@@ -54,7 +54,8 @@ import {
 } from '@/lib/app/synths/lib/maps';
 
 type Common = Omit<ControlCommon, 'id' | 'x' | 'y'>;
-type KnobRest = Common & Partial<Omit<ContinuousValue, 'kind'>> & { style?: KnobStyle };
+type KnobRest = Common &
+  Partial<Omit<ContinuousValue, 'kind'>> & { style?: KnobStyle; scale?: KnobScale };
 type TextRest = Partial<Pick<TextDecor, 'anchor' | 'weight' | 'fill' | 'spacing' | 'hw'>>;
 
 // ── Ranges and tapers ─────────────────────────────────────────────────────
