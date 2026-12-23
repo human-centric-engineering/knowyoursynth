@@ -9,6 +9,8 @@ import { describe, expect, it } from 'vitest';
 import type { ControlValues, EngineContext } from '@/lib/app/synths/contract';
 import crave from '@/lib/app/synths/defs/crave';
 import m32 from '@/lib/app/synths/defs/mother-32';
+import { engineOf } from '@/lib/app/synths/lib/predict';
+import { render, rms } from '@/tests/unit/lib/app/synths/audio/render';
 
 const CTX: EngineContext = { wheel: 0, patched: {} };
 const run = (set: ControlValues = {}) => crave.toEngine({ ...crave.init, ...set }, CTX);
@@ -62,6 +64,25 @@ describe('CRAVE voice', () => {
       { wheel: 0, patched: { 'j.lfo_rate': true } }
     );
     expect(patched.lfo.common).toBeUndefined();
+  });
+});
+
+describe('CRAVE VC mixer', () => {
+  it('stays where VC MIX is with a cable that carries nothing in its control input', () => {
+    // ASSIGN carries nothing here, so VC MIX fully left must leave the output, and so the amplifier, at 0 V
+    const quiet = render(
+      engineOf(
+        crave,
+        crave.init,
+        [
+          { from: 'j.assign', to: 'j.vcmix_ctrl' },
+          { from: 'j.vcmix_out', to: 'j.vca_cv' },
+        ],
+        0
+      ),
+      { len: 24000, events: [] }
+    ).out;
+    expect(rms(quiet)).toBeLessThan(1e-4);
   });
 });
 

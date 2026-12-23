@@ -18,6 +18,7 @@ import type {
   EngineRoute,
 } from '@/lib/app/synths/contract';
 import m32 from '@/lib/app/synths/defs/mother-32';
+import { explainCable } from '@/lib/app/synths/lib/explain';
 import { engineOf } from '@/lib/app/synths/lib/predict';
 import { allFinite, render, rms, type Timed } from '@/tests/unit/lib/app/synths/audio/render';
 
@@ -268,6 +269,41 @@ describe('Mother-32 at the ends of its ranges', () => {
       ['j.vcmix_out', 'j.lfo_rate'],
     ]);
     expect(pitch(lfo)).toBeCloseTo(600, 0);
+  });
+});
+
+describe('Mother-32 cables explained', () => {
+  const hear = (from: string, to: string, set: ControlValues = {}) =>
+    explainCable(m32, from, to, { ...m32.init, ...set }, [{ from, to }])?.hear ?? '';
+
+  it('names the panel’s own parts, never the engine’s slew, inverters or attenuators', () => {
+    for (const to of ['j.ext_audio', 'j.mix_cv', 'j.mix1', 'j.mix2', 'j.vcmix_ctrl'])
+      for (const from of ['j.eg_out', 'j.pulse_out', 'j.lfo_tri', 'j.kb_out'])
+        expect(hear(from, to), `${from} → ${to}`).not.toMatch(/slew|inverter|attenuator|upside/i);
+  });
+
+  it('follows a signal through the VC mixer, at the level VC MIX passes', () => {
+    const through = explainCable(
+      m32,
+      'j.vcmix_out',
+      'j.vcf_cutoff',
+      { ...m32.init, 'vcmix.mix': 8 },
+      [
+        { from: 'j.kb_out', to: 'j.mix2' },
+        { from: 'j.vcmix_out', to: 'j.vcf_cutoff' },
+      ]
+    )?.hear;
+    // 1 V an octave × VC MIX’s 0.8 × 1.25 octaves a volt
+    expect(through).toContain('1 octave for each octave you play');
+    expect(hear('j.vcmix_out', 'j.vcf_cutoff', { 'vcmix.mix': 8 })).toMatch(/steady voltage/);
+  });
+
+  it('says what each does from where its knob is', () => {
+    expect(hear('j.eg_out', 'j.mix_cv')).toContain('MIX moves with');
+    expect(hear('j.pulse_out', 'j.ext_audio', { 'mix.mix': 0 })).toContain('50 %');
+    expect(hear('j.kb_out', 'j.mix2', { 'vcmix.mix': 8 })).toContain('80 %');
+    expect(hear('j.kb_out', 'j.mix1', { 'vcmix.mix': 8 })).toContain('20 %');
+    expect(hear('j.mult1', 'j.ext_audio')).toContain('Silence where the noise was');
   });
 });
 

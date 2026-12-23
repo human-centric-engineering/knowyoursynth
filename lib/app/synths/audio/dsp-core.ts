@@ -2723,7 +2723,7 @@ function createVoice(
       odOn = !!od.on;
     const shExt = cabled[DI.shClock];
     const att1CvOn = cabled[DI.att1CV];
-    const att1Max = p.att1Max ?? 1.5;
+    const att1Add = !!p.att1Add;
     const slewRange = p.slew?.range;
     const kbdBend = p.kbdBend || 0;
     const lfoMaxHz = Math.min(p.lfo.maxHz ?? Infinity, sr * 0.4);
@@ -3233,7 +3233,12 @@ function createVoice(
         S[SI.slew] = slewOut;
         S[SI.att2] = ev(DI.att2In) * att[1];
         S[SI.att1] =
-          ev(DI.att1In) * att[0] * (att1CvOn ? Math.max(0, Math.min(att1Max, ev(DI.att1CV))) : 1);
+          ev(DI.att1In) *
+          (!att1CvOn
+            ? att[0]
+            : att1Add
+              ? Math.max(0, Math.min(1, att[0] + ev(DI.att1CV)))
+              : att[0] * Math.max(0, Math.min(1.5, ev(DI.att1CV))));
         S[SI.sum1] = ev(DI.sum1A) + ev(DI.sum1B);
         S[SI.sum2] = ev(DI.sum2A) + ev(DI.sum2B);
         S[SI.invert] = -ev(DI.invertIn);

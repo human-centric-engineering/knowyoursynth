@@ -3204,8 +3204,11 @@ export interface EngineParams {
   slew?: { time: number; range?: [number, number] };
   /** Attenuator gains. */
   att?: [number, number];
-  /** The most dest `att1CV` can open attenuator 1 (absent: 1.5). 1 for a crossfade that ends at one input. */
-  att1Max?: number;
+  /**
+   * Dest `att1CV` adds to attenuator 1's own gain, the two together held in 0..1, where it otherwise scales it: a knob a
+   * voltage joins (the Mother-32's VC MIX).
+   */
+  att1Add?: boolean;
   /** Semitones added to signal `kbd`, for a keyboard voltage output that follows the pitch wheel. */
   kbdBend?: number;
   /** Reference tone. */

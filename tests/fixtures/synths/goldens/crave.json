@@ -175,7 +175,7 @@
     "init": {
       "acid": { "amp": 0.35, "cut": 1.2, "decay": 0.1 },
       "att": [0, 1],
-      "att1Max": 1,
+      "att1Add": true,
       "env1": { "a": 0.002, "d": 0.1, "r": 0.1, "s": 1 },
       "env2": { "a": 0.001, "d": 0.1, "r": 0.1, "s": 0 },
       "ext": { "level": 1 },
@@ -191,15 +191,17 @@
       "glide": { "legato": false, "time": 0 },
       "lfo": { "keySync": false, "maxHz": 600, "mix": { "tri": 1 }, "rate": 5.916079783099616 },
       "noise": { "color": "white", "level": 0 },
-      "normals": { "att2In": "env1", "inv1In": "one" },
+      "normals": {
+        "att1In": ["inv1", -1],
+        "att2In": "env1",
+        "inv1A": "invert",
+        "inv1In": "one",
+        "sum1A": ["invert", -1],
+        "sum1B": "att1"
+      },
       "osc": [{ "level": 1, "mix": { "rsaw": 0.8 }, "pw": 0.5, "pwMute": true, "semi": 0 }],
       "oscOuts": true,
-      "routes": [
-        { "amt": -1, "dst": "att1In", "src": "inv1" },
-        { "amt": 1, "dst": "att1In", "src": "invert" },
-        { "amt": -1, "dst": "sum1A", "src": "invert" },
-        { "amt": 1, "dst": "sum1B", "src": "att1" }
-      ],
+      "routes": [],
       "sh": { "glide": 0, "rate": 8 },
       "slew": { "time": 0 },
       "trig": { "drone": false, "repeat": false, "retrig": false },
@@ -238,42 +240,10 @@
     "vco.wave=\"pulse\"": {
       "osc": [{ "level": 1, "mix": { "pulse": 0.75 }, "pw": 0.5, "pwMute": true, "semi": 0 }]
     },
-    "vcomod.amount=2.5": {
-      "routes": [
-        { "amt": 3.75, "dst": "pitch1", "src": "lfo" },
-        { "amt": -1, "dst": "att1In", "src": "inv1" },
-        { "amt": 1, "dst": "att1In", "src": "invert" },
-        { "amt": -1, "dst": "sum1A", "src": "invert" },
-        { "amt": 1, "dst": "sum1B", "src": "att1" }
-      ]
-    },
-    "vcomod.amount=5": {
-      "routes": [
-        { "amt": 15, "dst": "pitch1", "src": "lfo" },
-        { "amt": -1, "dst": "att1In", "src": "inv1" },
-        { "amt": 1, "dst": "att1In", "src": "invert" },
-        { "amt": -1, "dst": "sum1A", "src": "invert" },
-        { "amt": 1, "dst": "sum1B", "src": "att1" }
-      ]
-    },
-    "vcomod.amount=7.5": {
-      "routes": [
-        { "amt": 33.75, "dst": "pitch1", "src": "lfo" },
-        { "amt": -1, "dst": "att1In", "src": "inv1" },
-        { "amt": 1, "dst": "att1In", "src": "invert" },
-        { "amt": -1, "dst": "sum1A", "src": "invert" },
-        { "amt": 1, "dst": "sum1B", "src": "att1" }
-      ]
-    },
-    "vcomod.amount=10": {
-      "routes": [
-        { "amt": 60, "dst": "pitch1", "src": "lfo" },
-        { "amt": -1, "dst": "att1In", "src": "inv1" },
-        { "amt": 1, "dst": "att1In", "src": "invert" },
-        { "amt": -1, "dst": "sum1A", "src": "invert" },
-        { "amt": 1, "dst": "sum1B", "src": "att1" }
-      ]
-    },
+    "vcomod.amount=2.5": { "routes": [{ "amt": 3.75, "dst": "pitch1", "src": "lfo" }] },
+    "vcomod.amount=5": { "routes": [{ "amt": 15, "dst": "pitch1", "src": "lfo" }] },
+    "vcomod.amount=7.5": { "routes": [{ "amt": 33.75, "dst": "pitch1", "src": "lfo" }] },
+    "vcomod.amount=10": { "routes": [{ "amt": 60, "dst": "pitch1", "src": "lfo" }] },
     "vcomod.source=\"eg\"": {},
     "mix.mix=-2.5": {
       "noise": { "color": "white", "level": 0.175 },
@@ -392,42 +362,10 @@
       }
     },
     "vcf.mod_source=\"lfo\"": {},
-    "vcf.mod_amount=2.5": {
-      "routes": [
-        { "amt": 2, "dst": "cutoff", "src": "env1" },
-        { "amt": -1, "dst": "att1In", "src": "inv1" },
-        { "amt": 1, "dst": "att1In", "src": "invert" },
-        { "amt": -1, "dst": "sum1A", "src": "invert" },
-        { "amt": 1, "dst": "sum1B", "src": "att1" }
-      ]
-    },
-    "vcf.mod_amount=5": {
-      "routes": [
-        { "amt": 4, "dst": "cutoff", "src": "env1" },
-        { "amt": -1, "dst": "att1In", "src": "inv1" },
-        { "amt": 1, "dst": "att1In", "src": "invert" },
-        { "amt": -1, "dst": "sum1A", "src": "invert" },
-        { "amt": 1, "dst": "sum1B", "src": "att1" }
-      ]
-    },
-    "vcf.mod_amount=7.5": {
-      "routes": [
-        { "amt": 6, "dst": "cutoff", "src": "env1" },
-        { "amt": -1, "dst": "att1In", "src": "inv1" },
-        { "amt": 1, "dst": "att1In", "src": "invert" },
-        { "amt": -1, "dst": "sum1A", "src": "invert" },
-        { "amt": 1, "dst": "sum1B", "src": "att1" }
-      ]
-    },
-    "vcf.mod_amount=10": {
-      "routes": [
-        { "amt": 8, "dst": "cutoff", "src": "env1" },
-        { "amt": -1, "dst": "att1In", "src": "inv1" },
-        { "amt": 1, "dst": "att1In", "src": "invert" },
-        { "amt": -1, "dst": "sum1A", "src": "invert" },
-        { "amt": 1, "dst": "sum1B", "src": "att1" }
-      ]
-    },
+    "vcf.mod_amount=2.5": { "routes": [{ "amt": 2, "dst": "cutoff", "src": "env1" }] },
+    "vcf.mod_amount=5": { "routes": [{ "amt": 4, "dst": "cutoff", "src": "env1" }] },
+    "vcf.mod_amount=7.5": { "routes": [{ "amt": 6, "dst": "cutoff", "src": "env1" }] },
+    "vcf.mod_amount=10": { "routes": [{ "amt": 8, "dst": "cutoff", "src": "env1" }] },
     "vcf.mod_polarity=\"neg\"": {},
     "vca.volume=0": { "volume": 0 },
     "vca.volume=2.5": { "volume": 0.09473228540689989 },
@@ -539,7 +477,7 @@
     "patched:j.vcf_res": {},
     "patched:j.mix1": {},
     "patched:j.mix2": {},
-    "patched:j.vcmix_ctrl": { "att": [1, 1] },
+    "patched:j.vcmix_ctrl": {},
     "patched:j.mult_in": {},
     "patched:j.mult1": {},
     "patched:j.mult2": {},
@@ -551,11 +489,7 @@
     "patched:j.mix_cv": {
       "routes": [
         { "amt": -0.1, "dst": "lvl1", "src": "slew" },
-        { "amt": 0.06999999999999999, "dst": "noiseLvl", "src": "slew" },
-        { "amt": -1, "dst": "att1In", "src": "inv1" },
-        { "amt": 1, "dst": "att1In", "src": "invert" },
-        { "amt": -1, "dst": "sum1A", "src": "invert" },
-        { "amt": 1, "dst": "sum1B", "src": "att1" }
+        { "amt": 0.06999999999999999, "dst": "noiseLvl", "src": "slew" }
       ],
       "slew": { "range": [0, 10], "time": 0 }
     },
@@ -578,14 +512,9 @@
     "patched:j.midi_in": {},
     "patched:j.midi_out": {},
     "patched:*": {
-      "att": [1, 1],
       "routes": [
         { "amt": -0.1, "dst": "lvl1", "src": "slew" },
-        { "amt": -0.1, "by": "slew", "dst": "extIn", "src": "inv2" },
-        { "amt": -1, "dst": "att1In", "src": "inv1" },
-        { "amt": 1, "dst": "att1In", "src": "invert" },
-        { "amt": -1, "dst": "sum1A", "src": "invert" },
-        { "amt": 1, "dst": "sum1B", "src": "att1" }
+        { "amt": -0.1, "by": "slew", "dst": "extIn", "src": "inv2" }
       ],
       "slew": { "range": [0, 10], "time": 0 }
     },
@@ -624,44 +553,28 @@
       "routes": [
         { "amt": 3.75, "dst": "pitch1", "src": "lfo" },
         { "amt": -0.1, "dst": "lvl1", "src": "slew" },
-        { "amt": -0.1, "by": "slew", "dst": "extIn", "src": "inv2" },
-        { "amt": -1, "dst": "att1In", "src": "inv1" },
-        { "amt": 1, "dst": "att1In", "src": "invert" },
-        { "amt": -1, "dst": "sum1A", "src": "invert" },
-        { "amt": 1, "dst": "sum1B", "src": "att1" }
+        { "amt": -0.1, "by": "slew", "dst": "extIn", "src": "inv2" }
       ]
     },
     "patched:* vcomod.amount=5": {
       "routes": [
         { "amt": 15, "dst": "pitch1", "src": "lfo" },
         { "amt": -0.1, "dst": "lvl1", "src": "slew" },
-        { "amt": -0.1, "by": "slew", "dst": "extIn", "src": "inv2" },
-        { "amt": -1, "dst": "att1In", "src": "inv1" },
-        { "amt": 1, "dst": "att1In", "src": "invert" },
-        { "amt": -1, "dst": "sum1A", "src": "invert" },
-        { "amt": 1, "dst": "sum1B", "src": "att1" }
+        { "amt": -0.1, "by": "slew", "dst": "extIn", "src": "inv2" }
       ]
     },
     "patched:* vcomod.amount=7.5": {
       "routes": [
         { "amt": 33.75, "dst": "pitch1", "src": "lfo" },
         { "amt": -0.1, "dst": "lvl1", "src": "slew" },
-        { "amt": -0.1, "by": "slew", "dst": "extIn", "src": "inv2" },
-        { "amt": -1, "dst": "att1In", "src": "inv1" },
-        { "amt": 1, "dst": "att1In", "src": "invert" },
-        { "amt": -1, "dst": "sum1A", "src": "invert" },
-        { "amt": 1, "dst": "sum1B", "src": "att1" }
+        { "amt": -0.1, "by": "slew", "dst": "extIn", "src": "inv2" }
       ]
     },
     "patched:* vcomod.amount=10": {
       "routes": [
         { "amt": 60, "dst": "pitch1", "src": "lfo" },
         { "amt": -0.1, "dst": "lvl1", "src": "slew" },
-        { "amt": -0.1, "by": "slew", "dst": "extIn", "src": "inv2" },
-        { "amt": -1, "dst": "att1In", "src": "inv1" },
-        { "amt": 1, "dst": "att1In", "src": "invert" },
-        { "amt": -1, "dst": "sum1A", "src": "invert" },
-        { "amt": 1, "dst": "sum1B", "src": "att1" }
+        { "amt": -0.1, "by": "slew", "dst": "extIn", "src": "inv2" }
       ]
     },
     "patched:* vcomod.source=\"eg\"": {},
@@ -670,11 +583,7 @@
       "routes": [
         { "amt": -0.25, "dst": "extIn", "src": "inv2" },
         { "amt": -0.1, "dst": "lvl1", "src": "slew" },
-        { "amt": -0.1, "by": "slew", "dst": "extIn", "src": "inv2" },
-        { "amt": -1, "dst": "att1In", "src": "inv1" },
-        { "amt": 1, "dst": "att1In", "src": "invert" },
-        { "amt": -1, "dst": "sum1A", "src": "invert" },
-        { "amt": 1, "dst": "sum1B", "src": "att1" }
+        { "amt": -0.1, "by": "slew", "dst": "extIn", "src": "inv2" }
       ],
       "slew": { "range": [-2.5, 7.5], "time": 0 }
     },
@@ -683,11 +592,7 @@
       "routes": [
         { "amt": -0.5, "dst": "extIn", "src": "inv2" },
         { "amt": -0.1, "dst": "lvl1", "src": "slew" },
-        { "amt": -0.1, "by": "slew", "dst": "extIn", "src": "inv2" },
-        { "amt": -1, "dst": "att1In", "src": "inv1" },
-        { "amt": 1, "dst": "att1In", "src": "invert" },
-        { "amt": -1, "dst": "sum1A", "src": "invert" },
-        { "amt": 1, "dst": "sum1B", "src": "att1" }
+        { "amt": -0.1, "by": "slew", "dst": "extIn", "src": "inv2" }
       ],
       "slew": { "range": [-5, 5], "time": 0 }
     },
@@ -696,11 +601,7 @@
       "routes": [
         { "amt": -0.75, "dst": "extIn", "src": "inv2" },
         { "amt": -0.1, "dst": "lvl1", "src": "slew" },
-        { "amt": -0.1, "by": "slew", "dst": "extIn", "src": "inv2" },
-        { "amt": -1, "dst": "att1In", "src": "inv1" },
-        { "amt": 1, "dst": "att1In", "src": "invert" },
-        { "amt": -1, "dst": "sum1A", "src": "invert" },
-        { "amt": 1, "dst": "sum1B", "src": "att1" }
+        { "amt": -0.1, "by": "slew", "dst": "extIn", "src": "inv2" }
       ],
       "slew": { "range": [-7.5, 2.5], "time": 0 }
     },
@@ -709,11 +610,7 @@
       "routes": [
         { "amt": -1, "dst": "extIn", "src": "inv2" },
         { "amt": -0.1, "dst": "lvl1", "src": "slew" },
-        { "amt": -0.1, "by": "slew", "dst": "extIn", "src": "inv2" },
-        { "amt": -1, "dst": "att1In", "src": "inv1" },
-        { "amt": 1, "dst": "att1In", "src": "invert" },
-        { "amt": -1, "dst": "sum1A", "src": "invert" },
-        { "amt": 1, "dst": "sum1B", "src": "att1" }
+        { "amt": -0.1, "by": "slew", "dst": "extIn", "src": "inv2" }
       ],
       "slew": { "range": [-10, 0], "time": 0 }
     },
@@ -822,44 +719,28 @@
       "routes": [
         { "amt": 2, "dst": "cutoff", "src": "env1" },
         { "amt": -0.1, "dst": "lvl1", "src": "slew" },
-        { "amt": -0.1, "by": "slew", "dst": "extIn", "src": "inv2" },
-        { "amt": -1, "dst": "att1In", "src": "inv1" },
-        { "amt": 1, "dst": "att1In", "src": "invert" },
-        { "amt": -1, "dst": "sum1A", "src": "invert" },
-        { "amt": 1, "dst": "sum1B", "src": "att1" }
+        { "amt": -0.1, "by": "slew", "dst": "extIn", "src": "inv2" }
       ]
     },
     "patched:* vcf.mod_amount=5": {
       "routes": [
         { "amt": 4, "dst": "cutoff", "src": "env1" },
         { "amt": -0.1, "dst": "lvl1", "src": "slew" },
-        { "amt": -0.1, "by": "slew", "dst": "extIn", "src": "inv2" },
-        { "amt": -1, "dst": "att1In", "src": "inv1" },
-        { "amt": 1, "dst": "att1In", "src": "invert" },
-        { "amt": -1, "dst": "sum1A", "src": "invert" },
-        { "amt": 1, "dst": "sum1B", "src": "att1" }
+        { "amt": -0.1, "by": "slew", "dst": "extIn", "src": "inv2" }
       ]
     },
     "patched:* vcf.mod_amount=7.5": {
       "routes": [
         { "amt": 6, "dst": "cutoff", "src": "env1" },
         { "amt": -0.1, "dst": "lvl1", "src": "slew" },
-        { "amt": -0.1, "by": "slew", "dst": "extIn", "src": "inv2" },
-        { "amt": -1, "dst": "att1In", "src": "inv1" },
-        { "amt": 1, "dst": "att1In", "src": "invert" },
-        { "amt": -1, "dst": "sum1A", "src": "invert" },
-        { "amt": 1, "dst": "sum1B", "src": "att1" }
+        { "amt": -0.1, "by": "slew", "dst": "extIn", "src": "inv2" }
       ]
     },
     "patched:* vcf.mod_amount=10": {
       "routes": [
         { "amt": 8, "dst": "cutoff", "src": "env1" },
         { "amt": -0.1, "dst": "lvl1", "src": "slew" },
-        { "amt": -0.1, "by": "slew", "dst": "extIn", "src": "inv2" },
-        { "amt": -1, "dst": "att1In", "src": "inv1" },
-        { "amt": 1, "dst": "att1In", "src": "invert" },
-        { "amt": -1, "dst": "sum1A", "src": "invert" },
-        { "amt": 1, "dst": "sum1B", "src": "att1" }
+        { "amt": -0.1, "by": "slew", "dst": "extIn", "src": "inv2" }
       ]
     },
     "patched:* vcf.mod_polarity=\"neg\"": {},
@@ -918,50 +799,10 @@
     "patched:* glide.time=5": { "glide": { "legato": false, "time": 0.25 } },
     "patched:* glide.time=7.5": { "glide": { "legato": false, "time": 0.84375 } },
     "patched:* glide.time=10": { "glide": { "legato": false, "time": 2 } },
-    "patched:* vcmix.mix=2.5": {
-      "routes": [
-        { "amt": -0.1, "dst": "lvl1", "src": "slew" },
-        { "amt": -0.1, "by": "slew", "dst": "extIn", "src": "inv2" },
-        { "amt": -1, "dst": "att1In", "src": "inv1" },
-        { "amt": 1, "dst": "att1In", "src": "invert" },
-        { "amt": -1, "dst": "sum1A", "src": "invert" },
-        { "amt": 1, "dst": "sum1B", "src": "att1" },
-        { "amt": 0.25, "dst": "att1CV", "src": "one" }
-      ]
-    },
-    "patched:* vcmix.mix=5": {
-      "routes": [
-        { "amt": -0.1, "dst": "lvl1", "src": "slew" },
-        { "amt": -0.1, "by": "slew", "dst": "extIn", "src": "inv2" },
-        { "amt": -1, "dst": "att1In", "src": "inv1" },
-        { "amt": 1, "dst": "att1In", "src": "invert" },
-        { "amt": -1, "dst": "sum1A", "src": "invert" },
-        { "amt": 1, "dst": "sum1B", "src": "att1" },
-        { "amt": 0.5, "dst": "att1CV", "src": "one" }
-      ]
-    },
-    "patched:* vcmix.mix=7.5": {
-      "routes": [
-        { "amt": -0.1, "dst": "lvl1", "src": "slew" },
-        { "amt": -0.1, "by": "slew", "dst": "extIn", "src": "inv2" },
-        { "amt": -1, "dst": "att1In", "src": "inv1" },
-        { "amt": 1, "dst": "att1In", "src": "invert" },
-        { "amt": -1, "dst": "sum1A", "src": "invert" },
-        { "amt": 1, "dst": "sum1B", "src": "att1" },
-        { "amt": 0.75, "dst": "att1CV", "src": "one" }
-      ]
-    },
-    "patched:* vcmix.mix=10": {
-      "routes": [
-        { "amt": -0.1, "dst": "lvl1", "src": "slew" },
-        { "amt": -0.1, "by": "slew", "dst": "extIn", "src": "inv2" },
-        { "amt": -1, "dst": "att1In", "src": "inv1" },
-        { "amt": 1, "dst": "att1In", "src": "invert" },
-        { "amt": -1, "dst": "sum1A", "src": "invert" },
-        { "amt": 1, "dst": "sum1B", "src": "att1" },
-        { "amt": 1, "dst": "att1CV", "src": "one" }
-      ]
-    },
+    "patched:* vcmix.mix=2.5": { "att": [0.25, 1] },
+    "patched:* vcmix.mix=5": { "att": [0.5, 1] },
+    "patched:* vcmix.mix=7.5": { "att": [0.75, 1] },
+    "patched:* vcmix.mix=10": { "att": [1, 1] },
     "patched:* seq.tempo=0": { "sh": { "glide": 0, "rate": 1.3333333333333333 } },
     "patched:* seq.tempo=2.5": { "sh": { "glide": 0, "rate": 2.6239862283539073 } },
     "patched:* seq.tempo=5": { "sh": { "glide": 0, "rate": 5.163977794943222 } },
@@ -999,5 +840,135 @@
     }
   },
   "depths": { "j.vcf_res": { "init": 0.125, "vcf.mode=\"hp\"": 0.04375 } },
-  "hears": {}
+  "hears": {
+    "j.mix1": {
+      "lfo@init": "The LFO goes into the VC mixer, which passes 100 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "lfo@vcmix.mix=2.5": "The LFO goes into the VC mixer, which passes 75 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "lfo@vcmix.mix=5": "The LFO goes into the VC mixer, which passes 50 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "lfo@vcmix.mix=7.5": "The LFO goes into the VC mixer, which passes 25 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "lfo@vcmix.mix=10": "The LFO goes into the VC mixer, which passes 0 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "audio@init": "Oscillator 1 goes into the VC mixer, which passes 100 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "audio@vcmix.mix=2.5": "Oscillator 1 goes into the VC mixer, which passes 75 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "audio@vcmix.mix=5": "Oscillator 1 goes into the VC mixer, which passes 50 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "audio@vcmix.mix=7.5": "Oscillator 1 goes into the VC mixer, which passes 25 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "audio@vcmix.mix=10": "Oscillator 1 goes into the VC mixer, which passes 0 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "noise@init": "The noise generator goes into the VC mixer, which passes 100 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "noise@vcmix.mix=2.5": "The noise generator goes into the VC mixer, which passes 75 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "noise@vcmix.mix=5": "The noise generator goes into the VC mixer, which passes 50 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "noise@vcmix.mix=7.5": "The noise generator goes into the VC mixer, which passes 25 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "noise@vcmix.mix=10": "The noise generator goes into the VC mixer, which passes 0 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "fast@init": "The fast LFO goes into the VC mixer, which passes 100 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "fast@vcmix.mix=2.5": "The fast LFO goes into the VC mixer, which passes 75 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "fast@vcmix.mix=5": "The fast LFO goes into the VC mixer, which passes 50 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "fast@vcmix.mix=7.5": "The fast LFO goes into the VC mixer, which passes 25 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "fast@vcmix.mix=10": "The fast LFO goes into the VC mixer, which passes 0 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "env@init": "The envelope goes into the VC mixer, which passes 100 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "env@vcmix.mix=2.5": "The envelope goes into the VC mixer, which passes 75 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "env@vcmix.mix=5": "The envelope goes into the VC mixer, which passes 50 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "env@vcmix.mix=7.5": "The envelope goes into the VC mixer, which passes 25 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "env@vcmix.mix=10": "The envelope goes into the VC mixer, which passes 0 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "kbd@init": "The keyboard pitch goes into the VC mixer, which passes 100 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "kbd@vcmix.mix=2.5": "The keyboard pitch goes into the VC mixer, which passes 75 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "kbd@vcmix.mix=5": "The keyboard pitch goes into the VC mixer, which passes 50 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "kbd@vcmix.mix=7.5": "The keyboard pitch goes into the VC mixer, which passes 25 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "kbd@vcmix.mix=10": "The keyboard pitch goes into the VC mixer, which passes 0 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "kbd2@init": "The upper voice goes into the VC mixer, which passes 100 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "kbd2@vcmix.mix=2.5": "The upper voice goes into the VC mixer, which passes 75 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "kbd2@vcmix.mix=5": "The upper voice goes into the VC mixer, which passes 50 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "kbd2@vcmix.mix=7.5": "The upper voice goes into the VC mixer, which passes 25 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "kbd2@vcmix.mix=10": "The upper voice goes into the VC mixer, which passes 0 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched."
+    },
+    "j.mix2": {
+      "lfo@init": "The LFO goes into the VC mixer, which passes 0 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "lfo@vcmix.mix=2.5": "The LFO goes into the VC mixer, which passes 25 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "lfo@vcmix.mix=5": "The LFO goes into the VC mixer, which passes 50 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "lfo@vcmix.mix=7.5": "The LFO goes into the VC mixer, which passes 75 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "lfo@vcmix.mix=10": "The LFO goes into the VC mixer, which passes 100 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "audio@init": "Oscillator 1 goes into the VC mixer, which passes 0 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "audio@vcmix.mix=2.5": "Oscillator 1 goes into the VC mixer, which passes 25 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "audio@vcmix.mix=5": "Oscillator 1 goes into the VC mixer, which passes 50 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "audio@vcmix.mix=7.5": "Oscillator 1 goes into the VC mixer, which passes 75 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "audio@vcmix.mix=10": "Oscillator 1 goes into the VC mixer, which passes 100 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "noise@init": "The noise generator goes into the VC mixer, which passes 0 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "noise@vcmix.mix=2.5": "The noise generator goes into the VC mixer, which passes 25 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "noise@vcmix.mix=5": "The noise generator goes into the VC mixer, which passes 50 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "noise@vcmix.mix=7.5": "The noise generator goes into the VC mixer, which passes 75 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "noise@vcmix.mix=10": "The noise generator goes into the VC mixer, which passes 100 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "fast@init": "The fast LFO goes into the VC mixer, which passes 0 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "fast@vcmix.mix=2.5": "The fast LFO goes into the VC mixer, which passes 25 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "fast@vcmix.mix=5": "The fast LFO goes into the VC mixer, which passes 50 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "fast@vcmix.mix=7.5": "The fast LFO goes into the VC mixer, which passes 75 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "fast@vcmix.mix=10": "The fast LFO goes into the VC mixer, which passes 100 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "env@init": "The envelope goes into the VC mixer, which passes 0 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "env@vcmix.mix=2.5": "The envelope goes into the VC mixer, which passes 25 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "env@vcmix.mix=5": "The envelope goes into the VC mixer, which passes 50 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "env@vcmix.mix=7.5": "The envelope goes into the VC mixer, which passes 75 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "env@vcmix.mix=10": "The envelope goes into the VC mixer, which passes 100 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "kbd@init": "The keyboard pitch goes into the VC mixer, which passes 0 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "kbd@vcmix.mix=2.5": "The keyboard pitch goes into the VC mixer, which passes 25 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "kbd@vcmix.mix=5": "The keyboard pitch goes into the VC mixer, which passes 50 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "kbd@vcmix.mix=7.5": "The keyboard pitch goes into the VC mixer, which passes 75 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "kbd@vcmix.mix=10": "The keyboard pitch goes into the VC mixer, which passes 100 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "kbd2@init": "The upper voice goes into the VC mixer, which passes 0 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "kbd2@vcmix.mix=2.5": "The upper voice goes into the VC mixer, which passes 25 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "kbd2@vcmix.mix=5": "The upper voice goes into the VC mixer, which passes 50 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "kbd2@vcmix.mix=7.5": "The upper voice goes into the VC mixer, which passes 75 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.",
+      "kbd2@vcmix.mix=10": "The upper voice goes into the VC mixer, which passes 100 % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched."
+    },
+    "j.vcmix_ctrl": {
+      "lfo@init": "The VC mixer moves with the LFO from where VC MIX is: up is towards MIX 2, down is towards MIX 1, stopping at either end. You hear it wherever the VC MIX output is patched.",
+      "audio@init": "The VC mixer moves with oscillator 1 from where VC MIX is: up is towards MIX 2, down is towards MIX 1, stopping at either end. You hear it wherever the VC MIX output is patched.",
+      "noise@init": "The VC mixer moves with the noise generator from where VC MIX is: up is towards MIX 2, down is towards MIX 1, stopping at either end. You hear it wherever the VC MIX output is patched.",
+      "fast@init": "The VC mixer moves with the fast LFO from where VC MIX is: up is towards MIX 2, down is towards MIX 1, stopping at either end. You hear it wherever the VC MIX output is patched.",
+      "env@init": "The VC mixer moves with the envelope from where VC MIX is: up is towards MIX 2, down is towards MIX 1, stopping at either end. You hear it wherever the VC MIX output is patched.",
+      "kbd@init": "The VC mixer moves with the keyboard pitch from where VC MIX is: up is towards MIX 2, down is towards MIX 1, stopping at either end. You hear it wherever the VC MIX output is patched.",
+      "kbd2@init": "The VC mixer moves with the upper voice from where VC MIX is: up is towards MIX 2, down is towards MIX 1, stopping at either end. You hear it wherever the VC MIX output is patched."
+    },
+    "j.mix_cv": {
+      "lfo@init": "MIX moves with the LFO from where the knob is: up is towards the noise or EXT AUDIO, down is towards the OSC. It stops at either end.",
+      "audio@init": "MIX moves with oscillator 1 from where the knob is: up is towards the noise or EXT AUDIO, down is towards the OSC. It stops at either end.",
+      "noise@init": "MIX moves with the noise generator from where the knob is: up is towards the noise or EXT AUDIO, down is towards the OSC. It stops at either end.",
+      "fast@init": "MIX moves with the fast LFO from where the knob is: up is towards the noise or EXT AUDIO, down is towards the OSC. It stops at either end.",
+      "env@init": "MIX moves with the envelope from where the knob is: up is towards the noise or EXT AUDIO, down is towards the OSC. It stops at either end.",
+      "kbd@init": "MIX moves with the keyboard pitch from where the knob is: up is towards the noise or EXT AUDIO, down is towards the OSC. It stops at either end.",
+      "kbd2@init": "MIX moves with the upper voice from where the knob is: up is towards the noise or EXT AUDIO, down is towards the OSC. It stops at either end."
+    },
+    "j.ext_audio": {
+      "lfo@init": "The LFO takes the noise’s place at MIX, where the knob now lets 0 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "lfo@mix.mix=-2.5": "The LFO takes the noise’s place at MIX, where the knob now lets 25 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "lfo@mix.mix=0": "The LFO takes the noise’s place at MIX, where the knob now lets 50 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "lfo@mix.mix=2.5": "The LFO takes the noise’s place at MIX, where the knob now lets 75 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "lfo@mix.mix=5": "The LFO takes the noise’s place at MIX, where the knob now lets 100 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "audio@init": "Oscillator 1 takes the noise’s place at MIX, where the knob now lets 0 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "audio@mix.mix=-2.5": "Oscillator 1 takes the noise’s place at MIX, where the knob now lets 25 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "audio@mix.mix=0": "Oscillator 1 takes the noise’s place at MIX, where the knob now lets 50 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "audio@mix.mix=2.5": "Oscillator 1 takes the noise’s place at MIX, where the knob now lets 75 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "audio@mix.mix=5": "Oscillator 1 takes the noise’s place at MIX, where the knob now lets 100 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "noise@init": "The noise generator takes the noise’s place at MIX, where the knob now lets 0 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "noise@mix.mix=-2.5": "The noise generator takes the noise’s place at MIX, where the knob now lets 25 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "noise@mix.mix=0": "The noise generator takes the noise’s place at MIX, where the knob now lets 50 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "noise@mix.mix=2.5": "The noise generator takes the noise’s place at MIX, where the knob now lets 75 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "noise@mix.mix=5": "The noise generator takes the noise’s place at MIX, where the knob now lets 100 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "fast@init": "The fast LFO takes the noise’s place at MIX, where the knob now lets 0 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "fast@mix.mix=-2.5": "The fast LFO takes the noise’s place at MIX, where the knob now lets 25 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "fast@mix.mix=0": "The fast LFO takes the noise’s place at MIX, where the knob now lets 50 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "fast@mix.mix=2.5": "The fast LFO takes the noise’s place at MIX, where the knob now lets 75 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "fast@mix.mix=5": "The fast LFO takes the noise’s place at MIX, where the knob now lets 100 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "env@init": "The envelope takes the noise’s place at MIX, where the knob now lets 0 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "env@mix.mix=-2.5": "The envelope takes the noise’s place at MIX, where the knob now lets 25 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "env@mix.mix=0": "The envelope takes the noise’s place at MIX, where the knob now lets 50 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "env@mix.mix=2.5": "The envelope takes the noise’s place at MIX, where the knob now lets 75 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "env@mix.mix=5": "The envelope takes the noise’s place at MIX, where the knob now lets 100 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "kbd@init": "The keyboard pitch takes the noise’s place at MIX, where the knob now lets 0 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "kbd@mix.mix=-2.5": "The keyboard pitch takes the noise’s place at MIX, where the knob now lets 25 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "kbd@mix.mix=0": "The keyboard pitch takes the noise’s place at MIX, where the knob now lets 50 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "kbd@mix.mix=2.5": "The keyboard pitch takes the noise’s place at MIX, where the knob now lets 75 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "kbd@mix.mix=5": "The keyboard pitch takes the noise’s place at MIX, where the knob now lets 100 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "kbd2@init": "The upper voice takes the noise’s place at MIX, where the knob now lets 0 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "kbd2@mix.mix=-2.5": "The upper voice takes the noise’s place at MIX, where the knob now lets 25 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "kbd2@mix.mix=0": "The upper voice takes the noise’s place at MIX, where the knob now lets 50 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "kbd2@mix.mix=2.5": "The upper voice takes the noise’s place at MIX, where the knob now lets 75 % of it through. Turn MIX right for more of it, left for more of the OSC.",
+      "kbd2@mix.mix=5": "The upper voice takes the noise’s place at MIX, where the knob now lets 100 % of it through. Turn MIX right for more of it, left for more of the OSC."
+    }
+  }
 }

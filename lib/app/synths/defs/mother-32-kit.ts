@@ -37,6 +37,7 @@ import type {
   EngineParams,
   EngineRoute,
   InputJack,
+  JackHearContext,
   OutputJack,
   SeqButton,
   TempoMap,
@@ -141,15 +142,6 @@ export function motherEngine(v: ControlValues, ctx: EngineContext, variant: Vari
     else route('slew', 'noiseLvl', 0.1 * NOISE);
   }
 
-  // The VC mixer: MIX 1 + (MIX 2 − MIX 1) × VC MIX, the control voltage added to the knob
-  const k = clamp(num(v, 'vcmix.mix'), 0, 10) / 10;
-  const ctrl = !!patched['j.vcmix_ctrl'];
-  route('inv1', 'att1In', -1);
-  route('invert', 'att1In', 1);
-  route('invert', 'sum1A', -1);
-  route('att1', 'sum1B', 1);
-  if (ctrl) route('one', 'att1CV', k);
-
   const sustain = v['eg.sustain'] === 'on';
   const d = decayS(num(v, 'eg.decay'), variant);
   const hold = crave ? clamp(num(v, 'eg.sustain_level'), 0, 10) / 10 : 1;
@@ -203,13 +195,20 @@ export function motherEngine(v: ControlValues, ctx: EngineContext, variant: Vari
     glide: { time: glideS(num(v, 'glide.time')), legato: false },
     trig: { retrig: !sustain, drone: false, repeat: false },
     acid: { ...ACCENT, decay: d },
-    normals: { att2In: 'env1', inv1In: 'one' },
-    // attenuator 1 is VC MIX itself until a voltage joins the knob, and then the voltage scales it
-    att: [ctrl ? 1 : k, 1],
+    normals: {
+      att2In: 'env1',
+      // the VC mixer, MIX 1 + (MIX 2 − MIX 1) × VC MIX: +5 V in an empty MIX 2, and attenuator 1 the knob
+      inv1In: 'one',
+      inv1A: 'invert',
+      att1In: ['inv1', -1],
+      sum1A: ['invert', -1],
+      sum1B: 'att1',
+    },
+    att: [clamp(num(v, 'vcmix.mix'), 0, 10) / 10, 1],
     // with the knob, MIX CV stops at either end of MIX
     slew: { time: 0, ...(mixCv ? { range: [-10 * x, 10 * (1 - x)] as [number, number] } : {}) },
-    // and the VC mixer’s control at MIX 2 alone
-    att1Max: 1,
+    // VC MIX CTRL adds to VC MIX, stopping at MIX 1 or MIX 2 alone
+    att1Add: true,
     // ASSIGN's clock: a pulse a sixteenth at TEMPO
     sh: { rate: (bpm / 60) * 4, glide: 0 },
     routes,
@@ -249,6 +248,7 @@ export type ControlSpec = Omit<ControlCommon, 'id' | 'x' | 'y'> &
     | { kind: 'bool'; def: boolean }
   );
 
+const cap = (t: string): string => t.charAt(0).toUpperCase() + t.slice(1);
 const signedOct = (o: number): string => `${o < 0 ? '−' : '+'}${Math.abs(o).toFixed(1)} oct`;
 const hours = 'about 3 o’clock';
 
@@ -653,9 +653,20 @@ export function motherJacks(variant: Variant): Record<string, JackSpec> {
   const eg = crave ? 'ENV' : 'EG';
   const run = crave ? 'PLAY/STOP' : 'RUN/STOP';
   const V = 0.2; // a signal's full scale is 5 V
+  const NOISE_SIDE = 'the noise or EXT AUDIO';
+  const extShare = (v: ControlValues): number => Math.round(mixShare(num(v, 'mix.mix')) * 100);
+  const vcMixHear = (v: ControlValues, x: JackHearContext, input: 1 | 2): string | null => {
+    if (x.kind === 'none') return null;
+    const two = Math.round(clamp(num(v, 'vcmix.mix'), 0, 10) * 10);
+    return `${cap(x.src)} goes into the VC mixer, which passes ${input === 2 ? two : 100 - two} % of it to the VC MIX output with VC MIX where it is. You hear it wherever that output is patched.`;
+  };
   const NOT_HERE = 'The app’s own sequencer runs here, so a cable does nothing.';
   return {
     'j.ext_audio': {
+      hear: (v, x) =>
+        x.kind === 'none'
+          ? `Silence where the noise was: turn MIX right and the ${vco} fades to nothing, leaving the filter’s own whistle if RESONANCE is high.`
+          : `${cap(x.src)} takes the noise’s place at MIX, where the knob now lets ${extShare(v)} % of it through. Turn MIX right for more of it, left for more of the ${vco}.`,
       dir: 'in',
       label: crave ? 'EXT AUDIO' : 'EXT. AUDIO',
       name: 'EXT AUDIO input',
@@ -665,6 +676,10 @@ export function motherJacks(variant: Variant): Record<string, JackSpec> {
       does: 'takes the noise’s place at MIX, so MIX fades between the oscillator and this',
     },
     'j.mix_cv': {
+      hear: (_v, x) =>
+        x.kind === 'none'
+          ? null
+          : `MIX moves with ${x.src} from where the knob is: up is towards ${NOISE_SIDE}, down is towards the ${vco}. It stops at either end.`,
       dir: 'in',
       label: 'MIX CV',
       name: 'MIX CV input',
@@ -797,6 +812,7 @@ export function motherJacks(variant: Variant): Record<string, JackSpec> {
       help: `The LFO’s square, ±5 V, whichever wave is picked. Into ${crave ? 'ENV GATE' : 'GATE'} it fires the envelope over and over.`,
     },
     'j.mix1': {
+      hear: (v, x) => vcMixHear(v, x, 1),
       dir: 'in',
       label: 'MIX 1',
       name: 'MIX 1 input',
@@ -806,6 +822,7 @@ export function motherJacks(variant: Variant): Record<string, JackSpec> {
       does: 'is the VC mixer’s first input, all of it with VC MIX fully left',
     },
     'j.mix2': {
+      hear: (v, x) => vcMixHear(v, x, 2),
       dir: 'in',
       label: 'MIX 2',
       name: 'MIX 2 input',
@@ -815,6 +832,10 @@ export function motherJacks(variant: Variant): Record<string, JackSpec> {
       does: 'is the VC mixer’s second input, all of it with VC MIX fully right',
     },
     'j.vcmix_ctrl': {
+      hear: (_v, x) =>
+        x.kind === 'none'
+          ? null
+          : `The VC mixer moves with ${x.src} from where VC MIX is: up is towards MIX 2, down is towards MIX 1, stopping at either end. You hear it wherever the VC MIX output is patched.`,
       dir: 'in',
       label: crave ? 'VC MIX' : 'VC MIX CTRL',
       name: `${crave ? 'VC MIX' : 'VC MIX CTRL'} input`,

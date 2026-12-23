@@ -546,6 +546,21 @@ const normalGain = (ctx: Ctx, dest: string, sig: string) => {
   return Array.isArray(n) && n[0] === sig ? n[1] : 1;
 };
 
+/**
+ * How much a cable carrying `sig` into a utility's input is scaled by its two jacks: volts out times what a volt does
+ * there (the Mother-32's KB into MIX 2 is 1 V × 0.2). 1 for a normal, and for jacks that give neither.
+ */
+function cableGain(ctx: Ctx, dest: string, sig: string): number {
+  for (const c of ctx.cables) {
+    const a = ctx.jm[c.from];
+    const b = ctx.jm[c.to];
+    if (!a || a.dir !== 'out' || !b || b.dir !== 'in' || b.dest !== dest || signalOf(a) !== sig)
+      continue;
+    return jackGain(a, ctx.values) * jackDepth(b, ctx.values);
+  }
+  return 1;
+}
+
 /** Follow a signal back through the utilities to the real sources: [{ root, sign, gain, path }]. */
 function resolve(ctx: Ctx, signal: string, seen: string[] = []): Leaf[] {
   // The trapezoid (VCS3) swings negative while its envelope is up, so it reads as an envelope turned upside down.
@@ -570,7 +585,8 @@ function resolve(ctx: Ctx, signal: string, seen: string[] = []): Leaf[] {
   const open = levels ? ins.filter(([d]) => levels[u.ins.indexOf(d)] > 0) : ins;
   const leaves = open.flatMap(([d, s]) =>
     resolve(ctx, s, [...seen, signal]).map((l) => {
-      const ng = normalGain(ctx, d, s) * (levels ? levels[u.ins.indexOf(d)] : 1);
+      const ng =
+        normalGain(ctx, d, s) * cableGain(ctx, d, s) * (levels ? levels[u.ins.indexOf(d)] : 1);
       return ng === 1 ? l : { ...l, sign: ng < 0 ? -l.sign : l.sign, gain: l.gain * Math.abs(ng) };
     })
   );
