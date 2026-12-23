@@ -1,0 +1,82 @@
+{
+  "synth": "prophet-5",
+  "unusual": [
+    {
+      "target": "pmod",
+      "text": "Poly-Mod is modulation inside each voice. An LFO shared by the whole synth moves every note the same way; here each voice’s own filter envelope and OSC B move that voice’s OSC A and filter, so the notes of a chord each do it separately."
+    },
+    {
+      "target": "pmod.pwA",
+      "text": "The envelope can push OSC A’s pulse right off the end of its range, where it stops. That lets one knob hold a note back or cut it off, which the factory sounds Delayed Harmonic and Release-Repeat are built on."
+    },
+    {
+      "target": "wmod",
+      "text": "The mod wheel is the only depth for the LFO. There is no knob to leave a little vibrato on: with the wheel down, the LFO, SOURCE MIX and the five switches do nothing."
+    },
+    {
+      "target": "wmod.mix",
+      "text": "The mod wheel can bring in noise as well as the LFO. It is pink noise, whose slow movements are the largest, so on pitch it sounds like unsteadiness rather than hiss."
+    },
+    {
+      "target": "osc1.sync",
+      "text": "OSC A is the one that is synced, to OSC B. Many synths sync the second oscillator to the first, so the roles here are the other way round."
+    },
+    {
+      "target": "osc1.freq",
+      "text": "The knob moves in semitones, never between them. To put the oscillators slightly apart, use FINE on OSC B."
+    },
+    {
+      "target": "osc2.fine",
+      "text": "FINE only goes up, by as much as a semitone. No detuning is at 0, fully anticlockwise, where many synths have it in the middle."
+    },
+    {
+      "target": "osc2.saw",
+      "text": "Each wave has its own switch, so two or three can play at once. With all of them off, OSC B is silent, but it still sets the note when OSC A is synced to it."
+    },
+    {
+      "target": "osc2.lo",
+      "text": "One switch turns the second oscillator into an LFO. Every voice has its own, all running separately, which is why a held chord can break into a pattern."
+    },
+    {
+      "target": "osc2.kbd",
+      "text": "Switched off, OSC B stops following the keys and holds one pitch: a drone under whatever you play, or a steady speed with LO FREQ on."
+    },
+    {
+      "target": "voice.unison",
+      "text": "UNISON plays the lowest key held, where many synths play the newest. Hold a low note and higher ones do nothing until you let it go."
+    },
+    {
+      "target": "glide.time",
+      "text": "GLIDE works only in UNISON. A chord cannot slide on this synth."
+    },
+    {
+      "target": "voice.release",
+      "text": "One switch cuts both envelopes’ releases to almost nothing, without touching their knobs. On the hardware a footswitch can then bring the release back, like a piano’s sustain pedal."
+    },
+    {
+      "target": "vcf.res",
+      "text": "Above about 7 the filter whistles by itself. With KEYBOARD on, that whistle follows the keys and can be played as a third oscillator."
+    },
+    {
+      "target": "programmer",
+      "text": "The synth stores every black knob and switch. A knob cannot turn itself to a stored setting, so after you choose a program the knobs may not show what you hear; moving one takes that setting live. The silver knobs, MASTER TUNE and VOLUME, are not stored."
+    }
+  ],
+  "limits": {
+    "intro": "The whole voice is modelled on five voices: both oscillators with their wave switches, sync, FINE, LO FREQ and KEYBOARD, noise, the 24 dB filter, both envelopes and the RELEASE switch, Poly-Mod to its three destinations, the LFO and pink noise through the mod wheel to their five, UNISON with GLIDE, A-440 and the pitch wheel.",
+    "items": [
+      {
+        "title": "What is not modelled",
+        "text": "The programmer, the cassette buttons and TUNE are printed only: this app keeps sounds in its library, and its oscillators are always in tune. Scale Mode, for tunings other than equal temperament, is left out, and so are the sockets on the back: the release footswitch, the filter and amplifier CV inputs, and the sequencer and digital connections. The hardware has no MIDI."
+      },
+      {
+        "title": "Where the app differs",
+        "text": "Pink noise from the mod wheel is separate in each voice here; on the hardware every voice gets the same. UNISON spreads the five voices apart by a fixed small amount, standing in for the differences between real ones. With a key held in UNISON, a new one does not restart the envelopes here; the manual does not say what the hardware does."
+      },
+      {
+        "title": "Ranges that are the app’s own",
+        "text": "The manual gives the envelope times (about 1 ms to 30 seconds, half a second at 5), the LFO’s speed (about 0.04 to 20 Hz), OSC B’s on LO FREQ (about 0.4 to 30 Hz), FINE’s semitone, the pitch wheel’s fifth and the point where the filter whistles. Its text gives FREQUENCY four octaves, but its drawings of the factory programs run to five, and the app follows the drawings. The cutoff’s range, the glide times, how far MASTER TUNE goes and how deep Poly-Mod, Wheel-Mod and ENVELOPE AMOUNT reach are reasoned, some of them from how the factory programs are meant to sound."
+      }
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "synth": "prophet-5",
+  "title": "The polysynth that remembered",
+  "intro": "Dave Smith’s company, Sequential Circuits, had been selling an analogue sequencer and a memory unit for other makers’ synths. In 1978 he and John Bowen put a microprocessor inside a five-voice synthesizer of their own. It scanned the keys, tuned the oscillators and stored the settings, so a player could change sounds between songs at the press of a button. Three revisions followed one another until production ended in 1984. This is the third, as its 1982 manual describes it.",
+  "timeline": [
+    {
+      "year": "1978",
+      "name": "Prophet-5 Rev 1 and Rev 2",
+      "tag": "The original",
+      "text": "Five voices with two oscillators each, Poly-Mod and memory for 40 programs. Their voices were built on SSM chips. Fewer than 200 of the first revision were made; the second, more reliable, ran to about serial number 1300."
+    },
+    {
+      "year": "1980",
+      "name": "Prophet-5 Rev 3",
+      "tag": "This synth",
+      "text": "The voices moved to chips from Curtis Electromusic, which are said to have held their tuning better. Rev 3.3 raised the memory to 120 programs, in three files of 40, and the manual the app’s version follows was printed for it in February 1982."
+    },
+    {
+      "year": "1981",
+      "name": "Prophet-10 and Pro-One",
+      "text": "The same ideas made larger and smaller: ten voices under two keyboards, and a single voice at a much lower price."
+    },
+    {
+      "year": "1982",
+      "name": "Prophet-600",
+      "text": "A cheaper six-voice Prophet, and one end of the first public MIDI connection in January 1983. MIDI was Dave Smith’s proposal."
+    },
+    {
+      "year": "2020",
+      "name": "Prophet-5 Rev4",
+      "text": "Sequential’s own return to the design, with a switch between filters after the early revisions and the later one."
+    }
+  ],
+  "relatives": [
+    {
+      "name": "Behringer PRO-800",
+      "years": "2023",
+      "text": "A recreation of the Prophet-600 with eight voices. Its Poly-Mod can take the envelope upside down, but does not reach the pulse width, and its LFO has a depth knob of its own."
+    },
+    {
+      "name": "Sequential Pro-One",
+      "years": "1981",
+      "text": "Close to one Prophet-5 voice, with more ways to route the modulation. The Behringer Pro-1 is its recreation."
+    },
+    {
+      "name": "Sequential Take 5",
+      "years": "2021",
+      "text": "A later five-voice synth on the Rev4’s platform, with effects, two LFOs and a modulation matrix."
+    }
+  ],
+  "note": "The records say Prophet-5 without saying which revision. The earliest here were made before Rev 3 came out."
+}

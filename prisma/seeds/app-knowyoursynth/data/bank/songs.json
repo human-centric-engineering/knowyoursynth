@@ -561,7 +561,8 @@
           "sounds": { "pro-800": "p8-sync-lead", "pro-1": "sync-lead" },
           "text": "Greg Hawkes played a Prophet-5 on Candy-O. The oscillator-sync lead of the kind heard on the band’s records is exactly what the PRO-800’s SYNC switch and Poly-Mod FIL ENV do.",
           "notes": {
-            "pro-1": "Greg Hawkes’s hard-sync lead. The same sync switch is on this panel."
+            "pro-1": "Greg Hawkes’s hard-sync lead. The same sync switch is on this panel.",
+            "prophet-5": "Greg Hawkes played a Prophet-5 on Candy-O. SYNC with Poly-Mod’s FILT ENV on FREQ A makes an oscillator-sync lead of the kind heard on the band’s records."
           }
         }
       ]

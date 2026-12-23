@@ -146,6 +146,21 @@ describe('heardFor for a native synth', () => {
     'dark-energy': [],
     'dark-energy-ii': [],
     'dark-energy-iii': [],
+    // the databank's records of the Prophet-5, any revision
+    'prophet-5': [
+      ['the-cars-lets-go'],
+      ['the-buggles-video-killed-the-radio-star'],
+      ['japan-gentlemen-take-polaroids'],
+      ['kate-bush-never-for-ever'],
+      ['gary-numan-telekon'],
+      ['phil-collins-in-the-air-tonight'],
+      ['john-carpenter-escape-from-new-york'],
+      ['japan-tin-drum-ghosts'],
+      ['talking-heads-burning-down-the-house'],
+      ['ryuichi-sakamoto-merry-christmas-mr-lawrence'],
+      ['talking-heads-stop-making-sense'],
+      ['radiohead-everything-in-its-right-place'],
+    ],
   };
   const records = (list: HeardEntry[]): [string, string?][] =>
     list.map((e) => (e.sound === undefined ? [e.song ?? ''] : [e.song ?? '', e.sound]));

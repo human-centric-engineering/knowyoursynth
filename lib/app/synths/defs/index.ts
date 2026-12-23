@@ -81,6 +81,7 @@ import crave from '@/lib/app/synths/defs/crave';
 import darkEnergy1 from '@/lib/app/synths/defs/dark-energy';
 import darkEnergy2 from '@/lib/app/synths/defs/dark-energy-ii';
 import darkEnergy3 from '@/lib/app/synths/defs/dark-energy-iii';
+import prophet5 from '@/lib/app/synths/defs/prophet-5';
 
 /** A definition as the app holds it: always versioned. */
 export type AppSynthDef = SynthDef & { version: number };
@@ -155,6 +156,7 @@ export const SYNTH_DEFS: readonly AppSynthDef[] = [
   darkEnergy1,
   darkEnergy2,
   darkEnergy3,
+  prophet5,
 ];
 
 const byId = new Map(SYNTH_DEFS.map((d) => [d.id, d]));
