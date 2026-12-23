@@ -652,9 +652,11 @@ an earlier visit does not bring its walkthroughs back.
   for another synth or definition version, or that names something the synth does not have, is dropped.
 - **What lights** (`guideLight`). Controls and jacks are ringed; a cable is ringed at both ends and lit along its
   length; sections are lit with the rest dimmed, as the tour's are, along with the sections the stop's other controls
-  sit in. A control on a menu page that is not showing (most of the DeepMind's) lights its section instead. A cable
+  sit in. A matrix point's amount (the MicroFreak's) is ringed
+  with its point shown as picked, one point at a time. A control on a menu page that is not showing (most of the DeepMind's) lights its section instead. A cable
   taken out since still has its two jacks ringed.
-- **Names can be pressed**, and open in the Inspector. Below `lg` the Inspector's sheet takes the tutor's place, and
+- **Names can be pressed**, and open in the Inspector. From `lg` up the card docks on the
+  left while the tutor is open, whatever side it is kept on. Below `lg` the Inspector's sheet takes the tutor's place, and
   the walkthrough is at the same stop when the tutor is opened again.
 
 **Who owns the light.** The lesson, tour, search and panel Undo write `highlightStore` and `findStore`. The walkthrough
@@ -665,8 +667,10 @@ are the walkthrough's light while there is one and those two stores otherwise. S
 - Closing it shows whatever the others have lit by then. There is nothing to save or put back. Rejected: saving
   `highlightStore` and restoring it, as `use-panel-history.ts` does. An Undo running as the walkthrough closed would
   have saved the walkthrough's light and put it back for good.
-- **The latest thing the learner asks for has the panel.** A lesson step, a lesson step's moves, a find, a section of
-  the tour, or Explain sections closes the walkthrough. The page counts these in `pointed`.
+- **The latest thing the learner asks for has the panel.** A lesson step, a lesson step's moves, a find, the tour or a
+  stop of it, or Explain sections coming on closes the walkthrough. The page counts the asking in `pointed`, not a
+  change in what is shown, so asking for the step or the find already there closes it too. The tour's own sections in
+  `findStore` are not counted: it puts them back by itself when the panel is pressed.
 - Putting the tutor away puts the light out, and opening it again lights the same stop.
 
 Code that lights the panel writes to `highlightStore` or `findStore`; code that draws it reads `litStore` or

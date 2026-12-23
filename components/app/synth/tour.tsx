@@ -11,7 +11,7 @@
  * handed the catalogue's "Unusual on…" notes (D13) rather than reading them off the definition.
  */
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { buildTour } from '@/lib/app/synths/lib/tour';
 import type { TourNote, TourStop } from '@/lib/app/synths/lib/tour';
 import { jackName } from '@/lib/app/synths/lib/explain';
@@ -227,14 +227,24 @@ export interface TourProps {
   notes: UnusualNotes;
   /** The synth has a routing: its last stop names Live signal and Signal diagram, which only such a synth has. */
   routed: boolean;
+  /** A stop has been gone to, the one showing included. */
+  onStop?: () => void;
   onClose: () => void;
 }
 
-export function Tour({ def, notes, routed, onClose }: TourProps) {
+export function Tour({ def, notes, routed, onStop, onClose }: TourProps) {
   const stops = useMemo(() => buildTour(def, notes), [def, notes]);
   const [i, setI] = useState(0);
   const bodyRef = useRef<HTMLDivElement>(null);
   const stop = stops[Math.min(i, stops.length - 1)];
+  const last = i >= stops.length - 1;
+  const go = useCallback(
+    (k: number) => {
+      setI(k);
+      onStop?.();
+    },
+    [onStop]
+  );
   const mod = moduleOf(stop.module);
 
   // Light up what this stop is about. A stop with no place on the panel (the opening and closing ones) clears the
@@ -277,16 +287,15 @@ export function Tour({ def, notes, routed, onClose }: TourProps) {
       )
         return;
       if (e.key === 'Escape') onClose();
-      else if (e.key === 'ArrowRight') setI((k) => Math.min(stops.length - 1, k + 1));
-      else if (e.key === 'ArrowLeft') setI((k) => Math.max(0, k - 1));
+      else if (e.key === 'ArrowRight') go(last ? i : i + 1);
+      else if (e.key === 'ArrowLeft') go(Math.max(0, i - 1));
       else return;
       e.preventDefault();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [stops.length, onClose]);
+  }, [i, last, go, onClose]);
 
-  const last = i === stops.length - 1;
   const primary =
     'rounded-md bg-(--kys-accent) px-3 py-1.5 text-sm font-semibold text-(--kys-accent-ink)';
   return (
@@ -330,7 +339,7 @@ export function Tour({ def, notes, routed, onClose }: TourProps) {
         >
           <button
             type="button"
-            onClick={() => setI(i - 1)}
+            onClick={() => go(i - 1)}
             disabled={i === 0}
             className="rounded-md border border-(--kys-line) px-3 py-1.5 text-sm text-(--kys-muted) enabled:hover:text-(--kys-text) disabled:opacity-40"
           >
@@ -341,7 +350,7 @@ export function Tour({ def, notes, routed, onClose }: TourProps) {
               <li key={k} className="shrink-0">
                 <button
                   type="button"
-                  onClick={() => setI(k)}
+                  onClick={() => go(k)}
                   aria-current={k === i ? 'step' : undefined}
                   title={s.title}
                   aria-label={`Stop ${k + 1}: ${s.title}`}
@@ -356,7 +365,7 @@ export function Tour({ def, notes, routed, onClose }: TourProps) {
               Finish
             </button>
           ) : (
-            <button type="button" onClick={() => setI(i + 1)} className={primary}>
+            <button type="button" onClick={() => go(i + 1)} className={primary}>
               Next
             </button>
           )}

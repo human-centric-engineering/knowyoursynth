@@ -20,6 +20,7 @@ import {
   guideStore,
   highlightStore,
   litStore,
+  moveStore,
   spotStore,
 } from '@/components/app/synth/stores';
 import { PHONE_PLAYER_QUERY, SMALL_QUERY } from '@/components/app/synth/rotate-prompt';
@@ -230,7 +231,10 @@ describe('a walkthrough', () => {
 
     expect(within(card()).getByText('Where the sound starts.')).toBeTruthy();
     expect(spotStore.get()).toEqual({ kind: 'areas', ids: ['oscbank'] });
-    expect(within(card()).getByRole('button', { name: 'Back' })).toBeDisabled();
+    const atFirst = within(card()).getByRole('button', { name: 'Back' });
+    expect(atFirst).toHaveAttribute('aria-disabled', 'true');
+    fireEvent.click(atFirst);
+    expect(within(card()).getByText('1 / 3')).toBeTruthy();
 
     press('Next');
     expect(within(card()).getByText('2 / 3')).toBeTruthy();
@@ -244,6 +248,13 @@ describe('a walkthrough', () => {
 
     press('Back');
     expect(litStore.get()).toEqual(['filter.cutoff']);
+
+    // Back on the first stop, the button pressed keeps the keyboard's focus: `disabled` would drop it.
+    const back = within(card()).getByRole('button', { name: 'Back' });
+    back.focus();
+    fireEvent.click(back);
+    expect(back).not.toBeDisabled();
+    expect(document.activeElement).toBe(back);
 
     press('Close');
     expect(noCard()).toBeNull();
@@ -290,6 +301,31 @@ describe('a walkthrough', () => {
       'true'
     );
     expect(litStore.get()).toEqual(['filter.cutoff']);
+  });
+
+  it('opens the Inspector on the left, clear of the tutor, without changing the side the visitor keeps it on', async () => {
+    page();
+    await ask();
+    press('Next');
+    press('CUTOFF FREQUENCY');
+    const inspector = screen.getByTestId('lesson-card');
+    expect(inspector).toHaveAttribute('data-side', 'left');
+    // There is nowhere else to send it, so the button that moves it does nothing.
+    fireEvent.click(within(inspector).getByRole('button', { name: 'Move the card to the left' }));
+    expect(inspector).toHaveAttribute('data-side', 'left');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Close the Tutor drawer' }));
+    expect(inspector).toHaveAttribute('data-side', 'right');
+  });
+
+  it('starting again on the first stop lights it afresh', async () => {
+    page();
+    await ask();
+    const before = guideStore.get();
+    press('Start again', tutor());
+    expect(guideStore.get()).not.toBe(before);
+    expect(guideStore.get()?.key).not.toBe(before?.key);
+    expect(guideStore.get()?.spot).toEqual(before?.spot);
   });
 
   it('goes out while the tutor is put away, and comes back at the same stop', async () => {
@@ -368,6 +404,97 @@ describe('who has the light', () => {
   });
 });
 
+describe('asking for what is already there also takes the light', () => {
+  const chapters = () => screen.getByRole('list', { name: 'Lesson steps' });
+  const chapter = (name: RegExp) =>
+    fireEvent.click(within(chapters()).getByRole('button', { name }));
+  const showAgain = () => {
+    press('Show on the panel', tutor());
+    expect(card()).toBeTruthy();
+  };
+
+  it('the lesson step it is on', async () => {
+    page();
+    chapter(/Open it/);
+    await ask();
+    expect(card()).toBeTruthy();
+    chapter(/Open it/);
+    expect(noCard()).toBeNull();
+  });
+
+  it('the same find again', async () => {
+    page();
+    await ask();
+    act(() => findStore.set({ kind: 'control', id: 'osc1.wave' }));
+    showAgain();
+    act(() => findStore.set({ kind: 'control', id: 'osc1.wave' }));
+    expect(noCard()).toBeNull();
+  });
+
+  it('each stop of a tour already open, one with no section of its own too', async () => {
+    page();
+    fireEvent.click(screen.getByRole('button', { name: 'Orientation tour' }));
+    const tour = screen.getByRole('dialog', { name: 'Orientation tour of the Model D' });
+    await ask();
+    expect(card()).toBeTruthy();
+    // From the opening stop to the closing one, neither of which has a section to light.
+    const stops = within(tour).getAllByRole('button', { name: /^Stop \d+/ });
+    fireEvent.click(stops[stops.length - 1]);
+    expect(findStore.get()).toBeNull();
+    expect(noCard()).toBeNull();
+    fireEvent.click(stops[0]);
+    showAgain();
+    fireEvent.keyDown(window, { key: 'ArrowRight' });
+    expect(noCard()).toBeNull();
+  });
+
+  it("a control chosen on a block's card in the signal diagram", async () => {
+    page();
+    await ask();
+    press('Next');
+    fireEvent.click(screen.getByRole('button', { name: 'Signal diagram' }));
+    const diagram = screen.getByRole('group', { name: 'Model D signal routing' });
+    fireEvent.click(within(diagram).getByRole('button', { name: /^Filter/i }));
+    fireEvent.click(screen.getAllByTitle('Show it on the panel')[0]);
+    expect(findStore.get()).toMatchObject({ kind: 'control' });
+    expect(noCard()).toBeNull();
+    expect(litStore.get()).toEqual([]);
+  });
+
+  it('Explain sections coming on, but not going off', async () => {
+    page();
+    await ask();
+    const sections = screen.getByRole('button', { name: 'Explain sections' });
+    fireEvent.click(sections);
+    expect(noCard()).toBeNull();
+    showAgain();
+    fireEvent.click(sections);
+    expect(card()).toBeTruthy();
+  });
+
+  it("a lesson step's moves being made", async () => {
+    page();
+    await ask();
+    act(() => moveStore.set({ id: 'filter.cutoff', ids: ['filter.cutoff'] }));
+    expect(noCard()).toBeNull();
+    act(() => moveStore.set(null));
+  });
+
+  it('but not a press on the panel, which the tour answers by lighting its stop again', async () => {
+    page();
+    fireEvent.click(screen.getByRole('button', { name: 'Orientation tour' }));
+    const tour = screen.getByRole('dialog', { name: 'Orientation tour of the Model D' });
+    const stops = within(tour).getAllByRole('button', { name: /^Stop \d+/ });
+    fireEvent.click(stops[stops.length - 2]);
+    const its = findStore.get();
+    expect(its).toMatchObject({ kind: 'areas' });
+    await ask();
+    act(() => findStore.set(null));
+    expect(findStore.get()).toEqual(its);
+    expect(card()).toBeTruthy();
+  });
+});
+
 describe('where the tutor covers the panel', () => {
   const settle = () => act(() => new Promise((r) => setTimeout(r, 40)));
 
@@ -423,6 +550,33 @@ describe('where the tutor covers the panel', () => {
     await waitFor(() => expect(sheet()).toHaveAttribute('data-kys-sheet', 'modal'));
     expect(within(tutor()).getByText('Here it is.')).toBeTruthy();
     expect(litStore.get()).toEqual([]);
+  });
+
+  it('below lg, comes back to the answer it is from when it closes or the sheet is made taller', async () => {
+    matching(SMALL_QUERY, '(pointer: coarse)');
+    page();
+    const bar = screen.getByRole('navigation', { name: 'Beside the panel' });
+    fireEvent.click(within(bar).getByRole('button', { name: 'Tutor' }));
+    await ask();
+    await settle();
+    // The conversation shows 400 px, and the answer's button is 600 px below its top.
+    const box = within(tutor()).getByRole('log', { hidden: true });
+    box.getBoundingClientRect = () => new DOMRect(0, 100, 300, 400);
+    const button = document.querySelector('[id^="kys-walkthrough-"]');
+    if (!button) throw new Error('no button to open the walkthrough again');
+    button.getBoundingClientRect = () => new DOMRect(0, 700 - box.scrollTop, 100, 30);
+
+    box.scrollTop = 0;
+    fireEvent.click(screen.getByRole('button', { name: 'Make Tutor taller' }));
+    await settle();
+    expect(box.scrollTop).toBe(230);
+
+    // Moving to the other sheet puts it back at the top, as a browser does.
+    press('Close');
+    box.scrollTop = 0;
+    await settle();
+    expect(box.scrollTop).toBe(230);
+    expect(document.activeElement).toBe(button);
   });
 
   it('on a phone, puts the full panel in place of the phone player only while it is open', async () => {

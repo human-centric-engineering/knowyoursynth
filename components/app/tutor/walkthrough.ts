@@ -9,6 +9,7 @@ import type { Focus, GuideLight } from '@/components/app/synth/stores';
 import { areaMap, areaOf } from '@/lib/app/synths/lib/areas';
 import { jackName } from '@/lib/app/synths/lib/explain';
 import { controlMap, displayName, isShown, jackMap } from '@/lib/app/synths/lib/patch';
+import { pointToShow, withPick } from '@/lib/app/synths/lib/matrix-points';
 import type { ControlValues, SynthDef } from '@/lib/app/synths/contract';
 import {
   MAX_STOPS,
@@ -54,14 +55,19 @@ export function readWalkthrough(def: SynthDef, slug: string, result: unknown): W
   return known ? parsed.data.data : null;
 }
 
-/** The stop's controls that are not on the panel now: a menu page or a slot that is not showing. */
+/**
+ * The stop's controls that lighting them would not show: on a menu page or a slot that is not showing. A matrix point's
+ * amount is not one, since the page shows the point as picked when it is lit (`pointToShow`); it can do that for one
+ * point at a time, so a second one is.
+ */
 export const hiddenControls = (
   def: SynthDef,
   stop: WalkthroughStop,
   values: ControlValues
 ): string[] => {
   const cm = controlMap(def);
-  return stop.controls.filter((id) => cm[id] && !isShown(cm[id], values));
+  const drawn = withPick(values, pointToShow(def.controls, stop.controls, values));
+  return stop.controls.filter((id) => cm[id] && !isShown(cm[id], drawn));
 };
 
 /**

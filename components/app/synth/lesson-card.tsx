@@ -158,6 +158,8 @@ export interface LessonCardProps {
   onClose: () => void;
   /** Which side of the panel the card floats on. */
   side: 'left' | 'right';
+  /** The tutor's drawer is over the right of the panel, and over a card docked there: the card docks on the left meanwhile. */
+  rightTaken?: boolean;
   onSide: () => void;
   /** The inspector, kept by the page so it keeps its state while the card shows the lesson. */
   inspector: ReactNode;
@@ -184,6 +186,7 @@ export function LessonCard({
   section,
   onClose,
   side,
+  rightTaken = false,
   onSide,
   inspector,
   effects,
@@ -342,7 +345,7 @@ export function LessonCard({
   // looked at (`data-inspect-target`, drawn by `InspectTargetLayer`) is under it, it crosses to the other side, if it
   // would be over less of it there. Otherwise it stays where it is, rather than following the pointer about. Measured
   // once the subject has stayed the same a moment, and not while the pointer is on the card (t-369).
-  const inspecting = section === 'inspector' && !pinned && pos == null;
+  const inspecting = section === 'inspector' && !pinned && pos == null && !rightTaken;
   // Not a cable being dragged: the jack it is over changes as it goes, and the card would cross over where it is headed.
   const subject = useStore(focusStore, (f) =>
     f && !(f.kind === 'cable' && f.prospect) ? `${f.kind}:${f.id}` : ''
@@ -383,10 +386,14 @@ export function LessonCard({
       window.removeEventListener('scroll', onScroll, true);
     };
   }, [inspecting, subject]);
-  const shownSide = inspecting && away ? (side === 'right' ? 'left' : 'right') : side;
+  const ownSide = inspecting && away ? (side === 'right' ? 'left' : 'right') : side;
+  const shownSide = rightTaken ? 'left' : ownSide;
 
   // Where ⇆ sends the card: beside the sections, the side away from them; docked, the other side.
-  const dockTo = besideX != null && beside ? beside.dock : shownSide === 'right' ? 'left' : 'right';
+  const sideTo = besideX != null && beside ? beside.dock : shownSide === 'right' ? 'left' : 'right';
+  const dockTo = rightTaken ? 'left' : sideTo;
+  // Docked on the left with the right taken, there is nowhere to send it.
+  const stuck = rightTaken && pos == null && besideX == null;
 
   // Closed from inside (Escape or ×), focus goes back to what opened the card rather than dropping to the page. The
   // opener is whatever focus last came into the card from, so a section switched from the bar is the one returned to.
@@ -857,11 +864,18 @@ export function LessonCard({
             type="button"
             className="kys-pbtn"
             aria-label={`Move the card to the ${dockTo}`}
-            title={`Move the card to the ${dockTo} of the panel`}
+            aria-disabled={stuck}
+            title={
+              stuck
+                ? 'The tutor is over the right of the panel'
+                : `Move the card to the ${dockTo} of the panel`
+            }
             onClick={() => {
+              if (stuck) return;
               setPos(null);
               setPinned(true);
-              if (dockTo !== side) onSide();
+              // The side kept for later is the visitor's own: with the right taken, left is not their choice.
+              if (!rightTaken && dockTo !== side) onSide();
             }}
           >
             <ArrowLeftRight size={16} aria-hidden="true" />

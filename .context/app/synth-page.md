@@ -529,7 +529,8 @@ icons` (the toggles' icons and LEDs without their words, which stay in their too
   does not block the panel, since it tells you to turn the knobs under it. It can be dragged by its
   header anywhere on the screen, and once moved it floats over the dock and the tutor's drawer (t-202); its grip at the
   bottom right sizes it, by pointer or the arrow keys, down to 280×180, the size kept when ⇆ docks it again (t-203).
-  ⇆ docks it on the other side (`kys.cardSide`). On a step that moves something, the panel sections its controls and
+  ⇆ docks it on the other side (`kys.cardSide`). While the tutor's drawer is open it docks on the left, with
+  the kept side unchanged, since the drawer covers a card on the right. On a step that moves something, the panel sections its controls and
   jacks are in are lit (`lessonAreaStore`, drawn by `LessonAreaLayer`) and the card stands beside them, on the side
   with more room, at its docked height, or at the far edge when it fits on neither side; only the pieces in the card's
   own height count, since a modular or compact layout splits a section across rows (t-297 on the Model D, every synth

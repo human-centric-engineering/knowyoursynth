@@ -150,12 +150,14 @@ function SignedInTutor({
   });
   const open = chat.walkthrough;
   const only = compact && !!open;
+  const openId = open?.messageId;
   // Closed, the walkthrough's own buttons are gone: the focus goes to the one that opens it again.
   const closeWalkthrough = () => {
-    const id = open && walkthroughButtonId(open.messageId);
     chat.closeWalkthrough();
-    if (id)
-      requestAnimationFrame(() => document.getElementById(id)?.focus({ preventScroll: true }));
+    if (openId)
+      requestAnimationFrame(() =>
+        document.getElementById(walkthroughButtonId(openId))?.focus({ preventScroll: true })
+      );
   };
   const [draft, setDraft] = useState('');
   const input = useRef<HTMLTextAreaElement>(null);
@@ -188,6 +190,25 @@ function SignedInTutor({
     last?.sources,
     last?.error,
   ]);
+
+  // Below `lg` the tutor moves between two sheets as a walkthrough opens and closes, which puts the conversation back at
+  // its top. When it shows again, pulled taller or with the walkthrough closed, it is at the answer that came with it.
+  // Only the conversation is scrolled, not the sheet or the page around it.
+  const lastOpen = useRef<string | undefined>(undefined);
+  useEffect(() => {
+    const id = openId ?? lastOpen.current;
+    lastOpen.current = openId;
+    if (!id || only) return undefined;
+    const t = requestAnimationFrame(() => {
+      const el = log.current;
+      const at = document.getElementById(walkthroughButtonId(id))?.getBoundingClientRect();
+      if (!el || !at) return;
+      const box = el.getBoundingClientRect();
+      if (at.top < box.top) el.scrollTop += at.top - box.top;
+      else if (at.bottom > box.bottom) el.scrollTop += at.bottom - box.bottom;
+    });
+    return () => cancelAnimationFrame(t);
+  }, [openId, only]);
 
   const submit = () => {
     if (!draft.trim() || chat.busy || closed) return;

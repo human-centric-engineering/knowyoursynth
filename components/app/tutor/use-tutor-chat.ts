@@ -89,6 +89,8 @@ export interface TutorHost {
 export interface OpenWalkthrough {
   messageId: string;
   at: number;
+  /** Which opening this is: opened again, even at the stop it is on, it lights and scrolls afresh. */
+  opened: number;
   walkthrough: Walkthrough;
 }
 
@@ -348,7 +350,12 @@ export function useTutorChat(host: TutorHost): TutorChat {
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState<string | null>(null);
   const [allowance, setAllowance] = useState<TutorAllowanceView | null>(null);
-  const [walk, setWalk] = useState<{ messageId: string; at: number } | null>(null);
+  const [walk, setWalk] = useState<Omit<OpenWalkthrough, 'walkthrough'> | null>(null);
+  const openings = useRef(0);
+  const openAt = useCallback((messageId: string) => {
+    openings.current += 1;
+    setWalk({ messageId, at: 0, opened: openings.current });
+  }, []);
   const conversationId = useRef<string | undefined>(undefined);
   const abort = useRef<AbortController | null>(null);
   /** Each design chip's Undo, by message: a function, so kept out of state. */
@@ -469,7 +476,7 @@ export function useTutorChat(host: TutorHost): TutorChat {
       const walkthrough = shown[shown.length - 1];
       if (walkthrough) {
         patch(turn.assistantId, (m) => ({ ...m, walkthrough }));
-        if (live.current) setWalk({ messageId: turn.assistantId, at: 0 });
+        if (live.current) openAt(turn.assistantId);
       }
       for (const r of results) {
         const design = readDesign(def, r.capabilitySlug, r.result);
@@ -488,7 +495,7 @@ export function useTutorChat(host: TutorHost): TutorChat {
         }));
       }
     },
-    [patch]
+    [patch, openAt]
   );
 
   /** One request for one turn. Resolves how it ended, so a dead conversation can be replaced once. */
@@ -750,9 +757,12 @@ export function useTutorChat(host: TutorHost): TutorChat {
   const open: OpenWalkthrough | null =
     walk && walked && isFor(host.def, walked) ? { ...walk, walkthrough: walked } : null;
   const stops = open?.walkthrough.stops.length ?? 0;
-  const openWalkthrough = useCallback((m: TutorMessage) => {
-    if (m.walkthrough) setWalk({ messageId: m.id, at: 0 });
-  }, []);
+  const openWalkthrough = useCallback(
+    (m: TutorMessage) => {
+      if (m.walkthrough) openAt(m.id);
+    },
+    [openAt]
+  );
   const goToStop = useCallback(
     (at: number) => {
       if (at >= 0 && at < stops) setWalk((w) => w && { ...w, at });

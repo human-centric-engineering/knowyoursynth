@@ -17,7 +17,7 @@ import { guideLight, hiddenControls, stopItems } from '@/components/app/tutor/wa
 import type { ControlValues, SynthDef } from '@/lib/app/synths/contract';
 
 const quietBtn =
-  'rounded-md border border-(--kys-line) px-3 py-1.5 text-[13px] text-(--kys-muted) enabled:hover:text-(--kys-text) disabled:opacity-40';
+  'rounded-md border border-(--kys-line) px-3 py-1.5 text-[13px] text-(--kys-muted) hover:text-(--kys-text)';
 
 export function WalkthroughCard({
   def,
@@ -42,16 +42,17 @@ export function WalkthroughCard({
   /** Open this in the Inspector. */
   onInspect: (focus: Focus) => void;
 }) {
-  const { at, messageId } = open;
+  const { at, messageId, opened } = open;
   const { stops } = open.walkthrough;
   const stop = stops[at];
+  const first = at === 0;
   const last = at === stops.length - 1;
 
   // Joined, so turning a knob does not light the stop again.
   const hidden = hiddenControls(def, stop, values).join('|');
   const light = useMemo(
-    () => guideLight(def, stop, hidden ? hidden.split('|') : [], `${messageId}:${at}`),
-    [def, stop, hidden, messageId, at]
+    () => guideLight(def, stop, hidden ? hidden.split('|') : [], `${messageId}:${opened}:${at}`),
+    [def, stop, hidden, messageId, opened, at]
   );
   useEffect(() => {
     if (lit) guideStore.set(light);
@@ -96,15 +97,15 @@ export function WalkthroughCard({
       <div className="flex items-center gap-2">
         {stops.length > 1 && (
           <>
+            {/* Neither is ever `disabled`: that would drop the keyboard's focus on reaching the first or last stop. */}
             <button
               type="button"
               onClick={() => onGo(at - 1)}
-              disabled={at === 0}
-              className={quietBtn}
+              aria-disabled={first}
+              className={`${quietBtn} ${first ? 'opacity-40' : ''}`}
             >
               Back
             </button>
-            {/* Kept enabled at the last stop, where it says so: a button disabled under a keyboard drops the focus. */}
             <button
               type="button"
               onClick={() => onGo(at + 1)}

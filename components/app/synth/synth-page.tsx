@@ -248,6 +248,7 @@ import {
   guideStore,
   highlightStore,
   litStore,
+  spotStore,
   mapStore,
   meterStore,
   moveStore,
@@ -734,7 +735,7 @@ function Synth({
   // the MicroFreak's Matrix encoder (`pointToShow`). Only the drawing changes: the sound's own pick, the history and the
   // save are left alone. It is worked out when what is pointed at changes, not each time the same ids are lit again, and
   // it gives way as soon as the visitor picks a point themselves.
-  const findPointKey = useStore(findStore, (f) => (f && f.kind === 'control' ? f.id : ''));
+  const findPointKey = useStore(spotStore, (f) => (f && f.kind === 'control' ? f.id : ''));
   const pointLitKey = useStore(litStore, (ids) => ids.join('|'));
   const [pointing, setPointing] = useState<{
     key: string;
@@ -983,18 +984,28 @@ function Synth({
   // and they come from stored settings that can land after the view is open.
   const finding = useStore(findStore, findKey);
   const inspecting = card === 'inspector' || sheet === 'inspector';
-  const pointingElsewhere = [finding, step, tourOn, areasOn];
   const guideKey = guide?.key ?? null;
-  const panelWork = [...pointingElsewhere, inspecting, guideKey];
-  // Each of the first four begun also closes the tutor's walkthrough: the latest thing asked for has the panel.
+  const panelWork = [finding, step, tourOn, areasOn, inspecting, guideKey];
+  // Each time the visitor asks for something else on the panel, which closes the tutor's walkthrough: a find, a lesson
+  // step, the tour or a stop of it, Explain sections. The asking is counted, not what is shown changing, so asking for
+  // the same thing again counts too. A find of several sections is the tour's own light, which it puts back by itself
+  // when the panel is pressed, so the tour is counted by its moves instead.
   const [pointed, setPointed] = useState(0);
+  const pointElsewhere = useCallback(() => setPointed((n) => n + 1), []);
+  useEffect(
+    () =>
+      findStore.subscribe(() => {
+        const f = findStore.get();
+        if (f && f.kind !== 'areas') pointElsewhere();
+      }),
+    [pointElsewhere]
+  );
   const [seenWork, setSeenWork] = useState(panelWork);
   if (panelWork.some((v, i) => v !== seenWork[i])) {
     setSeenWork(panelWork);
     const began = (v: (typeof panelWork)[number], i: number) =>
       v !== seenWork[i] && v !== false && v !== null;
     if (routingOn && panelWork.some(began)) setRoutingOn(false);
-    if (pointingElsewhere.some(began)) setPointed((n) => n + 1);
     // A sheet pulled up to its full height covers the panel: each stop brings it back to half.
     if (guideKey !== null && guideKey !== seenWork[seenWork.length - 1]) setDockSnap('half');
   }
@@ -2862,6 +2873,7 @@ function Synth({
   }, [stopRiff]);
   const setStep = (k: number | null, how?: StepHow) => {
     setLitFor(synthId);
+    if (k != null) pointElsewhere();
     // A full-height Lesson sheet would cover the step's controls: it drops to half, and they scroll into view above it.
     if (small && sheet === 'lesson') setDockSnap('half');
     // The step before this one, to show its moves from: none before a lesson's first step without step 0.
@@ -3058,6 +3070,7 @@ function Synth({
   };
   const toggleHeat = () => setHeatOn(!heatOn);
   const toggleSections = () => {
+    if (!areasOn) pointElsewhere();
     setAreasOn(!areasOn);
     setTourOn(false);
     findStore.set(null);
@@ -3344,7 +3357,7 @@ function Synth({
       />
     </div>
   );
-  // A name in the tutor's walkthrough: the Inspector on it. From `lg` up it opens beside the tutor; below, its sheet takes
+  // A name in the tutor's walkthrough: the Inspector on it. From `lg` up it opens on the left, clear of the tutor; below, its sheet takes
   // the tutor's place, and the walkthrough is at the same stop when the tutor is opened again.
   const inspectFromTutor = (f: Focus) => {
     focusStore.set(f);
@@ -3810,6 +3823,7 @@ function Synth({
                                 on={tourOn}
                                 title={`A guided walk round the ${def.name}: what its words mean, then every section in the order the sound passes through it. It changes nothing on the panel.`}
                                 onClick={() => {
+                                  if (!tourOn) pointElsewhere();
                                   setTourOn(!tourOn);
                                   setAreasOn(false);
                                   findStore.set(null);
@@ -4288,6 +4302,7 @@ function Synth({
                     section={card}
                     onClose={closeCard}
                     side={cardSide}
+                    rightTaken={tutorOpen}
                     onSide={() => setCardSide(cardSide === 'right' ? 'left' : 'right')}
                     inspector={inspector}
                     effects={<FxRack fx={fx} onChange={changeRack} inCard />}
@@ -4319,6 +4334,7 @@ function Synth({
                     def={def}
                     notes={detail.notes.unusual}
                     routed={!!routing}
+                    onStop={pointElsewhere}
                     onClose={closeTour}
                   />
                 )}

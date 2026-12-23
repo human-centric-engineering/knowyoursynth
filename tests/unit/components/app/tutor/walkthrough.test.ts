@@ -13,6 +13,7 @@ import {
 } from '@/components/app/tutor/walkthrough';
 import { WalkthroughStopSchema } from '@/lib/app/tutor/walkthrough';
 import { areaOf } from '@/lib/app/synths/lib/areas';
+import { pointToShow } from '@/lib/app/synths/lib/matrix-points';
 import { controlMap, isShown, presetState } from '@/lib/app/synths/lib/patch';
 import { synth } from '@/tests/helpers/tutor';
 
@@ -83,6 +84,20 @@ describe('guideLight', () => {
       ids: [],
       spot: { kind: 'areas', ids: [areaOf(deepmind, away)?.id] },
     });
+  });
+
+  it("rings a matrix point's amount, which the page shows as picked, and lights the section of a second", () => {
+    const microfreak = synth('microfreak');
+    const { values } = presetState(microfreak);
+    const amounts = microfreak.controls.flatMap((c) =>
+      c.type === 'select' && c.matrix ? c.options.flatMap((o) => o.point ?? []) : []
+    );
+    const [a, b] = amounts.filter((id) => !isShown(controlMap(microfreak)[id], values));
+    const s = stop({ controls: [a, b] });
+    const hidden = hiddenControls(microfreak, s, values);
+    expect(hidden).toEqual([b]);
+    expect(guideLight(microfreak, s, hidden, 'k').ids).toEqual([a]);
+    expect(pointToShow(microfreak.controls, [a], values)).not.toBeNull();
   });
 
   it('lights a joystick by the axis that is drawn', () => {
