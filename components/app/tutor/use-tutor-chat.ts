@@ -6,7 +6,7 @@
  * proposal waits for the learner's Apply rather than landing as it arrives, and a designed sound opens as it arrives,
  * as the prototype's did.
  *
- * - **A turn** posts `{ synthId, panel, pattern, message, conversationId? }` to `POST /api/v1/tutor/stream` and reads Sunrise's
+ * - **A turn** posts `{ synthId, panel, pattern, page, message, conversationId? }` to `POST /api/v1/tutor/stream` and reads Sunrise's
  *   chat SSE through `parseChatStreamEvent`. `content` builds the reply and `status` shows under it.
  * - **The conversation resumes.** On opening, the panel reads the learner's latest tutor conversation on this synth
  *   (`GET /api/v1/tutor/conversation`) and carries it on, so a visit does not add one more against the admin's
@@ -24,6 +24,9 @@
  * - **A walkthrough shows as it arrives** (t-437): it only lights the panel. One is open at a time, held here as the
  *   message it came with and the stop it is at, so an earlier answer's can be opened again. Something else the learner
  *   points the panel at (a lesson step, a find, the tour) closes it.
+ * - **The page's own controls** (t-438): what a `use_page` result asks for is done as its frame arrives, once, and never
+ *   from a conversation read back. What replaces the patch, what needs the sound when it is off, and a view that would
+ *   cover the walkthrough this answer lit, wait under the answer as buttons instead.
  * - **A failure stays in the panel.** Every error ends the turn with a line in the transcript, and nothing else on the
  *   page waits on a turn.
  */
@@ -40,12 +43,15 @@ import {
   readDesign,
   readPatternProposal,
   readProposal,
+  remadeFrom,
   samePanel,
   type PatternProposal,
   type Proposal,
   type TutorDesign,
 } from '@/components/app/tutor/apply';
 import { moveStore } from '@/components/app/synth/stores';
+import { readPageActions } from '@/components/app/tutor/page-actions';
+import type { TutorPage } from '@/components/app/tutor/use-tutor-page';
 import { isFor, readWalkthrough, type Walkthrough } from '@/components/app/tutor/walkthrough';
 import { apiClient } from '@/lib/api/client';
 import { MAX_BPM, MIN_BPM, type Pattern } from '@/lib/app/sequencer/pattern';
@@ -57,6 +63,13 @@ import {
   TutorSourceSchema,
   type TutorSource,
 } from '@/lib/app/tutor/sources';
+import {
+  isReplace,
+  makesSound,
+  type PageAction,
+  type PageView,
+} from '@/lib/app/tutor/page-actions';
+import { PageStateSchema, type PageState } from '@/lib/app/tutor/page-state';
 import { logger } from '@/lib/logging';
 
 /** What the page lends the tutor: the panel as it is now, and the two ways the tutor may change it. */
@@ -83,6 +96,26 @@ export interface TutorHost {
   ) => { held: Pattern; undo: () => void } | null;
   /** Counts up each time the learner points the panel at something else, which closes the walkthrough. */
   pointed: number;
+  /** The page's views and controls, for `use_page`. */
+  page: TutorPage;
+}
+
+/** Page actions waiting under an answer for the learner's press, done together in order. */
+export interface PageAsk {
+  id: string;
+  /** The first of a `replace` replaces the patch; a `sound` turns the sound on first; a `view` covers the walkthrough. */
+  kind: 'replace' | 'sound' | 'view';
+  actions: PageAction[];
+  /** The lesson a step is of: another patch's lesson has other steps. */
+  lesson: string | null;
+  /** A `replace` that has been pressed: the panel it left, which is what makes Undo still mean it. */
+  applied: { after: PanelState } | null;
+}
+
+/** What an answer did with the page: a line for each thing done or not possible, then what waits. */
+export interface PageChip {
+  said: { text: string; ok: boolean; opened?: PageView }[];
+  asks: PageAsk[];
 }
 
 /** The walkthrough on the panel: whose answer it came with, and the stop it is at. */
@@ -135,6 +168,8 @@ export interface TutorMessage {
   proposal?: ProposalChip;
   pattern?: PatternChip;
   design?: DesignChip;
+  /** What this answer did with the page's views and controls, and what it offers to. */
+  page?: PageChip;
   /** What the tutor showed on the panel with this answer. */
   walkthrough?: Walkthrough;
   /** What the turn's searches found, in the order found. None means the answer is the tutor's own knowledge. */
@@ -284,6 +319,16 @@ function atTempo(p: PatternProposal, tempo: number | null): PatternProposal {
 let nextId = 0;
 const newId = () => `t${++nextId}`;
 
+const NO_PAGE: PageChip = { said: [], asks: [] };
+
+/** What the page is doing, or null when it is not what the route takes: the question then goes without it. */
+function pageState(page: TutorPage): PageState | null {
+  const parsed = PageStateSchema.safeParse(page.state());
+  if (parsed.success) return parsed.data;
+  logger.warn('Tutor page state left out', { issue: parsed.error.issues[0]?.path.join('.') });
+  return null;
+}
+
 /** What one turn keeps between frames. */
 interface Turn {
   assistantId: string;
@@ -292,6 +337,14 @@ interface Turn {
   pattern: Pattern | null;
   /** A design opened this turn: what one Undo calls to go back to before the first. */
   undo: (() => void) | null;
+  /** What the page was doing as the question was sent. */
+  page: PageState | null;
+  /** The lesson a `go_to_step` is of: the one open as the question was sent, or of a sound designed since. */
+  lesson: string | null;
+  /** The turn has lit a walkthrough, so what would cover it waits. */
+  lit: boolean;
+  /** The views the turn has opened that would cover one. */
+  opened: Set<PageView>;
 }
 
 /** How a turn's request ended, for the one resend on a new conversation. */
@@ -327,6 +380,13 @@ export interface TutorChat {
    */
   canUndoDesign: (m: TutorMessage) => boolean;
   undoDesign: (m: TutorMessage) => void;
+  /** Why what an ask offers is not possible now, or null when it is. */
+  askBlocked: (ask: PageAsk) => string | null;
+  /** Do what an answer's ask offers. */
+  pressAsk: (m: TutorMessage, ask: PageAsk) => void;
+  /** Whether a pressed ask's Undo still means it: the panel still shows what it put there. */
+  canUndoAsk: (ask: PageAsk) => boolean;
+  undoAsk: (m: TutorMessage, ask: PageAsk) => void;
   /** The walkthrough open now, if it is about the synth on the page. */
   walkthrough: OpenWalkthrough | null;
   /** Open an answer's walkthrough at its first stop. */
@@ -423,10 +483,12 @@ export function useTutorChat(host: TutorHost): TutorChat {
 
   // The panel pointed at something else: the walkthrough gives it up. A lesson step's moves being made light it too.
   const { pointed } = host;
-  const [seenPointed, setSeenPointed] = useState(pointed);
-  if (pointed !== seenPointed) {
-    setSeenPointed(pointed);
-    setWalk(null);
+  // One opened in the same render as the count moved came after it: this answer opened a view, then lit the panel.
+  const [seen, setSeen] = useState({ pointed, walk });
+  if (pointed !== seen.pointed || walk !== seen.walk) {
+    const closes = pointed !== seen.pointed && walk === seen.walk;
+    setSeen({ pointed, walk: closes ? null : walk });
+    if (closes) setWalk(null);
   }
   useEffect(
     () =>
@@ -436,9 +498,95 @@ export function useTutorChat(host: TutorHost): TutorChat {
     []
   );
 
+  const patchPage = useCallback(
+    (id: string, fn: (p: PageChip) => PageChip) =>
+      patch(id, (m) => ({ ...m, page: fn(m.page ?? NO_PAGE) })),
+    [patch]
+  );
+
+  /** Does actions now, in order, and says what was done and what was not possible. */
+  const runNow = useCallback(
+    (messageId: string, actions: readonly PageAction[], turn?: Turn) => {
+      if (!live.current) return;
+      const said: PageChip['said'] = [];
+      for (const a of actions) {
+        // Never here: what replaces the patch goes through `page.replace`, from a press.
+        if (isReplace(a)) continue;
+        const { page, pattern: was } = hostRef.current;
+        const no = page.blocked(a);
+        if (no) {
+          said.push({ text: no, ok: false });
+          continue;
+        }
+        const { said: text, pattern } = page.run(a, { lit: turn?.lit });
+        const over = a.action === 'open' && page.covers(a.view) ? a.view : null;
+        if (over) turn?.opened.add(over);
+        if (a.action === 'close') turn?.opened.delete(a.view);
+        said.push({ text, ok: true, ...(over ? { opened: over } : {}) });
+        // The tutor's own tempo is not the learner changing the pattern under what the same answer proposes for it.
+        if (pattern && turn?.pattern && holds(was, turn.pattern)) {
+          turn.pattern = pattern;
+          patch(messageId, (m) =>
+            m.pattern && !m.pattern.applied
+              ? {
+                  ...m,
+                  pattern: {
+                    ...m.pattern,
+                    basis: pattern,
+                    change:
+                      m.pattern.change.edit.start === 'open'
+                        ? remadeFrom(m.pattern.change, pattern)
+                        : m.pattern.change,
+                  },
+                }
+              : m
+          );
+        }
+      }
+      patchPage(messageId, (p) => ({ ...p, said: [...p.said, ...said] }));
+    },
+    [patch, patchPage]
+  );
+
+  /** One call's actions as they arrive: done now, but for what waits for a press. */
+  const takePageActions = useCallback(
+    (turn: Turn, actions: readonly PageAction[]) => {
+      const { page } = hostRef.current;
+      const ask = (kind: PageAsk['kind'], of: readonly PageAction[]): PageAsk => ({
+        id: newId(),
+        kind,
+        actions: [...of],
+        lesson: turn.lesson,
+        applied: null,
+      });
+      const at = actions.findIndex(isReplace);
+      const now = at < 0 ? actions : actions.slice(0, at);
+      const sounds: PageAction[] = [];
+      const asks: PageAsk[] = [];
+      for (const a of now) {
+        if (makesSound(a) && !page.soundOn() && !page.blocked(a)) sounds.push(a);
+        else if (a.action === 'open' && turn.lit && page.covers(a.view) && !page.blocked(a))
+          asks.push(ask('view', [a]));
+        else runNow(turn.assistantId, [a], turn);
+      }
+      if (sounds.length) asks.push(ask('sound', sounds));
+      if (at >= 0) asks.push(ask('replace', actions.slice(at)));
+      if (!asks.length) return;
+      patchPage(turn.assistantId, (p) => ({
+        ...p,
+        // A later step's replaces an earlier one's, as a proposal's does; likewise what is to be played.
+        asks: [
+          ...p.asks.filter((x) => x.kind === 'view' || !asks.some((y) => y.kind === x.kind)),
+          ...asks,
+        ],
+      }));
+    },
+    [patchPage, runNow]
+  );
+
   /**
    * A frame's tool results: the step's proposals combine and replace the turn's; each design opens; the searches'
-   * sources add to the turn's; the last walkthrough opens at its first stop.
+   * sources add to the turn's; the last walkthrough opens at its first stop; page actions are done.
    */
   const takeResults = useCallback(
     (turn: Turn, results: { capabilitySlug: string; result: unknown }[]) => {
@@ -477,11 +625,31 @@ export function useTutorChat(host: TutorHost): TutorChat {
       if (walkthrough) {
         patch(turn.assistantId, (m) => ({ ...m, walkthrough }));
         if (live.current) openAt(turn.assistantId);
+        turn.lit = true;
+        // A view this answer opened already, over what it now lights, is put away and offered.
+        const over = [...turn.opened];
+        turn.opened.clear();
+        for (const view of over) hostRef.current.page.run({ action: 'close', view });
+        if (over.length)
+          patchPage(turn.assistantId, (p) => ({
+            said: p.said.filter((x) => !x.opened || !over.includes(x.opened)),
+            asks: [
+              ...p.asks,
+              ...over.map((view): PageAsk => ({
+                id: `${turn.assistantId}-${view}`,
+                kind: 'view',
+                actions: [{ action: 'open', view }],
+                lesson: null,
+                applied: null,
+              })),
+            ],
+          }));
       }
       for (const r of results) {
         const design = readDesign(def, r.capabilitySlug, r.result);
         if (!design) continue;
         const undo = hostRef.current.openDesign(design);
+        turn.lesson = design.preset.id;
         // One Undo goes back to before the turn's first design.
         if (!turn.undo) {
           turn.undo = undo;
@@ -494,8 +662,12 @@ export function useTutorChat(host: TutorHost): TutorChat {
           design: { design, count: (m.design?.count ?? 0) + 1, after, undone: false },
         }));
       }
+      for (const r of results) {
+        const actions = readPageActions(def, r.capabilitySlug, r.result);
+        if (actions && live.current) takePageActions(turn, actions);
+      }
     },
-    [patch, openAt]
+    [patch, patchPage, openAt, takePageActions]
   );
 
   /** One request for one turn. Resolves how it ended, so a dead conversation can be replaced once. */
@@ -515,6 +687,7 @@ export function useTutorChat(host: TutorHost): TutorChat {
           synthId,
           panel: panelInput(turn.basis),
           ...(turn.pattern ? { pattern: turn.pattern } : {}),
+          ...(turn.page ? { page: turn.page } : {}),
           message,
           ...(conversationId.current ? { conversationId: conversationId.current } : {}),
         }),
@@ -607,6 +780,10 @@ export function useTutorChat(host: TutorHost): TutorChat {
         basis: host.panel,
         pattern: host.pattern,
         undo: null,
+        page: pageState(host.page),
+        lesson: host.page.lessonId,
+        lit: false,
+        opened: new Set(),
       };
       setBusy(true);
       setStatus(null);
@@ -620,7 +797,7 @@ export function useTutorChat(host: TutorHost): TutorChat {
       try {
         if ((await request(turn, message, controller)) === 'new-conversation') {
           conversationId.current = undefined;
-          patch(turn.assistantId, (m) => ({ ...m, text: '', sources: undefined }));
+          patch(turn.assistantId, (m) => ({ ...m, text: '', sources: undefined, page: undefined }));
           setMessages((prev) => {
             const at = prev.findIndex((m) => m.id === turn.assistantId);
             const note: TutorMessage = {
@@ -752,6 +929,83 @@ export function useTutorChat(host: TutorHost): TutorChat {
     [canUndoDesign, patch]
   );
 
+  const { page } = host;
+  const askBlocked = useCallback(
+    (ask: PageAsk): string | null => {
+      const [first] = ask.actions;
+      if (first?.action === 'go_to_step' || first?.action === 'finish_lesson') {
+        if (ask.lesson !== page.lessonId)
+          return 'Another patch is on the panel now, with a lesson of its own.';
+      }
+      return first ? page.blocked(first) : null;
+    },
+    [page]
+  );
+  /** A press is starting the sound: a second one meanwhile would play twice. */
+  const starting = useRef(false);
+  const pressAsk = useCallback(
+    (m: TutorMessage, ask: PageAsk) => {
+      if (ask.applied || askBlocked(ask)) return;
+      const { page: now } = hostRef.current;
+      const dropAsk = () =>
+        patchPage(m.id, (p) => ({ ...p, asks: p.asks.filter((x) => x.id !== ask.id) }));
+      const [first, ...rest] = ask.actions;
+      if (first && isReplace(first)) {
+        // A later step of the turn may still replace it.
+        if (m.answering) return;
+        const done = now.replace(first);
+        if (!done) return;
+        undos.current.set(ask.id, done.undo);
+        patchPage(m.id, (p) => ({
+          ...p,
+          asks: p.asks.map((x) => (x.id === ask.id ? { ...x, applied: { after: done.after } } : x)),
+        }));
+        if (!rest.length) return;
+        // The sound is started here, inside the press. The rest waits for the page to have rendered the patch: its riff
+        // takes the sequencer as it does, and would take back a tempo.
+        const started = rest.some(makesSound) ? now.startSound() : Promise.resolve(true);
+        void started.then((ok) =>
+          setTimeout(() => runNow(m.id, ok ? rest : rest.filter((a) => !makesSound(a))), 0)
+        );
+        return;
+      }
+      if (ask.kind === 'view') {
+        dropAsk();
+        runNow(m.id, ask.actions);
+        return;
+      }
+      // The button goes only once the sound is on, so one the browser refused can be pressed again.
+      if (starting.current) return;
+      starting.current = true;
+      void now
+        .startSound()
+        .then((ok) => {
+          if (!ok) return;
+          dropAsk();
+          runNow(m.id, ask.actions);
+        })
+        .finally(() => (starting.current = false));
+    },
+    [askBlocked, patchPage, runNow]
+  );
+  const canUndoAsk = useCallback(
+    (ask: PageAsk) =>
+      !!ask.applied && samePanel(host.panel, ask.applied.after) && undos.current.has(ask.id),
+    [host.panel]
+  );
+  const undoAsk = useCallback(
+    (m: TutorMessage, ask: PageAsk) => {
+      if (!canUndoAsk(ask)) return;
+      undos.current.get(ask.id)?.();
+      undos.current.delete(ask.id);
+      patchPage(m.id, (p) => ({
+        ...p,
+        asks: p.asks.map((x) => (x.id === ask.id ? { ...x, applied: null } : x)),
+      }));
+    },
+    [canUndoAsk, patchPage]
+  );
+
   // Read against the synth on the page each time, so one from another synth or definition version is never open.
   const walked = walk && messages.find((m) => m.id === walk.messageId)?.walkthrough;
   const open: OpenWalkthrough | null =
@@ -789,6 +1043,10 @@ export function useTutorChat(host: TutorHost): TutorChat {
     undoPattern,
     canUndoDesign,
     undoDesign,
+    askBlocked,
+    pressAsk,
+    canUndoAsk,
+    undoAsk,
     walkthrough: open,
     openWalkthrough,
     goToStop,

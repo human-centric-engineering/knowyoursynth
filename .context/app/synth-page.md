@@ -127,6 +127,10 @@ break shared links for no visible gain. "Sound" on screen means what you hear ("
   but the page changes the panel.
 - **The tutor's walkthrough has a light of its own** (`guideStore`), over the others' while it is open. What draws the
   panel reads `litStore` and `spotStore`, never `highlightStore` and `findStore` ([the tutor](./tutor.md#walkthroughs)).
+- **The tutor uses the page's own buttons** (t-438) through `useTutorPage`: views, playing, tempo, effects and lesson
+  steps. A control added to the page needs a row in `PAGE_CONTROLS`, or `page-controls.test.tsx` fails
+  ([the tutor](./tutor.md#using-the-page)). While its drawer is open the signal diagram keeps clear of it
+  (`--routing-covered`).
 - **The tutor changes it through the page too.** It hands the page a change the learner applies,
   or a sound it designed, and the page puts it on the panel and hands back what undoes it. A
   designed sound is `designed` in the page: its lesson shows as an open sound's does, until

@@ -54,7 +54,7 @@ import { apiClient } from '@/lib/api/client';
 import { useSession } from '@/lib/auth/client';
 import type { PublicSound, UserSoundDetail } from '@/lib/app/sounds/data';
 import type { PublicPattern } from '@/lib/app/patterns/data';
-import type { Pattern } from '@/lib/app/sequencer/pattern';
+import { MAX_BPM, MIN_BPM, type Pattern } from '@/lib/app/sequencer/pattern';
 import { lessonPreset } from '@/lib/app/sounds/lesson';
 import {
   START_STEP,
@@ -278,6 +278,8 @@ import { logger } from '@/lib/logging';
 import { Tour } from '@/components/app/synth/tour';
 import type { TutorDesign } from '@/components/app/tutor/apply';
 import { TutorPanel } from '@/components/app/tutor/tutor-panel';
+import { useTutorPage } from '@/components/app/tutor/use-tutor-page';
+import type { ReplaceAction } from '@/lib/app/tutor/page-actions';
 import { useSplitPoint } from '@/components/app/synth/split-point';
 import { useMidi } from '@/components/app/synth/use-midi';
 import { useMidiOut } from '@/components/app/sequencer/use-midi-out';
@@ -2537,10 +2539,27 @@ function Synth({
     if (playing) void playRiff();
   };
 
+  // What is on the panel now, and its Undo: puts back the sound, its lesson and step, and one shared or carried here.
+  const rememberPanel = () => {
+    const before = { sess: stored, designed, sibling, sharedPanel, carryNote };
+    return () => {
+      openSeq.current++;
+      setDesigned(before.designed);
+      setSibling(before.sibling);
+      setCarryNote(before.carryNote);
+      if (before.sharedPanel && shared) {
+        setSharedPanel(before.sharedPanel);
+        writeStored(sharedFromKey(synthId), shared.slug);
+      }
+      // Afresh, whatever the panel goes back to: a sibling's sound names no sound, as the design did, so the history
+      // would otherwise run on and panel Undo put the design back under the sibling's name (t-326).
+      glide(() => before.sess, { fresh: true });
+    };
+  };
   // A sound the tutor designed opens as choosing a library sound does, with its own lesson in the Lesson panel. The
   // tutor's Undo is handed what puts back everything that was on the panel before, its lesson and step included.
   const openDesign = (d: TutorDesign) => {
-    const before = { sess: stored, designed, sibling, sharedPanel, carryNote };
+    const putBack = rememberPanel();
     openSeq.current++;
     focusStore.set(null);
     leaveShared();
@@ -2555,19 +2574,7 @@ function Synth({
     choosePatch();
     // Counted in as it starts again on the new patch (t-278).
     if (playing) void playRiff();
-    return () => {
-      openSeq.current++;
-      setDesigned(before.designed);
-      setSibling(before.sibling);
-      setCarryNote(before.carryNote);
-      if (before.sharedPanel && shared) {
-        setSharedPanel(before.sharedPanel);
-        writeStored(sharedFromKey(synthId), shared.slug);
-      }
-      // Afresh, whatever the panel goes back to: a sibling's sound names no sound, as the design did, so the history
-      // would otherwise run on and panel Undo put the design back under the sibling's name (t-326).
-      glide(() => before.sess, { fresh: true });
-    };
+    return putBack;
   };
   // A family sibling's sound (t-322) opens as choosing a library sound does, its one step as its lesson, and says what of
   // it did not come across as it was, as the version toggle's carry does. It is no library sound of this synth's, so
@@ -3031,6 +3038,27 @@ function Synth({
     return () => cancelAnimationFrame(t);
   }, [guide, small, dockSnap, def, scrollerRef]);
 
+  // The signal diagram keeps clear of the tutor's drawer, which floats over its right-hand side (t-438): it is drawn in
+  // what is left, and scrolls in it where that is narrow.
+  const routingBackRef = useRef<HTMLDivElement>(null);
+  const besideTutor = routingOn && tutorOpen && !small;
+  useLayoutEffect(() => {
+    const back = routingBackRef.current;
+    if (!back || !besideTutor) return undefined;
+    const measure = () => {
+      const width = document.getElementById(TUTOR_DRAWER_ID)?.offsetWidth ?? 0;
+      const left = document.documentElement.clientWidth - width - TUTOR_DRAWER_EDGE;
+      const covered = Math.max(0, back.getBoundingClientRect().right - left);
+      back.style.setProperty('--routing-covered', `${covered}px`);
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    return () => {
+      window.removeEventListener('resize', measure);
+      back.style.removeProperty('--routing-covered');
+    };
+  }, [besideTutor]);
+
   // On a small touch screen a tap on the panel opens the Inspector on what was tapped, in place of the floating card.
   // Not while another sheet is up, and not on the first tap of a cable being plugged in, which the second tap needs.
   // Only a tap that pointed at something: the focus stays on the last thing touched, so a tap on bare panel would
@@ -3072,12 +3100,19 @@ function Synth({
     setDimOn(!dimOn);
   };
   const toggleHeat = () => setHeatOn(!heatOn);
-  const toggleSections = () => {
-    if (!areasOn) pointElsewhere();
-    setAreasOn(!areasOn);
+  const showSections = (on: boolean) => {
+    if (on) pointElsewhere();
+    setAreasOn(on);
     setTourOn(false);
     findStore.set(null);
     focusStore.set((f) => (f && f.kind === 'area' ? null : f));
+  };
+  const toggleSections = () => showSections(!areasOn);
+  const showTour = (on: boolean) => {
+    if (on) pointElsewhere();
+    setTourOn(on);
+    setAreasOn(false);
+    findStore.set(null);
   };
   // The Sound Design strip and the lesson card are of the faceplate too, in its colours (t-201).
   const face = useMemo(() => faceRoles(plate, plate2, print), [plate, plate2, print]);
@@ -3367,28 +3402,6 @@ function Synth({
     if (small) openSheet('inspector');
     else setCard('inspector');
   };
-  const tutor = (
-    <TutorPanel
-      def={synthDef}
-      drawn={def}
-      panel={tutorPanel}
-      designedId={designed && !openSound ? designed.id : null}
-      signedIn={authPending ? null : signedIn}
-      signInHref={signInHref}
-      waitlist={guestWaitlist}
-      setPanel={setTutorPanel}
-      openDesign={openDesign}
-      pattern={seq.pattern}
-      tempo={tempoBpm}
-      setPattern={setTutorPattern}
-      ask={tutorAsk}
-      fill
-      shown={(small ? sheet === 'tutor' : tutorOpen) && !blankMember}
-      pointed={pointed}
-      compact={small && !!guide && dockSnap === 'half'}
-      onInspect={inspectFromTutor}
-    />
-  );
   const linkBtn = 'kys-label text-(--kys-accent) underline-offset-2 hover:underline';
   const smallBtn =
     'rounded-md border border-(--kys-line) bg-(--kys-surface) px-2.5 py-1.5 text-(--kys-muted) hover:text-(--kys-text)';
@@ -3418,17 +3431,153 @@ function Synth({
               : !openSound && preset
                 ? 'library'
                 : null;
-  const restoreSound = () => {
-    if (restoreFrom === 'shared' && sharedPanel)
-      glide((s) => ({ ...s, step: null, ...sharedPanel }));
-    else if (restoreFrom === 'saved' && savedOpen)
-      glide((s) => ({ ...s, step: null, values: savedOpen.values, cables: savedOpen.cables }));
-    else if (restoreFrom === 'designed' && designed)
-      glide((s) => ({ ...s, step: null, ...presetState(synthDef, designed.preset) }));
-    else if (restoreFrom === 'sibling' && sibling)
-      glide((s) => ({ ...s, step: null, ...presetState(synthDef, sibling.preset) }));
-    else if (restoreFrom === 'library' && preset) selectPreset(preset.id);
+  // The panel Restore puts back, or null when there is nothing to.
+  const restoreTo = (): PanelState | null => {
+    if (restoreFrom === 'shared') return sharedPanel;
+    if (restoreFrom === 'saved')
+      return savedOpen && { values: savedOpen.values, cables: savedOpen.cables };
+    if (restoreFrom === 'designed') return designed && presetState(synthDef, designed.preset);
+    if (restoreFrom === 'sibling') return sibling && presetState(synthDef, sibling.preset);
+    return restoreFrom === 'library' ? presetState(synthDef, preset) : null;
   };
+  const restoreSound = () => {
+    const to = restoreTo();
+    if (!to) return;
+    if (restoreFrom === 'library' && preset) selectPreset(preset.id);
+    else glide((s) => ({ ...s, step: null, ...to }));
+  };
+
+  // The page as the tutor uses it (t-438): what it may show, play and set, each as the page's own button does it.
+  // As the lesson numbers its steps, from 1; `START_STEP` is step 0.
+  const lessonStep = (k: number) => (k === 0 ? START_STEP : k - 1);
+  const tutorTarget = (a: ReplaceAction): PanelState | null => {
+    if (a.action === 'default_patch') return presetState(synthDef, defaultSound);
+    if (a.action === 'restore_patch') return restoreTo();
+    if (!shown) return null;
+    if (a.action === 'finish_lesson') return lessonState(synthDef, shown, null);
+    if (a.step === 0 && !hasStartStep(shown)) return null;
+    return lessonState(synthDef, shown, lessonStep(a.step));
+  };
+  const tutorPage = useTutorPage({
+    panel: tutorPanel,
+    away: blankMember ? `The ${synthDef.name}’s own panel is not on the page now.` : null,
+    opening: ownSoundPending,
+    patch:
+      openSound || ownSoundPending
+        ? { from: 'own' }
+        : sharedPanel
+          ? { from: 'shared' }
+          : designed
+            ? { from: 'designed' }
+            : sibling
+              ? { from: 'sibling' }
+              : preset && !isDefaultPatch(preset.id)
+                ? { from: 'library', id: preset.id }
+                : { from: 'default' },
+    lesson:
+      shown && steps.length > 0
+        ? {
+            id: shown.id,
+            steps: steps.length,
+            step: step === null ? null : step === START_STEP ? 0 : step + 1,
+          }
+        : null,
+    views: {
+      routing: routing ? routingOn : null,
+      scope: scopeOpen,
+      sound_map: heatOn,
+      unused_parts: dimOn,
+      live_signal: routing ? liveOn : null,
+      sections: areasOn,
+      tour: tourOn,
+      history: detail.lineage ? lineageOpen : null,
+      limits: limitsOpen,
+      sequencer: seqShown,
+    },
+    small,
+    guided: !!guide,
+    phone: chosenView.shown === 'phone',
+    playing: transportPlaying,
+    tempo: Math.min(
+      MAX_BPM,
+      Math.max(MIN_BPM, (following ? clockIn.clock.bpm : null) ?? seq.pattern.bpm)
+    ),
+    tempoHeld: following
+      ? 'The tempo is your MIDI clock’s while it is followed.'
+      : tempoBpm !== null
+        ? 'This synth’s own tempo knob sets the tempo. Turn it on the panel.'
+        : null,
+    backing: { drums: backing.drums, metronome: backing.metronome, countIn: backing.countIn },
+    fx: () => fxNow.current,
+    show: {
+      routing: (on) => (on === routingOn ? setRoutingOn(on) : flipPanel(on)),
+      scope: setScopeOpen,
+      sound_map: setHeatOn,
+      unused_parts: setDimOn,
+      live_signal: (on) => setLiveOn(on ? 'on' : false),
+      sections: showSections,
+      tour: showTour,
+      history: setLineageOpen,
+      limits: setLimitsOpen,
+      sequencer: (on) => {
+        if (on) openSequencer();
+        else if (small) setSheet((s) => (s === 'sequencer' ? null : s));
+        else setSeqOpen(false);
+      },
+    },
+    uncover: () => setSheet((s) => (s === 'tutor' ? null : s)),
+    pointElsewhere,
+    play: () => void (playsPattern || !shown ? playPattern() : playRiff()),
+    stop: stopRiff,
+    setHold: setHoldMode,
+    setOctave,
+    setTempo: (bpm) => seq.edit((p) => ({ ...p, bpm }), { group: 'bpm' }),
+    setFx: changeRack,
+    target: tutorTarget,
+    replace: (a) => {
+      const putBack = rememberPanel();
+      if (a.action === 'default_patch') selectPreset(defaultSound.id);
+      else if (a.action === 'restore_patch') restoreSound();
+      else {
+        // Shown being made from the step before, as Next step shows it, with the lesson open at it.
+        setStep(a.action === 'finish_lesson' ? null : lessonStep(a.step), 'next');
+        if (chosenView.shown === 'phone') setSheet(null);
+        else openSection('build');
+      }
+      return putBack;
+    },
+    sound: {
+      on: () => !!engine?.running,
+      start: ensureAudio,
+      loading,
+      isLoading,
+      note: (n, on) => engine?.send(on ? { type: 'noteOn', n, v: 0.85 } : { type: 'noteOff', n }),
+      isHeld: (n) => downRef.current.has(n) || heldRef.current.has(n),
+    },
+  });
+  const tutor = (
+    <TutorPanel
+      def={synthDef}
+      drawn={def}
+      panel={tutorPanel}
+      designedId={designed && !openSound ? designed.id : null}
+      signedIn={authPending ? null : signedIn}
+      signInHref={signInHref}
+      waitlist={guestWaitlist}
+      setPanel={setTutorPanel}
+      openDesign={openDesign}
+      pattern={seq.pattern}
+      tempo={tempoBpm}
+      setPattern={setTutorPattern}
+      page={tutorPage}
+      ask={tutorAsk}
+      fill
+      shown={(small ? sheet === 'tutor' : tutorOpen) && !blankMember}
+      pointed={pointed}
+      compact={small && !!guide && dockSnap === 'half'}
+      onInspect={inspectFromTutor}
+    />
+  );
 
   // Shared by the full panel and the phone player, only one of which is on the page once the view is chosen.
   const synthPicker = (
@@ -3826,12 +3975,7 @@ function Synth({
                                 tone="start"
                                 on={tourOn}
                                 title={`A guided walk round the ${def.name}: what its words mean, then every section in the order the sound passes through it. It changes nothing on the panel.`}
-                                onClick={() => {
-                                  if (!tourOn) pointElsewhere();
-                                  setTourOn(!tourOn);
-                                  setAreasOn(false);
-                                  findStore.set(null);
-                                }}
+                                onClick={() => showTour(!tourOn)}
                               />
                               <HelpButton title="How to use the panel" items={PANEL_HELP} />
                             </div>
@@ -3898,7 +4042,7 @@ function Synth({
                           </div>
                           {routingOn && routing && (
                             // The back of the faceplate, between its rails: their width (the whole width), colour and ink.
-                            <div className="px-2">
+                            <div ref={routingBackRef} className="px-2">
                               <div className="mx-auto" style={railStyle}>
                                 <RoutingView
                                   def={synthDef}

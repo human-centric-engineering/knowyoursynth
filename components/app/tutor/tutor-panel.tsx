@@ -3,7 +3,7 @@
 /**
  * The tutor panel on the synth page (`f-tutor` t-56), under the Inspector where the prototype's sat
  * (`prototype/src/ui/Tutor.jsx`): the conversation, suggested questions to start from, a chip under each answer that
- * proposed a change, a pattern (t-84) or designed a sound, the walkthrough open on the panel (t-437), the sources under each answer (`f-tutor-knowledge` t-60), and the day's
+ * proposed a change, a pattern (t-84) or designed a sound, the walkthrough open on the panel (t-437), what an answer did with the page (t-438), the sources under each answer (`f-tutor-knowledge` t-60), and the day's
  * allowance.
  *
  * The prototype had two modes, Ask and Design a sound, because each sent its own prompt. Here the tutor picks its tool
@@ -24,12 +24,14 @@ import {
 } from '@/components/app/tutor/apply';
 import { TutorSources } from '@/components/app/tutor/sources';
 import { WalkthroughCard } from '@/components/app/tutor/walkthrough-card';
+import { askLabel } from '@/components/app/tutor/page-actions';
 import type { Focus } from '@/components/app/synth/stores';
 import { GUEST_PROMPTS, GuestPrompt } from '@/components/app/try-me/guest-prompt';
 import {
   useTutorChat,
   type TutorChat,
   type TutorHost,
+  type PageAsk,
   type TutorMessage,
 } from '@/components/app/tutor/use-tutor-chat';
 import { FieldHelp } from '@/components/ui/field-help';
@@ -74,6 +76,8 @@ export interface TutorPanelProps {
   /** The tempo a knob on the panel sets, which a pattern plays at; null on a synth without one. */
   tempo: number | null;
   setPattern: TutorHost['setPattern'];
+  /** The page's views and controls, which the tutor may use (`useTutorPage`). */
+  page: TutorHost['page'];
   /** A question to put in the composer (the library's "ask the tutor"); `n` makes the same text ask again. */
   ask?: { text: string; n: number } | null;
   /** In a bottom sheet (`f-phone-and-tablet` t-66): fill it, the conversation taking the room the composer leaves. */
@@ -133,6 +137,7 @@ function SignedInTutor({
   pattern,
   tempo,
   setPattern,
+  page,
   ask,
   fill = false,
   shown = true,
@@ -150,6 +155,7 @@ function SignedInTutor({
     tempo,
     setPattern,
     pointed,
+    page,
   });
   const open = chat.walkthrough;
   const only = compact && !!open;
@@ -190,6 +196,7 @@ function SignedInTutor({
     last?.pattern,
     last?.design,
     last?.walkthrough,
+    last?.page,
     last?.sources,
     last?.error,
   ]);
@@ -330,9 +337,11 @@ function SignedInTutor({
               the panel, which changes nothing. Ask why the patch sounds the way it does, how to
               change it, or for a new patch (&ldquo;Design a warm pad&rdquo;). A change it suggests
               waits for you to apply it, and a patch it designs opens on the panel with its lesson.
-              Either can be undone while the panel still shows it. It can also write a pattern for
-              the sequencer, or change the one you have (&ldquo;Make the second half busier&rdquo;),
-              which waits for you to apply it in the same way.
+              It can also open the page&apos;s views, such as the signal diagram and the scope, play
+              and stop, and take you to a lesson step. Either can be undone while the panel still
+              shows it. It can also write a pattern for the sequencer, or change the one you have
+              (&ldquo;Make the second half busier&rdquo;), which waits for you to apply it in the
+              same way.
             </p>
             <p className="mt-2">
               Each question counts towards today&apos;s allowance, including one the tutor could not
@@ -404,6 +413,7 @@ function Message({
     <div className="rounded-lg bg-(--kys-ground) px-3 py-2.5 text-[14px] leading-relaxed">
       {m.text && <p className="whitespace-pre-wrap">{m.text}</p>}
       {m.walkthrough && <WalkthroughChip message={m} chat={chat} />}
+      {m.page && <PageActions message={m} chat={chat} />}
       {m.proposal && <ProposalChip message={m} chat={chat} def={def} />}
       {m.pattern && <PatternChip message={m} chat={chat} />}
       {m.design && <DesignChip message={m} chat={chat} />}
@@ -436,6 +446,73 @@ function WalkthroughChip({ message: m, chat }: { message: TutorMessage; chat: Tu
       >
         {isOpen ? 'Start again' : 'Show on the panel'}
       </button>
+    </div>
+  );
+}
+
+/** What an answer did with the page, a line each, and a button for each thing that waits for the learner. */
+function PageActions({ message: m, chat }: { message: TutorMessage; chat: TutorChat }) {
+  const { said, asks } = m.page ?? { said: [], asks: [] };
+  if (!said.length && !asks.length) return null;
+  return (
+    <div className="mt-2 flex flex-col gap-1.5 rounded-md border border-(--kys-line) p-2 text-[13px]">
+      {said.length > 0 && (
+        <ul aria-label="On the page">
+          {said.map((s, i) => (
+            <li key={i} className={s.ok ? 'text-(--kys-muted)' : 'text-(--kys-warn)'}>
+              {s.text}
+            </li>
+          ))}
+        </ul>
+      )}
+      {asks.map((ask) => (
+        <PageAskRow key={ask.id} message={m} ask={ask} chat={chat} />
+      ))}
+    </div>
+  );
+}
+
+function PageAskRow({
+  message: m,
+  ask,
+  chat,
+}: {
+  message: TutorMessage;
+  ask: PageAsk;
+  chat: TutorChat;
+}) {
+  if (ask.applied) {
+    const canUndo = chat.canUndoAsk(ask);
+    return (
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="text-(--kys-good)">Done: {askLabel(ask.actions.slice(0, 1))}</span>
+        <button
+          type="button"
+          onClick={() => chat.undoAsk(m, ask)}
+          disabled={!canUndo}
+          title={canUndo ? undefined : 'The panel has moved on since this was done'}
+          className={smallBtn}
+        >
+          Undo
+        </button>
+      </div>
+    );
+  }
+  const no = chat.askBlocked(ask);
+  if (no) return <p className="text-(--kys-warn)">{no}</p>;
+  // As a proposal does: a later step of the turn may still replace it.
+  const waiting = ask.kind === 'replace' && !!m.answering;
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <button
+        type="button"
+        onClick={() => chat.pressAsk(m, ask)}
+        disabled={waiting}
+        className="rounded-md border border-(--kys-accent) px-2.5 py-1 text-[13px] font-semibold text-(--kys-accent) enabled:hover:bg-(--kys-accent) enabled:hover:text-(--kys-accent-ink) disabled:opacity-40"
+      >
+        {askLabel(ask.actions)}
+      </button>
+      {waiting && <WaitingNote />}
     </div>
   );
 }

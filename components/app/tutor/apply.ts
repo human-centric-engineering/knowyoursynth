@@ -263,6 +263,12 @@ export function readPatternProposal(
   return made.ok ? { edit: edit.data, pattern: made.pattern } : null;
 }
 
+/** The proposal made again from the open pattern as it now is, the edit unchanged; as it was when it no longer fits. */
+export function remadeFrom(p: PatternProposal, basis: Pattern): PatternProposal {
+  const made = applyPatternEdit(basis, p.edit);
+  return made.ok ? { ...p, pattern: made.pattern } : p;
+}
+
 /** What the pattern chip's button says. */
 export const patternLabel = (p: PatternProposal): string =>
   p.edit.start === 'blank' ? 'Load into the sequencer' : 'Apply to the pattern';
