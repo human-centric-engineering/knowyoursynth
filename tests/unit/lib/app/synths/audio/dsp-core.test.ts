@@ -756,7 +756,7 @@ describe.each(FEATURES)('voice feature: %s', (_name, p) => {
 
 describe('key priority (keyPriority)', () => {
   // one sine through an open filter at full sustain, so the pitch can be read off the zero crossings
-  const sineParams = (keyPriority?: 'last' | 'high') =>
+  const sineParams = (keyPriority?: 'last' | 'high' | 'low') =>
     monoParams({
       osc: [
         { level: 0.8, mix: { sine: 1 }, semi: 0 },
@@ -826,6 +826,32 @@ describe('key priority (keyPriority)', () => {
     });
     expect(hz(out, 6000, 9600)).toBeCloseTo(midiHz(G4), -1);
     expect(hz(out, 12000, 24000)).toBeCloseTo(midiHz(E4), -1);
+  });
+
+  it("'low' plays the lowest key held, and falls back to the next lowest", () => {
+    const { out } = renderStable(sineParams('low'), {
+      len: 24000,
+      events: [on(0, E4), on(2400, C4), on(4800, G4), off(9600, C4)],
+    });
+    expect(hz(out, 6000, 9600)).toBeCloseTo(midiHz(C4), -1);
+    expect(hz(out, 12000, 24000)).toBeCloseTo(midiHz(E4), -1);
+  });
+
+  it("'low' ignores a key pressed above the one sounding, even with retrigger on", () => {
+    const len = 14400;
+    // the VCA follows the velocity-scaled envelope, so a new velocity or a restart would be heard
+    const base = sineParams('low');
+    const p: EngineParams = {
+      ...base,
+      vca: { envSrc: 'env2v', bias: 0 },
+      trig: { ...base.trig, retrig: true },
+    };
+    const alone = render(p, { len, events: [on(0, C4)] });
+    const above = renderStable(p, {
+      len,
+      events: [on(0, C4), [4800, { type: 'noteOn', n: G4, v: 0.2 }]],
+    });
+    expect(sameSamples(above.out, alone.out)).toBe(true);
   });
 
   it('without it the voice plays the last key pressed, as before', () => {

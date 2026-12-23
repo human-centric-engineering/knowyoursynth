@@ -1578,13 +1578,13 @@ function createVoice(
     if (i >= 0) held.splice(i, 1);
     const wasHeld = held.length > 0;
     // with top-note priority a key pressed below the note(s) sounding does not take the voice: it does not retrigger,
-    // and its velocity, accent and key follow are not the sounding note's. With `paraphonic` the second note sounds too.
+    // and its velocity, accent and key follow are not the sounding note's. Low-note priority is the same for a key
+    // pressed above. With `paraphonic` the second note sounds too.
     let under = false;
-    if (wasHeld && P.keyPriority === 'high' && !P.duo) {
-      const keys = held.slice().sort((a, b) => a - b);
-      const lowest =
-        P.paraphonic && keys.length > 1 ? keys[keys.length - 2] : keys[keys.length - 1];
-      under = n < lowest;
+    if (wasHeld && !P.duo && (P.keyPriority === 'high' || P.keyPriority === 'low')) {
+      const keys = byPriority();
+      const last = P.paraphonic && keys.length > 1 ? keys[keys.length - 2] : keys[keys.length - 1];
+      under = P.keyPriority === 'high' ? n < last : n > last;
     }
     if (!under)
       for (let k = 0; k < 3; k++)
@@ -1617,9 +1617,14 @@ function createVoice(
     else gate = 0;
     if (!part && onEvent) onEvent({ type: 'note', n, on: false });
   }
+  /** The keys held, the one the voice plays last: in the order pressed, or by pitch with top- or low-note priority. */
+  function byPriority(): number[] {
+    if (P!.keyPriority === 'high') return held.slice().sort((a, b) => a - b);
+    if (P!.keyPriority === 'low') return held.slice().sort((a, b) => b - a);
+    return held;
+  }
   function assignNotes(legato: boolean) {
-    // `held` is in the order pressed; with top-note priority the voice reads it highest last instead
-    const keys = P!.keyPriority === 'high' ? held.slice().sort((a, b) => a - b) : held;
+    const keys = byPriority();
     const top = keys[keys.length - 1];
     const second = keys.length > 1 ? keys[keys.length - 2] : top;
     if (P!.duo) {

@@ -315,6 +315,16 @@ describe('Sub Phatty pitch', () => {
     expect(up.lfo.rate / p.lfo.rate).toBeCloseTo(2, 9);
   });
 
+  it('moves the envelopes’ KB AMOUNT with OCTAVE and TRANSPOSE too', () => {
+    const p = run({ 'aeg.kb_amt': 10 });
+    const up = run({ 'aeg.kb_amt': 10, 'pitch.octave': '+2' });
+    for (const k of ['a', 'd', 'r'] as const) {
+      expect(p.env2[k] / up.env2[k]).toBeCloseTo(2 ** 1.2, 9);
+      // the filter envelope's own KB AMOUNT is at 0, so its times stay put
+      expect(up.env1[k]).toBe(p.env1[k]);
+    }
+  });
+
   it('bends each way by its own range', () => {
     const set = { 'pitch.bend_up': 12, 'pitch.bend_down': 24 };
     expect(run({}, { bend: 1 }).tune).toBe(2);
@@ -328,7 +338,7 @@ describe('Sub Phatty pitch', () => {
   });
 
   it('plays the lowest or highest key held by NOTE PRIORITY', () => {
-    expect(run({ 'pitch.priority': 'low' }).duo).toBe(true);
+    expect(run({ 'pitch.priority': 'low' }).keyPriority).toBe('low');
     expect(run({ 'pitch.priority': 'high' }).keyPriority).toBe('high');
   });
 });

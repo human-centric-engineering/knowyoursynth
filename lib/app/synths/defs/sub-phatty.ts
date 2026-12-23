@@ -1243,7 +1243,7 @@ function toEngine(v: ControlValues, ctx: EngineContext): EngineParams {
   const routes: EngineRoute[] = [];
 
   // OCTAVE and TRANSPOSE change which key the voice hears, so whatever follows the keys moves with them. The engine's
-  // key position is the app keyboard's, so the filter and the LFO take the difference here.
+  // key position is the app keyboard's, so the filter, the LFO and the envelope times take the difference here.
   const keyShift = 12 * Number(v['pitch.octave']) + num(v, 'pitch.transpose');
 
   // the oscillators: Osc 1, Osc 2, and the sub oscillator as a square an octave under Osc 1
@@ -1281,15 +1281,18 @@ function toEngine(v: ControlValues, ctx: EngineContext): EngineParams {
   const multi = (e: 'feg' | 'aeg'): boolean => v[`${e}.trigger`] === 'multi';
   const env = (e: 'feg' | 'aeg', other: 'feg' | 'aeg'): EnvParams => {
     const loop = v[`${e}.repeat`] === 'on';
+    const kf = (num(v, `${e}.kb_amt`) / 10) * 1.2;
+    // the engine shortens the times by the app's key; this is the same rule for the keys OCTAVE and TRANSPOSE add
+    const shorter = Math.pow(2, (-kf * keyShift) / 24);
     return {
-      a: envTime(num(v, `${e}.attack`)),
-      d: envTime(num(v, `${e}.decay`)),
+      a: envTime(num(v, `${e}.attack`)) * shorter,
+      d: envTime(num(v, `${e}.decay`)) * shorter,
       s: num(v, `${e}.sustain`) / 10,
-      r: envTime(num(v, `${e}.release`)),
+      r: envTime(num(v, `${e}.release`)) * shorter,
       // the amp envelope's DELAY works only with REPEAT on
       ...(e === 'feg' || loop ? { dly: dhTime(num(v, `${e}.delay`)) } : {}),
       hold: dhTime(num(v, `${e}.hold`)),
-      kf: (num(v, `${e}.kb_amt`) / 10) * 1.2,
+      kf,
       ...(loop ? { loop: true, loopAll: true } : {}),
       // on SINGLE while the other is on MULTI: the shared retrigger passes this one by
       ...(!multi(e) && multi(other) ? { free: true } : {}),
@@ -1379,8 +1382,7 @@ function toEngine(v: ControlValues, ctx: EngineContext): EngineParams {
     },
     // an envelope with a source of its own reads the gate input, which the keys feed
     normals: { gateIn: 'gate' },
-    // the lowest key held is the main pitch of the engine's duophonic keyboard
-    ...(priority === 'low' ? { duo: true } : priority === 'high' ? { keyPriority: 'high' } : {}),
+    ...(priority === 'low' || priority === 'high' ? { keyPriority: priority } : {}),
     routes,
     od:
       drive > 0 ? { on: true, drive: 0.2 + 0.45 * drive, tone: 0.55, level: 0.95 } : { on: false },

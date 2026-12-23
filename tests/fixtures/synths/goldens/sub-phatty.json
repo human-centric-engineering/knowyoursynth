@@ -1431,7 +1431,7 @@
     "pitch.bend_down=12": {},
     "pitch.bend_down=18": {},
     "pitch.bend_down=24": {},
-    "pitch.priority=\"low\"": { "duo": true },
+    "pitch.priority=\"low\"": { "keyPriority": "low" },
     "pitch.priority=\"high\"": { "keyPriority": "high" },
     "pitch.legato_glide=\"on\"": { "glide": { "legato": true, "time": 0 } },
     "vcf.poles=\"1\"": {
@@ -2683,7 +2683,7 @@
     "patched:* pitch.bend_down=12": {},
     "patched:* pitch.bend_down=18": {},
     "patched:* pitch.bend_down=24": {},
-    "patched:* pitch.priority=\"low\"": { "duo": true },
+    "patched:* pitch.priority=\"low\"": { "keyPriority": "low" },
     "patched:* pitch.priority=\"high\"": { "keyPriority": "high" },
     "patched:* pitch.legato_glide=\"on\"": { "glide": { "legato": true, "time": 0 } },
     "patched:* vcf.poles=\"1\"": {

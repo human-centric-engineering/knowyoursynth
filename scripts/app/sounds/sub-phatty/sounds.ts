@@ -586,7 +586,11 @@ export const SOUNDS: SoundSpec[] = [
       'mixer.osc2': 'In this sound: level with Oscillator 1, so the throb is deepest.',
     },
     tweaks: [
-      { id: 'osc2.beat', try: 'Turn BEAT FREQ to 3.5', hear: 'A quick shudder.' },
+      {
+        id: 'osc2.beat',
+        try: 'Switch ACTIVATE PANEL on, then turn BEAT FREQ to 3.5',
+        hear: 'A quick shudder.',
+      },
       {
         id: 'vcf.cutoff',
         try: 'Turn CUTOFF to 6',

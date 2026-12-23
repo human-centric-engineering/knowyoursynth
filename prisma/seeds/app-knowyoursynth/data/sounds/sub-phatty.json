@@ -749,7 +749,7 @@
       "tweaks": [
         {
           "id": "osc2.beat",
-          "try": "Turn BEAT FREQ to 3.5",
+          "try": "Switch ACTIVATE PANEL on, then turn BEAT FREQ to 3.5",
           "hear": "A quick shudder."
         },
         {
