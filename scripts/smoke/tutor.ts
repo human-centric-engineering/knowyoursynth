@@ -1,51 +1,56 @@
 /**
- * Tutor smoke script (`lib/app/tutor`, `f-tutor` t-53 and t-54)
+ * Tutor smoke script (`lib/app/tutor`, `f-tutor` t-53 and t-54; scored since `f-tutor-guide` t-443)
  *
  * Runs real tutor turns through the app's stream route, `POST /api/v1/tutor/stream`, on a running server, against the
  * dev database and the provider configured there. Unlike the other smoke scripts it does not stub the LLM, on purpose:
- * what it proves is that the route, the tutor, its tools and its synth context work with a real model, that the SSE the
- * page will read carries a proposal that validates, and that each turn logs a cost above zero. That last check is also
- * the one for Sunrise 0.14's fix to #813 (the agent resolver loads the model registry, so a turn is priced without
- * BeatBuddy's `hydrateFromDb()` workaround).
+ * what it proves is that the route, the tutor, its tools and its synth context work with a real model, and that each
+ * turn logs a cost above zero. That last check is also the one for Sunrise 0.14's fix to #813 (the agent resolver loads
+ * the model registry, so a turn is priced without BeatBuddy's `hydrateFromDb()` workaround).
+ *
+ * The turns are the panel cases (`lib/app/tutor/evals/panel-cases.ts`), each with the panel, page and pattern the synth
+ * page would send, and what came back is scored by `panel-graders.ts`, with no model judging. A wrong answer lowers the
+ * score and the run goes on. The run fails when a turn was not answered or logged no cost, or the score is under
+ * `--min`.
  *
  * Over HTTP rather than in-process because the route reads the request's headers (`next/headers`), which exist only
  * inside a request.
  *
- * Needs: a server (`npm run dev`, or `SMOKE_BASE_URL` for another), `npm run db:seed` (the tool rows, and the tutor bound
- * to them), an active provider whose API key is in `.env.local`, and a default chat model or a model set on the tutor
- * (the setup wizard does both).
+ * Needs: an active provider whose API key is in `.env.local`, and a default chat model or a model set on the tutor (the
+ * setup wizard does both); a server (`npm run dev`, or `SMOKE_BASE_URL` for another); and `npm run db:seed` (the tool
+ * rows, the tutor bound to them, and the library). With no provider it says so and exits before it touches anything.
  *
  * Flow:
- *   1. Find the tutor in the install org with all its tools bound, and a user to run as. Mint that user a `chat` API
- *      key, which the route's `withAuth` accepts in place of a session.
+ *   1. Check the provider and the server. Find the tutor in the install org with all its tools bound, and a user to run
+ *      as. Mint that user a `chat` API key, which the route's `withAuth` accepts in place of a session.
  *   2. Delete any conversations a previous run left behind (tagged `smoke-test-tutor`), and its key.
- *   3. Read the allowance. Turn 1: "Make this sound darker" on Model D, from a bright panel. Turn 2: one change on the
- *      DeepMind. Turns 3 and 4 teach (t-439): ADSR on Model D, and signal flow on a Grandmother whose filter a cable
- *      has taken out of the path. Turns 5 and 6 design in a style (t-442), on a mono synth and a poly one. Each is a
- *      POST to the route, its SSE read to the end.
- *   4. Turns 1 and 2 must each end with a successful `propose_panel_change` whose change, applied to the panel it was
- *      made against, passes `validateSound`. Turns 3 and 4 must each read the signal path (`explain_signal`), light the
- *      parts the question is about (`show_on_panel`) and propose no change. Turns 5 and 6 must each open a design the page
- *      would take, which the sound detector hears; read its name and words for the credit rule yourself. Every
- *      conversation must have logged a cost above zero, and the allowance must then read six more turns used.
+ *   3. Read the allowance, then ask each case in a conversation of its own, at least seven seconds apart (the route
+ *      takes ten a minute). A turn the route refuses ends the asking; what was asked is still scored.
+ *   4. The allowance must then read that many more turns used.
  *   5. Delete the conversations it made, which gives the turns back, and the key. Their cost rows stay: they are real
  *      spend.
+ *   6. Print each failed check with its reason, and a row for the results table in `.context/app/tutor.md`.
  *
- * Safety: writes an API key, six conversations and their messages, all deleted at the end, and the cost rows. Spends
- * real money: six turns, some cents (the designs cost the most).
+ * Safety: writes an API key, a conversation a case and their messages, all deleted at the end, and the cost rows.
+ * Spends real money: `npm run tutor:cost` estimates a whole run.
  *
- * Run with: npm run dev (in another terminal), then npm run smoke:tutor
+ * Run with: npm run dev (in another terminal), then npm run smoke:tutor. Options, after `--`: `--only=adsr,darker` for
+ * some of the cases, `--min=80` to fail under that score.
  */
 import { z } from 'zod';
 import { prisma } from '@/lib/db/client';
 import { TUTOR_AGENT_SLUG, TUTOR_TOOL_SLUGS } from '@/lib/app/tutor/agent';
-import { getSynthDef, type AppSynthDef } from '@/lib/app/synths/defs';
-import { readDesign } from '@/components/app/tutor/apply';
-import { presetState } from '@/lib/app/synths/lib/patch';
-import { engineOf } from '@/lib/app/synths/lib/predict';
-import { soundFeatures } from '@/lib/app/synths/lib/soundkind';
-import { CablePairSchema, validateSound } from '@/lib/app/synths/validate';
-import type { CablePair, ControlValues } from '@/lib/app/synths/contract';
+import { getServedSound } from '@/lib/app/catalogue/served-sound';
+import { FULL_CATALOGUE } from '@/lib/app/catalogue/scope';
+import { sceneOf, type PanelCase } from '@/lib/app/tutor/evals/panel-cases';
+import {
+  PANEL_GRADERS,
+  gradeReply,
+  type PanelTurn,
+  type ToolResult,
+} from '@/lib/app/tutor/evals/panel-graders';
+import { readOptions, reportRun } from '@/lib/app/tutor/evals/panel-report';
+import { resolveAgentProviderAndModel } from '@/lib/orchestration/llm/agent-resolver';
+import { isApiKeyEnvVarSet } from '@/lib/orchestration/llm/provider-manager';
 import { generateApiKey, hashApiKey, keyPrefix } from '@/lib/auth/api-keys';
 import { runAsOrg } from '@/lib/tenancy/context';
 import { INSTALL_ORG_ID } from '@/lib/tenancy/constants';
@@ -53,32 +58,8 @@ import { INSTALL_ORG_ID } from '@/lib/tenancy/constants';
 const BASE_URL = process.env.SMOKE_BASE_URL ?? 'http://localhost:3000';
 const SMOKE_TAG = 'smoke-test-tutor';
 
-/** A successful proposal, as the tool returns it inside a `capability_result` event. */
-const ProposalResultSchema = z.object({
-  success: z.literal(true),
-  data: z.object({
-    set: z.record(z.string(), z.union([z.number(), z.string(), z.boolean()])),
-    addCables: z.array(CablePairSchema),
-    removeCables: z.array(CablePairSchema),
-  }),
-});
-
-/** What a successful `show_on_panel` lit. */
-const IdsSchema = z.array(z.string());
-const ShownResultSchema = z.object({
-  success: z.literal(true),
-  data: z.object({
-    stops: z.array(
-      z.object({
-        title: z.string(),
-        controls: IdsSchema,
-        jacks: IdsSchema,
-        sections: IdsSchema,
-        cables: z.array(CablePairSchema),
-      })
-    ),
-  }),
-});
+/** The route takes ten questions a minute. */
+const APART_MS = 7000;
 
 /** An SSE event as the route frames it: a `type`, and whatever else that type carries. */
 const FrameSchema = z.object({ type: z.string() }).passthrough();
@@ -87,17 +68,19 @@ type Frame = z.infer<typeof FrameSchema>;
 /** The event types this script reads, each checked before it is used. */
 const StartSchema = z.object({ type: z.literal('start'), conversationId: z.string() });
 const ContentSchema = z.object({ type: z.literal('content'), delta: z.string() });
-const ToolResult = { capabilitySlug: z.string(), result: z.unknown() };
-const ResultSchema = z.object({ type: z.literal('capability_result'), ...ToolResult });
+const ToolResultFields = { capabilitySlug: z.string(), result: z.unknown() };
+const ResultSchema = z.object({ type: z.literal('capability_result'), ...ToolResultFields });
 const ResultsSchema = z.object({
   type: z.literal('capability_results'),
-  results: z.array(z.object(ToolResult)),
+  results: z.array(z.object(ToolResultFields)),
 });
 const DoneSchema = z.object({
   type: z.literal('done'),
   provider: z.string().optional(),
   model: z.string().optional(),
+  finishReason: z.string().optional(),
 });
+const ErrorSchema = z.object({ type: z.literal('error'), code: z.string() });
 
 /** The events of one type, checked against its schema. */
 function pick<T>(events: Frame[], schema: z.ZodType<T>): T[] {
@@ -111,75 +94,6 @@ const AllowanceSchema = z.object({
   success: z.literal(true),
   data: z.object({ limit: z.number(), used: z.number(), remaining: z.number() }),
 });
-
-interface Turn {
-  label: string;
-  synthId: string;
-  message: string;
-  values: ControlValues;
-  cables: CablePair[];
-  /**
-   * For a turn that teaches: the parts it must light, each given as the ids any one of which will do. Absent, the turn
-   * must propose a change instead.
-   */
-  teaches?: string[][];
-  /** For a turn that asks for a new patch in a style: it must design one that sounds. */
-  designs?: true;
-}
-
-const TURNS: Turn[] = [
-  {
-    label: 'Model D: make this sound darker',
-    synthId: 'model-d',
-    message: 'Make this sound darker',
-    // A bright start: the filter open, some emphasis, a second oscillator in.
-    values: { 'filter.cutoff': 3.5, 'filter.emphasis': 3, 'mix.osc2On': true, 'mix.osc2': 6 },
-    cables: [],
-  },
-  {
-    label: 'DeepMind 12: one change',
-    synthId: 'deepmind-12d',
-    message: 'Make this sound brighter',
-    values: {},
-    cables: [],
-  },
-  {
-    label: 'Model D: ADSR',
-    synthId: 'model-d',
-    message: 'What does ADSR mean?',
-    values: {},
-    cables: [],
-    teaches: [['aenv.attack', 'aenv.decay', 'fenv.attack', 'fenv.decay', 'loudness']],
-  },
-  {
-    label: 'Grandmother: signal flow, patched',
-    synthId: 'grandmother',
-    message: 'How does the sound get from the oscillators to the output?',
-    values: {},
-    // Oscillator 1 straight into the amplifier, so the filter is out of the path
-    cables: [['j.osc1_out', 'j.vca_in']],
-    teaches: [
-      ['osc1.wave', 'osc1.oct', 'j.osc1_out', 'osc1'],
-      ['vca.mode', 'j.vca_in', 'output'],
-    ],
-  },
-  {
-    label: 'Model D: a style, on a mono synth',
-    synthId: 'model-d',
-    message: 'Design a dub techno bass',
-    values: {},
-    cables: [],
-    designs: true,
-  },
-  {
-    label: 'DeepMind 12: a style, on a poly synth',
-    synthId: 'deepmind-12d',
-    message: 'Design a lush pad like an 80s film score',
-    values: {},
-    cables: [],
-    designs: true,
-  },
-];
 
 /** Stops the run with a reason. Thrown, not `process.exit`, so what the run made is still removed. */
 function fail(reason: string): never {
@@ -201,14 +115,31 @@ function parseSse(body: string): Frame[] {
     .map((data) => FrameSchema.parse(JSON.parse(data)));
 }
 
-/** The tool calls in a turn's events, flattening the batched form. */
-function toolResults(events: Frame[]): { slug: string; result: unknown }[] {
-  return events
-    .flatMap((e) => [
+/** What a turn's events come to: the tools' results, in how many model steps, and the reply. */
+function readTurn(events: Frame[]) {
+  const calls: ToolResult[] = [];
+  let steps = 1;
+  let reply = '';
+  for (const e of events) {
+    const results = [
       ...pick([e], ResultSchema),
       ...pick([e], ResultsSchema).flatMap((batch) => batch.results),
-    ])
-    .map((r) => ({ slug: r.capabilitySlug, result: r.result }));
+    ];
+    if (results.length) {
+      steps++;
+      reply += '\n';
+      calls.push(...results.map((r) => ({ slug: r.capabilitySlug, result: r.result })));
+    }
+    // A fallback provider starts the answer again.
+    if (e.type === 'content_reset') reply = '';
+    reply += pick([e], ContentSchema)[0]?.delta ?? '';
+  }
+  const done = pick(events, DoneSchema)[0];
+  const stopped = done?.finishReason === 'length' || done?.finishReason === 'error';
+  const error =
+    pick(events, ErrorSchema)[0]?.code ??
+    (stopped ? `finish_${done.finishReason}` : done ? null : 'no_done');
+  return { calls, steps, reply, done, error };
 }
 
 async function readAllowance(key: string) {
@@ -220,14 +151,19 @@ async function readAllowance(key: string) {
 }
 
 /**
- * One turn. Its conversation goes into `made`, and is tagged, once the stream has been read: a turn that fails after
- * that is still cleaned up. One whose stream cannot be read at all (the server stopped mid-turn) leaves its
- * conversation behind, untagged and titled with the turn's message; remove it with
- * `DELETE /api/v1/admin/orchestration/conversations/:id`, which has no button.
+ * One turn, read but not judged; null when the route refused it. Its conversation goes into `made`, and is tagged, once
+ * the stream has been read: a turn that fails after that is still cleaned up. One whose stream cannot be read at all
+ * (the server stopped mid-turn) leaves its conversation behind, untagged and titled with the turn's message; remove it
+ * with `DELETE /api/v1/admin/orchestration/conversations/:id`, which has no button.
  */
-async function runTurn(turn: Turn, key: string, made: string[]): Promise<void> {
-  console.log(`\n════ ${turn.label} ════`);
-  const def = getSynthDef(turn.synthId) ?? fail(`no synth ${turn.synthId}`);
+async function runTurn(
+  c: PanelCase,
+  key: string,
+  made: string[]
+): Promise<{ turn: PanelTurn; costUsd: number; model: string } | null> {
+  console.log(`\n════ ${c.id}: ${c.message} (${c.synthId}) ════`);
+  const sound = c.patch ? await getServedSound(c.synthId, c.patch, FULL_CATALOGUE) : null;
+  const scene = sceneOf(c, sound?.preset ?? null);
 
   const res = await fetch(`${BASE_URL}/api/v1/tutor/stream`, {
     method: 'POST',
@@ -236,111 +172,44 @@ async function runTurn(turn: Turn, key: string, made: string[]): Promise<void> {
       'content-type': 'application/json',
       origin: BASE_URL,
     },
-    body: JSON.stringify({
-      synthId: def.id,
-      panel: { values: turn.values, cables: turn.cables },
-      message: turn.message,
-    }),
+    body: JSON.stringify(scene.body),
   });
-  if (!res.ok) fail(`${turn.label}: the route answered ${res.status}: ${await res.text()}`);
   const type = res.headers.get('content-type') ?? '';
-  if (!type.startsWith('text/event-stream')) fail(`${turn.label}: the route answered ${type}`);
+  if (!res.ok || !type.startsWith('text/event-stream')) {
+    console.log(`  ✗ the route answered ${res.status} ${type}: ${await res.text()}`);
+    return null;
+  }
   const events = parseSse(await res.text());
-  console.log(`  ✓ the route streamed ${events.length} SSE events`);
 
   // Before the start is looked for: a turn refused before it starts a conversation says why only here.
   for (const e of events) if (e.type === 'error') console.log('  • error', JSON.stringify(e));
 
+  const { calls, steps, reply, done, error } = readTurn(events);
+  const model = done ? `${done.provider ?? '?'} / ${done.model ?? '?'}` : '?';
+  const turn: PanelTurn = { case: c, scene, reply, calls, error };
   const start = pick(events, StartSchema)[0];
-  if (!start) fail('the turn ended before it started a conversation');
-  const conversationId = start.conversationId;
-  made.push(conversationId);
+  if (!start) return { turn: { ...turn, error: error ?? 'no_start' }, costUsd: 0, model };
+  made.push(start.conversationId);
   await prisma.aiConversation.update({
-    where: { id: conversationId },
+    where: { id: start.conversationId },
     data: { tags: [SMOKE_TAG] },
   });
 
-  const calls = toolResults(events);
   console.log(
-    `  tools: ${calls.map((c) => `${c.slug}${isOk(c.result) ? '' : ' (refused)'}`).join(' → ') || 'none'}`
+    `  tools: ${calls.map((r) => `${r.slug}${isOk(r.result) ? '' : ' (refused)'}`).join(' → ') || 'none'}`
   );
-  const reply = pick(events, ContentSchema)
-    .map((e) => e.delta)
-    .join('');
-  console.log(`  reply: ${reply.trim().replace(/\s+/g, ' ').slice(0, 400)}`);
-
-  if (turn.teaches) checkTeaching(turn, turn.teaches, calls);
-  else if (turn.designs) checkDesign(turn, def, calls);
-  else checkProposal(turn, def, calls);
-
-  const done = pick(events, DoneSchema)[0];
-  const binding = done ? `${done.provider ?? '?'} / ${done.model ?? '?'}` : '?';
-  const logged = await settledCosts(conversationId);
-  const costUsd = logged._sum.totalCostUsd ?? 0;
-  console.log(`  model: ${binding}; ${logged._count} cost rows, logged $${costUsd.toFixed(6)}`);
-  if (!(costUsd > 0)) fail(`${turn.label}: the turn logged no cost`);
-  console.log('  ✓ the turn logged a cost above zero');
-}
-
-interface ToolCall {
-  slug: string;
-  result: unknown;
-}
-
-/** A turn that teaches: it read the signal path, lit the parts it was asked about, and proposed no change. */
-function checkTeaching(turn: Turn, teaches: string[][], calls: ToolCall[]): void {
-  if (!calls.some((c) => c.slug === 'explain_signal' && isOk(c.result)))
-    fail(`${turn.label}: no successful explain_signal`);
-  const stops = calls
-    .filter((c) => c.slug === 'show_on_panel')
-    .map((c) => ShownResultSchema.safeParse(c.result))
-    .flatMap((p) => (p.success ? p.data.data.stops : []));
-  if (!stops.length) fail(`${turn.label}: no successful show_on_panel`);
-  const lit = new Set(
-    stops.flatMap((s) => [...s.controls, ...s.jacks, ...s.sections, ...s.cables.flat()])
+  console.log(`  reply: ${reply.trim().replace(/\s+/g, ' ')}`);
+  const logged = await settledCosts(start.conversationId);
+  const { totalCostUsd, inputTokens, outputTokens } = logged._sum;
+  const costUsd = totalCostUsd ?? 0;
+  console.log(
+    `  model: ${model}; ${steps} steps, ${inputTokens ?? 0} tokens in, ${outputTokens ?? 0} out, $${costUsd.toFixed(4)}`
   );
-  console.log(`  lit: ${stops.map((s) => s.title).join(' → ')} (${[...lit].join(', ')})`);
-  for (const part of teaches)
-    if (!part.some((id) => lit.has(id))) fail(`${turn.label}: lit none of ${part.join(', ')}`);
-  if (calls.some((c) => c.slug === 'propose_panel_change' && isOk(c.result)))
-    fail(`${turn.label}: proposed a change nobody asked for`);
-  console.log('  ✓ it read the signal path and lit the parts it was asked about');
-}
-
-/** A turn that designs a patch: its last design is one the page would open, and it makes a sound. */
-function checkDesign(turn: Turn, def: AppSynthDef, calls: ToolCall[]): void {
-  const design =
-    calls.map((c) => readDesign(def, c.slug, c.result)).findLast((d) => d !== null) ??
-    fail(`${turn.label}: no design the page would open`);
-  const { preset } = design;
-  console.log(`  design: ${preset.name} · ${preset.blurb} · ${preset.how}`);
-  const { values, cables } = presetState(def, preset);
-  if (soundFeatures(engineOf(def, values, cables, 0)).silent) fail(`${turn.label}: it is silent`);
-  console.log('  ✓ the design opens and makes a sound; check its words credit nobody');
-}
-
-/** A turn that changes the panel: its last proposal, applied, leaves a panel the synth can hold. */
-function checkProposal(turn: Turn, def: AppSynthDef, calls: ToolCall[]): void {
-  const proposals = calls
-    .filter((c) => c.slug === 'propose_panel_change')
-    .map((c) => ProposalResultSchema.safeParse(c.result))
-    .flatMap((p) => (p.success ? [p.data.data] : []));
-  const proposal = proposals.at(-1) ?? fail(`${turn.label}: no successful propose_panel_change`);
-  console.log(`  proposal: ${JSON.stringify(proposal)}`);
-
-  // Applied to the panel it was made against, the change must leave a panel the synth can hold.
-  const removed = (c: CablePair) =>
-    proposal.removeCables.some(([a, b]) => a === c[0] && b === c[1]);
-  const after = {
-    values: { ...def.init, ...turn.values, ...proposal.set },
-    cables: [...turn.cables.filter((c) => !removed(c)), ...proposal.addCables],
-  };
-  const checked = validateSound(def, after);
-  if (!checked.ok)
-    fail(
-      `${turn.label}: the applied proposal fails validation: ${JSON.stringify(checked.problems)}`
-    );
-  console.log('  ✓ the proposal passes validateSound on the panel it was made against');
+  for (const g of PANEL_GRADERS) {
+    const { score, passed, reasoning } = g.grade(turn);
+    if (score !== null) console.log(`  ${passed ? '✓' : '✗'} ${g.slug}: ${reasoning ?? ''}`);
+  }
+  return { turn, costUsd, model };
 }
 
 /**
@@ -352,7 +221,7 @@ async function settledCosts(conversationId: string) {
   const read = () =>
     prisma.aiCostLog.aggregate({
       where: { conversationId },
-      _sum: { totalCostUsd: true },
+      _sum: { totalCostUsd: true, inputTokens: true, outputTokens: true },
       _count: true,
     });
   let last = await read();
@@ -386,9 +255,25 @@ async function sweep(): Promise<void> {
   await prisma.aiApiKey.deleteMany({ where: { name: SMOKE_TAG } });
 }
 
+/** Stops, before anything is written or asked, when no model would answer: no provider, no model, or no key. */
+async function checkProvider(agent: { provider: string; model: string }): Promise<void> {
+  const how = 'set one up at /admin/orchestration (the setup wizard), with its key in .env.local';
+  const active = await prisma.aiProviderConfig.findMany({
+    where: { isActive: true },
+    select: { slug: true, apiKeyEnvVar: true },
+  });
+  if (!active.length) fail(`no AI provider is configured, so nothing was asked: ${how}`);
+  const { providerSlug } = await resolveAgentProviderAndModel({ ...agent, fallbackProviders: [] });
+  const provider = active.find((p) => p.slug === providerSlug);
+  if (!provider)
+    fail(`the tutor's provider, ${providerSlug}, is not configured or not active: ${how}`);
+  const { apiKeyEnvVar } = provider;
+  if (apiKeyEnvVar && !isApiKeyEnvVarSet(apiKeyEnvVar))
+    fail(`${apiKeyEnvVar} is not set, so ${providerSlug} cannot answer: ${how}`);
+}
+
 async function main(): Promise<void> {
-  const reachable = await fetch(`${BASE_URL}/api/health`).catch(() => null);
-  if (!reachable) fail(`no server at ${BASE_URL}: start one first (npm run dev)`);
+  const { cases, min } = readOptions(process.argv.slice(2));
 
   const tutor = await prisma.aiAgent.findFirst({
     where: { slug: TUTOR_AGENT_SLUG, isSystem: true },
@@ -403,6 +288,11 @@ async function main(): Promise<void> {
     },
   });
   if (!tutor) fail(`no ${TUTOR_AGENT_SLUG} agent in the install org: run npm run db:seed`);
+  await checkProvider(tutor);
+
+  const reachable = await fetch(`${BASE_URL}/api/health`).catch(() => null);
+  if (!reachable) fail(`no server at ${BASE_URL}: start one first (npm run dev)`);
+
   const bound = tutor.capabilities.map((c) => c.capability.slug).sort();
   if (JSON.stringify(bound) !== JSON.stringify([...TUTOR_TOOL_SLUGS].sort()))
     fail(
@@ -428,18 +318,36 @@ async function main(): Promise<void> {
   });
 
   const made: string[] = [];
+  const asked: NonNullable<Awaited<ReturnType<typeof runTurn>>>[] = [];
+  /** Why the run is not whole, said once what was paid for has been scored. */
+  const problems: string[] = [];
   try {
     const before = await readAllowance(key);
     console.log(`[3] allowance: ${before.used} of ${before.limit} used today`);
-    if (before.remaining < TURNS.length)
-      fail(`the user has ${before.remaining} turns left today, and the run needs ${TURNS.length}`);
+    if (before.remaining < cases.length)
+      fail(`the user has ${before.remaining} turns left today, and the run needs ${cases.length}`);
 
-    for (const turn of TURNS) await runTurn(turn, key, made);
+    for (const [i, c] of cases.entries()) {
+      const started = Date.now();
+      const ran = await runTurn(c, key, made);
+      // Whatever refused it (a cap, a budget) would refuse the next one too.
+      if (!ran) {
+        problems.push(`the route refused ${c.id}, and nothing after it was asked`);
+        break;
+      }
+      asked.push(ran);
+      // One that ran out of steps, say, is the tutor's failure, and scored.
+      if (gradeReply(ran.turn).score === null)
+        problems.push(`${c.id} was not answered: ${ran.turn.error}`);
+      else if (!(ran.costUsd > 0)) problems.push(`${c.id} logged no cost`);
+      const wait = APART_MS - (Date.now() - started);
+      if (wait > 0 && i < cases.length - 1) await new Promise((r) => setTimeout(r, wait));
+    }
 
     const after = await readAllowance(key);
-    if (after.used !== before.used + TURNS.length)
-      fail(`the allowance reads ${after.used} used, not ${before.used + TURNS.length}`);
-    console.log(`\n[4] ✓ the allowance reads ${after.used} used: ${TURNS.length} more`);
+    if (!problems.length && after.used !== before.used + made.length)
+      problems.push(`the allowance reads ${after.used} used, not ${before.used + made.length}`);
+    console.log(`\n[4] the allowance reads ${after.used} used, from ${before.used}`);
   } finally {
     if (made.length) {
       await prisma.aiMessage.deleteMany({ where: { conversationId: { in: made } } });
@@ -450,7 +358,22 @@ async function main(): Promise<void> {
       `\n[5] removed the ${made.length} conversations this run made, and its key; their cost rows stay`
     );
   }
-  console.log('\n✓ tutor smoke passed');
+
+  const report = reportRun(
+    asked.map((a) => a.turn),
+    {
+      date: new Date().toISOString().slice(0, 10),
+      model: [...new Set(asked.map((a) => a.model))].join(', '),
+      costUsd: asked.reduce((sum, a) => sum + a.costUsd, 0),
+    }
+  );
+  console.log(`\n[6] ${report.failures.length} checks failed`);
+  for (const failure of report.failures) console.log(`  ✗ ${failure}`);
+  console.log(`\n${report.heading}\n${report.row}\n`);
+
+  if (problems.length || report.percent === null) fail(problems.join('; ') || 'nothing was scored');
+  if (min !== null && report.percent < min) fail(`scored ${report.percent}%, under ${min}%`);
+  console.log(`✓ every turn was answered and priced; scored ${report.percent}%`);
 }
 
 runAsOrg(INSTALL_ORG_ID, main)

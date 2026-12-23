@@ -3,6 +3,7 @@
  * (`f-tutor-guide` t-443). Over it: shorten something, or raise the limit in `size.ts` on purpose and measure again for
  * the table in `.context/app/tutor.md` (`npm run tutor:cost`).
  */
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { TUTOR_TOKEN_LIMITS, sizeOf, tutorSize } from '@/lib/app/tutor/evals/size';
 import { TUTOR_TOOL_SLUGS } from '@/lib/app/tutor/agent';
@@ -20,5 +21,20 @@ describe('what every model step carries', () => {
     expect(Object.keys(size.byTool)).toEqual([...TUTOR_TOOL_SLUGS]);
     expect(size.byTool.get_panel.tokens).toBeGreaterThan(100);
     expect(sizeOf('')).toEqual({ chars: 0, tokens: 0 });
+  });
+
+  it('is what the documentation says', () => {
+    const rows = readFileSync('.context/app/tutor.md', 'utf8')
+      .split('\n')
+      .map((line) => line.split('|').map((cell) => cell.trim()));
+    const n = (x: number) => x.toLocaleString('en-GB');
+    for (const [name, part] of [
+      ['Instructions', 'instructions'],
+      ['Tool definitions', 'tools'],
+    ] as const) {
+      const { chars, tokens } = size[part];
+      const row = rows.find((cells) => cells[1] === name && cells.length === 8);
+      expect(row?.slice(4, 7)).toEqual([n(chars), n(tokens), n(TUTOR_TOKEN_LIMITS[part])]);
+    }
   });
 });

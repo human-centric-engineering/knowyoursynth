@@ -64,8 +64,16 @@ export const MAX_WALKTHROUGH_WORDS = 80;
 /** How far the detector's brightness has to move, in octaves, to count as heard. */
 const HEARD_STEP = 0.05;
 
-/** Ways a turn can end early that are the tutor's doing: too many steps, or too much spent. */
-const TUTORS_OWN = new Set(['tool_loop_cap', 'budget_exceeded_per_turn']);
+/**
+ * Ways a turn can end early that are the tutor's doing: too many steps, too much spent, or the model stopping short at
+ * its token cap or declining (`finish_*`, which the smoke run makes of a `done` that says so).
+ */
+const TUTORS_OWN = new Set([
+  'tool_loop_cap',
+  'budget_exceeded_per_turn',
+  'finish_length',
+  'finish_error',
+]);
 
 const na = (reasoning: string): GraderResult => ({ score: null, reasoning });
 const pass = (reasoning: string): GraderResult => ({ score: 1, passed: true, reasoning });

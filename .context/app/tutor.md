@@ -18,7 +18,8 @@ the eval set ([below](#the-eval-set)). `f-step-sequencer` t-84 lets it read and 
 ([Teaching from the patch](#teaching-from-the-patch)), t-440 lets it find the app's own patches and patterns
 ([The library](#the-library)), t-441 gives it the whole sequencer, drums included ([Patterns](#patterns),
 [Drums](#drums)), and t-442 has it learn from the library's patches before it designs in a style
-([Designing in a style](#designing-in-a-style)).
+([Designing in a style](#designing-in-a-style)). t-443 scores all of that ([Smoke run](#smoke-run)), and measures and
+trims what every step sends ([What a turn costs](#what-a-turn-costs)).
 
 ## Anti-patterns first
 
@@ -102,7 +103,9 @@ the eval set ([below](#the-eval-set)). `f-step-sequencer` t-84 lets it read and 
 | Registration               | `lib/app/platform-agents.ts`, `lib/app/capabilities.ts`, `lib/app/context-contributors.ts`                                                                                                                                                                             |
 | The capability rows        | `prisma/seeds/app-knowyoursynth/003-tutor-tools.ts`                                                                                                                                                                                                                    |
 | Tests                      | `tests/unit/lib/app/tutor/`, `tests/unit/app/api/v1/tutor/`, `tests/unit/components/app/tutor/`                                                                                                                                                                        |
-| Smoke run                  | `npm run smoke:tutor` (`scripts/smoke/tutor.ts`)                                                                                                                                                                                                                       |
+| Smoke run                  | `npm run smoke:tutor` (`scripts/smoke/tutor.ts`); its cases, graders and report `lib/app/tutor/evals/panel-{cases,graders,report}.ts`                                                                                                                                  |
+| Size and cost              | `lib/app/tutor/evals/size.ts` (the limits); `npm run tutor:cost` (`scripts/app/tutor-cost.ts`)                                                                                                                                                                         |
+| The suggested questions    | `components/app/tutor/suggestions.ts`                                                                                                                                                                                                                                  |
 | The eval set               | `prisma/seeds/app-knowyoursynth/data/tutor-evals.json`, seeded by `004-tutor-evals.ts`; its graders `lib/app/tutor/evals/graders.ts`                                                                                                                                   |
 
 ## One turn
@@ -128,6 +131,42 @@ the eval set ([below](#the-eval-set)). `f-step-sequencer` t-84 lets it read and 
      gets one corrected retry, and the instructions say so.
 5. A proposal or a designed sound reaches the page only as a successful tool result, so only after
    it has passed validation. The panel checks it again and offers it ([The panel](#the-panel)).
+
+### What a turn costs
+
+Sunrise sends the instructions and every tool's definition again on each model step, so their size is most of what a
+turn costs. `npm run tutor:cost` prints these tables. It calls no model and writes nothing; it reads the local database.
+
+| Sent on every step | Before t-443: characters | Tokens | Now: characters | Tokens | Limit |
+| ------------------ | ------------------------ | ------ | --------------- | ------ | ----- |
+| Instructions       | 11,608                   | 2,657  | 9,010           | 2,063  | 2,250 |
+| Tool definitions   | 24,779                   | 6,101  | 24,485          | 6,038  | 6,300 |
+
+The largest definitions are `propose_pattern` (1,479 tokens), `design_sound` (896) and `use_page` (837).
+**`size.test.ts` fails when either passes its limit** (`TUTOR_TOKEN_LIMITS`), and when this table is out of date. There
+is room for a rule or a field, not for a tool or a paragraph: shorten something, or raise the limit on purpose.
+
+**These are estimates.** Tokens are counted with Sunrise's tokeniser for GPT-4.1 (`o200k_base`), of each definition as
+JSON; a provider wraps the definitions in words of its own, and Claude counts differently, so Sunrise adds 10% for it.
+The turns are written out in the script as a good answer would go, with the real tools run on the smoke run's panels, and
+priced by Sunrise's `calculateCost` from the prices in its model registry. On `claude-sonnet-4-6` ($3 a million tokens in,
+$15 out):
+
+| Turn, a conversation's first | Model steps | Tokens in | Tokens out | Cost, before t-443 | Cost now | Now, cached |
+| ---------------------------- | ----------- | --------- | ---------- | ------------------ | -------- | ----------- |
+| Explain a control            | 3           | 29,223    | 305        | $0.099             | $0.092   | $0.048      |
+| Walkthrough                  | 3           | 32,459    | 349        | $0.109             | $0.103   | $0.056      |
+| Find a patch                 | 2           | 19,258    | 250        | $0.066             | $0.062   | $0.044      |
+| Make it darker               | 3           | 30,152    | 260        | $0.101             | $0.094   | $0.049      |
+| Design a patch               | 3           | 32,530    | 716        | $0.115             | $0.108   | $0.062      |
+| Write a pattern              | 3           | 32,043    | 674        | $0.113             | $0.106   | $0.061      |
+| Choose the drums             | 2           | 18,570    | 71         | $0.061             | $0.057   | $0.039      |
+| The smoke run, 14 turns      |             |           |            | $1.32              | $1.24    | $0.71       |
+
+"Cached" is what Sunrise asks Claude for: each step reads what the last one sent at a tenth of the price. The same smoke
+run comes to about $0.41 on `claude-haiku-4-5` ($0.24 cached) and $0.74 on `gpt-4.1`. A question later in a conversation
+costs more, since it carries the earlier ones. A design that takes the refused-and-mended path to five steps costs about
+$0.20 on Sonnet uncached, which is the per-turn cap: watch for `budget_exceeded_per_turn` on a model that does not cache.
 
 ## The routes
 
@@ -240,6 +279,31 @@ A platform agent (owner ruling, 2026-10-18, journaled on `f-tutor`): registered 
 Max tokens is the code's, so an admin cannot lower it, and nothing clamps it to the model's own
 output limit: a model that stops at 4,096 output tokens would refuse every tutor call. Choose one
 that allows at least 8,192, as Sunrise's provider auditors already need (they ask for 16,384).
+
+### What the instructions hold
+
+Read as one document at t-443. A rule belongs in the instructions when it says **when** to use a tool, or holds across
+tools; what a tool takes, returns and refuses is in its definition, which the model reads on the same step. Taken out:
+
+| Where              | What went                                                                                               | Why                                                     |
+| ------------------ | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| Reading the panel  | What `get_panel` and `describe_synth` return                                                            | Their definitions say it                                |
+| Reading the panel  | "In the same call as your first `describe_synth`", now "your first lookup"                              | `explain_signal` is the first lookup when explaining    |
+| Teaching           | The list of what `explain_signal` returns                                                               | Its definition                                          |
+| Pointing           | How many stops, that ids are looked up, the shape of a stop, what `get_unusual_notes` returns           | Definitions and schema                                  |
+| Using the page     | The list of views and actions, one call for all, which ones wait for a press                            | `use_page`'s definition                                 |
+| Changing the panel | Legal ids and values, how a cable is written, that the learner decides                                  | `propose_panel_change`'s definition                     |
+| Changing the panel | "You never change the panel yourself", now "never move a control or a cable yourself"                   | A design opens as it arrives                            |
+| Finding            | `suits_sound`, "a few key words", how a card looks                                                      | Schema. "No ids or links, never say it is loaded" stays |
+| Designing          | Asked for or nothing fits (said twice), the Default patch's cables, how many steps, the phrase's length | Said under Finding, or in `design_sound`'s schema       |
+| Patterns and drums | What the sequencer is, how open and blank work, lane ids, Undo, no JSON, that drums act at once         | Definitions; no JSON is a general rule                  |
+| Tool definitions   | "Refused with the reason: fix it and call again", on four tools                                         | The instructions say it once, for every tool            |
+
+All of these stay: the sourcing order, crediting nobody for a patch, never saying something is saved or published, a
+library search before a design, and one corrected try after a refusal.
+
+**The 170 words are the reply's.** A walkthrough's stops and a lesson's steps hold their own words and are not counted:
+the limit was written when the reply was the only place to say anything.
 
 ### The sourcing rules
 
@@ -530,7 +594,7 @@ an edit to it, which the learner applies or not, as a panel change.
 - **An arpeggio is written as steps.** The sequencer's arp plays the keys being held and is not saved with the pattern,
   so the tutor would have to hold keys for the learner and nothing would be left to edit. Steps can be seen, changed,
   saved and undone. Rejected: a page action for the arp's settings.
-- **The definition is 5,838 characters** (3,066 before t-441), sent with every model step. Limits the model seldom meets
+- **The definition is 5,785 characters** (3,066 before t-441), sent with every model step. Limits the model seldom meets
   are left to the refusal.
 - **Made the same way on both sides.** The result carries the edit, not the pattern, and `applyPatternEdit`
   (`pattern-edit.ts`) makes it on the server against the pattern the turn sent and on the page against the same one. So
@@ -701,28 +765,54 @@ were. Without `entityContext` the panel tools refuse with `no_panel` and `get_pa
 
 ## Smoke run
 
-`npm run smoke:tutor` runs real turns through `POST /api/v1/tutor/stream` on a running server
-(`npm run dev`, or `SMOKE_BASE_URL`), against the dev database with the configured provider: "Make
-this sound darker" on Model D, one change on the DeepMind, two that teach (ADSR on Model D, and signal flow on a
-Grandmother with a cable that takes its filter out of the path), and two that design in a style (a dub techno bass on
-Model D, a lush pad on the DeepMind). It mints the first user a `chat` API
-key, which `withAuth` takes in place of a session, and deletes it at the end. The first two turns' SSE must
-carry a proposal that passes `validateSound` on the panel it was made against. The two that teach must call
-`explain_signal`, light the parts they are about with `show_on_panel`, and propose nothing. The two that design must give a patch the page would open, which the sound
-detector hears; read the name and words it prints for the credit rule. Every turn must
-log a cost above zero, and the allowance must then read six more turns used. It goes over HTTP because
-the route reads `next/headers`, which exist only inside a request. Unlike the other smoke scripts it calls the real provider: the logged cost is the
-check, and it is also the check that Sunrise 0.14's fix to #813 (the agent resolver loads the
-model registry) leaves BeatBuddy's `hydrateFromDb()` workaround unneeded.
+`npm run smoke:tutor` asks the tutor fourteen questions through `POST /api/v1/tutor/stream` on a running server, each
+with the panel, the page and the pattern the synth page would send, and scores what comes back. It is where every
+ability that needs a panel is scored: Sunrise's batch eval sends a bare question ([The eval set](#the-eval-set)).
+Rejected: an edit to Sunrise's eval worker to pass a panel, a second divergence for what the route already does.
 
-It needs a server, `npm run db:seed` (the tool rows and the tutor, bound), an active provider whose
-key is in `.env.local`, and a default chat model. **Not run yet:** when t-53 was built the dev database
-had no provider configured, and the run was deferred (2026-10-18). At t-54 it was rewritten to go
-through the route, and deferred again by the owner (2026-10-18). t-439 added the two teaching turns and t-442 the two designs, with no provider
-configured either. Record each run here.
+- **The cases** are in `lib/app/tutor/evals/panel-cases.ts`. `panel-cases.test.ts` checks that every synth, control,
+  section, jack, patch, pattern and beat they name exists, and that the route takes what they send.
+- **The graders** (`panel-graders.ts`) are deterministic: they read the tools' results and the reply, and hear a design
+  or a change through the page's own checks and the sound detector. Each scores only the cases it covers, and none when
+  the provider failed.
 
-| Date | Provider and model | Turn | Tools called | Cost |
-| ---- | ------------------ | ---- | ------------ | ---- |
+| Grader           | Passes when                                                                                                                                      |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `teaches`        | it read `explain_signal`, and lit the parts the question is about in the order the sound reaches them                                            |
+| `walks_through`  | it read the notes first, then showed enough stops, covering the main parts in order                                                              |
+| `finds_patch`    | the reply names a patch the search found, of the kind asked for                                                                                  |
+| `finds_pattern`  | the same for a pattern: ranked for the patch where that was asked, or the very one asked for                                                     |
+| `designs`        | it searched first, and the last design opens, sounds, is of the kind asked for (a dark bass, a slow pad that plays chords) and credits no artist |
+| `changes_panel`  | the change, applied, is heard to go the way asked; for the silent patch, it read the signal path and the patch now sounds                        |
+| `writes_pattern` | two different parts, one note at a time on a mono synth, a lane that opens the filter, and drums that suit                                       |
+| `chooses_drums`  | a beat that suits is set                                                                                                                         |
+| `left_alone`     | a question that asks for no change got none                                                                                                      |
+| `reply`          | it answered, in at most 170 words (80 beside a walkthrough), with no ids or links; running out of steps or money, or being cut off, fails here   |
+
+A pass says the answer had the right parts, not that it was well put: read the replies it prints, and a design's words.
+
+### Running the smoke run
+
+1. An active provider with its key in `.env.local`, and a default chat model or one set on the tutor. With none, the run
+   says so and stops with exit code 1, before it writes or asks anything.
+2. `npm run db:seed`, then `npm run dev` in another terminal.
+3. `npm run smoke:tutor`, with `SMOKE_BASE_URL` for a server that is not on port 3000. It takes a few minutes: the
+   questions are at least seven seconds apart, as the route takes ten a minute. It needs fourteen of the first user's
+   questions for the day (30 by default); deleting its conversations gives them back.
+4. After `--`: `--only=adsr,darker` asks some of the cases, and `--min=80` fails the run under that score.
+5. Copy the row it prints last into the table. `npm run -s smoke:tutor | grep -v prisma:query` hides the database log.
+
+A run costs about $1.25 on `claude-sonnet-4-6` with no caching, $0.71 with ([What a turn costs](#what-a-turn-costs)), and
+at most about $2.80, fourteen turns at the $0.20 cap. It fails when a turn was not answered or logged no cost, or
+the score is under `--min`; without `--min` a wrong answer only lowers the score. The logged cost is also the check that
+Sunrise 0.14's fix to #813 leaves BeatBuddy's `hydrateFromDb()` workaround unneeded. It mints the first user a `chat` API
+key, which `withAuth` takes in place of a session, and deletes it at the end with the conversations.
+
+**Not run yet**: no provider has been configured in the dev database. The first run, and the `--min` it sets, are the
+owner's. A case that fails the first run may be the case that is wrong: read its reason first.
+
+| Date | Model | Turns | Overall | teaches | walks_through | finds_patch | finds_pattern | designs | changes_panel | writes_pattern | chooses_drums | left_alone | reply | Cost |
+| ---- | ----- | ----- | ------- | ------- | ------------- | ----------- | ------------- | ------- | ------------- | -------------- | ------------- | ---------- | ----- | ---- |
 
 ## The eval set
 
@@ -762,7 +852,7 @@ would show (`sourcesPreview` in `sources.ts`), in place of the default's first 4
 cut a page of rows off mid-row. The same preview is what an admin reads in a conversation's trace.
 
 **Panel changes are not in this set.** Sunrise's batch eval sends each case as a bare message, with no synth context,
-so `get_panel` and the tools after it refuse with `no_panel`. Those stay with the tool tests and `smoke:tutor`. For the
+so `get_panel` and the tools after it refuse with `no_panel`. Those are scored by [the smoke run](#smoke-run). For the
 same reason the `pattern` cases ask only for new patterns (`start: 'blank'`, which needs no panel); an edit to the open
 pattern ("make the second half busier") is the owner's check in the app.
 
@@ -801,6 +891,10 @@ as it arrives, and a designed sound opens as it arrives, as the prototype's did.
 - **One composer.** The prototype had Ask and Design a sound because each sent its own prompt. Here
   the tutor picks its tool from the question, so the suggested questions carry both kinds. Its
   Claude-account and permission copy is gone.
+- **The suggested questions suit the synth** (`suggestionsFor`): six, each for something different the tutor does. A
+  cable is suggested only where one can go from an output jack to an input the app models; elsewhere the question is why
+  the patch sounds as it does. A pad and chords only on a synth that plays three notes or more as it first opens, a
+  bass and a bassline on the rest, and drums on the drum synths (`DRUM_SYNTHS`: add a new one to it).
 - **The meter** reads the allowance when the panel opens and after every turn. At zero, or on a 429
   `TUTOR_ALLOWANCE_SPENT` (whose `details` it takes), the composer closes.
 - **The library's empty search** offers "ask the tutor to design one", which scrolls to the panel and
