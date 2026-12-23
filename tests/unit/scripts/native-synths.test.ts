@@ -72,6 +72,8 @@ describe('nativeSynthProblems', () => {
       'native synth mono-lancet-15 is not registered',
       'native synth perfourmer-mk2 is not registered',
       'native synth proton is not registered',
+      'native synth mother-32 is not registered',
+      'native synth crave is not registered',
     ]);
   });
 

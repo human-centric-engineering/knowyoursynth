@@ -55,15 +55,17 @@ const state = (over: Partial<LampState> = {}): LampState => ({
 });
 
 describe('every definition’s sequencer buttons', () => {
-  it('name buttons the synth has, and only the thirteen synths with sequencer buttons map any', () => {
+  it('name buttons the synth has, and only the fifteen synths with sequencer buttons map any', () => {
     const mapped = SYNTH_DEFS.filter((d) => d.seqButtons).map((d) => d.id);
     expect(mapped.sort()).toEqual([
       'behringer-odyssey',
+      'crave',
       'd-mini',
       'donner-b1',
       'microfreak',
       'minilogue-xd',
       'mono-lancet-15',
+      'mother-32',
       'perfourmer-mk2',
       'se-02',
       'sub-37',
