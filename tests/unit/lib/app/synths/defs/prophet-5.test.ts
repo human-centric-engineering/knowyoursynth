@@ -106,6 +106,11 @@ describe('Prophet-5 oscillators', () => {
     expect(readout('osc2.freq', 10, { 'osc2.lo': true })).toMatch(/^30(\.0)? Hz$/);
   });
 
+  it('reads OSC B’s FREQUENCY as a note with KEYBOARD off, as no key moves it', () => {
+    expect(readout('osc2.freq', 2.4, { 'osc2.kbd': false })).toBe('C4');
+    expect(readout('osc2.freq', 4.4, { 'osc2.kbd': false })).toBe('C5');
+  });
+
   it('raises OSC B with FINE by up to a semitone, never lowers it', () => {
     expect(run({ 'osc2.fine': 5 }).osc[1].semi).toBeCloseTo(0.5, 10);
     expect(run({ 'osc2.fine': 10 }).osc[1].semi).toBeCloseTo(1, 10);
@@ -156,6 +161,15 @@ describe('Prophet-5 Poly-Mod', () => {
     // a pulse high a quarter of the time stands half as high, on average, as a square
     expect(one({ 'osc2.pulse': true, 'osc2.pw': 5 })).toBeCloseTo(4, 10);
     expect(one({ 'osc2.pulse': true, 'osc2.pw': 2.449 })).toBeCloseTo(2, 2);
+  });
+
+  it('moves that lift with OSC B’s width when the mod wheel sweeps it', () => {
+    const set = { 'pmod.oscb': 10, 'pmod.filter': true, 'wmod.pwB': true, 'osc2.saw': false };
+    const pulse = into(run({ ...set, 'osc2.pulse': true }, WHEEL_UP), 'cutoff');
+    // the pulse's average is twice its width: a swing of 0.6 in width is one of 1.2, times Poly-Mod's 4
+    expect(pulse.lfo).toBeCloseTo(4.8, 10);
+    expect(into(run({ ...set, 'osc2.tri': true }, WHEEL_UP), 'cutoff').lfo).toBeUndefined();
+    expect(into(run({ ...set, 'osc2.pulse': true }), 'cutoff').lfo).toBeUndefined();
   });
 
   it('stops OSC A’s pulse while the envelope holds it off the end, and brings it back on release (program 3-6)', () => {
@@ -254,6 +268,14 @@ describe('Prophet-5 filter, envelopes and output', () => {
     expect(run({}, { ...CTX, bend: -1 }).tune).toBe(-7);
     expect(run({ 'out.tune': 5 }).tune).toBe(1);
     expect(prophet5.performance).toEqual({ wheel: { cc: 1 }, bend: { range: 7 } });
+  });
+
+  it('bends and tunes OSC B with KEYBOARD off as well, once', () => {
+    const at = (set: ControlValues, bend = 0) => run(set, { ...CTX, bend }).osc[1].semi;
+    expect(at({ 'osc2.kbd': false }, 1)).toBe(7);
+    expect(at({ 'osc2.kbd': false, 'out.tune': -5 })).toBe(-1);
+    // on the keyboard the engine's own `tune` does it
+    expect(at({ 'out.tune': -5 }, 1)).toBe(0);
   });
 
   it('sounds the A-440 only while it is on', () => {

@@ -49,6 +49,7 @@ import {
   fmtHz,
   fmtTime,
   level10,
+  noteName,
   pwl,
 } from '@/lib/app/synths/lib/maps';
 
@@ -96,8 +97,13 @@ const glideTime = (v: number): number => 3 * Math.pow(v / 10, 2);
 const pct = (v: number): string => `${Math.round(v * 10)} %`;
 const width = (v: number): number => 0.01 + 0.098 * v;
 const cents = (v: number): string => `+${Math.round(v * 10)} cents`;
+/** The key OSC B plays from with KEYBOARD off: middle C. */
+const FIXED_NOTE = 60;
+const hzOf = (note: number): number => 440 * Math.pow(2, (note - 69) / 12);
 /** The pitch wheel bends about a fifth either way. */
 const BEND_RANGE = 7;
+/** How far the mod wheel takes a pulse width either way, at the top. */
+const PWM_DEPTH = 0.6;
 
 const controls: Control[] = [];
 const decor: Decor[] = [];
@@ -396,7 +402,13 @@ knob('osc2.freq', L(931), ROW.mid, 'FREQUENCY', {
   def: 2.4,
   name: 'OSC B frequency',
   module: 'osc',
-  fmt: (v, values) => (values?.['osc2.lo'] ? fmtHz(loHz(v)) : fmtPitch(v)),
+  // a speed on LO FREQ, the pitch of the drone with KEYBOARD off, and an interval from the key otherwise
+  fmt: (v, values) =>
+    values?.['osc2.lo']
+      ? fmtHz(loHz(v))
+      : values?.['osc2.kbd'] === false
+        ? noteName(hzOf(FIXED_NOTE + semis(v)))
+        : fmtPitch(v),
   help: 'Pitch of OSC B in semitone steps, from an octave below the played note up. With LO FREQ on it is a speed instead, from about 0.4 to 30 Hz.',
 });
 knob('osc2.fine', L(1115), ROW.mid, 'FINE', {
@@ -759,27 +771,11 @@ const areas: Area[] = [
 ];
 
 // ── Engine mapping ────────────────────────────────────────────────────────
-const LO_REF = 440 * Math.pow(2, (60 - 69) / 12);
-
 function toEngine(v: ControlValues, ctx: EngineContext): EngineParams {
   const routes: EngineRoute[] = [];
   const route = (src: string, dst: string, amt: number): void => {
     if (amt !== 0) routes.push({ src, dst, amt });
   };
-
-  // Poly-Mod: the filter envelope and OSC B, summed, inside each voice.
-  const pe = num(v, 'pmod.env') / 10;
-  const pb = num(v, 'pmod.oscb') / 10;
-  // OSC B's sawtooth and pulse stand on ground where the triangle is centred on it, so they lift what they modulate.
-  const offsetB = (v['osc2.saw'] ? 1 : 0) + (v['osc2.pulse'] ? 2 * width(num(v, 'osc2.pw')) : 0);
-  const polyMod = (dst: string, env: number, oscB: number): void => {
-    route('env1', dst, env);
-    route('osc2', dst, oscB);
-    route('one', dst, oscB * offsetB);
-  };
-  if (v['pmod.freqA']) polyMod('pitch1', 48 * pe * pe, 24 * pb * pb);
-  if (v['pmod.pwA']) polyMod('pw1', 1.2 * pe, 0.5 * pb);
-  if (v['pmod.filter']) polyMod('cutoff', 5 * pe, 4 * pb);
 
   // Wheel-Mod: the wheel is the only depth, on a crossfade from the LFO to pink noise.
   const wheel = clamp(ctx.wheel || 0, 0, 1);
@@ -788,10 +784,28 @@ function toEngine(v: ControlValues, ctx: EngineContext): EngineParams {
     route('lfo', dst, amt * (1 - mix));
     route('pink', dst, 2 * amt * mix);
   };
+
+  // Poly-Mod: the filter envelope and OSC B, summed, inside each voice.
+  const pe = num(v, 'pmod.env') / 10;
+  const pb = num(v, 'pmod.oscb') / 10;
+  // OSC B's sawtooth and pulse stand on ground where the triangle is centred on it, so they lift what they modulate.
+  const offsetB = (v['osc2.saw'] ? 1 : 0) + (v['osc2.pulse'] ? 2 * width(num(v, 'osc2.pw')) : 0);
+  const pwmB = v['wmod.pwB'] ? PWM_DEPTH * wheel : 0;
+  const polyMod = (dst: string, env: number, oscB: number): void => {
+    route('env1', dst, env);
+    route('osc2', dst, oscB);
+    route('one', dst, oscB * offsetB);
+    // and where the wheel moves OSC B's width, the lift moves with it
+    if (v['osc2.pulse']) wheelMod(dst, 2 * oscB * pwmB);
+  };
+  if (v['pmod.freqA']) polyMod('pitch1', 48 * pe * pe, 24 * pb * pb);
+  if (v['pmod.pwA']) polyMod('pw1', 1.2 * pe, 0.5 * pb);
+  if (v['pmod.filter']) polyMod('cutoff', 5 * pe, 4 * pb);
+
   if (v['wmod.freqA']) wheelMod('pitch1', 12 * wheel * wheel);
   if (v['wmod.freqB']) wheelMod('pitch2', 12 * wheel * wheel);
-  if (v['wmod.pwA']) wheelMod('pw1', 0.6 * wheel);
-  if (v['wmod.pwB']) wheelMod('pw2', 0.6 * wheel);
+  if (v['wmod.pwA']) wheelMod('pw1', PWM_DEPTH * wheel);
+  wheelMod('pw2', pwmB);
   if (v['wmod.filter']) wheelMod('cutoff', 4 * wheel);
 
   const unison = !!v['voice.unison'];
@@ -814,6 +828,8 @@ function toEngine(v: ControlValues, ctx: EngineContext): EngineParams {
   });
   const fine = num(v, 'osc2.fine') / 10;
   const freqB = num(v, 'osc2.freq');
+  // MASTER TUNE and the pitch wheel move every oscillator. The engine's `tune` skips one that is off the keyboard.
+  const tune = num(v, 'out.tune') / 5 + clamp(ctx.bend ?? 0, -1, 1) * BEND_RANGE;
   return {
     osc: [
       {
@@ -825,9 +841,12 @@ function toEngine(v: ControlValues, ctx: EngineContext): EngineParams {
       {
         ...oscOf(2),
         // LO FREQ: the speed the knob prints is the one at middle C, and at every key with KEYBOARD off
-        semi: (v['osc2.lo'] ? 12 * Math.log2(loHz(freqB) / LO_REF) : semis(freqB)) + fine,
+        semi:
+          (v['osc2.lo'] ? 12 * Math.log2(loHz(freqB) / hzOf(FIXED_NOTE)) : semis(freqB)) +
+          fine +
+          (v['osc2.kbd'] ? 0 : tune),
         kbd: !!v['osc2.kbd'],
-        fixedNote: 60,
+        fixedNote: FIXED_NOTE,
         syncTo: -1,
       },
     ],
@@ -866,7 +885,7 @@ function toEngine(v: ControlValues, ctx: EngineContext): EngineParams {
     slew: { time: 0.1 },
     att: [1, 1],
     a440: !!v['out.a440'],
-    tune: num(v, 'out.tune') / 5 + clamp(ctx.bend ?? 0, -1, 1) * BEND_RANGE,
+    tune,
     volume: level10(num(v, 'out.volume'), 1),
   };
 }
