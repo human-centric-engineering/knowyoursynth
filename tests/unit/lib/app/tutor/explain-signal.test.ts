@@ -13,7 +13,12 @@ vi.mock('@/lib/logging', () => ({
   logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() },
 }));
 
-import { ExplainSignalCapability, SIGNAL_MAX_CHARS } from '@/lib/app/tutor/explain-signal';
+import {
+  ExplainSignalCapability,
+  PASS_INPUTS,
+  SIGNAL_MAX_CHARS,
+  SOUND_INPUTS,
+} from '@/lib/app/tutor/explain-signal';
 import { ShowOnPanelCapability } from '@/lib/app/tutor/show-on-panel';
 import { SYNTH_DEFS, type AppSynthDef } from '@/lib/app/synths/defs';
 import { controlMap, jackMap, presetState } from '@/lib/app/synths/lib/patch';
@@ -151,6 +156,73 @@ describe('explain_signal over every synth', () => {
       problems.push(...(await refused(def, cablesOf(def, more), texts)));
     }
     expect(problems).toEqual([]);
+  });
+});
+
+describe('the inputs that take sound', () => {
+  /** Inputs named as one that takes a signal is, that take a control, a gate or a clock. */
+  const CONTROL = new Set([
+    ...[
+      'gateIn',
+      'trigIn',
+      'vibIn',
+      'portaIn',
+      'fmIn',
+      'shIn',
+      'envfIn',
+      'inv1A',
+      'inv1B',
+      'inv2A',
+    ],
+    ...['dfmTrigIn', 'dfmVelIn', 'lbTrigIn', 'sbhTrigIn', 'sbhClkIn', 'i9au'],
+    // control mixers, sequencer stages, and the modulars' multiples and switch, whose jacks say when they carry sound
+    ...['c1i', 'c2i', 'c3i', 'c4i', 's960i', 'dtI', 'mu', 'sw962i'],
+  ]);
+
+  it('has every synth’s, so a new one’s input cannot be left out unnoticed', () => {
+    const unknown = SYNTH_DEFS.flatMap((def) => {
+      const edges = getSynthRouting(def)?.edges ?? [];
+      return def.jacks.flatMap((j) => {
+        const dest = (j.dir === 'in' && j.dest) || '';
+        if (!/(In|Ext|i[np]|[iI]\d|\d[AB]|mix\d|ring[AB])$/.test(dest)) return [];
+        const known =
+          SOUND_INPUTS.has(dest) ||
+          PASS_INPUTS.has(dest) ||
+          CONTROL.has(dest) ||
+          CONTROL.has(dest.replace(/\d(In)?$/, '')) ||
+          edges.some((e) => e.breaks === j.id && e.signal === 'audio');
+        return known ? [] : [`${def.id} ${j.id} (${dest})`];
+      });
+    });
+    expect(unknown).toEqual([]);
+  });
+
+  it('follows the sound back through a multiple and a spare VCA', async () => {
+    const mult = await explain(synth('grandmother'), {
+      cables: [
+        ['j.osc1_out', 'j.m1'],
+        ['j.m2', 'j.vca_in'],
+      ],
+    });
+    const path = list(mult, 'SOUND PATH NOW').join('\n');
+    expect(path).toContain('[osc1]');
+    expect(path).toContain('[mult]');
+    expect(list(mult, 'WHAT MOVES WHAT').join('\n')).not.toContain('j.osc1_out');
+    // the same multiple with an LFO in it, on its way to a pitch, is control
+    const lfo = await explain(synth('grandmother'), {
+      cables: [
+        ['j.lfo_out', 'j.m1'],
+        ['j.m2', 'j.osc1_pitch'],
+      ],
+    });
+    expect(list(lfo, 'SOUND PATH NOW').join('\n')).not.toContain('[mult]');
+  });
+
+  it('keeps a control input on the path’s own stage out of the sound', async () => {
+    const text = await explain(synth('0-coast'), {
+      cables: [['j.slope_out', 'j.dynamics_cv']],
+    });
+    expect(list(text, 'CABLES IN').join('\n')).toContain('control');
   });
 });
 

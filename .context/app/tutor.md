@@ -335,6 +335,9 @@ Things to know before changing it:
 
 - **Every id must be one `show_on_panel` takes.** `explain-signal.test.ts` sends each one, for every synth, through the
   real tool. A control the panel does not draw as it is set (another effect's page) is left out.
+- **A cable is sound or control by where it goes.** `SOUND_INPUTS` lists the inputs that take sound, and
+  `PASS_INPUTS` the multiples, attenuators and sums, which carry sound only when their own output goes on as sound. A
+  new engine input goes in one of them, or in the test's list of control inputs; the test fails until it does.
 - **It is read with the mod wheel down**, as the turn does not carry the wheel, and says what the wheel would reach.
 - **It is kept short**, as the tool loop sends it again on each later step. Each list has its own limit and says how
   many it left out, and together they keep inside `SIGNAL_MAX_CHARS` (6,500). Measured over the 63 synths, in characters:

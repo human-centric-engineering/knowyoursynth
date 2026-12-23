@@ -7,6 +7,7 @@ import { jackName } from '@/lib/app/synths/lib/explain';
 import { controlMap, displayName, formatValue, isShown, jackMap } from '@/lib/app/synths/lib/patch';
 import {
   holds,
+  reachBack,
   routingState,
   wheelReach,
   type RoutingCableState,
@@ -80,8 +81,16 @@ function fit(rows: string[], max: number): string {
 const some = (xs: string[], max: number): string =>
   xs.length > max ? `${xs.slice(0, max).join(', ')} and ${xs.length - max} more` : xs.join(', ');
 
-/** Inputs that take sound, so a cable into one is part of the sound path whatever it carries. */
-const SOUND_INPUTS = new Set([
+/** `x1i1`, `x1i2`…: one name for each number up to `n`. */
+const numbered = <T>(n: number, name: (i: number) => T): T[] =>
+  Array.from({ length: n }, (_, i) => name(i + 1));
+
+/**
+ * Inputs that take sound, so a cable into one is part of the sound path whatever it carries. One that takes the place
+ * of a sound wire inside needs no entry. `explain-signal.test.ts` fails on a synth's input that is in neither list here
+ * nor in its own list of control inputs.
+ */
+export const SOUND_INPUTS: ReadonlySet<string> = new Set([
   'extIn',
   'vcfIn',
   'vcfBpIn',
@@ -96,6 +105,44 @@ const SOUND_INPUTS = new Set([
   'preampIn',
   'out1In',
   'out2In',
+  'ringA',
+  'ringB',
+  // the Easel, the SOLAR 42N and the Labyrinth
+  'lpg2In',
+  'solExt',
+  'lbUmix2',
+  // the 900-series modulars: filters, amplifiers and mixers
+  'fb914In',
+  'lp904In',
+  'hp904In',
+  'lp923In',
+  'hp923In',
+  ...numbered(5, (n) => `a${n}ip`),
+  ...numbered(5, (n) => `a${n}in`),
+  ...numbered(3, (m) => m).flatMap((m) => numbered(4, (n) => `x${m}i${n}`)),
+]);
+
+/**
+ * Inputs of the parts that hand on whatever they are given: multiples, attenuators, sums, inverters, a spare VCA. A
+ * cable into one carries sound when the part's own output goes on as sound.
+ */
+export const PASS_INPUTS: ReadonlySet<string> = new Set([
+  'multIn',
+  'att1In',
+  'att2In',
+  'slewIn',
+  'sum1A',
+  'sum1B',
+  'sum2A',
+  'sum2B',
+  'invertIn',
+  'inv1In',
+  'inv2In',
+  'inv10In',
+  'eswA',
+  'eswB',
+  ...numbered(4, (n) => `t${n}In`),
+  ...numbered(6, (n) => `q${n}In`),
 ]);
 
 /** The synth as it is patched, with everything the words below need. */
@@ -118,15 +165,20 @@ function readSignal(panel: TutorPanel, routing: SynthRouting): Signal {
   const state = routingState(def, routing, { values, cables });
   const byId = new Map(routing.blocks.map((b) => [b.id, b]));
   const jacks = jackMap(def);
-  const sound = (c: RoutingCableState) => {
+  const into = (c: RoutingCableState): string => {
     const to = jacks[c.to];
-    return (
-      c.signal === 'audio' ||
-      routing.edges.some((e) => e.breaks === c.to && e.signal === 'audio') ||
-      (to?.dir === 'in' && SOUND_INPUTS.has(to.dest ?? ''))
-    );
+    return to?.dir === 'in' ? (to.dest ?? '') : '';
   };
-  const audio = [
+  const carrying = new Set(
+    state.cables.filter(
+      (c) =>
+        c.signal === 'audio' ||
+        routing.edges.some((e) => e.breaks === c.to && e.signal === 'audio') ||
+        SOUND_INPUTS.has(into(c))
+    )
+  );
+  const sound = (c: RoutingCableState) => carrying.has(c);
+  const links = (): [string, string][] => [
     ...routing.edges
       .filter((e) => state.edges[e.id] && e.signal === 'audio')
       .map((e): [string, string] => [e.from, e.to]),
@@ -134,6 +186,21 @@ function readSignal(panel: TutorPanel, routing: SynthRouting): Signal {
       .filter((c) => c.live && sound(c))
       .map((c): [string, string] => [c.fromBlock, c.toBlock]),
   ];
+  // back through the parts that hand a signal on, one after another; one with sound wired out of it inside is a stage
+  // of the path itself, where this input is a control (the 0-COAST's DYNAMICS)
+  const passing = state.cables.filter(
+    (c) =>
+      c.live &&
+      !sound(c) &&
+      PASS_INPUTS.has(into(c)) &&
+      !routing.edges.some((e) => e.from === c.toBlock && e.signal === 'audio')
+  );
+  for (let before = -1; before !== carrying.size;) {
+    before = carrying.size;
+    const reach = reachBack(routing.out, links());
+    for (const c of passing) if (reach.has(c.toBlock)) carrying.add(c);
+  }
+  const audio = links();
   return {
     panel,
     routing,
