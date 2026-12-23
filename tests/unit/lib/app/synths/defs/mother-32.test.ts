@@ -298,6 +298,23 @@ describe('Mother-32 cables explained', () => {
     expect(hear('j.vcmix_out', 'j.vcf_cutoff', { 'vcmix.mix': 8 })).toMatch(/steady voltage/);
   });
 
+  it('counts a voltage in VC MIX CTRL as opening the mixer, from the knob', () => {
+    const hearMixed = (mix: number, input: 'j.mix1' | 'j.mix2') =>
+      explainCable(m32, 'j.vcmix_out', 'j.vcf_cutoff', { ...m32.init, 'vcmix.mix': mix }, [
+        { from: 'j.lfo_tri', to: input },
+        ...(input === 'j.mix1' ? [{ from: 'j.assign', to: 'j.mix2' }] : []),
+        { from: 'j.eg_out', to: 'j.vcmix_ctrl' },
+        { from: 'j.vcmix_out', to: 'j.vcf_cutoff' },
+      ]);
+    // with the knob at MIX 1 the envelope still lets MIX 2 through
+    const opened = hearMixed(0, 'j.mix2');
+    expect(opened?.hear).toContain('moves the mixer');
+    expect(opened?.hear).not.toMatch(/nothing at all|Attenuator/);
+    expect(opened?.warnings.join(' ')).not.toContain('zero strength');
+    // MIX 1 is at its fullest with the envelope down
+    expect(hearMixed(0, 'j.mix1')?.hear).toContain('moves the mixer');
+  });
+
   it('says what each does from where its knob is', () => {
     expect(hear('j.eg_out', 'j.mix_cv')).toContain('MIX moves with');
     expect(hear('j.pulse_out', 'j.ext_audio', { 'mix.mix': 0 })).toContain('50 %');

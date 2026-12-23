@@ -21,7 +21,8 @@
  * - the tapers, how far the two MOD AMOUNT knobs reach, and the glide time (the CRAVE's 0 to 2 s is stated);
  * - how far a volt moves the cutoff and the LFO: 1.25 octaves, as neither tracks 1 V an octave from a direct patch;
  * - RESONANCE in the high-pass mode: a gentle lift at the cutoff that never whistles;
- * - the size of an accent, and the velocity that makes one;
+ * - the size of an accent. A key accents from velocity 115, not the hardware's 96 (its rule for recording a step): the
+ *   app plays an ordinary note at 0.8, which is 102, so 96 would accent every note;
  * - what a cable in GATE does to the keys' own gate: here it takes over from it;
  * - linear FM: the engine has none from a cable, so the FM input bends the pitch by musical interval.
  *

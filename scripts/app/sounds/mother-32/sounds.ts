@@ -560,7 +560,7 @@ export const SOUNDS: SoundSpec[] = [
       {
         id: 'vcomod.amount',
         try: 'Turn VCO MOD AMOUNT up to 10',
-        hear: 'The pulse drops out for a moment at each end of the sway.',
+        hear: 'The pulse thins to a sliver at each end of the sway, hollow in the middle.',
       },
       { id: 'lfo.rate', try: 'Turn LFO RATE up to 5', hear: 'A fast, watery warble.' },
     ],

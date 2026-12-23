@@ -420,9 +420,24 @@ interface Source {
 // The fixed voice's sound path followed back from the output, through the wiring inside it, the panel's routings and
 // the cables, as the engine connects them (`compile()` in the dsp core).
 
+/** The most a voltage that adds to attenuator 1's knob (`att1Add`) can open it. */
+const att1Most = (p: StoryParams): number =>
+  Math.min(
+    1,
+    Object.entries({ ...p.routes, ...p.cables }).reduce(
+      (sum, [k, amt]) => (p.att1Add && k.endsWith('>att1CV') ? sum + Math.abs(amt) : sum),
+      p.att?.[0] ?? 1
+    )
+  );
 /** What an attenuator lets through of its input: `p.att`, all of it where the synth has none to set. */
 const passed = (p: StoryParams, sig: string): number =>
-  sig === 'att1' ? (p.att?.[0] ?? 1) : sig === 'att2' ? (p.att?.[1] ?? 1) : 1;
+  sig === 'att1'
+    ? p.att1Add
+      ? att1Most(p)
+      : (p.att?.[0] ?? 1)
+    : sig === 'att2'
+      ? (p.att?.[1] ?? 1)
+      : 1;
 
 /** What reaches input `dst`, and how much of it: every source with some depth. */
 function feeds(p: StoryParams, dst: string): [src: string, amt: number][] {
