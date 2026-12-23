@@ -87,6 +87,7 @@ describe('the 007-families seed unit', () => {
       'kobol',
       'minimoog',
       'moog-modular-systems',
+      'mother-32',
       'ms-20',
       'music-easel',
       'ob-xa',
