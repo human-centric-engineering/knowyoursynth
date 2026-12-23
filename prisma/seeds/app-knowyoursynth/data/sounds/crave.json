@@ -1,0 +1,349 @@
+{
+  "synth": "crave",
+  "version": 1,
+  "sounds": [
+    {
+      "id": "crave-arp-climber",
+      "name": "Climbing Arp",
+      "ref": "The CRAVE’s arpeggiator, which the Mother-32 has no answer to: hold a chord and it climbs it at TEMPO",
+      "artist": "Synth arpeggio",
+      "tags": ["seq", "arp", "pluck"],
+      "level": 1,
+      "blurb": "Hold a chord and it runs upwards by itself, crisp and even.",
+      "how": "The CRAVE plays one note at a time, so a held chord is only its last key, until ARP is on. Then it steps through every held key at TEMPO. SUSTAIN OFF starts the envelope again on each step, which keeps the run crisp.",
+      "phrase": {
+        "bpm": 116,
+        "loop": true,
+        "steps": [
+          [0, 45, 3.9],
+          [0, 52, 3.9],
+          [0, 57, 3.9],
+          [0, 60, 3.9],
+          [4, 41, 3.9],
+          [4, 48, 3.9],
+          [4, 57, 3.9],
+          [4, 60, 3.9]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Turn the arpeggiator on",
+          "module": "mode",
+          "why": "One press of ARP, then hold a chord.\n- ARP / SET END On\n- Listen for: the held keys played one by one, upwards.",
+          "set": {
+            "arp.on": "on"
+          }
+        },
+        {
+          "title": "Pluck each step",
+          "module": "env",
+          "why": "SUSTAIN OFF and a short DECAY, so each step is its own note.\n- SUSTAIN ON/OFF OFF\n- DECAY 6.2 · 260 ms",
+          "set": {
+            "eg.sustain": "off",
+            "eg.decay": 6.2
+          }
+        },
+        {
+          "title": "Give it a snap",
+          "module": "filter",
+          "why": "CUTOFF down, and the envelope opening it on every step.\n- CUTOFF 4.3 · 390 Hz\n- RESONANCE 4.5\n- VCF MOD amount 4.5 · +3.6 oct\n- Listen for: a bright tick at the front of each step.",
+          "set": {
+            "vcf.cutoff": 4.3,
+            "vcf.resonance": 4.5,
+            "vcf.mod_amount": 4.5
+          }
+        }
+      ],
+      "context": {
+        "arp.on": "In this sound: on while the chord is held. Let go and it stops."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.cutoff",
+          "try": "Turn CUTOFF slowly up as it runs",
+          "hear": "The run opening out, the classic build."
+        },
+        {
+          "id": "eg.decay",
+          "try": "Turn DECAY down to 4.5",
+          "hear": "Clipped, ticking steps."
+        }
+      ]
+    },
+    {
+      "id": "crave-latched-sweep",
+      "name": "Latched Sweep",
+      "ref": "ARP pressed twice, so the pattern runs on with no hands on the keys, and both are free for the filter",
+      "artist": "Synth arpeggio",
+      "tags": ["seq", "arp", "filter"],
+      "level": 2,
+      "blurb": "An arpeggio that carries on by itself while the filter sweeps over it.",
+      "how": "The second press of ARP latches the chord: it goes on after you let go, until a new chord takes over. That leaves the filter to the LFO, one slow sweep over many notes. The pulse, tuned an octave down, keeps it dark.",
+      "phrase": {
+        "bpm": 124,
+        "loop": true,
+        "steps": [
+          [0, 57, 0.9],
+          [0, 60, 0.9],
+          [0, 64, 0.9],
+          [0, 69, 0.9]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Latch a chord",
+          "module": "mode",
+          "why": "ARP pressed twice, then a chord played and let go.\n- ARP / SET END Latched\n- Listen for: the notes going on after your hands have left.",
+          "set": {
+            "arp.on": "latch"
+          }
+        },
+        {
+          "title": "Darker, shorter",
+          "module": "osc",
+          "why": "The pulse an octave down, and SUSTAIN OFF to separate the steps.\n- OSC SHAPE Pulse\n- OSC FREQUENCY −5 · -12 st\n- SUSTAIN ON/OFF OFF\n- DECAY 6.4 · 300 ms",
+          "set": {
+            "vco.wave": "pulse",
+            "vco.freq": -5,
+            "eg.sustain": "off",
+            "eg.decay": 6.4
+          }
+        },
+        {
+          "title": "Sweep over it",
+          "module": "filter",
+          "why": "The LFO, slower than a bar, on the cutoff.\n- CUTOFF 5.1 · 678 Hz\n- RESONANCE 6\n- VCF MOD SOURCE LFO\n- VCF MOD amount 4 · ±2.0 oct\n- LFO RATE 0.8 · 0.19 Hz\n- Listen for: the same few notes, brighter and darker in long waves.",
+          "set": {
+            "vcf.cutoff": 5.1,
+            "vcf.resonance": 6,
+            "vcf.mod_source": "lfo",
+            "vcf.mod_amount": 4,
+            "lfo.rate": 0.8
+          }
+        }
+      ],
+      "context": {
+        "arp.on": "In this sound: latched. Turn it off to stop the notes."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.resonance",
+          "try": "Turn RESONANCE up to 7.5",
+          "hear": "The sweep starts to whistle."
+        },
+        {
+          "id": "vcf.mode",
+          "try": "Turn MODE to HI",
+          "hear": "The body goes, and the pattern thins to a glitter."
+        }
+      ]
+    },
+    {
+      "id": "crave-half-sustain",
+      "name": "Knock and Hold",
+      "ref": "The SUSTAIN level knob, which the Mother-32 lacks: a loud front that settles to a quieter held note",
+      "artist": "Synth bass",
+      "tags": ["bass", "analog", "filter"],
+      "level": 1,
+      "blurb": "A bass that knocks, then stays: half pluck, half held note.",
+      "how": "On the Mother-32 a held note is either at full or falling to nothing. The CRAVE’s SUSTAIN knob sets a level between. The envelope jumps to the top, falls by DECAY to that level and stays there, and as it drives the filter too, the note starts bright and holds dark.",
+      "phrase": {
+        "bpm": 98,
+        "loop": true,
+        "steps": [
+          [0, 36, 1.4, 1],
+          [1.5, 36, 0.4],
+          [2, 43, 0.9],
+          [3, 41, 0.4],
+          [3.5, 39, 0.4]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Hold at a lower level",
+          "module": "env",
+          "why": "The switch stays ON; the SUSTAIN knob comes down, and DECAY is how fast it gets there.\n- SUSTAIN level 4 · 3.2 V\n- DECAY 5.8 · 190 ms\n- Listen for: a knock, then a quieter note for as long as you hold it.",
+          "set": {
+            "eg.sustain_level": 4,
+            "eg.decay": 5.8
+          }
+        },
+        {
+          "title": "Take the filter with it",
+          "module": "filter",
+          "why": "CUTOFF low, with the same envelope opening it.\n- CUTOFF 2.8 · 138 Hz\n- RESONANCE 3.5\n- VCF MOD amount 5.5 · +4.4 oct\n- Listen for: a bright front and a dark, steady body.",
+          "set": {
+            "vcf.cutoff": 2.8,
+            "vcf.resonance": 3.5,
+            "vcf.mod_amount": 5.5
+          }
+        }
+      ],
+      "context": {
+        "eg.sustain_level": "In this sound: how loud, and how bright, the held part is."
+      },
+      "tweaks": [
+        {
+          "id": "eg.sustain_level",
+          "try": "Turn the SUSTAIN knob to 8",
+          "hear": "The knock almost gone: an organ-like bass."
+        },
+        {
+          "id": "eg.sustain",
+          "try": "Turn the SUSTAIN switch to OFF",
+          "hear": "No held part at all, only the pluck."
+        }
+      ]
+    },
+    {
+      "id": "crave-rubber-line",
+      "name": "Rubber Line",
+      "ref": "A gliding, accented line through a resonant filter; notes struck hard are accented, as the CRAVE does with MIDI",
+      "artist": "Sequencer music",
+      "tags": ["bass", "acid", "seq"],
+      "level": 2,
+      "blurb": "A squelching, sliding bass line that jumps out on its accents.",
+      "how": "The reverse saw of the CRAVE’s 3340 oscillator sounds as any saw does here. The filter does the talking: low, resonant and thrown open by a short envelope. A note played hard is an accent, which lifts the filter and the loudness by a fixed amount, and GLIDE bends one note into the next.",
+      "phrase": {
+        "bpm": 128,
+        "loop": true,
+        "steps": [
+          [0, 33, 0.2, 1],
+          [0.25, 33, 0.2],
+          [0.75, 45, 0.2],
+          [1, 33, 0.2],
+          [1.5, 36, 0.2, 1],
+          [1.75, 33, 0.2],
+          [2.25, 40, 0.2],
+          [2.5, 33, 0.2, 1],
+          [3, 31, 0.2],
+          [3.25, 43, 0.2],
+          [3.5, 33, 0.2],
+          [3.75, 36, 0.2, 1]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Low and resonant",
+          "module": "filter",
+          "why": "CUTOFF well down and RESONANCE just short of the whistle.\n- CUTOFF 3.1 · 170 Hz\n- RESONANCE 7\n- Listen for: a hollow, nasal thud.",
+          "set": {
+            "vcf.cutoff": 3.1,
+            "vcf.resonance": 7
+          }
+        },
+        {
+          "title": "Throw it open",
+          "module": "env",
+          "why": "SUSTAIN OFF and a short DECAY, with VCF MOD sending it to the cutoff.\n- SUSTAIN ON/OFF OFF\n- DECAY 6 · 220 ms\n- VCF MOD amount 4 · +3.2 oct\n- Listen for: a squelch on every note, and a louder one on the accents.",
+          "set": {
+            "eg.sustain": "off",
+            "eg.decay": 6,
+            "vcf.mod_amount": 4
+          }
+        },
+        {
+          "title": "Slide",
+          "module": "glide",
+          "why": "A short GLIDE between the notes.\n- GLIDE 3 · 54 ms",
+          "set": {
+            "glide.time": 3
+          }
+        }
+      ],
+      "context": {
+        "vcf.resonance": "In this sound: 7 squelches; from about 8 the filter whistles by itself."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.cutoff",
+          "try": "Turn CUTOFF up and down as it plays",
+          "hear": "The line opening from a mutter to a scream."
+        },
+        {
+          "id": "vcf.mod_polarity",
+          "try": "Turn MOD POLARITY to NEG and CUTOFF up to 6",
+          "hear": "The squelch turned over: each note opens as it dies."
+        }
+      ]
+    },
+    {
+      "id": "crave-soft-reed",
+      "name": "Soft Reed",
+      "ref": "A narrow pulse with a slow front and a SUSTAIN level a little down, like a reed settling into its note",
+      "artist": "Synth lead",
+      "tags": ["lead", "analog", "pwm"],
+      "level": 2,
+      "blurb": "A nasal, woody lead that leans into each note and then relaxes.",
+      "how": "A pulse well off its centre is thin and nasal, near an oboe. ATTACK gives the breath time to arrive, and SUSTAIN a little below full lets the note relax after it. A light vibrato on the pitch finishes it.",
+      "phrase": {
+        "bpm": 80,
+        "loop": true,
+        "steps": [
+          [0, 62, 1.4],
+          [1.5, 65, 0.45],
+          [2, 69, 1.4],
+          [3.5, 67, 0.45],
+          [4, 65, 0.9],
+          [5, 64, 0.9],
+          [6, 62, 1.9]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A narrow pulse",
+          "module": "osc",
+          "why": "SHAPE on the pulse and PULSE WIDTH well left.\n- OSC SHAPE Pulse\n- PULSE WIDTH 1.6 · 19 %\n- Listen for: a thin, nasal buzz.",
+          "set": {
+            "vco.wave": "pulse",
+            "vco.pw": 1.6
+          }
+        },
+        {
+          "title": "Shape the breath",
+          "module": "env",
+          "why": "A soft start, then a small fall to the held level.\n- ATTACK 5 · 77 ms\n- DECAY 6.4 · 300 ms\n- SUSTAIN level 6.5 · 5.2 V",
+          "set": {
+            "eg.attack": 5,
+            "eg.decay": 6.4,
+            "eg.sustain_level": 6.5
+          }
+        },
+        {
+          "title": "Round the tone",
+          "module": "filter",
+          "why": "CUTOFF down, with the envelope opening it as the note arrives.\n- CUTOFF 5.5 · 893 Hz\n- RESONANCE 2.5\n- VCF MOD amount 1.8 · +1.4 oct",
+          "set": {
+            "vcf.cutoff": 5.5,
+            "vcf.resonance": 2.5,
+            "vcf.mod_amount": 1.8
+          }
+        },
+        {
+          "title": "A light vibrato",
+          "module": "osc",
+          "why": "The LFO on the pitch, only just.\n- OSC MOD amount 0.7 · ±0.3 st at ±5 V\n- LFO RATE 4.8 · 5.03 Hz\n- Listen for: the note leaning in, settling and trembling a little.",
+          "set": {
+            "vcomod.amount": 0.7,
+            "lfo.rate": 4.8
+          }
+        }
+      ],
+      "context": {
+        "vco.pw": "In this sound: the reed. Nearer the centre it is a clarinet."
+      },
+      "tweaks": [
+        {
+          "id": "vco.pw",
+          "try": "Turn PULSE WIDTH to 5",
+          "hear": "Rounder and hollower: a clarinet."
+        },
+        {
+          "id": "eg.attack",
+          "try": "Turn ATTACK down to 2",
+          "hear": "The breath goes, and it is an organ stop."
+        }
+      ]
+    }
+  ]
+}

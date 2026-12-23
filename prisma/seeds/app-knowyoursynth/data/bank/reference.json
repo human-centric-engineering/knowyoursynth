@@ -502,7 +502,8 @@
       "maker": "Behringer",
       "year": "2019",
       "kind": "semi-modular",
-      "text": "A compact semi-modular synth of Behringer's own design with a patch bay and a built-in sequencer.",
+      "recreationOf": "moog-mother-32",
+      "text": "A recreation of the Moog Mother-32's voice, 32-step sequencer and 32-jack patchbay with a 3340 oscillator, adding a sustain level, an arpeggiator, MIDI output, USB, a headphone jack and a poly chain of up to 16 units.",
       "source": "https://www.gearnews.com/behringer-pro-1-and-crave-are-on-their-way"
     },
     {
@@ -4241,15 +4242,6 @@
       "recreationOf": "moog-model-15",
       "text": "A hand-built recreation of the 1973 Model 15 in a run of 150, made from the original circuit board films with photo-etched aluminium panels.",
       "source": "https://xlr8r.com/news/moog-to-begin-manufacturing-classic-large-format-modular-synthesizers/"
-    },
-    {
-      "id": "moog-mother-32",
-      "name": "Moog Mother-32",
-      "maker": "Moog Music",
-      "year": "2015",
-      "kind": "semi-modular",
-      "text": "A tabletop semi-modular with one oscillator, a ladder filter switchable between lowpass and highpass, a 32-step sequencer, a 13-note keypad and a 32-point patch bay, removable as a Eurorack module.",
-      "source": "https://en.wikipedia.org/wiki/Moog_Mother-32"
     },
     {
       "id": "moog-system-35-2015",

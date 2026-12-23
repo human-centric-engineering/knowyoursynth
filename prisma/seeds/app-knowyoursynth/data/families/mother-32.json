@@ -1,0 +1,21 @@
+{
+  "id": "mother-32",
+  "name": "Mother-32",
+  "defaultMember": "crave",
+  "members": [
+    {
+      "slug": "crave",
+      "label": "CRAVE",
+      "instrument": "behringer-crave",
+      "synth": "crave",
+      "differences": "Behringer's version of the Mother-32: the same voice, 32-step sequencer and patch points, laid out with the patchbay along the top. Its oscillator is a 3340 with a reverse saw. It adds a SUSTAIN level knob, an arpeggiator, MIDI out and USB, a poly chain of up to 16 units, and a headphone jack on the panel."
+    },
+    {
+      "slug": "mother-32",
+      "label": "Mother-32",
+      "instrument": "moog-mother-32",
+      "synth": "mother-32",
+      "differences": "The original, Moog's first semi-modular of 2015, for the desktop or a Eurorack case. Its envelope has a SUSTAIN switch and no level, it has a MIDI input only and no arpeggiator, and its ASSIGN output sends the clock as shipped."
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "synth": "mother-32",
+  "unusual": [
+    {
+      "target": "mix.mix",
+      "text": "One knob is the whole mixer: a fade from the oscillator to the noise. A cable in EXT AUDIO takes the noise’s place, so the same knob can blend in the pulse, the filter’s own output, or silence."
+    },
+    {
+      "target": "vco.wave",
+      "text": "The switch only picks what MIX hears. The saw and the pulse are both always at their jacks, so patching VCO PULSE into EXT AUDIO gives you both waves at once from one oscillator."
+    },
+    {
+      "target": "vco.pw",
+      "text": "Modulated past either end, the pulse’s width reaches nothing and the sound drops out. That is by design, and with a slow LFO it makes a rhythm."
+    },
+    {
+      "target": "vcf.mode",
+      "text": "The high pass has no resonance of its own. Patch the VCF output back into EXT AUDIO and MIX becomes its resonance, up to a howl."
+    },
+    {
+      "target": "vcf.resonance",
+      "text": "From about 3 o’clock in low pass the filter sings a sine by itself. With a cable that carries nothing in EXT AUDIO and MIX fully right, that sine is all you hear: a second oscillator."
+    },
+    {
+      "target": "eg.sustain",
+      "text": "The switch changes how notes join. ON holds the note, and overlapping keys do not start the envelope again; OFF makes every note a fresh pluck."
+    },
+    {
+      "target": "vca.mode",
+      "text": "ON holds the amplifier open, so the synth drones with no key down. The envelope is then free to do something else."
+    },
+    {
+      "target": "lfo.rate",
+      "text": "The LFO goes up to 350 Hz, well into hearing, so it can be a second oscillator for clangs and rough, vocal tones."
+    },
+    {
+      "target": "vcmix.mix",
+      "text": "The VC mixer is wired to nothing. By cable it is a fader, a second amplifier, or a source of steady voltage. It also trims a voltage: KB into MIX 2 with VC MIX at 8, and out to VCF CUTOFF, makes the filter play in tune."
+    },
+    {
+      "target": "j.vcf_cutoff",
+      "text": "A volt here does not move the filter a neat octave, so KB patched straight in goes out of tune over a few octaves. Send it through the VC mixer first."
+    },
+    {
+      "target": "j.lfo_rate",
+      "text": "KB here ties the LFO’s speed to the note, for vibrato that quickens as you play higher."
+    },
+    {
+      "target": "j.assign",
+      "text": "The one output that can be sixteen different things, chosen in the setup pages: the clock, accents, a step’s ramp, or a MIDI controller as a voltage. As shipped it is the clock, which drives a DFAM’s ADV / CLOCK."
+    }
+  ],
+  "limits": {
+    "intro": "The whole voice is modelled: the oscillator with both waves at once, its modulation section, MIX with the noise and EXT AUDIO, the ladder filter in low and high pass, the envelope, the amplifier, the LFO up to audio rate, the VC mixer and the multiple, with the patch points that carry sound and modulation.",
+    "items": [
+      {
+        "title": "Playing it from the keys",
+        "text": "The app’s keyboard plays the synth, and the app’s sequencer stands for its own: RUN/STOP works it, the thirteen keys put their note on the chosen step, HOLD / REST and RESET / ACCENT make it a rest or an accent, and the two arrows move it an octave. A key struck hard is an accent, as MIDI velocity is on the hardware when it records."
+      },
+      {
+        "title": "What is not modelled",
+        "text": "The hardware’s stored patterns, its SHIFT functions, swing, ratchets and the setup pages; the TEMPO, RUN/STOP, RESET and HOLD jacks, which drive its sequencer; the ASSIGN output’s sources other than the clock; the four trimmers beside the knobs; the Eurorack mounting. Some early units let a little of the LFO into the pitch, which Moog said it corrected, and that is left out. The VCO LIN FM input is linear on the hardware; here it bends the pitch by musical interval."
+      },
+      {
+        "title": "What the sources leave open",
+        "text": "The manual gives no range for GLIDE; here it reaches 2 seconds. How far the two MOD amounts reach, how far a volt moves the filter and the LFO (1.25 octaves here), the size of an accent and the tapers are the app’s. The manual does not say whether a cable in GATE joins the keys or replaces them; here it replaces them. RESONANCE in high pass only adds a little body, as the manual calls that mode non-resonant."
+      }
+    ]
+  }
+}
