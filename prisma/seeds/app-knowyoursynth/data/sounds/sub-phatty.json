@@ -1,0 +1,1135 @@
+{
+  "synth": "sub-phatty",
+  "version": 1,
+  "sounds": [
+    {
+      "id": "sp-sub-bass",
+      "name": "Saw and Sub Bass",
+      "ref": "A sawtooth with a square an octave under it, short and heavy, for 2010s electro and hip-hop",
+      "artist": "Various",
+      "tags": ["bass", "electro", "hip-hop", "moog"],
+      "level": 1,
+      "blurb": "A short, heavy bass: a sawtooth on top for the edge, the sub oscillator under it for the weight.",
+      "how": "The sub oscillator plays a square an octave below Oscillator 1, so the bass gets its weight without using up Oscillator 2. The filter starts low and its envelope opens it for a moment on each note, which is the pluck you hear at the front.",
+      "phrase": {
+        "bpm": 96,
+        "loop": true,
+        "steps": [
+          [0, 36, 0.7],
+          [0.75, 36, 0.2],
+          [1.5, 39, 0.4],
+          [2, 36, 0.4],
+          [2.5, 34, 0.4],
+          [3.25, 31, 0.6],
+          [4, 36, 0.7],
+          [4.75, 36, 0.2],
+          [5.5, 43, 0.4],
+          [6, 41, 0.4],
+          [6.5, 39, 0.4],
+          [7.25, 34, 0.6]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Add the sub oscillator",
+          "module": "mixer",
+          "why": "Bring in the square under Oscillator 1.\n- MIXER SUB OSC 6: as loud as it goes without overdriving the filter\n- Listen for: the same notes with a floor under them.",
+          "set": {
+            "mixer.sub": 6
+          }
+        },
+        {
+          "title": "Shut the filter most of the way",
+          "module": "filter",
+          "why": "Take the buzz off, and let the filter envelope put some back at the start of each note.\n- CUTOFF 3 · 159 Hz: dark when the note settles\n- FILTER EG AMOUNT +2: the envelope opens it from there\n- RESONANCE 2\n- Listen for: a dull thud with a little brightness on it.",
+          "set": {
+            "vcf.cutoff": 3,
+            "vcf.eg_amt": 2,
+            "vcf.res": 2
+          }
+        },
+        {
+          "title": "Shape the pluck",
+          "module": "env",
+          "why": "A quick fall on the filter envelope, down to nothing.\n- FILTER DECAY 5.6 · 200 ms: how long the pluck lasts\n- FILTER SUSTAIN 0\n- AMP RELEASE 4 · 32 ms\n- Listen for: each note starting with a bite and settling to a hum.",
+          "set": {
+            "feg.decay": 5.6,
+            "feg.sustain": 0,
+            "aeg.release": 4
+          }
+        }
+      ],
+      "context": {
+        "mixer.sub": "In this sound: the weight.",
+        "feg.decay": "In this sound: the length of the pluck."
+      },
+      "tweaks": [
+        {
+          "id": "mixer.sub",
+          "try": "Turn SUB OSC to 12",
+          "hear": "The bass thickens and starts to growl, as the filter is overdriven."
+        },
+        {
+          "id": "feg.decay",
+          "try": "Turn the filter DECAY to 6.5",
+          "hear": "A longer, wah-like opening."
+        }
+      ]
+    },
+    {
+      "id": "sp-growl-bass",
+      "name": "Overdriven Growl Bass",
+      "ref": "Every mixer channel past its clean mark and MULTIDRIVE behind them, a snarling bass for 2010s dance music",
+      "artist": "Various",
+      "tags": ["bass", "distortion", "electro house"],
+      "level": 2,
+      "blurb": "A snarling bass made by overloading the filter from the front and distorting it again from behind.",
+      "how": "The Sub Phatty can distort in two places. Mixer levels past 6 push the filter’s input, which thickens the sound and rounds its edges. MULTIDRIVE works after the filter, so it roughens whatever the filter let through, resonance included.",
+      "phrase": {
+        "bpm": 126,
+        "loop": true,
+        "steps": [
+          [0, 33, 0.4],
+          [0.75, 33, 0.2],
+          [1, 45, 0.2],
+          [1.5, 33, 0.4],
+          [2.25, 36, 0.2],
+          [2.5, 33, 0.4],
+          [3, 31, 0.4],
+          [3.5, 32, 0.4]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Stack three channels",
+          "module": "mixer",
+          "why": "Turn the oscillators and the sub past 6, the clean mark.\n- MIXER OSC 1 9\n- MIXER OSC 2 9\n- MIXER SUB OSC 9\n- OSC 2 WAVE 6.7 · square: a square, against Oscillator 1’s sawtooth\n- Listen for: a wall of tone, already rough at the edges.",
+          "set": {
+            "mixer.osc1": 9,
+            "mixer.osc2": 9,
+            "mixer.sub": 9,
+            "osc2.wave": 6.7
+          }
+        },
+        {
+          "title": "Pull them apart",
+          "module": "osc",
+          "why": "Tune Oscillator 2 very slightly sharp, so the two are never quite the same.\n- OSC 2 FREQUENCY 0.1 · +0.10 st\n- Listen for: a slow churn in each held note.",
+          "set": {
+            "osc2.freq": 0.1
+          }
+        },
+        {
+          "title": "Close the filter with an edge on it",
+          "module": "filter",
+          "why": "Resonance gives the distortion something to grab.\n- CUTOFF 3.4 · 209 Hz\n- RESONANCE 4.5\n- FILTER EG AMOUNT +2.2\n- Listen for: a darker, more vocal tone.",
+          "set": {
+            "vcf.cutoff": 3.4,
+            "vcf.res": 4.5,
+            "vcf.eg_amt": 2.2
+          }
+        },
+        {
+          "title": "Tighten the movement",
+          "module": "env",
+          "why": "A fast fall makes every note bark.\n- FILTER DECAY 5.3 · 140 ms\n- FILTER SUSTAIN 1\n- Listen for: a short “yow” on each note.",
+          "set": {
+            "feg.decay": 5.3,
+            "feg.sustain": 1
+          }
+        },
+        {
+          "title": "Drive what comes out",
+          "module": "filter",
+          "why": "MULTIDRIVE after the filter turns the bark into a snarl.\n- MULTIDRIVE 7: past the warm half of its travel\n- Listen for: the resonance breaking up along with the notes.",
+          "set": {
+            "vcf.drive": 7
+          }
+        }
+      ],
+      "context": {
+        "vcf.drive": "In this sound: the snarl.",
+        "mixer.osc1": "In this sound: one of three levels overloading the filter."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.drive",
+          "try": "Turn MULTIDRIVE to 0",
+          "hear": "The mixer’s overload by itself: thick, but no longer snarling."
+        },
+        {
+          "id": "vcf.res",
+          "try": "Turn RESONANCE to 6.5",
+          "hear": "A screaming edge on every bark."
+        }
+      ]
+    },
+    {
+      "id": "sp-kick",
+      "name": "Triangle Kick Drum",
+      "ref": "The kick drum of the User’s Manual, its answer to the Roland TR-808’s",
+      "artist": "Moog Music",
+      "tags": ["perc", "kick", "808", "hip-hop"],
+      "level": 1,
+      "blurb": "A deep, round, ringing kick drum made from one low triangle wave.",
+      "how": "A drum machine’s kick is close to a sine wave that starts at once and dies away. A triangle is nearly there already, and the filter takes off the few overtones it has. The manual plays it on the lowest key; this riff sits higher, so small speakers can carry it.",
+      "phrase": {
+        "bpm": 88,
+        "loop": true,
+        "steps": [
+          [0, 52, 0.5],
+          [1.75, 52, 0.5],
+          [2.5, 52, 0.5],
+          [4, 52, 0.5],
+          [5.25, 52, 0.5],
+          [6.5, 52, 0.5],
+          [7.25, 52, 0.5]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A low triangle",
+          "module": "osc",
+          "why": "The softest wave, in the lowest octave, with the keyboard shifted down another.\n- OSC 1 OCTAVE 16'\n- OSC 1 WAVE 0 · triangle\n- OCTAVE (pitch) −1\n- Listen for: a deep, plain hum.",
+          "set": {
+            "osc1.octave": "16",
+            "osc1.wave": 0,
+            "pitch.octave": "-1"
+          }
+        },
+        {
+          "title": "Let it die away",
+          "module": "amp",
+          "why": "No sustain, and about a second to fall whether the key is held or not.\n- AMP SUSTAIN 0\n- AMP DECAY 7 · 1.0 s\n- AMP RELEASE 7 · 1.0 s\n- Listen for: a boom that rings and fades.",
+          "set": {
+            "aeg.sustain": 0,
+            "aeg.decay": 7,
+            "aeg.release": 7
+          }
+        },
+        {
+          "title": "Round it off",
+          "module": "filter",
+          "why": "Filter out the triangle’s last overtones, then add a little drive for thump.\n- CUTOFF 4 · 317 Hz\n- MULTIDRIVE 2: about 9 o’clock\n- Listen for: a smooth, solid kick.",
+          "set": {
+            "vcf.cutoff": 4,
+            "vcf.drive": 2
+          }
+        }
+      ],
+      "context": {
+        "aeg.decay": "In this sound: how long the kick rings.",
+        "osc1.wave": "In this sound: a triangle, the nearest wave to a sine."
+      },
+      "tweaks": [
+        {
+          "id": "aeg.decay",
+          "try": "Turn the amplifier DECAY to 5.5",
+          "hear": "A short, dry thud."
+        },
+        {
+          "id": "vcf.drive",
+          "try": "Turn MULTIDRIVE to 8",
+          "hear": "A hard, buzzing kick."
+        }
+      ]
+    },
+    {
+      "id": "sp-snare",
+      "name": "Pink Noise Snare",
+      "ref": "A burst of noise over a short, falling thump, the snare of early 1980s drum machines",
+      "artist": "Various",
+      "tags": ["perc", "snare", "electro", "80s"],
+      "level": 2,
+      "blurb": "A snare in two parts: noise for the wires, a quick thump for the skin.",
+      "how": "A snare drum is a drum with a rattle under it. The noise is the rattle, and Oscillator 1’s triangle is the drum. One envelope closes the filter while the other fades the sound, so the hit starts bright and ends dull.",
+      "phrase": {
+        "bpm": 104,
+        "loop": true,
+        "steps": [
+          [1, 55, 0.2],
+          [3, 55, 0.2],
+          [5, 55, 0.2],
+          [6.75, 55, 0.2, 0.5],
+          [7, 55, 0.2],
+          [7.5, 55, 0.2, 0.6]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Noise over a triangle",
+          "module": "mixer",
+          "why": "Turn the noise up past its clean mark, and soften Oscillator 1 to a triangle.\n- MIXER NOISE 9\n- MIXER OSC 1 5\n- OSC 1 WAVE 0 · triangle\n- Listen for: a waterfall with a note in it.",
+          "set": {
+            "mixer.noise": 9,
+            "mixer.osc1": 5,
+            "osc1.wave": 0
+          }
+        },
+        {
+          "title": "One short hit",
+          "module": "amp",
+          "why": "No sustain and a quick fall.\n- AMP SUSTAIN 0\n- AMP DECAY 5.7 · 220 ms\n- AMP RELEASE 5.7 · 220 ms\n- Listen for: a burst instead of a rush.",
+          "set": {
+            "aeg.sustain": 0,
+            "aeg.decay": 5.7,
+            "aeg.release": 5.7
+          }
+        },
+        {
+          "title": "Bright, then dull",
+          "module": "filter",
+          "why": "The filter envelope drops the cutoff as the hit fades.\n- CUTOFF 6 · 1.3 kHz\n- FILTER EG AMOUNT +2.5\n- FILTER SUSTAIN 0\n- FILTER DECAY 4.8 · 79 ms\n- Listen for: a crack at the front and a softer tail.",
+          "set": {
+            "vcf.cutoff": 6,
+            "vcf.eg_amt": 2.5,
+            "feg.sustain": 0,
+            "feg.decay": 4.8
+          }
+        }
+      ],
+      "context": {
+        "mixer.noise": "In this sound: the snare wires.",
+        "aeg.decay": "In this sound: how long the hit lasts."
+      },
+      "tweaks": [
+        {
+          "id": "mixer.osc1",
+          "try": "Turn OSC 1 to 0",
+          "hear": "Only the rattle, close to a hand clap."
+        },
+        {
+          "id": "aeg.decay",
+          "try": "Turn the amplifier DECAY to 6.6",
+          "hear": "A long, crashing snare."
+        }
+      ]
+    },
+    {
+      "id": "sp-singing-lead",
+      "name": "Singing Lead",
+      "ref": "A warm, sliding solo voice with vibrato on the wheel, in the tradition of 1970s progressive rock",
+      "artist": "Progressive rock",
+      "tags": ["lead", "prog", "70s", "glide", "wheel"],
+      "level": 1,
+      "blurb": "A warm solo voice that slides between notes, with vibrato when you push the mod wheel.",
+      "how": "Two oscillators nearly in tune make one wide voice. A short glide joins the notes as a singer would. The vibrato follows the manual: a little PITCH AMT, LFO RATE at 6, and the wheel to bring it in on the long notes.",
+      "phrase": {
+        "bpm": 80,
+        "loop": true,
+        "steps": [
+          [0, 64, 1.4],
+          [1.5, 67, 0.4],
+          [2, 71, 1.9],
+          [4, 69, 0.9],
+          [5, 67, 0.4],
+          [5.5, 66, 0.4],
+          [6, 64, 1.9]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Two voices as one",
+          "module": "osc",
+          "why": "Bring Oscillator 2 in, a hair sharp and closer to a square.\n- MIXER OSC 2 6\n- OSC 2 WAVE 5 · saw → square\n- OSC 2 FREQUENCY 0.06 · +0.06 st\n- Listen for: a wider tone that moves slowly by itself.",
+          "set": {
+            "mixer.osc2": 6,
+            "osc2.wave": 5,
+            "osc2.freq": 0.06
+          }
+        },
+        {
+          "title": "Take the glare off",
+          "module": "filter",
+          "why": "Half close the filter, and let it follow the keys so high notes are not dull.\n- CUTOFF 5.4 · 834 Hz\n- FILTER KB AMOUNT 5\n- FILTER EG AMOUNT +1.2\n- RESONANCE 1.5\n- Listen for: a rounder, more vocal sound.",
+          "set": {
+            "vcf.cutoff": 5.4,
+            "vcf.kb_amt": 5,
+            "vcf.eg_amt": 1.2,
+            "vcf.res": 1.5
+          }
+        },
+        {
+          "title": "Join the notes",
+          "module": "glide",
+          "why": "A short slide between notes.\n- GLIDE RATE 1.6 · 130 ms\n- AMP RELEASE 4.5 · 56 ms\n- Listen for: each note scooping into the next.",
+          "set": {
+            "pitch.glide": 1.6,
+            "aeg.release": 4.5
+          }
+        },
+        {
+          "title": "Vibrato on the wheel",
+          "module": "mod",
+          "why": "Set how deep the vibrato can go. The mod wheel does the rest.\n- MOD PITCH AMT 2\n- LFO RATE 6 · 6.31 Hz\n- Listen for: no change until you push the wheel up, then a gentle waver.",
+          "set": {
+            "mod.pitch_amt": 2,
+            "lfo.rate": 6
+          }
+        }
+      ],
+      "context": {
+        "mod.pitch_amt": "In this sound: the deepest the vibrato can go, with the wheel fully up.",
+        "pitch.glide": "In this sound: the scoop between notes."
+      },
+      "tweaks": [
+        {
+          "id": "pitch.glide",
+          "try": "Turn GLIDE RATE to 3.5",
+          "hear": "Long, theatrical slides."
+        },
+        {
+          "id": "osc2.freq",
+          "try": "Turn FREQUENCY to +7",
+          "hear": "A fifth above every note."
+        }
+      ]
+    },
+    {
+      "id": "sp-sync-lead",
+      "name": "Sync Tear Lead",
+      "ref": "A hard, tearing lead whose tone sweeps when the mod wheel goes up, from 1980s new wave",
+      "artist": "New wave",
+      "tags": ["lead", "sync", "80s", "wheel"],
+      "level": 2,
+      "blurb": "A hard, nasal lead. Push the mod wheel and every note tears downwards.",
+      "how": "HARD SYNC OSC 2 makes Oscillator 2 start again with every cycle of Oscillator 1, so tuning it higher changes the tone and not the note. The filter envelope, sent to Oscillator 2’s pitch alone, sweeps that tone on every note, as deep as the mod wheel is up.",
+      "phrase": {
+        "bpm": 118,
+        "loop": true,
+        "steps": [
+          [0, 57, 0.4],
+          [0.5, 60, 0.4],
+          [1, 64, 0.9],
+          [2, 62, 0.4],
+          [2.5, 60, 0.4],
+          [3, 62, 0.9],
+          [4, 57, 0.4],
+          [4.5, 60, 0.4],
+          [5, 67, 0.9],
+          [6, 64, 1.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Hear Oscillator 2 by itself",
+          "module": "mixer",
+          "why": "Swap the oscillators: Oscillator 1 is only there to do the syncing.\n- MIXER OSC 1 0\n- MIXER OSC 2 7\n- Listen for: the same sawtooth from the other oscillator.",
+          "set": {
+            "mixer.osc1": 0,
+            "mixer.osc2": 7
+          }
+        },
+        {
+          "title": "Lock it and tune it up",
+          "module": "osc",
+          "why": "With sync on, an octave and a fifth up is a new tone on the same note.\n- HARD SYNC OSC 2 lit\n- OSC 2 OCTAVE 4'\n- OSC 2 FREQUENCY 7 · +7.00 st\n- Listen for: a harder, more nasal sound at the pitch you play.",
+          "set": {
+            "osc.sync": true,
+            "osc2.octave": "4",
+            "osc2.freq": 7
+          }
+        },
+        {
+          "title": "Aim the envelope at the tone",
+          "module": "mod",
+          "why": "The filter envelope becomes the modulation, and it goes to Oscillator 2 alone.\n- MOD SOURCE FILT EG\n- MOD PITCH AMT 7\n- PITCH AMT OSC 2 ONLY lit: so Oscillator 1 holds the note\n- Listen for: no change yet: the mod wheel is this sweep’s depth.",
+          "set": {
+            "mod.source": "feg",
+            "mod.pitch_amt": 7,
+            "mod.osc2_only": true
+          }
+        },
+        {
+          "title": "Set the length of the sweep",
+          "module": "env",
+          "why": "A medium fall to nothing, once a note.\n- FILTER DECAY 6 · 320 ms\n- FILTER SUSTAIN 0\n- CUTOFF 8.5 · 7.1 kHz\n- Listen for: push the mod wheel up, and each note tears down through its harmonics.",
+          "set": {
+            "feg.decay": 6,
+            "feg.sustain": 0,
+            "vcf.cutoff": 8.5
+          }
+        }
+      ],
+      "context": {
+        "osc.sync": "In this sound: what turns Oscillator 2’s pitch into tone.",
+        "feg.decay": "In this sound: how long the tear takes."
+      },
+      "tweaks": [
+        {
+          "id": "osc2.freq",
+          "try": "Turn FREQUENCY slowly from −7 to +7",
+          "hear": "The sweep by hand, without the wheel."
+        },
+        {
+          "id": "osc.sync",
+          "try": "Switch HARD SYNC OSC 2 off",
+          "hear": "The tone becomes a wrong note."
+        }
+      ]
+    },
+    {
+      "id": "sp-pulse-sway",
+      "name": "Swaying Pulse",
+      "ref": "The User’s Manual’s pulse-width exercise: a held note that seems to be played by more than one oscillator",
+      "artist": "Moog Music",
+      "tags": ["pad", "pwm", "wheel"],
+      "level": 1,
+      "blurb": "One oscillator that sounds like several, swaying as the mod wheel goes up.",
+      "how": "WAVE halfway between the square and the narrow pulse gives a hollow, reedy tone. The LFO moves that point back and forth, so the harmonics keep shifting, and the ear hears a chorus. The manual sets the LFO at about 3 Hz for it.",
+      "phrase": {
+        "bpm": 72,
+        "loop": true,
+        "steps": [
+          [0, 48, 1.9],
+          [2, 55, 1.9],
+          [4, 51, 1.9],
+          [6, 50, 1.9]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Between the square and the pulse",
+          "module": "osc",
+          "why": "Turn WAVE to halfway between its last two marks.\n- OSC 1 WAVE 8.3 · narrowing pulse\n- Listen for: a thin, reedy tone.",
+          "set": {
+            "osc1.wave": 8.3
+          }
+        },
+        {
+          "title": "Soften both ends",
+          "module": "amp",
+          "why": "A slow start and a slow finish, and a little less treble.\n- AMP ATTACK 6 · 320 ms\n- AMP RELEASE 6.5 · 560 ms\n- CUTOFF 6.5 · 1.8 kHz\n- MIXER SUB OSC 4\n- Listen for: notes that swell in and trail off.",
+          "set": {
+            "aeg.attack": 6,
+            "aeg.release": 6.5,
+            "vcf.cutoff": 6.5,
+            "mixer.sub": 4
+          }
+        },
+        {
+          "title": "Sway it",
+          "module": "mod",
+          "why": "The LFO’s triangle, at about 3 Hz, on the wave shape.\n- LFO RATE 5 · 3.16 Hz\n- MOD WAVE AMT 5\n- Listen for: the tone turning over as you raise the mod wheel.",
+          "set": {
+            "lfo.rate": 5,
+            "mod.wave_amt": 5
+          }
+        }
+      ],
+      "context": {
+        "mod.wave_amt": "In this sound: how far the shape sways, with the wheel fully up.",
+        "osc1.wave": "In this sound: the middle of the sway."
+      },
+      "tweaks": [
+        {
+          "id": "lfo.rate",
+          "try": "Turn LFO RATE to 2.5",
+          "hear": "A slow roll from hollow to thin."
+        },
+        {
+          "id": "osc1.wave",
+          "try": "Turn WAVE to 3.3",
+          "hear": "A sawtooth that swells and thins."
+        }
+      ]
+    },
+    {
+      "id": "sp-random-filter",
+      "name": "Random Filter Steps",
+      "ref": "A steady line whose brightness jumps at random, a staple of 1970s electronic music",
+      "artist": "1970s electronic music",
+      "tags": ["seq", "sample and hold", "70s", "wheel"],
+      "level": 2,
+      "blurb": "A plain line until you raise the mod wheel, then each moment lands on a different brightness.",
+      "how": "Sample and hold picks a new random level once every LFO cycle and stays there until the next. Sent to the cutoff with the resonance up, each level picks out a different harmonic, so the line seems to speak in syllables.",
+      "phrase": {
+        "bpm": 112,
+        "loop": true,
+        "steps": [
+          [0, 40, 0.45],
+          [0.5, 40, 0.45],
+          [1, 52, 0.45],
+          [1.5, 40, 0.45],
+          [2, 43, 0.45],
+          [2.5, 40, 0.45],
+          [3, 50, 0.45],
+          [3.5, 47, 0.45]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Two octaves of sawtooth",
+          "module": "mixer",
+          "why": "Plenty of harmonics for the filter to choose from.\n- MIXER OSC 2 5\n- OSC 2 OCTAVE 4'\n- Listen for: a bright, buzzy line.",
+          "set": {
+            "mixer.osc2": 5,
+            "osc2.octave": "4"
+          }
+        },
+        {
+          "title": "A resonant middle",
+          "module": "filter",
+          "why": "The cutoff in the middle of its range, with the resonance over half.\n- CUTOFF 4.6 · 480 Hz\n- RESONANCE 6\n- Listen for: one harmonic ringing over the notes.",
+          "set": {
+            "vcf.cutoff": 4.6,
+            "vcf.res": 6
+          }
+        },
+        {
+          "title": "Roll the dice",
+          "module": "mod",
+          "why": "S&H to the cutoff, quicker than the notes.\n- MOD SOURCE S&H\n- LFO RATE 6.4 · 8.32 Hz\n- MOD FILTER AMT 5\n- Listen for: the brightness hopping about once the mod wheel is up.",
+          "set": {
+            "mod.source": "sh",
+            "lfo.rate": 6.4,
+            "mod.filter_amt": 5
+          }
+        }
+      ],
+      "context": {
+        "mod.filter_amt": "In this sound: how far the brightness jumps, with the wheel fully up.",
+        "vcf.res": "In this sound: what makes each jump a note of its own."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.res",
+          "try": "Turn RESONANCE to 8",
+          "hear": "The filter whistles a random tune."
+        },
+        {
+          "id": "lfo.rate",
+          "try": "Turn LFO RATE to 4.5",
+          "hear": "One new brightness every few notes."
+        }
+      ]
+    },
+    {
+      "id": "sp-acid-line",
+      "name": "Squelching Line",
+      "ref": "A rubbery, sliding line with accents, the sound of 1980s Chicago acid house on a Moog filter",
+      "artist": "Acid house",
+      "tags": ["bass", "acid", "80s", "sequence"],
+      "level": 3,
+      "blurb": "A squelching sixteenth-note line that slides, with the harder notes opening the filter further.",
+      "how": "Three hidden settings do what a bass-line machine does by itself: LEGATO GLIDE slides only the joined notes, an 18 dB FILTER SLOPE lets more of the squelch through, and VEL AMT makes the accents open the filter. RESONANCE sits just under the point where the filter whistles.",
+      "phrase": {
+        "bpm": 124,
+        "loop": true,
+        "steps": [
+          [0, 33, 0.2, 0.95],
+          [0.25, 33, 0.2, 0.6],
+          [0.5, 45, 0.3, 0.6],
+          [0.75, 36, 0.2, 0.6],
+          [1, 33, 0.2, 0.6],
+          [1.25, 33, 0.2, 0.95],
+          [1.75, 40, 0.3, 0.6],
+          [2, 33, 0.2, 0.6],
+          [2.25, 45, 0.2, 0.95],
+          [2.5, 33, 0.2, 0.6],
+          [3, 34, 0.3, 0.6],
+          [3.25, 33, 0.2, 0.6],
+          [3.5, 48, 0.3, 0.95],
+          [3.75, 45, 0.2, 0.6]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Close it and make it ring",
+          "module": "filter",
+          "why": "A low cutoff with the resonance near its whistle, on a gentler slope.\n- CUTOFF 3.6 · 240 Hz\n- RESONANCE 6.3\n- FILTER SLOPE 18 dB/oct: BANK 2 + PATCH 1 in Shift mode, then the low D key\n- MIXER OSC 1 7\n- Listen for: a hollow, ringing bass.",
+          "set": {
+            "vcf.cutoff": 3.6,
+            "vcf.res": 6.3,
+            "vcf.poles": "3",
+            "mixer.osc1": 7
+          }
+        },
+        {
+          "title": "Squelch",
+          "module": "env",
+          "why": "The filter envelope opens it on each note and drops straight back.\n- FILTER EG AMOUNT +2.2\n- FILTER DECAY 5.4 · 160 ms\n- FILTER SUSTAIN 0\n- Listen for: a wet “ow” on every note.",
+          "set": {
+            "vcf.eg_amt": 2.2,
+            "feg.decay": 5.4,
+            "feg.sustain": 0
+          }
+        },
+        {
+          "title": "Slide the joined notes",
+          "module": "glide",
+          "why": "LEGATO GLIDE keeps the slide off the separate notes.\n- LEGATO GLIDE ON\n- GLIDE RATE 1.3 · 85 ms\n- Listen for: only the notes that overlap swooping.",
+          "set": {
+            "pitch.legato_glide": "on",
+            "pitch.glide": 1.3
+          }
+        },
+        {
+          "title": "Accents and grit",
+          "module": "env",
+          "why": "In Shift mode the filter’s SUSTAIN knob is VEL AMT: harder notes open the filter more. Then roughen it.\n- ACTIVATE PANEL lit\n- FILTER VEL AMT 7\n- MULTIDRIVE 5\n- Listen for: some notes jumping out of the line.",
+          "set": {
+            "ui.shift": true,
+            "feg.vel_amt": 7,
+            "vcf.drive": 5
+          }
+        }
+      ],
+      "context": {
+        "vcf.res": "In this sound: the squelch.",
+        "feg.vel_amt": "In this sound: how much the accents stand out."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.cutoff",
+          "try": "Turn CUTOFF slowly up to 6",
+          "hear": "The line opening up."
+        },
+        {
+          "id": "vcf.poles",
+          "try": "Set FILTER SLOPE to 12 dB/oct",
+          "hear": "A brighter, buzzier line."
+        }
+      ]
+    },
+    {
+      "id": "sp-steady-beat",
+      "name": "Steady Beating Drone Bass",
+      "ref": "Two oscillators a fixed distance apart in hertz, so a slow pulse runs under long bass notes",
+      "artist": "Various",
+      "tags": ["bass", "drone", "ambient", "soundtrack"],
+      "level": 2,
+      "blurb": "Long bass notes with a slow throb in them, from two oscillators under one hertz apart.",
+      "how": "Two notes that are almost in tune fade in and out against each other, once for every hertz between them. In Shift mode the FREQUENCY knob sets that distance in hertz, where its usual job is semitones. On the hardware the throb then keeps one speed on every note.",
+      "phrase": {
+        "bpm": 60,
+        "loop": true,
+        "steps": [
+          [0, 36, 3.8],
+          [4, 32, 3.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Both oscillators, both square",
+          "module": "osc",
+          "why": "Two of the same wave at the same level cancel each other best.\n- OSC 1 WAVE 6.7 · square\n- OSC 2 WAVE 6.7 · square\n- MIXER OSC 2 6\n- Listen for: one hollow tone, louder than before.",
+          "set": {
+            "osc1.wave": 6.7,
+            "osc2.wave": 6.7,
+            "mixer.osc2": 6
+          }
+        },
+        {
+          "title": "Set the throb",
+          "module": "osc",
+          "why": "Switch Shift mode on: FREQUENCY is now BEAT FREQ.\n- ACTIVATE PANEL lit\n- OSC 2 BEAT FREQ 1.2 · +1.20 Hz: a little over once a second at middle C, and slower on these low notes\n- Listen for: the tone thinning and filling, over and over.",
+          "set": {
+            "ui.shift": true,
+            "osc2.beat": 1.2
+          }
+        },
+        {
+          "title": "Darken it and draw it out",
+          "module": "filter",
+          "why": "A low cutoff, and back to the panel’s first jobs for slower edges.\n- ACTIVATE PANEL off\n- CUTOFF 4.2 · 364 Hz\n- MIXER SUB OSC 5\n- AMP ATTACK 5.6 · 200 ms\n- AMP RELEASE 6.8 · 790 ms\n- Listen for: a deep, slowly breathing floor.",
+          "set": {
+            "ui.shift": false,
+            "vcf.cutoff": 4.2,
+            "mixer.sub": 5,
+            "aeg.attack": 5.6,
+            "aeg.release": 6.8
+          }
+        }
+      ],
+      "context": {
+        "osc2.beat": "In this sound: the speed of the throb.",
+        "mixer.osc2": "In this sound: level with Oscillator 1, so the throb is deepest."
+      },
+      "tweaks": [
+        {
+          "id": "osc2.beat",
+          "try": "Turn BEAT FREQ to 3.5",
+          "hear": "A quick shudder."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Turn CUTOFF to 6",
+          "hear": "The throb moves up through the harmonics."
+        }
+      ]
+    },
+    {
+      "id": "sp-repeat-pulse",
+      "name": "Repeating Envelope Pulse",
+      "ref": "One held key that plays its own rhythm, an envelope standing in for a sequencer",
+      "artist": "Various",
+      "tags": ["seq", "rhythm", "krautrock"],
+      "level": 3,
+      "blurb": "Hold one key, and the two envelopes chase each other into a rolling rhythm.",
+      "how": "With REPEAT on, an envelope runs through every stage and starts again for as long as the key is held. The loudness repeats quickly and the filter slowly, and as their lengths do not match, the accents keep moving.",
+      "phrase": {
+        "bpm": 120,
+        "loop": true,
+        "steps": [
+          [0, 45, 7.8],
+          [8, 41, 7.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A pulse from one key",
+          "module": "amp",
+          "why": "The amplifier envelope repeats, with a short fall and no sustain.\n- AMP REPEAT ON: BANK 4 + PATCH 3 in Shift mode, then the low C♯ key\n- AMP ATTACK 1.5 · 3 ms\n- AMP DECAY 5.2 · 130 ms\n- AMP SUSTAIN 0\n- AMP RELEASE 3 · 10 ms\n- Listen for: a held key turning into a run of short notes.",
+          "set": {
+            "aeg.repeat": "on",
+            "aeg.attack": 1.5,
+            "aeg.decay": 5.2,
+            "aeg.sustain": 0,
+            "aeg.release": 3
+          }
+        },
+        {
+          "title": "A slower wave over it",
+          "module": "env",
+          "why": "The filter envelope repeats too, several times slower.\n- FILTER REPEAT ON\n- FILTER ATTACK 6.4 · 500 ms\n- FILTER DECAY 6.6 · 630 ms\n- FILTER SUSTAIN 0\n- CUTOFF 3 · 159 Hz\n- FILTER EG AMOUNT +2.6\n- RESONANCE 4\n- Listen for: the pulses rising out of the dark and sinking back.",
+          "set": {
+            "feg.repeat": "on",
+            "feg.attack": 6.4,
+            "feg.decay": 6.6,
+            "feg.sustain": 0,
+            "vcf.cutoff": 3,
+            "vcf.eg_amt": 2.6,
+            "vcf.res": 4
+          }
+        },
+        {
+          "title": "Fill the bottom",
+          "module": "mixer",
+          "why": "The sub oscillator under the pulse.\n- MIXER SUB OSC 5\n- Listen for: a heavier roll.",
+          "set": {
+            "mixer.sub": 5
+          }
+        }
+      ],
+      "context": {
+        "aeg.decay": "In this sound: the speed of the pulse.",
+        "feg.attack": "In this sound: part of how long the slow wave takes."
+      },
+      "tweaks": [
+        {
+          "id": "aeg.decay",
+          "try": "Turn the amplifier DECAY to 4.6",
+          "hear": "The pulse blurs to a purr."
+        },
+        {
+          "id": "feg.repeat",
+          "try": "Set the filter REPEAT to OFF",
+          "hear": "One rise and fall, then dark."
+        }
+      ]
+    },
+    {
+      "id": "sp-touch-bass",
+      "name": "Touch-Sensitive Funk Bass",
+      "ref": "A bass whose brightness and length follow the fingers, from 1970s and 1980s funk",
+      "artist": "Funk",
+      "tags": ["bass", "funk", "velocity"],
+      "level": 3,
+      "blurb": "Play softly for a dull thud, hard for a long, open snap.",
+      "how": "All the movement comes from how hard you play. VEL AMT sends velocity to how far the filter opens, and VEL TIME to how long it takes to close, so a hard note is both brighter and longer. The panel’s own knobs set only the softest version.",
+      "phrase": {
+        "bpm": 102,
+        "loop": true,
+        "steps": [
+          [0, 40, 0.4, 1],
+          [0.75, 40, 0.15, 0.4],
+          [1, 52, 0.15, 0.9],
+          [1.5, 50, 0.3, 0.5],
+          [2, 40, 0.2, 0.5],
+          [2.25, 43, 0.2, 0.4],
+          [2.5, 45, 0.4, 1],
+          [3.25, 46, 0.2, 0.5],
+          [3.5, 47, 0.4, 0.9]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A square and a sub",
+          "module": "osc",
+          "why": "A hollow wave leaves room for the filter’s bite.\n- OSC 1 WAVE 6.2 · square\n- MIXER SUB OSC 5\n- MIXER OSC 1 7\n- Listen for: a round, woody buzz.",
+          "set": {
+            "osc1.wave": 6.2,
+            "mixer.sub": 5,
+            "mixer.osc1": 7
+          }
+        },
+        {
+          "title": "A filter with a long way to go",
+          "module": "filter",
+          "why": "Shut low, with a deep sweep and some resonance.\n- CUTOFF 2.6 · 121 Hz\n- FILTER EG AMOUNT +3.2\n- RESONANCE 4\n- Listen for: every note opening wide.",
+          "set": {
+            "vcf.cutoff": 2.6,
+            "vcf.eg_amt": 3.2,
+            "vcf.res": 4
+          }
+        },
+        {
+          "title": "Snap shut",
+          "module": "env",
+          "why": "A quick fall on the filter, and a clean stop.\n- FILTER DECAY 5.2 · 130 ms\n- FILTER SUSTAIN 0.5\n- AMP RELEASE 3.8 · 25 ms\n- Listen for: a tight “wow”, the same on each note.",
+          "set": {
+            "feg.decay": 5.2,
+            "feg.sustain": 0.5,
+            "aeg.release": 3.8
+          }
+        },
+        {
+          "title": "Hand it to the fingers",
+          "module": "env",
+          "why": "In Shift mode, turn up VEL AMT and VEL TIME on the filter row and VEL AMT on the amplifier row.\n- ACTIVATE PANEL lit\n- FILTER VEL AMT 9\n- FILTER VEL TIME 4\n- AMP VEL AMT 4\n- Listen for: soft notes going dull and short while the hard ones snap.",
+          "set": {
+            "ui.shift": true,
+            "feg.vel_amt": 9,
+            "feg.vel_time": 4,
+            "aeg.vel_amt": 4
+          }
+        }
+      ],
+      "context": {
+        "feg.vel_amt": "In this sound: how much of the brightness is in the playing.",
+        "feg.vel_time": "In this sound: how much longer a hard note stays open."
+      },
+      "tweaks": [
+        {
+          "id": "feg.vel_amt",
+          "try": "Turn the filter VEL AMT to 0",
+          "hear": "Every note the same wow."
+        },
+        {
+          "id": "vcf.eg_amt",
+          "try": "Turn EG AMOUNT to 4.5",
+          "hear": "Hard notes that quack."
+        }
+      ]
+    },
+    {
+      "id": "sp-filter-whistle",
+      "name": "Filter Whistle",
+      "ref": "A pure, sliding whistle with no oscillator in it, like the electronic voices of 1950s science-fiction films",
+      "artist": "1950s science-fiction film music",
+      "tags": ["lead", "fx", "self-oscillation", "glide"],
+      "level": 2,
+      "blurb": "The filter plays the tune by itself: a clear whistle that slides between notes.",
+      "how": "Above about 7 on RESONANCE the filter makes its own tone, close to a sine wave, at the cutoff. With KB AMOUNT at 5 the cutoff follows the keys exactly, so the whistle plays in tune with them. The oscillators are off.",
+      "phrase": {
+        "bpm": 66,
+        "loop": true,
+        "steps": [
+          [0, 69, 1.8],
+          [2, 72, 0.9],
+          [3, 71, 0.9],
+          [4, 76, 1.8],
+          [6, 68, 1.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Everything out of the mixer",
+          "module": "mixer",
+          "why": "Only a trace of noise is left, to set the filter going.\n- MIXER OSC 1 0\n- MIXER NOISE 1\n- Listen for: next to nothing.",
+          "set": {
+            "mixer.osc1": 0,
+            "mixer.noise": 1
+          }
+        },
+        {
+          "title": "Make the filter sing",
+          "module": "filter",
+          "why": "Full resonance, and a cutoff that follows the keys note for note.\n- RESONANCE 10\n- CUTOFF 3.72 · 261 Hz: near middle C’s own pitch; trim it by ear\n- FILTER KB AMOUNT 5\n- Listen for: a clear whistle at the note you play.",
+          "set": {
+            "vcf.res": 10,
+            "vcf.cutoff": 3.72,
+            "vcf.kb_amt": 5
+          }
+        },
+        {
+          "title": "Slide and swell",
+          "module": "glide",
+          "why": "A long glide, with soft edges on each phrase.\n- GLIDE RATE 3 · 450 ms\n- AMP ATTACK 5.2 · 130 ms\n- AMP RELEASE 6.6 · 630 ms\n- Listen for: the whistle wandering from note to note.",
+          "set": {
+            "pitch.glide": 3,
+            "aeg.attack": 5.2,
+            "aeg.release": 6.6
+          }
+        },
+        {
+          "title": "A nervous vibrato",
+          "module": "mod",
+          "why": "The LFO on the cutoff, for the mod wheel. The cutoff is the pitch here, so this is vibrato.\n- MOD FILTER AMT 0.6\n- LFO RATE 6 · 6.31 Hz\n- Listen for: a tremble as the wheel goes up.",
+          "set": {
+            "mod.filter_amt": 0.6,
+            "lfo.rate": 6
+          }
+        }
+      ],
+      "context": {
+        "vcf.kb_amt": "In this sound: what makes the whistle play in tune.",
+        "vcf.cutoff": "In this sound: the tuning."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.kb_amt",
+          "try": "Turn KB AMOUNT to 10",
+          "hear": "Every interval twice as wide."
+        },
+        {
+          "id": "mixer.noise",
+          "try": "Turn NOISE to 6",
+          "hear": "Wind blowing round the whistle."
+        }
+      ]
+    },
+    {
+      "id": "sp-clang",
+      "name": "Clangorous Bell Tones",
+      "ref": "The User’s Manual’s “classic, clangerous FM”: an LFO fast enough to be a second pitch",
+      "artist": "Moog Music",
+      "tags": ["keys", "bell", "fm", "metallic", "wheel"],
+      "level": 3,
+      "blurb": "Plain struck tones that turn to metal as the mod wheel goes up.",
+      "how": "At its top range the LFO runs at hundreds of cycles a second. Moving the pitch that fast is no longer vibrato: the ear hears new tones above and below the note, and they do not line up into a chord. LFO KB TRACK at 100 % keeps the clang the same on every key.",
+      "phrase": {
+        "bpm": 84,
+        "loop": true,
+        "steps": [
+          [0, 60, 0.4],
+          [1, 67, 0.4],
+          [1.5, 65, 0.4],
+          [2.5, 72, 0.4],
+          [4, 58, 0.4],
+          [5, 65, 0.4],
+          [5.5, 63, 0.4],
+          [6.5, 70, 0.4]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A soft, struck tone",
+          "module": "amp",
+          "why": "A triangle that starts at once and rings down.\n- OSC 1 WAVE 0 · triangle\n- AMP SUSTAIN 0\n- AMP DECAY 7.2 · 1.2 s\n- AMP RELEASE 7.2 · 1.2 s\n- Listen for: a plain, mallet-like note.",
+          "set": {
+            "osc1.wave": 0,
+            "aeg.sustain": 0,
+            "aeg.decay": 7.2,
+            "aeg.release": 7.2
+          }
+        },
+        {
+          "title": "Speed the LFO up into pitch",
+          "module": "lfo",
+          "why": "The top range, following the keys.\n- LFO RANGE 1–1000 Hz: BANK 2 + PATCH 3 in Shift mode, then the low D key\n- LFO RATE 8.6 · 380 Hz\n- LFO KB TRACK 100 · 100 %\n- Listen for: no change yet.",
+          "set": {
+            "lfo.range": "high",
+            "lfo.rate": 8.6,
+            "lfo.kb_track": 100
+          }
+        },
+        {
+          "title": "Send it to the pitch",
+          "module": "mod",
+          "why": "A good depth, with the mod wheel over it.\n- MOD PITCH AMT 6\n- Listen for: the note breaking up into bell and scrap metal as the wheel rises.",
+          "set": {
+            "mod.pitch_amt": 6
+          }
+        }
+      ],
+      "context": {
+        "lfo.rate": "In this sound: which extra tones the clang is made of.",
+        "mod.pitch_amt": "In this sound: how metallic it can get, with the wheel fully up."
+      },
+      "tweaks": [
+        {
+          "id": "lfo.rate",
+          "try": "Turn LFO RATE slowly down to 7",
+          "hear": "The metal growling lower."
+        },
+        {
+          "id": "aeg.decay",
+          "try": "Turn the amplifier DECAY to 5.5",
+          "hear": "Struck tin cans."
+        }
+      ]
+    },
+    {
+      "id": "sp-open-gate-drone",
+      "name": "Open Gate Drone",
+      "ref": "A drone that sounds with no key held, its filter breathing slowly, for ambient and film music",
+      "artist": "Ambient music",
+      "tags": ["drone", "ambient", "soundtrack"],
+      "level": 3,
+      "blurb": "A thick drone that never stops, with the filter opening and closing over many seconds.",
+      "how": "With its GATE at OPEN the amplifier no longer waits for a key, so the synth sounds all the time and a key only changes the note. The filter envelope repeats slowly, so the drone brightens and darkens by itself.",
+      "phrase": {
+        "bpm": 60,
+        "loop": true,
+        "steps": [
+          [0, 33, 7.9],
+          [8, 40, 7.9]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A thick stack",
+          "module": "osc",
+          "why": "Oscillator 2 a fifth up, and the sub below.\n- MIXER OSC 2 5\n- OSC 2 FREQUENCY 6.97 · +6.97 st: just short of a true fifth, so it moves\n- MIXER SUB OSC 5\n- OSC 2 WAVE 4.4 · saw → square\n- Listen for: a wide, open interval.",
+          "set": {
+            "mixer.osc2": 5,
+            "osc2.freq": 6.97,
+            "mixer.sub": 5,
+            "osc2.wave": 4.4
+          }
+        },
+        {
+          "title": "Breathe",
+          "module": "env",
+          "why": "The filter envelope repeats, seconds at a time, over a low cutoff.\n- CUTOFF 3 · 159 Hz\n- FILTER EG AMOUNT +2\n- RESONANCE 3.5\n- FILTER REPEAT ON\n- FILTER ATTACK 8 · 2.2 s\n- FILTER DECAY 8.4 · 2.9 s\n- FILTER SUSTAIN 0\n- Listen for: the sound slowly brightening and sinking while a key is held.",
+          "set": {
+            "vcf.cutoff": 3,
+            "vcf.eg_amt": 2,
+            "vcf.res": 3.5,
+            "feg.repeat": "on",
+            "feg.attack": 8,
+            "feg.decay": 8.4,
+            "feg.sustain": 0
+          }
+        },
+        {
+          "title": "Hold the gate open",
+          "module": "amp",
+          "why": "The amplifier stops listening to the keys.\n- AMP EG GATE OPEN: BANK 4 + PATCH 1 + PATCH 2 in Shift mode, then the low C key\n- GLIDE RATE 5 · 1.3 s: new notes slide in\n- Listen for: the drone going on when you let go.",
+          "set": {
+            "aeg.gate_src": "open",
+            "pitch.glide": 5
+          }
+        }
+      ],
+      "context": {
+        "aeg.gate_src": "In this sound: why it never stops.",
+        "feg.attack": "In this sound: how slowly it brightens."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.drive",
+          "try": "Turn MULTIDRIVE to 6",
+          "hear": "The bright moments start to growl."
+        },
+        {
+          "id": "aeg.gate_src",
+          "try": "Set the amplifier GATE to KEYS",
+          "hear": "Silence between notes."
+        }
+      ]
+    }
+  ]
+}

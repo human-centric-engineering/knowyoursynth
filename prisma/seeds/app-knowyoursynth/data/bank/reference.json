@@ -4179,15 +4179,6 @@
       "source": "https://sonicstate.com/news/2012/01/06/-moog-announces-new-analog-bass-synth"
     },
     {
-      "id": "moog-sub-phatty",
-      "name": "Moog Sub Phatty",
-      "maker": "Moog Music",
-      "year": "2013",
-      "kind": "mono",
-      "text": "A 25-key analogue monosynth with two variable-waveshape oscillators, a square-wave sub oscillator, noise, a ladder filter with Multidrive and 16 presets.",
-      "source": "https://www.synthtopia.com/content/2013/01/21/moog-sub-phatty-pricing-specs/"
-    },
-    {
       "id": "moog-emerson-modular",
       "name": "Moog Emerson Modular System",
       "maker": "Moog Music",

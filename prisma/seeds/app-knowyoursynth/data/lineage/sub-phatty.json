@@ -1,0 +1,50 @@
+{
+  "synth": "sub-phatty",
+  "title": "The small Phatty that gained a sub oscillator",
+  "intro": "Moog Music’s Phatty line began in 2006 with the Little Phatty, the last instrument Bob Moog helped design: a mono synth with two oscillators and a ladder filter, whose few knobs were shared between many settings. The Sub Phatty, announced in January 2013, turned that round. It put a knob or a button on the panel for most of the voice, added a square sub oscillator and noise, and put a new distortion, MultiDrive, after the filter. The price of so direct a panel is that the rest is hidden behind codes of buttons and keys. A year later its voice became the start of the Sub 37.",
+  "timeline": [
+    {
+      "year": "2006",
+      "name": "Moog Little Phatty",
+      "text": "Two oscillators, a ladder filter and 37 keys with patch memory, and few knobs, each with several jobs. The first Moog released after Bob Moog’s death."
+    },
+    {
+      "year": "2012",
+      "name": "Moog Minitaur",
+      "text": "A compact bass synth with a ladder filter and two envelopes, from the Taurus family. It has no keys."
+    },
+    {
+      "year": "2013",
+      "name": "Moog Sub Phatty",
+      "tag": "This synth",
+      "text": "Two oscillators, a sub oscillator and noise into the ladder filter with MultiDrive, an envelope each for the filter and the loudness, 25 keys and 16 presets."
+    },
+    {
+      "year": "2014",
+      "name": "Moog Sub 37",
+      "text": "The same voice made larger: a second mod bus, two notes at once, a display for the hidden settings, a sequencer and 37 keys."
+    },
+    {
+      "year": "2020",
+      "name": "Moog Subsequent 25",
+      "text": "The Sub Phatty’s replacement, still with 25 keys. It adds the two-note duo mode and reworks the levels round the filter."
+    }
+  ],
+  "relatives": [
+    {
+      "name": "Moog Sub 37",
+      "years": "2014",
+      "text": "The closest relative in this app. Its two mod buses have amounts that go either way and need not wait for the mod wheel, and its envelopes’ REPEAT, here a hidden setting, is a LOOP button."
+    },
+    {
+      "name": "Minimoog Model D",
+      "years": "1970",
+      "text": "Where the layout comes from: oscillators, mixer, filter and envelopes from left to right, and a mixer that overloads the filter when it is turned up."
+    },
+    {
+      "name": "Moog Slim Phatty",
+      "years": "2010",
+      "text": "The Little Phatty without its keys, for a desk or a rack."
+    }
+  ]
+}

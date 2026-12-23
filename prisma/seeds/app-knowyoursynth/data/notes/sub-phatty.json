@@ -1,0 +1,86 @@
+{
+  "synth": "sub-phatty",
+  "unusual": [
+    {
+      "target": "mod",
+      "text": "The mod wheel is the only depth for modulation. PITCH AMT, FILTER AMT and WAVE AMT say how far each can go, but with the wheel down none of them does anything, so there is no way to leave a little vibrato on without it."
+    },
+    {
+      "target": "mod.source",
+      "text": "There is one modulation source at a time. SOURCE chooses an LFO wave or the filter envelope, and whichever it is goes to pitch, cutoff and wave together."
+    },
+    {
+      "target": "osc1.wave",
+      "text": "WAVE has no steps. It sweeps from triangle through sawtooth and square to a narrow pulse, so the shapes in between are sounds too, and the modulation can sweep it."
+    },
+    {
+      "target": "mod.osc2_only",
+      "text": "One button sends pitch modulation to Oscillator 2 alone. With HARD SYNC OSC 2 on, that sweeps the tone while the note stays put."
+    },
+    {
+      "target": "mixer.sub",
+      "text": "The sub oscillator is a square an octave below Oscillator 1, whatever shape Oscillator 1 has, and WAVE AMT does not reach it."
+    },
+    {
+      "target": "mixer",
+      "text": "The mixer’s levels are printed to 12, and 6 is the clean mark. From there up each channel overloads the filter’s input, so a level is a tone control as well."
+    },
+    {
+      "target": "vcf.drive",
+      "text": "MULTIDRIVE comes after the filter. It distorts what the filter has already shaped, so a resonant peak breaks up along with the note."
+    },
+    {
+      "target": "mixer.noise",
+      "text": "The noise is pink, not white: equal in every octave, so it sounds more like a waterfall than a hiss."
+    },
+    {
+      "target": "ui.shift",
+      "text": "ACTIVATE PANEL has a second job. Held with BANK 4 it starts Shift mode, in which the envelope knobs and a few others do something else, with nothing printed on the panel to say so. Here a press switches it, and the second names appear beside the knobs."
+    },
+    {
+      "target": "hidden",
+      "text": "More settings are reached by a code: press the right BANK and PATCH buttons in Shift mode, then a key on the keyboard for the value. The real panel shows none of this. The rows under the panel here are the app’s own, for the settings that change the sound."
+    },
+    {
+      "target": "osc2.beat",
+      "text": "In Shift mode FREQUENCY detunes Oscillator 2 by hertz and not by a fraction of a semitone, so on the hardware the two beat at one speed all the way up the keyboard."
+    },
+    {
+      "target": "vcf.poles",
+      "text": "The ladder filter is not fixed at 24 dB an octave. A hidden setting makes it 6, 12 or 18, and the manual suggests changing it as you play."
+    },
+    {
+      "target": "aeg.delay",
+      "text": "The amplifier envelope’s DELAY does nothing on a single note. The manual says it works only while the envelope repeats."
+    },
+    {
+      "target": "feg.repeat",
+      "text": "Either envelope can run round and round while a key is held, which makes it a second LFO with a shape you draw yourself. On this synth, with one LFO, that is worth having."
+    },
+    {
+      "target": "aeg.gate_src",
+      "text": "An envelope’s gate can be left open. For the amplifier that means the synth sounds with no key held, and the keys only change the note."
+    }
+  ],
+  "limits": {
+    "intro": "The voice is modelled: both oscillators with their continuous WAVE, FREQUENCY and HARD SYNC, the sub oscillator, pink noise, the mixer’s overload, the ladder filter at all four slopes, MULTIDRIVE, both envelopes with the second jobs of their knobs, the LFO in its three ranges, the mod bus through the mod wheel, glide, note priority and the pitch wheel with a range each way.",
+    "items": [
+      {
+        "title": "What is not modelled",
+        "text": "BANK and PATCH are printed only, as this app keeps sounds in its library, and so are the MIDI lamp and the two OCTAVE buttons, whose lamps you press here. In Shift mode, the external input’s level and OSCILLATOR GATE RESET are left out, so NOISE and HARD SYNC OSC 2 keep their first jobs. Of the hidden settings, glide type, gated glide, envelope reset, LFO MIDI SYNC, the MIDI and global menus and the system commands are left out; with no MIDI clock the LFO runs freely, as the hardware’s does. The sockets on the back are not drawn, so an envelope set to wait for KB GATE never starts."
+      },
+      {
+        "title": "Settings with no control on the synth",
+        "text": "Some settings answer only to MIDI messages or Moog’s editor: glide on and off, the legato and sustain pedals, release on and off, and those that later firmware added, such as the envelopes’ faster decay, other tunings, polychaining and delayed transpose. The panel and its codes do not reach them, so they are not here."
+      },
+      {
+        "title": "Ranges that are the app’s own",
+        "text": "The manual gives the cutoff’s range, the LFO’s three, the envelopes’ 1 ms to 10 seconds, FREQUENCY’s seven semitones, the beat’s 3.5 Hz and the point where the filter whistles. It does not give the longest glide, how deep EG AMOUNT and the three modulation amounts go, how strong MULTIDRIVE is or how much velocity does. Those are reasoned here, in line with the Sub 37’s."
+      },
+      {
+        "title": "Where the app differs",
+        "text": "BEAT FREQ is set at middle C, so it beats faster on higher notes. On the hardware a pulse disappears when modulation pushes it past its narrowest; here it stops there and keeps sounding. The amplifier’s VEL TIME also stretches its attack. The glide takes the same time whatever the interval, where the hardware’s default takes longer over a wider one."
+      }
+    ]
+  }
+}
