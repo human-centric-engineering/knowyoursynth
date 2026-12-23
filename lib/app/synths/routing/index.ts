@@ -66,6 +66,9 @@ import { routing as perfourmerMk2 } from '@/lib/app/synths/routing/perfourmer-mk
 import { routing as proton } from '@/lib/app/synths/routing/proton';
 import { routing as mother32 } from '@/lib/app/synths/routing/mother-32';
 import { routing as crave } from '@/lib/app/synths/routing/crave';
+import { routing as darkEnergy1 } from '@/lib/app/synths/routing/dark-energy';
+import { routing as darkEnergy2 } from '@/lib/app/synths/routing/dark-energy-ii';
+import { routing as darkEnergy3 } from '@/lib/app/synths/routing/dark-energy-iii';
 import { routing as crema } from '@/lib/app/synths/routing/crema';
 import { routing as sh09 } from '@/lib/app/synths/routing/sh-09';
 import { routing as sh5 } from '@/lib/app/synths/routing/sh-5';
@@ -136,6 +139,9 @@ export const SYNTH_ROUTINGS: SynthRouting[] = [
   proton,
   mother32,
   crave,
+  darkEnergy1,
+  darkEnergy2,
+  darkEnergy3,
 ];
 
 /** The routings built from their definition, by synth id. */

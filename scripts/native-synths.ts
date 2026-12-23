@@ -50,6 +50,9 @@ export const NATIVE_SYNTHS: readonly string[] = [
   'proton',
   'mother-32',
   'crave',
+  'dark-energy',
+  'dark-energy-ii',
+  'dark-energy-iii',
 ];
 
 export const isNativeSynth = (id: string): boolean => NATIVE_SYNTHS.includes(id);

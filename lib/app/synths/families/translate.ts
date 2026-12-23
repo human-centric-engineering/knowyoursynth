@@ -4,7 +4,7 @@
  *
  * Translation lives here and not in a `SynthDef`, which holds the instrument only (`registry.test.ts`). A family's
  * map (`FamilyMap`) is a set of one-way links between its members. A link is identity plus what it says: a control
- * or jack renamed, an option renamed, a control dropped while the panel is set a certain way, and why a control or
+ * or jack renamed, an option renamed, a dial's numbers scaled, a control dropped while the panel is set a certain way, and why a control or
  * jack the other member lacks does not carry. Everything a link does not name carries under the same id, if the
  * member it goes to has that id and the value is legal there. No definition's ids change to make two members match.
  *
@@ -40,6 +40,8 @@ export interface ControlRule {
   to?: string;
   /** Options renamed on the way, from → to. An option not named here carries as itself. */
   options?: Record<string, OptionValue | LossyOption>;
+  /** The value is multiplied by this on the way, where two dials print the same travel in different numbers. */
+  scale?: number;
   /**
    * Drop the control, rather than carry it, while the panel it comes from is set so (the Model 15's MIX 3 on SUB).
    * With `set`, the control it would have carried to is set to that instead, where the member it comes from has nothing
@@ -222,9 +224,10 @@ export function translate(
       } else carried = mapped;
     }
     if (target.kind === 'cont' && typeof carried === 'number' && Number.isFinite(carried)) {
+      carried *= rule?.scale ?? 1;
       const clamped = Math.min(target.max, Math.max(target.min, carried));
       if (clamped !== carried) {
-        lost = `The ${to.name}'s ${displayName(to, target)} goes from ${target.min} to ${target.max}; ${carried} became ${clamped}`;
+        lost = `The ${to.name}'s ${displayName(to, target)} goes from ${target.min} to ${target.max}; ${String(value)} became ${clamped}`;
         carried = clamped;
       }
     }

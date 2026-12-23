@@ -78,6 +78,9 @@ import perfourmerMk2 from '@/lib/app/synths/defs/perfourmer-mk2';
 import proton from '@/lib/app/synths/defs/proton';
 import mother32 from '@/lib/app/synths/defs/mother-32';
 import crave from '@/lib/app/synths/defs/crave';
+import darkEnergy1 from '@/lib/app/synths/defs/dark-energy';
+import darkEnergy2 from '@/lib/app/synths/defs/dark-energy-ii';
+import darkEnergy3 from '@/lib/app/synths/defs/dark-energy-iii';
 
 /** A definition as the app holds it: always versioned. */
 export type AppSynthDef = SynthDef & { version: number };
@@ -149,6 +152,9 @@ export const SYNTH_DEFS: readonly AppSynthDef[] = [
   proton,
   mother32,
   crave,
+  darkEnergy1,
+  darkEnergy2,
+  darkEnergy3,
 ];
 
 const byId = new Map(SYNTH_DEFS.map((d) => [d.id, d]));
