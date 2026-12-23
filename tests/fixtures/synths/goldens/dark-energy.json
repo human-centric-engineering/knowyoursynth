@@ -156,7 +156,10 @@
         { "level": 1, "mix": { "pulse": 0.6, "saw": 0.6 }, "pw": 0, "pwMute": true, "semi": 0 }
       ],
       "oscOuts": true,
-      "routes": [{ "amt": 1, "dst": "amp", "src": "env1" }],
+      "routes": [
+        { "amt": 1, "dst": "amp", "src": "env1" },
+        { "amt": 1.034215715337913, "dst": "cutoff", "src": "one" }
+      ],
       "trig": { "drone": false, "repeat": false, "retrig": true },
       "vca": { "bias": 0, "envSrc": "none", "law": "toe" },
       "volume": 0.8
@@ -194,25 +197,29 @@
     "vco.fm=2.5": {
       "routes": [
         { "amt": 1.875, "dst": "pitch1", "src": "lfo" },
-        { "amt": 1, "dst": "amp", "src": "env1" }
+        { "amt": 1, "dst": "amp", "src": "env1" },
+        { "amt": 1.034215715337913, "dst": "cutoff", "src": "one" }
       ]
     },
     "vco.fm=5": {
       "routes": [
         { "amt": 7.5, "dst": "pitch1", "src": "lfo" },
-        { "amt": 1, "dst": "amp", "src": "env1" }
+        { "amt": 1, "dst": "amp", "src": "env1" },
+        { "amt": 1.034215715337913, "dst": "cutoff", "src": "one" }
       ]
     },
     "vco.fm=7.5": {
       "routes": [
         { "amt": 16.875, "dst": "pitch1", "src": "lfo" },
-        { "amt": 1, "dst": "amp", "src": "env1" }
+        { "amt": 1, "dst": "amp", "src": "env1" },
+        { "amt": 1.034215715337913, "dst": "cutoff", "src": "one" }
       ]
     },
     "vco.fm=10": {
       "routes": [
         { "amt": 30, "dst": "pitch1", "src": "lfo" },
-        { "amt": 1, "dst": "amp", "src": "env1" }
+        { "amt": 1, "dst": "amp", "src": "env1" },
+        { "amt": 1.034215715337913, "dst": "cutoff", "src": "one" }
       ]
     },
     "vco.fm_source=\"off\"": {},
@@ -248,25 +255,29 @@
     "vco.pwm=2.5": {
       "routes": [
         { "amt": 0.125, "dst": "pw1", "src": "lfo2" },
-        { "amt": 1, "dst": "amp", "src": "env1" }
+        { "amt": 1, "dst": "amp", "src": "env1" },
+        { "amt": 1.034215715337913, "dst": "cutoff", "src": "one" }
       ]
     },
     "vco.pwm=5": {
       "routes": [
         { "amt": 0.25, "dst": "pw1", "src": "lfo2" },
-        { "amt": 1, "dst": "amp", "src": "env1" }
+        { "amt": 1, "dst": "amp", "src": "env1" },
+        { "amt": 1.034215715337913, "dst": "cutoff", "src": "one" }
       ]
     },
     "vco.pwm=7.5": {
       "routes": [
         { "amt": 0.37500000000000006, "dst": "pw1", "src": "lfo2" },
-        { "amt": 1, "dst": "amp", "src": "env1" }
+        { "amt": 1, "dst": "amp", "src": "env1" },
+        { "amt": 1.034215715337913, "dst": "cutoff", "src": "one" }
       ]
     },
     "vco.pwm=10": {
       "routes": [
         { "amt": 0.5, "dst": "pw1", "src": "lfo2" },
-        { "amt": 1, "dst": "amp", "src": "env1" }
+        { "amt": 1, "dst": "amp", "src": "env1" },
+        { "amt": 1.034215715337913, "dst": "cutoff", "src": "one" }
       ]
     },
     "vco.pwm_source=\"off\"": {},
@@ -280,7 +291,8 @@
         "mode": "lp",
         "res": 0,
         "type": "ladder"
-      }
+      },
+      "routes": [{ "amt": 1, "dst": "amp", "src": "env1" }]
     },
     "vcf.freq=2.5": {
       "filter": {
@@ -291,7 +303,8 @@
         "mode": "lp",
         "res": 0,
         "type": "ladder"
-      }
+      },
+      "routes": [{ "amt": 1, "dst": "amp", "src": "env1" }]
     },
     "vcf.freq=5": {
       "filter": {
@@ -302,7 +315,8 @@
         "mode": "lp",
         "res": 0,
         "type": "ladder"
-      }
+      },
+      "routes": [{ "amt": 1, "dst": "amp", "src": "env1" }]
     },
     "vcf.freq=7.5": {
       "filter": {
@@ -313,7 +327,8 @@
         "mode": "lp",
         "res": 0,
         "type": "ladder"
-      }
+      },
+      "routes": [{ "amt": 1, "dst": "amp", "src": "env1" }]
     },
     "vcf.track=\"half\"": {
       "filter": {
@@ -324,7 +339,11 @@
         "mode": "lp",
         "res": 0,
         "type": "ladder"
-      }
+      },
+      "routes": [
+        { "amt": 1, "dst": "amp", "src": "env1" },
+        { "amt": 2.034215715337913, "dst": "cutoff", "src": "one" }
+      ]
     },
     "vcf.track=\"full\"": {
       "filter": {
@@ -335,30 +354,38 @@
         "mode": "lp",
         "res": 0,
         "type": "ladder"
-      }
+      },
+      "routes": [
+        { "amt": 1, "dst": "amp", "src": "env1" },
+        { "amt": 3.034215715337913, "dst": "cutoff", "src": "one" }
+      ]
     },
     "vcf.xfm=2.5": {
       "routes": [
         { "amt": 0.5, "dst": "cutoff", "src": "env1" },
-        { "amt": 1, "dst": "amp", "src": "env1" }
+        { "amt": 1, "dst": "amp", "src": "env1" },
+        { "amt": 1.034215715337913, "dst": "cutoff", "src": "one" }
       ]
     },
     "vcf.xfm=5": {
       "routes": [
         { "amt": 2, "dst": "cutoff", "src": "env1" },
-        { "amt": 1, "dst": "amp", "src": "env1" }
+        { "amt": 1, "dst": "amp", "src": "env1" },
+        { "amt": 1.034215715337913, "dst": "cutoff", "src": "one" }
       ]
     },
     "vcf.xfm=7.5": {
       "routes": [
         { "amt": 4.5, "dst": "cutoff", "src": "env1" },
-        { "amt": 1, "dst": "amp", "src": "env1" }
+        { "amt": 1, "dst": "amp", "src": "env1" },
+        { "amt": 1.034215715337913, "dst": "cutoff", "src": "one" }
       ]
     },
     "vcf.xfm=10": {
       "routes": [
         { "amt": 8, "dst": "cutoff", "src": "env1" },
-        { "amt": 1, "dst": "amp", "src": "env1" }
+        { "amt": 1, "dst": "amp", "src": "env1" },
+        { "amt": 1.034215715337913, "dst": "cutoff", "src": "one" }
       ]
     },
     "vcf.xfm_source=\"lfo2\"": {},
@@ -366,25 +393,29 @@
     "vcf.lm=2.5": {
       "routes": [
         { "amt": 0.25, "dst": "cutoffLin", "src": "o1tri" },
-        { "amt": 1, "dst": "amp", "src": "env1" }
+        { "amt": 1, "dst": "amp", "src": "env1" },
+        { "amt": 1.034215715337913, "dst": "cutoff", "src": "one" }
       ]
     },
     "vcf.lm=5": {
       "routes": [
         { "amt": 0.5, "dst": "cutoffLin", "src": "o1tri" },
-        { "amt": 1, "dst": "amp", "src": "env1" }
+        { "amt": 1, "dst": "amp", "src": "env1" },
+        { "amt": 1.034215715337913, "dst": "cutoff", "src": "one" }
       ]
     },
     "vcf.lm=7.5": {
       "routes": [
         { "amt": 0.75, "dst": "cutoffLin", "src": "o1tri" },
-        { "amt": 1, "dst": "amp", "src": "env1" }
+        { "amt": 1, "dst": "amp", "src": "env1" },
+        { "amt": 1.034215715337913, "dst": "cutoff", "src": "one" }
       ]
     },
     "vcf.lm=10": {
       "routes": [
         { "amt": 1, "dst": "cutoffLin", "src": "o1tri" },
-        { "amt": 1, "dst": "amp", "src": "env1" }
+        { "amt": 1, "dst": "amp", "src": "env1" },
+        { "amt": 1.034215715337913, "dst": "cutoff", "src": "one" }
       ]
     },
     "vcf.res=2.5": {
@@ -441,12 +472,34 @@
     "vca.amp=5": { "vca": { "bias": 0.5, "envSrc": "none", "law": "toe" } },
     "vca.amp=7.5": { "vca": { "bias": 0.75, "envSrc": "none", "law": "toe" } },
     "vca.amp=10": { "vca": { "bias": 1, "envSrc": "none", "law": "toe" } },
-    "vca.am=0": { "routes": [] },
-    "vca.am=2.5": { "routes": [{ "amt": 0.5, "dst": "amp", "src": "env1" }] },
-    "vca.am=7.5": { "routes": [{ "amt": 1.5, "dst": "amp", "src": "env1" }] },
-    "vca.am=10": { "routes": [{ "amt": 2, "dst": "amp", "src": "env1" }] },
-    "vca.am_source=\"lfo1\"": { "routes": [{ "amt": 0.3125, "dst": "amp", "src": "lfo" }] },
-    "vca.am_source=\"off\"": { "routes": [] },
+    "vca.am=0": { "routes": [{ "amt": 1.034215715337913, "dst": "cutoff", "src": "one" }] },
+    "vca.am=2.5": {
+      "routes": [
+        { "amt": 0.5, "dst": "amp", "src": "env1" },
+        { "amt": 1.034215715337913, "dst": "cutoff", "src": "one" }
+      ]
+    },
+    "vca.am=7.5": {
+      "routes": [
+        { "amt": 1.5, "dst": "amp", "src": "env1" },
+        { "amt": 1.034215715337913, "dst": "cutoff", "src": "one" }
+      ]
+    },
+    "vca.am=10": {
+      "routes": [
+        { "amt": 2, "dst": "amp", "src": "env1" },
+        { "amt": 1.034215715337913, "dst": "cutoff", "src": "one" }
+      ]
+    },
+    "vca.am_source=\"lfo1\"": {
+      "routes": [
+        { "amt": 0.3125, "dst": "amp", "src": "lfo" },
+        { "amt": 1.034215715337913, "dst": "cutoff", "src": "one" }
+      ]
+    },
+    "vca.am_source=\"off\"": {
+      "routes": [{ "amt": 1.034215715337913, "dst": "cutoff", "src": "one" }]
+    },
     "lfo1.range=\"low\"": {
       "lfo": { "keySync": false, "mix": { "tri": 1 }, "rate": 0.18257418583505536 }
     },
@@ -530,7 +583,12 @@
     "patched:j.vco_f": {},
     "patched:j.vco_pw": {},
     "patched:j.vcf_f": {},
-    "patched:j.vca_a": { "routes": [{ "amt": 0.125, "dst": "amp", "src": "att2" }] },
+    "patched:j.vca_a": {
+      "routes": [
+        { "amt": 0.125, "dst": "amp", "src": "att2" },
+        { "amt": 1.034215715337913, "dst": "cutoff", "src": "one" }
+      ]
+    },
     "patched:j.gate_in": {},
     "patched:j.ext_audio": {},
     "patched:j.lfo1_out": {},
@@ -542,7 +600,12 @@
     "patched:j.cv1": {},
     "patched:j.gate_out": {},
     "patched:j.midi_in": {},
-    "patched:*": { "routes": [{ "amt": 0.125, "dst": "amp", "src": "att2" }] },
+    "patched:*": {
+      "routes": [
+        { "amt": 0.125, "dst": "amp", "src": "att2" },
+        { "amt": 1.034215715337913, "dst": "cutoff", "src": "one" }
+      ]
+    },
     "patched:* vco.tune=0": {
       "osc": [
         { "level": 1, "mix": { "pulse": 0.6, "saw": 0.6 }, "pw": 0, "pwMute": true, "semi": -6 }
@@ -576,25 +639,29 @@
     "patched:* vco.fm=2.5": {
       "routes": [
         { "amt": 1.875, "dst": "pitch1", "src": "lfo" },
-        { "amt": 0.125, "dst": "amp", "src": "att2" }
+        { "amt": 0.125, "dst": "amp", "src": "att2" },
+        { "amt": 1.034215715337913, "dst": "cutoff", "src": "one" }
       ]
     },
     "patched:* vco.fm=5": {
       "routes": [
         { "amt": 7.5, "dst": "pitch1", "src": "lfo" },
-        { "amt": 0.125, "dst": "amp", "src": "att2" }
+        { "amt": 0.125, "dst": "amp", "src": "att2" },
+        { "amt": 1.034215715337913, "dst": "cutoff", "src": "one" }
       ]
     },
     "patched:* vco.fm=7.5": {
       "routes": [
         { "amt": 16.875, "dst": "pitch1", "src": "lfo" },
-        { "amt": 0.125, "dst": "amp", "src": "att2" }
+        { "amt": 0.125, "dst": "amp", "src": "att2" },
+        { "amt": 1.034215715337913, "dst": "cutoff", "src": "one" }
       ]
     },
     "patched:* vco.fm=10": {
       "routes": [
         { "amt": 30, "dst": "pitch1", "src": "lfo" },
-        { "amt": 0.125, "dst": "amp", "src": "att2" }
+        { "amt": 0.125, "dst": "amp", "src": "att2" },
+        { "amt": 1.034215715337913, "dst": "cutoff", "src": "one" }
       ]
     },
     "patched:* vco.fm_source=\"off\"": {},
@@ -630,25 +697,29 @@
     "patched:* vco.pwm=2.5": {
       "routes": [
         { "amt": 0.125, "dst": "pw1", "src": "lfo2" },
-        { "amt": 0.125, "dst": "amp", "src": "att2" }
+        { "amt": 0.125, "dst": "amp", "src": "att2" },
+        { "amt": 1.034215715337913, "dst": "cutoff", "src": "one" }
       ]
     },
     "patched:* vco.pwm=5": {
       "routes": [
         { "amt": 0.25, "dst": "pw1", "src": "lfo2" },
-        { "amt": 0.125, "dst": "amp", "src": "att2" }
+        { "amt": 0.125, "dst": "amp", "src": "att2" },
+        { "amt": 1.034215715337913, "dst": "cutoff", "src": "one" }
       ]
     },
     "patched:* vco.pwm=7.5": {
       "routes": [
         { "amt": 0.37500000000000006, "dst": "pw1", "src": "lfo2" },
-        { "amt": 0.125, "dst": "amp", "src": "att2" }
+        { "amt": 0.125, "dst": "amp", "src": "att2" },
+        { "amt": 1.034215715337913, "dst": "cutoff", "src": "one" }
       ]
     },
     "patched:* vco.pwm=10": {
       "routes": [
         { "amt": 0.5, "dst": "pw1", "src": "lfo2" },
-        { "amt": 0.125, "dst": "amp", "src": "att2" }
+        { "amt": 0.125, "dst": "amp", "src": "att2" },
+        { "amt": 1.034215715337913, "dst": "cutoff", "src": "one" }
       ]
     },
     "patched:* vco.pwm_source=\"off\"": {},
@@ -662,7 +733,8 @@
         "mode": "lp",
         "res": 0,
         "type": "ladder"
-      }
+      },
+      "routes": [{ "amt": 0.125, "dst": "amp", "src": "att2" }]
     },
     "patched:* vcf.freq=2.5": {
       "filter": {
@@ -673,7 +745,8 @@
         "mode": "lp",
         "res": 0,
         "type": "ladder"
-      }
+      },
+      "routes": [{ "amt": 0.125, "dst": "amp", "src": "att2" }]
     },
     "patched:* vcf.freq=5": {
       "filter": {
@@ -684,7 +757,8 @@
         "mode": "lp",
         "res": 0,
         "type": "ladder"
-      }
+      },
+      "routes": [{ "amt": 0.125, "dst": "amp", "src": "att2" }]
     },
     "patched:* vcf.freq=7.5": {
       "filter": {
@@ -695,7 +769,8 @@
         "mode": "lp",
         "res": 0,
         "type": "ladder"
-      }
+      },
+      "routes": [{ "amt": 0.125, "dst": "amp", "src": "att2" }]
     },
     "patched:* vcf.track=\"half\"": {
       "filter": {
@@ -706,7 +781,11 @@
         "mode": "lp",
         "res": 0,
         "type": "ladder"
-      }
+      },
+      "routes": [
+        { "amt": 0.125, "dst": "amp", "src": "att2" },
+        { "amt": 2.034215715337913, "dst": "cutoff", "src": "one" }
+      ]
     },
     "patched:* vcf.track=\"full\"": {
       "filter": {
@@ -717,30 +796,38 @@
         "mode": "lp",
         "res": 0,
         "type": "ladder"
-      }
+      },
+      "routes": [
+        { "amt": 0.125, "dst": "amp", "src": "att2" },
+        { "amt": 3.034215715337913, "dst": "cutoff", "src": "one" }
+      ]
     },
     "patched:* vcf.xfm=2.5": {
       "routes": [
         { "amt": 0.5, "dst": "cutoff", "src": "env1" },
-        { "amt": 0.125, "dst": "amp", "src": "att2" }
+        { "amt": 0.125, "dst": "amp", "src": "att2" },
+        { "amt": 1.034215715337913, "dst": "cutoff", "src": "one" }
       ]
     },
     "patched:* vcf.xfm=5": {
       "routes": [
         { "amt": 2, "dst": "cutoff", "src": "env1" },
-        { "amt": 0.125, "dst": "amp", "src": "att2" }
+        { "amt": 0.125, "dst": "amp", "src": "att2" },
+        { "amt": 1.034215715337913, "dst": "cutoff", "src": "one" }
       ]
     },
     "patched:* vcf.xfm=7.5": {
       "routes": [
         { "amt": 4.5, "dst": "cutoff", "src": "env1" },
-        { "amt": 0.125, "dst": "amp", "src": "att2" }
+        { "amt": 0.125, "dst": "amp", "src": "att2" },
+        { "amt": 1.034215715337913, "dst": "cutoff", "src": "one" }
       ]
     },
     "patched:* vcf.xfm=10": {
       "routes": [
         { "amt": 8, "dst": "cutoff", "src": "env1" },
-        { "amt": 0.125, "dst": "amp", "src": "att2" }
+        { "amt": 0.125, "dst": "amp", "src": "att2" },
+        { "amt": 1.034215715337913, "dst": "cutoff", "src": "one" }
       ]
     },
     "patched:* vcf.xfm_source=\"lfo2\"": {},
@@ -748,25 +835,29 @@
     "patched:* vcf.lm=2.5": {
       "routes": [
         { "amt": 0.25, "dst": "cutoffLin", "src": "o1tri" },
-        { "amt": 0.125, "dst": "amp", "src": "att2" }
+        { "amt": 0.125, "dst": "amp", "src": "att2" },
+        { "amt": 1.034215715337913, "dst": "cutoff", "src": "one" }
       ]
     },
     "patched:* vcf.lm=5": {
       "routes": [
         { "amt": 0.5, "dst": "cutoffLin", "src": "o1tri" },
-        { "amt": 0.125, "dst": "amp", "src": "att2" }
+        { "amt": 0.125, "dst": "amp", "src": "att2" },
+        { "amt": 1.034215715337913, "dst": "cutoff", "src": "one" }
       ]
     },
     "patched:* vcf.lm=7.5": {
       "routes": [
         { "amt": 0.75, "dst": "cutoffLin", "src": "o1tri" },
-        { "amt": 0.125, "dst": "amp", "src": "att2" }
+        { "amt": 0.125, "dst": "amp", "src": "att2" },
+        { "amt": 1.034215715337913, "dst": "cutoff", "src": "one" }
       ]
     },
     "patched:* vcf.lm=10": {
       "routes": [
         { "amt": 1, "dst": "cutoffLin", "src": "o1tri" },
-        { "amt": 0.125, "dst": "amp", "src": "att2" }
+        { "amt": 0.125, "dst": "amp", "src": "att2" },
+        { "amt": 1.034215715337913, "dst": "cutoff", "src": "one" }
       ]
     },
     "patched:* vcf.res=2.5": {
@@ -823,10 +914,27 @@
     "patched:* vca.amp=5": { "vca": { "bias": 0.5, "envSrc": "none", "law": "toe" } },
     "patched:* vca.amp=7.5": { "vca": { "bias": 0.75, "envSrc": "none", "law": "toe" } },
     "patched:* vca.amp=10": { "vca": { "bias": 1, "envSrc": "none", "law": "toe" } },
-    "patched:* vca.am=0": { "routes": [] },
-    "patched:* vca.am=2.5": { "routes": [{ "amt": 0.0625, "dst": "amp", "src": "att2" }] },
-    "patched:* vca.am=7.5": { "routes": [{ "amt": 0.1875, "dst": "amp", "src": "att2" }] },
-    "patched:* vca.am=10": { "routes": [{ "amt": 0.25, "dst": "amp", "src": "att2" }] },
+    "patched:* vca.am=0": {
+      "routes": [{ "amt": 1.034215715337913, "dst": "cutoff", "src": "one" }]
+    },
+    "patched:* vca.am=2.5": {
+      "routes": [
+        { "amt": 0.0625, "dst": "amp", "src": "att2" },
+        { "amt": 1.034215715337913, "dst": "cutoff", "src": "one" }
+      ]
+    },
+    "patched:* vca.am=7.5": {
+      "routes": [
+        { "amt": 0.1875, "dst": "amp", "src": "att2" },
+        { "amt": 1.034215715337913, "dst": "cutoff", "src": "one" }
+      ]
+    },
+    "patched:* vca.am=10": {
+      "routes": [
+        { "amt": 0.25, "dst": "amp", "src": "att2" },
+        { "amt": 1.034215715337913, "dst": "cutoff", "src": "one" }
+      ]
+    },
     "patched:* vca.am_source=\"lfo1\"": {},
     "patched:* vca.am_source=\"off\"": {},
     "patched:* lfo1.range=\"low\"": {
