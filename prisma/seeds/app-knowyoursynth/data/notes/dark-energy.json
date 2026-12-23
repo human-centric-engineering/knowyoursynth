@@ -1,0 +1,78 @@
+{
+  "synth": "dark-energy",
+  "unusual": [
+    {
+      "target": "vco.pw",
+      "text": "The square is always playing, and SHAPE only adds a second wave to it. PW at either end squeezes the square to nothing, so with SHAPE off, PW at 0 and PWM at 0 the oscillator is silent."
+    },
+    {
+      "target": "vco.pwm",
+      "text": "Push the width past its end and the square drops out until it comes back. With an LFO’s square wave this chops the note into a rhythm."
+    },
+    {
+      "target": "vcf.lm",
+      "text": "The oscillator’s triangle shakes the filter here at audio speed, even with SHAPE off. It is linear, so it adds buzz and clangs without pushing the cutoff far off. Only the first Dark Energy has it."
+    },
+    {
+      "target": "vcf.res",
+      "text": "From about 8 the filter whistles. Silence the oscillator, set TRACK to full and it is a playable sine, which is how the manual’s Popcorn is made. The resonance is strongest with FREQU. between 1 and 5 on the hardware."
+    },
+    {
+      "target": "vcf.freq",
+      "text": "Turned right up there is little room left over it, so XFM, LFM and the VCF F socket do less. Start low when the movement matters."
+    },
+    {
+      "target": "vcf.track",
+      "text": "The middle is off, up is half and down is full. On full the cutoff moves an octave for an octave, so a whistling filter plays in tune."
+    },
+    {
+      "target": "vca.am",
+      "text": "The centre already takes the envelope to full. Past it the top of the envelope is cut off flat, which makes notes fuller and more squashed, and an LFO turns from a wave into steps with sloping sides."
+    },
+    {
+      "target": "vca.amp",
+      "text": "AMP holds the sound open without a key. Near its centre with AM’s source on LFO1 you get an even tremolo; at 0 only the envelope opens it."
+    },
+    {
+      "target": "j.vca_a",
+      "text": "A cable here takes the place of AM’s source switch, and the AM knob then sets how much of it counts. On the II and III it adds instead."
+    },
+    {
+      "target": "j.lfo1_out",
+      "text": "LFO1 comes out upside down, as the line over its name says. Sent to VCF F while LFO1 also works AM, it makes the sound brighter as it gets quieter."
+    },
+    {
+      "target": "lfo2.range",
+      "text": "Up is a cycle a minute at its slowest, down is the everyday range, and the middle, high, reaches 5 kHz. There an LFO is a second oscillator, and PWM from it sounds close to oscillator sync."
+    },
+    {
+      "target": "adsr.range",
+      "text": "One switch sets the reach of ATTACK, DECAY and RELEASE together. It is printed the wrong way round for a time: low gives the longest and high the shortest."
+    },
+    {
+      "target": "j.vco_f",
+      "text": "A cable here adds to the keys and does not replace them. The pitch wheel is at the CV2 socket on the back, wired to nothing, so patch CV2 here to bend notes."
+    },
+    {
+      "target": "j.cv4",
+      "text": "The mod wheel comes out here as a voltage and goes nowhere by itself. The first Dark Energy’s manual sends it to VCF F for most of its sounds."
+    }
+  ],
+  "limits": {
+    "intro": "The whole voice is modelled: the oscillator’s square with its triangle or sawtooth, the 24 dB filter up to its whistle with XFM, LFM and TRACK, the amplifier with AMP and AM, the envelope and both LFOs in their three ranges, and every socket on the front and back that carries sound or a voltage.",
+    "items": [
+      {
+        "title": "Playing it",
+        "text": "The app’s keyboard plays the synth as MIDI does. The back is drawn as a strip over the panel, because its sockets are part of the manual’s own patches. When two keys are down the highest sounds, and every note starts the envelope afresh, as the hardware is set when new. Pitch bend, velocity and the mod wheel leave by CV2, CV3 and CV4, and do nothing until you patch them."
+      },
+      {
+        "title": "What is not modelled",
+        "text": "The arpeggiator, the settings made with the LEARN button and MIDI messages, the jumpers and pin headers inside, and the glide that can be added there. The hardware plays notes only within a set range, and here every key plays."
+      },
+      {
+        "title": "What the sources leave open",
+        "text": "The manual gives the envelope’s and LFOs’ longest and shortest times only roughly, so the times across each range are the app’s. So are how far FM, XFM and LFM reach, where RES starts to whistle, and that a cable in Gate takes over from the keys, which only the later manuals say."
+      }
+    ]
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "synth": "dark-energy-ii",
+  "unusual": [
+    {
+      "target": "vco.pw",
+      "text": "The square is always playing, and SHAPE only adds a second wave to it. PW at either end squeezes the square to nothing, so with SHAPE off, PW at 0 and PWM at 0 the oscillator is silent."
+    },
+    {
+      "target": "vco.wave",
+      "text": "Up is a sawtooth, down the same one clipped and upside down. Alone they are close. Beside the square they are not, because one adds where the other takes away."
+    },
+    {
+      "target": "vco.pwm",
+      "text": "Push the width past its end and the square drops out until it comes back. With an LFO’s square wave this chops the note into a rhythm."
+    },
+    {
+      "target": "vcf.mode",
+      "text": "One knob blends four filters: low-pass at 0, notch at 2.5, high-pass at 5 and band-pass at 10, and anything between. Low sounds disappear as you pass the high-pass, so listen for the bass."
+    },
+    {
+      "target": "vcf.xfm",
+      "text": "Zero is in the middle. To the right the envelope opens the filter; to the left it closes it, so a note starts dark and opens as the envelope falls. The first Dark Energy could only go one way."
+    },
+    {
+      "target": "vcf.res",
+      "text": "From about 8 the filter whistles, in every MODE. With the oscillator silent and TRACK on full it plays the keys as a sine."
+    },
+    {
+      "target": "vcf.track",
+      "text": "The middle is off, up is half and down is full. On full the cutoff moves an octave for an octave, so a whistling filter plays in tune."
+    },
+    {
+      "target": "vca.am",
+      "text": "The centre already takes the envelope to full, and past it the envelope is cut off flat. The amplifier is exponential, so a falling envelope is heard to fall evenly and a slow attack stays quiet for longer."
+    },
+    {
+      "target": "vca.amp",
+      "text": "AMP holds the sound open without a key. Near its centre with AM’s source on LFO1 you get an even tremolo; at 0 only the envelope opens it."
+    },
+    {
+      "target": "j.vca_a",
+      "text": "A cable here adds to what AM sends and does not replace it, as it does on the first one."
+    },
+    {
+      "target": "j.lfo1_out",
+      "text": "LFO1 comes out upside down, as the line over its name says. The III gave this socket up for a reset."
+    },
+    {
+      "target": "lfo2.range",
+      "text": "Up is a cycle a minute at its slowest, down is the everyday range, and the middle, high, reaches 5 kHz. There an LFO is a second oscillator, and PWM from it sounds close to oscillator sync."
+    },
+    {
+      "target": "adsr.range",
+      "text": "One switch sets the reach of ATTACK, DECAY and RELEASE together. It is printed the wrong way round for a time: low gives the longest and high the shortest."
+    },
+    {
+      "target": "j.vco_f",
+      "text": "A cable here adds to the keys and does not replace them. The pitch wheel is at the CV2 socket on the back, wired to nothing, so patch CV2 here to bend notes."
+    },
+    {
+      "target": "j.cv4",
+      "text": "The mod wheel comes out here as a voltage and goes nowhere by itself. The first Dark Energy’s manual sends it to VCF F for most of its sounds."
+    }
+  ],
+  "limits": {
+    "intro": "The whole voice is modelled: the oscillator’s square with either sawtooth, the 12 dB filter through all of MODE and up to its whistle, the two-way XFM, the exponential amplifier, the envelope and both LFOs in their three ranges, and every socket on the front and back that carries sound or a voltage.",
+    "items": [
+      {
+        "title": "Playing it",
+        "text": "The app’s keyboard plays the synth as MIDI does. The back is drawn as a strip over the panel. When two keys are down the highest sounds, and every note starts the envelope afresh, as the hardware is set when new. Pitch bend, velocity and the mod wheel leave by CV2, CV3 and CV4, and do nothing until you patch them."
+      },
+      {
+        "title": "What is not modelled",
+        "text": "The 20 to 30 minutes the oscillator takes to settle in tune: here it is always warm. The clipping of the second sawtooth, which is only turned over. The arpeggiator, the settings made with the LEARN button and MIDI messages, and the pin headers inside for adding modules. The hardware plays notes only within a set range, and here every key plays."
+      },
+      {
+        "title": "What the sources leave open",
+        "text": "The manual gives the envelope’s and LFOs’ longest and shortest times only roughly, so the times across each range are the app’s. So are how far FM and XFM reach, where RES starts to whistle, and how steeply the exponential amplifier falls."
+      }
+    ]
+  }
+}
