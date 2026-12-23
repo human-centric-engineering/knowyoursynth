@@ -29,6 +29,7 @@ import { ChooseDrumsCapability } from '@/lib/app/tutor/choose-drums';
 import { UsePageCapability } from '@/lib/app/tutor/use-page';
 import { ProposePatternCapability } from '@/lib/app/tutor/propose-pattern';
 import type { Pattern } from '@/lib/app/sequencer/pattern';
+import { FIX_SILENT } from '@/components/app/tutor/tutor-panel';
 import { TUTOR_ERRORS } from '@/components/app/tutor/use-tutor-chat';
 import { OWN_KNOWLEDGE } from '@/components/app/tutor/sources';
 import type { DatabankSearchData } from '@/lib/app/tutor/search-databank';
@@ -221,8 +222,14 @@ const designTool = new DesignSoundCapability();
 const toolOn = (body: TurnBody) => panelContext(def, body.panel);
 const proposalFor = (body: TurnBody, args: unknown) =>
   proposeTool.execute(proposeTool.validate(args), toolOn(body));
-const designFor = (body: TurnBody) =>
-  designTool.execute(designTool.validate(darkBassDesign()), toolOn(body));
+const designFor = (body: TurnBody, design: unknown = darkBassDesign()) =>
+  designTool.execute(designTool.validate(design), toolOn(body));
+/** The dark bass with its two oscillators switched out of the mixer: nothing reaches the output. */
+const silentDesign = () => {
+  const d = darkBassDesign();
+  d.steps[0].set = { ...d.steps[0].set, 'mix.osc1On': false, 'mix.osc2On': false };
+  return d;
+};
 
 /** Every turn answers with these frames, worked out from what it sent, then closes. */
 function answer(frames: (body: TurnBody) => Promise<Event[]> | Event[]) {
@@ -1073,6 +1080,223 @@ describe('a designed sound', () => {
     expect(screen.queryByText('from the tutor')).toBeNull();
     expect(within(lessonPanel()).getByText(darkBassDesign().how)).toBeTruthy();
     expect(saved).not.toBeNull();
+  });
+});
+
+/** One answer that designs a patch, with whatever else the same step called; the turns after it just answer. */
+const designsOnce = (design: unknown, ...more: ((body: TurnBody) => Promise<Event>)[]) => {
+  let turns = 0;
+  answer(async (body) => {
+    if (++turns > 1) return [start, { type: 'content', delta: 'Sure.' }, done];
+    const also = await Promise.all(more.map((m) => m(body)));
+    const result = await designFor(body, design);
+    return [
+      start,
+      { type: 'capability_result', capabilitySlug: 'design_sound', result },
+      ...also,
+      done,
+    ];
+  });
+};
+const turnAfter = async (text = 'And now?') => {
+  const n = sentBodies().length;
+  await ask(text);
+  await waitFor(() => expect(sentBodies()).toHaveLength(n + 1));
+  return sentBodies()[n];
+};
+
+describe('a designed sound that makes no sound (t-442)', () => {
+  const note = () => within(tutor()).queryByText(/This patch may be silent/);
+  const fix = () => within(tutor()).getByRole('button', { name: 'Ask the tutor to fix it' });
+
+  it('says so as it opens, and asks the tutor to fix it only when pressed, with what was heard', async () => {
+    designsOnce(silentDesign());
+    page();
+    await ask('Design a bass');
+    await waitFor(() => expect(note()).toBeTruthy());
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(fix());
+    await waitFor(() => expect(sentBodies()).toHaveLength(2));
+    expect(sentBodies()[1].message).toBe(FIX_SILENT);
+    expect(sentBodies()[1].page?.reading?.features.silent).toBe(true);
+  });
+
+  it('says nothing of one that sounds', async () => {
+    designsOnce(darkBassDesign());
+    page();
+    await ask('Design a bass');
+    await waitFor(() => expect(loadedName()).toBe('Dark round bass'));
+    // It has been read: the next question carries what was heard.
+    await waitFor(
+      async () => expect((await turnAfter()).page?.reading?.features.silent).toBe(false),
+      { timeout: 5000 }
+    );
+    expect(note()).toBeNull();
+  });
+
+  it('goes once the panel changes, as the reading is no longer of it, and with Undo', async () => {
+    designsOnce(silentDesign());
+    page();
+    await ask('Design a bass');
+    await waitFor(() => expect(note()).toBeTruthy());
+    fireEvent.click(button('A-440'));
+    expect(note()).toBeNull();
+    fireEvent.click(button('A-440'));
+    expect(note()).toBeTruthy();
+    fireEvent.click(within(tutor()).getByRole('button', { name: 'Undo' }));
+    expect(note()).toBeNull();
+  });
+
+  it('cannot ask once the day’s questions are spent', async () => {
+    designsOnce(silentDesign());
+    page();
+    await waitFor(() => expect(within(tutor()).getByText(/26 of 30/)).toBeTruthy());
+    served.allowance = SPENT;
+    await ask('Design a bass');
+    await waitFor(() => expect(note()).toBeTruthy());
+    await waitFor(() => expect(fix()).toBeDisabled());
+  });
+});
+
+describe('a designed sound changed since (t-442)', () => {
+  const moved = () =>
+    within(lessonPanel()).queryByText(/has changed since this lesson was written/);
+
+  it('keeps its lesson as it was designed, and says the patch has moved on until it is back', async () => {
+    let turns = 0;
+    answer(async (body) =>
+      ++turns === 1
+        ? [
+            start,
+            {
+              type: 'capability_result',
+              capabilitySlug: 'design_sound',
+              result: await designFor(body),
+            },
+            done,
+          ]
+        : [
+            start,
+            {
+              type: 'capability_result',
+              capabilitySlug: 'propose_panel_change',
+              result: await proposalFor(body, { set: { 'filter.cutoff': -4 } }),
+            },
+            done,
+          ]
+    );
+    page();
+    await ask('Design a dark round bass');
+    await waitFor(() => expect(loadedName()).toBe('Dark round bass'));
+    expect(moved()).toBeNull();
+
+    await ask('Darker');
+    const apply = await within(tutor()).findByRole('button', { name: /^Apply/ });
+    await waitFor(() => expect(apply).toBeEnabled());
+    fireEvent.click(apply);
+    expect(cutoff()).toBe('-4');
+    expect(loadedName()).toBe('Dark round bass');
+    expect(moved()).toBeTruthy();
+    // The lesson itself is untouched: its filter step still sets what its words describe.
+    expect(within(lessonPanel()).getByText(darkBassDesign().how)).toBeTruthy();
+
+    fireEvent.click(within(tutor()).getAllByRole('button', { name: 'Undo' }).slice(-1)[0]);
+    expect(cutoff()).toBe('-2');
+    expect(moved()).toBeNull();
+  });
+
+  it('says nothing of a library patch the learner has changed', () => {
+    page();
+    fireEvent.click(button('A-440'));
+    expect(moved()).toBeNull();
+  });
+});
+
+describe('what the tutor sets for a designed sound goes with its Undo (t-442)', () => {
+  const written = (body: TurnBody) =>
+    patternResult(body, {
+      start: 'blank',
+      steps: [{ step: 1, notes: [{ note: 48, gate: 1 }] }],
+      drums: 'electro',
+    });
+  const undoDesign = () => {
+    const chip = within(tutor()).getByText(/Opened on the panel/).parentElement;
+    fireEvent.click(within(chip!).getByRole('button', { name: 'Undo' }));
+  };
+  it('takes back a pattern applied after it, to the one the learner had', async () => {
+    let turns = 0;
+    answer(async (body) => {
+      turns++;
+      if (turns === 1) return [start, await written(body), done];
+      if (turns !== 2) return [start, { type: 'content', delta: 'Sure.' }, done];
+      return [
+        start,
+        {
+          type: 'capability_result',
+          capabilitySlug: 'design_sound',
+          result: await designFor(body),
+        },
+        await patternResult(body, {
+          start: 'blank',
+          steps: [{ step: 2, notes: [{ note: 60, gate: 1 }] }],
+          drums: 'electro',
+        }),
+        done,
+      ];
+    });
+    const applyLast = async () => {
+      const apply = await within(tutor()).findByRole('button', { name: 'Load into the sequencer' });
+      await waitFor(() => expect(apply).toBeEnabled());
+      fireEvent.click(apply);
+    };
+    page();
+    await ask('A pattern');
+    await applyLast();
+    await ask('Design a bass with a pattern');
+    await waitFor(() => expect(loadedName()).toBe('Dark round bass'));
+    const mine = sentBodies()[1];
+    await applyLast();
+    const during = await turnAfter();
+    expect(during.pattern?.parts[0].steps[1].notes).toEqual([{ note: 60, gate: 1 }]);
+    expect(during.page?.backing.drums).toBe('electro');
+
+    undoDesign();
+    expect(loadedName()).toBe('Open bass');
+    const after = await turnAfter();
+    expect(after.pattern).toEqual(mine.pattern);
+    expect(after.page?.backing).toEqual(mine.page?.backing);
+  });
+
+  it('takes back drums chosen in the same answer', async () => {
+    designsOnce(darkBassDesign(), (body) => drumsResult(body, { drums: 'electro' }));
+    page();
+    await ask('Design a bass with drums');
+    const before = sentBodies()[0];
+    expect((await turnAfter()).page?.backing.drums).toBe('electro');
+    undoDesign();
+    expect((await turnAfter()).page?.backing).toEqual(before.page?.backing);
+  });
+
+  it('leaves drums the learner asked for in a later question', async () => {
+    let turns = 0;
+    answer(async (body) => {
+      const n = ++turns;
+      if (n > 2) return [start, { type: 'content', delta: 'Sure.' }, done];
+      const design = {
+        type: 'capability_result',
+        capabilitySlug: 'design_sound',
+        result: await designFor(body),
+      };
+      const drums = await drumsResult(body, { drums: n === 1 ? 'electro' : 'off' });
+      return n === 1 ? [start, design, drums, done] : [start, drums, done];
+    });
+    page();
+    await ask('Design a bass with drums');
+    await turnAfter('Now without drums');
+    expect(await within(tutor()).findByText('Drums off')).toBeTruthy();
+    undoDesign();
+    expect((await turnAfter()).page?.backing.drums).toBe('off');
   });
 });
 

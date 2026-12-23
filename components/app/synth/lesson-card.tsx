@@ -52,7 +52,7 @@ import {
   moveStore,
   useStore,
 } from '@/components/app/synth/stores';
-import { StepText, stepIds, type StepHow } from '@/components/app/synth/lesson';
+import { LessonMoved, StepText, stepIds, type StepHow } from '@/components/app/synth/lesson';
 import { markText, reachedStep } from '@/components/app/synth/library';
 import type { LessonMark } from '@/components/app/synth/progress';
 import { LinksToggle } from '@/components/app/links/links-toggle';
@@ -165,6 +165,8 @@ export interface LessonCardProps {
   inspector: ReactNode;
   /** The effects rack. */
   effects: ReactNode;
+  /** The panel is not what the lesson builds: a patch the tutor designed, changed since (`f-tutor-guide` t-442). */
+  moved?: boolean;
   mark?: LessonMark | null;
   /** A library sound's videos and links, counted: its own and its inspiration's (`f-videos-and-links` t-183). */
   links?: LinkSummary;
@@ -190,6 +192,7 @@ export function LessonCard({
   onSide,
   inspector,
   effects,
+  moved = false,
   mark = null,
   links,
   suggestLink,
@@ -715,6 +718,7 @@ export function LessonCard({
       <>
         {aiMark}
         {preset.ref && <p className="text-(--kys-muted)">{preset.ref}</p>}
+        {moved && <LessonMoved />}
         {mark && n > 0 && (
           <p className="mt-1 text-sm text-(--kys-muted)">
             <span className={mark.completed ? 'text-(--kys-good)' : undefined}>

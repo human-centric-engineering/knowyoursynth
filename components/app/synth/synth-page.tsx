@@ -152,7 +152,12 @@ import { useSoundPatterns } from '@/components/app/sequencer/use-sound-patterns'
 import { useSuggestedPatterns } from '@/components/app/sequencer/use-suggested-patterns';
 import { usePatchReadings } from '@/components/app/sequencer/use-patch-answer';
 import { PatternPicker } from '@/components/app/synth/pattern-picker';
-import { useBacking, useBackingPref } from '@/components/app/sequencer/use-backing';
+import {
+  backTo,
+  useBacking,
+  useBackingPref,
+  type BackingPref,
+} from '@/components/app/sequencer/use-backing';
 import { useRankedPatterns } from '@/components/app/synth/use-ranked-patterns';
 import { useFavourites } from '@/components/app/synth/favourites';
 import { FxRack } from '@/components/app/synth/fx-rack';
@@ -277,7 +282,7 @@ import { FACTORY_PICKER, type SitePickerSettings } from '@/lib/app/picker/settin
 import { departures, translate } from '@/lib/app/synths/families/translate';
 import { logger } from '@/lib/logging';
 import { Tour } from '@/components/app/synth/tour';
-import type { TutorDesign } from '@/components/app/tutor/apply';
+import { samePanel, type TutorDesign } from '@/components/app/tutor/apply';
 import { TutorPanel } from '@/components/app/tutor/tutor-panel';
 import type { TutorHost } from '@/components/app/tutor/use-tutor-chat';
 import type { LibraryHost } from '@/components/app/tutor/use-library-cards';
@@ -539,6 +544,11 @@ function SynthWithTips(props: SynthPageProps & { baseDef: AppSynthDef }) {
     </PlayerTips>
   );
 }
+
+const inCableOrder = (p: PanelState): PanelState => ({
+  ...p,
+  cables: [...p.cables].sort((a, b) => (a.from + a.to < b.from + b.to ? -1 : 1)),
+});
 
 function Synth({
   baseDef,
@@ -2097,8 +2107,16 @@ function Synth({
   // but it is switched off for a patch that brings none. Read from the latest rack, not this render's.
   const { newPatch } = backing;
   const fxNow = useRef(fx);
+  // The Metronome, Count-in and Drums as this press has left them, which its render has not seen yet.
+  const backingNow = useRef<BackingPref>({
+    metronome: backing.metronome,
+    countIn: backing.countIn,
+    drums: backing.drums,
+  });
   useEffect(() => {
     fxNow.current = fx;
+    const { metronome, countIn, drums } = backing;
+    backingNow.current = { metronome, countIn, drums };
   });
   const rackFor = useCallback(
     (patchFx: ChosenPatch['fx']) => {
@@ -2119,12 +2137,10 @@ function Synth({
     settledNow.current = settingsSettled;
   });
   const pendingFx = useRef<ChosenPatch['fx'] | undefined>(undefined);
-  /** The last patch chosen, for the tutor's Undo to know what choosing one set (`undoable`). */
-  const lastChosen = useRef<ChosenPatch | null>(null);
   const choosePatch = useCallback(
     (chosen: ChosenPatch = { drums: 'auto', fx: null }) => {
-      lastChosen.current = chosen;
       newPatch(chosen.drums);
+      backingNow.current = { ...backingNow.current, drums: chosen.drums, countIn: true };
       if (settledNow.current) {
         pendingFx.current = undefined;
         rackFor(chosen.fx);
@@ -2132,6 +2148,16 @@ function Synth({
     },
     [newPatch, rackFor]
   );
+  // The tutor's change to the Metronome, Count-in and Drums. Returns what puts back what it set.
+  const changeBacking = (to: Partial<BackingPref>) => {
+    const before = backingNow.current;
+    const back = backing.change(to);
+    backingNow.current = { ...before, ...to };
+    return () => {
+      back();
+      backingNow.current = backTo(backingNow.current, before, to);
+    };
+  };
   // The visitor's own change to the rack wins over a reset still waiting.
   const changeRack = useCallback(
     (next: RackFx) => {
@@ -2576,18 +2602,19 @@ function Synth({
   // carried here, the pattern its riff took the place of, and the rack, drums and Count-in where choosing the patch reset
   // them. The visitor's own changes since stand: to the rack, drums and Count-in; a pattern they have changed gives way
   // to the riff of the patch put back, as to any patch's, and is one Undo away in the sequencer. `settle` does
-  // the rest of the same press, and counts what that leaves on the rack and in the sequencer as the change's own.
+  // the rest of the same press, or puts on or takes off a pattern the tutor wrote for the patch, and counts what that
+  // leaves in all three as the change's own.
   const undoable = (change: () => void) => {
     const before = { sess: stored, designed, sibling, sharedPanel, carryNote };
-    const set = { fx: fxNow.current, drums: backing.drums, countIn: backing.countIn };
+    const set = { fx: fxNow.current, backing: backingNow.current };
     const kept = seq.keep();
     // One of theirs plays its own pattern, which is read as it opens unless something else is put back in its place.
     const keptOverRiff = !!seqLoaded || seq.edited;
-    lastChosen.current = null;
     change();
-    const chosen = lastChosen.current as ChosenPatch | null;
-    let left = fxNow.current;
-    let edits = kept.edits;
+    const left = { fx: fxNow.current, backing: backingNow.current };
+    // The patterns this has left in the sequencer, as `seq.edits()` tells them apart. The sequencer's own Undo can go
+    // from one of them back to another.
+    const ours = new Set([kept.edits]);
     const undo = () => {
       openSeq.current++;
       const now = unnamed.current;
@@ -2604,24 +2631,34 @@ function Synth({
         now.designed !== before.designed ||
         now.sibling?.key !== before.sibling?.key ||
         !now.sharedPanel !== !before.sharedPanel;
-      const back = seq.putBack(kept, edits);
+      const held = seq.edits();
+      const back = seq.putBack(kept, ours.has(held) ? held : kept.edits);
       if (back && keptOverRiff && before.sess.soundId !== storedRef.current.soundId)
         patternBack.current = before.sess.soundId;
       glide(() => before.sess, { fresh: another });
       const rack = JSON.stringify(fxNow.current);
-      if (rack === JSON.stringify(left) && rack !== JSON.stringify(set.fx)) changeRack(set.fx);
-      if (chosen) backing.undoNewPatch(set, chosen.drums);
+      if (rack === JSON.stringify(left.fx) && rack !== JSON.stringify(set.fx)) changeRack(set.fx);
+      if (JSON.stringify(left.backing) !== JSON.stringify(set.backing))
+        backing.putBack(set.backing, left.backing);
     };
     return {
       undo,
       settle: (rest: () => void) => {
         // What the visitor changed while the press waited for the sound or the panel is theirs.
         // The rack by its settings: the browser's storage hands back a new object for the same ones.
-        const rack = JSON.stringify(fxNow.current) === JSON.stringify(left);
-        const pattern = seq.edits() === edits;
+        const rack = JSON.stringify(fxNow.current) === JSON.stringify(left.fx);
+        const was = backingNow.current;
+        const pattern = ours.has(seq.edits());
         rest();
-        if (rack) left = fxNow.current;
-        if (pattern) edits = seq.edits();
+        if (rack) left.fx = fxNow.current;
+        const now = backingNow.current;
+        left.backing = {
+          metronome:
+            was.metronome === left.backing.metronome ? now.metronome : left.backing.metronome,
+          countIn: was.countIn === left.backing.countIn ? now.countIn : left.backing.countIn,
+          drums: was.drums === left.backing.drums ? now.drums : left.backing.drums,
+        };
+        if (pattern) ours.add(seq.edits());
       },
     };
   };
@@ -2644,6 +2681,10 @@ function Synth({
       // Counted in as it starts again on the new patch (t-278).
       if (playing) void playRiff();
     });
+  // Whether the detector hears anything of a design's panel (t-442), read in its worker. Where the host blocks workers it
+  // reads on this thread, so not while something plays. The reading is kept, so the next question carries it.
+  const isSilent = async (p: PanelState) =>
+    (await patchReadings.panel(synthDef, p, { background: busy })).silent;
   // A family sibling's sound (t-322) opens as choosing a library sound does, its one step as its lesson, and says what of
   // it did not come across as it was, as the version toggle's carry does. It is no library sound of this synth's, so
   // nothing on the panel names one: Save keeps it as a new sound of the user's here.
@@ -2698,7 +2739,7 @@ function Synth({
     const rack = fxNow.current;
     if (o.fx !== undefined) changeRack(rackForPatch(rack, o.fx));
     const set = JSON.stringify(fxNow.current);
-    const drumsBack = o.drums ? backing.change({ drums: o.drums }) : null;
+    const drumsBack = o.drums ? changeBacking({ drums: o.drums }) : null;
     if (!small) {
       // Brought into view under the panel, to show the tutor's pattern.
       revealRack();
@@ -3446,12 +3487,21 @@ function Synth({
   const shownLinks = ownLesson || !shown ? undefined : detail.soundLinks[shown.id];
   // A synth's videos belong to its databank instruments, so a link suggested under its panel is about one of them.
   const suggestForSynth = detail.instruments.map((i) => ({ kind: 'instrument' as const, ...i }));
+  // A patch the tutor designed, moved on from what its lesson builds, by a refinement or by hand (t-442). Its steps and
+  // words stay as they were designed, as a saved sound's do, and the lesson says so. A cable pulled out and put back is
+  // no change, so they are compared in one order.
+  const lessonMoved =
+    step == null &&
+    !!ownLesson?.ai &&
+    (!openSound || !!savedOpen) &&
+    !samePanel(inCableOrder(tutorPanel), inCableOrder(lessonState(synthDef, ownLesson, null)));
   const lesson = shown ? (
     <Lesson
       def={def}
       preset={shown}
       step={step}
       onStep={setStep}
+      moved={lessonMoved}
       mark={ownLesson ? null : (progress.marks?.get(shown.id) ?? null)}
       links={shownLinks}
       suggestLink={suggestForSound}
@@ -3620,7 +3670,7 @@ function Synth({
     setOctave,
     setTempo: (bpm) => seq.edit((p) => ({ ...p, bpm }), { group: 'bpm' }),
     setFx: changeRack,
-    setBacking: backing.change,
+    setBacking: changeBacking,
     target: tutorTarget,
     replace: (a) =>
       undoable(() => {
@@ -3702,6 +3752,7 @@ function Synth({
       waitlist={guestWaitlist}
       setPanel={setTutorPanel}
       openDesign={openDesign}
+      isSilent={isSilent}
       pattern={seq.pattern}
       tempo={tempoBpm}
       setPattern={setTutorPattern}
@@ -4590,6 +4641,7 @@ function Synth({
                     onSide={() => setCardSide(cardSide === 'right' ? 'left' : 'right')}
                     inspector={inspector}
                     effects={<FxRack fx={fx} onChange={changeRack} inCard />}
+                    moved={lessonMoved}
                     mark={ownLesson || !shown ? null : (progress.marks?.get(shown.id) ?? null)}
                     links={shownLinks}
                     suggestLink={suggestForSound}

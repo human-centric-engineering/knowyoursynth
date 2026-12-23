@@ -30,6 +30,8 @@
  *   cover the walkthrough this answer lit, wait under the answer as buttons instead.
  * - **Drums are set as they arrive** (t-441), by `choose_drums`, with a line that says so. A beat that comes with a
  *   proposed pattern waits for that pattern's Apply, and its Undo puts back both.
+ * - **A design is listened to as it opens** (t-442), by the page's sound detector. One it hears nothing of says so, with
+ *   a button that asks the tutor to fix it. Nothing is asked until that is pressed.
  * - **Library results** (t-440) are cards under the answer, which load nothing until pressed (`use-library-cards.ts`). A
  *   conversation carried on says only that there were some.
  * - **A failure stays in the panel.** Every error ends the turn with a line in the transcript, and nothing else on the
@@ -91,6 +93,8 @@ export interface TutorHost {
   setPanel: (panel: PanelState) => void;
   /** Open a designed sound on the panel with its lesson. Returns its Undo. */
   openDesign: (design: TutorDesign) => PatchUndo;
+  /** Whether this panel makes no sound, by the page's sound detector. Rejects when it could not be read. */
+  isSilent: (panel: PanelState) => Promise<boolean>;
   /** The pattern open in the sequencer, or null when there is none. */
   pattern: Pattern | null;
   /** The tempo a knob on the panel sets (the TB-303's TEMPO), which a pattern plays at; null on a synth without one. */
@@ -167,6 +171,8 @@ export interface DesignChip {
   /** The panel the design opened with. */
   after: PanelState;
   undone: boolean;
+  /** The detector heard nothing of it. Absent until it has been read, or when it could not be. */
+  silent?: boolean;
 }
 
 export interface TutorMessage {
@@ -400,6 +406,8 @@ export interface TutorChat {
    */
   canUndoDesign: (m: TutorMessage) => boolean;
   undoDesign: (m: TutorMessage) => void;
+  /** Whether to say an answer's design is silent: it read as silent, and is on the panel as it opened. */
+  isSilentDesign: (m: TutorMessage) => boolean;
   /** Why what an ask offers is not possible now, or null when it is. */
   askBlocked: (ask: PageAsk) => string | null;
   /** Do what an answer's ask offers. */
@@ -438,8 +446,8 @@ export function useTutorChat(host: TutorHost): TutorChat {
   }, []);
   const conversationId = useRef<string | undefined>(undefined);
   const abort = useRef<AbortController | null>(null);
-  /** Each design chip's Undo, by message: a function, so kept out of state. */
-  const undos = useRef(new Map<string, () => void>());
+  /** Each design chip's Undo, by message, and each pressed ask's, by ask: functions, so kept out of state. */
+  const undos = useRef(new Map<string, PatchUndo>());
   const live = useRef(true);
 
   useEffect(() => {
@@ -614,6 +622,21 @@ export function useTutorChat(host: TutorHost): TutorChat {
     [patchPage, runNow]
   );
 
+  /** Has the page's detector read a design as it opens, and marks it when nothing was heard. */
+  const listen = useCallback(
+    (messageId: string, designId: string, panel: PanelState) => {
+      hostRef.current.isSilent(panel).then(
+        (silent) =>
+          patch(messageId, (m) =>
+            // A later step may have opened another since.
+            m.design?.design.id === designId ? { ...m, design: { ...m.design, silent } } : m
+          ),
+        (error: unknown) => logger.debug('Tutor design not listened to', { error: String(error) })
+      );
+    },
+    [patch]
+  );
+
   /**
    * A frame's tool results: the step's proposals combine and replace the turn's; each design opens; the searches'
    * sources add to the turn's; the last walkthrough opens at its first stop; drums are set; page actions are done.
@@ -684,24 +707,29 @@ export function useTutorChat(host: TutorHost): TutorChat {
       for (const r of results) {
         const design = readDesign(def, r.capabilitySlug, r.result);
         if (!design) continue;
-        const opened = hostRef.current.openDesign(design);
-        turn.lesson = design.preset.id;
-        // One Undo goes back to before the turn's first design.
-        if (!turn.design) {
-          turn.design = opened;
-          undos.current.set(turn.assistantId, opened.undo);
+        // One Undo goes back to before the turn's first design, so a later one is part of what it takes back.
+        if (turn.design) turn.design.settle(() => void hostRef.current.openDesign(design));
+        else {
+          turn.design = hostRef.current.openDesign(design);
+          undos.current.set(turn.assistantId, turn.design);
         }
+        turn.lesson = design.preset.id;
         // The panel the page opened it with, as the page builds it.
         const after = presetState(def, design.preset);
         patch(turn.assistantId, (m) => ({
           ...m,
           design: { design, count: (m.design?.count ?? 0) + 1, after, undone: false },
         }));
+        listen(turn.assistantId, design.id, after);
       }
       // After a design, which puts the drums on Match as it opens: the beat chosen in the same step is for it.
       const drums = results.flatMap((r) => readDrums(r.capabilitySlug, r.result) ?? []);
       if (drums.length && live.current) {
-        const said = drums.map((d) => ({ text: hostRef.current.page.setDrums(d), ok: true }));
+        const said: PageChip['said'] = [];
+        const set = () =>
+          drums.forEach((d) => said.push({ text: hostRef.current.page.setDrums(d), ok: true }));
+        if (turn.design) turn.design.settle(set);
+        else set();
         patchPage(turn.assistantId, (p) => ({ ...p, said: [...p.said, ...said] }));
       }
       const calls = results.flatMap((r) => {
@@ -715,7 +743,7 @@ export function useTutorChat(host: TutorHost): TutorChat {
       if (proposals.length || lastPattern || calls.some((c) => c.some(leaves))) turn.leaves = true;
       if (live.current) calls.forEach((c) => takePageActions(turn, c));
     },
-    [patch, patchPage, openAt, takePageActions]
+    [patch, patchPage, openAt, takePageActions, listen]
   );
 
   /** One request for one turn. Resolves how it ended, so a dead conversation can be replaced once. */
@@ -930,6 +958,23 @@ export function useTutorChat(host: TutorHost): TutorChat {
     [patch]
   );
 
+  /**
+   * Does `change` as part of the design on the panel, where there is one: a pattern the tutor wrote for it is not the
+   * learner's own, so the design's Undo still brings back the pattern they had before it.
+   */
+  const withDesign = useCallback(
+    <T>(change: () => T): T => {
+      const id = hostRef.current.designedId;
+      const on = id && messages.find((m) => m.design?.design.id === id && !m.design.undone);
+      const design = on ? undos.current.get(on.id) : undefined;
+      if (!design) return change();
+      const made: T[] = [];
+      design.settle(() => void made.push(change()));
+      return made[0];
+    },
+    [messages]
+  );
+
   const canApplyPattern = useCallback(
     (m: TutorMessage) =>
       !m.answering && !!m.pattern && !m.pattern.applied && fits(host.pattern, m.pattern),
@@ -942,15 +987,17 @@ export function useTutorChat(host: TutorHost): TutorChat {
       const p = m.pattern;
       if (m.answering || !p || p.applied || !fits(h.pattern, p)) return;
       const { edit } = p.change;
-      const applied = h.setPattern(p.change.pattern, {
-        blank: edit.start === 'blank',
-        fx: editFx(edit),
-        drums: edit.drums,
-      });
+      const applied = withDesign(() =>
+        h.setPattern(p.change.pattern, {
+          blank: edit.start === 'blank',
+          fx: editFx(edit),
+          drums: edit.drums,
+        })
+      );
       if (!applied) return;
       patch(m.id, (x) => (x.pattern ? { ...x, pattern: { ...x.pattern, applied } } : x));
     },
-    [patch]
+    [patch, withDesign]
   );
 
   const canUndoPattern = useCallback(
@@ -962,10 +1009,10 @@ export function useTutorChat(host: TutorHost): TutorChat {
     (m: TutorMessage) => {
       const applied = m.pattern?.applied;
       if (!applied || !holds(hostRef.current.pattern, applied.held)) return;
-      applied.undo();
+      withDesign(applied.undo);
       patch(m.id, (x) => (x.pattern ? { ...x, pattern: { ...x.pattern, applied: null } } : x));
     },
-    [patch]
+    [patch, withDesign]
   );
 
   const canUndoDesign = useCallback(
@@ -986,11 +1033,20 @@ export function useTutorChat(host: TutorHost): TutorChat {
   const undoDesign = useCallback(
     (m: TutorMessage) => {
       if (!canUndoDesign(m)) return;
-      undos.current.get(m.id)?.();
+      undos.current.get(m.id)?.undo();
       undos.current.delete(m.id);
       patch(m.id, (x) => (x.design ? { ...x, design: { ...x.design, undone: true } } : x));
     },
     [canUndoDesign, patch]
+  );
+
+  const isSilentDesign = useCallback(
+    (m: TutorMessage) =>
+      !!m.design?.silent &&
+      !m.design.undone &&
+      host.designedId === m.design.design.id &&
+      samePanel(host.panel, m.design.after),
+    [host.panel, host.designedId]
   );
 
   const { page } = host;
@@ -1019,7 +1075,7 @@ export function useTutorChat(host: TutorHost): TutorChat {
         if (m.answering) return;
         const done = now.replace(first);
         if (!done) return;
-        undos.current.set(ask.id, done.undo);
+        undos.current.set(ask.id, done);
         patchPage(m.id, (p) => ({
           ...p,
           asks: p.asks.map((x) => (x.id === ask.id ? { ...x, applied: { after: done.after } } : x)),
@@ -1032,7 +1088,7 @@ export function useTutorChat(host: TutorHost): TutorChat {
         void started.then(async (ok) => {
           await now.settled();
           const still =
-            undos.current.get(ask.id) === done.undo && samePanel(hostRef.current.panel, done.after);
+            undos.current.get(ask.id) === done && samePanel(hostRef.current.panel, done.after);
           if (!still) return;
           // Nor does it sound over a Stop or Mute pressed meanwhile.
           const sounds = ok && now.hushes() === hushes;
@@ -1068,7 +1124,7 @@ export function useTutorChat(host: TutorHost): TutorChat {
   const undoAsk = useCallback(
     (m: TutorMessage, ask: PageAsk) => {
       if (!canUndoAsk(ask)) return;
-      undos.current.get(ask.id)?.();
+      undos.current.get(ask.id)?.undo();
       undos.current.delete(ask.id);
       patchPage(m.id, (p) => ({
         ...p,
@@ -1115,6 +1171,7 @@ export function useTutorChat(host: TutorHost): TutorChat {
     undoPattern,
     canUndoDesign,
     undoDesign,
+    isSilentDesign,
     askBlocked,
     pressAsk,
     canUndoAsk,

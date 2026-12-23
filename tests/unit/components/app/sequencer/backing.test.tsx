@@ -17,7 +17,12 @@ import {
   useSequencer,
   type Sequencer as SeqState,
 } from '@/components/app/sequencer/use-sequencer';
-import { useBacking, useBackingPref, type Backing } from '@/components/app/sequencer/use-backing';
+import {
+  backTo,
+  useBacking,
+  useBackingPref,
+  type Backing,
+} from '@/components/app/sequencer/use-backing';
 import { importPhrase } from '@/lib/app/sequencer/import';
 import { DRUM_VOICES } from '@/lib/app/synths/audio/backing';
 import type { Phrase } from '@/lib/app/synths/contract';
@@ -326,5 +331,20 @@ describe('what the tutor sets and keeps (f-tutor-guide t-441)', () => {
     act(() => void (ok = state.putBack(kept)));
     expect(ok).toBe(true);
     expect(state.pattern).toEqual(kept.p);
+  });
+});
+
+describe('putting the backing back (t-442)', () => {
+  it('puts back each of the three still as it was left, and keeps one changed since', () => {
+    const before = { metronome: false, countIn: false, drums: 'off' } as const;
+    const left = { metronome: false, countIn: true, drums: 'electro' } as const;
+    expect(backTo(left, before, left)).toEqual(before);
+    expect(backTo({ ...left, metronome: true, drums: 'auto' }, before, left)).toEqual({
+      metronome: true,
+      countIn: false,
+      drums: 'auto',
+    });
+    // Only what was set is put back.
+    expect(backTo(left, before, { drums: 'electro' })).toEqual({ ...left, drums: 'off' });
   });
 });

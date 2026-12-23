@@ -80,6 +80,8 @@ export interface TutorPanelProps {
   waitlist?: ReactNode;
   setPanel: (panel: PanelState) => void;
   openDesign: (design: TutorDesign) => PatchUndo;
+  /** Whether a design's panel makes no sound, by the page's sound detector. */
+  isSilent: TutorHost['isSilent'];
   /** The pattern open in the sequencer, which the tutor reads and may propose a new one for. */
   pattern: Pattern | null;
   /** The tempo a knob on the panel sets, which a pattern plays at; null on a synth without one. */
@@ -145,6 +147,7 @@ function SignedInTutor({
   designedId,
   setPanel,
   openDesign,
+  isSilent,
   pattern,
   tempo,
   setPattern,
@@ -163,6 +166,7 @@ function SignedInTutor({
     designedId,
     setPanel,
     openDesign,
+    isSilent,
     pattern,
     tempo,
     setPattern,
@@ -278,6 +282,7 @@ function SignedInTutor({
               chat={chat}
               cards={cards}
               def={def}
+              closed={closed}
               endsTurn={chat.messages[i + 1]?.role !== 'assistant'}
             />
           ))}
@@ -410,12 +415,15 @@ function Message({
   chat,
   cards,
   def,
+  closed,
   endsTurn,
 }: {
   message: TutorMessage;
   chat: TutorChat;
   cards: LibraryCards;
   def: SynthDef;
+  /** No question can be asked now: the day's are spent. */
+  closed: boolean;
   /**
    * The turn's last answer. A carried-on turn can show two: a line the tutor wrote before it searched ("Let me look
    * that up") is saved as its own, and is no answer to label.
@@ -439,7 +447,7 @@ function Message({
       {m.page && <PageActions message={m} chat={chat} />}
       {m.proposal && <ProposalChip message={m} chat={chat} def={def} />}
       {m.pattern && <PatternChip message={m} chat={chat} def={def} />}
-      {m.design && <DesignChip message={m} chat={chat} />}
+      {m.design && <DesignChip message={m} chat={chat} closed={closed} />}
       {m.found && (
         <ResultCards messageId={m.id} found={m.found} cards={cards} waiting={!!m.answering} />
       )}
@@ -684,7 +692,19 @@ function WaitingNote() {
   );
 }
 
-function DesignChip({ message: m, chat }: { message: TutorMessage; chat: TutorChat }) {
+/** What the button on a silent design asks: the page has told the tutor what the detector heard by then. */
+export const FIX_SILENT =
+  'This patch makes no sound. Find out why, and propose a change that fixes it.';
+
+function DesignChip({
+  message: m,
+  chat,
+  closed,
+}: {
+  message: TutorMessage;
+  chat: TutorChat;
+  closed: boolean;
+}) {
   const d = m.design;
   if (!d) return null;
   // Whether Undo would mean it, the turn aside: if not, waiting will not make it ready.
@@ -708,6 +728,26 @@ function DesignChip({ message: m, chat }: { message: TutorMessage; chat: TutorCh
         </button>
       )}
       {!d.undone && m.answering && fits && <WaitingNote />}
+      {chat.isSilentDesign(m) && (
+        <div className="flex basis-full flex-col items-start gap-1.5">
+          <p className="text-(--kys-warn)">
+            This patch may be silent: a short test note on it made no sound. A very slow patch, or
+            one that plays itself, can also read this way.
+          </p>
+          <div className="flex flex-wrap items-center gap-2">
+            {/* Never asked for them: it is one of the day's questions. */}
+            <button
+              type="button"
+              onClick={() => void chat.send(FIX_SILENT)}
+              disabled={chat.busy || closed}
+              className={smallBtn}
+            >
+              Ask the tutor to fix it
+            </button>
+            <span className="text-[12.5px] text-(--kys-faint)">Uses one question</span>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

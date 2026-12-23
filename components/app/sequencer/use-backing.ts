@@ -60,9 +60,20 @@ export interface Backing {
   beat: DrumBeatId | null;
   /** A patch was chosen: the drums go to Match (or `drums`, Off for a Default Saw playing its scale) and the Count-in comes on. */
   newPatch: (drums?: 'auto' | 'off') => void;
-  /** Takes back what `newPatch(drums)` set, to how they were before it, leaving either the visitor has set since. */
-  undoNewPatch: (before: Pick<BackingPref, 'drums' | 'countIn'>, drums: 'auto' | 'off') => void;
+  /** Puts back `before` each of the three that is still as `left` has it, leaving what the visitor has set since. */
+  putBack: (before: BackingPref, left: BackingPref) => void;
 }
+
+/** `now` with each of the three that is still as `left` has it as it was `before`. */
+export const backTo = (
+  now: BackingPref,
+  before: BackingPref,
+  left: Partial<BackingPref>
+): BackingPref => ({
+  metronome: now.metronome === left.metronome ? before.metronome : now.metronome,
+  countIn: now.countIn === left.countIn ? before.countIn : now.countIn,
+  drums: now.drums === left.drums ? before.drums : now.drums,
+});
 
 const parsePref = (raw: unknown): BackingPref => {
   const parsed = BackingPrefSchema.safeParse(raw);
@@ -113,21 +124,11 @@ export function useBacking(
     change: (to) => {
       const before = pref;
       setPref((p) => ({ ...p, ...to }));
-      return () =>
-        setPref((p) => ({
-          metronome: p.metronome === to.metronome ? before.metronome : p.metronome,
-          countIn: p.countIn === to.countIn ? before.countIn : p.countIn,
-          drums: p.drums === to.drums ? before.drums : p.drums,
-        }));
+      return () => setPref((p) => backTo(p, before, to));
     },
     matched,
     beat,
     newPatch: (drums = 'auto') => setPref((p) => ({ ...p, drums, countIn: true })),
-    undoNewPatch: (before, drums) =>
-      setPref((p) => ({
-        ...p,
-        drums: p.drums === drums ? before.drums : p.drums,
-        countIn: p.countIn ? before.countIn : p.countIn,
-      })),
+    putBack: (before, left) => setPref((p) => backTo(p, before, left)),
   };
 }
