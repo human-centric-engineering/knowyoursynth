@@ -434,8 +434,7 @@ an edit to it, which the learner applies or not, as a panel change.
   `same as A`. Each mod lane is one line, its values by step with equal neighbours as a run: `filter.cutoff A 1:-3 2-4:0`.
   One this synth has no control for is marked silent.
 - **It stays short**, as the tool loop sends every result again on each later step. The largest of the library's 51
-  patterns with lanes (two parts of 32 steps, two lanes) is 2,074 characters, against 6,387 of JSON (measured at t-441
-  over all 855 seeded patterns). A line stops at 1,000 characters for a lane and 4,000 for a part, and says how many
+  patterns with lanes (two parts of 32 steps, two lanes) is 2,074 characters, against 6,387 of JSON (measured at t-441 over all 7,228 library patterns). The largest of any, 128 steps with no lane, is 2,640. A line stops at 1,000 characters for a lane and 4,000 for a part, and says how many
   more there are.
 - **`propose_pattern` is an edit.** It starts from the open pattern (`start: 'open'`) or 16 steps of rests (`'blank'`).
   It can write every field of a pattern but `version`, which is the app's own: `LEFT_OUT` in `pattern-edit.ts` holds
