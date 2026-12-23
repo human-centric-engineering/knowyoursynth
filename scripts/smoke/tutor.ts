@@ -21,16 +21,18 @@
  *   2. Delete any conversations a previous run left behind (tagged `smoke-test-tutor`), and its key.
  *   3. Read the allowance. Turn 1: "Make this sound darker" on Model D, from a bright panel. Turn 2: one change on the
  *      DeepMind. Turns 3 and 4 teach (t-439): ADSR on Model D, and signal flow on a Grandmother whose filter a cable
- *      has taken out of the path. Each is a POST to the route, its SSE read to the end.
+ *      has taken out of the path. Turns 5 and 6 design in a style (t-442), on a mono synth and a poly one. Each is a
+ *      POST to the route, its SSE read to the end.
  *   4. Turns 1 and 2 must each end with a successful `propose_panel_change` whose change, applied to the panel it was
  *      made against, passes `validateSound`. Turns 3 and 4 must each read the signal path (`explain_signal`), light the
- *      parts the question is about (`show_on_panel`) and propose no change. Every conversation must have logged a cost
- *      above zero, and the allowance must then read four more turns used.
+ *      parts the question is about (`show_on_panel`) and propose no change. Turns 5 and 6 must each open a design the page
+ *      would take, which the sound detector hears; read its name and words for the credit rule yourself. Every
+ *      conversation must have logged a cost above zero, and the allowance must then read six more turns used.
  *   5. Delete the conversations it made, which gives the turns back, and the key. Their cost rows stay: they are real
  *      spend.
  *
- * Safety: writes an API key, four conversations and their messages, all deleted at the end, and the cost rows. Spends
- * real money: four turns, a few cents.
+ * Safety: writes an API key, six conversations and their messages, all deleted at the end, and the cost rows. Spends
+ * real money: six turns, some cents (the designs cost the most).
  *
  * Run with: npm run dev (in another terminal), then npm run smoke:tutor
  */
@@ -38,6 +40,10 @@ import { z } from 'zod';
 import { prisma } from '@/lib/db/client';
 import { TUTOR_AGENT_SLUG, TUTOR_TOOL_SLUGS } from '@/lib/app/tutor/agent';
 import { getSynthDef, type AppSynthDef } from '@/lib/app/synths/defs';
+import { readDesign } from '@/components/app/tutor/apply';
+import { presetState } from '@/lib/app/synths/lib/patch';
+import { engineOf } from '@/lib/app/synths/lib/predict';
+import { soundFeatures } from '@/lib/app/synths/lib/soundkind';
 import { CablePairSchema, validateSound } from '@/lib/app/synths/validate';
 import type { CablePair, ControlValues } from '@/lib/app/synths/contract';
 import { generateApiKey, hashApiKey, keyPrefix } from '@/lib/auth/api-keys';
@@ -117,6 +123,8 @@ interface Turn {
    * must propose a change instead.
    */
   teaches?: string[][];
+  /** For a turn that asks for a new patch in a style: it must design one that sounds. */
+  designs?: true;
 }
 
 const TURNS: Turn[] = [
@@ -154,6 +162,22 @@ const TURNS: Turn[] = [
       ['osc1.wave', 'osc1.oct', 'j.osc1_out', 'osc1'],
       ['vca.mode', 'j.vca_in', 'output'],
     ],
+  },
+  {
+    label: 'Model D: a style, on a mono synth',
+    synthId: 'model-d',
+    message: 'Design a dub techno bass',
+    values: {},
+    cables: [],
+    designs: true,
+  },
+  {
+    label: 'DeepMind 12: a style, on a poly synth',
+    synthId: 'deepmind-12d',
+    message: 'Design a lush pad like an 80s film score',
+    values: {},
+    cables: [],
+    designs: true,
   },
 ];
 
@@ -246,6 +270,7 @@ async function runTurn(turn: Turn, key: string, made: string[]): Promise<void> {
   console.log(`  reply: ${reply.trim().replace(/\s+/g, ' ').slice(0, 400)}`);
 
   if (turn.teaches) checkTeaching(turn, turn.teaches, calls);
+  else if (turn.designs) checkDesign(turn, def, calls);
   else checkProposal(turn, def, calls);
 
   const done = pick(events, DoneSchema)[0];
@@ -280,6 +305,18 @@ function checkTeaching(turn: Turn, teaches: string[][], calls: ToolCall[]): void
   if (calls.some((c) => c.slug === 'propose_panel_change' && isOk(c.result)))
     fail(`${turn.label}: proposed a change nobody asked for`);
   console.log('  ✓ it read the signal path and lit the parts it was asked about');
+}
+
+/** A turn that designs a patch: its last design is one the page would open, and it makes a sound. */
+function checkDesign(turn: Turn, def: AppSynthDef, calls: ToolCall[]): void {
+  const design =
+    calls.map((c) => readDesign(def, c.slug, c.result)).findLast((d) => d !== null) ??
+    fail(`${turn.label}: no design the page would open`);
+  const { preset } = design;
+  console.log(`  design: ${preset.name} · ${preset.blurb} · ${preset.how}`);
+  const { values, cables } = presetState(def, preset);
+  if (soundFeatures(engineOf(def, values, cables, 0)).silent) fail(`${turn.label}: it is silent`);
+  console.log('  ✓ the design opens and makes a sound; check its words credit nobody');
 }
 
 /** A turn that changes the panel: its last proposal, applied, leaves a panel the synth can hold. */

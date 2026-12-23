@@ -282,7 +282,8 @@ Rejected: dropping the lesson once the panel differs from where the lesson ends,
 tweak would throw away the steps the owner ruled are kept. Also rejected: rewriting the last step
 so the lesson ends on the new panel, which would put words in the lesson that nobody wrote.
 
-So the page tells the two apart. **Finish** at the end of the lesson builds the sound as designed;
+So the page tells the two apart. The finished patch's lesson says when a tutor's patch has changed since it was written
+(t-442, [`tutor.md`](./tutor.md#refining-a-design)). **Finish** at the end of the lesson builds the sound as designed;
 "_n_ controls moved" counts from the sound as saved, and **Restore patch** puts the saved panel
 back.
 
