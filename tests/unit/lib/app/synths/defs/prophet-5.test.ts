@@ -177,6 +177,10 @@ describe('Prophet-5 Poly-Mod', () => {
     expect(into(thin, 'cutoff').lfo).toBeCloseTo(0.08, 10);
     const stacked = { ...set, 'osc2.pulse': true, 'lfo.saw': true, 'lfo.sq': true };
     expect(into(run(stacked, WHEEL_UP), 'cutoff').lfo).toBeCloseTo(4 / 3, 10);
+    // on noise, even its peaks of about 2.3 stay inside the lift of 0 to 8 that the pulse can give
+    const noisy = into(run({ ...set, 'osc2.pulse': true, 'wmod.mix': 5 }, WHEEL_UP), 'cutoff');
+    expect(noisy.pink * 2.3).toBeCloseTo(4, 10);
+    expect(noisy.one).toBeCloseTo(4, 10);
     expect(into(run({ ...set, 'osc2.tri': true }, WHEEL_UP), 'cutoff').lfo).toBeUndefined();
     expect(into(run({ ...set, 'osc2.pulse': true }), 'cutoff').lfo).toBeUndefined();
   });
