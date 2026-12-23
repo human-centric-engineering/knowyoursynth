@@ -1,0 +1,2411 @@
+{
+  "schema_version": "0.13.0",
+  "device": {
+    "id": "moog-mother-32",
+    "manufacturer": "Moog Music Inc. (Asheville, NC, USA)",
+    "model": "Mother-32",
+    "category": "Semi-modular analogue monosynth with 32-step sequencer, 60 HP Eurorack format, 32-point patchbay",
+    "based_on": "Moog original (2015), the first of the Moog Eurorack-format semi-modulars; classic Moog ladder filter. Copied in layout and function by the Behringer Crave.",
+    "sources": [
+      {
+        "id": "manual",
+        "title": "Mother-32 User Manual Version 2",
+        "kind": "user_manual",
+        "file": "Mother_32_Users_Manual.pdf",
+        "pages": 73,
+        "note": "©2020; covers firmware 2.0 features (Step Address CV, analog clock PPQN). Panel overview read from page images; preset patch sheets (pages 64-66) are graphics and not transcribed."
+      },
+      {
+        "id": "sos",
+        "title": "Sound On Sound: Moog Mother-32 review (Gordon Reid, January 2016)",
+        "kind": "other",
+        "url": "https://www.soundonsound.com/reviews/moog-mother-32",
+        "note": "Moog's nominal EG times (attack 1.25-3000 ms, decay/release 1.25-7000 ms); early-unit LFO leak; prices."
+      }
+    ],
+    "launch": {
+      "announced": "2015 (shown at AES New York)",
+      "price_gbp": 499,
+      "price_usd": 599,
+      "confidence": "stated"
+    }
+  },
+  "architecture": {
+    "synthesis": "subtractive",
+    "synthesis_note": "One VCO (saw or pulse) mixed with noise or external audio, 24 dB/oct ladder filter (low or high pass), VCA with envelope or ON, plus LFO and patchable utilities.",
+    "signal_path": "analogue",
+    "signal_path_note": "Analogue VCO, mixer, VCF, EG, VCA and LFO; digital keyboard, sequencer, MIDI-to-CV and assignable output.",
+    "voices": 1,
+    "polyphony_mode": "monophonic",
+    "poly_chain_max_units": null,
+    "patch_memory": false,
+    "patch_memory_note": "No sound memory. 64 sequencer patterns (8 banks x 8) with per-pattern swing and timing; setup settings remembered at power down.",
+    "semi_modular": true,
+    "panel_counts": {
+      "knobs": 14,
+      "switches": 9,
+      "buttons": 21,
+      "patch_points": 32,
+      "patch_in": 18,
+      "patch_out": 14
+    },
+    "panel_counts_note": "Knobs: FREQUENCY, PULSE WIDTH, MIX, CUTOFF, RESONANCE, GLIDE, VCO MOD AMOUNT, TEMPO/GATE LENGTH, LFO RATE, VCF MOD AMOUNT, ATTACK, DECAY, VC MIX, VOLUME (14) plus calibration trimmers; switches VCO WAVE, VCO MOD SOURCE, VCO MOD DEST, LFO WAVE, VCF MODE, VCF MOD SOURCE, VCF MOD POLARITY, SUSTAIN, VCA MODE; 13 pads, KB/STEP arrows, HOLD/REST, RESET/ACCENT, SHIFT, PATTERN, RUN/STOP. Counts from the panel overview; treat as approximate.",
+    "summary": "VCO (saw or pulse) and noise (or EXT AUDIO) -> MIX -> ladder VCF (LP or HP) -> VCA (EG or ON) -> VOLUME -> output. Keyboard/sequencer/MIDI pitch and gate drive the VCO and EG; LFO or EG modulate VCO pitch or pulse width and VCF cutoff. Patchbay utilities: VC mixer, mult, assignable output."
+  },
+  "modules": [
+    {
+      "id": "midi",
+      "type": "midi_to_cv",
+      "name": "MIDI input",
+      "panel_section": "midi in",
+      "description": "5-pin DIN MIDI in: notes, pitch bend, velocity, channel pressure, CC 1/2/4/5/7/64/65, program change, clock and start/stop/continue.",
+      "inputs": ["midi.din_in"],
+      "outputs": [
+        "midi.notes",
+        "midi.bend",
+        "midi.velocity",
+        "midi.pressure",
+        "midi.cc",
+        "midi.clock"
+      ]
+    },
+    {
+      "id": "seq",
+      "type": "sequencer",
+      "name": "Keyboard and sequencer",
+      "panel_section": "sequencer",
+      "description": "13-pad one-octave keyboard (8 octaves) and 32-step monophonic sequencer with 64 pattern locations (8 banks x 8): per-step note, gate length, rest, accent, glide, ratchet (1-4); swing; KB and STEP modes; playback order forward, reverse, pendulum or random.",
+      "properties": {
+        "steps": 32,
+        "patterns": 64,
+        "banks": 8
+      },
+      "inputs": ["seq.notes", "seq.clock", "seq.run", "seq.reset", "seq.hold"],
+      "outputs": ["seq.pitch", "seq.gate", "seq.accent", "seq.step_cv"]
+    },
+    {
+      "id": "glide",
+      "type": "slew_limiter",
+      "name": "Glide",
+      "panel_section": "glide",
+      "description": "Portamento on keyboard, MIDI and sequencer notes (per-step glide on/off in patterns).",
+      "inputs": ["glide.in"],
+      "outputs": ["glide.out"]
+    },
+    {
+      "id": "clock",
+      "type": "gate_logic",
+      "name": "Clock / tempo",
+      "panel_section": "tempo",
+      "description": "Internal clock (TEMPO knob, 20-300 BPM), MIDI clock or analog clock at the TEMPO input; clock division in 24 values (dotted, triplet, straight).",
+      "inputs": ["clock.tempo_in", "clock.midi"],
+      "outputs": ["clock.out"]
+    },
+    {
+      "id": "vco",
+      "type": "oscillator",
+      "name": "VCO",
+      "panel_section": "oscillator (vco)",
+      "description": "Moog VCO: sawtooth or pulse (PW 2-98%), FREQUENCY +/-1 octave; 1V/oct input sweeps 8 Hz-8 kHz; linear FM input.",
+      "properties": {
+        "waveforms": ["sawtooth", "pulse"],
+        "chip": null
+      },
+      "inputs": ["vco.pitch", "vco.ext_1voct", "vco.lin_fm", "vco.pw_mod", "vco.freq_mod"],
+      "outputs": ["vco.saw", "vco.pulse", "vco.wave"]
+    },
+    {
+      "id": "vcomod",
+      "type": "attenuator",
+      "name": "VCO modulation",
+      "panel_section": "vco mod",
+      "description": "VCO MOD SOURCE selects EG (normalled; replaced by the VCO MOD input) or LFO; VCO MOD AMOUNT scales it; VCO MOD DEST sends it to pulse width or frequency.",
+      "inputs": ["vcomod.eg", "vcomod.lfo"],
+      "outputs": ["vcomod.out"]
+    },
+    {
+      "id": "noise",
+      "type": "noise",
+      "name": "Noise",
+      "panel_section": "mix",
+      "description": "White noise generator, normalled to the clockwise side of the MIX control.",
+      "properties": {
+        "colour": "white"
+      },
+      "inputs": [],
+      "outputs": ["noise.out"]
+    },
+    {
+      "id": "mix",
+      "type": "mixer",
+      "name": "Mixer",
+      "panel_section": "mix",
+      "description": "AC-coupled voltage-controlled crossfade between the selected VCO wave and noise or EXT AUDIO; MIX CV input summed with the knob.",
+      "inputs": ["mix.vco", "mix.ext", "mix.cv"],
+      "outputs": ["mix.out"]
+    },
+    {
+      "id": "vcf",
+      "type": "filter",
+      "name": "VCF",
+      "panel_section": "vcf",
+      "description": "Moog-style 24 dB/oct ladder filter: resonant low pass or non-resonant high pass; cutoff 20 Hz-20 kHz; self-oscillates above about 3 o'clock (LP).",
+      "properties": {
+        "modes": ["lowpass", "highpass"],
+        "slope_db_oct": 24,
+        "self_oscillation": true,
+        "range_hz": [20, 20000]
+      },
+      "inputs": ["vcf.in", "vcf.cutoff_cv", "vcf.res_cv", "vcf.mod"],
+      "outputs": ["vcf.out"]
+    },
+    {
+      "id": "eg",
+      "type": "envelope",
+      "name": "EG",
+      "panel_section": "eg",
+      "description": "Attack/decay envelope with SUSTAIN switch (holds at maximum while the gate is high); output 0 to +7.5 V.",
+      "properties": {
+        "stages": "AD with sustain switch"
+      },
+      "inputs": ["eg.gate"],
+      "outputs": ["eg.out"]
+    },
+    {
+      "id": "vca",
+      "type": "vca",
+      "name": "VCA",
+      "panel_section": "vca",
+      "description": "VCA driven by the EG or held ON; VCA CV input summed; VOLUME after the VCA feeds the VCA output and the main/headphone output.",
+      "inputs": ["vca.in", "vca.cv"],
+      "outputs": ["vca.out"]
+    },
+    {
+      "id": "lfo",
+      "type": "lfo",
+      "name": "LFO",
+      "panel_section": "lfo",
+      "description": "Triangle and square LFO, about 0.1-350 Hz (to 600 Hz with CV); selected wave goes to the VCO and VCF mod source switches.",
+      "properties": {
+        "rate_hz": [0.1, 350]
+      },
+      "inputs": ["lfo.rate_cv"],
+      "outputs": ["lfo.tri", "lfo.sq", "lfo.wave"]
+    },
+    {
+      "id": "vcmix",
+      "type": "mixer",
+      "name": "VC mixer",
+      "panel_section": "vc mix",
+      "description": "DC-coupled voltage-controlled mixer/attenuator, not connected to the synth voice: MIX 1 (normalled to 0 V) and MIX 2 (normalled to +5 V) crossfaded by the VC MIX knob plus VC MIX CTRL CV. Works as a voltage source (0 to +5 V), attenuator, VCA or mixer.",
+      "properties": {
+        "in1_normal_v": 0,
+        "in2_normal_v": 5
+      },
+      "inputs": ["vcmix.in1", "vcmix.in2", "vcmix.ctrl"],
+      "outputs": ["vcmix.out"]
+    },
+    {
+      "id": "mult",
+      "type": "mult",
+      "name": "Multiple",
+      "panel_section": "patchbay",
+      "description": "Buffered splitter: MULT input to two outputs (CV splitter, not a mixer).",
+      "inputs": ["mult.in"],
+      "outputs": ["mult.out1", "mult.out2"]
+    },
+    {
+      "id": "assign",
+      "type": "modulation_bus",
+      "name": "Assignable output",
+      "panel_section": "patchbay",
+      "description": "One of 16 sources (accent, clocks, step CVs, step 1 trigger, MIDI velocity, pressure, bend, CC 1/2/4/7).",
+      "inputs": ["assign.clock", "assign.seq", "assign.midi"],
+      "outputs": ["assign.out"]
+    },
+    {
+      "id": "out",
+      "type": "output",
+      "name": "Output",
+      "panel_section": "rear",
+      "description": "1/4 inch AUDIO OUT / headphone jack (mono signal on both ears).",
+      "inputs": ["out.in"],
+      "outputs": ["out.line"]
+    }
+  ],
+  "parameters": [
+    {
+      "id": "vco.freq",
+      "module": "vco",
+      "label": "FREQUENCY",
+      "kind": "continuous",
+      "manual_ref": 11,
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "unnumbered tick scale; centre detent position"
+      },
+      "physical": {
+        "min": -12,
+        "max": 12,
+        "unit": "semitones",
+        "note": "approx."
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "VCO tuning about +/-1 octave from centre (calibrated slightly over)."
+    },
+    {
+      "id": "vco.wave",
+      "module": "vco",
+      "label": "VCO WAVE",
+      "kind": "enum",
+      "manual_ref": 11,
+      "values": [
+        {
+          "value": "pulse",
+          "label": "Pulse"
+        },
+        {
+          "value": "saw",
+          "label": "Saw"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "Waveform sent to the MIX control (both waves also on the patchbay)."
+    },
+    {
+      "id": "vco.pw",
+      "module": "vco",
+      "label": "PULSE WIDTH",
+      "kind": "continuous",
+      "manual_ref": 11,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "physical": {
+        "min": 2,
+        "max": 98,
+        "unit": "%"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Pulse width; centre = square."
+    },
+    {
+      "id": "vcomod.source",
+      "module": "vcomod",
+      "label": "VCO MOD SOURCE",
+      "kind": "enum",
+      "manual_ref": 12,
+      "values": [
+        {
+          "value": "eg",
+          "label": "EG / VCO MOD"
+        },
+        {
+          "value": "lfo",
+          "label": "LFO"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "EG (or the VCO MOD input when patched) or LFO."
+    },
+    {
+      "id": "vcomod.amount",
+      "module": "vcomod",
+      "label": "VCO MOD AMOUNT",
+      "kind": "continuous",
+      "manual_ref": 12,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Modulation depth to the selected destination."
+    },
+    {
+      "id": "vcomod.dest",
+      "module": "vcomod",
+      "label": "VCO MOD DEST",
+      "kind": "enum",
+      "manual_ref": 12,
+      "values": [
+        {
+          "value": "pw",
+          "label": "Pulse width"
+        },
+        {
+          "value": "freq",
+          "label": "Frequency"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "Pulse width or frequency."
+    },
+    {
+      "id": "mix.mix",
+      "module": "mix",
+      "label": "MIX",
+      "kind": "continuous",
+      "manual_ref": 13,
+      "panel_scale": {
+        "min": -5,
+        "max": 5,
+        "note": "unnumbered tick scale; centre detent position"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "VCO (counterclockwise) to noise or EXT AUDIO (clockwise)."
+    },
+    {
+      "id": "vcf.cutoff",
+      "module": "vcf",
+      "label": "CUTOFF",
+      "kind": "continuous",
+      "manual_ref": 14,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "physical": {
+        "min": 20,
+        "max": 20000,
+        "unit": "Hz"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Cutoff 20 Hz-20 kHz."
+    },
+    {
+      "id": "vcf.mode",
+      "module": "vcf",
+      "label": "VCF MODE",
+      "kind": "enum",
+      "manual_ref": 14,
+      "values": [
+        {
+          "value": "lp",
+          "label": "Low pass"
+        },
+        {
+          "value": "hp",
+          "label": "High pass"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "Low pass (resonant) or high pass (non-resonant)."
+    },
+    {
+      "id": "vcf.resonance",
+      "module": "vcf",
+      "label": "RESONANCE",
+      "kind": "continuous",
+      "manual_ref": 14,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Resonance; self-oscillation above about 3 o'clock. In HP mode any resonance reintroduces bass."
+    },
+    {
+      "id": "vcf.mod_source",
+      "module": "vcf",
+      "label": "VCF MOD SOURCE",
+      "kind": "enum",
+      "manual_ref": 15,
+      "values": [
+        {
+          "value": "eg",
+          "label": "EG"
+        },
+        {
+          "value": "lfo",
+          "label": "LFO"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "EG or LFO."
+    },
+    {
+      "id": "vcf.mod_amount",
+      "module": "vcf",
+      "label": "VCF MOD AMOUNT",
+      "kind": "continuous",
+      "manual_ref": 15,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Modulation depth on cutoff."
+    },
+    {
+      "id": "vcf.mod_polarity",
+      "module": "vcf",
+      "label": "VCF MOD POLARITY",
+      "kind": "enum",
+      "manual_ref": 15,
+      "values": [
+        {
+          "value": "pos",
+          "label": "+"
+        },
+        {
+          "value": "neg",
+          "label": "-"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "Positive or negative cutoff modulation."
+    },
+    {
+      "id": "eg.attack",
+      "module": "eg",
+      "label": "ATTACK",
+      "kind": "continuous",
+      "manual_ref": 15,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "physical": {
+        "min": 0.00125,
+        "max": 3,
+        "unit": "s",
+        "note": "Moog nominal figure via Sound On Sound"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Rise time."
+    },
+    {
+      "id": "eg.decay",
+      "module": "eg",
+      "label": "DECAY",
+      "kind": "continuous",
+      "manual_ref": 16,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "physical": {
+        "min": 0.00125,
+        "max": 7,
+        "unit": "s",
+        "note": "Moog nominal figure via Sound On Sound"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Fall time to zero (from the current or maximum level)."
+    },
+    {
+      "id": "eg.sustain",
+      "module": "eg",
+      "label": "SUSTAIN",
+      "kind": "enum",
+      "manual_ref": 16,
+      "values": [
+        {
+          "value": "on",
+          "label": "ON"
+        },
+        {
+          "value": "off",
+          "label": "OFF"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "ON: holds at maximum while the gate is high and overlapping notes do not retrigger (legato). OFF: decays straight after the attack or at note off; every note retriggers."
+    },
+    {
+      "id": "vca.mode",
+      "module": "vca",
+      "label": "VCA MODE",
+      "kind": "enum",
+      "manual_ref": 16,
+      "values": [
+        {
+          "value": "eg",
+          "label": "EG"
+        },
+        {
+          "value": "on",
+          "label": "ON"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "EG: VCA follows the envelope. ON: held open."
+    },
+    {
+      "id": "vca.volume",
+      "module": "vca",
+      "label": "VOLUME",
+      "kind": "continuous",
+      "manual_ref": 16,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Output level for the VCA jack and the main/headphone output."
+    },
+    {
+      "id": "lfo.rate",
+      "module": "lfo",
+      "label": "LFO RATE",
+      "kind": "continuous",
+      "manual_ref": 13,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "physical": {
+        "min": 0.1,
+        "max": 350,
+        "unit": "Hz"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "LFO frequency."
+    },
+    {
+      "id": "lfo.wave",
+      "module": "lfo",
+      "label": "LFO WAVE",
+      "kind": "enum",
+      "manual_ref": 13,
+      "values": [
+        {
+          "value": "sq",
+          "label": "Square"
+        },
+        {
+          "value": "tri",
+          "label": "Triangle"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "toggle_switch"
+        }
+      ],
+      "function": "Wave sent to the mod source switches."
+    },
+    {
+      "id": "glide.time",
+      "module": "glide",
+      "label": "GLIDE",
+      "kind": "continuous",
+      "manual_ref": 17,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        },
+        {
+          "type": "midi",
+          "message": "CC 5"
+        }
+      ],
+      "function": "Portamento time; in step editing turns glide on/off for the step; SHIFT + GLIDE sets ratchets (1-4); with KB/STEP held sets the swing interval."
+    },
+    {
+      "id": "vcmix.mix",
+      "module": "vcmix",
+      "label": "VC MIX",
+      "kind": "continuous",
+      "manual_ref": 21,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "MIX 1 (counterclockwise) to MIX 2 (clockwise); 0 to +5 V source with nothing patched."
+    },
+    {
+      "id": "seq.tempo",
+      "module": "clock",
+      "label": "TEMPO / GATE LENGTH",
+      "kind": "continuous",
+      "manual_ref": 18,
+      "panel_scale": {
+        "min": 0,
+        "max": 10,
+        "note": "unnumbered tick scale; 0-10 used as a relative scale"
+      },
+      "physical": {
+        "min": 20,
+        "max": 300,
+        "unit": "BPM"
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "knob"
+        }
+      ],
+      "function": "Internal tempo (20-300 BPM) or clock division when externally clocked; step gate length when editing; SHIFT + knob = swing amount."
+    },
+    {
+      "id": "seq.hold_rest",
+      "module": "seq",
+      "label": "HOLD / REST",
+      "kind": "boolean",
+      "manual_ref": 19,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Running: repeat the current step while held. Editing: toggle rest."
+    },
+    {
+      "id": "seq.reset_accent",
+      "module": "seq",
+      "label": "RESET / ACCENT",
+      "kind": "boolean",
+      "manual_ref": 19,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Running: back to step 1. Editing: toggle accent. SHIFT + button: momentary accent."
+    },
+    {
+      "id": "seq.pattern",
+      "module": "seq",
+      "label": "PATTERN (BANK)",
+      "kind": "integer",
+      "manual_ref": 18,
+      "range": {
+        "min": 1,
+        "max": 64
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Shows/selects pattern 1-8; with SHIFT shows/selects bank 1-8."
+    },
+    {
+      "id": "seq.run",
+      "module": "seq",
+      "label": "RUN / STOP (REC)",
+      "kind": "boolean",
+      "manual_ref": 18,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Start/stop playback; SHIFT + button: record (Mother-32) or save (Crave)."
+    },
+    {
+      "id": "seq.shift",
+      "module": "seq",
+      "label": "(SHIFT)",
+      "kind": "boolean",
+      "manual_ref": 18,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Second functions."
+    },
+    {
+      "id": "seq.mode",
+      "module": "seq",
+      "label": "KB / STEP mode",
+      "kind": "enum",
+      "manual_ref": 39,
+      "values": [
+        {
+          "value": "kb",
+          "label": "Keyboard"
+        },
+        {
+          "value": "step",
+          "label": "Step"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "SHIFT + KB or SHIFT + STEP"
+        }
+      ],
+      "function": "Sequencer mode: KB (default at power-up) or STEP."
+    },
+    {
+      "id": "seq.octave",
+      "module": "seq",
+      "label": "(KB) / (STEP) arrows",
+      "kind": "integer",
+      "manual_ref": 17,
+      "range": {
+        "min": 1,
+        "max": 8
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Keyboard octave 1-8 (red OCTAVE/LOCATION LEDs)."
+    },
+    {
+      "id": "seq.keys",
+      "module": "seq",
+      "label": "13 pads",
+      "kind": "integer",
+      "manual_ref": 17,
+      "range": {
+        "min": 0,
+        "max": 12
+      },
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button"
+        }
+      ],
+      "function": "Play notes, transpose a running pattern, enter step notes; step buttons 1-8 and pages."
+    },
+    {
+      "id": "seq.direction",
+      "module": "seq",
+      "label": "playback order",
+      "kind": "enum",
+      "manual_ref": 40,
+      "values": [
+        {
+          "value": "forward"
+        },
+        {
+          "value": "reverse"
+        },
+        {
+          "value": "pendulum"
+        },
+        {
+          "value": "random"
+        }
+      ],
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "hold KB + STEP and press step 1-4"
+        }
+      ],
+      "function": "Pattern playback order."
+    },
+    {
+      "id": "seq.save",
+      "module": "seq",
+      "label": "save pattern",
+      "kind": "boolean",
+      "manual_ref": 38,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "hold SHIFT + RUN/STOP about 1 s, choose location, SHIFT + RUN/STOP again"
+        }
+      ],
+      "function": "Save the current pattern to a bank/pattern location."
+    },
+    {
+      "id": "seq.init",
+      "module": "seq",
+      "label": "initialise pattern",
+      "kind": "boolean",
+      "manual_ref": 39,
+      "memory": "none",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "SHIFT + RESET + PATTERN"
+        }
+      ],
+      "function": "Clears the current pattern."
+    },
+    {
+      "id": "assign.mode",
+      "module": "assign",
+      "label": "ASSIGN output",
+      "kind": "enum",
+      "manual_ref": 58,
+      "values": [
+        {
+          "value": "accent",
+          "label": "Accent",
+          "meaning": "0 to +5 V filtered pulse on accented steps"
+        },
+        {
+          "value": "clock",
+          "label": "Sequencer clock",
+          "meaning": "0 to +5 V, one pulse per step"
+        },
+        {
+          "value": "clock2",
+          "label": "Clock / 2"
+        },
+        {
+          "value": "clock4",
+          "label": "Clock / 4"
+        },
+        {
+          "value": "step_ramp",
+          "label": "Step ramp",
+          "meaning": "-5 to +5 V rising across the pattern"
+        },
+        {
+          "value": "step_saw",
+          "label": "Step saw",
+          "meaning": "-5 to +5 V falling across the pattern"
+        },
+        {
+          "value": "step_tri",
+          "label": "Step triangle",
+          "meaning": "alternates rising and falling each pattern run"
+        },
+        {
+          "value": "step_random",
+          "label": "Step random",
+          "meaning": "random -5 to +5 V per step"
+        },
+        {
+          "value": "step1_trig",
+          "label": "Step 1 trigger"
+        },
+        {
+          "value": "velocity",
+          "label": "MIDI velocity",
+          "meaning": "-5 to +5 V"
+        },
+        {
+          "value": "pressure",
+          "label": "MIDI channel pressure",
+          "meaning": "-5 to +5 V"
+        },
+        {
+          "value": "bend",
+          "label": "MIDI pitch bend",
+          "meaning": "-5 to +5 V"
+        },
+        {
+          "value": "cc1",
+          "label": "MIDI CC 1"
+        },
+        {
+          "value": "cc2",
+          "label": "MIDI CC 2"
+        },
+        {
+          "value": "cc4",
+          "label": "MIDI CC 4"
+        },
+        {
+          "value": "cc7",
+          "label": "MIDI CC 7"
+        }
+      ],
+      "default": "clock",
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "Setup mode: SHIFT + RESET + SET END + STEP 8, then KB/STEP for the page 1"
+        }
+      ],
+      "function": "Assignable output source."
+    },
+    {
+      "id": "midi.channel",
+      "module": "midi",
+      "label": "MIDI channel",
+      "kind": "integer",
+      "manual_ref": 59,
+      "range": {
+        "min": 1,
+        "max": 16
+      },
+      "default": 1,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "Setup mode: SHIFT + RESET + SET END + STEP 8, then KB/STEP for the page 2"
+        }
+      ],
+      "function": "Receive channel."
+    },
+    {
+      "id": "clock.tempo_mode",
+      "module": "clock",
+      "label": "TEMPO input mode",
+      "kind": "enum",
+      "manual_ref": 59,
+      "values": [
+        {
+          "value": "cv",
+          "label": "Tempo CV",
+          "meaning": "summed with the TEMPO knob, 20-300 BPM"
+        },
+        {
+          "value": "advance",
+          "label": "Single clock advance",
+          "meaning": "one step per rising edge (default)"
+        },
+        {
+          "value": "analog",
+          "label": "Analog clock",
+          "meaning": "PPQN from page 4; overrides MIDI"
+        },
+        {
+          "value": "step_address",
+          "label": "Step address CV",
+          "meaning": "CV selects the step directly"
+        }
+      ],
+      "default": "advance",
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "Setup mode: SHIFT + RESET + SET END + STEP 8, then KB/STEP for the page 3"
+        }
+      ],
+      "function": "Function of the TEMPO input."
+    },
+    {
+      "id": "clock.in_ppqn",
+      "module": "clock",
+      "label": "Clock input PPQN",
+      "kind": "enum",
+      "manual_ref": 59,
+      "values": [
+        {
+          "value": "1"
+        },
+        {
+          "value": "2"
+        },
+        {
+          "value": "3"
+        },
+        {
+          "value": "4"
+        },
+        {
+          "value": "5"
+        },
+        {
+          "value": "6"
+        },
+        {
+          "value": "7"
+        },
+        {
+          "value": "8"
+        },
+        {
+          "value": "9"
+        },
+        {
+          "value": "10"
+        },
+        {
+          "value": "11"
+        },
+        {
+          "value": "12"
+        },
+        {
+          "value": "13"
+        },
+        {
+          "value": "14"
+        },
+        {
+          "value": "24"
+        },
+        {
+          "value": "48"
+        }
+      ],
+      "default": "4",
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "Setup mode: SHIFT + RESET + SET END + STEP 8, then KB/STEP for the page 4"
+        }
+      ],
+      "function": "Pulses per quarter note at the TEMPO input (analog clock mode)."
+    },
+    {
+      "id": "clock.out_ppqn",
+      "module": "clock",
+      "label": "Clock output PPQN",
+      "kind": "enum",
+      "manual_ref": 60,
+      "values": [
+        {
+          "value": "1"
+        },
+        {
+          "value": "2"
+        },
+        {
+          "value": "3"
+        },
+        {
+          "value": "4"
+        },
+        {
+          "value": "5"
+        },
+        {
+          "value": "6"
+        },
+        {
+          "value": "7"
+        },
+        {
+          "value": "8"
+        },
+        {
+          "value": "9"
+        },
+        {
+          "value": "10"
+        },
+        {
+          "value": "11"
+        },
+        {
+          "value": "12"
+        },
+        {
+          "value": "13"
+        },
+        {
+          "value": "14"
+        },
+        {
+          "value": "24"
+        },
+        {
+          "value": "48"
+        }
+      ],
+      "default": "4",
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "Setup mode: SHIFT + RESET + SET END + STEP 8, then KB/STEP for the page 5"
+        }
+      ],
+      "function": "Pulses per quarter note at the ASSIGN clock output."
+    },
+    {
+      "id": "seq.save_mode",
+      "module": "seq",
+      "label": "Save mode",
+      "kind": "enum",
+      "manual_ref": 60,
+      "values": [
+        {
+          "value": "manual",
+          "label": "Manual save"
+        },
+        {
+          "value": "auto",
+          "label": "Auto save"
+        },
+        {
+          "value": "protect",
+          "label": "Write protect"
+        }
+      ],
+      "default": "manual",
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "Setup mode: SHIFT + RESET + SET END + STEP 8, then KB/STEP for the page 6"
+        }
+      ],
+      "function": "Pattern save behaviour."
+    },
+    {
+      "id": "setup.follow_clock",
+      "module": "clock",
+      "label": "Follow MIDI clock",
+      "kind": "boolean",
+      "manual_ref": 60,
+      "default": true,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "Setup mode: SHIFT + RESET + SET END + STEP 8, then KB/STEP for the page 8, option 1"
+        }
+      ],
+      "function": "Sync to incoming MIDI clock."
+    },
+    {
+      "id": "setup.follow_startstop",
+      "module": "clock",
+      "label": "Follow MIDI start/stop",
+      "kind": "boolean",
+      "manual_ref": 60,
+      "default": true,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "Setup mode: SHIFT + RESET + SET END + STEP 8, then KB/STEP for the page 8, option 2"
+        }
+      ],
+      "function": "Respond to MIDI start, stop, continue."
+    },
+    {
+      "id": "setup.clock_swing",
+      "module": "clock",
+      "label": "Clock output swing",
+      "kind": "boolean",
+      "manual_ref": 60,
+      "default": true,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "Setup mode: SHIFT + RESET + SET END + STEP 8, then KB/STEP for the page 8, option 3"
+        }
+      ],
+      "function": "Swing applied to the clock output."
+    },
+    {
+      "id": "setup.accent_cv_only",
+      "module": "seq",
+      "label": "Accent out CV only",
+      "kind": "boolean",
+      "manual_ref": 60,
+      "default": false,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "Setup mode: SHIFT + RESET + SET END + STEP 8, then KB/STEP for the page 8, option 4"
+        }
+      ],
+      "function": "Internal accent disabled when ASSIGN = Accent."
+    },
+    {
+      "id": "setup.tempo_range",
+      "module": "clock",
+      "label": "Tempo input range 0-5 V",
+      "kind": "boolean",
+      "manual_ref": 60,
+      "default": false,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "Setup mode: SHIFT + RESET + SET END + STEP 8, then KB/STEP for the page 8, option 5"
+        }
+      ],
+      "function": "TEMPO input range 0 to +5 V instead of -5 to +5 V."
+    },
+    {
+      "id": "setup.delay_change",
+      "module": "seq",
+      "label": "Delay pattern change",
+      "kind": "boolean",
+      "manual_ref": 60,
+      "default": true,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "Setup mode: SHIFT + RESET + SET END + STEP 8, then KB/STEP for the page 8, option 6"
+        }
+      ],
+      "function": "Finish the current pattern before switching.",
+      "note": "Not in the global defaults list; page 37 says it is normally on."
+    },
+    {
+      "id": "setup.load_timing",
+      "module": "seq",
+      "label": "Load saved timing",
+      "kind": "boolean",
+      "manual_ref": 60,
+      "default": true,
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "Setup mode: SHIFT + RESET + SET END + STEP 8, then KB/STEP for the page 8, option 7"
+        }
+      ],
+      "function": "Restore clock division, swing interval and amount with a pattern."
+    },
+    {
+      "id": "seq.swing_interval",
+      "module": "seq",
+      "label": "swing interval",
+      "kind": "enum",
+      "manual_ref": 20,
+      "values": [
+        {
+          "value": "2 wholes"
+        },
+        {
+          "value": "whole"
+        },
+        {
+          "value": "half"
+        },
+        {
+          "value": "quarter"
+        },
+        {
+          "value": "eighth"
+        },
+        {
+          "value": "sixteenth"
+        },
+        {
+          "value": "32nd"
+        },
+        {
+          "value": "64th"
+        }
+      ],
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "hold KB (dotted), STEP (triplet) or both (straight) and turn GLIDE"
+        }
+      ],
+      "function": "Note value over which on/offbeats alternate (stored per pattern)."
+    },
+    {
+      "id": "seq.clock_div",
+      "module": "clock",
+      "label": "clock division",
+      "kind": "enum",
+      "manual_ref": 54,
+      "values": [
+        {
+          "value": "2 wholes"
+        },
+        {
+          "value": "whole"
+        },
+        {
+          "value": "half"
+        },
+        {
+          "value": "quarter"
+        },
+        {
+          "value": "eighth"
+        },
+        {
+          "value": "sixteenth"
+        },
+        {
+          "value": "32nd"
+        },
+        {
+          "value": "64th"
+        }
+      ],
+      "memory": "global",
+      "access": [
+        {
+          "type": "panel",
+          "control": "push_button",
+          "note": "hold KB (dotted), STEP (triplet) or both (straight) and turn TEMPO; plain TEMPO when externally clocked"
+        }
+      ],
+      "function": "Step length relative to the clock (24 values: dotted, triplet, straight)."
+    },
+    {
+      "id": "midi.bend_range",
+      "module": "midi",
+      "label": "pitch bend depth",
+      "kind": "integer",
+      "manual_ref": 57,
+      "range": {
+        "min": 0,
+        "max": 12
+      },
+      "default": 12,
+      "memory": "global",
+      "access": [
+        {
+          "type": "midi",
+          "message": "RPN 0 (CC101 0, CC100 0, CC6 0-12)"
+        }
+      ],
+      "function": "Pitch bend range, default +/-12 semitones (1 octave)."
+    },
+    {
+      "id": "glide.on",
+      "module": "glide",
+      "label": "portamento on/off",
+      "kind": "boolean",
+      "manual_ref": 57,
+      "memory": "none",
+      "access": [
+        {
+          "type": "midi",
+          "message": "CC 65"
+        }
+      ],
+      "function": "Portamento on/off by MIDI."
+    },
+    {
+      "id": "midi.sustain",
+      "module": "midi",
+      "label": "sustain pedal",
+      "kind": "boolean",
+      "manual_ref": 57,
+      "memory": "none",
+      "access": [
+        {
+          "type": "midi",
+          "message": "CC 64"
+        }
+      ],
+      "function": "MIDI sustain (CC 64)."
+    }
+  ],
+  "ports": [
+    {
+      "id": "jack.ext_audio",
+      "label": "EXT. AUDIO",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "audio",
+      "connector": "3.5 mm",
+      "node": "mix.ext",
+      "function": "External audio to the mixer, replacing noise (Eurorack level, 10 V p-p)."
+    },
+    {
+      "id": "jack.mix_cv",
+      "label": "MIX CV",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "mix.cv",
+      "function": "Summed with MIX; -5 to +5 V crossfades VCO and noise/ext."
+    },
+    {
+      "id": "jack.vca_cv",
+      "label": "VCA CV",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "vca.cv",
+      "function": "Summed with the ON/EG source (0 to +8 V in EG mode, +/-5 V in ON mode)."
+    },
+    {
+      "id": "jack.vcf_cutoff",
+      "label": "VCF CUTOFF",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "vcf.cutoff_cv",
+      "function": "Summed with CUTOFF and VCF modulation; -5 to +5 V sweeps 20 Hz-20 kHz."
+    },
+    {
+      "id": "jack.vcf_res",
+      "label": "VCF RES",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "vcf.res_cv",
+      "function": "Summed with RESONANCE."
+    },
+    {
+      "id": "jack.vco_1voct",
+      "label": "VCO 1V/OCT",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "vco.ext_1voct",
+      "function": "1 V/oct, summed with FREQUENCY, keyboard CV and modulation; -5 to +5 V = 8 Hz-8 kHz."
+    },
+    {
+      "id": "jack.vco_linfm",
+      "label": "VCO LIN FM",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv_or_audio",
+      "connector": "3.5 mm",
+      "node": "vco.lin_fm",
+      "function": "Linear FM, -5 to +5 V."
+    },
+    {
+      "id": "jack.vco_mod",
+      "label": "VCO MOD",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "vcomod.eg",
+      "function": "Replaces the EG at the EG position of VCO MOD SOURCE; scaled by VCO MOD AMOUNT."
+    },
+    {
+      "id": "jack.lfo_rate",
+      "label": "LFO RATE",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "lfo.rate_cv",
+      "function": "Summed with LFO RATE; up to about 600 Hz."
+    },
+    {
+      "id": "jack.mix1",
+      "label": "MIX 1",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv_or_audio",
+      "connector": "3.5 mm",
+      "node": "vcmix.in1",
+      "function": "VC mixer input 1 (normalled to 0 V)."
+    },
+    {
+      "id": "jack.mix2",
+      "label": "MIX 2",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv_or_audio",
+      "connector": "3.5 mm",
+      "node": "vcmix.in2",
+      "function": "VC mixer input 2 (normalled to +5 V)."
+    },
+    {
+      "id": "jack.vcmix_ctrl",
+      "label": "VC MIX CTRL",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "vcmix.ctrl",
+      "function": "Summed with the VC MIX knob."
+    },
+    {
+      "id": "jack.mult_in",
+      "label": "MULT",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "mult.in",
+      "function": "Multiple input."
+    },
+    {
+      "id": "jack.gate_in",
+      "label": "GATE",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "gate",
+      "connector": "3.5 mm",
+      "node": "eg.gate",
+      "function": "Triggers the EG (0 to +5 V; tolerant of 10 V)."
+    },
+    {
+      "id": "jack.tempo",
+      "label": "TEMPO",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "clock.tempo_in",
+      "function": "Tempo CV or clock input (mode set in setup)."
+    },
+    {
+      "id": "jack.run_stop",
+      "label": "RUN/STOP",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "gate",
+      "connector": "3.5 mm",
+      "node": "seq.run",
+      "function": "High = run, low = stop (about 3.2 V threshold, safe to 15 V)."
+    },
+    {
+      "id": "jack.reset",
+      "label": "RESET",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "gate",
+      "connector": "3.5 mm",
+      "node": "seq.reset",
+      "function": "High = return to and hold step 1."
+    },
+    {
+      "id": "jack.hold",
+      "label": "HOLD",
+      "location": "patch_in",
+      "direction": "in",
+      "signal": "gate",
+      "connector": "3.5 mm",
+      "node": "seq.hold",
+      "function": "High = repeat the current step."
+    },
+    {
+      "id": "jack.vca_out",
+      "label": "VCA",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "3.5 mm",
+      "node": "vca.out",
+      "function": "VCA after VOLUME (+/-5 V)."
+    },
+    {
+      "id": "jack.noise_out",
+      "label": "NOISE",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "3.5 mm",
+      "node": "noise.out",
+      "function": "White noise (+/-5 V)."
+    },
+    {
+      "id": "jack.vcf_out",
+      "label": "VCF",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "3.5 mm",
+      "node": "vcf.out",
+      "function": "Filter output (about +/-5 V max)."
+    },
+    {
+      "id": "jack.saw_out",
+      "label": "VCO SAW",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "3.5 mm",
+      "node": "vco.saw",
+      "function": "VCO saw (+/-5 V)."
+    },
+    {
+      "id": "jack.pulse_out",
+      "label": "VCO PULSE",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "3.5 mm",
+      "node": "vco.pulse",
+      "function": "VCO pulse (+/-5 V)."
+    },
+    {
+      "id": "jack.lfo_tri",
+      "label": "LFO TRI",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "lfo.tri",
+      "function": "LFO triangle (+/-5 V)."
+    },
+    {
+      "id": "jack.lfo_sq",
+      "label": "LFO SQ",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "lfo.sq",
+      "function": "LFO square (+/-5 V)."
+    },
+    {
+      "id": "jack.vcmix_out",
+      "label": "VC MIX",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "cv_or_audio",
+      "connector": "3.5 mm",
+      "node": "vcmix.out",
+      "function": "VC mixer output."
+    },
+    {
+      "id": "jack.mult1",
+      "label": "MULT 1",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "mult.out1",
+      "function": "Copy of MULT input."
+    },
+    {
+      "id": "jack.mult2",
+      "label": "MULT 2",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "mult.out2",
+      "function": "Copy of MULT input."
+    },
+    {
+      "id": "jack.assign",
+      "label": "ASSIGN",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "assign.out",
+      "function": "Assignable output."
+    },
+    {
+      "id": "jack.eg_out",
+      "label": "EG",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "eg.out",
+      "function": "Envelope, 0 to +7.5 V."
+    },
+    {
+      "id": "jack.kb_out",
+      "label": "KB",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "cv",
+      "connector": "3.5 mm",
+      "node": "glide.out",
+      "function": "Keyboard/sequencer/MIDI pitch CV (-5 to +5 V, with glide and pitch bend)."
+    },
+    {
+      "id": "jack.gate_out",
+      "label": "GATE",
+      "location": "patch_out",
+      "direction": "out",
+      "signal": "gate",
+      "connector": "3.5 mm",
+      "node": "seq.gate",
+      "function": "Note gate, +5 V."
+    },
+    {
+      "id": "jack.audio_out",
+      "label": "AUDIO OUT / headphones",
+      "location": "rear",
+      "direction": "out",
+      "signal": "audio",
+      "connector": "6.35 mm TS",
+      "node": "out.line",
+      "function": "Main output and headphones (mono to both ears); use a TS cable for line output (TRS causes phase cancellation)."
+    },
+    {
+      "id": "jack.midi_in",
+      "label": "MIDI IN",
+      "location": "front",
+      "direction": "in",
+      "signal": "midi",
+      "connector": "5-pin DIN",
+      "node": "midi.din_in",
+      "function": "MIDI in (notes, clock, CC, program change, firmware updates)."
+    },
+    {
+      "id": "power",
+      "label": "12VDC",
+      "location": "rear",
+      "direction": "in",
+      "signal": "power",
+      "connector": "DC barrel, centre positive",
+      "node": null,
+      "function": "12 V DC 1000 mA adapter; no power switch. In Eurorack: 230 mA max from +12 V on a 10-pin header (no -12 V use)."
+    }
+  ],
+  "connections": [
+    {
+      "id": "c01",
+      "from": "midi.notes",
+      "to": "seq.notes",
+      "signal": "notes",
+      "kind": "fixed"
+    },
+    {
+      "id": "c02",
+      "from": "midi.clock",
+      "to": "clock.midi",
+      "signal": "clock",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "setup.follow_clock",
+        "equals": true
+      }
+    },
+    {
+      "id": "c03",
+      "from": "clock.out",
+      "to": "seq.clock",
+      "signal": "clock",
+      "kind": "fixed"
+    },
+    {
+      "id": "c04",
+      "from": "seq.pitch",
+      "to": "glide.in",
+      "signal": "cv",
+      "kind": "fixed"
+    },
+    {
+      "id": "c05",
+      "from": "midi.bend",
+      "to": "glide.in",
+      "signal": "cv",
+      "kind": "fixed",
+      "amount": "midi.bend_range",
+      "note": "pitch bend added to the keyboard CV"
+    },
+    {
+      "id": "c06",
+      "from": "glide.out",
+      "to": "vco.pitch",
+      "signal": "cv",
+      "kind": "fixed",
+      "note": "keyboard CV; summed with FREQUENCY and the 1V/OCT input"
+    },
+    {
+      "id": "c07",
+      "from": "seq.gate",
+      "to": "eg.gate",
+      "signal": "gate",
+      "kind": "fixed",
+      "note": "internal keyboard/sequencer gate; the GATE input also triggers the EG"
+    },
+    {
+      "id": "c08",
+      "from": "eg.out",
+      "to": "vcomod.eg",
+      "signal": "cv",
+      "kind": "normalled",
+      "broken_by": "jack.vco_mod"
+    },
+    {
+      "id": "c09",
+      "from": "lfo.wave",
+      "to": "vcomod.lfo",
+      "signal": "cv",
+      "kind": "fixed"
+    },
+    {
+      "id": "c10",
+      "from": "vcomod.out",
+      "to": "vco.pw_mod",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vcomod.dest",
+        "equals": "pw"
+      },
+      "amount": "vcomod.amount"
+    },
+    {
+      "id": "c11",
+      "from": "vcomod.out",
+      "to": "vco.freq_mod",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vcomod.dest",
+        "equals": "freq"
+      },
+      "amount": "vcomod.amount"
+    },
+    {
+      "id": "c12",
+      "from": "vco.wave",
+      "to": "mix.vco",
+      "signal": "audio",
+      "kind": "fixed"
+    },
+    {
+      "id": "c13",
+      "from": "noise.out",
+      "to": "mix.ext",
+      "signal": "audio",
+      "kind": "normalled",
+      "broken_by": "jack.ext_audio"
+    },
+    {
+      "id": "c14",
+      "from": "mix.out",
+      "to": "vcf.in",
+      "signal": "audio",
+      "kind": "fixed"
+    },
+    {
+      "id": "c15",
+      "from": "eg.out",
+      "to": "vcf.mod",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vcf.mod_source",
+        "equals": "eg"
+      },
+      "amount": "vcf.mod_amount",
+      "note": "polarity from VCF MOD POLARITY"
+    },
+    {
+      "id": "c16",
+      "from": "lfo.wave",
+      "to": "vcf.mod",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vcf.mod_source",
+        "equals": "lfo"
+      },
+      "amount": "vcf.mod_amount"
+    },
+    {
+      "id": "c17",
+      "from": "seq.accent",
+      "to": "vcf.cutoff_cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "note": "accent at a fixed level"
+    },
+    {
+      "id": "c18",
+      "from": "seq.accent",
+      "to": "vca.cv",
+      "signal": "cv",
+      "kind": "fixed",
+      "note": "accent at a fixed level"
+    },
+    {
+      "id": "c19",
+      "from": "vcf.out",
+      "to": "vca.in",
+      "signal": "audio",
+      "kind": "fixed"
+    },
+    {
+      "id": "c20",
+      "from": "eg.out",
+      "to": "vca.cv",
+      "signal": "cv",
+      "kind": "switched",
+      "enabled_when": {
+        "param": "vca.mode",
+        "equals": "eg"
+      },
+      "note": "ON mode holds the VCA open"
+    },
+    {
+      "id": "c21",
+      "from": "vca.out",
+      "to": "out.in",
+      "signal": "audio",
+      "kind": "fixed",
+      "amount": "vca.volume"
+    },
+    {
+      "id": "c22",
+      "from": "clock.out",
+      "to": "assign.clock",
+      "signal": "clock",
+      "kind": "fixed"
+    },
+    {
+      "id": "c23",
+      "from": "seq.step_cv",
+      "to": "assign.seq",
+      "signal": "cv",
+      "kind": "fixed"
+    },
+    {
+      "id": "c24",
+      "from": "midi.cc",
+      "to": "assign.midi",
+      "signal": "cv",
+      "kind": "fixed",
+      "note": "velocity, pressure, bend or CC 1/2/4/7 per assign mode"
+    },
+    {
+      "id": "c25",
+      "from": "midi.velocity",
+      "to": "assign.midi",
+      "signal": "cv",
+      "kind": "fixed"
+    },
+    {
+      "id": "c26",
+      "from": "midi.pressure",
+      "to": "assign.midi",
+      "signal": "cv",
+      "kind": "fixed"
+    }
+  ],
+  "indicators": [
+    {
+      "id": "octave_location",
+      "module": "seq",
+      "label": "OCTAVE / LOCATION LEDs (8, multicolour)",
+      "kind": "led",
+      "function": "Octave (red), pattern (green), bank (yellow), page, gate length, ratchets, step flags (LED 5 glide, 6 ratchet, 7 accent, 8 rest), setup pages and values."
+    },
+    {
+      "id": "step_leds",
+      "module": "seq",
+      "label": "step LEDs 1-8",
+      "kind": "led",
+      "function": "Active steps and playback position."
+    },
+    {
+      "id": "lfo_led",
+      "module": "lfo",
+      "label": "LFO LED",
+      "kind": "led",
+      "function": "Flashes at the LFO rate."
+    },
+    {
+      "id": "tempo_led",
+      "module": "clock",
+      "label": "Tempo LED (above SHIFT)",
+      "kind": "led",
+      "function": "Blinks with the clock: red internal, green external; yellow in setup or step edit."
+    },
+    {
+      "id": "midi_led",
+      "module": "midi",
+      "label": "MIDI IN LED",
+      "kind": "led",
+      "function": "Flashes red on incoming MIDI."
+    },
+    {
+      "id": "vco_leds",
+      "module": "vco",
+      "label": "VCO and VCO MOD LEDs",
+      "kind": "led",
+      "function": "From the panel graphic; not described in the text."
+    }
+  ],
+  "behaviours": [
+    {
+      "id": "b01",
+      "name": "Normalled patch points",
+      "applies_to": ["mix", "vcomod", "vcmix"],
+      "rule": "EXT AUDIO replaces noise in the mixer; VCO MOD input replaces the EG at the EG position of the VCO MOD SOURCE switch; MIX 1 is normalled to 0 V and MIX 2 to +5 V."
+    },
+    {
+      "id": "b02",
+      "name": "Summing inputs",
+      "applies_to": ["vco", "vcf", "vca", "lfo", "mix"],
+      "rule": "1V/OCT, VCF CUTOFF, VCF RES, VCA CV, LFO RATE and MIX CV add to their panel controls rather than replacing them."
+    },
+    {
+      "id": "b03",
+      "name": "Hi-pass with resonance",
+      "applies_to": ["vcf"],
+      "rule": "HP mode is non-resonant; turning RESONANCE up brings back bass. Patch VCF out to EXT AUDIO and use MIX as HP resonance (RESONANCE at minimum)."
+    },
+    {
+      "id": "b04",
+      "name": "Filter as oscillator",
+      "applies_to": ["vcf"],
+      "rule": "LP mode, RESONANCE and MIX at maximum, KB out to VCF CUTOFF and a dead cable in EXT AUDIO: the filter becomes a sine oscillator."
+    },
+    {
+      "id": "b05",
+      "name": "Clock priority",
+      "applies_to": ["clock"],
+      "rule": "Analog clock at TEMPO overrides MIDI clock, which overrides the internal clock."
+    },
+    {
+      "id": "b06",
+      "name": "Accent",
+      "applies_to": ["seq"],
+      "rule": "Accented steps raise VCF and VCA at a fixed level; MIDI velocity of 96 or more sets accent when recording."
+    },
+    {
+      "id": "b07",
+      "name": "Pulse-width extremes",
+      "applies_to": ["vco"],
+      "rule": "Modulating pulse width to 0% or 100% silences the oscillator, by design."
+    },
+    {
+      "id": "b08",
+      "name": "Sustain and legato",
+      "applies_to": ["eg"],
+      "rule": "SUSTAIN ON: overlapping notes do not retrigger the EG. SUSTAIN OFF: every note retriggers."
+    },
+    {
+      "id": "b09",
+      "name": "Early-unit LFO leak",
+      "applies_to": ["vco", "lfo"],
+      "rule": "Some early units leaked a little LFO into the VCO pitch CV; Moog said this was corrected (Sound On Sound)."
+    },
+    {
+      "id": "b10",
+      "name": "Filter and LFO tracking",
+      "applies_to": ["vcf", "lfo"],
+      "rule": "Neither the filter nor the LFO tracks 1 V/oct from a direct patch; scale the CV with the VC mixer (attenuator mode) first (Sound On Sound)."
+    }
+  ],
+  "example_patches": [
+    {
+      "id": "two_waves",
+      "name": "Saw plus pulse",
+      "source": "manual",
+      "settings": {
+        "vco.wave": "saw",
+        "mix.mix": 0
+      },
+      "description": "Patch VCO PULSE out to EXT AUDIO; MIX then blends saw and pulse (VCO WAVE on saw).",
+      "confidence": "stated"
+    },
+    {
+      "id": "hp_resonance",
+      "name": "Resonant high pass",
+      "source": "manual",
+      "settings": {
+        "vcf.mode": "hp",
+        "vcf.resonance": 0,
+        "mix.mix": 3
+      },
+      "description": "Patch VCF out to EXT AUDIO; MIX acts as HP resonance, up to self-oscillation.",
+      "confidence": "stated"
+    },
+    {
+      "id": "filter_sine",
+      "name": "Filter sine oscillator",
+      "source": "manual",
+      "settings": {
+        "vcf.mode": "lp",
+        "vcf.resonance": 10,
+        "mix.mix": 5
+      },
+      "description": "Patch KB out to VCF CUTOFF and a dead cable into EXT AUDIO; tune with CUTOFF.",
+      "confidence": "stated"
+    },
+    {
+      "id": "lfo_track",
+      "name": "Key-tracked LFO",
+      "source": "manual",
+      "settings": {
+        "vcomod.source": "lfo",
+        "vcomod.amount": 2,
+        "vcomod.dest": "freq"
+      },
+      "description": "Patch KB out to LFO RATE so vibrato speed follows pitch.",
+      "confidence": "stated"
+    },
+    {
+      "id": "factory_presets",
+      "name": "Manual presets",
+      "source": "manual",
+      "settings": {},
+      "description": "Patch sheets (not transcribed): Octave Bounce Back, Noise Transient, Metal Snare, Sequencer Bass, Resonant High Pass Filter, 8-Bit Percussion, '80s Toms, Short Brass, Filter Kick.",
+      "confidence": "stated"
+    }
+  ],
+  "midi": {
+    "receives": [
+      {
+        "message": "note_on",
+        "note": "note 0 = -5 V, 120 = +5 V; transposes a running pattern; velocity >= 96 sets accent when recording"
+      },
+      {
+        "message": "note_off"
+      },
+      {
+        "message": "pitch_bend",
+        "note": "default +/-1 octave; RPN 0 sets 0-12 semitones"
+      },
+      {
+        "message": "control_change",
+        "note": "CC 5 portamento time, 65 portamento on/off, 64 sustain; CC 1/2/4/7 to ASSIGN"
+      },
+      {
+        "message": "channel_pressure",
+        "note": "to ASSIGN"
+      },
+      {
+        "message": "program_change",
+        "note": "1-64 select pattern; 71-86 select ASSIGN mode"
+      },
+      {
+        "message": "clock"
+      },
+      {
+        "message": "start"
+      },
+      {
+        "message": "stop"
+      },
+      {
+        "message": "continue"
+      }
+    ],
+    "transmits": [],
+    "cc_map": {
+      "5": "glide.time",
+      "65": "glide.on",
+      "64": "midi.sustain"
+    },
+    "channel_note": "Channel 1-16 set on setup page 2 (default 1).",
+    "note": "MIDI in only (firmware updates also over MIDI)."
+  },
+  "specifications": {
+    "vco_range_hz": [8, 8000],
+    "pulse_width_pct": [2, 98],
+    "vcf": "24 dB/oct Moog ladder LP (resonant) / HP (non-resonant), 20 Hz-20 kHz",
+    "lfo_hz": "0.1-350 (600 with CV)",
+    "eg_out_v": [0, 7.5],
+    "tempo_bpm": [20, 300],
+    "sequencer": "32 steps, 64 patterns (8 x 8)",
+    "patch_points": "32 x 3.5 mm (18 in, 14 out)",
+    "power": "12 V DC 1000 mA, 2.8 W typical; Eurorack 230 mA +12 V, 60 HP, 26 mm deep",
+    "dimensions_mm": {
+      "width": 319.3,
+      "depth": 106.9,
+      "height": 133
+    },
+    "weight_kg": 1.58,
+    "audio_out": "1/4 inch TS instrument/headphone",
+    "manual": "User Manual Version 2 (2020)",
+    "calibration": "4 front-panel trimmers: VCO offset, frequency control gain, external 1V/oct gain, KB CV gain"
+  },
+  "omitted_from_source": [
+    "safety and warranty text",
+    "sequencer tutorials (summarised as parameters and behaviours)",
+    "preset patch sheets (graphics)",
+    "calibration procedure detail"
+  ],
+  "not_in_source": [
+    "glide time range (not found online)",
+    "LFO and VCO LED functions (not found online)",
+    "default sound settings (the calibration section refers to 'default settings on page 9', which has none)",
+    "firmware version history beyond 'Version 2.0'"
+  ],
+  "source_inconsistencies": [
+    "Calibration step 3 says to follow 'the default settings on page 9'; page 9 has no default panel settings.",
+    "HI PASS text: 'Rotating the CUTOFF knob counterclockwise will remove low frequency information... Rotating the CUTOFF knob counterclockwise allows low frequency information to pass' (one should be clockwise).",
+    "Specifications give the envelope as 'Attack, Decay'; the panel also has a SUSTAIN switch (hold at maximum).",
+    "LFO RATE input text says -5 to +5 V sweeps 'roughly .18Hz to 190Hz' while the knob alone covers 0.1-350 Hz and CV reaches 600 Hz.",
+    "Assignable output: 'MIDI Pitch Bend values 0 to 127' (pitch bend is 14-bit).",
+    "VCA CV input: '0 to +8V in EG mode' while the EG output is 0 to +7.5 V.",
+    "Setup defaults call the TEMPO mode 'Step Advance / Trigger'; the mode list calls it 'Single Clock Advance'.",
+    "MIDI channel page says the channel is used 'to send and receive MIDI data'; the Mother-32 has no MIDI out.",
+    "Live transpose says the default octave is 4; calibration uses octave 5 for 0 V (middle C).",
+    "'LFO SQ OUTPUT' and 'LFO TRI OUTPUT' sit under the heading 'VOLTAGE CONTROLLED OSCILLATOR (Continued)'.",
+    "Typos: 'whole rotating' for 'while rotating' (swing and clock division), 'conductive' for 'conducive'.",
+    "Delay Pattern Change is described as normally on (page 37) but is missing from the setup global defaults list."
+  ],
+  "modelling_gaps": [
+    {
+      "topic": "Sequencer",
+      "detail": "Step data (note, gate, rest, accent, glide, ratchet) and editing gestures are summarised in the seq module and button parameters rather than modelled per step."
+    },
+    {
+      "topic": "VC mixer normals",
+      "detail": "MIX 1 (0 V) and MIX 2 (+5 V) normals are constant voltages, recorded as module properties, not connections."
+    },
+    {
+      "topic": "Gate input",
+      "detail": "Whether the GATE input is ORed with or replaces the internal keyboard gate is not stated; both are shown feeding eg.gate."
+    },
+    {
+      "topic": "Shared ids",
+      "detail": "Module, node, parameter and jack ids are shared with behringer-crave."
+    }
+  ]
+}
