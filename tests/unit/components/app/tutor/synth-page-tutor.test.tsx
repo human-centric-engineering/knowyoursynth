@@ -26,6 +26,7 @@ import { loadSynthDef } from '@/lib/app/synths/defs/load';
 import { DesignSoundCapability } from '@/lib/app/tutor/design-sound';
 import { ProposePanelChangeCapability } from '@/lib/app/tutor/propose-panel-change';
 import { ChooseDrumsCapability } from '@/lib/app/tutor/choose-drums';
+import { UsePageCapability } from '@/lib/app/tutor/use-page';
 import { ProposePatternCapability } from '@/lib/app/tutor/propose-pattern';
 import type { Pattern } from '@/lib/app/sequencer/pattern';
 import { TUTOR_ERRORS } from '@/components/app/tutor/use-tutor-chat';
@@ -790,6 +791,48 @@ describe('a pattern', () => {
     const seqRegion = screen.getByRole('region', { name: 'Sequencer' });
     fireEvent.click(within(seqRegion).getByRole('button', { name: 'Undo' }));
     expect((await next(4)).pattern).toEqual(sentBodies()[0].pattern);
+  });
+
+  it('comes back when the same answer designed a sound and then set the tempo and effects (t-441)', async () => {
+    const usePage = new UsePageCapability();
+    let turns = 0;
+    answer(async (body) => {
+      turns++;
+      if (turns === 1) return [start, await patternResult(body, layered), done];
+      if (turns > 2) return [start, { type: 'content', delta: 'Sure.' }, done];
+      const actions = {
+        actions: [
+          { action: 'set_tempo', bpm: 77 },
+          { action: 'set_effects', on: true, reverb: { on: true, mix: 0.6 } },
+        ],
+      };
+      return [
+        start,
+        {
+          type: 'capability_result',
+          capabilitySlug: 'design_sound',
+          result: await designFor(body),
+        },
+        {
+          type: 'capability_result',
+          capabilitySlug: 'use_page',
+          result: await usePage.execute(usePage.validate(actions), patternContext(body)),
+        },
+        done,
+      ];
+    });
+    page();
+    await ask('A pattern');
+    await apply();
+    const mine = await next(1);
+    await waitFor(() => expect(loadedName()).toBe('Dark round bass'));
+    expect((await next(2)).page?.effects.reverb).toMatchObject({ on: true, mix: 0.6 });
+
+    const undos = within(tutor()).getAllByRole('button', { name: 'Undo' });
+    fireEvent.click(undos[undos.length - 1]);
+    const after = await next(3);
+    expect(after.pattern).toEqual(mine.pattern);
+    expect(after.page?.effects).toEqual(mine.page?.effects);
   });
 
   it('comes back to one of the user’s sounds as they had edited it, not read again (t-441)', async () => {

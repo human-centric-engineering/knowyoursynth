@@ -35,6 +35,7 @@ import {
   type PageAsk,
   type TutorMessage,
 } from '@/components/app/tutor/use-tutor-chat';
+import type { PatchUndo } from '@/components/app/tutor/use-tutor-page';
 import {
   useLibraryCards,
   type LibraryCards,
@@ -78,7 +79,7 @@ export interface TutorPanelProps {
    */
   waitlist?: ReactNode;
   setPanel: (panel: PanelState) => void;
-  openDesign: (design: TutorDesign) => () => void;
+  openDesign: (design: TutorDesign) => PatchUndo;
   /** The pattern open in the sequencer, which the tutor reads and may propose a new one for. */
   pattern: Pattern | null;
   /** The tempo a knob on the panel sets, which a pattern plays at; null on a synth without one. */

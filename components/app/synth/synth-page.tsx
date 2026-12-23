@@ -2616,7 +2616,9 @@ function Synth({
       undo,
       settle: (rest: () => void) => {
         // What the visitor changed while the press waited for the sound or the panel is theirs.
-        const [rack, pattern] = [fxNow.current === left, seq.edits() === edits];
+        // The rack by its settings: the browser's storage hands back a new object for the same ones.
+        const rack = JSON.stringify(fxNow.current) === JSON.stringify(left);
+        const pattern = seq.edits() === edits;
         rest();
         if (rack) left = fxNow.current;
         if (pattern) edits = seq.edits();
@@ -2641,7 +2643,7 @@ function Synth({
       choosePatch();
       // Counted in as it starts again on the new patch (t-278).
       if (playing) void playRiff();
-    }).undo;
+    });
   // A family sibling's sound (t-322) opens as choosing a library sound does, its one step as its lesson, and says what of
   // it did not come across as it was, as the version toggle's carry does. It is no library sound of this synth's, so
   // nothing on the panel names one: Save keeps it as a new sound of the user's here.

@@ -75,7 +75,7 @@ export interface PageParts {
   /** The panel each would leave, or null where there is nothing to put on. */
   target: (a: ReplaceAction) => PanelState | null;
   /** Puts it on, as the page's own button does. Returns what puts back everything that was there. */
-  replace: (a: ReplaceAction) => { undo: () => void; settle: (rest: () => void) => void };
+  replace: (a: ReplaceAction) => PatchUndo;
 
   sound: {
     on: () => boolean;
@@ -89,6 +89,13 @@ export interface PageParts {
     /** Whether the visitor has this note down, or under Hold. */
     isHeld: (n: number) => boolean;
   };
+}
+
+/** What a change of patch gives back: what puts back everything that was there, and what makes more of it its own. */
+export interface PatchUndo {
+  undo: () => void;
+  /** Does `rest`, which is then the Undo's to take back too. */
+  settle: (rest: () => void) => void;
 }
 
 export interface TutorPage {
@@ -125,9 +132,7 @@ export interface TutorPage {
    * Replaces the patch: only ever from the visitor's press. `settle` does what else the same press asks for, which is
    * then the Undo's to take back too.
    */
-  replace: (
-    a: ReplaceAction
-  ) => { after: PanelState; undo: () => void; settle: (rest: () => void) => void } | null;
+  replace: (a: ReplaceAction) => (PatchUndo & { after: PanelState }) | null;
 }
 
 /** The views on the panel itself, which the phone player does not have. */

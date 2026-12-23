@@ -783,7 +783,8 @@ above the number of synths.
   panel before: the sound, the step, one of the user's sounds or a shared one, and the effects rack, drums and
   Count-in, but for any set since. The pattern its riff took the place of comes back too, with its name and the
   module's Undo steps (`seq.keep()` and `putBack()`), unless the learner has changed the pattern since: then the earlier
-  patch's riff arrives, as with any patch, and theirs is one Undo away in the module. It is enabled once
+  patch's riff arrives, as with any patch, and theirs is one Undo away in the module. A tempo or effects the same answer
+  set after it go back too. It is enabled once
   the turn has ended, while that design is open and the panel still shows it. A turn that designs
   two opens each in turn, and one Undo goes back to before the first. Undoing a later turn's design
   opens the earlier one again, so its Undo comes back: designs undo in the order they opened.

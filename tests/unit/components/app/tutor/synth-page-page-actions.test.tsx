@@ -854,6 +854,30 @@ describe('the Undo of what replaced the patch', () => {
     expect(sent().at(-1)?.page?.effects).toMatchObject(since);
   });
 
+  it('takes back effects the press set over a rack that was already on (t-441)', async () => {
+    page();
+    answer(EFFECTS);
+    await ask();
+    answer(
+      use(
+        { action: 'default_patch' },
+        { action: 'set_effects', on: true, reverb: { on: true, mix: 0.6 } }
+      )
+    );
+    await ask('Default, with reverb');
+    const before = sent()[1].page?.effects;
+    expect(before).toMatchObject({ on: true, delay: { mix: 0.75 } });
+    press(/^Put the Default patch on, then/);
+    await settle(20);
+    answer();
+    await ask('Now?');
+    expect(sent()[2].page?.effects.reverb).toMatchObject({ on: true, mix: 0.6 });
+    press('Undo');
+    await settle();
+    await ask('Back?');
+    expect(sent()[3].page?.effects).toEqual(before);
+  });
+
   it('leaves what the learner changed while the press waited for the sound (t-441)', async () => {
     engine.running = false;
     let allow = () => {};

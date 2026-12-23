@@ -57,7 +57,7 @@ import {
 } from '@/components/app/tutor/apply';
 import { moveStore } from '@/components/app/synth/stores';
 import { readPageActions } from '@/components/app/tutor/page-actions';
-import type { TutorPage } from '@/components/app/tutor/use-tutor-page';
+import type { PatchUndo, TutorPage } from '@/components/app/tutor/use-tutor-page';
 import { isFor, readWalkthrough, type Walkthrough } from '@/components/app/tutor/walkthrough';
 import { apiClient } from '@/lib/api/client';
 import type { DrumChoice } from '@/lib/app/sequencer/drums';
@@ -89,8 +89,8 @@ export interface TutorHost {
   designedId: string | null;
   /** Put this panel on the page, as turning the controls would. */
   setPanel: (panel: PanelState) => void;
-  /** Open a designed sound on the panel with its lesson. Returns what puts back what was there before. */
-  openDesign: (design: TutorDesign) => () => void;
+  /** Open a designed sound on the panel with its lesson. Returns its Undo. */
+  openDesign: (design: TutorDesign) => PatchUndo;
   /** The pattern open in the sequencer, or null when there is none. */
   pattern: Pattern | null;
   /** The tempo a knob on the panel sets (the TB-303's TEMPO), which a pattern plays at; null on a synth without one. */
@@ -353,8 +353,8 @@ interface Turn {
   basis: PanelState;
   /** The pattern the turn sent. */
   pattern: Pattern | null;
-  /** A design opened this turn: what one Undo calls to go back to before the first. */
-  undo: (() => void) | null;
+  /** The first design opened this turn: one Undo goes back to before it, whatever the answer did after. */
+  design: PatchUndo | null;
   /** What the page was doing as the question was sent. */
   page: PageState | null;
   /** The lesson a `go_to_step` is of: the one open as the question was sent, or of a sound designed since. */
@@ -592,7 +592,12 @@ export function useTutorChat(host: TutorHost): TutorChat {
           ((turn.lit && page.covers(a.view)) || (turn.leaves && page.hides(a.view, turn.lit)))
         )
           asks.push(ask('view', [a]));
-        else runNow(turn.assistantId, [a], turn);
+        else {
+          const run = () => runNow(turn.assistantId, [a], turn);
+          // After a design, a tempo or an effect set is part of what its Undo takes back, not the learner's change.
+          if (turn.design) turn.design.settle(run);
+          else run();
+        }
       }
       if (sounds.length) asks.push(ask('sound', sounds));
       if (at >= 0) asks.push(ask('replace', actions.slice(at)));
@@ -679,12 +684,12 @@ export function useTutorChat(host: TutorHost): TutorChat {
       for (const r of results) {
         const design = readDesign(def, r.capabilitySlug, r.result);
         if (!design) continue;
-        const undo = hostRef.current.openDesign(design);
+        const opened = hostRef.current.openDesign(design);
         turn.lesson = design.preset.id;
         // One Undo goes back to before the turn's first design.
-        if (!turn.undo) {
-          turn.undo = undo;
-          undos.current.set(turn.assistantId, undo);
+        if (!turn.design) {
+          turn.design = opened;
+          undos.current.set(turn.assistantId, opened.undo);
         }
         // The panel the page opened it with, as the page builds it.
         const after = presetState(def, design.preset);
@@ -822,7 +827,7 @@ export function useTutorChat(host: TutorHost): TutorChat {
         assistantId: newId(),
         basis: host.panel,
         pattern: host.pattern,
-        undo: null,
+        design: null,
         page: pageState(host.page),
         lesson: host.page.lessonId,
         lit: false,
