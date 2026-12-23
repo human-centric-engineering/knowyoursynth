@@ -737,8 +737,11 @@ screen, the piano, the harmonics, the magnifier, help).
   ones set since stay. It is offered while the panel still shows what the button put there. The panel's own history starts
   again only when the Undo brings back a different patch, not after a Restore.
 - **A step is of the lesson it was offered for.** Open another patch and the offer says so instead.
-- **Notes are one line.** An answer's notes follow each other, each let go before the next. Another answer's notes, Stop
-  and leaving the page drop those still to come. While a patch loads or a step's moves are made, they wait for the panel to
+- **Notes are one line.** An answer's notes follow each other, each let go before the next. Another answer's notes, and
+  anything the learner does to stop or replace the sound, let go of the one sounding and drop the rest: Stop, Mute, Play,
+  another patch, a lesson step, Undo and Redo, a blank panel, Stop in the chat, and leaving the page (`hushTutor` in
+  `synth-page.tsx`, so a new way to stop needs it too). A control turned, a key played, a pattern changed, the tutor put
+  away and a hidden tab do not. Only an action arriving or a press turns the sound on, never the next note in the line. While a patch loads or a step's moves are made, they wait for the panel to
   be set. They go straight to the synth, not through the page's keys, which can write a note onto a sequencer step.
 - **With a walkthrough in the same answer**, the walkthrough has the panel, whichever came first. A view that would cover
   it (the signal diagram, Explain sections, the tour, the dialogs, and the sequencer below `lg`) becomes a button. In a

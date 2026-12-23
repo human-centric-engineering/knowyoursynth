@@ -100,6 +100,10 @@ export interface TutorPage {
   blocked: (a: PageAction) => string | null;
   /** Whether opening a view puts the tutor's sheet away, below `lg`. */
   hides: (view: PageView, lit: boolean) => boolean;
+  /** Lets go of the tutor's note and drops those still to come: the learner has stopped or replaced the sound. */
+  silence: () => void;
+  /** Counts the silences, for what was asked before one and would sound after it. */
+  hushes: () => number;
   /** Resolves once the page has rendered and the panel is set: no load, no step's moves under way. */
   settled: () => Promise<void>;
   /**
@@ -161,7 +165,8 @@ export function useTutorPage(parts: PageParts): TutorPage {
 
   // ── the notes the tutor plays ──
   // One line of them, each let go before the next sounds, held while the panel is being set. An answer's own follow on
-  // from each other; another answer's take their place.
+  // from each other; another answer's take their place. The page calls `silence` when the learner stops or replaces the
+  // sound, which also drops what is still to come.
   const line = useRef<{ notes: number[]; seconds: number }[]>([]);
   const lineOf = useRef<string | undefined>(undefined);
   const ringing = useRef<{ notes: Set<number>; timer: ReturnType<typeof setTimeout> } | null>(null);
@@ -177,37 +182,47 @@ export function useTutorPage(parts: PageParts): TutorPage {
       if (!soundRef.current.isHeld(n)) soundRef.current.note(n, false);
     });
   }, []);
+  const hushes = useRef(0);
   const silence = useCallback(() => {
+    hushes.current += 1;
     line.current = [];
     letGo();
   }, [letGo]);
-  const playNext = useCallback(async () => {
-    if (starting.current || ringing.current || !line.current.length) return;
-    starting.current = true;
-    const started = await soundRef.current.start();
-    starting.current = false;
-    if (!live.current) return;
-    if (!started) line.current = [];
-    // Held by what the panel is doing: the effect below takes the line up again.
-    if (soundRef.current.isSettling()) return;
-    const next = line.current.shift();
-    if (!next) return;
-    const notes = new Set(next.notes);
-    notes.forEach((n) => soundRef.current.note(n, true));
-    const timer = setTimeout(() => {
-      letGo();
-      goOn.current();
-    }, next.seconds * 1000);
-    ringing.current = { notes, timer };
-  }, [letGo]);
+  // `asked`: an action has just asked for a note, which may turn the sound on. Going on with the line may not.
+  const playNext = useCallback(
+    async (asked: boolean) => {
+      if (starting.current || ringing.current || !line.current.length) return;
+      if (!asked && !soundRef.current.on()) {
+        line.current = [];
+        return;
+      }
+      starting.current = true;
+      const started = await soundRef.current.start();
+      starting.current = false;
+      if (!live.current) return;
+      if (!started) line.current = [];
+      // Held by what the panel is doing: the effect below takes the line up again.
+      if (soundRef.current.isSettling()) return;
+      const next = line.current.shift();
+      if (!next) return;
+      const notes = new Set(next.notes);
+      notes.forEach((n) => soundRef.current.note(n, true));
+      const timer = setTimeout(() => {
+        letGo();
+        goOn.current();
+      }, next.seconds * 1000);
+      ringing.current = { notes, timer };
+    },
+    [letGo]
+  );
   useEffect(() => {
-    goOn.current = () => void playNext();
+    goOn.current = () => void playNext(false);
   }, [playNext]);
   useEffect(() => {
     if (loading) letGo();
     if (settling) return;
     waiters.current.splice(0).forEach((done) => done());
-    void playNext();
+    void playNext(false);
   }, [loading, settling, letGo, playNext]);
   useEffect(() => {
     live.current = true;
@@ -292,6 +307,8 @@ export function useTutorPage(parts: PageParts): TutorPage {
     blocked,
     hides,
     settled,
+    silence,
+    hushes: () => hushes.current,
     run: (a, { lit = false, answer } = {}) => {
       let pattern: Pattern | null = null;
       switch (a.action) {
@@ -315,7 +332,7 @@ export function useTutorPage(parts: PageParts): TutorPage {
           if (lineOf.current !== answer) silence();
           lineOf.current = answer;
           line.current.push({ notes: a.notes, seconds: a.seconds });
-          void playNext();
+          void playNext(true);
           break;
         case 'set_hold':
           p.setHold(a.on);

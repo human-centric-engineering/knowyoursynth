@@ -704,7 +704,13 @@ function Synth({
   // Play owed once a synth's own sequencer's run control lights (below, with the effect that presses it): a lesson step
   // or the tutor lighting it asks, and an undo, a redo, a new patch or another step taking over the panel drops the ask.
   const pressOnLight = useRef(false);
+  // Lets go of the notes the tutor is playing (`useTutorPage`, below), and those still to come. Called wherever the
+  // visitor stops the sound (Stop, Mute), starts something else (Play) or puts another sound on the panel (`takeOver`:
+  // a patch, an undo, a step's moves; and any other way to a step). Not for a knob turned, a key played or a pattern
+  // edited, which are what the notes are there to be heard with.
+  const hushTutor = useRef<() => void>(() => undefined);
   const takeOver = useCallback(() => {
+    hushTutor.current();
     stopUnplugging();
     pressOnLight.current = false;
   }, [stopUnplugging]);
@@ -2211,6 +2217,11 @@ function Synth({
       />
     ),
   };
+  // The visitor's own Stop, wherever it is pressed.
+  const stopPressed = () => {
+    hushTutor.current();
+    stopRiff();
+  };
   // What the module is handed in the dock and in the sheet alike: the pattern and the page's one transport.
   const seqProps = {
     seq,
@@ -2218,8 +2229,11 @@ function Synth({
     // The hand's wheels with the panel's values: what a wheel lane's step left alone plays (`performance.ts`).
     panel: lanePanel,
     playing: transportPlaying,
-    onPlay: () => void playPattern(),
-    onStop: stopRiff,
+    onPlay: () => {
+      hushTutor.current();
+      void playPattern();
+    },
+    onStop: stopPressed,
     library: seqLibrary,
     hold: { on: hold, set: setHoldMode },
     midiOut,
@@ -2443,6 +2457,7 @@ function Synth({
       const b = seqButtonFor(synthDef, id, seqShown);
       if (!b) runPress.current(id, v);
       else if (b === 'run') {
+        hushTutor.current();
         if (transportPlaying) stopRiff();
         else void playPattern();
       } else if (b === 'hold') setHoldMode(!hold);
@@ -2907,6 +2922,7 @@ function Synth({
     if (replayRiff.current) stopRiff();
   }, [stopRiff]);
   const setStep = (k: number | null, how?: StepHow) => {
+    hushTutor.current();
     setLitFor(synthId);
     if (k != null) pointElsewhere();
     // A full-height Lesson sheet would cover the step's controls: it drops to half, and they scroll into view above it.
@@ -3233,6 +3249,7 @@ function Synth({
     if (slug === blankSlug) return;
     if (slug && detail.family?.members.some((m) => !m.synthId && m.slug === slug)) {
       switchSeq.current += 1;
+      hushTutor.current();
       stopRiff();
       engine?.send({ type: 'panic' });
       setSoundsOpen(false);
@@ -3329,6 +3346,7 @@ function Synth({
   const toggleAudio = async () => {
     if (!engine) return;
     if (audio === 'on') {
+      hushTutor.current();
       // A Play waiting on a load is not to turn the sound back on once it has loaded.
       queue(null);
       setPlaying(false);
@@ -3580,6 +3598,10 @@ function Synth({
       isHeld: (n) => downRef.current.has(n) || heldRef.current.has(n),
     },
   });
+  const { silence: hush } = tutorPage;
+  useEffect(() => {
+    hushTutor.current = hush;
+  }, [hush]);
   const tutor = (
     <TutorPanel
       def={synthDef}
@@ -3642,13 +3664,12 @@ function Synth({
       playing={transportPlaying}
       waiting={waiting}
       position={seq.playing ? seq.position : undefined}
-      onClick={() =>
-        transportPlaying
-          ? stopRiff()
-          : playsPattern || !shown
-            ? void playPattern()
-            : void playRiff()
-      }
+      onClick={() => {
+        hushTutor.current();
+        if (transportPlaying) stopRiff();
+        else if (playsPattern || !shown) void playPattern();
+        else void playRiff();
+      }}
     />
   );
   const keyboard = (
@@ -4679,8 +4700,11 @@ function Synth({
         phrase={shown?.phrase ?? null}
         playing={transportPlaying}
         // One transport: what the bar's Play plays, the scope's plays too.
-        onPlay={() => void (playsPattern ? playPattern() : playRiff())}
-        onStop={stopRiff}
+        onPlay={() => {
+          hushTutor.current();
+          void (playsPattern ? playPattern() : playRiff());
+        }}
+        onStop={stopPressed}
         wheel={wheelShown}
         wheelSays={wheelSaid}
         wheelLane={wheelLanePlaying}

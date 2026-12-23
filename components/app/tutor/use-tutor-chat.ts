@@ -843,7 +843,10 @@ export function useTutorChat(host: TutorHost): TutorChat {
     [busy, resuming, request, patch, refreshAllowance]
   );
 
-  const stop = useCallback(() => abort.current?.abort(), []);
+  const stop = useCallback(() => {
+    abort.current?.abort();
+    hostRef.current.page.silence();
+  }, []);
 
   const canApply = useCallback(
     (m: TutorMessage) =>
@@ -881,6 +884,7 @@ export function useTutorChat(host: TutorHost): TutorChat {
     (m: TutorMessage) => {
       const applied = m.proposal?.applied;
       if (!applied || !samePanel(hostRef.current.panel, applied.after)) return;
+      hostRef.current.page.silence();
       hostRef.current.setPanel(applied.before);
       patch(m.id, (x) => (x.proposal ? { ...x, proposal: { ...x.proposal, applied: null } } : x));
     },
@@ -979,13 +983,16 @@ export function useTutorChat(host: TutorHost): TutorChat {
         if (!rest.length) return;
         // The sound is started here, inside the press. The rest waits for the panel to be set, moves and all, and is
         // dropped if by then the learner has undone this, or put something else on the panel.
+        const hushes = now.hushes();
         const started = rest.some(makesSound) ? now.startSound() : Promise.resolve(true);
         void started.then(async (ok) => {
           await now.settled();
           const still =
             undos.current.get(ask.id) === done.undo && samePanel(hostRef.current.panel, done.after);
           if (!still) return;
-          runNow(m.id, ok ? rest : rest.filter((a) => !makesSound(a)));
+          // Nor does it sound over a Stop or Mute pressed meanwhile.
+          const sounds = ok && now.hushes() === hushes;
+          runNow(m.id, sounds ? rest : rest.filter((a) => !makesSound(a)));
           done.settle();
         });
         return;
@@ -998,10 +1005,11 @@ export function useTutorChat(host: TutorHost): TutorChat {
       // The button goes only once the sound is on, so one the browser refused can be pressed again.
       if (starting.current) return;
       starting.current = true;
+      const hushes = now.hushes();
       void now
         .startSound()
         .then((ok) => {
-          if (!ok) return;
+          if (!ok || now.hushes() !== hushes) return;
           dropAsk();
           runNow(m.id, ask.actions);
         })

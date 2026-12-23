@@ -617,6 +617,100 @@ describe('what waits, and what cancels it', () => {
     expect(played()).toEqual(['+60', '-60', '+72', '-72']);
   });
 
+  const THREE = [60, 64, 67].map((n) => ({ action: 'play_notes', notes: [n], seconds: 0.3 }));
+  const bar = (name: string) =>
+    screen
+      .getAllByRole('button', { name, hidden: true })
+      .filter((b) => !tutor().contains(b))
+      .at(-1)!;
+
+  it('Mute stops them, and nothing turns the sound back on', async () => {
+    engine.suspend.mockImplementation(async () => void (engine.running = false));
+    page();
+    answer(use(...THREE));
+    await ask();
+    fireEvent.click(toggle('Mute'));
+    await settle(700);
+    expect(played()).toEqual(['+60', '-60']);
+    expect(engine.resume).not.toHaveBeenCalled();
+    expect(engine.running).toBe(false);
+  });
+
+  it('go no further when the sound went off by itself', async () => {
+    page();
+    answer(use(...THREE));
+    await ask();
+    engine.running = false;
+    await settle(700);
+    expect(notes('noteOn').map((m) => m.n)).toEqual([60]);
+    expect(engine.resume).not.toHaveBeenCalled();
+  });
+
+  it('Undo stops them', async () => {
+    page();
+    answer(use({ action: 'go_to_step', step: 1 }, ...THREE));
+    await ask();
+    press(/^Go to step 1, then/);
+    await settle(30);
+    expect(played()).toEqual(['+60']);
+    press('Undo');
+    await settle(700);
+    expect(played()).toEqual(['+60', '-60']);
+  });
+
+  it('the learner’s Stop stops them', async () => {
+    page();
+    answer(use({ action: 'play' }, ...THREE));
+    await ask();
+    fireEvent.click(bar('Stop'));
+    await settle(700);
+    expect(played()).toEqual(['+60', '-60']);
+  });
+
+  it.each([
+    ['Play', () => fireEvent.click(bar('Play'))],
+    ['a lesson step', () => fireEvent.click(toggle('Lesson step 1: Open it'))],
+    [
+      'another patch',
+      () => {
+        openSide('Sounds');
+        fireEvent.click(screen.getByRole('button', { name: /^Default Saw / }));
+      },
+    ],
+  ])('%s takes their place', async (_what, act_) => {
+    page();
+    answer(use(...THREE));
+    await ask();
+    act_();
+    await settle(700);
+    expect(played()).toEqual(['+60', '-60']);
+  });
+
+  it('a control turned leaves them playing', async () => {
+    page();
+    answer(use(...THREE));
+    await ask();
+    fireEvent.click(toggle('A-440'));
+    await settle(1100);
+    expect(notes('noteOn').map((m) => m.n)).toEqual([60, 64, 67]);
+  });
+
+  it('Mute while a step’s moves are made keeps what follows them silent', async () => {
+    engine.suspend.mockImplementation(async () => void (engine.running = false));
+    matching();
+    page();
+    await settle(500);
+    answer(use({ action: 'go_to_step', step: 1 }, { action: 'play_notes', notes: [48] }));
+    await ask();
+    press(/^Go to step 1, then/);
+    await settle(200);
+    fireEvent.click(toggle('Mute'));
+    await waitFor(() => expect(moveStore.get()).toBeNull(), { timeout: 4000 });
+    await settle(50);
+    expect(notes('noteOn')).toEqual([]);
+    expect(engine.resume).not.toHaveBeenCalled();
+  });
+
   /** With motion on: the synth has arrived, and a step's moves take their time. */
   const inMotion = async () => {
     matching();
