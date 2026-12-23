@@ -30,9 +30,22 @@ export interface FindSoundsData {
   note?: string;
 }
 
-/** "Nothing in the library mentions vangelis or dub." */
-export const wordsNotFound = (words: readonly string[]): string =>
-  words.length ? `Nothing in the library mentions ${words.join(' or ')}.` : '';
+/**
+ * What a search did not find: "Nothing in the library mentions vangelis or dub." `narrowed`: only part of the library was
+ * searched, so that is all that can be said of it.
+ */
+export function shortfall(
+  { unmatchedWords, partial }: { unmatchedWords: readonly string[]; partial: boolean },
+  narrowed: boolean
+): string {
+  const words = unmatchedWords.join(' or ');
+  return [
+    words && `Nothing ${narrowed ? 'of the kind searched' : 'in the library'} mentions ${words}.`,
+    partial && 'These are only partial matches: none has most of what was asked for. Say so.',
+  ]
+    .filter(Boolean)
+    .join(' ');
+}
 
 /**
  * `find_sounds` (t-440): the app's own library patches, by what the learner asks for. The search is
@@ -69,7 +82,8 @@ export class FindSoundsCapability extends BaseCapability<Args, FindSoundsData> {
           type: 'integer',
           minimum: 1,
           maximum: 3,
-          description: 'How hard its lesson is: 1 beginner, 2 intermediate, 3 advanced.',
+          description:
+            'How hard its lesson is: 1 beginner, 2 intermediate, 3 advanced. For "easy" or "first patch", 1.',
         },
         this_synth: {
           type: 'boolean',
@@ -93,7 +107,7 @@ export class FindSoundsCapability extends BaseCapability<Args, FindSoundsData> {
       );
     const { searchSounds } = await import('@/lib/app/catalogue/search');
     const { scopeFor } = await import('@/lib/app/catalogue/scope');
-    const { results, unmatchedWords } = await searchSounds(
+    const found = await searchSounds(
       {
         q: query,
         category,
@@ -106,11 +120,12 @@ export class FindSoundsCapability extends BaseCapability<Args, FindSoundsData> {
     );
     const patch = readPage(context)?.patch;
     const open = patch?.from === 'library' ? patch.id : null;
+    const { results } = found;
     const said = results.map((r) =>
       r.id === open && r.synthId === near ? { ...r, reason: `open now · ${r.reason}` } : r
     );
     const note = results.length
-      ? wordsNotFound(unmatchedWords)
+      ? shortfall(found, !!category || !!level || this_synth)
       : `No library patch matches. Try once more with fewer or other words${this_synth ? ', or without this_synth' : ''}, or offer to design one.`;
     return this.success({ results: said, ...(note ? { note } : {}) });
   }

@@ -14,7 +14,7 @@
  */
 import { z } from 'zod';
 import { MAX_QUERY_LENGTH } from '@/lib/app/bank/search';
-import { matchAll, matchSaid, type Matched } from '@/lib/app/catalogue/library-words';
+import { matchAll, matchSaid, takeLevel, type Matched } from '@/lib/app/catalogue/library-words';
 import type { LibraryPatternView } from '@/lib/app/patterns/library';
 import { publicPatternIds } from '@/lib/app/patterns/library-read';
 import { ROLE_LABELS } from '@/lib/app/patterns/library-labels';
@@ -87,10 +87,19 @@ export interface PatternSearchResult {
   results: PatternHit[];
   /** Words of `q` that no pattern left by the other filters has. */
   unmatchedWords: string[];
-  /** What the order went by: how the patch sounds, only its category, or nothing but the request. */
+  /** No pattern has even half of the words: these have the most of them. */
+  partial: boolean;
+  /** A difficulty `q` asked for, as it put it. Patterns have none, so nothing went by it. */
+  difficulty: string | null;
+  /**
+   * What the order went by: how the patch sounds, its category, or nothing but the request. `category` only when a
+   * pattern returned is played on patches of it.
+   */
   ranked: 'sound' | 'category' | 'request';
   /** The patch's category, where it is known. */
   category: PresetCategory | null;
+  /** The detector read the patch and heard nothing. */
+  silent: boolean;
 }
 
 /** How much a word counts by where it is found. */
@@ -199,15 +208,16 @@ export async function searchPatterns(
       (query.bpm === undefined || suitsTempo(v, query.bpm))
   );
   const inspired = inspiredBy
-    ? matchAll(filtered, inspiredBy, (v) => [{ text: v.inspiredBy.label, weight: 1 }])
+    ? matchAll(filtered, inspiredBy, (v) => [{ text: v.inspiredBy.label, weight: 1 }], true)
     : null;
-  const { matches, unmatched } = matchAll(
+  const { asked, rest } = takeLevel(query.q ?? '');
+  const { matches, unmatched, partial } = matchAll(
     inspired
       ? inspired.unmatched.length
         ? []
         : inspired.matches.flatMap((m) => (m.missing.length ? [] : [m.entry]))
       : filtered,
-    query.q,
+    rest,
     (v) => [
       { text: v.name, weight: WEIGHTS.name },
       { text: v.inspiredBy.label, weight: WEIGHTS.inspired },
@@ -270,7 +280,14 @@ export async function searchPatterns(
   return {
     results,
     unmatchedWords: unmatched,
-    ranked: kind ? 'sound' : category ? 'category' : 'request',
+    partial,
+    difficulty: asked?.said ?? null,
+    ranked: kind
+      ? 'sound'
+      : category && results.some((r) => library.categories.get(r.id)?.has(category))
+        ? 'category'
+        : 'request',
     category: category ?? null,
+    silent: !!ctx && !!suits?.features?.silent,
   };
 }

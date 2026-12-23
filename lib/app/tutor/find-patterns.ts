@@ -4,7 +4,7 @@ import { MAX_QUERY_LENGTH } from '@/lib/app/bank/search';
 import type { PatternHit, PatternSearchResult } from '@/lib/app/patterns/search';
 import { PATTERN_ROLES } from '@/lib/app/patterns/library-roles';
 import { MAX_BPM, MIN_BPM } from '@/lib/app/sequencer/pattern';
-import { wordsNotFound } from '@/lib/app/tutor/find-sounds';
+import { shortfall } from '@/lib/app/tutor/find-sounds';
 import { readPage, readPanel } from '@/lib/app/tutor/panel';
 import { BaseCapability } from '@/lib/orchestration/capabilities/base-capability';
 import type {
@@ -102,7 +102,13 @@ export class FindPatternsCapability extends BaseCapability<Args, FindPatternsDat
         : undefined
     );
     const note = found.results.length
-      ? [suits_sound ? rankedBy(found) : '', wordsNotFound(found.unmatchedWords)]
+      ? [
+          suits_sound ? rankedBy(found) : '',
+          shortfall(found, !!role || !!bpm || !!inspired_by),
+          found.difficulty
+            ? `Patterns have no difficulty, so "${found.difficulty}" was left out of the search.`
+            : '',
+        ]
           .filter(Boolean)
           .join(' ')
       : 'No library pattern matches. Try once more with fewer or other words, or offer to write one.';
@@ -111,9 +117,12 @@ export class FindPatternsCapability extends BaseCapability<Args, FindPatternsDat
 }
 
 /** What the order went by, in words the tutor can repeat. */
-function rankedBy({ ranked, category }: PatternSearchResult): string {
+function rankedBy({ ranked, category, silent }: PatternSearchResult): string {
   if (ranked === 'sound') return 'Ranked by how the patch on the panel sounds.';
+  const why = silent
+    ? 'The patch on the panel makes no sound as it is set'
+    : 'The page has not worked out how this patch sounds';
   if (ranked === 'category')
-    return `The page has not worked out how this patch sounds, so these are ranked by its category, ${category}. Say so.`;
-  return 'The page has not worked out how this patch sounds, and its category is not known, so these are not ranked for it. Say so.';
+    return `${why}, so these are ranked by its category, ${category}. Say so.`;
+  return `${why}, and ${category ? `none of these is a pattern for ${category} patches, its category` : 'its category is not known'}, so these are not ranked for it. Say so.`;
 }

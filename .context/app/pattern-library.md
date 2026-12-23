@@ -2004,7 +2004,8 @@ first (`lib/app/patterns/search.ts`). At least one of the first four; `limit` is
 rate limit, and it logs how long the words are, not the words.
 
 - **`q`** is matched in the name, Inspired by, the role and the categories of the patches it is played on, as patch search
-  matches (`lib/app/catalogue/library-words.ts`). `unmatchedWords` lists the words no pattern has.
+  matches (`lib/app/catalogue/library-words.ts`). `unmatchedWords` lists the words no pattern has, and
+  `partial` is true when none has half of them. A word for a difficulty ("easy") is left out: patterns have none.
 - **`bpm`** is a tempo it works at: inside its own range, or within a tenth of its own tempo where it has none.
 - **`inspiredBy`** needs every word in the pattern's Inspired by.
 - Each result is lean, with no notes: `id`, `name`, `role`, `bpm`, `bars`, `inspiredBy` and `reason`. Two patterns of one

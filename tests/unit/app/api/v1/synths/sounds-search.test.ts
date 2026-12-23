@@ -88,8 +88,56 @@ describe('GET /api/v1/synths/sounds/search', () => {
     expect(ids(await search('synth=cat'))).toEqual(['cat/glow']);
   });
 
+  it('takes a word for a difficulty as the patch’s level, wherever it is found', async () => {
+    store.patches = [
+      patchRow('model-d', 'hard-one', { tags: ['bass'], level: 3, blurb: 'Easy to play' }),
+      patchRow('model-d', 'easy-pad'),
+      patchRow('cat', 'easy-one', { tags: ['bass'] }),
+    ];
+    for (const q of ['easy bass to learn from', 'beginner bass']) {
+      const r = await search(`q=${encodeURIComponent(q)}&near=model-d`);
+      expect(ids(r)).toEqual(['cat/easy-one', 'model-d/hard-one']);
+      expect(r.unmatchedWords).toEqual([]);
+      expect(r.results[1].reason).toMatch(/advanced bass · matches bass; not (easy|beginner)$/);
+    }
+    expect(ids(await search('q=something%20simple%20to%20start%20with'))).toEqual([
+      'model-d/easy-pad',
+      'cat/easy-one',
+    ]);
+    // An explicit level has settled it.
+    const r = await search('q=easy%20bass&level=3');
+    expect(ids(r)).toEqual(['model-d/hard-one']);
+    expect(r.results[0].reason).toBe('advanced bass · matches bass');
+  });
+
+  it('says it is partial where there is none of the difficulty asked for', async () => {
+    const r = await search('q=easy&synth=d-mini');
+    expect(r.partial).toBe(true);
+    expect(r.results[0].reason).toBe('intermediate pad · not easy');
+  });
+
+  it('puts a patch of the category asked for before one that only mentions it', async () => {
+    store.patches = [
+      patchRow('model-d', 'strings', { tags: ['strings'], blurb: 'Funky, over a bass' }),
+      patchRow('cat', 'real', { tags: ['bass'], blurb: 'Funky' }),
+    ];
+    expect(ids(await search('q=funky%20bass&near=model-d'))).toEqual([
+      'cat/real',
+      'model-d/strings',
+    ]);
+    store.patches = [
+      patchRow('model-d', 'thud', { tags: ['bass'], blurb: 'Like a drum' }),
+      patchRow('cat', 'tom', { tags: ['perc'], blurb: 'A drum' }),
+    ];
+    expect(ids(await search('q=drum&near=model-d'))).toEqual(['cat/tom', 'model-d/thud']);
+  });
+
   it('says nothing was found, and which words the library does not have', async () => {
-    expect(await search('q=xyzzy')).toEqual({ results: [], unmatchedWords: ['xyzzy'] });
+    expect(await search('q=xyzzy')).toEqual({
+      results: [],
+      unmatchedWords: ['xyzzy'],
+      partial: false,
+    });
   });
 
   it('returns six unless asked for another number', async () => {
@@ -136,7 +184,11 @@ describe('GET /api/v1/synths/sounds/search', () => {
     it('never returns a Coming Soon synth’s, nor a patch not ticked, to a guest in try-me', async () => {
       vi.mocked(getCatalogueScope).mockResolvedValue(GUEST_PREVIEW);
       expect(ids(await search('category=pad'))).toContain('cat/glow');
-      expect(await search('q=zanzibar')).toEqual({ results: [], unmatchedWords: ['zanzibar'] });
+      expect(await search('q=zanzibar')).toEqual({
+        results: [],
+        unmatchedWords: ['zanzibar'],
+        partial: false,
+      });
       catIs({ tryMe: 'COMING_SOON' });
       expect(ids(await search('category=pad'))).not.toContain('cat/glow');
       expect((await search('q=garson')).unmatchedWords).toEqual(['garson']);
@@ -147,7 +199,7 @@ describe('GET /api/v1/synths/sounds/search', () => {
   it('answers for a hidden, a Coming Soon and an unknown synth alike', async () => {
     vi.mocked(getCatalogueScope).mockResolvedValue(GUEST_PREVIEW);
     const none = await search('synth=no-such-synth');
-    expect(none).toEqual({ results: [], unmatchedWords: [] });
+    expect(none).toEqual({ results: [], unmatchedWords: [], partial: false });
     store.synths = store.synths.map((s) => (s.id === 'cat' ? { ...s, tryMe: 'COMING_SOON' } : s));
     expect(await search('synth=cat')).toEqual(none);
     store.synths = store.synths.map((s) => (s.id === 'cat' ? { ...s, listed: false } : s));

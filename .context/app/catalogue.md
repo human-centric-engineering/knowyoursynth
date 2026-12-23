@@ -197,7 +197,9 @@ All three are public, inherit the section rate limit, and carry an ETag.
   asks for, best first, each with why (`lib/app/catalogue/search.ts`, t-440). At least one of the first four. `near` is the
   synth looked from: between equal matches its patches come first, then its family's. `limit` is 6, at most 20. Public,
   with the section rate limit and no ETag. It reads the viewer's scope afresh each time, and `unmatchedWords` lists the
-  words of `q` that no patch they are served has. The tutor's `find_sounds` uses the same search
+  words of `q` that no patch they are served has.
+  `partial` is true when no patch has half of what was asked for. A word for a difficulty in `q` ("easy bass") is matched
+  to the patch's level. The tutor's `find_sounds` uses the same search
   ([`tutor.md`](./tutor.md#the-library)).
 
 **One read layer, two doors.** Those three routes are thin wrappers over `lib/app/catalogue/read.ts`.

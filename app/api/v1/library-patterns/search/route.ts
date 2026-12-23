@@ -22,7 +22,7 @@ import { PatternSearchQuerySchema, searchPatterns } from '@/lib/app/patterns/sea
 export async function GET(request: NextRequest): Promise<Response> {
   try {
     const query = validateQueryParams(request.nextUrl.searchParams, PatternSearchQuerySchema);
-    const { results, unmatchedWords } = await searchPatterns(query);
+    const { results, unmatchedWords, partial } = await searchPatterns(query);
     const log = await getRouteLogger(request);
     // The words are a visitor's text, so their length is logged, not the words.
     log.info('Library patterns searched', {
@@ -31,7 +31,7 @@ export async function GET(request: NextRequest): Promise<Response> {
       queryLength: query.q?.length,
       count: results.length,
     });
-    return successResponse({ results, unmatchedWords });
+    return successResponse({ results, unmatchedWords, partial });
   } catch (error) {
     return handleAPIError(error);
   }

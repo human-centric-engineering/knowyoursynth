@@ -2,7 +2,7 @@
  * Unit Tests: what the library's two searches mean by a match (`f-tutor-guide` t-440).
  */
 import { describe, expect, it } from 'vitest';
-import { matchAll, matchSaid, requestWords } from '@/lib/app/catalogue/library-words';
+import { matchAll, matchSaid, requestWords, takeLevel } from '@/lib/app/catalogue/library-words';
 
 const find = (texts: string[], q: string) => matchAll(texts, q, (text) => [{ text, weight: 1 }]);
 const found = (texts: string[], q: string) => find(texts, q).matches.map((m) => m.entry);
@@ -59,7 +59,69 @@ describe('matchAll', () => {
     expect(matches[0].score).toBe(3);
   });
 
+  it('finds another form of a word, below the word itself, and not a word that only starts the same', () => {
+    expect(found(['Bassoon Reed Line', 'Bass line'], 'bass line')).toEqual([
+      'Bassoon Reed Line',
+      'Bass line',
+    ]);
+    const { matches } = find(['Bassoon Reed Line', 'Bass line'], 'bass line');
+    expect(matches.map(matchSaid)).toEqual(['matches line; not bass', 'matches bass, line']);
+    expect(found(['Leading'], 'lead')).toEqual([]);
+    const [other, itself] = find(['noisy', 'noise'], 'noise').matches;
+    expect(other.score).toBeLessThan(itself.score);
+  });
+
+  it('folds basses and brasses, and reads a decade however it is written', () => {
+    expect(found(['bass', 'brass'], 'basses')).toEqual(['bass']);
+    expect(found(['bass', 'brass'], 'brasses')).toEqual(['brass']);
+    for (const q of ['80s', '1980s', 'eighties', "80's"])
+      expect(found(['1980s pop', 'the 80s', '1970s'], q)).toEqual(['1980s pop', 'the 80s']);
+  });
+
+  it('gives what has the most of the words where nothing has half, and says it is partial', () => {
+    const all = find(
+      ['pad', 'spooky lead', 'halloween', 'forest', 'glass pad forest'],
+      'spooky halloween pad forest rain'
+    );
+    expect(all.partial).toBe(false);
+    const none = find(['pad', 'spooky', 'halloween', 'bell'], 'spooky halloween pad');
+    expect(none.partial).toBe(true);
+    expect(none.matches.map((m) => m.entry)).toEqual(['pad', 'spooky', 'halloween']);
+    expect(find(['pad'], 'xyzzy')).toMatchObject({ matches: [], partial: false });
+  });
+
+  it('takes a request that says nothing of the sound as one for anything, but not a name', () => {
+    expect(found(['a', 'b'], 'something to play')).toEqual(['a', 'b']);
+    expect(
+      matchAll(['Best Coast', 'Yes'], 'the best', (t) => [{ text: t, weight: 1 }], true).matches
+    ).toHaveLength(1);
+  });
+
   it('gives everything back with no words', () => {
     expect(matchAll(['a', 'b'], undefined, () => []).matches).toHaveLength(2);
   });
+});
+
+describe('takeLevel', () => {
+  it.each([
+    ['easy bass to learn from', [1], 'easy', 'bass to learn from'],
+    ['a beginner bass', [1], 'beginner', 'a bass'],
+    ['Intermediate drone', [2], 'intermediate', 'drone'],
+    ['hard lead', [3], 'hard', 'lead'],
+    ['good first patch', [1], 'first', 'good patch'],
+    ['a not too hard bass', [1, 2], 'not hard', 'a not too bass'],
+    ['easy or intermediate pad', [1, 2], 'easy or intermediate', 'or pad'],
+  ])('reads "%s"', (q, levels, said, rest) => {
+    const { asked, rest: left } = takeLevel(q);
+    expect([...(asked?.levels ?? [])].sort()).toEqual(levels);
+    expect(asked?.said).toBe(said);
+    expect(left).toBe(rest);
+  });
+
+  it.each(['hard sync lead', 'Simple Minds pad', 'warm constructor'])(
+    'leaves "%s" as it is',
+    (q) => {
+      expect(takeLevel(q)).toEqual({ asked: null, rest: q.toLowerCase() });
+    }
+  );
 });

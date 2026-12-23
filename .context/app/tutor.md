@@ -384,13 +384,20 @@ or learn from. The public endpoints run the same searches: `GET /api/v1/synths/s
 ([`pattern-library.md`](./pattern-library.md#search)). What the learner sees is in [Library results](#library-results).
 
 - **What counts as a match** is `lib/app/catalogue/library-words.ts`, for both. An entry needs at least half of the
-  words the library has at all, and says which it matched. A word nothing has is set aside and named in `note`.
-- **Patches: the best match first, then the nearest synth.** Between patches that miss as many of the words, this synth's
-  come first, then its family's, then the rest. So a "Vangelis brass" on another synth comes before this synth's brass that has
+  words the library has at all, and says which it matched. A word nothing has is set aside and named in `note`. Where
+  nothing has half, what has the most is returned, and `note` calls it partial. A word finds its other forms ("noise",
+  "noisy") at half the weight, never a word that only starts the same ("bass", "bassoon"). Words that say only that something
+  is wanted ("something to learn from") are left out.
+- **A word for a difficulty is a patch's level**: easy, simple, first or beginner is 1, intermediate 2, hard or advanced 3,
+  and "not too hard" is 1 or 2. It ranks rather than filters, so a harder patch can follow, saying "not easy". The `level`
+  argument filters, and wins over a word. "Hard sync" and "Simple Minds" are left as they are. Patterns have no difficulty,
+  so the word is left out of their search and `note` says so.
+- **Patches: the best match first, then the nearest synth.** Between patches that miss as many of the words, those of the
+  difficulty and the category asked for come first, then this synth's, then its family's, then the rest. So a "Vangelis brass" on another synth comes before this synth's brass that has
   nothing of Vangelis. Rejected: this synth always first, which buried the only real match.
 - **Patterns for the sound** (`suits_sound`) use the ranking the pattern pickers use, on the reading the page sent
-  (`page.reading`). With none, they go by the patch's category; with neither, by the request alone. `note` says which, and
-  the instructions have the tutor say so.
+  (`page.reading`). With none, they go by the patch's category; with neither, or when no pattern found is in that category, by the request
+  alone. `note` says which, and whether the patch makes no sound or has not been read yet, and the instructions have the tutor say so.
 - **Scope.** Patches are those a signed-in learner is served: every listed synth. A call with nobody gets what a guest
   in try-me may play. A hidden synth's patches never appear, nor do the words only they have. Patterns are the public
   ones, which try-me does not limit. Nobody's own or published patches or patterns are searched.
@@ -403,7 +410,7 @@ Measured against the dev database on 2026-12-23 (6,373 patches, 7,228 patterns),
 
 | Tool            | Time, median | 95th   | Slowest                         | Result, median | Largest |
 | --------------- | ------------ | ------ | ------------------------------- | -------------- | ------- |
-| `find_sounds`   | 118 ms       | 133 ms | 164 ms                          | 1,803 chars    | 2,040   |
+| `find_sounds`   | 120 ms       | 138 ms | 179 ms                          | 1,803 chars    | 2,040   |
 | `find_patterns` | 17 ms        | 24 ms  | 464 ms (reading the library in) | 1,176 chars    | 1,256   |
 
 ## Patterns
@@ -869,7 +876,9 @@ button. The last search's come first, each result once, at most twelve patches a
 - **A pattern is read by its id** (`GET /api/v1/library-patterns/:id`), checked, and put in as the sequencer's picker does.
   Its Undo is the sequencer's. From `lg` up the module opens to show it. If the learner puts on another patch or
   changes the pattern while it is being read, it is dropped.
-- **Undo is offered while the page still holds what the card loaded.** After that the card offers Load again.
+- **Undo is offered while the page still holds what the card loaded.** After that the card offers Load again. Only the last
+  patch loaded has an Undo, and it is gone for good once another patch is on the panel: putting the same patch back does
+  not revive it, as it would restore the panel from before both.
 - **A conversation carried on does not bring the cards back.** They are what the library held, and who could open it, on
   that day. The answer says so instead: the conversation read marks it `library: true`. It is not labelled as the
   tutor's own knowledge, live or carried on.

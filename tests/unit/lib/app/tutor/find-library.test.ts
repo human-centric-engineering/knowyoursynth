@@ -59,6 +59,18 @@ describe('find_sounds', () => {
     );
   });
 
+  it('says when the matches are only partial, and claims no more than was searched', async () => {
+    store.patches = ['spooky', 'halloween', 'glassy'].map((name) =>
+      patchRow('model-d', name, { name, tags: ['fx'] })
+    );
+    expect((await findSounds({ query: 'spooky halloween glassy' })).data?.note).toMatch(
+      /^These are only partial matches/
+    );
+    expect((await findSounds({ query: 'spooky vangelis', category: 'fx' })).data?.note).toBe(
+      'Nothing of the kind searched mentions vangelis.'
+    );
+  });
+
   it('keeps to this synth when asked', async () => {
     const { data } = await findSounds({ this_synth: true });
     expect(data?.results.map((r) => r.synthId)).toEqual(['model-d', 'model-d']);
@@ -122,6 +134,25 @@ describe('find_patterns', () => {
     const { data } = await findPatterns({ suits_sound: true }, panelContext(modelD, { page }));
     expect(data?.note).toMatch(/ranked by its category, bass/);
     expect(data?.results).toHaveLength(6);
+  });
+
+  it('says a silent patch makes no sound, and names no category that nothing is in', async () => {
+    store.patches.push(patchRow('model-d', 'fanfare', { tags: ['brass'] }));
+    const { features } = testReading();
+    const page = testPage({
+      patch: { from: 'library', id: 'fanfare' },
+      reading: { features: { ...features, silent: true }, asCame: true },
+    });
+    const { data } = await findPatterns({ suits_sound: true }, panelContext(modelD, { page }));
+    expect(data?.note).toBe(
+      'The patch on the panel makes no sound as it is set, and none of these is a pattern for brass patches, its category, so these are not ranked for it. Say so.'
+    );
+  });
+
+  it('says a difficulty was left out, as patterns have none', async () => {
+    expect((await findPatterns({ query: 'easy bass' })).data?.note).toBe(
+      'Patterns have no difficulty, so "easy" was left out of the search.'
+    );
   });
 
   it('says it is not ranked where neither is known', async () => {

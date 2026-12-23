@@ -13,7 +13,7 @@
 import { z } from 'zod';
 import type { Prisma } from '@prisma/client';
 import { prisma } from '@/lib/db/client';
-import { MAX_QUERY_LENGTH } from '@/lib/app/bank/search';
+import { MAX_QUERY_LENGTH, tokens } from '@/lib/app/bank/search';
 import {
   playable,
   playableSynthWhere,
@@ -24,7 +24,7 @@ import {
   type CatalogueScope,
 } from '@/lib/app/catalogue/scope';
 import { getFamilyOf } from '@/lib/app/families/read';
-import { matchAll, matchSaid } from '@/lib/app/catalogue/library-words';
+import { matchAll, matchSaid, requestWords, takeLevel } from '@/lib/app/catalogue/library-words';
 import { SynthIdSchema } from '@/lib/app/sounds/data';
 import { PRESET_CATEGORIES } from '@/lib/app/synths/contract';
 import { getSynthDef } from '@/lib/app/synths/defs';
@@ -69,6 +69,8 @@ export interface SoundSearchResult {
   results: SoundHit[];
   /** Words of `q` that no patch the viewer is served has. */
   unmatchedWords: string[];
+  /** No patch has even half of what was asked for: these have the most of it. */
+  partial: boolean;
 }
 
 const LEVELS: Record<number, string> = { 1: 'beginner', 2: 'intermediate', 3: 'advanced' };
@@ -78,6 +80,13 @@ const PLACE_SAID = ['on this synth', 'from the same family', 'on another synth']
 
 /** How much a word counts by where it is found: what the patch is called and is, who it is after, what is said of it. */
 const WEIGHTS = { name: 3, tags: 3, inspired: 2, blurb: 1, synth: 1 } as const;
+
+/** The categories by the words for each. Not wind: asked for, it is as often the weather as an instrument. */
+const CATEGORY_WORDS = new Map<string, string>([
+  ...PRESET_CATEGORIES.filter((c) => c !== 'wind').map((c) => [tokens(c).join(' '), c] as const),
+  ['drum', 'perc'],
+  ['percussion', 'perc'],
+]);
 
 /** Which synths come before the rest: the one looked from, then its family as the viewer is served it. */
 async function placesFrom(
@@ -140,7 +149,10 @@ export async function searchSounds(
       // The category is the first tag; the others only describe it.
       (!query.category || r.tags[0] === query.category)
   );
-  const { matches, unmatched } = matchAll(served, query.q, (r) => [
+  // A word for a difficulty is a patch's level, not its text. An explicit `level` has already settled it.
+  const { asked, rest } = takeLevel(query.q ?? '');
+  const level = query.level ? null : asked;
+  const { matches, unmatched, partial } = matchAll(served, rest, (r) => [
     { text: r.name, weight: WEIGHTS.name },
     { text: r.tags.join(' '), weight: WEIGHTS.tags },
     { text: `${r.ref} ${r.artist}`, weight: WEIGHTS.inspired },
@@ -149,10 +161,34 @@ export async function searchSounds(
   ]);
   const place = (synthId: string) =>
     synthId === places.own ? 0 : places.family.has(synthId) ? 1 : 2;
-  const results = matches
-    .map((m) => ({ ...m, place: place(m.entry.synthId) }))
-    // The best match first, then the nearest synth; `sort` keeps the library's order between equals.
-    .sort((a, b) => a.missing.length - b.missing.length || a.place - b.place || b.score - a.score)
+  // "funky bass" is for a bass before a string part that has one mentioned with it.
+  const kinds = new Set(
+    requestWords(rest).flatMap((w) => CATEGORY_WORDS.get(w.keys.join(' ')) ?? [])
+  );
+  const rated = matches.map((m) => {
+    const at = {
+      place: place(m.entry.synthId),
+      offLevel: 0,
+      offKind: kinds.size && !kinds.has(m.entry.tags[0]) ? 1 : 0,
+    };
+    if (!level) return { ...m, ...at };
+    return level.levels.has(m.entry.level)
+      ? { ...m, ...at, matched: [level.said, ...m.matched] }
+      : { ...m, ...at, offLevel: 1, missing: [level.said, ...m.missing] };
+  });
+  // Asked for a difficulty and nothing else, only that will do, where there is any.
+  const onLevel = rated.filter((m) => !m.offLevel);
+  const wanted = level && onLevel.length && !rated[0].matched.length ? onLevel : rated;
+  const results = wanted
+    // The best match first, then the difficulty and the category, then the nearest synth; `sort` keeps the library's order between equals.
+    .sort(
+      (a, b) =>
+        a.missing.length - b.missing.length ||
+        a.offLevel - b.offLevel ||
+        a.offKind - b.offKind ||
+        a.place - b.place ||
+        b.score - a.score
+    )
     .slice(0, query.limit)
     .map((m): SoundHit => {
       const r = m.entry;
@@ -174,5 +210,9 @@ export async function searchSounds(
           .join(' · '),
       };
     });
-  return { results, unmatchedWords: unmatched };
+  return {
+    results,
+    unmatchedWords: unmatched,
+    partial: partial || (rated.length > 0 && rated.every((m) => m.offLevel && !m.matched.length)),
+  };
 }

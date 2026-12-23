@@ -106,7 +106,11 @@ describe('GET /api/v1/library-patterns/search', () => {
   });
 
   it('says nothing was found, and which words the library does not have', async () => {
-    expect(await search('q=xyzzy')).toEqual({ results: [], unmatchedWords: ['xyzzy'] });
+    expect(await search('q=xyzzy')).toEqual({
+      results: [],
+      unmatchedWords: ['xyzzy'],
+      partial: false,
+    });
   });
 
   it('leaves out one that stopped being public since the library was kept', async () => {
@@ -155,6 +159,35 @@ describe('searchPatterns, for a sound', () => {
     expect(r).toMatchObject({ ranked: 'category', category: 'bass' });
     expect(names(r)).toEqual(['Acid Row', 'Dub Pressure', 'Acid Lead']);
     expect(r.results[0].reason).toBe('on bass patches');
+  });
+
+  it('says a silent patch is silent, not that it was never read', async () => {
+    const silent = { ...FEATURES, silent: true };
+    const r = await searchPatterns({ limit: 6 }, { ...sound, features: silent });
+    expect(r).toMatchObject({ silent: true, ranked: 'category', category: 'bass' });
+    expect((await searchPatterns({ limit: 6 }, sound)).silent).toBe(false);
+  });
+
+  it('does not say it went by the category when no pattern returned is in it', async () => {
+    store.patches = [patchRow('model-d', 'thump', { tags: ['brass'] })];
+    const r = await searchPatterns({ limit: 6 }, sound);
+    expect(r.results.length).toBeGreaterThan(0);
+    expect(r).toMatchObject({ ranked: 'request', category: 'brass' });
+  });
+
+  it('does not find a bassoon for a bass, nor look for a difficulty, which patterns do not have', async () => {
+    store.patterns.push(
+      patternRow('patreed0000000000000004', 'Bassoon Reed Line', 'lead_line', {
+        inspiredBy: 'Funky',
+      })
+    );
+    store.playedOn.patreed0000000000000004 = 'wind';
+    const r = await searchPatterns({ q: 'easy bass line', limit: 6 });
+    expect(r.difficulty).toBe('easy');
+    expect(names(r).slice(0, 2).sort()).toEqual(['Acid Row', 'Dub Pressure']);
+    expect(r.results.find((x) => x.name === 'Bassoon Reed Line')?.reason).toBe(
+      'lead line · matches line; not bass'
+    );
   });
 
   it('goes by the request alone where neither is known, as for a sound that is not there', async () => {

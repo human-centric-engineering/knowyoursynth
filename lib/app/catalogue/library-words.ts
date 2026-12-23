@@ -5,15 +5,80 @@
  * A request is not a filter: "warm evolving pad" should still find a warm pad that nobody called evolving. So an entry
  * is kept when it has at least half of the words the library has at all, the ones missing fewest come first, and each
  * says which words it matched. A word nothing in the library has is set aside and reported, so one odd word does not
- * empty the list. The page's own search box, which narrows as it is typed in, keeps to every word.
+ * empty the list. Where nothing has half, what has the most is given, as a partial match. The page's own search box, which narrows as it is typed in, keeps to every word.
  */
 import { tokens } from '@/lib/app/bank/search';
 
-/** Words that say only that a patch or a pattern is wanted. */
-const FILLER = new Set(['patch', 'preset', 'sound', 'synth', 'pattern', 'something', 'like']);
+/** Words that say only that something is wanted, or what for, and nothing of what it is like. */
+const FILLER = new Set(
+  (
+    'patch preset sound synth pattern something anything thing stuff like learn learning lesson teach practice practise ' +
+    'start starting begin play playing try trying use make find get give show recommend suggest help want need look ' +
+    'looking would could should might please friendly me my us some any one good great nice best decent really very quite bit too so just ' +
+    "not nothing no less but if than more most how here i'd i'm i'll i've let's don't isn't doesn't can't"
+  ).split(' ')
+);
 
-/** Words people run together that the library writes apart. */
-const APART: Record<string, string> = { bassline: 'bass line', basslines: 'bass line' };
+/** Words written another way than the library's: run together, or a plural `tokens` does not fold. */
+const APART: Record<string, string> = {
+  bassline: 'bass line',
+  basslines: 'bass line',
+  basses: 'bass',
+  brasses: 'brass',
+  fifties: '50s',
+  sixties: '60s',
+  seventies: '70s',
+  eighties: '80s',
+  nineties: '90s',
+};
+
+/** The words of a text as they are typed, without the marks around them. */
+const typed = (q: string): string[] =>
+  q
+    .toLowerCase()
+    .replace(/’/g, "'")
+    .replace(/\bcan (?=(?:you|i|we)\b)/g, ' ')
+    .split(/\s+/)
+    .map((raw) => raw.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''))
+    .filter(Boolean);
+
+/** Words that ask for a difficulty, by the patch level they mean: 1 beginner, 2 intermediate, 3 advanced. */
+const LEVEL_WORDS: Record<string, number> = Object.fromEntries(
+  [
+    'easy easier easiest simple simpler simplest basic basics beginner beginners novice starter first',
+    'intermediate',
+    'advanced hard harder hardest difficult challenging expert',
+  ].flatMap((words, i) => words.split(' ').map((w) => [w, i + 1]))
+);
+/** Where such a word names a sound, a style or a band instead. */
+const NOT_LEVEL = /\b(?:hard(?= (?:sync|techno|house|trance|rock|dance|bop))|simple(?= minds\b))/;
+/** What turns one round: "not too hard". */
+const NOT = new Set(['not', 'nothing', 'no', 'less', "isn't", "don't"]);
+
+/** The difficulty a request asks for: the levels that are it, and how it was put. */
+export interface LevelAsked {
+  levels: ReadonlySet<number>;
+  said: string;
+}
+
+/** A request's difficulty, taken out of it. Only patches have one, so a word for it is never looked for in their text. */
+export function takeLevel(q: string): { asked: LevelAsked | null; rest: string } {
+  const words = typed(q);
+  const levels = new Set<number>();
+  const said: string[] = [];
+  const rest = words.filter((word, i) => {
+    const level = Object.hasOwn(LEVEL_WORDS, word) ? LEVEL_WORDS[word] : 0;
+    if (!level || NOT_LEVEL.test(`${word} ${words[i + 1] ?? ''}`)) return true;
+    const not = words.slice(Math.max(0, i - 2), i).some((w) => NOT.has(w));
+    for (const l of [1, 2, 3]) if ((l === level) !== not) levels.add(l);
+    said.push(not ? `not ${word}` : word);
+    return false;
+  });
+  return {
+    asked: said.length ? { levels, said: [...new Set(said)].join(' or ') } : null,
+    rest: rest.join(' '),
+  };
+}
 
 /** One word of a request: as it was written, and the pieces every one of which has to be found ("TB-303": tb, 303). */
 export interface RequestWord {
@@ -21,18 +86,27 @@ export interface RequestWord {
   keys: string[];
 }
 
-/** The words of a request, each once. One of only filler or stop words ("The Who") is looked for as it is written. */
-export function requestWords(q: string): RequestWord[] {
+/**
+ * The words of a request, each once. One of only stop words ("The Who") is looked for as it is written; one of only
+ * filler ("something to play") has none, and so asks for anything. `named`: a name rather than a request, so no word of
+ * it is filler ("Best Coast").
+ */
+export function requestWords(q: string, named = false): RequestWord[] {
   const words = new Map<string, RequestWord>();
-  for (const raw of q.toLowerCase().split(/\s+/)) {
-    const word = raw.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
-    const keys = tokens(APART[word] ?? word);
-    if (!keys.length || keys.every((k) => FILLER.has(k))) continue;
+  let filler = false;
+  for (const word of typed(q)) {
+    const decade = /^(?:19)?([5-9]0)'?s$/.exec(word);
+    const keys = decade ? [`${decade[1]}s`] : tokens(APART[word] ?? word);
+    if (!named && (FILLER.has(word) || (keys.length && keys.every((k) => FILLER.has(k))))) {
+      filler = true;
+      continue;
+    }
+    if (!keys.length) continue;
     const id = keys.join(' ');
     if (!words.has(id)) words.set(id, { word, keys });
   }
   const whole = q.trim().toLowerCase();
-  return words.size || !whole ? [...words.values()] : [{ word: whole, keys: [] }];
+  return words.size || !whole || filler ? [...words.values()] : [{ word: whole, keys: [] }];
 }
 
 /** A text of an entry, and how much a word found in it counts. */
@@ -48,15 +122,26 @@ export interface WordMatch {
   score: number;
 }
 
-/** From this many letters a word also finds longer ones that start with it: "warm" finds "warmth". */
-const PREFIX_FROM = 4;
+/** From this many letters a word also finds its other forms: "warm" finds "warmth", "noise" finds "noisy". */
+const FORMS_FROM = 4;
+const ENDINGS = new Set('y ey ed d ing er r est th ness s es ly ish ue lic'.split(' '));
+const ENDINGS_FOR_E = new Set(['y', 'ing']);
+/** Words whose longer forms are other words: "leading", "winding", "liner". */
+const WHOLE_ONLY = new Set(['lead', 'wind', 'line']);
 
-const has = (found: ReadonlySet<string>, key: string): boolean => {
-  if (found.has(key)) return true;
-  if (key.length < PREFIX_FROM) return false;
-  for (const t of found) if (t.startsWith(key)) return true;
-  return false;
-};
+/** How well a text has a word: 1 as it is, a half in another form, 0 not at all. "bass" is not in "bassoon". */
+function has(found: ReadonlySet<string>, key: string): number {
+  if (found.has(key) || (/^\d0s$/.test(key) && found.has(`19${key}`))) return 1;
+  if (key.length < FORMS_FROM || WHOLE_ONLY.has(key)) return 0;
+  const stem = key.endsWith('e') ? key.slice(0, -1) : null;
+  for (const t of found)
+    if (
+      (t.startsWith(key) && ENDINGS.has(t.slice(key.length))) ||
+      (stem && t.startsWith(stem) && ENDINGS_FOR_E.has(t.slice(stem.length)))
+    )
+      return 0.5;
+  return 0;
+}
 
 function matchEntry(words: readonly RequestWord[], fields: readonly EntryField[]): WordMatch {
   const read = fields.map((f) => ({
@@ -67,12 +152,13 @@ function matchEntry(words: readonly RequestWord[], fields: readonly EntryField[]
   const out: WordMatch = { matched: [], missing: [], score: 0 };
   for (const { word, keys } of words) {
     let best = 0;
-    for (const f of read)
-      if (
-        f.weight > best &&
-        (keys.length ? keys.every((k) => has(f.found, k)) : f.lower.includes(word))
-      )
-        best = f.weight;
+    for (const f of read) {
+      if (f.weight <= best) continue;
+      const well = keys.length
+        ? Math.min(...keys.map((k) => has(f.found, k)))
+        : Number(f.lower.includes(word));
+      best = Math.max(best, f.weight * well);
+    }
     if (best) out.matched.push(word);
     else out.missing.push(word);
     out.score += best;
@@ -84,28 +170,41 @@ export interface Matched<T> extends WordMatch {
   entry: T;
 }
 
-/** The entries that match, in the order given, and the words of the request that none of the entries has. */
+/**
+ * The entries that match, in the order given, and the words of the request that none of the entries has. Where none has
+ * half of the words, those that have the most, and `partial` says so.
+ */
 export function matchAll<T>(
   entries: readonly T[],
   q: string | undefined,
-  fieldsOf: (entry: T) => EntryField[]
-): { matches: Matched<T>[]; unmatched: string[] } {
-  const words = q ? requestWords(q) : [];
+  fieldsOf: (entry: T) => EntryField[],
+  named = false
+): { matches: Matched<T>[]; unmatched: string[]; partial: boolean } {
+  const words = q ? requestWords(q, named) : [];
   if (!words.length)
     return {
       matches: entries.map((entry) => ({ entry, matched: [], missing: [], score: 0 })),
       unmatched: [],
+      partial: false,
     };
   const all = entries.map((entry) => ({ entry, ...matchEntry(words, fieldsOf(entry)) }));
   const known = new Set(all.flatMap((m) => m.matched));
+  const most = all.reduce((n, m) => Math.max(n, m.matched.length), 0);
+  const enough = Math.min(most, Math.ceil(known.size / 2));
   return {
-    matches: all.filter((m) => m.matched.length > 0 && m.matched.length * 2 >= known.size),
+    matches: all.filter((m) => m.matched.length > 0 && m.matched.length >= enough),
     unmatched: words.filter((w) => !known.has(w.word)).map((w) => w.word),
+    partial: most > 0 && most * 2 < known.size,
   };
 }
 
-/** The end of a reason: "matches warm, pad; not evolving". Empty with no words. */
+/** The end of a reason: "matches warm, pad; not evolving". Empty with nothing asked for. */
 export function matchSaid({ matched, missing }: Pick<WordMatch, 'matched' | 'missing'>): string {
-  if (!matched.length) return '';
-  return `matches ${matched.join(', ')}${missing.length ? `; not ${missing.join(', ')}` : ''}`;
+  return [
+    matched.length ? `matches ${matched.join(', ')}` : '',
+    // "not not hard" for a request put the other way round would say nothing.
+    missing.length ? `not ${missing.join(', ').replace(/^not /, 'as asked: ')}` : '',
+  ]
+    .filter(Boolean)
+    .join('; ');
 }
