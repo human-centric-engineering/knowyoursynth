@@ -580,7 +580,7 @@ describe('waveStory — pitch (further branches)', () => {
     const text = story.stages.find((s) => s.id === 'pitch')?.text ?? '';
 
     expect(text).toContain('Oscillator 1 and oscillator 2 ignore the keyboard');
-    expect(text).toContain('those parts stays put');
+    expect(text).toContain('those parts stay put');
   });
 
   it('reports a single-octave spread as "an octave", not "two octaves"', () => {
@@ -1059,6 +1059,7 @@ describe('waveStory: says only what is heard (t-439)', () => {
     const levels = { 'osc1.sine': 8, 'osc2.tri': 8, 'osc1.freq': 5 };
     const apart = alone('ems-vcs3', 'pitch', { ...levels, 'osc2.freq': 6 }, out);
     expect(apart).toContain('ignore the keyboard');
+    expect(apart).toContain('so those parts stay put');
     expect(apart).not.toContain('same pitch');
     expect(alone('ems-vcs3', 'pitch', { ...levels, 'osc2.freq': 5 }, out)).toContain('same pitch');
     // one on the keys and one off them have no fixed gap between them
@@ -1067,6 +1068,7 @@ describe('waveStory: says only what is heard (t-439)', () => {
       ['r.in1', 'c.osc1'],
     ]);
     expect(mixed).toContain('scillator 2 ignores the keyboard');
+    expect(mixed).toContain('that part of the trace stays put');
     expect(mixed).not.toMatch(/same pitch|span/);
   });
 
@@ -1169,6 +1171,58 @@ describe('waveStory: says only what is heard (t-439)', () => {
     expect(at(10, [['j.slope_out', 'j.balance_cv']]).shape).toContain('FUND');
   });
 
+  it('calls the 0-COAST’s low-pass gate by its name, and never a filter', () => {
+    const text = (over: ControlValues, cables: [string, string][] = []) => {
+      const stages = ['shape', 'pitch', 'mix', 'filter', 'amp', 'move'];
+      return stages.map((stage) => alone('0-coast', stage, over, cables)).join(' ');
+    };
+    const one = text({ 'balance.amount': 10 });
+    expect(one).toContain('once DYNAMICS has had it');
+    expect(one).toContain('reaches DYNAMICS');
+    expect(one).toContain('CONTOUR makes the sound louder and brighter together.');
+    expect(one).toContain('Loudness and brightness are being moved');
+    expect(one).not.toMatch(/filter|amplifier/);
+    // a cable at DYNAMICS CV takes CONTOUR's place
+    expect(text({}, [['j.slope_out', 'j.dynamics_cv']])).not.toContain('CONTOUR');
+  });
+
+  it('says a synced oscillator is cut off only away from its master’s pitch', () => {
+    expect(says('0-coast', 'pitch', { 'balance.amount': 5 })).toBe(
+      'Every oscillator is on the same pitch, so their shapes line up and add into one steady wave. The overtones are made from the same oscillator as the triangle, so they always share its pitch.'
+    );
+    const synced = (semi: number) => {
+      const def = withExtra((p) => ({
+        ...p,
+        osc: p.osc.map((o, i) => ({ ...o, level: 0.5, semi: i && semi, syncTo: i ? 0 : -1 })),
+      }));
+      return waveStory(def, def.init, [], 0).stages.find((s) => s.id === 'pitch')?.text;
+    };
+    expect(synced(7)).toContain('hard-synced');
+    expect(synced(0)).not.toContain('hard-synced');
+  });
+
+  it('gives no level above 100%', () => {
+    const def = withExtra((p) => ({ ...p, osc: p.osc.map((o) => ({ ...o, level: 1.6 })) }));
+    const mix = waveStory(def, def.init, [], 0).stages.find((s) => s.id === 'mix')?.text;
+    expect(mix).toContain('at 100%');
+    expect(mix).not.toContain('160%');
+  });
+
+  it('does not say noise is all there is while the filter rings as well', () => {
+    const at = (res: number) => {
+      const def = withExtra((p) => ({
+        ...p,
+        ext: { level: 0 },
+        filter: { ...p.filter, res },
+      }));
+      return waveStory(def, { ...def.init, 'mix.osc1': 0, 'mix.noise': 5 }, [], 0).stages.find(
+        (s) => s.id === 'shape'
+      )?.text;
+    };
+    expect(at(0.9)).toContain('is what you hear');
+    expect(at(1)).not.toContain('is what you hear');
+  });
+
   it('says a synth in POLY gives each key one oscillator, not the sum of them', () => {
     const poly = (stage: string) => says('poly-d', stage, { 'voice.mode': 'poly' });
     const mono = (stage: string) => says('poly-d', stage, { 'voice.mode': 'mono' });
@@ -1199,6 +1253,8 @@ describe('waveStory: says only what is heard (t-439)', () => {
     };
     expect(with2([])).toContain('same pitch');
     expect(with2([{ src: 'joyX', dst: 'pitch1', amt: 3 }])).not.toMatch(/same pitch|span|apart/);
+    // a drift too small to see leaves it true
+    expect(with2([{ src: 'sh', dst: 'pitch1', amt: 0.05 }])).toContain('same pitch');
     // what moves them all leaves the gap as it is, and a steady voltage is part of it
     expect(with2([{ src: 'lfo', dst: 'pitchAll', amt: 3 }])).toContain('same pitch');
     expect(with2([{ src: 'one', dst: 'pitch1', amt: 7 }])).toContain('7 semitones');

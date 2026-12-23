@@ -171,6 +171,13 @@ export interface SynthDef {
    * patch then leave it out (the Crema's Lines, which only its SHAPE darkens, and its Texture types without one).
    */
   openIsNoFilter?: true;
+  /**
+   * The engine's filter and amplifier stand for one low-pass gate, so the words about a patch call the two together by
+   * `signalNames.vca` and never speak of a filter (the 0-COAST's DYNAMICS).
+   */
+  lowPassGate?: true;
+  /** Said of the pitch where a synced engine oscillator is the panel's one oscillator again, always at its pitch. */
+  sameOscillator?: string;
   /** What this synth calls an engine destination when the explainer lists where a panel route sends a signal. */
   destNames?: Record<EngineDest, string>;
   /**

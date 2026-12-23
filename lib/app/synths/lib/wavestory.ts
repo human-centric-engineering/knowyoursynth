@@ -723,13 +723,17 @@ function ringText(def: SynthDef, p: StoryParams, only: Source[], alone: boolean)
   return `The ring modulator multiplies ${list(first)} by ${by} and that is heard as well, ${PRODUCT}${only.length ? `: ${list(only.map(is))}` : ''}.`;
 }
 
+/** What a low-pass gate is called, on a synth whose filter and amplifier are one (`lowPassGate`). */
+const gateName = (def: SynthDef): string =>
+  def.lowPassGate ? (def.signalNames?.vca ?? 'the low-pass gate') : '';
+
 /** What the sound at the output has been through, for the one source `s`. */
 function hadBy(def: SynthDef, p: StoryParams, s: Source): string {
   const has = (on: Set<string>) => sources(def, p, on).some((x) => x.i === s.i);
   const by = [
     ...(heard(p).has('sh') && has(back(p, ['sh'])) ? ['the sample and hold'] : []),
-    ...(filterIn(def, p) && has(filtered(p)) ? ['the filter'] : []),
-    ...(heard(p).has('vca') && has(back(p, ['vca'])) ? ['the amplifier'] : []),
+    ...(filterIn(def, p) && has(filtered(p)) ? [gateName(def) || 'the filter'] : []),
+    ...(!gateName(def) && heard(p).has('vca') && has(back(p, ['vca'])) ? ['the amplifier'] : []),
   ];
   return by.length ? `, once ${list(by)} ${by.length > 1 ? 'have' : 'has'} had it` : '';
 }
@@ -799,7 +803,12 @@ function shapeText(def: SynthDef, p: StoryParams): string {
   if (noise) {
     const word = noiseWord(p, on);
     // a cable at the external input can bring in another sound, or the noise itself
-    const alone = !src.length && !only.length && extHeard(p).every((sig) => /noise|pink/.test(sig));
+    const alone =
+      !src.length &&
+      !only.length &&
+      extHeard(p).every((sig) => /noise|pink/.test(sig)) &&
+      // a filter that rings adds a tone of its own
+      !(filterIn(def, p) && p.filter.res >= 0.95);
     bits.push(
       on.has('ring') && !noiseHeard(p, back(p, ends(p), ['ring']))
         ? `${word} noise goes through the ring modulator, so it shows as fuzz on the line.`
@@ -839,13 +848,15 @@ const perKey = (p: StoryParams, i: number): number =>
     (sum, [src, amt]) => (isKeys(src) ? sum + amt / 12 : sum),
     p.osc[i].kbd === false ? 0 : 1
   );
-/** Whether the keys reach its pitch at all, sampled or switched on the way included. */
+/** Whether the keys reach its pitch at all, sampled or switched on the way included, and are not cancelled there. */
 const onKeys = (p: StoryParams, i: number): boolean =>
   Math.abs(perKey(p, i)) >= 0.02 ||
   [
     ...back(
       p,
-      [`pitch${i + 1}`, 'pitchAll'].flatMap((d) => into(p, d))
+      pitchVolts(p, i)
+        .map(([src]) => src)
+        .filter((src) => !isKeys(src))
     ),
   ].some(isKeys);
 /** The note it plays with C4 held, a steady voltage at its pitch included. */
@@ -857,10 +868,13 @@ const noteOf = (p: StoryParams, i: number): number => {
     (volts(p, `pitch${i + 1}`).get('one') ?? 0)
   );
 };
-/** What else moves its pitch apart from the others': two are a fixed gap apart only while this is the same for both. */
+/**
+ * What else moves its pitch apart from the others', from a tenth of a semitone up: two are a fixed gap apart only while
+ * this is the same for both.
+ */
 const bentBy = (p: StoryParams, i: number): string =>
   [...volts(p, `pitch${i + 1}`)]
-    .filter(([src, amt]) => !isKeys(src) && src !== 'one' && Math.abs(amt) >= 0.02)
+    .filter(([src, amt]) => !isKeys(src) && src !== 'one' && Math.abs(amt) >= 0.1)
     .map(([src, amt]) => `${src} ${amt.toFixed(2)}`)
     .sort()
     .join();
@@ -872,7 +886,7 @@ function pitchText(def: SynthDef, p: StoryParams): string {
   const fixed = src.filter((s) => !onKeys(p, s.i));
   if (fixed.length) {
     bits.push(
-      `${list(fixed.map((s) => s.name))} ${fixed.length === 1 ? 'ignores' : 'ignore'} the keyboard and ${fixed.length === 1 ? 'sits' : 'sit'} on a fixed pitch, so ${fixed.length === 1 ? 'that part of the trace' : 'those parts'} stays put as you play up the keyboard.`
+      `${list(fixed.map((s) => s.name))} ${fixed.length === 1 ? 'ignores' : 'ignore'} the keyboard and ${fixed.length === 1 ? 'sits' : 'sit'} on a fixed pitch, so ${fixed.length === 1 ? 'that part of the trace stays' : 'those parts stay'} put as you play up the keyboard.`
     );
   }
   const { only, plain } = rung(def, p);
@@ -926,7 +940,19 @@ function pitchText(def: SynthDef, p: StoryParams): string {
         `${held}two of them are only ${cents(beat)} apart: that is the slow swelling you see, the two shapes drifting in and out of step, adding up and then cancelling as they go.`
       );
   }
-  const sync = src.find((s) => (s.o.syncTo ?? -1) >= 0);
+  // hard-synced at its master's own pitch, it is restarted where its cycle ends anyway: nothing is cut off
+  const uncut = ({ i, o }: Source) => {
+    const by = o.syncTo ?? -1;
+    return (
+      by >= 0 &&
+      !((o.syncWeak ?? 0) > 0) &&
+      noteOf(p, i) === noteOf(p, by) &&
+      bentBy(p, i) === bentBy(p, by) &&
+      Math.abs(perKey(p, i) - perKey(p, by)) < 0.02
+    );
+  };
+  if (def.sameOscillator && src.some(uncut)) bits.push(def.sameOscillator);
+  const sync = src.find((s) => (s.o.syncTo ?? -1) >= 0 && !uncut(s));
   if (sync && (sync.o.syncWeak ?? 0) > 0)
     bits.push(
       `${sync.name} is weakly synced: tuned close to a simple interval with its master it is pulled into step and holds still on the screen, and tuned between them it runs free.`
@@ -969,7 +995,7 @@ function mixText(def: SynthDef, p: StoryParams): string {
   const ext = extHeard(p);
   const filter = filterIn(def, p);
   const levels = src.flatMap((s) => [
-    ...(up(levelOf(p, s.i).at) ? [`${s.name} at ${pct(levelOf(p, s.i).at)}`] : []),
+    ...(up(levelOf(p, s.i).at) ? [`${s.name} at ${pct(Math.min(1, levelOf(p, s.i).at))}`] : []),
     ...(s.o.subLevel ? [`${s.name}’s sub at ${pct(s.o.subLevel)}`] : []),
   ]);
   if (up(noise)) levels.push(`noise at ${pct(noise)}`);
@@ -990,7 +1016,7 @@ function mixText(def: SynthDef, p: StoryParams): string {
     total > 1.2 && filter
       ? 'together that is more than the filter wants, so the peaks are being squashed flat — that is the overload, and it is part of the shape you see.'
       : levels.length === 1
-        ? `that is how much of it ${filter ? 'reaches the filter' : 'goes on'}, and so how tall the trace is.`
+        ? `that is how much of it ${filter ? `reaches ${gateName(def) || 'the filter'}` : 'goes on'}, and so how tall the trace is.`
         : poly.length > 1
           ? 'that sets how tall the trace is for the key each one takes.'
           : 'that sets how much each one counts towards the height of the trace.',
@@ -1018,6 +1044,8 @@ function slopeWord(def: SynthDef, f: StoryParams['filter'], mode: string): strin
 
 function filterText(def: SynthDef, p: StoryParams): string {
   if (p.proton) return ptnFilter(def, p, p.proton);
+  // told with the loudness, which it is one with
+  if (gateName(def)) return '';
   const f = p.filter;
   const on = heard(p);
   if (!['vcf1', 'vcf2', 'vcfHp'].some((s) => on.has(s)) || !filterIn(def, p)) return '';
@@ -1093,6 +1121,10 @@ function ampText(def: SynthDef, p: StoryParams): string {
   if (p.proton) return ptnAmp(def, p, p.proton);
   // a sound that goes round the amplifier is not shaped by it
   if (!heard(p).has('vca')) return '';
+  if (gateName(def)) {
+    const by = [...volts(p, 'amp').keys()].find((sig) => /^env[123]v?$/.test(sig));
+    return `${cap(gateName(def))} is a low-pass gate: ${by ? envName(def, by) : 'one voltage'} makes the sound louder and brighter together.`;
+  }
   // the envelope wired to it, or the one a wire inside, a routing or a cable opens it with
   const own = p.vca && p.vca.envSrc;
   const src =
@@ -1190,7 +1222,8 @@ function moveText(def: SynthDef, p: StoryParams): string {
     bits.push(
       'the channel before it is part of the movement: a change to that one shows here too.'
     );
-  const named = [...new Set(routes.map((r) => MOVED[r.dst]).filter((x): x is string => !!x))];
+  const moved = (dst: string) => (dst === 'cutoff' && gateName(def) ? 'brightness' : MOVED[dst]);
+  const named = [...new Set(routes.map((r) => moved(r.dst)).filter((x): x is string => !!x))];
   if (named.length)
     bits.push(
       `${list(named)} ${named.length > 1 ? 'are' : 'is'} being moved as the note plays, not just set once, so the picture does not sit still.`

@@ -7,7 +7,8 @@
  * (`c03`, `c04`, `c06`), BALANCE between the plain triangle and the overtones (`c08`, `c09`), DYNAMICS opened by
  * CONTOUR (`c11`, `c12`) and the line output (`c13`). SLOPE reaches MULTIPLY through its CV attenuverter (`c07`) and the
  * audio path at full OVERTONE (`c05`), which the routing cannot tell from the rest of OVERTONE's turn, so it is drawn
- * at OVERTONE's level. BALANCE's FUND share falls as the knob turns, which a level cannot say, so `c09` carries no level.
+ * at OVERTONE's level. BALANCE's FUND share falls as the knob turns, so `c09` is off with the knob at 10, unless a cable
+ * in BALANCE CV moves it.
  * Voltage MATH, the clock and the stepped random reach the voice only by cables.
  */
 import type { SynthRouting } from '@/lib/app/synths/contract';

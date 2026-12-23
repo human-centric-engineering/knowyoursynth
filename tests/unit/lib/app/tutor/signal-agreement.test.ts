@@ -79,6 +79,13 @@ const DIFFER: Record<string, string> = {
     'DIRT set to Ring multiplies the oscillators: a source on the diagram, no noise in the engine',
 };
 
+/** Patches where a cable takes the keys away again from an oscillator they reach, so that it does ignore them. */
+const CANCELLED = [
+  'mantis mantis-tanpura-drone',
+  'model-15 m15-gaita-chanter',
+  'model-15 m15-khomus-overtones',
+];
+
 interface Panel {
   def: AppSynthDef;
   routing: SynthRouting;
@@ -225,6 +232,7 @@ describe('the wave story and the sound path', () => {
       )?.text;
       const names = text?.match(/^(.*?) ignores? the keyboard/)?.[1].split(/, | and /).length ?? 0;
       if (names) read++;
+      if (CANCELLED.includes(panel.id)) return names ? [] : [`${panel.id}: ${text}`];
       const free = engine.p.osc.filter(
         (o, i) =>
           o.kbd === false && !engine.keysReach(`pitch${i + 1}`) && !engine.keysReach('pitchAll')

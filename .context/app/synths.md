@@ -208,7 +208,9 @@ draw, they just do nothing audible).
 - The **wave story** (`waveStory()`, the scope's and the tutor's words about a patch) follows the sound back from the
   output through the wiring, the routes and the cables, so an oscillator sent round the mixer is still heard. A synth
   with two voices names them in `voiceParts`, in the engine's order. One whose filter slope is not published, or is not
-  the engine's, sets `slopeUnstated`, and no figure is given.
+  the engine's, sets `slopeUnstated`, and no figure is given. A synth whose filter and amplifier are one low-pass gate sets
+  `lowPassGate`, and one that plays its single oscillator as two engine oscillators says so in `sameOscillator` (both the
+  0-COAST).
 - `part: 0 | 1` assigns a jack to one voice of a `dual` synth.
 
 ### Decor
