@@ -184,7 +184,7 @@
         { "amt": 1, "dst": "amp", "src": "env1" },
         { "amt": 1.034215715337913, "dst": "cutoff", "src": "one" }
       ],
-      "trig": { "drone": false, "repeat": false, "retrig": true },
+      "trig": { "drone": false, "gateDip": true, "repeat": false, "retrig": true },
       "vca": { "bias": 0, "envSrc": "none", "law": "linear" },
       "volume": 0.8
     },

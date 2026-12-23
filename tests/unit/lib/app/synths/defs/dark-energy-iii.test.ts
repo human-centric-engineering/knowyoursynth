@@ -61,6 +61,37 @@ describe('Dark Energy III', () => {
     expect(apart(true)).toBeLessThan(apart(false) / 3);
   });
 
+  it('restarts the LFO on a key played over a held one too', () => {
+    const p = engineOf(
+      three,
+      {
+        ...three.init,
+        'vca.am_source': 'off',
+        'vca.amp': 5,
+        'vcf.freq': 3,
+        'vcf.xfm_source': 'lfo2',
+        'vcf.xfm': 5,
+        'lfo2.freq': 5.5,
+      },
+      [{ from: 'j.gate_out', to: 'j.lfo2_reset' }],
+      0
+    );
+    /** The level through a C3 pressed `at` samples in, over a C2 held from the start. */
+    const over = (at: number): number[] => {
+      const { out } = render(p, {
+        len: at + 16384,
+        events: [
+          [0, { type: 'noteOn', n: 36, v: 0.9 }],
+          [at, { type: 'noteOn', n: 48, v: 0.9 }],
+        ],
+      });
+      return Array.from({ length: 8 }, (_, i) => rms(out, at + i * 2048, at + (i + 1) * 2048));
+    };
+    const [a, b] = [over(8192), over(19456)];
+    a.forEach((x, i) => expect(x).toBeCloseTo(b[i], 1));
+    expect(Math.max(...a) - Math.min(...a)).toBeGreaterThan(0.1);
+  });
+
   it('starts a square LFO on its upper half, so a trill begins on the higher note', () => {
     const p = run({ 'lfo1.shape': 'square' });
     expect(p.lfo).toMatchObject({ mix: { sq: 1 }, trigPhase: 0.25 });

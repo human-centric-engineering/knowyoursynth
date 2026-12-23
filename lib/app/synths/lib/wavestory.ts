@@ -1256,7 +1256,9 @@ function moveText(def: SynthDef, p: StoryParams): string {
       'the channel before it is part of the movement: a change to that one shows here too.'
     );
   const moved = (dst: string) => (dst === 'cutoff' && gateName(def) ? 'brightness' : MOVED[dst]);
-  const named = [...new Set(routes.map((r) => moved(r.dst)).filter((x): x is string => !!x))];
+  // a steady voltage moves nothing
+  const moving = routes.filter((r) => r.src !== 'one');
+  const named = [...new Set(moving.map((r) => moved(r.dst)).filter((x): x is string => !!x))];
   if (named.length)
     bits.push(
       `${list(named)} ${named.length > 1 ? 'are' : 'is'} being moved as the note plays, not just set once, so the picture does not sit still.`

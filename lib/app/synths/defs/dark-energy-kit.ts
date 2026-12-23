@@ -207,7 +207,7 @@ export function darkEngine(v: ControlValues, ctx: EngineContext, variant: Varian
     lfo: lfo(1),
     lfo2: lfo(2),
     glide: { time: 0, legato: false },
-    trig: { retrig: true, drone: false, repeat: false },
+    trig: { retrig: true, gateDip: true, drone: false, repeat: false },
     keyPriority: 'high',
     // CV2: the pitch wheel, wired to nothing until it is patched
     normals: { multIn: ['one', clamp(ctx.bend ?? 0, -1, 1) * BEND_V] },

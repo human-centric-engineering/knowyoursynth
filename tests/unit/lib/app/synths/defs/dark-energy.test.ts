@@ -186,6 +186,8 @@ describe('Dark Energy at the ends of its dials', () => {
     expect(told({})).toContain('a sawtooth');
     expect(told({})).not.toMatch(/a pulse|pulse spends/);
     expect(told({ 'vco.pw': 5 })).toContain('a square');
+    // the cutoff's steady voltage is not movement; the envelope on the loudness is
+    expect(told({})).toMatch(/loudness is being moved/i);
     // a moving width brings it back
     expect(told({ 'vco.pwm': 5 })).toContain('a pulse');
   });

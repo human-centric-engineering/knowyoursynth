@@ -2246,6 +2246,11 @@ export type EnvTrigSource = 'gate' | 'trig' | 'sh' | 'lfo' | 'none';
 
 export interface TrigParams {
   retrig: boolean;
+  /**
+   * With `retrig`, signal `gate` drops for a sample when a key starts a note over a held one, so a jack it is patched to
+   * sees each note rise (the Dark Energys' new gate on legato notes).
+   */
+  gateDip?: boolean;
   drone: boolean;
   /** Envelopes gated by the LFO square. */
   repeat: boolean;

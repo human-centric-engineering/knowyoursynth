@@ -6,6 +6,7 @@
 // Math.random() call in the same place, Float32Array where it was one), so the ported engine renders the recorded
 // baseline (`.context/app/check/`) sample for sample. Types added; where the prototype grew an object's fields on the
 // fly, the type lists them as optional and the reads assert them, rather than initialising them to a value they never had.
+import { vcaGainAt } from '@/lib/app/synths/audio/vca-law';
 import type {
   EngineParams,
   EaselParams,
@@ -708,8 +709,6 @@ const SS_PHASE0 = [0.13, 0.71, 0.37, 0.89, 0.52, 0.26];
 const OVT_HARM = 0.6;
 /** Weak sync's pull: how much of the way to its cycle's start or end an oscillator inside the window is moved. */
 const WEAK_PULL = 0.5;
-/** `vca.law: 'exp'`: 40 dB between a sliver of control voltage and all of it (reasoned; makers rarely say). */
-const VCA_EXP = Math.LN10 * 2;
 /** Where a 1-SHOT LFO holds: just short of half a cycle, so the triangle and square stay at their top. */
 const LFO_HALF = 0.5 - 1e-9;
 /** `mix.vpm`: the phase-modulation index in radians at MOD DEPTH 1, and the feedback's at FEEDBACK 1 (both reasoned). */
@@ -719,15 +718,6 @@ const VPM_FB = 1.5;
 const LN_CUT_SPAN = Math.log(2100);
 const LN_RATE_SPAN = Math.log(200);
 const LN_BW_SPAN = Math.log(8);
-
-/** `VcaParams.law`: the gain of a VCA whose control voltage, all its sources together, stops at unity. */
-function vcaGainAt(law: NonNullable<EngineParams['vca']['law']>, cv: number): number {
-  const x = cv > 1 ? 1 : cv;
-  if (law === 'exp') return (Math.exp(VCA_EXP * x) - 1) / (Math.exp(VCA_EXP) - 1);
-  // −90 dB at nothing up to −20 dB at a tenth, and linear from there; nothing at all is silence
-  if (law === 'toe' && x < 0.1) return x <= 0 ? 0 : Math.pow(10, 35 * x - 4.5);
-  return x;
-}
 
 /** `v` scaled by 1 + 2·`f` (`f` clamped to 0..1) and folded back at ±1: a triangle wave of the scaled value. */
 function foldTri(v: number, f: number): number {
@@ -2959,7 +2949,8 @@ function createVoice(
       noiseL += (noiseLT - noiseL) * sm;
       S[SI.kbd] = (note + kbdBend - 60) / 12;
       S[SI.kbd2] = (note2 - 60) / 12;
-      S[SI.gate] = gate;
+      // `gateDip`: a new key over a held one drops the gate for a sample, so what it is patched to sees it rise
+      S[SI.gate] = retrigFlag && p.trig.gateDip ? 0 : gate;
       S[SI.wheel] = wheel;
       S[SI.vel] = vel;
       if (velpC) {
