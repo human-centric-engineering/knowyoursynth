@@ -212,6 +212,65 @@ describe('Mother-32 heard', () => {
   });
 });
 
+describe('Mother-32 at the ends of its ranges', () => {
+  const level = (b: Float32Array) => rms(b, SR / 2);
+  const FULL: ControlValues = { 'vcmix.mix': 10 };
+  const FIVE: CablePair = ['j.vcmix_out', 'j.mix_cv'];
+
+  it('bends the pitch an octave either way with the wheel, and KB with it', () => {
+    const bent = (bend: number) => m32.toEngine(m32.init, { ...CTX, bend });
+    expect(bent(1)).toMatchObject({ tune: 12, kbdBend: 12 });
+    expect(bent(-0.5)).toMatchObject({ tune: -6, kbdBend: -6 });
+    expect(bent(0).tune).toBe(0);
+    expect(bent(0).kbdBend).toBeUndefined();
+  });
+
+  it('stops MIX CV at either end of MIX', () => {
+    // +5 V from the VC mixer: at the right-hand end already, it adds nothing to the noise
+    const right = { ...FULL, 'mix.mix': 5, 'vcf.cutoff': 6 };
+    expect(level(play(right, [FIVE]))).toBeCloseTo(level(play(right)), 2);
+    // a negative voltage at the left-hand end lets no EXT AUDIO in, inverted or not, nor more of the VCO
+    const left = { ...m32.init, 'mix.mix': -5 };
+    const patched = { 'j.mix_cv': true, 'j.ext_audio': true };
+    expect(m32.toEngine(left, { ...CTX, patched }).slew?.range?.[0]).toBeCloseTo(0, 10);
+    expect(m32.toEngine(left, { ...CTX, patched }).slew?.range?.[1]).toBeCloseTo(10, 10);
+    const saw = { 'vcf.cutoff': 6, 'lfo.rate': 2, 'lfo.wave': 'sq' };
+    const swung = play(saw, [
+      ['j.lfo_sq', 'j.mix_cv'],
+      ['j.mult1', 'j.ext_audio'],
+    ]);
+    expect(Math.max(...swung.map(Math.abs))).toBeLessThan(
+      1.05 * Math.max(...play(saw).map(Math.abs))
+    );
+  });
+
+  it('stops the VC mixer at MIX 2 alone, +5 V with nothing in it, however far VC MIX CTRL goes', () => {
+    // its output through the VCA: with VCA MODE on EG and no key, only the voltage opens it
+    const open = (mix: number, cables: CablePair[]) =>
+      level(play({ 'vcmix.mix': mix }, [['j.vcmix_out', 'j.vca_cv'], ...cables], 60, []));
+    const five = open(10, []);
+    expect(five).toBeGreaterThan(0.05);
+    expect(open(10, [['j.kb_out', 'j.vcmix_ctrl']])).toBeCloseTo(five, 3);
+    expect(
+      level(
+        play({ 'vcmix.mix': 10, 'eg.sustain': 'on' }, [
+          ['j.vcmix_out', 'j.vca_cv'],
+          ['j.eg_out', 'j.vcmix_ctrl'],
+        ])
+      )
+    ).toBeCloseTo(level(play(FULL, [['j.vcmix_out', 'j.vca_cv']])), 3);
+  });
+
+  it('drives the LFO no faster than 600 Hz', () => {
+    // LFO TRI heard alone, through EXT AUDIO, pushed by +5 V from the VC mixer
+    const lfo = play({ ...FULL, 'lfo.rate': 10, 'mix.mix': 5 }, [
+      ['j.lfo_tri', 'j.ext_audio'],
+      ['j.vcmix_out', 'j.lfo_rate'],
+    ]);
+    expect(pitch(lfo)).toBeCloseTo(600, 0);
+  });
+});
+
 describe('Mother-32 readouts and panel', () => {
   it('names what the MOD amounts do for the switches as they are set', () => {
     expect(readout('vcomod.amount', 10, { ...m32.init, 'vcomod.dest': 'freq' })).toBe(

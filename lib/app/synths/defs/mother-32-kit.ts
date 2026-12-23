@@ -79,6 +79,8 @@ export const decayS = (v: number, variant: Variant): number =>
     : expMap(clamp(v, 0, 10) / 10, 0.00125, 7);
 /** LFO RATE: 0.1 to 350 Hz (the specs), exponential. */
 export const lfoHz = (v: number): number => expMap(clamp(v, 0, 10) / 10, 0.1, 350);
+/** The fastest a voltage in LFO RATE can drive it: about 600 Hz (the Mother-32's spec). */
+export const LFO_MAX_HZ = 600;
 /** GLIDE: 0 to 2 s, the CRAVE's range. Moog publishes none. */
 export const glideS = (v: number): number => Math.pow(clamp(v, 0, 10) / 10, 3) * 2;
 /** MIX as the share of the noise or EXT AUDIO, 0..1. */
@@ -130,9 +132,10 @@ export function motherEngine(v: ControlValues, ctx: EngineContext, variant: Vari
 
   // MIX: the VCO against the noise, or against EXT AUDIO; MIX CV moves both, 10 V from one end to the other
   const x = mixShare(num(v, 'mix.mix'));
+  const mixCv = !!patched['j.mix_cv'];
   const ext = !!patched['j.ext_audio'];
   if (ext) route('inv2', 'extIn', -x);
-  if (patched['j.mix_cv']) {
+  if (mixCv) {
     route('slew', 'lvl1', -0.1);
     if (ext) route('inv2', 'extIn', -0.1, 'slew');
     else route('slew', 'noiseLvl', 0.1 * NOISE);
@@ -153,6 +156,10 @@ export function motherEngine(v: ControlValues, ctx: EngineContext, variant: Vari
   const bpm = tempoMap.toBpm(num(v, 'seq.tempo'));
   const saw = v['vco.wave'] === 'saw';
   const hp = v['vcf.mode'] === 'hp';
+  const bend = clamp(ctx.bend ?? 0, -1, 1) * BEND;
+  // The arpeggiator needs `poly`, whose voice sleeps between notes. A cable in GATE plays with no key down, and takes
+  // over from the keys here, so with one in ARP does nothing.
+  const arp = crave && v['arp.on'] !== 'off' && !patched['j.gate_in'];
   return {
     osc: [
       {
@@ -190,7 +197,8 @@ export function motherEngine(v: ControlValues, ctx: EngineContext, variant: Vari
       mix: v['lfo.wave'] === 'sq' ? { sq: 1 } : { tri: 1 },
       keySync: false,
       // with ARP on, the LFO runs on through the rests between notes; not with a cable in LFO RATE, which it ignores
-      ...(crave && v['arp.on'] !== 'off' && !patched['j.lfo_rate'] ? { common: true } : {}),
+      ...(arp && !patched['j.lfo_rate'] ? { common: true } : {}),
+      maxHz: LFO_MAX_HZ,
     },
     glide: { time: glideS(num(v, 'glide.time')), legato: false },
     trig: { retrig: !sustain, drone: false, repeat: false },
@@ -198,13 +206,15 @@ export function motherEngine(v: ControlValues, ctx: EngineContext, variant: Vari
     normals: { att2In: 'env1', inv1In: 'one' },
     // attenuator 1 is VC MIX itself until a voltage joins the knob, and then the voltage scales it
     att: [ctrl ? 1 : k, 1],
-    slew: { time: 0 },
+    // with the knob, MIX CV stops at either end of MIX
+    slew: { time: 0, ...(mixCv ? { range: [-10 * x, 10 * (1 - x)] as [number, number] } : {}) },
+    // and the VC mixer’s control at MIX 2 alone
+    att1Max: 1,
     // ASSIGN's clock: a pulse a sixteenth at TEMPO
     sh: { rate: (bpm / 60) * 4, glide: 0 },
     routes,
-    // the arpeggiator needs `poly`, whose voice sleeps between notes; without it the VCA held open, and a cable in
-    // GATE, sound with no key down
-    ...(crave && v['arp.on'] !== 'off'
+    // only with ARP on: without `poly`, the VCA held open sounds with no key down
+    ...(arp
       ? {
           poly: { voices: 1, stack: 1, mono: true },
           arp: {
@@ -217,7 +227,9 @@ export function motherEngine(v: ControlValues, ctx: EngineContext, variant: Vari
           },
         }
       : {}),
-    tune: 0,
+    tune: bend,
+    // KB carries the bend too (the spec’s glide feeds both)
+    ...(bend ? { kbdBend: bend } : {}),
     volume: level10(num(v, 'vca.volume'), 1),
   };
 }
@@ -562,7 +574,7 @@ export function motherSpecs(variant: Variant): Record<string, ControlSpec> {
         { v: 'latch', label: 'Latched' },
       ],
       label: 'ARP / SET END',
-      help: 'The arpeggiator: hold several keys and it plays them one at a time, upwards, at TEMPO. The first press turns it on while keys are held, a second latches it, so it carries on after you let go, and a third turns it off. The hardware has eight orders; here it goes up. With SHIFT on the hardware it sets a pattern’s last step.',
+      help: 'The arpeggiator: hold several keys and it plays them one at a time, upwards, at TEMPO. The first press turns it on while keys are held, a second latches it, so it carries on after you let go, and a third turns it off. The hardware has eight orders; here it goes up. Here the synth also waits for a key while ARP is on, even with VCA MODE ON, and ARP does nothing while a cable is in ENV GATE. With SHIFT on the hardware it sets a pattern’s last step.',
     };
     s['seq.rec'] = {
       ...button,

@@ -2165,6 +2165,8 @@ export interface LfoScan {
 export interface LfoParams {
   /** Hz. */
   rate: number;
+  /** The fastest dest `lfoRate` can drive it, in Hz (the Mother-32's 600). Absent, 40 % of the sample rate. */
+  maxHz?: number;
   mix: LfoMix;
   keySync: boolean;
   /** Seconds: silent for 40 %, then a fade-in. */
@@ -3195,9 +3197,17 @@ export interface EngineParams {
   od?: OverdriveParams;
   delay?: DelayParams;
   sh?: SampleHoldParams;
-  slew?: { time: number };
+  /**
+   * The slew. `range` holds what reaches dest `slewIn` between two values before it is slewed, for a voltage added to a
+   * knob that stops at either end (the Mother-32's MIX CV).
+   */
+  slew?: { time: number; range?: [number, number] };
   /** Attenuator gains. */
   att?: [number, number];
+  /** The most dest `att1CV` can open attenuator 1 (absent: 1.5). 1 for a crossfade that ends at one input. */
+  att1Max?: number;
+  /** Semitones added to signal `kbd`, for a keyboard voltage output that follows the pitch wheel. */
+  kbdBend?: number;
   /** Reference tone. */
   a440?: boolean;
   /** Separate waveform signals `o1saw o1pulse o1tri o1sine … o3sine`. */

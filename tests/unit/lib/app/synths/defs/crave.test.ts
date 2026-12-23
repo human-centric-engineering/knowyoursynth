@@ -45,6 +45,15 @@ describe('CRAVE voice', () => {
     expect(run({ 'arp.on': 'latch' }).arp).toMatchObject({ on: true, hold: true });
   });
 
+  it('leaves ARP out while a cable in ENV GATE plays the envelope, so ARP does not silence it', () => {
+    const p = crave.toEngine(
+      { ...crave.init, 'arp.on': 'on' },
+      { wheel: 0, patched: { 'j.gate_in': true } }
+    );
+    expect(p.arp).toBeUndefined();
+    expect(p.poly).toBeUndefined();
+  });
+
   it('keeps the LFO running between arpeggio notes, unless a cable moves its rate', () => {
     expect(run({ 'arp.on': 'on' }).lfo.common).toBe(true);
     expect(run().lfo.common).toBeUndefined();

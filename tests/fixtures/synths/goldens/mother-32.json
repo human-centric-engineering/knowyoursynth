@@ -162,6 +162,7 @@
     "init": {
       "acid": { "amp": 0.35, "cut": 1.2, "decay": 0.09354143466934854 },
       "att": [0, 1],
+      "att1Max": 1,
       "env1": { "a": 0.00125, "d": 0.09354143466934854, "r": 0.09354143466934854, "s": 1 },
       "env2": { "a": 0.001, "d": 0.1, "r": 0.1, "s": 0 },
       "ext": { "level": 1 },
@@ -175,7 +176,7 @@
         "type": "ladder"
       },
       "glide": { "legato": false, "time": 0 },
-      "lfo": { "keySync": false, "mix": { "tri": 1 }, "rate": 5.916079783099616 },
+      "lfo": { "keySync": false, "maxHz": 600, "mix": { "tri": 1 }, "rate": 5.916079783099616 },
       "noise": { "color": "white", "level": 0 },
       "normals": { "att2In": "env1", "inv1In": "one" },
       "osc": [{ "level": 1, "mix": { "saw": 0.8 }, "pw": 0.5, "pwMute": true, "semi": 0 }],
@@ -426,14 +427,16 @@
     "seq.tempo=5": { "sh": { "glide": 0, "rate": 5.163977794943222 } },
     "seq.tempo=7.5": { "sh": { "glide": 0, "rate": 10.162654963092296 } },
     "seq.tempo=10": { "sh": { "glide": 0, "rate": 20 } },
-    "lfo.rate=0": { "lfo": { "keySync": false, "mix": { "tri": 1 }, "rate": 0.1 } },
+    "lfo.rate=0": { "lfo": { "keySync": false, "maxHz": 600, "mix": { "tri": 1 }, "rate": 0.1 } },
     "lfo.rate=2.5": {
-      "lfo": { "keySync": false, "mix": { "tri": 1 }, "rate": 0.7691605673134587 }
+      "lfo": { "keySync": false, "maxHz": 600, "mix": { "tri": 1 }, "rate": 0.7691605673134587 }
     },
-    "lfo.rate=7.5": { "lfo": { "keySync": false, "mix": { "tri": 1 }, "rate": 45.50415282240584 } },
-    "lfo.rate=10": { "lfo": { "keySync": false, "mix": { "tri": 1 }, "rate": 350 } },
+    "lfo.rate=7.5": {
+      "lfo": { "keySync": false, "maxHz": 600, "mix": { "tri": 1 }, "rate": 45.50415282240584 }
+    },
+    "lfo.rate=10": { "lfo": { "keySync": false, "maxHz": 600, "mix": { "tri": 1 }, "rate": 350 } },
     "lfo.wave=\"sq\"": {
-      "lfo": { "keySync": false, "mix": { "sq": 1 }, "rate": 5.916079783099616 }
+      "lfo": { "keySync": false, "maxHz": 600, "mix": { "sq": 1 }, "rate": 5.916079783099616 }
     },
     "eg.attack=2.5": {
       "env1": {
@@ -512,7 +515,8 @@
         { "amt": 1, "dst": "att1In", "src": "invert" },
         { "amt": -1, "dst": "sum1A", "src": "invert" },
         { "amt": 1, "dst": "sum1B", "src": "att1" }
-      ]
+      ],
+      "slew": { "range": [0, 10], "time": 0 }
     },
     "patched:j.vca_cv": {},
     "patched:j.vca_out": {},
@@ -553,7 +557,8 @@
         { "amt": 1, "dst": "att1In", "src": "invert" },
         { "amt": -1, "dst": "sum1A", "src": "invert" },
         { "amt": 1, "dst": "sum1B", "src": "att1" }
-      ]
+      ],
+      "slew": { "range": [0, 10], "time": 0 }
     },
     "patched:* vco.freq=-5": {
       "osc": [{ "level": 1, "mix": { "saw": 0.8 }, "pw": 0.5, "pwMute": true, "semi": -12 }]
@@ -592,7 +597,8 @@
         { "amt": 1, "dst": "att1In", "src": "invert" },
         { "amt": -1, "dst": "sum1A", "src": "invert" },
         { "amt": 1, "dst": "sum1B", "src": "att1" }
-      ]
+      ],
+      "slew": { "range": [-2.5, 7.5], "time": 0 }
     },
     "patched:* mix.mix=0": {
       "osc": [{ "level": 0.5, "mix": { "saw": 0.8 }, "pw": 0.5, "pwMute": true, "semi": 0 }],
@@ -604,7 +610,8 @@
         { "amt": 1, "dst": "att1In", "src": "invert" },
         { "amt": -1, "dst": "sum1A", "src": "invert" },
         { "amt": 1, "dst": "sum1B", "src": "att1" }
-      ]
+      ],
+      "slew": { "range": [-5, 5], "time": 0 }
     },
     "patched:* mix.mix=2.5": {
       "osc": [{ "level": 0.25, "mix": { "saw": 0.8 }, "pw": 0.5, "pwMute": true, "semi": 0 }],
@@ -616,7 +623,8 @@
         { "amt": 1, "dst": "att1In", "src": "invert" },
         { "amt": -1, "dst": "sum1A", "src": "invert" },
         { "amt": 1, "dst": "sum1B", "src": "att1" }
-      ]
+      ],
+      "slew": { "range": [-7.5, 2.5], "time": 0 }
     },
     "patched:* mix.mix=5": {
       "osc": [{ "level": 0, "mix": { "saw": 0.8 }, "pw": 0.5, "pwMute": true, "semi": 0 }],
@@ -628,7 +636,8 @@
         { "amt": 1, "dst": "att1In", "src": "invert" },
         { "amt": -1, "dst": "sum1A", "src": "invert" },
         { "amt": 1, "dst": "sum1B", "src": "att1" }
-      ]
+      ],
+      "slew": { "range": [-10, 0], "time": 0 }
     },
     "patched:* vcf.cutoff=0": {
       "filter": {
@@ -836,16 +845,20 @@
     "patched:* seq.tempo=5": { "sh": { "glide": 0, "rate": 5.163977794943222 } },
     "patched:* seq.tempo=7.5": { "sh": { "glide": 0, "rate": 10.162654963092296 } },
     "patched:* seq.tempo=10": { "sh": { "glide": 0, "rate": 20 } },
-    "patched:* lfo.rate=0": { "lfo": { "keySync": false, "mix": { "tri": 1 }, "rate": 0.1 } },
+    "patched:* lfo.rate=0": {
+      "lfo": { "keySync": false, "maxHz": 600, "mix": { "tri": 1 }, "rate": 0.1 }
+    },
     "patched:* lfo.rate=2.5": {
-      "lfo": { "keySync": false, "mix": { "tri": 1 }, "rate": 0.7691605673134587 }
+      "lfo": { "keySync": false, "maxHz": 600, "mix": { "tri": 1 }, "rate": 0.7691605673134587 }
     },
     "patched:* lfo.rate=7.5": {
-      "lfo": { "keySync": false, "mix": { "tri": 1 }, "rate": 45.50415282240584 }
+      "lfo": { "keySync": false, "maxHz": 600, "mix": { "tri": 1 }, "rate": 45.50415282240584 }
     },
-    "patched:* lfo.rate=10": { "lfo": { "keySync": false, "mix": { "tri": 1 }, "rate": 350 } },
+    "patched:* lfo.rate=10": {
+      "lfo": { "keySync": false, "maxHz": 600, "mix": { "tri": 1 }, "rate": 350 }
+    },
     "patched:* lfo.wave=\"sq\"": {
-      "lfo": { "keySync": false, "mix": { "sq": 1 }, "rate": 5.916079783099616 }
+      "lfo": { "keySync": false, "maxHz": 600, "mix": { "sq": 1 }, "rate": 5.916079783099616 }
     },
     "patched:* eg.attack=2.5": {
       "env1": {
