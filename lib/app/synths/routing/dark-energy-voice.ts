@@ -180,7 +180,15 @@ export function darkRouting(variant: Variant): SynthRouting {
       when: by('vco.pwm_source', 'adsr'),
       levels: ['vco.pwm'],
     },
-    { id: 'c07', from: 'vco', to: 'vcf', signal: 'audio' },
+    {
+      id: 'c07',
+      from: 'vco',
+      to: 'vcf',
+      signal: 'audio',
+      // silent with Shape off, PW at 0 and nothing moving the width; PW at 10, as silent, cannot be told here
+      levels: [{ sum: [{ id: 'vco.wave', off: 'off' }, 'vco.pw', 'vco.pwm'] }],
+      raisedBy: 'j.vco_pw',
+    },
     {
       id: 'c08',
       from: 'lfo2',
@@ -205,7 +213,7 @@ export function darkRouting(variant: Variant): SynthRouting {
             id: 'c10',
             from: 'vco',
             to: 'vcf',
-            signal: 'audio' as const,
+            signal: 'cv' as const,
             label: 'linear FM',
             levels: ['vcf.lm'],
           },
