@@ -1258,7 +1258,10 @@ describe('a designed sound on a synth with its own sequencer (t-442)', () => {
     const note = () => within(tutor()).queryByText(/This patch may be silent/);
     await waitFor(() => expect(note()).toBeTruthy());
 
+    const undo = within(tutor()).getByRole('button', { name: 'Undo' });
     await act(async () => void fireEvent.click(button('RUN / STOP')));
+    // Read at once: no sound starts here, so the lamp goes out again.
+    expect(undo).toBeEnabled();
     expect(note()).toBeTruthy();
     const moved = /has changed since this lesson was written/;
     expect(within(lessonPanel()).queryByText(moved)).toBeNull();
@@ -1367,6 +1370,94 @@ describe('what the tutor sets for a designed sound goes with its Undo (t-442)', 
     expect(after.pattern).toEqual(sentBodies()[0].pattern);
     expect(after.page?.backing.drums).toBe('off');
     expect(after.page?.effects).toEqual(sentBodies()[0].page?.effects);
+  });
+
+  /** A new pattern with a beat and effects. */
+  const layered = (body: TurnBody) =>
+    patternResult(body, {
+      start: 'blank',
+      steps: [{ step: 1, notes: [{ note: 48, gate: 1 }] }],
+      fx: { delay: { time: 0.4, feedback: 0.3, mix: 0.2 } },
+      drums: 'electro',
+    });
+  const load = async () => {
+    const chips = await within(tutor()).findAllByRole('button', {
+      name: 'Load into the sequencer',
+    });
+    const chip = chips[chips.length - 1];
+    await waitFor(() => expect(chip).toBeEnabled());
+    fireEvent.click(chip);
+  };
+  const designed = async (body: TurnBody) => ({
+    type: 'capability_result',
+    capabilitySlug: 'design_sound',
+    result: await designFor(body),
+  });
+
+  it('keeps drums turned off between a design with a beat and a pattern with the same one', async () => {
+    let turns = 0;
+    answer(async (body) => {
+      const n = ++turns;
+      if (n === 1)
+        return [start, await designed(body), await drumsResult(body, { drums: 'electro' }), done];
+      if (n === 2) return [start, await drumsResult(body, { drums: 'off' }), done];
+      if (n === 3) return [start, await layered(body), done];
+      return [start, { type: 'content', delta: 'Sure.' }, done];
+    });
+    page();
+    await ask('Design a bass with drums');
+    await waitFor(() => expect(loadedName()).toBe('Dark round bass'));
+    await turnAfter('No drums');
+    expect((await turnAfter('A pattern')).page?.backing.drums).toBe('off');
+    await load();
+    expect((await turnAfter()).page?.backing.drums).toBe('electro');
+    undoDesign();
+    expect((await turnAfter()).page?.backing.drums).toBe('off');
+  });
+
+  it('keeps drums and effects turned off between two patterns that bring the same ones', async () => {
+    const usePage = new UsePageCapability();
+    let turns = 0;
+    answer(async (body) => {
+      const n = ++turns;
+      if (n === 1) return [start, await designed(body), done];
+      if (n === 2 || n === 4) return [start, await layered(body), done];
+      if (n !== 3) return [start, { type: 'content', delta: 'Sure.' }, done];
+      const off = usePage.validate({
+        actions: [{ action: 'set_effects', on: false, delay: { on: false } }],
+      });
+      return [
+        start,
+        await drumsResult(body, { drums: 'off' }),
+        {
+          type: 'capability_result',
+          capabilitySlug: 'use_page',
+          result: await usePage.execute(off, patternContext(body)),
+        },
+        done,
+      ];
+    });
+    page();
+    await ask('Design a bass');
+    await waitFor(() => expect(loadedName()).toBe('Dark round bass'));
+    await turnAfter('A pattern');
+    await load();
+    const first = await turnAfter('Drums and effects off');
+    expect(first.page?.backing.drums).toBe('electro');
+    const chosen = await turnAfter('Another pattern');
+    expect(chosen.page?.backing.drums).toBe('off');
+    expect(chosen.page?.effects.on).toBe(false);
+    await load();
+    // The same beat and rack as the first left, so nothing but the order tells whose is whose.
+    const again = await turnAfter();
+    expect(again.page?.backing).toEqual(first.page?.backing);
+    expect(again.page?.effects).toEqual(first.page?.effects);
+
+    undoDesign();
+    const after = await turnAfter();
+    expect(after.pattern).toEqual(sentBodies()[0].pattern);
+    expect(after.page?.backing.drums).toBe('off');
+    expect(after.page?.effects).toEqual(chosen.page?.effects);
   });
 
   it('takes back drums chosen in the same answer', async () => {

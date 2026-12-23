@@ -2612,7 +2612,7 @@ function Synth({
     const ours = new Set([kept.edits]);
     // What takes each pattern put on for it back out, by the edit it left. Its own Undo knows what its effects and beat
     // took the place of, which can be the visitor's choice since.
-    const patterns = new Map<number, () => void>();
+    const patterns = new Map<number, { takeOut: () => void; was: typeof left }>();
     const settle = (rest: () => void, takeOut?: () => void) => {
       // What the visitor changed while the press waited for the sound or the panel is theirs.
       // The rack by its settings: the browser's storage hands back a new object for the same ones.
@@ -2620,6 +2620,7 @@ function Synth({
       const was = backingNow.current;
       const held = seq.edits();
       const pattern = ours.has(held);
+      const before = { ...left };
       rest();
       if (rack) left.fx = fxNow.current;
       const now = backingNow.current;
@@ -2630,15 +2631,17 @@ function Synth({
         drums: was.drums === left.backing.drums ? now.drums : left.backing.drums,
       };
       if (pattern) ours.add(seq.edits());
-      if (takeOut && seq.edits() !== held) patterns.set(seq.edits(), takeOut);
+      if (takeOut && seq.edits() !== held) patterns.set(seq.edits(), { takeOut, was: before });
     };
     const undo = () => {
       // The last first, down to the patch's own riff.
       for (;;) {
-        const takeOut = patterns.get(seq.edits());
-        if (!takeOut) break;
+        const put = patterns.get(seq.edits());
+        if (!put) break;
         patterns.delete(seq.edits());
-        settle(takeOut);
+        settle(put.takeOut);
+        // What it put back can be the visitor's choice, which is not the change's own: only what was before it is.
+        Object.assign(left, put.was);
       }
       openSeq.current++;
       const now = unnamed.current;

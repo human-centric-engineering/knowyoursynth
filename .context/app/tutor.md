@@ -479,7 +479,7 @@ the instructions have the tutor trace the path with `explain_signal`.
 - **It hedges.** The detector plays short notes, so a very slow patch, or one that plays itself, can read as silent: 15
   library patches that sound do.
 - **It is only for the patch as it opened**: it goes when the panel changes, and with Undo. Running or stopping the synth's own
-  sequencer (the DFAM's RUN, a control on the panel) is no change to the patch, here or for the lesson (`samePatch`).
+  sequencer (the DFAM's RUN, a control on the panel) is no change to the patch, here, for the lesson or for the design's Undo (`samePatch`).
 - **What it costs.** Timed in Node over 1,286 library patches on every synth: median 60 ms, 95th 119 ms. The DeepMind's
   150: median 65 ms, slowest 487 ms (`swarm-drone`); the System 55's: 70 and 123 ms. It runs in the detector's worker, so the
   page does not wait. Where the browser blocks workers it would run on the page's thread, so it is left out while something

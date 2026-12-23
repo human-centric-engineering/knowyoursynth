@@ -1027,11 +1027,11 @@ export function useTutorChat(host: TutorHost): TutorChat {
         !!d &&
         !d.undone &&
         host.designedId === d.design.id &&
-        samePanel(host.panel, d.after) &&
+        samePatch(host.def, host.panel, d.after) &&
         undos.current.has(m.id)
       );
     },
-    [host.panel, host.designedId]
+    [host.def, host.panel, host.designedId]
   );
 
   const undoDesign = useCallback(
