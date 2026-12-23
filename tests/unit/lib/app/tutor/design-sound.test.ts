@@ -142,8 +142,8 @@ describe('design_sound: the credit rule, on the name (t-442)', () => {
     warn.mockRestore();
   });
 
-  it('would refuse none of the library’s own names, which are of sounds', async () => {
-    const rows: { name: string }[] = await bankDb().bankArtist.findMany();
+  it('would refuse none of the library’s own names, which are of sounds', () => {
+    const rows = bankDb().rows.artists;
     expect(rows.length).toBeGreaterThan(150);
     const artists = rows.map((r) => r.name);
     const names = loadCatalogueData().sounds.flatMap((f) => f.sounds.map((s) => String(s.name)));

@@ -94,7 +94,11 @@ describe('guideLight', () => {
     const amounts = microfreak.controls.flatMap((c) =>
       c.type === 'select' && c.matrix ? c.options.flatMap((o) => o.point ?? []) : []
     );
-    const [a, b] = amounts.filter((id) => !isShown(controlMap(microfreak)[id], values));
+    const [a, b] = amounts.filter((id) => {
+      const control = controlMap(microfreak)[id];
+      if (!control) throw new Error(`no control ${id}`);
+      return !isShown(control, values);
+    });
     const s = stop({ controls: [a, b] });
     const hidden = hiddenControls(microfreak, s, values);
     expect(hidden).toEqual([b]);

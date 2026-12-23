@@ -20,10 +20,8 @@ import { TutorStreamRequestSchema } from '@/lib/app/tutor/request';
 import { validateSound } from '@/lib/app/synths/validate';
 import type { Preset } from '@/lib/app/synths/contract';
 import { loadPatternData } from '@/prisma/seeds/app-knowyoursynth/pattern-data';
-import { catalogueData } from '@/tests/helpers/synth-detail';
+import { seededPatches as patchesOf } from '@/tests/helpers/synth-detail';
 
-const patchesOf = (synthId: string): Preset[] =>
-  catalogueData().sounds.find((s) => s.synth === synthId)?.sounds ?? [];
 const patchOf = (c: PanelCase): Preset | null =>
   patchesOf(c.synthId).find((p) => p.id === c.patch) ?? null;
 const named = PANEL_CASES.map((c) => [c.id, c] as const);

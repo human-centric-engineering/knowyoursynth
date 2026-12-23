@@ -213,38 +213,34 @@ export function tutorSearches(
  * The arguments the model might send `design_sound` for "a dark, round bass" on Model D: three steps, a context line,
  * a tweak and a riff, every id and value legal. For the tutor panel's tests, which take the tool's real result.
  */
-export function darkBassDesign(): {
-  steps: { title: string; module: string; why: string; set: ControlValues }[];
-} & Omit<ReturnType<typeof darkBass>, 'steps'> {
-  return darkBass();
-}
-function darkBass() {
+export function darkBassDesign() {
+  const steps: { title: string; module: string; why: string; set: ControlValues }[] = [
+    {
+      title: 'Two oscillators an octave apart',
+      module: 'osc',
+      why: 'Stacking an octave gives the bass weight.\n- Osc 2 range 16: an octave below osc 1.',
+      set: { 'osc2.range': '16', 'mix.osc2On': true, 'mix.osc2': 7 },
+    },
+    {
+      title: 'Close the filter',
+      module: 'filter',
+      why: 'A low cutoff takes the edge off.\n- CUTOFF -2: dark and round.',
+      set: { 'filter.cutoff': -2, 'filter.contour': 4 },
+    },
+    {
+      title: 'Pluck the loudness',
+      module: 'env',
+      why: 'A short decay makes each note pluck.\n- DECAY 3: a short tail.',
+      set: { 'aenv.decay': 3, 'aenv.sustain': 6 },
+    },
+  ];
   return {
     name: 'Dark round bass',
     blurb: 'A low, rounded bass with a soft pluck.',
     level: 1,
     category: 'bass',
     how: 'Two oscillators an octave apart into a mostly closed filter, with a short contour for the pluck.',
-    steps: [
-      {
-        title: 'Two oscillators an octave apart',
-        module: 'osc',
-        why: 'Stacking an octave gives the bass weight.\n- Osc 2 range 16: an octave below osc 1.',
-        set: { 'osc2.range': '16', 'mix.osc2On': true, 'mix.osc2': 7 },
-      },
-      {
-        title: 'Close the filter',
-        module: 'filter',
-        why: 'A low cutoff takes the edge off.\n- CUTOFF -2: dark and round.',
-        set: { 'filter.cutoff': -2, 'filter.contour': 4 },
-      },
-      {
-        title: 'Pluck the loudness',
-        module: 'env',
-        why: 'A short decay makes each note pluck.\n- DECAY 3: a short tail.',
-        set: { 'aenv.decay': 3, 'aenv.sustain': 6 },
-      },
-    ],
+    steps,
     context: { 'filter.cutoff': 'Keeps the bass dark; turn it up to brighten it.' },
     tweaks: [
       { id: 'filter.emphasis', try: 'Turn EMPHASIS to 5', hear: 'A vocal peak on each note' },

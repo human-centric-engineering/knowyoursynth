@@ -41,7 +41,7 @@ import { TUTOR_TOOLS } from '@/lib/app/tutor/tools';
 import type { BaseCapability } from '@/lib/orchestration/capabilities/base-capability';
 import type { Preset } from '@/lib/app/synths/contract';
 import { patchRow, patternRow, resetLibrary, store } from '@/tests/helpers/library-search-db';
-import { catalogueData } from '@/tests/helpers/synth-detail';
+import { seededPatches } from '@/tests/helpers/synth-detail';
 import { darkBassDesign } from '@/tests/helpers/tutor';
 
 type Call = [slug: string, args: object];
@@ -52,9 +52,7 @@ const caseOf = (id: string): PanelCase => {
   return c;
 };
 const patchOf = (c: PanelCase): Preset | null =>
-  catalogueData()
-    .sounds.find((s) => s.synth === c.synthId)
-    ?.sounds.find((p) => p.id === c.patch) ?? null;
+  seededPatches(c.synthId).find((p) => p.id === c.patch) ?? null;
 
 /** A turn on a case whose model made these calls, run for real, then said `reply`. */
 async function turn(
@@ -405,7 +403,7 @@ describe('designs', () => {
 
   it('holds a pad to a slow start and enough notes for a chord', async () => {
     const c = caseOf('design-poly');
-    const pad = catalogueData().sounds.find((s) => s.synth === c.synthId)?.sounds ?? [];
+    const pad = seededPatches(c.synthId);
     const as = async (id: string) => {
       const p = pad.find((x) => x.id === id);
       if (!p) throw new Error(`no patch ${id}`);

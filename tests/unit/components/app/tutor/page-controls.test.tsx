@@ -323,7 +323,7 @@ describe('the list itself', () => {
     expect(PAGE_ACTION_NAMES.filter((a) => !used.includes(a))).toEqual([]);
     const views = PAGE_CONTROLS.flatMap((c) => ('action' in c && c.view ? [c.view] : []));
     expect([...new Set(views)].sort()).toEqual([...PAGE_VIEWS].sort());
-    const slugs = TUTOR_TOOLS.map((t) => t.slug);
+    const slugs: string[] = TUTOR_TOOLS.map((t) => t.slug);
     const tools = PAGE_CONTROLS.flatMap((c) => ('tool' in c ? [c.tool] : []));
     expect(tools.filter((t) => !slugs.includes(t))).toEqual([]);
   });
