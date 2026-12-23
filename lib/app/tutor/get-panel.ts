@@ -51,8 +51,19 @@ export interface PanelData {
   unplugged: CablePair[];
   /** More controls differ, or more cables changed, than are listed. */
   truncated: boolean;
-  /** What else the page is doing: the open patch, the lesson, what is showing and playing. Null when it did not say. */
-  page: PageState | null;
+  /**
+   * What else the page is doing: the open patch, the lesson, what is showing and playing. Null when it did not say. Its
+   * reading of the sound is left out: a row of the detector's own numbers, which `find_patterns` ranks by.
+   */
+  page: Omit<PageState, 'reading'> | null;
+}
+
+/** The page as the model is told of it. */
+function pageSaid(context: CapabilityContext): PanelData['page'] {
+  const page = readPage(context);
+  if (!page) return null;
+  const { reading: _reading, ...rest } = page;
+  return rest;
 }
 
 /**
@@ -97,7 +108,7 @@ export class GetPanelCapability extends BaseCapability<Args, PanelData> {
           changed.length > MAX_CHANGED ||
           cables.length > MAX_CABLES ||
           diff.defaultCables.length > MAX_CABLES,
-        page: readPage(context),
+        page: pageSaid(context),
       })
     );
   }

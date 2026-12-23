@@ -21,7 +21,13 @@ vi.mock('@/lib/db/client', async () => {
   const { bankDb } = await import('@/tests/helpers/bank-db');
   const { modelDRows } = await import('@/tests/helpers/model-d-detail');
   const synthNote = { findMany: () => Promise.resolve(modelDRows().noteRows) };
-  return { prisma: { ...bankDb(), synthNote } };
+  // `find_sounds` and `find_patterns` search the library: here, one patch and one pattern.
+  const { librarySearchDb, patchRow, patternRow, resetLibrary, store } =
+    await import('@/tests/helpers/library-search-db');
+  resetLibrary();
+  store.patches = [patchRow('model-d', 'tide')];
+  store.patterns = [patternRow('patdub00000000000000001', 'Dub', 'bass_line')];
+  return { prisma: { ...bankDb(), ...librarySearchDb, synthNote } };
 });
 
 import { initAppCapabilities } from '@/lib/app/capabilities';
@@ -42,6 +48,8 @@ const GOOD_ARGS: Record<string, unknown> = {
   get_unusual_notes: {},
   show_on_panel: { stops: [{ title: 'Cutoff', text: 'Turn it.', controls: ['filter.cutoff'] }] },
   use_page: { actions: [{ action: 'play' }] },
+  find_sounds: { category: 'pad' },
+  find_patterns: { role: 'bass_line' },
   propose_panel_change: { set: { 'filter.cutoff': -1 } },
   design_sound: {
     name: 'Test',
@@ -62,6 +70,8 @@ const GOOD_ARGS: Record<string, unknown> = {
 const READS_THE_CALLER = new Set([
   // Counts each search against the caller's daily allowance (D12): web-search.test.ts.
   'web_search',
+  // Only whether there is one: nobody is held to what a guest may play (t-440): find-library.test.ts.
+  'find_sounds',
 ]);
 
 // Widened to the base class: each tool's own argument type is checked by its own test.
@@ -75,6 +85,8 @@ describe('the tutor tools', () => {
         'describe_synth',
         'design_sound',
         'explain_signal',
+        'find_patterns',
+        'find_sounds',
         'get_panel',
         'get_pattern',
         'get_unusual_notes',

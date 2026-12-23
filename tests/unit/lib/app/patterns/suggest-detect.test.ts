@@ -292,6 +292,33 @@ describe('createPatchReadings', () => {
     expect(panel).toHaveBeenCalledTimes(1);
   });
 
+  it('says what is known of a panel without reading anything (t-440)', async () => {
+    const reader = fake();
+    const readings = createPatchReadings(reader);
+    const start = { slug: 'fat-bass', panel: () => PANEL };
+    const moved = { values: { ...def.init, 'filter.cutoff': 3 }, cables: [] };
+    expect(readings.known(def, PANEL, start)).toBeNull();
+    expect(reader.read).not.toHaveBeenCalled();
+
+    await readings.start(def, start);
+    expect(readings.known(def, { ...PANEL }, start)).toEqual({ features: FEATURES, asCame: true });
+    expect(readings.known(def, moved, start)).toBeNull();
+
+    // Moved, but still near the start sound; with no start sound it is nobody's as it came.
+    await readings.panel(def, moved);
+    expect(readings.known(def, moved, start)).toEqual({ features: FEATURES, asCame: true });
+    expect(readings.known(def, moved, null)).toEqual({ features: FEATURES, asCame: false });
+    expect(reader.read).toHaveBeenCalledTimes(2);
+
+    const broken = {
+      slug: 'broken',
+      panel: () => {
+        throw new Error('no panel');
+      },
+    };
+    expect(readings.known(def, moved, broken)).toEqual({ features: FEATURES, asCame: false });
+  });
+
   it('tries a reading that failed again on the next ask', async () => {
     const reader = fake();
     reader.read.mockRejectedValueOnce(new Error('no audio'));

@@ -78,6 +78,18 @@ export const TUTOR_TOOL_ROWS: Record<
       'Uses the synth page’s views and controls from a closed list: show a view, play and stop, tempo, effects. Anything that replaces the patch waits for the learner to press it. It cannot save, share or delete.',
     executionHandler: 'UsePageCapability',
   },
+  find_sounds: {
+    name: 'Tutor: find a library patch',
+    description:
+      "Searches the app's own library patches by words, category and level, for the synth that is open first, and returns up to six. No user's own or published patches. Read-only.",
+    executionHandler: 'FindSoundsCapability',
+  },
+  find_patterns: {
+    name: 'Tutor: find a library pattern',
+    description:
+      'Searches the public pattern library by words, role, tempo and inspiration, ranked for the sound on the panel when asked, and returns up to six. Read-only.',
+    executionHandler: 'FindPatternsCapability',
+  },
   propose_panel_change: {
     name: 'Tutor: propose a panel change',
     description:
@@ -124,8 +136,10 @@ const unit: SeedUnit = {
     // propose_pattern's definition advertises the pattern model's limits and lists.
     '../../../lib/app/sequencer/pattern.ts',
     '../../../lib/app/bank/read.ts',
-    // search_databank's definition advertises its MAX_QUERY_LENGTH.
+    // search_databank, find_sounds and find_patterns advertise its MAX_QUERY_LENGTH.
     '../../../lib/app/bank/search.ts',
+    // find_patterns lists the roles.
+    '../../../lib/app/patterns/library-roles.ts',
   ],
   async run({ prisma, logger }) {
     for (const tool of TUTOR_TOOLS) {

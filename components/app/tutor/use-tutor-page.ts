@@ -38,6 +38,8 @@ export interface PageParts {
   /** One of the visitor's own patches is still being read, so what is on the panel is not known yet. */
   opening: boolean;
   patch: PageState['patch'];
+  /** How the patch sounds, if the page has already worked it out for its pattern pickers. Reads nothing itself. */
+  reading: () => PageState['reading'] | null;
   /** The lesson on the panel: whose it is, its steps, and the one it is at (0 for step 0). */
   lesson: { id: string; steps: number; step: number | null } | null;
   /** What each view is now, or null where this synth does not have it. */
@@ -98,6 +100,8 @@ export interface TutorPage {
   covers: (view: PageView) => boolean;
   /** Why the action is not possible now, in the visitor's words, or null when it is. */
   blocked: (a: PageAction) => string | null;
+  /** Why another patch cannot be put on the panel now, or null when it can. */
+  noPatch: string | null;
   /** Whether opening a view puts the tutor's sheet away, below `lg`. */
   hides: (view: PageView, lit: boolean) => boolean;
   /** Lets go of the tutor's note and drops those still to come: the learner has stopped or replaced the sound. */
@@ -133,6 +137,7 @@ const TAKES_PANEL: readonly PageView[] = ['routing', 'sections', 'tour'];
 /** Modal dialogs. */
 const DIALOGS: readonly PageView[] = ['scope', 'history', 'limits'];
 
+const OPENING = 'Your patch is still opening. Try again in a moment.';
 const MISSING: Partial<Record<PageView, string>> = {
   routing: 'This synth has no signal diagram.',
   live_signal: 'This synth has no live signal to show.',
@@ -264,6 +269,7 @@ export function useTutorPage(parts: PageParts): TutorPage {
     p.show[view](on);
   };
 
+  const noPatch = p.away ?? (p.opening ? OPENING : null);
   const blocked = (a: PageAction): string | null => {
     if (p.away) return p.away;
     if (a.action === 'open') {
@@ -273,7 +279,7 @@ export function useTutorPage(parts: PageParts): TutorPage {
     }
     if (a.action === 'set_tempo' && p.tempoHeld) return p.tempoHeld;
     if (!isReplace(a)) return null;
-    if (p.opening) return 'Your patch is still opening. Try again in a moment.';
+    if (p.opening) return OPENING;
     const to = p.target(a);
     if (a.action === 'go_to_step' || a.action === 'finish_lesson') {
       if (!p.lesson) return 'The patch on the panel has no lesson.';
@@ -289,22 +295,27 @@ export function useTutorPage(parts: PageParts): TutorPage {
   };
 
   return {
-    state: () => ({
-      patch: p.patch,
-      lesson: p.lesson && { steps: p.lesson.steps, step: p.lesson.step },
-      open: PAGE_VIEWS.filter((v) => p.views[v]),
-      playing: p.playing,
-      sound: sound.on(),
-      tempo: p.tempo,
-      backing: p.backing,
-      effects: p.fx(),
-    }),
+    state: () => {
+      const reading = p.reading();
+      return {
+        patch: p.patch,
+        lesson: p.lesson && { steps: p.lesson.steps, step: p.lesson.step },
+        open: PAGE_VIEWS.filter((v) => p.views[v]),
+        playing: p.playing,
+        sound: sound.on(),
+        tempo: p.tempo,
+        backing: p.backing,
+        effects: p.fx(),
+        ...(reading ? { reading } : {}),
+      };
+    },
     lessonId: p.lesson?.id ?? null,
     soundOn: sound.on,
     startSound: sound.start,
     covers: (view) =>
       TAKES_PANEL.includes(view) || DIALOGS.includes(view) || (view === 'sequencer' && p.small),
     blocked,
+    noPatch,
     hides,
     settled,
     silence,

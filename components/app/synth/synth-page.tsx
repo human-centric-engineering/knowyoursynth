@@ -54,6 +54,7 @@ import { apiClient } from '@/lib/api/client';
 import { useSession } from '@/lib/auth/client';
 import type { PublicSound, UserSoundDetail } from '@/lib/app/sounds/data';
 import type { PublicPattern } from '@/lib/app/patterns/data';
+import { styleWordsOf } from '@/lib/app/sequencer/drums';
 import { MAX_BPM, MIN_BPM, type Pattern } from '@/lib/app/sequencer/pattern';
 import { lessonPreset } from '@/lib/app/sounds/lesson';
 import {
@@ -278,6 +279,7 @@ import { logger } from '@/lib/logging';
 import { Tour } from '@/components/app/synth/tour';
 import type { TutorDesign } from '@/components/app/tutor/apply';
 import { TutorPanel } from '@/components/app/tutor/tutor-panel';
+import type { LibraryHost } from '@/components/app/tutor/use-library-cards';
 import { useTutorPage } from '@/components/app/tutor/use-tutor-page';
 import type { ReplaceAction } from '@/lib/app/tutor/page-actions';
 import { useSplitPoint } from '@/components/app/synth/split-point';
@@ -3505,6 +3507,7 @@ function Synth({
     panel: tutorPanel,
     away: blankMember ? `The ${synthDef.name}’s own panel is not on the page now.` : null,
     opening: ownSoundPending,
+    reading: () => patchReadings.known(synthDef, tutorPanel, suggestStart),
     patch:
       openSound || ownSoundPending
         ? { from: 'own' }
@@ -3598,6 +3601,50 @@ function Synth({
       isHeld: (n) => downRef.current.has(n) || heldRef.current.has(n),
     },
   });
+  // The library patches and patterns the tutor finds (t-440): each goes on as the page's own picker for it puts it on.
+  const tutorPreset = (x: { synthId: string; id: string }) =>
+    x.synthId === synthId
+      ? detail.sounds.find((p) => p.id === x.id)
+      : siblings.find((s) => s.key === `${x.synthId}/${x.id}`)?.preset;
+  const tutorLibrary: LibraryHost = {
+    synthId,
+    panel: tutorPanel,
+    open:
+      openSound || ownSoundPending || sharedPanel || designed
+        ? null
+        : sibling
+          ? sibling.key
+          : preset
+            ? `${synthId}/${preset.id}`
+            : null,
+    noPatch: tutorPage.noPatch,
+    panelOf: (x) => {
+      const p = tutorPreset(x);
+      return p ? presetState(synthDef, p) : null;
+    },
+    loadSound: (x) =>
+      undoable(() =>
+        x.synthId === synthId ? selectPreset(x.id) : openSibling(`${x.synthId}/${x.id}`)
+      ).undo,
+    pattern: seq.pattern,
+    patternId: pickerCurrent,
+    loadPattern: (view) => {
+      const held = loadPattern(view.pattern, {
+        id: null,
+        name: view.name,
+        libraryId: view.id,
+        inspiredBy: styleWordsOf(view.inspiredBy) ?? undefined,
+      });
+      if (!held) return null;
+      riffToPattern();
+      // As a pattern the tutor wrote does: below `lg` the sequencer's sheet would cover the answer.
+      if (!small) {
+        revealRack();
+        setSeqOpen(true);
+      }
+      return { undo: seqUndo };
+    },
+  };
   const { silence: hush } = tutorPage;
   useEffect(() => {
     hushTutor.current = hush;
@@ -3617,6 +3664,7 @@ function Synth({
       tempo={tempoBpm}
       setPattern={setTutorPattern}
       page={tutorPage}
+      library={tutorLibrary}
       ask={tutorAsk}
       fill
       shown={(small ? sheet === 'tutor' : tutorOpen) && !blankMember}

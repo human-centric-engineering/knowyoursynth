@@ -27,6 +27,8 @@
  * - **The page's own controls** (t-438): what a `use_page` result asks for is done as its frame arrives, once, and never
  *   from a conversation read back. What replaces the patch, what needs the sound when it is off, and a view that would
  *   cover the walkthrough this answer lit, wait under the answer as buttons instead.
+ * - **Library results** (t-440) are cards under the answer, which load nothing until pressed (`use-library-cards.ts`). A
+ *   conversation carried on says only that there were some.
  * - **A failure stays in the panel.** Every error ends the turn with a line in the transcript, and nothing else on the
  *   page waits on a turn.
  */
@@ -69,6 +71,7 @@ import {
   type PageAction,
   type PageView,
 } from '@/lib/app/tutor/page-actions';
+import { addFound, readFound, type Found } from '@/lib/app/tutor/library-results';
 import { PageStateSchema, type PageState } from '@/lib/app/tutor/page-state';
 import { logger } from '@/lib/logging';
 
@@ -177,6 +180,10 @@ export interface TutorMessage {
   walkthrough?: Walkthrough;
   /** What the turn's searches found, in the order found. None means the answer is the tutor's own knowledge. */
   sources?: TutorSource[];
+  /** The library patches and patterns the turn's searches found, the last search's first. */
+  found?: Found[];
+  /** From a conversation carried on: the answer had library results, which are not brought back. */
+  hadFound?: true;
   error?: string;
 }
 
@@ -197,6 +204,7 @@ const ConversationSchema = z.object({
           role: z.enum(['user', 'assistant']),
           content: z.string(),
           ended: z.enum(['stopped', 'failed', 'cost']).optional(),
+          library: z.boolean().optional(),
           // Each source on its own: one this build would not take is left out, not the conversation.
           sources: z
             .array(z.unknown())
@@ -470,6 +478,7 @@ export function useTutorChat(host: TutorHost): TutorChat {
             role: m.role,
             text: m.content,
             ...(m.sources.length ? { sources: m.sources } : {}),
+            ...(m.library ? { hadFound: true as const } : {}),
             ...(m.ended ? { error: PAST[m.ended], past: true } : {}),
           }))
         );
@@ -600,9 +609,15 @@ export function useTutorChat(host: TutorHost): TutorChat {
   const takeResults = useCallback(
     (turn: Turn, results: { capabilitySlug: string; result: unknown }[]) => {
       const { def } = hostRef.current;
-      const found = results.flatMap((r) => readSources(r.capabilitySlug, r.result));
-      if (found.length)
-        patch(turn.assistantId, (m) => ({ ...m, sources: addSources(m.sources ?? [], found) }));
+      const sources = results.flatMap((r) => readSources(r.capabilitySlug, r.result));
+      if (sources.length)
+        patch(turn.assistantId, (m) => ({ ...m, sources: addSources(m.sources ?? [], sources) }));
+      const found = results.flatMap((r) => readFound(r.capabilitySlug, r.result));
+      if (found.length) {
+        patch(turn.assistantId, (m) => ({ ...m, found: addFound(m.found ?? [], found) }));
+        // Something to press: a view that would put the tutor's sheet away over it waits.
+        turn.leaves = true;
+      }
       const proposals = results.flatMap((r) => {
         const p = readProposal(def, r.capabilitySlug, r.result);
         return p ? [p] : [];
@@ -813,7 +828,13 @@ export function useTutorChat(host: TutorHost): TutorChat {
       try {
         if ((await request(turn, message, controller)) === 'new-conversation') {
           conversationId.current = undefined;
-          patch(turn.assistantId, (m) => ({ ...m, text: '', sources: undefined, page: undefined }));
+          patch(turn.assistantId, (m) => ({
+            ...m,
+            text: '',
+            sources: undefined,
+            found: undefined,
+            page: undefined,
+          }));
           setMessages((prev) => {
             const at = prev.findIndex((m) => m.id === turn.assistantId);
             const note: TutorMessage = {

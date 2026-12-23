@@ -19,7 +19,7 @@ import { soundFeatures, type SoundFeatures } from '@/lib/app/synths/lib/soundkin
 import type { EngineParams, SynthDef } from '@/lib/app/synths/contract';
 import { engineOf } from '@/lib/app/synths/lib/predict';
 import type { PanelState } from '@/lib/app/synths/lib/patch';
-import { SoundFeaturesSchema } from '@/lib/app/patterns/suggest';
+import { movedFar, SoundFeaturesSchema } from '@/lib/app/patterns/suggest';
 
 /**
  * How long the worker has to answer its first reading before it is taken as blocked: loading the worker's script and
@@ -215,7 +215,17 @@ export interface PatchReadings {
   startPanel(start: PatchStart): PanelState;
   /** What the start sound sounds like as it came, read once per start. */
   start(def: SynthDef, start: PatchStart, opts?: ReadOptions): Promise<SoundFeatures>;
+  /**
+   * What this panel sounds like if that is already known, and whether it is still the start sound as it came or near it.
+   * Null when it has not been read. Reads nothing itself, so asking costs nothing (the tutor's question, t-440).
+   */
+  known(def: SynthDef, panel: PanelState, start: PatchStart | null): KnownReading | null;
   dispose(): void;
+}
+
+export interface KnownReading {
+  features: SoundFeatures;
+  asCame: boolean;
 }
 
 /** How many panels' readings are kept; the oldest goes first. */
@@ -225,11 +235,16 @@ interface Kept {
   def: SynthDef;
   panel: PanelState;
   features: Promise<SoundFeatures>;
+  /** The same, once it has been read. */
+  read?: SoundFeatures;
 }
 
 export function createPatchReadings(reader: KindReader): PatchReadings {
   let panels: Kept[] = [];
-  let starts = new WeakMap<PatchStart, { panel?: PanelState; features?: Promise<SoundFeatures> }>();
+  let starts = new WeakMap<
+    PatchStart,
+    { panel?: PanelState; features?: Promise<SoundFeatures>; read?: SoundFeatures }
+  >();
 
   /**
    * A reading kept for whoever asks next. One that fails is let go, so the next ask tries again. One skipped for
@@ -274,7 +289,10 @@ export function createPatchReadings(reader: KindReader): PatchReadings {
         () => panels.find((k) => k.def === def && samePanel(k.panel, panel))?.features,
         () => {
           const k: Kept = { def, panel, features: readOf(def, () => panel, opts) };
-          k.features.catch(() => (panels = panels.filter((x) => x !== k)));
+          k.features.then(
+            (read) => (k.read = read),
+            () => (panels = panels.filter((x) => x !== k))
+          );
           panels = [...panels, k].slice(-KEEP_PANELS);
           return k.features;
         },
@@ -290,13 +308,31 @@ export function createPatchReadings(reader: KindReader): PatchReadings {
           const kept = starts.get(start) ?? {};
           kept.features = features;
           starts.set(start, kept);
-          features.catch(() => {
-            if (starts.get(start)?.features === features) delete kept.features;
-          });
+          features.then(
+            (read) => (kept.read = read),
+            () => {
+              if (starts.get(start)?.features === features) delete kept.features;
+            }
+          );
           return features;
         },
         opts
       );
+    },
+    known(def, panel, start) {
+      const was = start ? starts.get(start)?.read : undefined;
+      let untouched = false;
+      try {
+        untouched = !!start && samePanel(panel, startPanel(start));
+      } catch {
+        // The start sound's panel cannot be worked out, so nothing is known of it.
+      }
+      const features =
+        panels.find((k) => k.def === def && k.read && samePanel(k.panel, panel))?.read ??
+        (untouched ? was : undefined);
+      return features
+        ? { features, asCame: untouched || (!!was && !movedFar(was, features)) }
+        : null;
     },
     dispose() {
       reader.dispose();

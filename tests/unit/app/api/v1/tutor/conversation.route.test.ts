@@ -446,6 +446,43 @@ describe('GET /api/v1/tutor/conversation', () => {
     ]);
   });
 
+  it('says which answers found library patches or patterns, but not what they found (t-440)', async () => {
+    const row = {
+      id: 'glow',
+      synthId: 'cat',
+      synthName: 'CAT',
+      name: 'Glow',
+      about: 'A pad',
+      reason: 'matches pad',
+    };
+    const found = (minute: number, results: unknown[]) => ({
+      id: `t${minute}`,
+      role: 'tool',
+      content: JSON.stringify({ success: true, data: { results } }),
+      createdAt: at(minute),
+      capabilitySlug: 'find_sounds',
+    });
+    serve([
+      conversation({
+        messages: [
+          { id: 'm1', role: 'user', content: 'A pad?', createdAt: at(1) },
+          found(2, [row]),
+          { id: 'm3', role: 'assistant', content: 'Try Glow.', createdAt: at(3) },
+          { id: 'm4', role: 'user', content: 'A xyzzy?', createdAt: at(4) },
+          found(5, []),
+          { id: 'm6', role: 'assistant', content: 'There is none.', createdAt: at(6) },
+        ],
+      }),
+    ]);
+    const body = await (await get()).json();
+    expect(body.data.conversation.messages).toEqual([
+      { role: 'user', content: 'A pad?' },
+      { role: 'assistant', content: 'Try Glow.', library: true },
+      { role: 'user', content: 'A xyzzy?' },
+      { role: 'assistant', content: 'There is none.' },
+    ]);
+  });
+
   it("keeps an answer's sources when the transcript opens on it, its question cut off", async () => {
     const found = {
       success: true,

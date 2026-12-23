@@ -5,13 +5,15 @@
  *
  * The panel and pattern tools read what the stream route passed as `entityContext` and only propose; `show_on_panel` only
  * points; `use_page` asks the page for one of a closed list of actions; `get_unusual_notes` reads the catalogue, as
- * `explain_signal` does for a lesson's step titles, `search_databank` the databank, and `web_search` asks Brave. None
- * writes anything. Only `web_search` reads anything about the caller: their daily allowance, which each search counts
- * against.
+ * `explain_signal` does for a lesson's step titles; `find_sounds` and `find_patterns` search the app's own library,
+ * `search_databank` the databank, and `web_search` asks Brave. None writes anything. Two read anything about the caller:
+ * `web_search` their daily allowance, which each search counts against, and `find_sounds` only whether there is one.
  */
 import { DescribeSynthCapability } from '@/lib/app/tutor/describe-synth';
 import { DesignSoundCapability } from '@/lib/app/tutor/design-sound';
 import { ExplainSignalCapability } from '@/lib/app/tutor/explain-signal';
+import { FindPatternsCapability } from '@/lib/app/tutor/find-patterns';
+import { FindSoundsCapability } from '@/lib/app/tutor/find-sounds';
 import { GetPanelCapability } from '@/lib/app/tutor/get-panel';
 import { GetPatternCapability } from '@/lib/app/tutor/get-pattern';
 import { GetUnusualNotesCapability } from '@/lib/app/tutor/get-unusual-notes';
@@ -29,6 +31,8 @@ export const TUTOR_TOOLS = [
   new GetUnusualNotesCapability(),
   new ShowOnPanelCapability(),
   new UsePageCapability(),
+  new FindSoundsCapability(),
+  new FindPatternsCapability(),
   new ProposePanelChangeCapability(),
   new DesignSoundCapability(),
   new GetPatternCapability(),

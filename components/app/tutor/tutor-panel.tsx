@@ -22,6 +22,7 @@ import {
   proposalRows,
   type TutorDesign,
 } from '@/components/app/tutor/apply';
+import { ResultCards, RESULTS_GONE } from '@/components/app/tutor/result-cards';
 import { TutorSources } from '@/components/app/tutor/sources';
 import { WalkthroughCard } from '@/components/app/tutor/walkthrough-card';
 import { askLabel } from '@/components/app/tutor/page-actions';
@@ -34,6 +35,11 @@ import {
   type PageAsk,
   type TutorMessage,
 } from '@/components/app/tutor/use-tutor-chat';
+import {
+  useLibraryCards,
+  type LibraryCards,
+  type LibraryHost,
+} from '@/components/app/tutor/use-library-cards';
 import { FieldHelp } from '@/components/ui/field-help';
 import type { Pattern } from '@/lib/app/sequencer/pattern';
 import type { SynthDef } from '@/lib/app/synths/contract';
@@ -47,7 +53,8 @@ const SUGGESTIONS = [
   'Show me round this synth',
   'Why does this sound the way it does?',
   'How do I make it darker and rounder?',
-  'What should I change to make it more aggressive?',
+  'Find me a warm pad to learn from',
+  'Find a pattern that suits this sound',
   'Design a deep, wobbling dub bass',
   'Design a glassy bell with a long tail',
 ] as const;
@@ -78,6 +85,8 @@ export interface TutorPanelProps {
   setPattern: TutorHost['setPattern'];
   /** The page's views and controls, which the tutor may use (`useTutorPage`). */
   page: TutorHost['page'];
+  /** What the page lends the cards of library patches and patterns the tutor found. */
+  library: LibraryHost;
   /** A question to put in the composer (the library's "ask the tutor"); `n` makes the same text ask again. */
   ask?: { text: string; n: number } | null;
   /** In a bottom sheet (`f-phone-and-tablet` t-66): fill it, the conversation taking the room the composer leaves. */
@@ -138,6 +147,7 @@ function SignedInTutor({
   tempo,
   setPattern,
   page,
+  library,
   ask,
   fill = false,
   shown = true,
@@ -157,6 +167,7 @@ function SignedInTutor({
     pointed,
     page,
   });
+  const cards = useLibraryCards(library);
   const open = chat.walkthrough;
   const only = compact && !!open;
   const openId = open?.messageId;
@@ -198,6 +209,7 @@ function SignedInTutor({
     last?.walkthrough,
     last?.page,
     last?.sources,
+    last?.found,
     last?.error,
   ]);
 
@@ -262,6 +274,7 @@ function SignedInTutor({
               key={m.id}
               message={m}
               chat={chat}
+              cards={cards}
               def={def}
               endsTurn={chat.messages[i + 1]?.role !== 'assistant'}
             />
@@ -339,9 +352,14 @@ function SignedInTutor({
               waits for you to apply it, and a patch it designs opens on the panel with its lesson.
               It can also open the page&apos;s views, such as the signal diagram and the scope, play
               and stop, and take you to a lesson step. Either can be undone while the panel still
-              shows it. It can also write a pattern for the sequencer, or change the one you have
-              (&ldquo;Make the second half busier&rdquo;), which waits for you to apply it in the
-              same way.
+              shows it.
+            </p>
+            <p className="mt-2">
+              Ask for a patch or a pattern to play (&ldquo;Find me a warm pad&rdquo;) and it
+              searches the app&apos;s library. What it finds is listed under the answer, and nothing
+              loads until you press Load, which has an Undo. It can also write a pattern for the
+              sequencer, or change the one you have (&ldquo;Make the second half busier&rdquo;),
+              which waits for you to apply it in the same way.
             </p>
             <p className="mt-2">
               Each question counts towards today&apos;s allowance, including one the tutor could not
@@ -388,11 +406,13 @@ function SignedInTutor({
 function Message({
   message: m,
   chat,
+  cards,
   def,
   endsTurn,
 }: {
   message: TutorMessage;
   chat: TutorChat;
+  cards: LibraryCards;
   def: SynthDef;
   /**
    * The turn's last answer. A carried-on turn can show two: a line the tutor wrote before it searched ("Let me look
@@ -400,8 +420,9 @@ function Message({
    */
   endsTurn: boolean;
 }) {
-  // The own-knowledge label goes under a finished answer whose turn found no source.
-  const ownKnowledge = endsTurn && !!m.text && !m.answering && !m.error;
+  // The own-knowledge label goes under a finished answer whose turn found no source, nor anything in the library.
+  const ownKnowledge =
+    endsTurn && !!m.text && !m.answering && !m.error && !m.found?.length && !m.hadFound;
   if (m.role === 'note') return <p className="text-[13px] text-(--kys-faint)">{m.text}</p>;
   if (m.role === 'user')
     return (
@@ -417,6 +438,10 @@ function Message({
       {m.proposal && <ProposalChip message={m} chat={chat} def={def} />}
       {m.pattern && <PatternChip message={m} chat={chat} />}
       {m.design && <DesignChip message={m} chat={chat} />}
+      {m.found && (
+        <ResultCards messageId={m.id} found={m.found} cards={cards} waiting={!!m.answering} />
+      )}
+      {m.hadFound && <p className="mt-2 text-[12.5px] text-(--kys-faint)">{RESULTS_GONE}</p>}
       {(!!m.sources?.length || ownKnowledge) && <TutorSources sources={m.sources ?? []} />}
       {m.error && (
         <p role={m.past ? undefined : 'alert'} className="mt-2 text-[13.5px] text-(--kys-warn)">

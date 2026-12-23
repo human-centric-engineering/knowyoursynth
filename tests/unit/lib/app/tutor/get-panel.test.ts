@@ -8,7 +8,7 @@
 import { describe, expect, it } from 'vitest';
 import { GetPanelCapability } from '@/lib/app/tutor/get-panel';
 import { presetState } from '@/lib/app/synths/lib/patch';
-import { manyCables, panelContext, synth, testPage } from '@/tests/helpers/tutor';
+import { manyCables, panelContext, synth, testPage, testReading } from '@/tests/helpers/tutor';
 
 const tool = new GetPanelCapability();
 const modelD = synth('model-d');
@@ -111,6 +111,10 @@ describe('get_panel', () => {
     const page = testPage({ playing: true });
     const told = await tool.execute({}, panelContext(modelD, { page }));
     expect(told.data?.page).toEqual(page);
+    // The detector's numbers are for `find_patterns` (t-440), not for the model to read.
+    const reading = testReading();
+    const read = await tool.execute({}, panelContext(modelD, { page: { ...page, reading } }));
+    expect(read.data?.page).toEqual(page);
     const not = await tool.execute({}, panelContext(modelD));
     expect(not.data?.page).toBeNull();
   });
