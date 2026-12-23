@@ -5,9 +5,10 @@
  * An estimate, from turns written out below as a good answer would go. The tools are the real ones, run on the smoke
  * run's panels against the local database, so what they return is what the model would read. Each step is charged for all
  * that is sent again: the instructions, the tool definitions, the synth's context, the question, and every call and result so far. Tokens are
- * counted by Sunrise's tokeniser for the model and priced by its `calculateCost`. "Cached" is what Sunrise's Claude
- * provider asks for: each step reads what the last one sent at a tenth of the price, and writes what is new at a quarter
- * more. "At the last tools" is what has been spent when the last tools are asked for, which is where Sunrise checks the
+ * counted by Sunrise's tokeniser for the model and priced by its `calculateCost`, as the cost log and the per-turn cap are.
+ * "Cost" is with the caching Sunrise asks Claude for: each step reads what the last one sent at a tenth of the price, and
+ * writes what is new at a quarter more. "No caching" is the worst case. OpenAI caches by itself, but the registry has no
+ * price for it, so both columns are the full one. "At the last tools" is what has been spent when the last tools are asked for, which is where Sunrise checks the
  * per-turn cap before it runs them. A first question; one asked later in a conversation carries the earlier ones too.
  *
  * Needs `npm run db:seed`. Writes nothing.
@@ -17,7 +18,7 @@ import { FULL_CATALOGUE } from '@/lib/app/catalogue/scope';
 import { getServedSound } from '@/lib/app/catalogue/served-sound';
 import { TUTOR_INSTRUCTIONS } from '@/lib/app/tutor/agent';
 import { synthContext } from '@/lib/app/tutor/context';
-import { priceTurn, type TurnStep } from '@/lib/app/tutor/evals/cost';
+import { priceTurn, sharedPrefixSaving, type TurnStep } from '@/lib/app/tutor/evals/cost';
 import { PANEL_CASES, sceneOf } from '@/lib/app/tutor/evals/panel-cases';
 import { TUTOR_TOKEN_LIMITS, tutorSize } from '@/lib/app/tutor/evals/size';
 import { TUTOR_TOOLS } from '@/lib/app/tutor/tools';
@@ -287,7 +288,16 @@ async function main() {
   const played = [];
   for (const turn of turns) played.push({ turn, played: await play(turn) });
   for (const model of MODELS) {
-    row(model, 'Steps', 'Tokens in', 'Tokens out', 'Cost', 'Cached', 'At the last tools', 'Cached');
+    row(
+      model,
+      'Steps',
+      'Tokens in',
+      'Tokens out',
+      'Cost',
+      'No caching',
+      'At the last tools',
+      'No caching'
+    );
     row(...Array.from({ length: 8 }, () => '---'));
     let run = { plain: 0, cached: 0 };
     for (const p of played) {
@@ -298,10 +308,10 @@ async function main() {
         steps,
         n(t.input),
         n(t.output),
-        usd(t.plain),
         usd(t.cached),
-        usd(t.atLastTools.plain),
-        usd(t.atLastTools.cached)
+        usd(t.plain),
+        usd(t.atLastTools.cached),
+        usd(t.atLastTools.plain)
       );
       const cases = p.turn.cases.length;
       run = { plain: run.plain + t.plain * cases, cached: run.cached + t.cached * cases };
@@ -311,11 +321,16 @@ async function main() {
       '',
       '',
       '',
-      usd(run.plain),
       usd(run.cached),
+      usd(run.plain),
       '',
       ''
     );
+    const saved = sharedPrefixSaving(model, fixed) * (PANEL_CASES.length - 1);
+    if (saved)
+      console.log(
+        `\nWith the instructions and tools still cached from the turn before, the run is about ${usd(run.cached - saved)}.`
+      );
     console.log('');
   }
 }

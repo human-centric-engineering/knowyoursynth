@@ -4,7 +4,7 @@
  * @see lib/app/tutor/evals/cost.ts
  */
 import { describe, expect, it } from 'vitest';
-import { priceTurn } from '@/lib/app/tutor/evals/cost';
+import { priceTurn, sharedPrefixSaving } from '@/lib/app/tutor/evals/cost';
 import { calculateCost } from '@/lib/orchestration/llm/cost-tracker';
 import { tokeniserForModel } from '@/lib/orchestration/llm/tokeniser';
 
@@ -35,5 +35,18 @@ describe('priceTurn', () => {
     expect(cost.atLastTools.plain).toBeCloseTo(asked, 10);
     // The second step reads the first one's text back at a tenth of the price.
     expect(cost.cached).toBeLessThan(cost.plain);
+  });
+});
+
+describe('sharedPrefixSaving', () => {
+  it('is the write a warm cache spares, less the read', () => {
+    const tokens = count(text.fixed);
+    const plain = calculateCost(MODEL, tokens, 0).totalCostUsd;
+    // Claude writes at 1.25 times the input price and reads at a tenth.
+    expect(sharedPrefixSaving(MODEL, text.fixed)).toBeCloseTo(plain * 1.15, 10);
+  });
+
+  it('is nothing on a model with no cache price in the registry', () => {
+    expect(sharedPrefixSaving('gpt-4.1', text.fixed)).toBe(0);
   });
 });

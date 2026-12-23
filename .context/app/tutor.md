@@ -152,36 +152,46 @@ The turns are written out in the script as a good answer would go, with the real
 priced by Sunrise's `calculateCost` from the prices in its model registry. On `claude-sonnet-4-6` ($3 a million tokens in,
 $15 out):
 
-| Turn, a conversation's first      | Model steps | Tokens in | Tokens out | Before t-443 | Now    | Now, cached | At the last tools | Cached |
-| --------------------------------- | ----------- | --------- | ---------- | ------------ | ------ | ----------- | ----------------- | ------ |
-| Explain a control                 | 3           | 29,223    | 305        | $0.099       | $0.092 | $0.048      | $0.059            | $0.041 |
-| Walkthrough                       | 3           | 32,459    | 349        | $0.109       | $0.103 | $0.056      | $0.066            | $0.049 |
-| Find a patch                      | 2           | 19,258    | 250        | $0.066       | $0.062 | $0.044      | $0.028            | $0.035 |
-| Make it darker                    | 3           | 30,152    | 260        | $0.101       | $0.094 | $0.049      | $0.059            | $0.042 |
-| Design a bass (Model D)           | 4           | 51,600    | 2,725      | $0.205       | $0.196 | $0.118      | $0.138            | $0.092 |
-| Design a pad (DeepMind)           | 4           | 49,237    | 2,522      | $0.195       | $0.186 | $0.111      | $0.131            | $0.087 |
-| Design a bass, refused and mended | 5           | 69,597    | 5,175      | $0.297       | $0.286 | $0.169      | $0.222            | $0.142 |
-| Write a pattern                   | 3           | 32,043    | 674        | $0.113       | $0.106 | $0.061      | $0.067            | $0.050 |
-| Choose the drums                  | 2           | 18,570    | 71         | $0.061       | $0.057 | $0.039      | $0.028            | $0.035 |
-| The smoke run, 14 turns           |             |           |            | $1.49        | $1.40  | $0.82       |                   |        |
+| Turn, a conversation's first      | Model steps | Tokens in | Tokens out | Cost   | No caching | No caching, before t-443 | At the last tools | No caching |
+| --------------------------------- | ----------- | --------- | ---------- | ------ | ---------- | ------------------------ | ----------------- | ---------- |
+| Explain a control                 | 3           | 29,223    | 305        | $0.048 | $0.092     | $0.099                   | $0.041            | $0.059     |
+| Walkthrough                       | 3           | 32,459    | 349        | $0.056 | $0.103     | $0.109                   | $0.049            | $0.066     |
+| Find a patch                      | 2           | 19,258    | 250        | $0.044 | $0.062     | $0.066                   | $0.035            | $0.028     |
+| Make it darker                    | 3           | 30,152    | 260        | $0.049 | $0.094     | $0.101                   | $0.042            | $0.059     |
+| Design a bass (Model D)           | 4           | 51,600    | 2,725      | $0.118 | $0.196     | $0.205                   | $0.092            | $0.138     |
+| Design a pad (DeepMind)           | 4           | 49,237    | 2,522      | $0.111 | $0.186     | $0.195                   | $0.087            | $0.131     |
+| Design a bass, refused and mended | 5           | 69,597    | 5,175      | $0.169 | $0.286     | $0.297                   | $0.142            | $0.222     |
+| Write a pattern                   | 3           | 32,043    | 674        | $0.061 | $0.106     | $0.113                   | $0.050            | $0.067     |
+| Choose the drums                  | 2           | 18,570    | 71         | $0.039 | $0.057     | $0.061                   | $0.035            | $0.028     |
+| The smoke run, 14 turns           |             |           |            | $0.82  | $1.40      | $1.49                    |                   |            |
 
-"Cached" is what Sunrise asks Claude for: each step reads what the last one sent at a tenth of the price. "At the last
-tools" is what has been spent when the turn's last tools are asked for. The designs take the steps the instructions
-prescribe and are as long as two of the library's own six-step lessons (`throbbing-machine-bass`, `bloom-chord-pad`), about
-2,000 to 2,200 tokens. The smoke run comes to about $0.47 on `claude-haiku-4-5` ($0.27 cached) and $0.84 on `gpt-4.1`. A
-question later in a conversation costs more, since it carries the earlier ones.
+**"Cost" is what Claude costs.** Sunrise asks it to cache the tools and instructions, and from the second step all that
+has been sent so far, so each step reads what the last one sent at a tenth of the price. The cost log and the per-turn cap
+count at the same prices. "No caching" is the worst case, when nothing is read back. "At the last tools" is what has been
+spent when the turn's last tools are asked for. The designs take the steps the instructions prescribe and are as long as
+two of the library's own six-step lessons (`throbbing-machine-bass`, `bloom-chord-pad`), about 2,000 to 2,200 tokens. The
+smoke run comes to about $0.27 on `claude-haiku-4-5`. A question later in a conversation carries the earlier ones, so it
+sends more.
 
-**A design against the $0.20 per-turn cap, on Sonnet with nothing cached:**
+The instructions and tools are the same on every synth, and Claude keeps them for five minutes after they were last used.
+So a turn that follows another inside five minutes reads them too, and saves about $0.03 on Sonnet. The smoke run's turns
+do, which brings the run down to about $0.42, an estimate as the rest are.
 
-- **A design just fits**, at $0.19 to $0.20, with nothing to spare. One of 3,000 tokens, the size `agent.ts` allows for,
-  comes to about $0.21. It is still delivered, since the cap is passed only by the reply, but with the line that says the
-  answer cost too much.
-- **A design refused once and mended does not fit.** It has spent $0.22 when the mended design is asked for, so Sunrise
-  ends the turn there: the mended design never runs, and the learner gets the cost line and no patch.
-- **Cached, both fit** ($0.12 and $0.17), as they do on Haiku and GPT-4.1. A mended design on Sonnet comes to less than
-  the cap by about three cents, so a long conversation can still pass it.
+**OpenAI caches by itself**, with nothing to ask for, but Sunrise's data has no price for a cached token there. So the log
+and the cap count every token at the full price, more than the bill. On `gpt-4.1` the smoke run counts as about $0.84.
 
-The cap is the admin's to raise. t-443 left it.
+**A design fits the $0.20 per-turn cap, and so does one refused once and mended:**
+
+| Counted against the cap | A design       | Refused once and mended |
+| ----------------------- | -------------- | ----------------------- |
+| `claude-sonnet-4-6`     | $0.11 to $0.12 | $0.17                   |
+| `claude-haiku-4-5`      | $0.04          | $0.06                   |
+| `gpt-4.1`, full price   | $0.11          | $0.16                   |
+
+A mended design on Sonnet has about three cents to spare, so one late in a long conversation can pass the cap. In the
+worst case, with nothing cached, a design on Sonnet only just fits ($0.19 to $0.20), and a mended one does not: $0.22 is
+spent when the mended design is asked for, so Sunrise ends the turn before it runs, and the learner gets the cost line and
+no patch. The cap is the admin's to raise; t-443 left it.
 
 ## The routes
 
@@ -819,7 +829,9 @@ A pass says the answer had the right parts, not that it was well put: read the r
 4. After `--`: `--only=adsr,darker` asks some of the cases, and `--min=80` fails the run under that score.
 5. Copy the row it prints last into the table. `npm run -s smoke:tutor | grep -v prisma:query` hides the database log.
 
-A run costs about $1.40 on `claude-sonnet-4-6` with no caching, $0.82 with ([What a turn costs](#what-a-turn-costs)).
+A run costs about $0.82 on `claude-sonnet-4-6`, and probably nearer $0.42, since its turns follow each other
+while the instructions and tools are still cached. With no caching at all it would be $1.40
+([What a turn costs](#what-a-turn-costs)). These are estimates.
 There is no exact ceiling: the $0.20 cap is checked after each model step, so it stops a turn from going on, and the step
 that passes it is already paid for. Fourteen turns that all reached it would cost $2.80 and up to a step more each. It fails when a turn was not answered or logged no cost, or
 the score is under `--min`; without `--min` a wrong answer only lowers the score. The logged cost is also the check that

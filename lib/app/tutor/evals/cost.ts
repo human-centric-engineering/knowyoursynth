@@ -24,9 +24,9 @@ export interface TurnText {
 export interface TurnCost {
   input: number;
   output: number;
-  /** In US dollars, with nothing cached. */
+  /** In US dollars, with nothing cached: the worst case on Claude. */
   plain: number;
-  /** The same when each step reads what the last one sent from the cache, and writes what is new to it. */
+  /** What Claude costs through Sunrise, which asks for caching: each step reads what the last one sent from the cache, and writes what is new. */
   cached: number;
   /**
    * What had been spent when the last tools were asked for: over the per-turn cap there, and Sunrise ends the turn
@@ -59,4 +59,15 @@ export function priceTurn(model: string, turn: TurnText): TurnCost {
   }
   step(turn.reply);
   return total;
+}
+
+/**
+ * What a turn saves when the turn before it, on any synth, left `fixed` in the cache: a read in place of a write.
+ * Nothing on a model with no cache price.
+ */
+export function sharedPrefixSaving(model: string, fixed: string): number {
+  const tokens = tokeniserForModel(model).count(fixed);
+  const cost = (usage: Parameters<typeof calculateCost>[3]) =>
+    calculateCost(model, tokens, 0, usage).totalCostUsd;
+  return cost({ cacheWriteTokens: tokens }) - cost({ cacheReadTokens: tokens });
 }
