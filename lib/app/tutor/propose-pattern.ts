@@ -87,7 +87,7 @@ export class ProposePatternCapability extends BaseCapability<PatternEdit, Patter
   readonly functionDefinition: CapabilityFunctionDefinition = {
     name: 'propose_pattern',
     description:
-      'Propose a pattern for the sequencer for the learner to apply: start from the open pattern (read it with get_pattern first) or a blank one, and send only what changes. Whatever order you write them in, part A gets its steps, then shortcuts, then lanes; partB then makes B, a copy being of A as just written; then B gets its own. If anything is wrong the whole proposal is refused with the reason, so fix what it names and call again. Nothing changes until the learner applies it.',
+      'Propose a pattern for the sequencer for the learner to apply: start from the open pattern (read it with get_pattern first) or a blank one, and send only what changes. Whatever order you write them in, part A gets its steps, then shortcuts, then lanes; partB then makes B, a copy being of A as just written; then B gets its own. If anything is wrong the whole proposal is refused. Nothing changes until the learner applies it.',
     parameters: {
       type: 'object',
       additionalProperties: false,

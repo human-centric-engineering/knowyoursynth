@@ -55,7 +55,7 @@ export class ShowOnPanelCapability extends BaseCapability<Args, ShowData> {
   readonly functionDefinition: CapabilityFunctionDefinition = {
     name: 'show_on_panel',
     description:
-      "Light things on the learner's panel and show a few words about them: one stop to point at something, or several in order as a walkthrough. Send every stop in one call. Use only ids describe_synth, get_panel or the section list showed you, and only cables that are in now; if anything is wrong nothing is shown and the reason names it. It changes no control, cable or sound.",
+      "Light things on the learner's panel and show a few words about them: one stop to point at something, or several in order as a walkthrough. Send every stop in one call. Use only ids describe_synth, get_panel or the section list showed you, and only cables that are in now; if anything is wrong nothing is shown. It changes no control, cable or sound.",
     parameters: {
       type: 'object',
       additionalProperties: false,

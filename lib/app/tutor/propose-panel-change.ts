@@ -78,7 +78,7 @@ export class ProposePanelChangeCapability extends BaseCapability<Args, ProposalD
   readonly functionDefinition: CapabilityFunctionDefinition = {
     name: 'propose_panel_change',
     description:
-      'Propose a change to the panel for the learner to apply: controls to set, and cables to add or remove. Use only control ids, jack ids and legal values that describe_synth showed you. Every id and value is checked against the synth and the current panel; if anything is wrong the whole proposal is refused with the reason, so fix what it names and call again. Nothing changes until the learner applies it.',
+      'Propose a change to the panel for the learner to apply: controls to set, and cables to add or remove. Use only control ids, jack ids and legal values that describe_synth showed you. If anything is wrong the whole proposal is refused. Nothing changes until the learner applies it.',
     parameters: {
       type: 'object',
       additionalProperties: false,

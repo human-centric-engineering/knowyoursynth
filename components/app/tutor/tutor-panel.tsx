@@ -7,7 +7,7 @@
  * allowance.
  *
  * The prototype had two modes, Ask and Design a sound, because each sent its own prompt. Here the tutor picks its tool
- * from the question, so there is one composer, and the suggestions carry both kinds. Its Claude-account and permission
+ * from the question, so there is one composer, and the suggestions (`suggestions.ts`) carry both kinds. Its Claude-account and permission
  * copy is gone: the tutor runs on the app's own provider, and signing in is what it needs. The turn itself is
  * `useTutorChat`; this is only what is shown.
  */
@@ -24,6 +24,7 @@ import {
 } from '@/components/app/tutor/apply';
 import { ResultCards, RESULTS_GONE } from '@/components/app/tutor/result-cards';
 import { TutorSources } from '@/components/app/tutor/sources';
+import { suggestionsFor } from '@/components/app/tutor/suggestions';
 import { WalkthroughCard } from '@/components/app/tutor/walkthrough-card';
 import { askLabel } from '@/components/app/tutor/page-actions';
 import type { Focus } from '@/components/app/synth/stores';
@@ -49,17 +50,6 @@ import { MAX_TUTOR_MESSAGE_CHARS } from '@/lib/app/tutor/request';
 
 /** The most rows a chip lists before "and n more". */
 const MAX_ROWS = 6;
-
-const SUGGESTIONS = [
-  'Show me round this synth',
-  'Why does this sound the way it does?',
-  'How do I make it darker and rounder?',
-  'Find me a warm pad to learn from',
-  'Find a pattern that suits this sound',
-  'Write a two-part acid line that opens the filter, with drums',
-  'Design a deep, wobbling dub bass',
-  'Design a glassy bell with a long tail',
-] as const;
 
 export interface TutorPanelProps {
   /** The synth's definition, with its notes on. */
@@ -314,7 +304,7 @@ function SignedInTutor({
             every change can be undone. It can be wrong, so trust your ears.
           </p>
           <div className="flex flex-wrap gap-1.5">
-            {SUGGESTIONS.map((s) => (
+            {suggestionsFor(def).map((s) => (
               <button
                 key={s}
                 type="button"

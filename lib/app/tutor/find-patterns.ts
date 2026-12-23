@@ -116,9 +116,12 @@ export class FindPatternsCapability extends BaseCapability<Args, FindPatternsDat
   }
 }
 
+/** The note when `suits_sound` ranked by the page's reading of the patch; the evals look for it. */
+export const RANKED_BY_SOUND = 'Ranked by how the patch on the panel sounds.';
+
 /** What the order went by, in words the tutor can repeat. */
 function rankedBy({ ranked, category, silent }: PatternSearchResult): string {
-  if (ranked === 'sound') return 'Ranked by how the patch on the panel sounds.';
+  if (ranked === 'sound') return RANKED_BY_SOUND;
   const why = silent
     ? 'The patch on the panel makes no sound as it is set'
     : 'The page has not worked out how this patch sounds';
