@@ -53,6 +53,7 @@ import {
   readProposal,
   remadeFrom,
   samePanel,
+  samePatch,
   type PatternProposal,
   type Proposal,
   type TutorDesign,
@@ -960,16 +961,17 @@ export function useTutorChat(host: TutorHost): TutorChat {
 
   /**
    * Does `change` as part of the design on the panel, where there is one: a pattern the tutor wrote for it is not the
-   * learner's own, so the design's Undo still brings back the pattern they had before it.
+   * learner's own, so the design's Undo still brings back the pattern they had before it. `back` is what takes such a
+   * pattern out again.
    */
   const withDesign = useCallback(
-    <T>(change: () => T): T => {
+    <T>(change: () => T, back?: (made: T) => void): T => {
       const id = hostRef.current.designedId;
       const on = id && messages.find((m) => m.design?.design.id === id && !m.design.undone);
       const design = on ? undos.current.get(on.id) : undefined;
       if (!design) return change();
       const made: T[] = [];
-      design.settle(() => void made.push(change()));
+      design.settle(() => void made.push(change()), back && (() => back(made[0])));
       return made[0];
     },
     [messages]
@@ -987,12 +989,14 @@ export function useTutorChat(host: TutorHost): TutorChat {
       const p = m.pattern;
       if (m.answering || !p || p.applied || !fits(h.pattern, p)) return;
       const { edit } = p.change;
-      const applied = withDesign(() =>
-        h.setPattern(p.change.pattern, {
-          blank: edit.start === 'blank',
-          fx: editFx(edit),
-          drums: edit.drums,
-        })
+      const applied = withDesign(
+        () =>
+          h.setPattern(p.change.pattern, {
+            blank: edit.start === 'blank',
+            fx: editFx(edit),
+            drums: edit.drums,
+          }),
+        (made) => made?.undo()
       );
       if (!applied) return;
       patch(m.id, (x) => (x.pattern ? { ...x, pattern: { ...x.pattern, applied } } : x));
@@ -1045,8 +1049,8 @@ export function useTutorChat(host: TutorHost): TutorChat {
       !!m.design?.silent &&
       !m.design.undone &&
       host.designedId === m.design.design.id &&
-      samePanel(host.panel, m.design.after),
-    [host.panel, host.designedId]
+      samePatch(host.def, host.panel, m.design.after),
+    [host.def, host.panel, host.designedId]
   );
 
   const { page } = host;

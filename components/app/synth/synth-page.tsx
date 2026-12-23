@@ -282,7 +282,7 @@ import { FACTORY_PICKER, type SitePickerSettings } from '@/lib/app/picker/settin
 import { departures, translate } from '@/lib/app/synths/families/translate';
 import { logger } from '@/lib/logging';
 import { Tour } from '@/components/app/synth/tour';
-import { samePanel, type TutorDesign } from '@/components/app/tutor/apply';
+import { samePatch, type TutorDesign } from '@/components/app/tutor/apply';
 import { TutorPanel } from '@/components/app/tutor/tutor-panel';
 import type { TutorHost } from '@/components/app/tutor/use-tutor-chat';
 import type { LibraryHost } from '@/components/app/tutor/use-library-cards';
@@ -544,11 +544,6 @@ function SynthWithTips(props: SynthPageProps & { baseDef: AppSynthDef }) {
     </PlayerTips>
   );
 }
-
-const inCableOrder = (p: PanelState): PanelState => ({
-  ...p,
-  cables: [...p.cables].sort((a, b) => (a.from + a.to < b.from + b.to ? -1 : 1)),
-});
 
 function Synth({
   baseDef,
@@ -2615,7 +2610,36 @@ function Synth({
     // The patterns this has left in the sequencer, as `seq.edits()` tells them apart. The sequencer's own Undo can go
     // from one of them back to another.
     const ours = new Set([kept.edits]);
+    // What takes each pattern put on for it back out, by the edit it left. Its own Undo knows what its effects and beat
+    // took the place of, which can be the visitor's choice since.
+    const patterns = new Map<number, () => void>();
+    const settle = (rest: () => void, takeOut?: () => void) => {
+      // What the visitor changed while the press waited for the sound or the panel is theirs.
+      // The rack by its settings: the browser's storage hands back a new object for the same ones.
+      const rack = JSON.stringify(fxNow.current) === JSON.stringify(left.fx);
+      const was = backingNow.current;
+      const held = seq.edits();
+      const pattern = ours.has(held);
+      rest();
+      if (rack) left.fx = fxNow.current;
+      const now = backingNow.current;
+      left.backing = {
+        metronome:
+          was.metronome === left.backing.metronome ? now.metronome : left.backing.metronome,
+        countIn: was.countIn === left.backing.countIn ? now.countIn : left.backing.countIn,
+        drums: was.drums === left.backing.drums ? now.drums : left.backing.drums,
+      };
+      if (pattern) ours.add(seq.edits());
+      if (takeOut && seq.edits() !== held) patterns.set(seq.edits(), takeOut);
+    };
     const undo = () => {
+      // The last first, down to the patch's own riff.
+      for (;;) {
+        const takeOut = patterns.get(seq.edits());
+        if (!takeOut) break;
+        patterns.delete(seq.edits());
+        settle(takeOut);
+      }
       openSeq.current++;
       const now = unnamed.current;
       setDesigned(before.designed);
@@ -2641,26 +2665,7 @@ function Synth({
       if (JSON.stringify(left.backing) !== JSON.stringify(set.backing))
         backing.putBack(set.backing, left.backing);
     };
-    return {
-      undo,
-      settle: (rest: () => void) => {
-        // What the visitor changed while the press waited for the sound or the panel is theirs.
-        // The rack by its settings: the browser's storage hands back a new object for the same ones.
-        const rack = JSON.stringify(fxNow.current) === JSON.stringify(left.fx);
-        const was = backingNow.current;
-        const pattern = ours.has(seq.edits());
-        rest();
-        if (rack) left.fx = fxNow.current;
-        const now = backingNow.current;
-        left.backing = {
-          metronome:
-            was.metronome === left.backing.metronome ? now.metronome : left.backing.metronome,
-          countIn: was.countIn === left.backing.countIn ? now.countIn : left.backing.countIn,
-          drums: was.drums === left.backing.drums ? now.drums : left.backing.drums,
-        };
-        if (pattern) ours.add(seq.edits());
-      },
-    };
+    return { undo, settle };
   };
   // A sound the tutor designed opens as choosing a library sound does, with its own lesson in the Lesson panel. The
   // tutor's Undo is handed what puts back everything that was on the panel before, its lesson and step included.
@@ -3488,13 +3493,12 @@ function Synth({
   // A synth's videos belong to its databank instruments, so a link suggested under its panel is about one of them.
   const suggestForSynth = detail.instruments.map((i) => ({ kind: 'instrument' as const, ...i }));
   // A patch the tutor designed, moved on from what its lesson builds, by a refinement or by hand (t-442). Its steps and
-  // words stay as they were designed, as a saved sound's do, and the lesson says so. A cable pulled out and put back is
-  // no change, so they are compared in one order.
+  // words stay as they were designed, as a saved sound's do, and the lesson says so.
   const lessonMoved =
     step == null &&
     !!ownLesson?.ai &&
     (!openSound || !!savedOpen) &&
-    !samePanel(inCableOrder(tutorPanel), inCableOrder(lessonState(synthDef, ownLesson, null)));
+    !samePatch(synthDef, tutorPanel, lessonState(synthDef, ownLesson, null));
   const lesson = shown ? (
     <Lesson
       def={def}

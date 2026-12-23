@@ -1,5 +1,7 @@
 import { z } from 'zod';
-import { readPanel, refusal } from '@/lib/app/tutor/panel';
+import { logger } from '@/lib/logging';
+import { creditedArtist } from '@/lib/app/tutor/credit';
+import { readPanel, refusal, type Problem } from '@/lib/app/tutor/panel';
 import { validatePreset } from '@/lib/app/synths/validate';
 import { PRESET_CATEGORIES, SYNTH_MODULES, type Preset } from '@/lib/app/synths/contract';
 import { MAX_CONTEXT, MAX_STEP_SET, SoundLessonSchema } from '@/lib/app/sounds/lesson';
@@ -29,12 +31,33 @@ export interface DesignData {
 const STEP_LINE =
   'one plain sentence on what the step does to the sound, then a line starting "- " for each control it sets, saying what it does and what to listen for ("- CUTOFF 3: …")';
 
+async function creditProblem(name: string): Promise<Problem[]> {
+  try {
+    const artist = await creditedArtist(name);
+    if (!artist) return [];
+    return [
+      {
+        path: 'name',
+        message: `"${artist}" is an artist. Name the patch by its sound, not after them`,
+      },
+    ];
+  } catch (error) {
+    logger.warn('Tutor design: artists not read, so its name was not checked', {
+      error: String(error),
+    });
+    return [];
+  }
+}
+
 /**
  * `design_sound`: a whole new sound with its lesson (build steps, what each control does in it, things to try and a
  * riff), built on the synth's Default patch as every sound is (`presetState`), and checked by `validatePreset` against
  * the synth: every step's control ids and values, its cables and the cables it takes out, and the ids
  * its context and tweaks name. Any problem refuses the whole sound, naming it. The server adds what the model does not
  * write (the id, the credit, the `ai` mark), as `sanitizePreset` did. Changes nothing: the page offers the sound.
+ *
+ * A name with one of the databank's artists in it is refused too (`credit.ts`), with whatever else is wrong, so one more
+ * call can mend both. A databank that cannot be read lets the design through: the name is not worth losing it for.
  */
 export class DesignSoundCapability extends BaseCapability<Args, DesignData> {
   readonly slug = 'design_sound';
@@ -48,7 +71,11 @@ export class DesignSoundCapability extends BaseCapability<Args, DesignData> {
       type: 'object',
       additionalProperties: false,
       properties: {
-        name: { type: 'string', maxLength: 60, description: "The patch's name." },
+        name: {
+          type: 'string',
+          maxLength: 60,
+          description: "The patch's name: its sound or style, never an artist's.",
+        },
         blurb: { type: 'string', maxLength: 200, description: 'One sentence.' },
         level: {
           type: 'integer',
@@ -140,9 +167,9 @@ export class DesignSoundCapability extends BaseCapability<Args, DesignData> {
     },
   };
 
-  execute(args: Args, context: CapabilityContext): Promise<CapabilityResult<DesignData>> {
+  async execute(args: Args, context: CapabilityContext): Promise<CapabilityResult<DesignData>> {
     const read = readPanel(context);
-    if (!read.ok) return Promise.resolve(this.error(read.message, read.code));
+    if (!read.ok) return this.error(read.message, read.code);
     const { def } = read.panel;
     const checked = validatePreset(def, {
       // Random, not time-based: two designs in one model step must not share an id.
@@ -160,15 +187,12 @@ export class DesignSoundCapability extends BaseCapability<Args, DesignData> {
       tweaks: args.tweaks,
       ai: true,
     });
-    if (!checked.ok)
-      return Promise.resolve(
-        this.error(
-          refusal('Patch refused, nothing was designed:', checked.problems),
-          'invalid_design'
-        )
+    const problems: Problem[] = [...(await creditProblem(args.name)), ...checked.problems];
+    if (!checked.ok || problems.length)
+      return this.error(
+        refusal('Patch refused, nothing was designed:', problems),
+        'invalid_design'
       );
-    return Promise.resolve(
-      this.success({ synthId: def.id, version: def.version, sound: checked.value })
-    );
+    return this.success({ synthId: def.id, version: def.version, sound: checked.value });
   }
 }

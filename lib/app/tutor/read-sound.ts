@@ -1,8 +1,8 @@
 import { z } from 'zod';
 import { SoundSlugSchema, SynthIdSchema } from '@/lib/app/sounds/data';
-import type { ControlValue, Preset } from '@/lib/app/synths/contract';
+import type { ControlValue, ControlValues, Preset } from '@/lib/app/synths/contract';
 import { getSynthDef, type AppSynthDef } from '@/lib/app/synths/defs';
-import { presetState } from '@/lib/app/synths/lib/patch';
+import { cleanLabel, controlMap, displayName, presetState } from '@/lib/app/synths/lib/patch';
 import { cableName, changedFromDefault, readPanel } from '@/lib/app/tutor/panel';
 import { BaseCapability } from '@/lib/orchestration/capabilities/base-capability';
 import type {
@@ -29,7 +29,10 @@ type Args = z.infer<typeof schema>;
 
 export interface ReadStep {
   title: string;
-  /** What each control is for, from the lesson, or what the step is for where it does not go control by control. */
+  /**
+   * What each control is for, from the lesson, or what the step is for where it does not go control by control. Absent
+   * where the lesson says no more than `set` does.
+   */
   does?: string[];
   /** Control id → its value in the finished patch, where that is not the Default patch's. */
   set?: Record<string, ControlValue>;
@@ -42,6 +45,8 @@ export interface SoundBrief {
   synthName: string;
   name: string;
   category: string;
+  /** Its riff's tempo, on a synth whose own tempo knob the patch sets to it, where no step says so. */
+  bpm?: number;
   /** The idea behind it. */
   how: string;
   steps: ReadStep[];
@@ -54,33 +59,82 @@ const cut = (text: string, max: number) => {
 };
 const firstSentence = (text: string) => /^.*?[.!?](?=\s|$)/.exec(text)?.[0] ?? text;
 
-/** A step's lines on its controls ("- CUTOFF 3: dark and round. …"), each to its first sentence, but for "Listen for". */
-function said(why: string, max: number): string[] {
-  const lines = why.split('\n').flatMap((line) => {
-    const m = /^- ([^:]{1,60}): (.+)$/.exec(line.trim());
-    return m && !/^listen/i.test(m[1]) ? [cut(`${m[1]}: ${firstSentence(m[2])}`, max)] : [];
+const wordsOf = (text: string) =>
+  text.toLowerCase().replace(/−/g, '-').split(/\s+/).filter(Boolean);
+
+/**
+ * Whether a line is about a setting of the step that the finished patch does not keep; `gone` says which those are. A line
+ * is headed with the control's name and its value ("DECAY 7", "D (VCF env decay) 4.2 · 210 ms"), often with the name cut
+ * short ("CUTOFF 2" for CUTOFF FREQUENCY), so a part of a name counts only with the value straight after it, and never
+ * for a control that only turns the panel's pages ("FX 1 Stereo Delay" is not about FX EDIT PAGE at 1). The control whose
+ * name it has most of is the one meant, and the value tells two of one name apart.
+ */
+function isPast(
+  def: AppSynthDef,
+  head: string,
+  set: ControlValues,
+  gone: (id: string) => boolean
+): boolean {
+  const byId = controlMap(def);
+  const said = wordsOf(head);
+  const about = Object.entries(set).flatMap(([id, value]) => {
+    const c = byId[id];
+    if (!c) return [];
+    const at = String(value).toLowerCase();
+    const valued = said.includes(at);
+    const shared = [displayName(def, c), cleanLabel(c)].map((name) => {
+      const words = wordsOf(name);
+      const miss = words.findIndex((w, i) => said[i] !== w);
+      return miss < 0 ? words.length : !c.ui && said[miss] === at ? miss : 0;
+    });
+    const most = Math.max(...shared);
+    return most ? [{ id, valued, most }] : [];
   });
-  return lines.length ? lines : [cut(why.split('\n')[0], max * 2)];
+  const best = about.filter((a) => a.most === Math.max(...about.map((b) => b.most)));
+  const meant = best.some((a) => a.valued) ? best.filter((a) => a.valued) : best;
+  return meant.length > 0 && meant.every((a) => gone(a.id));
+}
+
+/**
+ * A step's lines on its controls ("- CUTOFF 3: dark and round. …"), each to its first sentence, but for "Listen for" and
+ * those `past` turns away; what the step is for where it has none.
+ */
+function said(why: string, max: number, past: (head: string) => boolean): string[] {
+  const lines = why.split('\n').map((l) => l.trim());
+  const does = lines.flatMap((line) => {
+    const m = /^- ([^:]{1,60}): (.+)$/.exec(line);
+    return m && !/^listen/i.test(m[1]) && !past(m[1])
+      ? [cut(`${m[1]}: ${firstSentence(m[2])}`, max)]
+      : [];
+  });
+  const intro = lines.find((l) => l && !l.startsWith('- '));
+  return does.length ? does : intro ? [cut(intro, max * 2)] : [];
 }
 
 /**
  * A library patch in brief: what it changes from the synth's Default patch, each control once, at the last step that sets
- * it, and what the lesson says each is for.
+ * it, and what the lesson says each is for. What it says of a value a later step changes is left out with the value.
  */
 export function soundBrief(def: AppSynthDef, preset: Preset): SoundBrief {
   const end = presetState(def, preset);
-  const cables = end.cables.map((c) => cableName([c.from, c.to]));
   const diff = changedFromDefault(
     def,
     end.values,
     end.cables.map((c) => [c.from, c.to])
   );
   const out = new Set(diff.unplugged.map(cableName));
+  // A step may plug in a cable the Default patch already has, which changes nothing.
+  const already = new Set(diff.defaultCables.map(cableName));
+  const added = new Set(
+    end.cables.map((c) => cableName([c.from, c.to])).filter((c) => !already.has(c))
+  );
   const last = new Map<string, number>();
   preset.steps.forEach((s, i) => {
     for (const id of Object.keys(s.set ?? {})) last.set(id, i);
     for (const c of [...(s.cables ?? []), ...(s.unplug ?? [])]) last.set(cableName(c), i);
   });
+  const { tempo } = def;
+  const bpm = tempo && Object.hasOwn(diff.values, tempo) && !last.has(tempo);
   const steps = (max: number): ReadStep[] =>
     preset.steps.flatMap((s, i) => {
       const ids = Object.keys(s.set ?? {}).filter(
@@ -88,13 +142,17 @@ export function soundBrief(def: AppSynthDef, preset: Preset): SoundBrief {
       );
       const here = (list: Preset['steps'][number]['cables'], keep: (c: string) => boolean) =>
         (list ?? []).map(cableName).filter((c) => last.get(c) === i && keep(c));
-      const plug = here(s.cables, (c) => cables.includes(c));
+      const plug = here(s.cables, (c) => added.has(c));
       const unplug = here(s.unplug, (c) => out.has(c));
       if (!ids.length && !plug.length && !unplug.length) return [];
+      const set = s.set ?? {};
+      const does = max
+        ? said(s.why, max, (head) => isPast(def, head, set, (id) => end.values[id] !== set[id]))
+        : [];
       return [
         {
           title: s.title,
-          ...(max ? { does: said(s.why, max) } : {}),
+          ...(does.length ? { does } : {}),
           ...(ids.length
             ? { set: Object.fromEntries(ids.map((id) => [id, diff.values[id]])) }
             : {}),
@@ -109,6 +167,7 @@ export function soundBrief(def: AppSynthDef, preset: Preset): SoundBrief {
     synthName: `${def.maker} ${def.name}`,
     name: preset.name,
     category: preset.tags[0] ?? '',
+    ...(bpm ? { bpm: preset.phrase.bpm } : {}),
     how: cut(preset.how, MAX_HOW),
     steps: steps(max),
   });

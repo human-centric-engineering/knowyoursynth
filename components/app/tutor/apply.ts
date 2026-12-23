@@ -89,6 +89,19 @@ export function samePanel(a: PanelState, b: PanelState): boolean {
   return keys.every((k) => Object.is(a.values[k], b.values[k]));
 }
 
+/**
+ * Whether two panels are the same patch: a cable pulled out and put back is no change, nor is running or stopping the
+ * synth's own sequencer, whose button is a control on the panel (the DFAM's RUN).
+ */
+export function samePatch(def: SynthDef, a: PanelState, b: PanelState): boolean {
+  const run = def.ownSequencer?.run;
+  const plain = (p: PanelState): PanelState => ({
+    values: run ? { ...p.values, [run]: false } : p.values,
+    cables: [...p.cables].sort((x, y) => (x.from + x.to < y.from + y.to ? -1 : 1)),
+  });
+  return samePanel(plain(a), plain(b));
+}
+
 /** The panel as the stream route takes it. */
 export const panelInput = (p: PanelState): { values: ControlValues; cables: CablePair[] } => ({
   values: p.values,

@@ -15,7 +15,9 @@ vi.mock('@/lib/db/client', async () => {
 vi.mock('@/lib/app/catalogue/scope', () => import('@/tests/helpers/catalogue-scope'));
 
 import { READ_MAX_CHARS, ReadSoundCapability, soundBrief } from '@/lib/app/tutor/read-sound';
-import { getSynthDef } from '@/lib/app/synths/defs';
+import { cableName } from '@/lib/app/tutor/panel';
+import type { Preset } from '@/lib/app/synths/contract';
+import { presetState } from '@/lib/app/synths/lib/patch';
 import { validatePreset } from '@/lib/app/synths/validate';
 import { loadCatalogueData } from '@/prisma/seeds/app-knowyoursynth/catalogue-data';
 import { patchRow, resetLibrary, store } from '@/tests/helpers/library-search-db';
@@ -67,6 +69,32 @@ beforeEach(() => {
   ];
 });
 
+/** Every patch the library is seeded with, as the synth page would play it. */
+function* libraryPatches() {
+  for (const { synth: id, sounds } of loadCatalogueData().sounds) {
+    const def = synth(id);
+    for (const input of sounds) {
+      const checked = validatePreset(def, input);
+      if (!checked.ok) throw new Error(`${id}/${String(input.id)} is not valid`);
+      yield { def, preset: checked.value };
+    }
+  }
+}
+const PRESET: Preset = {
+  id: 'p',
+  name: 'P',
+  ref: 'A test',
+  artist: 'Nobody',
+  tags: ['bass'],
+  level: 1,
+  blurb: 'A test.',
+  how: 'Because.',
+  phrase: { bpm: 100, loop: true, steps: [[0, 48, 1]] },
+  steps: [],
+  context: {},
+  tweaks: [],
+};
+
 describe('read_sound', () => {
   it('gives each control that differs from the Default patch once, at the step that last sets it, and what it is for', async () => {
     const { data } = await read({ id: 'tide' });
@@ -78,7 +106,8 @@ describe('read_sound', () => {
       category: 'pad',
       how: 'A slow filter.',
       steps: [
-        { title: 'Open it', does: ['CUTOFF 2: bright.'], set: { 'filter.emphasis': 4 } },
+        // Not "CUTOFF 2: bright", which the next step takes back.
+        { title: 'Open it', does: ['It starts bright.'], set: { 'filter.emphasis': 4 } },
         {
           title: 'Close it again',
           does: ['Now it is dark, and stays so.'],
@@ -136,19 +165,61 @@ describe('read_sound', () => {
     expect(await read({ id: 'tide' })).toMatchObject({ error: { code: 'unknown_sound' } });
   });
 
+  it('says nothing of a value a later step changes, and tells two controls of one name apart by value', () => {
+    const [d1, d2] = ['aenv.decay', 'fenv.decay'];
+    const brief = soundBrief(modelD, {
+      ...PRESET,
+      steps: [
+        {
+          title: 'Two decays',
+          module: 'env',
+          why: 'Both envelopes.\n- DECAY TIME 7: long.\n- DECAY TIME 2: short.',
+          set: { [d1]: 7, [d2]: 2 },
+        },
+        { title: 'Shorter', module: 'env', why: '- DECAY TIME 6: a gate.', set: { [d1]: 6 } },
+      ],
+    });
+    expect(brief.steps.map((s) => s.does)).toEqual([
+      ['DECAY TIME 2: short.'],
+      ['DECAY TIME 6: a gate.'],
+    ]);
+  });
+
+  it('drops only the lines the finished patch contradicts, in the library', () => {
+    const steps = (id: string, slug: string) => {
+      for (const { def, preset } of libraryPatches())
+        if (def.id === id && preset.id === slug) return soundBrief(def, preset).steps;
+      throw new Error(`no ${id}/${slug}`);
+    };
+    // Its DECAY goes to 7, then to 6.
+    const stabs = steps('donner-b1', 'b1-gated-stabs');
+    expect(stabs.flatMap((s) => s.does ?? []).join()).not.toContain('DECAY 7');
+    expect(stabs.flatMap((s) => Object.values(s.set ?? {}))).toContain(6);
+    // About the effect in slot 1, not the panel's FX page, which moves on to 2.
+    const drift = steps('deepmind-12d', 'tape-drift').flatMap((s) => s.does ?? []);
+    expect(drift.join()).toContain('FX 1 Tel-Ray');
+  });
+
+  it('leaves out a cable the Default patch has, and gives a tempo no step sets, across the library', () => {
+    let tempos = 0;
+    for (const { def, preset } of libraryPatches()) {
+      const brief = soundBrief(def, preset);
+      const start = new Set(presetState(def).cables.map((c) => cableName([c.from, c.to])));
+      expect(brief.steps.flatMap((s) => s.plug ?? []).filter((c) => start.has(c))).toEqual([]);
+      const id = def.tempo;
+      if (!id) continue;
+      const moved = presetState(def, preset).values[id] !== presetState(def).values[id];
+      const set = brief.steps.some((s) => s.set && id in s.set);
+      expect(brief.bpm).toBe(moved && !set ? preset.phrase.bpm : undefined);
+      if (brief.bpm) tempos++;
+    }
+    expect(tempos).toBeGreaterThan(100);
+  });
+
   it('keeps every library patch short with its words on, the DeepMind’s included', () => {
     const sizes = new Map<string, number>();
-    for (const { synth: id, sounds } of loadCatalogueData().sounds) {
-      const def = getSynthDef(id);
-      if (!def) throw new Error(`no synth ${id}`);
-      for (const input of sounds) {
-        const checked = validatePreset(def, input);
-        if (!checked.ok) throw new Error(`${id}/${String(input.id)} is not valid`);
-        const brief = soundBrief(def, checked.value);
-        expect(brief.steps.every((s) => s.does?.length)).toBe(true);
-        sizes.set(`${id}/${brief.id}`, JSON.stringify(brief).length);
-      }
-    }
+    for (const { def, preset } of libraryPatches())
+      sizes.set(`${def.id}/${preset.id}`, JSON.stringify(soundBrief(def, preset)).length);
     expect(Math.max(...sizes.values())).toBeLessThanOrEqual(READ_MAX_CHARS);
     const deepmind = [...sizes].filter(([k]) => k.startsWith('deepmind-12d/')).map(([, n]) => n);
     expect(deepmind.length).toBeGreaterThan(100);

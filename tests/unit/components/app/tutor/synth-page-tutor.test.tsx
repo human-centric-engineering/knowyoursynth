@@ -56,6 +56,8 @@ const { router, engine, auth, api } = vi.hoisted(() => ({
   api: { get: vi.fn(), post: vi.fn(), put: vi.fn(), patch: vi.fn(), delete: vi.fn() },
 }));
 
+// `design_sound` checks a name against the databank's artists: none here.
+vi.mock('@/lib/app/tutor/credit', () => ({ creditedArtist: async () => null }));
 vi.mock('next/navigation', () => ({ useRouter: () => router }));
 vi.mock('@/components/app/synth/engine', () => ({
   getEngine: () => engine,
@@ -1216,6 +1218,53 @@ describe('a designed sound changed since (t-442)', () => {
   });
 });
 
+describe('a designed sound on a synth with its own sequencer (t-442)', () => {
+  it('is still the patch as designed once its RUN is pressed', async () => {
+    const dfam = await loadSynthDef('dfam');
+    if (!dfam) throw new Error('the DFAM did not load');
+    const design = {
+      ...darkBassDesign(),
+      steps: [
+        {
+          title: 'Turn it down',
+          module: 'amp',
+          why: 'Nothing comes out.',
+          set: { 'out.volume': 0 },
+        },
+      ],
+      context: {},
+      tweaks: [],
+    };
+    answer(async (body) => [
+      start,
+      {
+        type: 'capability_result',
+        capabilitySlug: 'design_sound',
+        result: await designTool.execute(
+          designTool.validate(design),
+          panelContext(dfam, body.panel)
+        ),
+      },
+      done,
+    ]);
+    const synthRow = {
+      ...MODEL_D_SYNTH,
+      id: 'dfam',
+      name: 'DFAM',
+      definitionVersion: dfam.version,
+    };
+    page({ detail: { ...detail, synth: synthRow, sounds: [] }, synths: [synthRow] });
+    await ask('Design a drum');
+    const note = () => within(tutor()).queryByText(/This patch may be silent/);
+    await waitFor(() => expect(note()).toBeTruthy());
+
+    await act(async () => void fireEvent.click(button('RUN / STOP')));
+    expect(note()).toBeTruthy();
+    const moved = /has changed since this lesson was written/;
+    expect(within(lessonPanel()).queryByText(moved)).toBeNull();
+  });
+});
+
 describe('what the tutor sets for a designed sound goes with its Undo (t-442)', () => {
   const written = (body: TurnBody) =>
     patternResult(body, {
@@ -1269,6 +1318,55 @@ describe('what the tutor sets for a designed sound goes with its Undo (t-442)', 
     const after = await turnAfter();
     expect(after.pattern).toEqual(mine.pattern);
     expect(after.page?.backing).toEqual(mine.page?.backing);
+  });
+
+  it('takes a pattern put on it out with its own beat and effects, back to what the learner had chosen', async () => {
+    let turns = 0;
+    answer(async (body) => {
+      const n = ++turns;
+      if (n === 1)
+        return [
+          start,
+          {
+            type: 'capability_result',
+            capabilitySlug: 'design_sound',
+            result: await designFor(body),
+          },
+          done,
+        ];
+      // The learner's own choice since the design, made here by asking, as a later question's stands.
+      if (n === 2) return [start, await drumsResult(body, { drums: 'off' }), done];
+      if (n === 3)
+        return [
+          start,
+          await patternResult(body, {
+            start: 'blank',
+            steps: [{ step: 1, notes: [{ note: 48, gate: 1 }] }],
+            fx: { delay: { time: 0.4, feedback: 0.3, mix: 0.2 } },
+            drums: 'electro',
+          }),
+          done,
+        ];
+      return [start, { type: 'content', delta: 'Sure.' }, done];
+    });
+    page();
+    await ask('Design a bass');
+    await waitFor(() => expect(loadedName()).toBe('Dark round bass'));
+    await turnAfter('No drums');
+    expect(await within(tutor()).findByText('Drums off')).toBeTruthy();
+    const asked = await turnAfter('A pattern for it');
+    expect(asked.page?.backing.drums).toBe('off');
+    const apply = await within(tutor()).findByRole('button', { name: 'Load into the sequencer' });
+    await waitFor(() => expect(apply).toBeEnabled());
+    fireEvent.click(apply);
+    expect((await turnAfter()).page?.backing.drums).toBe('electro');
+
+    undoDesign();
+    expect(loadedName()).toBe('Open bass');
+    const after = await turnAfter();
+    expect(after.pattern).toEqual(sentBodies()[0].pattern);
+    expect(after.page?.backing.drums).toBe('off');
+    expect(after.page?.effects).toEqual(sentBodies()[0].page?.effects);
   });
 
   it('takes back drums chosen in the same answer', async () => {

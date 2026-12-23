@@ -5,7 +5,7 @@
  *
  * @see components/app/tutor/apply.ts
  */
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
   applyProposal,
   combine,
@@ -18,6 +18,7 @@ import {
   readPatternProposal,
   readProposal,
   samePanel,
+  samePatch,
   stepRanges,
   type Proposal,
 } from '@/components/app/tutor/apply';
@@ -34,6 +35,9 @@ import {
   synth,
   testPattern,
 } from '@/tests/helpers/tutor';
+
+// `design_sound` checks a name against the databank's artists: none here.
+vi.mock('@/lib/app/tutor/credit', () => ({ creditedArtist: async () => null }));
 
 const modelD = synth('model-d');
 const pro1 = synth('pro-1');
@@ -424,5 +428,24 @@ describe('readDrums (t-441)', () => {
     expect(readDrums('choose_drums', result({}))).toBeNull();
     expect(readDrums('use_page', result({ drums: 'electro' }))).toBeNull();
     expect(readDrums('choose_drums', { success: false })).toBeNull();
+  });
+});
+
+describe('whether two panels are the same patch (t-442)', () => {
+  it('takes no notice of running its own sequencer, or of a cable pulled out and put back', () => {
+    const dfam = synth('dfam');
+    const run = dfam.ownSequencer?.run;
+    if (!run) throw new Error('the DFAM has lost its sequencer');
+    const at = presetState(dfam);
+    const cables = [
+      { from: 'a', to: 'b', color: 'red' },
+      { from: 'c', to: 'd', color: 'blue' },
+    ];
+    const ran = { values: { ...at.values, [run]: !at.values[run] }, cables };
+    expect(samePatch(dfam, { ...at, cables }, ran)).toBe(true);
+    expect(samePatch(dfam, ran, { ...ran, cables: [cables[1], cables[0]] })).toBe(true);
+    expect(samePatch(dfam, ran, { ...ran, cables: [cables[0]] })).toBe(false);
+    const moved = { ...at.values, 'out.volume': 1 };
+    expect(samePatch(dfam, at, { ...at, values: moved })).toBe(false);
   });
 });

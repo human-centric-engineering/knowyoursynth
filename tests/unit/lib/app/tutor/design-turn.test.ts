@@ -21,6 +21,7 @@ vi.mock('@/lib/db/client', async () => {
   return {
     prisma: {
       ...librarySearchDb,
+      bankArtist: { findMany: async () => [{ name: 'Vangelis' }] },
       aiAgent: {
         findFirst: vi.fn(),
         update: vi.fn(async () => ({})),
@@ -205,8 +206,9 @@ describe('a design in a style', () => {
     ['read_sound', { id: 'deep-two', synth_id: 'model-d' }],
     ['describe_synth', { section: 'filter' }],
   ];
-  const wrong = darkBassDesign();
-  wrong.steps[1].set = { 'filter.cutoff': 40 };
+  // Wrong twice over: a value the synth has not got, and a name that credits an artist. One refusal names both.
+  const wrong = { ...darkBassDesign(), name: 'Basic Vangelis' };
+  wrong.steps[1].set = { ...wrong.steps[1].set, 'filter.cutoff': 40 };
   const pattern: Call = [
     'propose_pattern',
     { start: 'blank', steps: [{ step: 1, notes: [{ note: 36, gate: 1 }] }], drums: 'electro' },

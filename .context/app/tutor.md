@@ -434,11 +434,19 @@ movement and effects, say when the synth can't do it and design the nearest thin
 sound, never as an artist's.
 
 - **It reads before it designs.** `read_sound` gives one library patch in brief: each control that differs from the Default
-  patch once, at the last step that sets it, the cables in and out, and the first sentence the lesson says of each. Its
+  patch once, at the last step that sets it, the cables that are not the Default patch's own, those of its cables taken out,
+  the tempo where the patch sets a tempo knob without a step for it, and the first sentence the lesson says of each control.
+  A line about a value a later step changes is left out with the value. Its
   credit fields are left out, but its name and lesson can still name an artist or a record, so the tool's description and the
-  instructions both say to keep those out of a design. Only the instructions hold the design's own words to that: the server
-  checks no names, and sets the design's credit itself. Rejected: the patch as stored, whose lesson alone is up
+  instructions both say to keep those out of a design. Rejected: the patch as stored, whose lesson alone is up
   to 5,300 characters on the DeepMind.
+- **A design's name is checked for artists** (`lib/app/tutor/credit.ts`), and only its name. `design_sound` refuses a name
+  with one of the databank's artists in it as whole words, capitals as written, and says to name the sound; it names that
+  with anything else wrong, so one more call mends both. Artists called by an ordinary word (Air, Gong, Queen) are let
+  through: add to `EVERYDAY` when the databank gains another. None of the library's own names is refused. If the databank
+  cannot be read, the design goes through and a warning is logged. Not covered: the blurb and the lesson, a surname alone
+  ("Moroder bass"), a band, song or record the databank does not list as an artist. The instructions are all that hold
+  those. Rejected: checking against the patches' own `artist` column, which is mostly genres.
 - **Whose patches.** The read is `getServedSound()` with the scope `find_sounds` searches with. A hidden synth's patch, one
   the caller may not play, one made on another version and an id that was never there get the same refusal. A patch for
   another synth comes with a note: take the idea, not the ids and values.
@@ -455,9 +463,9 @@ patch gives up its words before its settings; only the DeepMind's `string-sectio
 | Synth       | Patches | Median | Largest              |
 | ----------- | ------- | ------ | -------------------- |
 | DeepMind 12 | 150     | 2,078  | 3,669 (`cello-solo`) |
-| System 55   | 150     | 2,289  | 3,631                |
-| Model D     | 240     | 1,387  | 3,194                |
-| All         | 6,373   | 909    | 3,669 (95th: 2,314)  |
+| System 55   | 150     | 2,216  | 3,600                |
+| Model D     | 240     | 1,387  | 3,088                |
+| All         | 6,373   | 904    | 3,669 (95th: 2,294)  |
 
 A read takes 5 ms on the local database, 8 ms at most (the DeepMind's 150).
 
@@ -470,7 +478,8 @@ the instructions have the tutor trace the path with `explain_signal`.
 
 - **It hedges.** The detector plays short notes, so a very slow patch, or one that plays itself, can read as silent: 15
   library patches that sound do.
-- **It is only for the panel as it opened**: it goes when the panel changes, and with Undo.
+- **It is only for the patch as it opened**: it goes when the panel changes, and with Undo. Running or stopping the synth's own
+  sequencer (the DFAM's RUN, a control on the panel) is no change to the patch, here or for the lesson (`samePatch`).
 - **What it costs.** Timed in Node over 1,286 library patches on every synth: median 60 ms, 95th 119 ms. The DeepMind's
   150: median 65 ms, slowest 487 ms (`swarm-drone`); the System 55's: 70 and 123 ms. It runs in the detector's worker, so the
   page does not wait. Where the browser blocks workers it would run on the page's thread, so it is left out while something
@@ -854,7 +863,8 @@ above the number of synths.
   module's Undo steps (`seq.keep()` and `putBack()`), unless the learner has changed the pattern since: then the earlier
   patch's riff arrives, as with any patch, and theirs is one Undo away in the module. A tempo, effects or drums the same answer
   set after it go back too, and so does a pattern of the tutor's applied while the design was open (t-442): it was written for
-  the design, so it does not count as the learner's change. Drums asked for in a later question stay. It is enabled once
+  the design, so it does not count as the learner's change. While the sequencer still holds that pattern, the design's Undo
+  takes it out as its own Undo would, so drums or effects the learner had chosen before it come back. Drums asked for in a later question stay. It is enabled once
   the turn has ended, while that design is open and the panel still shows it. A turn that designs
   two opens each in turn, and one Undo goes back to before the first. Undoing a later turn's design
   opens the earlier one again, so its Undo comes back: designs undo in the order they opened.

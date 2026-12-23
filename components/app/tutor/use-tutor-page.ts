@@ -94,8 +94,11 @@ export interface PageParts {
 /** What a change of patch gives back: what puts back everything that was there, and what makes more of it its own. */
 export interface PatchUndo {
   undo: () => void;
-  /** Does `rest`, which is then the Undo's to take back too. */
-  settle: (rest: () => void) => void;
+  /**
+   * Does `rest`, which is then the Undo's to take back too. Where `rest` puts a pattern in the sequencer, `back` is what
+   * takes that out with all that came with it: the Undo does so first, while the sequencer still holds that pattern.
+   */
+  settle: (rest: () => void, back?: () => void) => void;
 }
 
 export interface TutorPage {

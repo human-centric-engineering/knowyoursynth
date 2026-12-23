@@ -213,7 +213,12 @@ export function tutorSearches(
  * The arguments the model might send `design_sound` for "a dark, round bass" on Model D: three steps, a context line,
  * a tweak and a riff, every id and value legal. For the tutor panel's tests, which take the tool's real result.
  */
-export function darkBassDesign() {
+export function darkBassDesign(): {
+  steps: { title: string; module: string; why: string; set: ControlValues }[];
+} & Omit<ReturnType<typeof darkBass>, 'steps'> {
+  return darkBass();
+}
+function darkBass() {
   return {
     name: 'Dark round bass',
     blurb: 'A low, rounded bass with a soft pluck.',
