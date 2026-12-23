@@ -434,8 +434,10 @@ movement and effects, say when the synth can't do it and design the nearest thin
 sound, never as an artist's.
 
 - **It reads before it designs.** `read_sound` gives one library patch in brief: each control that differs from the Default
-  patch once, at the last step that sets it, the cables in and out, and the first sentence the lesson says of each. Who the
-  patch is after is left out, so a design is not credited to them. Rejected: the patch as stored, whose lesson alone is up
+  patch once, at the last step that sets it, the cables in and out, and the first sentence the lesson says of each. Its
+  credit fields are left out, but its name and lesson can still name an artist or a record, so the tool's description and the
+  instructions both say to keep those out of a design. Only the instructions hold the design's own words to that: the server
+  checks no names, and sets the design's credit itself. Rejected: the patch as stored, whose lesson alone is up
   to 5,300 characters on the DeepMind.
 - **Whose patches.** The read is `getServedSound()` with the scope `find_sounds` searches with. A hidden synth's patch, one
   the caller may not play, one made on another version and an id that was never there get the same refusal. A patch for

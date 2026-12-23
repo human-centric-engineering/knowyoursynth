@@ -119,7 +119,8 @@ export function soundBrief(def: AppSynthDef, preset: Preset): SoundBrief {
 /**
  * `read_sound` (t-442): one library patch, in full but short, for the tutor to learn from before it designs. Read for the
  * same viewer `find_sounds` searches for, so a patch that search would not return is refused as one that does not exist
- * is, whatever id the model sends. Who the patch is after is left out: a design is never credited to them.
+ * is, whatever id the model sends. The patch's credit fields are left out, but its name and lesson can still say who it is
+ * after ("Plastikman's Consumed is dark, slow minimal techno"), so the description tells the model not to carry that over.
  */
 export class ReadSoundCapability extends BaseCapability<Args, SoundBrief> {
   readonly slug = 'read_sound';
@@ -128,7 +129,7 @@ export class ReadSoundCapability extends BaseCapability<Args, SoundBrief> {
   readonly functionDefinition: CapabilityFunctionDefinition = {
     name: 'read_sound',
     description:
-      'Read how one library patch is made, to learn from before designing: its steps, the controls it sets that differ from the Default patch (id and value), the cables it plugs in and takes out, and what each is for. Send the id and synthId find_sounds gave. Read-only.',
+      'Read how one library patch is made, to learn from before designing: its steps, the controls it sets that differ from the Default patch (id and value), the cables it plugs in and takes out, and what each is for. Send the id and synthId find_sounds gave. Its name and text may say which artist or record it is after: keep those names out of a patch you design. Read-only.',
     parameters: {
       type: 'object',
       additionalProperties: false,

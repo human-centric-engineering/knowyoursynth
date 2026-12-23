@@ -88,8 +88,11 @@ describe('read_sound', () => {
     });
   });
 
-  it('never says who the patch is after, so a design is not credited to them', async () => {
+  it('leaves out the credit fields, and warns that the lesson may name who a patch is after', async () => {
     expect(JSON.stringify(await read({ id: 'tide' }))).not.toContain('Somebody Famous');
+    store.patches[0].how = 'Somebody Famous closed the filter slowly.';
+    expect((await read({ id: 'tide' })).data?.how).toContain('Somebody Famous');
+    expect(tool.functionDefinition.description).toMatch(/keep those names out/);
   });
 
   it('says when it is for another synth, and needs a synth where none is open', async () => {
