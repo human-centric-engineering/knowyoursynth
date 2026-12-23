@@ -25,6 +25,7 @@ import {
   type Changed,
   type Dropped,
 } from '@/lib/app/synths/families/translate';
+import { servedUnusual } from '@/lib/app/catalogue/unusual';
 import { designFromDb, type SynthDesign } from '@/lib/app/catalogue/designs';
 import { getHeardOn } from '@/lib/app/bank/read';
 import { getFamilyOf, type SynthFamily } from '@/lib/app/families/read';
@@ -37,12 +38,7 @@ import {
   summariseSoundLinks,
   type LinkSummary,
 } from '@/lib/app/links/read';
-import {
-  LimitSchema,
-  LineageEntrySchema,
-  LineageRelativeSchema,
-  noteTargets,
-} from '@/lib/app/catalogue/data';
+import { LimitSchema, LineageEntrySchema, LineageRelativeSchema } from '@/lib/app/catalogue/data';
 import {
   comingSoon,
   LISTED_SYNTH,
@@ -618,22 +614,12 @@ export async function getSynthDetail(
     }
   }
 
-  // An unusual note is checked against the definition as a sound is: one on something the synth no longer has is
-  // left out rather than attached to nothing.
-  const targets = noteTargets(def);
   const notes: SynthDetail['notes'] = {
-    unusual: {},
+    unusual: servedUnusual(def, noteRows),
     limits: { intro: null, items: [], shared: [] },
   };
   for (const n of noteRows) {
-    if (n.kind === 'UNUSUAL' && n.target) {
-      if (targets.has(n.target)) notes.unusual[n.target] = n.text;
-      else
-        logger.error('catalogue: unusual note on something the synth does not have, not served', {
-          synthId: id,
-          target: n.target,
-        });
-    } else if (n.kind === 'LIMIT_INTRO') notes.limits.intro = n.text;
+    if (n.kind === 'LIMIT_INTRO') notes.limits.intro = n.text;
     else if (n.kind === 'LIMIT' && n.title)
       (n.synthId ? notes.limits.items : notes.limits.shared).push({ title: n.title, text: n.text });
   }

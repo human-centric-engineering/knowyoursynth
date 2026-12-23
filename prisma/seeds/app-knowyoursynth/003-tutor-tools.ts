@@ -54,6 +54,18 @@ export const TUTOR_TOOL_ROWS: Record<
       "Looks up a synth's controls, jacks and legal values from its definition, whole or by section. Read-only.",
     executionHandler: 'DescribeSynthCapability',
   },
+  get_unusual_notes: {
+    name: 'Tutor: what is unusual about the synth',
+    description:
+      "Reads the catalogue's “Unusual on…” notes for the synth the learner has open, with its parts in signal order. Read-only.",
+    executionHandler: 'GetUnusualNotesCapability',
+  },
+  show_on_panel: {
+    name: 'Tutor: show on the panel',
+    description:
+      'Lights controls, jacks, sections and cables on the learner’s panel, one stop or a walkthrough of up to eight, checked against the synth. It changes no control, cable or sound.',
+    executionHandler: 'ShowOnPanelCapability',
+  },
   propose_panel_change: {
     name: 'Tutor: propose a panel change',
     description:

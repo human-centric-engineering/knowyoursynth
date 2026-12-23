@@ -176,3 +176,12 @@ export function changedFromDefault(
 /** Whether the panel has this cable in, written `[output, input]`. */
 export const hasCable = (cables: readonly CablePair[], [from, to]: CablePair): boolean =>
   cables.some(([a, b]) => a === from && b === to);
+
+/** A cable as a refusal names it. */
+export const cableName = ([from, to]: CablePair): string => `${from} > ${to}`;
+
+/** Why a cable the model named as plugged in is refused, with the order to write it in when only that is wrong. */
+export const cableNotIn = (cables: readonly CablePair[], cable: CablePair): string =>
+  hasCable(cables, [cable[1], cable[0]])
+    ? `Cable ${cableName(cable)} is not in; write it [output, input], as [${cable[1]}, ${cable[0]}]`
+    : `Cable ${cableName(cable)} is not in`;

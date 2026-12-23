@@ -5,7 +5,7 @@
  * daily allowance, because each search counts against it; `web-search.test.ts` holds it to that and no more.
  *
  * FORK NOTE — this reads the real `lib/app/capabilities.ts` on purpose: a mock would hold the rules to a list of its own
- * and let a new tool slip past them. Adding or removing a tutor tool in that seam fails "are the eight in the plan"
+ * and let a new tool slip past them. Adding or removing a tutor tool in that seam fails "are the ones in the plan"
  * until the expected slugs here are updated; the rules then cover the new tool without another test.
  *
  * @see lib/app/tutor/tools.ts · lib/app/capabilities.ts
@@ -16,10 +16,12 @@ const mockRegister = vi.hoisted(() => vi.fn());
 vi.mock('@/lib/orchestration/capabilities/registry', () => ({
   registerAppCapability: mockRegister,
 }));
-// `search_databank` reads the databank: the seed's own rows, in memory (`tests/helpers/bank-db.ts`).
+// `search_databank` reads the databank and `get_unusual_notes` the catalogue: the seed's own rows, in memory.
 vi.mock('@/lib/db/client', async () => {
   const { bankDb } = await import('@/tests/helpers/bank-db');
-  return { prisma: bankDb() };
+  const { modelDRows } = await import('@/tests/helpers/model-d-detail');
+  const synthNote = { findMany: () => Promise.resolve(modelDRows().noteRows) };
+  return { prisma: { ...bankDb(), synthNote } };
 });
 
 import { initAppCapabilities } from '@/lib/app/capabilities';
@@ -36,6 +38,8 @@ const PATTERN = testPattern();
 const GOOD_ARGS: Record<string, unknown> = {
   get_panel: {},
   describe_synth: { section: 'filter' },
+  get_unusual_notes: {},
+  show_on_panel: { stops: [{ title: 'Cutoff', text: 'Turn it.', controls: ['filter.cutoff'] }] },
   propose_panel_change: { set: { 'filter.cutoff': -1 } },
   design_sound: {
     name: 'Test',
@@ -62,7 +66,7 @@ const READS_THE_CALLER = new Set([
 const tools = TUTOR_TOOLS.map((t): readonly [string, BaseCapability] => [t.slug, t]);
 
 describe('the tutor tools', () => {
-  it('are the eight in the plan, and the ones the agent is bound to', () => {
+  it('are the ones in the plan, and the ones the agent is bound to', () => {
     expect(TUTOR_TOOLS.map((t) => t.slug)).toEqual([...TUTOR_TOOL_SLUGS]);
     expect([...TUTOR_TOOL_SLUGS].sort()).toEqual(
       [
@@ -70,9 +74,11 @@ describe('the tutor tools', () => {
         'design_sound',
         'get_panel',
         'get_pattern',
+        'get_unusual_notes',
         'propose_panel_change',
         'propose_pattern',
         'search_databank',
+        'show_on_panel',
         'web_search',
       ].sort()
     );
