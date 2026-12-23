@@ -53,6 +53,8 @@ const SUGGESTIONS = [
 export interface TutorPanelProps {
   /** The synth's definition, with its notes on. */
   def: SynthDef;
+  /** The definition the panel is drawn from (`layoutDef`), which may leave a section out. */
+  drawn?: SynthDef;
   panel: PanelState;
   /** The designed sound open on the panel, if any. */
   designedId: string | null;
@@ -123,6 +125,7 @@ export function TutorPanel(props: TutorPanelProps) {
 
 function SignedInTutor({
   def,
+  drawn = def,
   panel,
   designedId,
   setPanel,
@@ -265,6 +268,7 @@ function SignedInTutor({
       {open && (
         <WalkthroughCard
           def={def}
+          drawn={drawn}
           values={panel.values}
           open={open}
           lit={shown}

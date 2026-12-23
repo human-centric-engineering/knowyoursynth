@@ -652,7 +652,8 @@ an earlier visit does not bring its walkthroughs back.
   for another synth or definition version, or that names something the synth does not have, is dropped.
 - **What lights** (`guideLight`). Controls and jacks are ringed; a cable is ringed at both ends and lit along its
   length; sections are lit with the rest dimmed, as the tour's are, along with the sections the stop's other controls
-  sit in. A matrix point's amount (the MicroFreak's) is ringed
+  sit in. A section the layout on the page leaves out (the CS-80's
+  Memory cover, in its compact one) is not lit, and the card says so. A matrix point's amount (the MicroFreak's) is ringed
   with its point shown as picked, one point at a time. A control on a menu page that is not showing (most of the DeepMind's) lights its section instead. A cable
   taken out since still has its two jacks ringed.
 - **Names can be pressed**, and open in the Inspector. From `lg` up the card docks on the

@@ -2636,8 +2636,11 @@ function Synth({
   const [tutorAsk, setTutorAsk] = useState<{ text: string; n: number } | null>(null);
   const askTutor = (query: string) => {
     setTutorAsk((a) => ({ text: `Design a patch: ${query}`, n: (a?.n ?? 0) + 1 }));
-    if (small) openSheet('tutor');
-    else setTutorOpen(true);
+    if (small) {
+      // A walkthrough left open would come back with the sheet, and hide the composer the question is in.
+      pointElsewhere();
+      openSheet('tutor');
+    } else setTutorOpen(true);
   };
 
   // Open one of the user's sounds: it replaces the panel, as choosing a library sound does. One the synth has moved on
@@ -3367,6 +3370,7 @@ function Synth({
   const tutor = (
     <TutorPanel
       def={synthDef}
+      drawn={def}
       panel={tutorPanel}
       designedId={designed && !openSound ? designed.id : null}
       signedIn={authPending ? null : signedIn}

@@ -70,18 +70,24 @@ export const hiddenControls = (
   return stop.controls.filter((id) => cm[id] && !isShown(cm[id], drawn));
 };
 
+/** The stop's sections the panel as drawn does not have: the CS-80's Memory cover, in its compact layout. */
+export const notDrawn = (stop: WalkthroughStop, drawn: SynthDef): string[] =>
+  stop.sections.filter((id) => !drawn.areas.some((a) => a.id === id));
+
 /**
  * What a stop lights. Controls and jacks are ringed, a cable is ringed at both ends and lit along its length, and
  * sections are lit with the rest of the panel dimmed, as a tour stop's are.
  *
  * - A control that is not showing (`hidden`) lights its section instead: ringing it would light nothing.
+ * - A section the panel as `drawn` leaves out (`notDrawn`) is not lit: there is nothing there to light.
  * - With sections lit, the sections its other controls and jacks sit in are lit too, or they would be ringed in the dark.
  */
 export function guideLight(
   def: SynthDef,
   stop: WalkthroughStop,
   hidden: readonly string[],
-  key: string
+  key: string,
+  drawn: SynthDef = def
 ): GuideLight {
   const cm = controlMap(def);
   const jm = jackMap(def);
@@ -89,9 +95,13 @@ export function guideLight(
     const item = cm[id] ?? jm[id];
     return item ? areaOf(def, item)?.id : undefined;
   };
-  const drawn = stop.controls.filter((id) => !hidden.includes(id));
-  const items = [...drawn, ...stop.jacks, ...stop.cables.flat()];
-  const named = [...stop.sections, ...hidden.flatMap((id) => sectionOf(id) ?? [])];
+  const shown = stop.controls.filter((id) => !hidden.includes(id));
+  const items = [...shown, ...stop.jacks, ...stop.cables.flat()];
+  const missing = notDrawn(stop, drawn);
+  const named = [
+    ...stop.sections.filter((id) => !missing.includes(id)),
+    ...hidden.flatMap((id) => sectionOf(id) ?? []),
+  ];
   const sections = named.length ? [...named, ...items.flatMap((id) => sectionOf(id) ?? [])] : [];
   // A joystick's second axis is drawn by its first, which is the one that lights.
   const ids = items.map((id) => {

@@ -7,6 +7,7 @@ import { describe, expect, it } from 'vitest';
 import {
   guideLight,
   hiddenControls,
+  notDrawn,
   readWalkthrough,
   SHOW_TOOL,
   stopItems,
@@ -14,6 +15,7 @@ import {
 import { WalkthroughStopSchema } from '@/lib/app/tutor/walkthrough';
 import { areaOf } from '@/lib/app/synths/lib/areas';
 import { pointToShow } from '@/lib/app/synths/lib/matrix-points';
+import { layoutDef } from '@/lib/app/synths/lib/layout';
 import { controlMap, isShown, presetState } from '@/lib/app/synths/lib/patch';
 import { synth } from '@/tests/helpers/tutor';
 
@@ -98,6 +100,19 @@ describe('guideLight', () => {
     expect(hidden).toEqual([b]);
     expect(guideLight(microfreak, s, hidden, 'k').ids).toEqual([a]);
     expect(pointToShow(microfreak.controls, [a], values)).not.toBeNull();
+  });
+
+  it('does not light a section the layout on the page leaves out', () => {
+    const cs80 = synth('cs-80');
+    const s = stop({ sections: ['cover'] });
+    const compact = layoutDef(cs80);
+    expect(notDrawn(s, compact)).toEqual(['cover']);
+    expect(guideLight(cs80, s, [], 'k', compact)).toMatchObject({ ids: [], spot: null });
+    // With the full faceplate drawn, it is there.
+    expect(notDrawn(s, layoutDef(cs80, true))).toEqual([]);
+    expect(guideLight(cs80, s, [], 'k', layoutDef(cs80, true)).spot).toMatchObject({
+      ids: ['cover'],
+    });
   });
 
   it('lights a joystick by the axis that is drawn', () => {

@@ -13,7 +13,13 @@ import { useEffect, useMemo } from 'react';
 
 import { guideStore, type Focus } from '@/components/app/synth/stores';
 import type { OpenWalkthrough } from '@/components/app/tutor/use-tutor-chat';
-import { guideLight, hiddenControls, stopItems } from '@/components/app/tutor/walkthrough';
+import {
+  guideLight,
+  hiddenControls,
+  notDrawn,
+  stopItems,
+} from '@/components/app/tutor/walkthrough';
+import { areaMap } from '@/lib/app/synths/lib/areas';
 import type { ControlValues, SynthDef } from '@/lib/app/synths/contract';
 
 const quietBtn =
@@ -21,6 +27,7 @@ const quietBtn =
 
 export function WalkthroughCard({
   def,
+  drawn,
   values,
   open,
   lit,
@@ -30,6 +37,8 @@ export function WalkthroughCard({
   onInspect,
 }: {
   def: SynthDef;
+  /** The definition the panel is drawn from, which may leave a section out. */
+  drawn: SynthDef;
   /** The panel's values, which say what a menu page or a slot is showing. */
   values: ControlValues;
   open: OpenWalkthrough;
@@ -48,11 +57,13 @@ export function WalkthroughCard({
   const first = at === 0;
   const last = at === stops.length - 1;
 
+  const missing = notDrawn(stop, drawn);
   // Joined, so turning a knob does not light the stop again.
   const hidden = hiddenControls(def, stop, values).join('|');
   const light = useMemo(
-    () => guideLight(def, stop, hidden ? hidden.split('|') : [], `${messageId}:${opened}:${at}`),
-    [def, stop, hidden, messageId, opened, at]
+    () =>
+      guideLight(def, stop, hidden ? hidden.split('|') : [], `${messageId}:${opened}:${at}`, drawn),
+    [def, stop, hidden, messageId, opened, at, drawn]
   );
   useEffect(() => {
     if (lit) guideStore.set(light);
@@ -79,7 +90,7 @@ export function WalkthroughCard({
         <p aria-live="polite" className="text-[14px] leading-relaxed">
           {stop.text}
         </p>
-        <ul aria-label="Lit on the panel" className="mt-2 flex flex-wrap gap-1.5">
+        <ul aria-label="Parts named here" className="mt-2 flex flex-wrap gap-1.5">
           {stopItems(def, stop).map((x) => (
             <li key={x.key}>
               <button
@@ -93,6 +104,12 @@ export function WalkthroughCard({
             </li>
           ))}
         </ul>
+        {missing.length > 0 && (
+          <p className="mt-2 text-[13px] text-(--kys-muted)">
+            Not shown in this layout of the panel, so not lit:{' '}
+            {missing.map((id) => areaMap(def)[id]?.label ?? id).join(', ')}.
+          </p>
+        )}
       </div>
       <div className="flex items-center gap-2">
         {stops.length > 1 && (

@@ -579,6 +579,25 @@ describe('where the tutor covers the panel', () => {
     expect(document.activeElement).toBe(button);
   });
 
+  it("below lg, the library's question to the tutor closes a walkthrough left open, so its composer shows", async () => {
+    matching(SMALL_QUERY, '(pointer: coarse)');
+    page();
+    const bar = screen.getByRole('navigation', { name: 'Beside the panel' });
+    fireEvent.click(within(bar).getByRole('button', { name: 'Tutor' }));
+    await ask();
+    expect(card()).toBeTruthy();
+    fireEvent.click(within(bar).getByRole('button', { name: 'Library' }));
+    const library = await screen.findByRole('dialog', { name: 'Library' });
+    fireEvent.change(within(library).getByRole('searchbox'), { target: { value: 'zzzz' } });
+    fireEvent.click(within(library).getByRole('button', { name: 'ask the tutor to design one' }));
+
+    const input = within(tutor()).getByRole('textbox', { name: /Ask the tutor/ });
+    expect(input).toHaveValue('Design a patch: zzzz');
+    expect(input.closest('form')?.className).not.toContain('hidden');
+    expect(noCard()).toBeNull();
+    expect(guideStore.get()).toBeNull();
+  });
+
   it('on a phone, puts the full panel in place of the phone player only while it is open', async () => {
     matching(PHONE_PLAYER_QUERY, SMALL_QUERY, '(max-width: 639px)', '(pointer: coarse)');
     page();
