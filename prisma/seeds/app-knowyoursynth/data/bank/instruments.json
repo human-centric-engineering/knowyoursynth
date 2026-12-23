@@ -282,6 +282,7 @@
       "year": "1978",
       "kind": "poly",
       "people": ["dave-smith", "john-bowen"],
+      "app": ["prophet-5"],
       "text": "Five voices of two oscillators each, and the first synthesizer that stored every setting of a sound in memory. It made the polysynth practical in the studio and on stage."
     },
     {

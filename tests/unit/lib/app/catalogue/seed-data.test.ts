@@ -100,6 +100,7 @@ const EXPORTED: {
   { id: 'dark-energy', sounds: 12, timeline: 4, relatives: 3, unusual: 14, limits: 3 },
   { id: 'dark-energy-ii', sounds: 5, timeline: 4, relatives: 3, unusual: 15, limits: 3 },
   { id: 'dark-energy-iii', sounds: 5, timeline: 4, relatives: 3, unusual: 17, limits: 3 },
+  { id: 'prophet-5', sounds: 14, timeline: 5, relatives: 3, unusual: 15, limits: 3 },
   { id: 'jupiter-4', sounds: 150, timeline: 5, relatives: 3, unusual: 12, limits: 8 },
   { id: 'jupiter-6', sounds: 150, timeline: 5, relatives: 3, unusual: 25, limits: 10 },
   { id: 'jupiter-8', sounds: 150, timeline: 5, relatives: 3, unusual: 15, limits: 6 },
@@ -195,6 +196,7 @@ describe('the exported content', () => {
       { id: 'dark-energy', order: 65, listed: true },
       { id: 'dark-energy-ii', order: 66, listed: true },
       { id: 'dark-energy-iii', order: 67, listed: true },
+      { id: 'prophet-5', order: 68, listed: true },
     ]);
   });
 

@@ -67,6 +67,7 @@
     { "id": "crave", "order": 64, "listed": true },
     { "id": "dark-energy", "order": 65, "listed": true },
     { "id": "dark-energy-ii", "order": 66, "listed": true },
-    { "id": "dark-energy-iii", "order": 67, "listed": true }
+    { "id": "dark-energy-iii", "order": 67, "listed": true },
+    { "id": "prophet-5", "order": 68, "listed": true }
   ]
 }

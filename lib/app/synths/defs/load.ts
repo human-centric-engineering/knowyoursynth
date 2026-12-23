@@ -91,6 +91,7 @@ const LOADERS: Record<string, () => Promise<{ default: AppSynthDef }>> = {
   'dark-energy': () => import('@/lib/app/synths/defs/dark-energy'),
   'dark-energy-ii': () => import('@/lib/app/synths/defs/dark-energy-ii'),
   'dark-energy-iii': () => import('@/lib/app/synths/defs/dark-energy-iii'),
+  'prophet-5': () => import('@/lib/app/synths/defs/prophet-5'),
 };
 
 /** Every id a loader exists for. */

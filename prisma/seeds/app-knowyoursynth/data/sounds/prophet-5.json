@@ -1,0 +1,1350 @@
+{
+  "synth": "prophet-5",
+  "version": 1,
+  "sounds": [
+    {
+      "id": "p5-brass",
+      "name": "Brass",
+      "ref": "Factory program 1-1, the first sound a new Prophet-5 plays",
+      "artist": "Sequential Circuits",
+      "tags": ["brass", "analog", "poly", "80s"],
+      "level": 1,
+      "blurb": "A section of synthesizer brass that opens as each chord lands.",
+      "how": "One sawtooth goes into a filter that is shut until the filter envelope opens it, a little more slowly than the loudness rises. That lag between loud and bright is what makes it brass. OSC B is turned up in the mixer with none of its waves on, so it adds nothing: the drawing in the manual leaves it that way.",
+      "phrase": {
+        "bpm": 96,
+        "loop": true,
+        "steps": [
+          [0, 53, 1.4],
+          [0, 60, 1.4],
+          [0, 65, 1.4],
+          [0, 69, 1.4],
+          [1.5, 55, 0.4],
+          [1.5, 62, 0.4],
+          [1.5, 67, 0.4],
+          [1.5, 70, 0.4],
+          [2, 57, 1.8],
+          [2, 60, 1.8],
+          [2, 65, 1.8],
+          [2, 72, 1.8],
+          [4, 58, 1.4],
+          [4, 62, 1.4],
+          [4, 65, 1.4],
+          [4, 74, 1.4],
+          [5.5, 57, 0.4],
+          [5.5, 60, 0.4],
+          [5.5, 65, 0.4],
+          [5.5, 72, 0.4],
+          [6, 55, 1.8],
+          [6, 60, 1.8],
+          [6, 64, 1.8],
+          [6, 67, 1.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "One sawtooth, at full level",
+          "module": "mixer",
+          "why": "OSC A’s sawtooth has every harmonic, so there is plenty for the filter to uncover.\n- OSC A level 10 · 100 %\n- OSC B sawtooth off: with no wave on, OSC B is silent whatever its level.\n- OSC B frequency 4.4 · +1 oct\n- OSC B level 10 · 100 %\n- Listen for: the same plain buzz, louder.",
+          "set": {
+            "osc1.level": 10,
+            "osc2.saw": false,
+            "osc2.freq": 4.4,
+            "osc2.level": 10
+          }
+        },
+        {
+          "title": "Shut the filter and let the envelope open it",
+          "module": "filter",
+          "why": "CUTOFF goes to nothing, so all the brightness comes from the envelope. KEYBOARD keeps high chords as bright as low ones.\n- CUTOFF 0 · 32 Hz\n- Filter envelope amount 7 · 70 %\n- Filter keyboard tracking lit\n- Listen for: a pluck that jumps open and falls back.",
+          "set": {
+            "vcf.cutoff": 0,
+            "vcf.env": 7,
+            "vcf.kbd": true
+          }
+        },
+        {
+          "title": "Slow the filter’s envelope",
+          "module": "env",
+          "why": "An attack of about a quarter of a second is the player’s breath filling the horn.\n- Filter envelope attack 4.4 · 240 ms\n- Filter envelope decay 5.5 · 750 ms\n- Filter envelope sustain 5 · 50 %\n- Filter envelope release 4.5 · 270 ms\n- Listen for: the “wah” at the front of each note.",
+          "set": {
+            "fenv.attack": 4.4,
+            "fenv.decay": 5.5,
+            "fenv.sustain": 5,
+            "fenv.release": 4.5
+          }
+        },
+        {
+          "title": "Round the loudness",
+          "module": "amp",
+          "why": "The volume rises just ahead of the filter and falls back a little as the note holds.\n- Amplifier envelope attack 4 · 140 ms\n- Amplifier envelope decay 4 · 140 ms\n- Amplifier envelope sustain 6 · 60 %\n- Amplifier envelope release 5 · 500 ms\n- Listen for: a soft edge on each chord, and a short fade after it.",
+          "set": {
+            "aenv.attack": 4,
+            "aenv.decay": 4,
+            "aenv.sustain": 6,
+            "aenv.release": 5
+          }
+        },
+        {
+          "title": "Give the mod wheel vibrato",
+          "module": "mod",
+          "why": "The LFO’s triangle goes to both oscillators, but only as far as the wheel is pushed.\n- LFO frequency 7.8 · 5.10 Hz\n- LFO triangle lit\n- Wheel-Mod to OSC A frequency lit\n- Wheel-Mod to OSC B frequency lit\n- Listen for: no change until you push the wheel up. A quarter of the way is enough.",
+          "set": {
+            "lfo.rate": 7.8,
+            "lfo.tri": true,
+            "wmod.freqA": true,
+            "wmod.freqB": true
+          }
+        }
+      ],
+      "context": {
+        "vcf.env": "In this sound: all of the brightness, as the filter starts shut.",
+        "fenv.attack": "In this sound: how slowly the brass speaks."
+      },
+      "tweaks": [
+        {
+          "id": "fenv.attack",
+          "try": "Turn filter ATTACK down to 2",
+          "hear": "A stab instead of a swell."
+        },
+        {
+          "id": "vcf.env",
+          "try": "Turn ENVELOPE AMOUNT down to 5",
+          "hear": "Muted, distant horns."
+        }
+      ]
+    },
+    {
+      "id": "p5-high-strings",
+      "name": "High Strings",
+      "ref": "Factory program 3-4, a high string section",
+      "artist": "Sequential Circuits",
+      "tags": ["strings", "pad", "analog", "poly"],
+      "level": 1,
+      "blurb": "A bright, slow string section, wider with the mod wheel up.",
+      "how": "Both oscillators play narrow pulses two octaves up, and FINE pulls them slightly apart so they beat like several players. Slow envelopes swell each chord. The mod wheel moves both pulse widths, which the manual asks for at a third to a half.",
+      "phrase": {
+        "bpm": 72,
+        "loop": true,
+        "steps": [
+          [0, 48, 3.8],
+          [0, 55, 3.8],
+          [0, 60, 3.8],
+          [0, 64, 3.8],
+          [4, 45, 3.8],
+          [4, 52, 3.8],
+          [4, 60, 3.8],
+          [4, 64, 3.8],
+          [8, 41, 3.8],
+          [8, 53, 3.8],
+          [8, 57, 3.8],
+          [8, 60, 3.8],
+          [12, 43, 3.8],
+          [12, 50, 3.8],
+          [12, 59, 3.8],
+          [12, 62, 3.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Two narrow pulses, two octaves up",
+          "module": "osc",
+          "why": "A pulse at about 30 % is thin and reedy, closer to a bowed string than a sawtooth is.\n- OSC A frequency 6 · +2 oct\n- OSC A sawtooth off\n- OSC A pulse lit\n- OSC A pulse width 3 · 30 %\n- OSC B frequency 6 · +2 oct\n- OSC B fine tune 1.4 · +14 cents: OSC B a little sharp of OSC A, so the pair beat.\n- OSC B sawtooth off\n- OSC B pulse lit\n- OSC B pulse width 3 · 30 %\n- Listen for: a thin, high tone.",
+          "set": {
+            "osc1.freq": 6,
+            "osc1.saw": false,
+            "osc1.pulse": true,
+            "osc1.pw": 3,
+            "osc2.freq": 6,
+            "osc2.fine": 1.4,
+            "osc2.saw": false,
+            "osc2.pulse": true,
+            "osc2.pw": 3
+          }
+        },
+        {
+          "title": "Balance the pair",
+          "module": "mixer",
+          "why": "Equal levels, low enough that four notes at once stay clean.\n- OSC A level 4 · 40 %\n- OSC B level 4 · 40 %\n- Listen for: a slow shimmer from the two together.",
+          "set": {
+            "osc1.level": 4,
+            "osc2.level": 4
+          }
+        },
+        {
+          "title": "Take the edge off",
+          "module": "filter",
+          "why": "The filter sits part open and the envelope lifts it as the chord swells.\n- CUTOFF 6 · 1.5 kHz\n- Filter envelope amount 2 · 20 %\n- Filter keyboard tracking lit\n- Listen for: the hiss gone from the top.",
+          "set": {
+            "vcf.cutoff": 6,
+            "vcf.env": 2,
+            "vcf.kbd": true
+          }
+        },
+        {
+          "title": "Swell in and fade out",
+          "module": "amp",
+          "why": "A bow takes time to get a string moving. The loudness rises over about a second, and the brightness follows more slowly.\n- Filter envelope attack 7 · 2.6 s\n- Filter envelope decay 6.8 · 2.2 s\n- Filter envelope sustain 8 · 80 %\n- Filter envelope release 5.4 · 690 ms\n- Amplifier envelope attack 6 · 1.1 s\n- Amplifier envelope decay 4 · 140 ms\n- Amplifier envelope sustain 10 · 100 %\n- Amplifier envelope release 6 · 1.1 s\n- Listen for: chords that swell and run into each other.",
+          "set": {
+            "fenv.attack": 7,
+            "fenv.decay": 6.8,
+            "fenv.sustain": 8,
+            "fenv.release": 5.4,
+            "aenv.attack": 6,
+            "aenv.decay": 4,
+            "aenv.sustain": 10,
+            "aenv.release": 6
+          }
+        },
+        {
+          "title": "Give the mod wheel the pulse widths",
+          "module": "mod",
+          "why": "As the widths move, each oscillator’s tone shifts, which the ear takes for more players.\n- LFO frequency 7 · 3.10 Hz\n- Wheel-Mod to OSC A pulse width lit\n- Wheel-Mod to OSC B pulse width lit\n- Listen for: a fuller, shimmering section with the wheel a third of the way up.",
+          "set": {
+            "lfo.rate": 7,
+            "wmod.pwA": true,
+            "wmod.pwB": true
+          }
+        }
+      ],
+      "context": {
+        "osc2.fine": "In this sound: how fast the two pulses beat, so how large the section seems.",
+        "osc1.pw": "In this sound: how thin the strings are."
+      },
+      "tweaks": [
+        {
+          "id": "osc2.fine",
+          "try": "Turn FINE up to 3",
+          "hear": "A wider, more out-of-tune section."
+        },
+        {
+          "id": "vcf.cutoff",
+          "try": "Turn CUTOFF down to 4.5",
+          "hear": "Strings behind a curtain."
+        }
+      ]
+    },
+    {
+      "id": "p5-muted-clav",
+      "name": "Muted Clav",
+      "ref": "Factory program 1-3, a clavinet with its strings damped",
+      "artist": "Sequential Circuits",
+      "tags": ["keys", "funk", "pluck", "70s"],
+      "level": 1,
+      "blurb": "A short, nasal, damped keyboard for busy funk parts.",
+      "how": "Two very narrow pulses give the wiry tone of a plucked string. The filter envelope drops away at once and the RELEASE switch is off, so every note stops as soon as the key is let go. How long you hold a key is the whole performance.",
+      "phrase": {
+        "bpm": 104,
+        "loop": true,
+        "steps": [
+          [0, 45, 0.2, 1],
+          [0.5, 57, 0.15],
+          [0.75, 45, 0.15],
+          [1, 60, 0.2, 1],
+          [1.5, 57, 0.15],
+          [1.75, 55, 0.15],
+          [2, 45, 0.2, 1],
+          [2.5, 52, 0.15],
+          [2.75, 55, 0.15],
+          [3, 57, 0.2, 1],
+          [3.25, 60, 0.15],
+          [3.75, 43, 0.2]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Two wiry pulses",
+          "module": "osc",
+          "why": "At about 16 % the pulse is thin and nasal.\n- OSC A sawtooth off\n- OSC A pulse lit\n- OSC A pulse width 1.5 · 16 %\n- OSC B sawtooth off\n- OSC B pulse lit\n- OSC B pulse width 1.5 · 16 %\n- Listen for: a pinched, reedy buzz.",
+          "set": {
+            "osc1.saw": false,
+            "osc1.pulse": true,
+            "osc1.pw": 1.5,
+            "osc2.saw": false,
+            "osc2.pulse": true,
+            "osc2.pw": 1.5
+          }
+        },
+        {
+          "title": "Both at full level",
+          "module": "mixer",
+          "why": "A narrow pulse is quiet, so both levels go all the way up.\n- OSC A level 10 · 100 %\n- OSC B level 10 · 100 %\n- Listen for: the same tone with more body.",
+          "set": {
+            "osc1.level": 10,
+            "osc2.level": 10
+          }
+        },
+        {
+          "title": "A filter that knocks",
+          "module": "filter",
+          "why": "The envelope opens the filter for the front of the note, and a little RESONANCE rings where it lands.\n- CUTOFF 5.4 · 1.0 kHz\n- RESONANCE 3 · 30 %\n- Filter envelope amount 4.4 · 44 %\n- Listen for: a “dack” at the front of each note.",
+          "set": {
+            "vcf.cutoff": 5.4,
+            "vcf.res": 3,
+            "vcf.env": 4.4
+          }
+        },
+        {
+          "title": "Damp it",
+          "module": "amp",
+          "why": "With RELEASE off, both envelopes stop almost at once when the key comes up, wherever their knobs are.\n- Filter envelope attack 0 · 1 ms\n- Filter envelope decay 6 · 1.1 s\n- Filter envelope sustain 6 · 60 %\n- Filter envelope release 6.4 · 1.6 s\n- Amplifier envelope sustain 10 · 100 %\n- Amplifier envelope release 6.4 · 1.6 s\n- Release switch off: the damper. The two release knobs do nothing now.\n- Listen for: notes as short as your fingers make them.",
+          "set": {
+            "fenv.attack": 0,
+            "fenv.decay": 6,
+            "fenv.sustain": 6,
+            "fenv.release": 6.4,
+            "aenv.sustain": 10,
+            "aenv.release": 6.4,
+            "voice.release": false
+          }
+        }
+      ],
+      "context": {
+        "voice.release": "In this sound: the damper on the strings.",
+        "osc1.pw": "In this sound: how wiry the tone is."
+      },
+      "tweaks": [
+        {
+          "id": "voice.release",
+          "try": "Switch RELEASE on",
+          "hear": "Every note rings on and the part turns to mush."
+        },
+        {
+          "id": "vcf.env",
+          "try": "Turn ENVELOPE AMOUNT up to 7",
+          "hear": "A brighter, snappier attack."
+        }
+      ]
+    },
+    {
+      "id": "p5-harpsichord",
+      "name": "Harpsichord",
+      "ref": "Factory program 1-6, a harpsichord",
+      "artist": "Sequential Circuits",
+      "tags": ["keys", "pluck", "analog"],
+      "level": 1,
+      "blurb": "A bright, plucked keyboard with two strings to every key.",
+      "how": "A harpsichord plucks one string at the note and another an octave above it. Here OSC A is the lower and OSC B the upper, both narrow pulses. The filter is wide open and stays still, so the pluck is all in the loudness, which falls away while the key is held.",
+      "phrase": {
+        "bpm": 108,
+        "loop": true,
+        "steps": [
+          [0, 48, 0.9],
+          [0, 64, 0.45],
+          [0.5, 67, 0.45],
+          [1, 72, 0.45],
+          [1.5, 71, 0.45],
+          [2, 50, 0.9],
+          [2, 69, 0.45],
+          [2.5, 65, 0.45],
+          [3, 62, 0.45],
+          [3.5, 65, 0.45],
+          [4, 43, 0.9],
+          [4, 67, 0.45],
+          [4.5, 62, 0.45],
+          [5, 59, 0.45],
+          [5.5, 62, 0.45],
+          [6, 48, 1.8],
+          [6, 64, 1.8],
+          [6, 67, 1.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Two strings, an octave apart",
+          "module": "osc",
+          "why": "A pulse at 9 is as thin as one at 1: it is the same shape upside down.\n- OSC A frequency 4.4 · +1 oct\n- OSC A sawtooth off\n- OSC A pulse lit\n- OSC A pulse width 1.5 · 16 %\n- OSC B frequency 6 · +2 oct\n- OSC B sawtooth off\n- OSC B pulse lit\n- OSC B pulse width 9 · 89 %\n- Listen for: a bright, wiry tone once OSC B joins in the next step.",
+          "set": {
+            "osc1.freq": 4.4,
+            "osc1.saw": false,
+            "osc1.pulse": true,
+            "osc1.pw": 1.5,
+            "osc2.freq": 6,
+            "osc2.saw": false,
+            "osc2.pulse": true,
+            "osc2.pw": 9
+          }
+        },
+        {
+          "title": "More of the upper string",
+          "module": "mixer",
+          "why": "The higher pulse gives the jangle, so it is the louder of the two.\n- OSC A level 6 · 60 %\n- OSC B level 10 · 100 %\n- Listen for: the octave ringing over the note.",
+          "set": {
+            "osc1.level": 6,
+            "osc2.level": 10
+          }
+        },
+        {
+          "title": "Leave the filter open",
+          "module": "filter",
+          "why": "CUTOFF stays all the way up, so RESONANCE is well above anything it could colour.\n- CUTOFF 10 · 20 kHz\n- RESONANCE 5 · 50 %\n- Filter keyboard tracking lit\n- Listen for: almost no change.",
+          "set": {
+            "vcf.cutoff": 10,
+            "vcf.res": 5,
+            "vcf.kbd": true
+          }
+        },
+        {
+          "title": "Pluck it",
+          "module": "amp",
+          "why": "No SUSTAIN: the string is plucked once and dies away even if you hold the key.\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 6.8 · 2.2 s\n- Amplifier envelope sustain 0 · 0 %\n- Amplifier envelope release 3.8 · 110 ms\n- Listen for: a quick, bright pluck with a natural fade.",
+          "set": {
+            "aenv.attack": 0,
+            "aenv.decay": 6.8,
+            "aenv.sustain": 0,
+            "aenv.release": 3.8
+          }
+        }
+      ],
+      "context": {
+        "aenv.decay": "In this sound: how long the string rings.",
+        "osc2.level": "In this sound: how much of the upper string you hear."
+      },
+      "tweaks": [
+        {
+          "id": "aenv.decay",
+          "try": "Turn amplifier DECAY down to 5",
+          "hear": "A dry, short pluck, like a lute stop."
+        },
+        {
+          "id": "osc2.level",
+          "try": "Turn OSC B down to 0",
+          "hear": "One string only, plainer and lower."
+        }
+      ]
+    },
+    {
+      "id": "p5-electric-piano",
+      "name": "Electric Piano",
+      "ref": "Factory program 3-3, an electric piano",
+      "artist": "Sequential Circuits",
+      "tags": ["keys", "analog", "poly", "soul"],
+      "level": 2,
+      "blurb": "A soft electric piano with a bark at the front of each note.",
+      "how": "OSC A is synced to OSC B and also has OSC B on its pitch through Poly-Mod. Because both run at the note’s own speed, the result stays in tune and only its shape is bent, which adds the glassy edge of a struck tine. The filter and the loudness then both fall away like a piano note.",
+      "phrase": {
+        "bpm": 84,
+        "loop": true,
+        "steps": [
+          [0, 41, 1.8],
+          [0, 56, 1.8],
+          [0, 60, 1.8],
+          [0, 63, 1.8],
+          [2.5, 56, 0.4],
+          [2.5, 60, 0.4],
+          [2.5, 63, 0.4],
+          [3, 67, 0.9],
+          [4, 46, 1.8],
+          [4, 56, 1.8],
+          [4, 62, 1.8],
+          [4, 65, 1.8],
+          [6.5, 56, 0.4],
+          [6.5, 62, 0.4],
+          [6.5, 65, 0.4],
+          [7, 63, 0.9]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Two oscillators at the same pitch, locked together",
+          "module": "osc",
+          "why": "SYNC makes OSC A restart with OSC B, so nothing done to OSC A can put it out of tune.\n- OSC A frequency 4.4 · +1 oct\n- OSC A sawtooth off\n- OSC A pulse lit\n- OSC A pulse width 5 · 50 %\n- OSC A sync lit\n- OSC B frequency 4.4 · +1 oct\n- OSC B sawtooth off\n- OSC B triangle lit\n- OSC B pulse lit\n- OSC B pulse width 5 · 50 %\n- Listen for: a hollow, plain tone, an octave up.",
+          "set": {
+            "osc1.freq": 4.4,
+            "osc1.saw": false,
+            "osc1.pulse": true,
+            "osc1.pw": 5,
+            "osc1.sync": true,
+            "osc2.freq": 4.4,
+            "osc2.saw": false,
+            "osc2.tri": true,
+            "osc2.pulse": true,
+            "osc2.pw": 5
+          }
+        },
+        {
+          "title": "Bend OSC A with OSC B",
+          "module": "mod",
+          "why": "Poly-Mod puts OSC B on OSC A’s pitch, at full amount, so the wave is reshaped within each cycle.\n- Poly-Mod OSC B amount 10 · 100 %\n- Poly-Mod to OSC A frequency lit\n- Listen for: a clangy, metallic edge at the same note.",
+          "set": {
+            "pmod.oscb": 10,
+            "pmod.freqA": true
+          }
+        },
+        {
+          "title": "Mix the two",
+          "module": "mixer",
+          "why": "The bent oscillator and the plain one, about equally.\n- OSC A level 6 · 60 %\n- OSC B level 5 · 50 %\n- Listen for: the edge softened by the plain tone under it.",
+          "set": {
+            "osc1.level": 6,
+            "osc2.level": 5
+          }
+        },
+        {
+          "title": "Close the filter as the note dies",
+          "module": "filter",
+          "why": "The tine’s bark is all at the front, so the envelope opens the filter and lets it fall.\n- CUTOFF 2.8 · 194 Hz\n- RESONANCE 2.2 · 22 %\n- Filter envelope amount 3.6 · 36 %\n- Filter keyboard tracking lit\n- Filter envelope decay 7 · 2.6 s\n- Filter envelope sustain 3 · 30 %\n- Filter envelope release 7 · 2.6 s\n- Listen for: a bright front that settles to something round.",
+          "set": {
+            "vcf.cutoff": 2.8,
+            "vcf.res": 2.2,
+            "vcf.env": 3.6,
+            "vcf.kbd": true,
+            "fenv.decay": 7,
+            "fenv.sustain": 3,
+            "fenv.release": 7
+          }
+        },
+        {
+          "title": "Let it ring down",
+          "module": "amp",
+          "why": "No SUSTAIN, with a decay of almost four seconds.\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 7.5 · 3.9 s\n- Amplifier envelope sustain 0 · 0 %\n- Amplifier envelope release 5.5 · 750 ms\n- Listen for: a piano’s long fade under held chords.",
+          "set": {
+            "aenv.attack": 0,
+            "aenv.decay": 7.5,
+            "aenv.sustain": 0,
+            "aenv.release": 5.5
+          }
+        }
+      ],
+      "context": {
+        "pmod.oscb": "In this sound: how glassy the tine is.",
+        "fenv.decay": "In this sound: how long the bark lasts."
+      },
+      "tweaks": [
+        {
+          "id": "pmod.oscb",
+          "try": "Turn Poly-Mod OSC B down to 4",
+          "hear": "A softer, rounder piano."
+        },
+        {
+          "id": "vcf.env",
+          "try": "Turn ENVELOPE AMOUNT up to 5",
+          "hear": "A harder strike."
+        }
+      ]
+    },
+    {
+      "id": "p5-percussive-organ",
+      "name": "Percussive Organ",
+      "ref": "Factory program 1-8, an organ with a click of percussion",
+      "artist": "Sequential Circuits",
+      "tags": ["keys", "organ", "analog", "poly"],
+      "level": 1,
+      "blurb": "A small organ with a knock at the front of every key.",
+      "how": "An organ builds its tone from pitches stacked over the note. OSC B’s triangle is the note itself, and OSC A’s square is a high fifth over it, like an upper drawbar. The filter envelope opens briefly on each key, which gives the knock.",
+      "phrase": {
+        "bpm": 116,
+        "loop": true,
+        "steps": [
+          [0, 48, 0.9],
+          [0, 60, 0.9],
+          [0, 64, 0.9],
+          [1.5, 60, 0.4],
+          [1.5, 64, 0.4],
+          [1.5, 67, 0.4],
+          [2, 53, 0.9],
+          [2, 60, 0.9],
+          [2, 65, 0.9],
+          [3.5, 60, 0.4],
+          [3.5, 65, 0.4],
+          [3.5, 69, 0.4],
+          [4, 55, 0.9],
+          [4, 62, 0.9],
+          [4, 67, 0.9],
+          [5.5, 59, 0.4],
+          [5.5, 62, 0.4],
+          [5.5, 67, 0.4],
+          [6, 48, 1.8],
+          [6, 60, 1.8],
+          [6, 64, 1.8],
+          [6, 67, 1.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "The note, and a fifth high over it",
+          "module": "osc",
+          "why": "OSC A goes two octaves and a fifth above the note, and OSC B plays the note as a soft triangle.\n- OSC A frequency 7 · +31 semitones\n- OSC A sawtooth off\n- OSC A pulse lit\n- OSC A pulse width 5 · 50 %\n- OSC B sawtooth off\n- OSC B triangle lit\n- Listen for: a high, hollow whistle, until OSC B comes up.",
+          "set": {
+            "osc1.freq": 7,
+            "osc1.saw": false,
+            "osc1.pulse": true,
+            "osc1.pw": 5,
+            "osc2.saw": false,
+            "osc2.tri": true
+          }
+        },
+        {
+          "title": "Set the drawbars",
+          "module": "mixer",
+          "why": "The note louder than the fifth, so the pair is heard as one tone.\n- OSC A level 4 · 40 %\n- OSC B level 6.8 · 68 %\n- Listen for: an organ stop rather than two pitches.",
+          "set": {
+            "osc1.level": 4,
+            "osc2.level": 6.8
+          }
+        },
+        {
+          "title": "Add the knock",
+          "module": "filter",
+          "why": "The envelope falls to a quarter and stays there, so only the front of the note is bright.\n- CUTOFF 3.8 · 369 Hz\n- Filter envelope amount 3.9 · 39 %\n- Filter keyboard tracking lit\n- Filter envelope decay 5.5 · 750 ms\n- Filter envelope sustain 2.5 · 25 %\n- Filter envelope release 4 · 140 ms\n- Listen for: a knock as each key goes down.",
+          "set": {
+            "vcf.cutoff": 3.8,
+            "vcf.env": 3.9,
+            "vcf.kbd": true,
+            "fenv.decay": 5.5,
+            "fenv.sustain": 2.5,
+            "fenv.release": 4
+          }
+        }
+      ],
+      "context": {
+        "osc1.freq": "In this sound: which drawbar OSC A is.",
+        "fenv.decay": "In this sound: the length of the knock."
+      },
+      "tweaks": [
+        {
+          "id": "osc1.freq",
+          "try": "Turn OSC A FREQUENCY down to 6",
+          "hear": "Two octaves up instead of the fifth: a plainer flute stop."
+        },
+        {
+          "id": "vcf.env",
+          "try": "Turn ENVELOPE AMOUNT down to 1",
+          "hear": "The organ without its percussion."
+        }
+      ]
+    },
+    {
+      "id": "p5-sync-one",
+      "name": "Sync I",
+      "ref": "Factory program 1-7, the sync sweep the Prophet-5 is known for",
+      "artist": "Sequential Circuits",
+      "tags": ["lead", "analog", "new wave", "80s"],
+      "level": 2,
+      "blurb": "A tearing sound that sweeps down through the harmonics of every note.",
+      "how": "OSC A is locked to OSC B, so its own pitch is heard only as tone. Poly-Mod puts the filter envelope on that pitch, and each note starts with OSC A far above OSC B and falls back. The filter’s ENVELOPE AMOUNT is at 0: the whole sweep is made by the oscillators.",
+      "phrase": {
+        "bpm": 126,
+        "loop": true,
+        "steps": [
+          [0, 52, 0.9],
+          [0, 59, 0.9],
+          [1.5, 52, 0.4],
+          [1.5, 59, 0.4],
+          [2, 55, 0.9],
+          [2, 62, 0.9],
+          [3.5, 55, 0.4],
+          [3.5, 62, 0.4],
+          [4, 57, 0.9],
+          [4, 64, 0.9],
+          [5.5, 57, 0.4],
+          [5.5, 64, 0.4],
+          [6, 50, 1.6],
+          [6, 57, 1.6]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Lock OSC A to OSC B",
+          "module": "osc",
+          "why": "OSC A goes a few semitones above OSC B, and SYNC turns that gap from a second note into a harder tone.\n- OSC A frequency 3 · +3 semitones\n- OSC A sync lit\n- Listen for: the note staying put while the tone turns nasal.",
+          "set": {
+            "osc1.freq": 3,
+            "osc1.sync": true
+          }
+        },
+        {
+          "title": "Sweep it with the filter envelope",
+          "module": "mod",
+          "why": "FILT ENV on FREQ A throws OSC A up at the start of the note, and the envelope brings it back.\n- Poly-Mod filter envelope amount 6.1 · 61 %\n- Poly-Mod to OSC A frequency lit\n- Listen for: a tearing “neow” on each key.",
+          "set": {
+            "pmod.env": 6.1,
+            "pmod.freqA": true
+          }
+        },
+        {
+          "title": "Let the sweep fall all the way",
+          "module": "env",
+          "why": "With no SUSTAIN the envelope drops to nothing. The short attack rounds the very front.\n- Filter envelope attack 2.5 · 22 ms\n- Filter envelope decay 6 · 1.1 s\n- Filter envelope sustain 0 · 0 %\n- Filter envelope release 6.8 · 2.2 s\n- Listen for: the tear running its full course on a held note.",
+          "set": {
+            "fenv.attack": 2.5,
+            "fenv.decay": 6,
+            "fenv.sustain": 0,
+            "fenv.release": 6.8
+          }
+        },
+        {
+          "title": "Mix and trim",
+          "module": "filter",
+          "why": "OSC B’s own sawtooth fills in underneath, and the filter takes off the fizz without moving.\n- OSC A level 5 · 50 %\n- OSC B level 5 · 50 %\n- CUTOFF 7.2 · 3.3 kHz\n- RESONANCE 2.1 · 21 %\n- Filter keyboard tracking lit\n- Listen for: more weight under the sweep.",
+          "set": {
+            "osc1.level": 5,
+            "osc2.level": 5,
+            "vcf.cutoff": 7.2,
+            "vcf.res": 2.1,
+            "vcf.kbd": true
+          }
+        },
+        {
+          "title": "Stop notes dead",
+          "module": "amp",
+          "why": "With RELEASE off, each stab ends when the key comes up.\n- Amplifier envelope sustain 10 · 100 %\n- Release switch off\n- Listen for: clean gaps between the chords.",
+          "set": {
+            "aenv.sustain": 10,
+            "voice.release": false
+          }
+        }
+      ],
+      "context": {
+        "pmod.env": "In this sound: how far up the sweep starts.",
+        "fenv.decay": "In this sound: how long the sweep takes.",
+        "osc1.sync": "In this sound: what turns a pitch sweep into a tone sweep."
+      },
+      "tweaks": [
+        {
+          "id": "osc1.sync",
+          "try": "Switch SYNC off",
+          "hear": "The same sweep as a falling pitch, out of tune with OSC B."
+        },
+        {
+          "id": "fenv.decay",
+          "try": "Turn filter DECAY down to 4",
+          "hear": "A quick zap."
+        }
+      ]
+    },
+    {
+      "id": "p5-unison-glide",
+      "name": "Unison Glide With Resonance",
+      "ref": "Factory program 2-1, all five voices on one sliding note",
+      "artist": "Sequential Circuits",
+      "tags": ["lead", "analog", "solo", "70s"],
+      "level": 2,
+      "blurb": "One enormous note made of ten oscillators, sliding from pitch to pitch.",
+      "how": "UNISON puts all five voices on the lowest key held. That also wakes GLIDE, which does nothing on this synth otherwise. Resonance near the point of whistling gives each slide a vocal edge.",
+      "phrase": {
+        "bpm": 88,
+        "loop": true,
+        "steps": [
+          [0, 45, 1.4],
+          [1.5, 52, 0.45],
+          [2, 57, 1.8],
+          [4, 55, 0.9],
+          [5, 52, 0.9],
+          [6, 50, 0.9],
+          [7, 48, 0.9]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Two sawtooths, an octave apart",
+          "module": "osc",
+          "why": "OSC A sits an octave over OSC B.\n- OSC A frequency 4.4 · +1 oct\n- OSC A level 5 · 50 %\n- OSC B level 5 · 50 %\n- Listen for: a full, buzzing octave.",
+          "set": {
+            "osc1.freq": 4.4,
+            "osc1.level": 5,
+            "osc2.level": 5
+          }
+        },
+        {
+          "title": "Stack the voices and slide",
+          "module": "mode",
+          "why": "All five voices play the one note, a hair apart, and GLIDE slides between notes.\n- UNISON lit: the lowest key held is the one that sounds.\n- Glide 3.5 · 370 ms\n- Listen for: a huge, slowly beating note that bends into the next.",
+          "set": {
+            "voice.unison": true,
+            "glide.time": 3.5
+          }
+        },
+        {
+          "title": "Close the filter and make it speak",
+          "module": "filter",
+          "why": "RESONANCE stops just short of whistling, and the envelope is all the way up so the peak travels far.\n- CUTOFF 1.8 · 102 Hz\n- RESONANCE 6.3 · 63 %\n- Filter envelope amount 5.5 · 55 %\n- Filter keyboard tracking lit\n- Listen for: a sharp, vocal peak on each note.",
+          "set": {
+            "vcf.cutoff": 1.8,
+            "vcf.res": 6.3,
+            "vcf.env": 5.5,
+            "vcf.kbd": true
+          }
+        },
+        {
+          "title": "Open slowly and stay open",
+          "module": "env",
+          "why": "The filter opens over a tenth of a second and holds. The loudness is a gate with a tail.\n- Filter envelope attack 3.6 · 88 ms\n- Filter envelope decay 10 · 30 s\n- Filter envelope sustain 10 · 100 %\n- Filter envelope release 5 · 500 ms\n- Amplifier envelope sustain 10 · 100 %\n- Amplifier envelope release 5 · 500 ms\n- Listen for: a quick “wow” as each phrase begins.",
+          "set": {
+            "fenv.attack": 3.6,
+            "fenv.decay": 10,
+            "fenv.sustain": 10,
+            "fenv.release": 5,
+            "aenv.sustain": 10,
+            "aenv.release": 5
+          }
+        },
+        {
+          "title": "Vibrato on the mod wheel",
+          "module": "mod",
+          "why": "Both oscillators, by the LFO’s triangle.\n- LFO frequency 7.8 · 5.10 Hz\n- Wheel-Mod to OSC A frequency lit\n- Wheel-Mod to OSC B frequency lit\n- Listen for: nothing until the wheel goes up on a long note.",
+          "set": {
+            "lfo.rate": 7.8,
+            "wmod.freqA": true,
+            "wmod.freqB": true
+          }
+        }
+      ],
+      "context": {
+        "glide.time": "In this sound: how long each slide takes.",
+        "voice.unison": "In this sound: the size of it, and what lets GLIDE work."
+      },
+      "tweaks": [
+        {
+          "id": "voice.unison",
+          "try": "Switch UNISON off",
+          "hear": "One thin voice a note, and no slides."
+        },
+        {
+          "id": "vcf.res",
+          "try": "Turn RESONANCE up to 8",
+          "hear": "The filter starts to whistle over the note."
+        }
+      ]
+    },
+    {
+      "id": "p5-release-repeat",
+      "name": "Release-Repeat",
+      "ref": "Factory program 3-6, which plays a second time when you let go",
+      "artist": "Sequential Circuits",
+      "tags": ["keys", "fx", "analog", "experimental"],
+      "level": 3,
+      "blurb": "A chord that speaks, thins out, and answers again as you lift your hands.",
+      "how": "A pulse stops altogether when its width runs off the end. Here Poly-Mod adds the filter envelope to OSC A’s width, which starts wide: as the envelope rises it pushes the pulse off the end and OSC A falls silent. Let go, and as the envelope falls the pulse comes back through every width on the way, an echo of the front of the note.",
+      "phrase": {
+        "bpm": 80,
+        "loop": true,
+        "steps": [
+          [0, 50, 1.2],
+          [0, 57, 1.2],
+          [0, 62, 1.2],
+          [2, 53, 1.2],
+          [2, 60, 1.2],
+          [2, 65, 1.2],
+          [4, 48, 1.2],
+          [4, 55, 1.2],
+          [4, 64, 1.2],
+          [6, 50, 1.2],
+          [6, 57, 1.2],
+          [6, 65, 1.2]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A wide pulse beside a square",
+          "module": "osc",
+          "why": "OSC A starts near the end of its range, so it takes little to push it off.\n- OSC A frequency 4.4 · +1 oct\n- OSC A sawtooth off\n- OSC A pulse lit\n- OSC A pulse width 8 · 79 %\n- OSC B frequency 4.4 · +1 oct\n- OSC B fine tune 1.5 · +15 cents\n- OSC B sawtooth off\n- OSC B pulse lit\n- OSC B pulse width 5 · 50 %\n- Listen for: a thin, nasal tone.",
+          "set": {
+            "osc1.freq": 4.4,
+            "osc1.saw": false,
+            "osc1.pulse": true,
+            "osc1.pw": 8,
+            "osc2.freq": 4.4,
+            "osc2.fine": 1.5,
+            "osc2.saw": false,
+            "osc2.pulse": true,
+            "osc2.pw": 5
+          }
+        },
+        {
+          "title": "Push OSC A off the end",
+          "module": "mod",
+          "why": "The filter envelope, through Poly-Mod, widens the pulse until it stops.\n- Poly-Mod filter envelope amount 4.5 · 45 %\n- Poly-Mod to OSC A pulse width lit\n- Filter envelope attack 3 · 42 ms\n- Filter envelope decay 0 · 1 ms\n- Filter envelope sustain 10 · 100 %: full, so OSC A stays silent for as long as you hold the key.\n- Filter envelope release 4.8 · 390 ms\n- Listen for: a chirp at the front, silence, and another chirp when you let go.",
+          "set": {
+            "pmod.env": 4.5,
+            "pmod.pwA": true,
+            "fenv.attack": 3,
+            "fenv.decay": 0,
+            "fenv.sustain": 10,
+            "fenv.release": 4.8
+          }
+        },
+        {
+          "title": "Bring in OSC B underneath",
+          "module": "mixer",
+          "why": "OSC B is not touched by Poly-Mod, so it carries the held part of the note. It is lower here than in the manual’s drawing so the answer stands out.\n- OSC A level 9 · 90 %\n- OSC B level 3.5 · 35 %\n- Listen for: a steady tone between the two chirps.",
+          "set": {
+            "osc1.level": 9,
+            "osc2.level": 3.5
+          }
+        },
+        {
+          "title": "Filter and fade",
+          "module": "amp",
+          "why": "The amplifier’s RELEASE is longer than the filter envelope’s, so there is still sound when OSC A returns.\n- CUTOFF 6.2 · 1.7 kHz\n- RESONANCE 3 · 30 %\n- Filter envelope amount 2.3 · 23 %\n- Filter keyboard tracking lit\n- Amplifier envelope attack 1.5 · 6 ms\n- Amplifier envelope decay 4.3 · 210 ms\n- Amplifier envelope sustain 8 · 80 %\n- Amplifier envelope release 6 · 1.1 s\n- Listen for: the answer after each chord, fading.",
+          "set": {
+            "vcf.cutoff": 6.2,
+            "vcf.res": 3,
+            "vcf.env": 2.3,
+            "vcf.kbd": true,
+            "aenv.attack": 1.5,
+            "aenv.decay": 4.3,
+            "aenv.sustain": 8,
+            "aenv.release": 6
+          }
+        }
+      ],
+      "context": {
+        "pmod.env": "In this sound: how far off the end the pulse is pushed.",
+        "fenv.release": "In this sound: how soon the answer comes after you let go."
+      },
+      "tweaks": [
+        {
+          "id": "fenv.release",
+          "try": "Turn filter RELEASE up to 6",
+          "hear": "A later, slower answer."
+        },
+        {
+          "id": "pmod.env",
+          "try": "Turn FILT ENV down to 0",
+          "hear": "OSC A sounds throughout and the trick is gone."
+        }
+      ]
+    },
+    {
+      "id": "p5-pulse-width-mod",
+      "name": "Pulse-Width Mod",
+      "ref": "Factory program 4-1, a pulse swept end to end by an LFO in each voice",
+      "artist": "Sequential Circuits",
+      "tags": ["pad", "analog", "pwm", "poly"],
+      "level": 2,
+      "blurb": "A slow, breathing pad where no two notes move together.",
+      "how": "OSC B is not heard. LO FREQ makes it an LFO, and Poly-Mod sweeps OSC A’s width with it. Every voice has its own OSC B, and with KEYBOARD on each runs at a speed of its own, so a chord shimmers in a way one shared LFO cannot make it.",
+      "phrase": {
+        "bpm": 66,
+        "loop": true,
+        "steps": [
+          [0, 45, 3.8],
+          [0, 52, 3.8],
+          [0, 60, 3.8],
+          [0, 64, 3.8],
+          [4, 41, 3.8],
+          [4, 53, 3.8],
+          [4, 57, 3.8],
+          [4, 64, 3.8],
+          [8, 48, 3.8],
+          [8, 55, 3.8],
+          [8, 60, 3.8],
+          [8, 64, 3.8],
+          [12, 43, 3.8],
+          [12, 50, 3.8],
+          [12, 59, 3.8],
+          [12, 62, 3.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A square to sweep",
+          "module": "osc",
+          "why": "OSC A an octave up, as a square wave: the middle of its range, with room to move both ways.\n- OSC A frequency 4.4 · +1 oct\n- OSC A sawtooth off\n- OSC A pulse lit\n- OSC A pulse width 5 · 50 %\n- OSC A level 9 · 90 %\n- Listen for: a hollow, still tone.",
+          "set": {
+            "osc1.freq": 4.4,
+            "osc1.saw": false,
+            "osc1.pulse": true,
+            "osc1.pw": 5,
+            "osc1.level": 9
+          }
+        },
+        {
+          "title": "Turn OSC B into an LFO",
+          "module": "osc",
+          "why": "Its triangle, slowed to about a cycle a second at middle C. Its MIXER knob stays at 0, so it is only heard through what it moves.\n- OSC B sawtooth off\n- OSC B triangle lit\n- OSC B low frequency lit\n- OSC B keyboard control lit\n- OSC B frequency 2.3 · 1.08 Hz\n- OSC B level 0 · 0 %\n- Listen for: no change yet.",
+          "set": {
+            "osc2.saw": false,
+            "osc2.tri": true,
+            "osc2.lo": true,
+            "osc2.kbd": true,
+            "osc2.freq": 2.3,
+            "osc2.level": 0
+          }
+        },
+        {
+          "title": "Sweep the width",
+          "module": "mod",
+          "why": "All of OSC B, on OSC A’s pulse width.\n- Poly-Mod OSC B amount 9 · 90 %\n- Poly-Mod to OSC A pulse width lit\n- Listen for: the tone thinning and filling, at a different speed for each key.",
+          "set": {
+            "pmod.oscb": 9,
+            "pmod.pwA": true
+          }
+        },
+        {
+          "title": "Soften it into a pad",
+          "module": "filter",
+          "why": "A still filter with some RESONANCE, and a slow start and finish.\n- CUTOFF 5 · 800 Hz\n- RESONANCE 4.5 · 45 %\n- Filter keyboard tracking lit\n- Amplifier envelope attack 5.2 · 590 ms\n- Amplifier envelope decay 4.4 · 240 ms\n- Amplifier envelope sustain 6.8 · 68 %\n- Amplifier envelope release 6.5 · 1.7 s\n- Listen for: chords that swell and shimmer.",
+          "set": {
+            "vcf.cutoff": 5,
+            "vcf.res": 4.5,
+            "vcf.kbd": true,
+            "aenv.attack": 5.2,
+            "aenv.decay": 4.4,
+            "aenv.sustain": 6.8,
+            "aenv.release": 6.5
+          }
+        }
+      ],
+      "context": {
+        "osc2.freq": "In this sound: how fast the pad breathes.",
+        "pmod.oscb": "In this sound: how deep the sweep is."
+      },
+      "tweaks": [
+        {
+          "id": "osc2.freq",
+          "try": "Turn OSC B FREQUENCY up to 5",
+          "hear": "A fast, nervous shimmer."
+        },
+        {
+          "id": "osc2.kbd",
+          "try": "Switch OSC B KEYBOARD off",
+          "hear": "Every voice breathes at the same speed."
+        }
+      ]
+    },
+    {
+      "id": "p5-slow-sync",
+      "name": "Slow Sync Sweep",
+      "ref": "Factory program 4-2, a sync sweep stretched over several seconds",
+      "artist": "Sequential Circuits",
+      "tags": ["pad", "analog", "ambient", "fx"],
+      "level": 2,
+      "blurb": "A chord that climbs slowly through its own harmonics and back.",
+      "how": "The same trick as Sync I at a crawl. FILT ENV is all the way up, and an attack of several seconds drags OSC A up through one harmonic of OSC B after another.",
+      "phrase": {
+        "bpm": 60,
+        "loop": true,
+        "steps": [
+          [0, 45, 7.4],
+          [0, 52, 7.4],
+          [0, 57, 7.4],
+          [8, 41, 7.4],
+          [8, 48, 7.4],
+          [8, 57, 7.4]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A narrow pulse, synced",
+          "module": "osc",
+          "why": "Both oscillators an octave up. OSC A’s narrow pulse brings each harmonic out clearly.\n- OSC A frequency 4.4 · +1 oct\n- OSC A sawtooth off\n- OSC A pulse lit\n- OSC A pulse width 2 · 21 %\n- OSC A sync lit\n- OSC B frequency 4.4 · +1 oct\n- OSC B sawtooth off\n- Listen for: a thin, steady tone.",
+          "set": {
+            "osc1.freq": 4.4,
+            "osc1.saw": false,
+            "osc1.pulse": true,
+            "osc1.pw": 2,
+            "osc1.sync": true,
+            "osc2.freq": 4.4,
+            "osc2.saw": false
+          }
+        },
+        {
+          "title": "Sweep it as far as it goes",
+          "module": "mod",
+          "why": "FILT ENV at 10 takes OSC A four octaves up.\n- Poly-Mod filter envelope amount 10 · 100 %\n- Poly-Mod to OSC A frequency lit\n- Listen for: a harsh scream that drops back.",
+          "set": {
+            "pmod.env": 10,
+            "pmod.freqA": true
+          }
+        },
+        {
+          "title": "Slow the sweep right down",
+          "module": "env",
+          "why": "Several seconds up, then several more back to nothing.\n- Filter envelope attack 7.5 · 3.9 s\n- Filter envelope decay 7.2 · 3.0 s\n- Filter envelope sustain 0 · 0 %\n- Filter envelope release 6 · 1.1 s\n- Listen for: the harmonics arriving one at a time.",
+          "set": {
+            "fenv.attack": 7.5,
+            "fenv.decay": 7.2,
+            "fenv.sustain": 0,
+            "fenv.release": 6
+          }
+        },
+        {
+          "title": "Take the edge off and let it fade",
+          "module": "amp",
+          "why": "The filter is only there to round the top, so it sits still. The chord tails off after the keys come up.\n- CUTOFF 7.5 · 4.0 kHz\n- OSC A level 6 · 60 %\n- Amplifier envelope attack 3 · 42 ms\n- Amplifier envelope decay 4.3 · 210 ms\n- Amplifier envelope sustain 7 · 70 %\n- Amplifier envelope release 7 · 2.6 s\n- Listen for: one chord blending into the next.",
+          "set": {
+            "vcf.cutoff": 7.5,
+            "osc1.level": 6,
+            "aenv.attack": 3,
+            "aenv.decay": 4.3,
+            "aenv.sustain": 7,
+            "aenv.release": 7
+          }
+        }
+      ],
+      "context": {
+        "fenv.attack": "In this sound: how long the climb takes.",
+        "pmod.env": "In this sound: how high it climbs."
+      },
+      "tweaks": [
+        {
+          "id": "pmod.env",
+          "try": "Turn FILT ENV down to 6",
+          "hear": "A shorter, gentler climb."
+        },
+        {
+          "id": "fenv.attack",
+          "try": "Turn filter ATTACK down to 5",
+          "hear": "The climb in half a second."
+        }
+      ]
+    },
+    {
+      "id": "p5-random-arpeggiator",
+      "name": "Random Arpeggiator",
+      "ref": "Factory program 4-6, five filters pulsing out of step",
+      "artist": "Sequential Circuits",
+      "tags": ["fx", "analog", "rhythmic", "experimental"],
+      "level": 3,
+      "blurb": "Hold a chord and its notes flicker on and off by themselves.",
+      "how": "There is no arpeggiator on a Prophet-5. Each voice’s OSC B, slowed by LO FREQ, opens and shuts that voice’s filter with a narrow pulse. No two start together, so a held chord breaks into a pattern of its own. The more notes, the better.",
+      "phrase": {
+        "bpm": 60,
+        "loop": true,
+        "steps": [
+          [0, 45, 7.6],
+          [0.13, 52, 7.4],
+          [0.29, 60, 7.2],
+          [0.42, 64, 7.1],
+          [0.61, 71, 6.9]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Make OSC B a slow pulse",
+          "module": "osc",
+          "why": "About two and a half times a second, and on for only a fifth of each cycle. With KEYBOARD off every voice runs at the same speed, from wherever it happens to be.\n- OSC B frequency 4.1 · 2.35 Hz\n- OSC B sawtooth off\n- OSC B pulse lit\n- OSC B pulse width 2.1 · 22 %\n- OSC B low frequency lit\n- OSC B keyboard control off\n- Listen for: no change yet: OSC B is turned down in the mixer.",
+          "set": {
+            "osc2.freq": 4.1,
+            "osc2.saw": false,
+            "osc2.pulse": true,
+            "osc2.pw": 2.1,
+            "osc2.lo": true,
+            "osc2.kbd": false
+          }
+        },
+        {
+          "title": "Shut the filter and let OSC B open it",
+          "module": "mod",
+          "why": "The filter is dark until OSC B’s pulse arrives through Poly-Mod.\n- CUTOFF 2 · 116 Hz\n- Poly-Mod OSC B amount 10 · 100 %\n- Poly-Mod to the filter lit\n- Listen for: a note that blinks. Add more keys and they blink in turn.",
+          "set": {
+            "vcf.cutoff": 2,
+            "pmod.oscb": 10,
+            "pmod.filter": true
+          }
+        },
+        {
+          "title": "Hold it",
+          "module": "amp",
+          "why": "The loudness stays up for as long as the keys are down, and fades slowly after.\n- OSC A level 6 · 60 %\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 3.4 · 68 ms\n- Amplifier envelope sustain 10 · 100 %\n- Amplifier envelope release 7 · 2.6 s\n- Listen for: the pattern running on after you let go.",
+          "set": {
+            "osc1.level": 6,
+            "aenv.attack": 0,
+            "aenv.decay": 3.4,
+            "aenv.sustain": 10,
+            "aenv.release": 7
+          }
+        }
+      ],
+      "context": {
+        "osc2.freq": "In this sound: the speed of the pattern.",
+        "osc2.pw": "In this sound: how long each note stays open."
+      },
+      "tweaks": [
+        {
+          "id": "osc2.freq",
+          "try": "Turn OSC B FREQUENCY up to 6",
+          "hear": "A fast flutter."
+        },
+        {
+          "id": "osc2.pw",
+          "try": "Turn OSC B PULSE WIDTH up to 5",
+          "hear": "Longer notes that overlap."
+        },
+        {
+          "id": "osc2.kbd",
+          "try": "Switch OSC B KEYBOARD on",
+          "hear": "High notes repeat faster than low ones."
+        }
+      ]
+    },
+    {
+      "id": "p5-clangorous-bells",
+      "name": "Clangorous Bells",
+      "ref": "Factory program 4-8, large bells out of tune with themselves",
+      "artist": "Sequential Circuits",
+      "tags": ["perc", "bell", "analog", "experimental"],
+      "level": 3,
+      "blurb": "Heavy, inharmonic bells with a long ring.",
+      "how": "A bell’s overtones do not line up with its note. Here OSC B, running at audio speed, shakes OSC A’s pitch through Poly-Mod, and the two are tuned an awkward distance apart, so the overtones it makes fall between the notes of the scale.",
+      "phrase": {
+        "bpm": 72,
+        "loop": true,
+        "steps": [
+          [0, 48, 1.8],
+          [2, 55, 1.8],
+          [4, 43, 1.8],
+          [6, 50, 1.8]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Two oscillators at an awkward interval",
+          "module": "osc",
+          "why": "OSC A an octave and a tritone up, and OSC B a semitone short of an octave.\n- OSC A frequency 4.9 · +18 semitones\n- OSC A sawtooth off\n- OSC A pulse lit\n- OSC A pulse width 5 · 50 %\n- OSC B frequency 4.2 · +11 semitones\n- OSC B sawtooth off\n- OSC B triangle lit\n- OSC B pulse lit\n- OSC B pulse width 5 · 50 %\n- Listen for: a hollow, plain tone.",
+          "set": {
+            "osc1.freq": 4.9,
+            "osc1.saw": false,
+            "osc1.pulse": true,
+            "osc1.pw": 5,
+            "osc2.freq": 4.2,
+            "osc2.saw": false,
+            "osc2.tri": true,
+            "osc2.pulse": true,
+            "osc2.pw": 5
+          }
+        },
+        {
+          "title": "Shake OSC A with OSC B",
+          "module": "mod",
+          "why": "This is frequency modulation: at audio speed a moving pitch is heard as new overtones, not as a wobble.\n- Poly-Mod OSC B amount 10 · 100 %\n- Poly-Mod to OSC A frequency lit\n- Listen for: the tone breaking into clangour.",
+          "set": {
+            "pmod.oscb": 10,
+            "pmod.freqA": true
+          }
+        },
+        {
+          "title": "Shade it with the filter",
+          "module": "filter",
+          "why": "RESONANCE and a falling envelope let the bright strike die first, as it does in metal.\n- CUTOFF 3.4 · 286 Hz\n- RESONANCE 5 · 50 %\n- Filter envelope amount 4 · 40 %\n- Filter keyboard tracking lit\n- Filter envelope decay 7 · 2.6 s\n- Filter envelope sustain 3 · 30 %\n- Filter envelope release 7 · 2.6 s\n- Listen for: a strike, then a darker hum.",
+          "set": {
+            "vcf.cutoff": 3.4,
+            "vcf.res": 5,
+            "vcf.env": 4,
+            "vcf.kbd": true,
+            "fenv.decay": 7,
+            "fenv.sustain": 3,
+            "fenv.release": 7
+          }
+        },
+        {
+          "title": "Let it ring",
+          "module": "amp",
+          "why": "No SUSTAIN, and a RELEASE as long as the decay, so it rings whether or not you hold the key.\n- OSC A level 8 · 80 %\n- OSC B level 4 · 40 %\n- Amplifier envelope attack 0 · 1 ms\n- Amplifier envelope decay 7.5 · 3.9 s\n- Amplifier envelope sustain 0 · 0 %\n- Amplifier envelope release 8 · 5.8 s\n- Listen for: bells that overlap.",
+          "set": {
+            "osc1.level": 8,
+            "osc2.level": 4,
+            "aenv.attack": 0,
+            "aenv.decay": 7.5,
+            "aenv.sustain": 0,
+            "aenv.release": 8
+          }
+        }
+      ],
+      "context": {
+        "osc2.freq": "In this sound: which overtones the bell has.",
+        "pmod.oscb": "In this sound: how clangorous it is."
+      },
+      "tweaks": [
+        {
+          "id": "osc2.freq",
+          "try": "Turn OSC B FREQUENCY up to 6",
+          "hear": "A smaller, sharper bell."
+        },
+        {
+          "id": "pmod.oscb",
+          "try": "Turn Poly-Mod OSC B down to 4",
+          "hear": "Less clang, and more of a clear note."
+        }
+      ]
+    },
+    {
+      "id": "p5-round-bass",
+      "name": "Round Bass",
+      "ref": "A plain two-oscillator bass, to show the Prophet-5 without its tricks",
+      "artist": "Know Your Synth",
+      "tags": ["bass", "analog", "warm", "80s"],
+      "level": 1,
+      "blurb": "A thick, rounded bass with a soft pluck at the front.",
+      "how": "A sawtooth and a square an octave below it, with FINE pulling them slightly apart. The filter is low and the envelope opens it only a little, so each note has a front without turning bright.",
+      "phrase": {
+        "bpm": 100,
+        "loop": true,
+        "steps": [
+          [0, 45, 0.7, 1],
+          [0.75, 45, 0.2],
+          [1.5, 48, 0.45],
+          [2, 50, 0.7, 1],
+          [2.75, 50, 0.2],
+          [3.25, 52, 0.2],
+          [3.5, 43, 0.45]
+        ]
+      },
+      "steps": [
+        {
+          "title": "A square an octave below",
+          "module": "osc",
+          "why": "FREQUENCY at 0 is the lowest pitch, an octave under the played note.\n- OSC B frequency 0 · −1 oct\n- OSC B fine tune 0.8 · +8 cents\n- OSC B sawtooth off\n- OSC B pulse lit\n- OSC B pulse width 5 · 50 %\n- Listen for: no change until the next step brings OSC B up.",
+          "set": {
+            "osc2.freq": 0,
+            "osc2.fine": 0.8,
+            "osc2.saw": false,
+            "osc2.pulse": true,
+            "osc2.pw": 5
+          }
+        },
+        {
+          "title": "Weight in the mixer",
+          "module": "mixer",
+          "why": "The lower oscillator as loud as the upper.\n- OSC A level 7 · 70 %\n- OSC B level 7 · 70 %\n- Listen for: a deep, slowly moving bass.",
+          "set": {
+            "osc1.level": 7,
+            "osc2.level": 7
+          }
+        },
+        {
+          "title": "Round it off",
+          "module": "filter",
+          "why": "CUTOFF low, with a short, shallow envelope for the front of the note.\n- CUTOFF 3.4 · 286 Hz\n- RESONANCE 1.5 · 15 %\n- Filter envelope amount 2.8 · 28 %\n- Filter keyboard tracking lit\n- Filter envelope decay 4.6 · 300 ms\n- Filter envelope sustain 1.5 · 15 %\n- Filter envelope release 3 · 42 ms\n- Listen for: a soft pluck, then a round tone.",
+          "set": {
+            "vcf.cutoff": 3.4,
+            "vcf.res": 1.5,
+            "vcf.env": 2.8,
+            "vcf.kbd": true,
+            "fenv.decay": 4.6,
+            "fenv.sustain": 1.5,
+            "fenv.release": 3
+          }
+        },
+        {
+          "title": "Keep it tidy",
+          "module": "amp",
+          "why": "A slight fall while the note holds and a short stop after it.\n- Amplifier envelope decay 5.5 · 750 ms\n- Amplifier envelope sustain 7 · 70 %\n- Amplifier envelope release 2.5 · 22 ms\n- Listen for: clear gaps between the notes.",
+          "set": {
+            "aenv.decay": 5.5,
+            "aenv.sustain": 7,
+            "aenv.release": 2.5
+          }
+        }
+      ],
+      "context": {
+        "vcf.cutoff": "In this sound: how dark the bass is.",
+        "osc2.freq": "In this sound: the octave below that gives the weight."
+      },
+      "tweaks": [
+        {
+          "id": "vcf.env",
+          "try": "Turn ENVELOPE AMOUNT up to 5",
+          "hear": "A snappier, funkier bass."
+        },
+        {
+          "id": "voice.unison",
+          "try": "Switch UNISON on",
+          "hear": "All five voices on the one note: much larger, and looser."
+        }
+      ]
+    }
+  ]
+}
