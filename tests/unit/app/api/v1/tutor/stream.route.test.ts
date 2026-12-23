@@ -51,7 +51,13 @@ import { MAX_TUTOR_BODY_BYTES } from '@/lib/app/tutor/request';
 import { streamChat } from '@/lib/orchestration/chat';
 import { agentChatLimiter, consumerChatLimiter } from '@/lib/security/rate-limit';
 import { createMockAuthSession } from '@/tests/helpers/auth';
-import { fakeMessageTable, testPattern, tutorTurns, type MessageRow } from '@/tests/helpers/tutor';
+import {
+  fakeMessageTable,
+  testPage,
+  testPattern,
+  tutorTurns,
+  type MessageRow,
+} from '@/tests/helpers/tutor';
 
 const USER_ID = 'cmjbv4i3x00003wsloputgwul';
 const AGENT_ID = 'agent-tutor';
@@ -348,6 +354,32 @@ describe('POST /api/v1/tutor/stream', () => {
       const [withOne, without] = vi.mocked(streamChat).mock.calls.map(([r]) => r.entityContext);
       expect(withOne).toMatchObject({ synthId: 'model-d', pattern });
       expect(without).not.toHaveProperty('pattern');
+    });
+
+    it('passes what the page is doing to the tools, and sends none when it did not say (t-438)', async () => {
+      const page = testPage();
+      expect((await POST(turn({ page }))).status).toBe(200);
+      expect((await POST(turn())).status).toBe(200);
+      const [withOne, without] = vi
+        .mocked(streamChat)
+        .mock.calls.map(([request]) => request.entityContext);
+      expect(withOne).toMatchObject({ synthId: 'model-d', page });
+      expect(without).not.toHaveProperty('page');
+    });
+
+    it.each([
+      ['a view the page does not have', { ...testPage(), open: ['admin'] }],
+      [
+        'a name of the learner’s own patch',
+        { ...testPage(), patch: { from: 'own', name: 'Mine' } },
+      ],
+      ['a tempo out of range', { ...testPage(), tempo: 9000 }],
+      ['a field it does not take', { ...testPage(), userId: 'someone' }],
+      ['not a page', 'routing'],
+    ])('refuses a page with %s, before the model is called', async (_what, page) => {
+      const res = await POST(turn({ page }));
+      expect(res.status).toBe(400);
+      expect(streamChat).not.toHaveBeenCalled();
     });
 
     it('refuses a pattern the sequencer could not hold, naming where it is', async () => {

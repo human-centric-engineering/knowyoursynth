@@ -1,5 +1,6 @@
 import { z } from 'zod';
-import { changedFromDefault, readPanel } from '@/lib/app/tutor/panel';
+import { changedFromDefault, readPage, readPanel } from '@/lib/app/tutor/panel';
+import type { PageState } from '@/lib/app/tutor/page-state';
 import { displayName, formatValue } from '@/lib/app/synths/lib/patch';
 import type { CablePair, ControlValue } from '@/lib/app/synths/contract';
 import { BaseCapability } from '@/lib/orchestration/capabilities/base-capability';
@@ -50,6 +51,8 @@ export interface PanelData {
   unplugged: CablePair[];
   /** More controls differ, or more cables changed, than are listed. */
   truncated: boolean;
+  /** What else the page is doing: the open patch, the lesson, what is showing and playing. Null when it did not say. */
+  page: PageState | null;
 }
 
 /**
@@ -63,7 +66,7 @@ export class GetPanelCapability extends BaseCapability<Args, PanelData> {
   readonly functionDefinition: CapabilityFunctionDefinition = {
     name: 'get_panel',
     description:
-      "Read the synth panel as the learner has it now, and what they changed from the synth's Default patch (the panel step 0 of every lesson sets): the controls that differ from it (id, panel label and value), every cable in, the Default patch's own cables, and those of its cables the learner has taken out. Call it before explaining or changing the patch. Read-only.",
+      "Read the synth panel as the learner has it now, and what they changed from the synth's Default patch (the panel step 0 of every lesson sets): the controls that differ from it (id, panel label and value), every cable in, the Default patch's own cables, and those of its cables the learner has taken out. Also page: the open patch and where it is from (default, library, sibling, own, shared or designed), its lesson and step, the views showing, and what is playing, with its tempo, backing and effects. Call it before explaining or changing the patch. Read-only.",
     parameters: { type: 'object', additionalProperties: false, properties: {} },
   };
 
@@ -94,6 +97,7 @@ export class GetPanelCapability extends BaseCapability<Args, PanelData> {
           changed.length > MAX_CHANGED ||
           cables.length > MAX_CABLES ||
           diff.defaultCables.length > MAX_CABLES,
+        page: readPage(context),
       })
     );
   }

@@ -7,6 +7,7 @@
 import { newPattern, type Pattern } from '@/lib/app/sequencer/pattern';
 import { getSynthDef, type AppSynthDef } from '@/lib/app/synths/defs';
 import type { CablePair, ControlValues } from '@/lib/app/synths/contract';
+import type { PageState } from '@/lib/app/tutor/page-state';
 import type { CapabilityContext } from '@/lib/orchestration/capabilities/types';
 
 /** A synth from the real registry, failing the test loudly when the id is wrong. */
@@ -24,10 +25,36 @@ export function testPattern(): Pattern {
   return p;
 }
 
+/** The page as it tells the tutor about itself: a library patch at step 2 of its lesson, the sound on, nothing playing. */
+export function testPage(over: Partial<PageState> = {}): PageState {
+  return {
+    patch: { from: 'library', id: 'open-bass' },
+    lesson: { steps: 3, step: 2 },
+    open: ['scope'],
+    playing: false,
+    sound: true,
+    tempo: 100,
+    backing: { drums: 'off', metronome: false, countIn: true },
+    effects: {
+      on: false,
+      drive: { on: false, amount: 0.3, tone: 0.5 },
+      chorus: { on: true, rate: 0.3, depth: 0.5 },
+      delay: { on: false, time: 0.4, feedback: 0.3, mix: 0.3 },
+      reverb: { on: false, size: 0.5, mix: 0.3 },
+    },
+    ...over,
+  };
+}
+
 /** A tool's context for this panel on this synth: values over the Default patch, and the cables in. */
 export function panelContext(
   def: AppSynthDef,
-  panel: { values?: ControlValues; cables?: CablePair[]; pattern?: Pattern } = {},
+  panel: {
+    values?: ControlValues;
+    cables?: CablePair[];
+    pattern?: Pattern;
+    page?: PageState;
+  } = {},
   overrides: Partial<CapabilityContext> = {}
 ): CapabilityContext {
   return {
@@ -38,6 +65,7 @@ export function panelContext(
       version: def.version,
       panel: { values: panel.values ?? {}, cables: panel.cables ?? [] },
       ...(panel.pattern ? { pattern: panel.pattern } : {}),
+      ...(panel.page ? { page: panel.page } : {}),
     },
     ...overrides,
   };

@@ -40,6 +40,7 @@ const GOOD_ARGS: Record<string, unknown> = {
   describe_synth: { section: 'filter' },
   get_unusual_notes: {},
   show_on_panel: { stops: [{ title: 'Cutoff', text: 'Turn it.', controls: ['filter.cutoff'] }] },
+  use_page: { actions: [{ action: 'play' }] },
   propose_panel_change: { set: { 'filter.cutoff': -1 } },
   design_sound: {
     name: 'Test',
@@ -79,6 +80,7 @@ describe('the tutor tools', () => {
         'propose_pattern',
         'search_databank',
         'show_on_panel',
+        'use_page',
         'web_search',
       ].sort()
     );

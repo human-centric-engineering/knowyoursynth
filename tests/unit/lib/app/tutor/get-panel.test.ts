@@ -8,7 +8,7 @@
 import { describe, expect, it } from 'vitest';
 import { GetPanelCapability } from '@/lib/app/tutor/get-panel';
 import { presetState } from '@/lib/app/synths/lib/patch';
-import { manyCables, panelContext, synth } from '@/tests/helpers/tutor';
+import { manyCables, panelContext, synth, testPage } from '@/tests/helpers/tutor';
 
 const tool = new GetPanelCapability();
 const modelD = synth('model-d');
@@ -105,5 +105,13 @@ describe('get_panel', () => {
   it('takes no arguments', () => {
     expect(() => tool.validate({ synthId: 'model-d' })).toThrow();
     expect(tool.validate({})).toEqual({});
+  });
+
+  it('reports what the page is doing, and null when the page did not say (t-438)', async () => {
+    const page = testPage({ playing: true });
+    const told = await tool.execute({}, panelContext(modelD, { page }));
+    expect(told.data?.page).toEqual(page);
+    const not = await tool.execute({}, panelContext(modelD));
+    expect(not.data?.page).toBeNull();
   });
 });

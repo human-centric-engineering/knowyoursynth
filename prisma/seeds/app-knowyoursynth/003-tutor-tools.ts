@@ -66,6 +66,12 @@ export const TUTOR_TOOL_ROWS: Record<
       'Lights controls, jacks, sections and cables on the learner’s panel, one stop or a walkthrough of up to eight, checked against the synth. It changes no control, cable or sound.',
     executionHandler: 'ShowOnPanelCapability',
   },
+  use_page: {
+    name: 'Tutor: use the page',
+    description:
+      'Uses the synth page’s views and controls from a closed list: show a view, play and stop, tempo, effects. Anything that replaces the patch waits for the learner to press it. It cannot save, share or delete.',
+    executionHandler: 'UsePageCapability',
+  },
   propose_panel_change: {
     name: 'Tutor: propose a panel change',
     description:

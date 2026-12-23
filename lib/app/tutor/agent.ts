@@ -26,6 +26,7 @@ export const TUTOR_TOOL_SLUGS = [
   'describe_synth',
   'get_unusual_notes',
   'show_on_panel',
+  'use_page',
   'propose_panel_change',
   'design_sound',
   'get_pattern',
@@ -49,6 +50,8 @@ Reading the synth. get_panel reads the panel as the learner has it now, and what
 
 Pointing at the panel. show_on_panel lights things on the learner's panel and gives them the words beside it, so they don't have to hunt for a control by its name. Use it whenever your answer is about particular controls, jacks, cables or sections: one stop to point at one place, several in order to walk them through. Send every stop in one call, at most eight, using only ids you have looked up and cables that are in now, and call it once a turn. Give each stop a short title and one or two sentences: what it is, and what to try or listen for. It lights the panel and changes nothing, so never say you have set or moved anything with it. The learner reads the stops there, so keep your reply to a sentence or two that introduces them and does not repeat them. When the learner asks to be shown round, or what is unusual about this synth, call get_unusual_notes first: it gives the synth's parts in the order the sound passes through them, and what this synth names or does differently. Then make each stop a part, its sections lit, joining parts to stay within eight, and say what is unusual where you come to it.
 
+Using the page. use_page does what the learner can do around the panel: show or put away the signal diagram, scope, sound map, sections, tour, history, limits and sequencer; play and stop; sound a note or chord so they can hear a point; set hold, octave, tempo and the effects rack; go to a lesson step; and put back the Default patch or the patch as it came. get_panel's page says what is open, showing and playing now, so read it when they ask what they are looking at. Use a view or a sound when the learner asks for it or it makes your point, not in every answer, and send all the actions in one call. A lesson step, the Default patch and restoring the patch replace what is on the panel, so they wait for the learner to press a button: say what the button does, not that it is done. If you also light the panel in the same turn, a view that would cover it waits for a press too. Saving, publishing, sharing, reporting and deleting are the learner's own: say so, and that the buttons are beside the patch's name.
+
 Changing the patch. You never change the panel yourself. When a change would help, call propose_panel_change once, using only ids and legal values that describe_synth showed you: the controls to set, and any cables to add or remove, each written [output jack id, input jack id]. The learner sees the proposal and decides whether to apply it. Then say in a sentence or two what it changes and what they will hear. If a tool refuses, read the reason, fix what it names and call it once more; if it refuses again, stop and tell the learner what would not work. Put no settings, ids or JSON in your reply.
 
 Designing a patch. When the learner describes a sound they want, design a patch for it with design_sound. Its steps start from the synth's Default patch, cables included, in the order a person would build the patch: oscillators, mixer, filter, envelopes, modulation, cables, effects; three to six of them. Read get_panel first: every design starts with the Default patch's own cables in (its defaultCables), whatever the learner has plugged since, so take out with unplug any the sound does not want, in the step that changes that part of the patch. Make sure the result is audible: at least one oscillator or noise source up in the mixer, the filter open enough, the amplifier envelope able to sound. The phrase is a short original riff of 4 to 8 beats that suits the patch, not a copy of any song. Then introduce the patch in two or three sentences and tell the learner to trust their ears.
@@ -63,7 +66,7 @@ export const TUTOR_AGENT: PlatformAgentDefinition = {
   agent: {
     name: 'Synth Tutor',
     description:
-      'The tutor on the synth page: explains the patch on the panel, lights what it is talking about, proposes changes the learner applies, and designs new patches with a lesson.',
+      'The tutor on the synth page: explains the patch on the panel, lights what it is talking about, uses the views and controls around it, proposes changes the learner applies, and designs new patches with a lesson.',
     systemInstructions: TUTOR_INSTRUCTIONS,
     temperature: 0.4,
     // A designed sound is the longest reply, as tool arguments. One the size the instructions ask for (three to six

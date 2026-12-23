@@ -4,7 +4,7 @@
  * `functionDefinition`, so the row the model is shown and the class that runs cannot disagree.
  *
  * The panel and pattern tools read what the stream route passed as `entityContext` and only propose; `show_on_panel` only
- * points; `get_unusual_notes` reads the catalogue, `search_databank` the databank, and `web_search` asks Brave. None writes anything. Only `web_search` reads anything about the caller:
+ * points; `use_page` asks the page for one of a closed list of actions; `get_unusual_notes` reads the catalogue, `search_databank` the databank, and `web_search` asks Brave. None writes anything. Only `web_search` reads anything about the caller:
  * their daily allowance, which each search counts against.
  */
 import { DescribeSynthCapability } from '@/lib/app/tutor/describe-synth';
@@ -16,6 +16,7 @@ import { ProposePanelChangeCapability } from '@/lib/app/tutor/propose-panel-chan
 import { ProposePatternCapability } from '@/lib/app/tutor/propose-pattern';
 import { SearchDatabankCapability } from '@/lib/app/tutor/search-databank';
 import { ShowOnPanelCapability } from '@/lib/app/tutor/show-on-panel';
+import { UsePageCapability } from '@/lib/app/tutor/use-page';
 import { WebSearchCapability } from '@/lib/app/tutor/web-search';
 
 export const TUTOR_TOOLS = [
@@ -23,6 +24,7 @@ export const TUTOR_TOOLS = [
   new DescribeSynthCapability(),
   new GetUnusualNotesCapability(),
   new ShowOnPanelCapability(),
+  new UsePageCapability(),
   new ProposePanelChangeCapability(),
   new DesignSoundCapability(),
   new GetPatternCapability(),
