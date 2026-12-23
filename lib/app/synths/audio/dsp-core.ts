@@ -3319,6 +3319,8 @@ function createVoice(
           const o = osc[k];
           o.level += (o.levelT - o.level) * sm;
           o.pw += (o.pwT - o.pw) * sm;
+          // the last of the way, so a knob turned to its end does silence the pulse
+          if (o.pwMute && Math.abs(o.pwT - o.pw) < 1e-4) o.pw = o.pwT;
           if (o.mo) o.morph += (o.morphT - o.morph) * sm;
           o.semi += (o.semiT - o.semi) * sm;
           const kn = assign ? slotN[k] : (hiMask >> k) & 1 && p.paraphonic ? note2 : note;

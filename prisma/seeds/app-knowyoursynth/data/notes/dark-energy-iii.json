@@ -83,7 +83,7 @@
       },
       {
         "title": "What the sources leave open",
-        "text": "The manual gives the envelope’s and LFOs’ longest and shortest times only roughly, so the times across each range are the app’s. So are how far FM and XFM reach and where RES starts to whistle. The point an LFO restarts from is taken to be its zero crossing, going up."
+        "text": "The manual gives the envelope’s and LFOs’ longest and shortest times only roughly, so the times across each range are the app’s. So are how far FM and XFM reach and where RES starts to whistle. The manual gives the oscillator a sawtooth core, where a launch report says triangle. The point an LFO restarts from is taken to be its zero crossing, going up."
       }
     ]
   }

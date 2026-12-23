@@ -32,12 +32,12 @@ describe('Dark Energy II', () => {
   });
 
   it('opens the filter right of XFM’s centre, closes it to the left, and has no LFM', () => {
-    expect(routeTo(run({ 'vcf.xfm': 0 }), 'cutoff')).toEqual([]);
-    expect(routeTo(run({ 'vcf.xfm': 5 }), 'cutoff')).toEqual([['env1', 8]]);
-    expect(routeTo(run({ 'vcf.xfm': -5 }), 'cutoff')).toEqual([['env1', -8]]);
-    expect(routeTo(run({ 'vcf.xfm': -5, 'vcf.xfm_source': 'lfo2' }), 'cutoff')).toEqual([
-      ['lfo2', -2.5],
-    ]);
+    expect(routeTo(run({ 'vcf.freq': 5, 'vcf.xfm': 0 }), 'cutoff')).toEqual([]);
+    expect(routeTo(run({ 'vcf.freq': 5, 'vcf.xfm': 5 }), 'cutoff')).toEqual([['env1', 8]]);
+    expect(routeTo(run({ 'vcf.freq': 5, 'vcf.xfm': -5 }), 'cutoff')).toEqual([['env1', -8]]);
+    expect(
+      routeTo(run({ 'vcf.freq': 5, 'vcf.xfm': -5, 'vcf.xfm_source': 'lfo2' }), 'cutoff')
+    ).toEqual([['lfo2', -2.5]]);
     expect(two.controls.some((c) => c.id === 'vcf.lm')).toBe(false);
   });
 

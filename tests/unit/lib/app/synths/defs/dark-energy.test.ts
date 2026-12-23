@@ -11,6 +11,7 @@ import one from '@/lib/app/synths/defs/dark-energy';
 import two from '@/lib/app/synths/defs/dark-energy-ii';
 import three from '@/lib/app/synths/defs/dark-energy-iii';
 import { engineOf } from '@/lib/app/synths/lib/predict';
+import { waveStory } from '@/lib/app/synths/lib/wavestory';
 import { render, rms } from '@/tests/unit/lib/app/synths/audio/render';
 
 const CTX: EngineContext = { wheel: 0, patched: {} };
@@ -30,10 +31,12 @@ describe.each([
     expect(p.osc).toHaveLength(1);
     expect(p.osc[0]).toMatchObject({ semi: 0, pw: 0, pwMute: true });
     expect(p.osc[0].mix).toEqual({ pulse: 0.6, saw: 0.6 });
+    // 40,960 Hz: the engine's 20 kHz and the rest as a steady voltage
     expect(p.filter.cutoff).toBeCloseTo(40960, 6);
+    expect(routeTo(p, 'cutoff')).toEqual([['one', expect.closeTo(Math.log2(2.048), 10)]]);
     expect(p.filter.res).toBe(0);
     expect(routeTo(p, 'amp')).toEqual([['env1', 1]]);
-    expect(p.routes?.filter((r) => r.dst !== 'amp')).toEqual([]);
+    expect(p.routes?.filter((r) => r.dst !== 'amp' && r.src !== 'one')).toEqual([]);
   });
 
   it('tunes half an octave either way, and a whole one with Octave', () => {
@@ -73,7 +76,7 @@ describe.each([
       'vco.pwm_source': 'off',
       'vca.am_source': 'off',
     });
-    expect(none.routes).toEqual([]);
+    expect(none.routes?.filter((r) => r.src !== 'one')).toEqual([]);
   });
 
   it('tracks the keys not at all, at half and in full, from CV1’s 0 V at MIDI note 36', () => {
@@ -152,6 +155,42 @@ describe.each([
   });
 });
 
+describe('Dark Energy at the ends of its dials', () => {
+  it('leaves a low note as bright with Track on as off, with the filter wide open', () => {
+    // CV1 is 0 V at note 36, so Track moves nothing there
+    const at = (track: string) =>
+      render(engineOf(one, { ...one.init, 'vcf.track': track }, [], 0), {
+        len: 12000,
+        events: [[0, { type: 'noteOn', n: 36, v: 0.9 }]],
+      }).out;
+    const [off, full] = [at('off'), at('full')];
+    expect(Math.max(...off.map((x, i) => Math.abs(x - full[i])))).toBeLessThan(1e-3);
+  });
+
+  it.each([0, 10])('goes silent when PW is turned to %s under a sounding note', (pw) => {
+    const at = (v: number) => engineOf(one, { ...one.init, 'vco.wave': 'off', 'vco.pw': v }, [], 0);
+    const { out } = render(at(5), {
+      len: 48000,
+      events: [
+        [0, { type: 'noteOn', n: 60, v: 0.9 }],
+        [12000, { type: 'params', p: at(pw) }],
+      ],
+    });
+    expect(rms(out, 6000, 12000)).toBeGreaterThan(0.05);
+    expect(rms(out, 36000)).toBeLessThan(1e-3);
+  });
+
+  it('describes the pulse only while it sounds', () => {
+    const told = (set: ControlValues) =>
+      JSON.stringify(waveStory(one, { ...one.init, ...set }, [], 0));
+    expect(told({})).toContain('a sawtooth');
+    expect(told({})).not.toMatch(/a pulse|pulse spends/);
+    expect(told({ 'vco.pw': 5 })).toContain('a square');
+    // a moving width brings it back
+    expect(told({ 'vco.pwm': 5 })).toContain('a pulse');
+  });
+});
+
 describe('Dark Energy, its own', () => {
   it('adds a triangle or a sawtooth to the square', () => {
     expect(run({ 'vco.wave': 'triangle' }).osc[0].mix).toEqual({ pulse: 0.6, tri: 0.6 });
@@ -160,11 +199,13 @@ describe('Dark Energy, its own', () => {
 
   it('has a 24 dB low-pass, an XFM that only opens it, and LFM from the triangle', () => {
     expect(run().filter).toMatchObject({ type: 'ladder', mode: 'lp' });
-    expect(routeTo(run({ 'vcf.xfm': 10 }), 'cutoff')).toEqual([['env1', 8]]);
-    expect(routeTo(run({ 'vcf.xfm': 10, 'vcf.xfm_source': 'lfo2' }), 'cutoff')).toEqual([
-      ['lfo2', 2.5],
-    ]);
-    expect(routeTo(run({ 'vcf.xfm': 10, 'vcf.xfm_source': 'off' }), 'cutoff')).toEqual([]);
+    expect(routeTo(run({ 'vcf.freq': 5, 'vcf.xfm': 10 }), 'cutoff')).toEqual([['env1', 8]]);
+    expect(
+      routeTo(run({ 'vcf.freq': 5, 'vcf.xfm': 10, 'vcf.xfm_source': 'lfo2' }), 'cutoff')
+    ).toEqual([['lfo2', 2.5]]);
+    expect(
+      routeTo(run({ 'vcf.freq': 5, 'vcf.xfm': 10, 'vcf.xfm_source': 'off' }), 'cutoff')
+    ).toEqual([]);
     expect(routeTo(run({ 'vcf.lm': 5 }), 'cutoffLin')).toEqual([['o1tri', 0.5]]);
   });
 

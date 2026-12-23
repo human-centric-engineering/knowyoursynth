@@ -664,6 +664,18 @@ function pitched(def: SynthDef, p: StoryParams): Source[] {
   return mixed(def, { ...p, osc });
 }
 
+/** Whether oscillator `i`'s pulse is silent (`OscParams.pwMute`): its width at or past an end, and nothing moving it. */
+function pulseShut(p: StoryParams, i: number): boolean {
+  const o = p.osc[i];
+  if (!o.pwMute) return false;
+  const cv = volts(p, `pw${i + 1}`);
+  const width = (o.pw ?? 0.5) + (cv.get('one') ?? 0);
+  return (
+    (width <= 0 || width >= 1) &&
+    ![...cv].some(([src, amt]) => src !== 'one' && Math.abs(amt) > ROUTING_FLOOR)
+  );
+}
+
 /** The oscillators that reach the mixer, with the waveforms each of them is putting out. */
 function sources(def: SynthDef, p: StoryParams, on = heard(p)): Source[] {
   if (p.proton) return ptnHeard(p, p.proton).has('oscMix') ? mixed(def, p) : [];
@@ -675,7 +687,10 @@ function sources(def: SynthDef, p: StoryParams, on = heard(p)): Source[] {
     if (inMix || whole) {
       if (o.motor) words.set('motor', 'read off its spinning rotor');
       else if (o.morph != null) words.set('morph', morphWord(o.morph));
-      else for (const k of WAVES) if ((o.mix?.[k] ?? 0) > 0) words.set(k, waveWord(k, o));
+      else
+        for (const k of WAVES)
+          if ((o.mix?.[k] ?? 0) > 0 && !(k === 'pulse' && pulseShut(p, i)))
+            words.set(k, waveWord(k, o));
     }
     for (const w of ['saw', 'pulse', 'tri', 'sine'] as const)
       if (on.has(`o${i + 1}${w}`)) words.set(w, waveWord(w, o));

@@ -82,6 +82,8 @@ export const amPerVolt = (v: number): number => (clamp(v, 0, 10) / 10) * 0.25;
 export const modeMorph = (v: number): number => clamp(v, 0, 10) / 5;
 /** What Track adds at middle C, where CV1 is 2 V. */
 const CV1_AT_C4 = 2;
+/** The highest `filter.cutoff` the engine takes, Hz. */
+const CUTOFF_TOP = 20000;
 
 /** The shortest and longest of ATTACK, DECAY and RELEASE in each range, seconds. */
 const ADSR_S: Record<string, [number, number]> = {
@@ -156,6 +158,9 @@ export function darkEngine(v: ControlValues, ctx: EngineContext, variant: Varian
     ...(variant === 'dark-energy-iii' ? { trigPhase: 0.25 } : {}),
   });
   const cutoff = cutoffHz(num(v, 'vcf.freq')) * Math.pow(2, track * CV1_AT_C4);
+  // the engine's cutoff stops at 20 kHz, so what is over it goes in as a steady voltage, for low keys, LFOs and cables to
+  // take off again
+  route('one', 'cutoff', Math.max(0, Math.log2(cutoff / CUTOFF_TOP)));
   const res = resonance(num(v, 'vcf.res'));
   const env = { envAmt: 0, envSrc: 'env1', kbd: track } as const;
   return {
