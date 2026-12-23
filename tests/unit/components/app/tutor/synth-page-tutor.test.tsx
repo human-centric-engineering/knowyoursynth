@@ -1116,8 +1116,11 @@ describe('a designed sound that makes no sound (t-442)', () => {
     await waitFor(() => expect(note()).toBeTruthy());
     expect(fetchMock).toHaveBeenCalledTimes(1);
 
+    // A second press while it is asked spends no second question.
     fireEvent.click(fix());
-    await waitFor(() => expect(sentBodies()).toHaveLength(2));
+    fireEvent.click(fix());
+    await waitFor(() => expect(within(tutor()).getByText('Sure.')).toBeTruthy());
+    expect(sentBodies()).toHaveLength(2);
     expect(sentBodies()[1].message).toBe(FIX_SILENT);
     expect(sentBodies()[1].page?.reading?.features.silent).toBe(true);
   });
