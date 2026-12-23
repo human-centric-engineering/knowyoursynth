@@ -319,6 +319,52 @@ describe('a patch the tutor found', () => {
     expect(inTutor('Load dark-pad')).toBeEnabled();
   });
 
+  // What an old Undo would put back is the panel from before the first load.
+  const oldCard = () => within(tutor()).getAllByText('dark-pad')[0].closest('li')!;
+  const loadIn = async (name: string, answerNo: number) => {
+    const buttons = within(tutor()).getAllByRole('button', { name: `Load ${name}`, hidden: true });
+    fireEvent.click(buttons[buttons.length > 1 ? answerNo : 0]);
+    await settle();
+  };
+
+  const choose = async (name: string) => {
+    fireEvent.click(screen.getByRole('button', { name: /^Choose a patch/, hidden: true }));
+    fireEvent.click(
+      await screen.findByRole('button', { name: new RegExp(`^${name}`), hidden: true })
+    );
+    await settle();
+  };
+
+  it('does not bring an old card’s Undo back when its patch is loaded again from another', async () => {
+    page();
+    answer([found('find_sounds', sound('model-d', 'dark-pad'))]);
+    await ask();
+    await loadIn('dark-pad', 0);
+    expect(oldCard()).toHaveTextContent('Undo');
+    answer([found('find_sounds', sound('d-mini', 'mini-pad'), sound('model-d', 'dark-pad'))]);
+    await ask('Another');
+    await loadIn('mini-pad', 0);
+    await loadIn('dark-pad', 1);
+    expect(oldCard()).toHaveTextContent('On the panel');
+    expect(oldCard()).not.toHaveTextContent('Undo');
+    // The one card that loaded it last has one, which goes back to the patch before.
+    press('Undo loading dark-pad');
+    await settle();
+    expect(cutoff()).toBe('3');
+  });
+
+  it('nor when the learner chooses another patch in the library, then the same one', async () => {
+    page();
+    answer([found('find_sounds', sound('model-d', 'dark-pad'))]);
+    await ask();
+    await loadIn('dark-pad', 0);
+    await choose('Open bass');
+    await choose('dark-pad');
+    expect(cutoff()).toBe('-3');
+    expect(oldCard()).toHaveTextContent('On the panel');
+    expect(inTutor(/^Undo/)).toBeNull();
+  });
+
   it('loads one of a family sibling’s that the page lists, with an Undo', async () => {
     page();
     const was = cutoff();

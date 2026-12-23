@@ -9,6 +9,8 @@
  * - **A patch goes on as choosing it in the library does**, and a pattern in as the sequencer's picker puts it, so a load
  *   costs and resets what theirs does. A patch for another synth is a link to it there.
  * - **Each load has one Undo**, offered while the page still holds what it loaded. After that the card offers Load again.
+ *   Only the last patch loaded has one, and the last pattern, and a patch's is gone for good once another patch is on the
+ *   panel, however it got there: put back later, it would restore a panel from before all that.
  * - **A pattern takes a moment to read.** What the learner did meanwhile stands: another press, another patch or an edit
  *   to the sequencer drops it.
  */
@@ -71,6 +73,13 @@ export interface LibraryCards {
   undo: (messageId: string, found: Found) => void;
 }
 
+interface LoadUndo {
+  card: string;
+  /** The patch it put on, as `LibraryHost.open` names it. */
+  patch?: string;
+  back: () => void;
+}
+
 const soundKey = (s: FoundSound) => `${s.synthId}/${s.id}`;
 
 export function useLibraryCards(host: LibraryHost): LibraryCards {
@@ -86,20 +95,17 @@ export function useLibraryCards(host: LibraryHost): LibraryCards {
     };
   }, []);
 
-  /** What each card's load is taken back with, by card. */
-  const [undos, setUndos] = useState<ReadonlyMap<string, () => void>>(new Map());
+  /** The last load of each kind, and what takes it back. */
+  const [undos, setUndos] = useState<Partial<Record<Found['kind'], LoadUndo>>>({});
   const [loading, setLoading] = useState<string | null>(null);
   const [failed, setFailed] = useState<string | null>(null);
   /** Counts the presses: a pattern still being read when another is made is dropped. */
   const pressed = useRef(0);
-  const keep = useCallback((card: string, undo: (() => void) | null) => {
-    setUndos((was) => {
-      const next = new Map(was);
-      if (undo) next.set(card, undo);
-      else next.delete(card);
-      return next;
-    });
+  const keep = useCallback((kind: Found['kind'], undo: LoadUndo | undefined) => {
+    setUndos((was) => ({ ...was, [kind]: undo }));
   }, []);
+  // Read as it renders, so a patch put on and back again between two looks at a card cannot bring its Undo back.
+  if (undos.sound && host.open !== undos.sound.patch) setUndos({ ...undos, sound: undefined });
 
   const isOn = (h: LibraryHost, f: Found): boolean => {
     if (f.kind === 'pattern') return h.patternId === f.id;
@@ -115,7 +121,7 @@ export function useLibraryCards(host: LibraryHost): LibraryCards {
       return f.synthId === host.synthId
         ? { is: 'missing' }
         : { is: 'link', href: soundHref(f.synthId, f.id) };
-    if (isOn(host, f)) return { is: 'on', undo: undos.has(card) };
+    if (isOn(host, f)) return { is: 'on', undo: undos[f.kind]?.card === card };
     return {
       is: 'ready',
       blocked: f.kind === 'sound' ? host.noPatch : null,
@@ -141,7 +147,7 @@ export function useLibraryCards(host: LibraryHost): LibraryCards {
     const now = hostRef.current;
     if (now.open !== open || JSON.stringify(now.pattern) !== JSON.stringify(before)) return;
     const done = now.loadPattern(read);
-    if (done) keep(card, done.undo);
+    if (done) keep('pattern', { card, back: done.undo });
     else setFailed(card);
   };
 
@@ -153,18 +159,18 @@ export function useLibraryCards(host: LibraryHost): LibraryCards {
     setLoading(null);
     setFailed(null);
     if (f.kind === 'pattern') void readPattern(card, f);
-    else keep(card, hostRef.current.loadSound(f));
+    else keep('sound', { card, patch: soundKey(f), back: hostRef.current.loadSound(f) });
   };
 
   const undo: LibraryCards['undo'] = (messageId, f) => {
     const card = `${messageId} ${foundKey(f)}`;
-    const back = undos.get(card);
+    const last = undos[f.kind];
     // Undo while the page still holds it only: later it would take back something else.
-    if (!back || !isOn(hostRef.current, f)) return;
+    if (last?.card !== card || !isOn(hostRef.current, f)) return;
     pressed.current += 1;
     setLoading(null);
-    keep(card, null);
-    back();
+    keep(f.kind, undefined);
+    last.back();
   };
 
   return { stateOf, load, undo };
