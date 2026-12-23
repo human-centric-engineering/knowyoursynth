@@ -1954,6 +1954,7 @@ const jupiter8: SynthDef & { version: number } = {
   },
   toEngine,
   modular,
+  voiceParts: [{ name: 'Upper' }, { name: 'Lower' }],
   signalNames: {
     env1: 'ENV-1',
     env2: 'ENV-2',

@@ -205,6 +205,10 @@ draw, they just do nothing audible).
   the control to move), `hear(v, x)` (replaces the "what you will hear" sentence when panel
   routing decides it; return `null` to fall back), `does` (replaces the depth sentence), and the
   synth-level `signalNames` / `destNames` for running text.
+- The **wave story** (`waveStory()`, the scope's and the tutor's words about a patch) follows the sound back from the
+  output through the wiring, the routes and the cables, so an oscillator sent round the mixer is still heard. A synth
+  with two voices names them in `voiceParts`, in the engine's order. One whose filter slope is not published, or is not
+  the engine's, sets `slopeUnstated`, and no figure is given.
 - `part: 0 | 1` assigns a jack to one voice of a `dual` synth.
 
 ### Decor

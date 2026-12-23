@@ -156,6 +156,16 @@ export interface SynthDef {
   lineage?: Lineage;
   /** What this synth calls an engine signal in running text: `{ env1: 'the filter contour' }`. */
   signalNames?: Record<EngineSignal, string>;
+  /**
+   * The voices of a synth that plays more than one setting at once (two modules, or layers), in the engine's order, so
+   * the words about a patch can say which is which: its name, and what it calls a signal where that differs.
+   */
+  voiceParts?: { name: string; signalNames?: Record<EngineSignal, string> }[];
+  /**
+   * The filter's own slope is not published, or is not the engine's: the words about a patch then give no figure for
+   * it. The spec in `.context/app/synth-data/<id>/` says which.
+   */
+  slopeUnstated?: true;
   /** What this synth calls an engine destination when the explainer lists where a panel route sends a signal. */
   destNames?: Record<EngineDest, string>;
   /**

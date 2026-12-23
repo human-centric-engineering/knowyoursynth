@@ -164,6 +164,7 @@ const pearlSyncussion: SynthDef & { version: number } = {
     cheekW: 0,
     knobRing: false,
   },
+  voiceParts: [{ name: 'Channel 1' }, { name: 'Channel 2' }],
   signalNames: {
     osc1: 'oscillator 1',
     osc2: 'oscillator 2',

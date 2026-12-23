@@ -7,7 +7,10 @@
  * @see lib/app/synths/lib/wavestory.ts
  */
 import { describe, expect, it } from 'vitest';
-import { noteAt, waveStory } from '@/lib/app/synths/lib/wavestory';
+import { SYNTH_DEFS } from '@/lib/app/synths/defs';
+import { presetState } from '@/lib/app/synths/lib/patch';
+import { noteAt, waveStory, waveWords } from '@/lib/app/synths/lib/wavestory';
+import { getSynthRouting } from '@/lib/app/synths/routing';
 import { expMap } from '@/lib/app/synths/lib/maps';
 import type {
   ChainParams,
@@ -18,6 +21,7 @@ import type {
   SynthDef,
 } from '@/lib/app/synths/contract';
 import { makeMiniD, miniToEngine } from '@/tests/fixtures/synths/mini-d';
+import { synth } from '@/tests/helpers/tutor';
 
 /** A SynthDef whose toEngine runs the real mini-d mapping, then layers on extra engine fields no control
  * reaches (od, rev, hpf, noise.tone, forced osc semis/syncTo/kbd…) — the only way to drive wavestory's richer
@@ -39,13 +43,12 @@ describe('waveStory — default panel', () => {
     expect(story.cutoff).toBeCloseTo(expectedCutoff, 5);
   });
 
-  it('writes one source into the mixer, the external input, the loudness contour and the echo, in their own stages', () => {
+  it('writes one source into the mixer, the loudness contour and the echo, in their own stages', () => {
     const byId = (id: string) => story.stages.find((s) => s.id === id);
 
     expect(byId('shape')?.text).toContain('One source is in the mixer');
-    expect(byId('mix')?.text).toContain('the external input at 100%');
-    // ext.level is a constant 1 in the fixture, so the mixer always lists more than one source and never
-    // takes the "single level" branch of mixText — see the dedicated ext-zeroed test below for that branch.
+    // the input is open (ext.level 1), but nothing is plugged into it
+    expect(byId('mix')?.text).not.toContain('external input');
     expect(byId('filter')?.text).toContain('632 Hz');
     expect(byId('filter')?.text).toContain('low-pass');
     expect(byId('amp')?.text).toContain('The loudness contour sets the height of the trace');
@@ -846,5 +849,174 @@ describe('waveStory — a synth of several channels', () => {
     expect(words('filter', { fm: 1 })).toMatch(/^Channel/);
     expect(words('filter', { fm: 1 })).toContain('1');
     expect(words('filter', {})).toMatch(/^Channel 2: /);
+  });
+});
+
+/** What a stage says for a synth of the registry, its values over the Default patch. */
+const says = (
+  id: string,
+  stage: string,
+  over: ControlValues = {},
+  cables: [string, string][] = []
+) => {
+  const def = synth(id);
+  const patch = presetState(def);
+  return (
+    waveStory(
+      def,
+      { ...patch.values, ...over },
+      [...patch.cables, ...cables.map(([from, to]) => ({ from, to }))],
+      0
+    ).stages.find((s) => s.id === stage)?.text ?? ''
+  );
+};
+
+describe('waveStory: the filter’s slope (idea #46)', () => {
+  const filterOf = (over: Partial<EngineParams['filter']>) => {
+    const def = withExtra((p) => ({ ...p, filter: { ...p.filter, type: 'ladder', ...over } }));
+    return waveStory(def, def.init, [], 0).stages.find((s) => s.id === 'filter')?.text ?? '';
+  };
+
+  it('is 6 dB for each pole the low-pass is taken after, and 24 dB with none named', () => {
+    expect(filterOf({ mode: 'lp' })).toContain('The 24 dB filter is low-pass');
+    for (const poles of [1, 2, 3, 4] as const)
+      expect(filterOf({ mode: 'lp', poles })).toContain(`The ${poles * 6} dB filter is low-pass`);
+  });
+
+  it('leaves the low-pass’s poles out of the high-pass, and gives the band-pass no figure', () => {
+    expect(filterOf({ mode: 'hp', poles: 2 })).toContain('The 24 dB filter is high-pass');
+    expect(filterOf({ mode: 'hp', hpPoles: 1 })).toContain('The 6 dB filter is high-pass');
+    expect(filterOf({ mode: 'bp', poles: 4 })).toContain('The filter is band-pass');
+  });
+
+  it('gives no figure for a state-variable filter, or one whose slope is not published', () => {
+    expect(filterOf({ type: 'svf', mode: 'lp', poles: 4 })).toContain('The filter is low-pass');
+    expect(says('jupiter-4', 'filter')).toContain('The filter is low-pass');
+  });
+
+  it('gives only a figure the synth’s own routing diagram gives, whatever the panel’s switches say', () => {
+    for (const def of SYNTH_DEFS) {
+      const slopes = getSynthRouting(def)
+        .blocks.flatMap((b) => b.specs ?? [])
+        .filter((s) => /^Slopes?$/.test(s.label))
+        .map((s) => s.value)
+        .join(' ');
+      if (!slopes) continue;
+      const { values, cables } = presetState(def);
+      const panels = [
+        values,
+        ...def.controls.flatMap((c) =>
+          c.kind === 'enum' && c.module === 'filter'
+            ? c.options.map((o) => ({ ...values, [c.id]: o.v }))
+            : []
+        ),
+      ];
+      for (const v of panels) {
+        const text = waveWords(def, v, cables, 0).find((s) => s.id === 'filter')?.text ?? '';
+        const said = /The (\d+) dB filter/.exec(text)?.[1];
+        if (said)
+          expect(slopes, def.id).toMatch(new RegExp(`\\b${said}\\b|${Number(said) / 6}-pole`));
+      }
+    }
+  });
+});
+
+describe('waveStory: the third envelope (idea #48)', () => {
+  it('gives the times of envelope 3, not envelope 1’s', () => {
+    const def = withExtra((p) => ({
+      ...p,
+      env3: { a: 0.3, d: 0.4, s: 0.5, r: 0.6 },
+      vca: { ...p.vca, envSrc: 'env3' },
+    }));
+    expect(waveStory(def, def.init, [], 0).stages.find((s) => s.id === 'amp')?.text).toContain(
+      'Envelope 3 sets the height of the trace over time: attack 300 ms, decay 400 ms, sustain 50%, release 600 ms.'
+    );
+  });
+
+  it('reads the MicroFreak’s key gate, which holds while a key is down', () => {
+    expect(says('microfreak', 'amp')).toContain(
+      'The key gate sets the height of the trace over time: attack 2 ms, decay 10 ms, sustain 100%'
+    );
+  });
+});
+
+describe('waveStory: a source sent on by a routing or a cable (idea #49)', () => {
+  it('counts an SH-5 oscillator sent to the band-pass alone, with nothing in the mixer', () => {
+    const text = says('sh-5', 'shape', { 'mixer.vco1_dest': 'bpf', 'bpf.level': 10 });
+    expect(text).toContain('One source is heard: oscillator 1 is a sawtooth.');
+    expect(text).not.toContain('Nothing is reaching');
+  });
+
+  it('counts the TEO-5’s second oscillator past the filter', () => {
+    expect(
+      says('teo-5', 'shape', {
+        'osc2.bypass': 'on',
+        'osc2.saw': true,
+        'mix.osc2': true,
+        'mix.osc2Lvl': 100,
+      })
+    ).toContain('Oscillator 2 is');
+  });
+
+  it('lists the controls of an oscillator heard only by its routing, and no figure for its level', () => {
+    const def = withExtra((p) => ({
+      ...p,
+      osc: p.osc.map((o, i) => (i === 1 ? { ...o, level: 0 } : o)),
+      routes: [{ src: 'osc2', dst: 'vcaIn', amt: 0.5 }],
+    }));
+    const story = waveStory(def, def.init, [], 0);
+    const pitch = story.stages.find((s) => s.id === 'pitch');
+    // at no detune it is one that would be heard if it were moved
+    expect(pitch?.zero.map((e) => e.key)).toContain('osc2.detune');
+    expect(story.stages.find((s) => s.id === 'mix')?.text).not.toContain('scillator 2');
+  });
+
+  it('names what knocks a filter with nothing else in it', () => {
+    expect(says('neutron', 'shape', {}, [['j.env2', 'j.vcfIn']])).toBe(
+      'No oscillator or noise is heard. What you see is the filter, knocked by Envelope 2.'
+    );
+  });
+
+  it('leaves the mixer out when a cable takes the place of its wire to the filter', () => {
+    const text = says('model-15', 'shape', {}, [['j.white', 'j.filter_in']]);
+    expect(text).toContain('White noise is mixed in');
+    expect(text).not.toContain('scillator 1');
+  });
+});
+
+describe('waveStory: a synth of several voices', () => {
+  it('tells the CS-80’s two channels apart, and leaves out one turned right down', () => {
+    expect(says('cs-80', 'shape')).toMatch(/^Channel I: One source/);
+    const both = says('cs-80', 'filter', { 'mix.mix': 5, 'ch2.lpf': 0 });
+    expect(both).toContain('Channel I: The filter is low-pass');
+    expect(both).toContain('Channel II: The filter is low-pass');
+  });
+
+  it('names the 2-XM’s modules and leaves out the controls of one that is not heard', () => {
+    expect(says('2-xm', 'filter')).toMatch(/^XM1: /);
+    const def = synth('2-xm');
+    const keys = waveStory(def, presetState(def).values, [], 0).stages.flatMap((s) =>
+      s.on.map((e) => e.key)
+    );
+    expect(keys).toContain('xm1_vcf.frequency');
+    expect(keys).not.toContain('xm2_vcf.frequency');
+  });
+});
+
+describe('waveStory: a sound path of its own', () => {
+  it('says nothing of the fixed voice, and marks no cutoff, on the System 55 and the Easel', () => {
+    for (const id of ['system-55', 'buchla-easel', 'solar-42n', 'labyrinth']) {
+      const def = synth(id);
+      const { values, cables } = presetState(def);
+      const story = waveStory(def, values, cables, 0);
+      expect(story.stages.map((s) => s.id).filter((s) => s !== 'level' && s !== 'dirt')).toEqual(
+        []
+      );
+      expect(story.cutoff).toBeNull();
+    }
+  });
+
+  it('gives the VCS3’s trapezoid its own times', () => {
+    expect(says('syntrx-ii', 'amp')).toContain('held at the top for');
   });
 });

@@ -1943,3 +1943,29 @@ describe('explainCable: three or more real signals summed into one destination',
     expect(r?.hear).toContain('Several signals arrive down this cable, added together.');
   });
 });
+
+describe('explainCable: the third envelope (idea #48)', () => {
+  /** The fixture with its Envelope 2 jack carrying Envelope 3. */
+  const withEnv3 = (env3?: EngineParams['env3']): SynthDef => {
+    const def = withEngine(() => (env3 ? { env3 } : {}));
+    return {
+      ...def,
+      jacks: def.jacks.map((j) =>
+        j.id === 'env2.out' && j.dir === 'out' ? { ...j, signal: 'env3' } : j
+      ),
+    };
+  };
+
+  it('gives its own times, as an envelope', () => {
+    const def = withEnv3({ a: 0.5, d: 0.7, s: 0.25, r: 0.9 });
+    const r = explainCable(def, 'env2.out', 'res.in', def.init, []);
+    expect(r?.carries).toContain('Envelope 3');
+    expect(r?.carries).toContain('falls to 25%');
+  });
+
+  it('falls back to Envelope 1 on a voice without one', () => {
+    const def = withEnv3();
+    const from = (id: string) => explainCable(def, id, 'res.in', def.init, [])?.carries;
+    expect(from('env2.out')).toContain('dies away over');
+  });
+});

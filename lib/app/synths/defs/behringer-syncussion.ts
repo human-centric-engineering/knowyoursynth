@@ -256,6 +256,7 @@ const behringerSyncussion: SynthDef & { version: number } = {
     jack: 'black',
     button: 'black',
   },
+  voiceParts: [{ name: 'Channel 1' }, { name: 'Channel 2' }],
   signalNames: {
     osc1: 'oscillator 1',
     osc2: 'oscillator 2',

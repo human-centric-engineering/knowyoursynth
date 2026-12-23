@@ -1329,6 +1329,8 @@ const jupiter4: SynthDef & { version: number } = {
   },
   toEngine,
   modular,
+  // its slope is not documented, where the engine's ladder is 24 dB
+  slopeUnstated: true,
   signalNames: {
     env1: 'the filter envelope',
     env2: 'the VCA envelope',

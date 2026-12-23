@@ -2188,6 +2188,7 @@ const jp8080: SynthDef & { version: number } = {
     ],
   },
   toEngine,
+  voiceParts: [{ name: 'Upper' }, { name: 'Lower' }],
   signalNames: {
     env1: 'the filter envelope',
     env2: 'the amp envelope',

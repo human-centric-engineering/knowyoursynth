@@ -160,6 +160,9 @@ function definitionDrift(ported: SynthDef, prototype: SynthDef): string | null {
     'performance',
     // a synth's own sequencer on the app's clock (`f-own-sequencer`): the prototype's free-runs
     'ownSequencer',
+    // names and a caution for the words about a patch (t-439), which the prototype did not have
+    'voiceParts',
+    'slopeUnstated',
   ]);
   // the controls the app adds to a ported panel (the System 55's 960 CLOCK, t-291), their print and their init values
   const appOwn = new Set(ported.controls.filter((c) => c.appOnly).map((c) => c.id));

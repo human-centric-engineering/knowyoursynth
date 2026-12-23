@@ -1809,6 +1809,8 @@ const syntrxII: SynthDef & { version: number } = {
   },
   silentInit:
     'Nothing on the SYNTRX II is connected until a matrix point is set, so with no points it is silent.',
+  // its slope is not published, where the engine's ladder is 24 dB
+  slopeUnstated: true,
   signalNames: {
     o1pulse: 'Oscillator 1’s pulse',
     o1sine: 'Oscillator 1’s sine',
